@@ -76,8 +76,8 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
   Examples:
 
-  * doc/stdenv: update the kernel config documentation to use `nix-shell`
-  * doc/getting-started: add information about `nix-update-script`
+  - doc/stdenv: update the kernel config documentation to use `nix-shell`
+  - doc/getting-started: add information about `nix-update-script`
 
     Closes #216321.
 
@@ -87,16 +87,15 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
 The Nixpkgs repository documentation follows a set of conventions.
 
-* prose and technical writing follows the [style guide](./styleguide.md);
-* source files can use the [supported markdown features](#syntax);
+- prose and technical writing follows the [style guide](./styleguide.md);
+- source files can use the [supported markdown features](#syntax);
 
 ### Writing Function Documentation
 
 Function documentation is *reference documentation*, for which
 [diataxis Reference documentation](https://diataxis.fr/reference/) (8 minutes) is **mandatory reading**.
 
-On top of the diataxis framework, which provides a balanced perspective on what reference documentation should contain, we apply a specific style rule to function documentation:
-the first sentence is in present tense, active voice, and the subject is omitted, referring implicitly to the name of the function.
+On top of the diataxis framework, which provides a balanced perspective on what reference documentation should contain, we apply a specific style rule to function documentation: the first sentence is in present tense, active voice, and the subject is omitted, referring implicitly to the name of the function.
 For example:
 
 ```nix
@@ -233,7 +232,8 @@ Otherwise, just describe the single argument or start the arguments' definition 
 
 *`config`* (Attribute set)
 
-: Introduce the parameter. Maybe you have a test to make sure `{ }` is a sensible default; then you can say: these attributes are optional; `{ }` is a valid argument.
+: Introduce the parameter.
+  Maybe you have a test to make sure `{ }` is a sensible default; then you can say: these attributes are optional; `{ }` is a valid argument.
 
   `outputHash` (String; _optional_)
 
@@ -243,6 +243,7 @@ Otherwise, just describe the single argument or start the arguments' definition 
 ```
 
 Checklist:
+
 - Start with a synopsis, to show the order of positional arguments.
 - Metavariables are in emphasized code spans: ``` *`arg1`* ```.
   Metavariables are placeholders where users may write arbitrary expressions.
@@ -253,7 +254,6 @@ Checklist:
 - _optional_ attributes have a _`Default behavior:`_ if it's not easily described using a value.
 - Nix types aren't in code spans, because they are not code
 - Nix types are capitalized, to distinguish them from the camelCase Module System types, which _are_ code and behave like functions.
-
 
 ## Syntax
 
@@ -296,7 +296,6 @@ If you **omit a link text** for a link pointing to a section, the text will be s
 For example `[](#chap-contributing)`.
 
 This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/using/syntax.html#targets-and-cross-referencing).
-
 
 #### HTML
 
