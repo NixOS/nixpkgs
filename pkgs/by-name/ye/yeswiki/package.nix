@@ -7,12 +7,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "yeswiki";
-  version = "4.6.7";
+  version = "4.8.2";
 
   # The release archive contains the bundled PHP and JavaScript dependencies.
   src = fetchurl {
     url = "https://github.com/YesWiki/yeswiki/releases/download/v${finalAttrs.version}/yeswiki-v${finalAttrs.version}.zip";
-    hash = "sha256-QgF08amdCh4q3E3/wat4e/KhIWMtBTkFJzT3p5m61FU=";
+    hash = "sha256-fjmPFhNrbGnz2DKWr4NjZ1dYtT67CTrVgwJzNYOVXyI=";
   };
 
   nativeBuildInputs = [
