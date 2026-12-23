@@ -15,6 +15,8 @@
   # buildInputs
   openssl,
   rdkafka,
+  rust-jemalloc-sys-unprefixed,
+  zstd,
 
   versionCheckHook,
   nix-update-script,
@@ -136,6 +138,10 @@ rustPlatform.buildRustPackage rec {
   buildInputs = [
     openssl
     rdkafka
+    zstd
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+    rust-jemalloc-sys-unprefixed
   ];
 
   # the check phase requires linking with rocksdb which can be a problem since
