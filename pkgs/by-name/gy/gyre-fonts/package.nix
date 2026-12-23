@@ -2,26 +2,22 @@
   lib,
   stdenvNoCC,
   fetchzip,
+  installFonts,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "gyre-fonts";
-  version = "2.501";
+  version = "2.609";
 
   src = fetchzip {
-    url = "https://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg${
+    url = "https://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tex_gyre-otf-${
       lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-    }otf.zip";
-    hash = "sha256-mRPI/rDsx1vDVItG7h29I7VNPYqgSPqChXS6/gVgfNc=";
+    }-31_03_2026.zip";
+    stripRoot = false;
+    hash = "sha256-HptoQLWzzxinHL2DbO8dPealzCB/nvfCsXI9GXKKZso=";
   };
 
-  installPhase = ''
-    runHook preInstall
-
-    install -D --mode=444 --target-directory=$out/share/fonts/opentype *.otf
-
-    runHook postInstall
-  '';
+  nativeBuildInputs = [ installFonts ];
 
   meta = {
     description = "OpenType fonts from the Gyre project, suitable for use with (La)TeX";
