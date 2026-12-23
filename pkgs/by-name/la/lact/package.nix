@@ -1,7 +1,6 @@
 {
   lib,
   rustPlatform,
-  stdenv,
   fetchFromGitHub,
   pkg-config,
   wrapGAppsHook4,
@@ -13,8 +12,6 @@
   libadwaita,
   libdisplay-info,
   libdrm,
-  ocl-icd,
-  vulkan-loader,
   vulkan-tools,
   coreutils,
   systemdMinimal,
@@ -55,8 +52,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libadwaita
     libdisplay-info
     libdrm
-    ocl-icd
-    vulkan-loader
     vulkan-tools
     hwdata
     fuse3
@@ -71,21 +66,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=tests::apply_settings"
   ];
 
-  # we do this here so that the binary is usable during integration tests
-  env.RUSTFLAGS = lib.optionalString stdenv.targetPlatform.isElf (
-    lib.concatStringsSep " " [
-      "-C link-arg=-Wl,-rpath,${
-        lib.makeLibraryPath [
-          vulkan-loader
-          libdrm
-          ocl-icd
-        ]
-      }"
-      "-C link-arg=-Wl,--add-needed,${vulkan-loader}/lib/libvulkan.so"
-      "-C link-arg=-Wl,--add-needed,${libdrm}/lib/libdrm.so"
-      "-C link-arg=-Wl,--add-needed,${ocl-icd}/lib/libOpenCL.so"
-    ]
-  );
+  # dlopen'd
+  env.RUSTFLAGS = "-C link-args=-Wl,--push-state,--no-as-needed,-ldrm,--pop-state";
 
   postPatch = ''
     substituteInPlace lact-daemon/src/server/handler.rs \
@@ -124,20 +106,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --prefix PATH : "${lib.makeBinPath [ vulkan-tools ]}"
       --prefix XDG_DATA_DIRS : "${adwaita-icon-theme}/share"
     )
-  '';
-
-  postFixup = lib.optionalString stdenv.targetPlatform.isElf ''
-    patchelf $out/bin/.lact-wrapped \
-    --add-needed libvulkan.so \
-    --add-needed libdrm.so \
-    --add-needed libOpenCL.so \
-    --add-rpath ${
-      lib.makeLibraryPath [
-        vulkan-loader
-        libdrm
-        ocl-icd
-      ]
-    }
   '';
 
   passthru.updateScript = nix-update-script { };
