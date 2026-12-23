@@ -11,7 +11,7 @@
 
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "s-tui";
-  version = "1.5.0";
+  version = "1.5.1";
   pyproject = true;
 
   build-system = with python3Packages; [ setuptools ];
@@ -20,7 +20,7 @@ python3Packages.buildPythonPackage (finalAttrs: {
     owner = "amanusk";
     repo = "s-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mxYnmGPW6kPmhROda2k7L9oGt05tPdIPeX6JYeDjKJs=";
+    hash = "sha256-HSt8/jLP8T2fRJt+FSnmudly4JC2v2TgJ3l3PJWuczw=";
   };
 
   dependencies = [
