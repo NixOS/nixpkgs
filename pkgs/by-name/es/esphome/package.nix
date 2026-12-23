@@ -21,14 +21,14 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "esphome";
-  version = "2026.12.1";
+  version = "2026.12.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "esphome";
     tag = finalAttrs.version;
-    hash = "sha256-lCM/ENlw7ti8j0NgpowTOXdKS6liehWdOk6tz24F6UQ=";
+    hash = "sha256-Ek8AM5n6SV/ZkXChkf2jGczOFxulA4hKs9/W5dPnXoA=";
   };
 
   patches = [
@@ -195,6 +195,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # OSError: No username set in the environment
     "tests/unit_tests/test_main.py::test_check_permissions_unreadable_port"
+    # runs dirname without PATH, and the sandbox hides /usr/bin
+    "tests/unit_tests/test_platformio_pch_script.py::test_pch_script_gcc10_wrapper_starts_the_real_cc1plus"
   ];
 
   passthru = {
