@@ -14,7 +14,6 @@
   gtk3,
   gtksourceview4,
   gtkspell3,
-  libcryptui,
   libxml2,
   meson,
   ninja,
@@ -25,11 +24,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "almanah";
-  version = "0.12.4";
+  version = "0.13.0";
 
   src = fetchurl {
     url = "mirror://gnome/sources/almanah/${lib.versions.majorMinor finalAttrs.version}/almanah-${finalAttrs.version}.tar.xz";
-    sha256 = "DywW6Gkohf0lrX3Mw/UawrS4h2JOaOfqH2SulHkxlFI=";
+    sha256 = "59pf+lkKoL0Mel0wSMdcWC9us71iGmvYyBQ5VXNTrPs=";
   };
 
   nativeBuildInputs = [
@@ -52,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     gtksourceview4
     gtkspell3
-    libcryptui
     sqlite
   ];
 
