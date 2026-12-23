@@ -7,7 +7,6 @@
   adwaita-icon-theme,
   bashNonInteractive,
   clinfo,
-  gdk-pixbuf,
   gtk4,
   libadwaita,
   libdisplay-info,
@@ -18,13 +17,16 @@
   nix-update-script,
   nixosTests,
   hwdata,
-  fuse3,
   autoAddDriverRunpath,
+  versionCheckHook,
+  writeShellScript,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lact";
   version = "0.10.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ilya-zlobintsev";
@@ -47,14 +49,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    gdk-pixbuf
     gtk4
     libadwaita
     libdisplay-info
     libdrm
-    vulkan-tools
-    hwdata
-    fuse3
   ];
 
   preBuild = ''
@@ -103,19 +101,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   preFixup = ''
     gappsWrapperArgs+=(
-      --prefix PATH : "${lib.makeBinPath [ vulkan-tools ]}"
       --prefix XDG_DATA_DIRS : "${adwaita-icon-theme}/share"
     )
   '';
 
-  passthru.updateScript = nix-update-script { };
-  passthru.tests = {
-    inherit (nixosTests) lact;
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  versionCheckProgram = writeShellScript "lact-version-check" ''
+    "$1" cli --version
+  '';
+
+  versionCheckProgramArg = "${placeholder "out"}/bin/lact";
+
+  passthru = {
+    tests = { inherit (nixosTests) lact; };
+    updateScript = nix-update-script { };
   };
 
   meta = {
-    description = "Linux GPU Configuration Tool for AMD and NVIDIA";
+    description = "Linux GPU configuration and monitoring tool";
     homepage = "https://github.com/ilya-zlobintsev/LACT";
+    changelog = "https://github.com/ilya-zlobintsev/LACT/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       atemu
