@@ -7,18 +7,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "google-alloydb-auth-proxy";
-  version = "1.18.0";
+  version = "1.19.0";
 
   src = fetchFromGitHub {
     owner = "GoogleCloudPlatform";
     repo = "alloydb-auth-proxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I2hJRLojlj2pp6C3emD3WtemrMGIBd5XPXVw2dFqDoQ=";
+    hash = "sha256-PGD5fw8I+JUQOPhQoItnEoi9wKt2ZgEjP4ouiVvG7Cw=";
   };
 
   subPackages = [ "." ];
 
-  vendorHash = "sha256-k2W3iQMxLXwNPSRg6DJ8dnS8ni2CJh+XeRlCEcF1Wwk=";
+  vendorHash = "sha256-wseA8P2bI7NGWilZS810/ow1QEihuZu4qbr4OUZwlX8=";
 
   checkFlags = [
     "-short"
