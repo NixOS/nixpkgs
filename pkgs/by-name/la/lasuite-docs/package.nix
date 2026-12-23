@@ -177,5 +177,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ];
     mainProgram = "docs";
     platforms = lib.platforms.linux;
+    knownVulnerabilities = [ "CVE-2026-156297" ];
   };
 })
