@@ -12,18 +12,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "age-plugin-tpm";
-  version = "1.0.1";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "Foxboron";
     repo = "age-plugin-tpm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1BHVQY8ZexwdjchQiG8aQMEPukq/3ez+QYY1X67DgPc=";
+    hash = "sha256-3z0B9OPdu+/MNoTimNwi1CX5p95iQMY7RjC6fTn+X4U=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-CbgDGyVQ9MTYCe56M1VzMnap5P6Y9p4jnK8tyr3zh20=";
+  vendorHash = "sha256-re50EXPfP9pTR8w/4XJ58wWtzMuVBtjf3sHxyt8+UTM=";
 
   nativeCheckInputs = [
     age
@@ -57,6 +57,5 @@ buildGoModule (finalAttrs: {
     maintainers = with lib.maintainers; [
       sgo
     ];
-    broken = lib.versionAtLeast age.version "1.4"; # https://github.com/Foxboron/age-plugin-tpm/issues/51
   };
 })
