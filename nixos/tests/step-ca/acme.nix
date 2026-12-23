@@ -1,12 +1,6 @@
 { pkgs, ... }:
 let
-  test-certificates = pkgs.runCommandLocal "test-certificates" { } ''
-    mkdir -p $out
-    echo insecure-root-password > $out/root-password-file
-    echo insecure-intermediate-password > $out/intermediate-password-file
-    ${pkgs.step-cli}/bin/step certificate create "Example Root CA" $out/root_ca.crt $out/root_ca.key --password-file=$out/root-password-file --profile root-ca
-    ${pkgs.step-cli}/bin/step certificate create "Example Intermediate CA 1" $out/intermediate_ca.crt $out/intermediate_ca.key --password-file=$out/intermediate-password-file --ca-password-file=$out/root-password-file --profile intermediate-ca --ca $out/root_ca.crt --ca-key $out/root_ca.key
-  '';
+  snakeoilCerts = import ./snakeoil-certs/snakeoil-certs.nix;
 in
 {
   name = "step-ca";
@@ -14,7 +8,7 @@ in
     caserver =
       { config, pkgs, ... }:
       {
-        environment.etc.password-file.source = "${test-certificates}/intermediate-password-file";
+        environment.etc.password-file.source = snakeoilCerts.intermediate.password;
         services.step-ca = {
           enable = true;
           address = "[::]";
@@ -23,9 +17,9 @@ in
           intermediatePasswordFile = "/etc/${config.environment.etc.password-file.target}";
           settings = {
             dnsNames = [ "caserver" ];
-            root = "${test-certificates}/root_ca.crt";
-            crt = "${test-certificates}/intermediate_ca.crt";
-            key = "${test-certificates}/intermediate_ca.key";
+            root = snakeoilCerts.root.cert;
+            crt = snakeoilCerts.intermediate.cert;
+            key = snakeoilCerts.intermediate.key;
             db = {
               type = "badger";
               dataSource = "/var/lib/step-ca/db";
@@ -49,7 +43,7 @@ in
         security.acme.defaults.email = "root@example.org";
         security.acme.acceptTerms = true;
 
-        security.pki.certificateFiles = [ "${test-certificates}/root_ca.crt" ];
+        security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
 
         networking.firewall.allowedTCPPorts = [
           80
@@ -70,7 +64,7 @@ in
     caclientcaddy =
       { config, pkgs, ... }:
       {
-        security.pki.certificateFiles = [ "${test-certificates}/root_ca.crt" ];
+        security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
 
         networking.firewall.allowedTCPPorts = [
           80
@@ -99,7 +93,7 @@ in
             email = "root@example.org";
           };
         };
-        security.pki.certificateFiles = [ "${test-certificates}/root_ca.crt" ];
+        security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
 
         networking.firewall.allowedTCPPorts = [
           80
@@ -126,7 +120,7 @@ in
     catester =
       { config, pkgs, ... }:
       {
-        security.pki.certificateFiles = [ "${test-certificates}/root_ca.crt" ];
+        security.pki.certificateFiles = [ snakeoilCerts.root.cert ];
       };
   };
 
