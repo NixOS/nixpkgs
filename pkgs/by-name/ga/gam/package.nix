@@ -7,6 +7,8 @@
   nix-update-script,
   _experimental-update-script-combinators,
   cacert,
+  versionCheckHook,
+  writableTmpDirAsHomeHook,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
@@ -71,6 +73,15 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "--run"
     "export GAMDRIVEDIR=\"$PWD\""
   ];
+
+  nativeCheckInputs = [
+    versionCheckHook
+    writableTmpDirAsHomeHook
+  ];
+
+  # Unlike "version", this also checks that the certificate file exists.
+  versionCheckProgramArg = "help";
+  versionCheckKeepEnvironment = [ "HOME" ];
 
   pythonImportsCheck = [ "gam" ];
 
