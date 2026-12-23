@@ -14,7 +14,7 @@
   asciidoc,
   xmlto,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     xmlto
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
   ];
   buildInputs = [
     libconfuse

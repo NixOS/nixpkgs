@@ -9,7 +9,7 @@
   gobject-introspection,
   vala,
   gtk-doc,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_43,
   gtk3,
   gnome-desktop,
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     vala
     libxml2
     gtk-doc
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_43
   ];
   buildInputs = [

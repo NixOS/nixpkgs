@@ -9,7 +9,7 @@
   libxslt,
   findXMLCatalogs,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   libmnl,
   libnftnl,
   libpcap,
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     flex
     asciidoc
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     findXMLCatalogs
     libxslt
   ]

@@ -5,7 +5,7 @@
   ninja,
   fetchurl,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_43,
   gettext,
   makeBinaryWrapper,
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     makeBinaryWrapper
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_43
     gettext
   ];

@@ -2,7 +2,7 @@
   stdenv,
   lib,
   fetchzip,
-  docbook_xsl,
+  docbook-xsl-nons,
   gtk-doc,
   pkg-config,
   xz,
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     meson
     ninja
-    docbook_xsl
+    docbook-xsl-nons
     pkg-config
 
     scdoc # for the man pages

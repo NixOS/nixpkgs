@@ -6,7 +6,7 @@
   cmake,
   extra-cmake-modules,
   docbook_xml_dtd_45,
-  docbook_xsl_ns,
+  docbook-xsl-ns,
   karchive,
   ki18n,
   qtbase,
@@ -51,7 +51,7 @@ mkDerivation {
   ];
   cmakeFlags = [
     "-DDocBookXML4_DTD_DIR=${docbook_xml_dtd_45}/xml/dtd/docbook"
-    "-DDocBookXSL_DIR=${docbook_xsl_ns}/xml/xsl/docbook"
+    "-DDocBookXSL_DIR=${docbook-xsl-ns}/xml/xsl/docbook"
   ];
   postFixup = ''
     moveToOutput "share/doc" "$dev"

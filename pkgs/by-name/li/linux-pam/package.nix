@@ -21,7 +21,7 @@
   libselinux,
   w3m-batch,
   findXMLCatalogs,
-  docbook_xsl_ns,
+  docbook-xsl-ns,
   withLogind ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
   withAudit ?
     lib.meta.availableOn stdenv.hostPlatform audit
@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxml2
     w3m-batch
     findXMLCatalogs
-    docbook_xsl_ns
+    docbook-xsl-ns
     docbook5
   ];
 
