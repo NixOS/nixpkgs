@@ -3,7 +3,6 @@
   coreutils,
   fetchFromGitHub,
   fetchpatch,
-  fetchPypi,
   python3Packages,
   unrar,
   _7zz,
@@ -13,9 +12,6 @@
 }:
 
 let
-  sabctoolsVersion = "10.5.0";
-  sabctoolsHash = "sha256-9j0+kY8Quz+4A+e4naw+Srh+KNbVGid4hrCov8M/msE=";
-
   path = lib.makeBinPath [
     coreutils
     unrar
@@ -71,15 +67,7 @@ python3Packages.buildPythonApplication rec {
     rarfile
     rebulk
     requests
-    # sabnzbd requires a specific version of sabctools
-    (sabctools.overridePythonAttrs (_: {
-      version = sabctoolsVersion;
-      src = fetchPypi {
-        pname = "sabctools";
-        version = sabctoolsVersion;
-        hash = sabctoolsHash;
-      };
-    }))
+    sabctools
     six
     starlette
     uvicorn
