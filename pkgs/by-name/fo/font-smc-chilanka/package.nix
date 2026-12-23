@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ installFonts ];
 
   meta = {
-    description = "Chilanka is a Malayalam handwriting style font designed by Santhosh Thottingal. It follows the common style one can see in everyday handwriting of Malayalam. It has a comprehensive Malayalam glyph set that contains most of the unique Malayalam conjuncts. Maintained by SMC";
+    description = "Chilanka is a Malayalam handwriting style font designed by Santhosh Thottingal";
     homepage = "https://smc.org.in/fonts/chilanka";
     license = lib.licenses.ofl;
     platforms = lib.platforms.all;
