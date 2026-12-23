@@ -4925,7 +4925,7 @@ with pkgs;
 
   inherit (cosmopolitan) cosmocc;
 
-  ustream-ssl = callPackage ../development/libraries/ustream-ssl { ssl_implementation = openssl; };
+  ustream-ssl = callPackage ../development/libraries/ustream-ssl { };
 
   # Make bdb5 the default as it is the last release under the custom
   # bsd-like license
