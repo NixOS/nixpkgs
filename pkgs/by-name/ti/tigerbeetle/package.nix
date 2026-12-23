@@ -10,14 +10,14 @@ let
   platform =
     if stdenvNoCC.hostPlatform.isDarwin then "universal-macos" else stdenvNoCC.hostPlatform.system;
   hash = builtins.getAttr platform {
-    "universal-macos" = "sha256-hxihOi+u/eBV3v94q0X9coy0YreMp82cqxH6Fng8igs=";
-    "x86_64-linux" = "sha256-N2R2LQtsT5P7DidJDIsWyQoLrW7id8PC8zZ4BN86APk=";
-    "aarch64-linux" = "sha256-uQ18hACcjqLKDny63o1rlreZRY3Pp8njxGFFbbg/nXI=";
+    "universal-macos" = "sha256-jtQ6W6AugFKx90LQrFkXLMhutcRCx1Qf/4Yp+VQmgWo=";
+    "x86_64-linux" = "sha256-ljjJH8Ktv9ZRFPUonodCa47jDrEKgmSnRa9Megprdss=";
+    "aarch64-linux" = "sha256-kV6tms7VaTlRjlKHRUzcMJGwLA/vW1cSL9/ogJN8W2Y=";
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tigerbeetle";
-  version = "0.18.1";
+  version = "0.18.2";
 
   src = fetchzip {
     url = "https://github.com/tigerbeetle/tigerbeetle/releases/download/${finalAttrs.version}/tigerbeetle-${platform}.zip";
