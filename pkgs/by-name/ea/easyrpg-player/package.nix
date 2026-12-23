@@ -27,6 +27,7 @@
   pixman,
   pkg-config,
   sdl3,
+  soundfont-fluid,
   speexdsp,
   versionCheckHook,
   wildmidi,
@@ -48,6 +49,14 @@ stdenv.mkDerivation (finalAttrs: {
     # shared with libretro.easyrpg
     fetchSubmodules = true;
   };
+
+  postPatch = ''
+    substituteInPlace src/decoder_fluidsynth.cpp \
+      --replace-fail "/usr/share/soundfonts" "${soundfont-fluid}/share/soundfonts" \
+      --replace-fail "FluidR3_GM.sf2" "FluidR3_GM2-2.sf2"
+    substituteInPlace src/decoder_wildmidi.cpp \
+      --replace-fail "/etc/wildmidi/wildmidi.cfg" "${wildmidi}/etc/wildmidi/wildmidi.cfg"
+  '';
 
   nativeBuildInputs = [
     asciidoctor
