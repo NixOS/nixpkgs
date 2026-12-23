@@ -4,6 +4,7 @@
   fetchFromGitHub,
   installShellFiles,
   installAgentSkills,
+  coreutils,
   git,
   testers,
   d2,
@@ -19,6 +20,11 @@ buildGo127Module (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-Ct+8Qnwj9jgkpDDGYW+h/6G12vCaZdHWBfyCcSLebIo=";
   };
+
+  postPatch = ''
+    substituteInPlace internal/d2cli/video_encoder_test.go \
+      --replace-fail 'exec /bin/sleep ' 'exec ${lib.getExe' coreutils "sleep"} '
+  '';
 
   # d2renderers/d2raster's TestRasterPackageHasNoIOCapabilities shells out to
   # `go list -mod=readonly -deps`, which bypasses the vendor directory and needs
