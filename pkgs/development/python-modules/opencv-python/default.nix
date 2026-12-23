@@ -9,6 +9,6 @@ mkPythonMetaPackage {
   dependencies = [ opencv4 ];
   optional-dependencies = opencv4.optional-dependencies or { };
   meta = {
-    inherit (opencv4.meta) description homepage;
+    inherit (opencv4.meta) description homepage license;
   };
 }
