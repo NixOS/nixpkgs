@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchFromGitHub,
+  gitMinimal,
   makeBinaryWrapper,
   patchelf,
   llvmPackages,
@@ -37,8 +38,10 @@ let
   };
 
   # Blood compiles through Clang and links with lld. The nixpkgs Clang
-  # wrapper lets the linker find libc and the CRT objects.
+  # wrapper lets the linker find libc and the CRT objects. `blood pkg`
+  # fetches packages with Git.
   toolchainPath = lib.makeBinPath [
+    gitMinimal
     llvmPackages.clang
     llvmPackages.lld
   ];
