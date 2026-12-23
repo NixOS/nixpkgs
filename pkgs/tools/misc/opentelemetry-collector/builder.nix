@@ -28,7 +28,7 @@ buildGoModule rec {
 
   # Some tests download new dependencies for a modified go.mod. Nix doesn't allow network access so skipping.
   checkFlags = [
-    "-skip TestGenerateAndCompile|TestReplaceStatementsAreComplete|TestVersioning|TestRunInit"
+    "-skip=TestGenerateAndCompile|TestReplaceStatementsAreComplete|TestVersioning|TestRunInit"
   ];
 
   passthru.updateScript = ./update.sh;
@@ -37,6 +37,8 @@ buildGoModule rec {
   postInstall = ''
     mv $out/bin/builder $out/bin/ocb
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "OpenTelemetry Collector";
