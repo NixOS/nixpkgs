@@ -35,7 +35,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "easyrpg-player";
-  version = "0.8.1.1";
+  version = "0.8.2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -44,7 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "EasyRPG";
     repo = "Player";
     tag = finalAttrs.version;
-    hash = "sha256-fYSpFhqETkQhRK1/Uws0fWWdCr35+1J4vCPX9ZiQ3ZA=";
+    hash = "sha256-9bjL+agKXn6zYkJY6keXQJcxF6hzgSfGvYy9T+hBo0E=";
+    fetchSubmodules = true;
   };
 
   nativeBuildInputs = [
@@ -81,8 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "PLAYER_ENABLE_TESTS" finalAttrs.doCheck)
-    # TODO: remove the below once SDL3 becomes default next major release
-    (lib.cmakeFeature "PLAYER_TARGET_PLATFORM" "SDL3")
     # Defaults to the build date, which is always 1980-01-01 in the sandbox
     (lib.cmakeFeature "PLAYER_VERSION_APPEND" "")
   ];

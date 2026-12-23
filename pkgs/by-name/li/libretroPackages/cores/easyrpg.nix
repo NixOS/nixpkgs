@@ -31,13 +31,13 @@
 mkLibretroCore rec {
   core = "easyrpg";
   # liblcf needs to be updated before this.
-  version = "0.8.1.1";
+  version = "0.8.2";
 
   src = fetchFromGitHub {
     owner = "EasyRPG";
     repo = "Player";
     rev = version;
-    hash = "sha256-2a8IdYP6Suc8a+Np5G+xoNzuPxkk9gAgR+sjdKUf89M=";
+    hash = "sha256-9bjL+agKXn6zYkJY6keXQJcxF6hzgSfGvYy9T+hBo0E=";
     fetchSubmodules = true;
   };
 
