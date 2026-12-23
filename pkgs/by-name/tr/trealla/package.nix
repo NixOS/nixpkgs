@@ -24,13 +24,13 @@ assert lib.elem lineEditingLibrary [
 ];
 stdenv.mkDerivation (finalAttrs: {
   pname = "trealla";
-  version = "4.1.2";
+  version = "4.2.10";
 
   src = fetchFromGitHub {
     owner = "trealla-prolog";
     repo = "trealla-prolog";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-wa+czIR1PQysXHeH0vDhMfJ0IsmhKracXSfXySkHMiU=";
+    hash = "sha256-pzT2BA7Rgt3blCWA2SdYIr7frE5qHY+jFSD/hQLO+CU=";
   };
 
   postPatch = ''
