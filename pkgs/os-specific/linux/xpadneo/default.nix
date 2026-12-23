@@ -6,6 +6,7 @@
   kernelModuleMakeFlags,
   nixosTests,
   nix-update-script,
+  udevCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -35,6 +36,13 @@ stdenv.mkDerivation (finalAttrs: {
   buildFlags = [ "modules" ];
   installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
   installTargets = [ "modules_install" ];
+
+  postInstall = ''
+    install -Dm644 ../etc-udev-rules.d/*.rules -t $out/lib/udev/rules.d
+  '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ udevCheckHook ];
 
   passthru = {
     tests.xpadneo = nixosTests.xpadneo;
