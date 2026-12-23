@@ -6,7 +6,7 @@
   pkg-config,
   xmlto,
   docbook2x,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_412,
 }:
 
@@ -25,7 +25,7 @@ stdenv.mkDerivation {
     pkg-config
     xmlto
     docbook2x
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_412
   ];
 

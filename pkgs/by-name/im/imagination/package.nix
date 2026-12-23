@@ -3,7 +3,7 @@
   stdenv,
   fetchurl,
   autoreconfHook,
-  docbook_xsl,
+  docbook-xsl-nons,
   ffmpeg-full,
   glib,
   gtk3,
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     autoreconfHook
-    docbook_xsl
+    docbook-xsl-nons
     intltool
     libxslt
     pkg-config

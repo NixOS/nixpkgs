@@ -4,7 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   libtool,
   libxslt,
   pkg-config,
@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libtool
     libxslt
     pkg-config
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace docs/Makefile.am \
       --replace-fail 'http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl' \
-                     '${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl'
+                     '${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl'
     substituteInPlace docs/*.xml \
       --replace-fail 'http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd' \
                      '${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd'

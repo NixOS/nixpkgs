@@ -2,7 +2,7 @@
   stdenv,
   lib,
   fetchFromGitLab,
-  docbook_xsl,
+  docbook-xsl-nons,
   glib,
   libxslt,
   meson,
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   nativeBuildInputs = [
-    docbook_xsl
+    docbook-xsl-nons
     glib # glib-genmarshal
     libxslt # xsltproc
     meson

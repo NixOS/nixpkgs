@@ -15,7 +15,7 @@
   gnome-shell,
   dbus,
   xmlto,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   libxslt,
   gettext,
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     xmlto
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     dbus # for DTD
     wrapGAppsNoGuiHook

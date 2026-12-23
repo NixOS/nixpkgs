@@ -7356,10 +7356,6 @@ with pkgs;
     docbook-xsl-ns
     ;
 
-  # TODO: move this to aliases
-  docbook_xsl = docbook-xsl-nons;
-  docbook_xsl_ns = docbook-xsl-ns;
-
   documentation-highlighter = callPackage ../misc/documentation-highlighter { };
 
   moeli = eduli;

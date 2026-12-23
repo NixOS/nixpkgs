@@ -4,7 +4,7 @@
   fetchurl,
   cmake,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   doxygen,
   graphviz-nox,
   pkg-config,
@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
     cmake
     docbook_xml_dtd_45
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     doxygen
     graphviz-nox
     pkg-config
