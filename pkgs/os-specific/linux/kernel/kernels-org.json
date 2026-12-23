@@ -20,13 +20,13 @@
         "lts": true
     },
     "6.18": {
-        "version": "6.18.70",
-        "hash": "sha256-kiJhgLKuu5KlDnGEL4TZTQMqxbvKOK27n9l13eukwxw=",
+        "version": "6.18.71",
+        "hash": "sha256-0RyBFHxixeeUl6WyHFPhV8x2/8p2i2d/UthDNmSJZTY=",
         "lts": true
     },
     "7.3": {
-        "version": "7.3.10",
-        "hash": "sha256-QtDpenVz83e5jzcraaccTnVRyWlJN5FxNPB21JYQMKE=",
+        "version": "7.3.11",
+        "hash": "sha256-gROyLUDzuXEoPhNOXGZrOtfzh02cHpu8A1bKP/bPxl4=",
         "lts": false
     },
     "7.4": {
