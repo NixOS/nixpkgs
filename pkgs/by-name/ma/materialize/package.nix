@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  fetchpatch2,
   rustPlatform,
   fetchFromGitHub,
   protobuf,
@@ -110,6 +111,16 @@ rustPlatform.buildRustPackage rec {
       --replace-fail _Materialize root
     substituteInPlace ./src/catalog/build.rs \
       --replace-fail '&[ ' '&["."'
+
+    # ethnum < 1.5.3 fails to build with newer rustc, where TryFromIntError is
+    # no longer zero-sized
+    patch -p1 -d "$cargoDepsCopy/source-registry-0/ethnum-1.3.0" < ${
+      fetchpatch2 {
+        name = "ethnum-tryfrominterror-size.patch";
+        url = "https://github.com/nlordell/ethnum-rs/commit/87e3457c095c98fcac554548ee80f56e0cfb80ae.patch?full_index=1";
+        hash = "sha256-xG3RQg2vF+XW9IiYWaNyOF39WipSeoZGrygsOJ3XgIs=";
+      }
+    }
   '';
 
   env = {
