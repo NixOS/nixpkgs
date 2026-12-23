@@ -1,0 +1,15 @@
+diff --git a/code/sys/sys_unix.c b/code/sys/sys_unix.c
+index 2ed5f1b0f28..7a3e19156d6 100644
+--- a/code/sys/sys_unix.c
++++ b/code/sys/sys_unix.c
+@@ -431,7 +431,9 @@ static qboolean Sys_ShouldUseLegacyHomePath(void)
+ 			return !Sys_MigrateToXDG( );
+ 
+ 		// Guard against asking again in future
+-		fclose( fopen( migrationRefusedPath, "w" ) );
++		FILE *migrationRefused = fopen( migrationRefusedPath, "w" );
++		if( migrationRefused )
++			fclose( migrationRefused );
+ 	}
+ 
+ 	return qtrue;

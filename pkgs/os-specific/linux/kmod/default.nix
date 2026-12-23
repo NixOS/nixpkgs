@@ -7,7 +7,7 @@
   automake,
   docbook_xml_dtd_42,
   docbook_xml_dtd_43,
-  docbook_xsl,
+  docbook-xsl-nons,
   gtk-doc,
   libtool,
   pkg-config,
@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoconf
     automake
-    docbook_xsl
+    docbook-xsl-nons
     libtool
     libxslt
     pkg-config

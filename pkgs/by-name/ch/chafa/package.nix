@@ -15,7 +15,7 @@
   libxslt,
   libxml2,
   docbook_xml_dtd_412,
-  docbook_xsl,
+  docbook-xsl-nons,
   glib,
   pkgConfigCheckHook,
 }:
@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     libxml2
     docbook_xml_dtd_412
-    docbook_xsl
+    docbook-xsl-nons
     installShellFiles
   ];
 

@@ -6,7 +6,7 @@
   nixosTests,
 
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   gettext,
   libxml2,
   libxslt,
@@ -97,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     gettext
     libxml2
     libxslt

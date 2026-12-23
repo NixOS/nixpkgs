@@ -26,7 +26,7 @@
 
 let
   inherit (stdenv.hostPlatform) isStatic isDarwin extensions;
-  isCross = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+  isCross = stdenv.buildPlatform != stdenv.hostPlatform;
   libName = "libperfetto${if isStatic then ".a" else extensions.sharedLibrary}";
 
   # Required for both the SDK and tools output:

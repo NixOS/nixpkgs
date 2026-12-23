@@ -36,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-q30yY4aKriB1rmJ3wnUXzbzf/Ba4aiW0/rtYW4/CCGY=";
   };
 
+  # https://github.com/ioquake/ioq3/pull/898
+  patches = [ ./fix-readonly-home-crash.patch ];
+
   nativeBuildInputs = [
     bc
     cmake
