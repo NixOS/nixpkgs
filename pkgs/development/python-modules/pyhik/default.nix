@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyhik";
-  version = "0.5.0";
+  version = "0.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mezz64";
     repo = "pyHik";
     tag = finalAttrs.version;
-    hash = "sha256-TYBrP2CoXb41AaIhhRBA0fZvim9CWkv5ZyldSS7GH+s=";
+    hash = "sha256-pMoFRloLoiidi9muFpkHTE+bLMIhZSCFoDZSO1CKGR8=";
   };
 
   build-system = [
