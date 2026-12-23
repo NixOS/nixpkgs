@@ -97,6 +97,16 @@ in
         for available parameters and their values.
       '';
     };
+
+    udevRules.enable = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      example = false;
+      description = ''
+        Whether to install the udev rules of xpadneo. They hide the raw HID device
+        of supported controllers, because programs such as Steam misread it.
+      '';
+    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -126,6 +136,8 @@ in
     };
 
     hardware.bluetooth.enable = true;
+
+    services.udev.packages = lib.mkIf cfg.udevRules.enable [ config.boot.kernelPackages.xpadneo ];
   };
 
   meta = {
