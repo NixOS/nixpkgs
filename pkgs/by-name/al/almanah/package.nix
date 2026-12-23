@@ -73,6 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://gitlab.gnome.org/GNOME/almanah";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.unix;
-    teams = [ lib.teams.gnome ];
+    maintainers = with lib.maintainers; [ jtojnar ];
   };
 })
