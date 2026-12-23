@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   gpu = "1002:744C-1DA2:E471-0000:03:00.0";
 in
@@ -14,6 +14,8 @@ in
     declarative =
       { pkgs, ... }:
       {
+        programs.gamemode.enable = true;
+
         services.lact = {
           enable = true;
           settings = {
@@ -72,5 +74,11 @@ in
           declarative.succeed("lact cli profile auto-switch disable")
           declarative.succeed("grep 'auto_switch_profiles: false' /etc/lact/config.yaml")
           declarative.succeed("lact cli profile auto-switch enable")
+
+      with subtest("profiles switch when gamemode is active"):
+          declarative.wait_for_unit("user@1000.service")
+          declarative.fail("lact cli profile get | grep gaming")
+          declarative.succeed("systemd-run --user --machine=alice@ --unit=game ${lib.getExe' pkgs.gamemode "gamemoderun"} ${lib.getExe' pkgs.coreutils "sleep"} infinity")
+          declarative.wait_until_succeeds("lact cli profile get | grep gaming", timeout=30)
     '';
 }
