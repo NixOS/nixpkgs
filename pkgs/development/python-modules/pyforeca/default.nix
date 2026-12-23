@@ -4,23 +4,20 @@
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
-  pythonOlder,
   pytest-asyncio,
   pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyforeca";
-  version = "0.4.1";
+  version = "0.5.0";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "foreca-dev";
     repo = "pyforeca";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-njOxGhr5EvwQyjjejjs9CTmDmKtRmwkqm853i7KkbQM=";
+    hash = "sha256-sGCyzQOr+1dFoyEDSLdmRnRZJj42UsTqfOKBq9ro2bo=";
   };
 
   build-system = [ hatchling ];
