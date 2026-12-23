@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "audiobookshelf-client";
-  version = "1.0.1";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "audiobookshelf";
     repo = "audiobookshelf-client-react";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AgS5IWV6s8KQGlZI/a+k9a+GHz8QaZ4YacbG/DaWBEs=";
+    hash = "sha256-LZHoo6Q93e2K+6heXYyYbwPG3Iaii+z/kJaj1gjNFt0=";
   };
 
   nativeBuildInputs = [
