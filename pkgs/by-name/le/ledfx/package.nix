@@ -19,6 +19,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   pythonRelaxDeps = true;
 
   pythonRemoveDeps = [
+    # aiosendspin 14 is not compatible with the app
+    "aiosendspin"
     # not packaged
     "rpi-ws281x"
     "xled"
@@ -66,7 +68,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     packaging
     samplerate-ledfx
     audio-hotplug
-    aiosendspin
     pyflac
     dbus-fast
   ];
