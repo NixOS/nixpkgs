@@ -430,6 +430,8 @@ self: super: with self; {
 
   aiokem = callPackage ../development/python-modules/aiokem { };
 
+  aiolibdatachannel = callPackage ../development/python-modules/aiolibdatachannel { };
+
   aiolibrenms = callPackage ../development/python-modules/aiolibrenms { };
 
   aiolibresync = callPackage ../development/python-modules/aiolibresync { };

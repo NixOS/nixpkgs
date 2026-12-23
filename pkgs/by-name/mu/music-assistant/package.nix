@@ -16,9 +16,6 @@
 let
   pythonPackages = python3Packages.overrideScope (
     final: prev: {
-      # TODO: package properly when no longer using a fork
-      aiolibdatachannel = final.callPackage ./aiolibdatachannel.nix { };
-
       fastmcp = final.fastmcp_4;
 
       fastmcp-slim = final.fastmcp-slim_4;
