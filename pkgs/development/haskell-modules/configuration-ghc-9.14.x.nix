@@ -108,10 +108,6 @@ with haskellLib;
   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_14_1_20251220;
   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_14_2_0;
 
-  # hlint does not support GHC 9.14 yet, it requires ghc-lib-parser 9.12
-  # https://github.com/ndmitchell/hlint/issues/1672
-  hlint = markBroken super.hlint;
-
   # hoogle only needs the hackage-revdeps library, which works with the
   # Cabal bundled with GHC. Its executables depend on cabal-install 3.18,
   # which uses a newer process than optparse-applicative, so drop them.
