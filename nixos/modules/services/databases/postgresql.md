@@ -15,6 +15,7 @@ PostgreSQL is an advanced, free, relational database.
 ## Configuring {#module-services-postgres-configuring}
 
 To enable PostgreSQL, add the following to your {file}`configuration.nix`:
+
 ```nix
 {
   services.postgresql.enable = true;
@@ -39,51 +40,39 @@ alice=>
 ```
 -->
 
-By default, PostgreSQL stores its databases in {file}`/var/lib/postgresql/$psqlSchema`. You can override this using [](#opt-services.postgresql.dataDir), e.g.
+By default, PostgreSQL stores its databases in {file}`/var/lib/postgresql/$psqlSchema`.
+You can override this using [](#opt-services.postgresql.dataDir), e.g.
+
 ```nix
 { services.postgresql.dataDir = "/data/postgresql"; }
 ```
 
 ## Initializing {#module-services-postgres-initializing}
 
-As of NixOS 24.05,
-`services.postgresql.ensureUsers.*.ensurePermissions` has been
-removed, after a change to default permissions in PostgreSQL 15
-invalidated most of its previous use cases:
+As of NixOS 24.05, `services.postgresql.ensureUsers.*.ensurePermissions` has been removed, after a change to default permissions in PostgreSQL 15 invalidated most of its previous use cases:
 
-- In psql < 15, `ALL PRIVILEGES` used to include `CREATE TABLE`, where
-  in psql >= 15 that would be a separate permission
+- In psql < 15, `ALL PRIVILEGES` used to include `CREATE TABLE`, where in psql >= 15 that would be a separate permission
 - psql >= 15 instead gives only the database owner create permissions
-- Even on psql < 15 (or databases migrated to >= 15), it is
-  recommended to manually assign permissions along these lines
+- Even on psql < 15 (or databases migrated to >= 15), it is recommended to manually assign permissions along these lines
   - <https://www.postgresql.org/docs/release/15.0/>
   - <https://www.postgresql.org/docs/15/ddl-schemas.html#DDL-SCHEMAS-PRIV>
 
 ### Assigning ownership {#module-services-postgres-initializing-ownership}
 
-Usually, the database owner should be a database user of the same
-name. This can be done with
-`services.postgresql.ensureUsers.*.ensureDBOwnership = true;`.
+Usually, the database owner should be a database user of the same name.
+This can be done with `services.postgresql.ensureUsers.*.ensureDBOwnership = true;`.
 
-If the database user name equals the connecting system user name,
-postgres by default will accept a passwordless connection via unix
-domain socket. This makes it possible to run many postgres-backed
-services without creating any database secrets at all.
+If the database user name equals the connecting system user name, postgres by default will accept a passwordless connection via unix domain socket.
+This makes it possible to run many postgres-backed services without creating any database secrets at all.
 
 ### Assigning extra permissions {#module-services-postgres-initializing-extra-permissions}
 
-For many cases, it will be enough to have the database user be the
-owner. Until `services.postgresql.ensureUsers.*.ensurePermissions` has
-been re-thought, if more users need access to the database, please use
-one of the following approaches:
+For many cases, it will be enough to have the database user be the owner.
+Until `services.postgresql.ensureUsers.*.ensurePermissions` has been re-thought, if more users need access to the database, please use one of the following approaches:
 
-**WARNING:** `services.postgresql.initialScript` is not recommended
-for `ensurePermissions` replacement, as that is *only run on first
-start of PostgreSQL*.
+**WARNING:** `services.postgresql.initialScript` is not recommended for `ensurePermissions` replacement, as that is *only run on first start of PostgreSQL*.
 
-**NOTE:** all of these methods may be obsoleted, when `ensure*` is
-reworked, but it is expected that they will stay viable for running
-database migrations.
+**NOTE:** all of these methods may be obsoleted, when `ensure*` is reworked, but it is expected that they will stay viable for running database migrations.
 
 **NOTE:** please make sure that any added migrations are idempotent (re-runnable).
 
@@ -106,6 +95,7 @@ database migrations.
 Make sure to run this service after `postgresql.target`, not `postgresql.service`.
 
 They differ in two aspects:
+
 - `postgresql.target` includes `postgresql-setup`, so users managed via `ensureUsers` are already created.
 - `postgresql.target` will wait until PostgreSQL is in read-write mode after restoring from backup, while `postgresql.service` will already be ready when PostgreSQL is still recovering in read-only mode.
 
@@ -171,15 +161,17 @@ The steps below demonstrate how to upgrade from an older version to `pkgs.postgr
 These instructions are also applicable to other versions.
 :::
 
-Major PostgreSQL upgrades require a downtime and a few imperative steps to be called. This is the case because
-each major version has some internal changes in the databases' state. Because of that,
-NixOS places the state into {file}`/var/lib/postgresql/$psqlSchema` where `$psqlSchema`
-can be obtained like this:
-```
+Major PostgreSQL upgrades require a downtime and a few imperative steps to be called.
+This is the case because each major version has some internal changes in the databases' state.
+Because of that, NixOS places the state into {file}`/var/lib/postgresql/$psqlSchema` where `$psqlSchema` can be obtained like this:
+
+```shellsession
 $ nix-instantiate --eval -A postgresql_15.psqlSchema
 "15"
 ```
+
 For an upgrade, a script like this can be used to simplify the process:
+
 ```nix
 {
   config,
@@ -225,35 +217,50 @@ For an upgrade, a script like this can be used to simplify the process:
 
 The upgrade process is:
 
-  1. Add the above to your {file}`configuration.nix` and rebuild. Alternatively, add that into a separate file and reference it in the `imports` list.
+  1. Add the above to your {file}`configuration.nix` and rebuild.
+     Alternatively, add that into a separate file and reference it in the `imports` list.
   2. Login as root (`sudo su -`).
-  3. Run `upgrade-pg-cluster`. This will stop the old postgresql cluster, initialize a new one and migrate the old one to the new one. You may supply arguments like `--jobs 4` and `--link` to speedup the migration process. See <https://www.postgresql.org/docs/current/pgupgrade.html> for details.
-  4. Change the postgresql package in NixOS configuration to the one you were upgrading to via [](#opt-services.postgresql.package). Rebuild NixOS. This should start the new postgres version using the upgraded data directory and all services you stopped during the upgrade.
+  3. Run `upgrade-pg-cluster`.
+     This will stop the old postgresql cluster, initialize a new one and migrate the old one to the new one
+     You may supply arguments like `--jobs 4` and `--link` to speedup the migration process.
+     See <https://www.postgresql.org/docs/current/pgupgrade.html> for details.
+  4. Change the postgresql package in NixOS configuration to the one you were upgrading to via [](#opt-services.postgresql.package).
+     Rebuild NixOS.
+     This should start the new postgres version using the upgraded data directory and all services you stopped during the upgrade.
   5. After the upgrade it's advisable to analyze the new cluster with the `vacuumdb` command printed by the upgrades script.
 
 ## Versioning and End-of-Life {#module-services-postgres-versioning}
 
-PostgreSQL's versioning policy is described [here](https://www.postgresql.org/support/versioning/). TLDR:
+PostgreSQL's versioning policy is described [here](https://www.postgresql.org/support/versioning/).
+TLDR:
 
 - Each major version is supported for 5 years.
 - Every three months there will be a new minor release, containing bug and security fixes.
-- For critical/security fixes there could be more minor releases in between. This happens *very* infrequently.
-- After five years, a final minor version is released. This usually happens in early November.
+- For critical/security fixes there could be more minor releases in between.
+  This happens *very* infrequently.
+- After five years, a final minor version is released.
+  This usually happens in early November.
 - After that a version is considered end-of-life (EOL).
 - Around February each year is the first time an EOL-release will not have received regular updates anymore.
 
-Technically, we'd not want to have EOL'ed packages in a stable NixOS release, which is to be supported until one month after the previous release. Thus, with NixOS' release schedule in May and November, the oldest PostgreSQL version in nixpkgs would have to be supported until December. It could be argued that a soon-to-be-EOL-ed version should thus be removed in May for the .05 release already. But since new security vulnerabilities are first disclosed in February of the following year, we agreed on keeping the oldest PostgreSQL major version around one more cycle in [#310580](https://github.com/NixOS/nixpkgs/pull/310580#discussion_r1597284693).
+Technically, we'd not want to have EOL'ed packages in a stable NixOS release, which is to be supported until one month after the previous release.
+Thus, with NixOS' release schedule in May and November, the oldest PostgreSQL version in nixpkgs would have to be supported until December.
+It could be argued that a soon-to-be-EOL-ed version should thus be removed in May for the .05 release already.
+But since new security vulnerabilities are first disclosed in February of the following year, we agreed on keeping the oldest PostgreSQL major version around one more cycle in [#310580](https://github.com/NixOS/nixpkgs/pull/310580#discussion_r1597284693).
 
 Thus, our release workflow is as follows:
 
-- In May, `nixpkgs` packages the beta release for an upcoming major version. This is packaged for nixos-unstable only and will not be part of any stable NixOS release.
+- In May, `nixpkgs` packages the beta release for an upcoming major version.
+  This is packaged for nixos-unstable only and will not be part of any stable NixOS release.
 - In September/October the new major version will be released, replacing the beta package in nixos-unstable.
 - In November the last minor version for the oldest major will be released.
 - Both the current stable .05 release and nixos-unstable should be updated to the latest minor that will usually be released in November.
-  - This is relevant for people who need to use this major for as long as possible. In that case its desirable to be able to pin nixpkgs to a commit that still has it, at the latest minor available.
+  - This is relevant for people who need to use this major for as long as possible
+    In that case its desirable to be able to pin nixpkgs to a commit that still has it, at the latest minor available.
 - In November, before branch-off for the .11 release and after the update to the latest minor, the EOL-ed major will be removed from nixos-unstable.
 
-This leaves a small gap of a couple of weeks after the latest minor release and the end of our support window for the .05 release, in which there could be an emergency release to other major versions of PostgreSQL - but not the oldest major we have in that branch. In that case: If we can't trivially patch the issue, we will mark the package/version as insecure **immediately**.
+This leaves a small gap of a couple of weeks after the latest minor release and the end of our support window for the .05 release, in which there could be an emergency release to other major versions of PostgreSQL - but not the oldest major we have in that branch
+In that case: If we can't trivially patch the issue, we will mark the package/version as insecure **immediately**.
 
 ## `pg_config` {#module-services-postgres-pg_config}
 
@@ -265,17 +272,16 @@ Also, `pg_config` is a shell-script that replicates the behavior of the upstream
 
 This approach is done for the following reasons:
 
-* By using a shell script, cross compilation of extensions is made easier.
+- By using a shell script, cross compilation of extensions is made easier.
 
-* The separation allowed a massive reduction of the runtime closure's size.
+- The separation allowed a massive reduction of the runtime closure's size.
   Any attempts to move `pg_config` into `$dev` resulted in brittle and more complex solutions
   (see commits [`0c47767`](https://github.com/NixOS/nixpkgs/commit/0c477676412564bd2d5dadc37cf245fe4259f4d9), [`435f51c`](https://github.com/NixOS/nixpkgs/commit/435f51c37faf74375134dfbd7c5a4560da2a9ea7)).
 
-* `pg_config` is only needed to build extensions or in some exceptions for building client libraries linking to `libpq.so`.
+- `pg_config` is only needed to build extensions or in some exceptions for building client libraries linking to `libpq.so`.
   If such a build works without `pg_config`, this is strictly preferable over adding `pg_config` to the build environment.
 
   With the current approach it's now explicit that this is needed.
-
 
 ## Options {#module-services-postgres-options}
 
@@ -283,7 +289,9 @@ A complete list of options for the PostgreSQL module may be found [here](#opt-se
 
 ## Plugins {#module-services-postgres-plugins}
 
-The collection of plugins for each PostgreSQL version can be accessed with `.pkgs`. For example, for the `pkgs.postgresql_15` package, its plugin collection is accessed by `pkgs.postgresql_15.pkgs`:
+The collection of plugins for each PostgreSQL version can be accessed with `.pkgs`
+For example, for the `pkgs.postgresql_15` package, its plugin collection is accessed by `pkgs.postgresql_15.pkgs`:
+
 ```ShellSession
 $ nix repl -f '<nixpkgs>'
 
@@ -301,6 +309,7 @@ postgresql_15.pkgs.pg_partman        postgresql_15.pkgs.pgroonga
 ```
 
 To add plugins via NixOS configuration, set `services.postgresql.extensions`:
+
 ```nix
 {
   services.postgresql.package = pkgs.postgresql_17;
@@ -312,7 +321,9 @@ To add plugins via NixOS configuration, set `services.postgresql.extensions`:
 }
 ```
 
-You can build a custom `postgresql-with-plugins` (to be used outside of NixOS) using the function `.withPackages`. For example, creating a custom PostgreSQL package in an overlay can look like this:
+You can build a custom `postgresql-with-plugins` (to be used outside of NixOS) using the function `.withPackages`
+For example, creating a custom PostgreSQL package in an overlay can look like this:
+
 ```nix
 self: super: {
   postgresql_custom = self.postgresql_17.withPackages (ps: [
@@ -323,6 +334,7 @@ self: super: {
 ```
 
 Here's a recipe on how to override a particular plugin through an overlay:
+
 ```nix
 self: super: {
   postgresql_15 = super.postgresql_15 // {
@@ -381,6 +393,7 @@ We can then build it with `callPackage`, for instance in a NixOS config:
     ];
 }
 ```
+
 Or to include it in a shell environment:
 
 ```nix
@@ -397,6 +410,7 @@ Or to include it in a shell environment:
 
 PostgreSQL ships the additional procedural languages PL/Perl, PL/Python and PL/Tcl as extensions.
 They are packaged as plugins and can be made available in the same way as external extensions:
+
 ```nix
 {
   services.postgresql.extensions =
@@ -411,6 +425,7 @@ They are packaged as plugins and can be made available in the same way as extern
 Each procedural language plugin provides a `.withPackages` helper to make language specific packages available at run-time.
 
 For example, to make `python3Packages.base58` available:
+
 ```nix
 {
   services.postgresql.extensions =
@@ -419,6 +434,7 @@ For example, to make `python3Packages.base58` available:
 ```
 
 This currently works for:
+
 - `plperl` by re-using `perl.withPackages`
 - `plpython3` by re-using `python3.withPackages`
 - `plr` by exposing `rPackages`
@@ -426,25 +442,20 @@ This currently works for:
 
 ## JIT (Just-In-Time compilation) {#module-services-postgres-jit}
 
-[JIT](https://www.postgresql.org/docs/current/jit-reason.html)-support in the PostgreSQL package
-is disabled by default because of the ~600MiB closure-size increase from the LLVM dependency. It
-can be optionally enabled in PostgreSQL with the following config option:
+[JIT](https://www.postgresql.org/docs/current/jit-reason.html)-support in the PostgreSQL package is disabled by default because of the ~600MiB closure-size increase from the LLVM dependency
+It can be optionally enabled in PostgreSQL with the following config option:
 
 ```nix
 { services.postgresql.enableJIT = true; }
 ```
 
-This makes sure that the [`jit`](https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-JIT)-setting
-is set to `on` and a PostgreSQL package with JIT enabled is used. Further tweaking of the JIT compiler, e.g. setting a different
-query cost threshold via [`jit_above_cost`](https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-JIT-ABOVE-COST)
-can be done manually via [`services.postgresql.settings`](#opt-services.postgresql.settings).
+This makes sure that the [`jit`](https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-JIT)-setting is set to `on` and a PostgreSQL package with JIT enabled is used
+Further tweaking of the JIT compiler, e.g. setting a different query cost threshold via [`jit_above_cost`](https://www.postgresql.org/docs/current/runtime-config-query.html#GUC-JIT-ABOVE-COST) can be done manually via [`services.postgresql.settings`](#opt-services.postgresql.settings).
 
-The attribute-names of JIT-enabled PostgreSQL packages are suffixed with `_jit`, i.e. for each `pkgs.postgresql`
-(and `pkgs.postgresql_<major>`) in `nixpkgs` there's also a `pkgs.postgresql_jit` (and `pkgs.postgresql_<major>_jit`).
+The attribute-names of JIT-enabled PostgreSQL packages are suffixed with `_jit`, i.e. for each `pkgs.postgresql` (and `pkgs.postgresql_<major>`) in `nixpkgs` there's also a `pkgs.postgresql_jit` (and `pkgs.postgresql_<major>_jit`).
 Alternatively, a JIT-enabled variant can be derived from a given `postgresql` package via `postgresql.withJIT`.
-This is also useful if it's not clear which attribute from `nixpkgs` was originally used (e.g. when working with
-[`config.services.postgresql.package`](#opt-services.postgresql.package) or if the package was modified via an
-overlay) since all modifications are propagated to `withJIT`. I.e.
+This is also useful if it's not clear which attribute from `nixpkgs` was originally used (e.g. when working with [`config.services.postgresql.package`](#opt-services.postgresql.package) or if the package was modified via an overlay) since all modifications are propagated to `withJIT`
+I.e.
 
 ```nix
 with import <nixpkgs> {
@@ -463,27 +474,25 @@ evaluates to `"foobar"`.
 
 ## Service hardening {#module-services-postgres-hardening}
 
-The service created by the [`postgresql`-module](#opt-services.postgresql.enable) uses
-several common hardening options from `systemd`, most notably:
+The service created by the [`postgresql`-module](#opt-services.postgresql.enable) uses several common hardening options from `systemd`, most notably:
 
-* Memory pages must not be both writable and executable (this only applies to non-JIT setups).
-* A system call filter (see {manpage}`systemd.exec(5)` for details on `@system-service`).
-* A stricter default UMask (`0027`).
-* Only sockets of type `AF_INET`/`AF_INET6`/`AF_NETLINK`/`AF_UNIX` allowed.
-* Restricted filesystem access (private `/tmp`, most of the file-system hierarchy is mounted read-only, only process directories in `/proc` that are owned by the same user).
-  * When using [`TABLESPACE`](https://www.postgresql.org/docs/current/manage-ag-tablespaces.html)s, make sure to add the filesystem paths to `ReadWritePaths` like this:
+- Memory pages must not be both writable and executable (this only applies to non-JIT setups).
+- A system call filter (see {manpage}`systemd.exec(5)` for details on `@system-service`).
+- A stricter default UMask (`0027`).
+- Only sockets of type `AF_INET`/`AF_INET6`/`AF_NETLINK`/`AF_UNIX` allowed.
+- Restricted filesystem access (private `/tmp`, most of the file-system hierarchy is mounted read-only, only process directories in `/proc` that are owned by the same user).
+  - When using [`TABLESPACE`](https://www.postgresql.org/docs/current/manage-ag-tablespaces.html)s, make sure to add the filesystem paths to `ReadWritePaths` like this:
+
     ```nix
     {
       systemd.services.postgresql.serviceConfig.ReadWritePaths = [ "/path/to/tablespace/location" ];
     }
     ```
 
-The NixOS module also contains necessary adjustments for extensions from `nixpkgs`,
-if these are enabled. If an extension or a postgresql feature from `nixpkgs` breaks
-with hardening, it's considered a bug.
+The NixOS module also contains necessary adjustments for extensions from `nixpkgs`, if these are enabled
+If an extension or a postgresql feature from `nixpkgs` breaks with hardening, it's considered a bug.
 
-When using extensions that are not packaged in `nixpkgs`, hardening adjustments may
-become necessary.
+When using extensions that are not packaged in `nixpkgs`, hardening adjustments may become necessary.
 
 ## `postgresql.service` vs `postgresql.target` {#module-services-postgresql-target-vs-service}
 
@@ -507,8 +516,8 @@ See also {manpage}`systemd.unit(5)`.
 
 It's also possible to wait for `postgresql.service` instead, however that has a slightly different meaning:
 
-* `postgresql.service` is `active` if the database is __at least__ in read-only mode.
-* `postgresql.target` is `active` if the database is either in __read-write__ mode or a standby server.
+- `postgresql.service` is `active` if the database is **at least** in read-only mode.
+- `postgresql.target` is `active` if the database is either in **read-write** mode or a standby server.
 
 This is implemented by making `postgresql.target` wait for `postgresql-setup.service` which waits for the database to be fully up and applies the changes necessary for `ensureUsers`.
 

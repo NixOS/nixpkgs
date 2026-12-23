@@ -7,6 +7,7 @@
 TigerBeetle is a distributed financial accounting database designed for mission critical safety and performance.
 
 To enable TigerBeetle, add the following to your {file}`configuration.nix`:
+
 ```nix
 { services.tigerbeetle.enable = true; }
 ```

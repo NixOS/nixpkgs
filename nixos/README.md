@@ -1,11 +1,11 @@
 # NixOS
 
 NixOS is a Linux distribution based on the purely functional package management system Nix.
-More information can be found at https://nixos.org/nixos and in the manual in doc/manual.
+More information can be found on [NixOS.org](https://nixos.org/) and in the manual in doc/manual.
 
 ## Testing changes
 
-You can add new module to your NixOS configuration file (usually it’s `/etc/nixos/configuration.nix`).
+You can add new module to your NixOS configuration file (usually it's `/etc/nixos/configuration.nix`).
 And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> --fast`.
 
 ## Commit conventions
@@ -14,7 +14,7 @@ And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> -
 
 - Format the commit messages in the following way:
 
-  ```
+  ```text
   nixos/(module): (init module | add setting | refactor | etc)
 
   (Motivation for change. Link to release notes. Additional information.)
@@ -22,17 +22,17 @@ And do `sudo nixos-rebuild test -I nixpkgs=<path to your local nixpkgs folder> -
 
   Examples:
 
-  * nixos/hydra: add bazBaz option
+  - nixos/hydra: add bazBaz option
 
     Dual baz behavior is needed to do foo.
-  * nixos/nginx: refactor config generation
+  - nixos/nginx: refactor config generation
 
     The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
 
 ## Reviewing contributions
 
 When changing the bootloader installation process, extra care must be taken.
-Grub installations cannot be rolled back, hence changes may break people’s installations forever.
+Grub installations cannot be rolled back, hence changes may break people's installations forever.
 For any non-trivial change to the bootloader please file a PR asking for review, especially from \@edolstra.
 
 ### Module updates

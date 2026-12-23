@@ -1,16 +1,12 @@
 = Adding plugin, theme or language =
 
-To extend the wordpressPackages set, add a new line to the corresponding json
-file with the codename of the package:
+To extend the wordpressPackages set, add a new line to the corresponding json file with the codename of the package:
 
 - `wordpress-languages.json` for language packs
 - `wordpress-themes.json` for themes
 - `wordpress-plugins.json` for plugins
 
-The codename is the last part in the url of the plugin or theme page, for
-example `cookie-notice` in the url
-`https://wordpress.org/plugins/cookie-notice/` or `twentytwenty` in
-`https://wordpress.org/themes/twentytwenty/`.
+The codename is the last part in the url of the plugin or theme page, for example `cookie-notice` in the url `https://wordpress.org/plugins/cookie-notice/` or `twentytwenty` in `https://wordpress.org/themes/twentytwenty/`.
 
 In case of language packages, the name consists of country and language codes.
 For example `de_DE` for country code `de` (Germany) and language `DE` (German).
@@ -18,7 +14,7 @@ For available translations and language codes see the [upstream translation repo
 
 To regenerate the nixpkgs wordpressPackages set, run:
 
-```
+```bash
 ./generate.sh
 ```
 

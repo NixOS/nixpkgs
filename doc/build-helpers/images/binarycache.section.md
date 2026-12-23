@@ -13,11 +13,11 @@ The transitive closure of these derivations' outputs will be copied into the cac
 
 ## Optional arguments {#sec-pkgs-binary-cache-arguments}
 
-`compression` (`"none"` or `"xz"` or `"zstd"`; _optional_)
+`compression` (`"none"` or `"xz"` or `"zstd"`; *optional*)
 
 : The compression algorithm to use.
 
-  _Default value:_ `zstd`.
+  *Default value:* `zstd`.
 
 ::: {.note}
 This function is meant for advanced use cases.
@@ -46,8 +46,8 @@ $ nix-build -E 'let pkgs = import <nixpkgs> {}; in pkgs.callPackage ({ mkBinaryC
 
 Copy the resulting directory to another machine, which we'll call `host2`:
 
-```shellSession
-$ scp result host2:/tmp/hello-cache
+```bash
+scp result host2:/tmp/hello-cache
 ```
 
 At this point, the cache can be used as a substituter when building derivations on `host2`:

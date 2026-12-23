@@ -1,16 +1,12 @@
 # Zapret2 {#module-services-zapret2}
 
-[Zapret2](https://github.com/bol-van/zapret2) is a service that enables
-bypassing DPI systems using extensible Lua filters that process outgoing
-network traffic.
+[Zapret2](https://github.com/bol-van/zapret2) is a service that enables bypassing DPI systems using extensible Lua filters that process outgoing network traffic.
 
-For details on which parameters are available and their usage, consult the
-[upstream documentation][1].
+For details on which parameters are available and their usage, consult the [upstream documentation][1].
 
 ## Quick Start {#module-services-zapret2-quick-start}
 
-A simple, minimal setup that includes only a single profile that applies two
-Lua [instances][2] to TLS ClientHello packets can be defined as follows:
+A simple, minimal setup that includes only a single profile that applies two Lua [instances][2] to TLS ClientHello packets can be defined as follows:
 
 ```nix
 {
@@ -28,18 +24,13 @@ Lua [instances][2] to TLS ClientHello packets can be defined as follows:
 
 ## Configuration {#module-services-zapret2-configuration}
 
-The NixOS module for Zapret2 adds a small structured interface on top of the
-typical plain argument list that is passed to `nfqws2`. This allows e.g.
-profiles to be defined across multiple modules and merged correctly.
+The NixOS module for Zapret2 adds a small structured interface on top of the typical plain argument list that is passed to `nfqws2`.
+This allows e.g. profiles to be defined across multiple modules and merged correctly.
 
 ### Profiles {#module-services-zapret2-configuration-profiles}
 
-Each Zapret2 profile is defined under the {option}`services.zapret2.profiles`
-option. Multiple profiles can be defined at once, however it's important to
-ensure that each profile can only match one category of traffic by using
-`--filter-*` parameters, because otherwise a profile will match all traffic,
-and since first match wins, no other profile can match it, even if it has a
-more specific filter:
+Each Zapret2 profile is defined under the {option}`services.zapret2.profiles` option.
+Multiple profiles can be defined at once, however it's important to ensure that each profile can only match one category of traffic by using `--filter-*` parameters, because otherwise a profile will match all traffic, and since first match wins, no other profile can match it, even if it has a more specific filter:
 
 ```nix
 {
@@ -63,17 +54,12 @@ more specific filter:
 }
 ```
 
-Since profiles are matched on their order and first match wins, each profile
-also has a {option}`services.zapret2.profiles.‹name›.priority` option. Lower
-values will cause the profile to be ordered *before* others, higher values will
-cause the profile to be ordered *after* others. The default priority is `1000`.
-In other words, if you want to define a "fallback" profile that matches traffic
-not matched by any other profile, you should set the priority to a higher value
-such as `1500`.
+Since profiles are matched on their order and first match wins, each profile also has a {option}`services.zapret2.profiles.‹name›.priority` option.
+Lower values will cause the profile to be ordered *before* others, higher values will cause the profile to be ordered *after* others.
+The default priority is `1000`.
+In other words, if you want to define a "fallback" profile that matches traffic not matched by any other profile, you should set the priority to a higher value such as `1500`.
 
-Each profile's parameters can have the typical filters such as `--filter-tcp=*`
-or `--filter-udp=*`, however for matching hostnames and IP addresses, there are
-a few options to make this more convenient:
+Each profile's parameters can have the typical filters such as `--filter-tcp=*` or `--filter-udp=*`, however for matching hostnames and IP addresses, there are a few options to make this more convenient:
 
 ```nix
 {
@@ -118,25 +104,17 @@ a few options to make this more convenient:
 }
 ```
 
-If either an IP/host include list is defined, or {option}`hosts.autodetect` is
-enabled, the profile will enter a whitelist mode, where traffic by default
-won't be matched (except the special connection tracking case of the auto
-mode). If an IP/host exclude list is defined, traffic not on the exclude list
-is still matched by default, unless an include list is also defined.
+If either an IP/host include list is defined, or {option}`hosts.autodetect` is enabled, the profile will enter a whitelist mode, where traffic by default won't be matched (except the special connection tracking case of the auto mode).
+If an IP/host exclude list is defined, traffic not on the exclude list is still matched by default, unless an include list is also defined.
 
-In addition to the options above, you may of course define `--ipset-*` or
-`--hostlist-*` options in the profile's parameters. This can be useful to e.g.
-maintain an externally updated list that is not hardcoded into the NixOS
-configuration. If you use these options, make sure the file paths are
-accessible by the user that Zapret2 runs as (by default, it runs as a dynamic
-user).
+In addition to the options above, you may of course define `--ipset-*` or `--hostlist-*` options in the profile's parameters.
+This can be useful to e.g. maintain an externally updated list that is not hardcoded into the NixOS configuration.
+If you use these options, make sure the file paths are accessible by the user that Zapret2 runs as (by default, it runs as a dynamic user).
 
 ### Lua Files {#module-services-zapret2-configuration-lua-files}
 
-By default, the module loads the `zapret-lib` and `zapret-antidpi` files from
-the package defined by {option}`services.zapret2.package`. The list of files to
-load can be customised using the {option}`services.zapret2.files` option, as
-follows:
+By default, the module loads the `zapret-lib` and `zapret-antidpi` files from the package defined by {option}`services.zapret2.package`.
+The list of files to load can be customised using the {option}`services.zapret2.files` option, as follows:
 
 ```nix
 {
@@ -150,30 +128,20 @@ follows:
 }
 ```
 
-Each entry in the list of files can either be a path value, an absolute string
-path (with the `.lua` extension), or the name of a [Zapret2 Lua library][3]
-(without the `.lua` extension). For example, `zapret-lib` gets resolved to
-`zapret-lib.lua` from the defined {option}`services.zapret2.package`. By
-default, `zapret-lib` and `zapret-antidpi` are already included, so for the
-simple case of DPI bypass using the standard libraries, configuring this option
-isn't needed.
+Each entry in the list of files can either be a path value, an absolute string path (with the `.lua` extension), or the name of a [Zapret2 Lua library][3] (without the `.lua` extension).
+For example, `zapret-lib` gets resolved to `zapret-lib.lua` from the defined {option}`services.zapret2.package`.
+By default, `zapret-lib` and `zapret-antidpi` are already included, so for the simple case of DPI bypass using the standard libraries, configuring this option isn't needed.
 
-However, note that if you *do* customise this option, it overrides the default
-list of files completely. So, for example, if you are writing custom Lua desync
-functions, you will need to not only include your library's full path, but also
-any libraries that it depends on (typically `zapret-lib`).
+However, note that if you *do* customise this option, it overrides the default list of files completely.
+So, for example, if you are writing custom Lua desync functions, you will need to not only include your library's full path, but also any libraries that it depends on (typically `zapret-lib`).
 
 ### Firewall {#module-services-zapret2-configuration-firewall}
 
-Options for the generated nftables firewall configuration can be customised
-under the {option}`services.zapret2.firewall` option. Since Zapret2 is a
-userspace program and all network traffic originates in the kernel, all
-matching network traffic has to be passed from kernel space to userspace. This
-is an expensive process that can slow down network traffic if too much traffic
-is processed. So, it is important to process as little traffic as possible to
-maintain high network throughput. The predefined firewall already excludes
-local IP ranges (as defined by RFC 1918), and the module includes a number of
-options to further reduce how much traffic is passed to Zapret2:
+Options for the generated nftables firewall configuration can be customised under the {option}`services.zapret2.firewall` option.
+Since Zapret2 is a userspace program and all network traffic originates in the kernel, all matching network traffic has to be passed from kernel space to userspace.
+This is an expensive process that can slow down network traffic if too much traffic is processed.
+So, it is important to process as little traffic as possible to maintain high network throughput.
+The predefined firewall already excludes local IP ranges (as defined by RFC 1918), and the module includes a number of options to further reduce how much traffic is passed to Zapret2:
 
 ```nix
 {
@@ -216,31 +184,20 @@ options to further reduce how much traffic is passed to Zapret2:
 }
 ```
 
-Since Zapret2 works using nfqueue, it's important that the queue number is not
-used by any other application on the system. If the default queue number of
-`200` is already used by another application, you should set the option
-{option}`services.zapret2.firewall.queue` to a queue number that isn't used.
+Since Zapret2 works using nfqueue, it's important that the queue number is not used by any other application on the system.
+If the default queue number of `200` is already used by another application, you should set the option {option}`services.zapret2.firewall.queue` to a queue number that isn't used.
 
-Likewise, it's also important that the desync mark used to mark
-already-processed packets is also not used by any other application. Otherwise,
-it may cause issues such as packet loops or some packets being ignored by the
-conflicting applications. If the default desync mark of `0x40000000` is used by
-another application (or within your firewall configuration), you should set the
-option {option}`services.zapret2.firewall.desyncFwmark` to a desync mark that
-isn't used. Note that the desync mark is expected to be a bitmask, i.e. it
-should be a single bit. As such, the option uses a string instead of a number,
-and the module checks that it only has a single bit set in it.
+Likewise, it's also important that the desync mark used to mark already-processed packets is also not used by any other application.
+Otherwise, it may cause issues such as packet loops or some packets being ignored by the conflicting applications.
+If the default desync mark of `0x40000000` is used by another application (or within your firewall configuration), you should set the option {option}`services.zapret2.firewall.desyncFwmark` to a desync mark that isn't used.
+Note that the desync mark is expected to be a bitmask, i.e. it should be a single bit.
+As such, the option uses a string instead of a number, and the module checks that it only has a single bit set in it.
 
-The firewall configuration in the module only supports nftables, it does not
-support iptables. If you wish to use iptables, or otherwise want to define your
-own firewall configuration (for example, if you are running Zapret2 server-side
-instead of client-side), you can disable the built-in firewall configuration by
-setting {option}`services.zapret2.firewall.configureAutomatically` to `false`.
-Note that, even if the option is disabled, the module still uses the queue
-number and desync mark defined in the module's options, as they are passed as
-command-line arguments to Zapret2. None of the other firewall options are used.
+The firewall configuration in the module only supports nftables, it does not support iptables.
+If you wish to use iptables, or otherwise want to define your own firewall configuration (for example, if you are running Zapret2 server-side instead of client-side), you can disable the built-in firewall configuration by setting {option}`services.zapret2.firewall.configureAutomatically` to `false`.
+Note that, even if the option is disabled, the module still uses the queue number and desync mark defined in the module's options, as they are passed as command-line arguments to Zapret2.
+None of the other firewall options are used.
 
 [1]: https://github.com/bol-van/zapret2/blob/master/docs/manual.en.md
 [2]: https://github.com/bol-van/zapret2/blob/master/docs/manual.en.md#traffic-processing-scheme
 [3]: https://github.com/bol-van/zapret2/tree/master/lua
-

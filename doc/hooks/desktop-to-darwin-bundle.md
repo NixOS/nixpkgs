@@ -4,7 +4,6 @@ This hook takes freedesktop {file}`*.desktop` files, and converts them to equiva
 
 This hook runs in the {command}`fixup` phase of the stdenv build process.
 
-
 There are no variables to control or disable this hook.
 
 ## Examples {#desktop-to-darwin-bundle-examples}
