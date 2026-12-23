@@ -134,6 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
         buildInputs = [ aws-sdk-cpp ];
         buildCommand = ''
           cat > CMakeLists.txt <<'EOF'
+          cmake_minimum_required(VERSION 4.5)
           find_package(AWSSDK)
           EOF
 
