@@ -10,15 +10,15 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "trezor-suite";
-  version = "26.11.2";
+  version = "26.12.1";
 
   src = fetchurl {
     url = "https://data.trezor.io/suite/releases/desktop/v${finalAttrs.version}/Trezor-Suite-${finalAttrs.version}-${finalAttrs.suffix}.AppImage";
     hash =
       {
         # curl -Lfs https://data.trezor.io/suite/releases/desktop/latest/latest-linux{-arm64,}.yml | grep sha512 | sed 's/: /-/'
-        aarch64-linux = "sha512-fI3joyc9gklUhugHi/YevkR5am9+EYWWFObjEwLtQi9bVq9bGySwXDc2zeZfJ1yGNL1UFFqZZgoPJNk7JouD+A==";
-        x86_64-linux = "sha512-w9IE1bj13g0hve9gC/ZbnhCBUaKSvRH/FL+OZqeLcgTLXB3z0yqBBkG9ENWiEsP1PJMaLD3j1ZCdzesRNoCFUQ==";
+        aarch64-linux = "sha512-6J1S+agbycYrltMed91Rd6MmSggJiRIuUArZSNfFetCG42pjkRixSWa4PeUnzOG7D3+e2Bn2OSg5Vjelly2SMg==";
+        x86_64-linux = "sha512-J5q4R7kc8+hGB0jfyCsngUUb8M194TYNuq6pd/MsiBQVG3fbK/NdeLpjwp/8xvywGwrmNDHE2Ff1HYX8m0RbDQ==";
       }
       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
   };
