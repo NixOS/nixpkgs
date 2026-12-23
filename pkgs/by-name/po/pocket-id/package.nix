@@ -14,18 +14,21 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "pocket-id";
-  version = "3.2.0";
+  version = "3.3.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pocket-id";
     repo = "pocket-id";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yOCAb7bWNqfNTLtPEGZEN5Ul50SPbgPkHmOVpKbImAQ=";
+    hash = "sha256-MnPGHA2r0hifMYyAj2LlxpD7sQFH0qXLlYfhSDROr+g=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  vendorHash = "sha256-6YJ0K5KQ+k6WOs5eBBSFRiHdwtp1Z7aJmfA79vmWdxI=";
+  vendorHash = "sha256-MfydEzjaIE3rJqMdesSoHb8lxBrSeHndI+Jt+mf4+xg=";
+
+  subPackages = [ "cmd" ];
 
   env.CGO_ENABLED = 0;
   ldflags = [
@@ -35,6 +38,10 @@ buildGoModule (finalAttrs: {
 
   preBuild = ''
     cp -r ${finalAttrs.frontend}/lib/pocket-id-frontend/dist frontend/dist
+  '';
+
+  preCheck = ''
+    unset subPackages
   '';
 
   checkFlags = [
@@ -70,7 +77,7 @@ buildGoModule (finalAttrs: {
       inherit (finalAttrs) pname version src;
       pnpm = pnpm_12;
       fetcherVersion = 5;
-      hash = "sha256-T5qyPwyJAksGtwfD2s+WflDPcTHbKmERT02MG3MUuOU=";
+      hash = "sha256-zfqQ2ZG5qeV6i61FNauwB5k+4OdTkmxm13lPDv256k8=";
     };
 
     env.BUILD_OUTPUT_PATH = "dist";
