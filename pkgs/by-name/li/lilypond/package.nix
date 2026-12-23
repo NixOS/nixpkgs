@@ -148,12 +148,4 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     platforms = lib.platforms.all;
   };
-
-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-    FONTCONFIG_FILE = (
-      makeFontsConf {
-        fontDirectories = [ freefont_ttf ];
-      }
-    );
-  };
 })
