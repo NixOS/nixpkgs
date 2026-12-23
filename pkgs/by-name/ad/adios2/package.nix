@@ -12,6 +12,8 @@
   catalyst,
   bzip2,
   c-blosc2,
+  cli11,
+  curl,
   hdf5,
   libfabric,
   libpng,
@@ -52,14 +54,14 @@ let
   };
 in
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.12.1";
+  version = "2.13.0";
   pname = "adios2";
 
   src = fetchFromGitHub {
     owner = "ornladios";
     repo = "adios2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3jMvVYYO93/Pu7RW2x5mzTRMrZ3oC3IwGrUz2tSqJxQ=";
+    hash = "sha256-KWedm+nNChGMUCBFVJ/AfyH6LX8sR1UyhHwcJrteABc=";
   };
 
   postPatch = ''
@@ -83,6 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     bzip2
     c-blosc2
+    cli11
+    curl
     adios2Packages.catalyst
     adios2Packages.hdf5
     libfabric
@@ -149,6 +153,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ADIOS2_USE_Catalyst" true)
     (lib.cmakeBool "ADIOS2_USE_OpenSSL" true)
     (lib.cmakeBool "ADIOS2_USE_Campaign" true)
+    (lib.cmakeBool "ADIOS2_USE_CURL" true)
+    (lib.cmakeBool "ADIOS2_USE_Derived_Variable" true)
     (lib.cmakeBool "ADIOS2_USE_AWSSDK" false)
 
     (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
