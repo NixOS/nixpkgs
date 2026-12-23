@@ -34,9 +34,11 @@ buildGoModule (finalAttrs: {
     "-X main.version=v${finalAttrs.version}"
   ];
   preBuild = ''
-    ldflags+=" -X main.revision=$(cat ldflags_revision)"
-    ldflags+=" -X main.buildDate=$(cat ldflags_buildDate)"
+    ldflags+=("-X main.revision=$(cat ldflags_revision)")
+    ldflags+=("-X main.buildDate=$(cat ldflags_buildDate)")
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Replacement for UNIX rm command";
