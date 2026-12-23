@@ -5,45 +5,37 @@
   hatchling,
   networkx,
   numpy,
-  pytestCheckHook,
-  pytest-cov-stub,
   pydot,
-  pythonAtLeast,
+  pytest-cov-stub,
+  pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "phart";
   version = "2.3.2";
+  pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
     hash = "sha256-iBl2Gdobo+Xz68b41XvQzfOD/1Js7WDODAxe5gQAd4Q=";
   };
 
-  pyproject = true;
+  build-system = [ hatchling ];
 
-  build-system = [
-    hatchling
+  dependencies = [ networkx ];
+
+  nativeCheckInputs = [
+    numpy
+    pydot
+    pytest-cov-stub
+    pytestCheckHook
   ];
+
+  pythonImportsCheck = [ "phart" ];
 
   preCheck = ''
     export PATH=$out/bin:$PATH
   '';
-
-  dependencies = [
-    networkx
-  ];
-
-  nativeCheckInputs = [
-    numpy
-    pytestCheckHook
-    pytest-cov-stub
-    pydot
-  ];
-
-  pythonImportsCheck = [
-    "phart"
-  ];
 
   meta = {
     description = "Python Hierarchical ASCII Representation Tool";
@@ -51,6 +43,5 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/scottvr/phart/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ b-rodrigues ];
-    broken = !pythonAtLeast "3.14";
   };
 })
