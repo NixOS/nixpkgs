@@ -21,7 +21,10 @@ let
   '';
 in
 {
-  meta.maintainers = [ lib.maintainers.johnrtitor ];
+  meta.maintainers = with lib.maintainers; [
+    johnrtitor
+    keenanweaver
+  ];
 
   options.services.lact = {
     enable = lib.mkEnableOption null // {
