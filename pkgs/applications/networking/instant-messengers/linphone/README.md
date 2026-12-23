@@ -28,7 +28,8 @@ Updating is done in 3 steps:
 
 ## Adding new libraries
 
-To add a new package to this scope, simply add a new subdirectory containing a `default.nix` file with the appropriate package name. The scope automatically picks up any directories and adds a corresponding toplevel package.
+To add a new package to this scope, simply add a new subdirectory containing a `default.nix` file with the appropriate package name.
+The scope automatically picks up any directories and adds a corresponding toplevel package.
 
 If the package you are adding is contained within the `linphone-sdk` monorepo, it makes sense to use the `mkLinphoneDerivation` function to streamline the build process.
 

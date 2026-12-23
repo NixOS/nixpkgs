@@ -14,6 +14,7 @@ If that's not the case, we recommend learning about it [here](https://docs.githu
 
 This file contains general contributing information.
 More specific information about individual parts of Nixpkgs can be found here:
+
 - [`doc`](./doc/README.md): Sources and infrastructure for the [Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/)
 - [`lib`](./lib/README.md): Sources and documentation of the [library functions](https://nixos.org/manual/nixpkgs/stable/#chap-functions)
 - [`maintainers`](./maintainers/README.md): Nixpkgs maintainer and team listings, maintainer scripts
@@ -144,11 +145,8 @@ Entries that cannot apply to your change may be left unchecked, or removed if yo
 Neither leaving such an entry unchecked nor removing it is a merge requirement, and [reviewers][pr-review] are asked not to make it one.
 Keep the section headings and the template itself in place, so that summaries stay comparable between pull requests.
 
-You are also welcome to add entries that are specific to your change: an `stdenv`
-change may warrant a note on the compilers and bootstrapping stages exercised,
-a bootloader change on the machines it was actually booted on. Keep such
-entries short and checkable, and explain anything longer in the summary at the
-top.
+You are also welcome to add entries that are specific to your change: an `stdenv` change may warrant a note on the compilers and bootstrapping stages exercised, a bootloader change on the machines it was actually booted on.
+Keep such entries short and checkable, and explain anything longer in the summary at the top.
 
 #### Tested using sandboxing
 
@@ -313,12 +311,14 @@ GitHub provides reactions for quick feedback to pull requests or comments.
 The thumb-down reaction should be used with care and, if possible, accompanied with explanation for the submitter to improve their contribution.
 
 When doing a review:
+
 - Aim to drive the proposal to a timely conclusion.
 - Focus on the proposed changes and keep the scope narrow.
 - Help the contributor prioritise their efforts towards getting their change merged.
 - Leave the [pull request template][pr-template] alone: which entries are ticked, and whether inapplicable ones were removed, is not a merge requirement and not worth review time.
 
 If you find anything related that could be improved but is not immediately required for acceptance, consider:
+
 - Implementing the changes yourself in a follow-up pull request,
 - Tracking your idea in an issue,
 - Offering to review a follow-up pull request,
@@ -351,7 +351,8 @@ The bot will verify the following conditions, refusing to merge otherwise:
 - the invoker should be among the package maintainers on the targeted branch;
 - the package should reside in `pkgs/by-name`.
 
-Required status checks prevent PRs that fail them ("PR / ..." jobs) from being merged. Ofborg is not required by the checks.
+Required status checks prevent PRs that fail them ("PR / ..." jobs) from being merged.
+Ofborg is not required by the checks.
 
 For other pull requests, please see [I opened a PR, how do I get it merged?](#i-opened-a-pr-how-do-i-get-it-merged).
 
@@ -458,6 +459,7 @@ Here's an overview of the different branches:
 | Manually merged into | - | `master` | `staging-next` | `master` |
 
 The staging workflow is used for all stable branches with corresponding names:
+
 - `master`/`release-YY.MM`
 - `staging`/`staging-YY.MM`
 - `staging-next`/`staging-next-YY.MM`
@@ -475,6 +477,7 @@ Most changes should go to `master`, but sometimes other branches should be used 
 Use the following decision process to figure out the right branch:
 
 Is the change [acceptable for releases][release-acceptable] and do you wish to have the change in the release?
+
 - No: Use the `master` branch, do not backport the pull request.
 - Yes: Can the change be implemented the same way on the `master` and release branches?
   For example, a package's major version might differ between the `master` and release branches, such that separate security patches are required.
@@ -482,6 +485,7 @@ Is the change [acceptable for releases][release-acceptable] and do you wish to h
   - No: Create separate pull requests to the `master` and `release-YY.MM` branches.
 
 If the change causes a [mass rebuild][mass-rebuild], use the `staging` branch instead:
+
 - Mass rebuilds to `master` should go to `staging` instead.
 - Mass rebuilds to `release-YY.MM` should go to `staging-YY.MM` instead.
 
@@ -498,6 +502,7 @@ nix-instantiate --eval -A lib.trivial.oldestSupportedRelease
 
 The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations.
 Here are some examples of changes that are okay to backport:
+
 - ✔️ New packages, modules and functions
 - ✔️ Security fixes
 - ✔️ Package version updates
@@ -505,6 +510,7 @@ Here are some examples of changes that are okay to backport:
   - ✔️ Minor versions with new functionality, but no breaking changes
 
 In addition, major package version updates with breaking changes are also acceptable for:
+
 - ✔️ Services that would fail without up-to-date client software, such as `spotify`, `steam`, and `discord`
 - ✔️ Security critical applications, such as `firefox` and `chromium`
 
