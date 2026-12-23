@@ -48,6 +48,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Python Hierarchical ASCII Representation Tool";
     homepage = "https://github.com/scottvr/phart";
+    changelog = "https://github.com/scottvr/phart/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ b-rodrigues ];
     broken = !pythonAtLeast "3.14";
