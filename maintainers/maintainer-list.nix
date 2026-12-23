@@ -2142,6 +2142,11 @@
     githubId = 750786;
     name = "Justin Wood";
   };
+  AnkurAlpha = {
+    name = "Ankur Kumar";
+    github = "AnkurAlpha";
+    githubId = 132189303;
+  };
   anna328p = {
     email = "anna328p@gmail.com";
     github = "anna328p";
