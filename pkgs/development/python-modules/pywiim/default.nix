@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pytestCheckHook,
   setuptools,
+  gitMinimal,
 
   # deps
   aiohttp,
@@ -23,14 +24,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "pywiim";
-  version = "3.0.2";
+  version = "3.0.17";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mjcumming";
     repo = "pywiim";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3KnRiTDXWxIpVg+FQZOlH61pgmgkMe83GKTvtVuEFh8=";
+    hash = "sha256-7w7EJu+RFOTd25K6n5As9UMyJXXL3O9sLCRukRLt5mU=";
   };
 
   build-system = [
@@ -60,6 +61,8 @@ buildPythonPackage (finalAttrs: {
     pytest-cov-stub
     pytest-xdist
     pyyaml
+
+    gitMinimal
   ]
   ++ finalAttrs.passthru.optional-dependencies.mcp;
 
