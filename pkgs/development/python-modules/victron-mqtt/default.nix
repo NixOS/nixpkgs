@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "victron-mqtt";
-  version = "2026.12.7";
+  version = "2026.12.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tomer-w";
     repo = "victron_mqtt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sMMusB0T9F0foUDjy6Wkevhv5+8lYYDl4fSFjkDa9iw=";
+    hash = "sha256-uK7ka2AKvWR85h8+z3HthfcEweCbJtYk6noN65oHvD0=";
   };
 
   build-system = [
