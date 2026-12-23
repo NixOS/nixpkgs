@@ -42,8 +42,6 @@ let
     llvmPackages.clang
     llvmPackages.lld
   ];
-
-  optionalLinux = lib.optionalString stdenv.hostPlatform.isLinux;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "blood";
@@ -61,9 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     makeBinaryWrapper
-  ]
-  ++ lib.optional stdenv.hostPlatform.isLinux patchelf
-  ++ [
+    patchelf
     llvmPackages.clang
     llvmPackages.lld
   ];
@@ -91,12 +87,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     mkdir -p $TMPDIR/seed
     tar -xzf ${seed} -C $TMPDIR/seed
-    ${optionalLinux ''patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $TMPDIR/seed/blood''}
+    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $TMPDIR/seed/blood
 
     mkdir -p stage
     sh tools/stage-bootstrap-ws.sh $TMPDIR/bootstrap-ws "$PWD"
     (cd $TMPDIR/bootstrap-ws && BLOOD_LTO=thin $TMPDIR/seed/blood --db $TMPDIR/stage1-db build blood.drive.main -o "$OLDPWD/stage/blood")
-    ${optionalLinux "strip --strip-all stage/blood"}
+    strip --strip-all stage/blood
 
     stage/blood build --std-store stage/std-store
 
@@ -106,7 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
     cp -R apps/bdev $TMPDIR/bdev-src/apps/bdev
     echo 'Workspace { members: ["std", "pkg/binfmt", "pkg/tar", "apps/bdev"] }' > $TMPDIR/bdev-src/workspace.blood
     (cd $TMPDIR/bdev-src && "$OLDPWD/stage/blood" --db $TMPDIR/bdev-db build bdev.main -o "$OLDPWD/stage/blood-dev")
-    ${optionalLinux "strip --strip-all stage/blood-dev"}
+    strip --strip-all stage/blood-dev
 
     sh tools/stage-compiler-share.sh --stage --root "$PWD" --version ${finalAttrs.version} \
       --bdev stage/blood-dev --share-out stage/share --readme-out stage/README.md \
