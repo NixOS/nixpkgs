@@ -9,7 +9,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "codediff-watcher";
-  version = "0.38.0";
+  version = "0.52.0";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "esmuellert";
     repo = "codediff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iq8rbxQVukKWTOhCay6DYTOVaM15jfjCgnQPWsSSLZg=";
+    hash = "sha256-65ngohbR1TSemi6g2/qHt0Ehw8H82SQmvJpsnu0CI+Y=";
   };
 
-  cargoHash = "sha256-x2ltW6p670LpMn9hMv8V8xLrD+l7WlQmrZsp2rkOsXk=";
+  cargoHash = "sha256-nKbKYgXhrNQL0U1N8ke0oSPd3dreHtfXzHRo34ZgI0g=";
 
   buildAndTestSubdir = "crates/watcher";
 
