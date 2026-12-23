@@ -17,6 +17,7 @@ buildGoModule (finalAttrs: {
     sha256 = "sha256-iNJH5mrDRlwS4qry0OyT/MRlGjHbKjWZbppkbTX6ksI=";
   };
   vendorHash = "sha256-pBq76HJ+nluOMOs9nqBKp1mr1LuX2NERXo48g8ezE9k=";
+  __structuredAttrs = true;
 
   subPackages = [ "cmd/container-structure-test" ];
   ldflags = [
