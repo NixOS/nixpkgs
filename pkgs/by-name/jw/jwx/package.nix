@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "jwx";
-  version = "4.7.2";
+  version = "4.8.0";
 
   src = fetchFromGitHub {
     owner = "lestrrat-go";
     repo = "jwx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-p/kvoLaYVGUEz4D5zTD8gFRB7Q+jMFsfancK8IomjkU=";
+    hash = "sha256-Dg/TtVUS/lyuc4tmcKffLG67/fxQUPMZLpk4EitSfjE=";
   };
 
-  vendorHash = "sha256-YzL1su+LvXExG1uVToc7Hal6uHLFgFOgh87/CcK58WQ=";
+  vendorHash = "sha256-dssMe/WH3TAeLPFgF2serSNifIG6iL1UXyHGh128nek=";
 
   sourceRoot = "${finalAttrs.src.name}/cmd/jwx";
 
