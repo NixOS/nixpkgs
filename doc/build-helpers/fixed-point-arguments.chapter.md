@@ -18,7 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
 })
 ```
 
-The function's input, conventionally named `finalAttrs`, is the final state of the attribute set. Here `src` reads `finalAttrs.version` instead of repeating the version string. A build helper like this is said to accept **fixed-point arguments**.
+The function's input, conventionally named `finalAttrs`, is the final state of the attribute set.
+Here `src` reads `finalAttrs.version` instead of repeating the version string.
+A build helper like this is said to accept **fixed-point arguments**.
 
 Attributes that reference each other through `finalAttrs` stay correct when changing any of them with [`overrideAttrs`](#sec-pkg-overrideAttrs), because they all access the final values of the fixed-point computation.
 

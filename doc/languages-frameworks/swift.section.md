@@ -19,7 +19,7 @@ The `swift` package also provides the `swift` command, with some caveats:
 ## Module search paths {#ssec-swift-module-search-paths}
 
 The Swift compiler executables are patched to find the C and C++ standard libraries associated with its target platform, but they are not wrapped.
-They will not find your application’s dependencies automatically in the Nix store.
+They will not find your application's dependencies automatically in the Nix store.
 Your build system is expected to handle this for you.
 
 SwiftPM provides a hook that scans the `buildInputs` of your package derivation for specific directories where the Swift modules are placed by convention.
@@ -36,10 +36,10 @@ Swift in Nixpkgs follows a few conventions when installing dependencies:
 ## Core libraries {#ssec-swift-core-libraries}
 
 The `swift` package contains a complete toolchain with the Swift stdlib, Dispatch, Foundation, XCTest, and Swift Testing.
-These packages do not need to  be added to `buildInputs` when packaging applications.
-The Swift compiler will  find them automatically in the `swift` toolchain.
+These packages do not need to be added to `buildInputs` when packaging applications.
+The Swift compiler will find them automatically in the `swift` toolchain.
 
-If you do need to use these packages outside of the Swift toolchain, they are  available in the following packages:
+If you do need to use these packages outside of the Swift toolchain, they are available in the following packages:
 
 - `swiftPackages.stdlib` contains the Swift stdlib and backdeployment dylibs.
 - `swiftPackages.swift-corelibs-libdispatch` contains the Dispatch framework.
@@ -104,7 +104,7 @@ swift package resolve
 swiftpm2nix
 ```
 
-This produces some files in a directory `nix`, which will be part of your Nix  expression.
+This produces some files in a directory `nix`, which will be part of your Nix expression.
 The next step is to write that expression:
 
 ```nix
@@ -238,7 +238,7 @@ This essentially runs: `swift test -c release`
 
 ### Installing packages {#ssec-swiftpm-install-phase}
 
-SwiftPM provides a default install phase that installs any products specified in your package’s `Package.swift`.
+SwiftPM provides a default install phase that installs any products specified in your package's `Package.swift`.
 If your package does not specify any products, which is not uncommon, you will have to manually install them to `out`.
 To disable the SwiftPM install phase, include the following in your derivation:
 
@@ -250,6 +250,7 @@ To disable the SwiftPM install phase, include the following in your derivation:
 
 Nixpkgs includes the stdlib macros (ObservationMacros and SwiftMacros) and FoundationMacros in the toolchain.
 Packages that need macros for Apple frameworks on Darwin have two options:
+
 - `open-apple-macros` provides open-source implementations of FoundationModelsMacros and SwiftUIMacros; or
 - `darwin.xcode-macros` provides macro libraries from Xcode not otherwise included in the toolchain, but they are unfree.
 
@@ -257,6 +258,7 @@ Add the appropriate package to `buildInputs`.
 If you need to manually specify the path for a package because it or its build system invokes `swiftc` directly:
 
 ### `open-apple-macros` {#ssec-swift-macros-open-apple-macros}
+
 ```nix
 {
   buildPhase = ''
@@ -272,6 +274,7 @@ If you need to manually specify the path for a package because it or its build s
 ```
 
 ### `darwin.xcode-macros` {#ssec-swift-macros-xcode-macros}
+
 ```nix
 {
   # For `darwin.xcode-macros`
@@ -292,10 +295,11 @@ Swift provides the following hooks to automate builds and unpack dependencies:
 
 - `swiftpmHook`: Propagated by `swiftpm`.
   Also propagates `swiftpmUnpackHook`.
-  Provides build, install, and check phases. It also adds any dependencies found in `buildInputs` to `swiftpmFlags`.
+  Provides build, install, and check phases.
+  It also adds any dependencies found in `buildInputs` to `swiftpmFlags`.
 - `swiftpmUnpackHook`: Sets up `workspace-state.json` and links vendored dependencies to the top-level `Packages` directory in the build environment.
 
-Swift also provides a hook with the toolchain to replace rpath references to  the toolchain with references to the stdlib package.
+Swift also provides a hook with the toolchain to replace rpath references to the toolchain with references to the stdlib package.
 This hook is used automatically by the `swift` package.
 This avoids pulling the entire toolchain into the closure of your package.
 
@@ -310,7 +314,7 @@ The stdlib provides a hook to change any rpaths pointing to the toolchain to poi
 
 The stdlib modules are installed to `lib/swift/<platform>` in the `dev` output of the stdlib package.
 These are symlinked together into the `swift` toolchain.
-If your build tools locate the modules relative to the `swift` compiler  executable, it should do the right thing automatically.
+If your build tools locate the modules relative to the `swift` compiler executable, it should do the right thing automatically.
 
 ### Accessing properties of the Swift platform {#ssec-swift-platform-properties}
 

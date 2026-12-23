@@ -53,7 +53,8 @@ maven.buildMavenPackage (finalAttrs: {
 })
 ```
 
-This package calls `maven.buildMavenPackage` to do its work. The primary difference from `stdenv.mkDerivation` is the `mvnHash` variable, which is a hash of all of the Maven dependencies.
+This package calls `maven.buildMavenPackage` to do its work.
+The primary difference from `stdenv.mkDerivation` is the `mvnHash` variable, which is a hash of all of the Maven dependencies.
 
 ::: {.tip}
 After setting `maven.buildMavenPackage`, we then do standard Java `.jar` installation by saving the `.jar` to `$out/share/java` and then making a wrapper which allows executing that file; see [](#sec-language-java) for additional generic information about packaging Java applications.
@@ -61,11 +62,12 @@ After setting `maven.buildMavenPackage`, we then do standard Java `.jar` install
 
 ### Overriding Maven package attributes {#maven-overriding-package-attributes}
 
-```
+```text
 overrideMavenAttrs :: (AttrSet -> Derivation) | ((AttrSet -> Attrset) -> Derivation) -> Derivation
 ```
 
 The output of `buildMavenPackage` has an `overrideMavenAttrs` attribute, which is a function that takes either
+
 - any subset of the attributes that can be passed to `buildMavenPackage`
 
   or
@@ -109,29 +111,26 @@ jd-cli.overrideMavenAttrs (old: rec {
 
 By default, `buildMavenPackage` does the following:
 
-1. Run `mvn package -Dmaven.repo.local=$out/.m2 ${mvnParameters}` in the
-   `fetchedMavenDeps` [fixed-output derivation](https://nixos.org/manual/nix/stable/glossary.html#gloss-fixed-output-derivation).
-2. Run `mvn package -o -nsu "-Dmaven.repo.local=$mvnDeps/.m2"
-   ${mvnParameters}` again in the main derivation.
+1. Run `mvn package -Dmaven.repo.local=$out/.m2 ${mvnParameters}` in the `fetchedMavenDeps` [fixed-output derivation](https://nixos.org/manual/nix/stable/glossary.html#gloss-fixed-output-derivation).
+2. Run `mvn package -o -nsu "-Dmaven.repo.local=$mvnDeps/.m2" ${mvnParameters}` again in the main derivation.
 
 As a result, tests are run twice.
 This also means that a failing test will trigger a new attempt to realise the fixed-output derivation, which in turn downloads all dependencies again.
 For bigger Maven projects, this might lead to a long feedback cycle.
 
 Use `buildOffline = true` to change the behaviour of `buildMavenPackage to the following:
-1. Run `mvn de.qaware.maven:go-offline-maven-plugin:1.2.8:resolve-dependencies
-   -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}` in the fixed-output derivation.
-2. Run `mvn package -o -nsu "-Dmaven.repo.local=$mvnDeps/.m2"
-   ${mvnParameters}` in the main derivation.
+
+1. Run `mvn de.qaware.maven:go-offline-maven-plugin:1.2.8:resolve-dependencies -Dmaven.repo.local=$out/.m2 ${mvnDepsParameters}` in the fixed-output derivation.
+2. Run `mvn package -o -nsu "-Dmaven.repo.local=$mvnDeps/.m2" ${mvnParameters}` in the main derivation.
 
 As a result, all dependencies are downloaded in step 1 and the tests are executed in step 2.
 A failing test only triggers a rebuild of step 2 as it can reuse the dependencies of step 1 because they have not changed.
 
 ::: {.warning}
-Test dependencies are not downloaded in step 1 and are therefore missing in
-step 2 which will most probably fail the build. The `go-offline` plugin cannot
-handle these so-called [dynamic dependencies](https://github.com/qaware/go-offline-maven-plugin?tab=readme-ov-file#dynamic-dependencies).
+Test dependencies are not downloaded in step 1 and are therefore missing in step 2 which will most probably fail the build.
+The `go-offline` plugin cannot handle these so-called [dynamic dependencies](https://github.com/qaware/go-offline-maven-plugin?tab=readme-ov-file#dynamic-dependencies).
 In that case you must add these dynamic dependencies manually with:
+
 ```nix
 maven.buildMavenPackage {
   manualMvnArtifacts = [
@@ -145,13 +144,15 @@ maven.buildMavenPackage {
 
 ### Stable Maven plugins {#stable-maven-plugins}
 
-Maven defines default versions for its core plugins, e.g. `maven-compiler-plugin`. If your project does not override these versions, an upgrade of Maven will change the version of the used plugins, and therefore the derivation and hash.
+Maven defines default versions for its core plugins, e.g. `maven-compiler-plugin`.
+If your project does not override these versions, an upgrade of Maven will change the version of the used plugins, and therefore the derivation and hash.
 
 When `maven` is upgraded, `mvnHash` for the derivation must be updated as well: otherwise, the project will be built on the derivation of old plugins, and fail because the requested plugins are missing.
 
 This clearly prevents automatic upgrades of Maven: a manual effort must be made throughout nixpkgs by any maintainer wishing to push the upgrades.
 
-To make sure that your package does not add extra manual effort when upgrading Maven, explicitly define versions for all plugins. You can check if this is the case by adding the following plugin to your (parent) POM:
+To make sure that your package does not add extra manual effort when upgrading Maven, explicitly define versions for all plugins.
+You can check if this is the case by adding the following plugin to your (parent) POM:
 
 ```xml
 <plugin>
@@ -225,9 +226,11 @@ maven_4.buildMavenPackage (finalAttrs: {
 })
 ```
 
-`maven_4` exposes the same `buildMavenPackage` helper as `maven` (see [](#maven-buildmavenpackage)), so all of the patterns documented above apply equally. Note that the Maven dependencies resolved by Maven 4 differ from those resolved by Maven 3, so `mvnHash` must be recomputed when switching between the two.
+`maven_4` exposes the same `buildMavenPackage` helper as `maven` (see [](#maven-buildmavenpackage)), so all of the patterns documented above apply equally.
+Note that the Maven dependencies resolved by Maven 4 differ from those resolved by Maven 3, so `mvnHash` must be recomputed when switching between the two.
 
 ## Manually using `mvn2nix` {#maven-mvn2nix}
+
 ::: {.warning}
 This way is no longer recommended; see [](#maven-buildmavenpackage) for the simpler and preferred way.
 :::
@@ -274,7 +277,9 @@ You find this demo project at [https://github.com/fzakaria/nixos-maven-example](
 ### Solving for dependencies {#solving-for-dependencies}
 
 #### buildMaven with NixOS/mvn2nix-maven-plugin {#buildmaven-with-nixosmvn2nix-maven-plugin}
-`buildMaven` is an alternative method that tries to follow similar patterns of other programming languages by generating a lock file. It relies on the maven plugin [mvn2nix-maven-plugin](https://github.com/NixOS/mvn2nix-maven-plugin).
+
+`buildMaven` is an alternative method that tries to follow similar patterns of other programming languages by generating a lock file.
+It relies on the maven plugin [mvn2nix-maven-plugin](https://github.com/NixOS/mvn2nix-maven-plugin).
 
 First you generate a `project-info.json` file using the maven plugin.
 
@@ -302,9 +307,9 @@ This file is then given to the `buildMaven` function, and it returns 2 attribute
 **`repo`**:
     A Maven repository that is a symlink farm of all the dependencies found in the `project-info.json`
 
-
 **`build`**:
-    A simple derivation that runs through `mvn compile` & `mvn package` to build the JAR. You may use this as inspiration for more complicated derivations.
+    A simple derivation that runs through `mvn compile` & `mvn package` to build the JAR.
+    You may use this as inspiration for more complicated derivations.
 
 Here is an [example](https://github.com/fzakaria/nixos-maven-example/blob/main/build-maven-repository.nix) of building the Maven repository
 
@@ -316,7 +321,7 @@ with pkgs;
 (buildMaven ./project-info.json).repo
 ```
 
-The benefit over the _double invocation_ as we will see below, is that the _/nix/store_ entry is a _linkFarm_ of every package, so that changes to your dependency set doesn't involve downloading everything from scratch.
+The benefit over the *double invocation* as we will see below, is that the */nix/store* entry is a *linkFarm* of every package, so that changes to your dependency set doesn't involve downloading everything from scratch.
 
 ```bash
 ❯ tree $(nix-build --no-out-link build-maven-repository.nix) | head
@@ -333,18 +338,21 @@ The benefit over the _double invocation_ as we will see below, is that the _/nix
 ```
 
 #### Double Invocation {#double-invocation}
+
 ::: {.note}
 This pattern is the simplest but may cause unnecessary rebuilds due to the output hash changing.
 :::
 
-The double invocation is a _simple_ way to get around the problem that `nix-build` may be sandboxed and have no Internet connectivity.
+The double invocation is a *simple* way to get around the problem that `nix-build` may be sandboxed and have no Internet connectivity.
 
-It treats the entire Maven repository as a single source to be downloaded, relying on Maven's dependency resolution to satisfy the output hash. This is similar to fetchers like `fetchgit`, except it has to run a Maven build to determine what to download.
+It treats the entire Maven repository as a single source to be downloaded, relying on Maven's dependency resolution to satisfy the output hash.
+This is similar to fetchers like `fetchgit`, except it has to run a Maven build to determine what to download.
 
 The first step will be to build the Maven project as a fixed-output derivation to collect the Maven repository -- below is an [example](https://github.com/fzakaria/nixos-maven-example/blob/main/double-invocation-repository.nix).
 
 ::: {.note}
-Traditionally the Maven repository is at `~/.m2/repository`. We will override this to be the `$out` directory.
+Traditionally the Maven repository is at `~/.m2/repository`.
+We will override this to be the `$out` directory.
 :::
 
 ```nix
@@ -387,7 +395,8 @@ stdenv.mkDerivation {
 }
 ```
 
-The build will fail, and tell you the expected `outputHash` to place. When you've set the hash, the build will return with a `/nix/store` entry whose contents are the full Maven repository.
+The build will fail, and tell you the expected `outputHash` to place.
+When you've set the hash, the build will return with a `/nix/store` entry whose contents are the full Maven repository.
 
 ::: {.warning}
 Some additional files are deleted that would cause the output hash to change potentially on subsequent runs.
@@ -407,7 +416,8 @@ Some additional files are deleted that would cause the output hash to change pot
 │       │   ├── classworlds-1.1.jar
 ```
 
-If your package uses _SNAPSHOT_ dependencies or _version ranges_; there is a strong likelihood that over time, your output hash will change since the resolved dependencies may change. Hence this method is less recommended than using `buildMaven`.
+If your package uses *SNAPSHOT* dependencies or *version ranges*; there is a strong likelihood that over time, your output hash will change since the resolved dependencies may change.
+Hence this method is less recommended than using `buildMaven`.
 
 ### Building a JAR {#building-a-jar}
 
@@ -450,7 +460,7 @@ stdenv.mkDerivation (finalAttrs: {
 ```
 
 ::: {.tip}
-We place the library in `$out/share/java` since JDK package has a _stdenv setup hook_ that adds any JARs in the `share/java` directories of the build inputs to the CLASSPATH environment.
+We place the library in `$out/share/java` since JDK package has a *stdenv setup hook* that adds any JARs in the `share/java` directories of the build inputs to the CLASSPATH environment.
 :::
 
 ```bash
@@ -471,15 +481,16 @@ You need to use it with `java -jar $out/share/java/output.jar` and make sure to 
 
 The following explains how to use `makeWrapper` to make the derivation produce an executable that will run the JAR file you created.
 
-We will use the same repository we built above (either _double invocation_ or _buildMaven_) to setup a CLASSPATH for our JAR.
+We will use the same repository we built above (either *double invocation* or *buildMaven*) to setup a CLASSPATH for our JAR.
 
 The following two methods are more suited to Nix then building an [UberJar](https://imagej.net/Uber-JAR) which may be the more traditional approach.
 
 #### CLASSPATH {#classpath}
 
-This method is ideal if you are providing a derivation for _nixpkgs_ and don't want to patch the project's `pom.xml`.
+This method is ideal if you are providing a derivation for *nixpkgs* and don't want to patch the project's `pom.xml`.
 
-We will read the Maven repository and flatten it to a single list. This list will then be concatenated with the _CLASSPATH_ separator to create the full classpath.
+We will read the Maven repository and flatten it to a single list.
+This list will then be concatenated with the *CLASSPATH* separator to create the full classpath.
 
 We make sure to provide this classpath to the `makeWrapper`.
 
@@ -559,7 +570,8 @@ Augment the `pom.xml` to create a JAR with the following manifest:
 </build>
 ```
 
-The above plugin instructs the JAR to look for the necessary dependencies in the `lib/` relative folder. The layout of the folder is also in the _maven repository_ style.
+The above plugin instructs the JAR to look for the necessary dependencies in the `lib/` relative folder.
+The layout of the folder is also in the *maven repository* style.
 
 ```bash
 ❯ unzip -q -c $(nix-build --no-out-link runnable-jar.nix)/share/java/maven-demo-1.0.jar META-INF/MANIFEST.MF

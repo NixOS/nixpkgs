@@ -5,7 +5,6 @@
 `pkgs.substitute` is a wrapper around [the `substitute` Bash function](#fun-substitute) in the standard environment.
 It replaces strings in `src` as specified by the `substitutions` argument.
 
-
 :::{.example #ex-pkgs-substitute}
 # Usage of `pkgs.substitute`
 
@@ -70,7 +69,7 @@ replaceVars ./say-goodbye.sh {
 
 such that `$out` will result in something like the following:
 
-```
+```bash
 #! /nix/store/s30jrpgav677fpc9yvkqsib70xfmx7xi-bash-5.2p26/bin/bash
 
 echo @unchanged@

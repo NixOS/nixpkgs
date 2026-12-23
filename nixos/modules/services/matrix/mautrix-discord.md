@@ -89,7 +89,8 @@ For more detail, see the [Mautrix-Discord documentation](https://docs.mau.fi/bri
 
 ## Advanced Configuration {#module-services-mautrix-discord-advanced}
 
-The upstream default configuration is available at [example-config.yaml](https://github.com/mautrix/discord/blob/main/example-config.yaml). To print the generated default configuration from the package, run:
+The upstream default configuration is available at [example-config.yaml](https://github.com/mautrix/discord/blob/main/example-config.yaml).
+To print the generated default configuration from the package, run:
 
 ```bash
 nix-shell -p mautrix-discord --run "mautrix-discord -e"
@@ -107,7 +108,8 @@ nix-shell -p mautrix-discord --run "mautrix-discord -e"
 }
 ```
 
-Encryption needs additional bridge-side setup. See the [bridge encryption documentation](https://docs.mau.fi/bridges/general/end-to-bridge-encryption.html) for details.
+Encryption needs additional bridge-side setup.
+See the [bridge encryption documentation](https://docs.mau.fi/bridges/general/end-to-bridge-encryption.html) for details.
 
 ### Backfill {#module-services-mautrix-discord-backfill}
 
@@ -133,8 +135,10 @@ Encryption needs additional bridge-side setup. See the [bridge encryption docume
   };
 }
 ```
-where  `/run/secrets/mautrix-discord-env` contains
-```
+
+where `/run/secrets/mautrix-discord-env` contains
+
+```env
 SHARED_SECRET=aProtectedSecret
 ```
 
