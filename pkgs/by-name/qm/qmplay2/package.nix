@@ -7,32 +7,31 @@
   ffmpeg,
   fribidi,
   game-music-emu,
-  libxdmcp,
-  libxv,
   libass,
   libcddb,
   libcdio,
-  libpulseaudio,
-  libsidplayfp,
-  libva,
-  libxcb,
-  ninja,
-  pkg-config,
-  shaderc,
-  qt5,
-  qt6,
-  taglib,
-  vulkan-headers,
-  vulkan-tools,
-  deno,
-  expat,
   libmpg123,
   libogg,
   libopenmpt,
+  libpulseaudio,
+  libsidplayfp,
   libsysprof-capture,
+  libva,
   libvorbis,
+  libx11,
+  libxcb,
+  libxdmcp,
+  libxv,
+  ninja,
   pipewire,
+  pkg-config,
+  qt5,
+  qt6,
   rubberband,
+  shaderc,
+  taglib,
+  vulkan-headers,
+  yt-dlp,
   # Configurable options
   qtVersion ? "6", # Can be 5 or 6
 }:
@@ -51,8 +50,21 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     pushd src
     cp -va ${sources.qmvk.src}/* qmvk/
-    chmod --recursive 744 qmvk
     popd
+
+    # Use nixpkgs vulkan-headers instead of the empty git submodule
+    substituteInPlace CMakeLists.txt \
+        --replace-fail 'set(Vulkan_INCLUDE_DIRS "''${CMAKE_SOURCE_DIR}/src/qmplay2/vulkan/headers/include")' \
+                       'set(Vulkan_INCLUDE_DIRS "${vulkan-headers}/include")'
+
+    # Use yt-dlp in nixpkgs
+    substituteInPlace src/qmplay2/YouTubeDL.cpp \
+      --replace-fail 'QMPlay2Core.getSettingsDir() + getYtDlpFileName()' \
+                      '"${lib.getExe yt-dlp}"' \
+      --replace-fail 'if (!getCustomFilePath().isEmpty())' \
+                     'if (true) // nix managed' \
+      --replace-fail 'if (QMPlay2Core.getSettings().getBool("YtDl/DontAutoUpdate"))' \
+                     'if (true) // nix managed'
   '';
 
   nativeBuildInputs = [
@@ -61,49 +73,66 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     shaderc
   ]
-  ++ lib.optionals (qtVersion == "6") [ qt6.wrapQtAppsHook ]
-  ++ lib.optionals (qtVersion == "5") [ qt5.wrapQtAppsHook ];
+  ++ lib.optionals (qtVersion == "6") [
+    qt6.wrapQtAppsHook
+    qt6.qttools
+  ]
+  ++ lib.optionals (qtVersion == "5") [
+    qt5.wrapQtAppsHook
+    qt5.qttools
+  ];
 
   buildInputs = [
     alsa-lib
     ffmpeg
     fribidi
     game-music-emu
-    libxdmcp
-    libxv
     libass
     libcddb
     libcdio
-    libpulseaudio
-    libsidplayfp
-    libva
-    libxcb
-    taglib
-    vulkan-headers
-    vulkan-tools
-    deno
-    expat
     libmpg123
     libogg
     libopenmpt
+    libpulseaudio
+    libsidplayfp
     libsysprof-capture
+    libva
     libvorbis
+    libx11
+    libxcb
+    libxdmcp
+    libxv
     pipewire
+    rubberband
+    taglib
   ]
   ++ lib.optionals (qtVersion == "6") [
-    rubberband
     qt6.qt5compat
     qt6.qtbase
+    qt6.qtdeclarative
     qt6.qtsvg
-    qt6.qttools
+    vulkan-headers
   ]
   ++ lib.optionals (qtVersion == "5") [
     qt5.qtbase
-    qt5.qttools
+    qt5.qtdeclarative
+    qt5.qtsvg
   ];
 
-  cmakeFlags = lib.optionals (qtVersion == "5") [
+  cmakeFlags = [
+    (lib.cmakeBool "USE_GIT_VERSION" false)
+    (lib.cmakeBool "USE_UPDATES" false)
+  ]
+  ++ lib.optionals (qtVersion == "5") [
     (lib.cmakeBool "BUILD_WITH_QT6" false)
+  ];
+
+  qtWrapperArgs = [
+    # QMPlay2 loads libX11 dynamically.
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    (lib.makeLibraryPath [ libx11 ])
   ];
 
   strictDeps = true;
@@ -112,9 +141,6 @@ stdenv.mkDerivation (finalAttrs: {
   # But sometimes we come across case-insensitive filesystems...
   postInstall = ''
     [ -e $out/bin/qmplay2 ] || ln -s $out/bin/QMPlay2 $out/bin/qmplay2
-
-    wrapQtApp $out/bin/qmplay2 \
-      --prefix PATH : ${lib.makeBinPath [ deno ]}
   '';
 
   passthru = {
