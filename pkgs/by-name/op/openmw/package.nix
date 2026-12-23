@@ -38,7 +38,7 @@ assert lib.assertOneOf "GLPreference" GLPreference [
 ];
 stdenv.mkDerivation (finalAttrs: {
   pname = "openmw";
-  version = "0.51.0";
+  version = "0.52.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "OpenMW";
     repo = "openmw";
     tag = "openmw-${finalAttrs.version}";
-    hash = "sha256-D+2nEQRkAjmDvRoas9bYPmdygQYT3MAv46n73OonE0o=";
+    hash = "sha256-W/2w8peCZMbo/aQpHR4y/zzgU1bzYBHyiJRyF/60nkI=";
   };
 
   postPatch = ''
