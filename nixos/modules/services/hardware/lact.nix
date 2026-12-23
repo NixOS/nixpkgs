@@ -96,6 +96,8 @@ in
       description = "LACT GPU Control Daemon";
       wantedBy = [ "multi-user.target" ];
 
+      path = [ "/run/wrappers" ];
+
       # Restart when the config file changes.
       restartTriggers = lib.mkIf (cfg.settings != { }) [ configFile ];
     };
