@@ -58,9 +58,9 @@ buildGoModule (finalAttrs: {
   '';
 
   preBuild = ''
-    ldflags+=" -X \"github.com/alist-org/alist/v3/internal/conf.GoVersion=$(go version | sed 's/go version //')\""
-    ldflags+=" -X \"github.com/alist-org/alist/v3/internal/conf.BuiltAt=$(cat SOURCE_DATE_EPOCH)\""
-    ldflags+=" -X github.com/alist-org/alist/v3/internal/conf.GitCommit=$(cat COMMIT)"
+    ldflags+=("-X \"github.com/alist-org/alist/v3/internal/conf.GoVersion=$(go version | sed 's/go version //')\"")
+    ldflags+=("-X \"github.com/alist-org/alist/v3/internal/conf.BuiltAt=$(cat SOURCE_DATE_EPOCH)\"")
+    ldflags+=("-X github.com/alist-org/alist/v3/internal/conf.GitCommit=$(cat COMMIT)")
   '';
   __darwinAllowLocalNetworking = true;
 
@@ -101,6 +101,8 @@ buildGoModule (finalAttrs: {
       hash = "sha256-vkVFo85B9RdyDqfcIEWnlqnRpU9Q0/8yx+rzFMExPoM=";
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "File list/WebDAV program that supports multiple storages";
