@@ -9,7 +9,6 @@ It also comes with privacy friendly default logging settings.
 ## Configuration {#module-services-crab-hole-configuration}
 As an example config file using Cloudflare as DoT upstream, you can use this [crab-hole.toml](https://github.com/LuckyTurtleDev/crab-hole/blob/main/example-config.toml)
 
-
 The following is a basic nix config using UDP as a downstream and Cloudflare as upstream.
 
 ```nix
@@ -73,6 +72,7 @@ Below you can find a brief overview over the various protocol options together w
 UDP is the simplest downstream, but it is not encrypted.
 If you want encryption, you need to use another protocol.
 ***Note:** This also opens a TCP port*
+
 ```nix
 {
   services.crab-hole.settings.downstream = [
@@ -87,12 +87,12 @@ If you want encryption, you need to use another protocol.
 
 #### TLS {#module-services-crab-hole-tls}
 TLS is a simple encrypted options to serve DNS.
-It comes with similar settings to UDP,
-but you additionally need a valid TLS certificate and its private key.
+It comes with similar settings to UDP, but you additionally need a valid TLS certificate and its private key.
 The later are specified via a path to the files.
 A valid TLS certificate and private key can be obtained using services like ACME.
 Make sure the crab-hole service user has access to these files.
 Additionally you can set an optional timeout value.
+
 ```nix
 {
   services.crab-hole.settings.downstream = [
@@ -115,6 +115,7 @@ This protocol might need a reverse proxy if other HTTPS services are to share th
 Make sure the service has permissions to access the certificate and key.
 
 ***Note:** this config is untested*
+
 ```nix
 {
   services.crab-hole.settings.downstream = [
@@ -137,6 +138,7 @@ Make sure the service has permissions to access the certificate and key.
 QUIC has identical settings to the HTTPS protocol.
 Since by default it doesn't run on the standard HTTPS port, you shouldn't need a reverse proxy.
 Make sure the service has permissions to access the certificate and key.
+
 ```nix
 {
   services.crab-hole.settings.downstream = [
@@ -156,9 +158,11 @@ Make sure the service has permissions to access the certificate and key.
 ```
 
 ### Upstream options {#module-services-crab-hole-upstream-options}
-You can set additional options of the underlying DNS server. A full list of all the options can be found in the [hickory-dns documentation](https://docs.rs/trust-dns-resolver/0.23.0/trust_dns_resolver/config/struct.ResolverOpts.html).
+You can set additional options of the underlying DNS server.
+A full list of all the options can be found in the [hickory-dns documentation](https://docs.rs/trust-dns-resolver/0.23.0/trust_dns_resolver/config/struct.ResolverOpts.html).
 
 This can look like the following example.
+
 ```nix
 {
   services.crab-hole.settings.upstream.options = {
@@ -208,6 +212,7 @@ It can happen that the created certificates for TLS, HTTPS or QUIC are owned by 
 For ACME for example this would be `acme:acme`.
 To give the crab-hole service access to these files, the group which owns the certificate can be added as a supplementary group to the service.
 For ACME for example:
+
 ```nix
 { services.crab-hole.supplementaryGroups = [ "acme" ]; }
 ```

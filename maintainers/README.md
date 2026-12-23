@@ -176,6 +176,7 @@ As an alternative to tracking team members in `team-list.nix`, a corresponding G
 1. Wait for the sync PR to be merged.
 1. You can now inherit the GitHub team's members in `team-list.nix` entries.
    The syntax is `github = "team-name"`:
+
    ```nix
    {
      ci = {

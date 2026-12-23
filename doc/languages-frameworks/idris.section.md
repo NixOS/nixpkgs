@@ -8,7 +8,8 @@ The easiest way to get a working idris version is to install the `idris` attribu
 $ nix-env -f "<nixpkgs>" -iA idris
 ```
 
-This however only provides the `prelude` and `base` libraries. To install idris with additional libraries, you can use the `idrisPackages.with-packages` function, e.g. in an overlay in `~/.config/nixpkgs/overlays/my-idris.nix`:
+This however only provides the `prelude` and `base` libraries.
+To install idris with additional libraries, you can use the `idrisPackages.with-packages` function, e.g. in an overlay in `~/.config/nixpkgs/overlays/my-idris.nix`:
 
 ```nix
 self: super: {
