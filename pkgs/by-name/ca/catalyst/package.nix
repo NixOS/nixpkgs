@@ -5,6 +5,7 @@
   cmake,
   gfortran,
   mpi,
+  conduit,
   python3Packages,
   ctestCheckHook,
   mpiCheckPhaseHook,
@@ -16,7 +17,17 @@
   testers,
   catalyst,
 }:
-
+let
+  conduit' = conduit.override {
+    inherit
+      mpi
+      mpiSupport
+      python3Packages
+      pythonSupport
+      fortranSupport
+      ;
+  };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "catalyst";
   version = "2.1.0";
@@ -40,25 +51,28 @@ stdenv.mkDerivation (finalAttrs: {
     gfortran
   ];
 
-  propagatedBuildInputs =
-    # create meta package providing dist-info for python3Packages.catalyst that common cmake build does not do
-    lib.optional pythonSupport (
-      python3Packages.mkPythonMetaPackage {
-        inherit (finalAttrs) pname version meta;
-        dependencies =
-          with python3Packages;
-          [
-            numpy
-          ]
-          ++ lib.optional mpiSupport (mpi4py.override { inherit mpi; });
-      }
-    )
-    ++ lib.optional mpiSupport mpi;
+  propagatedBuildInputs = [
+    conduit'
+  ]
+  # create meta package providing dist-info for python3Packages.catalyst that common cmake build does not do
+  ++ lib.optional pythonSupport (
+    python3Packages.mkPythonMetaPackage {
+      inherit (finalAttrs) pname version meta;
+      dependencies =
+        with python3Packages;
+        [
+          numpy
+        ]
+        ++ lib.optional mpiSupport (mpi4py.override { inherit mpi; });
+    }
+  )
+  ++ lib.optional mpiSupport mpi;
 
   cmakeFlags = [
     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+    (lib.cmakeBool "CATALYST_WITH_EXTERNAL_CONDUIT" true)
     (lib.cmakeBool "CATALYST_USE_MPI" mpiSupport)
     (lib.cmakeBool "CATALYST_WRAP_PYTHON" pythonSupport)
     (lib.cmakeBool "CATALYST_WRAP_FORTRAN" fortranSupport)
