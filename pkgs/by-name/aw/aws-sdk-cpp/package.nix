@@ -10,6 +10,7 @@
   nix,
   arrow-cpp,
   aws-sdk-cpp,
+  testers,
   # Allow building a limited set of APIs, e.g. ["s3" "ec2"].
   apis ? [ "*" ],
   # Whether to enable AWS' custom memory management.
@@ -153,6 +154,12 @@ stdenv.mkDerivation (finalAttrs: {
           fi
         '';
       };
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
     };
   };
 
@@ -164,5 +171,10 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     # building ec2 runs out of memory: cc1plus: out of memory allocating 33554372 bytes after a total of 74424320 bytes
     broken = stdenv.buildPlatform.is32bit && ((builtins.elem "ec2" apis) || (builtins.elem "*" apis));
+    pkgConfigModules = import ./config-modules.nix;
+    # One CMake module has the wrong name:
+    # It should be either aws-cpp-sdk-AWSMigrationHubConfig.cmake or aws-cpp-sdk-awsmigrationhub-config.cmake
+    # but it is aws-cpp-sdk-AWSMigrationHub-config.cmake
+    cmakeConfigModules = (lib.lists.remove "aws-cpp-sdk-AWSMigrationHub" (import ./config-modules.nix));
   };
 })
