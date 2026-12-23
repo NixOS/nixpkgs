@@ -33,14 +33,14 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has 
 
 : The name of the generated image.
 
-`tag` (String or Null; _optional_)
+`tag` (String or Null; *optional*)
 
 : Tag of the generated image.
   If `null`, the hash of the nix derivation will be used as the tag.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`fromImage` (Path or Null; _optional_)
+`fromImage` (Path or Null; *optional*)
 
 : The repository tarball of an image to be used as the base for the generated image.
   It must be a valid Docker image, such as one exported by `docker image save`, or another image built with the `dockerTools` utility functions.
@@ -54,47 +54,49 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has 
   Only **Env** configuration is inherited from the base image.
   :::
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`fromImageName` (String or Null; _optional_)
-
-: Used to specify the image within the repository tarball in case it contains multiple images.
-  A value of `null` means that `buildImage` will use the first image available in the repository.
-
-  :::{.note}
-  This must be used with `fromImageTag`. Using only `fromImageName` without `fromImageTag` will make `buildImage` use the first image available in the repository.
-  :::
-
-  _Default value:_ `null`.
-
-`fromImageTag` (String or Null; _optional_)
+`fromImageName` (String or Null; *optional*)
 
 : Used to specify the image within the repository tarball in case it contains multiple images.
   A value of `null` means that `buildImage` will use the first image available in the repository.
 
   :::{.note}
-  This must be used with `fromImageName`. Using only `fromImageTag` without `fromImageName` will make `buildImage` use the first image available in the repository.
+  This must be used with `fromImageTag`.
+  Using only `fromImageName` without `fromImageTag` will make `buildImage` use the first image available in the repository.
   :::
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`copyToRoot` (Path, List of Paths, or Null; _optional_)
+`fromImageTag` (String or Null; *optional*)
+
+: Used to specify the image within the repository tarball in case it contains multiple images.
+  A value of `null` means that `buildImage` will use the first image available in the repository.
+
+  :::{.note}
+  This must be used with `fromImageName`.
+  Using only `fromImageTag` without `fromImageName` will make `buildImage` use the first image available in the repository.
+  :::
+
+  *Default value:* `null`.
+
+`copyToRoot` (Path, List of Paths, or Null; *optional*)
 
 : Files to add to the generated image.
   Anything that coerces to a path (e.g. a derivation) can also be used.
   This can be seen as an equivalent of `ADD contents/ /` in a `Dockerfile`.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`keepContentsDirlinks` (Boolean; _optional_)
+`keepContentsDirlinks` (Boolean; *optional*)
 
 : When adding files to the generated image (as specified by `copyToRoot`), this attribute controls whether to preserve symlinks to directories.
   If `false`, the symlinks will be transformed into directories.
   This behaves the same as `rsync -k` when `keepContentsDirlinks` is `false`, and the same as `rsync -K` when `keepContentsDirlinks` is `true`.
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
-`runAsRoot` (String or Null; _optional_)
+`runAsRoot` (String or Null; *optional*)
 
 : A bash script that will run as root inside a VM that contains the existing layers of the base image and the new generated layer (including the files from `copyToRoot`).
   The script will be run with a working directory of `/`.
@@ -114,9 +116,9 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has 
   Copying their dependencies into the generated image is a step that happens after `runAsRoot` finishes running.
   :::
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`extraCommands` (String; _optional_)
+`extraCommands` (String; *optional*)
 
 : A bash script that will run before the layer created by `buildImage` is finalised.
   The script will be run on some (opaque) working directory which will become `/` once the layer is created.
@@ -125,39 +127,39 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has 
 
   See [](#ex-dockerTools-buildImage-extraCommands) for how to work with this attribute, and subtle differences compared to `runAsRoot`.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`config` (Attribute Set or Null; _optional_)
+`config` (Attribute Set or Null; *optional*)
 
 : Used to specify the configuration of the containers that will be started off the generated image.
   Must be an attribute set, with each attribute as listed in the [Docker Image Specification v1.3.1](https://github.com/moby/docker-image-spec/blob/v1.3.1/spec.md#image-json-field-descriptions).
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`architecture` (String; _optional_)
+`architecture` (String; *optional*)
 
 : Used to specify the image architecture.
   This is useful for multi-architecture builds that don't need cross compiling.
   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/v1.1.1/config.md#properties), which should still be compatible with Docker.
   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
 
-  _Default value:_ the same value from `pkgs.go.GOARCH`.
+  *Default value:* the same value from `pkgs.go.GOARCH`.
 
-`diskSize` (Number; _optional_)
+`diskSize` (Number; *optional*)
 
 : Controls the disk size in MiB (1024x1024 bytes) of the VM used to run the script specified in `runAsRoot`.
   This attribute is ignored if `runAsRoot` is `null`.
 
-  _Default value:_ 1024.
+  *Default value:* 1024.
 
-`buildVMMemorySize` (Number; _optional_)
+`buildVMMemorySize` (Number; *optional*)
 
 : Controls the amount of memory in MiB (1024x1024 bytes) provisioned for the VM used to run the script specified in `runAsRoot`.
   This attribute is ignored if `runAsRoot` is `null`.
 
-  _Default value:_ 512.
+  *Default value:* 512.
 
-`created` (String; _optional_)
+`created` (String; *optional*)
 
 : Specifies the time of creation of the generated image.
   This should be either a date and time formatted according to [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) or `"now"`, in which case `buildImage` will use the current date.
@@ -168,43 +170,45 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has 
   Using `"now"` means that the generated image will not be reproducible anymore (because the date will always change whenever it's built).
   :::
 
-  _Default value:_ `"1970-01-01T00:00:01Z"`.
+  *Default value:* `"1970-01-01T00:00:01Z"`.
 
-`uid` (Number; _optional_)
+`uid` (Number; *optional*)
 
 : The uid of the user that will own the files packed in the new layer built by `buildImage`.
 
-  _Default value:_ 0.
+  *Default value:* 0.
 
-`gid` (Number; _optional_)
+`gid` (Number; *optional*)
 
 : The gid of the group that will own the files packed in the new layer built by `buildImage`.
 
-  _Default value:_ 0.
+  *Default value:* 0.
 
-`compressor` (String; _optional_)
+`compressor` (String; *optional*)
 
 : Selects the algorithm used to compress the image.
 
-  _Default value:_ `"gz"`.\
-  _Possible values:_ `"none"`, `"gz"`, `"zstd"`.
+  *Default value:* `"gz"`.\
+  *Possible values:* `"none"`, `"gz"`, `"zstd"`.
 
-`includeNixDB` (Boolean; _optional_)
+`includeNixDB` (Boolean; *optional*)
 
 : Populate the nix database in the image with the dependencies of `copyToRoot`.
   The main purpose is to be able to use nix commands in the container.
 
   :::{.caution}
-  Be careful since this doesn't work well in combination with `fromImage`. In particular, in a multi-layered image, only the Nix paths from the lower image will be in the database.
+  Be careful since this doesn't work well in combination with `fromImage`.
+  In particular, in a multi-layered image, only the Nix paths from the lower image will be in the database.
 
   This also neglects to register the store paths that are pulled into the image as a dependency of one of the other values, but aren't a dependency of `copyToRoot`.
   :::
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
 `meta` (Attribute Set)
 
-: The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`. Accepts `description`, `maintainers` and any other `meta` attributes.
+: The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`.
+  Accepts `description`, `maintainers` and any other `meta` attributes.
 
 `contents` **DEPRECATED**
 
@@ -486,14 +490,14 @@ This allows the function to produce reproducible images.
 
 : The name of the generated image.
 
-`tag` (String or Null; _optional_)
+`tag` (String or Null; *optional*)
 
 : Tag of the generated image.
   If `null`, the hash of the nix derivation will be used as the tag.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`fromImage`(Path or Null; _optional_)
+`fromImage`(Path or Null; *optional*)
 
 : The repository tarball of an image to be used as the base for the generated image.
   It must be a valid Docker image, such as one exported by `docker image save`, or another image built with the `dockerTools` utility functions.
@@ -502,9 +506,9 @@ This allows the function to produce reproducible images.
 
   If specified, the created layers will be appended to the layers defined in the base image.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`contents` (Path or List of Paths; _optional_) []{#dockerTools-buildLayeredImage-arg-contents}
+`contents` (Path or List of Paths; *optional*) []{#dockerTools-buildLayeredImage-arg-contents}
 
 : Directories whose contents will be added to the generated image.
   Things that coerce to paths (e.g. a derivation) can also be used.
@@ -514,9 +518,9 @@ This allows the function to produce reproducible images.
   They will be added as links to the actual files (e.g., links to the store paths).
   The actual files will be added in previous layers.
 
-  _Default value:_ `[]`
+  *Default value:* `[]`
 
-`config` (Attribute Set or Null; _optional_) []{#dockerTools-buildLayeredImage-arg-config}
+`config` (Attribute Set or Null; *optional*) []{#dockerTools-buildLayeredImage-arg-config}
 
 : Used to specify the configuration of the containers that will be started off the generated image.
   Must be an attribute set, with each attribute as listed in the [Docker Image Specification v1.3.0](https://github.com/moby/moby/blob/46f7ab808b9504d735d600e259ca0723f76fb164/image/spec/spec.md#image-json-field-descriptions).
@@ -524,18 +528,18 @@ This allows the function to produce reproducible images.
   If any packages are used directly in `config`, they will be automatically included in the generated image.
   See [](#ex-dockerTools-streamLayeredImage-configclosure) for an example.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`architecture` (String; _optional_)
+`architecture` (String; *optional*)
 
 : Used to specify the image architecture.
   This is useful for multi-architecture builds that don't need cross compiling.
   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
 
-  _Default value:_ the same value from `pkgs.go.GOARCH`.
+  *Default value:* the same value from `pkgs.go.GOARCH`.
 
-`created` (String; _optional_)
+`created` (String; *optional*)
 
 : Specifies the time of creation of the generated image.
   This date will be used for the image metadata.
@@ -545,9 +549,9 @@ This allows the function to produce reproducible images.
   Using `"now"` means that the generated image will not be reproducible anymore (because the date will always change whenever it's built).
   :::
 
-  _Default value:_ `"1970-01-01T00:00:01Z"`.
+  *Default value:* `"1970-01-01T00:00:01Z"`.
 
-`mtime` (String; _optional_)
+`mtime` (String; *optional*)
 
 : Specifies the time used for the modification timestamp of files within the layers of the generated image.
   This should be either a date and time formatted according to [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601) or `"now"`, in which case the current date will be used.
@@ -557,19 +561,19 @@ This allows the function to produce reproducible images.
   Using `"now"` also means that the generated image will not be reproducible anymore (because the date will always change whenever it's built).
   :::
 
-  _Default value:_ `"1970-01-01T00:00:01Z"`.
+  *Default value:* `"1970-01-01T00:00:01Z"`.
 
-`uid` (Number; _optional_) []{#dockerTools-buildLayeredImage-arg-uid}
-`gid` (Number; _optional_) []{#dockerTools-buildLayeredImage-arg-gid}
-`uname` (String; _optional_) []{#dockerTools-buildLayeredImage-arg-uname}
-`gname` (String; _optional_) []{#dockerTools-buildLayeredImage-arg-gname}
+`uid` (Number; *optional*) []{#dockerTools-buildLayeredImage-arg-uid}
+`gid` (Number; *optional*) []{#dockerTools-buildLayeredImage-arg-gid}
+`uname` (String; *optional*) []{#dockerTools-buildLayeredImage-arg-uname}
+`gname` (String; *optional*) []{#dockerTools-buildLayeredImage-arg-gname}
 
 : Credentials for Nix store ownership.
   Can be overridden to, e.g., `1000` / `1000` / `"user"` / `"user"` to enable building a container where Nix can be used as an unprivileged user in single-user mode.
 
-  _Default value:_ `0` / `0` / `"root"` / `"root"`
+  *Default value:* `0` / `0` / `"root"` / `"root"`
 
-`maxLayers` (Number; _optional_) []{#dockerTools-buildLayeredImage-arg-maxLayers}
+`maxLayers` (Number; *optional*) []{#dockerTools-buildLayeredImage-arg-maxLayers}
 
 : The maximum number of layers that will be used by the generated image.
   If a `fromImage` was specified, the number of layers used by `fromImage` will be subtracted from `maxLayers` to ensure that the image generated will have at most `maxLayers`.
@@ -579,16 +583,16 @@ This allows the function to produce reproducible images.
   For Docker, see [this issue on GitHub](https://github.com/docker/docs/issues/8230).
   :::
 
-  _Default value:_ 100.
+  *Default value:* 100.
 
-`extraCommands` (String; _optional_)
+`extraCommands` (String; *optional*)
 
 : A bash script that will run in the context of the layer created with the contents specified by `contents`.
   At the moment this script runs, only the contents directly specified by `contents` will be available as links.
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`fakeRootCommands` (String; _optional_)
+`fakeRootCommands` (String; *optional*)
 
 : A bash script that will run in the context of the layer created with the contents specified by `contents`.
   During the process to generate that layer, the script in `extraCommands` will be run first, if specified.
@@ -603,9 +607,9 @@ This allows the function to produce reproducible images.
   Due to how fakeroot works, static binaries cannot perform privileged file operations in `fakeRootCommands`, unless `enableFakechroot` is set to `true`.
   :::
 
-  _Default value:_ `""`.
+  *Default value:* `""`.
 
-`enableFakechroot` (Boolean; _optional_)
+`enableFakechroot` (Boolean; *optional*)
 
 : By default, the script specified in `fakeRootCommands` only runs inside a fakeroot environment.
   If `enableFakechroot` is `true`, a more complete chroot environment will be created using [`proot`](https://proot-me.github.io/) before running the script in `fakeRootCommands`.
@@ -613,9 +617,9 @@ This allows the function to produce reproducible images.
   This allows scripts that perform installation in `/` to work as expected.
   This can be seen as an equivalent of `RUN ...` in a `Dockerfile`.
 
-  _Default value:_ `false`
+  *Default value:* `false`
 
-`includeStorePaths` (Boolean; _optional_)
+`includeStorePaths` (Boolean; *optional*)
 
 : The files specified in `contents` are put into layers in the generated image.
   If `includeStorePaths` is `false`, the actual files will not be included in the generated image, and only links to them will be added instead.
@@ -624,30 +628,32 @@ This allows the function to produce reproducible images.
 
   See [](#ex-dockerTools-streamLayeredImage-exploringlayers) to understand the impact of setting `includeStorePaths` to `false`.
 
-  _Default value:_ `true`
+  *Default value:* `true`
 
-`includeNixDB` (Boolean; _optional_)
+`includeNixDB` (Boolean; *optional*)
 
 : Populate the nix database in the image with the dependencies of `copyToRoot`.
   The main purpose is to be able to use nix commands in the container.
 
   :::{.caution}
-  Be careful since this doesn't work well in combination with `fromImage`. In particular, in a multi-layered image, only the Nix paths from the lower image will be in the database.
+  Be careful since this doesn't work well in combination with `fromImage`.
+  In particular, in a multi-layered image, only the Nix paths from the lower image will be in the database.
 
   This also neglects to register the store paths that are pulled into the image as a dependency of one of the other values, but aren't a dependency of `copyToRoot`.
   :::
 
-  _Default value:_ `false`.
+  *Default value:* `false`.
 
 `meta` (Attribute Set)
 
-: The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`. Accepts `description`, `maintainers` and any other `meta` attributes.
+: The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`.
+  Accepts `description`, `maintainers` and any other `meta` attributes.
 
-`passthru` (Attribute Set; _optional_)
+`passthru` (Attribute Set; *optional*)
 
 : Use this to pass any attributes as [`passthru`](#chap-passthru) for the resulting derivation.
 
-  _Default value:_ `{}`
+  *Default value:* `{}`
 
 ### Passthru outputs {#ssec-pkgs-dockerTools-streamLayeredImage-passthru-outputs}
 
@@ -733,7 +739,7 @@ A final layer will be created only with symlinks for the `hello` package.
 
 The image generated will have the following directory structure (some directories were collapsed for readability):
 
-```
+```text
 ├── bin
 │   └── hello → /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1/bin/hello
 ├── nix
@@ -768,7 +774,7 @@ dockerTools.streamLayeredImage {
 
 After building this package, the image will have the following directory structure:
 
-```
+```text
 ├── bin
 │   └── hello → /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1/bin/hello
 └── share
@@ -806,6 +812,7 @@ dockerTools.streamLayeredImage {
 :::
 
 []{#ssec-pkgs-dockerTools-fetchFromRegistry}
+
 ## pullImage {#ssec-pkgs-dockerTools-pullImage}
 
 This function is similar to the `docker image pull` command, which means it can be used to pull a Docker image from a registry that implements the [Docker Registry HTTP API V2](https://distribution.github.io/distribution/spec/api/).
@@ -852,49 +859,49 @@ See [](#ex-dockerTools-pullImage-nixprefetchdocker) for a tool that can help gat
   Internally, this is passed to the [`outputHash`](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-outputHash) attribute of the resulting derivation.
   This is needed to provide a guarantee to Nix that the contents of the image haven't changed, because Nix doesn't support the value in `imageDigest`.
 
-`finalImageName` (String; _optional_)
+`finalImageName` (String; *optional*)
 
 : Specifies the name that will be used for the image after it has been downloaded.
   This only applies after the image is downloaded, and is not used to identify the image to be downloaded in the registry.
   Use `imageName` for that instead.
 
-  _Default value:_ the same value specified in `imageName`.
+  *Default value:* the same value specified in `imageName`.
 
-`finalImageTag` (String; _optional_)
+`finalImageTag` (String; *optional*)
 
 : Specifies the tag that will be used for the image after it has been downloaded.
   This only applies after the image is downloaded, and is not used to identify the image to be downloaded in the registry.
 
-  _Default value:_ `"latest"`.
+  *Default value:* `"latest"`.
 
-`os` (String; _optional_)
+`os` (String; *optional*)
 
 : Specifies the operating system of the image to pull.
   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
   According to the linked specification, all possible values for `$GOOS` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `darwin` or `linux`.
 
-  _Default value:_ `"linux"`.
+  *Default value:* `"linux"`.
 
-`arch` (String; _optional_)
+`arch` (String; *optional*)
 
 : Specifies the architecture of the image to pull.
   If specified, its value should follow the [OCI Image Configuration Specification](https://github.com/opencontainers/image-spec/blob/main/config.md#properties), which should still be compatible with Docker.
   According to the linked specification, all possible values for `$GOARCH` in [the Go docs](https://go.dev/doc/install/source#environment) should be valid, but will commonly be one of `386`, `amd64`, `arm`, or `arm64`.
 
-  _Default value:_ the same value from `pkgs.go.GOARCH`.
+  *Default value:* the same value from `pkgs.go.GOARCH`.
 
-`tlsVerify` (Boolean; _optional_)
+`tlsVerify` (Boolean; *optional*)
 
 : Used to enable or disable HTTPS and TLS certificate verification when communicating with the chosen Docker registry.
   Setting this to `false` will make `pullImage` connect to the registry through HTTP.
 
-  _Default value:_ `true`.
+  *Default value:* `true`.
 
-`name` (String; _optional_)
+`name` (String; *optional*)
 
 : The name used for the output in the Nix store path.
 
-  _Default value:_ a value derived from `finalImageName` and `finalImageTag`, with some symbols replaced.
+  *Default value:* a value derived from `finalImageName` and `finalImageTag`, with some symbols replaced.
   It is recommended to treat the default as an opaque value.
 
 ### Examples {#ssec-pkgs-dockerTools-pullImage-examples}
@@ -962,6 +969,7 @@ It is important to supply the `--arch` and `--os` arguments to `nix-prefetch-doc
 By default, `nix-prefetch-docker` will set `os` to `linux` and `arch` to `amd64`.
 
 Run `nix-prefetch-docker --help` for a list of all supported arguments:
+
 ```shell
 $ nix run nixpkgs#nix-prefetch-docker -- --help
 (output removed for clarity)
@@ -996,39 +1004,41 @@ Because of this, using this function requires the `kvm` device to be available, 
 
   See [](#ex-dockerTools-exportImage-naming) and [](#ex-dockerTools-exportImage-fromImagePath) to understand the connection between `fromImage`, `name`, and the name used for the output of `exportImage`.
 
-`fromImageName` (String or Null; _optional_)
+`fromImageName` (String or Null; *optional*)
 
 : Used to specify the image within the repository tarball in case it contains multiple images.
   A value of `null` means that `exportImage` will use the first image available in the repository.
 
   :::{.note}
-  This must be used with `fromImageTag`. Using only `fromImageName` without `fromImageTag` will make `exportImage` use the first image available in the repository.
+  This must be used with `fromImageTag`.
+  Using only `fromImageName` without `fromImageTag` will make `exportImage` use the first image available in the repository.
   :::
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`fromImageTag` (String or Null; _optional_)
+`fromImageTag` (String or Null; *optional*)
 
 : Used to specify the image within the repository tarball in case it contains multiple images.
   A value of `null` means that `exportImage` will use the first image available in the repository.
 
   :::{.note}
-  This must be used with `fromImageName`. Using only `fromImageTag` without `fromImageName` will make `exportImage` use the first image available in the repository.
+  This must be used with `fromImageName`.
+  Using only `fromImageTag` without `fromImageName` will make `exportImage` use the first image available in the repository.
   :::
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`diskSize` (Number; _optional_)
+`diskSize` (Number; *optional*)
 
 : Controls the disk size (in megabytes) of the VM used to unpack the image.
 
-  _Default value:_ 1024.
+  *Default value:* 1024.
 
-`name` (String; _optional_)
+`name` (String; *optional*)
 
 : The name used for the output in the Nix store path.
 
-  _Default value:_ the value of `fromImage.name`.
+  *Default value:* the value of `fromImage.name`.
 
 ### Examples {#ssec-pkgs-dockerTools-exportImage-examples}
 
@@ -1207,6 +1217,7 @@ The locations currently used are:
 - `/etc/pki/tls/certs/ca-bundle.crt`
 
 []{#ssec-pkgs-dockerTools-fakeNss}
+
 ### fakeNss {#sssec-pkgs-dockerTools-helpers-fakeNss}
 
 This is a re-export of the `fakeNss` package from Nixpkgs.
@@ -1374,6 +1385,7 @@ dockerTools.buildLayeredImage {
 :::
 
 []{#ssec-pkgs-dockerTools-buildNixShellImage-arguments}
+
 ## buildNixShellImage {#ssec-pkgs-dockerTools-buildNixShellImage}
 
 `buildNixShellImage` uses [`streamNixShellImage`](#ssec-pkgs-dockerTools-streamNixShellImage) underneath to build a compressed Docker-compatible repository tarball of an image that sets up an environment similar to that of running `nix-shell` on a derivation.
@@ -1382,6 +1394,7 @@ Basically, `buildNixShellImage` runs the script created by `streamNixShellImage`
 `buildNixShellImage` supports the same options as `streamNixShellImage`, see [`streamNixShellImage`](#ssec-pkgs-dockerTools-streamNixShellImage) for details.
 
 []{#ssec-pkgs-dockerTools-buildNixShellImage-example}
+
 ### Examples {#ssec-pkgs-dockerTools-buildNixShellImage-examples}
 
 :::{.example #ex-dockerTools-buildNixShellImage-hello}
@@ -1459,62 +1472,62 @@ The environment in the image doesn't match `nix-shell` or `nix-build` exactly, a
   Similarly, you can extend the image initialization script by extending `shellHook`.
   [](#ex-dockerTools-streamNixShellImage-addingShellHook) shows how to do that.
 
-`name` (String; _optional_)
+`name` (String; *optional*)
 
 : The name of the generated image.
 
-  _Default value:_ the value of `drv.name + "-env"`.
+  *Default value:* the value of `drv.name + "-env"`.
 
-`tag` (String or Null; _optional_)
+`tag` (String or Null; *optional*)
 
 : Tag of the generated image.
   If `null`, the hash of the nix derivation that builds the Docker image will be used as the tag.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`uid` (Number; _optional_)
+`uid` (Number; *optional*)
 
 : The user ID to run the container as.
   This can be seen as a `nixbld` build user.
 
-  _Default value:_ 1000.
+  *Default value:* 1000.
 
-`gid` (Number; _optional_)
+`gid` (Number; *optional*)
 
 : The group ID to run the container as.
   This can be seen as a `nixbld` build group.
 
-  _Default value:_ 1000.
+  *Default value:* 1000.
 
-`homeDirectory` (String; _optional_)
+`homeDirectory` (String; *optional*)
 
 : The home directory of the user the container is running as.
 
-  _Default value:_ `/build`.
+  *Default value:* `/build`.
 
-`shell` (String; _optional_)
+`shell` (String; *optional*)
 
 : The path to the `bash` binary to use as the shell.
   This shell is started when running the image.
   This can be seen as an equivalent of the `NIX_BUILD_SHELL` [environment variable](https://nixos.org/manual/nix/stable/command-ref/nix-shell.html#environment-variables) for {manpage}`nix-shell(1)`.
 
-  _Default value:_ the `bash` binary from the `bash` package.
+  *Default value:* the `bash` binary from the `bash` package.
 
-`command` (String or Null; _optional_)
+`command` (String or Null; *optional*)
 
 : If specified, this command will be run in the environment of the derivation in an interactive shell.
   A call to `exit` will be added after the command if it is specified, so the shell will exit after it's finished running.
   This can be seen as an equivalent of the `--command` option in {manpage}`nix-shell(1)`.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`run` (String or Null; _optional_)
+`run` (String or Null; *optional*)
 
 : Similar to the `command` attribute, but runs the command in a non-interactive shell instead.
   A call to `exit` will be added after the command if it is specified, so the shell will exit after it's finished running.
   This can be seen as an equivalent of the `--run` option in {manpage}`nix-shell(1)`.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
 ### Examples {#ssec-pkgs-dockerTools-streamNixShellImage-examples}
 

@@ -5,23 +5,17 @@
 ### Overview of Lua {#lua-overview}
 
 Several versions of the Lua interpreter are available: luajit, lua 5.1, 5.2, 5.3.
-Each interpreter is specified with a versioned identifier, e.g. `lua5_2` refers
-to Lua 5.2.
+Each interpreter is specified with a versioned identifier, e.g. `lua5_2` refers to Lua 5.2.
 Lua libraries are in separate sets, with one set per interpreter version.
 
-The interpreters have several common attributes. One of these attributes is
-`pkgs`, which is a package set of Lua libraries for this specific
-interpreter. E.g., the `busted` package corresponding to Lua 5.2 is
-is `lua5_2.pkgs.busted`, and the Lua 5.5 version is `lua5_5.pkgs.busted`.
-The main package set contains attributes for these package sets, e.g.
-`lua52Packages` refers to `lua5_2.pkgs` and `lua55Packages` to
-`lua5_5.pkgs`.
+The interpreters have several common attributes.
+One of these attributes is `pkgs`, which is a package set of Lua libraries for this specific interpreter.
+E.g., the `busted` package corresponding to Lua 5.2 is is `lua5_2.pkgs.busted`, and the Lua 5.5 version is `lua5_5.pkgs.busted`.
+The main package set contains attributes for these package sets, e.g. `lua52Packages` refers to `lua5_2.pkgs` and `lua55Packages` to `lua5_5.pkgs`.
 
-`lua`, `lua5` and `luaPackages` are convenience aliases for use outside of
-nixpkgs and are currently assigned to `lua5_5` and `lua55Packages`.
+`lua`, `lua5` and `luaPackages` are convenience aliases for use outside of nixpkgs and are currently assigned to `lua5_5` and `lua55Packages`.
 
-Note that nixpkgs patches the non-luajit interpreters to avoid referring to
-`/usr` and have `;;` (a [placeholder](https://www.lua.org/manual/5.1/manual.html#pdf-package.path) replaced with the default LUA_PATH) work correctly.
+Note that nixpkgs patches the non-luajit interpreters to avoid referring to `/usr` and have `;;` (a [placeholder](https://www.lua.org/manual/5.1/manual.html#pdf-package.path) replaced with the default LUA_PATH) work correctly.
 
 ### Installing Lua and packages {#installing-lua-and-packages}
 
@@ -45,13 +39,12 @@ and install it in your profile with
 ```shell
 nix-env -if build.nix
 ```
-Now you can use the Lua interpreter, as well as the extra packages (`busted`,
-`luafilesystem`) that you added to the environment.
+
+Now you can use the Lua interpreter, as well as the extra packages (`busted`, `luafilesystem`) that you added to the environment.
 
 #### Lua environment defined in `~/.config/nixpkgs/config.nix` {#lua-environment-defined-in-.confignixpkgsconfig.nix}
 
-If you prefer to, you could also add the environment as a package override to the Nixpkgs set, e.g.
-using `config.nix`,
+If you prefer to, you could also add the environment as a package override to the Nixpkgs set, e.g. using `config.nix`,
 
 ```nix
 {
@@ -74,8 +67,8 @@ and install it in your profile with
 ```shell
 nix-env -iA nixpkgs.myLuaEnv
 ```
-The environment is installed by referring to the attribute, and considering
-the `nixpkgs` channel was used.
+
+The environment is installed by referring to the attribute, and considering the `nixpkgs` channel was used.
 
 #### Lua environment defined in `/etc/nixos/configuration.nix` {#lua-environment-defined-in-etcnixosconfiguration.nix}
 
@@ -119,12 +112,12 @@ final: prev: {
 
 ### Temporary Lua environment with `nix-shell` {#temporary-lua-environment-with-nix-shell}
 
-
-There are two methods for loading a shell with Lua packages. The first and recommended method
-is to create an environment with `lua.buildEnv` or `lua.withPackages` and load that. E.g.
+There are two methods for loading a shell with Lua packages.
+The first and recommended method is to create an environment with `lua.buildEnv` or `lua.withPackages` and load that.
+E.g.
 
 ```sh
-$ nix-shell -p 'lua.withPackages(ps: with ps; [ busted luafilesystem ])'
+nix-shell -p 'lua.withPackages(ps: with ps; [ busted luafilesystem ])'
 ```
 
 opens a shell from which you can launch the interpreter
@@ -136,29 +129,24 @@ opens a shell from which you can launch the interpreter
 The other method, which is not recommended, does not create an environment and requires you to list the packages directly,
 
 ```sh
-$ nix-shell -p lua.pkgs.busted lua.pkgs.luafilesystem
+nix-shell -p lua.pkgs.busted lua.pkgs.luafilesystem
 ```
+
 Again, it is possible to launch the interpreter from the shell.
 The Lua interpreter has the attribute `pkgs` which contains all Lua libraries for that specific interpreter.
 
-
 ## Developing with lua {#lua-developing}
 
-Now that you know how to get a working Lua environment with Nix, it is time
-to go forward and start actually developing with Lua. There are two ways to
-package lua software, either it is on luarocks and most of it can be taken care
-of by the luarocks2nix converter or the packaging has to be done manually.
+Now that you know how to get a working Lua environment with Nix, it is time to go forward and start actually developing with Lua.
+There are two ways to package lua software, either it is on luarocks and most of it can be taken care of by the luarocks2nix converter or the packaging has to be done manually.
 Let's present the luarocks way first and the manual one in a second time.
 
 ### Packaging a library on luarocks {#packaging-a-library-on-luarocks}
 
 [Luarocks.org](https://luarocks.org/) is the main repository of lua packages.
-The site proposes two types of packages, the `rockspec` and the `src.rock`
-(equivalent of a [rockspec](https://github.com/luarocks/luarocks/wiki/Rockspec-format) but with the source).
+The site proposes two types of packages, the `rockspec` and the `src.rock` (equivalent of a [rockspec](https://github.com/luarocks/luarocks/wiki/Rockspec-format) but with the source).
 
-Luarocks-based packages are generated in [pkgs/development/lua-modules/generated-packages.nix](https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/lua-modules/generated-packages.nix) from
-the whitelist maintainers/scripts/luarocks-packages.csv and updated by running
-the package `luarocks-packages-updater`:
+Luarocks-based packages are generated in [pkgs/development/lua-modules/generated-packages.nix](https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/lua-modules/generated-packages.nix) from the whitelist maintainers/scripts/luarocks-packages.csv and updated by running the package `luarocks-packages-updater`:
 
 ```sh
 
@@ -185,8 +173,7 @@ You can try converting luarocks packages to nix packages with the command `nix-s
 
 #### Packaging a library manually {#packaging-a-library-manually}
 
-You can develop your package as you usually would, just don't forget to wrap it
-within a `toLuaModule` call, for instance
+You can develop your package as you usually would, just don't forget to wrap it within a `toLuaModule` call, for instance
 
 ```nix
 {
@@ -198,30 +185,33 @@ within a `toLuaModule` call, for instance
 }
 ```
 
-There is also the `buildLuaPackage` function that can be used when lua modules
-are not packaged for luarocks. You can see a few examples at `pkgs/top-level/lua-packages.nix`.
+There is also the `buildLuaPackage` function that can be used when lua modules are not packaged for luarocks.
+You can see a few examples at `pkgs/top-level/lua-packages.nix`.
 
 ## Lua Reference {#lua-reference}
 
 ### Lua interpreters {#lua-interpreters}
 
-Versions 5.1, 5.2, 5.3 and 5.4 of the lua interpreter are available as
-respectively `lua5_1`, `lua5_2`, `lua5_3` and `lua5_4`. Luajit is available too.
+Versions 5.1, 5.2, 5.3 and 5.4 of the lua interpreter are available as respectively `lua5_1`, `lua5_2`, `lua5_3` and `lua5_4`.
+Luajit is available too.
 The Nix expressions for the interpreters can be found in `pkgs/development/interpreters/lua-5`.
 
 #### Attributes on lua interpreters packages {#attributes-on-lua-interpreters-packages}
 
 Each interpreter has the following attributes:
 
-- `interpreter`. Alias for `${lib.getExe pkgs.lua}`.
-- `buildEnv`. Function to build lua interpreter environments with extra packages bundled together. See section *lua.buildEnv function* for usage and documentation.
-- `withPackages`. Simpler interface to `buildEnv`.
-- `pkgs`. Set of Lua packages for that specific interpreter. The package set can be modified by overriding the interpreter and passing `packageOverrides`.
+- `interpreter`: alias for `${lib.getExe pkgs.lua}`.
+- `buildEnv`: function to build lua interpreter environments with extra packages bundled together.
+  See section *lua.buildEnv function* for usage and documentation.
+- `withPackages`: simpler interface to `buildEnv`.
+- `pkgs`: set of Lua packages for that specific interpreter.
+  The package set can be modified by overriding the interpreter and passing `packageOverrides`.
 
 #### `buildLuarocksPackage` function {#buildluarockspackage-function}
 
 The `buildLuarocksPackage` function is implemented in `pkgs/development/interpreters/lua-5/build-luarocks-package.nix`
 The following is an example:
+
 ```nix
 {
   luaposix = buildLuarocksPackage {
@@ -254,21 +244,15 @@ The following is an example:
 
 The `buildLuarocksPackage` delegates most tasks to luarocks:
 
-* it adds `luarocks` as an unpacker for `src.rock` files (zip files really).
-* `configurePhase` writes a temporary luarocks configuration file which location
-is exported via the environment variable `LUAROCKS_CONFIG`.
-* the `buildPhase` does nothing.
-* `installPhase` calls `luarocks make --deps-mode=none --tree $out` to build and
-install the package
-* In the `postFixup` phase, the `wrapLuaPrograms` bash function is called to
-  wrap all programs in the `$out/bin/*` directory to include `$PATH`
-  environment variable and add dependent libraries to script's `LUA_PATH` and
-  `LUA_CPATH`.
+- it adds `luarocks` as an unpacker for `src.rock` files (zip files really).
+- `configurePhase` writes a temporary luarocks configuration file which location is exported via the environment variable `LUAROCKS_CONFIG`.
+- the `buildPhase` does nothing.
+- `installPhase` calls `luarocks make --deps-mode=none --tree $out` to build and install the package
+- In the `postFixup` phase, the `wrapLuaPrograms` bash function is called to wrap all programs in the `$out/bin/*` directory to include `$PATH` environment variable and add dependent libraries to script's `LUA_PATH` and `LUA_CPATH`.
 
 It accepts as arguments:
 
-* 'luarocksConfig': a nix value that directly maps to the luarocks config used during
-  the installation
+- 'luarocksConfig': a nix value that directly maps to the luarocks config used during the installation
 
 By default `meta.platforms` is set to the same value as the interpreter unless overridden otherwise.
 
@@ -287,7 +271,8 @@ Using the `withPackages` function, the previous example for the luafilesystem en
 lua.withPackages (ps: [ ps.luafilesystem ])
 ```
 
-`withPackages` passes the correct package set for the specific interpreter version as an argument to the function. In the above example, `ps` equals `luaPackages`.
+`withPackages` passes the correct package set for the specific interpreter version as an argument to the function.
+In the above example, `ps` equals `luaPackages`.
 But you can also easily switch to using `lua5_1`:
 
 ```nix
@@ -300,5 +285,6 @@ Now, `ps` is set to `lua5_1.pkgs`, matching the version of the interpreter.
 
 Following rules should be respected:
 
-* Commit names of Lua libraries should reflect that they are Lua libraries, so write for example `luaPackages.luafilesystem: 1.11 -> 1.12`.
-* Packages in Nixpkgs must not depend on the `lua`, `lua5` or `luaPackages` aliases. Depend on an explicit version instead, e.g. `lua5_4` or `lua54Packages`.
+- Commit names of Lua libraries should reflect that they are Lua libraries, so write for example `luaPackages.luafilesystem: 1.11 -> 1.12`.
+- Packages in Nixpkgs must not depend on the `lua`, `lua5` or `luaPackages` aliases.
+  Depend on an explicit version instead, e.g. `lua5_4` or `lua54Packages`.
