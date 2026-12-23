@@ -17,16 +17,16 @@
 
 buildGoModule rec {
   pname = "netmaker";
-  version = "1.8.0";
+  version = "1.8.5";
 
   src = fetchFromGitHub {
     owner = "gravitl";
     repo = "netmaker";
     rev = "v${version}";
-    hash = "sha256-V7FmflwUMSGS/QDkt68LopGzafFQlWwnvLyBj2qqDGM=";
+    hash = "sha256-dyZldtxChdVx1zTRVmjzXF2NSDBqlJ1rD6A9eqevFEM=";
   };
 
-  vendorHash = "sha256-Srgbr83/i/7YG6KOgTP0pBeS8J98AmzSCiqtVXHwHg0=";
+  vendorHash = "sha256-4Sf8lXvUSj1t4Y/eR3EAh6z8w+H4osD3AuTbiQGpnLw=";
 
   inherit subPackages;
 
