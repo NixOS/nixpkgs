@@ -16,7 +16,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "onefetch";
-  version = "3.2.0";
+  version = "3.5.0";
   # Use the system zstd library.
   env.ZSTD_SYS_USE_PKG_CONFIG = "1";
 
@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "o2sh";
     repo = "onefetch";
     tag = finalAttrs.version;
-    hash = "sha256-deGpYwdqCSYPGtM2GaecwCXCCE3wixTbdot6YwjfImk=";
+    hash = "sha256-zzlW1rHeKdvLOgdmoQMelN+iaqc+GA+gRngmFNyCRqA=";
   };
 
-  cargoHash = "sha256-omR/5jKnjDWta1gj7e0Zha5B9IlzBdm16YJf8fOTDdk=";
+  cargoHash = "sha256-9Mslt1VebQ2btC/Lfv2Kq+/mPifUI4tgkD8t4ZSUbCE=";
 
   nativeBuildInputs = [
     cmake
