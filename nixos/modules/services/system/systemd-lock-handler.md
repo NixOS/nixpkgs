@@ -1,7 +1,6 @@
 # systemd-lock-handler {#module-services-systemd-lock-handler}
 
-The `systemd-lock-handler` module provides a service that bridges
-D-Bus events from `logind` to user-level systemd targets:
+The `systemd-lock-handler` module provides a service that bridges D-Bus events from `logind` to user-level systemd targets:
 
   - `lock.target` started by `loginctl lock-session`,
   - `unlock.target` started by `loginctl unlock-session` and

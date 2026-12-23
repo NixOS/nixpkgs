@@ -1,6 +1,7 @@
 # `just` {#just-hook}
 
-This setup hook attempts to use [the `just` command runner](https://just.systems/man/en/) to build, check, and install the package. The hook overrides `buildPhase`, `checkPhase`, and `installPhase` by default.
+This setup hook attempts to use [the `just` command runner](https://just.systems/man/en/) to build, check, and install the package.
+The hook overrides `buildPhase`, `checkPhase`, and `installPhase` by default.
 
 []{#just-hook-justFlags} The `justFlags` variable can be set to a list of strings to add additional flags passed to all invocations of `just`.
 
@@ -12,7 +13,8 @@ This phase attempts to invoke `just` with [the default recipe](https://just.syst
 
 ## `checkPhase` {#just-hook-checkPhase}
 
-This phase attempts to invoke the `just test` recipe, if it is available. This can be overridden by setting `checkTarget` to a string.
+This phase attempts to invoke the `just test` recipe, if it is available.
+This can be overridden by setting `checkTarget` to a string.
 
 []{#just-hook-dontUseJustCheck} This behavior can be disabled by setting `dontUseJustCheck` to `true`.
 
