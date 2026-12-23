@@ -4,16 +4,14 @@
   fetchurl,
   unzip,
 }:
-let
-  version = "4.6.7";
-in
-stdenv.mkDerivation {
+
+stdenv.mkDerivation (finalAttrs: {
   pname = "yeswiki";
-  inherit version;
+  version = "4.6.7";
 
   # The release archive contains the bundled PHP and JavaScript dependencies.
   src = fetchurl {
-    url = "https://github.com/YesWiki/yeswiki/releases/download/v${version}/yeswiki-v${version}.zip";
+    url = "https://github.com/YesWiki/yeswiki/releases/download/v${finalAttrs.version}/yeswiki-v${finalAttrs.version}.zip";
     hash = "sha256-QgF08amdCh4q3E3/wat4e/KhIWMtBTkFJzT3p5m61FU=";
   };
 
@@ -35,4 +33,4 @@ stdenv.mkDerivation {
     license = lib.licenses.agpl3Only;
     maintainers = [ ];
   };
-}
+})
