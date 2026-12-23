@@ -39,6 +39,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/apache/camel-k/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
     mainProgram = "kamel";
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.knockknock10 ];
   };
 })
