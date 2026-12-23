@@ -7,18 +7,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stardust-xr-gravity";
-  version = "0.52.0";
+  version = "0.53.0";
 
   src = fetchFromGitHub {
     owner = "stardustxr";
     repo = "gravity";
     tag = finalAttrs.version;
-    hash = "sha256-+AJZILI157bo2otxm3Plftgk4AsGZiajvOcKmzJxFy8=";
+    hash = "sha256-Vvw5trnMREdWCzYWHFgKgGEKJAgRGxMjcLaGqF84m1Q=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-ykhRbPOftWVo2jN22cwMppSnxFus7ac1uKZBm5cFRpQ=";
+  cargoHash = "sha256-j88uoIFH4zO9wYfkPKnbBp3n8vSoWmt0Dst+U+Zq0Zc=";
 
   passthru.updateScript = nix-update-script { };
 
