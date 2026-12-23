@@ -24,6 +24,7 @@
   which,
   xvfb-run,
   nixosTests,
+  testers,
   installTests ? true,
 }:
 
@@ -105,11 +106,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   mesonFlags = [
-    "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+    (lib.mesonOption "installed_test_prefix" "${placeholder "installedTests"}")
     (lib.mesonBool "skip_gtk_tests" (!finalAttrs.finalPackage.doCheck))
-  ]
-  ++ lib.optionals (!stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isMusl) [
-    "-Dprofiler=disabled"
+    (lib.mesonEnable "profiler" (stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isMusl))
   ];
 
   doCheck = !stdenv.hostPlatform.isDarwin;
@@ -118,11 +117,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     patchShebangs build/choose-tests-locale.sh
-    substituteInPlace installed-tests/debugger-test.sh --subst-var-by gjsConsole $out/bin/gjs-console
+    substituteInPlace installed-tests/debugger-test.sh --replace-fail "@gjsConsole@" "$out/bin/gjs-console"
   ''
   + lib.optionalString stdenv.hostPlatform.isMusl ''
     substituteInPlace installed-tests/js/meson.build \
-      --replace "'Encoding'," "#'Encoding',"
+      --replace-fail "'Encoding'," "#'Encoding',"
   '';
 
   preCheck = ''
@@ -166,6 +165,7 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     tests = {
       installed-tests = nixosTests.installed-tests.gjs;
+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     };
 
     updateScript = gnome.updateScript {
@@ -174,6 +174,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "JavaScript bindings for GNOME";
     homepage = "https://gitlab.gnome.org/GNOME/gjs/blob/master/doc/Home.md";
@@ -181,5 +183,6 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "gjs";
     teams = [ lib.teams.gnome ];
     inherit (gobject-introspection.meta) platforms badPlatforms;
+    pkgConfigModules = [ "gjs-1.0" ];
   };
 })
