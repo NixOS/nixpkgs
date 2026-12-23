@@ -16,19 +16,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cramjam";
-  version = "2.15.0";
+  version = "2.15.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "milesgranger";
     repo = "cramjam";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cs0Wueped/LQpg38uW+ixCnWUzNuEg93gvSORdo0z3E=";
+    hash = "sha256-19oshZdq5xT5IxCOQy62AlBk82C8XNaIq9UB3aDhCw4=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname src version;
-    hash = "sha256-g3wSkyfFt6reKshPjJDELTVshPqLI64t1TMP92vXd3E=";
+    hash = "sha256-4KfwV/AbEdZ7p/dPLY0UYBXvJrhXb/4dSUcGrV5t1ew=";
   };
 
   nativeBuildInputs = [
