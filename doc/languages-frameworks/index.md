@@ -1,6 +1,9 @@
 # Languages and frameworks {#chap-language-support}
 
-The [standard build environment](#chap-stdenv) makes it easy to build typical Autotools-based packages with very little code. Any other kind of package can be accommodated by overriding the appropriate phases of `stdenv`. However, there are specialised functions in Nixpkgs to easily build packages for other programming languages, such as Perl or Haskell. These are described in this chapter.
+The [standard build environment](#chap-stdenv) makes it easy to build typical Autotools-based packages with very little code.
+Any other kind of package can be accommodated by overriding the appropriate phases of `stdenv`.
+However, there are specialised functions in Nixpkgs to easily build packages for other programming languages, such as Perl or Haskell.
+These are described in this chapter.
 
 ::: {.tip}
 New to packaging? Start with [](#chap-first-package), then return here for the ecosystem you need.
@@ -40,8 +43,8 @@ Each supported language or software ecosystem has its own package set named `<la
 
   The following command lists all [derivations names](https://nixos.org/manual/nix/stable/language/derivations#attr-name) with their attribute path from the latest Nixpkgs rolling release (`nixpkgs-unstable`).
 
-  ```shell-session
-  $ nix-env -qaP -f '<nixpkgs>' -A pythonPackages -I nixpkgs=channel:nixpkgs-unstable
+  ```bash
+  nix-env -qaP -f '<nixpkgs>' -A pythonPackages -I nixpkgs=channel:nixpkgs-unstable
   ```
 
   ```console

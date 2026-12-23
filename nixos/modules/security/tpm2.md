@@ -59,42 +59,55 @@ So the raw tpm character device, the kernel RM, and `tabrmd` are all "TCTIs".
 The ESAPI library speaks the client side of the TCTI protocol, and can be connected to any server TCTI.
 All of the other libraries or programs that work with TPM all use ESAPI under the hood, and so a common characteristic among all these libraries is that you will find you need to configure them in some way as to which TCTI they should be talking to.
 
-A TPM-enabled system should choose to enable either the Linux kernel resource manager or the `tabrmd` resource manager. The tpm2-software group does not have absolute guidance on this, but the userspace resource manager supports an anti-contention feature known as session un-gapping but has not seen recent development.
+A TPM-enabled system should choose to enable either the Linux kernel resource manager or the `tabrmd` resource manager.
+The tpm2-software group does not have absolute guidance on this, but the userspace resource manager supports an anti-contention feature known as session un-gapping but has not seen recent development.
 The kernel resource manager has seen more active development and is the resource manager of choice in immutable distributions such as Fedora Silverblue.
 
 #### Higher Level Interfaces {#module-security-tpm2-introduction-hli}
 
-As alluded to previously, there are a number of ways of speaking the client side TCTI that all amount to wrappers around ESAPI. They include:
-* FAPI - a C library with an easier API for managing cryptographic algorithms and keys, contained in the `tpm2-tss` package.
-* pytss - a python library that wraps ESAPI and FAPI. Contained in the `tpm2-pytss` package.
-* tpm2 tools - a command line interface exposed through the programs `tpm2`, which roughly corresponds to the ESAPI, and `tss2` which roughly corresponds to FAPI. Contained in the `tpm2-tools` package.
-* pkcs11 - libraries that wrap TPM functionality into a pkcs11 interface. There are variants for the ESAPI, and the FAPI. See the `tpm2-pkcs11`, `tpm2-pkcs11-esapi` and `tpm2-pkcs11-fapi` packages.
-* TPM2 OpenSSL - an OpenSSL provider allowing openssl to use the TPM as its cryptographic engine.
+As alluded to previously, there are a number of ways of speaking the client side TCTI that all amount to wrappers around ESAPI.
+They include:
 
+- FAPI - a C library with an easier API for managing cryptographic algorithms and keys, contained in the `tpm2-tss` package.
+- pytss - a python library that wraps ESAPI and FAPI.
+  Contained in the `tpm2-pytss` package.
+- tpm2 tools - a command line interface exposed through the programs `tpm2`, which roughly corresponds to the ESAPI, and `tss2` which roughly corresponds to FAPI.
+  Contained in the `tpm2-tools` package.
+- pkcs11 - libraries that wrap TPM functionality into a pkcs11 interface.
+  There are variants for the ESAPI, and the FAPI.
+  See the `tpm2-pkcs11`, `tpm2-pkcs11-esapi` and `tpm2-pkcs11-fapi` packages.
+- TPM2 OpenSSL - an OpenSSL provider allowing openssl to use the TPM as its cryptographic engine.
 
 ## Using the tpm2 NixOS module {#module-security-tpm2-nixosmodule}
 
 A typical configuration is:
-```
-security.tpm2 = {
+
+```nix
+{
+  security.tpm2 = {
     enable = true;
     pkcs11.enable = true;
 
     tctiEnvironment.enable = true;
+  };
 }
 ```
 
 Or to use the `tpm2-abrmd` resource manager:
-```
-security.tpm2 = {
+
+```nix
+{
+  security.tpm2 = {
     enable = true;
     abrmd.enable = true;
     pkcs11.enable = true;
 
     tctiEnvironment.enable = true;
     tctiEnvironment.interface = "tabrmd";
+  };
 }
 ```
+
 `enable = true;` is required for any tpm functionality other than the raw character device and kernel resource manager to be available.
 
 `abrmd.enable = true;` causes the tpm2-abrmd program (the user-space resource manager) to run as a systemd service.
@@ -111,10 +124,12 @@ A reasonable FAPI config file is shipped by default and available in `/etc/tpm2-
 The `tss2` command line utility in `tpm2-tools` will use this file by default.
 If you wish to customize it, you can do so like this:
 
-```
-security.tpm2.fapi = {
+```nix
+{
+  security.tpm2.fapi = {
     profileName = "P_RSA2048SHA256";
-};
+  };
+}
 ```
 
 This example changes the cryptographic profile from the default P_ECCP256SHA256 to P_RSA2048SHA256.

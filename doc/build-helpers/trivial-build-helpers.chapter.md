@@ -5,8 +5,7 @@ Like [`stdenv.mkDerivation`](#sec-using-stdenv), each of these build helpers cre
 
 ## Arguments with finalAttrs {#trivial-builder-finalAttrs}
 
-In parameters that reference this section, you may either pass the value itself,
-or a function that produces it.
+In parameters that reference this section, you may either pass the value itself, or a function that produces it.
 When it's a function the argument value is [`finalAttrs`] from [`mkDerivation`].
 
 Typically both the *attributes* and *script* arguments support this, simultaneously if needed.
@@ -21,8 +20,8 @@ runCommand "hi" (finalAttrs: { passthru.exe = lib.getExe' finalAttrs.finalPackag
 ''
 ```
 
-This creates a package with an executable script that's in the standard `bin/` directory,
-but also convenient to interpolate without reliance on `$PATH`, e.g assuming the result of the above is in binding `hi`:
+This creates a package with an executable script that's in the standard `bin/` directory, but also convenient to interpolate without reliance on `$PATH`, e.g assuming the result of the above is in binding `hi`:
+
 ```nix
 ''
   echo START_GREETING
@@ -38,8 +37,7 @@ but also convenient to interpolate without reliance on `$PATH`, e.g assuming the
 The function `runCommandWith` returns a derivation built using the specified command(s), in a specified environment.
 
 It is the underlying base function of all [`runCommand*` variants].
-The general behavior is controlled via a single attribute set passed
-as the first argument, and allows specifying `stdenv` freely.
+The general behavior is controlled via a single attribute set passed as the first argument, and allows specifying `stdenv` freely.
 
 The following [`runCommand*` variants] exist: `runCommand`, `runCommandCC`, and `runCommandLocal`.
 
@@ -47,7 +45,7 @@ The following [`runCommand*` variants] exist: `runCommand`, `runCommandCC`, and 
 
 ### Type {#trivial-builder-runCommandWith-Type}
 
-```
+```text
 runCommandWith :: {
   name :: name;
   stdenv? :: Derivation;
@@ -70,7 +68,8 @@ runCommandWith :: {
 
    ::: {.note}
    This prevents the use of [substituters][substituter], so only set `runLocal` (or use `runCommandLocal`) when certain the user will
-   always have a builder for the `system` of the derivation. This should be true for most trivial use cases
+   always have a builder for the `system` of the derivation.
+   This should be true for most trivial use cases
    (e.g., just copying some files to a different location or adding symlinks) because there the `system`
    is usually the same as `builtins.currentSystem`.
    :::
@@ -112,13 +111,12 @@ runCommandWith
 
 :::
 
-
 ## `runCommand` and `runCommandCC` {#trivial-builder-runCommand}
 
 The function `runCommand` returns a derivation built using the specified command(s), in the `stdenvNoCC` environment.
 
-`runCommandCC` is similar but uses the default compiler environment. To minimize dependencies, `runCommandCC`
-should only be used when the build command needs a C compiler.
+`runCommandCC` is similar but uses the default compiler environment.
+To minimize dependencies, `runCommandCC` should only be used when the build command needs a C compiler.
 
 `runCommandLocal` is also similar to `runCommand`, but forces the derivation to be built locally.
 See the note on [`runCommandWith`] about `runLocal`.
@@ -127,7 +125,7 @@ See the note on [`runCommandWith`] about `runLocal`.
 
 ### Type {#trivial-builder-runCommand-Type}
 
-```
+```text
 runCommand      :: String -> AttrSet -> String -> Derivation
 runCommandCC    :: String -> AttrSet -> String -> Derivation
 runCommandLocal :: String -> AttrSet -> String -> Derivation
@@ -145,7 +143,6 @@ While the type signature(s) differ from [`runCommandWith`], individual arguments
 
 `buildCommand` (String *or* [function from `finalAttrs`](#trivial-builder-finalAttrs))
 :   The command(s) run to build the derivation.
-
 
 ::: {.example #ex-runcommand-simple}
 # Invocation of `runCommand`
@@ -174,6 +171,7 @@ runCommand "my-example" { } ''
 
 ::: {.note}
 `runCommand name derivationArgs buildCommand` is equivalent to
+
 ```nix
 runCommandWith {
   inherit name derivationArgs;
@@ -182,11 +180,11 @@ runCommandWith {
 ```
 
 Likewise, `runCommandCC name derivationArgs buildCommand` is equivalent to
+
 ```nix
 runCommandWith { inherit name derivationArgs; } buildCommand
 ```
 :::
-
 
 ## Writing text files {#trivial-builder-text-writing}
 
@@ -244,7 +242,7 @@ The following fields are either required, are of a different type than in the sp
 
 : The name of the desktop file in the Nix store.
 
-`type` (String; _optional_)
+`type` (String; *optional*)
 
 : Default value: `"Application"`
 
@@ -252,14 +250,15 @@ The following fields are either required, are of a different type than in the sp
 
 : Corresponds to the "Name" field of the specification.
 
-`actions` (Attribute set; _optional_)
+`actions` (Attribute set; *optional*)
 
 : An attribute set keyed by action ID.
   Each action requires `name` and can also specify `exec` and `icon`.
 
-`extraConfig` (Attribute set; _optional_)
+`extraConfig` (Attribute set; *optional*)
 
-: Additional key/value pairs to be added verbatim to the desktop file. Attributes need to be prefixed with 'X-'.
+: Additional key/value pairs to be added verbatim to the desktop file.
+  Attributes need to be prefixed with 'X-'.
 
 #### Examples {#trivial-builder-makeDesktopItem-examples}
 
@@ -345,13 +344,13 @@ Write a text file to the Nix store.
 
 : The contents of the file.
 
-`executable` (Bool, _optional_)
+`executable` (Bool, *optional*)
 
 : Make this file have the executable bit set.
 
   Default: `false`
 
-`destination` (String, _optional_)
+`destination` (String, *optional*)
 
 : A subpath under the derivation's output path into which to put the file.
   Subdirectories are created automatically when the derivation is realised.
@@ -360,19 +359,19 @@ Write a text file to the Nix store.
 
   Default: `""`
 
-`checkPhase` (String, _optional_)
+`checkPhase` (String, *optional*)
 
 : Commands to run after generating the file.
 
   Default: `""`
 
-`meta` (Attribute set, _optional_)
+`meta` (Attribute set, *optional*)
 
 : Additional metadata for the derivation.
 
   Default: `{}`
 
-`allowSubstitutes` (Bool, _optional_)
+`allowSubstitutes` (Bool, *optional*)
 
 : Whether to allow substituting from a binary cache.
   Passed through to [`allowSubstitutes`](https://nixos.org/manual/nix/stable/language/advanced-attributes#adv-attr-allowSubstitutes) of the underlying call to `derivation`.
@@ -382,7 +381,7 @@ Write a text file to the Nix store.
 
   Default: `false`
 
-`preferLocalBuild` (Bool, _optional_)
+`preferLocalBuild` (Bool, *optional*)
 
 : Whether to prefer building locally, even if faster [remote build machines](https://nixos.org/manual/nix/stable/command-ref/conf-file#conf-substituters) are available.
 
@@ -392,7 +391,7 @@ Write a text file to the Nix store.
 
   Default: `true`
 
-`derivationArgs` (Attribute set, _optional_)
+`derivationArgs` (Attribute set, *optional*)
 
 : Extra arguments to pass to the underlying call to `stdenv.mkDerivation`.
 
@@ -712,10 +711,16 @@ writeTextFile {
 
 ## `concatTextFile`, `concatText`, `concatScript` {#trivial-builder-concatText}
 
-These functions concatenate `files` to the Nix store in a single file. This is useful for configuration files structured in lines of text. `concatTextFile` takes an attribute set and expects two arguments, `name` and `files`. `name` corresponds to the name used in the Nix store path. `files` will be the files to be concatenated. You can also set `executable` to true to make this file have the executable bit set.
+These functions concatenate `files` to the Nix store in a single file.
+This is useful for configuration files structured in lines of text.
+`concatTextFile` takes an attribute set and expects two arguments, `name` and `files`.
+`name` corresponds to the name used in the Nix store path.
+`files` will be the files to be concatenated.
+You can also set `executable` to true to make this file have the executable bit set.
 `concatText` and `concatScript` are simple wrappers over `concatTextFile`.
 
 Here are a few examples:
+
 ```nix
 # Writes my-file to /nix/store/<store path>
 concatTextFile
@@ -762,7 +767,7 @@ concatTextFile
 Writes an executable shell script to `/nix/store/<store path>/bin/<name>` and checks its syntax with [`shellcheck`](https://github.com/koalaman/shellcheck) and the `bash`'s `-n` option.
 Some basic Bash options are set by default (`errexit`, `nounset`, and `pipefail`), but can be overridden with `bashOptions`.
 
-Extra arguments may be passed to `stdenv.mkDerivation` by setting `derivationArgs`; note that variables set in this manner will be set when the shell script is _built,_ not when it's run.
+Extra arguments may be passed to `stdenv.mkDerivation` by setting `derivationArgs`; note that variables set in this manner will be set when the shell script is *built,* not when it's run.
 Runtime environment variables can be set with the `runtimeEnv` argument.
 
 `writeShellApplication` has the following arguments:
@@ -775,25 +780,25 @@ Runtime environment variables can be set with the `runtimeEnv` argument.
 
 : The shell script's text, not including a shebang.
 
-`runtimeInputs` (List of derivations or strings, _optional_)
+`runtimeInputs` (List of derivations or strings, *optional*)
 
 : Inputs to add to the shell script's `$PATH` at runtime.
 
   Each elements can either be a normal derivation, or a string containing a path, in which case it will be suffixed with `/bin` to create a `PATH` expression (see [`lib.strings.makeBinPath`](#function-library-lib.strings.makeBinPath) for more information).
 
-`runtimeEnv` (Attribute set, _optional_)
+`runtimeEnv` (Attribute set, *optional*)
 
 : Extra environment variables to set at runtime.
 
-`checkPhase` (String, _optional_)
+`checkPhase` (String, *optional*)
 
 : The `checkPhase` to run.
 
   The script path will be given as `$target` in the `checkPhase`
 
-  _Default behavior:_ run [`shellcheck`](https://github.com/koalaman/shellcheck) (on supported platforms) and `bash -n` (check syntax but don't execute commands).
+  *Default behavior:* run [`shellcheck`](https://github.com/koalaman/shellcheck) (on supported platforms) and `bash -n` (check syntax but don't execute commands).
 
-`excludeShellChecks` (List of strings, _optional_)
+`excludeShellChecks` (List of strings, *optional*)
 
 : Checks to exclude when running `shellcheck`.
 
@@ -801,33 +806,33 @@ Runtime environment variables can be set with the `runtimeEnv` argument.
 
   See [the `shellcheck` wiki](https://www.shellcheck.net/wiki/) for a list of checks.
 
-`extraShellCheckFlags` (List of strings, _optional_)
+`extraShellCheckFlags` (List of strings, *optional*)
 
 : Extra command-line flags to pass to `shellcheck`.
 
-`bashOptions` (List of strings, _optional_)
+`bashOptions` (List of strings, *optional*)
 
 : Bash options to activate with `set -o` at the start of the script
 
-  _Default:_ `[ "errexit" "nounset" "pipefail" ]`, which means:
+  *Default:* `[ "errexit" "nounset" "pipefail" ]`, which means:
   1. A failing command inside of a command list or pipeline will make the script exit, except if used as a conditional (inside a `while`, `if`, `&&`, `||`, etc.);
   2. Any attempt to expand an undefined variable will make the script exit.
 
-`inheritPath` (Bool, _optional_)
+`inheritPath` (Bool, *optional*)
 
 : Whether the script will inherit the PATH from its parent environment.
 
-  _Default:_ `true`
+  *Default:* `true`
 
-`meta` (Attribute set, _optional_)
+`meta` (Attribute set, *optional*)
 
 : `stdenv.mkDerivation`'s [`meta`](#chap-meta) argument
 
-`passthru` (Attribute set, _optional_)
+`passthru` (Attribute set, *optional*)
 
 : `stdenv.mkDerivation`'s [`passthru`](#chap-passthru) argument
 
-`derivationArgs` (Attribute set, _optional_)
+`derivationArgs` (Attribute set, *optional*)
 
 : Extra arguments to pass to [`stdenv.mkDerivation`](#chap-stdenv)
 
@@ -858,8 +863,14 @@ writeShellApplication {
 
 ## `symlinkJoin` {#trivial-builder-symlinkJoin}
 
-This can be used to put many derivations into the same directory structure. It works by creating a new derivation and adding symlinks to each of the paths listed. It expects two arguments, `name`, and `paths`. `name` (or alternatively `pname` and `version`) is the name used in the Nix store path for the created derivation. `paths` is a list of paths that will be symlinked. These paths can be to Nix store derivations or any other subdirectory contained within.
+This can be used to put many derivations into the same directory structure.
+It works by creating a new derivation and adding symlinks to each of the paths listed.
+It expects two arguments, `name`, and `paths`.
+`name` (or alternatively `pname` and `version`) is the name used in the Nix store path for the created derivation.
+`paths` is a list of paths that will be symlinked.
+These paths can be to Nix store derivations or any other subdirectory contained within.
 Here is an example:
+
 ```nix
 # adds symlinks of hello and stack to current build and prints "links added"
 symlinkJoin {
@@ -871,8 +882,10 @@ symlinkJoin {
   postBuild = "echo links added";
 }
 ```
+
 This creates a derivation with a directory structure like the following:
-```
+
+```text
 /nix/store/sglsr5g079a5235hy29da3mq3hv8sjmm-myexample
 |-- bin
 |   |-- hello -> /nix/store/qy93dp4a3rqyn2mz63fbxjg228hffwyw-hello-2.10/bin/hello
@@ -901,7 +914,7 @@ writeClosure [ (writeScriptBin "hi" (lib.getExe hello)) ]
 
 produces an output path `/nix/store/<hash>-runtime-deps` containing
 
-```
+```text
 /nix/store/<hash>-hello-2.10
 /nix/store/<hash>-hi
 /nix/store/<hash>-libidn2-2.3.0
@@ -909,9 +922,7 @@ produces an output path `/nix/store/<hash>-runtime-deps` containing
 /nix/store/<hash>-glibc-2.32-40
 ```
 
-You can see that this includes `hi`, the original input path,
-`hello`, which is a direct reference, but also
-the other paths that are indirectly required to run `hello`.
+You can see that this includes `hi`, the original input path, `hello`, which is a direct reference, but also the other paths that are indirectly required to run `hello`.
 
 ## `writeDirectReferencesToFile` {#trivial-builder-writeDirectReferencesToFile}
 
@@ -927,12 +938,11 @@ writeDirectReferencesToFile (writeScriptBin "hi" (lib.getExe hello))
 
 produces an output path `/nix/store/<hash>-runtime-references` containing
 
-```
+```text
 /nix/store/<hash>-hello-2.10
 ```
 
-but none of `hello`'s dependencies because those are not referenced directly
-by `hi`'s output.
+but none of `hello`'s dependencies because those are not referenced directly by `hi`'s output.
 
 [`finalAttrs`]: #mkderivation-recursive-attributes
 [`mkDerivation`]: #sec-using-stdenv
