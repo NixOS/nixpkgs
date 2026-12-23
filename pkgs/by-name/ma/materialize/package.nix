@@ -121,6 +121,15 @@ rustPlatform.buildRustPackage rec {
         hash = "sha256-xG3RQg2vF+XW9IiYWaNyOF39WipSeoZGrygsOJ3XgIs=";
       }
     }
+
+    # The bundled RocksDB misses #include <cstdint>, which breaks with GCC 16
+    pushd "$cargoDepsCopy/source-git-4/librocksdb-sys-0.11.0+8.3.2/rocksdb"
+    substituteInPlace \
+      db/blob/blob_file_meta.h \
+      include/rocksdb/trace_record.h \
+      include/rocksdb/trace_record_result.h \
+      --replace-fail '#include <string>' $'#include <cstdint>\n#include <string>'
+    popd
   '';
 
   env = {
