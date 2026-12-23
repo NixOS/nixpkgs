@@ -14539,6 +14539,13 @@
     github = "jorsn";
     githubId = 4646725;
   };
+  jory = {
+    name = "Jory Severijnse";
+    email = "jory@severijnse.eu";
+    github = "JorySeverijnse";
+    githubId = 117462355;
+    keys = [ { fingerprint = "6A4F BFEC CA8B 3818 952E  7796 3647 9ED8 8650 0530"; } ];
+  };
   joscha = {
     name = "Joscha Loos";
     email = "j.loos@posteo.net";
