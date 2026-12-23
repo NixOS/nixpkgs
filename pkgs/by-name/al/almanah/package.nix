@@ -6,7 +6,6 @@
   cairo,
   desktop-file-utils,
   evolution-data-server-gtk4,
-  evolution,
   gcr_4,
   gettext,
   glib,
@@ -20,7 +19,6 @@
   meson,
   ninja,
   pkg-config,
-  python3,
   sqlite,
   wrapGAppsHook3,
 }:
@@ -37,21 +35,19 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     desktop-file-utils
     gettext
-    libxml2
+    libxml2 # for xml-stripblanks
     meson
     ninja
     pkg-config
-    python3
     wrapGAppsHook3
   ];
 
   buildInputs = [
     atk
     cairo
-    evolution-data-server-gtk4
+    evolution-data-server-gtk4 # Only need libedataserver, not libedataserverui but avoid GTK 3 variant in the closure.
     gcr_4
     glib
-    evolution
     gpgme
     gtk3
     gtksourceview4
