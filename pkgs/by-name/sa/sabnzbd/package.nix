@@ -129,9 +129,11 @@ python3Packages.buildPythonApplication rec {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out
-    cp -R * $out/
-    mkdir $out/bin
+    mkdir -p $out/bin $out/icons
+    cp -R SABnzbd.py sabnzbd email interfaces locale $out/
+    cp icons/*.svg $out/icons/
+    cp -R COPYRIGHT.txt GPL2.txt GPL3.txt LICENSE.txt licenses $out/
+
     makeWrapper ${python3Packages.python.interpreter} $out/bin/sabnzbd \
       --add-flags "$out/SABnzbd.py" \
       --set PATH ${path}
