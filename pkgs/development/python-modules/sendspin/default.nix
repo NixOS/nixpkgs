@@ -5,6 +5,7 @@
   av,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   numpy,
   pulsectl-asyncio,
   pychromecast,
@@ -30,6 +31,27 @@ buildPythonPackage (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-cEISCLSmu5IgvlJ6Dsuc2rk04OL5+Ic0pErApnoT93c=";
   };
+
+  patches = [
+    # Support for aiosendspin 12.0.0+
+    # Backport https://github.com/Sendspin/sendspin-python-cli/pull/342
+    (fetchpatch {
+      url = "https://github.com/Sendspin/sendspin-python-cli/commit/7abd629a35b5f147164e7585ed0f5846638cbce9.patch";
+      # limited set of files to apply cleanly
+      includes = [
+        "pyproject.toml"
+        "sendspin/serve/server.py"
+        "sendspin/tui/*.py"
+        "tests/serve/test_server.py"
+      ];
+      hash = "sha256-+vNAKjKYXfXvLwFB1rqsGEo0EmrZAqFwO48jPOgUJLQ=";
+    })
+  ];
+
+  postPatch = ''
+    substituteInPlace tests/tui/test_metadata_clear.py \
+      --replace-fail SessionUpdateMetadata MetadataStatePayload
+  '';
 
   pythonRelaxDeps = [ "aiosendspin" ];
 
