@@ -13,7 +13,7 @@ let
   generic =
     {
       version,
-      sha256,
+      hash,
       broken ? false,
       license,
     }:
@@ -23,7 +23,7 @@ let
 
       src = fetchurl {
         url = "https://www.colm.net/files/ragel/${pname}-${version}.tar.gz";
-        inherit sha256;
+        inherit hash;
       };
 
       buildInputs = lib.optionals build-manual [
@@ -59,13 +59,13 @@ in
 {
   ragelStable = generic {
     version = "6.10";
-    sha256 = "0gvcsl62gh6sg73nwaxav4a5ja23zcnyxncdcdnqa2yjcpdnw5az";
+    hash = "sha256-XxVu22XSC4VtY43Z7i37QyhZFNmqK27HedrAJwzVbD8=";
     license = lib.licenses.gpl2;
   };
 
   ragelDev = generic {
     version = "7.0.0.12";
-    sha256 = "0x3si355lv6q051lgpg8bpclpiq5brpri5lv3p8kk2qhzfbyz69r";
+    hash = "sha256-OZnvl/sQiznRHZuWmG9eBcdL2V3o3UdDAdhsWsqIenQ=";
     license = lib.licenses.mit;
     broken = stdenv.hostPlatform.isDarwin;
   };
