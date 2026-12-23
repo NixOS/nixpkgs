@@ -1511,6 +1511,14 @@ assertNoAdditions {
     };
   });
 
+  fimloom-nvim = super.fimloom-nvim.overrideAttrs (old: {
+    runtimeDeps = [ curl ];
+    nvimRequireCheck = "fimloom";
+    meta = old.meta // {
+      maintainers = [ lib.maintainers.AnkurAlpha ];
+    };
+  });
+
   flash-nvim = super.flash-nvim.overrideAttrs {
     # Docs require lazyvim
     # dependencies = with self; [ lazy-nvim ];
