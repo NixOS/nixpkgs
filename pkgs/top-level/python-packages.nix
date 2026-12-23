@@ -13269,7 +13269,9 @@ self: super: with self; {
 
   optax = callPackage ../development/python-modules/optax { };
 
-  optiland = callPackage ../development/python-modules/optiland { };
+  optiland = callPackage ../development/python-modules/optiland {
+    inherit (pkgs) mesa;
+  };
 
   optimistix = callPackage ../development/python-modules/optimistix { };
 
