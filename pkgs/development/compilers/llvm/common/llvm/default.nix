@@ -403,13 +403,6 @@ stdenv.mkDerivation (
         patchShebangs test/BugPoint/compile-custom.ll.py
       '';
 
-    # Workaround for configure flags that need to have spaces
-    preConfigure = ''
-      cmakeFlagsArray+=(
-        -DLLVM_LIT_ARGS="--verbose -j''${NIX_BUILD_CORES}"
-      )
-    '';
-
     # Defensive check: some paths (that we make symlinks to) depend on the release
     # version, for example:
     #  - https://github.com/llvm/llvm-project/blob/406bde9a15136254f2b10d9ef3a42033b3cb1b16/clang/lib/Headers/CMakeLists.txt#L185
@@ -490,6 +483,7 @@ stdenv.mkDerivation (
         (lib.cmakeBool "LLVM_ENABLE_DUMP" true)
         (lib.cmakeBool "LLVM_ENABLE_TERMINFO" enableTerminfo)
         (lib.cmakeBool "LLVM_INCLUDE_TESTS" finalAttrs.finalPackage.doCheck)
+        (lib.cmakeFeature "LLVM_LIT_ARGS" "--verbose")
       ]
       ++ optionals stdenv.hostPlatform.isStatic [
         # Disables building of shared libs, -fPIC is still injected by cc-wrapper
@@ -603,6 +597,11 @@ stdenv.mkDerivation (
       && (stdenv.hostPlatform == stdenv.buildPlatform);
 
     checkTarget = "check-all";
+
+    # Limit lit to NIX_BUILD_CORES here in preCheck, as LLVM_LIT_ARGS ends up in LLVMConfig.cmake:
+    preCheck = ''
+      export LIT_OPTS="-j$NIX_BUILD_CORES"
+    '';
 
     passthru = {
       # For the update script:
