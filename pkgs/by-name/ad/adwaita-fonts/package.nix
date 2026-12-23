@@ -2,8 +2,6 @@
   lib,
   stdenvNoCC,
   fetchurl,
-  meson,
-  ninja,
   gnome,
 }:
 
@@ -16,10 +14,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-+hBK4sG5ZYDTIvVj/+iy38pSlrDspJce/S2AEUBRI9I=";
   };
 
-  nativeBuildInputs = [
-    meson
-    ninja
-  ];
+  dontConfigure = true;
+  dontBuild = true;
+
+  installPhase = ''
+    runHook preInstall
+    install -Dm644 -t "$out/share/fonts/Adwaita" mono/*.ttf sans/*.ttf
+    runHook postInstall
+  '';
 
   passthru = {
     updateScript = gnome.updateScript {
