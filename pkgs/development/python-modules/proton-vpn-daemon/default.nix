@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "proton-vpn-daemon";
-  version = "0.14.1";
+  version = "0.14.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ProtonVPN";
     repo = "proton-vpn-daemon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bgZgBilVRMiPPnh2EZSt8j6Jtjz2M5VdtFQVM4+5yf0=";
+    hash = "sha256-7hMI8pPItBYlxa8jJT5Fg7Qj0sgF1PVbdaqAoaLTHxw=";
   };
 
   build-system = [

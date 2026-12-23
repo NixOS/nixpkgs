@@ -2842,6 +2842,11 @@
     name = "AsPulse / あすぱる";
     keys = [ { fingerprint = "C919 E69E A7C0 E147 9E0F  C26E 1EDA D0C6 70BD 062D"; } ];
   };
+  assembledev = {
+    name = "assembledev";
+    github = "assembledev";
+    githubId = 299203145;
+  };
   assistant = {
     email = "assistant.moetron@gmail.com";
     github = "Assistant";
@@ -9542,6 +9547,11 @@
     githubId = 591;
     name = "Simon Menke";
   };
+  fdeitylink = {
+    github = "fdeitylink";
+    githubId = 11952260;
+    name = "fdeitylink";
+  };
   fdns = {
     email = "fdns02@gmail.com";
     github = "fdns";
@@ -15449,6 +15459,12 @@
     github = "kcalvinalvin";
     githubId = 37185887;
     name = "Calvin Kim";
+  };
+  kdeldycke = {
+    email = "kevin@deldycke.com";
+    github = "kdeldycke";
+    githubId = 159718;
+    name = "Kevin Deldycke";
   };
   kedry = {
     name = "Kevin Edry";
@@ -24254,7 +24270,7 @@
     name = "Paul Hendry";
   };
   polyfloyd = {
-    email = "floyd@polyfloyd.net";
+    email = "floyd@polyfloyd.nl";
     github = "polyfloyd";
     githubId = 4839878;
     name = "polyfloyd";
@@ -27846,6 +27862,12 @@
     github = "shr3yas-k";
     githubId = 71091209;
   };
+  Shrub24 = {
+    name = "Saurabh";
+    email = "jhanjeesaurabh@gmail.com";
+    github = "Shrub24";
+    githubId = 20262061;
+  };
   shunueda = {
     name = "Shun Ueda";
     github = "shunueda";
@@ -28004,6 +28026,11 @@
     email = "loic.martel@protonmail.com";
     github = "Simarra";
     githubId = 14372987;
+  };
+  simon-andrews = {
+    name = "Simon Andrews";
+    github = "simon-andrews";
+    githubId = 4085067;
   };
   simonchatts = {
     email = "code@chatts.net";

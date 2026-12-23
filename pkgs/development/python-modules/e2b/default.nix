@@ -29,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "e2b";
-  version = "2.67.1";
+  version = "2.68.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "e2b-dev";
     repo = "E2B";
     tag = "@e2b/python-sdk@${finalAttrs.version}";
-    hash = "sha256-wMi3Jh40m9E8lj9HZeVZtB+RP8JJLaXzgXYYtTlJysA=";
+    hash = "sha256-2TmSckOxnRMPPZWGKmhSC7VSrpAMh9zRnQsZGIrhl7w=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/python-sdk";
