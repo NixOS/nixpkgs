@@ -1,4 +1,5 @@
 {
+  lib,
   stdenv,
   fetchurl,
   unzip,
@@ -26,4 +27,12 @@ stdenv.mkDerivation {
     cp -R . $out/
     runHook postInstall
   '';
+
+  meta = {
+    description = "PHP based wiki system";
+    homepage = "https://yeswiki.net/";
+    donationPage = "https://yeswiki.net/?SoutenirYesWiki";
+    license = lib.licenses.agpl3Only;
+    maintainers = [ ];
+  };
 }
