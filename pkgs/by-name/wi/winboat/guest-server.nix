@@ -31,6 +31,8 @@ buildGoModule.override { inherit go; } {
     "-X main.CommitHash=${winboat.src.rev}"
   ];
 
+  __structuredAttrs = true;
+
   meta = {
     mainProgram = "winboat-server.exe";
     description = "Guest server for winboat";
