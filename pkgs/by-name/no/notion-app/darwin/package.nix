@@ -3,6 +3,8 @@
   stdenvNoCC,
   fetchurl,
   unzip,
+  meta ? { },
+  updateScript ? ./update.mjs,
 }:
 let
   info = lib.importJSON ./source.json;
@@ -24,20 +26,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateScript = ./update.mjs;
+  passthru = {
+    inherit updateScript;
+  };
 
-  meta = {
-    description = "App to write, plan, collaborate, and get organised";
-    homepage = "https://www.notion.so/";
-    license = lib.licenses.unfree;
-    maintainers = with lib.maintainers; [
-      xiaoxiangmoe
-      pradyuman
-    ];
-    platforms = [
-      "aarch64-darwin"
-    ];
+  meta = meta // {
     mainDarwinApp = "Notion.app";
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
 })
