@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     install dssd.service -Dt $out/lib/systemd/user/
-    install org.freedesktop.secrets.service -Dt $out/share/dbus-1/system-services/
+    install org.freedesktop.secrets.service -Dt $out/share/dbus-1/services/
   '';
 
   __structuredAttrs = true;
