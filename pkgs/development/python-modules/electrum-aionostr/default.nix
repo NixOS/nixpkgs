@@ -14,14 +14,14 @@
 
 buildPythonPackage rec {
   pname = "electrum-aionostr";
-  version = "0.1.0";
+  version = "0.2.0";
   pyproject = true;
   build-system = [ setuptools ];
 
   src = fetchPypi {
     pname = "electrum_aionostr";
     inherit version;
-    hash = "sha256-N3T46DEjiCcuEIUahpyfTT1KVNjVZIUcNuLcQCl77IQ=";
+    hash = "sha256-K5jt/6GgScZXSzgyY7xxk+43U0uyNqlrHsYvp4KPIeA=";
   };
 
   dependencies = [
