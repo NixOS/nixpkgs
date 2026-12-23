@@ -13,6 +13,7 @@
   addBinToPathHook,
   writableTmpDirAsHomeHook,
   nixosTests,
+  nix-update-script,
 }:
 
 let
@@ -198,6 +199,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   passthru = {
     tests = { inherit (nixosTests) esphome; };
+    updateScript = nix-update-script {
+      # Only match releases, not betas such as 2026.12.0b1
+      extraArgs = [ "--version-regex=^([0-9.]+)$" ];
+    };
   };
 
   meta = {
