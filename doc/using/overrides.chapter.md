@@ -2,7 +2,8 @@
 
 Sometimes one wants to override parts of `nixpkgs`, e.g. derivation attributes, the results of derivations.
 
-These functions are used to make changes to packages, returning only single packages. [Overlays](#chap-overlays), on the other hand, can be used to combine the overridden packages across the entire package set of Nixpkgs.
+These functions are used to make changes to packages, returning only single packages.
+[Overlays](#chap-overlays), on the other hand, can be used to combine the overridden packages across the entire package set of Nixpkgs.
 
 ## &lt;pkg&gt;.override {#sec-pkg-override}
 
@@ -45,7 +46,8 @@ import pkgs.path {
 }
 ```
 
-In the first example, `pkgs.foo` is the result of a function call with some default arguments, usually a derivation. Using `pkgs.foo.override` will call the same function with the given new arguments.
+In the first example, `pkgs.foo` is the result of a function call with some default arguments, usually a derivation.
+Using `pkgs.foo.override` will call the same function with the given new arguments.
 
 Many packages, like the `foo` example above, provide package options with default values in their arguments, to facilitate overriding.
 Because it's not usually feasible to test that packages build with all combinations of options, you might find that a package doesn't build if you override options to non-default values.
@@ -56,7 +58,8 @@ If you want to ensure that things keep working, consider [becoming a maintainer]
 
 ## &lt;pkg&gt;.overrideAttrs {#sec-pkg-overrideAttrs}
 
-The function `overrideAttrs` allows overriding the attribute set passed to a `stdenv.mkDerivation` call, producing a new derivation based on the original one. This function is available on all derivations produced by the `stdenv.mkDerivation` function, which is most packages in the Nixpkgs expression `pkgs`.
+The function `overrideAttrs` allows overriding the attribute set passed to a `stdenv.mkDerivation` call, producing a new derivation based on the original one.
+This function is available on all derivations produced by the `stdenv.mkDerivation` function, which is most packages in the Nixpkgs expression `pkgs`.
 
 Example usages:
 
@@ -85,20 +88,27 @@ Function arguments can be omitted entirely if there is no need to access `previo
 In the above example, the `separateDebugInfo` attribute is overridden to be true, thus building debug info for `helloWithDebug`.
 
 ::: {.note}
-Note that `separateDebugInfo` is processed only by the `stdenv.mkDerivation` function, not the generated, raw Nix derivation. Thus, using `overrideDerivation` will not work in this case, as it overrides only the attributes of the final derivation. It is for this reason that `overrideAttrs` should be preferred in (almost) all cases to `overrideDerivation`, i.e. to allow using `stdenv.mkDerivation` to process input arguments, as well as the fact that it is easier to use (you can use the same attribute names you see in your Nix code, instead of the ones generated (e.g. `buildInputs` vs `nativeBuildInputs`), and it involves less typing).
+Note that `separateDebugInfo` is processed only by the `stdenv.mkDerivation` function, not the generated, raw Nix derivation.
+Thus, using `overrideDerivation` will not work in this case, as it overrides only the attributes of the final derivation.
+It is for this reason that `overrideAttrs` should be preferred in (almost) all cases to `overrideDerivation`, i.e. to allow using `stdenv.mkDerivation` to process input arguments, as well as the fact that it is easier to use (you can use the same attribute names you see in your Nix code, instead of the ones generated (e.g. `buildInputs` vs `nativeBuildInputs`), and it involves less typing).
 :::
 
 ## &lt;pkg&gt;.overrideDerivation {#sec-pkg-overrideDerivation}
 
 ::: {.warning}
-You should prefer `overrideAttrs` in almost all cases, see its documentation for the reasons why. `overrideDerivation` is not deprecated and will continue to work, but is less nice to use and does not have as many abilities as `overrideAttrs`.
+You should prefer `overrideAttrs` in almost all cases, see its documentation for the reasons why.
+`overrideDerivation` is not deprecated and will continue to work, but is less nice to use and does not have as many abilities as `overrideAttrs`.
 :::
 
 ::: {.warning}
-Do not use this function in Nixpkgs as it evaluates a derivation before modifying it, which breaks package abstraction. In addition, this evaluation-per-function application incurs a performance penalty, which can become a problem if many overrides are used. It is only intended for ad-hoc customisation, such as in `~/.config/nixpkgs/config.nix`.
+Do not use this function in Nixpkgs as it evaluates a derivation before modifying it, which breaks package abstraction.
+In addition, this evaluation-per-function application incurs a performance penalty, which can become a problem if many overrides are used.
+It is only intended for ad-hoc customisation, such as in `~/.config/nixpkgs/config.nix`.
 :::
 
-The function `overrideDerivation` creates a new derivation based on an existing one by overriding the original's attributes with the attribute set produced by the specified function. This function is available on all derivations defined using the `makeOverridable` function. Most standard derivation-producing functions, such as `stdenv.mkDerivation`, are defined using this function, which means most packages in the Nixpkgs expression, `pkgs`, have this function.
+The function `overrideDerivation` creates a new derivation based on an existing one by overriding the original's attributes with the attribute set produced by the specified function.
+This function is available on all derivations defined using the `makeOverridable` function.
+Most standard derivation-producing functions, such as `stdenv.mkDerivation`, are defined using this function, which means most packages in the Nixpkgs expression, `pkgs`, have this function.
 
 Example usage:
 
@@ -120,12 +130,16 @@ In the above example, the `name`, `src`, and `patches` of the derivation will be
 The argument `oldAttrs` is used to refer to the attribute set of the original derivation.
 
 ::: {.note}
-A package's attributes are evaluated *before* being modified by the `overrideDerivation` function. For example, the `name` attribute reference in `url = "mirror://gnu/hello/${name}.tar.gz";` is filled-in *before* the `overrideDerivation` function modifies the attribute set. This means that overriding the `name` attribute, in this example, *will not* change the value of the `url` attribute. Instead, we need to override both the `name` *and* `url` attributes.
+A package's attributes are evaluated *before* being modified by the `overrideDerivation` function.
+For example, the `name` attribute reference in `url = "mirror://gnu/hello/${name}.tar.gz";` is filled-in *before* the `overrideDerivation` function modifies the attribute set.
+This means that overriding the `name` attribute, in this example, *will not* change the value of the `url` attribute.
+Instead, we need to override both the `name` *and* `url` attributes.
 :::
 
 ## lib.makeOverridable {#sec-lib-makeOverridable}
 
-The function `lib.makeOverridable` is used to make the result of a function easily customizable. This utility only makes sense for functions that accept an argument set and return an attribute set.
+The function `lib.makeOverridable` is used to make the result of a function easily customizable.
+This utility only makes sense for functions that accept an argument set and return an attribute set.
 
 Example usage:
 
@@ -143,9 +157,8 @@ Example usage:
 }
 ```
 
-The variable `c` is the value of the `f` function applied with some default arguments. Hence the value of `c.result` is `3`, in this example.
+The variable `c` is the value of the `f` function applied with some default arguments.
+Hence the value of `c.result` is `3`, in this example.
 
-The variable `c` however also has some additional functions, like
-[c.override](#sec-pkg-override) which can be used to override the
-default arguments. In this example the value of
-`(c.override { a = 4; }).result` is 6.
+The variable `c` however also has some additional functions, like [c.override](#sec-pkg-override) which can be used to override the default arguments.
+In this example the value of `(c.override { a = 4; }).result` is 6.

@@ -250,6 +250,7 @@ To disable the SwiftPM install phase, include the following in your derivation:
 
 Nixpkgs includes the stdlib macros (ObservationMacros and SwiftMacros) and FoundationMacros in the toolchain.
 Packages that need macros for Apple frameworks on Darwin have two options:
+
 - `open-apple-macros` provides open-source implementations of FoundationModelsMacros and SwiftUIMacros; or
 - `darwin.xcode-macros` provides macro libraries from Xcode not otherwise included in the toolchain, but they are unfree.
 
@@ -292,7 +293,8 @@ Swift provides the following hooks to automate builds and unpack dependencies:
 
 - `swiftpmHook`: Propagated by `swiftpm`.
   Also propagates `swiftpmUnpackHook`.
-  Provides build, install, and check phases. It also adds any dependencies found in `buildInputs` to `swiftpmFlags`.
+  Provides build, install, and check phases.
+  It also adds any dependencies found in `buildInputs` to `swiftpmFlags`.
 - `swiftpmUnpackHook`: Sets up `workspace-state.json` and links vendored dependencies to the top-level `Packages` directory in the build environment.
 
 Swift also provides a hook with the toolchain to replace rpath references to  the toolchain with references to the stdlib package.

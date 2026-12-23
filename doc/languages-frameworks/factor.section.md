@@ -26,6 +26,7 @@ Lastly, `extraVocabs` is passed through as is for stacked composition, and the f
 This makes it easier for external plugins (e.g. for editors and IDEs) to refer to the Factor vocabulary roots.
 
 `factorPackages` provides pre-configured Factor packages:
+
 - `factorPackages.factor-lang` is the default package with GUI support and several default library bindings (e.g. openssl, openal etc.).
 - `factorPackages.factor-no-gui` turns off GUI support while maintaining default library bindings.
 - `factorPackages.factor-minimal` comes with practically no additional library bindings and binaries and no GUI support.
@@ -52,8 +53,7 @@ Its top-level directory must be one (or multiple) of `basis`, `core` or `extra`.
 You should usually use `extra`, but you can use the other roots to overwrite built-in vocabularies.
 Be aware that vocabularies in `core` are part of the Factor image which the development environment is run from.
 This means the code in those vocabularies is not loaded from the sources, such that you need to call `refresh-all` to recompile and load the changed definitions.
-In these instances, it is advised to override the `factor-unwrapped` package directly, which compiles and packages the core Factor libraries into the default Factor
-image.
+In these instances, it is advised to override the `factor-unwrapped` package directly, which compiles and packages the core Factor libraries into the default Factor image.
 
 As per Factor convention, your vocabulary `foo.factor` must be in a directory of the same name in addition to one of the previously mentioned vocabulary roots, e.g. `extra/foo/foo.factor`.
 
@@ -62,6 +62,7 @@ All extra Factor vocabularies are registered in `pkgs/top-level/factor-packages.
 Package a vocabulary using the `buildFactorVocab` function.
 Its default `installPhase` takes care of installing it under `out/lib/factor`.
 It also understands the following special attributes:
+
 - `vocabName` is the path to the vocabulary to be installed.
   Defaults to `pname`.
 - `vocabRoot` is the vocabulary root to install the vocabulary under.
@@ -73,6 +74,7 @@ It also understands the following special attributes:
   When building factor-lang packages and Factor applications that use this respective vocabulary, these variables are evaluated and their paths added to the runtime environment.
 
 The function understands several forms of source directory trees:
+
 1. Simple single-vocab projects with their Factor and supplementary files directly in the project root.
    All `.factor` and `.txt` files are copied to `out/lib/factor/<vocabRoot>/<vocabName>`.
 2. More complex projects with several vocabularies next to each other, e.g. `./<vocabName>` and `./<otherVocab>`.

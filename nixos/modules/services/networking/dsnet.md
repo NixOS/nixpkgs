@@ -1,16 +1,15 @@
 # dsnet {#module-services-dsnet}
 
-dsnet is a CLI tool to manage a centralised wireguard server. It allows easy
-generation of client configuration, handling key generation, IP allocation etc.
+dsnet is a CLI tool to manage a centralised wireguard server.
+It allows easy generation of client configuration, handling key generation, IP allocation etc.
 
-It keeps its own configuration at `/etc/dsnetconfig.json`, which is more of a
-database. It contains key material too.
+It keeps its own configuration at `/etc/dsnetconfig.json`, which is more of a database.
+It contains key material too.
 
-The way this module works is to patch this database with whatever is configured
-in the nix service instantiation. This happens automatically when required.
+The way this module works is to patch this database with whatever is configured in the nix service instantiation.
+This happens automatically when required.
 
-This way it is possible to decide what to let dnset manage and what parts you
-want to keep declaratively.
+This way it is possible to decide what to let dnset manage and what parts you want to keep declaratively.
 
 ```
 services.dsnet = {

@@ -1,8 +1,6 @@
 # Mattermost {#sec-mattermost}
 
-The NixOS Mattermost module lets you build [Mattermost](https://mattermost.com)
-instances for collaboration over chat, optionally with custom builds of plugins
-specific to your instance.
+The NixOS Mattermost module lets you build [Mattermost](https://mattermost.com) instances for collaboration over chat, optionally with custom builds of plugins specific to your instance.
 
 To enable Mattermost using Postgres, use a config like this:
 
@@ -37,20 +35,16 @@ To enable Mattermost using Postgres, use a config like this:
 }
 ```
 
-As of NixOS 25.05, Mattermost uses peer authentication with Postgres or
-MySQL by default. If you previously used password auth on localhost,
-this will automatically be configured if your `stateVersion` is set to at least
-`25.05`.
+As of NixOS 25.05, Mattermost uses peer authentication with Postgres or MySQL by default.
+If you previously used password auth on localhost, this will automatically be configured if your `stateVersion` is set to at least `25.05`.
 
 ## Using the Mattermost derivation {#sec-mattermost-derivation}
 
-The nixpkgs `mattermost` derivation runs the entire test suite during the
-`checkPhase`. This test suite is run with a live MySQL and Postgres database
-instance in the sandbox. If you are building Mattermost, this can take a while,
-especially if it is building on a resource-constrained system.
+The nixpkgs `mattermost` derivation runs the entire test suite during the `checkPhase`.
+This test suite is run with a live MySQL and Postgres database instance in the sandbox.
+If you are building Mattermost, this can take a while, especially if it is building on a resource-constrained system.
 
-The following passthrus are designed to assist with enabling or disabling
-the `checkPhase`:
+The following passthrus are designed to assist with enabling or disabling the `checkPhase`:
 
 - `mattermost.withTests`
 - `mattermost.withoutTests`
@@ -59,11 +53,10 @@ The default (`mattermost`) is an alias for `mattermost.withTests`.
 
 ## Using Mattermost plugins {#sec-mattermost-plugins}
 
-You can configure Mattermost plugins by either using prebuilt binaries or by
-building your own. We test building and using plugins in the NixOS test suite.
+You can configure Mattermost plugins by either using prebuilt binaries or by building your own.
+We test building and using plugins in the NixOS test suite.
 
-Mattermost plugins are tarballs containing a system-specific statically linked
-Go binary and webapp resources.
+Mattermost plugins are tarballs containing a system-specific statically linked Go binary and webapp resources.
 
 Here is an example with a prebuilt plugin tarball:
 
@@ -84,23 +77,16 @@ Here is an example with a prebuilt plugin tarball:
 }
 ```
 
-Once the plugin is installed and the config rebuilt, you can enable this plugin
-in the System Console.
+Once the plugin is installed and the config rebuilt, you can enable this plugin in the System Console.
 
 ## Building Mattermost plugins {#sec-mattermost-plugins-build}
 
-The `mattermost` derivation includes the `buildPlugin` passthru for building
-plugins that use the "standard" Mattermost plugin build template at
-[mattermost-plugin-demo](https://github.com/mattermost/mattermost-plugin-demo).
+The `mattermost` derivation includes the `buildPlugin` passthru for building plugins that use the "standard" Mattermost plugin build template at [mattermost-plugin-demo](https://github.com/mattermost/mattermost-plugin-demo).
 
-Since this is a "de facto" standard for building Mattermost plugins that makes
-assumptions about the build environment, the `buildPlugin` helper tries to fit
-these assumptions the best it can.
+Since this is a "de facto" standard for building Mattermost plugins that makes assumptions about the build environment, the `buildPlugin` helper tries to fit these assumptions the best it can.
 
-Here is how to build the above Todo plugin. Note that we rely on
-package-lock.json being assembled correctly, so must use a version where it is!
-If there is no lockfile or the lockfile is incorrect, Nix cannot fetch npm build
-and runtime dependencies for a sandbox build.
+Here is how to build the above Todo plugin.
+Note that we rely on package-lock.json being assembled correctly, so must use a version where it is! If there is no lockfile or the lockfile is incorrect, Nix cannot fetch npm build and runtime dependencies for a sandbox build.
 
 ```nix
 {
@@ -128,8 +114,7 @@ and runtime dependencies for a sandbox build.
 ```
 
 See `pkgs/by-name/ma/mattermost/build-plugin.nix` for all the options.
-As in the previous example, once the plugin is installed and the config rebuilt,
-you can enable this plugin in the System Console.
+As in the previous example, once the plugin is installed and the config rebuilt, you can enable this plugin in the System Console.
 
 ### Fix an incomplete plugin lockfile {#sec-mattermost-plugins-lockfile}
 
