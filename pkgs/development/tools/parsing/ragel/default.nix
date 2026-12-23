@@ -46,6 +46,8 @@ let
 
       enableParallelBuilding = true;
 
+      __structuredAttrs = true;
+
       meta = {
         homepage = "https://www.colm.net/open-source/ragel/";
         description = "State machine compiler";
