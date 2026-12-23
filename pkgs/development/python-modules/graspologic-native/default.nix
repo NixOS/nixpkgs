@@ -4,26 +4,27 @@
   fetchFromGitHub,
   rustPlatform,
   libiconv,
+  numpy,
+  scipy,
   pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "graspologic-native";
-  version = "1.2.5";
+  version = "1.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "graspologic-org";
     repo = "graspologic-native";
-    tag = finalAttrs.version;
-    hash = "sha256-JIFg+JIxRKXgWLAGgOyKZTe2gXa8wZW5pEubTBLqwmQ=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-0A11Ra9TvORZXgrYzcR2ItLFlJsh0Jiv9Rbm5m+mo3M=";
   };
 
-  cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
-
-  postPatch = ''
-    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
-  '';
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-dq7NGjp/pn/vpDdnyaD2jSmtfqwnz6xHmsyc5f0pTIs=";
+  };
 
   buildAndTestSubdir = "packages/pyo3";
 
@@ -32,6 +33,11 @@ buildPythonPackage (finalAttrs: {
   buildInputs = [ libiconv ];
 
   build-system = [ rustPlatform.maturinBuildHook ];
+
+  dependencies = [
+    numpy
+    scipy
+  ];
 
   pythonImportsCheck = [ "graspologic_native" ];
 
