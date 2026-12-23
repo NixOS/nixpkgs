@@ -10,16 +10,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "onlykey";
-  version = "6.0.0";
+  version = "6.0.1";
 
   src = fetchFromGitHub {
     owner = "trustcrypto";
     repo = "OnlyKey-App";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VDavGZ4abY00BALcYirTQQTkGgZ4A6j89Pmn9Wahn7I=";
+    hash = "sha256-aFUlDOXtbJ3RzjBNGsXW3gq8sDNgxWniDupYkWWc1aA=";
   };
 
-  npmDepsHash = "sha256-jOyolgwz+yCjvQ1uCiZC6oRbsoqQXzxKbJLgl3Un87s=";
+  npmDepsHash = "sha256-duaKgeP0I4djUud85EqyxJzop4rPPkZ3brAVR2zWdNs=";
 
   # when installing packages, nw tries to download nwjs in its postInstall
   # script. The native toolchain (esbuild, rollup, tailwind oxide) ships
