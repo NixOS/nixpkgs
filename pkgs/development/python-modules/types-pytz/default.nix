@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-pytz";
-  version = "2026.6.0.20261206";
+  version = "2026.6.0.20261217";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_pytz";
     inherit (finalAttrs) version;
-    hash = "sha256-D0MVAchL/dg4FCRuDkmcYlRbIDK5Xlj9vGDCXI4G61k=";
+    hash = "sha256-Ca4vOUjMZfbVIYR0Qd9FXk6qqj/LVrfH6FilPxnDAvE=";
   };
 
   build-system = [ setuptools ];
