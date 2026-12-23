@@ -7,6 +7,7 @@
   openssl,
   age,
   versionCheckHook,
+  nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
@@ -44,6 +45,7 @@ buildGoModule (finalAttrs: {
     encrypt = callPackage ./tests/encrypt.nix { };
     decrypt = nixosTests.age-plugin-tpm-decrypt;
   };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "TPM 2.0 plugin for age (This software is experimental, use it at your own risk)";
