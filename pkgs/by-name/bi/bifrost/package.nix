@@ -100,7 +100,12 @@ buildGo127Module (finalAttrs: {
   passthru = {
     inherit ui;
     tests = { inherit (nixosTests) bifrost; };
-    updateScript = nix-update-script { };
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--subpackage"
+        "ui"
+      ];
+    };
   };
 
   meta = {
