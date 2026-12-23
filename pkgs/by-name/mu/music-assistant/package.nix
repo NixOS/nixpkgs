@@ -170,6 +170,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       defusedxml
       getmac
       gql
+      hass-client
       ifaddr
       librosa
       markdownify
@@ -187,17 +188,15 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       propcache
       pyjwt
       python-slugify
+      scipy
       shortuuid
+      soundfile
       torch
       torchaudio
       unidecode
       uv
       xmltodict
       zeroconf
-
-      # Used in music_assistant/controllers/webserver/helpers/auth_providers.py
-      # but somehow not part of pyproject.toml
-      hass-client
     ]
     ++ gql.optional-dependencies.all
     ++ pyjwt.optional-dependencies.crypto;
@@ -259,6 +258,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       "soundcloud"
       "spotify"
       "squeezelite"
+      "storytel"
       "tidal"
       "vban_receiver"
       "wiim"
