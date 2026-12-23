@@ -9890,6 +9890,11 @@
     matrix = "@flashonfire:lithium.ovh";
     name = "Guillaume Calderon";
   };
+  flaviut = {
+    github = "flaviut";
+    githubId = 5213469;
+    name = "Flaviu Tamas";
+  };
   fleaz = {
     email = "mail@felixbreidenstein.de";
     matrix = "@fleaz:rainbownerds.de";
@@ -16747,6 +16752,13 @@
     github = "lasantosr";
     githubId = 5946707;
     name = "Luis Santos";
+  };
+  lashakamadadze = {
+    email = "lasha@kamadadze.com";
+    matrix = "@lasha:kamadadze.com";
+    github = "LashaKamadadze";
+    githubId = 254714490;
+    name = "Lasha Kamadadze";
   };
   lassulus = {
     email = "lassulus@gmail.com";

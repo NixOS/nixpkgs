@@ -27,8 +27,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "r";
     publisher = "reditorsupport";
-    version = "3.2.0";
-    hash = "sha256-+/0drSLFq2lnUNIB1HMs4wwDLyImXU7+KyIOtDYe/R4=";
+    version = "3.6.0";
+    hash = "sha256-dJWs7/jNeNoUcGY56qSdgAWmJ1U4cS9e/ObebA5Hm5U=";
   };
   nativeBuildInputs = [
     jq

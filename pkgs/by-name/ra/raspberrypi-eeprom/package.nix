@@ -14,13 +14,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "raspberrypi-eeprom";
-  version = "2026.10.30-2712";
+  version = "2026.12.02-2712";
 
   src = fetchFromGitHub {
     owner = "raspberrypi";
     repo = "rpi-eeprom";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZxOZRNi9zYQA/zbM1i8qphl3PkucDvwoMwHfgsBEwTk=";
+    hash = "sha256-zHBoQLM4feRH3l3xwNqsBT0j19Bdi5tE2z4BCLqDZ3s=";
   };
 
   buildInputs = [ python3 ];
@@ -30,8 +30,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # Don't try to verify md5 signatures from /var/lib/dpkg and
     # fix path to the configuration.
     substituteInPlace rpi-eeprom-update \
-      --replace 'IGNORE_DPKG_CHECKSUMS=''${LOCAL_MODE}' 'IGNORE_DPKG_CHECKSUMS=1' \
-      --replace '/etc/default' '/etc'
+      --replace-fail 'IGNORE_DPKG_CHECKSUMS=''${IGNORE_DPKG_CHECKSUMS:-1}' 'IGNORE_DPKG_CHECKSUMS=1' \
+      --replace-fail '/etc/default' '/etc'
   '';
 
   installPhase = ''
