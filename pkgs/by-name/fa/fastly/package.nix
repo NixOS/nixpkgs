@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)"
+    ldflags+=("-X github.com/fastly/cli/pkg/revision.GitCommit=$(cat COMMIT)")
   '';
 
   ldflags = [
