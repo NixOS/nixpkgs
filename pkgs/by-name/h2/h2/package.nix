@@ -9,7 +9,7 @@
 
 maven.buildMavenPackage (finalAttrs: {
   pname = "h2";
-  version = "2.5.252";
+  version = "2.6.260";
 
   outputs = [
     "out"
@@ -20,7 +20,7 @@ maven.buildMavenPackage (finalAttrs: {
     owner = "h2database";
     repo = "h2database";
     tag = "version-${finalAttrs.version}";
-    hash = "sha256-5nzV5g5z9hxavJkOgf5Zi2j9/1iyXVGEluLwrplX2J4=";
+    hash = "sha256-BIoACChINfcc0lQFp08it+RWlUBMwgYDE4DsXx3J5ZI=";
   };
 
   mvnParameters = "-f h2/pom.xml";
