@@ -8,12 +8,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pynina";
-  version = "1.0.5";
+  version = "2.0.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-GvFilu+HKO9P7kex/tow73/2uxehFOInnTSRLYs1vIw=";
+    hash = "sha256-cxEuRZKfNqmexGl6ANF2vDq9yZ1l2e8fHlwJwdGiRzs=";
   };
 
   postPatch = ''
