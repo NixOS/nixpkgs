@@ -510,6 +510,10 @@ lib.makeOverridable
         libPath = lib.optionalString (crate ? libPath) crate.libPath;
 
         # Seed the symbol hashes with something unique every time.
+        #
+        # This is needed to disambiguate crates with the same name
+        # that end up as dependencies of the same crate.
+        #
         # https://doc.rust-lang.org/1.0.0/rustc/metadata/loader/index.html#frobbing-symbols
         metadata =
           let
@@ -524,6 +528,13 @@ lib.makeOverridable
               + depsMetadata
               + "___"
               + stdenv.hostPlatform.rust.rustcTarget
+              + "___"
+              # The caller of buildRustCrate can override the src of
+              # the crate -- by default, the crate is assumed to be public
+              # and fetched from the crate registry paths.
+              + lib.optionalString (src != null) "${src}"
+              + "___"
+              + lib.concatMapStrings (patch: "${patch}___") (crate.patches or patches)
             );
           in
           lib.substring 0 10 hashedMetadata;

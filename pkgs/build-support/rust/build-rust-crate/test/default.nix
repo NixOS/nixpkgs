@@ -1299,6 +1299,104 @@ rec {
 
             touch $out
           '';
+
+      # Two crates with the same name and version but different sources (e.g.
+      # from crates.io and git) in one dependency graph. Their libraries need
+      # different file names, or one replaces the other in `target/deps`.
+      sameVersionDifferentSourcesTest =
+        let
+          mkShared =
+            value:
+            mkHostCrate {
+              crateName = "shared";
+              src = mkFile "src/lib.rs" "pub fn value() -> i32 { ${toString value} }";
+            };
+          mkUser =
+            crateName: value:
+            mkHostCrate {
+              inherit crateName;
+              src = mkFile "src/lib.rs" "pub fn value() -> i32 { shared::value() }";
+              edition = "2021";
+              dependencies = [ (mkShared value) ];
+            };
+          bin = mkHostCrate {
+            crateName = "same-version-different-sources";
+            src = mkFile "src/main.rs" ''
+              fn main() {
+                assert_eq!(user_a::value(), 1);
+                assert_eq!(user_b::value(), 2);
+              }
+            '';
+            edition = "2021";
+            dependencies = [
+              (mkUser "user_a" 1)
+              (mkUser "user_b" 2)
+            ];
+          };
+        in
+        runCommand "same-version-different-sources-test" { nativeBuildInputs = [ bin ]; } ''
+          ${
+            if stdenv.hostPlatform == stdenv.buildPlatform then
+              "same-version-different-sources"
+            else
+              "test -x ${bin}/bin/same-version-different-sources"
+          }
+          touch $out
+        '';
+
+      sameVersionDifferentPatchesTest =
+        let
+          sharedSrc = mkFile "src/lib.rs" ''
+            pub fn value() -> i32 { 1 }
+          '';
+          patch = writeTextFile {
+            name = "value-2.patch";
+            text = ''
+              --- a/src/lib.rs
+              +++ b/src/lib.rs
+              @@ -1 +1 @@
+              -pub fn value() -> i32 { 1 }
+              +pub fn value() -> i32 { 2 }
+            '';
+          };
+          mkUser =
+            crateName: patches:
+            mkHostCrate {
+              inherit crateName;
+              src = mkFile "src/lib.rs" "pub fn value() -> i32 { shared::value() }";
+              edition = "2021";
+              dependencies = [
+                (mkHostCrate {
+                  crateName = "shared";
+                  src = sharedSrc;
+                  inherit patches;
+                })
+              ];
+            };
+          bin = mkHostCrate {
+            crateName = "same-version-different-patches";
+            src = mkFile "src/main.rs" ''
+              fn main() {
+                assert_eq!(user_a::value(), 1);
+                assert_eq!(user_b::value(), 2);
+              }
+            '';
+            edition = "2021";
+            dependencies = [
+              (mkUser "user_a" [ ])
+              (mkUser "user_b" [ patch ])
+            ];
+          };
+        in
+        runCommand "same-version-different-patches-test" { nativeBuildInputs = [ bin ]; } ''
+          ${
+            if stdenv.hostPlatform == stdenv.buildPlatform then
+              "same-version-different-patches"
+            else
+              "test -x ${bin}/bin/same-version-different-patches"
+          }
+          touch $out
+        '';
     }
   );
   test = releaseTools.aggregate {
