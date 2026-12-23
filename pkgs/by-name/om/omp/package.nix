@@ -23,6 +23,8 @@
   zstd,
   nix-update-script,
   pipewireSupport ? stdenv.hostPlatform.isLinux,
+  python3,
+  pythonSupport ? true,
 }:
 let
   inherit (stdenv.hostPlatform) node;
@@ -222,7 +224,9 @@ stdenv.mkDerivation (finalAttrs: {
     } \) -exec rm -rf {} +
     find $out/lib/omp/node_modules -type f -name '*.exe' -delete
 
-    makeWrapper "${lib.getExe bun}" "$out/bin/omp" --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js"
+    makeWrapper "${lib.getExe bun}" "$out/bin/omp" \
+      --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js" \
+      ${lib.optionalString pythonSupport "--suffix PATH : ${lib.makeBinPath [ python3 ]}"}
 
     runHook postInstall
   '';
