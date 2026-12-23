@@ -20,7 +20,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "just";
-  version = "1.59.0";
+  version = "1.60.0";
   outputs = [
     "out"
   ]
@@ -35,10 +35,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "casey";
     repo = "just";
     tag = finalAttrs.version;
-    hash = "sha256-3VMa1BhVIstQNg9Vl0WsVwWe9OKoqGywWZvmdWJOiBM=";
+    hash = "sha256-BIMMVZfJhrX+dCiKeP8TJ5OhOkEtdFeFuuGfy5nEU4o=";
   };
 
-  cargoHash = "sha256-eFHruoEJXQdyryoQMH88vfqo3gXfjdFqlcqq2usNPC8=";
+  cargoHash = "sha256-8bbUEL/5+7W0yEj0+AgD+lhou0wih8Lel0mGsLWLGHM=";
 
   nativeBuildInputs = [
     installAgentSkills

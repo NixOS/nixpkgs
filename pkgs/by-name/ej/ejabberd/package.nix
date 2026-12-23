@@ -150,7 +150,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ejabberd";
-  version = "26.09";
+  version = "26.12";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -194,7 +194,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "processone";
     repo = "ejabberd";
     tag = finalAttrs.version;
-    hash = "sha256-wSrzb+UOqCFp/vk+Q8spukKBzRqquIPt6fkmyVFAz0w=";
+    hash = "sha256-Jc3XlE3Gl2DK8RgLgyJpm6EO/cKj47Exr4jvGbe+I9I=";
   };
 
   passthru.tests = {

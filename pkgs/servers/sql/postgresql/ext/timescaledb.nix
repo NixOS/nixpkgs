@@ -33,6 +33,8 @@ postgresqlBuildExtension (finalAttrs: {
     (lib.cmakeBool "REGRESS_CHECKS" false)
     (lib.cmakeBool "TAP_CHECKS" false)
     (lib.cmakeBool "APACHE_ONLY" (!enableUnfree))
+    # Don't leak the kernel version of the build host into the output:
+    (lib.cmakeFeature "CMAKE_SYSTEM_VERSION" "")
   ];
 
   # Fix the install phase which tries to install into the pgsql extension dir,

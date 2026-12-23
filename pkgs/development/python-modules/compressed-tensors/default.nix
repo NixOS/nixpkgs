@@ -131,6 +131,7 @@ buildPythonPackage (finalAttrs: {
     # RuntimeError: Failed to initialize cpuinfo!
     "test_mxfp4_scales_e2e"
     "test_mxfp8_scales_e2e"
+    "test_round_to_wider_dtype_does_not_overflow"
   ]
   ++ lib.optionals (isLinux && isAarch64 && cudaSupport) [
     # assert torch.all(quantized_model_output == quantized_model(inp))
