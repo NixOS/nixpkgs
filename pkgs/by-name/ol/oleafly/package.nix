@@ -83,7 +83,7 @@ assert lib.assertMsg (
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "oleafly";
-  version = "0.4.15";
+  version = "0.5.0";
 
   __structuredAttrs = true;
 
@@ -91,7 +91,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Oleafly";
     repo = "Oleafly";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bV56aD+qFKb8YLmu7tpD31ATVMrPeIxVUPBHaCVKzyQ=";
+    hash = "sha256-Irv3vLUfN1j0eS/InU9t61KTgdS7ho4woCh2hYQIf3Y=";
   };
 
   patches = [
@@ -102,7 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./sqlite-foreign-keys.patch
   ];
 
-  cargoHash = "sha256-gObETnZs8yACQl2+kmV3a23kGdnyTtFR0w7Yl3qnkbE=";
+  cargoHash = "sha256-UUd3ZZ2yzYwc21B7W3GgEBIbd5j/ny92ZhHmIvEL6mo=";
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;

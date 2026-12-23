@@ -1,18 +1,18 @@
 --- a/src/components/ai/ProviderLogo.tsx
 +++ b/src/components/ai/ProviderLogo.tsx
-@@ -17,7 +17,7 @@
-   Volcengine,
- } from "@lobehub/icons";
+@@ -15,7 +15,7 @@
+ import SiliconCloud from "@lobehub/icons/es/SiliconCloud/components/Color";
+ import Volcengine from "@lobehub/icons/es/Volcengine/components/Color";
  import type { IconType } from "@lobehub/icons";
 -import { LlamaCppBrandIcon } from "@/components/settings/IntegrationBrandIcons";
 +import { Server } from "lucide-react";
  
- // Provider id -> lobe icon. Brands that ship a distinct multi-color mark use
- // their `.Color` subcomponent; brands whose official mark is already a
-@@ -55,7 +55,7 @@
+ // Kimi's colour mark draws a white K that vanishes on light themes.
+ const ICONS: Record<string, IconType> = {
+@@ -48,7 +48,7 @@
  export function ProviderLogo({ providerId, size = 18 }: Readonly<{ providerId: string; size?: number }>) {
    const Icon = ICONS[providerId];
-   if (Icon) return <Icon size={size} />;
+   if (Icon) return <Icon aria-hidden size={size} />;
 -  if (providerId === "llamacpp") return <LlamaCppBrandIcon size={size} className="shrink-0 text-foreground" />;
 +  if (providerId === "llamacpp") return <Server size={size} className="shrink-0 text-foreground" aria-hidden="true" />;
    const letter = (providerId.trim()[0] ?? "?").toUpperCase();

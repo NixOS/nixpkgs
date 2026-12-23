@@ -71,6 +71,11 @@
     url = "https://raw.githubusercontent.com/hunspell/hunspell/v1.6.2/COPYING.MPL";
     hash = "sha256-U2kqLtbGosbsmzLdC4IN+ukeCh/N9iXKntC9+HBfzE8=";
   };
+  # The frontend embeds Grommet Icons’ DocumentPdf SVG path.
+  "grommet-icons/LICENSE" = fetchurl {
+    url = "https://raw.githubusercontent.com/grommet/grommet-icons/cc3aaff574902efbfcdb602f80888cccf0cba546/LICENSE";
+    hash = "sha256-jO2TN01RfT9n3VvwOMezEDZ/roEk9IDGiBJr/bAuxAs=";
+  };
   "unimath/LPPL-1.3c.txt" = fetchurl {
     url = "https://www.latex-project.org/lppl/lppl-1-3c.txt";
     hash = "sha256-wa5uF5ptKLvVxIP7rMdErMdeki1ZgoHcM5CqsmEm4WM=";

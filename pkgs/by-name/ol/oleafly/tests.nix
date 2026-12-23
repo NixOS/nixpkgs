@@ -38,7 +38,7 @@ runCommand "oleafly-install-check"
     test ! -e "$bundleLicenses/pandoc-3.9.0.2-SOURCE.md"
     test ! -e "$bundleLicenses/tinymist-0.15.8-LICENSE"
 
-    for notice in d2/LICENSE harper.js/LICENSE pdfjs-dist/LICENSE \
+    for notice in d2/LICENSE grommet-icons/LICENSE harper.js/LICENSE pdfjs-dist/LICENSE \
       pdfjs-dist/wasm/LICENSE_JBIG2 pdfjs-dist/wasm/LICENSE_OPENJPEG \
       pdfjs-dist/wasm/LICENSE_QCMS SOURCES.md \
       excalidraw/{LICENSE,harfbuzzjs-LICENSE,harfbuzz-COPYING,fonteditor-core-LICENSE,woff2-LICENSE,brotli-LICENSE} \
