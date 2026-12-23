@@ -3,7 +3,10 @@
   stdenv,
   buildGoModule,
   fetchFromGitHub,
+  makeWrapper,
   pkg-config,
+  iptables,
+  iw,
   libpcap,
   libnfnetlink,
   libnetfilter_queue,
@@ -12,18 +15,21 @@
 
 buildGoModule (finalAttrs: {
   pname = "bettercap";
-  version = "2.42.0";
+  version = "2.43.0";
 
   src = fetchFromGitHub {
     owner = "bettercap";
     repo = "bettercap";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-oNPa+QThiQ5vJwUa9pCQUYS/uYAwRzEmIgtfOTWToPs=";
+    sha256 = "sha256-MXqenfyPHYdPMVoIECoHtSB3sSImfMNYoAI0e+qn7DU=";
   };
 
-  vendorHash = "sha256-LVl105ItFXVLXdGLGtO3LaYl9mrMbIHd515Huv7gGHs=";
+  vendorHash = "sha256-fQsg075SFS7ybYkRIvKq1SBFW90d/7io+avddNiMfkE=";
 
-  nativeBuildInputs = [ pkg-config ];
+  nativeBuildInputs = [
+    makeWrapper
+    pkg-config
+  ];
   buildInputs = [
     libpcap
     libusb1
@@ -32,6 +38,17 @@ buildGoModule (finalAttrs: {
     libnfnetlink
     libnetfilter_queue
   ];
+
+  # Wrap run-time dependencies
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    wrapProgram $out/bin/bettercap \
+      --prefix PATH : ${
+        lib.makeBinPath [
+          iptables
+          iw
+        ]
+      }
+  '';
 
   __darwinAllowLocalNetworking = true;
 
