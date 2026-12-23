@@ -122,6 +122,10 @@ python3Packages.buildPythonApplication rec {
     "test_nntp"
   ];
 
+  preBuild = ''
+    ${python3Packages.python.interpreter} tools/make_mo.py
+  '';
+
   installPhase = ''
     runHook preInstall
 
