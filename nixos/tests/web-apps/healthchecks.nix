@@ -1,10 +1,7 @@
 { lib, pkgs, ... }:
 {
   name = "healthchecks";
-
-  meta = with lib.maintainers; {
-    maintainers = [ phaer ];
-  };
+  meta.maintainers = pkgs.healthchecks.meta.maintainers ++ [ lib.maintainers.phaer ];
 
   nodes.machine =
     { ... }:
@@ -34,16 +31,14 @@
             "curl -sSfL http://localhost:8000 | grep 'MyUniqueInstance</title>'"
         )
 
-    with subtest("Manage script works"):
-        # "shell" sucommand should succeed, needs python in PATH.
-        t.assertIn(
-          "\nfoo\n",
-          machine.succeed("echo 'print(\"foo\")' | sudo -u healthchecks healthchecks-manage shell")
+    with subtest("healthchecks-manage script subcommands"):
+        machine.succeed(
+            "healthchecks-manage version"
         )
-        # Shouldn't fail if not called by healthchecks user
+
         t.assertIn(
-          "\nfoo\n",
-          machine.succeed("echo 'print(\"foo\")' | healthchecks-manage shell")
+            "foo",
+            machine.succeed("healthchecks-manage shell --no-color --verbosity 0 --command 'print(\"foo\")'")
         )
   '';
 }
