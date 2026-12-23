@@ -1,10 +1,8 @@
 # Trezor {#trezor}
 
-Trezor is an open-source cryptocurrency hardware wallet and security token
-allowing secure storage of private keys.
+Trezor is an open-source cryptocurrency hardware wallet and security token allowing secure storage of private keys.
 
-It offers advanced features such U2F two-factor authorization, SSH login
-through
+It offers advanced features such U2F two-factor authorization, SSH login through
 [Trezor SSH agent](https://wiki.trezor.io/Apps:SSH_agent),
 [GPG](https://wiki.trezor.io/GPG) and a
 [password manager](https://wiki.trezor.io/Trezor_Password_Manager).

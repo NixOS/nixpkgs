@@ -9,7 +9,6 @@ It also comes with privacy friendly default logging settings.
 ## Configuration {#module-services-crab-hole-configuration}
 As an example config file using Cloudflare as DoT upstream, you can use this [crab-hole.toml](https://github.com/LuckyTurtleDev/crab-hole/blob/main/example-config.toml)
 
-
 The following is a basic nix config using UDP as a downstream and Cloudflare as upstream.
 
 ```nix
@@ -87,8 +86,7 @@ If you want encryption, you need to use another protocol.
 
 #### TLS {#module-services-crab-hole-tls}
 TLS is a simple encrypted options to serve DNS.
-It comes with similar settings to UDP,
-but you additionally need a valid TLS certificate and its private key.
+It comes with similar settings to UDP, but you additionally need a valid TLS certificate and its private key.
 The later are specified via a path to the files.
 A valid TLS certificate and private key can be obtained using services like ACME.
 Make sure the crab-hole service user has access to these files.
@@ -156,7 +154,8 @@ Make sure the service has permissions to access the certificate and key.
 ```
 
 ### Upstream options {#module-services-crab-hole-upstream-options}
-You can set additional options of the underlying DNS server. A full list of all the options can be found in the [hickory-dns documentation](https://docs.rs/trust-dns-resolver/0.23.0/trust_dns_resolver/config/struct.ResolverOpts.html).
+You can set additional options of the underlying DNS server.
+A full list of all the options can be found in the [hickory-dns documentation](https://docs.rs/trust-dns-resolver/0.23.0/trust_dns_resolver/config/struct.ResolverOpts.html).
 
 This can look like the following example.
 ```nix
