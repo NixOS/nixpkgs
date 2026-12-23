@@ -6,7 +6,6 @@
   yubikey-manager,
   nix-update-script,
   _experimental-update-script-combinators,
-  cacert,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
@@ -23,6 +22,15 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     hash = "sha256-4gpk1ehrfdzxyMP5PGEkwdX46ZqXSdA7Dnt6DOHANG4=";
   };
 
+  # Use certifi, which nixpkgs patches to use the system's or cacert's
+  # certificates, instead of the bundled ones.
+  postPatch = ''
+    rm src/gam/cacerts.pem
+    substituteInPlace src/gam/__init__.py \
+      --replace-fail "import base64" $'import base64\nimport certifi' \
+      --replace-fail "os.path.join(GM.Globals[GM.GAM_PATH], GC.FN_CACERTS_PEM)" "certifi.where()"
+  '';
+
   build-system = [ python3.pkgs.hatchling ];
 
   # Upstream pins every dependency with ==.
@@ -32,6 +40,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     with python3.pkgs;
     [
       arrow
+      certifi
       chardet
       cryptography
       filelock
@@ -59,9 +68,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   # evaluated on run and not during build time.
   # Detailed on this page: https://github.com/GAM-team/GAM/wiki/gam.cfg
   makeWrapperArgs = [
-    "--set-default"
-    "GAM_CA_FILE"
-    "${cacert}/etc/ssl/certs/ca-bundle.crt"
     "--run"
     "export GAMCFGDIR=\"\${XDG_CONFIG_HOME:-$HOME/.config}/gam\""
     "--run"
