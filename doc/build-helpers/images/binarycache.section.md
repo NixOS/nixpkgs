@@ -13,11 +13,11 @@ The transitive closure of these derivations' outputs will be copied into the cac
 
 ## Optional arguments {#sec-pkgs-binary-cache-arguments}
 
-`compression` (`"none"` or `"xz"` or `"zstd"`; _optional_)
+`compression` (`"none"` or `"xz"` or `"zstd"`; *optional*)
 
 : The compression algorithm to use.
 
-  _Default value:_ `zstd`.
+  *Default value:* `zstd`.
 
 ::: {.note}
 This function is meant for advanced use cases.

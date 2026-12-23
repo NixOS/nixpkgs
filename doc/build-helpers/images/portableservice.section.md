@@ -31,21 +31,21 @@ See [](#ex-portableService-hello) to understand how to use the output of `portab
   Each derivation must produce a single file, and must have a name that starts with the value of `pname` and ends with the suffix of the unit type (e.g. ".service", ".socket", ".timer", and so on).
   See [](#ex-portableService-hello) to better understand this naming constraint.
 
-`description` (String or Null; _optional_)
+`description` (String or Null; *optional*)
 
 : If specified, the value is added as `PORTABLE_PRETTY_NAME` to the `/etc/os-release` file in the generated image.
   This could be used to provide more information to anyone inspecting the image.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`homepage` (String or Null; _optional_)
+`homepage` (String or Null; *optional*)
 
 : If specified, the value is added as `HOME_URL` to the `/etc/os-release` file in the generated image.
   This could be used to provide more information to anyone inspecting the image.
 
-  _Default value:_ `null`.
+  *Default value:* `null`.
 
-`symlinks` (List of Attribute Set; _optional_)
+`symlinks` (List of Attribute Set; *optional*)
 
 : A list of attribute sets in the format `{object, symlink}`.
   For each item in the list, `portableService` will create a symlink in the path specified by `symlink` (relative to the root of the image) that points to `object`.
@@ -55,32 +55,32 @@ See [](#ex-portableService-hello) to understand how to use the output of `portab
   This can be used to create symlinks for applications that assume some files to exist globally (`/etc/ssl` or `/bin/bash`, for example).
   See [](#ex-portableService-symlinks) to understand how to do that.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`contents` (List of Attribute Set; _optional_)
+`contents` (List of Attribute Set; *optional*)
 
 : A list of additional derivations to be included as-is in the image.
   These derivations will be included directly in a `/nix/store` directory inside the image.
 
-  _Default value:_ `[]`.
+  *Default value:* `[]`.
 
-`squashfsTools` (Attribute Set; _optional_)
+`squashfsTools` (Attribute Set; *optional*)
 
 : Allows you to override the package that provides {manpage}`mksquashfs(1)`, which is used internally by `portableService`.
 
-  _Default value:_ `pkgs.squashfs-tools`.
+  *Default value:* `pkgs.squashfs-tools`.
 
-`squash-compression` (String; _optional_)
+`squash-compression` (String; *optional*)
 
 : Passed as the compression option to {manpage}`mksquashfs(1)`, which is used internally by `portableService`.
 
-  _Default value:_ `"xz -Xdict-size 100%"`.
+  *Default value:* `"xz -Xdict-size 100%"`.
 
-`squash-block-size` (String; _optional_)
+`squash-block-size` (String; *optional*)
 
 : Passed as the block size option to {manpage}`mksquashfs(1)`, which is used internally by `portableService`.
 
-  _Default value:_ `"1M"`.
+  *Default value:* `"1M"`.
 
 ## Examples {#ssec-pkgs-portableService-examples}
 
