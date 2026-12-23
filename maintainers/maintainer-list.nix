@@ -11806,6 +11806,12 @@
     githubId = 36509362;
     name = "Henri Spriet";
   };
+  henristr = {
+    email = "strickerhenri@gmail.com";
+    github = "henristr";
+    githubId = 211501291;
+    name = "henristr";
+  };
   henryde = {
     github = "henryde";
     githubId = 38420038;
