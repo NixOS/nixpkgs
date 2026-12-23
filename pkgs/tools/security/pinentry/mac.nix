@@ -101,6 +101,7 @@ stdenv.mkDerivation rec {
     description = "Pinentry for GPG on Mac";
     license = lib.licenses.gpl2Plus;
     homepage = "https://github.com/GPGTools/pinentry";
+    maintainers = with lib.maintainers; [ syhner ];
     platforms = lib.platforms.darwin;
     mainProgram = "pinentry-mac";
   };
