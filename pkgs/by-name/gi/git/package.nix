@@ -570,6 +570,8 @@ stdenv.mkDerivation (finalAttrs: {
     disable_test t4122-apply-symlink-inside
     disable_test t7513-interpret-trailers
     disable_test t2200-add-update
+    # https://lore.kernel.org/git/ayu8CNGgOjhqgMyz@jarvis.dinwoodie.org/
+    disable_test t7450-bad-git-dotfiles 'submodule git dir nesting detection must work with parallel cloning'
 
     # Fails when run with GIT_TEST_INSTALLED, that is, when we're testing an
     # installed package rather than the build output prior to installation.
