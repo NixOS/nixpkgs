@@ -19,9 +19,9 @@
 let
   sources = {
     lts-36 = {
-      version = "36.0.23";
-      hash = "sha256-OLZi2p67aLYw8lLajzR/vmBZ/Y+Z+jGkvpZE0GBqs6g=";
-      cargoHash = "sha256-+sDjlI1XHWrXZw50B11Y4A2bJwFCgFMgnCh26i5Jpfg=";
+      version = "36.0.25";
+      hash = "sha256-vg9s5PjoyBMUEtCfi7FGz8TC1KHuiCNqxxKUeZE301s=";
+      cargoHash = "sha256-1S6sOCpK25irSYtTRJCyRQRmzmh0qf6BN3f01n1w/7w=";
     };
     lts-48 = {
       version = "48.0.11";
