@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "open-suite";
-  version = "20261204-123625";
+  version = "20261222-081007";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "scottsturrock";
     repo = "open-suite";
     tag = finalAttrs.version;
-    hash = "sha256-642KI2eDadht19vPD42Bh0Roz3U+jTLPdPss0s18M+c=";
+    hash = "sha256-TAvjvvZiqAyBX8SFkpy+Fryfr0u8eEUJr9IjwcGrexc=";
   };
 
   nativeBuildInputs = [
