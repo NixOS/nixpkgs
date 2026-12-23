@@ -18270,6 +18270,8 @@ self: super: with self; {
 
   radios = callPackage ../development/python-modules/radios { };
 
+  radios_0 = callPackage ../development/python-modules/radios/0.nix { };
+
   radiotherm = callPackage ../development/python-modules/radiotherm { };
 
   radish-bdd = callPackage ../development/python-modules/radish-bdd { };
