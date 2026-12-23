@@ -128,6 +128,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       atemu
       cything
       johnrtitor
+      keenanweaver
     ];
     platforms = lib.platforms.linux;
     mainProgram = "lact";
