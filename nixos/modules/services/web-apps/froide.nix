@@ -23,6 +23,22 @@ let
     }
   ) cfg.extraApps;
 
+  localeDir =
+    pkgs.runCommand "froide-locale"
+      {
+        nativeBuildInputs = [ pkgs.buildPackages.gettext ];
+      }
+      ''
+        mkdir -p "$out"
+        cp -r "${cfg.package}/${python.sitePackages}/froide/locale/." "$out/"
+        chmod -R u+w "$out"
+        find "$out" -name '*.po' -exec sh -c '
+          for po; do
+            msgfmt -o "''${po%.po}.mo" "$po"
+          done
+        ' sh {} +
+      '';
+
   settings = lib.recursiveUpdate {
     DEBUG = false;
     ALLOWED_HOSTS = [
@@ -45,6 +61,7 @@ let
     STATIC_ROOT = "${cfg.dataDir}/static";
     MEDIA_ROOT = "${cfg.dataDir}/media";
     FRONTEND_BUILD_DIR = "${cfg.package}/${python.sitePackages}/froide/build";
+    LOCALE_PATHS = [ "${localeDir}" ];
     EXTRA_APPS = lib.unique (lib.concatMap (app: app.installedApps ++ [ app.module ]) extraApps);
     EXTRA_SETTINGS_MODULES = lib.filter (m: m != null) (map (app: app.settingsModule) extraApps);
     CELERY_TASK_ALWAYS_EAGER = true;
