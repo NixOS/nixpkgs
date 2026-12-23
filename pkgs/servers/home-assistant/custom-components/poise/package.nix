@@ -12,13 +12,13 @@
 buildHomeAssistantComponent rec {
   owner = "Ecronika";
   domain = "poise";
-  version = "0.198.0";
+  version = "0.199.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "poise-thermostat";
     tag = "v${version}";
-    hash = "sha256-EagduhRKRzdkzfV6iopo0iuoGuffv6ZDEbnU6tRKIz8=";
+    hash = "sha256-G1l34PJp7Jt04C9JWH7ErugJAcDFBs907EmF7R8ruU0=";
   };
 
   nativeCheckInputs = [
