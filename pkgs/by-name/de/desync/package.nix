@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "desync";
-  version = "1.3.0";
+  version = "1.3.1";
 
   src = fetchFromGitHub {
     owner = "folbricht";
     repo = "desync";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pdeqLoXrdCqt3Qy0Bdfbd4K67T401XW1JFwgMTIQHq0=";
+    hash = "sha256-Cey28Dhn/7JMAKcdDpGaJcDCd+jYYyJjPa6mX8up7b0=";
   };
 
   vendorHash = "sha256-oCZ31aii9HFbhSJpaNibKUIsINMadElUmUCYpa6z8KM=";
