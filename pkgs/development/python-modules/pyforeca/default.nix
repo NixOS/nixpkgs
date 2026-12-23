@@ -4,7 +4,6 @@
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
-  pythonOlder,
   pytest-asyncio,
   pytestCheckHook,
 }:
@@ -13,8 +12,6 @@ buildPythonPackage (finalAttrs: {
   pname = "pyforeca";
   version = "0.5.0";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "foreca-dev";
