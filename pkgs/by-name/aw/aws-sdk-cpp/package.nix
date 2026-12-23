@@ -94,6 +94,8 @@ stdenv.mkDerivation (finalAttrs: {
   # propagation is needed for Security.framework to be available when linking
   propagatedBuildInputs = [ aws-crt-cpp ];
 
+  strictDeps = true;
+
   cmakeFlags = [
     "-DBUILD_DEPS=OFF"
   ]
