@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X main.buildDate=$(cat SOURCE_DATE)"
+    ldflags+=("-X main.buildDate=$(cat SOURCE_DATE)")
   '';
 
   buildInputs = [ makeBinaryWrapper ];
@@ -66,6 +66,8 @@ buildGoModule (finalAttrs: {
       command = "symfony version --no-ansi";
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/symfony-cli/symfony-cli/releases/tag/v${finalAttrs.version}";
