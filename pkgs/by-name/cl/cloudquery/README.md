@@ -1,10 +1,11 @@
 # CloudQuery Plugin Architecture
 
-This directory implements a scalable plugin system for CloudQuery similar to Packer and Terraform providers. The architecture makes it easy to add, maintain, and version CloudQuery plugins independently while providing convenient bundling via the `withPlugins` function.
+This directory implements a scalable plugin system for CloudQuery similar to Packer and Terraform providers.
+The architecture makes it easy to add, maintain, and version CloudQuery plugins independently while providing convenient bundling via the `withPlugins` function.
 
 ## Directory Structure
 
-```
+```text
 cloudquery/
 ├── package.nix             # Main CLI package with plugin builders and withPlugins function
 ├── plugins/
@@ -149,6 +150,7 @@ pkgs.mkShell {
 #### How withPlugins Works
 
 The `withPlugins` function:
+
 1. Takes a list of plugin derivations
 2. Creates a symlink tree combining all plugins in a single directory
 3. Wraps the cloudquery binary with the `NIX_CQ_PLUGINS` environment variable pointing to this directory
@@ -171,6 +173,7 @@ registry: local
 ```
 
 Where:
+
 - `{type}` is either `source` or `destination`
 - `{name}` is the plugin name (e.g., `aws`, `postgresql`)
 
@@ -264,7 +267,8 @@ Same process as source plugins but add to `plugins/destinations.nix`:
 
 ## Versioning and Updates
 
-Each plugin is independently versioned. To update a plugin:
+Each plugin is independently versioned.
+To update a plugin:
 
 1. Find the appropriate entry in `plugins/sources.nix` or `plugins/destinations.nix`
 2. Update the `version` field to the new version
@@ -276,7 +280,8 @@ For automated updates with `nix-update`, each plugin can have its own update scr
 
 ### Build Fails with Hash Mismatch
 
-The plugin's source hash doesn't match. Run the build and copy the suggested hash:
+The plugin's source hash doesn't match.
+Run the build and copy the suggested hash:
 
 ```bash
 nix build .#cloudquery.plugins.sources.aws 2>&1 | grep sha256
@@ -284,7 +289,8 @@ nix build .#cloudquery.plugins.sources.aws 2>&1 | grep sha256
 
 ### Binary Not Found
 
-Check that the `postInstall` phase correctly renames the binary to `cloudquery-{type}-{name}`. This is handled automatically by `buildOfficialPlugin`.
+Check that the `postInstall` phase correctly renames the binary to `cloudquery-{type}-{name}`.
+This is handled automatically by `buildOfficialPlugin`.
 
 ### Configuration Validation
 

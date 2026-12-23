@@ -4,11 +4,12 @@
 
 The easiest way to get a working idris version is to install the `idris` attribute:
 
-```ShellSession
-$ nix-env -f "<nixpkgs>" -iA idris
+```bash
+nix-env -f "<nixpkgs>" -iA idris
 ```
 
-This however only provides the `prelude` and `base` libraries. To install idris with additional libraries, you can use the `idrisPackages.with-packages` function, e.g. in an overlay in `~/.config/nixpkgs/overlays/my-idris.nix`:
+This however only provides the `prelude` and `base` libraries.
+To install idris with additional libraries, you can use the `idrisPackages.with-packages` function, e.g. in an overlay in `~/.config/nixpkgs/overlays/my-idris.nix`:
 
 ```nix
 self: super: {
@@ -23,26 +24,26 @@ self: super: {
 
 And then:
 
-```ShellSession
-$ # On NixOS
-$ nix-env -iA nixos.myIdris
-$ # On non-NixOS
-$ nix-env -iA nixpkgs.myIdris
+```bash
+# On NixOS
+nix-env -iA nixos.myIdris
+# On non-NixOS
+nix-env -iA nixpkgs.myIdris
 ```
 
 To see all available Idris packages:
 
-```ShellSession
-$ # On NixOS
-$ nix-env -qaPA nixos.idrisPackages
-$ # On non-NixOS
-$ nix-env -qaPA nixpkgs.idrisPackages
+```bash
+# On NixOS
+nix-env -qaPA nixos.idrisPackages
+# On non-NixOS
+nix-env -qaPA nixpkgs.idrisPackages
 ```
 
 Similarly, entering a `nix-shell`:
 
-```ShellSession
-$ nix-shell -p 'idrisPackages.with-packages (with idrisPackages; [ contrib pruviloj ])'
+```bash
+nix-shell -p 'idrisPackages.with-packages (with idrisPackages; [ contrib pruviloj ])'
 ```
 
 ## Starting Idris with library support {#starting-idris-with-library-support}
@@ -113,8 +114,8 @@ build-idris-package {
 
 Assuming this file is saved as `yaml.nix`, it's buildable using
 
-```ShellSession
-$ nix-build -E '(import <nixpkgs> {}).idrisPackages.callPackage ./yaml.nix {}'
+```bash
+nix-build -E '(import <nixpkgs> {}).idrisPackages.callPackage ./yaml.nix {}'
 ```
 
 Or it's possible to use
@@ -129,8 +130,8 @@ with import <nixpkgs> { };
 
 in another file (say `default.nix`) to be able to build it with
 
-```ShellSession
-$ nix-build -A yaml
+```bash
+nix-build -A yaml
 ```
 
 ## Passing options to `idris` commands {#passing-options-to-idris-commands}

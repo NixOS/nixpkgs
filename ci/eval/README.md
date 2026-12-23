@@ -4,11 +4,12 @@ The code in this directory is used by the [eval.yml](../../.github/workflows/eva
 
 Furthermore it also allows local evaluation using:
 
-```
+```bash
 nix-build ci -A eval.baseline
 ```
 
 The two most important arguments are:
+
 - `--arg evalSystems`: The set of systems for which `nixpkgs` should be evaluated.
   Defaults to the [supported systems](../../pkgs/top-level/release-supported-systems.json) for the branch.
   Example: `--arg evalSystems '["x86_64-linux" "aarch64-darwin"]'`
@@ -16,6 +17,7 @@ The two most important arguments are:
   Example: `--arg quickTest true`
 
 The following arguments can be used to fine-tune performance:
+
 - `--max-jobs`: The maximum number of derivations to run at the same time.
   Only each supported system gets a separate derivation, so it doesn't make sense to set this higher than that number.
 - `--cores`: The number of cores to use for each job.
@@ -32,13 +34,13 @@ Note that 16GB memory is the recommended minimum, while with less than 8GB memor
 
 To compare two commits locally, first run the following on the baseline commit:
 
-```
+```bash
 nix-build ci -A eval.baseline --out-link baseline
 ```
 
 Then, on the commit with your changes:
 
-```
+```bash
 nix-build ci -A eval.full --arg baseline ./baseline
 ```
 

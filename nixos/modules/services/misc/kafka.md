@@ -1,24 +1,16 @@
 # Apache Kafka {#module-services-apache-kafka}
 
-[Apache Kafka](https://kafka.apache.org/) is an open-source distributed event
-streaming platform
+[Apache Kafka](https://kafka.apache.org/) is an open-source distributed event streaming platform
 
 ## Basic Usage {#module-services-apache-kafka-basic-usage}
 
-The Apache Kafka service is configured almost exclusively through its
-[settings](#opt-services.apache-kafka.settings) option, with each attribute
-corresponding to the [upstream configuration
-manual](https://kafka.apache.org/documentation/#configuration) broker settings.
+The Apache Kafka service is configured almost exclusively through its [settings](#opt-services.apache-kafka.settings) option, with each attribute corresponding to the [upstream configuration manual](https://kafka.apache.org/documentation/#configuration) broker settings.
 
 ## KRaft {#module-services-apache-kafka-kraft}
 
-Kafka in [KRaft](https://kafka.apache.org/documentation/#kraft) mode requires
-each log dir to be "formatted" (which means a cluster-specific a metadata file
-must exist in each log dir)
+Kafka in [KRaft](https://kafka.apache.org/documentation/#kraft) mode requires each log dir to be "formatted" (which means a cluster-specific a metadata file must exist in each log dir)
 
-The upstream intention is for users to execute the [storage
-tool](https://kafka.apache.org/documentation/#kraft_storage) to achieve this,
-but this module contains a few extra options to automate this:
+The upstream intention is for users to execute the [storage tool](https://kafka.apache.org/documentation/#kraft_storage) to achieve this, but this module contains a few extra options to automate this:
 
 - [](#opt-services.apache-kafka.clusterId)
 - [](#opt-services.apache-kafka.formatLogDirs)
@@ -30,7 +22,7 @@ Migrating a cluster to the new `settings`-based changes requires adapting remove
 
 This means that the upstream [Broker Configs documentation](https://kafka.apache.org/documentation/#brokerconfigs) should be followed closely.
 
-Note that dotted options in the upstream docs do _not_ correspond to nested Nix attrsets, but instead as quoted top level `settings` attributes, as in `services.apache-kafka.settings."broker.id"`, *NOT* `services.apache-kafka.settings.broker.id`.
+Note that dotted options in the upstream docs do *not* correspond to nested Nix attrsets, but instead as quoted top level `settings` attributes, as in `services.apache-kafka.settings."broker.id"`, *NOT* `services.apache-kafka.settings.broker.id`.
 
 Care should be taken, especially when migrating clusters from the old module, to ensure that the same intended configuration is reproduced faithfully via `settings`.
 

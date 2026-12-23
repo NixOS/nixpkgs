@@ -46,7 +46,7 @@ To mount NFS filesystems ad-hoc using the `mount` command, enable NFS and requir
 Then you can mount filesystems manually:
 
 ```shell
-$ sudo mount -t nfs server.example.com:/export/data /mnt/data
+sudo mount -t nfs server.example.com:/export/data /mnt/data
 ```
 
 For more information on NFS mount options, see the [nfs(5) man page][nfs-man].

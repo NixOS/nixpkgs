@@ -1,18 +1,19 @@
 # Davis {#module-services-davis}
 
-[Davis](https://github.com/tchapi/davis/) is a caldav and carrddav server. It
-has a simple, fully translatable admin interface for sabre/dav based on Symfony
-5 and Bootstrap 5, initially inspired by Baïkal.
+[Davis](https://github.com/tchapi/davis/) is a caldav and carrddav server.
+It has a simple, fully translatable admin interface for sabre/dav based on Symfony 5 and Bootstrap 5, initially inspired by Baïkal.
 
 ## Basic Usage {#module-services-davis-basic-usage}
 
 At first, an application secret is needed, this can be generated with:
-```ShellSession
-$ cat /dev/urandom | tr -dc a-zA-Z0-9 | fold -w 48 | head -n 1
+
+```bash
+cat /dev/urandom | tr -dc a-zA-Z0-9 | fold -w 48 | head -n 1
 ```
 
 After that, `davis` can be deployed like this:
-```
+
+```nix
 {
   services.davis = {
     enable = true;
