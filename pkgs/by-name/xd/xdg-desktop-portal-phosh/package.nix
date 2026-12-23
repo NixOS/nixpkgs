@@ -1,7 +1,7 @@
 {
   stdenv,
   lib,
-  fetchFromGitLab,
+  fetchurl,
   gnome-desktop,
   libadwaita,
   meson,
@@ -15,35 +15,47 @@
   glib,
   rustPlatform,
   gettext,
+  phosh-file-selector,
+  common-updater-scripts,
+  directoryListingUpdater,
+  _experimental-update-script-combinators,
+  symlinkJoin,
+  wrapGAppsHook4,
+  nixosTests,
 }:
-let
-  # Derived from subprojects/pfs.wrap
-  pfs = fetchFromGitLab {
-    domain = "gitlab.gnome.org";
-    group = "World";
-    owner = "Phosh";
-    repo = "pfs";
-    tag = "v0.1.0";
-    hash = "sha256-u0Ac3DJ0FaawlRNQwPp6tVKJkUaFHH/r1T0QRa4bIaU=";
-  };
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "xdg-desktop-portal-phosh";
-  version = "0.55.0";
+  version = "0.59.0";
 
-  src = fetchFromGitLab {
-    domain = "gitlab.gnome.org";
-    group = "World";
-    owner = "Phosh";
-    repo = "xdg-desktop-portal-phosh";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-oHjBuQ9kD1RnBKSi+w3xxYBPrByzqsmKVOMIoHepoyQ=";
+  src = fetchurl {
+    url = "https://sources.phosh.mobi/releases/xdg-desktop-portal-phosh/xdg-desktop-portal-phosh-${finalAttrs.version}.tar.xz";
+    hash = "sha256-ckM1k6nWFlh2X7bGJAQDdlxqwZqDVz8j12z9jDNbkdE=";
   };
 
-  cargoDeps = rustPlatform.fetchCargoVendor {
+  # TODO: Drop `phosh-file-selector.cargoDeps` once pfs is available as a crate
+  cargoDeps = symlinkJoin {
+    name = "${finalAttrs.pname}-${finalAttrs.version}-vendor";
+    paths = [
+      finalAttrs.cargoDepsPortal
+      phosh-file-selector.cargoDeps
+    ];
+  };
+
+  cargoDepsPortal = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-cPuyI0PtdbAgbZ3ZCTRIBcjNROVi0wCHSfST+kzJSd4=";
+    hash = "sha256-MxdJQy/ABawFWqAsM57GQA03Ki2yaq/yh6F96yi3OrQ=";
   };
+
+  # TODO: Drop `postPatch` once pfs is available as a crate
+  postPatch = ''
+    cp -rf ${phosh-file-selector.src} subprojects/pfs
+    chmod +w -R subprojects/pfs # Allow patches for subprojects to work
+  '';
+
+  outputs = [
+    "out"
+    "man"
+  ];
 
   nativeBuildInputs = [
     meson
@@ -56,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
     rustPlatform.cargoSetupHook
     gettext
     glib
+    wrapGAppsHook4
   ];
 
   buildInputs = [
@@ -66,19 +79,42 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
-  prePatch = ''
-    cp -r ${pfs} subprojects/pfs
-    chmod +w -R subprojects/pfs # Allow patches for subprojects to work
-    # xdg-desktop-portal-phosh's Cargo.lock closes over pfs and its dependencies,
-    # making pfs's own lockfile extraneous.
-    rm subprojects/pfs/Cargo.lock
-  '';
+  passthru = {
+    tests = {
+      inherit (nixosTests) phosh;
+    };
+    updateScript = _experimental-update-script-combinators.sequence [
+      (directoryListingUpdater {
+        pname = "xdg-desktop-portal-phosh";
+      })
+      {
+        command = [
+          "sh"
+          "-c"
+          ''
+            PATH=${
+              lib.makeBinPath [
+                common-updater-scripts
+              ]
+            }
+            update-source-version xdg-desktop-portal-phosh \
+              --ignore-same-version \
+              --source-key=cargoDepsPortal.vendorStaging > /dev/null
+          ''
+        ];
+        supportedFeatures = [ "silent" ];
+      }
+    ];
+  };
 
   meta = {
     description = "A backend implementation for xdg-desktop-portal that is using GTK/GNOME/Phosh to provide interfaces that aren't provided by the GTK portal";
     homepage = "https://gitlab.gnome.org/World/Phosh/xdg-desktop-portal-phosh";
     changelog = "https://gitlab.gnome.org/World/Phosh/xdg-desktop-portal-phosh/-/blob/main/NEWS";
-    maintainers = with lib.maintainers; [ armelclo ];
+    maintainers = with lib.maintainers; [
+      armelclo
+      ungeskriptet
+    ];
     platforms = lib.platforms.linux;
     license = lib.licenses.gpl3Only;
   };
