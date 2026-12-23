@@ -65,11 +65,13 @@ To understand what changes NixOS Facter makes to your system closure, use the bu
 Shows packages added and removed by enabling facter.
 
 With flakes:
+
 ```console
 $ nix run .#nixosConfigurations.<hostname>.config.hardware.facter.debug.nvd
 ```
 
 Without flakes:
+
 ```console
 $ nix-build '<nixpkgs/nixos>' -A config.hardware.facter.debug.nvd -I nixos-config=./configuration.nix
 $ ./result/bin/facter-nvd-diff
@@ -80,11 +82,13 @@ $ ./result/bin/facter-nvd-diff
 Shows detailed derivation differences.
 
 With flakes:
+
 ```console
 $ nix run .#nixosConfigurations.<hostname>.config.hardware.facter.debug.nix-diff
 ```
 
 Without flakes:
+
 ```console
 $ nix-build '<nixpkgs/nixos>' -A config.hardware.facter.debug.nix-diff -I nixos-config=./configuration.nix
 $ ./result/bin/facter-nix-diff

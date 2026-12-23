@@ -68,7 +68,7 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
 - If creating a commit purely for documentation changes, format the commit message in the following way:
 
-  ```
+  ```text
   doc/component: (documentation summary)
 
   (Motivation for change, relevant links, additional information.)
@@ -76,8 +76,8 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
   Examples:
 
-  * doc/stdenv: update the kernel config documentation to use `nix-shell`
-  * doc/getting-started: add information about `nix-update-script`
+  - doc/stdenv: update the kernel config documentation to use `nix-shell`
+  - doc/getting-started: add information about `nix-update-script`
 
     Closes #216321.
 
@@ -87,16 +87,15 @@ To test redirects, perform a browser refresh, as browsers do not re-run client J
 
 The Nixpkgs repository documentation follows a set of conventions.
 
-* prose and technical writing follows the [style guide](./styleguide.md);
-* source files can use the [supported markdown features](#syntax);
+- prose and technical writing follows the [style guide](./styleguide.md);
+- source files can use the [supported markdown features](#syntax);
 
 ### Writing Function Documentation
 
 Function documentation is *reference documentation*, for which
 [diataxis Reference documentation](https://diataxis.fr/reference/) (8 minutes) is **mandatory reading**.
 
-On top of the diataxis framework, which provides a balanced perspective on what reference documentation should contain, we apply a specific style rule to function documentation:
-the first sentence is in present tense, active voice, and the subject is omitted, referring implicitly to the name of the function.
+On top of the diataxis framework, which provides a balanced perspective on what reference documentation should contain, we apply a specific style rule to function documentation: the first sentence is in present tense, active voice, and the subject is omitted, referring implicitly to the name of the function.
 For example:
 
 ```nix
@@ -158,6 +157,7 @@ dockerTools.buildLayeredImage {
 
 When showing inputs/outputs of any [REPL](https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop), such as a shell or the Nix REPL, use a format as you'd see in the REPL, while trying to visually separate inputs from outputs.
 This means that for a shell, you should use a format like the following:
+
 ```shell
 $ nix-build -A hello '<nixpkgs>' \
   --option require-sigs false \
@@ -165,13 +165,16 @@ $ nix-build -A hello '<nixpkgs>' \
   --option substituters file:///tmp/hello-cache
 /nix/store/zhl06z4lrfrkw5rp0hnjjfrgsclzvxpm-hello-2.12.1
 ```
+
 Note how the input is preceded by `$` on the first line and indented on subsequent lines, and how the output is provided as you'd see on the shell.
 
 For the Nix REPL, you should use a format like the following:
+
 ```shell
 nix-repl> builtins.attrNames { a = 1; b = 2; }
 [ "a" "b" ]
 ```
+
 Note how the input is preceded by `nix-repl>` and the output is provided as you'd see on the Nix REPL.
 
 ### Headings for inputs, outputs and examples
@@ -181,7 +184,8 @@ Keep examples as the last nested heading, and link to the examples wherever appl
 
 The purpose of this convention is to provide a familiar structure for navigating the manual, so any reader can expect to find content related to inputs in an "inputs" heading, examples in an "examples" heading, and so on.
 An example:
-```
+
+```markdown
 ## buildImage
 
 Some explanation about the function here.
@@ -233,7 +237,8 @@ Otherwise, just describe the single argument or start the arguments' definition 
 
 *`config`* (Attribute set)
 
-: Introduce the parameter. Maybe you have a test to make sure `{ }` is a sensible default; then you can say: these attributes are optional; `{ }` is a valid argument.
+: Introduce the parameter.
+  Maybe you have a test to make sure `{ }` is a sensible default; then you can say: these attributes are optional; `{ }` is a valid argument.
 
   `outputHash` (String; _optional_)
 
@@ -243,17 +248,17 @@ Otherwise, just describe the single argument or start the arguments' definition 
 ```
 
 Checklist:
+
 - Start with a synopsis, to show the order of positional arguments.
 - Metavariables are in emphasized code spans: ``` *`arg1`* ```.
   Metavariables are placeholders where users may write arbitrary expressions.
   This includes positional arguments.
 - Attribute names are regular code spans: ``` `attr1` ```.
-  These identifiers can _not_ be picked freely by users, so they are _not_ metavariables.
-- _optional_ attributes have a _`Default:`_ if it's easily described as a value.
-- _optional_ attributes have a _`Default behavior:`_ if it's not easily described using a value.
+  These identifiers can *not* be picked freely by users, so they are *not* metavariables.
+- *optional* attributes have a *`Default:`* if it's easily described as a value.
+- *optional* attributes have a *`Default behavior:`* if it's not easily described using a value.
 - Nix types aren't in code spans, because they are not code
-- Nix types are capitalized, to distinguish them from the camelCase Module System types, which _are_ code and behave like functions.
-
+- Nix types are capitalized, to distinguish them from the camelCase Module System types, which *are* code and behave like functions.
 
 ## Syntax
 
@@ -297,7 +302,6 @@ For example `[](#chap-contributing)`.
 
 This syntax is taken from [MyST](https://myst-parser.readthedocs.io/en/latest/using/syntax.html#targets-and-cross-referencing).
 
-
 #### HTML
 
 Inlining HTML is not allowed.
@@ -325,7 +329,7 @@ These literal kinds are used mostly in NixOS option documentation.
 
 Set off from the text to bring attention to something.
 
-It uses pandoc’s [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
+It uses pandoc's [fenced `div`s syntax](https://github.com/jgm/commonmark-hs/blob/master/commonmark-extensions/test/fenced_divs.md):
 
 ```markdown
 ::: {.warning}
