@@ -9,13 +9,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "revive";
-  version = "1.17.1";
+  version = "1.18.0";
 
   src = fetchFromGitHub {
     owner = "revive-lint";
     repo = "revive";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3s12X7DhTSXzipkvBRlpMuAitS+mcx2GiKTd0drYapQ=";
+    hash = "sha256-mUwsyTFv9vRFoB1Oeqk/NvE47MaqXmFPdNEVLMNjD4k=";
 
     postFetch = ''
       # The repository currently has a 'v1' and 'V1' directory.
@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-zZWhcj8ZS0zUg3X43F+Umcw8NlUKrm/CXAedKchpuYE=";
+  vendorHash = "sha256-oUxWgu3frzbBFIkhv8a1hz3dNvTJ35F0cSr97JaEPl8=";
 
   # Only build the revive package at the root.
   subPackages = [ "." ];
