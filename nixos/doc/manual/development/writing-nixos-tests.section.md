@@ -39,28 +39,19 @@ A NixOS test is a module that has the following structure:
 }
 ```
 
-We refer to the whole test above as a test module, whereas the values
-in [`nodes.<name>`](#test-opt-nodes) and [`containers.<name>`](#test-opt-containers)
-are NixOS modules themselves.
+We refer to the whole test above as a test module, whereas the values in [`nodes.<name>`](#test-opt-nodes) and [`containers.<name>`](#test-opt-containers) are NixOS modules themselves.
 
-The option [`testScript`](#test-opt-testScript) is a piece of Python code that executes the
-test (described [below](#ssec-test-script)). During the test, it will start one or more
-virtual machines and/or `systemd-nspawn` containers, the configuration of which is described by
-the options [`nodes`](#test-opt-nodes) and [`containers`](#test-opt-containers), respectively.
+The option [`testScript`](#test-opt-testScript) is a piece of Python code that executes the test (described [below](#ssec-test-script)).
+During the test, it will start one or more virtual machines and/or `systemd-nspawn` containers, the configuration of which is described by the options [`nodes`](#test-opt-nodes) and [`containers`](#test-opt-containers), respectively.
 
-An example of a single-node test is
-[`login.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/login.nix).
-It only needs a single machine to test whether users can log in
-on the virtual console, whether device ownership is correctly maintained
-when switching between consoles, and so on. An interesting multi-node test is
-[`nfs/simple.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nfs/simple.nix).
+An example of a single-node test is [`login.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/login.nix).
+It only needs a single machine to test whether users can log in on the virtual console, whether device ownership is correctly maintained when switching between consoles, and so on.
+An interesting multi-node test is [`nfs/simple.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nfs/simple.nix).
 It uses two client nodes to test correct locking across server crashes.
 
 A test can contain both virtual machines and containers.
-If configured to share a common VLAN,
-they can reach each other over the network.
-See [](https://github.com/applicative-systems/nixpkgs/blob/78100f9077ab50604ab9c9514e442bbc7ac7ca5b/nixos/tests/nixos-test-driver/containers.nix)
-for an example of this and [](#sec-running-nixos-tests-requirements) for the system requirements for this scenario.
+If configured to share a common VLAN, they can reach each other over the network.
+See [](https://github.com/applicative-systems/nixpkgs/blob/78100f9077ab50604ab9c9514e442bbc7ac7ca5b/nixos/tests/nixos-test-driver/containers.nix) for an example of this and [](#sec-running-nixos-tests-requirements) for the system requirements for this scenario.
 
 ## Calling a test {#sec-calling-nixos-tests}
 
@@ -93,13 +84,14 @@ nix-build -A nixosTests.hostname
 ```
 
 In-tree tests run with a few changes to defaults, notably
-- The `pkgs.*` are read only by default. You can opt out with `node.pkgsReadOnly = false;` at the test level.
+
+- The `pkgs.*` are read only by default.
+You can opt out with `node.pkgsReadOnly = false;` at the test level.
 - `nix.enable` defaults to `false` to reduce build closure size; in particular the reverse build closure of `nix` and its dependencies.
 
 ### Testing outside the NixOS project {#sec-call-nixos-test-outside-nixos}
 
-Outside the `nixpkgs` repository, you can use the `runNixOSTest` function from
-`pkgs.testers`:
+Outside the `nixpkgs` repository, you can use the `runNixOSTest` function from `pkgs.testers`:
 
 ```nix
 let
@@ -115,66 +107,53 @@ pkgs.testers.runNixOSTest {
 
 `runNixOSTest` returns a derivation that runs the test.
 
-Out-of-tree tests evaluate with a set of defaults that balances the principle of least surprise in the general case, but has a few differences from in-tree NixOS tests. See [Testing within NixOS](#sec-call-nixos-test-in-nixos).
+Out-of-tree tests evaluate with a set of defaults that balances the principle of least surprise in the general case, but has a few differences from in-tree NixOS tests.
+See [Testing within NixOS](#sec-call-nixos-test-in-nixos).
 
 ## Test machines {#ssec-nixos-test-machines}
 
-A NixOS test usually consists of one or more test machines. Each machine is either a
-QEMU virtual machine or a `systemd-nspawn` container.
+A NixOS test usually consists of one or more test machines.
+Each machine is either a QEMU virtual machine or a `systemd-nspawn` container.
 
-QEMU virtual machines are defined in the
-[`nodes`](#test-opt-nodes) attribute set, whereas `systemd-nspawn` containers are defined in the
-[`containers`](#test-opt-containers) attribute set.
+QEMU virtual machines are defined in the [`nodes`](#test-opt-nodes) attribute set, whereas `systemd-nspawn` containers are defined in the [`containers`](#test-opt-containers) attribute set.
 
-To set NixOS options for all machines in the test, use the attribute
-[`defaults`](#test-opt-defaults). These options are applied to both virtual machines
-and containers. You can set separate defaults for virtual machines and containers
-using the attributes [`nodeDefaults`](#test-opt-nodeDefaults) and
-[`containerDefaults`](#test-opt-containerDefaults), respectively.
+To set NixOS options for all machines in the test, use the attribute [`defaults`](#test-opt-defaults).
+These options are applied to both virtual machines and containers.
+You can set separate defaults for virtual machines and containers using the attributes [`nodeDefaults`](#test-opt-nodeDefaults) and [`containerDefaults`](#test-opt-containerDefaults), respectively.
 
 ### Virtual machines vs. containers {#sec-nixos-test-vms-vs-containers}
 
-QEMU virtual machines and `systemd-nspawn` containers offer different
-trade-offs which make them suitable for different use cases.
+QEMU virtual machines and `systemd-nspawn` containers offer different trade-offs which make them suitable for different use cases.
 
 Some advantages of containers over virtual machines are:
 
-- Containers share the kernel of the host system; they are
-  significantly faster to start up than virtual machines.
-- Containers are more lightweight in terms of resource usage, which
-  allows running more of them in parallel on a single host.
+- Containers share the kernel of the host system; they are significantly faster to start up than virtual machines.
+- Containers are more lightweight in terms of resource usage, which allows running more of them in parallel on a single host.
 - Containers can easily be run in virtualised environments, e.g., CI systems.
-- Containers allow direct bind-mounting of host device nodes, which enables
-  testing of GPU code (CUDA), for example.
+- Containers allow direct bind-mounting of host device nodes, which enables testing of GPU code (CUDA), for example.
 
 Some advantages of virtual machines over containers are:
 
-- Virtual machines run a separate kernel, which allows testing kernel features
-  (kernel modules, etc.).
+- Virtual machines run a separate kernel, which allows testing kernel features (kernel modules, etc.).
 - Virtual machines allow testing NixOS modules that use systemd's namespacing options (such as `ProtectSystem=` or `MountAPIVFS=`).
 - Virtual machines allow testing [`specialisation`](options.html#opt-specialisation).
   (Switching to a specialisation requires the creation of SUID/SGID wrappers, which is disallowed in `systemd-nspawn` within the Nix sandbox.)
 - Virtual machines allow the execution of `setuid` binaries.
 
-Both backends support testing graphical applications on X11. Virtual machines
-provide emulated display hardware, while containers use a headless X server.
-See [running tests interactively](#sec-nixos-test-interactive-graphical) for how
-to view container displays during debugging.
+Both backends support testing graphical applications on X11.
+Virtual machines provide emulated display hardware, while containers use a headless X server.
+See [running tests interactively](#sec-nixos-test-interactive-graphical) for how to view container displays during debugging.
 
-Refer to the sections on [QEMU virtual machines](#ssec-nixos-test-qemu-vms)
-and [systemd-nspawn containers](#ssec-nixos-test-nspawn-containers) below
-for more details on configuring each type of machine.
+Refer to the sections on [QEMU virtual machines](#ssec-nixos-test-qemu-vms) and [systemd-nspawn containers](#ssec-nixos-test-nspawn-containers) below for more details on configuring each type of machine.
 
 ### Configuring test machines {#sec-nixos-test-machines-config}
 
-The following special NixOS option can be used to configure
-machines in a NixOS test, whether they are virtual machines or containers:
+The following special NixOS option can be used to configure machines in a NixOS test, whether they are virtual machines or containers:
 
 `virtualisation.vlans`
 
-:   The virtual networks to which the VM is connected. See
-    [`nat.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nat.nix)
-    for an example.
+:   The virtual networks to which the VM is connected.
+    See [`nat.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/nat.nix) for an example.
 
 #### Configuring `systemd-nspawn` containers {#ssec-nixos-test-nspawn-containers}
 
@@ -182,10 +161,8 @@ Some options are specific to `systemd-nspawn` containers:
 
 `virtualisation.systemd-nspawn.options`
 
-:  A list of additional command-line options to pass to
-    `systemd-nspawn` when starting the container. For example, to
-    bind mount a directory from the host into the container, you could
-    use: `[ "--bind=/host/dir:/container/dir" ]`.
+:   A list of additional command-line options to pass to `systemd-nspawn` when starting the container.
+    For example, to bind mount a directory from the host into the container, you could use: `[ "--bind=/host/dir:/container/dir" ]`.
 
 For more options, see the module
 [`nspawn-container`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/nspawn-container/default.nix).
@@ -193,8 +170,9 @@ For more options, see the module
 Note that the paths used in `--bind` or `--bind-ro` options have to be accessible from within the Nix sandbox.
 Use the Nix option
 [`sandbox-paths`](https://nix.dev/manual/nix/stable/command-ref/conf-file#conf-sandbox-paths)
-and/or the module [`programs.nix-required-mounts`](#opt-programs.nix-required-mounts.enable) on the host
-to add additional paths to the sandbox.
+and/or the module
+[`programs.nix-required-mounts`](#opt-programs.nix-required-mounts.enable)
+on the host to add additional paths to the sandbox.
 
 #### Configuring QEMU virtual machines {#ssec-nixos-test-qemu-vms}
 
@@ -204,26 +182,20 @@ Some options are specific to QEMU virtual machines:
 
 :   The memory of the VM in MiB (1024×1024 bytes).
 
-
 `virtualisation.writableStore`
 
-:   By default, the Nix store in the VM is not writable. If you enable
-    this option, a writable union file system is mounted on top of the
-    Nix store to make it appear writable. This is necessary for tests
-    that run Nix operations that modify the store.
+:   By default, the Nix store in the VM is not writable.
+    If you enable this option, a writable union file system is mounted on top of the Nix store to make it appear writable.
+    This is necessary for tests that run Nix operations that modify the store.
 
 For more options, see the module
 [`qemu-vm.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/qemu-vm.nix).
 
 ## Writing the test script {#ssec-test-script}
 
-The test script is a sequence of Python statements that perform various
-actions, such as starting machines, executing commands in them, and so on. For
-example, if you specified a virtual machine in `nodes.machine`, there will be
-a Python variable `machine` available in the test script that represents that
-virtual machine. The following example would start the machine, wait until it
-has finished booting, and then execute a command and check that the output is
-more-or-less correct:
+The test script is a sequence of Python statements that perform various actions, such as starting machines, executing commands in them, and so on.
+For example, if you specified a virtual machine in `nodes.machine`, there will be a Python variable `machine` available in the test script that represents that virtual machine.
+The following example would start the machine, wait until it has finished booting, and then execute a command and check that the output is more-or-less correct:
 
 ```py
 machine.start()
@@ -231,10 +203,8 @@ machine.wait_for_unit("default.target")
 t.assertIn("Linux", machine.succeed("uname"), "Wrong OS")
 ```
 
-The first line is technically unnecessary; machines are implicitly started
-when you first execute an action on them (such as `wait_for_unit` or
-`succeed`). If you have multiple machines, you can speed up the test by
-starting them in parallel:
+The first line is technically unnecessary; machines are implicitly started when you first execute an action on them (such as `wait_for_unit` or `succeed`).
+If you have multiple machines, you can speed up the test by starting them in parallel:
 
 ```py
 start_all()
@@ -243,21 +213,17 @@ start_all()
 Under the variable `t`, all assertions from [`unittest.TestCase`](https://docs.python.org/3/library/unittest.html) are available.
 
 If the hostname of a machine contains characters that can't be used in a
-Python variable name, those characters will be replaced with
-underscores in the variable name, so `nodes.machine-a` will be exposed
-to Python as `machine_a`.
+Python variable name, those characters will be replaced with underscores in the variable name, so `nodes.machine-a` will be exposed to Python as `machine_a`.
 
 ### Methods available on machine objects {#ssec-machine-objects}
 
-The following methods are available on machine objects (like `machine` in
-the examples above):
+The following methods are available on machine objects (like `machine` in the examples above):
 
 @PYTHON_MACHINE_METHODS@
 
 ### Testing user units {#ssec-testing-user-units}
 
-To test user units declared by `systemd.user.services` the optional
-`user` argument can be used:
+To test user units declared by `systemd.user.services` the optional `user` argument can be used:
 
 ```py
 machine.start()
@@ -265,12 +231,12 @@ machine.wait_for_x()
 machine.wait_for_unit("xautolock.service", "x-session-user")
 ```
 
-This applies to `systemctl`, `get_unit_info`, `wait_for_unit`,
-`start_job` and `stop_job`.
+This applies to `systemctl`, `get_unit_info`, `wait_for_unit`, `start_job` and `stop_job`.
 
 ### Failing tests early {#ssec-failing-tests-early}
 
-To fail tests early when certain invariants are no longer met (instead of waiting for the build to time out), the decorator `polling_condition` is provided. For example, if we are testing a program `foo` that should not quit after being started, we might write the following:
+To fail tests early when certain invariants are no longer met (instead of waiting for the build to time out), the decorator `polling_condition` is provided.
+For example, if we are testing a program `foo` that should not quit after being started, we might write the following:
 
 ```py
 @polling_condition
@@ -302,7 +268,9 @@ def foo_running():
 
 `description`
 
-:   is used in the log when the condition is checked. If this is not provided, the description is pulled from the docstring of the function. These two are therefore equivalent:
+:   is used in the log when the condition is checked.
+    If this is not provided, the description is pulled from the docstring of the function.
+    These two are therefore equivalent:
 
 ```py
 @polling_condition
@@ -319,9 +287,8 @@ def foo_running():
 
 ### Adding Python packages to the test script {#ssec-python-packages-in-test-script}
 
-When additional Python libraries are required in the test script, they can be
-added using the parameter `extraPythonPackages`. For example, you could add
-`numpy` like this:
+When additional Python libraries are required in the test script, they can be added using the parameter `extraPythonPackages`.
+For example, you could add `numpy` like this:
 
 ```nix
 {
@@ -344,13 +311,12 @@ In that case, `numpy` is chosen from the generic `python3Packages`.
 ### Linting and type checking test scripts {#ssec-test-script-checks}
 
 Test scripts are automatically linted with
-[Pyflakes](https://pypi.org/project/pyflakes/) and type-checked with
+[Pyflakes](https://pypi.org/project/pyflakes/)
+and type-checked with
 [Mypy](https://mypy.readthedocs.io/en/stable/).
-If there are any linting or type checking errors, the test will
-fail to evaluate.
+If there are any linting or type checking errors, the test will fail to evaluate.
 
-For faster dev cycles it's also possible to disable the code-linters
-(this shouldn't be committed though):
+For faster dev cycles it's also possible to disable the code-linters (this shouldn't be committed though):
 
 ```nix
 {
@@ -367,10 +333,8 @@ For faster dev cycles it's also possible to disable the code-linters
 }
 ```
 
-This will produce a Nix warning at evaluation time. To fully disable the
-linter, wrap the test script in comment directives to disable the Black
-linter directly (again, don't commit this within the Nixpkgs
-repository):
+This will produce a Nix warning at evaluation time.
+To fully disable the linter, wrap the test script in comment directives to disable the Black linter directly (again, don't commit this within the Nixpkgs repository):
 
 ```nix
 {
@@ -382,8 +346,7 @@ repository):
 }
 ```
 
-Similarly, the type checking of test scripts can be disabled in the following
-way:
+Similarly, the type checking of test scripts can be disabled in the following way:
 
 ```nix
 {
@@ -414,10 +377,13 @@ The NixOS test framework returns tests with multiple overriding methods.
 :   Evaluates the test with additional NixOS modules and/or arguments.
 
     `module`
-    :   A NixOS module to add to all the machines in the test. Sets test option [`extraBaseModules`](#test-opt-extraBaseModules).
+    :   A NixOS module to add to all the machines in the test.
+        Sets test option [`extraBaseModules`](#test-opt-extraBaseModules).
 
     `specialArgs`
-    :   An attribute set of arguments to pass to all NixOS modules. These override the existing arguments, as well as any `_module.args.<name>` that the modules may define. Sets test option [`node.specialArgs`](#test-opt-node.specialArgs).
+    :   An attribute set of arguments to pass to all NixOS modules.
+        These override the existing arguments, as well as any `_module.args.<name>` that the modules may define.
+        Sets test option [`node.specialArgs`](#test-opt-node.specialArgs).
 
     This is a convenience function for `extend` that overrides the aforementioned test options.
 
@@ -444,13 +410,16 @@ The NixOS test framework returns tests with multiple overriding methods.
 `extend { modules = ` *modules* `; specialArgs = ` *specialArgs* `; }`
 :   Adds new `nixosTest` modules and/or module arguments to the test, which are evaluated together with the existing modules and [built-in options](#sec-test-options-reference).
 
-    If you're only looking to extend the _NixOS_ configurations of the test, and not something else about the test, you may use the `extendNixOS` convenience function instead.
+    If you're only looking to extend the *NixOS* configurations of the test, and not something else about the test, you may use the `extendNixOS` convenience function instead.
 
     `modules`
-    :   A list of modules to add to the test. These are added to the existing modules and then [evaluated](https://nixos.org/manual/nixpkgs/stable/index.html#module-system-lib-evalModules) together.
+    :   A list of modules to add to the test.
+        These are added to the existing modules and then [evaluated](https://nixos.org/manual/nixpkgs/stable/index.html#module-system-lib-evalModules) together.
 
     `specialArgs`
-    :   An attribute of arguments to pass to the test. These override the existing arguments, as well as any `_module.args.<name>` that the modules may define. See [`evalModules`/`specialArgs`](https://nixos.org/manual/nixpkgs/stable/#module-system-lib-evalModules-param-specialArgs).
+    :   An attribute of arguments to pass to the test.
+        These override the existing arguments, as well as any `_module.args.<name>` that the modules may define.
+        See [`evalModules`/`specialArgs`](https://nixos.org/manual/nixpkgs/stable/#module-system-lib-evalModules-param-specialArgs).
 
 ## Test Options Reference {#sec-test-options-reference}
 
@@ -464,9 +433,8 @@ source: @NIXOS_TEST_OPTIONS_JSON@
 
 ## Debugging test machines {#sec-test-sandbox-breakpoint}
 
-You can set the [`enableDebugHook`](#test-opt-enableDebugHook) option to pause
-a test on the first failure and have it print instructions on how to enter the
-sandbox shell of the test. Suppose you have the following test module:
+You can set the [`enableDebugHook`](#test-opt-enableDebugHook) option to pause a test on the first failure and have it print instructions on how to enter the sandbox shell of the test.
+Suppose you have the following test module:
 
 ```nix
 {
@@ -486,21 +454,20 @@ sandbox shell of the test. Suppose you have the following test module:
 
 The test will fail with an output like this:
 
-```
+```text
 vm-test-run-foo> !!! Breakpoint reached, run 'sudo /nix/store/eeeee-attach/bin/attach <PID>'
 ```
 
 You can then enter the sandbox shell:
 
-```
+```text
 $ sudo /nix/store/eeeee-attach/bin/attach <PID>
 bash#
 ```
 
-There, you can attach to a [`pdb`](https://docs.python.org/3/library/pdb.html) session
-to step through the Python test script:
+There, you can attach to a [`pdb`](https://docs.python.org/3/library/pdb.html) session to step through the Python test script:
 
-```
+```text
 bash# socat readline tcp:127.0.0.1:4444
 pdb$
 ```
@@ -514,36 +481,27 @@ For debugging with SSH access into the machines, it's recommended to try using
 [the interactive driver](#sec-running-nixos-tests-interactively) with its
 [SSH backdoor](#sec-nixos-test-ssh-access) first.
 
-This feature is mostly intended to debug flaky test failures that aren't
-reproducible elsewhere.
+This feature is mostly intended to debug flaky test failures that aren't reproducible elsewhere.
 :::
 
+If you set the [`sshBackdoor.enable`](#test-opt-sshBackdoor.enable) option, QEMU virtual machines will open an SSH backdoor based on AF_VSOCK (see [](#sec-nixos-test-ssh-access)).
+Once you are in the sandbox shell, you can access the VMs (for example, `machine`) with SSH over vsock:
 
-If you set the [`sshBackdoor.enable`](#test-opt-sshBackdoor.enable) option,
-QEMU virtual machines will open an SSH backdoor based on AF_VSOCK
-(see [](#sec-nixos-test-ssh-access)).
-Once you are in the sandbox shell, you can access the VMs (for example, `machine`)
-with SSH over vsock:
-
-```
+```text
 bash# ssh -F ./ssh_config -o User=root vsock-mux//tmp/.../machine_host.socket
 ```
 
-The socket paths are printed at the beginning of the test. See
-[](#sec-nixos-test-ssh-access) for more context.
+The socket paths are printed at the beginning of the test.
+See [](#sec-nixos-test-ssh-access) for more context.
 
 ### SSH access to test containers {#sec-test-container-ssh-access}
 
-If you set the [`sshBackdoor.enable`](#test-opt-sshBackdoor.enable) option,
-each `systemd-nspawn` container will open an SSH backdoor.
-Once the container starts,
-it will print instructions on how to log into the container via SSH.
-If the test fails,
-attach to the sandbox as described above,
-and then use the provided SSH command to log into the container.
+If you set the [`sshBackdoor.enable`](#test-opt-sshBackdoor.enable) option, each `systemd-nspawn` container will open an SSH backdoor.
+Once the container starts, it will print instructions on how to log into the container via SSH.
+If the test fails, attach to the sandbox as described above, and then use the provided SSH command to log into the container.
 For example:
 
-```
+```text
 $ sudo /nix/store/eeeee-attach <PID>
 bash# ssh -o User=root -o ProxyCommand="socat - UNIX-CLIENT:/run/systemd/nspawn/unix-export/machine/ssh" bash
 [root@machine:~]# hostname

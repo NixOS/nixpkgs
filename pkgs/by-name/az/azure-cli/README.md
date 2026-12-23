@@ -5,15 +5,19 @@
 - Update `version` and `src.hash` in package.nix
 - Check out the changes made to the azure-cli [setup.py](https://github.com/Azure/azure-cli/blob/dev/src/azure-cli/setup.py) since the last release
 - Try to build the CLI, will likely fail with `ModuleNotFoundError`, for example
-  ```
+
+  ```text
    ModuleNotFoundError: No module named 'azure.mgmt.storage.v2023_05_01'
   ```
+
   Sometimes it will also fail with other import errors.
 - Check the referenced module (`azure-mgmt-storage`) in the setup.py
 - Find the actual version required, for example
-  ```
+
+  ```text
     'azure-mgmt-storage==21.2.0',
   ```
+
 - Update version and hash of this dependency in python-packages.nix
 - Repeat until it builds
 
@@ -29,8 +33,7 @@ There are two sets of extensions:
 ### Adding an extension to `extensions-manual.nix`
 
 To manually add a missing extension, first query its metadata from the extension index.
-Use the following command, use the current version of azure-cli in nixpkgs as `cli-version`
-and the name of the extension you want to package as `extension`:
+Use the following command, use the current version of azure-cli in nixpkgs as `cli-version` and the name of the extension you want to package as `extension`:
 
 ```sh
 nix run .#azure-cli.extension-tool -- \
@@ -71,11 +74,11 @@ Based on this, you can add an attribute to `extensions-manual.nix`:
 }
 ```
 
-* The attribute name should be the same as `pname`.
-* Replace the version in `url` with `${version}`.
-* The json output `requirements` must be transformed into package `requirements`.
-* If `license` is `"MIT"`, it can be left out in the nix expression, as the builder defaults to that license.
-* Add yourself as maintainer in `meta.maintainers`.
+- The attribute name should be the same as `pname`.
+- Replace the version in `url` with `${version}`.
+- The json output `requirements` must be transformed into package `requirements`.
+- If `license` is `"MIT"`, it can be left out in the nix expression, as the builder defaults to that license.
+- Add yourself as maintainer in `meta.maintainers`.
 
 ### Testing extensions
 
@@ -110,9 +113,8 @@ The output should show the extension like this:
 
 ### Removing an extension
 
-If extensions are removed upstream, an alias is added to the end of `extensions-manual.nix`
-(see `# Removed extensions`). This alias should throw an error and be of similar structure as
-this example:
+If extensions are removed upstream, an alias is added to the end of `extensions-manual.nix` (see `# Removed extensions`).
+This alias should throw an error and be of similar structure as this example:
 
 ```nix
 {
