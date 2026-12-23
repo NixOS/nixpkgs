@@ -5,6 +5,7 @@
   fetchFromGitHub,
   graphicsmagick,
   boost,
+  curl,
   libgcrypt,
   ncurses,
   callPackage,
@@ -108,19 +109,20 @@ in
 
   fritzbox = stdenv.mkDerivation rec {
     pname = "vdr-fritzbox";
-    version = "1.5.8";
+    version = "1.5.10";
 
     src = fetchFromGitHub {
       owner = "jowi24";
       repo = "vdr-fritz";
       rev = version;
-      hash = "sha256-o+wJJCAOTg6pPScZ0iIiEWZyT2/++pLtuOppNeaXzmQ=";
+      hash = "sha256-Wq5Z28SVzHRjMxjvp7qCRdNe8xUmNKZI3RlcRqyar6o=";
       fetchSubmodules = true;
     };
 
     buildInputs = [
       vdr
       boost
+      curl
       libgcrypt
     ];
 
