@@ -29409,6 +29409,11 @@
     githubId = 52673095;
     name = "Syed Ahkam";
   };
+  syhner = {
+    name = "syhner";
+    github = "syhner";
+    githubId = 71605633;
+  };
   sylonin = {
     email = "syl@sperg.net";
     github = "Sylonin";
