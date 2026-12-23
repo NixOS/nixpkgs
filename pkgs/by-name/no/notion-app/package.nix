@@ -16,6 +16,7 @@ let
     license = lib.licenses.unfree; # https://app.notion.com/terms
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     maintainers = with lib.maintainers; [
+      phanirithvij # linux maintenance
       pradyuman
       xiaoxiangmoe
     ];
