@@ -309,6 +309,7 @@ mapAliases {
   fb-re2 = throw "fb-re2 has been removed since it is unmaintained upstream, consider google-re2 instead"; # added 2025-10-18
   fenics = throw "fenics has been removed, use fenics-dolfinx instead"; # added 2025-08-07
   fhir-py = fhirpy; # added 2026-10-13
+  fiblary3-fork = throw "'fiblary3-fork' was removed because Home Assistant now uses 'pyfibaro'"; # added 2026-12-24
   filebrowser_safe = throw "'filebrowser_safe' has been renamed to/replaced by 'filebrowser-safe'"; # Converted to throw 2025-10-29
   filesplit = throw "filesplit has been removed, since it is unmaintained"; # added 2025-08-20
   fints_4 = throw "fints_4 has been removed, migrate to fints"; # added 2026-06-04
