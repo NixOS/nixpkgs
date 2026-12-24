@@ -248,8 +248,9 @@ lib.makeExtensible (
           src = removeFunctionalTests commonDisabledTests src;
         }).overrideScope
           (
-            _: _: {
-              libgit2 = pkgs.libgit2_2;
+            finalScope: _: {
+              libgit2 =
+                if lib.versionAtLeast finalScope.version "2.37pre20261220" then pkgs.libgit2_2 else pkgs.libgit2;
             }
           );
 
