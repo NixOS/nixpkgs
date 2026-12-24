@@ -1,11 +1,13 @@
 {
   bundlerApp,
+  ruby_3_4,
   lib,
   bundlerUpdateScript,
 }:
 
 bundlerApp {
   pname = "riemann-dash";
+  ruby = ruby_3_4;
   gemdir = ./.;
   exes = [ "riemann-dash" ];
 
