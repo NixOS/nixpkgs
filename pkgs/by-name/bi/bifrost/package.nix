@@ -68,6 +68,50 @@ buildGo127Module (finalAttrs: {
 
   passthru = {
     inherit ui;
+
+    # Go requires plugins to be built against identical host dependencies,
+    # so they are built inside the host module using host's vendored modules.
+    buildPlugin =
+      {
+        pname,
+        version,
+        src,
+        meta ? { },
+      }:
+      finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
+        pname = "bifrost-plugin-${pname}";
+        inherit version;
+        __intentionallyOverridingVersion = true;
+
+        inherit (finalAttrs.finalPackage) goModules;
+
+        postPatch = ''
+          cp -R --no-preserve=all ${src} transports/nix-plugin
+          rm -f transports/nix-plugin/go.{mod,sum}
+        '';
+
+        preBuild = "";
+
+        buildPhase = ''
+          runHook preBuild
+          go build -p "$NIX_BUILD_CORES" -buildmode=plugin -o ${pname}.so ./nix-plugin
+          runHook postBuild
+        '';
+
+        installPhase = ''
+          runHook preInstall
+          install -Dm444 ${pname}.so "$out/lib/bifrost/${pname}.so"
+          runHook postInstall
+        '';
+
+        passthru = { };
+
+        meta = {
+          inherit (previousAttrs.meta) platforms;
+        }
+        // meta;
+      });
+
     tests = { inherit (nixosTests) bifrost; };
     updateScript = nix-update-script {
       extraArgs = [
