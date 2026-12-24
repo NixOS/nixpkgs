@@ -837,6 +837,7 @@ mapAliases {
   rjpl = throw "'rjpl' was removed because Home Assistant now uses 'pyrejseplan'"; # added 2026-12-24
   rki-covid-parser = throw "rki-covid-parser has been removed because it is unmaintained and broken"; # added 2025-09-20
   robotframework-tools = throw "'robotframework-tools' has been removed because it is unmaintained"; # Added 2026-01-19
+  roku = throw "'roku' was removed because Home Assistant now uses 'rokuecp'"; # added 2026-12-24
   roman-numerals-py = roman-numerals; # added 2025-12-03
   ROPGadget = throw "'ROPGadget' has been renamed to/replaced by 'ropgadget'"; # Converted to throw 2025-10-29
   rtslib = throw "'rtslib' has been renamed to/replaced by 'rtslib-fb'"; # Converted to throw 2025-10-29

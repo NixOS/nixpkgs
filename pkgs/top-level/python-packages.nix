@@ -18684,8 +18684,6 @@ self: super: with self; {
 
   rocksdict = callPackage ../development/python-modules/rocksdict { inherit (pkgs) zstd; };
 
-  roku = callPackage ../development/python-modules/roku { };
-
   rokuecp = callPackage ../development/python-modules/rokuecp { };
 
   rollbar = callPackage ../development/python-modules/rollbar { };
