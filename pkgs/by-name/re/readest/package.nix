@@ -18,7 +18,7 @@
   nodejs,
   openssl,
   pkg-config,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   rustPlatform,
   wrapGAppsHook3,
@@ -60,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pnpmRoot = "../..";
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname src version;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 5;
     hash = "sha256-IKEhkEWNI1jclessSFKxUNmDnGtiLRhntVX9tEzeC2Y=";
   };
@@ -114,7 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cargo-tauri.hook
     nodejs
     pkg-config
-    pnpm_11
+    pnpm_11_latest
     pnpmConfigHook
     rustPlatform.bindgenHook
     wrapGAppsHook3

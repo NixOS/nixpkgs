@@ -26,7 +26,7 @@
   versionCheckHook,
   stdenvNoCC,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmBuildHook,
   pnpmConfigHook,
@@ -66,7 +66,7 @@ let
 
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
-      pnpm = pnpm_11;
+      pnpm = pnpm_11_latest;
       fetcherVersion = 4;
       hash = webPnpmDepsHash;
     };
@@ -74,7 +74,7 @@ let
     nativeBuildInputs = [
       nodejs
       pnpmConfigHook
-      pnpm_11
+      pnpm_11_latest
     ];
 
     buildPhase = ''
@@ -111,7 +111,7 @@ let
 
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
-      pnpm = pnpm_11;
+      pnpm = pnpm_11_latest;
       sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
       fetcherVersion = 4;
       hash = idpWebPnpmDepsHash;
@@ -121,7 +121,7 @@ let
       nodejs
       pnpmConfigHook
       pnpmBuildHook
-      pnpm_11
+      pnpm_11_latest
     ];
 
     postBuild = ''

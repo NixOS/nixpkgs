@@ -4,7 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   ffmpeg,
@@ -12,7 +12,7 @@
   nixosTests,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "bookorbit";

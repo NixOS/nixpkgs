@@ -9,7 +9,7 @@
   makeWrapper,
   removeReferencesTo,
   copyDesktopItems,
-  pnpm_11,
+  pnpm_11_latest,
   nodejs,
   electron_43,
   resvg,
@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     removeReferencesTo
     makeWrapper
     nodejs
-    pnpm_11
+    pnpm_11_latest
     zip
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
       src
       ;
     fetcherVersion = 4;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     hash = "sha256-DvSlM26E2Bbv7cwchxeh3QbAaSx2D+8V0hAh7Eb2/Aw=";
   };
 

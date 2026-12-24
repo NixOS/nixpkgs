@@ -9,7 +9,7 @@
   cargo-tauri,
   nodejs_26,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pkg-config,
   makeBinaryWrapper,
@@ -24,7 +24,7 @@
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "chiri";

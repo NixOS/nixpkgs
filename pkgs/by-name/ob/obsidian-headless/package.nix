@@ -5,7 +5,7 @@
   nodejs,
   srcOnly,
   node-gyp,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   makeWrapper,
@@ -16,7 +16,7 @@
 
 let
   nodeSources = srcOnly nodejs;
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "obsidian-headless";

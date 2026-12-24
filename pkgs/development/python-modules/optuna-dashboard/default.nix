@@ -25,11 +25,11 @@
   tqdm,
   fetchPnpmDeps,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 buildPythonPackage (finalAttrs: {
   pname = "optuna-dashboard";

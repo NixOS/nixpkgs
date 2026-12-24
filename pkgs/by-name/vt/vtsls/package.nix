@@ -5,7 +5,7 @@
   nodejs-slim_26,
   gitMinimal,
   gitSetupHook,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   nix-update-script,
@@ -13,7 +13,7 @@
   runCommand,
 }:
 let
-  pnpm' = pnpm_11.override { nodejs-slim = nodejs-slim_26; };
+  pnpm' = pnpm_11_latest.override { nodejs-slim = nodejs-slim_26; };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vtsls";

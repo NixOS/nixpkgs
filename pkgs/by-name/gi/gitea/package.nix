@@ -13,7 +13,7 @@
   openssh,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   stdenv,
   sqliteSupport ? true,
   nixosTests,
@@ -68,7 +68,7 @@ buildGo127Module (finalAttrs: {
 
     pnpmDeps = fetchPnpmDeps {
       inherit (finalFrontendAttrs) pname version src;
-      pnpm = pnpm_11;
+      pnpm = pnpm_11_latest;
       fetcherVersion = 4;
       hash = "sha256-ali72RBRH2tGUY7n2vQIxnIenxZZ7GdVtVcMAZZwa1w=";
     };
@@ -76,7 +76,7 @@ buildGo127Module (finalAttrs: {
     nativeBuildInputs = [
       nodejs
       pnpmConfigHook
-      pnpm_11
+      pnpm_11_latest
     ];
 
     __darwinAllowLocalNetworking = true;

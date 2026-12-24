@@ -3,14 +3,14 @@
   buildNpmPackage,
   fetchFromGitHub,
 
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   nix-update-script,
   nodejs,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 buildNpmPackage (finalAttrs: {
   pname = "sub-store-frontend";

@@ -6,7 +6,7 @@
   kulala-core,
   makeBinaryWrapper,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
 }:
 
@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 4;
     hash = "sha256-wPMWFYRd3R570oAMORHTKamE0qcmIT+LFRuTiXFX97M=";
   };
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     makeBinaryWrapper
     nodejs
-    pnpm_11
+    pnpm_11_latest
     pnpmConfigHook
   ];
 

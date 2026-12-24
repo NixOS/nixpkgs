@@ -5,7 +5,7 @@
   fetchPnpmDeps,
   cargo-tauri,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   nodejs,
   pkg-config,
   jq,
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 4;
     hash = "sha256-tBJIrILdromYkF19aQSChW0ZhBbK32GMQPleWVy1PuY=";
   };
@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     cargo-tauri.hook
     pnpmConfigHook
-    pnpm_11
+    pnpm_11_latest
     nodejs
     pkg-config
     jq

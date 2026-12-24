@@ -4,14 +4,14 @@
   makeWrapper,
   nodejs,
   stdenv,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmBuildHook,
   pnpmConfigHook,
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "svgo";

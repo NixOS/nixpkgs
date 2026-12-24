@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchPnpmDeps,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   nodejs,
   makeBinaryWrapper,
@@ -38,14 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 4;
     hash = "sha256-juei/EB2z5h2t1l2aocxuWY8WLfh/gxNKDI5ZB3h9PM=";
   };
 
   nativeBuildInputs = [
     nodejs
-    pnpm_11
+    pnpm_11_latest
     pnpmConfigHook
     makeBinaryWrapper
   ];

@@ -3,7 +3,7 @@
   fetchFromGitHub,
   stdenv,
   nodejs_26,
-  pnpm_11,
+  pnpm_11_latest,
   prisma-engines_7,
   jq,
   makeWrapper,
@@ -30,12 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
     jq
     makeWrapper
     moreutils
-    pnpm_11
+    pnpm_11_latest
   ];
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 4;
     hash = "sha256-N7dbJ064+vFRjvCmpz5Fr5Xk3egVXxQo1LDILwgBeGo=";
   };

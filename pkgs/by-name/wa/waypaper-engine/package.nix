@@ -2,7 +2,7 @@
   fetchPnpmDeps,
   lib,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   stdenv,
   fetchFromGitHub,
@@ -14,7 +14,7 @@
   feh,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 
   version = "3.3.0";
 

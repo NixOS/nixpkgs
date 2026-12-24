@@ -4,7 +4,7 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   python3,
   nodejs,
   node-gyp,
@@ -39,7 +39,7 @@
   buildPackages,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 
   esbuild' = buildPackages.esbuild.override {
     buildGoModule =

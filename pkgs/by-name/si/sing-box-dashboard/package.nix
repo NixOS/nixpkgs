@@ -5,11 +5,11 @@
   fetchPnpmDeps,
 
   # nativeBuildInputs
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 buildNpmPackage (finalAttrs: {
   pname = "sing-box-dashboard";

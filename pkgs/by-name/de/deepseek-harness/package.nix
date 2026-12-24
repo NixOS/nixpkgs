@@ -7,7 +7,7 @@
   fetchPnpmDeps,
   makeBinaryWrapper,
   nodejs_24,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmBuildHook,
   pnpmConfigHook,
   runCommand,
@@ -17,7 +17,7 @@
 
 let
   runtimePath = lib.makeBinPath (
-    [ pnpm_11 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ]
+    [ pnpm_11_latest ] ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ]
   );
 in
 stdenv.mkDerivation (finalAttrs: {
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 4;
     hash = "sha256-md84fDBaEnqdQxlsTpaGTkGWWH1dLUGwlSp0EJ+aOA4=";
   };
@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs_24
     pnpmConfigHook
     pnpmBuildHook
-    pnpm_11
+    pnpm_11_latest
     makeBinaryWrapper
   ];
 
