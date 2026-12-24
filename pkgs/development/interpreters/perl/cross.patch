@@ -76,11 +76,11 @@ index 746abd63bc..c55d7cd2d0 100644
  use strict;
  use warnings;
 +no warnings 'experimental::builtin';
- package CPAN::Meta::YAML; # git description: v1.75-3-g85169f1
+ package CPAN::Meta::YAML; # git description: v1.77-3-g6ba8864
  # XXX-INGY is 5.8.1 too old/broken for utf8?
  # XXX-XDG Lancaster consensus was that it was sufficient until
 @@ -650,27 +651,29 @@ sub _dump_string {
-     join '', map { "$_\n" } @lines;
+     join '', map "$_\n", @lines;
  }
 
 -sub _has_internal_string_value {

@@ -113,6 +113,13 @@ let
         hash = "sha256-cJp9xKIlloPrL4nghexwz3Q3ENlQUQ5Insbdyj64DGg=";
       };
     }
+    {
+      path = "cpan/CPAN-Meta-YAML";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/E/ET/ETHER/CPAN-Meta-YAML-0.022.tar.gz";
+        hash = "sha256-yskTWtm5nRqy/B+oUOa7ImNGNSwlQMS+e8ClD5YgQhg=";
+      };
+    }
   ];
 
   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
@@ -343,6 +350,9 @@ stdenv.mkDerivation (
 
         tests.withCheck = finalAttrs.finalPackage.overrideAttrs (_: {
           preCheck = ''
+            # Vendoring strips +x, and the new YAML serializer changes META.yml.
+            chmod +x cpan/CPAN-Meta-YAML/t/tml
+            make META.yml
             # Weird test failure, can't even understand what it's about
             # Disable the test for now
             sed -i '/ext\/Pod-Html\/t\/htmldir3.*/d' MANIFEST
