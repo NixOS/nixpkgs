@@ -37,6 +37,7 @@ let
     { name, hash }:
     fetchzip {
       inherit hash;
+      name = "photoprism-model-${name}";
       extension = "zip";
       url = "https://dl.photoprism.app/tensorflow/${name}.zip?${version}";
       stripRoot = false;
@@ -48,6 +49,7 @@ let
       inherit name;
       file = fetchurl {
         inherit hash;
+        name = "photoprism-model-${name}";
         url = "https://dl.photoprism.app/onnx/models/${name}?${version}";
       };
     };
