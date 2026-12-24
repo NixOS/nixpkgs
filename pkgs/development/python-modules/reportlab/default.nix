@@ -17,7 +17,7 @@ let
 in
 buildPythonPackage rec {
   pname = "reportlab";
-  version = "5.1.3";
+  version = "5.2.0";
   pyproject = true;
 
   # See https://bitbucket.org/pypy/compatibility/wiki/reportlab%20toolkit
@@ -25,7 +25,7 @@ buildPythonPackage rec {
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-jmotD7SEEHLyFKFH3MTqY56OJ2806XQvvRAoSVvXqmo=";
+    hash = "sha256-S7kn/au/9uxS1M31OiZoOIxakmHlCXl3gncsnNJaHaI=";
   };
 
   postPatch = ''
