@@ -16947,10 +16947,10 @@ with self;
 
   HTTPBody = buildPerlPackage {
     pname = "HTTP-Body";
-    version = "1.24_01";
+    version = "1.25";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.24_01.tar.gz";
-      hash = "sha256-lvoSm0qQMhz7N1QZcyPgEz3ekYUCkQt2R20HFn3FO2o=";
+      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.25.tar.gz";
+      hash = "sha256-FgRa6I0x6TVJsUSwmEikgnCNrWjSq0iB7xap4UEbVQU=";
     };
     buildInputs = [ TestDeep ];
     propagatedBuildInputs = [ HTTPMessage ];
