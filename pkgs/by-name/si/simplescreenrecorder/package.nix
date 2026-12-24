@@ -78,7 +78,9 @@ stdenv.mkDerivation {
     homepage = "https://maartenbaert.be/simplescreenrecorder";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [
+      not3meguy
+    ];
   };
 }
 <<<<<<< Updated upstream
