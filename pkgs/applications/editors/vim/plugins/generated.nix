@@ -8785,12 +8785,12 @@ final: prev: {
 
   lazy-nvim = buildVimPlugin {
     pname = "lazy.nvim";
-    version = "11.17.5";
+    version = "11.17.6";
     src = fetchFromGitHub {
       owner = "folke";
       repo = "lazy.nvim";
-      tag = "v11.17.5";
-      hash = "sha256-h5404njTAfqMJFQ3MAr2PWSbV81eS4aIs0cxAXkT0EM=";
+      tag = "v11.17.6";
+      hash = "sha256-mA6GFAr0S/UMaiZmEC1KyRUVfMuBVZJENxVBuQsLXog=";
     };
     meta.homepage = "https://github.com/folke/lazy.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
