@@ -3266,6 +3266,7 @@ assertNoAdditions {
       "nvchad.configs.mason"
       "nvchad.configs.nvimtree"
       "nvchad.configs.telescope"
+      "nvchad.configs.blink"
     ];
   };
 
@@ -3280,6 +3281,7 @@ assertNoAdditions {
       "nvchad.cheatsheet.simple"
       "nvchad.blink.config"
       "nvchad.au"
+      "nvchad.cmp.config"
       # Circular dependency with base46
       "nvchad.utils"
       "nvchad.themes.api"
