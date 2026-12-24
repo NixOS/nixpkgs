@@ -17794,8 +17794,6 @@ self: super: with self; {
 
   pyunbound = callPackage ../development/python-modules/pyunbound { };
 
-  pyunifi = callPackage ../development/python-modules/pyunifi { };
-
   pyunormalize = callPackage ../development/python-modules/pyunormalize { };
 
   pyunpack = callPackage ../development/python-modules/pyunpack { };
