@@ -84,7 +84,15 @@ let
 
   # Inject fixed CPAN releases for bundled dual-life distributions until the
   # next perl maintenance release includes them.
-  vendoredPerlDistributions = [ ];
+  vendoredPerlDistributions = [
+    {
+      path = "cpan/File-Path";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.24.tar.gz";
+        hash = "sha256-YEydEkND3reLzTEa8JedyN2okeBK6wHPzQaQPV72rrc=";
+      };
+    }
+  ];
 
   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
     rm -rf ${d.path}
