@@ -6711,6 +6711,12 @@
     githubId = 107034852;
     name = "Daniyal Suri";
   };
+  danninx = {
+    email = "danielfajardo@pm.me";
+    github = "danninx";
+    githubId = 139826402;
+    name = "Daniel Fajardo";
+  };
   dannixon = {
     email = "dan@dan-nixon.com";
     github = "DanNixon";
