@@ -35,16 +35,16 @@ let
     in
     pkgs.symlinkJoin {
       inherit (cfg.package) pname version meta;
-      paths = [
-        cli
-        cfg.package.gui
-      ];
+      paths = [ cli ] ++ lib.optional cfg.gui.enable cfg.package.gui;
     };
 in
 {
   options.services.nordvpn = {
-    enable = lib.mkEnableOption "Enable NordVPN";
+    enable = lib.mkEnableOption "NordVPN";
     package = lib.mkPackageOption pkgs "nordvpn" { };
+    gui.enable = lib.mkEnableOption "the NordVPN GUI" // {
+      default = true;
+    };
     user = lib.mkOption {
       type = lib.types.str;
       default = defaultUser;
@@ -64,6 +64,9 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+
+    # the flutter gui does not start without graphics support
+    hardware.graphics.enable = lib.mkIf cfg.gui.enable true;
 
     # create the default user if that's the one used
     users.users = lib.mkIf (cfg.user == defaultUser) {
