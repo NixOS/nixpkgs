@@ -24005,6 +24005,11 @@
     githubId = 6325757;
     name = "pinage404";
   };
+  pinarruiz = {
+    name = "Alejandro Pinar Ruiz";
+    github = "pinarruiz";
+    githubId = 37040888;
+  };
   pineapplehunter = {
     email = "peshogo+nixpkgs@gmail.com";
     github = "pineapplehunter";
