@@ -30,10 +30,10 @@ stdenv.mkDerivation {
   );
   dontStrip = debug;
   installPhase =
+    # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is
+    # done, hack in static-pie for ASLR. -static is typically appended to in
+    # makeStaticBinaries adapter, so override it entirely.
     lib.optionalString (stdenv.hostPlatform.isStatic) ''
-      # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is done,
-      # hack in static-pie for ASLR. -static is typically appended to in makeStaticBinaries
-      # adapter, so override it entirely.
       export NIX_CFLAGS_LINK="-static-pie"
     ''
     + ''
