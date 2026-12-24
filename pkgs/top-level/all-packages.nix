@@ -2382,6 +2382,7 @@ with pkgs;
     pnpm_10_29_2
     pnpm_10_34_0
     pnpm_10
+    pnpm_11_27_0
     pnpm_11
     pnpm_12
     ;

@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nextvi";
-  version = "7.9";
+  version = "7.10";
 
   src = fetchFromGitHub {
     owner = "kyx0r";
     repo = "nextvi";
     tag = finalAttrs.version;
-    hash = "sha256-MOZTgdfSHYGsrM0QU61dOTHjm4o3zx/PTJkuS9Q6ENY=";
+    hash = "sha256-iOx7cgnM9LbVgmDUOiGF9Xr2+5Ig3ZE8iXdaqh8f+yU=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
