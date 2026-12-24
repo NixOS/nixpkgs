@@ -23049,8 +23049,6 @@ self: super: with self; {
 
   wirerope = callPackage ../development/python-modules/wirerope { };
 
-  withings-api = callPackage ../development/python-modules/withings-api { };
-
   withings-sync = callPackage ../development/python-modules/withings-sync { };
 
   wktutils = callPackage ../development/python-modules/wktutils { };
