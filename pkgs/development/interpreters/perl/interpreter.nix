@@ -92,6 +92,13 @@ let
         hash = "sha256-YEydEkND3reLzTEa8JedyN2okeBK6wHPzQaQPV72rrc=";
       };
     }
+    {
+      path = "cpan/libnet";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.19.tar.gz";
+        hash = "sha256-vhbqnlOygNzcxTkmDt8Dtj2vYpftKVzuYmXIBacUnOI=";
+      };
+    }
   ];
 
   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
