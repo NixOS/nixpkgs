@@ -823,13 +823,13 @@
     "vendorHash": "sha256-UuLHaOEG6jmOAgfdNOtLyUimlAr3g6K8n3Ehu64sKqk="
   },
   "keycloak_keycloak": {
-    "hash": "sha256-wIwAs80PrdVQ9ghtqtRkAmWcFTn0FFAHsudB0oFxhbw=",
+    "hash": "sha256-YtK+EZAqN6vy04J0TOuXHZMygAIorvw8ou7d2I499zM=",
     "homepage": "https://registry.terraform.io/providers/keycloak/keycloak",
     "owner": "keycloak",
     "repo": "terraform-provider-keycloak",
-    "rev": "v5.11.0",
+    "rev": "v5.12.0",
     "spdx": "Apache-2.0",
-    "vendorHash": "sha256-yXJUdvPvQHvrkogfLsCP77mwcgQRLeT9j2CHAPznW6Y="
+    "vendorHash": "sha256-vZt1gZBMkKWy9kzJXWIgomcD49Hs21tyjQjc9xondoE="
   },
   "kreuzwerker_docker": {
     "hash": "sha256-Ox0W6WappTs6WAgPwYq4n5tGOJLuJt2pdUOUrSsk4Qw=",
