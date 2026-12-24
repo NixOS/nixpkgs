@@ -38,6 +38,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     export PATH=$out/bin:$PATH
   '';
 
+  # Python package name is gixy_next, not gixy
+  dontCheckPythonMetadata = true;
+
   passthru = {
     inherit (nginx.passthru) tests;
   };

@@ -26,7 +26,7 @@ let
     asn1crypto
     distro
     google-play-scraper
-    frida-python
+    frida
     tldextract
     openstep-parser
     svgutils
@@ -98,7 +98,7 @@ buildPythonApplication (finalAttrs: {
     asn1crypto
     distro
     google-play-scraper
-    frida-python
+    frida
     tldextract
     openstep-parser
     svgutils

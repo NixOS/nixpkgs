@@ -11943,7 +11943,7 @@
     githubId = 73709188;
   };
   highghlow = {
-    name = "Alex Kravchenko";
+    name = "Alex";
     github = "highghlow";
     githubId = 132668972;
   };
@@ -15212,6 +15212,12 @@
     email = "kaeeraa@nebula-nook.ru";
     github = "fractal-l";
     githubId = 99148867;
+  };
+  kafu-densha = {
+    name = "elena";
+    email = "git@kafu.observer";
+    github = "kafu-densha";
+    githubId = 33404760;
   };
   kagehisa = {
     name = "Sven Woelfel";
@@ -28531,6 +28537,12 @@
     githubId = 73885403;
     keys = [ { fingerprint = "F779 4E05 D8BB A608 73D0  1312 4FD6 B0D5 1C9A B6BD"; } ];
   };
+  solomonv = {
+    name = "Solomon Victorino";
+    github = "sgvictorino";
+    githubId = 9170316;
+    matrix = "@solomon:pub.solar";
+  };
   solson = {
     email = "scott@solson.me";
     matrix = "@solson:matrix.org";
@@ -30359,6 +30371,11 @@
     email = "thilo.hohlt@tutanota.com";
     github = "thohlt";
     githubId = 123883702;
+  };
+  ThinkChaos = {
+    name = "ThinkChaos";
+    github = "ThinkChaos";
+    githubId = 4761135;
   };
   thled = {
     name = "Thomas Le Duc";

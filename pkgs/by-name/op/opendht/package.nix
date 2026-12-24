@@ -5,7 +5,6 @@
   cmake,
   pkg-config,
   asio,
-  nettle,
   gnutls,
   msgpack-cxx,
   readline,
@@ -40,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     asio
     fmt
-    nettle
     gnutls
     msgpack-cxx
     readline

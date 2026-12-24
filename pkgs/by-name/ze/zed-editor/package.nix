@@ -1,6 +1,6 @@
 {
   lib,
-  rustPackages_1_100,
+  rustPlatform,
   fetchFromGitHub,
   cmake,
   pkg-config,
@@ -42,8 +42,6 @@
 }:
 
 let
-  # Zed uses str::trim_prefix and std::mem::DropGuard, stabilized in Rust 1.100.
-  inherit (rustPackages_1_100) rustPlatform;
   channel = "stable";
   executableName = "zeditor";
   # Based on vscode.fhs
