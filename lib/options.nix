@@ -585,22 +585,26 @@ rec {
           readOnly = opt.readOnly or false;
           type = opt.type.description or "unspecified";
         }
-        // optionalAttrs (opt ? example) {
-          example = builtins.addErrorContext "while evaluating the example of option `${name}`" (
-            renderOptionValue opt.example
-          );
-        }
-        //
-          optionalAttrs
-            (
-              opt ? defaultText
-              || opt ? default
-              # Render emptyValue-based defaults, but only for types without
-              # submodules (e.g. types.submodule). Submodules may evaluate to
-              # error without user defs, and their sub-options are documented
-              # individually, so best to skip those here.
-              || ((opt.type or { }).emptyValue or { }) ? value && (opt.type or { }).getSubModules or null == null
-            )
+        // (
+          if opt ? example then
+            {
+              example = builtins.addErrorContext "while evaluating the example of option `${name}`" (
+                renderOptionValue opt.example
+              );
+            }
+          else
+            { }
+        )
+        // (
+          if
+            opt ? defaultText
+            || opt ? default
+            # Render emptyValue-based defaults, but only for types without
+            # submodules (e.g. types.submodule). Submodules may evaluate to
+            # error without user defs, and their sub-options are documented
+            # individually, so best to skip those here.
+            || ((opt.type or { }).emptyValue or { }) ? value && (opt.type or { }).getSubModules or null == null
+          then
             {
               default =
                 builtins.addErrorContext
@@ -609,9 +613,17 @@ rec {
                   } of option `${name}`"
                   (renderOptionValue (opt.defaultText or opt.default or opt.type.emptyValue.value));
             }
-        // optionalAttrs (opt ? relatedPackages && opt.relatedPackages != null) {
-          inherit (opt) relatedPackages;
-        };
+          else
+            { }
+        )
+        // (
+          if opt ? relatedPackages && opt.relatedPackages != null then
+            {
+              inherit (opt) relatedPackages;
+            }
+          else
+            { }
+        );
 
         subOptions =
           let
@@ -622,7 +634,7 @@ rec {
       in
       # To find infinite recursion in NixOS option docs:
       # builtins.trace opt.loc
-      [ docOption ] ++ optionals subOptionsVisible subOptions
+      if subOptionsVisible then [ docOption ] ++ subOptions else [ docOption ]
     ) (collect isOption options);
 
   /**
@@ -849,7 +861,9 @@ rec {
         # Split it into its lines
         lines = filter (v: !isList v) (builtins.split "\n" prettyEval.value);
         # Only display the first 5 lines, and indent them for better visibility
-        value = concatStringsSep "\n    " (take 5 lines ++ optional (length lines > 5) "...");
+        value = concatStringsSep "\n    " (
+          if length lines > 5 then take 5 lines ++ [ "..." ] else take 5 lines
+        );
         result =
           # Don't print any value if evaluating the value strictly fails
           if !prettyEval.success then

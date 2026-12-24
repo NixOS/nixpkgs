@@ -2191,17 +2191,21 @@ let
           );
 
       config = {
-        warnings = filter (x: x != "") (
-          map (
-            f:
+        warnings = concatMap (
+          f:
+          let
+            val = getAttrFromPath f config;
+          in
+          if val != "_mkMergedOptionModule" then
             let
-              val = getAttrFromPath f config;
               opt = getAttrFromPath f options;
             in
-            optionalString (val != "_mkMergedOptionModule")
+            [
               "The option `${showOption f}' defined in ${showFiles opt.files} has been changed to `${showOption to}' that has a different type. Please read `${showOption to}' documentation and update your configuration accordingly."
-          ) from
-        );
+            ]
+          else
+            [ ]
+        ) from;
       }
       // setAttrByPath to (
         mkMerge (

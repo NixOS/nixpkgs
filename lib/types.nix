@@ -1682,7 +1682,7 @@ rec {
         in
         attrTag (
           mapAttrs (
-            tag: opt: opt // (optionalAttrs (tagsWithNewTypes ? ${tag}) { type = tagsWithNewTypes.${tag}; })
+            tag: opt: if tagsWithNewTypes ? ${tag} then opt // { type = tagsWithNewTypes.${tag}; } else opt
           ) tags
         );
       functor = defaultFunctor "attrTag" // {
