@@ -134,6 +134,8 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Capture SSL/TLS text content without CA certificate Using eBPF";
     changelog = "https://github.com/gojue/ecapture/releases/tag/v${finalAttrs.version}";
