@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "SumatraPDF is a multi-format (PDF, EPUB, MOBI, CBZ, CBR, FB2, CHM, XPS, DjVu) reader";
+    description = "Fast, small and customizable multi-format (PDF, EPUB, DjVu, etc...) reader";
     homepage = "https://www.sumatrapdfreader.org/";
     license = with lib.licenses; [
       gpl3Only
