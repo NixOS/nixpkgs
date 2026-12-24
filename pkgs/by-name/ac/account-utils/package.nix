@@ -14,6 +14,7 @@
   docbook-xsl-ns,
   libxslt,
   nixosTests,
+  nix-update-script,
 }:
 let
   selinuxSupport = lib.meta.availableOn stdenv.hostPlatform libselinux;
@@ -56,8 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
-  passthru.tests = {
-    inherit (nixosTests) login-nosuid;
+  passthru = {
+    updateScript = nix-update-script { };
+    tests = {
+      inherit (nixosTests) login-nosuid;
+    };
   };
 
   meta = {
