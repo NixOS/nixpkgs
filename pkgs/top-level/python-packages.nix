@@ -20926,8 +20926,6 @@ self: super: with self; {
 
   tesla-wall-connector = callPackage ../development/python-modules/tesla-wall-connector { };
 
-  teslajsonpy = callPackage ../development/python-modules/teslajsonpy { };
-
   teslemetry-stream = callPackage ../development/python-modules/teslemetry-stream { };
 
   tess = callPackage ../development/python-modules/tess { };
