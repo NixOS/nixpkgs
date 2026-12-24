@@ -5701,10 +5701,10 @@ with self;
 
   Clone = buildPerlPackage {
     pname = "Clone";
-    version = "0.46";
+    version = "0.53";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/G/GA/GARU/Clone-0.46.tar.gz";
-      hash = "sha256-qt7tXkyL1rvfaMDdAGbLUT4Wq55bQ4LcSgqv1ViQaXs=";
+      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Clone-0.53.tar.gz";
+      hash = "sha256-LKkA1oBvpd8V06kM/kw1UTeMxnifsnLVGo5dUnyJ6iY=";
     };
     buildInputs = [ BCOW ];
     meta = {
