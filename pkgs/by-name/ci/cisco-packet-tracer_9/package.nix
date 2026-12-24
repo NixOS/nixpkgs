@@ -20,6 +20,10 @@ appimageTools.wrapType2 (finalAttrs: {
     src =
       let
         sources = {
+          "9.0.1" = {
+            name = "CiscoPacketTracer_901_Ubuntu_64bit.deb";
+            hash = "sha256-NoPdh+d5iFNyrpo1wabllNEvST5knnxpdAhynBRZR5s=";
+          };
           "9.2.0" = {
             name = "CiscoPacketTracer_920_Ubuntu_64bit.deb";
             hash = "sha256-vAr2GLLZC164n7FGFi70WE8IvsdP1j7V6nCouh+dkB0=";
