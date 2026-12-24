@@ -32,7 +32,7 @@
   nix-update-script,
   writableTmpDirAsHomeHook,
   apple-sdk_15,
-  rustPackages_1_100,
+  rustPlatform,
   cacert,
 }:
 
@@ -68,8 +68,7 @@ let
       } "$@"
   '';
 in
-# Sonora uses std::mem::DropGuard, stabilized in Rust 1.100
-rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
   # Required due to tests
   __darwinAllowLocalNetworking = true;

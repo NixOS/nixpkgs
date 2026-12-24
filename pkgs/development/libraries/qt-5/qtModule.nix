@@ -30,6 +30,8 @@ mkDerivation (
 
     buildInputs = args.buildInputs or [ ];
 
+    strictDeps = true;
+
     nativeBuildInputs =
       (args.nativeBuildInputs or [ ])
       ++ [

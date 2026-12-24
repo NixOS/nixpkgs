@@ -16,13 +16,13 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "sub-store";
-  version = "2.44.51";
+  version = "2.45.0";
 
   src = fetchFromGitHub {
     owner = "sub-store-org";
     repo = "Sub-Store";
     tag = finalAttrs.version;
-    hash = "sha256-P+H2FQrGz0qmLMP2q8Go7TyvLZW/oqiK+fnXy8eK+GY=";
+    hash = "sha256-XTYVYf8hxbPwlZsJ8wkKqa3JPk0j4iyUM9w9SRDfP3I=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";

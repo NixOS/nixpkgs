@@ -5,16 +5,16 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "re-plistbuddy";
-  version = "1.1.0";
+  version = "1.1.1";
 
   src = fetchFromGitHub {
     owner = "viraptor";
     repo = "re-plistbuddy";
     tag = version;
-    hash = "sha256-Iumrj0JLpdrS3cg3jAj/Wrbx7PthlCnTuRMYsYdywyw=";
+    hash = "sha256-14fTq2hN00zazLs7KdT0h5dXk3UTZj2LM7SMddPWmco=";
   };
 
-  cargoHash = "sha256-RyHM6CMxdhDJrg6mGt8jQCDLVjt0BiLYswelOHoellw=";
+  cargoHash = "sha256-y3hCyHhrJ+OrAinRLP9J75GNQMsG+CCfXsHVLcCa9Xg=";
 
   meta = {
     description = "Open reimplementation of Apple's PlistBuddy and plutil";

@@ -28,7 +28,7 @@
   networkx,
   ninja,
   opentype-feature-freezer,
-  ots-python,
+  opentype-sanitizer,
   packaging,
   paintcompiler,
   pillow,
@@ -144,7 +144,7 @@ buildPythonPackage rec {
     nanoemoji
     networkx
     ninja
-    ots-python
+    opentype-sanitizer
     packaging
     pillow
     protobuf

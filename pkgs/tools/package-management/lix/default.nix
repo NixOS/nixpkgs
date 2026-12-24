@@ -39,6 +39,12 @@ let
     hash = "sha256-V6Q9XFsdla/OPwGPvAkb8mBisdfQbkaNKqpCfL3Tk4U=";
   };
 
+  lixFunctional2Pytest92Patch = fetchpatch {
+    name = "lix-f2-fix-pytest-92.patch";
+    url = "https://git.lix.systems/lix-project/lix/commit/da597de8a20eb4f6d0030e5e3e6d684a251e4aaf.patch";
+    hash = "sha256-FAt83q8aQ7N5sO0BcvvwH9iKiJ8VlS/kzH0Nbd/rt6Y=";
+  };
+
   makeLixScope =
     {
       attrName,
@@ -183,6 +189,12 @@ lib.makeExtensible (
         patches = [
           ./lix-rs-tests-whole-archive.patch
           ./darwin-libcxx-nodiscard.patch
+          lixFunctional2Pytest92Patch
+
+          # this patch is not fetched and split into f1 and f2 parts
+          # because 2.95 does not have the f2 test
+          ./lix-f1-subjectaltname.patch
+          ./lix-f2-subjectaltname.patch
         ];
       };
     };
@@ -194,6 +206,9 @@ lib.makeExtensible (
         patches = [
           lixFunctional2TimeoutPatch
           ./darwin-libcxx-nodiscard.patch
+          lixFunctional2Pytest92Patch
+
+          ./lix-f1-subjectaltname.patch
         ];
       };
     };
@@ -205,6 +220,10 @@ lib.makeExtensible (
         patches = [
           ./lix-rs-tests-whole-archive.patch
           ./darwin-libcxx-nodiscard.patch
+          lixFunctional2Pytest92Patch
+
+          ./lix-f1-subjectaltname.patch
+          ./lix-f2-subjectaltname.patch
         ];
       };
     };
