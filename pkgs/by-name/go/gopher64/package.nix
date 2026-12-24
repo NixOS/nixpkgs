@@ -12,6 +12,8 @@
   # buildInputs
   aws-lc,
   fontconfig,
+  libx11,
+  libxkbcommon,
   moltenvk,
   sdl3,
   sdl3-ttf,
@@ -99,7 +101,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postFixup =
     lib.optionalString stdenv.hostPlatform.isLinux ''
       patchelf "$out/bin/gopher64" \
-        --add-rpath "${lib.makeLibraryPath [ vulkan-loader ]}"
+        --add-rpath "${
+          lib.makeLibraryPath [
+            libx11
+            libxkbcommon
+            vulkan-loader
+          ]
+        }"
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       install_name_tool $out/Applications/Gopher64.app/Contents/MacOS/gopher64 \
