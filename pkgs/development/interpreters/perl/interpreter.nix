@@ -106,6 +106,13 @@ let
         hash = "sha256-B6qNa4zurAmOgvZTdkbio5xM/OBRrkO0wOnKXVmKLUU=";
       };
     }
+    {
+      path = "cpan/podlators";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/R/RR/RRA/podlators-v6.1.1.tar.gz";
+        hash = "sha256-cJp9xKIlloPrL4nghexwz3Q3ENlQUQ5Insbdyj64DGg=";
+      };
+    }
   ];
 
   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
