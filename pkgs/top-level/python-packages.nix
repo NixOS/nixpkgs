@@ -7612,8 +7612,6 @@ self: super: with self; {
 
   habiticalib = callPackage ../development/python-modules/habiticalib { };
 
-  habitipy = callPackage ../development/python-modules/habitipy { };
-
   habluetooth = callPackage ../development/python-modules/habluetooth { };
 
   hachoir = callPackage ../development/python-modules/hachoir { };
