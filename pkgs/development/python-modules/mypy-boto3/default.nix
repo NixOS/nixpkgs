@@ -47,8 +47,8 @@ in
       "sha256-4EsTnbG6nWpV/DZkK/FTC3SPKoKJ0XIW/SlvyRD1iDo=";
 
   mypy-boto3-account =
-    buildMypyBoto3Package "account" "1.45.0"
-      "sha256-r8UbUjYlVhzmuPG7YutN2dpcvo+dUbYBlCrTf5RBEOA=";
+    buildMypyBoto3Package "account" "1.45.7"
+      "sha256-h9G68Gb5slyBPSnvZev4OyAr11WkyUfu1YFj7ospv8s=";
 
   mypy-boto3-acm =
     buildMypyBoto3Package "acm" "1.45.2"
@@ -335,8 +335,8 @@ in
       "sha256-eKsDX1i1XT+zLZwOAgFFTGUdiaKCRDHnvb4IlSRCs78=";
 
   mypy-boto3-connect =
-    buildMypyBoto3Package "connect" "1.45.1"
-      "sha256-fV6Jrqb5q6dGGhy8tem3+04Q76imATkdQFgLnDMK0Us=";
+    buildMypyBoto3Package "connect" "1.45.7"
+      "sha256-4io47WzM7L3KNN/pVpz1S8WW/R6TCM9LKdF2QasJC0I=";
 
   mypy-boto3-connect-contact-lens =
     buildMypyBoto3Package "connect-contact-lens" "1.45.0"
@@ -443,8 +443,8 @@ in
       "sha256-HnNGmldE2iyY4EwLRGC+hi/ObDAK3j5JOfWM43yMhdE=";
 
   mypy-boto3-ec2 =
-    buildMypyBoto3Package "ec2" "1.45.2"
-      "sha256-5yYdo8m1F1G5m5NL2lxQC2YemqM9XiYM3gHNeSRAFrQ=";
+    buildMypyBoto3Package "ec2" "1.45.7"
+      "sha256-P6sxHwj4UYkB2glOGXXFFdUNBNB88PoAauvHRIB7tas=";
 
   mypy-boto3-ec2-instance-connect =
     buildMypyBoto3Package "ec2-instance-connect" "1.45.0"
@@ -758,8 +758,8 @@ in
       "sha256-FJZGihHoPbjXFDfTvjNFqqJUA7i9TOUdbN9oc6Bx4FM=";
 
   mypy-boto3-kms =
-    buildMypyBoto3Package "kms" "1.45.0"
-      "sha256-iFrBkzolJgTISg52vvzgItUAXESV1Zi75af6LiVLkDU=";
+    buildMypyBoto3Package "kms" "1.45.7"
+      "sha256-QpOhF2SEbLnJQg6hunVKyTHpoNAqLAb7B/rGaHpIJXU=";
 
   mypy-boto3-lakeformation =
     buildMypyBoto3Package "lakeformation" "1.45.0"

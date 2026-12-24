@@ -2500,8 +2500,6 @@ with pkgs;
 
   splot = haskell.lib.compose.justStaticExecutables haskellPackages.splot;
 
-  sshfs = sshfs-fuse; # added 2017-08-14
-
   inherit (callPackages ../tools/misc/sshx { })
     sshx
     sshx-server
@@ -8277,6 +8275,12 @@ with pkgs;
   sable = callPackage ../by-name/ci/cinny/package.nix {
     pname = "sable";
     cinny-unwrapped = sable-unwrapped;
+  };
+
+  # cinny's wrapper merges a config.json into the frontend, set it with `sable-next.override { conf = { ... }; }`
+  sable-next = callPackage ../by-name/ci/cinny/package.nix {
+    pname = "sable-next";
+    cinny-unwrapped = sable-next-unwrapped;
   };
 
   maestral = with python3Packages; toPythonApplication maestral;

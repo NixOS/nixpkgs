@@ -49,7 +49,7 @@
   ripgrep,
   slang-server,
   sqlite,
-  sshfs,
+  sshfs-fuse,
   sops,
   stylish-haskell,
   tmux,
@@ -1508,6 +1508,14 @@ assertNoAdditions {
   file-line = super.file-line.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.gpl3Only;
+    };
+  });
+
+  fimloom-nvim = super.fimloom-nvim.overrideAttrs (old: {
+    runtimeDeps = [ curl ];
+    nvimRequireCheck = "fimloom";
+    meta = old.meta // {
+      maintainers = [ lib.maintainers.AnkurAlpha ];
     };
   });
 
@@ -4066,7 +4074,7 @@ assertNoAdditions {
     ];
     runtimeDeps = [
       openssh
-      sshfs
+      sshfs-fuse
     ];
   };
 
