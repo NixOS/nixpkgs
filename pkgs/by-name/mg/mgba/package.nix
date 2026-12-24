@@ -76,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "USE_DISCORD_RPC" enableDiscordRpc)
   ];
 
+  __structuredAttrs = true;
   strictDeps = true;
 
   dontWrapGApps = true;
