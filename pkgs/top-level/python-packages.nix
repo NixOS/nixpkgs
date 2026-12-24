@@ -23157,8 +23157,6 @@ self: super: with self; {
 
   xattr = callPackage ../development/python-modules/xattr { };
 
-  xboxapi = callPackage ../development/python-modules/xboxapi { };
-
   xcffib = callPackage ../development/python-modules/xcffib { };
 
   xclim = callPackage ../development/python-modules/xclim { };
