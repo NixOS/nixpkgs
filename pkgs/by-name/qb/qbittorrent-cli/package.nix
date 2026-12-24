@@ -20,13 +20,17 @@ buildDotnetModule {
   };
 
   nugetDeps = ./deps.json;
+  dotnetFlags = [
+    "-p:TargetFrameworks=net10.0"
+  ];
+
   dotnetBuildFlags = [
     "-f"
-    "net6"
+    "net10.0"
   ];
   dotnetInstallFlags = [
     "-f"
-    "net6"
+    "net10.0"
   ];
   selfContainedBuild = true;
 
@@ -36,6 +40,11 @@ buildDotnetModule {
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
+  # .Net 8+ added IPNetwork as a built in and appears to work interchangably in this project as the project doesnt do any subnet math, only validates that its a valid network.
+  postPatch = ''
+    sed -i '/PackageReference Include="IPNetwork2"/d' \
+      src/QBittorrent.CommandLineInterface/QBittorrent.CommandLineInterface.csproj
+  '';
 
   versionCheckProgram = "${placeholder "out"}/bin/qbt";
   doInstallCheck = true;
@@ -56,6 +65,7 @@ buildDotnetModule {
     ];
     maintainers = with lib.maintainers; [
       pta2002
+      AliBreaksStuff
     ];
     mainProgram = "qbt";
   };
