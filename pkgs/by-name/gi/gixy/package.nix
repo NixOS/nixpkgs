@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "gixy";
-  version = "0.13.0";
+  version = "0.13.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MegaManSec";
     repo = "Gixy-Next";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/WbbZfEc27IWqTV/+w1LaLosfeYeYkHBLnSOnWn9mXo=";
+    hash = "sha256-LCiCalifhmCc5Tiwadq0s2FKGUHqXK1v+nZv2ZAzb6o=";
   };
 
   postPatch = ''
