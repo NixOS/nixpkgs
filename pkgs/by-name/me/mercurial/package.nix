@@ -122,6 +122,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
         --zsh contrib/zsh_completion
     '';
 
+  # the pname suffix causes no package metadata to be found
+  dontCheckPythonMetadata = if fullBuild then true else null;
+
   passthru = {
     inherit python; # pass it so that the same version can be used in hg2git
     # withExtensions takes a function which takes the python packages set and
