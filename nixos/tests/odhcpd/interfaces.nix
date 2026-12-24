@@ -133,7 +133,7 @@ in
 
     def make_br0(prefix):
         router.succeed(
-            "ip link add br0 type bridge",
+            "ip link add br0 address 02:00:00:00:00:01 type bridge",
             "ip link set eth1 master br0",
             "ip link set br0 up",
             f"ip -6 addr add {prefix}1/64 dev br0 valid_lft 86400 preferred_lft 86400",
