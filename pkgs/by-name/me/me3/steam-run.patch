@@ -1,24 +1,28 @@
---- a/crates/cli/src/commands/launch/strategy/compat_tool.rs    2026-09-03 14:05:16.759188723 -0400
-+++ b/crates/cli/src/commands/launch/strategy/compat_tool.rs    2026-09-03 14:06:00.351497967 -0400
-@@ -206,17 +206,6 @@
-         command.env("STEAM_COMPAT_DATA_PATH", prefix_path);
-         command.env("STEAM_COMPAT_APP_ID", app_id.to_string());
+diff --git a/crates/cli/src/commands/launch/strategy/compat_tool.rs b/crates/cli/src/commands/launch/strategy/compat_tool.rs
+index 5e361ba..51f7098 100644
+--- a/crates/cli/src/commands/launch/strategy/compat_tool.rs
++++ b/crates/cli/src/commands/launch/strategy/compat_tool.rs
+@@ -260,7 +260,7 @@ impl CompatToolLaunchStrategy {
+         tool_paths: Vec<String>,
+         app_id: u32,
+         base_dirs: Vec<PathBuf>,
+-    ) -> color_eyre::Result<()> {
++    ) -> color_eyre::Result<OsString> {
+         // <https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/main/docs/steam-compat-tool-interface.md>
+         command.env("STEAM_COMPAT_CLIENT_INSTALL_PATH", steam.path());
+         command.env("STEAM_COMPAT_INSTALL_PATH", install_dir);
+@@ -330,9 +330,7 @@ impl CompatToolLaunchStrategy {
  
--        let mut ld_preload = steam
--            .path()
--            .join("ubuntu12_64/gameoverlayrenderer.so")
--            .into_os_string();
--
--        if let Some(existing_ld_preload) = std::env::var_os("LD_PRELOAD") {
--            ld_preload.push(" ");
--            ld_preload.push(&existing_ld_preload);
--        }
--
+         debug!(?ld_preload, "setting new LD_PRELOAD");
+ 
 -        command.env("LD_PRELOAD", ld_preload);
-         Ok(())
+-
+-        Ok(())
++        Ok(ld_preload)
      }
  }
-@@ -279,10 +268,23 @@
+ 
+@@ -394,18 +392,15 @@ impl LaunchStrategy for CompatToolLaunchStrategy {
              tool = parent_tool;
          }
  
@@ -26,24 +30,39 @@
 -            args.pop_front()
 -                .ok_or_eyre("Compat Tool produced invalid command")?,
 -        );
-+        let mut ld_preload = OsString::from("LD_PRELOAD=");
-+        ld_preload.push(steam.path().join("ubuntu12_64/gameoverlayrenderer.so"));
-+
-+        if let Some(existing_ld_preload) = std::env::var_os("LD_PRELOAD") {
-+            ld_preload.push(" ");
-+            ld_preload.push(&existing_ld_preload);
-+        }
-+
+-        command.args(args);
+-        command.arg(exe);
+-        command.arg("--");
+-        command.args(exe_args);
 +        let program = args
 +            .pop_front()
 +            .ok_or_eyre("Compat Tool produced invalid command")?;
-+
+ 
+         base_dirs.push(exe.parent().unwrap().to_path_buf());
+ 
+-        Self::setup_steam_linux_runtime_env(
 +        let mut command = Command::new("@steamRun@");
++
++        let ld_preload = Self::setup_steam_linux_runtime_env(
+             &mut command,
+             steam,
+             install_dir,
+@@ -414,6 +409,18 @@ impl LaunchStrategy for CompatToolLaunchStrategy {
+             app_id,
+             base_dirs,
+         )?;
++
++        let mut ld_preload_arg = OsString::from("LD_PRELOAD=");
++        ld_preload_arg.push(ld_preload);
++
 +        command.env_remove("LD_PRELOAD");
 +        command.arg("env");
-+        command.arg(ld_preload);
++        command.arg(ld_preload_arg);
 +        command.arg(program);
-         command.args(args);
-         command.arg(exe);
-         command.arg("--");
-
++        command.args(args);
++        command.arg(exe);
++        command.arg("--");
++        command.args(exe_args);
+         Ok(command)
+     }
+ }
