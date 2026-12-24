@@ -18,6 +18,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-zTU5cPl6VCRP2cb9ZPQLb/Nm6UwKEuwTsZSIbKHm5yY=";
   };
 
+  patches = [
+    # Fix install name on Darwin.
+    # Can be dropped once https://github.com/rhash/RHash/pull/340 has been merged into a release.
+    ./fix-darwin-install-name.patch
+  ];
+
   nativeBuildInputs = [ which ];
   buildInputs = lib.optionals stdenv.hostPlatform.isFreeBSD [ gettext ];
 
