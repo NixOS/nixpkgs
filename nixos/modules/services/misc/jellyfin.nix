@@ -57,6 +57,7 @@ let
       <EnableSubtitleExtraction>${boolToString cfg.transcoding.enableSubtitleExtraction}</EnableSubtitleExtraction>
       <H264Crf>${toString cfg.transcoding.h264Crf}</H264Crf>
       <H265Crf>${toString cfg.transcoding.h265Crf}</H265Crf>
+      <EncoderPreset>${cfg.transcoding.encodingPreset}</EncoderPreset>
       <EnableHardwareEncoding>${boolToString cfg.transcoding.enableHardwareEncoding}</EnableHardwareEncoding>
       <AllowHevcEncoding>${boolToString cfg.transcoding.hardwareEncodingCodecs.hevc}</AllowHevcEncoding>
       <AllowAv1Encoding>${boolToString cfg.transcoding.hardwareEncodingCodecs.av1}</AllowAv1Encoding>
