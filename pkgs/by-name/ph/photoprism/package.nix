@@ -19,14 +19,14 @@
 }:
 
 let
-  version = "261029-963b58c50";
+  version = "261223-0b3d1d45a";
   pname = "photoprism";
 
   src = fetchFromGitHub {
     owner = "photoprism";
     repo = "photoprism";
     tag = version;
-    hash = "sha256-lbxqJWtFRmMZdGVSCx96aQB34ocsJd9Z4mDkaNRJVe4=";
+    hash = "sha256-hCajsbZ2dSDQoq/B7UMvsUCCkB+FurAfCdVqKsKEg5U=";
   };
 
   backend = callPackage ./backend.nix { inherit src version; };
