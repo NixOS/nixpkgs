@@ -26671,20 +26671,20 @@ with self;
 
   NetSSLeay = buildPerlPackage {
     pname = "Net-SSLeay";
-    version = "1.97_01";
+    version = "2.00";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz";
-      hash = "sha256-G2Rj0KW3NuzaOTMQxeS9BVCDFJNxF7f0m0yQ7PGkbN4=";
+      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-2.00.tar.gz";
+      hash = "sha256-YnaW91Zl2F9q0KG0a74eKuwNTmoZTZtxaMgfR334kj8=";
     };
     buildInputs = [
       pkgs.openssl
       pkgs.zlib
     ];
-    doCheck = false; # Test performs network access.
+    env.PERL_MM_USE_DEFAULT = 1; # Decline external tests.
     preConfigure = ''
       mkdir openssl
       ln -s ${lib.getLib pkgs.openssl}/lib openssl
-      ln -s ${pkgs.openssl.bin}/bin openssl
+      ln -s ${buildPackages.openssl.bin}/bin openssl
       ln -s ${pkgs.openssl.dev}/include openssl
       export OPENSSL_PREFIX=$(realpath openssl)
     '';
