@@ -6765,8 +6765,6 @@ self: super: with self; {
 
   garminconnect = callPackage ../development/python-modules/garminconnect { };
 
-  garminconnect-aio = callPackage ../development/python-modules/garminconnect-aio { };
-
   gassist-text = callPackage ../development/python-modules/gassist-text { };
 
   gast = callPackage ../development/python-modules/gast { };
