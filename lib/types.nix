@@ -8,6 +8,7 @@
 let
   inherit (lib)
     all
+    any
     elem
     flip
     hasContext
@@ -45,6 +46,7 @@ let
     filterAttrs
     hasAttr
     mapAttrs
+    mergeAttrsList
     optionalAttrs
     zipAttrsWith
     ;
@@ -552,12 +554,9 @@ rec {
     check = isBool;
     merge =
       loc: defs:
-      foldl' (
-        result: def:
-        # Under the assumption that .check always runs before merge, we can assume that all defs.*.value
-        # have been forced, and therefore we assume we don't introduce order-dependent strictness here
-        result || def.value
-      ) false defs;
+      # Under the assumption that .check always runs before merge, we can assume that all defs.*.value
+      # have been forced, and therefore we assume we don't introduce order-dependent strictness here
+      any (def: def.value) defs;
   };
 
   /**
@@ -851,7 +850,12 @@ rec {
     check = isAttrs;
     merge =
       loc: defs:
-      if length defs == 1 then (head defs).value else foldl' (res: def: res // def.value) { } defs;
+      if length defs == 1 then
+        (head defs).value
+      else if length defs < 128 then
+        foldl' (res: def: res // def.value) { } defs
+      else
+        mergeAttrsList (getValues defs);
     emptyValue = {
       value = { };
     };
@@ -1239,17 +1243,17 @@ rec {
             allItems = concatMap defToItems defs;
 
             # Per key, find the highest override priority (lowest number)
-            winningOverridePrio = foldl' (
-              acc: item:
-              let
-                prev = acc.${item.key} or defaultOverridePriority;
-              in
-              if item.overridePrio < prev then
-                acc // { ${item.key} = item.overridePrio; }
-              else
-                # minimize `//` operations
-                acc
-            ) { } allItems;
+            winningOverridePrio =
+              mapAttrs
+                (
+                  _: group:
+                  foldl' (a: b: if b.overridePrio < a then b.overridePrio else a) defaultOverridePriority group
+                )
+                (
+                  builtins.groupBy (item: item.key) (
+                    filter (item: item.overridePrio < defaultOverridePriority) allItems
+                  )
+                );
 
             # Keep only items at the winning override priority for their key
             items = sort (a: b: a.prio < b.prio) (

@@ -432,9 +432,9 @@ rec {
     else if all isList list then
       concatLists list
     else if all isAttrs list then
-      foldl' lib.mergeAttrs { } list
+      if length list < 128 then foldl' lib.mergeAttrs { } list else lib.mergeAttrsList list
     else if all isBool list then
-      foldl' lib."or" false list
+      builtins.any (x: x) list
     else if all isString list then
       lib.concatStrings list
     else if all isInt list && all (x: x == head list) list then
