@@ -11116,8 +11116,6 @@ self: super: with self; {
 
   minisbd = callPackage ../development/python-modules/minisbd { };
 
-  miniupnpc = callPackage ../development/python-modules/miniupnpc { };
-
   mintotp = callPackage ../development/python-modules/mintotp { };
 
   mip = callPackage ../development/python-modules/mip { };

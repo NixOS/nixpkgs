@@ -504,6 +504,7 @@ mapAliases {
   meteoalertapi = throw "'meteoalertapi' was removed because Home Assistant now uses 'meteoalarmapi'"; # added 2026-12-24
   mindsdb-evaluator = throw "'mindsdb-evaluator' has been removed as it was unmaintained upstream"; # added 2026-11-02
   minikerberos-bad = throw "'minikerberos-bad' has been renamed to/replaced by 'kerbad'"; # added 2025-11-06
+  miniupnpc = throw "'miniupnpc' was removed because Home Assistant now uses 'async-upnp-client'"; # added 2026-12-24
   mir_eval = throw "'mir_eval' has been renamed to/replaced by 'mir-eval'"; # Converted to throw 2025-10-29
   mistune_2_0 = throw "'mistune_2_0' has been renamed to/replaced by 'mistune'"; # Converted to throw 2025-10-29
   mkdocs-awesome-pages-plugin = throw "'mkdocs-awesome-pages-plugin' has been renamed to/replaced by 'mkdocs-awesome-nav'"; # Converted to throw 2025-10-29
