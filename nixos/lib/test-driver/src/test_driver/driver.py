@@ -324,7 +324,7 @@ class Driver:
                 except Exception as e:
                     self.logger.error(f"Error during cleanup of vlan{vlan.nr}: {e}")
 
-            if self.config.enable_ssh_backdoor:
+            if self.config.enable_ssh_backdoor and self.config.vms:
                 try:
                     del self.vhost_vsock
                 except Exception as e:
