@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "patch2pr";
-  version = "0.49.0";
+  version = "0.50.0";
 
   src = fetchFromGitHub {
     owner = "bluekeyes";
     repo = "patch2pr";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-imJ1bCO/NCBr/33e2cg0Ib9D7KIk3f0v/GaBQETJKRs=";
+    hash = "sha256-XdFUeMeHE2xsIWJwx52S50utcqQnyT+JPIifrtttczU=";
   };
 
-  vendorHash = "sha256-Wsrx/tKZBRETUniHxgfwILazn7NaWat1NBzIYhuH0SQ=";
+  vendorHash = "sha256-mFLYhXeY1qLk+cv/2jILIzF/3nC8wiTgVT2Xp8At+R8=";
 
   ldflags = [
     "-X main.version=${finalAttrs.version}"
