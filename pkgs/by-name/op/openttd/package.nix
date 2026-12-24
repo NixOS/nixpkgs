@@ -28,7 +28,7 @@
   versionCheckHook,
   xz,
   zlib,
-  soundfont-name ? "FluidR3_GM2-2",
+  soundfont-name ? "FluidR3_GM",
   withFluidSynth ? true,
   withOpenGFX ? true,
   withOpenMSX ? true,
