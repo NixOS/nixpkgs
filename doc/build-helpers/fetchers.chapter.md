@@ -768,7 +768,7 @@ Used with Subversion. Expects `url` to a Subversion directory, `rev`, and `hash`
 
 ## `fetchgit` {#fetchgit}
 
-Used with Git. Expects `url` to a Git repo, `rev` or `tag`, and `hash`. `rev` in this case can be the full git commit id (SHA1 hash), or use `tag` for a tag name like `refs/tags/v1.0`.
+Used with Git. Expects `url` to a Git repo, `rev` or `tag`, and `hash`. `rev` in this case can be the full git commit id (SHA-1 or SHA-256 hash), or use `tag` for a tag name like `refs/tags/v1.0`.
 
 If you want to fetch a tag you should pass the `tag` parameter instead of `rev` which has the same effect as setting `rev = "refs/tags"/${version}"`.
 This is safer than just setting `rev = version` w.r.t. possible branch and tag name conflicts.
@@ -822,14 +822,21 @@ Additionally, the following optional arguments can be given:
 
   If you need to run `git` commands or otherwise access data in `.git` directories, prefer to do so using the `postCheckout` hook, which runs before these directories are deleted.
 
+  Preserving `.git` is not supported for SHA-256 repositories (`leaveDotGit = true` will fail).
+
 *`deepClone`* (Boolean)
 
 : Clone the entire repository as opposed to just creating a shallow clone.
-  This implies `leaveDotGit`.
+  This implies `leaveDotGit` (for SHA-256 repositories, set `leaveDotGit = false` explicitly).
 
 *`fetchTags`* (Boolean)
 
-: Whether to fetch all tags from the remote repository. This is useful when the build process needs to run `git describe` or other commands that require tag information to be available. This parameter implies `leaveDotGit`, as tags are stored in the `.git` directory.
+: Whether to fetch all tags from the remote repository. This is useful when the build process needs to run `git describe` or other commands that require tag information to be available. This parameter implies `leaveDotGit`, as tags are stored in the `.git` directory (for SHA-256 repositories, set `leaveDotGit = false` explicitly and run `git` commands in `postCheckout`).
+
+*`objectFormat`* (String or null)
+
+: Object format (hash algorithm) of the Git repository: `"sha1"` or `"sha256"`.
+  Defaults to `null`, which derives the format from a full-length 40- or 64-character lowercase hexadecimal `rev` and otherwise detects it from the remote repository.
 
 *`sparseCheckout`* (List of String)
 

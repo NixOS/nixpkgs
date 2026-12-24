@@ -105,6 +105,10 @@ lib.makeOverridable (
           rootDir ? "",
           # GIT_CONFIG_GLOBAL (as a file)
           gitConfigFile ? config.gitConfigFile,
+          # Object format (hash algorithm) of the repository: "sha1" or "sha256".
+          # When null, defaults to the format matching a full-length commit hash `rev`,
+          # or else is detected from the remote repository when fetching.
+          objectFormat ? null,
           # Additional stdenvNoCC.mkDerivation arguments.
           # It is typically for derived fetchers to pass down additional arguments,
           # and the specified arguments have lower precedence than other mkDerivation arguments.
@@ -210,6 +214,19 @@ lib.makeOverridable (
             else
               deepClone || fetchTags;
           nonConeMode = lib.defaultTo (finalAttrs.rootDir != "") nonConeMode;
+          objectFormat =
+            if objectFormat != null then
+              assert lib.assertOneOf "fetchgit's objectFormat" objectFormat [
+                "sha1"
+                "sha256"
+              ];
+              objectFormat
+            else if lib.match "[0-9a-f]{40}" finalAttrs.rev != null then
+              "sha1"
+            else if lib.match "[0-9a-f]{64}" finalAttrs.rev != null then
+              "sha256"
+            else
+              null;
           inherit tag;
           revCustom = rev;
           rev = getRevWithTag {
