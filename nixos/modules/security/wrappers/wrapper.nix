@@ -8,6 +8,9 @@
 }:
 # For testing:
 # $ nix-build -E 'with import <nixpkgs> {}; pkgs.callPackage ./wrapper.nix { sourceProg = "${pkgs.hello}/bin/hello"; debug = true; }'
+let
+  readelf = lib.getExe' stdenv.cc "${stdenv.cc.targetPrefix}readelf";
+in
 stdenv.mkDerivation {
   name = "security-wrapper-${baseNameOf sourceProg}";
   buildInputs = [ linuxHeaders ];
@@ -39,5 +42,16 @@ stdenv.mkDerivation {
     + ''
       mkdir -p $out/bin
       $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
+    ''
+    + lib.optionalString stdenv.hostPlatform.isStatic ''
+      # PAM, sudo and friends execve these wrappers by path, so a wrapper with a
+      # PT_INTERP that does not exist on NixOS fails with ENOENT and takes all
+      # password authentication down with it. That is silent at build time, so
+      # check for it rather than shipping a broken setuid binary.
+      if ${readelf} -l $out/bin/security-wrapper | grep -q INTERP; then
+        echo "security-wrapper: expected a static binary, but it is dynamically linked:" >&2
+        ${readelf} -hld $out/bin/security-wrapper >&2
+        exit 1
+      fi
     '';
 }
