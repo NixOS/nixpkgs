@@ -178,35 +178,36 @@ in
   darwin = filterDoubles predicates.isDarwin;
   freebsd = filterDoubles predicates.isFreeBSD;
   # Should be better, but MinGW is unclear.
-  gnu =
-    filterDoubles (matchAttrs {
+  gnu = builtins.concatLists [
+    (filterDoubles (matchAttrs {
       kernel = parse.kernels.linux;
       abi = parse.abis.gnu;
-    })
-    ++ filterDoubles (matchAttrs {
+    }))
+    (filterDoubles (matchAttrs {
       kernel = parse.kernels.linux;
       abi = parse.abis.gnueabi;
-    })
-    ++ filterDoubles (matchAttrs {
+    }))
+    (filterDoubles (matchAttrs {
       kernel = parse.kernels.linux;
       abi = parse.abis.gnueabihf;
-    })
-    ++ filterDoubles (matchAttrs {
+    }))
+    (filterDoubles (matchAttrs {
       kernel = parse.kernels.linux;
       abi = parse.abis.gnuabin32;
-    })
-    ++ filterDoubles (matchAttrs {
+    }))
+    (filterDoubles (matchAttrs {
       kernel = parse.kernels.linux;
       abi = parse.abis.gnuabi64;
-    })
-    ++ filterDoubles (matchAttrs {
+    }))
+    (filterDoubles (matchAttrs {
       kernel = parse.kernels.linux;
       abi = parse.abis.gnuabielfv1;
-    })
-    ++ filterDoubles (matchAttrs {
+    }))
+    (filterDoubles (matchAttrs {
       kernel = parse.kernels.linux;
       abi = parse.abis.gnuabielfv2;
-    });
+    }))
+  ];
   illumos = filterDoubles predicates.isSunOS;
   linux = filterDoubles predicates.isLinux;
   netbsd = filterDoubles predicates.isNetBSD;
