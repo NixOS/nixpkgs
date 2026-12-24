@@ -817,6 +817,7 @@ mapAliases {
   raincloudy = throw "'raincloudy' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   random-user-agent = throw "random-user-agent has been removed as it was abandoned upstream in 2018; use fake-useragent instead"; # Added 2025-10-17
   raylib-python-cffi = raylib; # added 2026-09-07
+  readlike = throw "'readlike' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   readme_renderer = throw "'readme_renderer' has been renamed to/replaced by 'readme-renderer'"; # Converted to throw 2025-10-29
   readthedocs-sphinx-ext = throw "'readthedocs-sphinx-ext' has been removed because it was archived upstream."; # added 2025-12-03
   recursivePthLoader = throw "'recursivePthLoader' has been renamed to/replaced by 'recursive-pth-loader'"; # Converted to throw 2025-10-29

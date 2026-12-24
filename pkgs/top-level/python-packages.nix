@@ -18251,8 +18251,6 @@ self: super: with self; {
 
   readerwriterlock = callPackage ../development/python-modules/readerwriterlock { };
 
-  readlike = callPackage ../development/python-modules/readlike { };
-
   readmdict = callPackage ../development/python-modules/readmdict { };
 
   readme = callPackage ../development/python-modules/readme { };
