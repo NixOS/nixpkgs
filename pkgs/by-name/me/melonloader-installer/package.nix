@@ -22,9 +22,16 @@ buildDotnetModule rec {
     ./disable-auto-updates.patch
   ];
 
+  postPatch = ''
+    substituteInPlace \
+      Directory.Build.props \
+      MelonLoader.Installer/MelonLoader.Installer.csproj \
+      --replace-fail '<TargetFramework>net9.0</' '<TargetFramework>net10.0</'
+  '';
+
   projectFile = "MelonLoader.Installer/MelonLoader.Installer.csproj";
-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
   nugetDeps = ./deps.json;
   selfContainedBuild = true;
 
