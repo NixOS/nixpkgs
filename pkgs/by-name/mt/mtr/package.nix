@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  fetchpatch2,
   autoreconfHook,
   pkg-config,
   libcap,
@@ -21,6 +22,14 @@ stdenv.mkDerivation rec {
     rev = "v${version}";
     sha256 = "sha256-WTrghvHOaysXzJxqllhq/G9+rIsVIXznwtP0UodXQiw=";
   };
+
+  patches = [
+    # https://github.com/traviscross/mtr/pull/669
+    (fetchpatch2 {
+      url = "https://github.com/traviscross/mtr/commit/81fded1cf449af7f53ea537904dc13c520df8bd4.patch";
+      hash = "sha256-1GlmoB8wLAZ2Awl1RQXQVoRMdv3nfyO3C85uXhT/jLQ=";
+    })
+  ];
 
   # we need this before autoreconfHook does its thing
   postPatch = ''
