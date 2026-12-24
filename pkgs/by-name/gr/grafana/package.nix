@@ -28,7 +28,7 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "grafana";
-  version = "13.3.3";
+  version = "13.3.4";
 
   subPackages = [
     "pkg/cmd/grafana"
@@ -38,7 +38,7 @@ buildGo127Module (finalAttrs: {
     owner = "grafana";
     repo = "grafana";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-VJczWGY+6bxnzdLO6r2ifZqzZCBarwUZQseZWq4+pk0=";
+    hash = "sha256-UGwKERdfMikqyA0KOPuou9pWQiXBQqeSIpR31JQIGZY=";
   };
 
   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
@@ -58,12 +58,12 @@ buildGo127Module (finalAttrs: {
   # Since this is not a dependency attribute the buildPackages has to be specified.
   offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-BONjdYEMqnywExr84Cp4j2lnFG7DILropD1cl0+OUuA=";
+    hash = "sha256-NfHuz47BEZWdeYhwRD1or44V20Oji9p6xgWaryN1Opw=";
   };
 
   disallowedRequisites = [ finalAttrs.offlineCache ];
 
-  vendorHash = "sha256-jfp8PiQtVloE7LIiNCjkDnp1gh9VKpcNWnyBDlJlRIo=";
+  vendorHash = "sha256-LZoaP61Zdvr4jY/QzvOe3FeBOuGMSb3Ipym2DlIdiow=";
 
   # Grafana seems to just set it to the latest version available
   # nowadays.

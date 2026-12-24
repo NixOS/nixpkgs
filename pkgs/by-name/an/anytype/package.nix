@@ -24,7 +24,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "anytype";
-  version = "0.57.7";
+  version = "0.58.0";
 
   strictDeps = true;
 
@@ -32,14 +32,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "anyproto";
     repo = "anytype-ts";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0sxk2N1Tn944Tsw3b9d9P8tK3Tr+ZNNCLcTYI+uOAHg=";
+    hash = "sha256-laG7nBg1q0JmzwKjXUZFEUGV3zx93dzUGCitIYRBTk0=";
   };
 
   locales = fetchFromGitHub {
     owner = "anyproto";
     repo = "l10n-anytype-ts";
-    rev = "76ca893d472dae5cc4e30d3dd8d9306a775900ce";
-    hash = "sha256-BLYH+FBgPGA5AwiX2cQ1pDb79JG814Asu6s1U3qW6Ig=";
+    rev = "edc101b835ddffc5ce99cf3f1d503a789ccbe366";
+    hash = "sha256-0ga2Gm+ifuGrN+sK8Ti39A5rDaOws6kxwGw7PX3b4j8=";
   };
 
   node_modules = stdenvNoCC.mkDerivation {
@@ -87,7 +87,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     dontFixup = true;
 
-    outputHash = "sha256-Uj5BgYEJ/NTkbc18BlG4SzX11B4zbktm+MP4h6oNTUQ=";
+    outputHash = "sha256-AEr0gdzuSPj+J9gOE/w0wWljwvkGj14Ja0Oqyt8epKQ=";
     outputHashMode = "recursive";
   };
 

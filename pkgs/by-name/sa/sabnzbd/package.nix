@@ -3,12 +3,13 @@
   stdenv,
   coreutils,
   fetchFromGitHub,
+  fetchpatch,
   fetchPypi,
   python3,
   par2cmdline-turbo,
   unzip,
   unrar,
-  p7zip,
+  _7zz,
   util-linux,
   makeWrapper,
   nixosTests,
@@ -71,7 +72,7 @@ let
     par2cmdline-turbo
     unrar
     unzip
-    p7zip
+    _7zz
     util-linux
   ];
 in
@@ -85,6 +86,46 @@ stdenv.mkDerivation rec {
     rev = version;
     hash = "sha256-Ya7AagLwupKmkeOWPbsQB/lWyl/7egTGbcxXqM5yY54=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "GHSA-rpwc-qfxm-7h2v.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/58c98ff93a3a84e89fcefbe3c48db52bc2b38332.patch";
+      hash = "sha256-y/bnfI0qibhaK3We44QRIf0HEA78Ko2s+BwHud3mB+A=";
+    })
+    ./GHSA-rpwc-qfxm-7h2v-script-log.patch
+    (fetchpatch {
+      name = "GHSA-73q2-vw82-jr46.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/f5552c94393c9ff10be2730ec5a66d61b9a1352a.patch";
+      excludes = [ "tests/test_nzbobject.py" ];
+      hash = "sha256-WJGmviB87tO+z+H8zy1BbncP+/pfJ3POE5UFmIDUet0=";
+    })
+    (fetchpatch {
+      name = "GHSA-m524-v3qr-wf4r.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/cf2be460d010c3898e8d51e87a42785326eba2fd.patch";
+      includes = [ "sabnzbd/newsunpack.py" ];
+      hash = "sha256-Sj5ducMhN9rW7U/AUv/U3XOnzqvCuxOeldxz3c+S2po=";
+    })
+    (fetchpatch {
+      name = "restrict-nzb-metadata.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/495297a8de8b760fdfb114321ebb4de698abd82d.patch";
+      excludes = [ "tests/test_nzbobject.py" ];
+      hash = "sha256-oQc9iYhP4B8OboXYUoqkFJrv+oW2s+VhfJ7A7Ja94FU=";
+    })
+    (fetchpatch {
+      name = "GHSA-727m-c877-c8gf.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/c90ab4ee593220d58b9e849269fac846517b13bc.patch";
+      excludes = [ "tests/test_postproc.py" ];
+      hash = "sha256-jWA80CfC+4svV+2BxdI6sRBGm02PaWfaBXasTR8GZwY=";
+    })
+    (fetchpatch {
+      name = "GHSA-c5x2-896f-g5g8.patch";
+      url = "https://github.com/sabnzbd/sabnzbd/commit/3376cb5143c418ebc8a4a3eb705d9101a70a2fc1.patch";
+      includes = [ "interfaces/Config/templates/config_server.tmpl" ];
+      hash = "sha256-DlvMrZPg/+qOCfT1GwQbTE5q02yVLqyTZkLjThknTAo=";
+    })
+    ./GHSA-c5x2-896f-g5g8-wizard.patch
+  ];
 
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [ pythonEnv ];
