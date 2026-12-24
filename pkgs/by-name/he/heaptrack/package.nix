@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitLab,
+  fetchFromGitHub,
   cmake,
   makeBinaryWrapper,
   zlib,
@@ -16,20 +16,14 @@
 
 stdenv.mkDerivation {
   pname = "heaptrack";
-  version = "1.5.0-unstable-2025-07-21";
+  version = "1.5.0-unstable-2026-12-19";
 
-  src = fetchFromGitLab {
-    domain = "invent.kde.org";
-    owner = "sdk";
+  src = fetchFromGitHub {
+    owner = "KDE";
     repo = "heaptrack";
-    rev = "9db5d53df554959478575e080648f6854d362faf";
-    hash = "sha256-8NLpp/+PK3wIB5Sx0Z1185DCDQ18zsGj9Wp5YNKgX8E=";
+    rev = "a872f4c42f5491bdb80f1dce6b32d82f61825e6f";
+    hash = "sha256-+IrADFC9915d4T5jfChENDnII+5ziiFVVjPvrxM7u38=";
   };
-
-  patches = [
-    ./boost-189.patch
-    ./cmake-minimum-required.patch
-  ];
 
   nativeBuildInputs = [
     cmake
