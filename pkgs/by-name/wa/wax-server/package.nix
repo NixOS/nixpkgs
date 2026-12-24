@@ -22,6 +22,7 @@
   node-gyp,
   node-pre-gyp,
   nix-update-script,
+  nixosTests,
 }:
 
 let
@@ -215,6 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Seeded on first start by the module, which points `templates` at these local copies
     # (the packaged config points at gitlab.coko.foundation).
     inherit templates;
+    tests = { inherit (nixosTests) wax; };
   };
 
   meta = {
