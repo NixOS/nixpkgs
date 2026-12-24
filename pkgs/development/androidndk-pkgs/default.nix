@@ -9,7 +9,7 @@
 
 let
   makeNdkPkgs =
-    ndkVersion: llvmPackages:
+    ndkVersion: clangVersion:
     let
       buildAndroidComposition = buildPackages.buildPackages.androidenv.composeAndroidPackages {
         includeNDK = true;
@@ -23,7 +23,7 @@ let
       majorVersion = lib.versions.major ndkVersion;
     in
     import ./androidndk-pkgs.nix {
-      inherit config lib;
+      inherit config lib clangVersion;
       inherit (buildPackages)
         makeWrapper
         autoPatchelfHook
@@ -36,7 +36,7 @@ let
         ;
 
       # For hardeningUnsupportedFlagsByTargetPlatform
-      inherit llvmPackages;
+      llvmPackages = pkgs."llvmPackages_${lib.versions.major clangVersion}";
 
       # buildPackages.foo rather than buildPackages.buildPackages.foo would work,
       # but for splicing messing up on infinite recursion for the variants we
@@ -53,7 +53,7 @@ let
 in
 
 lib.recurseIntoAttrs {
-  "28" = makeNdkPkgs "28.0.13004108" pkgs.llvmPackages_19;
-  "29" = makeNdkPkgs "29.0.14206865" pkgs.llvmPackages_21;
-  "30" = makeNdkPkgs "30.0.16248370" pkgs.llvmPackages_21;
+  "28" = makeNdkPkgs "28.0.13004108" "19.0.0";
+  "29" = makeNdkPkgs "29.0.14206865" "21.0.0";
+  "30" = makeNdkPkgs "30.0.16248370" "21.0.0";
 }
