@@ -15,10 +15,11 @@
   typing-inspection,
 
   # tests
-  anyio,
   a2wsgi,
+  anyio,
   dirty-equals,
   flask,
+  gitMinimal,
   httpx2,
   inline-snapshot,
   logfire,
@@ -31,7 +32,6 @@
 
   # optional-dependencies
   fastapi-cli,
-  gitMinimal,
   httpx,
   jinja2,
   itsdangerous,
@@ -77,58 +77,43 @@ buildPythonPackage (finalAttrs: {
     "opentelemetry-api"
   ];
 
-  optional-dependencies = {
-    all = [
-      fastapi-cli
-      httpx
-      jinja2
-      python-multipart
-      itsdangerous
-      pyyaml
-      email-validator
-      uvicorn
-      pydantic-settings
-      pydantic-extra-types
-      opentelemetry-sdk
-      opentelemetry-exporter-otlp-proto-http
-    ]
-    ++ fastapi-cli.optional-dependencies.standard
-    ++ uvicorn.optional-dependencies.standard;
-    opentelemetry = [
-      opentelemetry-sdk
-      opentelemetry-exporter-otlp-proto-http
-    ];
-    standard = [
-      fastapi-cli
+  optional-dependencies =
+    let
+      opentelemetry = [
+        opentelemetry-sdk
+        opentelemetry-exporter-otlp-proto-http
+      ];
+      common = [
+        fastapi-cli
+        httpx
+        jinja2
+        python-multipart
+        email-validator
+        uvicorn
+        pydantic-settings
+        pydantic-extra-types
+      ]
+      ++ uvicorn.optional-dependencies.standard;
+    in
+    {
+      inherit opentelemetry;
+      all =
+        common
+        ++ opentelemetry
+        ++ fastapi-cli.optional-dependencies.standard
+        ++ [
+          itsdangerous
+          pyyaml
+        ];
       # FIXME package fastar
-      httpx
-      jinja2
-      python-multipart
-      email-validator
-      uvicorn
-      pydantic-settings
-      pydantic-extra-types
-    ]
-    ++ fastapi-cli.optional-dependencies.standard
-    ++ uvicorn.optional-dependencies.standard;
-    standard-no-fastapi-cloud-cli = [
-      fastapi-cli
-      httpx
-      jinja2
-      python-multipart
-      email-validator
-      uvicorn
-      pydantic-settings
-      pydantic-extra-types
-    ]
-    ++ fastapi-cli.optional-dependencies.standard-no-fastapi-cloud-cli
-    ++ uvicorn.optional-dependencies.standard;
-  };
+      standard = common ++ fastapi-cli.optional-dependencies.standard;
+      standard-no-fastapi-cloud-cli =
+        common ++ fastapi-cli.optional-dependencies.standard-no-fastapi-cloud-cli;
+    };
 
   nativeCheckInputs = [
     a2wsgi
     anyio
-    a2wsgi
     dirty-equals
     flask
     gitMinimal
