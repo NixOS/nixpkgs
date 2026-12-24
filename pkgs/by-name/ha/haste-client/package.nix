@@ -1,10 +1,12 @@
 {
   lib,
   bundlerApp,
+  ruby_3_4,
 }:
 
 bundlerApp {
   pname = "haste";
+  ruby = ruby_3_4;
   gemdir = ./.;
   exes = [ "haste" ];
 
