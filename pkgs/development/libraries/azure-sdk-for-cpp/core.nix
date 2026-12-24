@@ -10,7 +10,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "azure-sdk-for-cpp-core";
-  version = "1.16.3";
+  version = "1.16.5";
   outputs = [
     "out"
     "dev"
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Azure";
     repo = "azure-sdk-for-cpp";
     tag = "azure-core_${finalAttrs.version}";
-    hash = "sha256-1OLyTwjfSunwvDMbMTNw0w8txhJxXthtAVeFf7abrIs=";
+    hash = "sha256-BlbK2pMQKT+kF/7Ecwu9VeC+uEhvrGfRuzR+OSttWrk=";
   };
   sourceRoot = "${finalAttrs.src.name}/sdk/core/azure-core";
 
