@@ -135,6 +135,7 @@ stdenv.mkDerivation (
 
     outputChecks.out.disallowedReferences = [ stdenv.cc ];
 
+    prePatch = replaceVendoredPerlDistributions;
     patches = commonPatches;
 
     # This is not done for native builds because pwd may need to come from
@@ -153,7 +154,6 @@ stdenv.mkDerivation (
               --replace "/bin/pwd" "$(type -P pwd)"
           ''
       )
-      + replaceVendoredPerlDistributions
       + ''
         # Perl's build system uses the src variable, and its value may end up in
         # the output in some cases (when cross-compiling).
