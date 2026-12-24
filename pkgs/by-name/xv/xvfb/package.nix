@@ -116,11 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
       computer it is running on to have any kind of graphics adapter, a screen or any input device.
       It is primarily used for testing.
     '';
-    inherit (xorg-server.meta)
-      homepage
-      license
-      mainProgram
-      ;
+    inherit (xorg-server.meta) homepage license;
+    mainProgram = "Xvfb";
     platforms = lib.platforms.unix;
   };
 })
