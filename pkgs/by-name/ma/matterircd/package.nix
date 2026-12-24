@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "matterircd";
-  version = "0.36.0";
+  version = "0.37.0";
 
   src = fetchFromGitHub {
     owner = "42wim";
     repo = "matterircd";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-5GSCUhJ6cnqNHB1kZuu20byfvPLfkFbZ6vgC3p8Xdy0=";
+    sha256 = "sha256-gLEZUCURWDjd+Gv275fqpbHVKrqX7cXcPPrxawaWen4=";
   };
 
   vendorHash = null;
