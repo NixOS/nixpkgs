@@ -13802,8 +13802,6 @@ self: super: with self; {
 
   phx-class-registry = callPackage ../development/python-modules/phx-class-registry { };
 
-  pi1wire = callPackage ../development/python-modules/pi1wire { };
-
   piccata = callPackage ../development/python-modules/piccata { };
 
   piccolo = callPackage ../development/python-modules/piccolo { };
