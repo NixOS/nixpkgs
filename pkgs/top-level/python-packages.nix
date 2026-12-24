@@ -22829,8 +22829,6 @@ self: super: with self; {
 
   warp-nn = callPackage ../development/python-modules/warp-nn { };
 
-  warrant = callPackage ../development/python-modules/warrant { };
-
   warrant-lite = callPackage ../development/python-modules/warrant-lite { };
 
   wasabi = callPackage ../development/python-modules/wasabi { };
