@@ -2459,7 +2459,7 @@ with pkgs;
 
   rpatool = with python3Packages; toPythonApplication rpatool;
 
-  rubocop = rubyPackages.rubocop;
+  rubocop = rubyPackages_3_4.rubocop;
 
   ruby-lsp = rubyPackages.ruby-lsp;
 
