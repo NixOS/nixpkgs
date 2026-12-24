@@ -22242,6 +22242,13 @@
     github = "nosewings";
     githubId = 24929858;
   };
+  not3meguy = {
+    name = "Benjamin";
+    github = "not3meguy";
+    githubId = 351205219;
+    email = "notmeguy404@waifu.club";
+  };
+
   not-a-cowfr = {
     name = "Andrew Gielow";
     email = "agielow@proton.me";
