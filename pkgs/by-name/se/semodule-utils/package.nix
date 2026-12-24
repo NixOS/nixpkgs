@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "semodule-utils";
-  version = "3.11";
+  version = "3.12.1";
 
   inherit (libsepol) se_url;
 
   src = fetchurl {
-    url = "${finalAttrs.se_url}/${finalAttrs.version}/semodule-utils-${finalAttrs.version}.tar.gz";
-    hash = "sha256-DFdOFUE/9+1mDEXgEb7+JIu4nqonPbb1brKX1h3rLtY=";
+    url = "${finalAttrs.se_url}/v${finalAttrs.version}/semodule-utils-${finalAttrs.version}.tar.gz";
+    hash = "sha256-1wTSHzMINHt6gx76bL8+UP5XO8Ib82/7qd9ihqUWqAM=";
   };
 
   buildInputs = [ libsepol ];
