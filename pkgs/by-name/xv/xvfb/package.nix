@@ -13,7 +13,6 @@
   libx11,
   libxau,
   libxcb,
-  libxcvt,
   libxdmcp,
   libxfixes,
   libxfont_2,
@@ -23,11 +22,6 @@
   mesa,
   openssl,
   pixman,
-  libxcb-util,
-  libxcb-image,
-  libxcb-keysyms,
-  libxcb-render-util,
-  libxcb-wm,
   xkbcomp,
   xkeyboard-config,
   xorgproto,
@@ -53,7 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     libxau
     libxcb
-    libxcvt
     libxdmcp
     libxfixes
     libxfont_2
@@ -62,11 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
     mesa-gl-headers
     openssl
     pixman
-    libxcb-util
-    libxcb-image
-    libxcb-keysyms
-    libxcb-render-util
-    libxcb-wm
     xorgproto
     xtrans
   ]
