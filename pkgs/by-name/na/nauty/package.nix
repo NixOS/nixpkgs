@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--${if stdenv.hostPlatform.sse4_aSupport then "enable" else "disable"}-clz"
   ];
 
+  enableParallelBuilding = true;
+
   postInstall = ''
     mkdir -p "$out/share/doc/nauty" "$dev/include/nauty"
     cp [Rr][Ee][Aa][Dd]* COPYRIGHT This* [Cc]hange* "$out/share/doc/nauty"
