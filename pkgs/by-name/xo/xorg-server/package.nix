@@ -11,7 +11,6 @@
   # deps
   dbus,
   dri-pkgconfig-stub,
-  fetchpatch,
   font-util,
   libdrm,
   libepoxy,
@@ -19,7 +18,6 @@
   libGL,
   libGLU,
   libpciaccess,
-  libtirpc,
   libunwind,
   libx11,
   libxau,
@@ -40,6 +38,7 @@
   mesa-gl-headers,
   openssl,
   pixman,
+  systemdLibs,
   udev,
   xkbcomp,
   xkeyboard-config,
@@ -60,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
   # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
   # necessary, these can be moved out of lockstep in order to merge updates
   # quickly.
-  version = "21.1.25";
+  version = "26.1.0";
 
   outputs = [
     "out"
@@ -69,20 +68,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
-    hash = "sha256-atTjx7WaMJsyyS5cFc4SZxEPnhPxrHjaYjYaYo2hoOs=";
+    hash = "sha256-xnM8zJW+9XYRLI3yOtdihDUuM5/vvfYHWDdlItuDXxw=";
   };
 
-  patches = [
-    # Revert "damage: Unlink a damage from the list it was actually inserted on"
-    # Upstream broke AMD drivers see issue below.
-    # https://gitlab.freedesktop.org/xorg/xserver/-/issues/1930
-    (fetchpatch {
-      name = "revert-damage-unlink-abi-break.patch";
-      url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/a10192e7c3237a707e9bb712a566e2f14415dddd.patch";
-      hash = "sha256-vtloUZrdtQ9L56KhNy7m3praW9KmeMmwVGM+rX5EmUw=";
-    })
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
     ./darwin/bundle_main.patch
     ./darwin/find-cpp.patch
     ./darwin/stub.patch
@@ -124,9 +113,6 @@ stdenv.mkDerivation (finalAttrs: {
     libdrm
     libgbm
   ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    libtirpc
-  ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     darwin.bootstrap_cmds
     mesa
@@ -164,20 +150,19 @@ stdenv.mkDerivation (finalAttrs: {
 
     "-Dxcsecurity=true"
   ]
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [
+    # Meson treats systemd_notify=auto as false even when it finds libsystemd.
+    # https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/1244
+    "-Dsystemd_notify=true"
+  ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     "-Dglamor=false"
-    "-Dsecure-rpc=false"
     "-Dint10=false"
     "-Dpciaccess=false"
     "-Dapple-application-name=XQuartz"
     "-Dapple-applications-dir=${placeholder "out"}/Applications"
     "-Dbundle-id-prefix=org.nixos.xquartz"
     "-Dsha1=CommonCrypto"
-  ]
-  ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
-    # fixed upstream (unreleased)
-    "-Dudev=false"
-    "-Dudev_kms=false"
   ];
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
