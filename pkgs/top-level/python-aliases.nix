@@ -998,6 +998,7 @@ mapAliases {
   waqiasync = throw "'waqiasync' was removed because Home Assistant now uses 'aiowaqi'"; # added 2026-12-24
   warrant = throw "'warrant' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   WazeRouteCalculator = throw "'WazeRouteCalculator' has been renamed to/replaced by 'wazeroutecalculator'"; # Converted to throw 2025-10-29
+  wazeroutecalculator = throw "'wazeroutecalculator' was removed because Home Assistant now uses 'pywaze'"; # added 2026-12-24
   websocket_client = throw "'websocket_client' has been renamed to/replaced by 'websocket-client'"; # Converted to throw 2025-10-29
   wgnlpy = throw "'wgnlpy' has been removed, as the upstream repository was unmaintained for several years"; # Converted to throw 2025-11-24
   whois = throw "'whois' has been removed because it is no longer supported upstream. Consider using whoisdomain instead."; # Added 2026-11-14
