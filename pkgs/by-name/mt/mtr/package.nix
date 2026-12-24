@@ -1,26 +1,30 @@
 {
-  stdenv,
   lib,
+  stdenv,
   fetchFromGitHub,
   fetchpatch2,
   autoreconfHook,
-  pkg-config,
+  gtk3,
+  jansson,
   libcap,
   ncurses,
-  jansson,
+  pkg-config,
+  versionCheckHook,
   withGtk ? false,
-  gtk3,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "mtr${lib.optionalString withGtk "-gui"}";
   version = "0.97";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "traviscross";
     repo = "mtr";
-    rev = "v${version}";
-    sha256 = "sha256-WTrghvHOaysXzJxqllhq/G9+rIsVIXznwtP0UodXQiw=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-WTrghvHOaysXzJxqllhq/G9+rIsVIXznwtP0UodXQiw=";
   };
 
   patches = [
@@ -33,16 +37,18 @@ stdenv.mkDerivation rec {
 
   # we need this before autoreconfHook does its thing
   postPatch = ''
-    echo ${version} > .tarball-version
+    echo ${finalAttrs.version} > .tarball-version
   '';
 
   # and this after autoreconfHook has generated Makefile.in
   preConfigure = ''
     substituteInPlace Makefile.in \
-      --replace ' install-exec-hook' ""
+      --replace-fail ' install-exec-hook' ""
   '';
 
-  configureFlags = lib.optional (!withGtk) "--without-gtk";
+  configureFlags = [
+    (lib.withFeature withGtk "gtk")
+  ];
 
   nativeBuildInputs = [
     autoreconfHook
@@ -53,8 +59,12 @@ stdenv.mkDerivation rec {
     ncurses
     jansson
   ]
-  ++ lib.optional withGtk gtk3
-  ++ lib.optional stdenv.hostPlatform.isLinux libcap;
+  ++ lib.optionals withGtk [
+    gtk3
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    libcap
+  ];
 
   enableParallelBuilding = true;
 
@@ -63,9 +73,13 @@ stdenv.mkDerivation rec {
     "man"
   ];
 
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
   meta = {
     description = "Network diagnostics tool";
     homepage = "https://www.bitwizard.nl/mtr/";
+    changelog = "https://github.com/traviscross/mtr/blob/${finalAttrs.src.tag}/NEWS";
     license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [
       koral
@@ -76,4 +90,4 @@ stdenv.mkDerivation rec {
     mainProgram = "mtr";
     platforms = lib.platforms.unix;
   };
-}
+})
