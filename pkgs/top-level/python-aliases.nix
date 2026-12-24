@@ -576,6 +576,7 @@ mapAliases {
   orange-widgets-base = throw "'orange-widgets-base' has been removed as it was unmaintained and depended on qt5 webengine"; # Added 2026-02-10
   orderedset = throw "orderedset has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-04
   orm = throw "orm has been removed as it is unmaintained"; # added 2025-08-27
+  oru = throw "'oru' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   otr = warnAlias "otr has been renamed to python3-otr" python3-otr; # Added 2026-07-26
   ots-python = opentype-sanitizer; # added 2026-12-15
   paho-mqtt_1 = throw "'paho-mqtt_1' has been removed, as it was unused"; # Added 2026-11-19

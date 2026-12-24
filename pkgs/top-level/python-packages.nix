@@ -13233,8 +13233,6 @@ self: super: with self; {
     or-tools = pkgs.or-tools.override { python3 = self.python; };
   };
 
-  oru = callPackage ../development/python-modules/oru { };
-
   orvibo = callPackage ../development/python-modules/orvibo { };
 
   oryx = callPackage ../development/python-modules/oryx { };
