@@ -1,6 +1,6 @@
 {
   bundlerEnv,
-  ruby,
+  ruby_3_4,
   lib,
   bundlerUpdateScript,
 }:
@@ -9,7 +9,7 @@ bundlerEnv rec {
   pname = "html-proofer";
   version = (import ./gemset.nix).html-proofer.version;
 
-  inherit ruby;
+  ruby = ruby_3_4;
   gemdir = ./.;
 
   passthru.updateScript = bundlerUpdateScript pname;
