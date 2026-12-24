@@ -19625,8 +19625,6 @@ self: super: with self; {
 
   smg-grpc-servicer = callPackage ../development/python-modules/smg-grpc-servicer { };
 
-  smhi-pkg = callPackage ../development/python-modules/smhi-pkg { };
-
   smllib = callPackage ../development/python-modules/smllib { };
 
   smmap = callPackage ../development/python-modules/smmap { };
