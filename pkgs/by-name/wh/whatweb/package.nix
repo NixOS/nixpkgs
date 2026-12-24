@@ -47,7 +47,7 @@ let
 
   gems = bundlerEnv {
     name = "whatweb-env";
-    inherit ruby_3_4;
+    ruby = ruby_3_4;
     inherit gemdir;
     inherit gemfile lockfile gemset;
   };
