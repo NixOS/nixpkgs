@@ -18856,12 +18856,12 @@ final: prev: {
 
   typst-preview-nvim = buildVimPlugin {
     pname = "typst-preview.nvim";
-    version = "1.6.0";
+    version = "1.6.1";
     src = fetchFromGitHub {
       owner = "chomosuke";
       repo = "typst-preview.nvim";
-      tag = "v1.6.0";
-      hash = "sha256-UTugVfydwGTmf5RomQ0R72Yf6fSz8gGeY/fg51qW454=";
+      tag = "v1.6.1";
+      hash = "sha256-lHiUXKHmQYZeL9UwYSCv9diUsM0r9jLGCzhbdVXbuT8=";
     };
     meta.homepage = "https://github.com/chomosuke/typst-preview.nvim/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
