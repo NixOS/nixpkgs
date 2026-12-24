@@ -71,7 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
       practically any type of media.
     '';
     homepage = "https://mp4v2.org";
-    license = lib.licenses.mpl11;
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        isc
+        mpl11
+      ];
     maintainers = with lib.maintainers; [
       Anton-Latukha
       connor-grady
