@@ -20,6 +20,9 @@ mkLibretroCore {
   makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "HAVE_SSE=0";
   preBuild = "cd yabause/src/libretro";
 
+  # The bundled zlib defines fdopen to NULL on darwin
+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
+
   meta = {
     description = "Port of Yabause to libretro";
     homepage = "https://github.com/libretro/yabause";
