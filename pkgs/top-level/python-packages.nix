@@ -2706,8 +2706,6 @@ self: super: with self; {
 
   bravado-core = callPackage ../development/python-modules/bravado-core { };
 
-  bravia-tv = callPackage ../development/python-modules/bravia-tv { };
-
   brax = callPackage ../development/python-modules/brax { };
 
   breathe = callPackage ../development/python-modules/breathe { };

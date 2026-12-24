@@ -169,6 +169,7 @@ mapAliases {
   bme680 = throw "'bme680' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   boiboite-opener-framework = throw "'boiboite-opener-framework' has been removed as it was unmaintained upstream"; # Added 2026-03-23
   bond-api = throw "'bond-api' was removed because Home Assistant now uses 'bond-async'"; # added 2026-12-24
+  bravia-tv = throw "'bravia-tv' was removed because Home Assistant now uses 'pybravia'"; # added 2026-12-24
   brother-ql = brother-ql-next; # Added 2026-08-08
   bsblan = throw "'bsblan' has been renamed to/replaced by 'python-bsblan'"; # Converted to throw 2025-10-29
   bsddb3 = throw "'bsddb3' has been removed because it was deprecated in favor of 'berkeleydb'"; # added 2026-01-20
