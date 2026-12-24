@@ -6895,8 +6895,6 @@ self: super: with self; {
 
   geojson = callPackage ../development/python-modules/geojson { };
 
-  geojson-client = callPackage ../development/python-modules/geojson-client { };
-
   geojson-pydantic = callPackage ../development/python-modules/geojson-pydantic { };
 
   geomet = callPackage ../development/python-modules/geomet { };
