@@ -315,6 +315,7 @@ mapAliases {
   fints_4 = throw "fints_4 has been removed, migrate to fints"; # added 2026-06-04
   firetv = throw "'firetv' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   fitbit = throw "'fitbit' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+  fitbit-web-api = throw "'fitbit-web-api' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   flake8-future-import = throw "'flake8-future-import' has been removed as it was unmaintained upstream"; # Added 2026-03-22
   flashinfer = warnAlias "'flashinfer' has been renamed to 'flashinfer-python'" flashinfer-python; # Added 2026-08-13
   flask-security-too = throw "'flask-security-too' has been renamed to/replaced by 'flask-security'"; # Converted to throw 2025-10-29
