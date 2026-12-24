@@ -118,6 +118,18 @@ stdenv.mkDerivation (finalAttrs: {
           withTermlib = true;
         })
 
+        # Android Build Support dependencies
+        libxcrypt-legacy
+        libxi
+        libxrender
+        ncurses5
+        python311 # libpython3.11.so.1.0 of lldb in the NDK
+        # libncurses.so.5 and libtinfo.so.5 of the SDK build tools
+        (ncurses5.override {
+          unicodeSupport = false;
+          withTermlib = true;
+        })
+
         # Unity Bug Reporter specific dependencies
         libice
         libsm
