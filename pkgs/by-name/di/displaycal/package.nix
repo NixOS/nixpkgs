@@ -9,6 +9,7 @@
   libxrandr,
   libxinerama,
   libxext,
+  libxscrnsaver,
   libx11,
   argyllcms,
 }:
@@ -59,6 +60,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     libxext
     libxinerama
     libxrandr
+    libxscrnsaver
   ];
 
   # Workaround for eoyilmaz/displaycal-py3#261
@@ -73,6 +75,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   preFixup = ''
     makeWrapperArgs+=(
       ''${gappsWrapperArgs[@]}
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libxscrnsaver ]}
       --prefix PATH : ${lib.makeBinPath [ argyllcms ]}
       --prefix PYTHONPATH : $PYTHONPATH
     )
