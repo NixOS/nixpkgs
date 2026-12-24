@@ -13,6 +13,7 @@
   # optional dependencies
   itsdangerous,
   jinja2,
+  opentelemetry-api,
   python-multipart,
   pyyaml,
   httpx,
@@ -50,6 +51,7 @@ buildPythonPackage rec {
   optional-dependencies.full = [
     itsdangerous
     jinja2
+    opentelemetry-api
     python-multipart
     pyyaml
     httpx
