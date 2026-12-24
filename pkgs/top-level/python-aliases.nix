@@ -689,6 +689,7 @@ mapAliases {
   pymyq = throw "'pymyq' has been renamed to/replaced by 'python-myq'"; # Converted to throw 2025-10-29
   pymystem3 = throw "'pymystem3' has been removed because it is broken and unmaintained"; # Added 2026-04-19
   pynanoleaf = throw "'pynanoleaf' was removed because Home Assistant now uses 'aionanoleaf2'"; # added 2026-12-24
+  pynello = throw "'pynello' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   pynotifier = py-notifier; # Added 2026-07-27
   pynslookup = throw "'pynslookup' has been renamed to 'nslookup'"; # Added 2026-08-10
   pyobject = throw "'pyobject' has been removed because it was only supporting python 2"; # Added 2026-01-24
