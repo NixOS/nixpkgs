@@ -35,8 +35,10 @@ stdenv.mkDerivation {
   installPhase =
     # Until something like https://github.com/NixOS/nixpkgs/pull/515233 is
     # done, hack in static-pie for ASLR. -static is typically appended to in
-    # makeStaticBinaries adapter, so override it entirely.
-    lib.optionalString (stdenv.hostPlatform.isStatic) ''
+    # makeStaticBinaries adapter, so override it entirely. `-static-pie` is
+    # enabled only for systems we are sure support PIEs. armv7l for sure
+    # doesn't support.
+    lib.optionalString (with stdenv.hostPlatform; isStatic && (isAarch64 || isx86)) ''
       export NIX_CFLAGS_LINK="-static-pie"
     ''
     + ''
