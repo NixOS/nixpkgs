@@ -27,6 +27,7 @@ let
     foldl'
     generators
     id
+    listToAttrs
     mapAttrs
     ;
 in
@@ -511,18 +512,23 @@ rec {
   */
   runTests =
     tests:
+    let
+      testsToRun = if tests ? tests then tests.tests else [ ];
+      hasFilter = testsToRun != [ ];
+      testsToRunSet = listToAttrs (
+        map (name: {
+          inherit name;
+          value = true;
+        }) testsToRun
+      );
+    in
     concatLists (
       attrValues (
         mapAttrs (
           name: test:
-          let
-            testsToRun = if tests ? tests then tests.tests else [ ];
-          in
           if
-            (substring 0 4 name == "test" || elem name testsToRun)
-            && ((testsToRun == [ ]) || elem name tests.tests)
+            (if hasFilter then testsToRunSet ? ${name} else substring 0 4 name == "test")
             && (test.expr != test.expected)
-
           then
             [
               {
