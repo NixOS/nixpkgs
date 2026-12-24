@@ -778,6 +778,7 @@ mapAliases {
   python-unrar = unrar; # Added 2026-08-25
   python-unshare = throw "python-unshare was removed as unmaintained since 2016"; # added 2025-05-25
   python-velbus = throw "'python-velbus' was removed because Home Assistant now uses 'velbus-aio'"; # added 2026-12-24
+  python-wink = throw "'python-wink' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   python-zbar = zbar; # Added 2026-08-08
   python_docs_theme = throw "'python_docs_theme' has been renamed to/replaced by 'python-docs-theme'"; # Converted to throw 2025-10-29
   python_fedora = throw "'python_fedora' has been renamed to/replaced by 'python-fedora'"; # Converted to throw 2025-10-29

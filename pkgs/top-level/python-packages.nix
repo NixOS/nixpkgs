@@ -17619,8 +17619,6 @@ self: super: with self; {
 
   python-whois = callPackage ../development/python-modules/python-whois { };
 
-  python-wink = callPackage ../development/python-modules/python-wink { };
-
   python-xapp = callPackage ../development/python-modules/python-xapp {
     inherit (pkgs.buildPackages) meson;
     inherit (pkgs)
