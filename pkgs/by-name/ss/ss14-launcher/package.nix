@@ -34,7 +34,7 @@
   soundfont-fluid,
 
   # Path to set ROBUST_SOUNDFONT_OVERRIDE to, essentially the default soundfont used.
-  soundfont-path ? "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2",
+  soundfont-path ? "${soundfont-fluid}/share/soundfonts/FluidR3_GM.sf2",
 }:
 let
   version = "0.41.1";
