@@ -8,14 +8,12 @@
   html-tidy,
   python3,
   pandoc,
-  usearch,
 }:
 {
-  version = "0.15.0";
-  srcHash = "sha256-Jzlw1wXNQ/pYhIK+jN47SGCMPftdH4QoDrmh36++VXE=";
+  version = "0.15.1";
+  srcHash = "sha256-r+s66sq6FhxYxrbI5pAAGvNCRqiuo1ZtnDmC+ss9sGQ=";
   patches = [
-    ./allow-any-pandoc-version.patch
-    ./tracy-0.15-use-system-usearch.patch
+    ./allow-any-pandoc-version-0.15.1.patch
   ];
   extraNativeBuildInputs = [
     python3
@@ -27,15 +25,14 @@
     zstd
     nlohmann_json
     html-tidy
-    usearch
   ];
   cpmSrcs = [
     (fetchFromGitHub {
       name = "ImGui";
       owner = "ocornut";
       repo = "imgui";
-      rev = "v1.93.0-docking";
-      hash = "sha256-NCD0li4ECPSFhhU0egSWMiYNBKSJDoB80rSOUiRAQ6c=";
+      rev = "v1.93.1-docking";
+      hash = "sha256-+/inTKzb/8y8sEYEuVIU/6o9GtT706WvkADn/TLOfrE=";
     })
     (fetchFromGitHub {
       name = "nfd";
@@ -49,8 +46,8 @@
       name = "md4c";
       owner = "mity";
       repo = "md4c";
-      rev = "60e8065cfccd5d7ac561115f9a9bfbdf811f5cc9";
-      hash = "sha256-rYZQlk25Gken1Ba2m0l50UEXEdQKIZ93Bb8L2FV4tzU=";
+      rev = "f9e5eb232b95b737373ae706648cb75bd259ed1a";
+      hash = "sha256-I64vYqA55HZv1EiBUmg7fMjXsk9HPtWIXkR4d8Im0hA=";
     })
     (fetchFromGitHub {
       name = "PPQSort";
@@ -78,8 +75,8 @@
       name = "base64";
       owner = "aklomp";
       repo = "base64";
-      rev = "v0.5.2";
-      hash = "sha256-dIaNfQ/znpAdg0/vhVNTfoaG7c8eFrdDTI0QDHcghXU=";
+      rev = "v0.6.0";
+      hash = "sha256-yZhD0QNJbNsx/Zyd6joBenAJJ49Zc2Ry0hZIphbuQr0=";
     })
   ];
 }

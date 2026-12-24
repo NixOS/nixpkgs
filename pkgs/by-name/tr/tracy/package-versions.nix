@@ -243,7 +243,6 @@ rec {
         html-tidy
         python3
         pandoc
-        usearch
         ;
     }
   );
