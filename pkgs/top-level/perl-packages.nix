@@ -19089,11 +19089,15 @@ with self;
 
   libnet = buildPerlPackage {
     pname = "libnet";
-    version = "3.16";
+    version = "3.19";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.16.tar.gz";
-      hash = "sha256-QUcrAEfLoCwgPT0CudTPcrQTRpl7JsebRZvmFZsMCHU=";
+      url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.19.tar.gz";
+      hash = "sha256-vhbqnlOygNzcxTkmDt8Dtj2vYpftKVzuYmXIBacUnOI=";
     };
+    # AI_ADDRCONFIG ignores the sandbox's loopback-only interfaces.
+    preCheck = ''
+      sed -i '/^use strict;/a use Socket (); BEGIN { undef &Socket::AI_ADDRCONFIG }' t/ftp_active_peer.t
+    '';
     meta = {
       description = "Collection of network protocol modules";
       license = with lib.licenses; [
