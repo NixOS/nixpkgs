@@ -5,6 +5,7 @@
 dont-distribute-packages:
 
  - 4Blocks
+ - a-piece-of-flake
  - a50
  - abcBridge
  - AbortT-monadstf
@@ -12,11 +13,15 @@ dont-distribute-packages:
  - ac-machine-conduit
  - accelerate-arithmetic
  - accelerate-fourier
+ - accelerate-io-repa
  - accelerate-typelits
  - access-token-provider
  - acme-circular-containers
  - acme-php
  - acme-safe
+ - acolyte
+ - acolyte-grpc
+ - acolyte-test
  - activehs
  - actor
  - adhoc-network
@@ -72,6 +77,7 @@ dont-distribute-packages:
  - annah
  - Annotations
  - anonymous-sums-tests
+ - ansi-terminal-game
  - antagonist
  - anticiv
  - antiope-contract
@@ -125,6 +131,7 @@ dont-distribute-packages:
  - ascii-th
  - asic
  - ASN1
+ - AspectAG
  - assert4hs
  - assert4hs-core
  - assert4hs-hspec
@@ -144,6 +151,7 @@ dont-distribute-packages:
  - attenuation-profunctors
  - AttoJson
  - attoparsec-enumerator
+ - attoparsec-isotropic
  - attoparsec-iteratee
  - attoparsec-text-enumerator
  - atuin
@@ -151,6 +159,7 @@ dont-distribute-packages:
  - aura
  - authoring
  - AutoForms
+ - automaton
  - autonix-deps-kf5
  - avers
  - avers-api
@@ -233,6 +242,7 @@ dont-distribute-packages:
  - billeksah-forms
  - billeksah-main
  - billeksah-pane
+ - bin
  - binary-file
  - binary-protocol-zmq
  - binary-streams
@@ -273,6 +283,7 @@ dont-distribute-packages:
  - birch-beer
  - bird
  - BirdPP
+ - bisc
  - biscuit-servant
  - bishbosh
  - bit-array
@@ -288,6 +299,7 @@ dont-distribute-packages:
  - bittorrent
  - bizzlelude
  - bla
+ - blacktip
  - blakesum-demo
  - Blammo
  - Blammo-wai
@@ -305,6 +317,7 @@ dont-distribute-packages:
  - BlogLiterately-diagrams
  - bloxorz
  - blubber
+ - bluefin-opaleye
  - bluetile
  - blunt
  - bno055-haskell
@@ -333,6 +346,7 @@ dont-distribute-packages:
  - bricks-rendering
  - bricks-syntax
  - brillo-examples
+ - broadcast-chan-pipes
  - bronyradiogermany-streaming
  - brush-strokes
  - brush-stroking
@@ -354,6 +368,8 @@ dont-distribute-packages:
  - bytable
  - bytestring-read
  - bytetrie
+ - c-expr-dsl
+ - c-expr-runtime
  - ca
  - cabal-cache
  - cabal-query
@@ -384,6 +400,7 @@ dont-distribute-packages:
  - captcha-core
  - car-pool
  - carboncopy
+ - cardano-addresses
  - CarneadesIntoDung
  - cartel
  - cas-hashable-s3
@@ -402,6 +419,7 @@ dont-distribute-packages:
  - casr-logbook-reports-meta-html
  - cassandra-thrift
  - cassy
+ - caster
  - casui
  - categorical-algebra
  - category
@@ -422,6 +440,11 @@ dont-distribute-packages:
  - cfopu
  - chainweb-mining-client
  - chalkboard-viewer
+ - changeset-containers
+ - changeset-fused-effects
+ - changeset-lens
+ - changeset-reflex
+ - changeset-time
  - chapelure
  - charade
  - chart-cli
@@ -506,6 +529,7 @@ dont-distribute-packages:
  - cmv
  - cnc-spec-compiler
  - co-feldspar
+ - co-log-simple
  - Coadjute
  - cobot-io
  - codec
@@ -585,6 +609,7 @@ dont-distribute-packages:
  - constraint
  - constraint-manip
  - constraint-reflection
+ - construct
  - constructible
  - container
  - containers-accelerate
@@ -603,7 +628,13 @@ dont-distribute-packages:
  - convertible-ascii
  - convertible-text
  - coordinate
+ - copilot
  - copilot-cbmc
+ - copilot-language
+ - copilot-libraries
+ - copilot-theorem
+ - core-webserver-servant
+ - core-webserver-warp
  - CoreFoundation
  - coroutine-enumerator
  - coroutine-iteratee
@@ -630,15 +661,19 @@ dont-distribute-packages:
  - crf-chain2-tiers
  - criu-rpc
  - cron-compat
+ - crucible-symio
+ - crucible-syntax
  - crux
  - crux-llvm
  - crypto-classical
  - crypto-conduit
  - crypto-pubkey
+ - crypto-rng-effectful
  - crypto-sodium
  - cryptocipher
  - cryptoids
  - cryptoids-class
+ - cryptol
  - cryptonite-cd
  - crystalfontz
  - CSPM-cspm
@@ -692,17 +727,26 @@ dont-distribute-packages:
  - dbus-client
  - ddate
  - ddc-build
+ - ddc-core-babel
  - ddc-core-eval
  - ddc-core-flow
+ - ddc-core-llvm
+ - ddc-core-salt
+ - ddc-core-simpl
+ - ddc-core-tetra
  - ddc-driver
  - ddc-interface
+ - ddc-source-tetra
  - ddc-tools
  - ddc-war
  - ddci-core
  - dde
+ - debruijn
+ - debruijn-safe
  - debug
  - decimal-arithmetic
  - dedukti
+ - deep-transformations
  - DeepArrow
  - deepzoom
  - defargs
@@ -748,6 +792,7 @@ dont-distribute-packages:
  - DifferenceLogic
  - differential
  - digestive-foundation-lucid
+ - digestive-functors-blaze
  - digestive-functors-hsp
  - dimensional-tf
  - dimensions
@@ -797,6 +842,7 @@ dont-distribute-packages:
  - dph-prim-interface
  - dph-prim-par
  - dph-prim-seq
+ - dprox
  - DRBG
  - DrHylo
  - dropbox-sdk
@@ -831,8 +877,11 @@ dont-distribute-packages:
  - EditTimeReport
  - effect-monad
  - effective-aspects-mzv
+ - egison
+ - ehlo
  - eigen-hhlo
  - ekg-carbon
+ - ekg-influxdb
  - elasticsearch-interchange
  - electrs-client
  - elerea-examples
@@ -842,6 +891,7 @@ dont-distribute-packages:
  - emacs-keys
  - emailparse
  - embroidery
+ - emhell
  - engine-io-growler
  - engine-io-snap
  - engine-io-wai
@@ -893,6 +943,7 @@ dont-distribute-packages:
  - eventful-test-helpers
  - eventium-memory
  - eventium-postgresql
+ - eventium-sql-common
  - eventium-sqlite
  - eventlog-live
  - eventlog-live-influxdb
@@ -1038,6 +1089,7 @@ dont-distribute-packages:
  - freckle-otel
  - freckle-prelude
  - freckle-stats
+ - free-category
  - free-game
  - free-theorems-seq-webui
  - freekick2
@@ -1072,6 +1124,7 @@ dont-distribute-packages:
  - funflow-nix
  - funion
  - funsat
+ - fuyu-gpio
  - fwgl-glfw
  - g2
  - g2q
@@ -1093,6 +1146,8 @@ dont-distribute-packages:
  - gelatin-gl
  - gelatin-sdl2
  - gelatin-shaders
+ - gemini-router
+ - gemini-textboard
  - Genbank
  - gencheck
  - Gene-CluEDO
@@ -1125,7 +1180,10 @@ dont-distribute-packages:
  - ght
  - gi-cairo-again
  - gi-ges
+ - gi-gstaudio
+ - gi-gstbase
  - gi-gstpbutils
+ - gi-gstvideo
  - gi-gtk-declarative-app-simple
  - gi-webkit2
  - git-config
@@ -1155,6 +1213,7 @@ dont-distribute-packages:
  - glean-lsp
  - GLFW-OGL
  - GLFW-task
+ - glirc
  - global
  - global-config
  - glome-hs
@@ -1223,6 +1282,7 @@ dont-distribute-packages:
  - graphicstools
  - graphtype
  - greencard-lib
+ - grid-proto
  - gridbounds
  - gridland
  - gross
@@ -1296,6 +1356,12 @@ dont-distribute-packages:
  - halma-gui
  - halma-telegram-bot
  - hamusic
+ - hanalyze
+ - hanalyze-cli
+ - hanalyze-design
+ - hanalyze-models
+ - hanalyze-plot
+ - hanalyze-viz
  - hans-pcap
  - happlets-lib-gtk
  - HAppS-Data
@@ -1319,8 +1385,10 @@ dont-distribute-packages:
  - happstack-ixset
  - happstack-plugins
  - happstack-state
+ - happstack-static-routing
  - happybara-webkit
  - haquil
+ - hArduino
  - HaRe
  - hark
  - harmony
@@ -1344,6 +1412,8 @@ dont-distribute-packages:
  - haskell-admin-health
  - haskell-admin-managed-functions
  - haskell-aliyun
+ - haskell-bee-redis
+ - haskell-bee-stm
  - haskell-bitmex-client
  - haskell-debugger
  - haskell-eigen-util
@@ -1419,6 +1489,7 @@ dont-distribute-packages:
  - hasloGUI
  - hasql-postgres
  - hasql-postgres-options
+ - hasql-postgresql-types
  - hasql-queue
  - hasql-streams-core
  - hasql-streams-example
@@ -1435,6 +1506,8 @@ dont-distribute-packages:
  - HaVSA
  - hawitter
  - Hawk
+ - haxl-effectful
+ - HaXPath
  - haxy
  - Hayoo
  - hback
@@ -1520,6 +1593,8 @@ dont-distribute-packages:
  - hgeometry-combinatorial
  - hgeometry-ipe
  - hgeometry-svg
+ - hgg-3d
+ - hgg-analyze-bridge
  - hgithub
  - hiccup
  - hie-core
@@ -1537,6 +1612,7 @@ dont-distribute-packages:
  - hinduce-examples
  - hinvaders
  - hinze-streams
+ - hip
  - hipbot
  - hipe
  - Hipmunk-Utils
@@ -1562,11 +1638,13 @@ dont-distribute-packages:
  - HLearn-classification
  - HLearn-datastructures
  - HLearn-distributions
+ - hlrdb
  - hls
  - hls-call-hierarchy-plugin
  - hls-exactprint-utils
  - hls-semantic-tokens-plugin
  - hmark
+ - hmatrix-repa
  - hmatrix-sundials
  - hmeap
  - hmeap-utils
@@ -1597,6 +1675,8 @@ dont-distribute-packages:
  - hoodle-publish
  - hoodle-render
  - hoovie
+ - hOpenPGP
+ - hopenpgp-tools
  - hoppy-docs
  - hoppy-runtime
  - hoppy-std
@@ -1613,6 +1693,7 @@ dont-distribute-packages:
  - hpc-tracer
  - hPDB
  - hPDB-examples
+ - hpgsql-simple-compat
  - HPhone
  - hplayground
  - HPlot
@@ -1642,6 +1723,7 @@ dont-distribute-packages:
  - hs-functors
  - hs-gen-iface
  - hs-ix
+ - hs-opentelemetry-instrumentation-co-log
  - hs-opentelemetry-instrumentation-persistent-mysql
  - hs-profunctors
  - hs-sdl-term-emulator
@@ -1664,6 +1746,7 @@ dont-distribute-packages:
  - hscassandra
  - hscope
  - hsdev
+ - hsec-core
  - Hsed
  - hsfacter
  - HSGEP
@@ -1758,7 +1841,22 @@ dont-distribute-packages:
  - hxt-filter
  - hxweb
  - hybrid
+ - hydra-bench
+ - hydra-build
+ - hydra-coq
+ - hydra-ext
+ - hydra-go
+ - hydra-haskell
+ - hydra-java
+ - hydra-jvm
+ - hydra-lisp
+ - hydra-pg
  - hydra-print
+ - hydra-python
+ - hydra-rdf
+ - hydra-scala
+ - hydra-typescript
+ - hydra-wasm
  - Hydrogen
  - hydrogen-cli
  - hydrogen-cli-args
@@ -1787,6 +1885,20 @@ dont-distribute-packages:
  - ihaskell-inline-r
  - ihaskell-rlangqq
  - ihaskell-symtegration
+ - ihp
+ - ihp-datasync
+ - ihp-datasync-typescript
+ - ihp-graphql
+ - ihp-hspec
+ - ihp-ide
+ - ihp-job-dashboard
+ - ihp-mail
+ - ihp-schema-compiler
+ - ihp-sitemap
+ - ihp-ssc
+ - ihp-typed-sql
+ - ihp-welcome
+ - ihp-zip
  - ihttp
  - imap
  - imbib
@@ -1803,8 +1915,10 @@ dont-distribute-packages:
  - imsos-monad
  - INblobs
  - inch
+ - incipit
  - incremental-computing
  - incremental-maps
+ - incremental-parser
  - increments
  - indentation
  - indentation-parsec
@@ -1840,6 +1954,7 @@ dont-distribute-packages:
  - ipc
  - ipedb
  - ipld-cid
+ - ipldm
  - ipprint
  - iptadmin
  - irc-fun-bot
@@ -1851,6 +1966,7 @@ dont-distribute-packages:
  - ismtp
  - isobmff-builder
  - isohunt
+ - itanium-abi
  - iter-stats
  - iteratee-compress
  - iteratee-mtl
@@ -1874,7 +1990,10 @@ dont-distribute-packages:
  - ivy-web
  - ix
  - ixset
+ - ixset-typed-binary-instance
+ - ixset-typed-cassava
  - ixset-typed-conversions
+ - ixset-typed-hashable-instance
  - iyql
  - j2hs
  - jackpolynomials
@@ -1919,6 +2038,7 @@ dont-distribute-packages:
  - jsons-to-schema
  - jspath
  - juandelacosa
+ - JuicyPixels-repa
  - JunkDB-driver-gdbm
  - JunkDB-driver-hashtables
  - JuPyTer-notebook
@@ -1960,6 +2080,8 @@ dont-distribute-packages:
  - keid-geometry
  - keid-resource-gltf
  - keid-sound-openal
+ - keiki-codec-json
+ - keiki-codec-json-test
  - keiro
  - keiro-core
  - keiro-dsl
@@ -1970,6 +2092,7 @@ dont-distribute-packages:
  - kerry
  - kevin
  - key-vault
+ - keyed-vals-redis
  - keyring
  - keyvaluehash
  - keyword-args
@@ -1996,6 +2119,7 @@ dont-distribute-packages:
  - kubernetes-client
  - kure-your-boilerplate
  - kurita
+ - kvitable
  - laborantin-hs
  - labsat
  - labyrinth
@@ -2044,6 +2168,8 @@ dont-distribute-packages:
  - latex-formulae-pandoc
  - latex-svg-hakyll
  - latex-svg-pandoc
+ - lathe-time
+ - lattest-lib
  - Lattices
  - launchdarkly-server-sdk-redis-hedis
  - lawful-classes-hedgehog
@@ -2051,6 +2177,7 @@ dont-distribute-packages:
  - layered-state
  - layouting
  - lazy-hash-cache
+ - lazy-scope
  - lda
  - ldap-scim-bridge
  - ldapply
@@ -2087,6 +2214,7 @@ dont-distribute-packages:
  - librarian
  - libxml-enumerator
  - lifted-base-tf
+ - lifted-stm
  - lightning-haskell
  - lightstep-haskell
  - lighttpd-conf
@@ -2148,12 +2276,14 @@ dont-distribute-packages:
  - lol-tests
  - lol-typing
  - loli
+ - looksee
  - looksee-trip
  - loop-effin
  - lorentz
  - lostcities
  - loup
  - LPPaver
+ - lrucaching-haxl
  - ls-usb
  - LslPlus
  - lsm-tree
@@ -2238,6 +2368,7 @@ dont-distribute-packages:
  - mellon-web
  - memcache-conduit
  - memory-cd
+ - memory-hexstring
  - merkle-patricia-db
  - message-db-temp
  - meta-par-accelerate
@@ -2258,6 +2389,12 @@ dont-distribute-packages:
  - microformats2-types
  - MicrosoftTranslator
  - midimory
+ - mig-client
+ - mig-extra
+ - mig-rio
+ - mig-server
+ - mig-swagger-ui
+ - mig-wai
  - mighttpd
  - minecraft-data
  - minesweeper
@@ -2266,6 +2403,7 @@ dont-distribute-packages:
  - minimung
  - minioperational
  - minirotate
+ - mischief-ecs
  - misfortune
  - mismi-kernel
  - mismi-s3-core
@@ -2293,7 +2431,9 @@ dont-distribute-packages:
  - mole
  - monad-connect
  - monad-exception
+ - monad-finally
  - monad-http
+ - monad-schedule
  - monad-state
  - monad-stlike-stm
  - MonadCatchIO-mtl-foreign
@@ -2313,6 +2453,14 @@ dont-distribute-packages:
  - monte-carlo
  - moo
  - moo-nad
+ - moonlight-algebra
+ - moonlight-category
+ - moonlight-delta
+ - moonlight-homology
+ - moonlight-linalg
+ - moonlight-pale
+ - moonlight-planar
+ - moonlight-triangulation
  - morley
  - morley-client
  - morley-prelude
@@ -2402,6 +2550,7 @@ dont-distribute-packages:
  - nakadi-client
  - named-servant-client
  - named-servant-server
+ - named-text
  - nanq
  - NaperianNetCDF
  - national-australia-bank
@@ -2447,6 +2596,7 @@ dont-distribute-packages:
  - nikepub
  - Ninjas
  - nirum
+ - nix-lang-qq
  - nkjp
  - nlp-scores-scripts
  - nom
@@ -2467,6 +2617,7 @@ dont-distribute-packages:
  - nostr
  - not-gloss
  - not-gloss-examples
+ - notifications-tray-icon
  - notmuch-web
  - now-haskell
  - nri-env-parser
@@ -2507,6 +2658,8 @@ dont-distribute-packages:
  - oculus
  - odd-jobs
  - off-simple
+ - ogma-cli
+ - ogma-core
  - ogma-language-fret-cs
  - ogma-language-fret-reqs
  - ois-input-manager
@@ -2540,7 +2693,11 @@ dont-distribute-packages:
  - otp-authenticator
  - overeasy
  - overload
+ - pa-error-tree
  - pa-json
+ - pa-prelude
+ - pa-pretty
+ - pa-run-command
  - package-o-tron
  - packstream-bolt
  - padKONTROL
@@ -2595,6 +2752,7 @@ dont-distribute-packages:
  - penny-bin
  - penny-lib
  - peparser
+ - perceptual-hash
  - perdure
  - perf-analysis
  - perfecthash
@@ -2620,6 +2778,9 @@ dont-distribute-packages:
  - peyotls
  - peyotls-codec
  - pg-entity
+ - pg-migrate-cli
+ - pg-migrate-import-codd
+ - pg-migrate-import-hasql-migration
  - pg-migrate-test-support
  - pgmq-config
  - pgmq-effectful
@@ -2674,26 +2835,34 @@ dont-distribute-packages:
  - Plot-ho-matic
  - PlslTools
  - plugins-auto
+ - pms-infra-agent-serial
+ - pms-infra-filesystem
+ - pms-infra-serial
  - png-file
  - pngload
  - pointless-lenses
  - pointless-rewrite
  - poker
  - polh-lexicon
+ - poly-rec
  - polydata
  - polynomial-algebra
  - polysemy-account
  - polysemy-account-api
+ - polysemy-conc
  - polysemy-db
  - polysemy-extra
  - polysemy-fskvstore
  - polysemy-hasql
  - polysemy-hasql-test
  - polysemy-kvstore-jsonfile
+ - polysemy-log
+ - polysemy-log-di
  - polysemy-methodology
  - polysemy-methodology-co-log
  - polysemy-methodology-composite
  - polysemy-path
+ - polysemy-process
  - polysemy-RandomFu
  - polysemy-scoped-fs
  - polysemy-uncontrolled
@@ -2747,6 +2916,7 @@ dont-distribute-packages:
  - practice-room
  - pred-trie
  - prednote-test
+ - prelate
  - presto-hdbc
  - pretty-diff
  - preview
@@ -2764,6 +2934,8 @@ dont-distribute-packages:
  - producer
  - product
  - prof2dot
+ - profiterole
+ - profiteur
  - progressbar
  - project-m36
  - prolog-graph
@@ -2779,10 +2951,12 @@ dont-distribute-packages:
  - protobuf-native
  - protocol-buffers-descriptor
  - protocol-buffers-descriptor-fork
+ - protocol-radius-test
  - proton
  - psql
  - ptera
  - ptera-th
+ - pty-mcp-server
  - publicsuffixlist
  - puffytools
  - Pugs
@@ -2820,6 +2994,7 @@ dont-distribute-packages:
  - queryparser-presto
  - queryparser-vertica
  - queuelike
+ - quick-process
  - quickcheck-poly
  - quickcheck-regex
  - quickcheck-relaxng
@@ -2845,6 +3020,8 @@ dont-distribute-packages:
  - quiver-instances
  - quiver-interleave
  - quiver-sort
+ - qute-cli
+ - qute-symex
  - qux
  - r3x-haskell-sdk
  - rail-compiler-editor
@@ -2852,6 +3029,9 @@ dont-distribute-packages:
  - rainbow-tests
  - Raincat
  - raketka
+ - ral
+ - ral-lens
+ - ral-optics
  - rallod
  - randfile
  - random-access-file
@@ -2892,14 +3072,17 @@ dont-distribute-packages:
  - record-gl
  - record-preprocessor
  - record-syntax
+ - records-edsl
  - records-th
  - recursion-schemes-ix
  - reddit
  - redHandlers
  - redis-io
+ - rediscaching-haxl
  - refh
  - reflex-animation
  - reflex-backend-wai
+ - reflex-classhss
  - reflex-dom
  - reflex-dom-colonnade
  - reflex-gloss-scene
@@ -2934,15 +3117,21 @@ dont-distribute-packages:
  - remote-json-client
  - remote-json-server
  - remotion
+ - repa-algorithms
  - repa-array
+ - repa-convert
+ - repa-fftw
  - repa-flow
+ - repa-io
  - repa-plugin
+ - repa-sndfile
  - repa-v4l2
  - repl-alliance
  - replicant
  - repo-based-blog
  - repr
  - representable-tries
+ - rere
  - reserve
  - resource-pool-catchio
  - resource-simple
@@ -2970,6 +3159,10 @@ dont-distribute-packages:
  - rfc-psql
  - rfc-redis
  - rfc-servant
+ - rhine
+ - rhine-bayes
+ - rhine-gloss
+ - rhine-terminal
  - rhythm-game-tutorial
  - rib
  - ribosome
@@ -3006,9 +3199,11 @@ dont-distribute-packages:
  - rollbar-wai
  - rollbar-yesod
  - RollingDirectory
+ - ron-rdt
  - rose-trie
  - roshask
  - rosmsg-bin
+ - rounded-hw
  - roundtrip-xml
  - route-generator
  - route-planning
@@ -3023,6 +3218,7 @@ dont-distribute-packages:
  - runtime-arbitrary
  - rv
  - s-expression
+ - s2n-tls
  - S3
  - safe-coupling
  - safe-failure-cme
@@ -3065,6 +3261,7 @@ dont-distribute-packages:
  - scalpel-search
  - scan-metadata
  - scan-vector-machine
+ - scc
  - schematic
  - scholdoc
  - scholdoc-citeproc
@@ -3086,6 +3283,7 @@ dont-distribute-packages:
  - scubature
  - Scurry
  - sdl2-sprite
+ - sdl3-bindgen-sys
  - sdp-binary
  - sdp-deepseq
  - sdp-hashable
@@ -3102,6 +3300,7 @@ dont-distribute-packages:
  - sectile
  - sednaDBXML
  - seihou-cli
+ - seihou-okf-extension
  - seitz-symbol
  - SelectSequencesFromMSA
  - selenium-server
@@ -3133,6 +3332,7 @@ dont-distribute-packages:
  - servant-client-namedargs
  - servant-csharp
  - servant-db-postgresql
+ - servant-effectful
  - servant-examples
  - servant-js
  - servant-matrix-param
@@ -3156,6 +3356,7 @@ dont-distribute-packages:
  - servant-zeppelin-server
  - servant-zeppelin-swagger
  - sessiontypes-distributed
+ - settei-formats
  - SFML-control
  - SFont
  - SGdemo
@@ -3165,6 +3366,7 @@ dont-distribute-packages:
  - shake-ats
  - shake-language-c
  - shake-minify-css
+ - shake-plus-extended
  - shakebook
  - shaker
  - shapefile
@@ -3297,12 +3499,14 @@ dont-distribute-packages:
  - socket-io
  - sockets-and-pipes
  - socketson
+ - solana-haskell-sdk
  - solga-swagger
  - solr
  - souffle-dsl
  - source-code-server
  - SourceGraph
  - SpacePrivateers
+ - spade
  - sparkle
  - sparrow
  - sparsebit
@@ -3317,7 +3521,9 @@ dont-distribute-packages:
  - sphero
  - spice
  - SpinCounter
+ - spire-grpc
  - splines
+ - Spock-digestive
  - sprinkles
  - sproxy
  - sql-simple-mysql
@@ -3331,6 +3537,8 @@ dont-distribute-packages:
  - squeeze
  - srt-dhall
  - srt-formatting
+ - srtree
+ - srtree-db
  - sscgi
  - sshd-lint
  - sssp
@@ -3358,6 +3566,11 @@ dont-distribute-packages:
  - stm-sbchan
  - STM32-Zombie
  - stmcontrol
+ - stock-aeson
+ - stock-deepseq
+ - stock-hashable
+ - stock-profunctors
+ - stock-quickcheck
  - StockholmAlignment
  - storablevector-streamfusion
  - Strafunski-Sdf2Haskell
@@ -3366,6 +3579,7 @@ dont-distribute-packages:
  - stratux-demo
  - stratux-http
  - stratux-websockets
+ - streamgraph
  - streaming-base64
  - streaming-concurrency
  - streaming-fft
@@ -3413,6 +3627,7 @@ dont-distribute-packages:
  - syb-with-class-instances-text
  - SybWidget
  - sydtest-amqp
+ - sydtest-mutation-driver-gen
  - sydtest-mutation-plugin
  - sydtest-sqitch-postgres
  - sydtest-sqitch-postgres-persistent
@@ -3467,6 +3682,7 @@ dont-distribute-packages:
  - tasty-jenkins-xml
  - tasty-laws
  - tasty-lens
+ - tasty-sugar
  - TastyTLT
  - tateti-tateti
  - Taxonomy
@@ -3488,6 +3704,7 @@ dont-distribute-packages:
  - test-sandbox-compose
  - test-simple
  - testbench
+ - testing-tensor
  - text-json-qq
  - text-locale-encoding
  - text-plus
@@ -3508,6 +3725,7 @@ dont-distribute-packages:
  - tighttp
  - tiktoken
  - timberc
+ - time-domain
  - time-exts
  - time-http
  - time-io-access
@@ -3545,6 +3763,7 @@ dont-distribute-packages:
  - toysolver
  - tpb
  - tpdb
+ - trace-embrace
  - tracing-control
  - trajectory
  - trans-fx-data
@@ -3561,6 +3780,19 @@ dont-distribute-packages:
  - trasa-reflex
  - trasa-server
  - trasa-th
+ - tree-sitter-c-sharp
+ - tree-sitter-go
+ - tree-sitter-haskell
+ - tree-sitter-java
+ - tree-sitter-json
+ - tree-sitter-ocaml
+ - tree-sitter-php
+ - tree-sitter-python
+ - tree-sitter-ql
+ - tree-sitter-ruby
+ - tree-sitter-rust
+ - tree-sitter-tsx
+ - tree-sitter-typescript
  - TreeCounter
  - treemap-html-tools
  - treersec
@@ -3635,6 +3867,7 @@ dont-distribute-packages:
  - unicode-normalization
  - unicoder
  - uniform-io
+ - uniform-latex2pdf
  - uniform-watch
  - uniqueness-periods
  - uniqueness-periods-vector-examples
@@ -3666,6 +3899,7 @@ dont-distribute-packages:
  - usb-id-database
  - usb-iteratee
  - usb-safe
+ - userid
  - UTFTConverter
  - util-exception
  - util-primitive-control
@@ -3676,6 +3910,7 @@ dont-distribute-packages:
  - uu-cco-hut-parsing
  - uu-cco-uu-parsinglib
  - uu-options
+ - uu-tc-error
  - uuid-crypto
  - uvector-algorithms
  - v4l2
@@ -3685,6 +3920,17 @@ dont-distribute-packages:
  - vacuum-graphviz
  - vacuum-opengl
  - vacuum-ubigraph
+ - valiant
+ - valiant-bluefin
+ - valiant-cli
+ - valiant-conduit
+ - valiant-effectful
+ - valiant-fused-effects
+ - valiant-mtl
+ - valiant-pipes
+ - valiant-plugin
+ - valiant-streaming
+ - valiant-streamly
  - validate-input
  - validated-literals
  - variable-media-field-dhall
@@ -3696,6 +3942,9 @@ dont-distribute-packages:
  - vcache-trie
  - vcard
  - vcsgui
+ - vec
+ - vec-lens
+ - vec-optics
  - vect-floating-accelerate
  - vector-instances-collections
  - vector-text
@@ -3712,6 +3961,7 @@ dont-distribute-packages:
  - vigilance
  - vimeta
  - vinyl-operational
+ - visie
  - vision
  - visual-graphrewrite
  - vocoder-audio
@@ -3719,10 +3969,17 @@ dont-distribute-packages:
  - vocoder-dunai
  - voicebase
  - vorbiscomment
+ - vpn-router
  - vty-ui-extras
+ - vulkan-init-glfw
+ - vulkan-init-sdl2
+ - vulkan-utils-framegraph
+ - vulkan-utils-spirv
  - waargonaut
  - wahsp
+ - wai-cryptocookie
  - wai-devel
+ - wai-digestive-functors
  - wai-dispatch
  - wai-handler-hal
  - wai-handler-snap
@@ -3738,6 +3995,7 @@ dont-distribute-packages:
  - wai-session-tokyocabinet
  - wai-thrift
  - waldo
+ - warp-effectful
  - warp-grpc
  - warp-s2n-tls
  - warped
@@ -3750,10 +4008,18 @@ dont-distribute-packages:
  - weave
  - web-browser-in-haskell
  - web-mongrel2
+ - web-routes-boomerang
  - web-routes-hsp
  - web-routes-regular
  - web-routing
  - web-view-colonnade
+ - web3
+ - web3-bignum
+ - web3-crypto
+ - web3-ethereum
+ - web3-polkadot
+ - web3-provider
+ - web3-solidity
  - WebBits-Html
  - WebBits-multiplate
  - WebCont
@@ -3761,6 +4027,8 @@ dont-distribute-packages:
  - webdriver
  - webdriver-w3c
  - webdriver-wrapper
+ - webex-teams-conduit
+ - webex-teams-pipes
  - webify
  - webserver
  - websnap
@@ -3782,13 +4050,16 @@ dont-distribute-packages:
  - wikimusic-ssr
  - wikipedia4epub
  - wild-bind-task-x11
+ - wild-bind-x11
  - windowslive
  - winery
  - Wired
+ - wireform-proto
  - wl-pprint-ansiterm
  - wl-pprint-terminfo
  - WL500gPControl
  - wlc-hs
+ - wled-json
  - wobsurv
  - wolf
  - word
@@ -3865,6 +4136,7 @@ dont-distribute-packages:
  - yaml-light
  - yaml-rpc-scotty
  - yaml-rpc-snap
+ - yampa-canvas
  - yarr-image-io
  - yavie
  - ycextra
@@ -3873,6 +4145,9 @@ dont-distribute-packages:
  - yesod-articles
  - yesod-auth-ldap
  - yesod-auth-lti13
+ - yesod-auth-oauth
+ - yesod-auth-oauth2
+ - yesod-auth-simple
  - yesod-colonnade
  - yesod-continuations
  - yesod-examples
@@ -3906,6 +4181,7 @@ dont-distribute-packages:
  - zephyr-copilot
  - zeromq3-conduit
  - zeroth
+ - zeugma
  - zifter-cabal
  - zifter-git
  - zifter-google-java-format
