@@ -7779,8 +7779,6 @@ self: super: with self; {
 
   here-transit = callPackage ../development/python-modules/here-transit { };
 
-  herepy = callPackage ../development/python-modules/herepy { };
-
   heretic-llm = callPackage ../development/python-modules/heretic-llm { };
 
   hetzner = callPackage ../development/python-modules/hetzner { };
