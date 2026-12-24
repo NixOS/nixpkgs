@@ -18154,8 +18154,6 @@ self: super: with self; {
 
   rainbowminer-api-client = callPackage ../development/python-modules/rainbowminer-api-client { };
 
-  raincloudy = callPackage ../development/python-modules/raincloudy { };
-
   ramlfications = callPackage ../development/python-modules/ramlfications { };
 
   random2 = callPackage ../development/python-modules/random2 { };
