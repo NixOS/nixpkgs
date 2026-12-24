@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hyprland-autoname-workspaces";
-  version = "1.2.0";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "hyprland-community";
     repo = "hyprland-autoname-workspaces";
     rev = finalAttrs.version;
-    hash = "sha256-2pRtbzG/kGxucigK/tctCQZttf/QYZoCMnUv+6Hpi7I=";
+    hash = "sha256-hmuM9OlIysIjtZuA/uhTnxxfv4/4iSlokvYZYdhnx6Y=";
   };
 
-  cargoHash = "sha256-91UxBjKSg/fAtiEqvyassIzeZYUc7SYbv5N+WF0vqGM=";
+  cargoHash = "sha256-+WsE5j2tsktgn9kanEQuFA0KXXvZPCURfgAsmBID268=";
 
   doCheck = false;
 
