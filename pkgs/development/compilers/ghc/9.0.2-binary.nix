@@ -3,7 +3,6 @@
   stdenv,
   fetchurl,
   perl,
-  gcc,
   ncurses5,
   ncurses6,
   gmp,
