@@ -10,12 +10,12 @@
 }:
 stdenv.mkDerivation rec {
   pname = "vdr-epgsearch";
-  version = "2.4.6";
+  version = "2.4.7";
 
   src = fetchFromGitHub {
     repo = "vdr-plugin-epgsearch";
     owner = "vdr-projects";
-    sha256 = "sha256-+csxlLBSIKiYIjgEPj0IUP8wZX9zuOM26cgA99uZ3EA=";
+    sha256 = "sha256-E7XcF5UjkSiCbsJqNkkewZFtY5j2mT6xGuYb3BFz8bM=";
     rev = "v${version}";
   };
 
