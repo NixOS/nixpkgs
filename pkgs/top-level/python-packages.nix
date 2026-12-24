@@ -18994,8 +18994,6 @@ self: super: with self; {
 
   schemdraw = callPackage ../development/python-modules/schemdraw { };
 
-  schiene = callPackage ../development/python-modules/schiene { };
-
   scholarly = callPackage ../development/python-modules/scholarly { };
 
   schwifty = callPackage ../development/python-modules/schwifty { };
