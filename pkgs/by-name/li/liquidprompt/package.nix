@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     tools/config-from-doc.sh --verbose > $out/share/doc/liquidprompt/liquidpromptrc-dist
 
     mkdir -p $out/share/liquidprompt
-    cp -a themes $out/share/liquidprompt/
+    cp -a themes templates $out/share/liquidprompt/
 
     mkdir -p $out/share/liquidprompt/contrib
     cp -a contrib/presets $out/share/liquidprompt/contrib/
