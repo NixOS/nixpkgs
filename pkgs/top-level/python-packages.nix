@@ -9893,8 +9893,6 @@ self: super: with self; {
 
   libpulse = callPackage ../development/python-modules/libpulse { };
 
-  libpurecool = callPackage ../development/python-modules/libpurecool { };
-
   libpwquality = lib.pipe pkgs.libpwquality [
     toPythonModule
     (
