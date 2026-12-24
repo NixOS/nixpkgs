@@ -33427,11 +33427,15 @@ with self;
 
   TemplateToolkit = buildPerlPackage {
     pname = "Template-Toolkit";
-    version = "3.106";
+    version = "3.107";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/T/TO/TODDR/Template-Toolkit-3.106.tar.gz";
-      hash = "sha256-x0dAUL6AIB8ftV8KVpucCrbBw/DOu9fmAb2ptARu7IU=";
+      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Template-Toolkit-3.107.tar.gz";
+      hash = "sha256-v2/SHAE5Zfy9hV3+slNLB063XkTguxoX//ecezgndfA=";
     };
+    preConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''
+      # The Linux sandbox forbids setting the setuid bit.
+      rm t/ttree_preserve_mode.t
+    '';
     doCheck = !stdenv.hostPlatform.isDarwin;
     propagatedBuildInputs = [ AppConfig ];
     buildInputs = [
