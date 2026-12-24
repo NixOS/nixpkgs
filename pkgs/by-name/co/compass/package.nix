@@ -2,13 +2,13 @@
   lib,
   bundlerEnv,
   bundlerUpdateScript,
-  ruby,
+  ruby_3_4,
 }:
 
 bundlerEnv {
   pname = "compass";
 
-  inherit ruby;
+  ruby = ruby_3_4;
   gemdir = ./.;
 
   passthru.updateScript = bundlerUpdateScript "compass";
