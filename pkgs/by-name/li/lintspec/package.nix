@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lintspec";
-  version = "0.20.0";
+  version = "0.21.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "beeb";
     repo = "lintspec";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sW18AZ7Bpjkp/pruJSD1Ap4xHGWNiCaMwn1mocPg1LU=";
+    hash = "sha256-RV8V49gxpIwwOWdhaxSv9GWPkoKiKUlz0LBrlItvzCs=";
   };
 
-  cargoHash = "sha256-Ndev37CKToKyHXexg2SkZIYqmkgoQMQq232r8ZrdaL8=";
+  cargoHash = "sha256-rJEp41TXJ6PeRu8Opf74WWdtzAZQ4uP820jZfczWlNk=";
   cargoBuildFlags = [
     "--package"
     "lintspec"
