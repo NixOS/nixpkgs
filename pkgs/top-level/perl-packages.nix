@@ -8269,10 +8269,10 @@ with self;
 
   CryptX = buildPerlPackage {
     pname = "CryptX";
-    version = "0.089";
+    version = "0.093";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.089.tar.gz";
-      hash = "sha256-8Od8few5ZxqFnzjfJdK/8wARvPVfLZ0PIMJrekR8n7Q=";
+      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.093.tar.gz";
+      hash = "sha256-SS5IjoU2aFyiVByAxO3gPrAjiFRt8chbeJWuoT78vlY=";
     };
     meta = {
       description = "Cryptographic toolkit";
