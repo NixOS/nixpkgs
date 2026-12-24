@@ -1,11 +1,13 @@
 {
   lib,
   bundlerApp,
+  ruby_3_4,
   bundlerUpdateScript,
 }:
 
 bundlerApp {
   pname = "riemann-tools";
+  ruby = ruby_3_4;
   gemdir = ./.;
   exes = [
     "riemann-apache-status"
