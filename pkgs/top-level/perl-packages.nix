@@ -38009,6 +38009,12 @@ with self;
       url = "mirror://cpan/authors/id/N/NE/NEZUMI/Unicode-LineBreak-2019.001.tar.gz";
       hash = "sha256-SGdi5MrN3Md7E5ifl5oCn4RjC4F15/7xeYnhV9S2MYo=";
     };
+    patches = [
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/U/Unicode-LineBreak/2019.001/CVE-2026-8594-r1.patch";
+        hash = "sha256-02FQ68oDtiP8E1Pg3FViK7f9eXTeGdGQqzGpmlWtwmM=";
+      })
+    ];
     propagatedBuildInputs = [ MIMECharset ];
     meta = {
       description = "UAX #14 Unicode Line Breaking Algorithm";
