@@ -23473,8 +23473,6 @@ self: super: with self; {
 
   zigpy = callPackage ../development/python-modules/zigpy { };
 
-  zigpy-cc = callPackage ../development/python-modules/zigpy-cc { };
-
   zigpy-deconz = callPackage ../development/python-modules/zigpy-deconz { };
 
   zigpy-xbee = callPackage ../development/python-modules/zigpy-xbee { };
