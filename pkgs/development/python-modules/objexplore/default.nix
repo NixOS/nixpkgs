@@ -9,7 +9,7 @@
   pandas,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "objexplore";
   version = "1.7.0";
   pyproject = true;
@@ -17,7 +17,7 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "kylepollina";
     repo = "objexplore";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-dd4ByjSKikYQuegM0VBECzq87Wi1a5IH3PS3AX4dxVQ=";
   };
 
@@ -52,6 +52,7 @@ buildPythonPackage rec {
 
   meta = {
     description = "Terminal UI to interactively inspect and explore Python objects";
+    changelog = "https://github.com/kylepollina/objexplore/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     homepage = "https://github.com/kylepollina/objexplore";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
@@ -59,4 +60,4 @@ buildPythonPackage rec {
       sigmanificient
     ];
   };
-}
+})
