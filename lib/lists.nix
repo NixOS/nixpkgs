@@ -1450,7 +1450,36 @@ rec {
       let
         rel = cmp (head a) (head b);
       in
-      if rel == 0 then compareLists cmp (tail a) (tail b) else rel;
+      if rel != 0 then
+        rel
+      else
+        let
+          lenA = length a;
+          lenB = length b;
+        in
+        if lenA == 1 then
+          if lenB == 1 then 0 else -1
+        else if lenB == 1 then
+          1
+        else
+          let
+            minLen = if lenA < lenB then lenA else lenB;
+            go =
+              i:
+              if i == minLen then
+                if lenA < lenB then
+                  -1
+                else if lenA > lenB then
+                  1
+                else
+                  0
+              else
+                let
+                  r = cmp (elemAt a i) (elemAt b i);
+                in
+                if r == 0 then go (i + 1) else r;
+          in
+          go 1;
 
   /**
     Sort list using "Natural sorting".
@@ -2135,7 +2164,7 @@ rec {
     mutuallyExclusive :: [a] -> [a] -> Bool
     ```
   */
-  mutuallyExclusive = a: b: length a == 0 || !(any (x: elem x a) b);
+  mutuallyExclusive = a: b: a == [ ] || !(any (x: elem x a) b);
 
   /**
     Concatenate all attributes of an attribute set.
