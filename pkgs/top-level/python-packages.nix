@@ -14942,8 +14942,6 @@ self: super: with self; {
 
   pyclibrary = callPackage ../development/python-modules/pyclibrary { };
 
-  pyclimacell = callPackage ../development/python-modules/pyclimacell { };
-
   pyclip = callPackage ../development/python-modules/pyclip { };
 
   pyclipper = callPackage ../development/python-modules/pyclipper { };
