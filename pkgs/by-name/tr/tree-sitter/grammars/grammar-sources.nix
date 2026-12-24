@@ -1022,10 +1022,10 @@
   };
 
   glimmer-typescript = {
-    version = "0-unstable-2025-04-01";
+    version = "0.3.1-unstable-2026-12-16";
     url = "github:ember-tooling/tree-sitter-glimmer-typescript";
-    rev = "12d98944c1d5077b957cbdb90d663a7c4d50118c";
-    hash = "sha256-3cJI6vcbU62kUIhphprNeAl9RyY9TThrzVeArdLfxnI=";
+    rev = "d4485f6d69392428cd8bbb4cbc035ddea5520ad5";
+    hash = "sha256-/Iy+nWYtiSXhwZBL1RD1eqYFyTvA0M4MxC3DCzDZVsw=";
     meta.license = lib.licenses.mit;
   };
 
