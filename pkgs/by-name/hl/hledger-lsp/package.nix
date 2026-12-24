@@ -8,7 +8,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "hledger-lsp";
-  version = "0.4.2";
+  version = "0.4.5";
 
   __structuredAttrs = true;
 
@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
     owner = "juev";
     repo = "hledger-lsp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Dc/b9ehUJSLAPiJm8rmuzagiekb3b/wfH+plOPfLBko=";
+    hash = "sha256-JpOY6ZkEUJZo67G8Cp9fYs4Ue0MATwmfCGNo5ai3Hns=";
   };
 
   vendorHash = "sha256-imF6wCMC+5J94TQjZU0SXOwlw5SR/EB60GeYVS3O/iA=";
