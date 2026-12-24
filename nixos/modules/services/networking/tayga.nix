@@ -233,6 +233,7 @@ in
       virtualType = "tun";
       virtualOwner = null;
       virtualGroup = config.users.groups.tayga-tun.name;
+      virtualMultiQueue = true;
       ipv4 = {
         addresses = [
           {
@@ -264,7 +265,7 @@ in
       wantedBy = [ "multi-user.target" ];
       after = [ "network.target" ];
 
-      reloadTriggers = [ configFile ];
+      restartTriggers = [ configFile ];
       serviceConfig = {
         ExecStart = "${cfg.package}/bin/tayga -d --nodetach --config /etc/tayga.conf";
         ExecReload = "${pkgs.coreutils}/bin/kill -SIGHUP $MAINPID";

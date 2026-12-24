@@ -148,6 +148,11 @@
           wkpf-strict = false;
         };
       };
+      specialisation.changed-map.configuration = {
+        services.tayga.settings.map = lib.mkForce {
+          "192.0.2.43" = "2001:db8::2";
+        };
+      };
       environment.systemPackages = [ pkgs.tcpdump ];
     };
 
@@ -221,6 +226,11 @@
             "self"
           ];
           wkpf-strict = false;
+        };
+      };
+      specialisation.changed-map.configuration = {
+        services.tayga.settings.map = lib.mkForce {
+          "192.0.2.43" = "2001:db8::2";
         };
       };
       environment.systemPackages = [ pkgs.tcpdump ];
@@ -298,6 +308,12 @@
 
       with subtest("Test ICMP and show a traceroute client -> server"):
         client.wait_until_succeeds("mtr --show-ips --report-wide 64:ff9b::100.64.0.2 >&2")
+
+      with subtest("Changed settings are applied on switch"):
+        server.fail("ping -c 1 -W 2 192.0.2.43 >&2")
+        router.succeed("/run/current-system/specialisation/changed-map/bin/switch-to-configuration test >&2")
+        router.wait_for_unit("tayga.service")
+        server.wait_until_succeeds("ping -c 3 192.0.2.43 >&2", timeout=60)
 
       router.log(router.execute("systemd-analyze security tayga.service")[1])
       router.shutdown()
