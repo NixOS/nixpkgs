@@ -18117,11 +18117,21 @@ with self;
 
   IOSocketSSL = buildPerlPackage {
     pname = "IO-Socket-SSL";
-    version = "2.083";
+    version = "2.099";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SU/SULLR/IO-Socket-SSL-2.083.tar.gz";
-      hash = "sha256-kE7yh2VECpfYqaDfWX+MPX88sKBT0bCCwQvtA7yAIGk=";
+      url = "mirror://cpan/authors/id/S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz";
+      hash = "sha256-oL6AD/SFKxVn7lUA53JBetejYKv/gMAbW4dcFdRL6DI=";
     };
+    patches = [
+      (fetchpatch {
+        url = "https://github.com/noxxi/p5-io-socket-ssl/commit/6e756466cd7005bcdb2e0e18eb140f33a2355c78.patch";
+        hash = "sha256-WGBsOJSa76HJs7ZYG1px1Nv31hVfPJVf7mhE24VY/oo=";
+      })
+      (fetchpatch {
+        url = "https://github.com/noxxi/p5-io-socket-ssl/commit/6182228f8fefc4edecd0caa9e60980ff42355a47.patch";
+        hash = "sha256-OPHKIZHTT6TVnF01yb4cE7fmFX6gnUvx/0nlQjjftFU=";
+      })
+    ];
     propagatedBuildInputs = [
       MozillaCA
       NetSSLeay
@@ -18131,7 +18141,7 @@ with self;
       substituteInPlace lib/IO/Socket/SSL.pm \
         --replace "\$openssldir/cert.pem" "/etc/ssl/certs/ca-certificates.crt"
     '';
-    doCheck = false; # tries to connect to facebook.com etc.
+    env.NO_NETWORK_TESTING = 1;
     meta = {
       description = "Nearly transparent SSL encapsulation for IO::Socket::INET";
       homepage = "https://github.com/noxxi/p5-io-socket-ssl";
