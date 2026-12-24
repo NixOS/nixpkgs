@@ -8263,8 +8263,6 @@ self: super: with self; {
 
   hydra-joblib-launcher = callPackage ../development/python-modules/hydra-joblib-launcher { };
 
-  hydrawiser = callPackage ../development/python-modules/hydrawiser { };
-
   hydrogram = callPackage ../development/python-modules/hydrogram { };
 
   hydropeak-opendata = callPackage ../development/python-modules/hydropeak-opendata { };
