@@ -33,8 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace source/mididevices/music_fluidsynth_mididevice.cpp \
-      --replace-fail "/usr/share/sounds/sf2" "${soundfont-fluid}/share/soundfonts" \
-      --replace-fail "FluidR3_GM.sf2" "FluidR3_GM2-2.sf2"
+      --replace-fail "/usr/share/sounds/sf2" "${soundfont-fluid}/share/soundfonts"
   '';
 
   nativeBuildInputs = [
