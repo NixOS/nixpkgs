@@ -15,6 +15,7 @@ let
     elemAt
     extends
     filter
+    findFirst
     flatten
     functionArgs
     head
@@ -274,10 +275,10 @@ rec {
         autoArgs: fn: args: fargs: unpassedArgs:
         let
           # The first missing arg
-          arg = head (
+          arg = findFirst (name: !fargs.${name}) (throw "callPackageWith: internal error: no missing arg") (
             # Filter out the default args. We did a similar computation in the
             # happy path, but we're okay recomputing it in an error case
-            filter (name: !fargs.${name}) (attrNames unpassedArgs)
+            attrNames unpassedArgs
           );
           # Get a list of suggested argument names for a given missing one
           getSuggestions =
