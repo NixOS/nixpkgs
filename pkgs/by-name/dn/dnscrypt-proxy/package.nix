@@ -1,14 +1,16 @@
 {
   lib,
-  buildGo127Module,
+  buildGoModule,
   fetchFromGitHub,
   fetchpatch,
   nixosTests,
 }:
 
-buildGo127Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "dnscrypt-proxy";
-  version = "2.1.20";
+  version = "2.1.22";
+
+  __darwinAllowLocalNetworking = true;
 
   vendorHash = null;
 
@@ -16,13 +18,13 @@ buildGo127Module (finalAttrs: {
     owner = "DNSCrypt";
     repo = "dnscrypt-proxy";
     rev = finalAttrs.version;
-    hash = "sha256-mNOtMC5GXIE/SSPNyuEBbXQvYj4vvVAc83cQ2jeT978=";
+    hash = "sha256-3iW+DVsd4/BtahRaUsSJF9xEH6kPvxXxT6cPrwupUA4=";
   };
 
   patches = [
     (fetchpatch {
-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/dnscrypt-proxy/-/raw/main/0001-Make-configuration-file-hierarchy-compliant.patch";
-      hash = "sha256-DDHDEd812ko7qYgu0zTn4toek9KZRVQEarxZIe1Mrcg=";
+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/dnscrypt-proxy/-/raw/0589dd15bbc273b4f3340a9d4fa723dfa4b762f6/0001-Make-configuration-file-hierarchy-compliant.patch";
+      hash = "sha256-acq1U6weRDgn5l4nfnOMWjlOBV0d80Dk07J9lQKpG0w=";
     })
   ];
 
@@ -34,8 +36,8 @@ buildGo127Module (finalAttrs: {
   passthru.tests = { inherit (nixosTests) dnscrypt-proxy; };
 
   meta = {
+    changelog = "https://github.com/DNSCrypt/dnscrypt-proxy/blob/${finalAttrs.version}/ChangeLog";
     description = "Tool that provides secure DNS resolution";
-
     license = lib.licenses.isc;
     homepage = "https://dnscrypt.info/";
     maintainers = with lib.maintainers; [
@@ -44,6 +46,6 @@ buildGo127Module (finalAttrs: {
       waynr
     ];
     mainProgram = "dnscrypt-proxy";
-    platforms = with lib.platforms; unix;
+    platforms = lib.platforms.unix;
   };
 })
