@@ -86,6 +86,7 @@ mapAliases {
   aiohttp-session = throw "'aiohttp-session' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   aiohttp-wsgi = throw "'aiohttp-wsgi' was removed because 'homematicip' no longer depends on it"; # added 2026-12-24
   aioinflux = throw "'aioinflux' was removed because it is abandoned upstream. For InfluxDB v2+ support, please use the official Python client library"; # Added 2026-01-15
+  aiolifx-connection = throw "'aiolifx-connection' was removed because Home Assistant now uses 'lifx-async'"; # added 2026-12-24
   aiopowerwall = throw "'aiopowerwall' was removed because Home Assistant no longer uses it"; # added 2026-12-07
   aioquic_1_2 = throw "'aioquic_1_2' has been removed because mitmproxy upgraded to a newer version."; # Added 2026-12-18
   aiosasl = throw "'aiosasl' was removed because it is abandoned upstream and does not work on modern Python versions."; # Added 2026-06-28
