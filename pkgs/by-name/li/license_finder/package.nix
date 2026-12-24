@@ -2,13 +2,13 @@
   lib,
   bundlerEnv,
   bundlerUpdateScript,
-  ruby,
+  ruby_3_4,
 }:
 
 bundlerEnv {
   pname = "license_finder";
 
-  inherit ruby;
+  ruby = ruby_3_4;
   gemdir = ./.;
 
   passthru.updateScript = bundlerUpdateScript "license_finder";
