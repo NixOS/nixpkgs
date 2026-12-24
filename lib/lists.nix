@@ -2074,7 +2074,13 @@ rec {
 
     :::
   */
-  allUnique = list: (length (unique list) == length list);
+  allUnique =
+    list:
+    if builtins.all builtins.isString list then
+      length (builtins.attrNames (builtins.groupBy builtins.unsafeDiscardStringContext list))
+      == length list
+    else
+      length (unique list) == length list;
 
   /**
     Intersects list `list1` and another list (`list2`).
