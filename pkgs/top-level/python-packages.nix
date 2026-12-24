@@ -6261,8 +6261,6 @@ self: super: with self; {
 
   fireflyalgorithm = callPackage ../development/python-modules/fireflyalgorithm { };
 
-  firetv = callPackage ../development/python-modules/firetv { };
-
   fireworks-ai = callPackage ../development/python-modules/fireworks-ai { };
 
   first = callPackage ../development/python-modules/first { };
