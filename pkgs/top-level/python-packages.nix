@@ -16070,8 +16070,6 @@ self: super: with self; {
 
   pyopenweathermap = callPackage ../development/python-modules/pyopenweathermap { };
 
-  pyopnsense = callPackage ../development/python-modules/pyopnsense { };
-
   pyoppleio = callPackage ../development/python-modules/pyoppleio { };
 
   pyoppleio-legacy = callPackage ../development/python-modules/pyoppleio-legacy { };
