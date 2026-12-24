@@ -18912,8 +18912,6 @@ self: super: with self; {
 
   samsung-exlink = callPackage ../development/python-modules/samsung-exlink { };
 
-  samsungctl = callPackage ../development/python-modules/samsungctl { };
-
   samsungtvws = callPackage ../development/python-modules/samsungtvws { };
 
   saneyaml = callPackage ../development/python-modules/saneyaml { };
