@@ -3022,10 +3022,10 @@ with self;
 
   CacheCache = buildPerlPackage {
     pname = "Cache-Cache";
-    version = "1.08";
+    version = "2.00";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Cache-Cache-1.08.tar.gz";
-      hash = "sha256-0sf9Xbpd0BC32JI1FokLtsz2tfGIzLafNcsP1sAx0eg=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Cache-Cache-2.00.tar.gz";
+      hash = "sha256-5yyA0hlMoPTaQB9bX28uXePdhzjEIr224cPBQqK47gc=";
     };
     propagatedBuildInputs = [
       DigestSHA1
