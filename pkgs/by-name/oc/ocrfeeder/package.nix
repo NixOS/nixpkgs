@@ -21,7 +21,7 @@ let
   pythonEnv = python3.withPackages (
     ps: with ps; [
       pyenchant
-      sane
+      python-sane
       pillow
       reportlab
       odfpy

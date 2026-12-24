@@ -4,21 +4,18 @@
   fetchFromGitHub,
   meson,
   ninja,
+  testers,
 }:
 
-let
-  name = "liblc3";
+stdenv.mkDerivation (finalAttrs: {
+  pname = "liblc3";
   version = "1.1.3";
-in
-stdenv.mkDerivation {
-  pname = name;
-  version = version;
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "liblc3";
-    rev = "v${version}";
-    sha256 = "sha256-4KsvCQ1JZaj0yCT7En7ZcNk0rA8LyDwwcSga2IoVd6A=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-4KsvCQ1JZaj0yCT7En7ZcNk0rA8LyDwwcSga2IoVd6A=";
   };
 
   outputs = [
@@ -31,11 +28,17 @@ stdenv.mkDerivation {
     ninja
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "LC3 (Low Complexity Communication Codec) is an efficient low latency audio codec";
     homepage = "https://github.com/google/liblc3";
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ jansol ];
+    pkgConfigModules = [ "lc3" ];
   };
-}
+})

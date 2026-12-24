@@ -5,7 +5,7 @@
   fetchFromGitHub,
   httpx,
   libiconv,
-  nettle,
+  nettle_3,
   pcsclite,
   pkg-config,
   pytestCheckHook,
@@ -47,7 +47,7 @@ buildPythonPackage rec {
   ]);
 
   buildInputs = [
-    nettle
+    nettle_3 # needed for sequoia-openpgp crate, which uses nettle backend by default and does not yet support nettle 4.x
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ pcsclite ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [

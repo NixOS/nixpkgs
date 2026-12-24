@@ -4,7 +4,7 @@
   fetchFromGitLab,
   pkg-config,
   makeWrapper,
-  nettle,
+  nettle_3,
   openssl,
   sqlite,
   gnupg,
@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    nettle
+    nettle_3
     openssl
     sqlite
   ];

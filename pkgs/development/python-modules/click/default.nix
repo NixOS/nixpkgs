@@ -16,7 +16,7 @@
   magic-wormhole,
   mitmproxy,
   typer,
-  flit-core,
+  flit-core_3,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-dG59ZMxp+jV0CT10mZaX4p8lWR7WmIn5WyrBkEnIj4I=";
   };
 
-  build-system = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
@@ -77,7 +77,9 @@ buildPythonPackage (finalAttrs: {
   };
 
   meta = {
-    changelog = "https://github.com/pallets/click/blob/${finalAttrs.version}/CHANGES.rst";
+    changelog = "https://click.palletsprojects.com/en/stable/changes/#version-${
+      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
+    }";
     homepage = "https://click.palletsprojects.com/";
     description = "Create beautiful command line interfaces in Python";
     longDescription = ''

@@ -34,14 +34,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "atril";
-  version = "1.28.8";
+  version = "1.28.10";
 
   src = fetchFromGitHub {
     owner = "mate-desktop";
     repo = "atril";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-NvKiYL7kSNDNCp4SW+2eQjrOObvOCYRG6WuElgZplqQ=";
+    hash = "sha256-qpywdNiwfasw8rrqtuBV7x/XTbEvztAGGUpHax1fajc=";
   };
 
   nativeBuildInputs = [

@@ -1,0 +1,64 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 3791ccea..8fc1bd76 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1015,8 +1015,12 @@ else ()
+         "$<IF:$<TARGET_EXISTS:SDL3::SDL3>,SDL3::SDL3,SDL3::SDL3-static>"
+     )
+     find_package(Ogg CONFIG REQUIRED)
+-    find_package(Vorbis CONFIG REQUIRED)
+-    find_package(Opus CONFIG REQUIRED)
++    pkg_check_modules(vorbis REQUIRED IMPORTED_TARGET GLOBAL vorbis)
++    pkg_check_modules(vorbisfile REQUIRED IMPORTED_TARGET GLOBAL vorbisfile)
++    add_library(Vorbis::vorbis ALIAS PkgConfig::vorbis)
++    add_library(Vorbis::vorbisfile ALIAS PkgConfig::vorbisfile)
++    pkg_check_modules(opus REQUIRED IMPORTED_TARGET GLOBAL opus)
++    add_library(Opus::opus ALIAS PkgConfig::opus)
+     find_package(WebP CONFIG REQUIRED)
+ 
+     list(APPEND Impacto_Libs
+@@ -1046,14 +1050,14 @@ list(APPEND Impacto_Include_Dirs ${WebP_INCLUDE_DIRS})
+ 
+ find_package(fmt CONFIG REQUIRED)
+ find_package(glm CONFIG REQUIRED)
+-find_package(Boost REQUIRED COMPONENTS circular_buffer)
++find_package(Boost REQUIRED)
+ find_package(pugixml CONFIG REQUIRED)
+ find_package(unordered_dense CONFIG REQUIRED)
+ find_package(readerwriterqueue CONFIG REQUIRED)
+ find_package(concurrentqueue CONFIG REQUIRED)
+ find_package(utf8cpp CONFIG REQUIRED)
+ find_package(toml11 CONFIG REQUIRED)
+-find_package(Freetype CONFIG REQUIRED)
++find_package(Freetype REQUIRED)
+ find_package(harfbuzz CONFIG REQUIRED)
+ 
+ list(APPEND Impacto_Libs
+@@ -1066,7 +1070,7 @@ list(APPEND Impacto_Libs
+         utf8cpp::utf8cpp
+         concurrentqueue::concurrentqueue
+         readerwriterqueue::readerwriterqueue
+-        Boost::circular_buffer
++        Boost::headers
+         toml11::toml11
+         Freetype::Freetype
+         harfbuzz::harfbuzz
+@@ -1230,7 +1234,8 @@ if (NOT DEFINED IMPACTO_DISABLE_FFMPEG)
+     )
+ 
+ 
+-    find_package(FFMPEG REQUIRED)
++    pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET libavcodec libavformat libavutil libswresample libswscale)
++    set(FFMPEG_LIBRARIES PkgConfig::FFMPEG)
+     list(APPEND Impacto_Include_Dirs ${FFMPEG_INCLUDE_DIRS})
+     list(APPEND Impacto_Libs ${FFMPEG_LIBRARIES})
+ 
+@@ -1521,8 +1526,6 @@ else()
+ 
+     LIST(APPEND post_exclude_regexes "^/lib" "^/usr" "^/bin" "libvulkan\\.so(\\..*)?")
+     install(TARGETS impacto atrac9
+-        RUNTIME_DEPENDENCIES
+-        POST_EXCLUDE_REGEXES ${post_exclude_regexes}
+         RUNTIME DESTINATION .
+         LIBRARY DESTINATION ./lib
+         FRAMEWORK DESTINATION ./lib
