@@ -4162,7 +4162,7 @@ with pkgs;
   bundlerApp = callPackage ../development/ruby-modules/bundler-app { };
   bundlerUpdateScript = callPackage ../development/ruby-modules/bundler-update-script { };
 
-  solargraph = rubyPackages.solargraph;
+  solargraph = rubyPackages_3_4.solargraph;
 
   inherit
     (callPackage ../development/interpreters/ruby {
