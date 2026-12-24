@@ -63,6 +63,7 @@ let
     "riscv64-linux"
     "s390-linux"
     "s390x-linux"
+    "sparc64-linux"
 
     # MMIXware
     "mmix-mmixware"
