@@ -3,6 +3,8 @@
   stdenv,
   fetchFromGitHub,
   gitUpdater,
+  installShellFiles,
+  python3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -18,8 +20,25 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
+  nativeBuildInputs = [
+    installShellFiles
+    (python3.withPackages (ps: [
+      ps.sphinx
+      ps.sphinx-rtd-theme
+      ps.sphinxcontrib-spelling
+    ]))
+  ];
+
   postPatch = ''
     patchShebangs tools/*.sh
+  '';
+
+  buildPhase = ''
+    runHook preBuild
+
+    make -C docs man
+
+    runHook postBuild
   '';
 
   installPhase = ''
@@ -41,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
 
     mkdir -p $out/share/liquidprompt/contrib
     cp -a contrib/presets $out/share/liquidprompt/contrib/
+
+    installManPage docs/_build/man/liquidprompt.{3,5,7}
 
     runHook postInstall
   '';
