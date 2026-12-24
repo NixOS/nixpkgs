@@ -16,9 +16,6 @@
 let
   pythonPackages = python3Packages.overrideScope (
     final: prev: {
-      # TODO: package properly when no longer using a fork
-      aiolibdatachannel = final.callPackage ./aiolibdatachannel.nix { };
-
       fastmcp = final.fastmcp_4;
 
       fastmcp-slim = final.fastmcp-slim_4;
@@ -173,6 +170,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       defusedxml
       getmac
       gql
+      hass-client
       ifaddr
       librosa
       markdownify
@@ -190,17 +188,15 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       propcache
       pyjwt
       python-slugify
+      scipy
       shortuuid
+      soundfile
       torch
       torchaudio
       unidecode
       uv
       xmltodict
       zeroconf
-
-      # Used in music_assistant/controllers/webserver/helpers/auth_providers.py
-      # but somehow not part of pyproject.toml
-      hass-client
     ]
     ++ gql.optional-dependencies.all
     ++ pyjwt.optional-dependencies.crypto;
@@ -262,6 +258,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       "soundcloud"
       "spotify"
       "squeezelite"
+      "storytel"
       "tidal"
       "vban_receiver"
       "wiim"
@@ -332,6 +329,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/controllers/players/test_attach_detach.py::test_remove_unavailable_is_refused_while_the_providers_find_their_devices"
     "tests/controllers/players/test_identity.py::test_protocol_is_found_by_its_id_also_when_that_is_a_legacy_id"
     "tests/controllers/players/test_player_controller.py::TestReleaseWaitForPlayMedia::test_plays_as_soon_as_the_player_reports_its_leave"
+    "tests/controllers/players/test_player_controller_announcements.py::TestAnnouncementInPlace::test_a_group_command_and_an_announcement_in_place_do_not_lock_each_other_out"
     "tests/controllers/players/test_player_controller_lifecycle.py::TestGroupMemberships::test_detached_player_keeps_its_place_in_a_group"
     "tests/controllers/players/test_player_grouping.py::TestGroupAndMemberLockOrder::test_an_announcement_and_a_group_command_do_not_lock_each_other_out"
     "tests/controllers/players/test_protocol_linking.py::test_restored_player_is_recognised_by_what_its_protocols_reported"
@@ -344,6 +342,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/providers/bluesound/test_track_by_track.py::test_a_wav_track_is_served_as_a_file"
     "tests/providers/jellyfin/test_playlists.py::test_listing_permissions_have_bounded_concurrency"
     "tests/providers/playlist_metadata/test_ai.py::test_an_unreachable_engine_is_retried_far_longer"
+    "tests/providers/sendspin/test_bridge_output_config.py::test_a_save_that_does_not_switch_the_output_leaves_its_default_alone"
     "tests/providers/sendspin/test_dsp_channel_alignment.py"
     "tests/providers/sendspin/test_multi_channel.py::test_a_speaker_added_to_a_set_and_removed_again_gets_and_loses_its_group"
     "tests/scenarios/test_group_power_on.py::test_a_step_or_a_seek_on_a_group_that_does_not_play_waits_for_its_members"

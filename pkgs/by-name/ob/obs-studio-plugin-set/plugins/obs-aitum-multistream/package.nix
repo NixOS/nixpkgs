@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-aitum-multistream";
-  version = "1.0.10";
+  version = "1.1.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Aitum";
     repo = "obs-aitum-multistream";
     tag = finalAttrs.version;
-    hash = "sha256-XCJNjfHn2q1GSFi/7ENwuNvwvRPNh0lU2O2v2fbuiDs=";
+    hash = "sha256-M6fxgADAaOYy6HA5iOLEPJ+J9ihYd2IeEP+FhzgD1wk=";
   };
 
   nativeBuildInputs = [ cmake ];

@@ -3,7 +3,6 @@
   buildPythonPackage,
   cmake,
   fetchFromGitHub,
-  music-assistant,
   nanobind,
   ninja,
   openssl,
@@ -13,24 +12,22 @@
   setuptools-scm,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   pname = "aiolibdatachannel";
-  version = "2026.5.22-unstable-2026-07-23";
+  version = "2026.12.20";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "music-assistant";
+    owner = "social-home-io";
     repo = "aiolibdatachannel";
-    # feat/certpem-testdrive branch
-    rev = "950e7f0fef33000e701bae48e4872913cebbcc9a";
+    tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-y9tnlAQK+BAfXxy7sdNpxA5jOukMw+XkYEwPBj0JZC4=";
+    hash = "sha256-/UL5QYToZDkCnIndIo4WPVSWekSMpbOFhe1iSFsvPdA=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail 'setuptools-scm>=8,<9' 'setuptools-scm>=8' \
-      --replace-fail 'dynamic = ["version"]' 'version = "2026.5.22"'
+      --replace-fail 'setuptools-scm>=8,<9' 'setuptools-scm>=8'
   '';
 
   env.AIOLIB_REQUIRE_NATIVE = "1";
@@ -65,16 +62,20 @@ buildPythonPackage {
   disabledTestPaths = [
     # require local networking
     "tests/test_async_iterators.py::test_ice_candidates_terminates_on_gathering_complete"
+    "tests/test_callback_registration_deadlock.py::test_reregistering_callbacks_on_open_channel_does_not_deadlock"
     "tests/test_events.py::test_events_emits_expected_types_during_gathering"
     "tests/test_loopback.py::test_loopback_datachannel"
+    "tests/test_loopback.py::test_send_after_drain_below_threshold_does_not_hang"
+    "tests/test_loopback.py::test_send_input_types_round_trip"
+    "tests/test_persistent_certificate.py::test_supplied_certificate_is_used_for_the_connection"
   ];
 
   pythonImportsCheck = [ "aiolibdatachannel" ];
 
   meta = {
     description = "asyncio-friendly Python wrapper for libdatachannel (WebRTC Data Channels)";
-    homepage = "https://github.com/music-assistant/aiolibdatachannel/tree/feat/certpem-testdrive";
+    homepage = "https://github.com/social-home-io/aiolibdatachannel";
     license = lib.licenses.mpl20;
-    inherit (music-assistant.meta) maintainers;
+    maintainers = with lib.maintainers; [ SuperSandro2000 ];
   };
-}
+})
