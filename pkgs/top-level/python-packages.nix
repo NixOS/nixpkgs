@@ -19536,8 +19536,6 @@ self: super: with self; {
 
   skrl = callPackage ../development/python-modules/skrl { };
 
-  skybellpy = callPackage ../development/python-modules/skybellpy { };
-
   skyboxremote = callPackage ../development/python-modules/skyboxremote { };
 
   skyfield = callPackage ../development/python-modules/skyfield { };
