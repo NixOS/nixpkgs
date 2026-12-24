@@ -33,10 +33,10 @@ let
     concatStringsSep
     const
     elem
+    elemAt
     escape
     filter
     flatten
-    foldl
     functionArgs # Note: not the builtin; considers `__functor` in attrsets.
     gvariant
     hasInfix
@@ -446,9 +446,25 @@ rec {
           namesToRewrite = filter (
             name: isAttrs attrs.${name} && any isNonDrvAttrs (attrValues attrs.${name})
           ) (attrNames attrs);
-          attrsToRewrite = genAttrs namesToRewrite (name: attrs.${name});
         in
-        foldl recursiveUpdate (removeAttrs attrs namesToRewrite) (recurse [ ] attrsToRewrite);
+        if namesToRewrite == [ ] then
+          attrs
+        else
+          let
+            attrsToRewrite = genAttrs namesToRewrite (name: attrs.${name});
+            rewrittenList = recurse [ ] attrsToRewrite;
+            mergeTree =
+              start: end:
+              if end - start == 1 then
+                elemAt rewrittenList start
+              else
+                let
+                  mid = (start + end) / 2;
+                in
+                recursiveUpdate (mergeTree start mid) (mergeTree mid end);
+            base = removeAttrs attrs namesToRewrite;
+          in
+          if rewrittenList == [ ] then base else recursiveUpdate base (mergeTree 0 (length rewrittenList));
 
       toINI_ = toINI { inherit mkKeyValue mkSectionName; };
     in
