@@ -7,16 +7,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "perplexity-mcp";
-  version = "0-unstable-2026-12-12";
+  version = "0-unstable-2026-12-22";
 
   src = fetchFromGitHub {
     owner = "perplexityai";
     repo = "modelcontextprotocol";
-    rev = "6986216d51d2028f34625cf65055e04f0d5e7096";
-    hash = "sha256-nGuKYbqXPKwvhY2VNxIco3+IVdwIvF1zGa8H8Jqf5Q0=";
+    rev = "9d0b780b66126195eae88c7faac497df422721b1";
+    hash = "sha256-IyPEq4dECGEf3FhDPQLizTmydx0Krv3A7RQb+JiL5tI=";
   };
 
-  npmDepsHash = "sha256-o/IQAIPrvprH+DIsoPZklXdWs6oPh0lQbidJJUddunc=";
+  npmDepsHash = "sha256-h9RBNYvIckD2Ya0XDcjlfawL8CHIypzpzpw6Pt18+7w=";
 
   passthru = {
     updateScript = nix-update-script {
