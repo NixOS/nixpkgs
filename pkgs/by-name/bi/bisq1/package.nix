@@ -10,10 +10,13 @@
   zulu21,
   dpkg,
   zip,
+  unzip,
   xz,
   gnupg,
   coreutils,
   tor,
+  pkgsStatic,
+  torsocks,
 
   # Native libraries required by the JavaFX natives that Bisq extracts from its bundled
   # javafx-graphics jar into ~/.openjfx/cache at runtime. Those .so files are
@@ -78,6 +81,7 @@ let
   bisq-launcher =
     args:
     writeShellScript "bisq-launcher" ''
+      rm -f "$HOME/.local/share/Bisq/btc_mainnet/tor/version"
       exec "${lib.getExe jdk}" \
         ${bisqJvmArgs} \
         ${nixpkgsJvmArgs} \
@@ -125,6 +129,22 @@ let
     libxxf86vm
     stdenv.cc.cc
   ];
+
+  staticTor =
+    (pkgsStatic.tor.override {
+      # There is no version of systemd libraries for *-unknown-linux-musl (what pkgsStatic uses).
+      systemdLibs = null;
+      # Bisq doen't use torsocks but the Tor package needs it to complete the build.
+      inherit torsocks;
+    }).overrideAttrs
+      (old: {
+        # Set all these options to force a truly static Tor binary
+        env = removeAttrs (old.env or { }) [ "NIX_CFLAGS_LINK" ];
+        LDFLAGS = (old.LDFLAGS or "") + " -static";
+
+        # Don't run the Tor test suite.
+        doCheck = false;
+      });
 in
 stdenv.mkDerivation (finalAttrs: {
   inherit version;
@@ -170,6 +190,7 @@ stdenv.mkDerivation (finalAttrs: {
     imagemagick
     makeBinaryWrapper
     zip
+    unzip
     xz
     gnupg
   ];
@@ -207,16 +228,22 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   buildPhase = ''
+    # Replace the embedded Tor binary with the Tor binary from Nixpkgs.
     runHook preBuild
 
-    # Replace the Tor binary bundled in tor-binary-linux64-*.jar
-    # (native/linux/x64/tor.tar.xz) with the Tor binary from Nixpkgs. The
-    # bundled tor is a dynamically-linked ELF expecting the
-    # /lib64/ld-linux-x86-64.so.2 interpreter, which does not exist on NixOS.
-    makeWrapper ${lib.getExe' tor "tor"} ./tor
-    mkdir -p native/linux/x64
-    tar -cf - ./tor | xz > native/linux/x64/tor.tar.xz
-    zip opt/bisq/lib/app/tor-binary-linux64-*.jar native/linux/x64/tor.tar.xz >/dev/null
+    # Match tor-[version].jar paths.
+    torJar=$(echo $PWD/opt/bisq/lib/app/tor-[0-9]*.jar)
+    unzip -p "$torJar" tor.zip > tor.zip
+
+    # Tor runs inside a sandbox so we have to copy it into the allowed paths,
+    # not makeWrapper which links to the nix store.
+    cp ${lib.getExe' staticTor "tor"} ./tor
+    # To make the build deterministic, use -X and set times to date epoch with zip.
+    touch -d "@$SOURCE_DATE_EPOCH" tor
+    zip -d tor.zip 'lib*.so*'
+    zip -X tor.zip tor
+    touch -d "@$SOURCE_DATE_EPOCH" tor.zip
+    zip -X "$torJar" tor.zip
 
     runHook postBuild
   '';
@@ -255,7 +282,10 @@ stdenv.mkDerivation (finalAttrs: {
       binaryNativeCode
     ];
     license = lib.licenses.agpl3Only;
-    maintainers = with lib.maintainers; [ pmw ];
+    maintainers = with lib.maintainers; [
+      pmw
+      alorans
+    ];
     platforms = [
       "x86_64-linux"
     ];
