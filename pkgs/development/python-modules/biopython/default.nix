@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "biopython";
-  version = "1.88";
+  version = "1.89";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-mqoxwL2k0Fn3su4Av9tcu3Ot4wV6pLc3p8wBhwkdBxo=";
+    hash = "sha256-0cviE24UyrZ4ronUdliT3RVaAlDcO7C0LdpaMhQYKCA=";
   };
 
   build-system = [ setuptools ];
