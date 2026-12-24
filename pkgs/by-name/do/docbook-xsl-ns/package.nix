@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
   version = "1.79.2";
 
   src = fetchurl {
-    url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release/${finalAttrs.version}/docbook-xsl${suffix}-${finalAttrs.version}.tar.bz2";
-    sha256 = "0wd33z41kdsybyx3ay21w6bdlmgpd9kyn3mr5y520lsf8km28r9i";
+    url = "https://github.com/docbook/xslt10-stylesheets/releases/download/release/${finalAttrs.version}/docbook-xsl-${finalAttrs.version}.tar.bz2";
+    hash = "sha256-MWUk6kROUyCKL7kO62dq91XaluFBeDW6X163Gcgfo3E=";
   };
 
   patches = [
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/docbook/xslt10-stylesheets/pull/37
     (fetchpatch {
       url = "https://src.fedoraproject.org/rpms/docbook-style-xsl/raw/e3ae7a97ed1d185594dd35954e1a02196afb205a/f/docbook-style-xsl-non-recursive-string-subst.patch";
-      sha256 = "0lrjjg5kpwwmbhkxzz6i5zmimb6lsvrrdhzc2qgjmb3r6jnsmii3";
+      hash = "sha256-I8aqrTR5rCofFuzDlvPW1Kwa6y/R/N8nXJXzO8uTMlM=";
       stripLen = "1";
     })
 
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     # https://sourceforge.net/p/docbook/bugs/1385/
     (fetchpatch {
       url = "https://github.com/docbook/xslt10-stylesheets/commit/07631601e6602bc49b8eac3aab9d2b35968d3e7a.patch";
-      sha256 = "0igfhcr6hzcydqsnjsd181h5yl3drjnrwdmxcybr236m8255vkq3";
+      hash = "sha256-A89dikDVDJGXZ702nq3MbVBfYEChaWk1bp59aDKD7kU=";
       stripLen = "1";
     })
 
@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
   dontBuild = true;
 
   installPhase = ''
-    dst=$out/share/xml/${finalAttrs.pname}
+    dst=$out/share/xml/docbook-xsl-ns
     mkdir -p $dst
     rm -rf RELEASE* README* INSTALL TODO NEWS* BUGS install.sh tools Makefile tests extensions webhelp
     mv * $dst/
@@ -71,12 +71,12 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $dst $out/xml/xsl/docbook
 
     # More backwards compatibility
-    ln -s $dst $out/share/xml/docbook-xsl${legacySuffix}
+    ln -s $dst $out/share/xml/docbook-xsl-ns
   '';
 
   passthru.dbtoepub = writeScriptBin "dbtoepub" ''
     #!${bash}/bin/bash
-    exec -a dbtoepub ${ruby}/bin/ruby ${finalAttrs.finalPackage}/share/xml/${finalAttrs.pname}/epub/bin/dbtoepub "$@"
+    exec -a dbtoepub ${ruby}/bin/ruby ${finalAttrs.finalPackage}/share/xml/docbook-xsl-ns/epub/bin/dbtoepub "$@"
   '';
 
   __structuredAttrs = true;
