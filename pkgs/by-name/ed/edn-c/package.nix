@@ -10,14 +10,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "edn.c";
-  version = "1.12.2";
+  version = "1.12.3";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "DotFox";
     repo = "edn.c";
     tag = finalAttrs.version;
-    hash = "sha256-+ASQHUahplIQfeHZqBVVTc0QQ0pcd8dbEUkiR1KSgVA=";
+    hash = "sha256-YP8ZoTjjRocyaXXR9KA4PNzNn79jd61PRbjrwlaYCXk=";
   };
 
   strictDeps = true;
