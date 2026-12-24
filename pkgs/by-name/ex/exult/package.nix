@@ -123,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postInstall = ''
-    ln -s ${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2 $out/share/exult/default.sf2
+    ln -s ${soundfont-fluid}/share/soundfonts/FluidR3_GM.sf2 $out/share/exult/default.sf2
     cat > $out/share/exult/timidity.cfg <<EOF
     dir ${freepats}
     source ${freepats}/freepats.cfg
