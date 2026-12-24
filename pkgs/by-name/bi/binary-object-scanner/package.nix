@@ -8,7 +8,7 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "binary-object-scanner";
-  version = "3.3.4";
+  version = "3.10.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -17,25 +17,20 @@ buildDotnetModule (finalAttrs: {
     owner = "SabreTools";
     repo = "BinaryObjectScanner";
     tag = finalAttrs.version;
-    hash = "sha256-FiSBJO4ic/KjokUEP0uB1WNfFRcOWH/x0y9yJMKnl4Q=";
+    hash = "sha256-V9uFfRpjfeRX8tZ3aPuwp5/TY3mFMby7x4qkkWWWJVY=";
   };
 
-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
 
-  dotnetFlags = [ "-p:TargetFramework=net9.0" ];
-
-  executables = [
-    "ProtectionScan"
-    "ExtractionTool"
+  dotnetFlags = [
+    "-p:TargetFramework=net10.0"
+    "-p:PublishSingleFile=false"
   ];
 
+  executables = [ "ProtectionScan" ];
   nugetDeps = ./deps.json;
-
-  projectFile = [
-    "ProtectionScan/ProtectionScan.csproj"
-    "ExtractionTool/ExtractionTool.csproj"
-  ];
+  projectFile = "ProtectionScan/ProtectionScan.csproj";
 
   passthru.updateScript = nix-update-script { };
 
