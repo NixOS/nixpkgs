@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "mautrix-whatsapp";
-  version = "26.12";
+  version = "0.2612.0";
   tag = "v0.2612.0";
 
   src = fetchFromGitHub {
