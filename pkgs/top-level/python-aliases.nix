@@ -738,6 +738,7 @@ mapAliases {
   PyStemmer = throw "'PyStemmer' has been renamed to/replaced by 'pystemmer'"; # Converted to throw 2025-10-29
   pysuez = throw "'pysuez' has been renamed to/replaced by 'pysuezv2'"; # Converted to throw 2025-10-29
   pytado = throw "'pytado' has been renamed to/replaced by 'python-tado'"; # Converted to throw 2025-10-29
+  pytankerkoenig = throw "'pytankerkoenig' was removed because Home Assistant now uses 'aiotankerkoenig'"; # added 2026-12-24
   pytedee-async = aiotedee; # added 2025-07-06
   pytest-cram = throw "'pytest-cram' was removed because it was unmaintained"; # added 2026-07-14
   pytest-kafka = throw "'pytest-kafka' was removed because it is no longer used"; # added 2026-06-17

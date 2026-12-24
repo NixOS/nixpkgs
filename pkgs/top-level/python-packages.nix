@@ -16749,8 +16749,6 @@ self: super: with self; {
 
   pytango = callPackage ../development/python-modules/pytango { };
 
-  pytankerkoenig = callPackage ../development/python-modules/pytankerkoenig { };
-
   pytap2 = callPackage ../development/python-modules/pytap2 { };
 
   pytapo = callPackage ../development/python-modules/pytapo { };
