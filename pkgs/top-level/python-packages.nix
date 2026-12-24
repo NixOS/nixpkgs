@@ -10410,8 +10410,6 @@ self: super: with self; {
 
   lml = callPackage ../development/python-modules/lml { };
 
-  lmnotify = callPackage ../development/python-modules/lmnotify { };
-
   lmstudio = callPackage ../development/python-modules/lmstudio { };
 
   lmtpd = callPackage ../development/python-modules/lmtpd { };
