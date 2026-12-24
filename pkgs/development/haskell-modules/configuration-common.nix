@@ -2513,6 +2513,11 @@ with haskellLib;
     ];
   }) super.reanimate;
 
+  # alias redland here after removing alias from all-packages.nix:
+  redland = super.redland.override {
+    redland = pkgs.librdf_redland;
+  };
+
   # Too strict bound on network (<3.2)
   hookup =
     appendPatches
