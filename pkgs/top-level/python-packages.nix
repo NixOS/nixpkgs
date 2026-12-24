@@ -3867,8 +3867,6 @@ self: super: with self; {
 
   crowdstrike-falconpy = callPackage ../development/python-modules/crowdstrike-falconpy { };
 
-  crownstone-cloud = callPackage ../development/python-modules/crownstone-cloud { };
-
   crownstone-core = callPackage ../development/python-modules/crownstone-core { };
 
   crownstone-sse = callPackage ../development/python-modules/crownstone-sse { };
