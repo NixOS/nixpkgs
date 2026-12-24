@@ -22813,8 +22813,6 @@ self: super: with self; {
 
   wapiti-swagger = callPackage ../development/python-modules/wapiti-swagger { };
 
-  waqiasync = callPackage ../development/python-modules/waqiasync { };
-
   warble = callPackage ../development/python-modules/warble { };
 
   warcio = callPackage ../development/python-modules/warcio { };
