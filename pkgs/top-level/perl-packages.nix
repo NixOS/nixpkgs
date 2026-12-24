@@ -12634,10 +12634,10 @@ with self;
 
   Error = buildPerlModule {
     pname = "Error";
-    version = "0.17030";
+    version = "0.17032";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Error-0.17030.tar.gz";
-      hash = "sha256-NNOCJ2wPsNazg1W5TJajCxLYNNVmLrU/CI7iXj5xKSQ=";
+      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Error-0.17032.tar.gz";
+      hash = "sha256-ZmdNzOpdHrWDZhEszvK8wkN7AhBhWWghXG9N5kxrWHE=";
     };
     meta = {
       description = "Error/exception handling in an OO-ish way";
