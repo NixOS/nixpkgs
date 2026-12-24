@@ -114,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
       it acts exactly like any other X display server, serving requests and sending events and
       errors as appropriate. However, no output is shown. This virtual server does not require the
       computer it is running on to have any kind of graphics adapter, a screen or any input device.
-      Is is primarily used for testing.
+      It is primarily used for testing.
     '';
     inherit (xorg-server.meta)
       homepage
