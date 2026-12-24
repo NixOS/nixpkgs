@@ -1,18 +1,18 @@
 {
-  "version": "2026.3.0.1",
-  "buildNumber": "263.7307.354",
+  "version": "2026.3.2",
+  "buildNumber": "263.9005.82",
   "urls": {
     "x86_64-linux": {
-      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1.tar.gz",
-      "hash": "sha256-aaTDH8VwtQVOK4SBF8pP0nmoAUochVCloGWZarOWTjU="
+      "url": "https://download.jetbrains.com/go/goland-2026.3.2.tar.gz",
+      "hash": "sha256-Sb4N5hkWjAD1Uwz6MfmcdX4W1DRN+fv7TBzcZJkBo9M="
     },
     "aarch64-linux": {
-      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1-aarch64.tar.gz",
-      "hash": "sha256-u3XbIl69LJ5+AnFT01JM6HaY7GhzqhYty800Kz2xg/4="
+      "url": "https://download.jetbrains.com/go/goland-2026.3.2-aarch64.tar.gz",
+      "hash": "sha256-fjASEadPNu72Q0w9bkpcHLjD3a45Qb/94qbXtRo1M2o="
     },
     "aarch64-darwin": {
-      "url": "https://download.jetbrains.com/go/goland-2026.3.0.1-aarch64.dmg",
-      "hash": "sha256-QjU3/ZW3fDskQ8Jy7cI6znrkohV2pkJ6EhHfudoc0TI="
+      "url": "https://download.jetbrains.com/go/goland-2026.3.2-aarch64.dmg",
+      "hash": "sha256-lAwKFgyrOpuL4hwcabtIe2eUnXBMFo4zBjB4EdRR1jM="
     }
   }
 }
