@@ -434,8 +434,6 @@ self: super: with self; {
 
   aiolifx = callPackage ../development/python-modules/aiolifx { };
 
-  aiolifx-themes = callPackage ../development/python-modules/aiolifx-themes { };
-
   aiolimiter = callPackage ../development/python-modules/aiolimiter { };
 
   aiolookin = callPackage ../development/python-modules/aiolookin { };
