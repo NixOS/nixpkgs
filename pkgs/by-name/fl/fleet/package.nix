@@ -12,12 +12,12 @@
 }:
 let
   pname = "fleet";
-  version = "4.92.1";
+  version = "4.96.1";
   src = fetchFromGitHub {
     owner = "fleetdm";
     repo = "fleet";
     tag = "fleet-v${version}";
-    hash = "sha256-O6BXxILefLY8zAUGsiAGixcD35+mpm/631s6711A5RE=";
+    hash = "sha256-cwsxvan19BwG6IJ5ThcT4Zqm3JFldAadKCmhzYYI/Es=";
   };
 
   frontend = stdenvNoCC.mkDerivation {
@@ -32,11 +32,15 @@ let
 
     yarnOfflineCache = fetchYarnDeps {
       yarnLock = src + "/yarn.lock";
-      hash = "sha256-ZhkCkaX6mzavOAfSyK81s6wVN59VvBkRVBfgIfw17vE=";
+      hash = "sha256-yKTz9aGcrcgopyqF3QUMX9sdJHEWRx8UfMUoiDhGDJY=";
     };
 
     NODE_ENV = "production";
     yarnBuildScript = "webpack";
+
+    preBuild = ''
+      yarn generate:osquery-sql-parser
+    '';
 
     installPhase = ''
       runHook preInstall
@@ -54,7 +58,7 @@ in
 buildGoModule (finalAttrs: {
   inherit pname version src;
 
-  vendorHash = "sha256-PdJ6oCLC5CNLAXCS5KSrCTxUNcSxYLrx4myZ1e1TR58=";
+  vendorHash = "sha256-FIPWgHmiqfeXhhMc4DsZed/ajQnhEuD1DMXe/88lG+I=";
 
   subPackages = [
     "cmd/fleet"
