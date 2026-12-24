@@ -21662,8 +21662,6 @@ self: super: with self; {
 
   tuya-device-sharing-sdk = callPackage ../development/python-modules/tuya-device-sharing-sdk { };
 
-  tuya-iot-py-sdk = callPackage ../development/python-modules/tuya-iot-py-sdk { };
-
   tvdb-api = callPackage ../development/python-modules/tvdb-api { };
 
   tweepy = callPackage ../development/python-modules/tweepy { };
