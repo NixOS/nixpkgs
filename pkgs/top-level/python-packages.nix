@@ -6271,8 +6271,6 @@ self: super: with self; {
 
   fissix = callPackage ../development/python-modules/fissix { };
 
-  fitbit = callPackage ../development/python-modules/fitbit { };
-
   fitbit-web-api = callPackage ../development/python-modules/fitbit-web-api { };
 
   fitdecode = callPackage ../development/python-modules/fitdecode { };
