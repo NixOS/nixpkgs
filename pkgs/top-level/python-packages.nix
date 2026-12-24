@@ -10992,8 +10992,6 @@ self: super: with self; {
 
   meteoalarmapi = callPackage ../development/python-modules/meteoalarmapi { };
 
-  meteoalertapi = callPackage ../development/python-modules/meteoalertapi { };
-
   meteocalc = callPackage ../development/python-modules/meteocalc { };
 
   meteofrance-api = callPackage ../development/python-modules/meteofrance-api { };
