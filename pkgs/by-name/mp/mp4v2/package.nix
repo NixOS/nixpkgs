@@ -13,6 +13,7 @@
 }:
 let
   inherit (lib.lists) optional;
+  canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mp4v2";
@@ -43,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
     "lib"
   ]
-  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man";
+  ++ optional canExecute "man";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -52,9 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     pkg-config
   ]
-  ++ optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) help2man;
+  ++ optional canExecute help2man;
 
-  makeFlags = optional (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) "man1_MANS=";
+  makeFlags = optional (!canExecute) "man1_MANS=";
 
   enableParallelBuilding = true;
 
