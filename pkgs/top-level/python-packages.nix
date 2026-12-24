@@ -15962,8 +15962,6 @@ self: super: with self; {
 
   pynuki = callPackage ../development/python-modules/pynuki { };
 
-  pynut2 = callPackage ../development/python-modules/pynut2 { };
-
   pynvim = callPackage ../development/python-modules/pynvim { };
 
   pynvim-pp = callPackage ../development/python-modules/pynvim-pp { };
