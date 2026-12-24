@@ -27,13 +27,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pds";
-  version = "0.4.5069";
+  version = "0.4.7001";
 
   src = fetchFromGitHub {
     owner = "bluesky-social";
     repo = "pds";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pAs9/wZMk/VxRUsSGpA6sgaHXW3UiW3/l06NdegejTs=";
+    hash = "sha256-IXEEMm6+sLHR7n9HvE9x4XUFmofhrVrgMy/zeJapiHs=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/service";
@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-uN38EsmbVnGLqTM18UFXqlaYyrZTq5PPCljSSse1W7E=";
+    hash = "sha256-+pBYTIKZVxw3mi9PXME6UkJR1ctI5m33rFclfatK1+s=";
   };
 
   buildPhase = ''
