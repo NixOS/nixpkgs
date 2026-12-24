@@ -5707,8 +5707,6 @@ self: super: with self; {
 
   envoy-data-plane = callPackage ../development/python-modules/envoy-data-plane { };
 
-  envoy-reader = callPackage ../development/python-modules/envoy-reader { };
-
   envoy-utils = callPackage ../development/python-modules/envoy-utils { };
 
   envs = callPackage ../development/python-modules/envs { };
