@@ -19564,8 +19564,6 @@ self: super: with self; {
 
   sleekxmppfs = callPackage ../development/python-modules/sleekxmppfs { };
 
-  sleepyq = callPackage ../development/python-modules/sleepyq { };
-
   slepc4py = toPythonModule (
     pkgs.slepc.override {
       pythonSupport = true;

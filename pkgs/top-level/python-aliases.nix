@@ -873,6 +873,7 @@ mapAliases {
   skybellpy = throw "'skybellpy' was removed because Home Assistant now uses 'aioskybell'"; # added 2026-12-24
   slackclient = throw "'slackclient' has been renamed to/replaced by 'slack-sdk'"; # Converted to throw 2025-10-29
   sleekxmpp = throw "'sleekxmpp' has been removed because it was deprecated in favor of 'slixmpp'"; # added 2026-01-19
+  sleepyq = throw "'sleepyq' was removed because Home Assistant now uses 'asyncsleepiq'"; # added 2026-12-24
   slicedimage = throw "'slicedimage' has been removed because it was unused"; # Added 2026-08-14
   slugid = throw "'slugid' has been removed as it was deprecated upstream."; # Added 2026-09-04
   smart_open = throw "'smart_open' has been renamed to/replaced by 'smart-open'"; # Converted to throw 2025-10-29
