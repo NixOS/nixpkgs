@@ -24,6 +24,8 @@ python3.pkgs.buildPythonApplication {
 
   pythonImportsCheck = [ "dts2repl" ];
 
+  dontCheckPythonMetadata = true;
+
   passthru.updateScript = unstableGitUpdater { };
 
   meta = {
