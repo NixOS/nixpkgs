@@ -1,44 +1,36 @@
 {
   lib,
-  sdl3,
-  cmake,
+  stdenv,
   fetchFromGitHub,
-  ffmpeg,
+  cmake,
   discord-rpc,
   json_c,
-  libedit,
   elfutils,
+  ffmpeg,
+  libedit,
   libepoxy,
   libzip,
   lua5_2_compat,
   minizip,
-  qt6,
   pkg-config,
-  stdenv,
+  qt6,
+  sdl3,
   wrapGAppsHook3,
   enableDiscordRpc ? false,
 }:
-
 let
   lua = lua5_2_compat;
   inherit (qt6)
     qtbase
     qtmultimedia
     qttools
-    wrapQtAppsHook
     qtwayland
+    wrapQtAppsHook
     ;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mgba";
   version = "0.11.0";
-
-  src = fetchFromGitHub {
-    owner = "mgba-emu";
-    repo = "mgba";
-    tag = finalAttrs.version;
-    hash = "sha256-j7FPxWDSGkXc20i8Qq4z0F12gVOLp+nmBSh4Rp9iA+o=";
-  };
 
   outputs = [
     "out"
@@ -48,6 +40,13 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  src = fetchFromGitHub {
+    owner = "mgba-emu";
+    repo = "mgba";
+    tag = finalAttrs.version;
+    hash = "sha256-j7FPxWDSGkXc20i8Qq4z0F12gVOLp+nmBSh4Rp9iA+o=";
+  };
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -56,11 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    sdl3
+    elfutils
     ffmpeg
     json_c
     libedit
-    elfutils
     libepoxy
     libzip
     lua
@@ -68,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
     qtbase
     qtmultimedia
     qttools
+    sdl3
   ]
   ++ lib.optionals enableDiscordRpc [ discord-rpc ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ qtwayland ];
