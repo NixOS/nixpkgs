@@ -394,8 +394,6 @@ self: super: with self; {
 
   aiohttp-utils = callPackage ../development/python-modules/aiohttp-utils { };
 
-  aiohttp-wsgi = callPackage ../development/python-modules/aiohttp-wsgi { };
-
   aiohue = callPackage ../development/python-modules/aiohue { };
 
   aiohwenergy = callPackage ../development/python-modules/aiohwenergy { };
