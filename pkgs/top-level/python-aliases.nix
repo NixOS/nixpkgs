@@ -650,6 +650,7 @@ mapAliases {
   pyclimacell = throw "'pyclimacell' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   pycrc = throw "'pycrc' has been removed because its source is unavailable"; # Added 2025-12-22
   pycxx = cxx; # Added 2026-10-31
+  pydeako = throw "'pydeako' was removed because Home Assistant now uses 'pydeako-community'"; # added 2026-12-24
   pydevccu = throw "'pydevccu' has been removed because aiohomematic replaced it with 'godevccu'"; # added 2026-11-29
   pydns = throw "'pydns' has been renamed to/replaced by 'py3dns'"; # Converted to throw 2025-10-29
   pyechonest = throw "pyechonest was removed because it was broken and unmaintained"; # added 2025-08-26
