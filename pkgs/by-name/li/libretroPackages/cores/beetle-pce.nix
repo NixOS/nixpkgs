@@ -14,7 +14,16 @@ mkLibretroCore {
     hash = "sha256-rlfs4xbIAnq0aXLaBAE4x1M2OUVv19Y4jF4JZOjvqv4=";
   };
 
+  # Use the deployment target of nixpkgs
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail '-mmacosx-version-min=10.7' ""
+  '';
+
   makefile = "Makefile";
+
+  # The bundled zlib defines fdopen to NULL on darwin
+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
 
   meta = {
     description = "Port of Mednafen's PC Engine core to libretro";
