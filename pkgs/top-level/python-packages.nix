@@ -3256,8 +3256,6 @@ self: super: with self; {
 
   click-configfile = callPackage ../development/python-modules/click-configfile { };
 
-  click-datetime = callPackage ../development/python-modules/click-datetime { };
-
   click-default-group = callPackage ../development/python-modules/click-default-group { };
 
   click-didyoumean = callPackage ../development/python-modules/click-didyoumean { };
