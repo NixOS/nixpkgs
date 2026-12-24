@@ -460,8 +460,6 @@ self: super: with self; {
 
   aiomysql = callPackage ../development/python-modules/aiomysql { };
 
-  aionanoleaf = callPackage ../development/python-modules/aionanoleaf { };
-
   aionanoleaf2 = callPackage ../development/python-modules/aionanoleaf2 { };
 
   aionatureremo = callPackage ../development/python-modules/aionatureremo { };
