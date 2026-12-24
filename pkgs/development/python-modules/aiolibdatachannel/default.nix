@@ -14,7 +14,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiolibdatachannel";
-  version = "2026.12.20";
+  version = "2026.12.24";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
     repo = "aiolibdatachannel";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-/UL5QYToZDkCnIndIo4WPVSWekSMpbOFhe1iSFsvPdA=";
+    hash = "sha256-2FeZHbY6J4krIXGyqgkhEXTw1jQZr1yUMQe9AUCqmSc=";
   };
 
   postPatch = ''
