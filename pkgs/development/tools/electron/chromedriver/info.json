@@ -11,30 +11,30 @@
     },
     "43": {
         "hashes": {
-            "aarch64-darwin": "a9817b6b1bce10815f9992a8aefffcf078bc8697961cd242d64043e15d632f0a",
-            "aarch64-linux": "0a4ef4c5db8dce629087c28e0746fecd3cc6502ef837590bd6be45c217ef32a6",
-            "armv7l-linux": "20fd6a053d758cd401eff3b36d51ff25aa956c1298e98d7e69d6e8e720adcfc4",
-            "headers": "0l9b3mbr75y5vk6sr6czir26qz3vh2avrhjhmqxqrwfbifvvd16a",
-            "x86_64-linux": "7a8fe807de110d18bbde8dbd16810eb34cd40d22e8535002b079c1abff4ed56f"
+            "aarch64-darwin": "b99ec4be5b04f2e5573ed63ab2990455ab86c07a3a6ddf6666714490f3c44f2f",
+            "aarch64-linux": "87757d4bc8a7d44619605a20495887630a5c3dad9fd48fd51e5e84765d30ab1d",
+            "armv7l-linux": "7b52c83ff03ee27e0fe2458b24cd19c69f75970c4650198458334f8d1b22195f",
+            "headers": "1r5pnviysxiijjnm2sis92f3v9gn6a33p42in8c754hmx3kvjqvq",
+            "x86_64-linux": "09f0aa5caeadd54399fad3297679ab3432686298cb10e5cf6e573a607b1dcb12"
         },
-        "version": "43.8.12"
+        "version": "43.10.1"
     },
     "44": {
         "hashes": {
-            "aarch64-darwin": "1010089a543f7a5d73f4fb2e7c2338cbb434972ad6c1ca55723d89f7491f9bb1",
-            "aarch64-linux": "28bcb3e83239ef924d574e432ad9209814ba129bca421c7d0ddc908626448ff4",
-            "headers": "0vglfs8rjswbyl31fskf8i0m30ivfnvaq20k2gwfn008a4jnd5xs",
-            "x86_64-linux": "bfb98b69abe09bc5cf6db6d35d4380415b4328f0fef294ff526408addaf7a471"
+            "aarch64-darwin": "ea371bb7f102bf25b9ed8445801fc154ec1d24f651470ff354dd89d6b5350b1e",
+            "aarch64-linux": "c23f2a8e9abfc479c2f00864b8916c15cabe785337f20a3e1c71cdbabc0bee38",
+            "headers": "1qc7zk070xjrifc5xb0yznm6ni7smciyswjv1abjnqdq0yh1ll7s",
+            "x86_64-linux": "a2de2b924453f2ab2d7c1a4073f01acf0d8a436f8c95d0b41226906d908b6efd"
         },
-        "version": "44.11.5"
+        "version": "44.13.3"
     },
     "45": {
         "hashes": {
-            "aarch64-darwin": "7c228de6adab862187e6c134d5b9da6d887aad3e21c230388ff51cf95c849f0c",
-            "aarch64-linux": "61256e9c154a83232289f2993b85bc279b08080c332f5eeae6da8d6565183c57",
-            "headers": "00xi69gfpgiwg9x10gnbv07fzbvzw6vjmyi124w092cng8pwgr8n",
-            "x86_64-linux": "6d46447609d5ede261ba068ecacca87ed40ae4a8aa6cc50445cd9ea341e260d1"
+            "aarch64-darwin": "1beae47cfd55047e6bdf051d6c2882e4cee2fc3f42a97845875d138efe60d052",
+            "aarch64-linux": "4a3d5441057e8924a455893c7c9d5b99934e5bc47f9a9426fc354bc6b133b843",
+            "headers": "1yvwnbizi1qp7chmqcy9kgbz8b31mxm64wikdq0lwjf01s2d0smq",
+            "x86_64-linux": "5dc9874950d708649de10188755c1e2dcf8d0876fefa0f1d381e5fd5dbdb327c"
         },
-        "version": "45.4.1"
+        "version": "45.8.2"
     }
 }
