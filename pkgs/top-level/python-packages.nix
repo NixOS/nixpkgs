@@ -14687,8 +14687,6 @@ self: super: with self; {
 
   py-vapid = callPackage ../development/python-modules/py-vapid { };
 
-  py-zabbix = callPackage ../development/python-modules/py-zabbix { };
-
   py2bit = callPackage ../development/python-modules/py2bit { };
 
   py2vega = callPackage ../development/python-modules/py2vega { };
