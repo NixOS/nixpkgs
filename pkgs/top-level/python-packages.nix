@@ -18375,8 +18375,6 @@ self: super: with self; {
 
   reorder-python-imports = callPackage ../development/python-modules/reorder-python-imports { };
 
-  reparser = callPackage ../development/python-modules/reparser { };
-
   repath = callPackage ../development/python-modules/repath { };
 
   repeated-test = callPackage ../development/python-modules/repeated-test { };
