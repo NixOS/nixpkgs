@@ -66,7 +66,10 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/kubernetes-sigs/bom/releases/tag/v${finalAttrs.version}";
     description = "Utility to generate SPDX-compliant Bill of Materials manifests";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ developer-guy ];
+    maintainers = with lib.maintainers; [
+      danninx
+      developer-guy
+    ];
     mainProgram = "bom";
   };
 })
