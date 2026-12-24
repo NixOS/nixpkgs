@@ -145,6 +145,9 @@ buildPythonPackage (finalAttrs: {
   ++ anyio.optional-dependencies.trio
   ++ finalAttrs.finalPackage.passthru.optional-dependencies.all;
 
+  # Telemetry tests start an OTLP collector on 127.0.0.1.
+  __darwinAllowLocalNetworking = true;
+
   disabledTests = [
     # Coverage test
     "test_fastapi_cli"
