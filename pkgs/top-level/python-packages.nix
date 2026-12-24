@@ -2627,8 +2627,6 @@ self: super: with self; {
 
   boltztrap2 = callPackage ../development/python-modules/boltztrap2 { };
 
-  bond-api = callPackage ../development/python-modules/bond-api { };
-
   bond-async = callPackage ../development/python-modules/bond-async { };
 
   bonsai = callPackage ../development/python-modules/bonsai { };
