@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lasuite-docs-yhub-server";
-  version = "6.1.0";
+  version = "6.2.0";
 
   src = fetchFromGitHub {
     owner = "suitenumerique";
     repo = "docs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H43DGVYqUnhi3K7hKZhJBZ5Lfx2RczB7S9yO8Oe19ZQ=";
+    hash = "sha256-k4+9Hn1vYfmrViudpJtNYCuu7NETK8Z3mwW9QsQZrxE=";
   };
 
   strictDeps = true;
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   offlineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/src/yhub-server/yarn.lock";
-    hash = "sha256-OSGTfwVnQ8MVV4GRuj9O5zY1/C8LyMbdybj1SqQB/Qg=";
+    hash = "sha256-irRZQ00Sv84Y8RDqtFq9KOACioWVRIC9pbwJskLhYhU=";
   };
 
   nativeBuildInputs = [
@@ -57,7 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
       cp -r dist node_modules $out/lib
 
       pushd $out/lib/node_modules/@y/hub
-      ${lib.concatStringsSep "\n" (map (patch: "patch --strip=1 -i ${patch}") yhubPatches)}
+      ${lib.concatStringsSep "\n" (
+        map (patch: ''
+          echo Applying patch ${patch}
+          patch --strip=1 -i ${patch}
+        '') yhubPatches
+      )}
       popd
 
       makeWrapper ${lib.getExe nodejs} "$out/bin/yhub-server" \

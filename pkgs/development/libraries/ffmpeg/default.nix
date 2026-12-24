@@ -16,18 +16,18 @@ let
     );
 
   v4 = {
-    version = "4.4.8";
-    hash = "sha256-byCiCiuwrikID6hCe0CD2KyPVUYuGmas5Zs0fd6dJRQ=";
+    version = "4.4.9";
+    hash = "sha256-wFd4T7ZShEen6qC+ncGDMXtb62XJV+GlTxriT8Y/nmQ=";
   };
 
   v6 = {
-    version = "6.1.6";
-    hash = "sha256-7Mu0D9AVR+rVfqtZMmNV9EUNpUyMr09p/PuET0muS0U=";
+    version = "6.1.7";
+    hash = "sha256-eo9lmCC5B1wB6WPC6gw15yIAePJSBb2ru5hsabja+FU=";
   };
 
   v7 = {
-    version = "7.1.5";
-    hash = "sha256-DjmW5LeI9OJmPeIh61znAns4+kolxwKguEvKawgxy8I=";
+    version = "7.1.6";
+    hash = "sha256-z/U/7uI3uilwSWoEA6TuyFhEv2HzjyY5WUYSQ0FhxV4=";
   };
 
   v8 = {

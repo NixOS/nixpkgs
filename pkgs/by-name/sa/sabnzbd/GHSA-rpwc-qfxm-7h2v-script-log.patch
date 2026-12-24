@@ -1,0 +1,39 @@
+GHSA-rpwc-qfxm-7h2v: Preserve the script log link in download history
+
+Upstream: https://github.com/sabnzbd/sabnzbd/commit/34070d6fce650111210b27230c0cdfea59f4628f
+
+5.1 stores the "More" link in the last line of script output. The 5.1.x
+XSS fix escapes that link along with the output. Upstream moved the link
+into the UI and migrated existing history entries.
+
+Keep the 5.1 database and script log endpoint. Recognize the old link
+only to strip it, escape the remaining text and build a fresh link from
+the current job ID. Never reuse the URL or markup from the stored line.
+
+--- a/interfaces/Glitter/templates/static/javascripts/knockout-extensions.js
++++ b/interfaces/Glitter/templates/static/javascripts/knockout-extensions.js
+@@ -16,14 +16,22 @@
+         });
+     }
+ };
+ ko.bindingHandlers.longText = {
+-    update: function(element, valueAccessor, allBindingsAccessor) {
++    update: function(element, valueAccessor, allBindingsAccessor, viewModel, bindingContext) {
+         // Input is an array
+         var value = ko.utils.unwrapObservable(valueAccessor())
+
+         // Escape HTML in the source lines (the markup below is added afterwards)
+-        value = value.map(convertHTMLtoText)
++        value = value.map(function(line) {
++            var link = / <a href="\.\/scriptlog\?name=[^"]*">[^<]*<\/a>$/
++            if (allBindingsAccessor.get('longTextType') !== 'Script' || !link.test(line)) {
++                return convertHTMLtoText(line)
++            }
++            var href = './scriptlog?name=' + encodeURIComponent(bindingContext.$parent.id)
++            var more = $('<a>').attr('href', href).text('(' + glitterTranslate.moreText + ')')
++            return convertHTMLtoText(line.replace(link, '')) + ' ' + more.prop('outerHTML')
++        })
+
+         // Any <br>'s?
+         var outputText = '';
+         if(value.length > 4) {
