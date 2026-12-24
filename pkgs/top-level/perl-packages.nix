@@ -39272,24 +39272,27 @@ with self;
 
   XMLParser = buildPerlPackage {
     pname = "XML-Parser";
-    version = "2.46";
+    version = "2.61";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.46.tar.gz";
-      hash = "sha256-0zEzJJHFHMz7TLlP/ET5zXM3jmGEmNSjffngQ2YcUV0=";
+      url = "mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz";
+      hash = "sha256-2f8U7JWxQ3wo6YdnpZmdKU9eN/B0R7csCTLTCrHnQxE=";
     };
-    patches = [ ../development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch ];
-    postPatch =
-      lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-        substituteInPlace Expat/Makefile.PL --replace 'use English;' '#'
-      ''
-      + lib.optionalString stdenv.hostPlatform.isCygwin ''
-        sed -i -e "s@my \$compiler = File::Spec->catfile(\$path, \$cc\[0\]) \. \$Config{_exe};@my \$compiler = File::Spec->catfile(\$path, \$cc\[0\]) \. (\$^O eq 'cygwin' ? \"\" : \$Config{_exe});@" inc/Devel/CheckLib.pm
-      '';
+    nativeBuildInputs = [ FileShareDirInstall ];
+    postPatch = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+      substituteInPlace Makefile.PL --replace-fail 'check_lib(' '1 || check_lib('
+      # miniperl cannot load IO::Dir for File::ShareDir::Install.
+      sed -i '/^use File::ShareDir::Install;/d; /^install_share /d; /^sub MY::postamble {/,/^}/d' Makefile.PL
+      mkdir -p blib/arch/auto/share/dist
+      cp -r share blib/arch/auto/share/dist/XML-Parser
+    '';
     makeMakerFlags = [
       "EXPATLIBPATH=${pkgs.expat.out}/lib"
       "EXPATINCPATH=${pkgs.expat.dev}/include"
     ];
-    propagatedBuildInputs = [ LWP ];
+    propagatedBuildInputs = [
+      FileShareDir
+      LWP
+    ];
     meta = {
       description = "Perl module for parsing XML documents";
       license = with lib.licenses; [
