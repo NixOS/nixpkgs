@@ -6,6 +6,7 @@
   fetchNpmDeps,
   npmHooks,
   go-task,
+  nixosTests,
 }:
 
 buildGo127Module rec {
@@ -68,6 +69,8 @@ buildGo127Module rec {
 
   # Tests require network access to an Immich server
   doCheck = false;
+
+  passthru.tests = { inherit (nixosTests) immich-kiosk; };
 
   meta = {
     description = "Lightweight slideshow for running on kiosk devices and browsers that uses Immich as a data source";
