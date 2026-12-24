@@ -111,6 +111,12 @@ stdenv.mkDerivation (finalAttrs: {
         # Unity Editor 6000 specific dependencies
         harfbuzz
         vulkan-loader
+        # libtinfo.so.6 of the shader compiler. The one in ncurses is a symlink to
+        # libncursesw.so.6, which ldconfig does not index as libtinfo.so.6.
+        (ncurses.override {
+          unicodeSupport = false;
+          withTermlib = true;
+        })
 
         # Unity Bug Reporter specific dependencies
         libice
