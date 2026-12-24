@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "pbs-installer";
-  version = "2026.12.01";
+  version = "2026.12.15";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "frostming";
     repo = "pbs-installer";
     tag = version;
-    hash = "sha256-gixZC5Cleb78jMmXXJ7sRkfRqgwghYdJ1gHUXfKt6EE=";
+    hash = "sha256-/M8lB6JfRt7HboPjFtnDHW6L2Nz6epnMJBq+OSuzF/g=";
   };
 
   build-system = [ pdm-backend ];
