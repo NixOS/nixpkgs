@@ -7,21 +7,21 @@
 }:
 stdenv.mkDerivation rec {
   pname = "sauce-connect";
-  version = "5.5.7";
+  version = "5.5.8";
 
   passthru = {
     sources = {
       x86_64-linux = fetchurl {
         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.x86_64.tar.gz";
-        hash = "sha256-nONHHSvgIxInHMNguUTVj/yo/jKsW8K4InSXDmk6Bpg=";
+        hash = "sha256-DXhCgWwoGh/XPvw8aL7IO1wPUuRk2n9zROr35dp8V0M=";
       };
       aarch64-linux = fetchurl {
         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_linux.aarch64.tar.gz";
-        hash = "sha256-txxE9hZ53CnoPbP8Oi1xA7zf7mjAQRV5fAbpw6yX9fE=";
+        hash = "sha256-y5YerabN2G2vpiVwZRbCuNJ7UX9+Uj1f1tqPoB7aZ4A=";
       };
       aarch64-darwin = fetchurl {
         url = "https://saucelabs.com/downloads/sauce-connect/${version}/sauce-connect-${version}_darwin.all.zip";
-        hash = "sha256-Gd36I2NipLdw/u4Y8Xpk32Jh+1uHpErFXBhbOt0rugw=";
+        hash = "sha256-j2ZT8Scnw3NVrjgw9HdcR4rDjF5p+rEacDAeZKasQCQ=";
       };
     };
     updateScript = ./update.sh;
