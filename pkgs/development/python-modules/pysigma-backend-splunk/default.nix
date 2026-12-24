@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pysigma-backend-splunk";
-  version = "2.1.0";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SigmaHQ";
     repo = "pySigma-backend-splunk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OIW/ylN4QlguKnY2/yLICEu3Ix41lfXN5qil5dD+eTM=";
+    hash = "sha256-9P07FtR8QkLUnS9aBehYvx+cBbmiz5kPyjbW70cbNeQ=";
   };
 
   build-system = [ poetry-core ];

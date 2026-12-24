@@ -24,13 +24,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wayshot";
-  version = "1.6.0";
+  version = "1.7.1";
 
   src = fetchFromGitHub {
     owner = "waycrate";
     repo = "wayshot";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-MihZAAZ+K95jBE1gp0kne/+Z3rBUDqlphmyBI0FI1jE=";
+    rev = "v${finalAttrs.version}-wayshot";
+    hash = "sha256-UXDOK3GD1v+ZiNQ98Q22TnU+bSLAliiskAj4iCThRFY=";
   };
   nativeBuildInputs = [
     pkg-config
@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
   buildInputs = [ wayland ] ++ lib.optional (selectorSupport || colorPickerSupport) pango;
 
-  cargoHash = "sha256-SAI+KXRV4E130ROmNyXraaO31D341CRWXGuIPV8depA=";
+  cargoHash = "sha256-abkedmr1tbrPVa1yp8mIlOciVbmAqN3A6Tz7HVGn5SY=";
 
   buildNoDefaultFeatures = true;
   buildFeatures =
@@ -59,10 +59,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     installManPage docs/wayshot.1.gz docs/wayshot.5.gz docs/wayshot.7.gz
   ''
-  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+  + lib.optionalString (completionsSupport && stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd wayshot \
       --bash <($out/bin/wayshot --completions bash) \
       --fish <($out/bin/wayshot --completions fish) \
+      --nushell <($out/bin/wayshot --completions nushell) \
       --zsh <($out/bin/wayshot --completions zsh)
   '';
 
@@ -75,6 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       id3v1669
       Subserial
+      otakutyrant
     ];
     platforms = lib.platforms.linux;
     mainProgram = "wayshot";

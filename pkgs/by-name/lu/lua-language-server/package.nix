@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lua-language-server";
-  version = "3.19.2";
+  version = "3.19.4";
 
   src = fetchFromGitHub {
     owner = "luals";
     repo = "lua-language-server";
     tag = finalAttrs.version;
-    hash = "sha256-5faQvh+zyObOq25ExsDcp3XNZnczzHg+I2AnmQoT93c=";
+    hash = "sha256-HOIHbfEjkuEawmnlEp5QESU+ouo4epbhDEeNstVpr7g=";
     fetchSubmodules = true;
   };
 

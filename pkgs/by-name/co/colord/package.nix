@@ -25,8 +25,8 @@
   wrapGAppsNoGuiHook,
   shared-mime-info,
   sane-backends,
-  docbook_xsl,
-  docbook_xsl_ns,
+  docbook-xsl-nons,
+  docbook-xsl-ns,
   docbook_xml_dtd_412,
   gtk-doc,
   libxslt,
@@ -77,10 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonBool "udev_rules" (lib.elem "udev" udev.meta.pkgConfigModules))
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     docbook_xml_dtd_412
-    docbook_xsl
-    docbook_xsl_ns
+    docbook-xsl-nons
+    docbook-xsl-ns
     gettext
     gobject-introspection
     gtk-doc

@@ -662,6 +662,10 @@ let
       cargo
       rustc
     ];
+    ceres = with pkgs; [
+      cmake
+      which
+    ];
     chebpol = [ pkgs.pkg-config ];
     churon = with pkgs; [
       cargo
@@ -681,12 +685,24 @@ let
     clustermq = [ pkgs.pkg-config ];
     coga = [ pkgs.gsl ]; # for gsl-config
     coinclp = [ pkgs.pkg-config ];
+    connectivity = with pkgs; [
+      cargo
+      rustc
+    ];
     cpp11bigwig = [ pkgs.curl ]; # for curl-config
     crc32c = [
       pkgs.which
       pkgs.cmake
     ];
+    cvxoptdes = with pkgs; [
+      cmake
+      which
+    ];
     data_table = [ pkgs.pkg-config ];
+    datasusr = with pkgs; [
+      cargo
+      rustc
+    ];
     datefixR = with pkgs; [
       cargo
       rustc
@@ -697,6 +713,10 @@ let
     ];
     diseq = [ pkgs.gsl ]; # for gsl-config
     diversitree = [ pkgs.gsl ]; # for gsl-config
+    doubletrs = with pkgs; [
+      cargo
+      rustc
+    ];
     drogonR = [ pkgs.pkg-config ];
     dwg2geo = with pkgs; [
       cargo
@@ -728,8 +748,16 @@ let
       cargo
       rustc
     ];
+    fereg = with pkgs; [
+      cargo
+      rustc
+    ];
     fftw = [ pkgs.pkg-config ];
     fftwtools = [ pkgs.pkg-config ];
+    fieldopt = with pkgs; [
+      cargo
+      rustc
+    ];
     fingerPro = [ pkgs.gsl ]; # for gsl-config via RcppGSL
     fio = with pkgs; [
       cargo
@@ -769,6 +797,7 @@ let
       pkg-config
       gdal # for gdal-config
     ];
+    gdscloud = [ pkgs.curl ];
     gdtools = [ pkgs.pkg-config ];
     gert = [ pkgs.pkg-config ];
     gglinedensity = [ pkgs.cargo ];
@@ -778,6 +807,7 @@ let
     ];
     git2r = [ pkgs.pkg-config ];
     glpkAPI = [ pkgs.glpk ]; # detects prefix from glpsol binary
+    glpsol = [ pkgs.pkg-config ];
     gridmicrotex = [ pkgs.pkg-config ];
     gsl = [ pkgs.gsl ]; # for gsl-config
     gslnls = [ pkgs.gsl ]; # for gsl-config
@@ -872,6 +902,10 @@ let
       geos # for geos-config
     ];
     magick = [ pkgs.pkg-config ];
+    manifoldsR = with pkgs; [
+      cargo
+      rustc
+    ];
     marcxmlr = [ pkgs.pkg-config ];
     markets = [ pkgs.gsl ]; # for gsl-config
     mashr = [ pkgs.gsl ]; # for gsl-config via RcppGSL
@@ -948,6 +982,10 @@ let
     rGEDI = [ pkgs.gsl ]; # for gsl-config
     rJava = [ pkgs.stripJavaArchivesHook ];
     ragg = [ pkgs.pkg-config ];
+    rapidxlsx = with pkgs; [
+      cargo
+      rustc
+    ];
     rapport = [ pkgs.which ];
     rapportools = [ pkgs.which ];
     ratioOfQsprays = [ pkgs.pkg-config ];
@@ -962,6 +1000,12 @@ let
     ];
     rcontroll = [ pkgs.gsl ]; # for gsl-config
     redux = [ pkgs.pkg-config ];
+    relm = with pkgs; [
+      cargo
+      cmake
+      rustc
+      which
+    ];
     reprex = [ pkgs.which ];
     resultant = [ pkgs.pkg-config ];
     rgdal = [ pkgs.gdal ]; # for gdal-config
@@ -1011,6 +1055,10 @@ let
     ];
     rtracklayer = [ pkgs.pkg-config ];
     runjags = [ pkgs.pkg-config ];
+    rxeval = with pkgs; [
+      cargo
+      rustc
+    ];
     rzmq = [ pkgs.pkg-config ];
     s2 = [ pkgs.pkg-config ];
     salso = with pkgs; [
@@ -1064,7 +1112,11 @@ let
     string2path = [ pkgs.cargo ];
     stringfish = [ pkgs.pkg-config ];
     stringi = [ pkgs.pkg-config ];
-    sundialr = [ pkgs.cmake ];
+    sundialr = with pkgs; [
+      cmake
+      perl
+      which
+    ];
     survSNP = [ pkgs.gsl ]; # for gsl-config
     surveyvoi = [ pkgs.pkg-config ];
     symbolicQspray = [ pkgs.pkg-config ];
@@ -1076,6 +1128,10 @@ let
       rustc
     ];
     telegramR = [ pkgs.pkg-config ];
+    tera = with pkgs; [
+      cargo
+      rustc
+    ];
     tergo = with pkgs; [
       cargo
       rustc
@@ -1093,6 +1149,10 @@ let
       rustc
     ];
     tok = with pkgs; [
+      cargo
+      rustc
+    ];
+    tokr = with pkgs; [
       cargo
       rustc
     ];
@@ -1115,6 +1175,10 @@ let
       pkg-config
       gdal # for gdal-config
     ];
+    walkability = with pkgs; [
+      cargo
+      rustc
+    ];
     watcher = with pkgs; [
       cmake
       which
@@ -1132,6 +1196,10 @@ let
     xml2 = [ pkgs.pkg-config ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.perl ];
     xmlrectr = [ pkgs.pkg-config ];
     xslt = [ pkgs.pkg-config ];
+    yamaa = with pkgs; [
+      cargo
+      rustc
+    ];
     yaml12 = with pkgs; [
       cargo
       rustc
@@ -1148,6 +1216,7 @@ let
       cargo
       rustc
     ];
+    zuhttp = [ pkgs.pkg-config ];
     # keep-sorted end
   };
 
@@ -1164,6 +1233,7 @@ let
       which
     ];
     BNSP = [ pkgs.gsl ];
+    BamScale = [ pkgs.zlib ];
     BayesChange = [ pkgs.gsl ];
     BayesSAE = [ pkgs.gsl ];
     BayesVarSel = [ pkgs.gsl ];
@@ -1368,6 +1438,7 @@ let
     SLmetrics = [ pkgs.zlib ];
     SPARSEMODr = [ pkgs.gsl ];
     SemiCompRisks = [ pkgs.gsl ];
+    SeqArray = [ pkgs.zlib ];
     ShortRead = [ pkgs.zlib ];
     Signac = [ pkgs.zlib ];
     SuperGauss = [ pkgs.fftw ];
@@ -1385,6 +1456,7 @@ let
       # See: pkgs/development/web/nodejs/nodejs.nix
       icu
     ];
+    VCFArrow = [ pkgs.zlib ];
     VariantAnnotation = with pkgs; [
       zlib
       curl
@@ -1463,6 +1535,7 @@ let
       libjpeg
       zlib
     ];
+    cppRouting = [ pkgs.zlib ];
     crandep = [ pkgs.gsl ];
     csaw = with pkgs; [
       zlib
@@ -1485,6 +1558,11 @@ let
       zlib
     ];
     devEMF = [ pkgs.zlib ];
+    dicomr = with pkgs; [
+      libjpeg
+      zlib
+    ];
+    dicomtk = [ pkgs.zlib ];
     diffHic = with pkgs; [
       xz
       bzip2
@@ -1526,6 +1604,10 @@ let
       sqlite
     ];
     gdalraster = [ pkgs.proj ];
+    gdscloud = with pkgs; [
+      curl
+      openssl
+    ];
     gdtools =
       with pkgs;
       [
@@ -1538,16 +1620,24 @@ let
         libxdmcp
       ];
     gert = [ pkgs.libgit2 ];
+    gesel = [ pkgs.zlib ];
     gfilogisreg = [ pkgs.gmp ];
     ggiraph = [ pkgs.libpng ];
     git2r = [ pkgs.libgit2 ];
     glpkAPI = [ pkgs.gmp ];
+    glpsol = with pkgs; [
+      glpk
+      gmp
+    ];
     gmapR = [ pkgs.zlib ];
     gmp = [ pkgs.gmp ];
     gpg = [ pkgs.gpgme ];
     gpuMagic = [ pkgs.ocl-icd ];
     gridGraphics = [ pkgs.which ];
-    gridmicrotex = [ pkgs.freetype ];
+    gridmicrotex = with pkgs; [
+      freetype
+      fribidi
+    ];
     h5vc = with pkgs; [
       zlib
       bzip2
@@ -1685,12 +1775,14 @@ let
     odbc = [ pkgs.unixodbc ];
     oligo = [ pkgs.zlib ];
     openssl = [ pkgs.openssl ];
+    opentimsr = [ pkgs.zstd ];
     otelsdk = with pkgs; [
       curl
       protobuf
       zlib
     ];
     pak = [ pkgs.curl ];
+    panpathAudit = [ pkgs.zlib ];
     parseLatex = [ pkgs.icu ];
     pbdZMQ = [ pkgs.zeromq ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ pkgs.darwin.binutils ];
     pcaL1 = [ pkgs.clp ];
@@ -1792,6 +1884,7 @@ let
     ];
     rmatio = [ pkgs.zlib ];
     rmoriebricklayer = [ pkgs.curl ];
+    rmoriedata = [ pkgs.zlib ];
     rmumps = with pkgs; [ zlib ];
     rrd = [ pkgs.rrdtool ];
     rsbml = [ pkgs.libsbml ];
@@ -1955,6 +2048,7 @@ let
     ];
     uqsa = [ pkgs.gsl ];
     vapour = [ pkgs.proj ];
+    variplex = [ pkgs.zlib ];
     vcfR = with pkgs; [ zlib ];
     vcfppR = with pkgs; [
       bzip2
@@ -1964,6 +2058,7 @@ let
       zlib
     ];
     vdiffr = [ pkgs.libpng ];
+    volumr = [ pkgs.zlib ];
     webp = [ pkgs.libwebp ];
     websocket = [ pkgs.openssl ];
     writexl = with pkgs; [ zlib ];
@@ -1979,6 +2074,10 @@ let
       ++ lib.optionals stdenv.hostPlatform.isDarwin [ xz ];
     yyjsonr = [ pkgs.zlib ];
     zlib = [ pkgs.zlib ];
+    zuhttp = with pkgs; [
+      openssl
+      zlib
+    ];
     # keep-sorted end
   };
 
@@ -2116,6 +2215,7 @@ let
     "gasanalyzer"
     "ggiraph"
     "iemisc"
+    "igblastr"
     "immuneSIM"
     "margaret"
     "mastif"
@@ -2139,6 +2239,7 @@ let
     "systemPipeShiny"
     "tabs"
     "teal_code"
+    "vegdata"
     "wppi"
     # keep-sorted end
   ];
@@ -2221,11 +2322,33 @@ let
       '';
     });
 
+    BigDataStatMeth = old.BigDataStatMeth.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        # needed to avoid "log limit exceeded" on Hydra
+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
+      };
+    });
+
+    BioIndex = old.BioIndex.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
     BiocParallel = old.BiocParallel.overrideAttrs (attrs: {
       env = (attrs.env or { }) // {
         NIX_CFLAGS_COMPILE =
           attrs.env.NIX_CFLAGS_COMPILE or ""
           + lib.optionalString stdenv.hostPlatform.isDarwin " -Wno-error=missing-template-arg-list-after-template-kw";
+      };
+    });
+
+    CNAnorm = old.CNAnorm.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        R_MAKEVARS_SITE = pkgs.writeText "Makevars" ''
+          FFLAGS = -g -O2 -std=f95
+          FCFLAGS = -g -O2 -std=f95
+        '';
       };
     });
 
@@ -2255,8 +2378,39 @@ let
       };
     });
 
+    DesignLibrary = old.DesignLibrary.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
+    EcoEnsemble = old.EcoEnsemble.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        # needed to avoid "log limit exceeded" on Hydra
+        NIX_CFLAGS_COMPILE =
+          attrs.env.NIX_CFLAGS_COMPILE or ""
+          + " -Wno-deprecated-declarations -Wno-nonnull -Wno-ignored-attributes";
+      };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
+    });
+
     FLAMES = old.FLAMES.overrideAttrs (attrs: {
       patches = [ ./patches/FLAMES.patch ];
+    });
+
+    FastJM = old.FastJM.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        # needed to avoid "log limit exceeded" on Hydra
+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
+      };
+    });
+
+    FeNEU = old.FeNEU.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
     });
 
     FlexReg = old.FlexReg.overrideAttrs (attrs: {
@@ -2267,6 +2421,12 @@ let
 
       # consumes a lot of resources in parallel
       enableParallelBuilding = false;
+    });
+
+    GSEAlens = old.GSEAlens.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
     });
 
     HilbertVis = old.HilbertVis.overrideAttrs (attrs: {
@@ -2291,12 +2451,30 @@ let
       };
     });
 
+    MosaiClusteR = old.MosaiClusteR.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
     NGCHM = old.NGCHM.overrideAttrs (attrs: {
       postPatch = ''
         substituteInPlace "inst/base.config/conf.d/01-server-protocol-scl.R" \
           --replace-fail \
           "/bin/hostname" "${lib.getBin pkgs.hostname}/bin/hostname"
       '';
+    });
+
+    NGSToolKit = old.NGSToolKit.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
+    OdysseusPathwayModule = old.OdysseusPathwayModule.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
     });
 
     OpenMx = old.OpenMx.overrideAttrs (attrs: {
@@ -2312,6 +2490,18 @@ let
         substituteInPlace "src/segment.c" \
         --replace-fail "Calloc" "R_Calloc"
       '';
+    });
+
+    ProbBreed = old.ProbBreed.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        # needed to avoid "log limit exceeded" on Hydra
+        NIX_CFLAGS_COMPILE =
+          attrs.env.NIX_CFLAGS_COMPILE or ""
+          + " -Wno-deprecated-declarations -Wno-nonnull -Wno-ignored-attributes";
+      };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
     });
 
     RAppArmor = old.RAppArmor.overrideAttrs (attrs: {
@@ -2387,13 +2577,9 @@ let
 
     Rhdf5lib =
       let
-        hdf5 = pkgs.hdf5.overrideAttrs (attrs: {
-          cmakeFlags = (attrs.cmakeFlags or [ ]) ++ [ "-DHDF5_ENABLE_ROS3_VFD:BOOL=TRUE" ];
-          buildInputs = (attrs.buildInputs or [ ]) ++ [ pkgs.curl ];
-          postInstall = (attrs.postInstall or "") + ''
-            cp src/libhdf5.settings $dev/lib
-          '';
-        });
+        hdf5 = pkgs.hdf5.override {
+          ros3Support = true;
+        };
       in
       old.Rhdf5lib.overrideAttrs (attrs: {
         propagatedBuildInputs = (attrs.propagatedBuildInputs or [ ]) ++ [
@@ -2412,6 +2598,15 @@ let
       preConfigure = ''
         substituteInPlace R/zzz.R --replace-fail "-lcurl" "-L${pkgs.curl.out}/lib -lcurl"
       '';
+    });
+
+    RoBTT = old.RoBTT.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
+      };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
     });
 
     Rrdrand = old.Rrdrand.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
@@ -2474,6 +2669,12 @@ let
             CXX14PICFLAGS = -fPIC
           ''
         );
+      };
+    });
+
+    VectrixDB = old.VectrixDB.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
       };
     });
 
@@ -2578,6 +2779,48 @@ let
       ];
     });
 
+    bayeslist = old.bayeslist.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        # needed to avoid "log limit exceeded" on Hydra
+        NIX_CFLAGS_COMPILE =
+          attrs.env.NIX_CFLAGS_COMPILE or ""
+          + " -Wno-deprecated-declarations -Wno-nonnull -Wno-ignored-attributes";
+      };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
+    });
+
+    beautils = old.beautils.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
+    blisa = old.blisa.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
+    bnviewer = old.bnviewer.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
+    cbq = old.cbq.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        # needed to avoid "log limit exceeded" on Hydra
+        NIX_CFLAGS_COMPILE =
+          attrs.env.NIX_CFLAGS_COMPILE or ""
+          + " -Wno-deprecated-declarations -Wno-nonnull -Wno-ignored-attributes";
+      };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
+    });
+
     cisPath = old.cisPath.overrideAttrs (attrs: {
       hardeningDisable = [ "format" ];
     });
@@ -2599,6 +2842,10 @@ let
     dbarts = old.dbarts.override { platforms = lib.platforms.x86_64 ++ lib.platforms.x86; };
 
     exifr = old.exifr.overrideAttrs (attrs: {
+      propagatedBuildInputs = (attrs.propagatedBuildInputs or [ ]) ++ [
+        pkgs.perl
+        pkgs.exiftool
+      ];
       postPatch = ''
         for f in .onLoad .onAttach ; do
           substituteInPlace R/load_hook.R \
@@ -2690,6 +2937,12 @@ let
       buildInputs = (attrs.buildInputs or [ ]) ++ [ new.Rhdf5lib.hdf5 ];
     });
 
+    hipecR = old.hipecR.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
     immunotation =
       let
         MHC41alleleList = fetchurl {
@@ -2737,6 +2990,21 @@ let
       '';
     });
 
+    jfa = old.jfa.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
+      };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
+    });
+
+    lisat = old.lisat.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
     littler = old.littler.overrideAttrs (attrs: {
       postInstall = ''
         install -d $out/bin $out/share/man/man1
@@ -2760,10 +3028,33 @@ let
       hardeningDisable = [ "format" ];
     });
 
+    metaBMA = old.metaBMA.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
+      };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
+    });
+
     metahdep = old.metahdep.overrideAttrs (attrs: {
       env = (attrs.env or { }) // {
         # Avoid incompatible pointer type error
         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-int-conversion";
+      };
+    });
+
+    methylclock = old.methylclock.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        # needed to avoid "log limit exceeded" on Hydra
+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
+      };
+    });
+
+    mgcca = old.mgcca.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        # needed to avoid "log limit exceeded" on Hydra
+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
       };
     });
 
@@ -2819,6 +3110,12 @@ let
       '';
     });
 
+    optedr = old.optedr.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
+    });
+
     pak = old.pak.overrideAttrs (attrs: {
       preConfigure = ''
         patchShebangs src/library/*/configure
@@ -2831,6 +3128,15 @@ let
             sed -i 's#system("which \(\w\+\)"[^)]*)#"${pkgs.cctools}/bin/\1"#g' $file
         done
       '';
+    });
+
+    pema = old.pema.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
+      };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
     });
 
     quarto = old.quarto.overrideAttrs (attrs: {
@@ -2996,6 +3302,9 @@ let
         # needed to avoid "log limit exceeded" on Hydra
         NIX_CFLAGS_COMPILE = attrs.env.NIX_CFLAGS_COMPILE or "" + " -Wno-ignored-attributes";
       };
+
+      # consumes a lot of resources in parallel
+      enableParallelBuilding = false;
     });
 
     rvisidata = old.rvisidata.overrideAttrs (attrs: {
@@ -3005,6 +3314,12 @@ let
         substituteInPlace R/tmux.r --replace-fail \
           "return(\"vd\")" "return(\"${lib.getBin pkgs.visidata}/bin/vd\")"
       '';
+    });
+
+    rvtk = old.rvtk.overrideAttrs (attrs: {
+      env = (attrs.env or { }) // {
+        VTK_DIR = "${lib.getDev pkgs.vtk}";
+      };
     });
 
     s2 = old.s2.overrideAttrs (attrs: {
@@ -3046,6 +3361,12 @@ let
         }
         EOF
       '';
+    });
+
+    statuser = old.statuser.overrideAttrs (attrs: {
+      env = attrs.env or { } // {
+        LC_ALL = if stdenv.hostPlatform.isDarwin then "en_US.UTF-8" else "C.UTF-8";
+      };
     });
 
     symengine = old.symengine.overrideAttrs (_: {

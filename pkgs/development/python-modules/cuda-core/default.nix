@@ -138,6 +138,10 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
         --replace-fail \
           '[sys.executable, "-I", ' \
           '[sys.executable, '
+    ''
+    # Samples run from their own directory, outside of sourceRoot (hence read-only), and write their outputs there
+    + ''
+      chmod -R u+w ../samples
     '';
 
   nativeCheckInputs = [
@@ -150,6 +154,9 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     pytestCheckHook
     setuptools
   ];
+
+  # Don't collect the tests of the vendored CCCL submodule (third_party/cccl)
+  enabledTestPaths = [ "tests" ];
 
   disabledTests = [
     # Fail inside the sandbox:
@@ -172,6 +179,14 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     "test_wrapper_covers_all_binding_members"
     "test_clock_event_reasons"
 
+    # Inspect the sources, which are removed in preCheck:
+    #   FileNotFoundError: [Errno 2] No such file or directory: '/build/source/cuda_core/cuda/core/...'
+    "test_missing_table_entry_names_the_mismatch"
+    "test_null_baseline_entry_fails_the_fill_once_and_latches"
+
+    # Spawns an interpreter without PYTHONPATH: ModuleNotFoundError: No module named 'cuda'
+    "test_keyboard_interrupt_during_a_fill_reaches_the_user"
+
     # Assumes green context SM partitions of at least 8 on compute capability >= 9.0; GB10 (12.1) reports 2
     "test_arch_constraints_hopper_plus"
   ];
@@ -180,6 +195,15 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     # AssertionError (tries to run an external python process that imports `cuda`)
     # ModuleNotFoundError: No module named 'cuda'
     "tests/test_rlcompleter_patch.py"
+
+    # Check the consistency of the source tree, which is removed in preCheck, and spawn interpreters without
+    # PYTHONPATH (ModuleNotFoundError: No module named 'cuda')
+    "tests/test_bindings_floor.py"
+    "tests/test_rt_layout.py"
+
+    # Tests the build backend, which we don't need here
+    # ModuleNotFoundError: No module named 'distutils'
+    "tests/test_build_hooks.py"
   ];
 
   # Tests require a GPU

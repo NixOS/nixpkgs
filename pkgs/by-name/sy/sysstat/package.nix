@@ -2,30 +2,41 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  coreutils,
   gettext,
+  bashNonInteractive,
   bzip2,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sysstat";
-  version = "12.8.0";
+  version = "12.8.1";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "sysstat";
     repo = "sysstat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iBGxggoA6x0VYWgF0QiPnmyjyTSetA1BZwFRBU55s4I=";
+    hash = "sha256-5OTsYpN3uKqdr45cDkabPzt/3RnGCMElKodff3sgFEQ=";
   };
 
-  buildInputs = [ gettext ];
+  nativeBuildInputs = [
+    gettext
+  ];
 
-  preConfigure = ''
-    export PATH_CP=$(type -tp cp)
-    export PATH_CHKCONFIG=/no-such-program
-    export BZIP=${bzip2.bin}/bin/bzip2
-    export SYSTEMCTL=systemctl
-    export COMPRESS_MANPG=n
-  '';
+  buildInputs = [
+    bashNonInteractive
+  ];
+
+  env = {
+    PATH_CP = "${coreutils}/bin/cp";
+    PATH_CHKCONFIG = "/no-such-program";
+    BZIP = "${bzip2.bin}/bin/bzip2";
+    SYSTEMCTL = "systemctl";
+    COMPRESS_MANPG = "n";
+  };
 
   makeFlags = [
     "SYSCONFIG_DIR=$(out)/etc"

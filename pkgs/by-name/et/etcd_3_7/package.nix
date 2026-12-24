@@ -12,7 +12,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "etcd";
-  version = "3.7.3";
+  version = "3.7.5";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -21,12 +21,12 @@ buildGoModule (finalAttrs: {
     owner = "etcd-io";
     repo = "etcd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+MNq3Ucj0qYXLOclSHhxISnoham07Vbs+K8Qyx/CSXk=";
+    hash = "sha256-it7ofBFoGFjx6bfcUQgHYGnnfrW4rLZlSWdrue4+Ags=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
 
-  vendorHash = "sha256-i5lFN/ZmEh67mgpyfLPNX/IpGJ4SYjql00fvlQ1p9pg=";
+  vendorHash = "sha256-pW5bRi3h/yp+PfJxljBcjFbLNGahrQA2LPGUOXdzZAA=";
 
   overrideModAttrs = _: {
     buildPhase = ''

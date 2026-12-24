@@ -24,17 +24,20 @@
   darwin,
   versionCheckHook,
   zlib,
+
+  withDefaultFeatures ? true,
+  features ? [ ],
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vector";
-  version = "0.62.0";
+  version = "0.64.0";
 
   src = fetchFromGitHub {
     owner = "vectordotdev";
     repo = "vector";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6036j5ZmzVQVwqxlyguGm3gU2SMvU5ufUe4ZXJZKupo=";
+    hash = "sha256-y98i6tmhWrKO1/TVaVRu+aGW/WSsSbaAuvGDa0Aox/A=";
   };
 
   cargoPatches = [
@@ -49,7 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./mongodb-metrics-system-ca.patch
   ];
 
-  cargoHash = "sha256-L5IFgM/xC3fIXylASYGSMUvAER67dRAyGQhZhuBgdkA=";
+  cargoHash = "sha256-uPTYbq9wrao44nG1cLisllDxfyPoy6MkS4RP9UdNMMw=";
 
   # cargo-auditable passes Vector's aws-config feature to vdev, which has no such feature.
   auditable = false;
@@ -79,6 +82,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     coreutils
     zlib
   ];
+
+  buildNoDefaultFeatures = !withDefaultFeatures;
+  buildFeatures = features;
 
   env = {
     # Fix build with gcc 15

@@ -246,7 +246,7 @@ mkWrapper type (
             "7"
           ])
           [
-            "Dotnet SDK ${version} is EOL, please use 8.0 (LTS) or 9.0 (Current)"
+            "Dotnet SDK ${version} is EOL, please use 10.0 (LTS) or 11.0 (Current)"
           ];
     };
   })

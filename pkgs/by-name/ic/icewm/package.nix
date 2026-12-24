@@ -42,13 +42,13 @@
 
 gccStdenv.mkDerivation (finalAttrs: {
   pname = "icewm";
-  version = "4.1.0";
+  version = "4.2.0";
 
   src = fetchFromGitHub {
     owner = "ice-wm";
     repo = "icewm";
     tag = finalAttrs.version;
-    hash = "sha256-RIT425SmLcNb9+va/DrMiU21Gq/gb/obCsd3mEEiXjU=";
+    hash = "sha256-65E2GX4gPnYSm8Q2427Bt7ouRZcR3kIaOVkEjIdoHog=";
   };
 
   strictDeps = true;

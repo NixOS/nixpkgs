@@ -8,13 +8,13 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "signal-export";
-  version = "3.9.3";
+  version = "3.9.4";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "signal_export";
-    hash = "sha256-i4VV1mOlUWz4mSXcSkMUB7mHnWlBu+6hcQR5oxshzqE=";
+    hash = "sha256-Q9nxisxJbGaMLdTkxNOZ5RQtXEG8O3V6GaPEADx32zM=";
   };
 
   build-system = with python3.pkgs; [

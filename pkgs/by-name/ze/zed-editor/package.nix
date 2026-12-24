@@ -7,6 +7,7 @@
   protobuf,
   fontconfig,
   aws-lc,
+  apple-sdk_26,
   libgit2,
   openssl,
   sqlite,
@@ -100,7 +101,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zed-editor";
-  version = "1.29.1";
+  version = "1.33.0";
 
   outputs = [
     "out"
@@ -113,30 +114,51 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "zed-industries";
     repo = "zed";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ez/IEIz5ALLwbE5OiGDd1WgIftR6R3H//v2TdPOIdww=";
+    hash = "sha256-/bZjcpmOZG18KfIeGY0tcJ1RBvnbWj3vofp3HKMAEQA=";
   };
 
-  postPatch = ''
+  postPatch =
     # Disable upstream's rustflags overrides to avoid linker issues
-    rm .cargo/config.toml
-
+    ''
+      rm .cargo/config.toml
+    ''
     # Dynamically link WebRTC instead of static
-    substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
-      --replace-fail "cargo:rustc-link-lib=static=webrtc" "cargo:rustc-link-lib=dylib=webrtc"
-
+    + ''
+      substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
+        --replace-fail \
+          "cargo:rustc-link-lib=static=webrtc" \
+          "cargo:rustc-link-lib=dylib=webrtc"
+    ''
     # The generate-licenses script wants a specific version of cargo-about eventhough
     # newer versions work just as well.
-    substituteInPlace script/generate-licenses \
-      --replace-fail '$CARGO_ABOUT_VERSION' '${cargo-about.version}'
-  ''
-  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    + ''
+      substituteInPlace script/generate-licenses \
+        --replace-fail \
+          '$CARGO_ABOUT_VERSION' \
+          '${cargo-about.version}'
+    ''
+    # gpui_apple reads shader types from its sibling gpui crate, which is versioned after vendoring.
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+      gpuiDir=$(basename "$cargoDepsCopy"/*/gpui-[0-9]*)
+      substituteInPlace "$cargoDepsCopy"/*/gpui_apple-*/build.rs \
+        --replace-fail '../gpui' "../$gpuiDir"
+    ''
+    # Link directly to the runtime output to avoid retaining livekit-libwebrtc.dev in RUNPATH.
     # webrtc-sys expects glib headers to be in the sysroot, so we have to point it in the right direction
-    substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
-      --replace-fail 'builder.include(&glib_path);' 'builder.include("${lib.getInclude glib}/include/glib-2.0");' \
-      --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
-  '';
+    + lib.optionalString stdenv.hostPlatform.isLinux ''
+      substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
+        --replace-fail \
+          'webrtc_dir.join("lib")' \
+          'Path::new("${lib.getLib livekit-libwebrtc}/lib")' \
+        --replace-fail \
+          'builder.include(&glib_path);' \
+          'builder.include("${lib.getInclude glib}/include/glib-2.0");' \
+        --replace-fail \
+          'builder.include(&glib_path_config);' \
+          'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
+    '';
 
-  cargoHash = "sha256-6nqsXKe4L8mTW88+RgkoACTXPHRrHhzkTDjSr2s5CZk=";
+  cargoHash = "sha256-RX4r3PquHxSF7DiXTyKcz2YNpfAYG8CZ2OIl6PKe/Mg=";
 
   __structuredAttrs = true;
 
@@ -176,6 +198,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxext
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    apple-sdk_26
     # required by installPhase
     git
   ];
@@ -204,10 +227,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     CARGO_PROFILE_RELEASE_DEBUG = "false";
 
     ALLOW_MISSING_LICENSES = true;
-    OPENSSL_NO_VENDOR = true;
-    LIBGIT2_NO_VENDOR = true;
-    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-    ZSTD_SYS_USE_PKG_CONFIG = true;
     # Setting this environment variable allows to disable auto-updates
     # https://zed.dev/docs/development/linux#notes-for-packaging-zed
     ZED_UPDATE_EXPLANATION = "Zed has been installed using Nix. Auto-updates have thus been disabled.";
@@ -246,14 +265,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   useNextest = true;
-
-  checkFlags = [
-    # GPUI debug selectors are disabled in release builds, so this UI test
-    # cannot look up the footer's bounds.
-    # https://github.com/zed-industries/zed/issues/65611
-    "--skip"
-    "watcher_debug::tests::tabs_separate_rows_and_keep_footer_visible"
-  ];
 
   remoteServerExecutableName = "zed-remote-server-${channel}-${finalAttrs.version}+${channel}";
   installPhase = ''
@@ -303,6 +314,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
       export APP_ARGS="%U"
       mkdir -p "$out/share/applications"
       ${lib.getExe envsubst} < "crates/zed/resources/zed.desktop.in" > "$out/share/applications/dev.zed.Zed.desktop"
+    )
+
+    # extracted from crates/zed/resources/flatpak/manifest-template.json and script/flatpak/bundle-flatpak
+    (
+      export APP_ID="dev.zed.Zed"
+      export APP_NAME="Zed"
+      export BRANDING_LIGHT="#99c1f1"
+      export BRANDING_DARK="#1a5fb4"
+      metainfo="$out/share/metainfo/$APP_ID.metainfo.xml"
+      mkdir -p "$out/share/metainfo"
+      ${lib.getExe envsubst} < "crates/zed/resources/flatpak/zed.metainfo.xml.in" > "$metainfo"
+      substituteInPlace "$metainfo" --replace-fail '@release_info@' "$(< crates/zed/resources/flatpak/release-info/${channel})"
     )
   ''
   + lib.optionalString buildRemoteServer ''

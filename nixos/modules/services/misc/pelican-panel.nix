@@ -35,6 +35,8 @@ let
     APP_INSTALLED = true;
     APP_URL = cfg.domain;
 
+    PANEL_DASHBOARD_UPDATE_ENABLED = false;
+
     DB_DATABASE = "pelican";
     DB_USERNAME = "pelican";
     DB_CONNECTION = cfg.database.type;
@@ -81,6 +83,7 @@ let
     # Rebuild the working webroot when the panel package changes
     if [ "$(cat $WWW/.nix-store-path 2>/dev/null || true)" != "$STORE" ]; then
       rm -rf "$WWW"
+      rm -rf "$STATE"/bootstrap-cache/*
       cp -r "$STORE" "$WWW"
       chmod -R u+w "$WWW"
       echo "$STORE" > "$WWW/.nix-store-path"
@@ -250,16 +253,16 @@ in
       }
     ];
 
-    users.users = optionalAttrs (cfg.user == "pelican") {
-      pelican = {
-        isSystemUser = true;
-        inherit (cfg) group;
-        home = cfg.stateDir;
+    users = {
+      users = optionalAttrs (cfg.user == "pelican") {
+        pelican = {
+          isSystemUser = true;
+          inherit (cfg) group;
+          home = cfg.stateDir;
+        };
       };
-    };
 
-    users.groups = optionalAttrs (cfg.group == "pelican") {
-      pelican = { };
+      groups = optionalAttrs (cfg.group == "pelican") { pelican = { }; };
     };
 
     services = {
@@ -393,6 +396,7 @@ in
           pelican-scheduler = {
             description = "Pelican Panel Scheduler";
             after = [ "pelican-setup.service" ];
+            requires = [ "pelican-setup.service" ];
 
             serviceConfig = {
               Type = "oneshot";

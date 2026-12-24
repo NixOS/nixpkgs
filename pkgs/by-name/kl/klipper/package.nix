@@ -14,13 +14,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "klipper";
-  version = "0.13.0-unstable-2026-10-01";
+  version = "0.14.0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "Klipper3d";
     repo = "klipper";
-    rev = "e2b99a9159f992169c1ba53029dec020e850cc99";
-    sha256 = "sha256-kB7RYtPkukZ2ZKBCRZBRf6bM6muP0u+qN2Q29qNno5k=";
+    rev = "f7e0207c4e82c1961476874aad070b1dfc76667e";
+    sha256 = "sha256-474thUMn6LjidFXnvFPASnFu1np3IjZP5gydkdNLHDk=";
   };
 
   sourceRoot = "${src.name}/klippy";

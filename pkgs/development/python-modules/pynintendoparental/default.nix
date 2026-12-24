@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pynintendoparental";
-  version = "2.6.3";
+  version = "2.7.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pantherale0";
     repo = "pynintendoparental";
     tag = finalAttrs.version;
-    hash = "sha256-LjRHMnwxVvpfBHrrIDjb2a7QdI4SPK3Jf2FXQHkDDuk=";
+    hash = "sha256-JXcebFEpM0r1TumHhZeAvP6v7HGCJEfinOJLj+kMJw4=";
   };
 
   postPatch = ''

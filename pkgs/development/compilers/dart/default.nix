@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dart";
-  version = "3.14.0";
+  version = "3.14.3";
 
   src =
     let
@@ -25,10 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
         aarch64-darwin = "macos-arm64";
       };
       hash = selectSystem {
-        x86_64-linux = "sha256-kPf9df4h4WQ3d434gvKAkQ2bvUgJyQAk8h3oJDXd7R0=";
-        aarch64-linux = "sha256-K7mhlBjO2Nn1zJ5/qi3LvH3JOIKyh7jNjbhZ76GRyIg=";
-        riscv64-linux = "sha256-xv/dbLYKIxYR7keqOtdE82lJ93YYw2rcHLulh3BQ6vU=";
-        aarch64-darwin = "sha256-hM5+UPGKck1qKbM69cShaxYOn7ZGIuEtV1s8njQgUJs=";
+        x86_64-linux = "sha256-ZI696WKqszQJnctfm7vOfFjnuJo0OuiygpDJcjv6vgI=";
+        aarch64-linux = "sha256-1GF5dmj1RF0o7zHy1QCthRSY3e91oYDLPeyl56Lfbpo=";
+        riscv64-linux = "sha256-SdIdJYeQj69MD8waL3eaYlmQfA/S9GuRTZOFcDiU43Q=";
+        aarch64-darwin = "sha256-iC2yfl92qy96QN7jaIRUO9alomv4XTVTh/8lq3TueEQ=";
       };
     in
     fetchurl {
@@ -39,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
 
   nativeBuildInputs = [ unzip ];
+
+  strictDeps = true;
 
   installPhase = ''
     runHook preInstall
@@ -64,18 +66,27 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
+  __structuredAttrs = true;
+
   passthru = {
     fetchGitHashesScript = ./fetch-git-hashes.py;
     updateScript = ./update.sh;
     tests = {
-      testCreate = runCommand "dart-test-create" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
-        PROJECTNAME="dart_test_project"
-        dart create --no-pub $PROJECTNAME
+      testCreate =
+        runCommand "dart-test-create"
+          {
+            nativeBuildInputs = [ finalAttrs.finalPackage ];
+            strictDeps = true;
+            __structuredAttrs = true;
+          }
+          ''
+            PROJECTNAME="dart_test_project"
+            dart create --no-pub $PROJECTNAME
 
-        [[ -d $PROJECTNAME ]]
-        [[ -f $PROJECTNAME/bin/$PROJECTNAME.dart ]]
-        touch $out
-      '';
+            [[ -d $PROJECTNAME ]]
+            [[ -f $PROJECTNAME/bin/$PROJECTNAME.dart ]]
+            touch $out
+          '';
 
       testCompile =
         runCommand "dart-test-compile"
@@ -87,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
               cctools
               darwin.sigtool
             ];
+            strictDeps = true;
+            __structuredAttrs = true;
           }
           ''
             HELLO_MESSAGE="Hello, world!"

@@ -15,7 +15,6 @@
   libdbusmenu,
   libdbusmenu-gtk3,
   libepoxy,
-  libgcrypt,
   libgpg-error,
   lz4,
   nspr,
@@ -28,11 +27,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "reqable";
-  version = "3.3.11";
+  version = "3.3.19";
 
   src = fetchurl {
     url = "https://github.com/reqable/reqable-app/releases/download/${finalAttrs.version}/reqable-app-linux-x86_64.deb";
-    hash = "sha256-+fpFTu9eZjjyCSFRKK3b6hxxHm5mOR5XZXMXCR1qW5s=";
+    hash = "sha256-BnxWbtNRvROa0Nz2uo+WU3C+5rcmZP2sacDgtCTg7xc=";
   };
 
   nativeBuildInputs = [
@@ -52,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
     libdbusmenu
     libdbusmenu-gtk3
     libepoxy
-    libgcrypt
     libgpg-error
     lz4
     nspr

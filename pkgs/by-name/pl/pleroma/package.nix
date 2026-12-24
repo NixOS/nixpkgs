@@ -19,14 +19,14 @@ let
 in
 beamPackages.mixRelease rec {
   pname = "pleroma";
-  version = "2.11.1";
+  version = "2.12.0";
 
   src = fetchFromForgejo {
     domain = "git.pleroma.social";
     owner = "pleroma";
     repo = "pleroma";
     rev = "v${version}";
-    hash = "sha256-oXMg6NJZZW8aQu8AONaqgty6JYp2C9uB6NK7LaM0Zpc=";
+    hash = "sha256-td2g84ZeuxXfCvEd1qL2niz0dVDrPQnE/l2jB5XpNso=";
   };
 
   patches = [ ./Revert-Config-Restrict-permissions-of-OTP-config.patch ];
@@ -98,6 +98,13 @@ beamPackages.mixRelease rec {
           glib.dev
         ];
         env.VIX_COMPILATION_MODE = "PLATFORM_PROVIDED_LIBVIPS";
+        # libvips 8.19 exposes raw C callback arguments; Vix already skips
+        # unsupported optional types once their metadata can be read.
+        postPatch = ''
+          substituteInPlace c_src/g_object/g_param_spec.c \
+            --replace-fail 'G_IS_PARAM_SPEC_OBJECT(pspec)) {' \
+                           'G_IS_PARAM_SPEC_OBJECT(pspec) || G_IS_PARAM_SPEC_POINTER(pspec)) {'
+        '';
       };
 
       # This needs a different version (1.0.14 -> 1.0.18) to build properly with

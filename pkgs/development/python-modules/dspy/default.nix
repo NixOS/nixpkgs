@@ -85,6 +85,12 @@ buildPythonPackage (finalAttrs: {
   # time, which fails in environments without direct internet access.
   postPatch = ''
     sed -i '1i import os; os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "true")' dspy/__init__.py
+
+    # Keep checking the returned logprobs without asserting on LiteLLM's
+    # additional refusal field.
+    substituteInPlace tests/clients/test_lm.py \
+      --replace-fail 'assert result[0]["logprobs"].model_dump() == {' \
+                     'assert result[0]["logprobs"].model_dump(exclude={"refusal"}) == {'
   '';
 
   pythonImportsCheck = [ "dspy" ];

@@ -12,17 +12,17 @@
 
 buildGoLatestModule (finalAttrs: {
   pname = "updatecli";
-  version = "0.123.0";
+  version = "0.126.0";
 
   src = fetchFromGitHub {
     owner = "updatecli";
     repo = "updatecli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-/raZSiPU9AYP9yDgA5Bt4Fc/XJwv3tp/XC4LgCSxFfo=";
+    hash = "sha256-U+ud63358XF0tPI4mJE6MknFrJzDK9M7DPmgySrkkOM=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-NdSccZWDyULv3WCwRxWypYK9pLjtSL9EuSkGFnyJaB0=";
+  vendorHash = "sha256-h5CIJXYhHOKJRzKIR1oE8m9m9C8NevkQDxjnZJ5nHaI=";
 
   # tests require network access
   doCheck = false;
@@ -56,6 +56,8 @@ buildGoLatestModule (finalAttrs: {
     $out/bin/updatecli man > updatecli.1
     installManPage updatecli.1
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Declarative Dependency Management tool";

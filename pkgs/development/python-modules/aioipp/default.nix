@@ -1,7 +1,7 @@
 {
   lib,
   aiohttp,
-  aresponses,
+  aiointercept,
   awesomeversion,
   buildPythonPackage,
   deepmerge,
@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioipp";
-  version = "0.21.1";
+  version = "0.22.2";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
     owner = "brianegge";
     repo = "aioipp";
     tag = finalAttrs.version;
-    hash = "sha256-jqOSUYHbf/TonO5fHO+Cy99wIiRxmjRUb+PlQMN9/88=";
+    hash = "sha256-ciZICQFkqbJmCpYMelL1G9OxzOxXZ5oEuA25qILaEqA=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    aresponses
+    aiointercept
     pytest-asyncio
     pytest-cov-stub
     pytestCheckHook

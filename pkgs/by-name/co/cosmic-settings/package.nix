@@ -20,6 +20,7 @@
   desktop-file-utils,
   cosmic-randr,
   xkeyboard_config,
+  zstd,
   nix-update-script,
   nixosTests,
 }:
@@ -30,33 +31,28 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cosmic-settings";
-  version = "1.11.0";
+  version = "1.12.0";
 
   # nixpkgs-update: no auto update
   src = fetchFromGitHub {
     owner = "pop-os";
     repo = "cosmic-settings";
     tag = "epoch-${finalAttrs.version}";
-    hash = "sha256-+XUqK6RbPZUPFQpPgnrIkPXD5lgJmoNmA3N2aYz9u0s=";
+    hash = "sha256-Jzm/TNX+zmX0+iYclDWtMSUoOQLhMbEObn969I45xRM=";
   };
 
-  cargoHash = "sha256-2jr8cLGIkaGgHcnwV7ytiabBtoXBR4BnP6Td60q1cvc=";
+  cargoHash = "sha256-mLCI1n34nwshhXqMn3ui3+LIEG3r1LPBsOcicbi44BU=";
 
   separateDebugInfo = true;
   __structuredAttrs = true;
 
   nativeBuildInputs = [
-    cmake
     just
     libcosmicAppHook'
     pkg-config
-    rustPlatform.bindgenHook
   ];
 
   buildInputs = [
-    expat
-    fontconfig
-    freetype
     libinput
     pipewire
     pulseaudio
@@ -64,6 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     dav1d
     pciutils
     desktop-file-utils
+    zstd
   ];
 
   dontUseJustBuild = true;

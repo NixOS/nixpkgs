@@ -9,13 +9,13 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "cloudlog";
-  version = "2.8.22";
+  version = "3.1.0";
 
   src = fetchFromGitHub {
     owner = "magicbug";
     repo = "Cloudlog";
     rev = version;
-    hash = "sha256-x40+h6tRfcp2YewPvzkHAZAj6jSLtcjiQyA73sBPugo=";
+    hash = "sha256-pBePWmnkmp4LH3L4dbWv1IF1vBZdrJoKkWeqT5yN4uQ=";
   };
 
   postPatch = ''

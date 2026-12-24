@@ -7,17 +7,17 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "php-cs-fixer";
-  version = "3.95.30";
+  version = "3.95.33";
 
   src = fetchFromGitHub {
     owner = "PHP-CS-Fixer";
     repo = "PHP-CS-Fixer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8qvcKBSsJlhIZNZlacyxRpvbyKabXQZdiRvfLDJb8oo=";
+    hash = "sha256-z6iEPWRx15kajgDyTvIxjkSskQBDBCKgFAHPeheXLQc=";
   };
 
   composerLock = ./composer.lock;
-  vendorHash = "sha256-RGsI2dvqUtKmCH2q3B15i1rbGW9OEfS4OK1Ed70v3po=";
+  vendorHash = "sha256-KoYENtmLHdqxHfQpxsS38J9mr4ii/cpwv0tdE2il0js=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

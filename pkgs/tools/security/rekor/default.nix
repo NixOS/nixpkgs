@@ -15,13 +15,13 @@ let
     }:
     buildGoModule rec {
       inherit pname;
-      version = "1.6.1";
+      version = "1.6.6";
 
       src = fetchFromGitHub {
         owner = "sigstore";
         repo = "rekor";
         rev = "v${version}";
-        hash = "sha256-mQzd4tlOsb535wqzrwOQDNnkqn9MuvwXz3PnSmSl17s=";
+        hash = "sha256-5gusgQv9xYnft6irz+NbLxG3gsSF+2+M4GdtqU16xkc=";
         # populate values that require us to use git. By doing this in postFetch we
         # can delete .git afterwards and maintain better reproducibility of the src.
         leaveDotGit = true;
@@ -34,7 +34,7 @@ let
         '';
       };
 
-      vendorHash = "sha256-T0ZFLhI57uQvkN0+UjKTxO/uLyWRgBW2f9KcxA/zZDY=";
+      vendorHash = "sha256-1Ek5JI8GcDGl5THqvgWbmimsxMK0NBaWlaDBmQh0t2Y=";
 
       nativeBuildInputs = [ installShellFiles ];
 

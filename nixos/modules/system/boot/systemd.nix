@@ -193,6 +193,9 @@ let
   ++ optionals cfg.package.withNspawn [
     "systemd-nspawn@.service"
   ]
+  ++ optionals cfg.package.withVmspawn [
+    "systemd-vmspawn@.service"
+  ]
   ++ [
     # Misc.
     "systemd-sysctl.service"
@@ -260,23 +263,7 @@ in
 
   options.systemd = {
 
-    package = mkPackageOption pkgs "systemd" { } // {
-      # HORRIBLE HACK
-      # Put back the patch that completely broke most networkd setups.
-      # This needs to be reverted and either reinstated in the package
-      # proper, or fixed within the networkd NixOS module, but right now
-      # we just need things to stop being on fire. -K900
-      #
-      # DO NOT remove this without verifying at least
-      # nixosTests.predictable-interface-names.predictableNetworkdSystemdStage1
-      apply =
-        pkg:
-        pkg.overrideAttrs (prevAttrs: {
-          patches = prevAttrs.patches or [ ] ++ [
-            ./systemd-search-path.patch
-          ];
-        });
-    };
+    package = mkPackageOption pkgs "systemd" { };
 
     enableStrictShellChecks = mkEnableOption "" // {
       description = ''
@@ -804,27 +791,6 @@ in
     systemd.generatorEnvironment = {
       PATH = lib.makeBinPath cfg.generatorPath;
     };
-
-    system.requiredKernelConfig = map config.lib.kernelConfig.isEnabled [
-      "DEVTMPFS"
-      "CGROUPS"
-      "INOTIFY_USER"
-      "SIGNALFD"
-      "TIMERFD"
-      "EPOLL"
-      "NET"
-      "SYSFS"
-      "PROC_FS"
-      "FHANDLE"
-      "CRYPTO_USER_API_HASH"
-      "CRYPTO_HMAC"
-      "CRYPTO_SHA256"
-      "DMIID"
-      "AUTOFS_FS"
-      "TMPFS_POSIX_ACL"
-      "TMPFS_XATTR"
-      "SECCOMP"
-    ];
 
     # Generate timer units for all services that have a ‘startAt’ value.
     systemd.timers = mapAttrs (name: service: {

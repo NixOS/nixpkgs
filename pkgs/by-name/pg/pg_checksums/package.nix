@@ -3,7 +3,7 @@
   clangStdenv,
   fetchFromGitHub,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   postgresql,
 }:
 
@@ -32,7 +32,7 @@ clangStdenv.mkDerivation rec {
 
   preConfigure = ''
     substituteInPlace doc/stylesheet-man.xsl \
-      --replace "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" "${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+      --replace "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" "${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl"
   '';
 
   installPhase = ''

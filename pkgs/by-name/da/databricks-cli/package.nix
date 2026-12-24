@@ -9,7 +9,7 @@
 }:
 buildGoLatestModule (finalAttrs: {
   pname = "databricks-cli";
-  version = "1.26.0";
+  version = "1.32.0";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoLatestModule (finalAttrs: {
     owner = "databricks";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i/AkLWjYCJ30MwBhzEU93j1+s3grMpJVLwpZfkO/BXI=";
+    hash = "sha256-Gp8cFt+p/u71McPiDkV9Du9bl5NgeBjX5dJ7eifCabs=";
   };
 
-  vendorHash = "sha256-i6cL1bsU1a3xnog108fx9FhrU8SiwFJB3CuFyRitm/g=";
+  vendorHash = "sha256-Zc2Ms7mZkToTJI4NQMbTn+iJgMsi4RUCsB0w3DMV6J4=";
 
   subPackages = [ "." ];
 

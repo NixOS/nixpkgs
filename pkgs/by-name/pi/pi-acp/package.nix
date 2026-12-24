@@ -9,7 +9,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "pi-acp";
-  version = "0.0.34";
+  version = "0.0.35";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -18,10 +18,10 @@ buildNpmPackage (finalAttrs: {
     owner = "svkozak";
     repo = "pi-acp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QRwxOtTZOY+Np3PkAoy2o2PrUzEqjItM/372sCPlSMo=";
+    hash = "sha256-/5ga4YEi5GZ95ru+9gDpXp9iWVqmLeInIHddskO4uXg=";
   };
 
-  npmDepsHash = "sha256-BvLNtFfp1cMVjzWcMRSdhTqiJrTfbFoUbWkkPW9200o=";
+  npmDepsHash = "sha256-BtLtlL0zpoOzN094Wf9GZrpfQm4eVpcITzMxfEeMpKI=";
 
   postPatch = ''
     # Run pi from nixpkgs unless PI_ACP_PI_COMMAND says otherwise. In the source rather than a

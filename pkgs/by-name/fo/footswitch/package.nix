@@ -11,7 +11,7 @@ stdenv.mkDerivation {
   pname = "footswitch";
   version = "1.0-unstable-2023-10-10";
 
-  __finalAttrs = true;
+  __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchFromGitHub {

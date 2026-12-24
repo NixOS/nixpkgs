@@ -15,14 +15,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "adscan";
-  version = "14.0.0";
+  version = "15.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ADScanPro";
     repo = "adscan";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-z0L8AF5dYMoxPKYazXrofeBcBsI+YjkprIqnefJ9fkE=";
+    hash = "sha256-J2zvVhHIYV90ccr+ZRX7fbCek45RacgviJWZznGr0+4=";
   };
 
   pythonRelaxDeps = [ "credsweeper" ];

@@ -150,13 +150,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fish";
-  version = "4.9.3";
+  version = "4.10.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "fish-shell";
     repo = "fish-shell";
     tag = finalAttrs.version;
-    hash = "sha256-/q+w18Akm1VUAI1bM1lHud8QPNkpz2xCUh/7+ot44Gk=";
+    hash = "sha256-26AMK8v+Bho8Ec+LYKEJ9rtbpoPQt8hxQH4B2V8mteA=";
   };
 
   env = {
@@ -169,7 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src patches;
-    hash = "sha256-vINXoQKol3rY2WDlU01eLzuzxnTx2w3tAfKSg7tRSGI=";
+    hash = "sha256-WkzvzkZ5FcxbXwu8vyoTvDT+Kh/s1PKml5uswQ04rKk=";
   };
 
   patches = [
@@ -197,7 +198,11 @@ stdenv.mkDerivation (finalAttrs: {
   # Fix FHS paths in tests
   postPatch = ''
     substituteInPlace src/highlight/highlight.rs \
-      --replace-fail '/usr/bin/e' '${coreutils}/bin/e'
+      --replace-fail '/usr/bin/e' '${coreutils}/bin/e' \
+      --replace-fail '"/bin/cat"' '"${coreutils}/bin/cat"' \
+      --replace-fail 'let local_mode = EnvSetMode::new_at_early_startup(EnvMode::LOCAL);' \
+                     'let local_mode = EnvSetMode::new_at_early_startup(EnvMode::LOCAL);
+                vars.set_one(L!("PATH"), local_mode, L!("${coreutils}/bin").to_owned());'
 
     substituteInPlace src/highlight/file_tester.rs \
       --replace-fail '/usr' '/'
@@ -394,6 +399,7 @@ stdenv.mkDerivation (finalAttrs: {
       lonerOrz
     ];
     mainProgram = "fish";
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "fishshell" finalAttrs.version;
   };
 
   passthru = {

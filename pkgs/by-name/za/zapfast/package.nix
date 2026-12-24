@@ -3,6 +3,7 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+  cacert,
   pkg-config,
   cmake,
   makeWrapper,
@@ -35,20 +36,20 @@ let
     libxrandr
   ];
 in
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zapfast";
-  version = "0.21.1";
+  version = "0.22.1";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "crmne";
     repo = "zapfast";
-    tag = "v${version}";
-    hash = "sha256-nY1v8fY+4vOLFOEwHRnhY3lTlrQRLyljilLHE97/kGY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-GA9QSy29+A/u3WLThqxdho9PXUhh98iuIBEv6TYP+KE=";
   };
 
-  cargoHash = "sha256-s4VlJGDoDSr/WeGprNbg6ewqywpMbwXk2gEei3nCsqI=";
+  cargoHash = "sha256-EzY1wE6pRH1Q18vw0F4s/UGsnZ7m6qHSEsWxtMhZZKg=";
 
   nativeBuildInputs = [
     pkg-config
@@ -74,6 +75,8 @@ rustPlatform.buildRustPackage rec {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
 
   env.ZAPFAST_TEST_RTL_FONT = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
+
+  nativeCheckInputs = [ cacert ];
 
   cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     "--lib"
@@ -108,7 +111,7 @@ rustPlatform.buildRustPackage rec {
       cp "$out/bin/zapfast" "$app/MacOS/zapfast"
       icnsify packaging/macos/icon-1024.png -o "$app/Resources/zapfast.icns"
       substitute packaging/macos/Info.plist "$app/Info.plist" \
-        --replace-fail __VERSION__ "${version}"
+        --replace-fail __VERSION__ "${finalAttrs.version}"
     '';
 
   passthru.updateScript = nix-update-script { };
@@ -118,10 +121,10 @@ rustPlatform.buildRustPackage rec {
   meta = {
     description = "Fast native WhatsApp client";
     homepage = "https://zapfast.rocks";
-    changelog = "https://github.com/crmne/zapfast/releases/tag/v${version}";
+    changelog = "https://github.com/crmne/zapfast/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ iedame ];
     mainProgram = "zapfast";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
-}
+})

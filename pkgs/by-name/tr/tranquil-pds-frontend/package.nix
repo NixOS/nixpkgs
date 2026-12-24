@@ -12,12 +12,12 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tranquil-frontend";
-  version = "0.8.0";
+  version = "0.10.0";
 
   src = fetchFromTangled {
     did = "did:plc:jj6ajj6duxnlthwtnob4qyuv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0/eBbeO31lCI99TNSSQlk9QaWzegpAuYyGCQMupPb9s=";
+    hash = "sha256-awh86cu/Ujvi6iQOswgen4H3AeY37KZjvkgXz7nj1P0=";
   };
   sourceRoot = "${finalAttrs.src.name}/frontend";
 
@@ -29,8 +29,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       sourceRoot
       ;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-+P4UUkZKQJVfGbDFKR0gRMU+wYK9K7NBYo1s/ebRK9I=";
+    fetcherVersion = 5;
+    hash = "sha256-/208GoRgQOWAIEMj4aIMgE7uYbh3g2nNXZuyufP7+YQ=";
   };
 
   strictDeps = true;

@@ -7,14 +7,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "genemichaels";
-  version = "0.14.0";
+  version = "0.15.1";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-F9IhXq8bXs7jbsTuUJT8O7N793l0TGT0ok+RO7Lwyys=";
+    hash = "sha256-JB5i7n4S5WWgd71wapjypscyAEcR8rJJV2o7/eJErn8=";
   };
 
-  cargoHash = "sha256-IbyeLIjHyD4NDmKEcL33VWy9l2Y88NTz5/GeacA8Big=";
+  cargoHash = "sha256-TGopXxvapSfvVQcP8vGz2yrawIjvwAMaN9h5NBKQQoA=";
 
   passthru.updateScript = nix-update-script { };
 

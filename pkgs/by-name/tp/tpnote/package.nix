@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tpnote";
-  version = "1.27.4";
+  version = "1.27.6";
 
   src = fetchFromGitHub {
     owner = "getreu";
     repo = "tp-note";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1xrsQGhAsql/BOAX1tGb4WMkvBhKcFWlf0otdTXijmE=";
+    hash = "sha256-Uz/q/jFGYiJnnSlM7hNC39mHP1UUYaF2DnQO8zzeaxs=";
   };
 
-  cargoHash = "sha256-62cNikbMHj5Bg3l6pvjhi04huU92xP2WSk23EboY2UA=";
+  cargoHash = "sha256-EKNy6UYcWyKZOIulLLQIIva/OhMUaD1NhtWN0soa8ZE=";
 
   nativeBuildInputs = [
     cmake

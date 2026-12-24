@@ -8,6 +8,8 @@
   procps,
   fetchFromGitHub,
   gitMinimal,
+  patchelf,
+  cacert,
   nix-update-script,
   nodejs_26,
   sqlite,
@@ -26,12 +28,12 @@ let
   # Upstream pins a Node minor release, but Nixpkgs tracks the latest Node 26.
   relaxNodeVersion = ''
     substituteInPlace package.json \
-      --replace-fail '"node": "26.12.x"' '"node": "26.x"'
+      --replace-fail '"node": "26.13.x"' '"node": "26.x"'
   '';
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "aurral";
-  version = "2.13.0";
+  version = "3.4.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -40,17 +42,29 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "lklynet";
     repo = "aurral";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-covP+bdzYNxAo+DFL2Ck2A3XCltsHz431PFdrs2cWO0=";
+    hash = "sha256-BCPdf6MSHiJ/GS5tbItatyul8BhM+1dr8b7kvJfIR4A=";
   };
 
-  postPatch = relaxNodeVersion;
+  postPatch = relaxNodeVersion + ''
+    # One generated slskd test executable still uses an impure shebang.
+    substituteInPlace .tests/download/managed-slskd.test.ts \
+      --replace-fail '#!/usr/bin/env node' '#!${lib.getExe nodejs_26}'
+  '';
+
+  # The server does not need Electron or the desktop installers.
+  pnpmWorkspaces = [ "!aurral-desktop" ];
 
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs) pname version src;
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      pnpmWorkspaces
+      ;
     inherit pnpm;
     postPatch = relaxNodeVersion;
     fetcherVersion = 5;
-    hash = "sha256-WdhVTDDuuwCjC6izOWb6g0bmIR8RNKHvlw8bK1NoZEE=";
+    hash = "sha256-ZDtYGIRX2VULi1zzVmgM1/TVpKi/v4UcUMSvjgs/oYE=";
   };
 
   nativeBuildInputs = [
@@ -61,12 +75,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildPhase = ''
     runHook preBuild
-    pnpm rebuild
+    pnpm --filter='!aurral-desktop' rebuild
     pnpm --filter aurral-frontend run build
+    pnpm run build:backend
     runHook postBuild
   '';
 
   env.VITE_APP_VERSION = finalAttrs.version;
+  env.pnpm_config_verify_deps_before_run = "false";
   env.LD_LIBRARY_PATH = lib.makeLibraryPath [ sqlite ];
   env.FONTCONFIG_FILE = makeFontsConf {
     fontDirectories = [
@@ -79,10 +95,16 @@ stdenv.mkDerivation (finalAttrs: {
   nativeCheckInputs = [
     ffmpeg
     gitMinimal
+    patchelf
     procps
   ];
   checkPhase = ''
     runHook preCheck
+    # The Hub tests start Cloudflare's prebuilt workerd to provide a local D1 database.
+    patchelf --set-interpreter ${stdenv.cc.bintools.dynamicLinker} \
+      --set-rpath ${lib.makeLibraryPath [ stdenv.cc.libc ]} \
+      node_modules/.pnpm/@cloudflare+workerd-linux-*/node_modules/@cloudflare/workerd-linux-*/bin/workerd
+    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
     # Test forks start background workers, so bound their concurrency as well.
     testWorkers=$((NIX_BUILD_CORES < 2 ? NIX_BUILD_CORES : 2))
     pnpm test --maxWorkers="$testWorkers"
@@ -110,6 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
     cat > $out/bin/aurral <<EOL
     #!${runtimeShell} -e
     export LD_PRELOAD=${lib.getLib jemalloc}/lib/libjemalloc.so
+    export MALLOC_CONF="\''${MALLOC_CONF:-narenas:2,background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0}"
     export LD_LIBRARY_PATH=${
       lib.makeLibraryPath [
         sqlite
@@ -131,7 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
         exec node $out/lib/aurral/backend/scripts/resetAdminPassword.ts "\$@"
         ;;
         server|"")
-        exec node --max-semi-space-size=4 $out/lib/aurral/backend/server.ts
+        exec node --max-semi-space-size=4 --optimize-for-size $out/lib/aurral/backend/dist/server.mjs
         ;;
         -h|--help|*)
         echo "Usage: (server|resetAdminPassword)"
@@ -146,11 +169,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = nixosTests.aurral;
-    updateScript = nix-update-script { };
+    updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
   };
 
   meta = {
-    description = "Aurral is the Lidarr companion for self-hosted music discovery";
+    description = "Self-hosted music discovery, library management, and streaming";
     mainProgram = "aurral";
     homepage = "https://aurral.org";
     changelog = "https://github.com/lklynet/aurral/releases/tag/${finalAttrs.src.tag}";

@@ -2,6 +2,7 @@
   lib,
   fetchurl,
   net-tools,
+  bashNonInteractive,
   openssl,
   readline,
   stdenv,
@@ -9,20 +10,20 @@
   buildPackages,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "socat";
   version = "1.8.1.3";
 
   src = fetchurl {
-    url = "http://www.dest-unreach.org/socat/download/socat-${version}.tar.bz2";
+    url = "http://www.dest-unreach.org/socat/download/socat-${finalAttrs.version}.tar.bz2";
     hash = "sha256-JbxkdikrLmFCIJicd7C2/Kh7slJdl0ezGmY5sftgJBg=";
   };
 
   postPatch = ''
     patchShebangs test.sh
     substituteInPlace test.sh \
-      --replace /bin/rm rm \
-      --replace /sbin/ifconfig ifconfig
+      --replace-fail /bin/rm rm \
+      --replace-fail /sbin/ifconfig ifconfig
   '';
 
   configureFlags =
@@ -34,6 +35,7 @@ stdenv.mkDerivation rec {
     ];
 
   buildInputs = [
+    bashNonInteractive
     openssl
     readline
   ];
@@ -50,6 +52,9 @@ stdenv.mkDerivation rec {
     musl = buildPackages.pkgsMusl.socat;
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   meta = {
     description = "Utility for bidirectional data transfer between two independent data channels";
     homepage = "http://www.dest-unreach.org/socat/";
@@ -58,4 +63,4 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [ ryan4yin ];
     mainProgram = "socat";
   };
-}
+})

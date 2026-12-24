@@ -32,20 +32,20 @@
   parameterized,
   pytest-asyncio,
   pytest-bdd,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   zstandard,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "posthog";
-  version = "7.91.3";
+  version = "8.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PostHog";
     repo = "posthog-python";
     tag = "posthog-v${finalAttrs.version}";
-    hash = "sha256-RfeCKz36+NTC08Y29KQ3Dz+TBzh4zD6opGw6sI04bPw=";
+    hash = "sha256-IMT/wPzjDofO6VUwnMmV6MkZu5dK0dQibpWmy1kPspM=";
   };
 
   build-system = [ setuptools ];
@@ -77,7 +77,7 @@ buildPythonPackage (finalAttrs: {
     parameterized
     pytest-asyncio
     pytest-bdd
-    pytestCheckHook
+    pytest9_1CheckHook
     zstandard
   ];
 

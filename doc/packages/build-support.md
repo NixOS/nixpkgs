@@ -26,12 +26,15 @@ is equivalent to:
 substitute {
   src = ./sourcefile.txt;
   substitutions = [
-    "--replace"
+    "--replace-fail"
     "@foo@"
     (lib.getExe foopkg)
   ];
 }
 ```
+
+If all substitutions are of the form `@varName@`, consider using [`replaceVars`](#pkgs-replacevars) instead, which has a more concise interface.
+
 :::
 
 ## `pkgs.replaceVars` {#pkgs-replacevars}

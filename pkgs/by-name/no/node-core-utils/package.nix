@@ -9,16 +9,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "node-core-utils";
-  version = "7.6.0";
+  version = "7.9.2";
 
   src = fetchFromGitHub {
     owner = "nodejs";
     repo = "node-core-utils";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+LIt8GoesxmlRUEDbkWCfOQDS82uQJd8auaJE/oGxps=";
+    hash = "sha256-Yi/7Fc1hmVAYvw5NDL6WHawJq55E6/RQNnF9yAFu+pA=";
   };
 
-  npmDepsHash = "sha256-YNZbBHeUmLkDftbvvujymmUJvSWJKyYoLMlhvwy12MM=";
+  npmDepsHash = "sha256-OgJRXKeJHsMOSWq0zYRVcNRHflWyVgyvrkccP29kFMo=";
 
   dontNpmBuild = true;
   dontNpmPrune = true;

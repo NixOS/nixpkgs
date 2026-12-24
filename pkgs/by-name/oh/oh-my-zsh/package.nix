@@ -19,14 +19,14 @@
 }:
 
 stdenv.mkDerivation rec {
-  version = "2026-11-02";
+  version = "2026-12-16";
   pname = "oh-my-zsh";
 
   src = fetchFromGitHub {
     owner = "ohmyzsh";
     repo = "ohmyzsh";
-    rev = "b509b1c6ed0c1ba37de12cbd37f30b2b2f61193a";
-    sha256 = "sha256-4ZdYF1sjBo5OQJoPGx7E2O2+lCkAw5TN+8/cYjkjTQY=";
+    rev = "ca2a9391ab361965a19a4084257cdf9ed0324e8f";
+    sha256 = "sha256-F4FRDXo3FuCX8ghbu0FoAvOXgJRQMUnzhv4zNso9U/c=";
   };
 
   strictDeps = true;
@@ -130,5 +130,6 @@ stdenv.mkDerivation rec {
     homepage = "https://ohmyz.sh/";
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
+    maintainers = with lib.maintainers; [ typeparameter ];
   };
 }

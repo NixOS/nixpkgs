@@ -16,14 +16,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-update";
-  version = "22.1.5";
+  version = "22.1.7";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-sPrbBxmF2Wqv1iwx/KSm62Rmp9dRBFJD4ROdCF2hhjI=";
+    hash = "sha256-lrdVdNo8rvQuVc4TN0UWi3ViZSO0V9Za0dC0vdZmxHY=";
   };
 
-  cargoHash = "sha256-NF+IFEmjVPYrY71UvE7kmce5wdaxJohnvLe8IjjbXmY=";
+  cargoHash = "sha256-PDNIWLc2c6tdlKYIcqEalIxIq14DkMJ8iw9rt38LBvU=";
 
   nativeBuildInputs = [
     cmake
@@ -55,10 +55,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     installManPage man/*.1
   '';
-
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-  };
 
   meta = {
     description = "Cargo subcommand for checking and applying updates to installed executables";

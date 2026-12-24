@@ -113,10 +113,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Proxy tests bind to local addresses
   __darwinAllowLocalNetworking = true;
 
-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    mkdir -p "$out/bin"
-    makeWrapper "$out/Applications/CC Switch.app/Contents/MacOS/cc-switch" "$out/bin/cc-switch"
-  '';
+  postInstall =
+    lib.optionalString stdenv.hostPlatform.isDarwin ''
+      mkdir -p "$out/bin"
+      makeWrapper "$out/Applications/CC Switch.app/Contents/MacOS/cc-switch" "$out/bin/cc-switch"
+    ''
+    + lib.optionalString stdenv.hostPlatform.isLinux ''
+      install -Dm644 flatpak/com.ccswitch.desktop.metainfo.xml -t $out/share/metainfo
+    '';
 
   passthru.updateScript = nix-update-script { };
 

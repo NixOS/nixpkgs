@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "tlsx";
-  version = "1.4.5";
+  version = "1.5.4";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "projectdiscovery";
     repo = "tlsx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-clKmXZxfP5xZZUNFZ+N/Y+cQnhe1wJC+QIlkrJ+L5KY=";
+    hash = "sha256-UMZcEFCVun6p0JK86euAzf9P2LEFyI9dh4vOfLcI5SM=";
   };
 
-  vendorHash = "sha256-kzzQx5+A/TZ8wBex01nuhJx9gkE2Ef9EOkkqlBEBNzc=";
+  vendorHash = "sha256-1z67Iba8y5vzxG+dGnw0fVOoYYO0FsHluQapdYvYZeY=";
 
   nativeInstallCheckInputs = [
     versionCheckHook

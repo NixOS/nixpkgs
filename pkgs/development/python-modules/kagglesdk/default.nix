@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kagglesdk";
-  version = "0.1.38";
+  version = "0.1.40";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Kaggle";
     repo = "kaggle-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1oTqbaOZr/p7JC3BLdYPD/tUkV9TIsztQXF2/rJ5P+4=";
+    hash = "sha256-TKKVOGm4a7avvcRD04PjXJISGulnnPE8QXwobnA+J2Y=";
   };
 
   build-system = [

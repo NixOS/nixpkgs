@@ -1,26 +1,26 @@
 {
   "airgap-images-amd64-tar-gz": {
-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.6%2Bk3s1/k3s-airgap-images-amd64.tar.gz",
-    "sha256": "e351b57f81be3cc164c9020d97a29f9c873a815f0692a2ba3bba3573916db899"
+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.7%2Bk3s1/k3s-airgap-images-amd64.tar.gz",
+    "sha256": "7a25a3f87681cc4571dd510c8a8dfba7e201e679c62acbf0fb327a2dce66722f"
   },
   "airgap-images-amd64-tar-zst": {
-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.6%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
-    "sha256": "b3029b1a682b8597587e89f5b1c48493e579a6ea1d0ec6a9aac718a8c356e5be"
+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.7%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
+    "sha256": "c7b8304be598b57acfe2a992b84e0e51c683ce17f0a609d694405d202689d4a0"
   },
   "airgap-images-arm-tar-gz": {
-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.6%2Bk3s1/k3s-airgap-images-arm.tar.gz",
-    "sha256": "6ae456378501ba5711787a37575a7d33502b28049408bf242b057b6b334156a1"
+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.7%2Bk3s1/k3s-airgap-images-arm.tar.gz",
+    "sha256": "aff4f3f7d1970fc0cf53e73d7a0f2d760db0f33de9ac2dcaf1ad24d7ff0947ff"
   },
   "airgap-images-arm-tar-zst": {
-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.6%2Bk3s1/k3s-airgap-images-arm.tar.zst",
-    "sha256": "d05366b73a5faa87c03e07657efd86d4c7148fc3def83e8c5dfc43415d476579"
+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.7%2Bk3s1/k3s-airgap-images-arm.tar.zst",
+    "sha256": "bc3849b084548e5cd8b5e3c3e458c17162d77425c43642a7a2e89dc3caae01cc"
   },
   "airgap-images-arm64-tar-gz": {
-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.6%2Bk3s1/k3s-airgap-images-arm64.tar.gz",
-    "sha256": "792a18486e54c2a13601d8d01d6b40d1c7a70c5a8e86e6c2d3667a90e144c565"
+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.7%2Bk3s1/k3s-airgap-images-arm64.tar.gz",
+    "sha256": "f8e8c572310966f7a0ba6cb7d094f5a66774719e46545a8a289ac331773ee402"
   },
   "airgap-images-arm64-tar-zst": {
-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.6%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
-    "sha256": "881b93edba1b9d91cb0a4ea09ca08298d0f22ec9442ce9a80e697da97945532c"
+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.36.7%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
+    "sha256": "d81cb3c154ffde6655c19f376cb594efca0393b438fd58f5bd65041d38baab0c"
   }
 }

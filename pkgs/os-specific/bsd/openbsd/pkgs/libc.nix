@@ -45,9 +45,6 @@ symlinkJoin {
 
   postBuild = ''
     rm -r "$out/nix-support"
-    mkdir -p "$man/share/man"
-    mv "$out/share"/man* "$man/share/man"
-    rmdir "$out/share"
     fixupPhase
   '';
 

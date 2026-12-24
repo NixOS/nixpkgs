@@ -39,7 +39,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "xarray";
-  version = "2026.07.0";
+  version = "2026.09.0";
   pyproject = true;
   # Needed mainly for pytestFlags with spaces
 
@@ -47,7 +47,7 @@ buildPythonPackage (finalAttrs: {
     owner = "pydata";
     repo = "xarray";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dj6V/HkHRm1kjHlAHUjN7pGCa1ioW11o1fdKUyxI8e0=";
+    hash = "sha256-CnYBZiebBkW+5AlsdQKWsCybwXyrPSokkn6tuiktCGg=";
   };
 
   postPatch = ''
@@ -118,10 +118,10 @@ buildPythonPackage (finalAttrs: {
   # Not adding optional-dependencies.viz because adding cartopy causes infinite
   # recursion, and doesn't cause more tests to be collected.
   ;
-  pytestFlags = lib.optionals (!h5py.hdf5.szipSupport) [
+  pytestFlags = [
     "-k"
-    # Our h5py is built with hdf5 that is built without szip support, so we
-    # skip these tests
+    # using hdf5 v2, they fail with
+    #     ValueError: compression='szip' only works if linked version of hdf5 has szip functionality enabled
     "not szip"
   ];
 

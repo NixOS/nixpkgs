@@ -84,6 +84,5 @@ stdenv.mkDerivation {
     maintainers = with lib.maintainers; [ bcdarwin ];
     platforms = lib.platforms.unix;
     license = lib.licenses.free;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 }

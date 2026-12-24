@@ -1,7 +1,7 @@
 { lib, ... }:
 {
   name = "nzbhydra2";
-  meta.maintainers = [ ];
+  meta.maintainers = with lib.maintainers; [ matteopacini ];
 
   nodes.machine =
     { pkgs, ... }:

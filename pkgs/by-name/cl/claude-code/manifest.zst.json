@@ -1,90 +1,91 @@
 {
-  "version": "2.1.327",
+  "version": "2.1.357",
   "manifestSignatureEnforcement": "flag",
-  "commit": "f467840f2a4cef7025c988cdd4deac9aba5e264a",
-  "buildDate": "2026-11-17T18:31:39Z",
+  "rollbackIndex": 1,
+  "commit": "86501ec885b46caf5007600d20226369d945b013",
+  "buildDate": "2026-12-23T01:55:44Z",
   "platforms": {
     "darwin-arm64": {
       "binary": "claude.zst",
-      "checksum": "bba95782cd2be6baa993d93fe35719eb7a168ce8cfb12b9967e84f2f31341abb",
-      "size": 121833959,
+      "checksum": "72ff1e8731e95610283ceefb19941c99c0320e1ec3a116b0d273bdf4d33ed70e",
+      "size": 120502360,
       "bundle": {
-        "checksum": "12b8ad19c8e569093a03dc4ff3de9d93efee384810c05f7e79f2b3b6b2c56aba",
-        "size": 121836633
+        "checksum": "72a7498efce8a35ed4c73159f9e06970a9ea59c000cd4bb9b7860fd07b4fe70c",
+        "size": 120506159
       }
     },
     "darwin-x64": {
       "binary": "claude.zst",
-      "checksum": "61e0618f147caa94eebfc4b3a5011c95f8ed355fc387fc7597ca58958d942567",
-      "size": 129401570,
+      "checksum": "01bb2c615177de4e1625585603fde718137b5c0aac47a70f030f68a525772b8a",
+      "size": 125074736,
       "bundle": {
-        "checksum": "d69384a537eef9bc463326f6a2cab8d6d82debbe9f2b3f8e8ffdb11e670334c1",
-        "size": 129401787
+        "checksum": "02877288615504f510e364d7d73ae3f178cf1070e17efa9881103bde7f48a4ae",
+        "size": 125078265
       }
     },
     "linux-arm64": {
       "binary": "claude.zst",
-      "checksum": "2f2201df61973fc0637e5e50c0c81c75884bec3ca7eed856e3242ab4cfb22e17",
-      "size": 133077941
+      "checksum": "5f77998705cb1de090977fa74dfbe68451ff1edd99189f88cf3c6906de1cc6f0",
+      "size": 129614720
     },
     "linux-x64": {
       "binary": "claude.zst",
-      "checksum": "a7ba3640f5c656d697b743c20bcfa4470e8b4e88aa352be82dafe3041d5f8961",
-      "size": 134515965
+      "checksum": "c81b613497998c45b2e87dfb0416a35aefbe0656a7401a05b98d4b108032d2df",
+      "size": 130734397
     },
     "linux-arm64-musl": {
       "binary": "claude.zst",
-      "checksum": "b138f2d35da647a95a6b3d0ab0c4edd53591cf527507c03f5cc154cc35fc8f35",
-      "size": 127253974
+      "checksum": "95fa691b09e2340047d77fc0f9f488f3a5c9937e5d7e91c1e0512d4ed9d21398",
+      "size": 125674321
     },
     "linux-x64-musl": {
       "binary": "claude.zst",
-      "checksum": "4081ee69a1e09f8e219fd1eb475c275e4ee8a52e92cee1919ccca7bce66f7f3d",
-      "size": 128762925
+      "checksum": "f45efeea541d5e8509e1fec373646b054f6d471ff19579d7af800ecbe8587015",
+      "size": 126664265
     },
     "win32-x64": {
       "binary": "claude.exe.zst",
-      "checksum": "689a7f718b3653bf7aff96bb4cd3042adc76b5bc74fadcc3af23a548458a48e5",
-      "size": 137009857
+      "checksum": "9343713822f8469f9af944080e31451d573cc29d0b1e1a9a647539d7017207a8",
+      "size": 133274340
     },
     "win32-arm64": {
       "binary": "claude.exe.zst",
-      "checksum": "18418aea0b5879318b2fb1ab3702c944cef79dd6a1c22a7367de3a24b2e208ce",
-      "size": 130871478
+      "checksum": "e3995b2a63d01135ada9f94f886e54cfb0b9ea01cb906e0f22f22dcb3ca88cc2",
+      "size": 129383412
     }
   },
   "sdkCompat": {
     "testedWrapperVersions": [
-      "0.3.293",
-      "0.3.294",
-      "0.3.295",
-      "0.3.296",
-      "0.3.299",
-      "0.3.300",
-      "0.3.301",
-      "0.3.302",
-      "0.3.303",
-      "0.3.304",
-      "0.3.305",
-      "0.3.306",
-      "0.3.307",
-      "0.3.308",
-      "0.3.309",
-      "0.3.310",
-      "0.3.311",
-      "0.3.312",
-      "0.3.314",
-      "0.3.315",
-      "0.3.316",
-      "0.3.317",
-      "0.3.318",
-      "0.3.319",
-      "0.3.321",
-      "0.3.322",
       "0.3.323",
       "0.3.324",
       "0.3.325",
-      "0.3.326"
+      "0.3.326",
+      "0.3.327",
+      "0.3.328",
+      "0.3.329",
+      "0.3.330",
+      "0.3.331",
+      "0.3.332",
+      "0.3.333",
+      "0.3.334",
+      "0.3.335",
+      "0.3.336",
+      "0.3.337",
+      "0.3.339",
+      "0.3.340",
+      "0.3.341",
+      "0.3.345",
+      "0.3.346",
+      "0.3.347",
+      "0.3.348",
+      "0.3.349",
+      "0.3.350",
+      "0.3.351",
+      "0.3.352",
+      "0.3.353",
+      "0.3.354",
+      "0.3.355",
+      "0.3.356"
     ],
     "harnessSchema": 1
   }

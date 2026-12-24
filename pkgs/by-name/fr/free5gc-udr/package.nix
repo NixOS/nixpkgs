@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
   versionCheckProgramArg = "irrelevant"; # has no version flag, empty string didn't work
 
   checkFlags = [
-    "-skip TestUDR_InfluData_CreateThenGet"
+    "-skip=TestUDR_InfluData_CreateThenGet"
     # --- FAIL: TestUDR_InfluData_CreateThenGet (30.00s)
     #     Error Trace:    /build/source/internal/sbi/api_sanity_test.go:64
     #     Error:          Expected nil, but got: topology.ServerSelectionError

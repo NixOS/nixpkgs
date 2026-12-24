@@ -6,13 +6,13 @@
 }:
 mkLibretroCore (finalAttrs: {
   core = "virtualjaguar";
-  version = "3.12.0";
+  version = "3.16.0";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "virtualjaguar-libretro";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UaRk6BxjtMEoygyor1SwzCAhtMSz3GullKvvSqGztJw=";
+    hash = "sha256-NAeJ1N9Z/xPsvrzK3NXzyA3SIYi4V6m7t22Rc5S7IIg=";
   };
 
   postPatch = ''

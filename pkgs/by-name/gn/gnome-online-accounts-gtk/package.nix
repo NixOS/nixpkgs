@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnome-online-accounts-gtk";
-  version = "3.50.12";
+  version = "3.50.14";
 
   src = fetchFromGitHub {
     owner = "xapp-project";
     repo = "gnome-online-accounts-gtk";
     rev = finalAttrs.version;
-    hash = "sha256-a/68PB9k1QfT7xx6lnSuGe9xHtm/uePNIN+BIhVZ6kc=";
+    hash = "sha256-oIOyh7KvPH6U3VyWp8BEf+GSuq2ldHa/ZIOnC9TelZM=";
   };
 
   nativeBuildInputs = [

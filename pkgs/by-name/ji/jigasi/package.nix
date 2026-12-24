@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   dpkg,
+  bashNonInteractive,
   jdk17_headless,
   nixosTests,
 }:
@@ -15,7 +16,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-NlJxfUyUGUqyk8rQAtykZhyAhMapmTvca42HaG1MRJU=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ dpkg ];
+
+  # Shebangs of jigasi.sh, the other scripts and the init script
+  buildInputs = [ bashNonInteractive ];
 
   dontBuild = true;
 

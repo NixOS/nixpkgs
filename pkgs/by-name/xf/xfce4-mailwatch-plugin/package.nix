@@ -13,7 +13,6 @@
   glib,
   gtk3,
   gnutls,
-  libgcrypt,
   gitUpdater,
 }:
 
@@ -43,7 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     gtk3
     gnutls
-    libgcrypt
   ];
 
   passthru.updateScript = gitUpdater {

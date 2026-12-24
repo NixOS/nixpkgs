@@ -15,10 +15,10 @@ mattermost.override (
       # and make sure the version regex is up to date here.
       # Ensure you also check ../mattermost/package.nix for ESR releases.
       regex = "^v(12\\.[0-9]+\\.[0-9]+)$";
-      version = "12.0.2";
-      srcHash = "sha256-4Bp9mTEBSnQ5wQsFlme+EPAxgFAKaSVm8pxbC9B8rXc=";
-      vendorHash = "sha256-wN2n/dwWkvz4R0KH/ElqfjHadCtDhHt8e4xgWTRnC3k=";
-      npmDepsHash = "sha256-hx1vW5dovxidAgxQv1vqkR/tQHLzqs7uMxYbB+6w2g8=";
+      version = "12.1.1";
+      srcHash = "sha256-D/wA1T8oSJ48/+e/YdeL6rVc4h1Lo7aB9wuX0jS9N80=";
+      vendorHash = "sha256-MVlDeoXPo2pHbaziZ+IF450qX0hxE9KrcVTajUp6WzA=";
+      npmDepsHash = "sha256-7fcOfWpF/4WqiYCrojclazaNU+D7gZSL8IVrlTioN9Q=";
       autoUpdate = ./package.nix;
     };
   }

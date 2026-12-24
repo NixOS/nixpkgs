@@ -10,7 +10,7 @@
   installShellFiles,
   makeWrapper,
   mandoc,
-  rustfmt,
+  buildPackages,
   file,
   writableTmpDirAsHomeHook,
 
@@ -18,7 +18,7 @@
   openssl,
   dbus,
   sqlite,
-  nettle,
+  nettle_3,
 
   # runtime deps
   gpgme,
@@ -52,14 +52,14 @@ rustPlatform.buildRustPackage rec {
     makeWrapper
     mandoc
     rustPlatform.bindgenHook
-    (rustfmt.override { asNightly = true; })
+    (buildPackages.rustfmt.override { asNightly = true; })
   ];
 
   buildInputs = [
     openssl
     dbus
     sqlite
-    nettle
+    nettle_3 # nettle-sys crate does not support nettle 4, https://git.meli-email.org/meli/meli/src/commit/0054c817de8f7e8c2787df3cd0b52fe56b92df14/melib/Cargo.toml#L72
   ];
 
   nativeCheckInputs = [

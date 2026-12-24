@@ -3,6 +3,7 @@
   lib,
   gpclient,
   glib-networking,
+  gnutls,
   makeBinaryWrapper,
   openssl,
   pkg-config,
@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wrapGAppsHook3
   ];
   buildInputs = [
+    gnutls
     openssl
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [

@@ -7,11 +7,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "altus";
-  version = "5.8.2";
+  version = "5.11.0";
   src = fetchurl {
     name = "altus-${finalAttrs.version}.AppImage";
     url = "https://github.com/amanharwara/altus/releases/download/${finalAttrs.version}/Altus-${finalAttrs.version}.AppImage";
-    hash = "sha256-Bfdmd2kQuUTzgdisGnw25JujFbsa6FrJwl2IlDug+oE=";
+    hash = "sha256-DITaawm5zUYsv6wn1HYNvf8vJhe8Wf/uiG6z1VleDW0=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

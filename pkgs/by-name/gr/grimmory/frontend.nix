@@ -23,8 +23,8 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-wOldjA3z+KknkGjLJKz4J0ddWnP3DN/x6jSVuKgI35I=";
+    fetcherVersion = 5;
+    hash = "sha256-ADXi/0yxgCb5zziBtA23qX8VfZuirKRIv4jkJiEjEHI=";
   };
 
   nativeBuildInputs = [
@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmWorkspaces = [ "grimmory" ];
 
   env.NG_CLI_ANALYTICS = "false";
+  # Use JavaScript Sass instead of the bundled Dart executable.
+  env.NG_BUILD_SASS_EMBEDDED = "false";
   env.CI = "1";
 
   buildPhase = ''

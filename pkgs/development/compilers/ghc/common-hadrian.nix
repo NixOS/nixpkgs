@@ -59,9 +59,22 @@
   enableRelocatedStaticLibs ?
     stdenv.targetPlatform != stdenv.hostPlatform && !stdenv.targetPlatform.isWindows,
 
+  # Base Hadrian flavour to use.
+  # TODO(@sternenseemann): does using the static flavour make sense?
+  baseFlavour ?
+    if
+      useLLVM
+      && stdenv.targetPlatform.isLoongArch64
+      && stdenv.targetPlatform.isLinux
+      && lib.versionAtLeast version "9.12"
+    then
+      "quick"
+    else
+      "release",
+
   # Exceeds Hydra output limit (at the time of writing ~3GB) when cross compiled to riscv64.
   # A riscv64 cross-compiler fits into the limit comfortably.
-  enableProfiledLibs ? !stdenv.hostPlatform.isRiscV64,
+  enableProfiledLibs ? !stdenv.hostPlatform.isRiscV64 && baseFlavour != "quick",
 
   # Whether to build dynamic libs for the standard library (on the target
   # platform). Static libs are always built.
@@ -103,8 +116,6 @@
   # transformers as accepted by hadrian.
   ghcFlavour ?
     let
-      # TODO(@sternenseemann): does using the static flavour make sense?
-      baseFlavour = "release";
       # Note: in case hadrian's flavour transformers cease being expressive
       # enough for us, we'll need to resort to defining a "nixpkgs" flavour
       # in hadrianUserSettings and using that instead.
@@ -118,6 +129,7 @@
         # While split sections are now enabled by default in ghc 8.8 for windows,
         # they seem to lead to `too many sections` errors when building base for
         # profiling.
+        # TODO(@alexfmpe): test split sections again with GHC 9.14.2
         ++ (if stdenv.targetPlatform.isWindows then [ "no_split_sections" ] else [ "split_sections" ]);
     in
     baseFlavour + lib.concatMapStrings (t: "+${t}") transformers,
@@ -317,34 +329,21 @@
       ]
 
       # Fix docs build with Sphinx >= 9 https://gitlab.haskell.org/ghc/ghc/-/issues/26810
-      ++
-        lib.optionals
-          (
-            lib.versionOlder version "9.12.4"
-            || (lib.versionAtLeast version "9.14" && lib.versionOlder version "9.15.20260129")
-          )
-          [
-            ./ghc-9.6-or-later-docs-sphinx-9.patch
-          ]
+      ++ lib.optionals (lib.versionOlder version "9.12.4" || version == "9.14.1") [
+        ./ghc-9.6-or-later-docs-sphinx-9.patch
+      ]
 
       # Fixes rts/Types.h missing from the install when targeting javascript
       # See https://gitlab.haskell.org/ghc/ghc/-/merge_requests/15740, krank:ignore-line
       # https://gitlab.haskell.org/ghc/ghc/-/issues/27033. krank:ignore-line
-      ++
-        lib.optionals
-          (
-            version == "9.12.3"
-            # TODO(@sternenseemann): 9.14.2 will likely also have this patch
-            || (lib.versionAtLeast version "9.14" && lib.versionOlder version "9.15.20260127")
-          )
-          [
-            (fetchpatch {
-              name = "ghc-9.12.3-ghcjs-install-rts-types.h.patch";
-              url = "https://gitlab.haskell.org/ghc/ghc/-/commit/5b1be555be4f0989d78c274991c5046d7ac6d25e.patch";
-              hash = "sha256-pv4NDyQ6FlZgmTYZ4Ghis4qggt7nCDMhqGaFxTxVPac=";
-              includes = [ "rts/rts.cabal" ];
-            })
-          ]
+      ++ lib.optionals (version == "9.12.3" || version == "9.14.1") [
+        (fetchpatch {
+          name = "ghc-9.12.3-ghcjs-install-rts-types.h.patch";
+          url = "https://gitlab.haskell.org/ghc/ghc/-/commit/5b1be555be4f0989d78c274991c5046d7ac6d25e.patch";
+          hash = "sha256-pv4NDyQ6FlZgmTYZ4Ghis4qggt7nCDMhqGaFxTxVPac=";
+          includes = [ "rts/rts.cabal" ];
+        })
+      ]
 
       # Enable GHCi on LoongArch64 (not in upstream's hardcoded platform list)
       ++ lib.optionals stdenv.targetPlatform.isLoongArch64 [
@@ -487,7 +486,6 @@ let
           objdump = cc.bintools;
 
           ld = cc.bintools;
-          "ld.gold" = cc.bintools;
 
           windres = cc.bintools;
 
@@ -513,17 +511,6 @@ let
 
   # targetPrefix aware lib.getExe'
   getToolExe = drv: name: lib.getExe' drv "${drv.targetPrefix or ""}${name}";
-
-  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
-  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-  # see #84670 and #49071 for more background.
-  useLdGold =
-    targetPlatform.linker == "gold"
-    || (
-      targetPlatform.linker == "bfd"
-      && (targetCC.bintools.bintools.hasGold or false)
-      && !targetPlatform.isMusl
-    );
 
   # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
   variantSuffix = lib.concatStrings [
@@ -594,8 +581,7 @@ stdenv.mkDerivation (
       # the *host* tools.
       export CC="${toolPath "cc" targetCC}"
       export CXX="${toolPath "c++" targetCC}"
-      # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
-      export LD="${toolPath "ld${lib.optionalString useLdGold ".gold"}" targetCC}"
+      export LD="${toolPath "ld" targetCC}"
       export AS="${toolPath "as" targetCC}"
       export AR="${toolPath "ar" targetCC}"
       export NM="${toolPath "nm" targetCC}"
@@ -736,11 +722,6 @@ stdenv.mkDerivation (
     ++ lib.optionals (targetPlatform != hostPlatform) [
       "--enable-bootstrap-with-devel-snapshot"
     ]
-    ++ lib.optionals useLdGold [
-      "CFLAGS=-fuse-ld=gold"
-      "CONF_GCC_LINKER_OPTS_STAGE1=-fuse-ld=gold"
-      "CONF_GCC_LINKER_OPTS_STAGE2=-fuse-ld=gold"
-    ]
     ++ lib.optionals disableLargeAddressSpace [
       "--disable-large-address-space"
     ]
@@ -877,16 +858,6 @@ stdenv.mkDerivation (
     preInstall = ''
       pushd _build/bindist/*
 
-    ''
-    # the bindist configure script uses different env variables than the GHC configure script
-    # see https://github.com/NixOS/nixpkgs/issues/267250 krank:ignore-line
-    # https://gitlab.haskell.org/ghc/ghc/-/issues/24211  krank:ignore-line
-    + lib.optionalString (stdenv.targetPlatform.linker == "cctools") ''
-      export InstallNameToolCmd=$INSTALL_NAME_TOOL
-      export OtoolCmd=$OTOOL
-    ''
-    # Replicate configurePhase
-    + ''
       $configureScript "''${configureFlags[@]}"
     '';
 
@@ -901,8 +872,8 @@ stdenv.mkDerivation (
         "C compiler command" "${toolPath "cc" installCC}" \
         "Haskell CPP command" "${toolPath "cc" installCC}" \
         "C++ compiler command" "${toolPath "c++" installCC}" \
-        "ld command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
-        "Merge objects command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
+        "ld command" "${toolPath "ld" installCC}" \
+        "Merge objects command" "${toolPath "ld" installCC}" \
         "ar command" "${toolPath "ar" installCC}" \
         "ranlib command" "${toolPath "ranlib" installCC}"
     ''
@@ -950,6 +921,7 @@ stdenv.mkDerivation (
       inherit llvmPackages;
       inherit enableShared;
       inherit enableProfiledLibs;
+      inherit baseFlavour;
       inherit hasHaddock;
 
       # Expose hadrian used for bootstrapping, for debugging purposes

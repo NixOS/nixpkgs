@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "claude-monitor";
-  version = "4.0.0";
+  version = "4.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Maciek-roboblog";
     repo = "Claude-Code-Usage-Monitor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-f/g8OygQYYfZqboTNePwCW3OxcH/wlvsHvL8Cv+iyCU=";
+    hash = "sha256-lRd760fHWFwyV3bugE60ead1VR5uI6tkwW8Sb4iJeLw=";
   };
 
   build-system = with python3Packages; [ setuptools ];

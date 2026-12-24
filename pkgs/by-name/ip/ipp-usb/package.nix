@@ -51,6 +51,8 @@ buildGoModule (finalAttrs: {
     make install DESTDIR=$out
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Daemon to use the IPP everywhere protocol with USB printers";
     mainProgram = "ipp-usb";

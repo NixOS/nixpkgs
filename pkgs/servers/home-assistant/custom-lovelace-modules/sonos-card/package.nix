@@ -6,13 +6,13 @@
 
 buildNpmPackage rec {
   pname = "sonos-card";
-  version = "10.10.3";
+  version = "10.19.0";
 
   src = fetchFromGitHub {
     owner = "punxaphil";
     repo = "custom-sonos-card";
     tag = "v${version}";
-    hash = "sha256-CowekCBpX7mVsRvmkGUKcFd0SNkY8Gxa0SOcqiavnBI=";
+    hash = "sha256-mVxX1IY3A/GtHQ4/JGu6moeViCoMOl51pROTbpBxffU=";
   };
 
   postPatch = ''
@@ -21,7 +21,7 @@ buildNpmPackage rec {
       --replace-fail "&& bash create-dist-maxi-media-player.sh" ""
   '';
 
-  npmDepsHash = "sha256-m89DTxKRMjLtExVe+MX2BZ6VUw0Bq4kBSpcekavLp7M=";
+  npmDepsHash = "sha256-x71VpTzUX7PIUxv/KVAB8h3gJhCw8+/zCbcyQZNqHPU=";
 
   installPhase = ''
     runHook preInstall

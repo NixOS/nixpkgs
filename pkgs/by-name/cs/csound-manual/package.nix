@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   python3,
   libxslt,
@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     libxslt.bin
-    docbook_xsl
+    docbook-xsl-nons
     python3
     python3.pkgs.pygments
   ];
 
   buildPhase = ''
-    make XSL_BASE_PATH=${docbook_xsl}/share/xml/docbook-xsl html-dist
+    make XSL_BASE_PATH=${docbook-xsl-nons}/share/xml/docbook-xsl html-dist
   '';
 
   installPhase = ''

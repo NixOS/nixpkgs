@@ -28,6 +28,7 @@
   wlroots_0_20,
   testers,
   nixosTests,
+  fetchpatch2,
   # Used by the NixOS module:
   isNixOS ? false,
   enableXWayland ? true,
@@ -56,6 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
   separateDebugInfo = true;
 
   patches = [
+    # handle LIBINPUT_CONFIG_SCROLL_CIRCULAR introduced in libinput 1.32.0
+    (fetchpatch2 {
+      name = "handle-libinput-config-scroll-circular.patch";
+      url = "https://github.com/swaywm/sway/commit/1652c54b73f67df17b7b4ab0b0f7048204aa8104.patch?full_index=1";
+      hash = "sha256-BZGG0e9vTwCNe1j5J0QUA7wKfqxSEz3w5OH8PgvIL+k=";
+    })
+
     ./load-configuration-from-etc.patch
 
     (replaceVars ./fix-paths.patch {
@@ -105,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   mesonFlags =
     let
-      inherit (lib.strings) mesonEnable mesonOption;
+      inherit (lib.strings) mesonBool mesonEnable mesonOption;
 
       # The "sd-bus-provider" meson option does not include a "none" option,
       # but it is silently ignored iff "-Dtray=disabled".  We use "basu"
@@ -118,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
     [
       (mesonOption "sd-bus-provider" sd-bus-provider)
       (mesonEnable "tray" finalAttrs.trayEnabled)
+      (mesonBool "werror" false)
     ];
 
   passthru = {

@@ -22,7 +22,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "odp-dpdk";
-  version = "1.51.0.0_DPDK_24.11";
+  version = "1.52.0.0_DPDK_24.11";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "OpenDataPlane";
     repo = "odp-dpdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L6lF8VaycAz7PcFArAgLhI8+sc0jnAHY3gum/uDIYz4=";
+    hash = "sha256-9oOK149X4CGwaqhC107tAR3cg7LX72whcFDd/ZU+8JY=";
   };
 
   # fix build w/ glibc-2.44

@@ -19,19 +19,19 @@
 let
   sources = {
     lts-36 = {
-      version = "36.0.20";
-      hash = "sha256-KDqK5ri0vazHXDPyXLsNpenpRAIc/T9PQ0h+ikCIFuw=";
-      cargoHash = "sha256-V9ZZdO9piR2Cn5MjND0N78G+dPQhiIGxFl9lVAtTT50=";
+      version = "36.0.23";
+      hash = "sha256-OLZi2p67aLYw8lLajzR/vmBZ/Y+Z+jGkvpZE0GBqs6g=";
+      cargoHash = "sha256-+sDjlI1XHWrXZw50B11Y4A2bJwFCgFMgnCh26i5Jpfg=";
     };
     lts-48 = {
-      version = "48.0.6";
-      hash = "sha256-UysbVNsE9OVYF3e2+JVIedrKEn34NprLL1S8IUuWgF8=";
-      cargoHash = "sha256-W40zAZKKKEIOZaSDq8jgv2dz3LVHS0+2l2Hwt/zsMo0=";
+      version = "48.0.11";
+      hash = "sha256-/55CUeYaesyWvr1A7s0d55slPl7H4y3ewhLT8YrynoA=";
+      cargoHash = "sha256-DPQdlPLKQjgc508viGxRdFGrdxeERlzwQs42OVBkpjU=";
     };
     main = {
-      version = "50.0.1";
-      hash = "sha256-M9WcDyxyBYxDyzDKe2KgdPraCIQHDp1DIPH1m5emRHE=";
-      cargoHash = "sha256-MIXFZtLQHDHX9e/mJMpSbzj8GlqLpTn4jYdNyw9B/uo=";
+      version = "51.0.1";
+      hash = "sha256-XpOG9EkLGQ/vwUV0E52gPxneAxvITQk1SZA1shLpm60=";
+      cargoHash = "sha256-fnC06JMO8kMBdUECAxQghMZoWt2wSquIK7/asxWYfYA=";
     };
   };
   source = sources.${variant};

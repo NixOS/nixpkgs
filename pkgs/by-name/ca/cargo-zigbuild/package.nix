@@ -10,22 +10,28 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-zigbuild";
-  version = "0.23.4";
+  version = "0.25.0";
 
   src = fetchFromGitHub {
     owner = "rust-cross";
     repo = "cargo-zigbuild";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vJLRjqcakU8E2aL3SAyi0twLZ765BYS/nVKDKYQ6eWo=";
+    hash = "sha256-cD7Iik4mgZyFG8Q2pj2ZGEqNlyx2DiohEd4+nwqLJxs=";
   };
 
-  cargoHash = "sha256-ARFcXDd2uv8e7rO01wfWONOFT3eN2SCGd1g727tgn8s=";
+  cargoHash = "sha256-Dm02OyrNEfmCMtcHSvhZEWSFi1pMtkgncaB31S27xQA=";
 
   nativeBuildInputs = [ makeWrapper ];
 
   postInstall = ''
     wrapProgram $out/bin/cargo-zigbuild \
       --prefix PATH : ${zig}/bin
+  '';
+
+  nativeCheckInputs = [ zig ];
+  preCheck = ''
+    export CARGO_ZIGBUILD_CACHE_DIR="$TMPDIR/cargo-zigbuild-cache"
+    export ZIG_GLOBAL_CACHE_DIR="$TMPDIR/zig-cache"
   '';
 
   doInstallCheck = true;

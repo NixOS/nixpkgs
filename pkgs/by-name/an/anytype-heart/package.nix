@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
 
   # Use only versions specified in anytype-ts middleware.version file:
   #  https://github.com/anyproto/anytype-ts/blob/v<anytype-ts-version>/middleware.version
-  version = "0.51.7";
+  version = "0.51.16";
 
   # Update only together with 'anytype' package.
   # nixpkgs-update: no auto update
@@ -34,10 +34,10 @@ buildGoModule (finalAttrs: {
     owner = "anyproto";
     repo = "anytype-heart";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-r/V5L1RswCq/llka8u08ciqENasI08dWfnX8j4PeV3c=";
+    hash = "sha256-9hVKgVBs204dmMdTaCVX0E+/ADEXY7ehgzu1tZdFGRI=";
   };
 
-  vendorHash = "sha256-57Mz/NZQPX70KxmEnV0xiAhldOxf9AjFbGYSVZAdGvs=";
+  vendorHash = "sha256-/tJHRz7cW6MaT1fa0Fr0uwyYrDJJiICm4CPapoJRYsc=";
 
   subPackages = [ "cmd/grpcserver" ];
   tags = [

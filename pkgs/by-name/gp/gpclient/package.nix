@@ -24,7 +24,6 @@
   lz4,
   makeBinaryWrapper,
   net-tools,
-  nettle,
   nix-update-script,
   openresolv,
   openssl,
@@ -63,17 +62,17 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gpclient";
-  version = "3.2.0";
+  version = "3.7.1";
 
   src = fetchFromGitHub {
     owner = "yuezk";
     repo = "GlobalProtect-openconnect";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nQl+zXsO+8hxZ+RLPA+hxEX7FhM2GN22Qb1sTFxvPKk=";
+    hash = "sha256-iqKaXx7INfhlOEz5Boh45CJTsB5fxHkDR7rmpP8FOoI=";
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-CqcGbfsIMSnCYUwvgC+jXDINJr9zaLHgc8VsOmHT1go=";
+  cargoHash = "sha256-y+3+O0kW+s9NQmUpIpIIzFXbJ3n6yCUicGwyOVd6Iok=";
 
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--use-github-releases" ];
@@ -109,7 +108,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # used for vendored openconnect
     libxml2
     lz4
-    nettle
     openssl
     p11-kit
     zlib

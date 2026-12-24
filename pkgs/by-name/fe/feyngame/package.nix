@@ -5,7 +5,6 @@
   jdk,
   jre,
   desktop-file-utils,
-  git,
   nix-update-script,
 }:
 
@@ -17,11 +16,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "feyngame";
     repo = "FeynGame";
     tag = finalAttrs.version;
-    leaveDotGit = true; # the build script uses git log to find last commit date
     hash = "sha256-ySBEka978jRWRRI6WpKNEfwsB3kZMhOrcotbstTAhzQ=";
-    postFetch = ''
+    forceFetchGit = true;
+    postCheckout = ''
       git --git-dir=$out/.git log -1 --date=format:"%d.%m.%Y %H:%M:%S" --format="%ad" > $out/.gitdate
-      rm -rf $out/.git
     '';
   };
 

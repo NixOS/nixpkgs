@@ -18,6 +18,7 @@
   lcms2,
   pipewire,
   python3,
+  fetchpatch,
 }:
 mkKdeDerivation {
   pname = "kwin";
@@ -26,6 +27,12 @@ mkKdeDerivation {
     ./0003-plugins-qpa-allow-using-nixos-wrapper.patch
     ./0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch
     ./plasma-setup-xwayland-path.patch
+
+    # backport screencast fix recommended by upstream
+    (fetchpatch {
+      url = "https://invent.kde.org/plasma/kwin/-/commit/610e4f3b0fa4c97838f28c981321e8ec2068aef2.diff";
+      hash = "sha256-HkgFj8WLkEfzXfNrdNPabHVSWpeh38pGupHiDLnbYF4=";
+    })
   ];
 
   postPatch = ''
@@ -46,6 +53,9 @@ mkKdeDerivation {
 
     # we can't actually have capabilities in the store but it gets mad
     libcap
+
+    # we need to provide this so it knows our xwayland supports new features
+    xwayland
   ];
   extraBuildInputs = [
     qtquick3d
@@ -64,8 +74,6 @@ mkKdeDerivation {
     pipewire
 
     libxcvt
-    # we need to provide this so it knows our xwayland supports new features
-    xwayland
 
     # and it needs to be in both because cmake is stupid
     libcap

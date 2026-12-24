@@ -14,20 +14,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "versatiles";
-  version = "5.7.0";
+  version = "5.19.0";
 
   src = fetchFromGitHub {
     owner = "versatiles-org";
     repo = "versatiles-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DycA1qDcFvJHgw35NWrS6b/RSToxShf4RjQoF/pv+cQ=";
+    hash = "sha256-qaoUye7RriQGVDcLJeQQ+SrCXz0iUayhKnJv1jSG820=";
   };
 
   cargoHash =
     if stdenv.hostPlatform.isDarwin then
       "sha256-NyK2UcROa2GaFLVfZuNkwtjOuiXpjNvmA/7sUidTVAA="
     else
-      "sha256-rcJIyU9GhUi/T2c6UkwCBurLRFare4miGZAunmBnffQ=";
+      "sha256-X9qoiPIAWy55Cgpbm5oX666gd2anqhcMiO110cz+Ed4=";
 
   nativeBuildInputs = [
     pkg-config

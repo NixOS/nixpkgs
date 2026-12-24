@@ -11,13 +11,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "clive";
-  version = "0.12.17";
+  version = "0.12.18";
 
   src = fetchFromGitHub {
     owner = "koki-develop";
     repo = "clive";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-omHxs2hTzjddelPkJWj2sVmK9nI5bCELUS8EmEH7JXM=";
+    hash = "sha256-LE0QWT4vUyDrOznnpxlYIZRaAY6yVPeU30hvQ2dHMik=";
   };
 
   vendorHash = "sha256-M3cU2051lOzm9hXuVwC1eFI8Ftpmk32h/98dHUkRfts=";

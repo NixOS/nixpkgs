@@ -10,7 +10,7 @@ let
   rev-prefix = "ena_linux_";
 in
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.17.4";
+  version = "2.18.0";
   pname = "ena";
   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
 
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "amzn";
     repo = "amzn-drivers";
     rev = "${rev-prefix}${finalAttrs.version}";
-    hash = "sha256-C4nw+RhBukUuSVMpXZ1hlpwxk58KgM+kpdht+BywbZ4=";
+    hash = "sha256-nSGPO4ZKoneMgtbL9yNB6iL8ozLQSK7u8taEE97KLz8=";
   };
 
   hardeningDisable = [ "pic" ];
@@ -32,7 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
   env.KERNEL_BUILD_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
 
   postPatch = ''
-    substituteInPlace kernel/linux/ena/configure.sh --replace-fail '^HOSTCC' '^CC'
+    # Detect the target CC instead of HOSTCC (for cross), but not the CC_FLAGS_* variables
+    substituteInPlace kernel/linux/ena/configure.sh --replace-fail '^HOSTCC' '^CC ='
   '';
 
   configurePhase = ''

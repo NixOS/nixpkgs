@@ -29,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "e2b";
-  version = "2.63.0";
+  version = "2.68.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "e2b-dev";
     repo = "E2B";
     tag = "@e2b/python-sdk@${finalAttrs.version}";
-    hash = "sha256-+phem2IV9lc+V5j5wEpAcH4364wjX8bzOjjWGuvsA0Q=";
+    hash = "sha256-2TmSckOxnRMPPZWGKmhSC7VSrpAMh9zRnQsZGIrhl7w=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/python-sdk";
@@ -108,6 +108,12 @@ buildPythonPackage (finalAttrs: {
     "test_sync_stream_reset_leaves_the_shared_connection_usable"
     "test_sync_stream_setup_retries_failed_connects"
     "test_sync_stream_surfaces_plain_http_404_with_vendored_code"
+
+    # httpx.ReadError: Error reading content: request or response body error:
+    # error reading a body from connection: connection error detected:
+    # detected excessive load generating behavior (b"too_many_data_frames")
+    "test_async_read_downloads_over_configured_http_version"
+    "test_sync_read_downloads_over_configured_http_version"
   ];
 
   # Import e2b from $out rather than the source tree.

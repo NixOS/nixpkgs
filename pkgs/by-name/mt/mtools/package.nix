@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libiconv,
 }:
 
@@ -20,7 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
 
   enableParallelBuilding = true;
 
@@ -29,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     updateScript = ./update.sh;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.gnu.org/software/mtools/";

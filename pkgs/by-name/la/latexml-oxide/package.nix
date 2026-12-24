@@ -15,15 +15,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "latexml-oxide";
-  version = "0.7.6";
+  version = "0.8.0";
 
   src = fetchCrate {
     inherit (finalAttrs) version;
     pname = "latexml";
-    hash = "sha256-2OIQ8gv0wSJEk1QNKHYQOOXbzfilW45WX9bzHKOSu7c=";
+    hash = "sha256-yQfdhPfq7rdLJ8XQkEsczAcW5Kk6dJ0JT9UVMIRmpfc=";
   };
 
-  cargoHash = "sha256-1/4kIhPY03eX8stbkeDu8P7BBJ+W9k5jgx9YWG4/dx4=";
+  cargoHash = "sha256-Vx2PvAfl9//UkwMEsq3uYoBhiPFU+/3L/kYmcmkM9w8=";
 
   postPatch = ''
     patch -d "$cargoDepsCopy"/source-registry-0/latexml_engine-* -p1 < "${./dumps-in-share.patch}"

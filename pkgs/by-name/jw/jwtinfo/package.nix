@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jwtinfo";
-  version = "0.7.0";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "lmammino";
     repo = "jwtinfo";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-vtlYQdvLpxdN4WyBY4oQUaIZmTyE1GFGIIiho9IvTi8=";
+    hash = "sha256-uWDc/VlCpPYbLQSMKFg4yySlyvAH6hrXrBt07Hk6LxA=";
   };
 
-  cargoHash = "sha256-ydocnud3f9Cxd7qsYjeyNS7hv0g2Qry84IOw/dqemHY=";
+  cargoHash = "sha256-+TgVynvAVSACV/SjLEW+4VnbFvC5xzluKUCYG4PdC1k=";
 
   meta = {
     description = "Command-line tool to get information about JWTs";

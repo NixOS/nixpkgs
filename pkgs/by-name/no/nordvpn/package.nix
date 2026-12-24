@@ -7,7 +7,7 @@
   _experimental-update-script-combinators,
 }:
 let
-  version = "6.0.2";
+  version = "6.1.1";
 
   common = {
     inherit version;
@@ -16,7 +16,7 @@ let
       owner = "NordSecurity";
       repo = "nordvpn-linux";
       tag = version;
-      hash = "sha256-VrZ9bXSVGlM3HKrrw1dYrhnIm2hB04y4EPXTy5nHhKM=";
+      hash = "sha256-L+7XDlW8izhGJcGFnej18bw8ar20tumMAKJtrF5nkOg=";
     };
 
     # rec so that changelog can reference homepage
@@ -77,10 +77,7 @@ symlinkJoin {
     description = "NordVPN client and GUI for Linux";
     longDescription = ''
       NordVPN CLI and GUI applications for Linux.
-      This package currently does not support meshnet.
-      Additionally, if `networking.firewall.enable = true;`,
-      then also set `networking.firewall.checkReversePath = "loose";`.
-      The closed-source nordwhisper protocol is also not supported.
+      This package does not support the closed-source nordwhisper protocol.
     '';
   };
 }

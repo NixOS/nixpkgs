@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ansifilter";
-  version = "2.24";
+  version = "2.25";
 
   src = fetchFromGitLab {
     owner = "saalen";
     repo = "ansifilter";
     tag = finalAttrs.version;
-    hash = "sha256-0ghiBiZ9gPFwQS3rMmAy6PCopZUdsVMVQsFRs0ehMaU=";
+    hash = "sha256-jyS8HHO0SMQD0V+hFfMZ21u+UqCewmZR8u7eqUSvhjA=";
   };
 
   nativeBuildInputs = [

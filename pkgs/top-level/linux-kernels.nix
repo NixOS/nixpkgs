@@ -49,7 +49,6 @@ in
             kernelPatches.bridge_stp_helper
             kernelPatches.request_key_helper
             kernelPatches.libbpf_C23_compat
-            kernelPatches.tools_128bit_types
           ];
         };
 
@@ -58,7 +57,6 @@ in
           kernelPatches = [
             kernelPatches.bridge_stp_helper
             kernelPatches.request_key_helper
-            kernelPatches.tools_128bit_types
           ];
         };
 
@@ -67,7 +65,6 @@ in
           kernelPatches = [
             kernelPatches.bridge_stp_helper
             kernelPatches.request_key_helper
-            kernelPatches.tools_128bit_types
           ];
         };
 
@@ -76,12 +73,19 @@ in
           kernelPatches = [
             kernelPatches.bridge_stp_helper
             kernelPatches.request_key_helper
-            kernelPatches.tools_128bit_types
           ];
         };
 
         linux_7_3 = callPackage ../os-specific/linux/kernel/mainline.nix {
           branch = "7.3";
+          kernelPatches = [
+            kernelPatches.bridge_stp_helper
+            kernelPatches.request_key_helper
+          ];
+        };
+
+        linux_7_4 = callPackage ../os-specific/linux/kernel/mainline.nix {
+          branch = "7.4";
           kernelPatches = [
             kernelPatches.bridge_stp_helper
             kernelPatches.request_key_helper
@@ -122,7 +126,6 @@ in
           kernelPatches = [
             kernelPatches.bridge_stp_helper
             kernelPatches.request_key_helper
-            kernelPatches.tools_128bit_types
           ];
         };
         linux_xanmod_stable = xanmodKernels {
@@ -264,6 +267,8 @@ in
 
         apfs = callPackage ../os-specific/linux/apfs { };
 
+        aws-neuronx = callPackage ../os-specific/linux/aws-neuronx { };
+
         ax99100 = callPackage ../os-specific/linux/ax99100 { };
 
         batman_adv = callPackage ../os-specific/linux/batman-adv { };
@@ -320,6 +325,10 @@ in
 
         gtp5g = callPackage ../os-specific/linux/gtp5g { };
 
+        hailo1x = callPackage ../os-specific/linux/hailo1x { };
+
+        hailo8 = callPackage ../os-specific/linux/hailo8 { };
+
         hyperv-daemons = callPackage ../os-specific/linux/hyperv-daemons { };
 
         iio-utils =
@@ -365,8 +374,6 @@ in
         broadcom_sta = callPackage ../os-specific/linux/broadcom-sta { };
 
         tbs = callPackage ../os-specific/linux/tbs { };
-
-        mbp2018-bridge-drv = callPackage ../os-specific/linux/mbp-modules/mbp2018-bridge-drv { };
 
         nct6687d = callPackage ../os-specific/linux/nct6687d { };
 
@@ -530,21 +537,15 @@ in
 
         virtio_vmmci = callPackage ../os-specific/linux/virtio_vmmci { };
 
-        virtualbox = callPackage ../os-specific/linux/virtualbox {
-          virtualbox = pkgs.virtualboxHardened;
-        };
+        virtualbox = callPackage ../by-name/vi/virtualbox/kernel.nix { };
 
-        virtualboxGuestAdditions =
-          callPackage ../applications/virtualization/virtualbox/guest-additions
-            { };
+        virtualboxGuestAdditions = callPackage ../by-name/vi/virtualbox/guest-additions { };
 
         mm-tools = callPackage ../os-specific/linux/mm-tools { };
 
         vmm_clock = callPackage ../os-specific/linux/vmm_clock { };
 
         vmware = callPackage ../os-specific/linux/vmware { };
-
-        x86_energy_perf_policy = callPackage ../os-specific/linux/x86_energy_perf_policy { };
 
         xone =
           if lib.versionAtLeast kernel.version "5.4" then callPackage ../os-specific/linux/xone { } else null;
@@ -602,10 +603,12 @@ in
         deepin-anything-module = throw "the Deepin desktop environment and associated tools have been removed from nixpkgs due to lack of maintenance";
         exfat-nofuse = throw "exfat-nofuse has been removed, all kernels > 5.8 come with built-in exfat support"; # added 2025-10-07
         hid-nintendo = throw "hid-nintendo was added in mainline kernel version 5.16"; # Added 2023-07-30
+        mbp2018-bridge-drv = throw "linuxPackages.mbp2018-bridge-drv was removed because it had been broken for years."; # Added 2026-11-26
         sch_cake = throw "sch_cake was added in mainline kernel version 4.19"; # Added 2023-06-14
         rtl8723bs = throw "rtl8723bs was added in mainline kernel version 4.12"; # Added 2023-06-14
         rtl8821ce = throw "rtl8821ce has been removed due to lack of maintenance"; # Added 2026-07-22
         vm-tools = self.mm-tools;
+        x86_energy_perf_policy = lib.warnOnInstantiate "x86_energy_perf_policy has been moved to toplevel." pkgs.x86_energy_perf_policy; # added 2026-12-13
         xmm7360-pci = throw "Support for the XMM7360 WWAN card was added to the iosm kmod in mainline kernel version 5.18";
         amdgpu-pro = throw "amdgpu-pro was removed due to lack of maintenance"; # Added 2024-06-16
         kvdo = throw "kvdo was removed, because it was added to mainline in kernel version 6.9"; # Added 2024-07-08
@@ -630,6 +633,7 @@ in
     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
     linux_6_18 = recurseIntoAttrs (packagesFor kernels.linux_6_18);
     linux_7_3 = recurseIntoAttrs (packagesFor kernels.linux_7_3);
+    linux_7_4 = recurseIntoAttrs (packagesFor kernels.linux_7_4);
   }
   // lib.optionalAttrs config.allowAliases {
     linux_4_19 = throw "linux 4.19 was removed because it will reach its end of life within 24.11"; # Added 2024-09-21
@@ -700,7 +704,7 @@ in
   packageAliases = {
     linux_default = packages.linux_6_18;
     # Update this when adding the newest kernel major version!
-    linux_latest = packages.linux_7_3;
+    linux_latest = packages.linux_7_4;
   }
   // lib.optionalAttrs config.allowAliases {
     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";

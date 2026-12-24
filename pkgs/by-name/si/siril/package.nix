@@ -40,17 +40,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "siril";
-  version = "1.4.4";
+  version = "1.4.6";
 
   src = fetchFromGitLab {
     owner = "free-astro";
     repo = "siril";
     tag = finalAttrs.version;
-    hash = "sha256-UgG/efOMVeQJ1r219YOPkgkPqEdaXJquqXyWZW0oWgI=";
+    hash = "sha256-LzApdTZTCGdsrWyiev9P1mR3fWN5D0jLI0jOeIX/fp4=";
   };
-
-  # needed for newer libxisf, can be removed with next version
-  patches = [ ./libxisf-compat.patch ];
 
   nativeBuildInputs = [
     meson

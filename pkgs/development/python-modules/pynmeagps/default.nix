@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pynmeagps";
-  version = "1.1.9";
+  version = "1.2.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "semuconsulting";
     repo = "pynmeagps";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VT+08xXO1u+Y/UKjdYURinGOiXBO1Ix887owajDpolY=";
+    hash = "sha256-7aIaEPTFIvgTrhV8Qt12iLHChPTRDWIJV2if9+ruPZo=";
   };
 
   build-system = [ setuptools ];

@@ -63,14 +63,14 @@ let
 in
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "prusa-slicer";
-  version = "2.9.7";
+  version = "2.9.8";
   # Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
   # on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
   # with --cores 32 on clang).
   src = fetchFromGitHub {
     owner = "prusa3d";
     repo = "PrusaSlicer";
-    hash = "sha256-0NR3ob43ZFGBb8xGTNCX+X6sqeWSqcWrMYSD97K5Ps4=";
+    hash = "sha256-L0Kt8x9Z4E3Hex46quRTcAZiGnPsbcc1DY7LXa5ANzQ=";
     rev = "version_${finalAttrs.version}";
   };
 

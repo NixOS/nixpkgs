@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "tf";
-  version = "2.14.2";
+  version = "2.15.0";
 
   src = fetchFromGitHub {
     owner = "dex4er";
     repo = "tf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L7XKSVuzUA5Igse4Oh7fqtT0iM6aqO9k5bpYco39TfI=";
+    hash = "sha256-759ZcBS4lkdFj+bq2RGDSad+ygKV6c+T/9evVbRi/f8=";
   };
 
   vendorHash = "sha256-aStC8p/IYX3ExclRif4ASiLhX70xExMrUN4VBA74bLE=";

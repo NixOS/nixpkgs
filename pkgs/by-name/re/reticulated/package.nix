@@ -57,7 +57,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     description = "Reticulum Network Stack Simulator";
     homepage = "https://github.com/RFnexus/reticulated";
     license = lib.licenses.unlicense;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
     mainProgram = "reticulated";
     platforms = lib.platforms.all;
   };

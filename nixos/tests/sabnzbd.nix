@@ -4,6 +4,7 @@
   meta.maintainers = with lib.maintainers; [ jojosch ];
 
   node.pkgsReadOnly = false;
+  defaults.nixpkgs.config.allowUnfreePackages = [ "unrar" ];
 
   nodes.machine =
     { lib, ... }:

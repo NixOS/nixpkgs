@@ -12,18 +12,18 @@
 
 buildPgrxExtension (finalAttrs: {
   pname = "postgresql_anonymizer";
-  version = "3.3.2";
+  version = "3.4.0";
 
   src = fetchFromGitLab {
     owner = "dalibo";
     repo = "postgresql_anonymizer";
     tag = finalAttrs.version;
-    hash = "sha256-5HvqQKdE/VhbtQCUJhUo/Ztkuw21xT/0hbd2Y2Ajdc0=";
+    hash = "sha256-Vqf6uPt4eCyxu2ABvo/EjY8U7ZGHOKX4N+Zz5C0oLEI=";
   };
 
   inherit postgresql;
   cargo-pgrx = cargo-pgrx_0_19_0;
-  cargoHash = "sha256-pPe9zYWH3ihTyRXz2EKR/c6l0bwdCZZyOqVZz6Sw2qw=";
+  cargoHash = "sha256-Hp84CjENkWfqZqZZbln3DPvzwJtbMUg2iaN5Fey+/I8=";
 
   # Tries to copy extension into postgresql's store path.
   doCheck = false;

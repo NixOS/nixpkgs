@@ -1,12 +1,13 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   asciidoc,
   libxml2,
   docbook_xml_dtd_45,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   diffutils,
   coreutils,
   gnugrep,
@@ -22,13 +23,19 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-3ktLVC73m2xddq5BhxVKw/FJd6pZ5RVb7fv29dxUoRE=";
   };
 
-  buildInputs = [
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
     asciidoc
     libxml2
     docbook_xml_dtd_45
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
   ];
+
+  # Shebang of autorevision
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   installFlags = [ "prefix=$(out)" ];
 

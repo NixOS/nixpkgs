@@ -3,6 +3,7 @@
   aws-lc,
   cacert,
   fetchFromGitHub,
+  installShellFiles,
   nix-update-script,
   pkg-config,
   rustPlatform,
@@ -14,7 +15,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "datadog-pup";
-  version = "2.5.1";
+  version = "3.2.8";
 
   __structuredAttrs = true;
 
@@ -22,14 +23,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "DataDog";
     repo = "pup";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eGYpg560f3o9/I8TckjW4JgfJfV/6vi1exx/TQr5+Yg=";
+    hash = "sha256-38Uzt99ouu7sp6dL+/p5uGlgqlZEkVIMm9R4xO5eb6A=";
   };
 
-  cargoHash = "sha256-2LcuZ8dFzdr24d7ySuba7HvEkoryzDgufvpD2whcgPs=";
+  cargoHash = "sha256-mpClK5de4Dnh73ubveRNy+EkmfJ4hZRa5RnMKNgzzJw=";
 
   postPatch = ''
-    # Set SSL_CERT_FILE again after clearing the environment in this test, otherwise it fails
-    substituteInPlace tests/governance_cli.rs \
+    # Set SSL_CERT_FILE again after clearing the environment in these test, otherwise they fail
+    substituteInPlace tests/governance_cli.rs tests/local_discovery_cli.rs \
       --replace-fail '.env_clear()' '.env_clear().env("SSL_CERT_FILE", std::env::var("SSL_CERT_FILE").unwrap_or_default())'
   '';
 
@@ -38,6 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   nativeBuildInputs = [
+    installShellFiles
     pkg-config
   ];
 
@@ -45,6 +47,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     zstd
   ];
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd pup \
+      --bash <($out/bin/pup completions bash) \
+      --zsh <($out/bin/pup completions zsh) \
+      --fish <($out/bin/pup completions fish)
+  '';
 
   nativeCheckInputs = [
     cacert

@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "jupyter-ui-poll";
-  version = "1.1.0";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Kirill888";
     repo = "jupyter-ui-poll";
     tag = "v${version}";
-    hash = "sha256-Q+y0Xr7wuo8ZwCHEELSi0QSXa8DLtfZ8XQc48eOk4bw=";
+    hash = "sha256-0uGcy5xqpv+POM7klW1cK2mNNWOATxUpkPLEi/s6WFw=";
   };
 
   build-system = [ flit-core ];

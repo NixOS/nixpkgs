@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest-mh";
-  version = "1.0.30";
+  version = "1.0.31";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "next-actions";
     repo = "pytest-mh";
     tag = finalAttrs.version;
-    hash = "sha256-nmRM0LEA93LaCTexOCC5NjrldlriJALSWwTuYerxngc=";
+    hash = "sha256-pZq3+WXXV3r3BwxzD2JjPTteH08JZPQ0rWsDToa6B5o=";
   };
 
   build-system = [

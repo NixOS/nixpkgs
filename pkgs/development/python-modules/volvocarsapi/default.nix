@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "volvocarsapi";
-  version = "0.5.0";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "thomasddn";
     repo = "volvo-cars-api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KxDgtGe7SrrYdj+dT4/C/xH85mkih9PDzFxj6QqFleU=";
+    hash = "sha256-SUcqZPz7fEd1ejWw40OChuWihNWDXtSOX/uQzR08z+k=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];

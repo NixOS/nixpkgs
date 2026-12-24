@@ -101,7 +101,7 @@ let
   };
 in
 # Builds the main `sl` binary and its Python extensions
-python312Packages.buildPythonApplication {
+python312Packages.buildPythonApplication (finalAttrs: {
   format = "setuptools";
   pname = "sapling";
   inherit src version;
@@ -122,7 +122,7 @@ python312Packages.buildPythonApplication {
   };
 
   postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
+    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
 
     substituteInPlace sapling/thirdparty/pysocks/setup.py \
       --replace-fail 'os.path.dirname(__file__)' "\"$out/lib/${python312Packages.python.libPrefix}/site-packages/sapling/thirdparty/pysocks\""
@@ -200,4 +200,4 @@ python312Packages.buildPythonApplication {
     platforms = lib.platforms.unix;
     mainProgram = "sl";
   };
-}
+})

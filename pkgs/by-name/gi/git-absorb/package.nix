@@ -9,7 +9,7 @@
   which,
   pkg-config,
   libgit2,
-  libz,
+  zlib,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -34,18 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-8uCXk5bXn/x4QXbGOROGlWYMSqIv+/7dBGZKbYkLfF4=";
 
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-    LIBZ_SYS_STATIC = 0;
-  };
-
   nativeCheckInputs = [
     gitMinimal
   ];
 
   buildInputs = [
     libgit2
-    libz
+    zlib
   ];
 
   postInstall = ''

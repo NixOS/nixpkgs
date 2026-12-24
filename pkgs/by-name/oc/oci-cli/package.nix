@@ -31,14 +31,14 @@ in
 
 py.pkgs.buildPythonApplication (finalAttrs: {
   pname = "oci-cli";
-  version = "3.96.0";
+  version = "3.98.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "oracle";
     repo = "oci-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JOs3CuLbiRXQa31co+nGnYE87cxlo0bW/wCpHuBsmhs=";
+    hash = "sha256-5wWgwwu/ncbEcejExHBvieoQYp6s73ffuKdQr4VbRAg=";
   };
 
   nativeBuildInputs = [ installShellFiles ];

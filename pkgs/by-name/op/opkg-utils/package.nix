@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation {
@@ -14,6 +15,12 @@ stdenv.mkDerivation {
     rev = "762d9dadce548108d4204c2113461a7dd6f57e60";
     sha256 = "09jfkq2p5wv0ifxkw62f4m7pkvpaalh74j2skymi8lh4268krfwz";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of the shell scripts in bin, such as opkg-build
+  buildInputs = [ bashNonInteractive ];
 
   preBuild = ''
     makeFlagsArray+=(PREFIX="$out")

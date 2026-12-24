@@ -22,12 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   __structuredAttrs = true;
 
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-    outputHashes = {
-      "pmtiles-0.12.0" = "sha256-wy22X51TcQOFxdXOInQxoL8DtFPqtV3pE0pQaEehtCA=";
-    };
-  };
+  cargoHash = "sha256-gOCkI8q5woHiT6cA0hyegDQ9CFHqOW7JLvHV3DhKfNQ=";
 
   nativeBuildInputs = [
     pkg-config
@@ -44,7 +39,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoBuildFlags = [
     # server including all features
-    "--package bbox-server"
+    "--package"
+    "bbox-server"
   ];
 
   cargoTestFlags = [ "--workspace" ];

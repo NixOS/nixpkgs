@@ -1,10 +1,10 @@
 import ./generic.nix {
-  version = "9.1.0";
+  version = "9.3.0";
   production = false;
-  hash = "sha256-AZr4JB6PmCx1jqYzzETU/QgTMlDcmu31KQEhDzZbW8s=";
-  webVersion = "8.2.2";
-  webHash = "sha256-HyuHWi4G39MN6rQpqbduCbcmKqOQhMHpxKzwn2XpEM8=";
-  webPnpmDepsHash = "sha256-n6zv/QpZw81qDrFP/QmU3VTf+zbX0Vn2SpemB1MvfNA=";
+  hash = "sha256-XNmJNNVbKNyVR1mvdsC/fJC1GHOa7KXAwnIn5x6rciM=";
+  webVersion = "9.0.0";
+  webHash = "sha256-BMHxGbljzTQOgRqFhWM+fDW8QcV4KBYGPEi64fzAuKI=";
+  webPnpmDepsHash = "sha256-ZB3lWVe0lkDKlzeHmQKT+JsVWSpDHZ8FV5kOKOK26nY=";
   idpWebPnpmDepsHash = "sha256-k6CzXQuUMXWiUnviljRx1u1ApmORRZhdlUQBlgMh02I=";
   nixUpdateExtraArgs = [
     "--override-filename"

@@ -20,5 +20,6 @@ buildLua {
     description = "Various audio visualization";
     homepage = "https://github.com/mfcc64/mpv-scripts";
     maintainers = with lib.maintainers; [ kmein ];
+    license = lib.licenses.unlicense;
   };
 }

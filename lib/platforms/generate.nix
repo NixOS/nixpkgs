@@ -117,6 +117,7 @@ let
 
     # Windows
     "aarch64-windows"
+    "arm64ec-windows"
     "x86_64-windows"
     "i686-windows"
 

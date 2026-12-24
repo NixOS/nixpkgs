@@ -11,14 +11,21 @@
   kimageformats,
   wrapGAppsHook3,
   wrapQtAppsHook,
+  enchant_2,
   geoclue2,
   glib-networking,
   webkitgtk_4_1,
+  libpulseaudio,
   withWebkit ? true,
 }:
 stdenv.mkDerivation (finalAttrs: {
   inherit pname;
-  inherit (finalAttrs.unwrapped) version meta passthru;
+  inherit (finalAttrs.unwrapped)
+    version
+    meta
+    passthru
+    stripExclude
+    ;
 
   inherit unwrapped;
 
@@ -42,19 +49,25 @@ stdenv.mkDerivation (finalAttrs: {
     glib-networking
   ];
 
-  qtWrapperArgs = lib.optionals (stdenv.hostPlatform.isLinux && withWebkit) [
+  qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    (lib.makeLibraryPath [
-      geoclue2
-      webkitgtk_4_1
-    ])
+    (lib.makeLibraryPath (
+      [
+        geoclue2
+        enchant_2
+        libpulseaudio
+      ]
+      ++ lib.optionals withWebkit [
+        webkitgtk_4_1
+      ]
+    ))
   ];
 
   dontUnpack = true;
   dontWrapGApps = true;
-  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
+  dontWrapQtApps = true;
 
   installPhase = ''
     runHook preInstall
@@ -71,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
       wrapQtApp "$out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}"
     ''
     + lib.optionalString stdenv.hostPlatform.isLinux ''
+      wrapQtApp "$out/bin/${finalAttrs.meta.mainProgram}"
       substituteInPlace $out/share/dbus-1/services/* \
         --replace-fail "$unwrapped" "$out"
     '';

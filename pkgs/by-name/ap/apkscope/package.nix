@@ -7,7 +7,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "apkscope";
-  version = "0.10.0";
+  version = "0.14.0";
 
   __structuredAttrs = true;
 
@@ -15,13 +15,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "suffixing";
     repo = "apkscope";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QdxF7V33eJN8KtsvQhF5C4EAs+ZEuKz6uQIPqkZpqQw=";
+    hash = "sha256-M2dsJ7xjI0TbofKFnrg9oRCYfPIrtZuYvjf41lKywzo=";
   };
 
-  cargoHash = "sha256-DwVcYu02yEvOCIi0c9w4k5eI71rU4W7RkU87SVaIr7A=";
+  cargoHash = "sha256-yDXa9Yf02kT4bSEby9IIy6DrJ9BqldWrRfrWEFmBsac=";
 
   # The upstream vendor was generated on a non-Linux platform
   buildNoDefaultFeatures = true;
+
+  checkFlags = [
+    # Test tries to extract an .apkm archive
+    "--skip=session::tests::apkm_extract_picks_base_apk"
+  ];
 
   passthru.updateScript = nix-update-script { };
 

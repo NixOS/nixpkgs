@@ -17,7 +17,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tikz-editor";
-  version = "1.2.0";
+  version = "1.4.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
@@ -25,16 +25,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "DominikPeters";
     repo = "tikz-editor";
     tag = "app-v${finalAttrs.version}";
-    hash = "sha256-8WJ7SPxuMmx0LL/sEOmvhCUtf2qz3utA72gj1m0B520=";
+    hash = "sha256-Zm/gqaIEUg8EGRSE/VKrrCpu4bpTAFqSTKOx9pgfW60=";
   };
 
   cargoRoot = "apps/desktop/src-tauri";
-  cargoHash = "sha256-runsvD87qUKjhCI7YV3oBE1Slz4AFi0DbC18h+bZH7s=";
+  cargoHash = "sha256-jpoEKFdOxPDY+TJ7ljkMTCsvVN+YOQPEDyRKRt3+CqQ=";
 
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-NLLbJbi0jDOzcMeV3JSNUpfI6EvD+LVYAyZtAhc9A2g=";
+    hash = "sha256-Akwf2voVG8rKeMjHtsZQv3FxFLl2vMjASlzt5WkmU5c=";
   };
 
   preBuild = ''

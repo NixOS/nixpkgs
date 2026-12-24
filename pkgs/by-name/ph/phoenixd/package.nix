@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "phoenixd";
-  version = "0.9.3";
+  version = "0.9.5";
 
   src =
     let
@@ -27,9 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
     fetchurl {
       url = "https://github.com/ACINQ/phoenixd/releases/download/v${finalAttrs.version}/phoenixd-${finalAttrs.version}-${suffix}.zip";
       hash = selectSystem {
-        aarch64-darwin = "sha256-wtlRNxeQMc67RYRUOpDaHi+qBVC9mXOAoYKSqfvF2gU=";
-        x86_64-linux = "sha256-Tu+I8QZ/jT04yeiHemkOBMrvGPagBxVpU+e3TMJQgbI=";
-        aarch64-linux = "sha256-RUAMCYHsjR4+8ziJGVzlYEz52e1oKlwhDh5wLNa9588=";
+        aarch64-darwin = "sha256-Vlpw6WoepYJDfrkURFJmYTuZpM8kPiCBhmPR4MPn3kQ=";
+        x86_64-linux = "sha256-80+qeNSv0eaC+uW5CJPMFRyxCI9NruKzi5WpE1i/fIM=";
+        aarch64-linux = "sha256-NZ8r9mjOivZQw+OmNKqyd/PdS3gEcjkbpCFiFvQaw1w=";
       };
     };
 

@@ -7,11 +7,12 @@
   stdenv,
   gitMinimal,
   versionCheckHook,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "radicle-artifact";
-  version = "0.23.3";
+  version = "0.24.0";
 
   __structuredAttrs = true;
 
@@ -19,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     seed = "radicle.norman.life";
     repo = "z4VYyJ9KuwMNkXGQnmKuGPGKw3inv";
     tag = "releases/${finalAttrs.version}";
-    hash = "sha256-FB2VxpKXd/ZG4Ffk0IOWEi0GaURTvLGqjIQ0ipsNT84=";
+    hash = "sha256-tHAKbHMW0s6ogWjxdHfQQo8TKA0mKUoN8C56O3YbiwE=";
   };
 
-  cargoHash = "sha256-Kk5yKuNOEf3gu7XNzsQJ54tsCExg2uRzmp8LcVDAn0E=";
+  cargoHash = "sha256-D5gwIsbWoRPqJtfGbfHqB7+4hElz+m4tcY2tMxtFSYw=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -36,7 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # tests segfault on darwin
   doCheck = !stdenv.hostPlatform.isDarwin;
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Secure artifact distribution for Radicle";

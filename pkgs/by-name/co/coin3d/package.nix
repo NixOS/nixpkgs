@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
     ./set-have-glu.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [
@@ -70,6 +73,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ZLIB_RUNTIME_LINKING" false)
     (lib.cmakeBool "GLU_RUNTIME_LINKING" false)
   ];
+
+  # coin-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/coin-config
+  '';
 
   meta = {
     homepage = "https://github.com/coin3d/coin";

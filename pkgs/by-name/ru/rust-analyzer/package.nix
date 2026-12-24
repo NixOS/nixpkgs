@@ -11,6 +11,7 @@
 runCommand "${pname}-${version}"
   {
     inherit pname version;
+    # nixpkgs-update: no auto update
     inherit (rust-analyzer-unwrapped) src meta;
     nativeBuildInputs = [ makeWrapper ];
   }

@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   binutils-unwrapped,
   coreutils,
   fetchFromGitHub,
@@ -26,7 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail /bin/echo ${coreutils}/bin/echo
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeBinaryWrapper ];
+
+  # Shebang of the wrapped spectre-meltdown-checker
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

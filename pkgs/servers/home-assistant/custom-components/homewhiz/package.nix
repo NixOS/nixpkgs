@@ -2,34 +2,48 @@
   lib,
   buildHomeAssistantComponent,
   fetchFromGitHub,
+  pytestCheckHook,
 
-  aiohttp,
   awsiotsdk,
   bleak,
   bleak-retry-connector,
   bidict,
   dacite,
+  home-assistant,
+  aiousbwatcher,
+  serialx,
 }:
 
 buildHomeAssistantComponent (finalAttrs: {
   owner = "home-assistant-HomeWhiz";
   domain = "homewhiz";
-  version = "0.5.27";
+  version = "0.5.30";
 
   src = fetchFromGitHub {
     owner = "home-assistant-HomeWhiz";
     repo = "home-assistant-HomeWhiz";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-r8+1y6QruTdRr0XLy2jqD46VomvnkLwFoXp69d+lyzk=";
+    tag = finalAttrs.version;
+    hash = "sha256-lsaTJ/csxyEa09xwtKn9VepgTkvcnuxie0ZsnFtsdi4=";
   };
 
+  postPatch = ''
+    substituteInPlace custom_components/homewhiz/manifest.json \
+      --replace-fail '"version": "0.0.0"' '"version": "${finalAttrs.version}"'
+  '';
+
   dependencies = [
-    aiohttp
     awsiotsdk
     bidict
     bleak
     bleak-retry-connector
     dacite
+  ];
+
+  nativeCheckInputs = [
+    pytestCheckHook
+    home-assistant
+    aiousbwatcher
+    serialx
   ];
 
   meta = {

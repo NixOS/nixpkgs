@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "do-agent";
-  version = "3.18.17";
+  version = "3.18.19";
 
   src = fetchFromGitHub {
     owner = "digitalocean";
     repo = "do-agent";
     tag = finalAttrs.version;
-    sha256 = "sha256-P+AirJUMmCIitsHyGbAD8KK4ab/Vk7c8xZG1FhgUDPE=";
+    sha256 = "sha256-dWfWsQOvPk6trIvzqMLXQKLsJ0w7XRBCW/3T1KQig28=";
   };
 
   ldflags = [

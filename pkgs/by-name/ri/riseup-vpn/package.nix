@@ -2,7 +2,6 @@
   lib,
   stdenv,
   replaceVars,
-  git,
   fetchFromGitLab,
   buildGoModule,
   python3,
@@ -29,8 +28,10 @@ buildGoModule (finalAttrs: {
     owner = "leap";
     repo = "bitmask-vpn";
     rev = "8b3ac473f64b6de0262fbf945ff25af8029134f1";
-    leaveDotGit = true;
-    hash = "sha256-XUgCVHnTLZXFU+r0s1yuYryWNBJRgQrFlf3g1iRrLWs=";
+    # Upstream renders an interstitial page if we attempt to fetch a source
+    # tarball, but using Git to get the source works.
+    forceFetchGit = true;
+    hash = "sha256-mdkkHA0Rj5ajtE0rJTNjLPIJLQJbrqoKS/uzL5Nq1Qw=";
   };
   vendorHash = null;
 
@@ -72,7 +73,6 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
-    git
     pkg-config
     python3
     python3Packages.wrapPython
@@ -113,7 +113,10 @@ buildGoModule (finalAttrs: {
   buildPhase = ''
     runHook preBuild
 
-    make vendor
+    # Build files needed for non-default VPN vendors.
+    # Omit building the distribution tarball: that's part of the Debian
+    # distribution process and isn't needed for Nixpkgs.
+    make -otgz vendor
 
     # TODO: this is a hack that copies the qrc file that should by built by qmlcachegen
     # qmlcachegen is in qtdeclarative/libexec, but qmake is in qtbase/bin

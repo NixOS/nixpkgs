@@ -36,9 +36,27 @@
         machine.wait_for_unit("romm.service")
         machine.wait_for_open_port(8080)
         machine.wait_for_unit("romm-worker.service")
+        machine.wait_for_unit("romm-scan-worker.service")
+        machine.wait_for_unit("romm-streaming-worker.service")
         machine.wait_for_unit("romm-scheduler.service")
         machine.wait_for_unit("romm-watcher.service")
         machine.wait_for_unit("nginx.service")
+
+    with subtest("every queue has a live worker"):
+        # RomM refuses to queue a scan unless a worker listens on `scans`.
+        for queue in ["high", "default", "low", "scans", "streaming"]:
+            machine.wait_until_succeeds(
+                "${config.nodes.machine.services.romm.package.pythonEnv}/bin/python -c "
+                "'from redis import Redis; from rq import Queue, Worker; "
+                f"q = Queue(\"{queue}\", connection=Redis()); "
+                "assert any(w.death_date is None for w in Worker.all(queue=q))'",
+                timeout=60,
+            )
+
+    with subtest("RQ processes stay up"):
+        for unit in ["romm-worker", "romm-scan-worker", "romm-streaming-worker", "romm-scheduler"]:
+            restarts = machine.succeed(f"systemctl show -P NRestarts {unit}.service").strip()
+            assert restarts == "0", f"{unit} restarted {restarts} times"
 
     with subtest("backend API answers"):
         heartbeat = json.loads(machine.succeed("curl -sf http://127.0.0.1:8080/api/heartbeat"))

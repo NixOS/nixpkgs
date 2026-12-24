@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-google-maps-routing-api";
-  version = "0.0.4";
+  version = "0.0.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tronikos";
     repo = "python-google-maps-routing-api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rpdedeU/2MQ9dESsVPD90vgWeN9emx48G1i1IooZyiM=";
+    hash = "sha256-kNCZ2Md/dHqXgl3TAUF9XBk1rXHMF4GyFQYO30VwSU8=";
   };
 
   build-system = [ setuptools ];

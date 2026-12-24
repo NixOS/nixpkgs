@@ -37,7 +37,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openrct2";
-  version = "0.5.7";
+  version = "0.5.8";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "OpenRCT2";
     repo = "OpenRCT2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pGBxQh4T0+zAj7ju8cP55HxW7wGpl5wyalf66VcIDxA=";
+    hash = "sha256-/NdnDNqeDpeJro7UDArrRxBysT5kkF6gKfWvXTana1c=";
   };
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -190,7 +190,7 @@ stdenv.mkDerivation (finalAttrs: {
   assets = {
     objects = fetchurl {
       url = "https://github.com/OpenRCT2/objects/releases/download/v${finalAttrs.objectsVersion}/objects.zip";
-      hash = "sha256-lJvuXKyelBvmO7kjt5JzilB8FVpv6nPtqwsjvt4h0wI=";
+      hash = "sha256-MlKlVjTblA68od9sjh8061N4TXfY7ZnWaPRhMZZUDE8=";
     };
     openmusic = fetchurl {
       url = "https://github.com/OpenRCT2/OpenMusic/releases/download/v${finalAttrs.openmusicVersion}/openmusic.zip";
@@ -202,7 +202,7 @@ stdenv.mkDerivation (finalAttrs: {
     };
     replays = fetchurl {
       url = "https://github.com/OpenRCT2/replays/releases/download/v${finalAttrs.replaysVersion}/replays.zip";
-      hash = "sha256-wyyT/qR5xh6Mz596/glUFoCmODNg85zWdCDCTX9zlJA=";
+      hash = "sha256-uizF4O8ASZQHCpz/ylqfB2MJOsmTt7qNB3fBIHd44Xc=";
     };
     title-sequences = fetchurl {
       url = "https://github.com/OpenRCT2/title-sequences/releases/download/v${finalAttrs.titleSequencesVersion}/title-sequences.zip";
@@ -210,10 +210,10 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
-  objectsVersion = "1.8.0";
+  objectsVersion = "1.8.1";
   openmusicVersion = "1.6.1";
   opensfxVersion = "1.0.6";
-  replaysVersion = "0.0.97";
+  replaysVersion = "0.0.99";
   titleSequencesVersion = "0.5.6";
 
   postUnpack = ''

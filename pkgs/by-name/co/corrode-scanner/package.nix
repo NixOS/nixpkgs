@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "corrode-scanner";
-  version = "0.5.4";
+  version = "0.6.2";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "ul0gic";
     repo = "corrode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OMMDD/J1V33DpaNGJooiiCmbU+W11JweGs7fsb0XgR4=";
+    hash = "sha256-IexP7jKUOeJ07eTOQ02x/sAB+ZStwHeWUpuTwjgZuAA=";
   };
 
-  cargoHash = "sha256-Pqs/hB2N59W8aiy/btWL1KQ68JPrczLXYX1deI4mdR0=";
+  cargoHash = "sha256-o/uV1K93bUrH0oCaIBJkWfsZcFdeBO7E+s7djH0SQKE=";
 
   nativeBuildInputs = [ pkg-config ];
 

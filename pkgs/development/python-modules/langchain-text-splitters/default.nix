@@ -21,19 +21,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-text-splitters";
-  version = "1.1.3";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain";
     tag = "langchain-text-splitters==${finalAttrs.version}";
-    hash = "sha256-VLNOWi+qaOfkwXEZqu+M/PX/hr66WC5K1XdIt49giNM=";
+    hash = "sha256-jzUPh+HY8ilpT0WXqgyI/7tEQ+E2ycF373trrzpnTHA=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/text-splitters";
 
   build-system = [ hatchling ];
+
+  pythonRelaxDeps = [ "langchain-core" ];
 
   dependencies = [ langchain-core ];
 

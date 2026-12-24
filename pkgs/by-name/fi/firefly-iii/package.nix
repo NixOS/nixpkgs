@@ -6,14 +6,14 @@
   nodejs-slim,
   fetchNpmDeps,
   buildPackages,
-  php85,
+  php86,
   nixosTests,
   nix-update-script,
   dataDir ? "/var/lib/firefly-iii",
 }:
 let
-  php = php85;
-  version = "6.7.9";
+  php = php86;
+  version = "6.7.21";
 
   # Release tarball contains translations downloaded from crowdin
   releaseTarball = fetchzip {
@@ -21,7 +21,7 @@ let
     inherit version;
     url = "https://github.com/firefly-iii/firefly-iii/releases/download/v${version}/FireflyIII-v${version}.tar.gz";
     stripRoot = false;
-    hash = "sha256-8RU9THqtQSIkOawWztgS7Bjn48V6EejHLDW1jmO3B7U=";
+    hash = "sha256-dao9nbrUqvsqY9ErHmHDJ4/RWSsgu65IoBsNqYMbGuA=";
   };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -33,7 +33,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "firefly-iii";
     repo = "firefly-iii";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZKzYPD8LTGQmvm8gw0lDopVho1JR5AETqx5BeP5nuUo=";
+    hash = "sha256-IpVcHL+c2a2dog6O5OMIHHBnhDjHW1rnibOGZAPXkME=";
   };
 
   buildInputs = [ php ];
@@ -51,13 +51,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname src version;
     composerStrictValidation = true;
     strictDeps = true;
-    vendorHash = "sha256-Tiai4fx7cZyoF5zU7avC+FUVKCXT9XlXdjQuLg/hRrY=";
+    vendorHash = "sha256-oZIvYuwWPCIalpmm96mKMNpTdpzh/KmQ8vQ/rwn771k=";
   };
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-    hash = "sha256-GcqN16qIfAQYaqc/rzfV0wiZQRgrd2Ch/PkgGa/NCRc=";
+    hash = "sha256-9luIwkkmMdFoEdBjL+lRot/dqBPGFlMcXx1lLqB8n6k=";
   };
 
   preInstall = ''

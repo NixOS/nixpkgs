@@ -10,7 +10,7 @@
   flex,
   perl,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   fixDarwinDylibNames,
   docbook_xml_dtd_45,
   readline,
@@ -81,11 +81,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "samba";
-  version = "4.25.1";
+  version = "4.25.4";
 
   src = fetchurl {
     url = "https://download.samba.org/pub/samba/stable/samba-${finalAttrs.version}.tar.gz";
-    hash = "sha256-fzZ1Rbymmqlol2KPgvDwTUtms7yzbLl4ubuVLEtMQo0=";
+    hash = "sha256-Gp5FRRAOQS5UBIeWieB76Nne0rlnV0WYTb4RXsPmE1U=";
   };
 
   outputs = [
@@ -132,7 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
     perl.pkgs.JSON
     libxslt
     libtasn1 # Needed also natively for `asn1Parser` program
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     cmocka
     rpcsvc-proto

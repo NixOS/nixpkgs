@@ -58,11 +58,6 @@
       boot.loader.grub.enable = false;
 
       system.image.id = "nixos-appliance";
-
-      # don't create /usr/bin/env
-      # this would require some extra work on read-only /usr
-      # and it is not a strict necessity
-      system.activationScripts.usrbinenv = lib.mkForce "";
     };
 
   nodes.machine = {
@@ -103,6 +98,9 @@
 
           backing_device = machine.succeed("df --output=source /nix/store | tail -n1").strip()
           assert "/dev/mapper/usr" == backing_device, f"unexpected backing device: {backing_device}"
+
+        with subtest("/bin/sh comes from the image"):
+          machine.succeed("/bin/sh -c true")
 
       tmp_disk_machine = create_disk_image(
         "${nodes.machine.virtualisation.qemu.package}/bin/qemu-img",

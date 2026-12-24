@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  flutter,
+  flutter347,
   fetchurl,
   fetchFromGitHub,
   autoPatchelfHook,
@@ -25,13 +25,13 @@
 }:
 
 let
-  version = "2.4.4";
+  version = "2.5.0";
 
   src = fetchFromGitHub {
     owner = "Predidit";
     repo = "Kazumi";
     tag = version;
-    hash = "sha256-ipmUwW3o7TakkbFGqVUQmP9koCUiIedYu/hNtxKFjs8=";
+    hash = "sha256-r1HA4suKvd2AnC61WB5ZgI7M+8vk+LGpXK/jY9Aos/c=";
   };
 
   echDeps = lib.importJSON ./ech-http-deps.json;
@@ -46,7 +46,7 @@ let
   };
 in
 
-flutter.buildFlutterApplication {
+flutter347.buildFlutterApplication {
   pname = "kazumi";
   inherit version src;
 

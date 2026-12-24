@@ -4,7 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   libgit2,
-  libz,
+  zlib,
   zstd,
   versionCheckHook,
   nix-update-script,
@@ -30,15 +30,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     libgit2
-    libz
+    zlib
     zstd
   ];
-
-  env = {
-    LIBGIT2_NO_VENDOR = "1";
-    LIBZ_SYS_STATIC = "0";
-    ZSTD_SYS_USE_PKG_CONFIG = "1";
-  };
 
   nativeInstallCheckInputs = [
     versionCheckHook

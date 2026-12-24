@@ -18,7 +18,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "whisrs";
-  version = "0.2.1";
+  version = "0.2.4";
 
   __structuredAttrs = true;
 
@@ -26,10 +26,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "y0sif";
     repo = "whisrs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-m1IAzPE9+lUFDUrcYEUjbpnswBhGm64G/8F7LmR9OnY=";
+    hash = "sha256-/1OjOfwomzo/F9Mt5nEwlI1Hjhoa4bC4va/CqiWpXo4=";
   };
 
-  cargoHash = "sha256-o7t4PjYnMeSGNbwy/i8x7f2SpIB0eZ6Wq27uW+RBqCI=";
+  cargoHash = "sha256-D1ziNgfHSuf9RJNWvZlA97/yUBOJ9HtVE7kcUc71uTE=";
 
   nativeBuildInputs = [
     cmake
@@ -72,7 +72,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "Voice-to-text dictation daemon that types transcriptions into the focused window";
+    description = "Voice tool for the Linux desktop: dictation, read-aloud, meeting transcription and voice-driven LLM commands";
     homepage = "https://github.com/y0sif/whisrs";
     license = with lib.licenses; [
       mit

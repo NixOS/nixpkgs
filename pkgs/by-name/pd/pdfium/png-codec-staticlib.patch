@@ -1,0 +1,29 @@
+Build the PNG codec as a staticlib so rustc bundles the matching standard
+library. The no_std setting skips Chromium explicit runtime dependencies in GN,
+not Rust std.
+
+--- a/build/rust/cargo_crate.gni
++++ b/build/rust/cargo_crate.gni
+@@ -644,4 +644,5 @@
+ set_defaults("cargo_crate") {
++  no_std = true
+   library_configs = default_compiler_configs
+   executable_configs = default_executable_configs
+   proc_macro_configs = default_rust_proc_macro_configs
+--- a/testing/png_codec/BUILD.gn
++++ b/testing/png_codec/BUILD.gn
+@@ -8,7 +8,11 @@
+ if (pdf_enable_rust_png) {
+-  import("//build/rust/rust_static_library.gni")
++  import("//build/rust/gni_impl/rust_target.gni")
+-
++
+-  rust_static_library("png_codec_rust_ffi") {
++  rust_target("png_codec_rust_ffi") {
++    target_type = "static_library"
++    library_configs = default_compiler_configs
++    no_std = true
++    no_allocator_crate = true
+     testonly = true
+     crate_name = "png_codec_rust_ffi"
+     sources = [ "png_codec_rust_ffi.rs" ]

@@ -3,6 +3,7 @@
   stdenv,
   callPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   useMinimalFeatures ? false,
   useArmadillo ? (!useMinimalFeatures),
@@ -82,19 +83,14 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
-  version = "3.13.3";
+  version = "3.13.4";
 
   src = fetchFromGitHub {
     owner = "OSGeo";
     repo = "gdal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8rTCv0Nsb+BhRypwXDY5SWP7Bo1vqJBlm7y6YCOMa2M=";
+    hash = "sha256-1UQUyYGMa7jPqYelIljo7qFHBO4GFIj1IrieDhsyF8c=";
   };
-
-  patches = [
-    # https://github.com/OSGeo/gdal/pull/15259
-    ./proj-9.9.0-compat.patch
-  ];
 
   nativeBuildInputs = [
     bison

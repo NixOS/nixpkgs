@@ -10,13 +10,13 @@
 }:
 buildDotnetModule (finalAttrs: {
   pname = "asn1scc";
-  version = "4.9.109.0";
+  version = "4.9.230.0";
 
   src = fetchFromGitHub {
     owner = "esa";
     repo = "asn1scc";
     tag = finalAttrs.version;
-    hash = "sha256-6zHdQ8DiPr2u5dl1ca9fFqawgsaUYHprgDaJofTWocw=";
+    hash = "sha256-XemQDlLGbh8An5YMLC6m8xlqUiLfJPw7Mb2BuYjynAo=";
   };
 
   nativeBuildInputs = with pkgs; [ jre ];

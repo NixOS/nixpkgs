@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "velocitty";
-  version = "1.0.8";
+  version = "1.1.3";
 
   src = fetchFromGitHub {
     owner = "xapp-project";
     repo = "velocitty";
     tag = finalAttrs.version;
-    hash = "sha256-kn/X4uFcpeXHHJdsZzQG3i3EppLZvpnd2CJjn+hWQ/w=";
+    hash = "sha256-z8rmRDdKSXP9z1RMVVFAYz4T4HIbzggrPd1RDkO/R/4=";
   };
 
   strictDeps = true;

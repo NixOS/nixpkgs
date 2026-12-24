@@ -3,10 +3,11 @@
   lib,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
   flex,
   bison,
   xmlto,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_44,
   swig,
   perl,
@@ -25,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-3Hl6CHRvSzpNXXT6Z8RRbKKM/DS46+eORF9uYXgT2k0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     flex
@@ -32,10 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
     swig
     xmlto
     docbook_xml_dtd_44
-    docbook_xsl
+    docbook-xsl-nons
     python3
     perl
     udevCheckHook
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of etc/pcmcia/comedi
   ];
 
   preConfigure = ''

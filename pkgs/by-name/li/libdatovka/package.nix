@@ -5,13 +5,11 @@
   pkg-config,
   fetchurl,
   expat,
-  gpgme,
-  libgcrypt,
+  openssl,
   libxml2,
   libxslt,
-  gnutls,
   curl,
-  docbook_xsl,
+  docbook-xsl-nons,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,12 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-pct+COy7ibyNtwB8l/vDnEHBUEihlo5OaoXWXVRJBrQ=";
   };
 
-  patches = [
-    ./libdatovka-deprecated-fn-curl.patch
-  ];
+  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
 
   configureFlags = [
-    "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
+    "--with-docbook-xsl-stylesheets=${docbook-xsl-nons}/xml/xsl/docbook"
+    "--enable-openssl-backend"
   ];
 
   nativeBuildInputs = [
@@ -37,13 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   buildInputs = [
     expat
-    gpgme
-    libgcrypt
+    openssl
     libxml2
     libxslt
-    gnutls
     curl
-    docbook_xsl
+    docbook-xsl-nons
   ];
 
   meta = {

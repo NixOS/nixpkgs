@@ -156,6 +156,28 @@ let
 
       ${text}
     '';
+
+  createAdmin = optionalString (cfg.admin.name != null) ''
+    if [[ $(query "SELECT COUNT(*) FROM users") == 0 ]]; then
+      ${
+        if cfg.admin.initialPasswordFile != null then
+          ''
+            admin_pass=$(head -n1 ${cfg.admin.initialPasswordFile})
+          ''
+        else
+          ''
+            admin_pass_file=${lib.escapeShellArg "${cfg.stateDir}/initial-admin-pw"}
+            if [[ ! -s "$admin_pass_file" ]]; then
+              umask 0077
+              ${lib.getExe openssl} rand -base64 32 > "$admin_pass_file"
+            fi
+            admin_pass=$(< "$admin_pass_file")
+          ''
+      }
+
+      ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' --create-admin ${cfg.admin.name}:$admin_pass
+    fi
+  '';
 in
 {
   options.services.writefreely = {
@@ -291,13 +313,17 @@ in
       };
 
       initialPasswordFile = mkOption {
-        type = types.path;
+        type =
+          with types;
+          nullOr (pathWith {
+            inStore = false;
+          });
+        default = null;
         description = ''
           Path to a file containing the initial password for the admin user.
-          If not provided, the default password will be set to `nixos`.
+          If not provided, a random password will be generated and stored at
+          {file}`/var/lib/writefreely/initial-admin-pw`.
         '';
-        default = pkgs.writeText "default-admin-pass" "nixos";
-        defaultText = "/nix/store/xxx-default-admin-pass";
       };
     };
 
@@ -416,14 +442,6 @@ in
           migrateDatabase = optionalString cfg.database.migrate ''
             ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' db migrate
           '';
-
-          createAdmin = optionalString (cfg.admin.name != null) ''
-            if [[ $(query "SELECT COUNT(*) FROM users") == 0 ]]; then
-              admin_pass=$(head -n1 ${cfg.admin.initialPasswordFile})
-
-              ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' --create-admin ${cfg.admin.name}:$admin_pass
-            fi
-          '';
         in
         withSqlite ''
           if ! test -f '${settings.database.filename}'; then
@@ -462,13 +480,6 @@ in
 
           migrateDatabase = optionalString cfg.database.migrate ''
             ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' db migrate
-          '';
-
-          createAdmin = optionalString (cfg.admin.name != null) ''
-            if [[ $(query 'SELECT COUNT(*) FROM users') == 0 ]]; then
-              admin_pass=$(head -n1 ${cfg.admin.initialPasswordFile})
-              ${cfg.package}/bin/writefreely -c '${cfg.stateDir}/config.ini' --create-admin ${cfg.admin.name}:$admin_pass
-            fi
           '';
         in
         withMysql ''

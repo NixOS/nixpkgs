@@ -5,7 +5,6 @@
   uv-build,
   flask,
   flask-wtf,
-  wtforms_3_3,
   wtforms-htmx,
   pytestCheckHook,
   pytest-xdist,
@@ -16,7 +15,6 @@ buildPythonPackage (finalAttrs: {
   pname = "flask-wtforms-htmx";
   version = "0.1.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "yaal-coop";
@@ -36,7 +34,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     flask
-    (flask-wtf.override { wtforms = wtforms_3_3; })
+    flask-wtf
     wtforms-htmx
   ];
 

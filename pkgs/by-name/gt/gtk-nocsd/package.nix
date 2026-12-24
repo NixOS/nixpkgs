@@ -3,9 +3,8 @@
   stdenv,
   libadwaita,
   glib,
-  patchelf,
   pkg-config,
-  fetchFromGitea,
+  fetchFromCodeberg,
   nix-update-script,
 }:
 
@@ -16,8 +15,7 @@ stdenv.mkDerivation rec {
   __structuredAttrs = true;
   strictDeps = true;
 
-  src = fetchFromGitea {
-    domain = "codeberg.org";
+  src = fetchFromCodeberg {
     owner = "MorsMortium";
     repo = "GTK-NoCSD";
     tag = version;

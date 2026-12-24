@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "circle-flags";
-  version = "2.8.0";
+  version = "2.9.0";
 
   src = fetchFromGitHub {
     owner = "HatScripts";
     repo = "circle-flags";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Wa59G8ov/S89BABtpey/ueplztiYIUXrSDg72wG74jQ=";
+    hash = "sha256-UQuYLuk7CIKByMfWAfpqfgK/7DQ0/gbhopQKNDWwUKE=";
   };
 
   installPhase = ''

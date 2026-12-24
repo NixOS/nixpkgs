@@ -6,6 +6,7 @@
   pkg-config,
   libconfuse,
   gettext,
+  runtimeShell,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -27,6 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
     libconfuse
     gettext
   ];
+
+  configureFlags = [ "--with-shell=${runtimeShell}" ];
 
   postInstall = ''
     # As there is no manpage or built-in --help, add the README file for

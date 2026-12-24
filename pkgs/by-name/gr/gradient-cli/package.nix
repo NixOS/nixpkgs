@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/cli";
 
-  cargoHash = "sha256-idzEyxElozYDcAqrvY/AqCBMMTz/a1DN21SyTyHDqTc=";
+  cargoHash = "sha256-ZULOzJb0ldt4rEELsduIcrkSj8KpF1+XtriQNSDKubI=";
 
   buildFeatures = [ "nix" ] ++ lib.optional withEval "eval";
 
@@ -37,11 +37,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ]
   ++ lib.optional withEval gradient.nix;
-
-  env = {
-    LIBGIT2_NO_VENDOR = 1;
-    ZSTD_SYS_USE_PKG_CONFIG = true;
-  };
 
   __darwinAllowLocalNetworking = true;
 

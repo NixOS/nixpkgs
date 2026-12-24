@@ -57,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
         cuda_cudart
         cuda_nvml_dev
       ]
+      ++ lib.optionals (cudaOlder "13.0") [ (lib.getInclude cuda_nvcc) ]
     );
 
   configureFlags = [

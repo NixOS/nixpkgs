@@ -1,24 +1,29 @@
 {
   _experimental-update-script-combinators,
+  aws-lc,
+  bash,
+  bubblewrap,
   cmake,
   fetchFromGitHub,
-  pkg-config,
   lib,
+  libGL,
   libevdev,
   libgbm,
-  libGL,
   libopus,
   libx11,
   libxkbcommon,
   libxres,
+  makeBinaryWrapper,
   nix-update-script,
+  pkg-config,
   rustPlatform,
   shaderc,
+  sqlite,
   stdenv,
   versionCheckHook,
   vulkan-loader,
-  aws-lc,
-  sqlite,
+  writableTmpDirAsHomeHook,
+  xwayland,
 }:
 
 let
@@ -35,18 +40,18 @@ let
 
   ferriscope-wsi = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "ferriscope-wsi";
-    version = "0.1.0";
+    version = "0.5.1";
 
     src = fetchFromGitHub {
       owner = "hgaiser";
       repo = "ferriscope";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-JvJgK9Gh9Poq201M5cGST+W8CNuWayynBBtd6b31TXE=";
+      hash = "sha256-HSxNXoUQab5WBqu3769TQzLAANiIeO9aAwpm/pVxLZM=";
     };
 
     __structuredAttrs = true;
 
-    cargoHash = "sha256-gRBSukYIqCxwX8VVLLciHILctbQg7Og8Tw4PZYveT2Q=";
+    cargoHash = "sha256-HT1T/O4Us3PujUlODJ4pQVrNmds5ODlzYBmZiwo48E0=";
 
     nativeBuildInputs = [
       pkg-config
@@ -91,32 +96,39 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "moonshine";
-  version = "0.17.2";
+  version = "0.22.0";
 
   src = fetchFromGitHub {
     owner = "hgaiser";
     repo = "moonshine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Qxq+Xcq5It5NWwtmluUd0EiHqp5uuMndEc/UnBbWm0E=";
+    hash = "sha256-QWPioiMzNW/v6RN7zaVOf9WqH7mLelYOEY9UZZWe2Rw=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-bAgFVFBtSuoUk7hImOUCUZc05sCb4J3oUxKCFjHwYX4=";
+  cargoHash = "sha256-YE7rC2RwF3POOEtuDiL+cEeB6B29kUZSQ4Vuy5pArvk=";
 
   cargoBuildFlags = [
     "-p"
     "moonshine"
   ];
 
+  checkFlags = [
+    # disk usage is reported differently in the sandbox
+    "--skip=sandbox::profiles::tests::disk_usage_counts_files"
+  ];
+
   nativeBuildInputs = [
     cmake
+    makeBinaryWrapper
     pkg-config
     rustPlatform.bindgenHook
   ];
 
   buildInputs = [
     aws-lc
+    bash
     libevdev
     libgbm
     libopus
@@ -132,7 +144,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     }
 
     grep -q 'hgaiser/ferriscope/${ferriscope-wsi.src.tag}' flake.nix || {
-      echo "ERROR: ferriscope-wsi tag needs update (must match flake.lock)"
+      echo "ERROR: ferriscope-wsi tag needs update (must match flake.nix)"
       exit 1
     }
 
@@ -142,15 +154,32 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   postInstall = ''
+    install -Dm755 dist/moonshine-gamescope "$out/bin/moonshine-gamescope"
+
     install -Dm644 -t "$out/share/vulkan/implicit_layer.d" \
       "${ferriscope-wsi}/share/vulkan/implicit_layer.d/VkLayer_FERRISCOPE_wsi.${wsiArch}.json"
 
     # udev rules for input
     install -Dm644 dist/60-moonshine.rules "$out/lib/udev/rules.d/60-moonshine.rules"
+    install -Dm644 dist/72-moonshine-isolation.rules "$out/lib/udev/rules.d/72-moonshine-isolation.rules"
 
     # polkit rule for sleep inhibitor
     install -Dm644 dist/50-moonshine-inhibit-sleep.rules \
       "$out/share/polkit-1/rules.d/50-moonshine-inhibit-sleep.rules"
+
+    # systemd service
+    install -d "$out/lib/systemd/system"
+    substitute \
+      dist/moonshine@.service "$out/lib/systemd/system/moonshine@.service" \
+      --replace-fail /usr/bin/start-moonshine.sh "$out/bin/start-moonshine.sh" \
+      --replace-fail 'Group=%i' 'Group=users'
+
+    # startup script used by the systemd service
+    patchShebangs --host dist
+    substitute \
+      dist/start-moonshine.sh "$out/bin/start-moonshine.sh" \
+      --replace-fail /usr/bin/moonshine "$out/bin/moonshine"
+    chmod 755 "$out/bin/start-moonshine.sh"
   '';
 
   postFixup = ''
@@ -163,7 +192,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
         libxres
       ]
     } "$out/bin/moonshine"
+
+    # xwayland is effectively mandatory; moonshine *can* technically
+    # run without it, but many games won't work.
+    wrapProgram "$out/bin/moonshine" --prefix PATH : ${
+      lib.makeBinPath [
+        bubblewrap
+        xwayland
+      ]
+    }
   '';
+
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
@@ -185,7 +225,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       can play games remotely as if you were sitting in front of it.
     '';
     homepage = "https://github.com/hgaiser/moonshine";
-    changelog = "https://github.com/hgaiser/moonshine/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/hgaiser/moonshine/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd2;
     maintainers = with lib.maintainers; [
       neobrain

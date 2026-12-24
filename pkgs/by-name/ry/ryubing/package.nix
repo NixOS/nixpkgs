@@ -25,21 +25,21 @@
   libxrandr,
   udev,
   SDL2,
-  SDL2_mixer,
+  sdl3,
   gtk3,
   wrapGAppsHook3,
 }:
 
 buildDotnetModule rec {
   pname = "ryubing";
-  version = "1.3.3";
+  version = "1.4.0";
 
   src = fetchFromForgejo {
     domain = "git.ryujinx.app";
     owner = "projects";
     repo = "Ryubing";
     tag = version;
-    hash = "sha256-LhQaXxmj5HIgfmrsDN8GhhVXlXHpDO2Q8JtNLaCq0mk=";
+    hash = "sha256-TWnB0IqqPEtSmWMxqAv3MAN0EHKWl/vTR10P9/EZmzc=";
   };
 
   nativeBuildInputs =
@@ -49,17 +49,24 @@ buildDotnetModule rec {
       darwin.sigtool
     ];
 
+  # The NoDependencies build of SkiaSharp has no fontconfig, so Avalonia finds no
+  # fonts and crashes at startup. Use the regular one, which nixpkgs links to fontconfig.
+  postPatch = ''
+    substituteInPlace Directory.Packages.props src/Ryujinx/Ryujinx.csproj src/Ryujinx.HLE/Ryujinx.HLE.csproj \
+      --replace-fail "SkiaSharp.NativeAssets.Linux.NoDependencies" "SkiaSharp.NativeAssets.Linux"
+  '';
+
   enableParallelBuilding = false;
 
-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
 
   nugetDeps = ./deps.json;
 
   runtimeDeps = [
     libx11
     libgdiplus
-    SDL2_mixer
+    sdl3
     openal
     libsoundio
     sndio
@@ -78,6 +85,8 @@ buildDotnetModule rec {
 
     # Headless executable
     libGL
+
+    # Warning dialog when run as root
     SDL2
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
@@ -91,6 +100,10 @@ buildDotnetModule rec {
 
   # Tests on Darwin currently fail because of Ryujinx.Tests.Unicorn
   doCheck = !stdenv.hostPlatform.isDarwin;
+  # The test host crashes in Ryujinx.Tests.Cpu on aarch64; upstream only runs the tests on x86_64
+  testFilters = lib.optionals stdenv.hostPlatform.isAarch64 [
+    "FullyQualifiedName!~Ryujinx.Tests.Cpu."
+  ];
 
   dotnetFlags = [
     "/p:ExtraDefineConstants=DISABLE_UPDATER%2CFORCE_EXTERNAL_BASE_DIR"
@@ -115,14 +128,13 @@ buildDotnetModule rec {
 
   preFixup = ''
     ${lib.optionalString stdenv.hostPlatform.isLinux ''
-      mkdir -p $out/share/{applications,icons/hicolor/scalable/apps,mime/packages}
-
       pushd ${src}/distribution/linux
 
-      install -D ./Ryujinx.desktop  $out/share/applications/Ryujinx.desktop
-      install -D ./Ryujinx.sh       $out/bin/Ryujinx.sh
+      install -D ./app.ryujinx.Ryujinx.desktop $out/share/applications/app.ryujinx.Ryujinx.desktop
+      install -D ./Ryujinx.sh $out/bin/Ryujinx.sh
       install -D ./mime/Ryujinx.xml $out/share/mime/packages/Ryujinx.xml
-      install -D ../misc/Logo.svg   $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
+      install -D ./appimage/app.ryujinx.Ryujinx.appdata.xml $out/share/metainfo/app.ryujinx.Ryujinx.appdata.xml
+      install -D ../misc/Logo.png $out/share/icons/hicolor/256x256/apps/app.ryujinx.Ryujinx.png
 
       popd
     ''}

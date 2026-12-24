@@ -20,18 +20,18 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "surfpool-cli";
-  version = "1.7.0";
+  version = "1.10.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "solana-foundation";
     repo = "surfpool";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ka4AJtFRK4REz3q1k0kQCRrx5sVIPFmcZVwr1grfzfM=";
+    hash = "sha256-xjA4iQl5jD6Y6vc5tz3ZcHAy0qeMxJ0DJtSGdkBwdAE=";
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-f3wU8AJ9gwCbrYPV4Qp5Rf/wk+ZyYhsDZeOyJ81R1yw=";
+  cargoHash = "sha256-EYZszK14oFiwfewk1xPWQnEvgS6p3v6YAL0t+HA4v/w=";
 
   env = {
     RUSTFLAGS = "-Aunused";
@@ -46,6 +46,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
     zstd
   ];
+
+  # The CLI integration tests spawn surfpool and bind loopback ports.
+  __darwinAllowLocalNetworking = true;
 
   doInstallCheck = true;
 

@@ -7,16 +7,16 @@
 
 buildGoModule {
   pname = "pkgsite";
-  version = "0.6.0-unstable-2026-11-17";
+  version = "0.8.0-unstable-2026-12-18";
 
   src = fetchFromGitHub {
     owner = "golang";
     repo = "pkgsite";
-    rev = "77f8e638b02c1a1b10b17141789f60f007402fa1";
-    hash = "sha256-KDPyhZ/G/t45EpGdGYVeDQ55sLop4IFBKXYLimSTpvs=";
+    rev = "44572397acc7d2e886c5ee92a653d97a7a825f01";
+    hash = "sha256-J+HZRfvSqiEjhCgOOFSZ0t12fn6rVhMk9QmuTST/xS4=";
   };
 
-  vendorHash = "sha256-szZUBy8Y4E22msGLshiDCQWJFfz9vn9oK1zb2QVUcjs=";
+  vendorHash = "sha256-xnqqqNrAYgbjS2M2z1EITNOdaBdP2kMfBsqhR+dhk/8=";
 
   subPackages = [ "cmd/pkgsite" ];
 

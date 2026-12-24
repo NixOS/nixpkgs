@@ -8,11 +8,13 @@
 
   # dependencies
   pydantic,
+  pydantic-core,
 
   # optional-dependencies
-  h2,
-  httpx,
+  httpx2,
+  logfire,
   opentelemetry-sdk,
+  starlette,
   websockets,
 
   # tests
@@ -23,32 +25,42 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "agent-client-protocol";
-  version = "0.12.1";
+  version = "1.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "agentclientprotocol";
     repo = "python-sdk";
     tag = finalAttrs.version;
-    hash = "sha256-GBMzhDHOiXGQDyHtDEBpGL4SH/I16Zh/QMePhiLHJSE=";
+    hash = "sha256-p7Q796nFjuutBb6/cfJ799vTJU2LSbDq/8CNdbnFX9E=";
   };
 
   build-system = [
     pdm-backend
   ];
 
+  # pyproject.toml still says 0.12.1
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail \
+        'version = "0.12.1"' \
+        'version = "${finalAttrs.version}"'
+  '';
+
   dependencies = [
     pydantic
+    pydantic-core
   ];
 
   optional-dependencies = {
     http = [
-      h2
-      httpx
+      httpx2
+      starlette
       websockets
-    ];
+    ]
+    ++ httpx2.optional-dependencies.http2;
     logfire = [
-      # logfire (unpackaged)
+      logfire
       opentelemetry-sdk
     ];
   };
@@ -65,6 +77,11 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [
     # Agent subprocess cannot complete in the sandbox.
     "test_spawn_agent_process_roundtrip"
+  ];
+
+  disabledTestPaths = [
+    # Tests the schema code generator (requires datamodel-code-generator)
+    "tests/test_gen_all.py"
   ];
 
   __darwinAllowLocalNetworking = true;

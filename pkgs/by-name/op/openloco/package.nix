@@ -19,7 +19,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openloco";
-  version = "26.09";
+  version = "26.12";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "OpenLoco";
     repo = "OpenLoco";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qAppsd/aznLs2HMfbGg+mKx6RwFeJCrYL7qxXc+UdWc=";
+    hash = "sha256-efC2r79NFAwSnw7IRB2KsPBY99Yc07vs5mP5LIddsfY=";
   };
 
   postPatch = ''
@@ -115,13 +115,13 @@ stdenv.mkDerivation (finalAttrs: {
   versionCheckKeepEnvironment = lib.optionals stdenv.hostPlatform.isDarwin [ "CFFIXED_USER_HOME" ];
 
   passthru = {
-    commit = "ec72a7d";
-    objects-version = "0.1.12";
+    commit = "9850301";
+    objects-version = "0.1.13";
     sfl-version = "2.2.0";
 
     objects = fetchurl {
       url = "https://github.com/OpenLoco/OpenGraphics/releases/download/v${finalAttrs.passthru.objects-version}/objects.zip";
-      hash = "sha256-nmWWqqUrIpbPx3m746qwHQ+zfvYfyyPNDl/00rnoRso=";
+      hash = "sha256-WvPb9mDtDiC59CWkb7vWGKUqSP6W+jpN/qH98TiVCwo=";
     };
     sfl = fetchFromGitHub {
       owner = "slavenf";

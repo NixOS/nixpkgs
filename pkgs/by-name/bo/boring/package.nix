@@ -11,13 +11,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "boring";
-  version = "0.18.0";
+  version = "0.18.3";
 
   src = fetchFromGitHub {
     owner = "alebeck";
     repo = "boring";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ljx2EtDN3UcyNfrnLH3RGKvyB+SQRLGLhYrbFJYIHtY=";
+    hash = "sha256-u+auFVMYPUCJG3PfhApBup6Zp4BSaqgc773jJgq/UI4=";
   };
 
   nativeBuildInputs = [
@@ -53,6 +53,8 @@ buildGoModule (finalAttrs: {
 
     updateScript = nix-update-script { };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "SSH tunnel manager";

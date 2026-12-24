@@ -67,13 +67,13 @@ let
 in
 {
   tomcat9 = common {
-    version = "9.0.124";
-    hash = "sha256-8helujEzZ0LXPq+SiuAgIn5o2ndxA79AKhlR872Bfxo=";
+    version = "9.0.125";
+    hash = "sha256-zd6HWjEUyvETjdJMg8yX58SkXSPmlU1xtTj7RgfyEeA=";
   };
 
   tomcat10 = common {
-    version = "10.1.61";
-    hash = "sha256-qTQcLtBjmJbrB2AyDEJDCjA775F/g/8+bxYEbzrir3k=";
+    version = "10.1.62";
+    hash = "sha256-xZdXFdIskJ6+8JNGaWI8QEQU9m81pARc0Au2+Z5Fbs8=";
   };
 
   tomcat11 = common {

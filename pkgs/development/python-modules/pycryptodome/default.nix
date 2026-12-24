@@ -3,44 +3,51 @@
   buildPythonPackage,
   callPackage,
   fetchFromGitHub,
-  gmp,
+  pytestCheckHook,
+  python,
   setuptools,
 }:
 
-let
-  test-vectors = callPackage ./vectors.nix { };
-in
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pycryptodome";
-  version = "3.23.0";
+  version = "4.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Legrandin";
     repo = "pycryptodome";
-    tag = "v${version}";
-    hash = "sha256-x8QkRBwM/H/n7yHGjE8UfBhOzkGr0PBixe9g4EuZLUg=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-JZgNPikN4Wl4ky44zQt66zAVk1udA4B+HwPGbQKRdik=";
   };
-
-  postPatch = ''
-    substituteInPlace lib/Crypto/Math/_IntegerGMP.py \
-      --replace-fail 'load_lib("gmp"' 'load_lib("${gmp}/lib/libgmp.so.10"'
-  '';
 
   build-system = [ setuptools ];
 
-  nativeCheckInputs = [ test-vectors ];
+  postInstall = ''
+    # also provide the namespace distributed by pycryptodomex
+    ln -s Crypto "$out/${python.sitePackages}/Cryptodome"
+  '';
 
-  pythonImportsCheck = [ "Crypto" ];
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
+
+  preCheck = ''
+    export PYTHONPATH="test_vectors:$PYTHONPATH"
+  '';
+
+  pythonImportsCheck = [
+    "Crypto"
+    "Cryptodome"
+  ];
 
   meta = {
     description = "Self-contained cryptographic library";
     homepage = "https://github.com/Legrandin/pycryptodome";
-    changelog = "https://github.com/Legrandin/pycryptodome/blob/${src.tag}/Changelog.rst";
+    changelog = "https://github.com/Legrandin/pycryptodome/blob/${finalAttrs.src.tag}/Changelog.rst";
     license = with lib.licenses; [
       bsd2 # and
       asl20
     ];
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})

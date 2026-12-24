@@ -87,6 +87,9 @@ else
     # existing ones do not have the intended effect.
     dontStrip = true;
 
+    strictDeps = true;
+    __structuredAttrs = true;
+
     installPhase = ''
       runHook preInstall
 
@@ -130,6 +133,7 @@ else
 
     meta = {
       platforms = lib.platforms.unix;
+      license = lib.licenses.mit;
       description = "LD_PRELOAD library to intercept and rewrite the paths in glibc calls";
       longDescription = ''
         libredirect is an LD_PRELOAD library to intercept and rewrite the paths in

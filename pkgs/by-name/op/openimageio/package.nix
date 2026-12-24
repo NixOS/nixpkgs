@@ -43,10 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
     "doc"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     unzip
-  ];
+  ]
+  ++ lib.optional enablePython python3Packages.python;
 
   buildInputs = [
     boost

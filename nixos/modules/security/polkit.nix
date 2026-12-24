@@ -113,9 +113,10 @@ in
     systemd.packages = [ cfg.package.out ];
 
     systemd.services.polkit = {
-      restartTriggers = [ config.system.path ];
+      restartTriggers = [ cfg.package.out ];
       reloadTriggers = [
         config.environment.etc."polkit-1/rules.d/10-nixos.rules".source
+        config.system.path
       ];
       serviceConfig.ExecStart = [
         # nuke default ExecStart

@@ -70,7 +70,7 @@ nix-build --keep-going \
   -A nixosTests.installer.simple \
   -A nixosTests.installer.simpleUefiGrub \
   -A nixosTests.installer.switchToFlake \
-  -A nixos-rebuild-ng.tests.repl \
+  -A nixos-rebuild.tests.repl \
   -A nixosTests.nixos-rebuild-target-host \
   -A nixosTests.replace-dependencies \
   -A nixosTests.nix-daemon-unprivileged \

@@ -16,7 +16,9 @@
 
 buildGoModule (finalAttrs: {
   pname = "rclone";
-  version = "1.76.0";
+  version = "1.76.1";
+
+  __structuredAttrs = true;
 
   outputs = [
     "out"
@@ -27,10 +29,10 @@ buildGoModule (finalAttrs: {
     owner = "rclone";
     repo = "rclone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QHmiqASFr4ZJQE+QsSXEbIlgNfsw8iOVvBLdl57bbDQ=";
+    hash = "sha256-M3owQfXqx9MOiEeKKQ/JpEThtvCXYdSF1JeaunUW9uQ=";
   };
 
-  vendorHash = "sha256-+08M76VSLYFZjblRMFXg925k0qOzW25By0YyeIOLNo4=";
+  vendorHash = "sha256-mIppYNaKFC7YioPlcM038uJLzibs25KhyqaidbPq0SM=";
 
   subPackages = [ "." ];
 

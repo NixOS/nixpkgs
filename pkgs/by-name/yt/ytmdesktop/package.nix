@@ -9,7 +9,7 @@
   makeWrapper,
   nodejs,
   yarn-berry_4,
-  substitute,
+  replaceVars,
   zip,
 
   electron,
@@ -39,13 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
       # Remove after upstream updates to Yarn 4.14
       # https://github.com/ytmdesktop/ytmdesktop/blob/v2.0.11/package.json#L77
       patch -p1 < ${
-        (substitute {
-          src = ./yarn-fix.patch;
-          substitutions = [
-            "--replace-fail"
-            "YARN_LOCKFILE_VERSION_PLACEHOLDER"
-            yarn-berry.lockfileVersion
-          ];
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
         })
       }
     '';

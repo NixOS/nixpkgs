@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation {
   pname = "highscore-mgba";
-  version = "0-unstable-2026-06-19";
+  version = "0-unstable-2026-12-02";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "mgba";
-    rev = "cd3561415f98421e3369c47d6da1baca2bc85f75";
-    hash = "sha256-Ek76XTB5y/COiiOCz4v11+TqMus2qrngoVsdya6lJ6k=";
+    rev = "fd43d9183f1c382feee4ce32ce8037a744163e05";
+    hash = "sha256-3z4zK2boY5uuBhCsDixV65lMt/nZ/IuZy71HJEuVrOo=";
   };
 
   outputs = [
@@ -53,6 +53,7 @@ stdenv.mkDerivation {
     (lib.cmakeBool "BUILD_SDL" false)
     (lib.cmakeBool "BUILD_HIGHSCORE" true)
     (lib.cmakeBool "SKIP_LIBRARY" true)
+    (lib.cmakeBool "M_CORE_GB" false)
   ];
 
   passthru.updateScript = unstableGitUpdater {

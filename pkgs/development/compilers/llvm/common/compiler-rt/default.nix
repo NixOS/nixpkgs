@@ -13,7 +13,9 @@
   jq,
   libcxx,
   linuxHeaders,
+  bionic,
   freebsd,
+  openbsd,
 
   # Some platforms have switched to using compiler-rt, but still want a
   # libgcc.a for ABI compat purposes. The use case would be old code that
@@ -36,8 +38,7 @@
   # implementation of the routines instead of the implementation
   # using ad-hoc mutexes (which doesn't depend on libc at all).
   # Use of pthreads helps code play better with sanitizers.
-  withAtomicsPthread ?
-    lib.versionAtLeast release_version "19" && stdenv.cc.libc != null && !stdenv.hostPlatform.isMinGW,
+  withAtomicsPthread ? stdenv.cc.libc != null && !stdenv.hostPlatform.isMinGW,
 
   # In recent releases, the compiler-rt build seems to produce
   # many `libclang_rt*` libraries, but not a single unified
@@ -59,7 +60,9 @@ let
   haveLibcxx = stdenv.cc.libcxx != null;
   isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic;
   inherit (stdenv.hostPlatform) isMusl isAarch64 isWindows;
+  androidFromSource = stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.useAndroidPrebuilt;
   noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows;
+  androidSanitizers = androidFromSource && !noSanitizers;
   havePython3 =
     # Python is not available for the following reasons:
     # static build on aarch64-darwin breaks with:
@@ -162,6 +165,15 @@ stdenv.mkDerivation (finalAttrs: {
         # wrong, or perhaps there is a way to provide an assert.h.
         "-Wno-error=implicit-function-declaration"
       ]
+      ++ lib.optionals (!haveLibc && stdenv.hostPlatform.isOpenBSD) [
+        # Bootstrap headers must not propagate into libc++ consumers through pkgsStatic.
+        "-idirafter ${lib.getDev openbsd.include}/include"
+      ]
+      ++ lib.optionals (!haveLibc && androidFromSource) [
+        "-idirafter ${lib.getDev bionic}/include"
+      ]
+      # HWASan's -ffreestanding hides Bionic's SSIZE_MAX from its fortify headers.
+      ++ lib.optional androidSanitizers "-DSSIZE_MAX=LONG_MAX"
     );
 
     # Work around clang’s trying to invoke unprefixed-ld on Darwin when `-target` is passed.
@@ -185,32 +197,17 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals noSanitizers [
     (lib.cmakeBool "COMPILER_RT_BUILD_SANITIZERS" false)
   ]
-  ++
-    lib.optionals
-      (
-        (useLLVM && !haveLibcxx)
-        || !haveLibc
-        || bareMetal
-        || isMusl
-        || isDarwinStatic
-        # On Darwin, `darwin.libcxx` is the libcxx shipped inside the Apple SDK,
-        # so it is bumped together with the SDK. In libcxx 21 (Apple SDK 26.4+),
-        # the fallbacks for `__builtin_ctzg`/`__builtin_clzg` were removed because
-        # clang 18 support was dropped: https://github.com/llvm/llvm-project/pull/133920
-        # Clang 18 itself doesn't recognize those builtins, so the C++ components
-        # of compiler-rt 18 (which include `<algorithm>` etc.) fail to compile.
-        || (lib.versions.major release_version == "18" && stdenv.hostPlatform.isDarwin)
-      )
-      [
-        (lib.cmakeBool "COMPILER_RT_BUILD_XRAY" false)
-        (lib.cmakeBool "COMPILER_RT_BUILD_LIBFUZZER" false)
-        (lib.cmakeBool "COMPILER_RT_BUILD_MEMPROF" false)
-        (lib.cmakeBool "COMPILER_RT_BUILD_ORC" false) # may be possible to build with musl if necessary
-      ]
+  ++ lib.optionals ((useLLVM && !haveLibcxx) || !haveLibc || bareMetal || isMusl || isDarwinStatic) [
+    (lib.cmakeBool "COMPILER_RT_BUILD_XRAY" false)
+    (lib.cmakeBool "COMPILER_RT_BUILD_LIBFUZZER" false)
+    (lib.cmakeBool "COMPILER_RT_BUILD_MEMPROF" false)
+    (lib.cmakeBool "COMPILER_RT_BUILD_ORC" false) # may be possible to build with musl if necessary
+  ]
   ++ lib.optionals (!haveLibc || bareMetal) [
     (lib.cmakeBool "COMPILER_RT_BUILD_PROFILE" false)
     (lib.cmakeBool "CMAKE_C_COMPILER_WORKS" true)
-    (lib.cmakeBool "COMPILER_RT_BAREMETAL_BUILD" true)
+    # Android needs emulated TLS when linking libc++abi.
+    (lib.cmakeBool "COMPILER_RT_BAREMETAL_BUILD" (!androidFromSource))
     (lib.cmakeFeature "CMAKE_SIZEOF_VOID_P" (toString (stdenv.hostPlatform.parsed.cpu.bits / 8)))
   ]
   ++ lib.optionals (!haveLibc || bareMetal || isDarwinStatic) [
@@ -221,6 +218,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals useLLVM [
     (lib.cmakeBool "COMPILER_RT_BUILD_BUILTINS" true)
+  ]
+  # Shared Android runtimes need real link checks for libpthread and librt.
+  ++ lib.optionals (useLLVM && (!androidSanitizers || stdenv.hostPlatform.isStatic)) [
     #https://stackoverflow.com/questions/53633705/cmake-the-c-compiler-is-not-able-to-compile-a-simple-test-program
     (lib.cmakeFeature "CMAKE_TRY_COMPILE_TARGET_TYPE" "STATIC_LIBRARY")
   ]
@@ -246,8 +246,12 @@ stdenv.mkDerivation (finalAttrs: {
       (lib.cmakeBool "COMPILER_RT_ENABLE_IOS" false)
     ]
   )
-  ++ lib.optionals (noSanitizers && lib.versionAtLeast release_version "19") [
+  ++ lib.optionals noSanitizers [
     (lib.cmakeBool "COMPILER_RT_BUILD_CTX_PROFILE" false)
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isMinGW [
+    # LLVM expects to find the compiler-rt builtins in the per-target runtime folder for ARM64EC.
+    (lib.cmakeBool "LLVM_ENABLE_PER_TARGET_RUNTIME_DIR" true)
   ]
   ++
     lib.optional (stdenv.hostPlatform.isAarch64 && !haveLibc)
@@ -271,11 +275,7 @@ stdenv.mkDerivation (finalAttrs: {
         --replace-fail 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
     ''
     + lib.optionalString (!haveLibc) (
-      (lib.optionalString (lib.versions.major release_version == "18") ''
-        substituteInPlace lib/builtins/aarch64/sme-libc-routines.c \
-          --replace-fail "<stdlib.h>" "<stddef.h>"
-      '')
-      + ''
+      ''
         substituteInPlace lib/builtins/int_util.c \
           --replace-fail "#include <stdlib.h>" ""
       ''
@@ -296,10 +296,10 @@ stdenv.mkDerivation (finalAttrs: {
             substituteInPlace lib/builtins/cpu_model/aarch64.c \
               --replace-fail "#elif defined(__linux__)" "#elif defined(__linux__) && __has_include(<sys/auxv.h>)"
           ''
-      + (lib.optionalString (!stdenv.hostPlatform.isFreeBSD)
-        # On FreeBSD, assert/static_assert are macros and allowing them to be implicitly declared causes link errors.
+      + (lib.optionalString (!(stdenv.hostPlatform.isFreeBSD || stdenv.hostPlatform.isOpenBSD))
+        # On FreeBSD and OpenBSD, assert/static_assert are macros and allowing them to be implicitly declared causes link errors.
         # see description above for why we're nuking assert.h normally but that doesn't work here.
-        # instead, we add the freebsd.include dependency explicitly
+        # instead, we add the freebsd.include or openbsd.include dependency explicitly
         ''
           substituteInPlace lib/builtins/clear_cache.c \
             --replace-fail "#include <assert.h>" ""
@@ -308,15 +308,21 @@ stdenv.mkDerivation (finalAttrs: {
         ''
       )
     )
-    +
-      lib.optionalString (lib.versionAtLeast release_version "19")
-        # codesign in sigtool doesn't support the various options used by the build
-        # and is present in the bootstrap-tools. Removing find_program prevents the
-        # build from trying to use it and failing.
-        ''
-          substituteInPlace cmake/Modules/AddCompilerRT.cmake \
-            --replace-fail 'find_program(CODESIGN codesign)' ""
-        '';
+    # LLVM builds shared sanitizer runtimes even for static Android.
+    + lib.optionalString (androidSanitizers && stdenv.hostPlatform.isStatic) ''
+      substituteInPlace cmake/Modules/AddCompilerRT.cmake \
+        --replace-fail 'function(add_compiler_rt_runtime name type)' 'function(add_compiler_rt_runtime name type)
+          if(type STREQUAL "SHARED")
+            return()
+          endif()'
+    ''
+    # codesign in sigtool doesn't support the various options used by the build
+    # and is present in the bootstrap-tools. Removing find_program prevents the
+    # build from trying to use it and failing.
+    + ''
+      substituteInPlace cmake/Modules/AddCompilerRT.cmake \
+        --replace-fail 'find_program(CODESIGN codesign)' ""
+    '';
 
   preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
     cmakeFlagsArray+=(
@@ -330,7 +336,11 @@ stdenv.mkDerivation (finalAttrs: {
     lib.optionalString (stdenv.hostPlatform.isDarwin) ''
       ln -s "$out/lib"/*/* "$out/lib"
     ''
-    + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux) ''
+    + lib.optionalString stdenv.hostPlatform.isMinGW ''
+      ln -s $out/lib/*/libclang_rt.builtins.a $out/lib/libgcc.a
+    ''
+    # Android gets its startup files from Bionic.
+    + lib.optionalString (useLLVM && stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid) ''
       ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
       ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
       # Note the history of crt{begin,end}S in previous versions of llvm in nixpkg:

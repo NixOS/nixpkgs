@@ -5,8 +5,6 @@
 }:
 
 with import ../lib/testing-python.nix { inherit system pkgs; };
-with pkgs.lib;
-
 let
   redmineTest =
     { name, type }:
@@ -28,9 +26,6 @@ let
         machine.wait_for_open_port(3000)
         machine.succeed("curl --fail http://localhost:3000/")
       '';
-    }
-    // {
-      meta.maintainers = [ maintainers.aanderse ];
     };
 in
 {

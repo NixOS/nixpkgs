@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nanodbc";
-  version = "3.0.8";
+  version = "3.0.9";
 
   src = fetchFromGitHub {
     owner = "nanodbc";
     repo = "nanodbc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GUC7JlI5Bp5javoTaWXsMdE3B0N9xiaHz/PlIrFkMXM=";
+    hash = "sha256-C56tR0KzXFJwA60hBC9ZpSL8dJFa1Ppkk4qDuLwPAcw=";
   };
 
   nativeBuildInputs = [ cmake ];

@@ -6,7 +6,6 @@
   attrs,
   docopt,
   pillow,
-  scikit-image,
   scipy,
   numpy,
   aggdraw,
@@ -18,14 +17,14 @@
 
 buildPythonPackage rec {
   pname = "psd-tools";
-  version = "1.12.2";
+  version = "1.28.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "psd-tools";
     repo = "psd-tools";
     tag = "v${version}";
-    hash = "sha256-YasCeRl9oF0ES1E9D7WXCOFTGKhQZltu7EPu6llndrM=";
+    hash = "sha256-yWbUhhxDukNPOdrtBghHpf3M8IyaRvq1LGU88TcWSy4=";
   };
 
   build-system = [
@@ -39,7 +38,6 @@ buildPythonPackage rec {
     docopt
     numpy
     pillow
-    scikit-image
     scipy
   ];
 

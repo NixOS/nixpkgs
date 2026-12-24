@@ -91,6 +91,7 @@ in
   nspr,
   nss_esr,
   nss_latest,
+  nss_3_133,
   onnxruntime,
   pango,
   libxt,
@@ -109,9 +110,8 @@ in
   pkgsBuildBuild,
 
   # Darwin
-  apple-sdk_14,
-  apple-sdk_15,
   apple-sdk_26,
+  apple-sdk_27,
   cups,
   rsync, # used when preparing .app directory
 
@@ -141,6 +141,7 @@ in
   enableAddonSideload ? false,
 
   ## Optimizations
+  enableRustSimd ? true,
   enableElfhack ?
     isElfhackPlatform stdenv && !(stdenv.hostPlatform.isMusl && stdenv.hostPlatform.isAarch64),
   enableLTO ? (
@@ -339,6 +340,27 @@ buildStdenv.mkDerivation {
     lib.optionals (lib.versionAtLeast version "136") [ ./136-no-buildconfig.patch ]
     # Add MOZ_SYSTEM_DIR env var for native messaging host support
     ++ lib.optionals (lib.versionAtLeast version "133") [ ./133-env-var-for-system-dir.patch ]
+    ++ lib.optionals (lib.versions.major version == "153") [
+      # With libclang 22+, bindgen loops on Objective-C typedefs.
+      (fetchpatch {
+        url = "https://github.com/mozilla-firefox/firefox/commit/e6fa5bb23cbef66335ea17c6bfa87a54a255bc48.patch";
+        hash = "sha256-Bmc5aCCW3HIu87IrpKWQrEchBCFo3KbGDmesrh1OhZs=";
+        includes = [ "third_party/rust/bindgen/*" ];
+      })
+    ]
+    ++
+      lib.optionals (lib.versionAtLeast version "162" && lib.versionOlder apple-sdk_27.version "27.2")
+        [
+          (fetchpatch {
+            url = "https://github.com/mozilla-firefox/firefox/commit/4452f4cd3bc0bcd88449b6e8a0614a0f767ec787.patch";
+            hash = "sha256-vFDji0ynMEeVIVl6ayfP2n+zoVJzGjfd8tjPMOJne4k=";
+            revert = true;
+            includes = [
+              "build/moz.configure/toolchain.configure"
+              "python/mozbuild/mozbuild/test/configure/macos_fake_sdk/SDKSettings.plist"
+            ];
+          })
+        ]
     ++ extraPatches;
 
   postPatch = ''
@@ -475,7 +497,8 @@ buildStdenv.mkDerivation {
   ]
   # LTO is done using clang and lld.
   ++ lib.optionals enableLTO [
-    "--enable-lto=cross,full" # Cross-Language LTO
+    # compare lto() in build/moz.configure/lto-pgo.configure
+    "--enable-lto=cross,${if stdenv.hostPlatform.isx86_64 then "full" else "thin"}" # Cross-Language LTO
     "--enable-linker=lld"
   ]
   ++ lib.optional (isElfhackPlatform stdenv) (enableFeature enableElfhack "elf-hack")
@@ -515,6 +538,7 @@ buildStdenv.mkDerivation {
     (enableFeature enableCrashReporter "crashreporter")
     (enableFeature enableNeckoWiFi "necko-wifi")
     (enableFeature enableWebRTC "webrtc")
+    (enableFeature enableRustSimd "rust-simd")
 
     (enableFeature enableDebug "debug")
     (if enableDebug then "--enable-profiling" else "--enable-optimize")
@@ -543,14 +567,8 @@ buildStdenv.mkDerivation {
     zip
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    (
-      if lib.versionAtLeast version "145" then
-        apple-sdk_26
-      else if lib.versionAtLeast version "138" then
-        apple-sdk_15
-      else
-        apple-sdk_14
-    )
+    # 153 fails to build with 27.x SDK: https://bugzilla.mozilla.org/show_bug.cgi?id=2046054
+    (if lib.versionAtLeast version "154" then apple-sdk_27 else apple-sdk_26)
     cups
   ]
   ++ (lib.optionals (!stdenv.hostPlatform.isDarwin) (
@@ -581,7 +599,14 @@ buildStdenv.mkDerivation {
       pixman
       xorgproto
       zlib
-      (if (lib.versionAtLeast version "144") then nss_latest else nss_esr)
+      (
+        if (lib.versionAtLeast version "162") then
+          nss_latest
+        else if (lib.versionAtLeast version "154") then
+          nss_3_133
+        else
+          nss_esr
+      )
     ]
     ++ lib.optional withALSA alsa-lib
     ++ lib.optional withJACK libjack2

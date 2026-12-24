@@ -43,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
         cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
         cp -r ${monorepoSrc}/third-party "$out"
 
+        mkdir -p "$out/libc"
+        cp -r ${monorepoSrc}/libc/shared "$out/libc"
+
         cp -r ${monorepoSrc}/${finalAttrs.pname} "$out"
         cp -r ${monorepoSrc}/flang "$out"
         cp -r ${monorepoSrc}/runtimes "$out"
@@ -86,5 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = llvm_meta // {
     homepage = "https://flang.llvm.org";
     description = "LLVM Fortran Runtime";
+    # flang-rt/ only exists in the monorepo since LLVM 21
+    broken = lib.versionOlder version "21";
   };
 })

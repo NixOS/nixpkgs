@@ -35,13 +35,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pix";
-  version = "3.4.12";
+  version = "3.4.15";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "pix";
     rev = finalAttrs.version;
-    hash = "sha256-6mzFnZFbON/kMiUKuAeZWLxKMm9hGXfQUQIgsuL0o18=";
+    hash = "sha256-kCZCjD3B37sBwsPvtWr583KgdNTE2+y4xN08bU9XGpY=";
   };
 
   nativeBuildInputs = [

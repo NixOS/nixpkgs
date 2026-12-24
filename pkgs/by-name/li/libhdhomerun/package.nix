@@ -10,11 +10,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libhdhomerun";
-  version = "20250506";
+  version = "20261212";
 
   src = fetchurl {
     url = "https://download.silicondust.com/hdhomerun/libhdhomerun_${finalAttrs.version}.tgz";
-    hash = "sha256-h5sbxHbJuT537igKhPwRV+fMR9Q+2cg5jYiorF81wDQ=";
+    hash = "sha256-ouAvt0CWoCn8ZFb2osPy78u9TT0KxenFXpSURKtOb0I=";
   };
 
   patches = [

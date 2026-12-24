@@ -21,7 +21,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fluux-messenger";
-  version = "0.18.3";
+  version = "0.19.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
@@ -29,25 +29,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "processone";
     repo = "fluux-messenger";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+CkcqoZ6COI0OFsuWtbOpSUeC76ct76UgK0umffyCG0=";
+    hash = "sha256-zGAIeGSgk+5mAN7vFx3SQoFF/6/OGBRZ7SMpnUSSc3s=";
   };
 
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-Vzc4EnJFtqh+fDLh4DHtXbt7syIViUHOLnTeIZKOIgs=";
+    hash = "sha256-AhrmOrP83ml978aIvqjPj8GWVj68Pvj+3gubk/WD/Y4=";
   };
 
   cargoRoot = "apps/fluux/src-tauri";
 
-  # The swift-rs pin is a macOS-only workaround that Cargo.lock lists as
-  # [[patch.unused]]; fetchCargoVendor does not vendor it, so the offline
-  # build would try to fetch it.
-  postPatch = ''
-    substituteInPlace ${finalAttrs.cargoRoot}/Cargo.toml \
-      --replace-fail 'swift-rs = { git = ' '# swift-rs = { git = '
-  ''
-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace ${finalAttrs.cargoRoot}/tauri.macos.conf.json \
       --replace-fail 'node scripts/tauri-macos-share.mjs' 'node apps/fluux/scripts/tauri-macos-share.mjs' \
       --replace-fail 'node scripts/tauri-macos-widgets.mjs' 'node apps/fluux/scripts/tauri-macos-widgets.mjs'
@@ -56,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail "run('/usr/bin/xcrun', ['lipo'," "run('lipo', ["
   '';
 
-  cargoHash = "sha256-bkNAKJ6a0gMP+Ds02SqnNzG8RHAtzFnoxEcmoFsI6AY=";
+  cargoHash = "sha256-w4VY8Bt9Ln3a3+v5ALWE/34KxsTEGujijlyKRfs9gcc=";
 
   nativeBuildInputs = [
     cargo-tauri.hook
@@ -79,18 +72,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxscrnsaver
   ];
 
-  nativeCheckInputs = [ cacert ];
-
   # libayatana-appindicator is not in the RUNPATH by default
   runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [ libayatana-appindicator ];
 
   tauriBuildFlags = [ "--no-sign" ];
 
+  nativeCheckInputs = [ cacert ];
+
   # setting buildAndTestSubdir from the beginning interferes with buildPhase
   preCheck = "export buildAndTestSubdir=${finalAttrs.cargoRoot}";
+
+  checkFlags = [
+    # developer only use tests that invoke git
+    "--skip=refreshes_the_commit"
+  ];
+
   # tauriInstallHook only works when we are in cargoRoot
   preInstall = "pushd $buildAndTestSubdir";
-  postInstall = "popd";
+  postInstall = ''
+    popd
+  ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    install -Dm644 packaging/flatpak/net.process_one.fluux.metainfo.xml -t $out/share/metainfo
+  '';
 
   # Stripping the Share Extension executable invalidates its bundle signature.
   stripExclude = lib.optionals stdenv.hostPlatform.isDarwin [ "FluuxShare" ];

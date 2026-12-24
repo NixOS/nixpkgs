@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "adpathfinder";
-  version = "1.2.0";
+  version = "1.2.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NetSPI";
     repo = "AD-PathFinder";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UZMULUs/0zm7iU7nh5E3z1oKHRMmUG6pYsYudNWaL/E=";
+    hash = "sha256-Xu7CV3xOXsPn2Lmcu4EUM1j6vu4WL3zQV9a9CwI1vm0=";
   };
 
   build-system = with python3Packages; [ setuptools ];

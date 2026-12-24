@@ -164,12 +164,14 @@ rustPlatform.buildRustPackage {
 If the upstream source repository lacks a `Cargo.lock` file, you must add one
 to `src`, as it is essential for building a Rust package. Setting
 `cargoLock.lockFile` or `cargoLock.lockFileContents` will not automatically add
-a `Cargo.lock` file to `src`. A straightforward solution is to use:
+a `Cargo.lock` file to `src`. Reusing `cargoLock.lockFile` through `finalAttrs`
+makes `Cargo.lock` overridable using `overrideAttrs`. A straightforward solution
+is to use:
 
 ```nix
 {
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 }
 ```
@@ -280,7 +282,7 @@ where they are known to differ. But there are ways to customize the argument:
    Note that some tools like Cargo and some crates like `cc` make use of the
    file name of the target JSON.  Therefore, do not use
    `./path/to/target-spec.json` directly, because it will be renamed by Nix.
-   Instead, place it a directory and use `"${./path/to/dir}/target-spec.json"`.
+   Instead, place it in a directory and use `"${./path/to/dir}/target-spec.json"`.
    The directory should contain only this one file, to avoid unrelated changes
    causing unnecessary rebuilds.
 

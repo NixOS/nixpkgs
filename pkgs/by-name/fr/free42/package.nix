@@ -11,11 +11,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "free42";
-  version = "3.5.2";
+  version = "3.5.6";
 
   src = fetchurl {
     url = "https://thomasokken.com/free42/upstream/free42-nologo-${finalAttrs.version}.tgz";
-    hash = "sha256-JJjnbcTkVrpSCODbu7k7CYU3mJfUQYcp3PyglYmaZRk=";
+    hash = "sha256-7f8gW8RvuHENetdKnM2g+UE3oxCbdk/YkicuMsawJzY=";
   };
 
   nativeBuildInputs = [

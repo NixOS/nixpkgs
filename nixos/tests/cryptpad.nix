@@ -61,7 +61,7 @@ in
     maintainers = [ martinetd ];
   };
 
-  nodes.machine = {
+  containers.machine = {
     environment.systemPackages = [
       pkgs.firefox-unwrapped
     ];

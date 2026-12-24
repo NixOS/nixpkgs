@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   pkg-config,
+  bashNonInteractive,
   libapparmor,
   which,
   xdg-dbus-proxy,
@@ -20,13 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-wxpSw5smOW4vm+Pz3zRUO4ULwkx1YrLQvoi5RiQ3GY8=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
+    which # Used in preConfigure
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of lib/firejail/update_deb.sh
     libapparmor
-    which
   ];
 
   configureFlags = [

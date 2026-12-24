@@ -12,6 +12,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-JF2AZuzDiCm9EQ8AiQ6230TgmMgML7yJpG80BFqsQ/c=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    allegro # allegro-config and dat
+  ];
+
   buildInputs = [ allegro ];
 
   configureFlags = lib.optional stdenv.hostPlatform.isx86_64 "--disable-asm";

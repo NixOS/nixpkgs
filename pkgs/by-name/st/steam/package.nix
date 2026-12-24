@@ -50,11 +50,18 @@ let
             file
             lsb-release # not documented, called from Big Picture
             pciutils # not documented, complains about lspci on startup
-            glibc_multi.bin
+            (if stdenv.hostPlatform.isx86_64 then glibc_multi.bin else glibc.bin)
             usbutils # not documented, complains about lsusb on startup (needed for the 'Enter VR Mode' button to appear)
             xdg-utils # calls xdg-open occasionally
             xz
             zenity
+
+            networkmanager # not documented, used for network status things in Big Picture
+            libcap # not documented, required by srt-bwrap
+
+            # not documented, used by Remote Play Together client (~/.steam/bin64/streaming_client)
+            libxtst
+            libvdpau
 
             # crashes on startup if it can't find libx11 locale files
             (pkgs.runCommand "xorg-locale" { } ''
@@ -79,11 +86,6 @@ let
             libudev0-shim
             libva
             vulkan-loader
-
-            networkmanager
-            # not documented, used for network status things in Big Picture
-            # FIXME: figure out how to only build libnm?
-            libcap # not documented, required by srt-bwrap
           ]
           ++ extraLibraries pkgs;
 
@@ -108,6 +110,7 @@ let
           export __EGL_VENDOR_LIBRARY_DIRS=/run/opengl-driver/share/glvnd/egl_vendor.d:/run/opengl-driver-32/share/glvnd/egl_vendor.d
           export LIBVA_DRIVERS_PATH=/run/opengl-driver/lib/dri:/run/opengl-driver-32/lib/dri
           export VDPAU_DRIVER_PATH=/run/opengl-driver/lib/vdpau:/run/opengl-driver-32/lib/vdpau
+          export GBM_BACKENDS_PATH=/run/opengl-driver/lib/gbm:/run/opengl-driver-32/lib/gbm
 
           # Redirect /etc/localtime to our faked location in /usr/share to make pressure-vessel happy
           # See: https://gitlab.steamos.cloud/steamrt/steam-runtime-tools/-/blob/be8ef5fae5ce14e13c18b255a793a2be8ab03ee5/pressure-vessel/runtime.c#L4183-4245

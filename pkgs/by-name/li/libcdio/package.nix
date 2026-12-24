@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcdio";
-  version = "2.3.0";
+  version = "2.4.0";
 
   src = fetchFromGitHub {
     owner = "libcdio";
     repo = "libcdio-C";
     tag = finalAttrs.version;
-    hash = "sha256-NZj6sMIhBORh2ZBs/WGI4BYri1REog4ovUug1t5p8Y8=";
+    hash = "sha256-BzV86qnIOvhTJiNZ54zW1u3oXhDyNMsIKDdfNGBWLes=";
   };
 
   env = lib.optionalAttrs stdenv.hostPlatform.is32bit {
@@ -101,6 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
       programs such as an audio CD player and an extractor.
     '';
     homepage = "https://www.gnu.org/software/libcdio/";
+    maintainers = [
+      lib.maintainers.juliusfreudenberger
+    ];
     license = lib.licenses.gpl2Plus;
     pkgConfigModules = [
       "libcdio"

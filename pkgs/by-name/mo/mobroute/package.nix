@@ -11,6 +11,8 @@ buildGoModule (finalAttrs: {
   pname = "mobroute";
   version = "0.10.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromSourcehut {
     owner = "~mil";
     repo = "mobroute";

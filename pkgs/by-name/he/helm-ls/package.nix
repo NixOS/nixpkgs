@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "helm-ls";
-  version = "0.5.4";
+  version = "0.5.5";
 
   src = fetchFromGitHub {
     owner = "mrjosh";
     repo = "helm-ls";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-4M2o/M8mnO+9QwsjsGahY3i/pwtsNdCMCn5oCFGm0aI=";
+    hash = "sha256-XHXar1xLKqeYJ5rGBENmydLu58qkH7GXOvrUujn6TMo=";
   };
 
-  vendorHash = "sha256-4zQy7PFC41iBVKvDRaW2zUnUzCSQmjAmyKsdnLDUHJ8=";
+  vendorHash = "sha256-wLHnY/vX4ARd3Tx03f/GNCnILrmMNOEUK8o4GItfTJM=";
 
   nativeBuildInputs = [ installShellFiles ];
 

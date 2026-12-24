@@ -1,20 +1,26 @@
 {
   alcobar,
   buildDunePackage,
+  bytesrw,
+  cmdliner,
   dune-build-info,
   fetchFromGitHub,
-  lambdasoup,
+  fmt,
+  git,
+  jsont,
   lib,
   logs,
+  markup,
   mdx,
+  mtime,
   psq,
+  python3,
   uri,
-  uutf,
 }:
 
 buildDunePackage (finalAttrs: {
   pname = "cascade";
-  version = "1.1.0";
+  version = "1.3.0";
   minimalOCamlVersion = "5.2";
   __structuredAttrs = true;
 
@@ -22,24 +28,32 @@ buildDunePackage (finalAttrs: {
     owner = "samoht";
     repo = "cascade";
     tag = finalAttrs.version;
-    hash = "sha256-JxlD8wVqbc3tuT/Utwy8K2kEXtf6aeWPMVA246e6lLw=";
+    hash = "sha256-ue9g+XI36AY7VlBLpcheYG1WbS7hPBtdqSaN22G52R8=";
   };
 
   propagatedBuildInputs = [
     dune-build-info
+    fmt
     logs
+    markup
+    mtime
     psq
     uri
-    uutf
   ];
   buildInputs = [
-    lambdasoup
+    cmdliner
   ];
 
-  nativeCheckInputs = [ mdx.out ];
+  nativeCheckInputs = [
+    git
+    mdx.out
+    python3
+  ];
   checkInputs = [
     (mdx.override { inherit logs; })
     alcobar
+    bytesrw
+    jsont
   ];
   doCheck = true;
 

@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "regolith";
-  version = "1.8.0";
+  version = "1.9.0";
 
   src = fetchFromGitHub {
     owner = "Bedrock-OSS";
     repo = "regolith";
     tag = finalAttrs.version;
-    hash = "sha256-jaUpNPRh3mZPz2z9+1mG5337NHaakP+4HOWENCzIfTY=";
+    hash = "sha256-aLuWWL8vxZfmm7QfTCh1ElET1lyrSJy14fQa9Ws+xjY=";
   };
 
   # Requires network access.

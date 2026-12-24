@@ -17,6 +17,7 @@
     "arm-none",
     "armv6l-none",
     "aarch64-windows",
+    "arm64ec-windows",
     "aarch64-uefi"
   ],
   "aarch64": [
@@ -28,6 +29,7 @@
     "aarch64_be-none",
     "aarch64-none",
     "aarch64-windows",
+    "arm64ec-windows",
     "aarch64-uefi"
   ],
   "all": [
@@ -106,6 +108,7 @@
     "wasm64-wasip1",
     "wasm32-wasip1",
     "aarch64-windows",
+    "arm64ec-windows",
     "x86_64-windows",
     "i686-windows",
     "aarch64-uefi",
@@ -317,6 +320,7 @@
     "wasm64-wasip1",
     "wasm32-wasip1",
     "aarch64-windows",
+    "arm64ec-windows",
     "x86_64-windows",
     "i686-windows",
     "aarch64-uefi",
@@ -474,6 +478,7 @@
   ],
   "windows": [
     "aarch64-windows",
+    "arm64ec-windows",
     "x86_64-windows",
     "i686-windows"
   ],

@@ -9,7 +9,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "scooter";
-  version = "0.10.0";
+  version = "0.11.0";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "thomasschafer";
     repo = "scooter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cUnHwwJHi/m/xm8fMMmdm4IkcC648BHPzK/QvKadz5o=";
+    hash = "sha256-AMxrWdI5aRO+5d6q5I3YDepSxLhn+0FCbHqxDOuP93k=";
   };
 
-  cargoHash = "sha256-ktrGw48yzcjqbNgK48iPjYZMsUEPrXvyWMVS62Xt1rA=";
+  cargoHash = "sha256-RImX8dz/hjT0sStkkiG3fTLRyheqJSI0p6IBWiL9A54=";
 
   nativeBuildInputs = [ pkg-config ];
 

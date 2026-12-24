@@ -12,16 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "stackit-cli";
-  version = "0.77.2";
+  version = "0.80.0";
 
   src = fetchFromGitHub {
     owner = "stackitcloud";
     repo = "stackit-cli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-TMBfroBeVLSgvGnEuNT1LwFa0qhwD2Wq/KlGyXFvoHQ=";
+    hash = "sha256-jKgIbiUvVjQgX9aztZq98I+ZauSukgzBGzQWtMW9Y4o=";
   };
 
-  vendorHash = "sha256-tvpe04Xdecd1+wv5c0P8CdAwJLlhUNnaCup2niCVHVQ=";
+  vendorHash = "sha256-pBcViTrV0ZW0vFvODdcGuuEvjUfuRsxyhgvZCEmvNUM=";
 
   subPackages = [ "." ];
 

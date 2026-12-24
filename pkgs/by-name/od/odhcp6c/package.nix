@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "odhcp6c";
-  version = "0-unstable-2026-06-27";
+  version = "0-unstable-2026-12-11";
   __structuredAttrs = true;
 
   src = fetchgit {
     url = "https://git.openwrt.org/project/odhcp6c.git";
-    rev = "10a52220aec9d45803518d8cc4d63e552484ed61";
-    hash = "sha256-IDBbVWs017JcrApJ3s8fjEQghWCwrK1d+E6Wp5eHNX4=";
+    rev = "3f071959ee2f03c5182ff84f35ae4f9a9843d74d";
+    hash = "sha256-9P2jhJgQxVR3RM4AlsL1SJJU8zgcJGNLmluXOWhpYew=";
   };
 
   # fix build w/ glibc-2.44

@@ -76,7 +76,7 @@ mkDerivation {
 
   # -fret-clean requires OpenBSD-specific patches to the compiler.
   postPatch = ''
-    find . -type f -exec sed -i 's/-fret-clean//g' {} \;
+    substituteInPlace lib/libc/arch/amd64/Makefile.inc --replace-fail '-fret-clean' ""
   '';
 
   postInstall = ''

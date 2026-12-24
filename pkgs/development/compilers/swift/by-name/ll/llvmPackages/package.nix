@@ -8,6 +8,7 @@
   darwin,
   fetchFromGitHub,
   generateSplicesForMkScope,
+  libedit,
   libuuid,
   lld,
   llvmPackages,
@@ -62,7 +63,7 @@ let
           llvmPackages = llvmPackages_19;
           patchOverrides = basePatchOverrides;
         };
-        "6.4.0" = {
+        "6.4.2" = {
           swiftLlvmVersion = "21.0.0"; # From https://github.com/swiftlang/swift/blob/swift-$swiftVersion-RELEASE/utils/build_swift/build_swift/defaults.py#L51
           llvmVersion = "21.1.6"; # From https://github.com/swiftlang/llvm-project/blob/swift-$swiftVersion-RELEASE/cmake/Modules/LLVMVersion.cmake
           llvmPackages = llvmPackages_21;
@@ -121,6 +122,9 @@ let
           libclang =
             let
               clangWithLauncher = prev.libclang.overrideAttrs (old: {
+                buildInputs =
+                  (old.buildInputs or [ ])
+                  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libedit) [ libedit ];
                 separateDebugInfo = false; # Otherwise, the debug output is huge (too large for Hydra).
                 postInstall = (old.postInstall or "") + ''
                   moveToOutput bin/clang-deps-launcher.py "$python"

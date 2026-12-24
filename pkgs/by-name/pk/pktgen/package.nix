@@ -15,7 +15,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pktgen";
-  version = "26.03.0";
+  version = "26.11.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "pktgen";
     repo = "Pktgen-DPDK";
     tag = "pktgen-${finalAttrs.version}";
-    hash = "sha256-GNBo0WsHevoge97gUgDdNygCHSA5fQ/73ibsTvDvVYI=";
+    hash = "sha256-SuNfxeAwyFritbQRPk6osKeXMXGVFA7zWp3q+UkU5eI=";
   };
 
   nativeBuildInputs = [

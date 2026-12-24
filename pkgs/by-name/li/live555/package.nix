@@ -1,7 +1,6 @@
 {
   buildPackages,
   cctools,
-  fetchpatch,
   fetchurl,
   lib,
   live555,
@@ -19,25 +18,17 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "live555";
-  version = "2026.01.12";
+  version = "2026.12.04";
 
   src = fetchurl {
     urls = [
-      "http://www.live555.com/liveMedia/public/live.${finalAttrs.version}.tar.gz"
+      "https://download.live555.com/live.${finalAttrs.version}.tar.gz"
       "https://src.rrz.uni-hamburg.de/files/src/live555/live.${finalAttrs.version}.tar.gz"
       "https://download.videolan.org/contrib/live555/live.${finalAttrs.version}.tar.gz"
       "mirror://sourceforge/slackbuildsdirectlinks/live.${finalAttrs.version}.tar.gz"
     ];
-    hash = "sha256-LFTC4JAGWEnQq4zHsGlC9OZt3hfyoMgK4guQfVYsk34=";
+    hash = "sha256-3jgtEnAHajtcvyeVTZkGCbVJheiH9Bd/cXIGSvqkaIg=";
   };
-
-  patches = [
-    (fetchpatch {
-      name = "0000-cflags-when-darwin.patch";
-      url = "https://github.com/rgaufman/live555/commit/16701af5486bb3a2d25a28edaab07789c8a9ce57.patch?full_index=1";
-      hash = "sha256-IDSdByBu/EBLsUTBe538rWsDwH61RJfAEhvT68Nb9rU=";
-    })
-  ];
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     cctools
@@ -55,10 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     "LIBRARY_LINK=${if isStatic then "$(AR) cr " else "$(CC) -o "}"
   ];
 
-  # Since NIX_CFLAGS_COMPILE affects both C and C++ toolchains, we set CXXFLAGS
-  # directly
-  env.CXXFLAGS = "-std=c++20";
-
   strictDeps = true;
 
   enableParallelBuilding = true;
@@ -70,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace config.macosx-catalina \
       --replace '/usr/lib/libssl.46.dylib' "${lib.getLib openssl}/lib/libssl.dylib" \
       --replace '/usr/lib/libcrypto.44.dylib' "${lib.getLib openssl}/lib/libcrypto.dylib"
+    # Honour CPPFLAGS/CFLAGS/CXXFLAGS on Darwin, like the Linux configs do
+    sed -i -E \
+      -e 's/^(C_FLAGS\s*=.*)$/\1 $(CPPFLAGS) $(CFLAGS)/' \
+      -e 's/^(CPLUSPLUS_FLAGS\s*=.*)$/\1 $(CPPFLAGS) $(CXXFLAGS)/' \
+      config.macosx-*
     sed -i -e 's|/bin/rm|rm|g' genMakefiles
     sed -i \
       -e 's/$(INCLUDES) -I. -O2 -DSOCKLEN_T/$(INCLUDES) -I. -O2 -I. -fPIC -DRTSPCLIENT_SYNCHRONOUS_INTERFACE=1 -DSOCKLEN_T/g' \
@@ -138,10 +130,18 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.updateScript = writeScript "update-live555" ''
     #!/usr/bin/env nix-shell
     #!nix-shell -i bash -p curl common-updater-scripts
+    set -euo pipefail
 
-    # Expect the text in format of '2025.05.24:'
-    new_version="$(curl -s ${finalAttrs.meta.changelog} |
-      head -n1 | tr -d ':')"
+    # download.live555.com only hosts the latest release, so take the version
+    # from the tarball published there rather than from the changelog, which
+    # can list a release before its tarball is available.
+    new_version="$(curl -fsSL https://download.live555.com/ |
+      { grep -oE 'live\.[0-9]{4}\.[0-9]{2}\.[0-9]{2}\.tar\.gz' || true; } |
+      sed -E 's/^live\.(.*)\.tar\.gz$/\1/' | sort -uV | tail -n1)"
+    if [[ ! "$new_version" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}$ ]]; then
+      echo "update-live555: could not determine the latest version" >&2
+      exit 1
+    fi
     update-source-version live555 "$new_version"
   '';
 

@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   src = fetchzip {
     url = "https://smc.org.in/downloads/fonts/malini/Malini.zip";
-    hash = "sha256-2Go6HNy2s2ZcybkuhM62UhwLehnrMMoG89YHDldflZs=";
+    hash = "sha256-0VMT2eG6taucozu4PbHpooGg3m6k8fw9IClTj+t4Z+c=";
     stripRoot = false;
   };
 

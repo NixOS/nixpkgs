@@ -5,7 +5,7 @@
 
   # build time
   bison,
-  docbook_xsl,
+  docbook-xsl-nons,
   docutils,
   flex,
   gtk-doc,
@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     bison
-    docbook_xsl
+    docbook-xsl-nons
     docutils
     flex
     gtk-doc

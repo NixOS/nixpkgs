@@ -1,9 +1,9 @@
 {
   lib,
   stdenv,
-  buildGoModule,
   faketty,
   fetchFromGitHub,
+  fetchGoModules,
   fetchPnpmDeps,
   go,
   makeWrapper,
@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cdktn-cli";
-  version = "0.25.0";
+  version = "0.25.2";
 
   src = fetchFromGitHub {
     owner = "open-constructs";
     repo = "cdk-terrain";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TgLhIiv6v4jH8afqX907sOtejXD0TH1InOThNPCum1o=";
+    hash = "sha256-SAGwaC1MwMJQeulWpdODaoYFheDPwZa1k3OYK6d3pRo=";
   };
 
   pnpmWorkspaces = [ "cdktn-cli..." ];
@@ -38,31 +38,27 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     fetcherVersion = 3;
-    hash = "sha256-zo5zwdxRXKbFSeiOBBekie/ky1qyAk9UugPWB5j5S40=";
+    hash = "sha256-VzT7a6xz/VAKkEOx6TkaO9TukO/ljPgDaqV1b2gG8L0=";
     pnpm = pnpm_10;
   };
 
-  hcl2json-go-modules =
-    (buildGoModule {
-      pname = "cdktn-hcl2json-go-modules";
-      inherit (finalAttrs) version src;
-      modRoot = "packages/@cdktn/hcl2json";
-      vendorHash = "sha256-OiKPq0CHkOxJaFzgsaNJ02tasvHtHWylmaPRPayJob4=";
-      proxyVendor = true;
-      doCheck = false;
-      env.GOWORK = "off";
-    }).goModules;
+  hcl2json-go-modules = fetchGoModules {
+    pname = "cdktn-hcl2json-go-modules";
+    inherit (finalAttrs) version src;
+    modRoot = "packages/@cdktn/hcl2json";
+    hash = "sha256-OiKPq0CHkOxJaFzgsaNJ02tasvHtHWylmaPRPayJob4=";
+    proxyVendor = true;
+    env.GOWORK = "off";
+  };
 
-  hcltools-go-modules =
-    (buildGoModule {
-      pname = "cdktn-hcltools-go-modules";
-      inherit (finalAttrs) version src;
-      modRoot = "packages/@cdktn/hcl-tools";
-      vendorHash = "sha256-orGxkYEQVtTKvXb7/FD/CLwqSINgBQFTF5arbR0xAvE=";
-      proxyVendor = true;
-      doCheck = false;
-      env.GOWORK = "off";
-    }).goModules;
+  hcltools-go-modules = fetchGoModules {
+    pname = "cdktn-hcltools-go-modules";
+    inherit (finalAttrs) version src;
+    modRoot = "packages/@cdktn/hcl-tools";
+    hash = "sha256-orGxkYEQVtTKvXb7/FD/CLwqSINgBQFTF5arbR0xAvE=";
+    proxyVendor = true;
+    env.GOWORK = "off";
+  };
 
   pnpmInstallFlags = [ "--shamefully-hoist" ];
   strictDeps = true;

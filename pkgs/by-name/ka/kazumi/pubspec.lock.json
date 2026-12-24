@@ -81,7 +81,7 @@
       "version": "1.0.5"
     },
     "archive": {
-      "dependency": "transitive",
+      "dependency": "direct main",
       "description": {
         "name": "archive",
         "sha256": "a96e8b390886ee8abb49b7bd3ac8df6f451c621619f52a26e815fdcf568959ff",
@@ -124,12 +124,12 @@
       "dependency": "direct main",
       "description": {
         "path": ".",
-        "ref": "d30b53fb7dbdd8f10ceda7447fe0a0218711a220",
-        "resolved-ref": "d30b53fb7dbdd8f10ceda7447fe0a0218711a220",
+        "ref": "5c8de436994fab2ab4326bc2bbefca7c660b95aa",
+        "resolved-ref": "5c8de436994fab2ab4326bc2bbefca7c660b95aa",
         "url": "https://github.com/Predidit/audio-service-mpris.git"
       },
       "source": "git",
-      "version": "1.0.0-beta.1"
+      "version": "1.0.0-beta.3"
     },
     "audio_service_platform_interface": {
       "dependency": "transitive",
@@ -456,22 +456,11 @@
       "dependency": "transitive",
       "description": {
         "name": "dbus",
-        "sha256": "d0c98dcd4f5169878b6cf8f6e0a52403a9dff371a3e2f019697accbf6f44a270",
+        "sha256": "a48d5da28e89bd02196e80d81ed8d7954923d00a0f4a68cc20b575038f023383",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "0.7.12"
-    },
-    "desktop_webview_window": {
-      "dependency": "direct main",
-      "description": {
-        "path": ".",
-        "ref": "b429f8ba6b8a99cd0f7eb5fe8d1621f325635c3d",
-        "resolved-ref": "b429f8ba6b8a99cd0f7eb5fe8d1621f325635c3d",
-        "url": "https://github.com/Predidit/linux_webview_window.git"
-      },
-      "source": "git",
-      "version": "0.2.4"
+      "version": "0.7.15"
     },
     "dio": {
       "dependency": "direct main",
@@ -1261,8 +1250,8 @@
       "dependency": "direct main",
       "description": {
         "path": "media_kit",
-        "ref": "cd75bcfe94ba45ebb6f6b940c68e072d079aee14",
-        "resolved-ref": "cd75bcfe94ba45ebb6f6b940c68e072d079aee14",
+        "ref": "f8f6cd518b8ae96d1f322dc7a17b2b321b0c2779",
+        "resolved-ref": "f8f6cd518b8ae96d1f322dc7a17b2b321b0c2779",
         "url": "https://github.com/Predidit/media-kit.git"
       },
       "source": "git",
@@ -1272,8 +1261,8 @@
       "dependency": "direct main",
       "description": {
         "path": "media_kit_video",
-        "ref": "cd75bcfe94ba45ebb6f6b940c68e072d079aee14",
-        "resolved-ref": "cd75bcfe94ba45ebb6f6b940c68e072d079aee14",
+        "ref": "f8f6cd518b8ae96d1f322dc7a17b2b321b0c2779",
+        "resolved-ref": "f8f6cd518b8ae96d1f322dc7a17b2b321b0c2779",
         "url": "https://github.com/Predidit/media-kit.git"
       },
       "source": "git",
@@ -1500,7 +1489,7 @@
       "version": "2.2.1"
     },
     "path_provider_platform_interface": {
-      "dependency": "direct dev",
+      "dependency": "direct main",
       "description": {
         "name": "path_provider_platform_interface",
         "sha256": "88f5779f72ba699763fa3a3b06aa4bf6de76c8e5de842cf6f29e2e06476c2334",
@@ -1510,7 +1499,7 @@
       "version": "2.1.2"
     },
     "path_provider_windows": {
-      "dependency": "transitive",
+      "dependency": "direct main",
       "description": {
         "name": "path_provider_windows",
         "sha256": "bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7",
@@ -2335,12 +2324,22 @@
       "source": "hosted",
       "version": "1.2.2"
     },
+    "webkit_webview": {
+      "dependency": "direct main",
+      "description": {
+        "name": "webkit_webview",
+        "sha256": "b7308a640eaf6f761189bf689eb857b7e01fc8735704ff58b8ec7ef02559e71d",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "0.1.0"
+    },
     "webview_windows": {
       "dependency": "direct main",
       "description": {
         "path": ".",
-        "ref": "2b3306d2bfb9f22cbb328743b60e547cf50f0c3c",
-        "resolved-ref": "2b3306d2bfb9f22cbb328743b60e547cf50f0c3c",
+        "ref": "742668be8b0ff3c6990431d5cd89c4fd521b598c",
+        "resolved-ref": "742668be8b0ff3c6990431d5cd89c4fd521b598c",
         "url": "https://github.com/Predidit/flutter-webview-windows.git"
       },
       "source": "git",
@@ -2429,6 +2428,6 @@
   },
   "sdks": {
     "dart": ">=3.13.0-0 <4.0.0",
-    "flutter": "3.50.0"
+    "flutter": ">=3.50.3"
   }
 }

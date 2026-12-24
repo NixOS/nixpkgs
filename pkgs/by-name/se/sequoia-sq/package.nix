@@ -1,10 +1,11 @@
 {
   fetchFromGitLab,
   lib,
-  nettle,
+  nettle_3,
   nix-update-script,
   rustPlatform,
   pkg-config,
+  aws-lc,
   capnproto,
   installShellFiles,
   openssl,
@@ -15,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sequoia-sq";
-  version = "1.5.0";
+  version = "1.5.1";
 
   src = fetchFromGitLab {
     owner = "sequoia-pgp";
     repo = "sequoia-sq";
     tag = "sequoia-sq/v${finalAttrs.version}";
-    hash = "sha256-DLJ32QGFbCNcIDZnNAx+JCP7xvL+Qoy3Eju1/xCu/AA=";
+    hash = "sha256-HZQ3/VOuDqwknlyV/hLuQOnEdUtGgx5EnpSxl8UczzE=";
   };
 
-  cargoHash = "sha256-mYrDtPE010isOdGpq70sRzB02y9Tiiei0S1McOM4AVM=";
+  cargoHash = "sha256-8endDRd0t/EoFek6R2Gmgr1fkIfcCQbV3SbZJpanqI4=";
 
   __structuredAttrs = true;
 
@@ -36,9 +37,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     openssl
     sqlite
-    nettle
+    nettle_3
   ];
 
   # Needed for tests to be able to create a ~/.local/share/sequoia directory

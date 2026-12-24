@@ -9,7 +9,7 @@
   cmake,
   dbus-test-runner,
   withDocumentation ? true,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   glib,
   gobject-introspection,
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     wrapGAppsHook3
   ]
   ++ lib.optionals withDocumentation [
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     gtk-doc
   ];

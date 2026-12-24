@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "onnx-ir";
-  version = "1.1.0";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "onnx";
     repo = "ir-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nsObjSOql27xzyyXupL7SCa6fjUQuPjGbBzKJRO+nTQ=";
+    hash = "sha256-XSaSqfMCXJXP2EG8CgESH34WTCQxz2rJgTgffTE+hhY=";
   };
 
   build-system = [

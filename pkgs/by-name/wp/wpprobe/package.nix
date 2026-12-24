@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "wpprobe";
-  version = "0.12.13";
+  version = "0.13.0";
 
   __darwinAllowLocalNetworking = true;
 
@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
     owner = "Chocapikk";
     repo = "wpprobe";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9ug+naCJLZHOXEY62MZqqd2R4LaVVki4jM8ETeV72Tg=";
+    hash = "sha256-AK45IYwIGn5160qS5fIsgTq/pkTfXnmRc+ysPVmAtVc=";
   };
 
   vendorHash = "sha256-0l7n6u2iODxoVR1fIMyUBaQj7cYk0Q5VnXUePaqOHXc=";

@@ -1,6 +1,6 @@
 {
   lib,
-  gcc13Stdenv,
+  stdenv,
   fetchFromCodeberg,
   autoreconfHook,
   fig2dev,
@@ -10,7 +10,7 @@
   SDL2,
 }:
 
-gcc13Stdenv.mkDerivation (finalAttrs: {
+stdenv.mkDerivation (finalAttrs: {
   pname = "x11basic";
   version = "1.28-65";
 
@@ -56,6 +56,11 @@ gcc13Stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/share/{applications,icons/hicolor/scalable/apps}
     cp -r ../examples $out/share/.
   '';
+
+  # heavily assumes that unspecified arguments in prototypes allow arbitrary
+  # parameters, which is broken by c23. cannot be set via CFLAGS, as aspects of
+  # the install do not respect this.
+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 
   meta = {
     homepage = "https://x11-basic.codeberg.page";

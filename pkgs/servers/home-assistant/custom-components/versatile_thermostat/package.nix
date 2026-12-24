@@ -11,13 +11,13 @@
 buildHomeAssistantComponent rec {
   owner = "jmcollin78";
   domain = "versatile_thermostat";
-  version = "10.6.5";
+  version = "11.0.1";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = domain;
     tag = version;
-    hash = "sha256-LN9wVuAYtI6rf3wdGLLQCwIjR1Orli9+UBj6bity7p8=";
+    hash = "sha256-8D2Y5CsgnvvHMQ/xttdPVH7w0DbaWpPfFjOr3U5pMFY=";
   };
 
   dependencies = [

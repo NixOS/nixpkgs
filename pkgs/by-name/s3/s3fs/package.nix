@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "s3fs-fuse";
-  version = "1.97";
+  version = "1.98";
 
   src = fetchFromGitHub {
     owner = "s3fs-fuse";
     repo = "s3fs-fuse";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iggSIrmxnhINdzJm60yTWkmDwUWJRNNVqwHGd2Lb7lw=";
+    hash = "sha256-KdlwpWMSmFccpci1ho9LUK5nE+knf5u/vwFKKZKQ26o=";
   };
 
   buildInputs = [

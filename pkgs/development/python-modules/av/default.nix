@@ -24,15 +24,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "av";
-  version = "19.0.1";
+  version = "19.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PyAV-Org";
     repo = "PyAV";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QH/cHXR6Vo/Bg5tiwq2Avjb0ITTBWodgpAgqJGpvzh4=";
+    hash = "sha256-vCrlozqBMevKIszzH9bngyL2i810YJBPrO40kd0Q/vA=";
   };
+
+  patches = [
+    # manual backport of https://github.com/PyAV-Org/PyAV/commit/cb3a3cf4bfe6beb3f2045b0da98262d83db34148
+    ./ffmpeg-9.1.patch
+  ];
 
   build-system = [
     cython

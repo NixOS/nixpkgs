@@ -19,7 +19,7 @@
   avahi,
   glib-networking,
   python3,
-  wrapGAppsHook3,
+  wrapGAppsNoGuiHook,
   gobject-introspection,
   vala,
   withDemoAgent ? false,
@@ -52,12 +52,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   separateDebugInfo = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     intltool
     meson
     ninja
-    wrapGAppsHook3
+    wrapGAppsNoGuiHook
     python3
     vala
     gobject-introspection

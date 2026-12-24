@@ -18,6 +18,7 @@ let
       makeWrapper,
       pkg-config,
       # Common components
+      bashNonInteractive,
       curl,
       libiconv,
       ncurses,
@@ -52,7 +53,7 @@ let
       libsodium,
       msgpack-cxx,
       zeromq,
-      git,
+      gitMinimal,
       withStorageRocks ? true,
       withEmbedded ? false,
       withNuma ? false,
@@ -79,6 +80,9 @@ let
           url = "https://archive.mariadb.org/mariadb-${finalAttrs.version}/source/mariadb-${finalAttrs.version}.tar.gz";
           inherit hash;
         };
+
+        strictDeps = true;
+        __structuredAttrs = true;
 
         outputs = [
           "out"
@@ -112,7 +116,12 @@ let
           perl
           libedit
         ]
-        ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ jemalloc ];
+        ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+          jemalloc
+        ]
+        ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
+          bashNonInteractive
+        ];
 
         prePatch = ''
           sed -i 's,[^"]*/var/log,/var/log,g' storage/mroonga/vendor/groonga/CMakeLists.txt
@@ -279,6 +288,7 @@ let
           bison
           boost.dev
           flex
+          gitMinimal
         ];
 
         buildInputs =
@@ -294,7 +304,6 @@ let
             judy
             libevent
             libxml2
-            git
           ]
           ++ lib.optional withNuma numactl
           ++ lib.optionals stdenv.hostPlatform.isLinux [ linux-pam ]
@@ -310,8 +319,18 @@ let
         propagatedBuildInputs = lib.optional withNuma numactl;
 
         postPatch = ''
-          substituteInPlace scripts/galera_new_cluster.sh \
-            --replace ":-mariadb" ":-mysql"
+          # Pass the bootstrap flag through systemd's manager environment.
+          sed -i '/^# INSTALL_RUNDIR/,$d; /^echo _WSREP_NEW_CLUSTER/,$d' scripts/galera_new_cluster.sh
+          cat >> scripts/galera_new_cluster.sh <<'EOF'
+          trap 'systemctl unset-environment _WSREP_NEW_CLUSTER' EXIT
+          trap 'exit 1' HUP INT TERM
+
+          systemctl set-environment _WSREP_NEW_CLUSTER=--wsrep-new-cluster &&
+              systemctl restart "''${1:-mysql.service}"
+          EOF
+
+          substituteInPlace plugin/auth_pam/testing/CMakeLists.txt \
+            --replace-fail "IF(INSTALL_MYSQLTESTDIR)" "IF(TRUE)"
         '';
 
         cmakeFlags =
@@ -410,17 +429,17 @@ self: {
   # see https://mariadb.org/about/#maintenance-policy for EOLs
   mariadb_1011 = self.callPackage generic {
     # Supported until 2028-02-16
-    version = "10.11.19";
-    hash = "sha256-uOVD7mnTgPsc/VYyJvSeD+luTWfnt6kEXuUUoWjtIGY=";
+    version = "10.11.20";
+    hash = "sha256-rFwAP3JZUKTL+YKb2bGRtz+KsPJjDW28YpL8UkTTx8s=";
   };
   mariadb_114 = self.callPackage generic {
     # Supported until 2029-05-29
-    version = "11.4.13";
-    hash = "sha256-G7JUsQbQp8qHHPoY+m4Y1LgKdDD57J0VcexCcaE975Y=";
+    version = "11.4.14";
+    hash = "sha256-UpUCWDXaRJhxUYYG9QwRNAR9+XjkOTnkVTc33QeOEmE=";
   };
   mariadb_118 = self.callPackage generic {
     # Supported until 2028-06-04
-    version = "11.8.9";
-    hash = "sha256-LgFbfpEAQULtqLOiDTzrh1zyrlXnJgPnIizUl9Tlb8Y=";
+    version = "11.8.10";
+    hash = "sha256-d9Yqhkd9W4NtqWD1Io604TRYaSq3dfKtldVf1KTTsRc=";
   };
 }

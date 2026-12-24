@@ -13,10 +13,10 @@
 }:
 
 let
-  rev = "481637f813e912c4aa3622d7964ab426c97b8e8d"; # should be the HEAD of nodejs/release-keys
+  rev = "aa9c60e03ede6da1e133786ee621a6083b3a5e71"; # should be the HEAD of nodejs/release-keys
   pubring = fetchurl {
     url = "https://github.com/nodejs/release-keys/raw/${rev}/gpg-only-active-keys/pubring.kbx";
-    hash = "sha256-FA8q1SYP1idztiQ86OHTAJZF1VjxIbgmLFXjg9woWTI=";
+    hash = "sha256-GiffOzkeu3WEFTbSfMZJwrrKK4rWWI6wNbQuSSx7+rc=";
   };
 in
 writeScript "update-nodejs" ''

@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  fetchpatch,
   pkg-config,
   removeReferencesTo,
   testers,
@@ -23,15 +22,16 @@
   libpaper ? null,
   coreutils,
   nixosTests,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cups";
-  version = "2.4.19";
+  version = "2.4.21";
 
   src = fetchurl {
     url = "https://github.com/OpenPrinting/cups/releases/download/v${finalAttrs.version}/cups-${finalAttrs.version}-source.tar.gz";
-    hash = "sha256-ggmEsSpn+YcFeFquLdE0f+CsCXgoAB1Fg/9kV0rtY4k=";
+    hash = "sha256-fsSM8qgYJmox+MOMtMmGxon3d2YF3oOzUqVecoG+pw8=";
   };
 
   __structuredAttrs = true;
@@ -44,32 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
-  patches = [
-    (fetchpatch {
-      name = "CVE-2026-87875.patch";
-      url = "https://github.com/OpenPrinting/cups/commit/2b1dc178a2d2325135b855142e384f4e8c42d8e4.patch";
-      excludes = [ "CHANGES.md" ];
-      hash = "sha256-WHw/UWyUuYEBC6TRADpw+BBCaCts9Nd0jS9qsQHTBMo=";
-    })
-    (fetchpatch {
-      url = "https://github.com/OpenPrinting/cups/commit/76b515154ce6264dae6d7cc44915d85e0e5fa0f4.patch";
-      hash = "sha256-KtwcB4KrFmsLbtAz6u593qxbnozW2Vb/I9yX36gZTd0=";
-    })
-    (fetchpatch {
-      url = "https://github.com/OpenPrinting/cups/commit/526adb34fe87f7f0cf5f63ae26751c1afa36a5d6.patch";
-      hash = "sha256-Pg2xbCXalbvDvv5iI19MrjpOTW03XLKfEHN+lhImG1U=";
-    })
-    (fetchpatch {
-      name = "CVE-2026-87876.patch";
-      url = "https://github.com/OpenPrinting/cups/commit/88e67c00c130a45f3a1edf36686f7a0b2982fef8.patch";
-      excludes = [ "CHANGES.md" ];
-      hash = "sha256-gohcRO93JE2ldF5uPbR0re9NYxb13AeVn4b/qYsQGaE=";
-    })
-  ];
-
   postPatch = ''
     substituteInPlace cups/testfile.c \
-      --replace 'cupsFileFind("cat", "/bin' 'cupsFileFind("cat", "${coreutils}/bin'
+      --replace-fail 'cupsFileFind("cat", "/bin' 'cupsFileFind("cat", "${coreutils}/bin'
 
       # The cups.socket unit shouldn't be part of cups.service: stopping the
       # service would stop the socket and break subsequent socket activations.
@@ -81,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
       (stdenv.hostPlatform.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinSdkVersion "12")
       ''
         substituteInPlace backend/usb-darwin.c \
-          --replace "kIOMainPortDefault" "kIOMasterPortDefault"
+          --replace-fail "kIOMainPortDefault" "kIOMasterPortDefault"
       '';
 
   nativeBuildInputs = [
@@ -131,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
   # AR has to be an absolute path
   preConfigure = ''
     export AR="${lib.getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar"
-    configureFlagsArray+=(
+    configureFlags+=(
       # Put just lib/* and locale into $lib; this didn't work directly.
       # lib/cups is moved back to $out in postInstall.
       # Beware: some parts of cups probably don't fully respect these.
@@ -185,13 +162,13 @@ stdenv.mkDerivation (finalAttrs: {
         -i "$dev/bin/cups-config"
 
     for f in "$out"/lib/systemd/system/*; do
-      substituteInPlace "$f" --replace "$lib/$libexec" "$out/$libexec"
+      substituteInPlace "$f" --replace-quiet "$lib/$libexec" "$out/$libexec"
     done
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
     # Use xdg-open when on Linux
     substituteInPlace "$out"/share/applications/cups.desktop \
-      --replace "Exec=htmlview" "Exec=xdg-open"
+      --replace-fail "Exec=htmlview" "Exec=xdg-open"
   '';
 
   passthru.tests = {
@@ -201,6 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
       printing-socket
       printing-service-notcp
       printing-socket-notcp
+      printing-firefox-remote
       ;
 
     pkg-config = testers.hasPkgConfigModules {
@@ -209,11 +187,17 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     homepage = "https://openprinting.github.io/cups/";
     description = "Standards-based printing system for UNIX";
+    changelog = "https://github.com/OpenPrinting/cups/blob/v${finalAttrs.version}/CHANGES.md";
     license = lib.licenses.asl20;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [
+      nick-linux
+      kafu-densha
+    ];
     platforms = lib.platforms.unix;
     pkgConfigModules = [ "cups" ];
   };

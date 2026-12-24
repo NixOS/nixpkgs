@@ -9,13 +9,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "ligolo-ng";
-  version = "0.9.2";
+  version = "0.9.3";
 
   src = fetchFromGitHub {
     owner = "nicocha30";
     repo = "ligolo-ng";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y7q4XhZpmzxQM/fKd3ReRxjMGtda9GUJPsT5az6G784=";
+    hash = "sha256-NcFVEPmHXGOBW76BHlppEuUTGIYXMzHYpEIuxTtAe6I=";
   };
 
   vendorHash = "sha256-trHlhuVT76Q13WvOgVQo5VmD4ouUR5BQRY7JF1wiY+U=";
@@ -47,7 +47,7 @@ buildGoModule (finalAttrs: {
 
   passthru = {
     tests = {
-      win = pkgsCross.mingwW64.ligolo-ng or null;
+      win = pkgsCross.mingw-msvcrt-x86_64.ligolo-ng or null;
       linux64 = pkgsCross.gnu64.ligolo-ng or null;
     };
     updateScript = nix-update-script { };

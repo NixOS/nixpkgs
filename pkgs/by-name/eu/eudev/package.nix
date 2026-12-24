@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "eudev";
-  version = "3.3.0";
+  version = "3.3.2";
 
   src = fetchFromGitHub {
     owner = "eudev-project";
     repo = "eudev";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-lPifXhj7fV1NJirOQCPF6JWigaY0B/OM7k/mBBUgfck=";
+    hash = "sha256-iLPkEhz/whbOdWQXNAear9ye9CDRIVbPsNidGx0XCbI=";
   };
 
   nativeBuildInputs = [

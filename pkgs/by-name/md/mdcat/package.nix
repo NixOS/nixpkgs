@@ -17,7 +17,7 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "mdcat";
-  version = "2.20.0";
+  version = "2.21.0";
 
   __structuredAttrs = true;
 
@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
     owner = "BIRSAx2";
     repo = "mdcat";
     tag = "mdcat-${version}";
-    hash = "sha256-w/kW6Kf7kb6XENXCxJeXgMNDpB0V9zZms2pnL7ksvHQ=";
+    hash = "sha256-9jPGv4/w2YXLSoZUUejKw03vGTTzo/qi0VRJ6NvlimM=";
   };
 
   nativeBuildInputs = [
@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage rec {
     openssl
   ];
 
-  cargoHash = "sha256-et8vejUrS4ei6OZG30fBGY9pVS7kdrJpNXHbdWqEioE=";
+  cargoHash = "sha256-q1ih0whasLt8ySaAbHpc0NQeLWJI6Z0I1Ojh9jrOi8w=";
 
   nativeCheckInputs = [
     # mdpick test pipes through `less -r`

@@ -18,14 +18,10 @@ let
   mkRocqPackages' =
     self: rocq-core:
     let
-      callPackage = self.callPackage;
+      callPackage = self.newScope { rocqPackages = self; };
     in
     {
       inherit lib;
-      rocqPackages = self // {
-        __attrsFailEvaluation = true;
-        recurseForDerivations = false;
-      };
 
       metaFetch = import ../build-support/rocq/meta-fetch/default.nix {
         inherit
@@ -196,7 +192,7 @@ let
       metarocq = callPackage ../development/rocq-modules/metarocq { };
       metarocq-utils = self.metarocq.utils;
       metarocq-common = self.metarocq.common;
-      metarocq-template-rocq = self.metarocq.template-rocq;
+      metarocq-template = self.metarocq.template;
       metarocq-pcuic = self.metarocq.pcuic;
       metarocq-safechecker = self.metarocq.safechecker;
       metarocq-template-pcuic = self.metarocq.template-pcuic;
@@ -216,6 +212,7 @@ let
       parseque = callPackage ../development/rocq-modules/parseque { };
       pocklington = callPackage ../development/rocq-modules/pocklington { };
       QuickChick = callPackage ../development/rocq-modules/QuickChick { };
+      read-file = callPackage ../development/rocq-modules/read-file { };
       reglang = callPackage ../development/rocq-modules/reglang { };
       relation-algebra = callPackage ../development/rocq-modules/relation-algebra { };
       rewriter = callPackage ../development/rocq-modules/rewriter { };
@@ -286,6 +283,7 @@ let
         })
       );
       vst-ora = callPackage ../development/rocq-modules/vst-ora { };
+      VSTlib = callPackage ../development/rocq-modules/VSTlib { };
       wasmcert = callPackage ../development/rocq-modules/wasmcert { };
       waterproof = callPackage ../development/rocq-modules/waterproof { };
       zorns-lemma = callPackage ../development/rocq-modules/zorns-lemma { };
@@ -346,6 +344,6 @@ rec {
   rocqPackages_9_2 = mkRocqPackages rocq-core_9_2;
   rocqPackages_9_3 = mkRocqPackages rocq-core_9_3;
 
-  rocqPackages = lib.recurseIntoAttrs rocqPackages_9_1;
+  rocqPackages = lib.recurseIntoAttrs rocqPackages_9_3;
   rocq-core = rocqPackages.rocq-core;
 }

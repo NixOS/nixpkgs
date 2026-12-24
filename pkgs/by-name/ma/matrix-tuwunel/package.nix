@@ -46,8 +46,8 @@ let
             # The commit on the rocksdb fork, tuwunel-changes branch referenced by the upstream
             # tuwunel flake.lock:
             # https://github.com/matrix-construct/tuwunel/blob/main/flake.lock#L557C17-L557C57
-            rev = "d8a89161c6a53e79d61694289d2b78be36e6ca12";
-            hash = "sha256-rNSA2RalASKbbXNQi86eEmIUC8W5YELKUOy0vhEn6Rc=";
+            rev = "f7f884feff406a7258f061a65572153bcdb8b76d";
+            hash = "sha256-Dvla5QdmGdt0GoBrd8GpquH+qANjrNPZAd7ouSQT71k=";
           };
           version = "tuwunel-changes";
           patches = [ ];
@@ -91,13 +91,13 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "matrix-tuwunel";
-  version = "1.9.4";
+  version = "2.1.1";
 
   src = fetchFromGitHub {
     owner = "matrix-construct";
     repo = "tuwunel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TuX1JOCTOaynGho9lGpBKjuoJQXT69kp25FM99rDGcg=";
+    hash = "sha256-Vfb5lGp+AHYOnHyZHemxAmAM8oY0Qv3WkWcZ+uNRlKg=";
   };
 
   # Integration tests require networking. Only run the unit tests.
@@ -106,7 +106,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--bins"
   ];
 
-  cargoHash = "sha256-bQxdrPghImV6OytnTGtoVyEEh80FfI4ApYNE0zsoETI=";
+  cargoHash = "sha256-7/T2D6PCXLXT38n1gdfGa8RCoq4s6qy4fYuo4XwRh1c=";
 
   nativeBuildInputs = [
     pkg-config
@@ -134,17 +134,34 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   buildNoDefaultFeatures = true;
-  # See https://github.com/matrix-construct/tuwunel/blob/main/src/main/Cargo.toml
-  # for available features.
+  # See [1] for the default features and [2]  for an explanation as to what they do.
+  #
+  # [1]: https://github.com/matrix-construct/tuwunel/blob/main/src/main/Cargo.toml
+  # [2]: https://matrix-construct.github.io/tuwunel/development/build-features.html#cargo-features
+  #
   # We enable all default features except jemalloc and io_uring, which
   # we guard behind our own (default-enabled) flags.
   buildFeatures = [
     "brotli_compression"
+    "bzip2_compression"
+    "console"
+    "cpu_affinity"
     "direct_tls"
     "element_hacks"
+    "email"
+    "gcs_storage"
     "gzip_compression"
+    "jwt_login"
+    "livekit"
+    "lz4_compression"
+    "markdown"
+    "mas"
     "media_thumbnail"
+    "oidc"
     "release_max_log_level"
+    "s3_storage"
+    "sentry_telemetry"
+    "synapse_admin"
     "systemd"
     "url_preview"
     "zstd_compression"

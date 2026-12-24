@@ -177,6 +177,8 @@ stdenv.mkDerivation {
     ++ lib.optionals (lib.versionAtLeast version "11") (
       [
         ./Prefer-DOTNET_ROOT-over-directory-traversal-when-fin.2.patch
+        # https://github.com/dotnet/runtime/issues/139522
+        ./Fix-coreclrpal-link-order-in-mscordac.patch
       ]
       ++ lib.optional isDarwin ./fix-cmake-darwin.patch
     );
@@ -427,12 +429,6 @@ stdenv.mkDerivation {
     # copy the patched script into runtime
     # v10+ does this itself in UpdateEngCommonFiles
     cp src/{arcade,runtime}/eng/common/native/init-compiler.sh
-  ''
-  + lib.optionalString (lib.versionAtLeast version "10.0.402" && lib.versionOlder version "11") ''
-    # https://github.com/dotnet/dotnet/issues/10416
-    substituteInPlace \
-      src/arcade/src/Microsoft.DotNet.ArcadeAzureIntegration/Microsoft.DotNet.ArcadeAzureIntegration.csproj \
-        --replace-fail ';$(NetMinimum)' ""
   '';
 
   prepFlags = [

@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "guidata";
-  version = "3.17.3";
+  version = "3.17.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PlotPyStack";
     repo = "guidata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hvP+FFTgoN3NIPvHD2EMC+2kRSJqulgE8LZMzjDlSm4=";
+    hash = "sha256-aM1S17yaFyGmkwpHREpsrNxrOGnvbfOU7ciYWvCFY3Y=";
   };
 
   build-system = [

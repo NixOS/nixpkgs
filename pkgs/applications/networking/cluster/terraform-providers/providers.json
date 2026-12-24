@@ -1,12 +1,12 @@
 {
   "1password_onepassword": {
-    "hash": "sha256-QPzIa/Q7s4YMGjCGwQy2viPeLc/tmt9GWUmS5KmHbWM=",
+    "hash": "sha256-uQAa8sQZpp1OEkXlStGdryjZNGc0Q+aSwEI1fZSSkjg=",
     "homepage": "https://registry.terraform.io/providers/1Password/onepassword",
     "owner": "1Password",
     "repo": "terraform-provider-onepassword",
-    "rev": "v3.4.1",
+    "rev": "v3.5.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-RTfj2Omiqe92Ad0swEY/aGIMvcXb39bdQoObYKiekiw="
+    "vendorHash": "sha256-LRbFywzJvlhoFwhuxBsXJTGUDCuvsGTx8XIi9Il+v0Y="
   },
   "a10networks_thunder": {
     "hash": "sha256-wqTaX8tJvQa4P2VyirjyaPiWtvLMqrAhmi0oeKJPYD4=",
@@ -27,40 +27,40 @@
     "vendorHash": null
   },
   "aiven_aiven": {
-    "hash": "sha256-caVs5o3eji314tCNqRw9Fac7ljlAPDibsIkWJPt91hU=",
+    "hash": "sha256-rRpQlEu/N19qXX7nUlayESSdDh8RzivCYN2Btmvpqx8=",
     "homepage": "https://registry.terraform.io/providers/aiven/aiven",
     "owner": "aiven",
     "repo": "terraform-provider-aiven",
-    "rev": "v4.65.1",
+    "rev": "v4.68.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-rpsVkSX4GvCSNuT8cea1IPce+NIUGZqkQmB3ZxhKjrM="
+    "vendorHash": "sha256-i39eSSQMcm35jdPoTK8IGotZpepBcbs53hGBE4SDm1E="
   },
   "akamai_akamai": {
-    "hash": "sha256-RQgEg8FV6y/6WVYcPOXaC+ZgJtqEsyFYuvFDfPHSsp0=",
+    "hash": "sha256-x2YguRG5A2/hpRCN18IL6bQvFVNMqfyEwn5bQ/XN73U=",
     "homepage": "https://registry.terraform.io/providers/akamai/akamai",
     "owner": "akamai",
     "repo": "terraform-provider-akamai",
-    "rev": "v12.0.0",
+    "rev": "v12.1.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-iYrZ1u5na162vXZ+DbgmwoyC0/d73DznUcypORQp2Lk="
+    "vendorHash": "sha256-P6PRpRNFPUhChZtQribHHG01eiMTytRuWDJu1mKi42k="
   },
   "aliyun_alicloud": {
-    "hash": "sha256-WSXNmHNcHdZ95ndZtELcuj6I7k5F7q2BP4/YRYOZQFw=",
+    "hash": "sha256-kH4pAMfMur+OXC8YBeFWJrjXhfCEjfZcwom7tE5mj7Y=",
     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
     "owner": "aliyun",
     "repo": "terraform-provider-alicloud",
-    "rev": "v2.2.0",
+    "rev": "v2.7.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-udVHUSZ1EOuvVgXmczSZr0y0L70CtB0uDdHKoJClCuQ="
+    "vendorHash": "sha256-bnd1bilN5pf3detQMgnfklAXl4WsNUQIR0ULwktT63s="
   },
   "aminueza_minio": {
-    "hash": "sha256-Km4YRcwpJryHNOUosOzpc9iOQvU0xpYsedJtPz3jnmM=",
+    "hash": "sha256-982hHwZQJO3b0qsN58QZRP/BbVgBwy9jAUHN+NnwHvY=",
     "homepage": "https://registry.terraform.io/providers/aminueza/minio",
     "owner": "aminueza",
     "repo": "terraform-provider-minio",
-    "rev": "v3.46.3",
+    "rev": "v3.48.2",
     "spdx": "AGPL-3.0",
-    "vendorHash": "sha256-KLvTzAGmczycW/MQPYlKpCu1U7LRzdgNnF3R9qo/5ds="
+    "vendorHash": "sha256-2W0al7uPappE8p6DuZTr0qnLQKFTR3iWvh5hSJRlhbg="
   },
   "archessmn_powerdns": {
     "hash": "sha256-gQRB8tnFHhXNId9J8947ffizIWTKEetOnc+QMnjaB48=",
@@ -82,13 +82,13 @@
     "vendorHash": "sha256-24DTr7E7FRbKbYikL+Xn1hnBR/Q46zhjMMv5T4pXrto="
   },
   "auth0_auth0": {
-    "hash": "sha256-WLVzHIJI1EruP6sBimHwTwv0x5BsNgpluDVEKlTR7a0=",
+    "hash": "sha256-ELTI/ejC0b6OUZ0sc72akVhz151hf0xUJz6gK3Ku+C0=",
     "homepage": "https://registry.terraform.io/providers/auth0/auth0",
     "owner": "auth0",
     "repo": "terraform-provider-auth0",
-    "rev": "v1.60.0",
+    "rev": "v1.66.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-SeWW5Nr0m+eviaJNbGnw1ZMHsq8grfTZo6HTcHa7eNM="
+    "vendorHash": "sha256-FptL6vX/cCa/axZWj278W9MMIISGJOJoPTd5mJMr/AQ="
   },
   "aviatrixsystems_aviatrix": {
     "hash": "sha256-46djOfAj/5kfeoKLQHbeKefzdGbmlBATR+uN/IaAn8I=",
@@ -119,13 +119,13 @@
     "vendorHash": null
   },
   "bpg_proxmox": {
-    "hash": "sha256-6sXED5+zPcwvCHqAWUSZR/nZgR1V3hbdJT7+hro5uRA=",
+    "hash": "sha256-yq+dmdqxH7U6K40PC61D85XhvxV1lXsSAKo54dCn7zA=",
     "homepage": "https://registry.terraform.io/providers/bpg/proxmox",
     "owner": "bpg",
     "repo": "terraform-provider-proxmox",
-    "rev": "v0.123.1",
+    "rev": "v0.127.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-243TDBV+hRtx7rNAPqksAeGkKiQqgOBftyQ0D+kIBT0="
+    "vendorHash": "sha256-smpYP4p7jOLT6ex2EnwzeuWZ8Ex/Pxr1y60Z8ES9ZVQ="
   },
   "brightbox_brightbox": {
     "hash": "sha256-bvwdtiwzXElhsXLmftXZQ567ExcC0E0L/5OeqIdp1SQ=",
@@ -137,22 +137,22 @@
     "vendorHash": "sha256-TLNHhSyMw0rKFtd9EChg7zSGoxe57rh36nAPqu1j8w8="
   },
   "buildkite_buildkite": {
-    "hash": "sha256-PFMISQI4t9C5U/bzr0iIF/Jb4HZq35y9lotsLWS9FuE=",
+    "hash": "sha256-ZibHZI67oz6lztD67pFnxZV5PqmSJwTledoCKWsbGl4=",
     "homepage": "https://registry.terraform.io/providers/buildkite/buildkite",
     "owner": "buildkite",
     "repo": "terraform-provider-buildkite",
-    "rev": "v1.47.0",
+    "rev": "v1.54.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-MyTPHDvD8/Piv9+jmg0oNmBv5up3e04+XPy4iLqh/xM="
+    "vendorHash": "sha256-AxZKzcFINwEvrhR7kUo2K3A2uuXK3/pGNF16sQlAyjI="
   },
   "bunnyway_bunnynet": {
-    "hash": "sha256-9DUoLAlowuEXpBp22yoGTH2OR46nTNKU5moX61+34Us=",
+    "hash": "sha256-xc+7sUi7sKcMZyNeXM39eY8zHxivM6+mbOaT8K0VLgk=",
     "homepage": "https://registry.terraform.io/providers/BunnyWay/bunnynet",
     "owner": "BunnyWay",
     "repo": "terraform-provider-bunnynet",
-    "rev": "v0.20.2",
+    "rev": "v0.21.1",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-aMUl+aWlzyTwW6nxIbSgkliQDFtCTELuHS9a63fkfH0="
+    "vendorHash": "sha256-tblBqs1kOzE9D0NsrphFO1Sf9xjmv39QL3FYyIcCUqo="
   },
   "camptocamp_pass": {
     "hash": "sha256-GQ2g7VyK+eeBqW3LMR4U0gMYsvQnG3y+KEKKkvnmfsk=",
@@ -173,29 +173,29 @@
     "vendorHash": "sha256-SO3CX7pZ+q7ytz/55cxTPlW7ByY1zKhxkQxMiqAvm8o="
   },
   "charpand_openprovider": {
-    "hash": "sha256-g0G/+N8nzhMrtEwpsp1s9P8t0cVBDjqHcnJTZfeEBa0=",
+    "hash": "sha256-vrtgt107gYg3jGVmExx0oSRlWh2KuE7Tj5cGlJzx1Zc=",
     "homepage": "https://registry.terraform.io/providers/charpand/openprovider",
     "owner": "charpand",
     "repo": "terraform-provider-openprovider",
-    "rev": "v1.3.1",
+    "rev": "v1.4.1",
     "spdx": "MIT",
-    "vendorHash": "sha256-ZY8eGdyHnyOgG6LNOlPbD+4KH5sC0tnmMLri0zPUwi0="
+    "vendorHash": "sha256-HB2ibaSV+psOHg3mZ5unGnkLjRrKhn7YaHjyv8wLRFQ="
   },
   "checkly_checkly": {
-    "hash": "sha256-uQebdZqWA8FawwoN01hcUXcg+US2EIDoA5b7A2GJLOQ=",
+    "hash": "sha256-JYbEnSFDDx1Dyoua/Lpts1WOypJHSDri5tynTGzCXTY=",
     "homepage": "https://registry.terraform.io/providers/checkly/checkly",
     "owner": "checkly",
     "repo": "terraform-provider-checkly",
-    "rev": "v1.32.0",
+    "rev": "v2.2.0",
     "spdx": null,
-    "vendorHash": "sha256-k9nLmq4h0xHTomHJJmSfKkfTQFLjHU+YU0B+m4WmKzw="
+    "vendorHash": "sha256-a8tYXskfn2wNx1IBQxHuzrX+Mc6Bu21JQ+qemn933TU="
   },
   "ciscodevnet_aci": {
-    "hash": "sha256-8QnmISiZGRbW60mN9I6UYWDo6f2HUIFersVs/pDUD3o=",
+    "hash": "sha256-upJusQDK5YKE+gZMV1U0bRPGMAzPauwPpZsDX8r2rco=",
     "homepage": "https://registry.terraform.io/providers/CiscoDevNet/aci",
     "owner": "CiscoDevNet",
     "repo": "terraform-provider-aci",
-    "rev": "v2.20.0",
+    "rev": "v2.22.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
@@ -227,22 +227,22 @@
     "vendorHash": "sha256-SoJxFqkj+Uf/XXXOVul7yi9/BEaUqppHU9+yt123RxU="
   },
   "cloudamqp_cloudamqp": {
-    "hash": "sha256-Ih26RaGdJKt9jeeCegcMZWnoxUv4vrzr1Pdx84BEcFA=",
+    "hash": "sha256-OpOaF1pKzEgHdPrVBeTBpPB93rdJBChwNMi94BckZ+A=",
     "homepage": "https://registry.terraform.io/providers/cloudamqp/cloudamqp",
     "owner": "cloudamqp",
     "repo": "terraform-provider-cloudamqp",
-    "rev": "v1.52.0",
+    "rev": "v1.53.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-oXzgbhm+343BuItU9J/QvsMegncG3sjNXPZbdkt9SxQ="
+    "vendorHash": "sha256-ddi9a4cI3FL53o39MAEJqcKD5nUTKsoarUdhjpmG3U4="
   },
   "cloudflare_cloudflare": {
-    "hash": "sha256-9uq4ebmGmwxOj5tTLgxapEbTvWjjByUNAIHLfcZfREA=",
+    "hash": "sha256-w/1x9WJJWg5cs7zlIqgd3R9vr4h1Ff+jCZ4grz0YE7k=",
     "homepage": "https://registry.terraform.io/providers/cloudflare/cloudflare",
     "owner": "cloudflare",
     "repo": "terraform-provider-cloudflare",
-    "rev": "v5.27.0",
+    "rev": "v5.30.0",
     "spdx": "Apache-2.0",
-    "vendorHash": "sha256-rq1I1uJRuS3WqzwODwRCs75VsXJ+r/20EugcMKF5MD0="
+    "vendorHash": "sha256-bQzew8xrfhgQZ6hotcoyoy6b95DW77Sy3gIXk86K4nM="
   },
   "cloudposse_utils": {
     "hash": "sha256-xn06DgYwd8diLJ6rydU+ULkJiLoDeaOfzk4QxvpxvWc=",
@@ -254,23 +254,23 @@
     "vendorHash": "sha256-gyY3t3mkA5fd1248Xzr4R6xa9AbCS5O2U86w4rwkSX0="
   },
   "cloudscale-ch_cloudscale": {
-    "hash": "sha256-VFpSaCMiNu0kf1F/BZYx4JQXBYPF+t9iI7msMjUSGJw=",
+    "hash": "sha256-Vyl/vEm8JdB4mg1BbbDnZbIdC254QaSC4Cn5t2+O5RI=",
     "homepage": "https://registry.terraform.io/providers/cloudscale-ch/cloudscale",
     "owner": "cloudscale-ch",
     "repo": "terraform-provider-cloudscale",
-    "rev": "v5.3.0",
+    "rev": "v5.4.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-dWaD4CDIRGPTurrgFSuNQF+/XLGBDnBqvTKqFb1s4Nc="
+    "vendorHash": "sha256-Q+RGCAHm91NTIs3MabxwqzdKMFNNHef8RM67emdmin4="
   },
   "constellix_constellix": {
     "deleteVendor": true,
-    "hash": "sha256-yDXZ+lizDK+Ds8/Z3jfNLjO7fvlfRhx5y88bMLZCaj0=",
+    "hash": "sha256-rBARoSLD+UTdFvf7ysPoqZFDDxfnWpD/ImCUBxUg5o4=",
     "homepage": "https://registry.terraform.io/providers/Constellix/constellix",
     "owner": "Constellix",
     "repo": "terraform-provider-constellix",
-    "rev": "v0.4.6",
+    "rev": "v0.4.7",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-UJHDX/vx3n/RTuQ50Y6TAhpEEFk9yBoaz8yK02E8Fhw="
+    "vendorHash": "sha256-19We1PjMcuWW6mvDZtyS/1cKm3arEBR+DRxZNVJ0vhU="
   },
   "cyrilgdn_postgresql": {
     "hash": "sha256-Z0hgD+tRi5tf+1k/KsktKNWGAgqeJNGzmUFGKNMUVJs=",
@@ -291,13 +291,13 @@
     "vendorHash": "sha256-3o6YRDrq4rQhNAFyqiGJrAoxuAykWw85OExRGSE3kGI="
   },
   "datadog_datadog": {
-    "hash": "sha256-eiVm7poXTBiJ+ixaM4Fm/iE/AjIdxWiDUcyjTWhO7TE=",
+    "hash": "sha256-YUVngAdyW1r7DyeFv3LHxH1t7tPs6J5rR/gsMRXHKpA=",
     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
     "owner": "DataDog",
     "repo": "terraform-provider-datadog",
-    "rev": "v4.30.0",
+    "rev": "v4.33.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-gBo41ePbf1HOwd0JU0nhdgQukExjoolP9TSjI1zXcYM="
+    "vendorHash": "sha256-hTEr6M8HfJxKgQjRTzhCt83qM4IEXF0KRR5iHjesIa0="
   },
   "datadrivers_nexus": {
     "hash": "sha256-+MTyr7voagijpqTb7vswO8PAFZpxz3UWAQLEs0os4+s=",
@@ -309,11 +309,11 @@
     "vendorHash": "sha256-kPx/SicGbmkAu7L11WgWK3PO8M2AkUP4sdUCHOwdKbY="
   },
   "digitalocean_digitalocean": {
-    "hash": "sha256-OGgAbuAdeKpTrDLvvZO/tNtJBjgSxJuITUZJV99/+GU=",
+    "hash": "sha256-jUGa29Eruq8q+6Zt5MPDuyBfoYeLECbj1GteUzQkDDI=",
     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
     "owner": "digitalocean",
     "repo": "terraform-provider-digitalocean",
-    "rev": "v2.107.0",
+    "rev": "v2.114.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
@@ -327,13 +327,13 @@
     "vendorHash": "sha256-fP6brpY/wRI1Yjgapzi+FfOci65gxWeOZulXbGdilrE="
   },
   "dnsimple_dnsimple": {
-    "hash": "sha256-eprmwEPBGYCCoic4Y2nClxaGjXAD5AFdmuvRUzdnAG8=",
+    "hash": "sha256-Vag5x6Ep1K2zk0PCxD0rKStBhADBHkMXQvZP7z8kJZ4=",
     "homepage": "https://registry.terraform.io/providers/dnsimple/dnsimple",
     "owner": "dnsimple",
     "repo": "terraform-provider-dnsimple",
-    "rev": "v2.2.1",
+    "rev": "v2.2.2",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-Co7Rbjxi3cUglxVx7O3cXTA4r0SUUMv/EWHid5K+ILM="
+    "vendorHash": "sha256-RnwHiA34eE1ShkKbKbHqm6wCJ072/dyMWejmUtCeaeM="
   },
   "dnsmadeeasy_dme": {
     "hash": "sha256-JH9YcM9Fvd1x0BJpLUZCm6a9hZZxySrkFVLP89FO3fU=",
@@ -345,47 +345,47 @@
     "vendorHash": null
   },
   "dopplerhq_doppler": {
-    "hash": "sha256-LUdMe6iafRHDWBfXRV7qXs8F+Wx/xKb07Dn8U31T6Uc=",
+    "hash": "sha256-pOKqhGNOz4m/lBF8YLVZRSdYq4YFYTrBAP0w0t18wOM=",
     "homepage": "https://registry.terraform.io/providers/DopplerHQ/doppler",
     "owner": "DopplerHQ",
     "repo": "terraform-provider-doppler",
-    "rev": "v1.23.0",
+    "rev": "v1.25.0",
     "spdx": "Apache-2.0",
-    "vendorHash": "sha256-B8mYLd4VdADWoQLWiCM85VQrBfDdlYQ0wkCp9eUBQ4U="
+    "vendorHash": "sha256-v3cM8+YhBXXg504H0d2MRuk0rc03o6IvX1DVSIv/wfo="
   },
   "drfaust92_bitbucket": {
-    "hash": "sha256-wtBEaJNccS9TvX97BskH4/2VF3tLFRXP8Q9r5r2L4HM=",
+    "hash": "sha256-Q1//xUq9TeoPnCPSRxW8Hkj9RzFYH84nwkUVWaqQ24E=",
     "homepage": "https://registry.terraform.io/providers/DrFaust92/bitbucket",
     "owner": "DrFaust92",
     "repo": "terraform-provider-bitbucket",
-    "rev": "v2.55.0",
+    "rev": "v2.57.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-gUKREx3NORuYAFqR/hUCuU1OXQw5NYn2LzcpeunEagE="
+    "vendorHash": "sha256-ytgGxeK/878bTUhutNWhJc/rz+qbqra/ryXRuR7CgDg="
   },
   "e-breuninger_netbox": {
-    "hash": "sha256-tbBCGOcbDhiOjdgyS9lSw6IbMgzZwnbM40/InvhUKCA=",
+    "hash": "sha256-7lVt9Bgj5ru5zilRM9mozcT8DAYvK+uKgUVrUxM6YEM=",
     "homepage": "https://registry.terraform.io/providers/e-breuninger/netbox",
     "owner": "e-breuninger",
     "repo": "terraform-provider-netbox",
-    "rev": "v5.8.0",
+    "rev": "v6.0.1",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-NbFksqqwwelhSig6+5kqoTuUsUab8we+sSp1izfpF10="
+    "vendorHash": "sha256-wCVS06CuLJDTi1tTRZntrjS6fZjM2RRMRAhbPkU9ReQ="
   },
   "equinix_equinix": {
-    "hash": "sha256-UOv42B5fjVr1G8mvPdmeITNWt7ue34nHVjkjzkASUDM=",
+    "hash": "sha256-E1avjZ5Nz5Ao/QvvtoE+/xce3m5pRkFb1EI7db1iWdY=",
     "homepage": "https://registry.terraform.io/providers/equinix/equinix",
     "owner": "equinix",
     "repo": "terraform-provider-equinix",
-    "rev": "v5.3.1",
+    "rev": "v5.4.1",
     "spdx": "MIT",
-    "vendorHash": "sha256-iRFVmy/H/k0UXInQpD7aBVz4iDSXDD8kk8lZS7KucVQ="
+    "vendorHash": "sha256-0g8G8PSN7R3KyZgTU5tK8+llWun3tm1WRvJtLqROiX4="
   },
   "exoscale_exoscale": {
-    "hash": "sha256-W3+gAwGTHllkNYvOOxmBgqg2TaIzkBpBxesZ5gEPiqs=",
+    "hash": "sha256-LA/aWzVba/KxQ88kVqSC4rk/53NrANy2k+TW+iqayOw=",
     "homepage": "https://registry.terraform.io/providers/exoscale/exoscale",
     "owner": "exoscale",
     "repo": "terraform-provider-exoscale",
-    "rev": "v0.77.0",
+    "rev": "v0.79.1",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
@@ -399,13 +399,13 @@
     "vendorHash": null
   },
   "fastly_fastly": {
-    "hash": "sha256-+ga5aZnUN1Olr4FTMZcZAwILXsbJmTN9BW1waFiyejA=",
+    "hash": "sha256-WiW0T+HdU6Gd6HETJ52PWb/riN8qKy7vai+7Rj/asxE=",
     "homepage": "https://registry.terraform.io/providers/fastly/fastly",
     "owner": "fastly",
     "repo": "terraform-provider-fastly",
-    "rev": "v10.3.0",
+    "rev": "v10.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-kg/n4k1nFukCwICYVqKQcoqzXBNol/5RHIOSM/7b4CI="
+    "vendorHash": "sha256-t5wmjYM1Lkg/9rKPhwAWjs8YF9BhAKOHC1uBu76tDwg="
   },
   "flexibleenginecloud_flexibleengine": {
     "hash": "sha256-yEZ9JiUSqFFbfqzOOD59ZBv4yFCeUBBKlp6aiUqDqiM=",
@@ -435,13 +435,13 @@
     "vendorHash": "sha256-FcxAh8EOvnT8r1GHu0Oj2C5Jgbr2WPwD7/vY4/qIvTA="
   },
   "gitlabhq_gitlab": {
-    "hash": "sha256-gXf3lmFIn1l1LymhcQyn37Oxjywsja3z0CgfyuoJoCQ=",
+    "hash": "sha256-0eaZOeu/+b1OIVeRR0iG8oDYUxRTjGKv2faEgpoBHUQ=",
     "homepage": "https://registry.terraform.io/providers/gitlabhq/gitlab",
     "owner": "gitlabhq",
     "repo": "terraform-provider-gitlab",
-    "rev": "v19.5.0",
+    "rev": "v19.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-kz6uVMpwrTDHGmXGTP2DNV9l6fuXgfYOVbPGhUcC0Q4="
+    "vendorHash": "sha256-onKCR+jABw9wSZ3yKuBlAaMl7AWySQwDOxlMvWicLoI="
   },
   "go-gandi_gandi": {
     "hash": "sha256-fsCtmwyxkXfOtiZG27VEb010jglK35yr4EynnUWlFog=",
@@ -462,22 +462,22 @@
     "vendorHash": "sha256-xl92EeXmhKNEbdCmzfd0p8EVkCjLi2gM47A69IXXAyE="
   },
   "goharbor_harbor": {
-    "hash": "sha256-j1NJzxglO0C8JFp6mx3ZOYiASGFI+wzMXJ0FFzCl1Ho=",
+    "hash": "sha256-3HRz/dugk0byfTCQrXR162epio4DMZqHnsl8MdG7Dkc=",
     "homepage": "https://registry.terraform.io/providers/goharbor/harbor",
     "owner": "goharbor",
     "repo": "terraform-provider-harbor",
-    "rev": "v3.12.5",
+    "rev": "v3.13.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-1fT8kvMvcufCSpXVi/lEygvwPiQK8CMtcODMPMPC+EA="
+    "vendorHash": "sha256-uPJWCDtCOB3g7TEnx0MTMZsba1RxZYBwt/JwUfl9EDE="
   },
   "grafana_grafana": {
-    "hash": "sha256-5sz0OdIGFHlZQJBsMJP4mRUfiQlT+Zn6Hs+OLCwOZKM=",
+    "hash": "sha256-FkBWyNGAtvUTQlH3MU5RzZblXhGLaSxjQfEQU85LUlk=",
     "homepage": "https://registry.terraform.io/providers/grafana/grafana",
     "owner": "grafana",
     "repo": "terraform-provider-grafana",
-    "rev": "v4.53.0",
+    "rev": "v5.3.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-ZtQUTJHwJyxBtotr3nvviUyRz707krr7TuV24C3aw58="
+    "vendorHash": "sha256-vqJnrblYPKC9YSCeAKUfL++BvMizVbMjTa6vdDH8Y/U="
   },
   "gridscale_gridscale": {
     "hash": "sha256-FAKvQ/MEod5Ck0PG4ffQ+gQp6zZ0JDRXPOrOiDpWMls=",
@@ -498,22 +498,22 @@
     "vendorHash": "sha256-nfGvGaNcP6S//nOnXKVsjJrezKxVX+iTiGyN5q4ve78="
   },
   "hashicorp_aws": {
-    "hash": "sha256-AAKr8ntbywmxV5UEdlF8gO/SOkPL0pSbcgDK87RF9/0=",
+    "hash": "sha256-LM+3UT9sYDURoWBnzzjVm/xcgkgentkSGOhOcB/SfCA=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/aws",
     "owner": "hashicorp",
     "repo": "terraform-provider-aws",
-    "rev": "v6.69.1",
+    "rev": "v6.75.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-nv6V/pQ3zGRbSahmy1B8WNxmS/uTcriQ8NBm/KPUNwg="
+    "vendorHash": "sha256-iYTTeHpAtr4OIpeyFpJ+n8Wi9RdIXx20ZlGjHduS/7Q="
   },
   "hashicorp_awscc": {
-    "hash": "sha256-ajN8yW92b8+bH1Gs89JOok+8J/SaL9DCqNLuNCZATfM=",
+    "hash": "sha256-2ifHrxiB28WFCvEadOPV4isNfWi1mtUeO7GWw2kdZaA=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/awscc",
     "owner": "hashicorp",
     "repo": "terraform-provider-awscc",
-    "rev": "v1.109.0",
+    "rev": "v1.112.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-sVGztMlAUKauUPFg1tAGFkRndGnr304A4rT2iumli70="
+    "vendorHash": "sha256-L9N0Fb5CAFeP5tNPYbhe0ZFbWZrhU1o2b1ePLg9KtE0="
   },
   "hashicorp_azuread": {
     "hash": "sha256-dS5MlFTNQ1vMbOK5bW7VgeU+dPLONnN7jTobWMKwtw8=",
@@ -525,11 +525,11 @@
     "vendorHash": null
   },
   "hashicorp_azurerm": {
-    "hash": "sha256-hqcsfjeKDmE5ZwzqLES8SvaXLccWZGjq660Z4j4rHGo=",
+    "hash": "sha256-fOfFh0OqmN/h9gZJL1kWRbmupIoPXlVslMPAvfsGU9E=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
     "owner": "hashicorp",
     "repo": "terraform-provider-azurerm",
-    "rev": "v5.14.0",
+    "rev": "v5.16.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
@@ -570,20 +570,20 @@
     "vendorHash": "sha256-kkCiz73W5RT0Zw+euWD9bnBpe5enVOT4mTJ5daszU4s="
   },
   "hashicorp_google": {
-    "hash": "sha256-VAUcuErqPuZMrC2hZ5lBkOB2JpXH9StM+iNbo1BHrmw=",
+    "hash": "sha256-moZJ4K6zqzgebOVBT5eKkDn4kS56AXzeUSVCo3SJ/+M=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/google",
     "owner": "hashicorp",
     "repo": "terraform-provider-google",
-    "rev": "v8.10.0",
+    "rev": "v8.12.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-ZkQt1RTq+6R2U7blmkr8PIRHtGFE6MllcLVlcfPlFB4="
+    "vendorHash": "sha256-8jhUgo2nNHBYCo6YdGJdnzm8HDEaxqL0mzpYYPvFetw="
   },
   "hashicorp_google-beta": {
-    "hash": "sha256-8GKM/cSXQUgQ3ceLNUaqLnAY7dY1s77fvVtZHs6ggRM=",
+    "hash": "sha256-DExL4Y111OtANP80TFEsTdowvaDemzVTb8QbXvgZeLg=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/google-beta",
     "owner": "hashicorp",
     "repo": "terraform-provider-google-beta",
-    "rev": "v8.11.0",
+    "rev": "v8.12.0",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-uUJXd2GsSE40wWv9y3IaddAr5ildTOedDgHK/cRdrJw="
   },
@@ -606,13 +606,13 @@
     "vendorHash": "sha256-CwAhh3SsTrwuIhlPOZUSumA8uywdXzu6OjikSYgU1iQ="
   },
   "hashicorp_kubernetes": {
-    "hash": "sha256-znUSbGnYMciMwHdMNfUlcNwUKgBhN1Ki8RVJbJ1bi/E=",
+    "hash": "sha256-cA7+FrhjEwg29pX0+rzSFFHb2UuMh4dqacFFf3TV7/o=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/kubernetes",
     "owner": "hashicorp",
     "repo": "terraform-provider-kubernetes",
-    "rev": "v3.5.0",
+    "rev": "v3.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-tANsXJkpMJk82+PQ1gNcIdQlJMuVDSiUvUEUMprmldk="
+    "vendorHash": "sha256-DurUnVseXHAH3YTCF0MzCJJxm4/pDfOCMmdPfCYt6IM="
   },
   "hashicorp_local": {
     "hash": "sha256-oq1Nc03xfoDajrj0CVAO41embDGQ5cKJ8QbUZfaJv/M=",
@@ -651,11 +651,11 @@
     "vendorHash": "sha256-J6zLLrX7/kKrkf00W2hDUYKpNmbrRzrziqb6aFRcO38="
   },
   "hashicorp_tfe": {
-    "hash": "sha256-NjFrMXhPP0fbnB5he9dSn97PGq7yDw2YY6npvLzGtDs=",
+    "hash": "sha256-sIBsRcvmZ8ZDsLtvo/L8Aa7tKV/paMyeox8ok5xrXLs=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/tfe",
     "owner": "hashicorp",
     "repo": "terraform-provider-tfe",
-    "rev": "v0.83.0",
+    "rev": "v0.84.0",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-XNFJSQAJKieL4rutVfRJCYFh9Ibse4i7aUJYUtwjtLI="
   },
@@ -678,13 +678,13 @@
     "vendorHash": "sha256-4iv5WwD1qX7Hq/JLNkFrouAVC3dQ75glJhvVz74CN7E="
   },
   "hashicorp_vault": {
-    "hash": "sha256-kfIulbpyQrUCpCYvUTupqfxRVFl6n+wAJyyq5U4NhFg=",
+    "hash": "sha256-for/3SescuwzKbRWEY4QgfO65gN5FZP9LcLZjecESm4=",
     "homepage": "https://registry.terraform.io/providers/hashicorp/vault",
     "owner": "hashicorp",
     "repo": "terraform-provider-vault",
-    "rev": "v5.13.0",
+    "rev": "v5.14.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-1S21quLvX103K1mq4i0FhKH+cC4vwdJ/oI+embmQHSs="
+    "vendorHash": "sha256-yIDnut00lLwdOwkh6Bt5fHEURKDND/vOv1CjtihXVlM="
   },
   "hashicorp_vsphere": {
     "hash": "sha256-vRO6vxzi4d0hNc0MmQLhN7roONnsjxPBtFt0fyvxWd8=",
@@ -705,31 +705,31 @@
     "vendorHash": null
   },
   "hetznercloud_hcloud": {
-    "hash": "sha256-aniX/TEZyZLE3F5hHWnlp2S+gbvVaNbf2QTcYgkutg8=",
+    "hash": "sha256-9c1RyqZsamvqn4F8+PgUC2STFm09NZKfQHDacRHpIUM=",
     "homepage": "https://registry.terraform.io/providers/hetznercloud/hcloud",
     "owner": "hetznercloud",
     "repo": "terraform-provider-hcloud",
-    "rev": "v1.70.2",
+    "rev": "v1.71.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-BpcXnBC8Li53taP3dt9AlwivQ5nMSaUSgzVj365Lzz8="
+    "vendorHash": "sha256-aKYwWw+vvOOx36z+p6iBveAIywLVMxxGpDlZEupbyvk="
   },
   "huaweicloud_huaweicloud": {
-    "hash": "sha256-GrBhArC5n/qKH5jgQ7LlhdzlD5/axlolBxLMbDomcTk=",
+    "hash": "sha256-gOKsuyZuHdeRjWHWe2RAhYDWJprngJao2wov8q5qS54=",
     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
     "owner": "huaweicloud",
     "repo": "terraform-provider-huaweicloud",
-    "rev": "v1.100.0",
+    "rev": "v1.101.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
   "ibm-cloud_ibm": {
-    "hash": "sha256-NowqN2xcmwhruygkgMw43uqq9xmImr6BaL4oUJLhYog=",
+    "hash": "sha256-TlWhI0VsdDPYqkzS7wL+Jo7caDUKSx3YVQeajxcT5Ug=",
     "homepage": "https://registry.terraform.io/providers/IBM-Cloud/ibm",
     "owner": "IBM-Cloud",
     "repo": "terraform-provider-ibm",
-    "rev": "v2.9.0",
+    "rev": "v2.12.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-LfMzkubFh8PPc8nEqcKe5avV7vtAzsk4JIl6CUmFmCg="
+    "vendorHash": "sha256-eHbvMwgNmu9UfLmy97QHiri8GXVsUnrmQJ72lH+PQd4="
   },
   "icinga_icinga2": {
     "hash": "sha256-Y/Oq0aTzP+oSKPhHiHY9Leal4HJJm7TNDpcdqkUsCmk=",
@@ -786,13 +786,13 @@
     "vendorHash": "sha256-mnKXYT0GfIS+ODzBCS9l4rLF1ugadesmpgdOgj74nLg="
   },
   "jianyuan_sentry": {
-    "hash": "sha256-FimRTFvn/u6FsJFb06iD44GGpb87B9+nVN2muVlFWGc=",
+    "hash": "sha256-O0MCG3sMO71ifpPtboteaWds0mk9pLGFcdL6SH0SRS8=",
     "homepage": "https://registry.terraform.io/providers/jianyuan/sentry",
     "owner": "jianyuan",
     "repo": "terraform-provider-sentry",
-    "rev": "v0.16.0",
+    "rev": "v0.19.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-b+OcjtsnSvyqk4MnIp7yltKJvTYaEhY1M08AtG+Nv9A="
+    "vendorHash": "sha256-voPyYu2GHHp0MmuK4VnxnuohM5t/sGUkcKva8p3BaoI="
   },
   "jkossis_garage": {
     "hash": "sha256-j9rf8ynqPl0JTv/K5ouVBitH41lIRnDiMvulx7OarZE=",
@@ -823,13 +823,13 @@
     "vendorHash": "sha256-UuLHaOEG6jmOAgfdNOtLyUimlAr3g6K8n3Ehu64sKqk="
   },
   "keycloak_keycloak": {
-    "hash": "sha256-JTPFFgJxfZcUnf7LIhfb2u+g+htaqE9eYsyI2Iy7nZo=",
+    "hash": "sha256-YtK+EZAqN6vy04J0TOuXHZMygAIorvw8ou7d2I499zM=",
     "homepage": "https://registry.terraform.io/providers/keycloak/keycloak",
     "owner": "keycloak",
     "repo": "terraform-provider-keycloak",
-    "rev": "v5.10.0",
+    "rev": "v5.12.0",
     "spdx": "Apache-2.0",
-    "vendorHash": "sha256-b9zRbftxrwwX1rzi8LcFY6res8mz2S0AKZ0rN97WRRc="
+    "vendorHash": "sha256-vZt1gZBMkKWy9kzJXWIgomcD49Hs21tyjQjc9xondoE="
   },
   "kreuzwerker_docker": {
     "hash": "sha256-Ox0W6WappTs6WAgPwYq4n5tGOJLuJt2pdUOUrSsk4Qw=",
@@ -841,22 +841,22 @@
     "vendorHash": "sha256-82lhmpRi595EoenTp0zzxC70ci+yFU9l6yi5agLELdE="
   },
   "launchdarkly_launchdarkly": {
-    "hash": "sha256-u8Qy8wnMv08/3ZKOiR7Lq3Nv54pjtPRBf2lbenuLXaA=",
+    "hash": "sha256-q5gaQPT2ik3dRS6kauRG9lG7pk1k0dSRXcQJViLuRSc=",
     "homepage": "https://registry.terraform.io/providers/launchdarkly/launchdarkly",
     "owner": "launchdarkly",
     "repo": "terraform-provider-launchdarkly",
-    "rev": "v3.3.0",
+    "rev": "v3.4.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-m/Yd5rPIFgkY/E3rXWbjcdocMjyex+NWulM/WiXEbIs="
+    "vendorHash": "sha256-xWn4XhRn2sr8v/K25QzD9KVntNwXRoN/aTO8ytnn1d4="
   },
   "linode_linode": {
-    "hash": "sha256-HS0IKVj2TMiLIcdXLItSzzevgT5iaaF4lrpXlxe5hMs=",
+    "hash": "sha256-pII2wqDHCUA+WF2JQ9b2NdmQtk8kdu3ZF9kyJ+gBfg0=",
     "homepage": "https://registry.terraform.io/providers/linode/linode",
     "owner": "linode",
     "repo": "terraform-provider-linode",
-    "rev": "v4.9.0",
+    "rev": "v4.11.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-rglmUmN8Rtmvf8iX83NnZ3Yw3c8ruJmUsTkPmLRacbo="
+    "vendorHash": "sha256-mzTYtnVqwqD//xti7E/5uG+ixa0B/JD72fyzQdaktMg="
   },
   "loafoe_htpasswd": {
     "hash": "sha256-Q67xfKswNncoFDSrJL4AnnIENO26tUxYJiygKwwaaGg=",
@@ -895,22 +895,22 @@
     "vendorHash": "sha256-0Z2V8CyIZEHZFFqTNFnseBbvVenOnpNz9Tlbu7zaPOI="
   },
   "maxlaverse_bitwarden": {
-    "hash": "sha256-wehpWQU5ReiY6kxTf0UktQSTChhhY9B/EexQeeF1BhA=",
+    "hash": "sha256-I7LXgn27urrAqmVVINj83qw2oMZ8MMUMZEDGNXEGKPg=",
     "homepage": "https://registry.terraform.io/providers/maxlaverse/bitwarden",
     "owner": "maxlaverse",
     "repo": "terraform-provider-bitwarden",
-    "rev": "v0.22.0",
+    "rev": "v0.24.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-Tm205h0TFx40McZ/Yb6A1KPaqyv1K782jIlozlJbxkA="
+    "vendorHash": "sha256-Lfon923Fr6ih/1Iwo9kRtDs6Lyfb9stbv767nGCXjyc="
   },
   "metio_migadu": {
-    "hash": "sha256-oJlegaTk7XWjCMIzDUPmh3cRz65EtSNHY0zZST184wM=",
+    "hash": "sha256-Dn9ND46tkSAIVjRx4e3b05Mu4R1gdMJAE8pxZ/Pmiok=",
     "homepage": "https://registry.terraform.io/providers/metio/migadu",
     "owner": "metio",
     "repo": "terraform-provider-migadu",
-    "rev": "2026.10.29",
+    "rev": "2026.12.16",
     "spdx": "0BSD",
-    "vendorHash": "sha256-Z/Z5TvhAigUDxi7zvrgmmuoPwMoztAidFChmHWQ/Vc4="
+    "vendorHash": "sha256-NRo8E4Et0iFXFse8uDikIRJ93S2rF98RSMQIxhKVev8="
   },
   "mongey_kafka": {
     "hash": "sha256-fmanUq9RtjEw6BEjegtYmI3wFXTB7485G35ykW4QtwI=",
@@ -931,13 +931,13 @@
     "vendorHash": "sha256-ulhKT0DaS6gg9Ucz9pqqIg4mxRpGDGz2rN1R0RNuumg="
   },
   "mongodb_mongodbatlas": {
-    "hash": "sha256-QZEs0fHYfBvppJHJ1esqaJQGDUhXGgCZClF0anSKudI=",
+    "hash": "sha256-2VkyC0dIZ1YrrLMna1Q1gfG0Q24N3wW69XGCsJRLv78=",
     "homepage": "https://registry.terraform.io/providers/mongodb/mongodbatlas",
     "owner": "mongodb",
     "repo": "terraform-provider-mongodbatlas",
-    "rev": "v2.21.0",
+    "rev": "v2.23.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-eRwEt4Fd7HfMk/aVJMoRTyvUcNT2jElK1Q/hXFutTBg="
+    "vendorHash": "sha256-g5SXtVTOkSqII7NNSTQB4VOE3zJrpmoNXxzQk7SOl5w="
   },
   "namecheap_namecheap": {
     "hash": "sha256-eV2K3KHTEXEEt1WXwfYfNMK+gLUY0EoHFQg9kLdAI3s=",
@@ -976,13 +976,13 @@
     "vendorHash": "sha256-anDXIahFYXpKQtrKIUeq1WzKdqHssTzcOM79LdUAYPE="
   },
   "newrelic_newrelic": {
-    "hash": "sha256-BssV6o5jK1c3vQcyYUK8y3TRjXJLNpVXk2AGx88q4dU=",
+    "hash": "sha256-di85FAVfb+Q8yoMi1gU0UctTa1VhxB2r80y4bc3lKzA=",
     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
     "owner": "newrelic",
     "repo": "terraform-provider-newrelic",
-    "rev": "v3.101.12",
+    "rev": "v3.104.2",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-8FrnSlwS6udoI8Yjdq2+AshsDqYMUPSJhMGlm6YQrTI="
+    "vendorHash": "sha256-UhzBv3ySjk8iv1kDLxnVfZRRpUW6pV7dVa7PHrnQcD0="
   },
   "ns1-terraform_ns1": {
     "hash": "sha256-6w0r6QXm16h4I4PFj80dJhTDbF4FPMjJalO0TfXGBEA=",
@@ -1012,40 +1012,40 @@
     "vendorHash": null
   },
   "nutanix_nutanix": {
-    "hash": "sha256-V7ykRSHCop34iupHDDNvCASSeRYCcR3uO+yMElFvgLk=",
+    "hash": "sha256-16PP+nlJQ6EOiLPrLet+R9XT1GTl1KyY4+a4RsDbOzw=",
     "homepage": "https://registry.terraform.io/providers/nutanix/nutanix",
     "owner": "nutanix",
     "repo": "terraform-provider-nutanix",
-    "rev": "v2.5.0",
+    "rev": "v2.5.1",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-7TnS1/CuXOpcD65NI8lgyWo9a6vy3Rj46jhNLciftRc="
+    "vendorHash": "sha256-5G2EdBf0IvlgU64nAISdF2EDkDjLR4h7WwQ0YHr0yNU="
   },
   "okta_okta": {
-    "hash": "sha256-zm86Q/PcyHgsaeqvRiyRvVK5OhiTklc43Yl1+w1vzgE=",
+    "hash": "sha256-nBNrjhaSHaSHlMvmfqewOUj/0HyjAMicwW6naJiQDm0=",
     "homepage": "https://registry.terraform.io/providers/okta/okta",
     "owner": "okta",
     "repo": "terraform-provider-okta",
-    "rev": "v7.1.0",
+    "rev": "v8.1.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-9vHNm+oYi1AQngpKYMZsAI9W06ER7KYKg/5w7oc3s8w="
+    "vendorHash": "sha256-s7dhKew97zPtxgZVm0h0wPD/5TtQYkhSRPNTW9XrNiI="
   },
   "opennebula_opennebula": {
-    "hash": "sha256-ClxUDFacloovD4qKumIWEL+QWyb7JD58w2WyFItPFM8=",
+    "hash": "sha256-tJbHK+zXv9Zh246bORvPJINsxh/S3gWLeIPWgRYfnh4=",
     "homepage": "https://registry.terraform.io/providers/OpenNebula/opennebula",
     "owner": "OpenNebula",
     "repo": "terraform-provider-opennebula",
-    "rev": "v1.5.0",
+    "rev": "v1.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-ofzbDmivXgH1i1Gjhpyp0bk3FDs5SnxwoRuNAWyMqyI="
+    "vendorHash": "sha256-9zuipz9XEgeS7Ob/xGlfoBSHW2zBgm5hop0mesk5pRc="
   },
   "opentelekomcloud_opentelekomcloud": {
-    "hash": "sha256-7v/aK97zUJdMw1w7SFdFtyuy+MY9s8LuDbOoFX47M38=",
+    "hash": "sha256-7NObCdD47UZo22AzMaSe/F3VnIMqEA54GBZ1+JKRzHc=",
     "homepage": "https://registry.terraform.io/providers/opentelekomcloud/opentelekomcloud",
     "owner": "opentelekomcloud",
     "repo": "terraform-provider-opentelekomcloud",
-    "rev": "v1.37.12",
+    "rev": "v1.37.16",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-6MEDqosVQhsszI4n4LCzm0ZgUdF33DOziwbHNw9zKbs="
+    "vendorHash": "sha256-5TPJDjONCQvYObx1AtlpHmiqlZhkV81Nx++zDlf22DA="
   },
   "opsgenie_opsgenie": {
     "hash": "sha256-Y67kcg/ovvZc22l1CBz0Mqu7DAIit5F0jQNfQrl2EGI=",
@@ -1057,20 +1057,20 @@
     "vendorHash": null
   },
   "oracle_oci": {
-    "hash": "sha256-A0BInx2TwMKikisf1LML40svAXQb4bKWYT/21iO4wpM=",
+    "hash": "sha256-gOv84QEsU6EvqtjDs6mJLDMzGp8k3XcH0PEtFloTP7M=",
     "homepage": "https://registry.terraform.io/providers/oracle/oci",
     "owner": "oracle",
     "repo": "terraform-provider-oci",
-    "rev": "v9.12.1",
+    "rev": "v10.1.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
   "ovh_ovh": {
-    "hash": "sha256-Qr7IQANWhoAe7InE5bRpVAsS4IaMDYLqRKV1v6VsESU=",
+    "hash": "sha256-VMSN1qI5liMs2oBwtKpzjsJYFchYS4qUHdqI2IxitJs=",
     "homepage": "https://registry.terraform.io/providers/ovh/ovh",
     "owner": "ovh",
     "repo": "terraform-provider-ovh",
-    "rev": "v2.25.0",
+    "rev": "v2.27.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
@@ -1101,6 +1101,15 @@
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-oVTanZpCWs05HwyIKW2ajiBPz1HXOFzBAt5Us+EtTRw="
   },
+  "pocket-id_pocketid": {
+    "hash": "sha256-WG2MmgojOd0FDYtap3KBh8WJv4Wt2ZK1oLmNnMnG5FI=",
+    "homepage": "https://registry.terraform.io/providers/pocket-id/pocketid",
+    "owner": "pocket-id",
+    "repo": "terraform-provider-pocketid",
+    "rev": "v3.1.0",
+    "spdx": "MIT",
+    "vendorHash": "sha256-dX3VW+4k/4A++qU3Z48jKQzxXYZyKZineTdXFNHWyzQ="
+  },
   "poseidon_ct": {
     "hash": "sha256-Y0hBXxd9Ll5DY6hljZlI2QpTM/lWBZomQ47iAHbNuAs=",
     "homepage": "https://registry.terraform.io/providers/poseidon/ct",
@@ -1120,22 +1129,22 @@
     "vendorHash": "sha256-L1wufPa7LPPyOPTL+jFQgiWzJoJYS+fCdw3N0KZqKtc="
   },
   "rancher_rancher2": {
-    "hash": "sha256-nt18dj5M2yh+AFG0KAv3v49OZELF92l8zvtqfJApw/s=",
+    "hash": "sha256-eqLcI6mX+0PQBU+rFjaIGlaevIcQ7DtuEZrprm5MM70=",
     "homepage": "https://registry.terraform.io/providers/rancher/rancher2",
     "owner": "rancher",
     "repo": "terraform-provider-rancher2",
-    "rev": "v15.1.2",
+    "rev": "v15.3.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-6M6jTrukO0VhyZRdYbbICm22upbGyOkUSuHqMLTPcEM="
+    "vendorHash": "sha256-ajQUpLMVI9ni34Vjk+j1bOzzw16wfgy1LoPUIvcy7aE="
   },
   "rootlyhq_rootly": {
-    "hash": "sha256-iipTDUJXJo1i5mbHbdPX9Uuog+dLvI684rTtEcrIwwM=",
+    "hash": "sha256-omYOUHwgxyf7YR/Hm/6KhtxRJh2Ca04QvEvfTSQZlEk=",
     "homepage": "https://registry.terraform.io/providers/rootlyhq/rootly",
     "owner": "rootlyhq",
     "repo": "terraform-provider-rootly",
-    "rev": "v5.27.0",
+    "rev": "v5.32.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-Gia+3GYko8qHMEBiF2Zh6gwSrVRKqqutlMnxPmK4nCs="
+    "vendorHash": "sha256-De/VcoOzg+vS/9rUZiWE+928/allY2OXdBmDi2umJHE="
   },
   "rundeck_rundeck": {
     "hash": "sha256-g8unbz8+UGLiAOJju6E2bLkygvZgHkv173PdMDefmrc=",
@@ -1156,31 +1165,31 @@
     "vendorHash": "sha256-ZD7fCUkHqFcUNUeYNIMMLgfk4UuopPvc34ZNRynq6MY="
   },
   "sap-cloud-infrastructure_sci": {
-    "hash": "sha256-S0E8vZpJaJvch8Riy1hO5ChegTyq0NYdEfjS290h1G4=",
+    "hash": "sha256-0eXjwM3n7y9qphZv4H4v0RDrTPt+EfwC5AiL5EASp3k=",
     "homepage": "https://registry.terraform.io/providers/sap-cloud-infrastructure/sci",
     "owner": "SAP-cloud-infrastructure",
     "repo": "terraform-provider-sci",
-    "rev": "v2.5.0",
+    "rev": "v2.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-22bOJyR+ERVu8eTX3iT838q6mxViGt5Fd6MVFB49JZY="
+    "vendorHash": "sha256-bGbSoFlc6qboa74lIBWG1UiAsQzKDNUVUt3eBhVU1g0="
   },
   "sap_btp": {
-    "hash": "sha256-eCY4ziX9T5YIGRhFF715CCFGuZwLkgS8cfdWHTevIBc=",
+    "hash": "sha256-nvfLuBrIok3Yc5N8lvq4jffbmeo0W0qtzZt9LUp1Dw4=",
     "homepage": "https://registry.terraform.io/providers/SAP/btp",
     "owner": "SAP",
     "repo": "terraform-provider-btp",
-    "rev": "v1.27.0",
+    "rev": "v1.28.1",
     "spdx": "Apache-2.0",
-    "vendorHash": "sha256-1vSryOQ1ndiJLLwlztqNN5cgq3xu0VHddff7Jlp+RKE="
+    "vendorHash": "sha256-NDdyk2lwbHU5BhFg6G1Rk4xL+SiLsjGDUz1cCCm3omo="
   },
   "scaleway_scaleway": {
-    "hash": "sha256-7RxgYxXzz/ozdWQFvwr7eSwBTktcyLLx3i4BKlAgxCE=",
+    "hash": "sha256-XJHn0KPSnLyUAbHFIhe/1YaSbyK15d08jxltyvwZSpE=",
     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
     "owner": "scaleway",
     "repo": "terraform-provider-scaleway",
-    "rev": "v2.92.1",
+    "rev": "v2.95.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-C02qejgYzr9+xw81FHuzOgQaOcS0I2LCtiIO5+eNYRw="
+    "vendorHash": "sha256-qJDTEavzc0XwHlgh5IxpWdQViNajza39z/NByaIYVxQ="
   },
   "scottwinkler_shell": {
     "hash": "sha256-LTWEdXxi13sC09jh+EFZ6pOi1mzuvgBz5vceIkNE/JY=",
@@ -1192,13 +1201,13 @@
     "vendorHash": "sha256-MIO0VHofPtKPtynbvjvEukMNr5NXHgk7BqwIhbc9+u0="
   },
   "selectel_selectel": {
-    "hash": "sha256-VlsskHVEceqQVySvFKAOo8/VPCWna1jjBUWQvy21T/g=",
+    "hash": "sha256-AvK8Id6/09D0MfnTZarXFpUlwtkO2oYW0mnOmjFRk4g=",
     "homepage": "https://registry.terraform.io/providers/selectel/selectel",
     "owner": "selectel",
     "repo": "terraform-provider-selectel",
-    "rev": "v9.7.0",
+    "rev": "v9.11.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-1G2PrcWzwhJwYR0kznoqfk4tbKFbrAQUoRwGo1ug+gQ="
+    "vendorHash": "sha256-Z14RBiZOy+yZzwRgFY7M5OF8b+BGu99RgM1KMs9kLYU="
   },
   "siderolabs_talos": {
     "hash": "sha256-G5ZueJ0bS6PTxn429hKQuKsgFvg8nMk5RZUR72jtj+A=",
@@ -1228,31 +1237,31 @@
     "vendorHash": "sha256-skswuFKhN4FFpIunbom9rM/FVRJVOFb1WwHeAIaEjn8="
   },
   "spacelift-io_spacelift": {
-    "hash": "sha256-SmuSGJNr3aTIfWYWO7RF/jNN74oJDPqMnMUQWea0pp0=",
+    "hash": "sha256-39ZMnPZvjASvTevqcELqiRqSVY4K9tIPDnxW1xlpajk=",
     "homepage": "https://registry.terraform.io/providers/spacelift-io/spacelift",
     "owner": "spacelift-io",
     "repo": "terraform-provider-spacelift",
-    "rev": "v1.60.0",
+    "rev": "v1.62.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-raw9hcAvzBKy8bLbUNM36JZTYYE//r7b3HdZ3qFLtPY="
+    "vendorHash": "sha256-++uwTmDixfseDF6dvfMQOdiavCcty1pqnj4qbMzEDlk="
   },
   "splunk-terraform_signalfx": {
-    "hash": "sha256-IYvDyd1lbhiAQDLWUSt1H7geHaLBbX8xp+uFBrjaK+U=",
+    "hash": "sha256-lfiUVfmC5LrQG1Fu7lyZbjcrsqXXbsZc5vuZkIyBNHg=",
     "homepage": "https://registry.terraform.io/providers/splunk-terraform/signalfx",
     "owner": "splunk-terraform",
     "repo": "terraform-provider-signalfx",
-    "rev": "v9.36.0",
+    "rev": "v9.37.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-UPEnosJe2ud712EZGqPOiZwpTGCh8fvjvr0kQnmcPsk="
+    "vendorHash": "sha256-LuJ48tbTM1kNpmo+OjjVYeyIhnvgSOlC23M7yfSTNrY="
   },
   "spotinst_spotinst": {
-    "hash": "sha256-9sg3PYpEF974qpwDmTwJ/JnJvt1aPCG5VdMZSflpAOs=",
+    "hash": "sha256-XUW+pBTalxkCMdQ6OcrP0euK59EhtKFvWtHxVt35RwE=",
     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
     "owner": "spotinst",
     "repo": "terraform-provider-spotinst",
-    "rev": "v1.241.2",
+    "rev": "v1.244.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-7tnXQGn1USkhnbFwIDRzBA4I6gJQ2ZTzGqzS47307P8="
+    "vendorHash": "sha256-lUtggh36+cXZOLhFlgbLiNMcdZzHela7ygPPG5+h7is="
   },
   "statuscakedev_statuscake": {
     "hash": "sha256-zXBZZA+2uRN2FeGrayq0a4EBk7T+PvlBIwbuxwM7yBc=",
@@ -1264,22 +1273,22 @@
     "vendorHash": "sha256-9M1DsE/FPQK8TG7xCJWbU3HAJCK3p/7lxdzjO1oAfWs="
   },
   "sumologic_sumologic": {
-    "hash": "sha256-aheHl2wtPh5Y5NtzrJEpzv+5+NKD/z92ax8PByWGF74=",
+    "hash": "sha256-Ah+fR8NiG2/Unqivr6HzzhREbbnCC0t3qO7qCSpBl/o=",
     "homepage": "https://registry.terraform.io/providers/SumoLogic/sumologic",
     "owner": "SumoLogic",
     "repo": "terraform-provider-sumologic",
-    "rev": "v3.3.8",
+    "rev": "v3.5.1",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-h3hQfJsyvq6yv/sQAjA+9kPHHrejaF+NyBHFdchLHoA="
+    "vendorHash": "sha256-fqB23TvKmpWs8i7AFT4AdQNUWNVfz1yI9toxiQcpwRo="
   },
   "supabase_supabase": {
-    "hash": "sha256-byjmuRZKVxuJu7kJGAfKgVWOTQaz9w9m/h7HqmJMrAE=",
+    "hash": "sha256-Xl4iKqkUe9MeV1vpjM2Brv7t/cLFspLBQQsDwJMjL5k=",
     "homepage": "https://registry.terraform.io/providers/supabase/supabase",
     "owner": "supabase",
     "repo": "terraform-provider-supabase",
-    "rev": "v1.11.1",
-    "spdx": "MPL-2.0",
-    "vendorHash": "sha256-ZIuZL4RFktH3646w1o2YSFAWEQQsDVQdGINcGpTU04c="
+    "rev": "v1.12.1",
+    "spdx": "MIT",
+    "vendorHash": "sha256-7KFKwA8m/aVa6CyWxO6A6Ld3beG7boJ846HNOLdwl9U="
   },
   "sysdiglabs_sysdig": {
     "hash": "sha256-HTHoMX0pK8j9Uw8K/cxHHRpkMs5vFsCBAxCa1MU1+a8=",
@@ -1291,13 +1300,13 @@
     "vendorHash": "sha256-lknT9bDZKTKn/IY2KIdMj854IMk7cT5U0glKL7wMIa8="
   },
   "tailscale_tailscale": {
-    "hash": "sha256-XuYXf/6pKK7MJazZ1+yelWAbRv8gclkzfmC7PzbXPaY=",
+    "hash": "sha256-x+FzTXkNMncBr2XrYEFDj2RyUqHEXGdbtjQQnRTzMCM=",
     "homepage": "https://registry.terraform.io/providers/tailscale/tailscale",
     "owner": "tailscale",
     "repo": "terraform-provider-tailscale",
-    "rev": "v0.29.3",
+    "rev": "v0.30.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-hXdv+K2nM99L3uVI+tkOvS4HAjzEJEGHBrXEU+QLqpU="
+    "vendorHash": "sha256-kePAihNXyM+Wyl9hQK0sQwaHEAVgS04CsELcXTGFlCk="
   },
   "tasansga_lldap": {
     "hash": "sha256-esRIRh4l3PxRrzx+CPbaf4XhBQTKwPLK+ZU4VlHP7UE=",
@@ -1318,20 +1327,20 @@
     "vendorHash": "sha256-MySaED4kj+F2rYaYu1rpw5qUQFBx9u2Prpn+nqvqqA0="
   },
   "temporalio_temporalcloud": {
-    "hash": "sha256-owlhBCFpLU5Pl+aNVHXP4H04W5mQJu3KltBKi01C6EM=",
+    "hash": "sha256-XA+3oiSymCqXMgQRkqK9iMiRpouji/r7axvHmB/MVfg=",
     "homepage": "https://registry.terraform.io/providers/temporalio/temporalcloud",
     "owner": "temporalio",
     "repo": "terraform-provider-temporalcloud",
-    "rev": "v1.12.0",
+    "rev": "v1.13.0",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-vAq4WDTP4JKjz/5PO0CBeWrkEUaYPGcUuPpE4ZUI+0c="
   },
   "tencentcloudstack_tencentcloud": {
-    "hash": "sha256-pqysSGWUdVoDyp5+14lnTFRFQcBRILJNf6M/h8Bo/kc=",
+    "hash": "sha256-Oyg8EF/WFx+th+aeQQbYu6VDXXH44WS+Jx2XO69JQa0=",
     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
     "owner": "tencentcloudstack",
     "repo": "terraform-provider-tencentcloud",
-    "rev": "v1.83.41",
+    "rev": "v1.83.49",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
@@ -1363,13 +1372,13 @@
     "vendorHash": "sha256-OHCnxqn09NyqsdTCRUJseNAL1DMpvl6Icu3YEzjLgPM="
   },
   "terraform-provider-openstack_openstack": {
-    "hash": "sha256-6TcyPUacJNfGsaevg1DQ+WJrMFvGeo2mmsE2+P3RAZM=",
+    "hash": "sha256-Zfm+YmOU/ky3W8eEjPf2gQPu/r9/28e+NhDFcM+4zQg=",
     "homepage": "https://registry.terraform.io/providers/terraform-provider-openstack/openstack",
     "owner": "terraform-provider-openstack",
     "repo": "terraform-provider-openstack",
-    "rev": "v3.4.0",
+    "rev": "v3.6.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-CcbNooB1AjLbyMkTNmAklqNm6o6FVCBEBiEnD/U5yGU="
+    "vendorHash": "sha256-5Uw0/cZYMk3HiMWOmTI0YcQbzrkg32pXdThGvJv/8v0="
   },
   "terraform-routeros_routeros": {
     "hash": "sha256-zi2/DVrUMlnnUV+P0KeIpHTkA73g6IKs/Yrsob4MoVM=",
@@ -1379,6 +1388,15 @@
     "rev": "v1.99.1",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-8pva3cc8ur/Ojufevdn64dtTxt/Hi+QL928ZRVTIFC4="
+  },
+  "timofurrer_desec": {
+    "hash": "sha256-ko04UMXGzholQhTQ4y/kKp0m+Y94TKPRxDSCZUcmllY=",
+    "homepage": "https://registry.terraform.io/providers/timofurrer/desec",
+    "owner": "timofurrer",
+    "repo": "terraform-provider-desec",
+    "rev": "v0.6.4",
+    "spdx": "MPL-2.0",
+    "vendorHash": "sha256-Qgm97rmsDVz7nxHSoJtUeUkKLBsuJtO8Bz1eNfDgpPw="
   },
   "timohirt_hetznerdns": {
     "hash": "sha256-wmXZ6+5Ex3G2JUdw2is2VIo/X1X0V1Auw5KmYpGllug=",
@@ -1398,59 +1416,50 @@
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-6ivj3olSo9t75jVnow2GvzVGE5JeVtTjWxYDirvSyFc="
   },
-  "trozz_pocketid": {
-    "hash": "sha256-JZAUncvrj42sArGYQP2CSGxU48IBIsrgbzTl8BbrqB4=",
-    "homepage": "https://registry.terraform.io/providers/Trozz/pocketid",
-    "owner": "Trozz",
-    "repo": "terraform-provider-pocketid",
-    "rev": "v2.5.0",
-    "spdx": "MIT",
-    "vendorHash": "sha256-Xro8lh5wNsAyYQrM8zIbzcPPTIGE1x99jA3ZMXZXwyk="
-  },
   "turbot_turbot": {
-    "hash": "sha256-X/+ba4BJLXL+tF4E+OPBwO3LpgwA5Hy6B4UJUUJ4tDM=",
+    "hash": "sha256-LGEIu7um5MnnV3TUv+r656/gc36QSAdTVg6W+nnCq/c=",
     "homepage": "https://registry.terraform.io/providers/turbot/turbot",
     "owner": "turbot",
     "repo": "terraform-provider-turbot",
-    "rev": "v1.14.2",
+    "rev": "v1.15.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
   "ubiquiti-community_unifi": {
-    "hash": "sha256-Sjmg3WIQ9nyKNZllfUKK4zJfdxGABIMx6HLWwiDKuBM=",
+    "hash": "sha256-jt55isdPLLx0ssajzFFoSwu3KT77G262zntY/lWbWCQ=",
     "homepage": "https://registry.terraform.io/providers/ubiquiti-community/unifi",
     "owner": "ubiquiti-community",
     "repo": "terraform-provider-unifi",
-    "rev": "v0.65.0",
+    "rev": "v0.70.1",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-UBxcPzgxYweXQ5x67zzO/lRY9YlHzOo09Hz531WmLuw="
+    "vendorHash": "sha256-jwZGvPNQoSccxOEyhX1Sewq/L3PcOAvcUkccjdWJJB4="
   },
   "ucloud_ucloud": {
-    "hash": "sha256-lZf5K+4t+Uo7vHhrhTliMxVdqwlMOxSHQZwTYvPQsC0=",
+    "hash": "sha256-7ech1zIoOTE9jWPDcTSzxLxNcPBKOXtugjPr5cK2QuE=",
     "homepage": "https://registry.terraform.io/providers/ucloud/ucloud",
     "owner": "ucloud",
     "repo": "terraform-provider-ucloud",
-    "rev": "v1.50.0",
+    "rev": "v1.54.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
   "vancluever_acme": {
-    "hash": "sha256-3lJmTJCOREqiEUCjEvZv8GmoO+i33uRfgd2z+aRp4zw=",
+    "hash": "sha256-CO3yGag4xNtYybTfhZzWq9/0WrbamsEgWKOus2vlglE=",
     "homepage": "https://registry.terraform.io/providers/vancluever/acme",
     "owner": "vancluever",
     "repo": "terraform-provider-acme",
-    "rev": "v3.3.0",
+    "rev": "v3.8.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-YfTEKgFb2Rwm7QhIhkQKcXUhQ64OU85U5PEht4NKEko="
+    "vendorHash": "sha256-OxUvxaT5oUr8ebWoXnPe0ByPhROPQFjxMZ13wkIo4O8="
   },
   "venafi_venafi": {
-    "hash": "sha256-tCjeApdanKPNEy7snb6QJoCvwjpNa2fdDryoD+7wn8Y=",
+    "hash": "sha256-Z1qp45xnm/rfg4EemufRAwF9cEmPBztOYY45XdiANTg=",
     "homepage": "https://registry.terraform.io/providers/Venafi/venafi",
     "owner": "Venafi",
     "repo": "terraform-provider-venafi",
-    "rev": "v0.24.1",
+    "rev": "v0.25.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-MXkMUXhE5oUIni9nlZgyN5rXCUl52NmYqMwAnvXpBBo="
+    "vendorHash": "sha256-aLHaR0Fx5cHh1w6MJuadrvdGwq8wyZ9qqE+Ehg2Mb4M="
   },
   "vinyldns_vinyldns": {
     "hash": "sha256-/M+HFMDeKpIzzdn04TkMxriVeE6vvORRiqonxF38B9Q=",
@@ -1462,13 +1471,13 @@
     "vendorHash": "sha256-G3OCHFeCUCN5YUusxGNx+xnbpYoA2F+uGdpEn70ExN8="
   },
   "vmware_avi": {
-    "hash": "sha256-sAFsfIj85LJG2AF881IMU44I79XblvKJ7vu2c2qzAuk=",
+    "hash": "sha256-EYfg7TprHObxAbGUMiLBmJW1smb6m5m3s/pf2WDEzpM=",
     "homepage": "https://registry.terraform.io/providers/vmware/avi",
     "owner": "vmware",
     "repo": "terraform-provider-avi",
-    "rev": "v32.1.4",
+    "rev": "v32.1.5",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-u1NOX26qpYVp9fGIjfL8hEap5zwAzZppEhXnytYh7Fo="
+    "vendorHash": "sha256-cDUJxt8LIR331AijhtLtOObvKhHTOJGjwR7QwUJNLYU="
   },
   "vmware_vcd": {
     "hash": "sha256-/o1bINYaSJXqFkda3N2iRwno2QVCE+KaLLGjvlllMEw=",
@@ -1489,13 +1498,13 @@
     "vendorHash": "sha256-fbFpENa1/8Qs6RnTUMi0LDATho8+WuKhj4i8S/dG3Yg="
   },
   "vultr_vultr": {
-    "hash": "sha256-uYiPNKZARvxqiJOkOACFLopnZuu/sHQVy+Aa5O0MqkA=",
+    "hash": "sha256-wc53qXz/DMC8n39I9XOI70nnh4/Kd2CJSUyZ00UG0Mo=",
     "homepage": "https://registry.terraform.io/providers/vultr/vultr",
     "owner": "vultr",
     "repo": "terraform-provider-vultr",
-    "rev": "v2.33.2",
+    "rev": "v2.34.1",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-0/XG+J6k24B761pkwA+gICHwljNGenbLQjjD84qOv3A="
+    "vendorHash": "sha256-7k/J0fwGrzmuRdeh2opJZESi78S0us3aoYO5arNi9sQ="
   },
   "wgebis_mailgun": {
     "hash": "sha256-cz+KSvlm1mFe+NXn4IhiWYWT0/U+UAAA8SCNJgXvIKc=",

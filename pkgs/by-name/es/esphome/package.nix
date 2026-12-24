@@ -4,6 +4,7 @@
   python3Packages,
   fetchFromGitHub,
   installShellFiles,
+  bashNonInteractive,
   platformio,
   platformio-core,
   esptool,
@@ -15,23 +16,18 @@
 }:
 
 let
-  python = python3Packages.python.override {
-    self = python;
-    packageOverrides = self: super: {
-      paho-mqtt = self.paho-mqtt_1;
-    };
-  };
+  python = python3Packages.python;
 in
-python.pkgs.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "esphome";
-  version = "2026.10.2";
+  version = "2026.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "esphome";
     tag = finalAttrs.version;
-    hash = "sha256-DMz0dy8mYUglNP036EwVfPr6A0gIoA/YAk80+hhAwfM=";
+    hash = "sha256-lCM/ENlw7ti8j0NgpowTOXdKS6liehWdOk6tz24F6UQ=";
   };
 
   patches = [
@@ -63,7 +59,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==84.0.0" "setuptools" \
+      --replace-fail "setuptools==84.2.1" "setuptools" \
       --replace-fail "wheel>=0.43,<0.49" "wheel"
   '';
 
@@ -106,6 +102,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     # platformio is used in esphome/platformio_api.py
     # esptool is used in esphome/__main__.py
     # git is used in esphome/git.py
+    # sh is used by ninja, which nixpkgs patches to look up in PATH (see https://github.com/NixOS/nixpkgs/pull/432064)
     "--prefix"
     "PATH"
     ":"
@@ -113,6 +110,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       platformio
       esptool
       git
+      bashNonInteractive
     ])
 
     # The dashboard requires esphome to be importable
@@ -180,15 +178,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     "tests/unit_tests/test_platformio_toolchain.py::test_run_platformio_cli_does_not_set_pythonexepath_without_strip"
     "tests/unit_tests/test_platformio_toolchain.py::test_run_platformio_cli_sets_environment_variables"
     "tests/unit_tests/test_platformio_toolchain.py::test_run_platformio_cli_strips_win_long_path_prefix"
-    #  attempts to download a remote asset from github
-    "tests/component_tests/lvgl/test_list_outside_block.py::test_dynamic_widget_creates_correctly"
-    "tests/component_tests/lvgl/test_list_outside_block.py::test_dynamic_widget_type_use_define_is_registered"
-    "tests/component_tests/lvgl/test_list_outside_block.py::test_dynamic_widget_style_use_defines_are_registered"
     # platformio builds; requires networking for dependency resolution
     "tests/integration"
-    # tries to dynamically patch platformio module
-    "tests/unit_tests/test_writer.py"
-    "tests/unit_tests/test_espidf_component.py"
     # depends on yamlrocks, which is not packaged in nixpkgs
     "tests/script/test_sync_dependency_versions.py"
     # expects PYTHONPATH to be set up in a very specific way
@@ -197,6 +188,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     "tests/unit_tests/test_main.py::test_upload_using_esptool_arduino_toolchain"
     # we are not always on apple silicon
     "tests/unit_tests/test_platformio_pch_script.py::test_pch_script_gcc10_wrapper_on_apple_silicon"
+    # venv cannot be created
+    "tests/script/test_setup.py::test_environment_ready_against_real_interpreter"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # OSError: No username set in the environment

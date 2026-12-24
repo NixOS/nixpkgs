@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "mozcdic-ut-place-names";
-  version = "0-unstable-2026-10-02";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "utuhiro78";
     repo = "mozcdic-ut-place-names";
-    rev = "98cf8e9d7731695a52e5bc72ed633933c71d1913";
-    hash = "sha256-NIeV5iSTSJE867VqtUlcbyegMHpszFuZwOkHQlhJdhM=";
+    rev = "e2383cdb232f5624db02be8f445f4f63f95ecc43";
+    hash = "sha256-PZGQgO3Mnq0bQxDuss+2GqTl+AS8BU35GAbr5mA1xhU=";
   };
 
   installPhase = ''

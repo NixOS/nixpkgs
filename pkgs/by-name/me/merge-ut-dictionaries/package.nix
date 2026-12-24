@@ -8,13 +8,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "merge-ut-dictionaries";
-  version = "0-unstable-2026-10-03";
+  version = "0-unstable-2026-10-16";
 
   src = fetchFromGitHub {
     owner = "utuhiro78";
     repo = "merge-ut-dictionaries";
-    rev = "6239884099ddc0c4d5bb1453b20441121d20593e";
-    hash = "sha256-w8cOhDho/ayFb0bG2cRCeFZknRi6YSI7qm2+n6mnPB0=";
+    rev = "640844881690e877d0e54dff024edb8ec7b77290";
+    hash = "sha256-8rtAInqEy8vY3jxqf/J0yA7Ox4YbSvd4WDIL/bzOoDs=";
   };
 
   patches = [

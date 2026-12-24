@@ -22,13 +22,13 @@ let
   pnpm = pnpm_11;
 
   pname = "backrest";
-  version = "1.14.1";
+  version = "1.15.1";
 
   src = fetchFromGitHub {
     owner = "garethgeorge";
     repo = "backrest";
     tag = "v${version}";
-    hash = "sha256-RxjPjvnKy8UM1OXRklJF/HSZ6FMiHWYQBsZ6owMJMF0=";
+    hash = "sha256-a4WfyAiTXLeFm2exOfv7kBCasqm7qGvoida+1l9L+n0=";
     leaveDotGit = true;
     postFetch = ''
       cd "$out"
@@ -62,7 +62,7 @@ let
       inherit pnpm;
       sourceRoot = "${finalAttrs.src.name}/webui";
       fetcherVersion = 4;
-      hash = "sha256-y6NYFPepibiTuvPMwyc5cN3TwAc2W7RtPbCmzWDozNQ=";
+      hash = "sha256-ml6IRGtsXWczExOj8n/J1G44a3X0LbUpOptZkS9jtrg=";
     };
 
     postPatch = ''
@@ -98,15 +98,6 @@ buildGoModule (finalAttrs: {
 
   __structuredAttrs = true;
 
-  patches = [
-    # https://github.com/garethgeorge/backrest/pull/1293
-    ./0001-fix-rm-deprecated-import-github.com-ncruces-go-sqlit.patch
-    # https://github.com/garethgeorge/backrest/pull/1294
-    ./0002-fix-exit-after-printing-version.patch
-    # https://github.com/garethgeorge/backrest/pull/1295
-    ./0003-fix-quit-tray-on-graceful-shutdown.patch
-  ];
-
   postPatch = ''
     sed -i -e \
       '/func installRestic(targetPath string) error {/a\
@@ -115,7 +106,7 @@ buildGoModule (finalAttrs: {
   '';
 
   proxyVendor = true;
-  vendorHash = "sha256-yadRulgtcDPthWLeTydcMol/vwriflKvDu7zgoehZCM=";
+  vendorHash = "sha256-b87O6sTBDBvIazF25C6hC+3JAwUOlrWDntk4AYtmZp8=";
 
   subPackages = [ "cmd/backrest" ];
 

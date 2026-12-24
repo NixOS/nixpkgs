@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyswitchbot";
-  version = "3.8.1";
+  version = "3.8.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sblibs";
     repo = "pySwitchbot";
     tag = finalAttrs.version;
-    hash = "sha256-DjB7vYFwZNfvz0HQRiPBA7et1ohAflBvbDogL3ns8jA=";
+    hash = "sha256-llBshVYlIjp6zB1nxHyLOxyMjEOlThlVmo5tUpWg1HY=";
   };
 
   build-system = [ poetry-core ];

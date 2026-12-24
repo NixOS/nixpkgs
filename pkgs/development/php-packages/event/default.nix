@@ -9,8 +9,8 @@
 buildPecl {
   pname = "event";
 
-  version = "3.2.0";
-  sha256 = "sha256-+z1OPJ/ceRJSdPK0ZGFJKSPt7GtIntcHeXP35l9B3Bw=";
+  version = "4.0.2";
+  sha256 = "sha256-dnclj13DJHUrMQzXw8X2S682tJqJcIJHv+Cj0yGLAGk=";
 
   configureFlags = [
     "--with-event-libevent-dir=${libevent.dev}"

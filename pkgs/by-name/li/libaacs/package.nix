@@ -29,9 +29,16 @@ stdenv.mkDerivation (finalAttrs: {
     libgpg-error
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     bison
     flex
+  ];
+
+  configureFlags = [
+    "--with-libgcrypt-prefix=${lib.getDev libgcrypt}"
+    "--with-libgpg-error-prefix=${lib.getDev libgpg-error}"
   ];
 
   meta = {

@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpxsee";
-  version = "16.19";
+  version = "16.21";
 
   src = fetchFromGitHub {
     owner = "tumic0";
     repo = "GPXSee";
     tag = finalAttrs.version;
-    hash = "sha256-eIDhzLBC2mpVjnZYtwfY+oZi4lp8MAbHb3xB2YYGCo4=";
+    hash = "sha256-HuPoY0jJKSqBiHdNr73Hy0nqf2TpS/rF/gBBvs14yFA=";
   };
 
   buildInputs = [

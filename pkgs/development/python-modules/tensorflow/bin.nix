@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchurl,
+  pythonAtLeast,
 
   # buildInputs
   llvmPackages,
@@ -30,8 +31,6 @@
   termcolor,
   typing-extensions,
   wrapt,
-  isPy3k,
-  mock,
 
   config,
   cudaSupport ? config.cudaSupport,
@@ -52,8 +51,14 @@ let
 
   isCudaJetson = cudaSupport && cudaPackages.flags.isJetsonBuild;
 
-  pyVerNoDot = lib.strings.stringAsChars (x: lib.optionalString (x != ".") x) python.pythonVersion;
-  cuda = lib.optionalString cudaSupport (if isCudaJetson then "_jetson" else "_gpu");
+  # Free-threaded interpreters need cp3XXt wheels, which upstream does not provide
+  pyVerNoDot =
+    lib.replaceStrings [ "." ] [ "" ] python.pythonVersion
+    + lib.optionalString python.isFreeThreaded "t";
+  # The wheels dlopen CUDA libraries of a specific major version
+  cuda = lib.optionalString cudaSupport (
+    if isCudaJetson then "_jetson" else "_cuda${cudaPackages.cudaMajorVersion}"
+  );
   key = "${stdenv.system}_${pyVerNoDot}${cuda}";
 in
 buildPythonPackage (finalAttrs: {
@@ -80,6 +85,10 @@ buildPythonPackage (finalAttrs: {
   pythonRemoveDeps = [
     "libclang"
     "keras"
+  ]
+  # google-pasta is broken on python>=3.14 and only used by the tf_upgrade_v2 migration tool
+  ++ lib.optionals (pythonAtLeast "3.14") [
+    "google_pasta"
   ];
   pythonRelaxDeps = [
     "h5py"
@@ -89,7 +98,6 @@ buildPythonPackage (finalAttrs: {
     astunparse
     flatbuffers
     gast
-    google-pasta
     grpcio
     h5py
     clang
@@ -105,13 +113,19 @@ buildPythonPackage (finalAttrs: {
     typing-extensions
     wrapt
   ]
-  ++ lib.optional (!isPy3k) mock;
+  ++ lib.optionals (!pythonAtLeast "3.14") [
+    google-pasta
+  ];
 
-  # Don't set RTLD_GLOBAL by removing file only meant to ship in static builds.
-  # https://github.com/tensorflow/tensorflow/commit/5720ab7845de0b2a2e2f5fdf547d2515d39a20b9
-  postInstall = ''
-    rm $out/${python.sitePackages}/tensorflow/python/pywrap_dlopen_global_flags.py
-  '';
+  postInstall =
+    # This is a wrapper around `tensorboard.main` which collides with the actual `tensorboard` package
+    ''
+      rm $out/bin/tensorboard
+    ''
+    # Requires google-pasta, which is broken on python>=3.14
+    + lib.optionalString (pythonAtLeast "3.14") ''
+      rm $out/bin/tf_upgrade_v2
+    '';
 
   preConfigure = ''
     unset SOURCE_DATE_EPOCH
@@ -130,25 +144,26 @@ buildPythonPackage (finalAttrs: {
   '';
 
   postFixup =
-    # When using the cpu-only wheel, the final package will be named `tensorflow_cpu`.
-    # Then, in each package requiring `tensorflow`, our pythonRuntimeDepsCheck will fail with:
-    # importlib.metadata.PackageNotFoundError: No package metadata was found for tensorflow
-    # Hence, we manually rename the package to `tensorflow`.
-    lib.optionalString ((builtins.match ".*tensorflow_cpu.*" finalAttrs.src.url) != null) ''
+    let
+      distName = lib.head (lib.splitString "-" (baseNameOf finalAttrs.src.url));
+    in
+    # The cpu-only and CUDA 13 wheels are named `tensorflow_cpu` and `tensorflow_cuda13`.
+    # Rename them to `tensorflow`, as expected by the pythonRuntimeDepsCheck of dependent packages.
+    lib.optionalString (distName != "tensorflow") ''
       (
         cd $out/${python.sitePackages}
 
         dest="tensorflow-${finalAttrs.version}.dist-info"
 
-        mv tensorflow_cpu-${finalAttrs.version}.dist-info "$dest"
+        mv ${distName}-${finalAttrs.version}.dist-info "$dest"
 
         (
           cd "$dest"
 
           substituteInPlace METADATA \
-            --replace-fail "tensorflow_cpu" "tensorflow"
+            --replace-fail "${distName}" "tensorflow"
           substituteInPlace RECORD \
-            --replace-fail "tensorflow_cpu" "tensorflow"
+            --replace-fail "${distName}" "tensorflow"
         )
       )
     ''

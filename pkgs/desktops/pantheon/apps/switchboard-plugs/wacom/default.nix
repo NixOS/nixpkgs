@@ -16,19 +16,17 @@
   libgudev,
   libwacom,
   switchboard,
-  libxi,
-  libx11,
 }:
 
 stdenv.mkDerivation rec {
   pname = "switchboard-plug-wacom";
-  version = "8.0.2";
+  version = "9.0.0";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "settings-wacom";
     tag = version;
-    hash = "sha256-LA3sOY5ENaSO99AMLAqPryEfyPsKwcatzZoGOhbvCJY=";
+    hash = "sha256-6qax5TPXoC6SZBNw6Q3a1NjnnTpmJjDic/DzjtBQPz4=";
   };
 
   nativeBuildInputs = [
@@ -48,8 +46,6 @@ stdenv.mkDerivation rec {
     libgudev
     libwacom
     switchboard
-    libx11
-    libxi
   ];
 
   passthru = {

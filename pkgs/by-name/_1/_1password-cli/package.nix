@@ -24,13 +24,13 @@ let
     if extension == "zip" then fetchzip args else fetchurl args;
 
   pname = "1password-cli";
-  version = "2.42.0";
+  version = "2.44.0";
   sources = {
-    aarch64-linux = fetch "linux_arm64" "sha256-h6sqoglGsuOo10Mm78SRqHkF9wOqaZWuGoqeKPo/MLw=" "zip";
-    i686-linux = fetch "linux_386" "sha256-C8aPVnFBR5TwtJNFCzXshMg5yqLF40KlJ/vuXgGaBW0=" "zip";
-    x86_64-linux = fetch "linux_amd64" "sha256-RDKl3j74wA4PHjQdXWXfesAVL/C8Vuv9bkfeYCGfGEA=" "zip";
+    aarch64-linux = fetch "linux_arm64" "sha256-OfOC3xGT99UGzXrN1yP4Qk46Wp6a1fp9YlMlglUcV+I=" "zip";
+    i686-linux = fetch "linux_386" "sha256-SYL4eo7eg3DRuGzhlo1T3Uht2bX0ArF5i6hykoPgdaQ=" "zip";
+    x86_64-linux = fetch "linux_amd64" "sha256-D8G8+2TH785JZ0GXLrr+QqO0r/X3Qgt1PKv1kEQl6Es=" "zip";
     aarch64-darwin =
-      fetch "apple_universal" "sha256-gGfcsNLfn2B57i6BXv744fkXpcS18SOtEbPtlK7JGfk="
+      fetch "apple_universal" "sha256-O+0PmcDcK6fZlc8JfdiImz9WCe/vsbERMAvouDYBp1w="
         "pkg";
   };
   platforms = builtins.attrNames sources;

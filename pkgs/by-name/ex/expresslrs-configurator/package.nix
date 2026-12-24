@@ -8,6 +8,7 @@
   electron,
   asar,
   git,
+  python3,
 }:
 
 let
@@ -65,7 +66,12 @@ stdenv.mkDerivation {
 
     makeWrapper '${lib.getExe electron}' "$out/bin/${pname}" \
       --add-flags "$out/${resourcesPath}/app.asar" \
-      --prefix PATH : ${lib.makeBinPath [ git ]} \
+      --prefix PATH : ${
+        lib.makeBinPath [
+          git
+          python3
+        ]
+      } \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ (lib.getLib stdenv.cc.cc) ]} \
       --set ELECTRON_OVERRIDE_DIST_PATH "${electron}/lib/electron" \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto}}"

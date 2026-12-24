@@ -9,14 +9,12 @@
 
   aws-lc,
   bzip2,
-  foundationdb,
   pkg-config,
   rocksdb_11_8,
   rust-jemalloc-sys-unprefixed,
   sqlite,
   zstd,
 
-  withFoundationdb ? false,
   stalwartEnterprise ? false,
 }:
 let
@@ -24,7 +22,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
-  version = "1.1.1";
+  version = "1.3.1";
 
   __structuredAttrs = true;
 
@@ -32,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "stalwartlabs";
     repo = "stalwart";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qspkVWx2myrPzctMRrPse3m1tniRe5L7+cAOr8avML8=";
+    hash = "sha256-FTjwADmT/qzSVoCoWCrRk7vMAxudMrtwxrmqyjivQO4=";
   };
 
-  cargoHash = "sha256-Wdqv6GAsQZNlt6xdiM/iEyP8WBYK26z0d3fA7iedVoU=";
+  cargoHash = "sha256-3iakyzAJCv0u/iBrS28kM95noTV7mX/faURMgWONx90=";
 
   env = {
     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
@@ -66,30 +64,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rust-jemalloc-sys-unprefixed
     sqlite
     zstd
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isLinux && withFoundationdb) [ foundationdb ];
+  ];
 
-  # Issue: https://github.com/stalwartlabs/stalwart/issues/1104
+  # https://github.com/stalwartlabs/stalwart/blob/v1.2.2/.github/workflows/ci.yml#L360
   buildNoDefaultFeatures = true;
   buildFeatures = [
     "sqlite"
     "postgres"
     "mysql"
     "rocks"
+    "foundationdb"
     "s3"
     "redis"
+    "keep"
     "azure"
     "nats"
-    "keep"
+    "exchange"
   ]
-  ++ lib.optionals withFoundationdb [ "foundationdb" ]
   ++ lib.optionals stalwartEnterprise [ "enterprise" ];
 
   cargoBuildFlags = [
     "-p"
     "stalwart"
   ];
-  cargoTestFlags = finalAttrs.cargoBuildFlags;
 
   # Since 0.16.27 -> 1.0.0, tests have been deleted from upstream and only accessible in a private repository [1].
   # Therefore, removing all code related to setting up test infra to clean up module, and disable doCheck.

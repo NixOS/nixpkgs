@@ -82,7 +82,6 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "godsvg";
     maintainers = with lib.maintainers; [
       mochienya
-      CodeF53
     ];
   };
 })

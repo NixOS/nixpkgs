@@ -2,7 +2,7 @@
   lib,
   aws-lc,
   buildPythonPackage,
-  fetchFromGitHub,
+  fetchPypi,
   pkg-config,
   rustPlatform,
 
@@ -16,23 +16,21 @@ buildPythonPackage (finalAttrs: {
   version = "0.47.12";
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "apache";
-    repo = "opendal";
-    # Upstream bundles releases in a single OpenDAL monorepo. Bindings get
-    # separate version. Details: https://github.com/NixOS/nixpkgs/issues/567427
-    tag = "v0.59.5";
-    hash = "sha256-8Agx4CbP5IOV+j8J8EgVPOqmyu4WnCahrGlufe231kU=";
+  src = fetchPypi {
+    inherit (finalAttrs) pname version;
+    hash = "sha256-VD+lhXhYASu7V8C6hzQgnUo+UxWZypdu4j3GCSDfzZU=";
   };
 
-  sourceRoot = "${finalAttrs.src.name}/bindings/python";
+  cargoRoot = "bindings/python";
 
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
-
-  cargoDeps = rustPlatform.importCargoLock {
-    lockFile = ./Cargo.lock;
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      cargoRoot
+      ;
+    hash = "sha256-Lg6drXQLgmVKODmnK2FPaXLCoHtySx3ayfYhl8pEU38=";
   };
 
   env = {
@@ -49,6 +47,10 @@ buildPythonPackage (finalAttrs: {
   buildInputs = [ aws-lc ];
 
   pythonImportsCheck = [ "opendal" ];
+
+  preCheck = ''
+    cd bindings/python
+  '';
 
   nativeCheckInputs = [
     pytest-asyncio

@@ -13,7 +13,7 @@
   pytest-cov-stub,
   pytest-forked,
   pytest-services,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   python-memcached,
   pythonAtLeast,
   requests-toolbelt,
@@ -55,7 +55,7 @@ buildPythonPackage rec {
     pytest-cov-stub
     pytest-forked
     pytest-services
-    pytestCheckHook
+    pytest9_1CheckHook
     requests-toolbelt
   ];
 
@@ -98,7 +98,12 @@ buildPythonPackage rec {
     "test_1_Ram_Concurrency"
     "test_2_File_Concurrency"
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "test_block" ];
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "test_block"
+    # Upstream: "unstable on slow envs like macOS"
+    # https://github.com/cherrypy/cherrypy/commit/0f07a88b7f3357270717cbf1be4c01df05320404
+    "test_0_Session"
+  ];
 
   disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
     "cherrypy/test/test_config_server.py"

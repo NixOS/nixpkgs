@@ -9,7 +9,9 @@
 
 buildGoModule (finalAttrs: {
   pname = "obfs4";
-  version = "0.10.0";
+  version = "0.10.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitLab {
     domain = "gitlab.torproject.org";
@@ -19,10 +21,10 @@ buildGoModule (finalAttrs: {
     # will collide with lyrebird Gtk3 program.
     repo = "lyrebird";
     tag = finalAttrs.version;
-    hash = "sha256-E8rGC2vAc40tkKxa2+sgFcuEFGkhDpnXNkqFwDpy3Mw=";
+    hash = "sha256-wgzsARswVUhk75UZeOSu3Lr2LuHqncyFRi3Tbtbrcv0=";
   };
 
-  vendorHash = "sha256-deeA38W+0ffSy4mtRRe+NtirCaLGHfOVjkFH5YTmzus=";
+  vendorHash = "sha256-vdUOM0KFGzkGKt1dMF+IDqYi8jDvUNc6inDFoloAffY=";
 
   ldflags = [
     "-s"

@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hyperrogue";
-  version = "13.1p";
+  version = "13.1q";
 
   src = fetchFromGitHub {
     owner = "zenorogue";
     repo = "hyperrogue";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-Wfyak/mSgaN71H8WOy6r8DvVP7JJhRaXGfPejzGWl+U=";
+    sha256 = "sha256-tTYgo9R0psasfW8LH5wJ1hZUFsSSWR2+s+/4npNDJzI=";
   };
 
   env = {

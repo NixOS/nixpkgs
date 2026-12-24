@@ -207,14 +207,14 @@ let
           with subtest("Create the Clevis secret with Tang"):
                installer.systemctl("start network-online.target")
                installer.wait_for_unit("network-online.target")
-               installer.succeed('echo -n password | clevis encrypt sss \'{"t": 2, "pins": {"tpm2": {}, "tang": {"url": "http://192.168.1.2"}}}\' -y > /mnt/etc/nixos/clevis-secret.jwe')''
+               installer.succeed('echo -n password | clevis encrypt sss \'{"t": 2, "pins": {"tpm2": {"pcr_ids": "0"}, "tang": {"url": "http://192.168.1.2"}}}\' -y > /mnt/etc/nixos/clevis-secret.jwe')''
       }
 
       ${optionalString clevisAskpassTest ''
         with subtest("Bind Clevis to LUKS header"):
              installer.systemctl("start network-online.target")
              installer.wait_for_unit("network-online.target")
-             installer.succeed("echo -n password | clevis luks bind -y -k - -d /dev/vda3 sss '{\"t\": 2, \"pins\": {\"tpm2\": {}, \"tang\": {\"url\": \"http://192.168.1.2\"}}}'")
+             installer.succeed("echo -n password | clevis luks bind -y -k - -d /dev/vda3 sss '{\"t\": 2, \"pins\": {\"tpm2\": {\"pcr_ids\": \"0\"}, \"tang\": {\"url\": \"http://192.168.1.2\"}}}'")
       ''}
 
       ${optionalString clevisFallbackTest ''
@@ -738,7 +738,7 @@ let
                   brotli.lib
                   desktop-file-utils
                   docbook5
-                  docbook_xsl_ns
+                  docbook-xsl-ns
                   hello
                   kbd.dev
                   kmod.dev
@@ -747,7 +747,7 @@ let
                   libxml2.bin
                   libxslt.bin
                   nixos-artwork.wallpapers.simple-dark-gray-bottom
-                  nixos-rebuild-ng
+                  nixos-rebuild
                   ntp
                   perlPackages.ConfigIniFiles
                   perlPackages.FileSlurp
@@ -909,9 +909,9 @@ let
     createPartitions = ''
       installer.succeed(
           "flock /dev/vda parted --script /dev/vda -- mklabel gpt"
-          + " mkpart ESP fat32 1M 100MiB"  # /boot
+          + " mkpart ESP fat32 1M 256MiB"  # /boot
           + " set 1 boot on"
-          + " mkpart primary linux-swap 100MiB 1024MiB"
+          + " mkpart primary linux-swap 256MiB 1024MiB"
           + " mkpart primary ext4 1024MiB -1MiB",  # /
           "udevadm settle",
           "mkswap /dev/vda2 -L swap",
@@ -1073,7 +1073,7 @@ let
           "udevadm settle")
       '';
       postBootCommands = optionalString fallback ''
-        target.wait_for_text("Please enter")
+        target.wait_for_console_text("Please enter passphrase")
         target.send_chars("password\n")
       '';
     };

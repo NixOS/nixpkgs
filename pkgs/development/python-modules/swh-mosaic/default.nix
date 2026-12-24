@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "swh-mosaic";
-  version = "0.7.0";
+  version = "0.8.3";
   pyproject = true;
 
   src = fetchFromGitLab {
@@ -27,12 +27,12 @@ buildPythonPackage (finalAttrs: {
     owner = "devel";
     repo = "swh-mosaic";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1zHImrEnSIChC0eL+e89xbAnOTbaKLf18aTaXWfu9BI=";
+    hash = "sha256-bj12eJ46YwPoyrUIyX6JkjBE0QeL/q+eRN7KERDAatY=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-7klHrx6N2h9egiLdSVki6i5GBPn7wMXrw3YbndreHbQ=";
+    hash = "sha256-Rc9TLY6f/Io+VlnTWnWVnsphneyv3diSIKjEKBYcm2s=";
   };
 
   build-system = [

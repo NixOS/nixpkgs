@@ -7,14 +7,14 @@
 
 buildGo127Module (finalAttrs: {
   pname = "tempo";
-  version = "3.1.1";
+  version = "3.1.2";
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "tempo";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-p6EtNjQHM0U+fkyIL4OC5ZYrn5Md9SvQV9gPQWq4+ik=";
+    hash = "sha256-5GoV4d8pIVm2EVDJ74vGPWhL4QCFLXwFpiXbQ1Osb/c=";
   };
 
   vendorHash = null;

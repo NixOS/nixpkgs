@@ -31,13 +31,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "splayer-next";
-  version = "1.2.0";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "SPlayer-Dev";
     repo = "SPlayer-Next";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0t16eXRb0B1We6m8Ks1+uPgD1mW19HztChEgq1oap1Q=";
+    hash = "sha256-oz48LLl+4PELTETjWiks7ezt8k2mOu++mqTRowjl+mo=";
     leaveDotGit = true;
     postFetch = ''
       cd "$out"
@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-LA1B96BjvaTHKFI1IxkNfnFAy2D9DgmRjKAegWkJtIw=";
+    hash = "sha256-2DjY+TM99LU6/FVYdeyo1gRoikc7AW50EHqo5Ij1UU4=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
       version
       src
       ;
-    hash = "sha256-9doP83tZlKM8Hsu+NHYOLLWq1RWFS+IGB2oOXwA4d2g=";
+    hash = "sha256-gBnaqrAJTxsRt+r1FYa9xuImiqi8ZlMr02k753lc1l4=";
   };
 
   nativeBuildInputs = [

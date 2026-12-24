@@ -57,11 +57,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mysql-workbench";
-  version = "8.0.46";
+  version = "8.0.47";
 
   src = fetchurl {
     url = "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-sP7GYSagPpcBhmdCynvQsxJexe54Bgu6RI7apCSb9TE=";
+    hash = "sha256-xOlinW0pNV7vdUZ+Gv3Ei9cobLQyIl+K+Xgz60truJY=";
   };
 
   patches = [
@@ -95,6 +95,15 @@ stdenv.mkDerivation (finalAttrs: {
     rm -f build/CMakeCache.txt
 
     patchShebangs tools/get_wb_version.sh
+
+    # Python 3.13 removed pipes. Its quote function was an alias for shlex.quote.
+    substituteInPlace plugins/wb.admin/backend/wb_server_management.py \
+      --replace-fail 'import pipes' 'import shlex' \
+      --replace-fail 'pipes.quote' 'shlex.quote'
+
+    # Numeric formatting needs a decimal point, which the built-in C locale provides.
+    substituteInPlace library/base/base/string_utilities.h \
+      --replace-fail 'engLocale = "en_US.UTF-8";' 'engLocale = "C";'
 
     # Fix error: array subscript 1 is outside array bounds of 'bec::NodeId [1]' [-Werror=array-bounds=]
     # At /frontend/linux/workbench/overview_panel.cpp:1318:35

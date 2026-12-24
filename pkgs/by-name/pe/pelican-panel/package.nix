@@ -5,56 +5,34 @@
   lib,
   nodejs,
   php85,
-  php85Packages,
-  stdenvNoCC,
   yarnConfigHook,
-  nix-update-script,
   dataDir ? "/var/lib/pelican-panel",
+  enablePlugins ? false,
 }:
-stdenvNoCC.mkDerivation (finalAttrs: {
-  name = "${finalAttrs.pname}-${finalAttrs.version}";
-
+php85.buildComposerProject2 (finalAttrs: {
   pname = "pelican-panel";
-  version = "1.0.0-rc.3";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "pelican";
     repo = "panel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/MBgoWFM1PIs+cXz+QIaFkqMr91k4cONRiSsXpDSmAw=";
+    hash = "sha256-7NXqwQ1LDf5LCrmewV2y5+yFSQTtolH9O80SKqmTtF0=";
   };
-
-  buildInputs = [ php85 ];
 
   nativeBuildInputs = [
     nodejs
-    php85.composerHooks2.composerInstallHook
-    php85Packages.composer
     yarnConfigHook
   ];
 
-  composerVendor = php85.mkComposerVendor {
-    inherit (finalAttrs)
-      name
-      pname
-      src
-      version
-      ;
-    strictDeps = true;
-    vendorHash = "sha256-XDchcBj915MTru1fYB2anxApufnbV2UVtjMic+Gx2Pg=";
-  };
+  vendorHash = "sha256-GfAHR3M7ufotPL3JKa2GNiiSqt6JvY6ly2HnWwWqor0=";
 
-  patches = [
-    # Disable panel one-click update button as it is not possible within NixOS
-    ./disable-panel-update-button.patch
+  # Disable plugin page until support is added in NixOS module
+  patches = lib.optional (!enablePlugins) ./disable-plugin-page.patch;
 
-    # Disable plugin page until support was added in NixOS module
-    ./disable-plugin-page.patch
-  ];
-
-  offlineCache = fetchYarnDeps {
+  yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-SJInvbGjDg3Ook8HDTBoiJqfRN1rN2pi9YBSGgDfv58=";
+    hash = "sha256-y5f9zHFAtM+b//FN/soQN0adrBmDeIldK2ueub4zDf8=";
   };
 
   installPhase = ''
@@ -73,6 +51,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
     ln -s ${dataDir}/storage $out/storage
 
+    # Updates the version reported in the app
+    substituteInPlace $out/config/app.php \
+      --replace-fail "'version' => 'canary'" "'version' => '${finalAttrs.version}'"
+
     runHook postInstall
   '';
 
@@ -81,10 +63,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   passthru = {
     php = php85;
-    updateScript = nix-update-script {
-      extraArgs = [ "--version=unstable" ];
-    };
-
     tests = {
       inherit (nixosTests) pelican-panel;
     };

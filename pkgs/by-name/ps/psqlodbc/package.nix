@@ -18,13 +18,13 @@ assert lib.xor withLibiodbc withUnixODBC;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "psqlodbc";
-  version = "18.00.0005";
+  version = "18.00.0008";
 
   src = fetchFromGitHub {
     owner = "postgresql-interfaces";
     repo = "psqlodbc";
     tag = "REL-${lib.replaceString "." "_" finalAttrs.version}";
-    hash = "sha256-eTTSMmV4HdhfvcswWhzXP5ZqsUD/TPpdYwjhAxtQsrs=";
+    hash = "sha256-8Bt/hn0hM5D+6r4xfO9WSqLrzDVw62Egwxym43K6SlA=";
   };
 
   buildInputs = [
@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
     fancyName = "PostgreSQL";
     driver = "lib/psqlodbcw.so";
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://odbc.postgresql.org/";

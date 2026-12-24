@@ -11,13 +11,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fx-sh";
-  version = "0.0.16";
+  version = "0.0.21";
 
   src = fetchFromGitHub {
     owner = "vercel-labs";
     repo = "fx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zAvoaadFqjLEsXQt9GyU0ziHaW6wMh2JRCR2PSB1AZU=";
+    hash = "sha256-taTdhXTUJkCG9xg3UE/yMI6e020S8SDTrzRYekzq/VE=";
   };
 
   strictDeps = true;
@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
       amadejkastelic
     ];
     mainProgram = "fx";
-    platforms = lib.platforms.all;
+    # TODO: Test support on other unix platforms
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })

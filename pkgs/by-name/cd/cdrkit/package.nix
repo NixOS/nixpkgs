@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  bashNonInteractive,
   cmake,
   libcap,
   zlib,
@@ -26,11 +27,15 @@ stdenv.mkDerivation (finalAttrs: {
     ./cmake-4.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     quilt
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of cdda2ogg, pitchplay and readmult
     zlib
     bzip2
     perl

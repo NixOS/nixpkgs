@@ -108,6 +108,10 @@ let
 in
 
 {
+  meta.maintainers = with maintainers; [
+    infinisil
+    sorki
+  ];
 
   imports = [ ./options.nix ];
 
@@ -173,6 +177,8 @@ in
                   "##linux" = { Disabled = true; };
                 };
               };
+              # generate password with
+              # nix-shell -p znc --run "znc --makepass"
               Pass.password = {
                 Method = "sha256";
                 Hash = "e2ce303c7ea75c571d80d8540a8699b46535be6a085be3414947d638e48d9e93";
@@ -280,7 +286,12 @@ in
         User = cfg.user;
         Group = cfg.group;
         Restart = "always";
-        ExecStart = "${pkgs.znc}/bin/znc --foreground --datadir ${cfg.dataDir} ${escapeShellArgs cfg.extraFlags}";
+        ExecStart = ''
+          ${lib.getExe' pkgs.znc "znc"} \
+            --foreground \
+            --datadir ${cfg.dataDir} \
+            ${escapeShellArgs cfg.extraFlags}
+        '';
         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
         ExecStop = "${pkgs.coreutils}/bin/kill -INT $MAINPID";
         # Hardening

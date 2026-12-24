@@ -27,9 +27,11 @@
   ncurses,
   withOpenssl ? !withMinimalDeps,
   openssl,
+  openssl_3_5,
   withSqlite ? !withMinimalDeps,
   sqlite,
   xz,
+  withZlib ? !withMinimalDeps,
   zlib,
   withZstd ? !withMinimalDeps,
   zstd,
@@ -217,6 +219,7 @@ let
       executable = "python${pythonVersion}${abiFlags}";
       sitePackages = "lib/${libPrefix}/site-packages";
       inherit hasDistutilsCxxPatch pythonAttr;
+      isFreeThreaded = !enableGIL;
       inherit (splices)
         pythonOnBuildForBuild
         pythonOnBuildForHost
@@ -274,13 +277,12 @@ let
       libuuid
       ncurses
       xz
-      zlib
     ]
     ++ optionals withLibxcrypt [
       libxcrypt
     ]
     ++ optionals withOpenssl [
-      openssl
+      (if passthru.pythonAtLeast "3.15" then openssl else openssl_3_5)
     ]
     ++ optionals withSqlite [
       sqlite
@@ -290,6 +292,9 @@ let
     ]
     ++ optionals withExpat [
       expat
+    ]
+    ++ optionals withZlib [
+      zlib
     ]
     ++ optionals (withZstd && passthru.pythonAtLeast "3.14") [
       zstd
@@ -392,15 +397,12 @@ stdenv.mkDerivation (finalAttrs: {
     # errors.
     ./virtualenv-permissions.patch
   ]
-  ++ optionals (pythonAtLeast "3.13") [
+  ++ optionals isPy313 [
     ./3.13/virtualenv-permissions.patch
   ]
-  ++ optionals (mimetypesSupport && pythonAtLeast "3.16") [
+  ++ optionals mimetypesSupport [
     # Make the mimetypes module refer to the right file
     ./mimetypes.patch
-  ]
-  ++ optionals (mimetypesSupport && pythonOlder "3.16") [
-    ./3.14/mimetypes.patch
   ]
   ++ optionals (hasDistutilsCxxPatch && pythonOlder "3.12") [
     # Fix for http://bugs.python.org/issue1222585
@@ -497,7 +499,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-system-libmpdec"
   ]
   ++ optionals withOpenssl [
-    "--with-openssl=${openssl.dev}"
+    "--with-openssl=${if passthru.pythonAtLeast "3.15" then openssl.dev else openssl_3_5.dev}"
   ]
   ++ optionals tzdataSupport [
     "--with-tzpath=${tzdata}/share/zoneinfo"
@@ -794,7 +796,7 @@ stdenv.mkDerivation (finalAttrs: {
   # explicitly specify in our configure flags above.
   disallowedReferences =
     lib.optionals (withOpenssl && !static && !enableFramework) [
-      openssl.dev
+      (if passthru.pythonAtLeast "3.15" then openssl.dev else openssl_3_5.dev)
     ]
     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
       # Ensure we don't have references to build-time packages.

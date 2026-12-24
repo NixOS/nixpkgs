@@ -19,7 +19,6 @@ let
     ;
 
   cfg = config.services.displayManager.dux-greeter;
-  cfgShell = config.programs.dux-shell;
   cfgAutoLogin = config.services.displayManager.autoLogin;
   sessionData = config.services.displayManager.sessionData;
 
@@ -42,7 +41,6 @@ let
   greeterScript = pkgs.writeShellScriptBin "dms-greeter-start" ''
     export PATH=$PATH:${
       makeBinPath [
-        cfg.quickshell.package
         compositorPkg
         pkgs.glib # provides gdbus, used by the fprintd hardware probe and portal reads
       ]
@@ -115,6 +113,13 @@ let
 in
 {
   imports = [
+    (lib.mkRemovedOptionModule [
+      "services"
+      "displayManager"
+      "dux-greeter"
+      "quickshell"
+      "package"
+    ] "Dux Greeter now uses dux-qt-runtime, which is included with the package.")
     (lib.mkRenamedOptionModule
       [ "services" "displayManager" "dms-greeter" ]
       [ "services" "displayManager" "dux-greeter" ]
@@ -222,24 +227,6 @@ in
       '';
     };
 
-    quickshell = {
-      package = mkOption {
-        type = types.package;
-        default = if cfgShell.enable then cfgShell.quickshell.package else pkgs.quickshell;
-        defaultText = literalExpression ''
-          if config.programs.dux-shell.enable
-          then config.programs.dux-shell.quickshell.package
-          else pkgs.quickshell;
-        '';
-        description = ''
-          The Quickshell package to use for the greeter.
-
-          Defaults to the quickshell package from `programs.dux-shell` if it is enabled,
-          otherwise defaults to `pkgs.quickshell`.
-        '';
-      };
-    };
-
     logs = {
       save = mkEnableOption "saving logs from Dux Greeter to a file";
 
@@ -325,7 +312,8 @@ in
 
         if [ -f session.json ]; then
             copy_wallpaper() {
-                local path=$(${jq} -r ".$1 // empty" session.json)
+                local path
+                path=$(${jq} -r ".$1 // empty" session.json)
                 if [ -f "$path" ]; then
                     cp "$path" "$2"
                     ${jq} ".$1 = \"${cacheDir}/$2\"" session.json > session.tmp
@@ -334,8 +322,9 @@ in
             }
 
             copy_monitor_wallpapers() {
-                ${jq} -r ".$1 // {} | to_entries[] | .key + \":\" + .value" session.json 2>/dev/null | while IFS=: read monitor path; do
-                    local dest="$2-$(echo "$monitor" | tr -c '[:alnum:]' '-')"
+                ${jq} -r ".$1 // {} | to_entries[] | .key + \":\" + .value" session.json 2>/dev/null | while IFS=: read -r monitor path; do
+                    local dest
+                    dest="$2-$(echo "$monitor" | tr -c '[:alnum:]' '-')"
                     if [ -f "$path" ]; then
                         cp "$path" "$dest"
                         ${jq} --arg m "$monitor" --arg p "${cacheDir}/$dest" ".$1[\$m] = \$p" session.json > session.tmp
@@ -362,7 +351,7 @@ in
         fi
 
         mv dms-colors.json colors.json || :
-        chown dms-greeter:dms-greeter * || :
+        chown dms-greeter:dms-greeter ./* || :
       '';
 
     services.displayManager.dux-greeter.configFiles = lib.mkIf (

@@ -152,22 +152,6 @@ let
     }
   ];
 
-  # `libutil` calls `NtCreateFile` and `RtlNtStatusToDosError` without linking
-  # `ntdll`, so it only links with a toolchain that adds `-lntdll` implicitly.
-  # Windows only, so that `nix` is not rebuilt for every other platform.
-  #
-  # Temporary: fixed in https://github.com/NixOS/nix/pull/16306 and backported,
-  # but not yet released. Drop this from each version once its next release,
-  # which will include the backport, is packaged:
-  #
-  # - 2.34: https://github.com/NixOS/nix/pull/16607
-  windowsPatches = lib.optionals stdenv.hostPlatform.isWindows [
-    (fetchpatch {
-      name = "libutil-link-ntdll-on-windows.patch";
-      url = "https://github.com/NixOS/nix/commit/4b247ec7f961686e60da6f012e4e128e30e8c82f.patch";
-      hash = "sha256-WDx0xknyin7ayQUIA5Zafk2tEySVIVqUZ0RdsQKAN8Q=";
-    })
-  ];
 in
 lib.makeExtensible (
   self:
@@ -185,7 +169,20 @@ lib.makeExtensible (
             hash = "sha256-ZJwg/qG4M1Impy774HKMZ3Hsq7vlBJy7sXl1fI9QDXI=";
           });
         }).appendPatches
-          windowsPatches;
+          [
+            # https://github.com/NixOS/nix/pull/17013 https://github.com/curl/curl/pull/24415#issuecomment-7622332478
+            (fetchpatch {
+              name = "nix-2.34-curl-8.24-pause-fix.patch";
+              url = "https://github.com/NixOS/nix/commit/717ecbcb2ab1c5f04638f29f5c3921551b738030.patch";
+              hash = "sha256-tTbEN17K9sI10iCVYeBFAATfMWvbv2NP8AD5hSTBNdg=";
+            })
+            # https://github.com/NixOS/nix/pull/16607
+            (fetchpatch {
+              name = "libutil-link-ntdll-on-windows.patch";
+              url = "https://github.com/NixOS/nix/commit/4b247ec7f961686e60da6f012e4e128e30e8c82f.patch";
+              hash = "sha256-WDx0xknyin7ayQUIA5Zafk2tEySVIVqUZ0RdsQKAN8Q=";
+            })
+          ];
 
       nix_2_34 = addTests "nix_2_34" self.nixComponents_2_34.nix-everything;
 
@@ -201,30 +198,64 @@ lib.makeExtensible (
             hash = "sha256-9Rv764+TAhZ0mNbjkReNOBHraHHNuMgqILvPi4HHS2c=";
           });
         }).appendPatches
-          [ ];
+          [
+            # https://github.com/NixOS/nix/pull/17014 https://github.com/curl/curl/pull/24415#issuecomment-7622332478
+            (fetchpatch {
+              name = "nix-2.35-curl-8.24-pause-fix.patch";
+              url = "https://github.com/NixOS/nix/commit/cd7a5cd9659f1d41c291899f7040d1411f7878a7.patch";
+              hash = "sha256-oOFbc+OO7EZMib4BZV1lyfPZjoDqxfWObm7A39mdY88=";
+            })
+          ];
 
       nix_2_35 = addTests "nix_2_35" self.nixComponents_2_35.nix-everything;
+
+      nixComponents_2_36 =
+        (nixDependencies.callPackage ./modular/packages.nix rec {
+          version = "2.36.1";
+          inherit teams;
+          otherSplices = generateSplicesForNixComponents "nixComponents_2_36";
+          src = removeFunctionalTests commonDisabledTests (fetchFromGitHub {
+            owner = "NixOS";
+            repo = "nix";
+            tag = version;
+            hash = "sha256-CjvipPJ0aDtROtG9A9M/hKnP13+ZJCgei31KsIwUMN4=";
+          });
+        }).appendPatches
+          [
+            # https://github.com/NixOS/nix/pull/17059
+            (fetchpatch {
+              name = "nix-2.36-libgit2-duplicate-entries-test-fix.patch";
+              url = "https://github.com/NixOS/nix/commit/756df096de63241de418183d745c0d8a3fed7f3b.patch";
+              hash = "sha256-+5KLZz27RtnZOfUDQWLWV/SbZepzJDUlsXre/FMhfnc=";
+            })
+          ];
+
+      nix_2_36 = addTests "nix_2_36" self.nixComponents_2_36.nix-everything;
 
       nixComponents_git =
         let
           src = fetchFromGitHub {
             owner = "NixOS";
             repo = "nix";
-            rev = "eb1c34815a4699baba92ffdc7cfbfd82196ca56e";
-            hash = "sha256-nWOxmBRHfjNO71DTno+Jky5V5pMBQT9TIgyjcp1rBaw=";
+            rev = "2984107c252701cd23103cdc6b8ac2b229ebe7a9";
+            hash = "sha256-DCYK7ChSuKmLHU8o3LvkcbyxXNznTbMzAcW3+xAE7M4=";
           };
         in
         (nixDependencies.callPackage ./modular/packages.nix {
-          version = "2.36pre20261112_${lib.substring 0 8 src.rev}";
+          version = "2.37pre20261220_${lib.substring 0 8 src.rev}";
           inherit teams;
           otherSplices = generateSplicesForNixComponents "nixComponents_git";
           src = removeFunctionalTests commonDisabledTests src;
-        }).appendPatches
-          [ ];
+        }).overrideScope
+          (
+            _: _: {
+              libgit2 = pkgs.libgit2_2;
+            }
+          );
 
       git = addTests "git" self.nixComponents_git.nix-everything;
 
-      latest = self.nix_2_35;
+      latest = self.nix_2_36;
 
       # Read ./README.md before bumping a major release
       stable = addFallbackPathsCheck self.nix_2_35;

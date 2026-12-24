@@ -21,13 +21,15 @@ buildGoModule (finalAttrs: {
   nativeBuildInputs = [ pandoc ];
 
   postBuild = ''
-    make man
+    make man DATE="January 01, 1970"
   '';
 
   postInstall = ''
     mkdir -p $out/share/man/man1
     gzip -c didder.1 > $out/share/man/man1/didder.1.gz
   '';
+
+  __structuredAttrs = true;
 
   meta = finalAttrs.src.meta // {
     description = "Extensive, fast, and accurate command-line image dithering tool";

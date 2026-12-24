@@ -16,12 +16,12 @@
 }:
 let
 
-  version = "1.7.2";
+  version = "1.7.6";
   src = fetchFromGitHub {
     owner = "inventree";
     repo = "inventree";
     tag = "${version}";
-    hash = "sha256-M84zGNyR39ya+fbBxonJaAfzQIyAT4pf3J4NvOc8CBQ=";
+    hash = "sha256-yTnsX+3HHfwi979uuYQsNvzCw8DZPwFIfYgsUa/ADEo=";
     postCheckout = ''
       git -C $out rev-parse HEAD > $out/commit_hash.txt
       git -C $out show -s --format=%cd --date=short HEAD > $out/commit_date.txt
@@ -91,6 +91,15 @@ python3Packages.buildPythonApplication rec {
       hash = "sha256-Qfxp1vfA9xBD4Cb6/Viroi+zwBOoxQh9xr+mtylOwOk=";
     })
   ];
+
+  # django-fsm-2 4.3.0 dropped the `transition` argument from `State.get_state()`
+  # https://github.com/django-commons/django-fsm-2/pull/136
+  postPatch = ''
+    substituteInPlace src/backend/InvenTree/generic/states/transition.py \
+      --replace-fail \
+        "def get_state(self, model, transition, result," \
+        "def get_state(self, model, result,"
+  '';
 
   dependencies =
     with python3Packages;
@@ -223,6 +232,10 @@ python3Packages.buildPythonApplication rec {
         "test_api_circular_unit"
         # SCIM conformance checks added in scim2-tester 0.6 fail (upstream pins 0.5.2)
         "test_suite"
+        # django-dbbackup >= 5.4.3 restores sqlite backups through the backup API,
+        # which refuses a connection with an open transaction, and the test runs
+        # inside the TestCase atomic block
+        "test_backup_command_e2e"
       ];
       skippedFuncScripts = map (funcName: ''
         grep -rlZ ${funcName} . | while IFS= read -r -d "" file; do

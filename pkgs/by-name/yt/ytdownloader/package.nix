@@ -14,16 +14,16 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "ytDownloader";
-  version = "4.1.0";
+  version = "4.3.0";
 
   src = fetchFromGitHub {
     owner = "aandrew-me";
     repo = "ytDownloader";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XuJki4PyBIwOhIjIiiebHNry/OFGkyfG7wnVay4dToM=";
+    hash = "sha256-rxqk3n1fZlyB59Zmih3u7e9lqVXYsLazwKf6srODf7A=";
   };
 
-  npmDepsHash = "sha256-Pd52ytVwvrx+LmY67weqTWVWiIAdxkpTDnFVfN6VPc0=";
+  npmDepsHash = "sha256-ovlJhndus3oXtyxzJwwtkG2WT8PU1Ne6OV2j1UQSS2k=";
   makeCacheWritable = true;
 
   nativeBuildInputs = [

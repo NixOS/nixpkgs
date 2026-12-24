@@ -14,13 +14,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "libsbml";
-  version = "5.21.2";
+  version = "5.22.0";
 
   src = fetchFromGitHub {
     owner = "sbmlteam";
     repo = "libsbml";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-zQzVTC2bWV7cgimu6sRq7IA4Kix8ubxVfVQJUo8Ft2Q=";
+    hash = "sha256-r7qe7/guVJEEcoLC/elz03LlxS721SEI8Pz8wdHCNYE=";
   };
 
   nativeBuildInputs = [

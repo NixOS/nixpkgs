@@ -43,6 +43,5 @@ stdenv.mkDerivation (finalAttrs: {
       llvm-exception
     ];
     platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

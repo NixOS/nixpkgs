@@ -7,19 +7,19 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "rockstarlang";
-  version = "2.0.31";
+  version = "2.0.52";
 
   src = fetchFromGitHub {
     owner = "RockstarLang";
     repo = "rockstar";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-243rN8hVaIfkEkkbgHZr2HKmqvG9KBVhvvoYJwoWgQs=";
+    hash = "sha256-PObSPcVKk2fGwbId61qBJP9Is8Tq3YuMQy0J7bLiASk=";
   };
 
   projectFile = "Starship/Rockstar/Rockstar.csproj";
   nugetDeps = ./deps.json;
 
-  dotnet-sdk = dotnetCorePackages.dotnet_9.sdk;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
 
   selfContainedBuild = true;
 

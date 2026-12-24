@@ -41,8 +41,9 @@
   fish,
   nixosTests,
   go_1_26,
-  buildGo126Module,
-  nix-update-script,
+  fetchGoModules,
+  nix-update,
+  writeShellApplication,
   makeBinaryWrapper,
   darwin,
   cairo,
@@ -52,22 +53,21 @@
 with python3Packages;
 buildPythonApplication rec {
   pname = "kitty";
-  version = "0.51.0";
+  version = "0.51.1";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "kovidgoyal";
     repo = "kitty";
     tag = "v${version}";
-    hash = "sha256-JtjxZN7bm7mtvMb2mgb5Q3x3JqSmjKslRawmVhNZoWw=";
+    hash = "sha256-ioQlffhcAJUI78Y+wMfd5q9Uwn19ZeAq8V0qpzo4glA=";
   };
 
-  goModules =
-    (buildGo126Module {
-      pname = "kitty-go-modules";
-      inherit src version;
-      vendorHash = "sha256-nK+3w5iJwz7INdWm3q3dWcbRrKpyf7CmC0BRXdI0lFA=";
-    }).goModules;
+  goModules = fetchGoModules {
+    pname = "kitty-go-modules";
+    inherit src version;
+    hash = "sha256-fur8v4/MaorI7oPgzAUOD3TLIu2dNi3zZY60dL1gUoY=";
+  };
 
   buildInputs = [
     harfbuzz
@@ -337,7 +337,18 @@ buildPythonApplication rec {
     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
       default = nixosTests.terminal-emulators.kitty;
     };
-    updateScript = nix-update-script { };
+    # kitty-bin is darwin-only, so nixpkgs-update cannot build it directly on x86_64-linux.
+    # Update it alongside kitty, without failing if the macOS DMG is not uploaded yet.
+    updateScript = lib.getExe (writeShellApplication {
+      name = "kitty-update";
+      runtimeInputs = [ nix-update ];
+      text = ''
+        nix-update kitty "$@"
+        if ! nix-update kitty-bin "$@"; then
+          echo "Warning: failed to update kitty-bin (is the DMG uploaded yet?)" >&2
+        fi
+      '';
+    });
   };
 
   meta = {

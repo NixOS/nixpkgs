@@ -1,5 +1,5 @@
 diff --git a/packages/app-lib/build.rs b/packages/app-lib/build.rs
-index 10ed29b9..97c832e1 100644
+index 10ed29b99..97c832e1d 100644
 --- a/packages/app-lib/build.rs
 +++ b/packages/app-lib/build.rs
 @@ -1,7 +1,7 @@
@@ -32,5 +32,32 @@ index 10ed29b9..97c832e1 100644
 -        .arg("--no-daemon")
 -        .arg("--console=rich")
          .current_dir(dunce::canonicalize("java").unwrap())
+         .status()
+         .expect("Failed to wait on Gradle build");
+diff --git a/packages/modrinth-sandbox/build.rs b/packages/modrinth-sandbox/build.rs
+index f3467ea55..ba4301693 100644
+--- a/packages/modrinth-sandbox/build.rs
++++ b/packages/modrinth-sandbox/build.rs
+@@ -108,21 +108,11 @@ fn store_cached_jar(jar: &Path, cached_jar: &Path) -> io::Result<()> {
+ }
+ 
+ fn build_agent(out_dir: &Path) {
+-    let gradle_path = dunce::canonicalize(
+-        #[cfg(target_os = "windows")]
+-        "agent\\gradlew.bat",
+-        #[cfg(not(target_os = "windows"))]
+-        "agent/gradlew",
+-    )
+-    .unwrap();
+-
+     let mut build_dir_str = OsString::from("-Dorg.gradle.project.buildDir=");
+     build_dir_str.push(out_dir.join("agent"));
+-    let exit_status = Command::new(gradle_path)
++    let exit_status = Command::new("@gradle@")
+         .arg(build_dir_str)
+         .arg("shadowJar")
+-        .arg("--no-daemon")
+-        .arg("--console=rich")
+         .current_dir(dunce::canonicalize("agent").unwrap())
          .status()
          .expect("Failed to wait on Gradle build");

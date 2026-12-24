@@ -1,7 +1,9 @@
 {
   lib,
+  stdenv,
   rustPlatform,
   fetchFromGitHub,
+  installShellFiles,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -22,6 +24,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkType = "debug";
 
   env.RUSTFLAGS = "-Amismatched_lifetime_syntaxes";
+
+  nativeBuildInputs = [ installShellFiles ];
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd zet \
+      --bash <($out/bin/zet completions bash) \
+      --fish <($out/bin/zet completions fish) \
+      --zsh <($out/bin/zet completions zsh)
+  '';
 
   meta = {
     description = "CLI utility to find the union, intersection, set difference, etc of files considered as sets of lines";

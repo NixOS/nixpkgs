@@ -11,7 +11,7 @@
 
 buildGoModule rec {
   pname = "docker-credential-helpers";
-  version = "0.9.13";
+  version = "0.9.14";
 
   __structuredAttrs = true;
 
@@ -19,7 +19,7 @@ buildGoModule rec {
     owner = "docker";
     repo = "docker-credential-helpers";
     tag = "v${version}";
-    hash = "sha256-gmcxw09M/0PblXNDbmcYTJ24kyBNvWfq96ZFhReA2eA=";
+    hash = "sha256-LgITf+DrjD9oMoM58hf2v7Pv0hefRGrwYUINpgXXkvk=";
   };
 
   vendorHash = null;

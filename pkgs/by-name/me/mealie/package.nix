@@ -5,7 +5,6 @@
   nixosTests,
   python3,
   nltk-data,
-  writeShellScript,
   nix-update-script,
 
   # frontend
@@ -21,12 +20,12 @@
 let
   pnpm = pnpm_12;
 
-  version = "3.31.0";
+  version = "3.33.0";
   src = fetchFromGitHub {
     owner = "mealie-recipes";
     repo = "mealie";
     tag = "v${version}";
-    hash = "sha256-12/yaK3gZprx5/uXCf8BIMCNU7tg6ironjyH0ln6Cj4=";
+    hash = "sha256-lCBhOu0Dhun9O2ttdX+z0OclGFlqdmIkJCE8bUFZcDk=";
   };
 
   frontend = stdenv.mkDerivation (finalAttrs: {
@@ -50,7 +49,7 @@ let
       inherit (finalAttrs) version src;
       sourceRoot = "${finalAttrs.src.name}/frontend";
       fetcherVersion = 5;
-      hash = "sha256-9y9ZJOb+Rx2QPDHlbkVwLRC0b61n7zVvWiEGffLAFYk=";
+      hash = "sha256-GMmqBccGFvHU5R5DR8N4HXputG1oQLsQzULrT/uRoak=";
     };
 
     env = {
@@ -100,8 +99,6 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
 
   nativeBuildInputs = [ makeWrapper ];
 
-  dontWrapPythonPrograms = true;
-
   pythonRelaxDeps = true;
 
   dependencies =
@@ -123,6 +120,9 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
       itsdangerous
       jinja2
       lxml
+      meteorjson
+      meteorjson-orjson
+      odfpy
       openai
       orjson
       paho-mqtt
@@ -134,7 +134,9 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
       pydantic-settings
       pyhumps
       pyjwt
+      pypdf
       python-dateutil
+      python-docx
       python-dotenv
       python-ldap
       python-multipart
@@ -144,6 +146,7 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
       recipe-scrapers
       requests
       sqlalchemy
+      striprtf
       text-unidecode
       typing-extensions
       tzdata
@@ -162,27 +165,11 @@ pythonpkgs.buildPythonApplication (finalAttrs: {
       --replace-fail '__version__ = ' '__version__ = "v${version}" #'
   '';
 
-  postInstall =
-    let
-      start_script = writeShellScript "start-mealie" ''
-        ${lib.getExe pythonpkgs.gunicorn} "$@" -k uvicorn.workers.UvicornWorker mealie.app:app;
-      '';
-      init_db = writeShellScript "init-mealie-db" ''
-        ${python.interpreter} $OUT/${python.sitePackages}/mealie/db/init_db.py
-      '';
-    in
-    ''
-      mkdir -p $out/bin $out/libexec
-      rm -f $out/bin/*
-
-      makeWrapper ${start_script} $out/bin/mealie \
-        --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath finalAttrs.passthru.dependencies}" \
-        --set STATIC_FILES "${finalAttrs.passthru.frontend}"
-
-      makeWrapper ${init_db} $out/libexec/init_db \
-        --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath finalAttrs.passthru.dependencies}" \
-        --set OUT "$out"
-    '';
+  makeWrapperArgs = [
+    "--set"
+    "STATIC_FILES"
+    finalAttrs.passthru.frontend
+  ];
 
   nativeCheckInputs = with pythonpkgs; [
     freezegun

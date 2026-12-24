@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   jq,
   openjdk21,
 }:
@@ -15,6 +16,12 @@ stdenv.mkDerivation rec {
     url = "https://github.com/ACINQ/eclair/releases/download/v${version}/eclair-node-${version}-${revision}-bin.zip";
     hash = "sha256-4S2xAEGc1/9cs2n/fE4weIB7+oCqzH500QyTOaZew7A=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of eclair-cli and eclair-node
+  buildInputs = [ bashNonInteractive ];
 
   propagatedBuildInputs = [
     jq

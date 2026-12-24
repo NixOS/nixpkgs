@@ -8,17 +8,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "mdschema";
-  version = "0.15.7";
+  version = "0.17.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jackchuka";
     repo = "mdschema";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-am2+7P4M0vL7Hk0CMRNdeTHJ3fW9bVc+EgSgftqlwGM=";
+    hash = "sha256-s0jphiQEa8WcchwhYhsnKlmjE4DeJR0Y5C12MX0Ni/c=";
   };
 
-  vendorHash = "sha256-oi56+F7ElNxwd1l95KA8Awpk6e+bv83E64pqZJ1Qr2g=";
+  vendorHash = "sha256-+Q3vXeeh/a+oFV1IM0cowo7bZ5F3mGRImiSqEvLPHaE=";
 
   ldflags = [
     "-s"

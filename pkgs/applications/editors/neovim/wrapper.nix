@@ -375,8 +375,8 @@ let
         # extra actions upon
         postBuild =
           lib.optionalString stdenv.hostPlatform.isLinux ''
-            rm $out/share/applications/nvim.desktop
-            substitute ${neovim-unwrapped}/share/applications/nvim.desktop $out/share/applications/nvim.desktop \
+            rm $out/share/applications/org.neovim.nvim.desktop
+            substitute ${neovim-unwrapped}/share/applications/org.neovim.nvim.desktop $out/share/applications/org.neovim.nvim.desktop \
               --replace-warn 'Name=Neovim' 'Name=Neovim wrapper'
           ''
           + lib.optionalString finalAttrs.vimAlias ''

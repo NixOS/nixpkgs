@@ -34,7 +34,7 @@
       services.settings.h2o.hosts.<name>.tls.extraSettings.
 
       NOTE: older/weaker ciphers might require overriding the OpenSSL version
-      of H2O (such as `openssl_legacy`). This can be done with
+      of H2O (such as `openssl_3_5`). This can be done with
       sevices.settings.h2o.package.
     '';
   };

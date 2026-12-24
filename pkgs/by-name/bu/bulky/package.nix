@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bulky";
-  version = "4.4";
+  version = "4.6";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "bulky";
     tag = finalAttrs.version;
-    hash = "sha256-fDoR2hmo/Yqi1hbPRXoGt2JhKyk/+2netMqivWyp81Y=";
+    hash = "sha256-TPkrqFjBmE5NV+QSP/E2vrm49QdUeVV/YX2XgqtNqfk=";
   };
 
   nativeBuildInputs = [

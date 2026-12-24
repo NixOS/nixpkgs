@@ -7,13 +7,14 @@
   uv-build,
 
   # dependencies
-  bibtexparser,
+  bibtexparser_2,
   feedparser,
-  httpx,
+  httpx2,
+  pylatexenc,
   whenever,
-  pytest-asyncio,
 
   # tests
+  pytest-asyncio,
   pytest-cov-stub,
   pytestCheckHook,
   python-dateutil,
@@ -22,29 +23,35 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyzotero";
-  version = "1.13.0";
+  version = "1.18.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "urschrei";
     repo = "pyzotero";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5Ew5u6+a+8wv0scyQ4IOcZWCimEQLbe9OuKBIKrPoXc=";
+    hash = "sha256-DIgMPXGLbd6N77gDz033eHJgU6da9cS+esC85bLT1Vc=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.8.14,<0.9.0" "uv-build"
+      --replace-fail \
+        "uv_build>=0.8.14,<0.12.0" \
+        "uv-build"
   '';
 
   build-system = [
     uv-build
   ];
 
+  pythonRelaxDeps = [
+    "httpx2"
+  ];
   dependencies = [
-    bibtexparser
+    bibtexparser_2
     feedparser
-    httpx
+    httpx2
+    pylatexenc
     whenever
   ];
 

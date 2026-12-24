@@ -14,7 +14,7 @@
 
 buildGoModule rec {
   pname = "step-ca";
-  version = "0.30.2";
+  version = "0.31.0";
 
   src = fetchFromGitHub {
     owner = "smallstep";
@@ -25,10 +25,10 @@ buildGoModule rec {
     # Use forceFetchGit to fetch the source as git repo, as fetchGit isn't effected,
     # see https://github.com/NixOS/nixpkgs/issues/84312#issuecomment-2475948960.
     forceFetchGit = true;
-    hash = "sha256-4cvrjAVvMDHlNhY/lbfgl6ZvX5LJGnPx0Km2BjPX8iU=";
+    hash = "sha256-fDAzyIxW3wGrcgBMCropOf4s3akhrrYNec3RPO53bJo=";
   };
 
-  vendorHash = "sha256-FBkQXKNtstQ+F7jvKUj6oCbsri+SjGKy0tG59TtUHPQ=";
+  vendorHash = "sha256-0MELdqYUIo7jhwausqP+54Lkh9nzCjzFFXRn8U0bENg=";
 
   ldflags = [
     "-w"

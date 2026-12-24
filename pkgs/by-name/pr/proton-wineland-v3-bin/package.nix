@@ -7,7 +7,7 @@
 
 mkProtonBinDerivation (finalAttrs: {
   pname = "proton-wineland-v3-bin";
-  version = "11.0-20261117";
+  version = "11.0-20261222";
 
   steamDisplayName = "Proton-Wineland-v3";
 
@@ -15,7 +15,7 @@ mkProtonBinDerivation (finalAttrs: {
     x86_64-linux = {
       src = fetchzip {
         url = "https://github.com/nanomatters/proton-salkim/releases/download/wineland-${finalAttrs.version}/proton-wineland-${finalAttrs.version}-x86_64_v3.tar.xz";
-        hash = "sha256-FnwUR7BLwFgrt4fFNj69Ti45G5FW66ryvfcKe3Byfqo=";
+        hash = "sha256-swc9zyMuNLyOpodjHLoa9zoZP33hqY+wVEIvUZUEID4=";
       };
 
       toolName = "proton-wineland-${finalAttrs.version}-x86_64_v3";
@@ -24,7 +24,7 @@ mkProtonBinDerivation (finalAttrs: {
 
   passthru.updateScript = proton-bin-update-script {
     latestVersionCommand = ''
-      curl -fsSL "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
+      curl -fsSL ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
         | jq -er 'map(select(.prerelease == false and (.tag_name | test("^wineland-[0-9]")))) | .[0].tag_name | ltrimstr("wineland-")'
     '';
   };

@@ -11,13 +11,13 @@
 buildHomeAssistantComponent rec {
   owner = "Pirate-Weather";
   domain = "pirateweather";
-  version = "1.9.4";
+  version = "1.10.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "pirate-weather-ha";
     tag = "v${version}";
-    hash = "sha256-wxqn6EUpDtkagANYOP/m2R2CMyclSJJ268dXgPBSGVQ=";
+    hash = "sha256-5v1+9e/9gdiXMBUXvlDCJz0cIxVQFVfYWEhcWZhPaHw=";
   };
 
   nativeCheckInputs = [

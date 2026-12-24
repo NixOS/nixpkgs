@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aerosmart-modbus";
-  version = "0.3.5";
+  version = "0.3.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kayloehmann";
     repo = "aerosmart-modbus";
     tag = finalAttrs.version;
-    hash = "sha256-LSBkEnH22llPmUO7UNrAFdoLDNmivneRd1SpvfQAFzU=";
+    hash = "sha256-FrXLdVZZjMilmLllh+jWMrTG2ZZ+n4fyhDqMvMDfjbQ=";
   };
 
   nativeBuildInputs = [

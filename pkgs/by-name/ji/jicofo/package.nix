@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   dpkg,
+  bashNonInteractive,
   jre_headless,
   nixosTests,
 }:
@@ -17,7 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontBuild = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ dpkg ];
+
+  # Shebangs of jicofo.sh, collect-dump-logs.sh and the init script
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

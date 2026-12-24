@@ -31,14 +31,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "labelbox";
-  version = "7.17.0";
+  version = "7.20.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Labelbox";
     repo = "labelbox-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GGzB/Ik9jS1JjRXCvc3sURKnMKqwb6aqhGR6yHxnegE=";
+    hash = "sha256-glPPlYUL/2KPgyaRTac5DZNFZnOMZSNIK+/CdVGBzqk=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/labelbox";

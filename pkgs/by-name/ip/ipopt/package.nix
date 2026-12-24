@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "3.14.20";
 
   __structuredAttrs = true;
-  srictDeps = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "coin-or";

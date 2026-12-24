@@ -6,13 +6,13 @@
 }:
 mkLibretroCore {
   core = "hatari";
-  version = "0-unstable-2026-11-06";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "hatari";
-    rev = "819c2f7fb2e3aaea5ce6a7db99836af3a985fcbd";
-    hash = "sha256-ncPdxJHn9wpRWDwWFEhv6fA5mKIWMlHE15toInOYc0g=";
+    rev = "97182f74909036b99ac898f9fc6b6f420a6a7941";
+    hash = "sha256-UCMIrNwbf1xh0d+69X6QSgpVR3ykHM0HXoGsjVVN/jw=";
   };
 
   extraNativeBuildInputs = [ cmake ];

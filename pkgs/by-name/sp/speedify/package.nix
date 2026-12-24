@@ -9,12 +9,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "speedify";
-  # Find latest version within https://apt.connectify.me/dists/speedify/main/binary-amd64/Packages.gz
-  version = "16.7.0-12928";
+  version = "17.3.0-12956";
 
   src = fetchurl {
     url = "https://apt.connectify.me/pool/main/s/speedify/speedify_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-A77LYBGLAgoRFV64/ZmpTL76NQx6xHq0a7leDYi9Izg=";
+    hash = "sha256-lD61i3l4lxTUvTTehIBo/yHPgAUDSudzbkJHmDQSKqs=";
   };
 
   nativeBuildInputs = [
@@ -46,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  passthru.updateScript = ./update.sh;
+
   meta = {
     homepage = "https://speedify.com/";
     description = "Use multiple internet connections in parallel";
@@ -57,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.unfree;
     platforms = [ "x86_64-linux" ];
-    maintainers = with lib.maintainers; [ zahrun ];
+    maintainers = with lib.maintainers; [
+      bhipple
+      zahrun
+    ];
   };
 })

@@ -26,7 +26,7 @@ mkCoqDerivation {
     lib.switch
       [ coq.coq-version ssreflect.version ]
       [
-        (case (range "8.17" "9.2") (range "2.0.0" "2.6.0") "0.2.3")
+        (case (range "8.17" "9.3") (range "2.0.0" "2.6.0") "0.2.3")
         (case (range "8.11" "8.20") (isLe "2.0.0") "0.1.1")
       ]
       null;
