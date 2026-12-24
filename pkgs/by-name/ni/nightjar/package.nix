@@ -29,6 +29,7 @@
   libxtst,
   makeBinaryWrapper,
   nasm,
+  nixosTests,
   pipewire,
   pkg-config,
   pulseaudio,
@@ -204,6 +205,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru = {
     pyrowave = callPackage ./pyrowave.nix { nightjar-src = finalAttrs.src; };
+    tests = { inherit (nixosTests) nightjar; };
     updateScript = ./update.sh;
   };
 
