@@ -15,6 +15,9 @@ stdenv.mkDerivation {
     hash = "sha256-7gnHwiSD9NQhOU624L5qzL2ko20QOtPHrnCWpIQ7zEo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildPhase = ''
     runHook preBuild
     $CC -fobjc-arc -o autobright-ctl autobright-ctl.m -framework Foundation
