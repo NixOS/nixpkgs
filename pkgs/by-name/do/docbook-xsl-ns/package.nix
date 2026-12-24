@@ -11,10 +11,6 @@
   withManOptDedupPatch ? false,
 }:
 
-let
-  suffix = "";
-  legacySuffix = "-ns";
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "docbook-xsl-ns";
   version = "1.79.2";
@@ -44,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Add legacy sourceforge.net URIs to the catalog
     (replaceVars ./catalog-legacy-uris.patch {
-      inherit legacySuffix suffix;
       inherit (finalAttrs) version;
     })
   ]
