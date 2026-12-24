@@ -470,8 +470,6 @@ self: super: with self; {
 
   aionut = callPackage ../development/python-modules/aionut { };
 
-  aiooncue = callPackage ../development/python-modules/aiooncue { };
-
   aioonkyo = callPackage ../development/python-modules/aioonkyo { };
 
   aioopenexchangerates = callPackage ../development/python-modules/aioopenexchangerates { };
