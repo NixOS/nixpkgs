@@ -22259,8 +22259,6 @@ self: super: with self; {
 
   udtools = callPackage ../development/python-modules/udtools { };
 
-  ueagle = callPackage ../development/python-modules/ueagle { };
-
   ueberzug = callPackage ../development/python-modules/ueberzug {
     inherit (pkgs) libx11 libxext;
   };
