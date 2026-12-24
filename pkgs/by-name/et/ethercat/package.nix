@@ -8,13 +8,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ethercat";
-  version = "1.6.13";
+  version = "1.7.0";
 
   src = fetchFromGitLab {
     owner = "etherlab.org";
     repo = "ethercat";
     tag = finalAttrs.version;
-    hash = "sha256-84CCN8FMaqhQM4ysLXvUlYIu7NLsIjeoj7qrVweODUI=";
+    hash = "sha256-2dcEvg6S5dOjuJm2XekooQ1RApKSK43WYtFRw3L8Eko=";
   };
 
   separateDebugInfo = true;
