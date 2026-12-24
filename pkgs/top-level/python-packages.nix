@@ -12099,8 +12099,6 @@ self: super: with self; {
 
   nanoid = callPackage ../development/python-modules/nanoid { };
 
-  nanoleaf = callPackage ../development/python-modules/nanoleaf { };
-
   nanomsg = callPackage ../development/python-modules/nanomsg {
     inherit (pkgs) nanomsg;
   };
