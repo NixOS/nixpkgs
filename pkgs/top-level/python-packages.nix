@@ -16646,8 +16646,6 @@ self: super: with self; {
 
   pysomfymylink = callPackage ../development/python-modules/pysomfymylink { };
 
-  pysonos = callPackage ../development/python-modules/pysonos { };
-
   pysoundfile = self.soundfile; # Alias added 23-06-2019
 
   pyspark = callPackage ../development/python-modules/pyspark { };
