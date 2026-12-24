@@ -14226,10 +14226,10 @@ with self;
 
   FilePath = buildPerlPackage {
     pname = "File-Path";
-    version = "2.18";
+    version = "2.24";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.18.tar.gz";
-      hash = "sha256-mA8KF+2zU99G6c17NX+fWSnN4PgMRf16Bs9+DovWrd0=";
+      url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.24.tar.gz";
+      hash = "sha256-YEydEkND3reLzTEa8JedyN2okeBK6wHPzQaQPV72rrc=";
     };
     meta = {
       description = "Create or remove directory trees";
