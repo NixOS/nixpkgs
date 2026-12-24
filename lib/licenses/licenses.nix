@@ -1409,6 +1409,13 @@ lib.mapAttrs mkLicense (
       fullName = "PHP License v3.01";
     };
 
+    polyformNoncommercial100 = {
+      spdxId = "PolyForm-Noncommercial-1.0.0";
+      fullName = "PolyForm Noncommercial License 1.0.0";
+      url = "https://polyformproject.org/licenses/noncommercial/1.0.0";
+      free = false;
+    };
+
     postgresql = {
       spdxId = "PostgreSQL";
       fullName = "PostgreSQL License";
