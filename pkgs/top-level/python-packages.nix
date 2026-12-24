@@ -18608,8 +18608,6 @@ self: super: with self; {
 
   rivet = toPythonModule (pkgs.rivet.override { python3 = python; });
 
-  rjpl = callPackage ../development/python-modules/rjpl { };
-
   rjsmin = callPackage ../development/python-modules/rjsmin { };
 
   rkm-codes = callPackage ../development/python-modules/rkm-codes { };
