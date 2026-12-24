@@ -93,6 +93,7 @@ mapAliases {
   aiooncue = throw "'aiooncue' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   aiopowerwall = throw "'aiopowerwall' was removed because Home Assistant no longer uses it"; # added 2026-12-07
   aiopvpc = throw "'aiopvpc' was removed because Home Assistant now uses 'esios-api'"; # added 2026-12-24
+  aiopylgtv = throw "'aiopylgtv' was removed because Home Assistant now uses 'aiowebostv'"; # added 2026-12-24
   aioquic_1_2 = throw "'aioquic_1_2' has been removed because mitmproxy upgraded to a newer version."; # Added 2026-12-18
   aiosasl = throw "'aiosasl' was removed because it is abandoned upstream and does not work on modern Python versions."; # Added 2026-06-28
   aiosenz = throw "aiosenz was removed because Home Assistant switched to pysenz"; # added 2025-12-29

@@ -506,8 +506,6 @@ self: super: with self; {
 
   aiopyarr = callPackage ../development/python-modules/aiopyarr { };
 
-  aiopylgtv = callPackage ../development/python-modules/aiopylgtv { };
-
   aioqsw = callPackage ../development/python-modules/aioqsw { };
 
   aioquic = callPackage ../development/python-modules/aioquic { };
