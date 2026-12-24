@@ -15826,8 +15826,6 @@ self: super: with self; {
 
   pymetno = callPackage ../development/python-modules/pymetno { };
 
-  pymfy = callPackage ../development/python-modules/pymfy { };
-
   pymicro-vad = callPackage ../development/python-modules/pymicro-vad { };
 
   pymicrobot = callPackage ../development/python-modules/pymicrobot { };
