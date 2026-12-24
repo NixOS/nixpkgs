@@ -10,9 +10,9 @@
   pkg-config,
 
   # buildInputs
+  aws-lc,
   fontconfig,
   moltenvk,
-  openssl,
   sdl3,
   sdl3-ttf,
   vulkan-loader,
@@ -23,7 +23,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gopher64";
-  version = "1.2.2";
+  version = "1.2.6";
 
   __structuredAttrs = true;
 
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     repo = "gopher64";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-+swQAyhYpwIXxjRML2QEX+hwE8yN3b+91/xV2oJ9LOU=";
+    hash = "sha256-kmDygukcMvwtjTmd6hC+hHASJ0rnagzl+6IMFjGzMH8=";
   };
 
   cargoPatches = [
@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./no-homebrew.patch
   ];
 
-  cargoHash = "sha256-rFpXgvh5xdqXM1D/E2G0d2OOZeGSp+oj7rvaj0u+Lck=";
+  cargoHash = "sha256-8lZYWUlwbmcT1vovE2+duEagmMVVfp9bOo6WAjrxRGg=";
 
   # don't use lld on aarch64-linux
   postPatch = ''
@@ -54,7 +54,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   env = {
-    OPENSSL_NO_VENDOR = "1";
     ZSTD_SYS_USE_PKG_CONFIG = true;
     GIT_DESCRIBE = finalAttrs.version;
   };
@@ -69,8 +68,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     fontconfig
-    openssl
     sdl3
     sdl3-ttf
     zstd
