@@ -4781,16 +4781,13 @@ with self;
 
   CHI = buildPerlPackage {
     pname = "CHI";
-    version = "0.61";
+    version = "0.63";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/A/AS/ASB/CHI-0.61.tar.gz";
-      hash = "sha256-WDVFyeUxK7QZOrFt6fVf+PS0p97RKM7o3SywIdRni1s=";
+      url = "mirror://cpan/authors/id/A/AS/ASB/CHI-0.63.tar.gz";
+      hash = "sha256-BQs+eNcyX44Y+libtgXFlZ90kFb93hhy5rO+K4P8UKQ=";
     };
-    preConfigure = ''
-      # fix error 'Unescaped left brace in regex is illegal here in regex'
-      substituteInPlace lib/CHI/t/Driver/Subcache/l1_cache.pm --replace 'qr/CHI stats: {' 'qr/CHI stats: \{'
-    '';
     buildInputs = [
+      CacheCache
       TestClass
       TestDeep
       TestException
