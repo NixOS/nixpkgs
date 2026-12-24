@@ -20574,8 +20574,6 @@ self: super: with self; {
 
   suntime = callPackage ../development/python-modules/suntime { };
 
-  sunwatcher = callPackage ../development/python-modules/sunwatcher { };
-
   sunweg = callPackage ../development/python-modules/sunweg { };
 
   supabase = callPackage ../development/python-modules/supabase { };
