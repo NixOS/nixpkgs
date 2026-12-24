@@ -1590,6 +1590,12 @@
     githubId = 30437811;
     name = "Alex Andrews";
   };
+  AliBreaksStuff = {
+    email = "ali.does.stuff@proton.me";
+    github = "AliBreaksStuff";
+    githubId = 223138164;
+    name = "Ali Mohsin";
+  };
   aliheidary1381 = {
     email = "aliheidary1381@gmail.com";
     github = "aliheidary1381";
