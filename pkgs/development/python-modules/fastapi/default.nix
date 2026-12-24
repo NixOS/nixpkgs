@@ -8,6 +8,7 @@
 
   # dependencies
   annotated-doc,
+  anyio,
   opentelemetry-api,
   starlette,
   pydantic,
@@ -15,11 +16,10 @@
   typing-inspection,
 
   # tests
-  anyio,
   a2wsgi,
   dirty-equals,
   flask,
-  httpx2,
+  gitMinimal,
   inline-snapshot,
   logfire,
   pwdlib,
@@ -27,12 +27,13 @@
   pytest-xdist,
   pytest-timeout,
   pytestCheckHook,
+  python-slugify,
   sentry-sdk,
 
   # optional-dependencies
   fastapi-cli,
-  gitMinimal,
   httpx,
+  httpx2,
   jinja2,
   itsdangerous,
   python-multipart,
@@ -47,14 +48,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastapi";
-  version = "0.162.0";
+  version = "0.168.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fastapi";
     repo = "fastapi";
     tag = finalAttrs.version;
-    hash = "sha256-SGTilW+Y6KZ+xHHdpeZbL3dFX5WfecD5yPDmX+K0UA8=";
+    hash = "sha256-MjXVx4FIF6ntlIETCQ7ROOUso2oaq0gZ9P969F34zC4=";
   };
 
   postPatch = ''
@@ -66,6 +67,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     annotated-doc
+    anyio
     opentelemetry-api
     starlette
     pydantic
@@ -77,62 +79,46 @@ buildPythonPackage (finalAttrs: {
     "opentelemetry-api"
   ];
 
-  optional-dependencies = {
-    all = [
-      fastapi-cli
-      httpx
-      jinja2
-      python-multipart
-      itsdangerous
-      pyyaml
-      email-validator
-      uvicorn
-      pydantic-settings
-      pydantic-extra-types
-      opentelemetry-sdk
-      opentelemetry-exporter-otlp-proto-http
-    ]
-    ++ fastapi-cli.optional-dependencies.standard
-    ++ uvicorn.optional-dependencies.standard;
-    opentelemetry = [
-      opentelemetry-sdk
-      opentelemetry-exporter-otlp-proto-http
-    ];
-    standard = [
-      fastapi-cli
+  optional-dependencies =
+    let
+      opentelemetry = [
+        opentelemetry-sdk
+        opentelemetry-exporter-otlp-proto-http
+      ];
+      common = [
+        fastapi-cli
+        httpx
+        httpx2
+        jinja2
+        python-multipart
+        email-validator
+        uvicorn
+        pydantic-settings
+        pydantic-extra-types
+      ]
+      ++ opentelemetry
+      ++ uvicorn.optional-dependencies.standard;
+    in
+    {
+      inherit opentelemetry;
+      all =
+        common
+        ++ fastapi-cli.optional-dependencies.standard
+        ++ [
+          itsdangerous
+          pyyaml
+        ];
       # FIXME package fastar
-      httpx
-      jinja2
-      python-multipart
-      email-validator
-      uvicorn
-      pydantic-settings
-      pydantic-extra-types
-    ]
-    ++ fastapi-cli.optional-dependencies.standard
-    ++ uvicorn.optional-dependencies.standard;
-    standard-no-fastapi-cloud-cli = [
-      fastapi-cli
-      httpx
-      jinja2
-      python-multipart
-      email-validator
-      uvicorn
-      pydantic-settings
-      pydantic-extra-types
-    ]
-    ++ fastapi-cli.optional-dependencies.standard-no-fastapi-cloud-cli
-    ++ uvicorn.optional-dependencies.standard;
-  };
+      standard = common ++ fastapi-cli.optional-dependencies.standard;
+      standard-no-fastapi-cloud-cli =
+        common ++ fastapi-cli.optional-dependencies.standard-no-fastapi-cloud-cli;
+    };
 
   nativeCheckInputs = [
-    a2wsgi
-    anyio
     a2wsgi
     dirty-equals
     flask
     gitMinimal
-    httpx2
     inline-snapshot
     logfire
     pwdlib
@@ -140,10 +126,14 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     pytest-xdist
     pytest-timeout
+    python-slugify
     sentry-sdk
   ]
   ++ anyio.optional-dependencies.trio
   ++ finalAttrs.finalPackage.passthru.optional-dependencies.all;
+
+  # Telemetry tests start an OTLP collector on 127.0.0.1.
+  __darwinAllowLocalNetworking = true;
 
   disabledTests = [
     # Coverage test
