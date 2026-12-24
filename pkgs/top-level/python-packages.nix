@@ -19799,8 +19799,6 @@ self: super: with self; {
 
   somajo = callPackage ../development/python-modules/somajo { };
 
-  somfy-mylink-synergy = callPackage ../development/python-modules/somfy-mylink-synergy { };
-
   somweb = callPackage ../development/python-modules/somweb { };
 
   sonos-websocket = callPackage ../development/python-modules/sonos-websocket { };
