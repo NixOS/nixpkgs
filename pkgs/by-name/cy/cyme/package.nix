@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cyme";
-  version = "3.0.2";
+  version = "3.1.0";
 
   src = fetchFromGitHub {
     owner = "tuna-f1sh";
     repo = "cyme";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-7+7OGG++UmUfSut/P5HWbim7dAw+dT9FxvNxkpBJciI=";
+    hash = "sha256-g/v9Bp/+nDAU0gYK1YCggpTjFdHPY+aYw8cMKu9lriA=";
   };
 
-  cargoHash = "sha256-nnZ0vquGARZ/JlUVBVPzPpwSBYdmZ2bjOMx6fQe1jis=";
+  cargoHash = "sha256-XY+94ue56zLExp1ApR+tviIgMSDti63sHZM3O/BW38o=";
 
   nativeBuildInputs = [
     pkg-config

@@ -14,16 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "monocle";
-  version = "1.6.3";
+  version = "1.6.4";
 
   src = fetchFromGitHub {
     owner = "bgpkit";
     repo = "monocle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wdm2nHT0fP3av0U3g4wEUccN/1AyCJavE56AZZcBa2I=";
+    hash = "sha256-zmrBAVTDmPIlS5Acn1LmMq5rZVOVJyM7WAU0itAFaB4=";
   };
 
-  cargoHash = "sha256-6Va3wsWQ2QDxvWxb/XDNwQ+DscM2KWMsh8RL+Xluco0=";
+  cargoHash = "sha256-IxRQ8QmTDIeWw4QuDav1InUyCGBWTQu4X9A6XgM32Jc=";
 
   env = {
     AWS_LC_SYS_USE_SYSTEM = true;
