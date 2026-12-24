@@ -3172,8 +3172,6 @@ self: super: with self; {
 
   cinemagoer = callPackage ../development/python-modules/cinemagoer { };
 
-  circuit-webhook = callPackage ../development/python-modules/circuit-webhook { };
-
   circuitbreaker = callPackage ../development/python-modules/circuitbreaker { };
 
   circus = callPackage ../development/python-modules/circus { };
