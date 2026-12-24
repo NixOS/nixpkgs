@@ -14,11 +14,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libpciaccess";
-  version = "0.19";
+  version = "0.19.1";
 
   src = fetchurl {
     url = "mirror://xorg/individual/lib/libpciaccess-${finalAttrs.version}.tar.xz";
-    hash = "sha256-PFWqhsguVKTjEJeG8EY1MNU7NrbRz9FGFkVPmF3SqkM=";
+    hash = "sha256-T+V3ykm8AZpqfSJQzhfBub5Q2OMDWVndUfjCz5AOvkk=";
   };
 
   strictDeps = true;
