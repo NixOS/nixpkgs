@@ -22,7 +22,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openxcom-extended";
-  version = "8.7.1";
+  version = "8.7.2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -30,8 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "MeridianOXC";
     repo = "OpenXcom";
-    rev = "441cae1b071d249d40a223858cb6bd07fd5d791b";
-    hash = "sha256-SGLZGguLzBp4A4RpkpYzvjagNmxPpTzrLWblMwqE9OI=";
+    rev = "b98e252dac417ffed339aa76c0c2211a26bfe962";
+    hash = "sha256-XT6b2elNODaCtcr9KTt7+XuxNgb9WaBgvSO86JU9jQA=";
   };
 
   patches = [
