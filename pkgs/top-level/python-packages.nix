@@ -17253,8 +17253,6 @@ self: super: with self; {
 
   python-fx = callPackage ../development/python-modules/python-fx { };
 
-  python-gammu = callPackage ../development/python-modules/python-gammu { };
-
   python-gc100 = callPackage ../development/python-modules/python-gc100 { };
 
   python-gitlab = callPackage ../development/python-modules/python-gitlab { };

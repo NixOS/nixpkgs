@@ -758,6 +758,7 @@ mapAliases {
   python-duco-client = throw "'python-duco-client' was removed because Home Assistant now uses 'python-duco-connectivity'"; # added 2026-12-24
   python-etherscan-api = warnAlias "'python-etherscan-api' has been renamed to 'etherscan-python'" etherscan-python; # Added 2026-10-31
   python-ethtool = throw "'python-ethtool' has been renamed to/replaced by 'ethtool'"; # Converted to throw 2025-10-29
+  python-gammu = throw "'python-gammu' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   python-igraph = throw "'python-igraph' has been renamed to/replaced by 'igraph'"; # Converted to throw 2025-10-29
   python-jsonrpc-server = throw "python-jsonrpc-server has been removed because it was no longer used by anything"; # added 2025-11-11
   python-Levenshtein = throw "'python-Levenshtein' has been renamed to/replaced by 'levenshtein'"; # Converted to throw 2025-10-29
