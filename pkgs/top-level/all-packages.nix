@@ -7347,11 +7347,6 @@ with pkgs;
 
   docbook_xml_dtd_45 = callPackage ../data/sgml+xml/schemas/xml-dtd/docbook/4.5.nix { };
 
-  inherit (callPackages ../data/sgml+xml/stylesheets/xslt/docbook-xsl { })
-    docbook-xsl-nons
-    docbook-xsl-ns
-    ;
-
   documentation-highlighter = callPackage ../misc/documentation-highlighter { };
 
   moeli = eduli;
