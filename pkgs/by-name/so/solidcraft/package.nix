@@ -25,17 +25,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "solidcraft";
-  version = "0.68.0";
+  version = "0.71.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tangency-labs";
     repo = "solidcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EUgI8YfxilFTYCVOMmcLcLpCk7wAlPQDVDIUxtFF8d8=";
+    hash = "sha256-2hQRkhNvUM7JOayWbnllcADvwAI1V9Etf4CioA0xZqk=";
   };
 
-  cargoHash = "sha256-QVLpYqdWjhQEkOLWOBn/b7FiaSc3kEPQFHATlNgPzgA=";
+  cargoHash = "sha256-a9qmU8X5iHZbRB0hqNTA507qqHThvr85XgJmPuL5TGA=";
 
   cargoBuildFlags = [
     "-p"
