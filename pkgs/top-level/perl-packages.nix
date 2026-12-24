@@ -38363,10 +38363,10 @@ with self;
 
   URITemplate = buildPerlPackage {
     pname = "URI-Template";
-    version = "0.24";
+    version = "0.25";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/B/BR/BRICAS/URI-Template-0.24.tar.gz";
-      hash = "sha256-aK4tYbV+FNytD4Kvr/3F7AW1B6HpyN9aphOKqipbEd4=";
+      url = "mirror://cpan/authors/id/B/BR/BRICAS/URI-Template-0.25.tar.gz";
+      hash = "sha256-GPrPbfTeyBIFmCMjVAegBk2a2pgS1wwz0R/Ti/vzsDc=";
     };
     propagatedBuildInputs = [ URI ];
     meta = {
