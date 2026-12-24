@@ -8799,12 +8799,12 @@ final: prev: {
 
   lazydev-nvim = buildVimPlugin {
     pname = "lazydev.nvim";
-    version = "1.10.0-unstable-2026-03-14";
+    version = "1.11.0";
     src = fetchFromGitHub {
       owner = "folke";
       repo = "lazydev.nvim";
-      rev = "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d";
-      hash = "sha256-Tsg1wNdySi6nK00sq1qDBRkRRlpdMCXVToDJ1SiqnPQ=";
+      tag = "v1.11.0";
+      hash = "sha256-QjcIQxkAOotMKaTS2fOG8P5V+XPYaFx/uG5bER79CTI=";
     };
     meta.homepage = "https://github.com/folke/lazydev.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
