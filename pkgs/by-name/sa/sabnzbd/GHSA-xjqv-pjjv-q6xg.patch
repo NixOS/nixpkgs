@@ -1,0 +1,30 @@
+GHSA-xjqv-pjjv-q6xg: Check the hostname when local clients bypass login
+
+Upstream: https://github.com/sabnzbd/sabnzbd/commit/d3c7434aebb7585b5639d5573326b4da4e8bc93a
+login_bypassed: https://github.com/sabnzbd/sabnzbd/commit/b192a7eca4ff648fd552ead51e8316b1854053f5
+
+--- a/sabnzbd/interface.py
++++ b/sabnzbd/interface.py
+@@ -243,13 +243,20 @@
+     return is_allowed
+
+
++def login_bypassed():
++    if not cfg.username() or not cfg.password():
++        return True
++
++    return cfg.html_login() and cfg.inet_exposure() == 5 and check_access(access_type=6)
++
++
+ def check_hostname():
+     """Check if hostname is allowed, to mitigate DNS-rebinding attack.
+     Similar to CVE-2019-5702, we need to add protection even
+     if only allowed to be accessed via localhost.
+     """
+-    # If login is enabled, no API-key can be deducted
+-    if cfg.username() and cfg.password():
++    # Only skip hostname validation when this client must log in.
++    if not login_bypassed():
+         return True
+
+     # Don't allow requests without Host
