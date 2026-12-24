@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   buildDotnetModule,
   dotnetCorePackages,
@@ -20,6 +21,9 @@ buildDotnetModule (finalAttrs: {
     hash = "sha256-V9uFfRpjfeRX8tZ3aPuwp5/TY3mFMby7x4qkkWWWJVY=";
   };
 
+  doCheck = true;
+
+  __darwinAllowLocalNetworking = true;
   dotnet-runtime = dotnetCorePackages.runtime_10_0;
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
 
@@ -28,9 +32,15 @@ buildDotnetModule (finalAttrs: {
     "-p:PublishSingleFile=false"
   ];
 
+  dotnetTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    "--environment"
+    "DOTNET_SYSTEM_NET_DISABLEIPV6=1"
+  ];
+
   executables = [ "ProtectionScan" ];
   nugetDeps = ./deps.json;
   projectFile = "ProtectionScan/ProtectionScan.csproj";
+  testProjectFile = "BinaryObjectScanner.Test/BinaryObjectScanner.Test.csproj";
 
   passthru.updateScript = nix-update-script { };
 
