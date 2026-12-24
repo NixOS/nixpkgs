@@ -18842,8 +18842,6 @@ self: super: with self; {
 
   runtype = callPackage ../development/python-modules/runtype { };
 
-  russound = callPackage ../development/python-modules/russound { };
-
   rustworkx = callPackage ../development/python-modules/rustworkx { };
 
   ruuvitag-ble = callPackage ../development/python-modules/ruuvitag-ble { };
