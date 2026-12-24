@@ -20,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "gsoap";
   version = "2.8.149";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
     url = "mirror://sourceforge/gsoap2/gsoap_${finalAttrs.version}.zip";
     hash = "sha256-cu19mNC2Go5kcFEVy+TaJtGi1TWMxlto99nKQPuIvw8=";
