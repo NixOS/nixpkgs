@@ -2500,8 +2500,6 @@ with pkgs;
 
   splot = haskell.lib.compose.justStaticExecutables haskellPackages.splot;
 
-  sshfs = sshfs-fuse; # added 2017-08-14
-
   inherit (callPackages ../tools/misc/sshx { })
     sshx
     sshx-server

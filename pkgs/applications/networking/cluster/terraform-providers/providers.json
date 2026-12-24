@@ -1057,11 +1057,11 @@
     "vendorHash": null
   },
   "oracle_oci": {
-    "hash": "sha256-W/Bukf7Oio6Amlr+r1o4mRW9SOkcC1R6cGJqYOo6sjA=",
+    "hash": "sha256-gOv84QEsU6EvqtjDs6mJLDMzGp8k3XcH0PEtFloTP7M=",
     "homepage": "https://registry.terraform.io/providers/oracle/oci",
     "owner": "oracle",
     "repo": "terraform-provider-oci",
-    "rev": "v9.16.0",
+    "rev": "v10.1.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
