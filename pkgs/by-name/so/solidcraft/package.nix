@@ -111,7 +111,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       asl20
     ];
     mainProgram = "solidcraft";
-    maintainers = with lib.maintainers; [ cakeforcat ];
+    maintainers = with lib.maintainers; [
+      cakeforcat
+      doronbehar
+    ];
     platforms = lib.platforms.unix;
   };
 
