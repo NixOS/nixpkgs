@@ -10072,8 +10072,6 @@ self: super: with self; {
 
   lief = (toPythonModule (pkgs.lief.override { python3 = python; })).py;
 
-  life360 = callPackage ../development/python-modules/life360 { };
-
   lifelines = callPackage ../development/python-modules/lifelines { };
 
   lifx-async = callPackage ../development/python-modules/lifx-async { };

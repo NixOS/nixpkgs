@@ -461,6 +461,7 @@ mapAliases {
   libpurecool = throw "'libpurecool' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   libpyfoscam = throw "libpyfoscam was removed because Home Assistant switched to libpyfoscamcgi"; # added 2025-07-03
   libvirt = libvirt-python; # added 2026-07-20
+  life360 = throw "'life360' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   line_profiler = throw "'line_profiler' has been renamed to/replaced by 'line-profiler'"; # Converted to throw 2025-10-29
   linear-garage-door = throw "'linear-garage-door' has been superseded by 'nice-go'"; # Added 2025-11-16
   linear_operator = throw "'linear_operator' has been renamed to/replaced by 'linear-operator'"; # Converted to throw 2025-10-29
