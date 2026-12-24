@@ -3,7 +3,7 @@
   lib,
   fetchFromGitHub,
   cmake,
-  docbook_xsl,
+  docbook-xsl-nons,
   libxslt,
   c-ares,
   cjson,
@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     for f in html manpage ; do
       substituteInPlace man/$f.xsl \
-        --replace http://docbook.sourceforge.net/release/xsl/current ${docbook_xsl}/share/xml/docbook-xsl
+        --replace http://docbook.sourceforge.net/release/xsl/current ${docbook-xsl-nons}/share/xml/docbook-xsl
     done
   '';
 
@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
-    docbook_xsl
+    docbook-xsl-nons
     libxslt
   ];
 

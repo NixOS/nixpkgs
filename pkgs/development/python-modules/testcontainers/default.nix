@@ -16,17 +16,22 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "testcontainers";
-  version = "4.15.0";
+  version = "4.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "testcontainers";
     repo = "testcontainers-python";
     tag = "testcontainers-v${finalAttrs.version}";
-    hash = "sha256-QJf7a7eA+UlxE6trO54APaEQdPqCkU8g5wJ0MbsuBkk=";
+    hash = "sha256-89D8h/X/AcltBvvdHfSq7dA6eLqIYeY8+o5XstwiIfI=";
   };
 
   postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail \
+        "hatchling>=1.26,<1.32" \
+        "hatchling"
+
     echo "${finalAttrs.version}" > VERSION
   '';
 

@@ -5,7 +5,7 @@
 
   # nativeBuildInputs
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   installShellFiles,
   libxslt,
   pkg-config,
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     installShellFiles
     libxslt
     pkg-config
@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postBuild = ''
-    make DB2MAN=${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl man
+    make DB2MAN=${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl man
   '';
 
   postInstall = ''

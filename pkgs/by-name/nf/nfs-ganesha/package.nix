@@ -27,7 +27,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nfs-ganesha";
-  version = "15.14"; # nixpkgs-update: no auto update
+  version = "16.0"; # nixpkgs-update: no auto update
 
   outputs = [
     "out"
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "nfs-ganesha";
     repo = "nfs-ganesha";
     tag = "V${finalAttrs.version}";
-    hash = "sha256-EpSqWEpfBWz7/kClt6z5c7w06YtR2fKhljX7iYT3zDA=";
+    hash = "sha256-cSJ8WrPN11x6yvuuev/YYgiBWVLbvzsVhcuKBchxjus=";
     fetchSubmodules = true;
   };
 

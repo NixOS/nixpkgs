@@ -20,13 +20,13 @@ let
 in
 beamPackages.mixRelease rec {
   pname = "pinchflat-ngx";
-  version = "2026.12.0";
+  version = "2026.12.1";
 
   src = fetchFromGitHub {
     owner = "TheBadFella";
     repo = "Pinchflat-NGX";
     tag = version;
-    hash = "sha256-OcQNw35wAURCZ0jds5rTHJUj/A3JI/5jSJu3T/0/d8U=";
+    hash = "sha256-P4s6MMxANGFOwCMDuYpgBtE4I2dOeTtM98byrJp5MvA=";
   };
 
   # force compile exqlite using our version

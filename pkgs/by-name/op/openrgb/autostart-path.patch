@@ -1,0 +1,12 @@
+diff --git a/AutoStart/AutoStart-Linux.cpp b/AutoStart/AutoStart-Linux.cpp
+index 1a4829e..b989e24 100644
+--- a/AutoStart/AutoStart-Linux.cpp
++++ b/AutoStart/AutoStart-Linux.cpp
+@@ -119,6 +119,7 @@ bool AutoStart::IsAutoStartEnabled()
+ 
+ std::string AutoStart::GetExePath()
+ {
++    return("openrgb");
+     /*-----------------------------------------------------*\
+     | When running from an AppImage, the AppImage runtime   |
+     | sets the APPIMAGE environment variable to the path of |

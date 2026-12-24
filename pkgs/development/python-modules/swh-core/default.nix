@@ -52,7 +52,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "swh-core";
-  version = "5.1.2";
+  version = "5.2.0";
   pyproject = true;
 
   src = fetchFromGitLab {
@@ -61,7 +61,7 @@ buildPythonPackage (finalAttrs: {
     owner = "devel";
     repo = "swh-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Gpp3EU2fM6a5kB/LZ6yBTwZ9qticWlsVqydkmWJEI8U=";
+    hash = "sha256-QOzfyIhU3a6A5TFbLYaOEI4da83YPRCtN4kXDAoVn8w=";
   };
 
   build-system = [

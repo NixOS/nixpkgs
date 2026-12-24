@@ -12,7 +12,7 @@
   wrapGAppsHook3,
   gtk3,
   xmlto,
-  docbook_xsl,
+  docbook-xsl-nons,
   autoreconfHook,
   dbus,
   enableVideo ? stdenv.hostPlatform.isLinux,
@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
     pkg-config
     xmlto
     autoreconfHook
-    docbook_xsl
+    docbook-xsl-nons
   ]
   ++ lib.optionals enableVideo [
     wrapGAppsHook3

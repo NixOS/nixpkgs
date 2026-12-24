@@ -10,7 +10,7 @@
   asciidoc,
   xmlto,
   makeWrapper,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   libxslt,
   flex,
@@ -103,7 +103,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     asciidoc
     xmlto
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     libxslt
     flex

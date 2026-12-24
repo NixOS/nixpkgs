@@ -12678,6 +12678,8 @@ self: super: with self; {
 
   nvidia-resiliency-ext = callPackage ../development/python-modules/nvidia-resiliency-ext { };
 
+  nvitop = callPackage ../development/python-modules/nvitop { };
+
   nvmath-python = callPackage ../development/python-modules/nvmath-python { };
 
   nvtx = callPackage ../development/python-modules/nvtx {
@@ -13257,7 +13259,9 @@ self: super: with self; {
 
   optax = callPackage ../development/python-modules/optax { };
 
-  optiland = callPackage ../development/python-modules/optiland { };
+  optiland = callPackage ../development/python-modules/optiland {
+    inherit (pkgs) mesa;
+  };
 
   optimistix = callPackage ../development/python-modules/optimistix { };
 
@@ -19006,8 +19010,6 @@ self: super: with self; {
 
   sabctools = callPackage ../development/python-modules/sabctools { };
 
-  sabyenc3 = callPackage ../development/python-modules/sabyenc3 { };
-
   sacn = callPackage ../development/python-modules/sacn { };
 
   sacrebleu = callPackage ../development/python-modules/sacrebleu { };
@@ -19437,8 +19439,6 @@ self: super: with self; {
   sfepy = callPackage ../development/python-modules/sfepy { };
 
   sfrbox-api = callPackage ../development/python-modules/sfrbox-api { };
-
-  sgmllib3k = callPackage ../development/python-modules/sgmllib3k { };
 
   sgp4 = callPackage ../development/python-modules/sgp4 { };
 

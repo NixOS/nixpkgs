@@ -4,7 +4,7 @@
   nmap,
   jq,
   cifs-utils,
-  sshfs,
+  sshfs-fuse,
   fetchFromGitHub,
   makeWrapper,
 }:
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
         nmap
         jq
         cifs-utils
-        sshfs
+        sshfs-fuse
       ]
     }
   '';

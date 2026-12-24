@@ -6119,6 +6119,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  fimloom-nvim = buildVimPlugin {
+    pname = "fimloom.nvim";
+    version = "0.2.1-unstable-2026-12-22";
+    src = fetchFromGitHub {
+      owner = "AnkurAlpha";
+      repo = "fimloom.nvim";
+      rev = "791b3d1a56f4a1d7dfe6349e1dd63a776d72531f";
+      hash = "sha256-qQZyresFwe3FkpQ6zJb5FkB9UwqeM+nzEx3Uf7t5NO8=";
+    };
+    meta.homepage = "https://github.com/AnkurAlpha/fimloom.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   fine-cmdline-nvim = buildVimPlugin {
     pname = "fine-cmdline.nvim";
     version = "0-unstable-2026-03-19";

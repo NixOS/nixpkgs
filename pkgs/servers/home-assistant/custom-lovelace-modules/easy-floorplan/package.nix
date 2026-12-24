@@ -7,13 +7,13 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "easy-floorplan";
-  version = "3.4.0";
+  version = "3.5.0";
 
   src = fetchFromGitHub {
-    owner = "nicosandller";
+    owner = "irori-org";
     repo = "easy-floorplan";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Nvj0DcPXt5fJ3+jZS3TCBf4PRuvyP/Rbow808w8UZss=";
+    hash = "sha256-0ot0RG6qOvCQqDJ3MKy2zgPnLxKEXpCJY3D9CFkgynY=";
   };
 
   npmDepsHash = "sha256-hY9YRAac/gr2iOQD5ionYKh1mCh4tgXGIpXjFPjcHeE=";
@@ -30,8 +30,8 @@ buildNpmPackage (finalAttrs: {
 
   meta = {
     description = "Interactive Home Assistant floorplan card with a visual drag-and-drop editor";
-    homepage = "https://github.com/nicosandller/easy-floorplan";
-    changelog = "https://github.com/nicosandller/easy-floorplan/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    homepage = "https://github.com/irori-org/easy-floorplan";
+    changelog = "https://github.com/irori-org/easy-floorplan/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ rhoriguchi ];
     platforms = lib.platforms.all;

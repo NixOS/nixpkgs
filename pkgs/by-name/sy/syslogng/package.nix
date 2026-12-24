@@ -26,7 +26,7 @@
   libuuid,
   libivykis,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   pcre2,
   mongoc,
   rabbitmq-c,
@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--enable-manpages"
-    "--with-docbook=${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+    "--with-docbook=${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl"
     "--enable-dynamic-linking"
     "--enable-systemd"
     "--enable-smtp"
