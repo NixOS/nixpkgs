@@ -8,7 +8,7 @@
 
 buildDunePackage (finalAttrs: {
   pname = "mad";
-  version = "0.5.3";
+  version = "0.5.4";
 
   minimalOCamlVersion = "4.06";
 
@@ -16,7 +16,7 @@ buildDunePackage (finalAttrs: {
     owner = "savonet";
     repo = "ocaml-mad";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rSFzWyUYTrGL7GvVsY5qKdCXqY/XJQkuBerexG838jc=";
+    hash = "sha256-Zv/yc0206zYPOzR0IJgkQXsyNi9vv1sTToXqBsdbPX8=";
   };
 
   buildInputs = [ dune-configurator ];
