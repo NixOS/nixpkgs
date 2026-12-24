@@ -17429,8 +17429,6 @@ self: super: with self; {
 
   python-ndn = callPackage ../development/python-modules/python-ndn { };
 
-  python-nest = callPackage ../development/python-modules/python-nest { };
-
   python-neutronclient = callPackage ../development/python-modules/python-neutronclient { };
 
   python-nmap = callPackage ../development/python-modules/python-nmap { };
