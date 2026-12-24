@@ -1,41 +1,51 @@
 {
   lib,
+  fetchFromGitHub,
   buildDotnetModule,
   dotnetCorePackages,
-  fetchFromGitHub,
+  nix-update-script,
 }:
 
-buildDotnetModule rec {
-  pname = "BinaryObjectScanner";
+buildDotnetModule (finalAttrs: {
+  pname = "binary-object-scanner";
   version = "3.3.4";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "SabreTools";
     repo = "BinaryObjectScanner";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-FiSBJO4ic/KjokUEP0uB1WNfFRcOWH/x0y9yJMKnl4Q=";
   };
 
-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
   dotnet-runtime = dotnetCorePackages.runtime_9_0;
+  dotnet-sdk = dotnetCorePackages.sdk_9_0;
+
   dotnetFlags = [ "-p:TargetFramework=net9.0" ];
+
+  executables = [
+    "ProtectionScan"
+    "ExtractionTool"
+  ];
+
   nugetDeps = ./deps.json;
 
   projectFile = [
     "ProtectionScan/ProtectionScan.csproj"
     "ExtractionTool/ExtractionTool.csproj"
   ];
-  executables = [
-    "ProtectionScan"
-    "ExtractionTool"
-  ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
+    description = "Copy protection, packer, and archive scanner";
     homepage = "https://github.com/SabreTools/BinaryObjectScanner";
-    description = "C# protection, packer, and archive scanning library. Provides ProtectionScan and ExtractionTool";
+    changelog = "https://github.com/SabreTools/BinaryObjectScanner/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ hughobrien ];
-    platforms = lib.platforms.unix ++ lib.platforms.windows;
+    platforms = lib.platforms.unix;
     mainProgram = "ProtectionScan";
   };
-}
+})
