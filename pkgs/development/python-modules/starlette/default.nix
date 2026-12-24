@@ -5,6 +5,7 @@
 
   # build-system
   hatchling,
+  uv-dynamic-versioning,
 
   # dependencies
   anyio,
@@ -29,17 +30,20 @@
 
 buildPythonPackage rec {
   pname = "starlette";
-  version = "1.10.0";
+  version = "1.11.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Kludex";
     repo = "starlette";
     tag = version;
-    hash = "sha256-9Ti2ktDNfZcG1gVccew06ascsBtUUTGp9ZEJoe0f/aM=";
+    hash = "sha256-CFaFTJc3qemzCW8VJpZWmli9xwGG3FY8b1O/Sk2yx84=";
   };
 
-  build-system = [ hatchling ];
+  build-system = [
+    hatchling
+    uv-dynamic-versioning
+  ];
 
   dependencies = [ anyio ];
 
@@ -67,7 +71,7 @@ buildPythonPackage rec {
   };
 
   meta = {
-    changelog = "https://github.com/Kludex/starlette/blob/${src.tag}/docs/release-notes.md";
+    changelog = "https://github.com/Kludex/starlette/releases/tag/${src.tag}";
     downloadPage = "https://github.com/Kludex/starlette";
     homepage = "https://starlette.dev";
     description = "Little ASGI framework that shines";
