@@ -1,0 +1,54 @@
+diff --git a/music_assistant/helpers/util.py b/music_assistant/helpers/util.py
+index a3c9638..ca78471 100644
+--- a/music_assistant/helpers/util.py
++++ b/music_assistant/helpers/util.py
+@@ -1551,36 +1551,11 @@ async def _get_provider_module() -> ProviderModuleType:
+         # nothing a community provider asks for may end up in the server environment
+         return await _get_provider_module()
+ 
+-    requirements = manifest.requirements
+-    # ensure module requirements are met
+-    for requirement in requirements:
+-        if requirement in _checked_requirements:
+-            continue
+-        if "==" not in requirement:
+-            # we should really get rid of unpinned requirements
+-            continue
+-        package_name, version = requirement.split("==", 1)
+-        # importlib.metadata can't resolve extras (e.g. aiosendspin[server]), so strip them
+-        package_name = package_name.split("[", 1)[0]
+-        installed_version = await get_package_version(package_name)
+-        if installed_version == "0.0.0":
+-            # ignore editable installs
+-            _checked_requirements.add(requirement)
+-            continue
+-        if installed_version != version:
+-            await install_package(requirement)
+-        _checked_requirements.add(requirement)
+-
+     # try to load the module
+     try:
+         return await _get_provider_module()
+     except ImportError:
+-        # (re)install ALL requirements
+-        for requirement in requirements:
+-            await install_package(requirement)
+-    # try loading the provider again to be safe
+-    # this will fail if something else is wrong (as it should)
+-    return await _get_provider_module()
++        raise RuntimeError(f"Configure {manifest.domain} in `services.music-assistant.providers` to install the required dependencies.")
+ 
+ 
+ def set_provider_tier(manifest: ProviderManifest, tier: ProviderTier) -> None:
+diff --git a/music_assistant/providers/ytmusic/__init__.py b/music_assistant/providers/ytmusic/__init__.py
+index 756de6b..9f35d6f 100644
+--- a/music_assistant/providers/ytmusic/__init__.py
++++ b/music_assistant/providers/ytmusic/__init__.py
+@@ -289,7 +284,6 @@ async def get_troubleshoot_problems(self) -> list[TroubleshootProblem]:
+     async def handle_async_init(self) -> None:
+         """Set up the YTMusic provider."""
+         logging.getLogger("yt_dlp").setLevel(self.logger.level + 10)
+-        await self._install_packages()
+         self._cookie = str(self.get_setup_value(CONF_COOKIE))
+         self._po_token_server_url = (
+             self.get_setup_value(CONF_PO_TOKEN_SERVER_URL) or DEFAULT_PO_TOKEN_SERVER_URL

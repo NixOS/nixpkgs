@@ -1,0 +1,42 @@
+[
+  {
+    "pname": "CommandLineParser",
+    "version": "2.9.1",
+    "hash": "sha256-ApU9y1yX60daSjPk3KYDBeJ7XZByKW8hse9NRZGcjeo="
+  },
+  {
+    "pname": "Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0",
+    "hash": "sha256-Dfb0wPLTjMIGoGRhEL/YqqdIxxr0yk/mfUHYjKpxuho="
+  },
+  {
+    "pname": "PeNet",
+    "version": "5.1.0",
+    "hash": "sha256-8E/RiK1JuH5gs1e58VRIlkZHZC0cxFS5bESai6qzuMk="
+  },
+  {
+    "pname": "PeNet.Asn1",
+    "version": "2.0.1",
+    "hash": "sha256-ypIptb5VOAa4GHvVdd1no1CoyiOKOegFs52tZHj435I="
+  },
+  {
+    "pname": "runtime.linux-arm64.Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0",
+    "hash": "sha256-w+sXAkthxY0waTE7DWBMvz/Z6SOzQcCi6wkwuVmIJbk="
+  },
+  {
+    "pname": "runtime.linux-x64.Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0",
+    "hash": "sha256-d9JQzOYOksi+v6eNNB5DXhNsgl+wwW76Z87qr7XvfW8="
+  },
+  {
+    "pname": "runtime.osx-arm64.Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0",
+    "hash": "sha256-ARfKfMroK1qXAoA/KuIAQttOulTnhP0Z9yfdwKw8zM4="
+  },
+  {
+    "pname": "System.Security.Cryptography.Pkcs",
+    "version": "8.0.1",
+    "hash": "sha256-KMNIkJ3yQ/5O6WIhPjyAIarsvIMhkp26A6aby5KkneU="
+  }
+]

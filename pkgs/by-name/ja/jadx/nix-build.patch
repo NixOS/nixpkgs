@@ -1,0 +1,78 @@
+diff --git a/jadx-gui/build.gradle.kts b/jadx-gui/build.gradle.kts
+index 3c2fe58..601c48f 100644
+--- a/jadx-gui/build.gradle.kts
++++ b/jadx-gui/build.gradle.kts
+@@ -6,7 +6,6 @@
+ 	id("jadx-library")
+ 
+ 	alias(libs.plugins.shadow)
+-	alias(libs.plugins.launch4j)
+ 	alias(libs.plugins.beryx.runtime)
+ }
+ 
+@@ -155,41 +154,6 @@
+ 	}
+ }
+ 
+-launch4j {
+-	mainClassName.set(application.mainClass.get())
+-	copyConfigurable.set(listOf<Any>())
+-	dontWrapJar.set(true)
+-	icon.set("$projectDir/dist/windows/jadx-logo.ico")
+-	outfile.set("jadx-gui-$jadxVersion.exe")
+-	version.set(jadxVersion)
+-	copyright.set("Skylot")
+-	windowTitle.set("jadx")
+-	companyName.set("jadx")
+-	jreMinVersion.set("11")
+-	jvmOptions.set(escapeJVMOptions())
+-	requires64Bit.set(true)
+-	downloadUrl.set("https://www.oracle.com/java/technologies/downloads/#jdk21-windows")
+-	supportUrl.set("https://github.com/skylot/jadx")
+-
+-	bundledJrePath.set(if (project.hasProperty("bundleJRE")) "%EXEDIR%/jre" else "%JAVA_HOME%")
+-	classpath.set(
+-		tasks
+-			.getByName("shadowJar")
+-			.outputs.files
+-			.map { "%EXEDIR%/lib/${it.name}" }
+-			.sorted()
+-			.toList(),
+-	)
+-
+-	chdir.set("") // don't change current dir
+-	libraryDir.set("") // don't add any libs
+-}
+-
+-fun escapeJVMOptions(): List<String> =
+-	application.applicationDefaultJvmArgs
+-		.toList()
+-		.map { if (it.startsWith("-D")) "\"$it\"" else it }
+-
+ runtime {
+ 	addOptions("--strip-debug", "--no-header-files", "--no-man-pages")
+ 	addModules(
+@@ -257,11 +221,6 @@ fun escapeJVMOptions(): List<String> =
+ 			include("*.jar")
+ 			into("lib")
+ 		}
+-		val exeTask = tasks.getByName("createExe")
+-		dependsOn(exeTask)
+-		from(exeTask.outputs) {
+-			include("*.exe")
+-		}
+ 		into(layout.buildDirectory.dir("jadx-gui-win"))
+ 		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+ 	}
+@@ -282,11 +241,6 @@ fun escapeJVMOptions(): List<String> =
+ 			include("*.jar")
+ 			into("lib")
+ 		}
+-		val exeTask = tasks.getByName("createExe")
+-		dependsOn(exeTask)
+-		from(exeTask.outputs) {
+-			include("*.exe")
+-		}
+ 		into(layout.buildDirectory.dir("jadx-gui-with-jre-win"))
+ 		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+ 	}

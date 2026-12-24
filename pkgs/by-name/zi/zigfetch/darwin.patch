@@ -1,0 +1,13 @@
+diff --git a/build.zig b/build.zig
+--- a/build.zig
++++ b/build.zig
+@@ -80,6 +80,9 @@
+     if (is_macos) {
+         exe.root_module.linkFramework("CoreFoundation", .{ .needed = true });
+         exe.root_module.linkFramework("IOKit", .{ .needed = true });
++        exe.root_module.addFrameworkPath(.{
++            .cwd_relative = "@darwin-frameworks@",
++        });
+     }
+ 
+     // This declares intent for the executable to be installed into the

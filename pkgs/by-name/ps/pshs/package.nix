@@ -1,0 +1,55 @@
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  meson,
+  ninja,
+  pkg-config,
+  libevent,
+  file,
+  qrencode,
+  openssl,
+  miniupnpc,
+  nix-update-script,
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+  pname = "pshs";
+  version = "0.4.5";
+
+  src = fetchFromGitHub {
+    owner = "gentoo";
+    repo = "pshs";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-T2SmFoK7o86q8l8BfWL8rQpw4QkSOJmEsftpRUj2BV4=";
+  };
+
+  nativeBuildInputs = [
+    meson
+    ninja
+    pkg-config
+  ];
+
+  buildInputs = [
+    libevent
+    file
+    qrencode
+    openssl
+    miniupnpc
+  ];
+
+  strictDeps = true;
+
+  __structuredAttrs = true;
+
+  passthru.updateScript = nix-update-script { };
+
+  meta = {
+    description = "Pretty small HTTP server - a command-line tool to share files";
+    mainProgram = "pshs";
+    homepage = "https://github.com/mgorny/pshs";
+    sourceProvenance = [ lib.sourceTypes.fromSource ];
+    license = lib.licenses.gpl2Plus;
+    platforms = lib.platforms.unix;
+  };
+})

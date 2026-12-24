@@ -1,0 +1,13 @@
+Fix -Werror=format-security: non-literal format string
+
+--- a/src/ui-dialogs.c
++++ b/src/ui-dialogs.c
+@@ -808,7 +808,7 @@
+ 			GTK_MESSAGE_WARNING,
+ 			//GTK_MESSAGE_INFO,
+ 			GTK_BUTTONS_NONE,
+-			msgtitle
++			"%s", msgtitle
+ 		);
+ 
+ 		g_free(msgtitle);
