@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
-  gitUpdater,
+  nix-update-script,
   pytestCheckHook,
   pytest-cov-stub,
   attrs,
@@ -32,7 +32,7 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "price_parser" ];
 
-  passthru.updateScript = gitUpdater { };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Extract price amount and currency symbol from a raw text string";
