@@ -36,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./1001-CMakeLists.txt-Fix-CMAKE_CXX_FLAGS_-RELEASE-DEBUG.patch
     ./1002-sdl-x-fontmng.c-Fix-GlyphMetrics-calls.patch
     ./1003-sdl-np2.c-Fix-wrong-order-of-arguments-to-fgets-call.patch
+    # Fixed upstream on the wx_alpha branch
+    ./1004-pccore.c-Remove-excess-np2cfg-initializers.patch
   ];
 
   # - Don't require Git
@@ -124,8 +126,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Information on the repo is untrustworthy.
     # This is a fork from the original np2, which lacked any licensing information for most of its code -> Unfree
     license = lib.licenses.unfree;
-    maintainers = [ ];
-    mainProgram = "${if enableX11 then "x" else "sdl"}np21kai";
+    maintainers = with lib.maintainers; [ iedame ];
+    mainProgram = "${if enableX11 then "x" else "sdl"}np21kai_sdl2";
     platforms = lib.platforms.x86;
   };
 })
