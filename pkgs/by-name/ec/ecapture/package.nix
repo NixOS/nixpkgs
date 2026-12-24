@@ -21,7 +21,15 @@
   withNonBTF ? false,
   kernel ? null,
 }:
-
+let
+  libpcap' = libpcap.overrideAttrs (previousAttrs: {
+    configureFlags = previousAttrs.configureFlags ++ [
+      "--without-libnl"
+      # libibverbs does not have a static library and it causes linker errors here
+      "--disable-rdma"
+    ];
+  });
+in
 buildGoModule rec {
   pname = "ecapture";
   version = "1.5.2";
@@ -42,12 +50,8 @@ buildGoModule rec {
     go-bindata
   ];
 
-  newlibpcap = libpcap.overrideAttrs (previousAttrs: {
-    configureFlags = previousAttrs.configureFlags ++ [ "--without-libnl" ];
-  });
-
   buildInputs = [
-    newlibpcap
+    libpcap'
     glibc.static
     glibc
   ];
