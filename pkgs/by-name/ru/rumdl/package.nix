@@ -13,7 +13,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rumdl";
-  version = "0.4.2";
+  version = "0.4.4";
 
   __structuredAttrs = true;
 
@@ -21,10 +21,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "rvben";
     repo = "rumdl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lo/Ib6s/aV+ys3j2xhvYyrXXRT9WuJcQ8sswm5goy04=";
+    hash = "sha256-iW8ryTXAGXNA1vwZC/g9ISH7Qo4sNd3giAnteVIwmA0=";
   };
 
-  cargoHash = "sha256-a8JbdafxFNvQ5IbQxOrlGm4cE+3iMzyMcs0kn+uz29I=";
+  cargoHash = "sha256-NMq9LDFZedofT3N//Sjkvpk78Ura9IdY22arDnFLx+o=";
 
   cargoBuildFlags = [
     "--bin=rumdl"
