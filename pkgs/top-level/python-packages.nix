@@ -2609,8 +2609,6 @@ self: super: with self; {
 
   blurhash-python = callPackage ../development/python-modules/blurhash-python { };
 
-  bme680 = callPackage ../development/python-modules/bme680 { };
-
   bnnumerizer = callPackage ../development/python-modules/bnnumerizer { };
 
   bnunicodenormalizer = callPackage ../development/python-modules/bnunicodenormalizer { };
