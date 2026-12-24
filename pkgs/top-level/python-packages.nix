@@ -19609,8 +19609,6 @@ self: super: with self; {
 
   smart-open = callPackage ../development/python-modules/smart-open { };
 
-  smarthab = callPackage ../development/python-modules/smarthab { };
-
   smartthings-local = callPackage ../development/python-modules/smartthings-local { };
 
   smartypants = callPackage ../development/python-modules/smartypants { };
