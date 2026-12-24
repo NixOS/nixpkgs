@@ -17599,8 +17599,6 @@ self: super: with self; {
 
   python-tsp = callPackage ../development/python-modules/python-tsp { };
 
-  python-twitch-client = callPackage ../development/python-modules/python-twitch-client { };
-
   python-u2flib-host = callPackage ../development/python-modules/python-u2flib-host { };
 
   python-uinput = callPackage ../development/python-modules/python-uinput { };
