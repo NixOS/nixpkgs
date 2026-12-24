@@ -152,6 +152,7 @@ with haskellLib;
         cabal2nix-unstable = super.cabal2nix-unstable.overrideScope cabalInstallOverlay;
         distribution-nixpkgs-unstable = super.distribution-nixpkgs-unstable.overrideScope cabalInstallOverlay;
         hackage-db-unstable = super.hackage-db-unstable.overrideScope cabalInstallOverlay;
+        hooks-exe = super.hooks-exe.overrideScope cabalInstallOverlay;
       }
     )
     cabal-install
@@ -159,6 +160,7 @@ with haskellLib;
     cabal2nix-unstable
     distribution-nixpkgs-unstable
     hackage-db-unstable
+    hooks-exe
     ;
 
   # 2026-09-01: tar < 0.7; also Cabal-syntax etc. for other GHC versions
@@ -912,15 +914,28 @@ with haskellLib;
   # https://github.com/byteverse/disjoint-containers/pull/15
   disjoint-containers = doJailbreak super.disjoint-containers;
 
-  # Test suite doesn't compile with 9.6
-  # https://github.com/sebastiaanvisser/fclabels/issues/45
-  # Doesn't compile with 9.8 at all
-  # https://github.com/sebastiaanvisser/fclabels/issues/46
+  # Fixes build for GHC > 9.6; on master but unreleased
   fclabels =
-    if lib.versionOlder self.ghc.version "9.8" then
-      dontCheck super.fclabels
-    else
-      dontDistribute (markBroken super.fclabels);
+    appendPatches
+      [
+        (fetchpatch {
+          name = "ghc-9.2-support";
+          url = "https://github.com/sebastiaanvisser/fclabels/commit/734d7def94470a02ffa19bf9a256d023ae9631c2.patch";
+          hash = "sha256-YM7y9L6p628UPlaQmXUHult897eBnbfSrYKkY/Rp1MY=";
+        })
+        (fetchpatch {
+          name = "support-for-ghc9.6-and-9.8";
+          url = "https://github.com/sebastiaanvisser/fclabels/commit/80285e78f5305599dccad58baa7f74622f249753.patch";
+          excludes = [ ".gitignore" ];
+          hash = "sha256-m9flBtadcNzIpPy5d6pBFSAjtZjHXVeujrkHqH9waDs=/";
+        })
+      ]
+      (
+        overrideCabal {
+          editedCabalFile = null;
+          revision = null;
+        } super.fclabels
+      );
 
   # Bounds on base are too strict. Upstream is no longer maintained:
   # https://github.com/phadej/regex-applicative-text/issues/13 krank:ignore-line
