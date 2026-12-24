@@ -12910,8 +12910,6 @@ self: super: with self; {
 
   openerz-api = callPackage ../development/python-modules/openerz-api { };
 
-  openevsewifi = callPackage ../development/python-modules/openevsewifi { };
-
   openexr = callPackage ../development/python-modules/openexr { };
 
   openfga-sdk = callPackage ../development/python-modules/openfga-sdk { };
