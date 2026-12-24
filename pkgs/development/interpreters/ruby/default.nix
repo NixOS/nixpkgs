@@ -329,6 +329,10 @@ let
               $rbConfig $out/lib/libruby*
           '';
 
+          postFixup = ''
+            HOST_PATH=$out/bin patchShebangs --host $out/lib/ruby/gems
+          '';
+
           # TODO: this check got relaxed on darwin;
           # see https://github.com/NixOS/nixpkgs/pull/499156#issuecomment-4221517043
           installCheckPhase = ''
