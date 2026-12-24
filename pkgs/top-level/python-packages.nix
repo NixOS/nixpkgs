@@ -2758,8 +2758,6 @@ self: super: with self; {
 
   bt-decode = callPackage ../development/python-modules/bt-decode { };
 
-  bt-proximity = callPackage ../development/python-modules/bt-proximity { };
-
   btchip-python = callPackage ../development/python-modules/btchip-python { };
 
   btest = callPackage ../development/python-modules/btest { };
