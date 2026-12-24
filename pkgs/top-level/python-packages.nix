@@ -14521,8 +14521,6 @@ self: super: with self; {
 
   pure-magic-rs = callPackage ../development/python-modules/pure-magic-rs { };
 
-  pure-pcapy3 = callPackage ../development/python-modules/pure-pcapy3 { };
-
   pure-protobuf = callPackage ../development/python-modules/pure-protobuf { };
 
   pure-python-adb = callPackage ../development/python-modules/pure-python-adb { };

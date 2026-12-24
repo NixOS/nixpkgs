@@ -627,6 +627,7 @@ mapAliases {
   ptable = throw "ptable has been removed, as it is unmaintained and broken"; # added 2025-05-25
   publicsuffix = throw "'publicsuffix' is unmaintained since 2019. The API compatible publicsuffix2 should be used instead."; # Added 2025-12-19
   pubnubsub-handler = throw "'pubnubsub-handler' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+  pure-pcapy3 = throw "'pure-pcapy3' was removed because 'bellows' no longer depends on it"; # added 2026-12-24
   push-receiver = throw "push-receiver has been removed since it is unmaintained for 3 years"; # added 2025-05-17
   pushbullet = throw "'pushbullet' has been renamed to/replaced by 'pushbullet-py'"; # Converted to throw 2025-10-29
   Pweave = throw "'Pweave' has been renamed to/replaced by 'pweave'"; # Converted to throw 2025-10-29
