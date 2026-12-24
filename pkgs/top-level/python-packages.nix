@@ -19777,8 +19777,6 @@ self: super: with self; {
 
   softlayer = callPackage ../development/python-modules/softlayer { };
 
-  solaredge-local = callPackage ../development/python-modules/solaredge-local { };
-
   solaredge-web = callPackage ../development/python-modules/solaredge-web { };
 
   solaredged = callPackage ../development/python-modules/solaredged { };

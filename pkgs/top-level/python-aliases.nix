@@ -880,6 +880,7 @@ mapAliases {
   smarthab = throw "'smarthab' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   smhi-pkg = throw "'smhi-pkg' was removed because Home Assistant now uses 'pysmhi'"; # added 2026-12-24
   smpp_pdu = throw "'smpp_pdu' has been renamed to/replaced by 'smpp-pdu'"; # Converted to throw 2025-10-29
+  solaredge-local = throw "'solaredge-local' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   sorl_thumbnail = throw "'sorl_thumbnail' has been renamed to/replaced by 'sorl-thumbnail'"; # Converted to throw 2025-10-29
   spacy_models = throw "'spacy_models' has been renamed to/replaced by 'spacy-models'"; # Converted to throw 2025-10-29
   spark_parser = throw "'spark_parser' has been renamed to/replaced by 'spark-parser'"; # Converted to throw 2025-10-29
