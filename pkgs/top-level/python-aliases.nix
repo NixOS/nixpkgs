@@ -202,6 +202,7 @@ mapAliases {
   class-registry = throw "'class-registry' has been renamed to/replaced by 'phx-class-registry'"; # Converted to throw 2025-10-29
   click-datetime = throw "'click-datetime' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   cmd2_4 = cmd2; # added 2026-11-14
+  co2signal = throw "'co2signal' was removed because Home Assistant now uses 'aioelectricitymaps'"; # added 2026-12-24
   ColanderAlchemy = throw "'ColanderAlchemy' has been renamed to/replaced by 'colanderalchemy'"; # Converted to throw 2025-10-29
   command_runner = throw "'command_runner' has been renamed to/replaced by 'command-runner'"; # Converted to throw 2025-10-29
   commitizen = throw "commitizen has been promoted to a top-level attribute name: `pkgs.commitizen`"; # added 2025-09-14

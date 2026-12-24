@@ -3389,8 +3389,6 @@ self: super: with self; {
 
   cnvkit = callPackage ../development/python-modules/cnvkit { };
 
-  co2signal = callPackage ../development/python-modules/co2signal { };
-
   coal = callPackage ../development/python-modules/coal { inherit (pkgs) coal; };
 
   coapthon3 = callPackage ../development/python-modules/coapthon3 { };
