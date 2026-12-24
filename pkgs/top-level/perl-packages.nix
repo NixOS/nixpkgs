@@ -13309,6 +13309,7 @@ with self;
       url = "mirror://cpan/authors/id/E/ET/ETHER/FCGI-0.82.tar.gz";
       hash = "sha256-TH1g4m2iwH8Fik40UCHpJQUnOzPJVCIVl34IRhHwns8=";
     };
+    makeMakerFlags = [ "--use-installed=${pkgs.fcgi}" ];
     buildInputs = [ FCGIClient ];
     postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
       sed -i '/use IO::File/d' Makefile.PL
