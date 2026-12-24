@@ -641,6 +641,7 @@ mapAliases {
   py-zabbix = throw "'py-zabbix' was removed because Home Assistant now uses 'zabbix-utils'"; # added 2026-12-24
   py_stringmatching = throw "'py_stringmatching' has been renamed to/replaced by 'py-stringmatching'"; # Converted to throw 2025-10-29
   pyacaia-async = throw "'pyacaia-async' has been renamed to/replaced by 'aioacaia'"; # added 2026-08-26
+  pyarlo = throw "'pyarlo' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   pybind11-protobuf = throw "'pybind11-protobuf' was only used by or-tools, and with some overrides, so vendored in there until it's used in other places."; # Converted to throw 2025-11-06
   pybox2d = box2d; # added 2026-11-25
   pycategories = throw "'pycategories' has been removed as it was broken and unmaintained"; # added 2025-11-08

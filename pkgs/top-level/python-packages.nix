@@ -14780,8 +14780,6 @@ self: super: with self; {
 
   pyaqvify = callPackage ../development/python-modules/pyaqvify { };
 
-  pyarlo = callPackage ../development/python-modules/pyarlo { };
-
   pyarr = callPackage ../development/python-modules/pyarr { };
 
   pyarrow = callPackage ../development/python-modules/pyarrow { inherit (pkgs) arrow-cpp cmake; };
