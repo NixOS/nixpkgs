@@ -21462,8 +21462,6 @@ self: super: with self; {
 
   transmission-rpc = callPackage ../development/python-modules/transmission-rpc { };
 
-  travispy = callPackage ../development/python-modules/travispy { };
-
   trayer = callPackage ../development/python-modules/trayer { };
 
   trectools = callPackage ../development/python-modules/trectools { };
