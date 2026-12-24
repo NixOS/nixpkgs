@@ -1,11 +1,11 @@
 {
   bundlerEnv,
   lib,
-  ruby,
+  ruby_3_4,
 }:
 
 bundlerEnv {
-  inherit ruby;
+  ruby = ruby_3_4;
   pname = "foreman";
   gemdir = ./.;
 
@@ -14,7 +14,7 @@ bundlerEnv {
     homepage = "https://github.com/ddollar/foreman";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ zimbatm ];
-    platforms = ruby.meta.platforms;
+    platforms = ruby_3_4.meta.platforms;
     mainProgram = "foreman";
   };
 }
