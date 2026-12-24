@@ -152,6 +152,7 @@ with haskellLib;
         cabal2nix-unstable = super.cabal2nix-unstable.overrideScope cabalInstallOverlay;
         distribution-nixpkgs-unstable = super.distribution-nixpkgs-unstable.overrideScope cabalInstallOverlay;
         hackage-db-unstable = super.hackage-db-unstable.overrideScope cabalInstallOverlay;
+        hooks-exe = super.hooks-exe.overrideScope cabalInstallOverlay;
       }
     )
     cabal-install
@@ -159,6 +160,7 @@ with haskellLib;
     cabal2nix-unstable
     distribution-nixpkgs-unstable
     hackage-db-unstable
+    hooks-exe
     ;
 
   # 2026-09-01: tar < 0.7; also Cabal-syntax etc. for other GHC versions

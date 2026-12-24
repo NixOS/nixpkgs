@@ -1,0 +1,11 @@
+--- a/pccore.c
++++ b/pccore.c
+@@ -217,8 +217,6 @@
+ #endif
+ 				100,
+ 				OEMTEXT(""),
+-				0,
+-				0,
+ 				0,
+ #if defined(SUPPORT_DEBUGSS)
+ 				0,
