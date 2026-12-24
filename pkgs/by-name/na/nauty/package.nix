@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  enableThreadsafe ? false,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "nauty";
@@ -30,6 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   enableParallelBuilding = true;
+
+  buildFlags = lib.optionals enableThreadsafe [ "TLSlibs" ];
+
+  installFlags = lib.optionals enableThreadsafe [ "TLSinstall" ];
 
   postInstall = ''
     mkdir -p "$out/share/doc/nauty" "$dev/include/nauty"
