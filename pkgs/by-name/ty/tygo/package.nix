@@ -29,7 +29,10 @@ buildGoModule (finalAttrs: {
     description = "Generate Typescript types from Golang source code";
     homepage = "https://github.com/gzuidhof/tygo";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ alexymantha ];
+    maintainers = with lib.maintainers; [
+      alexymantha
+      danninx
+    ];
     mainProgram = "tygo";
   };
 })
