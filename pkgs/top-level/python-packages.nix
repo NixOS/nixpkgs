@@ -15544,8 +15544,6 @@ self: super: with self; {
 
   pyipma = callPackage ../development/python-modules/pyipma { };
 
-  pyipp = callPackage ../development/python-modules/pyipp { };
-
   pyipv8 = callPackage ../development/python-modules/pyipv8 { };
 
   pyiqvia = callPackage ../development/python-modules/pyiqvia { };
