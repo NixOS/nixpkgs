@@ -8315,8 +8315,6 @@ self: super: with self; {
 
   i2c-tools = callPackage ../development/python-modules/i2c-tools { inherit (pkgs) i2c-tools; };
 
-  i2csense = callPackage ../development/python-modules/i2csense { };
-
   i3-py = callPackage ../development/python-modules/i3-py { };
 
   i3ipc = callPackage ../development/python-modules/i3ipc { };
