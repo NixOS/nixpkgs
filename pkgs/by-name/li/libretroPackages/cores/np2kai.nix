@@ -27,6 +27,12 @@ mkLibretroCore rec {
     "-Wno-error=int-conversion"
   ];
 
+  postPatch = ''
+    # Missing from the list of sources, which leaves the core with undefined symbols
+    substituteInPlace sdl/Makefile.common \
+      --replace-fail '$(NP2_PATH)/sound/adpcmc.c' '$(NP2_PATH)/sound/adpcmc.c $(NP2_PATH)/sound/ymzadpcmc.c $(NP2_PATH)/sound/ymzadpcmg.c'
+  '';
+
   preBuild = "cd sdl";
 
   meta = {
