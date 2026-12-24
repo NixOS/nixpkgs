@@ -37511,10 +37511,10 @@ with self;
 
   TimeDate = buildPerlPackage {
     pname = "TimeDate";
-    version = "2.33";
+    version = "2.40";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/TimeDate-2.33.tar.gz";
-      hash = "sha256-wLacSwOd5vUBsNnxPsWMhrBAwffpsn7ySWUcFD1gXrI=";
+      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/TimeDate-2.40.tar.gz";
+      hash = "sha256-yJbqXyAYNjNMtCbrHcwVwyhYKfkhrdbHZ5W4uEBeqx8=";
     };
     meta = {
       description = "Miscellaneous timezone manipulations routines";
