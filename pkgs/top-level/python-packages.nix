@@ -15906,8 +15906,6 @@ self: super: with self; {
 
   pynamodb = callPackage ../development/python-modules/pynamodb { };
 
-  pynanoleaf = callPackage ../development/python-modules/pynanoleaf { };
-
   pynauty = callPackage ../development/python-modules/pynauty { };
 
   pync = callPackage ../development/python-modules/pync { inherit (pkgs) which; };
