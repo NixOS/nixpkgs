@@ -364,6 +364,16 @@ let
           '';
         };
 
+        virtualMultiQueue = mkOption {
+          default = false;
+          type = types.bool;
+          description = ''
+            In case of a virtual device, whether to create it with multi-queue
+            support. This must match the mode in which the program that
+            attaches to the device opens it.
+          '';
+        };
+
         virtualType = mkOption {
           default = if hasPrefix "tun" name then "tun" else "tap";
           defaultText = literalExpression ''if hasPrefix "tun" name then "tun" else "tap"'';

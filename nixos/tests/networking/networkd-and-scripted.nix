@@ -1168,6 +1168,11 @@ let
           virtualOwner = null;
           virtualGroup = "root";
         };
+        networking.interfaces.tun2 = {
+          virtual = true;
+          virtualOwner = null;
+          virtualMultiQueue = true;
+        };
       };
 
       testScript = ''
@@ -1175,6 +1180,7 @@ let
         tap0: tap persist
         tun0: tun persist user 0
         tun1: tun persist group 0
+        tun2: tun multi_queue persist
         """.strip()
 
         with subtest("Wait for networking to come up"):
@@ -1226,6 +1232,8 @@ let
             machine.succeed("systemctl stop tun0-netdev")
             machine.sleep(10)
             machine.succeed("systemctl stop tun1-netdev")
+            machine.sleep(10)
+            machine.succeed("systemctl stop tun2-netdev")
             machine.sleep(10)
             residue = machine.succeed("ip tuntap list")
             assert (
