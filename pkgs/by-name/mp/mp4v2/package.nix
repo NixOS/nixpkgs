@@ -2,7 +2,6 @@
   autoreconfHook,
   dejagnu,
   fetchFromGitHub,
-  fetchpatch2,
   help2man,
   lib,
   nix-update-script,
@@ -17,27 +16,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mp4v2";
-  version = "2.1.3";
+  version = "2.1.4";
 
   src = fetchFromGitHub {
     owner = "enzo1982";
     repo = "mp4v2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PzpfhufpOcnJhqbDw/pJb26dBlXb/Ojvdx7LicLHtZk=";
+    hash = "sha256-7MNKAsIc0ngCLkt7AZNIHQIL8PZFRpP/pSn62IsdCcQ=";
   };
-
-  patches = [
-    (fetchpatch2 {
-      name = "CVE-2023-33716+CVE-2023-33720.patch";
-      url = "https://github.com/enzo1982/mp4v2/commit/0f97a87685c8fcf9d7b9b21167265b21b1c34cc5.patch?full_index=1";
-      hash = "sha256-n2yt+zmHsWOSVPwrCJY67yKATISSPULKehzxo7FFwWY=";
-    })
-    (fetchpatch2 {
-      name = "CVE-2023-33717+CVE-2023-33718+CVE-2023-33719.patch";
-      url = "https://github.com/enzo1982/mp4v2/commit/c724815a541b763455ff38922af96f652627bce6.patch?full_index=1";
-      hash = "sha256-8l+TAHUWvWTa9fe0Vfy8g/7X4JTpdvT711UAfaOzIyY=";
-    })
-  ];
 
   outputs = [
     "out"
