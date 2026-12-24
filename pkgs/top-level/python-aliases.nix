@@ -212,6 +212,7 @@ mapAliases {
   crontab = throw "'crontab' has been removed, migrate to either 'python-crontab' or 'parse-crontab'"; # Added 2026-08-25
   crownstone-cloud = throw "'crownstone-cloud' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   crownstone-sse = throw "'crownstone-sse' was removed because Home Assistant no longer uses it"; # added 2026-12-24
+  crownstone-uart = throw "'crownstone-uart' was removed because Home Assistant no longer uses it"; # added 2026-12-24
   cx_Freeze = throw "'cx_Freeze' has been renamed to/replaced by 'cx-freeze'"; # Converted to throw 2025-10-29
   cx_oracle = throw "'cx_oracle' has been renamed to/replaced by 'cx-oracle'"; # Converted to throw 2025-10-29
   cyclonedds-python = cyclonedds; # added 2026-11-25

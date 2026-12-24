@@ -3869,8 +3869,6 @@ self: super: with self; {
 
   crownstone-core = callPackage ../development/python-modules/crownstone-core { };
 
-  crownstone-uart = callPackage ../development/python-modules/crownstone-uart { };
-
   crypt4gh = callPackage ../development/python-modules/crypt4gh { };
 
   cryptg = callPackage ../development/python-modules/cryptg { };
