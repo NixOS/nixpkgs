@@ -4,7 +4,8 @@
 
 *Upstream documentation:* <https://docs.tdarr.io/>
 
-[Tdarr](https://tdarr.io) is a distributed transcoding system for automating media library transcoding operations using FFmpeg and HandBrake. It provides a web interface for managing transcoding nodes and configuring media processing pipelines.
+[Tdarr](https://tdarr.io) is a distributed transcoding system for automating media library transcoding operations using FFmpeg and HandBrake.
+It provides a web interface for managing transcoding nodes and configuring media processing pipelines.
 
 ## Basic Usage {#module-services-tdarr-basic-usage}
 
@@ -19,10 +20,12 @@ A minimal Tdarr setup with a server and one local node:
 }
 ```
 
-This creates a Tdarr server accessible at `http://localhost:8265` (web UI) with one processing node. The service runs as the `tdarr` user with data stored in `/var/lib/tdarr`.
+This creates a Tdarr server accessible at `http://localhost:8265` (web UI) with one processing node.
+The service runs as the `tdarr` user with data stored in `/var/lib/tdarr`.
 
 ::: {.note}
-The `services.tdarr.enable` option is a convenience that enables both the server and all configured nodes. For finer control, use `services.tdarr.server.enable` and configure nodes independently.
+The `services.tdarr.enable` option is a convenience that enables both the server and all configured nodes.
+For finer control, use `services.tdarr.server.enable` and configure nodes independently.
 :::
 
 ### Server Only {#module-services-tdarr-server-only}
@@ -60,7 +63,8 @@ Without them the node falls back to `0.0.0.0` and cannot reach the server.
 
 ## Authentication {#module-services-tdarr-authentication}
 
-Authentication should be enabled for any installation accessible beyond localhost. Secrets are passed via environment files to avoid leaking them into the Nix store:
+Authentication should be enabled for any installation accessible beyond localhost.
+Secrets are passed via environment files to avoid leaking them into the Nix store:
 
 ```nix
 {
@@ -83,7 +87,8 @@ Authentication should be enabled for any installation accessible beyond localhos
 ```
 
 ::: {.warning}
-When using unmapped nodes, files in Tdarr's library source and cache folders become accessible through the network API. Authentication is strongly recommended in this configuration.
+When using unmapped nodes, files in Tdarr's library source and cache folders become accessible through the network API.
+Authentication is strongly recommended in this configuration.
 :::
 
 ## Node Configuration {#module-services-tdarr-nodes}
@@ -133,7 +138,8 @@ Workers determine how many parallel transcoding and healthcheck operations a nod
 ```
 
 ::: {.note}
-GPU workers require appropriate hardware and drivers. Worker counts can also be adjusted at runtime through the Tdarr web UI.
+GPU workers require appropriate hardware and drivers.
+Worker counts can also be adjusted at runtime through the Tdarr web UI.
 :::
 
 ### Node Types {#module-services-tdarr-nodes-types}
@@ -304,10 +310,8 @@ Tdarr's distributed architecture allows running nodes on separate machines from 
 
 ::: {.note}
 `serverIP` and `serverPort` must be set alongside `serverURL` for remote nodes.
-Even though these fields are deprecated upstream, the node binary uses them for
-internal API calls and will attempt `0.0.0.0` if they are absent.
+Even though these fields are deprecated upstream, the node binary uses them for internal API calls and will attempt `0.0.0.0` if they are absent.
 
-Ensure the server's firewall allows incoming connections on the configured
-ports. Both server and nodes must have access to the same media and transcode
-cache paths (for mapped nodes).
+Ensure the server's firewall allows incoming connections on the configured ports.
+Both server and nodes must have access to the same media and transcode cache paths (for mapped nodes).
 :::

@@ -12,11 +12,9 @@
 ```
 
 NordVPN offers a paid virtual private network (VPN) service.
-The service operates as closed-source,
-but the Linux client uses open-source code licensed under GPLv3.
+The service operates as closed-source, but the Linux client uses open-source code licensed under GPLv3.
 
-NordVPN includes a `killswitch` feature,
-which blocks all packets not associated with the VPN connection.
+NordVPN includes a `killswitch` feature, which blocks all packets not associated with the VPN connection.
 
 To use your own user and group:
 
@@ -27,8 +25,7 @@ To use your own user and group:
 }
 ```
 
-Otherwise, the service creates a `nordvpn` user and group,
-in which case add your user to the `nordvpn` group.
+Otherwise, the service creates a `nordvpn` user and group, in which case add your user to the `nordvpn` group.
 
 ```nix
 {
@@ -42,9 +39,7 @@ in which case add your user to the `nordvpn` group.
 }
 ```
 
-To use NordVPN's Meshnet,
-declare the IP to peer mapping explicitly,
-for example via `networking.hosts`:
+To use NordVPN's Meshnet, declare the IP to peer mapping explicitly, for example via `networking.hosts`:
 
 ```nix
 {
@@ -90,14 +85,11 @@ The NixOS nordvpn service includes the following security improvements:
 
 - `nordvpnd` runs as an unprivileged user
 - `norduserd` spawns as a user service
-- `nordvpnd`'s systemd unit applies additional sandboxing,
-  further minimizing its blast radius
+- `nordvpnd`'s systemd unit applies additional sandboxing, further minimizing its blast radius
 - `nordvpnd` can only *read* {file}`/etc/hosts`
 
 Additionally, the service:
 
 - adds `nordlynx` to the firewall's `trustedInterfaces`
 
-**Disclaimer:** this module does not support nordwhisper,
-NordVPN's closed-source protocol,
-since it requires the proprietary `quench` library.
+**Disclaimer:** this module does not support nordwhisper, NordVPN's closed-source protocol, since it requires the proprietary `quench` library.

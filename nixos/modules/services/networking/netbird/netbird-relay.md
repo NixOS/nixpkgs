@@ -8,7 +8,8 @@ For more information, check [external relays](https://docs.netbird.io/selfhosted
 
 You can run the relay directly, or behind a reverse proxy, like `traefik`.
 
-To run it directly, you'll have to run it on HTTPS port (443) and it will need the TLS certificates. Which you can configure using the `acme` module.
+To run it directly, you'll have to run it on HTTPS port (443) and it will need the TLS certificates.
+Which you can configure using the `acme` module.
 
 In the following example, we can see the `traefik` route and the relay configuration.
 The operator should configure the TLS for the domain used by the relay, whether it's via `traefik` itself or using the `acme` module.
@@ -81,7 +82,8 @@ Done!
 
 ## TLS with Let's Encrypt {#module-services-netbird-relay-tls}
 
-You can expose the netbird relay directly to the internet with TLS. Then you won't need a reverse proxy.
+You can expose the netbird relay directly to the internet with TLS.
+Then you won't need a reverse proxy.
 
 To use TLS, set `settings."letsencrypt-domains"`.
 The relay gets and renews the certificates only when `settings."letsencrypt-domains"` is set.

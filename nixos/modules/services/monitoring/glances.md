@@ -1,10 +1,9 @@
 # Glances {#module-serives-glances}
 
-Glances an Eye on your system. A top/htop alternative for GNU/Linux, BSD, Mac OS
-and Windows operating systems.
+Glances an Eye on your system.
+A top/htop alternative for GNU/Linux, BSD, Mac OS and Windows operating systems.
 
-Visit [the Glances project page](https://github.com/nicolargo/glances) to learn
-more about it.
+Visit [the Glances project page](https://github.com/nicolargo/glances) to learn more about it.
 
 # Quickstart {#module-serives-glances-quickstart}
 

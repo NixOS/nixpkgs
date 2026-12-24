@@ -6,10 +6,9 @@ Dnsmasq is an integrated DNS, DHCP and TFTP server for small networks.
 
 ### An authoritative DHCP and DNS server on a home network {#module-services-networking-dnsmasq-configuration-home}
 
-On a home network, you can use Dnsmasq as a DHCP and DNS server. New devices on
-your network will be configured by Dnsmasq, and instructed to use it as the DNS
-server by default. This allows you to rely on your own server to perform DNS
-queries and caching, with DNSSEC enabled.
+On a home network, you can use Dnsmasq as a DHCP and DNS server.
+New devices on your network will be configured by Dnsmasq, and instructed to use it as the DNS server by default.
+This allows you to rely on your own server to perform DNS queries and caching, with DNSSEC enabled.
 
 The following example assumes that
 

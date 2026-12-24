@@ -1,6 +1,7 @@
 # Meilisearch {#module-services-meilisearch}
 
-Meilisearch is a lightweight, fast and powerful search engine. Think elastic search with a much smaller footprint.
+Meilisearch is a lightweight, fast and powerful search engine.
+Think elastic search with a much smaller footprint.
 
 ## Quickstart {#module-services-meilisearch-quickstart}
 
@@ -32,12 +33,16 @@ you first need to add documents to an index before you can search for documents.
 
 - `no_analytics` is set to true by default.
 
-- `http_addr` is derived from {option}`services.meilisearch.listenAddress` and {option}`services.meilisearch.listenPort`. The two sub-fields are separate because this makes it easier to consume in certain other modules.
+- `http_addr` is derived from {option}`services.meilisearch.listenAddress` and {option}`services.meilisearch.listenPort`.
+  The two sub-fields are separate because this makes it easier to consume in certain other modules.
 
-- `db_path` is set to `/var/lib/meilisearch` by default. Upstream, the default value is equivalent to `/var/lib/meilisearch/data.ms`.
+- `db_path` is set to `/var/lib/meilisearch` by default.
+  Upstream, the default value is equivalent to `/var/lib/meilisearch/data.ms`.
 
-- `dump_dir` and `snapshot_dir` are set to `/var/lib/meilisearch/dumps` and `/var/lib/meilisearch/snapshots`, respectively. This is equivalent to the upstream defaults.
+- `dump_dir` and `snapshot_dir` are set to `/var/lib/meilisearch/dumps` and `/var/lib/meilisearch/snapshots`, respectively.
+  This is equivalent to the upstream defaults.
 
 - `experimental_dumpless_upgrade` is set to true by default in order to allow unattended upgrades.
 
-- All other options inherit their upstream defaults. In particular, the default configuration uses `env = "development"`, which doesn't require a master key, in which case all routes are unprotected.
+- All other options inherit their upstream defaults.
+  In particular, the default configuration uses `env = "development"`, which doesn't require a master key, in which case all routes are unprotected.

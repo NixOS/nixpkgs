@@ -2,8 +2,7 @@
 
 [Reticulum Network Stack](https://reticulum.network/) daemon (`rnsd`).
 
-This module manages `rnsd` as a systemd service and stores runtime state under
-`/var/lib/rnsd`.
+This module manages `rnsd` as a systemd service and stores runtime state under `/var/lib/rnsd`.
 
 ## Quickstart {#module-services-rnsd-quickstart}
 
@@ -50,8 +49,7 @@ are copied into the service state directory with restrictive permissions.
 
 ## Hardware Access {#module-services-rnsd-hardware-access}
 
-If `rnsd` must access serial devices (for example `/dev/ttyACM0`), add the
-service user to additional groups:
+If `rnsd` must access serial devices (for example `/dev/ttyACM0`), add the service user to additional groups:
 
 ```nix
 {
@@ -66,8 +64,7 @@ See [`services.rnsd.extraGroups`](#opt-services.rnsd.extraGroups) for details.
 
 ## Health Check {#module-services-rnsd-health-check}
 
-You can optionally wait for `rnsd` to become responsive during startup using
-`rnstatus`:
+You can optionally wait for `rnsd` to become responsive during startup using `rnstatus`:
 
 ```nix
 {

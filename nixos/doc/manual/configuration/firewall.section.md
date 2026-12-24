@@ -1,15 +1,15 @@
 # Firewall {#sec-firewall}
 
-NixOS has a simple stateful firewall that blocks incoming connections
-and other unexpected packets. The firewall applies to both IPv4 and IPv6
-traffic. It is enabled by default. It can be disabled as follows:
+NixOS has a simple stateful firewall that blocks incoming connections and other unexpected packets.
+The firewall applies to both IPv4 and IPv6 traffic.
+It is enabled by default.
+It can be disabled as follows:
 
 ```nix
 { networking.firewall.enable = false; }
 ```
 
-If the firewall is enabled, you can open specific TCP ports to the
-outside world:
+If the firewall is enabled, you can open specific TCP ports to the outside world:
 
 ```nix
 {
@@ -20,8 +20,8 @@ outside world:
 }
 ```
 
-Note that TCP port 22 (ssh) is opened automatically if the SSH daemon is
-enabled (`services.openssh.enable = true`). UDP ports can be opened through
+Note that TCP port 22 (ssh) is opened automatically if the SSH daemon is enabled (`services.openssh.enable = true`).
+UDP ports can be opened through
 [](#opt-networking.firewall.allowedUDPPorts).
 
 To open ranges of TCP ports:

@@ -27,4 +27,5 @@ On first connection you will be asked to define an admin user.
 
 ## Missing {#module-services-lemmy-missing}
 
-- This has been tested using a local database with a Unix socket connection. Using different database settings will likely require modifications.
+- This has been tested using a local database with a Unix socket connection.
+  Using different database settings will likely require modifications.

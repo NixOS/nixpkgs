@@ -1,11 +1,12 @@
 # `installFonts` {#installfonts}
 
-This hook installs common font formats to the proper location. In its default state, the hook automatically handles ttf, ttc, otf, bdf, and psf. Given a `webfont` output, woff and woff2 formats will be installed under this output.
+This hook installs common font formats to the proper location.
+In its default state, the hook automatically handles ttf, ttc, otf, bdf, and psf.
+Given a `webfont` output, woff and woff2 formats will be installed under this output.
 
 The automatic behavior of the hook can be disabled by setting the `dontInstallFonts` variable to true.
 
-Additionally, it exposes the `installFont` function that can be used from your `postInstall`
-hook, to install additional formats:
+Additionally, it exposes the `installFont` function that can be used from your `postInstall` hook, to install additional formats:
 
 ## `installFont` {#installfonts-installfont}
 

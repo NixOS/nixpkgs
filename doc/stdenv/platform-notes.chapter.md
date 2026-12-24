@@ -5,12 +5,15 @@
 The Darwin `stdenv` differs from most other ones in Nixpkgs in a few key ways.
 These differences reflect the default assumptions for building software on that platform.
 In many cases, you can ignore these differences because the software you are packaging is already written with them in mind.
-When you do that, write your derivation as normal. You don’t have to include any Darwin-specific special cases.
+When you do that, write your derivation as normal.
+You don’t have to include any Darwin-specific special cases.
 The easiest way to know whether your derivation requires special handling for Darwin is to write it as if it doesn’t and see if it works.
 If it does, you’re done; skip the rest of this.
 
-- Darwin uses Clang by default instead of GCC. Packages that refer to `$CC` or `cc` should just work in most cases.
-  Some packages may hardcode `gcc` or `g++`. You can usually fix that by setting `makeFlags = [ "CC=cc" "CXX=C++" ]`.
+- Darwin uses Clang by default instead of GCC.
+  Packages that refer to `$CC` or `cc` should just work in most cases.
+  Some packages may hardcode `gcc` or `g++`.
+  You can usually fix that by setting `makeFlags = [ "CC=cc" "CXX=C++" ]`.
   If that does not work, you will have to patch the build scripts yourself to use the correct compiler for Darwin.
 - Darwin uses the system libc++ by default to avoid ODR violations and potential compatibility issues from mixing LLVM libc++ with the system libc++.
   While mixing the two usually worked, the two implementations are not guaranteed to be ABI compatible and are considered distinct by upstream.
@@ -18,7 +21,8 @@ If it does, you’re done; skip the rest of this.
 - Darwin needs an SDK to build software.
   The SDK provides a default set of frameworks and libraries to build software, most of which are specific to Darwin.
   There are multiple versions of the SDK packages in Nixpkgs, but one is included by default in the `stdenv`.
-  Usually, you don’t have to change or pick a different SDK. When in doubt, use the default.
+  Usually, you don’t have to change or pick a different SDK.
+  When in doubt, use the default.
 - The SDK used by your build can be found using the `DEVELOPER_DIR` environment variable.
   There are also versions of this variable available when cross-compiling depending on the SDK’s role.
   The `SDKROOT` variable is also set with the path to the SDK’s libraries and frameworks.
@@ -71,8 +75,10 @@ If your derivation needs a non-default SDK at build time (e.g., for a `depsBuild
 
 When determining whether to use a non-default SDK, consider the following:
 
-- Try building your derivation with the default SDK. If it works, you’re done.
-- If the package specifies a specific version, use that. See below for how to map Xcode version to SDK version.
+- Try building your derivation with the default SDK.
+  If it works, you’re done.
+- If the package specifies a specific version, use that.
+  See below for how to map Xcode version to SDK version.
 - If the package’s documentation indicates it supports optional features on newer SDKs, consider using the SDK that enables those features.
   If you’re not sure, use the default SDK.
 
@@ -101,9 +107,12 @@ Some packages require setting a non-default deployment target (or minimum versio
 You do that using the `darwinMinVersionHook`, which takes the deployment target version as a parameter.
 There are primarily two ways to determine the deployment target.
 
-- The upstream documentation will specify a deployment target or minimum version. Use that.
-- The build will fail because an API requires a certain version. Use that.
-- In all other cases, you probably don’t need to specify a minimum version. The default is usually good enough.
+- The upstream documentation will specify a deployment target or minimum version.
+  Use that.
+- The build will fail because an API requires a certain version.
+  Use that.
+- In all other cases, you probably don’t need to specify a minimum version.
+  The default is usually good enough.
 
 ```nix
 stdenv.mkDerivation {
@@ -141,7 +150,8 @@ On macOS, the `darwinMinVersion` is 14.0, and the `darwinSdkVersion` is 14.4.
 #### `xcrun` cannot find a binary {#sec-darwin-troubleshooting-xcrun}
 
 `xcrun` searches `PATH` and the SDK’s toolchain for binaries to run.
-If it cannot find a required binary, it will fail. When that happens, add the package for that binary to your derivation’s `nativeBuildInputs` (or `nativeCheckInputs` if the failure is happening when running tests).
+If it cannot find a required binary, it will fail.
+When that happens, add the package for that binary to your derivation’s `nativeBuildInputs` (or `nativeCheckInputs` if the failure is happening when running tests).
 
 ```nix
 stdenv.mkDerivation {
@@ -207,7 +217,8 @@ Until then, they are unfortunately not available in Nixpkgs.
 #### How to use libiconv on Darwin {#sec-darwin-troubleshooting-libiconv}
 
 The libiconv package is included in the SDK by default along with libresolv and libsbuf.
-You do not need to do anything to use these packages. They are available automatically.
+You do not need to do anything to use these packages.
+They are available automatically.
 If your derivation needs the `iconv` binary, add the `libiconv` package to your `nativeBuildInputs` (or `nativeCheckInputs` for tests).
 
 #### Library install name issues {#sec-darwin-troubleshooting-install-name}

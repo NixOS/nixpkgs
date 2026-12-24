@@ -4,12 +4,11 @@ Link: <https://developer.download.nvidia.com/compute/nvidia-driver/redist/>
 
 Requirements: <https://docs.nvidia.com/deploy/cuda-compatibility/>
 
-Starting with CUDA 13.4, NVIDIA no longer lists `cuda_compat` in the CUDA redistributable manifest, and publishes it
-under the `nvidia-driver` redistributable directory instead. The driver manifests up to `redistrib_615.71.10.json` do
-not list it, so those manifests are made by hand. Starting with `redistrib_620.70.06.json`, NVIDIA's driver manifests
-list `cuda_compat`; we keep only that entry, as NVIDIA lists it. Either way, these manifests only contain `cuda_compat`.
-They are named after the driver version, and each archive is built for a single CUDA release, recorded as its
-`cuda_variant`.
+Starting with CUDA 13.4, NVIDIA no longer lists `cuda_compat` in the CUDA redistributable manifest, and publishes it under the `nvidia-driver` redistributable directory instead.
+The driver manifests up to `redistrib_615.71.10.json` do not list it, so those manifests are made by hand.
+Starting with `redistrib_620.70.06.json`, NVIDIA's driver manifests list `cuda_compat`; we keep only that entry, as NVIDIA lists it.
+Either way, these manifests only contain `cuda_compat`.
+They are named after the driver version, and each archive is built for a single CUDA release, recorded as its `cuda_variant`.
 
 For a driver manifest that lists `cuda_compat`, keep only that entry:
 

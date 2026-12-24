@@ -1,4 +1,3 @@
-
 # K3s Upkeep for Maintainers
 
 General documentation for the K3s maintainer and reviewer use for consistency in maintenance processes.
@@ -29,19 +28,23 @@ This process split into two sections and adheres to the versioning policy outlin
 
 ## Patch Upgrade Process
 
-Patch upgrades can use the [update script](../update-script.sh) in the root of the package. To update k3s 1.30.x, for example, you can run the following from the root of the nixpkgs git repo:
+Patch upgrades can use the [update script](../update-script.sh) in the root of the package.
+To update k3s 1.30.x, for example, you can run the following from the root of the nixpkgs git repo:
 
 > ./pkgs/applications/networking/cluster/k3s/update-script.sh "30"
 
 To update another version, just replace the `"30"` with the appropriate minor revision.
 
-If the script should fail, the first goal would be to fix the script. If you are unable to fix the script, open an issue reporting the update script failure with the exact command used and the failure observed.
+If the script should fail, the first goal would be to fix the script.
+If you are unable to fix the script, open an issue reporting the update script failure with the exact command used and the failure observed.
 
-RyanTM bot can automatically do patch upgrades. Update logs are available at versioned urls, e.g. for 1.30.x: https://r.ryantm.com/log/k3s_1_30
+RyanTM bot can automatically do patch upgrades.
+Update logs are available at versioned urls, e.g. for 1.30.x: https://r.ryantm.com/log/k3s_1_30
 
 ## Package Removal Process
 
-Package removal policy and timelines follow our reasoning in the [versioning documentation](VERSIONING.md#patch-release-support-lifecycle). In order to remove a versioned k3s package, create a PR achieving the following:
+Package removal policy and timelines follow our reasoning in the [versioning documentation](VERSIONING.md#patch-release-support-lifecycle).
+In order to remove a versioned k3s package, create a PR achieving the following:
 
 * Remove the versioned folder containing the chart and package version files (e.g. `./1_30/`)
 * Remove the package block from [default.nix](../default.nix) (e.g. `k3s_1_30 = ...`)

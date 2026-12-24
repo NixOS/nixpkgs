@@ -4,8 +4,7 @@
 
 *Upstream documentation:* <https://yggdrasil-network.github.io/>
 
-Yggdrasil is an early-stage implementation of a fully end-to-end encrypted,
-self-arranging IPv6 network.
+Yggdrasil is an early-stage implementation of a fully end-to-end encrypted, self-arranging IPv6 network.
 
 ## Configuration {#module-services-networking-yggdrasil-configuration}
 

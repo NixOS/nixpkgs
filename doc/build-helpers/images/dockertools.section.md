@@ -62,7 +62,8 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has 
   A value of `null` means that `buildImage` will use the first image available in the repository.
 
   :::{.note}
-  This must be used with `fromImageTag`. Using only `fromImageName` without `fromImageTag` will make `buildImage` use the first image available in the repository.
+  This must be used with `fromImageTag`.
+  Using only `fromImageName` without `fromImageTag` will make `buildImage` use the first image available in the repository.
   :::
 
   _Default value:_ `null`.
@@ -73,7 +74,8 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has 
   A value of `null` means that `buildImage` will use the first image available in the repository.
 
   :::{.note}
-  This must be used with `fromImageName`. Using only `fromImageTag` without `fromImageName` will make `buildImage` use the first image available in the repository.
+  This must be used with `fromImageName`.
+  Using only `fromImageTag` without `fromImageName` will make `buildImage` use the first image available in the repository.
   :::
 
   _Default value:_ `null`.
@@ -195,7 +197,8 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has 
   The main purpose is to be able to use nix commands in the container.
 
   :::{.caution}
-  Be careful since this doesn't work well in combination with `fromImage`. In particular, in a multi-layered image, only the Nix paths from the lower image will be in the database.
+  Be careful since this doesn't work well in combination with `fromImage`.
+  In particular, in a multi-layered image, only the Nix paths from the lower image will be in the database.
 
   This also neglects to register the store paths that are pulled into the image as a dependency of one of the other values, but aren't a dependency of `copyToRoot`.
   :::
@@ -204,7 +207,8 @@ Similarly, if you encounter errors similar to `Error_Protocol ("certificate has 
 
 `meta` (Attribute Set)
 
-: The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`. Accepts `description`, `maintainers` and any other `meta` attributes.
+: The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`.
+  Accepts `description`, `maintainers` and any other `meta` attributes.
 
 `contents` **DEPRECATED**
 
@@ -632,7 +636,8 @@ This allows the function to produce reproducible images.
   The main purpose is to be able to use nix commands in the container.
 
   :::{.caution}
-  Be careful since this doesn't work well in combination with `fromImage`. In particular, in a multi-layered image, only the Nix paths from the lower image will be in the database.
+  Be careful since this doesn't work well in combination with `fromImage`.
+  In particular, in a multi-layered image, only the Nix paths from the lower image will be in the database.
 
   This also neglects to register the store paths that are pulled into the image as a dependency of one of the other values, but aren't a dependency of `copyToRoot`.
   :::
@@ -641,7 +646,8 @@ This allows the function to produce reproducible images.
 
 `meta` (Attribute Set)
 
-: The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`. Accepts `description`, `maintainers` and any other `meta` attributes.
+: The `meta` attribute of the resulting derivation, as in `stdenv.mkDerivation`.
+  Accepts `description`, `maintainers` and any other `meta` attributes.
 
 `passthru` (Attribute Set; _optional_)
 
@@ -1002,7 +1008,8 @@ Because of this, using this function requires the `kvm` device to be available, 
   A value of `null` means that `exportImage` will use the first image available in the repository.
 
   :::{.note}
-  This must be used with `fromImageTag`. Using only `fromImageName` without `fromImageTag` will make `exportImage` use the first image available in the repository.
+  This must be used with `fromImageTag`.
+  Using only `fromImageName` without `fromImageTag` will make `exportImage` use the first image available in the repository.
   :::
 
   _Default value:_ `null`.
@@ -1013,7 +1020,8 @@ Because of this, using this function requires the `kvm` device to be available, 
   A value of `null` means that `exportImage` will use the first image available in the repository.
 
   :::{.note}
-  This must be used with `fromImageName`. Using only `fromImageTag` without `fromImageName` will make `exportImage` use the first image available in the repository.
+  This must be used with `fromImageName`.
+  Using only `fromImageTag` without `fromImageName` will make `exportImage` use the first image available in the repository.
   :::
 
   _Default value:_ `null`.

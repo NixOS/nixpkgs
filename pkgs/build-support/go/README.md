@@ -11,7 +11,8 @@ These packages may break on toolchain minor version upgrades.
 Packages providing development support for the Go language (like `gopls`, `golangci-lint`,...) depend on the toolchain in another way: they must be compiled at least with the version they should be used for.
 If `gopls` is compiled for Go 1.23, it won't work for projects that require Go 1.24.
 
-Go only ever has two supported toolchains. With a new minor release, the second last Go toolchain is automatically end of life, meaning it won't receive security updates anymore.
+Go only ever has two supported toolchains.
+With a new minor release, the second last Go toolchain is automatically end of life, meaning it won't receive security updates anymore.
 
 Based on this, we align on the following policy for toolchain/builder upgrades for the unstable release:
 

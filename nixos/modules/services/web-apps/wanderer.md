@@ -78,7 +78,8 @@ wanderer requires the following secrets:
 
 - {env}`MEILI_MASTER_KEY`: defaults to {option}`services.meilisearch.masterKeyFile` if the local meilisearch instance is enabled.
 - {env}`POCKETBASE_ENCRYPTION_KEY`: exactly 32 characters, for example generated with `openssl rand -hex 16`.
-- {env}`POCKETBASE_PROXY_SECRET`: for example generated with `openssl rand -hex 32`. The frontend receives this secret as well.
+- {env}`POCKETBASE_PROXY_SECRET`: for example generated with `openssl rand -hex 32`.
+  The frontend receives this secret as well.
 
 Add further secrets, such as {env}`POCKETBASE_SMTP_PASSWORD`, the same way.
 

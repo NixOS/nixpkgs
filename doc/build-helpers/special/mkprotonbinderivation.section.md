@@ -51,7 +51,8 @@ It takes an attribute set with a single attribute:
   `curl` and `jq` are available to it.
 
 The script updates `version` and the `src` of every system in `meta.platforms`, currently supporting `x86_64-linux` and `aarch64-linux`.
-Each system's release is fetched on the local machine. It exits without changes when the package is already at the latest version.
+Each system's release is fetched on the local machine.
+It exits without changes when the package is already at the latest version.
 
 The script reads the package to update from the environment set by `maintainers/scripts/update.nix`, so it has to be run through it:
 

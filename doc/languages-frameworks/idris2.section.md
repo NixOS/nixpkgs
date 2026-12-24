@@ -1,8 +1,8 @@
 # Idris2 {#sec-idris2}
 
-When developing using Idris2, by default the Idris compiler only has the minimal support libraries in its environment. This means that it will not attempt to read any libraries installed
-globally, for example in the `$HOME` directory. The recommended way to use Idris2 is to wrap the compiler in an environment that provides these packages per-project, for example in a
-devShell.
+When developing using Idris2, by default the Idris compiler only has the minimal support libraries in its environment.
+This means that it will not attempt to read any libraries installed globally, for example in the `$HOME` directory.
+The recommended way to use Idris2 is to wrap the compiler in an environment that provides these packages per-project, for example in a devShell.
 
 ```nix
 {
@@ -23,10 +23,11 @@ pkgs.mkShell {
 }
 ```
 
-By default, the Idris2 compiler provided by Nixpkgs does not read globally installed packages, nor can install them. Running `idris2 --install` will fail because the Nix store is
-a read-only file-system. If globally-installed packages are desired rather than the above strategy, one can set `IDRIS2_PREFIX`, or additional `IDRIS2_PACKAGE_PATH` entries
-for the compiler to read from. The following snippet will append `$HOME/.idris2` to `$IDRIS2_PACKAGE_PATH`, and if such a variable does not exist, create it. The Nixpkg's Idris2
-compiler append a few required libraries to this path variable, but any paths in the user's environment will be prefixed to those libraries.
+By default, the Idris2 compiler provided by Nixpkgs does not read globally installed packages, nor can install them.
+Running `idris2 --install` will fail because the Nix store is a read-only file-system.
+If globally-installed packages are desired rather than the above strategy, one can set `IDRIS2_PREFIX`, or additional `IDRIS2_PACKAGE_PATH` entries for the compiler to read from.
+The following snippet will append `$HOME/.idris2` to `$IDRIS2_PACKAGE_PATH`, and if such a variable does not exist, create it.
+The Nixpkg's Idris2 compiler append a few required libraries to this path variable, but any paths in the user's environment will be prefixed to those libraries.
 
 ```nix
 {
@@ -54,9 +55,14 @@ pkgs.mkShell {
 
 In addition to exposing the Idris2 compiler itself, Nixpkgs exposes an `idris2Packages.buildIdris` helper to make it a bit more ergonomic to build Idris2 executables or libraries.
 
-The `buildIdris` function takes an attribute set that defines at a minimum the `src` and `ipkgName` of the package to be built and any `idrisLibraries` required to build it. The `src` is the same source you're familiar with and the `ipkgName` must be the name of the `ipkg` file for the project (omitting the `.ipkg` extension). The `idrisLibraries` is a list of other library derivations created with `buildIdris`. You can optionally specify other derivation properties as needed but sensible defaults for `configurePhase`, `buildPhase`, and `installPhase` are provided.
+The `buildIdris` function takes an attribute set that defines at a minimum the `src` and `ipkgName` of the package to be built and any `idrisLibraries` required to build it.
+The `src` is the same source you're familiar with and the `ipkgName` must be the name of the `ipkg` file for the project (omitting the `.ipkg` extension).
+The `idrisLibraries` is a list of other library derivations created with `buildIdris`.
+You can optionally specify other derivation properties as needed but sensible defaults for `configurePhase`, `buildPhase`, and `installPhase` are provided.
 
-Importantly, `buildIdris` does not create a single derivation but rather an attribute set with two properties: `executable` and `library`. The `executable` property is a derivation and the `library` property is a function that will return a derivation for the library with or without source code included. Source code need not be included unless you are aiming to use IDE or LSP features that are able to jump to definitions within an editor.
+Importantly, `buildIdris` does not create a single derivation but rather an attribute set with two properties: `executable` and `library`.
+The `executable` property is a derivation and the `library` property is a function that will return a derivation for the library with or without source code included.
+Source code need not be included unless you are aiming to use IDE or LSP features that are able to jump to definitions within an editor.
 
 A simple example of a fully packaged library would be the [`LSP-lib`](https://github.com/idris-community/LSP-lib) found in the `idris-community` GitHub organization.
 ```nix
@@ -107,7 +113,9 @@ in
 lspPkg.executable
 ```
 
-The above uses the default value of `withSource = false` for the `idris2Api` but could be modified to include that library's source by passing `(idris2Api { withSource = true; })` to `idrisLibraries` instead. `idris2Api` in the above derivation comes built in with `idris2Packages`. This library exposes many of the otherwise internal APIs of the Idris2 compiler.
+The above uses the default value of `withSource = false` for the `idris2Api` but could be modified to include that library's source by passing `(idris2Api { withSource = true; })` to `idrisLibraries` instead.
+`idris2Api` in the above derivation comes built in with `idris2Packages`.
+This library exposes many of the otherwise internal APIs of the Idris2 compiler.
 
 The compiler package can be instantiated with packages on its `IDRIS2_PACKAGES` path from the `idris2Packages` set.
 

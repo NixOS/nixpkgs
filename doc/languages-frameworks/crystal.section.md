@@ -4,7 +4,10 @@
 
 This section uses [Mint](https://github.com/mint-lang/mint) as an example for how to build a Crystal package.
 
-If the Crystal project has any dependencies, the first step is to get a `shards.nix` file encoding those. Get a copy of the project and go to its root directory such that its `shard.lock` file is in the current directory. Executable projects should usually commit the `shard.lock` file, but sometimes that's not the case, which means you need to generate it yourself. With an existing `shard.lock` file, `crystal2nix` can be run.
+If the Crystal project has any dependencies, the first step is to get a `shards.nix` file encoding those.
+Get a copy of the project and go to its root directory such that its `shard.lock` file is in the current directory.
+Executable projects should usually commit the `shard.lock` file, but sometimes that's not the case, which means you need to generate it yourself.
+With an existing `shard.lock` file, `crystal2nix` can be run.
 ```bash
 $ git clone https://github.com/mint-lang/mint
 $ cd mint
@@ -37,7 +40,10 @@ crystal.buildCrystalPackage rec {
 }
 ```
 
-This won't build anything yet, because we haven't told it what files build. We can specify a mapping from binary names to source files with the `crystalBinaries` attribute. The project's compilation instructions should show this. For Mint, the binary is called "mint", which is compiled from the source file `src/mint.cr`, so we'll specify this as follows:
+This won't build anything yet, because we haven't told it what files build.
+We can specify a mapping from binary names to source files with the `crystalBinaries` attribute.
+The project's compilation instructions should show this.
+For Mint, the binary is called "mint", which is compiled from the source file `src/mint.cr`, so we'll specify this as follows:
 
 ```nix
 {
@@ -58,7 +64,8 @@ Additionally you can override the default `crystal build` options (which are cur
 }
 ```
 
-Depending on the project, you might need additional steps to get it to compile successfully. In Mint's case, we need to link against openssl, so in the end the Nix file looks as follows:
+Depending on the project, you might need additional steps to get it to compile successfully.
+In Mint's case, we need to link against openssl, so in the end the Nix file looks as follows:
 
 ```nix
 with import <nixpkgs> { };
