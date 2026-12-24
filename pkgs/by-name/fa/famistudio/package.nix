@@ -124,6 +124,8 @@ buildDotnetModule (finalAttrs: {
 
       # Replace copying of vendored prebuilt native libraries with copying of our native libraries
       substituteInPlace ${finalAttrs.projectFile} ${libraryReplaceArgs}
+      substituteInPlace ${finalAttrs.projectFile} \
+        --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
 
       # Un-hardcode target platform if set
       sed -i -e '/PlatformTarget/d' ${finalAttrs.projectFile}
@@ -135,7 +137,7 @@ buildDotnetModule (finalAttrs: {
 
   projectFile = "FamiStudio/${csprojName}.csproj";
   nugetDeps = ./deps.json;
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
 
   nativeBuildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
     wrapGAppsHook3
