@@ -24,12 +24,21 @@ buildDotnetModule (finalAttrs: {
   projectFile = "SteamPrefill/SteamPrefill.csproj";
   nugetDeps = ./deps.json;
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
 
   executables = [ "SteamPrefill" ];
 
   patches = [ ./current-dir-config.patch ];
+
+  postPatch = ''
+    substituteInPlace \
+      LancachePrefill.Common/dotnet/LancachePrefill.Common.csproj \
+      SteamPrefill/SteamPrefill.csproj \
+      --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
+    substituteInPlace global.json \
+      --replace-fail '"8.0.100"' '"10.0.100"'
+  '';
 
   nativeBuildInputs = [
     curl
