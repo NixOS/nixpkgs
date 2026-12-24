@@ -2142,6 +2142,11 @@
     githubId = 750786;
     name = "Justin Wood";
   };
+  AnkurAlpha = {
+    name = "Ankur Kumar";
+    github = "AnkurAlpha";
+    githubId = 132189303;
+  };
   anna328p = {
     email = "anna328p@gmail.com";
     github = "anna328p";
@@ -5691,6 +5696,11 @@
     github = "cleeyv";
     githubId = 71959829;
     name = "Cleeyv";
+  };
+  clementinator = {
+    github = "CLEMENTINATOR";
+    githubId = 724253;
+    name = "Clement Bouvet";
   };
   clementpoiret = {
     email = "poiret.clement@outlook.fr";
@@ -29408,6 +29418,11 @@
     github = "sedbytes";
     githubId = 52673095;
     name = "Syed Ahkam";
+  };
+  syhner = {
+    name = "syhner";
+    github = "syhner";
+    githubId = 71605633;
   };
   sylonin = {
     email = "syl@sperg.net";

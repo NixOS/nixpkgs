@@ -10,7 +10,7 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "pgrouting";
-  version = "4.0.3";
+  version = "4.1.0";
 
   nativeBuildInputs = [
     cmake
@@ -22,7 +22,7 @@ postgresqlBuildExtension (finalAttrs: {
     owner = "pgRouting";
     repo = "pgrouting";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wuo1ijlK3+eXle+odahcX/olxSr6FalnhETGInE3QKI=";
+    hash = "sha256-5y/TzTaJKQm8uhsUh1iRRhi8/iDQRr+Rr8cc2mQPVjw=";
   };
 
   meta = {

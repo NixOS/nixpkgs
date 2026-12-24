@@ -22,26 +22,26 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "sable-next-unwrapped";
-  version = "26.12.2";
+  version = "26.12.3";
 
   src = fetchFromForgejo {
     domain = "git.sable.moe";
     owner = "SableClient";
     repo = "sable-next";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0xf22GLsgU1ybTClqwzQmNgXhQvCNLRAn5927NObsBQ=";
+    hash = "sha256-J88f+frvZQB99vqD3DnMjZ+6In4iaTA2F1mB2VFLhSA=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-OYIynqOsGq1ulkrYvJtwdhhFgViDgYPK5bAyJyMZLtQ=";
+    hash = "sha256-j901BNA/CR0BGdYZ6P4RaURLhBPir/lC8Y9aNY0PGhU=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-YCedJHkanHaOhQa0c9W0A36GO3UjVdeX1xivyX25cQU=";
+    hash = "sha256-R78oHJoICUvvS6F3qkMRV+U5sqdqO4Q1hJbSI6i6q7E=";
   };
 
   nativeBuildInputs = [

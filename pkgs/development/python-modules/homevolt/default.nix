@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "homevolt";
-  version = "0.7.0";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Danielhiversen";
     repo = "pyHomevolt";
     tag = finalAttrs.version;
-    hash = "sha256-70as5Hi5/AR5o43/oRVIlW1f8P2pW6KpMSOlfGdWpfw=";
+    hash = "sha256-vtQhSpx5ph2yo/01LWeWOUL7BDdIC/jp6IcXIcS6TCw=";
   };
 
   build-system = [ setuptools ];

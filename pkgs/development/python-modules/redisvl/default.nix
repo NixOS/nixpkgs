@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "redisvl";
-  version = "0.34.0";
+  version = "0.35.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "redis";
     repo = "redis-vl-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EATsXncU9vT4n6Zj0zhg2fLuyz5GXKyCcd36cnt9mS0=";
+    hash = "sha256-hVRNqZ19RxYPhECTykN3Jsux+xtcEuhDKDI0yKlZVl4=";
   };
 
   build-system = [ hatchling ];
