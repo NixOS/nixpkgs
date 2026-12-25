@@ -27,6 +27,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "Font with ligatures for Haskell code based off Source Code Pro";
     license = lib.licenses.ofl;
     platforms = lib.platforms.all;
-    maintainers = with lib.maintainers; [ davidrusu ];
+    maintainers = with lib.maintainers; [
+      davidrusu
+      pradyuman
+    ];
   };
 })
