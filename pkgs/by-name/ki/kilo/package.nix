@@ -17,13 +17,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kilo";
-  version = "7.8.27";
+  version = "7.10.0";
 
   src = fetchFromGitHub {
     owner = "Kilo-Org";
     repo = "kilocode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xbCJNC8hLrX4lX+ECoTvdew7C+xONxhHVQdE6b3lxKM=";
+    hash = "sha256-J9gdlLVWV4N35dSW6mrNK03JZREF+CHfrOg8yj/TQBg=";
   };
 
   node_modules = stdenvNoCC.mkDerivation {
@@ -47,11 +47,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
       bun install \
-        --cpu="*" \
+        --cpu="${if stdenvNoCC.hostPlatform.isAarch64 then "arm64" else "x64"}" \
+        --filter './' \
+        --filter './packages/opencode' \
+        --filter './packages/kilo-console' \
         --frozen-lockfile \
         --ignore-scripts \
         --no-progress \
-        --os="*"
+        --os="${if stdenvNoCC.hostPlatform.isLinux then "linux" else "darwin"}"
 
       bun --bun ./nix/scripts/canonicalize-node-modules.ts
       bun --bun ./nix/scripts/normalize-bun-binaries.ts
@@ -70,7 +73,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     dontFixup = true;
 
-    outputHash = "sha256-Xhpd7CEUEzYm+A6oadupBflk1Lh72RGzAAxTPiiqcmE=";
+    outputHash =
+      {
+        x86_64-linux = "sha256-8VO8xBLrR+vx1152DFjXY9zVOM1EH+O6AE7xngoyW0I=";
+        aarch64-linux = "sha256-cbUqWf07eULVjNpQQHvTh8yImH0Em8ipvirFVLa1GlA=";
+        aarch64-darwin = "sha256-9yX8Ozx45EFENgOEdR9bxEsVd/ClS86pHyvSqahNdfg=";
+      }
+      .${stdenvNoCC.hostPlatform.system}
+        or (throw "unsupported system ${stdenvNoCC.hostPlatform.system}");
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
@@ -95,6 +105,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     substituteInPlace packages/opencode/script/build.ts \
       --replace-fail 'await $`patchelf --set-interpreter ''${interpreter} dist/''${name}/bin/kilo`' \
                      'await $`true`'
+
+    # Skip pinned Bun version check. May need to be changed if https://github.com/Kilo-Org/kilocode/pull/16539 gets merged.
+    substituteInPlace packages/opencode/script/build.ts \
+      --replace-warn 'if (Bun.revision !== KiloBun.pin.revision) {' \
+                     'if (false) {'
   '';
 
   configurePhase = ''
