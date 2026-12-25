@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-time-out-plugin";
-  version = "1.2.0";
+  version = "1.2.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "panel-plugins";
     repo = "xfce4-time-out-plugin";
     tag = "xfce4-time-out-plugin-${finalAttrs.version}";
-    hash = "sha256-hyeqSnynsjAeD67oPjQs0ZeLKreXFMZXmvu38zweqrE=";
+    hash = "sha256-PxLQW5bSCSgUnYzfhAtAvru2IPCndxJU/1B2q9RPho8=";
   };
 
   strictDeps = true;
