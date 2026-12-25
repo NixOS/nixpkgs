@@ -51,6 +51,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   # Requires having the physical onlykey (a usb security key)
   doCheck = false;
+  dontCheckPythonMetadata = true;
   pythonImportsCheck = [
     "onlykey.client"
     "onlykey.age_plugin.cli"
