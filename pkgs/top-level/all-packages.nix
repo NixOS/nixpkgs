@@ -5381,10 +5381,6 @@ with pkgs;
 
   libcamera-qcam = callPackage ../by-name/li/libcamera/package.nix { withQcam = true; };
 
-  libcanberra-gtk3 = pkgs.libcanberra.override {
-    gtkSupport = "gtk3";
-  };
-
   libcanberra_kde =
     if (config.kde_runtime.libcanberraWithoutGTK or true) then
       pkgs.libcanberra
