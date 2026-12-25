@@ -1,0 +1,83 @@
+diff --git a/crates/turborepo-cache/src/async_cache.rs b/crates/turborepo-cache/src/async_cache.rs
+index 8cb97bc9a0..728662f135 100644
+--- a/crates/turborepo-cache/src/async_cache.rs
++++ b/crates/turborepo-cache/src/async_cache.rs
+@@ -58,16 +58,18 @@ impl AsyncCache {
+             let mut shutdown_callback = None;
+             while let Some(request) = write_consumer.recv().await {
+                 match request {
+-                    WorkerRequest::WriteRequest(box WriteRequest {
+-                        snapshot,
+-                        anchor,
+-                        key,
+-                        duration,
+-                        files,
+-                        remap,
+-                        sha,
+-                        dirty_hash,
+-                    }) => {
++                    WorkerRequest::WriteRequest(
++                        deref!(WriteRequest {
++                            snapshot,
++                            anchor,
++                            key,
++                            duration,
++                            files,
++                            remap,
++                            sha,
++                            dirty_hash,
++                        }),
++                    ) => {
+                         let Ok(permit) = semaphore.clone().acquire_owned().await else {
+                             break;
+                         };
+diff --git a/crates/turborepo-cache/src/http.rs b/crates/turborepo-cache/src/http.rs
+index cb86fa981d..f68d65e5f6 100644
+--- a/crates/turborepo-cache/src/http.rs
++++ b/crates/turborepo-cache/src/http.rs
+@@ -954,7 +954,7 @@ impl ArtifactStore for HTTPCache {
+     fn classify_write_error(&self, err: &CacheError) -> WriteFailureDisposition {
+         match err {
+             CacheError::Remote(Error::ApiClient(
+-                box turborepo_api_client::Error::CacheDisabled { .. },
++                deref!(turborepo_api_client::Error::CacheDisabled { .. }),
+                 ..,
+             )) => WriteFailureDisposition::Absorb,
+             CacheError::Remote(Error::ForbiddenRemoteCacheWrite)
+diff --git a/crates/turborepo-cache/src/lib.rs b/crates/turborepo-cache/src/lib.rs
+index 597bcf5c22..5a8c61d292 100644
+--- a/crates/turborepo-cache/src/lib.rs
++++ b/crates/turborepo-cache/src/lib.rs
+@@ -5,7 +5,7 @@
+ //! gzipped tarballs.
+ 
+ #![feature(error_generic_member_access)]
+-#![feature(box_patterns)]
++#![feature(deref_patterns)]
+ // miette's derive macro causes false positives for this lint
+ #![allow(unused_assignments)]
+ #![deny(clippy::all)]
+diff --git a/crates/turborepo-lsp/src/lib.rs b/crates/turborepo-lsp/src/lib.rs
+index b8ef9dc1be..08b2761037 100644
+--- a/crates/turborepo-lsp/src/lib.rs
++++ b/crates/turborepo-lsp/src/lib.rs
+@@ -6,7 +6,7 @@
+ //! For more, see the [LSP specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/)
+ //! as well as the architecture documentation in `packages/turbo-vsc`.
+ 
+-#![feature(box_patterns)]
++#![feature(deref_patterns)]
+ // miette's derive macro causes false positives for this lint
+ #![allow(unused_assignments)]
+ #![deny(clippy::all)]
+@@ -422,7 +422,9 @@ impl LanguageServer for Backend {
+ 
+             let daemon = match daemon {
+                 Ok(daemon) => daemon,
+-                Err(DaemonConnectorError::Handshake(box DaemonError::VersionMismatch(message))) => {
++                Err(DaemonConnectorError::Handshake(
++                    deref!(DaemonError::VersionMismatch(message)),
++                )) => {
+                     self.client
+                         .show_message(
+                             MessageType::ERROR,
