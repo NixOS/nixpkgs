@@ -11,14 +11,7 @@
   udevCheckHook,
 }:
 
-let
-  python = python3.override {
-    self = python;
-    packageOverrides = self: super: { };
-  };
-  python3Packages = python.pkgs;
-in
-with python3Packages;
+with python3.pkgs;
 buildPythonApplication rec {
   pname = "platformio";
   version = "6.2.0";
@@ -39,7 +32,7 @@ buildPythonApplication rec {
 
   patches = [
     (replaceVars ./interpreter.patch {
-      interpreter = (python3Packages.python.withPackages (_: dependencies)).interpreter;
+      interpreter = (python3.withPackages (_: dependencies)).interpreter;
     })
     (replaceVars ./use-local-spdx-license-list.patch {
       spdx_license_list_data = spdx-license-list-data.json;
@@ -226,7 +219,7 @@ buildPythonApplication rec {
   ];
 
   passthru = {
-    python = python3Packages.python;
+    python = python3;
   };
 
   meta = {
