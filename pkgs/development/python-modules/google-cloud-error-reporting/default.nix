@@ -60,6 +60,8 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
   ];
 
+  pytestFlags = [ "-oasyncio_default_fixture_loop_scope=fixture-scope" ];
+
   disabledTests = [
     # Tests require credentials
     "test_report_error_event"
