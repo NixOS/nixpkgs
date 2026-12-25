@@ -19,6 +19,13 @@ buildPythonPackage rec {
     hash = "sha256-8aGyLTsBK5etwbqFkNinbLHCt20fsQEmuBvu3RrwCDA=";
   };
 
+  # Works with flit 4 since it uses the [project] table:
+  # https://github.com/pypa/flit/blob/4.2.0/doc/history.rst?plain=1#L77-L79
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "'flit_core >=3.2,<4'" "'flit_core'"
+  '';
+
   build-system = [ flit-core ];
 
   nativeCheckInputs = [
