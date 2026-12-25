@@ -99,6 +99,8 @@ stdenv.mkDerivation (finalAttrs: {
     nftables
   ];
 
+  strictDeps = true;
+
   passthru.tests = {
     prometheus-exporter = nixosTests.prometheus-exporters.dnsmasq;
 
