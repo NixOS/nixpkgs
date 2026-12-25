@@ -190,11 +190,11 @@ in
     // lib.listToAttrs (
       lib.concatMap (iface: [
         {
-          name = "net.ipv6.conf.${iface}.accept_ra";
+          name = "net.ipv6.conf.${lib.replaceString "." "/" iface}.accept_ra";
           value = 2;
         }
         {
-          name = "net.ipv6.conf.${iface}.accept_ra_rt_info_max_plen";
+          name = "net.ipv6.conf.${lib.replaceString "." "/" iface}.accept_ra_rt_info_max_plen";
           value = 64;
         }
       ]) cfg.backboneInterfaces
