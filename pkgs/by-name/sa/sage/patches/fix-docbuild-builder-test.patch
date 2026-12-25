@@ -1,0 +1,31 @@
+commit 1a5fcb53c634bb3cd9d24a6eee041fb2078c94c8
+Author: coolcuber <rpgeorg@clemson.edu>
+Date:   Tue Dec 1 15:10:17 2026 -0500
+
+    Fix test edge case
+
+diff --git a/src/sage_docbuild/builders.py b/src/sage_docbuild/builders.py
+index 8f2e5386787..17ee6241108 100644
+--- a/src/sage_docbuild/builders.py
++++ b/src/sage_docbuild/builders.py
+@@ -1890,9 +1890,9 @@ def _single_file_module(path):
+     EXAMPLES::
+ 
+         sage: import os
+-        sage: from sage.env import SAGE_SRC
++        sage: from sage.env import SAGE_LIB
+         sage: from sage_docbuild.builders import _single_file_module
+-        sage: _single_file_module(os.path.join(SAGE_SRC, 'sage', 'graphs',
++        sage: _single_file_module(os.path.join(SAGE_LIB, 'sage', 'graphs',
+         ....:                                  'generators', 'random.py'))
+         ('sage.graphs.generators.random', '...', False)
+ 
+@@ -1923,7 +1923,7 @@ def _single_file_module(path):
+     submodule of it, which would run the initializer a second time under a
+     name of its own::
+ 
+-        sage: _single_file_module(os.path.join(SAGE_SRC, 'sage', 'graphs',
++        sage: _single_file_module(os.path.join(SAGE_LIB, 'sage', 'graphs',
+         ....:                                  '__init__.py'))[0]
+         'sage.graphs'
+     """

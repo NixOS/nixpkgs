@@ -22,22 +22,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tesserocr";
-  version = "2.11.0";
+  version = "2.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sirfz";
     repo = "tesserocr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DkwWTCsuDs9dmHjZ8CQrqfVJjWVxnn7Bx0UhylY/AMY=";
+    hash = "sha256-TDvwckPOnM30s0a+mTTcy/0ZZUb1fHpEO+LwwtseV3Q=";
   };
-
-  postPatch = ''
-    substituteInPlace setup.py \
-      --replace-fail \
-        "Cython>=3.0.0,<3.2.0" \
-        "Cython"
-  '';
 
   build-system = [
     cysignals

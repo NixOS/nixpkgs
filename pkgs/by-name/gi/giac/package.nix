@@ -47,6 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./fix-fltk-guard.patch
+    ./patch_name_collisions.patch
 
     (fetchpatch {
       name = "pari_2_15.patch";
