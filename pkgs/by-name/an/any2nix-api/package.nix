@@ -2,6 +2,7 @@
   fetchFromTangled,
   lib,
   nix-update-script,
+  nixosTests,
   rustPlatform,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -15,8 +16,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
   cargoHash = "sha256-k+7FXcyn5hdW3da9xFMePaZZ90ET3zrq0HtSHgGdS0I=";
   buildAndTestSubdir = "any2nix-api";
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version-regex=${finalAttrs.pname}-v(.*)" ];
+  passthru = {
+    tests = {
+      inherit (nixosTests) any2nix-api;
+    };
+    updateScript = nix-update-script {
+      extraArgs = [ "--version-regex=${finalAttrs.pname}-v(.*)" ];
+    };
   };
   meta = {
     description = "JSON-based API for translating from different formats to Nix";
