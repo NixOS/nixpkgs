@@ -152,6 +152,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "CMAKE_BUILD_WITH_INSTALL_NAME_DIR" true)
   ];
 
+  # Without git history, the build falls back to 9999 as the patch version.
+  env.OR_TOOLS_PATCH = "0";
+
   strictDeps = true;
 
   nativeBuildInputs = [
