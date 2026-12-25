@@ -83,6 +83,9 @@ python3Packages.buildPythonApplication {
   # tauon is a C++ binary embedding Python, so wrapPythonPrograms ignores it.
   dontWrapPythonPrograms = true;
 
+  # python project is called tauon-music-box
+  dontCheckPythonMetadata = true;
+
   nativeBuildInputs = [
     cmake
     gettext
