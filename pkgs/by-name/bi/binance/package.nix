@@ -5,22 +5,14 @@
   dpkg,
   autoPatchelfHook,
   makeWrapper,
-  wrapGAppsHook3,
   writeShellApplication,
   curl,
   gnused,
   common-updater-scripts,
-  procps,
-  alsa-lib,
-  at-spi2-core,
-  gtk3,
-  libgbm,
-  libglvnd,
-  libnotify,
+  electron,
+  glib,
   libsecret,
-  libxscrnsaver,
-  libxtst,
-  nss,
+  procps,
   xdg-utils,
   commandLineArgs ? "",
 }:
@@ -38,58 +30,31 @@ stdenv.mkDerivation (finalAttrs: {
     dpkg
     autoPatchelfHook
     makeWrapper
-    wrapGAppsHook3
   ];
 
   buildInputs = [
     stdenv.cc.cc.lib
-    alsa-lib
-    at-spi2-core
-    gtk3
-    libgbm
+    glib
     libsecret
-    libxscrnsaver
-    libxtst
-    nss
-  ];
-
-  runtimeDependencies = [
-    libnotify
-  ];
-
-  # autoPatchelfHook only adds runtimeDependencies to dynamic executables,
-  # not to shared libraries. libGLESv2.so dlopens libGL.so.1 and libEGL.so.1
-  # from libglvnd, so add libglvnd to its RUNPATH via appendRunpaths.
-  appendRunpaths = lib.makeLibraryPath [
-    libglvnd
   ];
 
   strictDeps = true;
   __structuredAttrs = true;
   dontConfigure = true;
   dontBuild = true;
-  dontWrapGApps = true;
 
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/bin $out/lib/binance $out/share
-    cp -r opt/Binance/* $out/lib/binance/
+    mkdir -p $out/bin $out/share/binance
+    cp -r opt/Binance/resources/app.asar opt/Binance/resources/app.asar.unpacked $out/share/binance/
     cp -r usr/share/* $out/share/
-
-    # Disable built-in auto-updater.
-    rm -f "$out/lib/binance/resources/app-update.yml" \
-      "$out/lib/binance/resources/package-type"
 
     substituteInPlace "$out/share/applications/binance.desktop" \
       --replace-fail "/opt/Binance/binance" "$out/bin/binance"
 
-    runHook postInstall
-  '';
-
-  postFixup = ''
-    makeWrapper "$out/lib/binance/binance" "$out/bin/binance" \
-      "''${gappsWrapperArgs[@]}" \
+    makeWrapper "${lib.getExe electron}" "$out/bin/binance" \
+      --add-flags "$out/share/binance/app.asar" \
       --suffix PATH : "${
         lib.makeBinPath [
           # Used at runtime for periodic resource monitoring
@@ -98,7 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
         ]
       }" \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-      --add-flags ${lib.escapeShellArg commandLineArgs}
+      --add-flags ${lib.escapeShellArg commandLineArgs} \
+      --set-default ELECTRON_FORCE_IS_PACKAGED 1
+
+    runHook postInstall
   '';
 
   passthru.updateScript = lib.getExe (writeShellApplication {
@@ -114,6 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
       update-source-version "''${UPDATE_NIX_ATTR_PATH:-binance}" "$version"
     '';
   });
+
   meta = {
     description = "Binance desktop application";
     homepage = "https://www.binance.com/";
