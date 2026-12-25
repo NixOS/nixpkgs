@@ -180,7 +180,8 @@ let
   ];
 
   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-    inherit pname meta;
+    inherit pname;
+    meta = meta // mkCpeParts finalAttrs.version;
     version = "159.0.8154.112";
 
     src =
@@ -309,7 +310,8 @@ let
   });
 
   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-    inherit pname meta;
+    inherit pname;
+    meta = meta // mkCpeParts finalAttrs.version;
     version = "159.0.8154.113";
 
     src = fetchurl {
@@ -369,6 +371,15 @@ let
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     mainProgram = "google-chrome-stable";
     mainDarwinApp = "Google Chrome.app";
+  };
+
+  mkCpeParts = version: {
+    identifiers.cpeParts = {
+      vendor = "google";
+      product = "chrome";
+      update = "*";
+      inherit version;
+    };
   };
 in
 if stdenvNoCC.hostPlatform.isDarwin then

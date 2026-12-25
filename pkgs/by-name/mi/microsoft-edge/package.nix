@@ -185,7 +185,8 @@ let
   ];
 
   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-    inherit pname meta;
+    inherit pname;
+    meta = meta // mkCpeParts finalAttrs.version;
     version = "159.0.4402.72";
 
     src = fetchurl {
@@ -295,7 +296,8 @@ let
   });
 
   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-    inherit pname meta;
+    inherit pname;
+    meta = meta // mkCpeParts finalAttrs.version;
     version = "159.0.4402.72";
     uuid = "4a9e0f88-49ce-4355-8c11-c6c0d56cc807";
 
@@ -360,6 +362,14 @@ let
     mainProgram = "microsoft-edge-stable";
   };
 
+  mkCpeParts = version: {
+    identifiers.cpeParts = {
+      vendor = "microsoft";
+      product = "edge_chromium";
+      inherit version;
+      update = "*";
+    };
+  };
 in
 if stdenvNoCC.hostPlatform.isDarwin then
   darwin
