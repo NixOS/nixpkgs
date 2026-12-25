@@ -12,6 +12,7 @@
   openssl,
   pcsclite,
   qt6,
+  wrapGAppsHook3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -32,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     qt6.qttools
     qt6.wrapQtAppsHook
+    # workaround for https://github.com/NixOS/nixpkgs/issues/149812
+    wrapGAppsHook3
   ];
 
   buildInputs = [
