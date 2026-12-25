@@ -125,9 +125,12 @@ stdenv.mkDerivation rec {
 
     ./MathInstaller -auto -createdir=y -execdir=$out/bin -targetdir=$out/libexec/${dirName} -silent
 
+    # The installer symlinks some executables into $out/bin; replace them with wrappers below
+    rm -f $out/bin/*
+
     # Fix library paths
     cd $out/libexec/${dirName}/Executables
-    for path in MathKernel math mcc wolfram; do
+    for path in MathKernel math wolfram; do
       makeWrapper $out/libexec/${dirName}/Executables/$path $out/bin/$path --set LD_LIBRARY_PATH "${zlib}/lib:${lib.getLib stdenv.cc.cc}/lib:${libssh2}/lib:\''${LD_LIBRARY_PATH}"
     done
 
@@ -145,6 +148,11 @@ stdenv.mkDerivation rec {
 
     for path in WolframPlayer wolframplayer; do
       makeWrapper $out/libexec/${dirName}/Executables/$path $out/bin/$path
+    done
+
+    # Icons are versioned since 15.0; keep the unversioned names for consumers
+    for icon in $out/share/icons/hicolor/*/apps/wolfram-wolframlanguage-*.png; do
+      ln -s "$(basename "$icon")" "$(dirname "$icon")/wolfram-wolframlanguage.png"
     done
 
     # Install man pages
