@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "pytube";
-  version = "16.2.1";
+  version = "17.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pytube";
     repo = "pytube";
     tag = "v${version}";
-    hash = "sha256-IwrPlOBKgiaRD4zG7Ib/Om/TfxjV8PFKX58epvprA/k=";
+    hash = "sha256-HX5Oxdg5A4QVGuaPC1NuFHX76qeq+68AkTVNIKuWPS0=";
   };
 
   build-system = [ setuptools ];
