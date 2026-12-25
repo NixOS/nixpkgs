@@ -17,10 +17,20 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-W3kih+wuYdNCi/i/aA/m3w/s/ndVQ0LAGsD+660lxaU=";
   };
 
+  # nix-update generates the lockfile at postUnpack, before postPatch.
+  unpackPhase = ''
+    runHook preUnpack
+    unpackFile "$src"
+    sourceRoot=package
+    jq --tab 'del(.workspaces, .devDependencies, .scripts)' package/package.json > package.json
+    mv package.json package/package.json
+    cp ${./package-lock.json} package/package-lock.json
+    runHook postUnpack
+  '';
+
+  # fetchNpmDeps runs its own unpack phase.
   postPatch = ''
-    ${lib.getExe jq} 'del(.workspaces, .devDependencies, .scripts)' package.json > package.json.tmp
-    mv package.json.tmp package.json
-    cp ${./package-lock.json} package-lock.json
+    cp -f ${./package-lock.json} package-lock.json
   '';
 
   npmDepsHash = "sha256-yvFzWnjteHwWRQGGNBVkzcJ8NgMgNdbhw/YdpNvBEJQ=";
@@ -28,6 +38,12 @@ buildNpmPackage (finalAttrs: {
   nativeBuildInputs = [ jq ];
 
   dontNpmBuild = true;
+
+  # https://github.com/eyaltoledano/claude-task-master/issues/1725
+  postInstall = ''
+    substituteInPlace "$out"/lib/node_modules/task-master-ai/dist/commands-*.js \
+      --replace-fail 'let e=await import(`react`),t=await bt();' 'let t=await bt(),e=t&&await import(`react`);'
+  '';
 
   npmFlags = [ "--ignore-scripts" ];
 
@@ -38,19 +54,26 @@ buildNpmPackage (finalAttrs: {
     (lib.makeBinPath [ nodejs ])
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--generate-lockfile" ];
+  };
 
   env = {
     PUPPETEER_SKIP_DOWNLOAD = 1;
   };
 
   nativeInstallCheckInputs = [ versionCheckHook ];
+  installCheckPhase = ''
+    runHook preInstallCheck
+    HOME="$TMPDIR" "$out/bin/task-master" tui > /dev/null
+    runHook postInstallCheck
+  '';
   doInstallCheck = true;
   versionCheckProgram = "${placeholder "out"}/bin/task-master";
 
   meta = {
     description = "Node.js agentic AI workflow orchestrator";
-    homepage = "https://task-master.dev";
+    homepage = "https://github.com/eyaltoledano/claude-task-master";
     changelog = "https://github.com/eyaltoledano/claude-task-master/blob/task-master-ai@${finalAttrs.version}/CHANGELOG.md";
     license = with lib.licenses; [
       mit
