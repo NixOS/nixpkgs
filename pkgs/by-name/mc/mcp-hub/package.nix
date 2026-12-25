@@ -7,7 +7,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "mcp-hub";
-  version = "4.2.1";
+  version = "5.1.0";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ buildNpmPackage (finalAttrs: {
     owner = "ravitemer";
     repo = "mcp-hub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KakvXZf0vjdqzyT+LsAKHEr4GLICGXPmxl1hZ3tI7Yg=";
+    hash = "sha256-YfGvWx/SGmfJMTYB28Edk2Wm+hQtOMRDo3vpL9H9f18=";
   };
 
-  npmDepsHash = "sha256-nyenuxsKRAL0PU/UPSJsz8ftHIF+LBTGdygTqxti38g=";
+  npmDepsHash = "sha256-8LTgnKKgEQWUhYjOp8lUxY973z/oPTar2BpURxE+1vA=";
 
   passthru.updateScript = nix-update-script { };
 

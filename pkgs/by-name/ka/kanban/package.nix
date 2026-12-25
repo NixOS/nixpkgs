@@ -25,6 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.GIT_COMMIT_HASH = finalAttrs.src.rev;
 
   cargoHash = "sha256-hiVIgX/GNGsXoCrDECnML0EDCTHu9zKaGFduwT/20uY=";
+  __darwinAllowLocalNetworking = true;
 
   passthru.updateScript = nix-update-script { };
 

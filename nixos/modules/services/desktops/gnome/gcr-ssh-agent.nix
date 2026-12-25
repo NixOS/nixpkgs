@@ -10,6 +10,8 @@ let
   opts = options.services.gnome.gcr-ssh-agent;
   sshCfg = config.programs.ssh;
   sshOpts = options.programs.ssh;
+  yubikeyAgentCfg = config.services.yubikey-agent;
+  yubikeyAgentOpts = options.services.yubikey-agent;
 in
 {
   meta = {
@@ -33,12 +35,20 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = lib.singleton {
-      assertion = !sshCfg.startAgent;
-      message = ''
-        `${sshOpts.startAgent}' (defined in ${lib.showFiles sshOpts.startAgent.files}) and `${opts.enable}' (defined in ${lib.showFiles opts.enable.files}) cannot both be enabled at the same time.
-        These options conflict because only one SSH agent can be installed at a time.'';
-    };
+    assertions = [
+      {
+        assertion = !sshCfg.startAgent;
+        message = ''
+          `${sshOpts.startAgent}' (defined in ${lib.showFiles sshOpts.startAgent.files}) and `${opts.enable}' (defined in ${lib.showFiles opts.enable.files}) cannot both be enabled at the same time.
+          These options conflict because only one SSH agent can be installed at a time.'';
+      }
+      {
+        assertion = !yubikeyAgentCfg.enable;
+        message = ''
+          `${yubikeyAgentOpts.enable}` (defined in ${lib.showFiles yubikeyAgentOpts.enable.files}) and `${opts.enable}` (defined in ${lib.showFiles opts.enable.files}) cannot both be enabled at the same time.
+          These options conflict because only one SSH agent can be installed at a time.'';
+      }
+    ];
 
     systemd = {
       packages = [ cfg.package ];
