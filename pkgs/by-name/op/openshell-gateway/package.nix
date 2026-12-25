@@ -3,6 +3,7 @@
   rustPlatform,
   aws-lc,
   openshell,
+  openshell-driver-podman,
   versionCheckHook,
   writableTmpDirAsHomeHook,
   cacert,
@@ -57,8 +58,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.OPENSHELL_IMAGE_TAG = finalAttrs.version;
 
+  # the gateway launches compute drivers as subprocesses from its libexec
+  postInstall = ''
+    mkdir -p $out/libexec/openshell
+    ln -s ${lib.getExe openshell-driver-podman} $out/libexec/openshell/
+  '';
+
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
+  postInstallCheck = ''
+    printf '[openshell]\nversion = 2\n[openshell.gateway]\ncompute_driver = "podman"\n' > gateway.toml
+    $out/bin/openshell-gateway config preflight --path "$PWD/gateway.toml"
+  '';
 
   meta = {
     inherit (openshell.meta) homepage license maintainers;
