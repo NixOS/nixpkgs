@@ -830,7 +830,11 @@ stdenv.mkDerivation (finalAttrs: {
 
       dontBuild = true;
 
-      sphinxRoot = "Doc";
+      # Sphinx resolves html_search_scorer relative to the working directory.
+      preBuildSphinx = ''
+        cd Doc
+      '';
+      sphinxRoot = ".";
 
       postInstallSphinx = ''
         mv $out/share/doc/* $out/share/doc/python${pythonVersion}-${version}
