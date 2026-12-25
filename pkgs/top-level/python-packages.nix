@@ -4093,6 +4093,8 @@ self: super: with self; {
 
   cython = callPackage ../development/python-modules/cython { };
 
+  cython-cmake = callPackage ../development/python-modules/cython-cmake { };
+
   cython-test-exception-raiser =
     callPackage ../development/python-modules/cython-test-exception-raiser
       { };
