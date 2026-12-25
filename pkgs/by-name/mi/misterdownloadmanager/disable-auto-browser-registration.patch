@@ -1,0 +1,28 @@
+--- a/crates/app/src/unix.rs
++++ b/crates/app/src/unix.rs
+@@ -879,6 +879,12 @@
+     if cfg!(target_os = "android") {
+         return;
+     }
++    // Nix installations ship declarative native messaging manifests; do not write
++    // per-user manifests pointing into immutable Nix store paths at startup.
++    let store = option_env!("NIX_STORE").unwrap_or("/nix/store");
++    if std::env::current_exe().is_ok_and(|p| p.starts_with(store)) {
++        return;
++    }
+     let started = std::thread::Builder::new()
+         .name("register-browsers".into())
+         .spawn(|| register_browsers_now(REGISTER_LIMIT, "--repair"));
+--- a/crates/nmhost/src/main.rs
++++ b/crates/nmhost/src/main.rs
+@@ -1941,7 +1941,9 @@
+     // Linux, the .deb's or .rpm's helper for one user: no offer in the home folder, which the
+     // package manager couldn't take away with the package (#266); the app's window offers it.
+     #[cfg(target_os = "linux")]
+-    let offer = all_users || program != std::path::Path::new(PACKAGED_HOST);
++    let offer = all_users
++        || (program != std::path::Path::new(PACKAGED_HOST)
++            && !program.starts_with(option_env!("NIX_STORE").unwrap_or("/nix/store")));
+     #[cfg(not(target_os = "linux"))]
+     let offer = true;
+     if let Some(id) = store_id().filter(|_| offer) {

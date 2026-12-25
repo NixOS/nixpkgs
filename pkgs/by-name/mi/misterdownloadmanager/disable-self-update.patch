@@ -1,0 +1,22 @@
+--- a/crates/tools/src/update.rs
++++ b/crates/tools/src/update.rs
+@@ -65,6 +65,9 @@
+                 Install::Source
+             };
+         }
++        if exe.starts_with(option_env!("NIX_STORE").unwrap_or("/nix/store")) {
++            return Install::System;
++        }
+         if std::env::var_os("APPIMAGE").is_some() {
+             return Install::AppImage;
+         }
+@@ -245,6 +248,9 @@
+ /// updates. Else the plain programs (.tar.gz), which MDM replaces itself. A path that isn't
+ /// UTF-8 is never one of the packages'.
+ fn linux_package(exe: &Path, owns: &dyn Fn(&str, &[&str]) -> bool) -> Install {
++    if exe.starts_with(option_env!("NIX_STORE").unwrap_or("/nix/store")) {
++        return Install::System;
++    }
+     let Some(path) = exe.to_str() else {
+         return Install::TarGz;
+     };
