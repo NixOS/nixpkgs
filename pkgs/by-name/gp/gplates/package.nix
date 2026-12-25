@@ -26,13 +26,13 @@ let
       numpy
     ]
   );
-  boost' = boost.override {
+  boost-python = boost.override {
     enablePython = true;
     inherit python;
   };
-  cgal' = cgal.override {
-    boost = boost';
-  };
+  # cgal' = cgal.override {
+  #   boost = boost';
+  # };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gplates";
@@ -57,8 +57,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    boost'
-    cgal'
+    boost
+    boost-python
+    cgal
     gdal
     glew
     gmp

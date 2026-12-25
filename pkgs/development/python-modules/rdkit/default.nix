@@ -17,6 +17,7 @@
   numpy,
   pandas,
   pillow,
+  pkgs,
 }:
 let
   external = {
@@ -138,6 +139,7 @@ buildPythonPackage rec {
     coordgenlibs
     eigen
     maeparser
+    pkgs.boost
   ];
 
   dependencies = [

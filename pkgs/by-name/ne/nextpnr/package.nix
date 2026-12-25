@@ -33,11 +33,6 @@
 }:
 
 let
-  boostPython = boost.override {
-    python = python3;
-    enablePython = true;
-  };
-
   prjbeyond_src = fetchFromGitHub {
     owner = "YosysHQ-GmbH";
     repo = "prjbeyond-db";
@@ -109,9 +104,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    boostPython
+    boost
     eigen
     python3Packages.apycula
+    python3Packages.boost
   ]
   ++ lib.optionals enableGui [
     qt6.qtbase

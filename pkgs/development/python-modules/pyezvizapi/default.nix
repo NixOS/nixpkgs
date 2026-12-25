@@ -67,6 +67,9 @@ buildPythonPackage (finalAttrs: {
     # ffmpeg fails
     "test_native_timing_remux_preserves_variable_video_and_missing_aac"
     # OSError: [Errno 95] Operation not supported
+    "test_shared_atomic_replace_preserves_existing_permissions"
+    "test_shared_atomic_replace_preserves_symlink_target"
+    "test_shared_replacement_copies_ownership_before_mode"
     "test_shared_replacement_preserves_xattrs_or_leaves_original"
     "test_shared_replacement_restores_posix_acl_after_mode"
   ];

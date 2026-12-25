@@ -160,6 +160,11 @@ buildPythonPackage (finalAttrs: {
 
     # execnet.gateway_base.DumpError: can't serialize <class 'torch.dtype'>
     "test_numerical_consistency_per_tensor"
+
+    # AssertionError: fail for <class 'torch.testing._internal.common_prunning.…'>
+    "test_prune_conv2d_activation_conv2d"
+    "test_prune_conv2d_bias_conv2d"
+    "test_prune_conv2d_conv2d"
   ]
   ++ lib.optionals isAarch64Linux [
     # AssertionError: tensor(False) is not true

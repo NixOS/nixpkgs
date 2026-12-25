@@ -26,6 +26,7 @@
   arrow-cpp,
   babeltrace,
   ceph-boost,
+  ceph-boost-python,
   bzip2,
   cryptsetup,
   cunit,
@@ -178,6 +179,7 @@ stdenv.mkDerivation {
       arrow-cpp
       babeltrace
       ceph-boost
+      ceph-boost-python
       bzip2
       # Adding `ceph-python-env` here adds the env's `site-packages` to `PYTHONPATH` during the build.
       # This is important, otherwise the build system may not find the Python deps and then
