@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "quarto";
     publisher = "quarto";
-    version = "1.141.0";
-    hash = "sha256-J/icLv+tdY8i//BbHT/9Idl3Vn6DDP/x1Oi7OwXo5Ns=";
+    version = "1.142.0";
+    hash = "sha256-311Zbx9ND0CglucAq+jKWIcArS1m4h1TGINr7ebSUWQ=";
   };
   meta = {
     changelog = "https://marketplace.visualstudio.com/items/quarto.quarto/changelog";
