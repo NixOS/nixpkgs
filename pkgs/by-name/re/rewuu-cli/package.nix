@@ -18,6 +18,8 @@ stdenvNoCC.mkDerivation {
     hash = "sha256-bEWgI2z8PAQePvyzXdK5tp/jCPHTCcmIYIsmBHEcdWY=";
   };
 
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
 
   strictDeps = true;
@@ -29,7 +31,12 @@ stdenvNoCC.mkDerivation {
 
     install -Dm755 bin/rewuu $out/bin/rewuu
     wrapProgram $out/bin/rewuu \
-      --prefix PATH : ${lib.makeBinPath [ curl jq ]}
+      --prefix PATH : ${
+        lib.makeBinPath [
+          curl
+          jq
+        ]
+      }
 
     runHook postInstall
   '';
