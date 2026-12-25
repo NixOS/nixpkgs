@@ -106,11 +106,12 @@ let
     && (isRedistributable pkg)
     && (isSource pkg)
     && (canSubstituteSrc pkg)
+    && (isNotCudaPackage attrPath)
     && (
       full
       ||
         # We only build these heavy packages on releases
-        ((isNotCudaPackage attrPath) && (isNotLinuxKernel attrPath))
+        (isNotLinuxKernel attrPath)
     );
 
   packages = packagesWith "" cond pkgs;
