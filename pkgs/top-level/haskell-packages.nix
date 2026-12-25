@@ -16,6 +16,7 @@ let
     "ghc902Binary"
     "ghc966DebianBinary"
     "ghc984Binary"
+    "ghc9103DebianBinary"
   ];
 
   haskellLibUncomposable = import ../development/haskell-modules/lib {
@@ -105,6 +106,10 @@ in
 
       ghc984Binary = callPackage ../development/compilers/ghc/9.8.4-binary.nix { };
 
+      ghc9103DebianBinary = callPackage ../development/compilers/ghc/9.10.3-debian-binary.nix {
+        inherit llvmPackages;
+      };
+
       ghc948 = callPackage ../development/compilers/ghc/9.4.8.nix {
         bootPkgs =
           # Building with 9.2 is broken due to
@@ -162,11 +167,11 @@ in
             && pkgs.stdenv.hostPlatform.isAbiElfv1
           then
             # No bindist, "borrowing" the GHC from Debian
-            bb.packages.ghc966DebianBinary
+            bb.packages.ghc9103DebianBinary
           else if stdenv.buildPlatform.isRiscV64 then
-            bb.packages.ghc966DebianBinary
+            bb.packages.ghc9103DebianBinary
           else if stdenv.buildPlatform.isLoongArch64 then
-            bb.packages.ghc966DebianBinary
+            bb.packages.ghc9103DebianBinary
           else if stdenv.buildPlatform.isi686 then
             bb.packages.ghc967
           else
@@ -258,6 +263,12 @@ in
         buildHaskellPackages = bh.packages.ghc984Binary;
         ghc = bh.compiler.ghc984Binary;
         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.8.x.nix { };
+        packageSetConfig = bootstrapPackageSet;
+      };
+      ghc9103DebianBinary = callPackage ../development/haskell-modules {
+        buildHaskellPackages = bh.packages.ghc9103DebianBinary;
+        ghc = bh.compiler.ghc9103DebianBinary;
+        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.10.x.nix { };
         packageSetConfig = bootstrapPackageSet;
       };
       ghc948 = callPackage ../development/haskell-modules {
