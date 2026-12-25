@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "lhpapi";
-  version = "1.0.14";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "stephan192";
     repo = "lhpapi";
     tag = "v${version}";
-    hash = "sha256-VNYTUnczB9oQncLoXtLSlLeu4tHtmum7XGVukG4zMcs=";
+    hash = "sha256-ijHPDvg4CUTdOoegMaxatYFHrPzpi4jkpAniOOtqWCI=";
   };
 
   dependencies = [
