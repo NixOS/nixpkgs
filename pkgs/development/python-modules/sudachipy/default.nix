@@ -10,7 +10,7 @@
   setuptools-rust,
   pytestCheckHook,
   sudachidict-core,
-  tokenizers,
+  tokenizers_0,
   sudachipy,
 }:
 
@@ -43,7 +43,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     pytestCheckHook
     sudachidict-core
-    tokenizers
+    tokenizers_0
   ];
 
   pythonImportsCheck = [ "sudachipy" ];

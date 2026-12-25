@@ -23,7 +23,7 @@
   huggingface-hub,
   jsonschema,
   pytestCheckHook,
-  tokenizers,
+  tokenizers_0,
   torch,
   writableTmpDirAsHomeHook,
 }:
@@ -71,7 +71,7 @@ buildPythonPackage (finalAttrs: {
     huggingface-hub
     jsonschema
     pytestCheckHook
-    tokenizers
+    tokenizers_0
     torch
     writableTmpDirAsHomeHook
   ];

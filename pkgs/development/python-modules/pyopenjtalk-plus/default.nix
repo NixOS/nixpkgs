@@ -16,7 +16,7 @@
   typing-extensions,
   pytestCheckHook,
   onnxruntime,
-  tokenizers,
+  tokenizers_0,
 }:
 buildPythonPackage (finalAttrs: {
   pname = "pyopenjtalk-plus";
@@ -76,7 +76,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     pytestCheckHook
     onnxruntime
-    tokenizers
+    tokenizers_0
   ];
 
   preCheck = ''

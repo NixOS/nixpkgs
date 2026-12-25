@@ -27,7 +27,7 @@
   requests,
   safetensors,
   sentencepiece,
-  tokenizers,
+  tokenizers_0,
   toml,
   torch,
   tqdm,
@@ -89,7 +89,7 @@ buildPythonPackage (finalAttrs: {
     requests
     safetensors
     sentencepiece
-    tokenizers
+    tokenizers_0
     toml
     torch
     tqdm

@@ -17,7 +17,7 @@
   pyyaml,
   rich,
   safetensors,
-  tokenizers,
+  tokenizers_0,
   torch,
   typing-extensions,
 }:
@@ -88,7 +88,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
     pyyaml
     rich
     safetensors
-    tokenizers
+    tokenizers_0
     torch
     typing-extensions
   ];

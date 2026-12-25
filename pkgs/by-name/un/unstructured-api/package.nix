@@ -122,7 +122,7 @@ let
       starlette
       sympy
       timm
-      tokenizers
+      tokenizers_0
       torch
       torchvision
       tqdm
