@@ -54,7 +54,9 @@ buildGoModule {
   ];
 
   # Skipping test which relies on internet services.
-  checkFlags = "-skip TestShortener";
+  checkFlags = [
+    "-skip=TestShortener"
+  ];
 
   nativeInstallCheckInputs = [
     versionCheckHook
@@ -67,6 +69,8 @@ buildGoModule {
   '';
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Modern and scalable file-uploader focusing on scalability and simplicity";
