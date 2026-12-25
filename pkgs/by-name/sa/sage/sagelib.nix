@@ -33,7 +33,6 @@
   libmpc,
   linbox,
   lisp-compiler,
-  lrcalc,
   m4ri,
   m4rie,
   mpfi,
@@ -60,7 +59,7 @@
   ipywidgets,
   jupyter-client,
   jupyter-core,
-  lrcalc-python,
+  lrcalc,
   matplotlib,
   memory-allocator,
   meson-python,
@@ -147,7 +146,6 @@ buildPythonPackage rec {
     libmpc
     linbox
     lisp-compiler
-    lrcalc
     m4ri
     m4rie
     mpfi
@@ -176,7 +174,7 @@ buildPythonPackage rec {
     ipywidgets
     jupyter-client
     jupyter-core
-    lrcalc-python
+    lrcalc
     matplotlib
     memory-allocator
     mpmath

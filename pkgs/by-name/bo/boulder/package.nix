@@ -43,8 +43,8 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X \"github.com/letsencrypt/boulder/core.BuildID=${finalAttrs.version} +$(cat COMMIT)\""
-    ldflags+=" -X \"github.com/letsencrypt/boulder/core.BuildTime=$(date -u -d @0)\""
+    ldflags+=("-X \"github.com/letsencrypt/boulder/core.BuildID=${finalAttrs.version} +$(cat COMMIT)\"")
+    ldflags+=("-X \"github.com/letsencrypt/boulder/core.BuildTime=$(date -u -d @0)\"")
   '';
 
   __darwinAllowLocalNetworking = true;
@@ -329,7 +329,7 @@ buildGoModule (finalAttrs: {
   ];
 
   checkFlags = [
-    "-skip ${lib.strings.concatStringsSep "|" finalAttrs.disabledTests}"
+    "-skip=${lib.strings.concatStringsSep "|" finalAttrs.disabledTests}"
   ];
 
   postInstall = ''
@@ -345,6 +345,8 @@ buildGoModule (finalAttrs: {
     };
     updateScript = nix-update-script { };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/letsencrypt/boulder";
