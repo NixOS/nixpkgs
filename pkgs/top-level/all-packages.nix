@@ -5381,12 +5381,6 @@ with pkgs;
 
   libcamera-qcam = callPackage ../by-name/li/libcamera/package.nix { withQcam = true; };
 
-  libcanberra_kde =
-    if (config.kde_runtime.libcanberraWithoutGTK or true) then
-      pkgs.libcanberra
-    else
-      pkgs.libcanberra-gtk2;
-
   libchipcard = callPackage ../development/libraries/aqbanking/libchipcard.nix { };
 
   libdbi-drivers-base = libdbi-drivers.override {
