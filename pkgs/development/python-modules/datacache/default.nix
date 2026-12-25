@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "datacache";
-  version = "1.42.3";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openvax";
     repo = "datacache";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Hk3N4pM/1cTczvi9ynIs3rZgFHwz0gIwXx8kZOy5Ah4=";
+    hash = "sha256-Tl1c6jjFgZPrzWpDYYxShbp8QOPxLPCSZo0LGexdGnw=";
   };
 
   build-system = [
