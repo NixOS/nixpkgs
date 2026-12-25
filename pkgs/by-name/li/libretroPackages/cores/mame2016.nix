@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   alsa-lib,
   fetchFromGitHub,
   mkLibretroCore,
@@ -20,10 +21,15 @@ mkLibretroCore {
   postPatch = ''
     rm -r 3rdparty/rapidjson
     ln -s ${lib.getInclude rapidjson} 3rdparty/rapidjson
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # Use the compiler and the deployment target of nixpkgs
+    sed -i 3rdparty/genie/build/gmake.darwin/genie.make \
+      -e 's/gcc$/cc/; s/g++$/c++/; s/ -mmacosx-version-min=[0-9.]*//'
   '';
 
   extraNativeBuildInputs = [ python3 ];
-  extraBuildInputs = [ alsa-lib ];
+  extraBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
   makeFlags = [ "PYTHON_EXECUTABLE=python3" ];
 
   env = {
