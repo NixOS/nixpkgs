@@ -10,12 +10,12 @@
 
 buildPythonPackage rec {
   pname = "sabctools";
-  version = "9.7.2";
+  version = "10.5.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-vAxV9WipR6n8oQp4XPwIZ+2vUlZbGzZTKal3aZYpz0s=";
+    hash = "sha256-9j0+kY8Quz+4A+e4naw+Srh+KNbVGid4hrCov8M/msE=";
   };
 
   build-system = [
@@ -28,8 +28,11 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "sabctools" ];
 
-  passthru.tests = {
-    inherit sabnzbd;
+  passthru = {
+    # SABnzbd's updater pins sabctools to the version required for downloads.
+    # nixpkgs-update: no auto update
+    updateScript = null;
+    tests = { inherit sabnzbd; };
   };
 
   meta = {
