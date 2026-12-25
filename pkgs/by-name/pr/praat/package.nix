@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "praat";
-  version = "7.0.03";
+  version = "7.0.04";
 
   src = fetchFromGitHub {
     owner = "praat";
     repo = "praat.github.io";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-53kFJxpAWuVB071ERK2FtcDUuwvlggHycIAXOR2zcBA=";
+    hash = "sha256-KRQH73zoyFeJ4GHyUmQJ7jTbbS+2Xvit24VM+mpbQjk=";
   };
 
   strictDeps = true;
