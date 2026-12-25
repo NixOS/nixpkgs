@@ -112,7 +112,10 @@ stdenv.mkDerivation (finalAttrs: {
       fromSource
       binaryNativeCode
     ];
-    maintainers = [ lib.maintainers.skyesoss ];
+    maintainers = with lib.maintainers; [
+      skyesoss
+      poz
+    ];
     mainProgram = "sml";
     platforms = [
       "x86_64-linux"
