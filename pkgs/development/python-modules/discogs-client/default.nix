@@ -9,7 +9,7 @@
 }:
 
 buildPythonPackage rec {
-  pname = "discogs-client";
+  pname = "python3-discogs-client";
   version = "2.10";
   format = "setuptools";
 
