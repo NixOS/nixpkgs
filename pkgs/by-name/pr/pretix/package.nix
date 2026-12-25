@@ -30,6 +30,8 @@ let
           hash = "sha256-hOXkMINaSwzU/SpXzjhTJp0ds0OREc2mtu11LjSc9KE=";
         };
 
+        postPatch = "";
+
         build-system = with self; [ setuptools ];
       };
 
