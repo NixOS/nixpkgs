@@ -26,8 +26,11 @@ python3Packages.buildPythonPackage rec {
     pytestCheckHook
   ];
 
-  # tests are broken
-  doCheck = false;
+  # Same as upstream's noxfile.py
+  env = {
+    RIVALCFG_DRY = "1";
+    RIVALCFG_DEBUG_NO_COMMAND_DELAY = "1";
+  };
 
   postInstall = ''
     mkdir -p $out/lib/udev/rules.d
