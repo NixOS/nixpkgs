@@ -6,7 +6,7 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mycli";
-  version = "2.32.0";
+  version = "2.34.0";
   pyproject = true;
 
   # test_ssh_tunnel.py binds to localhost to find a free port; the darwin
@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "dbcli";
     repo = "mycli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3Di1YoLR2x87Fjswi2h4trewYgi2gCsSx5fdu1eThYc=";
+    hash = "sha256-i8cCTGEoA8Zh9a5trkNGcCNG6eebkraXGqYfyoSY+kg=";
   };
 
   pythonRelaxDeps = [
