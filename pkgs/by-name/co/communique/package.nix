@@ -13,17 +13,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "communique";
-  version = "1.3.5";
+  version = "1.11.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "communique";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qkrKyAlkqWU0nQmxRYr3HI670w9SfbEY0m/eX8gBrvk=";
+    hash = "sha256-vzyo0NOd23DjRFhu52OUDATNLui0n6aXs95BfG2EwJI=";
   };
 
-  cargoHash = "sha256-SW1AKnvzVLkiYnCoiEdZKfWw89y7VbFFRhoGxvIPGG8=";
+  cargoHash = "sha256-E+tKgwikFXlQ/sO2Klj2xFbwhBzs9DNL7+2atupZiz4=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -36,6 +36,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   __darwinAllowLocalNetworking = true;
+
+  # requires a git repo
+  checkFlags = [
+    "--skip=generate::tests::test_run_rejects_head_github_release_before_context"
+  ];
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
