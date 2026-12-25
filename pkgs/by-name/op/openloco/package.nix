@@ -8,7 +8,7 @@
   libpng,
   libx11,
   libzip,
-  llvmPackages,
+  llvmPackages_22,
   makeBinaryWrapper,
   openal,
   pkg-config,
@@ -30,6 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-efC2r79NFAwSnw7IRB2KsPBY99Yc07vs5mP5LIddsfY=";
   };
+
+  patches = [
+    # make --version work without the game files: https://github.com/OpenLoco/OpenLoco/pull/4160
+    ./version-without-game.patch
+  ];
 
   postPatch = ''
     # the upstream build process determines the version tag, branch
@@ -91,10 +96,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   # upstream builds with -fexperimental-library on darwin for std::execution::par.
   # The SDK's libc++ headers select the libdispatch PSTL backend, whose out-of-line
-  # parts live in libc++experimental.a, which nixpkgs does not ship for darwin
+  # parts live in libc++experimental.a, which nixpkgs does not ship for darwin.
+  # Keep the LLVM version in sync with darwin.libcxx, which provides the headers.
   preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
     $CXX -std=c++20 -fexperimental-library -O2 -c \
-      ${llvmPackages.libcxx.src}/libcxx/src/pstl/libdispatch.cpp -o "$NIX_BUILD_TOP/libdispatch.o"
+      ${llvmPackages_22.libcxx.src}/libcxx/src/pstl/libdispatch.cpp -o "$NIX_BUILD_TOP/libdispatch.o"
     $AR rcs "$NIX_BUILD_TOP/libc++experimental.a" "$NIX_BUILD_TOP/libdispatch.o"
     export NIX_LDFLAGS+=" -L$NIX_BUILD_TOP"
   '';
