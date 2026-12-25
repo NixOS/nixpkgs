@@ -6,6 +6,7 @@
   libpng,
   libjpeg,
   lcms2,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -31,11 +32,20 @@ stdenv.mkDerivation (finalAttrs: {
     lcms2
   ];
 
+  strictDeps = true;
+
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+  };
+
+  __structuredAttrs = true;
+
   meta = {
     description = "Reference library for reading, displaying, writing and examining Multiple-Image Network Graphics";
     homepage = "https://sourceforge.net/projects/libmng/";
     license = lib.licenses.zlib;
     maintainers = [ ];
     platforms = lib.platforms.unix ++ lib.platforms.windows;
+    pkgConfigModules = [ "libmng" ];
   };
 })
