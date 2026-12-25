@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "ytmusicapi";
-  version = "1.12.4";
+  version = "1.12.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sigma67";
     repo = "ytmusicapi";
     tag = version;
-    hash = "sha256-JdAiacbuyUwtEFu8FtBnNeueJlI89wo+k41gNC8g+oA=";
+    hash = "sha256-pygSoSJ5rN/P+qzF5CA0d6oDhZO1vScSfNd7OqfsB6k=";
   };
 
   build-system = [ setuptools-scm ];
