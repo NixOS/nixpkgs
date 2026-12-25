@@ -2,72 +2,52 @@
   lib,
   stdenv,
   aws-lc,
-  callPackage,
   capnproto,
-  cctools,
   fetchFromGitHub,
   installShellFiles,
+  libghostty-vt,
   llvmPackages,
+  nix-update-script,
   pkg-config,
   protobuf,
   rustPlatform,
-  xcbuild,
-  zig_0_17,
   zstd,
 }:
-let
-  pname = "turbo-unwrapped";
-  version = "2.11.14";
-
-  ghostty-src = fetchFromGitHub {
-    owner = "ghostty-org";
-    repo = "ghostty";
-    rev = "5147c0a503cdeed7615cce245cdd815ed7a6b692";
-    hash = "sha256-+x4rn2cqqGfd0MELw3pzythS7egsVxWznirx4yvISSI=";
-  };
-in
 rustPlatform.buildRustPackage (finalAttrs: {
-  inherit pname version;
+  pname = "turbo-unwrapped";
+  version = "2.11.17";
 
   src = fetchFromGitHub {
     owner = "vercel";
     repo = "turborepo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RuDgSFgTS4Ahi4MRQX5802HWHDHaAlZajxyMlgvw+tw=";
+    hash = "sha256-7D1MBxfyehf7xhCsygH4kJ6YSWiI/uuK+2CTMCQdHnM=";
   };
 
-  cargoHash = "sha256-9chjITucKCVIY+WFDOwKKSbsaZFRyGvZ4EoYYvzX7xI=";
+  patches = [
+    # Fix build against Rust >= 1.100
+    # https://github.com/vercel/turborepo/pull/14365
+    ./rename-box-deref.patch
+  ];
+
+  cargoHash = "sha256-S4k9NiBv7j9q6AAYR+1T5qo/qBOLw2JiJqHpDhwdYSM=";
 
   nativeBuildInputs = [
     capnproto
     installShellFiles
     pkg-config
     protobuf
-    zig_0_17
   ]
   # https://github.com/vercel/turbo/blob/ea740706e0592b3906ab34c7cfa1768daafc2a84/CONTRIBUTING.md#linux-dependencies
-  ++ lib.optionals stdenv.hostPlatform.isLinux [ llvmPackages.bintools ]
-  # Tools required for building `libghostty-vt-sys` on darwin.
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    cctools
-    xcbuild
-  ];
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ llvmPackages.bintools ];
 
   buildInputs = [
     aws-lc
+    libghostty-vt
     zstd
   ];
 
-  dontUseZigBuild = true;
-  dontUseZigCheck = true;
-  dontUseZigInstall = true;
-
   env = {
-    # Use vendored ghostty source and dependencies.
-    GHOSTTY_SOURCE_DIR = ghostty-src;
-    GHOSTTY_ZIG_SYSTEM_DIR = callPackage ./deps.nix {
-      name = "${finalAttrs.pname}-cache-${finalAttrs.version}";
-    };
     # nightly features are used
     RUSTC_BOOTSTRAP = 1;
   };
@@ -87,10 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --zsh <($out/bin/turbo completion zsh)
   '';
 
-  passthru = {
-    inherit ghostty-src;
-    updateScript = ./update.sh;
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "High-performance build system for JavaScript and TypeScript codebases";

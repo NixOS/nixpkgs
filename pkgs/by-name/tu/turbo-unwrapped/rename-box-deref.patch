@@ -1,0 +1,50 @@
+diff --git a/crates/turborepo-cache/src/http.rs b/crates/turborepo-cache/src/http.rs
+index 4b6187037d..fecfdfc3b3 100644
+--- a/crates/turborepo-cache/src/http.rs
++++ b/crates/turborepo-cache/src/http.rs
+@@ -1067,7 +1067,7 @@ impl ArtifactStore for HTTPCache {
+     fn classify_write_error(&self, err: &CacheError) -> WriteFailureDisposition {
+         match err {
+             CacheError::Remote(Error::ApiClientError(
+-                box turborepo_api_client::Error::CacheDisabled { .. },
++                deref!(turborepo_api_client::Error::CacheDisabled { .. }),
+                 ..,
+             )) => WriteFailureDisposition::Absorb,
+             CacheError::Remote(Error::ForbiddenRemoteCacheWrite)
+diff --git a/crates/turborepo-cache/src/lib.rs b/crates/turborepo-cache/src/lib.rs
+index 8cd1974dc8..3639012bad 100644
+--- a/crates/turborepo-cache/src/lib.rs
++++ b/crates/turborepo-cache/src/lib.rs
+@@ -5,7 +5,7 @@
+ //! gzipped tarballs.
+ 
+ #![feature(error_generic_member_access)]
+-#![feature(box_patterns)]
++#![feature(deref_patterns)]
+ // miette's derive macro causes false positives for this lint
+ #![allow(unused_assignments)]
+ #![deny(clippy::all)]
+diff --git a/crates/turborepo-lsp/src/lib.rs b/crates/turborepo-lsp/src/lib.rs
+index fde435b3d0..bb71260950 100644
+--- a/crates/turborepo-lsp/src/lib.rs
++++ b/crates/turborepo-lsp/src/lib.rs
+@@ -6,7 +6,7 @@
+ //! For more, see the [LSP specification](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/)
+ //! as well as the architecture documentation in `packages/turbo-vsc`.
+ 
+-#![feature(box_patterns)]
++#![feature(deref_patterns)]
+ // miette's derive macro causes false positives for this lint
+ #![allow(unused_assignments)]
+ #![deny(clippy::all)]
+@@ -434,7 +434,9 @@ impl LanguageServer for Backend {
+ 
+             let daemon = match daemon {
+                 Ok(daemon) => daemon,
+-                Err(DaemonConnectorError::Handshake(box DaemonError::VersionMismatch(message))) => {
++                Err(DaemonConnectorError::Handshake(
++                    deref!(DaemonError::VersionMismatch(message)),
++                )) => {
+                     self.client
+                         .show_message(
+                             MessageType::ERROR,
