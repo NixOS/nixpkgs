@@ -11,22 +11,22 @@ vscode-utils.buildVscodeMarketplaceExtension {
       sources = {
         "x86_64-linux" = {
           arch = "linux-x64";
-          hash = "sha256-gtvQdWmaPlfWQbWpodK2X7Z+dCzvK7N9dE4qpjeFpGo=";
+          hash = "sha256-QPBUlPI4V3Rnw7E+rKK3IqLe/sIAX4zVXtPjZ3OvLAk=";
         };
         "aarch64-linux" = {
           arch = "linux-arm64";
-          hash = "sha256-SBw1+qjZYPE0J8FZwn2sHiRhMlR52nLU1+MLAkW06c4=";
+          hash = "sha256-FrjOWRn5lSJDMGUZOZ4txBXYSAWbd+dKnD0Rpr2tEwY=";
         };
         "aarch64-darwin" = {
           arch = "darwin-arm64";
-          hash = "sha256-x3a0/JKAu8Fev03gW5w7beN7PWW3BLefZVegiVySwEE=";
+          hash = "sha256-xghkmjrRUMvOSZrQJafTiG6Xti+FAhkGAu3aSoVtFxM=";
         };
       };
     in
     {
       publisher = "redhat";
       name = "vscode-xml";
-      version = "0.30.0";
+      version = "0.31.0";
     }
     // sources.${stdenvNoCC.hostPlatform.system} or { };
 

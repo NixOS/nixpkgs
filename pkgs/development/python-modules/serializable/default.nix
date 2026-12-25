@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "serializable";
-  version = "1.8.4";
+  version = "1.8.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openvax";
     repo = "serializable";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OxnglzeHDXUJjp3UGH6h6YKwasrjKAFGt2HOgiadHTs=";
+    hash = "sha256-1tSMdfFxaqgE1roZSoxSXgkyKhXBAcJWEcgvG6wRDvs=";
   };
 
   build-system = [ setuptools ];

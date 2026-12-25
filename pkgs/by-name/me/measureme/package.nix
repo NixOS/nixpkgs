@@ -21,7 +21,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.RUSTFLAGS = "-A unused-unsafe";
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   passthru.updateScript = ./update.sh;

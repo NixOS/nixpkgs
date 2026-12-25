@@ -18,7 +18,7 @@ in
 buildLinux (
   args
   // rec {
-    version = "7.3.9";
+    version = "7.3.11";
     pname = "linux-zen";
     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
     isZen = true;
@@ -27,7 +27,7 @@ buildLinux (
       owner = "zen-kernel";
       repo = "zen-kernel";
       rev = "v${version}-${suffix}";
-      sha256 = "11lk951yzbmk7lgsbgdyvr98aa1710j17pr3k2j7av6hvirsjvkc";
+      sha256 = "1w4r18lssd64k681jzljpmhc1fddy0jnz3fa6bihqpdm1g3108y6";
     };
 
     # This is based on the following source:

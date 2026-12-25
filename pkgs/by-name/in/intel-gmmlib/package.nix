@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "intel-gmmlib";
-  version = "22.10.2";
+  version = "22.11.0";
 
   src = fetchFromGitHub {
     owner = "intel";
     repo = "gmmlib";
     tag = "intel-gmmlib-${finalAttrs.version}";
-    hash = "sha256-PhW9lW6vMDXt/HS4HKfsK7/5PMygnIek58Sipiub3vs=";
+    hash = "sha256-5uKxqalQwNRcXvJ9eHY7sJyV7esYOPL2BfNU+m8wr+o=";
   };
 
   nativeBuildInputs = [ cmake ];

@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyelectra";
-  version = "2.1.0";
+  version = "2.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jafar-atili";
     repo = "pyelectra";
     tag = finalAttrs.version;
-    hash = "sha256-GLnRcastKEqx30GsGhveQ+QPJWqtgr4uQ0Z1fmJJ3xI=";
+    hash = "sha256-bRahQ7oMfXPlCM7KiVClooDkFO+Cj3eGvTMNl/FpYTo=";
   };
 
   build-system = [ setuptools ];

@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hypnotix";
-  version = "5.12";
+  version = "5.13";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "hypnotix";
     tag = finalAttrs.version;
-    hash = "sha256-uGJcK2kTe85o08QW9YsDHE/3BFP2hf86h4FRULar6Nc=";
+    hash = "sha256-Lj4vobR8ZYi6kyt/dICGIduXY7LdDtN1oN0sQoyMjGc=";
   };
 
   patches = [

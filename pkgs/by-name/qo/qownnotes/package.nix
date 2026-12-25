@@ -19,11 +19,11 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "qownnotes";
   appname = "QOwnNotes";
-  version = "26.12.5";
+  version = "26.12.10";
 
   src = fetchurl {
     url = "https://github.com/pbek/QOwnNotes/releases/download/v${finalAttrs.version}/qownnotes-${finalAttrs.version}.tar.xz";
-    hash = "sha256-jTsfqOt8Gsm2vL5xuDPxccRan/jNOJukRdEZCdkQubw=";
+    hash = "sha256-eDBStaQYHkxVoLyxvWrsjASMbTRqDrRo9mHy7Dlpuds=";
   };
 
   nativeBuildInputs = [
@@ -39,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     qt6Packages.qtbase
     qt6Packages.qtdeclarative
+    qt6Packages.qtimageformats # WebP support
     qt6Packages.qtsvg
     qt6Packages.qtwebsockets
     botan3

@@ -11,13 +11,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "prometheus-podman-exporter";
-  version = "2.0.0";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "containers";
     repo = "prometheus-podman-exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-713r7COiEEO+zGVQPhFoWPpr9ILYxABQrRshvF9bfVU=";
+    hash = "sha256-wBnYq2/Vyy+v+dgdAh/WH0PrxCLet0Mcy8JcjzUFdMc=";
   };
 
   buildInputs = [

@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   cmake,
-  cython_3_2,
+  cython,
   ninja,
   scikit-build-core,
   rapidfuzz-cpp,
@@ -13,19 +13,19 @@
 
 buildPythonPackage (finalAtts: {
   pname = "levenshtein";
-  version = "0.27.6";
+  version = "0.28.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rapidfuzz";
     repo = "Levenshtein";
     tag = "v${finalAtts.version}";
-    hash = "sha256-2bfoIs0ar3yzZ+m6uSRq0jg4VsOd+hxXuRARNO2/jTg=";
+    hash = "sha256-/L5jWrP77AwsuzdVBZIIebqTZt1VPkvUrMmQrDe8ZYU=";
   };
 
   build-system = [
     cmake
-    cython_3_2
+    cython
     ninja
     scikit-build-core
   ];

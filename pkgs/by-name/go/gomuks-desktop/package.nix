@@ -26,7 +26,7 @@ buildNpmPackage (finalAttrs: {
   npmBuildScript = "package";
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-3y8DJhEvqrOepCPvHJ7f7+hL0+Qxt45Xb7iCKUnoVqk=";
+  npmDepsHash = "sha256-mHqP2nJOWkN2kkSyKxcS/b/EJQR0F3Gv/qfky3vuWMM=";
 
   patches = [
     # allow specifying location of icons and gomuks-web binary at runtime

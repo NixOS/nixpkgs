@@ -13,13 +13,13 @@
 buildHomeAssistantComponent rec {
   owner = "olen";
   domain = "openplantbook";
-  version = "2026.12.0";
+  version = "2026.12.1";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "home-assistant-openplantbook";
     tag = "v${version}";
-    hash = "sha256-Aaxb6N8U9YLrPi/BeoHl7G4JyMAucZbUf1sYIKxtsog=";
+    hash = "sha256-BZcXLtnz/cbeUFu0H3J0/JTP0sAzToiaOybtVGlm5xY=";
   };
 
   dependencies = [

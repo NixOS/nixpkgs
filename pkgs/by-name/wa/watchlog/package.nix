@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "watchlog";
-  version = "1.268.0";
+  version = "1.270.0";
 
   src = fetchFromGitLab {
     owner = "kevincox";
     repo = "watchlog";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-wiE1BzosSVl+PeHclZXSM8Zl57HBOJa9j5lyJaq6yP4=";
+    hash = "sha256-qw1hJfOqXO1kEn7cYlMKDiDq85xAbW/9t32BpzMbPGE=";
   };
 
-  cargoHash = "sha256-3U6d6I4Y6BXKOjC6nW4OOgCkp10+tpAeIIpYdEfgq8s=";
+  cargoHash = "sha256-JeUyC8GKzpRlBQ+mFWM8ddpkWJgfLNMcBwUfTmy4OtY=";
 
   meta = {
     description = "Easier monitoring of live logs";

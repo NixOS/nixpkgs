@@ -21,18 +21,18 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lux-cli";
 
-  version = "0.55.4";
+  version = "0.55.10";
 
   src = fetchFromGitHub {
     owner = "lumen-oss";
     repo = "lux";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vDuHefIIQhVw453szPx1Wlg2lmKb5zGrkM0KIUzx9Z0=";
+    hash = "sha256-Ae+qdsVDyP3+YKqX9zqgfuFsKHsXdMcaiGdHuo20Prw=";
   };
 
   buildAndTestSubdir = "lux-cli";
 
-  cargoHash = "sha256-5Lp2w3mqOYX+xLvNBK43L1DaHKnLKqaVDlEKBiFjYEI=";
+  cargoHash = "sha256-8gzDKdJv+P08XacQYsXvXgosiyTOBPMAZSIvY/in/yo=";
 
   nativeInstallCheckInputs = [
     versionCheckHook

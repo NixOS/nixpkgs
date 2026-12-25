@@ -91,6 +91,10 @@ stdenv.mkDerivation {
   postPatch = ''
     rm -r vendor/{boost,expected-lite,freetype,glslang,harfbuzz,nunicode,protozero,rapidjson,sqlite,unordered_dense,Vulkan-Headers,VulkanMemoryAllocator}
     rm vendor/{glslang,unordered_dense,vulkan}.cmake
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace platform/darwin/darwin.cmake \
+    --replace-fail "enable_language(OBJC OBJCXX Swift)" "enable_language(OBJC OBJCXX)"
   '';
 
   strictDeps = true;
@@ -134,7 +138,8 @@ stdenv.mkDerivation {
   # is like upstream's `linux-vulkan` preset that it builds for its releases,
   # except that the preset enables X11.
   cmakeFlags = [
-    (lib.cmakeBool "MLN_WITH_VULKAN" true)
+    (lib.cmakeBool "MLN_WITH_VULKAN" stdenv.hostPlatform.isLinux)
+    (lib.cmakeBool "MLN_WITH_METAL" stdenv.hostPlatform.isDarwin)
     (lib.cmakeBool "MLN_WITH_X11" false)
     (lib.cmakeBool "MLN_WITH_WAYLAND" false)
     (lib.cmakeBool "MLN_WITH_GLFW" false)
@@ -165,6 +170,6 @@ stdenv.mkDerivation {
     license = lib.licenses.bsd2;
     maintainers = with lib.maintainers; [ ericson2314 ];
     teams = [ lib.teams.geospatial ];
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 }

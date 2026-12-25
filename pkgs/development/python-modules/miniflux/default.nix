@@ -8,14 +8,14 @@
 }:
 buildPythonPackage rec {
   pname = "miniflux";
-  version = "1.2.0";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "miniflux";
     repo = "python-client";
     tag = version;
-    hash = "sha256-XoC/myyIV7t9QZJancPj7+D9r6Bj+ar5vzPqQgL4iYM=";
+    hash = "sha256-zM/CrmFrdxrl2ilZHqDBfOHKmvEdwLAMXIOCRqgGFJ0=";
   };
   build-system = [ setuptools ];
 

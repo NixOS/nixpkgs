@@ -14,8 +14,6 @@
   yasm,
   python3Packages,
   libxcrypt,
-  libgcrypt,
-  libgpg-error,
   libunistring,
   boost,
   avahi,
@@ -345,8 +343,6 @@ stdenv.mkDerivation (
       dcadec
       libuuid
       libxcrypt
-      libgcrypt
-      libgpg-error
       libunistring
       libcrossguid
       libplist

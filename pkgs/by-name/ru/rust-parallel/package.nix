@@ -9,7 +9,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rust-parallel";
-  version = "1.24.0";
+  version = "1.25.1";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "aaronriekenberg";
     repo = "rust-parallel";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-W0NW4+4mcDn8Z6fHjcaxmSM8kFLzGfyCLXhXYd5LRdE=";
+    hash = "sha256-2NfE7AF4RCQnyTPimus1r911lo7Jsetk/v4l3oD+rrg=";
   };
 
-  cargoHash = "sha256-DRGIzRectmZibUobnxP3yNq1fhldjXGHBfFkGzi5mwU=";
+  cargoHash = "sha256-28mcNBdGRzc+waNnSL350Nxska/rcEJyI13mkc/0hYY=";
 
   checkInputs = [ bashNonInteractive ];
 

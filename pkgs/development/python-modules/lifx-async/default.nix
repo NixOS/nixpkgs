@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lifx-async";
-  version = "8.1.3";
+  version = "8.1.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Djelibeybi";
     repo = "lifx-async";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5S+NeACieMwL5Pm6e86gGJjFM5hqcGMiye4jZPLxdbs=";
+    hash = "sha256-ZbaSVqPs8c7UOsiYy6iuZbTjLrh5L5cSP2/09McNmds=";
   };
 
   build-system = [ hatchling ];

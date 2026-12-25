@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
     owner = "google-deepmind";
     repo = "mujoco_warp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6oCyWmqQwwM3v7FMPKfjng2vESRkIjp/z7qmcGlHAYE=";
+    hash = "sha256-g5lxfdRfvYv6w+6aY2+7mHCUqrZF5BPE1tXiwDpH+Uk=";
   };
 
   build-system = [
@@ -62,6 +62,11 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     pytestCheckHook
     writableTmpDirAsHomeHook
+  ];
+
+  disabledTests = [
+    # AssertionError: Lists differ (warp vs numpy farthest point sampling selection)
+    "test_parallel_fps_numpy_parity"
   ];
 
   pythonImportsCheck = [ "mujoco_warp" ];

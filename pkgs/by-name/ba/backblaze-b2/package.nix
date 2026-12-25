@@ -11,16 +11,18 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "backblaze-b2";
-  version = "4.7.1";
+  pname = "b2";
+  version = "5.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Backblaze";
     repo = "B2_Command_Line_Tool";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vAz+gCNiEyobrjl2tnQRALkw7nTZUDZIx3GG57iSUAs=";
+    hash = "sha256-FRC4qiDLs3eoIu6pAEGJU1AQJ8en0XJghWRKYO1f2VQ=";
   };
+
+  patches = [ ./fix-pythonpath-tests.patch ];
 
   nativeBuildInputs = with python3Packages; [
     installShellFiles
@@ -55,6 +57,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     pexpect
     pytestCheckHook
     pytest-xdist
+    pyyaml
     tenacity
     writableTmpDirAsHomeHook
   ];
@@ -68,6 +71,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test/unit/test_console_tool.py"
     # this one causes successive tests to fail
     "test/unit/_cli/test_autocomplete_cache.py"
+    # Requires git history and release tooling
+    "test/release/test_changelog.py"
   ];
 
   disabledTests = [
@@ -75,6 +80,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_autocomplete_installer"
     "test_help"
     "test_install_autocomplete"
+    # The sandbox filesystem does not support user extended attributes
+    "test_add_or_update_shell_section_preserves_extended_attributes"
+    # Require a git checkout
+    "test_contract_points_to_tracked_executable"
+    "test_contract_rows_point_to_one_tracked_executable"
+    "test_contract_is_simulator_only_and_points_to_the_executable"
   ];
 
   postInstall =

@@ -27,7 +27,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xapp";
-  version = "3.4.4";
+  version = "3.4.5";
 
   outputs = [
     "out"
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "linuxmint";
     repo = "xapp";
     rev = finalAttrs.version;
-    hash = "sha256-HEiJB8r8O5O6KsMuN7yqbfjzYVCk39EjjIbbS9nUkRs=";
+    hash = "sha256-lWI55zng/xJprYHP/xuj1nNQ6TbTN2E41s9/v+zTijQ=";
   };
 
   # Recommended by upstream, which enables the build of xapp-debug.

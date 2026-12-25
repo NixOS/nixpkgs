@@ -9,13 +9,13 @@
 buildHomeAssistantComponent rec {
   owner = "cyberjunky";
   domain = "arpscan_tracker";
-  version = "2.3.1";
+  version = "2.3.2";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "home-assistant-arpscan_tracker";
     tag = version;
-    hash = "sha256-RhPaL9gqxFD4HzW2+OaD2hpMy4cQejSPrxjzXYsxTIM=";
+    hash = "sha256-QbIwfKBXl4Fc4NlpGRpOXN5ymbvSSqST1u09OpQcJgk=";
   };
 
   dependencies = [

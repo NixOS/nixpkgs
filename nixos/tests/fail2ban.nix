@@ -6,6 +6,20 @@
     services.fail2ban = {
       enable = true;
       bantime-increment.enable = true;
+
+      jails = {
+        # A jail whose name and filter do _not_ match
+        custom-dropbear.filter = "dropbear";
+        # A jail whose filter contains a list value
+        custom-list.filter = {
+          Definition = {
+            failregex = [
+              "^.*custom auth failure 1 from <HOST>$"
+              "^.*custom auth failure 2 from <HOST>$"
+            ];
+          };
+        };
+      };
     };
     services.openssh.enable = true;
     networking.nftables.enable = true;
@@ -70,5 +84,23 @@
     machine.fail("systemctl --quiet is-active fail2ban.service")
     machine.succeed("fail2ban-client ping")
     machine.succeed("systemctl --quiet is-active fail2ban.service")
+
+    # Verify that jails referencing a filter by string name load properly
+    machine.succeed("fail2ban-client status custom-dropbear")
+    regexes = machine.succeed("fail2ban-client get custom-dropbear failregex")
+    t.assertIn("[0]:", regexes)
+
+    # Verify that filters with list values get serialized correctly
+    regexes = machine.succeed("fail2ban-client get custom-list failregex")
+    t.assertIn("|- [0]: ^.*custom auth failure 1 from <HOST>$", regexes)
+    t.assertIn("`- [1]: ^.*custom auth failure 2 from <HOST>$", regexes)
+
+    # Verify that custom filters are included in fail2ban.service restartTriggers
+    triggers_file = machine.succeed(
+        "systemctl cat fail2ban.service | sed -n 's/^X-Restart-Triggers=//p'"
+    ).strip()
+    triggers = machine.succeed(f"cat {triggers_file}")
+    custom_filter = machine.succeed("readlink -f /etc/fail2ban/filter.d/custom-list.conf").strip()
+    t.assertIn(custom_filter, triggers)
   '';
 }

@@ -137,7 +137,7 @@ resholve.mkDerivation (finalAttrs: {
   passthru.withLibraries =
     selector:
     symlinkJoin {
-      name = "bats-with-libraries-${bats.version}";
+      name = "bats-with-libraries-${finalAttrs.version}";
 
       paths = [
         bats

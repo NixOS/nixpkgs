@@ -28,13 +28,13 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "musescore-evolution";
-  version = "3.7.0-unstable-2026-12-11";
+  version = "3.7.0-unstable-2026-12-14";
 
   src = fetchFromGitHub {
     owner = "Jojo-Schmitz";
     repo = "MuseScore";
-    rev = "a6c7a5efe3c430ea8380f3f26107d2e6caa8e3fe";
-    hash = "sha256-WkRPt3crps9L631XNn6bNPQ738jFCf9XtDdrUDwPFWY=";
+    rev = "4387e44628a06ea5a04cfa88e50de4cffedfb886";
+    hash = "sha256-Pr9C+YkzRyso7S5YxMEqMsXUHesXhINnwOM8gVNlEfY=";
   };
 
   patches = [

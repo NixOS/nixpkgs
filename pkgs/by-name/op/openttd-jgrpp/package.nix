@@ -9,13 +9,13 @@
 openttd.overrideAttrs (
   finalAttrs: oldAttrs: {
     pname = "openttd-jgrpp";
-    version = "0.73.5";
+    version = "0.74.0";
 
     src = fetchFromGitHub {
       owner = "JGRennison";
       repo = "OpenTTD-patches";
       tag = "jgrpp-${finalAttrs.version}";
-      hash = "sha256-V5o2hkk2QNXy6GcmV6nuVuBQQfHdRLZhrW35VEasuF8=";
+      hash = "sha256-bkoxpndR6eUoKotKaPKXZ5BG4Xza2DtBF4NL5wmLxH0=";
     };
 
     buildInputs = oldAttrs.buildInputs ++ [ zstd ];

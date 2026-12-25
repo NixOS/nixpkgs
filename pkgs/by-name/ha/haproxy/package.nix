@@ -39,11 +39,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "haproxy";
-  version = "3.5.0";
+  version = "3.5.2";
 
   src = fetchurl {
     url = "https://www.haproxy.org/download/${lib.versions.majorMinor finalAttrs.version}/src/haproxy-${finalAttrs.version}.tar.gz";
-    hash = "sha256-CwIO85+dxOqh4nu7ZshXZmu/BWRTAVP+St9m/WKSTWw=";
+    hash = "sha256-wgqfmXhPOcoPGY3wIg24TOa+LIC+19TNF8VAHImSueo=";
   };
 
   buildInputs = [

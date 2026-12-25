@@ -634,6 +634,15 @@ let
 
           touch out/acme-success
 
+          # Bind the last active account for the certificate to add an option
+          # for conflict resolution when removing key type from the account
+          # causes collisions in the (email, server) tuple that generally
+          # stem from account key type changes. That means only one of these
+          # collisions is typically active.
+          ln -sfn \
+            ${lib.escapeShellArg accountDir} \
+            ${lib.escapeShellArg "/var/lib/acme/.lego/${cert}/account"}
+
           # Copy all certs to the "real" certs directory
           # lego has only an interesting subset of files available,
           # construct reasonably compatible files that clients can consume

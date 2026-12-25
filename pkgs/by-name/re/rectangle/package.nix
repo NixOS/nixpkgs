@@ -125,13 +125,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rectangle";
-  version = "2.0.5";
+  version = "2.0.6";
 
   src = fetchFromGitHub {
     owner = "rxhanson";
     repo = "Rectangle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/BXzh/pnUFr36r4y6kl6gcGKjyMadtdRL7wGs5bRGy0=";
+    hash = "sha256-GkXCFciZ3u+Ew/ETHtmWAcdhYQj97LEG6/s2OUDnkxE=";
   };
 
   nativeBuildInputs = [

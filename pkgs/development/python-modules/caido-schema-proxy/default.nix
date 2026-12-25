@@ -8,13 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "caido-schema-proxy";
-  version = "0.60.0";
+  version = "0.60.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "caido_schema_proxy";
     inherit (finalAttrs) version;
-    hash = "sha256-6XURx47NKB8EB6ThqYy+UttG/40PkITg1lc7/+2qBk8=";
+    hash = "sha256-OMdSNIUO89bRSeAODb9vM3Pogri+DcyWIGJ9/iu78Ys=";
   };
 
   build-system = [ hatchling ];

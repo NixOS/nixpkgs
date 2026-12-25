@@ -18,16 +18,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "concord-tui";
-  version = "2.7.3";
+  version = "2.7.4";
 
   src = fetchFromGitHub {
     owner = "chojs23";
     repo = "concord";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L1XCh+JZlfXHpitbmLb2pVsKcIbBv0aj+7+l1WR6SA8=";
+    hash = "sha256-h43tsdw/ceF8jyxcEcunA2X0rX8cZgl8m0BBhebJ+dI=";
   };
 
-  cargoHash = "sha256-OmMzKBdmXdvRcU4PPsiyFL8dAYnxODZ+SIYWyaUV9Uc=";
+  cargoHash = "sha256-3FWnefWJtV1LRyuAFlFg7tIlp3Ntv8VGfi6zYQ9Y4do=";
 
   buildInputs = [
     zstd

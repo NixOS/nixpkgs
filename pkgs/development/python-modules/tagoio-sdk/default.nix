@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tagoio-sdk";
-  version = "5.1.10";
+  version = "5.1.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tago-io";
     repo = "sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/80QTLi4emHL/t+kkPVJ0fuMxrTBMl+tdctNeuC7PYw=";
+    hash = "sha256-1B/ZYc5FYU7+8gJtL/BKMatgoIQjqHbR3KPjMeSrs3U=";
   };
 
   pythonRelaxDeps = [ "requests" ];

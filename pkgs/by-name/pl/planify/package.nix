@@ -25,17 +25,18 @@
   libspelling,
   sqlite,
   icu,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "planify";
-  version = "4.21.2";
+  version = "4.21.3";
 
   src = fetchFromGitHub {
     owner = "alainm23";
     repo = "planify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2YNTodQHgSBbvrETESPBkWb7zoinHowz27eE8HjCkQE=";
+    hash = "sha256-iKbwMcsYWrTWLN8ykdG2Urbuj8VS4ON2QjiwQAwI2Y8=";
     fetchSubmodules = true;
   };
 
@@ -75,11 +76,14 @@ stdenv.mkDerivation (finalAttrs: {
     icu
   ];
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Task manager with Todoist support designed for GNU/Linux";
     homepage = "https://github.com/alainm23/planify";
     license = lib.licenses.gpl3Plus;
     teams = [ lib.teams.pantheon ];
+    maintainers = [ lib.maintainers.MrSom3body ];
     platforms = lib.platforms.linux;
     mainProgram = "io.github.alainm23.planify";
   };

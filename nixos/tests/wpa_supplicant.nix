@@ -321,6 +321,51 @@ in
     '';
   };
 
+  # Test that the daemon is restarted for new wlan devices,
+  # but not for the Wi-Fi Direct group interfaces it creates itself
+  p2pGroupInterface = runTest {
+    name = "wpa_supplicant-p2p-group-interface";
+    inherit meta;
+
+    nodes.machine = {
+      # add a virtual wlan interface
+      boot.kernelModules = [ "mac80211_hwsim" ];
+
+      # runs the daemon without a fixed list of interfaces
+      networking.networkmanager.enable = true;
+      networking.wireless.enable = lib.mkOverride 0 true;
+
+      environment.systemPackages = [ pkgs.iw ];
+    };
+
+    testScript = ''
+      def main_pid():
+          return machine.succeed("systemctl show -P MainPID wpa_supplicant.service").strip()
+
+      machine.wait_for_unit("NetworkManager.service")
+      machine.wait_for_unit("wpa_supplicant.service")
+      machine.succeed("udevadm settle")
+      pid = main_pid()
+
+      with subtest("Daemon survives a Wi-Fi Direct group interface coming and going"):
+          machine.succeed(
+              "iw phy phy0 interface add p2p-wlan0-0 type managed",
+              "udevadm settle",
+              "iw dev p2p-wlan0-0 del",
+              "udevadm settle",
+          )
+          assert main_pid() == pid, "wpa_supplicant was restarted"
+
+      with subtest("Daemon is restarted when a wlan device appears"):
+          machine.succeed(
+              "iw phy phy0 interface add wlan9 type managed",
+              "udevadm settle",
+          )
+          machine.wait_for_unit("wpa_supplicant.service")
+          assert main_pid() != pid, "wpa_supplicant was not restarted"
+    '';
+  };
+
   # Test connecting to a SAE-only hotspot using SAE
   saeOnly = runConnectionTest "sae-only" {
     fallbackToWPA2 = false;

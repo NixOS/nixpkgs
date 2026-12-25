@@ -63,7 +63,7 @@ buildPythonPackage (finalAttrs: {
     htslib
   ];
 
-  pythonCheckImports = [ "biocommons.seqrepo" ];
+  pythonImportsCheck = [ "biocommons.seqrepo" ];
 
   nativeCheckInputs = [
     pytestCheckHook

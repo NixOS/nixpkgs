@@ -54,7 +54,10 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace systemd/mpd-notification.service --replace-fail /usr $out
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    # upstream has non-release tags like ffmpeg-7, iniparser-4-2-2, mpd-0-20
+    extraArgs = [ "--version-regex=^([0-9.]+)$" ];
+  };
 
   meta = {
     description = "Notifications for mpd";

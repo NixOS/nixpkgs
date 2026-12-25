@@ -2,7 +2,7 @@
 {
   lib,
   runCommand,
-  docbook_xsl_ns,
+  docbook-xsl-ns,
   libxslt,
   zip,
 }:
@@ -45,7 +45,7 @@ runCommand "manual.epub"
       --param chapter.autolabel 0 \
       --nonet \
       --output scratch/ \
-      ${docbook_xsl_ns}/xml/xsl/docbook/epub/docbook.xsl \
+      ${docbook-xsl-ns}/xml/xsl/docbook/epub/docbook.xsl \
       -
 
     echo "application/epub+zip" > mimetype

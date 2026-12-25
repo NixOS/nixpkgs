@@ -22,6 +22,7 @@
   gitMinimal,
   inline-snapshot,
   polars,
+  pytest-xdist,
   pytestCheckHook,
   rerun-notebook,
   semver,
@@ -112,6 +113,7 @@ buildPythonPackage {
     gitMinimal
     inline-snapshot
     polars
+    pytest-xdist
     pytestCheckHook
     rerun-notebook
     semver

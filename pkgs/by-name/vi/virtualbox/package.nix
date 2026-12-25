@@ -29,7 +29,7 @@
   qt6,
   pkg-config,
   which,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_43,
   alsa-lib,
   curl,
@@ -75,9 +75,9 @@ let
   buildType = "release";
   # Use maintainers/scripts/update.nix to update the version and all related hashes or
   # change the hashes in extpack.nix and guest-additions/default.nix as well manually.
-  virtualboxVersion = "7.2.22";
+  virtualboxVersion = "7.2.24";
   virtualboxSubVersion = "";
-  virtualboxSha256 = "440a2b3eeb46e7e992961b70ef24f43e95b3c99fa2ab30aac20b963ef9e91ad7";
+  virtualboxSha256 = "5edaf2571f419052470d2884ec38896867300b6314b2acf752591854c07c82d8";
 
   kvmPatchVboxVersion = "7.2.22";
   kvmPatchVersion = "20261021";
@@ -131,7 +131,7 @@ stdenv_32bit.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     pkg-config
     which
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_43
     yasm
     glslang

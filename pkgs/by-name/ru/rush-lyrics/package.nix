@@ -35,13 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "rush-lyrics";
-  version = "7.5.3";
+  version = "7.5.6";
 
   src = fetchFromGitHub {
     owner = "shub39";
     repo = "Rush";
     tag = finalAttrs.version;
-    hash = "sha256-I0bPNL9qoU9VHBwrHMVX2zJ3sDxDU+mGtKt80a66uTM=";
+    hash = "sha256-xoizgbJuJl/uGKSQKmTqdbYDkj6N5a5NxbAMZF61JNE=";
   };
 
   patches = [

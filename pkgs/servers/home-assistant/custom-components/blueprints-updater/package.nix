@@ -14,13 +14,13 @@
 buildHomeAssistantComponent rec {
   owner = "luuquangvu";
   domain = "blueprints_updater";
-  version = "2.19.0";
+  version = "2.20.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "blueprints-updater";
     tag = version;
-    hash = "sha256-fx5P4eH/OrsTBH4mJ/sYVUNTPtR9GcI4q8X9TxyyEn8=";
+    hash = "sha256-uKLcFU969xrH9YRz/850RJ9bZ0Y5b4t6IrHOUZ31DFU=";
   };
 
   patches = [

@@ -6,11 +6,11 @@
 }:
 appimageTools.wrapType2 (finalAttrs: {
   pname = "cubelify";
-  version = "1.25.14";
+  version = "1.25.15";
 
   src = fetchurl {
     url = "https://storage.cubelify.com/overlay/v1/Cubelify%20Overlay-${finalAttrs.version}.AppImage";
-    hash = "sha512-R2J1u+XAeOwNe6lzsntXzIU0wk7UEXa4QBncpMnc3qgp/uYzaV+rBbk5+NyL+GBjLEVPkUDoMjoL2K2iCZpdYw==";
+    hash = "sha512-Xe4OOXfsP+pnVRLcB+RQLg+rwhKsXr08pXr2+b/yzWL8bbUEfo8Ow5CwLRoRIudFJB3CBCnt/W9E3SkquqLUBg==";
   };
 
   nativeBuildInputs = [ makeWrapper ];

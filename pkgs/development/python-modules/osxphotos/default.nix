@@ -4,7 +4,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
-
+  fetchpatch2,
   beautifulsoup4,
   bitmath,
   bpylist2,
@@ -35,22 +35,33 @@
   wurlitzer,
   xdg-base-dirs,
   # tests
+  python,
   pytestCheckHook,
   pytest-mock,
+  pytest-xdist,
   writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "osxphotos";
-  version = "0.76.1";
+  version = "0.78.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "RhetTbull";
     repo = "osxphotos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZpY9T4Y0ZQmBgbFM0S/AuVw9YOpuM6V6CUW5GUHTjXI=";
+    hash = "sha256-nqNM5Y1+PTFybs2aouLW8UnI9BWbbZU0kD2Whfel7ng=";
   };
+
+  patches = [
+    # https://github.com/RhetTbull/osxphotos/issues/2339
+    (fetchpatch2 {
+      name = "CVE-2026-151931.patch";
+      url = "https://github.com/RhetTbull/osxphotos/commit/a26af51168f7fb4c9eba50aeff7673182556536f.patch?full_index=1";
+      hash = "sha256-dW14Xd1ASzxsO7r+W3nwMEfRRbKW4Y0dfTA1zK+GobA=";
+    })
+  ];
 
   pythonRelaxDeps = [
     "bitmath"
@@ -99,18 +110,18 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "osxphotos" ];
 
+  env.TZDIR = "${tzdata}/${python.sitePackages}/tzdata/zoneinfo";
+
   nativeCheckInputs = [
     pytestCheckHook
     pytest-mock
+    pytest-xdist
     writableTmpDirAsHomeHook
   ];
 
   disabledTests = [
-    "test_datetime_naive_to_local"
-    "test_from_to_date_tz"
+    # require network access
     "test_function_url"
-    "test_get_local_tz"
-    "test_query_from_to_date_alt_location"
     "test_query_function_url"
   ];
 

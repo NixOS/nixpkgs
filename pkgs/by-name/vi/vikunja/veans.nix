@@ -17,7 +17,7 @@ buildGoModule (finalAttrs: {
 
   modRoot = "veans";
 
-  vendorHash = "sha256-cCRPfJDZXIlufMg3SkqtI7Hb5Dphu2Eofxuls3eSS+Q=";
+  vendorHash = "sha256-1MUqQXOku1yxski6M3snw4qu7piVHUfm8j6XaJXqmvY=";
 
   env.CGO_ENABLED = 0;
 

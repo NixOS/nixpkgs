@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
       lgpl3Plus
       mit
     ];
-    maintainers = [ ];
+    teams = [ lib.teams.ngi ];
     mainProgram = "labplot2";
     platforms = lib.platforms.unix;
   };

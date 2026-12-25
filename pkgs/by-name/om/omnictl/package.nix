@@ -8,16 +8,16 @@
 
 buildGo127Module rec {
   pname = "omnictl";
-  version = "1.14.1";
+  version = "1.14.2";
 
   src = fetchFromGitHub {
     owner = "siderolabs";
     repo = "omni";
     rev = "v${version}";
-    hash = "sha256-VujlbmaH6jb3YzrD6jPDOxgWRj4Bl82t0eoEdRpMQ4w=";
+    hash = "sha256-yiTiJufsZpohowJ2yMyIRK3dHPpYXUuYAl42zbH+tPI=";
   };
 
-  vendorHash = "sha256-8bNNbH2+R4gbrFIXrnEFCw4IrF1LONoh6pkBaFNynmU=";
+  vendorHash = "sha256-itb71Wygd+iRODSkMadN+3HznufnivRyMx79TPXZYSI=";
 
   ldflags = [
     "-s"

@@ -26,14 +26,14 @@
 }:
 
 let
-  version = "2.93.0";
+  version = "2.94.1";
 
   src = fetchFromGitHub {
     name = "azure-cli-${version}-src";
     owner = "Azure";
     repo = "azure-cli";
     tag = "azure-cli-${version}";
-    hash = "sha256-5pPhppFk3SCGOxcAATH5p23rLuH5j83x/nbHh/Gbr8g=";
+    hash = "sha256-y4oFglykuQruiJGxqZyiQ+q6WO+WQrlCpsR8ZSQ9YFs=";
   };
 
   # put packages that needs to be overridden in the py package scope

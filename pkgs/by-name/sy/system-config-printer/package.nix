@@ -8,7 +8,7 @@
   xmlto,
   wrapGAppsHook3,
   docbook_xml_dtd_412,
-  docbook_xsl,
+  docbook-xsl-nons,
   libxml2,
   desktop-file-utils,
   libusb1,
@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
     xmlto
     libxml2
     docbook_xml_dtd_412
-    docbook_xsl
+    docbook-xsl-nons
     desktop-file-utils
     python3Packages.wrapPython
     python3Packages.build

@@ -24,16 +24,16 @@ let
 in
 phpPackage.buildComposerProject2 rec {
   pname = "librenms";
-  version = "26.10.2";
+  version = "26.12.1";
 
   src = fetchFromGitHub {
     owner = "librenms";
     repo = "librenms";
     tag = version;
-    hash = "sha256-BoeNACFMgGWA3U92/JYh6Ni8RTe5M0Hz8ar7ui8R+x4=";
+    hash = "sha256-OTkJEHrvRmbhOtpXQLMqhBYyumw50qkK2DkuyaylkKU=";
   };
 
-  vendorHash = "sha256-7OfUySl2nOyKo5gEcMiLXXIiny7qs4wA4VhxWBwj0qM=";
+  vendorHash = "sha256-q4/pncXSDsWC6IF0XbBIGg7GNmuLoJ/cLltuloQ6Tws=";
 
   php = phpPackage;
 
@@ -67,26 +67,20 @@ phpPackage.buildComposerProject2 rec {
     mv $out/share/php/librenms/* $out
     rm -r $out/share
 
-    # This broken logic leads to bad settings being persisted in the database
-    patch -p1 -d $out -i ${./broken-binary-paths.diff}
-
-    substituteInPlace \
-      $out/resources/definitions/config_definitions.json \
-      --replace-fail '"default": "fping",' '"default": "/run/wrappers/bin/fping",' \
-      --replace-fail '"default": "fping6",' '"default": "/run/wrappers/bin/fping6",' \
-      --replace-fail '"default": "rrdtool",' '"default": "${rrdtool}/bin/rrdtool",' \
-      --replace-fail '"default": "snmpgetnext",' '"default": "${net-snmp}/bin/snmpgetnext",' \
-      --replace-fail '"default": "traceroute",' '"default": "/run/wrappers/bin/traceroute",' \
-      --replace-fail '"default": "/usr/bin/ipmitool",' '"default": "${ipmitool}/bin/ipmitool",' \
-      --replace-fail '"default": "/usr/bin/nfdump",' '"default": "${nfdump}/bin/nfdump",' \
-      --replace-fail '"default": "/usr/bin/snmpbulkwalk",' '"default": "${net-snmp}/bin/snmpbulkwalk",' \
-      --replace-fail '"default": "/usr/bin/snmpget",' '"default": "${net-snmp}/bin/snmpget",' \
-      --replace-fail '"default": "/usr/bin/snmptranslate",' '"default": "${net-snmp}/bin/snmptranslate",' \
-      --replace-fail '"default": "/usr/bin/snmptrap",' '"default": "${net-snmp}/bin/snmptrap",' \
-      --replace-fail '"default": "/usr/bin/snmpwalk",' '"default": "${net-snmp}/bin/snmpwalk",' \
-      --replace-fail '"default": "/usr/bin/virsh",' '"default": "${libvirt}/bin/virsh",' \
-      --replace-fail '"default": "/usr/lib/nagios/plugins",' '"default": "${monitoring-plugins}/bin",' \
-      --replace-fail '"default": "/usr/sbin/sendmail",' '"default": "${system-sendmail}/bin/sendmail",'
+    substituteInPlace $out/config/librenms.php \
+      --replace-fail "env('FPING_PATH')" '"/run/wrappers/bin/fping"' \
+      --replace-fail "env('IPMITOOL_PATH')" '"${ipmitool}/bin/ipmitool"' \
+      --replace-fail "env('NFDUMP_PATH')" '"${nfdump}/bin/nfdump"' \
+      --replace-fail "env('RRDTOOL_PATH')" '"${rrdtool}/bin/rrdtool"' \
+      --replace-fail "env('SENDMAIL_PATH')" '"${system-sendmail}/bin/sendmail"' \
+      --replace-fail "env('SNMPBULKWALK_PATH')" '"${net-snmp}/bin/snmpbulkwalk"' \
+      --replace-fail "env('SNMPGET_PATH')" '"${net-snmp}/bin/snmpget"' \
+      --replace-fail "env('SNMPGETNEXT_PATH')" '"${net-snmp}/bin/snmpgetnext"' \
+      --replace-fail "env('SNMPTRANSLATE_PATH')" '"${net-snmp}/bin/snmptranslate"' \
+      --replace-fail "env('SNMPTRAP_PATH')" '"${net-snmp}/bin/snmptrap"' \
+      --replace-fail "env('SNMPWALK_PATH')" '"${net-snmp}/bin/snmpwalk"' \
+      --replace-fail "env('TRACEROUTE_PATH')" '"/run/wrappers/bin/traceroute"' \
+      --replace-fail "env('VIRSH_PATH')" '"${libvirt}/bin/virsh"'
 
     if grep -q /usr/bin $out/resources/definitions/config_definitions.json; then
       echo "Please patch the extra /usr/bin paths found above!"

@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoLock.lockFile = ./Cargo.lock;
 
   postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
+    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   cargoBuildFlags = [

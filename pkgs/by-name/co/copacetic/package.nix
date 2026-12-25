@@ -12,16 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "copacetic";
-  version = "0.14.2";
+  version = "0.15.0";
 
   src = fetchFromGitHub {
     owner = "project-copacetic";
     repo = "copacetic";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MH3HSbJ+/5vjUrjFZQVf4Qv2+qAezOShxfkAoCJMnFU=";
+    hash = "sha256-iPaGc0X+e+NQqChyMID3QC5E3OnVaS6exzUZ5Cfa/pk=";
   };
 
-  vendorHash = "sha256-RKqaIwGDZj91lfbEJHcnG8RhIrixtR0VtieCfZD/rns=";
+  vendorHash = "sha256-s30nN8mTKJJ5UrqYGNxtqwyqy0joUq7iKQAZ/IUn0+8=";
 
   excludedPackages = [
     "integration/..."
@@ -69,6 +69,8 @@ buildGoModule (finalAttrs: {
         "TestGenerateToStdout"
         "TestCustomBuildPatching"
         "TestNodeJSPatching"
+        # Setting setuid/setgid bits is not permitted in the sandbox
+        "TestReconcilePreservesSpecialModeBits"
       ];
     in
     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];

@@ -59,9 +59,22 @@
   enableRelocatedStaticLibs ?
     stdenv.targetPlatform != stdenv.hostPlatform && !stdenv.targetPlatform.isWindows,
 
+  # Base Hadrian flavour to use.
+  # TODO(@sternenseemann): does using the static flavour make sense?
+  baseFlavour ?
+    if
+      useLLVM
+      && stdenv.targetPlatform.isLoongArch64
+      && stdenv.targetPlatform.isLinux
+      && lib.versionAtLeast version "9.12"
+    then
+      "quick"
+    else
+      "release",
+
   # Exceeds Hydra output limit (at the time of writing ~3GB) when cross compiled to riscv64.
   # A riscv64 cross-compiler fits into the limit comfortably.
-  enableProfiledLibs ? !stdenv.hostPlatform.isRiscV64,
+  enableProfiledLibs ? !stdenv.hostPlatform.isRiscV64 && baseFlavour != "quick",
 
   # Whether to build dynamic libs for the standard library (on the target
   # platform). Static libs are always built.
@@ -103,8 +116,6 @@
   # transformers as accepted by hadrian.
   ghcFlavour ?
     let
-      # TODO(@sternenseemann): does using the static flavour make sense?
-      baseFlavour = "release";
       # Note: in case hadrian's flavour transformers cease being expressive
       # enough for us, we'll need to resort to defining a "nixpkgs" flavour
       # in hadrianUserSettings and using that instead.
@@ -475,7 +486,6 @@ let
           objdump = cc.bintools;
 
           ld = cc.bintools;
-          "ld.gold" = cc.bintools;
 
           windres = cc.bintools;
 
@@ -501,17 +511,6 @@ let
 
   # targetPrefix aware lib.getExe'
   getToolExe = drv: name: lib.getExe' drv "${drv.targetPrefix or ""}${name}";
-
-  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
-  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
-  # see #84670 and #49071 for more background.
-  useLdGold =
-    targetPlatform.linker == "gold"
-    || (
-      targetPlatform.linker == "bfd"
-      && (targetCC.bintools.bintools.hasGold or false)
-      && !targetPlatform.isMusl
-    );
 
   # Makes debugging easier to see which variant is at play in `nix-store -q --tree`.
   variantSuffix = lib.concatStrings [
@@ -582,8 +581,7 @@ stdenv.mkDerivation (
       # the *host* tools.
       export CC="${toolPath "cc" targetCC}"
       export CXX="${toolPath "c++" targetCC}"
-      # Use gold to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
-      export LD="${toolPath "ld${lib.optionalString useLdGold ".gold"}" targetCC}"
+      export LD="${toolPath "ld" targetCC}"
       export AS="${toolPath "as" targetCC}"
       export AR="${toolPath "ar" targetCC}"
       export NM="${toolPath "nm" targetCC}"
@@ -723,11 +721,6 @@ stdenv.mkDerivation (
         ]
     ++ lib.optionals (targetPlatform != hostPlatform) [
       "--enable-bootstrap-with-devel-snapshot"
-    ]
-    ++ lib.optionals useLdGold [
-      "CFLAGS=-fuse-ld=gold"
-      "CONF_GCC_LINKER_OPTS_STAGE1=-fuse-ld=gold"
-      "CONF_GCC_LINKER_OPTS_STAGE2=-fuse-ld=gold"
     ]
     ++ lib.optionals disableLargeAddressSpace [
       "--disable-large-address-space"
@@ -879,8 +872,8 @@ stdenv.mkDerivation (
         "C compiler command" "${toolPath "cc" installCC}" \
         "Haskell CPP command" "${toolPath "cc" installCC}" \
         "C++ compiler command" "${toolPath "c++" installCC}" \
-        "ld command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
-        "Merge objects command" "${toolPath "ld${lib.optionalString useLdGold ".gold"}" installCC}" \
+        "ld command" "${toolPath "ld" installCC}" \
+        "Merge objects command" "${toolPath "ld" installCC}" \
         "ar command" "${toolPath "ar" installCC}" \
         "ranlib command" "${toolPath "ranlib" installCC}"
     ''
@@ -928,6 +921,7 @@ stdenv.mkDerivation (
       inherit llvmPackages;
       inherit enableShared;
       inherit enableProfiledLibs;
+      inherit baseFlavour;
       inherit hasHaddock;
 
       # Expose hadrian used for bootstrapping, for debugging purposes

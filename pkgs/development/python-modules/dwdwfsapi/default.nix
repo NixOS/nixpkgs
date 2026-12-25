@@ -7,14 +7,14 @@
   ciso8601,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "dwdwfsapi";
-  version = "1.2.0";
+  version = "1.2.1";
   pyproject = true;
 
   src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-Xj1SUPmtZ773+trXkdvZK+uUF1+wmUnMlRltsCmhtCM=";
+    inherit (finalAttrs) pname version;
+    hash = "sha256-NuXpSZS8a9kte5b32Nf1hkr2Q4pRputVOdlXICQ7r+I=";
   };
 
   build-system = [ hatchling ];
@@ -32,7 +32,7 @@ buildPythonPackage rec {
   meta = {
     description = "Python client to retrieve data provided by DWD via their geoserver WFS API";
     homepage = "https://github.com/stephan192/dwdwfsapi";
-    changelog = "https://github.com/stephan192/dwdwfsapi/blob/v${version}/CHANGELOG.md";
+    changelog = "https://github.com/stephan192/dwdwfsapi/blob/v${finalAttrs.version}/CHANGELOG.md";
     license = lib.licenses.mit;
   };
-}
+})

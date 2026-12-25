@@ -7,13 +7,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "thomasloven";
   domain = "custom_icons";
-  version = "1.0.2";
+  version = "1.1.1";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "hass-custom_icons";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RJ9lfEFzKIFacOkOBlpS+7YJjHFxxRNmOQtIxt0Z8ks=";
+    hash = "sha256-xmpdwsSZO/3hFyQxZyE/JMWOZLkc+Ojs0NJ05HEWVBI=";
   };
 
   meta = {

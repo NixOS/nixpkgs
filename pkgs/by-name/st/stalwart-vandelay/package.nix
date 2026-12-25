@@ -12,15 +12,15 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vandelay";
-  version = "2.0.1";
+  version = "2.0.2";
 
   src = fetchFromGitHub {
     owner = "stalwartlabs";
     repo = "vandelay";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zDfcmT5e3voJ99TEf0CLJnVIyNqjX02kHmPO753Ehbc=";
+    hash = "sha256-Tf9Nop0BGAMBc3UVYEtMa8oAZ/UhL5JCm5G0h1mumCE=";
   };
-  cargoHash = "sha256-ZPSb0h+cA/7DG6DvzujqxuaBETN1ATmWtUzyzUVG2tU=";
+  cargoHash = "sha256-5f0F2RHhnzIYfJVdFh8i7qVA/42Cqn2jHOS3nRESxT8=";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;

@@ -7,14 +7,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "killport";
-  version = "2.0.2";
+  version = "2.0.3";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-m2+rlVLmEODfGuY+pdhQRGLjDP3yBfu33VhYXMMSUEg=";
+    hash = "sha256-KCFTs4MtGzF+uwtARusAXRv7bqC8XmumJMgz3MJJkFo=";
   };
 
-  cargoHash = "sha256-V3VWy+bAKeynod2u4eEJyywGAX4ASoNgRmiTe/ju1GU=";
+  cargoHash = "sha256-5qkCFiN+S0Jk6i0f0tkfo2lhxfY7D2qYlsGdqCkuFqs=";
 
   nativeBuildInputs = [ rustPlatform.bindgenHook ];
 

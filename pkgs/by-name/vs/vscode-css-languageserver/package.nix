@@ -19,13 +19,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vscode-css-languageserver";
-  version = "1.150.0";
+  version = "1.151.1";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "vscode";
     tag = finalAttrs.version;
-    hash = "sha256-4xBcPCsfiEbNkWK6HN7JZAHzBeBy4cM5fKE4D3Forxw=";
+    hash = "sha256-dZ2EQqYCRFInpN/PFLYSmT/YiWDlRf1DyKDvpWCQXBQ=";
   };
 
   # pnpm installs the workspace root's dependencies even with `--filter`
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-WhAHc7jxkiNtPiEvJZ0wTjvcUfyFcGFBaYbNjNJBBP4=";
+    hash = "sha256-UDRaotKrR8i+q2cVviDFZU1WS12l2+Wn4QakPlKZjTE=";
   };
 
   __structuredAttrs = true;

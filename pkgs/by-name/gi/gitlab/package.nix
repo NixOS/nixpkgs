@@ -163,10 +163,14 @@ let
               export CARGO_HOME="$(mktemp -d)"
               mv Cargo.lock ext/gitlab_query_language/Cargo.lock
               cd ext/gitlab_query_language
+
+              # the currently (GitLab 19.5) locked version of rb-sys is incompatible with LLVM 23
+              cargo update -p rb-sys
+
               cargo fetch
             '';
 
-            hash = "sha256-UzkRSxL+W+nhIHafqxgpUxv++4HSgLo1I42l+Ijv3Pk=";
+            hash = "sha256-eZgDU234Pgx66hubMqwlQYrkziTdOl6F/NZxgJ3LkwI=";
           };
 
         postPatch = ''

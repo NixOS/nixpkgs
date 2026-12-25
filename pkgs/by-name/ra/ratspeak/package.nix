@@ -17,13 +17,13 @@
   webkitgtk_4_1,
   wrapGAppsHook4,
   sqlite,
-  # rsLXST is an optional, experimental dependency
-  withExperimentalVoice ? true,
+  ratspeak-core,
+  python3,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ratspeak";
-  version = "1.1.1";
+  version = "2.0.2";
   __structuredAttrs = true;
 
   srcs = [
@@ -32,51 +32,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
       owner = "ratspeak";
       repo = "Ratspeak";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-nOoCXT7UTzpgToWVEvlKTK8JdC7YdCDnswh2Td83/7E=";
+      hash = "sha256-iu5bXZz7j+Vqe1hGJuXtzYUIf0spkvwjb+LGYoEwfjM=";
     })
-    # The app expects the protocol repos next to its own checkout.
-    # rsLXST must be in tree even when it's disabled for the build. See:
-    # https://docs.ratspeak.org/docs/reference/building-from-source#common-build-problems
-    # Ratspeak resolves its protocol crates by relative path from sibling
-    # checkouts (../rsReticulum and friends). Upstream does not tag the
-    # siblings together with every app release, so each one is pinned to the
-    # revision current at the v1.0.25 release date.
-    (fetchFromGitHub {
-      name = "rsReticulum";
-      owner = "ratspeak";
-      repo = "rsReticulum";
-      tag = "ratspeak-v${finalAttrs.version}";
-      hash = "sha256-wp9qTj7wL8D/JG1C4GYrI8/n0gPAUGp0iuv2ZzBtkh4=";
-    })
-    (fetchFromGitHub {
-      name = "rsLXMF";
-      owner = "ratspeak";
-      repo = "rsLXMF";
-      tag = "ratspeak-v${finalAttrs.version}";
-      hash = "sha256-r8O1+e7/h553vXmdS0FdabZY5IbrrHjOs4EC+5BytQc=";
-    })
-    (fetchFromGitHub {
-      name = "rsLXST";
-      owner = "ratspeak";
-      repo = "rsLXST";
-      tag = "ratspeak-v${finalAttrs.version}";
-      hash = "sha256-df/B3fwlIk1d7N8FeKqS7JyNv1gRFa/Bb2d2xjYGPd4=";
-    })
-    (fetchFromGitHub {
-      name = "lrgp-rs";
-      owner = "ratspeak";
-      repo = "lrgp-rs";
-      tag = "ratspeak-v${finalAttrs.version}";
-      hash = "sha256-9BC58C3PGT/wIUwMti08b457feGkB0BT8WbOOLj0V6Q=";
-    })
-  ];
+  ]
+  # ratspeak-core and the protocol crates are path dependencies resolved from
+  # sibling checkouts.
+  ++ ratspeak-core.host.srcs;
 
   sourceRoot = "ratspeak";
 
-  cargoHash = "sha256-qvESPXDxKJEXAWNimvSL9murCHG4mvG94kQvvcHAjN4=";
+  cargoHash = "sha256-YwrV5Z7tJvSUS0iQ5R8uf4i98gAiPu3pgIje7allWRs=";
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
-  buildNoDefaultFeatures = !withExperimentalVoice;
 
   nativeBuildInputs = [
     cargo-tauri.hook
@@ -105,12 +72,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     bash dashboard/build-css.sh
   '';
 
-  # The tray icon library is dlopened at runtime, not linked.
+  # The tray icon library is dlopened at runtime, not linked. Ratspeak Core is
+  # started from PATH.
   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     gappsWrapperArgs+=(
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libayatana-appindicator ]}
+      --prefix PATH : ${lib.makeBinPath [ ratspeak-core ]}
     )
   '';
+
+  # The standalone_lock tests take the lock from a python3 process.
+  nativeCheckInputs = [ python3 ];
 
   passthru.updateScript = ./update.sh;
 
@@ -118,21 +90,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Reticulum and LXMF client with messaging, file sharing, voice calls and LoRa support";
     homepage = "https://github.com/ratspeak/Ratspeak";
     changelog = "https://github.com/ratspeak/Ratspeak/releases/tag/v${finalAttrs.version}";
-    license =
-      with lib.licenses;
-      # https://github.com/ratspeak/Ratspeak/blob/v1.0.43/NOTICE
-      AND (
-        [
-          # Ratspeak, rsReticulum, rsLXMF
-          reticulum
-          # lrgp-rs
-          mit
-        ]
-        # rsLXST is distributed under a non-free license that only allows
-        # unmodified, non-commercial use with Ratspeak.
-        # https://github.com/ratspeak/rsLXST/blob/ratspeak-v1.0.43/LICENSE
-        ++ lib.optional withExperimentalVoice unfreeRedistributable
-      );
+    license = lib.licenses.reticulum;
     maintainers = with lib.maintainers; [ eldios ];
     platforms = lib.platforms.linux;
     mainProgram = "ratspeak";

@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "niapy";
-  version = "2.7.1";
+  version = "2.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NiaOrg";
     repo = "NiaPy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-g3B/jknzMIYP8VJayPktnYwq2WVA2KaCRS/ZzVwc88Q=";
+    hash = "sha256-zgl+UCUG7OKbKm5urOABSQ49/7gdg1nv6aU6lASifpI=";
   };
 
   postPatch = ''

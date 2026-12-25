@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bytestruct";
-  version = "0.2.0";
+  version = "0.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "doronz88";
     repo = "bytestruct";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Uc1RlBgVQ0PZYDHhm1QsWME/7qdFeixKUoDQUpV0H1k=";
+    hash = "sha256-RckLsNfYvRDns4hf99T/LHAk5EpCS2WzGkc04As1A0g=";
   };
 
   build-system = [

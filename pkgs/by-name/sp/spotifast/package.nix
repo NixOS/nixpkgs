@@ -40,7 +40,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "spotifast";
-  version = "0.17.3";
+  version = "0.18.0";
 
   __structuredAttrs = true;
 
@@ -48,10 +48,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "crmne";
     repo = "spotifast";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vWzI8anVhhBqjB9/djYZ4B3u2aB9XIqgNPz3TIYvzVI=";
+    hash = "sha256-SdL9Xe222B58LsA04ublFmwsIb9i7ESUJhZL4xml0Es=";
   };
 
-  cargoHash = "sha256-gOJarFseeOUxhwEE+Y2wqwhjX0BVmDrF5/R8epPJ6uQ=";
+  cargoHash = "sha256-4Mc6jy9zk6S9ZMu6IoOr6O/kOqyc4gFGP6rD4EvHSMU=";
 
   # projectm-sys only searches lib, while CMake may otherwise install to lib64.
   postPatch = ''
@@ -104,8 +104,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postFixup =
     lib.optionalString stdenv.hostPlatform.isLinux ''
+      # Soloist only uses PipeWire if it finds client.conf in /usr/share/pipewire,
+      # /etc/pipewire or $PIPEWIRE_CONFIG_DIR; otherwise it falls back to libpulse,
+      # skips Spotifast's processing sink and the EQ/balance/visualizers get no audio.
+      # Side effect: Spotifast skips client.conf.d drop-ins in /etc/pipewire and
+      # ~/.config/pipewire.
       wrapProgram $out/bin/spotifast \
-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries}
+        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath runtimeLibraries} \
+        --set-default PIPEWIRE_CONFIG_DIR ${pipewire}/share/pipewire
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       rcodesign sign "$out/Applications/Spotifast.app"

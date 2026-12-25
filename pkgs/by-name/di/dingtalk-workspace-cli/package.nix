@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "dingtalk-workspace-cli";
-  version = "1.0.71";
+  version = "1.0.72";
 
   __structuredAttrs = true;
 
@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
     owner = "DingTalk-Real-AI";
     repo = "dingtalk-workspace-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/kCAcJLSroeckzE8Z1yjf8LBCcakyBURFqSNRVysYyQ=";
+    hash = "sha256-ChsQhCd6Vz9IaeLc3bF5XhgfOCLuP7GolbQVffEwigo=";
   };
 
   proxyVendor = true;

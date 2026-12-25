@@ -203,6 +203,12 @@ in
     ];
   };
 
+  fennel = prev.fennel.overrideAttrs (old: {
+    meta = (old.meta or { }) // {
+      mainProgram = "fennel";
+    };
+  });
+
   fzf-lua = prev.fzf-lua.overrideAttrs {
     # FIXME: https://github.com/NixOS/nixpkgs/issues/431458
     # fzf-lua throws `address already in use` on darwin
@@ -557,13 +563,6 @@ in
       fetchSubmodules = true;
       hash = "sha256-71Y88ZvmvysgTmY19eogLO1xNaY0WMjhZ//r18dFPdw=";
     };
-  });
-
-  lua-resty-openidc = prev.lua-resty-openidc.overrideAttrs (old: {
-    postConfigure = (old.postConfigure or "") + ''
-      substituteInPlace "$rockspecFilename" \
-        --replace-fail 'lua-resty-session == 4.3.0-1' 'lua-resty-session >= 4.3.0, < 5.0'
-    '';
   });
 
   lua-resty-session = prev.lua-resty-session.overrideAttrs (old: {

@@ -2,8 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  copyDesktopItems,
-  makeDesktopItem,
   libxkbcommon,
   makeBinaryWrapper,
   nix-update-script,
@@ -41,7 +39,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildFeatures = lib.optional withTor "tor";
 
   nativeBuildInputs = [
-    copyDesktopItems
     makeBinaryWrapper
     pkg-config
   ];
@@ -64,31 +61,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ];
 
-  desktopItems = [
-    (makeDesktopItem {
-      name = "org.squidowl.halloy";
-      desktopName = "Halloy";
-      comment = "IRC client written in Rust";
-      icon = "org.squidowl.halloy";
-      exec = finalAttrs.meta.mainProgram;
-      terminal = false;
-      mimeTypes = [
-        "x-scheme-handler/irc"
-        "x-scheme-handler/ircs"
-        "x-scheme-handler/halloy"
-      ];
-      categories = [
-        "Network"
-        "IRCClient"
-      ];
-      keywords = [
-        "IM"
-        "Chat"
-      ];
-      startupWMClass = "org.squidowl.halloy";
-    })
-  ];
-
   postFixup = lib.optional stdenv.hostPlatform.isLinux (
     let
       rpathWayland = lib.makeLibraryPath [
@@ -107,6 +79,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     install -Dm644 assets/linux/icons/hicolor/128x128/apps/org.squidowl.halloy.png \
       $out/share/icons/hicolor/128x128/apps/org.squidowl.halloy.png
     install -Dm644 assets/linux/org.squidowl.halloy.appdata.xml -t $out/share/metainfo
+    install -Dm644 assets/linux/org.squidowl.halloy.desktop -t $out/share/applications
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     APP_DIR="$out/Applications/Halloy.app/Contents"

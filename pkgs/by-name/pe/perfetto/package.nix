@@ -26,7 +26,7 @@
 
 let
   inherit (stdenv.hostPlatform) isStatic isDarwin extensions;
-  isCross = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+  isCross = stdenv.buildPlatform != stdenv.hostPlatform;
   libName = "libperfetto${if isStatic then ".a" else extensions.sharedLibrary}";
 
   # Required for both the SDK and tools output:
@@ -95,7 +95,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "perfetto";
-  version = "59.2";
+  version = "60.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -104,7 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "google";
     repo = "perfetto";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nLNCXU388saxREO/IbH95ChhnPFsk1keLR2KnLOAPsk=";
+    hash = "sha256-4LylbareoqAhXRrTcZOwTEumRNrrABBNwEXl2BXmATk=";
   };
 
   outputs = [
@@ -112,7 +112,13 @@ stdenv.mkDerivation (finalAttrs: {
     "tools"
   ];
 
-  patches = [ ];
+  patches = [
+    # TODO: remove once support for Clang23 is included in a release
+    (fetchpatch2 {
+      url = "https://github.com/google/perfetto/commit/2be7dfed0074c8996d923730c14d6bccaf86c923.patch?full_index=1";
+      hash = "sha256-0Jbo8QeQF2JNqHhnWvJXBSPG5rMG2umGei/bEeMt51o=";
+    })
+  ];
 
   # Upstream includes its own tooling to download its deps, we have to disable it to make it use the ones from the PATH.
   postPatch = ''

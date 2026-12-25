@@ -287,11 +287,11 @@ in
         ln -sfn "${cfg.binsh}" /usr/bin/.sh.tmp
         mv /usr/bin/.sh.tmp /usr/bin/sh # atomically replace /usr/bin/sh
 
+        rm -rf /.bin.tmp # clear stale dir from a previous failed activation
         ln -sfn usr/bin /.bin.tmp
         if [ -d /bin ] && [ ! -L /bin ]; then
           mv --exchange --no-target-directory /.bin.tmp /bin
-          rm -f /.bin.tmp/sh
-          rmdir /.bin.tmp
+          rm -rf /.bin.tmp
         else
           mv --no-target-directory /.bin.tmp /bin # atomically replace /bin
         fi

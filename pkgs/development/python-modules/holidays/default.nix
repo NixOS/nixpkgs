@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "holidays";
-  version = "0.109";
+  version = "0.111";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vacanza";
     repo = "holidays";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MN7K2vvq4cuE04XVVwCJ0evQhlQFOdaephboKzFSmVI=";
+    hash = "sha256-iRRS3zCxBx6UVNFWdRcOC3ncfB7k1Dod4qNv4QJREEk=";
   };
 
   build-system = [
@@ -50,6 +50,8 @@ buildPythonPackage (finalAttrs: {
   '';
 
   dependencies = [ python-dateutil ];
+
+  pythonRelaxDeps = [ "python-dateutil" ];
 
   nativeCheckInputs = [
     importlib-metadata

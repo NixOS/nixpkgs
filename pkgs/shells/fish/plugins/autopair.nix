@@ -5,13 +5,13 @@
 }:
 buildFishPlugin (finalAttrs: {
   pname = "autopair";
-  version = "1.0.4";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "jorgebucaran";
     repo = "autopair.fish";
     tag = finalAttrs.version;
-    hash = "sha256-s1o188TlwpUQEN3X5MxUlD/2CFCpEkWu83U9O+wg3VU=";
+    hash = "sha256-PDqXQXv2OyUSgYeBKs9Z2ecDHVhd+wUF+AE85G02q18=";
   };
 
   meta = {

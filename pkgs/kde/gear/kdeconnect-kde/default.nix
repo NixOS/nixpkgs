@@ -2,7 +2,7 @@
   lib,
   mkKdeDerivation,
   replaceVars,
-  sshfs,
+  sshfs-fuse,
   qtbase,
   qtconnectivity,
   qtmultimedia,
@@ -18,14 +18,14 @@ mkKdeDerivation {
 
   patches = [
     (replaceVars ./hardcode-sshfs-path.patch {
-      sshfs = lib.getExe sshfs;
+      sshfs = lib.getExe sshfs-fuse;
     })
   ];
 
   # Hardcoded as a QString, which is UTF-16 so Nix can't pick it up automatically
   postFixup = ''
     mkdir -p $out/nix-support
-    echo "${sshfs}" > $out/nix-support/depends
+    echo "${sshfs-fuse}" > $out/nix-support/depends
   '';
 
   extraNativeBuildInputs = [ pkg-config ];

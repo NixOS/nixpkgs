@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
   mktplcRef = {
     name = "claude-dev";
     publisher = "saoudrizwan";
-    version = "4.1.28";
-    hash = "sha256-g7h/ULvoO4GS8/GcKmxpvhJSalitr23LxruKLQ44JYI=";
+    version = "4.1.30";
+    hash = "sha256-c/OXf/8HRiOcTRCE0lFo54t9l3fP8BTHJujOziub7Ic=";
   };
 
   meta = {

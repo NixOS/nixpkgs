@@ -1,7 +1,7 @@
 {
   stdenv,
   lib,
-  rustPackages_1_100,
+  rustPlatform,
   fetchFromGitHub,
   gitMinimal,
   installShellFiles,
@@ -11,20 +11,20 @@
   versionCheckHook,
 }:
 
-rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mago";
-  version = "1.66.2";
+  version = "1.66.3";
   __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "carthage-software";
     repo = "mago";
     tag = finalAttrs.version;
-    hash = "sha256-PejtgVG3xRRibHf0qBYT1srIwidOgiXmXHKIIrwL7Y0=";
+    hash = "sha256-1CFCmTsQ6Uu4vfvj7Vqf+y/RijhKHL+sYPLXT38Bijk=";
     forceFetchGit = true; # Does not download all files otherwise
   };
 
-  cargoHash = "sha256-VkYUU+iHas7b1qPVWswh/TAOrxOyXxvkMuSh6jd9bKo=";
+  cargoHash = "sha256-isOc5BWgzcQFcQwOOwVjswTvQYilbRG8NxIs3f89eX4=";
 
   env = {
     # Get openssl-sys to use pkg-config

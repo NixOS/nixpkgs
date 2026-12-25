@@ -48,10 +48,7 @@ let
     ];
   };
 in
-pkgs.runCommand "nixos-test-driver-options-doc-regression"
-  {
-    toplevel = nixos.config.system.build.toplevel.drvPath;
-  }
-  ''
-    echo "$toplevel" > $out
-  ''
+pkgs.runCommand "nixos-test-driver-options-doc-regression" { } ''
+  echo "${builtins.unsafeDiscardStringContext nixos.config.system.build.toplevel.drvPath}"
+  touch $out
+''

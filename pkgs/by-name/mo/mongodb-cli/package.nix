@@ -11,16 +11,16 @@ buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "mongodb-cli";
-  version = "2.0.12";
+  version = "2.0.13";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongodb-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RwRfJCibOpyP8yuxGiFTPGurq+VffWuy6nlu7UG3IiA=";
+    hash = "sha256-uz0dC050Onl2NWmN4SLDeF/oqKPeg/6CuGshZxPm+uo=";
   };
 
-  vendorHash = "sha256-83RcJ0bAxYKpeZ4FDxN5UII5/+bWiW9JT/gktuWiMCA=";
+  vendorHash = "sha256-Ciaxv+vbXPzmVzJ6UoJBxqB/pMk15K3XZTCvPFfO/3A=";
 
   subPackages = [ "cmd/mongocli" ];
 

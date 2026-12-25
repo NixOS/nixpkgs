@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcircle";
-  version = "0.3";
+  version = "0.3.1";
 
   src = fetchFromGitHub {
     owner = "hpc";
     repo = "libcircle";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-EfnoNL6wo6qQES6XzMtpTpYcsJ8V2gy32i26wiTldH0=";
+    hash = "sha256-uLzWHjJNNvMt7BZlvJXPve8I41qscmyfLS1UQ2w3K2Q=";
   };
 
   outputs = [

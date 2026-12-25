@@ -45,7 +45,7 @@ makeScopeWithSplicing' {
       elvis-erlang = callPackage ./elvis-erlang { };
 
       # BEAM-based languages.
-      elixir = self.elixir_1_18;
+      elixir = self.elixir_1_20;
 
       elixir_1_20 = callPackage ../interpreters/elixir/1.20.nix {
         debugInfo = true;

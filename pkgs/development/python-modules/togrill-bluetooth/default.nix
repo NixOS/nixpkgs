@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "togrill-bluetooth";
-  version = "0.10.0";
+  version = "0.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "elupus";
     repo = "togrill-bluetooth";
     tag = version;
-    hash = "sha256-WWcGD0rWjNf8DLJZleyFaHD79pkqiHBxlCDPHp/DzgE=";
+    hash = "sha256-Bu4//GXycQlPTCTIftTJjAskOa38dKh+gQghyOrz1Hg=";
   };
 
   build-system = [

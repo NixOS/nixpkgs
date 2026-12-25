@@ -1,7 +1,14 @@
+Use the packaged desktop entry. The entry written at runtime would point
+directly to the executable inside the Nix wrapper.
+
 diff --git a/crates/app/src/main.rs b/crates/app/src/main.rs
+index a2d80e1..20ca530 100644
 --- a/crates/app/src/main.rs
 +++ b/crates/app/src/main.rs
-@@ -29,35 +29,3 @@
+@@ -5,38 +5,6 @@ use rimstack_core::said;
+ use std::sync::Arc;
+ use std::time::Instant;
+
 -/// Written where the desktop looks for them.
 -#[cfg(target_os = "linux")]
 -fn put_among_applications() {
@@ -37,14 +44,14 @@ diff --git a/crates/app/src/main.rs b/crates/app/src/main.rs
  /// `rimstack --steamworks=subscribe:1,2`; exits 0 when Steam took the requests.
  fn steamworks(app: &App, request: &str) -> std::process::ExitCode {
      use rimstack_core::base::error::Error;
-@@ -123,10 +91,6 @@ fn main() -> std::process::ExitCode {
+@@ -90,10 +58,6 @@ fn main() -> std::process::ExitCode {
              early.library();
          });
      }
 -    #[cfg(target_os = "linux")]
--    if !std::env::args().any(|a| a.starts_with("--shot") || a.starts_with("--check")) {
+-    if !std::env::args().any(|a| a.starts_with("--shot")) {
 -        put_among_applications();
 -    }
-     let mut qt = QGuiApplication::new();
-     hub::use_window_icon();
-     let font = app.settings().get("font").map(String::from);
+     ui::run(app.clone(), ui::Options::from_args(std::env::args()));
+     app.settle_writes();
+     std::process::ExitCode::SUCCESS

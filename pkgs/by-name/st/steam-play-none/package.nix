@@ -44,6 +44,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       matthewcroughan
       Scrumplex
     ];
-    platforms = [ "x86_64-linux" ];
+    platforms = lib.platforms.linux;
   };
 })

@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "uael";
     repo = "sv";
-    tag = "v${finalAttrs.version}";
+    tag = "v${lib.versions.majorMinor finalAttrs.version}";
     hash = "sha256-sc7WTRY8XTm5+J+zlS7tGa2f+2d7apj+XHyBafZXXeE=";
   };
 

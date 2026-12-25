@@ -4,7 +4,7 @@
   fetchFromGitHub,
   asciidoc,
   cmake,
-  docbook_xsl,
+  docbook-xsl-nons,
   pkg-config,
   bash-completion,
   openssl,
@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [
     asciidoc
     cmake
-    docbook_xsl
+    docbook-xsl-nons
     pkg-config
   ];
 

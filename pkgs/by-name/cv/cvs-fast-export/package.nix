@@ -5,7 +5,7 @@
   makeWrapper,
   asciidoc,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   coreutils,
   cvs,
   diffutils,
@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   makeFlags = [
-    "XML_CATALOG_FILES=${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml"
+    "XML_CATALOG_FILES=${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook-xsl-nons}/xml/xsl/docbook/catalog.xml"
     "LIBS="
     "prefix=$(out)"
   ];

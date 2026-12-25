@@ -15,7 +15,7 @@
 
 beamPackages.mixRelease (finalAttrs: {
   pname = "livebook";
-  version = "0.19.12";
+  version = "0.19.13";
 
   buildInputs = [ beamPackages.erlang ];
 
@@ -29,7 +29,7 @@ beamPackages.mixRelease (finalAttrs: {
     owner = "livebook-dev";
     repo = "livebook";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GyLimDwl9Sy6IzMoSJTTdzg+VvtWlwLCoqZTmc1fgZc=";
+    hash = "sha256-Eet1oyflgcmINIOlfyxm5OPJReGG0FFc5nAfR0MlL2U=";
   };
 
   mixFodDeps = beamPackages.fetchMixDeps {

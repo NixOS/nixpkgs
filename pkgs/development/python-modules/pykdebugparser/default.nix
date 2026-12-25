@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pykdebugparser";
-  version = "1.10.0";
+  version = "1.10.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "matan1008";
     repo = "pykdebugparser";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yu0QOZVwRnY/aA4Q6eWqgr1y3QuIRuUEfjXLC7jIKPk=";
+    hash = "sha256-oFpnZ5UbGYwLWJHWRxNDrF0aLCKhQZ6RoGlDj3WEIxg=";
   };
 
   build-system = [

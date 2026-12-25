@@ -23,15 +23,15 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "github-copilot-cli";
-  version = "1.0.125";
+  version = "1.0.129";
 
   src = fetchurl {
     url = "https://github.com/github/copilot-cli/releases/download/v${finalAttrs.version}/github-copilot-${finalAttrs.version}-${platform}.tgz";
     hash =
       {
-        "aarch64-darwin" = "sha256-nnR9Fv5y3LWHG+4dAgMxZgb7HIRbSmNjr3tTEzK9qjM=";
-        "x86_64-linux" = "sha256-yKCTNkHkVrhSHAAchZ0O/F+Pk5ZVhdIMK10syWQHYQ4=";
-        "aarch64-linux" = "sha256-pUOm7FdbAPOM3zxaDlh8oRZ6OYL3y0BeUv/zajiagfU=";
+        "aarch64-darwin" = "sha256-Fbb7Lz6zhGAiHdANbfQL9q5PLwUiIDkZISegppgpPZQ=";
+        "x86_64-linux" = "sha256-ECSnsuUldhc7sHdzoZB404UAEQ9G1y7GsWfeGAIPngM=";
+        "aarch64-linux" = "sha256-JlELMY89Jg8x8RFArRiy1un4gZ42l5PMo8JdH1LFO1g=";
       }
       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
   };

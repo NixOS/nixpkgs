@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "lavacli";
-  version = "3.2.0";
+  version = "3.4.0";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "lava";
     repo = "lavacli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+H/IFNVExuRZzKqEV/roFGDczgHetNxjsXUzS9LCIIg=";
+    hash = "sha256-Be9OKNJqJDIWuq7SancU654vRUPF8lNjnBj+5C5GoGo=";
   };
 
   build-system = with python3Packages; [

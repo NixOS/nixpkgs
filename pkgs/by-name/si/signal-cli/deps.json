@@ -2,10 +2,10 @@
  "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
  "!version": 1,
  "https://build-artifacts.signal.org": {
-  "libraries/maven/org/signal#libsignal-client/0.106.1": {
-   "jar": "sha256-ii2pawuueuQx+4ceqGTpIZv3146ss+EcflmGrX9nInQ=",
-   "module": "sha256-HVmM7oqfiDlGUbuywvGfrnqwD6zsjen4MZfcnEiJDTk=",
-   "pom": "sha256-cLkgZmfBd+HfmDIcVzG2TIHyWmm5EOMbmxXBJOa5Dp4="
+  "libraries/maven/org/signal#libsignal-client/0.108.8": {
+   "jar": "sha256-XFqfN8Qu0FmCxn5B9ODbE2VeGz6+VmmtJzCr5N3oFIg=",
+   "module": "sha256-VH/wq09Owcr52884zbaMqU3Glft2D1z1S3dXjT30vb4=",
+   "pom": "sha256-s2Qd+jXhoWGVHFarczxuS8d+arsntdaH4TeKj489Fd8="
   }
  },
  "https://plugins.gradle.org/m2": {
@@ -239,30 +239,30 @@
    "jar": "sha256-TLCXwINEJ5OcAfQWndC6sgBoZzkTNBxbbbJ74adEUJg=",
    "pom": "sha256-Tyrko3hDDkXKlRxwb+fwi3mjzIs33RUelMjU72iW/vY="
   },
-  "com/github/turasa#core-network/2.15.3_unofficial_157": {
+  "com/github/turasa#core-network/2.15.3_unofficial_158": {
    "jar": "sha256-26vp8AyjLdbLI0ECvbynNtfReXFK07V457d77cn7s7M=",
-   "module": "sha256-sPObmwlWwBuCb2o/L5lwaKL9HtD+t3Cqhveo8SswcTM=",
-   "pom": "sha256-D0UrULwBsXYqhTJs0H6ly2j+8O/j/+syUwnGyPYdEHY="
+   "module": "sha256-vRpx6t3+GFh4dLF8FrxSpsu5RLxHExSrTxyMvr1Mwso=",
+   "pom": "sha256-n9RPezlPgyERwLC4caYPdHLlb4VyT0nuGpd5pQGg2/s="
   },
-  "com/github/turasa#serialization/2.15.3_unofficial_157": {
+  "com/github/turasa#serialization/2.15.3_unofficial_158": {
    "jar": "sha256-kbWnLoWYHjtpm/EXAgzU6i/nVDUtxVfL1STghEdaPdI=",
-   "module": "sha256-IQDSrhG+HvFYRxl9KCNA3IAIC2z+mMZThrtTvvL289M=",
-   "pom": "sha256-YeTjyutrZ8F6l77V15hHnKRt4i0eY0CsYdMxt6qJ4cQ="
+   "module": "sha256-Eb8cuSMKeYNsCeOMEOsf8iUemHpS8Den3fRmJxq/oDQ=",
+   "pom": "sha256-D1XdTIHQ0+mGCiFBtnW0LmZ195nWVQyaGqYF1w1theA="
   },
-  "com/github/turasa#signal-network/2.15.3_unofficial_157": {
-   "jar": "sha256-AQilt15eMUI38hZ6CMYTB9+j7oKtb2WiOQ74Llv003Q=",
-   "module": "sha256-KRk3HX4EmoRpZy2E6GnM6vgWXv+ykN9f+ii5a16DwcE=",
-   "pom": "sha256-s8OeDs5UchO6DVsSzMEV+vMUhZrVOJgIRtZHNjsQQnE="
+  "com/github/turasa#signal-network/2.15.3_unofficial_158": {
+   "jar": "sha256-luJbId4upmk0q6QqeXunBqqmUxtmgFQc5dMK95gqB3E=",
+   "module": "sha256-ppM+ZXzRk8xpP1TY/7jvQ9VGIxYZ+TU7dcfbIrG7Omw=",
+   "pom": "sha256-9Zid2+YgiDdbm23ZXY80ZEJa5t7/MZWPt73Rd4skyF8="
   },
-  "com/github/turasa#signal-service-java/2.15.3_unofficial_157": {
-   "jar": "sha256-pOTaBgTmJCDbIMksP/aDeRoOv/fuZumkKNi2/3E0ZUs=",
-   "module": "sha256-7RSKQIRLgk4V3RNtJ+cBPRHI9pYLHAH0cEdRB/M3Ing=",
-   "pom": "sha256-rQu9qv9hwQKLGQ2/oAJZ0fzN3kxwIz4YTzQjSuMnvJs="
+  "com/github/turasa#signal-service-java/2.15.3_unofficial_158": {
+   "jar": "sha256-miEJ3eUoBiRQV9X+BxnfxscUqIT3+jfnW2L4U54wq4c=",
+   "module": "sha256-1rsMmO2c5m61SMADuZ60THiCU/OwiKKJ168X0N8e5hQ=",
+   "pom": "sha256-FNeSaoylZ33b/CuNiwrhWhBbmnhzx30FkPX9kSDRNuk="
   },
-  "com/github/turasa#util-jvm/2.15.3_unofficial_157": {
-   "jar": "sha256-sSdVa6D7fzTEKNg/5FjmqFldXIc8H5AYSO+ye4Xr0e0=",
-   "module": "sha256-iusQzLaUdrE+r7n5xD9WQCm3YPKCW4aeK2O0qh+naZ0=",
-   "pom": "sha256-tvsVjK2BOzWDff9tLGzVwoaZgBbQk7NYJkgeCxlaWc0="
+  "com/github/turasa#util-jvm/2.15.3_unofficial_158": {
+   "jar": "sha256-lQrp376IrOaSWpEPocJSlj6pKau9BwZqIoAzJkFhU6o=",
+   "module": "sha256-c4r0XW8cRWzj3riGX4SmIiyyCEUh0bQqnzquIKGTYvE=",
+   "pom": "sha256-ZjEJ+4vXoRy9oKoO9MwY3I+r2epabm8mN/a/zT1a8oU="
   },
   "com/google/code/findbugs#jsr305/3.0.2": {
    "jar": "sha256-dmrSoHg/JoeWLIrXTO7MOKKLn3Ki0IXuQ4t4E+ko0Mc=",

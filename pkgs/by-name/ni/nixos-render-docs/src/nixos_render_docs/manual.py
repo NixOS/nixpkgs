@@ -591,6 +591,11 @@ document.addEventListener("DOMContentLoaded", createObserver);
         else:
             inner = outer
         in_dir = self._in_dir
+        if (label := token.meta.get('nav-heading')) is not None:
+            inner.append(
+                '<div class="page"><div class="titlepage"><div><div>'
+                f'<h2 class="title">{html.escape(label)}</h2>'
+                '</div></div></div></div>')
         for included, path in fragments:
             try:
                 self._in_dir = (in_dir / path).parent
@@ -857,6 +862,8 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
         group.meta['nav-label'] = node.label
         if node.id is not None:
             group.meta['nav-id'] = node.id
+        if not any(isinstance(c, ConfigLeaf) and c.id == 'index' for c in node.children):
+            group.meta['nav-heading'] = node.label
 
         return [([group], config_file)]
 

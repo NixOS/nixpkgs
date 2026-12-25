@@ -7,7 +7,7 @@
   python3,
   asciidoc,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   libxml2,
   libxslt,
   curl,
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     asciidoc
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libxml2
     libxslt
   ];

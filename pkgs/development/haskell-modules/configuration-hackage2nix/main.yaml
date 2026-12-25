@@ -181,10 +181,14 @@ package-maintainers:
     - nvfetcher
     - arch-web
     - uusi
+  brandonchinn178:
+    - hooky
   cdepillabout:
     - termonad
   centromere:
     - nfc
+  charludo:
+    - duckling
   danielrolls:
     - aws-spend-summary
     - byte-count-reader
@@ -588,7 +592,6 @@ package-maintainers:
     - nix-tree
   wolfgangwalther:
     - hpc-codecov
-    - postgres-websockets
     - postgrest
   zowoq:
     - ShellCheck

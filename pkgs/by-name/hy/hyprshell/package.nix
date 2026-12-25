@@ -34,6 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     gtk4-layer-shell
   ];
 
+  postInstall = ''
+    install -Dm644 packaging/hyprshell-settings.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/hyprshell-settings.desktop \
+      --replace-fail "Exec=/usr/bin/hyprshell" "Exec=hyprshell"
+    install -Dm644 packaging/hyprshell-settings.png -t $out/share/pixmaps
+  '';
+
   preFixup = ''
     gappsWrapperArgs+=(
       --prefix PATH : '${lib.makeBinPath [ gcc ]}'

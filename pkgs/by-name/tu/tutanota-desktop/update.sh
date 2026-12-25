@@ -24,7 +24,7 @@ base="https://github.com/$repo/releases/download/$tagPrefix$version"
 
 linuxHash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri \
   "$(nix-prefetch-url "$base/tutanota-desktop-linux.AppImage")")
-update-source-version tutanota-desktop "$version" "$linuxHash" --system=x86_64-linux --ignore-same-version
+update-source-version tutanota-desktop "$version" "$linuxHash" --system=x86_64-linux --source-key=passthru.sources.linux --ignore-same-version
 
 darwinHash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri \
   "$(nix-prefetch-url "$base/tutanota-desktop-mac.dmg")")

@@ -1,7 +1,6 @@
 {
   bash,
   bison,
-  buildGoModule,
   cargo,
   cmake,
   corrosion,
@@ -9,6 +8,7 @@
   curl,
   dlib,
   fetchFromGitHub,
+  fetchGoModules,
   fetchzip,
   flex,
   freeipmi,
@@ -291,53 +291,21 @@ stdenv.mkDerivation (
     enableParallelBuilding = true;
 
     passthru = {
-      nd-mcp =
-        (buildGoModule {
-          pname = "${finalAttrs.pname}-nd-mcp";
-          inherit (finalAttrs) version src;
+      nd-mcp = fetchGoModules {
+        pname = "${finalAttrs.pname}-nd-mcp";
+        inherit (finalAttrs) version src;
+        sourceRoot = "${finalAttrs.src.name}/src/web/mcp/bridges/stdio-golang";
+        hash = "sha256-jyCTp52Dc2IuRwzGT+sHFljO30oqAMfe3xVdEpV+R2c=";
+        proxyVendor = true;
+      };
 
-          sourceRoot = "${finalAttrs.src.name}/src/web/mcp/bridges/stdio-golang";
-
-          vendorHash = "sha256-jyCTp52Dc2IuRwzGT+sHFljO30oqAMfe3xVdEpV+R2c=";
-          proxyVendor = true;
-          doCheck = false;
-
-          subPackages = [ "." ];
-
-          ldflags = [
-            "-s"
-            "-w"
-          ];
-
-          meta = finalAttrs.meta // {
-            description = "Netdata Model Context Protocol (MCP) Integration";
-            license = lib.licenses.gpl3Only;
-          };
-        }).goModules;
-
-      netdata-go-modules =
-        (buildGoModule {
-          pname = "${finalAttrs.pname}-go-plugins";
-          inherit (finalAttrs) version src;
-
-          sourceRoot = "${finalAttrs.src.name}/src/go/plugin/go.d";
-
-          vendorHash = "sha256-TnPESR5++21k6cUsBTmDkUj069/phwoLDvPI7fbgJR4=";
-          proxyVendor = true;
-          doCheck = false;
-
-          ldflags = [
-            "-s"
-            "-w"
-            "-X main.version=${finalAttrs.version}"
-          ];
-
-          meta = finalAttrs.meta // {
-            description = "Netdata orchestrator for data collection modules written in Go";
-            mainProgram = "godplugin";
-            license = lib.licenses.gpl3Only;
-          };
-        }).goModules;
+      netdata-go-modules = fetchGoModules {
+        pname = "${finalAttrs.pname}-go-plugins";
+        inherit (finalAttrs) version src;
+        sourceRoot = "${finalAttrs.src.name}/src/go/plugin/go.d";
+        hash = "sha256-TnPESR5++21k6cUsBTmDkUj069/phwoLDvPI7fbgJR4=";
+        proxyVendor = true;
+      };
 
       inherit
         withIpmi

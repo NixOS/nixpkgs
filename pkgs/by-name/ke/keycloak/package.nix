@@ -25,11 +25,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "keycloak";
-  version = "26.8.2";
+  version = "26.8.4";
 
   src = fetchzip {
     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
-    hash = "sha256-peU4/rSl5/VSNpwVht3+SD7ErJAd8m5VQ8iWMlMTSS4=";
+    hash = "sha256-kcKacgtFVfr5QlBwLHmRg/bSU1+DHpWYxJXRRheB6Qg=";
   };
 
   nativeBuildInputs = [

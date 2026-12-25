@@ -12,14 +12,14 @@
 
 let
   pname = "mochi";
-  version = "26.12.1";
+  version = "26.12.2";
 
   linux = appimageTools.wrapType2 (finalAttrs: {
     inherit pname version meta;
 
     src = fetchurl {
       url = "https://download.mochi.cards/releases/Mochi-${version}.AppImage";
-      hash = "sha256-H4lcpLVq1uDBozTQXqLGbf/BZKpRjlKOXR+hmeHk6pM=";
+      hash = "sha256-BLXwOCru29LPAaOgXAtPTwEMp6vSweqCsjCDDZ6T/hY=";
     };
 
     extraPkgs = pkgs: [ libxshmfence ];
@@ -40,7 +40,7 @@ let
 
     src = fetchurl {
       url = "https://download.mochi.cards/releases/Mochi-${version}-arm64.dmg";
-      hash = "sha256-r7gpqGl11ZBfNWV6PQDrAz5GwyqKgX8ckcUVTM2L6mo=";
+      hash = "sha256-5fr9INppGzNfJ1NklcnRUo6SG00GYBzvuNfJXqCS2TM=";
     };
 
     sourceRoot = ".";

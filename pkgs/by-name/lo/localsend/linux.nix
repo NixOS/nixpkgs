@@ -30,7 +30,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
     owner = "localsend";
     repo = "localsend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9HDKDdYhiDow71C3xlgkBNnTFKM18QoTa3YADh6Dz88=";
+    hash = "sha256-o46tfQ0rgdp0wU2tAosWBIuGawN/BbFCSdQAnyGi8i4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/app";
@@ -123,7 +123,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
       inherit (finalAttrs) version src;
       # use the system CA trust store instead of the vendored webpki-roots
       cargoPatches = [ ./native-roots.patch ];
-      cargoHash = "sha256-rzNfQxohrM2Scws/QKsmhEAX8xb/4zrwI3rspzlpvZY=";
+      cargoHash = "sha256-B2/4m+PdwgpgzeNMh1spH6TCr0y4TrkDWhrrOmI1CBk=";
       buildAndTestSubdir = "packages/localsend_isolates/rust";
     };
     tests = { inherit (nixosTests) localsend; };

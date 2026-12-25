@@ -245,6 +245,7 @@ in
         WorkingDirectory = cfg.dataDir;
         KillSignal = "SIGKILL";
         PIDFile = "${cfg.dataDir}/.config/oxidized/pid";
+        RestartSec = "15s";
       };
     };
   };

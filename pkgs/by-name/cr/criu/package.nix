@@ -7,7 +7,7 @@
   asciidoc,
   iptables,
   xmlto,
-  docbook_xsl,
+  docbook-xsl-nons,
   libpaper,
   libnl,
   libcap,
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     xmlto
     libpaper
-    docbook_xsl
+    docbook-xsl-nons
     which
     makeWrapper
     docbook_xml_dtd_45
@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace ./Documentation/Makefile \
       --replace-fail "2>/dev/null" "" \
-      --replace-fail "-m custom.xsl" "-m custom.xsl --skip-validation -x ${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+      --replace-fail "-m custom.xsl" "-m custom.xsl --skip-validation -x ${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl"
     substituteInPlace ./Makefile \
       --replace-fail "head-name := \$(shell git tag -l v\$(CRIU_VERSION))" "head-name = ${finalAttrs.version}.0"
     substituteInPlace ./images/Makefile \

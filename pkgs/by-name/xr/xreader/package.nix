@@ -34,13 +34,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xreader";
-  version = "4.6.12";
+  version = "4.8.1";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "xreader";
     rev = finalAttrs.version;
-    hash = "sha256-V1WM6unTXwpDCkexKu4ihMpHnemW8cTfDKJCpxNgPx8=";
+    hash = "sha256-BxPWo1JmRZDD1qjnFIdyx6u8NY7WGCcXRMfaNwk5uGk=";
   };
 
   nativeBuildInputs = [

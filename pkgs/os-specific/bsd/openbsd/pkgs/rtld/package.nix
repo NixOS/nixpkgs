@@ -21,7 +21,7 @@ mkDerivation {
 
   # -fret-clean requires OpenBSD-specific patches to the compiler.
   postPatch = ''
-    find . -type f -exec sed -i 's/-fret-clean//g' {} \;
+    substituteInPlace libexec/ld.so/amd64/Makefile.inc --replace-fail '-fret-clean' ""
   '';
 
   # DESTDIR is overridden in bsdSetupHook, just fixup afterwards

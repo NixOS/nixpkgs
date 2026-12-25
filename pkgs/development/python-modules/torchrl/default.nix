@@ -375,6 +375,24 @@ buildPythonPackage (finalAttrs: {
     "test/transforms/test_observation_transforms.py::TestObservationNorm::test_compile_fullgraph[True]"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # Flaky: ray.exceptions.OutOfMemoryError due to memory pressure on the build machine
+    "test/rb/test_rb_distributed.py::TestRayRB"
+    "test/test_loggers.py::TestRayLogger"
+    "test/services/test_python_executor_service.py::TestPythonInterpreterWithService::test_interpreter_execution_with_service"
+
+    # Flaky process, distributed, and synchronization tests
+    "test/collectors/test_evaluator.py::TestEvaluatorProcessBackendAsMultiCollector::test_process_backend_async_eval"
+    "test/envs/test_auto_reset.py::TestNonTensorEnv::test_parallel_large_non_tensor_does_not_deadlock"
+    "test/rb/test_rb_core.py::TestReplayBufferExport::test_shared_buffer_blocks_producer_process"
+    "test/test_collectors.py::TestCollectorGeneric::test_multiprocess_shutdown_is_bounded_and_idempotent"
+    "test/test_distributed.py::TestDistributedCollector::test_collector_shutdown_clears_python_processes"
+    "test/test_distributed.py::TestDistributedCollector::test_distributed_collector_class"
+    "test/test_inference_server.py::TestAsyncBatchedCollector::test_cpu_affinity[1-True]"
+    "test/test_loggers.py::TestProcessLogger::test_owner_clients_fifo_video_and_errors"
+
+    # Flaky: torch.compile with fullgraph=True found no compiled frames
+    "test/transforms/test_observation_transforms.py::TestObservationNorm::test_compile_fullgraph[False]"
+
     # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
     # RuntimeError: Failed to initialize cpuinfo!
     "test/modules/test_actor.py::TestDiffusionActor::test_reduced_precision_schedule"

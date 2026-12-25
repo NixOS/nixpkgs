@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "kokoye2007";
     repo = "wifi-qr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lwQWAPoS+NWCXrG40yjNsp90TiGFp9fJiszV2iaykRQ=";
+    hash = "sha256-CdWTcijTJ8J/mnbExx2+YZFAeqfefiIpavYsNQRUUFQ=";
   };
 
   buildInputs = [

@@ -17,16 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "moon";
-  version = "2.6.9";
+  version = "2.6.10";
 
   src = fetchFromGitHub {
     owner = "moonrepo";
     repo = "moon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7fJQdBC4GcBY1CeDmF9LaRx8/QNd7APRlOeCHpy9VGY=";
+    hash = "sha256-jwDiGEBe215nbhti0+NQZCDZbqDxiX5pSYbSOqPFuR0=";
   };
 
-  cargoHash = "sha256-iJAncoKmZY5AjighyHtbmLR0KL2yLmlJWx8cOgVhhJc=";
+  cargoHash = "sha256-+HrtqqHrOwH5qEreqH+xHDBgNX5xyUXZGIAIKpdWtu0=";
 
   env = {
     RUSTFLAGS = "-C strip=symbols";
@@ -53,6 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion --cmd moon \
         --bash <(${emulator} $out/bin/moon completions --shell bash) \
         --fish <(${emulator} $out/bin/moon completions --shell fish) \
+        --nushell <(${emulator} $out/bin/moon completions --shell nushell) \
         --zsh <(${emulator} $out/bin/moon completions --shell zsh)
     ''
   );

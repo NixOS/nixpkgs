@@ -17,12 +17,15 @@
   pkg-config,
   rustc,
   sqlite,
+  sysprof,
+  alsa-lib,
+  libglvnd,
   wrapGAppsHook4,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rufin";
-  version = "0.21.0";
+  version = "0.23.0";
 
   __structuredAttrs = true;
 
@@ -30,12 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rufin-app";
     repo = "rufin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-p70VUwmU2QfkA3O1OLe4auE3mgAZ0PmFPxnmyg3Jmyc=";
+    hash = "sha256-XjSBPQIuCeOIj6ReW0cu3OUrs/t++9wB82ZbgKAtn94=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-MgL/Krdf6BcOpURmBsWaKjBvp1u4ioS1t/s+YgF1THE=";
+    hash = "sha256-7GucI0ykeEpYeXsHaPgi+gbnsnDDxAevfV6cTo5qDbY=";
   };
 
   strictDeps = true;
@@ -53,11 +56,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     aws-lc
+    alsa-lib
     glib
     glib-networking
     gtk4
     libadwaita
+    libglvnd
     sqlite
+    sysprof
   ]
   ++ (with gst_all_1; [
     gstreamer

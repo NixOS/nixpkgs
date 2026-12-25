@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "fscan";
-  version = "2.2.3";
+  version = "2.2.4";
 
   src = fetchFromGitHub {
     owner = "shadow1ng";
     repo = "fscan";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XC6bHm6JoK/Vv03C/XMUyfv9xznNvLN7FqrDUzx+qwI=";
+    hash = "sha256-I08rb6maR7DKQZtlLISJljlxCnRqwB8Ta73u2cPWM1E=";
   };
 
   vendorHash = "sha256-IlGHY0KbYsy/5Yz11XhkcS9yS8byY3vhPZiTwnJM6/Q=";

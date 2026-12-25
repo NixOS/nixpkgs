@@ -11,7 +11,7 @@
 }:
 let
   pname = "pureref";
-  version = "2.1.3";
+  version = "2.1.6";
   homepage = "https://www.pureref.com";
 
   kindCurl = ''curl -s -A "nixpkgs/Please contact maintainers if there is an issue"'';
@@ -27,7 +27,7 @@ let
           gnugrep
           cacert
         ];
-        outputHash = "sha256-N5iyT/WFOFBZdfjHX6lZD2EqiOmTdYQEf2YIlN2o7/M=";
+        outputHash = "sha256-KV/QougrdvdPloulhzmkchPtMPOvkuiwvob3vQDX/4Y=";
         outputHashMode = "flat";
       }
       ''

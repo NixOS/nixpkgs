@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "youtubeuploader";
-  version = "1.25.5";
+  version = "1.26.0";
 
   src = fetchFromGitHub {
     owner = "porjo";
     repo = "youtubeuploader";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KG0x2+nTTB+d7Yon2xRdlhEqYr74jNPD4+3dKyccOdc=";
+    hash = "sha256-jYTshtmqaMwpXChjktslehW/isG1C0Wz1koTmer7+6Q=";
   };
 
   vendorHash = "sha256-wVfJnN9QgF7c2aI3OghfJW9Z6McZ+irgMRSkWvVi1DM=";

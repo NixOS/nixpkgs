@@ -13,7 +13,7 @@
   fftw,
   libint,
   libvori,
-  libxc_7,
+  libxc,
   dftd4,
   simple-dftd3,
   tblite,
@@ -134,7 +134,6 @@ let
         });
 
     sirius = sirius.override {
-      libxc = libxc_7;
       inherit (self)
         mctc-lib
         toml-f
@@ -199,7 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
     gsl
     libint
     libvori
-    libxc_7
+    libxc
     libxsmm
     mpi
     spglib

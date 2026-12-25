@@ -11,16 +11,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "glooctl";
-  version = "1.22.10";
+  version = "1.22.11";
 
   src = fetchFromGitHub {
     owner = "solo-io";
     repo = "gloo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4Ew6pVsGzzf6jdDNVsw+kLZS61YPasZJeoDvT8eIB74=";
+    hash = "sha256-q91a5PP+xEgWqOJsvpJFuOEzJrIvIueCEhq0TefgsGc=";
   };
 
-  vendorHash = "sha256-VNq6iADn/RXzSkc8rc5wWiThHhKT5zyGVmyS5NVBRLc=";
+  vendorHash = "sha256-gTxZiqR9wZFwYnOZ63ez4wzo7Yx5fwO3uJpf5Vu9g84=";
 
   subPackages = [ "projects/gloo/cli/cmd" ];
 

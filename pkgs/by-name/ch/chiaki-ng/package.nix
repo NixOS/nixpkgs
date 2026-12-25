@@ -11,7 +11,7 @@
   SDL2,
   libevdev,
   udev,
-  curlFull,
+  curl,
   hidapi,
   json_c,
   fftw,
@@ -41,6 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  # Run nanopb's wrapped generator directly: it brings its own Python
+  postPatch = ''
+    substituteInPlace lib/protobuf/CMakeLists.txt \
+      --replace-fail '"''${PYTHON_EXECUTABLE}" "''${NANOPB_GENERATOR_PY}"' '"''${NANOPB_GENERATOR_PY}"'
+  '';
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -63,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.qtwebengine
     protobuf
     SDL2
-    curlFull
+    curl
     hidapi
     json_c
     fftw
@@ -86,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-Wno-dev"
     (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
+    (lib.cmakeBool "CHIAKI_USE_SYSTEM_NANOPB" true)
   ];
 
   qtWrapperArgs = [

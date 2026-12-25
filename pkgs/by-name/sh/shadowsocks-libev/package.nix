@@ -12,7 +12,7 @@
   asciidoc,
   xmlto,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   libxslt,
   nixosTests,
   nix-update-script,
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     xmlto
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libxslt
   ];
 

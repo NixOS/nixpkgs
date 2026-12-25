@@ -45,8 +45,13 @@ buildDotnetModule {
     libarchive # To create the .love file (zip format).
   ];
 
+  postPatch = ''
+    substituteInPlace sharp/Olympus.Sharp.csproj \
+      --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
+  '';
+
   nugetDeps = ./deps.json;
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
   projectFile = "sharp/Olympus.Sharp.csproj";
   executables = [ ];
   installPath = "${placeholder "out"}/lib/olympus/sharp";
@@ -75,7 +80,7 @@ buildDotnetModule {
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ curl ]}" \
       --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
       --add-flags ${phome}/olympus.love \
-      --set DOTNET_ROOT ${dotnetCorePackages.runtime_8_0}/share/dotnet
+      --set DOTNET_ROOT ${dotnetCorePackages.runtime_10_0}/share/dotnet
 
     bsdtar --format zip --strip-components 1 -cf ${phome}/olympus.love src
   '';

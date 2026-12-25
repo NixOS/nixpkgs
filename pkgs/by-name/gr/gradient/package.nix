@@ -20,19 +20,19 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gradient";
-  version = "2.1.1";
+  version = "2.1.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "wavelens";
     repo = "gradient";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-usf5xA2B4Nz67wK95fdq4G+E7Ud1RUtp/GmuQWeeuEc=";
+    hash = "sha256-qzLQKFOcMR9WzpyHwIJz9Z+6qc26JgRTAdTfjuXdHWs=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  cargoHash = "sha256-niu8EJHWxpoaCfk1uTIXtXXe/v25eKJPDuOkq9cho6w=";
+  cargoHash = "sha256-S2NIBmoNwrq1abBzhuNyOjWcsURTKrhXEjni8bNg3V0=";
 
   nativeBuildInputs = [
     pkg-config

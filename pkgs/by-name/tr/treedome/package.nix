@@ -2,7 +2,7 @@
   lib,
   cargo-tauri,
   dbus,
-  fetchgit,
+  fetchFromCodeberg,
   fetchYarnDeps,
   freetype,
   gsettings-desktop-schemas,
@@ -21,8 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "treedome";
   version = "0.6.1";
 
-  src = fetchgit {
-    url = "https://codeberg.org/solver-orgz/treedome";
+  src = fetchFromCodeberg {
+    owner = "solver-orgz";
+    repo = "treedome";
     rev = finalAttrs.version;
     hash = "sha256-qa87pgNHGRhP1G4TEFHYrkiJ9AHWG7PUdgxEF4X9EM8=";
     fetchLFS = true;

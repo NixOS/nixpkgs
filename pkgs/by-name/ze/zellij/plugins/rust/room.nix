@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zellij-room";
-  version = "1.2.1";
+  version = "1.2.2";
 
   src = fetchFromGitHub {
     owner = "rvcas";
     repo = "room";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KHCt4U0uqK/qkTGq2/Jf5bqBBhVDqAgFh80RPpU/KY0=";
+    hash = "sha256-Ntz5k4jWGikwMb/oqgsOytJnzMmhOS03QbzNNBvN+VY=";
   };
 
-  cargoHash = "sha256-CtaMzE72YV/DPPhjxL6LCvA03J8MneSOnMdy4mkyXvE=";
+  cargoHash = "sha256-fJqoCCmNSDtmk3iHscRv9jPJuUQtpUshsmF8HrEFjHk=";
 
   meta = {
     description = "Quickly search and switch between tabs";

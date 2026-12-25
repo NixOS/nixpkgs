@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lightdm-slick-greeter";
-  version = "2.2.13";
+  version = "2.2.15";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "slick-greeter";
     rev = finalAttrs.version;
-    hash = "sha256-/7ubmVHSCBJ2Ti0RUDg8R2u6Yne1iFaHaVnb1Zm/hVE=";
+    hash = "sha256-qMDBmaXFBm0JdmHl7S6wR7GxlDF0V9fAM0SlR7bjz4E=";
   };
 
   nativeBuildInputs = [

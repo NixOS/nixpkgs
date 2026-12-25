@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "xsdata";
-  version = "26.11.1";
+  version = "26.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tefra";
     repo = "xsdata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YkVh2/KiqL/fjYO/GZDQzO786Pgs9yFaij8b8VPlebQ=";
+    hash = "sha256-KWqlop+rWp2wZMOSf7+ojcT7rwuMPYzeVDXFD6DhKDo=";
   };
 
   patches = [

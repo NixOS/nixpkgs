@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "vacuum-map-parser-ijai";
-  version = "0.1.1";
+  version = "0.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "maksp86";
     repo = "Python-package-vacuum-map-parser-ijai";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SF5v4QlOHV4JSZgawW6XW08wQWXPCeP1oXwlKrHhkKs=";
+    hash = "sha256-RUC1RFQqqFD3K4njepnZ//8ULwxz/eOT/2h3SAIvoYo=";
   };
 
   build-system = [ poetry-core ];

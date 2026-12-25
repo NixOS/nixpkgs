@@ -7,7 +7,7 @@
   glib-networking,
   asciidoc,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   desktopToDarwinBundle,
   libxml2,
   libxslt,
@@ -64,7 +64,7 @@ python3.pkgs.buildPythonApplication {
     qt6Packages.wrapQtAppsHook
     asciidoc
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libxml2
     libxslt
   ]

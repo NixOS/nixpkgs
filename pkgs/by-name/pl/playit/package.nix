@@ -15,16 +15,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "playit";
-  version = "2.1.0";
+  version = "2.1.1";
 
   src = fetchFromGitHub {
     owner = "playit-cloud";
     repo = "playit-agent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6MOeXcgpbu72e9Banx/uPAXame9Vv4UA5S19Nq0Zaj8=";
+    hash = "sha256-IJBhkfHnlexNTPwFeEhan989B4Ft34QLvxiAGyvEf54=";
   };
 
-  cargoHash = "sha256-OYRF9ManXidmV3qntz0I3zTHb3W2obwLSydZ5MlytEU=";
+  cargoHash = "sha256-NP0nsTq2QBV0wuPSrLdnTNyzo+mdJGdIPq1cFPMsENY=";
 
   cargoBuildFlags = [
     "--workspace"
@@ -83,7 +83,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   passthru = {
-    updateScript = nix-update-script { };
+    updateScript = nix-update-script {
+      extraArgs = [ "--version-regex=^v(\\d+\\.\\d+\\.\\d+)$" ];
+    };
 
     tests = {
       inherit (nixosTests) playit;

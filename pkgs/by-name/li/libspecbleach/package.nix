@@ -11,7 +11,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Must track the version pinned by noise-repellent's CMakeLists.txt.
   # Updated together with noise-repellent via its update.sh.
   # nixpkgs-update: no auto update
-  version = "0.4.1";
+  version = "0.5.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "lucianodato";
     repo = "libspecbleach";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rZdlrsTeVNZ6hzUBe57fWx4NqQYL/MdVUiYmQUDeoJQ=";
+    hash = "sha256-B4zHhNJzT1hXBfZiGLfM5xn+N9/7KA2HlcEJRoWhX/M=";
   };
 
   postPatch = ''

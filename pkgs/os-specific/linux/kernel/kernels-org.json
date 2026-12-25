@@ -5,28 +5,33 @@
         "lts": false
     },
     "6.1": {
-        "version": "6.1.195",
-        "hash": "sha256-sBmXNuBkV9jSVZVt31enWFzIdexNRHRcZmWiq5q2GoY=",
+        "version": "6.1.196",
+        "hash": "sha256-s0SoCOvdCbX+M5XCHyaxHbdXnz1CTiaI5Jt12T0gLlw=",
         "lts": true
     },
     "6.6": {
-        "version": "6.6.165",
-        "hash": "sha256-2EPnv4PdqVL9NjDz7KkBMImMlnJ6+IAerxK1sn1rTQg=",
+        "version": "6.6.166",
+        "hash": "sha256-uHEWJ6tUtbuB9iElodgRuTVkCCIVG2+k6eJZgULpdOg=",
         "lts": true
     },
     "6.12": {
-        "version": "6.12.122",
-        "hash": "sha256-mZbbsnFX836tFrSdZP71QKWknocWWusSndCI0d/Bjzo=",
+        "version": "6.12.123",
+        "hash": "sha256-OS5Pdv+ccO+r9NxtNe00CTS4uMWOHAL+jhnFPYQtN9U=",
         "lts": true
     },
     "6.18": {
-        "version": "6.18.68",
-        "hash": "sha256-nX9wSFLeZNMks1g948Y5diiV37SgDveIpxCaxlkeNAs=",
+        "version": "6.18.71",
+        "hash": "sha256-0RyBFHxixeeUl6WyHFPhV8x2/8p2i2d/UthDNmSJZTY=",
         "lts": true
     },
     "7.3": {
-        "version": "7.3.9",
-        "hash": "sha256-C042r/po3P6F/uRXXhdgBg+/XUexeU1j+VCcGl3MNK4=",
+        "version": "7.3.11",
+        "hash": "sha256-gROyLUDzuXEoPhNOXGZrOtfzh02cHpu8A1bKP/bPxl4=",
+        "lts": false
+    },
+    "7.4": {
+        "version": "7.4",
+        "hash": "sha256-WeSkSScQEgwru7QwiiMBN9QOXDrd/aZW70QxU/AsXbY=",
         "lts": false
     }
 }

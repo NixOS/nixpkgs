@@ -191,7 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    tests = { inherit (nixosTests) postfix postfix-raise-smtpd-tls-security-level; };
+    tests = { inherit (nixosTests) postfix; };
 
     updateScript = ./update.sh;
   };

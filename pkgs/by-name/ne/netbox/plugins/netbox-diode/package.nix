@@ -13,14 +13,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "netboxlabs-diode-netbox-plugin";
-  version = "1.19.2";
+  version = "1.20.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "netboxlabs";
     repo = "diode-netbox-plugin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2eAf9CpEwvPaKG/GzGLrUdJpUmTPWIg+2xChieJ5Y0k=";
+    hash = "sha256-RmvdxuGM5maAeOtG5Kwadv3CV2RG6Cl30ThQ9A5Ji8I=";
   };
 
   build-system = [ setuptools ];

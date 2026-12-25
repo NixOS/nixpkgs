@@ -121,6 +121,9 @@ buildPythonPackage (finalAttrs: {
     "test_sparse_dot"
     "test_tdhf_singlet"
     "test_veff"
+    # Numerically off with libxc 7.2 (upstream tests against libxc 7.1.2)
+    "test_collinear_dks_gga_veff"
+    "test_collinear_x2c_uks_gga_fock"
 
     # Flaky when using pytest-xdist:
     #   NotImplementedError: Guess type not implemented

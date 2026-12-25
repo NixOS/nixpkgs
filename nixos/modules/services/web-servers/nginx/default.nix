@@ -187,7 +187,18 @@ let
   '';
 
   configFile =
-    (if cfg.validateConfigFile then pkgs.writers.writeNginxConfig else pkgs.writeText) "nginx.conf"
+    (
+      if cfg.checkConfig.enable then
+        (pkgs.writers.writeNginxConfig (
+          {
+            skips = lib.concatStringsSep "," cfg.checkConfig.skips;
+          }
+          // cfg.checkConfig.extraArgs
+        ))
+      else
+        pkgs.writeText
+    )
+      "nginx.conf"
       ''
         ${cfg.prependConfig}
 
@@ -255,9 +266,11 @@ let
               ssl_session_timeout 1d;
             ''}
 
-            ${optionalString cfg.encryptedClientHello.enable ''
-              ssl_ech_file ${cfg.encryptedClientHello.configFile};
-            ''}
+            ${optionalString (cfg.echConfigurations != [ ]) (
+              concatMapStringsSep "\n" (configuration: ''
+                ssl_ech_file ${configuration.configFile};
+              '') cfg.echConfigurations
+            )}
 
             ${optionalString cfg.recommendedBrotliSettings ''
               brotli on;
@@ -649,41 +662,55 @@ in
         '';
       };
 
-      encryptedClientHello = {
-        enable = mkEnableOption "Encrypted Client Hello extension for TLS 1.3";
+      echConfigurations = mkOption {
+        default = [ ];
+        type = types.listOf (
+          types.submodule {
+            options = {
+              configFile = mkOption {
+                type = types.pathWith { inStore = false; };
+                example = "/var/lib/nginx/ech-2026.pem";
+                description = ''
+                  Path to the file containing both private key and ECHConfig in PEM
+                  format.
 
-        configFile = mkOption {
-          type = types.pathWith { inStore = false; };
-          default = "/var/lib/nginx/ech.pem";
-          example = "/run/keys/nginx.ech.pem";
-          description = ''
-            Path to the file containing both private key and ECHConfig in PEM
-            format.
+                  This file will be generated if it does not exist and
+                  {option}`publicName` is set.
 
-            This file will be generated if it does not exist and
-            {option}`services.nginx.encryptedClientHello.publicName` is set.
+                  ::: {.info}
+                  The `ECHConfig` value must be published into a HTTPS resource
+                  record ([RFC 9460]) so clients can retrieve it before setting up
+                  the TLS socket.
+                  :::
 
-            ::: {.info}
-            The `ECHConfig` value must be published into a HTTPS resource
-            record ([RFC 9460]) so clients can retrieve it before setting up
-            the TLS socket.
-            :::
+                  [RFC 9460](https://www.rfc-editor.org/info/rfc9460/)
+                '';
+              };
 
-            [RFC 9460](https://www.rfc-editor.org/info/rfc9460/)
-          '';
-        };
+              publicName = mkOption {
+                type = types.nullOr types.str;
+                default = null;
+                example = "ech.example.com";
+                description = ''
+                  Public name advertised in the ECHConfig.
 
-        publicName = mkOption {
-          type = types.nullOr types.str;
-          default = null;
-          example = "ech.example.com";
-          description = ''
-            Public name advertised in the ECHConfig.
+                  This name is visible in the outer ClientHello. This is not
+                  necessarily the hostname of the requested website.
 
-            This name is visible in the outer ClientHello. This is not
-            necessarily the hostname of the requested website.
-          '';
-        };
+                  This setting is only required during ECH config generation.
+                '';
+              };
+            };
+          }
+        );
+        description = ''
+          List of ECH configurations, in order of preference.
+
+          The first configuration is advertised to clients in ECH retry
+          configurations. All configurations are used to decrypt incoming
+          connections, allowing previous keys to remain valid during key
+          rotation.
+        '';
       };
 
       recommendedOptimisation = mkOption {
@@ -1414,8 +1441,43 @@ in
         '';
         description = "Declarative vhost config";
       };
-      validateConfigFile = lib.mkEnableOption "validating configuration with pkgs.writeNginxConfig" // {
-        default = true;
+
+      checkConfig = {
+        enable = lib.mkEnableOption "check the resulting config with gixy" // {
+          default = true;
+        };
+
+        skips = lib.mkOption {
+          type = types.listOf types.str;
+          default = [
+            "default_server_flag"
+            # open_file_cache vs stat syscalls
+            "try_files_is_evil_too"
+            # not proxy buffering is sensible for some services
+            "proxy_buffering_off"
+            # we provide recent enough openssl versions
+            "ssl_ecdh_curve"
+          ];
+          example = [ "version_disclosure" ];
+          description = ''
+            List of gixy checks to skip.
+
+            Check {command}`gixy --help` for available plugins.
+          '';
+        };
+
+        extraArgs = lib.mkOption {
+          type = types.attrs;
+          default = { };
+          example = {
+            debug = true;
+          };
+          description = ''
+            Extra arguments passed to gixy.
+
+            Check {command}`gixy --help` for possible flags.
+          '';
+        };
       };
     };
   };
@@ -1462,6 +1524,22 @@ in
       `services.nginx.experimentalZstdSettings` which adds the same configuration as the
       removed option.
     '')
+    (mkRemovedOptionModule [ "services" "nginx" "encryptedClientHello" "enable" ] ''
+      The enable toggle for ECH has been removed. Adding ECH configurations to
+      `sevices.nginx.echConfigurations` is now sufficient.
+    '')
+    (mkRemovedOptionModule [ "services" "nginx" "encryptedClientHello" "configFile" ] ''
+      The nginx module now supports multiple ECH configurations. Migrate your existing
+      configuration into `services.nginx.echConfigurations`.
+    '')
+    (mkRemovedOptionModule [ "services" "nginx" "encryptedClientHello" "publicName" ] ''
+      The nginx module now supports multiple ECH configurations. Migrate your existing
+      configuration into `services.nginx.echConfigurations`.
+    '')
+    (mkRenamedOptionModule
+      [ "services" "nginx" "validateConfigFile" ]
+      [ "services" "nginx" "checkConfig" "enable" ]
+    )
   ];
 
   config = mkIf cfg.enable {
@@ -1619,26 +1697,26 @@ in
         preStart = ''
           ${cfg.preStart}
 
-          ${lib.optionalString cfg.encryptedClientHello.enable ''
-            if [ ! -e "${cfg.encryptedClientHello.configFile}" ]; then
+          ${lib.concatMapStringsSep "\n" (configuration: ''
+            if [ ! -e ${lib.escapeShellArg configuration.configFile} ]; then
               ${
-                if (cfg.encryptedClientHello.publicName != null) then
+                if (configuration.publicName != null) then
                   ''
                     (
                       umask 077
                       ${lib.getExe pkgs.openssl_4_1} ech \
-                        -public_name "${cfg.encryptedClientHello.publicName}" \
-                        -out "${cfg.encryptedClientHello.configFile}"
+                        -public_name ${lib.escapeShellArg configuration.publicName} \
+                        -out ${lib.escapeShellArg configuration.configFile}
                     )
                   ''
                 else
                   ''
-                    echo "ECH config file at ${cfg.encryptedClientHello.configFile} is missing and cannot be generated because `publicName` is not set." >&2
+                    echo "ECH config file at ${lib.escapeShellArg configuration.configFile} is missing and cannot be generated because `publicName` is not set." >&2
                     exit 1
                   ''
               }
             fi
-          ''}
+          '') cfg.echConfigurations}
 
           ${execCommand} -t
         '';

@@ -5,9 +5,9 @@ mkTdarr {
   component = "node";
 
   hashes = {
-    linux_x64 = "sha256-pgsW0ynmXJhzAEW8/F/FGizDsDti4iVRkPpWFw+78CM=";
-    linux_arm64 = "sha256-WT8Gt0PtBPFW/gDTVYTgCtB3kSGR4agHwpayWHhT6gs=";
-    darwin_arm64 = "sha256-W0hBLYhDOyD2Lps5m9/Bc7pXcdx+kvh/RGLPGuEJ3iU=";
+    linux_x64 = "sha256-Eu3bagwPkHQVdOUXtIpbSh91sMb0ClTWcFIGy7XA3Uk=";
+    linux_arm64 = "sha256-ChK16ATFKtvlRomDGxan3SA6vTwjCfDo7Yey61jQiM4=";
+    darwin_arm64 = "sha256-v8kWURmSjRnwZlF7ugInEjc5kc8UiRbw5tsUh0+aUQk=";
   };
 
   includeInPath = [ ccextractor ];

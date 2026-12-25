@@ -20,7 +20,7 @@
   fetchFromGitHub,
   fetchgit,
   fetchNpmDeps,
-  beamPackages,
+  beam28Packages,
   nixosTests,
   withMysql ? false,
   withPgsql ? false,
@@ -42,7 +42,13 @@
 }:
 
 let
-  inherit (beamPackages) buildRebar3 fetchHex rebar3WithPlugins;
+  inherit (beam28Packages)
+    erlang
+    pc
+    buildRebar3
+    fetchHex
+    rebar3WithPlugins
+    ;
 
   ctlpath = lib.makeBinPath [
     bash
@@ -80,10 +86,10 @@ let
     builder = lib.makeOverridable buildRebar3;
 
     overrides = final: prev: {
-      cache_tab = prev.cache_tab.override { buildPlugins = [ beamPackages.pc ]; };
-      mqtree = prev.mqtree.override { buildPlugins = [ beamPackages.pc ]; };
-      stringprep = prev.stringprep.override { buildPlugins = [ beamPackages.pc ]; };
-      p1_acme = prev.p1_acme.override { buildPlugins = [ beamPackages.pc ]; };
+      cache_tab = prev.cache_tab.override { buildPlugins = [ pc ]; };
+      mqtree = prev.mqtree.override { buildPlugins = [ pc ]; };
+      stringprep = prev.stringprep.override { buildPlugins = [ pc ]; };
+      p1_acme = prev.p1_acme.override { buildPlugins = [ pc ]; };
       eimp = prev.eimp.override {
         buildInputs = [
           gd
@@ -91,40 +97,40 @@ let
           libpng
           libjpeg
         ];
-        buildPlugins = [ beamPackages.pc ];
+        buildPlugins = [ pc ];
       };
       fast_tls = prev.fast_tls.override {
         buildInputs = [ openssl ];
-        buildPlugins = [ beamPackages.pc ];
+        buildPlugins = [ pc ];
       };
       fast_xml = prev.fast_xml.override {
         buildInputs = [ expat ];
-        buildPlugins = [ beamPackages.pc ];
+        buildPlugins = [ pc ];
       };
       fast_yaml = prev.fast_yaml.override {
         buildInputs = [ libyaml ];
-        buildPlugins = [ beamPackages.pc ];
+        buildPlugins = [ pc ];
       };
       xmpp = prev.xmpp.override {
         buildPlugins = [
-          beamPackages.pc
+          pc
           provider_asn1
         ];
       };
       # Optional deps
       sqlite3 = prev.sqlite3.override {
         buildInputs = [ sqlite ];
-        buildPlugins = [ beamPackages.pc ];
+        buildPlugins = [ pc ];
       };
-      p1_mysql = prev.p1_mysql.override { buildPlugins = [ beamPackages.pc ]; };
+      p1_mysql = prev.p1_mysql.override { buildPlugins = [ pc ]; };
       epam = prev.epam.override {
         buildInputs = [ pam ];
-        buildPlugins = [ beamPackages.pc ];
+        buildPlugins = [ pc ];
       };
-      esip = prev.esip.override { buildPlugins = [ beamPackages.pc ]; };
+      esip = prev.esip.override { buildPlugins = [ pc ]; };
       ezlib = prev.ezlib.override {
         buildInputs = [ zlib ];
-        buildPlugins = [ beamPackages.pc ];
+        buildPlugins = [ pc ];
       };
     };
   };
@@ -144,7 +150,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ejabberd";
-  version = "26.09";
+  version = "26.12";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -152,7 +158,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     autoreconfHook
-    beamPackages.erlang # erl, erlc and epmd
+    erlang # erl, erlc and epmd
     (rebar3WithPlugins {
       plugins = [
         provider_asn1
@@ -166,7 +172,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    beamPackages.erlang
+    erlang
   ]
   ++ builtins.attrValues beamDeps
   ++ lib.optional withMysql allBeamDeps.p1_mysql
@@ -188,7 +194,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "processone";
     repo = "ejabberd";
     tag = finalAttrs.version;
-    hash = "sha256-wSrzb+UOqCFp/vk+Q8spukKBzRqquIPt6fkmyVFAz0w=";
+    hash = "sha256-Jc3XlE3Gl2DK8RgLgyJpm6EO/cKj47Exr4jvGbe+I9I=";
   };
 
   passthru.tests = {

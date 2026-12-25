@@ -11,11 +11,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "geoserver";
-  version = "3.0.2";
+  version = "3.0.3";
 
   src = fetchurl {
     url = "mirror://sourceforge/geoserver/GeoServer/${finalAttrs.version}/geoserver-${finalAttrs.version}-bin.zip";
-    hash = "sha256-ZlINnevvt2iblsi5sTNDDw69so50zliyNV2He46aAbw=";
+    hash = "sha256-mhLPZsVktV1oNMlJRjUc7YrOQspbFQWvvuwpbh/x1HY=";
   };
 
   # Unpack into a directory so that installPhase does not copy .attrs.json and .attrs.sh

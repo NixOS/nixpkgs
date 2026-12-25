@@ -35,7 +35,7 @@ let
 
   makeWrapperArgs = lib.optional dotnetSupport "--set DOTNET_ROOT ${dotnetCorePackages.sdk_8_0-source}/share/dotnet";
 
-  licenseUrl = "https://www.dyalog.com/uploads/documents/Developer_Software_Licence.pdf";
+  licenseUrl = "https://www.dyalog.com/uploads/documents/dyalog-software-licence-agreement.pdf";
 
   licenseDisclaimer = ''
     Dyalog is a licenced software. Dyalog licences do not include a licence to distribute Dyalog with your work.

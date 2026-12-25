@@ -30,11 +30,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bind";
-  version = "9.20.31";
+  version = "9.20.32";
 
   src = fetchurl {
     url = "https://downloads.isc.org/isc/bind9/${finalAttrs.version}/bind-${finalAttrs.version}.tar.xz";
-    hash = "sha256-m/7NUD7HkgnTIQU2iceU2p+Nupk6JOnNa9eqh830Ei8=";
+    hash = "sha256-MJsazdgs99oNQ8LUttmVpB+HZN7J338hSs3XQRmbvzw=";
   };
 
   outputs = [

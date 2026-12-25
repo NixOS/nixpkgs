@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sslh";
-  version = "2.3.1";
+  version = "2.3.2";
 
   src = fetchFromGitHub {
     owner = "yrutschle";
     repo = "sslh";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-wHolBYn9pmCYEA6FkYkE1PJtlH0MZJkSVz+tSj3cS60=";
+    hash = "sha256-PdzXQbk8Ia6avouiMllzmr3uz11AUOgU0kIDXKGIY8k=";
   };
 
   postPatch = "patchShebangs *.sh";

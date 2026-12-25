@@ -17,16 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pixi";
-  version = "0.86.0";
+  version = "0.87.0";
 
   src = fetchFromGitHub {
     owner = "prefix-dev";
     repo = "pixi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ssuqjg7SBE7v7On9SNqhO2S+zAFbG5w6VUSqo1GdAfU=";
+    hash = "sha256-HFj9298fW5GvTF/+Nd3f9RmcvTpuTRiRQaC+kOamibI=";
   };
 
-  cargoHash = "sha256-n8c/9wTijkbPpwHHKvKJ/dbEynbQ/mt8sWujsIOcHFo=";
+  cargoHash = "sha256-1caMFh6gWxVoyE4w/guRUt3W0aEq9GyGG7Rw8U7I2PI=";
 
   nativeBuildInputs = [
     pkg-config
@@ -52,6 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion --cmd pixi \
         --bash <(${emulator} $out/bin/pixi completion --shell bash) \
         --fish <(${emulator} $out/bin/pixi completion --shell fish) \
+        --nushell <(${emulator} $out/bin/pixi completion --shell nushell) \
         --zsh <(${emulator} $out/bin/pixi completion --shell zsh)
     ''
   );

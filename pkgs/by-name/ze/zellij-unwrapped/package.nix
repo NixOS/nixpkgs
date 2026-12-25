@@ -26,17 +26,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zellij-unwrapped";
-  version = "0.46.1";
+  version = "0.46.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "zellij-org";
     repo = "zellij";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sLH3ox4DY6JkrQAaI8IxnA7or1458gF4nEKBuPuQPI8=";
+    hash = "sha256-V1+E8RFsbvfuaE4G4ZEZL+bBwB+qAcjzVQ0SSy3Lmtw=";
   };
 
-  cargoHash = "sha256-qkXg4Vt+x3r1zka5htPtlO28B6bh+oiKGsinCdBASFA=";
+  cargoHash = "sha256-kvBlfcPbQMytQaU7GcGWIHtadU45lmlgDfXzBbd7j90=";
 
   # Omit vendored_curl to link against libcurl from nixpkgs.
   buildNoDefaultFeatures = true;
@@ -126,6 +126,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       abbe
       matthiasbeyer
       ryan4yin
+      PerchunPak
     ];
     mainProgram = "zellij";
   };

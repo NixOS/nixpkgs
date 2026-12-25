@@ -1,14 +1,13 @@
 {
   lib,
   fetchFromGitHub,
-  rustPackages_1_100,
+  rustPlatform,
   nix-update-script,
   pkg-config,
   openssl,
 }:
 
-# Requires Rust 1.100, switch back to rustPlatform when it is the default
-rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "twitch-tui";
   version = "3.0.3";
 

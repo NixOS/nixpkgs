@@ -45,7 +45,7 @@ assert (!blas.isILP64) && (!lapack.isILP64);
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "R";
-  version = "4.6.1";
+  version = "4.6.2";
 
   src =
     let
@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     in
     fetchurl {
       url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
-      hash = "sha256-TabmHSwKrF8UoufkMstfzCae/oPaQpMFC6fwPf9OLPQ=";
+      hash = "sha256-wpcED2OSsdrG5cDrOYQiz9rt9UCuIgXtua0NEMsQ7gA=";
     };
 
   outputs = [
@@ -165,10 +165,10 @@ stdenv.mkDerivation (finalAttrs: {
   # Absolute paths, so that R CMD INSTALL finds these tools in R's closure at run time.
   preConfigure = ''
     configureFlags+=(
-      AR=$(type -p ar)
-      CC=$(type -p cc)
-      CXX=$(type -p c++)
-      RANLIB=$(type -p ranlib)
+      AR=$(type -p $AR)
+      CC=$(type -p $CC)
+      CXX=$(type -p $CXX)
+      RANLIB=$(type -p $RANLIB)
     )
     echo >>etc/Renviron.in 'TCLLIBPATH="${tk}/lib ''${TCLLIBPATH}"'
     echo >>etc/Renviron.in 'TZDIR=${tzdata}/share/zoneinfo'

@@ -8,7 +8,7 @@
   torch,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "kbnf";
   version = "0.4.2";
   pyproject = true;
@@ -16,13 +16,13 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "Dan-wanna-M";
     repo = "kbnf";
-    rev = "v${version}-python";
+    rev = "v${finalAttrs.version}-python";
     hash = "sha256-reefuqS0eExky9qtxBTqwxnZgK8AWFfkrN+VL/lFLyg=";
   };
 
   # Manually unarchived from tarball from pypi
   postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
+    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   cargoDeps = rustPlatform.importCargoLock {
@@ -60,4 +60,4 @@ buildPythonPackage rec {
     ];
     maintainers = with lib.maintainers; [ BatteredBunny ];
   };
-}
+})

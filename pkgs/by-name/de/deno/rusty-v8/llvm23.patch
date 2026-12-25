@@ -1,0 +1,33 @@
+diff --git a/build.rs b/build.rs
+index d570790bbd..91f3c3d805 100644
+--- a/build.rs
++++ b/build.rs
+@@ -259,6 +259,7 @@ fn build_binding() {
+     .rustified_enum(".*Intercepted")
+     .bitfield_enum(".*GCType")
+     .bitfield_enum(".*GCCallbackFlags")
++    .allowlist_item("v8_.*")
+     .allowlist_item("v8__.*")
+     .allowlist_item("cppgc__.*")
+     .allowlist_item("RustObj")
+diff --git a/src/binding.hpp b/src/binding.hpp
+index ff3ded95bb..023ba733a5 100644
+--- a/src/binding.hpp
++++ b/src/binding.hpp
+@@ -24,6 +24,16 @@
+ 
+ static int v8__String__kMaxLength = v8::String::kMaxLength;
+ 
++#if defined(__clang__) && __clang_major__ >= 23
++// These aren’t found when building with Clang 23. This is fixed upstream, but
++// it involves updating to a new v8 version, which is too big to cherry-pick.
++static int v8_String_WriteFlags_kNullTerminate =
++    v8::String::WriteFlags::kNullTerminate;
++
++static int v8_String_WriteFlags_kReplaceInvalidUtf8 =
++    v8::String::WriteFlags::kReplaceInvalidUtf8;
++#endif
++
+ static size_t v8__TypedArray__kMaxByteLength = v8::TypedArray::kMaxByteLength;
+ 
+ static size_t v8__TYPED_ARRAY_MAX_SIZE_IN_HEAP =

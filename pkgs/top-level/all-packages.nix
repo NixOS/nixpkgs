@@ -324,8 +324,6 @@ with pkgs;
     practiceMod = true;
   };
 
-  coolercontrol = recurseIntoAttrs (callPackage ../applications/system/coolercontrol { });
-
   dhallDirectoryToNix = callPackage ../build-support/dhall/directory-to-nix.nix { };
 
   dhallPackageToNix = callPackage ../build-support/dhall/package-to-nix.nix { };
@@ -335,16 +333,6 @@ with pkgs;
   dinghy = with python3Packages; toPythonApplication dinghy;
 
   djgpp = djgpp_i586;
-  djgpp_i586 = callPackage ../development/compilers/djgpp {
-    targetArchitecture = "i586";
-    stdenv = gcc14Stdenv;
-  };
-  djgpp_i686 = lowPrio (
-    callPackage ../development/compilers/djgpp {
-      targetArchitecture = "i686";
-      stdenv = gcc14Stdenv;
-    }
-  );
 
   dnf-plugins-core = with python3Packages; toPythonApplication dnf-plugins-core;
 
@@ -1073,11 +1061,6 @@ with pkgs;
   git-revise = with python3Packages; toPythonApplication git-revise;
 
   ### APPLICATIONS/EMULATORS
-
-  _86box-with-roms = _86box.override {
-    unfreeEnableRoms = true;
-    unfreeEnableDiscord = true;
-  };
 
   box64 = callPackage ../applications/emulators/box64 {
     hello-x86_64 = if stdenv.hostPlatform.isx86_64 then hello else pkgsCross.gnu64.hello;
@@ -1895,6 +1878,7 @@ with pkgs;
     godotPackages_4_5
     godotPackages_4_6
     godotPackages_4_7
+    godotPackages_4_8
     godotPackages_4
     godotPackages
     godot_4_3
@@ -1912,6 +1896,9 @@ with pkgs;
     godot_4_7
     godot_4_7-mono
     godot_4_7-export-templates-bin
+    godot_4_8
+    godot_4_8-mono
+    godot_4_8-export-templates-bin
     godot_4
     godot_4-mono
     godot_4-export-templates-bin
@@ -2104,14 +2091,13 @@ with pkgs;
 
   netdata = callPackage ../tools/system/netdata {
     go = go_1_27;
-    buildGoModule = buildGo127Module;
   };
   netdataCloud = netdata.override {
     withCloudUi = true;
   };
 
-  nodejs = nodejs_24;
-  nodejs-slim = nodejs-slim_24;
+  nodejs = nodejs_26;
+  nodejs-slim = nodejs-slim_26;
 
   nodejs-slim_22 = callPackage ../development/web/nodejs/v22.nix { };
   nodejs_22 = callPackage ../development/web/nodejs/symlink.nix { nodejs-slim = nodejs-slim_22; };
@@ -2128,8 +2114,8 @@ with pkgs;
   nodejs_27 = callPackage ../development/web/nodejs/symlink.nix { nodejs-slim = nodejs-slim_27; };
 
   # Update this when adding the newest nodejs major version!
-  nodejs_latest = nodejs_26;
-  nodejs-slim_latest = nodejs-slim_26;
+  nodejs_latest = nodejs_27;
+  nodejs-slim_latest = nodejs-slim_27;
 
   buildNpmPackage = callPackage ../build-support/node/build-npm-package { };
 
@@ -2272,6 +2258,7 @@ with pkgs;
   openrgb-with-all-plugins = openrgb.withPlugins [
     openrgb-plugin-effects
     openrgb-plugin-hardwaresync
+    openrgb-plugin-visualmap
   ];
 
   openscadPackages = lib.recurseIntoAttrs (callPackage ../top-level/openscad-packages.nix { });
@@ -2395,6 +2382,7 @@ with pkgs;
     pnpm_10_29_2
     pnpm_10_34_0
     pnpm_10
+    pnpm_11_27_0
     pnpm_11
     pnpm_12
     ;
@@ -2512,8 +2500,6 @@ with pkgs;
   solc-select = with python3Packages; toPythonApplication solc-select;
 
   splot = haskell.lib.compose.justStaticExecutables haskellPackages.splot;
-
-  sshfs = sshfs-fuse; # added 2017-08-14
 
   inherit (callPackages ../tools/misc/sshx { })
     sshx
@@ -3500,7 +3486,7 @@ with pkgs;
   libllvm = llvmPackages.libllvm;
   llvm-manpages = llvmPackages.llvm-manpages;
 
-  llvmPackages = llvmPackages_21;
+  llvmPackages = llvmPackages_23;
 
   inherit
     (rec {
@@ -3633,16 +3619,14 @@ with pkgs;
   wrapRustcWith = { rustc-unwrapped, ... }@args: callPackage ../build-support/rust/rustc-wrapper args;
   wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
 
-  rust_1_99 = callPackage ../development/compilers/rust/1_99.nix { };
   rust_1_100 = callPackage ../development/compilers/rust/1_100.nix { };
-  rust = rust_1_99;
+  rust = rust_1_100;
 
   mrustc = callPackage ../development/compilers/mrustc { };
   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
 
-  rustPackages_1_99 = rust_1_99.packages.stable;
   rustPackages_1_100 = rust_1_100.packages.stable;
-  rustPackages = rustPackages_1_99;
+  rustPackages = rustPackages_1_100;
 
   inherit (rustPackages)
     cargo
@@ -3673,15 +3657,14 @@ with pkgs;
         stdenv = stdenvNoCC; # Some build targets without libc will fail to evaluate with a normal stdenv.
       }
       // (
-        if targetAlreadyIncluded then
+        let
           # Optimization
-          {
-            inherit (pkgsBuildBuild) rustc cargo;
-          }
-        else
-          {
-            inherit (pkgsBuildHost) rustc cargo;
-          }
+          pkgsRust = if targetAlreadyIncluded then pkgsBuildBuild else pkgsBuildHost;
+        in
+        {
+          rustc = pkgsRust.rustc;
+          cargo = pkgsRust.cargo;
+        }
       )
     );
   buildRustCrateHelpers = callPackage ../build-support/rust/build-rust-crate/helpers.nix { };
@@ -4139,9 +4122,9 @@ with pkgs;
   # Python package sets.
   python311Packages = python311.pkgs;
   python312Packages = python312.pkgs;
-  python313Packages = recurseIntoAttrs python313.pkgs;
+  python313Packages = python313.pkgs;
   python314Packages = recurseIntoAttrs python314.pkgs;
-  python315Packages = python315.pkgs;
+  python315Packages = recurseIntoAttrs python315.pkgs;
   python316Packages = python316.pkgs;
   pypyPackages = pypy.pkgs;
   pypy2Packages = pypy2.pkgs;
@@ -4700,6 +4683,7 @@ with pkgs;
     opteeAllwinnerA64
     opteeQemuAarch64
     opteeQemuArm
+    opteeQemuRiscv64
     opteeRockchipRK3399
     opteeRockchipRK3588
     ;
@@ -4892,13 +4876,6 @@ with pkgs;
   aws-spend-summary = haskellPackages.aws-spend-summary.bin;
 
   inherit (callPackages ../development/libraries/bashup-events { }) bashup-events32 bashup-events44;
-
-  # TODO(@Ericson2314): Build bionic libc from source
-  bionic =
-    if stdenv.hostPlatform.useAndroidPrebuilt then
-      pkgs."androidndkPkgs_${stdenv.hostPlatform.androidNdkVersion}".libraries
-    else
-      callPackage ../os-specific/linux/bionic-prebuilt { };
 
   inherit (callPackage ../development/libraries/boost { inherit (buildPackages) boost-build; })
     boost178
@@ -5439,6 +5416,11 @@ with pkgs;
   # `libffiReal` is provided in case the upstream libffi package is needed on Darwin instead of the fork.
   libffi = if stdenv.hostPlatform.isDarwin then darwin.libffi else libffiReal;
 
+  libgit2_2 = callPackage ../by-name/li/libgit2/package.nix {
+    version = "2.0.0";
+    hash = "sha256-LnQBAxITKT6aJsRVVaO1e1MOrKoTuOkFcl605bcCWoc=";
+  };
+
   # https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgpg-error.git;a=blob;f=README;h=fd6e1a83f55696c1f7a08f6dfca08b2d6b7617ec;hb=70058cd9f944d620764e57c838209afae8a58c78#l118
   libgpg-error-gen-posix-lock-obj = libgpg-error.override {
     genPosixLockObjOnly = true;
@@ -5691,8 +5673,9 @@ with pkgs;
         stdenv = if stdenv.hostPlatform.isDarwin then darwin.bootstrapStdenv else stdenv;
       };
 
-  nettle = import ../development/libraries/nettle { inherit callPackage fetchurl; };
+  nettle_3 = import ../development/libraries/nettle { inherit callPackage fetchurl; };
   nettle_4 = import ../development/libraries/nettle/4.nix { inherit callPackage fetchurl; };
+  nettle = nettle_4;
 
   libnghttp2 = nghttp2.lib;
 
@@ -5848,7 +5831,7 @@ with pkgs;
 
   # this version should align with the static protobuf version linked into python3.pkgs.tensorflow
   # $ nix-shell -I nixpkgs=$(git rev-parse --show-toplevel) -p python3.pkgs.tensorflow --run "python3 -c 'import google.protobuf; print(google.protobuf.__version__)'"
-  protobuf = protobuf_36;
+  protobuf = protobuf_37;
 
   inherit
     ({
@@ -5942,8 +5925,6 @@ with pkgs;
   lambdabot = callPackage ../development/tools/haskell/lambdabot {
     haskellLib = haskell.lib.compose;
   };
-
-  redland = librdf_redland; # added 2018-04-25
 
   qadwaitadecorations-qt6 = callPackage ../by-name/qa/qadwaitadecorations/package.nix {
     useQt6 = true;
@@ -7371,10 +7352,6 @@ with pkgs;
     docbook-xsl-ns
     ;
 
-  # TODO: move this to aliases
-  docbook_xsl = docbook-xsl-nons;
-  docbook_xsl_ns = docbook-xsl-ns;
-
   documentation-highlighter = callPackage ../misc/documentation-highlighter { };
 
   moeli = eduli;
@@ -8159,12 +8136,10 @@ with pkgs;
     pythonPackages = python3Packages;
   };
 
-  obs-studio = callPackage ../applications/video/obs-studio { };
-
   obs-studio-plugins = recurseIntoAttrs (
-    callPackage ../applications/video/obs-studio/plugins.nix { }
+    callPackage ../by-name/ob/obs-studio-plugin-set/plugins.nix { }
   );
-  wrapOBS = callPackage ../applications/video/obs-studio/wrapper.nix { };
+  wrapOBS = callPackage ../by-name/ob/obs-studio/wrapper.nix { };
 
   open-music-kontrollers = recurseIntoAttrs {
     eteroj = callPackage ../applications/audio/open-music-kontrollers/eteroj.nix { };
@@ -8274,7 +8249,6 @@ with pkgs;
   ringboard-wayland = callPackage ../by-name/ri/ringboard/package.nix { displayServer = "wayland"; };
 
   inherit (callPackage ../applications/networking/cluster/rke2 { })
-    rke2_1_34
     rke2_1_35
     rke2_1_36
     rke2_1_37
@@ -8300,6 +8274,12 @@ with pkgs;
   sable = callPackage ../by-name/ci/cinny/package.nix {
     pname = "sable";
     cinny-unwrapped = sable-unwrapped;
+  };
+
+  # cinny's wrapper merges a config.json into the frontend, set it with `sable-next.override { conf = { ... }; }`
+  sable-next = callPackage ../by-name/ci/cinny/package.nix {
+    pname = "sable-next";
+    cinny-unwrapped = sable-next-unwrapped;
   };
 
   maestral = with python3Packages; toPythonApplication maestral;
@@ -8380,6 +8360,8 @@ with pkgs;
     tesseract5
     ;
   tesseract = tesseract5;
+
+  thaw_2 = thaw.override { majorVersion = "2"; };
 
   thunderbirdPackages = recurseIntoAttrs (
     callPackage ../applications/networking/mailreaders/thunderbird/packages.nix {
@@ -8870,10 +8852,6 @@ with pkgs;
     backend = "tensorrt";
   };
 
-  koboredux-free = callPackage ../by-name/ko/koboredux/package.nix {
-    useProprietaryAssets = false;
-  };
-
   ldmud-full = callPackage ../by-name/ld/ldmud/package.nix {
     ipv6Support = true;
     mccpSupport = true;
@@ -9043,20 +9021,6 @@ with pkgs;
   pantheon = recurseIntoAttrs (callPackage ../desktops/pantheon { });
 
   xfce = recurseIntoAttrs (callPackage ../desktops/xfce { });
-
-  inherit
-    (callPackages ../applications/misc/redshift {
-      inherit (python3Packages)
-        python
-        pygobject3
-        pyxdg
-        wrapPython
-        ;
-      geoclue = geoclue2;
-    })
-    redshift
-    gammastep
-    ;
 
   ### SCIENCE/CHEMISTY
 
@@ -9553,7 +9517,7 @@ with pkgs;
     );
 
   nix-eval-jobs = callPackage ../tools/package-management/nix-eval-jobs {
-    nixComponents = nixVersions.nixComponents_2_35;
+    nixComponents = nixVersions.nixComponents_2_36;
   };
 
   nix-delegate = haskell.lib.compose.justStaticExecutables haskellPackages.nix-delegate;
@@ -9628,6 +9592,8 @@ with pkgs;
   sane-backends = callPackage ../applications/graphics/sane/backends (config.sane or { });
 
   sane-drivers = callPackage ../applications/graphics/sane/drivers.nix { };
+
+  sc-controller = sc-controller_0;
 
   selinuxPackages = recurseIntoAttrs (callPackage ../os-specific/linux/selinux { });
 
@@ -9825,5 +9791,4 @@ with pkgs;
     enableX11 = true;
   };
 
-  feishin-web = feishin.override { webVersion = true; };
 }

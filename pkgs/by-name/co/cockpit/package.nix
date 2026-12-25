@@ -9,7 +9,7 @@
   coreutils,
   dbus,
   docbook_xml_dtd_43,
-  docbook_xsl,
+  docbook-xsl-nons,
   findutils,
   gettext,
   git,
@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     makeWrapper
     docbook_xml_dtd_43
-    docbook_xsl
+    docbook-xsl-nons
     findutils
     gettext
     git

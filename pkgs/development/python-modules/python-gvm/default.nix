@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-gvm";
-  version = "27.11.0";
+  version = "27.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "greenbone";
     repo = "python-gvm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mv53dudLa9yAIQ452xqyjpo4Mql+zppLTzVMM/oEXQo=";
+    hash = "sha256-jNKFaR+v42zcfZLVOY2/EjnPJwFRyrFmOldNO0Al+GI=";
   };
 
   pythonRelaxDeps = [ "defusedxml" ];

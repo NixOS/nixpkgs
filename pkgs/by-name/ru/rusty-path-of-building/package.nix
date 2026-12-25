@@ -20,16 +20,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rusty-path-of-building";
-  version = "0.3.6";
+  version = "0.3.7";
 
   src = fetchFromGitHub {
     owner = "meehl";
     repo = "rusty-path-of-building";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-g2dKUFE/MtkdopelWEZCtHMFKPGewiyL/B93lpyn7Hw=";
+    hash = "sha256-lBFymtahWazHeVYte3E9UOjNvTew9zdLXc6huSPXDak=";
   };
 
-  cargoHash = "sha256-5iqTH2trYH+w+ZuQOQ8ntSRP8SCnFts5YazwzJV2fUs=";
+  cargoHash = "sha256-+h0FYTstWDLrlWYatFo3y+owJhUObDTA14IAWwrj2s8=";
 
   nativeBuildInputs = [
     pkg-config

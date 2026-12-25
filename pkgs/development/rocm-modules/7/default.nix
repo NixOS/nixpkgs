@@ -113,8 +113,6 @@ let
 
       rocfft = self.callPackage ./rocfft { };
 
-      mscclpp = self.callPackage ./mscclpp { };
-
       rccl = self.callPackage ./rccl { };
 
       rocshmem = self.callPackage ./rocshmem { };
@@ -250,6 +248,10 @@ let
       };
     }
     // lib.optionalAttrs config.allowAliases {
+      mscclpp = lib.warnOnInstantiate ''
+        'rocmPackages.mscclpp' is deprecated and will be removed, rccl now builds its own vendored MSCCL++
+      '' (self.callPackage ./mscclpp { }); # Added 2026-12-11
+
       rpp-opencl = throw ''
         'rpp-opencl' has been removed as it has been broken for a year and has no consuming packages.
         Use 'rpp' or 'rpp-cpu' instead.

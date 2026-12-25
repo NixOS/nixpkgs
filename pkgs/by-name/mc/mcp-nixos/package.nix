@@ -49,7 +49,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/utensils/mcp-nixos";
     changelog = "https://github.com/utensils/mcp-nixos/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = [ lib.maintainers.amadejkastelic ];
+    maintainers = with lib.maintainers; [
+      amadejkastelic
+      jamesbrink
+    ];
     mainProgram = "mcp-nixos";
   };
 })

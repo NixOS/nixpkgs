@@ -17,12 +17,12 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "grimmory";
-  version = "3.6.0";
+  version = "3.7.0";
   src = fetchFromGitHub {
     owner = "grimmory-tools";
     repo = "grimmory";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Cx1R7JZjEwzAQ99Xf5WvcQXALwOtaYX/DRvC2Q/HbjI=";
+    hash = "sha256-WYB/loCWch0sR8G6MkqD0QG2taz6o7r7D0S7QH6MnPA=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";

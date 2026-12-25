@@ -24,7 +24,7 @@
 }:
 let
   pname = "localsend";
-  version = "1.19.0";
+  version = "1.19.1";
 
   meta = {
     description = "Open source cross-platform alternative to AirDrop";

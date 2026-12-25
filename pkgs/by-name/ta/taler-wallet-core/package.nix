@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   # > Unrecognized git object type:
   # > Unable to checkout refs/tags/v1.5.10 from https://git-www.taler.net/taler-typescript-core.git.
   src = fetchgit {
-    url = "https://git-www.taler.net/taler-typescript-core.git";
+    url = "https://git.taler.net/taler-typescript-core.git";
     rev = "3816d089724c513299b62b20bdb88d94d5be67f5";
     hash = "sha256-/KxB4uBbJbnFUPAc6a++bfTwl2CM1ZYjxPTDYwRh21Q=";
   };
@@ -120,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
   env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
 
   meta = {
-    homepage = "https://git-www.taler.net/taler-typescript-core.git";
+    homepage = "https://git.taler.net/taler/taler-typescript-core";
     description = "CLI wallet for GNU Taler written in TypeScript and Anastasis Web UI";
     license = lib.licenses.gpl3Plus;
     teams = [ lib.teams.ngi ];

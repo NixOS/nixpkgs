@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchgit,
+  fetchFromCodeberg,
   nix-update-script,
 
   # build-time
@@ -64,8 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   strictDeps = true;
 
-  src = fetchgit {
-    url = "https://codeberg.org/arpadbuermen/VACASK.git";
+  src = fetchFromCodeberg {
+    owner = "arpadbuermen";
+    repo = "VACASK";
     tag = "_${finalAttrs.version}";
     hash = "sha256-lJLJr6nk3po2T7zzrFmTI+9iEjSYpSSS8haVO+3QDGE=";
   };

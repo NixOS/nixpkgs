@@ -30,7 +30,7 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "compressed-tensors";
-  version = "0.20.1";
+  version = "0.21.0";
   pyproject = true;
 
   # Release on PyPI is missing the `utils` directory, which `setup.py` wants to import
@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
     owner = "vllm-project";
     repo = "compressed-tensors";
     tag = finalAttrs.version;
-    hash = "sha256-4ZpqAqXk6nn4IkGeXnzWheP2MBJxVqRBtjVbRSqpl9g=";
+    hash = "sha256-A6KjRjvfy2S5VtESajJ7KRFayIa79z4qovOZI5lZp5o=";
   };
 
   postPatch = ''
@@ -131,6 +131,7 @@ buildPythonPackage (finalAttrs: {
     # RuntimeError: Failed to initialize cpuinfo!
     "test_mxfp4_scales_e2e"
     "test_mxfp8_scales_e2e"
+    "test_round_to_wider_dtype_does_not_overflow"
   ]
   ++ lib.optionals (isLinux && isAarch64 && cudaSupport) [
     # assert torch.all(quantized_model_output == quantized_model(inp))

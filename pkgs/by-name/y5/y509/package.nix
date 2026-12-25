@@ -10,7 +10,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "y509";
-  version = "1.18.0";
+  version = "1.19.0";
 
   __structuredAttrs = true;
 
@@ -18,7 +18,7 @@ buildGo127Module (finalAttrs: {
     owner = "dyokto";
     repo = "y509";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LMwLNkhOp8iOW6c1YioNFXYOID2oCQL+4hXxj89Qln4=";
+    hash = "sha256-oNIwMb4qBD5Cy2MKL3/6jm2HMMqmeibumY7NBJgQ5n8=";
   };
 
   vendorHash = "sha256-I1olXZCweGq/zqyQbPevWB646BKMmsKZvmE4NT7xbf8=";

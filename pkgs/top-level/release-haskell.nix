@@ -282,6 +282,7 @@ let
         hledger-ui
         hledger-web
         hlint
+        hooky
         hpack
         hscolour
         hugs
@@ -317,6 +318,7 @@ let
         pinboard-notes-backup
         pretty-simple
         purenix
+        qaic
         shake
         shellcheck
         shellcheck-minimal

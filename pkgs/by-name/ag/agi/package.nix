@@ -71,7 +71,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Android GPU Inspector";
     homepage = "https://gpuinspector.dev";
-    changelog = "https://github.com/google/agi/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/google/agi/releases/tag/${finalAttrs.version}";
     platforms = [ "x86_64-linux" ];
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ kashw2 ];

@@ -5,7 +5,7 @@
   asciidoc,
   autoreconfHook,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   libpng,
   libxml2,
   libxslt,
@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     # a2x, for the man page
     asciidoc
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libxml2
     libxslt
 

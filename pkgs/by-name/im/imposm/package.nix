@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "imposm";
-  version = "0.14.2";
+  version = "0.15.0";
 
   src = fetchFromGitHub {
     owner = "omniscale";
     repo = "imposm3";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Bl6LSF/aN/c0lH93fxm2HGvxs7Grv4qJc/iN04AlQP0=";
+    hash = "sha256-xlVAo8z1vANxNNkQDiOVUaeG4JbGvPehv/jGtehjz2Q=";
   };
 
   vendorHash = null;

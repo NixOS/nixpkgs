@@ -2,7 +2,7 @@
   lib,
   stdenv,
   buildGoModule,
-  fetchgit,
+  fetchFromCodeberg,
   nix-update-script,
   versionCheckHook,
   formats,
@@ -15,9 +15,9 @@ buildGoModule (finalAttrs: {
   version = "0.10.2";
   __structuredAttrs = true;
 
-  # fetchFromCodeberg tries to download tar.gz from codeberg and times out frequently
-  src = fetchgit {
-    url = "https://codeberg.org/git-pages/git-pages.git";
+  src = fetchFromCodeberg {
+    owner = "git-pages";
+    repo = "git-pages";
     tag = "v${finalAttrs.version}";
     hash = "sha256-01X3Dc77Ge5njLIn8l24mq6MW3vp0P8SMo17R1P1g2E=";
   };

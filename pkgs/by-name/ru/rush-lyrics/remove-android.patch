@@ -1,10 +1,8 @@
 diff --git a/settings.gradle.kts b/settings.gradle.kts
-index 1535716..ccca9fb 100644
+index 9b166c2..e53f5e1 100644
 --- a/settings.gradle.kts
 +++ b/settings.gradle.kts
-@@ -45,8 +45,4 @@ plugins { id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
- 
- include(":shared:core", ":shared:ui", ":shared:logic")
+@@ -47,6 +47,2 @@ include(":shared:core", ":shared:ui", ":shared:logic")
  
 -include(":androidLibs:romanization", ":androidLibs:visualizer-helper")
 -
@@ -40,7 +38,7 @@ index c937f2f..393c4bd 100644
  
      //    listOf(iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->
 diff --git a/shared/logic/build.gradle.kts b/shared/logic/build.gradle.kts
-index 578a81d..91b351e 100644
+index a2ba1fa..acbfd56 100644
 --- a/shared/logic/build.gradle.kts
 +++ b/shared/logic/build.gradle.kts
 @@ -19,7 +19,6 @@ import java.util.Properties
@@ -51,7 +49,7 @@ index 578a81d..91b351e 100644
      alias(libs.plugins.compose.multiplatform)
      alias(libs.plugins.compose.compiler)
      alias(libs.plugins.build.config)
-@@ -35,17 +34,6 @@ kotlin {
+@@ -121,17 +120,6 @@ kotlin {
          freeCompilerArgs.add("-Xexpect-actual-classes")
      }
  
@@ -69,7 +67,7 @@ index 578a81d..91b351e 100644
      //    listOf(iosArm64(), iosSimulatorArm64()).forEach { iosTarget ->
      //        iosTarget.binaries.framework {
      //            baseName = "SharedLogic"
-@@ -83,10 +71,6 @@ kotlin {
+@@ -174,10 +162,6 @@ kotlin {
          //            implementation(libs.ktor.client.darwin)
          //            implementation(libs.androidx.sqlite.bundled)
          //        }
@@ -80,7 +78,7 @@ index 578a81d..91b351e 100644
          jvmMain.dependencies {
              implementation(libs.ktor.client.okhttp)
              implementation(libs.androidx.sqlite.bundled)
-@@ -122,7 +106,6 @@ room3 { schemaDirectory("$projectDir/schemas") }
+@@ -213,7 +197,6 @@ room3 { schemaDirectory("$projectDir/schemas") }
  
  dependencies {
      add("kspJvm", libs.androidx.room.compiler)
@@ -89,7 +87,7 @@ index 578a81d..91b351e 100644
      //    add("kspIosArm64", libs.androidx.room.compiler)
  }
 diff --git a/shared/ui/build.gradle.kts b/shared/ui/build.gradle.kts
-index 305fa65..d9f4811 100644
+index cd7c51c..d9f4811 100644
 --- a/shared/ui/build.gradle.kts
 +++ b/shared/ui/build.gradle.kts
 @@ -18,7 +18,6 @@
@@ -100,7 +98,7 @@ index 305fa65..d9f4811 100644
      alias(libs.plugins.compose.multiplatform)
      alias(libs.plugins.compose.compiler)
      alias(libs.plugins.koin.compiler)
-@@ -42,15 +41,6 @@ kotlin {
+@@ -42,16 +41,6 @@ kotlin {
          )
      }
  
@@ -109,6 +107,7 @@ index 305fa65..d9f4811 100644
 -        compileSdk {
 -            version = release(libs.versions.compileSdk.get().toInt()) { minorApiLevel = 2 }
 -        }
+-        withHostTest {}
 -        minSdk { version = release(libs.versions.minSdk.get().toInt()) }
 -        androidResources { enable = true }
 -    }
@@ -116,7 +115,7 @@ index 305fa65..d9f4811 100644
      jvm()
  
      sourceSets {
-@@ -83,10 +73,6 @@ kotlin {
+@@ -84,10 +73,6 @@ kotlin {
              implementation(libs.koin.compose.viewmodel.navigation)
              implementation(libs.koin.annotations)
          }
@@ -127,7 +126,7 @@ index 305fa65..d9f4811 100644
          commonTest.dependencies {
              implementation(kotlin("test"))
              implementation(libs.kotlinx.coroutines.test)
-@@ -95,12 +81,5 @@ kotlin {
+@@ -96,12 +81,5 @@ kotlin {
  }
  
  dependencies {

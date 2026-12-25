@@ -97,6 +97,10 @@ stdenv.mkDerivation (finalAttrs: {
     mv $out/bin/dosbox $out/bin/dosbox-staging
     makeWrapper $out/bin/dosbox-staging $out/bin/dosbox
 
+    substituteInPlace \
+        $out/share/applications/org.dosbox-staging.dosbox-staging.desktop \
+        --replace-fail $'\nExec=dosbox\n' $'\nExec=dosbox-staging\n'
+
     pushd $man/share/man/man1/
     ln -s dosbox.1.gz dosbox-staging.1.gz
     popd

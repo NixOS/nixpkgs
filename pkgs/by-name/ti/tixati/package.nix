@@ -11,18 +11,22 @@
   gdk-pixbuf,
   dbus-glib,
   cairo,
+  wrapGAppsHook3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tixati";
-  version = "3.45";
+  version = "3.46";
 
   src = fetchurl {
     url = "https://download.tixati.com/tixati-${finalAttrs.version}-1.x86_64.manualinstall.tar.gz";
-    hash = "sha256-+qM3J6E9UW679Vfvl3jzrrCdtH1Dh+brA5gNGvmILQM=";
+    hash = "sha256-MeTKpqlED1JaecnVwksyaCcXhpIsjrKKur0CDb3sX/w=";
   };
 
-  nativeBuildInputs = [ autoPatchelfHook ];
+  nativeBuildInputs = [
+    autoPatchelfHook
+    wrapGAppsHook3
+  ];
 
   buildInputs = [
     zlib

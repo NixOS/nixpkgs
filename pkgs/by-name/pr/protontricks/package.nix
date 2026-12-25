@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   python3Packages,
   fetchFromGitHub,
   replaceVars,
@@ -100,7 +101,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # bubblewrap requires unprivileged user namespaces, which means this fails in some environments
     # with hardened kernels or restrictive distros, such as GitHub Actions (Ubuntu 24.04).
     "test_get_runtime_library_paths"
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [ "test_find_compat_tool_not_arm64" ];
 
   pythonImportsCheck = [ "protontricks" ];
 
@@ -112,9 +114,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     changelog = "https://github.com/Matoking/protontricks/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ kira-bruneau ];
-    platforms = [
-      "x86_64-linux"
-      "i686-linux"
-    ];
+    platforms = lib.platforms.linux;
   };
 })

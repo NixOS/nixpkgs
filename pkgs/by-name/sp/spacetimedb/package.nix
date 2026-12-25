@@ -19,20 +19,20 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "spacetimedb";
-  version = "2.18.0";
+  version = "2.19.0";
 
   src = fetchFromGitHub {
     owner = "clockworklabs";
     repo = "spacetimedb";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cSyozSA9G0gxccxlxyZHn8UqsUsPdKcn7GVWBXosJWY=";
+    hash = "sha256-2mKcBEDMQMaamUDo5a0FZb8kU905pmEoDt4RLSJIxwo=";
   };
 
   cargoPatches = [
     ./update-git2.patch
   ];
 
-  cargoHash = "sha256-OdJM47Eo09MN06ZLEVwzgmTXoT6p6n89i3T/kEebRtw=";
+  cargoHash = "sha256-She22/ZDxeZtEPm7sc3AhX135GrQSVreQhZWSgsc8QI=";
 
   postPatch = ''
     substituteInPlace crates/cli/src/schema_extract/tests.rs \

@@ -9,11 +9,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "speedify";
-  version = "17.3.0-12956";
+  version = "17.4.0-12958";
 
   src = fetchurl {
     url = "https://apt.connectify.me/pool/main/s/speedify/speedify_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-lD61i3l4lxTUvTTehIBo/yHPgAUDSudzbkJHmDQSKqs=";
+    hash = "sha256-DRyIKe9f2azcl3I9DvEtdVwvXHknZU0zI7TbXoGvyb4=";
   };
 
   nativeBuildInputs = [
@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     homepage = "https://speedify.com/";
+    changelog = "https://speedify.com/category/blog/release-notes/";
     description = "Use multiple internet connections in parallel";
     longDescription = ''
       Combine multiple internet connections (Wi-Fi, 4G, 5G, Ethernet, Starlink, Satellite, and more)

@@ -5,6 +5,7 @@
   pkg-config,
   meson,
   ninja,
+  python3,
   python3Packages,
   gitMinimal,
   testers,
@@ -15,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
   version = "0.1.9";
 
   __structuredAttrs = true;
-  __strictDeps = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "Snaipe";
@@ -29,10 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     pkg-config
     gitMinimal
+    python3
   ];
 
   preConfigure = ''
-    patchShebangs ci/isdir.py
+    patchShebangs --build ci/isdir.py
   '';
 
   nativeCheckInputs = with python3Packages; [ cram ];

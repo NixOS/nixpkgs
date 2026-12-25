@@ -26,8 +26,8 @@ let
     benchmark = fetchFromGitHub {
       owner = "google";
       repo = "benchmark";
-      rev = "bb67fdf279965081f2b7f971643a3b9ed63cb8bb";
-      hash = "sha256-qW0dGw0Igo074+/ENWtTBOAEVGK15RHBLhFof7nBiII=";
+      rev = "9fe0854e991597a9c772e1302f76a0a3fda5e434";
+      hash = "sha256-et/WC9Ncff6L3VFMuOAYqOGPgaVB+n7pSviW5Dli6tU=";
     };
     ccd = fetchFromGitHub {
       owner = "danfis";
@@ -82,15 +82,15 @@ let
     lodepng = fetchFromGitHub {
       owner = "lvandeve";
       repo = "lodepng";
-      rev = "22561883dd63fd1850f18e1f6adac321e4f609b0";
-      hash = "sha256-JscUapUNVs2n0Ky08dksFCigBv83DcbxWHcaktqYP7Y=";
+      rev = "7b2893e35891c0c85bee5595caafaf3c2044b409";
+      hash = "sha256-b0qPOVEwQmPh+hkRWBgKkfIREMEl1oxllfb1umGs/Aw=";
     };
   };
 
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mujoco";
-  version = "4.1.0";
+  version = "4.2.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "google-deepmind";
     repo = "mujoco";
     tag = finalAttrs.version;
-    hash = "sha256-4VI5LhtMV+wkO7OCZQZbdUrY9R2V7meJ/Rk1tvsWCnI=";
+    hash = "sha256-UKqk+WVGHWKd3xPfvlNmcCwrlrvq5n4ipP5xPAFr3VU=";
   };
 
   patches = [

@@ -1,15 +1,15 @@
 {
   "stable": {
     "linux": {
-      "version": "8.12.48",
+      "version": "8.12.50",
       "sources": {
         "x86_64": {
-          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.48.x64.tar.gz",
-          "hash": "sha256-1KEy6qGqHd5tgTfMvlTzp3m/U8qnNQiCfjS4idA2yOI="
+          "url": "https://downloads.1password.com/linux/tar/stable/x86_64/1password-8.12.50.x64.tar.gz",
+          "hash": "sha256-052Hgx0lTaQXqC1JByHfY85uYWCcLMVsmcqMnrcUYm8="
         },
         "aarch64": {
-          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.12.48.arm64.tar.gz",
-          "hash": "sha256-5fY30TmQotXyq7dV2HLUJRJPJhmIQB/dUpm+OthxbZ4="
+          "url": "https://downloads.1password.com/linux/tar/stable/aarch64/1password-8.12.50.arm64.tar.gz",
+          "hash": "sha256-ldwMyhk5QjO7O8rlHpCB8cf+x8eZh0LaisyCnK4G6Vw="
         }
       }
     },

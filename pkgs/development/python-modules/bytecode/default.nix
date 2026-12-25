@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "bytecode";
-  version = "0.19.2";
+  version = "0.19.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MatthieuDartiailh";
     repo = "bytecode";
     tag = version;
-    hash = "sha256-UyIFc+bYjMuzRdgqhCKvLBj9ACLnrU4Neb5lVZfsl6g=";
+    hash = "sha256-ww0pRh+W94ZP5t0aqbjWeRtkh7EgDJxBqs+ghZA5GAo=";
   };
 
   build-system = [

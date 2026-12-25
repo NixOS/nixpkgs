@@ -41,7 +41,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "crewai-cli";
-  version = "1.15.45";
+  version = "1.15.52";
   pyproject = true;
 
   inherit (crewai-core) src;

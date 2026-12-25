@@ -20,13 +20,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "signal-cli";
-  version = "0.14.10";
+  version = "0.14.11";
 
   src = fetchFromGitHub {
     owner = "AsamK";
     repo = "signal-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Lv/rbpfPEDPY3MtVawM/gTIraoj7iO3pUWLixuEH/0Q=";
+    hash = "sha256-mvUWOxlmvMvMZnG6UByYr38pgKLDVJ5sbrWS7BpdsEY=";
   };
 
   nativeBuildInputs = [

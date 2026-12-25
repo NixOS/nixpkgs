@@ -23,13 +23,13 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "osu-lazer";
-  version = "2026.1117.0";
+  version = "2026.1223.1";
 
   src = fetchFromGitHub {
     owner = "ppy";
     repo = "osu";
     tag = "${finalAttrs.version}-lazer";
-    hash = "sha256-x8u0y/iGhEDbAv0Ay8UcN4rZxLSeb4JeUvEXUr/DdnE=";
+    hash = "sha256-ybTnyVkfo7DsPj9AqK9UhfCyobMzneTe1D7iY6r9Unw=";
   };
 
   projectFile = "osu.Desktop/osu.Desktop.csproj";

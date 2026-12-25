@@ -8,6 +8,7 @@
   numpy,
   pybind11,
   setuptools,
+  setuptools-scm,
 
   # dependencies
   clarabel,
@@ -28,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cvxpy";
-  version = "1.9.4";
+  version = "1.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cvxpy";
     repo = "cvxpy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/PHf9Yd2X+TvEljLkl9J770CWBy9QCBQnLEyIAq4jVI=";
+    hash = "sha256-E+TxZ9TKkU3jqtII3JqujdT9BsNoycC5TKJMPF39pK8=";
   };
 
   postPatch =
@@ -51,7 +52,11 @@ buildPythonPackage (finalAttrs: {
     numpy
     pybind11
     setuptools
+    setuptools-scm
   ];
+
+  # setuptools-scm derives the version from git metadata, which fetchFromGitHub does not keep
+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
 
   pythonRelaxDeps = [
     "sparsediffpy"
@@ -79,6 +84,11 @@ buildPythonPackage (finalAttrs: {
     export LDFLAGS="-lgomp"
   '';
 
+  # The unpacked sources shadow the installed extension module
+  preCheck = ''
+    rm cvxpy/__init__.py
+  '';
+
   enabledTestPaths = [ "cvxpy" ];
 
   disabledTests = [
@@ -98,16 +108,6 @@ buildPythonPackage (finalAttrs: {
     "test_oprelcone_1_m1_k3_complex"
     "test_oprelcone_1_m3_k1_complex"
     "test_oprelcone_2"
-
-    # `use_indirect` was dropped from the SCS python bindings in 3.3.0:
-    # https://github.com/bodono/scs-python/pull/189
-    "test_scs_options"
-
-    # Numerical assertions failing with scs 3.3.0.
-    "test_dist_ratio"
-    "test_sdp_problem"
-    "test_variable_name_conflict"
-    "test_vector2norm"
   ];
 
   pythonImportsCheck = [ "cvxpy" ];

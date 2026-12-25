@@ -106,8 +106,9 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [
     # expect upstream WORKDIR setup `/gcovr`, test hashes use abspath
     "test_different_branches"
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+  ];
+
+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
     # conftest picks clang reference that cause differences
     "tests/noncode/test_noncode.py::test"
   ];

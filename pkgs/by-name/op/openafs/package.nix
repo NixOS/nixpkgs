@@ -12,7 +12,7 @@
   perl,
   libkrb5,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_43,
   libtool_2,
   nixosTests,
@@ -81,7 +81,7 @@ stdenv.mkDerivation {
     "--localstatedir=/var"
     "--disable-kernel-module"
     "--disable-fuse-client"
-    "--with-docbook-stylesheets=${docbook_xsl}/share/xml/docbook-xsl"
+    "--with-docbook-stylesheets=${docbook-xsl-nons}/share/xml/docbook-xsl"
   ]
   ++ lib.optional withTsm "--enable-tivoli-tsm"
   ++ lib.optional (!withNcurses) "--disable-gtx";

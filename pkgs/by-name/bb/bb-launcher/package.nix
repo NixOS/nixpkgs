@@ -14,7 +14,6 @@
   sdl3,
   toml11,
   vulkan-headers,
-  vulkan-loader,
   vulkan-volk,
   zarchive,
   zstd,
@@ -95,14 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "USE_WEBENGINE" true)
-  ];
-
-  # volk dlopens the loader at runtime
-  qtWrapperArgs = [
-    "--prefix"
-    "LD_LIBRARY_PATH"
-    ":"
-    (lib.makeLibraryPath [ vulkan-loader ])
   ];
 
   passthru.updateScript = nix-update-script {

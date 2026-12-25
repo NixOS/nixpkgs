@@ -7,13 +7,13 @@
 buildHomeAssistantComponent rec {
   owner = "bm1549";
   domain = "frigidaire";
-  version = "0.4.2";
+  version = "0.4.6";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "home-assistant-frigidaire";
     tag = version;
-    hash = "sha256-hPekzDI8C9k44cS/Rb1Xxo903HHPDUWUjR9BdY1kK1o=";
+    hash = "sha256-7qqBIRKvH1D6A8CVf5kz176tn5eMVZ8Xq21/kVQPky8=";
   };
 
   dependencies = [ frigidaire ];

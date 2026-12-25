@@ -7,7 +7,7 @@
   rake,
   boost,
   cmark,
-  docbook_xsl,
+  docbook-xsl-nons,
   flac,
   fmt,
   gettext,
@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     autoreconfHook
-    docbook_xsl
+    docbook-xsl-nons
     gettext
     gtest
     libxslt
@@ -114,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--disable-update-check"
     "--enable-optimization"
     "--with-boost-libdir=${getLib boost}/lib"
-    "--with-docbook-xsl-root=${docbook_xsl}/share/xml/docbook-xsl"
+    "--with-docbook-xsl-root=${docbook-xsl-nons}/share/xml/docbook-xsl"
     "--with-gettext"
     "--with-extra-includes=${getDev utf8cpp}/include/utf8cpp"
     "--with-extra-libs=${getLib utf8cpp}/lib"

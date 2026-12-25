@@ -3,11 +3,15 @@
   cudaLibPaths,
 }:
 {
-  version = "12.9.7";
-  sourceHash = "sha256-782NIynBe3YiBozwt6c/K60wOXwEJlRllLXyC9+XQLc=";
+  version = "12.9.11";
+  # The CUDA 12 bindings moved to their own source root in 12.9.11
+  # https://github.com/NVIDIA/cuda-python/pull/3172
+  sourceDir = "cuda_bindings_12";
+  sourceHash = "sha256-2ITFNF/DqrXORH9wVzlBQZIelqebPniR2uqW2RnSMRQ=";
 
   nvidiaLibsPatch = replaceVars ./patch-nvidia-libs-paths_12_9.patch {
     inherit (cudaLibPaths)
+      libcuda
       libcudart
       libcufile
       libnvfatbin
@@ -21,6 +25,12 @@
   pythonImportsCheck = [
     "cuda.bindings.nvfatbin"
     "cuda.bindings.nvml"
+  ];
+
+  disabledTestPaths = [
+    # Tests the build backend from the source tree, which preCheck removes, causing:
+    #   FileNotFoundError: [Errno 2] No such file or directory: '.../cuda/bindings/cydriver.pxd'
+    "tests/test_build_hooks.py"
   ];
 
   disabledTests = [

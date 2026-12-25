@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "scalable-cli";
-  version = "1.3.0";
+  version = "1.4.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "ScalableCapital";
     repo = "scalable-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hK+4cBnwFsP3rjVnkR1+SQtCf1hE8a+QeowWKX1m7E4=";
+    hash = "sha256-LE2v1rsOSuODrWZsCWeiCj8FcjWE33ZAMxKkOUO5Nxs=";
   };
 
-  cargoHash = "sha256-QZKy/W75y6yeBRg0CkYEfx0aawK0xirICiucE1SBt8Y=";
+  cargoHash = "sha256-ZGwvaKC6L3QuCWY3xrkdJ0q51ZjHJvfTrnVXc72RcjI=";
 
   buildFeatures = [ "channel-prod" ];
 

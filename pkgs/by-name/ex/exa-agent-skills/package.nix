@@ -7,7 +7,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "exa-agent-skills";
-  version = "2026.12.10-0b6a56f";
+  version = "2026.12.22-0912650";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "exa-labs";
     repo = "agent-skills";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VXxedh489YEXGoRXmeng8EiXlc8k67veu9w5hlKj/w4=";
+    hash = "sha256-VFZJHOdfLddIwWzJ6CTCLwk7egJtAObZL8NYhTaUITo=";
   };
 
   nativeBuildInputs = [ installAgentSkills ];

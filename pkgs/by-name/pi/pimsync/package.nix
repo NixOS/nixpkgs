@@ -14,16 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pimsync";
-  version = "0.7.2";
+  version = "0.7.4";
 
   src = fetchFromSourcehut {
     owner = "~whynothugo";
     repo = "pimsync";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ML+AL2C5c11Iv7Z0VwmD8zavj9zg9B+WBI4ygmXvBS4=";
+    hash = "sha256-sPAMb9nkE7aR203NY7BZivfdjKLZ/hQ+I9KQjdjD1RA=";
   };
 
-  cargoHash = "sha256-t0wUyuUWhzT5ZelFe069mXTOKf+XtUbqHQYb+CrURWY=";
+  cargoHash = "sha256-+2yLz4kWr5LofPGrltB4dqnysu2UFTUtB41wppYymIw=";
 
   env.PIMSYNC_VERSION = finalAttrs.version;
 

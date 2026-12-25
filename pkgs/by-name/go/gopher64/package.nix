@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  rustPackages_1_100,
+  rustPlatform,
 
   # nativeBuildInputs
   cargo-bundle,
@@ -21,11 +21,6 @@
   # nativeInstallCheckInputs
   versionCheckHook,
 }:
-
-let
-  # Cargo.toml has rust-version = "1.100.0"
-  inherit (rustPackages_1_100) rustPlatform;
-in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gopher64";
   version = "1.2.2";

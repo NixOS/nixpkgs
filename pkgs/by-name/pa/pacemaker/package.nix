@@ -7,7 +7,7 @@
   bzip2,
   corosync,
   dbus,
-  docbook_xsl,
+  docbook-xsl-nons,
   fetchFromGitHub,
   getopt,
   gettext,
@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = lib.optionalString withManpages ''
     # Avoid the use of xmlcatalog to resolve stylesheet for manpages, but set the path directly
     substituteInPlace configure.ac \
-      --replace-fail 'MANPAGE_XSLT=""' 'MANPAGE_XSLT="${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"' \
+      --replace-fail 'MANPAGE_XSLT=""' 'MANPAGE_XSLT="${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl"' \
       --replace-fail 'AS_IF([test x"''${XSLTPROC}" != x""],' 'AS_IF([false],'
   '';
 

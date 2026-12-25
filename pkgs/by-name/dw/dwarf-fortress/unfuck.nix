@@ -12,8 +12,6 @@
   glew,
   openal-soft,
   ncurses,
-  glib,
-  gtk2,
   gtk3,
   libsndfile,
   zlib,
@@ -80,13 +78,16 @@ stdenv.mkDerivation {
       --replace-fail "cmake_minimum_required(VERSION 2.8)" "cmake_minimum_required(VERSION 3.10)"
 
     sed -i "1i #include <cstdint>" g_src/files.h
+  ''
+  # Use GTK 3 like 0.47.05, as upstream did in
+  # https://github.com/svenstaro/dwarf_fortress_unfuck/commit/49223b16c752deec3802a1cc6db887dc0f06b408
+  + lib.optionalString (versionOlder release.unfuckRelease "0.47.05") ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "find_package(GTK2 REQUIRED gtk)" "find_package(PkgConfig REQUIRED)
+    pkg_search_module(GTK REQUIRED gtk+-3.0)" \
+      --replace-fail "\''${GTK2_INCLUDE_DIRS}" "\''${GTK_INCLUDE_DIRS}" \
+      --replace-fail "\''${GTK2_LIBRARIES}" "\''${GTK_LIBRARIES}"
   '';
-
-  # Only needed to find GTK 2, see below.
-  cmakeFlags = lib.optionals (versionOlder release.unfuckRelease "0.47.05") [
-    "-DGTK2_GLIBCONFIG_INCLUDE_DIR=${glib.out}/lib/glib-2.0/include"
-    "-DGTK2_GDKCONFIG_INCLUDE_DIR=${gtk2.out}/lib/gtk-2.0/include"
-  ];
 
   nativeBuildInputs = [
     cmake
@@ -103,18 +104,8 @@ stdenv.mkDerivation {
     libsndfile
     zlib
     libGL
-  ]
-  # switched to gtk3 in 0.47.05
-  ++ (
-    if versionOlder release.unfuckRelease "0.47.05" then
-      [
-        gtk2
-      ]
-    else
-      [
-        gtk3
-      ]
-  );
+    gtk3
+  ];
 
   # Don't strip unused symbols; dfhack hooks into some of them.
   dontStrip = true;

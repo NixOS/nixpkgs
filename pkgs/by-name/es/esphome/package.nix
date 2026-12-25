@@ -20,14 +20,14 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "esphome";
-  version = "2026.11.3";
+  version = "2026.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "esphome";
     tag = finalAttrs.version;
-    hash = "sha256-Dpcwsl1jL5xEO6DbEXox2DvwvWSKWv8MCpuc+yajNoc=";
+    hash = "sha256-lCM/ENlw7ti8j0NgpowTOXdKS6liehWdOk6tz24F6UQ=";
   };
 
   patches = [
@@ -178,15 +178,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "tests/unit_tests/test_platformio_toolchain.py::test_run_platformio_cli_does_not_set_pythonexepath_without_strip"
     "tests/unit_tests/test_platformio_toolchain.py::test_run_platformio_cli_sets_environment_variables"
     "tests/unit_tests/test_platformio_toolchain.py::test_run_platformio_cli_strips_win_long_path_prefix"
-    #  attempts to download a remote asset from github
-    "tests/component_tests/lvgl/test_list_outside_block.py::test_dynamic_widget_creates_correctly"
-    "tests/component_tests/lvgl/test_list_outside_block.py::test_dynamic_widget_type_use_define_is_registered"
-    "tests/component_tests/lvgl/test_list_outside_block.py::test_dynamic_widget_style_use_defines_are_registered"
     # platformio builds; requires networking for dependency resolution
     "tests/integration"
-    # tries to dynamically patch platformio module
-    "tests/unit_tests/test_writer.py"
-    "tests/unit_tests/test_espidf_component.py"
     # depends on yamlrocks, which is not packaged in nixpkgs
     "tests/script/test_sync_dependency_versions.py"
     # expects PYTHONPATH to be set up in a very specific way
@@ -195,6 +188,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "tests/unit_tests/test_main.py::test_upload_using_esptool_arduino_toolchain"
     # we are not always on apple silicon
     "tests/unit_tests/test_platformio_pch_script.py::test_pch_script_gcc10_wrapper_on_apple_silicon"
+    # venv cannot be created
+    "tests/script/test_setup.py::test_environment_ready_against_real_interpreter"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # OSError: No username set in the environment

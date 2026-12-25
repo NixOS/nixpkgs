@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "icalendar-searcher";
-  version = "1.3.0";
+  version = "1.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PyCalendar";
     repo = "icalendar-searcher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FNrc+SQar8vftn2zGtMtQW5Tb9KwELSozt8oO4ogxn0=";
+    hash = "sha256-p43szMDlLYrfg61yIfor3bAKubNj6HPHIlqoF1v2lM8=";
   };
 
   build-system = [

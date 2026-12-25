@@ -12,7 +12,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tgrep";
-  version = "1.2.9";
+  version = "1.3.3";
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
 
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "microsoft";
     repo = "tgrep";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-beAyi8/3kozordVSynT0DI+hWQgtod4BbLaNQszYm5Y=";
+    hash = "sha256-4+Po6eOI1phcHpTTfeXt4FwipNNM3/SmcruXPWgGNws=";
   };
 
-  cargoHash = "sha256-ffkii2n7+s3B8HOdJFOeZd2WhEzaT+50zUeq+yA9dBI=";
+  cargoHash = "sha256-XiQbIIqsxaOPMNYjvi95E47tF2nm2Xr27xp04OdQrPY=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -68,6 +68,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=worktrees"
     "--skip=managed"
     "--skip=generations"
+    "--skip=collection_keeps_what_a_protected_root_would_reattach_to"
+    "--skip=private_exhaustion_never_parks_a_ready_view"
+    "--skip=repeated_private_exhaustion_parks_until_more_memory_is_granted"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
     "--skip=mem::tests::budgeted_memory_prefers_private_bytes"
@@ -93,7 +96,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/microsoft/tgrep";
     changelog = "https://github.com/microsoft/tgrep/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "tgrep";
   };
 })

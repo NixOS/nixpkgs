@@ -24,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "vulners";
-  version = "4.6.1";
+  version = "4.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vulnersCom";
     repo = "api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4Ntv7mTAR2AGyXYDTrwXQfLkLGOrEtshWR+CppI2acg=";
+    hash = "sha256-2KIPpxRYtKHFKia91G/EIcz9/Mu08fTqM6omgyP244U=";
   };
 
   postPatch = ''

@@ -11,7 +11,7 @@
   gobject-introspection,
   vala,
   jansson,
-  docbook_xsl_ns,
+  docbook-xsl-ns,
   gtk-doc,
   boost,
   meson,
@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace data/meson.build \
       --replace-fail "install_dir: join_paths(get_option('localstatedir'), 'lib', 'PackageKit')," "install_dir: join_paths('$out', 'var', 'lib', 'PackageKit'),"
     substituteInPlace client/meson.build \
-      --replace-fail http://docbook.sourceforge.net/release/xsl-ns/current ${docbook_xsl_ns}/share/xml/docbook-xsl-ns
+      --replace-fail http://docbook.sourceforge.net/release/xsl-ns/current ${docbook-xsl-ns}/share/xml/docbook-xsl-ns
 
     # Fix /usr/bin/env python3 not being available.
     patchShebangs tests/runner/setup-test-root.py

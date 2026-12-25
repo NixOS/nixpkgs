@@ -8,16 +8,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "bsky-cli";
-  version = "0.0.82";
+  version = "0.0.83";
 
   src = fetchFromGitHub {
     owner = "mattn";
     repo = "bsky";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2Qtr9Q01ZbjfrZFw8315hDGiX2CmyQ0ru1MhqTvdjVw=";
+    hash = "sha256-l+daIttarFjADdPLKEbo2G/7CSlzdNxaTXMvikAbXd8=";
   };
 
-  vendorHash = "sha256-pICYDE5rpGdyII53Ucxx2u51MG604/yjz9W9xsO3ZLs=";
+  vendorHash = "sha256-DMnuS/kXa856K56LS1H90licFoy6pfiZJzEd7jhkoag=";
 
   buildInputs = [
     libpcap

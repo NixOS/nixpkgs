@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "knxd";
-  version = "0.14.78";
+  version = "0.20.1";
 
   src = fetchFromGitHub {
     owner = "knxd";
     repo = "knxd";
     tag = finalAttrs.version;
-    hash = "sha256-VA7310cQE+8QEFbt+ydOBA44vbTw28TmjWBu06zgxfE=";
+    hash = "sha256-pzvZ0inpRVBallKtotp9viv57JGG+joK+JGXhJBVziw=";
   };
 
   postPatch = ''

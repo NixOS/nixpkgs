@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  rustPackages_1_100,
+  rustPlatform,
   fetchFromGitHub,
   aws-lc,
   cacert,
@@ -11,11 +11,12 @@
   versionCheckHook,
   writableTmpDirAsHomeHook,
   xz,
+  zstd,
 }:
 
-rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "aurelia";
-  version = "0.5.8";
+  version = "0.7.1";
 
   __structuredAttrs = true;
 
@@ -23,7 +24,7 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Drackrath";
     repo = "Aurelia";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I38yMaHmzlpRcjJfTh2a1VUkvvA2Zqfjjs8KiJXvOeU=";
+    hash = "sha256-GJCpr9r+SrD5hQLT8yOxMLg2v8ECw7zzErvtY7USbeA=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -32,9 +33,10 @@ rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     dbus
     xz
+    zstd
   ];
 
-  cargoHash = "sha256-hbOwKdSpLnkVuO/lzW+xvk2r3nFiRejNNQtUbl2FAU4=";
+  cargoHash = "sha256-uB1Ht2D0YVc0+gcKT/npxUioup1R/yeUrZg4/MnI54w=";
 
   nativeCheckInputs = [
     cacert

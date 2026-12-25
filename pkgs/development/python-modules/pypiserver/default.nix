@@ -1,11 +1,15 @@
 {
   lib,
   buildPythonPackage,
-  distutils,
+  defusedxml,
   fetchFromGitHub,
+  hatchling,
+  legacy-cgi,
+  packaging,
   passlib,
   pip,
   pytestCheckHook,
+  pythonAtLeast,
   pythonOlder,
   setuptools,
   twine,
@@ -17,29 +21,26 @@
 
 buildPythonPackage rec {
   pname = "pypiserver";
-  version = "2.4.1";
+  version = "2.4.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pypiserver";
     repo = "pypiserver";
     tag = "v${version}";
-    hash = "sha256-nqoAT3g32srJ0c3sGNFQBznLsnymDPUfL7kcON+BP0k=";
+    hash = "sha256-uVCFk5He8qadiMVPNrJObaeEIG+rS+h/PGrCBYeM6G8=";
   };
 
-  postPatch = ''
-    substituteInPlace setup.py \
-      --replace-fail '"setuptools-git>=0.3",' ""
-  '';
-
   build-system = [
-    setuptools
+    hatchling
   ];
 
   dependencies = [
-    distutils
+    defusedxml
+    packaging
     pip
   ]
+  ++ lib.optionals (pythonAtLeast "3.13") [ legacy-cgi ]
   ++ lib.optionals (pythonOlder "3.12") [ importlib-resources ];
 
   optional-dependencies = {
