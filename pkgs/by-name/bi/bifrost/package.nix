@@ -132,7 +132,10 @@ buildGo127Module (finalAttrs: {
     homepage = "https://github.com/maximhq/bifrost";
     changelog = "https://github.com/maximhq/bifrost/releases/tag/transports/v${version}";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ ManUtopiK ];
+    maintainers = with lib.maintainers; [
+      ManUtopiK
+      Shrub24
+    ];
     mainProgram = "bifrost-http";
     platforms = lib.platforms.linux;
   };
