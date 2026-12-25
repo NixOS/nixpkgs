@@ -35,7 +35,8 @@ buildSphinxPhase() {
 
     for __builder in "${__sphinxBuilders[@]}"; do
         echo "Executing sphinx-build with ${__builder} builder"
-        @sphinxBuild@ -M "${__builder}" "${__sphinxRoot}" ".sphinx/${__builder}" -v
+        __pwd="${PWD}"
+        (cd "${__sphinxRoot}" && @sphinxBuild@ -M "${__builder}" . "${__pwd}/.sphinx/${__builder}" -v)
     done
 
     runHook postBuildSphinx
