@@ -23,7 +23,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ratspeak";
-  version = "2.0.2";
+  version = "2.0.3";
   __structuredAttrs = true;
 
   srcs = [
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       owner = "ratspeak";
       repo = "Ratspeak";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-iu5bXZz7j+Vqe1hGJuXtzYUIf0spkvwjb+LGYoEwfjM=";
+      hash = "sha256-zBttkRJLNSUnaFdYKFhtBOfnFeSDrNyfy3gOBOVeHvw=";
     })
   ]
   # ratspeak-core and the protocol crates are path dependencies resolved from
@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "ratspeak";
 
-  cargoHash = "sha256-YwrV5Z7tJvSUS0iQ5R8uf4i98gAiPu3pgIje7allWRs=";
+  cargoHash = "sha256-MfPOalffc+EQE3fLEB6Hx9be94gVI/HAeRHhGZP8vn0=";
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
