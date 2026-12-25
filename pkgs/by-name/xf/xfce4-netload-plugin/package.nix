@@ -16,14 +16,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-netload-plugin";
-  version = "1.5.0";
+  version = "1.5.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "panel-plugins";
     repo = "xfce4-netload-plugin";
     tag = "xfce4-netload-plugin-${finalAttrs.version}";
-    hash = "sha256-iZnfPCOHg0+eo8ubfIsweH2T/DSLeL2Q+giWK/Vkpko=";
+    hash = "sha256-R6RFjg9nGj14F37r/m8k7LkWlAOFvYp3fcaHhDFoqRY=";
   };
 
   strictDeps = true;
