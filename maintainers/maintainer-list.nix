@@ -33327,6 +33327,11 @@
     github = "yechielw";
     githubId = 41305372;
   };
+  yeetologist = {
+    github = "yeetologist";
+    githubId = 71173561;
+    name = "Bahrul Alam Malindo";
+  };
   yelite = {
     name = "Lite Ye";
     email = "yelite958@gmail.com";
