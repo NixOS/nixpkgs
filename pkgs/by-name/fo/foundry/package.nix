@@ -93,6 +93,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       mitchmindtree
       msanft
       samooyo
+      thesn
     ];
     platforms = lib.platforms.unix;
   };
