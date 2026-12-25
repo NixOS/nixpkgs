@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-cpugraph-plugin";
-  version = "1.3.0";
+  version = "1.3.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "panel-plugins";
     repo = "xfce4-cpugraph-plugin";
     tag = "xfce4-cpugraph-plugin-${finalAttrs.version}";
-    hash = "sha256-IXAoxMzKZhABiiZYhL4UGkzqFNGMJicGQqSIfy2DEfc=";
+    hash = "sha256-b81tnCgj9cIxU5eEm5Zo+pGe/aaSPnwuJ87V/Bq1fNQ=";
   };
 
   strictDeps = true;
