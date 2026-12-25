@@ -93,6 +93,7 @@ let
       "/var/lib"
       "/var/lib/nixos"
       "/etc"
+      "/.rw-etc"
       "/usr"
     ];
     fsNeededForBoot = fs: fs.neededForBoot || elem fs.mountPoint pathsNeededForBoot;
