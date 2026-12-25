@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  fetchpatch,
   python,
   pythonOlder,
   runCommand,
@@ -49,7 +48,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-modern-rest";
-  version = "0.17.0";
+  version = "0.18.0";
   pyproject = true;
 
   disabled = pythonOlder "3.11";
@@ -58,17 +57,8 @@ buildPythonPackage (finalAttrs: {
     owner = "wemake-services";
     repo = "django-modern-rest";
     tag = finalAttrs.version;
-    hash = "sha256-7FaD9gvWE4OWaJq8m8DIVk6I49a6jDjoF5CUjRCyZdA=";
+    hash = "sha256-aYxx7H/ubxPF3KhyhMbGpB7fKCoOEQa5rZq1q+SZNSg=";
   };
-
-  patches = lib.optionals (lib.versionAtLeast django-allauth.version "65.22") [
-    (fetchpatch {
-      name = "django-allauth-65.22-compat.patch";
-      url = "https://github.com/wemake-services/django-modern-rest/commit/be0395cc59697e10eaebea2d1892ea72a34c3b96.patch?full_index=1";
-      includes = [ "dmr/security/allauth/auth.py" ];
-      hash = "sha256-GzZMdmjVIM3kwjqIDeQvnggvDjYuirFzrRgwuzn715k=";
-    })
-  ];
 
   postPatch = ''
     # xmltodict-rs is not packaged in nixpkgs; xmltodict is API-compatible
@@ -158,6 +148,13 @@ buildPythonPackage (finalAttrs: {
     # error message for invalid XML differs between xmltodict (expat) and
     # xmltodict-rs ("unclosed token" vs "unclosed element(s) found")
     "test_negotiation_invalid_xml"
+  ]
+  # Older msgspec versions report a different UTF-8 decoding error.
+  ++ lib.optional (lib.versionOlder msgspec.version "0.23") "test_msgpack_invalid_utf8"
+  # Older Polyfactory versions generate values even when a field has an explicit example.
+  ++ lib.optionals (lib.versionOlder polyfactory.version "3.5") [
+    "test_date_examples_do_not_depend_on_now"
+    "test_field_examples_used_model_example"
   ];
 
   pythonImportsCheck = [ "dmr" ];
