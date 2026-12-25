@@ -5,6 +5,7 @@
   cctools,
   fetchFromGitHub,
   fetchgit,
+  fetchpatch,
   fontconfig,
   gn,
   harfbuzzFull,
@@ -47,6 +48,17 @@ clangStdenv.mkDerivation (finalAttrs: {
     # Skia's build invokes `libtool -static` on Darwin to create `.a` archives.
     cctools.libtool
   ];
+
+  # Clang 22 removed __builtin_ia32_vcvtph2ps256.
+  # Fixed upstream. Remove this patch when updating to m151.
+  patches = lib.optional clangStdenv.hostPlatform.isx86 (fetchpatch {
+    name = "skcms-clang-22.patch";
+    url = "https://skia.googlesource.com/skcms/+/135488419331644e59091ecc73e682299d3937a4%5E%21/?format=TEXT";
+    decode = "base64 -d";
+    stripLen = 1;
+    extraPrefix = "modules/skcms/";
+    hash = "sha256-926sDfvk8Yua63vdF53njzVqhB27o+D8vSuEDLjEWRw=";
+  });
 
   # GCC 15 no longer includes <cstdint> transitively.
   postPatch = ''
