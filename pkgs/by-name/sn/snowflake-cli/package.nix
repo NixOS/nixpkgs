@@ -57,35 +57,38 @@ let
 
         doCheck = false;
       };
+
+      # RuntimeError: There is no active click context
+      # Upstream pins click==8.1.8 and typer==0.17.3, see https://github.com/snowflakedb/snowflake-cli/issues/3175
+      click_8_1 = prev.click.overridePythonAttrs (_old: rec {
+        version = "8.1.8";
+        src = prev.click.src.override {
+          tag = version;
+          hash = "sha256-pAAqf8jZbDfVZUoltwIFpov/1ys6HSYMyw3WV2qcE/M=";
+        };
+      });
+      typer_0_17 = prev.typer.overridePythonAttrs (_old: rec {
+        version = "0.17.3";
+        src = prev.typer.src.override {
+          tag = version;
+          hash = "sha256-ir4RL1Cdq0ENr0ojiJvrdFaZHb4bF8q4rLcKeowliR0=";
+        };
+        # Patches tests that don't exist in 0.17.3
+        postPatch = null;
+        dependencies = with final; [
+          click_8_1
+          rich
+          shellingham
+          typing-extensions
+        ];
+        doCheck = false;
+      });
+      jaraco-text = prev.jaraco-text.override {
+        typer = final.typer_0_17;
+      };
     };
   };
   python3Packages = python'.pkgs;
-
-  # RuntimeError: There is no active click context
-  # Upstream pins click==8.1.8 and typer==0.17.3, see https://github.com/snowflakedb/snowflake-cli/issues/3175
-  click_8_1 = python3Packages.click.overridePythonAttrs (_old: rec {
-    version = "8.1.8";
-    src = python3Packages.click.src.override {
-      tag = version;
-      hash = "sha256-pAAqf8jZbDfVZUoltwIFpov/1ys6HSYMyw3WV2qcE/M=";
-    };
-  });
-  typer_0_17 = python3Packages.typer.overridePythonAttrs (_old: rec {
-    version = "0.17.3";
-    src = python3Packages.typer.src.override {
-      tag = version;
-      hash = "sha256-ir4RL1Cdq0ENr0ojiJvrdFaZHb4bF8q4rLcKeowliR0=";
-    };
-    # Patches tests that don't exist in 0.17.3
-    postPatch = null;
-    dependencies = with python3Packages; [
-      click_8_1
-      rich
-      shellingham
-      typing-extensions
-    ];
-    doCheck = false;
-  });
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "snowflake-cli";
@@ -146,6 +149,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   pytestFlags = [
+    "-oparametrize_long_str_id_strategy=legacy"
     "--snapshot-warn-unused"
     # Upstream sets `--maxfail=10`, hiding most failures
     "--maxfail=0"
