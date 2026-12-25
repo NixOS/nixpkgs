@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tuya-device-handlers";
-  version = "2026.12.2";
+  version = "2027.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "tuya-device-handlers";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-p4SdI2rbrh+nZhEtrLi2i9NFkb4SssLXqW5Y7xoTa2w=";
+    hash = "sha256-0PVvJzPfSmx3ed4C5GWWQeO+lDlM8nk1v434f7ZCZ20=";
   };
 
   postPatch = ''
