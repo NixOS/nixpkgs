@@ -3,7 +3,6 @@
   buildDotnetModule,
   dotnetCorePackages,
   fetchFromGitHub,
-  nix-update-script,
 }:
 
 buildDotnetModule (finalAttrs: {
