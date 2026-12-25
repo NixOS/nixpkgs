@@ -129,6 +129,14 @@ stdenv.mkDerivation (
     env.pnpm_config_verify_deps_before_run = "false";
 
     preBuild = ''
+      # T3 Connect needs the public cloud config (relay URL, Clerk keys) baked
+      # into the bundle at build time. Upstream reads it from .env and ships the
+      # production values in .env.example for source builds, so copy it into
+      # place. Without this, `t3 up --connect` fails with
+      # "T3 Connect is unavailable in this build".
+      # https://github.com/NixOS/nixpkgs/issues/606952
+      cp .env.example .env
+
       node scripts/update-release-package-versions.ts ${finalAttrs.version}
 
       # pnpmConfigHook only patches root node_modules. Workspace shims must also
