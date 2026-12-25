@@ -30,7 +30,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gram";
-  version = "3.7.0";
+  version = "3.8.1";
 
   outputs = [
     "out"
@@ -46,10 +46,41 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "GramEditor";
     repo = "gram";
     tag = finalAttrs.version;
-    hash = "sha256-nTVZjN/JJEaFHwIodyhagpl3HM+qyfM3V8jMaUvKcso=";
+    hash = "sha256-Tl8W6MCC6rew9nGRvifBDkgLec5DgwhgCdsD69SGizM=";
   };
 
-  cargoHash = "sha256-mOag/m1RqJGGdGgVpBYyg46A2ymLQrFsfIrwaBp84ik=";
+  cargoLock.lockFile = ./Cargo.lock;
+  cargoLock.outputHashes = {
+    "async-pipe-0.1.3" = "sha256-g120X88HGT8P6GNCrzpS5SutALx5H+45Sf4iSSxzctE=";
+    "async-task-4.7.1" = "sha256-Hwf3AHNZO7Dg04nUymF+Sc9SxkO0HY8hTFRMK7dSsTM=";
+    "calloop-0.14.3" = "sha256-5lWGGm6Wehf3RNFnhll0hMlUCXeVFHeoyHN4pbMS9zQ=";
+    "cosmic-text-0.19.0" = "sha256-1CA6i1HCk403aDe8afNa0mbp21a4SVkj8RdeOlXAIvY=";
+    "dap-types-0.0.1" = "sha256-H8QwXMcq5CH8qjzNw1eXQhNhPet+662kmn5LomIBzGo=";
+    "lsp-types-0.95.1" = "sha256-pYWWVOhY6yO2OSwwgSU9JHs7ofYwGev9GmFlhDZdkbw=";
+    "notify-9.0.0-rc.6" = "sha256-02MJHdfR6S6AZsGZR67MS2kGhtsmmQdtRwbUcgnud8Y=";
+    "pet-0.1.0" = "sha256-sLhWf3/HG082di0+leToXTfcEtpy+rM6Mtr7JdYNyeg=";
+    "rav1d-1.1.1" = "sha256-r9gBB4dhmjI/psHLMyEuk6Ye16IOdH5BJg0k9OrMkdI=";
+    "tree-sitter-cpp-0.23.4" = "sha256-x3gDJ7/lukdOwfRFKrHZqV2zZ3Buqel5GcfbFnxStLU=";
+    "tree-sitter-erlang-0.21.0" = "sha256-K4ytlHKE5YW8gu1YvXVv9bKrpU6o0I7NNP0kXcV4mSk=";
+    "tree-sitter-git-rebase-0.1.0" = "sha256-EV/Ecfzu3jZ5BQynRxn8NJ+lfi9i5ixs+u1e72uZBJA=";
+    "tree-sitter-gitcommit-0.0.1" = "sha256-Z1BDWFXve4lRa6cTQyVHAfVo2ZFhcxKdRYpyWqbU4lY=";
+    "tree-sitter-gleam-1.0.0" = "sha256-On7dNd5YpUvIZ+2BatLjdzurAavFSw+SxRjSf0Sr0Xw=";
+    "tree-sitter-gomod-1.1.1" = "sha256-OfhV3lxdyIhA3XZYbafEtdOsQsTCSSCBrN3WbzSVg0g=";
+    "tree-sitter-gowork-0.0.1" = "sha256-WRMgGjOlJ+bT/YnSBeSLRTLlltA5WwTvV0Ow/949+BE=";
+    "tree-sitter-heex-0.9.0" = "sha256-1p2drpkA+5o+WSH5cv+zPVx30lNhQ9bqX5JHA0YSS2Y=";
+    "tree-sitter-lua-0.5.0" = "sha256-VzaaN5pj7jMAb/u1fyyH6XmLI+yJpsTlkwpLReTlFNY=";
+    "tree-sitter-md-0.5.3" = "sha256-WUVN7+lzDI+VC5PuJjhHiS4JpVr1x0Ic30i2tVrI6W8=";
+    "tree-sitter-nix-0.3.0" = "sha256-cSiBd0XkSR8l1CF2vkThWUtMxqATwuxCNO5oy2kyOZY=";
+    "tree-sitter-odin-1.3.0" = "sha256-aPeaGERAP1Fav2QAjZy1zXciCuUTQYrsqXaSQsYG0oU=";
+    "tree-sitter-roto-0.1.0" = "sha256-gZRvPCUcNOP4TCMOKdiKkfSHbyzo2FrQ5WOGGehyqc4=";
+    "tree-sitter-scheme-0.24.7-1" = "sha256-aFonUd15PJkQmz5lDJthtd1rU+8OXNknHDlgqH2s+OA=";
+    "tree-sitter-sequel-0.3.11" = "sha256-VP9W8X+S51oEAc2MMl5ALf7aglYZ2Ai38MGSo/FOL98=";
+    "tree-sitter-typescript-0.23.2" = "sha256-Hjtr5QpetJrrs1EL2QH24uc1erJLUHQGQfDUbjkmF9M=";
+    "tree-sitter-yaml-0.6.1" = "sha256-95u/bq74SiUHW8lVp3RpanmYS/lyVPW0Inn8gR7N3IQ=";
+    "tree-sitter-zig-1.1.2" = "sha256-T9Q6EhJ20tH5v1fUlnNA3UcdX52DMZE/PQjPWQtcHw0=";
+    "xim-ctext-0.3.0" = "sha256-pRT4Sz1JU9ros47/7pmIW9kosWOGMOItcnNd+VrvnpE=";
+    "zed-reqwest-0.12.15-zed" = "sha256-mO7cT3c5a3s3D3yv8B7E961ffuqHxnhn9+Y+CGk9Rxo=";
+  };
 
   __structuredAttrs = true;
 
