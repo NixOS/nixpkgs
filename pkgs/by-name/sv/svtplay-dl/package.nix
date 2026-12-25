@@ -23,7 +23,7 @@ let
     requests-mock
     ;
 
-  version = "4.211";
+  version = "4.223";
 
 in
 
@@ -36,7 +36,7 @@ buildPythonApplication {
     owner = "spaam";
     repo = "svtplay-dl";
     tag = version;
-    hash = "sha256-6doZQN4hXlK/TLSY0VekGwNrZ9WVFOrEYxjxbnariXc=";
+    hash = "sha256-MEVElQqYmHUbufM+MvbTNJqV899qIMT2t8BxehlPNlo=";
   };
 
   build-system = [ setuptools ];
