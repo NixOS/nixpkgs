@@ -50,7 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
     mecab
     kytea
     libstemmer
-    msgpack-c
   ]
   ++ lib.optionals lz4Support [
     lz4
@@ -61,6 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals suggestSupport [
     zeromq
     libevent
+  ];
+
+  propagatedBuildInputs = [
+    msgpack-c
   ];
 
   env.NIX_CFLAGS_COMPILE = lib.optionalString zlibSupport "-I${zlib.dev}/include";
@@ -75,7 +78,10 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (postgresqlPackages) pgroonga;
     pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [ "groonga" ];
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+      nativeBuildInputs = [ pkg-config ];
     };
   };
 
@@ -93,5 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
       Groonga is an open-source fulltext search engine and column store.
       It lets you write high-performance applications that requires fulltext search.
     '';
+    pkgConfigModules = [ "groonga" ];
+    cmakeConfigModules = [ "Groonga" ];
   };
 })

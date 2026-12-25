@@ -11,13 +11,13 @@ buildGoModule rec {
   '';
 
   pname = "script_exporter";
-  version = "3.3.1";
+  version = "3.3.2";
 
   src = fetchFromGitHub {
     owner = "ricoberger";
     repo = "script_exporter";
     rev = "v${version}";
-    hash = "sha256-tVjwOuaRv3zk7r9UFKdKmcnfaq7YtRVt4pSZt2NAhvI=";
+    hash = "sha256-wMEYDDCDTv7jQfEtShf+11vpeX14LE9GmuBjLbr8Tec=";
   };
 
   postPatch = ''
