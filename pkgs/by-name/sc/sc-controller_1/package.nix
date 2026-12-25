@@ -2,6 +2,7 @@
   lib,
   python3Packages,
   fetchFromGitHub,
+  nix-update-script,
   wrapGAppsHook4,
   gettext,
   gtk4,
@@ -108,6 +109,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   # Python project is called sccontroller
   dontCheckPythonMetadata = true;
+
+  # Ignore upstream's automatic pre-releases
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^v(1\\.[0-9.]+)$" ]; };
 
   meta = {
     homepage = "https://github.com/C0rn3j/sc-controller";
