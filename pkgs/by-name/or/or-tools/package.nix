@@ -59,6 +59,7 @@ let
   };
   pybind11-protobuf' = callPackage ./pybind11-protobuf.nix {
     inherit (python3.pkgs) buildPythonPackage;
+    protobuf = protobuf';
     pybind11 = pybind11';
   };
   # re2 must also use the same abseil version, else these two versions will conflict during linking
