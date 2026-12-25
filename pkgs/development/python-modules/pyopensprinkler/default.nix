@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "pyopensprinkler";
-  version = "0.7.22";
+  version = "0.7.23";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "vinteo";
     repo = "py-opensprinkler";
     rev = version;
-    hash = "sha256-jH/zZJxKdSFWlYDyLjI2UZFKx5WebNqWgnk2JeS1D0Y=";
+    hash = "sha256-VzSShZ1NdnMJ+NmOKf01YCjuYZbb5vtYPuvjPi3yC4w=";
   };
 
   build-system = [ setuptools ];
