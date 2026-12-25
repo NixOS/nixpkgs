@@ -3,6 +3,9 @@
   buildPythonPackage,
   fetchFromGitHub,
 
+  # build-system
+  setuptools,
+
   # propagates
   paypalhttp,
 
@@ -14,7 +17,7 @@
 buildPythonPackage rec {
   pname = "paypal-checkout-serversdk";
   version = "1.0.1";
-  format = "setuptools";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "paypal";
@@ -26,9 +29,14 @@ buildPythonPackage rec {
   postPatch = ''
     # outdated python2 samples
     rm -rf sample
+
+    substituteInPlace setup.py \
+      --replace-fail "1.0.0" "${version}"
   '';
 
-  propagatedBuildInputs = [ paypalhttp ];
+  build-system = [ setuptools ];
+
+  dependencies = [ paypalhttp ];
 
   nativeCheckInputs = [
     pytestCheckHook
