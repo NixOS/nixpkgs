@@ -5,9 +5,9 @@
   fetchurl,
   fetchpatch,
   findXMLCatalogs,
-  writeScriptBin,
+  writeShellScriptBin,
   ruby,
-  bash,
+  perl,
   withManOptDedupPatch ? false,
 }:
 
@@ -69,10 +69,22 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $dst $out/share/xml/docbook-xsl
   '';
 
-  passthru.dbtoepub = writeScriptBin "dbtoepub" ''
-    #!${bash}/bin/bash
-    exec -a dbtoepub ${ruby}/bin/ruby ${finalAttrs.finalPackage}/share/xml/docbook-xsl-nons/epub/bin/dbtoepub "$@"
+  preFixup = ''
+    # Don't pull in large dependencies for scripts, but also don't leave them impurely executable
+    # Requires ruby, included in passthru instead
+    chmod a-x $out/share/xml/docbook-xsl-nons/epub/bin/dbtoepub
+    # Requires perl, included in passthru instead
+    chmod a-x $out/share/xml/docbook-xsl-nons/fo/pdf2index
   '';
+
+  passthru = {
+    dbtoepub = writeShellScriptBin "dbtoepub" ''
+      exec -a dbtoepub ${lib.getExe ruby} ${finalAttrs.finalPackage}/share/xml/docbook-xsl-nons/epub/bin/dbtoepub "$@"
+    '';
+    pdf2index = writeShellScriptBin "pdf2index" ''
+      exec -a pdf2index ${lib.getExe perl} ${finalAttrs.finalPackage}/share/xml/docbook-xsl-nons/fo/pdf2index "$@"
+    '';
+  };
 
   __structuredAttrs = true;
 
