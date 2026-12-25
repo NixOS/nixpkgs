@@ -27,6 +27,7 @@
   libxml2,
   readline,
   udevCheckHook,
+  testers,
   enablePython ? true,
   enableLdap ? true,
   enableSystemd ? true,
@@ -198,6 +199,7 @@ stdenv.mkDerivation (finalAttrs: {
     nfs3-simple = nixosTests.nfs3.simple;
     nfs4-simple = nixosTests.nfs4.simple;
     nfs4-kerberos = nixosTests.nfs4.kerberos;
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   passthru.updateScript = ./update.sh;
@@ -218,5 +220,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     maintainers = [ lib.maintainers.dotlambda ];
+    pkgConfigModules = [ "libnfsidmap" ];
   };
 })
