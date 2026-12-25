@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "numr";
-  version = "0.9.3";
+  version = "0.11.2";
 
   src = fetchFromGitHub {
     owner = "nasedkinpv";
     repo = "numr";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-jpHkKqALN85rbSswU1/nRUi064VKkbbDoNoeyXOhTWU=";
+    hash = "sha256-ZLlXWSdhtVvOzBLMG0lI+miMGMfin4BQIlo0ngwe2x4=";
   };
 
-  cargoHash = "sha256-x0frzDiD2kr0geNOZagc1n7bs0UH6StG1Va0Q5EQFl4=";
+  cargoHash = "sha256-jRrGJSpSV87eXrAGXDmeA2+PCbUOCWWMeZ7NvV2IAc0=";
 
   checkFlags = [
     # Skip tests that require network access

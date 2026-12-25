@@ -23,13 +23,13 @@ let
 in
 stdenvNoCC.mkDerivation rec {
   pname = "linux-firmware";
-  version = "20261124";
+  version = "20261224";
 
   src = fetchFromGitLab {
     owner = "kernel-firmware";
     repo = "linux-firmware";
     tag = version;
-    hash = "sha256-7iWet8RejUgm9L2oiZkUiWoW7NvtKZ+fBaVDFgGLcnM=";
+    hash = "sha256-9gM0yfAMj8i7BuGeY2GWcy0i/WOvCu6ZMxX2Od1E0v8=";
   };
 
   postUnpack = ''

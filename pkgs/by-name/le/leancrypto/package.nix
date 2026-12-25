@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  buildPackages,
   fetchFromGitHub,
   fetchpatch,
   meson,
@@ -65,6 +66,11 @@ stdenv.mkDerivation rec {
   ];
 
   strictDeps = true;
+
+  # meson needs a build platform compiler for the FIPS integrity hasher
+  depsBuildBuild = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+    buildPackages.stdenv.cc
+  ];
 
   nativeBuildInputs = [
     meson

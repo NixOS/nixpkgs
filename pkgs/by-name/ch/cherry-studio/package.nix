@@ -48,13 +48,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cherry-studio";
-  version = "2.2.8";
+  version = "2.2.9";
 
   src = fetchFromGitHub {
     owner = "CherryHQ";
     repo = "cherry-studio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CmmhE0iEkm9VPpRzZLsskEgxCW0rcpWloyOf9q9q3Js=";
+    hash = "sha256-VeHH4Kt7OUd5WsGfzpdxy9/efixqNMm5DhmebXpncdo=";
   };
 
   patches = [
