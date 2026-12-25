@@ -59,6 +59,11 @@
           useDHCP = false;
           firewall.enable = false;
 
+          vlans."eth2.100" = {
+            id = 100;
+            interface = "eth2";
+          };
+
           interfaces."eth1" = {
             ipv4.addresses = lib.mkForce [
               {
@@ -96,6 +101,7 @@
             hello-interval = 1;
             type = "wired";
           };
+          interfaces."eth2.100".type = "wired";
           extraConfig = ''
             local-port-readwrite 33123
 
@@ -195,6 +201,8 @@
 
     local_router.wait_for_unit("babeld.service")
     remote_router.wait_for_unit("babeld.service")
+
+    local_router.wait_until_succeeds("grep -qx 0 /proc/sys/net/ipv4/conf/eth2.100/rp_filter")
 
     local_router.wait_until_succeeds("ip route get 192.168.30.1")
     local_router.wait_until_succeeds("ip route get 2001:db8:30::1")
