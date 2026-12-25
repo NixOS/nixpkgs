@@ -1,6 +1,5 @@
 {
   lib,
-  nix-update-script,
   buildGoModule,
   fetchFromGitHub,
   testers,
@@ -29,7 +28,7 @@ buildGoModule (finalAttrs: {
   ];
 
   passthru = {
-    updateScript = nix-update-script { };
+    updateScript = ./update.sh;
     tests.version = testers.testVersion {
       package = mautrix-whatsapp;
       version = "v${finalAttrs.version}";

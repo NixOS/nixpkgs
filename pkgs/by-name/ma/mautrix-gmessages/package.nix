@@ -2,7 +2,6 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  nix-update-script,
   testers,
   mautrix-gmessages,
 }:
@@ -31,7 +30,7 @@ buildGoModule (finalAttrs: {
   doCheck = true;
 
   passthru = {
-    updateScript = nix-update-script { };
+    updateScript = ./update.sh;
     tests.version = testers.testVersion {
       package = mautrix-gmessages;
       version = "v${finalAttrs.version}";

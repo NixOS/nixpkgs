@@ -1,7 +1,6 @@
 {
   buildGoModule,
   fetchFromGitHub,
-  nix-update-script,
   lib,
   nixosTests,
   testers,
@@ -47,7 +46,7 @@ buildGoModule (finalAttrs: {
       };
     };
 
-    updateScript = nix-update-script { };
+    updateScript = ./update.sh;
   };
 
   meta = {
