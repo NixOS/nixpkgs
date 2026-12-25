@@ -21,13 +21,13 @@
 
 buildPythonPackage rec {
   pname = "aiohttp-client-cache";
-  version = "0.15.0";
+  version = "0.15.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "aiohttp_client_cache";
     inherit version;
-    hash = "sha256-Jk+n1pvNsuT+mZTn9Bq17sfLuipfXiYNRE0AL5Ym43Q=";
+    hash = "sha256-pPqO4DmYnmYIQMrKHKINxdqiqf7h+Jp0TQetK0x6muM=";
   };
 
   build-system = [ hatchling ];

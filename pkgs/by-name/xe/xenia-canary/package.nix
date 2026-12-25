@@ -33,14 +33,14 @@ let
 in
 llvmPackages_20.stdenv.mkDerivation {
   pname = "xenia-canary";
-  version = "0-unstable-2026-12-06";
+  version = "0-unstable-2026-12-23";
 
   src = fetchFromGitHub {
     owner = "xenia-canary";
     repo = "xenia-canary";
     fetchSubmodules = true;
-    rev = "47c5fe5dc793e91ad6dc0f319a50705bae994b6b";
-    hash = "sha256-fEp1ukJljVQwpzUcsr/soZfFgW4ANbCOeaXfoe4hpIs=";
+    rev = "96f18284bd913999dd51bd12db318ec7463eb1f1";
+    hash = "sha256-Obn2bjLeJJY47pc/ItxrnlhdLG5RgY5FcPFnQGbmy4E=";
   };
 
   dontConfigure = true;

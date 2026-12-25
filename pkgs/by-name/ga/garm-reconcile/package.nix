@@ -9,17 +9,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "garm-reconcile";
-  version = "0.1.0";
+  version = "0.2.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "katexochen";
     repo = "garm-reconcile";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-l9qrfIZvLsNENJNAAYy7iUcdHtwsGDNyPAqL2qzg/Ng=";
+    hash = "sha256-LM4RqidfZRKm+VljrDQZNLAbxt45EkDc2r4B/x3DJIQ=";
   };
 
-  vendorHash = "sha256-BSVasuE8ugpdKkNoLoQ+f0dtTBon0IKtRIp9Ua0Geto=";
+  vendorHash = "sha256-SY6weuvUMpeu00vs0yDFnh+RiP9Ob2/yr+VbTf1iFk0=";
 
   ldflags = [ "-s" ];
 
