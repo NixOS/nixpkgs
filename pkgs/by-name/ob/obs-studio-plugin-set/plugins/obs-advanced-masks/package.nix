@@ -42,6 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_JSON" "${nlohmann_json.src}")
   ];
 
+  # nlohmann_json uses char_traits<unsigned char>, which is deprecated in libc++
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+
   dontWrapQtApps = true;
 
   passthru.updateScript = nix-update-script { };
