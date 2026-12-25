@@ -31,6 +31,12 @@ let
 
         strictDeps = true;
 
+        configurePhase = ''
+          # Merge optionalPermissions with permissions
+          ${jq}/bin/jq -c '.permissions=.permissions + .optionalPermissions | del(.optionalPermissions)' manifest.json > merged.json
+          mv merged.json manifest.json
+        '';
+
         installPhase = ''
           runHook preInstall
 
