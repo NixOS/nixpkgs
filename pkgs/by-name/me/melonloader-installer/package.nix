@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildDotnetModule,
   fetchFromGitHub,
   copyDesktopItems,
@@ -42,7 +43,7 @@ buildDotnetModule (finalAttrs: {
   nativeBuildInputs = [ copyDesktopItems ];
 
   postInstall = ''
-    install -Dm644 Resources/ML_Icon.png $out/share/icons/MelonLoader.Installer.Linux.png
+    install -Dm644 Resources/ML_Icon.png $out/share/icons/${finalAttrs.meta.mainProgram}.png
   '';
 
   desktopItems = [
@@ -67,7 +68,14 @@ buildDotnetModule (finalAttrs: {
     changelog = "https://github.com/LavaGang/MelonLoader.Installer/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ WillemToorenburgh ];
-    mainProgram = "MelonLoader.Installer.Linux";
-    platforms = [ "x86_64-linux" ];
+    mainProgram =
+      if stdenv.hostPlatform.isAarch64 then
+        "MelonLoader.Installer.Linux.arm64"
+      else
+        "MelonLoader.Installer.Linux";
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
   };
 })
