@@ -10,10 +10,9 @@
 
 {
   bash,
-  brotli,
+  config,
   buildGoModule,
   coreutils,
-  forgejo,
   git,
   gzip,
   lib,
@@ -22,8 +21,6 @@
   nixosTests,
   openssh,
   sqliteSupport ? true,
-  lndir,
-  runCommand,
   stdenv,
   fetchFromCodeberg,
   fetchpatch,
@@ -31,7 +28,14 @@
   writableTmpDirAsHomeHook,
 }:
 
-let
+buildGoModule (finalAttrs: {
+  pname = "forgejo" + lib.optionalString lts "-lts";
+
+  inherit version vendorHash npmDepsHash;
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromCodeberg {
     owner = "forgejo";
     repo = "forgejo";
@@ -40,7 +44,13 @@ let
 
   frontend = buildNpmPackage {
     pname = "forgejo-frontend";
-    inherit src version npmDepsHash;
+
+    inherit (finalAttrs)
+      src
+      version
+      npmDepsHash
+      patches
+      ;
 
     buildPhase = ''
       ./node_modules/.bin/webpack
@@ -52,15 +62,6 @@ let
       cp -R ./public $out/
     '';
   };
-in
-buildGoModule rec {
-  pname = "forgejo" + lib.optionalString lts "-lts";
-
-  inherit
-    version
-    src
-    vendorHash
-    ;
 
   subPackages = [
     "."
@@ -108,12 +109,12 @@ buildGoModule rec {
   ldflags = [
     "-s"
     "-w"
-    "-X main.Version=${version}"
-    "-X 'main.Tags=${lib.concatStringsSep " " tags}'"
+    "-X main.Version=${finalAttrs.version}"
+    "-X 'main.Tags=${lib.concatStringsSep " " finalAttrs.tags}'"
   ];
 
   preConfigure = ''
-    export ldflags+=" -X main.ForgejoVersion=$(GITEA_VERSION=${version} make show-version-api)"
+    export ldflags+=" -X main.ForgejoVersion=$(GITEA_VERSION=${finalAttrs.version} make show-version-api)"
   '';
 
   # expose and use the GO_TEST_PACKAGES var from the Makefile
@@ -142,7 +143,7 @@ buildGoModule rec {
   # created just in time by the test suite. Patching the source of
   # the hooks after go build but before go test is oddly enough
   # the least invasive hack to have those tests pass.
-  + lib.optionalString (lib.versionAtLeast version "16") ''
+  + lib.optionalString (lib.versionAtLeast finalAttrs.version "16") ''
     substituteInPlace modules/git/hook_generate.go \
       --replace-fail "#!/usr/bin/env" "#!${lib.getExe' coreutils "env"}"
   '';
@@ -154,7 +155,7 @@ buildGoModule rec {
         "TestCaptcha" # requires network: hcaptcha.com
         "TestDNSUpdate" # requires network: release.forgejo.org
       ]
-      ++ lib.optionals (lib.versionAtLeast version "16") [
+      ++ lib.optionals (lib.versionAtLeast finalAttrs.version "16") [
         "TestMigrateRepository" # requires network: codeberg.org
       ]
       ++ [
@@ -162,7 +163,7 @@ buildGoModule rec {
         "TestURLAllowedSSH/Pushmirror_URL" # requires network git.gay (DNS)
         "TestBleveDeleteIssue" # Known Flake-y https://github.com/NixOS/nixpkgs/issues/509878
       ]
-      ++ lib.optionals (lib.versionAtLeast version "17") [
+      ++ lib.optionals (lib.versionAtLeast finalAttrs.version "17") [
         "TestActivityPubMatchesList" # requires local network, which is not available in sandbox
       ];
     in
@@ -174,7 +175,7 @@ buildGoModule rec {
 
   postInstall = ''
     mkdir $data
-    cp -R ./{templates,options} ${frontend}/public $data
+    cp -R ./{templates,options} ${finalAttrs.frontend}/public $data
     mkdir -p $out
     cp -R ./options/locale $out/locale
     wrapProgram $out/bin/forgejo \
@@ -196,44 +197,27 @@ buildGoModule rec {
   );
 
   passthru = {
-    # allow nix-update to handle npmDepsHash
-    inherit (frontend) npmDeps;
-
-    data-compressed =
-      runCommand "forgejo-data-compressed"
-        {
-          nativeBuildInputs = [
-            brotli
-            lndir
-          ];
-        }
-        ''
-          mkdir $out
-          lndir ${forgejo.data}/ $out/
-
-          # Create static gzip and brotli files
-          find -L $out -type f -regextype posix-extended -iregex '.*\.(css|html|js|svg|ttf|txt)' \
-            -exec gzip --best --keep --force {} ';' \
-            -exec brotli --best --keep --no-copy-stat {} ';'
-        '';
-
     tests = if lts then nixosTests.forgejo-lts else nixosTests.forgejo;
 
     updateScript = nix-update-script {
       extraArgs = nixUpdateExtraArgs ++ [
         "--version-regex"
-        "v(${lib.versions.major version}\\.[0-9.]+)"
+        "v(${lib.versions.major finalAttrs.version}\\.[0-9.]+)"
+        "--subpackage=frontend"
       ];
     };
+  }
+  // lib.optionalAttrs config.allowAliases {
+    data-compressed = throw "'forgejo.data-compressed' has been removed"; # Added 2026-12-18
   };
 
   meta = {
     description = "Self-hosted lightweight software forge";
     homepage = "https://forgejo.org";
-    changelog = "https://codeberg.org/forgejo/forgejo/releases/tag/v${version}";
+    changelog = "https://codeberg.org/forgejo/forgejo/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Plus;
     teams = [ lib.teams.forgejo ];
     broken = stdenv.hostPlatform.isDarwin;
     mainProgram = "forgejo";
   };
-}
+})
