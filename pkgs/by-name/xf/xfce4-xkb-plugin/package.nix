@@ -22,14 +22,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-xkb-plugin";
-  version = "0.9.0";
+  version = "0.9.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "panel-plugins";
     repo = "xfce4-xkb-plugin";
     tag = "xfce4-xkb-plugin-${finalAttrs.version}";
-    hash = "sha256-yLlUKp7X8bylJs7ioQJ36mfqFlsiZXOgFXa0ZP7AG1E=";
+    hash = "sha256-QEDKQGSi7KeWSM5nvJnoDEfXOe4Ej6Cj959/7P57jCo=";
   };
 
   strictDeps = true;
