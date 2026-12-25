@@ -20,7 +20,11 @@ buildGoModule (finalAttrs: {
     fetchSubmodules = true;
   };
 
-  vendorHash = "sha256-N2noQXRV9Vewie4PiWkjDeX6U2+kF1kQ9L10kZ5X/LI=";
+  vendorHash = "sha256-NRtwjUoS1+aCKKw+D4gYOumb9ufVfzkdOwsVVYO5+dw=";
+
+  patches = [
+    ./cilium.patch
+  ];
 
   proxyVendor = true;
 
