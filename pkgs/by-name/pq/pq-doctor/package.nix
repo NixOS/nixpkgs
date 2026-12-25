@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pq-doctor";
-  version = "0.57.0";
+  version = "0.58.0";
 
   src = fetchFromGitHub {
     owner = "fakiolinho";
     repo = "pq-doctor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RtC4FZZYJFj4YlCU5hguZtkr98awOYBOkDMe2Tki7dc=";
+    hash = "sha256-8PBvJxxIaxlGDodS3EqK4nLNBWhooiDv8PwWhi4DNL8=";
   };
 
-  cargoHash = "sha256-LttB/T3hDu/nvFo5XWI0Bc2ZZ02eky6Wbmzv2D25Suc=";
+  cargoHash = "sha256-mtIOcYua/d2BrrfsShoo7IwbfXqfGtmWkmFI9BandLI=";
 
   __structuredAttrs = true;
 
