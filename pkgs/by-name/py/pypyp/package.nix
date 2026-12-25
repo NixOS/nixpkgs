@@ -12,7 +12,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "pyp";
+  pname = "pypyp";
   version = "1.3.0";
   pyproject = true;
 
