@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/vibe/cli-rust";
 
-  cargoHash = "sha256-pfmkeQnKLT1oNUpX3vuro0Q8ONPMzFVS5FNspbnl7V8=";
+  cargoHash = "sha256-Yfvq74Xeda08jp0lTEZfbfipb3YXAJQPI5pisFSuQCg=";
 
   nativeBuildInputs = [
     pkg-config
