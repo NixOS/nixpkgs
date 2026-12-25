@@ -45,7 +45,14 @@ stdenv.mkDerivation (finalAttrs: {
     "-DFREEGLUT_BUILD_DEMOS:BOOL=OFF"
   ];
 
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
 
   meta = {
     description = "Create and manage windows containing OpenGL contexts";
@@ -60,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://freeglut.sourceforge.net/";
     license = lib.licenses.mit;
     pkgConfigModules = [ "glut" ];
+    cmakeConfigModules = [ "FreeGLUT" ];
     platforms = lib.platforms.all;
     maintainers = [ lib.maintainers.bjornfor ];
   };
