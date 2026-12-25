@@ -19236,6 +19236,8 @@ self: super: with self; {
 
   secp256k1 = callPackage ../development/python-modules/secp256k1 { inherit (pkgs) secp256k1; };
 
+  secretspec = callPackage ../development/python-modules/secretspec { };
+
   secretstorage = callPackage ../development/python-modules/secretstorage { };
 
   sectools = callPackage ../development/python-modules/sectools { };
