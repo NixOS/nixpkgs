@@ -19,7 +19,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bluebuild";
-  version = "0.9.42";
+  version = "0.9.44";
 
   __structuredAttrs = true;
 
@@ -27,10 +27,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "blue-build";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aak/kKlTuv+SMU63s7okejvdCH+aIOHTE2798wTT46s=";
+    hash = "sha256-kAxnRoKIuLZURi2Vkv9ZBkR8vs5DmBpPkjprcuBaToo=";
   };
 
-  cargoHash = "sha256-TSkPhKPnduaOPOyqdxCvaLO+TSAwsyJROaSqO4gF0tM=";
+  cargoHash = "sha256-ekKhmUIcfIv8eKZQwmDy7CjJ2Qp/RvAh/jLm5JZmALk=";
 
   buildFeatures = [ "v1_0_0" ];
 
