@@ -15,7 +15,7 @@
   util-linux,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "handheld-daemon";
+  pname = "hhd";
   version = "4.1.12";
   pyproject = true;
 
