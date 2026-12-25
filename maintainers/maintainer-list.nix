@@ -6388,6 +6388,12 @@
     github = "cvengler";
     githubId = 12272949;
   };
+  cwelik67 = {
+    email = "cwel67@muse.ai";
+    github = "cwelik67";
+    githubId = 373343801;
+    name = "cwel";
+  };
   cwoac = {
     email = "oliver@codersoffortune.net";
     github = "cwoac";
