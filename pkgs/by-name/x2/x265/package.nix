@@ -3,7 +3,6 @@
   gccStdenv,
   stdenv,
   fetchFromGitHub,
-  fetchpatch2,
   cmake,
   nasm,
   testers,
@@ -36,7 +35,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "x265";
-  version = "4.3";
+  version = "4.4";
 
   outputs = [
     "out"
@@ -47,25 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Multicorewareinc";
     repo = "x265";
     tag = finalAttrs.version;
-    hash = "sha256-3bBggPwHwMNx3Dkfq6QcgITrYir5+rKiKduXoZUVi18=";
+    hash = "sha256-UkmBCAD3pixSTPEqqAEAZJxqzhps8ymwsL40OyI93+A=";
   };
-
-  patches = [
-    ./darwin-__rdtsc.patch
-    # fix compilation with gcc15
-    # https://bitbucket.org/multicoreware/x265_git/pull-requests/36
-    ./gcc15-fixes.patch
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [
-    # fix build on loongarch64-linux
-    # https://github.com/Multicorewareinc/x265/pull/941
-    (fetchpatch2 {
-      url = "https://github.com/Multicorewareinc/x265/commit/af35fda1b45bd575b713aef979eed9352e7be1ec.patch?full_index=1";
-      stripLen = 2;
-      extraPrefix = "";
-      hash = "sha256-9S/AXFCXx24GK3vK6prKfuSSqAS0DWDN+rCydU8ES2M=";
-    })
-  ];
 
   sourceRoot = "${finalAttrs.src.name}/source";
 
