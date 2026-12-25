@@ -2,23 +2,25 @@
   lib,
   fetchPypi,
   buildPythonPackage,
+  setuptools,
   cython,
   pkg-config,
   lrcalc,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "lrcalc";
   version = "2.1";
-  format = "setuptools";
+  format = "pyproject";
 
   src = fetchPypi {
-    inherit version;
+    inherit (finalAttrs) version;
     pname = "lrcalc";
     hash = "sha256-46BQmu2kh7QSs5GlLoF8o2tcBjqDBeCf1U1TJZ3Wqqk=";
   };
 
   nativeBuildInputs = [
+    setuptools
     cython
     pkg-config
   ];
@@ -33,4 +35,4 @@ buildPythonPackage rec {
     teams = [ lib.teams.sage ];
     license = lib.licenses.gpl3;
   };
-}
+})
