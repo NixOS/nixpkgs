@@ -1100,6 +1100,14 @@ with pkgs;
     dolphinVariant = "primehack";
   };
 
+  dolphin-emu-slippi = callPackage ../by-name/do/dolphin-emu/package.nix {
+    dolphinVariant = "slippi";
+  };
+
+  slippi-ishiiruka-playback = callPackage ../by-name/sl/slippi-ishiiruka/package.nix {
+    playback = true;
+  };
+
   libretro = recurseIntoAttrs (callPackage ../by-name/li/libretroPackages/packages.nix { });
 
   retroarch = wrapRetroArch { };
