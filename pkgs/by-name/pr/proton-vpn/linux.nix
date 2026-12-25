@@ -110,6 +110,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_high_contrast_toggle"
   ];
 
+  # Python project is called proton-vpn-gtk-app
+  dontCheckPythonMetadata = true;
+
   passthru.updateScript = nix-update-script { };
 
   meta = meta // {
