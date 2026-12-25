@@ -7,13 +7,13 @@
   gfortran,
   perl,
   python3,
-  version ? "7.2.1",
+  version ? "7.2.2",
 }:
 
 let
   versionHashes = {
     "6.2.2" = "sha256-JYhuyW95I7Q0edLIe7H//+ej5vh6MdAGxXjmNxDMuhQ=";
-    "7.2.1" = "sha256-c15GGKKMUwaE3qGCjusu5TiddKW8PgCb0rwmQcmClyM=";
+    "7.2.2" = "sha256-xVl3P+HGhy+pxurwssyPKKy6ziFKf9/bAbAD7NCWrfQ=";
   };
 
 in

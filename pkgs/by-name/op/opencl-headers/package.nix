@@ -34,7 +34,9 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [ "OpenCL-Headers" ];
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
     };
   };
 
@@ -46,5 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     maintainers = [ lib.maintainers.xokdvium ];
+    pkgConfigModules = [ "OpenCL-Headers" ];
+    cmakeConfigModules = [ "OpenCLHeaders" ];
   };
 })

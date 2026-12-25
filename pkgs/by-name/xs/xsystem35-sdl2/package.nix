@@ -6,13 +6,13 @@
   cmake,
   gettext,
   pkg-config,
-  SDL2,
-  SDL2_mixer,
   cjson,
   freetype,
   libintl,
   libwebp,
   portmidi,
+  sdl3,
+  sdl3-mixer,
   zlib,
   versionCheckHook,
   nix-update-script,
@@ -20,7 +20,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xsystem35-sdl2";
-  version = "2.20.0";
+  version = "2.21.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "kichikuou";
     repo = "xsystem35-sdl2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tC6YlrFMbADMjpy/zInXmiYxGp6WT5jjc5qV3kW/9Wk=";
+    hash = "sha256-vaA0GffiEsLoUNlq39W/jsQU9i1GGcmidl3A9uMmypc=";
   };
 
   nativeBuildInputs = [
@@ -40,15 +40,17 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    SDL2
-    SDL2_mixer
     cjson
     freetype
     libintl
     libwebp
     portmidi
+    sdl3
+    sdl3-mixer
     zlib
   ];
+
+  cmakeFlags = [ (lib.cmakeFeature "XSYSTEM35_SDL_VERSION" "3") ];
 
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
