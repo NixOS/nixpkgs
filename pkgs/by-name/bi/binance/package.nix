@@ -79,6 +79,10 @@ stdenv.mkDerivation (finalAttrs: {
     text = ''
       yml=$(curl -fsSL https://ftp.binance.com/electron-desktop/linux/production/latest-linux.yml)
       version=$(sed -n '/^version:/{s/^version:[[:space:]]*//;s/[[:space:]]*$//;p;q;}' <<< "$yml")
+      if [[ -z "$version" ]]; then
+        echo "Could not determine latest Binance version" >&2
+        exit 1
+      fi
       update-source-version "''${UPDATE_NIX_ATTR_PATH:-binance}" "$version"
     '';
   });
