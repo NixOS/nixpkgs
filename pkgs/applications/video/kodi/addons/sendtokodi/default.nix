@@ -7,6 +7,10 @@
   requests,
   nix-update-script,
   yq-go,
+  # Deno used by the default nixpkgs yt-dlp (which bakes its path into
+  # yt_dlp/utils/_jsruntime.py). The add-on manages its own yt-dlp for the
+  # "stable"/"nightly" sources, so it does not see that baked-in path.
+  deno,
   # yt-dlp used for the "system" yt-dlp source, built for Kodi's Python.
   # Deliberately not named `yt-dlp` to prevent `callPackage` from filling in
   # the top-level default-Python variant.
@@ -66,6 +70,14 @@ buildKodiAddon rec {
   ];
 
   postPatch = ''
+    # Kodi's wrapper does not put deno on PATH. Make the add-on fall back to
+    # the packaged Deno so that its own yt-dlp ("stable"/"nightly" sources)
+    # finds a JavaScript runtime as well; nixpkgs' yt-dlp already has this
+    # path baked in, but a downloaded yt-dlp does not.
+    substituteInPlace core/deno_manager.py \
+      --replace-fail 'return shutil.which("deno")' \
+        'return shutil.which("deno") or "${lib.getExe deno}"'
+
     ${lib.optionalString usesSystemYtdlp ''
       # Since 0.10.0 the add-on can use a system-provided yt-dlp ("system"
       # source) through `importlib.import_module("yt_dlp")`. Expose the
@@ -86,10 +98,14 @@ buildKodiAddon rec {
     ${lib.concatMapAttrsStringSep "\n" patchSetting effectiveSettings}
 
     # nixpkgs provides yt-dlp and Deno; lock the add-on's own download
-    # settings so they cannot be changed from Kodi's UI.
+    # settings and Deno version buttons so they cannot be triggered from
+    # Kodi's UI. (The upstream Deno binaries do not run on NixOS.)
     yq -p=xml -o=xml -i '
       (.settings.section.category[].group.setting[] |
-        select(.+@id == "ytdlp_source" or .+@id == "deno_autodownload") |
+        select(.+@id == "ytdlp_source"
+          or .+@id == "deno_autodownload"
+          or .+@id == "deno_select_version_action"
+          or .+@id == "deno_update_now_action") |
         .enable) = "false"
     ' resources/settings.xml
   '';
