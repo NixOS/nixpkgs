@@ -60,6 +60,8 @@ buildPythonPackage rec {
     hash = "sha256-+rtGXOc8U2hd0Z1N8Y+ZucdgYFpppequSZ8ph6jB8dA=";
   };
 
+  patches = [ ./relative-html_search_scorer.patch ];
+
   build-system = [ flit-core ];
 
   dependencies = [
