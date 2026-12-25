@@ -29,10 +29,7 @@ buildGoModule {
 
   subPackages = [ "." ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Distributed service for announcement and discovery of services";

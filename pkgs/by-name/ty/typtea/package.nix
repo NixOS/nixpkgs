@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/ashish0kumar/typtea/cmd.version=${finalAttrs.version}"
   ];
 

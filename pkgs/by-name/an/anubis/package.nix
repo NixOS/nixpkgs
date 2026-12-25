@@ -59,7 +59,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/TecharoHQ/anubis.Version=v${finalAttrs.version}"
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ "-extldflags=-static" ];

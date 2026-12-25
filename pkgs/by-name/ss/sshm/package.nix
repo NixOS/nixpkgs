@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/Gu1llaum-3/sshm/cmd.AppVersion=${finalAttrs.version}"
   ];
 

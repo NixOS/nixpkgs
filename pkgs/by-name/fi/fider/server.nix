@@ -15,10 +15,7 @@ buildGoModule {
     ./0001-disable-etc-copy.patch
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   doCheck = false; # requires a running PostgreSQL database
 

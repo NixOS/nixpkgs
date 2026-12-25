@@ -26,7 +26,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/future-architect/vuls/config.Version=${finalAttrs.version}"
     "-X=github.com/future-architect/vuls/config.Revision=${finalAttrs.src.rev}-1970-01-01T00:00:00Z"
   ];

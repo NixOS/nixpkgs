@@ -18,7 +18,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X go.jetify.com/devbox/internal/build.Version=${finalAttrs.version}"
   ];
 

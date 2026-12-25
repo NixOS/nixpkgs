@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/iawia002/lux/app.version=v${finalAttrs.version}"
   ];
 

@@ -21,7 +21,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/drakkan/sftpgo/v2/internal/version.commit=${src.rev}"
     "-X github.com/drakkan/sftpgo/v2/internal/version.date=1970-01-01T00:00:00Z"
   ];

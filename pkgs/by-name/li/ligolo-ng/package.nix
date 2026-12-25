@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-extldflags '-static'"
     "-X main.version=${finalAttrs.version}"
   ];

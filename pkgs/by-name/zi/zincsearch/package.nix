@@ -46,7 +46,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/zinclabs/zincsearch/pkg/meta.Version=${version}"
   ];
 

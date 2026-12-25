@@ -18,10 +18,7 @@ buildGoModule (finalAttrs: {
   deleteVendor = true;
   vendorHash = null;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Simple helper tool for generating XML output in Cobertura format for CIs like Jenkins and others from go tool cover output";

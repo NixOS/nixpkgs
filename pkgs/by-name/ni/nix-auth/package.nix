@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/numtide/nix-auth/internal/version.Version=${finalAttrs.version}"
   ];
 

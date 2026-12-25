@@ -42,7 +42,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/joshuar/go-hass-agent/config.AppVersion=v${finalAttrs.version}"
   ];
 

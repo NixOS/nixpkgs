@@ -24,11 +24,7 @@ let
 
         doCheck = false;
 
-        ldflags = [
-          "-s"
-          "-w"
-        ]
-        ++ extraLdflags;
+        ldflags = [ "-s" ] ++ extraLdflags;
       }
       // args
     );

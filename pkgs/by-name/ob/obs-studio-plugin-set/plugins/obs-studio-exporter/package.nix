@@ -28,10 +28,7 @@ buildGoModule (finalAttrs: {
     obs-studio
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   env.CGO_CFLAGS = "-I${obs-studio}/include/obs";
 

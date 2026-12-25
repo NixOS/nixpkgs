@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
   # We do not supply the build time as the build wouldn't be reproducible otherwise.
   ldflags = [
     "-s"
-    "-w"
     "-X=main.appVersion=v${finalAttrs.version}"
   ];
 

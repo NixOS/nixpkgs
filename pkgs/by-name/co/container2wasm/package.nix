@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/container2wasm/container2wasm/version.Version=${finalAttrs.version}"
   ];
 

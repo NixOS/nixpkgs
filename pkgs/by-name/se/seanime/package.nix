@@ -81,10 +81,7 @@ buildGo127Module (finalAttrs: {
 
   doCheck = false; # broken in clean environments
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postFixup = ''
     # for transcoding

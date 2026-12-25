@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/studio-b12/goat/internal/version.Version=${finalAttrs.version}"
     "-X github.com/studio-b12/goat/internal/version.CommitHash=${finalAttrs.src.rev}"
   ];

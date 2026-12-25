@@ -27,10 +27,7 @@ buildGoModule rec {
     })
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "GIF effects CLI";

@@ -29,7 +29,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/fe3dback/go-arch-lint/internal/app.Version=${finalAttrs.version}"
     "-X github.com/fe3dback/go-arch-lint/internal/app.CommitHash=v${finalAttrs.version}"
     "-X github.com/fe3dback/go-arch-lint/internal/app.BuildTime=19700101-00:00:00"

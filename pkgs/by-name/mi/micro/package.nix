@@ -38,7 +38,6 @@ buildGoModule (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       "-X ${t}/util.Version=${finalAttrs.version}"
       "-X ${t}/util.CommitHash=${finalAttrs.src.rev}"
     ];

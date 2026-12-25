@@ -28,7 +28,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/flyteorg/flyte/flytestdlib/version.Version=v${finalAttrs.version}"
     "-X github.com/flyteorg/flyte/flytestdlib/version.Build=${finalAttrs.src.tag}"
     "-X github.com/flyteorg/flyte/flytestdlib/version.BuildTime=1970-01-01"

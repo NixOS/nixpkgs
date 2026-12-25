@@ -23,10 +23,7 @@ buildGoModule (finalAttrs: {
     libpcap
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   doInstallCheck = true;
   versionCheckProgram = "${placeholder "out"}/bin/bsky";

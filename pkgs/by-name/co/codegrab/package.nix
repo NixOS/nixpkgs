@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/epilande/codegrab/internal/utils.Version=${finalAttrs.version}"
   ];
 

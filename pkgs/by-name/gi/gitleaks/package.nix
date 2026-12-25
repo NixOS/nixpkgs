@@ -24,7 +24,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/zricethezav/gitleaks/v${lib.versions.major version}/version.Version=${version}"
   ];
 

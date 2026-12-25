@@ -29,10 +29,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/shfmt" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeBuildInputs = [
     installShellFiles

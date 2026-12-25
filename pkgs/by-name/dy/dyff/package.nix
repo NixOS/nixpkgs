@@ -35,7 +35,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/homeport/dyff/internal/cmd.version=${finalAttrs.version}"
   ];
 

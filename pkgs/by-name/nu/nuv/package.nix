@@ -40,7 +40,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.NuvVersion=${version}"
     "-X main.NuvBranch=${branch}"
   ];

@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = null;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 

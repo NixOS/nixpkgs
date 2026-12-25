@@ -42,10 +42,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/ent" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeBuildInputs = [ installShellFiles ];
 

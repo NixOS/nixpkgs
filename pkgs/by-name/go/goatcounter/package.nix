@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
   # Flags set in the upstream build.
   ldflags = [
     "-s"
-    "-w"
     "-X zgo.at/goatcounter/v2.Version=${finalAttrs.src.rev}"
   ];
 

@@ -19,10 +19,7 @@ buildGoModule rec {
 
   vendorHash = "sha256-rTN8omPTfSVfp/ythGWxVyq6rR7tJCN2znwMGixiw90=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Tool used to brute-force URIs, DNS subdomains, Virtual Host names on target web servers";

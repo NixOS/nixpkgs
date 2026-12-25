@@ -35,7 +35,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=deedles.dev/trayscale/internal/metadata.version=${finalAttrs.version}"
   ];
 

@@ -33,7 +33,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/cloudflare/cfssl/cli/version.version=v${finalAttrs.version}"
   ];
 

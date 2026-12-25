@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/buildpacks/pack.Version=${finalAttrs.version}"
   ];
 

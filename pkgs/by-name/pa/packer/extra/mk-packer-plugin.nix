@@ -73,7 +73,6 @@ lib.extendMkDerivation {
           in
           [
             "-s"
-            "-w"
             "-X ${versionFlag}.Version=${finalAttrs.version}"
             "-X ${versionFlag}.VersionPrerelease="
           ]

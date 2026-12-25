@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/j178/leetgo/constants.Version=${finalAttrs.version}"
   ];
 

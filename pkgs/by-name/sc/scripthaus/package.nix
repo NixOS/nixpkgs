@@ -20,10 +20,7 @@ buildGoModule (finalAttrs: {
 
   env.CGO_ENABLED = 1;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     mv $out/bin/cmd $out/bin/scripthaus

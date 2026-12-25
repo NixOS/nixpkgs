@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/reteps/dockerfmt/cmd.Version=${finalAttrs.version}"
   ];
 

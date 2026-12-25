@@ -41,7 +41,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/dependabot/cli/cmd/dependabot/internal/cmd.version=v${version}"
   ];
 

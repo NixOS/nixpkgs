@@ -20,10 +20,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-0wf84AZlFp0SxpUqqpwAegxz/z4t6HzFBE/Yy66Dv3I=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ libusb1 ];

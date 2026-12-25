@@ -21,7 +21,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/dlvhdr/gh-enhance/cmd.Version=${finalAttrs.version}"
   ];
 
