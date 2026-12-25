@@ -14,24 +14,7 @@
 let
   python = python3.override {
     self = python;
-    packageOverrides = self: super: {
-      marshmallow = super.marshmallow.overridePythonAttrs (oldAttrs: rec {
-        version = "3.26.1";
-        src = fetchFromGitHub {
-          owner = "marshmallow-code";
-          repo = "marshmallow";
-          tag = version;
-          hash = "sha256-l5pEhv8D6jRlU24SlsGQEkXda/b7KUdP9mAqrZCbl38=";
-        };
-
-        dependencies = with python3.pkgs; [ packaging ];
-
-        disabledTests = [
-          # 'year must be in 1..9999, not 292278994' instead of 'out of range'
-          "test_from_timestamp_with_overflow_value"
-        ];
-      });
-    };
+    packageOverrides = self: super: { };
   };
   python3Packages = python.pkgs;
 in
