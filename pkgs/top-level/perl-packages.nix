@@ -26209,10 +26209,10 @@ with self;
 
   NetNetmask = buildPerlPackage {
     pname = "Net-Netmask";
-    version = "2.0002";
+    version = "3.001";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/J/JM/JMASLAK/Net-Netmask-2.0002.tar.gz";
-      hash = "sha256-JKmy58a8wTAteXROukwCG/PeR/FJqvrM2U+bBC/dv5Q=";
+      url = "mirror://cpan/authors/id/J/JM/JMASLAK/Net-Netmask-3.001.tar.gz";
+      hash = "sha256-AyjQJNk6IMSdE9tFQ1jpbgZsJtuaI0//JGCekvDcCkI=";
     };
     buildInputs = [
       Test2Suite
