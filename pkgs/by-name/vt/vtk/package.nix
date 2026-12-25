@@ -1,27 +1,23 @@
 {
-  version,
-  sourceSha256,
-  patches ? [ ],
-}:
-{
   lib,
   newScope,
   stdenv,
   fetchurl,
-  fetchFromGitHub,
   cmake,
+  ninja,
   pkg-config,
 
   # common dependencies
   tk,
   mpi,
   python3Packages,
+  conduit,
   catalyst,
   cli11,
   boost,
   eigen,
   verdict,
-  double-conversion,
+  fast-float,
 
   # common data libraries
   lz4,
@@ -107,9 +103,9 @@ let
     hdf5 = hdf5.override {
       inherit mpi mpiSupport;
       cppSupport = !mpiSupport;
-      apiVersion = "v114";
     };
     netcdf = self.callPackage netcdf.override { };
+    conduit = self.callPackage conduit.override { };
     catalyst = self.callPackage catalyst.override { };
     adios2 = self.callPackage adios2.override { };
     cgns = self.callPackage cgns.override { };
@@ -124,34 +120,41 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vtk";
-  inherit version patches;
-
-  # The vendored pegtl module creates a `pegtl` CMake target, which clashes with the `pegtl` target
-  # exported by openusd >= 26.05 when VTK::IOUSD calls find_package(pxr).
-  # Rename the module VTK::pegtl -> VTK::vtkpegtl so that its target becomes `vtkpegtl`.
-  postPatch = ''
-    substituteInPlace ThirdParty/hdf5/CMakeLists.txt \
-      --replace-fail 'HDF5_IS_PARALLEL' 'HDF5_PROVIDES_PARALLEL'
-  ''
-  + lib.optionalString (lib.versionAtLeast version "9.6") ''
-    substituteInPlace ThirdParty/pegtl/vtk.module Common/DataModel/vtk.module IO/MotionFX/vtk.module \
-      --replace-fail \
-        "VTK::pegtl" \
-        "VTK::vtkpegtl"
-    substituteInPlace ThirdParty/pegtl/vtkpegtl/CMakeLists.txt \
-      --replace-fail \
-        "target_compile_features(pegtl" \
-        "target_compile_features(vtkpegtl"
-  '';
+  version = "9.7.3";
 
   src = fetchurl {
     url = "https://www.vtk.org/files/release/${lib.versions.majorMinor finalAttrs.version}/VTK-${finalAttrs.version}.tar.gz";
-    hash = sourceSha256;
+    hash = "sha256-IHcVagRkOCs26IzxBeisghF6xl6n3DF8BecEgKKN8n0=";
   };
+
+  patches = [
+    ./openvdb-12.patch
+  ];
+
+  # 1. The vendored pegtl module creates a `pegtl` CMake target, which clashes with the `pegtl` target
+  #    exported by openusd >= 26.05 when VTK::IOUSD calls find_package(pxr).
+  #    Rename the module VTK::pegtl -> VTK::vtkpegtl so that its target becomes `vtkpegtl`.
+  # 2. Remove VTK's outdated FindHDF5.cmake patch which does not recognize HDF5_PROVIDES_PARALLEL
+  #    introduced in HDF5 >= 2.0, so CMake's own FindHDF5.cmake is used instead.
+  postPatch = ''
+    substituteInPlace \
+      ThirdParty/pegtl/vtk.module \
+      ThirdParty/pegtl/vtkpegtl/CMakeLists.txt \
+      Common/DataModel/vtk.module \
+      IO/MotionFX/vtk.module \
+      --replace-fail \
+        "VTK::pegtl" \
+        "VTK::vtkpegtl"
+
+    rm CMake/patches/99/FindHDF5.cmake
+    substituteInPlace CMake/vtkInstallCMakePackage.cmake \
+      --replace-fail "  patches/99/FindHDF5.cmake" ""
+  '';
 
   nativeBuildInputs = [
     cmake
-    pkg-config # required for finding MySQl
+    ninja
+    pkg-config # required for finding MySQL
   ]
   ++ lib.optionals pythonSupport [
     python3Packages.python
@@ -176,17 +179,14 @@ stdenv.mkDerivation (finalAttrs: {
     libarchive
     libGL
     openvdb
+    onnxruntime
     vtkPackages.gdal
     vtkPackages.pdal
-  ]
-  ++ lib.optionals (lib.versionAtLeast finalAttrs.version "9.6.0") [
     vtkPackages.openusd
-    onnxruntime
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libxfixes
     libxrender
-    libxcursor
   ]
   ++ lib.optional mpiSupport mpi
   ++ lib.optional pythonSupport tk;
@@ -196,11 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
     eigen
     boost
     verdict
-  ]
-  ++ lib.optionals (lib.versionOlder finalAttrs.version "9.6.0") [
-    double-conversion
-  ]
-  ++ [
+    fast-float
     freetype
     lz4
     xz
@@ -227,6 +223,7 @@ stdenv.mkDerivation (finalAttrs: {
     vtkPackages.cgns
     vtkPackages.adios2
     vtkPackages.netcdf
+    vtkPackages.conduit
     vtkPackages.catalyst
     vtkPackages.viskores
   ]
@@ -235,10 +232,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     libx11
-    gl2ps
-  ]
-  ++ lib.optionals ((lib.versionAtLeast finalAttrs.version "9.6.0") && stdenv.hostPlatform.isLinux) [
     libxcursor
+    gl2ps
   ]
   ++ lib.optionals withQt6 [ qt6.qttools ]
   # create meta package providing dist-info for python3Packages.vtk that common cmake build does not do
@@ -259,9 +254,10 @@ stdenv.mkDerivation (finalAttrs: {
     # During installPhase, keep rpath that came from target_link_libraries() of imported targets.
     # Typically libgeotiff,liblaszip propagated from liblas and libmariadb found by pkg-config.
     (lib.cmakeBool "CMAKE_INSTALL_RPATH_USE_LINK_PATH" true)
-    # Required for locating the findOpenVDB.cmake module
+    # Required for locating the FindOpenVDB.cmake module
     # TODO: Add a setup hook in openvdb to append CMAKE_MODULE_PATH to cmakeFlagsArray
     (lib.cmakeFeature "CMAKE_MODULE_PATH" "${lib.getDev openvdb}/lib/cmake/OpenVDB")
+    (lib.cmakeFeature "OpenVDB_CMAKE_PATH" "${lib.getDev openvdb}/lib/cmake/OpenVDB")
     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
@@ -271,20 +267,23 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "VTK_ENABLE_CATALYST" true)
     (lib.cmakeBool "VTK_WRAP_SERIALIZATION" true)
     (lib.cmakeBool "VTK_BUILD_ALL_MODULES" true)
+    (lib.cmakeBool "VTK_ENABLE_REMOTE_MODULES" false)
     (lib.cmakeBool "VTK_VERSIONED_INSTALL" false)
     (lib.cmakeBool "VTK_SMP_ENABLE_OPENMP" true)
     (lib.cmakeFeature "VTK_SMP_IMPLEMENTATION_TYPE" "TBB")
 
     # use system packages if possible
     (lib.cmakeBool "VTK_USE_EXTERNAL" true)
-    (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_fast_float" false) # required version incompatible
-    # required version incompatible
-    (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_${if lib.versionAtLeast version "9.6" then "vtkpegtl" else "pegtl"}" false)
+    (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_vtkpegtl" false) # required version incompatible
+    (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_fides" false) # missing in nixpkgs
     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_ioss" false) # missing in nixpkgs
     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_token" false) # missing in nixpkgs
     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_fmt" false) # prefer vendored fmt
     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_scn" false) # missing in nixpkgs
     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_gl2ps" stdenv.hostPlatform.isLinux) # external gl2ps causes failure linking to macOS OpenGL.framework
+
+    # IO
+    (vtkBool "VTK_MODULE_ENABLE_VTK_IOIFC" false) # ifcopenshell is broken on Darwin and depends on serial hdf5
 
     # Rendering
     (vtkBool "VTK_MODULE_ENABLE_VTK_RenderingRayTracing" false) # ospray
@@ -294,14 +293,13 @@ stdenv.mkDerivation (finalAttrs: {
 
     # withQt6
     (vtkBool "VTK_GROUP_ENABLE_Qt" withQt6)
-    (lib.cmakeFeature "VTK_QT_VERSION" "Auto") # will search for Qt6 first
+    (lib.cmakeFeature "VTK_QT_VERSION" "6")
 
     # pythonSupport
     (lib.cmakeBool "VTK_USE_TK" pythonSupport)
     (vtkBool "VTK_GROUP_ENABLE_Tk" pythonSupport)
     (lib.cmakeBool "VTK_WRAP_PYTHON" pythonSupport)
     (lib.cmakeBool "VTK_BUILD_PYI_FILES" pythonSupport)
-    (lib.cmakeFeature "VTK_PYTHON_VERSION" "3")
 
     # mpiSupport
     (lib.cmakeBool "VTK_USE_MPI" mpiSupport)

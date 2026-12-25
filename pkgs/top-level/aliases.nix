@@ -3044,8 +3044,10 @@ mapAliases {
   voxelands = throw "'voxelands' has been removed due to lack of upstream maintenance"; # Added 2025-08-30
   vpWithSixel = throw "'vpWithSixel' has been removed as vp switched to SDL2 which does not support sixel"; # Added 2026-02-06
   vrcadvert = throw "'vrcadvert' has been removed as its primary consumer 'oscavmgr' no longer needs it"; # Added 2026-12-26
-  vtk_9 = warnAlias "'vtk_9' has been renamed to 'vtk_9_5'" vtk_9_5; # Added 2025-07-18
-  vtk_9_egl = warnAlias "'vtk_9_5' now build with egl support by default, so `vtk_9_egl` is deprecated, consider using 'vtk_9_5' instead." vtk_9_5; # Added 2025-07-18
+  vtk_9 = warnAlias "'vtk_9' has been renamed to 'vtk'" vtk; # Added 2025-07-18
+  vtk_9_5 = warnAlias "'vtk_9_5' has been renamed to 'vtk'" vtk; # Added 2026-12-23
+  vtk_9_6 = warnAlias "'vtk_9_6' has been renamed to 'vtk'" vtk; # Added 2026-12-23
+  vtk_9_egl = warnAlias "'vtk' now builds with egl support by default, so `vtk_9_egl` is deprecated, consider using 'vtk' instead." vtk; # Added 2025-07-18
   vtk_9_withQt5 = throw "'vtk_9_withQt5' has been removed, Consider using 'vtkWithQt6' instead."; # Added 2025-07-18
   vtkWithQt5 = throw "'vtkWithQt5' has been removed. Consider using 'vtkWithQt6' instead."; # Added 2025-09-06
   vwm = throw "'vwm' was removed as it is broken and not maintained upstream"; # Added 2025-05-17

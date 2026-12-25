@@ -675,8 +675,6 @@
     "vtk-dicom",
     "vtk-full",
     "vtkWithQt6",
-    "vtk_9_5",
-    "vtk_9_6",
     "wannier90",
     "whisper-cpp",
     "whisper-cpp-vulkan",
