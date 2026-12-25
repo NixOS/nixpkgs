@@ -1145,6 +1145,7 @@ let
           virtualOwner = null;
           mtu = 1342;
           macAddress = "02:de:ad:be:ef:01";
+          proxyARP = true;
         };
         networking.interfaces.tun0 = {
           ipv4.addresses = [
@@ -1206,6 +1207,12 @@ let
             for interface, expected_group in [("tap0", "-1"), ("tun0", "-1"), ("tun1", "0")]:
                 actual_group = machine.succeed(f"cat /sys/class/net/{interface}/group").strip()
                 assert expected_group == actual_group, f"{interface} group: expect {expected_group}, got {actual_group}"
+        with subtest("Test per-interface sysctls are applied without warnings"):
+            # The kernel default is 0, so 1 shows that the "-" prefixed key was applied.
+            machine.wait_until_succeeds("grep -qx 1 /proc/sys/net/ipv4/conf/tap0/proxy_arp")
+            warnings = machine.succeed("journalctl -b -t systemd-sysctl -p warning -o cat")
+            for interface in ["tap0", "tun0", "tun1"]:
+                assert interface not in warnings, f"systemd-sysctl warned about {interface}:\n{warnings}"
       '' # network-addresses-* only exist in scripted networking
       + lib.optionalString (!networkd) ''
         with subtest("Test interfaces' addresses clean up"):
