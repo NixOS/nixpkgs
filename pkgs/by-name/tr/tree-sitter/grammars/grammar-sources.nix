@@ -2282,10 +2282,10 @@
   };
 
   php-only = {
-    version = "0.25.1-unstable-2026-10-06";
+    version = "0.26.0-unstable-2026-12-23";
     url = "github:tree-sitter/tree-sitter-php";
-    rev = "58d5643086ae60e93a3746cca648363ee97c8761";
-    hash = "sha256-L8c2OkkwryR5wpqYS++Zn8ZJ85wr//dvH2oe1PJcE8o=";
+    rev = "5c10d02ee7baab9c3dc3b269707bf8376b332b12";
+    hash = "sha256-vpVxN7NvZLVPoG9V4kBvCAIiQLp5gJWiV9RGUSrazKA=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
