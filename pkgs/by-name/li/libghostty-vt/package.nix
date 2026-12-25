@@ -20,13 +20,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "libghostty-vt";
-  version = "1.0.2";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "ghostty-org";
     repo = "ghostty";
     tag = "vt-${finalAttrs.version}";
-    hash = "sha256-/l6pAeGSLe2+ttGl/GvJJzXdHP8rg6wPhuKeyQ42QAo=";
+    hash = "sha256-hRDIEARWdJJ46XNc8NIYT7jVFsB8dL/Vsye8zNywfoc=";
   };
 
   # ./deps.nix is "${finalAttrs.src}/deps/packages.nix"
@@ -59,6 +59,12 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail /bin/ln ln
     substituteInPlace pkg/apple-sdk/native_link.zig \
       --replace-fail /usr/bin/xcrun xcrun
+    substituteInPlace src/build/libsystem_override.sh \
+      --replace-fail /usr/bin/ "" \
+      --replace-fail /bin/chmod chmod \
+      --replace-fail /bin/cp cp \
+      --replace-fail /bin/mkdir mkdir \
+      --replace-fail /bin/rm rm
   '';
 
   dontSetZigDefaultFlags = true;
@@ -127,7 +133,10 @@ stdenv.mkDerivation (finalAttrs: {
       "libghostty-vt"
       "libghostty-vt-static"
     ];
-    maintainers = with lib.maintainers; [ domenkozar ];
+    maintainers = with lib.maintainers; [
+      domenkozar
+      stepbrobd
+    ];
     platforms = zig_0_17.meta.platforms;
   };
 })
