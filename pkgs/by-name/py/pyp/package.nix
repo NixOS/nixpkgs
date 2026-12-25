@@ -48,6 +48,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "pyp" ];
 
+  # Python project is called pypyp
+  dontCheckPythonMetadata = true;
+
   meta = {
     homepage = "https://github.com/hauntsaninja/pyp";
     description = "Easily run Python at the shell";
