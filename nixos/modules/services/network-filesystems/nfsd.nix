@@ -159,7 +159,10 @@ in
       restartTriggers = [ exports ];
       serviceConfig.StateDirectory = [ "nfs" ];
 
-      preStart = lib.optionalString cfg.createMountPoints ''
+      preStart = ''
+        touch $STATE_DIRECTORY/etab $STATE_DIRECTORY/rmtab
+      ''
+      + lib.optionalString cfg.createMountPoints ''
         # create export directories:
         # skip comments, take first col which may either be a quoted
         # "foo bar" or just foo (-> man export)
