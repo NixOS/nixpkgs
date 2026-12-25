@@ -16,13 +16,13 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "displaycal";
-  version = "3.10.0";
+  version = "3.10.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "displaycal";
     inherit (finalAttrs) version;
-    hash = "sha256-/esFzri6Hzx1Jpxp7pxMo5dXR1lqsNzQ4QZEEH0IPOE=";
+    hash = "sha256-6Q/5ZUjssd6Qh9OxbCEhJQDGA1srQPAVM05047uE0KI=";
   };
 
   nativeBuildInputs = [
@@ -45,7 +45,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     pychromecast
     pyglet
     pyqtgraph
-    pyside6
+    pyside6-essentials
     pyyaml
     send2trash
     zeroconf
