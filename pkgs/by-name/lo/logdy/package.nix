@@ -3,6 +3,7 @@
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
@@ -56,6 +57,9 @@ buildGoModule (finalAttrs: {
       "-timeout=60s" # assume the test is hanging
       "-skip=^${lib.concatStringsSep "|" skippedTests}$"
     ];
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   __darwinAllowLocalNetworking = true;
 
