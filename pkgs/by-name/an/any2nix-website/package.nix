@@ -3,6 +3,7 @@
   fetchFromTangled,
   lib,
   nix-update-script,
+  nixosTests,
   rustPlatform,
   stdenvNoCC,
   writableTmpDirAsHomeHook,
@@ -54,8 +55,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rm -rf node_modules
     cd ..
   '';
-  passthru.updateScript = nix-update-script {
-    extraArgs = [ "--version-regex=${pname}-v(.*)" ];
+  passthru = {
+    tests = {
+      inherit (nixosTests) any2nix-website;
+    };
+    updateScript = nix-update-script {
+      extraArgs = [ "--version-regex=${pname}-v(.*)" ];
+    };
   };
   meta = {
     description = "Web interface for translating from various formats to Nix";
