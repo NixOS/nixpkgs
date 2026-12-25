@@ -10,16 +10,23 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "geos";
-  version = "3.14.1";
+  version = "3.15.1";
 
   src = fetchFromGitHub {
     owner = "libgeos";
     repo = "geos";
     tag = finalAttrs.version;
-    hash = "sha256-lOf14Qva/bbbiywbSE7GbkDQftjY0RudTOaqjllnsj4=";
+    hash = "sha256-VBEWOMDQ2jWYBUkxXWDqtXaR3gSJmdShBs4hYhyAR1w=";
   };
 
   nativeBuildInputs = [ cmake ];
+
+  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+    # Skip FE_INVALID check on optimized Apple Clang builds.
+    # Clang's optimizer spuriously raises FE_INVALID during NaN comparisons.
+    # Upstream fix only covers x86_64: https://github.com/libgeos/geos/pull/1555
+    ./darwin-fe-invalid.patch
+  ];
 
   strictDeps = true;
 
@@ -39,6 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "geosop";
     teams = [ lib.teams.geospatial ];
     pkgConfigModules = [ "geos" ];
-    changelog = "https://github.com/libgeos/geos/releases/tag/${finalAttrs.finalPackage.version}";
+    changelog = "https://github.com/libgeos/geos/releases/tag/${finalAttrs.src.tag}";
   };
 })
