@@ -10,7 +10,7 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "melonloader-installer";
-  version = "4.4.0";
+  version = "4.4.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -19,7 +19,7 @@ buildDotnetModule (finalAttrs: {
     owner = "LavaGang";
     repo = "MelonLoader.Installer";
     tag = finalAttrs.version;
-    hash = "sha256-6nyrHSD3x5Oh50ckDkWq6Fr3x4BFHsT4mn+N5QGJud4=";
+    hash = "sha256-8CjfiybSBvS7kTvZs4+wixEBKouWWrKE+6CUPBBDJ7k=";
   };
 
   postPatch = ''
