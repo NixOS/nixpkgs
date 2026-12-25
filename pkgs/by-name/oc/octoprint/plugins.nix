@@ -19,6 +19,8 @@ let
         propagatedBuildInputs = (args.propagatedBuildInputs or [ ]) ++ [ super.octoprint ];
         # none of the following have tests
         doCheck = false;
+        # pname "octoprint-plugin-xxx" cannot match Python metadata
+        dontCheckPythonMetadata = true;
       }
     );
 in
