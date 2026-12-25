@@ -24,7 +24,15 @@ buildPythonPackage {
 
   sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-sqlalchemy";
 
+  postPatch = ''
+    sed -i -E 's/sqlalchemy >= 1\.0\.0, < [0-9.]+/sqlalchemy >= 1.0.0/' src/opentelemetry/instrumentation/sqlalchemy/package.py
+  '';
+
   build-system = [ hatchling ];
+
+  pythonRelaxDeps = [
+    "sqlalchemy"
+  ];
 
   dependencies = [
     opentelemetry-api
