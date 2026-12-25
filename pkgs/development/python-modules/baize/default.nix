@@ -10,7 +10,7 @@
   starlette,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "baize";
   version = "0.24.0";
   pyproject = true;
@@ -18,7 +18,7 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "abersheeran";
     repo = "baize";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-7K94mrU/OrQOF0UOTeuOUmIDo7k6lzNXT6pEV4EV8w4=";
   };
 
@@ -45,4 +45,4 @@ buildPythonPackage rec {
       bot-wxt1221
     ];
   };
-}
+})
