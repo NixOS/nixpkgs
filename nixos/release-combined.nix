@@ -72,7 +72,7 @@ rec {
         [ "nixos.channel" ]
         (onFullSupported "nixos.dummy")
         (onAllSupported "nixos.iso_minimal")
-        #(onSystems [ "x86_64-linux" "aarch64-linux" ] "nixos.amazonImage") # https://hydra.nixos.org/build/357915542/step/27/log
+        (onSystems [ "x86_64-linux" "aarch64-linux" ] "nixos.amazonImage")
         (onFullSupported "nixos.iso_graphical")
         (onFullSupported "nixos.manual")
         (onSystems [ "aarch64-linux" ] "nixos.sd_image")
