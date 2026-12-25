@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-cpufreq-plugin";
-  version = "1.3.0";
+  version = "1.3.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "panel-plugins";
     repo = "xfce4-cpufreq-plugin";
     tag = "xfce4-cpufreq-plugin-${finalAttrs.version}";
-    hash = "sha256-IJ0gOzMs2JBS8KIlD5NHyUOf53PtTytm8J/j+5AEh5E=";
+    hash = "sha256-2YH3T/QJGPDxhEsDUYZM5fF6vAr/V9nDXBBS/NxcAvQ=";
   };
 
   strictDeps = true;
