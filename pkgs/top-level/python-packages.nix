@@ -10606,7 +10606,9 @@ self: super: with self; {
 
   lpips = callPackage ../development/python-modules/lpips { };
 
-  lrcalc-python = callPackage ../development/python-modules/lrcalc-python { };
+  lrcalc = callPackage ../development/python-modules/lrcalc {
+    inherit (pkgs) lrcalc;
+  };
 
   lrclibapi = callPackage ../development/python-modules/lrclibapi { };
 

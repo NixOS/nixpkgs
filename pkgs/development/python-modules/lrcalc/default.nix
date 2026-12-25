@@ -8,7 +8,7 @@
 }:
 
 buildPythonPackage rec {
-  pname = "lrcalc-python";
+  pname = "lrcalc";
   version = "2.1";
   format = "setuptools";
 
