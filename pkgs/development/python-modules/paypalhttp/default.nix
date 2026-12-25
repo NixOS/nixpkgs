@@ -16,13 +16,13 @@
 
 buildPythonPackage rec {
   pname = "paypalhttp";
-  version = "1.0.0";
+  version = "1.0.1";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "paypal";
     repo = "paypalhttp_python";
-    tag = version;
+    tag = "1.0.0";
     hash = "sha256-3ihcpYtpcejPkiyf4g4jveyNU6flQB2sv9EZ5Pd7tUc=";
   };
 
