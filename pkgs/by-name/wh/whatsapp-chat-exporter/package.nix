@@ -5,6 +5,7 @@
   addBinToPathHook,
   versionCheckHook,
   nix-update-script,
+  withMediaTimestamp ? true,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -27,7 +28,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
       jinja2
       tqdm
     ]
-    ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+    ++ finalAttrs.passthru.optional-dependencies.android_backup
+    ++ lib.optionals withMediaTimestamp finalAttrs.passthru.optional-dependencies.media_timestamp;
 
   nativeCheckInputs = [
     addBinToPathHook
