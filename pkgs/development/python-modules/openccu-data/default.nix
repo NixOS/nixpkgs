@@ -1,6 +1,7 @@
 {
   buildPythonPackage,
   fetchFromGitHub,
+  jsonschema,
   lib,
   pytestCheckHook,
   setuptools,
@@ -8,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "openccu-data";
-  version = "2026.9.1";
+  version = "2026.12.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SukramJ";
     repo = "openccu-data";
     tag = finalAttrs.version;
-    hash = "sha256-GfGsPib4uPS3i5sZXikFxSQ2BnBQsQwYCfy2PgIIQ1s=";
+    hash = "sha256-LtPHc0vjP+abGw/1MUSb+uDkVEb07RZfymJifQ7J65s=";
   };
 
   build-system = [ setuptools ];
@@ -23,6 +24,7 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "openccu_data" ];
 
   nativeCheckInputs = [
+    jsonschema
     pytestCheckHook
   ];
 

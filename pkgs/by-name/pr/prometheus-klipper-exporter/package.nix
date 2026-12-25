@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "prometheus-klipper-exporter";
-  version = "0.17.0";
+  version = "0.18.0";
 
   src = fetchFromGitHub {
     owner = "scross01";
     repo = "prometheus-klipper-exporter";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-ZSr/GhPnBFkEvS3094oDhAv1zt808N019ZcVGf6yO/g=";
+    sha256 = "sha256-Zlw2f2BCFq9PBLy9wBT5/T5XGkP8nwJ/2+lJBfNtrDM=";
   };
 
-  vendorHash = "sha256-7cNuFiCyv8pJc44+luXgzsfMDdEXyI7nEhg41Cp3XvA=";
+  vendorHash = "sha256-xuxHet2vfdfccVcECrTM4k+GfFi5f2t6A9gLUrZntlQ=";
 
   doCheck = true;
 

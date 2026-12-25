@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-pyasn1";
-  version = "0.6.0.20261113";
+  version = "0.6.0.20261220";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_pyasn1";
     inherit (finalAttrs) version;
-    hash = "sha256-1tSAupV9Jw7W2Pk9h1KUu5lu0HPWmuw3mIKX5LUFfWM=";
+    hash = "sha256-ECsADnTsUSbr5dJVHQyIwnT//8YkZm6MvmdUYEpbiwk=";
   };
 
   build-system = [ setuptools ];

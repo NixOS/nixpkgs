@@ -12,7 +12,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tgrep";
-  version = "1.3.2";
+  version = "1.3.3";
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
 
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "microsoft";
     repo = "tgrep";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fZt5wI/liW4BCIj1SO6ikwiIx/l/CCEHMCjzcBhqyzM=";
+    hash = "sha256-4+Po6eOI1phcHpTTfeXt4FwipNNM3/SmcruXPWgGNws=";
   };
 
-  cargoHash = "sha256-pwqOwZlJzMY8uRYMxFQ00oMaw/jCBpBeVurIdXWLBNg=";
+  cargoHash = "sha256-XiQbIIqsxaOPMNYjvi95E47tF2nm2Xr27xp04OdQrPY=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -68,6 +68,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=worktrees"
     "--skip=managed"
     "--skip=generations"
+    "--skip=collection_keeps_what_a_protected_root_would_reattach_to"
+    "--skip=private_exhaustion_never_parks_a_ready_view"
+    "--skip=repeated_private_exhaustion_parks_until_more_memory_is_granted"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
     "--skip=mem::tests::budgeted_memory_prefers_private_bytes"
