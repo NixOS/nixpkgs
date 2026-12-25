@@ -10,15 +10,15 @@
 
 buildGoModule (finalAttrs: {
   pname = "adguardhome";
-  version = "1.0.2";
+  version = "1.0.3";
   src = fetchFromGitHub {
     owner = "AdguardTeam";
     repo = "AdGuardHome";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IM+deFWD0cVLJr8koiKY0lMaVLLaSRoahCLuwDiqJ+0=";
+    hash = "sha256-lc8TFmjhbYXBPQcs7COiAMyba82+SL/2leE5IsNqvQY=";
   };
 
-  vendorHash = "sha256-gGU1FQtC/nfOY49xvRKLw0pR/Wm4J5E4+syCjqITLgE=";
+  vendorHash = "sha256-l14AfN+K5NKRZvYMwA3RPTKfPZ09fS25rB+tJzgZG8o=";
 
   dashboard = buildNpmPackage {
     inherit (finalAttrs) src version;
