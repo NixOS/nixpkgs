@@ -35,13 +35,13 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "youtubedr";
-  version = "2.10.8";
+  version = "2.11.0";
 
   src = fetchFromGitHub {
     owner = "kkdai";
     repo = "youtube";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CPB+rNpqYoaopgAOhMsS8jVgPgEa1KnHFequnQcNjts=";
+    hash = "sha256-6TVE0Lf/DccIwBqio+ExDWtjbmsj1c4fZQsbUpgCpgY=";
   };
 
   __structuredAttrs = true;
