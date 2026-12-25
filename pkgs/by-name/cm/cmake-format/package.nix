@@ -5,15 +5,14 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "cmake-format";
+  pname = "cmakelang";
   version = "0.6.13";
   # The source distribution does not build because of missing files.
   format = "wheel";
 
   src = fetchPypi {
-    inherit (finalAttrs) version;
+    inherit (finalAttrs) pname version;
     format = "wheel";
-    pname = "cmakelang";
     sha256 = "0kmggnfbv6bba75l3zfzqwk0swi90brjka307m2kcz2w35kr8jvn";
   };
 
