@@ -10,7 +10,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://0pointer.de/lennart/projects/libasyncns/libasyncns-${finalAttrs.version}.tar.gz";
-    sha256 = "0x5b6lcic4cd7q0bx00x93kvpyzl7n2abbgvqbrlzrfb8vknc6jg";
+    hash = "sha256-Txpm50bL5U/zwvutpYQ99Pu750gdgL4APo0RFhk1q3Q=";
   };
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
