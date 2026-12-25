@@ -5,6 +5,7 @@
   lib,
   pkg-config,
   util-linux,
+  bashNonInteractive,
   libcap,
   libtirpc,
   libevent,
@@ -69,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive
     libtirpc
     libcap
     libevent
@@ -86,6 +88,8 @@ stdenv.mkDerivation (finalAttrs: {
     openldap
     cyrus_sasl
   ];
+
+  strictDeps = true;
 
   enableParallelBuilding = true;
 
