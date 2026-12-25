@@ -7,6 +7,7 @@
   setuptools-scm,
   # Runtime
   numpy,
+  scipy,
   scikit-learn,
   matplotlib,
   jax,
@@ -19,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "prosemble";
-  version = "2.5.0";
+  version = "2.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "naotoo1";
     repo = "prosemble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y/poU2k89Qkw3G1CyGpX1D+O8MeBrs8Afp2J/3ym9y8=";
+    hash = "sha256-a54qpQPiOquwwDXryMZfD+TCT3sTUe2ODw95xoAFSFA=";
   };
 
   build-system = [
@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     numpy
+    scipy
     scikit-learn
     matplotlib
     jax
@@ -54,6 +56,12 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeCheckInputs = [ pytestCheckHook ];
+
+  disabledTestPaths = [
+    # Compares the losses of two separately compiled programs bit by bit;
+    # they can differ in the last digits of float32
+    "tests/test_stopping.py::test_training_ends_where_the_rule_says[compiled]"
+  ];
 
   pythonImportsCheck = [
     "prosemble"
