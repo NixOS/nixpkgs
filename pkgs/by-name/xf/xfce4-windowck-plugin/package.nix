@@ -9,9 +9,9 @@
   python3,
   glib,
   gtk3,
-  libwnck,
   libxfce4ui,
   libxfce4util,
+  libxfce4windowing,
   xfce4-panel,
   xfconf,
   gitUpdater,
@@ -19,11 +19,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-windowck-plugin";
-  version = "0.6.1";
+  version = "0.6.2";
 
   src = fetchurl {
     url = "mirror://xfce/src/panel-plugins/xfce4-windowck-plugin/${lib.versions.majorMinor finalAttrs.version}/xfce4-windowck-plugin-${finalAttrs.version}.tar.xz";
-    hash = "sha256-Ay4wXXTxe9ZbKL0mDPGS/PiqDfM9EWCH5IX9E2i3zzk=";
+    hash = "sha256-yAP7fC+V1l6iy/XzBMWQ/RBEFSPN9SmhkttaH3oG7BA=";
   };
 
   strictDeps = true;
@@ -40,9 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     glib
     gtk3
-    libwnck
     libxfce4ui
     libxfce4util
+    libxfce4windowing
     xfce4-panel
     xfconf
   ];
