@@ -114,6 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     tests = {
       nixos = nixosTests.pcsclite;
+      initrd = nixosTests.systemd-initrd-pcscd;
       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
       version = testers.testVersion {
         package = finalAttrs.finalPackage;
