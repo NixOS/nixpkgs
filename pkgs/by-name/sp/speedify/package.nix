@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     homepage = "https://speedify.com/";
+    changelog = "https://speedify.com/category/blog/release-notes/";
     description = "Use multiple internet connections in parallel";
     longDescription = ''
       Combine multiple internet connections (Wi-Fi, 4G, 5G, Ethernet, Starlink, Satellite, and more)

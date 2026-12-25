@@ -157,6 +157,9 @@ buildNpmPackage rec {
           mkdir -p $out/Applications
 
           cp -R packages/bruno-electron/out/**/Bruno.app $out/Applications/
+
+          makeWrapper $out/Applications/Bruno.app/Contents/MacOS/Bruno \
+            $out/bin/bruno
         ''
       else
         ''
