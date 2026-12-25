@@ -39,13 +39,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "linyaps";
-  version = "1.14.4";
+  version = "1.14.6";
 
   src = fetchFromGitHub {
     owner = "OpenAtom-Linyaps";
     repo = finalAttrs.pname;
     tag = finalAttrs.version;
-    hash = "sha256-XtsTqUwoywS9wnJCq1Xc4vA6A7rAW9xUllJFNXgLG/0=";
+    hash = "sha256-krGBGpb8TN8bD+j1fKB24/nj1mYWBrs3u5rUmZeMiHM=";
   };
 
   patches = [
