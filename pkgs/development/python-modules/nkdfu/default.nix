@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  flit-core,
+  flit-core_3,
   fire,
   tqdm,
   intelhex,
@@ -19,7 +19,7 @@ buildPythonPackage rec {
     hash = "sha256-8l913dOCxHKFtpQ83p9RV3sUlu0oT5PVi14FSuYJ9fg=";
   };
 
-  nativeBuildInputs = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   propagatedBuildInputs = [
     fire
