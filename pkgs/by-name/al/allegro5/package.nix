@@ -107,6 +107,9 @@ stdenv.mkDerivation rec {
     sed -e 's@/XInput2.h@/XI2.h@g' -i CMakeLists.txt "src/"*.c
     sed -e 's@Kernel/IOKit/hidsystem/IOHIDUsageTables.h@IOKit/hid/IOHIDUsageTables.h@g' -i include/allegro5/platform/alosx.h
     sed -e 's@OpenAL/@AL/@g' -i addons/audio/openal.c
+    # Fix build with clang 23
+    substituteInPlace addons/native_dialog/osx_dialog.m \
+      --replace-fail '(NSScrollView *)textlog->tl_textview' '(ALLEGScrollView *)textlog->tl_textview'
   '';
 
   cmakeFlags = [
