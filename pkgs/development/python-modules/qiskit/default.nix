@@ -35,14 +35,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "qiskit";
-  version = "2.6.2";
+  version = "2.6.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Qiskit";
     repo = "qiskit";
     tag = finalAttrs.version;
-    hash = "sha256-yVn1Ds00TxUARjgd2EyboR/bs7RS3m/VtQIfecy41W0=";
+    hash = "sha256-go06TTfiUX4tf6ap7khvC8U/ETX74TrBR5tDKvafd1Y=";
   };
 
   nativeBuildInputs = [
@@ -60,7 +60,7 @@ buildPythonPackage (finalAttrs: {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src pname version;
-    hash = "sha256-pFYtZ2jtc3xJhQsXNExsyM3xPY0e9DrUAe5Y3t0zvJ8=";
+    hash = "sha256-o/eIfpeebgOsje65M9iesAmSIDUqMi82Wd5DkO+D1cs=";
   };
 
   dependencies = [
