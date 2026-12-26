@@ -138,6 +138,8 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (nixosTests) pacemaker;
   };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://clusterlabs.org/pacemaker/";
     description = "Open source, high availability resource manager suitable for both small and large clusters";
