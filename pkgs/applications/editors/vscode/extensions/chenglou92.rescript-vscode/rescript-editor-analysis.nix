@@ -18,7 +18,6 @@ ocamlPackages.buildDunePackage (finalAttrs: {
     hash = "sha256-bGCQ/HC6ItQMR0v0wLsF9pNX/Y1sBnp7E+Am0flWhGk=";
   };
 
-  strictDeps = true;
   nativeBuildInputs = [
     ocamlPackages.cppo
   ];

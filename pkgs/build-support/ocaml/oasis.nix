@@ -37,6 +37,7 @@ stdenv.mkDerivation (
     inherit dontStrip;
 
     strictDeps = true;
+    __structuredAttrs = true;
 
     buildPhase = ''
       runHook preBuild
