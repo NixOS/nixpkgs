@@ -123,7 +123,7 @@ in
         '';
       };
 
-      package = mkPackageOption pkgs "pinchflat" { };
+      package = mkPackageOption pkgs "pinchflat-ngx" { };
     };
   };
 
