@@ -9,14 +9,14 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "frescobaldi";
-  version = "4.0.7";
+  version = "4.0.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "frescobaldi";
     repo = "frescobaldi";
     tag = "v${version}";
-    hash = "sha256-tCFK6UHLxDwouqyMbGPLXMtHsMdZ9SURGHV5GJm7z/4=";
+    hash = "sha256-8HThmv0zuhaBDTp6PhfOoDlGN8tXefPBvowP2naY1Ig=";
   };
 
   dependencies = with python3Packages; [
