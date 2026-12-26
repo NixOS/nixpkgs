@@ -794,6 +794,13 @@
     githubId = 1773511;
     name = "Adrien Devresse";
   };
+  adevries17 = {
+    email = "andrew@andrewdevries.net";
+    github = "adevries17";
+    githubId = 63887471;
+    name = "Andrew DeVries";
+    keys = [ { fingerprint = "7E38 0C16 D0C0 EDAF 44E5  D2CE 93A4 D005 2337 C80F"; } ];
+  };
   adfaure = {
     email = "adfaure@pm.me";
     matrix = "@adfaure:matrix.org";
