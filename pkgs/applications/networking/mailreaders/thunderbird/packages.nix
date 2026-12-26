@@ -5,6 +5,7 @@
   callPackage,
   fetchurl,
   fetchpatch2,
+  nixosTests,
   config,
 }:
 
@@ -14,12 +15,18 @@ let
       version,
       sha512,
       updateScript,
+      tests ? { },
       applicationName ? "Thunderbird",
       broken ? stdenv.buildPlatform.is32bit,
     }:
     (buildMozillaMach rec {
       pname = "thunderbird";
-      inherit version updateScript applicationName;
+      inherit
+        version
+        updateScript
+        applicationName
+        tests
+        ;
       application = "comm/mail";
       binaryName = "thunderbird";
       src = fetchurl {
@@ -86,6 +93,10 @@ rec {
   thunderbird = thunderbird-latest;
 
   thunderbird-latest = common {
+    tests = {
+      inherit (nixosTests) thunderbird;
+    };
+
     version = "162.0";
     sha512 = "f67bf77d376073a8026a5af581d2bc4cba077c5bab2b560d2c02b2cc7709ec550ad5ef5f3f8efd08ff22094a69b2c1cb79437d442ff71aaea654b2f098021205";
 
