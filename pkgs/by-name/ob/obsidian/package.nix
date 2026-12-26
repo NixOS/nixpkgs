@@ -14,7 +14,7 @@
 }:
 let
   pname = "obsidian";
-  version = "1.15.1";
+  version = "1.16.2";
   appname = "Obsidian";
   meta = {
     description = "Powerful knowledge base that works on top of a local folder of plain text Markdown files";
@@ -40,17 +40,17 @@ let
   srcs = {
     x86_64-linux = fetchurl {
       url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}.tar.gz";
-      hash = "sha256-CQdPBjXs82YwfYCND+wGwBqHoLzGbabTQSbO7ODrhRk=";
+      hash = "sha256-Isn7J0fOfJYOAwCHzD1vwqHkQCoJ/bguwTFIWjSFJ70=";
     };
 
     aarch64-linux = fetchurl {
       url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/obsidian-${version}-arm64.tar.gz";
-      hash = "sha256-rMIZ5X4mMMSTbnZVEmVytiFn6gLC5m+MJclIrQcrTnA=";
+      hash = "sha256-1wxjDBeRGfb4kW5r3T6kGcrfLZEP4dTwYmvnTTK64Lg=";
     };
 
     aarch64-darwin = fetchurl {
       url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/Obsidian-${version}.dmg";
-      hash = "sha256-4Fx+PiJisUyWW7JG3LdKMPyQmL1mnkKVfE2feI0E/fQ=";
+      hash = "sha256-++FcA+IVJqVMincN5Ku7P6i5dxvbjbWmCExrDsUOyBw=";
     };
   };
 
