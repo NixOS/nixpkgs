@@ -29,6 +29,8 @@ let
     pname = "${pname}-compile_assets";
     inherit version src vendorHash;
 
+    __structuredAttrs = true;
+
     subPackages = [
       "cmd/utilities/compile_assets"
     ];
@@ -42,6 +44,8 @@ buildGoModule {
     src
     vendorHash
     ;
+
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config
