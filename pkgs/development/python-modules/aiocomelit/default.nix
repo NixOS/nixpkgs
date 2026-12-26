@@ -26,10 +26,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-6opsgbIBe7KbZ6GBXcpchYzpN4vwuaFPBraYMdnTHxU=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "setuptools>=84.2.1" "setuptools"
-  '';
+  pythonRelaxBuildSystem = true;
 
   pythonRelaxDeps = [ "pint" ];
 
