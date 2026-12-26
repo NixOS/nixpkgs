@@ -71,6 +71,7 @@ let
     "initrd-root-fs.target"
     "initrd-switch-root.service"
     "initrd-switch-root.target"
+    "initrd-usr-fs.target"
     "initrd.target"
     "kexec.target"
     "kmod-static-nodes.service"
