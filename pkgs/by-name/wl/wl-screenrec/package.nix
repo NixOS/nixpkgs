@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wl-screenrec";
-  version = "0.3.2";
+  version = "0.3.3";
 
   src = fetchFromGitHub {
     owner = "rosalyntg";
     repo = "wl-screenrec";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-x311y/0wRBXvpmVNRh6/TbLgHYvl1y589PNRjW2NCJc=";
+    hash = "sha256-6XXd0X70Thq0W6vBou6I4Ohmz7V+J8XycyfmtJBBoZw=";
   };
 
-  cargoHash = "sha256-3/yVWVNLu03PhgJTwyeatSVY3cvGtWhwEwpvPdBGnKs=";
+  cargoHash = "sha256-FYpusXJYB/xrJNu+F1k+eph0KE6eNrBs+9G/yErk+e8=";
 
   nativeBuildInputs = [
     pkg-config
