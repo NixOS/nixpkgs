@@ -1,0 +1,8 @@
+--- a/src/com.github.tchx84.Flatseal.in
++++ b/src/com.github.tchx84.Flatseal.in
+@@ -1,4 +1,5 @@
+ #!@GJS@
++imports.package._findEffectiveEntryPointName = () => 'com.github.tchx84.Flatseal';
+ imports.package.init({
+   name: "@PACKAGE_NAME@",
+   version: "@PACKAGE_VERSION@",
