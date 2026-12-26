@@ -16,11 +16,10 @@
   python3Packages,
   nix,
   prefetch-yarn-deps,
-  fetchpatch,
   applyPatches,
 }:
 let
-  version = "3.1.0.5799";
+  version = "3.2.1.5871";
   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
   # the already patched lockfile to `fetchYarnDeps`.
   src = applyPatches {
@@ -28,12 +27,10 @@ let
       owner = "Prowlarr";
       repo = "Prowlarr";
       tag = "v${version}";
-      hash = "sha256-9QXMbLf9gF+01oZnBWqc3GKxIETNUsnfJtisYjQfEV0=";
+      hash = "sha256-uMFP6GeOxhUnMgJ13t3AfNSEgiJMnfFcKxwUQWp5Rso=";
     };
     postPatch = ''
       mv src/NuGet.config NuGet.Config
-      substituteInPlace global.json \
-        --replace-fail '10.0.404' '10.0.403'
     '';
   };
   rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
@@ -169,6 +166,7 @@ buildDotnetModule {
     maintainers = with lib.maintainers; [
       pizzapim
       nyanloutre
+      connor-grady
     ];
     mainProgram = "Prowlarr";
     # platforms inherited from dotnet-sdk.
