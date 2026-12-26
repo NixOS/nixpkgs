@@ -4388,11 +4388,6 @@ with pkgs;
   binutils = wrapBintoolsWith {
     bintools = binutils-unwrapped;
   };
-  binutils_nogold = lowPrio (wrapBintoolsWith {
-    bintools = binutils-unwrapped.override {
-      enableGold = false;
-    };
-  });
   binutilsNoLibc = wrapBintoolsWith {
     bintools = binutils-unwrapped;
     libc = targetPackages.preLibcHeaders or preLibcHeaders;
@@ -4424,8 +4419,6 @@ with pkgs;
       darwin.binutils-unwrapped
     else if linker == "bfd" then
       binutils-unwrapped
-    else if linker == "gold" then
-      binutils-unwrapped.override { enableGoldDefault = true; }
     else
       null;
   bintoolsNoLibc = wrapBintoolsWith {
