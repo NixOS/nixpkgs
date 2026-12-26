@@ -24,13 +24,13 @@ let
 in
 stdenv.mkDerivation {
   pname = "drawterm";
-  version = "0-unstable-2026-10-12";
+  version = "0-unstable-2026-12-04";
 
   src = fetchFrom9Front {
     owner = "plan9front";
     repo = "drawterm";
-    rev = "3aa7ce0c084089def7e721d7eb8ab091ab95318e";
-    hash = "sha256-ftMuLarmov/dDKL2Q8SDLZhUmgIQcDJDZkkxSoOW7/M=";
+    rev = "19ce64628f19f17bc7400cdb8fe97a5681a0b357";
+    hash = "sha256-lgEO0SXzMt6DE/Eqw02icJTaJYNQvtituUT8U+CTPKA=";
   };
 
   enableParallelBuilding = true;
