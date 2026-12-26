@@ -10,7 +10,7 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "mpf-check";
-  version = "3.12.0";
+  version = "4.0.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -19,7 +19,7 @@ buildDotnetModule (finalAttrs: {
     owner = "SabreTools";
     repo = "MPF";
     tag = finalAttrs.version;
-    hash = "sha256-/CJxW1c/avoYXy9ICljjiz2LQyyo4rgDrNoqDupbrXQ=";
+    hash = "sha256-glpLvxeaWSNIoBlncKe8O4z8F7H6aKDFHKzEky5N5UY=";
   };
 
   postPatch = ''
