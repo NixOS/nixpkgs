@@ -6,12 +6,6 @@
   fetchFromGitHub,
   python3,
   opencv,
-  nlohmann_json,
-  nanoflann,
-  glm,
-  cxxopts,
-  zlib,
-  zstd,
   nix-update-script,
   config,
   cudaSupport ? config.cudaSupport,
@@ -82,15 +76,9 @@ stdenv'.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    nlohmann_json
-    nanoflann
-    glm
-    cxxopts
     torch.cxxdev
     torch
     opencv
-    zlib
-    zstd
   ]
   ++ lib.optionals rocmSupport [
     rocmPackages.clr
@@ -124,7 +112,6 @@ stdenv'.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "CMAKE_SKIP_RPATH" true)
-    (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
   ]
   ++ lib.optionals rocmSupport [
     (lib.cmakeFeature "GPU_RUNTIME" "HIP")
