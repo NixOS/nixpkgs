@@ -114,6 +114,9 @@
   "dev-environments": [
     "index.html#dev-environments"
   ],
+  "dotnet-sdk-workloads": [
+    "index.html#dotnet-sdk-workloads"
+  ],
   "ex-build-helpers-extendMkDerivation": [
     "index.html#ex-build-helpers-extendMkDerivation"
   ],

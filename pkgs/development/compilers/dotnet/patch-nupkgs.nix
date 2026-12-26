@@ -11,6 +11,7 @@
   patchelf,
   writeShellScriptBin,
   fetchurl,
+  preserveAndroidExecutables ? false,
 }:
 
 let
@@ -39,6 +40,9 @@ let
     )
   );
 
+  # Keep the default script unchanged: it is also used to bootstrap the SDK.
+  androidFilter = lib.optionalString preserveAndroidExecutables " && [[ $interpreter != /system/bin/linker && $interpreter != /system/bin/linker64 ]]";
+
 in
 writeShellScriptBin "patch-nupkgs" (
   ''
@@ -65,7 +69,7 @@ writeShellScriptBin "patch-nupkgs" (
         if [[ "$p" != *.nix-patched ]] \
           && isELF "$p" \
           && interpreter=$(${patchelf}/bin/patchelf --print-interpreter "$p") \
-          && [ -n "$interpreter" ]; then
+          && [ -n "$interpreter" ]${androidFilter}; then
           tmp="$p".$$.nix-patched
           # if this fails to copy then another process must have patched it
           cp --reflink=auto "$p" "$tmp" || continue
