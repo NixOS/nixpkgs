@@ -19,13 +19,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   build-system = with python3Packages; [ hatchling ];
 
-  dependencies = with python3Packages; [
-    xdg-base-dirs
-    urwid
-    urwid-readline
-  ];
+  dependencies = with python3Packages; [ xdg-base-dirs ];
 
-  pythonRelaxDeps = [
+  # Unused, removed upstream after 1.1.0
+  pythonRemoveDeps = [
     "urwid"
     "urwid-readline"
   ];
