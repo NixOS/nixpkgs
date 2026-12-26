@@ -24,6 +24,7 @@
   docbook-xsl-nons,
   docbook_xml_dtd_42,
   samba,
+  wsdd,
   libmtp,
   gnomeSupport ? false,
   gnome,
@@ -59,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     patchShebangs test
+    substituteInPlace daemon/meson.build \
+      --replace-fail '-DWSDD_PROGRAM="wsdd"' '-DWSDD_PROGRAM="${lib.getExe wsdd}"'
   '';
 
   nativeBuildInputs = [
@@ -115,6 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dfuse=false"
     "-Dcdda=false"
     "-Dsmb=false"
+    "-Dwsdd=false" # wsdd backend links discovered hosts as smb:// URIs
     "-Dmtp=false"
     "-Dadmin=false"
     "-Dgphoto2=false"
