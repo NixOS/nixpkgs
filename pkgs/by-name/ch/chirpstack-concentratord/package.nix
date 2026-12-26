@@ -10,16 +10,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "chirpstack-concentratord";
-  version = "4.7.1";
+  version = "4.7.2";
 
   src = fetchFromGitHub {
     owner = "chirpstack";
     repo = "chirpstack-concentratord";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-icvbZjqsDf/RLiDUyx0lQKRVHFh6FNxkLVkv9kckDBc=";
+    hash = "sha256-tCyYNl0aKXyDm9C4NlkLl1f4RnRVhwY9A3K2pFlrtGc=";
   };
 
-  cargoHash = "sha256-iJhNaXv5a8+9TZJGLdKZdq1VFE09w0L/05V1y6kabN0=";
+  cargoHash = "sha256-/z5X1coDNwITbTyh6lZlREb/saNOKm/QuQGTppuSsBs=";
 
   buildInputs = [
     libloragw-2g4
