@@ -38,10 +38,14 @@ stdenv.mkDerivation {
     EOF
   '';
 
-  nativeBuildInputs = [ ed ];
-  buildInputs = [
+  strictDeps = true;
+  __structuredAttrs = true;
+  nativeBuildInputs = [
+    ed
     perl
     which
+  ];
+  buildInputs = [
     wayland
     libxkbcommon
   ];
