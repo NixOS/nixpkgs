@@ -6,13 +6,13 @@
 
 mkNginxPlugin (finalAttrs: {
   pname = "cache-purge";
-  version = "4.0.2";
+  version = "4.0.4";
 
   src = fetchFromGitHub {
     owner = "nginx-modules";
     repo = "ngx_cache_purge";
     tag = finalAttrs.version;
-    hash = "sha256-StZWsatlHcDyIG+9rfgvsPk3V/7gRqxHGrHpO8MJWYk=";
+    hash = "sha256-5/fJEVoZysDBGQmYhrGIJf8OEOcDV2CEWPPRaLvpFFc=";
   };
 
   meta = {
