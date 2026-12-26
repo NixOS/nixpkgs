@@ -53,7 +53,7 @@ let
 
   aflplusplus = stdenvNoCC.mkDerivation rec {
     pname = "aflplusplus";
-    version = "5.00c";
+    version = "5.03c";
 
     src = fetchFromGitHub {
       owner = "AFLplusplus";
@@ -61,9 +61,9 @@ let
       tag = "v${version}";
       hash =
         if withNyx then
-          "sha256-a11ff9cxaQd7I06xHDahrysuce92M5zSGsamTaFNLYU="
+          "sha256-bA9sIUXbgK3qhg56ttiFkSQCPjs5q+5ejPxVWyqJpnE="
         else
-          "sha256-lox5UYCSjp4Vu6oBc5+wZDBAufGaCiVxJqp74LDrw8k=";
+          "sha256-kQ4f/4F3nlPp0wxG7HE3QSJvQYbfRy0BfYJMVGg1o4w=";
       fetchSubmodules = withNyx;
     };
 
