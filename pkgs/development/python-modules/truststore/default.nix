@@ -24,7 +24,7 @@ buildPythonPackage rec {
 
   build-system = [ flit-core_3 ];
 
-  dependencies = [
+  nativeCheckInputs = [
     aiohttp
     httpx
     pyopenssl
