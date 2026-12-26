@@ -1,0 +1,38 @@
+The heap at the address the runtime asks for on FreeBSD, which does not keep
+it as a hint.  FreeBSD moves a hint that falls where the C heap may grow, up
+to kern.maxdsiz (32 GB) above the data segment, to the end of that area and
+with ASLR to a random page above it.  HEAP_BASE from ghc-bootstrap's
+rts/patches/0003-mblock-map-window.patch, 0x500000000, lies in that area, so
+the first megablock comes back misaligned, getMBlocks falls back to an
+unhinted mmap, which lands anywhere, and the runtime stops with "lie outside
+the mblock map window".
+
+MAP_FIXED with MAP_EXCL asks for the address itself and fails rather than
+replace a mapping already there, and then the runtime asks for any address,
+as on Darwin, and stops the same way.  The stack and the shared libraries sit
+at the end of the C heap's area, which leaves the heap 12 GB from 0x500000000.
+
+--- a/ghc/rts/MBlock.c
++++ b/ghc/rts/MBlock.c
+@@ -123,6 +123,21 @@
+ 	barf("memory allocation failed (requested %d bytes)", size);
+     else
+ 	vm_protect(mach_task_self(),ret,size,FALSE,VM_PROT_READ|VM_PROT_WRITE);
++#elif freebsd_TARGET_OS
++    // FreeBSD moves a hint that falls where the C heap may grow, as
++    // HEAP_BASE does, to the end of that area and with ASLR to a random
++    // page above it, which is not megablock-aligned, so getMBlocks would
++    // fall back to an unhinted mapping outside the mblock map's window.
++    // So ask for the address itself, with MAP_EXCL so as not to replace a
++    // mapping already there, and failing that, as on Darwin above, for any
++    // address.
++    ret = (void *)-1;
++    if (addr)
++	ret = mmap(addr, size, PROT_READ | PROT_WRITE | PROT_EXEC,
++		   MAP_ANON | MAP_PRIVATE | MAP_FIXED | MAP_EXCL, -1, 0);
++    if (ret == (void *)-1)
++	ret = mmap(0, size, PROT_READ | PROT_WRITE | PROT_EXEC,
++		   MAP_ANON | MAP_PRIVATE, -1, 0);
+ #else
+     ret = mmap(addr, size, PROT_READ | PROT_WRITE | PROT_EXEC, 
+ 	       MAP_ANON | MAP_PRIVATE, -1, 0);

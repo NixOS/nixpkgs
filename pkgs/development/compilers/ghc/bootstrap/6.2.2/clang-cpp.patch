@@ -1,0 +1,165 @@
+GHC 6.2.2 preprocesses Haskell source with the C compiler's preprocessor in
+traditional mode, as C, and the sources rely on three ways in which GNU cpp
+differs from clang's there.  clang takes a # after leading whitespace for a
+directive, so the closing #-} of a pragma on a line of its own stops it.  It
+expands a function-like macro only when the ( follows the name directly, so
+ASSERT (e) stays in the source.  After a macro call over several lines, or a
+line that ends in a backslash, it indents the next line by its column in
+bytes, which counts a tab as one, where GNU cpp keeps the line's own tabs.
+The driver now preprocesses Haskell source as assembler-with-cpp, as later
+GHCs do for clang, which passes such lines through; the macro calls of the
+modules this build compiles lose the space; and the three lines of code that
+follow such a call or line are indented with spaces.  With gcc, every module
+but DriverPipeline, UniqFM, Simplify and SetLevels preprocesses to the same
+text as before, byte for byte, and the last three to the same layout.
+
+--- a/ghc/compiler/absCSyn/PprAbsC.lhs
++++ b/ghc/compiler/absCSyn/PprAbsC.lhs
+@@ -386,13 +386,13 @@ pprAbsC stmt@(CCallTypedef is_tdef (CCallSpec op_str cconv _) uniq results args)
+       -- all others should be non-void
+      non_void_args =
+ 	let nvas = init args
+-	in ASSERT (all non_void nvas) nvas
++	in ASSERT(all non_void nvas) nvas
+ 
+       -- there will usually be two results: a (void) state which we
+       -- should ignore and a (possibly void) result.
+      non_void_results =
+ 	let nvrs = grab_non_void_amodes results
+-	in ASSERT (listLengthCmp nvrs 1 /= GT) nvrs
++	in ASSERT(listLengthCmp nvrs 1 /= GT) nvrs
+ 
+ pprAbsC (CCodeBlock lbl abs_C) _
+   = if not (isJust(nonemptyAbsC abs_C)) then
+@@ -925,14 +925,14 @@ pprFCall call uniq args results vol_regs
+ 
+     non_void_args = 
+ 	let nvas = init args
+-	in ASSERT2 ( all non_void nvas, ppr call <+> hsep (map pprAmode args) )
++	in ASSERT2( all non_void nvas, ppr call <+> hsep (map pprAmode args) )
+ 	nvas
+     -- the last argument will be the "I/O world" token (a VoidRep)
+     -- all others should be non-void
+ 
+     non_void_results =
+ 	let nvrs = grab_non_void_amodes results
+-	in ASSERT (forDotnet || listLengthCmp nvrs 1 /= GT) nvrs
++	in ASSERT(forDotnet || listLengthCmp nvrs 1 /= GT) nvrs
+     -- there will usually be two results: a (void) state which we
+     -- should ignore and a (possibly void) result.
+ 
+--- a/ghc/compiler/codeGen/ClosureInfo.lhs
++++ b/ghc/compiler/codeGen/ClosureInfo.lhs
+@@ -730,7 +730,7 @@ getEntryConvention name lf_info arg_kinds
+ 		JumpToIt (thunkEntryLabel name std_form_info updatable)
+ 
+ 	LFUnknown True  -> SlowCall -- might be a function
+-	LFUnknown False -> ASSERT2 (null arg_kinds, ppr name <+> ppr arg_kinds) EnterIt -- not a function
++	LFUnknown False -> ASSERT2(null arg_kinds, ppr name <+> ppr arg_kinds) EnterIt -- not a function
+ 
+ 	LFBlackHole _ -> SlowCall -- Presumably the black hole has by now
+ 				  -- been updated, but we don't know with
+--- a/ghc/compiler/deSugar/DsExpr.lhs
++++ b/ghc/compiler/deSugar/DsExpr.lhs
+@@ -106,7 +106,7 @@ dsLet (IPBinds binds) body
+ -- Silently ignore INLINE pragmas...
+ dsLet bind@(MonoBind (AbsBinds [] [] exports inlines binds) sigs is_rec) body
+   | or [isUnLiftedType (idType g) | (_, g, l) <- exports]
+-  = ASSERT (case is_rec of {NonRecursive -> True; other -> False})
++  = ASSERT(case is_rec of {NonRecursive -> True; other -> False})
+ 	-- Unlifted bindings are always non-recursive
+ 	-- and are always a Fun or Pat monobind
+ 	--
+--- a/ghc/compiler/main/DriverPipeline.hs
++++ b/ghc/compiler/main/DriverPipeline.hs
+@@ -507,8 +507,11 @@ runPhase Cpp basename suff input_fn get_output_fn maybe_loc
+ 			    ++ map SysTools.Option hs_src_cpp_opts
+ 			    ++ map SysTools.Option hscpp_opts
+ 			    ++ map SysTools.Option md_c_flags
++			    -- Preprocess as assembler-with-cpp, as later GHCs do: in C,
++			    -- clang takes a # after leading whitespace, as in a closing
++			    -- #-}, for a directive
+ 			    ++ [ SysTools.Option     "-x"
+-			       , SysTools.Option     "c"
++			       , SysTools.Option     "assembler-with-cpp"
+ 			       , SysTools.Option     input_fn
+ 	-- We hackily use Option instead of FileOption here, so that the file
+ 	-- name is not back-slashed on Windows.  cpp is capable of
+--- a/ghc/compiler/parser/RdrHsSyn.lhs
++++ b/ghc/compiler/parser/RdrHsSyn.lhs
+@@ -778,9 +778,9 @@ parseCImport :: FastString
+ 	     -> P ForeignImport
+ parseCImport entity cconv safety v
+   -- FIXME: we should allow white space around `dynamic' and `wrapper' -=chak
+-  | entity == FSLIT ("dynamic") = 
++  | entity == FSLIT("dynamic") = 
+     return $ CImport cconv safety nilFS nilFS (CFunction DynamicTarget)
+-  | entity == FSLIT ("wrapper") =
++  | entity == FSLIT("wrapper") =
+     return $ CImport cconv safety nilFS nilFS CWrapper
+   | otherwise		       = parse0 (unpackFS entity)
+     where
+--- a/ghc/compiler/rename/RnEnv.lhs
++++ b/ghc/compiler/rename/RnEnv.lhs
+@@ -422,7 +422,7 @@ lookupQualifiedName rdr_name
+     	   avail	     <- avails,
+     	   name 	     <- availNames avail,
+     	   nameOccName name == occ ] of
+-      (n:ns) -> ASSERT (null ns) returnM n
++      (n:ns) -> ASSERT(null ns) returnM n
+       _      -> unboundName rdr_name
+ 
+ lookupSrcName :: RdrName -> TcRn m Name
+--- a/ghc/compiler/simplCore/SetLevels.lhs
++++ b/ghc/compiler/simplCore/SetLevels.lhs
+@@ -773,7 +773,7 @@ absVarsOf dest_lvl (_, lvl_env, _, id_env) v
+     zap v | isId v = WARN( workerExists (idWorkerInfo v) ||
+ 		           not (isEmptyCoreRules (idSpecialisation v)),
+ 		           text "absVarsOf: discarding info on" <+> ppr v )
+-		     setIdInfo v vanillaIdInfo
++                     setIdInfo v vanillaIdInfo
+ 	  | otherwise = v
+ \end{code}
+ 
+--- a/ghc/compiler/simplCore/Simplify.lhs
++++ b/ghc/compiler/simplCore/Simplify.lhs
+@@ -913,7 +913,7 @@ simplVar env var cont
+ 	ContEx se e     -> simplExprF (setSubstEnv env se) e cont
+ 	DoneId var1 occ -> WARN( not (isInScope var1 (getSubst env)) && mustHaveLocalBinding var1,
+ 				 text "simplVar:" <+> ppr var )
+-			   completeCall (zapSubstEnv env) var1 occ cont
++                           completeCall (zapSubstEnv env) var1 occ cont
+ 		-- The template is already simplified, so don't re-substitute.
+ 		-- This is VITAL.  Consider
+ 		--	let x = e in
+--- a/ghc/compiler/stgSyn/CoreToStg.lhs
++++ b/ghc/compiler/stgSyn/CoreToStg.lhs
+@@ -218,7 +218,7 @@ consistentCafInfo id bind
+   | occNameFS (nameOccName (idName id)) == FSLIT("sat")
+   = safe
+   | otherwise
+-  = WARN (not exact, ppr id) safe
++  = WARN(not exact, ppr id) safe
+   where
+ 	safe  = id_marked_caffy || not binding_is_caffy
+ 	exact = id_marked_caffy == binding_is_caffy
+@@ -1042,7 +1042,7 @@ getFVSet :: FreeVarsInfo -> VarSet
+ getFVSet fvs = mkVarSet (getFVs fvs)
+ 
+ plusFVInfo (id1,hb1,info1) (id2,hb2,info2)
+-  = ASSERT (id1 == id2 && hb1 `check_eq_how_bound` hb2)
++  = ASSERT(id1 == id2 && hb1 `check_eq_how_bound` hb2)
+     (id1, hb1, combineStgBinderInfo info1 info2)
+ 
+ #ifdef DEBUG
+--- a/ghc/compiler/utils/UniqFM.lhs
++++ b/ghc/compiler/utils/UniqFM.lhs
+@@ -334,7 +334,7 @@ plusUFM_C f fm1 fm2	= mix_trees fm1 fm2
+ 		--     t1   t2	    t1'	  t2'		      t1   t2 + j'
+ 		--						       / \
+ 		--						     t1'  t2'
+-	  mix_branches (LeftRoot Leftt) -- | trace "LL" True
++          mix_branches (LeftRoot Leftt) -- | trace "LL" True
+ 	    = mkSLNodeUFM
+ 		(NodeUFMData j p)
+ 		(mix_trees t1 right_t)
