@@ -53,7 +53,7 @@ stdenv.mkDerivation (
   in
   {
     pname = "t3code-unwrapped";
-    version = "0.1.17";
+    version = "0.1.18";
     strictDeps = true;
     __structuredAttrs = true;
 
@@ -61,7 +61,7 @@ stdenv.mkDerivation (
       owner = "pingdotgg";
       repo = "t3code";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-S9Rq49GulW3bryT66IfT1wvAtw5zswnT8JvfPwgxazM=";
+      hash = "sha256-XZCFcfX3hXEYxmWjqo+18tLf/pGuvkUye1K8WXK9L04=";
     };
 
     patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
@@ -122,8 +122,11 @@ stdenv.mkDerivation (
         ;
 
       fetcherVersion = 5;
-      hash = "sha256-/OnlJ15FHNm53qjSpTW5l8007olKp5cAuJ18dk6VAzI=";
+      hash = "sha256-17nEz52MVS4lZkP5sPaOuLJAxJvj8AUhn0M5lm3eUZA=";
     };
+
+    # Keep pnpm from writing to the store index during offline installs.
+    pnpmInstallFlags = [ "--frozen-store" ];
 
     # Don't let pnpm reinstall dependencies after the version update.
     env.pnpm_config_verify_deps_before_run = "false";
@@ -181,7 +184,7 @@ stdenv.mkDerivation (
       # Reinstall runtime dependencies because --prod leaves previously installed
       # build tools in node_modules/.pnpm.
       rm -rf node_modules apps/{server,desktop}/node_modules
-      pnpm install --offline --prod --ignore-scripts --frozen-lockfile \
+      pnpm install --offline --prod --ignore-scripts --frozen-lockfile --frozen-store \
         --filter t3 --filter @t3tools/desktop
 
       # Keep only the native binaries for this platform.
@@ -195,6 +198,10 @@ stdenv.mkDerivation (
       cp -r --parents \
         node_modules apps/server/{node_modules,dist} apps/desktop/{node_modules,dist-electron} \
         "$out/libexec/t3code"
+
+      # Vite emits worker entries in build completion order.
+      manifest=apps/server/dist/client/.vite/manifest.json
+      jq --sort-keys . "$manifest" > "$out/libexec/t3code/$manifest"
 
       # Electron derives the app name, and with it the safeStorage keyring /
       # Keychain identity, from `productName` or `name`. Use `t3code` like the
