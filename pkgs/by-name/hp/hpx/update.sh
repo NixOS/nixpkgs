@@ -3,7 +3,7 @@
 
 set -euo pipefail
 
-nix-update hpx
+nix-update hpx --use-github-releases
 
 src="$(nix-build --no-out-link -A hpx.src)"
 rev="$(awk '
