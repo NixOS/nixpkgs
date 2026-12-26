@@ -28,8 +28,11 @@ copyPkgconfigItems() {
         return
     fi
 
+    local -a pkgconfigItemsArray=()
+    concatTo pkgconfigItemsArray pkgconfigItems
+
     pkgconfigdir="${!outputDev}/lib/pkgconfig"
-    for pkgconfigItem in $pkgconfigItems; do
+    for pkgconfigItem in "${pkgconfigItemsArray[@]}"; do
         if [[ -f "$pkgconfigItem" ]]; then
             substituteAllInPlace "$pkgconfigItem"
             echo "Copying '$pkgconfigItem' into '${pkgconfigdir}'"
