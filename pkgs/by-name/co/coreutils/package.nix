@@ -42,7 +42,7 @@ let
     optionals
     optionalString
     ;
-  isCross = (stdenv.hostPlatform != stdenv.buildPlatform);
+  isCross = stdenv.hostPlatform != stdenv.buildPlatform;
   # stdbuf relies on an LD_PRELOAD shared library, so it is not built in
   # static builds; drop it from the binlore override there.
   #
@@ -51,17 +51,12 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "coreutils" + (optionalString (!minimal) "-full");
-  version = "9.12";
+  version = "9.13";
 
   src = fetchurl {
     url = "mirror://gnu/coreutils/coreutils-${finalAttrs.version}.tar.xz";
-    hash = "sha256-pIAZhVlzPps9qZnpBUOsb4iKLKpUTY1mTFofF+Uo4hA=";
+    hash = "sha256-EO7NaeJIo8eMgQOsvtso6qQOjUEfDyvHebocAW2qePk=";
   };
-
-  patches = [
-    # https://github.com/NixOS/nixpkgs/pull/564032#issuecomment-5711340439
-    ./only_quote_env_and_printenv_when_outputting_to_tty.patch
-  ];
 
   postPatch = ''
     # The test tends to fail on btrfs, f2fs and maybe other unusual filesystems.
@@ -102,6 +97,9 @@ stdenv.mkDerivation (finalAttrs: {
       echo "int main() { return 77; }" > "$f"
     done
 
+    # We don't have /etc/services in the sandbox
+    echo "int main() { return 77; }" > gnulib-tests/test-servent.c
+
     # These tests sometimes fail on ZFS-backed NFS filesystems
     sed '2i echo "Skipping test: fails on zfs " && exit 77' -i gnulib-tests/test-file-has-acl-1.sh
     sed '2i echo "Skipping test: fails on zfs " && exit 77' -i gnulib-tests/test-set-mode-acl-1.sh
@@ -112,7 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     # flaky on some filesystems due to non-deterministic disk usage
     sed '2i echo Skipping du deref test && exit 77' -i ./tests/du/deref.sh
-    sed '2i echo Skipping du inacc-dir test && exit 77' -i ./tests/du/inacc-dir.sh
 
     # fails when syscalls related to acl not being available, e.g. in sandboxed environment
     sed '2i echo Skipping ls -al with acl test && exit 77' -i ./tests/ls/acl.sh
