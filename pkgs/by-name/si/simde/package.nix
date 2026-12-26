@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "simde";
-  version = "0.8.2";
+  version = "0.8.4";
 
   src = fetchFromGitHub {
     owner = "simd-everywhere";
     repo = "simde";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-igjDHCpKXy6EbA9Mf6peL4OTVRPYTV0Y2jbgYQuWMT4=";
+    hash = "sha256-s6RWDdjCn0d4sBkWgEw3eX07O9JTOCIIF9XSz38ezXw=";
   };
 
   nativeBuildInputs = [
