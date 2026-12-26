@@ -2,25 +2,21 @@
   lib,
   buildNpmPackage,
   fetchFromGitHub,
+  nix-update-script,
 }:
 
 buildNpmPackage (finalAttrs: {
   pname = "nezha-theme-admin";
-  version = "2.7.1";
+  version = "2.13.0";
 
   src = fetchFromGitHub {
     owner = "nezhahq";
     repo = "admin-frontend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Qd/nRlsDaBK2JgDPjtma+P6Juf4Yr0I1R2Rht0WVi/0=";
+    hash = "sha256-uxt0AoL304HY7wFZbYAsTzNw64pSPAfLbU5GOkhn3W0=";
   };
 
-  # TODO: Remove after upstream fixes resolved missing.
-  postPatch = ''
-    cp ${./package-lock.json} package-lock.json
-  '';
-
-  npmDepsHash = "sha256-sl9RYa07pIj/Fyj6GjYnOkCLrwSouf7NGjdxCC5sKV8=";
+  npmDepsHash = "sha256-1PvVXjBKSri3+zc/Ma4Z3sXb4OZuFMSxHc9cvHuppGg=";
   npmFlags = [ "--legacy-peer-deps" ];
   npmPackFlags = [ "--ignore-scripts" ];
   npmBuildScript = "build-ignore-error";
@@ -34,7 +30,7 @@ buildNpmPackage (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Nezha monitoring admin frontend";

@@ -8,16 +8,18 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "nezha-agent";
-  version = "2.5.2";
+  version = "2.12.3";
 
   src = fetchFromGitHub {
     owner = "nezhahq";
     repo = "agent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-n+YY+Wf/WZrrQR0RljwDyB8blqnnl39Sc5LbDeHrSy4=";
+    hash = "sha256-m9r81hKWmUpepj0FCYX8ih0L98JcbjdTNOhrcOh2DT8=";
   };
 
-  vendorHash = "sha256-Kvp7rxx70bOjsNB0uz3egIHz4e7O/5dYTfOeMexzOdI=";
+  vendorHash = "sha256-dPZKAv2ddO765H9iR9u4G+y62pYU3bbD8imAqFUhCHg=";
+
+  patches = [ ./skip-unsupported-xattrs.patch ];
 
   ldflags = [
     "-s"
