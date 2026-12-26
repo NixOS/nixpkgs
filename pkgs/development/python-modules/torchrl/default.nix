@@ -89,6 +89,13 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-AxnTz+Z2aChf5d2Sh5cCfzl0hVs/HJnvorQpdkl0nQ0=";
   };
 
+  patches = [
+    # Backport Minari/OpenX allow_pickle support for tensordict 0.16:
+    # https://github.com/pytorch/rl/pull/4841
+    # https://github.com/pytorch/rl/pull/4851
+    ./tensordict-0.16.patch
+  ];
+
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail "pybind11[global]" "pybind11"
@@ -106,6 +113,7 @@ buildPythonPackage (finalAttrs: {
   dontUseCmakeConfigure = true;
 
   pythonRelaxDeps = [
+    # https://github.com/pytorch/rl/pull/4897
     "tensordict"
   ];
   dependencies = [
