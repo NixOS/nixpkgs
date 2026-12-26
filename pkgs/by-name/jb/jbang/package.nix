@@ -7,6 +7,7 @@
   bashNonInteractive,
   coreutils,
   curl,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation rec {
@@ -33,7 +34,7 @@ stdenv.mkDerivation rec {
     cp -r . $out
     wrapProgram $out/bin/jbang \
       --set JAVA_HOME ${jdk} \
-      --prefix PATH ${
+      --prefix PATH : ${
         lib.makeBinPath [
           (placeholder "out")
           coreutils
@@ -44,9 +45,10 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
-  installCheckPhase = ''
-    $out/bin/jbang --version 2>&1 | grep -q "${version}"
-  '';
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
 
   meta = {
     description = "Run java as scripts anywhere";
