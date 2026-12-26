@@ -3,6 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   just,
+  aws-lc,
   openssl,
   pkg-config,
   runCommand,
@@ -12,13 +13,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "task-keeper";
-  version = "0.35.3";
+  version = "0.35.7";
 
   src = fetchFromGitHub {
     owner = "linux-china";
     repo = "task-keeper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-T68AtpWTJCT2D9fqG/qxriofYYTcKc429njbMCFaTcw=";
+    hash = "sha256-bXKjduP7i0fBp0+Znxm9mn7vqJWlyMeeWd5XjMwkqS4=";
   };
 
   env = {
@@ -26,9 +27,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ openssl ];
+  buildInputs = [
+    aws-lc
+    openssl
+  ];
 
-  cargoHash = "sha256-eox9D/6YrdlkTRN8X6nmkuDmr3edoyyj4Wn0fDfhYyI=";
+  cargoHash = "sha256-s0Q1IOHITUAS3ZFvBVROMA9KeGF9YE3UiODt1Kar1HA=";
 
   # tests depend on many packages (java, node, python, sbt, ...) - which I'm not currently willing to set up 😅
   doCheck = false;

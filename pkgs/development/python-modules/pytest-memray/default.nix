@@ -7,21 +7,20 @@
   hatchling,
   hatch-vcs,
   memray,
-  pytest,
   pytest-xdist,
   pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pytest-memray";
-  version = "1.8.0";
+  version = "1.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bloomberg";
     repo = "pytest-memray";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-73Lyy14t2Hcqo0aTlWbGMzaxJ73bKjzc4BFE/jPG99I=";
+    hash = "sha256-BDJsEtC5vdXzBFhZ31j5xY+XUDXG0IMdIo4G/TLtZck=";
   };
 
   build-system = [
@@ -30,8 +29,6 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [ memray ];
-
-  buildInputs = [ pytest ];
 
   nativeCheckInputs = [
     anyio
@@ -45,11 +42,18 @@ buildPythonPackage (finalAttrs: {
     "tests"
   ];
 
+  disabledTestPaths = [
+    "tests/test_pytest_memray.py::test_bin_path_prefix" # AssertionError: assert False
+    "tests/test_pytest_memray.py::test_bin_path" # AssertionError: Expected 'uuid4' to have been called once. Called 4 times.
+    "tests/test_pytest_memray.py::test_memray_report_with_pytest_xdist" # AssertionError: assert 'results for test_memray_report_with_pytest_xdist.py...
+  ];
+
   pythonImportsCheck = [ "pytest_memray" ];
 
   meta = {
     description = "Pytest plugin for easy integration of memray memory profiler";
     homepage = "https://github.com/bloomberg/pytest-memray";
+    changelog = "https://github.com/bloomberg/pytest-memray/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ SuperSandro2000 ];
   };

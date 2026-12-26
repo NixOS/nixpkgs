@@ -8,15 +8,15 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "oxvg";
-  version = "0.0.7";
+  version = "0.0.11";
   __structuredAttrs = true;
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-x2xK37GOQOu7tdOmxUxitdpDfEXzfrJveNnbjHCeuvs=";
+    hash = "sha256-t06Dt7WundRI06bes97GVwqDqVIi347pNfbSFaAAGr4=";
   };
 
-  cargoHash = "sha256-NYMf4enipgr1dsiJMsSRpWHRi3BVDH92WRmYDOfmXVU=";
+  cargoHash = "sha256-YSEFdbdil/MjGrrsdop81MCYeEPIcgT0u3KYjP5FP2k=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

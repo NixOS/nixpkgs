@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   flex,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [ flex ];
+
+  strictDeps = true;
 
   makeFlags = [
     "PREFIX=$(out)"
@@ -46,18 +49,24 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  passthru = { inherit (finalAttrs) se_url; };
+  passthru = {
+    inherit (finalAttrs) se_url;
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+  };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "SELinux binary policy manipulation library";
-    homepage = "http://userspace.selinuxproject.org";
+    homepage = "https://github.com/SELinuxProject/selinux";
     platforms = lib.platforms.linux;
     # Note: changing maintainers here changes maintainers for all SELinux-related libraries
     maintainers = with lib.maintainers; [
       RossComputerGuy
       numinit
+      naxdy
     ];
     license = lib.licenses.gpl2Plus;
-    pkgConfigModules = [ "libselinux" ];
+    pkgConfigModules = [ "libsepol" ];
   };
 })

@@ -40,14 +40,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libpq";
-  version = "18.6";
+  version = "19.0";
 
-  src = fetchFromGitHub {
+  src = fetchFromGitHub rec {
     owner = "postgres";
     repo = "postgres";
     # rev, not tag, on purpose: see generic.nix.
-    rev = "refs/tags/REL_18_6";
-    hash = "sha256-ySffxlG7jlNyzx++BmIN+WuaQ9TMAJt/qER9wIjd6B8=";
+    rev = "refs/tags/REL_19_0";
+    hash = "sha256-nto9w6pCC15nFiVtH7ZeZS00RxNNy85ZzjZVhqgq3Gc=";
+    # rev might be "refs/tags/REL_x_y" which is not a valid tag
+    meta.identifiers.purlParts = {
+      type = "github";
+      spec = "postgres/postgres@${lib.removePrefix "refs/tags/" rev}";
+    };
   };
 
   __structuredAttrs = true;
@@ -79,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
     perl
     pkg-config
   ];
+
+  strictDeps = true;
 
   # causes random build failures
   enableParallelBuilding = false;

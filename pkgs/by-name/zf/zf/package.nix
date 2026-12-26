@@ -4,37 +4,47 @@
   fetchFromGitHub,
   installShellFiles,
   testers,
-  zig_0_15,
-  callPackage,
+  zig_0_16,
 }:
 
+let
+  zig = zig_0_16;
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "zf";
-  upstreamVersion = "0.10.3";
-  version = "${finalAttrs.upstreamVersion}-unstable-2025-10-14";
-  rev = "3c52637b7e937c5ae61fd679717da3e276765b23";
+  version = "0.11.0";
 
   src = fetchFromGitHub {
     owner = "natecraddock";
     repo = "zf";
-    rev = finalAttrs.rev;
-    hash = "sha256-BfAZILill3I/nBf1oWwol77N34Jcpm4hudC+XSeMgZY=";
+    tag = finalAttrs.version;
+    hash = "sha256-LHurWwqK8jhP8AZd/CXrMJNeVsKftRCTN31/EgEgKaA=";
   };
+
+  zigDeps = zig.fetchDeps {
+    inherit (finalAttrs) src pname version;
+    fetchAll = true;
+    hash = "sha256-HwbvFyVkiim3OxTM/Zf69TEOuMi/K8T18Q+NlG67dN4=";
+  };
+
+  postConfigure = ''
+    ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
+  '';
+
+  # upstream still reports 0.10.3 at the 0.11.0 tag
+  postPatch = ''
+    substituteInPlace src/tui/opts.zig \
+      --replace-fail 'const version = "0.10.3";' 'const version = "${finalAttrs.version}";'
+  '';
 
   nativeBuildInputs = [
     installShellFiles
-    zig_0_15
+    zig
   ];
-
-  deps = callPackage ./deps.nix {
-    name = "${finalAttrs.pname}-cache-${finalAttrs.version}";
-  };
 
   dontSetZigDefaultFlags = true;
 
   zigBuildFlags = [
-    "--system"
-    "${finalAttrs.deps}"
     "-Dcpu=baseline"
     "-Doptimize=ReleaseFast"
   ];
@@ -53,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests.version = testers.testVersion {
     package = finalAttrs.finalPackage;
-    version = finalAttrs.upstreamVersion;
+    version = finalAttrs.version;
   };
 
   meta = {

@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hexpatch";
-  version = "1.13.0";
+  version = "1.13.2";
 
   src = fetchFromGitHub {
     owner = "Etto48";
     repo = "HexPatch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MJNTqCesHGuKkTu3igvU5XSfZRHh2BTabfJmE62+hh4=";
+    hash = "sha256-9UjIgthhkVaf51pICmJ3acONAVGu75YBTS0R1tc2zCk=";
   };
 
-  cargoHash = "sha256-AUrYy63WLgibbsD4nHexNwQBQaqJi6645OFMM2phglc=";
+  cargoHash = "sha256-3xQoHSwx0/xXU4nXt6/edZtNjPrusL4OPK4P5amOA0M=";
 
   nativeBuildInputs = [
     cmake

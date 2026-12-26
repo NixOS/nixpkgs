@@ -6,17 +6,22 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mcp-server-time";
-  version = "2026.8.18";
+  version = "2.9.0";
   pyproject = true;
+  __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "modelcontextprotocol";
     repo = "servers";
-    tag = finalAttrs.version;
-    hash = "sha256-tRx/ZCyHnDP3BmK/xOgVKtjlKCyKUfIll8y1sSDgzV8=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-3P4WN6PTG/rRmLlijoP5uvgKIy6mJ2NYBnIuRxGJkp8=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src/time/";
+
+  nativeBuildInputs = with python3Packages; [
+    pyprojectVersionPatchHook
+  ];
 
   build-system = with python3Packages; [
     hatchling
@@ -32,6 +37,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
   nativeCheckInputs = with python3Packages; [
     freezegun
     pytestCheckHook
+    pytest-asyncio
+  ];
+
+  disabledTests = [
+    # AssertionError: the console script is not installed in this venv
+    "test_console_script_boots_over_stdio"
+    "test_console_script_rejects_an_invalid_local_timezone"
   ];
 
   pythonImportsCheck = [ "mcp_server_time" ];

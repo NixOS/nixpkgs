@@ -10,7 +10,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "telegraf";
-  version = "1.39.3";
+  version = "1.41.0";
 
   subPackages = [ "cmd/telegraf" ];
 
@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
     owner = "influxdata";
     repo = "telegraf";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-2Pt5lTRo8twIVoKP8BxJr8LIylZjFAdHYGc2vINyGNo=";
+    hash = "sha256-NmzQiOyn2I4mL8jjF6cIvVzb698LdCstNqaw6Bi/zDc=";
   };
 
-  vendorHash = "sha256-Y+FHFWq6eVycNci/Br9WWfJUrBPTLG5xCp/WrA6uzR4=";
+  vendorHash = "sha256-c8XfNY8y7uxnKVlzSnFCVa+AhNy0wTYRRU/eQ+i4Fl0=";
   proxyVendor = true;
 
   ldflags = [

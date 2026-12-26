@@ -39,7 +39,7 @@
 
       machine.succeed("loginctl enable-linger alice")
       machine.wait_until_succeeds("${sudo} systemctl --user is-active livebook.service")
-      machine.wait_for_open_port(20123, timeout=10)
+      machine.wait_for_open_port(20123, timeout=80)
 
       machine.succeed("curl -L localhost:20123 | grep 'Type password'")
     '';

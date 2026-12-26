@@ -11,16 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fasttransport";
-  version = "0.0.1";
+  version = "0.0.9";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "AnswerDotAI";
     repo = "fasttransport";
     tag = finalAttrs.version;
-    hash = "sha256-A/24Q/xf92eQan/cKWbgCAMyO3J5WXKpNYdTJhESK5Q=";
+    hash = "sha256-NrijyZpQxv3k28au79DjZBG7z2qAAfMVlnwueQx5rng=";
   };
 
   build-system = [

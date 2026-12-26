@@ -5,7 +5,7 @@
 
   # nativeBuildInputs
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   installShellFiles,
   libxslt,
   pkg-config,
@@ -13,7 +13,7 @@
   which,
 
   # buildInputs
-  pcre,
+  pcre2,
 
   versionCheckHook,
   gitUpdater,
@@ -21,7 +21,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cppcheck";
-  version = "2.21.1";
+  version = "2.23.0";
 
   outputs = [
     "out"
@@ -32,12 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "cppcheck-opensource";
     repo = "cppcheck";
     tag = finalAttrs.version;
-    hash = "sha256-kpolGzSk+1lY8EXFciAimhUlv7we3bMbu2/Y0DlO4YU=";
+    hash = "sha256-vtOMnEoigpxzDjoUyYrla9hpLdCpbZuMfVObm969O9g=";
   };
 
   nativeBuildInputs = [
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     installShellFiles
     libxslt
     pkg-config
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    pcre
+    pcre2
     (python3.withPackages (ps: [ ps.pygments ]))
   ];
 
@@ -66,7 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace Makefile \
-      --replace-fail 'PCRE_CONFIG = $(shell which pcre-config)' 'PCRE_CONFIG = $(PKG_CONFIG) libpcre'
+      --replace-fail 'PCRE_CONFIG = $(shell which pcre2-config)' 'PCRE_CONFIG = $(PKG_CONFIG) libpcre2-8' \
+      --replace-fail '$(shell $(PCRE_CONFIG) --libs8)' '$(shell $(PCRE_CONFIG) --libs libpcre2-8)'
   ''
   # Expected:
   # Internal Error. MathLib::toDoubleNumber: conversion failed: 1invalid
@@ -84,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postBuild = ''
-    make DB2MAN=${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl man
+    make DB2MAN=${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl man
   '';
 
   postInstall = ''

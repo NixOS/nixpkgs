@@ -5,11 +5,16 @@
   apple-sdk,
   installShellFiles,
   writeShellScriptBin,
-  zig_0_15,
+  zig_0_17,
   nix-update-script,
+  bashInteractive,
+  bats,
+  python3,
+  unixtools,
+  versionCheckHook,
 }:
 let
-  zig = zig_0_15;
+  zig = zig_0_17;
 
   sdkRoot = apple-sdk.sdkroot;
   # Ghostty's Zig build asks Zig to discover the native Darwin SDK via
@@ -24,7 +29,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "zmx";
-  version = "0.7.0";
+  version = "1.0.2";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -32,14 +37,26 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "neurosnap";
     repo = "zmx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cWTeFRycSZFEbjCYIzKplNhV9SDM1kDl8CeQPOR3uyk=";
+    hash = "sha256-YMA9t2XhAC8Cror5czFXp88pWl4YJrDgt2DDLwloV6E=";
   };
 
   zigDeps = zig.fetchDeps {
     inherit (finalAttrs) src pname version;
     fetchAll = true;
-    hash = "sha256-w2jTusfDpW5Vk0lVhi2VNEGtir2n0NKQePsKSE2jpmc=";
+    hash = "sha256-3nLzn3Ara/7tZwcmWTnbEGnddfqz5kWTz+GLP36scwo=";
   };
+
+  # `zmx write` drops chunks of large files on Darwin: https://github.com/neurosnap/zmx/issues/309
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace test/session.bats --replace-fail \
+      '@test "write: a file larger than the PTY input buffer arrives whole" {' \
+      '@test "write: a file larger than the PTY input buffer arrives whole" { skip "broken on Darwin"'
+  '';
+
+  # zmx needs a writable state directory, including for `zmx completions`
+  preConfigure = ''
+    export ZMX_DIR="$TMPDIR/zmx"
+  '';
 
   postConfigure = ''
     # Zig may write cache metadata next to fetched dependencies while checking them.
@@ -58,16 +75,28 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
-  preCheck = ''
-    export ZMX_DIR="$TMPDIR/zmx-test"
+  nativeCheckInputs = [
+    # only needed for postCheck
+    bashInteractive
+    bats
+    python3
+    unixtools.hostname
+  ];
+
+  postCheck = ''
+    bats test
   '';
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
       --bash <($out/bin/zmx completions bash) \
       --zsh <($out/bin/zmx completions zsh) \
+      --nushell <($out/bin/zmx completions nu) \
       --fish <($out/bin/zmx completions fish)
   '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.updateScript = nix-update-script { };
 
@@ -84,6 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       dwt
       GabrielDougherty
+      baptiste0928
     ];
     mainProgram = "zmx";
     platforms = lib.platforms.unix;

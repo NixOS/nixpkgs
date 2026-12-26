@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "rclone-python";
-  version = "0.1.23";
+  version = "0.1.25";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Johannes11833";
     repo = "rclone_python";
     tag = "v${version}";
-    hash = "sha256-vvsiXS3uI0TcL+X8+75BQmycrF+EGIgQE1dmGef35rI=";
+    hash = "sha256-DDXxEqc+twEjzk4GnoQTggsO/OpiY6rlwPOZSfmhopA=";
   };
 
   patches = [
@@ -55,6 +55,8 @@ buildPythonPackage rec {
     "tests/test_link.py"
     # test looks up latest version on rclone.org
     "tests/test_version.py"
+    # depends on downloading resource from rclone.org
+    "tests/test_set_executable.py"
   ];
 
   pythonImportsCheck = [ "rclone_python" ];

@@ -10,13 +10,15 @@
   python3 ? null,
   python3Packages ? null,
   fts,
+  gitUpdater,
+  testers,
 }:
 
 assert enablePython -> swig != null && python3 != null && !stdenv.hostPlatform.isStatic;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libselinux";
-  version = "3.10";
+  version = "3.11";
   inherit (libsepol) se_url;
 
   outputs = [
@@ -29,21 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "${finalAttrs.se_url}/${finalAttrs.version}/libselinux-${finalAttrs.version}.tar.gz";
-    hash = "sha256-HvIWxbVvt+ClHNKQl4ehdaF+45HgRniUgHhzU56+dms=";
+    hash = "sha256-c9QZxuIOh0rapAGTcsvQl+7PTSduE/J+xeZ9NcC9IDw=";
   };
-
-  patches = [
-    (fetchurl {
-      url = "https://git.yoctoproject.org/meta-selinux/plain/recipes-security/selinux/libselinux/0003-libselinux-restore-drop-the-obsolete-LSF-transitiona.patch?id=62b9c816a5000dc01b28e78213bde26b58cbca9d";
-      hash = "sha256-RiEUibLVzfiRU6N/J187Cs1iPAih87gCZrlyRVI2abU=";
-    })
-  ];
 
   nativeBuildInputs = [
     pkg-config
     python3
   ]
   ++ lib.optionals enablePython [
+    python3Packages.build
     python3Packages.pip
     python3Packages.setuptools
     python3Packages.wheel
@@ -55,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     fts
   ]
   ++ lib.optionals enablePython [ python3 ];
+
+  strictDeps = true;
 
   # drop fortify here since package uses it by default, leading to compile error:
   # command-line>:0:0: error: "_FORTIFY_SOURCE" redefined [-Werror]
@@ -123,7 +121,19 @@ stdenv.mkDerivation (finalAttrs: {
     popd
   '';
 
+  __structuredAttrs = true;
+
+  passthru = {
+    updateScript = gitUpdater {
+      url = "https://github.com/SELinuxProject/selinux";
+      # Skips release candidates and the date tags of old releases
+      allowedVersions = "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$";
+    };
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+  };
+
   meta = removeAttrs libsepol.meta [ "outputsToInstall" ] // {
     description = "SELinux core library";
+    pkgConfigModules = [ "libselinux" ];
   };
 })

@@ -4,7 +4,6 @@
   fetchPypi,
   hatchling,
   beautifulsoup4,
-  bleach,
   defusedxml,
   jinja2,
   jupyter-core,
@@ -16,6 +15,7 @@
   pandocfilters,
   pygments,
   traitlets,
+  turbohtml,
   flaky,
   ipykernel,
   ipywidgets,
@@ -24,12 +24,12 @@
 
 buildPythonPackage rec {
   pname = "nbconvert";
-  version = "7.17.1";
+  version = "7.18.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-NNDQp+c848urbFquj09Gh5coCwH9i9LKdG2oVp7d19I=";
+    hash = "sha256-90fcrKvpanPF7RGVF7s5P2a8UFV0yM0Q17vgPbGgz04=";
   };
 
   # Add $out/share/jupyter to the list of paths that are used to search for
@@ -44,7 +44,6 @@ buildPythonPackage rec {
 
   dependencies = [
     beautifulsoup4
-    bleach
     defusedxml
     jinja2
     jupyter-core
@@ -56,8 +55,8 @@ buildPythonPackage rec {
     pandocfilters
     pygments
     traitlets
-  ]
-  ++ bleach.optional-dependencies.css;
+    turbohtml
+  ];
 
   preCheck = ''
     export HOME=$(mktemp -d)

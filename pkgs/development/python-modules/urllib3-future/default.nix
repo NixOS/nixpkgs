@@ -12,27 +12,28 @@
   pytest-asyncio,
   pytest-rerunfailures,
   pytest-timeout,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   python-socks,
   pythonOlder,
   qh3,
   stdenv,
   tornado,
   trustme,
+  websockets,
   wsproto,
   zstandard,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "urllib3-future";
-  version = "2.24.905";
+  version = "2.25.912";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "urllib3.future";
     tag = finalAttrs.version;
-    hash = "sha256-sdskb+LdOdLXavDlXJWmIJxLD698jcccGbToah3jLxA=";
+    hash = "sha256-CAUPX74XfHn2V1rgvJ7VYlZr5k4Of414w5b69Ppea/E=";
   };
 
   postPatch = ''
@@ -55,9 +56,18 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies = {
     brotli = [ (if isPyPy then brotlicffi else brotli) ];
     qh3 = [ qh3 ];
+    # FIXME package rtls
+    # rtls = lib.optionals (!isPyPy) [ rtls ];
     secure = [ ];
     socks = [ python-socks ];
+    # FIXME package utls
+    # utls = lib.optionals (!isPyPy) [
+    #   brotli
+    #   utls
+    #   zstandard
+    # ];
     ws = [ wsproto ];
+    ws-fast = [ websockets ];
     zstd = lib.optionals (pythonOlder "3.14") [ zstandard ];
   };
 
@@ -71,7 +81,7 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio
     pytest-rerunfailures
     pytest-timeout
-    pytestCheckHook
+    pytest9_1CheckHook
     tornado
     trustme
   ]
@@ -84,6 +94,9 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # test connects to the internet
     "test/contrib/test_resolver.py::test_url_resolver"
+    # https://github.com/jawah/urllib3.future/issues/437
+    "test/contrib/asynchronous/test_socks.py"
+    "test/contrib/test_socks.py"
   ];
 
   meta = {

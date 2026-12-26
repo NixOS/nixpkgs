@@ -11,14 +11,12 @@
   lib,
   stdenv,
   callPackages,
-  gcc14Stdenv,
   fetchurl,
   fetchgit,
   fetchpatch,
   fetchFromGitHub,
   makeSetupHook,
   python3,
-  llvmPackages_19,
   darwin,
 
   # options
@@ -310,6 +308,10 @@ let
             makeBinaryWrapper
           ]
           ++ lib.optional stdenv.hostPlatform.isLinux qtwayland.dev;
+          # Host platform qtwayland for the wrappers.  With strictDeps and in
+          # cross builds, qtHostPathHook ignores the build platform copy above,
+          # which then only provides tools on PATH, such as qmlcachegen.
+          depsTargetTargetPropagated = lib.optional stdenv.targetPlatform.isLinux qtwayland.dev;
           passthru.tests = callPackages ../../qt-6/tests/wrap-qt-apps-hook.nix {
             inherit qtbase wrapQtAppsHook;
           };

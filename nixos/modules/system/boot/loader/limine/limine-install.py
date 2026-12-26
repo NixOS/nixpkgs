@@ -40,6 +40,7 @@ class BootSpec:
     xen: XenBootSpec | None
     initrd: str | None = None
     initrdSecrets: str | None = None
+    devicetree: str | None = None
 
 
 install_config = json.load(open("@configPath@", "r"))
@@ -48,6 +49,8 @@ libc = CDLL("libc.so.6")
 limine_install_dir: Optional[str] = None
 can_use_direct_paths = False
 paths: Dict[str, bool] = {}
+dest_sources: dict[str, str] = {}
+entry_payloads: dict[str, str] = {}
 
 
 def config(*path: str) -> Optional[Any]:
@@ -55,10 +58,6 @@ def config(*path: str) -> Optional[Any]:
     for component in path:
         result = result[component]
     return result
-
-
-def bool_to_yes_no(value: bool) -> str:
-    return "yes" if value else "no"
 
 
 def get_system_path(
@@ -117,51 +116,45 @@ def is_fs_type_supported(fs_type: str) -> bool:
     return fs_type.startswith("vfat")
 
 
+def is_in_store(path: str) -> bool:
+    return path.startswith(str(config("storeDir")) + "/")
+
+
 def get_dest_file(path: str) -> str:
-    package_id = os.path.basename(os.path.dirname(path))
-    suffix = os.path.basename(path)
-    return f"{package_id}-{suffix}"
+    """`path` relative to the store, or to `/` outside it, with `/` replaced by `-`."""
+    base = str(config("storeDir")) if is_in_store(path) else "/"
+    return os.path.relpath(path, base).replace("/", "-")
 
 
 def get_dest_path(path: str, target: str) -> str:
-    dest_file = get_dest_file(path)
-    return os.path.join(str(limine_install_dir), target, dest_file)
+    dest_path = os.path.join(str(limine_install_dir), target, get_dest_file(path))
+    source = dest_sources.setdefault(dest_path, path)
+    if source != path:
+        raise Exception(f"{source} and {path} would both be installed as {dest_path}")
+    return dest_path
 
 
 def get_copied_path_uri(path: str, target: str) -> str:
-    result = ""
-
-    dest_file = get_dest_file(path)
     dest_path = get_dest_path(path, target)
 
-    if not os.path.exists(dest_path):
-        copy_file(path, dest_path)
-    else:
+    # Files in the store never change, unlike files outside of it.
+    if is_in_store(path) and os.path.exists(dest_path):
         paths[dest_path] = True
+    else:
+        copy_file(path, dest_path)
 
-    path_with_prefix = os.path.join("/limine", target, dest_file)
-    result = f"boot():{path_with_prefix}"
+    return get_path_uri(path, os.path.join(target, get_dest_file(path)))
+
+
+def get_path_uri(source: str, relative: str) -> str:
+    """The `boot():` URI of `relative` in the install directory, checksummed by `source`."""
+    result = "boot():" + os.path.join("/limine", relative)
 
     if config("validateChecksums"):
-        with open(path, "rb") as file:
-            b2sum = hashlib.blake2b()
-            b2sum.update(file.read())
-
-            result += f"#{b2sum.hexdigest()}"
+        with open(source, "rb") as file:
+            result += "#" + hashlib.blake2b(file.read()).hexdigest()
 
     return result
-
-
-def get_path_uri(path: str) -> str:
-    return get_copied_path_uri(path, "")
-
-
-def get_file_uri(
-    profile: str, gen: Optional[str], spec: Optional[str], name: str
-) -> str:
-    gen_path = get_system_path(profile, gen, spec)
-    path_in_store = os.path.realpath(os.path.join(gen_path, name))
-    return get_path_uri(path_in_store)
 
 
 def get_kernel_uri(kernel_path: str) -> str:
@@ -178,11 +171,17 @@ def bootjson_to_bootspec(bootjson: dict) -> BootSpec:
     extraInitrdExtension = bootjson.get("org.nixos.extra-initrd.v1", {})
     extraInitrdPaths = extraInitrdExtension.get("paths", [])
 
+    # Generations that passed their blob through systemd-boot recorded it there.
+    devicetree = bootjson.get("org.nixos.limine", {}).get("devicetree") or bootjson.get(
+        "org.nixos.systemd-boot", {}
+    ).get("devicetree")
+
     return BootSpec(
         **bootjson["org.nixos.bootspec.v1"],
         specialisations=specialisations,
         xen=xen,
         extraInitrdPaths=extraInitrdPaths,
+        devicetree=devicetree,
     )
 
 
@@ -312,10 +311,11 @@ def xen_config_entry(
     return entry
 
 
-def config_entry(levels: int, bootspec: BootSpec, label: str, time: str) -> str:
-    entry = "/" * levels + label + "\n"
-    entry += "protocol: linux\n"
-    entry += f"comment: {bootspec.label}, built on {time}\n"
+def config_entry_payload(bootspec: BootSpec, label: str) -> str:
+    if bootspec.toplevel in entry_payloads:
+        return entry_payloads[bootspec.toplevel]
+
+    entry = "protocol: linux\n"
     entry += "kernel_path: " + get_kernel_uri(bootspec.kernel) + "\n"
     entry += (
         "cmdline: "
@@ -327,6 +327,9 @@ def config_entry(levels: int, bootspec: BootSpec, label: str, time: str) -> str:
     resolution = config("resolution")
     if resolution is not None:
         entry += f"resolution: {resolution}\n"
+
+    if bootspec.devicetree:
+        entry += "dtb_path: " + get_copied_path_uri(bootspec.devicetree, "dtbs") + "\n"
 
     if bootspec.initrd:
         entry += f"module_path: " + get_kernel_uri(bootspec.initrd) + "\n"
@@ -359,13 +362,38 @@ def config_entry(levels: int, bootspec: BootSpec, label: str, time: str) -> str:
         if os.path.exists(initrd_secrets_path_temp):
             copy_file(initrd_secrets_path_temp, initrd_secrets_path)
             os.unlink(initrd_secrets_path_temp)
-            entry += "module_path: " + get_kernel_uri(initrd_secrets_path) + "\n"
+            relative = os.path.join("kernels", os.path.basename(initrd_secrets_path))
+            entry += (
+                "module_path: " + get_path_uri(initrd_secrets_path, relative) + "\n"
+            )
 
         os.umask(old_umask)
+    entry_payloads[bootspec.toplevel] = entry
     return entry
 
 
-def generate_config_entry(profile: str, gen: str, special: bool) -> str:
+def config_entry(
+    levels: int,
+    bootspec: BootSpec,
+    label: str,
+    time: str | None,
+    generation: str | None = None,
+) -> str:
+    entry = "/" * levels + label + "\n"
+    entry += "comment: "
+    if generation is not None:
+        entry += generation + ", "
+    entry += bootspec.label
+    if time is not None:
+        entry += f", built on {time}"
+    entry += "\n"
+    entry += config_entry_payload(bootspec, label)
+    return entry
+
+
+def generate_config_entry(
+    profile: str, gen: str, special: bool, current_system: str
+) -> Tuple[str, List[Tuple[str, str]]]:
     time = datetime.datetime.fromtimestamp(
         os.stat(get_system_path(profile, gen), follow_symlinks=False).st_mtime
     ).strftime("%F %H:%M:%S")
@@ -373,6 +401,13 @@ def generate_config_entry(profile: str, gen: str, special: bool) -> str:
         open(os.path.join(get_system_path(profile, gen), "boot.json"), "r")
     )
     boot_spec = bootjson_to_bootspec(boot_json)
+
+    current_entries = []
+    generation = f"Generation {gen}"
+    if profile != "system":
+        generation += f" (profile '{profile}')"
+    if boot_spec.toplevel == current_system:
+        current_entries.append((generation, time))
 
     specialisation_list = boot_spec.specialisations.items()
     depth = 2
@@ -399,8 +434,10 @@ def generate_config_entry(profile: str, gen: str, special: bool) -> str:
 
     for spec, spec_boot_spec in specialisation_list:
         entry += config_entry(depth, spec_boot_spec, f"{spec}", str(time))
+        if spec_boot_spec.toplevel == current_system:
+            current_entries.append((f"{generation} (specialisation '{spec}')", time))
 
-    return entry
+    return entry, current_entries
 
 
 def find_disk_device(part: str) -> str:
@@ -436,13 +473,35 @@ def copy_file(from_path: str, to_path: str):
     paths[to_path] = True
 
 
-def option_from_config(name: str, config_path: List[str]) -> str:
-    value = config(*config_path)
-    if value is None:
-        return ""
-    if isinstance(value, bool):
-        value = bool_to_yes_no(value)
-    return f"{name}: {value}\n"
+def is_pe_coff_image(path: str) -> bool:
+    """Check whether path is a PE/COFF image, which is what sbctl can sign.
+
+    sbctl parses the file as PE/COFF and ignores the filename entirely, so the
+    extension is deliberately not taken into account here. This mirrors the
+    checks done by Go's debug/pe: the DOS "MZ" magic, a "PE\\0\\0" signature
+    at the offset stored at 0x3c, and a recognised optional header magic.
+    """
+    try:
+        with open(path, "rb") as file:
+            if file.read(2) != b"MZ":
+                return False
+
+            # The PE signature offset lives in the last 4 bytes of the DOS header.
+            file.seek(0x3C)
+            offset = int.from_bytes(file.read(4), "little")
+            file.seek(offset)
+
+            if file.read(4) != b"PE\0\0":
+                return False
+
+            # The optional header follows the signature and the 20 byte COFF
+            # file header. Its first field is the magic, 0x10b for PE32 and
+            # 0x20b for PE32+.
+            file.seek(offset + 4 + 20)
+            magic = file.read(2)
+            return magic in (b"\x0b\x01", b"\x0b\x02")
+    except OSError:
+        return False
 
 
 def install_bootloader() -> None:
@@ -514,97 +573,47 @@ def install_bootloader() -> None:
     for profile in get_profiles():
         profiles += [(profile, get_gens(profile))]
 
-    timeout = config("timeout")
-    editor_enabled = bool_to_yes_no(config("enableEditor"))
-    hash_mismatch_panic = bool_to_yes_no(config("panicOnChecksumMismatch"))
+    current_system = sys.argv[1]
+    with open(os.path.join(current_system, "boot.json"), "r") as file:
+        current_system_json = json.load(file)
+    current_system_boot_spec = bootjson_to_bootspec(current_system_json)
 
-    last_gen = get_gens()[-1]
-    last_gen_json = json.load(
-        open(os.path.join(get_system_path("system", last_gen), "boot.json"), "r")
-    )
-    last_gen_boot_spec = bootjson_to_bootspec(last_gen_json)
+    config_file = str(config("globalConfig"))
 
-    config_file = str(config("extraConfig")) + "\n"
-    config_file += textwrap.dedent(f"""
-        timeout: {timeout}
-        editor_enabled: {editor_enabled}
-        hash_mismatch_panic: {hash_mismatch_panic}
-        graphics: yes
-        default_entry: {3 if len(last_gen_boot_spec.specialisations.items()) > 0 else 2}
-    """)
-
-    for wallpaper in config("style", "wallpapers"):
+    for wallpaper in config("wallpapers"):
         config_file += (
             f"""wallpaper: {get_copied_path_uri(wallpaper, "wallpapers")}\n"""
         )
-
-    config_file += option_from_config("wallpaper_style", ["style", "wallpaperStyle"])
-    config_file += option_from_config("backdrop", ["style", "backdrop"])
-
-    config_file += option_from_config(
-        "interface_resolution", ["style", "interface", "resolution"]
-    )
-    config_file += option_from_config(
-        "interface_branding", ["style", "interface", "branding"]
-    )
-    config_file += option_from_config(
-        "interface_branding_colour", ["style", "interface", "brandingColor"]
-    )
-    config_file += option_from_config(
-        "interface_help_colour", ["style", "interface", "helpColor"]
-    )
-    config_file += option_from_config(
-        "interface_help_colour_bright", ["style", "interface", "helpColorBright"]
-    )
-    config_file += option_from_config(
-        "interface_help_hidden", ["style", "interface", "helpHidden"]
-    )
-    config_file += option_from_config(
-        "term_font_scale", ["style", "graphicalTerminal", "font", "scale"]
-    )
-    config_file += option_from_config(
-        "term_font_spacing", ["style", "graphicalTerminal", "font", "spacing"]
-    )
-    config_file += option_from_config(
-        "term_palette", ["style", "graphicalTerminal", "palette"]
-    )
-    config_file += option_from_config(
-        "term_palette_bright", ["style", "graphicalTerminal", "brightPalette"]
-    )
-    config_file += option_from_config(
-        "term_foreground", ["style", "graphicalTerminal", "foreground"]
-    )
-    config_file += option_from_config(
-        "term_background", ["style", "graphicalTerminal", "background"]
-    )
-    config_file += option_from_config(
-        "term_foreground_bright", ["style", "graphicalTerminal", "brightForeground"]
-    )
-    config_file += option_from_config(
-        "term_background_bright", ["style", "graphicalTerminal", "brightBackground"]
-    )
-    config_file += option_from_config(
-        "term_margin", ["style", "graphicalTerminal", "margin"]
-    )
-    config_file += option_from_config(
-        "term_margin_gradient", ["style", "graphicalTerminal", "marginGradient"]
-    )
 
     config_file += textwrap.dedent(f"""
         # {config("distroName")} boot entries start here
     """)
 
+    config_header = config_file
+    config_file = ""
+    current_entries = []
     for profile, gens in profiles:
         group_name = (
-            "default profile" if profile == "system" else f"profile '{profile}'"
+            "generations" if profile == "system" else f"profile '{profile}'"
         )
         config_file += f"/+{config('distroName')} {group_name}\n"
 
         isFirst = True
 
         for gen in sorted(gens, key=lambda x: x, reverse=True):
-            config_file += generate_config_entry(profile, gen, isFirst)
+            entry, matches = generate_config_entry(
+                profile, gen, isFirst, current_system_boot_spec.toplevel
+            )
+            config_file += entry
+            current_entries += matches
             isFirst = False
+
+    # Only describe a generation when the installer target has a unique match.
+    generation, time = current_entries[0] if len(current_entries) == 1 else (None, None)
+    config_header += config_entry(
+        1, current_system_boot_spec, str(config("distroName")), time, generation
+    )
+    config_file = config_header + config_file
 
     config_file_path = os.path.join(limine_install_dir, "limine.conf")
     config_file += f"\n# {config('distroName')} boot entries end here\n\n"
@@ -697,6 +706,35 @@ def install_bootloader() -> None:
                 print("error: failed to sign limine", file=sys.stderr)
                 sys.exit(1)
 
+            if config("secureBoot", "signAdditionalFiles", "enable"):
+                skip = config("secureBoot", "signAdditionalFiles", "skip")
+
+                for additional_file in config("additionalFiles"):
+                    if additional_file in skip:
+                        print(f"skipping signing of {additional_file}")
+                        continue
+
+                    path = os.path.join(str(config("efiMountPoint")), additional_file)
+
+                    # Only PE/COFF images can be signed. Anything else is left
+                    # alone instead of failing the installation, as additional
+                    # files are not necessarily meant to be bootable.
+                    if not is_pe_coff_image(path):
+                        print(
+                            f"skipping signing of {additional_file}: not a PE/COFF image"
+                        )
+                        continue
+
+                    print(f"signing {additional_file}...")
+                    try:
+                        subprocess.run([sbctl, "sign", path], check=True)
+                    except (subprocess.CalledProcessError, OSError):
+                        print(
+                            f"error: failed to sign {additional_file}",
+                            file=sys.stderr,
+                        )
+                        sys.exit(1)
+
         if not config("efiRemovable") and not config("canTouchEfiVariables"):
             print(
                 "warning: boot.loader.efi.canTouchEfiVariables is set to false while boot.loader.limine.efiInstallAsRemovable.\n  This may render the system unbootable."
@@ -730,6 +768,14 @@ def install_bootloader() -> None:
                     boot_order = re.findall(
                         r"BootOrder: ((?:[0-9a-fA-F]{4},?)*)", efibootmgr_output
                     )[0]
+                    normalized_boot_order = boot_order.upper().split(",")
+                    create_options = ["-C"]
+                    if limine_boot_entry.upper() in normalized_boot_order:
+                        create_options = [
+                            "-c",
+                            "--index",
+                            str(normalized_boot_order.index(limine_boot_entry.upper())),
+                        ]
 
                     efibootmgr_output = subprocess.check_output(
                         [
@@ -745,7 +791,7 @@ def install_bootloader() -> None:
                     efibootmgr_output = subprocess.check_output(
                         [
                             efibootmgr,
-                            "-c",
+                            *create_options,
                             "-b",
                             limine_boot_entry,
                             "-d",
@@ -756,8 +802,6 @@ def install_bootloader() -> None:
                             f"\\efi\\limine\\{boot_file}",
                             "-L",
                             "Limine",
-                            "-o",
-                            boot_order,
                         ],
                         stderr=subprocess.STDOUT,
                         universal_newlines=True,

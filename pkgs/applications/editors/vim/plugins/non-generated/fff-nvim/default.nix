@@ -3,9 +3,10 @@
   fetchFromGitHub,
   rustPlatform,
   nix-update-script,
+  libgit2,
   openssl,
   perl,
-  zig,
+  zig_0_16,
   gitMinimal,
   pkg-config,
   stdenv,
@@ -13,18 +14,18 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "0.10.3";
+  version = "0.12.1";
   src = fetchFromGitHub {
     owner = "dmtrKovalenko";
     repo = "fff";
     tag = "v${version}";
-    hash = "sha256-pE4DsaCvlvgTKJtyV8uGhAQvbJpxpgXlIkoVh8I15qw=";
+    hash = "sha256-6vaemVzF/7T2O5q2aZxHT7g9TgHNZdX2vqumYr36/DI=";
   };
   fff-nvim-lib = rustPlatform.buildRustPackage {
     pname = "fff-nvim-lib";
     inherit version src;
 
-    cargoHash = "sha256-iRQa3K5/E520hbq6yO+RRG8pjJBTamj/nm13XCHNOZs=";
+    cargoHash = "sha256-aqQ9sTf9loxI8vHNFDUv0um2GzYYcv7qP/cKOV7t53A=";
 
     cargoBuildFlags = [
       "-p"
@@ -33,7 +34,7 @@ let
       "zlob"
     ];
 
-    cargoCheckFlags = [
+    cargoTestFlags = [
       "-p"
       "fff-nvim"
       "--features"
@@ -45,7 +46,7 @@ let
       perl
       rustPlatform.bindgenHook
       writableTmpDirAsHomeHook
-      zig
+      zig_0_16
     ];
 
     dontUseZigConfigure = true;
@@ -62,6 +63,7 @@ let
     '';
 
     buildInputs = [
+      libgit2
       openssl
     ];
 

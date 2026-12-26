@@ -9,17 +9,20 @@
   iperf,
   lib,
   libbpf,
-  llvmPackages,
+  llvmPackages_21,
   luajit,
   makeWrapper,
   netperf,
   nixosTests,
   python3Packages,
   readline,
+  removeReferencesTo,
   replaceVars,
   zip,
 }:
-
+let
+  llvmPackages = llvmPackages_21; # currently it won't build with newer LLVM
+in
 python3Packages.buildPythonApplication rec {
   pname = "bcc";
   version = "0.37.0";
@@ -55,6 +58,7 @@ python3Packages.buildPythonApplication rec {
     flex
     llvmPackages.llvm
     makeWrapper
+    removeReferencesTo
     zip
   ];
 
@@ -112,7 +116,16 @@ python3Packages.buildPythonApplication rec {
 
   postFixup = ''
     wrapPythonProgramsIn "$out/share/bcc/tools" "$out ''${pythonPath[*]}"
+  ''
+  # Remove string refs to LLVM static libs that are unused at runtime and bloat closure by 2G
+  + ''
+    remove-references-to -t ${lib.getLib llvmPackages.llvm} -t ${lib.getLib llvmPackages.libclang} $out/lib/libbcc.so.*
   '';
+
+  disallowedReferences = [
+    (lib.getLib llvmPackages.llvm)
+    (lib.getLib llvmPackages.libclang)
+  ];
 
   outputs = [
     "out"

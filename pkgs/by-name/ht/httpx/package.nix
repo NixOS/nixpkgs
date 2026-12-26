@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "httpx";
-  version = "1.10.0";
+  version = "1.13.1";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
     owner = "projectdiscovery";
     repo = "httpx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j5OvWPwu5dVWTa5a/eY+CpzijYNO6K4mwnnuyXdAoEc=";
+    hash = "sha256-r+2FfLsEDLLNq9g3QnxuYJmJC8faM1mZFb69gFxAFas=";
   };
 
-  vendorHash = "sha256-Lx/m8B5rxuU5TI0BZe19aVBkc+ye2CkpIINydhLgajM=";
+  vendorHash = "sha256-XMfEuJULKRSIHx/Tlze+K96K5TY+7zLIezjsB/kHsEE=";
 
   subPackages = [ "cmd/httpx" ];
 

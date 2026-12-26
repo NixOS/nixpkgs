@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   python3Packages,
-  sox,
+  sox_ng,
   flac,
   lame,
   ffmpeg,
@@ -19,7 +19,7 @@
 let
   packages = [
     vorbis-tools
-    sox
+    sox_ng
     flac
     lame
     opus-tools
@@ -73,10 +73,12 @@ python3Packages.buildPythonApplication {
 
   dontWrapQtApps = true;
 
-  makeWrapperArgs = [
-    "\${qtWrapperArgs[@]}"
-    "--prefix PATH : ${lib.makeBinPath packages}"
-  ];
+  preFixup = ''
+    makeWrapperArgs+=(
+      "''${qtWrapperArgs[@]}"
+      "--prefix" "PATH" ":" "${lib.makeBinPath packages}"
+    )
+  '';
 
   postInstall = ''
     substituteInPlace $out/${python3Packages.python.sitePackages}/mkchromecast/video.py \

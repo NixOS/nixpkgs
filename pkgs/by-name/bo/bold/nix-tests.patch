@@ -1,0 +1,14 @@
+diff --git a/test/macho.zig b/test/macho.zig
+index 24974877b7..fe7adc6b6c 100644
+--- a/test/macho.zig
++++ b/test/macho.zig
+@@ -1905,6 +1905,9 @@ fn testMergeLiterals(b: *Build, opts: Options) *Step {
+ fn testMergeLiterals(b: *Build, opts: Options) *Step {
+     const test_step = b.step("test-macho-merge-literals", "");
+
++    // Clang 21 on AArch64 materializes this constant as immediates.
++    if (opts.is_nix) return skipTestStep(test_step);
++
+     const a_o = cc(b, "a.o", opts);
+     a_o.addCSource(
+         \\double q1() { return 1.2345; }

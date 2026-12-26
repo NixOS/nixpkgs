@@ -13,7 +13,8 @@ let
   # Only placeholders reach the world-readable Nix store; the install
   # script substitutes the real secrets at runtime.
   dbConfig =
-    cfg.database
+    # `engine` is MySQL-only; omit for other drivers
+    (if cfg.database.driver == "mysql" then cfg.database else removeAttrs cfg.database [ "engine" ])
     // optionalAttrs (cfg.databasePasswordFile != null) {
       password = "@databasePassword@";
     };
@@ -36,6 +37,11 @@ let
       };
     }
   );
+
+  # Flarum 2's cache:clear rebuilds all compiled assets, which needs more
+  # than PHP's default 128M memory limit.
+  memoryLimit = "512M";
+  flarumCli = "php -d memory_limit=${memoryLimit} flarum";
 
   phpFormat = pkgs.formats.php { };
 
@@ -60,7 +66,24 @@ in
   options.services.flarum = {
     enable = mkEnableOption "Flarum discussion platform";
 
-    package = mkPackageOption pkgs "flarum" { };
+    package = mkOption {
+      type = types.package;
+      default = if versionOlder config.system.stateVersion "26.11" then pkgs.flarum_1 else pkgs.flarum_2;
+      defaultText = literalExpression ''
+        if versionOlder config.system.stateVersion "26.11" then pkgs.flarum_1 else pkgs.flarum_2
+      '';
+      relatedPackages = [
+        "flarum_1"
+        "flarum_2"
+      ];
+      description = ''
+        Flarum package to use.
+
+        Upgrading from Flarum 1.x to 2.x migrates the database and can't be
+        undone, so back up the database and make sure all extensions support
+        Flarum 2 before switching.
+      '';
+    };
 
     forumTitle = mkOption {
       type = types.str;
@@ -138,36 +161,84 @@ in
     };
 
     database = mkOption {
-      type =
-        with types;
-        attrsOf (oneOf [
-          str
-          bool
-          int
-        ]);
+      type = types.submodule {
+        freeformType =
+          with types;
+          attrsOf (oneOf [
+            str
+            bool
+            int
+          ]);
+        options = {
+          driver = mkOption {
+            type = types.str;
+            default = "mysql";
+            description = "Database driver; i.e. MySQL, MariaDB...";
+          };
+          host = mkOption {
+            type = types.str;
+            default = "localhost";
+            description = "Database server hostname.";
+          };
+          port = mkOption {
+            type = types.port;
+            default = 3306;
+            description = "Database connection port; defaults to 3306 with MySQL.";
+          };
+          database = mkOption {
+            type = types.str;
+            default = "flarum";
+            description = "Database name.";
+          };
+          username = mkOption {
+            type = types.str;
+            default = "flarum";
+            description = "Username for database server access.";
+          };
+          password = mkOption {
+            type = types.str;
+            default = "";
+            description = "Password for database server access.";
+          };
+          charset = mkOption {
+            type = types.str;
+            default = "utf8mb4";
+            description = "Character encoding for the database.";
+          };
+          collation = mkOption {
+            type = types.str;
+            default = "utf8mb4_unicode_ci";
+            description = "Character collation for database sorting and comparison.";
+          };
+          prefix = mkOption {
+            type = types.str;
+            default = "";
+            description = "Table prefix; useful for sharing a database with other services.";
+          };
+          strict = mkOption {
+            type = types.bool;
+            default = false;
+            description = "Enable strict SQL mode.";
+          };
+          engine = mkOption {
+            type = types.str;
+            default = "InnoDB";
+            description = "Storage engine for new tables; MySQL-only.";
+          };
+          prefix_indexes = mkOption {
+            type = types.bool;
+            default = true;
+            description = "Apply table prefix to database index names.";
+          };
+        };
+      };
+      default = { };
       description = ''
         MySQL database parameters.
 
         WARNING: A `password` set here is stored world-readable in the
         Nix store. Use {option}`databasePasswordFile` instead.
       '';
-      default = {
-        # the database driver; i.e. MySQL; MariaDB...
-        driver = "mysql";
-        # the host of the connection; localhost in most cases unless using an external service
-        host = "localhost";
-        # the name of the database in the instance
-        database = "flarum";
-        # database username
-        username = "flarum";
-        # database password
-        password = "";
-        # the prefix for the tables; useful if you are sharing the same database with another service
-        prefix = "";
-        # the port of the connection; defaults to 3306 with MySQL
-        port = 3306;
-        strict = false;
-      };
     };
 
     databasePasswordFile = mkOption {
@@ -239,10 +310,11 @@ in
         "pm.min_spare_servers" = mkDefault 1;
         "pm.max_spare_servers" = mkDefault 3;
       };
-      phpOptions = ''
-        error_log = syslog
-        log_errors = on
-      '';
+      phpOptions = {
+        error_log = "syslog";
+        log_errors = "on";
+        memory_limit = "${memoryLimit}";
+      };
     };
 
     services.nginx = {
@@ -291,8 +363,13 @@ in
       before = [ "phpfpm-flarum.service" ];
       requires = [ "mysql.service" ];
       after = [ "mysql.service" ];
+      restartTriggers = [
+        cfg.package
+        configPhpFile
+      ];
       serviceConfig = {
         Type = "oneshot";
+        RemainAfterExit = true;
         User = cfg.user;
         Group = cfg.group;
         # The secret-filled install config is staged in /tmp
@@ -301,7 +378,7 @@ in
       path = [ config.services.phpfpm.phpPackage ];
       script = ''
         mkdir -p ${cfg.stateDir}/{extensions,public/assets/avatars}
-        mkdir -p ${cfg.stateDir}/storage/{cache,formatter,sessions,views}
+        mkdir -p ${cfg.stateDir}/storage/{cache,formatter,logs,sessions,views}
         cd ${cfg.stateDir}
         cp -f ${cfg.package}/share/php/flarum/{extend.php,site.php,flarum} .
         ln -sf ${cfg.package}/share/php/flarum/vendor .
@@ -329,7 +406,7 @@ in
               ${pkgs.replace-secret}/bin/replace-secret '@databasePassword@' \
                 ${escapeShellArg cfg.databasePasswordFile} /tmp/flarum-install.json
             ''}
-            php flarum install --file=/tmp/flarum-install.json
+            ${flarumCli} install --file=/tmp/flarum-install.json
           fi
           touch .flarum-installed
         fi
@@ -344,8 +421,8 @@ in
         fi
 
         if [ -f config.php ]; then
-          php flarum migrate
-          php flarum cache:clear
+          ${flarumCli} migrate
+          ${flarumCli} cache:clear
         fi
       '';
     };

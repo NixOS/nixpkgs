@@ -8,18 +8,18 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "asdf-vm";
-  version = "0.20.0";
+  version = "0.20.3";
 
   src = fetchFromGitHub {
     owner = "asdf-vm";
     repo = "asdf";
 
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qq1HJidVBqHyfk2OZ439fnkJKRq1xglqOrF3GVvWeXY=";
+    hash = "sha256-Mx/05ccABJPszN96fal1EVdbXT+WjwHcCuvsTQR68J0=";
 
   };
 
-  vendorHash = "sha256-Rv5p63opBTlyRlRDisgYX5fVJFny1clDn7b/zumV83M=";
+  vendorHash = "sha256-ompvvNzfJetcKCRueJxXALiN0rOQwSiytTHJcVXFEOo=";
 
   nativeBuildInputs = [
     makeWrapper
@@ -46,6 +46,7 @@ buildGoModule (finalAttrs: {
     installShellCompletion --cmd asdf \
       --bash <($out/bin/asdf completion bash) \
       --fish <($out/bin/asdf completion fish) \
+      --nushell <($out/bin/asdf completion nushell) \
       --zsh <($out/bin/asdf completion zsh)
   '';
 

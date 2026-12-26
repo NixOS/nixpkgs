@@ -24,6 +24,7 @@
   libxi,
   libxrandr,
   libxcb,
+  oniguruma,
   withWayland ? !stdenv.hostPlatform.isDarwin,
   wayland,
   testers,
@@ -51,37 +52,39 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rio";
-  version = "0.5.25";
+  version = "0.5.32";
 
   src = fetchFromGitHub {
     owner = "raphamorim";
     repo = "rio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YMG1kKYvRkKQUK5ux5W7tNXEIaHgxaJocwA7Pbp1XBc=";
+    hash = "sha256-E6GlbcvPyGV6M3J081TVb7yUBXkKK96maYDHiuBQl4M=";
   };
 
-  cargoHash = "sha256-UK4QZP1LFd90lSMvWiN+8RrGJA53EbKQFOa9P2YhhuM=";
+  cargoHash = "sha256-fwiQJKHJJ4JHcWmXFgq5yFUoXmqjQGqxLZaM1eAw92A=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook
+    pkg-config
     ncurses
     scdoc
     installShellFiles
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     cmake
-    pkg-config
     autoPatchelfHook
     shaderc
   ];
 
   runtimeDependencies = rlinkLibs;
 
-  buildInputs =
-    rlinkLibs
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-      darwin.libutil
-    ];
+  buildInputs = [
+    oniguruma
+  ]
+  ++ rlinkLibs
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    darwin.libutil
+  ];
 
   outputs = [
     "out"
@@ -90,6 +93,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildNoDefaultFeatures = true;
   buildFeatures = [ ] ++ lib.optional withX11 "x11" ++ lib.optional withWayland "wayland";
+
+  cargoBuildFlags = [
+    "-p"
+    "rioterm"
+  ];
+  cargoTestFlags = [
+    "-p"
+    "rioterm"
+  ];
 
   checkFlags = [
     # These build "dead" contexts, which carry the placeholder shell PID 1.
@@ -102,6 +114,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     install -D -m 644 misc/rio.desktop -t $out/share/applications
+    install -D -m 644 misc/com.rioterm.Rio.metainfo.xml -t $out/share/metainfo
     install -D -m 644 misc/logo.svg \
                       $out/share/icons/hicolor/scalable/apps/rio.svg
 
@@ -150,6 +163,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       tornax
       otavio
       oluceps
+      ethancedwards8 # darwin
     ];
     platforms = lib.platforms.unix;
     changelog = "https://github.com/raphamorim/rio/releases/tag/v${finalAttrs.version}";

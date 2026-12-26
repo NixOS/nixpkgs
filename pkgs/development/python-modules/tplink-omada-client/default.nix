@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tplink-omada-client";
-  version = "1.5.9";
+  version = "1.5.15";
   pyproject = true;
 
   src = fetchPypi {
     pname = "tplink_omada_client";
     inherit (finalAttrs) version;
-    hash = "sha256-DjWfz7D29RiMPa7rHm6rdSPI33pAj4JdWwk7EuLEbvk=";
+    hash = "sha256-NmCBbUUnI1Cn4f3MtbBil3/L4bbc9X+lGCXo4K+B5L8=";
   };
 
   build-system = [ hatchling ];

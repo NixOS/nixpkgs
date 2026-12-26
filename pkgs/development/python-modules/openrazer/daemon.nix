@@ -11,7 +11,6 @@
   setproctitle,
   setuptools,
   wrapGAppsNoGuiHook,
-  notify2,
   glib,
   libnotify,
 }:
@@ -56,7 +55,6 @@ buildPythonPackage (
       pygobject3
       pyudev
       setproctitle
-      notify2
       libnotify
     ];
 

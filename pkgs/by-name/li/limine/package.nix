@@ -47,14 +47,14 @@ in
 # as bootloader for various platforms and corresponding binary and helper files.
 stdenv.mkDerivation (finalAttrs: {
   pname = "limine";
-  version = "12.6.1";
+  version = "12.12.0";
 
   # We don't use the Git source but the release tarball, as the source has a
   # `./bootstrap` script performing network access to download resources.
   # Packaging that in Nix is very cumbersome.
   src = fetchurl {
     url = "https://github.com/Limine-Bootloader/Limine/releases/download/v${finalAttrs.version}/limine-${finalAttrs.version}.tar.gz";
-    hash = "sha256-dt43aM3RBv9UzcuqJcVjlx7kHqF7Eamw/9VXPSsCXAA=";
+    hash = "sha256-jCMfyN6bfon86boLmHavDQAAuCtBg2YmduTGGJ6mqiM=";
   };
 
   enableParallelBuilding = true;
@@ -102,8 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
     badPlatforms = lib.platforms.darwin;
     # Caution. Some submodules have different licenses.
     license = with lib.licenses; [
-      asl20 # cc-runtime
-      bsd0 # freestanding-headers, freestanding-toolchain, limine-protocol, pdgzip
+      bsd0 # freestanding-lgrt, freestanding-headers, freestanding-toolchain, limine-protocol, pdgzip
       bsd2 # limine, flanterm, libfdt, PicoEFI
       bsd2Patent # PicoEFI
       bsd3 # PicoEFI
@@ -113,6 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       johnrtitor
       lzcunt
+      moraxyc
       prince213
       programmerlexi
       ryand56

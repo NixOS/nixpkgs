@@ -19,7 +19,6 @@
 
   # dependencies
   greenlet,
-  pyee,
 
   python,
   nixosTests,
@@ -31,14 +30,14 @@ in
 buildPythonPackage (finalAttrs: {
   pname = "playwright";
   # run ./pkgs/development/web/playwright/update.sh to update
-  version = "1.61.0";
+  version = "1.65.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "playwright-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6FIUFDa23q0Ge0G1ZmaYDitVYzZzOHatQtLRvZ18W0Q=";
+    hash = "sha256-QxW9maDwPPOqvzOXGReWjqNPPl4jnLBrj3de72pjTbI=";
   };
 
   patches = [
@@ -77,12 +76,8 @@ buildPythonPackage (finalAttrs: {
 
   pythonRelaxDeps = [
     "greenlet"
-    "pyee"
   ];
-  dependencies = [
-    greenlet
-    pyee
-  ];
+  dependencies = [ greenlet ];
 
   postInstall = ''
     ln -s ${driver} $out/${python.sitePackages}/playwright/driver

@@ -1,44 +1,37 @@
 {
   lib,
-  stdenv,
   aiohttp,
   buildPythonPackage,
+  cython,
   fetchFromGitHub,
-  isPyPy,
-  ast-serialize,
-  mypy,
   pytestCheckHook,
   requests,
   setuptools,
-  withMypyc ? !isPyPy && !stdenv.hostPlatform.isStatic,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "charset-normalizer";
-  version = "3.4.9";
+  version = "3.5.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "charset_normalizer";
-    tag = version;
-    hash = "sha256-YOskF90ach/qEwnMeYDEEO2H4DOoz/LZApXDRU9mvnM=";
+    tag = finalAttrs.version;
+    hash = "sha256-eBZnTT15sAc36IxF8C0/iCVBvQGC1V9gd4PD2OP6uBI=";
   };
 
   postPatch = ''
-    substituteInPlace _mypyc_hook/backend.py \
-      --replace-fail "mypy>=1.4.1,<2.2" "mypy"
+    substituteInPlace pyproject.toml \
+      --replace-fail "setuptools>=68,<84.1" setuptools
   '';
 
   build-system = [
+    cython
     setuptools
-  ]
-  ++ lib.optionals withMypyc [
-    ast-serialize
-    mypy
   ];
 
-  env.CHARSET_NORMALIZER_USE_MYPYC = lib.optionalString withMypyc "1";
+  env.CHARSET_NORMALIZER_USE_CYTHON = "1";
 
   nativeCheckInputs = [ pytestCheckHook ];
 
@@ -50,10 +43,10 @@ buildPythonPackage rec {
 
   meta = {
     description = "Python module for encoding and language detection";
-    mainProgram = "normalizer";
     homepage = "https://charset-normalizer.readthedocs.io/";
-    changelog = "https://github.com/jawah/charset_normalizer/blob/${src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/jawah/charset_normalizer/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
+    mainProgram = "normalizer";
   };
-}
+})

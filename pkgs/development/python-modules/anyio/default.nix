@@ -3,7 +3,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  pythonOlder,
 
   # build-system
   setuptools-scm,
@@ -32,22 +31,26 @@
 
 buildPythonPackage rec {
   pname = "anyio";
-  version = "4.14.2";
+  version = "4.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "agronholm";
     repo = "anyio";
     tag = version;
-    hash = "sha256-MEU0c8/NI1vlyNtBsg/hGLv6DR619ZqoZzNY1eJLEWM=";
+    hash = "sha256-55tOEitGe9Fl76LR4RdP/1ixWI/HsQ1LxB6pY16uZvg=";
   };
+
+  postPatch = ''
+    # config option 'timeout' expects a float, got str: '20'
+    substituteInPlace pyproject.toml \
+      --replace-fail 'timeout = "20"' 'timeout = 20.0'
+  '';
 
   build-system = [ setuptools-scm ];
 
   dependencies = [
     idna
-  ]
-  ++ lib.optionals (pythonOlder "3.13") [
     typing-extensions
   ];
 
@@ -70,9 +73,6 @@ buildPythonPackage rec {
 
   pytestFlags = [
     "-Wignore::trio.TrioDeprecationWarning"
-    # DeprecationWarning for asyncio.iscoroutinefunction is propagated from uvloop used internally
-    # https://github.com/agronholm/anyio/commit/e7bb0bd496b1ae0d1a81b86de72312d52e8135ed
-    "-Wignore::DeprecationWarning"
   ];
 
   disabledTestMarks = [
@@ -93,6 +93,7 @@ buildPythonPackage rec {
     "test_keyboardinterrupt_during_test"
     "test_dynamic_async_fixture_access_does_not_hang"
     # 5 second timeout expires on weak hardware
+    "test_cancel_wait_on_thread"
     "test_keyboard_interrupt_does_not_resume_test"
     # racy with high thread count, see https://github.com/NixOS/nixpkgs/issues/448125
     "test_multiple_threads"
@@ -106,6 +107,9 @@ buildPythonPackage rec {
 
     # fails to monkeypatch __file__.__main__
     "test_entrypoint_main_module"
+
+    # pip install requires network access
+    "test_sourceless_install"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # PermissionError: [Errno 1] Operation not permitted: '/dev/console'

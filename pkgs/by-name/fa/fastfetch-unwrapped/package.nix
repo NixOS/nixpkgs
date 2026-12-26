@@ -5,6 +5,7 @@
   apple-sdk_15,
   chafa,
   cmake,
+  darwin,
   dbus,
   dconf,
   ddcutil,
@@ -47,7 +48,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fastfetch-unwrapped";
-  version = "2.67.1";
+  version = "2.72.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -56,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "fastfetch-cli";
     repo = "fastfetch";
     tag = finalAttrs.version;
-    hash = "sha256-o4jjRkwrsfnnKiXxJZhTevw5x5zoXAn3XNprxEFWMmU=";
+    hash = "sha256-5X8TOTVey1xtVNUdom0ZZOjrDlRrBI2bxZz8P3Ul2F0=";
   };
 
   outputs = [
@@ -68,10 +69,14 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     pkg-config
     python3
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    darwin.sigtool
   ];
 
   buildInputs = [
     chafa
+    glib
     imagemagick
     sqlite
     yyjson
@@ -81,7 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
     dconf
     ddcutil
     enlightenment.efl
-    glib
     libdrm
     libelf
     libglvnd
@@ -142,6 +146,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
+
+  # Stripping replaces the signing identifiers needed for macOS now-playing access.
+  dontStrip = stdenv.hostPlatform.isDarwin;
 
   passthru = {
     updateScript = nix-update-script { };

@@ -4,7 +4,7 @@
   fetchFromGitHub,
 
   # build dependencies
-  poetry-core,
+  hatchling,
 
   # dependencies
   babelfish,
@@ -18,17 +18,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "trakit";
-  version = "0.3.0";
+  version = "0.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ratoaq2";
     repo = "trakit";
     tag = finalAttrs.version;
-    hash = "sha256-uKLuXkvyZWjCMx5MHlsTKvTJwHYYV+wnRyE+D8BtCC0=";
+    hash = "sha256-SNnsUJdqHy5YiOxzAFEfvGbVAfwGikw3XQT9v/j6uYw=";
   };
 
-  build-system = [ poetry-core ];
+  build-system = [ hatchling ];
 
   dependencies = [
     babelfish

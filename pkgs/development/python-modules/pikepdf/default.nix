@@ -1,35 +1,33 @@
 {
   lib,
   stdenv,
-  attrs,
   buildPythonPackage,
   clang-tools,
   cmake,
   fetchFromGitHub,
+  fetchpatch,
+  fonttools,
   hypothesis,
   jbig2dec,
-  deprecated,
+  jsonschema,
   lxml,
   withMupdf ? false,
   mupdf-headless,
   nanobind,
   ninja,
-  numpy,
   packaging,
   pillow,
-  psutil,
   pytest-xdist,
   pytestCheckHook,
-  python-dateutil,
-  python-xmp-toolkit,
   qpdf,
+  referencing,
   replaceVars,
   scikit-build-core,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pikepdf";
-  version = "10.10.0";
+  version = "10.18.4";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -42,10 +40,17 @@ buildPythonPackage (finalAttrs: {
     postFetch = ''
       rm "$out/.git_archival.txt"
     '';
-    hash = "sha256-ZNynqKNmUO8wGoT3Ml2sS2kOGJD37JRaHzBV9igvoHw=";
+    hash = "sha256-X2M9ph3UbdrAvIxW2nec2PIbFQzPESvNLZgtIMsl/K4=";
   };
 
   patches = [
+    # https://github.com/pikepdf/pikepdf/issues/773
+    (fetchpatch {
+      name = "qpdf-12.4.3-compat.patch";
+      url = "https://github.com/pikepdf/pikepdf/commit/e4424cf7975fc407f4c5baaae6e55d62d11cc3d2.patch";
+      excludes = [ "docs/releasenotes/version10.md" ];
+      hash = "sha256-r4v2FF/BDgigpV947hYXky0LIn7HaHKghObux/mdpLA=";
+    })
     (replaceVars ./paths.patch {
       jbig2dec = lib.getExe' jbig2dec "jbig2dec";
       mutool =
@@ -77,24 +82,35 @@ buildPythonPackage (finalAttrs: {
   dontUseCmakeConfigure = true;
 
   nativeCheckInputs = [
-    attrs
     hypothesis
-    numpy
     pytest-xdist
-    psutil
     pytestCheckHook
-    python-dateutil
-    python-xmp-toolkit
-  ];
+  ]
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   dependencies = [
-    deprecated
     lxml
     packaging
     pillow
   ];
 
+  optional-dependencies = {
+    pdfa = [
+      fonttools
+      jsonschema
+      referencing
+    ];
+  };
+
   pythonImportsCheck = [ "pikepdf" ];
+
+  disabledTests = [
+    # timezone issues in sandbox
+    "test_assume_local_time_zone_for_dates"
+    "test_declare_docinfo_agrees_and_validates"
+    "test_declare_properties"
+    "test_prepare_keeps_partial_docinfo_dates"
+  ];
 
   meta = {
     homepage = "https://github.com/pikepdf/pikepdf";

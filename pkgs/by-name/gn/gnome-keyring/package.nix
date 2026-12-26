@@ -12,7 +12,7 @@
   glib,
   libxslt,
   gettext,
-  gcr,
+  gcr_3,
   libcap_ng,
   libselinux,
   p11-kit,
@@ -20,7 +20,7 @@
   docbook-xsl-nons,
   docbook_xml_dtd_43,
   gnome,
-  useWrappedDaemon ? true,
+  useWrappedDaemon ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     pam
     libcap_ng
     libselinux
-    gcr
+    gcr_3
     p11-kit
   ];
 
@@ -126,6 +126,9 @@ stdenv.mkDerivation (finalAttrs: {
       # Some stragglers
       lib.licenses.gpl2Plus
     ];
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version // {
+      product = "gnome_keyring";
+    };
     teams = [ lib.teams.gnome ];
     platforms = lib.platforms.linux;
   };

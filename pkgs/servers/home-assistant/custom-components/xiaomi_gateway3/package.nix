@@ -9,13 +9,13 @@
 buildHomeAssistantComponent rec {
   owner = "AlexxIT";
   domain = "xiaomi_gateway3";
-  version = "4.2.1";
+  version = "4.3.0";
 
   src = fetchFromGitHub {
     owner = "AlexxIT";
     repo = "XiaomiGateway3";
     rev = "v${version}";
-    hash = "sha256-OpV5fZDNpTbwBUEmafdmegcRr9ftkUjg8LQjl+HkUC4=";
+    hash = "sha256-J9V6LF/wbftUuFw9LpEmFDrZPMbPkV0gvvbRvv98nzU=";
   };
 
   dependencies = [ zigpy ];

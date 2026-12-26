@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gecode";
-  version = "6.4.0";
+  version = "6.6.3";
 
   src = fetchFromGitHub {
     owner = "Gecode";
     repo = "gecode";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-WhMN7QC+VQfvHUV1LLaW7I7fG++/fznh1ZDUY/Q8zD8=";
+    hash = "sha256-CRzVQOsGcI7u4+9oHxwvaXJbvf6dlMWcfl+vNUxiCrk=";
   };
 
   enableParallelBuilding = true;

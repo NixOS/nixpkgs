@@ -14,10 +14,14 @@
   pkg-config,
   wrapGAppsHook3,
 
+  aws-lc,
   glib-networking,
   libsoup_3,
+  libssh2,
   openssl,
+  sqlite,
   webkitgtk_4_1,
+  zlib,
 
   nix-update-script,
 }:
@@ -38,13 +42,13 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gale";
-  version = "1.21.0";
+  version = "1.24.0";
 
   src = fetchFromGitHub {
     owner = "Kesomannen";
     repo = "gale";
     tag = finalAttrs.version;
-    hash = "sha256-bJhmFIUl512zWVRG9coEszbEU9bJZDLeh/mbk9s8Km0=";
+    hash = "sha256-fztXtWAJTEi2hQ3YdCW3/CIAF0WPLr3KZQW1J6zUjWw=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -70,11 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
-  cargoHash = "sha256-AyhWoht+aigakWRXTNl/rm14Qe7SJMI1nngFjrXhZhk=";
-
-  checkFlags = [
-    "--skip=config::bepinex::tests::check_from_string" # Fails a left == right check, even with left and right data being identical
-  ];
+  cargoHash = "sha256-wSXCed5CK+GxxDIXmWcSwwFJesAKVJ550CNADkdjWcg=";
 
   nativeBuildInputs = [
     jq
@@ -88,11 +88,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     glib-networking # needed to load icons
     libsoup_3
+    libssh2
     openssl
+    sqlite
     webkitgtk_4_1
+    zlib
   ];
+
+  postInstall = ''
+    install -Dm644 flatpak/com.kesomannen.gale.metainfo.xml -t $out/share/metainfo
+  '';
 
   passthru.updateScript = nix-update-script { };
 
@@ -104,6 +112,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       tomasajt
       notohh
+      gegnep
     ];
     platforms = lib.platforms.linux;
   };

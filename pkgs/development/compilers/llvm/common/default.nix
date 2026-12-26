@@ -185,6 +185,8 @@ makeScopeWithSplicing' {
 
       libclang = callPackage ./clang { };
 
+      bolt = callPackage ./bolt { };
+
       clang-unwrapped = self.libclang;
 
       llvm-manpages = lib.lowPrio (
@@ -305,21 +307,22 @@ makeScopeWithSplicing' {
         ++ lib.optional (
           !stdenv.targetPlatform.isWasm
           && !stdenv.targetPlatform.isFreeBSD
+          && !stdenv.targetPlatform.isWindows
           && stdenv.targetPlatform.useLLVM or false
         ) "-lunwind"
         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
-        nixSupport.cc-ldflags = lib.optionals (
-          !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD
-        ) [ "-L${targetLlvmPackages.libunwind}/lib" ];
+        nixSupport.cc-ldflags =
+          lib.optionals (!stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD) [
+            "-L${targetLlvmPackages.libunwind}/lib"
+          ]
+          ++ lib.optional stdenv.targetPlatform.isMinGW "-L${targetLlvmPackages.compiler-rt}/lib";
       };
 
       clangWithLibcAndBasicRtAndLibcxx = wrapCCWith rec {
         cc = self.clang-unwrapped;
         # This is used to build compiler-rt. Make sure to use the system libc++ on Darwin.
-        #
-        # FIXME: This should almost certainly use
-        # `stdenv.targetPlatform` and `targetPackages.darwin.libcxx`.
-        libcxx = if stdenv.hostPlatform.isDarwin then darwin.libcxx else targetLlvmPackages.libcxx;
+        libcxx =
+          if stdenv.targetPlatform.isDarwin then targetPackages.darwin.libcxx else targetLlvmPackages.libcxx;
         bintools = bintools';
         extraPackages = [
           targetLlvmPackages.compiler-rt-no-libc
@@ -344,6 +347,7 @@ makeScopeWithSplicing' {
         ++ lib.optional (
           !stdenv.targetPlatform.isWasm
           && !stdenv.targetPlatform.isFreeBSD
+          && !stdenv.targetPlatform.isWindows
           && stdenv.targetPlatform.useLLVM or false
         ) "-lunwind"
         ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
@@ -424,6 +428,11 @@ makeScopeWithSplicing' {
 
       compiler-rt-no-libc = callPackage ./compiler-rt {
         doFakeLibgcc = stdenv.hostPlatform.useLLVM or false;
+        # This runtime is used to bootstrap the libc-capable toolchain.  Keep
+        # atomics in builtins.a until that toolchain can link the shared atomic
+        # runtime against libc (and pthreads, when enabled).
+        withAtomicsLib = false;
+        withAtomicsPthread = false;
         stdenv =
           # Darwin needs to use a bootstrap stdenv to avoid an infinite recursion when cross-compiling.
           if stdenv.hostPlatform.isDarwin then
@@ -468,9 +477,6 @@ makeScopeWithSplicing' {
 
       mlir = callPackage ./mlir { };
     }
-    // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "19") {
-      bolt = callPackage ./bolt { };
-    }
     // lib.optionalAttrs (lib.versionAtLeast metadata.release_version "20") (
       let
         # Standalone flang still resolves driver/option definitions via the
@@ -481,16 +487,13 @@ makeScopeWithSplicing' {
         # are only needed up to LLVM 21 because upstream merged equivalent
         # behaviour into LLVM 22.
         flangDriverPatches =
-          lib.optionals (lib.versionAtLeast metadata.release_version "20") [
-            (metadata.getVersionFile "flang/use-xflang-in-diagnostics.patch")
-          ]
-          ++
-            lib.optionals
-              (lib.versionAtLeast metadata.release_version "20" && lib.versionOlder metadata.release_version "22")
-              [
-                (metadata.getVersionFile "flang/warn-on-fbuiltin-and-fno-builtin.patch")
-                (metadata.getVersionFile "flang/accept-and-ignore-some-gfortran-optimization-flags.patch")
-              ];
+          lib.optionals
+            (lib.versionAtLeast metadata.release_version "20" && lib.versionOlder metadata.release_version "22")
+            [
+              (metadata.getVersionFile "flang/warn-on-fbuiltin-and-fno-builtin.patch")
+              (metadata.getVersionFile "flang/accept-and-ignore-some-gfortran-optimization-flags.patch")
+              (metadata.getVersionFile "flang/use-xflang-in-diagnostics.patch")
+            ];
         flangLibclang =
           if flangDriverPatches == [ ] then
             self.libclang

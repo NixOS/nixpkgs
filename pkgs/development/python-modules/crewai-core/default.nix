@@ -22,19 +22,19 @@
 
   # tests
   pytestCheckHook,
+  python-dotenv,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "crewai-core";
-  version = "1.15.17";
+  version = "1.15.52";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "crewAIInc";
     repo = "crewAI";
     tag = finalAttrs.version;
-    hash = "sha256-CkOX1Qq8ZDjUadKmEUt6gQsG//Z1GHw9moKzPRLAr/A=";
+    hash = "sha256-lyG3w2nvFkMFccnKIC+hprQ3gcxDcNxhE3nbd3HFgDk=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/lib/crewai-core";
@@ -69,10 +69,16 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     pytestCheckHook
+    python-dotenv
   ];
 
   enabledTestPaths = [
     "tests"
+  ];
+
+  disabledTests = [
+    # Requires opentelemetry>=1.45
+    "test_user_otlp_exporters_keep_their_logs"
   ];
 
   pytestFlags = [
@@ -81,6 +87,8 @@ buildPythonPackage (finalAttrs: {
     # Drop addopts from the repository-wide pyproject.toml (xdist, socket, timeout)
     "--override-ini=addopts="
   ];
+
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Shared utilities for CrewAI (version, paths, user-data, telemetry, printer)";

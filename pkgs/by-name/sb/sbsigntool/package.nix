@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchgit,
+  fetchpatch,
   autoconf,
   automake,
   pkg-config,
@@ -27,7 +28,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-5DInWgl1gThjjfGOsts1H1s1GbMCkd0gjbmG3gA3Fhg=";
   };
 
-  patches = [ ./autoconf.patch ];
+  patches = [
+    ./autoconf.patch
+    (fetchpatch {
+      name = "add-support-for-openssl3-providers-and-building-without-engines.patch";
+      url = "https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git/patch/?id=53922bc1b084922a7434f634ca4a0715a12f65cc";
+      hash = "sha256-RAd9V3PW1VOUF3AntG6u21tZiYRRMS4g02gNgI5PSoQ=";
+    })
+  ];
 
   prePatch = "patchShebangs .";
 
@@ -71,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Tools for maintaining UEFI signature databases";
-    homepage = "http://jk.ozlabs.org/docs/sbkeysync-maintaing-uefi-key-databases";
+    homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/jejb/sbsigntools.git";
     maintainers = with lib.maintainers; [
       hmenke
       raitobezarius
@@ -79,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = [
       "x86_64-linux"
       "aarch64-linux"
+      "loongarch64-linux"
+      "riscv64-linux"
     ]; # Broken on i686
     license = lib.licenses.gpl3;
   };

@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "atproto-goat";
-  version = "0.2.3";
+  version = "0.2.10";
 
   src = fetchFromGitHub {
     owner = "bluesky-social";
     repo = "goat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mI7GC0ElE+FxT7v29V/a+UZBI1d6os+HpEO5WYWxm6A=";
+    hash = "sha256-ImyuuUEI6MLLXgXcgJKuVXZCQZmL1Nwf/R+fRt+D7G4=";
   };
 
   postPatch = ''
@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
       --replace-fail '"github.com/earthboundkid/versioninfo/v2"' ""
   '';
 
-  vendorHash = "sha256-QVnpISwYri8aL4umZWi2LJ0X13CXXK7JygaBh1Sq5PA=";
+  vendorHash = "sha256-/t+AdUEAEB+ts24bpB5tw3knFd1rCTjgiyL47V9FHGM=";
 
   passthru.updateScript = nix-update-script { };
 

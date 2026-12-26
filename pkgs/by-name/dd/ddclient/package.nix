@@ -27,10 +27,12 @@ perlPackages.buildPerlPackage rec {
     touch Makefile.PL
   '';
 
-  nativeBuildInputs = [ autoreconfHook ];
+  nativeBuildInputs = [
+    autoreconfHook
+    curl
+  ];
 
   buildInputs = [
-    curl
     myPerl
   ];
 

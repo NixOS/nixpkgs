@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "iamdata";
-  version = "0.1.202608291";
+  version = "0.1.202612261";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "cloud-copilot";
+    owner = "act-security-labs";
     repo = "iam-data-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SuoWa7ZOuY89GgOKjscYEtiNst7Dv0jO3dm24kGpAd8=";
+    hash = "sha256-cXDzwuTPX09fveOHe48wnva7mzSL0/K5vVrSQlLpctM=";
   };
 
   __darwinAllowLocalNetworking = true;
@@ -30,8 +30,8 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Module for utilizing AWS IAM data for Services, Actions, Resources, and Condition Keys";
-    homepage = "https://github.com/cloud-copilot/iam-data-python";
-    changelog = "https://github.com/cloud-copilot/iam-data-python/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/act-security-labs/iam-data-python";
+    changelog = "https://github.com/act-security-labs/iam-data-python/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };

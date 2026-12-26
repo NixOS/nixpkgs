@@ -1,5 +1,4 @@
 {
-  stdenv,
   buildGoModule,
   fetchFromGitHub,
   lib,
@@ -31,14 +30,6 @@ let
       homepage = "https://github.com/gobuffalo/packr";
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [ mmahut ];
-
-      # golang.org/x/sys needs to be updated due to:
-      #
-      #   https://github.com/golang/go/issues/49219
-      #
-      # but this package is no longer maintained.
-      #
-      broken = stdenv.hostPlatform.isDarwin;
     };
   };
   p1 = buildGoModule rec {
@@ -63,14 +54,6 @@ let
       homepage = "https://github.com/gobuffalo/packr";
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [ mmahut ];
-
-      # golang.org/x/sys needs to be updated due to:
-      #
-      #   https://github.com/golang/go/issues/49219
-      #
-      # but this package is no longer maintained.
-      #
-      broken = stdenv.hostPlatform.isDarwin;
     };
   };
 in

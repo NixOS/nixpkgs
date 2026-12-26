@@ -1,11 +1,11 @@
 {
   "umple": {
-    "longVersion": "1.37.1.8673.860b8c752",
-    "revision": "860b8c752",
-    "commitCount": "8673"
+    "longVersion": "1.38.1.9145.3c44ad381",
+    "revision": "3c44ad381",
+    "commitCount": 9145
   },
   "umpleJar": {
-    "url": "https://github.com/umple/umple/releases/download/v1.37.1/umple-1.37.1.8672.ffc0b7ae3.jar",
-    "hash": "sha256-4EWhIxPPkwsS59ZSmpFkZXMRBa/3CTCyQuUWvYcVVC8="
+    "url": "https://github.com/umple/umple/releases/download/v1.38.1/umple-1.38.1.9144.b5290eeda.jar",
+    "hash": "sha256-mh4yCqLNsIEOrcAXFlZJR+u5sEZY0xQ/y5LZYuv8rEU="
   }
 }

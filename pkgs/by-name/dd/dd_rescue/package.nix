@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   autoconf,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation rec {
@@ -19,7 +20,14 @@ stdenv.mkDerivation rec {
     sha256 = "0br6fs23ybmic3i5s1w4k4l8c2ph85ax94gfp2lzjpxbvl73cz1g";
   };
 
-  buildInputs = [ autoconf ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [ autoconf ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of dd_rhelp and its test scripts
+  ];
 
   preBuild = ''
     substituteInPlace Makefile \

@@ -6,22 +6,23 @@
   pytestCheckHook,
   requests,
   setuptools,
+  writableTmpDirAsHomeHook,
   zeep,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "onvif-python";
-  version = "0.2.10";
+  version = "0.4.7";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "nirsimetri";
     repo = "onvif-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0CaL9vyWIMpU5YGxooCNSMVWWIWJLucok61c3L7agQg=";
+    hash = "sha256-srLi8RzEqbV2Qre78d2QvGXXaqzuirhBOAT0wJkPzZE=";
   };
+
+  pythonRemoveBuildSystem = [ "wheel" ];
 
   build-system = [ setuptools ];
 
@@ -30,7 +31,10 @@ buildPythonPackage (finalAttrs: {
     zeep
   ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [
+    pytestCheckHook
+    writableTmpDirAsHomeHook
+  ];
 
   pythonImportsCheck = [ "onvif" ];
 

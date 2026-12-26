@@ -12,22 +12,22 @@ vscode-utils.buildVscodeMarketplaceExtension {
       sources = {
         "x86_64-linux" = {
           arch = "linux-x64";
-          hash = "sha256-7832RechlKoDV42/82+OKoNBo+wzfB8kpTzLX1sL5mY=";
+          hash = "sha256-6+oMtPfLcCfUIZ8/xaYQn5LzcS4rxzNyDMvUyHKz3VQ=";
         };
         "aarch64-linux" = {
           arch = "linux-arm64";
-          hash = "sha256-P8GUuAMrt0OTAqti3dDY738QmzJapNMxBUaTJj0TN+U=";
+          hash = "sha256-ogbJnNMRcL3FqKChKTGo0BScQF+nSAhfwGply30PeAc=";
         };
         "aarch64-darwin" = {
           arch = "darwin-arm64";
-          hash = "sha256-3sSd5bDC2ECDpCQKS5QOO3GBMWfhOFe6uOIfeZyUhLA=";
+          hash = "sha256-K39paYzGVuodwLTu+WoptbZj8ZB9s41o2QfdJSHvSxs=";
         };
       };
     in
     {
       publisher = "kilocode";
       name = "Kilo-Code";
-      version = "7.4.16";
+      version = "7.11.2";
     }
     // sources.${stdenv.hostPlatform.system}
       or (throw "Unsupported system ${stdenv.hostPlatform.system}");

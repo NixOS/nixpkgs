@@ -6,7 +6,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rmatrix";
-  version = "0.3.3";
+  version = "0.5.0";
 
   __structuredAttrs = true;
 
@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Tripstack-Corp";
     repo = "rmatrix";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sViNj7paMY/3x9u6dKHKf+XQRgv+EYsYsooZSTAwrA4=";
+    hash = "sha256-DcnCCBiOAxhqvcaa/oG8+nDECT9Z8lJ79QAYA3nXcbk=";
   };
 
-  cargoHash = "sha256-em16fNb4BZeTsZuaT5Bu/u2cc75iSjOcSDYU0qazefM=";
+  cargoHash = "sha256-JtFNmvqgKyyQY1UfgBB0r36kVuOROr9Gmmdk0pxgyFA=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

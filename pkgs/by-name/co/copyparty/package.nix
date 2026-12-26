@@ -71,11 +71,11 @@ in
 
 python3Packages.buildPythonApplication rec {
   pname = "copyparty${nameSuffix}";
-  version = "1.20.21";
+  version = "1.20.29";
 
   src = fetchurl {
     url = "https://github.com/9001/copyparty/releases/download/v${version}/copyparty-${version}.tar.gz";
-    hash = "sha256-ZU70dVW7QC4n2JBckAyZ9Ut/HW24dKdJ7/35qyPPQiM=";
+    hash = "sha256-1p29BgkS9t/5LMyG8vL6zS4ycsz/rxgZavNefWIMnwE=";
   };
 
   pyproject = true;
@@ -97,7 +97,6 @@ python3Packages.buildPythonApplication rec {
     ++ lib.optional withCertgen cfssl
     ++ (lib.optionals withThumbnails [
       pillow
-      pillow-jpls
       pillow-heif
       rawpy
     ])
@@ -106,10 +105,17 @@ python3Packages.buildPythonApplication rec {
     ++ lib.optional withBasicAudioMetadata mutagen
     ++ lib.optional withHashedPasswords argon2-cffi
     ++ lib.optional withZeroMQ pyzmq
-    ++ lib.optional withMagic magic
+    ++ lib.optional withMagic file-magic
     ++ (extraPythonPackages python3Packages);
 
-  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath runtimeDeps}" ];
+  makeWrapperArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath runtimeDeps)
+  ];
+
+  dontCheckPythonMetadata = nameSuffix != "";
 
   meta = {
     description = "turn almost any device into a file server over http(s), webdav, ftp(s), and tftp";
@@ -132,8 +138,8 @@ python3Packages.buildPythonApplication rec {
           # https://github.com/codemirror/codemirror5
           codemirror = lib.licenses.mit;
           # https://github.com/cure53/DOMPurify
-          dompurify = [
-            asl20 # or
+          dompurify = OR [
+            asl20
             mpl20
           ];
           # https://github.com/FortAwesome/Font-Awesome
@@ -157,7 +163,7 @@ python3Packages.buildPythonApplication rec {
           lib.unique
         ];
       in
-      res;
+      lib.licenses.AND res;
     sourceProvenance = with lib.sourceTypes; [
       fromSource
       # the javascript deps come pre-built

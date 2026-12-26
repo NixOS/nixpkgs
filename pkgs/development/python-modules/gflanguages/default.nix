@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gflanguages";
-  version = "0.7.10";
+  version = "0.7.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "googlefonts";
     repo = "lang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-N7hFJ9qvb+i8j7NKGtJivFnrCKBE4tsvBAclrFBGFiw=";
+    hash = "sha256-vXLe/KkWe4CMepYkOKMiE4H3PGV3ocgn/66Ul2Qw4fE=";
   };
 
   # Relax the dependency on protobuf 3. Other packages in the Google Fonts

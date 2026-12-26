@@ -1,29 +1,37 @@
 {
+  aws-lc,
+  bison,
   lib,
   clangStdenv,
   fetchFromGitHub,
+  flex,
+  icu,
   openssl,
+  perl,
   pkg-config,
+  readline,
   rustPlatform,
+  rust-jemalloc-sys-unprefixed,
   useMoldLinker,
   versionCheckHook,
   withMold ? with clangStdenv.hostPlatform; isLinux,
+  zlib,
 }:
 let
   stdenv = if withMold then useMoldLinker clangStdenv else clangStdenv;
 in
 rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
   pname = "pgdog";
-  version = "0.1.54";
+  version = "0.1.69";
 
   src = fetchFromGitHub {
     owner = "pgdogdev";
     repo = "pgdog";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4T8ttM0BYUEtldMr1sVIvPQuLDrubBnl8w8SB5qrv3g=";
+    hash = "sha256-qp36QVxn8lBcIVtBJPkumsgSxWGlIvr+7dOAt62FNi8=";
   };
 
-  cargoHash = "sha256-7Te0H90ZHamAOWtUX49wemAdQ7/vYTC6P+7ZsD0c270=";
+  cargoHash = "sha256-afo5bOo+0YQE7d3rWolvj4ap4klAhkYdvTyupAnNfJE=";
 
   # Hardcoded paths for C compiler and linker
   postPatch = ''
@@ -37,15 +45,21 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
   ];
 
   nativeBuildInputs = [
+    bison
+    flex
+    perl
     pkg-config
     rustPlatform.bindgenHook
   ];
 
   buildInputs = [
+    aws-lc
+    icu
     openssl
+    readline
+    zlib
+    rust-jemalloc-sys-unprefixed
   ];
-
-  strictDeps = true;
 
   # Several tests rely on networking
   doCheck = false;

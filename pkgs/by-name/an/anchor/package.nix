@@ -2,33 +2,33 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
-  fetchpatch,
+  oniguruma,
+  pkg-config,
+  zstd,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "anchor";
-  version = "1.1.2";
+  version = "1.2.2";
 
   src = fetchFromGitHub {
     owner = "otter-sec";
     repo = "anchor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/aDNw+Up48NZZIjEKXj4M2UIbcCt766Tv0eOlFau2gQ=";
+    hash = "sha256-YcQWgNeT/2dvU1dnieo42z5VXnZRoZK9PMGmV/rFxFk=";
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-oEgWfklxjP8+TxrhDKJgcTsanpqJpEiHXJyir8neYj8=";
+  nativeBuildInputs = [ pkg-config ];
 
-  # Upstream patch to fix cargo metadata discovery on macOS Nix sandboxes.
-  # Replaces fragile subprocess-cwd approach with in-process manifest path
-  # resolution. Remove on next version bump (included in v1.1.3+).
-  # See: https://github.com/otter-sec/anchor/pull/4757
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/otter-sec/anchor/commit/25bf2112b67d84e5bc406d7eac2919c90d8e54ed.patch";
-      hash = "sha256-q5OGNoUGPuCNHgaZNo9fmUxqQnFH2MhRW4ZefX+Of0Y=";
-    })
+  buildInputs = [
+    oniguruma
+    zstd
   ];
+
+  env.RUSTONIG_SYSTEM_LIBONIG = true;
+
+  cargoHash = "sha256-obD/QyRliNheBvcj2islxaZ6RgM60l8O69jLUmxlLyc=";
 
   # Only build the anchor-cli package
   cargoBuildFlags = [

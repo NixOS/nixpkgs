@@ -1,4 +1,7 @@
 {
+  lib,
+  stdenv,
+  addDriverRunpath,
   dbus,
   desktop-file-utils,
   fetchgit,
@@ -6,11 +9,13 @@
   gpu-screen-recorder,
   gpu-screen-recorder-notification,
   gsettings-desktop-schemas,
-  lib,
+  hwdata,
   libcap,
+  libdecor,
   libdrm,
   libglvnd,
   libpulseaudio,
+  libva,
   libx11,
   libxcomposite,
   libxcursor,
@@ -24,25 +29,31 @@
   makeWrapper,
   meson,
   ninja,
+  nixosTests,
   pango,
   pkg-config,
-  stdenv,
-  wayland-scanner,
   wayland,
+  wayland-scanner,
+  xdg-utils,
   wrapperDir ? "/run/wrappers/bin",
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpu-screen-recorder-ui";
-  version = "1.13.5";
+  version = "2.0.4";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchgit {
     url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
     tag = finalAttrs.version;
-    hash = "sha256-ObIN8qD+34nXZv6v6vLK3f6bezVSXqOd0xPGci52awU=";
+    hash = "sha256-YOzEkHt+to5WJyoAlVBMhnCKozZTD7BHNiQ73/ctvFw=";
   };
 
+  depsBuildBuild = [ pkg-config ];
   nativeBuildInputs = [
+    addDriverRunpath
     meson
     ninja
     pkg-config
@@ -50,9 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
     desktop-file-utils
     wayland-scanner
   ];
-
-  depsBuildBuild = [ pkg-config ];
-
   buildInputs = [
     libx11
     libxrandr
@@ -71,11 +79,11 @@ stdenv.mkDerivation (finalAttrs: {
     wayland
     pango
     libcap
+    libdecor
     gsettings-desktop-schemas
+    gpu-screen-recorder.ffmpeg
+    libva
   ];
-
-  __structuredAttrs = true;
-  strictDeps = true;
 
   mesonBuildType = "release";
 
@@ -92,29 +100,37 @@ stdenv.mkDerivation (finalAttrs: {
     in
     ''
       wrapProgram "$out/bin/gsr-ui" \
-        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}" \
         --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
+        --suffix XDG_DATA_DIRS : "${hwdata}/share" \
         --prefix PATH : "${wrapperDir}" \
         --suffix PATH : "${
           lib.makeBinPath [
             gpu-screen-recorder-wrapped
             gpu-screen-recorder-notification
+            xdg-utils
           ]
         }"
     '';
 
-  passthru.updateScript = gitUpdater { };
+  postFixup = ''
+    patchelf --add-rpath ${lib.makeLibraryPath [ libglvnd ]} $out/bin/.gsr-ui-wrapped
+    addDriverRunpath $out/libexec/gsr-ui/gsr-video-{editor,player,thumbnailer}
+  '';
+
+  passthru = {
+    tests.nixos = nixosTests.gpu-screen-recorder;
+    updateScript = gitUpdater { };
+  };
 
   meta = {
     description = "Fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay";
     homepage = "https://git.dec05eba.com/gpu-screen-recorder-ui/about";
     license = lib.licenses.gpl3Only;
-    mainProgram = "gsr-ui";
     maintainers = with lib.maintainers; [
       AhmedAmr
       keenanweaver
     ];
     platforms = lib.platforms.linux;
-    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+    mainProgram = "gsr-ui";
   };
 })

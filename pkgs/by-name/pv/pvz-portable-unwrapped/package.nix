@@ -11,7 +11,8 @@
   libpng,
   libvorbis,
   libmpg123,
-  SDL2,
+  sdl3,
+  sdl3-mixer,
   python3,
   imagemagick,
   libicns,
@@ -23,13 +24,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pvz-portable-unwrapped";
-  version = "0.2.1";
+  version = "0.3.2";
 
   src = fetchFromGitHub {
     owner = "wszqkzqk";
     repo = "PvZ-Portable";
     tag = finalAttrs.version;
-    hash = "sha256-9a57X0JikJd6iEcvdkDGzr6o4jych4Mpuo6z/xPv3+Q=";
+    hash = "sha256-6GfZvxS1cSn61reISTQUDW7Tj5jqMOpHQbBQKmpSAWc=";
   };
 
   nativeBuildInputs = [
@@ -46,7 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     libpng
     libvorbis
     libmpg123
-    SDL2
+    sdl3
+    sdl3-mixer
     (python3.withPackages (ps: [ ps.pyyaml ]))
   ];
 

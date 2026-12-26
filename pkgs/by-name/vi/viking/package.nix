@@ -4,7 +4,7 @@
   fetchurl,
   desktopToDarwinBundle,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   intltool,
   itstool,
   libxslt,
@@ -22,7 +22,7 @@
   withGeoClue ? true,
   geoclue2,
   withGeoTag ? true,
-  gexiv2,
+  gexiv2_0_10,
   withMagic ? true,
   file,
   withMapnik ? false,
@@ -30,7 +30,7 @@
   withMBTiles ? true,
   sqlite,
   withMd5Hash ? true,
-  nettle,
+  nettle_3,
   withOAuth ? true,
   liboauth,
   withRealtimeGPSTracking ? (!stdenv.hostPlatform.isDarwin),
@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     intltool
     itstool
     libxslt
@@ -70,11 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
     xz # liblzma
   ]
   ++ lib.optional withGeoClue geoclue2
-  ++ lib.optional withGeoTag gexiv2
+  ++ lib.optional withGeoTag gexiv2_0_10
   ++ lib.optional withMagic file
   ++ lib.optional withMapnik mapnik
   ++ lib.optional withMBTiles sqlite
-  ++ lib.optional withMd5Hash nettle
+  ++ lib.optional withMd5Hash nettle_3
   ++ lib.optional withOAuth liboauth
   ++ lib.optional withRealtimeGPSTracking gpsd;
 

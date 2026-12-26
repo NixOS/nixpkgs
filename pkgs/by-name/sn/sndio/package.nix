@@ -5,6 +5,7 @@
   alsa-lib,
   fixDarwinDylibNames,
   gitUpdater,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -28,9 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
   # does not provide --disable-static
   dontDisableStatic = true;
 
-  passthru.updateScript = gitUpdater {
-    url = "https://sndio.org/git/sndio";
-    rev-prefix = "v";
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru = {
+    updateScript = gitUpdater {
+      url = "https://sndio.org/git/sndio";
+      rev-prefix = "v";
+    };
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   meta = {
@@ -38,5 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Small audio and MIDI framework part of the OpenBSD project";
     license = lib.licenses.isc;
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "sndio" ];
   };
 })

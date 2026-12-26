@@ -19,15 +19,15 @@ in
 
 buildGoModule (finalAttrs: {
   pname = "regclient";
-  version = "0.11.5";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "regclient";
     repo = "regclient";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-tJBnNtuN9BIlGvHekrvziyBu5gFPzbID/09eAoM5VUc=";
+    sha256 = "sha256-okj9qlKZhd400RXM1S7JhwOgwYhTTw/30iAMgUupbig=";
   };
-  vendorHash = "sha256-jpXy3ZWj+JoDKU2r7FanKR8nQGIQPAL9GW4g//e5xZs=";
+  vendorHash = "sha256-ZpC3qmPc5FqzwZakaM2I89wjqa5pfKKGRQ53bGi+5fg=";
 
   outputs = [ "out" ] ++ bins;
 
@@ -47,8 +47,8 @@ buildGoModule (finalAttrs: {
   postInstall = lib.concatMapStringsSep "\n" (
     bin:
     ''
-      export bin=''$${bin}
-      export outputBin=bin
+      local bin=''$${bin}
+      local outputBin=bin
 
       mkdir -p $bin/bin
       mv $out/bin/${bin} $bin/bin
@@ -61,8 +61,6 @@ buildGoModule (finalAttrs: {
     ''
     + ''
       lndir -silent $bin $out
-
-      unset bin outputBin
     ''
   ) bins;
 

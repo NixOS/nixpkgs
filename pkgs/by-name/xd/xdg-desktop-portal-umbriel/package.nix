@@ -16,12 +16,22 @@
   cairo,
   tomlplusplus,
   nlohmann_json,
-  gtk4,
-  unstableGitUpdater,
+  libglvnd,
+  libxkbcommon,
+  freetype,
+  fontconfig,
+  pango,
+  harfbuzz,
+  glib,
+  stb,
+  libei,
+  dbus,
+  autoAddDriverRunpath,
+  nix-update-script,
 }:
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "xdg-desktop-portal-umbriel";
-  version = "0-unstable-2026-08-24";
+  version = "1.1.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -29,9 +39,8 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "noctalia-dev";
     repo = "xdg-desktop-portal-umbriel";
-    # No tagged releases yet
-    rev = "515c9f70f13ba4b4b9e19930b3e899c4ac8a50a4";
-    hash = "sha256-fqU58lZeFchlY5aqyQgIfrN5ec/jqbhXNwNxyL2lp/g=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-fjZHuFWqEYe0ZxqZ+L/wP+nWKnvlpijvjmOw/y0ap7E=";
   };
 
   nativeBuildInputs = [
@@ -39,6 +48,7 @@ stdenv.mkDerivation {
     ninja
     pkg-config
     wayland-scanner
+    autoAddDriverRunpath
   ];
 
   buildInputs = [
@@ -52,14 +62,26 @@ stdenv.mkDerivation {
     cairo
     tomlplusplus
     nlohmann_json
-    gtk4
+    libglvnd
+    libxkbcommon
+    freetype
+    fontconfig
+    pango
+    harfbuzz
+    glib
+    stb
   ];
 
   mesonBuildType = "release";
 
-  passthru.updateScript = unstableGitUpdater { };
+  doCheck = true;
+  checkInputs = [ libei ];
+  nativeCheckInputs = [ dbus ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
+    changelog = "https://github.com/noctalia-dev/xdg-desktop-portal-umbriel/releases/tag/v${finalAttrs.version}";
     homepage = "https://github.com/noctalia-dev/xdg-desktop-portal-umbriel";
     description = "xdg-desktop-portal backend for the Umbriel compositor";
     license = lib.licenses.mit;
@@ -69,4 +91,4 @@ stdenv.mkDerivation {
       samiser
     ];
   };
-}
+})

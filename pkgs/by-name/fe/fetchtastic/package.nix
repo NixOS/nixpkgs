@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "fetchtastic";
-  version = "0.11.2";
+  version = "0.11.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jeremiah-k";
     repo = "fetchtastic";
     tag = finalAttrs.version;
-    hash = "sha256-gEgqmJx1hKBmGFrv/9EsD+Li/zuuo+y49U1Dzt8nA0U=";
+    hash = "sha256-0p52v+wbuzR8sMwIBkIoVrggKJefrQuyY+upTLGfgKU=";
   };
 
   pythonRelaxDeps = [ "platformdirs" ];
@@ -42,10 +42,18 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "fetchtastic" ];
 
-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+  disabledTests = [
+    "test_cli_cold_import_in_fresh_interpreter"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     "test_download_firmware_success"
     "test_get_target_path_for_release"
     "test_platform_functions"
+  ];
+
+  disabledTestPaths = [
+    # Tests requires bash, pip, uv, etc.
+    "tests/test_install_scripts.py"
   ];
 
   meta = {

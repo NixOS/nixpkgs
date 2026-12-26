@@ -3,46 +3,55 @@
   buildPythonPackage,
   certifi,
   click,
+  cryptography,
   fetchFromGitHub,
   fido2,
   keyring,
   keyrings-alt,
+  mcp,
   protobuf,
   pydantic,
-  pytest-mock,
+  pytest-asyncio,
   pytest-socket,
   pytestCheckHook,
   pythonAtLeast,
   requests,
   rich,
-  setuptools_80,
+  setuptools,
   setuptools-scm,
   srp,
   tinyhtml,
   typer,
+  typing-extensions,
   tzlocal,
+  urllib3,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyicloud";
-  version = "2.6.5";
+  version = "2026.11.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "timlaing";
     repo = "pyicloud";
     tag = finalAttrs.version;
-    hash = "sha256-wlBVQPGGt8Q6EeLceORfRn+MtRKtmum+z3WAG6ZR+2Q=";
+    hash = "sha256-zAyitxluJcpumGPNhpnFoMpkJet+yfq+609WboKMKF4=";
   };
 
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail ', "--timeout=2"' ""
+  '';
+
   build-system = [
-    setuptools_80
+    setuptools
     setuptools-scm
   ];
 
   dependencies = [
     certifi
-    click
+    cryptography
     fido2
     keyring
     keyrings-alt
@@ -51,31 +60,43 @@ buildPythonPackage (finalAttrs: {
     requests
     srp
     tinyhtml
+    typing-extensions
     tzlocal
   ];
 
-  pythonRelaxDeps = [ "tzlocal" ];
+  pythonRelaxDeps = [
+    "pydantic"
+    "tzlocal"
+  ];
 
   optional-dependencies = {
+    all = lib.concatAttrValues (lib.removeAttrs finalAttrs.passthru.optional-dependencies [ "all" ]);
     cli = [
+      click
       rich
       typer
+    ];
+    mcp = [
+      mcp
+      urllib3
     ];
   };
 
   nativeCheckInputs = [
-    pytest-mock
+    pytest-asyncio
     pytest-socket
     pytestCheckHook
   ]
-  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+  ++ finalAttrs.passthru.optional-dependencies.all;
+
+  disabledTestPaths = [
+    # requires directory owned by root
+    #     pyicloud.services.mail.exceptions.UnsafeSyncStorage: Mail state requires trusted parent directories
+    "tests/test_mail_sync_cli.py"
+    "tests/test_mail_sync_storage.py"
+  ];
 
   pythonImportsCheck = [ "pyicloud" ];
-
-  disabledTests = lib.optionals (pythonAtLeast "3.12") [
-    # https://github.com/picklepete/pyicloud/issues/446
-    "test_storage"
-  ];
 
   meta = {
     description = "Module to interact with iCloud webservices";

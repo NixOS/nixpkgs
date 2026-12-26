@@ -5,28 +5,32 @@
   rustPlatform,
   pkg-config,
   openssl,
+  aws-lc,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-leptos";
-  version = "0.3.7";
+  version = "0.3.14";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "leptos-rs";
     repo = "cargo-leptos";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-w1kd/eOjNHYAramUvHdgj0ogFqgHDQ1P+ItKTTLL9hU=";
+    hash = "sha256-nyT6F1lGrGb9MtoBGJFQHAnUziwQYT7vuMeXIWYw/ec=";
   };
 
-  cargoHash = "sha256-p0mku5B9RtU0E7ny1Izhr2diBLgDH8HR2/B92MvBfws=";
+  cargoHash = "sha256-+4SCPsiq2lctbKiKcrz5/yg26VZLbHK8df1Q3KzqcCA=";
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    openssl
+    aws-lc
+  ];
 
-  env = {
-    OPENSSL_NO_VENDOR = 1;
-  }
-  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
     # Fix for C++ compiler version on darwin for wasm-opt
     CRATE_CC_NO_DEFAULTS = 1;
   };
@@ -34,6 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # https://github.com/leptos-rs/cargo-leptos#dependencies
   buildFeatures = [ "no_downloads" ]; # cargo-leptos will try to install missing dependencies on its own otherwise
   doCheck = false; # Check phase tries to query crates.io
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Build tool for the Leptos web framework";

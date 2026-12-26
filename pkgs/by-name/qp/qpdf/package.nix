@@ -6,6 +6,7 @@
   libjpeg,
   perl,
   zlib,
+  bash,
   ctestCheckHook,
 
   # for passthru.tests
@@ -18,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "qpdf";
-  version = "12.3.2";
+  version = "12.4.3";
 
   src = fetchFromGitHub {
     owner = "qpdf";
     repo = "qpdf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qHc9v3VYrxbOhpsPbaaO7foumI2AdeFN9Z9Zbs4XtKg=";
+    hash = "sha256-tbuJFs6vcWAK7bT4j0t5jlPf/sylWgC/WLRJHaIpKjs=";
   };
 
   outputs = [
@@ -45,7 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
   ];
 
-  nativeCheckInputs = [ ctestCheckHook ];
+  nativeCheckInputs = [
+    bash # must be full interactive bash because bash completions are tested
+    ctestCheckHook
+  ];
+
+  strictDeps = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
@@ -58,7 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs qtest/bin/qtest-driver
     patchShebangs run-qtest
     # qtest needs to know where the source code is
-    substituteInPlace CMakeLists.txt --replace "run-qtest" "run-qtest --top $src --code $src --bin $out"
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "run-qtest" "run-qtest --top $src --code $src --bin $out"
   '';
 
   doCheck = true;
@@ -75,12 +82,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+
     inherit (python3.pkgs) pikepdf;
     inherit
       cups-filters
       pdfmixtool
       ;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://qpdf.sourceforge.io/";
@@ -91,5 +102,6 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.all;
     changelog = "https://qpdf.readthedocs.io/en/${lib.versions.majorMinor finalAttrs.version}/release-notes.html";
     pkgConfigModules = [ "libqpdf" ];
+    cmakeConfigModules = [ "qpdf" ];
   };
 })

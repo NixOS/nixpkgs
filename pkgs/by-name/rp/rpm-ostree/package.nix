@@ -15,14 +15,14 @@
   gtk-doc,
   libxml2,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_42,
   docbook_xml_dtd_43,
   gperf,
   cmake,
   libcap,
   glib,
-  systemd,
+  systemdLibs,
   json-glib,
   libarchive,
   libsolv,
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk-doc
     libxml2
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_42
     docbook_xml_dtd_43
   ];
@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     ostree
     rpm
     glib
-    systemd
+    systemdLibs
     polkit
     bubblewrap
     json-glib

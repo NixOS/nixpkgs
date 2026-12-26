@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "vcs-versioning";
-  version = "1.1.1";
+  version = "2.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pypa";
     repo = "setuptools-scm";
     tag = "vcs-versioning-v${finalAttrs.version}";
-    hash = "sha256-CfRzupWFtvmQLbubyr+eXRnLi4auZc2PA/Zz0aFNgaU=";
+    hash = "sha256-n6Lkpwyde6Vgd9GsgX//UqCa4iT+SLGzOFq+wPrwWpw=";
   };
 
   env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;

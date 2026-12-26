@@ -1,16 +1,12 @@
 {
   lib,
   config,
-  stdenv,
   makeScopeWithSplicing',
   generateSplicesForMkScope,
   aws-sdk-cpp,
   boehmgc,
   callPackage,
-  fetchgit,
-  fetchFromGitHub,
   fetchFromGitea,
-  fetchpatch2,
   fetchpatch,
   rustPlatform,
   editline,
@@ -25,9 +21,10 @@
   nix-fast-build,
   haskell,
   nix-serve-ng,
-  nixos-rebuild-ng,
+  nixos-rebuild,
   colmena,
   nix-update,
+  nix-update-script,
   nix-init,
   nurl,
 
@@ -36,18 +33,18 @@
   confDir ? "/etc",
 }:
 let
-  lixMdbookPatch = fetchpatch2 {
-    name = "lix-mdbook-0.5-support.patch";
-    url = "https://git.lix.systems/lix-project/lix/commit/54df89f601b3b4502a5c99173c9563495265d7e7.patch";
-    excludes = [ "package.nix" ];
-    hash = "sha256-uu/SIG8fgVVWhsGxmszTPHwe4SQtLgbxdShOMKbeg2w=";
-  };
-
   lixFunctional2TimeoutPatch = fetchpatch {
     name = "lix-f2-increase-timeouts-and-max-worker-count.patch";
     url = "https://git.lix.systems/lix-project/lix/commit/c6d22874d6dffc9646279601ad546c1d78d9a409.patch";
     hash = "sha256-V6Q9XFsdla/OPwGPvAkb8mBisdfQbkaNKqpCfL3Tk4U=";
   };
+
+  lixFunctional2Pytest92Patch = fetchpatch {
+    name = "lix-f2-fix-pytest-92.patch";
+    url = "https://git.lix.systems/lix-project/lix/commit/da597de8a20eb4f6d0030e5e3e6d684a251e4aaf.patch";
+    hash = "sha256-FAt83q8aQ7N5sO0BcvvwH9iKiJ8VlS/kzH0Nbd/rt6Y=";
+  };
+
   makeLixScope =
     {
       attrName,
@@ -55,10 +52,6 @@ let
       # Starting with 2.93, `nix-eval-jobs` lives in the `lix` repository.
       nix-eval-jobs-args ? { inherit (lix-args) version src; },
     }:
-    let
-      # GCC 13.2 is known to miscompile Lix coroutines (introduced in 2.92).
-      lixStdenv = if lib.versionAtLeast lix-args.version "2.92" then clangStdenv else stdenv;
-    in
     makeScopeWithSplicing' {
       otherSplices = generateSplicesForMkScope [
         "lixPackageSets"
@@ -104,7 +97,10 @@ let
           # dependencies, and that uses the new scope's `self.callPackage` so
           # that `nix-eval-jobs` can be built against the correct `lix` version.
           lix = self.callPackage (callPackage ./common-lix.nix lix-args) {
-            stdenv = lixStdenv;
+            # gcc miscompiles coroutines at least until 13.2, possibly longer
+            # do not remove this unless you are sure you (or your users) will not report
+            # bugs to Lix upstream about GCC miscompilations.
+            stdenv = clangStdenv;
           };
 
           nixos-anywhere = nixos-anywhere.override {
@@ -136,7 +132,7 @@ let
           };
 
           nix-eval-jobs = self.callPackage (callPackage ./common-nix-eval-jobs.nix nix-eval-jobs-args) {
-            stdenv = lixStdenv;
+            stdenv = clangStdenv;
           };
 
           nix-fast-build = nix-fast-build.override {
@@ -151,12 +147,11 @@ let
             }))
           ];
 
-          nixos-rebuild-ng = nixos-rebuild-ng.override {
+          nixos-rebuild = nixos-rebuild.override {
             nix = self.lix;
           };
 
           colmena = colmena.override {
-            nix = self.lix;
             inherit (self) nix-eval-jobs;
           };
 
@@ -187,28 +182,19 @@ lib.makeExtensible (
   {
     inherit makeLixScope;
 
-    lix_2_94 = self.makeLixScope {
-      attrName = "lix_2_94";
+    lix_2_96 = self.makeLixScope {
+      attrName = "lix_2_96";
 
-      lix-args = rec {
-        version = "2.94.2";
-
-        src = fetchFromGitea {
-          domain = "git.lix.systems";
-          owner = "lix-project";
-          repo = "lix";
-          rev = version;
-          hash = "sha256-Nmqsl/YCnBW5U3TUfFWHGVUbyS2/Ll655BAE3qZilC4=";
-        };
-
-        cargoDeps = rustPlatform.fetchCargoVendor {
-          name = "lix-${version}";
-          inherit src;
-          hash = "sha256-APm8m6SVEAO17BBCka13u85/87Bj+LePP7Y3zHA3Mpg=";
-        };
-
+      lix-args = (import ./2.96.nix { inherit fetchFromGitea rustPlatform nix-update-script; }) // {
         patches = [
-          lixMdbookPatch
+          ./lix-rs-tests-whole-archive.patch
+          ./darwin-libcxx-nodiscard.patch
+          lixFunctional2Pytest92Patch
+
+          # this patch is not fetched and split into f1 and f2 parts
+          # because 2.95 does not have the f2 test
+          ./lix-f1-subjectaltname.patch
+          ./lix-f2-subjectaltname.patch
         ];
       };
     };
@@ -216,25 +202,13 @@ lib.makeExtensible (
     lix_2_95 = self.makeLixScope {
       attrName = "lix_2_95";
 
-      lix-args = rec {
-        version = "2.95.2";
-
-        src = fetchFromGitea {
-          domain = "git.lix.systems";
-          owner = "lix-project";
-          repo = "lix";
-          rev = version;
-          hash = "sha256-nFxJMIdcGTI9NiHAa5HZ2BmcGFLwC2pTq+V4Gjc499I=";
-        };
-
-        cargoDeps = rustPlatform.fetchCargoVendor {
-          name = "lix-${version}";
-          inherit src;
-          hash = "sha256-a5XtutX+NS4wOqxeqbscWZMs99teKick5+cQfbCRGxQ=";
-        };
-
+      lix-args = (import ./2.95.nix { inherit fetchFromGitea rustPlatform nix-update-script; }) // {
         patches = [
           lixFunctional2TimeoutPatch
+          ./darwin-libcxx-nodiscard.patch
+          lixFunctional2Pytest92Patch
+
+          ./lix-f1-subjectaltname.patch
         ];
       };
     };
@@ -242,26 +216,19 @@ lib.makeExtensible (
     git = self.makeLixScope {
       attrName = "git";
 
-      lix-args = rec {
-        version = "2.96.0-pre-20260408_${builtins.substring 0 12 src.rev}";
+      lix-args = (import ./git.nix { inherit fetchFromGitea rustPlatform; }) // {
+        patches = [
+          ./lix-rs-tests-whole-archive.patch
+          ./darwin-libcxx-nodiscard.patch
+          lixFunctional2Pytest92Patch
 
-        src = fetchFromGitea {
-          domain = "git.lix.systems";
-          owner = "lix-project";
-          repo = "lix";
-          rev = "bc9fb560ac2d36cd317a856ee96785ea2055fbff";
-          hash = "sha256-bONRPjhk5OZdnkQZexZNJzlvwIPg31Gy7fNiwGoX3BQ=";
-        };
-
-        cargoDeps = rustPlatform.fetchCargoVendor {
-          name = "lix-${version}";
-          inherit src;
-          hash = "sha256-a5XtutX+NS4wOqxeqbscWZMs99teKick5+cQfbCRGxQ=";
-        };
+          ./lix-f1-subjectaltname.patch
+          ./lix-f2-subjectaltname.patch
+        ];
       };
     };
 
-    latest = self.lix_2_95;
+    latest = self.lix_2_96;
 
     stable = self.lix_2_95;
 
@@ -293,5 +260,6 @@ lib.makeExtensible (
     lix_2_91 = throw (removedMessage "2.91"); # added in 2025-09-11
     lix_2_92 = throw (removedMessage "2.92"); # added in 2025-09-11
     lix_2_93 = throw (removedMessage "2.93"); # added in 2026-04-19
+    lix_2_94 = throw (removedMessage "2.94"); # added in 2026-10-04
   }
 )

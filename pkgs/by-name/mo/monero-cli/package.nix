@@ -26,8 +26,8 @@ let
   supercop = fetchFromGitHub {
     owner = "monero-project";
     repo = "supercop";
-    rev = "633500ad8c8759995049ccd022107d1fa8a1bbc9";
-    hash = "sha256-26UmESotSWnQ21VbAYEappLpkEMyl0jiuCaezRYd/sE=";
+    rev = "7934c2ee48ec167e2bd8b2b049f8e1c99d757b7e";
+    hash = "sha256-+zpze6CwTTVZ2TfTsnrnzU9P+PJ4xPbKB17/oeXaRwU=";
   };
   trezor-common = fetchFromGitHub {
     owner = "trezor";
@@ -38,13 +38,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "monero-cli";
-  version = "0.18.5.1";
+  version = "0.18.5.5"; # update monero-gui as well
 
   src = fetchFromGitHub {
     owner = "monero-project";
     repo = "monero";
     rev = "v${version}";
-    hash = "sha256-RxuhR+GH4Y5kSzNxsqJklRWMbq1K82K3A2V+6JqYR98=";
+    hash = "sha256-PI8uDXA7qELZJSfF/AyPlPBwkcuJa/f6kXLquk5Inho=";
   };
 
   patches = [
@@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
     "-Wno-dev"
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin "-DBoost_USE_MULTITHREADED=OFF"
-  ++ lib.optional trezorSupport [
+  ++ lib.optionals trezorSupport [
     "-DUSE_DEVICE_TREZOR=ON"
   ];
 

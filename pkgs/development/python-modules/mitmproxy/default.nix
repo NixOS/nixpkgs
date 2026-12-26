@@ -1,8 +1,9 @@
 {
   lib,
-  aioquic_1_2,
+  aioquic,
   argon2-cffi,
   asgiref,
+  backports-zstd,
   bcrypt,
   brotli,
   buildPythonPackage,
@@ -27,6 +28,7 @@
   pytest-timeout,
   pytest-xdist,
   pytestCheckHook,
+  pythonOlder,
   requests,
   ruamel-yaml,
   setuptools,
@@ -34,19 +36,18 @@
   tornado,
   urwid,
   wsproto,
-  zstandard,
 }:
 
 buildPythonPackage rec {
   pname = "mitmproxy";
-  version = "12.2.3";
+  version = "12.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mitmproxy";
     repo = "mitmproxy";
     tag = "v${version}";
-    hash = "sha256-YgM8GjWmWKxOZcahR3+9XO2Xyfu9v8rNgxKn/2oL35Y=";
+    hash = "sha256-yIWc6kWdWVb5aXQRMUdhj54jHR6TICN9Qj3LD60e3MM=";
   };
 
   # pins many dependencies way to strict
@@ -59,7 +60,7 @@ buildPythonPackage rec {
   build-system = [ setuptools ];
 
   dependencies = [
-    aioquic_1_2
+    aioquic
     argon2-cffi
     asgiref
     brotli
@@ -82,8 +83,8 @@ buildPythonPackage rec {
     tornado
     urwid
     wsproto
-    zstandard
-  ];
+  ]
+  ++ lib.optionals (pythonOlder "3.14") [ backports-zstd ];
 
   nativeCheckInputs = [
     hypothesis
@@ -132,6 +133,9 @@ buildPythonPackage rec {
     # fails in pytest asyncio internals
     "test_decorator"
     "test_exception_handler"
+    # RuntimeError: Event loop is closed
+    # relies on cleanup from tests deselected by test_errorcheck and test_order above
+    "test_emudhra_revocation_block"
   ];
 
   disabledTestPaths = [
@@ -158,7 +162,10 @@ buildPythonPackage rec {
     homepage = "https://mitmproxy.org/";
     changelog = "https://github.com/mitmproxy/mitmproxy/blob/${src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ SuperSandro2000 ];
+    maintainers = with lib.maintainers; [
+      SuperSandro2000
+      Misaka13514
+    ];
     mainProgram = "mitmproxy";
   };
 }

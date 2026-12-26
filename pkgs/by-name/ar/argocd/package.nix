@@ -5,47 +5,57 @@
   installShellFiles,
   nix-update-script,
   stdenv,
-  fetchYarnDeps,
-  yarnConfigHook,
-  yarnBuildHook,
+  fetchPnpmDeps,
+  pnpmConfigHook,
+  pnpm_10,
   nodejs,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "argocd";
-  version = "3.4.6";
+  version = "3.6.7";
 
   src = fetchFromGitHub {
     owner = "argoproj";
     repo = "argo-cd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Dpn4KHKs766/cmh0gLwaFExQ2tMRbdXZK+2v2jM3iF8=";
+    hash = "sha256-MCHTKMO7plZuUZ8ZG1RgWESSQWNHxpHLGyzA4lUoVyE=";
   };
 
-  ui = stdenv.mkDerivation {
+  ui = stdenv.mkDerivation (uiAttrs: {
     pname = "argocd-ui";
     inherit (finalAttrs) version;
     src = finalAttrs.src + "/ui";
 
-    offlineCache = fetchYarnDeps {
-      yarnLock = "${finalAttrs.src}/ui/yarn.lock";
-      hash = "sha256-/B7FviD0a3VDmbbM59Ksmr8apuTRHrRbTtfX4QgO8JM=";
+    pnpmDeps = fetchPnpmDeps {
+      inherit (uiAttrs) pname version src;
+      pnpm = pnpm_10;
+      fetcherVersion = 4;
+      hash = "sha256-hJg+wMbQLn/IdY+c5TfLeZ6PsoVYpMD2WKRKd+ZjGDg=";
     };
 
     nativeBuildInputs = [
-      yarnConfigHook
-      yarnBuildHook
+      pnpmConfigHook
+      pnpm_10
       nodejs
     ];
 
-    postInstall = ''
+    buildPhase = ''
+      runHook preBuild
+      pnpm run build
+      runHook postBuild
+    '';
+
+    installPhase = ''
+      runHook preInstall
       mkdir -p $out
       cp -r dist $out/dist
+      runHook postInstall
     '';
-  };
+  });
 
   proxyVendor = true; # darwin/linux hash mismatch
-  vendorHash = "sha256-yzVSMdupFdrYUWMCPFhiYTnjCDGZo4Se0osXbCvB7gM=";
+  vendorHash = "sha256-Iv5p9tijrk7u1AdLMajZG3+z0V9Ops4pdKZnas2xk78=";
 
   # Set target as ./cmd per cli-local
   # https://github.com/argoproj/argo-cd/blob/master/Makefile
@@ -77,7 +87,7 @@ buildGoModule (finalAttrs: {
   prePatch = ''
     export KUBECTL_VERSION=$(go list -m -f '{{.Version}}' k8s.io/kubectl)
     echo using $KUBECTL_VERSION
-    ldflags="''${ldflags} -X github.com/argoproj/argo-cd/v3/common.kubectlVersion=''${KUBECTL_VERSION}"
+    ldflags+=("-X github.com/argoproj/argo-cd/v3/common.kubectlVersion=''${KUBECTL_VERSION}")
   '';
   installPhase = ''
     runHook preInstall
@@ -99,6 +109,8 @@ buildGoModule (finalAttrs: {
   '';
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Declarative continuous deployment for Kubernetes";

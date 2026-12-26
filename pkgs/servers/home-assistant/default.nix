@@ -2,6 +2,7 @@
   stdenv,
   lib,
   callPackage,
+  coreutils,
   fetchFromGitHub,
   fetchPypi,
   python314Packages,
@@ -10,6 +11,7 @@
   inetutils,
   nixosTests,
   home-assistant,
+  tzdata,
   versionCheckHook,
 
   # Look up dependencies of specified components in component-packages.nix
@@ -43,31 +45,6 @@ let
         postPatch = null;
       };
 
-      aioskybell = super.aioskybell.overridePythonAttrs (oldAttrs: rec {
-        version = "22.7.0";
-        src = fetchFromGitHub {
-          owner = "tkdrob";
-          repo = "aioskybell";
-          tag = version;
-          hash = "sha256-aBT1fDFtq1vasTvCnAXKV2vmZ6LBLZqRCiepv1HDJ+Q=";
-        };
-      });
-
-      aiowatttime = super.aiowatttime.overridePythonAttrs (oldAttrs: rec {
-        version = "0.1.1";
-        src = fetchFromGitHub {
-          owner = "bachya";
-          repo = "aiowatttime";
-          tag = version;
-          hash = "sha256-tWnxGLJT+CRFvkhxFamHxnLXBvoR8tfOvzH1o1i5JJg=";
-        };
-        postPatch = ''
-          substituteInPlace pyproject.toml --replace-fail \
-            '"setuptools >= 35.0.2", "wheel >= 0.29.0", "poetry>=0.12"' \
-            '"poetry-core"'
-        '';
-      });
-
       astral = super.astral.overridePythonAttrs (oldAttrs: rec {
         pname = "astral";
         version = "2.2";
@@ -83,31 +60,6 @@ let
         propagatedBuildInputs = (oldAttrs.propagatedBuildInputs or [ ]) ++ [
           self.pytz
         ];
-      });
-
-      caldav = self.caldav_2;
-
-      gspread = super.gspread.overridePythonAttrs (oldAttrs: rec {
-        version = "5.12.4";
-        src = fetchFromGitHub {
-          owner = "burnash";
-          repo = "gspread";
-          tag = "v${version}";
-          hash = "sha256-i+QbnF0Y/kUMvt91Wzb8wseO/1rZn9xzeA5BWg1haks=";
-        };
-        dependencies = with self; [
-          requests
-        ];
-      });
-
-      livisi = super.livisi.overridePythonAttrs (oldAttrs: rec {
-        version = "0.0.25";
-        src = fetchFromGitHub {
-          owner = "planbnet";
-          repo = "livisi";
-          tag = "v${version}";
-          hash = "sha256-kEkbuZmYzxhrbTdo7eZJYu2N2uJtfspgqepplXvSXFg=";
-        };
       });
 
       notifications-android-tv = super.notifications-android-tv.overridePythonAttrs (oldAttrs: rec {
@@ -133,66 +85,6 @@ let
         doCheck = false; # no tests
       });
 
-      openhomedevice = super.openhomedevice.overridePythonAttrs (oldAttrs: rec {
-        version = "2.2";
-        src = fetchFromGitHub {
-          inherit (oldAttrs.src) owner repo;
-          tag = version;
-          hash = "sha256-GGp7nKFH01m1KW6yMkKlAdd26bDi8JDWva6OQ0CWMIw=";
-        };
-      });
-
-      plexapi = super.plexapi.overrideAttrs (oldAttrs: rec {
-        version = "4.15.16";
-        src = fetchFromGitHub {
-          owner = "pkkid";
-          repo = "python-plexapi";
-          tag = version;
-          hash = "sha256-NwGGNN6LC3gvE8zoVL5meNWMbqZjJ+6PcU2ebJTfJmU=";
-        };
-
-        # ancient pinned version requires pkg_resources
-        nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [
-          self.setuptools_80
-        ];
-      });
-
-      # Pinned due to API changes in 0.1.0
-      poolsense = super.poolsense.overridePythonAttrs (oldAttrs: rec {
-        version = "0.0.8";
-        src = fetchPypi {
-          pname = "poolsense";
-          inherit version;
-          hash = "sha256-17MHrYRmqkH+1QLtgq2d6zaRtqvb9ju9dvPt9gB2xCc=";
-        };
-      });
-
-      py-madvr2 = super.py-madvr2.overridePythonAttrs (oldAttrs: rec {
-        version = "1.6.40";
-        src = fetchFromGitHub {
-          owner = "iloveicedgreentea";
-          repo = "py-madvr";
-          tag = "v${version}";
-          hash = "sha256-0IX57Sa/oXGiViD39FVBRa2jxuKuZ3UNsOTHwuBdmWs=";
-        };
-        pythonImportsCheck = [ "madvr" ];
-        disabledTests = oldAttrs.disabledTests ++ [
-          "test_async_add_tasks"
-          "test_send_heartbeat"
-        ];
-      });
-
-      # Pinned due to API changes >0.3.5.3
-      pyatag = super.pyatag.overridePythonAttrs (oldAttrs: rec {
-        version = "0.3.5.3";
-        src = fetchFromGitHub {
-          owner = "MatsNl";
-          repo = "pyatag";
-          rev = version;
-          sha256 = "00ly4injmgrj34p0lyx7cz2crgnfcijmzc0540gf7hpwha0marf6";
-        };
-      });
-
       pyflume = super.pyflume.overridePythonAttrs (oldAttrs: rec {
         version = "0.6.5";
         src = fetchFromGitHub {
@@ -206,30 +98,6 @@ let
         ];
       });
 
-      pysnooz = super.pysnooz.overridePythonAttrs (oldAttrs: rec {
-        version = "0.8.6";
-        src = fetchFromGitHub {
-          owner = "AustinBrunkhorst";
-          repo = "pysnooz";
-          tag = "v${version}";
-          hash = "sha256-hJwIObiuFEAVhgZXYB9VCeAlewBBnk0oMkP83MUCpyU=";
-        };
-        patches = [ ];
-        doCheck = false;
-      });
-
-      pytradfri = super.pytradfri.overridePythonAttrs (oldAttrs: rec {
-        version = "9.0.1";
-        src = fetchFromGitHub {
-          owner = "home-assistant-libs";
-          repo = "pytradfri";
-          tag = version;
-          hash = "sha256-xOdTzG0bF5p1QpkXv2btwrVugQRjSwdAj8bXcC0IoQg=";
-        };
-        patches = [ ];
-        doCheck = false;
-      });
-
       serialx = super.serialx.overridePythonAttrs (oldAttrs: {
         # many components use the serialx[esphome] implicitly
         dependencies = oldAttrs.dependencies or [ ] ++ oldAttrs.optional-dependencies.esphome;
@@ -240,10 +108,13 @@ let
       });
 
       # internal python packages only consumed by home-assistant itself
+      gazetteer-matcher = self.callPackage ./python-modules/gazetteer-matcher { };
+      hassfest = self.callPackage ./python-modules/hassfest { };
       hass-web-proxy-lib = self.callPackage ./python-modules/hass-web-proxy-lib { };
       home-assistant-frontend = self.callPackage ./frontend.nix { };
       home-assistant-intents = self.callPackage ./intents.nix { };
       homeassistant = self.toPythonModule home-assistant;
+      pytest-homeassistant = self.callPackage ./python-modules/pytest-homeassistant { };
       pytest-homeassistant-custom-component =
         self.callPackage ./pytest-homeassistant-custom-component.nix
           { };
@@ -270,7 +141,7 @@ let
   extraBuildInputs = extraPackages python3Packages;
 
   # Don't forget to run update-component-packages.py after updating
-  hassVersion = "2026.8.3";
+  hassVersion = "2026.12.3";
 
 in
 python3Packages.buildPythonApplication rec {
@@ -291,13 +162,13 @@ python3Packages.buildPythonApplication rec {
     owner = "home-assistant";
     repo = "core";
     tag = version;
-    hash = "sha256-bM4YYwV4MNKnVe+1Gzh2DIY2LE2IvGexP/F0RR0R7Y0=";
+    hash = "sha256-bN6IqmuDYQYDuakDWbRDWwTsnH/lABxiIIBzX/gqA/g=";
   };
 
   # Secondary source is pypi sdist for translations
   sdist = fetchPypi {
     inherit pname version;
-    hash = "sha256-f1zG2rBz4hKJ0lhMqk25Xp5INWgs6bEisF7vEQV7UPg=";
+    hash = "sha256-SivhGICvg69rWqTQXxGlklxVL19WXlwhK1zYocUCFV0=";
   };
 
   build-system = with python3Packages; [
@@ -313,6 +184,13 @@ python3Packages.buildPythonApplication rec {
 
   # leave this in, so users don't have to constantly update their downstream patch handling
   patches = [
+    # Skip environment check
+    ./patches/skip-environment-check.patch
+
+    # Fix verify_event_loop_thread when HomeAssistant is patched
+    # based upon https://github.com/home-assistant/core/pull/188003
+    ./patches/verify-event-loop-thread.patch
+
     # Follow symlinks in /var/lib/hass/www
     ./patches/static-follow-symlinks.patch
 
@@ -329,17 +207,21 @@ python3Packages.buildPythonApplication rec {
     (replaceVars ./patches/ffmpeg-path.patch {
       ffmpeg = "${lib.getExe ffmpeg-headless}";
     })
+
+    (replaceVars ./patches/coreutils-path.patch {
+      echo = lib.getExe' coreutils "echo";
+    })
+
+    # Fix compatibility with pyotp 2.12
+    # Upstream PR: https://github.com/home-assistant/core/pull/198171
+    ./patches/pyotp-2.12.patch
   ];
 
   postPatch = ''
     substituteInPlace tests/test_core_config.py --replace-fail '"/usr"' "\"$NIX_BUILD_TOP/media\""
 
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==78.1.1" setuptools
-
-    # https://github.com/RenierM26/pyEzvizApi/commit/ae0651ea93f031e94e7286fa3439fcc12acfb001
-    substituteInPlace homeassistant/components/ezviz/switch.py \
-      --replace-fail "SupportFulldayRecord" "SupportFullDayRecord"
+      --replace-fail "setuptools==84.0.0" setuptools
   '';
 
   pythonRemoveDeps = [
@@ -372,25 +254,30 @@ python3Packages.buildPythonApplication rec {
     cronsim
     cryptography
     fnv-hash-fast
+    gazetteer-matcher
     ha-ffmpeg
-    hass-nabucasa
     hassil
+    hass-nabucasa
     home-assistant-bluetooth
     home-assistant-intents
-    httpx
+    httpx2
     ifaddr
     infrared-protocols
     jinja2
     lru-dict
+    meteorjson
+    meteorjson-orjson
     mutagen
     orjson
     packaging
     pillow
+    probatio
     propcache
     psutil-home-assistant
     pyjwt
     pymicro-vad
     pyopenssl
+    pyserial
     pyspeex-noise
     python-slugify
     pyturbojpeg
@@ -401,12 +288,10 @@ python3Packages.buildPythonApplication rec {
     sqlalchemy
     standard-aifc
     standard-telnetlib
+    truststore
     typing-extensions
     ulid-transform
     urllib3
-    voluptuous
-    voluptuous-openapi
-    voluptuous-serialize
     webrtc-models
     yarl
     zeroconf
@@ -415,17 +300,22 @@ python3Packages.buildPythonApplication rec {
     pyqrcode
   ];
 
-  makeWrapperArgs = lib.optional skipPip "--add-flags --skip-pip";
+  makeWrapperArgs = lib.optionals skipPip [
+    "--add-flags"
+    "--skip-pip"
+  ];
 
   # upstream only tests on Linux, so do we.
   doCheck = stdenv.hostPlatform.isLinux;
 
   requirementsTest = with python3Packages; [
     # test infrastructure (selectively from requirement_test.txt)
+    hassfest
     freezegun
     pytest-asyncio
     pytest-aiohttp
     pytest-freezer
+    pytest-homeassistant
     pytest-socket
     pytest-timeout
     pytest-unordered
@@ -441,7 +331,11 @@ python3Packages.buildPythonApplication rec {
 
   nativeCheckInputs =
     requirementsTest
-    ++ [ versionCheckHook ]
+    ++ [
+      versionCheckHook
+      # Needed by tests/util/test_logging.py::test_log_formatter_timestamp
+      tzdata
+    ]
     ++ (with python3Packages; [
       # Used in tests/non_packaged_scripts/test_alexa_locales.py
       beautifulsoup4
@@ -453,6 +347,8 @@ python3Packages.buildPythonApplication rec {
       mypy
       # Used in tests/scripts/check_requirements/test_gate.py
       pygithub
+      # Used in tests/helpers/test_storage.py
+      sensor-state-data
     ])
     ++ lib.concatMap (component: getPackages component python3Packages) [
       # some components are needed even if tests in tests/components are disabled
@@ -473,10 +369,11 @@ python3Packages.buildPythonApplication rec {
   ];
 
   disabledTestPaths = [
-    # we neither run nor distribute hassfest
-    "tests/hassfest"
     # we don't care about code quality
     "tests/pylint"
+    "tests/script"
+    # requires git
+    "tests/scripts/test_sync_custom_integrations.py::test_ensure_ignored_escapes_and_keeps_own_line"
     # redundant component import test, which would make debugpy & sentry expensive to review
     "tests/test_circular_imports.py"
     # don't bulk test all components
@@ -485,15 +382,15 @@ python3Packages.buildPythonApplication rec {
     "tests/test_config.py::test_merge"
     # checks whether pip is installed
     "tests/util/test_package.py::test_check_package_fragment"
+    # we patch that exact error case out
+    "tests/test_main.py::test_validate_environment"
     # flaky
     "tests/test_bootstrap.py::test_setup_hass_takes_longer_than_log_slow_startup"
-    "tests/test_test_fixtures.py::test_evict_faked_translations"
-    "tests/helpers/test_backup.py::test_async_get_manager"
-    "tests/helpers/test_trigger.py::test_platform_multiple_triggers[sync_action]"
-    # various failing after python-updates
-    "tests/helpers/test_entity_platform.py::test_platform_warn_slow_setup" # ValueError: not enough values to unpack (expected 2, got 0)
-    "tests/helpers/test_entity_component.py::test_set_scan_interval_via_config" # assert 10 == 30.0
-    "tests/helpers/test_entity_component.py::test_set_entity_namespace_via_config" # AssertionError: assert [] == ['test_domain...named_device']
+    # tests broke in the httpx 2.13.1 -> 2.16.2 update
+    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_uses_certifi"
+    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_uses_certifi"
+    "tests/util/test_httpx2_ssl.py::test_create_ssl_context_without_trust_env"
+    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_does_not_read_ca_bundle"
   ];
 
   preCheck = ''

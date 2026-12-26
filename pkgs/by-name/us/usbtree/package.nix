@@ -7,17 +7,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "usbtree";
-  version = "0.1.1";
+  version = "0.1.4";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "gnomeria";
     repo = "usbtree";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-780SdrC2vaLQKJElabevYifBSv1WUOwjqYfbj7Fsm3E=";
+    hash = "sha256-nplwuiMSX1UuUXlZGbhT4JL0uzGyzGXuRYyzbfKBOi8=";
   };
 
-  cargoHash = "sha256-6uP2YuPeZVZa+AKOyki+hgvE28+yWkPvpt+QifFOxgo=";
+  cargoHash = "sha256-b3ycFrakCQlcCvJ7I5vZ7d2pZV4dBJR0oY0bGSayCYY=";
 
   passthru.updateScript = nix-update-script { };
 

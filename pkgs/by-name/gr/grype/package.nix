@@ -12,16 +12,15 @@
 
 buildGoModule (finalAttrs: {
   pname = "grype";
-  version = "0.118.0";
+  version = "0.123.0";
 
-  # required for tests
   __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "anchore";
     repo = "grype";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vCxwFw35Kq/HnUjyvHxDzHASajQ5zm+eGTCg2TBjWYM=";
+    hash = "sha256-iU3PPYJHckE+7cSdupZMQcJ8PjHwyot4olNhzvuqrBw=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -36,7 +35,7 @@ buildGoModule (finalAttrs: {
 
   proxyVendor = true;
 
-  vendorHash = "sha256-mZojEPzjO3seAknCkl9mgKHoxyxgqJN8Fi6kL0mI5H0=";
+  vendorHash = "sha256-Ndj7KHOr0DfURknEqr/acUUidgCazHITyDqcs6y9DGo=";
 
   patches = [
     # several test golden files have unstable paths based on the platform
@@ -68,9 +67,9 @@ buildGoModule (finalAttrs: {
     # grype version also displays the version of the syft library used
     # we need to grab it from the go.sum and add an ldflag for it
     SYFT_VERSION="$(grep "github.com/anchore/syft" go.sum -m 1 | awk '{print $2}')"
-    ldflags+=" -X main.syftVersion=$SYFT_VERSION"
-    ldflags+=" -X main.gitCommit=$(cat COMMIT)"
-    ldflags+=" -X main.buildDate=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X main.syftVersion=$SYFT_VERSION")
+    ldflags+=("-X main.gitCommit=$(cat COMMIT)")
+    ldflags+=("-X main.buildDate=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   preCheck = ''
@@ -128,6 +127,8 @@ buildGoModule (finalAttrs: {
       --fish <($out/bin/grype completion fish) \
       --zsh <($out/bin/grype completion zsh)
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Vulnerability scanner for container images and filesystems";

@@ -1,31 +1,34 @@
 {
   lib,
-  stdenv,
   fetchFromGitHub,
   rustPlatform,
-  libiconv,
+  aws-lc,
   makeBinaryWrapper,
+  openssl,
   pkg-config,
   perl,
+  zstd,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "proto";
-  version = "0.61.0";
+  version = "0.64.0";
 
   src = fetchFromGitHub {
     owner = "moonrepo";
     repo = "proto";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-g2465xAxDaPJzprKTcrI9XLp07dX9t64X+KYzqjERb4=";
+    hash = "sha256-XnydyEquTRxCMq8fCkddMwg3ZJrrqPOSFF/eU3iSAQQ=";
   };
 
-  cargoHash = "sha256-ujAmzUDSAXMRKE+hxl80VOVBULYDNRsqYqlOp60ZE4o=";
+  cargoHash = "sha256-oz2VEsq0ZMSVIFhlsI9v5sobptLJnVucNfqk+vRDmlU=";
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-    libiconv
-
+  buildInputs = [
+    aws-lc
+    zstd
+    openssl
   ];
+
   nativeBuildInputs = [
     makeBinaryWrapper
     pkg-config
@@ -35,8 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Tests requires network access
   doCheck = false;
   cargoBuildFlags = [
-    "--bin proto"
-    "--bin proto-shim"
+    "--bin=proto"
+    "--bin=proto-shim"
   ];
 
   postInstall = ''
@@ -44,6 +47,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wrapProgram $out/bin/proto \
       --set PROTO_LOOKUP_DIR $out/bin
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Pluggable multi-language version manager";

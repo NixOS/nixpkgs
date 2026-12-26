@@ -29,6 +29,7 @@
 
 let
   underscoreVersion = lib.replaceStrings [ "." ] [ "_" ] version;
+  pre_3_135 = lib.versionOlder version "3.135";
 in
 stdenv.mkDerivation rec {
   pname = "nss";
@@ -75,6 +76,9 @@ stdenv.mkDerivation rec {
     done
 
     substituteInPlace coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
+  ''
+  + lib.optionalString (lib.versionAtLeast version "3.129") ''
+    substituteInPlace build.sh --replace "\$obj_dir/lib/pkgconfig/nspr.pc" "${nspr.dev}/lib/pkgconfig/nspr.pc"
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
@@ -169,9 +173,13 @@ stdenv.mkDerivation rec {
   installPhase = ''
     runHook preInstall
 
+  ''
+  + lib.optionalString pre_3_135 ''
     rm -rf $out/private
+  ''
+  + ''
     find $out -name "*.TOC" -delete
-    mv $out/public $out/include
+    mv ${if pre_3_135 then "$out" else "../dist"}/public $out/include
 
     ln -s lib $out/lib64
 

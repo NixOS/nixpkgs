@@ -1,33 +1,33 @@
 {
   lib,
-  fetchurl,
+  fetchFromGitHub,
+  nix-update-script,
   stdenv,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "antiword";
-  version = "0.37";
+  version = "0.38.2";
 
-  src = fetchurl {
-    url = "http://www.winfield.demon.nl/linux/antiword-${finalAttrs.version}.tar.gz";
-    sha256 = "1b7mi1l20jhj09kyh0bq14qzz8vdhhyf35gzwsq43mn6rc7h0b4f";
+  src = fetchFromGitHub {
+    owner = "grobian";
+    repo = "antiword";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-RR8CVn+sgA4iHNVb3E4WGXfa1Z+zsfbPdYRUnrGQ9Hs=";
   };
 
-  prePatch = ''
-    sed -i -e "s|/usr/local/bin|$out/bin|g" -e "s|/usr/share|$out/share|g" Makefile antiword.h
-    substituteInPlace Makefile --replace "gcc" '$(CC)'
-  '';
-
-  patches = [ ./10_fix_buffer_overflow_wordole_c_CVE-2014-8123.patch ];
-
   makeFlags = [
+    "PREFIX=$(out)"
     "CC=${stdenv.cc.targetPrefix}cc"
+    "LD=${stdenv.cc.targetPrefix}cc"
   ];
 
   installTargets = [ "global_install" ];
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
-    homepage = "http://www.winfield.demon.nl/";
+    homepage = "https://github.com/grobian/antiword";
     description = "Convert MS Word documents to plain text or PostScript";
     license = lib.licenses.gpl2;
 

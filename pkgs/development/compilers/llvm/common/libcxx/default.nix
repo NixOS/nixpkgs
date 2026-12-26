@@ -17,7 +17,6 @@
   libunwind,
   enableShared ? stdenv.hostPlatform.hasSharedLibraries,
   devExtraCmakeFlags ? [ ],
-  substitute,
   fetchpatch,
 }:
 
@@ -112,27 +111,47 @@ stdenv.mkDerivation (finalAttrs: {
 
   src =
     if monorepoSrc != null then
-      runCommand "libcxx-src-${version}" { inherit (monorepoSrc) passthru; } (
-        ''
-          mkdir -p "$out/llvm"
-          cp -r ${monorepoSrc}/cmake "$out"
-          cp -r ${monorepoSrc}/libcxx "$out"
-          cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
-          cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
-          cp -r ${monorepoSrc}/third-party "$out"
-        ''
-        + (lib.optionalString (lib.versionAtLeast release_version "20") ''
-          cp -r ${monorepoSrc}/libc "$out"
-        '')
-        + ''
-          cp -r ${monorepoSrc}/runtimes "$out"
-        ''
-        + (lib.optionalString (cxxabi == null) ''
-          cp -r ${monorepoSrc}/libcxxabi "$out"
-        '')
-      )
+      runCommand "libcxx-src-${version}"
+        {
+          inherit (monorepoSrc) passthru;
+          strictDeps = true;
+          __structuredAttrs = true;
+        }
+        (
+          ''
+            mkdir -p "$out/llvm"
+            cp -r ${monorepoSrc}/cmake "$out"
+            cp -r ${monorepoSrc}/libcxx "$out"
+            cp -r ${monorepoSrc}/llvm/cmake "$out/llvm"
+            cp -r ${monorepoSrc}/llvm/utils "$out/llvm"
+            cp -r ${monorepoSrc}/third-party "$out"
+          ''
+          + (lib.optionalString (lib.versionAtLeast release_version "20") ''
+            cp -r ${monorepoSrc}/libc "$out"
+          '')
+          + ''
+            cp -r ${monorepoSrc}/runtimes "$out"
+          ''
+          + (lib.optionalString (cxxabi == null) ''
+            cp -r ${monorepoSrc}/libcxxabi "$out"
+          '')
+        )
     else
       src;
+
+  patches = lib.optionals (lib.versions.major release_version == "23") [
+    # fixes pkgsCross.wasm32-wasip1.llvmPackages_23.libcxx.
+    # backport of https://github.com/llvm/llvm-project/pull/238740
+    #
+    # wasi-sdk, which is used by firefox, applies a similar patch, so this
+    # shouldn't cause issues there.
+    # https://github.com/WebAssembly/wasi-sdk/blob/47cb90837df825803264d352e414969b39a24120/src/llvm-undo-part-of-194317.patch
+    (fetchpatch {
+      name = "fix-locale_base-on-generic-unix.patch";
+      url = "https://github.com/llvm/llvm-project/commit/3c43f29661896475b66daddbe57dd30e1d0e6ed1.patch";
+      hash = "sha256-FI2HgDGAxr0U0n3+mvbeGn2R3ci3YWN2lrRpuhthJ2o=";
+    })
+  ];
 
   outputs = [
     "out"
@@ -157,6 +176,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (useLLVM && !stdenv.hostPlatform.isWasm && !stdenv.hostPlatform.isFreeBSD) [
     libunwind
   ];
+
+  strictDeps = true;
 
   # TODO: Possibly move back to `sourceRoot` on `staging`?
   postPatch = ''
@@ -200,6 +221,8 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     isLLVM = true;
   };
+
+  __structuredAttrs = true;
 
   meta = llvm_meta // {
     homepage = "https://libcxx.llvm.org/";

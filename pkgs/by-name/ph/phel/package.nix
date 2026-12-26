@@ -7,16 +7,16 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "phel";
-  version = "0.50.0";
+  version = "0.54.0";
 
   src = fetchFromGitHub {
     owner = "phel-lang";
     repo = "phel-lang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bR1UwwtJZj4ja5PJKp4M4p1PDVBx5cDqASIhvuv3xJI=";
+    hash = "sha256-TJaQWdCTmpM5DAQf2qdHyDzZvNdctNRoeVT74lBoZPk=";
   };
 
-  vendorHash = "sha256-b2L4kr70QLTp9g01ChnutYT4IPZOvfGithhg1OAnN0k=";
+  vendorHash = "sha256-s4GM2M1s7zV78XLWoipSQzm1eNzW+TQhhMVFCKfCLlc=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
@@ -27,6 +27,6 @@ php.buildComposerProject2 (finalAttrs: {
     homepage = "https://github.com/phel-lang/phel-lang";
     license = lib.licenses.mit;
     mainProgram = "phel";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ Chemaclass ];
   };
 })

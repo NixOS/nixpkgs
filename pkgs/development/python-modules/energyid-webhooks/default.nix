@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "energyid-webhooks";
-  version = "0.0.15";
+  version = "0.0.17";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "EnergieID";
     repo = "energyid-webhooks-py";
     tag = "v${version}";
-    hash = "sha256-Izcib/HUNCZjeayq1F2u/+1swRmfbKiU5dut39Tcr1g=";
+    hash = "sha256-tH+uAsL67/MZrjcAXtIyW6x9XBLa2SFyknpLaBIqPYA=";
   };
 
   build-system = [

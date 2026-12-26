@@ -9,7 +9,7 @@
   home-assistant,
   openccu-data,
   openccu-loom-client,
-  pytest-homeassistant-custom-component,
+  pytest-homeassistant,
   pytest-xdist,
   pytestCheckHook,
 }:
@@ -17,13 +17,13 @@
 buildHomeAssistantComponent rec {
   owner = "SukramJ";
   domain = "homematicip_local";
-  version = "2.10.0";
+  version = "2.14.0";
 
   src = fetchFromGitHub {
     owner = "SukramJ";
     repo = "custom_homematic";
     tag = version;
-    hash = "sha256-QJtINxZo0Lau8oNpZcjV3Cwt91c0T5WeD2O5RybhTAU=";
+    hash = "sha256-SxOfvyFfGpd4919YLEGurcjriwEl+ZtcvtPfHBo3+rs=";
   };
 
   postPatch = ''
@@ -43,14 +43,10 @@ buildHomeAssistantComponent rec {
   nativeCheckInputs = [
     aiohomematic-test-support
     async-upnp-client
-    pytest-homeassistant-custom-component
+    home-assistant
+    pytest-homeassistant
     pytest-xdist
     pytestCheckHook
-  ];
-
-  disabledTestPaths = [
-    # zeroconf fails with: No such device
-    "tests/test_config_flow.py::TestReauthFlow::test_reauth_flow_success"
   ];
 
   meta = {

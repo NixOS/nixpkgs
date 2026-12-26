@@ -2,11 +2,13 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  pythonAtLeast,
 
   # build-system
-  flit-core,
+  flit-core_3,
   installShellFiles,
+  stdenv,
+  buildPackages,
+  python,
 
   # docs
   sphinx,
@@ -26,6 +28,26 @@
 
   # coupled downstream dependencies
   pip-tools,
+
+  # dependencies
+  cachecontrol,
+  certifi,
+  distlib,
+  distro,
+  idna,
+  msgpack,
+  packaging,
+  setuptools,
+  standard-pkg-resources,
+  platformdirs,
+  pygments,
+  pyproject-hooks,
+  requests,
+  resolvelib,
+  rich,
+  tomli,
+  truststore,
+  urllib3,
 }:
 
 let
@@ -34,24 +56,57 @@ let
 
   self = buildPythonPackage rec {
     pname = "pip";
-    version = "26.1.2";
+    version = "26.2.2";
     pyproject = true;
 
     src = fetchFromGitHub {
       owner = "pypa";
       repo = "pip";
       tag = version;
-      hash = "sha256-E53TU7LzGz+gpW1TCQUkSRMUif8mq702EgXdAVxtrGw=";
+      hash = "sha256-iH5O1kneYzoHpzbfgrJc/8gVr57CNX3/xpwel4ueNqE=";
     };
+
+    patches = [
+      ./vendor-fixes.patch
+    ];
 
     postPatch = ''
       # Remove vendored Windows PE binaries
       # Note: These are unused but make the package unreproducible.
       find -type f -name '*.exe' -delete
+
+      find src/pip/_vendor -mindepth 1 -maxdepth 1 -type d -exec rm -r "{}" ";"
+      substituteInPlace src/pip/_vendor/__init__.py \
+        --replace-fail "DEBUNDLED = False" "DEBUNDLED = True"
+      substituteInPlace pyproject.toml \
+        --replace-fail '"src/pip/_vendor/**/*COPYING*",' "" \
+        --replace-fail '"src/pip/_vendor/**/*LICENSE*",' ""
     '';
 
+    dependencies = [
+      cachecontrol
+      certifi
+      distlib
+      distro
+      idna
+      msgpack
+      packaging
+      setuptools
+      standard-pkg-resources
+      platformdirs
+      pygments
+      pyproject-hooks
+      requests
+      resolvelib
+      rich
+      tomli
+      tomli-w
+      truststore
+      urllib3
+    ];
+
     nativeBuildInputs = [
-      flit-core
+      flit-core_3
       installShellFiles
     ]
     ++ lib.optionals sphinxSupported [
@@ -104,14 +159,19 @@ let
       werkzeug
     ];
 
-    postInstall = ''
-      installManPage docs/build/man/*
-
-      installShellCompletion --cmd pip \
-        --bash <($out/bin/pip completion --bash --no-cache-dir) \
-        --fish <($out/bin/pip completion --fish --no-cache-dir) \
-        --zsh <($out/bin/pip completion --zsh --no-cache-dir)
-    '';
+    postInstall =
+      let
+        emulator = stdenv.hostPlatform.emulator buildPackages;
+      in
+      ''
+        installManPage docs/build/man/*
+      ''
+      + lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''
+        installShellCompletion --cmd pip \
+          --bash <(${emulator} ${python.interpreter} $out/bin/pip completion --bash --no-cache-dir) \
+          --fish <(${emulator} ${python.interpreter} $out/bin/pip completion --fish --no-cache-dir) \
+          --zsh <(${emulator} ${python.interpreter} $out/bin/pip completion --zsh --no-cache-dir)
+      '';
 
     passthru.tests = {
       inherit pip-tools;

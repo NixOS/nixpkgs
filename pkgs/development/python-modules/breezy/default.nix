@@ -42,7 +42,7 @@ buildPythonPackage rec {
   cargoDeps = rustPlatform.importCargoLock { lockFile = ./Cargo.lock; };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${cargoDeps.lockFile} Cargo.lock
   '';
 
   nativeBuildInputs = [
@@ -94,7 +94,8 @@ buildPythonPackage rec {
   '';
 
   postInstall = ''
-    wrapProgram $out/bin/brz --prefix PYTHONPATH : "$PYTHONPATH"
+    buildPythonPath "$out ${toString dependencies}"
+    wrapProgram $out/bin/brz --prefix PYTHONPATH : "$program_PYTHONPATH"
 
     # symlink for bazaar compatibility
     ln -s "$out/bin/brz" "$out/bin/bzr"

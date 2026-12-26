@@ -7,8 +7,8 @@
   asciidoc,
   xmlto,
   docbook_xml_dtd_45,
-  docbook_xsl,
-  sourceHighlight,
+  docbook-xsl-nons,
+  source-highlight,
   meson,
   flex,
   bison,
@@ -18,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libtracefs";
-  version = "1.8.3";
+  version = "1.8.4";
 
   src = fetchzip {
     url = "https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/snapshot/libtracefs-libtracefs-${finalAttrs.version}.tar.gz";
-    hash = "sha256-uN4alsOmj7IFUL2IJSHbgBiztv2Sq0+MktQiRByvhK0=";
+    hash = "sha256-5cQ8Iaz4fr9qcbf5aXDmxqPpHqgQ1LWiUUvuCpT6NRs=";
   };
 
   postPatch = ''
@@ -43,8 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     xmlto
     docbook_xml_dtd_45
-    docbook_xsl
-    sourceHighlight
+    docbook-xsl-nons
+    source-highlight
     flex
     bison
   ];

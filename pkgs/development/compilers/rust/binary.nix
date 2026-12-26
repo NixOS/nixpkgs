@@ -48,6 +48,8 @@ rec {
     ++ lib.optional (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) gcc.cc.lib
     ++ lib.optional (!stdenv.hostPlatform.isDarwin) zlib;
 
+    strictDeps = true;
+
     postPatch = ''
       patchShebangs .
     '';
@@ -65,6 +67,21 @@ rec {
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       install_name_tool -change "/usr/lib/libcurl.4.dylib" \
       "${lib.getLib curl}/lib/libcurl.4.dylib" "$out/bin/cargo"
+
+      # Since 1.98.0 the darwin tarball links LLVM dynamically and ships an
+      # unversioned libLLVM.dylib (rust-lang/rust#157205).
+      # This shadows our nixpkgs-built libLLVM.dylib when we run our own
+      # toolchain, leading to missing symbols.
+      # Rename the dylib that upstream ships to avoid the shadowing, similar
+      # to what upstream already does for linux.
+      if [ -e "$out/lib/libLLVM.dylib" ]; then
+        versioned=libLLVM-rust-bootstrap-${version}.dylib
+        mv "$out/lib/libLLVM.dylib" "$out/lib/$versioned"
+        install_name_tool -id "@rpath/$versioned" "$out/lib/$versioned"
+        find "$out/bin" "$out/lib" -type f \( -perm -0100 -o -name '*.dylib' \) \
+          -exec install_name_tool -change "@rpath/libLLVM.dylib" \
+          "@rpath/$versioned" {} \;
+      fi
     '';
 
     # The strip tool in cctools 973.0.1 and up appears to break rlibs in the
@@ -75,10 +92,14 @@ rec {
 
     setupHooks = ./setup-hook.sh;
 
+    __structuredAttrs = true;
+
     passthru = rec {
       targetPlatformsWithHostTools = [
         # Platforms with host tools from
-        # https://doc.rust-lang.org/nightly/rustc/platform-support.html
+        # https://doc.rust-lang.org/nightly/rustc/platform-support.html#tier-1-with-host-tools
+        # https://doc.rust-lang.org/nightly/rustc/platform-support.html#tier-2-with-host-tools
+        # "x86_64-darwin" # platform deprecated in nixpkgs
         "aarch64-darwin"
         "i686-freebsd"
         "x86_64-freebsd"
@@ -106,7 +127,7 @@ rec {
       ];
       targetPlatforms = targetPlatformsWithHostTools ++ [
         # Platforms without host tools from
-        # https://doc.rust-lang.org/nightly/rustc/platform-support.html
+        # https://doc.rust-lang.org/nightly/rustc/platform-support.html#tier-2-without-host-tools
         "armv5tel-linux"
         "armv7a-linux"
         "m68k-linux"
@@ -121,6 +142,7 @@ rec {
         "riscv32-none"
         "x86_64-redox"
         "wasm32-wasip1"
+        "x86_64-uefi"
       ];
       badTargetPlatforms = [
         # Rust is currently unable to target the n32 ABI
@@ -156,6 +178,9 @@ rec {
       bash
     ]
     ++ lib.optional (!stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isFreeBSD) gcc.cc.lib;
+
+    strictDeps = true;
+    __structuredAttrs = true;
 
     postPatch = ''
       patchShebangs .

@@ -12,14 +12,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "nomadnet";
-  version = "1.2.8";
+  version = "1.5.2";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version pname;
-    hash = "sha256-6RQsbUIruRc2r+br62GArjRQTst7xrR5R1YFVvjroeE=";
+    hash = "sha256-Ac3QnW22G9AQMmN2R/JSdiy3s18CloLo8KptmHojy9A=";
   };
 
   build-system = [ setuptools ];
@@ -41,10 +39,7 @@ buildPythonPackage (finalAttrs: {
     description = "Off-grid, resilient mesh communication";
     homepage = "https://github.com/markqvist/NomadNet";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [
-      drupol
-      fab
-    ];
+    maintainers = with lib.maintainers; [ fab ];
     mainProgram = "nomadnet";
   };
 })

@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "publicsuffix-list";
-  version = "0-unstable-2026-08-14";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "publicsuffix";
     repo = "list";
-    rev = "a77cfe0674a4b05c6e2448c01f3cb2c965a1b6d8";
-    hash = "sha256-b/8hOFxgnoGQHGfgZ3Xz8H4Gu5ssxwHOCHswX2uQHMc=";
+    rev = "5859c65f0bb9644f1e1c885281644491d08fd776";
+    hash = "sha256-YAS4IIF5Ce7mY0d/U9SRoNdKFx1T2j5iJa61wB+nCOs=";
   };
 
   dontBuild = true;

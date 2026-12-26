@@ -1,11 +1,15 @@
 {
   lib,
+  stdenv,
   rustPlatform,
   fetchFromGitHub,
   makeWrapper,
   pkg-config,
   sqlite,
   gitMinimal,
+  curl,
+  jq,
+  coreutils,
   writableTmpDirAsHomeHook,
   versionCheckHook,
   nix-update-script,
@@ -13,17 +17,27 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rtk";
-  version = "0.45.0";
+  version = "1.3.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "rtk-ai";
     repo = "rtk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-weAyHM0nWLrM8JRbbXIfjUsHtAep3DOFyTO+M3BZ/iU=";
+    hash = "sha256-xLHs8+kw9hSGbenKBryCSpkLsYB5LseqBpLV/XCyAd0=";
   };
 
-  cargoHash = "sha256-tgW6il/xLxt/xwhUBJ4MNVnk0JSZ7iFjJaEobj5+H4o=";
+  cargoHash = "sha256-rom7Axo1S0J8mqddO3K5qZdzlyBFKTVmkzXeZzLA1qU=";
+
+  postPatch = ''
+    substituteInPlace tests/exec_equivalence_test.rs \
+      --replace-fail '#!/usr/bin/env bash' '#!${stdenv.shell}'
+    substituteInPlace tests/run_shell_test.rs \
+      --replace-fail /usr/bin/printf ${lib.getExe' coreutils "printf"} \
+      --replace-fail /bin/echo ${lib.getExe' coreutils "echo"} \
+      --replace-fail /bin/true ${lib.getExe' coreutils "true"} \
+      --replace-fail /bin/false ${lib.getExe' coreutils "false"}
+  '';
 
   nativeBuildInputs = [
     makeWrapper
@@ -45,9 +59,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeCheckInputs = [
+    curl
     gitMinimal
+    jq
     writableTmpDirAsHomeHook
   ];
+
+  checkFlags = [
+    # Waits on a shim subprocess that never gets scheduled inside the build sandbox, so it only ever
+    # fails on its own 60s timeout.
+    "--skip=signalled_run_still_prints_captured_output"
+  ];
+
+  __darwinAllowLocalNetworking = true;
 
   nativeInstallCheckInputs = [
     versionCheckHook
@@ -66,7 +90,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands";
     homepage = "https://github.com/rtk-ai/rtk";
     changelog = "https://github.com/rtk-ai/rtk/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-    license = lib.licenses.asl20;
+    license = with lib.licenses; [
+      asl20
+    ];
     maintainers = with lib.maintainers; [ GaetanLepage ];
     mainProgram = "rtk";
   };

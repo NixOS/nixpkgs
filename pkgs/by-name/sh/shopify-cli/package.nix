@@ -6,7 +6,7 @@
   pnpmConfigHook,
   pnpm_10,
   faketty,
-  nodejs-slim_22,
+  nodejs-slim_26,
   versionCheckHook,
   makeBinaryWrapper,
   nix-update-script,
@@ -14,25 +14,25 @@
 let
   pnpm = pnpm_10;
 
-  nodejs-slim = nodejs-slim_22;
+  nodejs-slim = nodejs-slim_26;
   pnpm' = pnpm.override { inherit nodejs-slim; };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "shopify";
-  version = "4.6.1";
+  version = "5.2.2";
 
   src = fetchFromGitHub {
     owner = "shopify";
     repo = "cli";
     tag = finalAttrs.version;
-    hash = "sha256-c+fp/ml5x4CLmpkTxAZrB/zqaDWuG3cgrjNdmuvHdKY=";
+    hash = "sha256-jsP4afl/gd55sPznks2N6lBC896vptbE1QMPf08MONQ=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 3;
-    hash = "sha256-091Zp3bzAYdZzOElCz9WqdkuRfz1T6BFBCj4EfegQ4g=";
+    hash = "sha256-WKshokYUsn9gr2x7GHMgD5LMUpvjFNcy3vua7qbzX9I=";
   };
 
   nativeBuildInputs = [

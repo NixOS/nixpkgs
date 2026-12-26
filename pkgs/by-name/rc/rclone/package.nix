@@ -16,7 +16,9 @@
 
 buildGoModule (finalAttrs: {
   pname = "rclone";
-  version = "1.75.0";
+  version = "1.76.1";
+
+  __structuredAttrs = true;
 
   outputs = [
     "out"
@@ -27,10 +29,10 @@ buildGoModule (finalAttrs: {
     owner = "rclone";
     repo = "rclone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8Al3jB+R8U68TuIfDQ+q9V/OjIed176csajwiSljwZU=";
+    hash = "sha256-M3owQfXqx9MOiEeKKQ/JpEThtvCXYdSF1JeaunUW9uQ=";
   };
 
-  vendorHash = "sha256-jjbDyZwHCx9oeFuMVMY5sJeRNlCUyU9quO/aqzxeJnU=";
+  vendorHash = "sha256-mIppYNaKFC7YioPlcM038uJLzibs25KhyqaidbPq0SM=";
 
   subPackages = [ "." ];
 
@@ -44,9 +46,11 @@ buildGoModule (finalAttrs: {
     if stdenv.hostPlatform.isDarwin then (macfuse-stubs.override { isFuse3 = false; }) else fuse3
   );
 
-  tags =
-    lib.optionals (!stdenv.hostPlatform.isDarwin) [ "fuse3" ]
-    ++ lib.optionals enableCmount [ "cmount" ];
+  tags = [
+    "noselfupdate"
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ "fuse3" ]
+  ++ lib.optionals enableCmount [ "cmount" ];
 
   ldflags = [
     "-s"

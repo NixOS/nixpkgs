@@ -36,7 +36,7 @@
 
 buildPythonPackage rec {
   pname = "mypy";
-  version = "2.1.0";
+  version = "2.4.1";
   pyproject = true;
 
   # relies on several CPython internals
@@ -46,7 +46,7 @@ buildPythonPackage rec {
     owner = "python";
     repo = "mypy";
     tag = "v${version}";
-    hash = "sha256-sm/pxQGxH5XuPH7B8i3fpp30KaFU9aSp6BT67UcDPvU=";
+    hash = "sha256-Yz5+VmDdJsyijpVvi3Zw4M3I/CSf/iZWSWzn36Phi0Q=";
   };
 
   passthru.updateScript = gitUpdater {
@@ -68,6 +68,7 @@ buildPythonPackage rec {
   ];
 
   dependencies = [
+    ast-serialize
     librt
     mypy-extensions
     pathspec
@@ -154,6 +155,6 @@ buildPythonPackage rec {
     downloadPage = "https://github.com/python/mypy";
     license = lib.licenses.mit;
     mainProgram = "mypy";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ BrockoliniMorgan ];
   };
 }

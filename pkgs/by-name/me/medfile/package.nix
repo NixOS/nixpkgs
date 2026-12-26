@@ -29,7 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+  postPatch = ''
+    # Upstream version check expects 1.14.x and breaks on 2.x even in compatibility mode despite working perfectly.
+    substituteInPlace config/cmake_files/medMacros.cmake \
+      --replace-fail 'IF (NOT HDF_VERSION_MAJOR_REF EQUAL 1 OR NOT HDF_VERSION_MINOR_REF EQUAL 14 OR NOT HDF_VERSION_RELEASE_REF GREATER_EQUAL 0)' 'IF (FALSE)'
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
     # Some medfile test files #define _a, which
     # breaks system header files that use _a as a function parameter
     substituteInPlace tests/c/*.c \
@@ -44,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
 
-  buildInputs = [ (hdf5.override { apiVersion = "v110"; }) ];
+  buildInputs = [ hdf5 ];
 
   checkPhase = "make test";
 

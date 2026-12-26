@@ -10,7 +10,7 @@
   asciidoc,
   xmlto,
   makeWrapper,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   libxslt,
   flex,
@@ -33,6 +33,8 @@
   withLibcap ? true,
   libcap,
   withPython ? true,
+  withBpf ? true,
+  linuxHeaders,
   buildPackages,
 }:
 let
@@ -48,6 +50,8 @@ let
     installPhase = ''
       install -D -m 0755 -t $out/share/d3-flame-graph/ ./dist/templates/*
     '';
+
+    meta.license = lib.licenses.asl20;
   };
 in
 
@@ -57,7 +61,10 @@ stdenv.mkDerivation {
 
   strictDeps = true;
 
-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+  depsBuildBuild = [
+    buildPackages.stdenv.cc
+  ]
+  ++ lib.optional withBpf buildPackages.llvmPackages.clang-unwrapped;
 
   postPatch = ''
     # Linux scripts
@@ -71,7 +78,7 @@ stdenv.mkDerivation {
       substituteInPlace $x --replace /usr/lib/debug /run/current-system/sw/lib/debug
     done
 
-    substituteInPlace scripts/python/flamegraph.py \
+    substituteInPlace python/flamegraph.py \
       --replace "/usr/share/d3-flame-graph/d3-flamegraph-base.html" \
       "${d3-flame-graph-templates}/share/d3-flame-graph/d3-flamegraph-base.html"
 
@@ -96,7 +103,7 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     asciidoc
     xmlto
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     libxslt
     flex
@@ -129,12 +136,17 @@ stdenv.mkDerivation {
     python3.pkgs.setuptools
   ];
 
-  env.NIX_CFLAGS_COMPILE = toString [
-    "-Wno-error=cpp"
-    "-Wno-error=bool-compare"
-    "-Wno-error=deprecated-declarations"
-    "-Wno-error=stringop-truncation"
-  ];
+  env = {
+    NIX_CFLAGS_COMPILE = toString [
+      "-Wno-error=cpp"
+      "-Wno-error=bool-compare"
+      "-Wno-error=deprecated-declarations"
+      "-Wno-error=stringop-truncation"
+    ];
+  }
+  // lib.optionalAttrs withBpf {
+    EXTRA_BPF_FLAGS = "-I${linuxHeaders}/include";
+  };
 
   doCheck = false; # requires "sparse"
 
@@ -172,5 +184,6 @@ stdenv.mkDerivation {
     mainProgram = "perf";
     maintainers = with lib.maintainers; [ tobim ];
     platforms = lib.platforms.linux;
+    inherit (linux_latest.meta) license;
   };
 }

@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "yoto-api";
-  version = "4.3.4";
+  version = "4.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cdnninja";
     repo = "yoto_api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cZbcRuw1AI1Xv9awfOJxMdsMuBVIWPUnjEJqhLNzf0s=";
+    hash = "sha256-i7ooY1pCVxsI9Yi3b1Pirjxr6Su1Wb8Oecxl3EM2/DQ=";
   };
 
   build-system = [ setuptools ];

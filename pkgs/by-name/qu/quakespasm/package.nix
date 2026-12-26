@@ -22,11 +22,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "quakespasm";
-  version = "0.96.3";
+  version = "0.97.1";
 
   src = fetchurl {
     url = "mirror://sourceforge/quakespasm/quakespasm-${finalAttrs.version}.tar.gz";
-    hash = "sha256-tXjWzkpPf04mokRY8YxLzI04VK5iUuuZgu6B2V5QGA4=";
+    hash = "sha256-YkOTy7KN7I1nq7TBr9i9Hw/129ZlRV5Q8SO1+xxp+XM=";
   };
 
   sourceRoot = "quakespasm-${finalAttrs.version}/Quake";

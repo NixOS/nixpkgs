@@ -2,16 +2,20 @@
   lib,
   fetchFromGitHub,
   rocmPackages,
+  pkg-config,
   python3,
   cargo,
   rustc,
   cmake,
   clang,
+  sqlite,
   zlib,
+  zstd,
   libxml2,
   libedit,
   rustPlatform,
   stdenv,
+  fetchpatch,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -27,6 +31,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     fetchLFS = true;
   };
 
+  patches = [
+    (fetchpatch {
+      url = "https://github.com/vosen/ZLUDA/commit/d14b65b8ee8f766d2469080bcd0ee4a0c60ae0a9.patch";
+      hash = "sha256-K+cXAwmULHVMDkvydojkjXxxCurOEeI2h8VQsM4+ANI=";
+    })
+  ];
+
   buildInputs = [
     rocmPackages.clr
     rocmPackages.miopen
@@ -38,12 +49,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rocmPackages.hipblaslt
     rocmPackages.rocm-cmake
     rocmPackages.hipfft
+    sqlite
     zlib
+    zstd
     libxml2
     libedit
   ];
 
   nativeBuildInputs = [
+    pkg-config
     python3
     cargo
     rustc

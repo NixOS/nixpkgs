@@ -44,6 +44,8 @@ stdenv.mkDerivation {
   ]
   ++ selectedApplets;
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     glib
     wrapGAppsHook3

@@ -12,16 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gitlab-runner";
-  version = "19.1.1";
+  version = "19.6.2";
 
   src = fetchFromGitLab {
     owner = "gitlab-org";
     repo = "gitlab-runner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QKiHd4UFTuAZElQ/793Tyid983RnfU9TeNpe1gFwChA=";
+    hash = "sha256-LocwIb9BBiSIxFDFfKaw81ckrJGD3pdUUgr2s4+TThQ=";
   };
 
-  vendorHash = "sha256-Ed2PrEkkqZEWhFLtT1BJavWiacLuv4U7kIAcscMDQgM=";
+  vendorHash = "sha256-tUs0vvUX39pA/meBuhI9GGN000OX6nG0kohh7jtNoTk=";
 
   # For patchShebangs
   buildInputs = [ bash ];
@@ -44,17 +44,14 @@ buildGoModule (finalAttrs: {
     rm common/build_test.go
     rm executors/custom/custom_test.go
 
-    # Timing-dependent test causes spurious failures on Hydra.
-    # Might be fixed upstream in this MR: https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/6623
-    # Try dropping it on next major version bump
-    rm executors/kubernetes/internal/watchers/pod_test.go
-  ''
-  + lib.optionalString (!stdenv.buildPlatform.isx86_64) ''
-    # Kubernetes tests actually work fine inside the network sandbox (they don't
-    # expect real Kubernetes), but they fail on aarch64-linux because their
-    # mocks expect x86_64
-    rm executors/kubernetes/kubernetes_test.go
-    rm executors/kubernetes/overwrites_test.go
+    # Needs DNS
+    rm commands/helpers/probe_url_test.go
+
+    # Use bash from PATH instead of absolute paths
+    substituteInPlace executors/kubernetes/kubernetes_test.go \
+      --replace-fail \
+        '[]byte(shells.BashDetectShellScript)' \
+        '[]byte("exec bash \"$@\"\n")'
   ''
   + lib.optionalString stdenv.buildPlatform.isDarwin ''
     # Darwin's sandbox blocks sendfile(2) during local HTTP PUT uploads
@@ -73,7 +70,7 @@ buildGoModule (finalAttrs: {
   '';
 
   postPatch = ''
-    patchShebangs --build helpers/docker/auth/testdata/docker-credential-bin.sh
+    patchShebangs --build helpers/docker/auth/testdata/
   '';
 
   excludedPackages = [
@@ -98,6 +95,12 @@ buildGoModule (finalAttrs: {
   nativeCheckInputs = [
     gitMinimal
     writableTmpDirAsHomeHook
+  ];
+
+  # Expects the x86_64 helper image on every platform, while autoset picks the
+  # build platform's architecture
+  checkFlags = lib.optionals (!stdenv.buildPlatform.isx86_64) [
+    "-skip=^TestPrepare/autoset_helper_arch_and_os_on_non_windows_does_not_need_windows_kernel_version$"
   ];
 
   preCheck = ''

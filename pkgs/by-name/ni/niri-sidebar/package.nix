@@ -5,7 +5,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "niri-sidebar";
-  version = "0.4.0";
+  version = "0.5.0";
 
   __structuredAttrs = true;
 
@@ -13,10 +13,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Vigintillionn";
     repo = "niri-sidebar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MYP1ZiwV9+yJhl0zpuri6NQkQHlaYZjGBhXpZEaPZyI=";
+    hash = "sha256-sOGbJUTzZrfCYWT0Rae0HIuPt1i2UaAhZBiV+jI1HVI=";
   };
 
-  cargoHash = "sha256-zZlfwAxWE1ZZy6k7QoBOamCGigGShd89sD27vfvgR00=";
+  cargoHash = "sha256-rM4FJx4Hbb3TpJYOoBDuCyiGQ1yXqWWTsVeT56uu9Aw=";
 
   meta = {
     description = "Lightweight, external sidebar manager for the Niri window manager";

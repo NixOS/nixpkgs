@@ -12,18 +12,16 @@
   udevSupport ? stdenv.hostPlatform.isLinux,
   libgudev,
   udisks,
-  libgcrypt,
   libcap,
   polkit,
   libgphoto2,
   avahi,
-  libarchive,
   fuse3,
   libcdio,
   libxml2,
   libsoup_3,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_42,
   samba,
   libmtp,
@@ -46,11 +44,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gvfs";
-  version = "1.60.2";
+  version = "1.62.0";
 
   src = fetchurl {
     url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
-    hash = "sha256-qNd0RhWkiKVZMC/gzI9BjVtEq6PCuiFj5anm9gfBvpo=";
+    hash = "sha256-3Y5sJV/TvtXusZC1kCfIizjmPBvgky3c6c/rSPPEPQ8=";
   };
 
   patches = [
@@ -71,17 +69,15 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     wrapGAppsHook3
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_42
   ];
 
   buildInputs = [
     glib
-    libgcrypt
     dbus
     libgphoto2
     avahi
-    libarchive
     libimobiledevice
     libbluray
     libnfs
@@ -111,6 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
   mesonFlags = [
     "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
     "-Dtmpfilesdir=no"
+    "-Dgcrypt=false"
   ]
   ++ lib.optionals (!udevSupport) [
     "-Dgudev=false"
@@ -153,7 +150,8 @@ stdenv.mkDerivation (finalAttrs: {
     description =
       "Virtual Filesystem support library" + lib.optionalString gnomeSupport " (full GNOME support)";
     license = lib.licenses.lgpl2Plus;
-    platforms = lib.platforms.unix;
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version;
+    platforms = lib.platforms.linux;
     teams = [ lib.teams.gnome ];
   };
 })

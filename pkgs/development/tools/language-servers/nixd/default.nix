@@ -2,10 +2,9 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  cmake,
-  boost,
+  versionCheckHook,
   gtest,
-  llvmPackages,
+  llvmPackages_21,
   meson,
   mesonEmulatorHook,
   ninja,
@@ -14,7 +13,6 @@
   nixd,
   nixf,
   nixt,
-  nlohmann_json,
   pkg-config,
   testers,
   python3,
@@ -23,15 +21,16 @@
 }:
 
 let
-  nixComponents = nixVersions.nixComponents_2_34;
+  llvmPackages = llvmPackages_21;
+  nixComponents = nixVersions.latest.libs;
   common = rec {
-    version = "2.9.2";
+    version = "2.9.4";
 
     src = fetchFromGitHub {
       owner = "nix-community";
       repo = "nixd";
       tag = version;
-      hash = "sha256-rjLF0nTRuPKVyxXjNlkHG6k4SdcSwjNOW26u/qlP8uA=";
+      hash = "sha256-iBoajmSfgWQ7dJGrL8I2qgK+TsS1lDTnGSTo/qwsfbc=";
     };
 
     nativeBuildInputs = [
@@ -39,12 +38,13 @@ let
       ninja
       python3
       pkg-config
-      llvmPackages.llvm # workaround for a meson bug, where llvm-config is not found, making the build fail
     ];
 
     mesonBuildType = "release";
 
+    __structuredAttrs = true;
     strictDeps = true;
+    separateDebugInfo = true;
 
     doCheck = true;
 
@@ -81,18 +81,14 @@ in
       buildInputs = [
         nixComponents.nix-expr
         gtest
-        boost
-        nlohmann_json
       ];
 
-      passthru.tests.pkg-config = testers.hasPkgConfigModules {
-        package = nixf;
-        moduleNames = [ "nixf" ];
-      };
+      passthru.tests.pkg-config = testers.testMetaPkgConfig nixf;
 
       meta = common.meta // {
         description = "Nix language frontend, parser & semantic analysis";
         mainProgram = "nixf-tidy";
+        pkgConfigModules = [ "nixf" ];
       };
     }
   );
@@ -115,16 +111,13 @@ in
         nixComponents.nix-cmd
         nixComponents.nix-flake
         gtest
-        boost
       ];
 
-      passthru.tests.pkg-config = testers.hasPkgConfigModules {
-        package = nixt;
-        moduleNames = [ "nixt" ];
-      };
+      passthru.tests.pkg-config = testers.testMetaPkgConfig nixt;
 
       meta = common.meta // {
         description = "Supporting library that wraps C++ nix";
+        pkgConfigModules = [ "nixt" ];
       };
     }
   );
@@ -145,19 +138,28 @@ in
         nixt
         llvmPackages.llvm
         gtest
-        boost
         libxml2
         zlib
       ];
 
-      nativeBuildInputs = common.nativeBuildInputs ++ [ cmake ];
+      nativeBuildInputs = common.nativeBuildInputs ++ [
+        # Meson can use either llvm-config (which lives in libllvm.dev) or CMake to find LLVM
+        # Since finding LLVM via CMake is more fragile, prefer llvm-config
+        (lib.getDev llvmPackages.libllvm)
+      ];
 
-      mesonFlags = [ (lib.mesonBool "llvm_static" true) ];
+      # Required when cross compiling to make Meson find llvm-config-native
+      preConfigure = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+        export PATH="${lib.getDev llvmPackages.llvm}/bin:$PATH"
+      '';
 
       disallowedRequisites = [ (lib.getLib llvmPackages.llvm) ];
 
       # See https://github.com/nix-community/nixd/issues/519
       doCheck = false;
+
+      doInstallCheck = true;
+      nativeInstallCheckInputs = [ versionCheckHook ];
 
       passthru = {
         updateScript = nix-update-script { };

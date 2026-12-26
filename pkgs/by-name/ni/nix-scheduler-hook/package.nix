@@ -1,13 +1,12 @@
 {
   fetchFromGitHub,
   fetchFromCodeberg,
-  stdenv,
+  clangStdenv,
   lib,
   nixVersions,
   meson,
   cmake,
   ninja,
-  boost,
   pkg-config,
   nlohmann_json,
   curl,
@@ -32,18 +31,16 @@ let
   };
   nix = nixVersions.nix_2_34;
 in
-stdenv.mkDerivation rec {
+clangStdenv.mkDerivation rec {
   pname = "nix-scheduler-hook";
-  version = "0.8.0";
+  version = "0.11.0";
 
   src = fetchFromCodeberg {
     owner = "lisanna";
     repo = "nix-scheduler-hook";
     tag = "v${version}";
-    hash = "sha256-QMenfkNvn6bBGdu+d6i533/CkHNS7Tmr40cgl/ks5dk=";
+    hash = "sha256-IyObnqwCUqD6QqfoBRrjmxmmqikKCoEHK/VtOv8bJ5w=";
   };
-
-  sourceRoot = "source/src";
 
   nativeBuildInputs = [
     meson
@@ -53,7 +50,6 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
-    boost
     curl
     nix.libs.nix-util
     nix.libs.nix-store
@@ -68,9 +64,15 @@ stdenv.mkDerivation rec {
     cp -r ${restclient-cpp} $sourceRoot/subprojects/restclient-cpp
   '';
 
+  # Slurm 26.11 moved the job exit code into job_exit_rc
+  postPatch = ''
+    substituteInPlace src/slurm-native.cc \
+      --replace-fail "resp->job_array->exit_code" "resp->job_array->job_exit_rc.exit_code"
+  '';
+
   installPhase = ''
     mkdir -p $out/bin
-    mv nsh $out/bin
+    mv src/nsh $out/bin
     mkdir -p $out/lib
     shopt -s extglob
     mv subprojects/restclient-cpp/librestclient_cpp.so!(*p) $out/lib
@@ -84,7 +86,7 @@ stdenv.mkDerivation rec {
 
   meta = {
     description = "Nix build hook that forwards builds to job schedulers";
-    homepage = "https://github.com/lisanna-dettwyler/nix-scheduler-hook";
+    homepage = "https://codeberg.org/lisanna/nix-scheduler-hook";
     license = lib.licenses.lgpl21;
     mainProgram = "nsh";
     maintainers = with lib.maintainers; [ lisanna-dettwyler ];

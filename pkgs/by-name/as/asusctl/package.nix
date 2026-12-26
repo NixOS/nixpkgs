@@ -2,7 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
-  systemd,
+  systemdLibs,
   coreutils,
   gnugrep,
   pkg-config,
@@ -16,19 +16,20 @@
   glibc,
   udevCheckHook,
   gettext,
+  addDriverRunpath,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "asusctl";
-  version = "6.4.0";
+  version = "6.5.0";
 
   src = fetchFromGitHub {
     owner = "OpenGamingCollective";
     repo = "asusctl";
     tag = finalAttrs.version;
-    hash = "sha256-qLdOdZaQm3t7LhvoCCo/FwZo4O7Z9aP1KPPlERgZX00=";
+    hash = "sha256-UTs9LF2EKUj5vxG0hc9V4DvCFMbyYgvA645ClxnE3WM=";
   };
 
-  cargoHash = "sha256-sAJ4el6URZXHD2NWiWpJSBf8Qeq2v/y+F9KpMCc8BbE=";
+  cargoHash = "sha256-Kujj8gQ5qsEv2iLO3T1JoK0E2q0ByOhxpuN942EvB7Q=";
 
   postPatch = ''
     files="
@@ -63,6 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rustPlatform.bindgenHook
     udevCheckHook
     gettext
+    addDriverRunpath
   ];
 
   buildInputs = [
@@ -72,7 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxkbcommon
     libgbm
     seatd
-    systemd
+    systemdLibs
     wayland
   ];
 
@@ -98,6 +100,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     patchelf $out/bin/rog-control-center \
       --add-needed ${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0
+  '';
+
+  # NVIDIA's kernel modules register no hwmon device, so rog-control-center
+  # dlopen()s libnvidia-ml.so.1 to read the dGPU temperature and usage
+  postFixup = ''
+    addDriverRunpath $out/bin/rog-control-center
   '';
 
   meta = {

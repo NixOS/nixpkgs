@@ -7,6 +7,7 @@
   freetype,
   expat,
   libxslt,
+  gettext,
   gperf,
   dejavu_fonts,
   autoreconfHook,
@@ -17,7 +18,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fontconfig";
-  version = "2.18.2";
+  version = "2.18.4";
 
   outputs = [
     "bin"
@@ -30,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
   # ref: https://github.com/NixOS/nixpkgs/pull/401037#discussion_r2055430206
   src = fetchurl {
     url = "https://gitlab.freedesktop.org/api/v4/projects/890/packages/generic/fontconfig/${finalAttrs.version}/fontconfig-${finalAttrs.version}.tar.xz";
-    hash = "sha256-z45ldu8EhMFQeb2vd82cUcRk31NlgUraTT7nMx6jHrU=";
+    hash = "sha256-lQE2N+/1+B1Icd0WzQmMJzJkwW0PnwsnzEO4GyeUvuM=";
   };
 
   nativeBuildInputs = [
@@ -41,10 +42,14 @@ stdenv.mkDerivation (finalAttrs: {
     python3
   ];
 
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ gettext ];
+
   propagatedBuildInputs = [
     freetype
     expat
   ];
+
+  strictDeps = true;
 
   postPatch = ''
     # Requires networking.
@@ -119,7 +124,10 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
+    changelog = "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/releases/${finalAttrs.version}";
     description = "Library for font customization and configuration";
     homepage = "http://fontconfig.org/";
     license = lib.licenses.bsd2; # custom but very bsd-like

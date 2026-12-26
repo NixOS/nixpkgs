@@ -11,7 +11,7 @@ from typing import Any, Callable, ClassVar, Generic, NamedTuple, cast, get_args
 
 from markdown_it.token import Token
 
-from . import md, options
+from . import md, nixdoc, options
 from .html import HTMLRenderer, UnresolvedXrefError
 from .manual_structure import (
     FragmentType,
@@ -23,7 +23,7 @@ from .manual_structure import (
     make_xml_id,
 )
 from .md import Converter, Renderer
-from .redirects import Redirects
+from .redirects import IGNORED_IDENTIFIER_PATTERNS, Redirects
 from .src_error import SrcError
 
 
@@ -39,17 +39,13 @@ class BaseConverter(Converter[md.TR], Generic[md.TR]):
     _base_paths: list[Path]
     _current_type: list[TocEntryType]
 
-    def convert(self, infile: Path, outfile: Path) -> None:
+    def _read(self, infile: Path, outfile: Path) -> list[Token]:
         self._base_paths = [ infile ]
         self._current_type = ['book']
-        try:
-            tokens = self._parse(infile.read_text())
-            self._prepend_config(infile, tokens)
-            self._postprocess(infile, outfile, tokens)
-            converted = self._renderer.render(tokens)
-            outfile.write_text(converted)
-        except Exception as e:
-            raise RuntimeError(f"failed to render manual {infile}") from e
+        tokens = self._parse(infile.read_text())
+        self._prepend_config(infile, tokens)
+        self._postprocess(infile, outfile, tokens)
+        return tokens
 
     def _postprocess(self, infile: Path, outfile: Path, tokens: Sequence[Token]) -> None:
         pass
@@ -376,7 +372,7 @@ class ManualHTMLRenderer(RendererMixin, HTMLRenderer):
             redirects_name = f'{toc.target.path.split('.html')[0]}-redirects.js'
             with open(self._base_path / redirects_name, 'w') as file:
                 file.write(self._redirects.get_redirect_script(toc.target.path))
-            scripts.append(f'./{redirects_name}')
+            scripts = scripts + [f'./{redirects_name}']
 
         # Register a close handler
         # Without this the popover can still be closed by clicking outside of it
@@ -595,6 +591,11 @@ document.addEventListener("DOMContentLoaded", createObserver);
         else:
             inner = outer
         in_dir = self._in_dir
+        if (label := token.meta.get('nav-heading')) is not None:
+            inner.append(
+                '<div class="page"><div class="titlepage"><div><div>'
+                f'<h2 class="title">{html.escape(label)}</h2>'
+                '</div></div></div></div>')
         for included, path in fragments:
             try:
                 self._in_dir = (in_dir / path).parent
@@ -617,18 +618,38 @@ document.addEventListener("DOMContentLoaded", createObserver);
 def _to_base26(n: int) -> str:
     return (_to_base26(n // 26) if n > 26 else "") + chr(ord("A") + n % 26)
 
+# lowercase words joined by dashes
+_ID_SEGMENT = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
+
+_NON_ALNUM = re.compile(r"[^a-z0-9]+")
+def _id_segment(fname: str) -> str:
+    stem = fname.removesuffix(".md").lower()
+    return _NON_ALNUM.sub("-", stem).strip("-")
+
 @dataclass
 class ConfigLeaf:
+    id: str
     file: str
     label: str | None = None
+    id_prefix: str | None = None
 
 @dataclass
 class ConfigGroup:
+    id: str
     label: str
     children: list["ConfigNode"]
-    id: str | None = None
+    id_prefix: str | None = None
 
-ConfigNode = ConfigLeaf | ConfigGroup
+# a collection expands to one page per group found in a generated data file.
+# 'nixdoc' renders a nixdoc manifest-mode export, other types may follow.
+COLLECTION_TYPES = ('nixdoc',)
+
+@dataclass
+class ConfigCollection:
+    collection: str
+    type: str
+
+ConfigNode = ConfigLeaf | ConfigGroup | ConfigCollection
 
 @dataclass
 class ConfigManifest:
@@ -670,7 +691,7 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
         self._redirection_targets = set()
         # renderer not set on purpose since it has a dependency on the output path!
 
-    def convert(self, infile: Path, outfile: Path) -> None:
+    def _setup(self, infile: Path, outfile: Path) -> None:
         try:
             self._config = self._load_config()
         except Exception as e:
@@ -679,7 +700,37 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
         self._renderer = ManualHTMLRenderer(
             'book', self._revision, self._html_params, self._manpage_urls, self._xref_targets,
             self._redirects, infile.parent, outfile.parent, sidebar_open)
-        super().convert(infile, outfile)
+
+    def convert(self, infile: Path, outfile: Path) -> None:
+        self._setup(infile, outfile)
+        try:
+            tokens = self._read(infile, outfile)
+            if self._redirects:
+                self._redirects.validate(self._xref_targets)
+                server_redirects = self._redirects.get_server_redirects()
+                with open(outfile.parent / '_redirects', 'w') as server_redirects_file:
+                    formatted_server_redirects = []
+                    for from_path, to_path in server_redirects.items():
+                        formatted_server_redirects.append(f"{from_path} {to_path} 301")
+                    server_redirects_file.write("\n".join(formatted_server_redirects))
+            outfile.write_text(self._renderer.render(tokens))
+        except Exception as e:
+            raise RuntimeError(f"failed to render manual {infile}") from e
+
+    def collect(self, infile: Path, outfile: Path) -> None:
+        self._setup(infile, outfile)
+        try:
+            self._read(infile, outfile)
+        except Exception as e:
+            raise RuntimeError(f"failed to collect identifier locations from manual {infile}") from e
+
+    @property
+    def locations(self) -> dict[str, str]:
+        return {
+            id: f"{t.path}#{id}"
+            for id, t in self._xref_targets.items()
+            if not id.startswith(IGNORED_IDENTIFIER_PATTERNS)
+        }
 
     def _load_config(self) -> ConfigManifest | None:
         if self._config_path is None:
@@ -699,8 +750,16 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
         return ConfigManifest(items=items, open=frozenset(open_ids))
 
     def _parse_config_nodes(self, items: Any, where: str, src: str) -> list[ConfigNode]:
-        return [self._parse_config_node(item, f"{where}[{idx}]", src)
+        nodes = [self._parse_config_node(item, f"{where}[{idx}]", src)
                 for idx, item in enumerate(items)]
+        seen = set()
+        for item in items:
+            nid = item.get("id")
+            if nid:
+                if nid in seen:
+                    raise SrcError(src=src, description=f"{where}: `id` must be unique within `children`, got duplicate `{nid!r}`")
+                seen.add(nid)
+        return nodes
 
     def _parse_config_node(self, item: Any, where: str, src: str) -> ConfigNode:
         if not isinstance(item, dict):
@@ -708,24 +767,48 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
         label = item.get('label')
         if label is not None and (not isinstance(label, str) or not label):
             raise SrcError(src=src, description=f"{where}: 'label' must be a non-empty string")
-        has_file, has_children = 'file' in item, 'children' in item
-        if has_file == has_children:
+        id_prefix = item.get('id-prefix')
+        if id_prefix is not None and (not isinstance(id_prefix, str)):
+            raise SrcError(src=src, description=f"{where}: 'id-prefix' must be a string when being set")
+        kinds = [k for k in ('file', 'children', 'collection') if k in item]
+        if len(kinds) != 1:
             raise SrcError(
                 src=src,
-                description=f"{where}: must have exactly one of 'file' or 'children'")
-        if has_file:
+                description=f"{where}: must have exactly one of 'file', 'children' or 'collection'")
+        if kinds[0] == 'collection':
+            if not isinstance(item['collection'], str):
+                raise SrcError(src=src, description=f"{where}: 'collection' must be a string")
+            typ = item.get('type')
+            if typ not in COLLECTION_TYPES:
+                raise SrcError(
+                    src=src,
+                    description=f"{where}: 'type' must be one of {list(COLLECTION_TYPES)}, got {typ!r}")
+            # a collection expands to many pages, so a single label or prefix cannot apply
+            if label is not None or id_prefix is not None:
+                raise SrcError(
+                    src=src,
+                    description=f"{where}: a collection accepts neither 'label' nor 'id-prefix'")
+            return ConfigCollection(collection=item['collection'], type=typ)
+
+        nid = item.get('id')
+        if not isinstance(nid, str) or not _ID_SEGMENT.fullmatch(nid):
+            raise SrcError(
+                src=src,
+                description=f"{where}: 'id' must be lowercase letters and digits optionally separated by dashes (regex {_ID_SEGMENT!r}), got {nid!r}"
+            )
+
+        if kinds[0] == 'file':
             if not isinstance(item['file'], str):
                 raise SrcError(src=src, description=f"{where}: 'file' must be a string")
-            return ConfigLeaf(file=item['file'], label=label)
+
+            return ConfigLeaf(id=nid, file=item['file'], label=label, id_prefix=id_prefix)
+
         children = item['children']
         if not isinstance(children, list) or not children:
             raise SrcError(src=src, description=f"{where}: 'children' must be a non-empty array")
         if not isinstance(label, str) or not label:
             raise SrcError(src=src, description=f"{where}: a group requires a non-empty 'label'")
-        gid = item.get('id')
-        if gid is not None and (not isinstance(gid, str) or not gid):
-            raise SrcError(src=src, description=f"{where}: 'id' must be a non-empty string")
-        return ConfigGroup(label=label, children=self._parse_config_nodes(children, where, src), id=gid)
+        return ConfigGroup(label=label, children=self._parse_config_nodes(children, where, src), id=nid, id_prefix=id_prefix)
 
     def _prepend_config(self, infile: Path, tokens: list[Token]) -> None:
         if self._config is None:
@@ -737,36 +820,70 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
         # a change to the preamble must change this index too.
         tokens[6:6] = [include]
 
-    def _build_config_include(self, nodes: list[ConfigNode], config_file: Path) -> Token:
-        included = [self._build_config_item(node, config_file) for node in nodes]
+    def _build_config_include(self, nodes: list[ConfigNode], config_file: Path, id_prefix: str | None = None) -> Token:
+        included: list[tuple[list[Token], Path]] = []
+        for node in nodes:
+            included += self._build_config_item(node, config_file, id_prefix)
         token = Token('included_page', '', 0, map=[0, 1])
         token.meta['included'] = included
         token.meta['include-args'] = {}
         return token
 
-    def _build_config_item(self, node: ConfigNode, config_file: Path) -> tuple[list[Token], Path]:
+    # one node may expand to several pages, so this returns a list of fragments
+    def _build_config_item(self, node: ConfigNode, config_file: Path,
+                           id_prefix: str | None = None) -> list[tuple[list[Token], Path]]:
+        if isinstance(node, ConfigCollection):
+            return self._build_config_collection(node, config_file)
+
         if isinstance(node, ConfigLeaf):
             path = (config_file.parent / node.file).resolve()
             leaf_src = path.read_text()
+            # Take the id_prefix from leaf > node
+            resolved = node.id_prefix or id_prefix
+            prefix = f"{resolved}-{_id_segment(node.file)}" if resolved is not None else None
             self._base_paths.append(path)
             self._current_type.append('page')
             try:
-                fragment = self._parse(leaf_src)
+                fragment = self._parse(leaf_src, auto_id_prefix=prefix)
             finally:
                 self._current_type.pop()
                 self._base_paths.pop()
             if node.label is not None:
                 fragment[1].meta['toc-label'] = node.label
-            return fragment, path
+            return [(fragment, path)]
 
         # TocEntry._collect_entries reads nav-label and nav-id.
         # it builds the sidebar group from them.
-        group = self._build_config_include(node.children, config_file)
+        group = self._build_config_include(
+            node.children,
+            config_file,
+            # use the current id_prefix if set; otherwise inherit whatever the parent defined
+            node.id_prefix if node.id_prefix is not None else id_prefix)
         group.meta['nav-label'] = node.label
         if node.id is not None:
             group.meta['nav-id'] = node.id
+        if not any(isinstance(c, ConfigLeaf) and c.id == 'index' for c in node.children):
+            group.meta['nav-heading'] = node.label
 
-        return [group], config_file
+        return [([group], config_file)]
+
+    def _build_config_collection(self, node: ConfigCollection,
+                                 config_file: Path) -> list[tuple[list[Token], Path]]:
+        path = (config_file.parent / node.collection).resolve()
+        try:
+            assert node.type == 'nixdoc', f"unhandled collection type {node.type!r}"
+            sections = nixdoc.render_sections(json.loads(path.read_text()), self._revision)
+        except (OSError, json.JSONDecodeError, nixdoc.NixdocExportError) as e:
+            raise RuntimeError(f"processing {node.type} collection {path}") from e
+        # the export file is the only "location" we can report errors against
+        self._base_paths.append(path)
+        self._current_type.append('page')
+        try:
+            return [(self._parse(src, auto_id_prefix=f"auto-generated-{group_id}"), path)
+                    for group_id, src in sections]
+        finally:
+            self._current_type.pop()
+            self._base_paths.pop()
 
     def _parse(self, src: str, *, auto_id_prefix: None | str = None) -> list[Token]:
         tokens = super()._parse(src,auto_id_prefix=auto_id_prefix)
@@ -930,14 +1047,6 @@ class HTMLConverter(BaseConverter[ManualHTMLRenderer]):
                 )
 
         TocEntry.collect_and_link(self._xref_targets, tokens)
-        if self._redirects:
-            self._redirects.validate(self._xref_targets)
-            server_redirects = self._redirects.get_server_redirects()
-            with open(outfile.parent / '_redirects', 'w') as server_redirects_file:
-                formatted_server_redirects = []
-                for from_path, to_path in server_redirects.items():
-                    formatted_server_redirects.append(f"{from_path} {to_path} 301")
-                server_redirects_file.write("\n".join(formatted_server_redirects))
 
 
 class _DeprecatedDepthFlag(argparse.Action):
@@ -956,7 +1065,11 @@ def _build_cli_html(p: argparse.ArgumentParser) -> None:
     p.add_argument('--sidebar-depth', default=2, type=int)
     p.add_argument('--experimental-config', type=Path, help="""
 JSON file of the following form
-{ items: [ { file, label? } | { label, children: [...], id? } ], open: [ id, ... ] }
+{ items: [ { file, label? } | { label, children: [...], id? } | { collection, type } ],
+  open: [ id, ... ] }
+
+A collection reads a generated data file and expands to one page per group in it.
+'type' selects the renderer; only 'nixdoc' exists so far.
 
 Files added through this flag prepend '--infile'
 
@@ -970,6 +1083,9 @@ This flag will replace --infile and `{=include=}` directives in the future
     p.add_argument('--no-navheader', default=False, action='store_true')
     p.add_argument('--header', type=Path,
                    help='Inject any html fragment into the <body> as first child')
+    p.add_argument('--dump-locations', default=False, action='store_true',
+                   help='Print a mapping of identifiers to their location '
+                        'without writing any output files.')
     p.add_argument('infile', type=Path)
     p.add_argument('outfile', type=Path)
 
@@ -985,7 +1101,11 @@ def _run_cli_html(args: argparse.Namespace) -> None:
             HTMLParameters(args.generator, args.stylesheet, args.script,
                            args.sidebar_depth, args.media_dir, args.header, args.no_navheader),
             json.load(manpage_urls), redirects, args.experimental_config)
-        md.convert(args.infile, args.outfile)
+        if args.dump_locations:
+            md.collect(args.infile, args.outfile)
+            print(json.dumps(md.locations, indent=2))
+        else:
+            md.convert(args.infile, args.outfile)
 
 def build_cli(p: argparse.ArgumentParser) -> None:
     formats = p.add_subparsers(dest='format', required=True)

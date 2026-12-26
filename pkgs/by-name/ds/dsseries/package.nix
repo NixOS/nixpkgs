@@ -48,6 +48,8 @@ stdenv.mkDerivation rec {
     done
   '';
 
+  passthru.saneBackendNames = [ "dsseries" ];
+
   meta = {
     description = "Brother DSSeries SANE backend driver";
     homepage = "http://www.brother.com";

@@ -99,8 +99,12 @@ let
         version
         src
         patches
-        meta
         ;
+
+      meta = meta // {
+        # pytest crashes with Trace/BPT trap in tests/test_graph.py on darwin
+        broken = stdenv.hostPlatform.isDarwin;
+      };
 
       build-system = [
         setuptools

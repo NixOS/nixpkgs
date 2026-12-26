@@ -21,25 +21,22 @@
   zlib,
   SDL2,
   SDL2_image,
-  lua,
 
   nixosTests,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libresprite";
-  version = "1.2";
+  version = "1.3";
 
   src = fetchFromGitHub {
     owner = "LibreSprite";
     repo = "LibreSprite";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-jXjrA859hR46Cp5qi6Z1C+hLWCUR7yGlASOGlTveeW8=";
+    hash = "sha256-LdHDjUXbO/vYUGWlzGoKDusWRmlGzOIMBugV6QtcA28=";
   };
   patches = [
-    # From https://github.com/LibreSprite/LibreSprite/pull/565
-    ./cmake4.diff
     # Remove Homebrew-specific brew invocation for libarchive on Darwin;
     # Nix provides libarchive directly via buildInputs.
     ./no-brew.patch
@@ -65,7 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     SDL2
     SDL2_image
-    lua
     # no v8 due to missing libplatform and libbase
   ]
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
@@ -88,9 +84,11 @@ stdenv.mkDerivation (finalAttrs: {
       install -Dm644 "$src"/doc"$size".png "$dst"/mimetypes/aseprite.png
     done
 
-    substituteInPlace $out/share/thumbnailers/libresprite.thumbnailer \
-      --replace-fail "TryExec=libresprite-thumbnailer" "TryExec=$out/bin/libresprite-thumbnailer" \
-      --replace-fail "Exec=libresprite-thumbnailer" "Exec=$out/bin/libresprite-thumbnailer"
+    if [ -f $out/share/thumbnailers/libresprite.thumbnailer ]; then
+      substituteInPlace $out/share/thumbnailers/libresprite.thumbnailer \
+        --replace-fail "TryExec=libresprite-thumbnailer" "TryExec=$out/bin/libresprite-thumbnailer" \
+        --replace-fail "Exec=libresprite-thumbnailer" "Exec=$out/bin/libresprite-thumbnailer"
+    fi
   '';
 
   passthru.tests = {

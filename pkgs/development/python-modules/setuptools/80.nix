@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   patches = [
-    ./reproducible-wheel.patch
+    ./reproducible-wheel_80.patch
   ];
 
   # Drop dependency on coherent.license, which in turn requires coherent.build
@@ -39,8 +39,12 @@ buildPythonPackage (finalAttrs: {
   # Requires pytest, causing infinite recursion.
   doCheck = false;
 
-  passthru.tests = {
-    inherit distutils_80;
+  passthru = {
+    # bulk updater uses wrong tag
+    skipBulkUpdate = true;
+    tests = {
+      inherit distutils_80;
+    };
   };
 
   meta = {

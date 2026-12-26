@@ -44,13 +44,12 @@ buildPythonPackage (finalAttrs: {
   pname = "arviz-plots";
   inherit (arviz) version;
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "arviz-devs";
     repo = "arviz-plots";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FHhF/spTt1KPVG45Dtdkf/C41VbOU+CXUSoeCfOWR50=";
+    hash = "sha256-bAeh009/eUKalzT2W6VFQ0EnbbmtuFz4b5Gcxtx1RHQ=";
   };
 
   build-system = [
@@ -111,11 +110,6 @@ buildPythonPackage (finalAttrs: {
     plotly
     pytestCheckHook
     webcolors
-  ];
-
-  disabledTests = [
-    # flaky, timeout
-    "test_plot_trace_dist"
   ];
 
   meta = {

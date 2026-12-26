@@ -180,13 +180,13 @@ stdenv.mkDerivation {
         sha256 = "sha256-O1dH8H1kPZvj4ol47TvlW7+MIejy7uggcIOnZ2t8/UI=";
       })
     ]
-
-    ++ lib.optional (lib.versionAtLeast version "1.88") ./cmake-paths-188.patch
-    ++ lib.optional (version == "1.77.0") (fetchpatch {
-      url = "https://github.com/boostorg/math/commit/7d482f6ebc356e6ec455ccb5f51a23971bf6ce5b.patch";
+    # Fix musl builds.
+    ++ lib.optional (version == "1.93.0") (fetchpatch {
+      url = "https://github.com/boostorg/serialization/commit/3e4f164ed226215bf2772a4f04a621a516d7978c.patch";
       relative = "include";
-      sha256 = "sha256-KlmIbixcds6GyKYt1fx5BxDIrU7msrgDdYo9Va/KJR4=";
+      hash = "sha256-p9Zn8If+ZmWqS1FyaRSv8NaclRZtcq3f9QWAYbWuqww=";
     })
+    ++ lib.optional (lib.versionAtLeast version "1.88") ./cmake-paths-188.patch
     # Fixes ABI detection
     ++ lib.optional (version == "1.83.0") (fetchpatch {
       url = "https://github.com/boostorg/context/commit/6fa6d5c50d120e69b2d8a1c0d2256ee933e94b3b.patch";
@@ -208,8 +208,9 @@ stdenv.mkDerivation {
     # Backports https://github.com/boostorg/context/pull/337 which fixes a regression that breaks
     # std::uncaught_exceptions for abandoned coroutines under libstdc++ and fcontext implementation.
     # This bug also caused subtle breakage in Nix. See https://github.com/NixOS/nix/issues/16174.
+    # The fix was merged upstream in time for 1.92.0.
     ++
-      lib.optional (lib.versionAtLeast version "1.88.0" && lib.versionOlder version "1.93.0")
+      lib.optional (lib.versionAtLeast version "1.88.0" && lib.versionOlder version "1.92.0")
         (fetchpatch {
           url = "https://github.com/boostorg/context/commit/5883212311535a0046031d74d1568ae173c1e35b.patch";
           relative = "include";
@@ -269,7 +270,23 @@ stdenv.mkDerivation {
             hash = "sha256-0IHK55JSujYcwEVOuLkwOa/iPEkdAKQlwVWR42p/X2U=";
           }
         )
-
+    ++
+      lib.optional
+        (
+          lib.versionAtLeast version "1.91"
+          && lib.versionOlder version "1.92"
+          && stdenv.hostPlatform.isLoongArch64
+        )
+        # Fix crash in var_defines when define string is empty
+        # https://github.com/boostorg/boost/issues/1141
+        (
+          fetchpatch {
+            url = "https://github.com/boostorg/build/commit/708353cdeb6006757e7c6971283efb53f718ae25.patch";
+            stripLen = 1;
+            extraPrefix = "tools/build/";
+            hash = "sha256-uFdxuL3DXvr/jmz7jv/q76/S8JaNF//2ogTMwG/D2nY=";
+          }
+        )
     ++ lib.optionals (version == "1.87.0") [
       # Fix operator<< for shared_ptr and intrusive_ptr
       # https://github.com/boostorg/smart_ptr/issues/115
@@ -351,7 +368,7 @@ stdenv.mkDerivation {
     + lib.optionalString enablePython ''
       cat << EOF >> user-config.jam
       using python : : ${python.pythonOnBuildForHost.interpreter}
-        : ${python}/include/python${python.pythonVersion}
+        : ${python}/include/${python.libPrefix}
         : ${python}/lib
         ;
       EOF

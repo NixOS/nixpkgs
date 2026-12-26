@@ -1,4 +1,5 @@
 # Package your first application {#chap-first-package}
+[]{#getting-started}
 
 Package an application with Nixpkgs by picking the build helper for its language and setting a few attributes.
 
@@ -53,7 +54,7 @@ Pin Nixpkgs and call the package from `default.nix`:
 ```nix
 # default.nix
 let
-  nixpkgs = fetchTarball "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
+  nixpkgs = fetchTarball "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
   pkgs = import nixpkgs { };
 in
 pkgs.callPackage ./package.nix { }

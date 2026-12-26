@@ -4,9 +4,7 @@
 
   buildGoModule,
   fetchFromGitHub,
-  fetchurl,
   makeDesktopItem,
-  nix-update-script,
 
   protobuf,
   protoc-gen-go,
@@ -17,26 +15,30 @@
   ninja,
 
   qt6Packages,
-
-  # To get the latest revision go to the rule-set branch and get the revision of the last commit
-  # Link: https://github.com/throneproj/routeprofiles/tree/rule-set
-  throne-srslist-info ? {
-    rev = "ef80dfa41c3ba2d32c9c79b8ac930c4962cb589d";
-    hash = "sha256-GKlrla/Zy+IE+V5zwDHw6oqzWBND/w7uUntnuJx5BJg=";
-  },
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "throne";
-  version = "1.2.2";
+  version = "1.4.7";
 
   src = fetchFromGitHub {
     owner = "throneproj";
     repo = "Throne";
     tag = finalAttrs.version;
-    hash = "sha256-b0iLGQjG+Iz9ZQeR1El907SPIzXiwrgJt8oZHIDhABc=";
+    hash = "sha256-1a/CtwUQacpw2hBVDUfOjriyBY5pucBjHog6QlGGeJQ=";
   };
 
+  # This is updated to the latest revision every time the update script is run
+  srslist = fetchFromGitHub {
+    name = "throne-${finalAttrs.version}-srslist";
+    owner = "throneproj";
+    repo = "routeprofiles";
+    rev = "e741f5b3de438793ce379ab813c7a211f84fb34b";
+    hash = "sha256-CEdEWXmw92A9c2yln0wcAPE8ggCiZFHlDIXJBYSM9Mg=";
+  };
+
+  # NKR_ELEVATION_HINT contains spaces
+  __structuredAttrs = true;
   strictDeps = true;
 
   nativeBuildInputs = [
@@ -51,32 +53,25 @@ stdenv.mkDerivation (finalAttrs: {
     qt6Packages.qttools
   ];
 
+  cmakeFlags = [
+    # use a writable config dir
+    (lib.cmakeBool "NKR_PACKAGE" true)
+    # use ThroneCore from PATH first to make use of security wrappers
+    (lib.cmakeBool "NKR_CORE_IN_PATH" true)
+    # the Exec field of the auto-run and the scheme-handler .desktop files
+    (lib.cmakeFeature "NKR_DESKTOP_EXEC" "Throne")
+    # suid cannot be set on ThroneCore in the Nix store, so point users to the NixOS module instead
+    (lib.cmakeFeature "NKR_ELEVATION_HINT" "On NixOS, use programs.throne with tunMode.enable.")
+  ];
+
   env.INPUT_VERSION = finalAttrs.version;
 
   # suppress errors in 3rdparty/simple-protobuf
   env.NIX_CFLAGS_COMPILE = "-Wno-error=maybe-uninitialized";
 
-  patches = [
-    # disable suid request as it cannot be applied to ThroneCore in nix store
-    # and prompt users to use NixOS module instead. And use ThroneCore from PATH
-    # to make use of security wrappers
-    ./nixos-disable-setuid-request.patch
-
-    # sets the Exec field of the auto-run and the scheme-handler .desktop files to use the Throne binary from PATH
-    ./fix-desktop-exec.patch
-  ];
-
-  preBuild =
-    let
-      srslist = fetchurl {
-        name = "throne-srslist-${throne-srslist-info.rev}.h";
-        url = "https://raw.githubusercontent.com/throneproj/routeprofiles/${throne-srslist-info.rev}/srslist.h";
-        hash = throne-srslist-info.hash;
-      };
-    in
-    ''
-      ln -s ${srslist} ./srslist.h
-    '';
+  preBuild = ''
+    ln -s "$srslist/srslist.h" ./srslist.h
+  '';
 
   # we'll wrap manually
   dontWrapQtApps = true;
@@ -87,8 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm755 Throne -t "$out/share/throne/"
     install -Dm644 "$src/res/public/Throne.png" -t "$out/share/icons/hicolor/512x512/apps/"
 
-    makeQtWrapper "$out/share/throne/Throne" "$out/bin/Throne" \
-      --append-flag "-appdata" # use writable config dir
+    makeQtWrapper "$out/share/throne/Throne" "$out/bin/Throne"
 
     ln -s ${finalAttrs.passthru.core}/bin/ThroneCore "$out/share/throne/ThroneCore"
 
@@ -110,17 +104,15 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.core = buildGoModule {
     pname = "throne-core";
     inherit (finalAttrs) version src;
-    modRoot = "./core/server";
+    modRoot = "./core";
 
-    patches = [
-      # also check cap_net_admin so we don't have to set suid
-      ./core-also-check-capabilities.patch
+    # skip cmd/schemagen, a development tool
+    subPackages = [ "." ];
 
-      # disable a security check, which hopefully is not too bad
-      ./dont-check-parent.patch
-    ];
+    # the main package has no tests, checkPhase would only rebuild all deps without -trimpath
+    doCheck = false;
 
-    vendorHash = "sha256-oJE3xrFKBOtdFcZgpJNTe2xiAJfmiJTfnxaYZKM9a+w=";
+    vendorHash = "sha256-RJ1rw9uXifLjDDnmenEtuSUluPr6ywOWQBXHG/BU43s=";
 
     nativeBuildInputs = [
       protobuf
@@ -157,25 +149,22 @@ stdenv.mkDerivation (finalAttrs: {
 
     tags = [
       "with_clash_api"
-      "with_gvisor"
       "with_quic"
       "with_wireguard"
       "with_utls"
       "with_dhcp"
       "with_tailscale"
+      "with_openvpn"
+      "with_openconnect"
       "badlinkname"
-      "tfogo_checklinkname"
+      "tfogo_checklinkname0"
       "with_naive_outbound"
       "with_purego" # use prebuilt .so instead of prebuilt .a files for cronet-go
+      "noparentcheck" # ThroneCore and its security-wrapper live under a different store path than the GUI
     ];
   };
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--subpackage"
-      "core"
-    ];
-  };
+  passthru.updateScript = ./update.sh;
 
   meta = {
     description = "Qt based cross-platform GUI proxy configuration manager";
@@ -186,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       tomasajt
       aleksana
+      Mahdi-zarei
     ];
     platforms = lib.platforms.linux;
     sourceProvenance = with lib.sourceTypes; [

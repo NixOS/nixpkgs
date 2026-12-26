@@ -3,7 +3,6 @@
   buildPythonPackage,
   curl-cffi,
   fetchFromGitHub,
-  garth,
   pdm-backend,
   requests,
   ua-generator,
@@ -11,23 +10,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "garminconnect";
-  version = "0.3.12";
+  version = "0.3.22";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cyberjunky";
     repo = "python-garminconnect";
     tag = finalAttrs.version;
-    hash = "sha256-z3Ucfvt0z5dJ70DhJaoTkMhppxi9uiqFfZ2dT49y8uw=";
+    hash = "sha256-IWWs7RZ/svSIXi/aRRwrNZxbqVFq6NS1e//s55DZxZU=";
   };
-
-  pythonRelaxDeps = [ "garth" ];
 
   build-system = [ pdm-backend ];
 
   dependencies = [
     curl-cffi
-    garth
     requests
     ua-generator
   ];

@@ -6,15 +6,15 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "aws-signing-helper";
-  version = "1.8.4";
+  version = "1.8.6";
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "rolesanywhere-credential-helper";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-cGzQ2rek0EA3ZaPfFOePhkYdKYj4cWZ1b40LAddf5TY=";
+    hash = "sha256-agO/Kj2gZa3zECHK1mN+GlGi47f6b7oBeifwm1WAst0=";
   };
-  vendorHash = "sha256-rYoBYPHWixvM2iGn/jf4Op7/xkBnV0zKYSJtDnI3ulQ=";
+  vendorHash = "sha256-55S1fSaG+O2FKVS18ibOdWjbAyvFZ9M0a/S4xEqTn34=";
 
   checkPhase = ''
     runHook preCheck

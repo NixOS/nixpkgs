@@ -2,6 +2,7 @@
   lib,
   python3Packages,
   fetchFromGitHub,
+  fetchpatch,
   glibc,
   SDL2,
   libjpeg_turbo,
@@ -49,6 +50,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-WtFwi7X2RvOqx8sYLhzurm6DYbwbVOswYJfb17aORF0=";
   };
+
+  patches = [
+    # Fix missing event_filter field in snd_seq_client_info struct layout
+    # causing SIGSEGV under Python 3.14 (upstream issue #99).
+    (fetchpatch {
+      url = "https://github.com/soyersoyer/cameractrls/commit/a09a3ea80276ee4c8d8e52eed82518433f7f9a16.patch";
+      hash = "sha256-4PLgSS5I8IjiDrwUm+vPMsENatWynGSJqhOolKglzNY=";
+    })
+  ];
 
   postPatch = ''
     substituteInPlace cameractrlsd.py \

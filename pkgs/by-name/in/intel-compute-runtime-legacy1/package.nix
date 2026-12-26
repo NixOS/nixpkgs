@@ -3,6 +3,7 @@
   callPackage,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   pkg-config,
   intel-gmmlib,
@@ -43,6 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     # https://github.com/intel/compute-runtime/pull/879
     ./add-cstdint-include-gcc15.patch
+    # https://github.com/intel/compute-runtime/commit/c1eb6c1a183c2f69e0d6e9ed5aa042fac2201217
+    (fetchpatch {
+      url = "https://github.com/intel/compute-runtime/commit/c1eb6c1a183c2f69e0d6e9ed5aa042fac2201217.patch";
+      hash = "sha256-O8ZJaxIr4TF73T+fyEbNjEYFbgwLxIUWoYnorxh8ZTo=";
+    })
   ];
 
   cmakeFlags = [
@@ -52,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     # The install script assumes this path is relative to CMAKE_INSTALL_PREFIX
     "-DCMAKE_INSTALL_LIBDIR=lib"
     (cmakeBool "NEO_LEGACY_PLATFORMS_SUPPORT" true)
+    (cmakeBool "NEO_DISABLE_LD_GOLD" true)
   ];
 
   outputs = [
@@ -79,7 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
         stdenv.cc.cc
       ]
     } \
-      $out/lib/intel-opencl/libigdrcl.so
+      $out/lib/intel-opencl/libigdrcl.so \
+      $drivers/lib/libze_intel_gpu.so.1
   '';
 
   passthru.updateScript = gitUpdater {

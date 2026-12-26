@@ -9,14 +9,17 @@
   protobuf,
   installShellFiles,
   makeBinaryWrapper,
+  rust-bindgen,
   versionCheckHook,
   librusty_v8 ? callPackage ./rusty-v8 { },
+  aws-lc,
   libffi,
   sqlite,
   pkg-config,
   zstd,
   lcms2,
   lld,
+  vulkan-loader,
   writableTmpDirAsHomeHook,
 
   # Test deps
@@ -36,7 +39,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "deno";
-  version = "2.9.5";
+  version = "2.9.8";
 
   __structuredAttrs = true;
 
@@ -51,10 +54,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     repo = "deno";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true; # required for tests
-    hash = "sha256-IEtUgjk0sYvHCRBH8JI4NVhT0J5qhmF0kJ5zq00n0ro=";
+    hash = "sha256-piJetMgFpg8xzEveqRQEq4kJINaLRDOrHp7Nd0z8wok=";
   };
 
-  cargoHash = "sha256-b2RxrG2EEKRuEXQG818NwVQV7AgqZOyBYBW3/kGckZg=";
+  cargoHash = "sha256-LNYXzS0oespQMeT/1fGcOvaDy5ErVeY7jUPL19OgeZ4=";
 
   patches = [
     ./patches/0002-tests-replace-hardcoded-paths.patch
@@ -70,6 +73,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libffi
     sqlite
     zstd
+    aws-lc
   ];
 
   nativeBuildInputs = [
@@ -85,6 +89,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
     makeBinaryWrapper
   ]
+  # Failure invoking external bindgen! External bindgen command failed.
+  ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [ rust-bindgen ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
 
   configureFlags = lib.optionals stdenv.cc.isClang [
@@ -142,6 +148,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
           "x64"
         else if stdenv.hostPlatform.isRiscV64 then
           "riscv64"
+        else if stdenv.hostPlatform.isLoongArch64 then
+          "loongarch64"
         else
           throw "Unsupported architecture";
     in
@@ -176,10 +184,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=node_unit_tests::tls_test"
     "--skip=npm::lock_file_lock_write"
     "--skip=happy_eyeballs::tests::test_parallel_second_wins"
-
-    # GPU access
-    "--skip=js_unit_tests::webgpu_test"
-    "--skip=js_unit_tests::jupyter_test"
 
     # Use of /usr/bin
     "--skip=specs::permission::proc_self_fd"
@@ -248,6 +252,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       -name "libtest_ffi${stdenv.hostPlatform.extensions.sharedLibrary}" -o \
       -name "libtest_napi${stdenv.hostPlatform.extensions.sharedLibrary}" \) \
       -delete
+  ''
+  # Manually debug symbols. They break postInstall, which expects to delete anything other than `deno` in $out/bin.
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    rm -rf target/aarch64-apple-darwin/release/deno.dSYM
   '';
 
   postInstall = ''
@@ -265,6 +273,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --bash <($out/bin/deno completions bash) \
       --fish <($out/bin/deno completions fish) \
       --zsh <($out/bin/deno completions zsh)
+  '';
+
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    patchelf --add-rpath ${lib.makeLibraryPath [ vulkan-loader ]} $out/bin/deno
   '';
 
   doInstallCheck = canExecute;
@@ -315,6 +327,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       "x86_64-linux"
       "aarch64-linux"
       "riscv64-linux"
+      "loongarch64-linux"
       "aarch64-darwin"
     ];
   };

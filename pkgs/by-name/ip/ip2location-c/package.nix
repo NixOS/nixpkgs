@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ip2location-c";
-  version = "8.7.0";
+  version = "8.7.1";
 
   src = fetchFromGitHub {
     owner = "ip2location";
     repo = "IP2Location-C-Library";
     rev = finalAttrs.version;
-    sha256 = "sha256-kp0tNZPP9u2xxFOmBAdivsVLtyF66o38H6eRrs2/S/Y=";
+    sha256 = "sha256-/YOyHMD2S2NYt2gpc4AxDu43wMsSO590RxlN7HoQfcs=";
   };
 
   nativeBuildInputs = [

@@ -4,9 +4,10 @@
   lib,
   nix-update-script,
   symlinkJoin,
+  _experimental-update-script-combinators,
 }:
 let
-  version = "5.2.0";
+  version = "6.1.1";
 
   common = {
     inherit version;
@@ -15,7 +16,7 @@ let
       owner = "NordSecurity";
       repo = "nordvpn-linux";
       tag = version;
-      hash = "sha256-F7iw856HVLbOz97j9sMkVwyZl0ZDwID1Tf0YwtdvZsU=";
+      hash = "sha256-L+7XDlW8izhGJcGFnej18bw8ar20tumMAKJtrF5nkOg=";
     };
 
     # rec so that changelog can reference homepage
@@ -23,7 +24,10 @@ let
       homepage = "https://github.com/NordSecurity/nordvpn-linux";
       changelog = "${homepage}/releases/tag/${version}";
       license = lib.licenses.gpl3Only;
-      maintainers = with lib.maintainers; [ different-error ];
+      maintainers = with lib.maintainers; [
+        different-error
+        novalkun
+      ];
       platforms = lib.platforms.linux;
     };
 
@@ -38,6 +42,7 @@ in
 symlinkJoin {
   pname = "nordvpn";
   inherit version;
+  inherit (common) src;
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -50,17 +55,29 @@ symlinkJoin {
   passthru = {
     cli = callPackage ./cli.nix common;
     gui = callPackage ./gui.nix common;
-    updateScript = nix-update-script { };
+    updateScript = _experimental-update-script-combinators.sequence [
+      (nix-update-script {
+        extraArgs = [
+          "--subpackage"
+          "cli"
+          "--subpackage"
+          "gui"
+        ];
+      })
+      (
+        (_experimental-update-script-combinators.copyAttrOutputToFile "nordvpn.gui.pubspecSource" ./pubspec.lock.json)
+        // {
+          supportedFeatures = [ ];
+        }
+      )
+    ];
   };
 
   meta = common.meta // {
     description = "NordVPN client and GUI for Linux";
     longDescription = ''
       NordVPN CLI and GUI applications for Linux.
-      This package currently does not support meshnet.
-      Additionally, if `networking.firewall.enable = true;`,
-      then also set `networking.firewall.checkReversePath = "loose";`.
-      The closed-source nordwhisper protocol is also not supported.
+      This package does not support the closed-source nordwhisper protocol.
     '';
   };
 }

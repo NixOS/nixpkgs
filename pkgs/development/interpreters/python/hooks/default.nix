@@ -368,6 +368,8 @@ in
       substitutions = {
         inherit pythonInterpreter pythonSitePackages;
         pythonWithPackaging = lib.getExe (pythonOnBuildForHost.withPackages (ps: [ ps.packaging ]));
+        retrieveMetadata = ./python-metadata-check-hook-retrieve.py;
+        compareMetadata = ./python-metadata-check-hook-compare.py;
       };
       meta = {
         maintainers = [ lib.maintainers.dotlambda ];
@@ -410,6 +412,21 @@ in
         bytecodeName = if isPy3k then "__pycache__" else "*.pyc";
       };
     } ./python-recompile-bytecode-hook.sh
+  ) { };
+
+  pythonRelaxBuildSystemHook = callPackage (
+    { makePythonHook }:
+    makePythonHook {
+      name = "python-relax-build-system-hook";
+      substitutions = {
+        pythonInterpreter =
+          (pythonOnBuildForHost.withPackages (ps: [
+            ps.packaging
+            ps.tomlkit
+          ])).interpreter;
+        script = ./python-relax-build-system-hook.py;
+      };
+    } ./python-relax-build-system-hook.sh
   ) { };
 
   pythonRelaxDepsHook = callPackage (

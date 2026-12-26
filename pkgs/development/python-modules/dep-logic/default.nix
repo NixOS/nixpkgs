@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dep-logic";
-  version = "0.6.0";
+  version = "0.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pdm-project";
     repo = "dep-logic";
     tag = finalAttrs.version;
-    hash = "sha256-FfnRpWKsObt38b/2e3t4wgxCtEs6OiEAQfJqhD+hI7c=";
+    hash = "sha256-Sv4upY1E8tkcBbFKGMhktC9zHl5mxfLk23N3z/W0rCQ=";
   };
 
   nativeBuildInputs = [ pdm-backend ];

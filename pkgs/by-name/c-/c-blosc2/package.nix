@@ -4,23 +4,25 @@
   fetchFromGitHub,
   cmake,
   testers,
+  ctestCheckHook,
 
   static ? stdenv.hostPlatform.isStatic,
 
   lz4,
+  zfp,
   zlib-ng,
   zstd,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "c-blosc2";
-  version = "2.23.1";
+  version = "3.9.2";
 
   src = fetchFromGitHub {
     owner = "Blosc";
     repo = "c-blosc2";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-iyEB1Hnvo42tMHyB4pDfXru5doFwNiFuxq21Tr3zLIg=";
+    sha256 = "sha256-39lq88DZ7cv8LN4h+VrcUf1+by5kjnVC427ey8M+5+Y=";
   };
 
   # https://github.com/NixOS/nixpkgs/issues/144170
@@ -35,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [
     lz4
+    zfp
     zlib-ng
     zstd
   ];
@@ -43,9 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
     "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
 
-    "-DPREFER_EXTERNAL_LZ4=ON"
-    "-DPREFER_EXTERNAL_ZLIB=ON"
-    "-DPREFER_EXTERNAL_ZSTD=ON"
+    "-DBLOSC_DEPENDENCY_MODE=EXTERNAL"
 
     "-DBUILD_EXAMPLES=OFF"
     "-DBUILD_BENCHMARKS=OFF"
@@ -56,12 +57,17 @@ stdenv.mkDerivation (finalAttrs: {
   # possibly https://github.com/Blosc/c-blosc2/issues/432
   enableParallelChecking = false;
 
+  nativeCheckInputs = [
+    ctestCheckHook
+  ];
+  disabledTests = lib.optionals (zfp.passthru.bitStreamWordSize != 64) [
+    # This test only supports the default 64-bit bitstream word of zfp
+    "test_plugin_test_zfp_rate_getitem_cells"
+  ];
+
   passthru.tests = {
-    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-    cmake-config = testers.hasCmakeConfigModules {
-      moduleNames = [ "Blosc2" ];
-      package = finalAttrs.finalPackage;
-    };
+    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
   };
 
   meta = {
@@ -69,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.blosc.org";
     changelog = "https://github.com/Blosc/c-blosc2/releases/tag/v${finalAttrs.version}";
     pkgConfigModules = [ "blosc2" ];
+    cmakeConfigModules = [ "Blosc2" ];
     license = lib.licenses.bsd3;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ ris ];

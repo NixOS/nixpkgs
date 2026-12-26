@@ -5,6 +5,7 @@
   cacert,
   fetchurl,
   fetchzip,
+  installShellFiles,
   makeWrapper,
 }:
 
@@ -26,7 +27,8 @@ tupleStdenv.mkDerivation {
 
   dontUnpack = !isDarwin;
 
-  nativeBuildInputs = lib.optionals (!isDarwin) [
+  nativeBuildInputs = [
+    installShellFiles
     makeWrapper
   ];
 
@@ -36,6 +38,15 @@ tupleStdenv.mkDerivation {
         runHook preInstall
         mkdir -p $out/Applications
         cp -a $src $out/Applications/Tuple.app
+        mkdir -p $out/bin
+        ln -s ../Applications/Tuple.app/Contents/SharedSupport/bin/tuple $out/bin/tuple
+        # Generate completions from the source path: running the app after
+        # copying it into $out makes macOS lock the bundle (App Management),
+        # after which any chmod inside it fails with EPERM (fixupPhase).
+        $src/Contents/SharedSupport/bin/tuple completion bash >tuple.bash
+        $src/Contents/SharedSupport/bin/tuple completion fish >tuple.fish
+        $src/Contents/SharedSupport/bin/tuple completion zsh >tuple.zsh
+        installShellCompletion tuple.{bash,fish,zsh}
         runHook postInstall
       ''
     else
@@ -46,6 +57,12 @@ tupleStdenv.mkDerivation {
 
         makeWrapper $out/bin/.tuple-wrapped $out/bin/tuple \
           --set-default SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt
+
+        export XDG_RUNTIME_DIR=/run/user/$UID
+        $out/bin/tuple completion bash >tuple.bash
+        $out/bin/tuple completion fish >tuple.fish
+        $out/bin/tuple completion zsh >tuple.zsh
+        installShellCompletion tuple.{bash,fish,zsh}
 
         runHook postInstall
       '';

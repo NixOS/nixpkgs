@@ -7,9 +7,9 @@
   setuptools,
 
   # dependencies
+  argcomplete,
   pandas,
   pyyaml,
-  numpy,
 
   # tests
   pytestCheckHook,
@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mhcgnomes";
-  version = "3.33.5";
+  version = "3.106.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pirl-unc";
     repo = "mhcgnomes";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WcYSSgzSOFmgZEX9TZSQAITWxpIjNG1/b6t1RXjfGKs=";
+    hash = "sha256-qMTh2IkoEux94MC1D7zZU0AUzxL5knB61PtbZUhY1mo=";
   };
 
   build-system = [
@@ -32,9 +32,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
+    argcomplete
     pandas
     pyyaml
-    numpy
   ];
 
   pythonImportsCheck = [ "mhcgnomes" ];
@@ -48,5 +48,6 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/pirl-unc/mhcgnomes";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ samuela ];
+    mainProgram = "mhcgnomes";
   };
 })

@@ -28,7 +28,7 @@ let
     overrideCabal (o: {
       postInstall = ''
         ${o.postInstall or ""}
-        ${lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
+        ${lib.optionalString stdenv.hostPlatform.isDarwin ''
           remove-references-to -t ${haskellPackages.hercules-ci-cnix-expr} $out/bin/hercules-ci-agent
           remove-references-to -t ${haskellPackages.hercules-ci-cnix-expr} $out/bin/hercules-ci-agent-worker
         ''}
@@ -55,6 +55,7 @@ pkg.overrideAttrs (
         nixos-simple-config =
           (nixos {
             boot.loader.grub.enable = false;
+            fileSystems."/".fsType = "bogus";
             fileSystems."/".device = "bogus";
             services.hercules-ci-agent.enable = true;
             # Dummy value for testing only.
@@ -67,6 +68,7 @@ pkg.overrideAttrs (
             {
               boot.loader.grub.enable = false;
               fileSystems."/".device = "bogus";
+              fileSystems."/".fsType = "bogus";
               services.hercules-ci-agent = {
                 enable = true;
                 package = pkgs.hercules-ci-agent;

@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nuspell";
-  version = "5.1.7";
+  version = "5.1.9";
 
   src = fetchFromGitHub {
     owner = "nuspell";
     repo = "nuspell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CAyM3bzIP0aYNEu94I7I1qlglPx9HJSnEkgEfjNGfvc=";
+    hash = "sha256-39lj/44rnMWDzCVLY1LMuutCVL7Y0+7CSl7zydUF1cU=";
   };
 
   nativeBuildInputs = [
@@ -61,8 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
-      cmake = testers.hasCmakeConfigModules {
-        moduleNames = [ "Nuspell" ];
+      cmake-config = testers.hasCmakeConfigModules {
         package = finalAttrs.finalPackage;
         version = finalAttrs.version;
         versionCheck = true;
@@ -74,6 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Free and open source C++ spell checking library";
     mainProgram = "nuspell";
     pkgConfigModules = [ "nuspell" ];
+    cmakeConfigModules = [ "Nuspell" ];
     homepage = "https://nuspell.github.io/";
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ fpletz ];

@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "django-choices-field";
-  version = "4.0.0";
+  version = "5.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bellini666";
     repo = "django-choices-field";
     tag = "v${version}";
-    hash = "sha256-EnJMn6tAjhylY8qsT/T/N9v/w/vD+d93U2RMxwEcc84=";
+    hash = "sha256-48U5N0tSq/I4Qbajlnd2kDzxfQz5o1wLf0l2DakFxFU=";
   };
 
   build-system = [ poetry-core ];

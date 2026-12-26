@@ -2,11 +2,13 @@
   lib,
   buildDunePackage,
   fetchFromGitHub,
+  nix-update-script,
+  ppxlib,
 }:
 
 buildDunePackage (finalAttrs: {
   pname = "gendarme";
-  version = "0.4";
+  version = "0.7";
 
   minimalOCamlVersion = "4.13";
 
@@ -14,8 +16,14 @@ buildDunePackage (finalAttrs: {
     owner = "bensmrs";
     repo = "gendarme";
     tag = finalAttrs.version;
-    hash = "sha256-yiHBAhnWYntv+5fKG7Sa1RqsnvWIsW0YDqp+uAzpg/s=";
+    hash = "sha256-iAR/yfWP4NZ65EjPPBNEOqmJ80Yl5+/NzNs9LAUsR0Y=";
   };
+
+  propagatedBuildInputs = [
+    ppxlib
+  ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Marshalling library for OCaml";

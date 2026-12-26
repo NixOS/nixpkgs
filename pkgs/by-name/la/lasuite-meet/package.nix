@@ -6,13 +6,13 @@
   python3,
 }:
 let
-  version = "1.29.0";
+  version = "1.38.0";
 
   src = fetchFromGitHub {
     owner = "suitenumerique";
     repo = "meet";
     tag = "v${version}";
-    hash = "sha256-SqWKhb4oLKzFkcl96IX4OxzUHVAJn3zh2ZVEDnFVz4E=";
+    hash = "sha256-jap7cbNRW8zK6WpyNfk2Rf+U8sLhK1ObYCya9qayA/0=";
   };
 
   meta = {
@@ -29,7 +29,12 @@ let
 
   python = python3.override {
     self = python3;
-    packageOverrides = (self: super: { django = super.django_5; });
+    packageOverrides = (
+      self: super: {
+        django = self.django_5;
+        mcp = self.mcp_1;
+      }
+    );
   };
 in
 python.pkgs.buildPythonApplication (finalAttrs: {
@@ -46,7 +51,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.11.16,<0.12.0" "uv_build"
+      --replace-fail "uv_build>=0.13.5,<0.14.0" "uv_build"
   '';
 
   build-system = with python.pkgs; [ uv-build ];
@@ -83,6 +88,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       june-analytics-python
       livekit-api
       markdown
+      menshen-client
       mozilla-django-oidc
       nested-multipart-parser
       phonenumbers
@@ -130,6 +136,9 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       mkdir -p $out/${python.sitePackages}/core/templates
       ln -sv ${finalAttrs.passthru.mail}/ $out/${python.sitePackages}/core/templates/mail
     '';
+
+  # pname is `lasuite-meet`, pyproject.toml is just `meet`
+  dontCheckPythonMetadata = true;
 
   passthru = {
     inherit mail frontend;

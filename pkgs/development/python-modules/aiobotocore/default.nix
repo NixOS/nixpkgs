@@ -1,45 +1,53 @@
 {
   lib,
-  buildPythonPackage,
-  fetchFromGitHub,
   aiohttp,
   aioitertools,
-  botocore,
-  python-dateutil,
-  jmespath,
-  multidict,
-  urllib3,
-  wrapt,
   anyio,
-  dill,
-  moto,
-  time-machine,
-  werkzeug,
   awscli,
   boto3,
+  botocore,
+  buildPythonPackage,
+  dill,
+  fetchFromGitHub,
+  hatch-fancy-pypi-readme,
+  hatchling,
   httpx,
-  setuptools,
+  jmespath,
+  moto,
+  multidict,
+  pytest-mock,
   pytestCheckHook,
+  python-dateutil,
+  time-machine,
+  tiny-proxy,
+  trustme,
+  urllib3,
+  werkzeug,
+  wrapt,
 }:
 
 buildPythonPackage rec {
   pname = "aiobotocore";
-  version = "3.1.1";
+  version = "3.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aio-libs";
     repo = "aiobotocore";
     tag = version;
-    hash = "sha256-/Yf2rt/5FH1WiD2VV2hEksM1XleEl4YRBqGQI4GVa8Q=";
+    hash = "sha256-2gkSadlmFexPGRXCTkmHNabWVzh0QwCWVlUFVo49J0s=";
   };
 
   # Relax version constraints: aiobotocore works with newer botocore versions
   # the pinning used to match some `extras_require` we're not using.
-  pythonRelaxDeps = [ "botocore" ];
+  pythonRelaxDeps = [
+    "botocore"
+    "python-dateutil"
+  ];
 
   build-system = [
-    setuptools
+    hatch-fancy-pypi-readme
+    hatchling
   ];
 
   dependencies = [
@@ -63,9 +71,12 @@ buildPythonPackage rec {
     anyio
     dill
     moto
-    time-machine
-    werkzeug
+    pytest-mock
     pytestCheckHook
+    time-machine
+    tiny-proxy
+    trustme
+    werkzeug
   ]
   ++ moto.optional-dependencies.server;
 

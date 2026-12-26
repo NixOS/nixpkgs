@@ -3,7 +3,7 @@
   chromaprint,
   cmake,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   fetchurl,
   ffmpeg,
   flac,
@@ -42,17 +42,17 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "kid3";
-  version = "3.10.1";
+  version = "3.10.2";
 
   src = fetchurl {
     url = "mirror://kde/stable/kid3/${finalAttrs.version}/kid3-${finalAttrs.version}.tar.xz";
-    hash = "sha256-Agw1fHTDnJMUNbSedAkyjQt/baVJG1jC9zLtcjbqmkU=";
+    hash = "sha256-zndrh95PfzXMUiO8hcFsdsKvuSmLGnP6eVc4vhZQN7s=";
   };
 
   nativeBuildInputs = [
     cmake
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     pkg-config
     python3
     qttools
@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   env = {
-    DOCBOOKDIR = "${docbook_xsl}/xml/xsl/docbook/";
+    DOCBOOKDIR = "${docbook-xsl-nons}/xml/xsl/docbook/";
     LANG = "C.UTF-8";
     NIX_LDFLAGS = "-lm -lpthread";
   };

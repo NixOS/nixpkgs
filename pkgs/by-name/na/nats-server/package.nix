@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "nats-server";
-  version = "2.14.6";
+  version = "2.15.4";
 
   src = fetchFromGitHub {
     owner = "nats-io";
     repo = "nats-server";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-k6iKQenlbb2TwWFt87MqnlskfX8F+Ett4QCQ8ZmMCLk=";
+    hash = "sha256-SU1qi6/xgWCyhE07tRhfkYzdXMGxtEVV7r2aCoZ6dW8=";
   };
 
-  vendorHash = "sha256-VB4x100hSSsY6fqODuIefanzchOHlfyfJrNSJUea42U=";
+  vendorHash = "sha256-yqMaVFTmQmBqjMzCtGlfNR9phjdhLSyzm37uAwfX5so=";
 
   doCheck = false;
 

@@ -3,9 +3,10 @@
   stdenvNoCC,
   fetchurl,
   nixosTests,
-  nextcloud32Packages,
+  nix-update-script,
   nextcloud33Packages,
   nextcloud34Packages,
+  nextcloud35Packages,
 }:
 
 let
@@ -37,10 +38,14 @@ let
       '';
 
       passthru = {
-        tests = lib.filterAttrs (
-          key: _: (lib.hasSuffix (lib.versions.major version) key)
-        ) nixosTests.nextcloud;
+        tests = nixosTests.nextcloud."nextcloud${lib.versions.major version}";
         inherit packages;
+        updateScript = nix-update-script {
+          extraArgs = [
+            "--url=https://github.com/nextcloud/server"
+            "--version-regex=^v(${lib.versions.major version}\\.[0-9]+\\.[0-9]+)$"
+          ];
+        };
       };
 
       meta = {
@@ -56,24 +61,22 @@ let
     };
 in
 {
-  nextcloud32 = generic {
-    version = "32.0.14";
-    hash = "sha512-2bO5WilP+dar/LnyHZ3qxFz6Q0fsG6mBGJzrEDvlHGbWkM1sUsBqA4sUyOQGGevyEr9biMNv1a7vXdOG75nHvA==";
-    packages = nextcloud32Packages;
-  };
-
   nextcloud33 = generic {
-    version = "33.0.8";
-    hash = "sha512-L5ryxWhjhUNnHMGBrY36/qoRVYmu39OiYkDYs8l7Wcer8v3fAUVooo0ESAaMBNcSzP2dB36CmbSxFD+BXdguPQ==";
+    version = "33.0.12";
+    hash = "sha256-J+lk9NKw5wnLN3pl4KnuN14D+5Z1IhWlkxqmvDGLHlE=";
     packages = nextcloud33Packages;
   };
 
   nextcloud34 = generic {
-    version = "34.0.3";
-    hash = "sha512-NGPbverlJ1oHkbEVz4au1BxaE4/dGbsy7BKDemaYEGtvFy4k+xJkotTiCyuAW894QbIzjk4C8f1TlPvtgwzGlQ==";
+    version = "34.0.7";
+    hash = "sha256-d3Y2VR3TMYwL5bMGNXcKpMrJLRIrc+z78LcDz37GbC8=";
     packages = nextcloud34Packages;
   };
 
-  # tip: get the sha with:
-  # curl  "https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha512" | grep '.tar.bz2'  | cut -f1 -d' ' | xargs nix hash convert --hash-algo sha512 --to sri
+  nextcloud35 = generic {
+    version = "35.0.4";
+    hash = "sha256-USumGliqAz1Cwf5nJjfCbDgmt4aE4YJg8UR6VdPR1ew=";
+    packages = nextcloud35Packages;
+  };
+
 }

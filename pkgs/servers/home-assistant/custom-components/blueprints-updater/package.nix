@@ -14,13 +14,13 @@
 buildHomeAssistantComponent rec {
   owner = "luuquangvu";
   domain = "blueprints_updater";
-  version = "2.13.3";
+  version = "2.20.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "blueprints-updater";
     tag = version;
-    hash = "sha256-JFXxv46hUYPxdNjIgEn8pI3yV7z1CopIp9KfdDxkHU8=";
+    hash = "sha256-uKLcFU969xrH9YRz/850RJ9bZ0Y5b4t6IrHOUZ31DFU=";
   };
 
   patches = [
@@ -32,7 +32,7 @@ buildHomeAssistantComponent rec {
   postPatch = ''
     # avoid dependency on rather big pytest-timeout
     substituteInPlace pyproject.toml \
-      --replace-fail '"--timeout=60",' ""
+      --replace-fail '"--timeout=120",' ""
   '';
 
   dependencies = httpx.optional-dependencies.http2;
@@ -44,6 +44,11 @@ buildHomeAssistantComponent rec {
     pytest-homeassistant-custom-component
     pytest-xdist
     pytestCheckHook
+  ];
+
+  disabledTests = [
+    # validate_compatibility.py: error: Invalid --verify-pair-python: Python executable not found at .venv/bin/python
+    "test_compatibility_main_configures_global_uv_before_verification"
   ];
 
   meta = {

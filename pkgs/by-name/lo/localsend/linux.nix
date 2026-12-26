@@ -17,19 +17,20 @@
   # buildInputs
   libayatana-appindicator,
 
+  # runtimeDependencies
+  zlib,
+
   # passthru
   nixosTests,
 }:
 flutter341.buildFlutterApplication (finalAttrs: {
   inherit pname version;
 
-  strictDeps = true;
-
   src = fetchFromGitHub {
     owner = "localsend";
     repo = "localsend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AmQVXGMVKLTOZ0HMi05ba/y4TmB56NlNvtGaKYvqt4o=";
+    hash = "sha256-o46tfQ0rgdp0wU2tAosWBIuGawN/BbFCSdQAnyGi8i4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/app";
@@ -50,6 +51,8 @@ flutter341.buildFlutterApplication (finalAttrs: {
   nativeBuildInputs = [ copyDesktopItems ];
 
   buildInputs = [ libayatana-appindicator ];
+
+  runtimeDependencies = [ zlib ];
 
   customSourceBuilders.rust_lib_localsend_app =
     { version, src, ... }:
@@ -83,9 +86,12 @@ flutter341.buildFlutterApplication (finalAttrs: {
     done
   '';
 
-  extraWrapProgramArgs = ''
-    --prefix LD_LIBRARY_PATH : $out/app/localsend/lib
-  '';
+  extraWrapProgramArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    "${placeholder "out"}/app/localsend/lib"
+  ];
 
   desktopItems = [
     (makeDesktopItem {
@@ -93,11 +99,13 @@ flutter341.buildFlutterApplication (finalAttrs: {
       exec = "localsend_app %U";
       icon = "localsend";
       desktopName = "LocalSend";
-      startupWMClass = "localsend_app";
-      genericName = "An open source cross-platform alternative to AirDrop";
+      startupWMClass = "org.localsend.localsend_app";
+      comment = meta.description;
+      genericName = "File Transfer";
       categories = [
         "GTK"
         "FileTransfer"
+        "Network"
         "Utility"
       ];
       keywords = [
@@ -113,7 +121,9 @@ flutter341.buildFlutterApplication (finalAttrs: {
     rustLib = rustPlatform.buildRustPackage {
       pname = "${finalAttrs.pname}-rust-lib";
       inherit (finalAttrs) version src;
-      cargoHash = "sha256-mdyWYfzS6YieY+dwQXREZJDo4PEKO5W9C3A3XGWoDKI=";
+      # use the system CA trust store instead of the vendored webpki-roots
+      cargoPatches = [ ./native-roots.patch ];
+      cargoHash = "sha256-B2/4m+PdwgpgzeNMh1spH6TCr0y4TrkDWhrrOmI1CBk=";
       buildAndTestSubdir = "packages/localsend_isolates/rust";
     };
     tests = { inherit (nixosTests) localsend; };

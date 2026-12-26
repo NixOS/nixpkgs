@@ -4,11 +4,10 @@
   lib,
   qtbase,
   udev,
-  pkg-config,
+  udevSupport ? stdenv.hostPlatform.isLinux,
 }:
 
 qtModule {
   pname = "qtserialport";
-  nativeBuildInputs = [ pkg-config ];
-  propagatedBuildInputs = [ qtbase ] ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ];
+  propagatedBuildInputs = [ qtbase ] ++ lib.optionals udevSupport [ udev ];
 }

@@ -1,22 +1,26 @@
 {
   lib,
+  callPackage,
   buildGoModule,
   fetchFromGitHub,
   fetchurl,
   installShellFiles,
+  runCommand,
+  versionCheckHook,
+  writableTmpDirAsHomeHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "cloudfoundry-cli";
-  version = "8.18.4";
+  version = "8.19.1";
 
   src = fetchFromGitHub {
     owner = "cloudfoundry";
     repo = "cli";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-qbNRferh8AEo3Y7zCgaQKQ1IZHSbhDYzy7OqZahiBfA=";
+    sha256 = "sha256-ovGOHIXfSK9BmJiNAhJXn0ulnG7rVjNdhyeeeneMcH0=";
   };
-  vendorHash = "sha256-zkv7ZuEKp6Nlw1NQqr0A6HX4Jx/yFR4wpo7tyD6VoXY=";
+  vendorHash = "sha256-bVGOhjXxwHS1uNKCA1cJ/jL5mwpF3tDzvf/KYuXICqA=";
 
   subPackages = [ "." ];
 
@@ -32,14 +36,46 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-s"
     "-w"
-    "-X code.cloudfoundry.org/cli/version.binaryBuildDate=1970-01-01"
-    "-X code.cloudfoundry.org/cli/version.binaryVersion=${finalAttrs.version}"
+    "-X code.cloudfoundry.org/cli/v8/version.binaryBuildDate=1970-01-01"
+    "-X code.cloudfoundry.org/cli/v8/version.binaryVersion=${finalAttrs.version}"
+    "-X code.cloudfoundry.org/cli/v8/version.binarySHA=${finalAttrs.src.rev}"
   ];
 
   postInstall = ''
     mv "$out/bin/cli" "$out/bin/cf"
     installShellCompletion --bash $bashCompletionScript
   '';
+
+  doInstallCheck = true;
+
+  versionCheckKeepEnvironment = [ "HOME" ];
+
+  nativeInstallCheckInputs = [
+    versionCheckHook
+    writableTmpDirAsHomeHook
+  ];
+
+  passthru = {
+    withPlugins = callPackage ./with-plugins.nix {
+      cloudfoundry-cli = finalAttrs.finalPackage;
+    };
+
+    tests.with-plugins =
+      runCommand "cloudfoundry-cli-with-plugins-test"
+        {
+          nativeBuildInputs = [
+            (finalAttrs.finalPackage.withPlugins (ps: [ ps.multiapps ]))
+            writableTmpDirAsHomeHook
+          ];
+        }
+        ''
+          cf plugins | tee plugins.txt
+          grep -q '^multiapps' plugins.txt
+          cf deploy --help > deploy-help.txt
+          grep -q 'Deploy a multi-target app archive' deploy-help.txt
+          touch $out
+        '';
+  };
 
   meta = {
     description = "Official command line client for Cloud Foundry";

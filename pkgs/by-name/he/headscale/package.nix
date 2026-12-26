@@ -1,32 +1,36 @@
 {
   lib,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   installShellFiles,
   iana-etc,
   libredirect,
+  nix-update-script,
   nixosTests,
   postgresql,
   stdenv,
 }:
-buildGoModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "headscale";
-  version = "0.29.3";
+  version = "0.29.9";
 
   src = fetchFromGitHub {
     owner = "juanfont";
     repo = "headscale";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ddJHSEqZd++JeG3UjUwzw7i45FlZYggUwhEG/tDkq0s=";
+    hash = "sha256-wvGWYKJl2pEfDYxq5nyNbRUgGOGQyx2JAZ68XGcDOu8=";
   };
 
   postPatch = ''
+    substituteInPlace go.mod \
+      --replace-fail "1.27.5" "1.27.4"
+
     substituteInPlace hscontrol/types/version.go \
       --replace-fail 'Version:   "dev"' 'Version: "${finalAttrs.version}"' \
       --replace-fail 'Commit:    "unknown"' 'Commit: "${finalAttrs.src.tag}"'
   '';
 
-  vendorHash = "sha256-fzKyXNMw/2yAEhaTZu0n1NXatPO2IP0HFA2ey1vZIYM=";
+  vendorHash = "sha256-MNDouH+24jQnAyM9jpkGsCDFQS8FX84um+dEjeUgjx8=";
 
   subPackages = [ "cmd/headscale" ];
 
@@ -50,10 +54,15 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/headscale completion zsh)
   '';
 
-  passthru.tests = { inherit (nixosTests) headscale; };
+  passthru = {
+    tests = { inherit (nixosTests) headscale; };
+
+    updateScript = nix-update-script { extraArgs = [ "--version-regex=^v([0-9.]+)$" ]; };
+  };
 
   meta = {
     homepage = "https://github.com/juanfont/headscale";
+    changelog = "https://github.com/juanfont/headscale/releases/tag/v${finalAttrs.version}";
     description = "Open source, self-hosted implementation of the Tailscale control server";
     longDescription = ''
       Tailscale is a modern VPN built on top of Wireguard. It works like an

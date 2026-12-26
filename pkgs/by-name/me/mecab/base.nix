@@ -11,6 +11,9 @@ finalAttrs: {
     rootDir = "mecab";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [ libiconv ];
 
   configureFlags = [
@@ -22,4 +25,9 @@ finalAttrs: {
   makeFlags = [ "CXXFLAGS=-std=c++14" ];
 
   doCheck = true;
+
+  # mecab-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/mecab-config
+  '';
 }

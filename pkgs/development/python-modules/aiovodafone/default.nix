@@ -3,9 +3,8 @@
   aiohttp,
   beautifulsoup4,
   buildPythonPackage,
-  cryptography,
   fetchFromGitHub,
-  orjson,
+  meteorjson,
   pycryptodome,
   pytest-cov-stub,
   pytestCheckHook,
@@ -15,23 +14,30 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiovodafone";
-  version = "3.3.2";
+  version = "3.3.15";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chemelli74";
     repo = "aiovodafone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9VYFs1cDct/8VNZxm7M6Lo9BLX6Ehdbyj9vC5FygXWE=";
+    hash = "sha256-v0rwYm2QI+JvXT7jtNsSod6BFLGKJFrtPCj41iVD0pk=";
   };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "setuptools>=84.2.1" "setuptools"
+  '';
+
+  # all deps are needlessly pinned to very recent versions
+  pythonRelaxDeps = true;
 
   build-system = [ setuptools ];
 
   dependencies = [
     aiohttp
     beautifulsoup4
-    cryptography
-    orjson
+    meteorjson
     pycryptodome
     segno
   ];

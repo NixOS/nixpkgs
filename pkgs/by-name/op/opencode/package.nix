@@ -1,25 +1,35 @@
 {
+  alsa-lib,
   lib,
   stdenv,
   bun,
   darwin,
   fetchFromGitHub,
+  installShellFiles,
+  libxcb,
+  libpulseaudio,
   makeBinaryWrapper,
   models-dev,
   nodejs,
   nix-update-script,
   ripgrep,
   sysctl,
-  installShellFiles,
   versionCheckHook,
+  wayland,
   writableTmpDirAsHomeHook,
+  zstd,
 }:
 let
-  node_modules =
-    finalAttrs:
+  fetchBunDeps =
+    {
+      pname,
+      src,
+      version,
+      hash ? lib.fakeHash,
+    }:
     stdenv.mkDerivation {
-      pname = "${finalAttrs.pname}-node_modules";
-      inherit (finalAttrs) version src;
+      pname = "${pname}-bun-deps";
+      inherit version src;
 
       __structuredAttrs = true;
       strictDeps = true;
@@ -32,6 +42,7 @@ let
       nativeBuildInputs = [
         bun
         writableTmpDirAsHomeHook
+        zstd
       ];
 
       dontConfigure = true;
@@ -39,52 +50,30 @@ let
       buildPhase = ''
         runHook preBuild
 
-        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-        bun install \
-          --cpu="*" \
-          --frozen-lockfile \
-          --filter ./ \
-          --filter ./packages/app \
-          --filter ./packages/desktop \
-          --filter ./packages/opencode \
-          --filter ./packages/shared \
-          --ignore-scripts \
-          --no-progress \
-          --os="*"
+        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)/bun-cache
+        bun pm fetch --os='*' --cpu='*' --libc='*'
+        find "$BUN_INSTALL_CACHE_DIR" -mindepth 2 -maxdepth 3 -type l -delete
+        find "$BUN_INSTALL_CACHE_DIR" -mindepth 1 -maxdepth 2 -type d -empty -delete
 
-        bun --bun ./nix/scripts/canonicalize-node-modules.ts
-        bun --bun ./nix/scripts/normalize-bun-binaries.ts
+        mkdir -p $out
+        LC_ALL=C tar \
+          --sort=name \
+          --mtime="@$SOURCE_DATE_EPOCH" \
+          --owner=0 --group=0 --numeric-owner \
+          --pax-option=exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime \
+          --zstd -cf $out/bun-cache.tar.zst \
+          -C "$BUN_INSTALL_CACHE_DIR" .
 
         runHook postBuild
       '';
 
-      installPhase = ''
-        runHook preInstall
-
-        mkdir -p $out
-        find . -type d -name node_modules -exec cp -R --parents {} $out \;
-
-        # opencode targets only Linux and Darwin (see meta.platforms), so the
-        # Windows executables that "bun install --os=*" fetches are never
-        # executed. Dropping them keeps the output reproducible on hosts whose
-        # security endpoint agents scan the store, and removes the vulnerable
-        # bundled 7za.exe that will be quarantined.
-        find $out -type f -name '*.exe' -delete
-
-        runHook postInstall
-      '';
-
-      # NOTE: Required else we get errors that our fixed-output derivation references store paths
-      dontFixup = true;
-
-      outputHash = "sha256-dJtPehOvtG5RuzXEhEIXhu15liVcCKTeFwRTElcox4w=";
-      outputHashAlgo = "sha256";
+      outputHash = hash;
       outputHashMode = "recursive";
     };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "opencode";
-  version = "1.18.25";
+  version = "2.6.7";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -93,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "anomalyco";
     repo = "opencode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uVW11r2tyGUTzMn1Y+HweD68H7u05UN6EQcXFJbNyS4=";
+    hash = "sha256-pkiPyOek0zTL6rzXarDC2mvJOozJckXx/H6IpHxELoc=";
   };
 
   postPatch =
@@ -104,49 +93,64 @@ stdenv.mkDerivation (finalAttrs: {
         'throw new Error(`This script requires bun@''${expectedBunVersionRange}' \
         'console.warn(`Warning: This script requires bun@''${expectedBunVersionRange}'
     ''
-    # Skip smoke test
+    # Avoid requiring prettier just to format the schema JSON
     + ''
-      substituteInPlace packages/opencode/script/build.ts \
-        --replace-fail \
-        'if (item.os === process.platform && item.arch === process.arch && !item.abi)' \
-        'if (false)'
+      substituteInPlace packages/cli/script/schema.ts \
+        --replace-fail 'import { format } from "prettier"' 'const format = (s: string) => JSON.stringify(JSON.parse(s), null, 2)'
     '';
+
+  bunDeps = fetchBunDeps {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-7kLQ0Jzj/itC3SIMnw899GAYEfnXFN37RNgq3cadj7g=";
+  };
 
   nativeBuildInputs = [
     bun
-    nodejs
     installShellFiles
     makeBinaryWrapper
+    nodejs
     writableTmpDirAsHomeHook
+    zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    darwin.sigtool
+    darwin.autoSignDarwinBinariesHook
   ];
+
+  env = {
+    MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
+    OPENCODE_DISABLE_MODELS_FETCH = true;
+    OPENCODE_VERSION = finalAttrs.version;
+    OPENCODE_CHANNEL = "latest";
+    NODE_OPTIONS = "--max-old-space-size=4096";
+  };
 
   configurePhase = ''
     runHook preConfigure
 
-    cp -R ${finalAttrs.passthru.node_modules}/. .
+    export BUN_INSTALL_CACHE_DIR="$(mktemp -d)"
+    tar --zstd --no-same-owner \
+      -xf "$bunDeps/bun-cache.tar.zst" \
+      -C "$BUN_INSTALL_CACHE_DIR"
+
+    bun install \
+      --filter './' \
+      --filter './packages/cli' \
+      --offline \
+      --frozen-lockfile \
+      --ignore-scripts
     patchShebangs node_modules
     patchShebangs packages/*/node_modules
 
     runHook postConfigure
   '';
 
-  env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
-  env.OPENCODE_DISABLE_MODELS_FETCH = true;
-  env.OPENCODE_VERSION = finalAttrs.version;
-  env.OPENCODE_CHANNEL = "stable";
-
   buildPhase = ''
     runHook preBuild
 
-    cd ./packages/opencode
-    bun --bun ./script/build.ts --single --skip-install
-    bun --bun ./script/schema.ts config.json tui.json
-    substituteInPlace config.json \
-      --replace-fail "https://models.dev/model-schema.json" \
-                     "file://$out/share/model-schema.json"
+    cd ./packages/cli
+    bun --bun ./script/build.ts --single --skip-install --skip-ripgrep --skip-web-ui
+    bun --bun ./script/schema.ts cli.json
+    bun --bun ../schema/script/config-schema.ts config.json
 
     runHook postBuild
   '';
@@ -154,37 +158,49 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 dist/opencode-*/bin/opencode $out/bin/opencode
-    wrapProgram $out/bin/opencode \
-     --prefix PATH : ${
-       lib.makeBinPath (
-         [
-           ripgrep
-         ]
-         ++ lib.optionals stdenv.hostPlatform.isDarwin [
-           sysctl
-         ]
-       )
-     } \
-    --set OPENCODE_DISABLE_AUTOUPDATE true
+    install -Dm755 dist/cli-*/bin/opencode $out/bin/opencode
 
-    install -Dm644 ${models-dev.jsonschema} $out/share/model-schema.json
+    wrapArgs=(
+      --set OPENCODE_DISABLE_AUTOUPDATE true
+      --suffix PATH : ${lib.makeBinPath [ ripgrep ]}
+    )
+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+      wrapArgs+=(--prefix PATH : ${lib.makeBinPath [ sysctl ]})
+    ''}
+    ${lib.optionalString stdenv.hostPlatform.isLinux ''
+      wrapArgs+=(--prefix LD_LIBRARY_PATH : ${
+        lib.makeLibraryPath [
+          stdenv.cc.cc
+          wayland
+          # OpenTUI's audio engine enables only the ALSA and PulseAudio
+          # miniaudio backends on Linux, and both are loaded at runtime with
+          # dlopen. Without them the engine fails to initialise and every
+          # attention sound is silently dropped.
+          alsa-lib
+          libpulseaudio
+          # OpenTUI dlopens libxcb for its X11 clipboard fallback when the
+          # Wayland compositor does not expose a data-control protocol
+          # (e.g. GNOME/Mutter).
+          libxcb
+        ]
+      })
+    ''}
+
+    wrapProgram $out/bin/opencode "''${wrapArgs[@]}"
+
+    install -Dm644 cli.json $out/share/cli.json
     install -Dm644 config.json $out/share/config.json
-    install -Dm644 tui.json $out/share/tui.json
-    install -Dm644 ../web/public/theme.json $out/share/theme.json
+    install -Dm644 ../../services/site/public/v1/docs/theme.json $out/share/theme.json
 
     runHook postInstall
   '';
 
-  postInstall =
-    lib.optionalString stdenv.hostPlatform.isDarwin ''
-      codesign --force --sign - $out/bin/.opencode-wrapped
-    ''
-    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-      installShellCompletion --cmd opencode \
-        --bash <($out/bin/opencode completion) \
-        --zsh <(SHELL=/bin/zsh $out/bin/opencode completion)
-    '';
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd opencode \
+      --bash <($out/bin/opencode --completions bash) \
+      --zsh <($out/bin/opencode --completions zsh) \
+      --fish <($out/bin/opencode --completions fish)
+  '';
 
   dontStrip = true;
 
@@ -201,15 +217,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     jsonschema = {
+      cli = "${finalAttrs.finalPackage}/share/cli.json";
       config = "${finalAttrs.finalPackage}/share/config.json";
       theme = "${finalAttrs.finalPackage}/share/theme.json";
-      tui = "${finalAttrs.finalPackage}/share/tui.json";
     };
-    node_modules = node_modules finalAttrs;
     updateScript = nix-update-script {
       extraArgs = [
         "--subpackage"
-        "node_modules"
+        "bunDeps"
       ];
     };
   };
@@ -223,6 +238,8 @@ stdenv.mkDerivation (finalAttrs: {
       delafthi
       DuskyElf
       graham33
+      MishowHD
+      xiaoxiangmoe
     ];
     sourceProvenance = with lib.sourceTypes; [ fromSource ];
     platforms = [

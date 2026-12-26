@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  replaceVars,
   makeBinaryWrapper,
   nodejs,
   python3,
@@ -11,28 +12,32 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hedgedoc";
-  version = "1.12.0";
+  version = "1.12.3";
 
   src = fetchFromGitHub {
     owner = "hedgedoc";
     repo = "hedgedoc";
     tag = finalAttrs.version;
-    hash = "sha256-QYWDgQuSsMf8xElSK0MpthOMAB6EJXcxfOWcHrR4ODU=";
-  };
+    hash = "sha256-QeFhPGqjtOf0a+WNrAgYLteXFxZNxL8h9kNQ8bFaC30=";
 
-  patches = [
-    # Remove after upstream updates to Yarn 4.14
-    # https://github.com/hedgedoc/hedgedoc/blob/develop/package.json#L28
-    ./yarn-4.14-support.patch
-  ];
+    # Remove after https://github.com/hedgedoc/hedgedoc/commit/6e6536df1b7b8e1ad30a0929be5b851eef98029f is released
+    postFetch = ''
+      cd $out
+      patch -p1 < ${
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry_4.lockfileVersion;
+        })
+      }
+    '';
+  };
 
   # Generate this file with:
   # nix run nixpkgs#yarn-berry_4.yarn-berry-fetcher missing-hashes yarn.lock
   missingHashes = ./missing-hashes.json;
 
   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
-    inherit (finalAttrs) src missingHashes patches;
-    hash = "sha256-2qwTV9GRKnVIhK6dsSfis+JOTfjcdwW0RVdrJZa/uJc=";
+    inherit (finalAttrs) src missingHashes;
+    hash = "sha256-OQWk8nkQq4++SapiiXcrtUfsR3tcnxT0G8kHGXNX1RE=";
   };
 
   nativeBuildInputs = [
@@ -56,6 +61,11 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs bin/*
 
     runHook postBuild
+  '';
+
+  # Prune non-prod deps before install to save space
+  preInstall = ''
+    yarn workspaces focus -A --production
   '';
 
   installPhase = ''

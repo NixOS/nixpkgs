@@ -9,16 +9,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "thin-provisioning-tools";
-  version = "1.3.2";
+  version = "1.3.5";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jthornber";
     repo = "thin-provisioning-tools";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-hRGelBHFbyWHwV3fRecGXIEhoDzVQ+Rdj/VHGxcDH1k=";
+    hash = "sha256-t6zA8/+PqRdyVtC1CWLeNJUt967a6PfiqQd8jO2WJ/w=";
   };
 
-  strictDeps = true;
   depsBuildBuild = [
     pkg-config
     lvm2
@@ -32,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     udev
   ];
 
-  cargoHash = "sha256-y3uvPwLps8edzO9GtJ1CpB55kieclk06PjOYsYs64go=";
+  cargoHash = "sha256-YMsRoLrV46voqmH16kxE6LPkoRL5o+0fbcXioAvx55s=";
 
   passthru.tests = {
     inherit (nixosTests.lvm2) lvm-thinpool-linux-latest;

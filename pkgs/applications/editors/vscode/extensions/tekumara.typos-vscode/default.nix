@@ -14,15 +14,15 @@ let
     {
       x86_64-linux = {
         arch = "linux-x64";
-        hash = "sha256-3FE2tZtkDZttZlD7foqt1qgcb1w37mT0/RC30HYEvNA=";
+        hash = "sha256-5i15hQf4pTe8lQG3Fm0rBMVQ2+V+7ANlMTZ2A1UBbk8=";
       };
       aarch64-linux = {
         arch = "linux-arm64";
-        hash = "sha256-xxniWRtMkh3NE9OWJkR9xUARJTBnQkoTRlXrQa95K/k=";
+        hash = "sha256-qUcssiR0Tkz+l9LUKSQEH2wEKANRBL8WJFDn+FMmh2A=";
       };
       aarch64-darwin = {
         arch = "darwin-arm64";
-        hash = "sha256-/pj6HPuqvAYXrBVX/FoOZRDYL5xvdnM+PPM27/5+hxw=";
+        hash = "sha256-SY9DY4lr82jWoSVjjTczeAuYV5A5l5YfymcAN5bwyGE=";
       };
     }
     .${system} or (throw "Unsupported system: ${system}");
@@ -34,7 +34,7 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
     # Please update the corresponding binary (typos-lsp)
     # when updating this extension.
     # See pkgs/by-name/ty/typos-lsp/package.nix
-    version = "0.1.55";
+    version = "0.1.59";
     inherit (extInfo) hash arch;
   };
 

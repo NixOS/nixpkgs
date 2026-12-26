@@ -19,6 +19,7 @@
   fixDarwinDylibNames,
   fetchFromGitHub,
   psqlodbc,
+  duckdb-odbc,
 }:
 
 # Each of these ODBC drivers can be configured in your odbcinst.ini file using
@@ -42,14 +43,16 @@
     withLibiodbc = false;
   };
 
-  mariadb = stdenv.mkDerivation rec {
+  duckdb = duckdb-odbc;
+
+  mariadb = stdenv.mkDerivation (finalAttrs: {
     pname = "mariadb-connector-odbc";
     version = "3.2.6";
 
     src = fetchFromGitHub {
       owner = "mariadb-corporation";
       repo = "mariadb-connector-odbc";
-      rev = version;
+      tag = finalAttrs.version;
       hash = "sha256-FdnA3/xDxnk2910LCMPWQTcUUSYfUsnnZ3Hqj0uey5s=";
       # this driver only seems to build correctly when built against the mariadb-connect-c subrepo
       # (see https://github.com/NixOS/nixpkgs/issues/73258)
@@ -80,6 +83,8 @@
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [ libkrb5 ];
 
+    strictDeps = true;
+
     cmakeFlags = [
       "-DWITH_EXTERNAL_ZLIB=ON"
       "-DODBC_LIB_DIR=${lib.getLib unixodbc}/lib"
@@ -87,6 +92,9 @@
       "-DWITH_OPENSSL=ON"
       # on darwin this defaults to ON but we want to build against unixodbc
       "-DWITH_IODBC=OFF"
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      "-DKRB5_CONFIG=${lib.getDev libkrb5}/bin/krb5-config"
     ];
 
     buildFlags = if stdenv.hostPlatform.isDarwin then [ "maodbc" ] else null;
@@ -103,20 +111,22 @@
       driver = "lib/libmaodbc${stdenv.hostPlatform.extensions.sharedLibrary}";
     };
 
+    __structuredAttrs = true;
+
     meta = {
       description = "MariaDB ODBC database driver";
       homepage = "https://downloads.mariadb.org/connector-odbc/";
       license = lib.licenses.gpl2;
       platforms = lib.platforms.linux ++ lib.platforms.darwin;
     };
-  };
+  });
 
-  sqlite = stdenv.mkDerivation rec {
+  sqlite = stdenv.mkDerivation (finalAttrs: {
     pname = "sqlite-connector-odbc";
     version = "0.99991";
 
     src = fetchurl {
-      url = "http://www.ch-werner.de/sqliteodbc/sqliteodbc-${version}.tar.gz";
+      url = "http://www.ch-werner.de/sqliteodbc/sqliteodbc-${finalAttrs.version}.tar.gz";
       hash = "sha256-TZStuNPN4fqUoorrDfzHvnMUW8383z1eIlQ02zHcilw=";
     };
 
@@ -136,24 +146,29 @@
       libxml2
     ];
 
+    strictDeps = true;
+
     configureFlags = [
       "--with-odbc=${unixodbc}"
       "--with-sqlite3=${sqlite.dev}"
     ];
 
-    installTargets = [ "install-3" ];
+    enableParallelInstalling = false;
 
-    # move libraries to $out/lib where they're expected to be
-    postInstall = ''
+    # Will not be automatically created by the makefile
+    preInstall = ''
       mkdir -p "$out/lib"
-      mv "$out"/*.* "$out/lib"
     '';
+
+    installTargets = [ "install-3" ];
 
     # see the top of the file for an explanation
     passthru = {
       fancyName = "SQLite";
       driver = "lib/libsqlite3odbc.so";
     };
+
+    __structuredAttrs = true;
 
     meta = {
       description = "ODBC driver for SQLite";
@@ -163,7 +178,7 @@
       platforms = lib.platforms.unix;
       maintainers = [ ];
     };
-  };
+  });
 
   msodbcsql17 = stdenv.mkDerivation rec {
     pname = "msodbcsql17";
@@ -175,7 +190,7 @@
 
     src = fetchurl {
       url = "https://packages.microsoft.com/debian/10/prod/pool/main/m/msodbcsql17/msodbcsql${versionMajor}_${version}_amd64.deb";
-      sha256 = "0vwirnp56jibm3qf0kmi4jnz1w7xfhnsfr8imr0c9hg6av4sk3a6";
+      hash = "sha256-Ro2pyVbmwcRArhFlpy10/fDwrSSxTuDwqCtKU67NkW8=";
     };
 
     nativeBuildInputs = [
@@ -325,7 +340,7 @@
 
     src = fetchurl {
       url = "https://s3.amazonaws.com/redshift-downloads/drivers/odbc/${version}/AmazonRedshiftODBC-64-bit-${version}-1.x86_64.deb";
-      sha256 = "sha256-r5HvsZjB7+x+ClxtWoONkE1/NAbz90NbHfzxC6tf7jA=";
+      hash = "sha256-r5HvsZjB7+x+ClxtWoONkE1/NAbz90NbHfzxC6tf7jA=";
     };
 
     nativeBuildInputs = [ dpkg ];

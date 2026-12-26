@@ -59,7 +59,7 @@ let
     fn: yaml:
     pkgs.runCommand fn
       {
-        preferLocalBuilds = true;
+        preferLocalBuild = true;
       }
       ''
         cp ${format.generate fn yaml} $out
@@ -282,6 +282,14 @@ let
   componentsUsingInputDevices = [
     # Components that require access to input devices (/dev/input/*)
     "keyboard_remote"
+  ];
+  componentsUsingCecDevices = [
+    # Components that require access to cec devices (/dev/cec*)
+    "hdmi_cec"
+  ];
+  componentsWritingExecutableMemory = [
+    # Custom components, maintained manually
+    "localthings"
   ];
 in
 {
@@ -851,6 +859,8 @@ in
       optionals (useComponent "homekit") [ 5353 ]
     );
 
+    hardware.bluetooth.enable = mkIf (any useComponent componentsUsingBluetooth) true;
+
     # symlink the configuration to /etc/home-assistant
     environment.etc = mkMerge [
       (mkIf (cfg.config != null && !cfg.configWritable) {
@@ -1031,10 +1041,13 @@ in
             ]
             ++ optionals (any useComponent componentsUsingInputDevices) [
               "char-input rw"
+            ]
+            ++ optionals (any useComponent componentsUsingCecDevices) [
+              "char-cec rw"
             ];
           DevicePolicy = "closed";
           LockPersonality = true;
-          MemoryDenyWriteExecute = true;
+          MemoryDenyWriteExecute = !(any useComponent componentsWritingExecutableMemory);
           NoNewPrivileges = true;
           PrivateTmp = true;
           PrivateUsers = false; # prevents gaining capabilities in the host namespace
@@ -1082,6 +1095,9 @@ in
             ]
             ++ optionals (any useComponent componentsUsingInputDevices) [
               "input"
+            ]
+            ++ optionals (any useComponent componentsUsingCecDevices) [
+              "video"
             ];
           SystemCallArchitectures = "native";
           SystemCallFilter = [

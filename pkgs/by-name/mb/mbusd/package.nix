@@ -8,24 +8,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mbusd";
-  version = "0.5.2";
+  version = "0.5.4";
 
   src = fetchFromGitHub {
     owner = "3cky";
     repo = "mbusd";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-RQRSqlbPwBhw0SiNSP+euMVAwVBJo3lx0qB5gyWA+cM=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-P2o13Drs5X2kjYo0TtbzuUc85KtaECLPQR+lHnZzQP0=";
   };
 
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
-
-  postPatch = ''
-    substituteInPlace CMakeLists.txt \
-      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
-  '';
 
   meta = {
     description = "Modbus TCP to Modbus RTU (RS-232/485) gateway";

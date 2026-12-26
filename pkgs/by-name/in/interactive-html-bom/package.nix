@@ -8,21 +8,21 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "interactive-html-bom";
-  version = "2.11.2";
+  version = "2.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openscopeproject";
     repo = "InteractiveHtmlBom";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MNwQJAibnAAMvsoTWtFiIhM6TGVUs7B2w6sA4ruXFbc=";
+    hash = "sha256-Hl8k5QgOVenVVYZkwTSNgji+gZLXapXTf78VKYN0OpI=";
   };
 
   build-system = [ python3Packages.hatchling ];
 
   dependencies = [
     python3Packages.jsonschema
-    python3Packages.wxpython
+    python3Packages.wxpython_4_3
     python3Packages.kicad
   ];
 

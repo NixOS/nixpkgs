@@ -6,16 +6,17 @@
   tcl,
   makeWrapper,
   autoreconfHook,
+  bashNonInteractive,
   fetchpatch,
   replaceVars,
 }:
 
-tcl.mkTclDerivation rec {
+tcl.mkTclDerivation (finalAttrs: {
   pname = "expect";
   version = "5.45.4";
 
   src = fetchurl {
-    url = "mirror://sourceforge/expect/Expect/${version}/expect${version}.tar.gz";
+    url = "mirror://sourceforge/expect/Expect/${finalAttrs.version}/expect${finalAttrs.version}.tar.gz";
     hash = "sha256-Safag7C92fRtBKBN7sGcd2e7mjI+QMR4H4nK92C5LDQ=";
   };
 
@@ -38,6 +39,10 @@ tcl.mkTclDerivation rec {
     ./fix-darwin-bsd-clang16.patch
     # Remove some code which causes it to link against a file that does not exist at build time on native FreeBSD
     ./freebsd-unversioned.patch
+    # Backport of Darwin fixes from https://github.com/tcltk-depot/expect/pull/2.
+    ./backport-darwin-union-wait-fix.patch
+    # Fixes an incompatible pointer type error with Clang 22. The Tcl_ChannelType change was backported from Expect 6.
+    ./backport-tcl-channel-type-fix.patch
   ];
 
   postPatch = ''
@@ -49,7 +54,9 @@ tcl.mkTclDerivation rec {
     makeWrapper
   ];
 
-  strictDeps = true;
+  buildInputs = [
+    bashNonInteractive
+  ];
 
   env = {
     NIX_CFLAGS_COMPILE = toString (
@@ -64,7 +71,7 @@ tcl.mkTclDerivation rec {
 
   postInstall = ''
     tclWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ tcl ]})
-    ${lib.optionalString stdenv.hostPlatform.isDarwin "tclWrapperArgs+=(--prefix DYLD_LIBRARY_PATH : $out/lib/expect${version})"}
+    ${lib.optionalString stdenv.hostPlatform.isDarwin "tclWrapperArgs+=(--prefix DYLD_LIBRARY_PATH : $out/lib/expect${finalAttrs.version})"}
   '';
 
   tclRequiresCheck = [ "Expect" ];
@@ -83,4 +90,4 @@ tcl.mkTclDerivation rec {
     maintainers = with lib.maintainers; [ fgaz ];
     broken = tcl.isTcl9;
   };
-}
+})

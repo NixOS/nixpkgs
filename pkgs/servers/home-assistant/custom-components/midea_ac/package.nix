@@ -10,13 +10,13 @@
 buildHomeAssistantComponent rec {
   owner = "mill1000";
   domain = "midea_ac";
-  version = "2026.8.2";
+  version = "2026.11.0";
 
   src = fetchFromGitHub {
     owner = "mill1000";
     repo = "midea-ac-py";
     tag = version;
-    hash = "sha256-FFSp89d1NDtKmVgt9fI3fFWPL0Xm9h1Kqxl8Rvof6R8=";
+    hash = "sha256-R+BFZSAuY6BWvIqvaPKqC4qWHwlkGXHbzbVoWO4pPrE=";
   };
 
   dependencies = [ msmart-ng ];

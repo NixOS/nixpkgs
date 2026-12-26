@@ -1,27 +1,31 @@
 {
   lib,
-  async-timeout,
   buildPythonPackage,
   fetchPypi,
   hatchling,
+  psutil,
+  pytest-asyncio,
+  pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "aiopulse";
-  version = "0.4.7";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-DM/zDFoTYgaW+o2YYv4bDAja5iwabIBfFJ7Yep4Fywc=";
+    inherit (finalAttrs) pname version;
+    hash = "sha256-sFgPMpQqND16c2imrvqP5DMvKZPFuurLAVSGWm2b+z4=";
   };
 
   build-system = [ hatchling ];
 
-  dependencies = [ async-timeout ];
+  dependencies = [ psutil ];
 
-  # Tests are not present
-  doCheck = false;
+  nativeCheckInputs = [
+    pytest-asyncio
+    pytestCheckHook
+  ];
 
   pythonImportsCheck = [ "aiopulse" ];
 
@@ -34,8 +38,8 @@ buildPythonPackage rec {
       binary protocol to issues commands to the Pulse Hub.
     '';
     homepage = "https://github.com/atmurray/aiopulse";
-    changelog = "https://github.com/atmurray/aiopulse/releases/tag/v${version}";
+    changelog = "https://github.com/atmurray/aiopulse/releases/tag/${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})

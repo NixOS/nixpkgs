@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git
   preBuild = ''
-    ldflags+=" -X github.com/codecrafters-io/cli/internal/utils.Commit=$(cat COMMIT)"
+    ldflags+=("-X github.com/codecrafters-io/cli/internal/utils.Commit=$(cat COMMIT)")
   '';
 
   # We need to disable tests because the tests for respecting .gitignore
@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
   doCheck = false;
 
   nativeBuildInputs = [ git ];
+
+  __structuredAttrs = true;
 
   meta = {
     description = "CodeCrafters CLI to run tests";

@@ -15,13 +15,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "fulcio";
-  version = "1.8.8";
+  version = "1.10.2";
 
   src = fetchFromGitHub {
     owner = "sigstore";
     repo = "fulcio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MKXJAk4N6Q/VM7/8Ri08rfrxHRw5FvOoreFrMp2SoE0=";
+    hash = "sha256-r+TwcpM0LxUrrPC9tLi3vKYbTx98si1kdHLe0qqz24w=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
       find "$out" -name .git -print0 | xargs -0 rm -rf
     '';
   };
-  vendorHash = "sha256-Bpu6PR3i+Sq5tZhCPLYi4rECwZ/QiN3Wls7U+8f6fBU=";
+  vendorHash = "sha256-sOATArP05dUuuKGLZv21TRahTuzYBLJhD82huOw0Fso=";
 
   nativeBuildInputs = [ installShellFiles ];
 
@@ -48,9 +48,11 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git and source
   preBuild = ''
-    ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
-    ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)")
+    ldflags+=("-X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)")
   '';
+
+  __darwinAllowLocalNetworking = true;
 
   preCheck = ''
     # test all paths
@@ -81,6 +83,8 @@ buildGoModule (finalAttrs: {
     command = "fulcio version";
     version = "v${finalAttrs.version}";
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/sigstore/fulcio";

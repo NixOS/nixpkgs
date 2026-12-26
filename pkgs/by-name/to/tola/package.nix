@@ -1,44 +1,66 @@
 {
   lib,
+  stdenv,
   rustPlatform,
   fetchFromGitHub,
   cmake,
   pkg-config,
-  openssl,
+  aws-lc,
+  cacert,
+  libgit2,
+  sqlite,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
   pname = "tola";
-  version = "0.7.1";
+  version = "0.8.3";
 
   src = fetchFromGitHub {
     owner = "tola-rs";
     repo = "tola-ssg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zgPKsIRXp5na2d0X7j5+9xJBGFSlvIKIRmzVVo/dcLk=";
+    hash = "sha256-qd0OlY7GK0aONzF7e+nVZBBw7u6W1z+g//VwsaJEMbw=";
   };
 
   nativeBuildInputs = [
     pkg-config
     cmake
-  ];
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin rustPlatform.bindgenHook;
 
   buildInputs = [
-    openssl
+    aws-lc
+    libgit2
+    sqlite
   ];
 
-  cargoHash = "sha256-3Y7+UJD2QyNs+GjijvOAyTQ9ZP7lRf/MpaWThN2/e5s=";
+  cargoHash = "sha256-MNkfhiQf9Rt9kTkwxjmPCgnjMizuztn4Gf/Y6qQK9tE=";
 
-  # There are not any tests in source project.
-  doCheck = false;
+  # Tests bind localhost TCP listeners on macOS.
+  __darwinAllowLocalNetworking = true;
+
+  # In the Darwin sandbox, FSEvents is not available.  Therefore, we only turn on tests that
+  # require it if we are not on the Darwin platform.
+  checkFeatures = lib.optional (!stdenv.hostPlatform.isDarwin) "fsevents-tests";
+
+  # `reqwest` needs a CA bundle even for localhost tests.
+  nativeCheckInputs = [
+    cacert
+  ];
+
+  cargoTestFlags = [ "--workspace" ];
 
   meta = {
-    description = "A static site generator for typst-based blog, written in Rust";
-    homepage = "https://github.com/tola-rs/tola-ssg";
+    description = "Typst-based static site generator";
+    homepage = "https://tola.build";
     license = lib.licenses.mit;
+    mainProgram = "tola";
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     maintainers = with lib.maintainers; [
+      kawayww
       matthiasbeyer
+      jthulhu
     ];
   };
 })

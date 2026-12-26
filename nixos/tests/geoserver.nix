@@ -71,7 +71,7 @@ in
       service_name = "geoserver"
       try:
         print(f"Launching service {service_name}...")
-        machine.execute(f"systemctl start {service_name} > tee {log_file} 2>&1")
+        machine.succeed(f"systemctl start {service_name}")
         machine.wait_until_succeeds(f"{CURL_CMD} {BASE_URL_SERVICE} 2>&1", timeout=60)
         yield
       finally:

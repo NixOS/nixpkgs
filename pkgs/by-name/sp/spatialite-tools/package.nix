@@ -9,7 +9,7 @@
   librttopo,
   libspatialite,
   libxml2,
-  libz,
+  zlib,
   minizip,
   proj,
   readosm,
@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
     librttopo
     libspatialite
     libxml2
-    libz
+    zlib
     minizip
     proj
     readosm

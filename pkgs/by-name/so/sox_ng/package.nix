@@ -15,7 +15,7 @@
   flac,
   enableFFTW ? true,
   fftw,
-  enableLadspa ? true,
+  enableLadspa ? stdenv.hostPlatform.isLinux,
   ladspa-sdk,
   enableLame ? config.sox.enableLame or false,
   lame,
@@ -44,17 +44,18 @@
   twolame,
   enableWavpack ? true,
   wavpack,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sox";
-  version = "14.7.1.2";
+  version = "14.9.0.1";
 
   src = fetchFromCodeberg {
     owner = "sox_ng";
     repo = "sox_ng";
     tag = "sox_ng-${finalAttrs.version}";
-    hash = "sha256-yIebX0a/fbpr/NMgiK+gjDPNValf3gITpxDSJAc6eAw=";
+    hash = "sha256-E7OkpCMz8O8tTwXYhWG978qpeyPcr9oom/MZqGZDbFM=";
   };
 
   strictDeps = true;
@@ -104,11 +105,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Another Swiss Army Knife of sound processing utilities";
     homepage = "https://codeberg.org/sox_ng/sox_ng";
     maintainers = with lib.maintainers; [ fpletz ];
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix;
+    mainProgram = "sox";
   };
 })

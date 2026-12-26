@@ -9,13 +9,13 @@
 
 resholve.mkDerivation (finalAttrs: {
   pname = "nix-direnv";
-  version = "3.2.0";
+  version = "4.0.0";
 
   src = fetchFromGitHub {
     owner = "nix-community";
     repo = "nix-direnv";
     tag = finalAttrs.version;
-    hash = "sha256-dNJeSRuuqA2avtLpTse7mTTmnYdVnC5BxRsofuLXiqE=";
+    hash = "sha256-ERJUdGOXMI1LWmmEzhENoB98qaOlGB2BgHo/Mzd3/1s=";
   };
 
   installPhase = ''

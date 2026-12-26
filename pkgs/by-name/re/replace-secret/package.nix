@@ -6,15 +6,27 @@
 
 stdenv.mkDerivation {
   name = "replace-secret";
-  buildInputs = [ python3 ];
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
   dontUnpack = true;
+
+  buildInputs = [ python3 ];
+
   installPhase = ''
     runHook preInstall
+
     install -D ${./replace-secret.py} $out/bin/replace-secret
-    patchShebangs $out
+
     runHook postInstall
   '';
+
+  doInstallCheck = true;
+
   installCheckPhase = ''
+    runHook preInstallCheck
+
     install -m 0600 ${./test/input_file} long_test
     $out/bin/replace-secret "replace this" ${./test/passwd} long_test
     $out/bin/replace-secret "and this" ${./test/rsa} long_test
@@ -24,6 +36,8 @@ stdenv.mkDerivation {
     $out/bin/replace-secret "replace this" <(echo "a") short_test
     $out/bin/replace-secret "and this" <(echo "b") short_test
     diff ${./test/expected_short_output} short_test
+
+    runHook postInstallCheck
   '';
   meta = {
     platforms = lib.platforms.all;

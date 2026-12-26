@@ -150,13 +150,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fish";
-  version = "4.8.1";
+  version = "4.10.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "fish-shell";
     repo = "fish-shell";
     tag = finalAttrs.version;
-    hash = "sha256-i9Ng9RYqlMGRShu2sDSXCZ6KD7n7A0TKzLdyatXjBmY=";
+    hash = "sha256-26AMK8v+Bho8Ec+LYKEJ9rtbpoPQt8hxQH4B2V8mteA=";
   };
 
   env = {
@@ -169,7 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src patches;
-    hash = "sha256-ikHv1WP38ClHGZy3StiyGS+lDHOjBT8ohJ/HdJwtYgw=";
+    hash = "sha256-WkzvzkZ5FcxbXwu8vyoTvDT+Kh/s1PKml5uswQ04rKk=";
   };
 
   patches = [
@@ -197,7 +198,11 @@ stdenv.mkDerivation (finalAttrs: {
   # Fix FHS paths in tests
   postPatch = ''
     substituteInPlace src/highlight/highlight.rs \
-      --replace-fail '/usr/bin/e' '${coreutils}/bin/e'
+      --replace-fail '/usr/bin/e' '${coreutils}/bin/e' \
+      --replace-fail '"/bin/cat"' '"${coreutils}/bin/cat"' \
+      --replace-fail 'let local_mode = EnvSetMode::new_at_early_startup(EnvMode::LOCAL);' \
+                     'let local_mode = EnvSetMode::new_at_early_startup(EnvMode::LOCAL);
+                vars.set_one(L!("PATH"), local_mode, L!("${coreutils}/bin").to_owned());'
 
     substituteInPlace src/highlight/file_tester.rs \
       --replace-fail '/usr' '/'
@@ -254,14 +259,16 @@ stdenv.mkDerivation (finalAttrs: {
     EOF
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
+    # Trailing space in 'awk ' to avoid matching store paths that coincidentally
+    # contain the string 'awk'. (Yes, this has happened before!)
     for cur in share/functions/*.fish; do
       substituteInPlace "$cur" \
         --replace-quiet '/usr/bin/getent' '${lib.getExe getent}' \
-        --replace-quiet 'awk' '${lib.getExe' gawk "awk"}'
+        --replace-quiet 'awk ' '${lib.getExe' gawk "awk"} '
     done
     for cur in share/completions/*.fish; do
       substituteInPlace "$cur" \
-        --replace-quiet 'awk' '${lib.getExe' gawk "awk"}'
+        --replace-quiet 'awk ' '${lib.getExe' gawk "awk"} '
     done
   ''
   + ''
@@ -392,6 +399,7 @@ stdenv.mkDerivation (finalAttrs: {
       lonerOrz
     ];
     mainProgram = "fish";
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "fishshell" finalAttrs.version;
   };
 
   passthru = {

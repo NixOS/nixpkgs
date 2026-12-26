@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubelogin";
-  version = "1.36.3";
+  version = "1.36.5";
 
   src = fetchFromGitHub {
     owner = "int128";
     repo = "kubelogin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VgsUQcFUbtZSZuar7K/ErJRsJZ0GvyIEixGGhF+hLnY=";
+    hash = "sha256-51OQgZcwF7urlKS2RMihTlSSUGgrGxSIcBTF/esZTEo=";
   };
 
   subPackages = [ "." ];
@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
     "-X main.version=v${finalAttrs.version}"
   ];
 
-  vendorHash = "sha256-29D31EKO2Y6TXj607Tf3O5dGBHyrMyXoC5tWEKqvbbA=";
+  vendorHash = "sha256-gXQ63DExnVwcQDaC3jZOHasmbkD8Vkb6w4hW7zQMU+Q=";
 
   # test all packages
   preCheck = ''

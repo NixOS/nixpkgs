@@ -24,15 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "jupyter-collaboration";
-  version = "5.0.0";
+  version = "5.0.4";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jupyterlab";
     repo = "jupyter-collaboration";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Gho8ndF8SU1AWJUlcuw2a/kHD2zu7vH/z4QV8drDrP0=";
+    hash = "sha256-RsMYPaozu4WEhQq9m6afqsXWxrwfaMDe87tly2d4cMo=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/projects/jupyter-collaboration";

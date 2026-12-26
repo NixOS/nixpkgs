@@ -42,6 +42,7 @@
   xapian,
   gpgme,
   util-linux,
+  readline,
   tzdata,
   icu,
   libffi,
@@ -58,6 +59,7 @@
   pcre2,
   gecode_3,
   curl,
+  cacert,
   libsodium,
   snappy,
   libossp_uuid,
@@ -125,6 +127,8 @@
   imlib2,
   autoSignDarwinBinariesHook,
   systemd,
+  bashNonInteractive,
+  gnumake,
 }@args:
 
 let
@@ -142,6 +146,14 @@ in
     meta.mainProgram = "zentest";
   };
 
+  algoliasearch = attrs: {
+    postInstall = ''
+      installPath=$(cat $out/nix-support/gem-meta/install-path)
+      rm $installPath/resources/ca-bundle.crt
+      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/resources/ca-bundle.crt
+    '';
+  };
+
   atk = attrs: {
     dependencies = attrs.dependencies ++ [ "gobject-introspection" ];
     nativeBuildInputs = [
@@ -155,6 +167,14 @@ in
       wrapGAppsHook3
       atk
     ];
+  };
+
+  atomos = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  benchmark = attrs: {
+    buildInputs = [ bashNonInteractive ];
   };
 
   bundler =
@@ -199,9 +219,23 @@ in
     ];
   };
 
+  certified = attrs: {
+    postInstall = ''
+      installPath=$(cat $out/nix-support/gem-meta/install-path)
+      rm $installPath/certs/ca-bundle.crt
+      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/certs/ca-bundle.crt
+    '';
+  };
+
+  cf-uaac = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   charlock_holmes = attrs: {
-    buildInputs = [
+    nativeBuildInputs = [
       which
+    ];
+    buildInputs = [
       icu
       zlib
     ];
@@ -245,12 +279,21 @@ in
   };
 
   curb = attrs: {
-    buildInputs = [ curl ];
+    dontBuild = false;
+    # Fixes reproducibility
+    postPatch = ''
+      sed -i '/flush_constant_checks/a $defs.uniq!;$defs.sort!' ext/extconf.rb
+    '';
+    nativeBuildInputs = [ curl ];
   };
 
   curses = attrs: {
     dontBuild = false;
-    buildInputs = [ ncurses ];
+    buildInputs = [
+      gnumake # for patching shebang of debian/rules
+      bashNonInteractive
+      ncurses
+    ];
     patches = lib.optionals (lib.versionOlder attrs.version "1.4.5") [
       # Fixes incompatible function pointer type error with clang 16. Fixed in 1.4.5 and newer.
       # Upstream issue: https://github.com/ruby/curses/issues/85
@@ -262,6 +305,9 @@ in
   };
 
   dep-selector-libgecode = attrs: {
+    buildInputs = [
+      bashNonInteractive
+    ];
     env = attrs.env or { } // {
       USE_SYSTEM_GECODE = true;
     };
@@ -286,11 +332,23 @@ in
     ];
   };
 
+  erb = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   ethon = attrs: {
     dontBuild = false;
     postPatch = ''
       substituteInPlace lib/ethon/curls/settings.rb \
         --replace "libcurl" "${curl.out}/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary}"
+    '';
+  };
+
+  excon = attrs: {
+    postInstall = ''
+      installPath=$(cat $out/nix-support/gem-meta/install-path)
+      rm $installPath/data/cacert.pem
+      ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/data/cacert.pem
     '';
   };
 
@@ -303,12 +361,19 @@ in
 
   fog-dnsimple =
     attrs:
-    lib.optionalAttrs (lib.versionOlder attrs.version "1.0.1") {
+    {
+      buildInputs = [ bashNonInteractive ];
+    }
+    // lib.optionalAttrs (lib.versionOlder attrs.version "1.0.1") {
       postInstall = ''
         cd $(cat $out/nix-support/gem-meta/install-path)
         rm {$out/bin,bin,../../bin}/{setup,console}
       '';
     };
+
+  fourflusher = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
 
   redis-rack = attrs: {
     dontBuild = false;
@@ -371,7 +436,10 @@ in
 
   ffi = attrs: {
     nativeBuildInputs = [ pkg-config ];
-    buildInputs = [ libffi ];
+    buildInputs = [
+      bashNonInteractive
+      libffi
+    ];
   };
 
   fiddle = attrs: {
@@ -408,7 +476,10 @@ in
   };
 
   gpgme = attrs: {
-    buildInputs = [ gpgme ];
+    buildInputs = [
+      bashNonInteractive
+      gpgme
+    ];
     nativeBuildInputs = [ pkg-config ];
     buildFlags = [ "--use-system-libraries" ];
   };
@@ -420,6 +491,7 @@ in
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [ DarwinTools ];
     buildInputs = [
+      bashNonInteractive
       glib
       libsysprof-capture
       pcre2
@@ -431,7 +503,14 @@ in
     ];
   };
 
-  gitlab-markup = attrs: { meta.priority = 1; };
+  github-pages-health-check = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  gitlab-markup = attrs: {
+    buildInputs = [ bashNonInteractive ];
+    meta.priority = 1;
+  };
 
   gitlab-pg_query =
     attrs:
@@ -566,9 +645,7 @@ in
     ]
     ++ lib.optional stdenv.hostPlatform.isDarwin cctools
     ++ lib.optional (
-      lib.versionAtLeast attrs.version "1.53.0"
-      && stdenv.hostPlatform.isDarwin
-      && stdenv.hostPlatform.isAarch64
+      lib.versionAtLeast attrs.version "1.53.0" && stdenv.hostPlatform.isDarwin
     ) autoSignDarwinBinariesHook;
     buildInputs = [ openssl ];
     hardeningDisable = [ "format" ];
@@ -615,6 +692,14 @@ in
     '';
   };
 
+  haml = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  highline = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   hiredis-client = attrs: {
     buildInputs = [
       openssl
@@ -633,6 +718,16 @@ in
     ];
   };
 
+  httpclient = attrs: {
+    postInstall = ''
+      installPath=$(cat $out/nix-support/gem-meta/install-path)
+      for f in cacert.pem cacert1024.pem; do
+        rm $installPath/lib/httpclient/$f
+        ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/lib/httpclient/$f
+      done
+    '';
+  };
+
   iconv = attrs: {
     buildFlags = lib.optionals stdenv.hostPlatform.isDarwin [
       "--with-iconv-dir=${lib.getLib libiconv}"
@@ -645,6 +740,10 @@ in
     buildInputs = [ libidn ];
   };
 
+  jbuilder = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   # disable bundle install as it can't install anything in addition to what is
   # specified in pkgs/applications/misc/jekyll/Gemfile anyway. Also do chmod_R
   # to compensate for read-only files in site_template in nix store.
@@ -655,6 +754,38 @@ in
           -e 's@Exec.run("bundle", "install"@Exec.run("true"@' \
           -e 's@FileUtils.cp_r site_template + "/.", path@FileUtils.cp_r site_template + "/.", path; FileUtils.chmod_R "u+w", path@'
     '';
+  };
+
+  jekyll-commonmark-ghpages = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  jekyll-favicon = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  jekyll-gist = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  jekyll-paginate = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  jekyll-redirect-from = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  jekyll-seo-tag = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  jekyll-sitemap = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  jekyll-spaceship = attrs: {
+    buildInputs = [ bashNonInteractive ];
   };
 
   execjs = attrs: {
@@ -748,10 +879,22 @@ in
     ];
   };
 
+  mercenary = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   metasploit-framework = attrs: {
     preInstall = ''
       export HOME=$TMPDIR
     '';
+  };
+
+  mini_mime = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  mini_portile2 = attrs: {
+    buildInputs = [ bashNonInteractive ];
   };
 
   mysql = attrs: {
@@ -763,12 +906,29 @@ in
   };
 
   mysql2 = attrs: {
-    buildInputs = [
+    nativeBuildInputs = [
       libmysqlclient
+    ];
+    buildInputs = [
       zlib
       openssl
     ];
   };
+
+  nanaimo = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  # nap 1.2.0 dropped its bundled cacert.pem and uses the system CA store
+  nap =
+    attrs:
+    lib.optionalAttrs (lib.versionOlder attrs.version "1.2.0") {
+      postInstall = ''
+        installPath=$(cat $out/nix-support/gem-meta/install-path)
+        rm $installPath/support/cacert.pem
+        ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $installPath/support/cacert.pem
+      '';
+    };
 
   ncursesw = attrs: {
     buildInputs = [ ncurses ];
@@ -776,6 +936,10 @@ in
       "--with-cflags=-I${ncurses.dev}/include"
       "--with-ldflags=-L${ncurses.out}/lib"
     ];
+  };
+
+  net-protocol = attrs: {
+    buildInputs = [ bashNonInteractive ];
   };
 
   nokogiri =
@@ -809,6 +973,10 @@ in
       }
     );
 
+  observer = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   openssl =
     attrs:
     # https://github.com/ruby/openssl/issues/369
@@ -828,8 +996,12 @@ in
     '';
   };
 
+  ostruct = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   ovirt-engine-sdk = attrs: {
-    buildInputs = [
+    nativeBuildInputs = [
       curl
       libxml2
     ];
@@ -870,6 +1042,7 @@ in
   };
 
   patron = attrs: {
+    strictDeps = true; # order of libraries changes when this is enabled
     buildInputs = [ curl ];
   };
 
@@ -901,12 +1074,19 @@ in
     nativeBuildInputs = [ pkg-config ];
   };
 
+  prettyprint = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   psych = attrs: {
     buildInputs = [ libyaml ];
   };
 
   puma = attrs: {
-    buildInputs = [ openssl ];
+    buildInputs = [
+      bashNonInteractive
+      openssl
+    ];
   };
 
   "pygments.rb" = attrs: {
@@ -918,6 +1098,7 @@ in
   };
 
   railties = attrs: {
+    buildInputs = [ bashNonInteractive ];
     meta.mainProgram = "rails";
   };
 
@@ -962,6 +1143,10 @@ in
     ];
   };
 
+  readline-ext = attrs: {
+    buildInputs = [ readline ];
+  };
+
   rest-client = attrs: {
     meta.mainProgram = "restclient";
   };
@@ -969,8 +1154,8 @@ in
   rmagick = attrs: {
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [
+      bashNonInteractive
       imagemagick
-      which
     ];
   };
 
@@ -1043,6 +1228,33 @@ in
     ];
     dontUseCmakeConfigure = true;
     buildFlags = [ "--with-ssh" ];
+    # fix reproducibility and reduce closure size:
+    # the build directory of the vendored libgit2 contains (unreproducible) logs and other junk
+    postInstall = ''
+      rm -r $out/lib/ruby/gems/*/gems/rugged-*/vendor/libgit2/build
+    '';
+  };
+
+  rbtrace =
+    attrs:
+    # unpack the vendored msgpack so the gnu-config hook can refresh its old config.{guess,sub}
+    lib.optionalAttrs (stdenv.hostPlatform.isRiscV64 || stdenv.hostPlatform.isLoongArch64) {
+      dontBuild = false;
+      postPatch = ''
+        tar -xzf ext/src/msgpack-1.1.0.tar.gz -C ext/src
+      '';
+      preConfigure = ''
+        tar -czf ext/src/msgpack-1.1.0.tar.gz -C ext/src msgpack-1.1.0
+        rm -r ext/src/msgpack-1.1.0
+      '';
+    };
+
+  safe_yaml = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  sass = attrs: {
+    buildInputs = [ bashNonInteractive ];
   };
 
   sassc = attrs: {
@@ -1064,7 +1276,13 @@ in
       substituteInPlace ext/sass/Rakefile \
         --replace \'dart-sass/sass\' \'${dart-sass}/bin/sass\' \
         --replace ' => %w[dart-sass]' ""
+
+      sed -i "/^file File.absolute_path('cli.rb', ARCHDIR)/a\\  mkdir_p ARCHDIR" ext/sass/Rakefile
     '';
+  };
+
+  sawyer = attrs: {
+    buildInputs = [ bashNonInteractive ];
   };
 
   scrypt =
@@ -1084,8 +1302,15 @@ in
     buildInputs = [ libpq ];
   };
 
+  singleton = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   snappy = attrs: {
-    buildInputs = [ args.snappy ];
+    buildInputs = [
+      bashNonInteractive
+      args.snappy
+    ];
   };
 
   sqlite3 =
@@ -1110,6 +1335,14 @@ in
         ];
       };
 
+  standard = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
+  syntax_tree-rbs = attrs: {
+    buildInputs = [ bashNonInteractive ];
+  };
+
   rb-readline = attrs: {
     dontBuild = false;
     postPatch = ''
@@ -1131,7 +1364,14 @@ in
       pkg-config
       openssl
     ];
-    buildInputs = [ freetds ];
+    buildInputs = [
+      bashNonInteractive
+      freetds
+    ];
+  };
+
+  track_open_instances = attrs: {
+    buildInputs = [ bashNonInteractive ];
   };
 
   treetop = attrs: {
@@ -1140,6 +1380,10 @@ in
 
   trilogy = attrs: {
     buildInputs = [ openssl ];
+  };
+
+  tsort = attrs: {
+    buildInputs = [ bashNonInteractive ];
   };
 
   typhoeus = attrs: {
@@ -1165,8 +1409,10 @@ in
     };
 
   uuid4r = attrs: {
-    buildInputs = [
+    nativeBuildInputs = [
       which
+    ];
+    buildInputs = [
       libossp_uuid
     ];
   };
@@ -1200,6 +1446,11 @@ in
   };
 
   zookeeper = attrs: {
-    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
+    buildInputs = [
+      bashNonInteractive
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ];
+    # avoid failing on strchr discarding const
+    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=discarded-qualifiers";
   };
 }

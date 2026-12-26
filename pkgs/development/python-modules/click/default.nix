@@ -1,9 +1,14 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
-  importlib-metadata,
   pytestCheckHook,
+  sphinxHook,
+  pallets-sphinx-themes,
+  sphinxcontrib-log-cabinet,
+  sphinx-tabs,
+  myst-parser,
 
   # large-rebuild downstream dependencies and applications
   flask,
@@ -11,22 +16,22 @@
   magic-wormhole,
   mitmproxy,
   typer,
-  flit-core,
+  flit-core_3,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "click";
-  version = "8.3.3";
+  version = "8.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pallets";
     repo = "click";
-    tag = version;
-    hash = "sha256-LcnAI4hyiuaJ4qnFnbAR5Cft/yvW5tAIjY6qc6K/Nrw=";
+    tag = finalAttrs.version;
+    hash = "sha256-dG59ZMxp+jV0CT10mZaX4p8lWR7WmIn5WyrBkEnIj4I=";
   };
 
-  build-system = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
@@ -42,6 +47,25 @@ buildPythonPackage rec {
     "test_file_surrogates"
   ];
 
+  # Separate derivation; `myst-parser` indirectly depends on `click`
+  passthru.doc = stdenv.mkDerivation {
+    inherit (finalAttrs) src meta;
+    name = "${finalAttrs.finalPackage.name}-doc";
+
+    nativeBuildInputs = [
+      sphinxHook
+      pallets-sphinx-themes
+      sphinxcontrib-log-cabinet
+      sphinx-tabs
+      myst-parser
+      finalAttrs.finalPackage
+    ];
+
+    postInstallSphinx = ''
+      mv $out/share/doc/${finalAttrs.finalPackage.name}-doc $out/share/doc/${finalAttrs.finalPackage.name}
+    '';
+  };
+
   passthru.tests = {
     inherit
       black
@@ -53,7 +77,9 @@ buildPythonPackage rec {
   };
 
   meta = {
-    changelog = "https://github.com/pallets/click/blob/${src.tag}/CHANGES.rst";
+    changelog = "https://click.palletsprojects.com/en/stable/changes/#version-${
+      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
+    }";
     homepage = "https://click.palletsprojects.com/";
     description = "Create beautiful command line interfaces in Python";
     longDescription = ''
@@ -63,4 +89,4 @@ buildPythonPackage rec {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ nickcao ];
   };
-}
+})

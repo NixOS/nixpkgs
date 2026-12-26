@@ -4,6 +4,7 @@
   alsa-lib,
   cmake,
   fetchFromGitHub,
+  fetchpatch,
   gtkmm3,
   libGLX,
   libx11,
@@ -44,6 +45,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./glslang-include-cstdint.patch
+    (fetchpatch {
+      name = "CVE-2026-39199.patch";
+      url = "https://github.com/snes9xgit/snes9x/commit/96b366100172723f6314c40e237b370f4f7b59f4.patch";
+      hash = "sha256-oYj0vqAeChlXNnuQOAmrg7x9SU0qH18r7+1wLe981oc=";
+    })
+    (fetchpatch {
+      name = "CVE-2026-134856.patch";
+      url = "https://github.com/snes9xgit/snes9x/commit/9a7ccd07e162f724ad36fff54b3dc44b23f3fc8b.patch";
+      hash = "sha256-jVcJRGE4bWLmUAf/7LP0UdypgJ6kcSxfjc4PTeYJ0nw=";
+    })
   ];
 
   nativeBuildInputs = [
@@ -94,6 +105,11 @@ stdenv.mkDerivation (finalAttrs: {
     ];
 
   postPatch = lib.optionalString withGtk ''
+    # Give jma SYSTEM_ZIP so it includes the system minizip headers.
+    substituteInPlace gtk/CMakeLists.txt \
+      --replace-fail 'target_include_directories(jma PRIVATE' 'target_compile_definitions(jma PRIVATE ''${DEFINES})
+    target_include_directories(jma PRIVATE'
+
     # Please remove after snes9x > 1.63.  Fixed by upstream:
     # https://github.com/snes9xgit/snes9x/commit/a4b4b98fffbde417ad550480021db89f18f11a5d.patch
     substituteInPlace external/SPIRV-Cross/CMakeLists.txt \
@@ -144,7 +160,6 @@ stdenv.mkDerivation (finalAttrs: {
       maintainers = with lib.maintainers; [
         qknight
         thiagokokada
-        sugar700
       ];
       platforms = lib.platforms.unix;
       broken = (withGtk && stdenv.hostPlatform.isDarwin);

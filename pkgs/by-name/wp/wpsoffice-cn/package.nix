@@ -21,6 +21,7 @@
   unixodbc,
   libmysqlclient,
   libsForQt5,
+  libva,
   libxv,
   libxtst,
   libxdamage,
@@ -133,6 +134,8 @@ else
 
     nativeBuildInputs = [ autoPatchelfHook ];
 
+    autoPatchelfIgnoreMissingDeps = [ "libksailite.so" ];
+
     buildInputs = [
       alsa-lib
       libjpeg
@@ -145,6 +148,7 @@ else
       libusb1
       unixodbc
       libsForQt5.qtbase
+      libva
       libxdamage
       libxtst
       libxv
@@ -185,10 +189,13 @@ else
           --replace-fail /opt/kingsoft/wps-office $out/opt/kingsoft/wps-office
       done
 
-      for i in $out/share/applications/*; do
-        substituteInPlace $i \
+      for i in et wps wpp pdf prometheus; do
+        substituteInPlace $out/share/applications/wps-office-"$i".desktop \
           --replace-fail /usr/bin/ ""
       done
+
+      substituteInPlace $out/share/applications/wps-office-diagnostictool.desktop \
+        --replace-fail /opt/kingsoft/wps-office $out/opt/kingsoft/wps-office
 
       runHook postInstall
     '';

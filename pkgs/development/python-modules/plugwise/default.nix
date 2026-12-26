@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "plugwise";
-  version = "1.14.6";
+  version = "1.17.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "plugwise";
     repo = "python-plugwise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qWiHlCP7S2JNDGKNDaqH/zvNyY+wldOG+fls2YvBDLY=";
+    hash = "sha256-WVL0vufpOeOYVmOYFjE6iZbcBX+sr+7fq8mMr2C4boI=";
   };
 
   postPatch = ''

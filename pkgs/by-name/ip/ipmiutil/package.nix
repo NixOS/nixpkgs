@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   fetchurl,
   openssl,
 }:
@@ -14,7 +15,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-N/m8jmsYwRVeTV6jjIe4OQi3rMekT7xeOvST8m74t2c=";
   };
 
-  buildInputs = [ openssl ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    openssl # Version check in configure
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the scripts in bin and share/ipmiutil
+    openssl
+  ];
 
   preBuild = ''
     sed -e "s@/usr@$out@g" -i Makefile */Makefile */*/Makefile

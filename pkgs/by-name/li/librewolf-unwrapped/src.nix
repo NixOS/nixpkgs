@@ -14,6 +14,7 @@ in
       domain = "librewolf.dev";
       owner = "librewolf";
       repo = "source";
+      forceFetchGit = true;
     }
   );
   firefox = fetchurl (
@@ -22,4 +23,6 @@ in
       url = "mirror://mozilla/firefox/releases/${src.firefox.version}/source/firefox-${src.firefox.version}.source.tar.xz";
     }
   );
+
+  firefoxVersion = src.firefox.version;
 }

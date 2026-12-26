@@ -7,6 +7,7 @@
   bleak-retry-connector,
   cryptography,
   epaper-dithering,
+  hypothesis,
   nrf-ota,
   numpy,
   pillow,
@@ -19,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "py-opendisplay";
-  version = "7.16.0";
+  version = "8.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "OpenDisplay";
     repo = "py-opendisplay";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-92b1Xp/rzH6XqnWz+z6/B0YUHCt8F8qIax4ECyR6PzA=";
+    hash = "sha256-fDaEMoxCLHyDbznoTGbBeEOYsmjg9gy2nT8f8428Kxg=";
   };
 
   build-system = [ hatchling ];
@@ -50,6 +51,7 @@ buildPythonPackage (finalAttrs: {
   pythonRelaxDeps = [ "epaper-dithering" ];
 
   nativeCheckInputs = [
+    hypothesis
     pytestCheckHook
     pytest-asyncio
   ]

@@ -20,7 +20,6 @@
   pango,
   pkg-config,
   rustPlatform,
-  typescript,
   webkitgtk_4_1,
   wrapGAppsHook4,
   zlib,
@@ -38,7 +37,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   __structuredAttrs = true;
-  env.LIBGIT2_NO_VENDOR = true;
 
   cargoHash = "sha256-GoyY4dSeDO3ue0c/5QdRGFFHegJID4DWGGbcuCAZeOc=";
 
@@ -59,7 +57,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nodejs
     npmHooks.npmConfigHook
     pkg-config
-    typescript
     wrapGAppsHook4
   ];
 
@@ -95,6 +92,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mkdir -p $out/bin $out/share
     install -Dm755 target/x86_64-unknown-linux-gnu/release/mediaharbor $out/bin/
     cp -r target/x86_64-unknown-linux-gnu/release/bundle/deb/MediaHarbor_*/data/usr/share/* $out/share/ || true
+    install -Dm644 packaging/flatpak/org.mediaharbor.MediaHarbor.metainfo.xml -t $out/share/metainfo
   '';
 
   meta = {
@@ -103,5 +101,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ idkdontaskm3 ];
     mainProgram = "mediaharbor";
+    platforms = [
+      "x86_64-linux"
+    ];
   };
 })

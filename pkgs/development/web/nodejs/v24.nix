@@ -1,21 +1,17 @@
 {
   lib,
   stdenv,
+  pinTolibcxx20 ? stdenv.hostPlatform.isDarwin, # libcxx21 makes FD tracking unreliable on Darwin
   buildPackages,
   callPackage,
   fetchpatch2,
-  openssl,
-  python3,
-}:
+  ...
+}@args:
 
 let
   buildNodejs = callPackage ./nodejs.nix (
-    {
-      inherit openssl;
-      python = python3;
-    }
-    // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
-      # libcxx21 makes FD tracking unreliable on Darwin. Pinning to libcxx20:
+    args
+    // lib.optionalAttrs pinTolibcxx20 {
       stdenv = buildPackages.llvmPackages_20.libcxxStdenv;
     }
   );
@@ -29,8 +25,8 @@ let
       [ ];
 in
 buildNodejs {
-  version = "24.19.0";
-  sha256 = "f6d95e10a0431ee1067fc6aabe9f762908b4716dd35324e1ddb4b1466b76659f";
+  version = "24.24.0";
+  sha256 = "8ee4652b61182ed3770d20d2d2e3ac9cdab571328ebd3f0289359ae2392fbbdd";
   patches =
     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
@@ -54,16 +50,16 @@ buildNodejs {
       ./bin-sh-node-run-v22.patch
       ./use-nix-codesign.patch
 
-      # TODO: remove when support for Ada 4.x has landed upstream
+      # TODO: remove once upstream has caught up with updated libuv support
       (fetchpatch2 {
-        url = "https://github.com/nodejs/node/commit/eb1a49b0aec9e05cbb59f093d38f0a92818b7de1.patch?full_index=1";
-        hash = "sha256-LmLbsRZKkOGXzqDQxNrK/B8TGIrsr4pXIUEv3P6C9Sc=";
-        excludes = [ "deps/*" ];
+        url = "https://github.com/nodejs/node/commit/62b471723d60845d6f094a41348d59d59faf4246.patch?full_index=1";
+        hash = "sha256-SotZ/fjslQLIqJ5z5bUFCZ2t+tD3tuGLLK/rN29auYo=";
       })
+      # TODO: remove once upstream has caught up with updated histogram support
       (fetchpatch2 {
-        url = "https://github.com/nodejs/node/commit/064e2eee1ec7b17c4bc6e36befc2935eee80d0f7.patch?full_index=1";
-        hash = "sha256-RcmWiTpWYwA952nNmhaiq4zw/iuVAXFnuTeuB6ltR1U=";
-        includes = [ "test/fixtures/wpt/url/resources/urltestdata.json" ];
+        url = "https://github.com/nodejs/node/commit/9f57d91e42c7400cf0a5d22ea2aface1e9077531.patch?full_index=1";
+        hash = "sha256-9mDytOz3MLHr/yUMmGELN6lp4PWrq5KqpfjyYejYjBQ=";
+        excludes = [ "deps/*" ];
       })
     ]
     ++ gypPatches

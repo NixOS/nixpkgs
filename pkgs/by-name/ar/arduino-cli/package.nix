@@ -15,13 +15,13 @@ let
 
   pkg = buildGoModule (finalAttrs: {
     pname = "arduino-cli";
-    version = "1.5.1";
+    version = "1.6.1";
 
     src = fetchFromGitHub {
       owner = "arduino";
       repo = "arduino-cli";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-MZX6ERZwmfiJMqx6mQ0qAfv1dbXunTYHRbdzyoinOJY=";
+      hash = "sha256-hAc4LsxpKvMYRmyEHVtPpx2QNvY4d78inPJjDCoGl0Y=";
     };
 
     nativeBuildInputs = [
@@ -34,7 +34,7 @@ let
 
     subPackages = [ "." ];
 
-    vendorHash = "sha256-j5SpZnBWcC8K8lHgc5HOCbGD3DdHr9tVtEhXWTCCogk=";
+    vendorHash = "sha256-65kfbjFW1cKN91CyGsUVM6UngJjJk12sMLmSiKbBpvQ=";
 
     postPatch =
       let
@@ -47,6 +47,10 @@ let
           "TestParseReferenceCores"
           "TestPlatformSearch"
           "TestPlatformSearchSorting"
+        ]
+        # This test fails with "platform is not available for your OS"
+        ++ lib.optionals (!stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.isAarch) [
+          "TestFindPlatformReleaseDependencies"
         ];
       in
       ''

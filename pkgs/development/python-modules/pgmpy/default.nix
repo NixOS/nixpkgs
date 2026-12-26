@@ -4,6 +4,9 @@
   buildPythonPackage,
   fetchFromGitHub,
 
+  # build-system
+  setuptools,
+
   # dependencies
   google-generativeai,
   huggingface-hub,
@@ -40,6 +43,10 @@ buildPythonPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-qZoyeUaRsatWUiFoL1VaRqApjM/AFS8xqTjVBcUpYas=";
   };
+
+  build-system = [
+    setuptools
+  ];
 
   dependencies = [
     google-generativeai
@@ -140,12 +147,19 @@ buildPythonPackage (finalAttrs: {
     "test_forward_sample"
     "test_rejection_sample_basic"
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # Failures due to numeric precision differences on Darwin
+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+    # Failures due to numeric precision differences on aarch64
+    "test_fisher_z_residual"
     "test_generalized_cov_approx"
-    "test_roys_no_cond"
+    "test_hotelling_approx"
+    "test_hotelling_no_cond"
+    "test_pearsonr_residual"
+    "test_roys_approx"
     "test_roys_dependent"
+    "test_roys_no_cond"
+    "test_wilks_approx"
     "test_wilks_indep"
+    "test_wilks_no_cond"
   ];
 
   enabledTestPaths = [

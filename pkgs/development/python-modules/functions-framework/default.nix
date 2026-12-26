@@ -30,14 +30,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "functions-framework";
-  version = "3.10.2";
+  version = "3.10.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "GoogleCloudPlatform";
     repo = "functions-framework-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JiDerfEXlamZWzHxZaTJN/QFMXSph5YDtRsZM4hb4hs=";
+    hash = "sha256-hUD+SxavG2KG+HFaLX7FlbiR2yJzk8di8zscekTRyTM=";
   };
 
   build-system = [ setuptools ];

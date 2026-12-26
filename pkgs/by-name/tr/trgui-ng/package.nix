@@ -13,6 +13,7 @@
   pkg-config,
   rustPlatform,
   webkitgtk_4_1,
+  wrapGAppsHook3,
 }:
 let
   version = "1.5.1";
@@ -76,6 +77,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     cargo-tauri.hook
     pkg-config
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # coreaudio-sys runs bindgen, which needs libclang
+    rustPlatform.bindgenHook
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    # provides file picker dialog
+    wrapGAppsHook3
   ];
 
   buildInputs = [

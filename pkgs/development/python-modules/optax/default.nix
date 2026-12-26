@@ -4,7 +4,7 @@
   fetchFromGitHub,
 
   # build-system
-  flit-core,
+  flit-core_3,
 
   # dependencies
   absl-py,
@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "optax";
-  version = "0.2.8";
+  version = "0.2.9";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "deepmind";
+    owner = "google-deepmind";
     repo = "optax";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dVmMacQx6V5lv0z4nWUTlekuEDqtIZlxJazAeA9UR+E=";
+    hash = "sha256-K/N46I6TA6uiRtQqN4L5k9bas4ZgbcjWibNiHRrKHjE=";
   };
 
   outputs = [
@@ -33,7 +33,7 @@ buildPythonPackage (finalAttrs: {
     "testsout"
   ];
 
-  build-system = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   dependencies = [
     absl-py
@@ -58,8 +58,8 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Gradient processing and optimization library for JAX";
-    homepage = "https://github.com/deepmind/optax";
-    changelog = "https://github.com/deepmind/optax/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/google-deepmind/optax";
+    changelog = "https://github.com/google-deepmind/optax/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ ndl ];
   };

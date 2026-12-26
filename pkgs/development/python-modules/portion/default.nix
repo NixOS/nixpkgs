@@ -16,15 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "portion";
-  version = "2.6.2";
+  version = "2.6.4";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "AlexandreDecan";
     repo = "portion";
     tag = finalAttrs.version;
-    hash = "sha256-ns9kUoSufegx0I3ag/KVl68ZviEIRx+zPA+BSWq3k80=";
+    hash = "sha256-8onKovcwtPKJ0iy+Bmwq8vIm80saYpFG2KePmvb6F6E=";
   };
 
   build-system = [ hatchling ];

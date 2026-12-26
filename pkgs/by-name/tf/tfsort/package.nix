@@ -6,16 +6,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "tfsort";
-  version = "0.7.1";
+  version = "0.9.1";
 
   src = fetchFromGitHub {
     owner = "AlexNabokikh";
     repo = "tfsort";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PQ7DROZf67pa6VeSsACgOhXz0jCmh48yiVAxMMbyIII=";
+    hash = "sha256-I1O+6W2FhcVbKPt7d6FR/YTFmftFTaM+rMCflFD+XXM=";
   };
 
-  vendorHash = "sha256-SebYucVQTbIr3kCaCVejw3FEaw9wi2fBVT55yuZRn48=";
+  vendorHash = "sha256-Nu+JOUF2PhdEIUbpLGMeUnbd2EI6zhietLvfHj7w4sw=";
 
   ldflags = [
     "-s"

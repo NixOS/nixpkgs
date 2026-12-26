@@ -15,7 +15,7 @@
   # tests
   pytest-asyncio_0,
   pytest-cov-stub,
-  pytestCheckHook,
+  pytest9_1CheckHook,
 }:
 
 buildPythonPackage rec {
@@ -24,7 +24,7 @@ buildPythonPackage rec {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "bdraco";
+    owner = "aio-libs";
     repo = "aiohappyeyeballs";
     tag = "v${version}";
     hash = "sha256-smpdmmut4wYekVew13KZXluI71lSUdZriPejUumkLNU=";
@@ -49,15 +49,16 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     pytest-asyncio_0
     pytest-cov-stub
-    pytestCheckHook
+    # AttributeError: 'FixtureManager' object has no attribute '_arg2fixturedefs'. Did you mean: '_arg2node2fixturedefs'?
+    pytest9_1CheckHook
   ];
 
   pythonImportsCheck = [ "aiohappyeyeballs" ];
 
   meta = {
     description = "Happy Eyeballs for pre-resolved hosts";
-    homepage = "https://github.com/bdraco/aiohappyeyeballs";
-    changelog = "https://github.com/bdraco/aiohappyeyeballs/blob/v${version}/CHANGELOG.md";
+    homepage = "https://github.com/aio-libs/aiohappyeyeballs";
+    changelog = "https://github.com/aio-libs/aiohappyeyeballs/blob/v${version}/CHANGELOG.md";
     license = lib.licenses.psfl;
     maintainers = with lib.maintainers; [
       fab

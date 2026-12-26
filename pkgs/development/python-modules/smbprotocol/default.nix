@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "smbprotocol";
-  version = "1.17.0";
+  version = "1.18.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jborean93";
     repo = "smbprotocol";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Mqv4vngO2tPXThsB/Z4RW7v09sfqZdqRKDW70GqjHH4=";
+    hash = "sha256-leD3MfJu0l0rl4jADhrcZocI2jOYWJRn7oDIFfAZ76o=";
   };
 
   build-system = [ setuptools ];

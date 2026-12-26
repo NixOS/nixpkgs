@@ -78,11 +78,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "postfix";
-  version = "3.11.6";
+  version = "3.11.8";
 
   src = fetchurl {
     url = "http://ftp.porcupine.org/mirrors/postfix-release/official/postfix-${finalAttrs.version}.tar.gz";
-    hash = "sha256-uadIcFscqwpK/L5C+TTIKjOzQroyKQF/tQjHFwAHjQc=";
+    hash = "sha256-JEvKIIyG9nitCnL/H3ROyO+SLM8zEIUfbJkv9Eu1tP8=";
   };
 
   nativeBuildInputs = [
@@ -191,7 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    tests = { inherit (nixosTests) postfix postfix-raise-smtpd-tls-security-level; };
+    tests = { inherit (nixosTests) postfix; };
 
     updateScript = ./update.sh;
   };

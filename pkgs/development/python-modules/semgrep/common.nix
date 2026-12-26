@@ -1,13 +1,13 @@
 { lib }:
 
 rec {
-  version = "1.172.0";
+  version = "1.190.0";
 
-  srcHash = "sha256-dILO0ia4zriHiC1jVv02YOyj0Snni4aY66g+omApqSQ=";
+  srcHash = "sha256-1ya7bXxF4KJNAQ07TgBv5NTutXMt2OOsc7GZQVTTCSw=";
 
   # This tag is used to select the correct wheel from PyPI.
   # It is updated by the update.sh script.
-  pythonWheelTag = "cp310.cp311.cp312.cp313.cp314.py310.py311.py312.py313.py314";
+  pythonWheelTag = "cp310.cp311.cp312.cp313.cp314.cp315.py310.py311.py312.py313.py314.py315";
 
   # submodule dependencies
   # these are fetched so we:
@@ -17,8 +17,8 @@ rec {
     "cli/src/semgrep/semgrep_interfaces" = {
       owner = "semgrep";
       repo = "semgrep-interfaces";
-      rev = "6dc898658d554ce80e6fdd58904adea2fd0e30c8";
-      hash = "sha256-7JMo2TU5JbPscrfI1qdz1P2bF6J8dTDhOqAQXxa3tm8=";
+      rev = "a956b9db6e4d18a8a93be63fb825b9bea6bece71";
+      hash = "sha256-lmjRmFdkLMy0Ooj/cbV3MhwH6EZBifLSMSVxJLl0CQY=";
     };
   };
 
@@ -29,15 +29,15 @@ rec {
   core = {
     x86_64-linux = {
       platform = "manylinux_2_34_x86_64";
-      hash = "sha256-2LlK9CZqV1KHrSzYRFc3Q6tP5Y9r+22SKTJ4B5N+reM=";
+      hash = "sha256-apO9Vbl5ybu5KXvDDW3yh+ON23f8QQLqAyRwdddRyts=";
     };
     aarch64-linux = {
       platform = "manylinux_2_34_aarch64";
-      hash = "sha256-yIGjBbll5ZS4ixXCxkGbOY525DjsYeYJFsiy7/6SckA=";
+      hash = "sha256-rEIjSygtOVvuh5lRKx75bBt7M2oQh1uRW65Bqtnjagg=";
     };
     aarch64-darwin = {
       platform = "macosx_11_0_arm64";
-      hash = "sha256-CeksnmwWNaFUnU4pey1KloTc01GyFu1/LrUc/FVHnEk=";
+      hash = "sha256-ynN2w0lHYBCARP7VkCWi6pYln7TeFtD9H1hdSmG8aZk=";
     };
   };
 

@@ -1,101 +1,217 @@
 {
-  "x86_64-linux": {
+  "aarch64-linux": {
     "alpha": {
       "experimental": {
         "candidateHashFilenames": [
-          "factorio_linux_2.1.12.tar.xz"
+          "factorio_linux-arm64_2.1.28.tar.xz",
+          "factorio_linux-arm64_2.1.28.tar.xz"
         ],
-        "name": "factorio_alpha_x64-2.1.12.tar.xz",
+        "name": "factorio_alpha_arm64-2.1.28.tar.xz",
         "needsAuth": true,
-        "sha256": "551765f1c0b3d7500cdfd86f6ee9811d081341f23326ee07d6cb8b649d890b0e",
-        "tarDirectory": "x64",
-        "url": "https://factorio.com/get-download/2.1.12/alpha/linux64",
-        "version": "2.1.12"
+        "sha256": "ca1d528028d85b03071cee0cfc85f70d4b0ae37735283194adf88fa49d8a67de",
+        "tarDirectory": "arm64",
+        "url": "https://factorio.com/get-download/2.1.28/alpha/linux-arm64",
+        "version": "2.1.28"
       },
       "stable": {
         "candidateHashFilenames": [
-          "factorio_linux_2.0.77.tar.xz"
+          "factorio_linux-arm64_2.1.28.tar.xz",
+          "factorio_linux-arm64_2.1.28.tar.xz"
         ],
-        "name": "factorio_alpha_x64-2.0.77.tar.xz",
+        "name": "factorio_alpha_arm64-2.1.28.tar.xz",
         "needsAuth": true,
-        "sha256": "2e7c26d999c140335abb82c5e642cdd4c98db559633562d7ad9844aff4f273ff",
-        "tarDirectory": "x64",
-        "url": "https://factorio.com/get-download/2.0.77/alpha/linux64",
-        "version": "2.0.77"
+        "sha256": "ca1d528028d85b03071cee0cfc85f70d4b0ae37735283194adf88fa49d8a67de",
+        "tarDirectory": "arm64",
+        "url": "https://factorio.com/get-download/2.1.28/alpha/linux-arm64",
+        "version": "2.1.28"
       }
     },
     "demo": {
       "experimental": {
         "candidateHashFilenames": [
-          "factorio-demo_linux_2.0.77.tar.xz"
+          "factorio-demo_linux-arm64_2.1.23.tar.xz",
+          "factorio-demo_linux-arm64_2.1.23.tar.xz"
         ],
-        "name": "factorio_demo_x64-2.0.77.tar.xz",
+        "name": "factorio_demo_arm64-2.1.23.tar.xz",
         "needsAuth": false,
-        "sha256": "f2fc889de1924b551cf52ca2ce2c73251f9c20ee2ae38cc8e973415baffef2a1",
-        "tarDirectory": "x64",
-        "url": "https://factorio.com/get-download/2.0.77/demo/linux64",
-        "version": "2.0.77"
+        "sha256": "c98da594e45a97f6e3f6257e3d3b4dff76074a7e7963c2d9383f57bb39249c3a",
+        "tarDirectory": "arm64",
+        "url": "https://factorio.com/get-download/2.1.23/demo/linux-arm64",
+        "version": "2.1.23"
       },
       "stable": {
         "candidateHashFilenames": [
-          "factorio-demo_linux_2.0.77.tar.xz"
+          "factorio-demo_linux-arm64_2.1.23.tar.xz",
+          "factorio-demo_linux-arm64_2.1.23.tar.xz"
         ],
-        "name": "factorio_demo_x64-2.0.77.tar.xz",
+        "name": "factorio_demo_arm64-2.1.23.tar.xz",
         "needsAuth": false,
-        "sha256": "f2fc889de1924b551cf52ca2ce2c73251f9c20ee2ae38cc8e973415baffef2a1",
-        "tarDirectory": "x64",
-        "url": "https://factorio.com/get-download/2.0.77/demo/linux64",
-        "version": "2.0.77"
+        "sha256": "c98da594e45a97f6e3f6257e3d3b4dff76074a7e7963c2d9383f57bb39249c3a",
+        "tarDirectory": "arm64",
+        "url": "https://factorio.com/get-download/2.1.23/demo/linux-arm64",
+        "version": "2.1.23"
       }
     },
     "expansion": {
       "experimental": {
         "candidateHashFilenames": [
-          "factorio-space-age_linux_2.1.12.tar.xz"
+          "factorio-space-age_linux-arm64_2.1.28.tar.xz",
+          "factorio-space-age_linux-arm64_2.1.28.tar.xz"
         ],
-        "name": "factorio_expansion_x64-2.1.12.tar.xz",
+        "name": "factorio_expansion_arm64-2.1.28.tar.xz",
         "needsAuth": true,
-        "sha256": "abffbe356b15081017e0d319e4498210d162557cfc61aea0c425c892ffad3214",
-        "tarDirectory": "x64",
-        "url": "https://factorio.com/get-download/2.1.12/expansion/linux64",
-        "version": "2.1.12"
+        "sha256": "50df57067d8809fc527cecd97878a42eccafc54bf4de6bf6bcf4e3e69352a897",
+        "tarDirectory": "arm64",
+        "url": "https://factorio.com/get-download/2.1.28/expansion/linux-arm64",
+        "version": "2.1.28"
       },
       "stable": {
         "candidateHashFilenames": [
-          "factorio-space-age_linux_2.0.77.tar.xz"
+          "factorio-space-age_linux-arm64_2.1.28.tar.xz",
+          "factorio-space-age_linux-arm64_2.1.28.tar.xz"
         ],
-        "name": "factorio_expansion_x64-2.0.77.tar.xz",
+        "name": "factorio_expansion_arm64-2.1.28.tar.xz",
         "needsAuth": true,
-        "sha256": "068cd4778459569cb46e8a8acde1c404969ad533d7e479789af9fce0d29f10a4",
-        "tarDirectory": "x64",
-        "url": "https://factorio.com/get-download/2.0.77/expansion/linux64",
-        "version": "2.0.77"
+        "sha256": "50df57067d8809fc527cecd97878a42eccafc54bf4de6bf6bcf4e3e69352a897",
+        "tarDirectory": "arm64",
+        "url": "https://factorio.com/get-download/2.1.28/expansion/linux-arm64",
+        "version": "2.1.28"
       }
     },
     "headless": {
       "experimental": {
         "candidateHashFilenames": [
-          "factorio-headless_linux_2.1.12.tar.xz",
-          "factorio_headless_x64_2.1.12.tar.xz"
+          "factorio-headless_linux-arm64_2.1.28.tar.xz",
+          "factorio-headless_linux-arm64_2.1.28.tar.xz",
+          "factorio_headless_arm64_2.1.28.tar.xz"
         ],
-        "name": "factorio_headless_x64-2.1.12.tar.xz",
+        "name": "factorio_headless_arm64-2.1.28.tar.xz",
         "needsAuth": false,
-        "sha256": "885ff029a40b0edd815cfe1fc13845f232723da1ea8fe9a83eae114d1eccd3fe",
-        "tarDirectory": "x64",
-        "url": "https://factorio.com/get-download/2.1.12/headless/linux64",
-        "version": "2.1.12"
+        "sha256": "6bae145cd0b43396a913be4c62f8e0d6b5a9a15fc4b90f169c76f962e5840fab",
+        "tarDirectory": "arm64",
+        "url": "https://factorio.com/get-download/2.1.28/headless/linux-arm64",
+        "version": "2.1.28"
       },
       "stable": {
         "candidateHashFilenames": [
-          "factorio-headless_linux_2.0.77.tar.xz",
-          "factorio_headless_x64_2.0.77.tar.xz"
+          "factorio-headless_linux-arm64_2.1.28.tar.xz",
+          "factorio-headless_linux-arm64_2.1.28.tar.xz",
+          "factorio_headless_arm64_2.1.28.tar.xz"
         ],
-        "name": "factorio_headless_x64-2.0.77.tar.xz",
+        "name": "factorio_headless_arm64-2.1.28.tar.xz",
         "needsAuth": false,
-        "sha256": "c4efc11529f74d37c96933e291e0db73fd9f5aa4738913d9301b24680b3e947f",
+        "sha256": "6bae145cd0b43396a913be4c62f8e0d6b5a9a15fc4b90f169c76f962e5840fab",
+        "tarDirectory": "arm64",
+        "url": "https://factorio.com/get-download/2.1.28/headless/linux-arm64",
+        "version": "2.1.28"
+      }
+    }
+  },
+  "x86_64-linux": {
+    "alpha": {
+      "experimental": {
+        "candidateHashFilenames": [
+          "factorio_linux64_2.1.28.tar.xz",
+          "factorio_linux_2.1.28.tar.xz"
+        ],
+        "name": "factorio_alpha_x64-2.1.28.tar.xz",
+        "needsAuth": true,
+        "sha256": "af1a1de1d30d57e00a11f3335b0c5f3b7a0c6f8c7b2230e81b954e3edb603915",
         "tarDirectory": "x64",
-        "url": "https://factorio.com/get-download/2.0.77/headless/linux64",
-        "version": "2.0.77"
+        "url": "https://factorio.com/get-download/2.1.28/alpha/linux64",
+        "version": "2.1.28"
+      },
+      "stable": {
+        "candidateHashFilenames": [
+          "factorio_linux64_2.1.28.tar.xz",
+          "factorio_linux_2.1.28.tar.xz"
+        ],
+        "name": "factorio_alpha_x64-2.1.28.tar.xz",
+        "needsAuth": true,
+        "sha256": "af1a1de1d30d57e00a11f3335b0c5f3b7a0c6f8c7b2230e81b954e3edb603915",
+        "tarDirectory": "x64",
+        "url": "https://factorio.com/get-download/2.1.28/alpha/linux64",
+        "version": "2.1.28"
+      }
+    },
+    "demo": {
+      "experimental": {
+        "candidateHashFilenames": [
+          "factorio-demo_linux64_2.1.23.tar.xz",
+          "factorio-demo_linux_2.1.23.tar.xz"
+        ],
+        "name": "factorio_demo_x64-2.1.23.tar.xz",
+        "needsAuth": false,
+        "sha256": "66e1e4bcc892b97b145fb57f20952329a884764848fc261aad6ffa89604e5f22",
+        "tarDirectory": "x64",
+        "url": "https://factorio.com/get-download/2.1.23/demo/linux64",
+        "version": "2.1.23"
+      },
+      "stable": {
+        "candidateHashFilenames": [
+          "factorio-demo_linux64_2.1.23.tar.xz",
+          "factorio-demo_linux_2.1.23.tar.xz"
+        ],
+        "name": "factorio_demo_x64-2.1.23.tar.xz",
+        "needsAuth": false,
+        "sha256": "66e1e4bcc892b97b145fb57f20952329a884764848fc261aad6ffa89604e5f22",
+        "tarDirectory": "x64",
+        "url": "https://factorio.com/get-download/2.1.23/demo/linux64",
+        "version": "2.1.23"
+      }
+    },
+    "expansion": {
+      "experimental": {
+        "candidateHashFilenames": [
+          "factorio-space-age_linux64_2.1.28.tar.xz",
+          "factorio-space-age_linux_2.1.28.tar.xz"
+        ],
+        "name": "factorio_expansion_x64-2.1.28.tar.xz",
+        "needsAuth": true,
+        "sha256": "ac5e302a5ecd1c6933e4bfd861a7bb4c2539c0599cb717824da282f92937e528",
+        "tarDirectory": "x64",
+        "url": "https://factorio.com/get-download/2.1.28/expansion/linux64",
+        "version": "2.1.28"
+      },
+      "stable": {
+        "candidateHashFilenames": [
+          "factorio-space-age_linux64_2.1.28.tar.xz",
+          "factorio-space-age_linux_2.1.28.tar.xz"
+        ],
+        "name": "factorio_expansion_x64-2.1.28.tar.xz",
+        "needsAuth": true,
+        "sha256": "ac5e302a5ecd1c6933e4bfd861a7bb4c2539c0599cb717824da282f92937e528",
+        "tarDirectory": "x64",
+        "url": "https://factorio.com/get-download/2.1.28/expansion/linux64",
+        "version": "2.1.28"
+      }
+    },
+    "headless": {
+      "experimental": {
+        "candidateHashFilenames": [
+          "factorio-headless_linux64_2.1.28.tar.xz",
+          "factorio-headless_linux_2.1.28.tar.xz",
+          "factorio_headless_x64_2.1.28.tar.xz"
+        ],
+        "name": "factorio_headless_x64-2.1.28.tar.xz",
+        "needsAuth": false,
+        "sha256": "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb",
+        "tarDirectory": "x64",
+        "url": "https://factorio.com/get-download/2.1.28/headless/linux64",
+        "version": "2.1.28"
+      },
+      "stable": {
+        "candidateHashFilenames": [
+          "factorio-headless_linux64_2.1.28.tar.xz",
+          "factorio-headless_linux_2.1.28.tar.xz",
+          "factorio_headless_x64_2.1.28.tar.xz"
+        ],
+        "name": "factorio_headless_x64-2.1.28.tar.xz",
+        "needsAuth": false,
+        "sha256": "5f207455970c4cfb9eee40c258c08122c7544a2b1f2bcf9d02bb94d901c33cbb",
+        "tarDirectory": "x64",
+        "url": "https://factorio.com/get-download/2.1.28/headless/linux64",
+        "version": "2.1.28"
       }
     }
   }

@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cgal";
-  version = "6.2";
+  version = "6.2.1";
 
   src = fetchurl {
     url = "https://github.com/CGAL/cgal/releases/download/v${finalAttrs.version}/CGAL-${finalAttrs.version}.tar.xz";
-    sha256 = "sha256-+8MoFnRehxpcvetiRTF+nb8QrhqVewqx7bALT94Auo0=";
+    sha256 = "sha256-tr53xgdlqEVjNd6ZHur2/+xVJWmE5Knsxql8N7v+hb8=";
   };
 
   strictDeps = true;
@@ -41,7 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     tests = {
       cmake-config = testers.hasCmakeConfigModules {
-        moduleNames = [ "CGAL" ];
         package = finalAttrs.finalPackage;
       };
     };
@@ -59,5 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
       raskin
       ylannl
     ];
+    cmakeConfigModules = [ "CGAL" ];
   };
 })

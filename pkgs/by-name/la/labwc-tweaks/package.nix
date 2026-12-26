@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "labwc-tweaks";
-  version = "0.1.0";
+  version = "0.3.0";
 
   src = fetchFromGitHub {
     owner = "labwc";
     repo = "labwc-tweaks";
     tag = finalAttrs.version;
-    hash = "sha256-himbdQ3cu+9NnbO5mYOKh30WIp55lSIkwvHAC89IzC8=";
+    hash = "sha256-qnvvyBZI23LWt8Ggd9/+LEeS5MOpvfLWcZh9b2rdjdM=";
   };
 
   nativeBuildInputs = [

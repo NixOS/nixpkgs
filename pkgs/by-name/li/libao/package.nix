@@ -8,8 +8,8 @@
   libpulseaudio,
   alsa-lib,
   libcap,
-  config,
-  usePulseAudio ? config.pulseaudio or (lib.meta.availableOn stdenv.hostPlatform libpulseaudio),
+  usePulseAudio ? lib.meta.availableOn stdenv.hostPlatform libpulseaudio,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "xiph";
     repo = "libao";
-    rev = finalAttrs.version;
-    sha256 = "0svgk4sc9kdhcsfyvbvgm5vpbg3sfr6z5rliflrw49v3x2i4vxq5";
+    tag = finalAttrs.version;
+    hash = "sha256-BfdNouhjJ8IzdZHm8k12erx1d6lvr+2dZrDNxDSZb2s=";
   };
 
   patches = [
@@ -58,7 +58,12 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   enableParallelBuilding = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
   meta = {
     longDescription = ''
@@ -70,5 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2;
     maintainers = [ ];
     platforms = with lib.platforms; unix;
+    pkgConfigModules = [ "ao" ];
   };
 })

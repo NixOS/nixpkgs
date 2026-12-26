@@ -16,47 +16,51 @@ let
   phpMajor = lib.versions.majorMinor php.version;
   inherit (stdenv.hostPlatform) system;
 
-  version = "2026.8.2";
+  version = "2026.12.2";
 
   hashes = {
     "x86_64-linux" = {
       system = "amd64";
       hash = {
-        "8.1" = "sha256-zpnLTspWHuO6DYID3onrtosckuXZxGakwOYeKhavEyQ=";
-        "8.2" = "sha256-782HlpvbAOXmHDSngzKaxtHIm0D7GvY9+YEFR9zyTLA=";
-        "8.3" = "sha256-mqfWlShiXcYdsXRTwyOT6fRmY5p/JohnlyKym2GCwrA=";
-        "8.4" = "sha256-rTCcUxw5Tofo2Qm+Be9tfDpPdc0+8JAUdALSYl2ik5Y=";
-        "8.5" = "sha256-kycVZToRg0hDQCPZsJ/L1EMl2p+OCPEqBg8RYf5Shbo=";
+        "8.1" = "sha256-qxbjOvC995gypnYhqi2Yn+dvuSYUSyvF2M0pRasuJCU=";
+        "8.2" = "sha256-6wXDoK6KQq8N0bIjAXoiHsb0kxFZNPQzBEZBr3NIB3s=";
+        "8.3" = "sha256-WGbUOKTBh9ciJ/B0b6oq7k7PopkKXIpvGaZOwDdEDxM=";
+        "8.4" = "sha256-osVoeV/n5UVLIvbqlnLmn4+2MEo6uUftGEB+6DejSQs=";
+        "8.5" = "sha256-1DDOEa0A7AVdmbpdPr6WZXfShrXKTHJbcPRCv07KbOs=";
+        "8.6" = "sha256-y7Dob7ppaxwBE/URcRWZF6vWXMnn7UA0yMIL+nujRKk=";
       };
     };
     "i686-linux" = {
       system = "i386";
       hash = {
-        "8.1" = "sha256-dyvSF/rBSZcE6gyHXskDA0nwfqFcsCzsFnlRPKxvAMI=";
-        "8.2" = "sha256-Wb25lOI3WXXShMVOijoRVFHTIH/dZ9c5TayJeekTCcQ=";
-        "8.3" = "sha256-RhZMLKJUTpBgSFcdzd3p34eOMaodDI5khOcUER51h/s=";
-        "8.4" = "sha256-nJ9IObJAXB7c7QKPq7lGXjogcb7ebnDiqOA1MjFSiWQ=";
-        "8.5" = "sha256-g5bbSaRwm7G2Qxit5RPLGPmTYo648egLTzXhmd1RwOw=";
+        "8.1" = "sha256-/RLxzsV91Np75aa0aoHrY0HbARIU8p4mycSSBMqXPeY=";
+        "8.2" = "sha256-3egD0LJ3i5nQRSzk9BwaICyhyyoXQJkEQq3Q1Yl/1uQ=";
+        "8.3" = "sha256-0994PaVuK41iStDPDnp/Po0N0KpUQFM3jo/qN/uuBvY=";
+        "8.4" = "sha256-gLFDvd+gTPnedyeWRpyqz3Bf4mrWQIESi54dygyZAXw=";
+        "8.5" = "sha256-ufO9czrg8jVyOh5gzGLNHKcheK5AE8z2V+yQIUF2JEQ=";
+        "8.6" = "sha256-AYEVs1A5KVEUSOW5ZQZYc9wga6QMYtapMvYABJtWwNA=";
       };
     };
     "aarch64-linux" = {
       system = "arm64";
       hash = {
-        "8.1" = "sha256-l7nF5WYzA8SaXW8vrCSNNSdkQU9+UBqJypKNak4Mp0A=";
-        "8.2" = "sha256-/SnDc4r/okZqc7E1WBxBjBv84wcY/zegcap0NhZDxLc=";
-        "8.3" = "sha256-pRYwzhovP/pZm2S4Z6Roub1/vkq8N0XkNBC+ubtLoj8=";
-        "8.4" = "sha256-uI5KPDlaF9tSd0oW8Z3PkHJgu4o+YbHPfwRZdZl62RU=";
-        "8.5" = "sha256-XCg7axeUuIku9yX4UYQAGaW2scNymz+TQDbX23/ZOC0=";
+        "8.1" = "sha256-cl//SCInPQZFihKD/W7LvPE4YJ3B+MvD67GO9ZriSTw=";
+        "8.2" = "sha256-fyu2YCCUdA7e1x1F4P44GTNKAbzDcWzkYsMa2cELepg=";
+        "8.3" = "sha256-z06Jz2ldeG9MnqKu6d6gaFjj9QfpLLs7JZA2/WO8CCM=";
+        "8.4" = "sha256-caYnNGK40CODHHIhseoVMKp9hxDslnSuYx5BT2N8r+w=";
+        "8.5" = "sha256-1iRwZBFtaVg8Y1SzgfnClOTd27I6GXIE2jIrqx1c2FM=";
+        "8.6" = "sha256-7F7y4B8VHifMxpiSISpNgDuUS+nMFXWxaFxTbhU3x6g=";
       };
     };
     "aarch64-darwin" = {
       system = "arm64";
       hash = {
-        "8.1" = "sha256-3Ekt/FENfFlw9mPDC2/tdBQcrz4Pt6rW7PqXAyb60+8=";
-        "8.2" = "sha256-rBuODppr5Bwmvo678j4wSBjOCh5tNGroVps2OORhvwU=";
-        "8.3" = "sha256-47uRupplRV1ALufv7t1mGXkDAtj4KCUwBLPo16ui8vs=";
-        "8.4" = "sha256-Exl3sg3R7b7TnUSnWH4EcgwWa6AXZlt4Y1MyGY4ul5E=";
-        "8.5" = "sha256-9RGvzW5v41quSTrphCHHFPvFw5/616tsfIpB/urL75I=";
+        "8.1" = "sha256-tG+jS+LVv/GqxeQfDfkJcDah8gh2y+iLH4yQIQubQ/8=";
+        "8.2" = "sha256-h8LlfOigZn3g4MLylc3OIC3yfq4NER14F66qKKQnRGc=";
+        "8.3" = "sha256-S5M5BDKu9X0SnwcHwJWq9iz6JlHEziw9xQiGIJYlGNk=";
+        "8.4" = "sha256-LydeAFISGDgrnjFJmaQ/Wm3T7kKOSBPmaEev9PXMSQ4=";
+        "8.5" = "sha256-MSrJ6AVmD4/1xngfZShc23f1kWwanwbp4KA5LmSzL5A=";
+        "8.6" = "sha256-F8q/bpOXuC13uUXC6d8CMNBFrAnVgJ+CLIer1OHR7EA=";
       };
     };
   };
@@ -70,13 +74,11 @@ let
       url = "https://packages.blackfire.io/binaries/blackfire-php/${version}/blackfire-php-${
         if isLinux then "linux" else "darwin"
       }_${hashes.${system}.system}-php-${builtins.replaceStrings [ "." ] [ "" ] phpMajor}.so";
-      hash = hashes.${system}.hash.${phpMajor};
+      hash =
+        hashes.${system}.hash.${phpMajor}
+          or (throw "php-blackfire: unsupported PHP version ${phpMajor} on ${system}");
     };
 in
-
-assert lib.assertMsg (
-  hashes ? ${system}.hash.${phpMajor}
-) "blackfire does not support PHP version ${phpMajor} on ${system}.";
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "php-blackfire";
@@ -152,12 +154,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://blackfire.io/";
     license = lib.licenses.unfree;
     maintainers = with lib.maintainers; [ spk ];
-    platforms = [
-      "x86_64-linux"
-      "aarch64-linux"
-      "i686-linux"
-      "aarch64-darwin"
-    ];
+    platforms = lib.attrNames (lib.filterAttrs (_: v: v.hash ? ${phpMajor}) hashes);
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
   };
 })

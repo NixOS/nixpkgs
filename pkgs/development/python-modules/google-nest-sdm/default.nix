@@ -2,8 +2,8 @@
   lib,
   aiohttp,
   buildPythonPackage,
-  coreutils,
   fetchFromGitHub,
+  freezegun,
   google-auth,
   google-auth-oauthlib,
   google-cloud-pubsub,
@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-nest-sdm";
-  version = "9.1.2";
+  version = "9.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "allenporter";
     repo = "python-google-nest-sdm";
     tag = finalAttrs.version;
-    hash = "sha256-yElmh+ajNVbjhsnNsUtQ3mJw9fvJtXqgS58iow+Nwi8=";
+    hash = "sha256-AQ8E2HS/QWI8kp1paXlwX96uYKiswcRpujqendekd1w=";
   };
 
   build-system = [ setuptools ];
@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
-    coreutils
+    freezegun
     pytest-aiohttp
     pytest-asyncio
     pytestCheckHook

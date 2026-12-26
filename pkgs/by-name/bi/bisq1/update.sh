@@ -18,12 +18,12 @@ sig_url="https://github.com/bisq-network/bisq/releases/download/v${version}/Bisq
 # Fetch and compute hashes using nix-prefetch-url and convert to SRI format
 echo "Prefetching .deb package..."
 deb_hash_raw=$(nix-prefetch-url "$deb_url" 2>/dev/null)
-deb_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$deb_hash_raw")
+deb_hash=$(nix-hash --to-sri --type sha256 "$deb_hash_raw")
 echo "  deb hash: $deb_hash"
 
 echo "Prefetching signature..."
 sig_hash_raw=$(nix-prefetch-url "$sig_url" 2>/dev/null)
-sig_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$sig_hash_raw")
+sig_hash=$(nix-hash --to-sri --type sha256 "$sig_hash_raw")
 echo "  signature hash: $sig_hash"
 
 # Fetch and compute hashes for public keys (these may not exist in all releases)
@@ -32,7 +32,7 @@ get_key_hash() {
   local url="https://github.com/bisq-network/bisq/releases/download/v${version}/${key_name}.asc"
   local hash_raw
   if hash_raw=$(nix-prefetch-url "$url" 2>/dev/null); then
-    nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$hash_raw"
+    nix-hash --to-sri --type sha256 "$hash_raw"
   else
     echo ""  # Return empty if key doesn't exist
   fi

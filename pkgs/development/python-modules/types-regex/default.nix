@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-regex";
-  version = "2026.7.19.20260720";
+  version = "2026.12.19.20261222";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_regex";
     inherit (finalAttrs) version;
-    hash = "sha256-SauCYb1G+iFSRbnLDS/tHBBW+9x2MwNxT2EyIIkJr88=";
+    hash = "sha256-4oBS8eyuziTm2V11/lnwPbD7A4R+SBczeQHc6HrNqyU=";
   };
 
   build-system = [ setuptools ];

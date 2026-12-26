@@ -9,13 +9,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "revive";
-  version = "1.16.0";
+  version = "1.18.0";
 
   src = fetchFromGitHub {
-    owner = "mgechev";
+    owner = "revive-lint";
     repo = "revive";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7uYNDIhl7iyI2cko+KqGBgL24b8mjNnjt2tZP77nNmg=";
+    hash = "sha256-mUwsyTFv9vRFoB1Oeqk/NvE47MaqXmFPdNEVLMNjD4k=";
 
     postFetch = ''
       # The repository currently has a 'v1' and 'V1' directory.
@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-2JYqTgJy97qUgwLxhtluapWArH28wd+XnJsl9iFtddk=";
+  vendorHash = "sha256-oUxWgu3frzbBFIkhv8a1hz3dNvTJ35F0cSr97JaEPl8=";
 
   # Only build the revive package at the root.
   subPackages = [ "." ];
@@ -68,7 +68,7 @@ buildGoModule (finalAttrs: {
     mainProgram = "revive";
     longDescription = "Drop-in replacement for golint. Revive provides a framework for development of custom rules, and lets you define a strict preset for enhancing your development & code review processes";
     homepage = "https://revive.run";
-    downloadPage = "https://github.com/mgechev/revive";
+    downloadPage = "https://github.com/revive-lint/revive";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ andrewfield ];
   };

@@ -2,11 +2,15 @@
   lib,
   fetchFromGitHub,
   fetchPnpmDeps,
+  nix-update-script,
   nodejs,
   pnpm_10,
   pnpmConfigHook,
+  pkg-config,
   rustPlatform,
+  sqlite,
   stdenv,
+  versionCheckHook,
 }:
 
 let
@@ -48,7 +52,7 @@ rustPlatform.buildRustPackage (
   in
   {
     pname = "pitchfork";
-    version = "2.23.0";
+    version = "2.40.0";
 
     __structuredAttrs = true;
 
@@ -56,10 +60,10 @@ rustPlatform.buildRustPackage (
       owner = "jdx";
       repo = "pitchfork";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-P3N4YquQPJ+xr/M6foK9r2EDKjOsslRVMU3aIsJr04U=";
+      hash = "sha256-BJyA9zeXZor0kHmkidJ59wKANJcNVUQZCFD46plCTgY=";
     };
 
-    cargoHash = "sha256-jNf0dTsZgS8CWBrGu+o1d11Nil9OgsLykxNkGxTd9aY=";
+    cargoHash = "sha256-i1mC21P6hgeGrAPHRasAWi8+B2wJzjNlxtvKoH14TBA=";
 
     cargoDeps = rustPlatform.fetchCargoVendor {
       inherit (finalAttrs) pname src version;
@@ -71,8 +75,11 @@ rustPlatform.buildRustPackage (
       inherit pnpm;
       sourceRoot = "${finalAttrs.src.name}/ui";
       fetcherVersion = 3;
-      hash = "sha256-zh0JlHe6NDpsuDKsGq5Eto8Rx7gGLc7ayxV/NIhm4EQ=";
+      hash = "sha256-SkNI/919utIv+9FanMV/xfZMjW83ao7CVhWhWEQpDoA=";
     };
+
+    nativeBuildInputs = [ pkg-config ];
+    buildInputs = [ sqlite ];
 
     preBuild = ''
       mkdir -p ui/dist
@@ -81,13 +88,21 @@ rustPlatform.buildRustPackage (
 
     doCheck = false;
 
+    doInstallCheck = true;
+    nativeInstallCheckInputs = [ versionCheckHook ];
+
+    passthru.updateScript = nix-update-script { };
+
     meta = {
       homepage = "https://pitchfork.jdx.dev";
       description = "Daemons with DX";
       changelog = "https://github.com/jdx/pitchfork/blob/${finalAttrs.src.tag}/CHANGELOG.md";
       license = lib.licenses.mit;
       mainProgram = "pitchfork";
-      maintainers = with lib.maintainers; [ esteve ];
+      maintainers = with lib.maintainers; [
+        esteve
+        anish
+      ];
     };
   }
 )

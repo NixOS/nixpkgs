@@ -1,25 +1,25 @@
 {
+  anyio,
   buildPythonPackage,
   dirty-equals,
   fetchFromGitHub,
   hatchling,
   lib,
-  pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   requests,
   responses,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-backoff";
-  version = "2.4.0";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-backoff";
     repo = "backoff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qrPlszLO5eSYjZi638yH2hUV5zASgzMmiGKsEKGlLEA=";
+    hash = "sha256-49KkrwSk8AcBlmE7J2wN2PzH0nYbKsAYPy5xG0nCY60=";
   };
 
   build-system = [ hatchling ];
@@ -27,9 +27,9 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "backoff" ];
 
   nativeCheckInputs = [
+    anyio
     dirty-equals
-    pytest-asyncio
-    pytestCheckHook
+    pytest9_1CheckHook
     requests
     responses
   ];

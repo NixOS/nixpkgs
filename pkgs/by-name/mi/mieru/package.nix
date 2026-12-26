@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "mieru";
-  version = "3.35.0";
+  version = "3.41.0";
 
   src = fetchFromGitHub {
     owner = "enfein";
     repo = "mieru";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-qfVC/Cvp7oNppbtDCK2FHE51lHzLSAoAquwVLH+CSYA=";
+    hash = "sha256-6yURJh8fsOzS44ojt6Y+bvHzsmGXShqbmtNQ6OlUZak=";
   };
 
   vendorHash = "sha256-pKcdvP38fZ2KFYNDx6I4TfmnnvWKzFDvz80xMkUojqM=";

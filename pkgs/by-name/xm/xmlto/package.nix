@@ -3,7 +3,6 @@
   bash,
   coreutils,
   docbook_xml_dtd_45,
-  docbook_xsl,
   docbook-xsl-nons,
   fetchgit,
   findutils,
@@ -77,6 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
     command = "${lib.getExe finalAttrs.finalPackage} --version";
     package = finalAttrs.finalPackage;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://pagure.io/xmlto/blob/master/f/ChangeLog";

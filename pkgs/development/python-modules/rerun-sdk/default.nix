@@ -4,7 +4,6 @@
   pkgs,
   buildPythonPackage,
   rerun,
-  python,
 
   # nativeBuildInputs
   rustPlatform,
@@ -20,21 +19,23 @@
   # tests
   av,
   datafusion,
+  gitMinimal,
   inline-snapshot,
   polars,
+  pytest-xdist,
   pytestCheckHook,
   rerun-notebook,
   semver,
   syrupy,
   tomli,
   torch,
+  torchcodec,
   torchvision,
 }:
 
 buildPythonPackage {
   pname = "rerun-sdk";
   pyproject = true;
-  __structuredAttrs = true;
 
   inherit (rerun)
     src
@@ -67,7 +68,7 @@ buildPythonPackage {
     # dependencies), so they are never codegen'd and runtime dispatch falls back to the equivalent
     # AVX2 / scalar kernels.
     + ''
-      lanceDistance="$cargoDepsCopy/source-registry-0/lance-linalg-9.0.0/src/distance"
+      lanceDistance="$cargoDepsCopy/source-registry-0/lance-linalg-10.0.0/src/distance"
 
       substituteInPlace "$lanceDistance/dot_u8.rs" \
         --replace-fail "return |a, b| unsafe { x86::dot_u8_avx512_vnni(a, b) };" ""
@@ -80,10 +81,17 @@ buildPythonPackage {
     '';
 
   nativeBuildInputs = [
+    pkgs.pkg-config
     pkgs.protobuf # for protoc
     rerun
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
+  ];
+
+  buildInputs = [
+    pkgs.aws-lc
+    # zstd-sys is told to use the system zstd by the cargo setup hook (`ZSTD_SYS_USE_PKG_CONFIG`)
+    pkgs.zstd
   ];
 
   dependencies = [
@@ -97,29 +105,22 @@ buildPythonPackage {
 
   buildAndTestSubdir = "rerun_py";
 
-  # https://github.com/NixOS/nixpkgs/issues/289340
-  #
-  # Alternatively, one could
-  # dontUsePythonImportsCheck = true;
-  # dontUsePytestCheck = true;
-  postInstall = ''
-    rm $out/${python.sitePackages}/rerun_sdk.pth
-    ln -s rerun_sdk/rerun $out/${python.sitePackages}/rerun
-  '';
-
   pythonImportsCheck = [ "rerun" ];
 
   nativeCheckInputs = [
     av
     datafusion
+    gitMinimal
     inline-snapshot
     polars
+    pytest-xdist
     pytestCheckHook
     rerun-notebook
     semver
     syrupy
     tomli
     torch
+    torchcodec
     torchvision
   ];
 
@@ -137,43 +138,73 @@ buildPythonPackage {
     "test_asset_mode_timeline_type_timestamp_applies_to_index_chunk"
     "test_custom_entity_path_applies_to_every_chunk"
     "test_default_mode_produces_video_stream_chunks"
+    "test_default_timeline_type"
+    "test_optimize_only_coarsens_the_readers_gop_partition"
     "test_output_codec_same_as_source_stays_on_the_direct_path"
     "test_stream_mode_chunk_by_gop_false_emits_one_sample_per_chunk"
     "test_stream_mode_chunk_by_gop_true_packs_multiple_samples"
+    "test_timeline_aliases"
     "test_timeline_type_timestamp_produces_timestamp_typed_column"
 
     # ConnectionError: Connection: connecting to server: transport error
     "test_batch_shape"
-    "test_decode_matrix"
-    "test_fixed_rate_sampling_duplicates_decode_correctly"
+    "test_catalog_client_accepts_http_url"
+    "test_chunk_iterator_failure_does_not_register"
+    "test_dataloader_samples_curated_spans"
+    "test_default_storage_directory"
     "test_isolated_streams"
-    "test_off_grid_capture_rate_decodes_correctly"
+    "test_kept_and_excluded_spans_narrow_a_curation"
+    "test_optimized_chunks_embed_segment_id"
     "test_roundtrip_parity"
-    "test_save_screenshot"
     "test_send_dataframe_roundtrip"
+    "test_server_ephemeral_port"
     "test_server_failed_table_creation_does_not_leak_entry"
     "test_server_version_info"
     "test_server_with_dataset_files"
     "test_server_with_dataset_prefix"
     "test_server_with_multiple_datasets"
-    "test_viewer_dies_on_client_close"
+    "test_span_inputs_match_the_curation_timeline_and_type"
+    "test_span_table_to_curation_loads_images_and_skips_missing_values"
+    "test_write_chunk_store_kind"
+    "test_write_chunks_requires_id_and_rejects_empty_stream"
 
     # AttributeError: 'datetime.datetime' object has no attribute 'value'
     "test_lenses_time_extraction"
 
     # av.InvalidDataError: the mp4 asset is a Git LFS pointer, not the real
     # video (rerun.src is fetched without fetchLFS).
-    "test_anchor_path_decodes_mid_gop_target"
     "test_collect_optimize_video_stream_summary"
-    "test_heuristic_fallback_when_is_keyframe_column_absent"
 
     # AssertionError: the Git LFS pointer mp4 asset fails to demux before the
     # expected "FFmpeg executable not found" error can be raised, so the
     # pytest.raises regex does not match (rerun.src is fetched without fetchLFS).
     "test_b_frames_without_ffmpeg_reports_missing_ffmpeg"
+
+    # RuntimeError: MP4 error: MP4 demux: MP4 error: ftyp not found. The mp4 asset is a Git LFS
+    # pointer, not the real video (rerun.src is fetched without fetchLFS).
+    "test_info_counts_gops"
+    "test_info_describes_the_source_file"
+    "test_info_ignores_the_reader_configuration"
+    "test_info_keyframes_match_the_stream"
+    "test_info_of_a_b_frame_source_needs_no_ffmpeg"
   ];
 
   disabledTestPaths = [
+    # av.InvalidDataError: every test builds its recording from the mp4 asset, which is a Git LFS
+    # pointer, not the real video (rerun.src is fetched without fetchLFS).
+    "rerun_py/tests/integration/test_dataloader_video.py"
+
+    # ConnectionError: Connection: connecting to server: transport error
+    "rerun_py/tests/integration/test_dataloader_video_codecs.py"
+
+    # The headless viewer panics: "No graphics adapter was found for the enabled graphics backends"
+    "rerun_py/tests/integration/test_headless_viewer.py"
+
+    # ValueError: Failed to read a metadata table: Parquet error: Invalid Parquet file. The
+    # LeRobot fixture's .parquet files are Git LFS pointer files, not real binaries (rerun.src is
+    # fetched without fetchLFS).
+    "rerun_py/tests/integration/test_lerobot_reader.py"
+
     # RuntimeError: MCAP error: Bad magic number. The .mcap test assets are
     # Git LFS pointer files, not real binaries (rerun.src is fetched without
     # fetchLFS).
@@ -184,9 +215,12 @@ buildPythonPackage {
     # real binaries (rerun.src is fetched without fetchLFS).
     "rerun_py/tests/integration/test_hdf5_reader.py"
 
-    # ModuleNotFoundError: No module named 'mdlint'. It sits next to the test file, which is
+    # ModuleNotFoundError: No module named '...'. The module sits next to the test file, which is
     # not on `sys.path` as `scripts/ci` has no `__init__.py`.
+    "scripts/ci/check_test_targets_test.py"
     "scripts/ci/mdlint_test.py"
+    "scripts/ci/test_lerobot.py"
+    "scripts/ci/test_wheel_extra.py"
 
     # "fixture 'benchmark' not found"
     "tests/python/log_benchmark/test_log_benchmark.py"
@@ -195,8 +229,8 @@ buildPythonPackage {
     # ValueError: Failed to start Rerun server: Error loading RRD: couldn't decode "/build/source/tests/assets/rrd/dataset/file4.rrd"
     "rerun_py/tests/e2e_redap_tests"
 
-    # ConnectionError: Connection: connecting to server: transport error
-    "rerun_py/tests/api_sandbox/"
+    # ConnectionError: connecting to server: transport error (Connection)
+    "rerun_py/tests/unit/test_dataloader_source.py"
 
     # RuntimeError: Failed to load URDF file: No elements found. `so100.urdf` is a Git LFS
     # pointer file, not the real model (rerun.src is fetched without fetchLFS).

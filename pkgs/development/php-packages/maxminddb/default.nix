@@ -4,18 +4,16 @@
   fetchFromGitHub,
   libmaxminddb,
 }:
-let
+
+buildPecl (finalAttrs: {
   pname = "maxminddb";
-  version = "1.13.1";
-in
-buildPecl {
-  inherit pname version;
+  version = "1.15.0";
 
   src = fetchFromGitHub {
     owner = "maxmind";
     repo = "MaxMind-DB-Reader-php";
-    rev = "v${version}";
-    sha256 = "sha256-rOS6XAap94AtFSZnQO8kEXDRUfr1Y5IhWKRxP6fxSio=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-JkdtBKpxxaynAlQ9g0/unQ4w1RbLFuR8c6qQyOZV2Rg=";
   };
 
   prePatch = ''
@@ -31,4 +29,4 @@ buildPecl {
     maintainers = with lib.maintainers; [ helsinki-Jo ];
     teams = [ lib.teams.php ];
   };
-}
+})

@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   fetchPypi,
   buildPythonPackage,
   setuptools,
@@ -38,12 +37,14 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [ pytestCheckHook ];
 
+  # Avoid probing GUI backends in headless sandbox
+  env.MPLBACKEND = "Agg";
+
   meta = {
     description = "Functions for plotting area-proportional two- and three-way Venn diagrams in matplotlib";
     homepage = "https://github.com/konstantint/matplotlib-venn";
     changelog = "https://github.com/konstantint/matplotlib-venn/releases/tag/${version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ moraxyc ];
-    broken = stdenv.hostPlatform.isDarwin; # https://github.com/konstantint/matplotlib-venn/issues/87
   };
 }

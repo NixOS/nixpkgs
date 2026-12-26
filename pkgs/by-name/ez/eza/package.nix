@@ -6,6 +6,7 @@
   cmake,
   pandoc,
   pkg-config,
+  libgit2,
   zlib,
   installShellFiles,
   versionCheckHook,
@@ -35,7 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
     pandoc
   ];
-  buildInputs = [ zlib ];
+  buildInputs = [
+    libgit2
+    zlib
+  ];
 
   buildNoDefaultFeatures = true;
   buildFeatures = lib.optional gitSupport "git";

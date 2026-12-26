@@ -3,11 +3,11 @@
   stdenv,
   gcc14Stdenv,
   fetchFromGitHub,
+  cmake,
   libpq,
-  python3,
   postgresql,
   postgresqlTestHook,
-  autoreconfHook,
+  testers,
 }:
 
 # Work around issue reported in https://github.com/NixOS/nixpkgs/issues/476278.
@@ -19,52 +19,55 @@
   src = fetchFromGitHub {
     owner = "jtv";
     repo = "libpqxx";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-A33Z6xSIReYHHS3KerBSDTuo59tixduxXVEMfa/2I7A=";
   };
 
   outputs = [
     "out"
     "dev"
+    "doc"
   ];
 
-  nativeBuildInputs = [
-    # Needed because Makefile.am is patched to disable the tools/lint test.
-    autoreconfHook
-    python3
-  ];
+  nativeBuildInputs = [ cmake ];
 
-  buildInputs = [
-    libpq
-  ];
+  propagatedBuildInputs = [ libpq ];
 
   nativeCheckInputs = [
     postgresql
     postgresqlTestHook
   ];
 
-  postPatch = ''
-    # Disable linting step for tests, it tries to install packages with pip.
-    substituteInPlace Makefile.am \
-      --replace-fail "TESTS = tools/lint" ""
-
-    patchShebangs ./tools/splitconfig.py
-    # Needed for autoreconfHook
-    patchShebangs tools/*.py
-  '';
-
-  configureFlags = [
-    "--disable-documentation"
-    "--enable-shared"
+  cmakeFlags = [
+    (lib.strings.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
   ];
 
-  doCheck = lib.meta.availableOn stdenv.hostPlatform postgresqlTestHook;
+  postInstall = ''
+    # cmake somehow messes up that file so make it manually
+    substitute ../libpqxx.pc.in $out/lib/pkgconfig/libpqxx.pc \
+      --replace-fail "@prefix@" ${placeholder "out"} \
+      --replace-fail "@exec_prefix@" ${placeholder "out"} \
+      --replace-fail "@libdir@" ${placeholder "out"}/lib \
+      --replace-fail "@includedir@" ${placeholder "dev"}/include \
+      --replace-fail "@VERSION@" ${lib.escapeShellArg finalAttrs.version}
+  '';
 
-  enableParallelBuilding = true;
+  checkPhase = ''
+    runHook preCheck
+    test/runner
+    runHook postCheck
+  '';
+
+  doCheck = lib.meta.availableOn stdenv.hostPlatform postgresqlTestHook;
 
   __structuredAttrs = true;
 
   strictDeps = true;
+
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+  };
 
   meta = {
     changelog = "https://github.com/jtv/libpqxx/releases/tag/${finalAttrs.version}";
@@ -73,6 +76,8 @@
     homepage = "https://pqxx.org/development/libpqxx/";
     license = lib.licenses.bsd3;
     maintainers = [ ];
+    pkgConfigModules = [ "libpqxx" ];
+    cmakeConfigModules = [ "libpqxx" ];
     platforms = lib.platforms.unix;
   };
 })

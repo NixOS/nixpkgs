@@ -9,16 +9,17 @@
   spirv-headers,
   spirv-tools,
   config,
+  testers,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "glslang";
-  version = "16.4.0";
+  version = "16.6.0";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "glslang";
     tag = finalAttrs.version;
-    hash = "sha256-nPXwBROAj/zYccM5Lydwws13e/nW96gm+f4218sQhE8=";
+    hash = "sha256-Dg51nelPWj19Ug1Eo2NFerDoSxEB0mo8VWsRWkNgcn8=";
   };
 
   outputs = [
@@ -44,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
   checkInputs = [
     gtest
   ];
+
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
@@ -74,7 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Added 2026-01-06, https://github.com/NixOS/nixpkgs/pull/477412
     spirv-headers = throw "'glslang' no longer pins to specific 'spirv-headers'";
+    tests.cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     inherit (finalAttrs.src.meta) homepage;
@@ -83,5 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix;
     maintainers = [ lib.maintainers.ralith ];
+    cmakeConfigModules = [ "glslang" ];
   };
 })

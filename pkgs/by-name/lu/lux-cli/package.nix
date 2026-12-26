@@ -6,8 +6,9 @@
   gpgme,
   installShellFiles,
   lib,
+  libgit2,
   libgpg-error,
-  lua5_4,
+  lua5_5,
   makeWrapper,
   nix,
   openssl,
@@ -15,22 +16,23 @@
   pkg-config,
   rustPlatform,
   versionCheckHook,
+  zstd,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lux-cli";
 
-  version = "0.42.1";
+  version = "0.55.10";
 
   src = fetchFromGitHub {
     owner = "lumen-oss";
     repo = "lux";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wjEci3i1auW76bssZ97IwY4AMG+wyvik5ZC/IMkXcGg=";
+    hash = "sha256-Ae+qdsVDyP3+YKqX9zqgfuFsKHsXdMcaiGdHuo20Prw=";
   };
 
   buildAndTestSubdir = "lux-cli";
 
-  cargoHash = "sha256-EquC8//qIAY3qFZ11jxvJFlSXARLSFWGnLlxj4k8t5o=";
+  cargoHash = "sha256-8gzDKdJv+P08XacQYsXvXgosiyTOBPMAZSIvY/in/yo=";
 
   nativeInstallCheckInputs = [
     versionCheckHook
@@ -48,9 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     gnupg
     gpgme
+    libgit2
     libgpg-error
-    lua5_4
     openssl
+    zstd
   ];
 
   env = {
@@ -62,8 +65,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--lib" # Disable impure integration tests
   ];
 
+  checkInputs = [
+    lua5_5 # Test suite uses pkg-config to find Lua libs
+  ];
+
   nativeCheckInputs = [
-    lua5_4
+    lua5_5
     nix
   ];
 
@@ -87,6 +94,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installManPage target/dist/*.1
       installShellCompletion target/dist/lx.{bash,fish} --zsh target/dist/_lx
   '';
+
+  # unit tests bind localhost
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Luxurious package manager for Lua";

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromCodeberg,
+  bashNonInteractive,
   giflib,
   imlib2Full,
   libxft,
@@ -28,7 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
     "doc"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of the example scripts
     giflib
     imlib2Full
     libxft

@@ -11,6 +11,7 @@
   websockets,
 
   # tests
+  pytest-asyncio,
   pytestCheckHook,
   aiohttp,
   home-assistant,
@@ -19,13 +20,13 @@
 buildHomeAssistantComponent rec {
   owner = "danielcherubini";
   domain = "elegoo_printer";
-  version = "2.12.0";
+  version = "2.16.0";
 
   src = fetchFromGitHub {
     owner = "danielcherubini";
     repo = "elegoo-homeassistant";
     tag = "v${version}";
-    hash = "sha256-aeptx8CFKD+22H8Bw19rDUuHkET3vINN3NpGuherc8Y=";
+    hash = "sha256-zUZKWjUGoNkW371xVawdNKf1SmqnIGWX2q7eOMxpQVg=";
   };
 
   dependencies = [
@@ -37,9 +38,15 @@ buildHomeAssistantComponent rec {
   ];
 
   nativeCheckInputs = [
+    pytest-asyncio
     pytestCheckHook
     aiohttp
     home-assistant
+  ];
+
+  disabledTestPaths = [
+    # multicast is not available in the nix sandbox
+    "custom_components/elegoo_printer/tests/test_config_flow_cc2_options.py::TestManualIpWithProxyHost::test_blank_proxy_host_runs_discovery_as_before"
   ];
 
   meta = {

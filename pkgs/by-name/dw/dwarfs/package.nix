@@ -33,14 +33,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dwarfs";
-  version = "0.15.7";
+  version = "0.15.10";
 
   src = fetchFromGitHub {
     owner = "mhx";
     repo = "dwarfs";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-oC5Ki0Fc8c+PD39rRTzc2WErXkxEBZM+k9Ac5Xptats=";
+    hash = "sha256-eLFg4sjrGUgIzynmjOvnN4vYa6crfKmI5mZm211oZP8=";
   };
 
   cmakeFlags = [
@@ -57,11 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
     "-DWITH_TESTS=ON"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     bison
     cmake
     pkg-config
-    range-v3 # header-only library
     ronn
     (python3.withPackages (ps: [ ps.mistletoe ])) # for man pages
   ];
@@ -70,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
     # dwarfs
     parallel-hashmap
     nlohmann_json
+    range-v3 # header-only library
     boost
     brotli
     flac # optional; allows automatic audio compression
@@ -92,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
-  nativeCheckInputs = [
+  checkInputs = [
     # https://github.com/mhx/dwarfs/issues/188#issuecomment-1907574427
     # `dwarfs` sets C++20 as the minimum, see
     #     https://github.com/mhx/dwarfs/blob/2cb5542a5d4274225c5933370adcf00035f6c974/CMakeLists.txt#L129

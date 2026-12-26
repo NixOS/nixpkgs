@@ -42,15 +42,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "speechrecognition";
-  version = "3.17.0";
+  version = "3.18.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Uberi";
     repo = "speech_recognition";
     tag = finalAttrs.version;
-    hash = "sha256-rzCBOQ0dIfreMRDHMSgMYspJ5KyOSxN18B3mf+n9v2w=";
+    hash = "sha256-lMvKK1NRwbvvDH5ShXreNqnwLFQKQ3xH5YWhYwYGh94=";
   };
 
   # Remove Bundled binaries
@@ -110,6 +109,10 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # vosk is not available in nixpkgs
     "tests/recognizers/test_vosk.py"
+
+    # openai 3.x uses httpx2, which respx cannot intercept; these tests
+    # attempt a real network call and fail with openai.APIConnectionError.
+    "tests/recognizers/whisper_api/test_openai.py"
   ];
 
   __darwinAllowLocalNetworking = true;

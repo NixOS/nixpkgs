@@ -1,0 +1,11 @@
+--- a/crates/tauri-bundler/src/bundle/linux/gst_plugin.rs
++++ b/crates/tauri-bundler/src/bundle/linux/gst_plugin.rs
+@@ -74,6 +74,8 @@
+ ///
+ /// Same as [`download`] for callers that don't have bundler [`Settings`].
+ pub fn download_for_target(target: &str, tools_path: &Path) -> crate::Result<Option<PathBuf>> {
++  // nixpkgs' build of the plugin comes from the hook's wrapper instead.
++  return Ok(None);
+   let (arch, hash) = if target.starts_with("x86_64") {
+     ("x86_64", PLUGIN_SHA256_X86_64)
+   } else if target.starts_with("aarch64") {

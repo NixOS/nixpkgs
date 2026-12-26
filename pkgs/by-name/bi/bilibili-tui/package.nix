@@ -6,6 +6,7 @@
   stdenv,
   pkg-config,
   makeBinaryWrapper,
+  aws-lc,
   openssl,
   cacert,
   mpv-unwrapped,
@@ -15,23 +16,24 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bilibili-tui";
-  version = "1.0.13";
+  version = "1.1.2";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "MareDevi";
     repo = "bilibili-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-u7jSOsXJDghyrHdfOkMiwCtN1Pugjc7RRJVvjtR4LOE=";
+    hash = "sha256-P0WOvEEP9R36K8LSNxcB4Vy6UVxu/NdpVk8sBc021HM=";
   };
 
-  cargoHash = "sha256-Xxsfa33dRqObwfPFVHezlXOy5bvjQTaQ9FSuU+F1V5U=";
+  cargoHash = "sha256-5Unr9plQt2PxyWOgoYnLJ7WgpQNU/7gKlk0YtzSKdyA=";
 
   nativeBuildInputs = [
     makeBinaryWrapper
-  ]
-  ++ lib.optional (!stdenv.hostPlatform.isDarwin) pkg-config;
+    pkg-config
+  ];
 
-  buildInputs = lib.optional (!stdenv.hostPlatform.isDarwin) openssl;
+  buildInputs = [ aws-lc ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) openssl;
 
   env.OPENSSL_NO_VENDOR = true;
 

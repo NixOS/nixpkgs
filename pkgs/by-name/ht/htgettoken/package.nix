@@ -13,14 +13,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "htgettoken";
-  version = "2.6";
+  version = "2.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fermitools";
     repo = "htgettoken";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jHKKTnFZ+6LHaB61wi5+Ht6ZHrE4dDqADIMfGWI47oM=";
+    hash = "sha256-dlTxfAkVfYv5AfD0z32AtB+d8FzL7hAQFARjnsmEGmY=";
   };
 
   build-system = with python3.pkgs; [

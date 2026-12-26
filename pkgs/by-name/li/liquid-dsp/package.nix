@@ -7,24 +7,22 @@
   fixDarwinDylibNames,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "liquid-dsp";
-  version = "1.8.2";
+  version = "1.8.4";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "jgaeddert";
     repo = "liquid-dsp";
-    rev = "v${version}";
-    sha256 = "sha256-WI0GLU/m3PVm1VjOTyPuKcopauiqdSullDyux9WUyKc=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-1MofiIa2GoXRZNi4G7yZAXhQPCXm9iC1VJk7jXFj+jg=";
   };
 
   patches = [
-    # Fix CMake absolute include/lib paths issue, see also
-    # - https://github.com/NixOS/nixpkgs/issues/144170
-    # - https://github.com/jgaeddert/liquid-dsp/pull/450
     ./fix-cmake-pc-paths.patch
-    # liquid.h uses va_list; needs stdarg.h
-    ./include-stdarg.patch
   ];
 
   nativeBuildInputs = [
@@ -53,4 +51,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ iank ];
   };
-}
+})

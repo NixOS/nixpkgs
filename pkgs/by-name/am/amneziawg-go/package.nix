@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "amneziawg-go";
-  version = "3.1.20260814";
+  version = "3.1.20261116";
 
   src = fetchFromGitHub {
     owner = "amnezia-vpn";
     repo = "amneziawg-go";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HMmbKd1wYzotB+GAZ8GulyJmX7+XUnXOEerab0OCPO8=";
+    hash = "sha256-/FHxgB8mFm1qVhRMDS7GSGIiRLoPFCjm233eFH24FRY=";
   };
 
   postPatch = ''
@@ -29,8 +29,6 @@ buildGoModule (finalAttrs: {
     "-s"
     "-w"
   ];
-
-  strictDeps = true;
 
   passthru.updateScript = nix-update-script { };
 

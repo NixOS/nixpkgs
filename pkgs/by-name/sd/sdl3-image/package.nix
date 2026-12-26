@@ -7,6 +7,7 @@
   stdenv,
   cmake,
   fetchFromGitHub,
+  fetchpatch,
   validatePkgConfig,
   libpng,
   libjpeg,
@@ -20,7 +21,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdl3-image";
-  version = "3.4.4";
+  version = "3.4.10";
 
   outputs = [
     "lib"
@@ -32,10 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libsdl-org";
     repo = "SDL_image";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-ttnoe9bTtA8+eUMOs55v58xb+cWpNEiiTDEeX9GBxaw=";
+    hash = "sha256-u2lZMulVK5Lc5j0f6nEbMGLY7g4PrT5sIMdfmX+n/qU=";
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
   doCheck = true;
 
   nativeBuildInputs = [

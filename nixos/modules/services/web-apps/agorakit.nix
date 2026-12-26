@@ -35,7 +35,7 @@ in
   options.services.agorakit = {
     enable = mkEnableOption "agorakit";
 
-    phpPackage = mkPackageOption pkgs "php82" { };
+    phpPackage = mkPackageOption pkgs "php" { };
 
     user = mkOption {
       default = "agorakit";
@@ -343,11 +343,11 @@ in
     services.phpfpm.pools.agorakit = {
       inherit user group;
       phpPackage = cfg.phpPackage;
-      phpOptions = ''
-        log_errors = on
-        post_max_size = ${cfg.maxUploadSize}
-        upload_max_filesize = ${cfg.maxUploadSize}
-      '';
+      phpOptions = {
+        log_errors = "on";
+        post_max_size = cfg.maxUploadSize;
+        upload_max_filesize = cfg.maxUploadSize;
+      };
       settings = {
         "listen.mode" = "0660";
         "listen.owner" = user;
@@ -392,7 +392,7 @@ in
         Type = "oneshot";
         RemainAfterExit = true;
         User = user;
-        UMask = 77;
+        UMask = "0077";
         WorkingDirectory = "${agorakit}";
         RuntimeDirectory = "agorakit/cache";
         RuntimeDirectoryMode = 700;

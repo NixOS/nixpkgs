@@ -2,6 +2,7 @@
   aiosqlite,
   asyncpg,
   buildPythonPackage,
+  defusedxml,
   fetchFromGitHub,
   lib,
   pytest-asyncio,
@@ -13,20 +14,27 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "knx-telegram-store";
-  version = "0.12.0";
+  version = "0.16.0";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "XKNX";
     repo = "knx-telegram-store";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-otHKGgWjo8j6jlWlD7ojh/3LGlR41hQQGueCxvocCM4=";
+    hash = "sha256-Bit4VbFGtGiCSF1ow598xultIl6WVwQLRltiHz/JPFA=";
   };
+
+  patches = [
+    # Preserve PYTHONPATH when calling sys.executable
+    ./preserve-pythonpath.patch
+  ];
 
   build-system = [
     setuptools
+  ];
+
+  dependencies = [
+    defusedxml
   ];
 
   optional-dependencies = {

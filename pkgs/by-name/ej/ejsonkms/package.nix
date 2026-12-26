@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ejsonkms";
-  version = "0.3.3";
+  version = "0.4.1";
 
   src = fetchFromGitHub {
     owner = "envato";
     repo = "ejsonkms";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-PoFRKnh9XMXOPn2kj9UCzO0ahom+c4bSvxszNQ941L0=";
+    hash = "sha256-duqdbGxndB9qRCG9ys8rvRA42kMzzec+5TdqVMmptQ4=";
   };
 
-  vendorHash = "sha256-GHLS5fQo65vS0uEo0xTC9oiznmwW27wvu7TYl0BjqR4=";
+  vendorHash = "sha256-ar/nSS1ouo5a6QR+9veCHZ0XZsjb1dWAJwpam4MMbts=";
 
   ldflags = [
     "-X main.version=v${finalAttrs.version}"

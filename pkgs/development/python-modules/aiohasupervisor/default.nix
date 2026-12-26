@@ -10,26 +10,26 @@
   pytest-aiohttp,
   pytest-cov-stub,
   pytest-timeout,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   setuptools,
   yarl,
 }:
 
 buildPythonPackage rec {
   pname = "aiohasupervisor";
-  version = "0.6.0";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "python-supervisor-client";
     tag = version;
-    hash = "sha256-OAuLee6hbShgEDN/3oD7O6KzxylnfrJoCgMPjluYcG8=";
+    hash = "sha256-mmKmqwH2RIS8hZHGc7VxIRZ8ZV9aRrJ1h8UZlvDfNPk=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools>=68.0,<83.1" "setuptools"
+      --replace-fail "setuptools>=68.0,<84.3" "setuptools"
   '';
 
   nativeBuildInputs = [
@@ -50,7 +50,7 @@ buildPythonPackage rec {
     pytest-aiohttp
     pytest-cov-stub
     pytest-timeout
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   pythonImportsCheck = [ "aiohasupervisor" ];

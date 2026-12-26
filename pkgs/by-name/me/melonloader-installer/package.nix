@@ -1,63 +1,81 @@
 {
-  fetchFromGitHub,
-  dotnetCorePackages,
-  buildDotnetModule,
-  makeDesktopItem,
-  copyDesktopItems,
   lib,
+  stdenv,
+  buildDotnetModule,
+  fetchFromGitHub,
+  copyDesktopItems,
+  dotnetCorePackages,
+  makeDesktopItem,
+  nix-update-script,
 }:
-buildDotnetModule rec {
+
+buildDotnetModule (finalAttrs: {
   pname = "melonloader-installer";
-  version = "4.3.0";
+  version = "4.4.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "LavaGang";
     repo = "MelonLoader.Installer";
-    tag = version;
-    hash = "sha256-6tSbLgr44xBoJsNOGUq62KBirIU6sNCy24fwKROZRPE=";
+    tag = finalAttrs.version;
+    hash = "sha256-8CjfiybSBvS7kTvZs4+wixEBKouWWrKE+6CUPBBDJ7k=";
   };
 
-  patches = [
-    ./disable-auto-updates.patch
-  ];
+  postPatch = ''
+    substituteInPlace \
+      Directory.Build.props \
+      MelonLoader.Installer/MelonLoader.Installer.csproj \
+      --replace-fail '<TargetFramework>net9.0</' '<TargetFramework>net10.0</'
+
+    # disable self-updater
+    substituteInPlace MelonLoader.Installer/Updater.cs \
+      --replace-fail "Program.Version.Revision > 0" "true"
+  '';
 
   projectFile = "MelonLoader.Installer/MelonLoader.Installer.csproj";
-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
   nugetDeps = ./deps.json;
   selfContainedBuild = true;
-
-  strictDeps = true;
-  __structuredAttrs = true;
 
   nativeBuildInputs = [ copyDesktopItems ];
 
   postInstall = ''
-    install -Dm644 Resources/ML_Icon.png $out/share/icons/MelonLoader.Installer.Linux.png
+    install -Dm644 Resources/ML_Icon.png $out/share/icons/${finalAttrs.meta.mainProgram}.png
   '';
 
   desktopItems = [
     (makeDesktopItem {
-      name = pname;
+      name = finalAttrs.pname;
       desktopName = "MelonLoader Installer";
-      exec = meta.mainProgram;
-      comment = meta.description;
+      exec = finalAttrs.meta.mainProgram;
+      comment = finalAttrs.meta.description;
       categories = [
         "Game"
         "Utility"
       ];
-      icon = meta.mainProgram;
+      icon = finalAttrs.meta.mainProgram;
     })
   ];
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = nix-update-script { };
 
   meta = {
-    homepage = "https://melonwiki.xyz";
-    mainProgram = "MelonLoader.Installer.Linux";
     description = "Automated installer for MelonLoader, the universal mod-loader for games built in the Unity Engine";
+    homepage = "https://melonwiki.xyz";
+    changelog = "https://github.com/LavaGang/MelonLoader.Installer/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
-    platforms = [ "x86_64-linux" ];
     maintainers = with lib.maintainers; [ WillemToorenburgh ];
+    mainProgram =
+      if stdenv.hostPlatform.isAarch64 then
+        "MelonLoader.Installer.Linux.arm64"
+      else
+        "MelonLoader.Installer.Linux";
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ];
   };
-}
+})

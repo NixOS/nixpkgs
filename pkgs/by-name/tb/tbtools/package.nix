@@ -5,14 +5,13 @@
   pkg-config,
   rustPlatform,
   stdenv,
-  systemd,
+  systemdLibs,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tbtools";
   version = "0.8.0";
 
-  strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
@@ -29,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    systemd
+    systemdLibs
   ];
 
   passthru = {

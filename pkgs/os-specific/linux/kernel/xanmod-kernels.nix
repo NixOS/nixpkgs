@@ -11,18 +11,22 @@ let
   # These names are how they are designated in https://xanmod.org.
 
   # NOTE: When updating these, please also take a look at the changes done to
-  # kernel config in the xanmod version commit
+  # kernel config in the xanmod version commit at
+  # https://gitlab.com/xanmod/linux/-/blob/${version}/CONFIGS/x86_64/config
+  # where version is majorMinor, e.g. 6.18 or 7.2
   variants = {
     # ./update-xanmod.sh lts
     lts = {
-      version = "6.18.47";
-      hash = "sha256-FdC/RgaV7p3asZp2skiJKJ4JCx5TI+L4eZxOx2+Pdz0=";
+      version = "6.18.69";
+      hash = "sha256-6vUjHl6rFJs2KIXjb3b1x0mcOnlD5+bYRhL5N55tJsI=";
       isLTS = true;
+      suffix = "xanmod2";
     };
     # ./update-xanmod.sh main
     main = {
-      version = "7.1.11";
-      hash = "sha256-Ao0TJVW4PyMHe9HXDRbnFYlz/ikrgNAMiA3K3LAwFeM=";
+      version = "7.3.10";
+      hash = "sha256-D40gj2tA+a31tOPSoPBI0xssmSjv8xUhKpXjb55VnHI=";
+      suffix = "xanmod2";
     };
   };
 
@@ -88,6 +92,10 @@ let
             # x86 features
             X86_FRED = yes;
             X86_POSTED_MSI = yes;
+
+            # Canonical's Android Binder IPC driver, built as module
+            ANDROID_BINDER_IPC = lib.mkOverride 60 module;
+            ANDROID_BINDERFS = lib.mkOverride 60 module;
           }
           // lib.optionalAttrs (lib.versionOlder (lib.versions.majorMinor version) "7.0") {
             PREEMPT_VOLUNTARY = lib.mkOverride 60 no;

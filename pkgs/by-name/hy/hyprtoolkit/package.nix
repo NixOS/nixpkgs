@@ -5,33 +5,28 @@
   cmake,
   pkg-config,
   hyprwayland-scanner,
-  wayland-scanner,
+  abseil-cpp,
   aquamarine,
-  cairo,
   gtest,
   hyprgraphics,
   hyprlang,
   hyprutils,
   iniparser,
-  libdrm,
   libgbm,
-  libGL,
   libxkbcommon,
-  pango,
-  pixman,
-  wayland,
+  wayland-scanner,
   wayland-protocols,
 }:
 
 gcc16Stdenv.mkDerivation (finalAttrs: {
   pname = "hyprtoolkit";
-  version = "0.5.4";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "hyprtoolkit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gJSBj4Pd4e9nERAKo/qiHqDMpS2hBfyOI0uGCbbiML4=";
+    hash = "sha256-lz0FiUWYaguQrIT2R3MKNiT5uQ+l8eclz9SRDWFMp9k=";
   };
 
   nativeBuildInputs = [
@@ -41,22 +36,21 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     wayland-scanner
   ];
 
-  buildInputs = [
+  propagatedBuildInputs = [
     aquamarine
-    cairo
-    gtest
     hyprgraphics
-    hyprlang
     hyprutils
+  ];
+
+  buildInputs = [
+    abseil-cpp
+    gtest
+    hyprlang
     iniparser
-    libdrm
     libgbm
-    libGL
     libxkbcommon
-    pango
-    pixman
-    wayland
     wayland-protocols
+    wayland-scanner
   ];
 
   meta = {

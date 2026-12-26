@@ -48,7 +48,7 @@ let
     plugins:
     buildPythonApplication rec {
       pname = "${buildbot.pname}-with-plugins";
-      inherit (buildbot) version;
+      inherit (buildbot) version meta;
       pyproject = false;
 
       dontUnpack = true;
@@ -66,6 +66,8 @@ let
           --prefix PYTHONPATH : "${buildbot}/${python.sitePackages}:$PYTHONPATH"
         ln -sfv ${buildbot}/lib $out/lib
       '';
+
+      dontCheckPythonMetadata = true;
 
       passthru = buildbot.passthru // {
         inherit pyproject;

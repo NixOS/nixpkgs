@@ -29,15 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "scverse-misc";
-  version = "0.1.3";
+  version = "0.1.7";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "scverse";
     repo = "scverse-misc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5AKqvB3MFEPXgIQN7Z0LT4pW7gmJiHg1Qy7CZVnwPO8=";
+    hash = "sha256-DCfVbR77J4FWuTVbol4pTu0/zIbDYcvQ4/f5lEYBdgg=";
   };
 
   build-system = [

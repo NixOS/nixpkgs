@@ -14,16 +14,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tauri";
-  version = "2.11.4";
+  version = "2.13.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tauri-apps";
     repo = "tauri";
     tag = "tauri-cli-v${finalAttrs.version}";
-    hash = "sha256-bYkooyO8msGlewK4zU8NSgGQwAKzc5xfboMakugukBc=";
+    hash = "sha256-OgAh85bNkWsMDNT6beI7Ko7htviKl8BjucYrot83kqQ=";
   };
 
-  cargoHash = "sha256-S1t4GsBQ4/ktSvLitb8FufnXwZfwVc9r8z9tCLRDy8Y=";
+  cargoHash = "sha256-4B9Z9TrhONuFwPKVOAk3irb9sE0J5mJ6lpFrHTxucq8=";
+
+  __darwinAllowLocalNetworking = true;
 
   nativeBuildInputs = lib.optionals (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isLinux) [
     pkg-config
@@ -47,6 +51,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   patches = [
     ./skip-icon-macos.patch
+    # Linux bundles would download a prebuilt asset:// GStreamer plugin; apps get
+    # nixpkgs' build of it through the hook's wrapper instead.
+    ./skip-gst-plugin-download.patch
+    # https://github.com/tauri-apps/tauri/issues/16805
+    ./cargo-1.100.patch
   ];
 
   cargoBuildFlags = [
@@ -81,10 +90,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Build smaller, faster, and more secure desktop applications with a web frontend";
     homepage = "https://tauri.app/";
     changelog = "https://github.com/tauri-apps/tauri/releases/tag/tauri-cli-v${finalAttrs.version}";
-    license = with lib.licenses; [
-      asl20 # or
-      mit
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        asl20
+        mit
+      ];
     maintainers = with lib.maintainers; [
       getchoo
       happysalada

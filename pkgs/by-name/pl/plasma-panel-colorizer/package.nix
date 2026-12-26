@@ -8,6 +8,7 @@
   makeWrapper,
   python3,
   glib,
+  gettext,
 }:
 let
   pythonEnv = python3.withPackages (p: [
@@ -18,19 +19,21 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "plasma-panel-colorizer";
-  version = "8.0.0";
+  version = "8.3.0";
 
   src = fetchFromGitHub {
     owner = "luisbocanegra";
     repo = "plasma-panel-colorizer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SDmwfaP4Qc6OUrPWvzcu9VHNqPrqh9a2qqYk7Yejbkg=";
+    hash = "sha256-g7czjRErVbpKXnT7RcBh4IOdTuBW8WO9HSIc7aZFOaE=";
   };
 
   nativeBuildInputs = [
     cmake
     kdePackages.extra-cmake-modules
     makeWrapper
+    gettext
+    python3
   ];
 
   buildInputs = [
@@ -54,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [ ./use-dbus-service-directly.patch ];
 
   postPatch = ''
+    python3 ./kpac i18n --no-merge
+
     substituteInPlace package/contents/ui/tools/service.py \
       --replace-fail '#!/usr/bin/env python' '#!${lib.getExe pythonEnv}'
   '';

@@ -1,19 +1,20 @@
 {
   lib,
-  python3,
+  python3Packages,
   fetchFromGitHub,
+  versionCheckHook,
 }:
 
-python3.pkgs.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "fritz-exporter";
-  version = "2.6.2";
+  version = "4.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pdreker";
     repo = "fritz_exporter";
     tag = "fritzexporter-v${finalAttrs.version}";
-    hash = "sha256-qHx96TluE3RdkIfMcsnMt+LcHoqS2l5sD0+94yizbp8=";
+    hash = "sha256-zGWCaBT4QUBULeXo6+CXqMgktPwXoTj2V50LDOvm9+Q=";
   };
 
   postPatch = ''
@@ -21,27 +22,23 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     sed -i "/^addopts/d" pyproject.toml
   '';
 
-  pythonRelaxDeps = [
-    "defusedxml"
-    "attrs"
-  ];
+  pythonRelaxDeps = [ "defusedxml" ];
 
-  nativeBuildInputs = with python3.pkgs; [
-    poetry-core
-  ];
+  build-system = with python3Packages; [ hatchling ];
 
-  propagatedBuildInputs = with python3.pkgs; [
-    attrs
-    defusedxml
-    fritzconnection
+  dependencies = with python3Packages; [
     prometheus-client
+    fritzconnection
     pyyaml
     requests
+    attrs
+    defusedxml
   ];
 
-  nativeCheckInputs = with python3.pkgs; [
-    pytestCheckHook
-  ];
+  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   # Required for tests
   __darwinAllowLocalNetworking = true;

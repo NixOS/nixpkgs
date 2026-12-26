@@ -4,6 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
   cmake,
+  bashNonInteractive,
 
   # docs
   doxygen,
@@ -16,7 +17,11 @@
 
   # tests
   catch2_3,
+  cppad,
+  gmp,
+  llvmPackages,
   matio,
+  mpfr,
   python3Packages,
   simde,
   suitesparse,
@@ -32,33 +37,51 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "jrl-cmakemodules";
-  version = "2.2.4";
+  version = "2.4.0";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "jrl-umi3218";
     repo = "jrl-cmakemodules";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ty6PSQfIQK9jE9gaop2Rc+4uT0dG42A90+yU3pViLI0=";
+    hash = "sha256-PX4umhwIXEJqFbvhYZM1WqiPqZ8RJgvFvtroxGDg9mU=";
   };
+
+  buildInputs = [ bashNonInteractive ];
 
   nativeBuildInputs = [ cmake ];
 
   cmakeFlags = [
     (lib.cmakeBool "JRL_CMAKEMODULES_GENERATE_API_DOC" true)
     (lib.cmakeBool "JRL_CMAKEMODULES_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+    (lib.cmakeBool "JRL_CMAKEMODULES_ENABLE_TEST_CPPAD" true)
+    (lib.cmakeBool "JRL_CMAKEMODULES_ENABLE_TEST_CPPADCG" false) # wait for #390728
+    (lib.cmakeBool "JRL_CMAKEMODULES_ENABLE_TEST_GMP" true)
+    (lib.cmakeBool "JRL_CMAKEMODULES_ENABLE_TEST_MPFR" true)
   ];
 
   doCheck = true;
 
+  nativeCheckInputs = [ python3Packages.pytest ];
+
   checkInputs = [
     catch2_3
+    cppad
+    gmp
     matio
+    mpfr
     python3Packages.boost
     python3Packages.nanobind
     python3Packages.numpy
-    python3Packages.pytest
     simde
     suitesparse
+  ]
+  ++ lib.optionals stdenv.cc.isClang [
+    # Otherwise `FindCHOLMOD` fails
+    # Could NOT find OpenMP_C (missing: OpenMP_C_FLAGS OpenMP_C_LIB_NAMES)
+    llvmPackages.openmp
   ];
 
   passthru = {
@@ -78,6 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
       (lib.cmakeFeature "DOXYGEN_HTML_FORMULA_FORMAT" "svg")
       (lib.cmakeFeature "DOXYGEN_HTML_OUTPUT" "doxygen-html")
       (lib.cmakeBool "DOXYGEN_USE_MATHJAX" false)
+      (lib.cmakeBool "BUILD_DOCUMENTATION" true)
+      (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
     ];
   };
 

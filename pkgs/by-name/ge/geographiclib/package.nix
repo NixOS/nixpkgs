@@ -4,6 +4,7 @@
   fetchFromGitHub,
   cmake,
   doxygen,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,10 +23,16 @@ stdenv.mkDerivation (finalAttrs: {
     "out"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     doxygen
   ];
+
+  # Shebangs of geographiclib-get-* scripts
+  buildInputs = [ bashNonInteractive ];
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_DOCUMENTATION" true)

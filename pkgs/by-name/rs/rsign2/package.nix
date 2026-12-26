@@ -6,14 +6,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rsign2";
-  version = "0.6.5";
+  version = "0.7.0";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-cjucecEg5ERPsiaDuGESf2u9RTYHpQmHwWPnx1ask0I=";
+    hash = "sha256-V7pe4LaitTfQhdBW7OZxK3IRtsc/H2q4DR3yhQLKd+0=";
   };
 
-  cargoHash = "sha256-pVEv7FST/jm4YNoU8T48/an2MsqboHXc+PMPYf13pKQ=";
+  cargoHash = "sha256-CYbWYjzdg87IoaH1HSC7xMgT6UkREa4jdfDzht7KG+k=";
 
   meta = {
     description = "Command-line tool to sign files and verify signatures";

@@ -15,20 +15,21 @@
   bubblewrap,
   glycin-loaders,
   nix-update-script,
+  aws-lc,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gelly";
-  version = "1.11.0";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "Fingel";
     repo = "gelly";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uCUuFypeJKyJ726Y+xXlYGIxm8q/UCHzwNogE1Y+d8E=";
+    hash = "sha256-5Ll050YjLhAlyI3PWWcsfwFGu/sVUBuAlKTQtjnuNNI=";
   };
 
-  cargoHash = "sha256-F05I8BvXXsLF8ApHBCHLxtY3KbBP6Nf+XG/LKvnFXiE=";
+  cargoHash = "sha256-RriOMEaidIIY61ORys2/AQh4Nx+ri6VpQqBTEHAPpqw=";
 
   nativeBuildInputs = [
     pkg-config
@@ -50,6 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libadwaita
     libseccomp
     openssl
+    aws-lc
   ];
 
   # Adapted from upstream's `justfile`

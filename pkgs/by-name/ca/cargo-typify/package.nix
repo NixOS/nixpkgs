@@ -3,22 +3,24 @@
   rustfmt,
   rustPlatform,
   fetchFromGitHub,
-  gitUpdater,
+  nix-update-script,
   makeWrapper,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "cargo-typify";
-  version = "0.6.2";
+  version = "0.11.0";
 
   src = fetchFromGitHub {
     owner = "oxidecomputer";
     repo = "typify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ym3xPMn36+Y8dnImmuegjwrARPzozhwI+qhDCXmFsHg=";
+    hash = "sha256-ABdxRXJ5y3LMIS8cBn1vmVBLF0apR2y029fqp6C5+aI=";
   };
 
-  cargoHash = "sha256-3hh4M5cqwLDHcHI+YGKXQOeTXGcVTec+xk+mZcVp0IU=";
+  cargoHash = "sha256-HORZQ8ye/Svd1tduBYm/xTBC6Jtf1vMetFEv4rU1lwM=";
 
   nativeBuildInputs = [
     rustfmt
@@ -34,8 +36,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "cargo-typify"
   ];
 
-  strictDeps = true;
-
   preCheck = ''
     # cargo-typify depends on rustfmt-wrapper, which requires RUSTFMT:
     export RUSTFMT="${lib.getExe rustfmt}"
@@ -45,6 +45,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wrapProgram $out/bin/cargo-typify \
       --set RUSTFMT "${lib.getExe rustfmt}"
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "JSON Schema to Rust type converter";

@@ -18,6 +18,7 @@
   libpng,
   libtiff,
   libwebp,
+  makeWrapper,
   smpq,
 }:
 
@@ -85,7 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     gettext
     smpq # used to build devilutionx.mpq
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeWrapper ];
 
   buildInputs = [
     bzip2
@@ -102,15 +104,22 @@ stdenv.mkDerivation (finalAttrs: {
     simpleini
   ];
 
+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mkdir -p $out/Applications
+    mv $out/devilutionx.app $out/Applications/
+    makeWrapper $out/Applications/devilutionx.app/Contents/MacOS/devilutionx $out/bin/devilutionx
+  '';
+
   meta = {
     homepage = "https://github.com/diasurgical/devilutionX";
     description = "Diablo build for modern operating systems";
     mainProgram = "devilutionx";
-    longDescription = "In order to play this game a copy of diabdat.mpq is required. Place a copy of diabdat.mpq in ~/.local/share/diasurgical/devilution before executing the game.";
+    longDescription = "In order to play this game a copy of diabdat.mpq is required. Place a copy of diabdat.mpq in ~/.local/share/diasurgical/devilution on Linux or ~/Library/Application Support/diasurgical/devilution on macOS before executing the game.";
     license = lib.licenses.sustainableUse;
     maintainers = with lib.maintainers; [
       aanderse
+      iedame
     ];
-    platforms = with lib.platforms; linux ++ windows;
+    platforms = with lib.platforms; linux ++ darwin ++ windows;
   };
 })

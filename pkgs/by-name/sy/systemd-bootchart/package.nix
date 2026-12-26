@@ -4,9 +4,9 @@
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
-  systemd,
+  systemdLibs,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
 }:
 
@@ -27,12 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     pkg-config
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
   ];
 
   buildInputs = [
-    systemd
+    systemdLibs
   ];
 
   configureFlags = [

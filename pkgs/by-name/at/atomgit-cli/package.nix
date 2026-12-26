@@ -17,20 +17,21 @@ buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "atomgit-cli";
-  version = "0.7.2";
+  version = "0.7.5";
 
   src = fetchgit {
     url = "https://atomgit.com/hust-open-atom-club/atomgit-cli.git";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-E1T093LkccgLPPNs5OokxY5tw4HEMmRy+ulaROnuSCE=";
+    hash = "sha256-StG1smozkl7hLypXoMtaONtzkkPk+0y5D7ZwLzyr0B8=";
   };
 
-  vendorHash = "sha256-YuAY+CBO+YAMEfrJuUJ/EMnmR9pfRkL+qMhOr1LPKck=";
+  vendorHash = "sha256-2YBsLa+pX6+ZAf+kLh2I0FJdbggdC8TBUAOOcoJuhaQ=";
 
-  subPackages = [ "cmd/ag" ];
+  subPackages = [ "cmd/ag-cli" ];
 
+  __darwinAllowLocalNetworking = finalAttrs.finalPackage.doCheck;
   preCheck = ''
-    # Test all packages, not only cmd/ag.
+    # Test all packages, not only cmd/ag-cli.
     unset subPackages
   '';
 
@@ -50,7 +51,7 @@ buildGoModule (finalAttrs: {
   ];
 
   postFixup = ''
-    wrapProgram $out/bin/ag \
+    wrapProgram $out/bin/ag-cli \
       --prefix PATH : ${
         lib.makeBinPath ([ gitMinimal ] ++ lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ])
       }
@@ -70,7 +71,7 @@ buildGoModule (finalAttrs: {
     homepage = "https://atomgit.com/hust-open-atom-club/atomgit-cli";
     changelog = "https://atomgit.com/hust-open-atom-club/atomgit-cli/tags/v${finalAttrs.version}";
     license = lib.licenses.mulan-psl2;
-    mainProgram = "ag";
+    mainProgram = "ag-cli";
     maintainers = [ lib.maintainers.silicalet ];
   };
 })

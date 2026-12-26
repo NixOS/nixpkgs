@@ -13,17 +13,12 @@
   perl,
   pkg-config,
   wrapGAppsHook3,
-  saxon,
 
   # buildInputs
   SDL2,
-  adwaita-icon-theme,
-  alsa-lib,
-  cairo,
   curl,
   exiv2,
   glib,
-  glib-networking,
   gmic,
   graphicsmagick,
   gtk3,
@@ -33,34 +28,25 @@
   json-glib,
   lcms2,
   lensfun,
-  lerc,
-  libaom,
   libarchive,
   libavif,
-  libdatrie,
-  libepoxy,
-  libexif,
-  libgcrypt,
-  libgpg-error,
   libgphoto2,
   libheif,
-  libjpeg,
+  libjpeg_turbo,
   libjxl,
   libpng,
+  libraw,
   librsvg,
   libsecret,
-  libsysprof-capture,
-  libthai,
   libtiff,
   libwebp,
   libxml2,
+  libxslt,
   lua5_4,
   onnxruntime,
-  util-linux,
   openexr,
   openjpeg,
   osm-gps-map,
-  pcre2,
   portmidi,
   potrace,
   pugixml,
@@ -68,12 +54,7 @@
   # Linux only
   colord,
   colord-gtk,
-  libselinux,
   libsepol,
-  libx11,
-  libxdmcp,
-  libxkbcommon,
-  libxtst,
   ocl-icd,
   # Darwin only
   gtk-mac-integration,
@@ -84,35 +65,34 @@
 let
   pugixml-shared = pugixml.override { shared = true; };
 in
-stdenv.mkDerivation rec {
-  version = "5.6.0";
+stdenv.mkDerivation (finalAttrs: {
+  version = "5.6.2";
   pname = "darktable";
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchurl {
-    url = "https://github.com/darktable-org/darktable/releases/download/release-${version}/darktable-${version}.tar.xz";
-    hash = "sha256-FX1tOEevivyr54lERUeG9zqIbgilBLS9YRTCBl/gBuQ=";
+    url = "https://github.com/darktable-org/darktable/releases/download/release-${finalAttrs.version}/darktable-${finalAttrs.version}.tar.xz";
+    hash = "sha256-0tqSxnBAHTULV2Qx8h5YvuQDSOH1B4IBqKG4wnBYWDQ=";
   };
 
   nativeBuildInputs = [
     cmake
     desktop-file-utils
     intltool
+    libxslt # xsltproc, used by tools/generate_styles_string.sh
     llvmPackages.llvm
     ninja
     perl
     pkg-config
     wrapGAppsHook3
-    saxon # Use Saxon instead of libxslt to fix XSLT generate-id() consistency issues
   ];
 
   buildInputs = [
     SDL2
-    adwaita-icon-theme
-    cairo
     curl
     exiv2
     glib
-    glib-networking
     gmic
     graphicsmagick
     gtk3
@@ -122,23 +102,16 @@ stdenv.mkDerivation rec {
     json-glib
     lcms2
     lensfun
-    lerc
-    libaom
+    libarchive
     libavif
-    libdatrie
-    libepoxy
-    libexif
-    libgcrypt
-    libgpg-error
     libgphoto2
     libheif
-    libjpeg
+    libjpeg_turbo
     libjxl
     libpng
+    libraw
     librsvg
     libsecret
-    libsysprof-capture
-    libthai
     libtiff
     libwebp
     libxml2
@@ -146,42 +119,37 @@ stdenv.mkDerivation rec {
     openexr
     openjpeg
     osm-gps-map
-    pcre2
     portmidi
     potrace
     pugixml-shared
     sqlite
   ]
   ++ lib.optionals withAi [
-    libarchive
     onnxruntime
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
-    alsa-lib
     colord
     colord-gtk
-    libselinux
     libsepol
-    libx11
-    libxdmcp
-    libxkbcommon
-    libxtst
-    ocl-icd
-    util-linux
   ]
   ++ lib.optional stdenv.hostPlatform.isDarwin gtk-mac-integration
   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
 
   cmakeFlags = [
-    "-DBUILD_USERMANUAL=False"
+    # Prevents architecture-specific optimizations.
+    (lib.cmakeBool "BINARY_PACKAGE_BUILD" true)
+    (lib.cmakeFeature "RAWSPEED_MARCH" "-mtune=generic")
+    # Ensure we always use nixpkgs' versions of libraw and lua
+    (lib.cmakeBool "DONT_USE_INTERNAL_LIBRAW" true)
+    (lib.cmakeBool "DONT_USE_INTERNAL_LUA" true)
   ]
   ++ lib.optionals withAi [
     (lib.cmakeBool "USE_AI" true)
     (lib.cmakeBool "ONNXRUNTIME_OFFLINE" true)
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    "-DUSE_COLORD=OFF"
-    "-DUSE_KWALLET=OFF"
+    (lib.cmakeBool "USE_COLORD" false)
+    (lib.cmakeBool "USE_KWALLET" false)
   ];
 
   # darktable changed its rpath handling in commit
@@ -210,10 +178,12 @@ stdenv.mkDerivation rec {
     patchShebangs ./tools/generate_styles_string.sh
   '';
 
+  # darktable hangs in versionCheckHook on darwin for an unknown reason, use darktable-cli instead
+  # (possibly related to accessing /var/empty/.config/darktable, but writableTmpDirAsHomeHook did not help as of v5.6.2
+  doInstallCheck = !stdenv.hostPlatform.isDarwin;
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
-  doInstallCheck = true;
 
   passthru.updateScript = gitUpdater {
     rev-prefix = "release-";
@@ -224,7 +194,7 @@ stdenv.mkDerivation rec {
   meta = {
     description = "Virtual lighttable and darkroom for photographers";
     homepage = "https://www.darktable.org";
-    changelog = "https://github.com/darktable-org/darktable/releases/tag/release-${version}";
+    changelog = "https://github.com/darktable-org/darktable/releases/tag/release-${finalAttrs.version}";
     mainProgram = "darktable";
     license = lib.licenses.gpl3Plus;
     platforms = with lib.platforms; linux ++ darwin;
@@ -234,4 +204,4 @@ stdenv.mkDerivation rec {
       freyacodes
     ];
   };
-}
+})

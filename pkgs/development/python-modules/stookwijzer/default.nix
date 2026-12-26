@@ -4,32 +4,36 @@
   fetchFromGitHub,
   setuptools,
   aiohttp,
+  pillow,
   pytz,
+  pytestCheckHook,
 }:
 
 buildPythonPackage rec {
   pname = "stookwijzer";
-  version = "1.6.1";
+  version = "1.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fwestenberg";
     repo = "stookwijzer";
     tag = "v${version}";
-    hash = "sha256-T4u3KuKWAXRkHbjPt4qkiisnLjx9JMD0DW6enOlu69g=";
+    hash = "sha256-cUij74Fz/Xf8dxXwytrfafhJFGe9s9FUVeFfQmZxxEs=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
     aiohttp
+    pillow
     pytz
   ];
 
   pythonImportsCheck = [ "stookwijzer" ];
 
-  # upstream has no tests
-  doCheck = false;
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
 
   meta = {
     changelog = "https://github.com/fwestenberg/stookwijzer/releases/tag/${src.tag}";

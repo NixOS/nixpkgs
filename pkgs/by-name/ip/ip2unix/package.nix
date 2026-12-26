@@ -6,12 +6,12 @@
   ninja,
   pkg-config,
   yaml-cpp,
-  systemd,
+  systemdLibs,
   python313Packages,
   asciidoc,
   libxslt,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   libxml2,
   docbook5,
   mesonEmulatorHook,
@@ -35,12 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     libxslt.bin
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libxml2.bin
     docbook5
     python313Packages.pytest
     python313Packages.pytest-timeout
-    systemd
+    systemdLibs
   ]
   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [ mesonEmulatorHook ];
 

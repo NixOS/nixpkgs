@@ -15,6 +15,7 @@
   humanfriendly,
   hypothesis,
   lxml,
+  lz4,
   numpy,
   odfpy,
   onnxruntime,
@@ -35,6 +36,7 @@
   pyyaml,
   rpmfile,
   striprtf,
+  tabulate,
   tqdm,
   versionCheckHook,
   whatthepatch,
@@ -44,16 +46,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "credsweeper";
-  version = "1.18.1";
+  version = "1.21.0";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Samsung";
     repo = "CredSweeper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ktaCNgM0FJCdreIqhzYc21CjpLmp7vIbs9E5Q6yvWjc=";
+    hash = "sha256-1sdVGIVj/ZVojsTpA1FiE4ZD5yI1NlprHIs8b+Pznlk=";
   };
 
   build-system = [ hatchling ];
@@ -68,6 +68,7 @@ buildPythonPackage (finalAttrs: {
     gitpython
     humanfriendly
     lxml
+    lz4
     numpy
     odfpy
     onnxruntime
@@ -98,6 +99,7 @@ buildPythonPackage (finalAttrs: {
     hypothesis
     psutil
     pytestCheckHook
+    tabulate
     versionCheckHook
   ];
 
@@ -115,6 +117,9 @@ buildPythonPackage (finalAttrs: {
     "test_match_n"
     "test_multi_jobs_p"
     "test_rules_ml_p"
+
+    # Hang indefinitely on some CPUs
+    "TestInt"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
@@ -126,6 +131,7 @@ buildPythonPackage (finalAttrs: {
     "test_it_works_n"
     "test_log_n"
     "test_log_p"
+    "test_sqlite_injection_n"
   ];
 
   meta = {

@@ -20,7 +20,7 @@
   nss,
   volume_key,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   gptfdisk,
   libyaml,
   autoconf-archive,
@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoconf-archive
     autoreconfHook
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_43
     gobject-introspection
     gtk-doc

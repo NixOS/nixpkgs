@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   ninja,
   pkg-config,
@@ -17,7 +18,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "kissfft-${datatype}${lib.optionalString enableOpenmp "-openmp"}";
-  version = "131.1.0";
+  version = "131.2.0";
 
   outputs = [
     "bin"
@@ -29,13 +30,19 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "mborgerding";
     repo = "kissfft";
     rev = finalAttrs.version;
-    hash = "sha256-ukikTVnmKomKXTo6zc+PhpZzEkzXN2imFwZOYlfR3Pk=";
+    hash = "sha256-fGOwH9CjXPxlxIny3L6z2MqeoRScjkjhFjqBTuQvjVU=";
   };
 
   patches = [
     # Fix FFTW dependency check
     # https://github.com/mborgerding/kissfft/pull/95
     ./fix-fftw-dependency-check.patch
+
+    # backport fix for Python tests
+    (fetchpatch {
+      url = "https://github.com/mborgerding/kissfft/commit/797c8ca9ebb6a61446f907cb24611f3a6a4302bf.diff";
+      hash = "sha256-lghgz8+yMEsTqhBNZgUeXMPiAT/ijAnHzJq9dbKDpIw=";
+    })
   ];
 
   nativeBuildInputs = [
@@ -66,15 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   doCheck = true;
-
-  # https://bugs.llvm.org/show_bug.cgi?id=45034
-  postPatch =
-    lib.optionalString
-      (stdenv.hostPlatform.isLinux && stdenv.cc.isClang && lib.versionOlder stdenv.cc.version "10")
-      ''
-        substituteInPlace CMakeLists.txt \
-          --replace "-ffast-math" ""
-      '';
 
   meta = {
     description = "Mixed-radix Fast Fourier Transform based up on the KISS principle";

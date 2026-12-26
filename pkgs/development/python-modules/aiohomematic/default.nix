@@ -4,10 +4,10 @@
   buildPythonPackage,
   fetchFromGitHub,
   freezegun,
+  godevccu,
   openccu-data,
   orjson,
   pydantic,
-  pydevccu,
   pytest-asyncio,
   pytest-socket,
   pytest-xdist,
@@ -19,9 +19,8 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiohomematic";
-  version = "2026.8.5";
+  version = "2026.12.12";
   pyproject = true;
-  __structuredAttrs = true;
 
   disabled = pythonOlder "3.14";
 
@@ -29,8 +28,13 @@ buildPythonPackage (finalAttrs: {
     owner = "SukramJ";
     repo = "aiohomematic";
     tag = finalAttrs.version;
-    hash = "sha256-AmtDusw8pz+7OK6DMujlOcBn5yQ8K21YImb2aSohp78=";
+    hash = "sha256-JuVWTOCnbCxpeE84aIVGl0XUCBeA32WhfXpADzuyHKA=";
   };
+
+  postPatch = ''
+    test "$(cat .godevccu-version)" = "v${godevccu.version}" \
+      || (echo "error: godevccu version does not match .godevccu-version" && exit 1)
+  '';
 
   build-system = [ setuptools ];
 
@@ -44,7 +48,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     freezegun
-    pydevccu
+    godevccu
     pytest-asyncio
     pytest-xdist
     pytest-socket

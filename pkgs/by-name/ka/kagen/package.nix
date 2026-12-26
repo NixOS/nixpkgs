@@ -17,7 +17,10 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "kagen";
-  version = "1.2.1";
+  version = "1.3.0";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "KarlsruheGraphGeneration";
@@ -25,16 +28,18 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     # use vendor libmorton and xxhash
     fetchSubmodules = true;
-    hash = "sha256-VLQxeI9EzeJEp1krlLPRSct3SQmAF8cj34u3fkmppQg=";
+    hash = "sha256-5GQcFXCi/t5BNy8qtjuzt1ntZXSCbCYAZp8tOH+mK2A=";
   };
 
   nativeBuildInputs = [
     cmake
+    mpi
     pkg-config
   ];
 
   buildInputs = [
     imagemagick
+    gtest
   ];
 
   propagatedBuildInputs = [
@@ -73,7 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     tests = {
       cmake-config = testers.hasCmakeConfigModules {
-        moduleNames = [ "KaGen" ];
         package = finalAttrs.finalPackage;
       };
     };
@@ -92,5 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ qbisi ];
+    cmakeConfigModules = [ "KaGen" ];
   };
 })

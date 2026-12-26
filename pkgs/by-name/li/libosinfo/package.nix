@@ -9,7 +9,7 @@
   gettext,
   gobject-introspection,
   gtk-doc,
-  docbook_xsl,
+  docbook-xsl-nons,
   glib,
   libsoup_3,
   libxml2,
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     gobject-introspection
     gtk-doc
-    docbook_xsl
+    docbook-xsl-nons
     perl # for pod2man
   ];
   buildInputs = [

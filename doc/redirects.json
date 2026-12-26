@@ -47,6 +47,9 @@
   "cuda-extending-cuda-package-sets": [
     "index.html#cuda-extending-cuda-package-sets"
   ],
+  "cuda-gpu-unlock": [
+    "index.html#cuda-gpu-unlock"
+  ],
   "cuda-modifying-cuda-package-sets": [
     "index.html#cuda-modifying-cuda-package-sets",
     "index.html#cuda-configuring-cuda-package-sets"
@@ -105,6 +108,9 @@
   "cuda-writing-tests": [
     "index.html#cuda-writing-tests"
   ],
+  "dependencies-on-sdk-packages": [
+    "index.html#dependencies-on-sdk-packages"
+  ],
   "dev-environments": [
     "index.html#dev-environments"
   ],
@@ -128,9 +134,6 @@
   "ex-pkgs-replace-vars-with": [
     "index.html#ex-pkgs-replace-vars-with"
   ],
-  "ex-pnpm-build-hook": [
-    "index.html#ex-pnpm-build-hook"
-  ],
   "ex-shfmt": [
     "index.html#ex-shfmt"
   ],
@@ -139,6 +142,9 @@
   ],
   "ex-testEqualArrayOrMap-test-function-add-cowbell": [
     "index.html#ex-testEqualArrayOrMap-test-function-add-cowbell"
+  ],
+  "ex-trivial-builder-finalAttrs": [
+    "index.html#ex-trivial-builder-finalAttrs"
   ],
   "ex-writeShellApplication": [
     "index.html#ex-writeShellApplication"
@@ -161,11 +167,23 @@
   "ghc-deprecation-policy": [
     "index.html#ghc-deprecation-policy"
   ],
+  "guileImportsCheckHook": [
+    "index.html#guileImportsCheckHook"
+  ],
   "how-channels-work": [
     "index.html#how-channels-work"
   ],
   "inkscape-plugins": [
     "index.html#inkscape-plugins"
+  ],
+  "installAgentSkills": [
+    "index.html#installAgentSkills"
+  ],
+  "installAgentSkills-installSkill": [
+    "index.html#installAgentSkills-installSkill"
+  ],
+  "installAgentSkills-installSkill-exampleusage": [
+    "index.html#installAgentSkills-installSkill-exampleusage"
   ],
   "installfonts": [
     "index.html#installfonts"
@@ -217,6 +235,21 @@
   ],
   "julec-hook-variables": [
     "index.html#julec-hook-variables"
+  ],
+  "juce-projucer-hook": [
+    "index.html#juce-projucer-hook"
+  ],
+  "juce-projucer-hook-example": [
+    "index.html#juce-projucer-hook-example"
+  ],
+  "juce-projucer-hook-variables": [
+    "index.html#juce-projucer-hook-variables"
+  ],
+  "juce-dontuseprojucerconfigure": [
+    "index.html#juce-dontuseprojucerconfigure"
+  ],
+  "juce-dontuseprojucerinstall": [
+    "index.html#juce-dontuseprojucerinstall"
   ],
   "libcxxhardeningextensive": [
     "index.html#libcxxhardeningextensive"
@@ -359,6 +392,9 @@
   "npm-install-hook-variables": [
     "index.html#npm-install-hook-variables"
   ],
+  "pkgConfigCheckHook": [
+    "index.html#pkgConfigCheckHook"
+  ],
   "pkgs-replacevars": [
     "index.html#pkgs-replacevars",
     "index.html#pkgs-substituteall",
@@ -378,33 +414,6 @@
   ],
   "pkgs.treefmt.withConfig": [
     "index.html#pkgs.treefmt.withConfig"
-  ],
-  "pnpm-build-hook": [
-    "index.html#pnpm-build-hook"
-  ],
-  "pnpm-build-hook-build-flags": [
-    "index.html#pnpm-build-hook-build-flags"
-  ],
-  "pnpm-build-hook-code-snippet": [
-    "index.html#pnpm-build-hook-code-snippet"
-  ],
-  "pnpm-build-hook-dont": [
-    "index.html#pnpm-build-hook-dont"
-  ],
-  "pnpm-build-hook-exclusive-variables": [
-    "index.html#pnpm-build-hook-exclusive-variables"
-  ],
-  "pnpm-build-hook-flags": [
-    "index.html#pnpm-build-hook-flags"
-  ],
-  "pnpm-build-hook-script": [
-    "index.html#pnpm-build-hook-script"
-  ],
-  "pnpm-build-hook-variables": [
-    "index.html#pnpm-build-hook-variables"
-  ],
-  "pnpm-build-hook-honored-variables": [
-    "index.html#pnpm-build-hook-honored-variables"
   ],
   "preface": [
     "index.html#preface",
@@ -445,6 +454,9 @@
   ],
   "sec-building-packages-with-llvm-using-clang-stdenv": [
     "index.html#sec-building-packages-with-llvm-using-clang-stdenv"
+  ],
+  "sec-chicken-package-sets": [
+    "index.html#sec-chicken-package-sets"
   ],
   "sec-darwin-availability-checks": [
     "index.html#sec-darwin-availability-checks"
@@ -496,6 +508,30 @@
   ],
   "chap-overlays": [
     "index.html#chap-overlays"
+  ],
+  "sec-nixpkgs-release-27.05": [
+    "release-notes.html#sec-nixpkgs-release-27.05"
+  ],
+  "sec-nixpkgs-release-27.05-highlights": [
+    "release-notes.html#sec-nixpkgs-release-27.05-highlights"
+  ],
+  "sec-nixpkgs-release-27.05-incompatibilities": [
+    "release-notes.html#sec-nixpkgs-release-27.05-incompatibilities"
+  ],
+  "sec-nixpkgs-release-27.05-lib": [
+    "release-notes.html#sec-nixpkgs-release-27.05-lib"
+  ],
+  "sec-nixpkgs-release-27.05-lib-breaking": [
+    "release-notes.html#sec-nixpkgs-release-27.05-lib-breaking"
+  ],
+  "sec-nixpkgs-release-27.05-lib-deprecations": [
+    "release-notes.html#sec-nixpkgs-release-27.05-lib-deprecations"
+  ],
+  "sec-nixpkgs-release-27.05-lib-additions-improvements": [
+    "release-notes.html#sec-nixpkgs-release-27.05-lib-additions-improvements"
+  ],
+  "sec-nixpkgs-release-27.05-notable-changes": [
+    "release-notes.html#sec-nixpkgs-release-27.05-notable-changes"
   ],
   "sec-nixpkgs-release-26.11": [
     "release-notes.html#sec-nixpkgs-release-26.11"
@@ -783,6 +819,33 @@
   "sec-functions-library-derivations": [
     "index.html#sec-functions-library-derivations"
   ],
+  "sec-functions-library-types": [
+    "index.html#sec-functions-library-types"
+  ],
+  "ex-submodule-direct": [
+    "index.html#ex-submodule-direct"
+  ],
+  "ex-submodule-reference": [
+    "index.html#ex-submodule-reference"
+  ],
+  "ex-submodule-listof-declaration": [
+    "index.html#ex-submodule-listof-declaration"
+  ],
+  "ex-submodule-listof-definition": [
+    "index.html#ex-submodule-listof-definition"
+  ],
+  "ex-submodule-attrsof-declaration": [
+    "index.html#ex-submodule-attrsof-declaration"
+  ],
+  "ex-submodule-attrsof-definition": [
+    "index.html#ex-submodule-attrsof-definition"
+  ],
+  "ex-freeform-attrsWith-recursive": [
+    "index.html#ex-freeform-attrsWith-recursive"
+  ],
+  "sec-option-types-composed-attrsWith-lazy": [
+    "index.html#sec-option-types-composed-attrsWith-lazy"
+  ],
   "sec-generators": [
     "index.html#sec-generators"
   ],
@@ -984,6 +1047,9 @@
   "treefmt": [
     "index.html#treefmt"
   ],
+  "trivial-builder-finalAttrs": [
+    "index.html#trivial-builder-finalAttrs"
+  ],
   "typst": [
     "index.html#typst",
     "doc/languages-frameworks/typst.section.md#typst"
@@ -1001,6 +1067,9 @@
   ],
   "typst-package-scope-and-usage": [
     "index.html#typst-package-scope-and-usage"
+  ],
+  "using-pythonrelaxbuildsystemhook": [
+    "index.html#using-pythonrelaxbuildsystemhook"
   ],
   "using-tclrequirescheck": [
     "index.html#using-tclrequirescheck"
@@ -1145,6 +1214,30 @@
   ],
   "x86_64-darwin-26.11": [
     "release-notes.html#x86_64-darwin-26.11"
+  ],
+  "xtool-build-hook": [
+    "index.html#xtool-build-hook"
+  ],
+  "xtool-build-hook-config": [
+    "index.html#xtool-build-hook-config"
+  ],
+  "xtool-build-hook-dont-build": [
+    "index.html#xtool-build-hook-dont-build"
+  ],
+  "xtool-build-hook-dont-install": [
+    "index.html#xtool-build-hook-dont-install"
+  ],
+  "xtool-build-hook-example": [
+    "index.html#xtool-build-hook-example"
+  ],
+  "xtool-build-hook-example-snippet": [
+    "index.html#xtool-build-hook-example-snippet"
+  ],
+  "xtool-build-hook-flags": [
+    "index.html#xtool-build-hook-flags"
+  ],
+  "xtool-build-hook-variables": [
+    "index.html#xtool-build-hook-variables"
   ],
   "zip-files": [
     "index.html#zip-files"
@@ -1678,6 +1771,9 @@
   "var-meta-mainProgram": [
     "index.html#var-meta-mainProgram"
   ],
+  "var-meta-mainDarwinApp": [
+    "index.html#var-meta-mainDarwinApp"
+  ],
   "var-meta-priority": [
     "index.html#var-meta-priority"
   ],
@@ -1701,6 +1797,24 @@
   ],
   "sec-meta-license": [
     "index.html#sec-meta-license"
+  ],
+  "sec-meta-license-multiple": [
+    "index.html#sec-meta-license-multiple"
+  ],
+  "lib.licenses.OR": [
+    "index.html#lib.licenses.OR"
+  ],
+  "lib.licenses.AND": [
+    "index.html#lib.licenses.AND"
+  ],
+  "lib.licenses.WITH": [
+    "index.html#lib.licenses.WITH"
+  ],
+  "lib.licenses.PLUS": [
+    "index.html#lib.licenses.PLUS"
+  ],
+  "sec-meta-license-generic": [
+    "index.html#sec-meta-license-generic"
   ],
   "lib.licenses.free-free": [
     "index.html#lib.licenses.free-free"
@@ -1948,6 +2062,9 @@
   "sec-darwin-troubleshooting-xcodebuild-absolute-paths": [
     "index.html#sec-darwin-troubleshooting-xcodebuild-absolute-paths"
   ],
+  "sec-darwin-missing-macros": [
+    "index.html#sec-darwin-missing-macros"
+  ],
   "sec-darwin-troubleshooting-libiconv": [
     "index.html#sec-darwin-troubleshooting-libiconv"
   ],
@@ -2055,6 +2172,9 @@
   ],
   "fetchgit": [
     "index.html#fetchgit"
+  ],
+  "ex-fetchgit-postCheckout": [
+    "index.html#ex-fetchgit-postCheckout"
   ],
   "ex-fetchgit-sparseCheckout": [
     "index.html#ex-fetchgit-sparseCheckout"
@@ -2242,6 +2362,12 @@
   ],
   "ex-hascmakeconfigmodules": [
     "index.html#ex-hascmakeconfigmodules"
+  ],
+  "ex-hascmakeconfigmodules-defaultvalues": [
+    "index.html#ex-hascmakeconfigmodules-defaultvalues"
+  ],
+  "ex-hascmakeconfigmodules-explicitmodules": [
+    "index.html#ex-hascmakeconfigmodules-explicitmodules"
   ],
   "tester-lycheeLinkCheck": [
     "index.html#tester-lycheeLinkCheck"
@@ -2450,6 +2576,39 @@
   "sec-checkpoint-build-example": [
     "index.html#sec-checkpoint-build-example"
   ],
+  "sec-pkgs-mkProtonBinDerivation": [
+    "index.html#sec-pkgs-mkProtonBinDerivation"
+  ],
+  "sec-pkgs-mkProtonBinDerivation-inputs": [
+    "index.html#sec-pkgs-mkProtonBinDerivation-inputs"
+  ],
+  "sec-pkgs-mkProtonBinDerivation-update-script": [
+    "index.html#sec-pkgs-mkProtonBinDerivation-update-script"
+  ],
+  "sec-pkgs-mkProtonBinDerivation-examples": [
+    "index.html#sec-pkgs-mkProtonBinDerivation-examples"
+  ],
+  "ex-pkgs-mkProtonBinDerivation": [
+    "index.html#ex-pkgs-mkProtonBinDerivation"
+  ],
+  "ex-pkgs-mkProtonBinDerivation-steamDisplayName": [
+    "index.html#ex-pkgs-mkProtonBinDerivation-steamDisplayName"
+  ],
+  "ex-pkgs-mkProtonBinDerivation-userSettings": [
+    "index.html#ex-pkgs-mkProtonBinDerivation-userSettings"
+  ],
+  "sec-redisTestHook": [
+    "index.html#sec-redisTestHook"
+  ],
+  "sec-redisTestHook-variables": [
+    "index.html#sec-redisTestHook-variables"
+  ],
+  "sec-memcachedTestHook": [
+    "index.html#sec-memcachedTestHook"
+  ],
+  "sec-memcachedTestHook-variables": [
+    "index.html#sec-memcachedTestHook-variables"
+  ],
   "chap-images": [
     "index.html#chap-images"
   ],
@@ -2488,6 +2647,9 @@
   ],
   "ssec-pkgs-dockerTools-buildImage-examples": [
     "index.html#ssec-pkgs-dockerTools-buildImage-examples"
+  ],
+  "ex-desktop-to-darwin-bundle": [
+    "index.html#ex-desktop-to-darwin-bundle"
   ],
   "ex-dockerTools-buildImage": [
     "index.html#ex-dockerTools-buildImage"
@@ -2777,6 +2939,12 @@
   "desktop-file-utils": [
     "index.html#desktop-file-utils"
   ],
+  "desktop-to-darwin-bundle": [
+    "index.html#desktop-to-darwin-bundle"
+  ],
+  "desktop-to-darwin-bundle-examples": [
+    "index.html#desktop-to-darwin-bundle-examples"
+  ],
   "setup-hook-gdk-pixbuf": [
     "index.html#setup-hook-gdk-pixbuf"
   ],
@@ -2932,6 +3100,9 @@
   ],
   "meson-honored-variables": [
     "index.html#meson-honored-variables"
+  ],
+  "meson-disabled-tests": [
+    "index.html#meson-disabled-tests"
   ],
   "setup-hook-mpi-check": [
     "index.html#setup-hook-mpi-check"
@@ -3150,12 +3321,6 @@
   "using-predefined-android-package-compositions": [
     "index.html#using-predefined-android-package-compositions"
   ],
-  "astal": [
-    "index.html#astal"
-  ],
-  "astal-bundling": [
-    "index.html#astal-bundling"
-  ],
   "spawning-emulator-instances": [
     "index.html#spawning-emulator-instances"
   ],
@@ -3275,6 +3440,9 @@
   ],
   "sec-chicken-using": [
     "index.html#sec-chicken-using"
+  ],
+  "sec-chicken-cross": [
+    "index.html#sec-chicken-cross"
   ],
   "sec-chicken-updating-eggs": [
     "index.html#sec-chicken-updating-eggs"
@@ -3835,7 +4003,23 @@
     "index.html#javascript-corepack"
   ],
   "javascript-pnpm": [
-    "index.html#javascript-pnpm"
+    "index.html#javascript-pnpm",
+    "index.html#ex-pnpm-build-hook"
+  ],
+  "javascript-pnpm-pnpmBuildHook": [
+    "index.html#javascript-pnpm-pnpmBuildHook",
+    "index.html#pnpm-build-hook",
+    "index.html#pnpm-build-hook-build-flags",
+    "index.html#pnpm-build-hook-code-snippet",
+    "index.html#pnpm-build-hook-dont",
+    "index.html#pnpm-build-hook-exclusive-variables",
+    "index.html#pnpm-build-hook-flags",
+    "index.html#pnpm-build-hook-script",
+    "index.html#pnpm-build-hook-variables",
+    "index.html#pnpm-build-hook-honored-variables"
+  ],
+  "javascript-pnpm-pnpmConfigHook": [
+    "index.html#javascript-pnpm-pnpmConfigHook"
   ],
   "javascript-pnpm-sourceRoot": [
     "index.html#javascript-pnpm-sourceRoot"
@@ -3860,6 +4044,9 @@
   ],
   "javascript-yarn-v3-v4": [
     "index.html#javascript-yarn-v3-v4"
+  ],
+  "javascript-fetchyarndeps": [
+    "index.html#javascript-fetchyarndeps"
   ],
   "javascript-yarnconfighook": [
     "index.html#javascript-yarnconfighook"
@@ -4296,6 +4483,9 @@
   "using-unittestcheckhook": [
     "index.html#using-unittestcheckhook"
   ],
+  "using-stestrcheckhook": [
+    "index.html#using-stestrcheckhook"
+  ],
   "using-sphinxhook": [
     "index.html#using-sphinxhook"
   ],
@@ -4545,20 +4735,47 @@
   "ssec-swift-packaging-with-swiftpm": [
     "index.html#ssec-swift-packaging-with-swiftpm"
   ],
+  "ssec-swift-packaging-with-fetch-swiftpm-deps": [
+    "index.html#ssec-swift-packaging-with-fetch-swiftpm-deps"
+  ],
+  "ssec-swift-packaging-with-swiftpm2nix": [
+    "index.html#ssec-swift-packaging-with-swiftpm2nix"
+  ],
+  "ssec-swiftpm-prefetch-dependencies": [
+    "index.html#ssec-swiftpm-prefetch-dependencies"
+  ],
+  "ssec-swiftpm-patching-dependencies": [
+    "index.html#ssec-swiftpm-patching-dependencies"
+  ],
   "ssec-swiftpm-custom-build-flags": [
     "index.html#ssec-swiftpm-custom-build-flags"
   ],
   "ssec-swiftpm-running-tests": [
     "index.html#ssec-swiftpm-running-tests"
   ],
-  "ssec-swiftpm-patching-dependencies": [
-    "index.html#ssec-swiftpm-patching-dependencies"
+  "ssec-swiftpm-install-phase": [
+    "index.html#ssec-swiftpm-install-phase"
+  ],
+  "ssec-swift-macros": [
+    "index.html#ssec-swift-macros"
+  ],
+  "ssec-swift-macros-open-apple-macros": [
+    "index.html#ssec-swift-macros-open-apple-macros"
+  ],
+  "ssec-swift-macros-xcode-macros": [
+    "index.html#ssec-swift-macros-xcode-macros"
+  ],
+  "ssec-swift-hooks": [
+    "index.html#ssec-swift-hooks"
   ],
   "ssec-swift-considerations-for-custom-build-tools": [
     "index.html#ssec-swift-considerations-for-custom-build-tools"
   ],
   "ssec-swift-linking-the-standard-library": [
     "index.html#ssec-swift-linking-the-standard-library"
+  ],
+  "ssec-swift-platform-properties": [
+    "index.html#ssec-swift-platform-properties"
   ],
   "sec-language-tcl": [
     "index.html#sec-language-tcl"

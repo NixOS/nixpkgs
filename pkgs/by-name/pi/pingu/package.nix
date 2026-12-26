@@ -29,8 +29,10 @@ buildGoModule (finalAttrs: {
     "-X main.appVersion=${finalAttrs.version}"
   ];
   preBuild = ''
-    ldflags+=" -X main.appRevision=$(cat ldflags_revision)"
+    ldflags+=("-X main.appRevision=$(cat ldflags_revision)")
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Ping command implementation in Go but with colorful output and pingu ascii art";

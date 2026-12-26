@@ -41,10 +41,10 @@
 
 buildPythonPackage rec {
   pname = "sphinx";
-  version = "9.1.0";
+  version = "9.2.0";
   pyproject = true;
 
-  disabled = pythonOlder "3.12";
+  disabled = pythonOlder "3.13";
 
   src = fetchFromGitHub {
     owner = "sphinx-doc";
@@ -57,7 +57,7 @@ buildPythonPackage rec {
       mv tests/roots/test-images/{testimäge,testimæge}.png
       sed -i 's/testimäge/testimæge/g' tests/{test_build*.py,roots/test-images/index.rst}
     '';
-    hash = "sha256-PgqjCeyHOhWtZjyzSZyvsPT0Q7yRyNDiW3x1fQq0K+8=";
+    hash = "sha256-+rtGXOc8U2hd0Z1N8Y+ZucdgYFpppequSZ8ph6jB8dA=";
   };
 
   build-system = [ flit-core ];
@@ -138,6 +138,8 @@ buildPythonPackage rec {
     "test_load_mappings_cache"
     "test_load_mappings_cache_update"
     "test_load_mappings_cache_revert_update"
+    # https://github.com/sphinx-doc/sphinx/pull/14683
+    "test_cfunction"
   ]
   ++ lib.optionals (pythonAtLeast "3.14") [
     "test_autodoc_special_members"

@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hidapi";
-  version = "0.15.0";
+  version = "0.16.0";
 
   src = fetchFromGitHub {
     owner = "libusb";
     repo = "hidapi";
     rev = "hidapi-${finalAttrs.version}";
-    sha256 = "sha256-o6IZRG42kTa7EQib9eaV1HGyjaGgeCabk+8fyQTm/0s=";
+    sha256 = "sha256-CR9aeSszuBOdLJAKLCksOcLhBjeqP8lqoamUOsak7dU=";
   };
 
   nativeBuildInputs = [
@@ -39,10 +39,12 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/libusb/hidapi";
     maintainers = with lib.maintainers; [ prusnak ];
     # You can choose between GPLv3, BSD or HIDAPI license (even more liberal)
-    license = with lib.licenses; [
-      bsd3 # or
-      gpl3Only
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        bsd3
+        gpl3Only
+      ];
     pkgConfigModules =
       lib.optionals stdenv.hostPlatform.isDarwin [
         "hidapi"

@@ -5,8 +5,10 @@
   anyio,
   buildPythonPackage,
   fetchFromGitHub,
-  orjson,
+  meteorjson,
   pint,
+  pytest-asyncio,
+  pytest-cov-stub,
   pytestCheckHook,
   setuptools,
   writableTmpDirAsHomeHook,
@@ -14,27 +16,33 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiocomelit";
-  version = "2.0.7";
+  version = "3.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chemelli74";
     repo = "aiocomelit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-T48aRtuF9eNrW5L97CGkjc2PCdRzbuGCvhdWCuqe7yk=";
+    hash = "sha256-6opsgbIBe7KbZ6GBXcpchYzpN4vwuaFPBraYMdnTHxU=";
   };
+
+  pythonRelaxBuildSystem = true;
+
+  pythonRelaxDeps = [ "pint" ];
 
   build-system = [ setuptools ];
 
   dependencies = [
     aiohttp
-    orjson
+    meteorjson
     pint
   ];
 
   nativeCheckInputs = [
     aioresponses
     anyio
+    pytest-asyncio
+    pytest-cov-stub
     pytestCheckHook
     writableTmpDirAsHomeHook
   ];

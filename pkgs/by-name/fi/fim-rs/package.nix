@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   rustPlatform,
+  sqlite,
   zstd,
 }:
 
@@ -23,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   nativeBuildInputs = [
@@ -32,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     bzip2
+    sqlite
     zstd
   ];
 

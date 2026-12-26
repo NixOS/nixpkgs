@@ -3,57 +3,52 @@
   stdenv,
   fetchurl,
   autoPatchelfHook,
-  undmg,
   versionCheckHook,
-  xz,
-  bzip2,
 }:
 
-# The raw upstream binaries, autoPatchelf'd so kiro-cli itself runs on NixOS.
+# The raw upstream binary, autoPatchelf'd so kiro-cli itself runs on NixOS.
 # This is enough for --version/--help and most of the CLI. The one thing it
-# does NOT fix is the new TUI: on first `--tui` run kiro-cli-chat extracts an
+# does NOT fix is the new TUI: on first `--tui` run kiro-cli extracts an
 # embedded, generic-glibc `bun` (interpreter /lib64/ld-linux-x86-64.so.2) to
 # ~/.local/share/kiro-cli/ and exec()s it, which fails on NixOS (#516857).
 # That is handled by the kiro-cli package, which wraps this one in an FHS env.
 stdenv.mkDerivation (finalAttrs: {
   pname = "kiro-cli-unwrapped";
-  version = "2.19.1";
+  version = "3.13.0";
 
   __structuredAttrs = true;
 
   src =
+    let
+      # Since 3.0, macOS ships as a single universal tarball.
+      darwin = fetchurl {
+        url = "https://desktop-release.q.us-east-1.amazonaws.com/${finalAttrs.version}/kirocli-universal-darwin.tar.gz";
+        hash = "sha256-r3tKy3CNBRHF7fE0PvKoRK+FNzHa4BrdIEIvrc6rE7g=";
+      };
+    in
     {
       x86_64-linux = fetchurl {
         url = "https://desktop-release.q.us-east-1.amazonaws.com/${finalAttrs.version}/kirocli-x86_64-linux.tar.gz";
-        hash = "sha256-sSE96keJd5fCA43vnVmc2rfkfaq/nSLopho8JaWbXdA=";
+        hash = "sha256-16RQfmIe0pW+iIwjtREH0dLx7I5eGyIaWfrXw+mHrBU=";
       };
       aarch64-linux = fetchurl {
         url = "https://desktop-release.q.us-east-1.amazonaws.com/${finalAttrs.version}/kirocli-aarch64-linux.tar.gz";
-        hash = "sha256-AuzdWswVpErj3tlYwjbXegA7bC6wwYtgZwZIeYo2htM=";
+        hash = "sha256-iISyps6ZAh3rVXL/y5MI4gaEl39Q+njdgfsZHL31xzg=";
       };
-      aarch64-darwin = fetchurl {
-        url = "https://desktop-release.q.us-east-1.amazonaws.com/${finalAttrs.version}/Kiro%20CLI.dmg";
-        hash = "sha256-YA4geK4IcQXnQkWD9f7e2Wx0aaihi5y8gCsogJ4D5DM=";
-      };
+      aarch64-darwin = darwin;
     }
     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
-  sourceRoot = if stdenv.hostPlatform.isDarwin then "Kiro CLI.app" else "kirocli";
+  sourceRoot = "kirocli";
 
   strictDeps = true;
 
-  nativeBuildInputs =
-    lib.optionals stdenv.hostPlatform.isLinux [
-      autoPatchelfHook
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-      undmg
-    ];
+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    autoPatchelfHook
+  ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
     stdenv.cc.cc.lib
-    xz
-    bzip2
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
@@ -62,25 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
   dontConfigure = true;
   dontBuild = true;
 
+  # Since 3.0, upstream ships a single standalone `kiro-cli` binary on every
+  # platform (kiro-cli-chat and kiro-cli-term are gone).
   installPhase = ''
     runHook preInstall
-  ''
-  + lib.optionalString stdenv.hostPlatform.isLinux ''
-    install -Dm755 bin/kiro-cli      -t $out/bin
-    install -Dm755 bin/kiro-cli-chat -t $out/bin
-    install -Dm755 bin/kiro-cli-term -t $out/bin
-  ''
-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-    mkdir -p $out/bin $out/Applications
-    cp -r "../Kiro CLI.app" "$out/Applications/"
-    ln -s "$out/Applications/Kiro CLI.app/Contents/MacOS/kiro-cli" $out/bin/kiro-cli
-    for bin in kiro-cli-chat kiro-cli-term; do
-      if [[ -e "$out/Applications/Kiro CLI.app/Contents/MacOS/$bin" ]]; then
-        ln -s "$out/Applications/Kiro CLI.app/Contents/MacOS/$bin" "$out/bin/$bin"
-      fi
-    done
-  ''
-  + ''
+    install -Dm755 bin/kiro-cli -t $out/bin
     runHook postInstall
   '';
 

@@ -13,13 +13,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "git-town";
-  version = "24.0.0";
+  version = "24.3.0";
 
   src = fetchFromGitHub {
     owner = "git-town";
     repo = "git-town";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Es2FextJFPV3SVIIuZOv7EjUHwFar3C5wBMlWlhMu1M=";
+    hash = "sha256-UWEhlcoLBH+nX2EAaquvwHgB7qQjgfohnFCOIoEtNFo=";
   };
 
   vendorHash = null;

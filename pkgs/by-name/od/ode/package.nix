@@ -13,10 +13,18 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-yRooxv8mUChHhKeccmo4DWr+yH7PejXDKmvgxbdFE+g=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   env.CXXFLAGS = lib.optionalString stdenv.cc.isClang (toString [
     "-std=c++14"
     "-Wno-error=c++11-narrowing"
   ]);
+
+  # ode-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/ode-config
+  '';
 
   meta = {
     description = "Open Dynamics Engine";

@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     (buildPackages.callPackage ./xxd.nix { })
   ];
 
+  strictDeps = true;
+
   postPatch = lib.optionalString stdenv.hostPlatform.isFreeBSD ''
     substituteInPlace meson.build --replace-fail '_XOPEN_SOURCE=600' '_XOPEN_SOURCE=700'
   '';
@@ -54,9 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
     };
     pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [ "libvmaf" ];
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Perceptual video quality assessment based on multi-method fusion (VMAF)";
@@ -66,5 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ lib.maintainers.cfsmp3 ];
     mainProgram = "vmaf";
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "libvmaf" ];
   };
 })

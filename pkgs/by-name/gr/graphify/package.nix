@@ -5,17 +5,16 @@
   python3,
 }:
 
-python3Packages.buildPythonApplication rec {
-  __structuredAttrs = true;
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "graphify";
-  version = "0.9.48";
+  version = "0.9.128";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Graphify-Labs";
     repo = "graphify";
-    tag = "v${version}";
-    hash = "sha256-gcQ8isXZQu/VQkK74vAaOKnbNdsxiez+TSZdRUxEMiA=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-dAywUilkOUHC37PUsevDgoD9ooNuE4v6AlnS09B+LEk=";
   };
 
   build-system = [
@@ -36,6 +35,7 @@ python3Packages.buildPythonApplication rec {
     [
       networkx
       numpy
+      pyyaml
       rapidfuzz
       tree-sitter
     ]
@@ -80,23 +80,44 @@ python3Packages.buildPythonApplication rec {
     commonlisp = [
       tree-sitter-grammars.tree-sitter-commonlisp
     ];
+    gemini = [
+      openai
+      tiktoken
+    ];
+    google = [
+      openpyxl
+    ];
+    kimi = [
+      openai
+      tiktoken
+    ];
     leiden = [
-      graspologic
+      graspologic-native
     ];
     mcp = [
+      anyio
       mcp
       starlette
     ];
     neo4j = [
       neo4j
     ];
+    ocaml = [
+      tree-sitter-grammars.tree-sitter-ocaml
+    ];
     office = [
       openpyxl
       python-docx
     ];
+    ollama = [
+      openai
+    ];
     openai = [
       openai
       tiktoken
+    ];
+    pascal = [
+      tree-sitter-grammars.tree-sitter-pascal
     ];
     pdf = [
       markdownify
@@ -104,9 +125,20 @@ python3Packages.buildPythonApplication rec {
     ];
     postgres = [
       psycopg
+      tree-sitter-sql
+    ];
+    robot = [
+      robotframework
+    ];
+    sql = [
+      tree-sitter-sql
     ];
     svg = [
       matplotlib
+      pillow
+    ];
+    terraform = [
+      tree-sitter-grammars.tree-sitter-hcl
     ];
     video = [
       faster-whisper
@@ -119,6 +151,16 @@ python3Packages.buildPythonApplication rec {
 
   pythonImportsCheck = [ "graphify" ];
 
+  # `graphify update|extract|cluster-only|label` re-exec the interpreter (`python -m graphify`)
+  # with PYTHONHASHSEED=0. The child interpreter needs the graphify package
+  # and its dependencies.
+  makeWrapperArgs = [
+    "--prefix"
+    "PYTHONPATH"
+    ":"
+    "${placeholder "out"}/${python3.sitePackages}:${python3Packages.makePythonPath finalAttrs.propagatedBuildInputs}"
+  ];
+
   # The attribute and the command are `graphify`, but upstream publishes the
   # distribution as `graphifyy`. pythonMetadataCheckPhase resolves the
   # distribution by `pname`, so it cannot find it:
@@ -130,7 +172,7 @@ python3Packages.buildPythonApplication rec {
   meta = {
     description = "AI coding assistant skill. Turn any folder of code, docs, papers, images, or videos into a queryable knowledge graph.";
     homepage = "https://github.com/Graphify-Labs/graphify";
-    changelog = "https://github.com/Graphify-Labs/graphify/blob/${src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/Graphify-Labs/graphify/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = with lib.licenses; [
       asl20
       mit
@@ -138,4 +180,4 @@ python3Packages.buildPythonApplication rec {
     maintainers = with lib.maintainers; [ stunkymonkey ];
     mainProgram = "graphify";
   };
-}
+})

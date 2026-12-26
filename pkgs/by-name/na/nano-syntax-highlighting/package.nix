@@ -10,13 +10,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: rec {
   pname = "nano-syntax-highlighting";
-  version = "2026.08.01";
+  version = "2026.12.01";
 
   src = fetchFromGitHub {
     owner = "galenguyer";
     repo = "nano-syntax-highlighting";
     tag = version;
-    hash = "sha256-MKqbXd65v+VdCS0D177R+5xzwGHoOFZJgr1ji/TzxYM=";
+    hash = "sha256-y1F/o5YZ1GivHFLcboi5ANq4owtX29uchzcJ1WLf30c=";
   };
 
   dontBuild = true;

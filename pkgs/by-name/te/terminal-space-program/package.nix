@@ -7,23 +7,27 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "terminal-space-program";
-  version = "0.38.1";
+  version = "0.75.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jasonfen";
     repo = "terminal-space-program";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-G9yUzzREgu1OK44NbSs9teS+yP8dRZIV8gvATklc804=";
+    hash = "sha256-fEATKIM65qYSR7ODNd6eq5kY8ZH3ADWXSyLbkGTXdcE=";
   };
 
-  vendorHash = "sha256-5bhIP7It6rqOFvXRBUIP6/nGz4X+dzm3/BjVeo3nw4I=";
+  vendorHash = "sha256-DtzGzLe5HMasMZdfO3h1VTBKGFuANyQExY/2mireTEE=";
 
   ldflags = [
     "-X github.com/jasonfen/terminal-space-program/internal/version.Version=${finalAttrs.version}"
   ];
 
   env.CGO_ENABLED = 0;
+
+  # Upstream gates its slow simulation tests behind -short (CI runs them all);
+  # without it internal/sim alone hits Go's 10 min test timeout on Hydra.
+  checkFlags = [ "-short" ];
 
   __darwinAllowLocalNetworking = true; # the server/multiplayer tests need local networking
 
@@ -39,7 +43,10 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/jasonfen/terminal-space-program/blob/main/docs/version-history.md";
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ tomasrivera ];
+    maintainers = with lib.maintainers; [
+      tomasrivera
+      jasonfen
+    ];
     mainProgram = "terminal-space-program";
   };
 })

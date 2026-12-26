@@ -11,12 +11,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "grpc_cli";
-  version = "1.80.0";
+  version = "1.86.1";
   src = fetchFromGitHub {
     owner = "grpc";
     repo = "grpc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/dpTRG5JcZY2VAsqOYNIpFW7ouSy/eC2STulP7qdSYg=";
+    hash = "sha256-9vfr9FM0pZ8lMXYcV+t6qyyRWtQvPaqtBJUNgODa72E=";
     fetchSubmodules = true;
   };
   nativeBuildInputs = [

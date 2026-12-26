@@ -9,7 +9,7 @@
   boost,
   cmake,
   doxygen,
-  fetchFromGitLab,
+  fetchFromGitHub,
   lib,
   liblinphone,
   lime,
@@ -24,6 +24,7 @@
   symlinkJoin,
   xercesc,
   zxing-cpp,
+  wrapGAppsHook3,
 }:
 let
   grammars = symlinkJoin {
@@ -41,15 +42,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "linphone-desktop";
-  version = "6.2.0";
+  version = "6.2.4";
 
-  src = fetchFromGitLab {
-    domain = "gitlab.linphone.org";
-    owner = "public";
-    group = "BC";
+  src = fetchFromGitHub {
+    owner = "BelledonneCommunications";
     repo = "linphone-desktop";
     tag = finalAttrs.version;
-    hash = "sha256-JtNYeMu174afzuWSVIuLyI5M16iC5XGr2qTcTsixRg8=";
+    hash = "sha256-cWwnMmrLsN0R7hxwhuIosuSeIZL9vi68F/5ImwObuDM=";
   };
 
   patches = [
@@ -99,7 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
     qt6Packages.wrapQtAppsHook
     python3
     doxygen
+    wrapGAppsHook3
   ];
+
+  dontWrapGApps = true;
 
   cmakeFlags = [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
@@ -146,12 +148,18 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   # In order to find mediastreamer plugins, mediastreamer package was patched to
-  # support an environment variable pointing to the plugin directory. Set that
-  # environment variable by wrapping the Linphone executable.
-  #
+  # support an environment variable pointing to the plugin directory.
   # It is quite likely that there are some other files still missing and
   # Linphone will randomly crash when it tries to access those files. Then,
   # those just need to be linked manually below.
+  preFixup = ''
+    qtWrapperArgs+=(
+      "''${gappsWrapperArgs[@]}"
+      --unset QML2_IMPORT_PATH
+      --set MEDIASTREAMER_PLUGINS_DIR $out/lib/mediastreamer/plugins
+    )
+  '';
+
   postInstall = ''
     mkdir -p $out/lib/mediastreamer/plugins
     ln -s ${msopenh264}/lib/mediastreamer/plugins/* $out/lib/mediastreamer/plugins/
@@ -166,10 +174,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     mkdir -p $out/share/sounds/linphone/
     ln -s ${liblinphone}/share/sounds/linphone/rings $out/share/sounds/linphone/rings
-
-    wrapProgram $out/bin/linphone \
-      --unset QML2_IMPORT_PATH \
-      --set MEDIASTREAMER_PLUGINS_DIR $out/lib/mediastreamer/plugins
   '';
 
   meta = {

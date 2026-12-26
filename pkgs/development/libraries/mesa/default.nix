@@ -7,6 +7,7 @@
   expat,
   fetchCrate,
   fetchFromGitLab,
+  fetchpatch,
   file,
   flex,
   glslang,
@@ -34,6 +35,7 @@
   stdenv,
   udev,
   valgrind-light,
+  venus-protocol,
   vulkan-loader,
   wayland,
   wayland-protocols,
@@ -105,7 +107,6 @@
     "wayland"
   ],
   vulkanLayers ? [
-    "anti-lag"
     "device-select"
     "intel-nullhw"
     "overlay"
@@ -153,6 +154,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./opencl.patch
+
+    # Fix panfrost build on 32-bit
+    # FIXME: remove in 27.1
+    (fetchpatch {
+      url = "https://gitlab.freedesktop.org/mesa/mesa/-/commit/e47f53b945d1e9e1fe1d1ed617835c9d7aa0d470.diff";
+      hash = "sha256-gCqjy0stXtravZxAQeMElpR5hATUkZ7mnyt95h2Pp54=";
+    })
   ];
 
   postPatch = ''
@@ -201,6 +209,10 @@ stdenv.mkDerivation (finalAttrs: {
   mesonFlags = [
     "--sysconfdir=/etc"
 
+    # Disable debug assertions for performance/compatibility
+    # https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/docs/meson.rst?ref_type=heads#options
+    (lib.mesonBool "b_ndebug" true)
+
     # What to build
     (lib.mesonOption "platforms" (lib.concatStringsSep "," eglPlatforms))
     (lib.mesonOption "gallium-drivers" (lib.concatStringsSep "," galliumDrivers))
@@ -222,6 +234,10 @@ stdenv.mkDerivation (finalAttrs: {
     # Enable virtio-gpu kernel mode driver (native context) support for amdgpu as well.
     # This option is ignored when RadeonSI/RADV are not being built.
     (lib.mesonBool "amdgpu-virtio" true)
+
+    (lib.mesonBool "intel-virtio-experimental" true)
+
+    (lib.mesonBool "panfrost-virtio" true)
 
     # Required for OpenCL
     (lib.mesonOption "clang-libdir" "${lib.getLib llvmPackages.clang-unwrapped}/lib")
@@ -287,6 +303,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.python # for shebang
     spirv-llvm-translator
     udev
+    venus-protocol
     vulkan-loader
     wayland
     wayland-protocols
@@ -344,6 +361,7 @@ stdenv.mkDerivation (finalAttrs: {
     moveToOutput bin/panfrost_texfeatures $cross_tools
     moveToOutput bin/panfrostdump $cross_tools
     moveToOutput bin/pco_clc $cross_tools
+    moveToOutput bin/pdsc_precomp $cross_tools
     moveToOutput bin/vtn_bindgen2 $cross_tools
 
     moveToOutput "lib/lib*OpenCL*" $opencl
@@ -351,6 +369,7 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $opencl/etc/OpenCL/vendors/
     echo $opencl/lib/libRusticlOpenCL.so > $opencl/etc/OpenCL/vendors/rusticl.icd
 
+    mkdir -p $spirv2dxil
     moveToOutput bin/spirv2dxil $spirv2dxil
     moveToOutput "lib/libspirv_to_dxil*" $spirv2dxil
   '';

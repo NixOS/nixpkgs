@@ -32,14 +32,14 @@ python3Packages.buildPythonApplication rec {
   # The websites yt-dlp deals with are a very moving target. That means that
   # downloads break constantly. Because of that, updates should always be backported
   # to the latest stable release.
-  version = "2026.08.19";
+  version = "2026.12.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "yt-dlp";
     repo = "yt-dlp";
     tag = version;
-    hash = "sha256-BM5ZeGTmHq+1xH6G/zsuCtjLgYgfRA11ya0zIHK5p4g=";
+    hash = "sha256-5cO2Eoym8PiAx0fk77C59Yrlk2+YcVaSwNdH7OT4Vzg=";
   };
 
   postPatch = ''
@@ -54,7 +54,6 @@ python3Packages.buildPythonApplication rec {
     ''}
   '';
 
-  __structuredAttrs = true;
   outputs = [
     "out"
     "man"
@@ -123,7 +122,7 @@ python3Packages.buildPythonApplication rec {
       "--prefix"
       "PATH"
       ":"
-      ''"${lib.makeBinPath packagesToBinPath}"''
+      (lib.makeBinPath packagesToBinPath)
     ];
 
   checkPhase = ''
@@ -179,6 +178,7 @@ python3Packages.buildPythonApplication rec {
     maintainers = with lib.maintainers; [
       SuperSandro2000
       _4evy
+      zowoq
     ];
   };
 }

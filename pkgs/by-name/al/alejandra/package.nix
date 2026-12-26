@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "alejandra";
-  version = "4.0.0";
+  version = "6.1.0";
 
   src = fetchFromGitHub {
     owner = "kamadorueda";
     repo = "alejandra";
     tag = finalAttrs.version;
-    hash = "sha256-Oi1n2ncF4/AWeY6X55o2FddIRICokbciqFYK64XorYk=";
+    hash = "sha256-CJO2R6hQXqkFpcwoIhQvyVaXXmZ/gxWg+4fG+FW5h64=";
   };
 
-  cargoHash = "sha256-IX4xp8llB7USpS/SSQ9L8+17hQk5nkXFP8NgFKVLqKU=";
+  cargoHash = "sha256-JveBYTyr4fnU3JVz0OvXUn845G4sn9LRL9uPMA2keuA=";
 
   passthru.tests = {
     version = testers.testVersion { package = alejandra; };

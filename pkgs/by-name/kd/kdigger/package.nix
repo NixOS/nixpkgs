@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X github.com/quarkslab/kdigger/commands.GITCOMMIT=$(cat COMMIT)"
+    ldflags+=("-X github.com/quarkslab/kdigger/commands.GITCOMMIT=$(cat COMMIT)")
   '';
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
@@ -57,6 +57,8 @@ buildGoModule (finalAttrs: {
 
     runHook postInstallCheck
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/quarkslab/kdigger";

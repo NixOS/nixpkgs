@@ -13,21 +13,29 @@
 }:
 buildDotnetModule (finalAttrs: {
   pname = "arcdps-log-manager";
-  version = "1.16.1";
+  version = "1.17.2";
 
   src = fetchFromGitHub {
     owner = "gw2scratch";
     repo = "evtc";
     tag = "manager-v${finalAttrs.version}";
-    hash = "sha256-mBckZvGJZozZrLPtQCBqHpEj0ukPxY1QmffntbgnEP8=";
+    hash = "sha256-tUjDmYuhTReOs4hc9h8y2RGZ09cqteKsyOSVeYybr8U=";
   };
 
   nugetDeps = ./deps.json;
 
+  postPatch = ''
+    substituteInPlace \
+      ArcdpsLogManager/ArcdpsLogManager.csproj \
+      ArcdpsLogManager.Gtk/ArcdpsLogManager.Gtk.csproj \
+      EVTCInspector/EVTCInspector.csproj \
+      --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
+  '';
+
   projectFile = "ArcdpsLogManager.Gtk/ArcdpsLogManager.Gtk.csproj";
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
 
   nativeBuildInputs = [
     wrapGAppsHook3

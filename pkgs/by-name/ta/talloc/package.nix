@@ -16,17 +16,21 @@
 
 stdenv.mkDerivation rec {
   pname = "talloc";
-  version = "2.4.4";
+  version = "2.6.0";
 
   src = fetchurl {
     url = "mirror://samba/talloc/talloc-${version}.tar.gz";
-    sha256 = "sha256-VeR5lAGME3Q0hVROcgZ4D/uzyElecEqZY2UD5ud6v1k=";
+    sha256 = "sha256-JuTPqvN++SS0UwefzAjvXethLK9lebEf4p6+3W9g2T0=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config
     python3
     wafHook
+    libxslt
     docbook-xsl-nons
     docbook_xml_dtd_42
   ]
@@ -37,7 +41,6 @@ stdenv.mkDerivation rec {
   buildInputs = [
     python3
     readline
-    libxslt
     libxcrypt
   ];
 

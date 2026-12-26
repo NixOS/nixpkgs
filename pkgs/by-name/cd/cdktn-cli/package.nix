@@ -1,9 +1,9 @@
 {
   lib,
   stdenv,
-  buildGoModule,
   faketty,
   fetchFromGitHub,
+  fetchGoModules,
   fetchPnpmDeps,
   go,
   makeWrapper,
@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cdktn-cli";
-  version = "0.24.0";
+  version = "0.25.2";
 
   src = fetchFromGitHub {
     owner = "open-constructs";
     repo = "cdk-terrain";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8vUGGg31MkuXdyvZo83GIoLZeJlOKIFgg3KlYU2F8hY=";
+    hash = "sha256-SAGwaC1MwMJQeulWpdODaoYFheDPwZa1k3OYK6d3pRo=";
   };
 
   pnpmWorkspaces = [ "cdktn-cli..." ];
@@ -38,31 +38,27 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     fetcherVersion = 3;
-    hash = "sha256-2DTexRQg/n454cKaYitFT3KAT8BR+153KxlYMaa1NXM=";
+    hash = "sha256-VzT7a6xz/VAKkEOx6TkaO9TukO/ljPgDaqV1b2gG8L0=";
     pnpm = pnpm_10;
   };
 
-  hcl2json-go-modules =
-    (buildGoModule {
-      pname = "cdktn-hcl2json-go-modules";
-      inherit (finalAttrs) version src;
-      modRoot = "packages/@cdktn/hcl2json";
-      vendorHash = "sha256-OiKPq0CHkOxJaFzgsaNJ02tasvHtHWylmaPRPayJob4=";
-      proxyVendor = true;
-      doCheck = false;
-      env.GOWORK = "off";
-    }).goModules;
+  hcl2json-go-modules = fetchGoModules {
+    pname = "cdktn-hcl2json-go-modules";
+    inherit (finalAttrs) version src;
+    modRoot = "packages/@cdktn/hcl2json";
+    hash = "sha256-OiKPq0CHkOxJaFzgsaNJ02tasvHtHWylmaPRPayJob4=";
+    proxyVendor = true;
+    env.GOWORK = "off";
+  };
 
-  hcltools-go-modules =
-    (buildGoModule {
-      pname = "cdktn-hcltools-go-modules";
-      inherit (finalAttrs) version src;
-      modRoot = "packages/@cdktn/hcl-tools";
-      vendorHash = "sha256-orGxkYEQVtTKvXb7/FD/CLwqSINgBQFTF5arbR0xAvE=";
-      proxyVendor = true;
-      doCheck = false;
-      env.GOWORK = "off";
-    }).goModules;
+  hcltools-go-modules = fetchGoModules {
+    pname = "cdktn-hcltools-go-modules";
+    inherit (finalAttrs) version src;
+    modRoot = "packages/@cdktn/hcl-tools";
+    hash = "sha256-orGxkYEQVtTKvXb7/FD/CLwqSINgBQFTF5arbR0xAvE=";
+    proxyVendor = true;
+    env.GOWORK = "off";
+  };
 
   pnpmInstallFlags = [ "--shamefully-hoist" ];
   strictDeps = true;
@@ -80,10 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = ''
-    # Fix tests (workaround for https://github.com/open-constructs/cdk-terrain/issues/381)
-    substituteInPlace jest.preset.js \
-      --replace-fail "...nxPreset," "...nxPreset, transform: {},"
-
     patchShebangs packages
   '';
 
@@ -108,11 +100,16 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   doCheck = true;
+  __darwinAllowLocalNetworking = true;
   checkPhase = ''
     runHook preCheck
 
-    # Skip tests that require terraform (unfree)
+    # The tests use this variable, rather than $HOME, so we can't use writableTmpDirAsHomeHook here
+    export CDKTF_HOME=$(mktemp -d)
+
+    # Skip tests that require terraform (unfree). At least two workers are required for the tests to work
     pnpm --filter cdktn-cli exec jest \
+      --maxWorkers=$(( NIX_BUILD_CORES > 2 ? NIX_BUILD_CORES : 2 )) \
       --testPathIgnorePatterns \
        "src/test/cmds/convert.test.ts"
 
@@ -122,7 +119,10 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    pnpm install --force --offline --production --ignore-scripts --shamefully-hoist --filter "cdktn-cli..."
+    # pnpm prune breaks the application, so remove node_modules and reinstall prod deps from the lockfile, as recommended
+    # for monorepos in the docs (https://pnpm.io/10.x/cli/prune)
+    find . -name node_modules -type d -prune -exec rm -rf {} +
+    pnpm install --frozen-lockfile --offline --production --ignore-scripts --shamefully-hoist --filter "cdktn-cli..."
 
     mkdir -p "$out/lib/cdktn"
     cp -r node_modules packages package.json "$out/lib/cdktn/"

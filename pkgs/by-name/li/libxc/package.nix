@@ -6,17 +6,18 @@
   cmake,
   gfortran,
   perl,
-  version ? "6.2.2",
+  python3,
+  version ? "7.2.2",
 }:
 
 let
   versionHashes = {
     "6.2.2" = "sha256-JYhuyW95I7Q0edLIe7H//+ej5vh6MdAGxXjmNxDMuhQ=";
-    "7.0.0" = "sha256-mGyGtKDurOrSS0AYrtwhF62pJGPBLbPPNBgFV7fyyug=";
+    "7.2.2" = "sha256-xVl3P+HGhy+pxurwssyPKKy6ziFKf9/bAbAD7NCWrfQ=";
   };
 
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "libxc";
   inherit version;
 
@@ -24,10 +25,10 @@ stdenv.mkDerivation rec {
     owner = "libxc";
     repo = "libxc";
     rev = version;
-    hash = versionHashes."${version}";
+    hash = versionHashes."${finalAttrs.version}";
   };
 
-  patches = [
+  patches = lib.optionals (lib.versionOlder version "7.1.0") [
     # Fix build with newer CMake versions
     (fetchpatch {
       url = "https://gitlab.com/libxc/libxc/-/commit/450202adb8a3d698841dca853f2999b1befd932e.patch";
@@ -35,9 +36,8 @@ stdenv.mkDerivation rec {
     })
   ];
 
-  # Timeout increase has already been included upstream in master.
-  # Check upon updates if this can be removed.
-  postPatch = ''
+  # Timeout increase has been included upstream 7.1.0.
+  postPatch = lib.optionalString (lib.versionOlder version "7.1.0") ''
     substituteInPlace testsuite/CMakeLists.txt \
         --replace "PROPERTIES TIMEOUT 1" "PROPERTIES TIMEOUT 30"
   '';
@@ -47,10 +47,19 @@ stdenv.mkDerivation rec {
     "dev"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     perl
     cmake
     gfortran
+  ]
+  ++ lib.optionals (lib.versionAtLeast version "7.1.0") [
+    (python3.withPackages (ps: [
+      ps.pytest
+      ps.numpy
+    ]))
   ];
 
   preConfigure = ''
@@ -70,12 +79,20 @@ stdenv.mkDerivation rec {
 
   doCheck = true;
 
+  # Exclude python-tests: they require ENABLE_PYTHON=ON and the pylibxc module,
+  # which is not built in the default configuration.
+  checkPhase = ''
+    runHook preCheck
+    ctest --exclude-regex python-tests --output-on-failure
+    runHook postCheck
+  '';
+
   meta = {
     description = "Library of exchange-correlation functionals for density-functional theory";
     mainProgram = "xc-info";
-    homepage = "https://www.tddft.org/programs/Libxc/";
+    homepage = "https://libxc.gitlab.io";
     license = lib.licenses.mpl20;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ markuskowa ];
   };
-}
+})

@@ -136,16 +136,14 @@ rec {
   };
 
   # Problem kinds that are currently allowed to be specified in `meta.problems`
-  manualKinds = lib.filterAttrs (name: value: value.manualAllowed) kinds;
+  manualKinds = filterAttrs (name: value: value.manualAllowed) kinds;
   # Problem kinds that are currently only allowed to be specified once
-  uniqueKinds = lib.filterAttrs (name: value: value.isUnique) kinds;
+  uniqueKinds = filterAttrs (name: value: value.isUnique) kinds;
 
-  disallowNixpkgsInternalUseKinds = lib.filterAttrs (
-    name: value: !value.nixpkgsInternalUseAllowed
-  ) kinds;
+  disallowNixpkgsInternalUseKinds = filterAttrs (name: value: !value.nixpkgsInternalUseAllowed) kinds;
 
-  automaticProblems = lib.mapAttrsToList (name: value: value.automatic // { kindName = name; }) (
-    lib.filterAttrs (name: value: value.automatic != null) kinds
+  automaticProblems = mapAttrsToList (name: value: value.automatic // { kindName = name; }) (
+    filterAttrs (name: value: value.automatic != null) kinds
   );
 
   genAutomaticProblems =
@@ -525,9 +523,13 @@ rec {
       processProblems pname problemsToHandle;
 
   completeMetaProblems =
-    config: attrs:
+    config:
+    let
+      automaticProblems = genAutomaticProblems config;
+    in
+    attrs:
     mapAttrs (name: problem: { kind = name; } // problem) (
-      (attrs.meta.problems or { }) // genAutomaticProblems config attrs
+      (attrs.meta.problems or { }) // automaticProblems attrs
     );
 
   processProblems =
@@ -561,7 +563,7 @@ rec {
             # Only there for PR CI evaluation
             handleProblem =
               handleEvalIssue:
-              lib.foldl' (result: problem: handleEvalIssue problem.kind (fullMessage problem)) true errorProblems;
+              foldl' (result: problem: handleEvalIssue problem.kind (fullMessage problem)) true errorProblems;
             msg = ''
               has problems:
               ${concatMapStringsSep "\n" (x: "- ${fullMessage x}") errorProblems}

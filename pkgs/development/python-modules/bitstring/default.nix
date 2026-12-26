@@ -2,29 +2,29 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  bitarray,
   setuptools,
+  tibs,
   pytest-benchmark,
   pytestCheckHook,
 }:
 
 buildPythonPackage rec {
   pname = "bitstring";
-  version = "4.3.1";
+  version = "5.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scott-griffiths";
     repo = "bitstring";
-    tag = "bitstring-${version}";
-    hash = "sha256-ZABAd42h+BqcpKTFV5PxcBN3F8FKV6Qw3rhP13eX57k=";
+    tag = version;
+    hash = "sha256-JDHoUmDlRlTJI2Dd3M6QKFjR0LgC5yroRi9QbhSHm7U=";
   };
 
   pythonRelaxDeps = [ "bitarray" ];
 
   build-system = [ setuptools ];
 
-  dependencies = [ bitarray ];
+  dependencies = [ tibs ];
 
   nativeCheckInputs = [
     pytest-benchmark

@@ -48,11 +48,11 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "PortfolioPerformance";
-  version = "0.87.0";
+  version = "0.91.0";
 
   src = fetchurl {
     url = "https://github.com/buchen/portfolio/releases/download/${finalAttrs.version}/PortfolioPerformance-${finalAttrs.version}-linux.gtk.x86_64.tar.gz";
-    hash = "sha256-HCgMc8w7rT2vkM1PglsR8CaAOTqpe/KMZg90vC+R55I=";
+    hash = "sha256-Oz12ufcMYpu0txKKW8VVJUeKSq1xu3hqiIdVLwNTe+M=";
   };
 
   nativeBuildInputs = [

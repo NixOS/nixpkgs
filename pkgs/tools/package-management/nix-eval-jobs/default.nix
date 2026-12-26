@@ -1,29 +1,32 @@
 {
   lib,
-  boost,
   fetchFromGitHub,
   meson,
   ninja,
   curl,
+  mimalloc,
   nlohmann_json,
   pkg-config,
   stdenv,
   nixComponents,
 }:
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "nix-eval-jobs";
-  version = "2.35.2";
+  version = "2.36.0";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "NixOS";
     repo = "nix-eval-jobs";
-    tag = "v${version}";
-    hash = "sha256-qHxk1wVKqz/UMtVC14ugkhySbqYcRQbwobyeO/fhAf0=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-hagMdrmYvx2TunYM5u53o11/M2CYVV59BIThROt62Lo=";
   };
 
   buildInputs = [
-    boost
     curl
+    mimalloc
     nlohmann_json
     nixComponents.nix-store
     nixComponents.nix-fetchers
@@ -64,4 +67,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.unix;
     mainProgram = "nix-eval-jobs";
   };
-}
+})

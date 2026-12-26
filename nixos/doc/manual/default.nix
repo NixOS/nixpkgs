@@ -12,20 +12,23 @@
 }:
 
 let
-  inherit (pkgs) buildPackages runCommand docbook_xsl_ns;
+  inherit (pkgs) buildPackages runCommand docbook-xsl-ns;
 
   inherit (pkgs.lib)
     evalModules
     hasPrefix
     removePrefix
+    removeSuffix
     flip
     foldr
     types
     mkOption
     escapeShellArg
+    escapeShellArgs
+    optional
     concatMapStringsSep
+    sortOn
     sourceFilesBySuffices
-    modules
     ;
 
   common = import ./common.nix;
@@ -40,6 +43,13 @@ let
   # you'd need to include `extraSources = [ pkgs.customModules ]`
   prefixesToStrip = map (p: "${toString p}/") ([ prefix ] ++ extraSources);
   stripAnyPrefixes = flip (foldr removePrefix) prefixesToStrip;
+
+  moduleChapterId =
+    p:
+    let
+      stem = removeSuffix ".nix" (baseNameOf p.file);
+    in
+    if stem == "default" then baseNameOf (dirOf p.file) else stem;
 
   optionsDoc = buildPackages.nixosOptionsDoc {
     inherit
@@ -104,12 +114,19 @@ let
 
     cp -r ${../../../doc/release-notes} ./release-notes-nixpkgs
 
+    cp --no-preserve=all ${./nav.json} nav.json
+
     substituteInPlace ./manual.md \
       --replace-fail '@NIXOS_VERSION@' "${version}"
-    substituteInPlace ./configuration/configuration.md \
+    # Module chapters sorted by filename
+    substituteInPlace ./nav.json \
       --replace-fail \
-          '@MODULE_CHAPTERS@' \
-          ${escapeShellArg (concatMapStringsSep "\n" (p: "${p.value}") config.meta.doc)}
+          '"@MODULE_CHAPTERS@"' \
+          ${escapeShellArg (
+            concatMapStringsSep ",\n" (p: ''{ "id": "${moduleChapterId p}", "file": "${p.value}" }'') (
+              sortOn (p: p.file) config.meta.doc
+            )
+          )}
     substituteInPlace ./nixos-options.md \
       --replace-fail \
         '@NIXOS_OPTIONS_JSON@' \
@@ -134,7 +151,7 @@ let
     inherit
       (evalModules {
         modules = [
-          (modules.importApply ../../../lib/services/service.nix {
+          (pkgs.lib.importService {
             pkgs = throw "nixos docs / portableServiceOptions: Do not reference pkgs in docs";
           })
         ];
@@ -164,6 +181,25 @@ let
       };
   };
 
+  renderArgs = [
+    "--manpage-urls=${manpageUrls}"
+  ]
+  ++ optional checkRedirects "--redirects=${./redirects.json}"
+  ++ [
+    "--revision=${revision}"
+    "--generator=nixos-render-docs ${pkgs.lib.version}"
+    "--stylesheet=style.css"
+    "--stylesheet=highlightjs/mono-blue.css"
+    "--script=./highlightjs/highlight.pack.js"
+    "--script=./highlightjs/loader.js"
+    "--script=./anchor.min.js"
+    "--script=./anchor-use.js"
+    "--sidebar-depth=4"
+    "--header=${./header.html}"
+    "--no-navheader"
+    "--experimental-config=nav.json"
+  ];
+
 in
 rec {
   inherit (optionsDoc) optionsJSON optionsNix optionsDocBook;
@@ -191,19 +227,7 @@ rec {
         ${prepareManualFromMD}
 
         nixos-render-docs -j $NIX_BUILD_CORES manual html \
-          --manpage-urls ${manpageUrls} \
-          ${if checkRedirects then "--redirects ${./redirects.json}" else ""} \
-          --revision ${escapeShellArg revision} \
-          --generator "nixos-render-docs ${pkgs.lib.version}" \
-          --stylesheet style.css \
-          --stylesheet highlightjs/mono-blue.css \
-          --script ./highlightjs/highlight.pack.js \
-          --script ./highlightjs/loader.js \
-          --script ./anchor.min.js \
-          --script ./anchor-use.js \
-          --sidebar-depth 2 \
-          --header ${./header.html}\
-          --no-navheader \
+          ${escapeShellArgs renderArgs} \
           ./manual.md \
           $dst/${common.indexPath}
 
@@ -213,6 +237,22 @@ rec {
         echo "nix-build out $out" >> $out/nix-support/hydra-build-products
         echo "doc manual $dst" >> $out/nix-support/hydra-build-products
       ''; # */
+
+  manualLocations =
+    runCommand "nixos-manual-locations"
+      {
+        nativeBuildInputs = [ buildPackages.nixos-render-docs ];
+        inputs = sourceFilesBySuffices ./. [ ".md" ];
+      }
+      ''
+        ${prepareManualFromMD}
+
+        nixos-render-docs -j $NIX_BUILD_CORES manual html \
+          ${escapeShellArgs renderArgs} \
+          --dump-locations \
+          ./manual.md \
+          ${common.indexPath} > $out
+      '';
 
   # Alias for backward compatibility. TODO(@oxij): remove eventually.
   manual = manualHTML;
@@ -260,7 +300,7 @@ rec {
         printf "%s" "$doc" | xsltproc \
           --param chapter.autolabel 0 \
           --nonet --xinclude --output $dst/epub/ \
-          ${docbook_xsl_ns}/xml/xsl/docbook/epub/docbook.xsl \
+          ${docbook-xsl-ns}/xml/xsl/docbook/epub/docbook.xsl \
           -
 
         echo "application/epub+zip" > mimetype

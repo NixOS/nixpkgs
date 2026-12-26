@@ -4,19 +4,24 @@
   python3Packages,
 }:
 
-python3Packages.buildPythonPackage rec {
+python3Packages.buildPythonPackage (finalAttrs: {
   pname = "nengo-gui";
-  version = "0.4.9";
-  format = "setuptools";
+  version = "0.6.0";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nengo";
     repo = "nengo-gui";
-    tag = "v${version}";
-    sha256 = "sha256-aBi4roe9pqPmpbW5zrbDoIvyH5mTKgIzL2O5j1+VBMY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-nm5rHXKTzVxrhEJ/ajEFC7yMzYicn+5ubeB2fHhoLys=";
   };
 
-  propagatedBuildInputs = with python3Packages; [ nengo ];
+  build-system = with python3Packages; [ setuptools ];
+
+  dependencies = with python3Packages; [
+    nengo
+    jedi
+  ];
 
   # checks req missing:
   #   pyimgur
@@ -28,4 +33,4 @@ python3Packages.buildPythonPackage rec {
     license = lib.licenses.unfreeRedistributable;
     maintainers = [ ];
   };
-}
+})

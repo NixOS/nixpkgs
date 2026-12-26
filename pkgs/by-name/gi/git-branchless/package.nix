@@ -6,6 +6,8 @@
   openssl,
   pkg-config,
   rustPlatform,
+  libgit2,
+  zlib,
   sqlite,
   stdenv,
   versionCheckHook,
@@ -14,6 +16,8 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "git-branchless";
   version = "0.11.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "arxanas";
@@ -28,6 +32,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     ncurses
+    libgit2
+    zlib
     openssl
     sqlite
   ];

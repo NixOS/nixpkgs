@@ -14,6 +14,7 @@
   webkitgtk_4_1,
   clutter-gtk,
   clutter-gst,
+  libxrandr,
   wrapGAppsHook3,
   nemo,
   xreader,
@@ -21,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nemo-preview";
-  version = "6.6.0";
+  version = "6.8.2";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "nemo-extensions";
     tag = finalAttrs.version;
-    hash = "sha256-tXeMkaCYnWzg+6ng8Tyg4Ms1aUeE3xiEkQ3tKEX6Vv8=";
+    hash = "sha256-CZwBv+YaYnGZU9uvyOQsXUuoW+D/KQjbLTPBh29b5UQ=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/nemo-preview";
@@ -49,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     webkitgtk_4_1
     clutter-gtk
     clutter-gst
+    libxrandr
     nemo
     xreader
   ];

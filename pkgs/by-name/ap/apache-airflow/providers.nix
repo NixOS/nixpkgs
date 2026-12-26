@@ -923,7 +923,7 @@
   };
 
   pinecone = {
-    deps = [ ];
+    deps = [ "pinecone" ];
     imports = [
       "airflow.providers.pinecone"
       "airflow.providers.pinecone.get_provider_info"
@@ -1024,7 +1024,7 @@
       "asyncssh"
       "paramiko"
       "pysftp"
-      "sshfs"
+      "sshfs-fuse"
     ];
     imports = [
       "airflow.providers.sftp"

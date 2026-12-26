@@ -1,5 +1,4 @@
 {
-  stdenv,
   lib,
   buildPythonPackage,
   click,
@@ -74,7 +73,6 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [ "test_show_clip" ];
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Password manager pass in Python";
     mainProgram = "pypass";
     homepage = "https://github.com/aviau/python-pass";

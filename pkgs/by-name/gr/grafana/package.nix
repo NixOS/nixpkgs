@@ -1,13 +1,13 @@
 {
   lib,
   stdenv,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   removeReferencesTo,
   tzdata,
   wire,
-  yarn-berry_4,
-  yarn-berry_4-fetcher,
+  pnpmConfigHook,
+  pnpm_12,
   buildPackages,
   python3,
   jq,
@@ -17,44 +17,56 @@
   xcbuild,
   faketty,
   nodejs,
+  withSourceMaps ? false,
 }:
 
-buildGoModule (finalAttrs: {
+let
+  wire' = wire.override { buildGoModule = buildGo127Module; };
+in
+let
+  wire = wire';
+in
+buildGo127Module (finalAttrs: {
   pname = "grafana";
-  version = "13.1.4";
+  version = "13.4.1";
 
   subPackages = [
     "pkg/cmd/grafana"
-    "pkg/cmd/grafana-server"
-    "pkg/cmd/grafana-cli"
   ];
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "grafana";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Ki3P6ukIj7KgF9sIcJGdO7NXA2ZLIyWFOIHRUZ5uiVk=";
+    hash = "sha256-bwd9UwflirlsMDSHE7EauL3AVqGA88TrW4xxOZC8FKE=";
   };
 
   # borrowed from: https://github.com/NixOS/nixpkgs/blob/d70d9425f49f9aba3c49e2c389fe6d42bac8c5b0/pkgs/development/tools/analysis/snyk/default.nix#L20-L22
   env = {
-    CYPRESS_INSTALL_BINARY = 0;
-    PUPPETEER_SKIP_DOWNLOAD = 1;
+    # If this isn't turned off, a grafana build leaves behind a daemon
+    # monitoring for additional file changes.
+    NX_DAEMON = "false";
+    NX_ISOLATE_PLUGINS = "false";
 
     # The build OOMs on memory constrained aarch64 without this
     NODE_OPTIONS = "--max_old_space_size=4096";
   };
 
-  missingHashes = ./missing-hashes.json;
   # Since this is not a dependency attribute the buildPackages has to be specified.
-  offlineCache = buildPackages.yarn-berry_4-fetcher.fetchYarnBerryDeps {
-    inherit (finalAttrs) src missingHashes;
-    hash = "sha256-wL2m4z/d6NkXYOSBGjju3EQZElTgI2MLK/fYzNucNKU=";
+  pnpmDeps = buildPackages.fetchPnpmDeps {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      ;
+    pnpm = pnpm_12;
+    fetcherVersion = 4;
+    hash = "sha256-0fj/ZJSZiwkwnWzEmYb963seqyyBbSERd/N2c0foJIk=";
   };
 
-  disallowedRequisites = [ finalAttrs.offlineCache ];
+  disallowedRequisites = [ finalAttrs.pnpmDeps ];
 
-  vendorHash = "sha256-OrjNdnDB1lfiig14Ojg24zXa/gOilfZWY4j9hpBZAoQ=";
+  vendorHash = "sha256-uRUvRxNArdcOJnhR+bVwetCZsy0RFY7qnGjW0iZi6JU=";
 
   # Grafana seems to just set it to the latest version available
   # nowadays.
@@ -83,8 +95,8 @@ buildGoModule (finalAttrs: {
     (python3.pythonOnBuildForHost.withPackages (ps: [ ps.distutils ]))
     faketty
     nodejs
-    yarn-berry_4
-    yarn-berry_4-fetcher.yarnBerryConfigHook
+    pnpmConfigHook
+    pnpm_12
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild.xcbuild ];
 
@@ -93,7 +105,7 @@ buildGoModule (finalAttrs: {
   overrideModAttrs = (
     old: {
       nativeBuildInputs = lib.filter (
-        x: lib.getName x != (lib.getName buildPackages.yarn-berry_4-fetcher.yarnBerryConfigHook)
+        x: lib.getName x != (lib.getName buildPackages.pnpmConfigHook)
       ) old.nativeBuildInputs;
     }
   );
@@ -118,8 +130,7 @@ buildGoModule (finalAttrs: {
     # After having built all the Go code, run the JS builders now.
 
     # Workaround for https://github.com/nrwl/nx/issues/22445
-    faketty yarn run build
-    yarn run plugins:build-bundled
+    faketty pnpm run build
   '';
 
   ldflags = [
@@ -141,11 +152,16 @@ buildGoModule (finalAttrs: {
   postInstall = ''
     mkdir -p $out/share/grafana
     cp -r public conf $out/share/grafana/
+    find "$out/share/grafana/public" -type d -name node_modules -prune -exec rm -rf {} +
+    find "$out/share/grafana/public" -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.snap" \) -delete
+  ''
+  + lib.optionalString (!withSourceMaps) ''
+    find "$out/share/grafana/public" -type f -name "*.js.map" -delete
   '';
 
   postFixup = ''
     while read line; do
-      remove-references-to -t $offlineCache "$line"
+      remove-references-to -t $pnpmDeps "$line"
     done < <(find $out -type f -name '*.js.map' -or -name '*.js')
   '';
 

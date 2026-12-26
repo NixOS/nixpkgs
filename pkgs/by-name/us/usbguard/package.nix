@@ -10,7 +10,7 @@
   libxslt,
   libxml2,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   dbus-glib,
   libcap_ng,
   libqb,
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt # xsltproc
     libxml2 # xmllint
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     dbus-glib # gdbus-codegen
     protobuf # protoc
   ];
@@ -65,6 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-polkit"
   ];
 
+  postPatch = ''
+    substituteInPlace configure.ac \
+      --replace-fail '-std=c++17' '-std=c++20'
+  '';
+
   enableParallelBuilding = true;
 
   postInstall = ''
@@ -86,5 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     maintainers = [ lib.maintainers.tnias ];
+    mainProgram = "usbguard";
   };
 })

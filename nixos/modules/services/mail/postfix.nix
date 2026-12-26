@@ -209,6 +209,17 @@ let
         ];
     };
 
+  mkMasterCfArgs =
+    options:
+    lib.concatLists (
+      lib.mapAttrsToList (opt: val: [
+        "-o"
+        # Use long form parameter syntax to protect whitespaces in parameter values
+        # per https://www.postfix.org/master.5.html
+        "{ ${opt} = ${val} }"
+      ]) options
+    );
+
   masterCfContent =
     let
 
@@ -439,9 +450,6 @@ in
         };
         description = ''
           Options for the submission config via smtps in master.cf.
-
-          smtpd_tls_security_level will be set to encrypt, if it is missing
-          or has one of the values "may" or "none".
 
           smtpd_tls_wrappermode with value "yes" will be added automatically.
         '';
@@ -1145,14 +1153,7 @@ in
             type = "inet";
             private = false;
             command = "smtpd";
-            args =
-              let
-                mkKeyVal = opt: val: [
-                  "-o"
-                  (opt + "=" + val)
-                ];
-              in
-              lib.concatLists (lib.mapAttrsToList mkKeyVal cfg.submissionOptions);
+            args = mkMasterCfArgs cfg.submissionOptions;
           };
         }
         // lib.optionalAttrs cfg.enableSmtp {
@@ -1176,26 +1177,12 @@ in
             type = "inet";
             private = false;
             command = "smtpd";
-            args =
-              let
-                mkKeyVal = opt: val: [
-                  "-o"
-                  (opt + "=" + val)
-                ];
-                adjustSmtpTlsSecurityLevel =
-                  !(cfg.submissionsOptions ? smtpd_tls_security_level)
-                  || cfg.submissionsOptions.smtpd_tls_security_level == "none"
-                  || cfg.submissionsOptions.smtpd_tls_security_level == "may";
-                submissionsOptions =
-                  cfg.submissionsOptions
-                  // {
-                    smtpd_tls_wrappermode = "yes";
-                  }
-                  // lib.optionalAttrs adjustSmtpTlsSecurityLevel {
-                    smtpd_tls_security_level = "encrypt";
-                  };
-              in
-              lib.concatLists (lib.mapAttrsToList mkKeyVal submissionsOptions);
+            args = mkMasterCfArgs (
+              cfg.submissionsOptions
+              // {
+                smtpd_tls_wrappermode = "yes";
+              }
+            );
           };
         };
       }

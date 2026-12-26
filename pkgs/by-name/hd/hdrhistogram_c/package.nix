@@ -11,26 +11,22 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hdrhistogram_c";
-  version = "0.11.10";
+  version = "0.12.1";
 
   src = fetchFromGitHub {
     owner = "HdrHistogram";
     repo = "HdrHistogram_c";
     tag = finalAttrs.version;
-    hash = "sha256-LMZj7vuxOA1bgU/J10IKnyNe3R0dk2AA1ydLTHun4vg=";
+    hash = "sha256-g21W1XHP/GxTI5Ifsj49SjLQdaXh0SFKzQiAnMZmv10=";
   };
 
-  # Fix build on i686 by not trying to build AVX2 code
-  # Submitted upstream: https://github.com/HdrHistogram/HdrHistogram_c/pull/143
-  patches = [
-    ./no-avx2-i386.patch
-  ];
-
-  buildInputs = [ zlib ];
   nativeBuildInputs = [
     cmake
     validatePkgConfig
   ];
+  buildInputs = [ zlib ];
+
+  strictDeps = true;
 
   cmakeFlags = lib.optionals stdenv.hostPlatform.isStatic [
     (lib.cmakeBool "HDR_HISTOGRAM_BUILD_SHARED" false)
@@ -56,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
       versionCheck = true;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "C port or High Dynamic Range (HDR) Histogram";

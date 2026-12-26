@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gifsicle";
-  version = "1.96";
+  version = "1.100";
 
   src = fetchurl {
     url = "https://www.lcdf.org/gifsicle/gifsicle-${finalAttrs.version}.tar.gz";
-    hash = "sha256-/SPSeWgabf48FSZOM/NEBFs7pHPaTRn0nmelCZSwd/s=";
+    hash = "sha256-q8We5zjIwJ2XpbXkc9AMtDMW2+SvlBxMKEDjLKAd84Y=";
   };
 
   buildInputs = lib.optionals gifview [

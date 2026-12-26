@@ -5,6 +5,7 @@
   rustPlatform,
   bashInteractive,
   coreutils,
+  installAgentSkills,
   installShellFiles,
   libiconv,
   mdbook,
@@ -16,12 +17,10 @@
   # run the compiled `generate-book` utility to prepare the files for mdbook
   withDocumentation ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
 }:
-let
-  version = "1.58.0";
-in
-rustPlatform.buildRustPackage {
-  inherit version;
+
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "just";
+  version = "1.60.0";
   outputs = [
     "out"
   ]
@@ -35,15 +34,17 @@ rustPlatform.buildRustPackage {
   src = fetchFromGitHub {
     owner = "casey";
     repo = "just";
-    tag = version;
-    hash = "sha256-yAjirHM3/+Pv9AhcaW7Ab992vwQhh20axK42Gl2LNEA=";
+    tag = finalAttrs.version;
+    hash = "sha256-BIMMVZfJhrX+dCiKeP8TJ5OhOkEtdFeFuuGfy5nEU4o=";
   };
 
-  cargoHash = "sha256-zpP5XLmgQFH4+B97zMhh+iE6kS+PHTh9heH89rXCQo0=";
+  cargoHash = "sha256-8bbUEL/5+7W0yEj0+AgD+lhou0wih8Lel0mGsLWLGHM=";
 
-  nativeBuildInputs =
-    lib.optionals (installShellCompletions || installManPages) [ installShellFiles ]
-    ++ lib.optionals withDocumentation [ mdbook ];
+  nativeBuildInputs = [
+    installAgentSkills
+  ]
+  ++ lib.optionals (installShellCompletions || installManPages) [ installShellFiles ]
+  ++ lib.optionals withDocumentation [ mdbook ];
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 
   preCheck = ''
@@ -81,6 +82,7 @@ rustPlatform.buildRustPackage {
     "--skip=config::tests::show_arguments" # interferes with JUST_CHOOSER being set
     "--skip=edit::editor_precedence" # trying to run "vim" fails as there's no /usr/bin/env or which in the sandbox to find vim and the dependency is not easily patched
     "--skip=shebang::run_shebang" # test case very rarely fails with "Text file busy"
+    "--skip=shebang::powershell_shebang_on_unix_has_no_bom" # requires powershell
   ];
 
   postInstall =
@@ -101,6 +103,7 @@ rustPlatform.buildRustPackage {
       installShellCompletion --cmd just \
         --bash <($out/bin/just --completions bash) \
         --fish <($out/bin/just --completions fish) \
+        --nushell <($out/bin/just --completions nushell) \
         --zsh <($out/bin/just --completions zsh)
     '';
 
@@ -110,15 +113,14 @@ rustPlatform.buildRustPackage {
 
   meta = {
     homepage = "https://github.com/casey/just";
-    changelog = "https://github.com/casey/just/blob/${version}/CHANGELOG.md";
+    changelog = "https://github.com/casey/just/blob/${finalAttrs.version}/CHANGELOG.md";
     description = "Handy way to save and run project-specific commands";
     license = lib.licenses.cc0;
     maintainers = with lib.maintainers; [
       jk
       ryan4yin
       xrelkd
-      yvnth
     ];
     mainProgram = "just";
   };
-}
+})

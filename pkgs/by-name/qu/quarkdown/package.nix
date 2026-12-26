@@ -7,6 +7,14 @@
   dart-sass,
   libarchive,
   makeWrapper,
+  coreutils,
+  findutils,
+  gnused,
+  nodejs,
+  fetchNpmDeps,
+  npmHooks,
+  versionCheckHook,
+  nix-update-script,
 }:
 
 let
@@ -14,13 +22,20 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "quarkdown";
-  version = "1.6.1";
+  version = "2.8.0";
 
   src = fetchFromGitHub {
     owner = "iamgio";
     repo = "quarkdown";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rCHpsCjPJRAh4a6GSwLqTIhAShTMLdED2LeE+Jxd/1Y=";
+    hash = "sha256-8Kf0M3dYggIRg7QGXgogUXIZHfwXd5pHBrSbC5Pi5ko=";
+  };
+
+  npmRoot = "quarkdown-html";
+  npmDeps = fetchNpmDeps {
+    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+    src = "${finalAttrs.src}/quarkdown-html";
+    hash = "sha256-SP4KkSa9MbR7Tuto7xGaH3kuBlx7YqZ8JJVBaAPkgX8=";
   };
 
   postPatch = ''
@@ -46,7 +61,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cat <<EOF >> build.gradle.kts
 
     dependencies {
-      dokkaPlugin("org.jetbrains.dokka:all-modules-page-plugin:2.0.0")
+      dokkaPlugin("org.jetbrains.dokka:all-modules-page-plugin:2.2.0")
+    }
+    EOF
+
+    # Use nixpkgs' JRE instead of a jlink-bundled one (needs a full JDK)
+    cat <<EOF >> build.gradle.kts
+
+    afterEvaluate {
+      tasks.findByName("bundleRuntime")?.onlyIf { false }
+    }
+    EOF
+
+    # node_modules is provided by npmConfigHook
+    cat <<EOF >> quarkdown-html/build.gradle.kts
+
+    afterEvaluate {
+      tasks.findByName("npmInstall")?.onlyIf { false }
     }
     EOF
 
@@ -66,6 +97,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     dart-sass
     libarchive
     makeWrapper
+    nodejs
+    npmHooks.npmConfigHook
   ];
   buildInputs = [ jre ];
 
@@ -73,6 +106,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     pkg = finalAttrs.finalPackage;
     data = ./deps.json;
   };
+  # KSP resolves its processor classpath in detached configurations
+  gradleUpdateTask = "nixDownloadDeps :quarkdown-core:kspKotlinJvm :quarkdown-stdlib:kspKotlinJvm :quarkdown-native-library-processor:kspKotlin";
   __darwinAllowLocalNetworking = true;
   gradleFlags = [
     # According to the nixpkgs gradle docs
@@ -80,6 +115,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # Display useful messages for troubleshooting
     "--stacktrace"
     "--info"
+    # Some subprojects don't pin Java and Kotlin to the same JVM target
+    "-Pkotlin.jvm.target.validation.mode=warning"
   ];
 
   # TODO(@Pandapip1): Too many tests depend on networking and no clear way to disable those specific tests
@@ -95,11 +132,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     rm $out/bin/*.bat
 
     for script in $out/bin/*; do
-      wrapProgram $script --set-default JAVA_HOME "${jre.home}"
+      wrapProgram $script \
+        --set-default JAVA_HOME "${jre.home}" \
+        --prefix PATH : ${
+          lib.makeBinPath [
+            coreutils
+            findutils
+            gnused
+          ]
+        }
     done
 
     runHook postInstall
   '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Modern Markdown-based typesetting system";
@@ -108,6 +158,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ pandapip1 ];
     # Build broken on Darwin (seems to try to do non-local networking)
     # I'm assuming this means the BSDs are also broken
+    mainProgram = "quarkdown";
     platforms = lib.platforms.linux;
     sourceProvenance = with lib.sourceTypes; [
       fromSource

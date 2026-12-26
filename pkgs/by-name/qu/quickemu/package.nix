@@ -59,13 +59,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "quickemu";
-  version = "4.9.9";
+  version = "4.9.10";
 
   src = fetchFromGitHub {
     owner = "quickemu-project";
     repo = "quickemu";
     tag = finalAttrs.version;
-    hash = "sha256-HFq3oYz6KQcq3P92bTg2O5XFtZZcZBfiCOOJSfnV1ro=";
+    hash = "sha256-WtU6o5ZCn5X2KmTsQjzc5wqyvH3Y1dgx1D7sOXLDTb8=";
   };
 
   postPatch = ''

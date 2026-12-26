@@ -5,7 +5,7 @@
   dj-email-url,
   django-cache-url,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   marshmallow,
   pytestCheckHook,
   python-dotenv,
@@ -13,17 +13,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "environs";
-  version = "15.1.0";
+  version = "15.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sloria";
     repo = "environs";
     tag = finalAttrs.version;
-    hash = "sha256-t3T31kI2Bh5biJrIzHJXJpEXWps9cLQRnlTZYKwtAtA=";
+    hash = "sha256-uh3UPzdxHjhXpw0frpQZ8RURu0t4xqoEfM59FIQUrcY=";
   };
 
-  build-system = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   dependencies = [
     marshmallow

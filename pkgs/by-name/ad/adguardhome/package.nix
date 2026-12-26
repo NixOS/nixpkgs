@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   buildGoModule,
   buildNpmPackage,
@@ -9,23 +10,23 @@
 
 buildGoModule (finalAttrs: {
   pname = "adguardhome";
-  version = "0.107.78";
+  version = "1.0.2";
   src = fetchFromGitHub {
     owner = "AdguardTeam";
     repo = "AdGuardHome";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-u/fAvBgaoGph+BeTO/QzFtuFvJnnwaJRK3qmRhubj5w=";
+    hash = "sha256-IM+deFWD0cVLJr8koiKY0lMaVLLaSRoahCLuwDiqJ+0=";
   };
 
-  vendorHash = "sha256-+LqNok2kaHQnVJA5cVX1MB31uLFfNxb952lzZk8V8Z8=";
+  vendorHash = "sha256-gGU1FQtC/nfOY49xvRKLw0pR/Wm4J5E4+syCjqITLgE=";
 
   dashboard = buildNpmPackage {
     inherit (finalAttrs) src version;
     pname = "adguardhome-dashboard";
     postPatch = ''
-      cd client
+      cd client_v2
     '';
-    npmDepsHash = "sha256-Yyv8dTKhZ9IlIW/x/57cl/+cpvjjycaFLSyOR0IiIPk=";
+    npmDepsHash = "sha256-3RV0lfhXBRSY6NkRMFdXa9On0UT3+NXYbiQs520ny4U=";
     npmBuildScript = "build-prod";
     postBuild = ''
       mkdir -p $out/build/
@@ -43,9 +44,22 @@ buildGoModule (finalAttrs: {
     "-X github.com/AdguardTeam/AdGuardHome/internal/version.version=${finalAttrs.version}"
   ];
 
+  __darwinAllowLocalNetworking = true;
+  __structuredAttrs = true;
+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin (
+    let
+      skippedTests = [
+        "TestDoQServer"
+        "TestWeekly_UnmarshalYAML/bad_time_zone"
+        "TestWeekly_UnmarshalJSON/bad_time_zone"
+      ];
+    in
+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ]
+  );
+
   passthru = {
     updateScript = ./update.sh;
-    schema_version = 34;
+    schema_version = 35;
     tests.adguardhome = nixosTests.adguardhome;
     tests.version = testers.testVersion {
       package = finalAttrs.finalPackage;

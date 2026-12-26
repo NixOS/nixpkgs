@@ -41,7 +41,15 @@
   wayland,
   x264,
   xvidcore,
+  zstd,
 }:
+let
+  bindgenClang22Patch = fetchpatch {
+    url = "https://github.com/rust-lang/rust-bindgen/commit/2426dd68cd12e0ac022bca18efb9c7d0acd27e12.patch";
+    includes = [ "bindgen/clang.rs" ];
+    hash = "sha256-PGESxnE2UrnQT8byYxU83+FlghsZJMUz4aOpCuEG+IE=";
+  };
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "alvr";
 
@@ -67,6 +75,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
       hash = "sha256-yvIGjopXIwGXajs5/RlAo+eqfVNnXlomKy/VO/dL+gc=";
     })
   ];
+
+  postPatch = ''
+    # Fix build with rust ≥1.100, fixed in ashpd 0.8.2
+    substituteInPlace $cargoDepsCopy/*/ashpd-0.8.1/src/desktop/clipboard.rs \
+      --replace-fail 'self.0.call("SetSelection"' 'self.0.call::<()>("SetSelection"'
+
+    # Fix bindgen <0.72.1 with clang ≥22
+    for dir in $cargoDepsCopy/*/bindgen-*; do
+      patch -p2 -d "$dir" < ${bindgenClang22Patch}
+    done
+
+    # Cargo ≥1.100 nests the build directories one level deeper
+    substituteInPlace alvr/filesystem/src/lib.rs \
+      --replace-fail 'Path::new(env!("OUT_DIR"))' 'Path::new(env!("OUT_DIR")).parent().unwrap()'
+    substituteInPlace alvr/vrcompositor_wrapper/build.rs \
+      --replace-fail '../../..' '../../../..'
+  '';
 
   env = {
     NIX_CFLAGS_COMPILE = toString [
@@ -132,6 +157,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wayland
     x264
     xvidcore
+    zstd
   ];
 
   postBuild = ''

@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "checkmate";
-  version = "1.5.1";
+  version = "1.10.0";
 
   src = fetchFromGitHub {
     owner = "adedayo";
     repo = "checkmate";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-163Cuma3110EztauICtiNZvWxIRFjTvYZF2mD6C0vjE=";
+    hash = "sha256-F80cxe7aAc2d6FnaKJQJrmW0ulrtpZT+4u12fBcX+7s=";
   };
 
-  vendorHash = "sha256-BhdRAlMKjhb2haRb38JYBMTIMa4iFJEfzxWLQuMC1bI=";
+  vendorHash = "sha256-bXybxXl0qxHGLNTWaGWkLH6l8yrt9a37NMQO5cC2tyc=";
 
   subPackages = [ "." ];
 

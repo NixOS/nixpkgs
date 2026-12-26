@@ -12,7 +12,7 @@
   gobject-introspection,
   gtk3 ? null,
   gtk-doc,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_412,
   avahi ? null,
   libdaemon,
@@ -44,7 +44,7 @@ let
     nativeBuildInputs = [
       pkg-config
       gtk-doc
-      docbook_xsl
+      docbook-xsl-nons
       docbook_xml_dtd_412
       gobject-introspection
     ];

@@ -8,29 +8,39 @@
   gitMinimal,
   nixosTests,
   buildPackages,
+  bashInteractive,
   tzdata,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "starship";
-  version = "1.26.0";
+  version = "1.28.1";
 
   src = fetchFromGitHub {
     owner = "starship";
     repo = "starship";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pStNE8SMMVavL3ld6RO+5QQRJPXpqlU3asccS2tUoMQ=";
+    hash = "sha256-W4XTvZo9SfHh27HcFdyWoySlqjQLY305W6tLAHkcv+w=";
   };
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    bashInteractive
+  ];
 
-  buildInputs = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     writableTmpDirAsHomeHook
   ];
 
   env.TZDIR = "${tzdata}/share/zoneinfo";
 
   postInstall = ''
+    integrationdir=$out/share/starship/shell-integration
+    mkdir -p "$integrationdir"
+    for shell in bash zsh fish nu; do
+      install -m644 "src/init/starship.$shell" "$integrationdir/starship.$shell.in"
+    done
+
     presetdir=$out/share/starship/presets/
     mkdir -p $presetdir
     cp docs/public/presets/toml/*.toml $presetdir
@@ -49,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ''
   );
 
-  cargoHash = "sha256-IO/H75FKU3/2oAJ8AKerGujMDfun8w4fV7gETMxWOt0=";
+  cargoHash = "sha256-70m+l9ZSwvQa3FRCaj9dB/bnFrzNLp0bGISw2wVJI+Q=";
 
   nativeCheckInputs = [
     gitMinimal
@@ -57,6 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   passthru = {
+    shellIntegration = "${finalAttrs.finalPackage}/share/starship/shell-integration";
     jsonschema = {
       config = "${finalAttrs.finalPackage}/share/starship/config-schema.json";
     };

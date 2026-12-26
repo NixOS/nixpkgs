@@ -7,23 +7,21 @@
   kdePackages,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "seer";
-  version = "2.6";
+  version = "2.8.1";
 
   src = fetchFromGitHub {
     owner = "epasveer";
     repo = "seer";
-    rev = "v${version}";
-    sha256 = "sha256-QXVsjTJYGE/7nTKldlOGN6AnW8OthrBJruVbb/HiPdg=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-oaatu4Dm5U0BVPHFWeS4tvY7w6d6bk10Qu8UuHCjbOY=";
   };
 
-  preConfigure = ''
-    cd src
-  '';
+  sourceRoot = "${finalAttrs.src.name}/src";
 
   patchPhase = ''
-    substituteInPlace src/{SeerGdbConfigPage,SeerMainWindow,SeerGdbWidget}.cpp \
+    substituteInPlace {SeerGdbConfigPage,SeerMainWindow,SeerGdbWidget}.cpp \
       --replace-fail "/usr/bin/gdb" "${gdb}/bin/gdb"
   '';
 
@@ -45,4 +43,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [ foolnotion ];
   };
-}
+})

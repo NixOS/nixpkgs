@@ -14,14 +14,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "leetcode-cli";
-  version = "0.5.5";
+  version = "0.5.6";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-aBmgZh25ZGffMTlhvNbjBlKofEJ1+WyhkgOQ7m8Nv8Q=";
+    hash = "sha256-WKwkfmd9h/rRMTVwyyJdyxmGiHx3aCgE6AwxXpmOsLc=";
   };
 
-  cargoHash = "sha256-O4UStE3Iej2HDusXbxVCBfIVtCQ2l0ifMWb6itbnbLU=";
+  cargoHash = "sha256-5q6kJolnV4UcmjfTh3zncEHMiOcsQFhKl1wo2d4oC5k=";
 
   nativeBuildInputs = [
     installShellFiles

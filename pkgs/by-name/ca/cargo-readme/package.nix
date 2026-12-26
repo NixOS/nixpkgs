@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-readme";
-  version = "3.4.0";
+  version = "3.4.2";
 
   src = fetchFromGitHub {
     owner = "webern";
     repo = "cargo-readme";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-v158zqrbnrOVTHlOgLuq7fnTDUxrjeY0MskFbB3re90=";
+    sha256 = "sha256-7VZtgTVm/u3M92GmS9L8U7E/zBFriYgC+Tra9uDgvOg=";
   };
 
-  cargoHash = "sha256-SJw/gKUhJ4lgMqj0eOx2LMhoSAcEAVjFMA2TzFoEnd0=";
+  cargoHash = "sha256-FUIeVvGfzvaqu3LAzAatmXvcC2HTBX8YpUG5Yc/l244=";
 
   # disable doc tests
   cargoTestFlags = [

@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   stdenvNoCC,
   fetchFromGitHub,
   buildDotnetModule,
@@ -16,11 +15,10 @@
   python3Packages,
   nix,
   prefetch-yarn-deps,
-  fetchpatch,
   applyPatches,
 }:
 let
-  version = "2.5.2.5491";
+  version = "3.2.1.5871";
   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
   # the already patched lockfile to `fetchYarnDeps`.
   src = applyPatches {
@@ -28,7 +26,7 @@ let
       owner = "Prowlarr";
       repo = "Prowlarr";
       tag = "v${version}";
-      hash = "sha256-Q99GbNiMeofccrxfrLPlzns0u3Fy7qFobwPgHNnvG7Q=";
+      hash = "sha256-uMFP6GeOxhUnMgJ13t3AfNSEgiJMnfFcKxwUQWp5Rso=";
     };
     postPatch = ''
       mv src/NuGet.config NuGet.Config
@@ -50,7 +48,7 @@ buildDotnetModule {
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${src}/yarn.lock";
-    hash = "sha256-PZw+Q7CcHkbb2bhZKSPE0kvPIhWxWQIqr7/UZlPdqtY=";
+    hash = "sha256-jyD5nyloPl0y/BFhW5UROB75K3mAz9T5XRbj7G3kUcQ=";
   };
 
   postConfigure = ''
@@ -70,10 +68,10 @@ buildDotnetModule {
 
   runtimeDeps = [ sqlite ];
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
 
-  doCheck = !stdenv.hostPlatform.isDarwin;
+  doCheck = true;
 
   __darwinAllowLocalNetworking = true; # for tests
 
@@ -97,7 +95,7 @@ buildDotnetModule {
   ];
 
   dotnetFlags = [
-    "--property:TargetFramework=net8.0"
+    "--property:TargetFramework=net10.0"
     "--property:EnableAnalyzers=false"
     "--property:SentryUploadSymbols=false" # Fix Sentry upload failed warnings
     # Override defaults in src/Directory.Build.props that use current time.
@@ -167,6 +165,7 @@ buildDotnetModule {
     maintainers = with lib.maintainers; [
       pizzapim
       nyanloutre
+      connor-grady
     ];
     mainProgram = "Prowlarr";
     # platforms inherited from dotnet-sdk.

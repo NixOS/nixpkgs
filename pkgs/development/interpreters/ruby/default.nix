@@ -30,6 +30,7 @@
   linuxPackages,
   libsystemtap,
   gitUpdater,
+  testers,
 }@args:
 
 let
@@ -119,6 +120,7 @@ let
           },
           useBaseRuby ? stdenv.hostPlatform != stdenv.buildPlatform,
           gitUpdater,
+          testers,
         }:
         stdenv.mkDerivation (finalAttrs: {
           pname = "ruby";
@@ -348,6 +350,8 @@ let
 
           disallowedRequisites = op (!jitSupport) stdenv.cc ++ op useBaseRuby baseRuby;
 
+          __structuredAttrs = true;
+
           meta = {
             description = "Object-oriented language for quick and easy programming";
             homepage = "https://www.ruby-lang.org/";
@@ -355,6 +359,7 @@ let
             platforms = lib.platforms.all;
             mainProgram = "ruby";
             knownVulnerabilities = op (lib.versionOlder ver.majMin "3.0") "This Ruby release has reached its end of life. See https://www.ruby-lang.org/en/downloads/branches/.";
+            pkgConfigModules = [ "ruby-${ver.majMin}" ];
           };
 
           passthru = rec {
@@ -384,6 +389,7 @@ let
               buildGems
               gems
               ;
+            tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
           }
           // lib.optionalAttrs useBaseRuby {
             inherit baseRuby;
@@ -398,21 +404,15 @@ in
   mkRubyVersion = rubyVersion;
   mkRuby = generic;
 
-  ruby_3_3 = generic {
-    version = rubyVersion "3" "3" "10" "";
-    hash = "sha256-tVW6pGejBs/I5sbtJNDSeyfpob7R2R2VUJhZ6saw6Sg=";
-    cargoHash = "sha256-xE7Cv+NVmOHOlXa/Mg72CTSaZRb72lOja98JBvxPvSs=";
-  };
-
   ruby_3_4 = generic {
-    version = rubyVersion "3" "4" "9" "";
-    hash = "sha256-e7TU9egHzCclHRTZ1ghtGCxbJYdRkeRKsVtwnNen3Zw=";
+    version = rubyVersion "3" "4" "13" "";
+    hash = "sha256-0NO/PdjCJKPDt+zYFqDxssvPT4e1r8vb6R0/7xd/NRo=";
     cargoHash = "sha256-5Tp8Kth0yO89/LIcU8K01z6DdZRr8MAA0DPKqDEjIt0=";
   };
 
   ruby_4_0 = generic {
-    version = rubyVersion "4" "0" "6" "";
-    hash = "sha256-g30pno993yvjGiKaen4BnTVJeYJRF5iayzsysam+Jio=";
+    version = rubyVersion "4" "0" "10" "";
+    hash = "sha256-tT7vM3H6XT47dDQO3NAV8G1diFOWjU5TmlJk/OQe2fE=";
     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
   };
 

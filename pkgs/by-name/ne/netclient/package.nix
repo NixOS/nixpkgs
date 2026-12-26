@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "netclient";
-  version = "1.6.0";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "gravitl";
     repo = "netclient";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-3vljlrWmetQfAwemRsC76e7DqlFVQKxnV1mpx/NtYvc=";
+    hash = "sha256-JJ1YfdivmMfLX9hmbhkCwEUmEWUvxj3ZvdCwla6jSco=";
   };
 
-  vendorHash = "sha256-fnXekqGK1c6pf8UY1F44RYbU+wc9kZJQg3hmRPcBFCE=";
+  vendorHash = "sha256-iWCpAz9rG+Inxw2pzf1SRnSOOKN86+lcXV0eNYrFW5I=";
 
   buildInputs = lib.optional stdenv.hostPlatform.isLinux libx11;
 

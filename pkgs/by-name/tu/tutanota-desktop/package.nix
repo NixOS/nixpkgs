@@ -9,19 +9,25 @@
 
 let
   pname = "tutanota-desktop";
-  version = "357.260812.1";
+  version = "377.261215.0";
 
   linuxSrc = fetchurl {
     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
-    hash = "sha256-CnOJmmMLYyC4lCY/3WLz+WrdnC7nysDl4JWWL8KAn74=";
+    hash = "sha256-C3PeDZtRfXy0MSKSdLSy15ZiFGOUg+xt4DkddplwKHU=";
   };
 
   darwinSrc = fetchurl {
     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-mac.dmg";
-    hash = "sha256-RKwhWXTeVC6NICbXnsuORH3Xdp3qsX/VJPycr0Dnizs=";
+    hash = "sha256-szE89Pbndaqkl0zoFY+xqqYAYhbKij20N2p8L9Z/JDM=";
   };
 
-  passthru.updateScript = ./update.sh;
+  passthru = {
+    updateScript = ./update.sh;
+    sources = {
+      linux = linuxSrc;
+      darwin = darwinSrc;
+    };
+  };
 
   meta = {
     description = "Tuta official desktop client";
@@ -29,42 +35,55 @@ let
     changelog = "https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-${version}";
     license = lib.licenses.gpl3Only;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    maintainers = with lib.maintainers; [ s0ssh ];
+    maintainers = with lib.maintainers; [
+      s0ssh
+      Plarpoon
+    ];
     mainProgram = "tutanota-desktop";
     platforms = lib.platforms.darwin ++ [ "x86_64-linux" ];
   };
 
-  linux = appimageTools.wrapType2 {
-    inherit
-      pname
-      version
-      passthru
-      meta
-      ;
-    src = linuxSrc;
+  linux =
+    let
+      appimageContents = appimageTools.extract {
+        inherit pname version;
+        src = linuxSrc;
 
-    extraPkgs = pkgs: [ pkgs.libsecret ];
+        # This disables Tuta's own autoupdater.
+        postExtract = ''
+          rm $out/resources/app-update.yml
+        '';
+      };
+    in
+    appimageTools.wrapAppImage {
+      inherit
+        pname
+        version
+        passthru
+        meta
+        ;
+      src = appimageContents;
 
-    nativeBuildInputs = [ makeWrapper ];
+      extraPkgs = pkgs: [ pkgs.libsecret ];
 
-    extraInstallCommands =
-      let
-        appimageContents = appimageTools.extract {
-          inherit pname version;
-          src = linuxSrc;
-        };
-      in
-      ''
+      nativeBuildInputs = [ makeWrapper ];
+
+      # Tuta's desktop integration writes $APPIMAGE (falling back to the
+      # versioned store path of the electron binary) into the Exec= line of the
+      # .desktop/autostart entries and into its "do not ask again" list. Point
+      # this at the stable command name so these survive package updates.
+      extraInstallCommands = ''
         install -Dm 444 ${appimageContents}/tutanota-desktop.desktop -t $out/share/applications
         cp -r ${appimageContents}/usr/share/icons/. $out/share/icons
 
         substituteInPlace $out/share/applications/tutanota-desktop.desktop \
-          --replace 'Exec=AppRun' 'Exec=${pname}'
+          --replace-fail 'Exec=AppRun' 'Exec=${pname}'
 
         wrapProgram $out/bin/tutanota-desktop \
-          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+          --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+          --set APPIMAGE ${pname}
       '';
-  };
+    };
 
   darwin = stdenvNoCC.mkDerivation {
     inherit

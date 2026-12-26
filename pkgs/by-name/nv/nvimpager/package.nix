@@ -7,8 +7,8 @@
   neovim-unwrapped,
   procps,
   scdoc,
-  lua51Packages,
   util-linux,
+  writableTmpDirAsHomeHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -41,18 +41,24 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
   nativeCheckInputs = [
-    lua51Packages.busted
+    # we want to use the same version of lua as neovim because we will load
+    # part of the lua code of nvimpager during the tests
+    neovim-unwrapped.lua.pkgs.busted
     ncurses # for tput
     neovim-unwrapped
     procps # for nvim_get_proc() which uses ps(1)
     util-linux
+    # Newer neovim versions seem to create the log file unconditionally so the
+    # test fail if it can not be written.
+    writableTmpDirAsHomeHook
   ];
   # filter out one test that fails in the sandbox of nix or with neovim v0.10
   # or on macOS
+  # Also, "parent detection detects git correctly" fails since neovim 0.13.0
   preCheck = ''
     checkFlagsArray+=('BUSTED=busted --output TAP --exclude-tags=${
       "nix,v10" + lib.optionalString stdenv.hostPlatform.isDarwin ",mac"
-    }')
+    } --filter-out=parent%sdetection%sdetects')
   '';
 
   postFixup = ''

@@ -18,14 +18,10 @@ let
   mkRocqPackages' =
     self: rocq-core:
     let
-      callPackage = self.callPackage;
+      callPackage = self.newScope { rocqPackages = self; };
     in
     {
       inherit lib;
-      rocqPackages = self // {
-        __attrsFailEvaluation = true;
-        recurseForDerivations = false;
-      };
 
       metaFetch = import ../build-support/rocq/meta-fetch/default.nix {
         inherit
@@ -69,11 +65,13 @@ let
       contribs = lib.recurseIntoAttrs (callPackage ../development/rocq-modules/contribs { });
 
       aac-tactics = callPackage ../development/rocq-modules/aac-tactics { };
+      actris = callPackage ../development/rocq-modules/actris { };
       addition-chains = callPackage ../development/rocq-modules/addition-chains { };
       async-test = callPackage ../development/rocq-modules/async-test { };
       atbr = callPackage ../development/rocq-modules/atbr { };
       autosubst = callPackage ../development/rocq-modules/autosubst { };
       autosubst-ocaml = callPackage ../development/rocq-modules/autosubst-ocaml { };
+      base64 = callPackage ../development/rocq-modules/base64 { };
       bbv = callPackage ../development/rocq-modules/bbv { };
       bignums = callPackage ../development/rocq-modules/bignums { };
       CakeMLExtraction = callPackage ../development/rocq-modules/CakeMLExtraction { };
@@ -194,7 +192,7 @@ let
       metarocq = callPackage ../development/rocq-modules/metarocq { };
       metarocq-utils = self.metarocq.utils;
       metarocq-common = self.metarocq.common;
-      metarocq-template-rocq = self.metarocq.template-rocq;
+      metarocq-template = self.metarocq.template;
       metarocq-pcuic = self.metarocq.pcuic;
       metarocq-safechecker = self.metarocq.safechecker;
       metarocq-template-pcuic = self.metarocq.template-pcuic;
@@ -214,11 +212,14 @@ let
       parseque = callPackage ../development/rocq-modules/parseque { };
       pocklington = callPackage ../development/rocq-modules/pocklington { };
       QuickChick = callPackage ../development/rocq-modules/QuickChick { };
+      read-file = callPackage ../development/rocq-modules/read-file { };
       reglang = callPackage ../development/rocq-modules/reglang { };
       relation-algebra = callPackage ../development/rocq-modules/relation-algebra { };
       rewriter = callPackage ../development/rocq-modules/rewriter { };
       rocq-elpi = callPackage ../development/rocq-modules/rocq-elpi { };
       coq-elpi = self.rocq-elpi;
+      rocqide-server = callPackage ../development/rocq-modules/rocqide-server { };
+      rocqide = callPackage ../development/rocq-modules/rocqide { };
       rocqnavi = callPackage ../development/rocq-modules/rocqnavi { };
       RustExtraction = callPackage ../development/rocq-modules/RustExtraction { };
       semantics = callPackage ../development/rocq-modules/semantics { };
@@ -260,6 +261,10 @@ let
               with lib.versions;
               lib.switch self.coq.version [
                 {
+                  case = range "8.19" "9.0";
+                  out = "3.17";
+                }
+                {
                   case = range "8.15" "8.18";
                   out = "3.13.1";
                 }
@@ -277,6 +282,8 @@ let
           };
         })
       );
+      vst-ora = callPackage ../development/rocq-modules/vst-ora { };
+      VSTlib = callPackage ../development/rocq-modules/VSTlib { };
       wasmcert = callPackage ../development/rocq-modules/wasmcert { };
       waterproof = callPackage ../development/rocq-modules/waterproof { };
       zorns-lemma = callPackage ../development/rocq-modules/zorns-lemma { };
@@ -337,6 +344,6 @@ rec {
   rocqPackages_9_2 = mkRocqPackages rocq-core_9_2;
   rocqPackages_9_3 = mkRocqPackages rocq-core_9_3;
 
-  rocqPackages = lib.recurseIntoAttrs rocqPackages_9_1;
+  rocqPackages = lib.recurseIntoAttrs rocqPackages_9_3;
   rocq-core = rocqPackages.rocq-core;
 }

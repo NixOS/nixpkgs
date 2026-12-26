@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   coreutils,
   gawk,
 }:
@@ -16,6 +17,12 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "txt2man-${finalAttrs.version}";
     hash = "sha256-Aqi5PNNaaM/tr9A/7vKeafYKYIs/kHbwHzE7+R/9r9s=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of txt2man, src2man and bookman
+  buildInputs = [ bashNonInteractive ];
 
   makeFlags = [
     "prefix=${placeholder "out"}"

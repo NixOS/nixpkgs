@@ -18,7 +18,7 @@
   lapack,
   libarchive,
   libsodium,
-  lua,
+  lua5_2_compat,
   luajit,
   openssl,
   pcre2,
@@ -36,6 +36,7 @@
 }:
 
 let
+  lua = lua5_2_compat;
   inherit (lib)
     cmakeFeature
     ;
@@ -46,13 +47,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rspamd";
-  version = "4.1.5";
+  version = "4.3.1";
 
   src = fetchFromGitHub {
     owner = "rspamd";
     repo = "rspamd";
     tag = finalAttrs.version;
-    hash = "sha256-2Sazb+7dC+d/biypU8PSJJ1v3detQy07wvKaPxwT4Zk=";
+    hash = "sha256-pHAJ5PyZsru4jryYDTYSoFY7QwfK9/AV3TzfNGCzvcY=";
   };
 
   nativeBuildInputs = [

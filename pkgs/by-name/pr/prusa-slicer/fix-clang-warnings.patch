@@ -1,0 +1,31 @@
+--- a/src/libslic3r/AABBTreeLines.hpp
++++ b/src/libslic3r/AABBTreeLines.hpp
+@@ -35,7 +35,7 @@
+     {
+         Vec<LineType::Dim, typename LineType::Scalar> nearest_point;
+         const LineType                               &line = lines[primitive_index];
+-        squared_distance = line_alg::distance_to_squared(line, origin.template cast<typename LineType::Scalar>(), &nearest_point);
++        squared_distance = line_alg::distance_to_squared(line, Vec<LineType::Dim, typename LineType::Scalar>(origin.template cast<typename LineType::Scalar>()), &nearest_point);
+         return nearest_point.template cast<ScalarType>();
+     }
+ };
+--- a/src/libslic3r/SupportSpotsGenerator.cpp
++++ b/src/libslic3r/SupportSpotsGenerator.cpp
+@@ -502,7 +502,7 @@
+ 
+     const Linef axis_at_0_0 = {{0, 0}, axis_direction.cast<double>()};
+ 
+-    const double distance = distance_to_infinite_squared(axis_at_0_0, centroid.cast<double>());
++    const double distance = distance_to_infinite_squared(axis_at_0_0, Vec2d(centroid.cast<double>()));
+     return moment_at_0_0 - area * distance;
+ }
+ 
+@@ -613,7 +613,7 @@
+     Vec2f centroid                = integrals.x_i / integrals.area;
+     float extreme_fiber_dist      = line_alg::distance_to(Linef(centroid.head<2>().cast<double>(),
+                                                                 (centroid.head<2>() + Vec2f(line_dir.y(), -line_dir.x())).cast<double>()),
+-                                                          extreme_point.head<2>().cast<double>());
++                                                          Vec2d(extreme_point.head<2>().cast<double>()));
+ 
+     float elastic_section_modulus = second_moment_of_area / extreme_fiber_dist;
+ 

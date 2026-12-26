@@ -4,40 +4,38 @@
   fetchFromGitHub,
   fetchNpmDeps,
   aiofiles,
-  jinja2,
+  home-assistant,
   joserfc,
   nodejs,
   npmHooks,
   pytestCheckHook,
-  pytest-homeassistant-custom-component,
+  pytest-homeassistant,
   pytest-cov-stub,
 }:
 
 buildHomeAssistantComponent rec {
   owner = "christaangoossens";
   domain = "auth_oidc";
-  version = "1.1.1";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "christiaangoossens";
     repo = "hass-oidc-auth";
     tag = "v${version}";
-    hash = "sha256-d1nRSAR4HAoW+gpAtyb0s6bh40CcoT59dgVOkwKHavU=";
+    hash = "sha256-4Rr4v9vju8AEXqEB/J3O0hdcPqsHMhIOMUp0g6BHhE8=";
   };
 
   postPatch = ''
-    # Tests import directly from auth_oidc, but the component is installed
+    # This test imports directly from auth_oidc, but the component is installed
     # under custom_components.auth_oidc
-    for f in tests/test_hass_webserver.py tests/test_state_store.py; do
-      substituteInPlace "$f" \
-        --replace-fail "from auth_oidc" "from custom_components.auth_oidc"
-    done
+    substituteInPlace tests/test_hass_webserver.py \
+      --replace-fail "from auth_oidc" "from custom_components.auth_oidc"
   '';
 
   env.npmDeps = fetchNpmDeps {
     name = "${domain}-npm-deps";
     inherit src;
-    hash = "sha256-rVBc1RSARmKZhjEAoWtb/kJLbaY0Hxhyj/ZaPJVj3jo=";
+    hash = "sha256-1vRDQo72Ecd5Il/slNr/IsejUqcW3Qd8AYCduEsRfzU=";
   };
 
   nativeBuildInputs = [
@@ -47,7 +45,6 @@ buildHomeAssistantComponent rec {
 
   dependencies = [
     aiofiles
-    jinja2
     joserfc
   ];
 
@@ -56,9 +53,10 @@ buildHomeAssistantComponent rec {
   '';
 
   nativeCheckInputs = [
+    home-assistant
     pytestCheckHook
-    pytest-homeassistant-custom-component
     pytest-cov-stub
+    pytest-homeassistant
   ];
 
   meta = {

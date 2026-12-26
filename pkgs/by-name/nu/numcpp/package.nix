@@ -9,13 +9,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "numcpp";
-  version = "2.16.1";
+  version = "2.18.0";
 
   src = fetchFromGitHub {
     owner = "dpilger26";
     repo = "NumCpp";
     tag = "Version_${finalAttrs.version}";
-    hash = "sha256-sCN2zXsBFm7jdcHweYJ3u0BE90FFwV5msHrSYc1dJfA=";
+    hash = "sha256-EpkTmp/jWtaNmFPtPNOf3VC8T/X2ifT95t8Ppg07hUk=";
   };
 
   patches = [ ./pytest-CMakeLists.patch ];

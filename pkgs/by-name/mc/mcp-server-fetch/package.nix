@@ -6,17 +6,21 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mcp-server-fetch";
-  version = "2026.8.18";
+  version = "2.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "modelcontextprotocol";
     repo = "servers";
-    rev = "f4244583a6af9425633e433a3eec000d23f4e011";
-    hash = "sha256-bHknioQu8i5RcFlBBdXUQjsV4WN1IScnwohGRxXgGDk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-3P4WN6PTG/rRmLlijoP5uvgKIy6mJ2NYBnIuRxGJkp8=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src/fetch/";
+
+  nativeBuildInputs = with python3Packages; [
+    pyprojectVersionPatchHook
+  ];
 
   build-system = with python3Packages; [
     hatchling

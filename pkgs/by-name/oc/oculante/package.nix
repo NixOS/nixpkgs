@@ -23,16 +23,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "oculante";
-  version = "0.9.2.1-unstable-2025-10-08";
+  version = "0.9.6";
 
   src = fetchFromGitHub {
     owner = "woelper";
     repo = "oculante";
-    rev = "51b9f70b35e09850baee85971720b8d3ac49c80b";
-    hash = "sha256-YTrUucO1Fq2TgnV/HHkx2fcHvBupeoMpiBSwqIvyHaQ=";
+    tag = finalAttrs.version;
+    hash = "sha256-gM5wUEhake17TBKl7AEdc67XYTPMm12n2CzDdvr7bXk=";
   };
 
-  cargoHash = "sha256-Bn2HxmFiqOeb3oUnUL/K0SahcFWRlY9RrbGU4orQz+Y=";
+  cargoHash = "sha256-0/t4NbRALcQ7Ma05wW5YLliFSBXdPRPkr2AecOOYRdY=";
 
   env.SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
 
@@ -76,6 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     install -Dm444 $src/res/icons/icon.png $out/share/icons/hicolor/128x128/apps/oculante.png
     install -Dm444 $src/res/oculante.desktop -t $out/share/applications
+    install -Dm444 $src/res/flathub/io.github.woelper.Oculante.metainfo.xml -t $out/share/metainfo
     wrapProgram $out/bin/oculante \
       --prefix LD_LIBRARY_PATH : ${
         lib.makeLibraryPath (

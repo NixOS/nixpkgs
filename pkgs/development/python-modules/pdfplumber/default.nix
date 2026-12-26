@@ -20,14 +20,14 @@
 
 buildPythonPackage rec {
   pname = "pdfplumber";
-  version = "0.11.10";
+  version = "0.11.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jsvine";
     repo = "pdfplumber";
     tag = "v${version}";
-    hash = "sha256-0fdH8SKU8ude43x7tsWxeGFQeSCYrTGTELG6SimloLQ=";
+    hash = "sha256-gjOIoXr/TdWnvh2uOGIWOpojtR8N4U8OD04CCduraNI=";
   };
 
   build-system = [ setuptools ];
@@ -58,6 +58,10 @@ buildPythonPackage rec {
     "tests/test_convert.py::Test::test_cli_csv"
     "tests/test_convert.py::Test::test_cli_csv_exclude"
     "tests/test_convert.py::Test::test_csv"
+
+    # OverflowError: cannot fit 'int' into an index-sized integer
+    # (pypdfium2 fails to render a fuzzed PDF with a huge page height)
+    "tests/test_oss_fuzz.py::Test::test_load"
   ];
 
   pythonImportsCheck = [ "pdfplumber" ];

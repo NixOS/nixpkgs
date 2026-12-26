@@ -13,6 +13,7 @@
   libiconv,
   libiconvReal,
   libpipeline,
+  libseccomp,
   libtool,
   makeWrapper,
   nix-update-script,
@@ -29,13 +30,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "man-db";
-  version = "2.13.1";
+  version = "2.13.3";
 
   src = fetchFromGitLab {
     owner = "man-db";
     repo = "man-db";
     tag = finalAttrs.version;
-    hash = "sha256-o85IJCsP5NA4AUhr6SNLOSnAoIEWoEejVG8w08jfyqQ=";
+    hash = "sha256-D1exPmBR/EOxOxrZ3g2FLnvvGJkn9RashixddqWKgfM=";
   };
 
   outputs = [
@@ -59,9 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libpipeline
     gdbm
-    groff
+    groff # (Yes, 'groff' is both native and build input)
     libiconv'
-  ]; # (Yes, 'groff' is both native and build input)
+  ]
+  ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libseccomp) [ libseccomp ];
   nativeCheckInputs = [ libiconv' ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
 
   patches = [
@@ -88,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-systemdtmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
     "--with-systemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
     "--with-pager=less"
+    "--with-sections=1 n l 8 3 0 2 5 4 9 6 7"
   ]
   ++ lib.optionals util-linuxMinimal.hasCol [
     "--with-col=${util-linuxMinimal}/bin/col"
@@ -103,7 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   preConfigure = ''
     ./bootstrap --no-git --gnulib-srcdir=${gnulib} --gen
-    configureFlagsArray+=("--with-sections=1 n l 8 3 0 2 5 4 9 6 7")
   '';
 
   postInstall = ''
@@ -129,8 +131,9 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   doCheck =
-    !stdenv.hostPlatform.isMusl # iconv binary
-  ;
+    with stdenv.hostPlatform;
+    !isMusl # iconv binary
+    && !isDarwin;
 
   passthru = {
     tests = {
@@ -138,6 +141,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
     updateScript = nix-update-script { };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://man-db.nongnu.org";

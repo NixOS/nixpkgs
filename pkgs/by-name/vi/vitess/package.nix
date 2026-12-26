@@ -2,21 +2,23 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  nix-update-script,
   sqlite,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "vitess";
-  version = "24.0.2";
+  version = "24.0.6";
 
   src = fetchFromGitHub {
     owner = "vitessio";
     repo = "vitess";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-DAhAchR7N/uCDly6+3pu7Jj2cQ5j9a5i5kh3UZ63MoI=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-K9+XFbV40nOhk/7c43rodgU0eSOA++ueel2nEk7lA48=";
   };
 
-  vendorHash = "sha256-S6hzgSIYJdTKFMFpNqYyWzcMGT4aSaWE6SfmOWB7NOM=";
+  vendorHash = "sha256-lpQgC2RHkmgGD5XDrSIG8iYstmfJ0s8u7Deb8zsSqj8=";
 
   buildInputs = [ sqlite ];
 
@@ -25,11 +27,19 @@ buildGoModule (finalAttrs: {
   # integration tests require access to syslog and root
   doCheck = false;
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://vitess.io/";
     changelog = "https://github.com/vitessio/vitess/releases/tag/v${finalAttrs.version}";
     description = "Database clustering system for horizontal scaling of MySQL";
     license = lib.licenses.asl20;
-    maintainers = [ ];
+    mainProgram = "vtctldclient";
+    maintainers = with lib.maintainers; [ kamadorueda ];
   };
 })

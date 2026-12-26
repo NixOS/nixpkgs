@@ -5,14 +5,14 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "kin-openapi";
-  version = "0.147.0";
-  vendorHash = "sha256-uprdzJnaxd1UyEdZFFPvmo2Xu/QXJdheC1eqkyKY9Zc=";
+  version = "0.154.0";
+  vendorHash = "sha256-zN32suHSSjG1HNgCp6Ks331wFX1VzskeVTDaR39sRD0=";
 
   src = fetchFromGitHub {
     owner = "getkin";
     repo = "kin-openapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kf+p+UgqM3JonbtX54WRtKpYp9hHT7Cq+Uux1J7x8f0=";
+    hash = "sha256-jwohVy6/wR0gxHIRiaOYOe9YHqd2Vi/606RRYT8uyN4=";
   };
 
   checkFlags =

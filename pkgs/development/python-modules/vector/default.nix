@@ -14,7 +14,6 @@
 
   # tests
   awkward,
-  dask-awkward,
   notebook,
   numba,
   papermill,
@@ -24,15 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "vector";
-  version = "1.8.1";
+  version = "1.9.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "scikit-hep";
     repo = "vector";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qQesB6xYzAHMEmscdzoBLJqj36NLd5K1EaPLJlkSFOU=";
+    hash = "sha256-+9h7RoSUSL33MFyehPI1Lq6Ku7Tv9N0GKM8KozYCAA8=";
   };
 
   build-system = [
@@ -47,7 +45,6 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     awkward
-    dask-awkward
     notebook
     numba
     papermill
@@ -77,10 +74,6 @@ buildPythonPackage (finalAttrs: {
     "test_method_transform2D"
     "test_method_transform3D"
     "test_method_transform4D"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-    # AssertionError: assert 2.1073424255447017e-08 == 0.0
-    "test_issue_463"
   ];
 
   meta = {

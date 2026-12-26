@@ -16,15 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "moyopy";
-  version = "0.17.0";
+  version = "0.22.3";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "spglib";
     repo = "moyo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KmZx0bq7XRZViLhnFHi09UgBkysO31ZGx24egKUof3c=";
+    hash = "sha256-PE5wpza+wbKIxz8mUI7NLtN4ziYAQ9XnEdc2pAZ8+o4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/moyopy";
@@ -47,7 +46,7 @@ buildPythonPackage (finalAttrs: {
       sourceRoot
       cargoRoot
       ;
-    hash = "sha256-x2UMZcTT8nSzHX+MI60+FJnpOLEBvdVWVqNo8p/BXZQ=";
+    hash = "sha256-IXmngnpyA9j+9LsKAUIMByW/VTiizq0ahUNPI0W1SRQ=";
   };
 
   build-system = [

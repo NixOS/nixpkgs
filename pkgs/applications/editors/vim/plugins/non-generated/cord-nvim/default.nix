@@ -1,33 +1,46 @@
 {
   lib,
   fetchFromGitHub,
+  fetchpatch,
   rustPlatform,
   versionCheckHook,
   nix-update-script,
   vimUtils,
 }:
 let
-  version = "2.2.7";
+  version = "2.3.29";
   src = fetchFromGitHub {
     owner = "vyfor";
     repo = "cord.nvim";
     tag = "v${version}";
-    hash = "sha256-SONErPOIaRltx51+GCsGtR0FDSWp/36x3lDbYLSMxXM=";
+    hash = "sha256-zQNkfw3YrEvs9JMgC5UnVE09S/bCIRT+R1j4KaAA0Kc=";
   };
   cord-server = rustPlatform.buildRustPackage {
     pname = "cord";
     inherit src version;
 
+    __structuredAttrs = true;
+
     # The version in .github/server-version.txt differs from the one in Cargo.toml
     postPatch = ''
       substituteInPlace .github/server-version.txt \
-        --replace-fail "2.2.6" "${version}"
+        --replace-fail "2.3.13" "${version}"
     '';
 
-    cargoHash = "sha256-14u3rhpDYNKZ4YLoGp6OPeeXDo3EzGYO3yhE9BkDSC0=";
+    patches = [
+      # fix: build error because of From<ParseError> impl
+      # https://github.com/vyfor/cord.nvim/pull/365
+      # Remove on next release
+      (fetchpatch {
+        url = "https://github.com/vyfor/cord.nvim/commit/f76c0b5673ce4ef32bf8ca52974ae7f3a98b6948.patch";
+        hash = "sha256-L0Fy1ZQ5i9CxlpkzCdYLd994RkMMA0vY/mzcMat6diU=";
+      })
+    ];
+
+    cargoHash = "sha256-f2bYDfWFfOm2H4iy0FS4g3NFW7uTB5/1CE7AQSr5llM=";
 
     # cord depends on nightly features
-    RUSTC_BOOTSTRAP = 1;
+    env.RUSTC_BOOTSTRAP = 1;
 
     nativeInstallCheckInputs = [
       versionCheckHook
@@ -60,10 +73,18 @@ vimUtils.buildVimPlugin {
     inherit cord-server;
   };
 
+  # The lua file `lua/cord/api/log/file.lua` requires
+  # the ENV `CORD_LOG_FILE` to be set,
+  # without the ENV requiring the file fails.
+  nvimSkipModule = [ "cord.api.log.file" ];
+
   meta = {
     homepage = "https://github.com/vyfor/cord.nvim";
     license = lib.licenses.asl20;
     changelog = "https://github.com/vyfor/cord.nvim/releases/tag/v${version}";
-    maintainers = with lib.maintainers; [ GaetanLepage ];
+    maintainers = with lib.maintainers; [
+      GaetanLepage
+      qacow37
+    ];
   };
 }

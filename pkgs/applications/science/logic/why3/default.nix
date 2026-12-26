@@ -5,12 +5,10 @@
   stdenv,
   ocamlPackages,
   coqPackages,
-  rubber,
-  hevea,
-  emacs,
   version ? "1.8.2",
   ideSupport ? true,
   wrapGAppsHook3,
+  dune,
 }:
 
 stdenv.mkDerivation rec {
@@ -21,6 +19,7 @@ stdenv.mkDerivation rec {
     url = "https://why3.gitlabpages.inria.fr/releases/${pname}-${version}.tar.gz";
     hash =
       {
+        "1.9.0" = "sha256-VXmTFiFGyRZwCCLVPo+3V/bwPgbSILLI+5alc98PpKk=";
         "1.8.2" = "sha256-t9ES7dW8zmvM4AI9K8g06yrhocQteupE/6Ek1km1C+o=";
         "1.7.2" = "sha256-VaSG/FiO2MDdSSFXGJJrIylQx0LPwtT8AF7TpPVZhCQ=";
         "1.6.0" = "sha256-hFvM6kHScaCtcHCc6Vezl9CR7BFbiKPoTEh7kj0ZJxw=";
@@ -31,7 +30,7 @@ stdenv.mkDerivation rec {
   strictDeps = true;
 
   nativeBuildInputs =
-    lib.optional ideSupport wrapGAppsHook3
+    lib.optionals ideSupport [ wrapGAppsHook3 ]
     ++ (with ocamlPackages; [
       ocaml
       findlib
@@ -40,18 +39,14 @@ stdenv.mkDerivation rec {
     ++ [
       # Coq Support
       coqPackages.coq
-    ];
+    ]
+    ++ lib.optionals (lib.versionAtLeast version "1.9.0") [ dune ];
 
   buildInputs =
     with ocamlPackages;
     [
       ocamlgraph
       zarith
-      # Emacs compilation of why3.el
-      emacs
-      # Documentation
-      rubber
-      hevea
     ]
     ++
       lib.optional ideSupport
@@ -72,13 +67,19 @@ stdenv.mkDerivation rec {
         flocq
       ]);
 
-  propagatedBuildInputs = with ocamlPackages; [
-    camlzip
-    menhirLib
-    (if lib.versionAtLeast version "1.8.0" then zarith else num)
-    re
-    sexplib
-  ];
+  propagatedBuildInputs =
+    with ocamlPackages;
+    [
+      camlzip
+      menhirLib
+      (if lib.versionAtLeast version "1.8.0" then zarith else num)
+      re
+      sexplib
+    ]
+    ++ lib.optionals (lib.versionAtLeast version "1.9.0") [
+      ocamlgraph
+      ppx_sexp_conv
+    ];
 
   enableParallelBuilding = true;
 

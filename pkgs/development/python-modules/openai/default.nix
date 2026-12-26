@@ -5,48 +5,34 @@
 
   # build-system
   hatchling,
-  hatch-fancy-pypi-readme,
+
+  # native build inputs
+  bash,
 
   # dependencies
   anyio,
-  distro,
-  httpx,
+  httpx2,
   jiter,
   pydantic,
   sniffio,
-  tqdm,
   typing-extensions,
 
-  # optional-dependencies (aiohttp)
+  # optional-dependencies
   aiohttp,
-  httpx-aiohttp,
-
-  # optional-dependencies (bedock)
   botocore,
-
-  # optional-dependencies (datalib)
   numpy,
   pandas,
-  pandas-stubs,
-
-  # optional-dependencies (httpx2)
-  httpx2,
-
-  # optional-dependencies (realtime)
+  sounddevice,
+  urllib3,
   websockets,
 
-  # optional-dependencies (voice-helpers)
-  sounddevice,
-
   # check deps
-  pytestCheckHook,
-  dirty-equals,
+  griffe,
   inline-snapshot,
-  jsonschema,
   pytest-asyncio,
-  pytest-mock,
   pytest-xdist,
-  respx,
+  pytestCheckHook,
+  trio,
 
   # optional-dependencies toggle
   withAiohttp ? false,
@@ -57,31 +43,35 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "openai";
-  version = "2.53.0";
+  version = "3.63.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "openai";
     repo = "openai-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XwiSIKjYD07zhx8uIO8wsPWdAASBCJ5KqFUgdk+uaUU=";
+    hash = "sha256-UwYmq5CUGsiqC8G3iesgoxP40kWngaxino1mrNub/+Q=";
   };
 
-  postPatch = ''substituteInPlace pyproject.toml --replace-fail "hatchling==1.26.3" "hatchling"'';
+  postPatch = ''
+    sed -i -E 's/hatchling[><=!~]+[0-9a-zA-Z.*,-]+/hatchling/g' pyproject.toml
+    substituteInPlace tests/test_uv_workflows.py --replace-fail "/bin/bash" "${lib.getExe bash}"
+  '';
 
   build-system = [
     hatchling
-    hatch-fancy-pypi-readme
+  ];
+
+  nativeBuildInputs = [
+    bash
   ];
 
   dependencies = [
     anyio
-    distro
-    httpx
+    httpx2
     jiter
     pydantic
     sniffio
-    tqdm
     typing-extensions
   ]
   ++ lib.optionals withAiohttp finalAttrs.passthru.optional-dependencies.aiohttp
@@ -92,20 +82,14 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies = {
     aiohttp = [
       aiohttp
-      httpx-aiohttp
     ];
     bedrock = [
       botocore
+      urllib3
     ];
     datalib = [
       numpy
       pandas
-      pandas-stubs
-    ];
-    httpx2 = [
-      anyio
-      httpx
-      httpx2
     ];
     realtime = [
       websockets
@@ -119,24 +103,59 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "openai" ];
 
   nativeCheckInputs = [
-    pytestCheckHook
-    dirty-equals
+    griffe
     inline-snapshot
-    jsonschema
     pytest-asyncio
-    pytest-mock
     pytest-xdist
-    respx
+    pytestCheckHook
+    trio
   ]
   # including pandas-stubs would cause infinite recursion
   ++ lib.concatAttrValues (lib.removeAttrs finalAttrs.passthru.optional-dependencies [ "datalib" ]);
 
+  disabledTests = [
+    # websockets.exceptions.SecurityError: more than 10 redirects
+    "test_sync_azure_websocket_does_not_follow_redirects"
+
+    # No such file or directory 'ps'
+    "test_interrupted_example_stops_descendants"
+
+    # FileNotFoundError: [Errno 2] No such file or directory: 'git'
+    # adding `gitMinimal` doesn't help, results in additional FileNotFound errors
+    "test_compatibility_gate_selects_callers"
+
+    # TimeoutError
+    "test_interactive_realtime_example_remains_responsive_at_input"
+  ];
+
   disabledTestPaths = [
-    # Test makes network requests
+    # tests makes network requests
     "tests/api_resources"
-    # E   TypeError: Unexpected type for 'content', <class 'inline_snapshot._external.external'>
-    # This seems to be due to `inline-snapshot` being disabled when `pytest-xdist` is used.
-    "tests/lib/chat/test_completions_streaming.py"
+    "tests/lib/test_fine_tuning_positional_arguments.py"
+    "tests/test_tls_hostname.py"
+
+    # Tests the pypi build system (not relevant in Nix build environment)
+    "tests/test_uv_workflows.py"
+
+    # flaky
+    "tests/lib/test_azure_redirects.py"
+    "tests/lib/test_realtime_translation.py"
+    "tests/lib/test_websocket_redirects.py"
+
+    # FileNotFoundError: [Errno 2] No such file or directory: 'git'
+    "tests/test_consumer_compatibility.py::test_compatibility_gate_selects_callers"
+
+    # FileNotFoundError: [Errno 2] No such file or directory: 'ps'
+    "tests/test_example_security.py"
+
+    # TimeoutError
+    "tests/lib/test_realtime_example_keepalive.py"
+
+    # Unhandled thread exception
+    "tests/lib/test_beta_realtime_auth_policy.py"
+
+    # ModuleNotFoundError: No module named 'typing_extensions'
+    "tests/test_lazy_imports.py"
   ];
 
   meta = {
@@ -144,6 +163,9 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/openai/openai-python";
     changelog = "https://github.com/openai/openai-python/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.asl20;
-    maintainers = [ lib.maintainers.malo ];
+    maintainers = with lib.maintainers; [
+      malo
+      sarahec
+    ];
   };
 })

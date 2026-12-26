@@ -20,13 +20,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "wrangler";
-  version = "4.126.0";
+  version = "4.173.1";
 
   src = fetchFromGitHub {
     owner = "cloudflare";
     repo = "workers-sdk";
     rev = "wrangler@${finalAttrs.version}";
-    hash = "sha256-b5JAdryIkuABxsBJ72YG9IwkK1iMg0KtSi2403U+nWY=";
+    hash = "sha256-uIxwfmNHolZKMW9ThVo2LVoIBVuxBmst3RRj+5TgnHE=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -38,11 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_10;
     fetcherVersion = 3;
-    hash = "sha256-hbOl7GkBTrZP5IiTEAPU9mTw+XdaSWNma/9ZgXfJxho=";
+    hash = "sha256-JNnD6PXNS59LfVYF/ojxjWw/tL0knqMdVbxv5It2Ods=";
   };
   # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
   postPatch = ''
     jq 'del(.packageManager)' package.json | sponge package.json
+    # Wrangler doesn't use kerberos
+    substituteInPlace pnpm-workspace.yaml \
+      --replace-fail "kerberos: true" "kerberos: false"
   '';
 
   passthru.updateScript = nix-update-script {
@@ -108,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/cloudflare/workers-sdk#readme";
     license = with lib.licenses; [
       mit
-      apsl20
+      asl20
     ];
     maintainers = with lib.maintainers; [
       seanrmurphy

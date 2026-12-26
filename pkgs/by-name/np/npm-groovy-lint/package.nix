@@ -9,7 +9,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "npm-groovy-lint";
-  version = "17.0.5";
+  version = "19.0.2";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -17,10 +17,10 @@ buildNpmPackage (finalAttrs: {
     owner = "nvuillam";
     repo = "npm-groovy-lint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Cq4SPOqR2mb2Foc1jlrA6B7qJBcmgLfcC84iTc4+tcw=";
+    hash = "sha256-AurNjLM/eG9s7UHxHWBnzDzuebfiCWwNHLxa4//j56I=";
   };
 
-  npmDepsHash = "sha256-XGXiuqA0JmuFVretXDjWejV9HJAK6eWR9/LR3rUI99s=";
+  npmDepsHash = "sha256-/diJDOD7aDZ3UP4leDTY51cdBlKZ83BZBMhRfn42rtQ=";
 
   passthru.updateScript = nix-update-script { };
 

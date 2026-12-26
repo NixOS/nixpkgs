@@ -1,4 +1,5 @@
 {
+  bashNonInteractive,
   lib,
   stdenvNoCC,
   fetchFromGitHub,
@@ -8,19 +9,21 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "safehouse";
-  version = "0.11.0";
+  version = "0.13.1";
 
   src = fetchFromGitHub {
     owner = "eugene1g";
     repo = "agent-safehouse";
     rev = "v" + version;
-    hash = "sha256-2GWxh5J9qqudc2QM/CACXpqJLcNULKSfTAHBzR++UAE=";
+    hash = "sha256-stVZ6iQWXzFAid1nJqXtE3b5Rx2Euku2Kp39aVViqiM=";
   };
 
   postPatch = "patchShebangs scripts bin";
 
   strictDeps = true;
   __structuredAttrs = true;
+
+  buildInputs = [ bashNonInteractive ];
 
   passthru.updateScript = nix-update-script { };
 
@@ -40,6 +43,7 @@ stdenvNoCC.mkDerivation rec {
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckKeepEnvironment = "PATH";
 
   meta = {
     description = "Sandbox your local AI agents so they can read/write only what they need";

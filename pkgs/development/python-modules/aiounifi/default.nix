@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiounifi";
-  version = "95";
+  version = "103";
   pyproject = true;
 
   disabled = pythonOlder "3.13";
@@ -27,12 +27,12 @@ buildPythonPackage (finalAttrs: {
     owner = "Kane610";
     repo = "aiounifi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fnD2y/eG+47o3c8MeCw67qq2/+WCcSmQzprrvenTdGY=";
+    hash = "sha256-AgV0/V5sEqg2QDic857UluWyeB1h+mnQNXBhItPxsS0=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==84.0.0" "setuptools" \
+      --replace-fail "setuptools==84.2.1" "setuptools" \
       --replace-fail "wheel==0.48.0" "wheel"
   '';
 
@@ -53,6 +53,8 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     trustme
   ];
+
+  __darwinAllowLocalNetworking = true;
 
   pythonImportsCheck = [ "aiounifi" ];
 

@@ -4,7 +4,6 @@
   fetchFromGitHub,
   git,
   mock,
-  pep440,
   pip,
   pytestCheckHook,
   setuptools,
@@ -13,15 +12,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "setupmeta";
-  version = "3.9.0";
+  version = "4.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "codrsquad";
     repo = "setupmeta";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ONl+hFvMkUmPbzbeduCrqidGrKZvbWE0wTvaZMhs64w=";
+    hash = "sha256-aTSb6wy272Rt3axxG/4gidY515G6g4sQWzBZ31qH9jA=";
   };
+
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail 'args["versioning"] = "dev"' 'args["version"] = "${finalAttrs.version}"'
+  '';
 
   preBuild = ''
     export PYGRADLE_PROJECT_VERSION=${finalAttrs.version};
@@ -32,7 +36,6 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     git
     mock
-    pep440
     pip
     pytestCheckHook
     six
@@ -58,6 +61,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Python module to simplify setup.py files";
     homepage = "https://github.com/codrsquad/setupmeta";
+    changelog = "https://github.com/codrsquad/setupmeta/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };

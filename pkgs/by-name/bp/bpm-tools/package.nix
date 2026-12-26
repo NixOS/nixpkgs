@@ -2,8 +2,9 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   gnuplot,
-  sox,
+  sox_ng,
   flac,
   id3v2,
   vorbis-tools,
@@ -13,7 +14,7 @@
 let
   path = lib.makeBinPath [
     gnuplot
-    sox
+    sox_ng
     flac
     id3v2
     vorbis-tools
@@ -28,8 +29,15 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "151vfbs8h3cibs7kbdps5pqrsxhpjv16y2iyfqbxzsclylgfivrp";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of bpm-graph and bpm-tag
   ];
 
   installFlags = [

@@ -3,14 +3,20 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+
+  # build-system
   setuptools,
-  pytestCheckHook,
+
+  # tests
   pytest-instafail,
   pytest-xdist,
+  pytest9_1CheckHook,
+
+  # passthru
   gitUpdater,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "psutil";
   version = "7.2.2";
   pyproject = true;
@@ -18,24 +24,28 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "giampaolo";
     repo = "psutil";
-    tag = "release-${version}";
+    tag = "release-${finalAttrs.version}";
     hash = "sha256-plBv24QgNzmVMV2lFxCbNwHKtd620thJayWdjs4estw=";
   };
 
-  postPatch = ''
+  postPatch =
     # stick to the old SDK name for now
     # https://developer.apple.com/documentation/iokit/kiomasterportdefault/
     # https://developer.apple.com/documentation/iokit/kiomainportdefault/
-    substituteInPlace psutil/arch/osx/cpu.c \
-      --replace-fail kIOMainPortDefault kIOMasterPortDefault
-  '';
+    ''
+      substituteInPlace psutil/arch/osx/cpu.c \
+        --replace-fail kIOMainPortDefault kIOMasterPortDefault
+    '';
 
   build-system = [ setuptools ];
 
   nativeCheckInputs = [
-    pytestCheckHook
     pytest-instafail
     pytest-xdist
+    # Internal Error with pytest 9.2
+    # AssertionError: ('tests/test_system.py::TestCpuAPIs::test_getloadavg', <WorkerController gw21>)
+    # assert not 'tests/test_system.py::TestCpuAPIs::test_getloadavg'
+    pytest9_1CheckHook
   ];
 
   # Segfaults on darwin:
@@ -62,6 +72,7 @@ buildPythonPackage rec {
     "sensors_temperatures"
     "user"
     "test_disk_partitions" # problematic on Hydra's Linux builders, apparently
+    "test_heap_info" # depends on exact allocation pattern
   ];
 
   preCheck = ''
@@ -77,8 +88,8 @@ buildPythonPackage rec {
   meta = {
     description = "Process and system utilization information interface";
     homepage = "https://github.com/giampaolo/psutil";
-    changelog = "https://github.com/giampaolo/psutil/blob/${src.tag}/HISTORY.rst";
+    changelog = "https://github.com/giampaolo/psutil/blob/${finalAttrs.src.tag}/HISTORY.rst";
     license = lib.licenses.bsd3;
     maintainers = [ ];
   };
-}
+})

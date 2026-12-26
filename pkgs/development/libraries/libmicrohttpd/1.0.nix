@@ -1,10 +1,14 @@
 { callPackage, fetchurl }:
 
 callPackage ./generic.nix rec {
-  version = "1.0.6";
+  version = "1.0.11";
 
   src = fetchurl {
     url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
-    hash = "sha256-u1z8rfxS29XrUS1uKZXgNhNRwz6XqHq6Qm06Snumz3A=";
+    hash = "sha256-8iegRLdWiORJtY3e3wWCJVzFYomf9p8XOo73ZDl0S04=";
+  };
+
+  meta = {
+    changelog = "https://git.gnunet.org/gnunet/libmicrohttpd/file/ChangeLog.html";
   };
 }

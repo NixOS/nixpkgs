@@ -7,7 +7,7 @@
   bison,
   flex,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   itstool,
   libxml2,
   libxslt,
@@ -20,6 +20,7 @@
   withTcb ? lib.meta.availableOn stdenv.hostPlatform tcb,
   tcb,
   cmocka,
+  binlore,
 }:
 let
   glibc' =
@@ -33,13 +34,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "shadow";
-  version = "4.20.2";
+  version = "4.20.4";
 
   src = fetchFromGitHub {
     owner = "shadow-maint";
     repo = "shadow";
     tag = finalAttrs.version;
-    hash = "sha256-uZQHIRjuXl1QQE5VCbdT6c+NEhFzb06WbjhH2wplU1E=";
+    hash = "sha256-GQEKnH3un4TYhmyDBdBKTw2gry62tmG/M6l4j8N6PR0=";
   };
 
   outputs = [
@@ -54,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     bison
     flex
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     itstool
     libxml2
     libxslt
@@ -67,6 +68,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (pam != null && (lib.meta.availableOn stdenv.hostPlatform pam)) pam
   ++ lib.optional withLibbsd libbsd
   ++ lib.optional withTcb tcb;
+
+  strictDeps = true;
 
   patches = [
     # Don't set $PATH to /bin:/usr/bin but inherit the $PATH of the caller.
@@ -127,8 +130,11 @@ stdenv.mkDerivation (finalAttrs: {
     stdenv.buildPlatform != stdenv.hostPlatform
   ) stdenv.shellPackage;
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/shadow-maint/shadow";
+    changelog = "https://github.com/shadow-maint/shadow/releases/tag/${finalAttrs.src.tag}";
     description = "Suite containing authentication-related tools such as passwd and su";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ mdaniels5757 ];
@@ -138,6 +144,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   passthru = {
+    # Nothing in passwd --help or passwd’s man page mentions anything about
+    # passwd executing its arguments.
+    binlore.out = binlore.synthesize finalAttrs.finalPackage ''
+      execer cannot bin/passwd
+    '';
     shellPath = "/bin/nologin";
     tests = { inherit (nixosTests) shadow; };
     # Package the upstream system test framework for use in nixosTests

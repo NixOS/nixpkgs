@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvr";
-  version = "2.15.6";
+  version = "2.18.4";
 
   src = fetchFromGitHub {
     owner = "ValveSoftware";
     repo = "openvr";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-xtCqro73fWQ6i0PiVmWYCK30DUSq1WeALoUolUjuWlE=";
+    hash = "sha256-HVQw1OQ+UQzrvGXnS+vbRiq0DM+FgNqsdYXguq3LDYc=";
   };
 
   postUnpack = ''
@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "API and runtime that allows access to VR hardware from multiple vendors without requiring that applications have specific knowledge of the hardware they are targeting";
     homepage = "https://github.com/ValveSoftware/openvr";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ Scrumplex ];
+    teams = with lib.teams; [ xr ];
     platforms = lib.platforms.unix;
   };
 })

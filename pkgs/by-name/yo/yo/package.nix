@@ -8,16 +8,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "yo";
-  version = "7.0.1";
+  version = "8.1.0";
 
   src = fetchFromGitHub {
     owner = "yeoman";
     repo = "yo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Xj8rz7YQMbCW2Dzyojiz0r6fgEkNG8D7xsf3KqE2tX4=";
+    hash = "sha256-TfAd+8Qfz3EIqb/HDQNlKtN9wXmeNwxuGca0zHD1mRE=";
   };
 
-  npmDepsHash = "sha256-sBQLgiVEIrgKDgFdDfFqm8kRyiiPw2tOpHhA7ah5UVw=";
+  npmDepsHash = "sha256-u9BcK+/hSs0w8sSnlA3jJq8hLiplUeQARS7M7gTvDt4=";
 
   dontNpmBuild = true;
 

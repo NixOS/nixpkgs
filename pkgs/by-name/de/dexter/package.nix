@@ -3,29 +3,39 @@
   fetchFromGitHub,
   installShellFiles,
   lib,
+  sqlite,
   stdenv,
+  unixtools,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "dexter";
-  version = "0.7.1";
+  version = "0.8.2";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "remoteoss";
     repo = "dexter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VrKLi92fCkAL6C5dvydXuwOCp3dYXsDJSGk9rkHv1t8=";
+    hash = "sha256-XFcFH/kF+3D2zIu2xkagaV+0Q4kJMU8k9NwcCcpInOQ=";
   };
 
-  vendorHash = "sha256-1mJ4HdDCsZl/g8F+L+NrW2ACuiHe2aSheJO/1XfKAb4=";
+  vendorHash = "sha256-HETWmlMx0bUp33z398IgRKgdiDSmxxqY2LHyk06+IpA=";
   proxyVendor = true;
+
+  tags = [ "libsqlite3" ];
 
   ldflags = [
     "-s"
-    "-w"
   ];
 
+  nativeCheckInputs = [ unixtools.ps ];
+
   nativeBuildInputs = [ installShellFiles ];
+  buildInputs = [ sqlite ];
 
   postInstall = ''
     mv $out/bin/cmd $out/bin/dexter
@@ -37,10 +47,12 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/dexter completion zsh)
   '';
 
-  __structuredAttrs = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgramArg = "version";
+  doInstallCheck = true;
 
   meta = {
-    description = "A fast, full-featured Elixir LSP optimized for large codebases";
+    description = "Fast, full-featured Elixir LSP optimized for large codebases";
     homepage = "https://github.com/remoteoss/dexter";
     changelog = "https://github.com/remoteoss/dexter/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.mit;

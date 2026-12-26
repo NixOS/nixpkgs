@@ -91,7 +91,7 @@ in
   config = mkIf cfg.enable {
     systemd.packages = [ cfg.package ];
     systemd.services.redlib = {
-      wantedBy = [ "default.target" ];
+      wantedBy = [ "multi-user.target" ];
       environment = mapAttrs (_: v: if isBool v then boolToString' v else toString v) cfg.settings;
       serviceConfig = {
         # Hardening

@@ -10,11 +10,15 @@
   libiconv,
   zlib,
   popt,
+  unixtools,
 
   config,
 
   enableACLs ? config.rsync.enableACLs or (lib.meta.availableOn stdenv.hostPlatform acl),
   acl,
+  enableIDN ? config.rsync.enableIDN or true,
+  libidn2,
+  libunistring,
   enableLZ4 ? config.rsync.enableLZ4 or true,
   lz4,
   enableOpenSSL ? config.rsync.enableOpenSSL or true,
@@ -29,12 +33,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rsync";
-  version = "3.5.0";
+  version = "3.5.2";
 
   src = fetchurl {
     # signed with key 9FEF 112D CE19 A0DC 7E88  2CB8 1BB2 4997 A853 5F6F
     url = "mirror://samba/rsync/src/rsync-${finalAttrs.version}.tar.gz";
-    hash = "sha256-x//R72U+mVQPZh5HywC3+crR7muXI5mxb5PWcmVuDTM=";
+    hash = "sha256-oQ1ZGCUlHgcPdMmN89qtGV3vTtgbSi3hYWkCauoz9sg=";
   };
 
   patches = [ ];
@@ -50,11 +54,11 @@ stdenv.mkDerivation (finalAttrs: {
 
     # patchShebangs ignores non-executable test sources and embedded shebangs.
     substituteInPlace \
-      testsuite/{daemon-namecvt-{empty-response,newline-token},rrsync-{sender-parent-pin,symlink}}_test.py \
+      testsuite/{daemon-namecvt-{empty-response,newline-token},rrsync-{sender-parent-pin,symlink,receiver-file-arg}}_test.py \
       --replace-fail '#!/usr/bin/env python3' '#!${python3}/bin/python3'
 
     substituteInPlace \
-      testsuite/rsync-ssl-stunnel-{ca-required,hostname-check}_test.py \
+      testsuite/{rsync-ssl-type-option,rsync-ssl-stunnel-{ca-required,hostname-check}}_test.py \
       --replace-fail '#!/usr/bin/env bash' '#!${stdenv.shell}'
   '';
 
@@ -70,12 +74,14 @@ stdenv.mkDerivation (finalAttrs: {
     popt
   ]
   ++ lib.optional enableACLs acl
+  ++ lib.optionals enableIDN ([ libidn2 ] ++ lib.optional stdenv.hostPlatform.isStatic libunistring)
   ++ lib.optional enableZstd zstd
   ++ lib.optional enableLZ4 lz4
   ++ lib.optional enableOpenSSL openssl
   ++ lib.optional enableXXHash xxhash;
 
   configureFlags = [
+    (lib.enableFeature enableIDN "idn")
     (lib.enableFeature enableLZ4 "lz4")
     (lib.enableFeature enableOpenSSL "openssl")
     (lib.enableFeature enableXXHash "xxhash")
@@ -93,6 +99,11 @@ stdenv.mkDerivation (finalAttrs: {
     # fix `multiversioning needs 'ifunc' which is not supported on this target` error
     "--disable-roll-simd"
   ]
+  # configure probes idn2_lookup_ul with only -lidn2, which cannot resolve
+  # libidn2.a's libunistring symbols when linking statically.
+  ++ lib.optionals (enableIDN && stdenv.hostPlatform.isStatic) [
+    "LIBS=-lunistring"
+  ]
   # Linux can hard-link symlinks; configure defaults this check to "no" when
   # cross-compiling (e.g. pkgsStatic) because it cannot run the probe.
   # That leaves hardlink_symlinks false while itemize still reports identical
@@ -108,6 +119,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeCheckInputs = [
     python3
+  ]
+  # output-control-chars_test.py runs `locale -a`, which is missing from PATH
+  # on Darwin and when cross-compiling (e.g. pkgsStatic).
+  # TODO: add unconditionally; kept conditional to avoid rebuilds on Linux.
+  ++ lib.optionals (stdenv.buildPlatform.isDarwin || stdenv.buildPlatform != stdenv.hostPlatform) [
+    unixtools.locale
   ];
 
   # These require set-id, chown, xattrs, or unrestricted /proc/self/fd,
@@ -136,6 +153,7 @@ stdenv.mkDerivation (finalAttrs: {
         ++ lib.optional stdenv.hostPlatform.isMusl "misc-coverage"
         # These require a native compiler and dynamic interposition.
         ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+          "hardlinks-emlink-recovery"
           "link-dest-symlink-enotsup"
           "partial-protected-regular-retry-linux"
         ]
@@ -147,6 +165,8 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   __darwinAllowLocalNetworking = true;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Fast incremental file transfer utility";

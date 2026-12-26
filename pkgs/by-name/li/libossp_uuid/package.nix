@@ -13,12 +13,20 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "11a615225baa5f8bb686824423f50e4427acd3f70d394765bdff32801f0fd5b0";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   configureFlags = [
     "ac_cv_va_copy=C99"
   ]
   ++ lib.optional stdenv.hostPlatform.isFreeBSD "--with-pic";
 
   patches = [ ./shtool.patch ];
+
+  # uuid-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/uuid-config
+  '';
 
   meta = {
     homepage = "http://www.ossp.org/pkg/lib/uuid/";

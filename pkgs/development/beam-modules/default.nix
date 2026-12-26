@@ -45,7 +45,7 @@ makeScopeWithSplicing' {
       elvis-erlang = callPackage ./elvis-erlang { };
 
       # BEAM-based languages.
-      elixir = self.elixir_1_18;
+      elixir = self.elixir_1_20;
 
       elixir_1_20 = callPackage ../interpreters/elixir/1.20.nix {
         debugInfo = true;
@@ -66,6 +66,7 @@ makeScopeWithSplicing' {
       # Remove old versions of elixir, when the supports fades out:
       # https://hexdocs.pm/elixir/compatibility-and-deprecations.html
 
+      deps_nix = callPackage ./deps_nix { };
       ex_doc = callPackage ./ex_doc { };
 
       elixir-ls = callPackage ./elixir-ls { };
@@ -82,9 +83,14 @@ makeScopeWithSplicing' {
       inherit (pkgs.callPackages ./hooks { })
         beamCopySourceHook
         beamModuleInstallHook
+        mixAppConfigPatchHook
         mixBuildDirHook
         mixCompileHook
-        mixAppConfigPatchHook
+        mixDepsCompileHook
+        mixEscriptSetupHook
+        mixFodDepsSetupHook
+        mixNixDepsSetupHook
+        mixReleaseSetupHook
         rebar3CompileHook
         rebarDevendorPatchHook
         ;

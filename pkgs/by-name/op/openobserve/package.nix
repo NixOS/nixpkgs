@@ -4,9 +4,11 @@
   rustPlatform,
   fetchFromGitHub,
   fetchurl,
+  aws-lc,
   pkg-config,
   protobuf,
   bzip2,
+  libclang,
   oniguruma,
   sqlite,
   xz,
@@ -14,6 +16,7 @@
   zstd,
   versionCheckHook,
   buildNpmPackage,
+  npm-lockfile-fix,
   gitUpdater,
   installShellFiles,
   # Enterprise Edition ships only as a prebuilt binary
@@ -21,7 +24,7 @@
 }:
 
 let
-  version = "0.91.5";
+  version = "1.3.0";
   updateScript = gitUpdater {
     rev-prefix = "v";
     ignoredVersions = "rc";
@@ -30,6 +33,7 @@ let
     description = "Cloud-native observability platform built specifically for logs, metrics, traces, analytics & realtime user-monitoring";
     mainProgram = "openobserve";
     maintainers = with lib.maintainers; [
+      EpicEric
       happysalada
       kashw2
     ];
@@ -45,7 +49,7 @@ if enableEnterprise then
 
     src = fetchurl {
       url = "https://downloads.openobserve.ai/releases/o2-enterprise/v${finalAttrs.version}/openobserve-ee-v${finalAttrs.version}-linux-amd64-musl.tar.gz";
-      hash = "sha256-DFhK180XeoSDC644kBqBUD35FtdSmQya2VbzxEh4iSM=";
+      hash = "sha256-LTZYvKM8KVzKxVqYKsQywZsjmweX+dzx0rLXfFF3Ob4=";
     };
 
     # The tarball is a single flat `openobserve` binary.
@@ -70,43 +74,62 @@ if enableEnterprise then
     meta = commonMeta // {
       homepage = "https://openobserve.ai/";
       sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-      license = {
+      license = lib.licenses.mkLicense {
+        shortName = "openObserveEE";
         fullName = "OpenObserve Enterprise Edition License Agreement";
         url = "https://openobserve.ai/legal/enterprise-license/";
         free = false;
         redistributable = false;
       };
-      platforms = lib.intersectLists lib.platforms.x86_64 lib.platforms.linux;
+      platforms = [ "x86_64-linux" ];
     };
   })
 else
   rustPlatform.buildRustPackage (
     finalAttrs:
     let
+      o2Datasource = fetchFromGitHub {
+        owner = "openobserve";
+        repo = "o2-datasource";
+        rev = "48b61cf1c54590e9c43988c826a8925221d47811";
+        hash = "sha256-vJgiyiMvClTVp4417fi2HSs+Flq+9b8mh31NljR+QqY=";
+      };
+
       web = buildNpmPackage {
         inherit (finalAttrs) src version;
         pname = "openobserve-ui";
 
         sourceRoot = "${finalAttrs.src.name}/web";
 
-        npmDepsHash = "sha256-te8uABzndzLRb6GQVSn33aaleQau2U/xo8LnMynTtx0=";
+        npmDepsHash = "sha256-GQTwaeyYTooONb/vvBbghthhYInvtJqWijQk++38lA4=";
 
         preBuild = ''
-          # Patch vite config to not open the browser to visualize plugin composition
-          substituteInPlace vite.config.ts \
-            --replace "open: true" "open: false";
+          mkdir -p src/assets/ai-datasource-content/generated
+          cp -r ${o2Datasource}/datasource-ui-content/* src/assets/ai-datasource-content/generated/
+          cat > src/assets/ai-datasource-content/generated/.fetch.json <<EOF
+          {
+            "repo": "https://github.com/openobserve/o2-datasource",
+            "ref": "main",
+            "sha": "${o2Datasource.rev}",
+            "fetchedAt": "1970-01-01T00:00:00.000Z",
+            "count": 0,
+            "slugs": []
+          }
+          EOF
         '';
 
         env = {
           NODE_OPTIONS = "--max-old-space-size=8192";
           # cypress tries to download binaries otherwise
           CYPRESS_INSTALL_BINARY = 0;
+          # Don't fetch o2-datasource via git
+          DS_CONTENT_FORCE = "";
         };
 
         installPhase = ''
           runHook preInstall
           mkdir -p $out/share
-          mv dist $out/share/openobserve-ui
+          cp -R dist $out/share/openobserve-ui
           runHook postInstall
         '';
       };
@@ -119,7 +142,10 @@ else
         owner = "openobserve";
         repo = "openobserve";
         tag = "v${finalAttrs.version}";
-        hash = "sha256-3K6xaXFmhWY0ElqiFgR8mEi0XUVBF/cRNwONqLhniPc=";
+        hash = "sha256-2OtYLut25bOD/TAluIv7OAHvzGBWtd49lWTax7HG5K4=";
+        postFetch = ''
+          ${lib.getExe npm-lockfile-fix} $out/web/package-lock.json
+        '';
       };
 
       patches = [
@@ -127,11 +153,22 @@ else
         ./build.rs.patch
       ];
 
+      prePatch = ''
+        # The vendored openobserve/vortex fork declares `readme = "README.md"`
+        # (inherited from the workspace) but ships no per-crate README.md, so
+        # `include_str!(concat!("../", env!("CARGO_PKG_README")))` fails for the
+        # `vortex` crate
+        for crate in "$cargoDepsCopy"/source-git-*/vortex-*/; do
+          [ -d "$crate" ] || continue
+          [ -f "$crate/README.md" ] || touch "$crate/README.md"
+        done
+      '';
+
       preBuild = ''
         cp -r ${web}/share/openobserve-ui web/dist
       '';
 
-      cargoHash = "sha256-PIhHHEP9kJmliOGtom1gDf7wt5C4RicWKgQe0hkW+4M=";
+      cargoHash = "sha256-kWOqMZmgBxu8v8aCDV2d2c9U7uaTLDjzCMrYqnl/ttY=";
 
       nativeBuildInputs = [
         pkg-config
@@ -139,6 +176,7 @@ else
       ];
 
       buildInputs = [
+        aws-lc
         bzip2
         oniguruma
         sqlite
@@ -148,6 +186,8 @@ else
       ];
 
       env = {
+        LIBCLANG_PATH = lib.makeLibraryPath [ libclang ];
+
         RUSTONIG_SYSTEM_LIBONIG = true;
         ZSTD_SYS_USE_PKG_CONFIG = true;
 
@@ -159,28 +199,7 @@ else
         GIT_BUILD_DATE = "1970-01-01T00:00:00Z";
 
         RUSTFLAGS = "-C target-feature=+aes,+sse2";
-
-        SWAGGER_UI_DOWNLOAD_URL =
-          # When updating:
-          # - Look for the version of `utoipa-swagger-ui` at:
-          #   https://github.com/StractOrg/stract/blob/<STRACT-REV>/Cargo.toml#L183
-          # - Look at the corresponding version of `swagger-ui` at:
-          #   https://github.com/juhaku/utoipa/blob/utoipa-swagger-ui-<UTOPIA-SWAGGER-UI-VERSION>/utoipa-swagger-ui/build.rs#L21-L22
-          let
-            swaggerUiVersion = "5.17.14";
-            swaggerUi = fetchurl {
-              url = "https://github.com/swagger-api/swagger-ui/archive/refs/tags/v${swaggerUiVersion}.zip";
-              hash = "sha256-SBJE0IEgl7Efuu73n3HZQrFxYX+cn5UU5jrL4T5xzNw=";
-            };
-          in
-          "file://${swaggerUi}";
       };
-
-      # swagger-ui will once more be copied in the target directory during the check phase
-      # Not deleting the existing unpacked archive leads to a `PermissionDenied` error
-      preCheck = ''
-        rm -rf target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/build/
-      '';
 
       # Skip doctests: upstream release build for v0.50.3 runs cargo build only,
       # and the doctest examples currently fail due to async context.
@@ -219,7 +238,7 @@ else
       meta = commonMeta // {
         homepage = "https://github.com/openobserve/openobserve";
         changelog = "https://github.com/openobserve/openobserve/releases/tag/v${finalAttrs.version}";
-        license = lib.licenses.asl20;
+        license = lib.licenses.agpl3Plus;
         platforms = lib.platforms.linux ++ lib.platforms.darwin;
       };
     }

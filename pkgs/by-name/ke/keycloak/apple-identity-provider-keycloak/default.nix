@@ -10,13 +10,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "apple-identity-provider-keycloak";
-  version = "1.17.0";
+  version = "1.18.0";
 
   src = fetchFromGitHub {
     owner = "klausbetz";
     repo = "apple-identity-provider-keycloak";
     tag = finalAttrs.version;
-    hash = "sha256-0/uHQwgyHwy+5ynRHs0ot0iIBVUckEs65YxkWLQNgbY=";
+    hash = "sha256-c5MoIPmjG+Szbwm3jpV1SgfUAa/yKkhnjwAFpMrTQeQ=";
   };
 
   nativeBuildInputs = [ gradle ];

@@ -1,14 +1,19 @@
 {
   lib,
   stdenv,
+  useMoldLinker,
+  applyPatches,
   fetchFromGitHub,
+  fetchpatch,
   gitMinimal,
   makeBinaryWrapper,
+  cmake,
   installShellFiles,
   rustPlatform,
   testers,
   cachix,
   nixVersions,
+  aws-lc,
   openssl,
   dbus,
   protobuf,
@@ -16,7 +21,8 @@
   pkg-config,
   glibcLocalesUtf8,
   boehmgc,
-  libghostty-vt,
+  libghostty-vt-0_1,
+  zstd,
   llvmPackages,
   nixd,
   bash,
@@ -24,36 +30,55 @@
 }:
 
 let
-  version = "2.2.2";
-  devenvNixVersion = "2.34";
-  devenvNixRev = "59407321a92f7d34d4a53e38959294007c0bc37a";
+  version = "2.4.0";
+  devenvNixVersion = "2.35";
+  devenvNixRev = "2a2ff1045ef7361212d7eac0c062534538968de6";
 
-  devenvNixSrc = fetchFromGitHub {
+  # Patch the source directly to keep Nix's version parseable by nix-bindings.
+  devenvNixSrc = applyPatches {
     name = "devenv-nix-${devenvNixVersion}-source";
-    owner = "cachix";
-    repo = "nix";
-    rev = devenvNixRev;
-    hash = "sha256-WcqKvA7f7TGrlDVd69T1UXUqVXJ+wfoRbO+mg5L7/Rc=";
+    src = fetchFromGitHub {
+      name = "devenv-nix-${devenvNixVersion}-source";
+      owner = "cachix";
+      repo = "nix";
+      rev = devenvNixRev;
+      hash = "sha256-1CSuPNIbGyL2JJjOVg0KU7NWst1yZ6iXGDkiN/3bY5o=";
+    };
+    # Fix ignored nodiscard results when building the pinned Nix fork on Darwin.
+    patches = [
+      (fetchpatch {
+        url = "https://github.com/cachix/nix/commit/34f5e5824de5025c63895ac64457c3a077548fb4.patch";
+        hash = "sha256-bYLhGWpAxyLd50HHt6s7sVlkDEFAJ72Z5fcfWeYxCOo=";
+      })
+    ];
   };
 
-  nix_components = (nixVersions.nixComponents_git.overrideSource devenvNixSrc).overrideScope (
+  nix_components = (nixVersions.nixComponents_2_35.overrideSource devenvNixSrc).overrideScope (
     finalScope: prevScope: {
       version = devenvNixVersion;
     }
   );
+  buildRustPackage = rustPlatform.buildRustPackage.override {
+    stdenv = if stdenv.hostPlatform.isLinux then useMoldLinker stdenv else stdenv;
+  };
 in
-rustPlatform.buildRustPackage {
+buildRustPackage {
   pname = "devenv";
   inherit version;
 
   src = fetchFromGitHub {
     owner = "cachix";
     repo = "devenv";
-    tag = "v2.2.2";
-    hash = "sha256-UXA2rr/JNIrbTrhPcmbC2y4Uit8NzeAMZAlUfBQ45uw=";
+    tag = "v${version}";
+    hash = "sha256-MCSbrGsgWXod/Qzk4v5tYO/fev1d5OcEGZ2vzVAvMfQ=";
   };
 
-  cargoHash = "sha256-w7RUfoY2HoPdHQzn+qfTl0StoiJLkCN5UtxXLNAfbrM=";
+  cargoHash = "sha256-ed2k0D5tp7tlvpqXdxr4uGJozI2gvW1Dvz1SSJDR4NI=";
+
+  postPatch = ''
+    substituteInPlace Cargo.toml \
+      --replace-fail '"pkg-config",' '"pkg-config", "link-dynamic",'
+  '';
 
   env = {
     RUSTFLAGS = "--cfg tracing_unstable";
@@ -66,9 +91,12 @@ rustPlatform.buildRustPackage {
     "devenv"
     "-p"
     "devenv-run-tests"
+    "-p"
+    "devenv-proxy"
   ];
 
   nativeBuildInputs = [
+    cmake
     installShellFiles
     makeBinaryWrapper
     pkg-config
@@ -77,10 +105,11 @@ rustPlatform.buildRustPackage {
   ];
 
   buildInputs = [
+    aws-lc
     openssl
     sqlite
     dbus
-    libghostty-vt
+    libghostty-vt-0_1
     llvmPackages.clang-unwrapped
     nix_components.nix-expr-c
     nix_components.nix-store-c
@@ -89,6 +118,7 @@ rustPlatform.buildRustPackage {
     nix_components.nix-cmd-c
     nix_components.nix-fetchers-c
     nix_components.nix-main-c
+    zstd
   ];
 
   nativeCheckInputs = [
@@ -107,6 +137,12 @@ rustPlatform.buildRustPackage {
   '';
 
   useNextest = true;
+  # Binding a TCP socket is not permitted in the darwin sandbox.
+  checkFlags = [
+    "--skip"
+    "waits_for_previous_proxy_to_release_control_socket"
+  ];
+
   cargoTestFlags = [
     "-p"
     "devenv"
@@ -160,6 +196,7 @@ rustPlatform.buildRustPackage {
     maintainers = with lib.maintainers; [
       domenkozar
       sandydoo
+      anish
     ];
   };
 }

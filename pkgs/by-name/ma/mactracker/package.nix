@@ -16,11 +16,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mactracker";
-  version = "8.2.1";
+  version = "8.3.3";
 
   src = fetchurl {
     url = "https://mactracker.ca/downloads/Mactracker_${finalAttrs.version}.zip";
-    hash = "sha256-c78Bj63nJ+/qejUiD7hBEJlxubmIc+wElazwHGRRyfI=";
+    hash = "sha256-wKt18aAWV1tAX+WkmdrcJY9DtGGCT1QQt1aUmwqc2Tw=";
   };
 
   dontPatch = true;

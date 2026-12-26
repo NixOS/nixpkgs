@@ -23,7 +23,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dateparser";
-  version = "1.4.2";
+  version = "1.5.1";
 
   pyproject = true;
 
@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
     owner = "scrapinghub";
     repo = "dateparser";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ulwX8yLLXm3V4eldiK+j0XWzgrPepeWiA3BAjDJv9iM=";
+    hash = "sha256-X4EeCcarbzmX5POWTIDUkmVsBQW4JBrZeJVrwWShc1Y=";
   };
 
   build-system = [ setuptools ];
@@ -73,6 +73,11 @@ buildPythonPackage (finalAttrs: {
     # access network
     "test_custom_language_detect_fast_text_0"
     "test_custom_language_detect_fast_text_1"
+    # timing sensitive
+    "test_align_words_added_by_breaking_marks"
+    "test_parse_run_of_separators_then_skip_words_is_linear"
+    "test_search_dates_words_added_by_normalization"
+    "test_translate_run_of_separators_then_skip_words_is_linear"
   ];
 
   pythonImportsCheck = [ "dateparser" ];

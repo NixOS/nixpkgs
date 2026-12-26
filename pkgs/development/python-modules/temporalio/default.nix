@@ -4,6 +4,8 @@
   fetchFromGitHub,
   rustPlatform,
   buildPackages,
+  pkg-config,
+  zstd,
 
   # build-system
   maturin,
@@ -25,7 +27,7 @@
 
 buildPythonPackage rec {
   pname = "temporalio";
-  version = "1.31.0";
+  version = "1.37.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -33,7 +35,7 @@ buildPythonPackage rec {
     repo = "sdk-python";
     tag = version;
     fetchSubmodules = true;
-    hash = "sha256-CJOvebkyTLxF/S307YC5Can3KVrW+Ywo9lMPGGHq8Y8=";
+    hash = "sha256-Mtf5n5wkurdU4fRg+Uy5pyMXI7Q3ifYopxiDWM6kMIM=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -43,7 +45,7 @@ buildPythonPackage rec {
       src
       cargoRoot
       ;
-    hash = "sha256-qRcwZ7G8b0FDh8UjY9OTjN6ZjiPlwgzSmqPVdpn9H9c=";
+    hash = "sha256-kOiRfSGYy+TGDM/sdS8XnF0x9C/YOQgz7HX5PKkRwns=";
   };
 
   cargoRoot = "temporalio/bridge";
@@ -63,10 +65,13 @@ buildPythonPackage rec {
 
   nativeBuildInputs = [
     cargo
+    pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
     rustc
   ];
+
+  buildInputs = [ zstd ];
 
   pythonRelaxDeps = [
     "protobuf"

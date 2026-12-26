@@ -4,24 +4,26 @@
   fetchFromGitHub,
   pytestCheckHook,
   setuptools,
+  setuptools-scm,
   numpy,
   torch,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "roma";
-  version = "1.6.0";
+  version = "1.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "naver";
     repo = "roma";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oHGlbce/qfrEuikPK2LfRsNbQXJ/WJZTYW85FmxGnP4=";
+    hash = "sha256-hrekh6SR6cvVmeobdRpL2qS3H9vProF1aPTCpizdb0w=";
   };
 
   build-system = [
     setuptools
+    setuptools-scm
   ];
 
   dependencies = [

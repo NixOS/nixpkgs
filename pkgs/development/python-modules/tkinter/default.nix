@@ -74,6 +74,8 @@ buildPythonPackage {
 
   nativeCheckInputs = lib.optional stdenv.hostPlatform.isLinux xvfb-run;
 
+  doCheck = pythonOlder "3.15"; # TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+
   preCheck = ''
     cd "$python_src"/Lib
     export HOME=$TMPDIR
@@ -82,7 +84,7 @@ buildPythonPackage {
     substituteInPlace test/support/script_helper.py \
       --replace-fail "__cached_interp_requires_environment = None" "__cached_interp_requires_environment = True"
   ''
-  + lib.optionalString (pythonAtLeast "3.13" && pythonOlder "3.15") ''
+  + lib.optionalString (pythonAtLeast "3.13" && pythonOlder "3.16") ''
     # https://github.com/python/cpython/pull/143570
     # wantobject resources are only supported via libregrtest
     substituteInPlace \
@@ -126,6 +128,10 @@ buildPythonPackage {
     '';
 
   pythonImportsCheck = [ "tkinter" ];
+
+  passthru = {
+    inherit tcl tk;
+  };
 
   meta = {
     # Based on first sentence from https://docs.python.org/3/library/tkinter.html

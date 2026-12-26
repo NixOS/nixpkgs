@@ -12,22 +12,22 @@ let
 in
 php.buildComposerProject2 (finalAttrs: {
   pname = "grocy";
-  version = "4.6.0";
+  version = "4.8.1";
 
   src = fetchFromGitHub {
     owner = "grocy";
     repo = "grocy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qdN+stXuwChv6IaFSX2SrSdej7Id/M0UaO2cggAvWdc=";
+    hash = "sha256-ngUw6GwyrxRbBQWlvfgSfoMnvgUvNR/1T1aMPCCOYp8=";
   };
 
   # Upstream composer.json file is missing the name, description and license fields
   composerStrictValidation = false;
-  vendorHash = "sha256-xoPO/LAvMcpvx2sszSj3K9p09izeW1l67KYwpydMdNI=";
+  vendorHash = "sha256-AiVNHgeA5ThHgUcHQ3W43/86HqQQS8G/o+CtMCkbb5g=";
 
   offlineCache = fetchYarnDeps {
     yarnLock = finalAttrs.src + "/yarn.lock";
-    hash = "sha256-48+u0NYZZiYvP2ADAkRdL079wmjWMHwPHi8rlDP41Eo=";
+    hash = "sha256-fVCA8rHXLExT1MRbm7UNg67E0ocEglEfpRwjZT0+4/I=";
   };
 
   nativeBuildInputs = [

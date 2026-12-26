@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "intel-compute-runtime";
-  version = "26.31.39395.13";
+  version = "26.40.40196.8";
 
   src = fetchFromGitHub {
     owner = "intel";
     repo = "compute-runtime";
     tag = finalAttrs.version;
-    hash = "sha256-/rZvPEI5EFhkeW2h7ebhtZnrU48N54mCAfkRgM3b1L4=";
+    hash = "sha256-Xzx0ayQHHo5JcokmTyWdcqTFI0nw985sl6Rq+8ouRQA=";
   };
 
   nativeBuildInputs = [
@@ -45,11 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "NEO_DISABLE_MITIGATIONS" true)
     # install ocloc without a version suffix
     (lib.cmakeBool "NEO_BUILD_UNVERSIONED_OCLOC" true)
-  ];
-
-  outputs = [
-    "out"
-    "drivers"
+    # Don't try to use GNU gold
+    (lib.cmakeBool "NEO_DISABLE_LD_GOLD" true)
   ];
 
   # causes redefinition of _FORTIFY_SOURCE
@@ -58,9 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     # Avoid clash with intel-ocl
     mv $out/etc/OpenCL/vendors/intel.icd $out/etc/OpenCL/vendors/intel-neo.icd
-
-    mkdir -p $drivers/lib
-    mv -t $drivers/lib $out/lib/libze_intel*
   '';
 
   postFixup = ''
@@ -72,7 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
         stdenv.cc.cc
       ]
     } \
-      $out/lib/intel-opencl/libigdrcl.so
+      $out/lib/intel-opencl/libigdrcl.so \
+      $out/lib/libze_intel_gpu.so.1 \
+      $out/lib/libocloc.so
   '';
 
   passthru = {
@@ -89,6 +85,9 @@ stdenv.mkDerivation (finalAttrs: {
       "x86_64-linux"
       "aarch64-linux"
     ];
-    maintainers = with lib.maintainers; [ SuperSandro2000 ];
+    maintainers = with lib.maintainers; [
+      SuperSandro2000
+      recutita
+    ];
   };
 })

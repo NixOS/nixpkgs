@@ -3,6 +3,7 @@
   callPackage,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   bison,
   flex,
@@ -31,14 +32,17 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "avrdude";
-  version = "8.2";
+  version = "8.3";
 
   src = fetchFromGitHub {
     owner = "avrdudes";
     repo = "avrdude";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-wUKUlJYbBo3oBUs/hWWN2epj4ji/9gsOGr5wrF9kz34=";
+    sha256 = "sha256-QE41ncnn8t55TYe7ypKYPjo9C2ioxuFXN3nFiYlvpEo=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
@@ -54,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of elf2tag
     (if useElfutils then elfutils else finalAttrs.finalPackage.passthru.libelf)
     hidapi
     libusb1

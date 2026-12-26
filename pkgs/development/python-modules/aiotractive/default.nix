@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiotractive";
-  version = "1.0.3";
+  version = "2.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zhulik";
     repo = "aiotractive";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wRV/ZQ2T3Dlrmq6jY5IatrGr07uxPFWcVoMiJN+md88=";
+    hash = "sha256-hvr9djjcJRHHqqwN9rQteqRAtwy8DpntC38VXuieDnI=";
   };
 
   build-system = [ setuptools ];
@@ -27,7 +27,10 @@ buildPythonPackage (finalAttrs: {
     pyprojectVersionPatchHook
   ];
 
-  pythonRelaxDeps = [ "orjson" ];
+  pythonRelaxDeps = [
+    "aiohttp"
+    "orjson"
+  ];
 
   dependencies = [
     aiohttp

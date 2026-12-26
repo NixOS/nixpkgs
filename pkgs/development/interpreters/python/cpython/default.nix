@@ -27,9 +27,11 @@
   ncurses,
   withOpenssl ? !withMinimalDeps,
   openssl,
+  openssl_3_5,
   withSqlite ? !withMinimalDeps,
   sqlite,
   xz,
+  withZlib ? !withMinimalDeps,
   zlib,
   withZstd ? !withMinimalDeps,
   zstd,
@@ -217,6 +219,7 @@ let
       executable = "python${pythonVersion}${abiFlags}";
       sitePackages = "lib/${libPrefix}/site-packages";
       inherit hasDistutilsCxxPatch pythonAttr;
+      isFreeThreaded = !enableGIL;
       inherit (splices)
         pythonOnBuildForBuild
         pythonOnBuildForHost
@@ -274,13 +277,12 @@ let
       libuuid
       ncurses
       xz
-      zlib
     ]
     ++ optionals withLibxcrypt [
       libxcrypt
     ]
     ++ optionals withOpenssl [
-      openssl
+      (if passthru.pythonAtLeast "3.15" then openssl else openssl_3_5)
     ]
     ++ optionals withSqlite [
       sqlite
@@ -290,6 +292,9 @@ let
     ]
     ++ optionals withExpat [
       expat
+    ]
+    ++ optionals withZlib [
+      zlib
     ]
     ++ optionals (withZstd && passthru.pythonAtLeast "3.14") [
       zstd
@@ -392,7 +397,7 @@ stdenv.mkDerivation (finalAttrs: {
     # errors.
     ./virtualenv-permissions.patch
   ]
-  ++ optionals (pythonAtLeast "3.13") [
+  ++ optionals isPy313 [
     ./3.13/virtualenv-permissions.patch
   ]
   ++ optionals mimetypesSupport [
@@ -494,7 +499,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-system-libmpdec"
   ]
   ++ optionals withOpenssl [
-    "--with-openssl=${openssl.dev}"
+    "--with-openssl=${if passthru.pythonAtLeast "3.15" then openssl.dev else openssl_3_5.dev}"
   ]
   ++ optionals tzdataSupport [
     "--with-tzpath=${tzdata}/share/zoneinfo"
@@ -589,7 +594,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Ensure that modern platform features are enabled on Darwin in spite of having no version suffix.
     sed -E -i -e 's|Darwin/\[12\]\[0-9\]\.\*|Darwin/*|' configure
   ''
-  + optionalString (pythonAtLeast "3.11") ''
+  + optionalString (pythonAtLeast "3.11" && pythonOlder "3.16") ''
     # Also override the auto-detection in `configure`.
     substituteInPlace configure \
       --replace-fail 'libmpdec_machine=universal' 'libmpdec_machine=${
@@ -791,7 +796,7 @@ stdenv.mkDerivation (finalAttrs: {
   # explicitly specify in our configure flags above.
   disallowedReferences =
     lib.optionals (withOpenssl && !static && !enableFramework) [
-      openssl.dev
+      (if passthru.pythonAtLeast "3.15" then openssl.dev else openssl_3_5.dev)
     ]
     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
       # Ensure we don't have references to build-time packages.
@@ -835,6 +840,9 @@ stdenv.mkDerivation (finalAttrs: {
         sphinxHook
         python-docs-theme
       ];
+
+      # Workaround for https://github.com/NixOS/nixpkgs/issues/607229
+      preBuildSphinx = if (passthru.pythonAtLeast "3.14") then "ln -s Doc/tools tools" else null;
 
       strictDeps = true;
       __structuredAttrs = true;
@@ -882,5 +890,12 @@ stdenv.mkDerivation (finalAttrs: {
     broken =
       (lib.versions.minor version != "11" && stdenv.hostPlatform.isWindows)
       || (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isDarwin);
+
+    identifiers.cpeParts = {
+      vendor = "python";
+      product = "python";
+      inherit version;
+      update = "*";
+    };
   };
 })

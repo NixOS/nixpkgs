@@ -8,10 +8,13 @@
   qt6Packages,
   hunspell,
   withLua ? true,
-  lua,
+  lua5_2_compat,
   withPython ? true,
   python3,
 }:
+let
+  lua = lua5_2_compat;
+in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "texworks";
@@ -24,11 +27,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-JygsOTryLXpFodwPGbPH3Baawl8k1Qkx2StZ1naInCc=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
     qt6.wrapQtAppsHook
-  ];
+  ]
+  # Interpreter component of FindPython
+  ++ lib.optional withPython python3;
 
   buildInputs = [
     hunspell

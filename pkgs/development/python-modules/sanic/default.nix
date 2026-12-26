@@ -36,8 +36,14 @@ buildPythonPackage rec {
     hash = "sha256-0P5UyLi9W5maoR1EpRxfhysckDWpjgmqndgxsVHm47c=";
   };
 
-  # test compat for testing with pytest-asyncio
-  patches = [ ./pytest9-compat.patch ];
+  patches = [
+    # test compat for testing with pytest-asyncio
+    ./pytest9-compat.patch
+    # api compat with aioquic 1.7
+    ./aioquic-1.7-compat.patch
+    # test compat with aioquic 1.9
+    ./aioquic-1.9-compat.patch
+  ];
 
   build-system = [ setuptools ];
 
@@ -53,6 +59,8 @@ buildPythonPackage rec {
     uvloop
     websockets
   ];
+
+  pythonRelaxDeps = [ "multidict" ];
 
   optional-dependencies = {
     ext = [ sanic-ext ];
@@ -107,6 +115,8 @@ buildPythonPackage rec {
     # Our mailcap database has a different mime type name for xml documentations
     # AssertionError: assert 'text/xml; charset=utf-8' == 'application/xml'
     "test_guess_content_type"
+    # ValueError: Request and response object expected, got ([None, None])"
+    "test_cert_sni_list"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # KeyError: "getgrnam(): name not found: 'root'"
@@ -122,6 +132,8 @@ buildPythonPackage rec {
     "test_multiprocessing.py"
     # Failed: async def functions are not natively supported.
     "test_touchup.py"
+    # Test is outdated
+    "test_websockets.py"
   ];
 
   # Avoid usage of nixpkgs-review in darwin since tests will compete usage

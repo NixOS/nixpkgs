@@ -1,24 +1,24 @@
 {
   lib,
   stdenv,
-  buildGo127Module,
+  buildGoModule,
   fetchFromGitHub,
   installShellFiles,
   versionCheckHook,
 }:
 
-buildGo127Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "dnscontrol";
-  version = "5.0.2";
+  version = "5.13.0";
 
   src = fetchFromGitHub {
     owner = "DNSControl";
     repo = "dnscontrol";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LTMKE+PUt4CQ+9eqpgZTdVyrazqSaY4JwVclmdOyX34=";
+    hash = "sha256-edN9WoZPeaW1KPZMutXkX8rAogUHp/DiUAkrs1d0+TM=";
   };
 
-  vendorHash = "sha256-Cj2yqoP3B8+Fu8YaYSmjv24kULNx28LmqaJe1PPeU9s=";
+  vendorHash = "sha256-ACe0k3+yF+sSdm8zEEie4u5niVYDGd39dtBgm9xZkUE=";
 
   nativeBuildInputs = [ installShellFiles ];
 

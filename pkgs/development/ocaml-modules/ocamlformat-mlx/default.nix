@@ -1,7 +1,6 @@
 {
   buildDunePackage,
   cmdliner,
-  odoc,
   ocamlformat-mlx-lib,
   re,
 }:
@@ -12,8 +11,9 @@ buildDunePackage {
 
   buildInputs = [
     cmdliner
+  ];
+  propagatedBuildInputs = [
     re
-    odoc
     ocamlformat-mlx-lib
   ];
 }

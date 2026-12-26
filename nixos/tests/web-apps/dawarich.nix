@@ -5,9 +5,19 @@
   nodes.machine =
     { lib, pkgs, ... }:
     {
+      virtualisation.memorySize = 2048;
+
       services.dawarich = {
         enable = true;
         localDomain = "localhost";
+        environment = {
+          # Dawarich 1.22.0: test that we set ARCHIVE_ENCRYPTION_KEY correctly.
+          ARCHIVE_RAW_DATA = "true";
+        };
+      };
+
+      specialisation.tcp.configuration = {
+        services.dawarich.webPort = 3000;
       };
 
       environment.etc.geojson.text =
@@ -49,13 +59,27 @@
         };
     };
 
-  testScript = ''
+  testScript = /* py */ ''
     import json
 
     machine.wait_for_unit("dawarich.target")
 
-    machine.wait_for_open_port(3000) # Web
+    machine.wait_for_unit("dawarich-web.socket")
+    machine.wait_for_unit("dawarich-web.service")
+    machine.succeed("test -S /run/dawarich/web.sock")
+    machine.fail("curl --fail http://127.0.0.1:3000/")
     machine.succeed("curl --fail http://localhost/")
+
+    # Create admin user via ruby console (http endpoint requires CSRF token)
+    machine.succeed("""
+      dawarich-rails runner "User.create!(
+        email: 'demo@dawarich.app',
+        password: 'safepassword',
+        password_confirmation: 'safepassword',
+        admin: true,
+        status: :active,
+        active_until: 100.years.from_now)"
+    """)
 
     # Get API key via ruby console
     api_key = machine.succeed("dawarich-rails runner \"puts User.find_by(email: 'demo@dawarich.app').api_key\"").strip().split("\n")[-1]
@@ -106,5 +130,18 @@
     # job runs in the background so doesn't update immediately
     res = machine.wait_until_succeeds(f"curl -f -H 'Authorization: Bearer {api_key}' http://localhost/api/v1/points | grep '\"id\":2'")
     assert len(json.loads(res)) == 11
+
+    # Check that ARCHIVE_ENCRYPTION_KEY is correctly set
+    res = machine.succeed('dawarich-rails runner "Points::RawData::ArchiveJob.perform_now"')
+    assert "Encryption::KeyNotConfigured" not in res
+
+    with subtest("tcp"):
+      machine.succeed("/run/current-system/specialisation/tcp/bin/switch-to-configuration test")
+      machine.wait_for_open_port(3000)
+      machine.succeed("test -S /run/dawarich/web.sock")
+      machine.wait_until_succeeds(f"curl -f -H 'Authorization: Bearer {api_key}' http://127.0.0.1:3000/api/v1/users/me")
+      # the first request may have to wait for the web service to boot
+      res = machine.wait_until_succeeds(f"curl -f -H 'Authorization: Bearer {api_key}' http://localhost/api/v1/users/me")
+      assert json.loads(res)['user']['email'] == 'demo@dawarich.app'
   '';
 }

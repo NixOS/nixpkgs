@@ -36,7 +36,7 @@ buildFHSEnv {
       libgcc
       krb5.lib
       lttng-ust.out
-      openssl_3.out
+      openssl_3_5.out
       icu76
       plasticscm-theme
 
@@ -46,7 +46,7 @@ buildFHSEnv {
       e2fsprogs.out
       keyutils.lib
       numactl.out
-      libz
+      zlib
 
       # Undocumented dependencies discovered from testing
       gtk3

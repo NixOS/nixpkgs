@@ -13,7 +13,7 @@
   libtool,
   libxml2,
   netpbm,
-  sox,
+  sox_ng,
   util-linux,
   which,
 }:
@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeCheckInputs = [
     libtiff
     netpbm
-    sox
+    sox_ng
   ];
 
   checkInputs = [
@@ -173,6 +173,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Seemingly runs forever, with tons of output
     "v22bis_tests"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isPower64 [
+    # Output differs from x86-generated reference due to float precision
+    "lpc10_tests"
   ];
 
   checkPhase = ''
@@ -220,6 +224,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ misuzu ];
     teams = [ lib.teams.ngi ];
     license = lib.licenses.gpl2;
-    downloadPage = "http://www.soft-switch.org/downloads/spandsp/";
+    downloadPage = "https://github.com/freeswitch/spandsp";
   };
 })

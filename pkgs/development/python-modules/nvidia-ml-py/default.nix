@@ -11,14 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "nvidia-ml-py";
-  version = "13.610.43";
+  version = "13.620.70";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchPypi {
     pname = "nvidia_ml_py";
     inherit (finalAttrs) version;
-    hash = "sha256-ZUN+tz1o0MYskxyk1FA4Ry+v8DvQuHKau6S4mfcNYPI=";
+    hash = "sha256-R77Gc97ZOb4CoBnaRND74kGvLyV2eefb4VtWn7FUf/s=";
   };
 
   patches = [

@@ -4,19 +4,22 @@
   buildPythonPackage,
   fetchFromGitHub,
   geopy,
+  pythonOlder,
   setuptools,
 }:
 
 buildPythonPackage rec {
   pname = "aemet-opendata";
-  version = "0.6.4";
+  version = "0.6.5";
   pyproject = true;
+
+  disabled = pythonOlder "3.14";
 
   src = fetchFromGitHub {
     owner = "Noltari";
     repo = "AEMET-OpenData";
     tag = version;
-    hash = "sha256-xxpB5JFPkTwd7dxba9pXRvcont/i3wXBdJh5NfLnZTM=";
+    hash = "sha256-zLrvPoMPq6wYGzVPWn+z8FPMg+37cDWzY42U+XQC7O0=";
   };
 
   build-system = [ setuptools ];

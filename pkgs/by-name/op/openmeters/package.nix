@@ -18,16 +18,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "openmeters";
-  version = "1.13.0";
+  version = "1.18.0";
 
   src = fetchFromGitHub {
     owner = "httpsworldview";
     repo = "openmeters";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yxSEe6NL/vcP1pnPdd8pVdg4TtnoWORQf+5RK7LPaV8=";
+    hash = "sha256-55It9Y9y2NOdzkRDgSNVt0cd61J4TZiqK8OVIQy6WAs=";
   };
 
-  cargoHash = "sha256-/dQE1g6756zK3s1v74jYqo+MwMNleNlRDAIeiBOex7I=";
+  cargoHash = "sha256-LYUp7+/igkKlNDcLIVZEvqKVirfxTu4CbWF7Nd7aheM=";
 
   nativeBuildInputs = [
     pkg-config
@@ -38,6 +38,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pipewire
     libxkbcommon
   ];
+
+  postInstall = ''
+    install -Dm644 misc/openmeters.desktop -t $out/share/applications
+    install -Dm644 misc/openmeters.svg -t $out/share/icons/hicolor/scalable/apps
+  '';
 
   postFixup = ''
     patchelf --add-rpath '${

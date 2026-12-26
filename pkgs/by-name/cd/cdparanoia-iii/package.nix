@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://downloads.xiph.org/releases/cdparanoia/cdparanoia-III-${finalAttrs.version}.src.tgz";
-    sha256 = "1pv4zrajm46za0f6lv162iqffih57a8ly4pc69f7y0gfyigb8p80";
+    hash = "sha256-AF20XvTuAX9cMuwST5E6BUbncBQmbGocUN+QKlX+ZN8=";
   };
 
   patches =
@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
       ./freebsd.patch
     ]
     ++ lib.optional stdenv.hostPlatform.isMusl ./utils.patch
-    ++ lib.optional (!stdenv.hostPlatform.isDarwin) [
+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
       (fetchpatch {
         url = "https://raw.githubusercontent.com/freebsd/freebsd-ports/42da4cdf2d9161fea8f7cdfc19aefda7707fadf4/audio/cdparanoia/files/patch-interface_low__interface.h";
         hash = "sha256-bXrcRFCbU7/7/N+J8VGKGSxIB1m8XwoAlc/KTnt9wN0=";
@@ -164,6 +164,9 @@ stdenv.mkDerivation (finalAttrs: {
   #    gcc -fpic -shared -o libcdda_interface.so.0.10.2 ... scan_devices.o ...
   #    scan_devices.o: file not recognized: file format not recognized
   enableParallelBuilding = false;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://xiph.org/paranoia";

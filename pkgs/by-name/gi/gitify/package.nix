@@ -5,38 +5,45 @@
   pnpm_11,
   fetchPnpmDeps,
   pnpmConfigHook,
-  nodejs,
-  electron_43,
+  nodejs-slim_26,
+  electron_45,
   makeDesktopItem,
   copyDesktopItems,
   imagemagick,
   makeWrapper,
   cacert,
+  darwin,
   nix-update-script,
 }:
 let
-  pnpm = pnpm_11;
-  electron = electron_43;
+  nodejs-slim = nodejs-slim_26;
+  pnpm = pnpm_11.override {
+    inherit nodejs-slim;
+  };
+  electron = electron_45;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gitify";
-  version = "7.5.0";
+  version = "8.4.0";
 
   src = fetchFromGitHub {
     owner = "gitify-app";
     repo = "gitify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ogF9YrnSaT31AnoxtvA0jnK5wHhlAvIj3T+TaKZM80U=";
+    hash = "sha256-v3Ipx2z/+HDBEXvGo27/QLR2OzljGaZPG/lROu91WDI=";
   };
 
   nativeBuildInputs = [
-    nodejs
+    nodejs-slim
     pnpmConfigHook
     pnpm
     copyDesktopItems
     imagemagick
     makeWrapper
     cacert
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    darwin.autoSignDarwinBinariesHook
   ];
 
   strictDeps = true;
@@ -45,8 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-aG34cZF1xwPM5L/+OXUgOmJwLGcpNU59aobVSmTIvLw=";
+    fetcherVersion = 5;
+    hash = "sha256-mM1LhimXdGP/PCK4XP/MBDsYDozGwyCrvBMPpWtdMVU=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
@@ -67,6 +74,11 @@ stdenv.mkDerivation (finalAttrs: {
     # Disable auto-updater; updates are handled via nixpkgs.
     substituteInPlace src/main/updater.ts \
       --replace-fail "if (!this.menubar.app.isPackaged)" "if (true)"
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # Keep the fuse changes, but sign in fixup instead of calling codesign in the sandbox.
+    substituteInPlace electron-builder.js \
+      --replace-fail 'resetAdHocDarwinSignature: true' 'resetAdHocDarwinSignature: false'
   '';
 
   buildPhase = ''
@@ -94,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
         ''
           mkdir -p $out/Applications
           cp -r dist/mac*/Gitify.app $out/Applications
-          makeWrapper $out/Applications/Gitify.app/Contents/MacOS/gitify $out/bin/gitify
+          makeWrapper $out/Applications/Gitify.app/Contents/MacOS/Gitify $out/bin/gitify
         ''
       else
         ''

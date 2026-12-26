@@ -25,6 +25,7 @@ let
     types
     maintainers
     makeBinPath
+    teams
     ;
   cfg = config.services.wivrn;
   configFormat = pkgs.formats.json { };
@@ -237,9 +238,10 @@ in
     services = {
       avahi = {
         enable = true;
-        publish = {
-          enable = true;
-          userServices = true;
+        settings.publish = {
+          disable-publishing = false;
+          disable-user-service-publishing = false;
+          publish-addresses = true;
         };
       };
     };
@@ -262,5 +264,8 @@ in
       pathsToLink = [ "/share/openxr" ];
     };
   };
-  meta.maintainers = with maintainers; [ passivelemon ];
+  meta = {
+    maintainers = with maintainers; [ passivelemon ];
+    teams = with teams; [ xr ];
+  };
 }

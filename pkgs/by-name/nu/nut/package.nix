@@ -14,6 +14,7 @@
   libusb1,
   makeWrapper,
   neon,
+  glib,
   net-snmp,
   openssl,
   pkg-config,
@@ -49,11 +50,11 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nut";
-  version = "2.8.4";
+  version = "2.8.5";
 
   src = fetchurl {
     url = "https://networkupstools.org/source/${lib.versions.majorMinor finalAttrs.version}/nut-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-ATC6gup58Euk80xSSahZQ5d+/ZhO199q7BpRjVo1lPg=";
+    sha256 = "sha256-GL8y5Z63ZLE9o8T6cDhJJtf6WEyzHS/n8TelcGM+7sE=";
   };
 
   patches = [
@@ -73,12 +74,23 @@ stdenv.mkDerivation (finalAttrs: {
       libmodbus = "${modbus}/lib";
       netsnmp = "${net-snmp.lib}/lib";
     })
+    # https://github.com/networkupstools/nut/pull/3499 , but does not apply cleanly
+    ./CVE-2026-54161.patch
+
+    # Backport of upstream commit f8962ee331074f959b699b08a118e012e1c8cc43
+    # (networkupstools/nut PR #3437, merged into master 2026-07-21, milestone
+    # 2.8.6 which is unreleased): split background() into background_fork()
+    # + background_child() so the libusb thread created during driver init only
+    # exists in the daemon process. Without this, `systemctl stop upsdrv` hangs
+    # until the 90s stop timeout and the driver is SIGKILLed.
+    ./split-background-two-stages.patch
   ];
 
   buildInputs = [
     avahi
     freeipmi
     gd
+    glib
     libtool
     libusb1
     modbus
@@ -109,6 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-systemdsystemunitdir=$(out)/lib/systemd/system"
     "--with-systemdshutdowndir=$(out)/lib/systemd/system-shutdown"
     "--with-systemdtmpfilesdir=$(out)/lib/tmpfiles.d"
+    "--with-systemdsysusersdir=$(out)/lib/sysusers.d/"
     "--with-udev-dir=$(out)/etc/udev"
     "--with-user=nutmon"
     "--with-group=nutmon"

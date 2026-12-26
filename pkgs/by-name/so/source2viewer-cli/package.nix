@@ -3,7 +3,6 @@
   buildDotnetModule,
   dotnetCorePackages,
   fetchFromGitHub,
-  nix-update-script,
 }:
 
 buildDotnetModule (finalAttrs: {
@@ -12,18 +11,25 @@ buildDotnetModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "source2viewer-cli";
-  version = "19.2";
+  version = "21.2";
 
   src = fetchFromGitHub {
     owner = "ValveResourceFormat";
     repo = "ValveResourceFormat";
     tag = finalAttrs.version;
-    hash = "sha256-4aUJlJWfNOqRXeLEHf8ZlXdcASGbmV2o1oFCcHpJG0w=";
+    hash = "sha256-EBvrqNHgfqw3umMkoVwSqoBt4Vr6spf/Z4h01nCOUbY=";
   };
 
+  # Upstream uses the .NET version bundled with the SDK, which would make
+  # deps.json outdated on every .NET update. Updated by update.sh.
+  postPatch = ''
+    substituteInPlace ValveResourceFormat/ValveResourceFormat.csproj \
+      --replace-fail '$(BundledNETCoreAppPackageVersion)' '11.0.0'
+  '';
+
   projectFile = "CLI/CLI.csproj";
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
+  dotnet-runtime = dotnetCorePackages.runtime_11_0;
   nugetDeps = ./deps.json;
 
   executables = [ "Source2Viewer-CLI" ];
@@ -37,7 +43,10 @@ buildDotnetModule (finalAttrs: {
     sourceProvenance = with lib.sourceTypes; [ fromSource ];
     license = lib.licenses.mit;
     mainProgram = "Source2Viewer-CLI";
-    platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ cr0n ];
+    platforms = lib.platforms.unix;
+    maintainers = with lib.maintainers; [
+      cr0n
+      iedame
+    ];
   };
 })

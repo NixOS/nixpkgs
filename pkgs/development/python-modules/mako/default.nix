@@ -22,19 +22,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mako";
-  version = "1.3.12";
+  version = "1.4.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sqlalchemy";
     repo = "mako";
     tag = "rel_${lib.replaceString "." "_" finalAttrs.version}";
-    hash = "sha256-YIMmP8CIGUlgnB8/96lR9yDvEZTES766dSN0vT0JfbM=";
+    hash = "sha256-Up7i/jR4r0k2MQiAeoX5FWJpqfHv2PC4cgn+7KisJnI=";
   };
 
   postPatch = ''
-    substituteInPlace setup.cfg \
-      --replace-fail "tag_build = dev" ""
+    substituteInPlace pyproject.toml \
+      --replace-fail 'tag-build = "dev"' ""
   '';
 
   build-system = [ setuptools_80 ];
@@ -51,6 +51,7 @@ buildPythonPackage (finalAttrs: {
     mock
     pytestCheckHook
   ]
+
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   disabledTests = lib.optionals isPyPy [
@@ -63,13 +64,15 @@ buildPythonPackage (finalAttrs: {
     "test_bytestring_passthru"
   ];
 
+  pythonImportsCheck = [ "mako" ];
+
   meta = {
-    changelog = "https://github.com/sqlalchemy/mako/releases/tag/${finalAttrs.src.tag}";
     description = "Super-fast templating language";
-    mainProgram = "mako-render";
     homepage = "https://www.makotemplates.org/";
+    changelog = "https://github.com/sqlalchemy/mako/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    platforms = lib.platforms.unix;
     maintainers = [ ];
+    mainProgram = "mako-render";
+    platforms = lib.platforms.unix;
   };
 })

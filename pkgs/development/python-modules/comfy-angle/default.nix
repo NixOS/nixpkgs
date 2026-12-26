@@ -1,5 +1,6 @@
 {
   lib,
+  angle,
   buildPythonPackage,
   fetchFromGitHub,
   libGL,
@@ -10,20 +11,25 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "comfy-angle";
-  version = "0.1.0";
+  version = "0.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Comfy-Org";
     repo = "comfy-angle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FnS2aQmPb5a3dO9m5McpO5Kfyy1aOaboc+oAtYqauQo=";
+    hash = "sha256-Zz6xA1DWeE+guONTnhcTc8hyR9d+QT2vEJvBJ9NLAcA=";
   };
 
-  postPatch = ''
-    mkdir -p comfy_angle/libs
-    ln -s ${lib.getLib libGL}/lib/{libEGL,libGLESv2}${stdenv.hostPlatform.extensions.sharedLibrary} comfy_angle/libs/
-  '';
+  # Upstream wheels bundle ANGLE on macOS; on Linux the system libGL provides EGL
+  postPatch =
+    let
+      egl = if stdenv.hostPlatform.isDarwin then angle else lib.getLib libGL;
+    in
+    ''
+      mkdir -p comfy_angle/libs
+      ln -s ${egl}/lib/{libEGL,libGLESv2}${stdenv.hostPlatform.extensions.sharedLibrary} comfy_angle/libs/
+    '';
 
   build-system = [
     setuptools
@@ -38,7 +44,7 @@ buildPythonPackage (finalAttrs: {
     description = "Redistributable ANGLE libraries";
     homepage = "https://github.com/Comfy-Org/comfy-angle";
     license = lib.licenses.bsd3;
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     inherit (comfyui.meta) maintainers;
   };
 })

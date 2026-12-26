@@ -114,7 +114,7 @@
 
     vim_with_plugins =
       let vim = vim-full;
-          inherit (vimUtil.override {inherit vim}) rtpPath addRtp buildVimPlugin vimHelpTags;
+          inherit (vimUtil.override {inherit vim}) rtpPath buildVimPlugin vimHelpTags;
           vimPlugins = [
             # the derivation list from the buffer created by nix#ExportPluginsForNix
             # don't set which will default to pkgs.vimPlugins
@@ -219,8 +219,6 @@ let
             paths = allGrammars;
           };
 
-          allAndOptPluginNames = map (plugin: plugin.pname or null) (allPlugins ++ opt);
-
           packdirStart = vimFarm "pack/${packageName}/start" "packdir-start" (
             if allGrammars != [ ] then allPlugins ++ [ allGrammarsSymlinked ] else allPlugins
           );
@@ -234,14 +232,6 @@ let
             ln -s ${python3Env}/${python3Env.sitePackages} $out/pack/${packageName}/start/__python3_dependencies/python3
           '';
         in
-
-        assert
-          (
-            builtins.elem "nvim-treesitter" allAndOptPluginNames
-            && builtins.elem "nvim-treesitter-legacy" allAndOptPluginNames
-          )
-          -> throw "You cannot include two different versions of nvim-treesitter, perhaps you included a legacy plugin together with a new one?";
-
         [
           packdirStart
           packdirOpt

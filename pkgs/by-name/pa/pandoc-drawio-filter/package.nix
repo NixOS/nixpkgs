@@ -1,58 +1,62 @@
 {
   lib,
+  stdenv,
   python3Packages,
   fetchFromGitHub,
+  drawio,
   drawio-headless,
   pandoc,
   runCommand,
   texliveTeTeX,
 }:
 
-let
-  version = "1.1";
+python3Packages.buildPythonApplication (finalAttrs: {
+  pname = "pandoc-drawio-filter";
+  version = "1.2";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tfc";
     repo = "pandoc-drawio-filter";
-    rev = version;
-    sha256 = "sha256-2XJSAfxqEmmamWIAM3vZqi0mZjUUugmR3zWw8Imjadk=";
+    tag = finalAttrs.version;
+    hash = "sha256-Xe+WhlMu8p+pa/c+oe3yuvqKYx6FTjxHlAhE4GRacF0=";
   };
 
-  pandoc-drawio-filter = python3Packages.buildPythonApplication {
-    format = "setuptools";
-    pname = "pandoc-drawio-filter";
+  build-system = [ python3Packages.setuptools ];
 
-    inherit src version;
+  dependencies = [ python3Packages.pandocfilters ];
 
-    propagatedBuildInputs = [
-      drawio-headless
-      python3Packages.pandocfilters
-    ];
+  makeWrapperArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [
+      (if stdenv.hostPlatform.isLinux then drawio-headless else drawio)
+    ])
+  ];
 
-    passthru.tests.example-doc =
-      let
-        env = {
-          nativeBuildInputs = [
-            pandoc
-            pandoc-drawio-filter
-            texliveTeTeX
-          ];
-        };
-      in
-      runCommand "$pandoc-drawio-filter-example-doc.pdf" env ''
-        cp -r ${src}/example/* .
+  nativeCheckInputs = [ python3Packages.pytestCheckHook ];
+
+  passthru.tests.example-doc =
+    runCommand "${finalAttrs.pname}-example-doc.pdf"
+      {
+        nativeBuildInputs = [
+          pandoc
+          finalAttrs.finalPackage
+          texliveTeTeX
+        ];
+      }
+      ''
+        cp -r ${finalAttrs.src}/example/* .
         pandoc -F pandoc-drawio example.md -T pdf -o $out
       '';
 
-    meta = {
-      homepage = "https://github.com/tfc/pandoc-drawio-filter";
-      description = "Pandoc filter which converts draw.io diagrams to PDF";
-      license = lib.licenses.mit;
-      maintainers = with lib.maintainers; [ tfc ];
-      mainProgram = "pandoc-drawio";
-    };
+  meta = {
+    homepage = "https://github.com/tfc/pandoc-drawio-filter";
+    description = "Pandoc filter which converts draw.io diagrams to PDF";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ tfc ];
+    mainProgram = "pandoc-drawio";
+    inherit (drawio.meta) platforms;
   };
-
-in
-
-pandoc-drawio-filter
+})

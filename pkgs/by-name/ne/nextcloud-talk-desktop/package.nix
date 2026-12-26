@@ -24,19 +24,20 @@
   gtk3,
   libGL,
   libglvnd,
-  systemd,
+  systemdLibs,
   patchelf,
   undmg,
   makeWrapper,
   libpulseaudio,
+  pipewire,
 }:
 let
   pname = "nextcloud-talk-desktop";
-  version = "2.2.3"; # Ensure both hashes (Linux and Darwin) are updated!
+  version = "2.3.6"; # Ensure both hashes (Linux and Darwin) are updated!
 
   hashes = {
-    linux = "sha256-6YoAlMGKPeSJoXd211cufdE/XgroojH3djwaSEwlBjs=";
-    darwin = "sha256-BpyVJXyCYC1qH4ecDobHBVLLTeVDx/MPWBsnXgrnKhE=";
+    linux = "sha256-pYjh1Vwi80Ob6PtyYOk/JSdIMn3yW6MWohEYz/HeGO8=";
+    darwin = "sha256-vF6VdHyOGz3yz11Th+z6UgGRtzg1ZegI6aVx5Gv/AK8=";
   };
 
   # Only x86_64-linux is supported with Darwin support being universal
@@ -109,10 +110,13 @@ let
     runtimeDependencies = [
       # Required to launch the application and proceed past the zygote_linux fork() process
       # Fixes `Zygote could not fork`
-      systemd
+      systemdLibs
 
       # Fixes input/output audio device selection
       libpulseaudio
+
+      # Electron dynamically loads PipeWire for Wayland screen sharing.
+      pipewire
     ];
 
     desktopItems = [
@@ -124,6 +128,7 @@ let
         exec = finalAttrs.meta.mainProgram;
         icon = "nextcloud-talk-desktop";
         categories = [ "Chat" ];
+        startupWMClass = "com.nextcloud.talk";
       })
     ];
 

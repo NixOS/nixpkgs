@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "btcd";
-  version = "0.26.2";
+  version = "0.28.0";
 
   src = fetchFromGitHub {
     owner = "btcsuite";
     repo = "btcd";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-0FTWF+9lOLcSCyyvh8SDayikgOKeNO2R64SOHl4lh6s=";
+    hash = "sha256-2MHeNzMS274wNXK8S+SMLtMD3xs74kaPLKNFcTl/xBs=";
   };
 
-  vendorHash = "sha256-U9Mk642wMhz/Ld/9e7FKjPm7jGR8toQB+bQi/z4GHiA=";
+  vendorHash = "sha256-CovdocPdFm9dunKusL4N5UrlvRsQ0pN0wl5BHEOJngw=";
 
   subPackages = [
     "."

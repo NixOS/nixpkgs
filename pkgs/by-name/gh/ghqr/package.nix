@@ -10,17 +10,19 @@
 
 buildGoModule (finalAttrs: {
   pname = "ghqr";
-  version = "0.6.0";
+  version = "0.7.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "ghqr";
     tag = "v.${finalAttrs.version}";
-    hash = "sha256-rfYocQRAC+0VEn9Zlh5idhHSgvb+FyK1ZRe9ICBlXuk=";
+    hash = "sha256-WFSR9jsCTyNyJLfVeCKHsRgPByXAS7RXJwGCITd200s=";
   };
 
-  vendorHash = "sha256-y0xTK9RYBXAY3P8ddQD9ktwxkNRkFqYirL7voMBk1UI=";
+  vendorHash = "sha256-4iqK5lfk0xTXH3qLatbW/ncrAPdRoqZJimHdTNGPI80=";
+
+  __darwinAllowLocalNetworking = true;
 
   ldflags = [
     "-s"

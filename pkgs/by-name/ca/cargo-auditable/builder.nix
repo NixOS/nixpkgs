@@ -15,7 +15,6 @@ lib.extendMkDerivation {
       pname ? "cargo-auditable",
       auditable ? true,
       hash ? "",
-      cargoHash ? "",
       passthru ? { },
       ...
     }:
@@ -59,12 +58,17 @@ lib.extendMkDerivation {
         mainProgram = "cargo-auditable";
         homepage = "https://github.com/rust-secure-code/cargo-auditable";
         changelog = "https://github.com/rust-secure-code/cargo-auditable/blob/v${finalAttrs.version}/cargo-auditable/CHANGELOG.md";
-        license = with lib.licenses; [
-          mit # or
-          asl20
-        ];
+        license =
+          with lib.licenses;
+          OR [
+            mit
+            asl20
+          ];
         maintainers = with lib.maintainers; [ RossSmyth ];
-        broken = stdenv.hostPlatform != stdenv.buildPlatform;
+        broken =
+          stdenv.hostPlatform != stdenv.buildPlatform
+          # The driver assumes Unix-style arguments (-arg) and UEFI linkage uses Windows-style arguments (/arg)
+          || stdenv.targetPlatform.isUefi;
       };
     };
 }

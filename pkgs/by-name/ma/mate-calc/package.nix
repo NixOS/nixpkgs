@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-calc";
+    url = "https://github.com/mate-desktop/mate-calc";
     odd-unstable = true;
     rev-prefix = "v";
   };

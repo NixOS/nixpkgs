@@ -20,14 +20,14 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 2
     steps:
-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           sparse-checkout: |
             ci/github-script
 
       # Use the GitHub App to make sure the reaction happens with the same user who will later merge.
-      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         if: github.event_name != 'pull_request' && vars.NIXPKGS_CI_CLIENT_ID
         id: app-token
         with:
@@ -40,7 +40,7 @@ jobs:
           github-token: ${{ steps.app-token.outputs.token || github.token }}
           retries: 3
           script: |
-            const { handleMergeComment } = require('./ci/github-script/merge.js')
+            const { handleMergeComment } = await import('${{ github.workspace }}/ci/github-script/merge.ts')
 
             // PRs from forks don't have any PRs associated by default.
             // Thus, we request the PR number with an API call *to* the fork's repo.
@@ -65,7 +65,10 @@ jobs:
                     // are encouraged to manually dismiss if they're not relevant.
                     // When a CI-generated review is dismissed, this job automatically minimizes
                     // it, preventing it from cluttering the PR.
-                    if (review.user?.login == 'github-actions[bot]' && review.state == 'DISMISSED')
+                    if (
+                      ['github-actions[bot]', 'nixpkgs-commit-check[bot]'].includes(review.user?.login) &&
+                      review.state == 'DISMISSED'
+                    )
                       return github.graphql(`
                         mutation($node_id:ID!) {
                           minimizeComment(input: {

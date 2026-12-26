@@ -2,13 +2,12 @@
   lib,
   gcc16Stdenv,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   pkg-config,
-  libGL,
   libxkbcommon,
   hyprgraphics,
   hyprlang,
-  hyprutils,
   hyprwayland-scanner,
   pam,
   sdbus-cpp_2,
@@ -16,11 +15,6 @@
   wayland,
   wayland-protocols,
   wayland-scanner,
-  cairo,
-  file,
-  libjpeg,
-  libwebp,
-  pango,
   libdrm,
   libgbm,
   nix-update-script,
@@ -28,14 +22,27 @@
 
 gcc16Stdenv.mkDerivation (finalAttrs: {
   pname = "hyprlock";
-  version = "0.9.6";
+  version = "0.9.7";
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "hyprlock";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JNDoV4tUGL6mXfXMqOjBwUl3Cg1YNIBbAPbpTYY/BpI=";
+    hash = "sha256-P8pBEk0fKsYlWfYe/Qrt1ovGa5fPSFlqRPn2D3nMV6w=";
   };
+
+  patches = [
+    # Fix compatibility with hyprgraphics 0.8.0.
+    (fetchpatch {
+      name = "hyprgraphics-0.8.0-compatibility.patch";
+      url = "https://github.com/hyprwm/hyprlock/commit/5a8cc099d6aa.patch";
+      hash = "sha256-b8fm8sy6BbsDVKN4Wj+0koVS3et2J4e/UqMw8XKoPR8=";
+      includes = [
+        "src/defines.hpp"
+        "src/renderer/AsyncResourceManager.hpp"
+      ];
+    })
+  ];
 
   nativeBuildInputs = [
     cmake
@@ -45,19 +52,12 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    cairo
-    file
     hyprgraphics
     hyprlang
-    hyprutils
     libdrm
-    libGL
-    libjpeg
-    libwebp
     libxkbcommon
     libgbm
     pam
-    pango
     sdbus-cpp_2
     systemdLibs
     wayland

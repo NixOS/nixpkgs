@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "starlink-grpc-core";
-  version = "1.2.5";
+  version = "1.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sparky8512";
     repo = "starlink-grpc-tools";
     tag = "v${version}";
-    hash = "sha256-+KQ0zzgbqnzeQZXBTxnclJQbRioirK8Ym4EjJSQA3ZE=";
+    hash = "sha256-I9BPaZy8gQhAZQMXq8EsnAFbRn+u9aYhUzI5+rs1O4w=";
   };
 
   pypaBuildFlags = [ "packaging" ];

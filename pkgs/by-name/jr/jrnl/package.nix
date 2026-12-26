@@ -4,29 +4,20 @@
   python3,
   testers,
   jrnl,
+  writableTmpDirAsHomeHook,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "jrnl";
-  version = "4.2";
+  version = "4.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jrnl-org";
     repo = "jrnl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-x0JoYJzD6RnuHbRsQMgrhHsNW6nVEVeoDjtPop2eg+w=";
+    hash = "sha256-g75/XY5ET09z87yogI2Jd3kRvexxBxulQdus+OjT0ck=";
   };
-
-  postPatch = ''
-    # Support pytest_bdd 7.1.2 and later, https://github.com/jrnl-org/jrnl/pull/1878
-    substituteInPlace tests/lib/when_steps.py \
-      --replace-fail "from pytest_bdd.steps import inject_fixture" "from pytest_bdd.compat import inject_fixture"
-  '';
-
-  disabledTests = [
-    "test_override_configured_linewrap_with_a_value_of_23"
-  ];
 
   build-system = with python3.pkgs; [ poetry-core ];
 
@@ -45,18 +36,18 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     rich
   ];
 
-  pythonRelaxDeps = [ "rich" ];
+  pythonRelaxDeps = [
+    "rich"
+    "python-dateutil"
+  ];
 
   nativeCheckInputs = with python3.pkgs; [
     pytest-bdd
     pytest-xdist
-    (pytestCheckHook.override { pytest = pytest_7; })
+    pytestCheckHook
     toml
+    writableTmpDirAsHomeHook
   ];
-
-  preCheck = ''
-    export HOME=$(mktemp -d);
-  '';
 
   pythonImportsCheck = [ "jrnl" ];
 
@@ -70,9 +61,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     homepage = "https://jrnl.sh/";
     changelog = "https://github.com/jrnl-org/jrnl/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [
-      zalakain
-    ];
+    maintainers = [ ];
     mainProgram = "jrnl";
   };
 })

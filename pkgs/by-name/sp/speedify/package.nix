@@ -9,12 +9,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "speedify";
-  # Find latest version within https://apt.connectify.me/dists/speedify/main/binary-amd64/Packages.gz
-  version = "16.7.0-12928";
+  version = "17.4.0-12958";
 
   src = fetchurl {
     url = "https://apt.connectify.me/pool/main/s/speedify/speedify_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-A77LYBGLAgoRFV64/ZmpTL76NQx6xHq0a7leDYi9Izg=";
+    hash = "sha256-DRyIKe9f2azcl3I9DvEtdVwvXHknZU0zI7TbXoGvyb4=";
   };
 
   nativeBuildInputs = [
@@ -46,8 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  passthru.updateScript = ./update.sh;
+
   meta = {
     homepage = "https://speedify.com/";
+    changelog = "https://speedify.com/category/blog/release-notes/";
     description = "Use multiple internet connections in parallel";
     longDescription = ''
       Combine multiple internet connections (Wi-Fi, 4G, 5G, Ethernet, Starlink, Satellite, and more)
@@ -57,6 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.unfree;
     platforms = [ "x86_64-linux" ];
-    maintainers = with lib.maintainers; [ zahrun ];
+    maintainers = with lib.maintainers; [
+      bhipple
+      zahrun
+    ];
   };
 })

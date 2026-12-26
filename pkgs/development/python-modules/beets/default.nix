@@ -93,7 +93,9 @@
   pytest-cov-stub,
   pytest-factoryboy,
   pytest-flask,
+  pytest-xdist,
   mock,
+  py7zr,
   rarfile,
   responses,
   requests-mock,
@@ -114,12 +116,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "beets";
-  version = "2.13.1";
+  version = "2.15.0";
   src = fetchFromGitHub {
     owner = "beetbox";
     repo = "beets";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-f25Uv7PRKBFUWah6pvEwwTFjxXKQfmAP2fyTNFJyWB0=";
+    hash = "sha256-HXhlgqSxJOYYCSfBBByvay8lQEDj1gdDirVR0f0P4Pw=";
   };
   pyproject = true;
 
@@ -172,10 +174,16 @@ buildPythonPackage (finalAttrs: {
     cp extra/_beet $out/share/zsh/site-functions/
   '';
 
+  preFixup = ''
+    makeWrapperArgs+=(--set GI_TYPELIB_PATH "$GI_TYPELIB_PATH")
+    makeWrapperArgs+=(--set GST_PLUGIN_SYSTEM_PATH_1_0 "$GST_PLUGIN_SYSTEM_PATH_1_0")
+  '';
+
   makeWrapperArgs = [
-    "--set GI_TYPELIB_PATH \"$GI_TYPELIB_PATH\""
-    "--set GST_PLUGIN_SYSTEM_PATH_1_0 \"$GST_PLUGIN_SYSTEM_PATH_1_0\""
-    "--prefix PATH : ${lib.makeBinPath finalAttrs.finalPackage.passthru.plugins.wrapperBins}"
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath finalAttrs.finalPackage.passthru.plugins.wrapperBins)
   ];
 
   nativeCheckInputs = [
@@ -184,7 +192,9 @@ buildPythonPackage (finalAttrs: {
     pytest-cov-stub
     pytest-factoryboy
     pytest-flask
+    pytest-xdist
     mock
+    py7zr
     rarfile
     responses
     requests-mock
@@ -193,6 +203,11 @@ buildPythonPackage (finalAttrs: {
     writableTmpDirAsHomeHook
   ]
   ++ finalAttrs.finalPackage.passthru.plugins.wrapperBins;
+
+  # The test suite is not safe to run in parallel, see:
+  # https://github.com/beetbox/beets/issues/7251
+  dontUsePytestXdist = true;
+  pytestFlags = [ "--numprocesses=0" ];
 
   inherit doCheck;
 
@@ -204,6 +219,9 @@ buildPythonPackage (finalAttrs: {
     #   raise Empty
     #   _queue.Empty
     "test/plugins/test_bpd.py"
+    # Requires sphinx, which we don't want to add until upstream will support
+    # sphinx 9, see: https://github.com/beetbox/beets/issues/6406
+    "test/extra/test_release.py"
   ];
   disabledTests = extraDisabledTests ++ [
     # touches network
@@ -569,7 +587,7 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://beets.io";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
-      astratagem
+      montchr
       doronbehar
       lovesegfault
       pjones

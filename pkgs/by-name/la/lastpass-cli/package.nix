@@ -4,7 +4,7 @@
   fetchFromGitHub,
   asciidoc,
   cmake,
-  docbook_xsl,
+  docbook-xsl-nons,
   pkg-config,
   bash-completion,
   openssl,
@@ -16,19 +16,19 @@
 
 stdenv.mkDerivation rec {
   pname = "lastpass-cli";
-  version = "1.6.1";
+  version = "1.6.2";
 
   src = fetchFromGitHub {
     owner = "lastpass";
     repo = "lastpass-cli";
     rev = "v${version}";
-    sha256 = "sha256-Q0ZG5Ehg29STLeAerMoLfzjaH9JyPk7269RgiPmDJV8=";
+    sha256 = "sha256-ZMdjY5YmKNWQ07oFAnnw/fRKIzlnTvxH0qkQtDsSbU0=";
   };
 
   nativeBuildInputs = [
     asciidoc
     cmake
-    docbook_xsl
+    docbook-xsl-nons
     pkg-config
   ];
 

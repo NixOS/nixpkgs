@@ -8,6 +8,7 @@
   numpy,
   pybind11,
   setuptools,
+  setuptools-scm,
 
   # dependencies
   clarabel,
@@ -28,15 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cvxpy";
-  version = "1.9.2";
+  version = "1.10.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "cvxpy";
     repo = "cvxpy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nYfS9HXWTKcvVrq+wm5cgvB7keMAQPmKEe8bI0jngFg=";
+    hash = "sha256-E+TxZ9TKkU3jqtII3JqujdT9BsNoycC5TKJMPF39pK8=";
   };
 
   postPatch =
@@ -52,7 +52,11 @@ buildPythonPackage (finalAttrs: {
     numpy
     pybind11
     setuptools
+    setuptools-scm
   ];
+
+  # setuptools-scm derives the version from git metadata, which fetchFromGitHub does not keep
+  env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
 
   pythonRelaxDeps = [
     "sparsediffpy"
@@ -78,6 +82,11 @@ buildPythonPackage (finalAttrs: {
   preBuild = lib.optionalString useOpenmp ''
     export CFLAGS="-fopenmp"
     export LDFLAGS="-lgomp"
+  '';
+
+  # The unpacked sources shadow the installed extension module
+  preCheck = ''
+    rm cvxpy/__init__.py
   '';
 
   enabledTestPaths = [ "cvxpy" ];

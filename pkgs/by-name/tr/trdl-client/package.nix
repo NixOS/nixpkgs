@@ -6,18 +6,18 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "trdl-client";
-  version = "0.13.0";
+  version = "0.15.0";
 
   src = fetchFromGitHub {
     owner = "werf";
     repo = "trdl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h7L8oe8SbXa0PSAizxpUfkyXW9pm9AX1A7+OkyDZugg=";
+    hash = "sha256-zDgqMvaU/WyRPLSHswOOlOxDeO7bNbGrYJ2uudpAxoI=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/client";
 
-  vendorHash = "sha256-x4P9/BKS+tSHs2/DzeJ3qixs+nsJZOw9dXlQd3LmDNM=";
+  vendorHash = "sha256-j764hDJibcRHdmMhm4jz91J7xsvpHaQxTKByvaUVDNo=";
 
   subPackages = [ "cmd/trdl" ];
 

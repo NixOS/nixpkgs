@@ -11,19 +11,18 @@
   aiohttp,
   music-assistant-models,
   orjson,
-
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "music-assistant-client";
-  version = "1.4.3";
+  version = "1.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-M14H28TABXwJrr3OjcWyvNufEItXeJLfEL78anGLj7o=";
+    hash = "sha256-gS0wOI4DvVtZj9KzVzU0Clv7SPn83ujrspW6+BHRKEg=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];

@@ -1,21 +1,37 @@
 {
   lib,
-  cacert,
   fetchFromGitHub,
   rustPlatform,
+
+  aws-lc,
+  cacert,
+  pkg-config,
+  sqlite,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "proxy";
-  version = "1.0.2";
+  version = "2.0.0";
+
   src = fetchFromGitHub {
     owner = "stalwartlabs";
     repo = "proxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-C/4KrBkjMKDf7aMpS6F0VGX58Jdikd8u1PVP/Za1pwc=";
+    hash = "sha256-Wl1OGxy4CKfDxqJMy8uH8S85dx4etQvEnmiEK0v7RUI=";
   };
+  cargoHash = "sha256-NETohRBZx4eTQA4oCaPmqUebHNcCCuERO2HjT+ZRirc=";
+
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
-  cargoHash = "sha256-rDD//y1dYW9TVQ+fbKnawuZjK+D+4inyeq8NZ/Re9nc=";
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    pkg-config
+  ];
+  buildInputs = [
+    aws-lc
+    sqlite
+  ];
+
   # `Result::unwrap()` on an `Err` value: Tls("platform verifier: unexpected error: No CA certificates were loaded from the system")
   nativeCheckInputs = [
     cacert
@@ -26,6 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "tests::sql_store::sql_store_resolves_and_misses"
     "tests::sql_store::sql_store_upsert_and_remove"
   ] (test: "--skip=${test}");
+
   meta = {
     description = "Multi-protocol e-mail migration proxy";
     longDescription = ''
@@ -37,12 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     changelog = "https://github.com/stalwartlabs/proxy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.OR [
       lib.licenses.agpl3Only
-      {
-        fullName = "Stalwart Enterprise License 2.0 (SELv2) Agreement";
-        url = "https://github.com/stalwartlabs/proxy/blob/main/LICENSES/LicenseRef-SEL.txt";
-        free = false;
-        redistributable = false;
-      }
+      lib.licenses.stalwart
     ];
     mainProgram = "proxy";
     maintainers = with lib.maintainers; [

@@ -55,7 +55,6 @@ buildPythonPackage (finalAttrs: {
   pname = "confluent-kafka";
   version = "2.15.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "confluentinc";
@@ -112,6 +111,9 @@ buildPythonPackage (finalAttrs: {
       httpx
     ];
   };
+
+  # test suite starts a real localhost server; hangs without this on darwin
+  __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
     cachetools

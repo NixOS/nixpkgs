@@ -16,13 +16,13 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "emmet-language-server";
-  version = "2.8.0";
+  version = "2.8.1";
 
   src = fetchFromGitHub {
     owner = "olrtg";
     repo = "emmet-language-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EY/xfrf6sGnZPbkbf9msauOoZ0h0EjLSwQC0aiS/Kco=";
+    hash = "sha256-bcvaITuD9dqPzxy2sYpc5+phbSOmaf/K8LOhHWSVn1Y=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -39,14 +39,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     pnpm
   ];
 
-  # remove unnecessary and non-deterministic files
+  # remove unnecessary files
   preInstall = ''
     CI=true pnpm --ignore-scripts --prod prune
     find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
     # https://github.com/pnpm/pnpm/issues/3645
     find node_modules -xtype l -delete
-
-    rm node_modules/.modules.yaml
   '';
 
   installPhase = ''

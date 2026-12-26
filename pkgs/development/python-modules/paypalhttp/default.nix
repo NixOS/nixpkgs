@@ -4,7 +4,10 @@
   fetchFromGitHub,
   fetchpatch2,
 
-  # propagates
+  # build-system
+  setuptools,
+
+  # dependencies
   pyopenssl,
   requests,
   six,
@@ -17,7 +20,7 @@
 buildPythonPackage rec {
   pname = "paypalhttp";
   version = "1.0.0";
-  format = "setuptools";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "paypal";
@@ -34,12 +37,18 @@ buildPythonPackage rec {
     })
   ];
 
+  build-system = [
+    setuptools
+  ];
+
   postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "1.0.1" "${version}"
     substituteInPlace tests/http_response_test.py \
       --replace-fail assertEquals assertEqual
   '';
 
-  propagatedBuildInputs = [
+  dependencies = [
     requests
     six
     pyopenssl

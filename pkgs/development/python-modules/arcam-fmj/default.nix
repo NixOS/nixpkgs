@@ -3,54 +3,47 @@
   buildPythonPackage,
   pythonAtLeast,
   fetchFromGitHub,
-  setuptools,
+  hatchling,
+  uv-dynamic-versioning,
   aiohttp,
   attrs,
   defusedxml,
-  pytest-asyncio_0,
+  serialx,
+  pytest-asyncio,
   pytest-aiohttp,
   pytest-mock,
   pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "arcam-fmj";
-  version = "2.1.1";
+  version = "3.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "elupus";
     repo = "arcam_fmj";
-    tag = version;
-    hash = "sha256-Oa/uCktLITzh3ZNW8RSCt6lYax0VmbAGW+coGnoiTpo=";
+    tag = finalAttrs.version;
+    hash = "sha256-1dYTq8RMt1KqaQN5lUcWH4jYuFxhhoVx4Q1lBq7k22E=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [
+    hatchling
+    uv-dynamic-versioning
+  ];
 
   dependencies = [
     aiohttp
     attrs
     defusedxml
+    serialx
   ];
 
   nativeCheckInputs = [
-    pytest-asyncio_0
+    pytest-asyncio
     pytest-aiohttp
     pytest-mock
     pytestCheckHook
-  ];
-
-  disabledTests = lib.optionals (pythonAtLeast "3.12") [
-    # stuck on EpollSelector.poll()
-    "test_power"
-    "test_multiple"
-    "test_invalid_command"
-    "test_state"
-    "test_silent_server_request"
-    "test_silent_server_disconnect"
-    "test_heartbeat"
-    "test_cancellation"
-    "test_unsupported_zone"
   ];
 
   pythonImportsCheck = [
@@ -64,8 +57,8 @@ buildPythonPackage rec {
     description = "Python library for speaking to Arcam receivers";
     mainProgram = "arcam-fmj";
     homepage = "https://github.com/elupus/arcam_fmj";
-    changelog = "https://github.com/elupus/arcam_fmj/releases/tag/${src.tag}";
+    changelog = "https://github.com/elupus/arcam_fmj/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ dotlambda ];
   };
-}
+})

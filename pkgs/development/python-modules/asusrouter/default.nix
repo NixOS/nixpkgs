@@ -12,19 +12,19 @@
 
 buildPythonPackage rec {
   pname = "asusrouter";
-  version = "1.21.3";
+  version = "1.21.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Vaskivskyi";
     repo = "asusrouter";
     tag = version;
-    hash = "sha256-7OmuJ3VKBdg5hK8RAkA8DQGd4L+g9S17VT0B5JhNaSA=";
+    hash = "sha256-FEyIbPNHS56KxUhgvSO6FjB+5i/xmak84QaUXeHVDjk=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==80.9.0" "setuptools"
+      --replace-fail "setuptools==84.2.1" "setuptools"
   '';
 
   build-system = [ setuptools ];

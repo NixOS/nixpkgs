@@ -3,13 +3,14 @@
   fetchFromGitHub,
   installShellFiles,
   lib,
-  nix-update-script,
+  nix-update,
+  writeShellScript,
   stdenv,
   versionCheckHook,
 }:
 buildGoModule (finalAttrs: {
   pname = "seaweedfs";
-  version = "4.44";
+  version = "4.55";
 
   src = fetchFromGitHub {
     owner = "seaweedfs";
@@ -22,10 +23,10 @@ buildGoModule (finalAttrs: {
       find "$out" -name .git -print0 | xargs -0 rm -rf
       popd
     '';
-    hash = "sha256-tpLZGPkNlT2sK+l0Ny5VLCL+563J9KZ87Hr7IZTt6Rg=";
+    hash = "sha256-QCmAIOgyZDS/ABg6A/hqoLiOYPZ88XGSUFD/MGkfr54=";
   };
 
-  vendorHash = "sha256-srMT+bfW11J3pnN8CWm3rrUAL+usHBy8EoHgzq/9J2w=";
+  vendorHash = "sha256-CvNs2nekggw840M3/D6nQhNkpPjnOKZ21GK0HsAequI=";
 
   nativeBuildInputs = [ installShellFiles ];
 
@@ -54,7 +55,7 @@ buildGoModule (finalAttrs: {
   };
 
   preBuild = ''
-    ldflags+=" -X \"github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=$(<COMMIT)\""
+    ldflags+=("-X \"github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=$(<COMMIT)\"")
   '';
 
   # Tests frequently break (mostly because of sandboxing) and keeping track of
@@ -75,7 +76,15 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "version";
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = writeShellScript "update-seaweedfs" ''
+    set -euo pipefail
+    ${lib.getExe nix-update} "$@" seaweedfs
+    ${lib.getExe nix-update} --version=skip --no-src seaweedfs-volume
+    ${lib.getExe nix-update} --version=skip --no-src seaweedfs-worker
+    ${lib.getExe nix-update} --version=skip --no-src seaweedfs-vector
+  '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Simple and highly scalable distributed file system";

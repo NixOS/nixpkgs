@@ -24,15 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "comet-ml";
-  version = "3.58.5";
+  version = "3.59.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   # No GitHub repository
   src = fetchPypi {
     pname = "comet_ml";
     inherit (finalAttrs) version;
-    hash = "sha256-OSCDQ20UiYhvmyE2/qLAaIVKf1mfXlM4yUrqhW2C5zo=";
+    hash = "sha256-o6kVFo6j9ymmsOBbMX1syi02V6jmsnrw5h6nPnrbEDc=";
   };
 
   build-system = [

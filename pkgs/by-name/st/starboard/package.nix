@@ -43,17 +43,13 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git and source
   preBuild = ''
-    ldflags+=" -X main.commit=$(cat COMMIT)"
-    ldflags+=" -X main.date=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X main.commit=$(cat COMMIT)")
+    ldflags+=("-X main.date=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   preCheck = ''
     # Remove test that requires networking
     rm pkg/plugin/aqua/client/client_integration_test.go
-    ${lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
-      # Remove "[It] should make a request to fetch registries" test that fails on x86_64-darwin
-      rm pkg/plugin/aqua/client/client_test.go
-    ''}
 
     # Feed in all but the integration tests for testing
     # This is because subPackages above limits what is built to just what we
@@ -73,6 +69,8 @@ buildGoModule (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
   versionCheckProgramArg = "version";
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/aquasecurity/starboard";

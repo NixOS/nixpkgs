@@ -3,26 +3,26 @@
   aiohttp,
   buildPythonPackage,
   fetchFromGitHub,
+  gitMinimal,
   lib,
-  openccu-loom-types,
   pydantic,
   pytest-asyncio,
   pytestCheckHook,
   python-slugify,
+  pyyaml,
   setuptools,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "openccu-loom-client";
-  version = "2026.8.26";
+  version = "2026.12.13";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "SukramJ";
     repo = "openccu-loom-client";
     tag = finalAttrs.version;
-    hash = "sha256-DjJqT13U2q7ubCWAWLd4Jcw/YShPcoIfVlK5KtbVtOg=";
+    hash = "sha256-EXHvoNfTBSlc4mKpeXF305NRe3B6MPDylTH6oIphBHo=";
   };
 
   build-system = [ setuptools ];
@@ -30,7 +30,6 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     aiohomematic
     aiohttp
-    openccu-loom-types
     pydantic
     python-slugify
   ];
@@ -38,8 +37,10 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "openccu_loom_client" ];
 
   nativeCheckInputs = [
+    gitMinimal
     pytest-asyncio
     pytestCheckHook
+    pyyaml
   ];
 
   __darwinAllowLocalNetworking = true;

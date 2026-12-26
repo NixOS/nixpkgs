@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchurl,
+  bashNonInteractive,
   gitUpdater,
 }:
 
@@ -14,10 +15,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sha256 = "QrfCzuJo9x1+HBrU9pvNoOzWVXipZyIYfGt2N40mugo=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of mate-autogen and mate-doc-common
+  buildInputs = [ bashNonInteractive ];
+
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-common";
+    url = "https://github.com/mate-desktop/mate-common";
     odd-unstable = true;
     rev-prefix = "v";
   };

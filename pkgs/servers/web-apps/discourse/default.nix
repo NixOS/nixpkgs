@@ -12,6 +12,9 @@
 
   defaultGemConfig,
   ruby_3_4,
+  bashNonInteractive,
+  pkg-config,
+  oniguruma,
   fetchzip,
   gzip,
   gnutar,
@@ -40,7 +43,7 @@
   buildRubyGem,
   rustc,
   cargo,
-  pnpm_10,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   svgo,
@@ -54,16 +57,16 @@
 }:
 
 let
-  version = "2026.7.1";
+  version = "2026.10.3";
 
   src = fetchFromGitHub {
     owner = "discourse";
     repo = "discourse";
     tag = "v${version}";
-    hash = "sha256-sGygaOCygtDVjg8uBGdDVaRouUKib8aAukaBAY8aQ9w=";
+    hash = "sha256-03JU1sLPfb4R1bdHhCZIrl78quqrrboJpKB8BakJ7GQ=";
   };
 
-  pnpm = pnpm_10;
+  pnpm = pnpm_12;
 
   ruby = ruby_3_4;
 
@@ -99,6 +102,7 @@ let
   runtimeEnv = {
     HOME = "/run/discourse/home";
     RAILS_ENV = "production";
+    RAILS_LOG_TO_STDOUT = "1";
     UNICORN_LISTENER = "/run/discourse/sockets/unicorn.sock";
   };
 
@@ -165,6 +169,8 @@ let
     runCommand "discourse-rake"
       {
         nativeBuildInputs = [ makeWrapper ];
+        strictDeps = true;
+        __structuredAttrs = true;
       }
       ''
         mkdir -p $out/bin
@@ -180,8 +186,8 @@ let
   rubyEnv =
     let
       # these hashes are auto-updated by update.py
-      dart-x64-hash = "sha256-2rnqNeEr8PFMuFa4IhutxxXui1dCw3XQVqCV5ZwsUR8=";
-      dart-arm64-hash = "sha256-8sgc9IaeWSRnURFtMuSOqnKACkDc5WynmLIboYWwoSM=";
+      dart-x64-hash = "sha256-pNK3ekjTYP/FCInhtb5uxDBDP/yA79fnE76avxoHt9k=";
+      dart-arm64-hash = "sha256-B6OWLvW7dM6DIeO5A6WbpQ0IHJca54HZCRLyAn2XKK0=";
     in
     bundlerEnv rec {
       name = "discourse-ruby-env-${version}";
@@ -250,8 +256,13 @@ let
           nativeBuildInputs = [
             cargo
             rustc
+            pkg-config
             rustPlatform.cargoSetupHook
             rustPlatform.bindgenHook
+          ];
+
+          buildInputs = [
+            oniguruma
           ];
 
           disallowedReferences = [
@@ -274,7 +285,7 @@ let
               unpackPhase
               nativeBuildInputs
               ;
-            hash = "sha256-OIkSavAjja1atbeyPAKFXsXoYI3nUk9c5G3RFBj53Uk=";
+            hash = "sha256-2OITwITCGoAIahIXpemWP38iFGSlrycUV319pmdD1dY=";
           };
 
           dontBuild = false;
@@ -349,8 +360,8 @@ let
     pnpmDeps = fetchPnpmDeps {
       pname = "discourse-assets";
       inherit version src pnpm;
-      fetcherVersion = 3;
-      hash = "sha256-T0qcUYHqpjeGlyozcaiVI/Art0zh2PLyuMzbquhfe/o=";
+      fetcherVersion = 4;
+      hash = "sha256-gi0mf6NtwhjeDE7zb5inCUg28V+bcbqq7AfuNWCOOYI=";
     };
 
     nativeBuildInputs = runtimeDeps ++ [
@@ -369,7 +380,7 @@ let
 
     outputs = [
       "out"
-      "node_modules"
+      "runtime_node_modules"
       "generated"
       "frontend"
     ];
@@ -392,7 +403,7 @@ let
       # because we fail to copy tmp/ (the default directory where the asset processor is cached,
       # see notes in the discourse `installPhase`) we need to change the directory to something under
       # frontend/ which is moved over as expected.
-      ./prebuild-asset-processor.patch
+      ./include-precompiled-bundles.patch
 
       # safe_exec.rb, which is used to execute ImageMagick among other things, restricts executable paths to standard FHS paths
       # which breaks on nix. this patch adds the entire /nix/store to allowed paths, which is sub-optimal but
@@ -448,6 +459,7 @@ let
 
       patchShebangs script/
       patchShebangs bin/
+      node script/copy_vendored_assets.mjs
       bundle exec rake assets:precompile
 
       runHook postBuild
@@ -458,28 +470,34 @@ let
 
       mv public/assets $out
 
-      mv node_modules $node_modules
+      # https://github.com/discourse/discourse/blob/v2026.10.2/.github/workflows/tests.yml#L294-L297
+      # cleanup node_modules the same way as discourse does it. This removes broken symlinks.
+      find . -name node_modules -type d -prune -not -path './tmp/*' -print0 | xargs -0 rm -rf
+      mv vendor/runtime_node_modules $runtime_node_modules
 
       mv app/assets/generated $generated
       mv frontend $frontend
 
       runHook postInstall
     '';
-
-    # The node_modules output by design has broken symlinks, as it refers to the source code.
-    # They are resolved in the primary discourse derivation.
-    dontCheckForBrokenSymlinks = true;
   };
+
+  voiceAssets = rubyEnv.gems.discourse_voice_assets;
 
   discourse = stdenv.mkDerivation {
     pname = "discourse";
     inherit version src;
 
     buildInputs = [
+      bashNonInteractive
+      nodejs-slim_22
       rubyEnv
       rubyEnv.wrappedRuby
       rubyEnv.bundler
     ];
+
+    strictDeps = true;
+    __structuredAttrs = true;
 
     patches = [
       # Load a separate NixOS site settings file
@@ -507,7 +525,7 @@ let
       # because we fail to copy tmp/ (the default directory where the asset processor is cached,
       # see notes in the discourse `installPhase`) we need to change the directory to something under
       # frontend/ which is moved over as expected.
-      ./prebuild-asset-processor.patch
+      ./include-precompiled-bundles.patch
 
       # safe_exec.rb, which is used to execute ImageMagick among other things, restricts executable paths to standard FHS paths
       # which breaks on nix. this patch adds the entire /nix/store to allowed paths, which is sub-optimal but
@@ -517,6 +535,19 @@ let
       # Our app/assets/generated folder is a symlink, but the ruby File.mkdir_p doesn't allow
       # a symlink in the way to the last directory. This patch explicitly resolves the symlink.
       ./resolve_generated_assets_symlink.patch
+
+      # in the imagemagick sandbox, symlinks permissions are checked (as you would hope) but this causes other problems..
+      ./optimize-image-fix.patch
+
+      # Skip live plugin asset symlink removal/recreation at runtime.
+      ./live-plugin-assets.patch
+
+      # Change the location of the vips worker socket to
+      # /run/discourse/sockets/vips.sock because otherwise it tries to allocate
+      # it in the Nix store, which exceeds the maximum length (108 bytes) for
+      # UNIX socket path. Also prevents the code that spawn the socket from
+      # restricting permissions to the sockets directory
+      ./vips-socket-path.patch
     ];
 
     postPatch = ''
@@ -553,14 +584,22 @@ let
       ln -sf /run/discourse/config $out/share/discourse/config
       ln -sf /run/discourse/public $out/share/discourse/public
       ln -sf /run/discourse/assets-generated $out/share/discourse/app/assets/generated
-      ln -sf ${assets.node_modules} $out/share/discourse/node_modules
+      ln -sf ${assets.runtime_node_modules} $out/share/discourse/vendor/runtime_node_modules
       ln -sf ${assets} $out/share/discourse/public.dist/assets
-      # This needs to be copied because it contains symlinks to node_modules
+      # Discourse doesn't like when this is a symlink.
       rm -r $out/share/discourse/frontend
       cp -r ${assets.frontend} $out/share/discourse/frontend
       ${lib.concatMapStringsSep "\n" (
         p: "ln -sf ${p} $out/share/discourse/plugins/${p.pluginName or ""}"
       ) plugins}
+
+      # The voice plugin creates its asset symlink below its source tree. That
+      # works during the asset build, but the package source tree is read-only
+      # at runtime..
+      mkdir -p $out/share/discourse/plugins/live/public/javascripts
+      ln -sf \
+        ${voiceAssets}/lib/ruby/gems/${rubyEnv.ruby.version.libDir}/gems/discourse_voice_assets-${voiceAssets.version}/vendor \
+        $out/share/discourse/plugins/live/public/javascripts/${voiceAssets.version}
 
       runHook postInstall
     '';

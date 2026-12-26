@@ -3,8 +3,6 @@
   stdenv,
   fetchurl,
   pkg-config,
-  autoconf,
-  automake116x,
   zlib,
   shadow,
   capabilitiesSupport ? stdenv.hostPlatform.isLinux,
@@ -43,11 +41,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "util-linux" + lib.optionalString isMinimal "-minimal";
-  version = "2.42.2";
+  version = "2.42.4";
 
   src = fetchurl {
     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor finalAttrs.version}/util-linux-${finalAttrs.version}.tar.xz";
-    hash = "sha256-A6BdOt+WAu8Sjy2gW4SzIFzmDDUeVzfANw90AAZ5zoo=";
+    hash = "sha256-+9YqEAq3u4dGugZhJVw8SBhbHpAhUHxiTaAfvGljMOw=";
   };
 
   # Note: fetchpatch/fetchpatch2 cause infinite recursion with util-linuxMinimal.
@@ -57,6 +55,14 @@ stdenv.mkDerivation (finalAttrs: {
     # which isn't valid on NixOS (and a compatibility link on most other modern
     # distros anyway).
     ./rtcwake-search-PATH-for-shutdown.patch
+    # Fix incompatible pointer types error with Clang 23
+    (fetchurl {
+      url = "https://github.com/util-linux/util-linux/commit/34625df4ee63fdc5c851902c94e13b56bcdef6cb.patch?full_index=1";
+      hash = "sha256-5+cPf/Wa4JZkL1F9dgs7z6p0uz+JJspr4x1opGqskrk=";
+    })
+    # Backport of https://github.com/util-linux/util-linux/commit/afd37d05c1c793eb7a2ece5e755798b39485a4c8,
+    # which does not apply cleanly to 2.42.4.
+    ./fdisk-use-the-correct-format-specifiers-for-integer-types.patch
   ];
 
   # We separate some of the utilities into their own outputs. This
@@ -152,8 +158,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [
-    autoconf
-    automake116x
     installShellFiles
     pkg-config
   ]
@@ -163,6 +167,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     zlib
     libxcrypt
+  ]
+  ++ lib.optionals withLastlog [
     sqlite
   ]
   ++ lib.optionals (cryptsetupSupport == true) [ cryptsetup ]

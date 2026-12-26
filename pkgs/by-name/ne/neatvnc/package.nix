@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   meson,
   ninja,
   pkg-config,
@@ -20,14 +21,21 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "neatvnc";
-  version = "1.0.1";
+  version = "1.0.4";
 
   src = fetchFromGitHub {
     owner = "any1";
     repo = "neatvnc";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ZQdx3NvoFh+lubF1tglYBeEBb4XpD5I1mN3ufibD+uA=";
+    hash = "sha256-705anCyw/hta7pLNPPCGj0D706OqkiebBU1i5oYMFjs=";
   };
+
+  patches = [
+    (fetchpatch {
+      url = "https://src.fedoraproject.org/rpms/neatvnc/raw/b77378779ca6833f9d5723e79ce3cf627bdf015a/f/0001-Use-nettle-hogweed-version-4.patch";
+      hash = "sha256-X6n2hjUOhT8ChVVPwvx+AVlwFdfcqWR7gmcnhRcwlfo=";
+    })
+  ];
 
   strictDeps = true;
 

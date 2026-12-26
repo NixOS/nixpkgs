@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "pistol";
-  version = "0.5.3";
+  version = "0.6.1";
 
   src = fetchFromGitHub {
     owner = "doronbehar";
     repo = "pistol";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-cL9hHehajqMIpdD10KYIbNkBt2fiRQkx81m9H3Yd1UY=";
+    sha256 = "sha256-YZy1WBrOopO4eHSAauyjjZ9y292AQP4uLuSOUa7t7EI=";
   };
 
-  vendorHash = "sha256-+moQ3qZnWmmGpOXUxyBS3hIETK/ZtRwmvD2tXFf0A3o=";
+  vendorHash = "sha256-s+odFf1zNsryDhWLfq2n0JDFqufCdvKO2K9aBWF0zHE=";
 
   doCheck = false;
 
@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
     asciidoctor
   ];
   postInstall = ''
-    asciidoctor -b manpage -d manpage README.adoc
+    make manpage
     installManPage pistol.1
   '';
 

@@ -5,6 +5,7 @@
   makeWrapper,
 
   autoreconfHook,
+  autoconf-archive,
   pkg-config,
 
   cairo,
@@ -25,18 +26,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rofi-emoji";
-  version = "4.1.0";
+  version = "4.2.0";
 
   src = fetchFromGitHub {
     owner = "Mange";
     repo = "rofi-emoji";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Amaz+83mSPue+pjZq/pJiCxu5QczYvmJk6f96eraaK8=";
+    hash = "sha256-PrL/fF+ss1D1RMmJD5ezdxYOew9OlY5jMfa9A1yV1VM=";
   };
 
-  patches = [
-    # Look for plugin-related files in $out/lib/rofi
-    ./0001-Patch-plugindir-to-output.patch
+  configureFlags = [
+    "--with-rofi-plugindir=${placeholder "out"}/lib/rofi"
   ];
 
   postFixup = ''
@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     autoreconfHook
+    autoconf-archive
     pkg-config
     makeWrapper
   ];

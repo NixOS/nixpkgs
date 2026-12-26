@@ -37,12 +37,18 @@ update-source-version vscode $latestVersion
 
 systems=$(nix eval --json -f . vscode.meta.platforms | jq --raw-output '.[]')
 for system in $systems; do
-  hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 $(nix-prefetch-url $(nix eval --raw -f . vscode.src.url --system "$system")))
+  hash=$(nix-hash --to-sri --type sha256 $(nix-prefetch-url $(nix eval --raw -f . vscode.src.url --system "$system")))
   update-source-version vscode $latestVersion $hash --system=$system --ignore-same-version --ignore-same-hash
 done
 
-rev=$(curl --fail --silent https://api.github.com/repos/Microsoft/vscode/git/ref/tags/$latestVersion | jq --raw-output .object.sha)
-vscodeServerHash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 $(nix-prefetch-url https://update.code.visualstudio.com/commit:$rev/server-linux-x64/stable))
+# GitHub release tags can differ from the commit embedded in the published binaries.
+# Use the same normalized release version as the desktop download.
+downloadVersion=$(nix eval --raw -f . vscode.version --apply '(import ./lib).versions.pad 3')
+rev=$(curl --fail --silent --show-error \
+  "https://update.code.visualstudio.com/api/versions/$downloadVersion/linux-x64/stable" \
+  | jq --exit-status --raw-output --arg version "$downloadVersion" \
+    'select(.productVersion == $version) | .version | select(type == "string" and test("^[0-9a-f]{40}$"))')
+vscodeServerHash=$(nix-hash --to-sri --type sha256 $(nix-prefetch-url https://update.code.visualstudio.com/commit:$rev/server-linux-x64/stable))
 update-source-version vscode $rev $vscodeServerHash --version-key=rev --source-key=vscodeServer.src --ignore-same-version --ignore-same-hash
 
 echo ""

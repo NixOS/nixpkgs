@@ -1,7 +1,6 @@
 {
   lib,
   buildPythonPackage,
-  cmake,
   numba,
   numpy,
   numkong,
@@ -19,7 +18,6 @@
 buildPythonPackage {
   inherit (pkgs.usearch) pname version src;
   pyproject = true;
-  __structuredAttrs = true;
 
   postPatch = ''
     substituteInPlace python/usearch/__init__.py \
@@ -38,7 +36,6 @@ buildPythonPackage {
   ];
 
   build-system = [
-    cmake
     pybind11
     setuptools
   ];
@@ -48,8 +45,6 @@ buildPythonPackage {
     numpy
     tqdm
   ];
-
-  dontUseCmakeConfigure = true;
 
   pythonImportsCheck = [ "usearch" ];
 

@@ -1,8 +1,8 @@
 {
   lib,
   fetchFromGitHub,
-  fetchpatch,
   buildPythonPackage,
+  fetchpatch,
 
   # build-system
   hatchling,
@@ -22,26 +22,24 @@
 
 buildPythonPackage rec {
   pname = "beets-alternatives";
-  version = "0.14.1";
+  version = "0.14.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     repo = "beets-alternatives";
     owner = "geigerzaehler";
     tag = "v${version}";
-    hash = "sha256-C4EVJwzLhwQJz/iUKrIKUjhYHIpPrETqyQi0DByZM3Y=";
+    hash = "sha256-PcaEvQRZoJ+iKlnCGoxz2ikJ2QAJKFDVKF29GSgDp/U=";
   };
 
   patches = [
-    # Fixes failing tests; see https://github.com/geigerzaehler/beets-alternatives/pull/221
+    # Fixes test failure described at:
+    # https://github.com/geigerzaehler/beets-alternatives/issues/313
+    # PR:
+    # https://github.com/geigerzaehler/beets-alternatives/pull/315
     (fetchpatch {
-      url = "https://github.com/geigerzaehler/beets-alternatives/commit/84fdb0fa15225cce1e881b07bddcb52715677915.patch";
-      hash = "sha256-rURvP7aNJ+I9bPjk43t8rYujOK1iUS1J4RFMAHfa5AU=";
-    })
-    # Fix for Beets 2.12; see https://github.com/geigerzaehler/beets-alternatives/pull/234
-    (fetchpatch {
-      url = "https://github.com/geigerzaehler/beets-alternatives/commit/e27772bb627d1b0763685d7add209d40987f2b95.patch";
-      hash = "sha256-47HhaYWzHQakGlbUWdfG5qkfvbadbow1i+O74JnKPwM=";
+      url = "https://github.com/geigerzaehler/beets-alternatives/commit/98637bd9355638e7b59b0b507e92200f3026b432.patch";
+      hash = "sha256-s3/0EzqzBDK+8EXTnwzoLaXIJmuY/13Zl3OAQbz1ZhI=";
     })
   ];
 

@@ -6,6 +6,8 @@
   jq,
   lib,
   makeBinaryWrapper,
+  pkg-config,
+  libgit2_2,
   man-db,
   nixosTests,
   openssh,
@@ -14,11 +16,13 @@
   stdenv,
   xdg-utils,
   versionCheckHook,
+  nix-update-script,
 
-  version ? "1.10.2",
-  srcHash ? "sha256-dlF1aoWqqGsSCTarT/8xl/WH8Hs9vAlk0BSQoGj1TR0=",
-  cargoHash ? "sha256-X+/SWtRToZHjJ1Eha3bbYNYAzEvJdX4bAOrl5G5vYU8=",
-  updateScript ? ./update.sh,
+  version ? "1.11.0",
+  srcHash ? "sha256-HhhCCUqmgrqnEyHB9JNr4tJsMTaTTVIYuLWLrNl1n0Q=",
+  cargoHash ? "sha256-GepbFRGdaIR9YQjJzq0Toguds0VVu0MUTZ0H7V1oPak=",
+  updateScriptExtraArgs ? [ ],
+  updateScript ? nix-update-script { extraArgs = updateScriptExtraArgs; },
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -39,7 +43,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     '';
   };
 
-  strictDeps = true;
   __structuredAttrs = true;
 
   env.RADICLE_VERSION = finalAttrs.version;
@@ -48,8 +51,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     asciidoctor
     installShellFiles
     makeBinaryWrapper
+    pkg-config
   ];
-  nativeCheckInputs = [ gitMinimal ];
+
+  buildInputs = [ libgit2_2 ];
 
   preBuild = ''
     export GIT_HEAD=$(<$src/.git_head)
@@ -60,6 +65,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--package=radicle-node"
     "--package=radicle-cli"
     "--package=radicle-remote-helper"
+  ];
+
+  nativeCheckInputs = [
+    gitMinimal
+    openssh
   ];
 
   cargoTestFlags = finalAttrs.cargoBuildFlags;
@@ -170,12 +180,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     '';
     homepage = "https://radicle.dev";
     changelog = "https://radicle.network/nodes/seed.radicle.dev/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md";
-    license = with lib.licenses; [
-      asl20
-      mit
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        asl20
+        mit
+      ];
     platforms = lib.platforms.unix;
     teams = [ lib.teams.radicle ];
     mainProgram = "rad";
+    knownVulnerabilities = [
+      # https://radicle.dev/2026/09/23/disclosure-of-vulnerability-in-network-protocol
+      "Private repositories are insecure: traffic between nodes is not encrypted and not authenticated."
+    ];
   };
 })

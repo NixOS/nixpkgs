@@ -27,15 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "nilearn";
-  version = "0.14.0";
+  version = "0.14.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "nilearn";
     repo = "nilearn";
     tag = finalAttrs.version;
-    hash = "sha256-WG+ijSNur7XWF3D+MwQU/VUcMalKEEMkFtH0Meca+Mk=";
+    hash = "sha256-z/U2ZfAuyFYhkSCv0X2ZRqUPFt8HM4X8NBntELccBO4=";
   };
 
   postPatch = ''
@@ -46,6 +45,12 @@ buildPythonPackage (finalAttrs: {
   build-system = [
     hatchling
     hatch-vcs
+  ];
+
+  # nilearn excludes scikit-learn 1.9.0 due to a sluggish HTML repr bug,
+  # which is fixed by the patch applied to python3Packages.scikit-learn.
+  pythonRelaxDeps = [
+    "scikit-learn"
   ];
 
   dependencies = [

@@ -1,13 +1,14 @@
 {
   buildDotnetModule,
   fetchFromGitLab,
+  fetchurl,
   dotnetCorePackages,
   lib,
   ffmpeg,
   curl-impersonate,
   libsodium,
   sqlite,
-  libz,
+  zlib,
   icu,
   openssl,
   libgbm,
@@ -44,17 +45,23 @@
   _experimental-update-script-combinators,
   grayjay-frontend,
   grayjay-libcurlshim,
+  unzip,
 }:
 let
-  version = "17";
+  version = "21";
+  justcefVersion = "22";
   src = fetchFromGitLab {
     domain = "gitlab.futo.org";
     owner = "videostreaming";
     repo = "Grayjay.Desktop";
     tag = version;
-    hash = "sha256-/oeoLXKewjYkCO7naZNOzauWm1OYDKnsxXY9EkI7fTM=";
+    hash = "sha256-R1OzQdoA2w9sl/PDXeahy8HsuzO60fIU4Pq3pqIGmXU=";
     fetchSubmodules = true;
     fetchLFS = true;
+  };
+  justcefNative = fetchurl {
+    url = "https://static.grayjay.app/justcef/${justcefVersion}/JustCefNative-linux-x64.zip";
+    hash = "sha256-Ehv4JoF/KOn5TM9p8ZrWdre+wblDIoEp0/PXFl56q5s=";
   };
   getLibrary =
     pkg: libnm:
@@ -88,6 +95,7 @@ buildDotnetModule (finalAttrs: {
     autoPatchelfHook
     wrapGAppsHook3
     copyDesktopItems
+    unzip
   ];
 
   dontWrapGApps = true;
@@ -108,11 +116,15 @@ buildDotnetModule (finalAttrs: {
     "Grayjay.Engine/Grayjay.Engine/Grayjay.Engine.csproj"
     "Grayjay.Desktop.CEF/Grayjay.Desktop.CEF.csproj"
     "FUTO.MDNS/FUTO.MDNS/FUTO.MDNS.csproj"
-    "JustCef/DotCef.csproj"
+    "JustCef/cs/JustCef.csproj"
   ];
 
   testProjectFile = [
     "Grayjay.Engine/Grayjay.Engine.Tests/Grayjay.Engine.Tests.csproj"
+  ];
+
+  dotnetBuildFlags = [
+    "-p:AssemblyVersion=1.${version}.0.0"
   ];
 
   nugetDeps = ./deps.json;
@@ -134,6 +146,10 @@ buildDotnetModule (finalAttrs: {
   preBuild = ''
     rm -r Grayjay.ClientServer/wwwroot/web
     cp -r ${grayjay-frontend} Grayjay.ClientServer/wwwroot/web
+
+    mkdir -p JustCef/cs/obj/justcef/net8.0/${justcefVersion}/linux-x64
+    cp ${justcefNative} \
+      JustCef/cs/obj/justcef/net8.0/${justcefVersion}/linux-x64/JustCefNative-linux-x64.zip
   '';
 
   postInstall = ''
@@ -148,8 +164,8 @@ buildDotnetModule (finalAttrs: {
     ln -s ${getLibrary libsodium "sodium"} $out/lib/grayjay/libsodium.so
     ln -s ${getLibrary sqlite "sqlite3"} $out/lib/grayjay/libe_sqlite3.so
 
-    # CEF is still vendored for now
-    chmod +x $out/lib/grayjay/cef/dotcefnative
+    # Explicitly fetched and copied over in preBuild
+    chmod +x $out/lib/grayjay/cef/justcefnative
 
     mkdir -p $out/share/icons/hicolor/scalable/apps
     ln -s $out/lib/grayjay/grayjay.png $out/share/icons/hicolor/scalable/apps/grayjay.png
@@ -165,7 +181,7 @@ buildDotnetModule (finalAttrs: {
   '';
 
   runtimeDeps = [
-    libz
+    zlib
 
     libxcomposite
     libxdamage

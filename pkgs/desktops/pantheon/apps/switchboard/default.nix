@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation rec {
   pname = "switchboard";
-  version = "8.0.3";
+  version = "9.0.0";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "switchboard";
     rev = version;
-    hash = "sha256-pVXcY/QSjgBcTr0sFQnPxICoQ0tpy2fEJ687zHEDXA0=";
+    hash = "sha256-YTvXVft/3W68rQL78jEXSpBtcTEDMP9M8wz7EA3ZGwo=";
   };
 
   nativeBuildInputs = [

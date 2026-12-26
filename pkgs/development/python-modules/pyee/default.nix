@@ -5,7 +5,7 @@
   mock,
   pytest-asyncio_0,
   pytest-trio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   setuptools,
   setuptools-scm,
   twisted,
@@ -15,12 +15,12 @@
 
 buildPythonPackage rec {
   pname = "pyee";
-  version = "13.0.0";
+  version = "13.0.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-s5HjxaQ00fURiiVhUAHbyPZpz0EKtn0ExNTgfFVIHDc=";
+    hash = "sha256-C5MffBRTVmftTH4NUxcWNocV6GC5iHcPx+uFeNH2f8g=";
   };
 
   postPatch = ''
@@ -40,7 +40,7 @@ buildPythonPackage rec {
     mock
     pytest-asyncio_0
     pytest-trio
-    pytestCheckHook
+    pytest9_1CheckHook
     twisted
   ];
 

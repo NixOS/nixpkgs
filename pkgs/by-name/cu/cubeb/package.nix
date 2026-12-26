@@ -24,13 +24,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cubeb";
-  version = "0-unstable-2026-08-19";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "mozilla";
     repo = "cubeb";
-    rev = "bce39b6bd1ce1c057edb93c65c75ec9cc774343e";
-    hash = "sha256-BeimaoHyi2ot0KtYRYhArBuCtUE4HCTbAXq9+eAEoWU=";
+    rev = "a68c2574424a06f2058936b3e9aaca0c6cc655d3";
+    hash = "sha256-0Fe3zyAlZyuPEaVmxfgTRYndFnwOVhgHIsOv8cpGAuk=";
   };
 
   outputs = [

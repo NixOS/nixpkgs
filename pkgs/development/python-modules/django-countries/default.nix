@@ -13,21 +13,20 @@
   # tests
   django,
   djangorestframework,
-  graphene-django,
   pytestCheckHook,
   pytest-django,
 }:
 
 buildPythonPackage rec {
   pname = "django-countries";
-  version = "9.0.0";
+  version = "9.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SmileyChris";
     repo = "django-countries";
     tag = "v${version}";
-    hash = "sha256-Lq2wXnC/0sT96AA0eW1TsrIm6qencXE4/3bHSni9nlQ=";
+    hash = "sha256-LR6mD3i/1e6c3DXqBgKqv2BhR0VbXzyskGHkPSXD3Gg=";
   };
 
   postPatch = ''
@@ -45,9 +44,18 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     django
     djangorestframework
-    graphene-django
     pytestCheckHook
     pytest-django
+  ];
+
+  disabledTests = [
+    # timing sensitive
+    "test_iter_caching"
+  ];
+
+  disabledTestPaths = [
+    # uses graphene, which is very dead
+    "django_countries/tests/graphql"
   ];
 
   meta = {

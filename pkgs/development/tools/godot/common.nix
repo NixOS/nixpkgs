@@ -79,6 +79,7 @@
   # https://github.com/godotengine/godot/pull/73504
   withWayland ? stdenv.hostPlatform.isLinux,
   withX11 ? stdenv.hostPlatform.isLinux,
+  useDotnetFromEnv ? false,
   wslay,
   zip,
   zstd,
@@ -94,13 +95,26 @@ let
 
   arch = stdenv.hostPlatform.linuxArch;
 
-  dotnet-sdk = if withMono then dotnetCorePackages.sdk_8_0-source else null;
-  dotnet-sdk_alt = if withMono then dotnetCorePackages.sdk_9_0-source else null;
+  dotnet-sdk =
+    if !withMono then
+      null
+    else if lib.versionAtLeast version "4.8" then
+      dotnetCorePackages.sdk_10_0-source
+    else
+      dotnetCorePackages.sdk_8_0-source;
+  dotnet-sdk_alt =
+    if !withMono then
+      null
+    else if lib.versionAtLeast version "4.8" then
+      dotnetCorePackages.sdk_11_0-source
+    else
+      dotnetCorePackages.sdk_9_0-source;
 
   dottedVersion = lib.replaceStrings [ "-" ] [ "." ] version + lib.optionalString withMono ".mono";
 
   harfbuzz-raster = harfbuzz.override {
     withRaster = lib.versionAtLeast version "4.7";
+    withVector = lib.versionAtLeast version "4.7";
     withCairo = lib.versionAtLeast version "4.7";
   };
 
@@ -323,9 +337,17 @@ let
                     nativeBuildInputs =
                       prev.nativeBuildInputs or [ ] ++ lib.optional stdenv.hostPlatform.isElf autoPatchelfHook;
 
+                    # libraries listed in the 4.8+ templates' .note.dlopen section
+                    buildInputs =
+                      prev.buildInputs or [ ]
+                      ++ lib.optionals (stdenv.hostPlatform.isLinux && lib.versionAtLeast version "4.8") [
+                        dbus
+                        udev
+                      ];
+
                     # stripping dlls results in:
                     # Failed to load System.Private.CoreLib.dll (error code 0x8007000B)
-                    stripExclude = lib.optional withMono [ "*.dll" ];
+                    stripExclude = lib.optionals withMono [ "*.dll" ];
 
                     runtimeDependencies =
                       prev.runtimeDependencies or [ ]
@@ -832,7 +854,7 @@ let
             installPhase = ''
               runHook preInstall
 
-              mkdir -p "$out"/{bin,libexec,share/applications,nix-support}
+              mkdir -p "$out"/{bin,libexec,share/applications}
 
               cp -d "$unwrapped"/bin/* "$out"/bin/
               ln -s "$unwrapped"/libexec/* "$out"/libexec/
@@ -843,13 +865,17 @@ let
               substituteInPlace "$out/share/applications/org.godotengine.Godot${lib.versions.majorMinor version}${suffix}.desktop" \
                 --replace-fail "Exec=$unwrapped/bin/godot${suffix}" "Exec=$out/bin/godot${suffix}"
               ln -s "$unwrapped"/share/icons $out/share/
+            ''
+            + lib.optionalString (!useDotnetFromEnv) ''
+              mkdir -p "$out"/nix-support
 
               # ensure dotnet hooks get run
               echo "${finalAttrs.dotnet-sdk}" >> "$out"/nix-support/propagated-build-inputs
 
               wrapProgram "$out"/libexec/${binary} \
                 --prefix PATH : "${lib.makeBinPath [ finalAttrs.dotnet-sdk ]}"
-
+            ''
+            + ''
               runHook postInstall
             '';
 

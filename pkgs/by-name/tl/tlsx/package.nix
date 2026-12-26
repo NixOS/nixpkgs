@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "tlsx";
-  version = "1.3.0";
+  version = "1.5.4";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "projectdiscovery";
     repo = "tlsx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3klBmWQfp8PLF4/8bZjHCk+4hiUXX3E+izIfDG2FMfU=";
+    hash = "sha256-UMZcEFCVun6p0JK86euAzf9P2LEFyI9dh4vOfLcI5SM=";
   };
 
-  vendorHash = "sha256-5zqiA4Aoc5qjxXf8q+IzJqycSv49hJfynAVQ5Yomrro=";
+  vendorHash = "sha256-1z67Iba8y5vzxG+dGnw0fVOoYYO0FsHluQapdYvYZeY=";
 
   nativeInstallCheckInputs = [
     versionCheckHook
@@ -32,7 +32,10 @@ buildGoModule (finalAttrs: {
   # Tests require network access
   doCheck = false;
 
-  doInstallCheck = true;
+  # Version is out-dated upstream
+  doInstallCheck = false;
+
+  versionCheckProgramArg = [ "-version" ];
 
   versionCheckKeepEnvironment = [ "HOME" ];
 
@@ -48,5 +51,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/projectdiscovery/tlsx/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
+    mainProgram = "tlsx";
   };
 })

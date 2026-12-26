@@ -17,6 +17,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "libimagequant";
   version = "4.4.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "ImageOptim";
     repo = "libimagequant";
@@ -30,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   nativeBuildInputs = [ cargo-c ];
@@ -51,10 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit vips;
     inherit (python3.pkgs) pillow;
 
-    pkg-config = testers.hasPkgConfigModules {
-      package = libimagequant;
-      moduleNames = [ "imagequant" ];
-    };
+    pkg-config = testers.hasPkgConfigModules { package = libimagequant; };
   };
 
   meta = {
@@ -64,5 +63,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ ma9e ];
+    pkgConfigModules = [ "imagequant" ];
   };
 })

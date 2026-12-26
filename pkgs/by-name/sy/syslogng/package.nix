@@ -14,7 +14,7 @@
   pkg-config,
   glib,
   hiredis,
-  systemd,
+  systemdLibs,
   perl,
   python3,
   riemann_c_client,
@@ -26,7 +26,7 @@
   libuuid,
   libivykis,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   pcre2,
   mongoc,
   rabbitmq-c,
@@ -36,6 +36,7 @@
   withGrpc ? true,
   grpc,
   protobuf,
+  nixosTests,
 }:
 let
   python-deps =
@@ -65,13 +66,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "syslog-ng";
-  version = "4.12.0";
+  version = "4.13.1";
 
   src = fetchFromGitHub {
     owner = "syslog-ng";
     repo = "syslog-ng";
     tag = "syslog-ng-${finalAttrs.version}";
-    hash = "sha256-89v0Ape6FZVYePb+wjy0RO+NOyzluQNJliexM04li3Y=";
+    hash = "sha256-BvW2NcFOcVSkPJLmCZKm3Eo4BtkfokaDRMBD31A0vJI=";
     fetchSubmodules = true;
   };
   nativeBuildInputs = [
@@ -94,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
     eventlog
     glib
     py
-    systemd
+    systemdLibs
     riemann_c_client
     protobufc
     libnet
@@ -116,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--enable-manpages"
-    "--with-docbook=${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+    "--with-docbook=${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl"
     "--enable-dynamic-linking"
     "--enable-systemd"
     "--enable-smtp"
@@ -138,6 +139,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   enableParallelBuilding = true;
+
+  passthru.tests.nixos = nixosTests.syslog-ng;
 
   meta = {
     homepage = "https://www.syslog-ng.com";

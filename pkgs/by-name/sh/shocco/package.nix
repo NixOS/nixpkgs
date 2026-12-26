@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   perlPackages,
   python3,
 }:
@@ -20,9 +21,21 @@ stdenv.mkDerivation (finalAttrs: {
   prePatch = ''
     # Don't change $PATH
     substituteInPlace configure --replace PATH= NIRVANA=
+    # Accept MARKDOWN=... the same way as PYGMENTIZE=...
+    substituteInPlace configure \
+      --replace-fail 'markdown Markdown.pl' 'markdown Markdown.pl $MARKDOWN'
   '';
 
+  configureFlags = [
+    "MARKDOWN=${lib.getExe' perlPackages.TextMarkdown "Markdown.pl"}"
+    "PYGMENTIZE=${lib.getExe' python3.pkgs.pygments "pygmentize"}"
+  ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebang of shocco
     perlPackages.TextMarkdown
     python3.pkgs.pygments
   ];

@@ -3,21 +3,17 @@
   suffix ? "",
   version,
   src,
-  # For Lix versions >= 2.92, Rust sources are in the Lix repository root.
-  cargoDeps ? null,
-  # For previous versions, Rust sources are only in a subdirectory for
-  # `lix-doc`.
-  docCargoDeps ? null,
+  cargoDeps,
   patches ? [ ],
   knownVulnerabilities ? [ ],
+  updateScript ? null,
+  useMimalloc ? false,
+  useLicxxbridge ? false,
 }@args:
 
 assert lib.assertMsg (
-  lib.versionOlder version "2.92" -> docCargoDeps != null
-) "`lix-doc` `cargoDeps` must be set for Lix < 2.92";
-assert lib.assertMsg (
-  lib.versionAtLeast version "2.92" -> cargoDeps != null
-) "`cargoDeps` must be set for Lix ≥ 2.92";
+  lib.versionOlder version "2.96" -> !useMimalloc
+) "`useMimalloc` is only supported on Lix >= 2.96";
 
 {
   stdenv,
@@ -31,6 +27,7 @@ assert lib.assertMsg (
   brotli,
   busybox-sandbox-shell,
   bzip2,
+  cacert,
   callPackage,
   capnproto,
   cargo,
@@ -55,6 +52,7 @@ assert lib.assertMsg (
   lsof,
   mercurial,
   mdbook,
+  mdbook-linkcheck2,
   nlohmann_json,
   ninja,
   openssl,
@@ -68,6 +66,7 @@ assert lib.assertMsg (
   rapidcheck,
   sqlite,
   systemtap-sdt,
+  mimalloc,
   util-linuxMinimal,
   removeReferencesTo,
   xz,
@@ -75,16 +74,9 @@ assert lib.assertMsg (
   zstd,
   nixosTests,
   rustPlatform,
-  # Only used for versions before 2.92.
-  lix-doc ? callPackage ./doc {
-    inherit src;
-    version = "${version}${suffix}";
-    cargoDeps = docCargoDeps;
-  },
 
   enableDocumentation ? stdenv.hostPlatform == stdenv.buildPlatform,
   enableStatic ? stdenv.hostPlatform.isStatic,
-  enableStrictLLVMChecks ? true,
   withAWS ?
     lib.meta.availableOn stdenv.hostPlatform aws-c-common
     && !enableStatic
@@ -100,19 +92,16 @@ assert lib.assertMsg (
   libseccomp,
   pastaFod ? lib.meta.availableOn stdenv.hostPlatform passt,
   passt,
-  withPlugins ? lib.versionAtLeast version "2.95" && !enableStatic,
+  withPlugins ? !enableStatic,
 
   confDir,
   stateDir,
   storeDir,
 }:
 let
-  isLLVMOnly = lib.versionAtLeast version "2.92";
-  hasExternalLixDoc = lib.versionOlder version "2.92";
-  isLegacyParser = lib.versionOlder version "2.91";
-  hasDtraceSupport = lib.versionAtLeast version "2.93";
-  parseToYAML = lib.versionAtLeast version "2.93";
-  usesCapnp = lib.versionAtLeast version "2.94";
+  cxxLinker = ccStdenv: lib.getExe' ccStdenv.cc "${ccStdenv.cc.targetPrefix}c++";
+  hostCargoEnvVar = stdenv.hostPlatform.rust.cargoEnvVarTarget;
+  buildCargoEnvVar = stdenv.buildPlatform.rust.cargoEnvVarTarget;
 
   mesonCrossFile =
     deps:
@@ -129,36 +118,34 @@ let
         substituteInPlace $out --replace-fail @deps@ "$(cat ${deps})"
       '';
 
-  # curl 8.21.0 /somehow/ breaks Lix unit tests.
-  # See https://github.com/NixOS/nixpkgs/issues/534713
-  # FIXME remove once fixed
-  curl-fixed = curl.overrideAttrs (
-    {
-      patches ? [ ],
-      ...
-    }:
-    {
-      patches = patches ++ [
-        # See https://github.com/curl/curl/commit/2a2104f3cff44bb28bb570a093be52bbeeed8f23
-        (fetchpatch2 {
-          name = "fix-wakeup-consumption-revert.patch";
-          url = "https://github.com/curl/curl/commit/2a2104f3cff44bb28bb570a093be52bbeeed8f23.patch";
-          hash = "sha256-dkwr1ZaR7XB408JxeIKhuHxJrlwf3J01jL6lnOLXo1I=";
-          revert = true;
-        })
-      ];
-    }
-  );
+  # Lix ≥ 2.96 builds the Rust<->C++ bridge once and let Meson reuse it instead
+  # of re-running `cargo build ` inside the build.
+  licxxbridge =
+    if useLicxxbridge then
+      buildPackages.rustPlatform.buildRustPackage {
+        pname = "licxxbridge";
+        version = "0-unstable-${version}";
+
+        inherit src cargoDeps;
+
+        cargoBuildFlags = [
+          "-p"
+          "licxxbridge"
+        ];
+        cargoTestFlags = [
+          "-p"
+          "licxxbridge"
+        ];
+
+        meta.mainProgram = "licxxbridge";
+      }
+    else
+      null;
 in
-# gcc miscompiles coroutines at least until 13.2, possibly longer
-# do not remove this check unless you are sure you (or your users) will not report bugs to Lix upstream about GCC miscompilations.
-assert lib.assertMsg (enableStrictLLVMChecks && isLLVMOnly -> stdenv.cc.isClang)
-  "Lix upstream strongly discourage the usage of GCC to compile Lix as there's known miscompilations in important places. If you are a compiler developer, please get in touch with us.";
 stdenv.mkDerivation (finalAttrs: {
   pname = "lix";
 
   version = "${version}${suffix}";
-  env.VERSION_SUFFIX = suffix;
 
   inherit src patches;
 
@@ -173,12 +160,13 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
-  disallowedReferences = lib.optionals isLLVMOnly [
-    # We don't want the Clang.
+  disallowedReferences = [
+    # We don't want Clang.
     stdenv.cc.cc
     # We don't want the underlying GCC neither!
     stdenv.cc.cc.stdenv.cc.cc
-  ];
+  ]
+  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.clangStdenv.cc;
   __structuredAttrs = true;
 
   # dep closure for builtin builders in meson array form for immediate use
@@ -219,8 +207,10 @@ stdenv.mkDerivation (finalAttrs: {
     # python3.withPackages does not splice properly, see https://github.com/NixOS/nixpkgs/issues/305858
     (buildPackages.python3.withPackages (
       p:
-      [ p.python-frontmatter ]
-      ++ lib.optionals (lib.versionOlder version "2.94") [ p.toml ]
+      [
+        p.python-frontmatter
+        p.pycapnp
+      ]
       ++ lib.optionals finalAttrs.doInstallCheck [
         p.aiohttp
         p.pytest
@@ -230,14 +220,21 @@ stdenv.mkDerivation (finalAttrs: {
         p.tappy
         p.ruff
       ]
-      ++ lib.optionals usesCapnp [ p.pycapnp ]
+      ++ lib.optionals (finalAttrs.doInstallCheck && lib.versionAtLeast version "2.96") [
+        p.mistletoe
+      ]
     ))
+    rustPlatform.cargoSetupHook
     pkg-config
     flex
     jq
     meson
     ninja
     cmake
+    rustc
+    rust-cbindgen
+    cargo
+    capnproto
     # Required for libstd++ assertions that leaks inside of the final binary.
     removeReferencesTo
 
@@ -245,38 +242,37 @@ stdenv.mkDerivation (finalAttrs: {
     git
     mercurial
     jq
+    yq
     lsof
+    zstd
   ]
-  ++ lib.optionals isLLVMOnly [
-    rustc
-    rust-cbindgen
-    cargo
-    rustPlatform.cargoSetupHook
-  ]
-  ++ lib.optionals isLegacyParser [ bison ]
   ++ lib.optionals enableDocumentation [
     (lib.getBin lowdown-unsandboxed)
     mdbook
     doxygen
   ]
-  ++ lib.optionals (hasDtraceSupport && withDtrace) [ systemtap-sdt ]
+  ++ lib.optionals (enableDocumentation && lib.versionAtLeast version "2.96") [
+    mdbook-linkcheck2
+    cacert
+  ]
+  ++ lib.optionals withDtrace [ systemtap-sdt ]
   ++ lib.optionals pastaFod [ passt ]
-  ++ lib.optionals parseToYAML [ yq ]
-  ++ lib.optionals usesCapnp [ capnproto ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linuxMinimal ]
-  ++ lib.optionals (lib.versionAtLeast version "2.94") [ zstd ]
   ++ lib.optionals (withPlugins && finalAttrs.doInstallCheck) [
-    curl-fixed
-  ];
+    curl
+  ]
+  ++ lib.optionals useLicxxbridge [ licxxbridge ]
+  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) buildPackages.clangStdenv.cc;
 
   buildInputs = [
     boost
     brotli
     bzip2
-    curl-fixed
+    curl
     capnproto
     editline
     openssl
+    pegtl
     sqlite
     xz
     gtest
@@ -285,9 +281,6 @@ stdenv.mkDerivation (finalAttrs: {
     rapidcheck
     toml11
   ]
-  ++ lib.optionals hasExternalLixDoc [ lix-doc ]
-  ++ lib.optionals (!isLegacyParser) [ pegtl ]
-  ++ lib.optionals (lib.versionOlder version "2.94") [ libsodium ]
   # NOTE(Raito): I'd have expected that the LLVM packaging would inject the
   # libunwind library path directly in the wrappers, but it does inject
   # -lunwind without injecting the library path...
@@ -295,19 +288,30 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (stdenv.hostPlatform.isx86_64) [ libcpuid ]
   ++ lib.optionals withLibseccomp [ libseccomp ]
   ++ lib.optionals withAWS [ aws-sdk-cpp ]
-  ++ lib.optionals (hasDtraceSupport && withDtrace) [ libsystemtap ];
+  ++ lib.optionals withDtrace [ libsystemtap ]
+  ++ lib.optionals useMimalloc [ mimalloc ];
 
   inherit cargoDeps;
 
   env = {
+    VERSION_SUFFIX = suffix;
+
     # Meson allows referencing a /usr/share/cargo/registry shaped thing for subproject sources.
     # Turns out the Nix-generated Cargo dependencies are named the same as they
     # would be in a Cargo registry cache.
-    MESON_PACKAGE_CACHE_DIR =
-      if finalAttrs.cargoDeps != null then
-        "${finalAttrs.cargoDeps}/source-registry-0"
-      else
-        "lix: no `MESON_PACKAGE_CACHE_DIR`, set `cargoDeps`";
+    MESON_PACKAGE_CACHE_DIR = "${finalAttrs.cargoDeps}/source-registry-0";
+
+    # Defense-in-depth: never inherit an executable stack from a dependency.
+    # It does happen: https://github.com/NixOS/nixpkgs/issues/567777.
+    # ELF only: Apple's ld64 rejects `-z`, and Mach-O stacks are already
+    # non-executable unless linked with `-allow_stack_execute`.
+    NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isElf "-z,noexecstack";
+  }
+  // lib.optionalAttrs (lib.versionAtLeast version "2.96") {
+    "CARGO_TARGET_${hostCargoEnvVar}_LINKER" = cxxLinker stdenv;
+  }
+  // lib.optionalAttrs (lib.versionAtLeast version "2.96" && hostCargoEnvVar != buildCargoEnvVar) {
+    "CARGO_TARGET_${buildCargoEnvVar}_LINKER" = cxxLinker buildPackages.clangStdenv;
   };
 
   propagatedBuildInputs = [
@@ -320,27 +324,6 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs --build tests doc/manual
   '';
 
-  preConfigure =
-    # Copy libboost_context so we don't get all of Boost in our closure.
-    # https://github.com/NixOS/nixpkgs/issues/45462
-    lib.optionalString (lib.versionOlder version "2.91" && !enableStatic) ''
-      mkdir -p $out/lib
-      cp -pd ${boost}/lib/{libboost_context*,libboost_thread*,libboost_system*} $out/lib
-      rm -f $out/lib/*.a
-      ${lib.optionalString stdenv.hostPlatform.isLinux ''
-        chmod u+w $out/lib/*.so.*
-        patchelf --set-rpath $out/lib:${lib.getLib stdenv.cc.cc}/lib $out/lib/libboost_thread.so.*
-      ''}
-      ${lib.optionalString stdenv.hostPlatform.isDarwin ''
-        for LIB in $out/lib/*.dylib; do
-          chmod u+w $LIB
-          install_name_tool -id $LIB $LIB
-          install_name_tool -delete_rpath ${boost}/lib/ $LIB || true
-        done
-        install_name_tool -change ${boost}/lib/libboost_system.dylib $out/lib/libboost_system.dylib $out/lib/libboost_thread.dylib
-      ''}
-    '';
-
   # -O3 seems to anger a gcc bug and provide no performance benefit.
   # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=114360
   # We use -O2 upstream https://gerrit.lix.systems/c/lix/+/554
@@ -351,9 +334,7 @@ stdenv.mkDerivation (finalAttrs: {
     # LTO is disabled on:
     # - static builds (strange linkage errors)
     # - darwin builds (install test failures. see fj#568 & fj#832)
-    (lib.mesonBool "b_lto" (
-      !stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isDarwin && (isLLVMOnly || stdenv.cc.isGNU)
-    ))
+    (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isDarwin))
     (lib.mesonEnable "gc" true)
     (lib.mesonBool "enable-tests" true)
     (lib.mesonBool "enable-docs" enableDocumentation)
@@ -362,62 +343,47 @@ stdenv.mkDerivation (finalAttrs: {
       stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic
     ))
   ]
-  ++ lib.optionals (lib.versionAtLeast version "2.95") [
-    (lib.mesonBool "enable-contrib-plugins" withPlugins)
+  ++ lib.optionals (lib.versionAtLeast version "2.96") [
+    (lib.mesonEnable "mimalloc" useMimalloc)
   ]
   ++ [
+    (lib.mesonBool "enable-contrib-plugins" withPlugins)
     (lib.mesonEnable "seccomp-sandboxing" withLibseccomp)
+    (lib.mesonEnable "dtrace-probes" withDtrace)
 
     (lib.mesonOption "store-dir" storeDir)
     (lib.mesonOption "state-dir" stateDir)
     (lib.mesonOption "sysconfdir" confDir)
   ]
-  ++ lib.optionals hasDtraceSupport [
-    (lib.mesonEnable "dtrace-probes" withDtrace)
-  ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     (lib.mesonOption "sandbox-shell" "${busybox-sandbox-shell}/bin/busybox")
   ]
-  ++
-    lib.optionals
-      (
-        stdenv.hostPlatform.isLinux
-        && finalAttrs.doInstallCheck
-        && lib.versionAtLeast version "2.94"
-        && lib.versionOlder version "2.95"
-      )
-      [
-        (lib.mesonOption "build-test-shell" "${pkgsStatic.busybox}/bin")
+  ++ lib.optionals (stdenv.hostPlatform.isLinux && finalAttrs.doInstallCheck) [
+    (lib.mesonOption "build-test-env" (
+      lib.makeBinPath [
+        pkgsStatic.busybox
+        pkgsStatic.acl
       ]
-  ++
-    lib.optionals
-      (stdenv.hostPlatform.isLinux && finalAttrs.doInstallCheck && lib.versionAtLeast version "2.95")
-      [
-        (lib.mesonOption "build-test-env" (
-          lib.makeBinPath [
-            pkgsStatic.busybox
-            pkgsStatic.acl
-          ]
-        ))
-        (lib.mesonOption "build-test-shell" "${pkgsStatic.bash}/bin")
+    ))
+    (lib.mesonOption "build-test-shell" "${pkgsStatic.bash}/bin")
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isDarwin && finalAttrs.doInstallCheck) [
+    (lib.mesonOption "build-test-env" (
+      lib.makeBinPath [
+        darwin.file_cmds
+        darwin.shell_cmds
+        darwin.text_cmds
       ]
-  ++
-    lib.optionals
-      (stdenv.hostPlatform.isDarwin && finalAttrs.doInstallCheck && lib.versionAtLeast version "2.95")
-      [
-        (lib.mesonOption "build-test-env" (
-          lib.makeBinPath [
-            darwin.file_cmds
-            darwin.shell_cmds
-            darwin.text_cmds
-          ]
-        ))
-        (lib.mesonOption "build-test-shell" "${bash}/bin")
-      ]
-  ++ lib.optionals (lib.versionAtLeast version "2.95") [
+    ))
+    (lib.mesonOption "build-test-shell" "${bash}/bin")
+  ]
+  ++ [
     "--${
       if stdenv.hostPlatform != stdenv.buildPlatform then "cross" else "native"
     }-file=${mesonCrossFile finalAttrs.builtinDeps}"
+  ]
+  ++ lib.optionals useLicxxbridge [
+    "-Dlicxxbridge=${lib.getExe licxxbridge}"
   ];
 
   ninjaFlags = [ "-v" ];
@@ -430,21 +396,9 @@ stdenv.mkDerivation (finalAttrs: {
       mkdir -p $devdoc/nix-support
       echo "devdoc internal-api $devdoc/share/doc/nix/internal-api" >> $devdoc/nix-support/hydra-build-products
     ''
-    + lib.optionalString (lib.versionOlder version "2.94" && !hasExternalLixDoc) ''
-      # We do not need static archives.
-      rm $out/lib/liblix_doc.a
-    ''
     + lib.optionalString stdenv.hostPlatform.isStatic ''
       mkdir -p $out/nix-support
       echo "file binary-dist $out/bin/nix" >> $out/nix-support/hydra-build-products
-    ''
-    + lib.optionalString (lib.versionOlder version "2.91" && stdenv.hostPlatform.isDarwin) ''
-      for lib in liblixutil.dylib liblixexpr.dylib; do
-        install_name_tool \
-          -change "${lib.getLib boost}/lib/libboost_context.dylib" \
-          "$out/lib/libboost_context.dylib" \
-          "$out/lib/$lib"
-      done
     ''
     + ''
       # Drop all references to libstd++ include files due to `__FILE__` leaking in libstd++ assertions.
@@ -484,8 +438,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   installCheckPhase = ''
     runHook preInstallCheck
-    flagsArray=($mesonInstallCheckFlags "''${mesonInstallCheckFlagsArray[@]}")
-    meson test --no-rebuild "''${flagsArray[@]}"
+
+    (
+      unset -v preCheck preCheckHooks postCheck postCheckHooks
+      mesonCheckFlags=("''${mesonInstallCheckFlags[@]}")
+      mesonCheckPhase
+    )
+
     runHook postInstallCheck
   '';
   hardeningDisable = [
@@ -504,6 +463,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit aws-sdk-cpp boehmgc;
+    inherit updateScript;
     tests = {
       misc = nixosTests.nix-misc.default.passthru.override { nixPackage = finalAttrs.finalPackage; };
       installer = nixosTests.installer.simple.override { selectNixPackage = _: finalAttrs.finalPackage; };
@@ -525,6 +485,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://lix.systems";
     license = lib.licenses.lgpl21Plus;
     teams = [ lib.teams.lix ];
+    maintainers = [ lib.maintainers.tyceherrman ];
     platforms = lib.platforms.unix;
     outputsToInstall = [ "out" ] ++ lib.optional enableDocumentation "man";
     mainProgram = "nix";

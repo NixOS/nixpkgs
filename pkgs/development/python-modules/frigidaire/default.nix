@@ -1,25 +1,24 @@
 {
   lib,
   buildPythonPackage,
-  certifi,
-  chardet,
   fetchFromGitHub,
-  idna,
+  pytest-asyncio,
+  pytestCheckHook,
   requests,
+  responses,
   setuptools,
-  urllib3,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "frigidaire";
-  version = "0.18.50";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bm1549";
     repo = "frigidaire";
     tag = finalAttrs.version;
-    hash = "sha256-y48pONTQGpu2B+N3wAyu7tU0GqytZ+HDs1xqYrG4jQU=";
+    hash = "sha256-j1DjONs7zq3fVb7zNXw+NrSSO8ehVnwVBV4pxzmxSsI=";
   };
 
   postPatch = ''
@@ -27,18 +26,15 @@ buildPythonPackage (finalAttrs: {
       --replace-fail 'version = "0.0.0-dev"' 'version = "${finalAttrs.version}"'
   '';
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [ setuptools ];
 
-  propagatedBuildInputs = [
-    certifi
-    chardet
-    idna
-    requests
-    urllib3
+  dependencies = [ requests ];
+
+  nativeCheckInputs = [
+    pytest-asyncio
+    pytestCheckHook
+    responses
   ];
-
-  # Project has no tests
-  doCheck = false;
 
   pythonImportsCheck = [ "frigidaire" ];
 

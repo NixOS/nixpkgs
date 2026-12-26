@@ -3,8 +3,6 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch2,
-  apple-sdk,
-  lua,
   jemalloc,
   pkg-config,
   nixosTests,
@@ -27,34 +25,32 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "redis";
-  version = "8.10.1";
+  version = "8.12.2";
 
   src = fetchFromGitHub {
     owner = "redis";
     repo = "redis";
     tag = finalAttrs.version;
-    hash = "sha256-fGLuOuiM3VHj70qlSpb2s25RYD8gFARrqwAhW6CIHXE=";
+    hash = "sha256-pupkEdvjD+8FUd/D+2c4YHqq2+T/Ks6I+ojDP093t8I=";
   };
 
-  patches = [
-    # https://github.com/redis/redis/pull/15585
+  patches = lib.optionals useSystemJemalloc [
     (fetchpatch2 {
-      url = "https://github.com/redis/redis/commit/c027c8effe13564bcbc903741305acd929cc23da.patch";
-      hash = "sha256-MynmKLQ04JjyHMVbfeSIEnKaj4jvjS1FjQNpfvQz3Pw=";
+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/redis/-/raw/102cc861713c796756abd541bf341a4512eb06e6/redis-5.0-use-system-jemalloc.patch";
+      hash = "sha256-A9qp+PWQRuNy/xmv9KLM7/XAyL7Tzkyn0scpVCGngcc=";
     })
-  ]
-  ++ lib.optional useSystemJemalloc (fetchpatch2 {
-    url = "https://gitlab.archlinux.org/archlinux/packaging/packages/redis/-/raw/102cc861713c796756abd541bf341a4512eb06e6/redis-5.0-use-system-jemalloc.patch";
-    hash = "sha256-A9qp+PWQRuNy/xmv9KLM7/XAyL7Tzkyn0scpVCGngcc=";
-  });
+  ];
 
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    # The path `/Library/...` isn't available in the build sandbox. The package `apple-sdk`
-    # can provide that functionality for us.
-    substituteInPlace src/modules/Makefile modules/vector-sets/Makefile tests/modules/Makefile \
-      --replace-fail '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib' \
-        '${apple-sdk.sdkroot}/usr/lib'
-  '';
+  postPatch =
+    # tests/modules/Makefile hardcodes CC=gcc and LD=gcc on Linux, which breaks cross-compilation
+    # Use ?= so the environment CC is respected
+    # see https://github.com/redis/redis/issues/15395
+    # and https://github.com/redis/redis/pull/15458
+    ''
+      substituteInPlace tests/modules/Makefile \
+        --replace-fail 'CC = gcc' 'CC ?= gcc' \
+        --replace-fail 'LD = gcc' 'LD ?= gcc'
+    '';
 
   nativeBuildInputs = [
     pkg-config
@@ -62,12 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
     python3
   ];
 
-  buildInputs = [
-    lua
-  ]
-  ++ lib.optional useSystemJemalloc jemalloc
-  ++ lib.optional withSystemd systemd
-  ++ lib.optional tlsSupport openssl;
+  buildInputs =
+    lib.optional useSystemJemalloc jemalloc
+    ++ lib.optional withSystemd systemd
+    ++ lib.optional tlsSupport openssl;
 
   # More cross-compiling fixes.
   makeFlags = [
@@ -124,6 +118,8 @@ stdenv.mkDerivation (finalAttrs: {
       --skipunit integration/failover \
       --skipunit integration/replication-rdbchannel \
       --skipunit unit/cluster/atomic-slot-migration \
+      --skipunit unit/moduleapi/crash \
+      --skiptest "je_malloc_conf compile-time tuning is active" \
       --skiptest "Check MEMORY USAGE for embedded key strings with jemalloc"
       # ^ breaks due to unexpected and varying address space sizes that jemalloc gets built with
 

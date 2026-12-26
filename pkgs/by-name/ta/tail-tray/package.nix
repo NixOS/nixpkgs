@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tail-tray";
-  version = "0.2.34";
+  version = "0.2.38";
 
   src = fetchFromGitHub {
     owner = "SneWs";
     repo = "tail-tray";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dKDEi5tGbhreCu1KdVxZB5ZdGX94+b8J0QgpbSpyixY=";
+    hash = "sha256-F4HLj5p/z1POx2KXrhQqUTohkXd6L1Yl/PxEvNwHyuM=";
   };
 
   nativeBuildInputs = with kdePackages; [
@@ -29,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = with kdePackages; [
     qtbase
+    qtsvg
     davfs2
     knotifyconfig
   ];

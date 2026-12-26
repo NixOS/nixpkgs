@@ -17,30 +17,27 @@
   pyrate-limiter,
   pyshark,
   pytest-asyncio,
+  pytest-benchmark,
   pytestCheckHook,
   pyyaml,
   vacuum-map-parser-roborock,
   click-shell,
-  syrupy,
+  syrupy_5,
   writableTmpDirAsHomeHook,
+  zmqtt,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-roborock";
-  version = "5.31.1";
+  version = "7.26.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Python-roborock";
     repo = "python-roborock";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HjiOZd+fkCTlxMEiuHWxaFeHwf7vHAYESMLkJ9Cye1U=";
+    hash = "sha256-4PHNnlFauzD8SAQ/OYTszAdH5BEjcjFBkavasSr7diI=";
   };
-
-  pythonRelaxDeps = [
-    "protobuf"
-    "pycryptodome"
-  ];
 
   build-system = [ hatchling ];
 
@@ -67,9 +64,11 @@ buildPythonPackage (finalAttrs: {
     aioresponses
     freezegun
     pytest-asyncio
+    pytest-benchmark
     pytestCheckHook
-    syrupy
+    syrupy_5
     writableTmpDirAsHomeHook
+    zmqtt
   ]
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
@@ -86,7 +85,7 @@ buildPythonPackage (finalAttrs: {
     description = "Python library & console tool for controlling Roborock vacuum";
     homepage = "https://github.com/Python-roborock/python-roborock";
     changelog = "https://github.com/Python-roborock/python-roborock/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-    license = lib.licenses.gpl3Only;
+    license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ fab ];
     mainProgram = "roborock";
   };

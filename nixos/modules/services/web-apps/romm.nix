@@ -40,7 +40,7 @@ let
     DB_PORT = toString cfg.database.port;
     REDIS_HOST = redisHost;
     REDIS_PORT = toString cfg.redis.port;
-    # The rq and rqscheduler CLIs do not read RomM's REDIS_* variables.
+    # The rq CLI does not read RomM's REDIS_* variables.
     RQ_REDIS_HOST = redisHost;
     RQ_REDIS_PORT = toString cfg.redis.port;
     RQ_REDIS_URL = "redis://${redisHost}:${toString cfg.redis.port}/0";
@@ -358,6 +358,28 @@ in
       environment = commonEnv;
       serviceConfig = commonServiceConfig // {
         ExecStart = "${cfg.package}/bin/romm-worker";
+      };
+    };
+
+    systemd.services.romm-scan-worker = {
+      description = "RomM RQ scan worker";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "romm.service" ];
+      requires = [ "romm.service" ];
+      environment = commonEnv;
+      serviceConfig = commonServiceConfig // {
+        ExecStart = "${cfg.package}/bin/romm-scan-worker";
+      };
+    };
+
+    systemd.services.romm-streaming-worker = {
+      description = "RomM RQ streaming worker";
+      wantedBy = [ "multi-user.target" ];
+      after = [ "romm.service" ];
+      requires = [ "romm.service" ];
+      environment = commonEnv;
+      serviceConfig = commonServiceConfig // {
+        ExecStart = "${cfg.package}/bin/romm-streaming-worker";
       };
     };
 

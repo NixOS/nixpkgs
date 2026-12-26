@@ -7,12 +7,12 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "tmuxp";
-  version = "1.74.0";
+  version = "1.84.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-ngSA6gEpmWAmNYh+BGHTlcLYqm42qFtabR1l3NbHgJw=";
+    hash = "sha256-6uXrkz4QnYKfnwem66ENujoX5jh9o/5dzjKbWlsCHoM=";
   };
 
   build-system = with python3Packages; [

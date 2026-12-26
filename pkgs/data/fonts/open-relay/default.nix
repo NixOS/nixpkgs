@@ -8,16 +8,22 @@
 let
   mkOpenRelayTypeface =
     name:
-    { directory, meta }:
+    {
+      directory,
+      meta,
+      webfont ? false,
+    }:
     stdenvNoCC.mkDerivation (finalAttrs: {
       pname = "open-relay-${name}";
-      version = "2026-04-12";
+      version = "2026-09-21";
+
+      outputs = [ "out" ] ++ lib.optional webfont "webfont";
 
       src = fetchFromGitHub {
         owner = "kreativekorp";
         repo = "open-relay";
         tag = finalAttrs.version;
-        hash = "sha256-UI3JP/5Os7xWB07dwlEpWuDMG1awpsOr0itmZpxGtyg=";
+        hash = "sha256-1xNZHN0WaQQ/HYsDrq1JEsybMLTcsqJUJIvMnJCYSV8=";
       };
 
       sourceRoot = "${finalAttrs.src.name}/${directory}";
@@ -72,6 +78,7 @@ lib.mapAttrs mkOpenRelayTypeface {
 
   fairfax-hd = {
     directory = "FairfaxHD";
+    webfont = true;
     meta = {
       homepage = "https://www.kreativekorp.com/software/fonts/fairfaxhd/";
       description = "Halfwidth scalable monospace font supporting many Unicode blocks & script as well as constructed scripts";

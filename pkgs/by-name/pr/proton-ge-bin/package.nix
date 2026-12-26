@@ -1,49 +1,38 @@
 {
   lib,
-  stdenvNoCC,
+  mkProtonBinDerivation,
+  proton-bin-update-script,
   fetchzip,
-  writeScript,
+  steamDisplayName ? null,
+}:
+assert
+  steamDisplayName == null
+  || throw "proton-ge-bin: The `steamDisplayName` interface has been changed to an attribute, which is overridable using `overrideAttrs`.";
+
+mkProtonBinDerivation (finalAttrs: {
   # Can be overridden to alter the display name in steam
   # This could be useful if multiple versions should be installed together
-  steamDisplayName ? "GE-Proton",
-}:
-stdenvNoCC.mkDerivation (finalAttrs: {
+  steamDisplayName = "GE-Proton";
+
   pname = "proton-ge-bin";
-  version = "GE-Proton11-3";
+  version = "GE-Proton11-19";
 
-  src = fetchzip {
-    url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
-    hash = "sha256-RiCmnUKeZRhPUCgm7fsROKFkAl37+/tYkA47tQtkIF4=";
+  variants = {
+    "x86_64-linux" = {
+      toolName = "${finalAttrs.version}-x86_64";
+      src = fetchzip {
+        url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.gz";
+        hash = "sha256-Q4C1QvTd1Smnn4cisDpKZkmldcCVGdcdCBLLwsbTXr0=";
+      };
+    };
+    "aarch64-linux" = {
+      toolName = "${finalAttrs.version}-aarch64";
+      src = fetchzip {
+        url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-aarch64.tar.gz";
+        hash = "sha256-ouaWPnqo3nh3UQ06e6D3r8tMUFfWSuk4qrTekMjVDfk=";
+      };
+    };
   };
-
-  dontUnpack = true;
-  dontConfigure = true;
-  dontBuild = true;
-
-  outputs = [
-    "out"
-    "steamcompattool"
-  ];
-
-  installPhase = ''
-    runHook preInstall
-
-    # Make it impossible to add to an environment. You should use the appropriate NixOS option.
-    # Also leave some breadcrumbs in the file.
-    echo "${finalAttrs.pname} should not be installed into environments. Please use programs.steam.extraCompatPackages instead." > $out
-
-    mkdir $steamcompattool
-    ln -s $src/* $steamcompattool
-    rm $steamcompattool/compatibilitytool.vdf
-    cp $src/compatibilitytool.vdf $steamcompattool
-
-    runHook postInstall
-  '';
-
-  preFixup = ''
-    substituteInPlace "$steamcompattool/compatibilitytool.vdf" \
-      --replace-fail "${finalAttrs.version}" "${steamDisplayName}"
-  '';
 
   /*
     We use the created releases, and not the tags, for the update script as nix-update loads releases.atom
@@ -53,13 +42,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     we avoid nix-update-script and use our own update script instead.
     See: <https://github.com/NixOS/nixpkgs/pull/294532#issuecomment-1987359650>
   */
-  passthru.updateScript = writeScript "update-proton-ge" ''
-    #!/usr/bin/env nix-shell
-    #!nix-shell -i bash -p curl jq common-updater-scripts
-    repo="https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases"
-    version="$(curl -sL "$repo" | jq 'map(select(.prerelease == false)) | .[0].tag_name' --raw-output)"
-    update-source-version proton-ge-bin "$version"
-  '';
+  passthru.updateScript = proton-bin-update-script {
+    latestVersionCommand = ''
+      curl -fsSL "https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases" \
+        | jq -er 'map(select(.prerelease == false)) | .[0].tag_name'
+    '';
+  };
 
   meta = {
     description = ''
@@ -75,7 +63,5 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       Scrumplex
       shawn8901
     ];
-    platforms = [ "x86_64-linux" ];
-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 })

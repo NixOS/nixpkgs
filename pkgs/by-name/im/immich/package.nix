@@ -4,13 +4,14 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_12,
   python3,
   nodejs,
-  node-gyp,
   runCommand,
+  rustPlatform,
+  nix-update-script,
   nixosTests,
-  immich-machine-learning,
+  immich-ml,
   # build-time deps
   pkg-config,
   makeWrapper,
@@ -33,11 +34,13 @@
   pango,
   perl,
   pixman,
-  vips_8_17, # thumbnail generation fails with vips 8.18
+  restic,
+  runtimeShellPackage,
+  vips,
   buildPackages,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_12;
 
   esbuild' = buildPackages.esbuild.override {
     buildGoModule =
@@ -45,12 +48,12 @@ let
       buildPackages.buildGoModule (
         args
         // rec {
-          version = "0.28.1";
+          version = "0.28.2";
           src = fetchFromGitHub {
             owner = "evanw";
             repo = "esbuild";
             tag = "v${version}";
-            hash = "sha256-V+HKaWGAIs24ynFFIS9fQ0EAJJdNmlAMeL1sgDEAqWM=";
+            hash = "sha256-I1u+9U5Oj/KzxSjCxwyitwSuDKimatkbC3R2OtaUsfM=";
           };
           vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
         }
@@ -77,14 +80,14 @@ let
   # The geodata website is not versioned, so we use the internet archive
   geodata =
     let
-      timestamp = "20260710111330";
+      timestamp = "20260911002105";
       date =
         "${lib.substring 0 4 timestamp}-${lib.substring 4 2 timestamp}-${lib.substring 6 2 timestamp}T"
         + "${lib.substring 8 2 timestamp}:${lib.substring 10 2 timestamp}:${lib.substring 12 2 timestamp}Z";
     in
     runCommand "immich-geodata"
       {
-        outputHash = "sha256-Pf5u+bqzF2x1PECxKwZ6dfGiEj1YMlRejTcTI1amMvU=";
+        outputHash = "sha256-otk0VysLd9qG24JLar4r0CohqJG5ESUkBb3FCvWBUg0=";
         outputHashMode = "recursive";
         nativeBuildInputs = [
           cacert
@@ -100,40 +103,59 @@ let
         curl -Lo ./cities500.zip "$url/cities500.zip"
         curl -Lo $out/admin1CodesASCII.txt "$url/admin1CodesASCII.txt"
         curl -Lo $out/admin2Codes.txt "$url/admin2Codes.txt"
+        curl -Lo $out/countryInfo.txt "$url/countryInfo.txt"
         curl -Lo $out/ne_10m_admin_0_countries.geojson \
           https://github.com/nvkelso/natural-earth-vector/raw/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_0_countries.geojson
 
         unzip ./cities500.zip -d $out/
         echo "${date}" > $out/geodata-date.txt
       '';
-
-  # Without this thumbnail generation for raw photos fails with
-  #     Error: Input file has corrupt header: tiff2vips: samples_per_pixel not a whole number of bytes
-  vips' = vips_8_17.overrideAttrs (prev: {
-    mesonFlags = prev.mesonFlags ++ [ "-Dtiff=disabled" ];
-  });
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "immich";
-  version = "3.1.0";
+  version = "4.0.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "immich-app";
     repo = "immich";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-C1JG9waQEmIEHWAoghGA0Sr6sa2tW5/1CcXeHRdIbKU=";
+    hash = "sha256-tkANSiP2Bf7xsdriozVJDpwsZFN4/dOVepvC56eHtc0=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-sGzB2E3G1B5XOgQIv8bg51IGwJEE8JSIipfmnCUH/yw=";
+    hash = "sha256-/3WGLIX7//c7LgIHhExQ3HUkPdBpR+GViMZ3cqYARqo=";
   };
+
+  cargoRoot = "native";
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      cargoRoot
+      ;
+    hash = "sha256-AOy64j7U4X7/rgI+VpofZuOEspTEL6pEMvsiK7wkFZI=";
+  };
+
+  patches = [
+    # Add env var to disable the database config layer
+    ./0001-add-config-ignore-db-env.patch
+  ];
 
   postPatch = ''
     substituteInPlace server/src/services/database-backup.service.ts \
       --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/''${bin}`' '`''${bin}`'
+    # Disable builds for better-sqlite3.
+    # Only needed by @futo-org/backups-orchestrator-api for migrations from old versions
+    # that immich never used.
+    substituteInPlace pnpm-workspace.yaml \
+      --replace-fail 'better-sqlite3: true' 'better-sqlite3: false'
   '';
 
   nativeBuildInputs = [
@@ -145,7 +167,10 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm
     python3
     makeWrapper
-    node-gyp # for building node_modules/sharp from source
+    # rust needed for building `native`
+    rustPlatform.rust.cargo
+    rustPlatform.rust.rustc
+    rustPlatform.cargoSetupHook
   ];
 
   buildInputs = [
@@ -161,20 +186,16 @@ stdenv.mkDerivation (finalAttrs: {
     librsvg
     pango
     pixman
-    # Required for sharp
-    vips'
+    # Required for native module
+    vips
+    # Required for some packages in node_modules
+    runtimeShellPackage
   ];
 
-  env.SHARP_FORCE_GLOBAL_LIBVIPS = 1;
   env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
-  # fix for node-gyp, see https://github.com/nodejs/node-gyp/issues/1191#issuecomment-301243919
-  env.npm_config_nodedir = nodejs;
 
   buildPhase = ''
     runHook preBuild
-
-    # If exiftool-vendored.pl isn't found, exiftool is searched for on the PATH
-    rm node_modules/.pnpm/node_modules/exiftool-vendored.pl
 
     pnpm --filter immich... --filter immich-web... --filter @immich/plugin-core... build
 
@@ -205,6 +226,11 @@ stdenv.mkDerivation (finalAttrs: {
 
     echo '${builtins.toJSON buildLock}' > "$packageOut/build/build-lock.json"
 
+    # make exiftool-vendored to use exiftool from the PATH
+    find "$packageOut/node_modules" -type l -name "exiftool-vendored.pl" -delete
+    find "$packageOut/node_modules" -type d -name "exiftool-vendored.pl@*" -exec rm -rf {} +
+    find "$packageOut/node_modules" -type f -path "*/node_modules/.bin/exiftool" -delete
+
     makeWrapper '${lib.getExe nodejs}' "$out/bin/immich-admin" \
       --add-flags "$packageOut/dist/main" \
       --add-flags immich-admin
@@ -225,17 +251,20 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
+    updateScript = nix-update-script { };
+
     tests = {
       inherit (nixosTests) immich immich-vectorchord-reindex;
     };
 
-    machine-learning = immich-machine-learning.override {
+    machine-learning = immich-ml.override {
       immich = finalAttrs.finalPackage;
     };
 
     inherit
       geodata
       pnpm
+      restic
       ;
   };
 
@@ -248,6 +277,7 @@ stdenv.mkDerivation (finalAttrs: {
       cc-by-40 # geonames
     ];
     maintainers = with lib.maintainers; [
+      diogotcorreia
       dotlambda
       jvanbruegge
       Scrumplex

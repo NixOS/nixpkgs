@@ -1,42 +1,36 @@
 {
   lib,
-  SDL2,
-  cmake,
+  stdenv,
   fetchFromGitHub,
-  ffmpeg,
+  cmake,
   discord-rpc,
-  libedit,
+  json_c,
   elfutils,
+  ffmpeg,
+  libedit,
   libepoxy,
-  libsForQt5,
   libzip,
-  lua,
+  lua5_2_compat,
   minizip,
   pkg-config,
-  stdenv,
+  qt6,
+  sdl3,
   wrapGAppsHook3,
   enableDiscordRpc ? false,
 }:
-
 let
-  inherit (libsForQt5)
+  lua = lua5_2_compat;
+  inherit (qt6)
     qtbase
     qtmultimedia
     qttools
-    wrapQtAppsHook
     qtwayland
+    wrapQtAppsHook
     ;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mgba";
-  version = "0.10.5";
-
-  src = fetchFromGitHub {
-    owner = "mgba-emu";
-    repo = "mgba";
-    tag = finalAttrs.version;
-    hash = "sha256-Za2o06odeisnrE3i7w54OeaPXHscZAaD1+EXii7bnuk=";
-  };
+  version = "0.11.0";
 
   outputs = [
     "out"
@@ -46,8 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  src = fetchFromGitHub {
+    owner = "mgba-emu";
+    repo = "mgba";
+    tag = finalAttrs.version;
+    hash = "sha256-j7FPxWDSGkXc20i8Qq4z0F12gVOLp+nmBSh4Rp9iA+o=";
+  };
+
   nativeBuildInputs = [
-    SDL2
     cmake
     pkg-config
     wrapGAppsHook3
@@ -55,10 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    SDL2
-    ffmpeg
-    libedit
     elfutils
+    ffmpeg
+    json_c
+    libedit
     libepoxy
     libzip
     lua
@@ -66,16 +66,16 @@ stdenv.mkDerivation (finalAttrs: {
     qtbase
     qtmultimedia
     qttools
+    sdl3
   ]
   ++ lib.optionals enableDiscordRpc [ discord-rpc ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ qtwayland ];
 
   cmakeFlags = [
-    # TODO: drop in the next version bump
-    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
     (lib.cmakeBool "USE_DISCORD_RPC" enableDiscordRpc)
   ];
 
+  __structuredAttrs = true;
   strictDeps = true;
 
   dontWrapGApps = true;

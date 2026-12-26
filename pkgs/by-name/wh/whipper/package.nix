@@ -11,7 +11,7 @@
   libsndfile,
   glib,
   flac,
-  sox,
+  sox_ng,
   util-linux,
   testers,
   whipper,
@@ -22,7 +22,7 @@ let
     libcdio-paranoia
     cdrdao
     flac
-    sox
+    sox_ng
     util-linux
   ];
 in
@@ -82,14 +82,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     ]
     ++ bins;
 
-  makeWrapperArgs = [
-    "--prefix"
-    "PATH"
-    ":"
-    (lib.makeBinPath bins)
-    "\${gappsWrapperArgs[@]}"
-  ];
-
   dontWrapGApps = true;
 
   outputs = [
@@ -110,6 +102,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   postInstall = ''
     installManPage man/*.1
+  '';
+
+  preFixup = ''
+    makeWrapperArgs+=(
+      "--prefix" "PATH" ":" "${lib.makeBinPath bins}"
+      "''${gappsWrapperArgs[@]}"
+    )
   '';
 
   passthru.tests.version = testers.testVersion {

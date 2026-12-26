@@ -1,7 +1,7 @@
 {
   stdenv,
   buildPackages,
-  v4l-utils,
+  libv4l,
   fetchFromGitHub,
   fetchpatch,
   meson,
@@ -42,7 +42,8 @@
   glslang,
   hwdata,
   stb,
-  wlroots_0_19,
+  libdisplay-info,
+  wlroots_0_20,
   libdecor,
   lcms,
   lib,
@@ -63,14 +64,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gamescope";
-  version = "3.16.25";
+  version = "3.17.3";
 
   src = fetchFromGitHub {
     owner = "ValveSoftware";
     repo = "gamescope";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-KPIUoHMzArqEVbhS8hrvzQUV906MydBPm5ZmV/CVS3A=";
+    hash = "sha256-EG1ybkS7I9aCqmbGIZhnmY6V6MlMzY9AJwXhatNYmZ0=";
   };
 
   patches = [
@@ -143,7 +144,7 @@ stdenv.mkDerivation (finalAttrs: {
     # For `libdisplay-info`
     python3
     hwdata
-    v4l-utils
+    libv4l
   ];
 
   buildInputs = [
@@ -157,34 +158,32 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-loader
     catch2_3
   ]
-  ++ lib.optionals enableExecutable (
-    wlroots_0_19.buildInputs
-    ++ [
-      # gamescope uses a custom wlroots branch
-      libxcomposite
-      libxcursor
-      libxdamage
-      libxext
-      libxi
-      libxmu
-      libxrender
-      libxres
-      libxtst
-      libxxf86vm
-      libavif
-      libdrm
-      libei
-      SDL2
-      libdecor
-      libinput
-      libxkbcommon
-      gbenchmark
-      pixman
-      libcap
-      lcms
-      luajit
-    ]
-  );
+  ++ lib.optionals enableExecutable [
+    libdisplay-info
+    wlroots_0_20
+    libxcomposite
+    libxcursor
+    libxdamage
+    libxext
+    libxi
+    libxmu
+    libxrender
+    libxres
+    libxtst
+    libxxf86vm
+    libavif
+    libdrm
+    libei
+    SDL2
+    libdecor
+    libinput
+    libxkbcommon
+    gbenchmark
+    pixman
+    libcap
+    lcms
+    luajit
+  ];
 
   postInstall = lib.optionalString enableExecutable ''
     # using patchelf unstable because the stable version corrupts the binary

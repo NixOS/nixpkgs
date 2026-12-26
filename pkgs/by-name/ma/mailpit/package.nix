@@ -70,6 +70,11 @@ buildGoModule (finalAttrs: {
   pname = "mailpit";
   inherit src version vendorHash;
 
+  subPackages = [
+    "."
+    "sendmail"
+  ];
+
   env.CGO_ENABLED = 0;
 
   ldflags = [

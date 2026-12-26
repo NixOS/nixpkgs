@@ -39,8 +39,7 @@ if [[ -z "$umpleName" ]]; then
 fi
 
 umpleUrl="https://github.com/umple/umple/releases/download/$latestTag/$umpleName"
-umpleHash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 \
-  "$(nix-prefetch-url "$umpleUrl")")
+umpleHash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$umpleUrl")")
 
 # Save version info.
 # Note that the Nix package version is directly inlined so that nixpkgs-update

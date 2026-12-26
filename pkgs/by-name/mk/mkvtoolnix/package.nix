@@ -7,7 +7,7 @@
   rake,
   boost,
   cmark,
-  docbook_xsl,
+  docbook-xsl-nons,
   flac,
   fmt,
   gettext,
@@ -49,13 +49,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mkvtoolnix";
-  version = "100.0";
+  version = "104.0";
 
   src = fetchFromCodeberg {
     owner = "mbunkus";
     repo = "mkvtoolnix";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-85mL3/x7SoTgOxU/YCFh58vcGzHLG3qPbbG4MD5dB9o=";
+    hash = "sha256-4qp/kkKeVVKjP+hzkeyvaTRhJ7f4aKjbXvEbdEAxVLo=";
   };
 
   passthru = {
@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     autoreconfHook
-    docbook_xsl
+    docbook-xsl-nons
     gettext
     gtest
     libxslt
@@ -114,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--disable-update-check"
     "--enable-optimization"
     "--with-boost-libdir=${getLib boost}/lib"
-    "--with-docbook-xsl-root=${docbook_xsl}/share/xml/docbook-xsl"
+    "--with-docbook-xsl-root=${docbook-xsl-nons}/share/xml/docbook-xsl"
     "--with-gettext"
     "--with-extra-includes=${getDev utf8cpp}/include/utf8cpp"
     "--with-extra-libs=${getLib utf8cpp}/lib"

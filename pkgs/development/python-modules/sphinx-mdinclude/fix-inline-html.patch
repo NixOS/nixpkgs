@@ -1,0 +1,18 @@
+diff --git i/sphinx_mdinclude/parse.py w/sphinx_mdinclude/parse.py
+index cffe38f..e9ec7d6 100644
+--- i/sphinx_mdinclude/parse.py
++++ w/sphinx_mdinclude/parse.py
+@@ -95,3 +95,13 @@ def parse_eol_literal_marker(self, m: Match[str], state: InlineState) -> int:
+         state.append_token({"type": "eol_literal_marker", "raw": marker})
+         # $ does not count '\n'
+         return m.end() + 1
++
++    def parse_inline_html(self, m: Match[str], state: InlineState) -> int:
++        end_pos = m.end()
++        html = m.group(0)
++        state.append_token({"type": "inline_html", "raw": html})
++        if html.startswith(("<a ", "<a>", "<A ", "<A>")):
++            state.in_link = True
++        elif html.startswith(("</a ", "</a>", "</A ", "</A>")):
++            state.in_link = False
++        return end_pos

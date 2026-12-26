@@ -9,13 +9,23 @@
   versionCheckHook,
   nix-update-script,
   vscode-extensions,
+  fontconfig,
+  libGL,
+  libx11,
+  libxcb,
+  libxcursor,
+  libxi,
+  libxinerama,
+  libxkbcommon,
+  vulkan-loader,
+  wayland,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tinymist";
   # Please update the corresponding vscode extension when updating
   # this derivation.
-  version = "0.15.2";
+  version = "0.15.14";
 
   __structuredAttrs = true;
 
@@ -23,10 +33,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Myriad-Dreamin";
     repo = "tinymist";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wNSMjfU3upsqKQQUYx76iFGC+5ghcErlxy65ZJ/LvHk=";
+    hash = "sha256-GSVo8D9IX3WeYqtVOyA5Szo1w7j1mnu6fqeEmyzNuWw=";
   };
 
-  cargoHash = "sha256-NEvINvHMD9tVG9kyj84AC8DEAbR0ndjkCHpwR4OD6YA=";
+  cargoHash = "sha256-PPw5JD2301CHDcN5lD6C/AQGYPfvgOJc5hcA3MjdXxI=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -76,9 +86,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion --cmd tinymist \
         --bash <(${emulator} $out/bin/tinymist completion bash) \
         --fish <(${emulator} $out/bin/tinymist completion fish) \
+        --nushell <(${emulator} $out/bin/tinymist completion nushell) \
         --zsh <(${emulator} $out/bin/tinymist completion zsh)
     ''
   );
+
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    patchelf --add-rpath ${
+      lib.makeLibraryPath [
+        fontconfig
+        libGL
+        libx11
+        libxcb
+        libxcursor
+        libxi
+        libxinerama
+        libxkbcommon
+        vulkan-loader
+        wayland
+      ]
+    } $out/bin/tinymist-viewer
+  '';
 
   nativeInstallCheckInputs = [
     versionCheckHook

@@ -23,12 +23,12 @@
 
 buildGoModule rec {
   pname = "lightning-terminal";
-  version = "0.17.0-alpha";
+  version = "0.17.12";
   src = fetchFromGitHub {
     owner = "lightninglabs";
     repo = "lightning-terminal";
     tag = "v${version}";
-    hash = "sha256-TjvQaKT2+n08efm+hRImmyFkvoyl0hfyw3dgtm6S/gk=";
+    hash = "sha256-w+O4pMkWIw7kY+y6QVp9p/d3GECgWhYbaCMzmGbp1HQ=";
     leaveDotGit = true;
     # Populate values that require us to use git.
     postFetch = ''
@@ -41,7 +41,7 @@ buildGoModule rec {
     '';
   };
 
-  vendorHash = "sha256-VaXYBl6upod1fI86C7SzWD0Er2T81dZzaaBoFWTEoJc=";
+  vendorHash = "sha256-FdV69VGyY8uV+beEMOOw2V9eVWRqGulUMg0TbsLSI48=";
 
   buildInputs = [ lightning-app ];
   postUnpack = ''
@@ -66,14 +66,14 @@ buildGoModule rec {
 
   # ldflags based on metadata from git and source
   preBuild = ''
-    ldflags+=" -X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)"
-    ldflags+=" -X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)"
-    ldflags+=" -X github.com/lightninglabs/taproot-assets.Commit=$(cat TAP_COMMIT)"
+    ldflags+=("-X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)")
+    ldflags+=("-X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)")
+    ldflags+=("-X github.com/lightninglabs/taproot-assets.Commit=$(cat TAP_COMMIT)")
     # Note that this is build.Commit, not Commit,
     # this may be why Makefile uses COMMIT and not LND_COMMIT here,
     # so let's do the same.
-    ldflags+=" -X github.com/lightningnetwork/lnd/build.Commit=${src.tag}"
-    ldflags+=" -X github.com/lightningnetwork/lnd/build.CommitHash=$(cat COMMIT)"
+    ldflags+=("-X github.com/lightningnetwork/lnd/build.Commit=${src.tag}")
+    ldflags+=("-X github.com/lightningnetwork/lnd/build.CommitHash=$(cat COMMIT)")
   '';
 
   subPackages = [
@@ -171,15 +171,8 @@ buildGoModule rec {
     version = "0.0.1";
     yarnOfflineCache = fetchYarnDeps {
       yarnLock = "${src}/app/yarn.lock";
-      hash = "sha256-EJwrnsIBwLKDI3mF54EjLvaKu1PYKKLXed9SKKwUZNA=";
+      hash = "sha256-E6KQIzuREf63+PI8q76re1/PXG2Y0AxMop4/hovmzeY=";
     };
-
-    # Remove this command from package.json. It requires Git and it is not
-    # really needed.
-    postPatch = ''
-      substituteInPlace package.json \
-        --replace '"postbuild": "git restore build/.gitkeep",' ' '
-    '';
 
     nativeBuildInputs = [
       nodejs
@@ -199,6 +192,8 @@ buildGoModule rec {
       cp -r build/* $out/
     '';
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "All-in-one Lightning node management tool that includes LND, Loop, Pool, Faraday, and Tapd";

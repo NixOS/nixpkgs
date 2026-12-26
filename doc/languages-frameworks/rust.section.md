@@ -164,12 +164,14 @@ rustPlatform.buildRustPackage {
 If the upstream source repository lacks a `Cargo.lock` file, you must add one
 to `src`, as it is essential for building a Rust package. Setting
 `cargoLock.lockFile` or `cargoLock.lockFileContents` will not automatically add
-a `Cargo.lock` file to `src`. A straightforward solution is to use:
+a `Cargo.lock` file to `src`. Reusing `cargoLock.lockFile` through `finalAttrs`
+makes `Cargo.lock` overridable using `overrideAttrs`. A straightforward solution
+is to use:
 
 ```nix
 {
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 }
 ```
@@ -280,7 +282,7 @@ where they are known to differ. But there are ways to customize the argument:
    Note that some tools like Cargo and some crates like `cc` make use of the
    file name of the target JSON.  Therefore, do not use
    `./path/to/target-spec.json` directly, because it will be renamed by Nix.
-   Instead, place it a directory and use `"${./path/to/dir}/target-spec.json"`.
+   Instead, place it in a directory and use `"${./path/to/dir}/target-spec.json"`.
    The directory should contain only this one file, to avoid unrelated changes
    causing unnecessary rebuilds.
 
@@ -348,7 +350,7 @@ In some instances, it may be necessary to disable testing altogether (with `doCh
   unnecessary build steps to speed up the build.
 * If tests are highly impure (e.g. due to network usage).
 
-There will obviously be some corner-cases not listed above where it's sensible to disable tests.
+There will be some corner-cases not listed above where it's sensible to disable tests.
 The above are just guidelines, and exceptions may be granted on a case-by-case basis.
 
 However, please check if it's possible to disable a problematic subset of the
@@ -1013,7 +1015,7 @@ There are two community maintained approaches to Rust toolchain management:
 
 Despite their names, both projects provides a similar set of packages and overlays under different APIs.
 
-Oxalica's overlay allows you to select a particular Rust version without you providing a hash or a flake input,
+Oxalica's overlay selects a particular Rust version without you providing a hash or a flake input,
 but comes with a larger git repository than fenix.
 
 Fenix also provides `rust-analyzer` nightly in addition to the Rust toolchains.

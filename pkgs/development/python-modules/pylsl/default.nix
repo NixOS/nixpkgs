@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "pylsl";
-  version = "1.18.4.b1";
+  version = "1.20.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "labstreaminglayer";
     repo = "pylsl";
     tag = "v${version}";
-    hash = "sha256-Glcx+G7CXMftAkyYqgTN8sK6M9u0ccZK9L7JID217Hk=";
+    hash = "sha256-l8Prhue+EygGU8eyL6pvlWbbI+RxMJAFCaDUl3waCjM=";
   };
 
   postPatch = ''

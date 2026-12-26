@@ -5,8 +5,6 @@ import time
 import warnings
 from pathlib import Path
 
-import ptpython.ipython
-import ptpython.repl
 from colorama import Fore, Style
 
 from test_driver.debug import Debug, DebugAbstract, DebugNop
@@ -144,7 +142,7 @@ def main() -> None:
     if "--keep-vm-state" in sys.argv:
         warnings.warn(
             "The flag '--keep-vm-state' is deprecated. Use '--keep-machine-state' instead.",
-            DeprecationWarning,
+            FutureWarning,
         )
 
     output_directory = args.output_directory.resolve()
@@ -178,10 +176,14 @@ def main() -> None:
         logger=logger,
         keep_machine_state=args.keep_machine_state,
         debug=debugger,
+        interactive=bool(args.interactive),
     ) as driver:
         if driver.config.enable_ssh_backdoor:
             driver.dump_machine_ssh()
         if args.interactive:
+            import ptpython.ipython
+            import ptpython.repl
+
             history_dir = os.getcwd()
             history_path = os.path.join(history_dir, ".nixos-test-history")
             ptpython.repl.enable_deprecation_warnings()
@@ -190,7 +192,7 @@ def main() -> None:
                 history_filename=history_path,
             )
         else:
-            tic = time.time()
+            tic = time.monotonic()
             driver.run_tests()
-            toc = time.time()
+            toc = time.monotonic()
             logger.info(f"test script finished in {(toc - tic):.2f}s")

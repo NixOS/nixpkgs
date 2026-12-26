@@ -30,7 +30,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X=main.commit=$(<.git_head)"
+    ldflags+=("-X=main.commit=$(<.git_head)")
   '';
 
   # Test failure in vendored yaml package, see:
@@ -41,6 +41,8 @@ buildGoModule (finalAttrs: {
     versionCheckHook
   ];
   doInstallCheck = true;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Extensible command line tool or library to format yaml files";

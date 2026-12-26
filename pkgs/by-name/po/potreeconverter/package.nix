@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation {
   pname = "PotreeConverter";
-  version = "unstable-2023-02-27";
+  version = "2.1.1-unstable-2023-02-27";
 
   src = fetchFromGitHub {
     owner = "potree";

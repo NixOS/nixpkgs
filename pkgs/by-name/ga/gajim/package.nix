@@ -12,6 +12,8 @@
   gtksourceview5,
   glib-networking,
   libadwaita,
+  libglycin-gtk4,
+  glycin-loaders,
 
   # Optional dependencies
   enableJingle ? true,
@@ -42,14 +44,13 @@ let
 in
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "gajim";
-  version = "2.6.0";
+  version = "2.8.0";
 
   src = fetchFromGitLab {
-    domain = "dev.gajim.org";
     owner = "gajim";
     repo = "gajim";
     tag = finalAttrs.version;
-    hash = "sha256-VxsfHZvS3m+j/xcd9BFcNZactAzG8kBdv1jDnkCghV4=";
+    hash = "sha256-ktH7poY89vpXaZiKPqzcSwWweu/YHroc51ZvaB1CBOI=";
   };
 
   pyproject = true;
@@ -59,6 +60,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     adwaita-icon-theme
     gtksourceview5
     glib-networking
+    libglycin-gtk4
+    glycin-loaders # includes HEIF support
     gstreamer
     gst-plugins-base
   ]
@@ -98,31 +101,31 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   propagatedBuildInputs =
     with python3.pkgs;
     [
-      nbxmpp
-      dbus-python
-      pillow
       css-parser
-      precis-i18n
+      httpx2
       keyring
-      setuptools
-      packaging
-      gssapi
+      nbxmpp
       omemo-dr
+      pillow
+      precis-i18n
+      pysequoia
       qrcode
       sqlalchemy
-      emoji
-      httpx
-      h2
       truststore
-      pysequoia
+      setuptools
     ]
-    ++ httpx.optional-dependencies.socks
+    ++ httpx2.optional-dependencies.http2
+    ++ httpx2.optional-dependencies.socks
     ++ lib.optional enableRST docutils
     ++ extraPythonPackages python3.pkgs;
 
   nativeCheckInputs = [
     python3.pkgs.pytestCheckHook
   ];
+
+  preCheck = ''
+    export XDG_DATA_DIRS=${glycin-loaders}/share:$XDG_DATA_DIRS
+  '';
 
   # necessary for wrapGAppsHook3
   strictDeps = false;
@@ -131,7 +134,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     homepage = "http://gajim.org/";
     description = "XMPP chat client";
     longDescription = "Gajim aims to be an easy to use and fully-featured XMPP client. Just chat with your friends or family, easily share pictures and thoughts or discuss the news with your groups.";
-    changelog = "https://dev.gajim.org/gajim/gajim/-/blob/${finalAttrs.version}/ChangeLog";
+    changelog = "https://gitlab.com/gajim/gajim/-/blob/${finalAttrs.version}/ChangeLog";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
       raskin

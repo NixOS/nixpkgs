@@ -1,0 +1,18 @@
+{
+  "version": "2026.3.1",
+  "buildNumber": "263.8311.194",
+  "urls": {
+    "x86_64-linux": {
+      "url": "https://download.jetbrains.com/python/pycharm-2026.3.1.tar.gz",
+      "hash": "sha256-f3UuActG8tYoSTebope1klTe/RPtCSugOOMGlsEKb8Q="
+    },
+    "aarch64-linux": {
+      "url": "https://download.jetbrains.com/python/pycharm-2026.3.1-aarch64.tar.gz",
+      "hash": "sha256-FuuwVaDRuzqT9K8YfhbAS9otZ6EqPOWULoh7F91C1Yw="
+    },
+    "aarch64-darwin": {
+      "url": "https://download.jetbrains.com/python/pycharm-2026.3.1-aarch64.dmg",
+      "hash": "sha256-UpdD1ld+OltofxbBJRwXyVV5YoPBJAxgoBtsu7SnWSU="
+    }
+  }
+}

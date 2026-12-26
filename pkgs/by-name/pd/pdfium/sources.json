@@ -1,34 +1,30 @@
 {
   "version": {
-    "major": 148,
+    "major": 161,
     "minor": 0,
-    "build": 7749,
+    "build": 8218,
     "patch": 2
   },
   "pdfium": {
-    "hash": "sha256-RMkVffwjC8W4YwjlssNIWX1n2CAl97kE7z11yuzMX2o="
+    "hash": "sha256-7JB+EUtWQ9nZF48SIc9nNztOORYz1uY0/MpW/+Y0QhI="
   },
   "build": {
-    "rev": "c9202dd8ca1d4255bd9e505988b945746ddb378a",
-    "hash": "sha256-ovdPiQ4i2sFzjiwG8vZAWVaFQ03OXNB9ZdUULU2/q9g="
+    "rev": "25b83e4e27227b1121cf83fd1cd89a7c81a59afd",
+    "hash": "sha256-fbhbBXCIkdZtwfMe06SaYDhb6U1yYNpdvWMw/qPmLGg="
   },
   "chromiumBuildtools": {
-    "hash": "sha256-BvGCdJ3EgUZX6MC3jf86YNl4LzUxpxiptCEBv3bqBIo="
+    "hash": "sha256-HOGhht9l9bw5UzdaSZuD0dUmqYYhkXGwv+zGARcPlJE="
   },
-  "abseil": {
-    "rev": "2a7d49fc392cad55159d68d98aa3648bc89795d3",
-    "hash": "sha256-dz2DA+bw/QQcfI9d9AKP7dn0eW0aAnhH+RmSStKS/hY="
-  },
-  "fastFloat": {
-    "rev": "cb1d42aaa1e14b09e1452cfdef373d051b8c02a4",
-    "hash": "sha256-CG5je117WYyemTe5PTqznDP0bvY5TeXn8Vu1Xh5yUzQ="
-  },
-  "gtest": {
-    "rev": "4fe3307fb2d9f86d19777c7eb0e4809e9694dde7",
-    "hash": "sha256-gJhv3DQQSP5BQ6GmDobq42/Gkx4AbOg/ZS80bM0WpEw="
+  "dragonbox": {
+    "rev": "beeeef91cf6fef89a4d4ba5e95d47ca64ccb3a44",
+    "hash": "sha256-j6swuGgYGfiFcK3iqd4EKTeU92rZHKTbF5T1fcak/ko="
   },
   "generateShimHeaders": {
-    "hash": "sha256-tqhnqYoQeXUTN7OSSVwchpEkGJwhCUSk8TG8LUgrHdg="
+    "hash": "sha256-/ViuvxJjjJ4gixjoGu6GXxKX8iXSZuy3BL+Yi0GLVDQ="
+  },
+  "rust": {
+    "rev": "aee3445062d8cf2b53941d0ee7eb14fcab91e5b1",
+    "hash": "sha256-ff3F07Wl3PYSsCMqjQSy35v/IQ9EM+foTB5v4o1h7A8="
   },
   "testFonts": {
     "rev": "7f51783942943e965cd56facf786544ccfc07713",
@@ -37,9 +33,5 @@
       "object": "cd96fc55dc243f6c6f4cb63ad117cad6cd48dceb",
       "hash": "sha256-7Jc+zNZp1Bf78tCk2scwdEoxdCaP8GLbVFG1XIK8NJI="
     }
-  },
-  "simdutf": {
-    "rev": "f7356eed293f8208c40b3c1b344a50bd70971983",
-    "hash": "sha256-l0VPVhfabaMx0oJphFjA9S1LVtavWFZ4w3btW7avCDY="
   }
 }

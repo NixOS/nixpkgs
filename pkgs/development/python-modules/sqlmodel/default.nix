@@ -1,6 +1,8 @@
 {
   lib,
   buildPythonPackage,
+  alembic,
+  aiosqlite,
   black,
   jinja2,
   dirty-equals,
@@ -15,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sqlmodel";
-  version = "0.0.39";
+  version = "0.0.48";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "tiangolo";
+    owner = "fastapi";
     repo = "sqlmodel";
     tag = finalAttrs.version;
-    hash = "sha256-KrKlg1ZiThxDHmrIwy+oEAAmwUn/u8n4FKGTu1iCh1A=";
+    hash = "sha256-qvbU9gatlVNgkRTc3WESn+neD79nE+I8gw3+uKOJYo4=";
   };
 
   build-system = [ pdm-backend ];
@@ -33,6 +35,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
+    alembic
+    aiosqlite
     black
     jinja2
     dirty-equals

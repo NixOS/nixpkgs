@@ -37,7 +37,7 @@ let
 in
 
 {
-  latestVersion = "erlang_28";
+  latestVersion = "erlang_29";
 
   # Each
   interpreters = {

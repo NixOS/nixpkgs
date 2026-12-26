@@ -8,20 +8,24 @@
 }:
 let
   pname = "open-webui";
-  version = "0.11.1";
+  version = "0.14.1";
 
   src = fetchFromGitHub {
     owner = "open-webui";
     repo = "open-webui";
     tag = "v${version}";
-    hash = "sha256-W3RzBYUtI32Ft1Nw5JM7Z/mgYELNAlFCJmrNa2Wnhu4=";
+    hash = "sha256-/IK67evmZbD0R9isf3B8T1B54OPb8uJM7X81e1fM2EA=";
   };
 
-  # we need datasets_3 for SpeechT5 embeddings
-  datasets = python3Packages.datasets_3;
-  colbert-ai = python3Packages.colbert-ai.override {
-    inherit datasets;
-  };
+  python3Packages' = python3Packages.overrideScope (
+    final: prev: {
+      colbert-ai = python3Packages.colbert-ai.override {
+        datasets = prev.datasets_3;
+      };
+
+      pydantic-monty = prev.pydantic-monty_1;
+    }
+  );
 
   frontend = buildNpmPackage rec {
     pname = "open-webui-frontend";
@@ -35,7 +39,7 @@ let
       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
     };
 
-    npmDepsHash = "sha256-5W/IMa23b0afAlw5Md8KvJYQmRen8u1dfUG2RAKDOn0=";
+    npmDepsHash = "sha256-TnGdCKdTCToszY18SaTpBWzu9NBM/HaMDLV8IDo88ws=";
 
     npmFlags = [ "--force" ];
 
@@ -43,12 +47,13 @@ let
     # Until this is solved, running python packages from the browser will not work.
     postPatch = ''
       substituteInPlace package.json \
-        --replace-fail "npm run pyodide:fetch && vite build" "vite build"
+        --replace-fail "npm run pyodide:fetch && " ""
     '';
 
-    env.CYPRESS_INSTALL_BINARY = "0"; # disallow cypress from downloading binaries in sandbox
-    env.ONNXRUNTIME_NODE_INSTALL_CUDA = "skip";
-    env.NODE_OPTIONS = "--max-old-space-size=8192";
+    env = {
+      CYPRESS_INSTALL_BINARY = "0"; # disallow cypress from downloading binaries in sandbox
+      ONNXRUNTIME_NODE_INSTALL_CUDA = "skip";
+    };
 
     preBuild = ''
       tar xf ${pyodide} -C static/
@@ -64,7 +69,7 @@ let
     '';
   };
 in
-python3Packages.buildPythonApplication (finalAttrs: {
+python3Packages'.buildPythonApplication (finalAttrs: {
   inherit pname version src;
   pyproject = true;
 
@@ -81,10 +86,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pythonRelaxDeps = true;
 
   dependencies =
-    with python3Packages;
+    with python3Packages';
     [
       accelerate
-      aiocache
       aiodns
       aiofiles
       aiohttp
@@ -93,26 +97,24 @@ python3Packages.buildPythonApplication (finalAttrs: {
       anthropic
       apscheduler
       argon2-cffi
-      asgiref
       async-timeout
+      asyncssh
       authlib
+      av
       azure-ai-documentintelligence
       azure-identity
       azure-storage-blob
       bcrypt
       beautifulsoup4
-      black
       boto3
       brotli
-      brotlicffi
       chardet
       chromadb
       cryptography
-      datasets
+      # overrideScope cannot be used for datasets, as that breaks accelerate's tests
+      datasets_3
       ddgs
-      docx2txt
       einops
-      fake-useragent
       fastapi
       faster-whisper
       fpdf2
@@ -122,15 +124,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
       google-auth-oauthlib
       google-cloud-storage
       google-genai
-      googleapis-common-protos
+      google-re2
       hiredis
       httpx
+      httpx2
+      icalendar
       itsdangerous
+      jiter
       joserfc
-      langchain
-      langchain-classic
-      langchain-community
-      langchain-text-splitters
       ldap3
       loguru
       lxml
@@ -138,9 +139,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
       mcp
       msoffcrypto-tool
       nltk
+      olefile
       onnxruntime
       openai
       opencv-python-headless
+      opensearch-py
       opentelemetry-api
       opentelemetry-exporter-otlp
       opentelemetry-instrumentation
@@ -151,33 +154,26 @@ python3Packages.buildPythonApplication (finalAttrs: {
       opentelemetry-instrumentation-redis
       opentelemetry-instrumentation-requests
       opentelemetry-instrumentation-sqlalchemy
+      opentelemetry-instrumentation-system-metrics
       opentelemetry-sdk
-      openpyxl
-      opensearch-py
-      orjson
       pandas
       pillow
-      psutil
       psycopg
       pyarrow
       pycrdt
       pydantic
-      pydub
+      pydantic-monty
       pyjwt
       pymdown-extensions
-      pymysql
-      pypandoc
+      pyotp
       pypdf
-      python-docx
+      python-calamine
       python-dotenv
-      python-mimeparse
       python-multipart
-      python-pptx
       python-socketio
+      python3-saml
       pytube
-      pytz
-      pyxlsb
-      rank-bm25
+      qrcode
       rapidocr
       redis
       regex
@@ -185,6 +181,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       restrictedpython
       sentence-transformers
       sentencepiece
+      snowballstemmer
       soundfile
       sqlalchemy
       starlette-compress
@@ -193,7 +190,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
       transformers
       uvicorn
       validators
-      xlrd
       youtube-transcript-api
     ]
     ++ (with httpx.optional-dependencies; brotli ++ cli ++ http2 ++ socks ++ zstd)
@@ -213,10 +209,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
       mariadb
     ];
 
-    unstructured = [
-      unstructured
-    ];
-
     all = [
       azure-search-documents
       colbert-ai
@@ -230,13 +222,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
       weaviate-client
     ]
     ++ finalAttrs.passthru.optional-dependencies.mariadb
-    ++ finalAttrs.passthru.optional-dependencies.postgres
-    ++ finalAttrs.passthru.optional-dependencies.unstructured;
+    ++ finalAttrs.passthru.optional-dependencies.postgres;
   };
 
   pythonImportsCheck = [ "open_webui" ];
 
-  makeWrapperArgs = [ "--set FRONTEND_BUILD_DIR ${frontend}/share/open-webui" ];
+  makeWrapperArgs = [
+    "--set"
+    "FRONTEND_BUILD_DIR"
+    "${frontend}/share/open-webui"
+  ];
 
   passthru = {
     tests = {
@@ -253,7 +248,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # License history is complex: originally MIT, then a potentially problematic
     # relicensing to a modified BSD-3 clause occurred around v0.5.5/v0.6.6.
     # Due to these concerns and non-standard terms, it's treated as custom non-free.
-    license = {
+    license = lib.licenses.mkLicense {
+      shortName = "openWebUI";
       fullName = "Open WebUI License";
       url = "https://github.com/open-webui/open-webui/blob/0cef844168e97b70de2abee4c076cc30ffec6193/LICENSE";
       # Marked non-free due to concerns over the MIT -> modified BSD-3 relicensing process,

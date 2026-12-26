@@ -2,7 +2,7 @@
   lib,
   fetchurl,
   intltool,
-  libtorrent-rasterbar,
+  libtorrent-rasterbar-2_0_x,
   python3Packages,
   gtk3,
   libappindicator,
@@ -30,17 +30,23 @@ let
         hash = "sha256-ubonK1ukKq8caU5sKWKKuBbMGnAKN7rAiqy1JXFgas0=";
       };
 
+      patches = [
+        # https://github.com/deluge-torrent/deluge/pull/514
+        ./replace-pyopenssl-certificate-generation.patch
+      ];
+
       propagatedBuildInputs =
         with pypkgs;
         [
           twisted
           mako
           chardet
+          cryptography
           pyxdg
           pyopenssl
           service-identity
-          libtorrent-rasterbar.dev
-          libtorrent-rasterbar.python
+          libtorrent-rasterbar-2_0_x.dev
+          libtorrent-rasterbar-2_0_x.python
           # pkg_resources was removed in setuptools>=82; deluge 2.2.0 still uses it
           # standard-pkg-resources is an independent PyPI redistribution providing it
           # TODO: remove once deluge migrates off pkg_resources
@@ -119,7 +125,7 @@ let
 in
 rec {
   deluge-gtk = generic {
-    pname = "deluge-gtk";
+    pname = "deluge";
     withGUI = true;
   };
   deluged = generic {

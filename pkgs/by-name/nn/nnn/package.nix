@@ -5,6 +5,7 @@
   installShellFiles,
   makeWrapper,
   pkg-config,
+  bashNonInteractive,
   file,
   ncurses,
   readline,
@@ -47,12 +48,16 @@ stdenv.mkDerivation (finalAttrs: {
   configFile = lib.optionalString (conf != null) (builtins.toFile "nnn.h" conf);
   preBuild = lib.optionalString (conf != null) "cp ${finalAttrs.configFile} src/nnn.h";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
     pkg-config
   ];
   buildInputs = [
+    bashNonInteractive # Shebangs of the plugins
     readline
     ncurses
   ]

@@ -6,6 +6,7 @@
   pkg-config,
   perl,
   udev,
+  libgit2,
   openssl,
   gitMinimal,
   writableTmpDirAsHomeHook,
@@ -35,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    libgit2
     openssl
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ];
@@ -53,6 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellCompletion --cmd koji \
       --bash <($out/bin/koji completions bash) \
       --fish <($out/bin/koji completions fish) \
+      --nushell <($out/bin/koji completions nushell) \
       --zsh <($out/bin/koji completions zsh)
   '';
 

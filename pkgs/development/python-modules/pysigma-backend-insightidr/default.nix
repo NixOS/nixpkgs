@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "pysigma-backend-insightidr";
-  version = "0.2.4";
+  version = "0.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SigmaHQ";
     repo = "pySigma-backend-insightidr";
     tag = "v${version}";
-    hash = "sha256-dc25zDYQeU9W9qwrRz7zsM2wOl8kMapDvwFhB6VOwhY=";
+    hash = "sha256-w3B0SrGYIF9aJ66pNdATtRw4jPPMq/iVXmA4h6wXATw=";
   };
 
   build-system = [ poetry-core ];

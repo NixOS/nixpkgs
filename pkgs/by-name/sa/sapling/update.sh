@@ -94,5 +94,5 @@ sed -i -e '/src = fetchFromGitHub {/,/}/{s|hash = "[^"]*";|hash = "'"$src_hash"'
 # Compute yarn offline cache hash without building
 yarn_lock="$source_dir/addons/yarn.lock"
 yarn_hash_raw="$(prefetch-yarn-deps "$yarn_lock")"
-yarn_hash_sri="$(nix hash convert --hash-algo sha256 --to sri "$yarn_hash_raw")"
+yarn_hash_sri="$(nix-hash --to-sri --type sha256 "$yarn_hash_raw")"
 sed -i -e '/yarnOfflineCache = fetchYarnDeps {/,/};/{s|sha256 = "[^"]*";|sha256 = "'"$yarn_hash_sri"'";|}' "$pkgfile"

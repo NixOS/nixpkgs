@@ -3,7 +3,7 @@
   buildPythonPackage,
   einops,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   numba,
   numpy,
   pytestCheckHook,
@@ -13,17 +13,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "xarray-einstats";
-  version = "0.10.0";
+  version = "0.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "arviz-devs";
     repo = "xarray-einstats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-R/CbCaToW9U0+WqayE33gSyx5wKrhlZd7w4kjyxoxrk=";
+    hash = "sha256-mGRalZ9OSh3CtfhLy2E6LOQVBDoq8c777Q9WnyMtjpU=";
   };
 
-  build-system = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   dependencies = [
     numpy

@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "chisel";
-  version = "1.12.0";
+  version = "1.13.1";
 
   src = fetchFromGitHub {
     owner = "jpillora";
     repo = "chisel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jB326ReuNObOW5BD0SlKMWIDiVGi9xuGbk1DlYTQWUw=";
+    hash = "sha256-HieFovHldYUX6rMBtnR/D/tXml7gn993vDYZF74SbQU=";
   };
 
-  vendorHash = "sha256-5YQDDK8tD8UZk8Jw+lG/AlKc1jW5gd8BQfMgGz+kZew=";
+  vendorHash = "sha256-2dBVPNfi4YWM00tqrpWmDJ60v9JELrqtqTvZMuR4u+U=";
 
   ldflags = [
     "-s"

@@ -11,15 +11,17 @@
   libavif,
   libjxl,
   librsvg,
+  libwebp,
   libxslt,
   libxml2,
   docbook_xml_dtd_412,
-  docbook_xsl,
+  docbook-xsl-nons,
   glib,
+  pkgConfigCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "1.18.2";
+  version = "1.18.3";
   pname = "chafa";
 
   __structuredAttrs = true;
@@ -29,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "hpjansson";
     repo = "chafa";
     tag = finalAttrs.version;
-    hash = "sha256-M4TTLpaIV7H3aLj7/C7FHT0GNCxN9SRZ81FtxuWNzjo=";
+    hash = "sha256-lMpofiJ6Hhxqna5OMWAG4tp7i2O/RZcimyaZsYsGu+c=";
   };
 
   outputs = [
@@ -48,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     libxml2
     docbook_xml_dtd_412
-    docbook_xsl
+    docbook-xsl-nons
     installShellFiles
   ];
 
@@ -57,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     libavif
     libjxl
     librsvg
+    libwebp
   ];
 
   patches = [ ./xmlcatalog_patch.patch ];
@@ -77,6 +80,9 @@ stdenv.mkDerivation (finalAttrs: {
       --zsh tools/completions/zsh-completion.zsh
   '';
 
+  nativeInstallCheckInputs = [ pkgConfigCheckHook ];
+  pkgConfigModules = [ "chafa" ];
+
   meta = {
     description = "Terminal graphics for the 21st century";
     homepage = "https://hpjansson.org/chafa/";
@@ -87,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
       mog
       prince213
     ];
+    inherit (finalAttrs) pkgConfigModules;
     mainProgram = "chafa";
   };
 })

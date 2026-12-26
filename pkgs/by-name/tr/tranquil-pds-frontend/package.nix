@@ -3,19 +3,21 @@
   stdenvNoCC,
   fetchFromTangled,
   nodejs,
-  pnpm,
+  pnpm_11,
   pnpmConfigHook,
   fetchPnpmDeps,
 }:
-
+let
+  pnpm = pnpm_11;
+in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tranquil-frontend";
-  version = "0.6.6";
+  version = "0.10.0";
 
   src = fetchFromTangled {
     did = "did:plc:jj6ajj6duxnlthwtnob4qyuv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cfTsjmK/IMqT5kMKOGpwwWbBlvtrCDOerUJJ8AVI3kY=";
+    hash = "sha256-awh86cu/Ujvi6iQOswgen4H3AeY37KZjvkgXz7nj1P0=";
   };
   sourceRoot = "${finalAttrs.src.name}/frontend";
 
@@ -27,8 +29,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       sourceRoot
       ;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-+P4UUkZKQJVfGbDFKR0gRMU+wYK9K7NBYo1s/ebRK9I=";
+    fetcherVersion = 5;
+    hash = "sha256-/208GoRgQOWAIEMj4aIMgE7uYbh3g2nNXZuyufP7+YQ=";
   };
 
   strictDeps = true;
@@ -56,6 +58,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     description = "First party frontend for the Tranquil PDS implementation";
     homepage = "https://tangled.org/tranquil.farm/tranquil-pds";
     license = lib.licenses.agpl3Plus;
-    maintainers = with lib.maintainers; [ nelind ];
+    maintainers = with lib.maintainers; [
+      nelind
+      pyrox0
+    ];
   };
 })

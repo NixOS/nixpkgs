@@ -26,6 +26,9 @@ stdenv.mkDerivation {
     sha256 = "sha256-0e1YOwHX2x/snkyH1qeQowJr1YGdExstUoCBOhG1kBU=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -46,7 +49,10 @@ stdenv.mkDerivation {
   postInstall = ''
     cp ../data/Icon.bmp "$out/share/blobby/"
     mv "$out/bin"/blobby{,.bin}
-    substituteAll "${./blobby.sh}" "$out/bin/blobby"
+    substitute "${./blobby.sh}" "$out/bin/blobby" \
+      --subst-var shell \
+      --subst-var out \
+      --subst-var unzip
     chmod a+x "$out/bin/blobby"
   '';
 

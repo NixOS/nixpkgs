@@ -38,6 +38,8 @@ let
     ++ (lib.optional (cfg.logFormat != null) "--log.format ${cfg.logFormat}");
 in
 {
+  meta.maintainers = [ lib.maintainers.zowoq ];
+
   imports = [
     (lib.mkRemovedOptionModule [ "services" "prometheus" "alertmanager" "user" ]
       "The alertmanager service is now using systemd's DynamicUser mechanism which obviates a user setting."

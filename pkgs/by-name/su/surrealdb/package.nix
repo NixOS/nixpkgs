@@ -5,7 +5,9 @@
   pkg-config,
   openssl,
   rocksdb,
+  rust-jemalloc-sys,
   testers,
+  zstd,
   protobuf,
   backend ? "rocksdb",
 }:
@@ -65,6 +67,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     openssl
+    rust-jemalloc-sys
+    zstd
   ];
 
   doCheck = false;

@@ -2,12 +2,10 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  copyDesktopItems,
-  makeDesktopItem,
   libxkbcommon,
   makeBinaryWrapper,
   nix-update-script,
-  openssl,
+  sqlite,
   pkg-config,
   rustPlatform,
   vulkan-loader,
@@ -17,29 +15,38 @@
   libx11,
   libxcb,
   alsa-lib,
+  zstd,
+  aws-lc,
+  dbus,
+
+  # Halloy comes with native support for a Tor proxy using Arti
+  # https://halloy.chat/configuration/proxy#tor
+  withTor ? true,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "halloy";
-  version = "2026.8";
+  version = "2026.10.1";
 
   src = fetchFromGitHub {
     owner = "squidowl";
     repo = "halloy";
     tag = finalAttrs.version;
-    hash = "sha256-OPSitjgfiBbqCNa3dIBHrFCP7097vsF78H5aCbtvPAI=";
+    hash = "sha256-A+Nu/5mQtUAdPoyZVN2+9gvt9qaPC9GZ7F8/GHHocQg=";
   };
 
-  cargoHash = "sha256-LBJmiUxCHUZM1nzF7rCapKPELqdSLNdz2am7ivHSK98=";
+  cargoHash = "sha256-ug4NNP9DcS5mRvv19qsiwcHBYeNpJcGvr60pYklF+gU=";
+
+  buildFeatures = lib.optional withTor "tor";
 
   nativeBuildInputs = [
-    copyDesktopItems
     makeBinaryWrapper
     pkg-config
   ];
 
   buildInputs = [
-    openssl
+    sqlite
+    aws-lc
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
@@ -50,31 +57,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxcursor
     libxi
     libxcb
-  ];
-
-  desktopItems = [
-    (makeDesktopItem {
-      name = "org.squidowl.halloy";
-      desktopName = "Halloy";
-      comment = "IRC client written in Rust";
-      icon = "org.squidowl.halloy";
-      exec = finalAttrs.meta.mainProgram;
-      terminal = false;
-      mimeTypes = [
-        "x-scheme-handler/irc"
-        "x-scheme-handler/ircs"
-        "x-scheme-handler/halloy"
-      ];
-      categories = [
-        "Network"
-        "IRCClient"
-      ];
-      keywords = [
-        "IM"
-        "Chat"
-      ];
-      startupWMClass = "org.squidowl.halloy";
-    })
+  ]
+  ++ lib.optionals withTor [
+    zstd
   ];
 
   postFixup = lib.optional stdenv.hostPlatform.isLinux (
@@ -83,6 +68,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         wayland
         vulkan-loader
         libxkbcommon
+        dbus # loaded with dlopen by rfd, for the file dialogs
       ];
     in
     ''
@@ -94,6 +80,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     install -Dm644 assets/linux/icons/hicolor/128x128/apps/org.squidowl.halloy.png \
       $out/share/icons/hicolor/128x128/apps/org.squidowl.halloy.png
+    install -Dm644 assets/linux/org.squidowl.halloy.appdata.xml -t $out/share/metainfo
+    install -Dm644 assets/linux/org.squidowl.halloy.desktop -t $out/share/applications
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     APP_DIR="$out/Applications/Halloy.app/Contents"
@@ -101,7 +89,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mkdir -p "$APP_DIR/MacOS"
     cp -r ${finalAttrs.src}/assets/macos/Halloy.app/Contents/* "$APP_DIR"
 
-    substituteInPlace "$APP_DIR/Info.plist" \
+    substitute \
+      "${finalAttrs.src}/assets/macos/Info.plist.in" \
+      "$APP_DIR/Info.plist" \
       --replace-fail "{{ VERSION }}" "${finalAttrs.version}" \
       --replace-fail "{{ BUILD }}" "${finalAttrs.version}-nixpkgs"
 

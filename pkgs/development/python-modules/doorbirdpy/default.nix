@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "doorbirdpy";
-  version = "3.0.12";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "klikini";
     repo = "doorbirdpy";
     tag = version;
-    hash = "sha256-yJPORXU7hQ3TqSFZzyneQT4aAdrXqPmxnOwFQ665Vus=";
+    hash = "sha256-oziEFoq9gjIyIwfti01cBSmR5rQKxXdlalGLP5uDEDE=";
   };
 
   build-system = [ setuptools ];

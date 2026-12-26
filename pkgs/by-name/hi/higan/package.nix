@@ -2,6 +2,7 @@
   lib,
   SDL2,
   alsa-lib,
+  coreutils,
   fetchFromGitHub,
   gtk3,
   gtksourceview3,
@@ -12,6 +13,7 @@
   libao,
   libicns,
   libpulseaudio,
+  makeWrapper,
   openal,
   installShellFiles,
   pkg-config,
@@ -23,7 +25,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "higan";
-  version = "115-unstable-2025-08-30";
+  version = "115-unstable-2025-09-02";
 
   src = fetchFromGitHub {
     owner = "higan-emu";
@@ -38,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libicns
+    makeWrapper
   ];
 
   buildInputs = [
@@ -62,7 +65,23 @@ stdenv.mkDerivation (finalAttrs: {
     ./patches/0001-include-cmath.patch
     # Uses png2icns instead of sips
     ./patches/0002-sips-to-png2icns.patch
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # hiro's Cocoa label and viewport fill their dirty rect, which can be the
+    # whole window and paints over the video; fill only their own bounds, as in
+    # https://github.com/ares-emulator/ares/commit/693447d0e038188035d81e3d0d54c404e494efb1
+    ./patches/0003-hiro-cocoa-draw-in-bounds.patch
   ];
+
+  # higan runs icarus from PATH to import and identify games, which fails
+  # when it's started from a desktop launcher or the macOS Dock
+  postPatch = ''
+    substituteInPlace higan-ui/panel-items/port-connector.cpp higan-ui/emulator/platform.cpp \
+      --replace-fail 'execute("icarus"' 'execute("${placeholder "out"}/bin/icarus"'
+  '';
+
+  # nall/traits.hpp specializes std::is_signed for int128_t, which clang rejects by default
+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-invalid-specialization";
 
   dontConfigure = true;
 
@@ -81,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
           "windows"
         else
           throw "Unknown platform for higan: ${stdenv.hostPlatform.system}";
+      hiro = if stdenv.hostPlatform.isDarwin then "cocoa" else "gtk3";
     in
     ''
       runHook preBuild
@@ -89,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
         compiler=${stdenv.cc.targetPrefix}c++ \
         platform=${platform} \
         openmp=true \
-        hiro=gtk3 \
+        hiro=${hiro} \
         build=accuracy \
         local=false \
         cores="cv fc gb gba md ms msx ngp pce sfc sg ws"
@@ -98,7 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
         compiler=${stdenv.cc.targetPrefix}c++ \
         platform=${platform} \
         openmp=true \
-        hiro=gtk3
+        hiro=${hiro}
 
       runHook postBuild
     '';
@@ -110,9 +130,10 @@ stdenv.mkDerivation (finalAttrs: {
   + (
     if stdenv.hostPlatform.isDarwin then
       ''
-        mkdir $out
-        mv higan/out/higan.app $out/
-        mv icarus/out/icarus.app $out/
+        mkdir -p $out/Applications $out/bin
+        mv higan-ui/out/higan.app icarus/out/icarus.app $out/Applications/
+        makeWrapper $out/Applications/higan.app/Contents/MacOS/higan $out/bin/higan
+        makeWrapper $out/Applications/icarus.app/Contents/MacOS/icarus $out/bin/icarus
       ''
     else
       ''
@@ -152,7 +173,7 @@ stdenv.mkDerivation (finalAttrs: {
       cat <<EOF > $out/bin/higan-init.sh
       #!${runtimeShell}
 
-      cp --recursive --update $out/share/higan/System/ "${dest}"/
+      ${lib.getExe' coreutils "cp"} --recursive --update $out/share/higan/System/ "${dest}"/
 
       EOF
 
@@ -164,7 +185,11 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateScript = unstableGitUpdater { };
+  passthru.updateScript = unstableGitUpdater {
+    # skip the rolling "nightly" tag
+    tagFormat = "v*";
+    tagPrefix = "v";
+  };
 
   meta = {
     homepage = "https://github.com/higan-emu/higan";
@@ -181,9 +206,8 @@ stdenv.mkDerivation (finalAttrs: {
       Challenge V2.
     '';
     license = lib.licenses.gpl3Plus;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ iedame ];
     platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
 # TODO: select between Qt and GTK3

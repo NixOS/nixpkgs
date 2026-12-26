@@ -5,13 +5,15 @@
   fetchFromGitHub,
   freezegun,
   google-api-core,
+  google-auth,
   google-cloud-core,
   google-cloud-testutils,
+  grpcio,
   mock,
   proto-plus,
   protobuf,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pythonAtLeast,
   pythonOlder,
   pyyaml,
@@ -21,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-cloud-firestore";
-  version = "2.28.0";
+  version = "2.34.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "googleapis";
     repo = "google-cloud-python";
     tag = "google-cloud-firestore-v${finalAttrs.version}";
-    hash = "sha256-dct5yBerIMNQgVIvOWdO9yTxSrH1JDUen6I7CYHftC0=";
+    hash = "sha256-1ld7lCTsOh16cHlwSYh9nbipX47b5evqEypwPWOef7c=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-firestore";
@@ -37,7 +39,9 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     google-api-core
+    google-auth
     google-cloud-core
+    grpcio
     proto-plus
     protobuf
   ]
@@ -50,7 +54,7 @@ buildPythonPackage (finalAttrs: {
     google-cloud-testutils
     mock
     pytest-asyncio
-    pytestCheckHook
+    pytest9_1CheckHook
     pyyaml
   ]
   ++ lib.optionals (pythonOlder "3.14") [ aiounittest ];
@@ -87,11 +91,16 @@ buildPythonPackage (finalAttrs: {
     "google.cloud.firestore_admin_v1"
   ];
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--version-regex"
-      "google-cloud-firestore-v(.*)"
-    ];
+  passthru = {
+    # bulk updater uses wrong tag
+    skipBulkUpdate = true;
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version-regex"
+        "google-cloud-firestore-v(.*)"
+        "--use-github-releases"
+      ];
+    };
   };
 
   meta = {

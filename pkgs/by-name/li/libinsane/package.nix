@@ -6,7 +6,7 @@
   fetchFromGitLab,
   pkg-config,
   glib,
-  docbook_xsl,
+  docbook-xsl-nons,
   sane-backends,
   gobject-introspection,
   vala,
@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     group = "World";
     owner = "OpenPaperwork";
     rev = finalAttrs.version;
-    sha256 = "sha256-2BLg8zB0InPJqK9JypQIMVXIJndo9ZuNB4OeOAo/Hsc=";
+    hash = "sha256-2BLg8zB0InPJqK9JypQIMVXIJndo9ZuNB4OeOAo/Hsc=";
   };
 
   nativeBuildInputs = [
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     doxygen
     gtk-doc
-    docbook_xsl
+    docbook-xsl-nons
     gobject-introspection
     vala
   ];

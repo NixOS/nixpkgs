@@ -3,17 +3,18 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "utf8cpp";
-  version = "4.1.1";
+  version = "5.0.1";
 
   src = fetchFromGitHub {
     owner = "nemtrif";
     repo = "utfcpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0NbbQMsucrbOGEWAVZGSFp7f4dp31XrurPVVjcYsH+I=";
+    hash = "sha256-Ot19wW+8B3G5+2BmG3T6ET7uaCkV5+FFwatPt5gUXkE=";
   };
 
   nativeBuildInputs = [ cmake ];
@@ -22,6 +23,13 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "UTF8CPP_ENABLE_TESTS" true)
   ];
   doCheck = true;
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
+    package = finalAttrs.finalPackage;
+  };
 
   meta = {
     homepage = "https://github.com/nemtrif/utfcpp";
@@ -33,5 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
       doronbehar
     ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "utf8cpp" ];
   };
 })

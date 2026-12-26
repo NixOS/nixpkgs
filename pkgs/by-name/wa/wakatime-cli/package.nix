@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "wakatime-cli";
-  version = "2.25.0";
+  version = "2.28.5";
 
   src = fetchFromGitHub {
     owner = "wakatime";
     repo = "wakatime-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gbGI8mxB68O4s5q6c0wFQFKlwYOca/HkXzPX5sZPy5g=";
+    hash = "sha256-70ePryWSuS8LbKfeuAG+SiDnDtffA6BzXPFbsKkZfZk=";
   };
 
-  vendorHash = "sha256-QSvd688wjKKnSSnHjlmXxgbT7xXl1hf/juhOLK1qWDw=";
+  vendorHash = "sha256-8D1WHX5u6cZjjGiUBs9xIEe8QLWcHO0Zt7KmqXYUaQ0=";
 
   ldflags = [
     "-s"

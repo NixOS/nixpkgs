@@ -7,7 +7,7 @@
   libxml2,
   gtk3,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_42,
   desktop-file-utils,
   wrapGAppsHook3,
@@ -16,19 +16,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpscorrelate";
-  version = "2.3";
+  version = "2.4";
 
   src = fetchFromGitHub {
     owner = "dfandrich";
     repo = "gpscorrelate";
     tag = finalAttrs.version;
-    hash = "sha256-7uNYwnMkW9jlt3kBrNqkhJsDoVkUFbCmqt0lQv8bRE0=";
+    hash = "sha256-BwBKCX4fvSb8jOgU8RoCidP/BFCcoGAX4jSifKYu96E=";
   };
 
   nativeBuildInputs = [
     desktop-file-utils
     docbook_xml_dtd_42
-    docbook_xsl
+    docbook-xsl-nons
     libxslt
     pkg-config
     wrapGAppsHook3

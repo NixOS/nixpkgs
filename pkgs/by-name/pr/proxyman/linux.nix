@@ -7,11 +7,11 @@
   meta,
 }:
 let
-  version = "3.16.1";
+  version = "26.4.0";
 
   src = fetchurl {
     url = "https://github.com/ProxymanApp/proxyman-windows-linux/releases/download/${version}/Proxyman-${version}.AppImage";
-    hash = "sha256-rykOZVrh3MATFDzwLS7gEj5sMD9udsWAi+68Quqzk0c=";
+    hash = "sha256-aX59/dasMe06gfAK7fCvx78mUCfDjoGcINJ97+QYyhQ=";
   };
 
   appimageContents = appimageTools.extract {
@@ -36,6 +36,8 @@ let
 in
 appimageTools.wrapAppImage {
   inherit pname version;
+  # Keep update tools from treating the wrapper as the source package.
+  pos = __curPos;
   src = appimageContents;
 
   extraInstallCommands = ''

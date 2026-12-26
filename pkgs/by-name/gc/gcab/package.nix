@@ -5,7 +5,7 @@
   gettext,
   gobject-introspection,
   gtk-doc,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_43,
   pkg-config,
   meson,
@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     gobject-introspection
     gtk-doc
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_43
   ];
 
@@ -84,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "gcab";
     homepage = "https://gitlab.gnome.org/GNOME/gcab";
     license = lib.licenses.lgpl21Plus;
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version;
     teams = [ lib.teams.gnome ];
     platforms = lib.platforms.unix;
   };

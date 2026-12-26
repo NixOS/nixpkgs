@@ -16,7 +16,7 @@ mkKdeDerivation rec {
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version;
     src = sources.${pname};
-    hash = "sha256-XbFbS8zNcrj8T2Av67f9JFAgheso9WW6flr3FabhL4I=";
+    hash = "sha256-6lQNx7NOfshMoZTrHr4BmiPLQ8jv6QiJdZbOClzxvnE=";
   };
 
   extraNativeBuildInputs = [

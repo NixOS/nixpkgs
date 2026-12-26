@@ -8,16 +8,16 @@
 
 buildGoModule rec {
   pname = "sftpgo";
-  version = "2.7.5";
+  version = "2.8.0";
 
   src = fetchFromGitHub {
     owner = "drakkan";
     repo = "sftpgo";
     tag = "v${version}";
-    hash = "sha256-PPyjdOiaoUIclPCENSajF2wSgBr1IPJ+0Dz0wM26HHo=";
+    hash = "sha256-L8cX+h3dNIYV+XI2Pr6rvM/pU/TYHQOaPVSFIhT8LMg=";
   };
 
-  vendorHash = "sha256-QK2Xnv6DeE5a/Aj64GZHa1I0hhi17s2hi9X8Eilajls=";
+  vendorHash = "sha256-OO7f4Hkrp1A0GcslGhe52/ebvCQHBgqU6TQK98KBAlk=";
 
   ldflags = [
     "-s"

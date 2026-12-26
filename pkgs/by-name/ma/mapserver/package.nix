@@ -30,18 +30,22 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mapserver";
-  version = "8.6.5";
+  version = "8.6.7";
 
   src = fetchFromGitHub {
     owner = "MapServer";
     repo = "MapServer";
     rev = "rel-${lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version}";
-    hash = "sha256-HEQ+bBb6cXXqR+4Yw5H+3xwQMQvlv0LjlBRT0baFeZQ=";
+    hash = "sha256-og3RI9muFqTjppGPJPPBzbz97xonxs4SGvwmVc+aWrI=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
     pkg-config
+    protobufc # protoc-c
   ]
   ++ lib.optionals withPython [
     swig

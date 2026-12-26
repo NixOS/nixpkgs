@@ -7,8 +7,10 @@
   curl,
   gettext,
   libclang,
+  libgit2,
   pkg-config,
   openssl,
+  zstd,
   rustPlatform,
   rustc,
   fetchYarnDeps,
@@ -42,7 +44,7 @@ let
   });
 
   src = fetchFromGitHub {
-    owner = "facebook";
+    owner = "meta";
     repo = "sapling";
     tag = version;
     hash = "sha256-NvfSx6BMbwOFY+y6Yb/tyUNYeuL8WCoc+HSVys8Ko0Y=";
@@ -99,7 +101,7 @@ let
   };
 in
 # Builds the main `sl` binary and its Python extensions
-python312Packages.buildPythonApplication {
+python312Packages.buildPythonApplication (finalAttrs: {
   format = "setuptools";
   pname = "sapling";
   inherit src version;
@@ -120,7 +122,7 @@ python312Packages.buildPythonApplication {
   };
 
   postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
+    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
 
     substituteInPlace sapling/thirdparty/pysocks/setup.py \
       --replace-fail 'os.path.dirname(__file__)' "\"$out/lib/${python312Packages.python.libPrefix}/site-packages/sapling/thirdparty/pysocks\""
@@ -152,7 +154,9 @@ python312Packages.buildPythonApplication {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ gettext ];
 
   buildInputs = [
+    libgit2
     openssl
+    zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     curl
@@ -196,4 +200,4 @@ python312Packages.buildPythonApplication {
     platforms = lib.platforms.unix;
     mainProgram = "sl";
   };
-}
+})

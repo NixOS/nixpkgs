@@ -1,0 +1,24 @@
+diff --git a/packages/modrinth-sandbox/src/backend/linux/bubblewrap.rs b/packages/modrinth-sandbox/src/backend/linux/bubblewrap.rs
+index 1f378f83d..39ee4b3e9 100644
+--- a/packages/modrinth-sandbox/src/backend/linux/bubblewrap.rs
++++ b/packages/modrinth-sandbox/src/backend/linux/bubblewrap.rs
+@@ -113,6 +113,7 @@ const SYSTEM_FILES_RO: &[&str] = &[
+     "/etc/alternatives",
+     "/etc/resolv.conf",
+     "/run/systemd/resolve",
++    "/run/opengl-driver",
+     "/usr/share/ca-certificates",
+     "/etc/ca-certificates",
+     "/etc/ssl",
+diff --git a/packages/modrinth-sandbox/src/minecraft.rs b/packages/modrinth-sandbox/src/minecraft.rs
+index f4eca44cb..0705bd2eb 100644
+--- a/packages/modrinth-sandbox/src/minecraft.rs
++++ b/packages/modrinth-sandbox/src/minecraft.rs
+@@ -220,6 +220,7 @@ const MINECRAFT_PASSTHROUGH_ENVIRONMENT: &[&str] = &[
+ #[cfg(target_os = "linux")]
+ const MINECRAFT_PASSTHROUGH_ENVIRONMENT: &[&str] = &[
+     "PATH",
++    "LD_LIBRARY_PATH",
+     "LANG",
+     "LANGUAGE",
+     "LC_ALL",

@@ -2,12 +2,11 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  stdenv,
 }:
 
 buildGoModule {
   pname = "livedl";
-  version = "unstable-2021-05-16";
+  version = "0-unstable-2021-05-16";
 
   src = fetchFromGitHub {
     owner = "himananiito";
@@ -27,7 +26,6 @@ buildGoModule {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ wakira ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-    broken = stdenv.hostPlatform.isDarwin; # build fails with go > 1.17
     mainProgram = "livedl";
   };
 }

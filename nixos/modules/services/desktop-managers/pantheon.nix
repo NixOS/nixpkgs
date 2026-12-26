@@ -195,6 +195,7 @@ in
         gnome-session
         pantheon.gala
         pantheon.gnome-settings-daemon
+        pantheon.elementary-bluetooth-daemon
         pantheon.elementary-session-settings
         pantheon.elementary-settings-daemon
         pantheon.pantheon-agent-polkit
@@ -209,18 +210,19 @@ in
         "org.gnome.SettingsDaemon.XSettings.service"
       ];
 
-      systemd.user.services."io.elementary.settings-daemon" = {
-        # https://github.com/NixOS/nixpkgs/issues/81138
-        wantedBy = [ "gnome-session-initialized.target" ];
-        # The daemon might launch external applications via g_app_info_launch.
-        environment.PATH = lib.mkForce null;
-      };
-
-      systemd.user.services."io.elementary.desktop.agent-polkit" = {
-        # Same as above.
-        wantedBy = [ "gnome-session-initialized.target" ];
-        environment.PATH = lib.mkForce null;
-      };
+      systemd.user.services =
+        lib.genAttrs
+          [
+            "io.elementary.settings-daemon"
+            "io.elementary.desktop.agent-polkit"
+            "io.elementary.bluetooth"
+          ]
+          (_: {
+            # https://github.com/NixOS/nixpkgs/issues/81138
+            wantedBy = [ "gnome-session-initialized.target" ];
+            # These services might launch external applications via g_app_info_launch.
+            environment.PATH = lib.mkForce null;
+          });
 
       # Global environment
       environment.systemPackages =
@@ -324,12 +326,12 @@ in
     })
 
     (mkIf serviceCfg.apps.enable {
-      programs.evince.enable = mkDefault (notExcluded pkgs.evince);
-
       environment.systemPackages = utils.removePackagesByName (
         [
+          pkgs.epiphany
           pkgs.gnome-font-viewer
           pkgs.file-roller
+          pkgs.papers
         ]
         ++ (
           with pkgs.pantheon;
@@ -348,7 +350,6 @@ in
             elementary-tasks
             elementary-terminal
             elementary-videos
-            epiphany
           ]
           ++ lib.optionals config.services.flatpak.enable [
             # Only install appcenter if flatpak is enabled before
@@ -384,6 +385,11 @@ in
       services.dbus.packages = [ pkgs.pantheon.switchboard-plug-parental-controls ];
 
       systemd.packages = [ pkgs.pantheon.switchboard-plug-parental-controls ];
+
+      systemd.user.services."pantheon-parental-controls-client" = {
+        wantedBy = [ "gnome-session-initialized.target" ];
+        environment.PATH = lib.mkForce null;
+      };
     })
   ];
 }

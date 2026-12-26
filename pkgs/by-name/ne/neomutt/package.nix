@@ -17,10 +17,10 @@
   libxml2,
   notmuch,
   openssl,
-  lua,
+  lua5_2_compat,
   lmdb,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_42,
   w3m,
   mailcap,
@@ -36,6 +36,9 @@
   withContrib ? true,
   withNotmuch ? true,
 }:
+let
+  lua = lua5_2_compat;
+in
 
 assert lib.warnIf enableMixmaster
   "Support for mixmaster has been removed from neomutt since the 20241002 release"
@@ -70,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withNotmuch notmuch;
 
   nativeBuildInputs = [
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_42
     gettext
     libxml2
@@ -92,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     for f in doc/*.{xml,xsl}*  ; do
       substituteInPlace $f \
-        --replace http://docbook.sourceforge.net/release/xsl/current     ${docbook_xsl}/share/xml/docbook-xsl \
+        --replace http://docbook.sourceforge.net/release/xsl/current     ${docbook-xsl-nons}/share/xml/docbook-xsl \
         --replace http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd ${docbook_xml_dtd_42}/xml/dtd/docbook/docbookx.dtd
     done
 

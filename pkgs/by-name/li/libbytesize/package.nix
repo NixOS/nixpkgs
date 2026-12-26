@@ -2,7 +2,7 @@
   lib,
   autoreconfHook,
   docbook_xml_dtd_43,
-  docbook_xsl,
+  docbook-xsl-nons,
   fetchFromGitHub,
   gettext,
   gmp,
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
     docbook_xml_dtd_43
-    docbook_xsl
+    docbook-xsl-nons
     gettext
     gtk-doc
     libxslt

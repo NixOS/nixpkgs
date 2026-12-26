@@ -3,16 +3,18 @@
   stdenvNoCC,
   fetchurl,
   makeWrapper,
-  jre,
+  javaPackages,
 }:
-
+let
+  jre = javaPackages.compiler.temurin-bin.jre-25;
+in
 stdenvNoCC.mkDerivation rec {
   pname = "bluemap";
-  version = "5.16";
+  version = "5.31";
 
   src = fetchurl {
     url = "https://github.com/BlueMap-Minecraft/BlueMap/releases/download/v${version}/BlueMap-${version}-cli.jar";
-    hash = "sha256-eUDVYYkDc4l/j2vpGlLnZUYfQOW+ThxEAQBAc+4NJYA=";
+    hash = "sha256-6arg+9WKtznh5OHz+A/SYDTUnqXoB+3fVibL4UZR+mc=";
   };
 
   dontUnpack = true;

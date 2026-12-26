@@ -3,7 +3,7 @@
   astroid,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   hypothesis,
   pytest-cov-stub,
   pytest-xdist,
@@ -23,10 +23,7 @@ buildPythonPackage rec {
     hash = "sha256-DAOeQLFR/JED32uJSW7W9+Xx5f1Et05W8Fp+Vm7sfZo=";
   };
 
-  build-system = [ flit-core ];
-
-  # z3 does not provide a dist-info, so python-runtime-deps-check will fail
-  pythonRemoveDeps = [ "z3-solver" ];
+  build-system = [ flit-core_3 ];
 
   dependencies = [
     z3-solver

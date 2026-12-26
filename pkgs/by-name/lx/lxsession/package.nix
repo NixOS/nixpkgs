@@ -4,7 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   docbook_xml_dtd_412,
-  docbook_xsl,
+  docbook-xsl-nons,
   intltool,
   libxml2,
   libxslt,
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     wrapGAppsHook3
     docbook_xml_dtd_412
-    docbook_xsl
+    docbook-xsl-nons
   ];
 
   buildInputs = [
@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [ ./repect-xml-catalog-file-var.patch ];
 
   meta = {
-    homepage = "https://wiki.lxde.org/en/LXSession";
+    homepage = "https://github.com/lxde/lxsession";
     description = "Classic LXDE session manager";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;

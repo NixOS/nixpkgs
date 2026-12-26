@@ -17,12 +17,13 @@
   installShellFiles,
   libxcb,
   libglvnd,
+  sqlite,
   versionCheckHook,
   nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cardwire";
-  version = "0.12.1";
+  version = "0.12.5";
 
   __structuredAttrs = true;
 
@@ -30,9 +31,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "opengamingcollective";
     repo = "cardwire";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Jt8CxN99JSayN6UawAKEFrxU3wz5OiAFqYnBytLB1Xs=";
+    hash = "sha256-Tpqy8QHBtjN0FKAM7L+UB8xDqAuneSVm37jxL6ikaU4=";
   };
-  cargoHash = "sha256-3wgdr9R5eY3BwdhzZ7LjlxHkJFRd2imqXIMlAszKvQY=";
+  cargoHash = "sha256-FUMgG2glIdr07nBPZGhyWz8T9yWmAr9IqS730uyMJi0=";
 
   postPatch = ''
     # Workaround to build cardwire-ebpf, when RUSTC_BOOTSTRAP is set to 1
@@ -63,6 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     libxcb
+    sqlite
     udev
   ];
 

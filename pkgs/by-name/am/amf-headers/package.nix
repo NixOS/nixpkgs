@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "amf-headers";
-  version = "1.5.2";
+  version = "1.5.3";
 
   src = fetchFromGitHub {
     owner = "GPUOpen-LibrariesAndSDKs";
     repo = "AMF";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-ardO9GojOIQUnuSa2fGOCfFHI5PJYBsffCpNCh2dyRw=";
+    hash = "sha256-A2zO8XE8ndMzjSlbM1QWOvrhFOzfO6x9JTjMVtW2h/g=";
     sparseCheckout = [ "amf/public/include" ];
   };
 
@@ -20,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/include/AMF
     cp -r amf/public/include/* $out/include/AMF
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Headers for The Advanced Media Framework (AMF)";

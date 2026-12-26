@@ -4,7 +4,7 @@
   fetchFromGitHub,
 }:
 
-rustPlatform.buildRustPackage {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nss-xhosts";
   version = "0-unstable-2023-12-30";
 
@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage {
   };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   postFixup = "mv $out/lib/*.so $out/lib/libnss_xhosts.so.2";
@@ -31,5 +31,6 @@ rustPlatform.buildRustPackage {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ matthewcroughan ];
     mainProgram = "nss-xhosts";
+    platforms = lib.platforms.linux;
   };
-}
+})

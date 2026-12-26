@@ -6,18 +6,19 @@
   python3,
   fetchFromGitHub,
   nix-update-script,
+  writableTmpDirAsHomeHook,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "devpi-client";
-  version = "7.2.1";
+  version = "7.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "devpi";
     repo = "devpi";
     tag = "client-${finalAttrs.version}";
-    hash = "sha256-rAku3oHcmzFNA/MP/64382gCTgqopwjjy4S4HTEFZiY=";
+    hash = "sha256-7uYHkrACVRaSqhCflbN3TrGtAnw7ifdkiiLnuGd8bnw=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/client";
@@ -35,14 +36,15 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     devpi-common
     iniconfig
     pkginfo
-    pluggy
     platformdirs
+    pluggy
     requests
   ];
 
   nativeCheckInputs = [
     devpi-server
     git
+    writableTmpDirAsHomeHook
   ]
   ++ (with python3.pkgs; [
     mercurial
@@ -56,10 +58,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     wheel
   ]);
 
-  preCheck = ''
-    export HOME=$(mktemp -d);
-  '';
-
   pytestFlags = [
     # --fast skips tests which try to start a devpi-server improperly
     "--fast"
@@ -71,7 +69,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "devpi" ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru.skipBulkUpdate = true;
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "client-[0-9.]+"
+    ];
+  };
 
   meta = {
     description = "Client for devpi, a pypi index server and packaging meta tool";
@@ -79,6 +84,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     changelog = "https://github.com/devpi/devpi/blob/client-${finalAttrs.version}/client/CHANGELOG";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
+      confus
       lewo
       makefu
     ];

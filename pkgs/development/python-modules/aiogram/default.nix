@@ -20,22 +20,22 @@
   pytest-aiohttp,
   pytest-asyncio,
   pytest-lazy-fixture,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pytz,
   redis,
   uvloop,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "aiogram";
-  version = "3.30.0";
+  version = "3.33.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aiogram";
     repo = "aiogram";
-    tag = "v${version}";
-    hash = "sha256-Htj38Qw2G0GR2+pPCrlUgbywRJvYg1wQyNFdxY9SJQI=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-4K+RwxPR14EPvYbLLgs4wsb5/6K0ybivuO98gYLfa3c=";
   };
 
   build-system = [ hatchling ];
@@ -71,10 +71,10 @@ buildPythonPackage rec {
     pytest-aiohttp
     pytest-asyncio
     pytest-lazy-fixture
-    pytestCheckHook
+    pytest9_1CheckHook
     pytz
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
 
   pytestFlags = [
     # DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slate...
@@ -93,8 +93,8 @@ buildPythonPackage rec {
   meta = {
     description = "Modern and fully asynchronous framework for Telegram Bot API";
     homepage = "https://github.com/aiogram/aiogram";
-    changelog = "https://github.com/aiogram/aiogram/releases/tag/${src.tag}";
+    changelog = "https://github.com/aiogram/aiogram/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ sikmir ];
   };
-}
+})

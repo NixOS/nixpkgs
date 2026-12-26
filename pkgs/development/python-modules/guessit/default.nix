@@ -11,14 +11,13 @@
   python-dateutil,
   pyyaml,
   rebulk,
+  six,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "guessit";
   version = "4.4.0";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchPypi {
     pname = "guessit";
@@ -32,6 +31,7 @@ buildPythonPackage (finalAttrs: {
     rebulk
     babelfish
     python-dateutil
+    six
   ];
 
   nativeCheckInputs = [

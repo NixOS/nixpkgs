@@ -2,8 +2,10 @@
   lib,
   ocaml,
   version ?
-    if lib.versionAtLeast ocaml.version "5.2" then
-      "1.5"
+    if lib.versionAtLeast ocaml.version "5.4" then
+      "1.7"
+    else if lib.versionAtLeast ocaml.version "5.2" then
+      "1.6"
     else if lib.versionAtLeast ocaml.version "5.1" then
       "1.2"
     else
@@ -36,9 +38,13 @@ let
         minimalOCamlVersion = "5.1";
         hash = "sha256-N5LpEr2NSUuy449zCBgl5NISsZcM8sHxspZsqp/WvEA=";
       };
-      "1.5" = {
+      "1.6" = {
         minimalOCamlVersion = "5.2";
-        hash = "sha256-fXDR9fsrcZC/GrKP/+snLaUf/m1snHyU4Ehfq987P9o=";
+        hash = "sha256-wfBJhrQBCUF2SUhj3eHKmykrWf3GeanXAj5VjYD7WxU=";
+      };
+      "1.7" = {
+        minimalOCamlVersion = "5.4";
+        hash = "sha256-qXccDX9NnZ/he63T0UfJboXzRBCrJSEZreKkB6tBzLU=";
       };
     }
     ."${version}";
@@ -74,7 +80,7 @@ buildDunePackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    mdx.bin
+    mdx.out
   ];
 
   doCheck = lib.versionAtLeast ocaml.version "5.1";

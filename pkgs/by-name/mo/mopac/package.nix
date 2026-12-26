@@ -13,13 +13,13 @@ assert blas.isILP64 == lapack.isILP64;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mopac";
-  version = "23.2.5";
+  version = "23.2.6";
 
   src = fetchFromGitHub {
     owner = "openmopac";
     repo = "mopac";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-/A/JmXdTlnQjTCfuph0jth6p9TA28KQmHwmd/P2L/ao=";
+    hash = "sha256-F9EMcqeK2u7gN73HDto+ZI0ENSsmSPSZJwUzLsgzqGk=";
   };
 
   nativeBuildInputs = [
@@ -42,7 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Semiempirical quantum chemistry";
     homepage = "https://github.com/openmopac/mopac";
-    license = lib.licenses.lgpl3Plus;
+    # also mopac-makpol, mopac-param
+    mainProgram = "mopac";
+    license = lib.licenses.asl20;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       sheepforce

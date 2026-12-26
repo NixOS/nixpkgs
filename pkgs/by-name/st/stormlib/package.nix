@@ -47,8 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
   );
 
   postPatch = ''
+    # Install standard lib/ and include/ instead of a macOS .framework bundle
     substituteInPlace CMakeLists.txt \
-      --replace-fail "FRAMEWORK DESTINATION /Library/Frameworks" "FRAMEWORK DESTINATION Library/Frameworks"
+      --replace-fail "PROPERTIES FRAMEWORK true" "PROPERTIES FRAMEWORK false"
   '';
 
   meta = {
@@ -59,6 +60,5 @@ stdenv.mkDerivation (finalAttrs: {
       aanderse
     ];
     platforms = lib.platforms.all;
-    broken = stdenv.hostPlatform.isDarwin; # installation directory mismatch
   };
 })

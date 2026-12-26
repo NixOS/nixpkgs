@@ -34,8 +34,8 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git and source
   preBuild = ''
-    ldflags+=" -X ${config-module}.commit=$(cat COMMIT)"
-    ldflags+=" -X ${config-module}.date=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X ${config-module}.commit=$(cat COMMIT)")
+    ldflags+=("-X ${config-module}.date=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   ldflags = [
@@ -50,6 +50,8 @@ buildGoModule (finalAttrs: {
   '';
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Better way to clone, organize and manage multiple git repositories";

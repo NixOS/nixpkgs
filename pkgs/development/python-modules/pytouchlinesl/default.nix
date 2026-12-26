@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "pytouchlinesl";
-  version = "0.6.0";
+  version = "0.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jnsgruk";
     repo = "pytouchlinesl";
     tag = version;
-    hash = "sha256-o9/K+0ADbU9qTtjLCGM2+aBQsQDP22qdwsgimo9oKns=";
+    hash = "sha256-GN2ayyh1nTN7THd0EyBSRIZgp0XFSB365dQGfAs8cu8=";
   };
 
   build-system = [ setuptools ];

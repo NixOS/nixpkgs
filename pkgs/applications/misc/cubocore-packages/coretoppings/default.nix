@@ -6,7 +6,7 @@
   ffmpeg,
   cmake,
   ninja,
-  v4l-utils,
+  libv4l,
   grim,
   wf-recorder,
   libdbusmenu,
@@ -19,11 +19,11 @@
   bluez,
   networkmanager,
   connman,
-  redshift,
+  gammastep,
   gawk,
   polkit,
   libnotify,
-  systemd,
+  systemdLibs,
   xdg-utils,
   libcprime,
   libcsys,
@@ -45,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
     ./0001-fix-install-phase.patch
   ];
 
+  postPatch = ''
+    substituteInPlace qwikaccess/scripts/nightmode-{on,off}.sh --replace-fail redshift gammastep
+  '';
+
   nativeBuildInputs = [
     cmake
     ninja
@@ -56,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtconnectivity
     libdbusmenu
     ffmpeg
-    v4l-utils
+    libv4l
     grim
     wf-recorder
     playerctl
@@ -68,11 +72,11 @@ stdenv.mkDerivation (finalAttrs: {
     bluez
     networkmanager
     connman
-    redshift
+    gammastep
     gawk
     polkit
     libnotify
-    systemd
+    systemdLibs
     xdg-utils
     libcprime
     libcsys

@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "trimesh";
-  version = "5.0.0";
+  version = "5.2.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mikedh";
     repo = "trimesh";
     tag = finalAttrs.version;
-    hash = "sha256-jKEfsIr/aiXi4PCSLVnQKhGCjlASNc2E3C6H1oevKjQ=";
+    hash = "sha256-eqeEBnyT/lLD1yC2mO9dzbpieHtlX4L6mSE46HOEZXA=";
   };
 
   build-system = [ setuptools ];

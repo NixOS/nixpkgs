@@ -33,13 +33,13 @@ stdenv.mkDerivation (finalAttrs: {
     libpcap
   ];
 
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=cpp";
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=cpp -Wno-error=unused-but-set-variable";
 
   meta = {
     inherit (finalAttrs.src.meta) homepage;
     description = "libpcap based program for live TCP connection monitoring";
     mainProgram = "tcptrack";
-    license = lib.licenses.lgpl21;
+    license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     maintainers = [ lib.maintainers.bjornfor ];
   };

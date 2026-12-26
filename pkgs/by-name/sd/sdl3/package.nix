@@ -1,7 +1,6 @@
 {
   lib,
   stdenv,
-  config,
   alsa-lib,
   cmake,
   dbus,
@@ -40,6 +39,7 @@
   wayland-scanner,
   zenity,
   # for passthru.tests
+  freerdp,
   sdl12-compat,
   sdl2-compat,
   sdl3-image,
@@ -54,13 +54,14 @@
   libusbSupport ? stdenv.hostPlatform.isLinux,
   openglSupport ? lib.meta.availableOn stdenv.hostPlatform libGL,
   pipewireSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
-  pulseaudioSupport ?
-    config.pulseaudio or stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+  pulseaudioSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
   sndioSupport ? false,
   traySupport ? true,
   vulkanSupport ? true,
   waylandSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
   x11Support ? !stdenv.hostPlatform.isAndroid && !stdenv.hostPlatform.isWindows,
+  # to enable private/undocumented features
+  extraDefines ? { },
 }:
 
 assert lib.assertMsg (
@@ -70,7 +71,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdl3";
-  version = "3.4.14";
+  version = "3.4.22";
 
   outputs = [
     "lib"
@@ -83,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libsdl-org";
     repo = "SDL";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-HzV5Fq+PhJr/dQBCVm2WL1BdaI4GG+W+B0scttjdRuQ=";
+    hash = "sha256-v7vWXKpKV8m0hH7bZOZbFU2YA7Z9meNLlZVTI7Isyho=";
   };
 
   postPatch =
@@ -209,6 +210,10 @@ stdenv.mkDerivation (finalAttrs: {
     ))
   ];
 
+  env = lib.optionalAttrs (extraDefines != { }) {
+    NIX_CFLAGS_COMPILE = toString (lib.mapAttrsToList (n: v: "-D${n}=${toString v}") extraDefines);
+  };
+
   doCheck = true;
 
   postInstall = ''
@@ -249,6 +254,7 @@ stdenv.mkDerivation (finalAttrs: {
       // sdl2-compat.tests
       // {
         inherit
+          freerdp
           sdl12-compat
           sdl2-compat
           sdl3-image
@@ -257,6 +263,9 @@ stdenv.mkDerivation (finalAttrs: {
         pkg-config = testers.hasPkgConfigModules {
           package = finalAttrs.finalPackage;
           versionCheck = true;
+        };
+        cmake-config = testers.hasCmakeConfigModules {
+          package = finalAttrs.finalPackage;
         };
         inherit (finalAttrs.passthru) debug-text-example;
       }
@@ -272,6 +281,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Cross-platform development library";
     homepage = "https://libsdl.org";
@@ -281,5 +292,6 @@ stdenv.mkDerivation (finalAttrs: {
     teams = [ lib.teams.sdl ];
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     pkgConfigModules = [ "sdl3" ];
+    cmakeConfigModules = [ "SDL3" ];
   };
 })

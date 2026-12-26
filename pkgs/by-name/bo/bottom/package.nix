@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bottom";
-  version = "0.14.8";
+  version = "0.16.0";
 
   src = fetchFromGitHub {
     owner = "ClementTsang";
     repo = "bottom";
     tag = finalAttrs.version;
-    hash = "sha256-gKTAIbuH0sd/aia4GXfdo0+JrJA9wjgWh6WfBb4Yj9k=";
+    hash = "sha256-cYDqVHf2BjhDGnqzhDnK6gXEcNsEVih6MW0X3j832xU=";
   };
 
-  cargoHash = "sha256-LgmBzV4qSrsDBIoar1EHopTtf9wz407Kpf20Ns3f2W0=";
+  cargoHash = "sha256-Bn3l9b122R8L1Q/ygHQbU2APbDNElLmeP9tH/89TKnU=";
 
   nativeBuildInputs = [
     autoAddDriverRunpath

@@ -15,13 +15,13 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "immudb";
-  version = "1.11.1";
+  version = "1.12.5";
 
   src = fetchFromGitHub {
     owner = "codenotary";
     repo = "immudb";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S+X52zxIJj9uJhvSk0aGrEvLKKoa0BciQW5nAgPRtrc=";
+    hash = "sha256-POhyaELy1WVCATae7R9FgL8YmJK4bsBHinP83T3bdmE=";
   };
 
   postPatch = ''
@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
     go generate -mod=mod -tags webconsole ./webconsole
   '';
 
-  vendorHash = "sha256-7/TR+YjeeTQk+kY2WjYBeiP94onLJXrjJijYl5N6cPc=";
+  vendorHash = "sha256-9LQfl2sg3vSGqK9rBrD9ADgS8zOMurii3BiKMlYhMs8=";
 
   nativeBuildInputs = [ installShellFiles ];
 

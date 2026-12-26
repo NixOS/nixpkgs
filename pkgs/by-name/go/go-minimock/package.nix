@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-minimock";
-  version = "3.4.7";
+  version = "3.5.0";
 
   src = fetchFromGitHub {
     owner = "gojuno";
     repo = "minimock";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Dx4m17r7GOdiaV8DzqOXAr32dNCXJyi7gID6GHohKXk=";
+    hash = "sha256-jNdnAMbzOeMIj0phoAiManWes19p110KeUroMaUzih0=";
   };
 
   ldflags = [
@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
     "-X main.version=${finalAttrs.version}"
   ];
 
-  vendorHash = "sha256-74bmsixBO5VwLZYRXN9Fx3Mu9BbL4bSF6o0h9QaET1Y=";
+  vendorHash = "sha256-ychdyAxsfm3duPCZKEL/eTLHIsozQ1gOzKHJPh/Fvxg=";
 
   doCheck = true;
 

@@ -61,8 +61,8 @@ buildPythonPackage rec {
   '';
 
   pytestFlags = [
-    "-o python_files=*.py"
-    "-o collect_imported_tests=false"
+    "-opython_files=*.py"
+    "-ocollect_imported_tests=false"
     "cachalot/tests"
     "cachalot/admin_tests"
   ];

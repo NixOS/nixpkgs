@@ -3,6 +3,7 @@
   aiohttp,
   aiohttp-retry,
   buildPythonPackage,
+  cryptography,
   fetchFromGitHub,
   freezegun,
   ical,
@@ -23,21 +24,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyrainbird";
-  version = "6.5.0";
+  version = "6.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "allenporter";
     repo = "pyrainbird";
     tag = finalAttrs.version;
-    hash = "sha256-JPnp77NhgT878sQJ7Az58R6JnMuprr69rPiZjkh+E1I=";
+    hash = "sha256-2hXe/26IUEAqIyoSc9NUFvaorHyVoqflWX6IUQgHmQM=";
   };
 
   build-system = [ setuptools ];
-
-  pythonRelaxDeps = [
-    "aiohttp"
-  ];
 
   dependencies = [
     aiohttp
@@ -52,6 +49,7 @@ buildPythonPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
+    cryptography
     freezegun
     parameterized
     pytest-aiohttp

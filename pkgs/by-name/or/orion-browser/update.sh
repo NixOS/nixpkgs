@@ -23,6 +23,6 @@ fi
 
 zip="$tmpdir/Orion.zip"
 curl -fsSL -o "$zip" "https://cdn.kagi.com/updates/$macos_version/$version.zip"
-hash="$(nix hash file --type sha256 --sri "$zip")"
+hash="$(nix-hash --flat --sri --type sha256 "$zip")"
 
 update-source-version orion-browser "$version" "$hash"

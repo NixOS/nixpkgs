@@ -2,43 +2,41 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  aws-lc,
   rust-jemalloc-sys,
   installShellFiles,
   nix-update-script,
+  pkg-config,
   rustPlatform,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zizmor";
-  version = "1.29.0";
+  version = "1.33.1";
 
   src = fetchFromGitHub {
     owner = "zizmorcore";
     repo = "zizmor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2I4RvLsAzsq8HMCiXeG2IrZ9fRvr/VIGCw9qKQ5NHlA=";
+    hash = "sha256-3XRSwP+uuRTlJWmpf+LzpmtgxG9LlL20Q38k/uoYuv4=";
   };
 
-  cargoHash = "sha256-B8TMVvNWKdGUqXWBZ4900alkItj8tIikKFEv8cbpEVw=";
+  cargoHash = "sha256-/vECumn81Dw0R6Q7hpB44HLUHH70+MPaxb06wzMhThQ=";
 
   buildInputs = [
+    aws-lc
     rust-jemalloc-sys
   ];
 
-  nativeBuildInputs = lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+  nativeBuildInputs = [
+    pkg-config
+  ]
+  ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
     installShellFiles
   ];
 
   checkFlags = [
-    # need network
-    "--skip=audit::known_vulnerable_actions::tests::test_first_patched_version_priority"
-    "--skip=audit::known_vulnerable_actions::tests::test_fix_symbolic_ref"
-    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_action_with_subpath"
-    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_actions_checkout"
-    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_actions_setup_node"
-    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_multiple_vulnerable_actions"
-    "--skip=audit::known_vulnerable_actions::tests::test_fix_upgrade_third_party_action"
     # insta snapshot appears to depend on checkout structure
     "--skip=e2e::issue_1745"
   ];
@@ -47,6 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellCompletion --cmd zizmor \
       --bash <("$out/bin/zizmor" --completions bash) \
       --zsh <("$out/bin/zizmor" --completions zsh) \
+      --nushell <("$out/bin/zizmor" --completions nushell) \
       --fish <("$out/bin/zizmor" --completions fish)
   '';
 

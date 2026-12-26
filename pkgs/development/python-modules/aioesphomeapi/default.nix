@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  pythonOlder,
 
   # build-system
   cython,
@@ -11,6 +12,7 @@
   # dependencies
   aiohappyeyeballs,
   async-interrupt,
+  backports-zstd,
   chacha20poly1305-reuseable,
   cryptography,
   noiseprotocol,
@@ -27,20 +29,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioesphomeapi";
-  version = "45.12.0"; # must track the major version that home-assistant pins
+  version = "46.33.0"; # must track the major version that home-assistant pins
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "aioesphomeapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZpIkpRYZJjPhR23f5OkQSxIZ12a2PGw6ExtgEZ79brQ=";
+    hash = "sha256-Nm0q6WHjGSHOv5pwtjF+F9SE9jxStOwIYYck1+NxcwE=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "setuptools>=83.0.0" setuptools \
-      --replace-fail "Cython>=3.2.9" Cython
+      --replace-fail 'setuptools>=84.2.1' setuptools
   '';
 
   build-system = [
@@ -63,6 +64,9 @@ buildPythonPackage (finalAttrs: {
     tzdata
     tzlocal
     zeroconf
+  ]
+  ++ lib.optionals (pythonOlder "3.14") [
+    backports-zstd
   ];
 
   nativeCheckInputs = [

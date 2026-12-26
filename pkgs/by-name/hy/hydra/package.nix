@@ -1,104 +1,127 @@
 {
   stdenv,
   lib,
+  callPackage,
+  fetchFromGitHub,
   nixVersions,
+  nix-eval-jobs,
+  nixosTests,
   perlPackages,
+  rustPlatform,
   buildEnv,
+  unstableGitUpdater,
+
   makeWrapper,
-  unzip,
-  pkg-config,
-  libpqxx,
-  top-git,
-  mercurial,
-  darcs,
-  subversion,
-  breezy,
-  openssl,
-  bzip2,
-  libxslt,
-  perl,
-  postgresql,
-  prometheus-cpp,
-  nukeReferences,
-  git,
-  nlohmann_json,
-  openssh,
-  openldap,
-  gnused,
-  coreutils,
-  findutils,
-  gzip,
-  xz,
-  gnutar,
-  rpm,
-  dpkg,
-  cdrkit,
-  pixz,
-  boost,
   mdbook,
-  foreman,
-  python3,
-  netcat,
-  cacert,
-  glibcLocales,
   meson,
   ninja,
-  nix-eval-jobs,
-  fetchFromGitHub,
-  nixosTests,
-  unstableGitUpdater,
+  nukeReferences,
+  unzip,
+
+  perl,
+
+  gitMinimal,
 }:
 
 let
-  # Need these pins until we bump past https://github.com/NixOS/hydra/pull/1828
-  nix = nixVersions.nix_2_34;
-  nixEvalJobsVersion = "2.34.3";
-  nix-eval-jobs_2_34 =
-    (nix-eval-jobs.override {
-      nixComponents = nixVersions.nixComponents_2_34;
-    }).overrideAttrs
-      {
-        version = nixEvalJobsVersion;
-        src = fetchFromGitHub {
-          owner = "NixOS";
-          repo = "nix-eval-jobs";
-          tag = "v${nixEvalJobsVersion}";
-          hash = "sha256-YaVQAgBxWbUBFHXLBLzdUyVvuA/DDw80SEnn9iq0Veo=";
-        };
-      };
+  # Keep in sync with the nix input of https://github.com/NixOS/hydra/blob/master/flake.nix
+  nixComponents = nixVersions.nixComponents_2_36;
+
+  version = "0-unstable-2026-12-21";
+
+  src = fetchFromGitHub {
+    owner = "NixOS";
+    repo = "hydra";
+    rev = "c99e487b269b2a80888a228e0f8bf8e645f19e96";
+    hash = "sha256-71V3yll9ALOtg/WFa3YdVcPLq+uG6Q1D/Dum08Bdms4=";
+  };
+
+  # Which programs each of Hydra's programs runs, as `HYDRA_PROGRAM_<NAME>` variables.
+  hydraPrograms = callPackage ./programs.nix {
+    nix = nixComponents.nix-cli;
+    git = gitMinimal;
+  };
+
+  # Every script meson installs, except `hydra-dev-server`.
+  scripts = [
+    "hydra-backfill-ids"
+    "hydra-config"
+    "hydra-create-user"
+    "hydra-fetch-input"
+    "hydra-init"
+    "hydra-notify"
+    "hydra-prepare-declarative-jobset"
+    "hydra-s3-backup-collect-garbage"
+    "hydra-send-stats"
+    "hydra-server"
+    "hydra-update-gc-roots"
+    "nix-prefetch-bzr"
+    "nix-prefetch-git"
+    "nix-prefetch-hg"
+  ];
+
+  nix-perl = callPackage ./nix-perl.nix {
+    inherit src;
+    inherit (nixComponents) nix-store;
+  };
+
+  # The web app's static files, served under `/static`.
+  hydra-static = stdenv.mkDerivation (finalAttrs: {
+    pname = "hydra-static";
+    inherit version src;
+
+    sourceRoot = "${finalAttrs.src.name}/subprojects/hydra-static";
+
+    strictDeps = true;
+    __structuredAttrs = true;
+
+    nativeBuildInputs = [
+      meson
+      ninja
+      unzip
+    ];
+  });
 
   perlDeps = buildEnv {
     name = "hydra-perl-deps";
-    paths =
-      with perlPackages;
-      lib.closePropagation [
+    paths = lib.closePropagation (
+      [
+        gitMinimal
+        nix-perl
+      ]
+      ++ (with perlPackages; [
         AuthenSASL
+        CacheFastMmap
         CatalystActionREST
         CatalystAuthenticationStoreDBIxClass
         CatalystAuthenticationStoreLDAP
         CatalystDevel
         CatalystPluginAccessLog
         CatalystPluginAuthorizationRoles
+        CatalystPluginCache
         CatalystPluginCaptcha
         CatalystPluginPrometheusTiny
         CatalystPluginSessionStateCookie
         CatalystPluginSessionStoreFastMmap
         CatalystPluginStackTrace
-        CatalystRuntime
         CatalystTraitForRequestProxyBase
         CatalystViewDownload
         CatalystViewJSON
         CatalystViewTT
-        CatalystXScriptServerStarman
         CatalystXRoleApplicator
+        CatalystXScriptServerStarman
+        ConfigAny
+        ConfigGeneral
         CryptPassphrase
+        CryptJWT
         CryptPassphraseArgon2
         CryptRandPasswd
+        CryptURandom
+        DataDump
+        DateTime
         DBDPg
         DBDSQLite
         DBIxClassHelpers
-        DataDump
-        DateTime
         DigestSHA1
         EmailMIME
         EmailSender
@@ -122,11 +145,10 @@ let
         NumberBytesHuman
         PadWalker
         ParallelForkManager
-        PerlCriticCommunity
         PrometheusTinyShared
         ReadonlyX
-        SQLSplitStatement
         SetScalar
+        SQLSplitStatement
         Starman
         StringCompareConstantTime
         SysHostnameLong
@@ -136,108 +158,44 @@ let
         TestPostgreSQL
         TextDiff
         TextTable
-        UUID4Tiny
+        URIdb
+        UUIDURandom
+        WWWMechanize
         XMLSimple
         YAML
-        (nix.libs.nix-perl-bindings or nix.perl-bindings or null)
-        git
-      ];
+      ])
+    );
   };
-
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "hydra";
-  version = "0-unstable-2026-03-16";
+  inherit version src;
   # nixpkgs-update: no auto update
 
-  src = fetchFromGitHub {
-    owner = "NixOS";
-    repo = "hydra";
-    rev = "a40d42862da88cce78a27dd594e1484a034aac4d";
-    hash = "sha256-8pttLK/JQiUL6EXJfjBtBggiLw+769JdQGrpM7klXdg=";
-  };
+  sourceRoot = "${finalAttrs.src.name}/subprojects/hydra";
 
   outputs = [
     "out"
     "doc"
   ];
 
-  buildInputs = [
-    unzip
-    libpqxx
-    top-git
-    mercurial
-    darcs
-    subversion
-    breezy
-    openssl
-    bzip2
-    libxslt
-    nix
-    perlDeps
-    perl
-    pixz
-    boost
-    nlohmann_json
-    prometheus-cpp
-  ];
-
-  hydraPath = lib.makeBinPath (
-    [
-      subversion
-      openssh
-      nix
-      nix-eval-jobs_2_34
-      coreutils
-      findutils
-      pixz
-      gzip
-      bzip2
-      xz
-      gnutar
-      unzip
-      git
-      top-git
-      mercurial
-      darcs
-      gnused
-      breezy
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isLinux [
-      rpm
-      dpkg
-      cdrkit
-    ]
-  );
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
+    makeWrapper
+    mdbook
     meson
     ninja
-    makeWrapper
-    pkg-config
-    mdbook
     nukeReferences
+    perl
+    perlDeps
   ];
 
-  nativeCheckInputs = [
-    cacert
-    foreman
-    glibcLocales
-    python3
-    netcat
-    nix-eval-jobs_2_34
-    openldap
-    postgresql
+  buildInputs = [
+    perl
+    perlDeps
   ];
-
-  env = {
-    OPENLDAP_ROOT = openldap;
-  };
-
-  shellHook = ''
-    PATH=$(pwd)/src/script:$(pwd)/src/hydra-queue-runner:$(pwd)/src/hydra-evaluator:$PATH
-    PERL5LIB=$(pwd)/src/lib:$PERL5LIB;
-  '';
 
   mesonBuildType = "release";
 
@@ -245,31 +203,91 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs .
   '';
 
-  preCheck = ''
-    export LOGNAME=''${LOGNAME:-foo}
-    # set $HOME for bzr so it can create its trace file
-    export HOME=$(mktemp -d)
+  # Tests live in subprojects/hydra-tests and need PostgreSQL plus the Rust
+  # daemons. Covered by nixosTests.hydra instead.
+  doCheck = false;
+
+  # subprojects/hydra-manual is a separate meson project upstream.
+  postBuild = ''
+    mdbook build ../../hydra-manual -d "$NIX_BUILD_TOP/manual"
   '';
 
   postInstall = ''
-    mkdir -p $out/nix-support
-    for i in $out/bin/*; do
-        read -n 4 chars < $i
-        if [[ $chars =~ ELF ]]; then continue; fi
-        wrapProgram $i \
-            --prefix PERL5LIB ':' "$out/libexec/hydra/lib:${perlPackages.makePerlPath [ perlDeps ]}" \
-            --prefix PATH ':' $out/bin:$hydraPath \
-            --set-default HYDRA_RELEASE ${finalAttrs.version} \
-            --set HYDRA_HOME $out/libexec/hydra \
-            --set NIX_RELEASE ${nix.name or "unknown"} \
-            --set NIX_EVAL_JOBS_RELEASE ${nix-eval-jobs_2_34.name or "unknown"}
+    mkdir -p $doc/share/doc/hydra $out/nix-support
+    cp -r $NIX_BUILD_TOP/manual/. $doc/share/doc/hydra
+    echo "doc manual $doc/share/doc/hydra" >> $out/nix-support/hydra-build-products
+  ''
+  # Upstream installs the scripts unwrapped in libexec, and finds every program
+  # they run through its own `HYDRA_PROGRAM_<NAME>` variable rather than `PATH`.
+  + ''
+    for script in $out/libexec/hydra/script/*; do
+      if [[ " ${toString scripts} " != *" $(basename "$script") "* ]]; then
+        echo "$script is not wrapped, add it to \`scripts'"
+        exit 1
+      fi
     done
-  '';
 
-  doCheck = true;
+    mkdir -p $out/bin
+  ''
+  + lib.concatMapStrings (
+    script:
+    lib.escapeShellArgs (
+      [
+        "makeWrapper"
+        "${placeholder "out"}/libexec/hydra/script/${script}"
+        "${placeholder "out"}/bin/${script}"
+        "--prefix"
+        "PERL5LIB"
+        ":"
+        "${placeholder "out"}/libexec/hydra/lib:${perlPackages.makePerlPath [ perlDeps ]}"
+        "--set"
+        "HYDRA_STATIC_ROOT"
+        "${hydra-static}/share/hydra"
+        "--set-default"
+        "HYDRA_RELEASE"
+        finalAttrs.version
+        "--set"
+        "HYDRA_HOME"
+        "${placeholder "out"}/libexec/hydra"
+        "--set"
+        "NIX_RELEASE"
+        (nixComponents.nix-cli.name or "unknown")
+        "--set"
+        "NIX_EVAL_JOBS_RELEASE"
+        (nix-eval-jobs.name or "unknown")
+      ]
+      ++ lib.concatLists (
+        lib.mapAttrsToList
+          (name: value: [
+            "--set"
+            name
+            value
+          ])
+          (
+            hydraPrograms.envFor {
+              localPath = name: "${placeholder "out"}/bin/${name}";
+            } hydraPrograms.programs.${script}
+          )
+      )
+    )
+    + "\n"
+  ) scripts;
 
   passthru = {
-    inherit nix perlDeps;
+    inherit
+      hydra-static
+      hydraPrograms
+      nix-perl
+      perlDeps
+      ;
+    # Shared by the Rust components built from the same source:
+    # hydra-{ad-hoc,builder,evaluator,queue-runner,ws}
+    cargoDeps = rustPlatform.fetchCargoVendor {
+      inherit (finalAttrs) src;
+      name = "hydra-${finalAttrs.version}";
+      hash = "sha256-pF6cjyYRSD0Lzt9JnwmCwdpDqTEBPP7D4luKF80b26g=";
+    };
+    nix = nixComponents.nix-cli;
     tests = { inherit (nixosTests) hydra; };
     updateScript = unstableGitUpdater { };
   };
@@ -277,7 +295,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Nix-based continuous build system";
     homepage = "https://nixos.org/hydra";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       conni2461

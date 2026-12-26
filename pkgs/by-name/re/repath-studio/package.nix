@@ -4,6 +4,7 @@
 
   buildNpmPackage,
   fetchFromGitHub,
+  runCommand,
   pkg-config,
   electron,
   chromium,
@@ -13,35 +14,75 @@
   git,
   vips,
   python3,
+  xvfb-run,
 
   writeShellScriptBin,
+  writableTmpDirAsHomeHook,
   copyDesktopItems,
   makeDesktopItem,
   makeWrapper,
 
   nixosTests,
 }:
+let
+  jediSrc = fetchFromGitHub {
+    owner = "davidhalter";
+    repo = "jedi";
+    rev = "v0.19.2"; # updateScript
+    hash = "sha256-2nDQJS6LIaq91PG3Av85OMFfs1ZwId00K/kvog3PGXE=";
+    fetchSubmodules = true;
+  };
+
+  parsoSrc = fetchFromGitHub {
+    owner = "davidhalter";
+    repo = "parso";
+    rev = "v0.8.6"; # updateScript
+    hash = "sha256-SKXVU19zCYpPik8QF/r2J9V4+ygGiDPEc9Xv6qRb4dM=";
+  };
+
+  pyodideWheels =
+    runCommand "pyodide-wheels"
+      {
+        nativeBuildInputs = with python3.pkgs; [
+          build
+          flit-core
+          setuptools
+          wheel
+        ];
+      }
+      ''
+        mkdir -p $out
+        cp -r ${jediSrc} jedi && chmod -R u+w jedi
+        python -m build --wheel --no-isolation jedi --outdir $out
+        cp -r ${parsoSrc} parso && chmod -R u+w parso
+        python -m build --wheel --no-isolation parso --outdir $out
+      '';
+in
 buildNpmPackage (finalAttrs: {
   pname = "repath-studio";
-  version = "0.4.18";
+  version = "0.4.32";
 
   src = fetchFromGitHub {
     owner = "repath-studio";
     repo = "repath-studio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uHGF/SEbKZF6Ax1yrXYoAjXH5k6PzKF4aB85TXGJvk4=";
+    hash = "sha256-2HscbgymwiZy9EHRQSBnWZ8CEnMJFPkvWetHuzuhy4c=";
   };
 
   patches = [
+    ./0001-disable-auto-update-check.patch
     # outputHash of clojureHome changes each time `clojure` is updated
     # https://github.com/ngi-nix/ngipkgs/pull/1727#discussion_r2470180998
-    ./pin-clojure.patch
-    ./0001-disable-auto-update-check.patch
+    ./0002-pin-clojure.patch
+    # checks have become flaky in nix build sandbox, increase timeout and disable dev/shm for chrome
+    ./0003-fix-karma-sandbox.patch
+    # pyodide wheels are built locally from source
+    ./0004-use-local-pyodide-wheels.patch
   ];
 
   makeCacheWritable = true;
 
-  npmDepsHash = "sha256-LBzauu5lpyfwOpnncsjPP4NpnoKqqcvX+HbK0YWNerA=";
+  npmDepsHash = "sha256-La53wtZf5fcfdI9WjjaaGqI2vnrdcGjE4PVNjq4yG8o=";
 
   nativeBuildInputs = [
     finalAttrs.passthru.clojureWithHome
@@ -69,9 +110,9 @@ buildNpmPackage (finalAttrs: {
     substituteInPlace shadow-cljs.edn \
       --replace-fail ":shadow-git-inject/version" '"v${finalAttrs.version}"'
 
-    substituteInPlace src/renderer/shell/impl/python.cljs \
-      --replace-fail '"/pyodide/pyodide.js"' '"pyodide/pyodide.js"' \
-      --replace-fail '(js/loadPyodide)' '(js/loadPyodide #js {:indexURL "pyodide/"})'
+    mkdir -p resources/public/pyodide src/generated
+    cp ${pyodideWheels}/*.whl resources/public/pyodide/
+    chmod -R u+w resources/public/pyodide
   '';
 
   buildPhase = ''
@@ -82,6 +123,7 @@ buildNpmPackage (finalAttrs: {
     chmod -R u+w "$electron_dist"
 
     npm run build
+    rm -rf .shadow-cljs .cpcache android ios
     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
       mkdir -p build
       png2icns build/icon.icns resources/public/img/icon.png
@@ -106,13 +148,13 @@ buildNpmPackage (finalAttrs: {
           mkdir -p $out/Applications
           cp -r "dist/mac"*"/Repath Studio.app" "$out/Applications"
           makeWrapper "$out/Applications/Repath Studio.app/Contents/MacOS/Repath Studio" "$out/bin/repath-studio" \
-            --prefix PATH : ${lib.makeBinPath [ python3 ]} \
+            --prefix PATH : ${lib.makeBinPath [ python3 ]}
         ''
       else
         # bash
         ''
           mkdir -p $out/share/{repath-studio,icons/hicolor/scalable/apps}
-          cp -r dist/*-unpacked/resources/app.asar $out/share/repath-studio
+          cp -r dist/*-unpacked/resources/app.asar* $out/share/repath-studio/
           cp resources/public/img/icon.svg $out/share/icons/hicolor/scalable/apps/repath-studio.svg
 
           makeWrapper '${lib.getExe electron}' "$out/bin/repath-studio" \
@@ -127,17 +169,8 @@ buildNpmPackage (finalAttrs: {
     runHook postInstall
   '';
 
-  # chromium package not available for darwin
-  doCheck = stdenv.hostPlatform.isLinux;
-  checkPhase = lib.optionalString (stdenv.hostPlatform.isLinux) /* sh */ ''
-    runHook preCheck
-    export ELECTRON_OVERRIDE_DIST_PATH="$electron_dist"
-    export PUPPETEER_EXECUTABLE_PATH=${chromium}/bin/chromium
-    export CHROME_BIN=${chromium}/bin/chromium
-    npm run test
-    unset ELECTRON_OVERRIDE_DIST_PATH
-    runHook postCheck
-  '';
+  # heavy karma unit tests are moved to passthru.tests.unit
+  doCheck = false;
 
   desktopItems = [
     (makeDesktopItem {
@@ -173,7 +206,8 @@ buildNpmPackage (finalAttrs: {
 
         # -P       -> resolve all normal deps
         # -M:alias -> resolve extra-deps of the listed aliases
-        clojure -P -M:dev:cljs
+        clojure -P
+        clojure -M:dev
 
         runHook postBuild
       '';
@@ -211,7 +245,7 @@ buildNpmPackage (finalAttrs: {
 
       dontFixup = true;
 
-      outputHash = "sha256-0+7pPY/f7Cn+wgGZyM5gKS7g3dsL4j57oQE4GWdCpu0=";
+      outputHash = "sha256-9q9nC/13n0Sxuk4LONIFZuy9H5Axemq+rfz2+mivmJw=";
       outputHashMode = "recursive";
       outputHashAlgo = "sha256";
     };
@@ -223,7 +257,47 @@ buildNpmPackage (finalAttrs: {
     '';
 
     updateScript = ./update.sh;
-    tests = { inherit (nixosTests) repath-studio; };
+    inherit jediSrc parsoSrc;
+  }
+  # chromium is unavailable on Darwin, and firefox/electron cannot run in the macOS nix sandbox
+  // lib.optionalAttrs (lib.meta.availableOn stdenv.hostPlatform chromium) {
+    tests = {
+      inherit (nixosTests) repath-studio;
+      unit = finalAttrs.finalPackage.overrideAttrs (prev: {
+        pname = "repath-studio-tests";
+
+        nativeCheckInputs = [
+          writableTmpDirAsHomeHook
+          xvfb-run
+        ];
+
+        dontBuild = true;
+        dontInstall = true;
+        dontFixup = true;
+        doCheck = true;
+
+        checkPhase = /* sh */ ''
+          runHook preCheck
+
+          electron_dist="$(mktemp -d)"
+          cp -r ${electron.dist}/. "$electron_dist"
+          chmod -R u+w "$electron_dist"
+
+          export ELECTRON_OVERRIDE_DIST_PATH="$electron_dist"
+          export PUPPETEER_EXECUTABLE_PATH=${lib.getExe chromium}
+          export CHROME_BIN=${lib.getExe chromium}
+          npm run test
+          unset ELECTRON_OVERRIDE_DIST_PATH
+
+          mkdir -p "$out"
+          if [ -d target/junit ]; then
+            cp -r target/junit "$out/"
+          fi
+
+          runHook postCheck
+        '';
+      });
+    };
   };
 
   meta = {

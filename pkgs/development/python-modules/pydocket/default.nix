@@ -25,16 +25,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydocket";
-  version = "0.24.1";
+  version = "0.31.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "chrisguidry";
     repo = "docket";
-    tag = finalAttrs.version;
-    hash = "sha256-Z/cmxHLOjZmgugSNo/XzBa/62wmAVpYQYs0Xwtly+OI=";
+    tag = "python/v${finalAttrs.version}";
+    hash = "sha256-Fhk4AF6XnWO1iw12wcLrCEwpOiTtqn64wpQ4InzG/d4=";
   };
+
+  sourceRoot = "${finalAttrs.src.name}/python";
+
+  pythonRelaxDeps = [ "opentelemetry-api" ];
 
   build-system = [
     hatch-vcs

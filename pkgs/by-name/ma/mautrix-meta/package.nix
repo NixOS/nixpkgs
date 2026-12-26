@@ -4,19 +4,14 @@
   nix-update-script,
   lib,
   nixosTests,
-  olm,
-  # This option enables the use of an experimental pure-Go implementation of the
-  # Olm protocol instead of libolm for end-to-end encryption. Using goolm is not
-  # recommended by the mautrix developers, but they are interested in people
-  # trying it out in non-production-critical environments and reporting any
-  # issues they run into.
-  withGoolm ? false,
+  testers,
+  mautrix-meta,
 }:
 
-buildGoModule rec {
+buildGoModule (finalAttrs: {
   pname = "mautrix-meta";
-  version = "26.07";
-  tag = "v0.2607.0";
+  version = "26.12";
+  tag = "v0.2612.0";
 
   subPackages = [
     "cmd/mautrix-meta"
@@ -26,20 +21,17 @@ buildGoModule rec {
   src = fetchFromGitHub {
     owner = "mautrix";
     repo = "meta";
-    inherit tag;
-    hash = "sha256-/NwO6B3IevmkP6nOgZ+Zjg12PvY/cGmH++7pKsJjaAk=";
+    inherit (finalAttrs) tag;
+    hash = "sha256-r3kwDCEwifBGK6xSdthK3o7eTMS5OLgBqGpFvkCYWDQ=";
   };
 
-  buildInputs = lib.optional (!withGoolm) olm;
-  tags = lib.optional withGoolm "goolm";
-
-  vendorHash = "sha256-ykTk6JQ6cMBH0HYK7n1FWxhAJkD7HVKrg9HChtvuCMk=";
+  vendorHash = "sha256-4pUN3cR837PAkehP1OKivibrnfGaD3q/MG9KGgM/mPU=";
 
   ldflags = [
     "-s"
     "-w"
     "-X"
-    "main.Tag=${tag}"
+    "main.Tag=${finalAttrs.tag}"
   ];
 
   passthru = {
@@ -48,6 +40,11 @@ buildGoModule rec {
         mautrix-meta-postgres
         mautrix-meta-sqlite
         ;
+
+      version = testers.testVersion {
+        package = mautrix-meta;
+        version = "v${finalAttrs.version}";
+      };
     };
 
     updateScript = nix-update-script { };
@@ -60,7 +57,8 @@ buildGoModule rec {
     maintainers = with lib.maintainers; [
       eyjhb
       sumnerevans
+      logn
     ];
     mainProgram = "mautrix-meta";
   };
-}
+})

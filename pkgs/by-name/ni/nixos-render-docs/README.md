@@ -28,6 +28,9 @@ This allows us to catch:
 - Content that was moved from one location to another
 - Various consistency errors in the redirects mapping
 
+Additionally, we have a [CI check](../../../../ci/redirects-check.nix) that ensures no URLs are removed from the redirects files.
+As a result, external links to the Nixpkgs and NixOS manuals never break.
+
 ### Design considerations
 
 The creation, movement, and removal of every identifier is captured in the Git history.

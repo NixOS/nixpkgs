@@ -40,17 +40,21 @@ let
   ];
 
   libExt = stdenv.hostPlatform.extensions.sharedLibrary;
+
+  # Libraries that embed the configure line. Linux only has libmpi.so.12;
+  # Darwin has libmpi.12.dylib and a separate libpmpi.12.dylib.
+  libmpiPattern = if stdenv.hostPlatform.isDarwin then "lib*mpi.*${libExt}" else "libmpi${libExt}*";
 in
 
 assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
 
 stdenv.mkDerivation rec {
   pname = "mpich";
-  version = "5.0.1";
+  version = "5.0.3";
 
   src = fetchurl {
     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
-    hash = "sha256-jBgyoT3azwcWhQafX639Hyh3op4aYoZSiSxlIRsfMyc=";
+    hash = "sha256-kYI48PaDYPSxAROP6D9FiisQhRQD3kXzMLOErN/GYw0=";
   };
 
   patches = [
@@ -119,6 +123,10 @@ stdenv.mkDerivation rec {
       sed -i 's:CC="gcc":CC=${stdenv.cc}/bin/gcc:' "$dev"/bin/mpicc
       sed -i 's:CXX="g++":CXX=${stdenv.cc}/bin/g++:' "$dev"/bin/mpicxx
       sed -i 's:FC="gfortran":FC=${gfortran}/bin/gfortran:' "$dev"/bin/mpifort
+    ''
+    # Create mpi.pc symlinks
+    + ''
+      ln -s $dev/lib/pkgconfig/mpich.pc $dev/lib/pkgconfig/mpi.pc
     '';
 
   # The entire configure line is embedded into some binaries, so we can end up with cycles between
@@ -140,7 +148,7 @@ stdenv.mkDerivation rec {
       -t "''${!outputDev}" \
       -t "''${!outputDoc}" \
       -t "''${!outputMan}" \
-      $(find "$out"/lib -type f -name 'libmpi${libExt}*')
+      $(find "$out"/lib -type f -name '${libmpiPattern}')
     remove-references-to \
       -t "''${!outputDev}" \
       -t "''${!outputDoc}" \

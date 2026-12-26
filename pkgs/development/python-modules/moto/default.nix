@@ -37,14 +37,14 @@
 
 buildPythonPackage rec {
   pname = "moto";
-  version = "5.2.2";
+  version = "5.2.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "getmoto";
     repo = "moto";
     tag = version;
-    hash = "sha256-edMV/EDSVxbQfTjl81y4aM490qtt5NnHSFOvO5o015I=";
+    hash = "sha256-52nWVGRa7S07MAB3yfV4PBMXOWl3WeS0UaSRvDwzvbE=";
   };
 
   build-system = [
@@ -366,6 +366,10 @@ buildPythonPackage rec {
     # timeout precisely and that the thread handler will complete in just 0.1s
     # from the requested timeout)
     "test_start_and_fire_timer_decision"
+
+    # Timestamp granularity mismatch
+    # assert datetime.datetime(2027, 11, 5, 14, 22, 37, 218141) == datetime.datetime(2027, 11, 5, 14, 22, 37)
+    "test_create_get_schedule__with_start_date"
   ];
 
   disabledTestPaths = [

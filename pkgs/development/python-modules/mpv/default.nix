@@ -33,6 +33,10 @@ buildPythonPackage rec {
 
   buildInputs = [ mpv ];
 
+  # Most tests require Xvfb (only available on Linux); the remaining non-Xvfb tests
+  # call mpv_initialize(), which aborts in TouchBar / NSCoreUIImageRep on Darwin
+  doCheck = stdenv.hostPlatform.isLinux;
+
   nativeCheckInputs = [
     pytestCheckHook
     pyvirtualdisplay

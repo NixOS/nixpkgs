@@ -31,7 +31,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mate-panel";
-  version = "1.28.7";
+  version = "1.28.8";
   outputs = [
     "out"
     "man"
@@ -42,8 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "mate-panel";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-8GS6JY5kS2YKscItAo8dzudgkZeG51JsSBUj0EfLiZQ=";
+    hash = "sha256-ZakAtXvrlFGx0RDN/jJEknmfiq9/jedM5w+55Ae6V5c=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     autoconf-archive

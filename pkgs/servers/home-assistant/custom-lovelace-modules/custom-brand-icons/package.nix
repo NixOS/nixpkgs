@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "custom-brand-icons";
-  version = "2026.08.2";
+  version = "2026.12.2";
 
   src = fetchFromGitHub {
     owner = "elax46";
     repo = "custom-brand-icons";
     tag = finalAttrs.version;
-    hash = "sha256-2IiJTwTm7HzUl7/nic5Sask7gflNsxJRnKnlQ7stur8=";
+    hash = "sha256-h2hF+hsgKYXB7YDm//p53sK0MYirYmtbtEnHvMY1Cuo=";
   };
 
-  npmDepsHash = "sha256-+Kn2WQ1MQMKTJ0He/k9NxUpoac9sB61zWRt2wha6c7g=";
+  npmDepsHash = "sha256-26rQxTc2hxYbmvd1dGjF52RqnKNEAn+JmbIA9XJCXQY=";
 
   buildPhase = ''
     runHook preBuild
@@ -29,7 +29,7 @@ buildNpmPackage (finalAttrs: {
     runHook preInstall
 
     mkdir $out/
-    cp -v dist/custom-brand-icons.js -t $out/
+    cp -v dist/*.js -t $out/
 
     runHook postInstall
   '';
@@ -38,7 +38,7 @@ buildNpmPackage (finalAttrs: {
     description = "Custom brand icons for Home Assistant";
     homepage = "https://github.com/elax46/custom-brand-icons";
     changelog = "https://github.com/elax46/custom-brand-icons/releases/tag/${finalAttrs.src.tag}";
-    license = lib.licenses.cc-by-nc-sa-40;
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ SuperSandro2000 ];
     platforms = lib.platforms.all;
   };

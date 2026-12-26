@@ -11,6 +11,7 @@
   sqlite,
 
   openssl,
+  python3,
 
   rapidcheck,
   gtest,
@@ -41,10 +42,6 @@ mkMesonExecutable (finalAttrs: {
   mesonFlags = [
   ];
 
-  excludedTestPatterns = lib.optionals (lib.versionOlder finalAttrs.version "2.31") [
-    "nix_api_util_context.nix_store_real_path_binary_cache"
-  ];
-
   passthru = {
     tests = {
       run =
@@ -64,14 +61,14 @@ mkMesonExecutable (finalAttrs: {
             meta.broken = !stdenv.hostPlatform.emulatorAvailable buildPackages;
             nativeBuildInputs = [
               writableTmpDirAsHomeHook
+              (lib.getBin openssl)
             ]
-            ++ lib.optional (lib.versionAtLeast version "2.34pre") (lib.getBin openssl);
+            ++ lib.optional (lib.versionAtLeast version "2.37pre20261220") python3;
           }
           ''
             export _NIX_TEST_UNIT_DATA=${data + "/src/libstore-tests/data"}
             export NIX_REMOTE=$HOME/store
-            ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage} \
-              --gtest_filter=-${lib.concatStringsSep ":" finalAttrs.excludedTestPatterns}
+            ${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe finalAttrs.finalPackage}
             touch $out
           '';
     };

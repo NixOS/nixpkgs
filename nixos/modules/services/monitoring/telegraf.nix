@@ -11,6 +11,10 @@ let
   configFile = settingsFormat.generate "config.toml" cfg.extraConfig;
 in
 {
+  meta = {
+    inherit (pkgs.telegraf.meta) maintainers;
+  };
+
   ###### interface
   options = {
     services.telegraf = {
@@ -84,6 +88,7 @@ in
           User = "telegraf";
           Group = "telegraf";
           Restart = "on-failure";
+          Type = "notify";
           # for ping probes
           AmbientCapabilities = [ "CAP_NET_RAW" ];
         };

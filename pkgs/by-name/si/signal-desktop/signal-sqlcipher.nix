@@ -16,30 +16,32 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "node-sqlcipher";
-  version = "4.0.3";
+  version = "4.2.0";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "signalapp";
     repo = "node-sqlcipher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pqb/MhDZxkQDUgs/eP+cRL8b3dfN8VLJo+H8Td9mWoc=";
+    hash = "sha256-7udA5KLFX+C1J1dshYJKCatj4Akz4iexGhCeCo/+q0Y=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm; # may be different than top-level pnpm
-    fetcherVersion = 4;
-    hash = "sha256-avvXNPfN5YVqwCOU2RX8dos3LTlre1t/4COKb4zHkh4=";
+    fetcherVersion = 5;
+    hash = "sha256-xXI+QAbQlkVqSChRvfuc6a3wbwzbqEKrmYSjKh844cI=";
   };
 
   cargoRoot = "deps/extension";
   cargoDeps = rustPlatform.fetchCargoVendor {
     name = "sqlcipher-signal-exentsion";
     inherit (finalAttrs) src cargoRoot;
-    hash = "sha256-ChIzjkjIl663lNnOd5oLM1mc5CpLBZS/l82ikyXe/Ac=";
+    hash = "sha256-81IYGJ85pNcWDzbTUlq6rQPrOtetXo2Na4rMOPxoECY=";
   };
 
-  strictDeps = true;
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
@@ -77,12 +79,12 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Fast N-API-based Node.js addon wrapping sqlcipher and FTS5 segmenting APIs";
     homepage = "https://github.com/signalapp/node-sqlcipher/tree/main";
-    license = with lib.licenses; [
-      agpl3Only
-
-      # deps/sqlcipher
-      bsd3
-    ];
+    license =
+      with lib.licenses;
+      AND [
+        agpl3Only
+        bsd3 # deps/sqlcipher
+      ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })

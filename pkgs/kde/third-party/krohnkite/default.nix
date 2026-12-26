@@ -3,27 +3,24 @@
   nix-update-script,
   buildNpmPackage,
   fetchFromCodeberg,
-  nodejs_22,
   kwin,
   kpackage,
   zip,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "krohnkite";
-  version = "0.9.9.2";
+  version = "0.9.11.1";
 
   src = fetchFromCodeberg {
     owner = "anametologin";
     repo = "Krohnkite";
     rev = finalAttrs.version;
-    hash = "sha256-gulKg23BeWL270B2omRYJIuAHIsKu1cBVpimgButM9I=";
+    hash = "sha256-GvmMtsZP8DzTjXVT1H3UAqxgEhcVxtxZ5KBAuGTRJEg=";
   };
 
-  npmDepsHash = "sha256-6+meI602VKIzqunTOwNRLZOO7/LscjNm545icc2WN0c=";
+  npmDepsHash = "sha256-KurScPcdLUcNe/czL9QIxjPLmkeyHUDckHrMGDVFH1s=";
 
   dontWrapQtApps = true;
-
-  nodejs = nodejs_22;
 
   nativeBuildInputs = [
     kpackage

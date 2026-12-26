@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "std-uritemplate";
-  version = "2.0.12";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "std_uritemplate";
     inherit (finalAttrs) version;
-    hash = "sha256-wkXm2caATkNcRfqU7ko8ilfgiu60WvJhEByw1ROWRTQ=";
+    hash = "sha256-Qh3gmkKq4PcRPLBPcgpNvb8h3OPrKMxJN7DLdvHh81A=";
   };
 
   build-system = [ poetry-core ];

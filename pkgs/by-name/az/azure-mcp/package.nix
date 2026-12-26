@@ -8,23 +8,23 @@
 }:
 
 let
-  version = "3.0.0-beta.10";
+  version = "4.0.0-beta.10";
   srcs = {
     x86_64-linux = {
       url = "https://github.com/microsoft/mcp/releases/download/Azure.Mcp.Server-${version}/Azure.Mcp.Server-linux-x64-native.zip";
-      hash = "sha256-2wrpyTVunT54dYD1ascVDRTW2AN5NpoV+q3UUt5dQSg=";
+      hash = "sha256-ZzGLJ7EN/j7edXvy2mD5UKbDdBW1WAiaPkmthpE9SQU=";
     };
     aarch64-linux = {
       url = "https://github.com/microsoft/mcp/releases/download/Azure.Mcp.Server-${version}/Azure.Mcp.Server-linux-arm64.zip";
-      hash = "sha256-K1QRpj5/RzZx2mrmtnB5lGX9CoaAC+pRVGqqHtXWncY=";
+      hash = "sha256-jhkMR7SfplBVU9iUETNzf4qLivwH8IkpYkvYaI+wpIc=";
     };
     x86_64-darwin = {
       url = "https://github.com/microsoft/mcp/releases/download/Azure.Mcp.Server-${version}/Azure.Mcp.Server-osx-x64.zip";
-      hash = "sha256-ebT6sipbA7IdGx98kF/8GLpHL1fVSVqnmL4rEwsa43k=";
+      hash = "sha256-2HN/6RXoaPw6+jvQvRYLQhKkKLekchaKKzWateZnQVs=";
     };
     aarch64-darwin = {
       url = "https://github.com/microsoft/mcp/releases/download/Azure.Mcp.Server-${version}/Azure.Mcp.Server-osx-arm64.zip";
-      hash = "sha256-33rg+fnIB/VJZbVKTP7b8829BbcDnfnaYFMOyPLFzEw=";
+      hash = "sha256-DOtxfadYZt9bjayi6nBiXyoHsj30wEeNsnXNG+KcejQ=";
     };
   };
   unavailable = throw "azure-mcp package is not available for this platform.";

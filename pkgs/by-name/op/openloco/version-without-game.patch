@@ -1,0 +1,31 @@
+From 929fb58852f2ea7f4cf7b249f4cb1be10d1879cc Mon Sep 17 00:00:00 2001
+From: Rafael Ieda <git@ieda.me>
+Date: Fri, 25 Dec 2026 13:05:58 -0300
+Subject: [PATCH] Print version and help without the Locomotion game files
+
+Assisted-by: Claude Code (claude-opus-5-6)
+---
+ src/App/src/Main.cpp | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/src/App/src/Main.cpp b/src/App/src/Main.cpp
+index 618774f5..af9de8dd 100644
+--- a/src/App/src/Main.cpp
++++ b/src/App/src/Main.cpp
+@@ -296,7 +296,12 @@ namespace OpenLoco
+             Config::get().locoInstallPath = options.locomotionDataPath.value();
+         }
+         Environment::setLocale();
+-        Environment::resolvePaths();
++
++        // Help and version do not need the Locomotion game files.
++        if (options.action != CommandLineAction::help && options.action != CommandLineAction::version)
++        {
++            Environment::resolvePaths();
++        }
+ 
+         auto ret = runCommandLineOnlyCommand(options);
+         if (ret)
+-- 
+2.56.1
+

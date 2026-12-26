@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "delly";
-  version = "2.6.0";
+  version = "2.8.2";
 
   src = fetchFromGitHub {
     owner = "dellytools";
     repo = "delly";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-W7qPiwYwTv26XLlBX2ZCTu6HGZrKcb4rlY2DCllm21w=";
+    hash = "sha256-pSXTcqRbbIrvWT6pPjFtLoMP+/TqN4SJ03VEUDOpw0o=";
   };
 
   buildInputs = [

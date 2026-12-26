@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "openhue-cli";
-  version = "0.24";
+  version = "0.27";
 
   src = fetchFromGitHub {
     owner = "openhue";
     repo = "openhue-cli";
     tag = finalAttrs.version;
-    hash = "sha256-E1SKaHBWw6I8OycH+XiGvdzjYP9YHnTUCUeRC5J8+bw=";
+    hash = "sha256-/2xfkIZOTd+qN5bVan4mxpOSs1shaUjCXMFz2PSzt+I=";
     leaveDotGit = true;
     postFetch = ''
       cd "$out"
@@ -23,7 +23,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-HJ5GdCMVeO3Ve1U9j/GKmwN5VqPmeabQL9MhaSFPsSI=";
+  vendorHash = "sha256-ZpEqlWlv7jjiLIJna0p/pXFd3wjGrK0xKzDv55cPXYI=";
 
   env.CGO_ENABLED = 0;
 
@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X main.commit=$(cat COMMIT)"
+    ldflags+=("-X main.commit=$(cat COMMIT)")
   '';
 
   postInstall = ''
@@ -49,6 +49,8 @@ buildGoModule (finalAttrs: {
   versionCheckProgram = "${placeholder "out"}/bin/openhue";
   versionCheckProgramArg = "version";
   versionCheckKeepEnvironment = [ "HOME" ];
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/openhue/openhue-cli/releases/tag/${finalAttrs.version}";

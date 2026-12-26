@@ -13,18 +13,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "primer3-py";
-  version = "2.3.0";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "libnano";
     repo = "primer3-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HL/kFpz5xvFDKgef2+AI/qjs2jakl00qfPSABYMGyrI=";
+    hash = "sha256-gDsdF+/WtAUU0aexkNucADx4xODMgtaiURNP2DskiM0=";
   };
 
   postPatch = ''
-    substituteInPlace pyproject.toml --replace-fail "Cython~=3.1.0" "cython"
+    substituteInPlace pyproject.toml \
+      --replace-fail "Cython~=3.3.0" "cython"
   '';
 
   build-system = [

@@ -6,7 +6,7 @@
 
 python3.pkgs.buildPythonApplication {
   pname = "koodousfinder";
-  version = "0.1.0";
+  version = "0.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {

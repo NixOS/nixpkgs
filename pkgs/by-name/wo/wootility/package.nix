@@ -1,56 +1,108 @@
 {
+  stdenvNoCC,
   appimageTools,
   fetchurl,
   lib,
   makeWrapper,
+  _7zz,
 }:
-
 let
   pname = "wootility";
-  version = "5.4.1";
-  src = fetchurl {
-    url = "https://wootility-updates.ams3.cdn.digitaloceanspaces.com/wootility-linux/Wootility-${version}.AppImage";
-    sha256 = "sha256-QqkkfLi0teDH5E0mm4hnY42msgE/z1RV1Rl4+Tt+TaQ=";
+  version = "5.4.3";
+
+  srcs = {
+    x86_64-linux = fetchurl {
+      url = "https://wooting.io/_backend/public/wootility/download?os=linux&version=${version}";
+      hash = "sha512-lUdZPhAqk8OrwJRvYNoD0hIOuxg9a6hdVYu3CMLqEA0GmlScj6TLwDsIebcJgIQ1Ez42PfD8B9oE+2dCqnRuRg==";
+    };
+
+    aarch64-darwin = fetchurl {
+      url = "https://wooting.io/_backend/public/wootility/download?os=mac&platform=arm64&version=${version}";
+      hash = "sha512-6k3BOeKC+qDSa3wHbjEdyofYPEBWNUoNAQDScEOHto7jNPJmx+ToddekCmv5/W7BkkekqrImKUqBXz4Cfy8zBg==";
+    };
   };
-in
 
-appimageTools.wrapType2 {
-  inherit pname version src;
+  throwSys = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
+  src = srcs.${stdenvNoCC.hostPlatform.system} or throwSys;
 
-  nativeBuildInputs = [ makeWrapper ];
-
-  extraInstallCommands =
-    let
-      contents = appimageTools.extract { inherit pname version src; };
-    in
-    ''
-      wrapProgram $out/bin/wootility \
-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
-
-      install -Dm444 ${contents}/wootility.desktop -t $out/share/applications
-      install -Dm444 ${contents}/wootility.png -t $out/share/icons
-      substituteInPlace $out/share/applications/wootility.desktop \
-        --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=wootility'
-    '';
-
-  profile = ''
-    export LC_ALL=C.UTF-8
-  '';
-
-  extraPkgs =
-    pkgs: with pkgs; [
-      libxkbfile
-    ];
+  passthru.updateScript = ./update.sh;
 
   meta = {
     homepage = "https://wooting.io/wootility";
     description = "Customization and management software for Wooting keyboards";
-    platforms = lib.platforms.linux;
+    changelog = "https://wooting.io/wootility/changelogs/${version}";
+    platforms = [
+      "x86_64-linux"
+      "aarch64-darwin"
+    ];
     license = lib.licenses.unfree;
     maintainers = with lib.maintainers; [
       sodiboo
       returntoreality
+      FlorianFranzen
+      debtquity
     ];
     mainProgram = "wootility";
   };
-}
+
+  linux = appimageTools.wrapType2 (finalAttrs: {
+    inherit
+      pname
+      version
+      src
+      passthru
+      meta
+      ;
+
+    nativeBuildInputs = [ makeWrapper ];
+
+    extraInstallCommands = ''
+      wrapProgram $out/bin/wootility \
+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+
+      install -Dm444 ${finalAttrs.contents}/wootility.desktop -t $out/share/applications
+      install -Dm444 ${finalAttrs.contents}/wootility.png -t $out/share/icons
+      substituteInPlace $out/share/applications/wootility.desktop \
+        --replace-fail 'Exec=AppRun --no-sandbox' 'Exec=wootility'
+    '';
+
+    profile = ''
+      export LC_ALL=C.UTF-8
+    '';
+
+    extraPkgs =
+      pkgs: with pkgs; [
+        libxkbfile
+      ];
+
+  });
+
+  darwin = stdenvNoCC.mkDerivation {
+    inherit
+      pname
+      version
+      src
+      passthru
+      meta
+      ;
+
+    nativeBuildInputs = [
+      _7zz
+      makeWrapper
+    ];
+
+    sourceRoot = ".";
+
+    installPhase = ''
+      runHook preInstall
+
+      mkdir -p $out/Applications
+      cp -r Wootility*/*.app $out/Applications
+
+      makeWrapper "$out/Applications/Wootility.app/Contents/MacOS/Wootility" $out/bin/wootility
+
+      runHook postInstall
+    '';
+  };
+in
+if stdenvNoCC.hostPlatform.isDarwin then darwin else linux

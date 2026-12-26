@@ -8,13 +8,13 @@
   runCommandLocal,
 }:
 let
-  version = "6.10";
+  version = "6.11";
 
   src = fetchFromGitHub {
     owner = "retrospy";
     repo = "RetroSpy";
     rev = "v${version}";
-    hash = "sha256-XupMQRBhX0w6Qv7t0BPhkrjDTOm5HdpLCLSq0gbC3Mk=";
+    hash = "sha256-EXw60Q4GQ6wJr2G7vjmhwv6Fx8PoLnKlGGuogYkYZ60=";
   };
 
   executables = [
@@ -41,6 +41,15 @@ buildDotnetModule {
     copyDesktopItems
   ];
 
+  postPatch = ''
+    substituteInPlace \
+      RetroSpyX/RetroSpyX.csproj \
+      GBPemuX/GBPemuX.csproj \
+      GBPUpdaterX2/GBPUpdaterX2.csproj \
+      UsbUpdaterX2/UsbUpdaterX2.csproj \
+      --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
+  '';
+
   projectFile = [
     "RetroSpyX/RetroSpyX.csproj"
     "GBPemuX/GBPemuX.csproj"
@@ -48,8 +57,8 @@ buildDotnetModule {
     "UsbUpdaterX2/UsbUpdaterX2.csproj"
   ];
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
 
   nugetDeps = ./deps.json;
 

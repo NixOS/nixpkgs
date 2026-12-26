@@ -4,11 +4,16 @@
   fetchFromGitHub,
   meson,
   ninja,
+  pkg-config,
+  testers,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "parson";
   version = "1.5.3";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "kgabis";
@@ -20,7 +25,13 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     meson
     ninja
+    pkg-config
   ];
+
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+    versionCheck = true;
+  };
 
   meta = {
     description = "Lightweight JSON library written in C";
@@ -28,5 +39,6 @@ stdenv.mkDerivation {
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ sigmanificient ];
+    pkgConfigModules = [ "parson" ];
   };
-}
+})

@@ -8,16 +8,16 @@
 
 buildGoModule rec {
   pname = "mongodb_exporter";
-  version = "0.53.0";
+  version = "0.56.0";
 
   src = fetchFromGitHub {
     owner = "percona";
     repo = "mongodb_exporter";
     rev = "v${version}";
-    hash = "sha256-JmUWxiLKRd7ogXduCAuHCq0QayQxeoYlWXrzS/ZxWeQ=";
+    hash = "sha256-lZsEWJX3mwXSPzFeua5wUtrgR0fDvhv7/QtFosXMRKU=";
   };
 
-  vendorHash = "sha256-o4ts3K+wWCO+WnyBsN1GFiEh2MG3l3C5pMxkTvhj4hU=";
+  vendorHash = "sha256-BtTzS3YMuPJ5QE0h5bXPfgDDWUcd0rGStEz9bOHC+eE=";
 
   buildInputs = lib.optionals withGssapi [ krb5 ];
 

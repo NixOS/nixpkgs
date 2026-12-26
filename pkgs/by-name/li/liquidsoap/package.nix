@@ -2,7 +2,7 @@
   lib,
   stdenv,
   makeWrapper,
-  fetchFromGitHub,
+  fetchurl,
   which,
   pkg-config,
   libjpeg,
@@ -26,13 +26,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "liquidsoap";
-  version = "2.4.5";
+  version = "2.4.7";
 
-  src = fetchFromGitHub {
-    owner = "savonet";
-    repo = "liquidsoap";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-9H0+si3JRw+NIBMWREHm4zzm4D4Asjoi6JbsJqJEpN0=";
+  src = fetchurl {
+    url = "https://github.com/savonet/liquidsoap-release-assets/releases/download/v${finalAttrs.version}/liquidsoap-${finalAttrs.version}.tar.gz";
+    hash = "sha256-iGpf3HlrVhR6DuWAYRV30pX+axgndLG5lNgkXMwcSw4=";
   };
 
   postPatch = ''

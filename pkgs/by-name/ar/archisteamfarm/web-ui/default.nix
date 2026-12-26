@@ -7,7 +7,7 @@
 
 buildNpmPackage rec {
   pname = "asf-ui";
-  version = "5e028bc91dd3c0238b602714d96713a205600248";
+  version = "cc6521a3ac49ec35398824c56d10c69f3c5758b1";
 
   src = fetchFromGitHub {
     owner = "JustArchiNET";
@@ -15,10 +15,10 @@ buildNpmPackage rec {
     # updated by the update script
     # this is always the commit that should be used with asf-ui from the latest asf version
     rev = version;
-    hash = "sha256-HdUdSrwTXALoT7qmcAYwaeaw1POus8++TBeoqIuEMDM=";
+    hash = "sha256-0eeMXchugo6BVr+kBX6Qe5FCk3AV0J9yAlW9uKJU5wI=";
   };
 
-  npmDepsHash = "sha256-Vhs5apBz951fcvIx8J+/oShit7rD4/RB919d40cjavs=";
+  npmDepsHash = "sha256-/GS8w5oyVocJmORqItHIznl7PWx6wlpnd5NVhVBYYbo=";
 
   installPhase = ''
     runHook preInstall

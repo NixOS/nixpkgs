@@ -13,6 +13,11 @@ mkDerivation {
 
   dontBuild = true;
 
+  patchFlags = [
+    "-p1"
+    "--no-backup-if-mismatch"
+  ];
+
   patches = [
     # Use `$AR` not hardcoded `ar`
     (fetchpatch {
@@ -39,7 +44,9 @@ mkDerivation {
   '';
 
   installPhase = ''
-    cp -r share/mk $out
+    runHook preInstall
+    cp -r share/mk "$out"
+    runHook postInstall
   '';
 
   meta.platforms = lib.platforms.unix;

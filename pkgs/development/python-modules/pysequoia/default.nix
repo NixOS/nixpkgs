@@ -8,17 +8,17 @@
 
 buildPythonPackage rec {
   pname = "pysequoia";
-  version = "0.1.34";
+  version = "0.1.37";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-pUJ+fMaV1NlcpOzcBqCdeYCe/XYd1Y9XdwKa1hBbU8k=";
+    hash = "sha256-3QPv7JqwsDX109iZ8C4VkVC97hcEnuAYVljFk+id7iw=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-qEn8+CySPwAV0zqbF4ooGsaXil7g6QJew7M+fbKsRqQ=";
+    hash = "sha256-QVfA+jIu+3DnUtA0cZP6nGOFjFb7vbhHzZLcb1DGvo4=";
   };
 
   nativeBuildInputs = [

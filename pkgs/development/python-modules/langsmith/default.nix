@@ -6,55 +6,72 @@
 
   # build-system
   hatchling,
+  hatch-fancy-pypi-readme,
 
   # dependencies
-  httpx,
+  anyio,
+  distro,
+  httpx2,
   orjson,
   pydantic,
   requests,
   requests-toolbelt,
+  sniffio,
+  typing-extensions,
   uuid-utils,
   websockets,
   xxhash,
   zstandard,
 
   # tests
-  anthropic,
-  attrs,
+  cachetools,
   dataclasses-json,
   multipart,
+  openai,
   opentelemetry-sdk,
+  pyjwt,
   pytest-asyncio,
   pytest-httpx,
   pytest-socket,
   pytest-vcr,
+  pytest-xdist,
   pytestCheckHook,
+  rich,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "langsmith";
-  version = "0.8.18";
+  version = "0.18.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
-    repo = "langsmith-sdk";
+    repo = "langsmith-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YQ49pg0+RepwlEHtu8GDUpfnXQF3yFiz6ZeRcnHXSWU=";
+    hash = "sha256-ta7AE9R4owTIHjmDhFx0iGdx+0pPuFUCMFCEwvXvnh0=";
   };
 
-  sourceRoot = "${finalAttrs.src.name}/python";
+  postPatch = ''
+    sed -i -E 's/"hatchling==[^"]+"/"hatchling"/' pyproject.toml
+  '';
 
   pythonRelaxDeps = [ "orjson" ];
 
-  build-system = [ hatchling ];
+  build-system = [
+    hatchling
+    hatch-fancy-pypi-readme
+  ];
 
   dependencies = [
-    httpx
+    anyio
+    distro
+    httpx2
     orjson
     pydantic
     requests
     requests-toolbelt
+    sniffio
+    typing-extensions
     uuid-utils
     websockets
     xxhash
@@ -62,16 +79,19 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    anthropic
-    attrs
+    cachetools
     dataclasses-json
     multipart
+    openai
     opentelemetry-sdk
+    pyjwt
     pytest-asyncio
     pytest-httpx
     pytest-socket
     pytest-vcr
+    pytest-xdist
     pytestCheckHook
+    rich
   ];
 
   # evaluation and external tests require OpenAPI key
@@ -90,6 +110,16 @@ buildPythonPackage (finalAttrs: {
     "test_as_runnable_batch"
     "test_as_runnable_async"
     "test_as_runnable_async_batch"
+    "httpx_mock"
+
+    # flaky
+    "test_admission_under_concurrency_never_mixes_destinations"
+
+    # "Invalid http_client" argument
+    "test_session_write_uses_v1"
+
+    # broken with latest opentelemetry-sdk
+    "test_default_size_audio_fits_one_otlp_request"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # flaky (timing sensitive)
@@ -100,12 +130,27 @@ buildPythonPackage (finalAttrs: {
     # due to circular import
     "tests/unit_tests/test_client.py"
     "tests/unit_tests/evaluation/test_runner.py"
+    "tests/unit_tests/test_otel_exporter.py"
 
     # google-adk isn't packaged (and has an enormous number of dependencies)
     "tests/unit_tests/wrappers/test_google_adk.py"
 
     # strands-agents isn't packaged
     "tests/unit_tests/wrappers/test_strands_agents.py"
+
+    # require network access to external test servers
+    "tests/unit_tests/test_async_client.py::test_arequest_with_retries_retries_on_502"
+    "tests/unit_tests/test_async_client.py::test_async_create_feedback_retries_on_not_found"
+    "tests/unit_tests/test_async_client.py::test_create_feedback_retries_on_not_found"
+
+    # AssertionError: mocked responsed were not called
+    "tests/unit_tests/sandbox"
+
+    # fragile: fails on schema changes in anthropic api
+    "tests/unit_tests/wrappers/test_openai_agents_api.py"
+
+    # broken with latest httpx2
+    "tests/unit_tests/test_async_client.py"
   ];
 
   pythonImportsCheck = [ "langsmith" ];
@@ -114,8 +159,8 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Client library to connect to the LangSmith LLM Tracing and Evaluation Platform";
-    homepage = "https://github.com/langchain-ai/langsmith-sdk";
-    changelog = "https://github.com/langchain-ai/langsmith-sdk/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/langchain-ai/langsmith-python";
+    changelog = "https://github.com/langchain-ai/langsmith-python/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       natsukium

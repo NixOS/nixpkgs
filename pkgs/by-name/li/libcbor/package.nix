@@ -10,17 +10,18 @@
   mysql84,
   openssh,
   systemd,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcbor";
-  version = "0.14.0";
+  version = "0.14.1";
 
   src = fetchFromGitHub {
     owner = "PJK";
     repo = "libcbor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zjajNtj4jKbt3pLjfLrgtYljyMDYJtnzAC5JPdt+Wys=";
+    hash = "sha256-oGhmuKLqkdtnVFDKTUUEX0futgDHIudSQMTUXirWShY=";
   };
 
   outputs = [
@@ -58,7 +59,15 @@ stdenv.mkDerivation (finalAttrs: {
         withCryptsetup = true;
       }
     );
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/PJK/libcbor/blob/${finalAttrs.src.tag}/CHANGELOG.md";
@@ -66,5 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/PJK/libcbor";
     license = lib.licenses.mit;
     maintainers = [ ];
+    pkgConfigModules = [ "libcbor" ];
+    cmakeConfigModules = [ "libcbor" ];
   };
 })

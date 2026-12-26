@@ -6,19 +6,22 @@
   just,
   pkg-config,
   fd,
+  aws-lc,
   libqalculate,
   libxkbcommon,
+  nixosTests,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pop-launcher";
-  version = "1.2.7";
+  version = "1.12.0";
 
   src = fetchFromGitHub {
     owner = "pop-os";
     repo = "launcher";
-    tag = finalAttrs.version;
-    hash = "sha256-Db3Lj1GuhoEP2iMwgEF8HnGAUkz0IIr3ZQWmNd1EaOY=";
+    tag = "epoch-${finalAttrs.version}";
+    hash = "sha256-x1QhMVlVvGA+S4LVlk0rPYSUcXV5w3DHGu3nzFaFnfA=";
   };
 
   __structuredAttrs = true;
@@ -27,16 +30,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
     just
     pkg-config
   ];
+
   buildInputs = [
+    aws-lc
     libxkbcommon
   ];
 
-  cargoHash = "sha256-9gYfQQQd/W3QQFavbLiJVFQDs0dkZtHDm3xNXZPzhLc=";
+  cargoHash = "sha256-hNDmj31bjdz1UgUiyEzyg1yr8zVwTqtJKDEzh30I3zw=";
 
   cargoBuildFlags = [
     "--package"
     "pop-launcher-bin"
   ];
+
   cargoTestFlags = [
     "--package"
     "pop-launcher-bin"
@@ -67,6 +73,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace plugins/src/terminal/mod.rs \
         --replace-fail '/usr/bin/gnome-terminal' 'gnome-terminal'
   '';
+
+  passthru = {
+    tests = {
+      inherit (nixosTests)
+        cosmic
+        cosmic-autologin
+        cosmic-noxwayland
+        cosmic-autologin-noxwayland
+        ;
+    };
+
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--version-regex"
+        "epoch-(.*)"
+      ];
+    };
+  };
 
   meta = {
     description = "Modular IPC-based desktop launcher service";

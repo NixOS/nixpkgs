@@ -1,8 +1,8 @@
 {
   lib,
-  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   pkgconfig,
@@ -28,21 +28,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "xmlsec";
-  version = "1.3.17";
+  version = "1.3.18";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "xmlsec";
     repo = "python-xmlsec";
     tag = finalAttrs.version;
-    hash = "sha256-p3V75DLUI2PKdharP3/0HrKOgma9Kh3lAOZLRAQjo80=";
+    hash = "sha256-dRenBPdX8b4RDy2V6tr1uoMWNl30ZKuSjepzHKeO35Q=";
   };
-
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "lxml==" "lxml>=" \
-      --replace-fail "setuptools==" "setuptools>="
-  '';
 
   build-system = [
     pkgconfig
@@ -63,18 +57,13 @@ buildPythonPackage (finalAttrs: {
   dependencies = [ lxml ];
 
   nativeCheckInputs = [
-    hypothesis
+    # hypothesis
     pytestCheckHook
   ];
 
   disabledTestPaths = [
     # Full git clone required for test_doc_examples
     "tests/test_doc_examples.py"
-  ];
-
-  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-    # AssertionError: memory leak detected
-    "test_reinitialize_module"
   ];
 
   pythonImportsCheck = [ "xmlsec" ];

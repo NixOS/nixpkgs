@@ -59,8 +59,8 @@ builtins.listToAttrs (
 
       {
         pname = "G4EMLOW";
-        version = "8.8";
-        sha256 = "sha256-tgz9YxdvXRYQfiols1sjUVUDLRc110lnDKUP7eEmJM8=";
+        version = "9.0";
+        sha256 = "sha256-QT+/7ipb++PKcOWUe9s8jcldyOkOtmNr6WWINjggwx8=";
         envvar = "LE";
       }
 
@@ -73,8 +73,8 @@ builtins.listToAttrs (
 
       {
         pname = "G4RadioactiveDecay";
-        version = "6.1.2";
-        sha256 = "sha256-pA1+Prxk01VVxKSdD/HglFzWBdhDVNBTEhKTkUyuoTo=";
+        version = "6.1.4";
+        sha256 = "sha256-3rH4YDE08L0A7Pomf0ObxE3WjTloKw7bHIYMy1X+sYc=";
         envvar = "RADIOACTIVE";
       }
 

@@ -1,17 +1,18 @@
 {
   lib,
   stdenvNoCC,
-  fetchFromGitHub,
+  fetchFromForgejo,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "arashi";
   version = "25.10";
 
-  src = fetchFromGitHub {
-    owner = "0hStormy";
+  src = fetchFromForgejo {
+    domain = "git.0stormy.xyz";
+    owner = "stormy";
     repo = "Arashi";
     tag = finalAttrs.version;
-    hash = "sha256-NdsHnN3yd8i4g90BrFr6m1HGYr3WrFvULLXyY1MhOA8=";
+    hash = "sha256-Og0kO018Fk+8uBx40FRZF9B1lnAATPTKmT7A3r36GAA=";
   };
 
   installPhase = ''

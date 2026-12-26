@@ -9,13 +9,16 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libsodium";
-  version = "1.0.22-unstable-2026-07-31";
+  version = "1.0.22-unstable-2026-11-26";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jedisct1";
     repo = "libsodium";
-    rev = "701aa826b97dc84a353d70a551d49dc26da539c5";
-    hash = "sha256-vJK7nuvy22EWCdau9cn4HOvO8XDiVQXwf/zwhq9R9Jg=";
+    rev = "05de1ce8088d4281a6264800070baf4ddf17b6a4";
+    hash = "sha256-ls7hqyG5Cy4qsUZCar0Uai0HngyPTqMRA4I+zFAUbu4=";
   };
 
   outputs = [

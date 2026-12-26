@@ -6,15 +6,15 @@
   libthai,
 }:
 
-buildPecl rec {
+buildPecl (finalAttrs: {
   pname = "wikidiff2";
-  version = "1.14.1";
+  version = "1.14.3";
 
   src = fetchFromGitHub {
     owner = "wikimedia";
     repo = "mediawiki-php-wikidiff2";
-    tag = version;
-    hash = "sha256-UTOfLXv2QWdjThxfrPQDLB8Mqo4js6LzOKXePivdp9k=";
+    tag = finalAttrs.version;
+    hash = "sha256-/aZHLbTclFZ9uAzDh262nNDrivGSsA9qI1NrUGB34Qw=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -26,4 +26,4 @@ buildPecl rec {
     homepage = "https://www.mediawiki.org/wiki/Wikidiff2";
     maintainers = with lib.maintainers; [ georgyo ];
   };
-}
+})

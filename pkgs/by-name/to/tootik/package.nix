@@ -1,26 +1,26 @@
 {
   lib,
   stdenv,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   openssl,
   versionCheckHook,
   nix-update-script,
 }:
 
-buildGoModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "tootik";
-  version = "0.24.1";
+  version = "0.25.9";
 
   src = fetchFromGitHub {
     owner = "dimkr";
     repo = "tootik";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WNvoY1SHjhH6nUz3L6GZ+yS+XHmcurjl7LahKtR44d8=";
+    hash = "sha256-o4goa+CX08RA/9dnVQ2vRqDhbV2n9DKblxxKMlECWQ4=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-oNyN/az26DNYIfFvOE8zjIYqOCvo5ifndhgq1hwbHvM=";
+  vendorHash = "sha256-IclllnAtpjOLp/HYbDUfB3cbemlM6uz4ajpSgWmeU+w=";
 
   subPackages = [ "cmd/tootik" ];
 
@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
 
   tags = [ "fts5" ];
 
-  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
+  doCheck = !stdenv.hostPlatform.isDarwin;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

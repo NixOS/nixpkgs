@@ -7,17 +7,17 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "age-plugin-fido2prf";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "FiloSottile";
     repo = "typage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JGEn1xIzfLyoCWd/aRRG08Z/OoviEyZF+tGEfcj9DXw=";
+    hash = "sha256-+upzVSV4zQzYhBiMcFtPnrPNgb543m9nUNYJfkCJjec=";
   };
 
   srcRoot = "${finalAttrs.src}/fido2prf/cmd/age-plugin-fido2prf";
-  vendorHash = "sha256-XrgZBvNyVUhKJ87vfd9aZh6aW+JifJWUu/ggNQZKwo0=";
+  vendorHash = "sha256-MDfbGj+bOLgy28MZtvb+Q6shzy19K2kDE0/GSWLwDtY=";
 
   ldflags = [
     "-s"

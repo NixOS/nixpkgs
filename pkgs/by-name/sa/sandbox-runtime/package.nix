@@ -10,6 +10,7 @@
   # linux-only
   bubblewrap,
   socat,
+  pkgsStatic,
 
   versionCheckHook,
   nix-update-script,
@@ -17,27 +18,41 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "sandbox-runtime";
-  version = "0.0.74";
+  version = "0.0.84";
 
   __structuredAttrs = true;
-
-  src = fetchFromGitHub {
-    owner = "anthropic-experimental";
-    repo = "sandbox-runtime";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-TZWRIA+Ez6nBJ3fUp0Xmzh6Ce0Ls0i2tBK0t/9hnga4=";
-  };
-
-  postPatch =
-    # Fix the `--version` flag.
-    ''
-      substituteInPlace src/cli.ts \
-        --replace-fail "1.0.0" "${finalAttrs.version}"
-    '';
-
   strictDeps = true;
 
-  npmDepsHash = "sha256-C6czchG+kdb9ZQS+pRJ/ntY83vajykurfDuvRZAvmSc=";
+  src = fetchFromGitHub {
+    owner = "anthropics";
+    repo = "sandbox-runtime";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-QgUfIEF83XEmQzLOXjPwGh6T5zJj5uHG/Q3duxlFfTc=";
+  };
+
+  npmDepsHash = "sha256-iHuClEHotxIzuN1HDUExwBvonfEgpA90ocjJZNOT3wU=";
+
+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    stdenv.cc
+  ];
+
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    pkgsStatic.libseccomp
+    stdenv.cc.libc.static
+  ];
+
+  # node can't resolve .ts from .js
+  postBuild = lib.optionalString stdenv.hostPlatform.isLinux ''
+    substituteInPlace vendor/seccomp/build.ts \
+      --replace-fail \
+        "../build-common.js" \
+        "../build-common.ts" \
+      --replace-fail \
+        gcc \
+        cc
+
+    node vendor/seccomp/build.ts
+  '';
 
   postFixup =
     let
@@ -64,8 +79,8 @@ buildNpmPackage (finalAttrs: {
 
   meta = {
     description = "Lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container";
-    changelog = "https://github.com/anthropic-experimental/sandbox-runtime/releases/tag/${finalAttrs.src.tag}";
-    homepage = "https://github.com/anthropic-experimental/sandbox-runtime";
+    changelog = "https://github.com/anthropics/sandbox-runtime/releases/tag/${finalAttrs.src.tag}";
+    homepage = "https://github.com/anthropics/sandbox-runtime";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ GaetanLepage ];
     mainProgram = "srt";

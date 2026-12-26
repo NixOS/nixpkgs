@@ -91,6 +91,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cp $src/logo/gossip.png $out/logo/gossip.png
     mkdir -p $out/share/icons/hicolor/128x128/apps
     ln -s $out/logo/gossip.png $out/share/icons/hicolor/128x128/apps/gossip.png
+    install -Dm644 packaging/flatpak/com.mikedilger.gossip.metainfo.xml -t $out/share/metainfo
   '';
 
   postFixup = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
@@ -128,6 +129,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   meta = {
+    # last successful hydra build on darwin was in 2025
+    broken = stdenv.hostPlatform.isDarwin;
     description = "Desktop client for nostr, an open social media protocol";
     downloadPage = "https://github.com/mikedilger/gossip/releases/tag/${finalAttrs.version}";
     homepage = "https://github.com/mikedilger/gossip";

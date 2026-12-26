@@ -9,18 +9,17 @@
 #     source ${pkgs.zsh-command-time}/share/zsh/plugins/command-time/command-time.plugin.zsh
 #     ZSH_COMMAND_TIME_COLOR="yellow"
 #     ZSH_COMMAND_TIME_MIN_SECONDS=3
-#     ZSH_COMMAND_TIME_ECHO=1
 #   '';
 
 stdenv.mkDerivation {
-  version = "2020-11-15";
+  version = "2026-02-23";
   pname = "zsh-command-time";
 
   src = fetchFromGitHub {
     owner = "popstas";
     repo = "zsh-command-time";
-    rev = "803d26eef526bff1494d1a584e46a6e08d25d918";
-    hash = "sha256-ndHVFcz+XmUW0zwFq7pBXygdRKyPLjDZNmTelhd5bv8=";
+    rev = "f163ac1d41f8645d1d055393e52692e2ee185e5f";
+    hash = "sha256-6Dy5uCzLgBJZIepFvylPhsaK4URinAwbJW7XmSBGj7M=";
   };
 
   strictDeps = true;

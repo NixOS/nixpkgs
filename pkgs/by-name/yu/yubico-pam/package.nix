@@ -6,7 +6,7 @@
   pkg-config,
   asciidoc,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   pam,
   yubikey-personalization,
   libyubikey,
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     asciidoc
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
   ];
   buildInputs = [
     pam

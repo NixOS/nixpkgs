@@ -7,18 +7,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "zlint";
-  version = "3.7.1";
+  version = "3.7.4";
 
   src = fetchFromGitHub {
     owner = "zmap";
     repo = "zlint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HgpNa1XCAaSGfzc6rMFE4NukL+WxRYxA7il2P/5DI8Q=";
+    hash = "sha256-rnQGaEvHwTw6GZnbBn51wch5dT/YMRCGFipBbv/hmRo=";
   };
 
   modRoot = "v3";
 
-  vendorHash = "sha256-NqqW5IHo15Dv1jmYSfbPtkApYIhNoDaJTxwBGwDPDjc=";
+  vendorHash = "sha256-/N4RjiyTwi501NX/gkPevsgLc6TQoCywfyxF7wMMDuQ=";
 
   excludedPackages = [
     "cmd/genTestCerts"

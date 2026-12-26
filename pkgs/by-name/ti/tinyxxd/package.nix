@@ -8,14 +8,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tinyxxd";
-  version = "1.3.16";
+  version = "1.3.17";
 
   src = fetchFromGitHub {
     repo = "tinyxxd";
     owner = "xyproto";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-SaxjQFQ//xxRCIx4FMx1exGGOGEKN/evgABTquL92WM=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-m6YQTaEhaPzV6iAMYir/PbMGiMzCBW0helOLZL0bjqQ=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [ installShellFiles ];
 

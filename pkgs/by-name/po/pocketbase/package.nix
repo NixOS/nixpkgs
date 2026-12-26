@@ -1,22 +1,21 @@
 {
   lib,
   buildGoModule,
-  fetchFromGitHub,
+  fetchgit,
   nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "pocketbase";
-  version = "0.39.10";
+  version = "0.42.3";
 
-  src = fetchFromGitHub {
-    owner = "pocketbase";
-    repo = "pocketbase";
+  src = fetchgit {
+    url = "https://ganigeorgiev.com/git/pocketbase/pocketbase";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-NNmKH1SSXsMX3XtL/V7W3rWSpP19+HyWt8SQDgcF/6s=";
+    hash = "sha256-2JAp5SXRjQf5ERYwtKUOqVHtrwIaNu7+0TNe0PLc/TI=";
   };
 
-  vendorHash = "sha256-bumpfn1AQ51Vz8sO3RLn500l76GwV9im5VPIItf37aU=";
+  vendorHash = "sha256-kpabcSXJQTAMzGYqVrQZIlrC44WUtuoKHGnLjShkRTQ=";
 
   # This is the released subpackage from upstream repo
   subPackages = [ "examples/base" ];
@@ -38,7 +37,7 @@ buildGoModule (finalAttrs: {
 
   meta = {
     description = "Open Source realtime backend in 1 file";
-    homepage = "https://github.com/pocketbase/pocketbase";
+    homepage = "https://ganigeorgiev.com/pocketbase/pocketbase";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       thilobillerbeck

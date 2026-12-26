@@ -25,12 +25,21 @@ stdenv.mkDerivation {
     sha256 = "sha256-iIoh5odCziX1cKs5qf4hJdXpUhy9kdht0YMLLfhvKZA=";
   };
 
+  # Fix the build and run the SDL window on the main thread on macOS
+  # https://github.com/Davidebyzero/Snipes/pull/21, remove once merged
+  patches = [
+    ./fix-building-on-macos.patch
+    ./macos-main-thread.patch
+  ];
+
   postPatch = ''
     substitute config-sample.h config.h \
-      --replace SnipesConsole.ttf $out/share/snipes/SnipesConsole.ttf
+      --replace-fail SnipesConsole.ttf $out/share/snipes/SnipesConsole.ttf
   '';
 
   enableParallelBuilding = true;
+
+  makeFlags = [ "CXX=${stdenv.cc.targetPrefix}c++" ];
 
   buildInputs = [
     SDL2
@@ -55,7 +64,7 @@ stdenv.mkDerivation {
     maintainers = with lib.maintainers; [
       peterhoeg
       cybershadow
+      iedame
     ];
-    broken = stdenv.hostPlatform.isDarwin; # not supported upstream - https://github.com/Davidebyzero/Snipes/issues/8#issuecomment-433720046
   };
 }

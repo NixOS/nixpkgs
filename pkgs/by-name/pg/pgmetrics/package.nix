@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "pgmetrics";
-  version = "1.19.0";
+  version = "1.20.0";
 
   src = fetchFromGitHub {
     owner = "rapidloop";
     repo = "pgmetrics";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-PvixAR6jLhwK4nbGWEAnQkjI+JtSwX2izI7/ksi7qs8=";
+    sha256 = "sha256-dL3nGixMr72CSVdxjxwNJux7x4R9jMsF2eDJF0TicrA=";
   };
 
-  vendorHash = "sha256-LphlFl56M8G3kncnj66u1CixgBTLvDBtWqXtUjHDY14=";
+  vendorHash = "sha256-kMpnxaVUtkjQLfRjZo1UIfn8ZBlaQpgYR+OxKbNyMcM=";
 
   doCheck = false;
 

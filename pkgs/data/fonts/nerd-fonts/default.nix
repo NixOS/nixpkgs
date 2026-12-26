@@ -1,7 +1,9 @@
 {
+  config,
   lib,
   stdenvNoCC,
   fetchurl,
+  installFonts,
 }:
 
 let
@@ -49,6 +51,9 @@ let
 
       sourceRoot = ".";
 
+      nativeBuildInputs = [ installFonts ];
+      dontInstallFonts = true;
+
       installPhase =
         let
           dirName = lib.strings.concatStrings (lib.strings.splitString " " patchedName);
@@ -56,11 +61,8 @@ let
         ''
           runHook preInstall
 
-          dst_opentype=$out/share/fonts/opentype/NerdFonts/${dirName}
-          dst_truetype=$out/share/fonts/truetype/NerdFonts/${dirName}
-
-          find -name \*.otf -exec mkdir -p $dst_opentype \; -exec cp -p {} $dst_opentype \;
-          find -name \*.ttf -exec mkdir -p $dst_truetype \; -exec cp -p {} $dst_truetype \;
+          installFont otf $out/share/fonts/opentype/NerdFonts/${dirName}
+          installFont ttf $out/share/fonts/truetype/NerdFonts/${dirName}
 
           runHook postInstall
         '';
@@ -94,10 +96,15 @@ let
       };
     };
 
-  nerdFonts = lib.trivial.pipe fontsInfo [
-    (map (font: lib.nameValuePair (convertAttrName font.caskName) (makeNerdFont font)))
-    builtins.listToAttrs
-  ];
+  nerdFonts =
+    (lib.trivial.pipe fontsInfo [
+      (map (font: lib.nameValuePair (convertAttrName font.caskName) (makeNerdFont font)))
+      builtins.listToAttrs
+    ])
+    // lib.optionalAttrs config.allowAliases {
+      monaspace = lib.warnOnInstantiate "'nerd-fonts.monaspace' has been renamed to/replaced by 'nerd-fonts.monaspice'" nerdFonts.monaspice; # Added 2026-12-25
+      open-dyslexic = lib.warnOnInstantiate "'nerd-fonts.open-dyslexic' has been renamed to/replaced by 'nerd-fonts.opendyslexic'" nerdFonts.opendyslexic; # Added 2026-12-25
+    };
 in
 
 nerdFonts

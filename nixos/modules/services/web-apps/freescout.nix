@@ -339,10 +339,10 @@ in
     services.phpfpm.pools.${user} = {
       inherit phpPackage user group;
 
-      phpOptions = ''
-        display_errors = On
-        display_startup_errors = On
-      '';
+      phpOptions = {
+        display_errors = "On";
+        display_startup_errors = "On";
+      };
       settings = {
         "listen.owner" = user;
         "listen.group" = config.services.nginx.group;
@@ -470,7 +470,7 @@ in
               add_header Cache-Control "public, must-revalidate";
             '';
 
-            "~ /\\.".extraConfig = ''
+            "~ ^/\\.".extraConfig = ''
               deny all;
             '';
             "^~ /(css|js)/builds/".root = "${cachedir}/public/";

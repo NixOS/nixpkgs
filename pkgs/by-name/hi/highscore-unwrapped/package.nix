@@ -23,8 +23,9 @@
   sqlite,
   libGL,
   libepoxy,
-  libpulseaudio,
-  SDL2,
+  vulkan-headers,
+  vulkan-loader,
+  gst_all_1,
   librsvg,
   libmirage,
   feedbackd,
@@ -33,13 +34,13 @@
 
 let
   libmanette-1-alpha = libmanette.overrideAttrs (prev: {
-    version = "0.2.13-unstable-2025-10-10";
+    version = "0.2.13-unstable-2026-09-17";
     src = fetchFromGitLab {
       domain = "gitlab.gnome.org";
       owner = "GNOME";
       repo = "libmanette";
-      rev = "9b1b45e2aa3221938cd23e5f87a79b69e1996f64";
-      hash = "sha256-4Vinc3sBU2PJmOZUOrod6AJbRq6W2nNLcC//FVHGuhg=";
+      rev = "df135be41fd40d3f1cded6197eee6f52dd2779dd";
+      hash = "sha256-okkjNwvecOgg9xtJAN+CuBUtHyunhBy8v/CALQ+C/R0=";
     };
 
     buildInputs = prev.buildInputs ++ [ libadwaita ];
@@ -47,14 +48,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "highscore-unwrapped";
-  version = "0-unstable-2026-02-01";
+  version = "0-unstable-2026-12-02";
 
   src = fetchFromGitLab {
     domain = "gitlab.gnome.org";
     owner = "World";
     repo = "highscore";
-    rev = "281d8e1d7d9abaa8452b869d1d52d4a933a00d26";
-    hash = "sha256-HQD8Dge/nSvIDgiekCxHzCmRl4cO98Er8X24ZoP8OiQ=";
+    rev = "82150dac67d38ec44737d2b7e0c8353dc711469e";
+    hash = "sha256-VuCgTDbFgGhQ1mia2Rt8l8zY6tHGFaxYEv47/glDLJE=";
   };
 
   patches = [
@@ -99,8 +100,10 @@ stdenv.mkDerivation (finalAttrs: {
     sqlite
     libGL
     libepoxy
-    libpulseaudio
-    SDL2
+    vulkan-headers
+    vulkan-loader
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
     librsvg
     libmirage
     feedbackd

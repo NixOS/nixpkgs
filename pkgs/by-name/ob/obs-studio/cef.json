@@ -1,0 +1,20 @@
+{
+  "version": "7871",
+  "systems": {
+    "x86_64-linux": {
+      "name": "linux_x86_64",
+      "revision": 2,
+      "hash": "sha256-P1x0+MTEsk276f9M/3unZKpNCnISe5aXY0LkNg5DXbM="
+    },
+    "aarch64-linux": {
+      "name": "linux_aarch64",
+      "revision": 2,
+      "hash": "sha256-pvBOpaGgVV1oPy2vpmPgcEoOqVTXA97kyrX/Z7oHStA="
+    },
+    "aarch64-darwin": {
+      "name": "macos_arm64",
+      "revision": 2,
+      "hash": "sha256-8Wk+8Sso3wa72evyFcn+LYTjBmwiC5BecdwDO9W2+/w="
+    }
+  }
+}

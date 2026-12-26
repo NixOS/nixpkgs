@@ -4,7 +4,8 @@
   fetchFromGitHub,
   pkg-config,
   perl,
-  systemd,
+  systemdLibs,
+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     perl
   ];
-  buildInputs = [ systemd ];
+  buildInputs = lib.optionals systemdSupport [ systemdLibs ];
 
   makeFlags = [
     "PREFIX=$(out)"

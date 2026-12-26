@@ -18,12 +18,14 @@
   libx11,
   libxcursor,
   libxext,
+  libxkbcommon,
   libxrandr,
   libxxf86vm,
   openal,
   pciutils,
   pipewire,
   prismlauncher-unwrapped,
+  sdl3,
   stdenv,
   symlinkJoin,
   udev,
@@ -76,13 +78,25 @@ symlinkJoin {
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux kdePackages.qtwayland;
 
+  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
+
   postBuild = ''
     # Required for org.gtk.Settings.FileChooser
     gappsWrapperArgsHook
     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-
-    wrapQtAppsHook
-  '';
+  ''
+  + (
+    if stdenv.hostPlatform.isDarwin then
+      ''
+        wrapQtApp "$out/Applications/PrismLauncher.app/Contents/MacOS/prismlauncher"
+        mkdir -p "$out/bin"
+        ln -s "$out/Applications/PrismLauncher.app/Contents/MacOS/prismlauncher" "$out/bin/prismlauncher"
+      ''
+    else
+      ''
+        wrapQtAppsHook
+      ''
+  );
 
   qtWrapperArgs =
     let
@@ -91,6 +105,7 @@ symlinkJoin {
         ## native versions
         glfw3-minecraft
         openal
+        sdl3
 
         ## openal
         alsa-lib
@@ -107,6 +122,7 @@ symlinkJoin {
         libxxf86vm
         wayland
         libdecor
+        libxkbcommon
 
         udev # oshi
 
@@ -125,12 +141,24 @@ symlinkJoin {
 
     in
     [
-      "--set NIX_LAUNCHER_WRAPPER ${placeholder "out"}/bin/prismlauncher"
-      "--prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks}"
+      "--set"
+      "NIX_LAUNCHER_WRAPPER"
+      "${placeholder "out"}/bin/prismlauncher"
+
+      "--prefix"
+      "PRISMLAUNCHER_JAVA_PATHS"
+      ":"
+      (lib.makeSearchPath "bin/java" jdks)
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
-      "--set LD_LIBRARY_PATH ${addDriverRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}"
-      "--prefix PATH : ${lib.makeBinPath runtimePrograms}"
+      "--set"
+      "LD_LIBRARY_PATH"
+      "${addDriverRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}"
+
+      "--prefix"
+      "PATH"
+      ":"
+      (lib.makeBinPath runtimePrograms)
     ];
 
   meta = {
@@ -144,5 +172,7 @@ symlinkJoin {
       mainProgram
       platforms
       ;
+    mainDarwinApp = "PrismLauncher.app";
+    identifiers = { inherit (prismlauncher'.meta.identifiers) cpeParts; };
   };
 }

@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  flit-core,
+  flit-core_3,
   iocapture,
   mock,
   pytestCheckHook,
@@ -26,7 +26,7 @@ buildPythonPackage rec {
     ./pr240-699568ad-06-01-2025-test_integration.patch
   ];
 
-  nativeBuildInputs = [ flit-core ];
+  nativeBuildInputs = [ flit-core_3 ];
 
   nativeCheckInputs = [
     iocapture
@@ -37,7 +37,7 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "argh" ];
 
   meta = {
-    changelog = "https://github.com/neithere/argh/blob/v${version}/CHANGES";
+    changelog = "https://github.com/neithere/argh/blob/v${version}/CHANGELOG.rst";
     homepage = "https://github.com/neithere/argh";
     description = "Unobtrusive argparse wrapper with natural syntax";
     license = lib.licenses.lgpl3Plus;

@@ -31,6 +31,7 @@
   fontconfig,
   imagemagick,
   libdbusmenu,
+  libpulseaudio,
   glib,
   wayland,
   libglvnd,
@@ -75,6 +76,11 @@
   tests,
 
   extraNativeBuildInputs ? [ ],
+
+  extraPostPatch ? "",
+
+  # Extra makeWrapper arguments, appended to gappsWrapperArgs (Linux only)
+  extraWrapperArgs ? [ ],
 
   # Customize FHS environment
   # Function that takes default buildFHSEnv arguments and returns modified arguments
@@ -179,6 +185,22 @@ stdenv.mkDerivation (
         customizedArgs = customizeFHSEnv defaultArgs;
       in
       buildFHSEnv customizedArgs;
+
+    # see https://www.npmjs.com/package/@vscode/ripgrep-universal?activeTab=code
+    targetSystem =
+      {
+        aarch64-darwin = "darwin-arm64";
+        armv7l-linux = "linux-arm";
+        aarch64-linux = "linux-arm64";
+        i686-linux = "linux-ia32";
+        loongarch64-linux = "linux-loong64";
+        powerpc64-linux = "linux-ppc64";
+        riscv64-linux = "linux-riscv64";
+        s390x-linux = "linux-s390x";
+        x86_64-linux = "linux-x64";
+      }
+      .${stdenv.hostPlatform.system}
+        or (throw "Unknown system for ripgrep-universal: ${stdenv.hostPlatform.system}");
   in
   {
     inherit
@@ -280,6 +302,11 @@ stdenv.mkDerivation (
       libjpeg8.out
       pipewire
       libei
+    ]
+    # electron-loong64 currently uses link_pulseaudio = true,
+    # which adds a DT_NEEDED entry for libpulse.so.0
+    ++ lib.optionals stdenv.hostPlatform.isLoongArch64 [
+      libpulseaudio
     ];
 
     runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
@@ -288,6 +315,9 @@ stdenv.mkDerivation (
       libdbusmenu
       wayland
       libsecret
+      # dlopen()ed by Chromium; without it audio falls back to ALSA and
+      # accessibility signal sounds stay silent on PipeWire/PulseAudio setups
+      libpulseaudio
     ];
 
     nativeBuildInputs = [
@@ -396,6 +426,7 @@ stdenv.mkDerivation (
         }
         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true --wayland-text-input-version=3}}"
         --append-flags ${lib.escapeShellArg commandLineArgs}
+        ${lib.escapeShellArgs extraWrapperArgs}
       )
     '';
 
@@ -414,6 +445,13 @@ stdenv.mkDerivation (
           packed="resources/app/node_modules.asar"
           unpacked="resources/app/node_modules"
           asar extract "$packed" "$unpacked"
+
+          # FIXME: drop this when `asar extract` preserves the mode of unpacked files in
+          # the archives Microsoft ships, fixes https://github.com/NixOS/nixpkgs/issues/573021
+          if [ -d "$packed.unpacked" ]; then
+            cp -a "$packed.unpacked/." "$unpacked/"
+          fi
+
           substituteInPlace $unpacked/@vscode/sudo-prompt/index.js \
             --replace-fail "/usr/bin/pkexec" "/run/wrappers/bin/pkexec" \
             --replace-fail "/bin/bash" "${bash}/bin/bash"
@@ -425,6 +463,12 @@ stdenv.mkDerivation (
         # see https://github.com/NixOS/nixpkgs/issues/152939 for full log
         + ''
           ln -rs "$unpacked" "$packed"
+        ''
+        # Some resources, such as Tree-Sitter WASM, are loaded directly from this directory.
+        # Keep it available without duplicating the extracted files.
+        + ''
+          rm -rf "resources/app/node_modules.asar.unpacked"
+          ln -rs "$unpacked" "resources/app/node_modules.asar.unpacked"
         ''
       )
       + (
@@ -442,25 +486,9 @@ stdenv.mkDerivation (
             else
               "resources/app/node_modules";
 
-          # see https://www.npmjs.com/package/@vscode/ripgrep-universal?activeTab=code
-          ripgrepSystem =
-            {
-              aarch64-darwin = "darwin-arm64";
-              armv7l-linux = "linux-arm";
-              aarch64-linux = "linux-arm64";
-              i686-linux = "linux-ia32";
-              loongarch64-linux = "linux-loong64";
-              powerpc64-linux = "linux-ppc64";
-              riscv64-linux = "linux-riscv64";
-              s390x-linux = "linux-s390x";
-              x86_64-linux = "linux-x64";
-            }
-            .${stdenv.hostPlatform.system}
-              or (throw "Unknown system for ripgrep-universal: ${stdenv.hostPlatform.system}");
-
           ripgrepPath =
             if lib.versionAtLeast vscodeVersion "1.122.0" then
-              "@vscode/ripgrep-universal/bin/${ripgrepSystem}/rg"
+              "@vscode/ripgrep-universal/bin/${targetSystem}/rg"
             else
               "@vscode/ripgrep/bin/rg";
 
@@ -475,7 +503,8 @@ stdenv.mkDerivation (
           ''
             chmod +x ${vscodeRipgrep}
           ''
-      );
+      )
+      + extraPostPatch;
 
     postFixup = lib.optionalString stdenv.hostPlatform.isLinux (
       ''
@@ -485,6 +514,22 @@ stdenv.mkDerivation (
           --add-needed ${libglvnd}/lib/libEGL.so.1 \
           $out/lib/${libraryName}/${executableName}
       ''
+      + (
+        if lib.versionAtLeast vscodeVersion "1.148.0" then
+          ''
+            patchelf \
+              --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
+              $out/lib/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
+          ''
+        else if lib.versionAtLeast vscodeVersion "1.146.0" then
+          ''
+            patchelf \
+              --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
+              $out/lib/vscode/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
+          ''
+        else
+          ""
+      )
       # restore original vsce-sign, which has integrity checks
       + (lib.optionalString hasVsceSign ''
         cp -r ./resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign "$out/lib/vscode/resources/app/node_modules/@vscode/vsce-sign/bin/vsce-sign"

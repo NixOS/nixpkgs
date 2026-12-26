@@ -1,24 +1,24 @@
 {
   lib,
-  buildGo126Module,
+  buildGoModule,
   fetchFromGitHub,
   installShellFiles,
   nixosTests,
   nix-update-script,
 }:
 
-buildGo126Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "miniflux";
-  version = "2.3.3";
+  version = "2.3.7";
 
   src = fetchFromGitHub {
     owner = "miniflux";
     repo = "v2";
     tag = finalAttrs.version;
-    hash = "sha256-zJ8ir6t3J65RTNi7XtTsbuG3VQId3xvEhLP6Cgn0+xg=";
+    hash = "sha256-7ef7AH203X4I8xB0pT20PXU0uxKYvc9BNshK8zwZDxQ=";
   };
 
-  vendorHash = "sha256-+5vpLTpShQegLzFzAl7H86i71G+PXP66w9mIr440+oA=";
+  vendorHash = "sha256-iTgz/5qrfiXUuJ45iRAEnD/Cnii5D+1uGT4fJqham4w=";
 
   nativeBuildInputs = [ installShellFiles ];
 

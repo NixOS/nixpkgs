@@ -10,29 +10,25 @@
   libcosmicAppHook,
   just,
   pkg-config,
-  alsa-lib,
-  ffmpeg,
   glib,
   gst_all_1,
-  libglvnd,
-  libgbm,
   nix-update-script,
   nixosTests,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cosmic-player";
-  version = "1.6.0";
+  version = "1.12.0";
 
   # nixpkgs-update: no auto update
   src = fetchFromGitHub {
     owner = "pop-os";
     repo = "cosmic-player";
     tag = "epoch-${finalAttrs.version}";
-    hash = "sha256-OqfebgO4X2/5fyK/Z68t+4NAbfOZ4gENsUe01dAXGg8=";
+    hash = "sha256-q3PD2olWNxhhYmPH80JMKq9QNuayPWj+9Z0S5hQTq/U=";
   };
 
-  cargoHash = "sha256-CuGCbOPERv12INmZsc83OSdqt9w4ACj7Va5kOk8YyNY=";
+  cargoHash = "sha256-vVp+bSHcdTqmvPDDM1/Zt5UEGsnWz+DrNBimLK/Jpnw=";
 
   separateDebugInfo = true;
   __structuredAttrs = true;
@@ -43,19 +39,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     just
     pkg-config
     libcosmicAppHook
-    rustPlatform.bindgenHook
   ];
 
   buildInputs = [
-    alsa-lib
-    ffmpeg
     glib
     gst_all_1.gstreamer
     gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-good
     gst_all_1.gst-plugins-bad
-    libgbm
-    libglvnd
   ];
 
   dontUseJustBuild = true;

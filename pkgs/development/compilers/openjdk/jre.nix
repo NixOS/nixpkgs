@@ -11,6 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "${jdk.pname}-minimal-jre";
   version = jdk.version;
 
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ jdkOnBuild ];
   buildInputs = [ jdk ];
   strictDeps = true;

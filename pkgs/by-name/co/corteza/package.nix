@@ -4,29 +4,18 @@
   buildGoModule,
   callPackage,
   fetchFromGitHub,
-  fetchpatch,
-  applyPatches,
   lib,
   nixosTests,
   stdenvNoCC,
 }:
 
 let
-  version = "2024.9.9";
-  src = applyPatches {
-    src = fetchFromGitHub {
-      owner = "cortezaproject";
-      repo = "corteza";
-      tag = version;
-      hash = "sha256-r6/z5yplkT2d1iEhA4S29C1LcbdEJQiOWr0JRP5Pvb0=";
-    };
-    patches = [
-      # CVE-2026-6093
-      (fetchpatch {
-        url = "https://github.com/cortezaproject/corteza/commit/64b58b9d7324e77248bacd183fb994ff338091ec.patch";
-        hash = "sha256-0Ume1zkksS3kwf6QS6T5lDXklAboZVlTt5ZJReqwu3w=";
-      })
-    ];
+  version = "2026.9.0";
+  src = fetchFromGitHub {
+    owner = "cortezaproject";
+    repo = "corteza";
+    tag = version;
+    hash = "sha256-v5OZ2gW8Yqq317AdTPgh3vcpLxMB8U+NQ6OYv1CPdVI=";
   };
   meta = {
     description = "Low-code platform";
@@ -58,28 +47,27 @@ let
     };
 
   webApps = lib.mapAttrs mkWebApp {
-    admin = "sha256-fen4KxPbYpH0ikWco1w3Zr+4WeghFITdmsOqHMGa3gA=";
-    compose = "sha256-UHhyzCeSWTROgzULYkDKN/2hgZ25aDZ7roHTLkt466o=";
-    discovery = "sha256-GHmALrqLTBie0VTDmZz4zJ9Ls2JYsfV0A3VkRwCKSuQ=";
-    one = "sha256-GHCtouGYrFgghWlBVbF5rD9cXrAfleVVxVqZtuLOSr0=";
-    privacy = "sha256-PlmeAJZY/S+osdM650tpJI3XSOanc80WYuMQ6jsiJwQ=";
-    reporter = "sha256-4O6FEF7Ol4V0FxznKGISaIA0w68XL0E3HvQ8bbt2klE=";
-    workflow = "sha256-2vyx3lCxICtVlRFLPkpy0fzXZ9W4li9ESm9sJzInc8g=";
+    admin = "sha256-8ZVTNwpAAFaAZcreTdGJE94fP6ZLfsbMhUjKeOBGhrI=";
+    compose = "sha256-ETIE5REdE32HQ8MVey4HSbAuswb0dkX0iw3LM5EJb6Y=";
+    discovery = "sha256-lZBoTC0d9zj/Kcy4gNdDZQHGIqN0PmaAwj2Z0OXrVUI=";
+    one = "sha256-URbxBXQelvXwuZV1Nj9r3fPgH9+I6kbmpVPLvyC3DVQ=";
+    privacy = "sha256-wtr+yEGQ8MEuD5fDHT3sefKCVX5fS/KZpTnGaV4w0nA=";
+    reporter = "sha256-OZgbTYMbe+H5Y6IT/wjpSqlNmBYggGkoYd9kCEre9pA=";
+    workflow = "sha256-VHjAuZlpHOcttW1MgrcWYnfPR8V43jbMKfRFip7IjME=";
   };
 
   server-webconsole = callPackage ./buildYarnDistOnly.nix {
     inherit version src meta;
     pname = "corteza-server-webconsole";
     sourceDir = "server/webconsole";
-    yarnLock = ./server-webconsole-yarn.lock;
-    hash = "sha256-GMXrQtplreg/3bWfRwQQwDNiHQNl6YHF5nhmFNCYsiM=";
+    hash = "sha256-WhhPMsQmsUpNIbFPkM2wU7pIYNTfwzrSuZDQYFVZArQ=";
   };
 
   corteza-locale = fetchFromGitHub {
     owner = "cortezaproject";
     repo = "corteza-locale";
-    rev = "57b1f2403207c44055ebce19d95cedd5573f39df";
-    sha256 = "sha256-j+mfWG6tED8AACkUcRWpol2G05qknTxp8b+kwu7c2NA=";
+    rev = "1e859351bbf78c9052de64bccd06f6c8c237aac5";
+    hash = "sha256-BUH+R686plBkhR7VVb/oWXNHKaVwwUDq+a7FaHYoKWE=";
   };
 
   corteza-webapp = stdenvNoCC.mkDerivation (finalAttrs: {

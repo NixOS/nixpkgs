@@ -3,53 +3,45 @@
   stdenv,
   coreutils,
   fetchFromGitHub,
+  fetchpatch,
   fetchPypi,
   python3,
-  par2cmdline-turbo,
   unzip,
   unrar,
-  p7zip,
+  _7zz,
   util-linux,
   makeWrapper,
   nixosTests,
 }:
 
 let
-  sabctoolsVersion = "9.6.3";
-  sabctoolsHash = "sha256-+qzSDV7JER45yBMmyh5Jor4rJLlcE8KPguPnrBmMkSk=";
+  sabctoolsVersion = "10.5.0";
+  sabctoolsHash = "sha256-9j0+kY8Quz+4A+e4naw+Srh+KNbVGid4hrCov8M/msE=";
 
   pythonEnv = python3.withPackages (
     ps: with ps; [
       apprise
       babelfish
       cffi
-      chardet
-      cheroot
-      cherrypy
       configobj
       cryptography
       ct3
       feedparser
       guessit
       hachoir
-      jaraco-classes
-      jaraco-collections
-      jaraco-context
-      jaraco-functools
-      jaraco-text
+      httptools
+      itsdangerous
       more-itertools
       notify2
-      orjson
-      portend
       puremagic
       pycparser
       pysocks
       python-dateutil
-      pytz
+      python-multipart
       rarfile
       rebulk
       # sabnzbd requires a specific version of sabctools
-      (sabctools.overridePythonAttrs (old: {
+      (sabctools.overridePythonAttrs (_: {
         version = sabctoolsVersion;
         src = fetchPypi {
           pname = "sabctools";
@@ -57,32 +49,37 @@ let
           hash = sabctoolsHash;
         };
       }))
-      sabyenc3
-      sgmllib3k
       six
-      tempora
-      zc-lockfile
+      starlette
+      uvicorn
     ]
   );
   path = lib.makeBinPath [
     coreutils
-    par2cmdline-turbo
     unrar
     unzip
-    p7zip
+    _7zz
     util-linux
   ];
 in
 stdenv.mkDerivation rec {
-  version = "5.1.2";
+  version = "5.2.0";
   pname = "sabnzbd";
 
   src = fetchFromGitHub {
     owner = "sabnzbd";
     repo = "sabnzbd";
     rev = version;
-    hash = "sha256-7U9SbvA3AGQmx99ayiBrPxx4HrCpKCSc6Qz/zpPFd0E=";
+    hash = "sha256-sxVKMXoNXziylItl9kJ5aTveZbe6LjFs/62Y4N1ZEtY=";
   };
+
+  patches = [
+    # https://github.com/sabnzbd/sabnzbd/security/advisories/GHSA-xjqv-pjjv-q6xg
+    (fetchpatch {
+      url = "https://github.com/sabnzbd/sabnzbd/commit/d3c7434aebb7585b5639d5573326b4da4e8bc93a.patch";
+      hash = "sha256-DGIOVbvfSq6AlHnFcC9Jb4NA+nAQ/BuOLGPEtZCzPWI=";
+    })
+  ];
 
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [ pythonEnv ];
@@ -111,8 +108,8 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
+      booxter
       jojosch
-      adamcstephens
     ];
     mainProgram = "sabnzbd";
   };

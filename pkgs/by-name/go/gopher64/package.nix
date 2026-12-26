@@ -1,37 +1,31 @@
 {
   lib,
-  clangStdenv,
-  linkFarm,
-  llvmPackages,
+  stdenv,
   fetchFromGitHub,
-  fetchgit,
-  runCommand,
   rustPlatform,
 
   # nativeBuildInputs
   cargo-bundle,
   cctools,
-  gn,
-  ninja,
   pkg-config,
-  python3,
 
   # buildInputs
+  aws-lc,
   fontconfig,
+  libx11,
+  libxkbcommon,
   moltenvk,
   sdl3,
   sdl3-ttf,
+  vulkan-loader,
   zstd,
 
   # nativeInstallCheckInputs
   versionCheckHook,
 }:
-let
-  stdenv = clangStdenv;
-in
-rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gopher64";
-  version = "1.1.20";
+  version = "1.2.6";
 
   __structuredAttrs = true;
 
@@ -40,21 +34,20 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
     repo = "gopher64";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-gss0ZGTptk5O67SS+r3i3Caf9I7GQxP0RlHx7GfBihw=";
+    hash = "sha256-kmDygukcMvwtjTmd6hC+hHASJ0rnagzl+6IMFjGzMH8=";
   };
 
   cargoPatches = [
-    # upstream rebuilds SDL3 from source
-    # this patch makes it use the SDL3 library provided by nixpkgs
+    # upstream builds SDL3 from source or uses a prebuilt binary
+    # this patch makes the package use the SDL3 dynamic library provided by nixpkgs
     ./use-sdl3-via-pkg-config.patch
 
     ./no-lto.patch
     ./no-git-describe.patch
-    ./volk-linking-order.patch
     ./no-homebrew.patch
   ];
 
-  cargoHash = "sha256-rmt2b8lk/9ts8v33yguuSFcbFvUX00icg1onmhCbDTQ=";
+  cargoHash = "sha256-8lZYWUlwbmcT1vovE2+duEagmMVVfp9bOo6WAjrxRGg=";
 
   # don't use lld on aarch64-linux
   postPatch = ''
@@ -63,42 +56,13 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
   '';
 
   env = {
-    # See pkgs/by-name/ne/neovide/package.nix
-    SKIA_SOURCE_DIR =
-      let
-        repo = fetchFromGitHub {
-          owner = "rust-skia";
-          repo = "skia";
-          # see rust-skia:skia-bindings/Cargo.toml#package.metadata skia
-          tag = "m142-0.89.1";
-          hash = "sha256-J7mBQ124/dODxX6MsuMW1NHizCMATAqdSzwxpP2afgk=";
-        };
-        # The externals for skia are taken from skia/DEPS
-        externals = linkFarm "skia-externals" (
-          lib.mapAttrsToList (name: value: {
-            inherit name;
-            path = fetchgit value;
-          }) (lib.importJSON ./skia-externals.json)
-        );
-      in
-      runCommand "source" { } ''
-        cp -R ${repo} $out
-        chmod -R +w $out
-        ln -s ${externals} $out/third_party/externals
-      '';
-
-    SKIA_GN_COMMAND = lib.getExe gn;
-    SKIA_NINJA_COMMAND = lib.getExe ninja;
-
     ZSTD_SYS_USE_PKG_CONFIG = true;
-
-    LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
     GIT_DESCRIBE = finalAttrs.version;
   };
 
   nativeBuildInputs = [
     pkg-config
-    python3
+    rustPlatform.bindgenHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     cargo-bundle
@@ -106,6 +70,7 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     fontconfig
     sdl3
     sdl3-ttf
@@ -123,7 +88,7 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
     mv $release_target/gopher64 target/release/gopher64
 
     export CARGO_BUNDLE_SKIP_BUILD=true
-    app_path=$(cargo bundle --release | xargs)
+    app_path=$(cargo bundle --release --format osx | xargs)
 
     mkdir -p $out/Applications $out/bin
     mv $app_path $out/Applications/
@@ -133,10 +98,21 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
     runHook postInstall
   '';
 
-  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    install_name_tool $out/Applications/Gopher64.app/Contents/MacOS/gopher64 \
-      -add_rpath "${lib.makeLibraryPath [ moltenvk ]}"
-  '';
+  postFixup =
+    lib.optionalString stdenv.hostPlatform.isLinux ''
+      patchelf "$out/bin/gopher64" \
+        --add-rpath "${
+          lib.makeLibraryPath [
+            libx11
+            libxkbcommon
+            vulkan-loader
+          ]
+        }"
+    ''
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+      install_name_tool $out/Applications/Gopher64.app/Contents/MacOS/gopher64 \
+        -add_rpath "${lib.makeLibraryPath [ moltenvk ]}"
+    '';
 
   # Error: Os { code: 1, kind: PermissionDenied, message: "Operation not permitted" }
   doInstallCheck = !stdenv.hostPlatform.isDarwin;

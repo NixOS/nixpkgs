@@ -13,12 +13,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "htmldoc";
-  version = "1.9.23";
+  version = "1.9.25";
   src = fetchFromGitHub {
     owner = "michaelrsweet";
     repo = "htmldoc";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-GUJ5qNqNfjkzZMNGMj/w53wso6X1WOooJNE6drKqHks=";
+    hash = "sha256-6WV9vJuF2lYy66RbPJT4WaAy8j7H/OHPbg2w9cnLwo8=";
   };
 
   nativeBuildInputs = [ pkg-config ];

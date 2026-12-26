@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication {
   pname = "renode-dts2repl";
-  version = "0-unstable-2026-08-24";
+  version = "0-unstable-2026-12-22";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "antmicro";
     repo = "dts2repl";
-    rev = "cf9df05f6f0435e4ee94bd898de1e6797bf57328";
-    hash = "sha256-slLNTLy++B7ChKUBAl3AUyQ+ZrTi4QcdBI2DEPqNJC4=";
+    rev = "efa56e23a1d09e6c892666f7500dbbe94b90b4ec";
+    hash = "sha256-HyECVpwGv1u6tinUNCOz4lOiTMsFyFaptWDLsVyxHZw=";
   };
 
   nativeBuildInputs = [
@@ -23,6 +23,8 @@ python3.pkgs.buildPythonApplication {
   ];
 
   pythonImportsCheck = [ "dts2repl" ];
+
+  dontCheckPythonMetadata = true;
 
   passthru.updateScript = unstableGitUpdater { };
 

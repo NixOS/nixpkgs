@@ -25,26 +25,21 @@
   pytest-xdist,
   pytestCheckHook,
   scikit-learn,
+  tensorflow,
   tensorflow-probability,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "numpyro";
-  version = "0.21.0";
+  version = "0.23.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pyro-ppl";
     repo = "numpyro";
     tag = finalAttrs.version;
-    hash = "sha256-4NA1m2N0AZy3ausAZc6+PPw175joGC7WwfZr0Ri0uK8=";
+    hash = "sha256-VAs38WrRnyRAziWruq7YkMB6JzMX9NXXARW+iMeo3ZA=";
   };
-
-  patches = [
-    # Account for jax 0.11 hoisting tracing-time constants into `jaxpr.invars`
-    ./jax-0.11-provenance-consts.patch
-  ];
 
   build-system = [ setuptools ];
 
@@ -67,6 +62,9 @@ buildPythonPackage (finalAttrs: {
     pytest-xdist
     pytestCheckHook
     scikit-learn
+  ]
+  # tensorflow (required by tensorflow-probability) is not available for all python versions
+  ++ lib.optionals tensorflow.meta.available [
     tensorflow-probability
   ];
 
@@ -87,30 +85,11 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTests = [
-    # Failing with jax>=0.9.0
-    # TypeError: Error interpreting argument to closed_call as a JAX value
-    "test_provenance_call"
-    "test_provenance_closed_call"
-    "test_numpyrooptim_no_double_jit"
-
-    # ValueError: Found unexpected Arrays on value of type <class 'list'> in static attribute 'layers'
-    # of Pytree type '<class 'test_module.test_random_nnx_module_mcmc_sequence_params.<locals>.MLP'>'.
-    # This is an error starting from Flax version 0.12.0.
-    "test_random_nnx_module_mcmc_sequence_param"
-
     # AssertionError, assert GLOBAL["count"] == 4 (assert 5 == 4)
     "test_mcmc_parallel_chain"
 
-    # AssertionError due to tolerance issues
-    "test_bijective_transforms"
+    # Require optional example dependencies and internet access
     "test_cpu"
-    "test_entropy_categorical"
-    "test_gaussian_model"
-
-    # >       with pytest.warns(UserWarning, match="Hessian of log posterior"):
-    # E       Failed: DID NOT WARN. No warnings of type (<class 'UserWarning'>,) were emitted.
-    # E        Emitted warnings: [].
-    "test_laplace_approximation_warning"
 
     # ValueError: compiling computation that requires 2 logical devices, but only 1 XLA devices are available (num_replicas=2)
     "test_chain"
@@ -121,11 +100,26 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # AssertionError: Not equal to tolerance rtol=0.06, atol=0
     "test_functional_map"
+  ]
+  ++ lib.optionals (!tensorflow.meta.available) [
+    # ImportError: Please install `tensorflow_probability>=0.18`
+    "test_cdf_and_icdf"
+    "test_left_truncated_cdf"
+    "test_no_tracer_leak_at_lazy_property_sample"
+    "test_output_is_array"
+    "test_right_truncated_cdf"
+    "test_two_sided_truncated_cdf"
   ];
 
   disabledTestPaths = [
     # Require internet access
     "test/test_example_utils.py"
+  ]
+  ++ lib.optionals (!tensorflow.meta.available) [
+    # Require tensorflow-probability
+    "test/contrib/hsgp/test_approximation.py"
+    "test/contrib/hsgp/test_spectral_densities.py"
+    "test/contrib/test_tfp.py"
   ];
 
   meta = {

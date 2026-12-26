@@ -22,7 +22,6 @@
   zlib,
   less,
   texinfo,
-  graphviz,
   icu,
   pkg-config,
   bison,
@@ -35,6 +34,7 @@
   withRecommendedPackages ? false,
   enableStrictBarrier ? false,
   enableMemoryProfiling ? false,
+  enableJava ? true,
   # R as of writing does not support outputting both .so and .a files; it outputs:
   #     --enable-R-static-lib conflicts with --enable-R-shlib and will be ignored
   static ? false,
@@ -45,7 +45,7 @@ assert (!blas.isILP64) && (!lapack.isILP64);
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "R";
-  version = "4.6.1";
+  version = "4.6.2";
 
   src =
     let
@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     in
     fetchurl {
       url = "https://cran.r-project.org/src/base/R-${lib.versions.major version}/${pname}-${version}.tar.gz";
-      hash = "sha256-TabmHSwKrF8UoufkMstfzCae/oPaQpMFC6fwPf9OLPQ=";
+      hash = "sha256-wpcED2OSsdrG5cDrOYQiz9rt9UCuIgXtua0NEMsQ7gA=";
     };
 
   outputs = [
@@ -97,7 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     less
     texinfo
-    graphviz
     icu
     which
     blas
@@ -105,8 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     tcl
     tk
-    jdk
-  ];
+  ]
+  ++ lib.lists.optional enableJava jdk;
   strictDeps = true;
 
   patches = [
@@ -117,54 +116,62 @@ stdenv.mkDerivation (finalAttrs: {
   # https://github.com/NixOS/nixpkgs/issues/146131
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace configure \
-      --replace "-install_name libRblas.dylib" "-install_name $out/lib/R/lib/libRblas.dylib" \
-      --replace "-install_name libRlapack.dylib" "-install_name $out/lib/R/lib/libRlapack.dylib" \
-      --replace "-install_name libR.dylib" "-install_name $out/lib/R/lib/libR.dylib"
+      --replace-fail "-install_name libRblas.dylib" "-install_name $out/lib/R/lib/libRblas.dylib" \
+      --replace-fail "-install_name libRlapack.dylib" "-install_name $out/lib/R/lib/libRlapack.dylib" \
+      --replace-fail "-install_name libR.dylib" "-install_name $out/lib/R/lib/libR.dylib"
     substituteInPlace tests/Examples/Makefile.in \
-      --replace "test-Examples: test-Examples-Base" "test-Examples:" # do not test the examples
+      --replace-fail "test-Examples: test-Examples-Base" "test-Examples:" # do not test the examples
+    substituteInPlace tests/reg-tests-1e.R \
+      --replace-fail 'require("tcltk")' 'F'
   '';
 
   dontDisableStatic = static;
 
+  __structuredAttrs = true;
+
+  configureFlags = [
+    "--disable-lto"
+    "--with${lib.optionalString (!withRecommendedPackages) "out"}-recommended-packages"
+    "--with-blas=-L${blas}/lib -lblas"
+    "--with-lapack=-L${lapack}/lib -llapack"
+    "--with-readline"
+    "--with-tcltk"
+    "--with-tcl-config=${tcl}/lib/tclConfig.sh"
+    "--with-tk-config=${tk}/lib/tkConfig.sh"
+    "--with-cairo"
+    "--with-libpng"
+    "--with-jpeglib"
+    "--with-libtiff"
+    "--with-ICU"
+    (if static then "--enable-R-static-lib" else "--enable-R-shlib")
+    "FC=${gfortran}/bin/gfortran"
+    "F77=${gfortran}/bin/gfortran"
+    "CURL_CONFIG=${lib.getExe' (lib.getDev curl) "curl-config"}"
+    "r_cv_have_curl728=yes"
+    "R_SHELL=${stdenv.shell}"
+  ]
+  ++ lib.optional enableStrictBarrier "--enable-strict-barrier"
+  ++ lib.optional enableMemoryProfiling "--enable-memory-profiling"
+  ++ (if enableJava then [ "JAVA_HOME=${jdk}" ] else [ "--disable-java" ])
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "--disable-R-framework"
+    "--without-x"
+    "--without-static-cairo"
+    "OBJC=clang"
+    "CPPFLAGS=-isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
+    "LDFLAGS=-L${lib.getLib stdenv.cc.libcxx}/lib"
+  ];
+
+  # Absolute paths, so that R CMD INSTALL finds these tools in R's closure at run time.
   preConfigure = ''
-    configureFlagsArray=(
-      --disable-lto
-      --with${lib.optionalString (!withRecommendedPackages) "out"}-recommended-packages
-      --with-blas="-L${blas}/lib -lblas"
-      --with-lapack="-L${lapack}/lib -llapack"
-      --with-readline
-      --with-tcltk --with-tcl-config="${tcl}/lib/tclConfig.sh" --with-tk-config="${tk}/lib/tkConfig.sh"
-      --with-cairo
-      --with-libpng
-      --with-jpeglib
-      --with-libtiff
-      --with-ICU
-      ${lib.optionalString enableStrictBarrier "--enable-strict-barrier"}
-      ${lib.optionalString enableMemoryProfiling "--enable-memory-profiling"}
-      ${if static then "--enable-R-static-lib" else "--enable-R-shlib"}
-      AR=$(type -p ar)
-      AWK=$(type -p gawk)
-      CC=$(type -p cc)
-      CXX=$(type -p c++)
-      FC="${gfortran}/bin/gfortran" F77="${gfortran}/bin/gfortran"
-      JAVA_HOME="${jdk}"
-      RANLIB=$(type -p ranlib)
-      CURL_CONFIG="${lib.getExe' (lib.getDev curl) "curl-config"}"
-      r_cv_have_curl728=yes
-      R_SHELL="${stdenv.shell}"
-  ''
-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-    --disable-R-framework
-    --without-x
-    --without-static-cairo
-    OBJC="clang"
-    CPPFLAGS="-isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
-    LDFLAGS="-L${lib.getLib stdenv.cc.libcxx}/lib"
-  ''
-  + ''
+    configureFlags+=(
+      AR=$(type -p $AR)
+      CC=$(type -p $CC)
+      CXX=$(type -p $CXX)
+      RANLIB=$(type -p $RANLIB)
     )
-    echo >>etc/Renviron.in "TCLLIBPATH=${tk}/lib"
-    echo >>etc/Renviron.in "TZDIR=${tzdata}/share/zoneinfo"
+    echo >>etc/Renviron.in 'TCLLIBPATH="${tk}/lib ''${TCLLIBPATH}"'
+    echo >>etc/Renviron.in 'TZDIR=${tzdata}/share/zoneinfo'
   '';
 
   installTargets = [

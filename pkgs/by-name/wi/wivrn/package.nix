@@ -25,7 +25,6 @@
   libdrm,
   libGL,
   libnotify,
-  libpulseaudio,
   librsvg,
   libva,
   libx11,
@@ -41,7 +40,7 @@
   qt6,
   sdl2-compat,
   shaderc,
-  systemd,
+  systemdLibs,
   udev,
   vulkan-headers,
   vulkan-loader,
@@ -56,13 +55,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "wivrn";
-  version = "26.6.2";
+  version = "26.11";
 
   src = fetchFromGitHub {
     owner = "wivrn";
     repo = "wivrn";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-5e0XeP5DCdVrSQeDgNuCZP5McRbwybnpKuJw9cxHNPI=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-eJZPjkQE+8+4pgpxsih61uTZ0IhVb+BGtPw8deR2C/I=";
   };
 
   monado = applyPatches {
@@ -70,8 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
       domain = "gitlab.freedesktop.org";
       owner = "monado";
       repo = "monado";
-      rev = "1b526bb3a0ff326ecd05af4c2c541407f53c6d4b";
-      hash = "sha256-SzuCQ1uX15vFGwGt3gswlVF2Su8sIND4R3tsTJ4T1LY=";
+      rev = "8b259763fdd23c46592fd4cdd30b4eea997d4b70";
+      hash = "sha256-yGkuD2jAG/ACSGkH1Cz8o23wHLtEqtNCUe2kS5OyC68=";
     };
 
     postPatch = ''
@@ -80,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   # Let's make sure our monado source revision matches what is used by WiVRn upstream
   postUnpack = ''
@@ -121,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxrandr
     openxr-loader
     shaderc
-    systemd
+    systemdLibs
     udev
     vulkan-headers
     vulkan-loader
@@ -141,7 +141,6 @@ stdenv.mkDerivation (finalAttrs: {
     libarchive
     libdrm
     libnotify
-    libpulseaudio
     librsvg
     libva
     nlohmann_json
@@ -161,8 +160,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
     (lib.cmakeFeature "WIVRN_OPENXR_MANIFEST_TYPE" "absolute")
     (lib.cmakeBool "WIVRN_OPENXR_MANIFEST_ABI" clientLibOnly)
-    (lib.cmakeFeature "GIT_DESC" "v${finalAttrs.version}")
-    (lib.cmakeFeature "GIT_COMMIT" "v${finalAttrs.version}")
+    (lib.cmakeFeature "GIT_TAG" "v${finalAttrs.version}")
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MONADO" "${finalAttrs.monado}")
   ]
   ++ lib.optionals (!clientLibOnly) [
@@ -171,7 +169,6 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "WIVRN_USE_VULKAN_ENCODE" true)
     (lib.cmakeBool "WIVRN_USE_X264" true)
     (lib.cmakeBool "WIVRN_USE_PIPEWIRE" true)
-    (lib.cmakeBool "WIVRN_USE_PULSEAUDIO" true)
     (lib.cmakeBool "WIVRN_FEATURE_STEAMVR_LIGHTHOUSE" true)
     (lib.cmakeFeature "OVR_COMPAT_SEARCH_PATH" ovrCompatSearchPaths)
   ];
@@ -211,11 +208,12 @@ stdenv.mkDerivation (finalAttrs: {
     description = "OpenXR streaming application to a standalone headset";
     homepage = "https://github.com/WiVRn/WiVRn/";
     changelog = "https://github.com/WiVRn/WiVRn/releases/tag/v${finalAttrs.version}";
-    license = lib.licenses.gpl3Only;
+    license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
       ImSapphire
       passivelemon
     ];
+    teams = with lib.teams; [ xr ];
     platforms = lib.platforms.linux;
     mainProgram = "wivrn-server";
     sourceProvenance = [ lib.sourceTypes.fromSource ];

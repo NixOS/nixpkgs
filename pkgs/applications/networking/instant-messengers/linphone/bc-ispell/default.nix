@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "public/external";
     repo = "ispell";
     rev = "05574fe160222c3d0b6283c1433c9b087271fad1";
-    sha256 = "sha256-YoRLiMjk2BxoI27xc2nzucxfHV9UbouFRSECb3RdHGo=";
+    hash = "sha256-YoRLiMjk2BxoI27xc2nzucxfHV9UbouFRSECb3RdHGo=";
   };
 
   patches = [
@@ -28,9 +28,15 @@ stdenv.mkDerivation (finalAttrs: {
     ./install-config-files.patch
   ];
 
+  # Let BUILD_SHARED_LIBS pick the library type instead of forcing SHARED
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'add_library(''${ISPELL_TARGET_NAME} SHARED' 'add_library(''${ISPELL_TARGET_NAME}'
+  '';
+
   cmakeFlags = [
-    "-DENABLE_STATIC=NO"
-    "-DBUILD_SHARED_LIBS=ON"
+    (lib.cmakeBool "ENABLE_STATIC" stdenv.hostPlatform.isStatic)
+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
   ];
 
   nativeBuildInputs = [ cmake ];
@@ -38,13 +44,14 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     cmake-config = testers.hasCmakeConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [
-        "ISpell"
-      ];
     };
   };
 
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+  env.NIX_CFLAGS_COMPILE = toString [
+    "-Wno-error=incompatible-pointer-types"
+    # Doesn't compile with C23
+    "-std=gnu17"
+  ];
 
   meta = {
     description = "Interactive spelling checker";
@@ -56,6 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.free;
     maintainers = with lib.maintainers; [
       naxdy
+    ];
+    cmakeConfigModules = [
+      "ISpell"
     ];
   };
 })

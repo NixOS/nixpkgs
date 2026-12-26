@@ -30,13 +30,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "simgear";
-  version = "2024.1.7";
+  version = "2024.1.8";
 
   src = fetchFromGitLab {
     owner = "flightgear";
     repo = "simgear";
     tag = finalAttrs.version;
-    hash = "sha256-GC8cAUREtdXZHgx6pxxbU3MhhMe3mhpGeO4ieS8XibI=";
+    hash = "sha256-GkkYiLhqoHugqNCuieyTCTDH9iBqHnmwsCOcBChE+fw=";
   };
 
   nativeBuildInputs = [ cmake ];

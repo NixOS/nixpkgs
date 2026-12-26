@@ -15,12 +15,12 @@
 
 buildPythonPackage rec {
   pname = "watchdog";
-  version = "6.0.0";
+  version = "7.1.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-nd98gv2jro4k3s2hM47eZuHJmIPbk3Edj7lB6qLYwoI=";
+    hash = "sha256-04YeJVQW9JoThEdMsu+gl94WX7Mw1MVDLOZwi1Ce2SI=";
   };
 
   build-system = [ setuptools ];
@@ -39,30 +39,15 @@ buildPythonPackage rec {
   disabledTestPaths = [
     "tests/test_emitter.py::test_create_wrong_encoding"
     "tests/test_emitter.py::test_close"
-    # tests timeout easily
-    "tests/test_inotify_buffer.py"
     # assert cap.out.splitlines(keepends=False).count('+++++ 0') == 2 != 3
     "tests/test_0_watchmedo.py::test_auto_restart_on_file_change_debounce"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
     # segfaults the testsuite
     "tests/test_emitter.py"
-    # unsupported on x86_64-darwin
     "tests/test_fsevents.py"
     # fails to stop process in teardown
     "tests/test_0_watchmedo.py::test_auto_restart_subprocess_termination"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-    # FileCreationEvent != FileDeletionEvent
-    "tests/test_emitter.py::test_separate_consecutive_moves"
-    "tests/test_observers_polling.py::test___init__"
-    # segfaults
-    "tests/test_delayed_queue.py::test_delayed_get"
-    "tests/test_emitter.py::test_delete"
-    # AttributeError: '_thread.RLock' object has no attribute 'key'"
-    "tests/test_skip_repeats_queue.py::test_eventlet_monkey_patching"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
     # segfaults
     "tests/test_delayed_queue.py::test_delayed_get"
     "tests/test_0_watchmedo.py::test_tricks_from_file"

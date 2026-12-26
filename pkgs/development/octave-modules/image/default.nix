@@ -9,11 +9,11 @@
 
 buildOctavePackage rec {
   pname = "image";
-  version = "2.20.0";
+  version = "2.20.2";
 
   src = fetchurl {
     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
-    sha256 = "sha256-X42X7X99GM6FSoF0u/gZ6eOnA7zRyyyosa0Vue8ylSI=";
+    hash = "sha256-13s1Jst58kfKU+On98r7ntg7bVlYs4gzFSSb2vh7WVE=";
   };
 
   nativeOctavePkgTestInputs = [

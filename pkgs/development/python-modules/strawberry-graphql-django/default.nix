@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  pyprojectVersionPatchHook,
 
   # build-system
   hatchling,
@@ -20,7 +19,6 @@
   pytestCheckHook,
   django-guardian,
   django-model-utils,
-  django-mptt,
   django-polymorphic,
   django-tree-queries,
   factory-boy,
@@ -35,24 +33,20 @@
 
 buildPythonPackage rec {
   pname = "strawberry-graphql-django";
-  version = "0.86.5";
+  version = "0.99.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "strawberry-graphql";
     repo = "strawberry-django";
     tag = version;
-    hash = "sha256-eksnTz6o9bj6LcmflwVEnnBkjLj3GyNG9NAX/IietmI=";
+    hash = "sha256-cWVHr6NGWbZZsHT757wJV2n5nll4w81OIJGTT4qbLIY=";
   };
 
   postPatch = ''
     # django.core.exceptions.ImproperlyConfigured: You're using the staticfiles app without having set the required STATIC_URL setting.
     echo 'STATIC_URL = "static/"' >> tests/django_settings.py
   '';
-
-  nativeBuildInputs = [
-    pyprojectVersionPatchHook
-  ];
 
   build-system = [
     hatchling
@@ -74,7 +68,6 @@ buildPythonPackage rec {
 
     django-guardian
     django-model-utils
-    django-mptt
     django-polymorphic
     django-tree-queries
     factory-boy

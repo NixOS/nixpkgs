@@ -5,7 +5,7 @@
   makeWrapper,
   installShellFiles,
   flac,
-  sox,
+  sox_ng,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
       --prefix PATH : ${
         lib.makeBinPath [
           flac
-          sox
+          sox_ng
         ]
       }
   '';
@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Parallel BASH commandline FLAC compressor, verifier, organizer, analyzer, and retagger";
     mainProgram = "redoflacs";
     homepage = finalAttrs.src.meta.homepage;
-    license = lib.licenses.gpl2;
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ peterhoeg ];
     platforms = lib.platforms.all;
   };

@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyotgw";
-  version = "2.2.3";
+  version = "2.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mvn23";
     repo = "pyotgw";
     tag = finalAttrs.version;
-    hash = "sha256-0F+UBIPk+A9z0YJtLVlJAqzMre8GZAio720SCi2dorE=";
+    hash = "sha256-+e9c8EuBMOoYrepFoUZ/vv9M/H++v8shSqp6Yma3SiY=";
   };
 
   build-system = [ setuptools ];

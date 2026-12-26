@@ -3,13 +3,13 @@
 alephone.makeWrapper rec {
   pname = "marathon";
   desktopName = "Marathon";
-  version = "20240510";
+  version = "20260930";
   icon = alephone.icons + "/marathon.png";
 
   # nixpkgs-update: no auto update
   zip = fetchurl {
     url = "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-${version}/Marathon-${version}-Data.zip";
-    hash = "sha256-shZ82e7veaaT/petxDQ8Fd7YtJPmTgxSCStf0kGfrFs=";
+    hash = "sha256-1Zjar34wDfbHCX5gO31oMHxKLKZkiMvkNs2I1d4j+E4=";
   };
 
   meta = {

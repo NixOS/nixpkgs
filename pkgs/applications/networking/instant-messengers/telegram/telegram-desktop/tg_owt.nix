@@ -6,12 +6,12 @@
   cmake,
   ninja,
   python3,
+  dav1d,
   libjpeg,
   openssl,
   libopus,
-  ffmpeg_6,
+  ffmpeg,
   openh264,
-  crc32c,
   libvpx,
   libx11,
   libxtst,
@@ -33,18 +33,15 @@
 
 stdenv.mkDerivation {
   pname = "tg_owt";
-  version = "0-unstable-2026-04-09";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "desktop-app";
     repo = "tg_owt";
-    rev = "89df288dd6ba5b2ec95b3c5eaf1e7e0c3a870fc4";
-    hash = "sha256-wdO3AACCEN3IDYWt5a+f7zrcPFoqz+c7vLpo6LZk29w=";
+    rev = "b0f60203a4348eb4062346a18276170a499f9234";
+    hash = "sha256-5Br3actWZQGU/CRjB41oi7piGkJpUqspjk3Rrw73FjY=";
     fetchSubmodules = true;
   };
-
-  patches = [
-  ];
 
   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
     substituteInPlace src/modules/desktop_capture/linux/wayland/egl_dmabuf.cc \
@@ -67,12 +64,12 @@ stdenv.mkDerivation {
   ];
 
   propagatedBuildInputs = [
+    dav1d
     libjpeg
     openssl
     libopus
-    ffmpeg_6
+    ffmpeg
     openh264
-    crc32c
     libvpx
     abseil-cpp
   ]

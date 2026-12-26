@@ -1,21 +1,17 @@
 {
+  aws-lc,
+  sqlite,
+  pkg-config,
   lib,
   rustPlatform,
   fetchFromGitHub,
-  pkg-config,
-  cmake,
-  perl,
-  openssl,
-  libxml2,
-  sqlite,
-  glib,
   versionCheckHook,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "eilmeldung";
-  version = "1.7.3";
+  version = "1.10.1";
 
   __structuredAttrs = true;
 
@@ -23,22 +19,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "christo-auer";
     repo = "eilmeldung";
     tag = finalAttrs.version;
-    hash = "sha256-gwkb2CZxaZaKpI2TafFyyfmerjdOjE0rYLu72SLhmI0=";
+    hash = "sha256-JaRw4yFkePxqxD9kvW92dza0k4AVMTgXjORHHZufGyI=";
   };
 
-  cargoHash = "sha256-8UfVvSoWfN30G6GN2s3QMAG1pDEgIVTyL/l+ickiU5s=";
+  cargoHash = "sha256-0DRR92K40q0xVOQYOIrJ020hjmOJ5hkNY3Del62eInc=";
+
+  buildInputs = [
+    aws-lc
+    sqlite
+  ];
 
   nativeBuildInputs = [
     pkg-config
-    cmake
-    perl
-    rustPlatform.bindgenHook
-  ];
-
-  buildInputs = [
-    openssl
-    libxml2
-    sqlite
   ];
 
   passthru.updateScript = nix-update-script { };

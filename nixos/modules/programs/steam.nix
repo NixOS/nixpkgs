@@ -62,7 +62,7 @@ in
               STEAM_EXTRA_COMPAT_TOOLS_PATHS = extraCompatPaths;
             })
             // (lib.optionalAttrs cfg.extest.enable {
-              LD_PRELOAD = "${pkgs.pkgsi686Linux.extest}/lib/libextest.so";
+              LD_PRELOAD = "${pkgs.extest}/lib/libextest.so";
             })
             // (prev.extraEnv or { });
           extraLibraries =
@@ -206,7 +206,7 @@ in
     hardware.graphics = {
       # this fixes the "glXChooseVisual failed" bug, context: https://github.com/NixOS/nixpkgs/issues/47932
       enable = true;
-      enable32Bit = true;
+      enable32Bit = pkgs.stdenv.hostPlatform.isx86_64;
     };
 
     programs.steam.extraPackages = cfg.fontPackages;

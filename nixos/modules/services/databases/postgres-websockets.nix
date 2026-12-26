@@ -24,7 +24,10 @@ in
 
 {
   meta = {
-    maintainers = with lib.maintainers; [ wolfgangwalther ];
+    maintainers = with lib.maintainers; [
+      DutchGerman
+      friedow
+    ];
   };
 
   options.services.postgres-websockets = {

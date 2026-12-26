@@ -1,59 +1,70 @@
 {
   lib,
   stdenv,
+  fetchFromGitHub,
+  fetchurl,
+  runCommand,
+  writeTextDir,
+  nix-update-script,
+  replaceVars,
   cmake,
   curl,
   curlpp,
-  srcOnly,
-  fetchFromGitHub,
-  fetchurl,
+  argparse,
   fmt,
   nlohmann_json,
-  qt5,
+  pugixml,
+  qt6,
   spdlog,
   steam-run,
-  replaceVars,
   buildDayZLauncher ? false,
 }:
+let
+  # Upstream always builds curlpp from source (its "system curlpp" check is a
+  # hard-coded failure) and then expects a `curlpp_static` target, which it gives
+  # PRIVATE compile options, so it can't be an IMPORTED or INTERFACE library.
+  # Hand it a stand-in project instead that links the nixpkgs curlpp.
+  curlppShim = writeTextDir "CMakeLists.txt" ''
+    cmake_minimum_required(VERSION 3.21)
+    project(curlpp-nixpkgs-shim LANGUAGES CXX)
+    find_package(CURL REQUIRED)
+    file(WRITE "''${CMAKE_CURRENT_BINARY_DIR}/empty.cpp" "")
+    add_library(curlpp_static OBJECT "''${CMAKE_CURRENT_BINARY_DIR}/empty.cpp")
+    target_link_libraries(curlpp_static INTERFACE curlpp CURL::libcurl)
+  '';
+
+  # The zip uses backslash path separators, which makes `unzip` (and therefore
+  # fetchzip) bail out. CMake's extractor handles it fine.
+  steamworksSdk =
+    runCommand "steamworks-sdk-1.53"
+      {
+        nativeBuildInputs = [ cmake ];
+        src = fetchurl {
+          url = "https://github.com/julianxhokaxhiu/SteamworksSDKCI/releases/download/1.53/SteamworksSDK-v1.53.0_x64.zip";
+          hash = "sha256-6PQGaPsaxBg/MHVWw2ynYW6LaNSrE9Rd9Q9ZLKFGPFA=";
+        };
+      }
+      ''
+        mkdir -p $out
+        cd $out
+        cmake -E tar xf $src
+      '';
+in
 stdenv.mkDerivation (finalAttrs: {
-  pname = "arma3-unix-launcher";
-  version = "420";
+  pname = if buildDayZLauncher then "dayz-linux-launcher" else "arma3-unix-launcher";
+  version = "461";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "muttleyxd";
     repo = "arma3-unix-launcher";
     tag = "commit-${finalAttrs.version}";
-    hash = "sha256-QY3zDtfZt2ifF69Jzp0Ls1SpDCliKdkwLaGFXneT79o=";
+    hash = "sha256-UUkB/AVSOUVd78n/jAk6txQV0RsM5v6VMF9pGK1T5BQ=";
   };
 
   patches = [
-    # prevent CMake from trying to get libraries on the internet
-    (replaceVars ./dont_fetch_dependencies.patch {
-      argparse_src = fetchFromGitHub {
-        owner = "p-ranav";
-        repo = "argparse";
-        rev = "45664c4e9f05ff287731a9ff8b724d0c89fb6e77";
-        hash = "sha256-qLD9zD6hbItDn6ZHHWBXrAWhySvqcs40xA5+C/5Fkhw=";
-      };
-      curlpp_src = srcOnly curlpp;
-      fmt_src = fmt;
-      nlohmann_json_src = nlohmann_json;
-      pugixml_src = fetchFromGitHub {
-        owner = "muttleyxd";
-        repo = "pugixml";
-        rev = "simple-build-for-a3ul";
-        hash = "sha256-FpREdz6DbhnLDGOuQY9rU17SSd6ngA4WfO0kGHqGJPM=";
-      };
-      spdlog_src = spdlog;
-      steamworkssdk_src = fetchurl {
-        url = "https://github.com/julianxhokaxhiu/SteamworksSDKCI/releases/download/1.53/SteamworksSDK-v1.53.0_x64.zip";
-        hash = "sha256-6PQGaPsaxBg/MHVWw2ynYW6LaNSrE9Rd9Q9ZLKFGPFA=";
-      };
-      # Only required for testing?
-      doctest_src = null;
-      trompeloeil_src = null;
-    })
-
     # use steam-run when running the game directly
     (replaceVars ./steam-run.patch {
       steamRun = lib.getExe steam-run;
@@ -61,26 +72,51 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [
-    qt5.wrapQtAppsHook
     cmake
-    spdlog
-    curl
-    curlpp
+    qt6.wrapQtAppsHook
   ];
 
-  cmakeFlags = [ "-Wno-dev" ] ++ lib.optionals buildDayZLauncher [ "-DBUILD_DAYZ_LAUNCHER=ON" ];
+  buildInputs = [
+    argparse
+    curl
+    curlpp
+    fmt
+    nlohmann_json
+    pugixml
+    qt6.qtbase
+    qt6.qtsvg
+    spdlog
+  ];
+
+  cmakeFlags = [
+    "-Wno-dev"
+    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CURLPP" "${curlppShim}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_STEAMWORKSSDK" "${steamworksSdk}")
+    (lib.cmakeBool "BUILD_DAYZ_LAUNCHER" buildDayZLauncher)
+  ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=commit-(.*)" ]; };
 
   meta = {
     homepage = "https://github.com/muttleyxd/arma3-unix-launcher/";
-    description = "Clean, intuitive Arma 3 + DayZ SA Launcher";
-    license = with lib.licenses; [
-      # Launcher
-      mit
-      # Steamworks SDK
-      unfree
+    description =
+      if buildDayZLauncher then
+        "Clean, intuitive DayZ SA Launcher"
+      else
+        "Clean, intuitive Arma 3 Launcher";
+    license =
+      with lib.licenses;
+      AND [
+        mit
+        valveSDK
+      ];
+    sourceProvenance = with lib.sourceTypes; [
+      fromSource
+      binaryNativeCode
     ];
     maintainers = with lib.maintainers; [ DrymarchonShaun ];
-    mainProgram = "arma3-unix-launcher";
-    platforms = with lib.platforms; linux ++ darwin;
+    mainProgram = finalAttrs.pname;
+    platforms = [ "x86_64-linux" ];
   };
 })

@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "weaviate";
-  version = "1.39.1";
+  version = "1.41.3";
 
   src = fetchFromGitHub {
     owner = "weaviate";
     repo = "weaviate";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-fD8Zju/WR+vxY/Ocopy0YosF0FZrVNbCZB6jd9JWBqM=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-ec0yZCB9dmg7CST6oOGH17+WWLZ+vvPzussF33RRvVk=";
   };
 
-  vendorHash = "sha256-31yzL0fx2dhYiSdcKvHBe8UeFENSzFxsB/RQAMM/1e4=";
+  vendorHash = "sha256-qyBCFsfxB/d/9eg50HkuS7D5H0myzQfmIa0Y24LWCuU=";
 
   subPackages = [ "cmd/weaviate-server" ];
 
@@ -35,7 +35,9 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "ML-first vector search engine";
     homepage = "https://github.com/weaviate/weaviate";
+    changelog = "https://github.com/weaviate/weaviate/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.bsd3;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
+    mainProgram = "weaviate";
   };
 })

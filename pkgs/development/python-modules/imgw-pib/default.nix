@@ -2,7 +2,6 @@
   aiofiles,
   aiohttp,
   aiointercept,
-  aioresponses,
   buildPythonPackage,
   fetchFromGitHub,
   freezegun,
@@ -11,30 +10,29 @@
   pyprojectVersionPatchHook,
   pytest-asyncio,
   pytestCheckHook,
+  pythonOlder,
   setuptools,
   syrupy,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "imgw-pib";
-  version = "2.5.1";
+  version = "3.0.0";
   pyproject = true;
+
+  disabled = pythonOlder "3.14";
 
   src = fetchFromGitHub {
     owner = "bieniu";
     repo = "imgw-pib";
     tag = finalAttrs.version;
-    hash = "sha256-nxQeYLDf7TEbbvbEygssH0X/sXLnoXoB1teZM8w70jQ=";
+    hash = "sha256-VNKiMFShmrYiSkGGX7pvJGlD6VYGX2J1o7j8MD1iQGg=";
   };
 
   build-system = [ setuptools ];
 
   nativeBuildInputs = [
     pyprojectVersionPatchHook
-  ];
-
-  pythonRelaxDeps = [
-    "aiohttp"
   ];
 
   dependencies = [
@@ -47,7 +45,6 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     aiointercept
-    aioresponses
     freezegun
     pytest-asyncio
     pytestCheckHook

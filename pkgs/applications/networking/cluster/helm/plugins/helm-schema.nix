@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "helm-schema";
-  version = "2.5.0";
+  version = "2.6.1";
 
   src = fetchFromGitHub {
     owner = "losisin";
     repo = "helm-values-schema-json";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GryjtwHUchH/69iLKavvJF9BE/E9g3LtgW9SBGXenU0=";
+    hash = "sha256-E8GCjW8XTSOho3+Rx9IxmyHzY0jrKxNNP7KZ5UTHeyc=";
   };
 
-  vendorHash = "sha256-FFxPgTjg88GX5J+23O7A4WerqzWwM6YS9FlT13arWMQ=";
+  vendorHash = "sha256-T/EYDzgYDM/TDkXFhkvxCeMWpD5sgdpjL15Hqu494Yc=";
 
   ldflags = [
     "-s"

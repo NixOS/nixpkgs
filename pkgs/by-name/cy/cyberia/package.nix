@@ -18,7 +18,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cyberia";
-  version = "0.2.8";
+  version = "0.3.0";
 
   __structuredAttrs = true;
 
@@ -27,17 +27,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "zutyosh";
     repo = "Cyberia";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-MKq3Q0g02JiTnwyjUNv1CzCCmG43ZFCffRa7BmUU5SU=";
+    hash = "sha256-r0q6l7C9B6vXbMaDqiGjB07OVfSb5OU3je1yAqxQJ98=";
   };
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
-  cargoHash = "sha256-ghdZyJt/hE+r/D+FqyLrUNSvVDZf+FRv463K33XrNbs=";
+  cargoHash = "sha256-OOWop+8aBK5wGmW0IAca4KYDo7GSozDkdSmetMhmupQ=";
 
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-aZsQHb1Hj7dmz/04E6KJ5AMKKTcN+4fSK8phwDg2YAU=";
+    hash = "sha256-3dlxf+hNgZXh0ZAk6fSJIOoj7Bo+OBThrWuagN3Oc6k=";
   };
 
   nativeBuildInputs = [

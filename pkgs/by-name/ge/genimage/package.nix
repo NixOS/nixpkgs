@@ -6,6 +6,7 @@
   pkg-config,
   libconfuse,
   gettext,
+  runtimeShell,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -28,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
   ];
 
+  configureFlags = [ "--with-shell=${runtimeShell}" ];
+
   postInstall = ''
     # As there is no manpage or built-in --help, add the README file for
     # documentation.
@@ -38,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     broken = stdenv.hostPlatform.isDarwin;
-    homepage = "https://git.pengutronix.de/cgit/genimage";
+    homepage = "https://github.com/pengutronix/genimage";
     description = "Generate filesystem images from directory trees";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.all;

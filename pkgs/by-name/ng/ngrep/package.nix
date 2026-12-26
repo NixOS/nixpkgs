@@ -18,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-qlzxtIsim7ABRwZ4lVQosH+EXkiIK3pb2Ug0OdMZrHs=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ autoreconfHook ];
   buildInputs = [
     libpcap
@@ -29,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-pcre2"
     "--disable-pcap-restart"
     "--with-pcap-includes=${libpcap}/include"
+    "NGREP_PCRE2_CONFIG_SCRIPT=${lib.getExe' (lib.getDev pcre2) "pcre2-config"}"
   ];
 
   preConfigure = ''

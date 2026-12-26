@@ -6,14 +6,13 @@
   ninja,
   pkg-config,
   glib,
-  systemd,
+  systemdLibs,
   fmt,
   buildPackages,
   # Inputs
   curl,
   libcdio,
   libcdio-paranoia,
-  libmms,
   libnfs,
   liburing,
   samba,
@@ -86,7 +85,6 @@ let
     ];
     curl = [ curl ];
     io_uring = [ liburing ];
-    mms = [ libmms ];
     nfs = [ libnfs ];
     smbclient = [ samba ];
     # Archive support
@@ -140,7 +138,7 @@ let
     pcre = [ pcre2 ];
     sqlite = [ sqlite ];
     syslog = [ ];
-    systemd = [ systemd ];
+    systemd = [ systemdLibs ];
     zeroconf = [
       avahi
       dbus
@@ -197,13 +195,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mpd";
-  version = "0.24.15";
+  version = "0.25.3";
 
   src = fetchFromGitHub {
     owner = "MusicPlayerDaemon";
     repo = "MPD";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-52fns2SyMacJcXO8aoFseSHuGp6zYGuzSlYEXAtrJFo=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-EFybEhmYS4olM5Mmy5QQztdAQxjecrZ5uJDUbrKA3GE=";
   };
 
   buildInputs = [

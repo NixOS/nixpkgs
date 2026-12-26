@@ -2,30 +2,28 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  versionCheckHook,
   nix-update-script,
-  testers,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rura";
-  version = "1.12.0";
+  version = "1.14.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tlipinski";
     repo = "rura";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-45SMsNNdI/tzjU9K4sDWteotGF+VUzuRvm5Wk8GZT3w=";
+    hash = "sha256-TL4YY/5Z74PC9P4dU44xuC2KLAddk3e/Z9xX9iAdTo0=";
   };
 
-  cargoHash = "sha256-0gVPoTUFruQ7pHshTELl4DF29eXTiNQLsIN1FsWFdzc=";
+  cargoHash = "sha256-XnDQpGwEF6vg0hC06bh6zuKBKsMgPBY2CIgVwvs4mP0=";
 
-  passthru = {
-    updateScript = nix-update-script { };
-    tests.version = testers.testVersion {
-      package = finalAttrs.finalPackage;
-    };
-  };
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Interactive TUI scratchpad for building shell pipelines";

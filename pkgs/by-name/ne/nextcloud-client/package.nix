@@ -2,6 +2,7 @@
   lib,
   gitUpdater,
   fetchFromGitHub,
+  fetchpatch2,
   qt6Packages,
   stdenv,
   cmake,
@@ -13,6 +14,7 @@
   librsvg,
   libsecret,
   openssl,
+  openvfs,
   pcre2,
   pkg-config,
   sphinx,
@@ -23,7 +25,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nextcloud-client";
-  version = "34.0.2";
+  version = "35.0.7";
 
   outputs = [
     "out"
@@ -34,11 +36,20 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "nextcloud-releases";
     repo = "desktop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wAgHN8MDqRtSiy/AV+0j5FYiFgM53Sh3gThQLxc6BA8=";
+    hash = "sha256-RPgZ5/exJQdAv0QlkWb85fG43uuSYg08O+wgdChr3gM=";
   };
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   patches = [
     ./0001-When-creating-the-autostart-entry-do-not-use-an-abso.patch
+    # https://github.com/nextcloud/desktop/pull/11432
+    (fetchpatch2 {
+      name = "nextcloud-qt6.12.1-support.patch";
+      url = "https://github.com/nextcloud/desktop/commit/92686eb1eb2a2ae93170808338141e3d5823b13e.diff?full_index=1";
+      hash = "sha256-jYsh5+1kuWnPPVi0B1kOnjEGIAdiod1/shb8nFb4SB0=";
+    })
   ];
 
   postPatch = ''
@@ -68,6 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     libp11
     libsecret
     openssl
+    openvfs
     pcre2
     qt6Packages.qt5compat
     qt6Packages.qtbase
@@ -81,9 +93,15 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   qtWrapperArgs = [
-    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libsecret ]}"
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    "${lib.makeLibraryPath [ libsecret ]}"
     # make xdg-open overridable at runtime
-    "--suffix PATH : ${lib.makeBinPath [ xdg-utils ]}"
+    "--suffix"
+    "PATH"
+    ":"
+    "${lib.makeBinPath [ xdg-utils ]}"
   ];
 
   cmakeFlags = [
@@ -97,6 +115,13 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     changelog = "https://github.com/nextcloud/desktop/releases/tag/v${finalAttrs.version}";
     description = "Desktop sync client for Nextcloud";
+    longDescription = ''
+      It is highly recommend to link the default config to avoid that file managers download all files when indexing directories and creating thumbnails:
+
+      ```
+      environment.etc."xdg/openvfs/config.json".source = "''${pkgs.openvfs}/etc/xdg/openvfs/config.json";
+      ```
+    '';
     homepage = "https://nextcloud.com";
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [

@@ -57,6 +57,7 @@ in
     systemd.services.prltoolsd = {
       description = "Parallels Tools Service";
       wantedBy = [ "multi-user.target" ];
+      after = [ "cups.service" ];
       # prltoolsd mount scripts invoke coreutils (tail, mkdir, chmod)
       # and gnused (sed) without inheriting the service PATH in all
       # code paths. Make them available alongside prl-tools.
@@ -67,18 +68,6 @@ in
       ];
       serviceConfig = {
         ExecStart = "${prl-tools}/bin/prltoolsd -f";
-        PIDFile = "/var/run/prltoolsd.pid";
-        WorkingDirectory = "${prl-tools}/bin";
-      };
-    };
-
-    systemd.services.prlshprint = {
-      description = "Parallels Printing Tool";
-      wantedBy = [ "multi-user.target" ];
-      bindsTo = [ "cups.service" ];
-      path = [ prl-tools ];
-      serviceConfig = {
-        ExecStart = "${prl-tools}/bin/prlshprint";
         WorkingDirectory = "${prl-tools}/bin";
       };
     };
@@ -86,10 +75,27 @@ in
     systemd.user.services.prlcc = {
       description = "Parallels Control Center";
       wantedBy = [ "graphical-session.target" ];
+      after = [ "graphical-session.target" ];
+      partOf = [ "graphical-session.target" ];
       path = [ prl-tools ];
+      unitConfig = {
+        # Do not start desktop integration tools in display manager greeters
+        # (including greeters using non-system UIDs such as GDM's gdm-greeter),
+        # which would expose host clipboard/DnD on the login screen and hold
+        # Parallels' graphical console ownership across login.
+        ConditionUser = "!@system";
+        ConditionEnvironment = "!XDG_SESSION_CLASS=greeter";
+      };
       serviceConfig = {
         ExecStart = "${prl-tools}/bin/prlcc";
         WorkingDirectory = "${prl-tools}/bin";
+        # Let prlcc terminate its helper processes (prlcp, prldnd, prlshprof)
+        # itself before systemd kills leftovers, avoiding Wayland cleanup
+        # crashes when helpers are signaled concurrently.
+        KillMode = "mixed";
+        # prlcc can hang while releasing graphical console ownership during
+        # session teardown; cap the stop wait instead of hitting the 90s default.
+        TimeoutStopSec = "5s";
       };
     };
   };

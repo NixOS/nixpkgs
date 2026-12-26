@@ -24,6 +24,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-MGlkpnWTBO7m3u1v8yZiKMtXnEv+rsy6+J1mJILdx0I=";
   };
 
+  patches = [
+    # https://github.com/libkeepass/pykeepass/pull/438
+    ./fix-tests-with-pyotp-2.12.patch
+  ];
+
   build-system = [ setuptools ];
 
   dependencies = [

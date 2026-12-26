@@ -4,11 +4,12 @@
   fetchFromGitHub,
   rustPlatform,
   pkg-config,
-  bash,
+  bashNonInteractive,
   ronn,
-  systemd,
+  systemdLibs,
   kmod,
   nixosTests,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -22,19 +23,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-aGBvvjGKZ5biruwmJ0ITakqPhTWs9hspRIE9QirqstA=";
   };
 
-  # RFE: Include Cargo.lock in sources
+  # Upstream does not include a Cargo.lock on purpose
   # https://github.com/systemd/zram-generator/issues/65
   cargoLock.lockFile = ./Cargo.lock;
 
   postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
     substituteInPlace Makefile \
       --replace-fail 'target/$(BUILDTYPE)' 'target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$(BUILDTYPE)'
     substituteInPlace src/generator.rs \
-      --replace-fail 'Command::new("systemd-detect-virt")' 'Command::new("${systemd}/bin/systemd-detect-virt")' \
       --replace-fail 'Command::new("modprobe")' 'Command::new("${kmod}/bin/modprobe")'
     substituteInPlace src/config.rs \
-      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bash}/bin/sh")'
+      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${bashNonInteractive}/bin/sh")'
   '';
 
   nativeBuildInputs = [
@@ -43,13 +43,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    systemd
+    systemdLibs
   ];
 
   preBuild = ''
     # embedded into the binary at build time
-    # https://github.com/systemd/zram-generator/blob/v1.2.0/Makefile#LL11-L11C56
-    export SYSTEMD_UTIL_DIR=$($PKG_CONFIG --variable=systemdutildir systemd)
+    # https://github.com/systemd/zram-generator/blob/v1.2.1/Makefile#LL11-L11C56
+    export SYSTEMD_UTIL_DIR=/run/current-system/sw/lib/systemd
   '';
 
   # error[E0432]: unresolved import `self::consts`
@@ -68,7 +68,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     tests = {
       inherit (nixosTests) zram-generator;
     };
-    updateScript = ./update.sh;
+    updateScript = nix-update-script {
+      extraArgs = [ "--generate-lockfile" ];
+    };
   };
 
   meta = {

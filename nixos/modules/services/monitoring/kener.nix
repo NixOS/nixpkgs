@@ -115,6 +115,7 @@ in
         StateDirectoryMode = "750";
         DynamicUser = true;
         ExecStart = "${cfg.package}/bin/kener-server";
+        EnvironmentFile = cfg.environmentFile;
         Restart = "on-failure";
         AmbientCapabilities = "";
         CapabilityBoundingSet = "";
@@ -146,7 +147,7 @@ in
         RestrictRealtime = true;
         RestrictSUIDSGID = true;
         SystemCallArchitectures = "native";
-        UMask = 27;
+        UMask = "0027";
         SupplementaryGroups = lib.mkIf (cfg.redis.createLocally && isRedisUnixSocket) [
           config.services.redis.servers.kener.group
         ];

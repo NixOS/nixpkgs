@@ -1,23 +1,23 @@
 {
   lib,
   stdenv,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   installShellFiles,
 }:
 
-buildGoModule rec {
+buildGo127Module rec {
   pname = "omnictl";
-  version = "1.10.5";
+  version = "1.15.2";
 
   src = fetchFromGitHub {
     owner = "siderolabs";
     repo = "omni";
     rev = "v${version}";
-    hash = "sha256-UV106G6B2ygT83zUe5C8HrS1/TLixZtmyI4OGqqAUfY=";
+    hash = "sha256-evaqNMTl9OIq2KztNddjTZBPAhyWt+Fgonc8hRfZ6vU=";
   };
 
-  vendorHash = "sha256-02wymmQpzojZej+v5lhZ3SDXwVq3l6Wr64fIKp8L6vk=";
+  vendorHash = "sha256-mHDl1/5n+I2xi9fVx4pPuGMMooU+OuH/hrI5eG0eLQs=";
 
   ldflags = [
     "-s"

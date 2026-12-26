@@ -9,7 +9,7 @@
   pkg-config,
   protobuf,
   protobufc,
-  systemdMinimal,
+  systemdLibs,
   nixosTests,
   config,
   # set default options for config values
@@ -27,46 +27,40 @@
   rrtypes ? config.nsd.rrtypes or false,
   zoneStats ? config.nsd.zoneStats or false,
   withDnstap ? true,
-  withSystemd ? config.nsd.withSystemd or (lib.meta.availableOn stdenv.hostPlatform systemdMinimal),
+  withSystemd ? config.nsd.withSystemd or (lib.meta.availableOn stdenv.hostPlatform systemdLibs),
   configFile ? config.nsd.configFile or "/etc/nsd/nsd.conf",
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nsd";
-  version = "4.15.0";
+  version = "4.15.4";
 
   src = fetchurl {
     url = "https://www.nlnetlabs.nl/downloads/nsd/nsd-${finalAttrs.version}.tar.gz";
-    hash = "sha256-hPG+4ukqna20HZXsxkET5NPe+GIk3ndM2SADrdjE9XA=";
+    hash = "sha256-dKCV/bd0oVfIrskAnkQPw9K6lMQ3KunthliMFxnR3y8=";
   };
-
-  patches = [
-    # https://github.com/NLnetLabs/nsd/pull/495 -- Without this patch, the build
-    # breaks with { openssl = libressl; bind8Stats = true; }. The patch will be
-    # included in 4.15.1, so we can drop it here on the next update.
-    (fetchurl {
-      url = "https://github.com/NLnetLabs/nsd/commit/15cf8736e3bfa0fd8f426b13637c44e638fa0d40.patch";
-      hash = "sha256-JVazJ83U80ASZypjic0epE92PZd3F1yi8UU6EapdW5U=";
-    })
-  ];
 
   nativeBuildInputs = [
     pkg-config
     removeReferencesTo
   ]
-  ++ lib.optionals withDnstap [ protobuf ];
+  ++ lib.optionals withDnstap [
+    protobuf
+    protobufc
+  ];
 
   buildInputs = [
     libevent
     openssl
   ]
-  ++ lib.optionals withSystemd [ systemdMinimal ]
+  ++ lib.optionals withSystemd [ systemdLibs ]
   ++ lib.optionals withDnstap [
     fstrm
     # NSD links against libprotobuf-c, it's not just a build-time dependency.
     protobufc
   ];
 
+  strictDeps = true;
   enableParallelBuilding = true;
 
   # Prevent the install script from copying nsd.conf.sample into /etc/nsd.

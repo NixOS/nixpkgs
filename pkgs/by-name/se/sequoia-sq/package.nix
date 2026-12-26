@@ -1,10 +1,11 @@
 {
   fetchFromGitLab,
   lib,
-  nettle,
+  nettle_3,
   nix-update-script,
   rustPlatform,
   pkg-config,
+  aws-lc,
   capnproto,
   installShellFiles,
   openssl,
@@ -15,18 +16,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sequoia-sq";
-  version = "1.4.0";
+  version = "1.5.1";
 
   src = fetchFromGitLab {
     owner = "sequoia-pgp";
     repo = "sequoia-sq";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-+6QVRp0zDJIIv23YlAI/cspHuGc+YcWdPfJZIOxQRW8=";
+    tag = "sequoia-sq/v${finalAttrs.version}";
+    hash = "sha256-HZQ3/VOuDqwknlyV/hLuQOnEdUtGgx5EnpSxl8UczzE=";
   };
 
-  cargoHash = "sha256-I6hPpRpILV+iU9erfVBQOXuICx4IvWvGyHWdep7jRm4=";
+  cargoHash = "sha256-8endDRd0t/EoFek6R2Gmgr1fkIfcCQbV3SbZJpanqI4=";
 
-  strictDeps = true;
   __structuredAttrs = true;
 
   nativeBuildInputs = [
@@ -37,9 +37,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     openssl
     sqlite
-    nettle
+    nettle_3
   ];
 
   # Needed for tests to be able to create a ~/.local/share/sequoia directory
@@ -54,26 +55,30 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # key store daemon binds a loopback socket
   __darwinAllowLocalNetworking = true;
 
-  doCheck = true;
+  # Had to disable checks and installchecks on rust 1.100 untils fixed upstream:
+  #   https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/677
+  doCheck = false;
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
   versionCheckProgramArg = "version";
 
   postInstall = ''
-    installManPage ${finalAttrs.env.ASSET_OUT_DIR}/man-pages/*.*
+    installManPage tool/${finalAttrs.env.ASSET_OUT_DIR}/man-pages/*.*
     installShellCompletion \
       --cmd sq \
-      --bash ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sq.bash \
-      --fish ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sq.fish \
-      --zsh ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/_sq
+      --bash tool/${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sq.bash \
+      --fish tool/${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sq.fish \
+      --zsh tool/${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/_sq
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version-regex=sequoia-sq/v(.*)" ];
+  };
 
   meta = {
     description = "Command line application exposing a useful set of OpenPGP functionality for common tasks";
     homepage = "https://sequoia-pgp.org/";
-    changelog = "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/v${finalAttrs.version}/NEWS";
+    changelog = "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/${finalAttrs.src.tag}/tool/NEWS";
     license = lib.licenses.lgpl2Plus;
     maintainers = with lib.maintainers; [
       doronbehar

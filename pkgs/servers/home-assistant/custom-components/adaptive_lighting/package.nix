@@ -2,24 +2,19 @@
   lib,
   fetchFromGitHub,
   buildHomeAssistantComponent,
-  ulid-transform,
 }:
 
 buildHomeAssistantComponent rec {
   owner = "basnijholt";
   domain = "adaptive_lighting";
-  version = "1.31.0";
+  version = "1.35.1";
 
   src = fetchFromGitHub {
     owner = "basnijholt";
     repo = "adaptive-lighting";
     tag = "v${version}";
-    hash = "sha256-L00M+74ZgJmUje5c/TBkBlsjCrqPt7i/8hH8SU5cnRc=";
+    hash = "sha256-OF/Cb9Z1ehReZToZDOyNdz4lBAEHhDNkJKWCh1WFoGk=";
   };
-
-  dependencies = [
-    ulid-transform
-  ];
 
   meta = {
     changelog = "https://github.com/basnijholt/adaptive-lighting/releases/tag/${src.tag}";

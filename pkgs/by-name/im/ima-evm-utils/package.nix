@@ -9,18 +9,18 @@
   keyutils,
   asciidoc,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ima-evm-utils";
-  version = "1.6.2";
+  version = "1.7";
 
   src = fetchFromGitHub {
     owner = "linux-integrity";
     repo = "ima-evm-utils";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vIu12Flc2DiEqUSKAfoUi7Zg6D25pURvlYKEQKHER4I=";
+    hash = "sha256-IAd5tqZjo9G8bZAAxo4nQ7j6kc0aHrTXmaL+LZfJUYM=";
   };
 
   strictDeps = true;
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     tpm2-tss
   ];
 
-  env.MANPAGE_DOCBOOK_XSL = "${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl";
+  env.MANPAGE_DOCBOOK_XSL = "${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl";
 
   meta = {
     description = "Utility to manage digital signatures of the Linux kernel integrity subsystem (IMA/EVM)";

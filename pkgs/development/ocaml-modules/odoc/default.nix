@@ -1,6 +1,8 @@
 {
   lib,
+  ocaml,
   buildDunePackage,
+  removeReferencesTo,
   ocaml-crunch,
   astring,
   cmdliner,
@@ -25,6 +27,7 @@ buildDunePackage (self: {
   nativeBuildInputs = [
     cppo
     ocaml-crunch
+    removeReferencesTo
   ];
   buildInputs = [
     astring
@@ -53,6 +56,10 @@ buildDunePackage (self: {
     # them as well
     find test \( -name '*.sh' -o -name 'run.t' \)  -execdir sed 's@#!/bin/sh@#!${bash}/bin/sh@' -i '{}' \;
     patchShebangs test
+  '';
+
+  postInstall = ''
+    remove-references-to -t ${ocaml} $out/bin/odoc
   '';
 
   meta = {

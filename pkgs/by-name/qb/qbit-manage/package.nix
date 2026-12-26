@@ -4,16 +4,17 @@
   python3Packages,
   testers,
   nix-update-script,
+  nixosTests,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "qbit-manage";
-  version = "4.11.0";
+  version = "5.0.0";
 
   src = fetchFromGitHub {
     owner = "StuffAnThings";
     repo = "qbit_manage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3HYxrFvte38ZKcKJOW86Yp1nGvEvzmflapNkVd9hSGg=";
+    hash = "sha256-uMMuZkvvvJkQoJQRTI1ofhPRagiTpaFqLqhWjirLGxI=";
   };
 
   pyproject = true;
@@ -25,11 +26,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   dependencies = with python3Packages; [
     argon2-cffi
+    authlib
     bencode-py
     croniter
     fastapi
+    filelock
     gitpython
+    httpx2
     humanize
+    itsdangerous
     pytimeparse2
     qbittorrent-api
     requests
@@ -40,9 +45,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   pythonRelaxDeps = [
-    "bencode.py"
-    "gitpython"
-    "humanize"
+    "authlib"
+    "fastapi"
+    "filelock"
+    "httpx2"
+    "uvicorn"
   ];
 
   passthru = {
@@ -52,6 +59,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
         package = finalAttrs.finalPackage;
         command = "env HOME=$TMPDIR qbit-manage --version";
       };
+      testService = nixosTests.qbit-manage;
     };
   };
 

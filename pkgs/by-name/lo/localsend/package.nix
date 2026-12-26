@@ -16,12 +16,15 @@
   # buildInputs
   libayatana-appindicator,
 
+  # runtimeDependencies
+  zlib,
+
   # passthru
   nixosTests,
 }:
 let
   pname = "localsend";
-  version = "1.18.0";
+  version = "1.19.1";
 
   meta = {
     description = "Open source cross-platform alternative to AirDrop";
@@ -35,6 +38,7 @@ let
       linsui
       pandapip1
       prince213
+      sachin-sankar
     ];
   };
 in
@@ -71,6 +75,7 @@ else
       makeDesktopItem
 
       libayatana-appindicator
+      zlib
 
       nixosTests
       ;

@@ -30,13 +30,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdl2-compat";
-  version = "2.32.70";
+  version = "2.32.74";
 
   src = fetchFromGitHub {
     owner = "libsdl-org";
     repo = "sdl2-compat";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-IKfcF03I+kCewjdEcw7ANd6sCZvjNksIhBfJan9SSUY=";
+    hash = "sha256-6P81AUl1KRA3OysI3Ma2uoIqlrHvtQvaVm6VIlRguLI=";
   };
 
   nativeBuildInputs = [
@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional x11Support libx11;
 
   checkInputs = [ libGL ];
+
+  strictDeps = true;
 
   outputs = [
     "out"
@@ -65,6 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "SDL2COMPAT_TESTS" finalAttrs.finalPackage.doCheck)
     (lib.cmakeFeature "CMAKE_INSTALL_RPATH" (lib.makeLibraryPath [ sdl3' ]))
     (lib.cmakeFeature "CMAKE_BUILD_RPATH" (lib.makeLibraryPath [ sdl3' ]))
+    (lib.cmakeBool "SDL2COMPAT_X11" x11Support)
   ];
 
   # skip timing-based tests as those are flaky
@@ -85,7 +88,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = {
-      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
 
       inherit
         sdl12-compat
@@ -110,6 +118,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "SDL2 compatibility layer that uses SDL3 behind the scenes";
     homepage = "https://libsdl.org";
@@ -122,6 +132,10 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.all;
     pkgConfigModules = [
       "sdl2-compat"
+      "sdl2"
+    ];
+    cmakeConfigModules = [
+      "SDL2"
       "sdl2"
     ];
   };

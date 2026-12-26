@@ -87,9 +87,25 @@ let
     name = "named.conf";
     checkPhase = ''
       ${lib.optionalString cfg.checkConfig ''
+        cp $target $TMPDIR/target_unpatched
+
+        echo "Patching named configuration file...";
+        ${cfg.preCheckConfig}
+
         echo "Checking named configuration file...";
         mkdir -p ${testFakeDir}
-        ${lib.getExe' bindPkg "named-checkconf"} -z $target || { exit=$?; cat -n $target; exit $exit; }
+        if ! ${lib.getExe' bindPkg "named-checkconf"} -z $target; then
+          cat -n $target
+          echo
+          echo "Check failed. Is your configuration using impure files?"
+          echo
+          echo "If your configuration is not checkable in sandbox, you can either:"
+          echo "- Disable the check with 'services.bind.checkConfig = false', or"
+          echo "- Patch your file for the check phase with 'services.bind.preCheckConfig'."
+          exit 1
+        fi
+
+        mv $TMPDIR/target_unpatched $target
       ''}
 
       substituteInPlace $target \
@@ -334,6 +350,21 @@ in
           with `configFile`.
         '';
       };
+      preCheckConfig = lib.mkOption {
+        type = lib.types.lines;
+        default = "";
+        description = ''
+          Run a script during the configuration check phase.
+
+          This can be used to patch the configuration file if, for example, it
+          contains elements not available in the sandbox.
+          The configuration file is located in the variable `$target`.
+        '';
+        example = ''
+          substituteInPlace $target \
+            --replace-fail 'include "/secrets/domain.key"' ""
+        '';
+      };
     };
 
   };
@@ -372,10 +403,9 @@ in
       '';
 
       serviceConfig = {
-        Type = "forking"; # Set type to forking, see https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=900788
-        ExecStart = "${bindNamedExe} ${lib.optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile} ${lib.concatStringsSep " " cfg.extraArgs}";
-        ExecReload = "${bindRndcExe} -k '${bindRndcKeyFile}' reload";
-        ExecStop = "${bindRndcExe} -k '${bindRndcKeyFile}' stop";
+        Restart = "always";
+        Type = "notify-reload";
+        ExecStart = "${bindNamedExe} -f ${lib.optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile} ${lib.concatStringsSep " " cfg.extraArgs}";
         User = bindUser;
         RuntimeDirectory = "named";
         RuntimeDirectoryPreserve = "yes";

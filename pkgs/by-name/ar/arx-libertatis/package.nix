@@ -67,9 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ optionals stdenv.hostPlatform.isLinux [ gdb ];
 
   cmakeFlags = [
-    "-DDATA_DIR_PREFIXES=$out/share"
-    "-DImageMagick_convert_EXECUTABLE=${imagemagick.out}/bin/convert"
-    "-DImageMagick_mogrify_EXECUTABLE=${imagemagick.out}/bin/mogrify"
+    (lib.cmakeFeature "DATA_DIR_PREFIXES" "$out/share")
+    (lib.cmakeFeature "ImageMagick_convert_EXECUTABLE" "${imagemagick.out}/bin/convert")
+    (lib.cmakeFeature "ImageMagick_mogrify_EXECUTABLE" "${imagemagick.out}/bin/mogrify")
+    (lib.cmakeBool "USE_LDGOLD" false)
   ];
 
   dontWrapQtApps = true;
@@ -91,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
       developed by Arkane Studios.
     '';
     homepage = "https://arx-libertatis.org/";
-    license = licenses.gpl3;
+    license = licenses.gpl3Plus;
     maintainers = with maintainers; [ rnhmjoj ];
     platforms = platforms.linux;
   };

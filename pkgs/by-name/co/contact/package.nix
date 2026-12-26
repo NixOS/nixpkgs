@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "contact";
-  version = "1.6.7";
+  version = "1.7.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pdxlocations";
     repo = "contact";
     tag = finalAttrs.version;
-    hash = "sha256-i+mWkHdDJAGiX0F4vTygU9oGqUeczSaziiOwRqAXa30=";
+    hash = "sha256-cIEvVAbrwcivsvWsZEwEPuHh6VzyGbkIE+wT+fzctD8=";
   };
 
   dependencies = [ python3Packages.meshtastic ];

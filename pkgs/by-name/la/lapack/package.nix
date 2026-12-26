@@ -40,6 +40,9 @@ stdenv.mkDerivation {
     "dev"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   meta = (lapackProvider'.meta or { }) // {
     description = "${lib.getName lapackProvider'} with just the LAPACK C and FORTRAN ABI";
   };
@@ -49,10 +52,6 @@ stdenv.mkDerivation {
     provider = lapackProvider';
     implementation = lapackImplementation;
   };
-
-  # TODO: drop this forced rebuild, as it was needed just once.
-  rebuild_salt =
-    if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then "J4AQ" else null;
 
   dontBuild = true;
   dontConfigure = true;

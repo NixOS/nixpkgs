@@ -25,16 +25,16 @@
   pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pillow-heif";
-  version = "1.4.0";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bigcat88";
     repo = "pillow_heif";
-    tag = "v${version}";
-    hash = "sha256-EaislmA4v2qKCDQ87I85Pn8IlS4VJWyNXkITipKSBC8=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-2UrxNbJ9P3bm1LVzfE6sErOBh2k37SjQdNfd2+OPYjE=";
   };
 
   postPatch = ''
@@ -95,7 +95,7 @@ buildPythonPackage rec {
   ];
 
   meta = {
-    changelog = "https://github.com/bigcat88/pillow_heif/releases/tag/${src.tag}";
+    changelog = "https://github.com/bigcat88/pillow_heif/releases/tag/${finalAttrs.src.tag}";
     description = "Python library for working with HEIF images and plugin for Pillow";
     homepage = "https://github.com/bigcat88/pillow_heif";
     license = with lib.licenses; [
@@ -107,4 +107,4 @@ buildPythonPackage rec {
       kuflierl
     ];
   };
-}
+})

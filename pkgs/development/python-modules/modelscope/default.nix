@@ -44,8 +44,10 @@ buildPythonPackage (finalAttrs: {
     mainProgram = "modelscope";
     maintainers = with lib.maintainers; [
       kyehn
-      doronbehar
       ryan4yin
+    ];
+    knownVulnerabilities = [
+      "CVE-2026-84202: Unsafe YAML Deserialization in Model Config Loading"
     ];
   };
 })

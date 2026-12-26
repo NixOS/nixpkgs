@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-icon-theme";
+    url = "https://github.com/mate-desktop/mate-icon-theme";
     odd-unstable = true;
     rev-prefix = "v";
   };

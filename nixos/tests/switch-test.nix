@@ -73,6 +73,19 @@ let
     exec ${lib.getExe' pkgs.coreutils "cat"} <&3 >/dev/null
   '';
 
+  symlinkedUserUnitPackage =
+    version:
+    pkgs.writeTextFile {
+      name = "symlinked-user-unit-${version}";
+      destination = "/lib/systemd/user/symlinked.service";
+      text = ''
+        [Service]
+        Type=oneshot
+        RemainAfterExit=true
+        ExecStart=${pkgs.runtimeShell} -c 'echo ${version} > %t/symlinked-version'
+      '';
+    };
+
 in
 {
   name = "switch-test-${part}";
@@ -816,6 +829,52 @@ in
             userServiceMigratedToNixosNoRestart.configuration = {
               imports = [ userServiceMigratedToNixosNoStop.configuration ];
               systemd.user.services.migrated.restartIfChanged = false;
+            };
+
+            # The unit linked.service is reachable through two symlinks:
+            #   /etc/systemd/user/linked.service -> $pkg/lib/systemd/user/linked.service
+            #   /etc/profiles/per-user/usertest/share/systemd/user -> $pkg/share/systemd/user
+            # where $pkg/lib/systemd/user is itself a symlink to $pkg/share/systemd/user.
+            # The second symlink puts $pkg/share/systemd/user on systemd's search path.
+            # The first one then looks like an alias of linked.service to itself, so
+            # systemd ignores it and loads linked.service from the profile instead.
+            linkedUserUnit.configuration =
+              let
+                pkg = pkgs.stdenvNoCC.mkDerivation {
+                  name = "linked-user-unit";
+                  dontUnpack = true;
+                  installPhase = ''
+                    mkdir -p $out/lib/systemd/user
+                    cat > $out/lib/systemd/user/linked.service <<EOF
+                    [Service]
+                    Type=oneshot
+                    RemainAfterExit=true
+                    ExecStart=${pkgs.coreutils}/bin/true
+                    EOF
+                  '';
+                };
+              in
+              {
+                systemd.packages = [ pkg ];
+                # Must be the only package here, or buildEnv creates a real directory.
+                users.users.usertest.packages = [ pkg ];
+              };
+
+            linkedUserUnitModified.configuration = {
+              imports = [ linkedUserUnit.configuration ];
+              systemd.user.services.linked.serviceConfig.X-Test = "1";
+            };
+
+            symlinkedUserUnit.configuration.systemd.packages = [ (symlinkedUserUnitPackage "v1") ];
+
+            symlinkedUserUnitBumped.configuration = {
+              systemd.packages = [ (symlinkedUserUnitPackage "v2") ];
+              system.userActivationScripts.dropHomeUnit = ''
+                if [ -e "$HOME/drop-home-unit" ]; then
+                  rm -f "$HOME/drop-home-unit" "$HOME/.config/systemd/user/symlinked.service"
+                  ${pkgs.systemd}/bin/systemctl --user daemon-reload
+                fi
+              '';
             };
 
           }
@@ -1792,7 +1851,7 @@ in
           assert_lacks(out, "\nrestarting the following units:")
           assert_lacks(out, "\nstarting the following units:")
           assert_lacks(out, "the following new units were started:")
-          machine.fail("systemctl is-active test-service.servce")  # target was restarted
+          machine.fail("systemctl is-active test-service.service")  # target was restarted
 
           # Remove the target by switching to the old specialisation
           out = switch_to_specialisation("${machine}", "timerModified")
@@ -2041,6 +2100,63 @@ in
           machine.succeed("sudo -u usertest rm -rf ~usertest/.config/systemd")
           user_systemctl("daemon-reload")
           user_systemctl("stop migrated.service")
+          switch_to_specialisation("${machine}", "")
+
+      with subtest("user unit loaded from outside /etc/systemd/user"):
+          switch_to_specialisation("${machine}", "linkedUserUnit")
+          user_systemctl("start linked.service")
+
+          assert_contains(
+              user_systemctl("show -p FragmentPath linked.service"),
+              "FragmentPath=/etc/profiles/per-user/usertest/share/systemd/user/linked.service",
+          )
+
+          out = switch_to_specialisation("${machine}", "linkedUserUnitModified")
+          assert_contains(out, "stopping the following user units: linked.service")
+          assert_contains(out, "starting the following user units: linked.service")
+
+          out = switch_to_specialisation("${machine}", "")
+          assert_contains(out, "stopping the following user units: linked.service")
+          machine.fail(f"sudo -u usertest {user_env} systemctl --user is-active linked.service")
+
+      def assert_symlinked_unit(fragment_dir, version):
+          user_systemctl("is-active symlinked.service")
+          assert_contains(
+              user_systemctl("show -p FragmentPath symlinked.service"),
+              f"{fragment_dir}/symlinked.service",
+          )
+          running = machine.succeed("cat /run/user/1001/symlinked-version").strip()
+          assert running == version, f"expected {version}, got {running}"
+
+      def start_from_home_symlink():
+          machine.succeed(
+              "sudo -u usertest mkdir -p ~usertest/.config/systemd/user",
+              "sudo -u usertest ln -sfn ${symlinkedUserUnitPackage "v1"}/lib/systemd/user/symlinked.service ~usertest/.config/systemd/user/symlinked.service",
+          )
+          user_systemctl("daemon-reload")
+          user_systemctl("restart symlinked.service")
+          assert_symlinked_unit("/.config/systemd/user", "v1")
+
+      with subtest("user activation removes a home symlink to the same package file"):
+          switch_to_specialisation("${machine}", "symlinkedUserUnit")
+          start_from_home_symlink()
+          machine.succeed("sudo -u usertest touch ~usertest/drop-home-unit")
+          out = switch_to_specialisation("${machine}", "symlinkedUserUnitBumped")
+          assert_lacks(out, "stopping the following user units: symlinked.service")
+          assert_contains(out, "restarting (post-activation) the following user units: symlinked.service")
+          assert_symlinked_unit("/etc/systemd/user", "v2")
+
+      with subtest("user unit shadowed by a home symlink to the same package file is left alone"):
+          switch_to_specialisation("${machine}", "symlinkedUserUnit")
+          start_from_home_symlink()
+          for specialisation in ["", "symlinkedUserUnit", "symlinkedUserUnitBumped"]:
+              out = switch_to_specialisation("${machine}", specialisation)
+              assert_lacks(out, "symlinked.service")
+              assert_symlinked_unit("/.config/systemd/user", "v1")
+
+          machine.succeed("sudo -u usertest rm -rf ~usertest/.config/systemd")
+          user_systemctl("daemon-reload")
+          user_systemctl("stop symlinked.service")
           switch_to_specialisation("${machine}", "")
     '';
 }

@@ -3,47 +3,47 @@
   lib,
   buildNpmPackage,
   electron,
-  nodejs_22,
+  nodejs_26,
   makeDesktopItem,
   copyDesktopItems,
-  icoutils,
   fetchpatch2,
 }:
 
 buildNpmPackage rec {
   pname = "antares";
-  version = "0.7.35";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "antares-sql";
     repo = "antares";
     tag = "v${version}";
-    hash = "sha256-A/ievIKXfFGu90aijxhmEWvfg2RqDtd7AtU+iyma3lU=";
+    hash = "sha256-CQUAFVvVs6csbxOrkG9z7/oQ6v+ZSB7xMocdVeYzWBI=";
   };
 
-  npmDepsHash = "sha256-X2dG75fpeXeU40wb22KAI7tDBybFwWUpKVj0Mlo3xhc=";
+  npmDepsHash = "sha256-UQBB25StXno3utJX3mNZIC+K0hwtiQ2+NB8DVw+O0MA=";
 
   patches = [
     # Since version 0.7.28, package-lock is not updated properly so this patch update it to be able to build the package
     # This patch will probably be removed in the next version
     # If it does not build without it, you just need to do a npm update in the antares project and copy the patch
-    # https://github.com/antares-sql/antares/pull/1005
+    # Backport of the following PR to 1.0.0, as develop has a different lockfile:
+    # https://github.com/antares-sql/antares/pull/1092
     (fetchpatch2 {
-      url = "https://github.com/antares-sql/antares/commit/6b2a45d93cf7fefdc92e0d87f390cd21a069b9a4.patch?full_index=1";
-      hash = "sha256-2dOGY0K6jMxSLNLDhwy/+ysTRB24XRXSoDu1AVxi4w4=";
+      url = "https://github.com/hatch01/antares/commit/f5fe762e240992193cbad1c27e084e155fbd07df.patch?full_index=1";
+      hash = "sha256-3g3mvAx5UA1RhKudwZxQpVt+hj27bYaGEmBGo2PCH14=";
     })
   ];
 
-  nodejs = nodejs_22;
+  nodejs = nodejs_26;
 
-  buildInputs = [ nodejs_22 ];
+  buildInputs = [ nodejs_26 ];
 
   nativeBuildInputs = [
     copyDesktopItems
-    icoutils
   ];
 
   npmBuildScript = "compile";
+  npmRebuildFlags = [ "--ignore-scripts" ];
 
   installPhase = ''
     runHook preInstall
@@ -52,15 +52,13 @@ buildNpmPackage rec {
     find -name "*.ts" | xargs rm -f
     makeWrapper ${lib.getExe electron} $out/bin/antares \
       --add-flags $out/lib/node_modules/antares/main.js
+    for icon in assets/linux/*.png; do
+      size=$(basename "$icon" .png)
+      install -Dm644 "$icon" "$out/share/icons/hicolor/$size/apps/antares.png"
+    done
     runHook postInstall
-
-    # Install icon files
-    mkdir -pv $out/share/icon/
-    icotool -x assets/icon.ico
-    cp icon_1_256x256x32.png $out/share/icon/antares.png
   '';
 
-  npmFlags = [ "--legacy-peer-deps" ];
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
   env.PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
 

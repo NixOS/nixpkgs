@@ -6,13 +6,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "witr";
-  version = "0.3.3";
+  version = "0.5.0";
 
   src = fetchFromGitHub {
     owner = "pranshuparmar";
     repo = "witr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xlVzDEYm/45jmEZKQQeEMSGk2ySjOdkkynRs9Q9qIiY=";
+    hash = "sha256-x+yUkheQ56zFgw7UllvV0vyXpsKcrJy533CMfj2rLaI=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -31,8 +31,8 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X=github.com/pranshuparmar/witr/internal/version.Commit=$(cat COMMIT)"
-    ldflags+=" -X=github.com/pranshuparmar/witr/internal/version.BuildDate=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X=github.com/pranshuparmar/witr/internal/version.Commit=$(cat COMMIT)")
+    ldflags+=("-X=github.com/pranshuparmar/witr/internal/version.BuildDate=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   nativeBuildInputs = [ installShellFiles ];
@@ -44,6 +44,8 @@ buildGoModule (finalAttrs: {
   postInstall = ''
     installManPage docs/cli/witr.1
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Command-line tool to find out why processes are running";

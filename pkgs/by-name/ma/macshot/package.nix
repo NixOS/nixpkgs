@@ -8,14 +8,14 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "macshot";
-  version = "4.1.2";
+  version = "4.4.0";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
     url = "https://github.com/sw33tLie/macshot/releases/download/v${finalAttrs.version}/MacShot.dmg";
-    hash = "sha256-5o8l6MvGs58zSPKaR4RQZ2UgWsqcQRaRUsd8cS62VVg=";
+    hash = "sha256-BSYvQVmAMdslbSfm77MFJpK3e8eGcLhVTyhiWMuReDU=";
   };
 
   sourceRoot = ".";

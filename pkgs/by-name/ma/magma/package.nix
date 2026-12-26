@@ -71,7 +71,9 @@ let
   # NOTE: The hip.gpuTargets are prefixed with "gfx" instead of "sm" like flags.realArches.
   #   For some reason, Magma's CMakeLists.txt file does not handle the "gfx" prefix, so we must
   #   remove it.
-  rocmArches = lists.map (x: strings.removePrefix "gfx" x) rocmPackages.clr.gpuTargets;
+  rocmArches =
+    lists.map (x: strings.removePrefix "gfx" x)
+      rocmPackages.clr.localGpuTargets or rocmPackages.clr.gpuTargets;
   supportedRocmArches = lists.intersectLists rocmArches supportedGpuTargets;
   unsupportedRocmArches = lists.subtractLists supportedRocmArches rocmArches;
 
@@ -115,6 +117,9 @@ assert (builtins.match "[^[:space:]]*" gpuTargetString) != null;
 stdenv.mkDerivation (finalAttrs: {
   pname = "magma";
   version = "2.9.0";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "icl-utk-edu";
@@ -179,6 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     ninja
     perl # for make generate
+    python3 # for make generate
     gfortran
   ]
   ++ lists.optionals cudaSupport [

@@ -7,6 +7,7 @@ args@{
   ninja,
   pkg-config,
   ctestCheckHook,
+  testers,
 }:
 let
   # The behavior of OneTBB does not change if it is built with hwloc with support for CUDA.
@@ -44,6 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
     #
     # <https://github.com/uxlfoundation/oneTBB/pull/1849>
     ./fix-libtbbmalloc-dlopen.patch
+
+    # <https://github.com/uxlfoundation/oneTBB/pull/2194>
+    ./fix-hwloc-nullptr-deref.patch
   ];
 
   nativeBuildInputs = [
@@ -57,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
     hwloc
   ];
 
+  strictDeps = true;
+
   doCheck = !stdenv.hostPlatform.isStatic;
 
   dontUseNinjaCheck = true;
@@ -67,11 +73,13 @@ stdenv.mkDerivation (finalAttrs: {
     "test_arena_constraints"
   ];
 
-  # Disable failing test on musl
+  # Disable failing tests on musl
   # test/conformance/conformance_resumable_tasks.cpp:37:24: error: ‘suspend’ is not a member of ‘tbb::v1::task’; did you mean ‘tbb::detail::r1::suspend’?
+  # test_eh_algorithms: hangs
   postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
     substituteInPlace test/CMakeLists.txt \
-      --replace-fail 'tbb_add_test(SUBDIR conformance NAME conformance_resumable_tasks DEPENDENCIES TBB::tbb)' ""
+      --replace-fail 'tbb_add_test(SUBDIR conformance NAME conformance_resumable_tasks DEPENDENCIES TBB::tbb)' "" \
+      --replace-fail 'tbb_add_test(SUBDIR tbb NAME test_eh_algorithms DEPENDENCIES TBB::tbb)' ""
   '';
 
   cmakeFlags = [
@@ -97,6 +105,17 @@ stdenv.mkDerivation (finalAttrs: {
     HWLOC_SYNTHETIC = "node:1 core:1 pu:1";
   };
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
+  __structuredAttrs = true;
+
   meta = {
     description = "oneAPI Threading Building Blocks";
     homepage = "https://uxlfoundation.github.io/oneTBB/";
@@ -115,7 +134,9 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       silvanshade
       thoughtpolice
-      tmarkus
+      AAAAAASomeThingsFailToEvaluate
     ];
+    pkgConfigModules = [ "tbb" ];
+    cmakeConfigModules = [ "TBB" ];
   };
 })

@@ -4,27 +4,27 @@
   fetchFromGitHub,
 }:
 
-buildNpmPackage rec {
+buildNpmPackage (finalAttrs: {
   pname = "whistle";
-  version = "2.10.2";
+  version = "2.10.16";
 
   src = fetchFromGitHub {
     owner = "avwo";
     repo = "whistle";
-    rev = "v${version}";
-    hash = "sha256-Rql8aSUVZiKbLOZFpIN8GCadloeNcab84mrRJzopV6k=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-t7t3D/31tAU+f7X29MzXh6oj0eG/XLuGUwQ7LT/vPpw=";
   };
 
-  npmDepsHash = "sha256-uY6a4suEPSwWtZTs4gutd38gwm+9Tef6LX+GPoqUQrA=";
+  npmDepsHash = "sha256-ajP9leQS6eVsuTpXLfzVMS1g0g6ifKrSl9BeirxmACU=";
 
   dontNpmBuild = true;
 
   meta = {
     description = "HTTP, HTTP2, HTTPS, Websocket debugging proxy";
     homepage = "https://github.com/avwo/whistle";
-    changelog = "https://github.com/avwo/whistle/blob/${src.rev}/CHANGELOG.md";
+    changelog = "https://github.com/avwo/whistle/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ VZstless ];
     mainProgram = "whistle";
   };
-}
+})

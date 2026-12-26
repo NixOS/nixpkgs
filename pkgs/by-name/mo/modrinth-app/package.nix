@@ -3,6 +3,7 @@
   stdenv,
   addDriverRunpath,
   alsa-lib,
+  bubblewrap,
   flite,
   glib,
   glib-networking,
@@ -20,16 +21,20 @@
   libGL,
   libjack2,
   libpulseaudio,
+  libxkbcommon,
   modrinth-app-unwrapped,
   pipewire,
   symlinkJoin,
   udev,
+  vulkan-loader,
+  wayland,
   wrapGAppsHook3,
   libxxf86vm,
   libxrandr,
   libxext,
   libxcursor,
   libx11,
+  xdg-dbus-proxy,
   xrandr,
 }:
 
@@ -63,8 +68,13 @@ symlinkJoin {
       libxrandr
       libxxf86vm
 
+      # sdl3 (Minecraft 26.x)
+      libxkbcommon
+      wayland
+
       # lwjgl
       (lib.getLib stdenv.cc.cc)
+      vulkan-loader # Minecraft 26.x Vulkan backend
 
       # narrator support
       flite
@@ -84,7 +94,13 @@ symlinkJoin {
     gappsWrapperArgs+=(
       --prefix PATH : ${lib.makeSearchPath "bin/java" jdks}
       ${lib.optionalString stdenv.hostPlatform.isLinux ''
-        --prefix PATH : ${lib.makeBinPath [ xrandr ]}
+        --prefix PATH : ${
+          lib.makeBinPath [
+            bubblewrap
+            xdg-dbus-proxy
+            xrandr
+          ]
+        }
         --set LD_LIBRARY_PATH $runtimeDependencies
       ''}
     )

@@ -17,6 +17,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ autoreconfHook ];
   depsBuildBuild = [ pkgsBuildBuild.stdenv.cc ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
   patches = [
     ./cross.patch
     ./no-struct-hack.patch

@@ -9,6 +9,7 @@
   libarchive,
   libraw,
   mpv,
+  openslide,
   pugixml,
   qt6,
   qt6Packages,
@@ -17,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "photoqt";
-  version = "5.4.1";
+  version = "5.5";
 
   src = fetchurl {
     url = "https://photoqt.org/downloads/source/photoqt-${finalAttrs.version}.tar.gz";
-    hash = "sha256-vCihM84yDfDbz77qigIFQH/LIarH6IHKS3QdFPLZ8Lc=";
+    hash = "sha256-rbwu7T8GjfsiWSndCrV335XtNKz9ZbkQ+VHREf1HG98=";
   };
 
   nativeBuildInputs = [
@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     graphicsmagick
     libarchive
     libraw
+    openslide
     pugixml
     qt6.qtbase
     qt6.qtcharts

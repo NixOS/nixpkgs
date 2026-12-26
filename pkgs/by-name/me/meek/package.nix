@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
     owner = "anti-censorship/pluggable-transports";
     repo = "meek";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-zmIRXrHWrEzR+RcX/gkuqw2oBmyGoXDQ45ZjA4vwGSs=";
+    hash = "sha256-zmIRXrHWrEzR+RcX/gkuqw2oBmyGoXDQ45ZjA4vwGSs=";
   };
 
   vendorHash = "sha256-eAO6vEPKqWWZkmJXmOCeTa7TE8opynYvvxzPDSe9p+I=";
@@ -31,6 +31,8 @@ buildGoModule (finalAttrs: {
     installManPage doc/meek-client.1
     installManPage doc/meek-server.1
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Blocking-resistant pluggable transport for Tor";

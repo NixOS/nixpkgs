@@ -14,21 +14,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "libtmux";
-  version = "0.61.0";
+  version = "0.70.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tmux-python";
     repo = "libtmux";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZhVwe6JQTDQDozHHOpwkzWsfSxiP43W4asRngokC7gU=";
+    hash = "sha256-ogJ5ssBL0xU7GX+sw03L1i2DwDGJWaBrAVHz3iuNFCw=";
   };
-
-  patches = [ ./0001-fix-test_control_mode_stdout_preserves_non_ascii_out.patch ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail '"--doctest-docutils-modules",' ""
+    substituteInPlace tests/test_session.py \
+      --replace-fail '"exec /bin/cat"' '"exec cat"'
   '';
 
   build-system = [ hatchling ];
@@ -44,7 +44,10 @@ buildPythonPackage (finalAttrs: {
 
   enabledTestPaths = [ "tests" ];
 
-  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [ "tests/test/test_retry.py" ];
+  disabledTestPaths = [
+    "tests/test_docs_capabilities.py"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "tests/test/test_retry.py" ];
   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
     # basename for sleep is coreutils, not sleep
     "test_break_pane_no_name_uses_natural_name"

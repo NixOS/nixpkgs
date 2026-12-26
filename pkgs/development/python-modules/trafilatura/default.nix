@@ -11,7 +11,6 @@
   charset-normalizer,
   courlan,
   htmldate,
-  justext,
   lxml,
   urllib3,
 
@@ -23,25 +22,27 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "trafilatura";
-  version = "2.2.0";
+  version = "2.4.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "adbar";
     repo = "trafilatura";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-U6sqUuPQZiv7VMCJ5lLJ3qqdEBq60J82nHHlGdCOyX4=";
+    hash = "sha256-jsBq/8P1fZ3s/fTgUa8VokaQRHPuEucaRqEK5mOYv8g=";
   };
 
   build-system = [ setuptools ];
 
+  pythonRelaxDeps = [
+    "charset_normalizer"
+    "urllib3"
+  ];
   dependencies = [
     certifi
     charset-normalizer
     courlan
     htmldate
-    justext
     lxml
     urllib3
   ];
@@ -69,6 +70,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   pythonImportsCheck = [ "trafilatura" ];
+
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Python package and command-line tool designed to gather text on the Web";

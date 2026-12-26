@@ -2,36 +2,37 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  gitUpdater,
+  pyprojectVersionPatchHook,
   pythonOlder,
   hatch-vcs,
   hatchling,
   python-dateutil,
   typing-extensions,
   tzdata,
-  hypothesis,
-  pyprojectVersionPatchHook,
   pytestCheckHook,
+  pytz,
 }:
 
 buildPythonPackage (finalAttrs: {
-  version = "7.2.2";
   pname = "icalendar";
+  version = "7.3.3";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "collective";
+    owner = "PyCalendar";
     repo = "icalendar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QDxyMotlG50khBP9luRwoXa9YyZ5qOA/vbdHMwFXv3g=";
+    hash = "sha256-c0dpWdeJoCYSVeQZEnZEFuAC/nAWTY3b3b0zkopSi/U=";
   };
-
-  nativeBuildInputs = [
-    pyprojectVersionPatchHook
-  ];
 
   build-system = [
     hatch-vcs
     hatchling
+  ];
+
+  nativeBuildInputs = [
+    pyprojectVersionPatchHook
   ];
 
   dependencies = [
@@ -44,9 +45,11 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    hypothesis
     pytestCheckHook
+    pytz
   ];
+
+  pythonImportsCheck = [ "icalendar" ];
 
   disabledTests = [
     # AssertionError: assert {'Atlantic/Jan_Mayen'} == {'Arctic/Longyearbyen'}
@@ -56,12 +59,18 @@ buildPythonPackage (finalAttrs: {
 
   enabledTestPaths = [ "src/icalendar" ];
 
+  passthru.updateScript = gitUpdater {
+    rev-prefix = "v";
+    allowedVersions = "^[0-9.]+$";
+  };
+
   meta = {
-    changelog = "https://github.com/collective/icalendar/blob/${finalAttrs.src.tag}/CHANGES.rst";
     description = "Parser/generator of iCalendar files";
-    mainProgram = "icalendar";
     homepage = "https://github.com/collective/icalendar";
+    changelog = "https://github.com/collective/icalendar/blob/${finalAttrs.src.rev}/CHANGES.rst";
     license = lib.licenses.bsd2;
-    maintainers = with lib.maintainers; [ olcai ];
+    maintainers = with lib.maintainers; [ iamanaws ];
+    teams = with lib.teams; [ ngi ];
+    mainProgram = "icalendar";
   };
 })

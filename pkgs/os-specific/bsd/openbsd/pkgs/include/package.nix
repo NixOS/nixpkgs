@@ -7,6 +7,7 @@
   rpcgen,
   mtree,
   pax,
+  perl,
   buildPackages,
 }:
 mkDerivation {
@@ -44,8 +45,13 @@ mkDerivation {
     mtree
     openbsdSetupHook
     pax
+    perl
     rpcgen
   ];
+
+  postPatch = ''
+    substituteInPlace lib/libcrypto/Makefile --replace-fail /usr/bin/perl perl
+  '';
 
   makeFlags = [
     "RPCGEN_CPP=${buildPackages.stdenv.cc.cc}/bin/cpp"
@@ -53,4 +59,9 @@ mkDerivation {
   ];
 
   headersOnly = true;
+
+  # The includes loop ignores errors from individual libraries.
+  postIncludes = ''
+    test -s "$out/include/openssl/obj_mac.h"
+  '';
 }

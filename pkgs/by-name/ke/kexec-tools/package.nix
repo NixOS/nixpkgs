@@ -10,16 +10,16 @@
   zstd,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "kexec-tools";
   version = "2.0.32";
 
   src = fetchurl {
     urls = [
-      "mirror://kernel/linux/utils/kernel/kexec/${pname}-${version}.tar.xz"
-      "http://horms.net/projects/kexec/kexec-tools/${pname}-${version}.tar.xz"
+      "mirror://kernel/linux/utils/kernel/kexec/kexec-tools-${finalAttrs.version}.tar.xz"
+      "http://horms.net/projects/kexec/kexec-tools/kexec-tools-${finalAttrs.version}.tar.xz"
     ];
-    sha256 = "sha256-j4FCKl/SNiz2ywAbUR5TVWXtDzLC9EUfteto/tZxCl0=";
+    hash = "sha256-j4FCKl/SNiz2ywAbUR5TVWXtDzLC9EUfteto/tZxCl0=";
   };
 
   patches = [
@@ -52,6 +52,8 @@ stdenv.mkDerivation rec {
     zstd
   ];
 
+  strictDeps = true;
+
   enableParallelBuilding = true;
 
   passthru = {
@@ -63,6 +65,8 @@ stdenv.mkDerivation rec {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "http://horms.net/projects/kexec/kexec-tools";
     description = "Tools related to the kexec Linux feature";
@@ -70,7 +74,6 @@ stdenv.mkDerivation rec {
     badPlatforms = [
       "microblaze-linux"
       "microblazeel-linux"
-      "riscv64-linux"
       "riscv32-linux"
       "sparc-linux"
       "sparc64-linux"
@@ -78,5 +81,6 @@ stdenv.mkDerivation rec {
     ];
     license = lib.licenses.gpl2Only;
     mainProgram = "kexec";
+    maintainers = [ lib.maintainers.zowoq ];
   };
-}
+})

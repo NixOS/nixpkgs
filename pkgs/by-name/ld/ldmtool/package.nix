@@ -13,7 +13,7 @@
   json-glib,
   lvm2,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   preConfigure = ''
     sed -i docs/reference/ldmtool/Makefile.am \
-      -e 's|-nonet http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl|--nonet ${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl|g'
+      -e 's|-nonet http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl|--nonet ${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl|g'
   '';
 
   configureScript = "sh autogen.sh";

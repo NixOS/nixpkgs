@@ -28,6 +28,19 @@ buildPythonPackage (finalAttrs: {
       includes = [ "pyproject.toml" ];
       hash = "sha256-NcXFXYJe3ve4qAGzOVZv9hBx4MTwxRtIYp1GRD1g0qw=";
     })
+    # Replace settings deprecated in django-allauth >= 65.4 and >= 65.5.
+    (fetchpatch {
+      name = "allauth-login-methods.patch";
+      url = "https://gitlab.com/mailman/mailman-web/-/commit/1af9f7c900c310b60ac17ae71e0cbb68ee97c0b9.patch";
+      includes = [ "mailman_web/settings/mailman.py" ];
+      hash = "sha256-k1BbqyU5xM+mkCwW6I/8lhrqtKWZCI9K2cCXvoVNsCQ=";
+    })
+    (fetchpatch {
+      name = "allauth-signup-fields.patch";
+      url = "https://gitlab.com/mailman/mailman-web/-/commit/3713b55989fbf0e5e79a6df64fd41cfdd3353262.patch";
+      includes = [ "mailman_web/settings/mailman.py" ];
+      hash = "sha256-4a736FCykzW4G4Gt41ycuyS5PrIfO1l8DMOyxQVpMOA=";
+    })
   ];
 
   postPatch = ''
@@ -50,7 +63,10 @@ buildPythonPackage (finalAttrs: {
   doCheck = false;
 
   makeWrapperArgs = [
-    "--suffix PATH : ${lib.makeBinPath [ sassc ]}"
+    "--suffix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ sassc ])
   ];
 
   passthru.tests = { inherit (nixosTests) mailman; };
