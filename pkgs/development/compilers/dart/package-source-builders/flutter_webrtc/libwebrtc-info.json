@@ -12,5 +12,12 @@
       "linux-x64": "sha256-i7YWInDjoIjtuo7Y19m20zXJpIQCa4Ez4uFT/PtXDCY=",
       "linux-arm64": "sha256-BHy0RtxoTnnEtoLLFz16+kt1uddwochNlvz2n4FgumU="
     }
+  },
+  "1.7.0": {
+    "version": "m150.7871.09",
+    "hashes": {
+      "linux-x64": "sha256-yoY9l0Lu1TP4zYtoip6kT4+pEPWFi+rG0qejG56gzPE=",
+      "linux-arm64": "sha256-SOzazyMSGUzTsJCC9fIEmI/+3uv8ZHZ+chc97/EsQ/U="
+    }
   }
 }

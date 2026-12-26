@@ -53,7 +53,7 @@ get_libwebrtc_version() {
 get_libwebrtc_hash() {
   local platform="$1"
   local version="$2"
-  local url="https://github.com/webrtc-sdk/libwebrtc/releases/download/${version}/libwebrtc-${platform}-release.zip"
+  local url="https://github.com/webrtc-sdk/webrtc-build/releases/download/${version}/libwebrtc-${platform}-release.zip"
 
   local hash
   hash=$(nix-prefetch-url --unpack --name "$(basename "$url")" "$url")
