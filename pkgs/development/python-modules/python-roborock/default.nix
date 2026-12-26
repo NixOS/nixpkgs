@@ -29,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-roborock";
-  version = "7.26.1";
+  version = "7.41.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Python-roborock";
     repo = "python-roborock";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4PHNnlFauzD8SAQ/OYTszAdH5BEjcjFBkavasSr7diI=";
+    hash = "sha256-vVMX15+lFxFlTa7DzniyrFFRtZvtehhpoeNJFN6H2o8=";
   };
 
   build-system = [ hatchling ];
