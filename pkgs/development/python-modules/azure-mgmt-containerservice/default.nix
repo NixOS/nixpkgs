@@ -10,13 +10,13 @@
 
 buildPythonPackage rec {
   pname = "azure-mgmt-containerservice";
-  version = "41.9.0";
+  version = "41.10.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_containerservice";
     inherit version;
-    hash = "sha256-0l5DK4xAsTjt03ROGCQZsL3+rM/pR2xKunNz8aIvgpI=";
+    hash = "sha256-pBE/EGRdevQ2sXtPDWTsevESPTYn4kLOsrCEeVRrybM=";
   };
 
   build-system = [ setuptools ];
