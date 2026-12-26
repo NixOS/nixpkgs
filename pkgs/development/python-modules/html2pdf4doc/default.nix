@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "html2pdf4doc";
-  version = "0.0.35";
+  version = "0.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "strictdoc-project";
     repo = "html2pdf4doc_python";
     tag = finalAttrs.version;
-    hash = "sha256-xq2j39OyBoQPQGpMn7xQiRGq8sBkrqqL8mCjEzSdLAA=";
+    hash = "sha256-9TSDKeKU26lniRWRHyKfdKFMRCvxEq4zZ4UuwzKxzo8=";
   };
 
   build-system = [
