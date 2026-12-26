@@ -1,0 +1,17 @@
+--- a/plugins/obs-vst/obs-vst.cpp
++++ b/plugins/obs-vst/obs-vst.cpp
+@@ -214,7 +214,13 @@
+ 		         << "/usr/local/lib64/lxvst/"
+ 		         << "/usr/local/lib64/linux_vst/"
+ 		         << home + "/.vst/"
+-		         << home + "/.lxvst/";
++		         << home + "/.lxvst/"
++		         << home + "/.nix-profile/lib/vst/"
++		         << home + "/.nix-profile/lib/lxvst/"
++		         << "/etc/profiles/per-user/" + qEnvironmentVariable("USER") + "/lib/vst/"
++		         << "/etc/profiles/per-user/" + qEnvironmentVariable("USER") + "/lib/lxvst/"
++		         << "/run/current-system/sw/lib/vst/"
++		         << "/run/current-system/sw/lib/lxvst/";
+ 		// clang-format on
+ 	}
+ #endif

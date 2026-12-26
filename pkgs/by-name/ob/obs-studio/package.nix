@@ -132,11 +132,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   separateDebugInfo = isLinux;
 
+  patches = [
+    # OBS's default VST paths miss Nix profiles
+    ./vst-nix-profiles.patch
+  ]
   # Build with Ninja instead of Xcode: without its Xcode, SDK and buildspec
   # checks, and with what Xcode would set up (ARC, modules, Swift's bridging
   # header, the bundle's rpaths and install names, GNU extensions for the SDK's
   # modules).
-  patches = optional isDarwin ./darwin-ninja.patch;
+  ++ optional isDarwin ./darwin-ninja.patch;
 
   nativeBuildInputs = [
     cmake
