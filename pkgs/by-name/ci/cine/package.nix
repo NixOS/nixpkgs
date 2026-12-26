@@ -12,21 +12,23 @@
   glib,
   gtk4,
   libadwaita,
+  mpv-unwrapped,
   libGL,
   pkg-config,
   python3Packages,
+  yt-dlp,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "cine";
-  version = "1.8.8";
+  version = "1.9.3";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "diegopvlk";
     repo = "Cine";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-C8gUFeNVc1UNrbEsuTrwz7prekVkUHjeZ/46/eA0CQI=";
+    hash = "sha256-fzazeCQAK3LwhZwGlY3CwXMh6iSOyxdJ9Qsd1jh9x1g=";
     fetchSubmodules = true;
   };
 
@@ -53,11 +55,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
   dependencies = with python3Packages; [
     pygobject3
     mpv
+    pillow
   ];
 
   preFixup = ''
-    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-    makeWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libGL ]})
+      makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+      makeWrapperArgs+=(--prefix LD_LIBRARY_PATH : ${
+        lib.makeLibraryPath [
+          mpv-unwrapped
+          libGL
+        ]
+      }
+      --prefix PATH : ${lib.makeBinPath [ yt-dlp ]}
+    )
   '';
 
   meta = {
