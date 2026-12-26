@@ -2957,6 +2957,8 @@ self: super: with self; {
 
   canvasapi = callPackage ../development/python-modules/canvasapi { };
 
+  cappa = callPackage ../development/python-modules/cappa { };
+
   capstone = callPackage ../development/python-modules/capstone { inherit (pkgs) capstone; };
 
   capstone_4 = callPackage ../development/python-modules/capstone/4.nix {
@@ -21905,6 +21907,8 @@ self: super: with self; {
   txzmq = callPackage ../development/python-modules/txzmq { };
 
   ty = callPackage ../development/python-modules/ty { inherit (pkgs) ty; };
+
+  type-lens = callPackage ../development/python-modules/type-lens { };
 
   typechecks = callPackage ../development/python-modules/typechecks { };
 
