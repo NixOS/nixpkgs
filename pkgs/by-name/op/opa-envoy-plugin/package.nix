@@ -14,16 +14,16 @@ assert
 
 buildGoModule (finalAttrs: {
   pname = "opa-envoy-plugin";
-  version = "1.23.0-envoy-1";
+  version = "1.23.3-envoy";
 
   src = fetchFromGitHub {
     owner = "open-policy-agent";
     repo = "opa-envoy-plugin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UYMCt94cmLjIbElzUdh8jz0Ule29cv3D8CVmyCxfdak=";
+    hash = "sha256-Xi4n1qdQ1HcmA9TODjyLbXF8Nm5S7pGTu0pqvRUpSEU=";
   };
 
-  vendorHash = "sha256-ZX5Ur7af7jTU1X3KzDqt4JlpPesF6eF/XsPOzcLRIYM=";
+  vendorHash = "sha256-QKWMWgZWdIoqLDigBtznWoJ7BZ9R6MUquN0bM2fLDWA=";
 
   nativeBuildInputs = [ installShellFiles ];
 
