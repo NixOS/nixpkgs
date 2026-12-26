@@ -24,9 +24,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail "typer-slim" "typer"
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.8.2,<0.11.0" "uv_build"
   '';
+
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = with python3Packages; [ uv-build ];
 
