@@ -2351,10 +2351,6 @@ with pkgs;
 
   pdfminer = with python3Packages; toPythonApplication pdfminer-six;
 
-  phosh-mobile-settings =
-    callPackage ../applications/window-managers/phosh/phosh-mobile-settings.nix
-      { };
-
   inherit (callPackages ../tools/security/pinentry { })
     pinentry-curses
     pinentry-emacs
@@ -9565,6 +9561,8 @@ with pkgs;
   pgadmin4-desktopmode = pgadmin4.override { server-mode = false; };
 
   philipstv = with python3Packages; toPythonApplication philipstv;
+
+  phosh-osk-data = recurseIntoAttrs (callPackages ../by-name/st/stevia/phosh-osk-data { });
 
   pyupgrade = with python3Packages; toPythonApplication pyupgrade;
 

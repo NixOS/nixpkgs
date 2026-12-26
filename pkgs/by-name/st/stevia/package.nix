@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitLab,
+  fetchurl,
   meson,
   ninja,
   pkg-config,
@@ -9,7 +9,6 @@
   wayland-scanner,
   wrapGAppsHook3,
   appstream,
-  cmake,
   feedbackd,
   fzf,
   uim,
@@ -24,21 +23,17 @@
   libhandy,
   libxkbcommon,
   systemdLibs,
-  nix-update-script,
+  directoryListingUpdater,
   dconf,
+  presage,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "stevia";
   version = "0.59.0";
 
-  src = fetchFromGitLab {
-    domain = "gitlab.gnome.org";
-    owner = "World/Phosh";
-    repo = "stevia";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-/yaXYxAQvpaoJqoMI2kP0VnonUpogz4D+eQ7jWAa3gQ=";
-    # Workaround for https://github.com/NixOS/nixpkgs/issues/485701
-    forceFetchGit = true;
+  src = fetchurl {
+    url = "https://sources.phosh.mobi/releases/phosh-osk-stevia/phosh-osk-stevia-${finalAttrs.version}.tar.xz";
+    hash = "sha256-l/nUAgG6dY9O9s6mnjb+fJvef7lCukMeLNHWRAxkY48=";
   };
 
   mesonFlags = [
@@ -47,13 +42,18 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dsystemd_user_unit_dir=${placeholder "out"}/lib/systemd/user"
   ];
 
+  patches = [
+    # https://gitlab.gnome.org/World/Phosh/stevia/-/merge_requests/352
+    ./0001-presage-Check-XDG_DATA_DIRS-for-dictionaries.patch
+    ./0002-hunspell-Check-XDG_DATA_DIRS-for-dictionaries.patch
+  ];
+
   postPatch = ''
     patchShebangs --build tools/write-layout-info.py
   '';
 
   nativeBuildInputs = [
     meson
-    cmake
     ninja
     pkg-config
     python3
@@ -71,7 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
     gst_all_1.gst-devtools
     gnome-desktop
     gtk3
-    hunspell
     libsoup_3
     hunspell
     uim
@@ -80,9 +79,14 @@ stdenv.mkDerivation (finalAttrs: {
     libxkbcommon
     systemdLibs
     dconf
+    (presage.override { withHunspell = false; })
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = directoryListingUpdater {
+      pname = "phosh-osk-stevia";
+    };
+  };
 
   meta = {
     description = "User friendly on screen keyboard for Phosh";

@@ -1,0 +1,52 @@
+From 8c3f1eba58957ae6fa7c416524624d62a2ca2cb0 Mon Sep 17 00:00:00 2001
+From: David Wronek <david.wronek@mainlining.org>
+Date: Tue, 22 Dec 2026 19:35:26 +0100
+Subject: [PATCH 2/2] hunspell: Check XDG_DATA_DIRS for dictionaries
+
+Signed-off-by: David Wronek <david.wronek@mainlining.org>
+---
+ src/completers/pos-completer-hunspell.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/src/completers/pos-completer-hunspell.c b/src/completers/pos-completer-hunspell.c
+index 69f2a0b..0939597 100644
+--- a/src/completers/pos-completer-hunspell.c
++++ b/src/completers/pos-completer-hunspell.c
+@@ -501,6 +501,8 @@ pos_completer_hunspell_find_dict (const char  *lang,
+   g_auto (GStrv) paths = g_strsplit (POS_HUNSPELL_DICT_PATH, ":", -1);
+   g_autofree char *upcase_region = g_ascii_strup (region, -1);
+   g_autofree char *locale = NULL;
++  char *hunspell_dirs[] = {"hunspell", "myspell", NULL};
++  const char * const *data_dirs;
+ 
+   g_assert (lang);
+   g_assert (region);
+@@ -519,5 +521,25 @@ pos_completer_hunspell_find_dict (const char  *lang,
+       return TRUE;
+     }
+   }
++
++  /* Check all XDG_DATA_DIRS */
++  data_dirs = g_get_system_data_dirs ();
++  for (int i = 0; hunspell_dirs[i] != NULL; i++)
++    for (int j = 0; data_dirs[j] != NULL; j++) {
++      g_autofree char *dict = g_strdup_printf ("%s/%s/%s.dic", data_dirs[j],
++                                               hunspell_dirs[i], locale);
++      g_autofree char *aff = g_strdup_printf ("%s/%s/%s.aff", data_dirs[j],
++                                              hunspell_dirs[i], locale);
++
++      if (g_file_test (dict, G_FILE_TEST_EXISTS) &&
++          g_file_test (aff, G_FILE_TEST_EXISTS)) {
++        if (aff_path)
++          *aff_path = g_steal_pointer (&aff);
++        if (dict_path)
++          *dict_path = g_steal_pointer (&dict);
++        return TRUE;
++      }
++    }
++
+   return FALSE;
+ }
+-- 
+2.56.1
+
