@@ -1,6 +1,7 @@
 {
   sable-next-unwrapped,
   rustPlatform,
+  nixosTests,
   aws-lc,
   cacert,
   gdk-pixbuf,
@@ -58,6 +59,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     SABLE_BUILD_FLAVOR = "stable";
     VERSION = finalAttrs.version;
     ZSTD_SYS_USE_PKG_CONFIG = true;
+  };
+
+  passthru.tests = {
+    inherit (nixosTests) sable;
   };
 
   meta = {
