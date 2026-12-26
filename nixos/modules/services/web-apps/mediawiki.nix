@@ -316,7 +316,24 @@ in
           else
             "http://localhost";
         defaultText = ''
-          if "mediawiki uses ssl" then "{"https" else "http"}://''${cfg.hostName}" else "http://localhost";
+          if config.services.mediawiki.webserver == "apache" then
+            "''${
+              if
+                config.services.mediawiki.httpd.virtualHost.addSSL || config.services.mediawiki.httpd.virtualHost.forceSSL || config.services.mediawiki.httpd.virtualHost.onlySSL
+              then
+                "https"
+              else
+                "http"
+            }://''${config.services.mediawiki.httpd.virtualHost.hostName}"
+            else if config.services.mediawiki.webserver == "nginx" then
+            let
+              hasSSL = host: host.forceSSL || host.addSSL;
+            in
+            "''${
+              if hasSSL config.services.nginx.virtualHosts.''${config.services.mediawiki.nginx.hostName} then "https" else "http"
+              }://''${config.services.mediawiki.nginx.hostName}"
+          else
+            "http://localhost"
         '';
         example = "https://wiki.example.org";
         description = "URL of the wiki.";
@@ -350,9 +367,9 @@ in
           else
             "root@localhost";
         defaultText = literalExpression ''
-          if cfg.webserver == "apache" then
-            if cfg.httpd.virtualHost.adminAddr != null then
-              cfg.httpd.virtualHost.adminAddr
+          if config.services.mediawiki.webserver == "apache" then
+            if config.services.mediawiki.httpd.virtualHost.adminAddr != null then
+            config.services.mediawiki.httpd.virtualHost.adminAddr
             else
               config.services.httpd.adminAddr else "root@localhost"
         '';

@@ -67,7 +67,7 @@ in
     secretKeyFile = lib.mkOption {
       type = lib.types.path;
       default = "${cfg.dataDir}/secret_key.txt";
-      defaultText = lib.literalExpression ''"''${cfg.dataDir}/secret_key.txt"'';
+      defaultText = lib.literalExpression ''"''${config.services.inventree.dataDir}/secret_key.txt"'';
       example = "/run/keys/inventree-secret-key";
       description = ''
         Path to a file containing the secret key

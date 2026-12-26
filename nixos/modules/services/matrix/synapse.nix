@@ -1012,7 +1012,7 @@ in
                     {
                       sqlite3 = null;
                       psycopg2 = "matrix-synapse";
-                    }.''${cfg.settings.database.name};
+                    }.''${config.services.matrix-synapse.settings.database.name};
                   '';
                   description = ''
                     Username to connect with psycopg2, set to null

@@ -608,7 +608,7 @@ in
                   else
                     null;
                 defaultText = literalExpression ''
-                  if cfg.lovelaceConfig != null || cfg.lovelaceConfigFile != null then {
+                  if config.services.home-assistant.lovelaceConfig != null || config.services.home-assistant.lovelaceConfigFile != null then {
                     mode = "yaml";
                     filename = "ui-lovelace.yaml";
                     title = "Overview";
@@ -636,7 +636,7 @@ in
                 );
                 default = if cfg.customLovelaceModules != [ ] then "yaml" else null;
                 defaultText = literalExpression ''
-                  if cfg.customLovelaceModules != [ ] then "yaml" else null
+                  if config.services.home-assistant.customLovelaceModules != [ ] then "yaml" else null
                 '';
                 description = ''
                   Set to `"yaml"` to load Lovelace resources from YAML configuration,

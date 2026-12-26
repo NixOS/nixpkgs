@@ -99,11 +99,11 @@ in
         options = {
           schema_version = lib.mkOption {
             default = cfg.package.schema_version;
-            defaultText = lib.literalExpression "cfg.package.schema_version";
+            defaultText = lib.literalExpression "config.services.adguardhome.package.schema_version";
             type = int;
             description = ''
               Schema version for the configuration.
-              Defaults to the `schema_version` supplied by `cfg.package`.
+              Defaults to the `schema_version` supplied by `config.services.adguardhome.package`.
             '';
           };
 

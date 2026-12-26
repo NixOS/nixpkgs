@@ -200,14 +200,14 @@ in
       defaultText = lib.literalExpression ''
         {
           "overworld" = {
-            world = "''${cfg.defaultWorld}";
+            world = "''${config.services.bluemap.defaultWorld}";
             dimension = "minecraft:overworld";
             ambient-light = 0.1;
             cave-detection-ocean-floor = -5;
           };
 
           "nether" = {
-            world = "''${cfg.defaultWorld}";
+            world = "''${config.services.bluemap.defaultWorld}";
             dimension = "minecraft:the_nether";
             sorting = 100;
             sky-color = "#290000";
@@ -221,7 +221,7 @@ in
           };
 
           "end" = {
-            world = "''${cfg.defaultWorld}";
+            world = "''${config.services.bluemap.defaultWorld}";
             dimension = "minecraft:the_end";
             sorting = 200;
             sky-color = "#080010";

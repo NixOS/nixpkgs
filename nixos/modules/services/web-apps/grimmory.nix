@@ -60,7 +60,7 @@ in
     booksDir = mkOption {
       description = "Path to root directory of book library.";
       default = "${cfg.stateDir}/books";
-      defaultText = "\${cfg.stateDir}/books";
+      defaultText = literalExpression "\${config.services.grimmory.stateDir}/books";
       type = types.str;
       example = "/books";
     };
@@ -68,7 +68,7 @@ in
     bookdropDir = mkOption {
       description = "Path to directory where Grimmory watches for books to import. (`APP_BOOKDROP_FOLDER`)";
       default = "${cfg.stateDir}/bookdrop";
-      defaultText = "\${cfg.stateDir}/bookdrop";
+      defaultText = literalExpression "\${config.services.grimmory.stateDir}/bookdrop";
       type = types.str;
       example = "/bookdrop";
     };
@@ -151,7 +151,7 @@ in
     domain = mkOption {
       description = "Domain to use for the virtualhost to serve Grimmory at.";
       type = types.str;
-      example = literalExpression "grimmory.\${config.networking.domain}";
+      example = literalExpression "config.services.grimmory.\${config.networking.domain}";
     };
 
     caddy = {

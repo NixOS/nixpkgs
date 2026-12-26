@@ -183,9 +183,7 @@ in
             fetchers = mkOption {
               type = types.str;
               default = lib.getExe' cfg.package "tlsrpt-fetcher";
-              defaultText = lib.literalExpression ''
-                lib.getExe' cfg.package "tlsrpt-fetcher"
-              '';
+              defaultText = lib.literalExpression ''lib.getExe' config.services.tlsrpt.package "tlsrpt-fetcher"'';
               description = ''
                 Comma-separated list of fetcher programs that retrieve collectd data.
               '';
@@ -249,7 +247,7 @@ in
                   null;
               defaultText = lib.literalExpression ''
                 if config.services.postfix.enable && config.services.postfix.setSendmail then
-                  "/run/wrappers/bin/sendmail -i -t -f $${cfg.reportd.settings.sender_address}"
+                  "/run/wrappers/bin/sendmail -i -t -f ''${config.services.tlsrpt.reportd.settings.sender_address}"
                 else
                   null
               '';

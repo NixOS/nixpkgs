@@ -127,7 +127,7 @@ let
         name = mkOption {
           type = types.nullOr nonEmptyStringType;
           default = config.package.meta.mainProgram or (config.package.pname or (getName config.package));
-          defaultText = literalExpression "package.meta.mainProgram or package.pname";
+          defaultText = literalExpression "config.services.portmaster.package.meta.mainProgram or (config.services.portmaster.package.pname or (getName config.services.portmaster.package))";
           example = "nmap";
           description = ''
             Executable name. Set this to `null` and disable `strictLast` to

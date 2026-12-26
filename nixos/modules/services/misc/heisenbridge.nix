@@ -45,7 +45,7 @@ in
       '';
       example = "https://matrix.example.org";
       default = "http://${cfg.address}:${toString cfg.port}";
-      defaultText = "http://$${cfg.address}:$${toString cfg.port}";
+      defaultText = "http://\${config.services.heisenbridge.address}:\${toString config.services.heisenbridge.port}";
     };
 
     address = lib.mkOption {

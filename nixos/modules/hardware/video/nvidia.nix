@@ -208,7 +208,7 @@ in
         ''
         // {
           default = lib.versionAtLeast cfg.package.version "535";
-          defaultText = lib.literalExpression "lib.versionAtLeast cfg.package.version \"535\"";
+          defaultText = lib.literalExpression "lib.versionAtLeast config.hardware.nvidia.package.version \"535\"";
         };
 
       prime.nvidiaBusId = lib.mkOption {

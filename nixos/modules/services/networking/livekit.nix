@@ -77,7 +77,7 @@ in
             address = lib.mkOption {
               type = with lib.types; nullOr str;
               default = if isLocallyDistributed then "${cfg.redis.host}:${toString cfg.redis.port}" else null;
-              defaultText = lib.literalExpression "Local Redis host/port when a local ingress component is enabled else null";
+              defaultText = lib.literalExpression "if config.services.livekit.ingress.enable then \"\${config.services.livekit.redis.host}:\${toString config.services.livekit.redis.port}\" else null";
               example = "redis.example.com:6379";
               description = "Host and port used to connect to a redis instance.";
             };

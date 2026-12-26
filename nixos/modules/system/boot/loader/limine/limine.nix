@@ -259,7 +259,7 @@ in
 
     enrollConfig = lib.mkEnableOption null // {
       default = cfg.panicOnChecksumMismatch;
-      defaultText = lib.literalExpression "boot.loader.limine.panicOnChecksumMismatch";
+      defaultText = lib.literalExpression "config.boot.loader.limine.panicOnChecksumMismatch";
       description = ''
         Whether or not to enroll the config.
         Only works on EFI!
@@ -324,7 +324,7 @@ in
       signAdditionalFiles = {
         enable = lib.mkEnableOption null // {
           default = cfg.secureBoot.enable;
-          defaultText = lib.literalExpression "boot.loader.limine.secureBoot.enable";
+          defaultText = lib.literalExpression "config.boot.loader.limine.secureBoot.enable";
           description = ''
             Whether to sign the files listed in
             {option}`boot.loader.limine.additionalFiles` with

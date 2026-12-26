@@ -461,7 +461,7 @@ in
             plugins = mkOption {
               description = "Directory where grafana will automatically scan and look for plugins";
               default = if (cfg.declarativePlugins == null) then "${cfg.dataDir}/plugins" else declarativePlugins;
-              defaultText = literalExpression "if (cfg.declarativePlugins == null) then \"\${cfg.dataDir}/plugins\" else declarativePlugins";
+              defaultText = literalExpression "if (config.services.grafana.declarativePlugins == null) then \"\${config.services.grafana.dataDir}/plugins\" else [combination of config.services.grafana.declarativePlugins]";
               type = types.path;
             };
 
@@ -1301,7 +1301,7 @@ in
                 The check itself will not prompt any auto-updates of the plugin, nor will it send any sensitive information.
               '';
               default = cfg.declarativePlugins == null;
-              defaultText = literalExpression "cfg.declarativePlugins == null";
+              defaultText = literalExpression "config.services.grafana.declarativePlugins == null";
               type = types.bool;
             };
 
@@ -1319,7 +1319,7 @@ in
                 This component causes issues with `declarativePlugins` and is disabled by default if those are used.
               '';
               default = cfg.declarativePlugins != null;
-              defaultText = literalExpression "cfg.declarativePlugins != null";
+              defaultText = literalExpression "config.services.grafana.declarativePlugins != null";
               type = types.bool;
             };
           };

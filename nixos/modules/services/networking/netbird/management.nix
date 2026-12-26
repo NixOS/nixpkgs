@@ -224,7 +224,7 @@ in
           Stuns = [
             {
               Proto = "udp";
-              URI = "stun:''${cfg.turnDomain}:3478";
+              URI = "stun:''${config.services.netbird.server.management.turnDomain}:3478";
               Username = "";
               Password = null;
             }
@@ -234,7 +234,7 @@ in
             Turns = [
               {
                 Proto = "udp";
-                URI = "turn:''${cfg.turnDomain}:3478";
+                URI = "turn:''${config.services.netbird.server.management.turnDomain}:3478";
                 Username = "netbird";
                 Password = "netbird";
               }
@@ -247,7 +247,7 @@ in
 
           Signal = {
             Proto = "https";
-            URI = "''${cfg.domain}:443";
+            URI = "''${config.services.netbird.server.management.domain}:443";
             Username = "";
             Password = null;
           };
@@ -263,9 +263,9 @@ in
           StoreConfig = { Engine = "sqlite"; };
 
           HttpConfig = {
-            Address = "127.0.0.1:''${toString cfg.port}";
+            Address = "127.0.0.1:''${toString config.services.netbird.server.management.port}";
             IdpSignKeyRefreshEnabled = true;
-            OIDCConfigEndpoint = cfg.oidcConfigEndpoint;
+            OIDCConfigEndpoint = config.services.netbird.server.management.oidcConfigEndpoint;
           };
 
           IdpManagerConfig = {

@@ -72,10 +72,10 @@ in
         example = literalExpression ''
           {
             "dummy.so" = pkgs.stdenv.mkDerivation {
-              name = "zabbix-dummy-module-''${cfg.package.version}";
-              src = cfg.package.src;
-              buildInputs = [ cfg.package ];
-              sourceRoot = "zabbix-''${cfg.package.version}/src/modules/dummy";
+              name = "zabbix-dummy-module-''${config.services.zabbixAgent.package.version}";
+              src = config.services.zabbixAgent.package.src;
+              buildInputs = [ config.services.zabbixAgent.package ];
+              sourceRoot = "zabbix-''${config.services.zabbixAgent.package.version}/src/modules/dummy";
               installPhase = '''
                 mkdir -p $out/lib
                 cp dummy.so $out/lib/

@@ -68,7 +68,7 @@ in
 
     systemd.setPath.enable = lib.mkEnableOption null // {
       default = lib.versionOlder cfg.package.version "0.41.2";
-      defaultText = lib.literalExpression ''lib.versionOlder cfg.package.version "0.41.2"'';
+      defaultText = lib.literalExpression ''lib.versionOlder config.programs.hyprland.package.version "0.41.2"'';
       example = false;
       description = ''
         Set environment path of systemd to include the current system's bin directory.

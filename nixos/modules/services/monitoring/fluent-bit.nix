@@ -17,7 +17,7 @@ in
     configurationFile = lib.mkOption {
       type = lib.types.path;
       default = yamlFormat.generate "fluent-bit.yaml" cfg.settings;
-      defaultText = lib.literalExpression ''yamlFormat.generate "fluent-bit.yaml" cfg.settings'';
+      defaultText = lib.literalExpression ''yamlFormat.generate "fluent-bit.yaml" config.services.fluent-bit.settings'';
       description = ''
         Fluent Bit configuration. See
         <https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/yaml>

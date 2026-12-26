@@ -166,7 +166,7 @@ in
           :::
 
           ::: {.note}
-          `cfg.package` must be built with `withNdsudo = true`
+          `config.services.netdata.package` must be built with `withNdsudo = true`
           :::
         '';
         example = lib.literalExpression ''

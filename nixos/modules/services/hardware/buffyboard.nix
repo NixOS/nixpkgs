@@ -49,7 +49,7 @@ in
       configFile = mkOption {
         type = lib.types.path;
         default = ini.generate "buffyboard.conf" (lib.filterAttrsRecursive (_: v: v != null) cfg.settings);
-        defaultText = lib.literalExpression ''ini.generate "buffyboard.conf" cfg.settings'';
+        defaultText = lib.literalExpression ''ini.generate "buffyboard.conf" (lib.filterAttrsRecursive (_: v: v != null) config.services.buffyboard.settings)'';
         description = ''
           Path to an INI format configuration file to provide Buffyboard.
           By default, this is generated from whatever you've set in `settings`.

@@ -119,7 +119,7 @@ in
                 else
                   null;
               defaultText = lib.literalExpression ''
-                if cfg.settings.ProcMonitorMethod == "ebpf" then
+                if config.services.opensnitch.settings.ProcMonitorMethod == "ebpf" then
                   "''${config.boot.kernelPackages.opensnitch-ebpf}/etc/opensnitchd"
                 else null;
               '';

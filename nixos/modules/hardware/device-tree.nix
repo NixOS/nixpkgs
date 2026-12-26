@@ -167,7 +167,7 @@ in
 
       dtbSource = lib.mkOption {
         default = "${cfg.kernelPackage}/dtbs";
-        defaultText = lib.literalExpression "\${cfg.kernelPackage}/dtbs";
+        defaultText = lib.literalExpression "\${config.hardware.deviceTree.kernelPackage}/dtbs";
         type = lib.types.path;
         description = ''
           Path to dtb directory that overlays and other processing will be applied to. Uses

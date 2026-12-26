@@ -107,7 +107,7 @@ in
           outputDir = mkOption {
             type = types.nullOr types.path;
             default = "${cfg.configDir}/output";
-            defaultText = "\${cfg.configDir}/output";
+            defaultText = "\${config.services.cross-seed.configDir}/output";
             description = "Directory where cross-seed will place torrent files it finds.";
           };
 

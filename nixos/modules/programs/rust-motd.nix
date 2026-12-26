@@ -55,7 +55,7 @@ in
     order = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = builtins.attrNames cfg.settings;
-      defaultText = lib.literalExpression "attrNames cfg.settings";
+      defaultText = lib.literalExpression "builtins.attrNames config.programs.rust-motd.settings";
       description = ''
         The order of the sections in [](#opt-programs.rust-motd.settings).
         By default they are ordered alphabetically.
