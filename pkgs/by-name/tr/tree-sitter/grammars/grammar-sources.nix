@@ -2824,10 +2824,10 @@
   };
 
   smali = {
-    version = "1.0.0-unstable-2024-05-05";
+    version = "stable-unstable-2026-12-11";
     url = "github:amaanq/tree-sitter-smali";
-    rev = "fdfa6a1febc43c7467aa7e937b87b607956f2346";
-    hash = "sha256-S0U6Xuntz16DrpYwSqMQu8Cu7UuD/JufHUxIHv826yw=";
+    rev = "cdf4fd71a6e24cc1da5b1061420f2489fc9e8ff3";
+    hash = "sha256-/xHyhOxAmsRaUe1VSOsmPmEgthE3JJQe9lev+XM88S8=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
