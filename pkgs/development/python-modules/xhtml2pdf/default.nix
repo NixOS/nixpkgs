@@ -17,14 +17,14 @@
 
 buildPythonPackage rec {
   pname = "xhtml2pdf";
-  version = "0.2.17";
+  version = "0.2.29";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "xhtml2pdf";
     repo = "xhtml2pdf";
     tag = "v${version}";
-    hash = "sha256-qp0JVp5efIrI98YT0rwFAMSEW+0aIhedfYGND4V7Mto=";
+    hash = "sha256-qcBqQTc8LomvkmHdHR1k4VKWeu7C19V2eeUkBQCqRqg=";
   };
 
   build-system = [
