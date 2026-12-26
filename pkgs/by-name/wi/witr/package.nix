@@ -31,8 +31,8 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X=github.com/pranshuparmar/witr/internal/version.Commit=$(cat COMMIT)"
-    ldflags+=" -X=github.com/pranshuparmar/witr/internal/version.BuildDate=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X=github.com/pranshuparmar/witr/internal/version.Commit=$(cat COMMIT)")
+    ldflags+=("-X=github.com/pranshuparmar/witr/internal/version.BuildDate=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   nativeBuildInputs = [ installShellFiles ];
@@ -44,6 +44,8 @@ buildGoModule (finalAttrs: {
   postInstall = ''
     installManPage docs/cli/witr.1
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Command-line tool to find out why processes are running";

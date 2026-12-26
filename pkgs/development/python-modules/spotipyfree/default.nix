@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "spotipyfree";
-  version = "1.9.15";
+  version = "1.9.16";
   pyproject = true;
 
   # no tags on GitHub
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-WlzufieG0ao1MGjwjw0GvfRqRC4u/MfyFkpTPPjsBoU=";
+    hash = "sha256-cZLh02wL+vNZPFSuzu5HurzBlfwn8erdFDwK4vRWK+A=";
   };
 
   build-system = [ setuptools ];
