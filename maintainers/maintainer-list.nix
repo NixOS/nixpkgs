@@ -12792,6 +12792,11 @@
     name = "Andrew Plaza";
     keys = [ { fingerprint = "843D 72A9 EB79 A869 2C58  5B3A E773 8A7A 0F5C DB89"; } ];
   };
+  integeresting = {
+    name = "Henri";
+    github = "integeresting";
+    githubId = 150441604;
+  };
   Intuinewin = {
     email = "antoinelabarussias@gmail.com";
     github = "Intuinewin";
