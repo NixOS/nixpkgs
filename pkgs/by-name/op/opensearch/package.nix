@@ -8,6 +8,12 @@
   nixosTests,
   stdenv,
   stdenvNoCC,
+
+  # updateScript
+  writeShellScript,
+  curl,
+  common-updater-scripts,
+  jq,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -55,7 +61,25 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.tests = nixosTests.opensearch;
+  passthru = {
+    updateScript = writeShellScript "update-opensearch" ''
+      set -o errexit
+      export PATH="${
+        lib.makeBinPath [
+          curl
+          jq
+          common-updater-scripts
+        ]
+      }"
+      NEW_VERSION="$(curl -s "https://api.github.com/repos/opensearch-project/OpenSearch/tags" | jq -r '.[0].name')"
+      if [[ "${finalAttrs.version}" = "$NEW_VERSION" ]]; then
+          echo "No update available."
+          exit 0
+      fi
+      update-source-version "opensearch" "$NEW_VERSION" --ignore-same-version
+    '';
+    tests = nixosTests.opensearch;
+  };
 
   meta = {
     description = "Open Source, Distributed, RESTful Search Engine";
