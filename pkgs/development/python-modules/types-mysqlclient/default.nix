@@ -5,7 +5,7 @@
   setuptools,
 }:
 let
-  version = "2.3.0.20261122";
+  version = "2.3.0.20261220";
 in
 buildPythonPackage {
   inherit version;
@@ -15,7 +15,7 @@ buildPythonPackage {
   src = fetchPypi {
     inherit version;
     pname = "types_mysqlclient";
-    hash = "sha256-dVW2jTtpEXiAIsQQPcikD7qSZ/Dg8TDr7MKzgm5l1T8=";
+    hash = "sha256-9BMrVYdKR2jFOe/fLMc1Vh3+H6c7swgLL89bZFNUiHM=";
   };
 
   build-system = [ setuptools ];
