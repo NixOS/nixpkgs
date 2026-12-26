@@ -1,0 +1,11 @@
+--- a/test/test-shmem.sh
++++ b/test/test-shmem.sh
+@@ -18,7 +18,7 @@
+ 
+ test_shmem() {
+ 
+-  CC=../afl-clang-fast
++  local CC=../afl-clang-fast
+ 
+   test -x "$CC" || {
+     $ECHO "$YELLOW[-] afl-clang-fast not built, skipping"

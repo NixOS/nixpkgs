@@ -3,6 +3,7 @@
   stdenv,
   stdenvNoCC,
   fetchFromGitHub,
+  fetchpatch,
   callPackage,
   makeWrapper,
   clang,
@@ -53,7 +54,7 @@ let
 
   aflplusplus = stdenvNoCC.mkDerivation rec {
     pname = "aflplusplus";
-    version = "5.00c";
+    version = "5.03c";
 
     src = fetchFromGitHub {
       owner = "AFLplusplus";
@@ -61,9 +62,9 @@ let
       tag = "v${version}";
       hash =
         if withNyx then
-          "sha256-a11ff9cxaQd7I06xHDahrysuce92M5zSGsamTaFNLYU="
+          "sha256-bA9sIUXbgK3qhg56ttiFkSQCPjs5q+5ejPxVWyqJpnE="
         else
-          "sha256-lox5UYCSjp4Vu6oBc5+wZDBAufGaCiVxJqp74LDrw8k=";
+          "sha256-kQ4f/4F3nlPp0wxG7HE3QSJvQYbfRy0BfYJMVGg1o4w=";
       fetchSubmodules = withNyx;
     };
 
@@ -92,6 +93,15 @@ let
     patches = [
       # skip performance test: it's skipped anyway, but exits with code 1
       ./aflpp-v4.40c.patch
+      # test-all.sh sources test-shmem.sh, whose CC=../afl-clang-fast would
+      # otherwise overwrite the CC exported by the cc-wrapper setup hook and
+      # break the value-profile build guard test that links with plain $CC
+      ./test-shmem-local-cc.patch
+      (fetchpatch {
+        name = "fix-unit-test-for-frameshift.patch";
+        url = "https://github.com/AFLplusplus/AFLplusplus/commit/e045c646673f67628b3bbef2ee7306ac240a3c60.patch";
+        hash = "sha256-D7YZOvTqizbYyeKokHUF+XjN5QEnXMJD9yW3TbqN+FI=";
+      })
     ]
     ++ lib.optionals withNyx [
       # We build nyx mode dependencies ourselves, so this patch skips
@@ -212,6 +222,10 @@ let
     doInstallCheck = true;
     installCheckPhase = ''
       runHook preInstallCheck
+
+      # -fno-strict-overflow lets clang keep loop exit conditions that
+      # test-cmplog-loops.sh expects to be canonicalized at -O1
+      export NIX_HARDENING_ENABLE="''${NIX_HARDENING_ENABLE//strictoverflow/}"
 
       # replace references to tools in build directory with references to installed locations
       substituteInPlace test/test-qemu-mode.sh \
