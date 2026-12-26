@@ -23508,6 +23508,12 @@
     githubId = 116740;
     name = "Paweł Pacana";
   };
+  payaops = {
+    email = "mail@paya.dev";
+    github = "payaops";
+    githubId = 59400836;
+    name = "paya";
+  };
   pb- = {
     email = "pbaecher@gmail.com";
     github = "pb-";
