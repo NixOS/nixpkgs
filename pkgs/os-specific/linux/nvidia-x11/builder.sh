@@ -103,11 +103,8 @@ installPhase() {
             fi
         fi
 
-        # Install libraries needed by Proton to support DLSS
-        for winelib in $(find . -name '*nvngx*.dll')
-        do
-            install -Dm644 -t $i/lib/nvidia/wine/ "$winelib"
-        done
+        # Install files needed by Proton to support DLSS
+        find . -name '*nvngx*' -type f -exec install -Dm644 -t $i/lib/nvidia/wine/ {} +
     done
 
 
