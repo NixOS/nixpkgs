@@ -21,16 +21,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "irust";
-  version = "1.77.1";
+  version = "1.77.2";
 
   src = fetchFromGitHub {
     owner = "sigmaSd";
     repo = "IRust";
     rev = "irust@${finalAttrs.version}";
-    hash = "sha256-wALgAmwpk3jFOyFsieyoeradh0Pyovq7YVh9DqQpyqo=";
+    hash = "sha256-yQbdgvk1yRdr/w4TbquxLJAAH434L5Slaku8YS7KIAk=";
   };
 
-  cargoHash = "sha256-JGuHCKdo2ZbdQipu8UdgJVikE1wQysLtSpX8yFYwMyU=";
+  cargoHash = "sha256-0T5CXLdjERHYCOJKysVwweB2QEBq4JP56AgJbd0bvh8=";
 
   nativeBuildInputs = [ makeWrapper ];
 
