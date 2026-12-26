@@ -1,0 +1,12 @@
+// Checkstyle, PMD and CodeNarc run in Gradle worker daemons, which start with
+// an empty environment.  JAVA_TOOL_OPTIONS does not reach them, so they cannot
+// connect to the build in the Darwin sandbox.
+allprojects {
+    [
+        org.gradle.api.plugins.quality.Checkstyle,
+        org.gradle.api.plugins.quality.CodeNarc,
+        org.gradle.api.plugins.quality.Pmd,
+    ].each { type ->
+        tasks.withType(type).configureEach { enabled = false }
+    }
+}

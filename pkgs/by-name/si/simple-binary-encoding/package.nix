@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
   gradleBuildTask = "build";
   enableParallelBuilding = false;
 
+  __darwinAllowLocalNetworking = true;
+
   doCheck = true;
   enableParallelChecking = false;
   gradleCheckTask = "runJavaExamples";
