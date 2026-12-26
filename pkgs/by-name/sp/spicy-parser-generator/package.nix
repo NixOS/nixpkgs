@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "spicy";
-  version = "1.16.1";
+  version = "1.17.1";
 
   strictDeps = true;
 
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "zeek";
     repo = "spicy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cqOeopmGFVFphhaSCkxtTzGqfJma84WmYUq/XxZXY+c=";
+    hash = "sha256-fw5/8vqVNwgrNY5Ya3EbH+vtE9Di0xdR+Lfm8OfBbuM=";
     fetchSubmodules = true;
   };
 
