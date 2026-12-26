@@ -43,7 +43,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substituteInPlace lib/ssh-agent.ch \
       --replace-fail "/usr/bin/ssh-add" "${lib.getBin openssh}/bin/ssh-add" \
       --replace-fail "/usr/bin/ssh-agent" "${lib.getBin openssh}/bin/ssh-agent"
-  '';
+  ''
+  +
+    # sqlx-core 0.5.13 relies on never-type fallback to `()` for discarded
+    # `recv_expect` results. rustc ≥ 1.100 falls back to `!`, which doesn’t
+    # implement Decode (rust-lang/rust#148922). Pin `()` explicitly in the
+    # vendored crate so Cargo.lock/cargoHash stay untouched.
+    #
+    # This issue has been reported by email to Cosh’s maker with a request for
+    # a new release if/when fixed.
+    /* bash */ ''
+      substituteInPlace $cargoDepsCopy/source-registry-*/sqlx-core-0.5.13/src/postgres/connection/executor.rs \
+        --replace-fail '.recv_expect(MessageFormat::ParseComplete)' '.recv_expect::<()>(MessageFormat::ParseComplete)'
+      substituteInPlace $cargoDepsCopy/source-registry-*/sqlx-core-0.5.13/src/postgres/copy.rs \
+        --replace-fail '.recv_expect(MessageFormat::ReadyForQuery)' '.recv_expect::<()>(MessageFormat::ReadyForQuery)' \
+        --replace-fail '.recv_expect(MessageFormat::CommandComplete).await?;' '.recv_expect::<()>(MessageFormat::CommandComplete).await?;'
+    '';
 
   # Makefile expects the binary at target/release/cosh, but the already-ran
   # cargoBuildHook builds with --target, so the binary ends up @
