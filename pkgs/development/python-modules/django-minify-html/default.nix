@@ -4,7 +4,7 @@
   fetchFromGitHub,
 
   # build-system
-  setuptools,
+  uv-build,
 
   # dependencies
   asgiref,
@@ -18,18 +18,23 @@
 
 buildPythonPackage rec {
   pname = "django-minify-html";
-  version = "1.14.0";
+  version = "1.15.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "adamchainz";
     repo = "django-minify-html";
     tag = version;
-    hash = "sha256-mTFHIZo1E9+d7bOfelFCUZRt5eEo6w+xKB5qf9jc8hY=";
+    hash = "sha256-w2kZSpoO7XpAP+ghZPelNaNxlvLWni72D0TJCDNOJO8=";
   };
 
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "uv-build>=0.12.1,<0.13" uv-build
+  '';
+
   build-system = [
-    setuptools
+    uv-build
   ];
 
   dependencies = [
