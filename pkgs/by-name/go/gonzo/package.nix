@@ -1,24 +1,27 @@
 {
   lib,
+  stdenv,
   go,
   buildGoModule,
   fetchFromGitHub,
+  installShellFiles,
   nix-update-script,
   versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "gonzo";
-  version = "0.4.3";
+  version = "0.5.1";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "control-theory";
     repo = "gonzo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YbKn3rvWTqdUzqegnIkPJRwllXv9BtbGXlss6nceiZw=";
+    hash = "sha256-yFDLO648g9RjWlzhkPEkwKbGLgRr+t5OTjw5uJlUL3k=";
   };
 
-  vendorHash = "sha256-8ATB57qiEc6ANBrt1mbqtsFQlIO9p3b4qdZX2ua7EMY=";
+  vendorHash = "sha256-KYVOQC6NkY19jbuywCqi9nvbce6YwY3R6TF+jyhi/vQ=";
 
   ldflags = [
     "-s"
@@ -28,6 +31,15 @@ buildGoModule (finalAttrs: {
     "-X=main.buildTime=1970-01-01T00:00:00Z"
     "-X=main.goVersion=${lib.getVersion go}"
   ];
+
+  nativeBuildInputs = [ installShellFiles ];
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd gonzo \
+      --bash <($out/bin/gonzo completion bash) \
+      --fish <($out/bin/gonzo completion fish) \
+      --zsh <($out/bin/gonzo completion zsh)
+  '';
 
   passthru.updateScript = nix-update-script { };
 
