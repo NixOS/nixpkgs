@@ -129,6 +129,10 @@ buildPythonPackage (finalAttrs: {
     #     Actual message: "path '/nix/var/nix/builds/nix-53257-3010075771/pytest-of-_nixbld1/pytest-0/popen-gw2/test_resolve_path_symlink_out_0/mount/leak': permission denied"
     "test_resolve_path_absolute_inside_workdir"
     "test_resolve_path_symlink_out_of_allowed_root_is_rejected"
+
+    # On Darwin, connecting to a socket that is bound but not listening times
+    # out instead of failing fast with ECONNREFUSED.
+    "test_aiohttp_refused_connection_is_not_a_timeout"
   ];
 
   disabledTestPaths = [
@@ -140,6 +144,8 @@ buildPythonPackage (finalAttrs: {
   pytestFlags = [
     "-Wignore::DeprecationWarning"
   ];
+
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Anthropic's safety-first language model APIs";
