@@ -3,6 +3,7 @@
   stdenv,
   stdenvNoCC,
   fetchFromGitHub,
+  fetchpatch,
   callPackage,
   makeWrapper,
   clang,
@@ -96,6 +97,11 @@ let
       # otherwise overwrite the CC exported by the cc-wrapper setup hook and
       # break the value-profile build guard test that links with plain $CC
       ./test-shmem-local-cc.patch
+      (fetchpatch {
+        name = "fix-unit-test-for-frameshift.patch";
+        url = "https://github.com/AFLplusplus/AFLplusplus/commit/e045c646673f67628b3bbef2ee7306ac240a3c60.patch";
+        hash = "sha256-D7YZOvTqizbYyeKokHUF+XjN5QEnXMJD9yW3TbqN+FI=";
+      })
     ]
     ++ lib.optionals withNyx [
       # We build nyx mode dependencies ourselves, so this patch skips
