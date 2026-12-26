@@ -15,8 +15,6 @@
   lua5_1,
   SDL2,
   SDL2_mixer,
-  libGL,
-  libGLU,
   physfs,
   qt5,
   withServer ? true,
@@ -85,18 +83,6 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DNOVERSIONINFOUPDATE=ON"
     "-DNOSERVER=${if withServer then "OFF" else "ON"}"
-  ];
-
-  qtWrapperArgs = [
-    "--prefix"
-    "LD_LIBRARY_PATH"
-    ":"
-    (lib.makeLibraryPath [
-      libGL
-      libGLU
-      libglut
-      physfs
-    ])
   ];
 
   meta = {
