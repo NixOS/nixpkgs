@@ -13,6 +13,7 @@
   addBinToPathHook,
   writableTmpDirAsHomeHook,
   nixosTests,
+  nix-update-script,
 }:
 
 let
@@ -20,14 +21,14 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "esphome";
-  version = "2026.12.1";
+  version = "2026.12.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "esphome";
     repo = "esphome";
     tag = finalAttrs.version;
-    hash = "sha256-lCM/ENlw7ti8j0NgpowTOXdKS6liehWdOk6tz24F6UQ=";
+    hash = "sha256-TqDIf6k67a+pLG49af43Vsdskszh88I0m9yTcVBQYTs=";
   };
 
   patches = [
@@ -198,6 +199,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   passthru = {
     tests = { inherit (nixosTests) esphome; };
+    updateScript = nix-update-script {
+      # Only match releases, not betas such as 2026.12.0b1
+      extraArgs = [ "--version-regex=^([0-9.]+)$" ];
+    };
   };
 
   meta = {
