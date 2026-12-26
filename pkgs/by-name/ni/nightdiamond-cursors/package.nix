@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "nightdiamond-cursors";
-  version = "0-unstable-2026-05-11";
+  version = "0-unstable-2026-12-04";
 
   src = fetchFromGitHub {
     owner = "vimlinuz";
     repo = "NightDiamond-cursors";
-    rev = "49650765c3396ccee9ffb796608845d4660d5692";
-    hash = "sha256-Ue6dDvNMq1pGfzudt1O8h0pawfKj4FskTGLnpyEp0CM=";
+    rev = "1ae71acaf30e7352885e3997ec6b63e3addef549";
+    hash = "sha256-mUUV7QbN2tOYZqQzbQR68+vGHdfVkvYPetEgRUPERpE=";
   };
 
   installPhase = ''
