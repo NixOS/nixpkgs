@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  fetchpatch2,
   rustPlatform,
   fetchFromGitHub,
   protobuf,
@@ -15,6 +16,8 @@
   # buildInputs
   openssl,
   rdkafka,
+  rust-jemalloc-sys-unprefixed,
+  zstd,
 
   versionCheckHook,
   nix-update-script,
@@ -108,6 +111,25 @@ rustPlatform.buildRustPackage rec {
       --replace-fail _Materialize root
     substituteInPlace ./src/catalog/build.rs \
       --replace-fail '&[ ' '&["."'
+
+    # ethnum < 1.5.3 fails to build with newer rustc, where TryFromIntError is
+    # no longer zero-sized
+    patch -p1 -d "$cargoDepsCopy/source-registry-0/ethnum-1.3.0" < ${
+      fetchpatch2 {
+        name = "ethnum-tryfrominterror-size.patch";
+        url = "https://github.com/nlordell/ethnum-rs/commit/87e3457c095c98fcac554548ee80f56e0cfb80ae.patch?full_index=1";
+        hash = "sha256-xG3RQg2vF+XW9IiYWaNyOF39WipSeoZGrygsOJ3XgIs=";
+      }
+    }
+
+    # The bundled RocksDB misses #include <cstdint>, which breaks with GCC 16
+    pushd "$cargoDepsCopy/source-git-4/librocksdb-sys-0.11.0+8.3.2/rocksdb"
+    substituteInPlace \
+      db/blob/blob_file_meta.h \
+      include/rocksdb/trace_record.h \
+      include/rocksdb/trace_record_result.h \
+      --replace-fail '#include <string>' $'#include <cstdint>\n#include <string>'
+    popd
   '';
 
   env = {
@@ -120,6 +142,9 @@ rustPlatform.buildRustPackage rec {
     CARGO_FEATURE_DYNAMIC_LINKING = 1;
     # Needed to get openssl-sys to use pkg-config.
     OPENSSL_NO_VENDOR = 1;
+
+    # Installed binaries are stripped during fixup, so delete.
+    CARGO_PROFILE_RELEASE_DEBUG = "false";
   };
 
   cargoHash = "sha256-+OREisZ/vw3Oi5MNCYn7u06pZKtf+2trlGyn//uAGws=";
@@ -136,6 +161,10 @@ rustPlatform.buildRustPackage rec {
   buildInputs = [
     openssl
     rdkafka
+    zstd
+  ]
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+    rust-jemalloc-sys-unprefixed
   ];
 
   # the check phase requires linking with rocksdb which can be a problem since
