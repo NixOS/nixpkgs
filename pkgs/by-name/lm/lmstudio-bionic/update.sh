@@ -18,7 +18,7 @@ for system in "${SUPPORTED_SYSTEMS[@]}"; do
 
   url=$(curl -ILs -o /dev/null -w %{url_effective} "https://lmstudio.ai/download/bionic/latest/${platform}")
   version="$(echo "${url}" | cut -d/ -f6)"
-  hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 "$(nix-prefetch-url "${url}")")
+  hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "${url}")")
 
   if update-source-version lmstudio-bionic "${version}" "${hash}" --system="${arch}" --version-key="version_${arch}" \
       2> >(tee /dev/stderr) | grep -q "nothing to do"; then

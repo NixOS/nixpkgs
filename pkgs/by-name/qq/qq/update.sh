@@ -23,7 +23,7 @@ darwin_url=$(jq -r .downloadUrl <<< "$darwin_payload")
 darwin_hash=$(nix-prefetch-url "$(sign_url "$darwin_url")")
 
 # use friendlier hashes
-darwin_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$darwin_hash")
+darwin_hash=$(nix-hash --to-sri --type sha256 "$darwin_hash")
 
 # linux
 
@@ -37,8 +37,8 @@ linux_aarch64_hash=$(nix-prefetch-url "$(sign_url "$linux_aarch64_url")")
 linux_x86_64_hash=$(nix-prefetch-url "$(sign_url "$linux_x86_64_url")")
 
 # use friendlier hashes
-linux_aarch64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$linux_aarch64_hash")
-linux_x86_64_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$linux_x86_64_hash")
+linux_aarch64_hash=$(nix-hash --to-sri --type sha256 "$linux_aarch64_hash")
+linux_x86_64_hash=$(nix-hash --to-sri --type sha256 "$linux_x86_64_hash")
 
 jq -n \
   --arg darwin_version "$darwin_version" \

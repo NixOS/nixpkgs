@@ -40,7 +40,7 @@ fetchArchive() {
   echo "Downloading $archive..." >&2
   curl --fail --silent --show-error --location \
     --output "$tarball" "$url"
-  hashes[$system]="$(nix hash file --type sha256 --sri "$tarball")"
+  hashes[$system]="$(nix-hash --flat --sri --type sha256 "$tarball")"
 
   mkdir -p "$dir"
   tar -xzf "$tarball" -C "$dir"
