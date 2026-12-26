@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fastmod";
-  version = "0.4.4";
+  version = "0.4.4-unstable-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "facebookincubator";
     repo = "fastmod";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-A/3vzfwaStoQ9gdNM8yjmL2J/pQjj6yb68WThiTF+1E=";
+    rev = "f38a9da7c4afac8b1835b03e1c4bde02e04b45f6";
+    hash = "sha256-F+7GxEEb5583vZlzuQWRF8hfqDx9tzKwItDYFcLxPHU=";
   };
 
-  cargoHash = "sha256-GpV7F0TQyIRowY8LqLTVuwJcRYyyu055+g7BmxT4TMQ=";
+  cargoHash = "sha256-exvk7Xv12UwK02AojMBhse2DrurVtQ1b4zmxEJxGKrw=";
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
