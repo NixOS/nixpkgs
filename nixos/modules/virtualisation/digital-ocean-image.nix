@@ -89,8 +89,8 @@ in
           let
             compress =
               {
-                "gzip" = "${pkgs.gzip}/bin/gzip";
-                "bzip2" = "${pkgs.bzip2}/bin/bzip2";
+                "gzip" = "${pkgs.buildPackages.gzip}/bin/gzip";
+                "bzip2" = "${pkgs.buildPackages.bzip2}/bin/bzip2";
               }
               .${cfg.compressionMethod};
           in
