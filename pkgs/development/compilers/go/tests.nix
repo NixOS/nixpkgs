@@ -3,6 +3,9 @@
   stdenv,
   go,
   buildGoModule,
+  pkgsStatic,
+  pkgsCross,
+  file,
   # A package that relies on CGO
   skopeo,
   testers,
@@ -10,10 +13,16 @@
   bintools,
   # A package with CGO_ENABLED=0
   uplosi,
+  hello-go,
 }:
 let
   skopeo' = skopeo.override { buildGoModule = buildGoModule; };
   uplosi' = uplosi.override { buildGoModule = buildGoModule; };
+  hello' = hello-go.override { inherit buildGoModule; };
+  # For the packages which are cross, we can't override because the buildGoModule is configured for our native platform
+  treefmt' = pkgsStatic.treefmt;
+  helloCross =
+    pkgsCross.${if stdenv.hostPlatform.isx86_64 then "aarch64-multiplatform" else "gnu64"}.hello-go;
   expectedCgoEnabledType = "DYN";
   expectedCgoDisabledType = "EXE";
 in
@@ -25,6 +34,33 @@ in
     version = "go${go.version}";
   };
   uplosi = testers.testVersion { package = uplosi'; };
+
+  static-treefmt = testers.testVersion {
+    package = treefmt';
+    version = "v${treefmt'.version}";
+  };
+
+  cross-hello-interp = runCommand "cross-hello-interp" { nativeBuildInputs = [ file ]; } ''
+    bin="${lib.getExe helloCross}"
+
+    if file $bin | grep -Eq "interpreter /lib(64)?/ld"; then
+      echo "ERROR: $bin has a generic interpreter, instead of the expected /nix/store interpreter"
+      exit 1
+    fi
+
+    touch $out
+  '';
+
+  native-hello-interp = runCommand "native-hello-interp" { nativeBuildInputs = [ file ]; } ''
+    bin="${lib.getExe hello'}"
+
+    if file $bin | grep -Eq "interpreter /lib(64)?/ld"; then
+      echo "ERROR: $bin has a generic interpreter, instead of the expected /nix/store interpreter"
+      exit 1
+    fi
+
+    touch $out
+  '';
 }
 # bin type tests assume ELF file + linux-specific exe types
 // lib.optionalAttrs stdenv.hostPlatform.isLinux {
