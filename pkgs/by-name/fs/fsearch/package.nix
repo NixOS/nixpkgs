@@ -12,17 +12,18 @@
   wrapGAppsHook3,
   gettext,
   icu,
+  itstool,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fsearch";
-  version = "0.2.3";
+  version = "0.3.3";
 
   src = fetchFromGitHub {
     owner = "cboxdoerfer";
     repo = "fsearch";
-    rev = finalAttrs.version;
-    hash = "sha256-VBcoDxh4ip2zLBcXVHDe9s1lVRQF4bZJKsGUt6sPcos=";
+    tag = finalAttrs.version;
+    hash = "sha256-6rHreuXFw7YNiO9e6A5R5dfXoxag0XQfRgYPk5KBMpI=";
   };
 
   nativeBuildInputs = [
@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     wrapGAppsHook3
     gettext
+    itstool
   ];
 
   buildInputs = [
@@ -40,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     pcre2
     icu
   ];
+
+  doCheck = true;
 
   meta = {
     description = "Fast file search utility for Unix-like systems based on GTK+3";
