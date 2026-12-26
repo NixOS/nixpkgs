@@ -1,8 +1,8 @@
 diff --git a/tinygrad/helpers.py b/tinygrad/helpers.py
-index 7390709b0..4ce90a174 100644
+index 8ef12e84d..7ea50fb97 100644
 --- a/tinygrad/helpers.py
 +++ b/tinygrad/helpers.py
-@@ -542,9 +542,8 @@ def capstone_flatdump(lib: bytes, arch:str):
+@@ -557,9 +557,8 @@ def capstone_flatdump(lib: bytes, arch:str):
    sys.stdout.flush()
  
  def _find_llvm_objdump():
@@ -54,10 +54,10 @@ index bc4d6324c..340b851af 100644
  class ihipModuleSymbol_t(c.Struct): pass
  hipFunction_t: TypeAlias = c.POINTER[ihipModuleSymbol_t]
 diff --git a/tinygrad/runtime/support/compiler_amd.py b/tinygrad/runtime/support/compiler_amd.py
-index eef5e07f8..f3f0d5e0c 100644
+index 9d96a3a5f..a08a71c4a 100644
 --- a/tinygrad/runtime/support/compiler_amd.py
 +++ b/tinygrad/runtime/support/compiler_amd.py
-@@ -99,10 +99,9 @@ class HIPCCCompiler(Compiler):
+@@ -96,10 +96,9 @@ class HIPCCCompiler(Compiler):
          srcf.write(src.encode())
          srcf.flush()
  
