@@ -18,6 +18,7 @@
   python-sbom,
   tenacity,
   tinycss2,
+  typing-extensions,
 }:
 
 let
@@ -75,6 +76,7 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     tenacity
     tinycss2
+    typing-extensions
   ];
 
   disabledTestPaths = [
