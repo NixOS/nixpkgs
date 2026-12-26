@@ -4,8 +4,12 @@
   kernel,
   kernelModuleMakeFlags,
   lib,
+  kmod,
 }:
 
+let
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+in
 stdenv.mkDerivation {
   pname = "vendor-reset";
   version = "unstable-2026-06-29-${kernel.version}";
@@ -17,20 +21,35 @@ stdenv.mkDerivation {
     hash = "sha256-oOiMXIARMSDWm/PChfPV/hJEHe1258Infu4NXC6okn8=";
   };
 
+  enableParallelBuilding = true;
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   hardeningDisable = [ "pic" ];
 
-  makeFlags = kernelModuleMakeFlags ++ [
-    "KVER=${kernel.modDirVersion}"
-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-  ];
-
-  installPhase = ''
-    install -D vendor-reset.ko -t "$out/lib/modules/${kernel.modDirVersion}/kernel/drivers/misc/"
+  prePatch = ''
+    substituteInPlace udev/99-vendor-reset.rules --replace-fail /sbin/modprobe ${kmod}/bin/modprobe
   '';
 
-  enableParallelBuilding = true;
+  makeFlags = kernelModuleMakeFlags ++ [
+    "KVER=${kernel.modDirVersion}"
+    "KDIR=${KDIR}/build"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+    "INSTALL_MOD_DIR=kernel/drivers/misc"
+  ];
+
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KDIR}/build"
+    "M=$(PWD)"
+  ];
+
+  postInstall = ''
+    mkdir -p $out/lib/udev/rules.d/
+    install -Dm444 udev/99-vendor-reset.rules $out/lib/udev/rules.d/
+  '';
 
   meta = {
     description = "Linux kernel vendor specific hardware reset module";
