@@ -18,7 +18,7 @@ let
 
 in
 python.pkgs.buildPythonApplication (finalAttrs: {
-  pname = "umap";
+  pname = "umap-project";
   version = "3.8.1";
   pyproject = true;
 
