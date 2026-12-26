@@ -5,7 +5,7 @@
   buildPythonPackage,
 }:
 let
-  version = "17.26.2";
+  version = "17.32.3";
   format = "wheel";
   inherit (stdenvNoCC.hostPlatform) system;
 
@@ -13,15 +13,15 @@ let
   pypiMeta =
     {
       x86_64-linux = {
-        hash = "sha256-gb+F0GV+77muXvkyp2GORgU0prr8G94Kaqd9f1dS61o=";
+        hash = "sha256-Z8k3UJ/Pli0rLVcR9VKv0er1/eUragxIZRQwhTkjzWQ=";
         platform = "manylinux1_x86_64";
       };
       aarch64-linux = {
-        hash = "sha256-9sUaarEDj1S8N8APql+26X67p8xDhNelyUnpRvwwcTI=";
+        hash = "sha256-/r41vaoWW0GbzlbZ1htCBXLXdjySmHqrNLpJRYn8KAE=";
         platform = "manylinux2014_aarch64";
       };
       aarch64-darwin = {
-        hash = "sha256-59sYvYjtkqrkJcnZZAANybTbn1IfJ9mkuWpueIzUVXY=";
+        hash = "sha256-Amxj8qbiQqHEPHxJVH81F1sHjd8yhOtzxlgRhmUP+PE=";
         platform = "macosx_11_0_arm64";
       };
     }
