@@ -20,13 +20,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sby";
-  version = "0.71";
+  version = "0.72";
 
   src = fetchFromGitHub {
     owner = "YosysHQ";
     repo = "sby";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cWkqWYZfW+TEv796GsJvQ3P/TGswltFFEmHpA0IIcjE=";
+    hash = "sha256-2WXSL6INLeDLmzwtX729Jb206PptYjjfGDNlidjVLto=";
   };
 
   postPatch = ''
