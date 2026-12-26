@@ -9,19 +9,20 @@
   libxrandr,
   libxinerama,
   libxext,
+  libxscrnsaver,
   libx11,
   argyllcms,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "displaycal";
-  version = "3.9.19";
+  version = "3.10.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "displaycal";
     inherit (finalAttrs) version;
-    hash = "sha256-GHx+2VwuxwdMQh6fxY6V/EQJE4CPxer39Aj/QlMWbrw=";
+    hash = "sha256-6Q/5ZUjssd6Qh9OxbCEhJQDGA1srQPAVM05047uE0KI=";
   };
 
   nativeBuildInputs = [
@@ -30,15 +31,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   build-system = with python3.pkgs; [ setuptools_80 ];
-
-  postPatch = ''
-    # 2 conflicting copies of bin/displaycal end up from the installation
-    # process (one from pyproject.toml’s gui-scripts, one from setup.py). Keep
-    # only the setup.py version. Replace key with an invalide name to be
-    # skipped.
-    substituteInPlace pyproject.toml \
-      --replace-fail "[project.gui-scripts]" "[_project.gui-scripts]" \
-  '';
 
   dependencies = with python3.pkgs; [
     build
@@ -52,9 +44,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     psutil
     pychromecast
     pyglet
+    pyqtgraph
+    pyside6-essentials
     pyyaml
     send2trash
     zeroconf
+    qtpy
   ];
 
   buildInputs = [
@@ -65,6 +60,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     libxext
     libxinerama
     libxrandr
+    libxscrnsaver
   ];
 
   # Workaround for eoyilmaz/displaycal-py3#261
@@ -79,6 +75,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   preFixup = ''
     makeWrapperArgs+=(
       ''${gappsWrapperArgs[@]}
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libxscrnsaver ]}
       --prefix PATH : ${lib.makeBinPath [ argyllcms ]}
       --prefix PYTHONPATH : $PYTHONPATH
     )
