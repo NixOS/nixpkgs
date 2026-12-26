@@ -11234,6 +11234,10 @@ self: super: with self; {
 
   mistralai = callPackage ../development/python-modules/mistralai { };
 
+  mistralai-otel-observability =
+    callPackage ../development/python-modules/mistralai-otel-observability
+      { };
+
   mistralai-vibe-harness = callPackage ../development/python-modules/mistralai-vibe-harness { };
 
   mistune = callPackage ../development/python-modules/mistune { };
