@@ -44,44 +44,44 @@ in
 
 buildPythonPackage (finalAttrs: {
   pname = "githubkit";
-  version = "0.17.1";
+  version = "0.18.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "yanyongyu";
     repo = "githubkit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5jL5nJK4hiq5Db4J5RZsMH7b0fGKFNOUJu2zKaHCyKI=";
+    hash = "sha256-eHwsVaA1B1KqM7lykVdQ4Z6Ue19ik3+SfU6QXdI/Yb4=";
   };
 
   passthru.schemas = {
     githubkit-schemas = mkGithubkitSchema {
       pname = "githubkit-schemas";
-      version = "26.11.5";
+      version = "26.12.12";
       inherit (finalAttrs) src;
     };
 
     githubkit-schemas-2022-11-28 = mkGithubkitSchema {
       pname = "githubkit-schemas-2022-11-28";
-      version = "26.11.5";
+      version = "26.12.12";
       inherit (finalAttrs) src;
     };
 
     githubkit-schemas-2026-03-10 = mkGithubkitSchema {
       pname = "githubkit-schemas-2026-03-10";
-      version = "26.11.5";
+      version = "26.12.12";
       inherit (finalAttrs) src;
     };
 
     githubkit-schemas-ghec-2022-11-28 = mkGithubkitSchema {
       pname = "githubkit-schemas-ghec-2022-11-28";
-      version = "26.11.5";
+      version = "26.12.12";
       inherit (finalAttrs) src;
     };
 
     githubkit-schemas-ghec-2026-03-10 = mkGithubkitSchema {
       pname = "githubkit-schemas-ghec-2026-03-10";
-      version = "26.11.5";
+      version = "26.12.12";
       inherit (finalAttrs) src;
     };
   };
