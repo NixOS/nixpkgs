@@ -29,10 +29,9 @@ buildPythonPackage rec {
 
   postPatch = ''
     sed -i '/addopts/d' pyproject.toml
-
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.10.2,<0.11.0" uv_build
   '';
+
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   nativeBuildInputs = [ uv-build ];
 

@@ -37,10 +37,7 @@ buildPythonPackage (finalAttrs: {
   # Upstream pins `uv_build>=0.8.3,<0.9.0`, but nixpkgs ships `uv-build` 0.9.x.
   # Relax the upper bound to accept the 0.9 series, consistent with uv’s documentation examples:
   # https://docs.astral.sh/uv/concepts/build-backend/#using-the-uv-build-backend
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'uv_build>=0.8.3,<0.9.0' 'uv_build>=0.8.3'
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   nativeCheckInputs = [
     pytestCheckHook

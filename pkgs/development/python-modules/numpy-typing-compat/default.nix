@@ -17,9 +17,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   # uv_build specified with lower and upper bounds, but we're past the upper bound
-  postPatch = ''
-    sed -i 's/uv_build[<>=0-9.,]*[0-9]/uv_build/g' pyproject.toml
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [
     uv-build

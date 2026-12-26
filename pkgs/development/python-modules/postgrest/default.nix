@@ -39,10 +39,7 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ httpx.optional-dependencies.http2;
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'uv_build>=0.8.3,<0.9.0' 'uv_build>=0.8.3'
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   nativeCheckInputs = [
     pytestCheckHook

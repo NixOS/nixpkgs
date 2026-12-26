@@ -39,10 +39,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "phonenumbers"
   ];
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.10.3,<0.11.0" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   pythonImportsCheck = [ "rendercv" ];
 

@@ -25,9 +25,10 @@ buildPythonPackage rec {
   postPatch = ''
     # avoid big pytest-benchmark dependency
     substituteInPlace pyproject.toml \
-      --replace-fail "addopts = \"--benchmark-disable\"" "" \
-      --replace-fail "uv_build>=0.12,<0.13" "uv_build"
+      --replace-fail "addopts = \"--benchmark-disable\"" ""
   '';
+
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [
     uv-build
