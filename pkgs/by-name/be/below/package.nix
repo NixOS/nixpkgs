@@ -8,11 +8,15 @@
   rustfmt,
   zlib,
   zstd,
+  versionCheckHook,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "below";
   version = "0.11.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "facebookincubator";
@@ -21,7 +25,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-Paf3+aVsJpC8wyNqszCp3y5qQS8LEAyXvJBp9VG4uFM=";
   };
 
-  cargoHash = "sha256-8+8mBbQSFPcjfBB7y+dgyno+EW82ojhPNxx836gCMik=";
+  cargoHash = "sha256-UnmuXQ3v1ZaZqXrm1v7V8P/qSqNHyKqnNTyWNV/9o/E=";
+
+  cargoPatches = [
+    # bumps to 0.28.0 for libbpf 1.8.0 support
+    ./bump-libbpf-rs.patch
+  ];
 
   prePatch = ''
     sed -i "s,ExecStart=.*/bin,ExecStart=$out/bin," etc/below.service
@@ -42,6 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
     rustfmt
   ];
+
   buildInputs = [
     elfutils
     zlib
@@ -50,6 +60,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # needs /sys/fs/cgroup
   doCheck = false;
+
+  nativeCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     platforms = lib.platforms.linux;

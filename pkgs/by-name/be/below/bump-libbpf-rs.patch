@@ -1,0 +1,202 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index d65bca5a..babc1249 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -163,7 +163,7 @@ dependencies = [
+  "libbpf-rs",
+  "libc",
+  "maplit",
+- "nix 0.30.1",
++ "nix",
+  "once_cell",
+  "plain",
+  "portpicker",
+@@ -184,7 +184,7 @@ version = "0.11.0"
+ dependencies = [
+  "below-common",
+  "libc",
+- "nix 0.30.1",
++ "nix",
+  "openat",
+  "rand",
+  "rand_distr",
+@@ -246,7 +246,7 @@ dependencies = [
+ name = "below-ethtool"
+ version = "0.11.0"
+ dependencies = [
+- "nix 0.30.1",
++ "nix",
+  "serde",
+  "thiserror 2.0.12",
+ ]
+@@ -306,7 +306,7 @@ dependencies = [
+  "lazy_static",
+  "maplit",
+  "memmap2",
+- "nix 0.30.1",
++ "nix",
+  "paste",
+  "serde",
+  "serde_cbor",
+@@ -325,7 +325,7 @@ dependencies = [
+  "netlink-packet-core",
+  "netlink-packet-route",
+  "netlink-sys",
+- "nix 0.30.1",
++ "nix",
+  "serde",
+  "thiserror 2.0.12",
+ ]
+@@ -430,10 +430,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "cc"
+-version = "1.2.17"
++version = "1.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fcb57c740ae1daf453ae85f16e37396f672b039e00d9d866e07ddb24e328e3a"
++checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
+ dependencies = [
++ "find-msvc-tools",
+  "jobserver",
+  "libc",
+  "shlex",
+@@ -456,7 +457,7 @@ name = "cgroupfs"
+ version = "0.11.0"
+ dependencies = [
+  "below-common",
+- "nix 0.30.1",
++ "nix",
+  "openat",
+  "paste",
+  "serde",
+@@ -854,7 +855,7 @@ dependencies = [
+  "below-common",
+  "lazy_static",
+  "libc",
+- "nix 0.30.1",
++ "nix",
+  "openat",
+  "parking_lot",
+  "serde",
+@@ -877,6 +878,12 @@ dependencies = [
+  "windows-sys 0.59.0",
+ ]
+ 
++[[package]]
++name = "find-msvc-tools"
++version = "0.1.18"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
++
+ [[package]]
+ name = "fnv"
+ version = "1.0.7"
+@@ -1182,15 +1189,14 @@ checksum = "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
+ 
+ [[package]]
+ name = "libbpf-cargo"
+-version = "0.26.0-beta.0"
++version = "0.28.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3cf0f7ff3792d69d11e5a1a8a96343fa604adcc1737b5946e7ae2186d512b907"
++checksum = "ffcb63bd55f0bed2f07ace77f8f85042ca7c8b01504dc42b055da3dda8ff6fe8"
+ dependencies = [
+  "anyhow",
+  "cargo_metadata",
+  "clap",
+  "libbpf-rs",
+- "libbpf-sys",
+  "memmap2",
+  "serde",
+  "serde_json",
+@@ -1201,9 +1207,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "libbpf-rs"
+-version = "0.26.0-beta.0"
++version = "0.28.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "bacc8ccbc646056b3d290f68db80fff5842188e7ba3b479f91800de59e7c58ba"
++checksum = "9da48d85cce7ed37ef69a6d0d1586269c1b4cb5ab95db383054d40fd765285c1"
+ dependencies = [
+  "bitflags",
+  "libbpf-sys",
+@@ -1213,13 +1219,11 @@ dependencies = [
+ 
+ [[package]]
+ name = "libbpf-sys"
+-version = "1.5.0+v1.5.0"
++version = "2.0.0+v1.8.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "2d8306b516a70a129cb6afed17c1e51e162d35aadfcc6339364addcebe32de90"
++checksum = "3eb44a2e2d6aed9e366ebb27d1a2f230d61b4776795923b9aa05b0f699108fec"
+ dependencies = [
+  "cc",
+- "nix 0.29.0",
+- "pkg-config",
+ ]
+ 
+ [[package]]
+@@ -1362,18 +1366,6 @@ dependencies = [
+  "log",
+ ]
+ 
+-[[package]]
+-name = "nix"
+-version = "0.29.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "71e2746dc3a24dd78b3cfcb7be93368c6de9963d30f43a6a73998a9cf4b17b46"
+-dependencies = [
+- "bitflags",
+- "cfg-if",
+- "cfg_aliases",
+- "libc",
+-]
+-
+ [[package]]
+ name = "nix"
+ version = "0.30.1"
+@@ -1768,7 +1760,7 @@ name = "resctrlfs"
+ version = "0.11.0"
+ dependencies = [
+  "maplit",
+- "nix 0.30.1",
++ "nix",
+  "openat",
+  "paste",
+  "serde",
+@@ -1916,9 +1908,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "shlex"
+-version = "1.3.0"
++version = "2.0.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
++checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+ 
+ [[package]]
+ name = "signal-hook"
+diff --git a/below/Cargo.toml b/below/Cargo.toml
+index 1b0d0daa..69810633 100644
+--- a/below/Cargo.toml
++++ b/below/Cargo.toml
+@@ -29,7 +29,7 @@ config = { package = "below-config", version = "0.11.0", path = "config" }
+ cursive = { version = "0.21.1", features = ["crossterm-backend"], default-features = false }
+ dump = { package = "below-dump", version = "0.11.0", path = "dump" }
+ indicatif = { version = "0.17.6", features = ["futures", "improved_unicode", "rayon", "tokio"] }
+-libbpf-rs = { version = "=0.26.0-beta.0", default-features = false }
++libbpf-rs = { version = "0.28.0", default-features = false }
+ libc = "0.2.139"
+ model = { package = "below-model", version = "0.11.0", path = "model" }
+ nix = { version = "0.30.1", features = ["dir", "event", "hostname", "inotify", "ioctl", "mman", "mount", "net", "poll", "ptrace", "reboot", "resource", "sched", "signal", "term", "time", "user", "zerocopy"] }
+@@ -53,7 +53,7 @@ maplit = "1.0"
+ portpicker = "0.1.1"
+ 
+ [build-dependencies]
+-libbpf-cargo = { version = "=0.26.0-beta.0", default-features = false }
++libbpf-cargo = { version = "0.28.0", default-features = false }
+ 
+ [features]
+ default = ["libbpf-cargo/default", "libbpf-rs/default"]
