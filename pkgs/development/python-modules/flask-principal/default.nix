@@ -19,6 +19,12 @@ buildPythonPackage rec {
     hash = "sha256-macg0+NJSJlhvWA3T7eYF/xXDA4VgzHL7/4IONWLej8=";
   };
 
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+    --replace-fail 'author = [{ name = "Ali Afshar" }]' 'authors = [{ name = "Ali Afshar" }]' \
+    --replace-fail 'requires = ["flit_core<4"]' 'requires = ["flit_core"]'
+  '';
+
   build-system = [ flit-core ];
 
   dependencies = [
