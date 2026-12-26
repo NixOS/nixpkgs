@@ -98,6 +98,7 @@ stdenv.mkDerivation {
     maintainers = with lib.maintainers; [
       huantian
       anish
+      rozodru
     ];
     platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
