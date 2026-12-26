@@ -8,10 +8,10 @@ let
   info = lib.importJSON ./source.json;
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "notion-app";
+  pname = "notion-desktop";
   version = info.version;
 
-  src = fetchurl { inherit (info) url hash; };
+  src = fetchurl { inherit (info) url sha512; };
 
   sourceRoot = ".";
   nativeBuildInputs = [ unzip ];
@@ -24,11 +24,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateScript = ./update/update.mjs;
+  passthru.updateScript = {
+    command = [ ../update/update.mjs ];
+    supportedFeatures = [ "commit" ];
+  };
 
   meta = {
     description = "App to write, plan, collaborate, and get organised";
     homepage = "https://www.notion.so/";
+    downloadPage = "https://www.notion.com/desktop";
     license = lib.licenses.unfree;
     mainDarwinApp = "Notion.app";
     maintainers = with lib.maintainers; [
