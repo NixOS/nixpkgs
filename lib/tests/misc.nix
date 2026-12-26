@@ -3638,7 +3638,11 @@ runTests {
           modules = [ module ];
         };
       in
-      filter (o: o.name == "empty-value") (optionAttrSetToDocList eval.options);
+      pipe eval.options [
+        optionAttrSetToDocList
+        (filter (o: o.name == "empty-value"))
+        (map (o: removeAttrs o [ "declarationPositions" ]))
+      ];
     expected = [
       {
         declarations = [ ];

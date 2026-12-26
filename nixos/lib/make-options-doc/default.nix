@@ -168,6 +168,7 @@ let
         "name"
         "visible"
         "internal"
+        "declarationPositions"
       ];
     }) optionsList
   );
