@@ -11,7 +11,7 @@
   meson,
   ninja,
   pkg-config,
-  typescript_5,
+  typescript_7,
   wrapGAppsHook4,
   gnome,
 }:
@@ -24,6 +24,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-mme6FN8jUXyEn8/ep2THOiQeWQVSmbEl6YrqsqeAGtU=";
   };
 
+  patches = [
+    (fetchurl {
+      name = "hotfix-ts-expect-error.patch";
+      url = "https://github.com/rxrbln/t2sde/raw/77c85e18a3f99567c225ddd3932379d284d43018/package/audio/decibels/hotfix-ts-expect-error.patch";
+      hash = "sha256-9FNQlzFRUoAzeuzBAZzo3goLLag0e+ZXwzoGCZ9F+Wg=";
+    })
+    (fetchurl {
+      name = "typescript6.patch";
+      url = "https://github.com/rxrbln/t2sde/raw/77c85e18a3f99567c225ddd3932379d284d43018/package/audio/decibels/typescript6.patch";
+      hash = "sha256-NvDEUN2uLm/IsuPo/cwZ1AB+8E4ZmI39+HE+8d9JxAM=";
+    })
+  ];
+
   nativeBuildInputs = [
     appstream
     blueprint-compiler
@@ -31,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     pkg-config
-    typescript_5
+    typescript_7
     wrapGAppsHook4
   ];
 
