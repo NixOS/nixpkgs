@@ -52,6 +52,11 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-1qLE1UeP2i0xaOGLniZzdjIkBbme6rctGfcO9Kfoh5E=";
 
+  patches = [
+    # Fix build with rust ≥1.100: https://gitlab.com/veloren/veloren/-/merge_requests/5492
+    ./box-patterns.patch
+  ];
+
   postPatch = ''
     # Fix hashbrown on rust ≥1.95
     # (https://github.com/rust-lang/hashbrown/pull/662)
