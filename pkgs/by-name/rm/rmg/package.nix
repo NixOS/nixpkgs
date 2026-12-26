@@ -31,13 +31,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rmg";
-  version = "0.9.1";
+  version = "0.9.2";
 
   src = fetchFromGitHub {
     owner = "Rosalie241";
     repo = "RMG";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Fp9++r5Z3UgvrR6Ts0ysSNsXPOetYn5vPIYuKx2T8g0=";
+    hash = "sha256-MR0OaqT8s1rhs+b1eV0777Or1ZCpFtLJW8b0tD93Ljs=";
   };
 
   nativeBuildInputs = [
