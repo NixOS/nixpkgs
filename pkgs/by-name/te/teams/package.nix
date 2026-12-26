@@ -1,40 +1,19 @@
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchurl,
   xar,
   pbzx,
   cpio,
 }:
 
-let
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "teams";
-  versions = {
-    darwin = "25255.703.3981.5698";
-  };
-  hashes = {
-    darwin = "sha256-p9tAvOJxoIO0d8z0qdfc4sokUNfaYKq2NtBHKOWYBM4=";
-  };
-  meta = {
-    description = "Microsoft Teams";
-    homepage = "https://teams.microsoft.com";
-    downloadPage = "https://teams.microsoft.com/downloads";
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    license = lib.licenses.unfree;
-    maintainers = with lib.maintainers; [ tricktron ];
-    platforms = [
-      "aarch64-darwin"
-    ];
-    mainProgram = "teams";
-  };
-in
-stdenv.mkDerivation {
-  inherit pname meta;
-  version = versions.darwin;
+  version = "26304.1206.5384.1209";
 
   src = fetchurl {
-    url = "https://statics.teams.cdn.office.net/production-osx/${versions.darwin}/MicrosoftTeams.pkg";
-    hash = hashes.darwin;
+    url = "https://statics.teams.cdn.office.net/production-osx/${finalAttrs.version}/MicrosoftTeams.pkg";
+    hash = "sha256-UjwXOULxN134wo/pchcRMTy1ZFYlehgCU6gL8ndIvoM=";
   };
 
   nativeBuildInputs = [
@@ -43,21 +22,45 @@ stdenv.mkDerivation {
     cpio
   ];
 
+  strictDeps = true;
+  sourceRoot = ".";
   unpackPhase = ''
-    xar -xf $src
+    runHook preUnpack
+    xar -xf "$src"
+    runHook postUnpack
   '';
 
   dontPatch = true;
   dontConfigure = true;
   dontBuild = true;
+  # Preserve the vendor's Developer ID signature and notarized bundle.
+  dontFixup = true;
 
   installPhase = ''
     runHook preInstall
-    workdir=$(pwd)
-    APP_DIR=$out/Applications
-    mkdir -p $APP_DIR
-    cd $APP_DIR
-    pbzx -n "$workdir/MicrosoftTeams_app.pkg/Payload" | cpio -idm
+
+    install -d "$out/Applications" "$out/bin"
+    pbzx -n MicrosoftTeams_app.pkg/Payload | cpio -idm -D "$out/Applications"
+    test -x "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams"
+    ln -s "$out/Applications/Microsoft Teams.app/Contents/MacOS/MSTeams" "$out/bin/teams"
+
     runHook postInstall
   '';
-}
+
+  passthru.updateScript = [
+    ./update.sh
+    finalAttrs.version
+  ];
+
+  meta = {
+    description = "Microsoft Teams";
+    homepage = "https://teams.microsoft.com";
+    downloadPage = "https://teams.microsoft.com/downloads";
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+    license = lib.licenses.unfree;
+    maintainers = with lib.maintainers; [ tricktron ];
+    platforms = [ "aarch64-darwin" ];
+    mainProgram = "teams";
+    mainDarwinApp = "Microsoft Teams.app";
+  };
+})
