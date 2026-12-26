@@ -65,6 +65,7 @@ in
     # `beam.packages.erlang_27.elixir`.
     inherit (self.packages.erlang)
       elixir
+      elixir_1_21
       elixir_1_20
       elixir_1_19
       elixir_1_18
