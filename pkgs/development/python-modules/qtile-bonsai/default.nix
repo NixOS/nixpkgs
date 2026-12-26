@@ -42,10 +42,7 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
   ];
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace 'uv_build>=0.8.13,<0.9.0' 'uv_build'
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   preCheck = ''
     export HOME=$(mktemp -d)
