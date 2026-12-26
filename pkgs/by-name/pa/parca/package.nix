@@ -10,13 +10,13 @@
   stdenv,
 }:
 let
-  version = "0.30.0";
+  version = "0.30.1";
 
   parca-src = fetchFromGitHub {
     owner = "parca-dev";
     repo = "parca";
     tag = "v${version}";
-    hash = "sha256-LSG8gHaN7wWPHzvbtK05xdDFjntGU5H4GaeRI99H+zI=";
+    hash = "sha256-j2/bYspAWeMrofClTBS9zA2K0ITbSUBB86B1Jhx32O8=";
   };
 
   ui = stdenv.mkDerivation (finalAttrs: {
