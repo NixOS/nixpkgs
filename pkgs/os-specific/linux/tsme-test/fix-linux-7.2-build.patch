@@ -1,0 +1,22 @@
+--- a/tsme-test.c
++++ b/tsme-test.c
+@@ -17,6 +17,8 @@
+ #include <linux/kobject.h>
+ #include <linux/sysfs.h>
+ 
++#include <asm/cpuid/api.h>
++#include <asm/msr.h>
+ #include <asm/msr-index.h>
+ #include <asm/tlbflush.h>
+ #include <asm/set_memory.h>
+@@ -116,7 +118,9 @@
+ 	if (hmkee_valid)
+ 		mask |= SYSCFG_SME_HMK;
+ 
+-	rdmsrl(0xc0010010, msr);
++	if (rdmsrq_safe(MSR_AMD64_SYSCFG, &msr))
++		return -EIO;
++
+ 	if (debug) {
+ 		pr_notice("SYSCFG status: MSR=%#018llx, mask=%#018llx => %#018llx\n", msr, mask, msr & mask);
+ 	}
