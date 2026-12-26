@@ -43,7 +43,7 @@ _linkDeps() {
   fi
 
   local output inOutput
-  for output in $outputs ; do
+  for output in $(getAllOutputNames); do
     if [[ $target == "${!output}"* && ! -L $target ]]; then
       echo "_linkDeps: $target is in $output (${!output})." 1>&2
       inOutput=1
