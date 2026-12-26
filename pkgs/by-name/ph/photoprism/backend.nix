@@ -51,7 +51,7 @@ buildGo127Module {
     substituteInPlace internal/commands/passwd.go --replace-fail '/bin/stty' "${coreutils}/bin/stty"
   '';
 
-  vendorHash = "sha256-w7QJKGyxVQZZ3xlz9yqS495oYIokR9qiUCgZu/VxXl0=";
+  vendorHash = "sha256-FaT8YbuL0vOdZBmpYwEcSpFvReqCWBSAPHbBWtZPCwM=";
 
   subPackages = [ "cmd/photoprism" ];
 
