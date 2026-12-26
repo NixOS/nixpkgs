@@ -17,7 +17,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "foundry";
-  version = "1.8.6";
+  version = "1.11.0";
 
   __structuredAttrs = true;
 
@@ -25,10 +25,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "foundry-rs";
     repo = "foundry";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BpyYQai8iR75wDKcKccuqhrwFxu/JChVxCTvpV2mYt8=";
+    hash = "sha256-p1+X5vkSpYruw+rZWcwDxaNlkbaf5HmNp43zOfR2OQc=";
   };
 
-  cargoHash = "sha256-2spjGbWSg1NpEgojA9tBeheqrYwlYMfablZfo9pAG/E=";
+  cargoHash = "sha256-djooREC0cLtzEs5THAZ6WL9T4c9LyAtt5T7/P26bT0E=";
+
+  # tempo-chainspec's build script searches its parent folders for these files, but vendoring drops them
+  postPatch = ''
+    cp ${finalAttrs.cargoDeps.vendorStaging}/git/*/{mainnet,testnet}-network-identity.json "$cargoDepsCopy"/
+  '';
 
   nativeBuildInputs = [
     # `sha3-asm`'s build script runs cryptogams perl scripts to generate
@@ -78,7 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     homepage = "https://github.com/foundry-rs/foundry";
     description = "Portable, modular toolkit for Ethereum application development written in Rust";
-    changelog = "https://github.com/foundry-rs/foundry/blob/v${finalAttrs.version}/CHANGELOG.md";
+    changelog = "https://github.com/foundry-rs/foundry/releases/tag/v${finalAttrs.version}";
     license = with lib.licenses; [
       asl20
       mit
@@ -88,6 +93,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       mitchmindtree
       msanft
       samooyo
+      thesn
     ];
     platforms = lib.platforms.unix;
   };
