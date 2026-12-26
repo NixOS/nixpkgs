@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  unsecvars,
+  unsecvars_header,
   linuxHeaders,
   sourceProg,
   debug ? false,
@@ -38,6 +38,6 @@ stdenv.mkDerivation {
     ''
     + ''
       mkdir -p $out/bin
-      $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
+      $CC $CFLAGS ${./wrapper.c} -I${unsecvars_header} -o $out/bin/security-wrapper
     '';
 }

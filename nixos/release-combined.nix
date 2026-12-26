@@ -190,6 +190,7 @@ rec {
         (onFullSupported "nixos.tests.switchTest-units")
         (onFullSupported "nixos.tests.switchTest-user")
         (onFullSupported "nixos.tests.udisks2")
+        (onFullSupported "nixos.tests.wrappers")
         (onFullSupported "nixos.tests.xfce")
         (onFullSupported "nixpkgs.emacs")
         (onFullSupported "nixpkgs.jdk")

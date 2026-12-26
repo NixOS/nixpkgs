@@ -13,6 +13,7 @@
   coreutils,
   replaceVars,
   libidn2,
+  srcOnly,
 }:
 
 let
@@ -218,6 +219,29 @@ in
           inherit libgcc;
         }
         // {
+          unsecvars_header = lib.overrideDerivation (srcOnly finalAttrs.finalPackage) (
+            { name, ... }:
+            {
+              # glibc definitions of insecure environment variables
+              # used in nixos/modules/security/wrappers
+              #
+              # We extract the single header file we need into its own derivation,
+              # so that we don't have to pull full glibc sources to build wrappers.
+              #
+              # They're taken from pkgs.glibc so that we don't have to keep as close
+              # an eye on glibc changes. Not every relevant variable is in this header,
+              # so we maintain a slightly stricter list in wrapper.c itself as well.
+              #
+              # Wrappers build as static musl binaries, but reexec into glibc dynamic
+              # binaries for which glibc-specific env vars need to be filtered.
+              name = "${name}-unsecvars";
+              installPhase = ''
+                mkdir $out
+                cp sysdeps/generic/unsecvars.h $out
+              '';
+            }
+          );
+
           tests.withCheck = finalAttrs.finalPackage.overrideAttrs (attrs: {
             doInstallCheck = true;
 
