@@ -450,6 +450,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     branch = majorMinor finalAttrs.version;
 
