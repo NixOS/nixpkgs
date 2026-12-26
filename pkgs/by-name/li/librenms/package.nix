@@ -24,16 +24,16 @@ let
 in
 phpPackage.buildComposerProject2 rec {
   pname = "librenms";
-  version = "26.12.1";
+  version = "26.12.2";
 
   src = fetchFromGitHub {
     owner = "librenms";
     repo = "librenms";
     tag = version;
-    hash = "sha256-OTkJEHrvRmbhOtpXQLMqhBYyumw50qkK2DkuyaylkKU=";
+    hash = "sha256-twdBt9bebtwHmMy8jIHmbCxW5nCjg/ElUNeBV5B/mTg=";
   };
 
-  vendorHash = "sha256-q4/pncXSDsWC6IF0XbBIGg7GNmuLoJ/cLltuloQ6Tws=";
+  vendorHash = "sha256-ejW9lsI1sRAt8hdPbSl6TtgXKeVD2SiKER0s1pZhGak=";
 
   php = phpPackage;
 
