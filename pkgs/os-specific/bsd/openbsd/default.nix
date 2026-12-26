@@ -22,6 +22,19 @@ makeScopeWithSplicing' {
     // {
       version = "8.0";
 
+      openbsd-lib.mkBsdMachine =
+        platform:
+        {
+          aarch64 = "arm64";
+          armv7l = "armv7";
+          i486 = "i386";
+          i586 = "i386";
+          i686 = "i386";
+          x86_64 = "amd64";
+          riscv64 = "riscv64";
+        }
+        .${platform.parsed.cpu.name};
+
       stdenvLibcMinimal = stdenvNoLibc.override (old: {
         cc = old.cc.override {
           libc = self.libcMinimal;

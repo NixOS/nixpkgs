@@ -1,5 +1,7 @@
 {
   mkDerivation,
+  openbsd-lib,
+  stdenv,
   runtimeShell,
   m4,
 }:
@@ -7,6 +9,7 @@
 mkDerivation {
   pname = "MAKEDEV";
   path = "etc";
+  noCC = true;
 
   patches = [ ./bash.patch ];
 
@@ -15,6 +18,7 @@ mkDerivation {
   ];
 
   preBuild = ''
+    cd etc.${openbsd-lib.mkBsdMachine stdenv.targetPlatform}
     mkdir -p $out/share/doc
   '';
   buildTargets = [ "MAKEDEV" ];
@@ -22,14 +26,14 @@ mkDerivation {
   # patch some build artifacts
   # gnu m4 doesn't seem to recognize the expr() macro but it's only used for simple arithmetic so we convert it to bash
   postBuild = ''
-    substituteInPlace etc.$TARGET_MACHINE_ARCH/MAKEDEV --replace-fail "/bin/sh -" "${runtimeShell}"
-    sed -E -i -e '/^PATH=.*/d' -e 's/expr\((.*)\)/$((\1))/g' etc.$TARGET_MACHINE_ARCH/MAKEDEV
+    substituteInPlace MAKEDEV --replace-fail "/bin/sh -" "${runtimeShell}"
+    sed -E -i -e '/^PATH=.*/d' -e 's/expr\((.*)\)/$((\1))/g' MAKEDEV
   '';
 
   # The install procedure is also weird since this is supposed to live in /dev
   postInstall = ''
     mkdir -p $out/bin
-    cp etc.$TARGET_MACHINE_ARCH/MAKEDEV $out/bin
+    cp MAKEDEV $out/bin
     chmod +x $out/bin/MAKEDEV
   '';
 
