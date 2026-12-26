@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "forecast-solar";
-  version = "6.0.0";
+  version = "6.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "forecast_solar";
     tag = "v${version}";
-    hash = "sha256-7UOkk4u4fSRyNEH9dA0qQxNZQjIIVqrnOnNOEQB1mYc=";
+    hash = "sha256-vRISC/LoP3Lv9/DcB+Unfsy6nxSoBrFjR1ZI4AqcKzc=";
   };
 
   build-system = [ uv-build ];
