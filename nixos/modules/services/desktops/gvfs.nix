@@ -46,7 +46,10 @@ in
 
     systemd.packages = [ cfg.package ];
 
-    services.udev.packages = [ pkgs.libmtp.out ];
+    services.udev.packages = [
+      pkgs.libgphoto2
+      pkgs.libmtp.out
+    ];
 
     services.udisks2.enable = true;
 
