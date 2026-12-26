@@ -28,15 +28,15 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "fdroidserver";
-  version = "2.4.5-unstable-2026-06-11";
+  version = "2.4.6-unstable-2026-12-16";
 
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "fdroid";
     repo = "fdroidserver";
-    rev = "00932d0a715b43b3ecf8da44826abf2ba65dd8b4";
-    hash = "sha256-ye+Zv8WreTXS+1dZZ6b56zPiRmcBrM2ea2nFcotrduQ=";
+    rev = "08c94c9e0062da004b841727164a55301127d07b";
+    hash = "sha256-BMh7bEEJ1bQWcgw0nPZTa+DxQgzeWQ/DS9xAm1w3hBA=";
   };
 
   pythonRemoveDeps = [
@@ -46,6 +46,9 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   postPatch = ''
     substituteInPlace fdroidserver/common.py \
       --replace-fail "FDROID_PATH = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))" "FDROID_PATH = '$out/bin'"
+    substituteInPlace fdroidserver/build.py \
+        --replace-fail "'git', 'rev-parse', 'HEAD'" \
+                      "'echo', '${finalAttrs.src.rev or finalAttrs.version}'"
   '';
 
   preConfigure = ''
@@ -55,6 +58,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   postInstall = ''
     installShellCompletion --cmd fdroid \
       --bash completion/bash-completion
+  '';
+
+  postFixup = ''
+    cp $src/fdroid $out/${pythonPackages.python.sitePackages}/
   '';
 
   nativeBuildInputs = [ installShellFiles ];
@@ -114,6 +121,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     maintainers = with lib.maintainers; [
       linsui
       jugendhacker
+      baksa
     ];
     mainProgram = "fdroid";
   };
