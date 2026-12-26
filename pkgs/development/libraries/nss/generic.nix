@@ -25,6 +25,7 @@
   nixosTests,
   nss_latest,
   nix-update-script,
+  testers,
 }:
 
 let
@@ -259,13 +260,15 @@ stdenv.mkDerivation rec {
     ];
   };
 
-  passthru.tests =
-    lib.optionalAttrs (lib.versionOlder version nss_latest.version) {
-      inherit (nixosTests) firefox-esr;
-    }
-    // lib.optionalAttrs (lib.versionAtLeast version nss_latest.version) {
-      inherit (nixosTests) firefox;
-    };
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+  }
+  // lib.optionalAttrs (lib.versionOlder version nss_latest.version) {
+    inherit (nixosTests) firefox-esr;
+  }
+  // lib.optionalAttrs (lib.versionAtLeast version nss_latest.version) {
+    inherit (nixosTests) firefox;
+  };
 
   __structuredAttrs = true;
 
@@ -279,5 +282,6 @@ stdenv.mkDerivation rec {
     ];
     license = lib.licenses.mpl20;
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "nss" ];
   };
 }
