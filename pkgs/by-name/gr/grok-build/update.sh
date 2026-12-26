@@ -25,7 +25,7 @@ for system in "aarch64-darwin macos-aarch64" "aarch64-linux linux-aarch64" "x86_
 
   url="https://x.ai/cli/grok-${version}-${platform}"
   hash=$(
-    nix --extra-experimental-features nix-command hash convert --hash-algo sha256 "$(
+    nix-hash --to-sri --type sha256 "$(
       nix-prefetch-url "${url}"
     )"
   )

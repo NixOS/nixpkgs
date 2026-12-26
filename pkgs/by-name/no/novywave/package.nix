@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-8TT+UMX1SklMf39GAjYb0oTh0hMXj/wbIv5CoS9oR5g=";
 
-  patchPhase = ''
+  postPatch = ''
     # disable to skip private key requirement
     substituteInPlace src-tauri/tauri.conf.json \
       --replace-fail \

@@ -15,6 +15,6 @@ update-source-version mongodb-compass "$latestVersion"
 systems=$(nix eval --json -f . mongodb-compass.meta.platforms | jq -r '.[]')
 for system in $systems; do
   url=$(nix eval --raw -f . mongodb-compass.src.url --system "$system")
-  hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 $(nix-prefetch-url "$url"))
+  hash=$(nix-hash --to-sri --type sha256 $(nix-prefetch-url "$url"))
   update-source-version mongodb-compass "$latestVersion" "$hash" --system=$system --ignore-same-version --ignore-same-hash
 done

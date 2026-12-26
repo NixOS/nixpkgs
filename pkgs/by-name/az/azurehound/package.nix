@@ -8,16 +8,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "azurehound";
-  version = "3.1.4";
+  version = "3.1.6";
 
   src = fetchFromGitHub {
     owner = "SpecterOps";
     repo = "AzureHound";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eZHLZ9Ntno11FDPL/fjP4Hv0vSZTrXSLRJRZHXMmlH4=";
+    hash = "sha256-vl/NtF8kp1XSLLKogy9Q8AmPEAB21y0Xc9FrL7n4ueA=";
   };
 
-  vendorHash = "sha256-buRaFYHQwaqVRig+94rLJ0rCSDV2ohb9HNUPxyIIq1g=";
+  vendorHash = "sha256-aHnAypZztuVsNeph/22ozPNWuvgajjgNZtGBX3FlhFs=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

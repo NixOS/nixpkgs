@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "opentype-feature-freezer";
-  version = "1.32.4";
+  version = "1.32.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "twardoch";
     repo = "fonttools-opentype-feature-freezer";
     tag = "v${version}";
-    hash = "sha256-KfNHi4LPKSvRWivBcyP5JZWbn6bAB+ccmmvIf05bAUc=";
+    hash = "sha256-Vcj+WEsB2EFw047svzRb9IGX0spT4BpAUH+By4+gqFs=";
   };
 
   build-system = [

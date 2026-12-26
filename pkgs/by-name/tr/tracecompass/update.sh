@@ -50,7 +50,7 @@ url="${RELEASES_ROOT}/${version}/rcp/${archive}"
 echo "Latest Trace Compass: version=${version}, build=${build}"
 
 base32_hash=$(nix-prefetch-url --type sha256 "$url")
-hash=$(nix hash to-sri --type sha256 "$base32_hash")
+hash=$(nix-hash --to-sri --type sha256 "$base32_hash")
 
 update-source-version tracecompass "$version" "$hash" \
   --file=pkgs/by-name/tr/tracecompass/package.nix \
