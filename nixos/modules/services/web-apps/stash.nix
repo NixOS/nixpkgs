@@ -6,6 +6,7 @@
 }:
 let
   inherit (lib)
+    defaultTo
     getExe
     literalExpression
     mkEnableOption
@@ -18,6 +19,17 @@ let
     ;
 
   cfg = config.services.stash;
+  settings = lib.filterAttrs (
+    name: value:
+    !builtins.elem name [
+      "jwt_secret_key"
+      "session_store_key"
+    ]
+    || value != null
+  ) cfg.settings;
+  preserveKeys =
+    (cfg.jwtSecretKeyFile == null && !(settings ? jwt_secret_key))
+    || (cfg.sessionStoreKeyFile == null && !(settings ? session_store_key));
 
   stashType = types.submodule {
     options = {
@@ -87,7 +99,7 @@ let
   };
 
   settingsFormat = pkgs.formats.yaml { };
-  settingsFile = settingsFormat.generate "config.yml" cfg.settings;
+  settingsFile = settingsFormat.generate "config.yml" settings;
   settingsType = types.submodule {
     freeformType = settingsFormat.type;
 
@@ -432,12 +444,21 @@ in
       };
 
       jwtSecretKeyFile = mkOption {
-        type = types.path;
-        description = "Path to file containing a secret used to sign JWT tokens.";
+        type = types.nullOr types.path;
+        default = null;
+        description = ''
+          Path to file containing a secret used to sign JWT tokens.
+          If null, no JWT secret key is supplied by this option.
+        '';
       };
+
       sessionStoreKeyFile = mkOption {
-        type = types.path;
-        description = "Path to file containing a secret for session store.";
+        type = types.nullOr types.path;
+        default = null;
+        description = ''
+          Path to file containing a secret for session store.
+          If null, no session store key is supplied by this option.
+        '';
       };
 
       mutableSettings = mkOption {
@@ -445,6 +466,7 @@ in
           Whether the Stash config.yml is writeable by Stash.
 
           If `false`, Any config changes done from within Stash UI will be temporary and reset to those defined in {option}`services.stash.settings` upon `Stash.service` restart.
+          JWT and session store keys are preserved unless explicitly configured.
           If `true`, the {option}`services.stash.settings` will only be used to initialize the Stash configuration if it does not exist, and are subsequently ignored.
         '';
         type = types.bool;
@@ -512,19 +534,33 @@ in
           ExecStartPre = pkgs.writers.writeBash "stash-setup.bash" (
             ''
               install -d ${cfg.settings.generated}
-              if [[ -z "${toString cfg.mutableSettings}" || ! -f ${cfg.dataDir}/config.yml ]]; then
+              if [[ -z "${toString cfg.mutableSettings}" || ! -f "$STASH_CONFIG_FILE" ]]; then
+                previous=/dev/null
+                ${optionalString preserveKeys ''
+                  if [[ -f "$STASH_CONFIG_FILE" ]]; then
+                    previous="$STASH_CONFIG_FILE"
+                  fi
+                ''}
+                tmp=$(mktemp "$STASH_CONFIG_FILE.XXXXXX")
+                trap 'rm -f "$tmp"' EXIT
                 env \
-                  password=$(< ${cfg.passwordFile}) \
-                  jwtSecretKeyFile=$(< ${cfg.jwtSecretKeyFile}) \
-                  sessionStoreKeyFile=$(< ${cfg.sessionStoreKeyFile}) \
+                  password=$(< ${defaultTo "/dev/null" cfg.passwordFile}) \
+                  jwtSecretKeyFile=$(< ${defaultTo "/dev/null" cfg.jwtSecretKeyFile}) \
+                  sessionStoreKeyFile=$(< ${defaultTo "/dev/null" cfg.sessionStoreKeyFile}) \
                   ${lib.getExe pkgs.yq-go} '
-                    .jwt_secret_key = strenv(jwtSecretKeyFile) |
-                    .session_store_key = strenv(sessionStoreKeyFile) |
+                    (. // {} | pick(["jwt_secret_key", "session_store_key"])) * load("${settingsFile}") |
+                    ${optionalString (cfg.jwtSecretKeyFile != null) ''
+                      .jwt_secret_key = strenv(jwtSecretKeyFile) |
+                    ''}
+                    ${optionalString (cfg.sessionStoreKeyFile != null) ''
+                      .session_store_key = strenv(sessionStoreKeyFile) |
+                    ''}
                     (
                       strenv(password) as $password |
                       with(select($password != ""); .password = $password)
                     )
-                  ' ${settingsFile} > ${cfg.dataDir}/config.yml
+                  ' "$previous" > "$tmp" || exit 1
+                mv "$tmp" "$STASH_CONFIG_FILE" || exit 1
               fi
             ''
             + optionalString cfg.mutablePlugins ''
