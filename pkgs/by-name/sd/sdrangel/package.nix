@@ -48,13 +48,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdrangel";
-  version = "8.2.0";
+  version = "8.3.0";
 
   src = fetchFromGitHub {
     owner = "f4exb";
     repo = "sdrangel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h4gn/uMQcwS1pn7F4o72H6OXGjh2BRu6c0+TM8+YhR8=";
+    hash = "sha256-nx2CMbwbQk56tgPFp2aPdFrMKvWR5rKd2lT+VJL5xho=";
   };
 
   # FindAptDec sets AptDec_FOUND but plugins/channelrx checks APT_FOUND,
