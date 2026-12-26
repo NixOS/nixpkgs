@@ -4,25 +4,27 @@
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
+  ifaddr,
   pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "keba-kecontact";
-  version = "1.3.0";
+  version = "4.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dannerph";
     repo = "keba-kecontact";
     tag = finalAttrs.version;
-    hash = "sha256-ydCzDXUGtgipTBB6KwvhWE0N+Go3JmYo7czEZ7FW8ak=";
+    hash = "sha256-4HPN1MHE3yGSRTguSGagAYMZ5gfBFq5E5KGnYbdngTU=";
   };
 
   build-system = [ hatchling ];
 
   dependencies = [
     asyncio-dgram
+    ifaddr
   ];
 
   nativeCheckInputs = [ pytestCheckHook ];
