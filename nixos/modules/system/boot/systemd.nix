@@ -92,6 +92,7 @@ let
     "systemd-loop@.service"
     "systemd-remount-fs.service"
     "systemd-pstore.service"
+    "systemd-validatefs@.service"
     "local-fs.target"
     "local-fs-pre.target"
     "remote-fs.target"
