@@ -15,13 +15,13 @@
 }:
 
 let
-  version = "0.3.6";
+  version = "0.3.7";
 
   src = fetchFromGitHub {
     owner = "hkdb";
     repo = "aerion";
     rev = "v${version}";
-    hash = "sha256-0IErTyS47lQWBeSl05KCw1mYM/wbxphN8oImhdbraD4=";
+    hash = "sha256-AHCwQrMkIYj5GN4ErBupG06WBSc8GTTGzJD8sUVtiIw=";
   };
 
   frontend = buildNpmPackage {
@@ -30,7 +30,7 @@ let
 
     sourceRoot = "${src.name}/frontend";
 
-    npmDepsHash = "sha256-wxQKRpzhDJE+vL099FowPGxaEMEi1mDIfdfwxTVWhlc=";
+    npmDepsHash = "sha256-CQjWwABtKa52GUI4QOP/ix5Kry/Yxh8W9wJml1OK2B0=";
 
     buildPhase = ''
       npm run build
@@ -49,7 +49,7 @@ buildGoModule {
 
   __structuredAttrs = true;
 
-  vendorHash = "sha256-2NxgmklHScpcF4aOLPPzuVZZ2Qhmx/7SrCGnJtJ/x54=";
+  vendorHash = "sha256-sOoI/M7h+x/jQ7T3ZXIPP2EdHkoKvtywQcdKG3wpPO0=";
 
   nativeBuildInputs = [
     pkg-config
