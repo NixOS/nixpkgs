@@ -1,0 +1,69 @@
+--- a/build.rs
++++ b/build.rs
+@@ -111,7 +111,9 @@
+     // bblanchon/pdfium-binaries. Linux/macOS use static archives from
+     // kognitos/pdfium-static. Android's bionic libc cannot link the
+     // glibc-targeted static archives (issue #16).
+-    let is_shared = is_windows || is_android;
++    let is_shared = is_windows
++        || is_android
++        || ((os == "linux" || os == "macos") && env::var_os("DONSETCH_PDFIUM_SHARED").is_some());
+ 
+     // Windows: pdfium.lib is an import library for pdfium.dll.
+     // Android: libpdfium.so is a shared library.
+@@ -119,6 +121,8 @@
+     let pdfium_name = if is_shared {
+         if is_windows {
+             "pdfium.lib"
++        } else if os == "macos" {
++            "libpdfium.dylib"
+         } else {
+             "libpdfium.so"
+         }
+@@ -155,6 +159,8 @@
+         let bindir = vendored.join("bin");
+         let shared_lib = if is_windows {
+             bindir.join("pdfium.dll")
++        } else if os == "macos" {
++            bindir.join("libpdfium.dylib")
+         } else {
+             bindir.join("libpdfium.so")
+         };
+@@ -167,6 +173,8 @@
+                 .expect("cannot find profile dir from OUT_DIR");
+             let dest_name = if is_windows {
+                 "pdfium.dll"
++            } else if os == "macos" {
++                "libpdfium.dylib"
+             } else {
+                 "libpdfium.so"
+             };
+@@ -261,7 +269,7 @@
+     // is preferred; `ld.lld` from PATH is the fallback when it is at least that new.
+     // Both are handed to the compiler driver (`-fuse-ld=lld` plus `-B` for where
+     // the driver finds `ld.lld`), so an older `ld.lld` earlier in PATH cannot win.
+-    if os == "linux" || os == "android" {
++    if os == "linux" && !is_shared {
+         match crel_capable_lld() {
+             Some(dir) => {
+                 println!("cargo:rustc-link-arg=-fuse-ld=lld");
+@@ -391,11 +399,14 @@
+     );
+ 
+     // PDFium variant string.
+-    let pdfium_tag = if is_shared {
+-        PDFIUM_SHARED_TAG
+-    } else {
+-        PDFIUM_STATIC_TAG
+-    };
++    let pdfium_tag = env::var("DONSETCH_PDFIUM_TAG").unwrap_or_else(|_| {
++        if is_shared {
++            PDFIUM_SHARED_TAG
++        } else {
++            PDFIUM_STATIC_TAG
++        }
++        .to_string()
++    });
+     let pdfium_kind = if is_shared { "shared" } else { "static" };
+     println!("cargo:rustc-env=DONSETCH_PDFIUM={pdfium_kind}, {pdfium_tag}");
+ 
