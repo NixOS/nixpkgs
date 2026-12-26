@@ -1,16 +1,17 @@
 {
-  stdenv,
-  copyDesktopItems,
   autoPatchelfHook,
-  wrapGAppsHook4,
-  makeDesktopItem,
-  libusb1,
-  webkitgtk_4_1,
+  dpkg,
+  gtk3,
+  libayatana-appindicator,
   libsoup_3,
-  pname,
-  version,
-  src,
   meta,
+  pname,
+  src,
+  stdenv,
+  udev,
+  version,
+  webkitgtk_4_1,
+  wrapGAppsHook3,
   ...
 }:
 stdenv.mkDerivation {
@@ -22,24 +23,24 @@ stdenv.mkDerivation {
     ;
 
   nativeBuildInputs = [
-    copyDesktopItems
+    dpkg
     autoPatchelfHook
-    wrapGAppsHook4
+    wrapGAppsHook3
   ];
 
   buildInputs = [
-    libusb1
-    webkitgtk_4_1
+    gtk3
     libsoup_3
+    udev
+    webkitgtk_4_1
   ];
-
-  sourceRoot = ".";
 
   installPhase = ''
     runHook preInstall
 
-    install -m755 -D keymapp "$out/bin/keymapp"
-    install -Dm644 icon.png "$out/share/icons/keymapp.png"
+    cp -r usr $out
+    substituteInPlace $out/share/applications/Keymapp.desktop \
+      --replace-fail "Categories=" "Categories=Settings;HardwareSettings;"
 
     runHook postInstall
   '';
@@ -48,17 +49,7 @@ stdenv.mkDerivation {
     gappsWrapperArgs+=(--set-default '__NV_PRIME_RENDER_OFFLOAD' 1)
   '';
 
-  desktopItems = [
-    (makeDesktopItem {
-      name = "keymapp";
-      icon = "keymapp";
-      desktopName = "Keymapp";
-      categories = [
-        "Settings"
-        "HardwareSettings"
-      ];
-      type = "Application";
-      exec = "keymapp";
-    })
+  runtimeDependencies = [
+    libayatana-appindicator
   ];
 }
