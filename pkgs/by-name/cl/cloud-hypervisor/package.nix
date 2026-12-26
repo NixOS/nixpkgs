@@ -23,6 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-QPbGy39LeL/ZLZZt1JHeo1fyMsd1QwSECYG7Aicgu1g=";
 
+  patches = [
+    ./GHSA-v7p5-939x-236r.patch
+  ];
+
   separateDebugInfo = true;
 
   nativeBuildInputs = [ pkg-config ];
@@ -71,9 +75,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
       "aarch64-linux"
       "riscv64-linux"
       "x86_64-linux"
-    ];
-    knownVulnerabilities = [
-      "GHSA-v7p5-939x-236r Host File Exfiltration via Guest-Triggered QCOW2 Metadata Corruption"
     ];
   };
 })
