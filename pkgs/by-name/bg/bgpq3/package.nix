@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bgpq3";
-  version = "0.1.38";
+  version = "0.1.39";
 
   src = fetchFromGitHub {
     owner = "snar";
     repo = "bgpq3";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-rqZI7yqlVHfdRTOsA5V6kzJ2TGCy8mp6yP+rzsQX9Yc=";
+    hash = "sha256-MQVeAWAtgMldrDBXqeZIzcvqEQ9Jl6KIZ20mLkb5snc=";
   };
 
   meta = {
