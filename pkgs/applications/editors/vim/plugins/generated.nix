@@ -5348,6 +5348,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  diffbandit-nvim = buildVimPlugin {
+    pname = "diffbandit.nvim";
+    version = "0.5.0";
+    src = fetchFromGitHub {
+      owner = "CoreyKaylor";
+      repo = "diffbandit.nvim";
+      tag = "v0.5.0";
+      hash = "sha256-n8tUn0i2jyTj6SHSaBumeYpRWZXWj8q0qHogRStQCwo=";
+    };
+    meta.homepage = "https://github.com/CoreyKaylor/diffbandit.nvim/";
+    meta.license = getLicenseFromSpdxId "Apache-2.0";
+    meta.hydraPlatforms = [ ];
+  };
+
   diffs-nvim = buildVimPlugin {
     pname = "diffs.nvim";
     version = "0.4.0";
