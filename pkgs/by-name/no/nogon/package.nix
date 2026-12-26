@@ -13,18 +13,18 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "nogon";
-  version = "0.22.0";
+  version = "0.23.0";
 
   src = fetchFromGitHub {
     owner = "asciimoo";
     repo = "nogon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tzaB2PmBtxJQlMy/4FV0ZwARmjmtu6VFa8j9pCAxS0s=";
+    hash = "sha256-UpqhGRtNfxVJqfgH1TxeAjNTanqi3drk6ZZdj3UI+Cw=";
   };
 
   __structuredAttrs = true;
 
-  vendorHash = "sha256-BXs1VMZWxoLXvI2hDeiJoJIFwpz2xPCHg7NzegNrJ8o=";
+  vendorHash = "sha256-zzeV0qQAxNtJ2DHh+Oklk/SqhRRvOnzPmfZmm9/N8lM=";
   proxyVendor = true;
 
   nativeBuildInputs = [
@@ -64,7 +64,7 @@ buildGoModule (finalAttrs: {
 
       npmWorkspace = "webui/app";
       npmDepsFetcherVersion = 2;
-      npmDepsHash = "sha256-H15/vZbtJWqswRCLDPKcGJ2mvkek4Umo8V8G0dHaJW8=";
+      npmDepsHash = "sha256-DuAuHtx+qKPb3epzkq+MJMCoOqB6llXmEwW+8mCceEY=";
 
       # vite 8's rolldown pipeline does a dns.lookup('localhost') during `vite build`
       # which fails in darwin's relaxed sandbox without loopback access
