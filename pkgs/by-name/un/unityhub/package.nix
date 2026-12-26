@@ -111,6 +111,24 @@ stdenv.mkDerivation (finalAttrs: {
         # Unity Editor 6000 specific dependencies
         harfbuzz
         vulkan-loader
+        # libtinfo.so.6 of the shader compiler. The one in ncurses is a symlink to
+        # libncursesw.so.6, which ldconfig does not index as libtinfo.so.6.
+        (ncurses.override {
+          unicodeSupport = false;
+          withTermlib = true;
+        })
+
+        # Android Build Support dependencies
+        libxcrypt-legacy
+        libxi
+        libxrender
+        ncurses5
+        python311 # libpython3.11.so.1.0 of lldb in the NDK
+        # libncurses.so.5 and libtinfo.so.5 of the SDK build tools
+        (ncurses5.override {
+          unicodeSupport = false;
+          withTermlib = true;
+        })
 
         # Unity Bug Reporter specific dependencies
         libice
