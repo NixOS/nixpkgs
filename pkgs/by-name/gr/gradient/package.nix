@@ -4,6 +4,7 @@
   callPackage,
   e2fsprogs,
   fetchFromGitHub,
+  fetchpatch2,
   gitMinimal,
   libgit2,
   libssh2,
@@ -32,7 +33,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  cargoHash = "sha256-S2NIBmoNwrq1abBzhuNyOjWcsURTKrhXEjni8bNg3V0=";
+  # Remove with the next release.
+  cargoPatches = [
+    (fetchpatch2 {
+      url = "https://github.com/wavelens/gradient/commit/f76d4792a52b16bb868e05d2b56f8d17332c45ea.patch?full_index=1";
+      relative = "backend";
+      hash = "sha256-IczbqgOi80HVgY3zjfJFu/mN4die4yvY/Y5oyewLRwY=";
+    })
+  ];
+
+  cargoHash = "sha256-p0Xlfy/tdpNtN3Rdduc8Q8BL1z6Vhs5sqU/wxjbNxzk=";
 
   nativeBuildInputs = [
     pkg-config

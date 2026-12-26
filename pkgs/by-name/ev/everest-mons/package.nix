@@ -32,6 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   pythonImportsCheck = [ "mons" ];
+  dontCheckPythonMetadata = true;
   nativeCheckInputs = with python3Packages; [
     pytestCheckHook
     writableTmpDirAsHomeHook

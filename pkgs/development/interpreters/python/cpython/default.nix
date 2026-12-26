@@ -841,6 +841,9 @@ stdenv.mkDerivation (finalAttrs: {
         python-docs-theme
       ];
 
+      # Workaround for https://github.com/NixOS/nixpkgs/issues/607229
+      preBuildSphinx = if (passthru.pythonAtLeast "3.14") then "ln -s Doc/tools tools" else null;
+
       strictDeps = true;
       __structuredAttrs = true;
     };

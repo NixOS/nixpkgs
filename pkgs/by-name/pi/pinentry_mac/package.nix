@@ -10,9 +10,10 @@
   common-updater-scripts,
   writers,
   re-plistbuddy,
+  testers,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "pinentry-mac";
 
   # NOTE: Don't update manually. Use passthru.updateScript on a Mac with XCode
@@ -22,8 +23,8 @@ stdenv.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "GPGTools";
     repo = "pinentry";
-    rev = "v${version}";
-    sha256 = "sha256-iVd8Gy8XhQOHCSY7caP2QCgs/MufA+p9RN2pNilrJ9E=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-iVd8Gy8XhQOHCSY7caP2QCgs/MufA+p9RN2pNilrJ9E=";
   };
 
   patches = [
@@ -69,6 +70,9 @@ stdenv.mkDerivation rec {
 
   passthru = {
     binaryPath = "Applications/pinentry-mac.app/Contents/MacOS/pinentry-mac";
+    tests.version = testers.testVersion {
+      package = finalAttrs.finalPackage;
+    };
     updateScript = writers.writeBash "update-pinentry-mac" ''
       set -euxo pipefail
 
@@ -116,4 +120,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.darwin;
     mainProgram = "pinentry-mac";
   };
-}
+})

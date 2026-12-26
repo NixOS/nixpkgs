@@ -21,4 +21,9 @@ in
     # Reapply write-only hardware settings after reboot.
     systemd.services.frameworkd.wantedBy = [ "multi-user.target" ];
   };
+
+  meta.maintainers = with lib.maintainers; [
+    LRFLEW
+    nolith
+  ];
 }

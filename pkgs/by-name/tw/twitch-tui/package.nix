@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "twitch-tui";
-  version = "3.0.3";
+  version = "3.0.4";
 
   src = fetchFromGitHub {
     owner = "Xithrius";
     repo = "twitch-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+wejhvBvuBwaxnOqy6Bk9E37L894UmoHHnUBplg74AQ=";
+    hash = "sha256-BlX9vTstfJmTJBQkQUkcXb3sht5qodv9d/sCTV+KW88=";
   };
 
-  cargoHash = "sha256-xVcySDXVdXSffysVJr5e+7bm3uaeWM/rKYRQSF+eg2g=";
+  cargoHash = "sha256-fFCsTkHu2qbOIB1m9fS71/M+VcaDMPR2ie/T7oMf6uU=";
 
   nativeBuildInputs = [
     pkg-config

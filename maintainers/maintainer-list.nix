@@ -16710,6 +16710,12 @@
     githubId = 16354815;
     name = "Taran Lynn";
   };
+  LambdaBytes = {
+    email = "acf981@protonmail.com";
+    github = "LambdaBytes";
+    githubId = 284417835;
+    name = "Antonio Cotos";
+  };
   lammermann = {
     email = "k.o.b.e.r@web.de";
     github = "lammermann";
@@ -17675,6 +17681,12 @@
     github = "lrewega";
     githubId = 639066;
     name = "Luke Rewega";
+  };
+  LRFLEW = {
+    name = "LRFLEW";
+    github = "LRFLEW";
+    githubId = 607715;
+    email = "nixpkgs@lrflew.com";
   };
   lriesebos = {
     name = "Leon Riesebos";

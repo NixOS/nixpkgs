@@ -57,7 +57,7 @@ buildGoModule (finalAttrs: {
   ];
 
   checkFlags = [
-    "-skip ${lib.concatStringsSep "|" disabledTests}"
+    "-skip=${lib.concatStringsSep "|" disabledTests}"
   ];
 
   # Upstream offers '-args -features "-"' as go test flag to skip tests that require either lxc or docker.
@@ -101,6 +101,8 @@ buildGoModule (finalAttrs: {
       lts = nixosTests.forgejo-lts.sqlite3;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Runner for Forgejo based on act";

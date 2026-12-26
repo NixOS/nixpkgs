@@ -4,9 +4,11 @@
   fetchurl,
   stdenv,
 
+  bliss,
   boost,
   cairomm_1_16,
   cgal,
+  eigen_5,
   expat,
   fontconfig,
   gobject-introspection,
@@ -14,7 +16,9 @@
   llvmPackages,
   matplotlib,
   mpfr,
+  nauty,
   numpy,
+  onetbb,
   pkg-config,
   pycairo,
   pygobject3,
@@ -32,15 +36,16 @@ let
     enablePython = true;
     inherit python;
   };
+  nauty' = nauty.override { enableThreadsafe = true; };
 in
 buildPythonPackage (finalAttrs: {
   pname = "graph-tool";
-  version = "3.9";
+  version = "4.6";
   pyproject = false;
 
   src = fetchurl {
     url = "https://downloads.skewed.de/graph-tool/graph-tool-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-gSqzV1yuE91vqtluTZMnl6enGoRICh6su4dPLrr8fGk=";
+    hash = "sha256-W2GKCaybI/Unx/Wdk6Yk/CcnpF80UQkotgeBA3Jlk34=";
   };
 
   postPatch =
@@ -55,8 +60,13 @@ buildPythonPackage (finalAttrs: {
     lib.mapAttrsToList (lib.withFeatureAs true) {
       boost-libdir = "${lib.getLib boost'}/lib";
       cgal = lib.getDev cgal;
-      python-module-path = "$(out)/${python.sitePackages}";
+      python-module-path = "${placeholder "out"}/${python.sitePackages}";
     }
+    ++ map (library: lib.withFeature true "system-" + library) [
+      "bliss"
+      "eigen"
+      "nauty"
+    ]
     ++ [
       # CXXFLAGS defaults to "-g -O2", if unset.
       # "-g" produces debugging information, which significantly increases
@@ -80,11 +90,15 @@ buildPythonPackage (finalAttrs: {
 
   # https://graph-tool.skewed.de/installation.html#manual-compilation
   buildInputs = [
+    bliss
     boost'
     cairomm_1_16
     cgal
+    eigen_5
     expat
     mpfr
+    nauty'
+    onetbb
   ]
   ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
 

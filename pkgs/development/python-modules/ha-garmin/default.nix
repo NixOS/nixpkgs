@@ -3,31 +3,31 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
+  aiohttp,
   curl-cffi,
   pydantic,
   pytest-asyncio,
   pytestCheckHook,
-  requests,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "ha-garmin";
-  version = "0.1.55";
+  version = "0.2.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cyberjunky";
     repo = "ha-garmin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AnijX2HG29dG3duWMuhcvYCjQto+XfxAu9oF7X4hdR0=";
+    hash = "sha256-IDb7bmXcMzTDKFoGjt1eFTeOjHoIRmhNOa7tewhEZXo=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
+    aiohttp
     curl-cffi
     pydantic
-    requests
   ];
 
   nativeCheckInputs = [

@@ -27,15 +27,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-tQOjYiUDXvZdDV+7DcdLLGMIDTVy975Bo9Zf5aPyYKc=";
   };
 
-  patches = [
-    # nixosTests/flatland hits a bug:
-    # it is permissible for a client to create an xdg_toplevel
-    # before binding wl_seat; weston-presentation-shm never
-    # binds a wl_seat since it doesn't need to accept input
-    # TODO(@Pandapip1): upstream
-    ./fix-seat-unwrap-panic.patch
-  ];
-
   cargoHash = "sha256-Y8OnHdyXGup1/AzPhdm97bt1gsgl2d7N2dIR2FN/+EA=";
 
   __structuredAttrs = true;

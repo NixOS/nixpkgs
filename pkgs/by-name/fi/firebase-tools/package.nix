@@ -6,6 +6,7 @@
   python3,
   xcbuild,
   nix-update-script,
+  nodejs_24,
 }:
 
 buildNpmPackage (finalAttrs: {
@@ -22,6 +23,8 @@ buildNpmPackage (finalAttrs: {
   npmDepsFetcherVersion = 2;
 
   npmDepsHash = "sha256-ywqpWSDgu6c5hgO+CQ5pILWCRbsa9bJapNj7VBK+5kk=";
+
+  nodejs = nodejs_24;
 
   # No more package-lock.json in upstream src
   postPatch = ''
