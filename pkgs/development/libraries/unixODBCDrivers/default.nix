@@ -90,6 +90,7 @@
       "-DODBC_LIB_DIR=${lib.getLib unixodbc}/lib"
       "-DODBC_INCLUDE_DIR=${lib.getDev unixodbc}/include"
       "-DWITH_OPENSSL=ON"
+      "-DINSTALL_LIBDIR=lib"
       # on darwin this defaults to ON but we want to build against unixodbc
       "-DWITH_IODBC=OFF"
     ]
