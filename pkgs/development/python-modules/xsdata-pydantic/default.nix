@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "xsdata-pydantic";
-  version = "24.5";
+  version = "26.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tefra";
     repo = "xsdata-pydantic";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ExgAXQRNfGQRSZdMuWc8ldJPqz+3c4Imgu75KXLXHNk=";
+    hash = "sha256-8O1q2wm1X+x0Bt8bYjEPu93IslYgo7LWsk+CBlQSZpk=";
   };
 
   build-system = [ setuptools ];
