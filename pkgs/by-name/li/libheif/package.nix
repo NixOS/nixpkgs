@@ -11,7 +11,6 @@
   libpng,
   libjpeg,
   libaom,
-  gdk-pixbuf,
 
   # for passthru.tests
   gimp,
@@ -54,16 +53,16 @@ stdenv.mkDerivation (finalAttrs: {
     libpng
     libjpeg
     libaom
-    gdk-pixbuf
   ];
 
-  # Fix installation path for gdk-pixbuf module
-  env.PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_MODULEDIR = "${placeholder "lib"}/${gdk-pixbuf.moduleDir}";
+  cmakeFlags = [
+    # Thumbnailer provided by glycin-thumbnailers, heif support by gdk-pixbuf itself.
+    "-DWITH_GDK_PIXBUF=OFF"
+  ];
 
   postInstall = ''
-    substituteInPlace $out/share/thumbnailers/heif.thumbnailer \
-      --replace-fail "TryExec=heif-thumbnailer" "TryExec=$bin/bin/heif-thumbnailer" \
-      --replace-fail "Exec=heif-thumbnailer" "Exec=$bin/bin/heif-thumbnailer"
+    # Use glycin-thumbnailers package instead.
+    rm $out/share/thumbnailers/heif.thumbnailer
   '';
 
   # Wrong include path in .cmake.  It's a bit difficult to patch because of special characters.
