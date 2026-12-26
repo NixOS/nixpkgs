@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage {
   version = "0-unstable-2026-12-15";
 
   src = fetchFromGitHub {
-    owner = "cosmic-utils";
+    owner = "cosmic-ext-orbit";
     repo = "cosmic-ext-applet-sysinfo";
     rev = "0182fec1d57e8a45cd2a99339ba0f103ee51bad0";
     hash = "sha256-eKhvo/qsmkxM9NCVn7aMSv3uojY+RuCnU0UuhBFArRU=";
@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
 
   meta = {
     description = "Simple system info applet for COSMIC";
-    homepage = "https://github.com/cosmic-utils/cosmic-ext-applet-sysinfo";
+    homepage = "https://github.com/cosmic-ext-orbit/cosmic-ext-applet-sysinfo";
     license = lib.licenses.gpl3Only;
     mainProgram = "cosmic-ext-applet-sysinfo";
     maintainers = with lib.maintainers; [ HeitorAugustoLN ];

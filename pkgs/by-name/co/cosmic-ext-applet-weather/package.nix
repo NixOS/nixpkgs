@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage {
   version = "0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
-    owner = "cosmic-utils";
+    owner = "cosmic-ext-orbit";
     repo = "cosmic-ext-applet-weather";
     rev = "32e41cbcf86b9df2a81365eddbfe2c828afccabe";
     hash = "sha256-KBtYdNBj5n8OzMfrgjL0sgiV0ckV7I2Y0h2rrlWjMyY=";
@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
 
   meta = {
     description = "Simple weather info applet for COSMIC";
-    homepage = "https://github.com/cosmic-utils/cosmic-ext-applet-weather";
+    homepage = "https://github.com/cosmic-ext-orbit/cosmic-ext-applet-weather";
     license = lib.licenses.gpl3Only;
     mainProgram = "cosmic-ext-applet-weather";
     maintainers = with lib.maintainers; [ HeitorAugustoLN ];

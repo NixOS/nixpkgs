@@ -9,7 +9,7 @@ buildGoModule (finalAttrs: {
   version = "0.0.26";
 
   src = fetchFromGitHub {
-    owner = "GoogleCloudPlatform";
+    owner = "gke-labs";
     repo = "kubectl-ai";
     tag = "v${finalAttrs.version}";
     hash = "sha256-xWZcBTYPsVlv8pywQ12YDx2S3TQ0qXnRvoG5MAV4bdA=";
@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
 
   meta = {
     description = "AI powered Kubernetes Assistant";
-    homepage = "https://github.com/GoogleCloudPlatform/kubectl-ai";
+    homepage = "https://github.com/gke-labs/kubectl-ai";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ pilz ];
     mainProgram = "kubectl-ai";
