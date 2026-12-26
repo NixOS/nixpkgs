@@ -12,16 +12,16 @@
 
 buildGoModule rec {
   pname = "step-kms-plugin";
-  version = "0.17.0";
+  version = "0.18.0";
 
   src = fetchFromGitHub {
     owner = "smallstep";
     repo = "step-kms-plugin";
     rev = "v${version}";
-    hash = "sha256-c9QRyrohktS/ZjG6DOeNXaFRiqxDCdst00m0xjcg9SQ=";
+    hash = "sha256-sYLprBUcdRwam78PknbySS9NDRI+bK2JWU3HZuvOkZk=";
   };
 
-  vendorHash = "sha256-5bnYtj4Dda3PiU9NAP32tOC6hZxwIbAynNZuAmMOs+A=";
+  vendorHash = "sha256-WC4O5luv7ISySpBoLZL/XRhxXlOys4nmoxU9tbMNR24=";
 
   proxyVendor = true;
 
