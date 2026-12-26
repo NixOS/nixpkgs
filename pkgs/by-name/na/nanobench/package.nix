@@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests.cmake-config = testers.hasCmakeConfigModules {
-      moduleNames = [ "nanobench" ];
       package = finalAttrs.finalPackage;
     };
     updateScript = nix-update-script { };
@@ -49,5 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = lib.platforms.all;
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ mtpham99 ];
+    cmakeConfigModules = [ "nanobench" ];
   };
 })

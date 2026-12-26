@@ -28,11 +28,12 @@ mkLinphoneDerivation (finalAttrs: {
   strictDeps = true;
 
   passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+
     cmake-config = testers.hasCmakeConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [
-        "BCToolbox"
-      ];
     };
 
     crypto = testers.runCommand {
@@ -54,6 +55,13 @@ mkLinphoneDerivation (finalAttrs: {
       jluttine
       naxdy
       raskin
+    ];
+    pkgConfigModules = [
+      "bctoolbox"
+      "bctoolbox-tester"
+    ];
+    cmakeConfigModules = [
+      "BCToolbox"
     ];
   };
 })

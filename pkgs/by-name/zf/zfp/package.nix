@@ -93,7 +93,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     inherit bitStreamWordSize;
     tests = {
       cmake-config = testers.hasCmakeConfigModules {
-        moduleNames = [ "zfp" ];
         package = finalAttrs.finalPackage;
       };
     };
@@ -107,5 +106,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     # 64-bit only
     platforms = [ lib.systems.inspect.patterns.is64bit ];
     mainProgram = "zfp";
+    cmakeConfigModules = [ "zfp" ];
   };
 })

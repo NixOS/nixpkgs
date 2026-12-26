@@ -119,7 +119,6 @@ stdenv.mkDerivation (finalAttrs: {
       };
       cmake-config = testers.hasCmakeConfigModules {
         package = finalAttrs.finalPackage.dev;
-        moduleNames = [ "ghostty-vt" ];
         versionCheck = true;
       };
     };
@@ -132,6 +131,9 @@ stdenv.mkDerivation (finalAttrs: {
     pkgConfigModules = [
       "libghostty-vt"
       "libghostty-vt-static"
+    ];
+    cmakeConfigModules = [
+      "ghostty-vt"
     ];
     maintainers = with lib.maintainers; [
       domenkozar

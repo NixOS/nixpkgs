@@ -53,10 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit vips;
     inherit (python3.pkgs) pillow;
 
-    pkg-config = testers.hasPkgConfigModules {
-      package = libimagequant;
-      moduleNames = [ "imagequant" ];
-    };
+    pkg-config = testers.hasPkgConfigModules { package = libimagequant; };
   };
 
   meta = {
@@ -66,5 +63,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ ma9e ];
+    pkgConfigModules = [ "imagequant" ];
   };
 })
