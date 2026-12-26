@@ -20,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "templateflow";
-  version = "25.1.2";
+  version = "26.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "templateflow";
     repo = "python-client";
     tag = finalAttrs.version;
-    hash = "sha256-fpmpTvA0Q6VvXkTlALbzZl+fy4oJmnUF/WYzr2CFkFg=";
+    hash = "sha256-K9EraENcn5/Y5m7jO43wR/WUN4JfYZsOP/mYGjFMVaA=";
   };
 
   build-system = [
