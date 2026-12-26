@@ -15,7 +15,9 @@ in
     services.websurfx = {
       enable = lib.mkEnableOption "Websurfx, a metasearch engine";
       package = lib.mkPackageOption pkgs "websurfx" { };
-      openFirewall = lib.mkEnableOption "Whether to open the used port in the firewall";
+      openFirewall = lib.mkEnableOption "" // {
+        description = "Whether to open the used port in the firewall";
+      };
       settings = lib.mkOption {
         type = lib.types.submodule {
           freeformType = settingsFormat.type;

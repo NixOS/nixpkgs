@@ -38,11 +38,13 @@ let
           ]);
           description = "A list of glob patterns, indicating which paths to expose to the sandbox";
         };
-        options.unsafeFollowSymlinks = lib.mkEnableOption ''
-          Instructs the hook to mount the symlink targets as well, when any of
-          the `paths` contain symlinks. This may not work correctly with glob
-          patterns.
-        '';
+        options.unsafeFollowSymlinks = lib.mkEnableOption "" // {
+          description = ''
+            Instructs the hook to mount the symlink targets as well, when any of
+            the `paths` contain symlinks. This may not work correctly with glob
+            patterns.
+          '';
+        };
         options.safePrefixes = lib.mkOption {
           default = [ builtins.storeDir ];
           type = listOf path;
@@ -93,24 +95,28 @@ in
   meta.maintainers = with lib.maintainers; [ SomeoneSerge ];
   options.programs.nix-required-mounts = {
     enable = lib.mkEnableOption "Expose extra paths to the sandbox depending on derivations' requiredSystemFeatures";
-    presets.nvidia-gpu.enable = lib.mkEnableOption ''
-      Declare the support for derivations that require an Nvidia GPU to be
-      available, e.g. derivations with `requiredSystemFeatures = [ "cuda" ]`.
-      This mounts the corresponding userspace drivers and device nodes in the
-      sandbox, but only for derivations that request these special features.
+    presets.nvidia-gpu.enable = lib.mkEnableOption "" // {
+      description = ''
+        Declare the support for derivations that require an Nvidia GPU to be
+        available, e.g. derivations with `requiredSystemFeatures = [ "cuda" ]`.
+        This mounts the corresponding userspace drivers and device nodes in the
+        sandbox, but only for derivations that request these special features.
 
-      You may extend or override the exposed paths via the
-      `programs.nix-required-mounts.allowedPatterns.nvidia-gpu.paths` option.
-    '';
+        You may extend or override the exposed paths via the
+        `programs.nix-required-mounts.allowedPatterns.nvidia-gpu.paths` option.
+      '';
+    };
 
-    presets.zluda.enable = lib.mkEnableOption ''
-      Same as `programs.nix-required-mounts.presets.nvidia-gpu` but adds paths
-      to the sandbox that are needed for running CUDA applications on top of
-      the ZLUDA translation layer combined with AMD GPUs.
+    presets.zluda.enable = lib.mkEnableOption "" // {
+      description = ''
+        Same as `programs.nix-required-mounts.presets.nvidia-gpu` but adds paths
+        to the sandbox that are needed for running CUDA applications on top of
+        the ZLUDA translation layer combined with AMD GPUs.
 
-      You may extend or override the exposed paths via the
-      `programs.nix-required-mounts.allowedPatterns.zluda.paths` option.
-    '';
+        You may extend or override the exposed paths via the
+        `programs.nix-required-mounts.allowedPatterns.zluda.paths` option.
+      '';
+    };
 
     allowedPatterns =
       with lib.types;

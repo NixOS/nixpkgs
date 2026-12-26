@@ -17,10 +17,12 @@ in
       extraDescription = "package containing the pinnacle server binary";
     };
     xdg-portals.enable = mkEnableOption "enable xdg-portals for pinnacle";
-    withUWSM = mkEnableOption ''
-      manage the pinnacle session with [UWSM](https://github.com/Vladimir-csp/uwsm) instead
-      of independent systemd services and targets.
-    '';
+    withUWSM = mkEnableOption "" // {
+      description = ''
+        Whether to manage the pinnacle session with [UWSM](https://github.com/Vladimir-csp/uwsm) instead
+        of independent systemd services and targets.
+      '';
+    };
   };
 
   config = lib.mkIf cfg.enable (

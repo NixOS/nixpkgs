@@ -187,13 +187,17 @@ in
       };
     };
 
-    inputplumber.enable = lib.mkEnableOption ''
-      Run InputPlumber service for input management and gamepad configuration.
-    '';
+    inputplumber.enable = lib.mkEnableOption "" // {
+      description = ''
+        Whether to run InputPlumber service for input management and gamepad configuration.
+      '';
+    };
 
-    powerstation.enable = lib.mkEnableOption ''
-      Run PowerStation service for TDP control and performance settings.
-    '';
+    powerstation.enable = lib.mkEnableOption "" // {
+      description = ''
+        Wheter to run PowerStation service for TDP control and performance settings.
+      '';
+    };
   };
 
   config = lib.mkIf cfg.enable {
