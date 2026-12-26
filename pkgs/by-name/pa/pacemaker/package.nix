@@ -23,6 +23,7 @@
   pkg-config,
   python3,
   nixosTests,
+  testers,
   versionCheckHook,
 
   # Pacemaker is compiled twice, once with forOCF = true to extract its
@@ -136,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     inherit (nixosTests) pacemaker;
+    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
   };
 
   __structuredAttrs = true;
@@ -149,5 +151,6 @@ stdenv.mkDerivation (finalAttrs: {
       ryantm
       astro
     ];
+    pkgConfigModules = [ "pacemaker-schemas" ];
   };
 })
