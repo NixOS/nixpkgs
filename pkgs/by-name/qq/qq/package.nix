@@ -22,7 +22,6 @@
   libayatana-appindicator,
   libdrm,
   libgbm,
-  libgcrypt,
   libkrb5,
   libnotify,
   libpulseaudio,
