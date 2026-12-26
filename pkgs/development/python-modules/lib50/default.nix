@@ -15,14 +15,14 @@
 
 buildPythonPackage rec {
   pname = "lib50";
-  version = "3.2.3";
+  version = "3.2.4";
   pyproject = true;
 
   # latest GitHub release is several years old. Pypi is up to date.
   src = fetchPypi {
     pname = "lib50";
     inherit version;
-    hash = "sha256-8qQVDb269uq0aGCy6bVwg/e43KxnzjPUozB3+fhPMlI=";
+    hash = "sha256-60ZpDqDhB3B+rmxhaZtrQi2tekthjRtrDJlsdpcRrwk=";
   };
 
   build-system = [ setuptools ];
