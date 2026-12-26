@@ -6,35 +6,34 @@
   fetchFromGitHub,
   pkg-config,
   openssl,
+  aws-lc,
   nixosTests,
 }:
 
 let
-  version = "0.2.1";
   target = stdenv.hostPlatform.rust.rustcTargetSpec;
   libExt = stdenv.hostPlatform.extensions.sharedLibrary;
 in
-rustPlatform.buildRustPackage {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rustls-libssl";
-  inherit version;
+  version = "0.2.2";
 
   src = fetchFromGitHub {
     owner = "rustls";
     repo = "rustls-openssl-compat";
-    rev = "v/${version}";
-    hash = "sha256-/QSFrkFVSRBmpXHc80dJFnYwvVYceAFnoCtmAGtnmqo=";
+    tag = "v/${finalAttrs.version}";
+    hash = "sha256-P9N5+eurRrqkXRmRT66KA4rJFJhvv8rM5C+Q6EiB1mw=";
   };
 
-  # NOTE: No longer necessary in the next release.
-  sourceRoot = "source/rustls-libssl";
-
-  cargoHash = "sha256-eVdcYJnJVduRk3zK9VQ1rE6AwjaXAG1h1g/fVHr4mqQ=";
+  cargoHash = "sha256-dtk1Xuzwj8cQ2CuOMbW6aan3jEogHqt/21osBprA5uc=";
 
   nativeBuildInputs = [
     pkg-config # for openssl-sys
-    llvmPackages.lld # build.rs specifies LLD as linker
+    llvmPackages.bintools # build.rs specifies LLD as linker
   ];
+
   buildInputs = [
+    aws-lc
     openssl
   ];
 
@@ -51,6 +50,8 @@ rustPlatform.buildRustPackage {
     "dev"
   ];
   installPhase = ''
+    runHook preInstall
+
     mkdir -p $out/lib $dev/lib/pkgconfig
 
     mv target/${target}/release/libssl${libExt} $out/lib/libssl${libExt}.3
@@ -73,6 +74,8 @@ rustPlatform.buildRustPackage {
       -e "s|${openssl.out}|$out|g" \
       -e "s|${openssl.dev}|$dev|g" \
       $dev/lib/pkgconfig/*.pc
+
+    runHook postInstall
   '';
 
   passthru.tests = nixosTests.rustls-libssl;
@@ -88,4 +91,4 @@ rustPlatform.buildRustPackage {
       cpu
     ];
   };
-}
+})
