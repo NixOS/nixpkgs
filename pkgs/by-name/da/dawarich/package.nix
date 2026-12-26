@@ -7,6 +7,7 @@
   defaultGemConfig,
   fetchFromGitHub,
   fetchNpmDeps,
+  fetchpatch2,
   nixosTests,
   nodejs,
   npmHooks,
@@ -46,6 +47,16 @@ stdenv.mkDerivation (finalAttrs: {
         --replace-fail "ruby File.read('.ruby-version').strip" "ruby '>= 4.0.0'"
     '';
   };
+
+  patches = [
+    # Fix for CVE-2026-158232
+    # https://nvd.nist.gov/vuln/detail/cve-2026-158232
+    (fetchpatch2 {
+      name = "CVE-2026-158232.patch";
+      url = "https://github.com/Freika/dawarich/commit/d9896716e324518521aa333246e6fd7df07b9c8a.patch?full_index=1";
+      hash = "sha256-2e3AHOBYTnFnJpd2uNHunp9sAodiibkBVg9LsWPcaCQ=";
+    })
+  ];
 
   postPatch = ''
     # move import directory to a more convenient place, otherwise its behind systemd private tmp
