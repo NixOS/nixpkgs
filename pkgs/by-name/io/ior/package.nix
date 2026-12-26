@@ -30,14 +30,17 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
+    perl
     pkg-config
   ];
 
   buildInputs = [
     mpi
-    perl
   ];
 
   enableParallelBuilding = true;

@@ -12,11 +12,18 @@ stdenv.mkDerivation (finalAttrs: {
   version = "1.1.11";
   pname = "libmatheval";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     flex
+    guile # For the guile and guile-config programs
   ];
-  buildInputs = [ guile ];
+  buildInputs = [
+    flex # For libfl
+    guile
+  ];
 
   src = fetchurl {
     url = "https://ftp.gnu.org/gnu/libmatheval/libmatheval-${finalAttrs.version}.tar.gz";
