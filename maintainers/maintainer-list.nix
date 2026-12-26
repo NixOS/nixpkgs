@@ -31380,6 +31380,13 @@
     github = "UARTman";
     githubId = 21099202;
   };
+  udf = {
+    email = "tabhooked+nix@gmail.com";
+    github = "udf";
+    githubId = 13610073;
+    name = "Samara";
+    keys = [ { fingerprint = "13BF 4F4E A8B3 885E 16EE  FE8F E94E 4702 E3C6 D729"; } ];
+  };
   udono = {
     email = "udono@virtual-things.biz";
     github = "udono";
