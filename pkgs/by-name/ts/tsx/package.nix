@@ -88,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/{bin,lib/tsx}
-    cp -r {dist,node_modules} $out/lib/tsx
+    cp -r {dist,node_modules,package.json} $out/lib/tsx
     chmod +x $out/lib/tsx/dist/cli.mjs
     ln -s $out/lib/tsx/dist/cli.mjs $out/bin/tsx
 
@@ -101,6 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
     versionCheckHook
   ];
   doInstallCheck = true;
+  # testing just `--version` misses a broken loader
+  postInstallCheck = ''
+    $out/bin/tsx -e 'enum E { A }'
+  '';
 
   passthru.updateScript = nix-update-script { };
 
