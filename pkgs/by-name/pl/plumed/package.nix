@@ -13,7 +13,7 @@ assert !blas.isILP64;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "plumed";
-  version = "2.10.2";
+  version = "2.11b";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "plumed";
     repo = "plumed2";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-IHmELGzF4LjpNNPuojT+QJ2rKt2d5zPhGixFDYbwTg0=";
+    hash = "sha256-bd+y01Xr/FtUTGZjxDUZ3eKLAqAMlBiExOCQ40SuGzc=";
   };
 
   postPatch = ''
