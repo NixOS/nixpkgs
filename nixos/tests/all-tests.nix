@@ -1705,6 +1705,7 @@ in
   sdl3 = runTest ./sdl3.nix;
   searx = import ./searx.nix { inherit pkgs runTest; };
   seatd = runTest ./seatd.nix;
+  securo = runTest ./web-apps/securo.nix;
   seerr = runTest ./seerr.nix;
   selfoss = runTest ./selfoss.nix;
   selinux = runTest ./selinux;
