@@ -11,7 +11,6 @@
   pkg-config,
 
   # runtime deps
-  adns,
   bashNonInteractive,
   curl,
   gettext,
@@ -57,7 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    adns
     bashNonInteractive
     curl
     gmp
