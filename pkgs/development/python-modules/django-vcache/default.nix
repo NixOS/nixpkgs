@@ -60,5 +60,6 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       felbinger
     ];
+    platforms = lib.platforms.linux;
   };
 })
