@@ -7,13 +7,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "nullfsvfs";
-  version = "0.28";
+  version = "0.29";
 
   src = fetchFromGitHub {
     owner = "abbbi";
     repo = "nullfsvfs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bKSJRrWpkMvDrsg24ZIDXwed3+rlPyaYkIz4KQ05Q0w=";
+    hash = "sha256-dnu8+f0TxYyfCKk1OGTkGuyvRSmAuPKtqUsXmJWg3cQ=";
   };
 
   hardeningDisable = [ "pic" ];
