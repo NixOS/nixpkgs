@@ -43,7 +43,7 @@ let
     doCheck = false;
 
     postInstall = ''
-      installManPage target/${stdenv.hostPlatform.rust.cargoShortTarget}/assets/tv.1
+      installManPage target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/assets/tv.1
 
       mkdir -p $out/share
       cp -r cable $out/share/cable
