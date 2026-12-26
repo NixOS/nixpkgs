@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "entangled";
-  version = "2.4.3";
+  version = "2.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "entangled";
     repo = "entangled.py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ORUjjoxHRseupuB7K/BO8xBEgn3hTbkGuUp2VTP6PLs=";
+    hash = "sha256-5gxfRMZ7f3SkPLFPIF9uJUrJG2hKP+NK6Ka39hKFS7Q=";
   };
 
   build-system = [ python3Packages.hatchling ];
