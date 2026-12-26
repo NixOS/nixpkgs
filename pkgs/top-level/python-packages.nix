@@ -19120,6 +19120,8 @@ self: super: with self; {
 
   sbom4files = callPackage ../development/python-modules/sbom4files { };
 
+  scad-format = callPackage ../development/python-modules/scad-format { };
+
   scalar-fastapi = callPackage ../development/python-modules/scalar-fastapi { };
 
   scalecodec = callPackage ../development/python-modules/scalecodec { };
