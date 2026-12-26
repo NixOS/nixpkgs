@@ -219,6 +219,11 @@ stdenv.mkDerivation (
       ln -sf ${p11-kit}/lib/pkcs11/p11-kit-trust${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libnssckbi${stdenv.hostPlatform.extensions.sharedLibrary}
     '';
 
+    preFixup = ''
+      # xml2-config will end up in $dev, so we must patch its shebangs for the build host
+      patchShebangs --build $out/bin/nss-config
+    '';
+
     postFixup =
       let
         isCross = stdenv.hostPlatform != stdenv.buildPlatform;
