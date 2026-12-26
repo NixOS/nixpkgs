@@ -2,7 +2,8 @@
   rustPlatform,
   fetchFromGitHub,
   lib,
-  ffmpeg_7,
+  stdenv,
+  ffmpeg,
   pkg-config,
   alsa-lib,
   wayland,
@@ -13,11 +14,10 @@
   libxi,
   libxcursor,
   libx11,
-  fetchpatch,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "neothesia";
-  version = "0.4.0";
+  version = "0.5.1";
 
   __structuredAttrs = true;
 
@@ -25,18 +25,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "PolyMeilex";
     repo = "Neothesia";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5DuyWuDJ08S12C3OWhC9mLhQvPCfWMdJCRUOWtKq/+k=";
+    hash = "sha256-h4znhxq4ctA13qiRUL2CTOL++9f826FDycpQTbvZHzs=";
   };
 
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/PolyMeilex/Neothesia/commit/c450689134e5e767293ae9a4878a0396e585259b.patch";
-      hash = "sha256-A7GuaEHIfSFrvS1SCBWGCuh3rvb2gaaw8dQ970f6u2Y=";
-    })
-  ];
-
   buildInputs = [
-    ffmpeg_7
+    ffmpeg
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
   ];
 
@@ -46,39 +41,49 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rustPlatform.bindgenHook
   ];
 
-  cargoHash = "sha256-gX9DlgPgrM8KukX3auxbBKpJq7QG4+kRhHSUk3eQjAQ=";
+  cargoHash = "sha256-q539KLDem5Ksv5Zo+l6dLYkkQ84EK6W2OmllZxU5f+s=";
 
   cargoBuildFlags = [
     "--package=neothesia"
     "--package=neothesia-cli"
   ];
 
-  postInstall = ''
-    wrapProgram $out/bin/neothesia --prefix LD_LIBRARY_PATH : "${
-      lib.makeLibraryPath [
-        wayland
-        libxkbcommon
-        vulkan-loader
-        libx11
-        libxcursor
-        libxi
-        libxrender
-      ]
-    }"
+  postInstall =
+    lib.optionalString stdenv.hostPlatform.isLinux ''
+      wrapProgram $out/bin/neothesia --prefix LD_LIBRARY_PATH : "${
+        lib.makeLibraryPath [
+          wayland
+          libxkbcommon
+          vulkan-loader
+          libx11
+          libxcursor
+          libxi
+          libxrender
+        ]
+      }"
 
-    install -Dm 644 flatpak/com.github.polymeilex.neothesia.desktop $out/share/applications/com.github.polymeilex.neothesia.desktop
-    install -Dm 644 flatpak/com.github.polymeilex.neothesia.png $out/share/icons/hicolor/256x256/apps/com.github.polymeilex.neothesia.png
-    install -Dm 644 default.sf2 $out/share/neothesia/default.sf2
-    install -Dm 644 flatpak/com.github.polymeilex.neothesia.metainfo.xml -t $out/share/metainfo
-  '';
+      install -Dm 644 flatpak/com.github.polymeilex.neothesia.desktop $out/share/applications/com.github.polymeilex.neothesia.desktop
+      install -Dm 644 flatpak/com.github.polymeilex.neothesia.png $out/share/icons/hicolor/256x256/apps/com.github.polymeilex.neothesia.png
+      install -Dm 644 default.sf2 $out/share/neothesia/default.sf2
+      install -Dm 644 flatpak/com.github.polymeilex.neothesia.metainfo.xml -t $out/share/metainfo
+    ''
+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+      # Upstream's app bundle, with default.sf2 and settings.ron in Resources
+      app=$out/Applications/Neothesia.app
+      mkdir -p $app/Contents/MacOS
+      cp -r .github/app/Neothesia.app/Contents/{Info.plist,Resources} $app/Contents
+      mv $out/bin/neothesia $app/Contents/MacOS
+      makeWrapper $app/Contents/MacOS/neothesia $out/bin/neothesia
+    '';
 
   meta = {
     description = "Flashy Synthesia Like Software For Linux, Windows and macOS";
     homepage = "https://github.com/PolyMeilex/Neothesia";
     license = lib.licenses.gpl3;
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "neothesia";
     maintainers = [
+      lib.maintainers.iedame
       lib.maintainers.naxdy
     ];
   };
