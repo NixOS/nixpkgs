@@ -14,7 +14,10 @@
   libsecret,
   procps,
   xdg-utils,
-  commandLineArgs ? "",
+  # Binance disables hardware acceleration by default, which can prevent
+  # hidden Electron windows from emitting ready-to-show on native Wayland.
+  # See https://github.com/electron/electron/issues/48859
+  commandLineArgs ? "--ozone-platform=x11",
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -62,7 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
           xdg-utils
         ]
       }" \
-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
       --add-flags ${lib.escapeShellArg commandLineArgs} \
       --set-default ELECTRON_FORCE_IS_PACKAGED 1
 
