@@ -57,6 +57,8 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ dnspython.optional-dependencies.doh;
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     httpx
     pytestCheckHook

@@ -28,6 +28,8 @@ buildPythonPackage (finalAttrs: {
     jsonrpc-base
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-aiohttp
     pytestCheckHook

@@ -22,6 +22,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ setuptools ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytestCheckHook
     urllib3

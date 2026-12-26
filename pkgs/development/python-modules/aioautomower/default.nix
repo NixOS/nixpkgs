@@ -47,6 +47,8 @@ buildPythonPackage (finalAttrs: {
     tzlocal
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     aiointercept
     aioresponses
