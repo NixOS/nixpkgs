@@ -127,6 +127,12 @@ rec {
       nixpkgsInternalUseAllowed = false;
       automatic = null;
     };
+    removalTreewide = {
+      manualAllowed = true;
+      isUnique = true;
+      nixpkgsInternalUseAllowed = true;
+      automatic = null;
+    };
     deprecated = {
       manualAllowed = true;
       isUnique = false;
