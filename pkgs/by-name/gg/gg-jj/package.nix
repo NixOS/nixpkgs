@@ -25,16 +25,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gg";
-  version = "0.46.0";
+  version = "0.48.0";
 
   src = fetchFromGitHub {
     owner = "gulbanana";
     repo = "gg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y03LJeC9SpNmu4FUX2el5C4irjXjoJ3h6cwY7y3mQWg=";
+    hash = "sha256-QubGDe1KJQ5sb46uZ/DW7U9sSMZnSYy2eJK7pAVK3V4=";
   };
 
-  cargoHash = "sha256-DzMvX8Lc/a11yFbLeX3gcxPzCERwqOOu1AIskrTNOcs=";
+  cargoHash = "sha256-clfXpjfwUeyfDnWb7bBsYOu4uA12hnDz3p7CYjMVADA=";
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs)
@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       src
       patches
       ;
-    hash = "sha256-GSt8wQUFy7z/1jg8qxErJXWB27MVfR4oKMPtYc/lqVk=";
+    hash = "sha256-/PhyOhEmaXKkIP569jrONSf/lKDKdOKcSprIvsDTfLk=";
   };
 
   nativeBuildInputs = [
