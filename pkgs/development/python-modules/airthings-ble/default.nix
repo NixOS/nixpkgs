@@ -15,14 +15,14 @@
 
 buildPythonPackage rec {
   pname = "airthings-ble";
-  version = "1.3.1";
+  version = "1.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Airthings";
     repo = "airthings-ble";
     tag = version;
-    hash = "sha256-W9Cy5iOwQKDeyr40w/U4V61YyW7LprS24rxkHZL0OCY=";
+    hash = "sha256-A8naSZSyvTYWwyzJMQM5aRdQECCeHYwfpkzpn7USQvw=";
   };
 
   build-system = [ poetry-core ];
