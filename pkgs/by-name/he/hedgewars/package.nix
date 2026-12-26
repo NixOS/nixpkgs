@@ -60,12 +60,16 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
+    fpc
     pkg-config
     qttools
     wrapQtAppsHook
-  ];
+  ]
+  ++ lib.optional withServer ghc;
 
   buildInputs = [
     SDL2_ttf
@@ -73,14 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
     SDL2
     SDL2_mixer
     SDL2_image
-    fpc
     lua5_1
     ffmpeg
     libglut
     physfs
     qtbase
-  ]
-  ++ lib.optional withServer ghc;
+  ];
 
   cmakeFlags = [
     "-DNOVERSIONINFOUPDATE=ON"
