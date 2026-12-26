@@ -1,8 +1,24 @@
 {
+  pkgs,
   lib,
   zig,
   stdenvNoCC,
+  runCommand,
+  python3Minimal,
+  cacert,
+  libredirect,
 }:
+
+let
+  darwinKeychain =
+    runCommand "darwin-cacert.keychain"
+      {
+        nativeBuildInputs = [ python3Minimal ];
+      }
+      ''
+        python3 ${./darwin-cacert-keychain.py} "${cacert}/etc/ssl/certs/ca-bundle.crt" $out
+      '';
+in
 lib.extendMkDerivation {
   constructDrv = stdenvNoCC.mkDerivation;
 
@@ -44,6 +60,11 @@ lib.extendMkDerivation {
           mkdir -p "$ZIG_GLOBAL_CACHE_DIR/tmp"
         ''}
 
+        ${lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
+          export DYLD_INSERT_LIBRARIES="${libredirect}/lib/libredirect.dylib"
+          export NIX_REDIRECTS="/System/Library/Keychains/SystemRootCertificates.keychain=${darwinKeychain}:/Library/Keychains/System.keychain=${darwinKeychain}"
+        ''}
+
         zig build --fetch${lib.optionalString fetchAll "=all"}
 
         runHook postBuild
@@ -54,5 +75,13 @@ lib.extendMkDerivation {
         mv "$ZIG_GLOBAL_CACHE_DIR/p" "$out"
         runHook postInstall
       '';
+
+      passthru.tests = {
+        ly-zig-deps = pkgs.ly.zigDeps;
+        zls-zig-deps = pkgs.zls.zigDeps;
+        cubyz-zig-deps = pkgs.cubyz.zigDeps;
+        odiff-zig-deps = pkgs.odiff.zigDeps;
+        flow-control-zig-deps = pkgs.flow-control.zigDeps;
+      };
     };
 }

@@ -47,10 +47,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-o+FGd+1LlDLYLSI7ijxaXsqexUElvsDk0S8OSzGzXyo=";
 
-  # zig.fetchDeps fails in the Darwin sandbox with CertificateBundleLoadFailure:
-  # Zig reads its root certificates from the system keychains, which the
-  # sandbox hides. The output is the same on every platform, so Darwin builds
-  # take it from the cache; without one, build it with `--option sandbox false`.
   zigDeps = zig_0_16.fetchDeps {
     inherit (finalAttrs) pname version;
     src = "${finalAttrs.src}/vendor/ghostty";
