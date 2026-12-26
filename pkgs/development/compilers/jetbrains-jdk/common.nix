@@ -106,6 +106,9 @@ jdk.overrideAttrs (oldAttrs: {
         --with-version-string=*)
           # Omit so the version comes from the JBR source
           ;;
+        --with-vendor-name=*)
+          # Omit so the vendor stays JetBrains, which Gradle toolchains look for
+          ;;
         --with-vendor-version-string=*)
           # Replace the flag from the JDK to include that it is JBR and the package version, so it passes the installation tests
           realConfigureFlags+=('--with-vendor-version-string="${vendorVersionString}"')
