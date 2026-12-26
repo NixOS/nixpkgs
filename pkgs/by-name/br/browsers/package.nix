@@ -34,16 +34,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "browsers";
-  version = "1.0.4";
+  version = "1.0.8";
 
   src = fetchFromGitHub {
     owner = "Browsers-software";
     repo = "browsers";
     tag = finalAttrs.version;
-    hash = "sha256-iVSo5slEFBj1I0IfvckE+cQagADh3ynTYVSIj3C7oPY=";
+    hash = "sha256-xIg6TVjXNvdPa3UeyC5cLOdMYvRL0jFbXcg06LORaSo=";
   };
 
-  cargoHash = "sha256-DZN0CmSO12USbSbpzM4yw/8Qvkb/4jXnv26wD9vt13E=";
+  cargoHash = "sha256-L1GdtXTidPXdWpa3sbDp0U/Q9VvotEeC0XVhJcDIDiA=";
 
   nativeBuildInputs = [
     pkg-config
