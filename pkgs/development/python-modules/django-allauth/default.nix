@@ -41,14 +41,14 @@
 
 buildPythonPackage rec {
   pname = "django-allauth";
-  version = "65.22.1";
+  version = "65.23.3";
   pyproject = true;
 
   src = fetchFromCodeberg {
     owner = "allauth";
     repo = "django-allauth";
     tag = version;
-    hash = "sha256-nr7eryORqf5/ILW9blmI3BcGgpUuGiG4yPlS5TI3mY8=";
+    hash = "sha256-Sq/PXgEI5iohroRXIOY+gKpyEXoytKuiTEMzLGjA+iQ=";
   };
 
   nativeBuildInputs = [ gettext ];
