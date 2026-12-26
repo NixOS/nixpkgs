@@ -718,6 +718,7 @@
   ./services/hardware/display.nix
   ./services/hardware/edgepad.nix
   ./services/hardware/fancontrol.nix
+  ./services/hardware/fastrpc.nix
   ./services/hardware/framework-control.nix
   ./services/hardware/freefall.nix
   ./services/hardware/fwupd.nix
