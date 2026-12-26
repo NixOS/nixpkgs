@@ -45,7 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   mesonFlags = [
-    (lib.mesonOption "sysconfdir" "/etc")
     # The OS should care on preparing the drivers into this location
     (lib.mesonOption "usbdropdir" "/var/lib/pcsc/drivers")
     (lib.mesonBool "libsystemd" systemdSupport)
