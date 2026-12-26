@@ -116,7 +116,7 @@ stdenv.mkDerivation rec {
     "-DCMAKE_SKIP_RPATH=ON"
   ]
   ++ lib.optionals useSDL [
-    "ALLEGRO_SDL=ON"
+    "-DALLEGRO_SDL=ON"
   ];
 
   outputs = [
