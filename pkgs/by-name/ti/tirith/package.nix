@@ -8,15 +8,15 @@
 }:
 rustPlatform.buildRustPackage (final: {
   pname = "tirith";
-  version = "0.5.0";
+  version = "0.5.1";
   src = fetchFromGitHub {
     owner = "sheeki03";
     repo = "tirith";
     tag = "v${final.version}";
-    hash = "sha256-3gnBEVkYyASzkR7hcZbPKV1QYB30AhS2TQsSY4LPgNU=";
+    hash = "sha256-EGXmnHLkoJij02JCu1C36FHsuoUHoyxKd6BdoclV6bc=";
   };
 
-  cargoHash = "sha256-gM5ahD7EXWiYBskYlO9h54387S8pmean9WeVfFCN7KY=";
+  cargoHash = "sha256-Hn71aogTPcYcc/4x9U96Z31HJnX3TQEOqEyC75pebmg=";
 
   cargoBuildFlags = [
     "-p"
