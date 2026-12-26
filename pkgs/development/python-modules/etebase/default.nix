@@ -16,21 +16,23 @@
 
 buildPythonPackage rec {
   pname = "etebase";
-  version = "0.31.8";
+  version = "0.32.0";
 
   src = fetchFromGitHub {
     owner = "etesync";
     repo = "etebase-py";
     rev = "v${version}";
-    hash = "sha256-V2mQAYIPyDRQMfT0af2mpKfWXAtnJpRmY5qG1hj2dF4=";
+    hash = "sha256-fC/9SFWTtKz9ZxCIPNchriPGyTzTT+iyMPYQ2fmWsjk=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-e7KNysHeZvHLttHKvG//uP5ebIsUiW0uwXsASVpWh58=";
+    hash = "sha256-zlfhTrAt3hZ5S3SJRZD1BgFAUDk0iXMLak78VPSoQks=";
   };
 
   pyproject = true;
+
+  build-system = [ rustPlatform.maturinBuildHook ];
 
   nativeBuildInputs = [
     pkg-config
