@@ -8,12 +8,12 @@
 }:
 
 let
-  hash = "sha256-QQxadKVEIh1PvD8FdYgJ/U1iyWdy6FvO+LUELQ70KKw=";
-  # specVersion taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
-  specVersion = "4.176.0";
-  specHash = "sha256-P1E8Ga5ckrsw/CX0kxFef5fe8/p/pDCLuleX9wR5l48=";
+  hash = "sha256-+tRobdifpCKLHBgiuH53i1dX7puPjMd7EvuXklXOHiA=";
+  # specTag taken from: https://github.com/linode/linode-api-openapi/releases, the spec's `info.version` is 4.229.1.
+  specTag = "release-20261218";
+  specHash = "sha256-d/+qDEcoSPEDtAFiOyApiQeXCyFZIYL8mnG4NtYzLKQ=";
   spec = fetchurl {
-    url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
+    url = "https://raw.githubusercontent.com/linode/linode-api-openapi/${specTag}/openapi.json";
     hash = specHash;
   };
 
@@ -21,7 +21,7 @@ in
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "linode-cli";
-  version = "5.56.2";
+  version = "5.72.0";
   pyproject = true;
 
   src = fetchPypi {
@@ -53,6 +53,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   dependencies = [
     python3Packages.colorclass
     python3Packages.linode-metadata
+    python3Packages.pytimeparse
     python3Packages.pyyaml
     python3Packages.requests
     python3Packages.rich
