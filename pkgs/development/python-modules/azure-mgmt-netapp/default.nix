@@ -10,13 +10,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-netapp";
-  version = "16.0.0";
+  version = "19.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_netapp";
     inherit (finalAttrs) version;
-    hash = "sha256-/tcO1+pIMcB2e+T1f2ClHxLjSzqv0PherTPMgI12/BY=";
+    hash = "sha256-WMKeSVE0LKM0pkPyWxNAPhvK2ZS07iR4qIfl7BVX7ss=";
   };
 
   build-system = [ setuptools ];
