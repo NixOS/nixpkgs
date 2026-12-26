@@ -89,6 +89,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     "pillow"
     "publicsuffixlist"
     "python-dateutil"
+    "qrcode"
     "redis"
     "reportlab"
     "requests"
