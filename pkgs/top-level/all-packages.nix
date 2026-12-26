@@ -5412,7 +5412,15 @@ with pkgs;
   # merged upstream. This is needed by some packages (such as cffi).
   #
   # `libffiReal` is provided in case the upstream libffi package is needed on Darwin instead of the fork.
-  libffi = if stdenv.hostPlatform.isDarwin then darwin.libffi else libffiReal;
+  #
+  # wasm32-wasi uses a limited libffi implementation because upstream libffi's wasm backend requires Emscripten.
+  libffi =
+    if stdenv.hostPlatform.isDarwin then
+      darwin.libffi
+    else if stdenv.hostPlatform.isWasi && stdenv.hostPlatform.is32bit then
+      libffi-wasm
+    else
+      libffiReal;
 
   libgit2_2 = callPackage ../by-name/li/libgit2/package.nix {
     version = "2.0.0";
