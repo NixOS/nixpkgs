@@ -143,6 +143,7 @@ python.pkgs.buildPythonPackage (finalAttrs: {
     "psycopg2-binary"
     "pypdf"
     "pypdfium2"
+    "qrcode"
   ];
 
   checkInputs = with python.pkgs; [

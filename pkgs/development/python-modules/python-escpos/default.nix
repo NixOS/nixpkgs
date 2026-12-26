@@ -87,6 +87,10 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ finalAttrs.passthru.optional-dependencies.all;
 
+  disabledTests = [
+    "test_image" # fails on exact byte comparison due to qrcode library version mismatch
+  ];
+
   pythonImportsCheck = [ "escpos" ];
 
   meta = {
