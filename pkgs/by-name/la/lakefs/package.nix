@@ -4,7 +4,7 @@
   buildGoModule,
   buildNpmPackage,
   fetchFromGitHub,
-  nodejs_22,
+  nodejs,
   installShellFiles,
   nix-update-script,
   versionCheckHook,
@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
 
     sourceRoot = "${finalAttrs.src.name}/webui";
 
-    nodejs = nodejs_22;
+    nodejs = nodejs;
 
     npmDepsHash = "sha256-JdpxsFi6IXhnZ/xVlx78ZUMPwc5uRr9aFOn9ymM4rV4=";
 
