@@ -106,8 +106,6 @@ makeScopeWithSplicing' {
         inherit (pkgs.lomiri-qt6) cmake-extras;
       };
 
-      qodeassist-plugin = callPackage ../development/libraries/qodeassist-plugin { };
-
       qt6ct = callPackage ../tools/misc/qt6ct { };
 
       qt-color-widgets = callPackage ../development/libraries/qt-color-widgets { };
