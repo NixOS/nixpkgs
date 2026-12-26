@@ -14,12 +14,12 @@
 
 buildPythonPackage rec {
   pname = "sqlparse";
-  version = "0.5.5";
+  version = "0.6.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-4g1KmwuFhf32OxDTAGbHyUxden7EfIiaLYOjyqk/8o4=";
+    hash = "sha256-ynIlc/hI/y0w5A6jD1OhBLfep2NeqShYkSY+ssWPtuc=";
   };
 
   build-system = [ hatchling ];
