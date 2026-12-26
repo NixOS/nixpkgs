@@ -15,6 +15,14 @@
     {
       "url": "https://github.com/chthollyphile/folia-major/releases/download/models-v1/htdemucs-wgsl.bin",
       "hash": "sha256-J9UzGnSk4jsYFys9WdA3jmmP15vA0P7TMW2nfjo32NE="
+    },
+    {
+      "url": "https://github.com/chthollyphile/folia-major/releases/download/models-v1/strokes-full6-wgsl.bin",
+      "hash": "sha256-JDYeyy8Ej+kaGIAYZECQstOfCaI5zXccOridh4YcFCw="
+    },
+    {
+      "url": "https://github.com/chthollyphile/folia-major/releases/download/models-v1/strokes-own2-wgsl.bin",
+      "hash": "sha256-Df9k7GuaUbF4KyrOvzWEdqqgJbHAb+qd8N44iQhASCU="
     }
   ],
   "windowtolayer": {
