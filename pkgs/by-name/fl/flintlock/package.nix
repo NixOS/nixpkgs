@@ -11,16 +11,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "flintlock";
-  version = "0.15.2";
+  version = "0.18.0";
 
   src = fetchFromGitHub {
     owner = "liquidmetal-dev";
     repo = "flintlock";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-tHq5yikhDsOYw6IOugmRPVs581+inwDrvLPuOOwig3k=";
+    sha256 = "sha256-OeXSliNlvvDA4xcu5p4hMk0Q1LmqaZ8k4UUx0CDpVV8=";
   };
 
-  vendorHash = "sha256-cITGlNpWoR78R6DcFsh1mieGeNLhd9L6Ap4XB0orNUk=";
+  vendorHash = "sha256-NS1L18yjyPeuSvykcwkuAn1r+1ldzAkkbBpxGKyYtiU=";
 
   subPackages = [
     "cmd/flintlock-metrics"
