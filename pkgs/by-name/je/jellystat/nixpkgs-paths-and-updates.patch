@@ -1,0 +1,47 @@
+diff --git a/Global.cs b/Global.cs
+index 8625f52..b959224 100644
+--- a/Global.cs
++++ b/Global.cs
+@@ -50,7 +50,10 @@ namespace Jellystat_API_Core
+         public static string? GeoLiteAccountId { get; set; }
+         public static string? GeoLiteLicenseKey { get; set; }
+ 
+-        public static readonly string BackupDirectory = Path.Combine(AppContext.BaseDirectory, "backups");
++        // nixpkgs: the app folder is in the read-only Nix store, so allow keeping backups elsewhere
++        public static readonly string BackupDirectory = Environment.GetEnvironmentVariable("JS_BACKUP_DIR") is { Length: > 0 } backupDir
++            ? Path.GetFullPath(backupDir)
++            : Path.Combine(AppContext.BaseDirectory, "backups");
+         public static string WebUIDirectory { get; set; } = string.Empty;
+         public static readonly HashSet<string> BackupExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ".bac", ".json", ".jsonl" };
+ 
+diff --git a/Services/Updates/UpdateCheckService.cs b/Services/Updates/UpdateCheckService.cs
+index 816da3f..c05918c 100644
+--- a/Services/Updates/UpdateCheckService.cs
++++ b/Services/Updates/UpdateCheckService.cs
+@@ -57,6 +57,8 @@ namespace Jellystat_API_Core.Services.Updates
+         /// <summary>Fetches the UI release.json now, bypassing the timer, and refreshes the stored result on success.</summary>
+         public async Task<UIReleaseInfo?> FetchLatestUiAsync(CancellationToken cancellationToken = default)
+         {
++            // nixpkgs: the UI and API come from the Nix store, so never look for or install updates from GitHub
++            return null;
+             var result = await FetchJsonAsync<UIReleaseInfo>(UIReleaseUrl, cancellationToken);
+             if (result.Value != null) LatestUi = result.Value;
+             return result.Value;
+@@ -144,6 +146,8 @@ namespace Jellystat_API_Core.Services.Updates
+ 
+         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+         {
++            // nixpkgs: the UI and API come from the Nix store, so never look for or install updates from GitHub
++            return;
+             try
+             {
+                 while (!stoppingToken.IsCancellationRequested)
+@@ -172,6 +176,8 @@ namespace Jellystat_API_Core.Services.Updates
+         /// </summary>
+         public async Task<RefreshResult> RefreshAsync(CancellationToken cancellationToken = default)
+         {
++            // nixpkgs: the UI and API come from the Nix store, so never look for or install updates from GitHub
++            return new RefreshResult(true, null, null);
+             await _refreshLock.WaitAsync(cancellationToken);
+             try
+             {
