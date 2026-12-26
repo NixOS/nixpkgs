@@ -6,7 +6,6 @@
   ffmpeg,
   makeBinaryWrapper,
   fetchNpmDeps,
-  nix-update-script,
   stdenv,
 
   makeDesktopItem,
@@ -91,6 +90,12 @@ buildGo127Module (finalAttrs: {
     wrapProgram "$out/bin/seanime" \
       --prefix PATH : ${lib.makeBinPath [ ffmpeg ]}
   '';
+
+  passthru = {
+    inherit denshi-electron mpv-prism;
+    web = seanime-web { };
+    updateScript = ./update.sh;
+  };
 
   passthru.denshi = buildNpmPackage {
     pname = "seanime-denshi";
@@ -215,8 +220,6 @@ buildGo127Module (finalAttrs: {
       "aarch64-darwin"
     ];
   };
-
-  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Open-source media server for anime and manga";

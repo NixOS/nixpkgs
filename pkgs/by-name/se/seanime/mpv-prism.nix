@@ -10,7 +10,7 @@
 }:
 
 let
-  version = "0.1.9"; # pinned in mpv-prism.lock.json at repo root, bump alongside seanime
+  version = "0.1.10";
 
   sources = {
     x86_64-linux = fetchzip {
@@ -32,6 +32,8 @@ stdenv.mkDerivation {
   src =
     sources.${stdenv.hostPlatform.system}
       or (throw "mpv-prism: unsupported system ${stdenv.hostPlatform.system}");
+
+  passthru = { inherit sources; };
 
   dontConfigure = true;
   dontBuild = true;
