@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  aws-lc,
   pkg-config,
   desktop-file-utils,
   fontconfig,
@@ -23,17 +24,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gitcomet";
-  version = "0.2.3";
+  version = "0.4.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Auto-Explore";
     repo = "GitComet";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-V8OFHimks8QzV1sSz0DKR5j1HzMFF3mm81SueH87S9E=";
+    hash = "sha256-K5Y1shWLlyZc/G7uTbIp4dPCr0ZjKvc/lhaQJljEtAk=";
   };
 
-  cargoHash = "sha256-RwrSuN8xaE/QyX5IUbdWc5q7qWnm5MSbbSoq1iKTobY=";
+  cargoHash = "sha256-9rKR6VmCpFe/ExVHgWdT8wcvXul+aMsYiPSw68c0q1o=";
 
   # Disable upstream's rustflags overrides to avoid linker and CPU target issues
   postPatch = ''
@@ -52,6 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zlib
     libxcb
     libxkbcommon
+    aws-lc
   ];
 
   buildNoDefaultFeatures = true;
