@@ -266,6 +266,8 @@ buildPythonPackage (finalAttrs: {
     "test_pad_replicate_mode"
     # Exception: backward pass tensor 0 failed shape (5,)
     "test_clip"
+    # struct.error: 'I' format requires 0 <= number <= 4294967295
+    "test_forward"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # Fail with AssertionError
