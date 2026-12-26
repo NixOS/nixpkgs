@@ -4,32 +4,27 @@
   fetchzip,
   lib,
   pkg-config,
-  replaceVars,
   simde,
   stdenv,
 }:
 
 let
-  # Manticore fetches columnar from a tag that indicates the versions of libraries that columnar includes.
-  # (See NEED_COLUMNAR_API/NEED_SECONDARY_API/NEED_KNN_API in Manticore's cmake/GetColumnar.cmake)
-  # So this tag indicates columnar v27, secondary v18, and knn v9.
-  libraryVersion = "c27-s18-k9";
-  # If you inspect the revision that tag points to, there's also hopefully a more normal version tag too
-  numericVersion = "9.0.0";
+  # Manticore vendors columnar as a git submodule (`mcl`); this is the commit pinned by Manticore's tag.
+  columnarRev = "12f86b4299dcef1495972838b76931bf46e4426f";
   columnarSource = fetchFromGitHub {
     owner = "manticoresoftware";
     repo = "columnar";
-    tag = libraryVersion;
-    hash = "sha256-26zSdLNJkC7zYHT8sDq/2mZPRfdc9db1vIIrkaiPqFM=";
+    rev = columnarRev;
+    hash = "sha256-pIB3wqDYfs+Oppa9BATLVw6J7TnIwfxi4tXUA33QMaE=";
   };
   hnswlib = stdenv.mkDerivation (finalAttrs: {
     pname = "hnswlib";
-    version = "d7bb3bbd59220f62203012b2f649aa537cc97cdc"; # see HNSW_GITHUB in columnar's cmake/GetHNSW.cmake
+    version = "65c9db8c2c049c6d64318a137c553e06bc3deb5e"; # see HNSW_GITHUB in columnar's cmake/GetHNSW.cmake
     src = fetchFromGitHub {
       owner = "manticoresoftware";
       repo = "hnswlib";
-      rev = "d7bb3bbd59220f62203012b2f649aa537cc97cdc";
-      hash = "sha256-SDYf8J4auzqGBHqFMDFR6TVyNthCA4q6J4glcIssAJU=";
+      rev = "65c9db8c2c049c6d64318a137c553e06bc3deb5e";
+      hash = "sha256-32fML4qBYUGbo9v2MEfSHor9IMJYhGKrNfwIdXCPFLM=";
     };
     nativeBuildInputs = [
       cmake
@@ -133,12 +128,8 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "manticore-columnar";
-  version = numericVersion;
-
-  outputs = [
-    "out"
-    "dev"
-  ];
+  # The pinned commit is 2 commits after the 14.5.8 tag (and before 14.5.9)
+  version = "14.5.8-unstable-2026-11-16";
 
   src = columnarSource;
   nativeBuildInputs = [
@@ -151,17 +142,15 @@ stdenv.mkDerivation (finalAttrs: {
     streamvbyte
   ];
 
-  patches = [
-    (replaceVars ./columnar.patch {
-      version = numericVersion;
-    })
-  ];
   cmakeFlags = [
     "-DSKIP_KNN=ON" # Skip KNN & embeddings for now
   ];
   postPatch = ''
     # I've failed to get avx compiled, skip it for now.
     sed -i '/set (ADD_AVX_BUILDS 1)/d' CMakeLists.txt
+
+    # Fill in the version, as upstream's release workflow does
+    substituteInPlace CMakeLists.txt --replace-fail "project ( columnar VERSION 0.0.0 )" "project ( columnar VERSION ${lib.head (lib.splitString "-" finalAttrs.version)} )"
   '';
 
   meta = {
