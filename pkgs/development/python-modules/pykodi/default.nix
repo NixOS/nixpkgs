@@ -9,12 +9,12 @@
 
 buildPythonPackage rec {
   pname = "pykodi";
-  version = "0.5.0";
+  version = "0.8.0";
   format = "setuptools";
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-zz0vR29nVeAXAoih0QBHv/S/9WezBLJCR+iw9+Iki5A=";
+    hash = "sha256-Gz0sz8bJucv78+nDEphbdTGXhQEDeTgza9gDJJw6B9w=";
   };
 
   propagatedBuildInputs = [
