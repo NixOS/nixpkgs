@@ -3448,10 +3448,10 @@
   };
 
   vim = {
-    version = "0.8.1-unstable-2026-07-12";
+    version = "0.8.1-unstable-2026-12-22";
     url = "github:tree-sitter-grammars/tree-sitter-vim";
-    rev = "039c8d0aa1deae00ddeb0374dd70bcc0ec56938d";
-    hash = "sha256-i+CfSWLRXhR2g98cGlfW4iRhNb3nt8O+WJ1Bjf2tnEM=";
+    rev = "70521bc96d5f09e7ac80effe0d563f45b68cdcfc";
+    hash = "sha256-E01x22Vkbn5jeo7+PohPD4JOOCGhZQYQOZqlQou7nns=";
     meta = {
       license = lib.licenses.mit;
     };
