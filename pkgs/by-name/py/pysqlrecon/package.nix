@@ -16,10 +16,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     hash = "sha256-uHtSxgCBv6NolWqxyJidCUBwNrqOlDztR/hkbvy2TEY=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.10.9,<0.11.0" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   pythonRelaxDeps = [
     "impacket"
