@@ -6,7 +6,10 @@
   kernelModuleMakeFlags,
 }:
 
-stdenv.mkDerivation {
+let
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+in
+stdenv.mkDerivation (finalAttrs: {
   pname = "tsme-test";
   version = "${kernel.version}-unstable-2026-02-09";
 
@@ -31,14 +34,18 @@ stdenv.mkDerivation {
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   makeFlags = kernelModuleMakeFlags ++ [
-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "KDIR=${KDIR}/build"
+    "INSTALL_MOD_PATH=$(out)"
+    "INSTALL_MOD_DIR=extra"
   ];
 
-  installPhase = ''
-    runHook preInstall
-    install -Dm644 -t $out/lib/modules/${kernel.modDirVersion}/extra tsme-test.ko
-    runHook postInstall
-  '';
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KDIR}/build"
+    "M=$(PWD)"
+  ];
 
   meta = {
     description = "Kernel driver to test the status of AMD TSME (Transparent Secure Memory Encryption)";
@@ -47,4 +54,4 @@ stdenv.mkDerivation {
     platforms = [ "x86_64-linux" ];
     homepage = "https://github.com/AMDESE/mem-encryption-tests";
   };
-}
+})
