@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   cmake,
+  pkg-config,
   brotli,
   libev,
   nghttp3,
@@ -27,7 +28,12 @@ stdenv.mkDerivation (finalAttrs: {
     "doc"
   ];
 
-  nativeBuildInputs = [ cmake ];
+  # FindOpenSSL needs pkg-config to pick up -pthread for static BSD builds.
+  nativeBuildInputs = [
+    cmake
+  ]
+  ++ lib.optional (stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isStatic) pkg-config;
+
   buildInputs = [
     brotli
     libev
@@ -41,11 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     # The examples try to link against `ngtcp2_crypto_ossl` and `ngtcp2` libraries.
     # This works in the dynamic case where the targets have the same name, but not here where they're suffixed with `_static`.
-    # Also, the examples depend on Linux-specific APIs, so we avoid them on FreeBSD/Cygwin too.
+    # The examples also use socket options like IP_PKTINFO that aren't available everywhere.
     (lib.cmakeBool "ENABLE_LIB_ONLY" (
       stdenv.hostPlatform.isStatic
-      || stdenv.hostPlatform.isFreeBSD
-      || stdenv.hostPlatform.isNetBSD
+      || stdenv.hostPlatform.isBSD
       || stdenv.hostPlatform.isCygwin
       || stdenv.hostPlatform.isWindows
     ))
