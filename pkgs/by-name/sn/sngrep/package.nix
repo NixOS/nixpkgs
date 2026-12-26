@@ -4,7 +4,6 @@
   autoconf,
   automake,
   fetchFromGitHub,
-  libgcrypt,
   libpcap,
   ncurses,
   openssl,
@@ -30,7 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    libgcrypt
     libpcap
     ncurses
     openssl
