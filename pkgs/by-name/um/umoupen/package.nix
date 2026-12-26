@@ -11,19 +11,22 @@
 let
   pname = "umoupen";
   appname = "Umoupen";
-  version = "0.9.66";
+  version = "0.9.66+716";
 
   inherit (stdenvNoCC.hostPlatform) system;
 
   src =
+    let
+      github_version = lib.join "." (lib.dropEnd 2 (lib.splitVersion version));
+    in
     {
       x86_64-linux = fetchurl {
-        url = "https://github.com/umousoft/umoupen-releases/releases/download/v${version}/Umoupen-x86_64.AppImage";
-        hash = "sha256-vD3RLhIuY/NtgHgDH8TrXx+2WmxOqeFgoZu0dkMAFUY=";
+        url = "https://github.com/umousoft/umoupen-releases/releases/download/v${github_version}/Umoupen-x86_64.AppImage";
+        hash = "sha256-M34gRNrDkUzDog9lK5qt6xE8zecOO3zR8iuCpX8nKfk=";
       };
       aarch64-darwin = fetchurl {
-        url = "https://github.com/umousoft/umoupen-releases/releases/download/v${version}/Umoupen-mac-arm.zip";
-        hash = "sha256-7TrXI8LJGD/wGa7fNl3Lb0yMwsfXW2oRQfd9C8dCgtE=";
+        url = "https://github.com/umousoft/umoupen-releases/releases/download/v${github_version}/Umoupen-mac-arm.zip";
+        hash = "sha256-o0WITRQjXH+s3lbo+dNX0ahA6WxvyUD1Bh2S5XTiWgM=";
       };
     }
     .${system} or (throw "umoupen: ${system} is unsupported.");
