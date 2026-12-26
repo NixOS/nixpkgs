@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "vt-cli";
-  version = "1.3.1";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "VirusTotal";
     repo = "vt-cli";
     tag = finalAttrs.version;
-    hash = "sha256-oYdF3UmPT43iXWYx4A3ctDIf96nAriwt0gasOIObhlU=";
+    hash = "sha256-ayurcup+2QS1viLomGcvwVZIDM1PkBssfAMRItalEDo=";
   };
 
-  vendorHash = "sha256-n44nEff0/neaqHfU6UbPjEAW46axJ0hIxrOnlq5QKA0=";
+  vendorHash = "sha256-3YhR4FMdtme7T7H9Q/5h7FU7Yp49aagLA2uAXXMzbLo=";
 
   ldflags = [ "-X github.com/VirusTotal/vt-cli/cmd.Version=${finalAttrs.version}" ];
 
