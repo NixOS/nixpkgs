@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "vscode-thunder-client";
     publisher = "rangav";
-    version = "3.2.7";
-    hash = "sha256-wFta4RyrQXFWg2LcMWzaEujoj9gT8iZdY3GDXmK3A/M=";
+    version = "3.3.0";
+    hash = "sha256-IQzMizOeBJ4CbnebZsyjdf1kEcJ/nF5jYWecLCIp/Hw=";
   };
 
   meta = {
