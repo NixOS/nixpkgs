@@ -113,7 +113,7 @@ buildGoModule rec {
   ];
 
   preConfigure = ''
-    export ldflags+=" -X main.ForgejoVersion=$(GITEA_VERSION=${version} make show-version-api)"
+    export ldflags+=("-X main.ForgejoVersion=$(GITEA_VERSION=${version} make show-version-api)")
   '';
 
   # expose and use the GO_TEST_PACKAGES var from the Makefile
@@ -226,6 +226,8 @@ buildGoModule rec {
       ];
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Self-hosted lightweight software forge";

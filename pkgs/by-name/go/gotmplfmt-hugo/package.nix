@@ -37,8 +37,8 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X main.commit=$(cat COMMIT)"
-    ldflags+=" -X main.date=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X main.commit=$(cat COMMIT)")
+    ldflags+=("-X main.date=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   passthru.updateScript = nix-update-script { };

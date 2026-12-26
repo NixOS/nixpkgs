@@ -3,7 +3,6 @@
   buildDotnetModule,
   dotnetCorePackages,
   fetchFromGitHub,
-  nix-update-script,
 }:
 
 buildDotnetModule (finalAttrs: {
@@ -21,6 +20,13 @@ buildDotnetModule (finalAttrs: {
     hash = "sha256-EBvrqNHgfqw3umMkoVwSqoBt4Vr6spf/Z4h01nCOUbY=";
   };
 
+  # Upstream uses the .NET version bundled with the SDK, which would make
+  # deps.json outdated on every .NET update. Updated by update.sh.
+  postPatch = ''
+    substituteInPlace ValveResourceFormat/ValveResourceFormat.csproj \
+      --replace-fail '$(BundledNETCoreAppPackageVersion)' '11.0.0'
+  '';
+
   projectFile = "CLI/CLI.csproj";
   dotnet-sdk = dotnetCorePackages.sdk_11_0;
   dotnet-runtime = dotnetCorePackages.runtime_11_0;
@@ -37,7 +43,10 @@ buildDotnetModule (finalAttrs: {
     sourceProvenance = with lib.sourceTypes; [ fromSource ];
     license = lib.licenses.mit;
     mainProgram = "Source2Viewer-CLI";
-    platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ cr0n ];
+    platforms = lib.platforms.unix;
+    maintainers = with lib.maintainers; [
+      cr0n
+      iedame
+    ];
   };
 })

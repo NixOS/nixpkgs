@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace CMakeLists.txt \
       --replace-fail 'COMMAND git describe --tags --dirty' 'COMMAND echo ${finalAttrs.version}'
+    # Qt deprecated Q_OS_MAC: https://github.com/glikely/obs-ptz/pull/473
+    substituteInPlace shared/qjoysticks/QJoysticks/SDL_Joysticks.cpp \
+      --replace-fail 'defined Q_OS_MAC' 'defined Q_OS_MACOS'
   '';
 
   nativeBuildInputs = [ cmake ];

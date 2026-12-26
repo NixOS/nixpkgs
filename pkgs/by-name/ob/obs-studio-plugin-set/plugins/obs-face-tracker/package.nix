@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # The dock uses Qt private headers, which need an explicit find_package since Qt 6.10
     substituteInPlace CMakeLists.txt \
-      --replace-fail 'COMPONENTS Widgets Core Gui)' 'COMPONENTS Widgets Core Gui COMPONENTS_LINUX GuiPrivate)'
+      --replace-fail 'COMPONENTS Widgets Core Gui)' 'COMPONENTS Widgets Core Gui GuiPrivate)'
 
     # Mirrors upstream's ci/download-dlib-models.sh; CMake installs everything in data/
   ''
@@ -81,6 +81,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "WITH_DLIB_SUBMODULE" false)
     # Defaults to ON, which installs to a portable obs-plugins/64bit layout
     (lib.cmakeBool "LINUX_PORTABLE" false)
+    # Install a .plugin bundle on darwin, the only layout wrapOBS takes there
+    (lib.cmakeFeature "MACOSX_PLUGIN_BUNDLE_TYPE" "BNDL")
   ];
 
   passthru = {
