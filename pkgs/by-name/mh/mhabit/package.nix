@@ -1,7 +1,13 @@
 {
   lib,
   fetchFromGitHub,
-  flutter341,
+  stdenv,
+  flutter347,
+  gtk3,
+  libx11,
+  libxi,
+  makeWrapper,
+  buildPackages,
   _experimental-update-script-combinators,
   nix-update-script,
   runCommand,
@@ -10,16 +16,16 @@
 }:
 
 let
-  version = "1.26.7+180";
+  version = "1.27.25+214";
 
   src = fetchFromGitHub {
     owner = "FriesI23";
     repo = "mhabit";
     tag = "v${version}";
-    hash = "sha256-QRPgtzMRdfuflw36okY8DiXqPC+EJLjz8HQ3iL2Yxh8=";
+    hash = "sha256-HSMXw4yMsg+QCugNBTnRt3Yq3OT2CMZEAIRuQi3Oc8Q=";
   };
 in
-flutter341.buildFlutterApplication {
+flutter347.buildFlutterApplication {
   pname = "mhabit";
   inherit version src;
 
@@ -29,6 +35,24 @@ flutter341.buildFlutterApplication {
 
   # https://github.com/juliansteenbakker/flutter_secure_storage/issues/965
   env.CXXFLAGS = toString [ "-Wno-deprecated-literal-operator" ];
+
+  buildInputs = [
+    gtk3
+    libx11
+    libxi
+  ];
+
+  # Dart's native build hooks filter PKG_CONFIG_PATH out of the environment.
+  preBuild = ''
+    mkdir -p .bin
+    makeWrapper ${lib.getExe buildPackages.pkg-config} "$PWD/.bin/pkg-config" \
+      --prefix PKG_CONFIG_PATH : "$PKG_CONFIG_PATH"
+    export PATH="$PWD/.bin:$PATH"
+  '';
+
+  preInstall = ''
+    ln -s ${if stdenv.hostPlatform.isx86_64 then "x64" else "arm64"}/f_generic build/linux/f_generic
+  '';
 
   postInstall = ''
     install -Dm644 flatpak/io.github.friesi23.mhabit.desktop --target-directory=$out/share/applications
