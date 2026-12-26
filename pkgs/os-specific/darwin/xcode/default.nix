@@ -138,6 +138,7 @@ lib.makeExtensible (self: {
   xcode_27 = requireXcode "27" "sha256-k0YuMjPbP5Adnnx6KhQXGRi8kRLPpXJN+EUxpqYHwOE=";
   xcode_27_1 = requireXcode "27.1" "sha256-u+/q95LSsKNpUU+CxEi6+EwO6r/dCCXHbxRUOUnIfb4=";
   xcode_27_2 = requireXcode "27.2" "sha256-zs5OMdddog5+11qHlkkDMC7liJ4qllxmF4qiVy4zdf8=";
+  xcode_27_3 = requireXcode "27.3" "sha256-Ex7jDGJNItzzT5qcP0CjFV10LEM+Xi8T5Mc49MJpRzk=";
   xcode =
     self."xcode_${
       lib.replaceStrings [ "." ] [ "_" ] (
