@@ -8,6 +8,7 @@
   pkg-config,
   python3,
   asciidoc,
+  autoAddDriverRunpath,
   wrapGAppsHook3,
   glib,
   libei,
@@ -48,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     python3
     asciidoc
+    autoAddDriverRunpath
     shaderc # for glslc
     wrapGAppsHook3
   ];
