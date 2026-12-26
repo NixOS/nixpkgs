@@ -4,7 +4,8 @@
   fetchurl,
   dpkg,
   makeWrapper,
-  electron,
+  # newer versions crash the renderer ("Buffer is not defined")
+  electron_43,
   libsecret,
   asar,
   python3,
@@ -14,6 +15,8 @@
 }:
 
 let
+
+  electron = electron_43;
 
   srcjson = builtins.fromJSON (builtins.readFile ./src.json);
 
