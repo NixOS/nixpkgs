@@ -7,18 +7,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stardust-xr-protostar";
-  version = "0.52.0";
+  version = "0.53.0";
 
   src = fetchFromGitHub {
     owner = "stardustxr";
     repo = "protostar";
     rev = finalAttrs.version;
-    hash = "sha256-0120gB7Rh4RVQx7GeaNn/v81+a8+WymUUvrIP/1oMM0=";
+    hash = "sha256-hsjVesImn5mHZ7ptcGB4yD2rNxgM55ShBkSU8pdp+UU=";
   };
 
   env.STARDUST_RES_PREFIXES = "${finalAttrs.src}/res";
 
-  cargoHash = "sha256-1p5E+J1Axtan/fMRSlix0/dPCJACVwpdqsmRc29kumE=";
+  cargoHash = "sha256-f/lZ6s6u8xvIiAkS9DnOJFRWnYWru9pVHHE6lrPIRU4=";
 
   __structuredAttrs = true;
 
