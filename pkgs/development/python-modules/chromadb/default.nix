@@ -82,6 +82,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-b7YwZGsqPT58b8aArZMwJs1r7CRttjvn2wF/+yL6Ytg=";
   };
 
+  # conftest.py changes item_nodeid after the fact which is sicompatible with pytest 9
+  patches = [
+    ./pytest-9-nodeid.patch
+  ];
+
   # Can't use fetchFromGitHub as the build expects a zipfile
   swagger-ui = fetchurl {
     url = "https://github.com/swagger-api/swagger-ui/archive/refs/tags/v5.22.0.zip";
@@ -267,9 +272,9 @@ buildPythonPackage (finalAttrs: {
     "chromadb/test/test_client.py::test_http_client[async_client]"
 
     # ValueError: Could not connect to a Chroma server.
-    "chromadb/test/property/test_add_mcmr.py::test_add_small[single-region]"
-    "chromadb/test/property/test_add_mcmr.py::test_add_medium[single-region]"
-    "chromadb/test/property/test_add_mcmr.py::test_add_large[single-region]"
+    "chromadb/test/property/test_add_mcmr.py::test_add_small"
+    "chromadb/test/property/test_add_mcmr.py::test_add_medium"
+    "chromadb/test/property/test_add_mcmr.py::test_add_large"
   ];
 
   __darwinAllowLocalNetworking = true;
