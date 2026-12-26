@@ -85,10 +85,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     popd
   '';
 
-  preCheck = ''
-    unset RUST_LOG
-  '';
-
   # the release-workflow architecture tests shell out to scripts/release/*.sh
   nativeCheckInputs = [
     writableTmpDirAsHomeHook

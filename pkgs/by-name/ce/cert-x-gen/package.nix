@@ -59,8 +59,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   preCheck = ''
     export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
-    # an empty RUST_LOG from the build hooks disables the verbosity flags
-    unset RUST_LOG
   '';
 
   nativeInstallCheckInputs = [
