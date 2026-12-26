@@ -201,6 +201,9 @@ clangStdenv.mkDerivation (finalAttrs: {
   dontStrip = true;
 
   postInstall = ''
+    install -Dm644 ../src/dist/net.shadps4.shadPS4.desktop -t $out/share/applications
+    install -Dm644 ../src/dist/net.shadps4.shadPS4.svg -t $out/share/icons/hicolor/scalable/apps
+
     wrapProgram $out/bin/shadps4 \
       --prefix LD_LIBRARY_PATH : ${
         lib.makeLibraryPath [

@@ -32,11 +32,6 @@ stdenv.mkDerivation {
       --replace-fail "SDL2::SDL2main" ""
   '';
 
-  cmakeFlags = [
-    # Doesn't seem to be present in the source tree, so the installation fails if enabled
-    (lib.cmakeBool "ENABLE_DESKTOP_ICON" false)
-  ];
-
   nativeBuildInputs = [
     cmake
   ];

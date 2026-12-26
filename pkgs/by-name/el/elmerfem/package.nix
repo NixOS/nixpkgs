@@ -73,6 +73,14 @@ stdenv.mkDerivation {
     (lib.cmakeFeature "QWT_INCLUDE_DIR" "${qt6Packages.qwt}/lib/qwt.framework/Headers")
   ];
 
+  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+    install -Dm644 ../ElmerGUI/Application/fi.csc.Elmer.desktop -t $out/share/applications
+    for size in 64 128; do
+      install -Dm644 ../pics/ElmerLogoPlain''${size}x$size.png \
+        $out/share/icons/hicolor/''${size}x$size/apps/fi.csc.Elmer.png
+    done
+  '';
+
   meta = {
     homepage = "https://elmerfem.org";
     description = "Finite element software for multiphysical problems";

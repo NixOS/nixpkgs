@@ -48,6 +48,13 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
+  postInstall = ''
+    install -Dm644 resources/marsshooter.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/marsshooter.desktop \
+      --replace-fail "Exec=marsshooter" "Exec=mars"
+    install -Dm644 resources/marsshooter.svg -t $out/share/icons/hicolor/scalable/apps
+  '';
+
   meta = {
     homepage = "https://mars-game.sourceforge.net/";
     description = "Game about fighting with ships in a 2D space setting";
