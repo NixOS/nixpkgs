@@ -5434,10 +5434,10 @@ with pkgs;
     memHierarchy = "L3:16/64/8192K,L2:16/64/2048K,L1:8/64/16K";
   };
 
-  # GNU libc provides libiconv so systems with glibc don't need to
-  # build libiconv separately. Additionally, Apple forked/repackaged
-  # libiconv, so build and use the upstream one with a compatible ABI,
-  # and BSDs include libiconv in libc.
+  # GNU libc, musl, NetBSD and FreeBSD provide iconv in libc, so they
+  # don't need a separate libiconv. Static FreeBSD binaries are an exception
+  # because they cannot load libc's conversion modules.
+  # Apple ships a fork of libiconv, so Darwin needs a compatible ABI.
   #
   # We also provide `libiconvReal`, which will always be a standalone libiconv,
   # just in case you want it regardless of platform.
@@ -5448,8 +5448,8 @@ with pkgs;
         "musl"
         "nblibc"
         "wasilibc"
-        "fblibc"
       ]
+      || (stdenv.hostPlatform.libc == "fblibc" && !stdenv.hostPlatform.isStatic)
     then
       libcIconv pkgs.libc
     else if stdenv.hostPlatform.isDarwin then
@@ -5485,7 +5485,7 @@ with pkgs;
       lib.getBin libc
     else if stdenv.hostPlatform.isDarwin then
       lib.getBin libiconv
-    else if stdenv.hostPlatform.isFreeBSD then
+    else if stdenv.hostPlatform.isFreeBSD && !stdenv.hostPlatform.isStatic then
       lib.getBin freebsd.iconv
     else
       lib.getBin libiconvReal;
