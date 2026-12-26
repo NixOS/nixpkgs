@@ -1,3 +1,14 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -3,6 +3,8 @@ cmake_minimum_required(VERSION 3.16)
+ # Keep this on one line for release checking
+ project(dbc VERSION 0.5.0 DESCRIPTION "C++ DBC Parser")
+ 
++include(GNUInstallDirs)
++
+ # -- PROJECT OPTIONS  -- #
+ option(DBC_ENABLE_TESTS "Enable Unittests" ON)
+ option(DBC_TEST_LOCALE_INDEPENDENCE "Used to deterime if the libary is locale agnostic when it comes to converting floats. You need `de_DE.UTF-8` locale installed for this testing." OFF)
 --- a/dbc.pc.in
 +++ b/dbc.pc.in
 @@ -1,7 +1,7 @@
