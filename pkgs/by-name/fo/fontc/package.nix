@@ -1,31 +1,45 @@
 {
   lib,
   rustPlatform,
-  fetchCrate,
+  fetchFromGitHub,
   nix-update-script,
+  versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fontc";
-  version = "0.6.0";
+  version = "2.0.1";
+  __structuredAttrs = true;
 
-  src = fetchCrate {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-TjbhVkhoIoyp6A33v/QVaNLoHxB5whT/gOlehQTUKxM=";
+  src = fetchFromGitHub {
+    owner = "googlefonts";
+    repo = "fontc";
+    tag = "fontc-v${finalAttrs.version}";
+    hash = "sha256-j4kgJDNvxASJjPofaPbqa8tzJWcsQ9tKZnmS5Pg7NhY=";
   };
+  buildAndTestSubdir = "fontc";
 
-  cargoHash = "sha256-FLvEgIFgLE++59j5LeCRC4ptgRhAiDF7hani4Yh8kn0=";
+  cargoHash = "sha256-BZ4XhpJXkjYIW9nM4CAiIkI5kVRiXYu3jPPovidyfvc=";
 
-  # skip `cargo test` because source code from crates.io doesn't include necessary resources for testing
-  doCheck = false;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--use-github-releases"
+      "--version-regex"
+      "fontc-v(.*)"
+    ];
+  };
 
   meta = {
     description = "Wherein we pursue oxidizing fontmake";
     homepage = "https://github.com/googlefonts/fontc";
     changelog = "https://github.com/googlefonts/fontc/releases/tag/fontc-v${finalAttrs.version}";
-    license = lib.licenses.asl20;
+    license = lib.licenses.OR [
+      lib.licenses.mit
+      lib.licenses.asl20
+    ];
     maintainers = with lib.maintainers; [ shiphan ];
     mainProgram = "fontc";
   };
