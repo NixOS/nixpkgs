@@ -8,13 +8,13 @@
 }:
 let
   pname = "open-webui";
-  version = "0.14.1";
+  version = "0.14.3";
 
   src = fetchFromGitHub {
     owner = "open-webui";
     repo = "open-webui";
     tag = "v${version}";
-    hash = "sha256-/IK67evmZbD0R9isf3B8T1B54OPb8uJM7X81e1fM2EA=";
+    hash = "sha256-GQe3ETy15YefcNu089zRIjszoBKFA+9jK5j6guLluqg=";
   };
 
   python3Packages' = python3Packages.overrideScope (
@@ -39,7 +39,7 @@ let
       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
     };
 
-    npmDepsHash = "sha256-TnGdCKdTCToszY18SaTpBWzu9NBM/HaMDLV8IDo88ws=";
+    npmDepsHash = "sha256-DWLDQTBPL2ndsWDJP25hYieG1Y1DkQCvJU1T83aF4K8=";
 
     npmFlags = [ "--force" ];
 
