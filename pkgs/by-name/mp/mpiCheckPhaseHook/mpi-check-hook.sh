@@ -6,7 +6,7 @@ setupMpiCheck() {
   # Find out which MPI implementation we are using
   # and set safe defaults that are guaranteed to run
   # on any build machine
-  mpiType="NONE"
+  local mpiType="NONE"
 
   # OpenMPI signature
   if command ompi_info &> /dev/null; then
@@ -19,11 +19,14 @@ setupMpiCheck() {
       echo "WARNING: found OpenMPI and MPICH/MVAPICH executables"
     fi
 
-    version=$(mpichversion)
-    if [[ "$version" == *"MPICH"* ]]; then
+    # Must be local: a global `version` would clobber the derivation's version
+    # for later phases (e.g. pythonMetadataCheckPhase).
+    local mpiVersion
+    mpiVersion=$(mpichversion)
+    if [[ "$mpiVersion" == *"MPICH"* ]]; then
       mpiType="MPICH"
     fi
-    if [[ "$version" == *"MVAPICH"* ]]; then
+    if [[ "$mpiVersion" == *"MVAPICH"* ]]; then
       mpiType="MVAPICH"
     fi
   fi
