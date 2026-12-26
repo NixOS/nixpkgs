@@ -63,7 +63,7 @@ rec {
   godotPackages_4_6 = mkGodotPackages "4.6";
   godotPackages_4_7 = mkGodotPackages "4.7";
   godotPackages_4_8 = mkGodotPackages "4.8";
-  godotPackages_4 = godotPackages_4_7;
+  godotPackages_4 = godotPackages_4_8;
   godotPackages = godotPackages_4;
 
   godot_4_3 = godotPackages_4_3.godot;
