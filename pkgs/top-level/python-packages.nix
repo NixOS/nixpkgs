@@ -11449,7 +11449,9 @@ self: super: with self; {
 
   mockupdb = callPackage ../development/python-modules/mockupdb { };
 
-  modal = callPackage ../development/python-modules/modal { };
+  modal = callPackage ../development/python-modules/modal {
+    inherit (pkgs) tzdata;
+  };
 
   modbus-connection = callPackage ../development/python-modules/modbus-connection { };
 
