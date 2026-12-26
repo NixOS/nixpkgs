@@ -21,12 +21,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   createFindlibDestdir = true;
 
-  nativeBuildInputs = [ which ];
-  buildInputs = [
-    ocaml
+  nativeBuildInputs = [
     findlib
+    ocaml
+    which
   ];
   propagatedBuildInputs = [ file ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/Chris00/ocaml-magic";

@@ -7,17 +7,19 @@
   writeText,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml${ocaml.version}-findlib";
   version = "1.9.8";
 
   src = fetchurl {
-    url = "https://download.camlcity.org/download/findlib-${version}.tar.gz";
+    url = "https://download.camlcity.org/download/findlib-${finalAttrs.version}.tar.gz";
     hash = "sha256-ZiyRD3dOn+46GcTgV/OAWBqy/E7lLaR2EwSsnDG4hp0=";
   };
 
   nativeBuildInputs = [ ocaml ];
   buildInputs = lib.optional (lib.versionOlder ocaml.version "4.07") ncurses;
+
+  strictDeps = true;
 
   patches = [
     ./ldconf.patch
@@ -86,6 +88,8 @@ stdenv.mkDerivation rec {
     fi
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "O'Caml library manager";
     homepage = "http://projects.camlcity.org/projects/findlib.html";
@@ -94,4 +98,4 @@ stdenv.mkDerivation rec {
     mainProgram = "ocamlfind";
     platforms = ocaml.meta.platforms or [ ];
   };
-}
+})

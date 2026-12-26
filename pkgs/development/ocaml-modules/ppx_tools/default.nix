@@ -86,6 +86,8 @@ else
 
     dontStrip = true;
 
+    __structuredAttrs = true;
+
     meta = meta // {
       inherit (ocaml.meta) platforms;
     };

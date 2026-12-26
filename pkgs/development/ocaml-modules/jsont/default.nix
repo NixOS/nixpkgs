@@ -50,6 +50,8 @@ buildTopkgPackage rec {
     runHook postBuild
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Declarative JSON data manipulation";
     longDescription = ''

@@ -51,6 +51,8 @@ buildDunePackage (finalAttrs: {
     zstandard
   ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Collects and displays high-resolution traces of what a process is doing";
     license = lib.licenses.mit;

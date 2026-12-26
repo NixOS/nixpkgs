@@ -7,25 +7,30 @@
   lem,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml${ocaml.version}-linksem";
   version = "0.8";
 
   src = fetchFromGitHub {
     owner = "rems-project";
     repo = "linksem";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-7/YfDK3TruKCckMzAPLRrwBkHRJcX1S+AzXHWRxkZPA=";
   };
 
   nativeBuildInputs = [
     findlib
+    lem
     ocaml
   ];
 
   propagatedBuildInputs = [ lem ];
 
+  strictDeps = true;
+
   createFindlibDestdir = true;
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/rems-project/linksem";
@@ -35,4 +40,4 @@ stdenv.mkDerivation rec {
     platforms = ocaml.meta.platforms;
     broken = !(lib.versionAtLeast ocaml.version "4.07");
   };
-}
+})

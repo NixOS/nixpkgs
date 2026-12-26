@@ -135,6 +135,8 @@ ocamlPackages.buildDunePackage (finalAttrs: {
     z3 = fstarZ3;
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "ML-like functional programming language aimed at program verification";
     homepage = "https://www.fstar-lang.org";

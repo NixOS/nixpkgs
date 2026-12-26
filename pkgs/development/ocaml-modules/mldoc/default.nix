@@ -61,6 +61,8 @@ buildDunePackage (finalAttrs: {
     xmlm
   ];
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/logseq/mldoc";
     description = "Another Emacs Org-mode and Markdown parser";

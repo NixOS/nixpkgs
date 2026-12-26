@@ -16,15 +16,20 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://erratique.ch/software/note/releases/note-${finalAttrs.version}.tbz";
     hash = "sha256-ZZOvCnyz7UWzFtGFI1uC0ZApzyylgZYM/HYIXGVXY2k=";
   };
-  buildInputs = [
+  nativeBuildInputs = [
     ocaml
     findlib
     ocamlbuild
+  ];
+  buildInputs = [
     topkg
   ];
   inherit (topkg) buildPhase installPhase;
 
   propagatedBuildInputs = [ brr ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://erratique.ch/software/note";
