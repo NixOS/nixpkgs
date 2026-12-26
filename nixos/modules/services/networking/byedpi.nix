@@ -31,7 +31,7 @@ in
   config = lib.mkIf cfg.enable {
     systemd.services.byedpi = {
       description = "ByeDPI";
-      wantedBy = [ "default.target" ];
+      wantedBy = [ "multi-user.target" ];
       wants = [ "network-online.target" ];
       after = [
         "network-online.target"
