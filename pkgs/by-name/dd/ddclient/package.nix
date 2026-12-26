@@ -7,9 +7,6 @@
   curl,
 }:
 
-let
-  myPerl = perl.withPackages (ps: [ ps.JSONPP ]);
-in
 perlPackages.buildPerlPackage rec {
   pname = "ddclient";
   version = "4.0.0";
@@ -33,13 +30,13 @@ perlPackages.buildPerlPackage rec {
   ];
 
   buildInputs = [
-    myPerl
+    perl
   ];
 
   # Prevent ddclient from picking up build time perl which is implicitly added
   # by buildPerlPackage.
   configureFlags = [
-    "--with-perl=${lib.getExe myPerl}"
+    "--with-perl=${lib.getExe perl}"
   ];
 
   installPhase = ''

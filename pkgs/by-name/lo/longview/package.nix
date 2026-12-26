@@ -45,7 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
     CryptSSLeay
     IOSocketINET6
     LinuxDistribution
-    JSONPP
     JSON
     LogLogLite
     TryTiny
