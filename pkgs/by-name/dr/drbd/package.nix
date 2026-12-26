@@ -119,6 +119,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests.drbd = nixosTests.drbd;
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://linbit.com/drbd/";
     description = "Distributed Replicated Block Device, a distributed storage system for Linux (userspace utilities)";
