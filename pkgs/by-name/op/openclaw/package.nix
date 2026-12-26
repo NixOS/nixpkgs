@@ -3,6 +3,7 @@
   stdenvNoCC,
   buildPackages,
   fetchFromGitHub,
+  fetchurl,
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpm_11,
@@ -11,10 +12,38 @@
   versionCheckHook,
   rolldown,
   installShellFiles,
-  version ? "2026.10.5",
+  version ? "2026.12.17",
 }:
 let
   pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_24; };
+
+  # The worker-deploy build step embeds the darwin fs-safe native addons and
+  # downloads them from the npm registry unless they are already in
+  # .artifacts/worker-native-assets. Pre-seed that cache so the build stays
+  # offline. Version and integrity must match the `@openclaw/fs-safe-darwin-*`
+  # entries pinned by the root `@openclaw/fs-safe` in pnpm-lock.yaml.
+  fsSafeNativeVersion = "0.28.2";
+  fsSafeNativeArchives = {
+    "darwin-arm64" =
+      "sha512-cixGTQu9nZkX1AdnII4MZzoywINyH7/BG9Pix0AJoE22U7lak3VVEeGKrJ7G9/8Os3SYSvtzk6eipVqNcX087Q==";
+    "darwin-x64" =
+      "sha512-+eGmrPB0xysts7HrPDi62Fu6gi69uNLNhJLYOXl/iJQxE2U9ubZWixSaY5bjlXjVSTGQii3qUU7+iDaKPIARVw==";
+  };
+  seedFsSafeNativeArchives = lib.concatStrings (
+    lib.mapAttrsToList (
+      target: integrity:
+      let
+        archive = fetchurl {
+          url = "https://registry.npmjs.org/@openclaw/fs-safe-${target}/-/fs-safe-${target}-${fsSafeNativeVersion}.tgz";
+          hash = integrity;
+        };
+      in
+      ''
+        digest=$(printf '%s' ${lib.escapeShellArg integrity} | sha256sum | cut -d' ' -f1)
+        cp ${archive} .artifacts/worker-native-assets/${target}-${fsSafeNativeVersion}-$digest.tgz
+      ''
+    ) fsSafeNativeArchives
+  );
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "openclaw";
@@ -24,10 +53,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "openclaw";
     repo = "openclaw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+Bqk2u4hDiyqK1upJ96tc6Zu5dDNjIl/yhKtMB1XUZw=";
+    hash = "sha256-HEMhlf81qf1kRdKLrQV4xfETHe/QYNwO+yrNv7bXzbc=";
   };
 
-  pnpmDepsHash = "sha256-wOuGt0xrVC5MUJ2xn4erfkkl20TsMqIsjuLAMOSMAes=";
+  pnpmDepsHash = "sha256-wOsBXvH7iIDm6/ONdRCu66GL8sUdRPfm5W/nIsgTq8Y=";
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
@@ -68,6 +97,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     chmod -R u+w node_modules/rolldown node_modules/@rolldown/pluginutils \
       node_modules/.pnpm/node_modules/rolldown node_modules/.pnpm/node_modules/@rolldown/pluginutils
 
+    mkdir -p .artifacts/worker-native-assets
+    ${seedFsSafeNativeArchives}
+
     pnpm build
     pnpm ui:build
 
@@ -88,6 +120,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     rm -f $libdir/node_modules/.pnpm/node_modules/clawdbot \
       $libdir/node_modules/.pnpm/node_modules/moltbot \
+      $libdir/node_modules/.pnpm/node_modules/@openclaw/solid-lint \
+      $libdir/node_modules/.pnpm/node_modules/openclaw-inline-incident-example \
       $libdir/node_modules/.pnpm/node_modules/openclaw-control-ui \
       $libdir/node_modules/.pnpm/node_modules/@openclaw/example-ai-chat
 
