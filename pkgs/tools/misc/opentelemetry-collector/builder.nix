@@ -7,17 +7,17 @@ buildGoModule rec {
   pname = "ocb";
   # Also update `pkgs/tools/misc/opentelemetry-collector/releases.nix`
   # whenever this version changes.
-  version = "0.166.0";
+  version = "0.167.0";
 
   src = fetchFromGitHub {
     owner = "open-telemetry";
     repo = "opentelemetry-collector";
     rev = "cmd/builder/v${version}";
-    hash = "sha256-IKzDu8ZR1ss2ltTH6P02UQJoIwLSK15+LF6sTdoMHkY=";
+    hash = "sha256-n3sMRL0CCd3TkTaFZ1R5rjyOpAtF8ib9kC6dY0DvboE=";
   };
 
   sourceRoot = "${src.name}/cmd/builder";
-  vendorHash = "sha256-xPv0tM6WexmF/+JqPPlWBOJRhRxo0nE21xv/S4OZlm0=";
+  vendorHash = "sha256-nITlWZtI1dq+TSMhGQB2WFt3HXb6SVunwDLGbuXxQgY=";
 
   env.CGO_ENABLED = 0;
   ldflags = [
