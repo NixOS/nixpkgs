@@ -248,7 +248,23 @@ in
 
     services.dbus.packages = [ pkgs.wpa_supplicant ];
 
-    systemd.services = mapAttrs' (n: v: nameValuePair (serviceName n) (supplicantService n v)) cfg;
+    systemd.services =
+      mapAttrs' (n: v: nameValuePair (serviceName n) (supplicantService n v)) cfg
+      // optionalAttrs (cfg ? WLAN || cfg ? LAN) {
+        # udev only says "add" when an interface appears. Say it again after a
+        # rebuild, or the ones that are already up wait for a reboot.
+        supplicant-udev-trigger = {
+          description = "Supplicant trigger for existing interfaces";
+          wantedBy = [ "multi-user.target" ];
+          after = [ "systemd-udevd.service" ];
+          restartTriggers = attrNames cfg;
+          serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+            ExecStart = "${config.systemd.package}/bin/udevadm trigger --action=add --subsystem-match=net --attr-match=type=1";
+          };
+        };
+      };
 
     services.udev.packages = [
       (pkgs.writeTextFile {
