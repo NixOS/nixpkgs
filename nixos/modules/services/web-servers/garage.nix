@@ -17,7 +17,6 @@ in
     doc = ./garage.md;
     maintainers = with lib.maintainers; [
       mjm
-      cything
     ];
   };
 
