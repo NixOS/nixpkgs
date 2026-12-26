@@ -39,14 +39,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "keras";
-  version = "3.16.0";
+  version = "3.16.0.dev0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "keras-team";
     repo = "keras";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-63coSP3vDiqqhKabsgpA1BkiyApVulqUuouRwkRj0ew=";
+    hash = "sha256-Psgi+JM1/PWtBn9xIzklr53xhXEPf+XZF/2O2qGYR8A=";
   };
 
   build-system = [
