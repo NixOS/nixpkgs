@@ -12,6 +12,7 @@
   huggingface-hub,
   multiprocess,
   numpy,
+  packaging,
   pandas,
   pyarrow,
   pyyaml,
@@ -20,14 +21,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "datasets";
-  version = "5.1.0";
+  version = "5.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "datasets";
     tag = finalAttrs.version;
-    hash = "sha256-lQL9DeEU5FdPQESO7kwsV9zl8UHwweFKeFhp1587EYc=";
+    hash = "sha256-Qv6pFttmxfpgAfZky+dAjpZgHZLr1n1ySdrWEQnVqgM=";
   };
 
   build-system = [
@@ -41,13 +42,13 @@ buildPythonPackage (finalAttrs: {
     huggingface-hub
     multiprocess
     numpy
+    packaging
     pandas
     pyarrow
     pyyaml
     tqdm
     xxhash
-  ]
-  ++ fsspec.optional-dependencies.http;
+  ];
 
   # Tests require pervasive internet access
   doCheck = false;

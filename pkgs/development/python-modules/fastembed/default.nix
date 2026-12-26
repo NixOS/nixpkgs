@@ -17,7 +17,7 @@
   pystemmer,
   requests,
   snowballstemmer,
-  tokenizers,
+  tokenizers_0,
   tqdm,
 }:
 
@@ -46,7 +46,7 @@ buildPythonPackage rec {
     pystemmer
     requests
     snowballstemmer
-    tokenizers
+    tokenizers_0
     tqdm
   ];
 

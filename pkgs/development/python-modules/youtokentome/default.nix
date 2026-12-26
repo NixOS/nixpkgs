@@ -6,7 +6,6 @@
   fetchFromGitHub,
   setuptools,
   tabulate,
-  tokenizers,
 }:
 
 buildPythonPackage (finalAttrs: {

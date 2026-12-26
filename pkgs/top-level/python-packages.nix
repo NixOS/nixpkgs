@@ -21413,6 +21413,8 @@ self: super: with self; {
 
   tokenizers = callPackage ../development/python-modules/tokenizers { };
 
+  tokenizers_0 = callPackage ../development/python-modules/tokenizers/0.nix { };
+
   tokenlib = callPackage ../development/python-modules/tokenlib { };
 
   tokenspeed-mla = callPackage ../development/python-modules/tokenspeed-mla { };
@@ -21631,6 +21633,16 @@ self: super: with self; {
   transformers = callPackage ../development/python-modules/transformers { };
 
   transformers_4 = callPackage ../development/python-modules/transformers/4.nix { };
+
+  transformers_5_25 =
+    (callPackage ../development/python-modules/transformers { }).overridePythonAttrs
+      (old: {
+        version = "5.25.1";
+        src = old.src.override {
+          tag = "v5.25.1";
+          hash = "sha256-arHzccvHQAN5FPbRpciOTen26r4fDX9Y7UQr8MdeHFw=";
+        };
+      });
 
   transforms3d = callPackage ../development/python-modules/transforms3d { };
 

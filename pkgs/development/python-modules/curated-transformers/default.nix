@@ -6,7 +6,7 @@
   fetchFromGitHub,
   huggingface-hub,
   setuptools,
-  tokenizers,
+  tokenizers_0,
   torch,
 }:
 
@@ -28,7 +28,7 @@ buildPythonPackage rec {
     catalogue
     curated-tokenizers
     huggingface-hub
-    tokenizers
+    tokenizers_0
     torch
   ];
 

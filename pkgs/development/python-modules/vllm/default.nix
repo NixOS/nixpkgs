@@ -82,12 +82,14 @@
   ray,
   sentencepiece,
   setproctitle,
+  six,
   tiktoken,
-  tokenizers,
+  tokenizers_0,
   torch,
   torchaudio,
   torchvision,
-  transformers,
+  # vLLM 0.35 requires transformers>=5.16.1,<5.26
+  transformers_5_25,
   uvicorn,
   xgrammar,
   # linux-only
@@ -640,7 +642,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     blake3
     cachetools
     cbor2
-    compressed-tensors
+    (compressed-tensors.override { transformers = transformers_5_25; })
     depyf
     einops
     fastapi
@@ -665,7 +667,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     opentelemetry-exporter-otlp
     opentelemetry-sdk
     opentelemetry-semantic-conventions-ai
-    outlines
+    (outlines.override { transformers = transformers_5_25; })
     pandas
     partial-json-parser
     prometheus-fastapi-instrumentator
@@ -680,16 +682,17 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     ray
     sentencepiece
     setproctitle
+    six
     tiktoken
-    tokenizers
+    tokenizers_0
     torch
     # vLLM needs Torch's compiler to be present in order to use torch.compile
     torch.stdenv.cc
     torchaudio
     torchvision
-    transformers
+    transformers_5_25
     uvicorn
-    xgrammar
+    (xgrammar.override { transformers = transformers_5_25; })
   ]
   ++ uvicorn.optional-dependencies.standard
   ++ aioprometheus.optional-dependencies.starlette

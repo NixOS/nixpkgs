@@ -2,14 +2,18 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  pkg-config,
   rustPlatform,
+  aws-lc,
 
   # dependencies
   huggingface-hub,
   packaging,
   pyyaml,
-  sigstore,
   tomlkit,
+
+  # optional-dependencies
+  sigstore,
 
   # tests
   addBinToPathHook,
@@ -23,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kernels";
-  version = "0.17.2";
+  version = "0.19.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "kernels";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tFWUlPbk+UCJSX/FmIsqLdCP3q/WofItwPs0q7KdJbM=";
+    hash = "sha256-gIRnq2hT0tBBJcuhiKJmnB8a1yxiEXaQQLvyl0m7nwg=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/kernels";
@@ -44,7 +48,7 @@ buildPythonPackage (finalAttrs: {
       sourceRoot
       cargoRoot
       ;
-    hash = "sha256-TqMyo4/QRioIDwfHhS+r5SnjIOV2rKu2yL7YDgK4BUY=";
+    hash = "sha256-PzdAs5p9gnD8Sd2npCehdkSrV1tSlrlck72zFedQTTU=";
   };
 
   env = {
@@ -52,17 +56,25 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
+  ];
+
+  buildInputs = [
+    aws-lc
   ];
 
   dependencies = [
     huggingface-hub
     packaging
     pyyaml
-    sigstore
     tomlkit
   ];
+
+  optional-dependencies = {
+    sigstore = [ sigstore ];
+  };
 
   pythonImportsCheck = [ "kernels" ];
 
@@ -73,6 +85,7 @@ buildPythonPackage (finalAttrs: {
     mktestdocs
     pytest-benchmark
     pytestCheckHook
+    sigstore
     torch
     writableTmpDirAsHomeHook
   ];
@@ -107,9 +120,7 @@ buildPythonPackage (finalAttrs: {
     "test_hub_resolver_no_matching_variant"
     "test_hub_resolver_resolves_remote_kernel"
     "test_hub_resolver_resolves_revision_to_commit"
-    "test_hub_resolver_revision_passthrough"
     "test_illegal_dep"
-    "test_info_hub"
     "test_install_kernel_offline_avoids_network"
     "test_install_kernel_offline_with_revision"
     "test_install_kernel_offline_with_version"

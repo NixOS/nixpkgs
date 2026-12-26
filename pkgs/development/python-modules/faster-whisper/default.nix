@@ -12,7 +12,7 @@
   ctranslate2,
   huggingface-hub,
   onnxruntime,
-  tokenizers,
+  tokenizers_0,
 
   # tests
   pytestCheckHook,
@@ -51,7 +51,7 @@ buildPythonPackage rec {
     ctranslate2
     huggingface-hub
     onnxruntime
-    tokenizers
+    tokenizers_0
   ];
 
   pythonImportsCheck = [ "faster_whisper" ];

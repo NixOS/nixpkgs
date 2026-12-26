@@ -39,7 +39,7 @@ python3Packages.buildPythonApplication {
       loguru
       sse-starlette
       packaging
-      tokenizers
+      tokenizers_0
       numpy
       aiofiles
       aiohttp

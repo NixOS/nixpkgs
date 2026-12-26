@@ -57,7 +57,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       pydantic-settings
       python-multipart
       rich
-      tokenizers
+      tokenizers_0
       uvicorn
       rapidocr
 

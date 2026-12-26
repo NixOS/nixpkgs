@@ -50,7 +50,7 @@ let
       simpleeval
       spandrel
       sqlalchemy
-      tokenizers
+      tokenizers_0
       torch
       torchsde
       torchvision

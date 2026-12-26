@@ -15,7 +15,7 @@
   pyyaml,
   regex,
   requests,
-  tokenizers,
+  tokenizers_0,
   safetensors,
   tqdm,
 
@@ -79,12 +79,16 @@ buildPythonPackage (finalAttrs: {
     pyyaml
     regex
     requests
-    tokenizers
+    tokenizers_0
     safetensors
     tqdm
   ];
 
-  pythonRelaxDeps = [ "huggingface-hub" ];
+  # The legacy 0.x package tracks the latest 0.x release, beyond upstream's <=0.23.0 bound.
+  pythonRelaxDeps = [
+    "huggingface-hub"
+    "tokenizers"
+  ];
 
   optional-dependencies =
     let
@@ -140,7 +144,7 @@ buildPythonPackage (finalAttrs: {
       hf_xet = [
         hf-xet
       ];
-      tokenizers = [ tokenizers ];
+      tokenizers = [ tokenizers_0 ];
       ftfy = [ ftfy ];
       onnxruntime = [
         onnxruntime

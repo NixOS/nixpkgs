@@ -80,7 +80,7 @@
   soundfile,
   sqlalchemy,
   tiktoken,
-  tokenizers,
+  tokenizers_0,
   tomlkit,
   typing-extensions,
   tzdata,
@@ -158,7 +158,7 @@ buildPythonPackage (finalAttrs: {
     python-dotenv
     pyyaml
     tiktoken
-    tokenizers
+    tokenizers_0
     typing-extensions
   ]
   ++ httpx.optional-dependencies.http2;
