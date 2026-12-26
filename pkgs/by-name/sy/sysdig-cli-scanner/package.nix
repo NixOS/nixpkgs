@@ -17,6 +17,13 @@ let
       fi
     done
 
+    # Subcommands such as `mcp` must be the first argument, so --dbpath goes after them
+    if [ "''${1:-}" = "mcp" ]; then
+      shift
+      exec @out@/libexec/sysdig-cli-scanner-unwrapped mcp \
+        --dbpath="$HOME/.cache/sysdig-cli-scanner/" "$@"
+    fi
+
     # --dbpath argument is needed for vulnerability scanning mode, otherwise it tries to download
     # the vulnerability database in the same path as the binary, which is read-only in the case of the
     # nix store
