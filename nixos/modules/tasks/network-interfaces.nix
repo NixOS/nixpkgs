@@ -1800,9 +1800,11 @@ in
       # networkmanager falls back to "/proc/sys/net/ipv6/conf/default/use_tempaddr"
       "net.ipv6.conf.default.use_tempaddr" = tempaddrValues.${cfg.tempAddresses}.sysctl;
     }
+    # At boot, systemd-sysctl usually runs before the interface exists. The "-"
+    # prefix keeps the expected write failures from being logged as warnings.
     // listToAttrs (
       forEach interfaces (
-        i: nameValuePair "net.ipv4.conf.${replaceStrings [ "." ] [ "/" ] i.name}.proxy_arp" i.proxyARP
+        i: nameValuePair "-net.ipv4.conf.${replaceStrings [ "." ] [ "/" ] i.name}.proxy_arp" i.proxyARP
       )
     )
     // listToAttrs (
@@ -1812,7 +1814,7 @@ in
           opt = i.tempAddress;
           val = tempaddrValues.${opt}.sysctl;
         in
-        nameValuePair "net.ipv6.conf.${replaceStrings [ "." ] [ "/" ] i.name}.use_tempaddr" val
+        nameValuePair "-net.ipv6.conf.${replaceStrings [ "." ] [ "/" ] i.name}.use_tempaddr" val
       )
     );
 
