@@ -10,8 +10,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     publisher = "ms-azuretools";
     name = "vscode-bicep";
-    version = "0.48.1";
-    hash = "sha256-KIYjAP4Qc5q6XCiVrDZxPcufwBmVmMfX9kiJ2nYAIBo=";
+    version = "0.50.24";
+    hash = "sha256-Yn3qdB/U6g15o9r415+17tAYfCTMjQ6pHHu2J2/Dm+M=";
   };
 
   buildInputs = [
