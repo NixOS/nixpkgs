@@ -1,9 +1,13 @@
 {
   lib,
   symlinkJoin,
-  makeWrapper,
+  makeBinaryWrapper,
   lilypond,
   openlilylib-fonts,
+  makeFontsConf,
+  stdenvNoCC,
+  extraFonts ? [ ],
+  extraWrapperArgs ? [ ],
 }:
 
 lib.appendToName "with-fonts" (symlinkJoin {
@@ -20,13 +24,25 @@ lib.appendToName "with-fonts" (symlinkJoin {
   # relevant for lilypond-unstable-with-fonts
   ++ (openlilylib-fonts.override { inherit lilypond; }).all;
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [ makeBinaryWrapper ];
 
-  postBuild = ''
-    for p in $out/bin/*; do
-      wrapProgram "$p" --set LILYPOND_DATADIR "$out/share/lilypond/${lilypond.version}"
-    done
+  postBuild =
+    let
+      wrapperArgs = toString (
+        [
+          "--set LILYPOND_DATADIR $out/share/lilypond/${lilypond.version}"
+        ]
+        ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
+          "--set FONTCONFIG_FILE ${makeFontsConf { fontDirectories = extraFonts; }}"
+        ]
+        ++ extraWrapperArgs
+      );
+    in
+    ''
+      for p in $out/bin/*; do
+        wrapProgram "$p" ${wrapperArgs}
+      done
 
-    ln -s ${lilypond.man} $man
-  '';
+      ln -s ${lilypond.man} $man
+    '';
 })
