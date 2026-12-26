@@ -178,7 +178,7 @@ in
       "C /run/cockpit/inactive.motd 0640 root root - ${cfg.package}/share/cockpit/motd/inactive.motd"
       "f /run/cockpit/active.motd   0640 root root -"
       "L+ /run/cockpit/motd - - - - inactive.motd"
-      "d /etc/cockpit/ws-certs.d 0600 root root 0"
+      "d /etc/cockpit/ws-certs.d 0600 root root -"
     ];
 
     services.cockpit.allowed-origins = [
