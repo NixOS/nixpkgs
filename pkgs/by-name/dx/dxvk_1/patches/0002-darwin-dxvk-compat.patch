@@ -1,11 +1,11 @@
 diff --git a/src/d3d11/d3d11_device.cpp b/src/d3d11/d3d11_device.cpp
-index 09f3559a..215787f9 100644
+index 3dcad9baf8..12d88e04a3 100644
 --- a/src/d3d11/d3d11_device.cpp
 +++ b/src/d3d11/d3d11_device.cpp
-@@ -801,8 +801,12 @@ namespace dxvk {
+@@ -802,8 +802,12 @@
      InitReturnPtr(ppGeometryShader);
      D3D11CommonShader module;
-
+ 
 -    if (!m_dxvkDevice->features().extTransformFeedback.transformFeedback)
 -      return DXGI_ERROR_INVALID_CALL;
 +    if (!m_dxvkDevice->features().extTransformFeedback.transformFeedback) {
@@ -14,19 +14,25 @@ index 09f3559a..215787f9 100644
 +                 "\n  Transform feedback not supported by device");
 +        return S_OK;
 +    }
-
+ 
      // Zero-init some counterss so that we can increment
      // them while walking over the stream output entries
-@@ -1920,7 +1924,7 @@ namespace dxvk {
+@@ -1930,7 +1934,7 @@
      DxvkDeviceFeatures supported = adapter->features();
      DxvkDeviceFeatures enabled   = {};
-
+ 
 -    enabled.core.features.geometryShader                          = VK_TRUE;
 +    enabled.core.features.geometryShader                          = supported.core.features.geometryShader;
      enabled.core.features.robustBufferAccess                      = VK_TRUE;
      enabled.core.features.shaderStorageImageWriteWithoutFormat    = VK_TRUE;
      enabled.core.features.depthBounds                             = supported.core.features.depthBounds;
-@@ -1951,7 +1955,7 @@ namespace dxvk {
+@@ -1958,12 +1962,12 @@
+     if (featureLevel >= D3D_FEATURE_LEVEL_9_1) {
+       enabled.core.features.depthClamp                            = VK_TRUE;
+       enabled.core.features.depthBiasClamp                        = VK_TRUE;
+-      enabled.core.features.fillModeNonSolid                      = VK_TRUE;
++      enabled.core.features.fillModeNonSolid                      = supported.core.features.fillModeNonSolid;
+       enabled.core.features.pipelineStatisticsQuery               = supported.core.features.pipelineStatisticsQuery;
        enabled.core.features.sampleRateShading                     = VK_TRUE;
        enabled.core.features.samplerAnisotropy                     = supported.core.features.samplerAnisotropy;
        enabled.core.features.shaderClipDistance                    = VK_TRUE;
@@ -35,7 +41,7 @@ index 09f3559a..215787f9 100644
        enabled.core.features.textureCompressionBC                  = VK_TRUE;
        enabled.extDepthClipEnable.depthClipEnable                  = supported.extDepthClipEnable.depthClipEnable;
        enabled.extHostQueryReset.hostQueryReset                    = VK_TRUE;
-@@ -1971,8 +1975,8 @@ namespace dxvk {
+@@ -1983,8 +1987,8 @@
        enabled.core.features.logicOp                               = supported.core.features.logicOp;
        enabled.core.features.shaderImageGatherExtended             = VK_TRUE;
        enabled.core.features.variableMultisampleRate               = supported.core.features.variableMultisampleRate;
@@ -44,5 +50,14 @@ index 09f3559a..215787f9 100644
 +      enabled.extTransformFeedback.transformFeedback              = supported.extTransformFeedback.transformFeedback;
 +      enabled.extTransformFeedback.geometryStreams                = supported.extTransformFeedback.geometryStreams;
      }
-
+     
      if (featureLevel >= D3D_FEATURE_LEVEL_10_1) {
+@@ -1999,7 +2003,7 @@
+       enabled.core.features.shaderFloat64                         = supported.core.features.shaderFloat64;
+       enabled.core.features.shaderInt64                           = supported.core.features.shaderInt64;
+       enabled.core.features.shaderStorageImageReadWithoutFormat   = supported.core.features.shaderStorageImageReadWithoutFormat;
+-      enabled.core.features.tessellationShader                    = VK_TRUE;
++      enabled.core.features.tessellationShader                    = supported.core.features.tessellationShader;
+     }
+     
+     if (featureLevel >= D3D_FEATURE_LEVEL_11_1) {
