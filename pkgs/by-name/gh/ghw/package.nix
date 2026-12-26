@@ -6,17 +6,19 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "ghw";
-  version = "0.23.0";
+  version = "0.27.0";
 
   src = fetchFromGitHub {
     owner = "jaypipes";
     repo = "ghw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-olMKS+Bb+YK43I23zvxCp9XFkknwvqXorrYVlVomL+o=";
+    hash = "sha256-zGlXYiH7aKz8ECCMejuEGaByVesX3UK0zKBXSUkN9sk=";
   };
-  vendorHash = "sha256-REgtByhTlYQ3XyYleWAcrCymIWtWmltjx21tr2mtF7k=";
 
-  subPackages = [ "cmd/..." ];
+  proxyVendor = true;
+  vendorHash = "sha256-N8AUTt4GXphxr3NHUZpS1sf6CVHH1UXADJbwwS736oc=";
+
+  subPackages = [ "cmd/ghwc" ];
   doCheck = false; # wants to read from /sys and other places not allowed
 
   passthru.updateScript = nix-update-script { };
