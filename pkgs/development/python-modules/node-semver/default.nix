@@ -7,14 +7,14 @@
 
 buildPythonPackage rec {
   pname = "node-semver";
-  version = "0.9.1";
+  version = "0.9.2";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "podhmo";
     repo = "python-node-semver";
     tag = version;
-    hash = "sha256-akeFBF0za4DjcYfR4/M06D5M19o+4xqfyuG74FPSDBU=";
+    hash = "sha256-Z7UU3UgoO1I7CWrbE9xfkOktYE2urDUmsInBz6cVyLk=";
   };
 
   nativeCheckInputs = [ pytestCheckHook ];
