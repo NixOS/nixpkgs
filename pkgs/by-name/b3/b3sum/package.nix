@@ -7,14 +7,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "b3sum";
-  version = "1.8.7";
+  version = "1.8.9";
 
   src = fetchCrate {
     inherit (finalAttrs) version pname;
-    hash = "sha256-ZShgvrxccsaLXKl0wMF5GfpRzjlBi/ideUQSW+nQg5k=";
+    hash = "sha256-C3fMCw01Eqvks1jBv0g+MuGXFN2enkVnTj+SXdU3RiA=";
   };
 
-  cargoHash = "sha256-aPFihFEmGDkAAd5fLcHQ0elpOR+KOmhZi28QxR7aQ8Q=";
+  cargoHash = "sha256-GBQJ0FASi7gMk0TasN9DCRFZgWulF0oAy3s8xIRNPSs=";
 
   nativeInstallCheckInputs = [
     versionCheckHook
