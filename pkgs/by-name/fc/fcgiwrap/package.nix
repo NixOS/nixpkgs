@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcgiwrap";
-  version = "1.1.0";
+  version = "1.1.1";
 
   src = fetchFromGitHub {
     owner = "gnosek";
     repo = "fcgiwrap";
     rev = finalAttrs.version;
-    hash = "sha256-znAsZk+aB2XO2NK8Mjc+DLwykYKHolnVQPErlaAx3Oc=";
+    hash = "sha256-KSM4WcYh8oo8UpEE2QsR1Mo2Z4L0ev//GGd2tsIMd9g=";
   };
 
   env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-fallthrough";
