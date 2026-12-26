@@ -2,8 +2,10 @@
   lib,
   stdenv,
   apple-sdk_26,
+  darwin,
   darwinMinVersionHook,
   cacert,
+  callPackage,
   fetchFromGitHub,
   pdfjs,
   chromium-hsts-preload-list,
@@ -17,24 +19,25 @@
   angle, # libEGL
   brotli,
   cpptrace,
+  dbus,
+  elfutils,
   glib,
   glslang,
   harfbuzz,
   libdrm,
   libGL,
   libjpeg_turbo,
-  libpng,
   libpsl,
-  libxml2,
   libedit,
   libpulseaudio,
+  libva,
   libwebp,
+  libyuv,
   mimalloc,
   openssl,
-  perl,
   python3,
+  pipewire,
   qt6Packages,
-  woff2,
   wuffs,
   cargo,
   fast-float,
@@ -42,15 +45,11 @@
   fontconfig,
   rustPlatform,
   rustc,
-  rcodesign,
   makeWrapper,
   simdutf,
   skia,
   nixosTests,
-  unstableGitUpdater,
-  _experimental-update-script-combinators,
-  common-updater-scripts,
-  libtommath,
+  nix-update-script,
   sdl3,
   icu78,
   simdjson,
@@ -62,58 +61,76 @@
   zmij,
 }:
 
+let
+  llvmLibcHeaders = callPackage ./llvm-libc-headers.nix { };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ladybird";
-  version = "0-unstable-2026-11-01";
+  version = "2026.51.2";
 
   src = fetchFromGitHub {
     owner = "LadybirdBrowser";
     repo = "ladybird";
-    rev = "7ec8a4e31c2690dbede396ca5abee52c5050d895";
-    hash = "sha256-DMmHl2bV4aucB8BU9K3IHC/0ecF+JTyQpeqGj6aGWnw=";
+    tag = finalAttrs.version;
+    hash = "sha256-OFtNmkiUWCUa8Kaqp8zrjJGU4IXoEevhOw8EABirjkQ=";
+    nativeBuildInputs = [ gitMinimal ];
+    # Keep the commit shown in About Ladybird when building from an archive.
+    postFetch = ''
+      gzip -dc "$renamed" | {
+        git get-tar-commit-id > "$out/REVISION" || exit 1
+        cat > /dev/null
+      }
+    '';
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-o4MoxCSyhKp8jtkyTnTgue0JvVbBqGQshb9+UvppICg=";
+    hash = "sha256-DzmkMwYNeZ8KUkL4DN6BF22PyLUsczhOOKZ8xmRo7yM=";
   };
 
-  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-    # https://github.com/LadybirdBrowser/ladybird/issues/11891
-    ./darwin-build.patch
-  ];
+  patches =
+    lib.optionals stdenv.hostPlatform.isLinux [
+      # https://github.com/LadybirdBrowser/ladybird/issues/15448
+      ./patches/linux-native-egl.patch
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      # https://github.com/LadybirdBrowser/ladybird/issues/11891
+      ./patches/darwin-build.patch
+    ];
 
   postPatch = ''
-    sed -i '/iconutil/d' UI/CMakeLists.txt
-
     # https://github.com/LadybirdBrowser/ladybird/pull/12751
     # New Rust releases can deprecate APIs used by this snapshot.
     substituteInPlace Meta/CMake/rust_crate.cmake \
       --replace-fail 'set(RUSTC_TARGET_FLAGS -Dwarnings ' 'set(RUSTC_TARGET_FLAGS '
 
-    # Upstream suffixes its reduced FFmpeg build to coexist with system FFmpeg.
-    # Use nixpkgs' FFmpeg, which already provides the additional decoders.
+    # Use nixpkgs' FFmpeg without the suffix used by Ladybird's bundled copy.
     substituteInPlace Meta/CMake/check_for_dependencies.cmake \
       --replace-fail libavcodec-ladybird libavcodec \
       --replace-fail libavutil-ladybird libavutil \
       --replace-fail libswresample-ladybird libswresample
 
-    perl -0pi -e \
-      's/find_package\(ICU 78\.[0-9]+ EXACT REQUIRED COMPONENTS data i18n uc\)/find_package(ICU ${icu78.version} EXACT REQUIRED COMPONENTS data i18n uc)/ or die "ICU dependency not found\n"' \
-      Meta/CMake/check_for_dependencies.cmake
-
     # Install the same PDF viewer assets and integration patch as the vcpkg build.
     cp -r ${pdfjs}/share/pdf.js pdfjs
     chmod -R u+w pdfjs
     patch -d pdfjs -p1 < Meta/CMake/vcpkg/overlay-ports/pdfjs/0001-ladybird-embed.patch
-    substituteInPlace UI/cmake/ResourceFiles.cmake \
-      --replace-fail 'if (NOT "''${VCPKG_INSTALLED_DIR}" STREQUAL "" AND NOT "''${VCPKG_TARGET_TRIPLET}" STREQUAL "")' 'if (TRUE)' \
-      --replace-fail '"''${VCPKG_INSTALLED_DIR}/''${VCPKG_TARGET_TRIPLET}/share/pdfjs"' '"''${LADYBIRD_SOURCE_DIR}/pdfjs"'
 
     # Don't set absolute paths in RPATH
     substituteInPlace Meta/CMake/lagom_install_options.cmake \
       --replace-fail "\''${CMAKE_INSTALL_BINDIR}" "bin" \
       --replace-fail "\''${CMAKE_INSTALL_LIBDIR}" "lib"
+  ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    # FFmpeg is opened with dlopen, so Nix's RPATH shrinker drops its directories.
+    substituteInPlace Libraries/LibMediaCodecs/CMakeLists.txt \
+      --replace-fail "\''${LADYBIRD_BUNDLED_AVCODEC_SONAME}" '$<TARGET_FILE:BundledFFmpeg::AVCODEC>' \
+      --replace-fail "\''${LADYBIRD_BUNDLED_LIBSWRESAMPLE_SONAME}" '$<TARGET_FILE:BundledFFmpeg::LIBSWRESAMPLE>'
+
+    substituteInPlace Services/Compositor/main.cpp Services/VideoDecoderServer/main.cpp \
+      --replace-fail '@NIX_NATIVE_EGL@' '${lib.getLib libGL}/lib/libEGL.so.1'
+    substituteInPlace Libraries/LibSandbox/GpuDriverPaths.cpp \
+      --replace-fail '@NIX_DRIVER_LINK@' '${libGL.driverLink}' \
+      --replace-fail '@NIX_STORE_DIR@' '${builtins.storeDir}'
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace Services/RequestServer/main.cpp \
@@ -121,6 +138,9 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   preConfigure = ''
+    # Use upstream's PDF.js discovery with our patched distribution.
+    cmakeFlagsArray+=("-DPDFJS_DIR=$PWD/pdfjs")
+
     # HSTS preload data is the only remaining downloaded data cache.
     mkdir -p build/Caches
     cmakeFlagsArray+=("-DLADYBIRD_CACHE_DIR=$PWD/build/Caches")
@@ -131,12 +151,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
   __structuredAttrs = true;
+
   nativeBuildInputs = [
     cargo
     cmake
     gitMinimal
     ninja
-    perl
     pkg-config
     python3
     rustPlatform.cargoSetupHook
@@ -147,7 +167,14 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     makeWrapper
     libicns
-    rcodesign
+    darwin.sigtool
+  ];
+
+  # Ladybird's packaged FFmpeg also supplies the H.264 and HEVC hardware decoders.
+  qtWrapperArgs = lib.optionals stdenv.hostPlatform.isLinux [
+    "--set-default"
+    "LADYBIRD_SYSTEM_FFMPEG_LIBAVCODEC"
+    "${lib.getLib ffmpeg}/lib/libavcodec.so"
   ];
 
   buildInputs = [
@@ -162,13 +189,12 @@ stdenv.mkDerivation (finalAttrs: {
     angle # libEGL
     libGL
     libjpeg_turbo
-    libpng
     libpsl
-    libtommath
-    libxml2
     libedit
     libwebp
-    (mimalloc.overrideAttrs {
+    libyuv
+    llvmLibcHeaders
+    (mimalloc.overrideAttrs (prev: {
       # Ladybird uses heap APIs removed in mimalloc 3.
       version = "2.2.7";
       src = fetchFromGitHub {
@@ -177,7 +203,9 @@ stdenv.mkDerivation (finalAttrs: {
         tag = "v2.2.7";
         hash = "sha256-z9qMOTcGkURblZChXDGfQ58hrql52lG6EE1NQmxxuj0=";
       };
-    })
+      # Upstream disables block padding to avoid inflating allocation size classes.
+      cmakeFlags = prev.cmakeFlags ++ [ (lib.cmakeBool "MI_NO_PADDING" true) ];
+    }))
     openssl
     qt6Packages.qtbase
     sdl3
@@ -198,7 +226,6 @@ stdenv.mkDerivation (finalAttrs: {
         '';
     }))
     wuffs
-    woff2
     icu78
     simdjson
     sqlite
@@ -206,10 +233,15 @@ stdenv.mkDerivation (finalAttrs: {
     zmij
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
-    libpulseaudio.dev
+    dbus
+    elfutils
+    libpulseaudio
+    libva
     glib
     libdrm
+    pipewire
     qt6Packages.qtpositioning
+    qt6Packages.qtsvg
     qt6Packages.qtwayland
     vulkan-headers
     vulkan-loader
@@ -221,68 +253,66 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   cmakeFlags = [
-    # Takes an enormous amount of resources, even with mold
-    (lib.cmakeBool "ENABLE_LTO_FOR_RELEASE" false)
     # Disable network operations
     "-DENABLE_NETWORK_DOWNLOADS=OFF"
+    # Nix manages updates. This also disables Sparkle on macOS.
+    (lib.cmakeBool "LADYBIRD_ENABLE_UPDATE_CHECK" false)
+    (lib.cmakeFeature "LADYBIRD_VERSION" finalAttrs.version)
     # Ladybird requires icu 78, but without this flag the default icu
     # from other dependencies gets picked up instead.
     (lib.cmakeFeature "ICU_ROOT" (toString icu78.dev))
     # Upstream defaults to -Ctarget-cpu=native for Rust, which cc-wrapper
     # cannot strip; target a portable baseline instead.
-    (lib.cmakeBool "ENABLE_CI_BASELINE_CPU" true)
+    (lib.cmakeBool "LADYBIRD_BASELINE_CPU_TARGET" true)
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     "-DCMAKE_INSTALL_LIBEXECDIR=libexec"
   ];
 
-  # ld: [...]/OESVertexArrayObject.cpp.o: undefined reference to symbol 'glIsVertexArrayOES'
-  # ld: [...]/libGL.so.1: error adding symbols: DSO missing from command line
-  # https://github.com/LadybirdBrowser/ladybird/issues/371#issuecomment-2616415434
-  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLinux "-lGL " + "-lfontconfig";
+  # WebDriver depends on the browser and its helpers, but skips the standalone utilities.
+  ninjaFlags = [ "WebDriver" ];
+
+  installPhase = ''
+    runHook preInstall
+
+    cmake --install . --component ladybird_Runtime
+    ${lib.optionalString stdenv.hostPlatform.isLinux "cmake --install . --component ladybird_Freedesktop"}
+
+    runHook postInstall
+  '';
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
     mkdir -p $out/Applications $out/bin
     mv $out/bundle/Ladybird.app $out/Applications
-    png2icns "$out/Applications/Ladybird.app/Contents/Resources/app_icon.icns" \
-      ${finalAttrs.src}/UI/Icons/macos/app_icon.iconset/icon_{16x16,32x32,128x128,256x256,512x512,512x512@2x}.png
-    makeWrapper "$out/Applications/Ladybird.app/Contents/MacOS/Ladybird" "$out/bin/Ladybird"
+    # CMake installs the shared libraries after assembling the app bundle.
+    mv "$out/lib" "$out/Applications/Ladybird.app/Contents/lib"
+    makeWrapper "$out/Applications/Ladybird.app/Contents/MacOS/ladybird" "$out/bin/ladybird"
   '';
 
-  # Sign the complete bundle after stripping and other fixups, preserving entitlements.
+  # Restore per-process entitlements after stripping and other fixups, then seal the bundle.
   postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    rcodesign sign \
-      --entitlements-xml-file ${finalAttrs.src}/Meta/Entitlements.plist \
+    for entitlements in Services/*/*.entitlements; do
+      case "$entitlements" in
+        *.release.entitlements) continue ;;
+      esac
+      helper=$(basename "$entitlements" .entitlements)
+      codesign --force --sign - --options runtime --entitlements "$entitlements" \
+        "$out/Applications/Ladybird.app/Contents/MacOS/$helper"
+    done
+    codesign --force --sign - --entitlements UI/ladybird.entitlements \
+      "$out/Applications/Ladybird.app/Contents/MacOS/ladybird"
+    codesign --force --sign - --preserve-metadata=entitlements,flags \
       "$out/Applications/Ladybird.app"
   '';
 
-  # Only Ladybird and WebContent need wrapped, if Qt is enabled.
-  # On linux we end up wrapping some non-Qt apps, like headless-browser.
+  # The macOS bundle has its own launcher above.
   dontWrapQtApps = stdenv.hostPlatform.isDarwin;
 
-  passthru.tests = {
+  passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
     nixosTest = nixosTests.ladybird;
   };
 
-  passthru.updateScript =
-    let
-      updateSource = unstableGitUpdater {
-        hardcodeZeroVersion = true;
-      };
-
-      updateCargoDeps = {
-        command = [
-          (lib.getExe' common-updater-scripts "update-source-version")
-          "ladybird"
-          "--ignore-same-version"
-          "--source-key=cargoDeps.vendorStaging"
-        ];
-      };
-    in
-    _experimental-update-script-combinators.sequence [
-      updateSource
-      updateCargoDeps
-    ];
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Browser using the SerenityOS LibWeb engine with a Qt GUI";
@@ -298,6 +328,6 @@ stdenv.mkDerivation (finalAttrs: {
       "aarch64-linux"
       "aarch64-darwin"
     ];
-    mainProgram = "Ladybird";
+    mainProgram = "ladybird";
   };
 })
