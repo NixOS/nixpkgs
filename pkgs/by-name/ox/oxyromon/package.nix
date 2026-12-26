@@ -23,7 +23,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "oxyromon";
-  version = "0.25.0";
+  version = "0.26.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "alucryd";
     repo = "oxyromon";
     tag = finalAttrs.version;
-    hash = "sha256-sxNtfaj6cZsxkKbeZoBL1hU0GZCPToODZNN+XjUhQtI=";
+    hash = "sha256-IQPCVds99GvNtlTSnDdxdTzy2jBoaEN8oV4eH50GXvE=";
   };
 
   nativeBuildInputs = [
@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     zstd
   ];
 
-  cargoHash = "sha256-cSWsJUP2Zw0bS77+5//XxtpO+e0SIO+k266C53BBXJU=";
+  cargoHash = "sha256-HMwNKe5qvAJH1/QTxwBOmLkuDglZNKxl1mYKN5K9vAI=";
 
   # Requires internet access
   doCheck = false;
