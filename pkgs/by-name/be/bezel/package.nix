@@ -11,17 +11,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bezel";
-  version = "1.0.0";
+  version = "1.3.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Indra55";
     repo = "bezel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6pItHoEZCJi7Zo89HGzLNqNX+JzM69xBaZbuB3vrPDI=";
+    hash = "sha256-BZzApm1hYUggApIvyDr1RNhr/DtzPspGfpNE28v93Kc=";
   };
 
-  cargoHash = "sha256-pClznWnPGJyP2j4Pn8M7dwtBgUXrA42GYvT54YSzXWE=";
+  cargoHash = "sha256-MMbV2hlNCnKH2gIHZfALDlRRqk+DbyqosSPcGxHnxyU=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ udev ];
