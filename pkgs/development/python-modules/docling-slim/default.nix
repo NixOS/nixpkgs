@@ -104,14 +104,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "docling-slim";
-  version = "2.145.0";
+  version = "2.159.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "docling-project";
     repo = "docling";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yjDXSiu6mgXYP2FcYTkNA62BcFr+IXjVDRLqm1Ebad4=";
+    hash = "sha256-xjl4oS3w3hBgrcZ/VxGwenL9+tf/J8soevC+kSnyAuw=";
   };
 
   build-system = [
