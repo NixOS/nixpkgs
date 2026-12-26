@@ -5,6 +5,7 @@
   autoconf,
   automake,
   libtool,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromCodeberg {
     owner = "soundtouch";
     repo = "soundtouch";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-srSeFykj6jxAO2OaFCgA8J7SbD2REOKtRp3V17bCFQI=";
   };
 
@@ -28,6 +29,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "Program and library for changing the tempo, pitch and playback rate of audio";
     homepage = "https://www.surina.net/soundtouch/";
@@ -35,5 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     mainProgram = "soundstretch";
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "soundtouch" ];
   };
 })
