@@ -2126,6 +2126,11 @@
     githubId = 6091755;
     name = "Anirrudh Krishnan";
   };
+  Anirudh-K96 = {
+    name = "Anirudh Kosgi";
+    github = "Anirudh-K96";
+    githubId = 192990656;
+  };
   anish = {
     email = "i@anish.land";
     github = "ap-1";
