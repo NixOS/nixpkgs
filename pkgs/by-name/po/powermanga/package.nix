@@ -37,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
     ./bootstrap
   '';
 
-  configureFlags = [ "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}" ];
+  configureFlags = [
+    "SDL_CONFIG=${lib.getExe' (lib.getDev SDL) "sdl-config"}"
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-sdltest";
 
   installFlags = [
     # Default is $(out)/games
@@ -62,6 +65,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ fgaz ];
     platforms = lib.platforms.all;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
