@@ -18,11 +18,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ddcutil";
-  version = "3.0.2";
+  version = "3.0.3";
 
   src = fetchurl {
     url = "https://www.ddcutil.com/tarballs/ddcutil-${finalAttrs.version}.tar.gz";
-    hash = "sha256-Lrzwx17iHiL8wYbXPcOKLcTNeilqwf72bXQOeV2sgNk=";
+    hash = "sha256-RTjyQKFiqZel8Jsr9b6OL8SnllM9cLdXjfR/hrd5obI=";
   };
 
   nativeBuildInputs = [
