@@ -122,10 +122,6 @@ buildPythonPackage (finalAttrs: {
     "test_keepalive_ping"
   ];
 
-  passthru.tests = {
-    inherit httpx2;
-  };
-
   __darwinAllowLocalNetworking = true;
 
   meta = {
