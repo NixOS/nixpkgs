@@ -20,16 +20,17 @@
   libxxf86vm,
   libvorbis,
   libpng,
+  sdl3,
   zlib,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "torcs-without-data";
-  version = "1.3.10";
+  version = "1.3.11";
 
   src = fetchurl {
     url = "mirror://sourceforge/torcs/all-in-one/${finalAttrs.version}/torcs-${finalAttrs.version}.tar.bz2";
-    sha256 = "sha256-odQQNf5ip+jbAZHxNhXnymiUVEn4v2ohYdF6/y/+iis=";
+    sha256 = "sha256-sQTrJ4ux0S9rXraf8f5kmVnsNgib6dAnc5jZee2fx+g=";
   };
 
   patches = [
@@ -45,6 +46,11 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     sed -i -e s,/bin/bash,`type -P bash`, src/linux/torcs.in
   '';
+
+  # GCC 16 defaults to C++20, which breaks autoconf's C++11 probe and causes
+  # configure to force -std=gnu++11; TORCS 1.3.11 requires at least C++14
+  # (aggregate initialization with default member initializers).
+  env.CXXFLAGS = "-std=gnu++17";
 
   buildInputs = [
     libGLU
@@ -63,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxrender
     libxxf86vm
     libpng
+    sdl3
     zlib
     libvorbis
   ];
