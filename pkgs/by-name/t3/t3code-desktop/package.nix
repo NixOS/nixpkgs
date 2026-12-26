@@ -19,7 +19,7 @@ let
   );
   inherit (t3code-unwrapped) appName;
 in
-symlinkJoin {
+symlinkJoin (finalAttrs: {
   pname = "t3code-desktop";
   inherit (t3code-unwrapped) version;
   __structuredAttrs = true;
@@ -48,6 +48,13 @@ symlinkJoin {
     // {
       inherit (t3code-unwrapped) captureHelpers;
       unwrapped = t3code-unwrapped;
+    }
+    // lib.optionalAttrs (stdenv.hostPlatform.isLinux && cli ? browser) {
+      tests = cli.tests // {
+        wrapper = callPackage ./wrapper-test.nix {
+          desktop = finalAttrs.finalPackage;
+        };
+      };
     };
 
   meta = {
@@ -66,4 +73,4 @@ symlinkJoin {
       platforms
       ;
   };
-}
+})
