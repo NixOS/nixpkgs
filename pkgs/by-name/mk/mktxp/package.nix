@@ -5,7 +5,7 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "2.1.1";
+  version = "2.2.0";
 in
 python3Packages.buildPythonApplication {
   pname = "mktxp";
@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication {
     owner = "akpw";
     repo = "mktxp";
     tag = "v${version}";
-    hash = "sha256-hPmDT7+ywaayib2+/Ymfz44XDY3FcQ/6C3gQ8W8POzA=";
+    hash = "sha256-HpgxA8TZOykfe/RvFR+9iXPHwHDFW8oV38njQVMLpuA=";
   };
 
   build-system = with python3Packages; [ setuptools ];
