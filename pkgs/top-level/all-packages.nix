@@ -8504,6 +8504,8 @@ with pkgs;
   };
   neovim = wrapNeovim neovim-unwrapped { };
 
+  vinegar-fhs = vinegar.fhs;
+
   virtualboxKvm = lowPrio (
     virtualbox.override {
       enableKvm = true;

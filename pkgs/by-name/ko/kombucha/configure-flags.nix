@@ -1,4 +1,4 @@
-# From: https://github.com/vinegarhq/kombucha/blob/20261129140919/.github/workflows/build.yml
+# https://github.com/vinegarhq/kombucha/blob/20261213220021/.github/workflows/build.yml
 [
   "--enable-archs=x86_64"
   "--without-alsa"
