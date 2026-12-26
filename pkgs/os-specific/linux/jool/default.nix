@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
   hardeningDisable = [ "pic" ];
 
@@ -35,7 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   makeFlags = kernelModuleMakeFlags ++ [
-    "-C src/mod"
+    "-C"
+    "src/mod"
     "INSTALL_MOD_PATH=${placeholder "out"}"
   ];
 
