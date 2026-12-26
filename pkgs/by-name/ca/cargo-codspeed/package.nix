@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-codspeed";
-  version = "6.1.0";
+  version = "6.2.0";
 
   src = fetchFromGitHub {
     owner = "CodSpeedHQ";
     repo = "codspeed-rust";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-usvpvrmz/+kKov9o48yuUQKg1V0T5t1BSYU3kJpWvaI=";
+    hash = "sha256-wbuMiWgjWvq5nVyv8tLQwxZwhINT89fRNKJhIVXmmz8=";
   };
 
-  cargoHash = "sha256-+3tc9E3BsuilejBSpOmcTiXKfNfRNwafNxnhpO0VLiI=";
+  cargoHash = "sha256-WP8n4V5NMAOlIUYDu7YcU/hxj1z5Qhm1PmrvYb4/u/U=";
 
   nativeBuildInputs = [
     curl
