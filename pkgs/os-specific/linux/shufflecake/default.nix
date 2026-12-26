@@ -7,6 +7,10 @@
   libgcrypt,
   lvm2,
 }:
+
+let
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+in
 stdenv.mkDerivation (finalAttrs: {
   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
   pname = "shufflecake";
@@ -27,7 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags =
     kernelModuleMakeFlags
     ++ [
-      "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+      "KERNEL_DIR=${KDIR}/build"
+      "INSTALL_MOD_PATH=${placeholder "out"}"
+      "INSTALL_MOD_DIR=drivers/md"
     ]
     # Use wrapped gcc compiler since the unwrapped one fails to find the
     # headers.
@@ -40,8 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
     "bin"
   ];
 
-  installPhase = ''
-    install -Dm444 dm-sflc/dm-sflc.ko $out/lib/modules/${kernel.modDirVersion}/drivers/md/dm-sflc.ko
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KDIR}/build"
+    "M=$(PWD)/dm-sflc"
+  ];
+
+  postInstall = ''
     install -Dm555 sflc/build/bin/sflc $bin/sflc
     # v0.6 provides an alias for pre-v0.6 compatibility
     ln -s sflc $bin/shufflecake
