@@ -9,7 +9,7 @@
 
 buildDunePackage (finalAttrs: {
   pname = "lame";
-  version = "0.3.7";
+  version = "0.3.8";
 
   minimalOCamlVersion = "4.06";
 
@@ -17,7 +17,7 @@ buildDunePackage (finalAttrs: {
     owner = "savonet";
     repo = "ocaml-lame";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/ZzoGFQQrBf17TaBPSFDQ1yHaQnva56YLmscOacrKBI=";
+    hash = "sha256-B+eTpr/OtY64xXkxrWEkVLoEZfQ5QT/DvxcJxIhqrdU=";
   };
 
   nativeBuildInputs = [ pkg-config ];
