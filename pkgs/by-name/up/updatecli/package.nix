@@ -53,7 +53,11 @@ buildGoLatestModule (finalAttrs: {
       --fish <($out/bin/updatecli completion fish) \
       --zsh <($out/bin/updatecli completion zsh)
 
-    $out/bin/updatecli man > updatecli.1
+    # mango embeds the current date in the man page header and ignores
+    # SOURCE_DATE_EPOCH: https://github.com/muesli/mango/issues/16
+    $out/bin/updatecli man \
+      | sed -E '0,/^\.TH/ s/"[0-9]{4}-[0-9]{2}-[0-9]{2}"/"'"$(date -u -d @$SOURCE_DATE_EPOCH +%F)"'"/' \
+      > updatecli.1
     installManPage updatecli.1
   '';
 
