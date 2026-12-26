@@ -3,29 +3,30 @@
   buildPythonPackage,
   fetchPypi,
   nmap,
+  uv-build,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "python-nmap";
-  version = "0.7.1";
-  format = "setuptools";
+  version = "0.8.3";
+  pyproject = true;
 
   src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-91r2uR3Y47DDH4adsyFj9iraaGlF5bfCX4S8D3+tO2Q=";
+    pname = "python_nmap";
+    inherit (finalAttrs) version;
+    hash = "sha256-NRearGQaRpV5hbzbJ+l74ySuQBWO5A/5Spxq9rI1uBM=";
   };
 
-  propagatedBuildInputs = [ nmap ];
+  pythonRelaxBuildSystem = true;
 
-  postPatch = ''
-    substituteInPlace setup.cfg \
-      --replace "universal=3" "universal=1"
-  '';
+  build-system = [ uv-build ];
+
+  buildInputs = [ nmap ];
 
   # Tests requires sudo and performs scans
   doCheck = false;
 
-  pythonImportsCheck = [ "nmap" ];
+  pythonImportsCheck = [ "python_nmap" ];
 
   meta = {
     description = "Python library which helps in using nmap";
@@ -39,4 +40,4 @@ buildPythonPackage rec {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})
