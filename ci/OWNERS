@@ -175,6 +175,8 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @Artturin @Ericson2314 @lo
 /maintainers/scripts/update.py    @jtojnar
 ## common-updater-scripts
 /pkgs/common-updater/scripts/update-source-version    @jtojnar
+## used by r-ryantm / nixpkgs-update infra
+/maintainers/scripts/deduplicate-for-update.nix @rhendric
 
 # Android tools, libraries, and environments
 /pkgs/development/android*                    @NixOS/android
