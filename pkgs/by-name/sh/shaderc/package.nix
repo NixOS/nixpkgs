@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Collection of tools, libraries and tests for shader compilation";
     inherit (finalAttrs.src.meta) homepage;
     license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ recutita ];
     platforms = lib.platforms.all;
     mainProgram = "glslc";
     pkgConfigModules = [
