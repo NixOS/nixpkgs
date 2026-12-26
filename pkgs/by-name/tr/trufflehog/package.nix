@@ -37,10 +37,45 @@ buildGoModule (finalAttrs: {
   postInstall = ''
     rm $out/bin/{generate,snifftest}
 
-    wrapProgram $out/bin/trufflehog --add-flags --no-update
+    wrapProgram $out/bin/trufflehog \
+      --run '
+        has_no_update=0
+        for arg in "$@"; do
+          case "$arg" in
+            --) break ;;
+            --no-update|--no-no-update) has_no_update=1; break ;;
+          esac
+        done
+        if (( ! has_no_update )); then
+          set -- --no-update "$@"
+        fi
+      '
   '';
 
   doInstallCheck = true;
+
+  postInstallCheck = ''
+    checkDir="$(mktemp -d)"
+    printf 'benign fixture\n' > "$checkDir/fixture.txt"
+    scanFixture() {
+      local tmpdir="$checkDir/tmp"
+      local stderr="$checkDir/stderr"
+      rm -rf "$tmpdir"
+      mkdir -p "$tmpdir"
+      TMPDIR="$tmpdir" "$out/bin/trufflehog" "$@" 2>"$stderr"
+      if grep -q '\[updater parent\]' "$stderr"; then
+        cat "$stderr" >&2
+        exit 1
+      fi
+      if [ -n "$(find "$tmpdir" -maxdepth 1 -name 'overseer-*' -print -quit)" ]; then
+        ls -la "$tmpdir" >&2
+        exit 1
+      fi
+    }
+    scanFixture filesystem "$checkDir/fixture.txt" --no-verification --fail-on-scan-errors
+    scanFixture filesystem "$checkDir/fixture.txt" --no-verification --fail-on-scan-errors --no-update
+    scanFixture --no-update filesystem "$checkDir/fixture.txt" --no-verification --fail-on-scan-errors
+  '';
 
   meta = {
     description = "Find credentials all over the place";
