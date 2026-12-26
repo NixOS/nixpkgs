@@ -17,6 +17,8 @@
   udevCheckHook,
   gettext,
   versionCheckHook,
+  writeShellScriptBin,
+  python3,
 
   # drbd-utils are compiled twice, once with forOCF = true to extract
   # its OCF definitions for use in the ocf-resource-agents derivation,
@@ -117,7 +119,26 @@ stdenv.mkDerivation (finalAttrs: {
   versionCheckProgram = [ "${placeholder "out"}/bin/drbdadm" ];
   versionCheckProgramArg = "--version";
 
-  passthru.tests.drbd = nixosTests.drbd;
+  preFixup = ''
+    # Don't pull in large dependencies for scripts, but also don't leave them impurely executable
+    # Requires python, included in passthru instead
+    chmod a-x $out/lib/drbd/tnf-drbd-fence.py
+  '';
+
+  passthru = {
+    tests.drbd = nixosTests.drbd;
+
+    tnf-drbd-fence =
+      let
+        python = python3.withPackages (ps: [
+          ps.lxml
+          ps.python-dateutil
+        ]);
+      in
+      writeShellScriptBin "tnf-drbd-fence.py" ''
+        exec ${python.interpreter} ${finalAttrs.finalPackage}/lib/drbd/tnf-drbd-fence.py "$@"
+      '';
+  };
 
   __structuredAttrs = true;
 
