@@ -37,6 +37,10 @@
   matplotlib,
   immutabledict,
 
+  # buildInputs
+  gfortran,
+  libspatialindex,
+
   # tests
   pytest,
   mpi-pytest,
@@ -55,6 +59,7 @@ let
     h5py = self.callPackage h5py.override { };
     mpi-pytest = self.callPackage mpi-pytest.override { };
   });
+  mpiFortranLib = if firedrakePackages.mpi.pname == "openmpi" then "mpi_mpifh" else "mpifort";
 in
 buildPythonPackage (finalAttrs: {
   pname = "firedrake";
@@ -72,6 +77,13 @@ buildPythonPackage (finalAttrs: {
   postPatch = ''
     substituteInPlace pyproject.toml --replace-fail \
       "petsc4py==3.25.0" "petsc4py"
+  ''
+  # libsupermesh is a static library when built with gfortran >= 16.2,
+  # so its dependencies must be linked into supermeshimpl explicitly.
+  + ''
+    substituteInPlace setup.py --replace-fail \
+      '    libraries=["supermesh"],' \
+      '    libraries=["supermesh", "spatialindex", "gfortran", "${mpiFortranLib}"],'
   '';
 
   pythonRelaxDeps = [
@@ -92,6 +104,11 @@ buildPythonPackage (finalAttrs: {
 
   nativeBuildInputs = [
     firedrakePackages.mpi
+  ];
+
+  buildInputs = [
+    gfortran.cc.lib
+    libspatialindex
   ];
 
   dependencies = [
