@@ -1,0 +1,16 @@
+Rts.h defines BEGIN_RTS_PRIVATE and END_RTS_PRIVATE as "#pragma GCC
+visibility" lines for gcc 5 and later, which did not exist in 2010.  A
+directive cannot come from a macro expansion, so every use fails to compile.
+Take the branch every gcc of the time took.
+
+--- a/includes/Rts.h
++++ b/includes/Rts.h
+@@ -57,7 +57,7 @@
+ #define RTS_PRIVATE  /* disabled: RTS_PRIVATE */
+ #endif
+ 
+-#if __GNUC__ > 4
++#if 0
+ #define BEGIN_RTS_PRIVATE #pragma GCC visibility push(hidden)
+ #define END_RTS_PRIVATE   #pragma GCC visibility pop
+ #else
