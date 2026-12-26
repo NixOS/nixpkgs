@@ -7350,8 +7350,6 @@ with pkgs;
     docbook-xsl-ns
     ;
 
-  documentation-highlighter = callPackage ../misc/documentation-highlighter { };
-
   moeli = eduli;
 
   font-awesome_4 = (callPackage ../data/fonts/font-awesome { }).v4;
