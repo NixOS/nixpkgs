@@ -1,0 +1,101 @@
+diff --git a/src/bun_alloc/ast_alloc.rs b/src/bun_alloc/ast_alloc.rs
+index e49253d..dad0684 100644
+--- a/src/bun_alloc/ast_alloc.rs
++++ b/src/bun_alloc/ast_alloc.rs
+@@ -451,9 +451,6 @@ unsafe impl Allocator for AstAlloc {
+     }
+ }
+
+-// `Vec::{drain, splice, extract_if}` require it of any allocator but `Global`.
+-impl core::alloc::AllocatorNightly for AstAlloc {}
+-
+ // ── AstVec construction helpers ──────────────────────────────────────────
+ // `Vec<T, A>` has no `Default` / `From<&[T]>` for non-`Global` `A`, so the
+ // 81 `DeclList::default()` / `::from_slice()` etc. call sites need these.
+diff --git a/src/collections/multi_array_list.rs b/src/collections/multi_array_list.rs
+index 49b19d6..8d6fafe 100644
+--- a/src/collections/multi_array_list.rs
++++ b/src/collections/multi_array_list.rs
+@@ -270,7 +270,7 @@ impl<T> Reflected<T> {
+     /// crashes rustc in `Type::of` instead (rust-lang/rust#165150).
+     const COUNT: usize = {
+         assert!(
+-            matches!(type_info::Type::of::<T>().kind, type_info::TypeKind::Struct),
++            matches!(type_info::Type::of::<T>().kind, type_info::TypeKind::Struct(_)),
+             "MultiArrayList<T>: T must be a struct with named fields",
+         );
+         type_info::of::<T>().fields(0)
+diff --git a/src/crash_handler/lib.rs b/src/crash_handler/lib.rs
+index 96edf31..2028e8f 100644
+--- a/src/crash_handler/lib.rs
++++ b/src/crash_handler/lib.rs
+@@ -3027,7 +3027,7 @@ mod draft {
+             // With SIG_DFL installed and the signal unblocked this terminates the process.
+             bun_core::signal::raise(sig);
+             // If we somehow get here, fall through to a guaranteed-fatal trap.
+-            core::intrinsics::abort_immediate();
++            core::intrinsics::abort();
+         }
+         #[cfg(windows)]
+         {
+diff --git a/src/lsquic_sys/lib.rs b/src/lsquic_sys/lib.rs
+index ba755d6..0528476 100644
+--- a/src/lsquic_sys/lib.rs
++++ b/src/lsquic_sys/lib.rs
+@@ -464,7 +464,7 @@ impl EngineCell {
+         unsafe { self.0.get().as_ref() }
+     }
+     pub fn conn_count(&self) -> c_uint {
+-        self.engine().map_or(0, lsquic_engine_conn_count)
++        self.engine().map_or(0, |engine| lsquic_engine_conn_count(engine))
+     }
+     pub fn cid_in_use(&self, cid: &[u8]) -> bool {
+         self.engine().is_some_and(|e| {
+diff --git a/src/runtime/test_runner/expect_deferred.rs b/src/runtime/test_runner/expect_deferred.rs
+index 5b4cac7..8f165bb 100644
+--- a/src/runtime/test_runner/expect_deferred.rs
++++ b/src/runtime/test_runner/expect_deferred.rs
+@@ -798,7 +798,7 @@ impl ExpectDeferred {
+                 continue;
+             }
+             let is_handled = js::promise_get_cached(deferred)
+-                .is_some_and(ExpectDeferred__isHandled);
++                .is_some_and(|promise| ExpectDeferred__isHandled(promise));
+             crate::dispatch::fold(this.abandon(global, deferred, Some(buntest)));
+             if is_handled {
+                 continue;
+diff --git a/src/runtime/test_runner/timers/FakeTimers.rs b/src/runtime/test_runner/timers/FakeTimers.rs
+index 856ea92..1a23f9e 100644
+--- a/src/runtime/test_runner/timers/FakeTimers.rs
++++ b/src/runtime/test_runner/timers/FakeTimers.rs
+@@ -1515,7 +1515,7 @@ fn use_fake_timers(
+         }
+         Flavor::Jest => options
+             .now
+-            .unwrap_or_else(JSMock__getCurrentUnixTimeMs),
++            .unwrap_or_else(|| JSMock__getCurrentUnixTimeMs()),
+     };
+     error_if_reading_globals(global)?;
+     let ended = FakeTimers::install(global, &options, date_now)?;
+diff --git a/src/uws_sys/socket.rs b/src/uws_sys/socket.rs
+index 9c37849..9e9fc73 100644
+--- a/src/uws_sys/socket.rs
++++ b/src/uws_sys/socket.rs
+@@ -329,7 +329,7 @@ impl<'a, const IS_SSL: bool> NewSocketHandler<'a, IS_SSL> {
+     }
+
+     pub fn get_verify_error(&self) -> us_bun_verify_error_t<'static> {
+-        self.with_open_ssl(crate::ssl::us_ssl_socket_verify_error_from_ssl)
++        self.with_open_ssl(|ssl| crate::ssl::us_ssl_socket_verify_error_from_ssl(ssl))
+             .unwrap_or_default()
+     }
+
+@@ -604,7 +604,7 @@ impl<'a, const IS_SSL: bool> NewSocketHandler<'a, IS_SSL> {
+     /// Refuse a bad server chain during the handshake, before the client
+     /// certificate goes out. Client-only; call it before the handshake is driven.
+     pub fn set_inline_reject(&self) {
+-        self.with_open_ssl(crate::ssl::us_ssl_set_inline_reject);
++        self.with_open_ssl(|ssl| crate::ssl::us_ssl_set_inline_reject(ssl));
+     }
+
+     /// Drop the handshake flight that usockets holds across the handshake callback.
