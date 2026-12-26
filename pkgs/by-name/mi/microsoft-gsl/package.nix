@@ -32,7 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # C++17 required by latest gtest
-  env.NIX_CFLAGS_COMPILE = "-std=c++17";
+  env.NIX_CFLAGS_COMPILE = toString (
+    [ "-std=c++17" ]
+    # upstream tests use -Weverything -Werror
+    ++ lib.optionals stdenv.cc.isClang [ "-Wno-error" ]
+  );
 
   doCheck = true;
 
