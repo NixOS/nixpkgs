@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "docuum";
-  version = "0.27.4";
+  version = "0.27.5";
 
   src = fetchFromGitHub {
     owner = "stepchowfun";
     repo = "docuum";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iPQdYOX4Unm8j3yJTNVR15WtNJbh3xVj17yaeknUins=";
+    hash = "sha256-kByx1RrWTHxpObGUzuI3aSR0HoJJenOYOyeg9QEVa8I=";
   };
 
-  cargoHash = "sha256-D9vrsR6B20yq7tqDvfzfV1fn6Fr8xIkzZmKo37yTyTs=";
+  cargoHash = "sha256-D87DaAiF8XP/fZZSxIVZenyxxja6jb6FGmix2B1I57U=";
 
   checkFlags = [
     # fails, no idea why
