@@ -24009,6 +24009,11 @@
     githubId = 1830959;
     name = "Piper McCorkle";
   };
+  pirate = {
+    github = "pirate";
+    githubId = 511499;
+    name = "Nick Sweeting";
+  };
   pitkling = {
     github = "pitkling";
     githubId = 1018801;
