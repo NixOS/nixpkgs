@@ -19,6 +19,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     hash = "sha256-P93OowrVkkOfX5XKsRsg0c4dZLVn2ZOonJazPmHdD7g=";
   };
 
+  # The v0.1.1 tag still declares 0.1.0 in setup.py.
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail 'version="0.1.0"' 'version="${finalAttrs.version}"'
+  '';
+
   build-system = with python3.pkgs; [
     setuptools
   ];
