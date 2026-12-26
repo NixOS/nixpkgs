@@ -114,7 +114,10 @@ buildGoModule {
     description = "Application Kernel for Containers";
     homepage = "https://github.com/google/gvisor";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ gpl ];
+    maintainers = with lib.maintainers; [
+      gpl
+      icyguider
+    ];
     platforms = [
       "x86_64-linux"
       "aarch64-linux"

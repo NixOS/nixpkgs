@@ -12382,6 +12382,13 @@
     github = "Icy-Thought";
     githubId = 53710398;
   };
+  icyguider = {
+    name = "icyguider";
+    email = "icyguider@protonmail.com";
+    matrix = "@icyguider:matrix.org";
+    github = "icyguider";
+    githubId = 79864975;
+  };
   icyrockcom = {
     github = "icyrockcom";
     githubId = 785140;
