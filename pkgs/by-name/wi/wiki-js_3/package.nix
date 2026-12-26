@@ -9,7 +9,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "wiki-js_3";
-  version = "3.6.1";
+  version = "3.10.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "requarks";
     repo = "wiki";
     rev = finalAttrs.version;
-    hash = "sha256-6FUOG53t1Q18fCNCLg7vBrhBop44ypC5sOzPAcIQ+Cs=";
+    hash = "sha256-ijveyo4SDVfGbMX8GlMjDloCif9J881kOZHddWFa0Ps=";
 
     postFetch = ''
       ${lib.getExe npm-lockfile-fix} -r $out/frontend/package-lock.json
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) version src;
     pname = "${finalAttrs.pname}-frontend";
     sourceRoot = "${finalAttrs.src.name}/frontend";
-    npmDepsHash = "sha256-+l8UgBaRgs4p26HXDNClX4t5P1jEBZWLR+ofXVF3LYA=";
+    npmDepsHash = "sha256-itLBF0FPPeF3URo36UHBqPJ0iJ4tRT6T3Ebr7awEvNA=";
 
     dontNpmInstall = true;
 
@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) version src;
     pname = "${finalAttrs.pname}-backend";
     sourceRoot = "${finalAttrs.src.name}/backend";
-    npmDepsHash = "sha256-lvHbAMLWuGQSEAw0pxP1Xs7niFkeq0iEbGQxEAbXkMA=";
+    npmDepsHash = "sha256-FhgnfLV+OIs1ARt6lBfWjw5bmJjddYg2GoKHo/6WGYs=";
 
     dontNpmBuild = true;
 
@@ -81,7 +81,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = { inherit (nixosTests.wiki-js) v3; };
-    updateScript = nix-update-script { };
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--subpackage"
+        "frontend"
+        "--subpackage"
+        "backend"
+        "--subpackage"
+        "blocks"
+      ];
+    };
   };
 
   meta = {
