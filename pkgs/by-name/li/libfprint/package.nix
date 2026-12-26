@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitLab,
-  fetchpatch,
   pkg-config,
   meson,
   python3,
@@ -70,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Include virtual drivers for fprintd tests
     "-Ddrivers=all"
     "-Dudev_hwdb_dir=${placeholder "out"}/lib/udev/hwdb.d"
+    # Installing tests pulls python3 into the runtime closure
+    "-Dinstalled-tests=false"
   ];
 
   nativeInstallCheckInputs = [
