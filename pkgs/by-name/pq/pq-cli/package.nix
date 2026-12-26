@@ -32,6 +32,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
 
+  # Python project is called pqcli
+  dontCheckPythonMetadata = true;
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
