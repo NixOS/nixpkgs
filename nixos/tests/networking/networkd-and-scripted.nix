@@ -447,7 +447,6 @@ let
       nodes.client =
         { pkgs, ... }:
         {
-          environment.systemPackages = [ pkgs.iptables ]; # to debug firewall rules
           virtualisation.interfaces.enp1s0.vlan = 1;
           networking = {
             useNetworkd = networkd;
@@ -476,11 +475,11 @@ let
             router.log("**********************************************")
             router.succeed("ip addr >&2")
             router.succeed("ip route >&2")
-            router.execute("iptables-save >&2")
+            router.execute("nixos-firewall-tool show >&2")
             client.log("==============================================")
             client.succeed("ip addr >&2")
             client.succeed("ip route >&2")
-            client.execute("iptables-save >&2")
+            client.execute("nixos-firewall-tool show >&2")
             client.log("##############################################")
 
         with subtest("Test macvlan creates routable ips"):
@@ -884,12 +883,17 @@ let
     gre =
       let
         node =
-          { ... }:
+          { config, ... }:
           {
             networking = {
               useNetworkd = networkd;
               useDHCP = false;
-              firewall.extraCommands = "ip6tables -A nixos-fw -p gre -j nixos-fw-accept";
+              firewall.extraCommands = lib.optionalString (
+                config.networking.firewall.backend == "iptables"
+              ) "ip6tables -A nixos-fw -p gre -j nixos-fw-accept";
+              firewall.extraInputRules = lib.optionalString (
+                config.networking.firewall.backend == "nftables"
+              ) "meta l4proto gre accept";
             };
           };
       in
