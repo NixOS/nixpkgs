@@ -4,25 +4,23 @@
   fetchFromForgejo,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpmBuildHook,
   pnpm_12,
-  nodejs-slim,
+  nodejs-slim_26,
   rustPlatform,
-  cargo,
-  rustc,
-  binaryen,
-  lld,
-  wasm-bindgen-cli_0_2_130,
-  llvmPackages,
   nix-update-script,
+  sable-next-wasm,
 }:
 
+let
+  pnpm = pnpm_12;
+  nodejs = nodejs-slim_26;
+in
 stdenv.mkDerivation (finalAttrs: {
-  __structuredAttrs = true;
-  strictDeps = true;
-
   pname = "sable-next-unwrapped";
   version = "26.12.3";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromForgejo {
     domain = "git.sable.moe";
@@ -34,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_12;
+    inherit pnpm;
     fetcherVersion = 5;
     hash = "sha256-j901BNA/CR0BGdYZ6P4RaURLhBPir/lC8Y9aNY0PGhU=";
   };
@@ -45,28 +43,28 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    binaryen
-    # links the wasm module
-    lld
-    nodejs-slim
-    pnpm_12
+    pnpm
     pnpmConfigHook
-    pnpmBuildHook
-    rustPlatform.cargoSetupHook
-    cargo
-    rustc
-    wasm-bindgen-cli_0_2_130
+    nodejs
   ];
 
   env = {
-    # we need an unwrapped clang/llvm-ar to build for target wasm32
-    CC_wasm32_unknown_unknown = lib.getExe llvmPackages.clang-unwrapped;
-    AR_wasm32_unknown_unknown = lib.getExe' llvmPackages.bintools-unwrapped "llvm-ar";
     VITE_APP_VERSION = finalAttrs.version;
     SABLE_BUILD_FLAVOR = "stable";
     # no sourcemaps, they're about a third of the output and only useful with sentry
     SABLE_FOSS = "1";
   };
+
+  buildPhase = ''
+    runHook preBuild
+
+    mkdir -p src/generated/wasm
+    cp -r --no-preserve=mode ${sable-next-wasm}/. src/generated/wasm/
+
+    pnpm exec vite build
+
+    runHook postBuild
+  '';
 
   installPhase = ''
     runHook preInstall
@@ -90,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [
+      bartoostveen
       fugi
       lashakamadadze
     ];
