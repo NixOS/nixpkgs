@@ -113,7 +113,7 @@ rec {
           (
             {
               inherit makeWrapperArgs;
-              nativeBuildInputs = [ makeBinaryWrapper ];
+              nativeBuildInputs = lib.optional (makeWrapperArgs != [ ]) makeBinaryWrapper;
               meta.mainProgram = name;
             }
             // (
