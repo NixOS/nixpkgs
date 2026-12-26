@@ -28,6 +28,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   patches = [
     # https://github.com/89luca89/distrobox/issues/408
     ./relative-default-icon.patch
+    # https://github.com/NixOS/nixpkgs/pull/595737#issuecomment-7411514643
+    ./fix-version-1-8-2-6.patch
   ];
 
   installPhase = ''
