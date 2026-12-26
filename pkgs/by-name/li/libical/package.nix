@@ -16,6 +16,7 @@
   fixDarwinDylibNames,
   withIntrospection ?
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
+    && !stdenv.hostPlatform.isStatic
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
   buildPackages,
   gobject-introspection,
@@ -25,7 +26,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libical";
-  version = "3.0.20";
+  version = "4.0.9";
 
   outputs = [
     "out"
@@ -36,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libical";
     repo = "libical";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KIMqZ6QAh+fTcKEYrcLlxgip91CLAwL9rwjUdKzBsQk=";
+    hash = "sha256-e+5PYqVG8dEaGz9S4rkqd6dcOZnavaWUk5Z6HZmRRM4=";
   };
 
   strictDeps = true;
@@ -80,22 +81,15 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   cmakeFlags = [
-    (lib.cmakeBool "ENABLE_GTK_DOC" false)
+    (lib.cmakeBool "LIBICAL_GLIB_BUILD_DOCS" false)
     (lib.cmakeBool "LIBICAL_BUILD_EXAMPLES" false)
-    (lib.cmakeBool "GOBJECT_INTROSPECTION" withIntrospection)
-    (lib.cmakeBool "ICAL_GLIB_VAPI" withIntrospection)
-    (lib.cmakeBool "STATIC_ONLY" stdenv.hostPlatform.isStatic)
+    (lib.cmakeBool "LIBICAL_JAVA_BINDINGS" false)
+    (lib.cmakeBool "LIBICAL_GOBJECT_INTROSPECTION" withIntrospection)
+    (lib.cmakeBool "LIBICAL_GLIB_VAPI" withIntrospection)
+    (lib.cmakeBool "LIBICAL_STATIC" stdenv.hostPlatform.isStatic)
   ]
   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
     (lib.cmakeFeature "IMPORT_ICAL_GLIB_SRC_GENERATOR" "${lib.getDev pkgsBuildBuild.libical}/lib/cmake/LibIcal/IcalGlibSrcGenerator.cmake")
-  ];
-
-  patches = [
-    # Will appear in 3.1.0
-    # https://github.com/libical/libical/issues/350
-    ./respect-env-tzdir.patch
-
-    ./static.patch
   ];
 
   # Using install check so we do not have to manually set GI_TYPELIB_PATH
@@ -136,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://github.com/libical/libical";
     description = "Open Source implementation of the iCalendar protocols";
-    changelog = "https://github.com/libical/libical/raw/v${finalAttrs.version}/ReleaseNotes.txt";
+    changelog = "https://github.com/libical/libical/raw/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mpl20;
     platforms = lib.platforms.unix;
     pkgConfigModules = [

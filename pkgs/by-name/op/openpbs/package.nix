@@ -21,7 +21,8 @@
   expat,
   libedit,
   hwloc,
-  libical,
+  # https://github.com/openpbs/openpbs/issues/2719
+  libical_3,
   krb5,
   munge,
   findutils,
@@ -68,7 +69,7 @@ stdenv.mkDerivation {
     expat
     libedit
     hwloc
-    libical
+    libical_3
     krb5
     munge
   ];
