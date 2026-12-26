@@ -6,16 +6,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "chirpstack-rest-api";
-  version = "4.19.0";
+  version = "4.20.2";
 
   src = fetchFromGitHub {
     owner = "chirpstack";
     repo = "chirpstack-rest-api";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-DOQ6S0o9kWYdIoR/SWW29hhsVJ9gKE3cRHrunhXHXJg=";
+    hash = "sha256-TiWTgZaOZv1CdKmSv7RvTroM7DerrsCwgbTZ6dUk1zs=";
   };
 
-  vendorHash = "sha256-5TEXM7sigSN6NpWUC3bv4rXhuArz1j8+R8P/arXa5rg=";
+  vendorHash = "sha256-YP9TaGFC18mnRfJwWiiptvUVSo00T1K1aaJC57urY+o=";
 
   ldflags = [
     "-s"
