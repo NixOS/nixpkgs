@@ -1432,6 +1432,7 @@ in
   opentelemetry-collector-validate = pkgs.callPackage ./opentelemetry-collector-validate.nix {
     inherit evalSystem;
   };
+  opentodo = runTest ./web-apps/opentodo.nix;
   openvscode-server = runTest ./openvscode-server.nix;
   openvswitch = runTest ./openvswitch.nix;
   optee = runTestOn [ "aarch64-linux" ] ./optee.nix;
