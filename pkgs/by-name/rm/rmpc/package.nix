@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rmpc";
-  version = "0.11.0";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "mierak";
     repo = "rmpc";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-IcWn15tKlThuLR8s/4KtaHm4np8B8UaKYQsyEWlQoB4=";
+    hash = "sha256-eH4aKqqavhcycRxNob6m/nroDH2b0YOTnewpVzdoFMw=";
   };
 
-  cargoHash = "sha256-DDOJqA5S+JiRCOgAPqw1k1b8SNCLS0aKsJsFqlykZDI=";
+  cargoHash = "sha256-uHI0N6MCIhzio3RkjtloNUSa9ycRPCIjMq04q7MN+jk=";
 
   nativeBuildInputs = [
     installShellFiles
