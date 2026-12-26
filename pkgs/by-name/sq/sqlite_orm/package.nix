@@ -7,13 +7,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "sqlite_orm";
-  version = "1.9.1";
+  version = "1.10";
 
   src = fetchFromGitHub {
     owner = "fnc12";
     repo = "sqlite_orm";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-tlmUYHH0V4qsKSTdrg/OrS9eOEseIDAIU/HN8YK36go=";
+    hash = "sha256-KXbcN9862q2LsXfq7v8nj/2Rkfn8m99/uC+zuIgo3ks=";
   };
 
   nativeBuildInputs = [
