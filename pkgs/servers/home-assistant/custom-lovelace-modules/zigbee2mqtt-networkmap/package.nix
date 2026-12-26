@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontFixup = true;
 
-  passthru.entrypoint = "zigbee2mqtt-networkmap.js";
+  passthru.entrypoints = [ "zigbee2mqtt-networkmap.js" ];
   passthru.updateScript = nix-update-script { };
 
   meta = {

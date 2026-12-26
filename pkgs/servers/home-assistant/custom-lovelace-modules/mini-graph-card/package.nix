@@ -26,7 +26,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "mini-graph-card-bundle.js";
+  passthru.entrypoints = [ "mini-graph-card-bundle.js" ];
 
   meta = {
     changelog = "https://github.com/kalkih/mini-graph-card/releases/tag/v${version}";

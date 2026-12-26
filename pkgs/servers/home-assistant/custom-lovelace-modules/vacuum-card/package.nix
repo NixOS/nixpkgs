@@ -26,7 +26,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "vacuum-card.js";
+  passthru.entrypoints = [ "vacuum-card.js" ];
 
   meta = {
     description = "Vacuum cleaner card for Home Assistant Lovelace UI";

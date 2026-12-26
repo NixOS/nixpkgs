@@ -31,7 +31,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "custom-sonos-card.js";
+  passthru.entrypoints = [ "custom-sonos-card.js" ];
 
   meta = {
     changelog = "https://github.com/punxaphil/custom-sonos-card/releases/tag/${src.tag}";

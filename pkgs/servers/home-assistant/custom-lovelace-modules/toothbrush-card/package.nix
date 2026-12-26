@@ -32,7 +32,7 @@ buildNpmPackage (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "toothbrush-card.js";
+  passthru.entrypoints = [ "toothbrush-card.js" ];
 
   meta = {
     changelog = "https://github.com/mtheli/toothbrush-card/releases/tag/${finalAttrs.src.tag}";

@@ -20,5 +20,5 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "valetudo-icons.js";
+  passthru.entrypoints = [ "valetudo-icons.js" ];
 }
