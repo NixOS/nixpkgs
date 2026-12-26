@@ -161,7 +161,7 @@ in
     services.libinput.enable = true;
     services.upower.enable = true;
     # Required for screen locker
-    security.pam.services.cosmic-greeter = { };
+    security.pam.services.cosmic-greeter.ensuresUserAttention = true;
 
     # Good to have defaults
     services.geoclue2.enable = lib.mkDefault true;

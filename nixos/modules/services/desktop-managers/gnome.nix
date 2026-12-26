@@ -295,6 +295,7 @@ in
 
       security.pam.services.gnome-flashback = {
         enableGnomeKeyring = true;
+        ensuresUserAttention = true;
       };
 
       systemd.packages = [

@@ -247,7 +247,7 @@ in
       ibus.waylandFrontend = true;
     };
 
-    security.pam.services.phosh = { };
+    security.pam.services.phosh.ensuresUserAttention = true;
 
     services.graphical-desktop.enable = true;
 

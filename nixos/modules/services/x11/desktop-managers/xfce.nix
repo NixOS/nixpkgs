@@ -246,7 +246,10 @@ in
       xfce4-notifyd
     ]) excludePackages;
 
-    security.pam.services.xfce4-screensaver.unixAuth = cfg.enableScreensaver;
+    security.pam.services.xfce4-screensaver = {
+      unixAuth = cfg.enableScreensaver;
+      ensuresUserAttention = true;
+    };
 
     xdg.portal.enable = mkDefault true;
     xdg.portal.extraPortals = utils.removePackagesByName (
