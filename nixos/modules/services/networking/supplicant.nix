@@ -43,6 +43,14 @@ let
         )
         ++ optional (suppl.bridge != "") (subsystemDevice suppl.bridge);
 
+      # Before a rebuild, a named interface may have belonged to WLAN or LAN.
+      catchAll = optionals (iface != "WLAN" && iface != "LAN" && iface != "DBUS") (
+        concatMap (i: [
+          "supplicant-wlan@${utils.escapeSystemdPath i}.service"
+          "supplicant-lan@${utils.escapeSystemdPath i}.service"
+        ]) (splitString " " iface)
+      );
+
       ifaceArg = concatStringsSep " -N " (map (i: "-i${i}") (splitString " " iface));
       driverArg = optionalString (suppl.driver != null) "-D${suppl.driver}";
       bridgeArg = optionalString (suppl.bridge != "") "-b${suppl.bridge}";
@@ -67,7 +75,8 @@ let
       wantedBy = optionals (iface != "WLAN" && iface != "LAN") ([ "multi-user.target" ] ++ deps);
       wants = [ "network.target" ];
       bindsTo = deps;
-      after = deps;
+      conflicts = catchAll;
+      after = deps ++ catchAll;
       before = [ "network.target" ];
 
       path = [ pkgs.coreutils ];
