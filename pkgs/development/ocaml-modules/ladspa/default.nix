@@ -8,13 +8,13 @@
 
 buildDunePackage (finalAttrs: {
   pname = "ladspa";
-  version = "0.2.2";
+  version = "0.2.3";
 
   src = fetchFromGitHub {
     owner = "savonet";
     repo = "ocaml-ladspa";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-f31J9mdr7GDAUq7Fu4at2jf8wxgcK7X9vyp9JZ2NA/k=";
+    hash = "sha256-BE0q9qh4vyQVO5pgm02Syj6Km5HMppeKPEeYKa1cSsY=";
   };
 
   buildInputs = [ dune-configurator ];
