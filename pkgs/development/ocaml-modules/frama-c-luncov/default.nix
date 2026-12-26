@@ -11,7 +11,7 @@
 
 buildDunePackage (finalAttrs: {
   pname = "frama-c-luncov";
-  version = "0.2.6";
+  version = "0.2.7-beta";
 
   src = fetchFromGitLab {
     domain = "git.frama-c.com";
@@ -19,7 +19,7 @@ buildDunePackage (finalAttrs: {
     owner = "ltest";
     repo = "luncov";
     rev = finalAttrs.version;
-    hash = "sha256-rj/JGGr368UlEdtb1yXn9PpkU6fQCdxB8wQ2gIlYmrY=";
+    hash = "sha256-ouAqwGclEzWXB1Em2hwCCHX7b7RZp43wADEOoN7J8oM=";
   };
 
   nativeBuildInputs = [
