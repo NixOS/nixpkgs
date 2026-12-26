@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tesla-fleet-api";
-  version = "1.25.0";
+  version = "1.28.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Teslemetry";
     repo = "python-tesla-fleet-api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9N4t+tKArhLyWEKcE1q3KjF3EUweqp9dQ3+foeJNmBE=";
+    hash = "sha256-6IswbAKZfHVpqNG0mWMQWMyP7CXvFwr3CRFYpXFPgaY=";
   };
 
   build-system = [ setuptools ];
