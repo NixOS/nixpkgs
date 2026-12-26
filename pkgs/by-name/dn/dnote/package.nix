@@ -15,13 +15,13 @@
 
 buildGoModule rec {
   pname = "dnote";
-  version = "0.17.0";
+  version = "0.20.0";
 
   src = fetchFromGitHub {
     owner = "dnote";
     repo = "dnote";
     tag = "cli-v${version}";
-    hash = "sha256-wQC3RbuT7MO6GWGQUmMTtZy88ZPBAyuPtKO49hMnhvw=";
+    hash = "sha256-8C2eMiUeQ9RTOVkuOvmDcWNLHUoUt0TCA5nuwlu1bKU=";
   };
 
   postPatch = ''
@@ -33,7 +33,7 @@ buildGoModule rec {
     inherit version src;
     pname = "${pname}-webui";
     sourceRoot = "${src.name}/pkg/server/assets";
-    hash = "sha256-Hc9304vz9hwBvq/D5YaNNuke0AltFnlSCgnUZ/0j/x4=";
+    hash = "sha256-RN5tt/8jPN1BOyyk4knsewi4TL+jJF/WDIkjzs1AHkw=";
   };
 
   overrideModAttrs = oldAttrs: {
@@ -106,7 +106,7 @@ buildGoModule rec {
 
   checkFlags = [ "-p 1" ];
 
-  vendorHash = "sha256-YURzSakmtgkb02ptcEyhyyxxlQV6EgBKmZ8Bl/MvrrA=";
+  vendorHash = "sha256-7h6Or1TW4ITo5BQK9lUG97KSHoIXeY5LJOqYSyumntc=";
 
   nativeInstallCheckInputs = [
     versionCheckHook
