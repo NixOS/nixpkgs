@@ -10,19 +10,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "phonors";
-  version = "0.5.0";
+  version = "0.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "phonopy";
     repo = "phonors";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XEQcvmZ/eA7k4fBkDz9DleC7mpwQAmaG5WysDRugSlc=";
+    hash = "sha256-zmgLHaRmSHRksjnc7c6pP8H9SzNfrXSGjINSRvxOFaQ=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-TjbJpIut6Ag2PI17dgsn4Hc/7xYj8xYj4kNXSV8Akg8=";
+    hash = "sha256-nICI2dbtCj2eC+oBi1S+p0rj1Gkj/qHj5Dsojx+vq9w=";
   };
 
   build-system = [
