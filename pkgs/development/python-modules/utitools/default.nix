@@ -22,6 +22,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-mx9vcMCeDTJyWJKm0Ci9IEAPCNfx9NvPGC8cuNYnH1M=";
   };
 
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "flit_core >=3.2,<4" "flit_core"
+  '';
+
   build-system = [ flit-core ];
   dependencies = lib.optionals stdenv.hostPlatform.isDarwin [
     pyobjc-core
