@@ -69,6 +69,7 @@ lib.extendMkDerivation {
         "GIT_PROXY_COMMAND"
         "SOCKS_SERVER"
         "GOPROXY"
+        "GOPRIVATE"
       ];
 
       configurePhase =
