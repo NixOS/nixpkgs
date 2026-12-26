@@ -25,9 +25,11 @@ let
   # applied to the target.  It's fine to do this for -crt-static,
   # because rustc does not support +crt-static host platforms
   # anyway.
-  defaultArgs = lib.optionalString (
-    with rustc-unwrapped.stdenv.targetPlatform; isMusl && !isStatic
-  ) "-C target-feature=-crt-static";
+  defaultArgs = lib.concatStringsSep " " (
+    with rustc-unwrapped.stdenv.targetPlatform;
+    lib.optional isMusl "-C link-self-contained=no"
+    ++ lib.optional (isMusl && !isStatic) "-C target-feature=-crt-static"
+  );
 in
 runCommand "${rustc-unwrapped.pname}-wrapper-${rustc-unwrapped.version}"
   {
