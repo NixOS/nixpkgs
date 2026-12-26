@@ -267,6 +267,8 @@ stdenv.mkDerivation rec {
       inherit (nixosTests) firefox;
     };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS";
     description = "Set of libraries for development of security-enabled client and server applications";
