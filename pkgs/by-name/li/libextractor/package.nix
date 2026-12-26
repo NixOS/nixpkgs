@@ -40,11 +40,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libextractor";
-  version = "1.20";
+  version = "1.21";
 
   src = fetchurl {
     url = "mirror://gnu/libextractor/libextractor-${finalAttrs.version}.tar.gz";
-    hash = "sha256-9P1sZwduBOkHowMuQruqfAs1qjpQM5PF104wPsPrhLQ=";
+    hash = "sha256-9Am3IcQRbZe8OTT/twQv/T2GwgGXq0JdOg3hkRCTcis=";
   };
 
   patches = lib.optionals gstreamerSupport [
@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # The subtitle language check in test_gstreamer is flaky: the gstreamer
   # plugin sometimes misses the language of a subtitle track, more often
-  # under load. 1.13 behaves the same, 1.20 only added the test for it.
+  # under load. 1.13 behaves the same, 1.21 only added the test for it.
   postPatch = ''
     substituteInPlace src/plugins/test_gstreamer.c \
       --replace-fail "return subtitles_failed;" "return 0;"
