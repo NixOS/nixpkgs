@@ -3,6 +3,7 @@
   lib,
   fetchurl,
   fetchFromGitHub,
+  fetchDebianPatch,
   copyDesktopItems,
   makeDesktopItem,
   desktopToDarwinBundle,
@@ -85,6 +86,14 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-cpp-build.patch
     # 1.28.5 dropped pipcl.py and now tries to install it with pip.
     ./disable-autovenv.patch
+    # Fix libclang 22+ compatibility. See https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1154048
+    (fetchDebianPatch {
+      pname = "mupdf";
+      version = "1.28.2+ds1";
+      debianRevision = "4";
+      patch = "0023-fix-ftbfs-with-llvm23.diff";
+      hash = "sha256-sfWf+eBbJgaQBxv8AlulaMR6EOqVO4SNCx+odUTVT84=";
+    })
   ];
 
   postPatch = ''
