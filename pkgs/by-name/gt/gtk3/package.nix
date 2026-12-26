@@ -3,6 +3,7 @@
   stdenv,
   replaceVars,
   fetchurl,
+  fetchpatch2,
   pkg-config,
   gettext,
   docbook-xsl-nons,
@@ -103,6 +104,15 @@ stdenv.mkDerivation (finalAttrs: {
     # See: https://github.com/NixOS/nixpkgs/pull/449689
     # Upstream: https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/5531
     ./patches/3.0-mr5531-backport.patch
+    # Backport of MR 9852 to enable access to Wayland `xdg-toplevel` for
+    # `GdkWindow`s. This enables Firefox 160 (and any other supporting
+    # applications) to restore window placement on restart. While MR 9852 was
+    # merged upstream into gtk-3-24 and will appear in an eventual future
+    # release, backporting allows users to access this feature more quickly.
+    (fetchpatch2 {
+      url = "https://gitlab.gnome.org/GNOME/gtk/-/merge_requests/9852.patch";
+      hash = "sha256-Ibza5B93BvDVBurBKNjojj1VZPPoUQf9U7S0rAgauJw=";
+    })
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # X11 module requires <gio/gdesktopappinfo.h> which is not installed on Darwin
