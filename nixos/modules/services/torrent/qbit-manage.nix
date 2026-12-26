@@ -196,9 +196,9 @@ in
       type = submodule {
         options = {
           schedule = mkOption {
-            type = nullOr ints.positive;
+            type = nullOr (either ints.positive str);
             default = null;
-            description = "Schedule to run every x minutes. If not set it will only run once then exit.";
+            description = "Schedule to run every x minutes, or use a cron string. If not set it will only run once then exit.";
           };
 
           startupDelay = mkOption {
@@ -351,7 +351,7 @@ in
               commandFlags =
                 optional (cfg.commands.startupDelay != null) "--startup-delay ${toString cfg.commands.startupDelay}"
                 ++ optional (cfg.commands.schedule == null) "--run"
-                ++ optional (cfg.commands.schedule != null) "--schedule ${toString cfg.commands.schedule}"
+                ++ optional (cfg.commands.schedule != null) "--schedule ${lib.escapeShellArg cfg.commands.schedule}"
                 ++ optional cfg.commands.recheck "--recheck"
                 ++ optional cfg.commands.catUpdate "--cat-update"
                 ++ optional cfg.commands.tagUpdate "--tag-update"
