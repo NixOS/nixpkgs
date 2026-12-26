@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     ./gfan-0.6.2-cddlib-prefix.patch
   ]
-  ++ lib.optionals (stdenv.cc.isClang) [
+  ++ lib.optionals stdenv.cc.isClang [
     ./gfan-0.8beta-libcxx-threading.patch
     (fetchpatch {
       name = "clang-fix-miscompilation.patch";
@@ -65,11 +65,14 @@ stdenv.mkDerivation (finalAttrs: {
   # stdout to see if anything failed.
   checkPhase = ''
     runHook preCheck
+
     make check | tee "$TMPDIR/test.log"
-    ! grep -q "Failed tests:" "$TMPDIR/test.log"
+    if grep -q "^Failed tests:" "$TMPDIR/test.log"; then
+      exit 1
+    fi
+
     runHook postCheck
   '';
-
   meta = {
     description = "Software package for computing Gröbner fans and tropical varieties";
     license =
