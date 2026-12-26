@@ -24,14 +24,14 @@ let
 in
 buildPythonPackage rec {
   pname = "jpylyzer";
-  version = "2.3.0b2";
+  version = "2.3.0";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "openpreserve";
     repo = "jpylyzer";
     rev = version;
-    hash = "sha256-FTkkti7NSw/pF9BH1sAKcwDbA5M8oX4Ii4+oFTUsQiE=";
+    hash = "sha256-jnorRXRvtUxST7py2xqRwkqxNw0GGjL8iX5keHoMpvs=";
   };
 
   propagatedBuildInputs = [ six ];
