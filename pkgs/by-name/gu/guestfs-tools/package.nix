@@ -13,7 +13,7 @@
   gnupg,
   hivex,
   json_c,
-  libguestfs-with-appliance,
+  libguestfs-with-appliance-fedora,
   libosinfo,
   libvirt,
   libxml2,
@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
     glib
     hivex
     json_c
-    libguestfs-with-appliance
+    libguestfs-with-appliance-fedora
     libosinfo
     libvirt
     libxml2
@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   makeFlags = [
-    "LIBGUESTFS_PATH=${libguestfs-with-appliance}/lib/guestfs"
+    "LIBGUESTFS_PATH=${libguestfs-with-appliance-fedora}/lib/guestfs"
   ];
 
   installFlags = [
@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
         makeFullPerlPath [
           hivex
           libintl-perl
-          libguestfs-with-appliance
+          libguestfs-with-appliance-fedora
         ]
       }
 
