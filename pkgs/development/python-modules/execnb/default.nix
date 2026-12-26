@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "execnb";
-  version = "0.3.4";
+  version = "0.4.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-2ttR/KDOeXYnnCKQ1/5+ZLEWrlz6nmWFly496nWZbAw=";
+    hash = "sha256-gmr5+c2sgL23jIdb80v7gMxrWdqPHdY6DjK/DQ9s9oM=";
   };
 
   pythonRelaxDeps = [ "fastcore" ];
