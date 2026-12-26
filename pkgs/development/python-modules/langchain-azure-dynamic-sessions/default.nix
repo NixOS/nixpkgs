@@ -43,9 +43,7 @@ buildPythonPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/libs/azure-dynamic-sessions";
 
-  postPatch = ''
-    sed -i -E 's/"uv_build[^"]*"/"uv_build"/' pyproject.toml
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [ uv-build ];
 
