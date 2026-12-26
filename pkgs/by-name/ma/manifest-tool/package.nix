@@ -41,7 +41,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preConfigure = ''
-    export ldflags+=" -X main.gitCommit=$(cat .git-revision)"
+    export ldflags+=("-X main.gitCommit=$(cat .git-revision)")
   '';
 
   tags = lib.optionals stdenv.hostPlatform.isStatic [
@@ -54,6 +54,8 @@ buildGoModule (finalAttrs: {
   passthru.tests.version = testers.testVersion {
     package = manifest-tool;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Command line tool to create and query container image manifest list/indexes";

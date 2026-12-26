@@ -55,7 +55,7 @@ buildGoModule (finalAttrs: {
   };
 
   preBuild = ''
-    ldflags+=" -X \"github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=$(<COMMIT)\""
+    ldflags+=("-X \"github.com/seaweedfs/seaweedfs/weed/util/version.COMMIT=$(<COMMIT)\"")
   '';
 
   # Tests frequently break (mostly because of sandboxing) and keeping track of
@@ -83,6 +83,8 @@ buildGoModule (finalAttrs: {
     ${lib.getExe nix-update} --version=skip --no-src seaweedfs-worker
     ${lib.getExe nix-update} --version=skip --no-src seaweedfs-vector
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Simple and highly scalable distributed file system";
