@@ -49,6 +49,9 @@ stdenv.mkDerivation rec {
     ./better-separation.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     meson
     ninja

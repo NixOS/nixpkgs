@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   which,
   gnome,
   autoconf,
@@ -20,6 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     updateScript = gnome.updateScript { packageName = "gnome-common"; };
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of gnome-autogen.sh
+  buildInputs = lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive;
 
   propagatedBuildInputs = [
     which
