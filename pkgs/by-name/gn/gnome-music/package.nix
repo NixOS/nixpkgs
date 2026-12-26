@@ -4,7 +4,6 @@
   ninja,
   gettext,
   fetchurl,
-  gdk-pixbuf,
   tinysparql,
   libxml2,
   python3,
@@ -27,17 +26,21 @@
   libsoup_3,
   libadwaita,
   gsettings-desktop-schemas,
+  blueprint-compiler,
+  glycin-loaders,
+  libglycin,
+  libglycin-gtk4,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "gnome-music";
-  version = "50.0";
+  version = "51.0";
 
   pyproject = false;
 
   src = fetchurl {
     url = "mirror://gnome/sources/gnome-music/${lib.versions.major finalAttrs.version}/gnome-music-${finalAttrs.version}.tar.xz";
-    hash = "sha256-xyiQyn5YCc7+uHawEZn4sZcUa1wl6dV0UwGihMDzzao=";
+    hash = "sha256-PcCU2N6HvF73TUX6rzgeZ2yw0zAm20cFI5JLGeyMYE4=";
   };
 
   nativeBuildInputs = [
@@ -51,6 +54,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     desktop-file-utils
     appstream-glib
     gobject-introspection
+    blueprint-compiler
   ];
 
   buildInputs = [
@@ -58,8 +62,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     pango
     glib
     libmediaart
+    glycin-loaders
     gnome-online-accounts
-    gdk-pixbuf
+    libglycin
+    libglycin.setupHook
+    libglycin-gtk4
     python3
     grilo
     grilo-plugins
