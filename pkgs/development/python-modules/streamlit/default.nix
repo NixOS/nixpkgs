@@ -34,12 +34,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "streamlit";
-  version = "1.67.0";
+  version = "1.68.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-WBWdrhGZISJQv6X7ugdAmWEpADJmwsN9RlFR73bEjzs=";
+    hash = "sha256-yIAdlU813HQov6bK8Z80G5DgZGhi2mv9EulBRPCyulk=";
   };
 
   build-system = [ setuptools ];
