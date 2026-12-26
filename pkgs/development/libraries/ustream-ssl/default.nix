@@ -5,7 +5,7 @@
   cmake,
   pkg-config,
   libubox-nossl,
-  ssl_implementation,
+  openssl,
 }:
 
 stdenv.mkDerivation {
@@ -22,22 +22,20 @@ stdenv.mkDerivation {
     sed -r \
         -e "s|ubox_include_dir libubox/ustream.h|ubox_include_dir libubox/ustream.h HINTS ${libubox-nossl}/include|g" \
         -e "s|ubox_library NAMES ubox|ubox_library NAMES ubox HINTS ${libubox-nossl}/lib|g" \
-        -e "s|^  FIND_LIBRARY\((.+)\)|  FIND_LIBRARY\(\1 HINTS ${
-          if ssl_implementation ? lib then ssl_implementation.lib else ssl_implementation.out
-        }\)|g" \
+        -e "s|^  FIND_LIBRARY\((.+)\)|  FIND_LIBRARY\(\1 HINTS ${openssl}\)|g" \
         -i CMakeLists.txt
   '';
 
-  cmakeFlags = [ "-D${lib.toUpper ssl_implementation.pname}=ON" ];
+  cmakeFlags = [ "-DOPENSSL=ON" ];
 
   nativeBuildInputs = [
     cmake
     pkg-config
   ];
-  buildInputs = [ ssl_implementation ];
+  buildInputs = [ openssl ];
 
   passthru = {
-    inherit ssl_implementation;
+    inherit openssl;
   };
 
   meta = {

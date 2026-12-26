@@ -4920,11 +4920,7 @@ with pkgs;
 
   inherit (cosmopolitan) cosmocc;
 
-  ustream-ssl = callPackage ../development/libraries/ustream-ssl { ssl_implementation = openssl; };
-
-  ustream-ssl-mbedtls = callPackage ../development/libraries/ustream-ssl {
-    ssl_implementation = mbedtls;
-  };
+  ustream-ssl = callPackage ../development/libraries/ustream-ssl { };
 
   # Make bdb5 the default as it is the last release under the custom
   # bsd-like license
@@ -5521,11 +5517,6 @@ with pkgs;
   libubox-nossl = libubox.override { with_ustream_ssl = false; };
 
   libubox = callPackage ../development/libraries/libubox { with_ustream_ssl = true; };
-
-  libubox-mbedtls = libubox.override {
-    with_ustream_ssl = true;
-    ustream-ssl = ustream-ssl-mbedtls;
-  };
 
   libunistring = callPackage ../development/libraries/libunistring { };
 
