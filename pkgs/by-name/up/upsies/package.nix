@@ -18,14 +18,14 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "upsies";
-  version = "2026.10.14";
+  version = "2026.11.30";
   pyproject = true;
 
   src = fetchFromCodeberg {
     owner = "plotski";
     repo = "upsies";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TFJ+9N1c2Rfbh4Wkc94BaQvpqP5KGRd2yTsdY80ioD0=";
+    hash = "sha256-QD865eeBCqqD5tbpjXozpQ9FoUg70K3pwRwXLMvYE4Q=";
   };
 
   patches = [
