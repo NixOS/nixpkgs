@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   makeWrapper,
   curl,
   jq,
@@ -19,7 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "1h5p9qsczgfr450sklh2vkllcpzb7nicbs8ciyvkavh3d7hds0yy";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebang of somafm
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     install -m0755 -D src/somafm $out/bin/somafm
