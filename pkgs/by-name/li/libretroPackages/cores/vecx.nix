@@ -7,13 +7,13 @@
 }:
 mkLibretroCore {
   core = "vecx";
-  version = "0-unstable-2026-10-16";
+  version = "0-unstable-2026-12-25";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "libretro-vecx";
-    rev = "dccff5402a16d1ea7c112095a8e42632bf149506";
-    hash = "sha256-N6Erh5f3ASHa3cPyrugRb1AGRltF/AwWeEUAraSZ6UM=";
+    rev = "bbeb008965d2d80938339c86a08439b1eff736bf";
+    hash = "sha256-ex038IDavax839P/3NDy4R0bPPvHH4pQIOGQnUPjbcM=";
   };
 
   extraBuildInputs = [
