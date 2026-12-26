@@ -14,8 +14,8 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "nomacs";
-  version = "3.23.3";
-  hash = "sha256-Liv09fgwQs6c0mA/35I+fAQV32SrG4gnFTewftfn/h8=";
+  version = "3.23.5";
+  hash = "sha256-pxeUv/9GVQkZn4L33f9aG/Eri3eEbk0boAEzL3djphM=";
 
   src = fetchFromGitHub {
     owner = "nomacs";
