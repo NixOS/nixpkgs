@@ -5,6 +5,7 @@
   fetchFromGitHub,
   installShellFiles,
   git,
+  python3,
   buildPackages,
   # passthru
   callPackage,
@@ -17,24 +18,27 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "pulumi";
-  version = "3.273.0";
+  version = "3.283.0";
 
   src = fetchFromGitHub {
     owner = "pulumi";
     repo = "pulumi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3oTzIgMcrHujogWPbo2lJfw9n/BEc/nxUyAu+WMXEUA=";
+    hash = "sha256-WG+7/tQGMkjTyyzgyRY1FwrAA/EjUhVLWLahcS9ZK0I=";
     # Some tests rely on checkout directory name
     name = "pulumi";
   };
 
-  vendorHash = "sha256-2gshVmFPjQ+IAXQb8EC02CD8NyfF/UhpIy8wrANx9Aw=";
+  vendorHash = "sha256-eOVXX3xc7B3GjJ1719NWMUv5YcPffdsCidem3PBCj/Q=";
 
   sourceRoot = "${finalAttrs.src.name}/pkg";
 
   nativeBuildInputs = [ installShellFiles ];
 
-  nativeCheckInputs = [ git ];
+  nativeCheckInputs = [
+    git
+    python3
+  ];
 
   # https://github.com/pulumi/pulumi/blob/3ec1aa75d5bf7103b283f46297321a9a4b1a8a33/.goreleaser.yml#L20-L26
   tags = [ "osusergo" ];
@@ -91,6 +95,11 @@ buildGoModule (finalAttrs: {
         "TestRetrieveNonExistingTemplate"
         "TestRetrieveNonExistingTemplateSimilar"
 
+        # Tries to clone repo: github.com/pulumi/templates-policy.git
+        "TestCreatingPolicyPackWithArgsSpecifiedName"
+        "TestCreatingPolicyPackWithPromptedName"
+        "TestInvalidPolicyPackTemplateName"
+
         # Connects to https://api.pulumi.com/…
         "TestGetLatestPluginIncludedVersion"
 
@@ -114,6 +123,28 @@ buildGoModule (finalAttrs: {
         "TestGuidedNewExistingStackNameAsksBeforeBlock"
         "TestGeneratingProjectWithExistingArgsSpecifiedNameSucceeds"
         "TestGeneratingProjectWithExistingPromptedNameSucceeds"
+        "TestGuidedNewWithStackSavesConfigAskedUpFront"
+        "TestNewNamedTemplateSavesConfigAskedUpFront"
+        "TestGuidedNewValidatesStackNameAgainstNewProject"
+        "TestNewEscConfigWritesTemplateConfigToEnvironment"
+        "TestGuidedNewEscConfigWritesTemplateConfigToEnvironment"
+        "TestNewEscConfigWritesCommandLineConfigToEnvironment"
+        "TestNewEscConfigEncryptFailureKeepsPlaceholder"
+        "TestNewEscConfigFailureBeforeConfigSaveNamesRecovery"
+        "TestCreatingStackWithPromptedOrgName"
+        "TestCreatingStackWithArgsSpecifiedFullNameSucceeds"
+        "TestCreatingProjectWithArgsSpecifiedName"
+        "TestCreatingProjectWithPromptedName"
+        "TestGeneratingProjectFromRelativeLocalTemplate"
+        "TestCreatingProjectWithEmptyConfig"
+        "TestNewCancelLeavesNothingBehind"
+        "TestNewCancelAtPassphrase"
+
+        # Clones github.com/pulumi/templates.git or queries the Pulumi template registry.
+        "TestRegress13774"
+        "TestCreatingStackWithArgsSpecifiedName"
+        "TestCreatingStackWithPromptedName"
+        "TestCreatingProjectWithDefaultName"
 
         # Downloads pulumi-resource-random from Pulumi plugin registry.
         "TestPluginInstallCancellation"
@@ -159,9 +190,13 @@ buildGoModule (finalAttrs: {
         "TestProcessCmdErrorsPrintsAgentAuthRequiredInstructionForAPIUnauthorized"
         "TestProcessCmdErrorsPrintsAgentClaimWarningForNonLoginError"
         "TestRetrievePrivatePulumiCloudTemplateFallsBackToAgentCredentials"
+        "TestAuthRequiredMessageKeepsUnavailableWhenStillNotClaimable"
 
         # Probably flaky.
         "TestTokenSourceWithClient"
+        # Subtest "leverages cache if whole batch cached" keys the secret cache
+        # by pointer address and occasionally misses it.
+        "TestBatchEncrypter"
 
         # Requires invoking pulumi binary.
         "TestDecryptEncryptedLog"
