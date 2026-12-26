@@ -3238,9 +3238,9 @@
   };
 
   tql = {
-    version = "1.2.1";
+    version = "1.5.2";
     url = "github:tenzir/tree-sitter-tql";
-    hash = "sha256-88P6PVKh011Nf1ht9L29cSPRCanlXwHP9r4JE+///Ck=";
+    hash = "sha256-IFvW+tSkHiE3jppB3n66FmwY4LhbHbpCigdWO1brcKI=";
     meta.license = lib.licenses.mit;
   };
 
