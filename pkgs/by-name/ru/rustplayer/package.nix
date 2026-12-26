@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage {
   pname = "rustplayer";
-  version = "1.1.2-unstable-2026-06-02";
+  version = "1.1.4-unstable-2026-06-02";
 
   src = fetchFromGitHub {
     fetchSubmodules = true;
@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage {
   postPatch = ''
     substituteInPlace thirdparty/ffmpeg-decoder-rs/Cargo.toml \
       --replace-fail ', "static", "build"]' ']'
-  ''; 
+  '';
   cargoHash = "sha256-Z/bIPcsy97PvabSckNHfJcY96ZlLxi72OMTtFctF/eE=";
 
   nativeBuildInputs = [
