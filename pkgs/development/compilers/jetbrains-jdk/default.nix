@@ -53,7 +53,6 @@ callPackage ./common.nix
           "--with-speechd-include=/usr/include/speech-dispatcher" \
           "--with-speechd-include=${lib.getDev speechd-minimal}/include/speech-dispatcher"
     '';
-    vendorVersionString = "nix/JBR-${javaVersion}-b${build}${if withJcef then "-jcef" else ""}";
     extraConfigureFlags = [
       "--with-wayland-protocols=${wayland-protocols.out}/share/wayland-protocols"
     ];

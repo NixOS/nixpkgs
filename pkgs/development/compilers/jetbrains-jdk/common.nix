@@ -39,7 +39,6 @@
   srcHash,
   jcefPackage ? null,
   extraBuildPhase ? "",
-  vendorVersionString ? null,
   extraConfigureFlags ? [ ],
   extraNativeBuildInputs ? [ ],
   extraBuildInputs ? [ ],
@@ -57,6 +56,7 @@ let
   cpu = stdenv.hostPlatform.parsed.cpu.name;
   version = "${javaVersion}-b${build}";
   openjdkTag = "jbr-release-${javaVersion}b${build}";
+  vendorVersionString = "nix/JBR-${version}${lib.optionalString withJcef "-jcef"}";
 in
 jdk.overrideAttrs (oldAttrs: {
   pname = "jetbrains-jdk" + lib.optionalString withJcef "-jcef";
@@ -103,12 +103,16 @@ jdk.overrideAttrs (oldAttrs: {
         --host=*)
           # intentionally omit flag
           ;;
-        ${lib.optionalString (vendorVersionString != null) ''
-          --with-vendor-version-string=*)
-            # Replace the flag from the JDK to include that it is JBR and the package version, so it passes the installation tests
-            realConfigureFlags+=('--with-vendor-version-string="${vendorVersionString}"')
-            ;;
-        ''}
+        --with-version-string=*)
+          # Omit so the version comes from the JBR source
+          ;;
+        --with-vendor-name=*)
+          # Omit so the vendor stays JetBrains, which Gradle toolchains look for
+          ;;
+        --with-vendor-version-string=*)
+          # Replace the flag from the JDK to include that it is JBR and the package version, so it passes the installation tests
+          realConfigureFlags+=('--with-vendor-version-string="${vendorVersionString}"')
+          ;;
         *)
           realConfigureFlags+=("$configureFlag")
           ;;
