@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   telegram-desktop,
+  rustPlatform,
   withWebkit ? true,
 }:
 
@@ -10,14 +11,20 @@ telegram-desktop.override {
   inherit withWebkit;
   unwrapped = telegram-desktop.unwrapped.overrideAttrs (old: rec {
     pname = "64gram-unwrapped";
-    version = "1.2.15";
+    version = "1.2.16";
 
     src = fetchFromGitHub {
       owner = "TDesktop-x64";
       repo = "tdesktop";
       tag = "v${version}";
-      hash = "sha256-DqVvLH9Vwn80gFpF+ASzx2T4j/NCSDfAtcKNDhcs6N4=";
+      hash = "sha256-TtPaE0uXuhChLzup1QyXPItXjHIC4M09M6efs1OkG44=";
       fetchSubmodules = true;
+    };
+
+    cargoDeps = rustPlatform.fetchCargoVendor {
+      inherit pname version src;
+      inherit (old) cargoRoot;
+      hash = "sha256-NAjFvRuwebJ3sWVNhnEfyzBa3i8MTFG3lHJ7f3Keqb4=";
     };
 
     meta = {
