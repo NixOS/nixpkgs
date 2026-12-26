@@ -1,0 +1,50 @@
+diff --git a/src-tauri/src/main.rs b/src-tauri/src/main.rs
+index d90487c..66955ce 100644
+--- a/src-tauri/src/main.rs
++++ b/src-tauri/src/main.rs
+@@ -3,6 +3,45 @@
+     windows_subsystem = "windows"
+ )]
+ 
++#[cfg(target_os = "linux")]
++fn merge_env_paths(key: &str, additions: &str, prepend: bool) {
++    let existing = std::env::var(key).unwrap_or_default();
++    let existing_entries: Vec<&str> = existing.split(':').filter(|s| !s.is_empty()).collect();
++    let new_entries: Vec<&str> = additions
++        .split(':')
++        .filter(|s| !s.is_empty() && !existing_entries.contains(s))
++        .collect();
++
++    if new_entries.is_empty() {
++        return;
++    }
++
++    let combined: Vec<&str> = if prepend {
++        new_entries.into_iter().chain(existing_entries).collect()
++    } else {
++        existing_entries.into_iter().chain(new_entries).collect()
++    };
++    std::env::set_var(key, combined.join(":"));
++}
++
++#[cfg(target_os = "linux")]
++fn set_env_default(key: &str, value: &str) {
++    if std::env::var_os(key).is_none() {
++        std::env::set_var(key, value);
++    }
++}
++
+ fn main() {
++    #[cfg(target_os = "linux")]
++    {
++        merge_env_paths("GIO_EXTRA_MODULES", "@GIO_EXTRA_MODULES@", true);
++        merge_env_paths("GST_PLUGIN_SYSTEM_PATH_1_0", "@GST_PLUGIN_SYSTEM_PATH_1_0@", true);
++        // Preserve XDG default search paths before appending Nix store schema dirs.
++        set_env_default("XDG_DATA_DIRS", "/usr/local/share/:/usr/share/");
++        merge_env_paths("XDG_DATA_DIRS", "@GSETTINGS_SCHEMAS_PATH@", false);
++        set_env_default("GDK_PIXBUF_MODULE_FILE", "@GDK_PIXBUF_MODULE_FILE@");
++        set_env_default("WEBKIT_GST_ALLOWED_URI_PROTOCOLS", "asset");
++        set_env_default("__NV_DISABLE_EXPLICIT_SYNC", "1");
++    }
+     app_lib::run()
+ }
