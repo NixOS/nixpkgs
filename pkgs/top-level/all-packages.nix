@@ -1371,10 +1371,6 @@ with pkgs;
 
   coloredlogs = with python3Packages; toPythonApplication coloredlogs;
 
-  czkawka-full = czkawka.wrapper.override {
-    extraPackages = [ ffmpeg ];
-  };
-
   inherit (callPackages ../tools/misc/coreboot-utils { })
     msrtool
     cbmem
