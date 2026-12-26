@@ -3,7 +3,6 @@
   fetchpatch,
   lib,
   mkNginxPlugin,
-  stdenv,
 }:
 
 mkNginxPlugin (finalAttrs: {
@@ -31,7 +30,6 @@ mkNginxPlugin (finalAttrs: {
     description = "Streaming ZIP archiver for nginx";
     homepage = "https://github.com/evanmiller/mod_zip";
     license = lib.licenses.bsd3;
-    broken = stdenv.hostPlatform.isDarwin;
     maintainers = with lib.maintainers; [
       DutchGerman
       friedow
