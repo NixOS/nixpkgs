@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   openssl,
+  testers,
   nix-update-script,
 }:
 
@@ -36,7 +37,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # `proxy_client::fetch_token_test` spins up a warp server during `cargo test`.
   __darwinAllowLocalNetworking = true;
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests.version = testers.testVersion {
+      package = finalAttrs.finalPackage;
+      version = "${finalAttrs.meta.mainProgram} ${finalAttrs.version}";
+    };
+  };
 
   meta = {
     description = "Expose your local game server to the Internet";
