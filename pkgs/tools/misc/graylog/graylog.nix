@@ -14,6 +14,7 @@
   hash,
   maintainers,
   license,
+  knownVulnerabilities ? [ ],
 }:
 stdenv.mkDerivation rec {
   pname = "graylog_${lib.versions.majorMinor version}";
@@ -53,6 +54,7 @@ stdenv.mkDerivation rec {
     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
     inherit license;
     inherit maintainers;
+    inherit knownVulnerabilities;
     mainProgram = "graylogctl";
     platforms = lib.platforms.unix;
   };

@@ -3,9 +3,16 @@
   name = "graylog";
   meta.maintainers = [ ];
 
+  node.pkgsReadOnly = false;
+
   nodes.machine =
     { pkgs, ... }:
     {
+      nixpkgs.config.permittedInsecurePackages = [
+        pkgs.elasticsearch.name
+        pkgs.graylog-6_0.name
+      ];
+
       virtualisation.memorySize = 4096;
       virtualisation.diskSize = 1024 * 6;
 
