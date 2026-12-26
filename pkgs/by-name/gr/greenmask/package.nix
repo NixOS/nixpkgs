@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "greenmask";
-  version = "0.3.0";
+  version = "0.3.2";
 
   src = fetchFromGitHub {
     owner = "GreenmaskIO";
     repo = "greenmask";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9ZJnwzgOliS/nRAMHoyzkD0ub/yyVsLYVPlpyvjPCpk=";
+    hash = "sha256-pmlBaXTswJK8x9BZG9Ds83+SpKwtOsxjobCiXHMaMbU=";
   };
 
-  vendorHash = "sha256-Ypf5xqLGcIK2AyRFIywGXGnc0CZd2DkDdVa854+yS0Y=";
+  vendorHash = "sha256-6Ysn9v8wXzhjQ/oj/w+mp4kafsU/KVjWBVWEBbQSSYM=";
 
   subPackages = [ "cmd/greenmask/" ];
 
