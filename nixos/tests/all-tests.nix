@@ -1910,6 +1910,9 @@ in
   tandoor-recipes-media = runTest ./tandoor-recipes-media.nix;
   tandoor-recipes-script-name = runTest ./tandoor-recipes-script-name.nix;
   tang = runTest ./tang.nix;
+  tangled-bobbin = runTest ./tangled-bobbin.nix;
+  tangled-knot = runTest ./tangled-knot.nix;
+  tangled-spindle = runTest ./tangled-spindle.nix;
   taskchampion-sync-server = runTest ./taskchampion-sync-server.nix;
   taskserver = runTest ./taskserver.nix;
   tayga = runTest ./tayga.nix;
