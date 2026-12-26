@@ -14,6 +14,7 @@ let
     mkOption
     mkPackageOption
     getExe
+    optionalAttrs
     types
     ;
 in
@@ -67,6 +68,16 @@ in
           This adds `services.tika.port` to `networking.firewall.allowedTCPPorts`.
         '';
       };
+
+      restrictNetwork = mkOption {
+        type = types.bool;
+        default = false;
+        description = ''
+          Restrict the service to loopback network access only.
+
+          This prevents potentially malicious documents from accessing the network.
+        '';
+      };
     };
   };
 
@@ -93,6 +104,10 @@ in
           DynamicUser = true;
           StateDirectory = "tika";
           CacheDirectory = "tika";
+        }
+        // optionalAttrs cfg.restrictNetwork {
+          IPAddressAllow = "localhost";
+          IPAddressDeny = "any";
         };
     };
 

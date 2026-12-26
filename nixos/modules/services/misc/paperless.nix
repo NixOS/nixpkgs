@@ -456,6 +456,9 @@ in
       default = false;
       description = ''
         Whether to configure Tika and Gotenberg to process Office and e-mail files with OCR.
+
+        This also limits these services to loopback network access only, see
+        {option}`services.gotenberg.restrictNetwork` and {option}`services.tika.restrictNetwork`.
       '';
     };
 
@@ -773,11 +776,13 @@ in
           # https://github.com/paperless-ngx/paperless-ngx/blob/v3.3.1/docker/compose/docker-compose.sqlite-tika.yml#L64-L66
           chromium.disableJavascript = true;
           extraArgs = [ "--chromium-allow-list=^file:///tmp/.*" ];
+          restrictNetwork = lib.mkDefault true;
         };
 
         services.tika = lib.mkIf cfg.configureTika {
           enable = true;
           enableOcr = true;
+          restrictNetwork = lib.mkDefault true;
         };
       }
 
