@@ -44,6 +44,8 @@ in
 pythonPackages.buildPythonApplication rec {
   inherit pname version src;
   missingHashes = ./missing-hashes.json;
+  # upstream doesn't define Python package name
+  dontCheckPythonMetadata = true;
 
   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
     inherit missingHashes;
