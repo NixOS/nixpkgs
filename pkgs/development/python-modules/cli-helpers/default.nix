@@ -12,13 +12,13 @@
 
 buildPythonPackage rec {
   pname = "cli-helpers";
-  version = "2.15.1";
+  version = "2.15.7";
   pyproject = true;
 
   src = fetchPypi {
     pname = "cli_helpers";
     inherit version;
-    hash = "sha256-6cCCbdooVXRetjs/2OM7asiIEYjyupHlGlFu2DP8DLg=";
+    hash = "sha256-vYbvZSs3DFuZT1wDf3u2nZbxEVzbTpUekpDWe4sgP/c=";
   };
 
   build-system = [ setuptools ];
