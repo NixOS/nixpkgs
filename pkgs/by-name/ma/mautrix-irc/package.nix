@@ -1,15 +1,17 @@
 {
   lib,
-  buildGoModule,
   fetchFromGitHub,
+  mkMautrixBridge,
   nix-update-script,
+  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
+  # encryption. goolm is the default upstream since December 2026; set this to
+  # false to use libolm instead.
+  withGoolm ? true,
 }:
 
-buildGoModule (finalAttrs: {
+mkMautrixBridge {
   pname = "mautrix-irc";
   version = "0-unstable-2026-12-16";
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "mautrix";
@@ -20,17 +22,15 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-hzemx6QXGKEUANonWMrUxK8IyZmAFXQDnEFwhN6XLj8=";
 
-  doCheck = true;
+  inherit withGoolm;
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
-    homepage = "https://github.com/mautrix/irc";
     description = "Matrix-IRC DM puppeting bridge";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [
       logn
     ];
-    mainProgram = "mautrix-irc";
   };
-})
+}
