@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   which,
   bison,
   flex,
@@ -25,9 +26,14 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
+    flex # libfl for the yywrap check of AC_PROG_LEX
     libmaa
     zlib
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     bison
