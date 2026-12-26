@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vitejs";
-  version = "8.4.2";
+  version = "8.4.5";
 
   src = fetchFromGitHub {
     owner = "vitejs";
     repo = "vite";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-y0BByEueKLOTxqlSB390ro7tXJNpoWGQKS+br6VEY9w=";
+    hash = "sha256-9zV6BWhiO6Bhdl+Kj8tt9OMBjQw6dgc1uSP9r02fkJ8=";
   };
 
   nativeBuildInputs = [
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-3tM5yIqe6vkyxL8Gj+xceGg8R0N1guBwS8gd1ZJqGpA=";
+    hash = "sha256-ds55dreZDZRPCz1dTdasSoa/Al6TzyqJlDTjeP9vaY8=";
   };
 
   buildPhase = ''
