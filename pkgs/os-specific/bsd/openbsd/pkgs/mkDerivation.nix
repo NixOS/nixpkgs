@@ -9,6 +9,7 @@
   source,
   bsdSetupHook,
   openbsdSetupHook,
+  openbsd-lib,
   makeMinimal,
   install,
   tsort,
@@ -27,16 +28,6 @@ lib.makeOverridable (
         stdenvLibcMinimal
       else
         stdenv;
-
-    machineMap = {
-      aarch64 = "arm64";
-      armv7l = "armv7";
-      i486 = "i386";
-      i586 = "i386";
-      i686 = "i386";
-      x86_64 = "amd64";
-      riscv64 = "riscv64";
-    };
 
     archMap = {
       aarch64 = "aarch64";
@@ -82,7 +73,7 @@ lib.makeOverridable (
       env = rec {
         HOST_SH = stdenv'.shell;
 
-        MACHINE = machineMap.${stdenv'.hostPlatform.parsed.cpu.name};
+        MACHINE = openbsd-lib.mkBsdMachine stdenv'.hostPlatform;
         MACHINE_ARCH = archMap.${stdenv'.hostPlatform.parsed.cpu.name};
         MACHINE_CPU = MACHINE_ARCH;
 
