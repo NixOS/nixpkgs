@@ -46,6 +46,9 @@ self: super:
     # issues finding libcharset.h without libiconv in buildInputs on darwin.
     with-utf8 = addExtraLibrary pkgs.libiconv super.with-utf8;
 
+    # sdl2's pkg-config flags on darwin add -lSDL2main, which isn't found without SDL2 in buildInputs.
+    retroclash-sim = addExtraLibrary pkgs.SDL2 super.retroclash-sim;
+
     git-annex = overrideCabal (drv: {
       # We can't use testFlags since git-annex side steps the Cabal test mechanism
       preCheck = drv.preCheck or "" + ''
