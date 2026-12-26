@@ -5570,11 +5570,6 @@ with pkgs;
     asciidoc = asciidoc-full;
   };
 
-  matterhorn =
-    # TODO: Erroneous references to GHC on aarch64-darwin: https://github.com/NixOS/nixpkgs/issues/318013
-    (if stdenv.hostPlatform.isDarwin then lib.id else haskell.lib.compose.justStaticExecutables)
-      haskellPackages.matterhorn;
-
   inherit
     ({
       mbedtls_4 = callPackage ../by-name/mb/mbedtls/4.nix { };
