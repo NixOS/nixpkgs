@@ -14,6 +14,8 @@
 
   crowdanki = callPackage ./crowdanki { };
 
+  fieldreporter = callPackage ./fieldreporter { };
+
   fsrs4anki-helper = callPackage ./fsrs4anki-helper { };
 
   image-occlusion-enhanced = callPackage ./image-occlusion-enhanced { };
