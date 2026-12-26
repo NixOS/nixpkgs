@@ -1,0 +1,25 @@
+From a53a8668028e57ccbd72096762058e7201247a5f Mon Sep 17 00:00:00 2001
+From: airone01 <airone01@proton.me>
+Date: Wed, 9 Dec 2026 17:21:42 +0100
+Subject: [PATCH 2/2] ant: disable testing
+
+---
+ build.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/build.xml b/build.xml
+index 0b01d68..21b29ed 100644
+--- a/build.xml
++++ b/build.xml
+@@ -884,7 +884,7 @@
+        ===================================================================
+   -->
+   <target name="dist-lite"
+-    depends="jars,test-jar"
++    depends="jars"
+     description="--> creates a minimum distribution to run Apache Ant">
+ 
+     <mkdir dir="${dist.dir}"/>
+-- 
+2.56.1
+
