@@ -1,0 +1,16 @@
+max_align_t is defined by GCC's stddef.h as well, but differently, which leads
+to a "conflicting declaration" error. Avoid defining it in GCC, falling back to
+the NetBSD-provided definition.
+
+--- a/sys/sys/stddef.h
++++ b/sys/sys/stddef.h
+@@ -103,6 +103,8 @@ typedef union {
+ 	long double _ld;
+ 	long long int _ll;
+ } max_align_t;
++#define __CLANG_MAX_ALIGN_T_DEFINED
++#define _GCC_MAX_ALIGN_T
+ #endif
+ 
+ #if defined(_BSD_WCHAR_T_) && !defined(__cplusplus)
+
