@@ -32,7 +32,7 @@ let
     };
   };
   pname = "dep-tree";
-  version = "0.23.4";
+  version = "0.25.0";
 in
 buildGoModule {
   inherit pname version;
@@ -41,10 +41,10 @@ buildGoModule {
     owner = "gabotechs";
     repo = "dep-tree";
     rev = "v${version}";
-    hash = "sha256-m+afcnwVvPrD+S7c/kfE8mqlD7kO+VPI6sSXCCjXWZM=";
+    hash = "sha256-LCzDnOiOoszdyJ+5fYqoF0lMU86887y+kkxKftzasrk=";
   };
 
-  vendorHash = "sha256-KoVOjZq+RrJ2gzLnANHPPtbEY1ztC0rIXWD9AXAxqMg=";
+  vendorHash = "sha256-i54NzJl8o614Gur9dCzkc+MxnIoY/oS0pRw/YuRLP94=";
 
   preCheck = ''
     substituteInPlace internal/tui/tui_test.go \
