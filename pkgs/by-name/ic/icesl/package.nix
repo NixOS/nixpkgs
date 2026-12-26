@@ -12,15 +12,14 @@
   libsm,
   libxext,
   glibc,
-  lua5_2_compat,
-  luabind,
+  lua5_1,
+  openssl,
   glfw,
-  libgccjit,
   dialog,
   makeWrapper,
 }:
 let
-  lua = lua5_2_compat;
+  lua = lua5_1;
   lpath = lib.makeLibraryPath [
     libxmu
     libxi
@@ -34,26 +33,27 @@ let
     glibc
     lua
     glfw
-    luabind
-    libgccjit
+    openssl
+    stdenv.cc.cc.lib
   ];
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
   pname = "iceSL";
-  version = "2.4.1";
+  version = "2.5.3";
+
+  # icesl.loria.fr now redirects to icesl/icesl-builds, which only carries amd64
+  # beta snapshots, so the 2.5.3 release is fetched from the Internet Archive.
 
   src =
     if stdenv.hostPlatform.system == "x86_64-linux" then
       fetchzip {
-        url = "https://icesl.loria.fr/assets/other/download.php?build=${version}&os=amd64";
-        extension = "zip";
-        sha256 = "0rrnkqkhlsjclif5cjbf17qz64vs95ja49xarxjvq54wb4jhbs4l";
+        url = "https://web.archive.org/web/20261006202836id_/https://icesl.loria.fr/assets/packages/linux/amd64/IceSL_amd64.zip";
+        sha256 = "1rbg2gxf6p08d3jkfrnjm9mzfq4babcl52mcbp6df5lnqj54gg7l";
       }
     else if stdenv.hostPlatform.system == "i686-linux" then
       fetchzip {
-        url = "https://icesl.loria.fr/assets/other/download.php?build=${version}&os=i386";
-        extension = "zip";
-        sha256 = "0n2yyxzw0arkc70f0qli4n5chdlh9vc7aqizk4v7825mcglhwlyh";
+        url = "https://web.archive.org/web/20261006202836id_/https://icesl.loria.fr/assets/packages/linux/i386/IceSL_i386.zip";
+        sha256 = "01znrqalb9iwajly4iww99by5j56w21dk9pxk7ah8fzghlyn0kcz";
       }
     else
       throw "Unsupported architecture";
@@ -61,15 +61,18 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [ makeWrapper ];
   installPhase = ''
     cp -r ./ $out
-    rm $out/bin/*.so
-    mkdir $out/oldbin
+    rm $out/bin/liblua.so
+    # nixpkgs luabind only provides a static library
+    mkdir $out/oldbin $out/lib
+    mv $out/bin/libluabind.so $out/lib/libluabind.so
     mv $out/bin/IceSL-slicer $out/oldbin/IceSL-slicer
     runHook postInstall
   '';
 
   postInstall = ''
+    patchelf --set-rpath "${lpath}" $out/lib/libluabind.so
     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-      --set-rpath "${lpath}" \
+      --set-rpath "$out/lib:${lpath}" \
       $out/oldbin/IceSL-slicer
     makeWrapper $out/oldbin/IceSL-slicer $out/bin/icesl --prefix PATH : ${dialog}/bin
   '';
