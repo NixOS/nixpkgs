@@ -3,9 +3,10 @@
   rustPlatform,
   fetchFromGitLab,
   pkg-config,
+  capnproto,
   makeWrapper,
   nettle_3,
-  openssl,
+  aws-lc,
   sqlite,
   gnupg,
   execline,
@@ -15,27 +16,28 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sequoia-chameleon-gnupg";
-  version = "0.13.1";
+  version = "0.13.2";
 
   src = fetchFromGitLab {
     owner = "sequoia-pgp";
     repo = "sequoia-chameleon-gnupg";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-K9aeWrqJGPx2RymCXWNdNUTXXtO4NNm6Rd3jz+YxEi0=";
+    hash = "sha256-+NZ6IVYcF+g65r883l5waTsuK1KeHJo4P66P3TTQ06s=";
   };
 
-  cargoHash = "sha256-d+Ew05pYpUepqsYLTcI3j2qcplXn2hDACyzXXDx6hNg=";
+  cargoHash = "sha256-yoZExW2gulDFB6oc5rFizeYXXcVwrQbGlAgE2FdJlUA=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook
     pkg-config
+    capnproto
     makeWrapper
     installShellFiles
   ];
 
   buildInputs = [
     nettle_3
-    openssl
+    aws-lc
     sqlite
   ];
 
