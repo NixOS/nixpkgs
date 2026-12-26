@@ -7,16 +7,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "meshcentral";
-  version = "1.3.2";
+  version = "1.3.3";
 
   src = fetchFromGitHub {
     owner = "Ylianst";
     repo = "MeshCentral";
     tag = finalAttrs.version;
-    hash = "sha256-xS9R7fhFDQKmKtsNw8aZw8EwByx3rXYZDD93ma5DOWg=";
+    hash = "sha256-umF6uO937HriHktq4eIurr9+ViL9zwTM7hHNwENfbzI=";
   };
 
-  npmDepsHash = "sha256-CxalB/RdxXJcde/hn5dsJp8ykLrBSag+oIE4SKpCwq4=";
+  npmDepsHash = "sha256-hHDdYMLTC+qofISEysGwmDczEnIDbLGCMXru0t/VPzs=";
 
   # node-gyp needs distutils
   nativeBuildInputs = [ (nodejs.python.withPackages (ps: [ ps.setuptools ])) ];
