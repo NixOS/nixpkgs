@@ -31,14 +31,14 @@ in
 
 buildPythonPackage (finalAttrs: {
   pname = "python-arango";
-  version = "8.3.7";
+  version = "8.3.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "arangodb";
     repo = "python-arango";
     tag = finalAttrs.version;
-    hash = "sha256-NW4z5ozA6MbKzbMcNb8dK/7vSmJTrJZlIE7sMg59nrU=";
+    hash = "sha256-u7ob1h1PD+vLWbMU9MoUAUvCgR+mDmPwLAD1EZolJ50=";
   };
 
   build-system = [
