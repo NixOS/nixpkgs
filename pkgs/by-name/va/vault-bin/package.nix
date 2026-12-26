@@ -6,7 +6,7 @@
 
 stdenv.mkDerivation rec {
   pname = "vault-bin";
-  version = "2.2.2";
+  version = "2.2.3";
 
   src =
     let
@@ -19,10 +19,10 @@ stdenv.mkDerivation rec {
         aarch64-darwin = "darwin_arm64";
       };
       hash = selectSystem {
-        x86_64-linux = "sha256-uV7scV/uXZTa1e2R2XTManncl2iHXeRoic0eL1KkCF4=";
-        aarch64-linux = "sha256-zDVVc88PuqG2KatYb8gaqqn88q0fUiq1ml0oYhPZMR8=";
-        i686-linux = "sha256-Ul3SxXYCWe69+v+GKoK6Cj2A9LikfWL9dwfmpe8aFyw=";
-        aarch64-darwin = "sha256-9bk5pP8trtQXBDEPS3Xcm9KNH+/QXYRh/KuhniJyaQk=";
+        x86_64-linux = "sha256-MmkZx9UctAgVJTzYx9JewP9BzSx6HzJScV6mdKXUvGQ=";
+        aarch64-linux = "sha256-porHUMDUlzG5eojf+ab63JEyxN1H2du9IKnK2X//RAg=";
+        i686-linux = "sha256-H15d68dg4Ifr2Rdx2w4+9qhj5Kthed8ehmjB/yTDrbY=";
+        aarch64-darwin = "sha256-KpfnHBkkxIaSq62itrqAVbn7jj5JG9hDEHEfGMV1OgQ=";
       };
     in
     fetchzip {
