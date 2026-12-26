@@ -1,0 +1,34 @@
+diff --git a/src/core/initfile.c b/src/core/initfile.c
+index 25cc04143..cb629264d 100644
+--- a/src/core/initfile.c
++++ b/src/core/initfile.c
+@@ -127,8 +127,27 @@ static int get_key_data(GKeyFile *kf, struct settings_access *desc) {
+ 			strs = g_key_file_get_string_list(kf, desc->group, desc->key, &len, NULL);
+ 			if (strs && len > 0) {
+ 				GSList *list = NULL;
+-				for (gsize i = 0; i < len; i++)
+-					list = g_slist_prepend(list, strs[i]);
++				gboolean is_script_path = !strcmp(desc->group, "gui") &&
++						!strcmp(desc->key, "script_path");
++				const gchar *system_scripts = is_script_path ?
++						siril_get_system_data_dir() : NULL;
++				for (gsize i = 0; i < len; i++) {
++					/* The bundled scripts directory is persisted as an
++					 * absolute path that becomes stale whenever Siril is
++					 * upgraded (for instance when the Nix store path
++					 * changes). Replace any such entry with the current
++					 * system data directory so the bundled scripts keep
++					 * being found. */
++					if (system_scripts &&
++							g_str_has_prefix(strs[i], "/nix/store/") &&
++							g_str_has_suffix(strs[i], "/share/siril/scripts")) {
++						list = g_slist_prepend(list,
++								g_build_filename(system_scripts, "scripts", NULL));
++						g_free(strs[i]);
++					} else {
++						list = g_slist_prepend(list, strs[i]);
++					}
++				}
+ 				list = g_slist_reverse(list); // Preserve order
+ 				GSList *old_list = *((GSList**)desc->data);
+ 				if (old_list)
