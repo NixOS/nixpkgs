@@ -102,7 +102,8 @@ lib.fix (self: {
           self.errors self.attrs ctx attrs
         else
           concatMap (
-            name: lib.optionals (!verify attrs.${name}) (self.errors t "${ctx}.${name}" attrs.${name})
+            name:
+            if !verify attrs.${name} then self.errors t "${ctx}.${name}" attrs.${name} else [ ]
           ) (attrNames attrs);
     };
 
@@ -224,7 +225,7 @@ lib.fix (self: {
           concatMap (
             k:
             if fieldVerifiers ? ${k} then
-              lib.optionals (!fieldVerifiers.${k} v.${k}) (self.errors fields.${k} "${ctx}.${k}" v.${k})
+              if !fieldVerifiers.${k} v.${k} then self.errors fields.${k} "${ctx}.${k}" v.${k} else [ ]
             else
               [
                 "${ctx}: key '${k}' is unrecognized; expected one of: \n  [${
