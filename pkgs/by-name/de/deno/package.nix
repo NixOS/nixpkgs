@@ -39,7 +39,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "deno";
-  version = "2.9.8";
+  version = "2.9.9";
 
   __structuredAttrs = true;
 
@@ -54,10 +54,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     repo = "deno";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true; # required for tests
-    hash = "sha256-piJetMgFpg8xzEveqRQEq4kJINaLRDOrHp7Nd0z8wok=";
+    hash = "sha256-UkyuV980fiPSVXAGs9O5LMCSo/WH0rl7PHvWnauP/Kk";
   };
 
-  cargoHash = "sha256-LNYXzS0oespQMeT/1fGcOvaDy5ErVeY7jUPL19OgeZ4=";
+  cargoHash = "sha256-I7uEIFbCfuOKDkQZEVs894SRVIwRcdjJRG/UFaaQVOk=";
 
   patches = [
     ./patches/0002-tests-replace-hardcoded-paths.patch
