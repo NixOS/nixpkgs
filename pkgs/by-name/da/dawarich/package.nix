@@ -4,6 +4,7 @@
   bundlerEnv,
   fetchFromGitHub,
   fetchNpmDeps,
+  fetchpatch2,
   nixosTests,
   nodejs,
   npmHooks,
@@ -51,6 +52,13 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/Freika/dawarich/security/advisories/GHSA-x483-3xv3-vp52
     # Original diff: https://github.com/Freika/dawarich/commit/46be6bab0393522183f9f18b48d9639ebc2820f4
     ./0003-GHSA-x483-3xv3-vp52.diff
+    # Fix for CVE-2026-158232
+    # https://nvd.nist.gov/vuln/detail/cve-2026-158232
+    (fetchpatch2 {
+      name = "CVE-2026-158232.patch";
+      url = "https://github.com/Freika/dawarich/commit/d9896716e324518521aa333246e6fd7df07b9c8a.patch?full_index=1";
+      hash = "sha256-2e3AHOBYTnFnJpd2uNHunp9sAodiibkBVg9LsWPcaCQ=";
+    })
   ];
 
   postPatch = ''
