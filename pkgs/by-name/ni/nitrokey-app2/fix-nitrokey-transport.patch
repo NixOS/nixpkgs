@@ -1,0 +1,29 @@
+--- a/nitrokeyapp/device_data.py
++++ b/nitrokeyapp/device_data.py
+@@ -9 +9 @@
+-from nitrokey.trussed import Model, TrussedBase, TrussedBootloader, TrussedDevice, Uuid, Version
++from nitrokey.trussed import Model, Transport, TrussedBase, TrussedBootloader, TrussedDevice, Uuid, Version
+@@ -61,6 +61,7 @@
+     def list(cls) -> List["DeviceData"]:
+         use_ccid = should_use_ccid()
++        transport = Transport.CCID if use_ccid else None
+ 
+-        nk3_devices = [cls(dev, use_ccid) for dev in nk3.list(use_ccid, exclusive=True)]
+-        nkpk_devices = [cls(dev, use_ccid) for dev in nkpk.list(use_ccid, exclusive=True)]
++        nk3_devices = [cls(dev, use_ccid) for dev in nk3.list(transport, exclusive=True)]
++        nkpk_devices = [cls(dev, use_ccid) for dev in nkpk.list(transport, exclusive=True)]
+         return nk3_devices + nkpk_devices
+--- a/nitrokeyapp/settings_tab/worker.py
++++ b/nitrokeyapp/settings_tab/worker.py
+@@ -29 +29 @@
+-            ctap2 = Ctap2(device.device)
++            ctap2 = Ctap2(device.ctaphid_device())
+@@ -81 +81 @@
+-            ctap2 = Ctap2(device.device)
++            ctap2 = Ctap2(device.ctaphid_device())
+@@ -88 +88 @@
+-            ctap2 = Ctap2(device.device)
++            ctap2 = Ctap2(device.ctaphid_device())
+@@ -162 +162 @@
+-            ctap2 = Ctap2(device.device)
++            ctap2 = Ctap2(device.ctaphid_device())
