@@ -95,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     hardeningUnsupportedFlags = [
       "zerocallusedregs"
+      "zeroinitpaddingbits"
       "stackprotector"
       "stackclashprotection"
     ];

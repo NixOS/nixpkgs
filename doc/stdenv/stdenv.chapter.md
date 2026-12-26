@@ -1661,6 +1661,14 @@ intel_drv.so: undefined symbol: vgaHWFreeHWRec
 
 Adds the `-fzero-call-used-regs=used-gpr` compiler option. This causes the general-purpose registers that an architecture's calling convention considers "call-used" to be zeroed on return from the function. This can make it harder for attackers to construct useful ROP gadgets and also reduces the chance of data leakage from a function call.
 
+#### `zeroinitpaddingbits` {#zeroinitpaddingbits}
+
+Adds the `-fzero-init-padding-bits=all` compiler option. This guarantees that an automatic variable with an initializer has all its padding bits zeroed: the bytes of a union outside the initialized member, and the padding between and after the members of a structure.
+
+Since GCC 15, a union initialized with `= { 0 }` or another non-empty initializer only initializes its first member, and the rest of the union keeps whatever was on the stack before. Code that copies such a variable to a file, a socket or another process can then leak stale stack contents. This flag restores the zeroing GCC did up to version 14 and extends it to structure padding.
+
+The option exists in GCC 15 and later. Clang does not have it, but already zeroes this padding.
+
 #### `stackclashprotection` {#stackclashprotection}
 
 This flag adds the `-fstack-clash-protection` compiler option, which causes growth of a program's stack to access each successive page in order. This should force the guard page to be accessed and cause an attempt to "jump over" this guard page to crash.

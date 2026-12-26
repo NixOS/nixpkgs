@@ -30,6 +30,7 @@ derivation (
       "pacret"
       "zerocallusedregs"
       "trivialautovarinit"
+      "zeroinitpaddingbits"
     ];
   }
   // extraAttrs

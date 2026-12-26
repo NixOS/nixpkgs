@@ -41,6 +41,8 @@ let
 
   flexArrF2ExampleWithStdEnv = writeCBinWithStdenv ./flex-arrays-fortify-example.c;
 
+  zeroInitPaddingBitsExampleWithStdEnv = writeCBinWithStdenv ./zero-init-padding-bits-example.c;
+
   # we don't really have a reliable property for testing for
   # libstdc++ we'll just have to check for the absence of libcxx
   checkGlibcxxassertionsWithStdEnv =
@@ -320,6 +322,64 @@ let
       overridePlatforms [ "x86_64-linux" ] (elfNoteTest "shadowstack" "\\bSHSTK\\b" testBin expectFailure)
     );
 
+  recordedSwitchesTest =
+    label: pattern: testBin: expectFailure:
+    overridePlatforms lib.platforms.linux (
+      runCommand "${label}-recorded-switches-test"
+        {
+          nativeBuildInputs = [
+            bintools
+          ];
+          buildInputs = [
+            testBin
+          ];
+        }
+        ''
+          touch $out
+          if $READELF -p .GCC.command.line "$(PATH=$HOST_PATH type -P test-bin)" \
+            | grep -E -- '${pattern}' > /dev/null ; then
+            echo "Found ${label} in recorded switches" >&2
+            ${lib.optionalString expectFailure "exit 1"}
+          else
+            echo "Did not find ${label} in recorded switches" >&2
+            ${lib.optionalString (!expectFailure) "exit 1"}
+          fi
+        ''
+    );
+
+  zeroInitPaddingBitsExampleWithStdEnvRecorded =
+    stdenv': env:
+    zeroInitPaddingBitsExampleWithStdEnv stdenv' (
+      env
+      // {
+        TEST_EXTRA_FLAGS = "-frecord-gcc-switches";
+      }
+    );
+
+  zeroInitPaddingBitsTest =
+    stdenv': env: expectFailure:
+    recordedSwitchesTest "zeroinitpaddingbits" "-fzero-init-padding-bits=all"
+      (zeroInitPaddingBitsExampleWithStdEnvRecorded stdenv' env)
+      expectFailure;
+
+  zeroInitPaddingBitsSupported = stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "15";
+
+  # runs the example program, which exits non-zero if it finds stale bytes in
+  # the padding of an initialized union or struct
+  zeroInitPaddingBitsExecTest =
+    testBin:
+    runCommand "zero-init-padding-bits-exec-test"
+      {
+        buildInputs = [
+          testBin
+        ];
+        meta.broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+      }
+      ''
+        PATH=$HOST_PATH test-bin
+        touch $out
+      '';
+
 in
 nameDrvAfterAttrName (
   {
@@ -549,6 +609,26 @@ nameDrvAfterAttrName (
       hardeningEnable = [ "glibcxxassertions" ];
     };
 
+    zeroInitPaddingBitsExplicitEnabled = brokenIf (!zeroInitPaddingBitsSupported) (
+      zeroInitPaddingBitsTest stdenv {
+        hardeningEnable = [ "zeroinitpaddingbits" ];
+      } false
+    );
+
+    zeroInitPaddingBitsDefault = brokenIf (!zeroInitPaddingBitsSupported) (
+      zeroInitPaddingBitsTest stdenv { } false
+    );
+
+    zeroInitPaddingBitsExplicitEnabledExecTest =
+      brokenIf (stdenv.cc.isGNU && !zeroInitPaddingBitsSupported)
+        (
+          zeroInitPaddingBitsExecTest (
+            zeroInitPaddingBitsExampleWithStdEnv stdenv {
+              hardeningEnable = [ "zeroinitpaddingbits" ];
+            }
+          )
+        );
+
     bindNowExplicitDisabled =
       checkTestBin
         (f2exampleWithStdEnv stdenv {
@@ -735,6 +815,10 @@ nameDrvAfterAttrName (
     glibcxxassertionsExplicitDisabled = checkGlibcxxassertionsWithStdEnv false stdenv {
       hardeningDisable = [ "glibcxxassertions" ];
     };
+
+    zeroInitPaddingBitsExplicitDisabled = zeroInitPaddingBitsTest stdenv {
+      hardeningDisable = [ "zeroinitpaddingbits" ];
+    } true;
 
     lchFastExplicitDisabled = checkLibcxxHardeningWithStdEnv "_LIBCPP_HARDENING_MODE_NONE" stdenv {
       hardeningDisable = [ "libcxxhardeningfast" ];
@@ -983,6 +1067,10 @@ nameDrvAfterAttrName (
         {
           hardeningEnable = [ "glibcxxassertions" ];
         };
+
+    zeroInitPaddingBitsStdenvUnsupp = zeroInitPaddingBitsTest (stdenvUnsupport [
+      "zeroinitpaddingbits"
+    ]) { hardeningEnable = [ "zeroinitpaddingbits" ]; } true;
 
     lchFastStdenvUnsupp =
       checkLibcxxHardeningWithStdEnv "_LIBCPP_HARDENING_MODE_NONE"
@@ -1246,6 +1334,10 @@ nameDrvAfterAttrName (
       allExplicitDisabledGlibcxxAssertions = checkGlibcxxassertionsWithStdEnv false stdenv {
         hardeningDisable = [ "all" ];
       };
+
+      allExplicitDisabledZeroInitPaddingBits = zeroInitPaddingBitsTest stdenv {
+        hardeningDisable = [ "all" ];
+      } true;
 
       allExplicitDisabledLibcxxHardening =
         checkLibcxxHardeningWithStdEnv "_LIBCPP_HARDENING_MODE_NONE" stdenv
