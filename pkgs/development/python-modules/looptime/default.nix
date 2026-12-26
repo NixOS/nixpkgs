@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "looptime";
-  version = "0.9";
+  version = "0.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nolar";
     repo = "looptime";
     tag = finalAttrs.version;
-    hash = "sha256-fhqf7S+wjai9ZwYr88TbWXOxudw5MavhpKB+azwIxUA=";
+    hash = "sha256-qX6PsPEm4+oxkt0k+9wUr+ddPip33wh88LesjsxPDqo=";
   };
 
   build-system = [
