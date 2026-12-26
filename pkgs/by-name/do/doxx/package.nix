@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rm $out/bin/generate_test_docs
   '';
 
+  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.updateScript = nix-update-script { };

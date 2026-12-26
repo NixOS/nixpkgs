@@ -27,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
+  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   buildFeatures = [

@@ -86,10 +86,6 @@ buildDotnetModule rec {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
-  installCheckPhase = ''
-    $out/bin/undercutf1 --version | grep -q "${version}"
-  '';
-
   passthru.updateScript = nix-update-script { };
 
   meta = {

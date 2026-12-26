@@ -17,6 +17,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-fR5KUm1o10xHrwBv5pPWYe5hpGOp4QKoHZ2dQYlhDCY=";
 
+  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
   meta = {
     description = "LSP tool providing custom code snippets and Code Actions for Helix Editor";
