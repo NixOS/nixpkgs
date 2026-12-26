@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nanobench";
-  version = "4.6.0";
+  version = "4.7.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "martinus";
     repo = "nanobench";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FN/w20icNirj3ah0l7FNvG8ooZcAaZCKVtag9Rv7nn8=";
+    hash = "sha256-oEviWF9xxdvXLFtliAji4NmJBr03dpmwAZdYOfK9e0M=";
   };
 
   nativeBuildInputs = [ cmake ];
