@@ -10,17 +10,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zsh-patina";
-  version = "1.12.0";
+  version = "1.13.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "michel-kraemer";
     repo = "zsh-patina";
     tag = finalAttrs.version;
-    hash = "sha256-QJEGV/kJJUhDnISl5SU4uX1hpHlrdb0Ibax5RnuqYIE=";
+    hash = "sha256-MGmGzS+9fJEV0rjTis6ukj3gMihKfeEdN+8b/2MZxp4=";
   };
 
-  cargoHash = "sha256-RDmNKWDV+IyP9pcWHhAef4JEq3mGIEPCQx5enZ0iF6E=";
+  cargoHash = "sha256-I9S6dagH3ROKkXl2HE/A+t/CKGyUx7ReijPYjnyxEzo=";
 
   nativeBuildInputs = [ installShellFiles ];
   postInstall = ''
