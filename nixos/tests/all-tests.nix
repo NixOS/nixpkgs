@@ -1032,6 +1032,7 @@ in
   };
   lauti = runTest ./lauti.nix;
   lavalink = runTest ./lavalink.nix;
+  lazaret = runTest ./lazaret.nix;
   leaps = runTest ./leaps.nix;
   legit = runTest ./legit.nix;
   lemmy = runTest ./lemmy.nix;
