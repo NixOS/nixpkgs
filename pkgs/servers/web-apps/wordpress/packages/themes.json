@@ -6,10 +6,10 @@
     "version": "3.4"
   },
   "twentytwenty": {
-    "path": "twentytwenty/3.2",
-    "rev": "344810",
-    "sha256": "11mwx0mwba4n4wbzmcjc3x4nbb55z0x9fhbndmw04s0vpcdf2fpp",
-    "version": "3.2"
+    "path": "twentytwenty/3.3",
+    "rev": "356041",
+    "sha256": "1jdh272bllv843n9lg5y5il6wz28hnq4x938y67kwsr7lxilch6l",
+    "version": "3.3"
   },
   "twentytwentyfive": {
     "path": "twentytwentyfive/1.5",
