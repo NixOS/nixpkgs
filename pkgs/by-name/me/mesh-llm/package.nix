@@ -3,6 +3,7 @@
   stdenv,
   rustPlatform,
   buildPackages,
+  fetchFromGitHub,
   fetchPnpmDeps,
   cacert,
   aws-lc,
@@ -11,11 +12,10 @@
   pnpm_10,
   pnpmConfigHook,
   pkg-config,
-  python3,
+  oniguruma,
   sqlite,
   curl,
   fetchurl,
-  gitMinimal,
   jq,
   versionCheckHook,
   skippy-native-runtime,
@@ -84,13 +84,17 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mesh-llm";
+  version = "0.81.0";
 
   __structuredAttrs = true;
-  # The runtime is built from the same MeshLLM release and shares its vendored crates.
-  inherit (runtime) version;
-  src = runtime.meshLlmSrc;
+  src = fetchFromGitHub {
+    owner = "Mesh-LLM";
+    repo = "mesh-llm";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-50tsntWyH4K3rv51iyXxQZ2juhSuMj88iUhm16IOfD4=";
+  };
 
-  inherit (runtime.automation) cargoDeps;
+  cargoHash = "sha256-lj6wvSDKBi+qDHLDZ+skvXAiXnz7oxS/aGCz4cm9iqE=";
   cargoBuildFlags = [
     "--package"
     "mesh-llm"
@@ -99,39 +103,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # upstream's CI runs them: the release profile links every test binary with
   # LTO and one codegen unit, which needs more memory than a builder may have.
   checkType = "debug";
-  cargoTestFlags = [
-    "--workspace"
-    # The release automation tool: its tests need git, curl, Swift and network
-    # (see skippy-native-runtime's passthru.automation;
-    # https://github.com/Mesh-LLM/mesh-llm/issues/2740).
-    "--exclude"
-    "xtask"
-  ];
+  cargoTestFlags = [ "--workspace" ];
   checkFlags = [
-    # Runs the skippy-package-builder binary, which never loads the runtime:
-    # upstream builds and tests it statically, but the workspace-wide test run
-    # gives it the dynamic one
-    # (https://github.com/Mesh-LLM/mesh-llm/issues/2740). This package doesn't
-    # install it.
-    "--skip=inspect_local_gguf_does_not_prepare_download_caches"
-    # Expects a cancellation after 50 ms to land before a 200 ms deadline,
-    # which a loaded builder misses.
-    "--skip=deadline_cancellation_and_normal_exit_clean_only_owned_tree"
     # Uses a 2 s SSE response timeout across two test servers, which misses
     # under workspace test load on loaded builders.
     "--skip=logs_events_sends_semantic_replay_and_fans_out_live_updates"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # Spawns the setuid /usr/bin/top, which the darwin sandbox refuses to run
-    # (https://github.com/Mesh-LLM/mesh-llm/issues/2740).
-    "--skip=macos_group_membership_inspects_setuid_member_without_eperm"
     # Spawns /bin/chmod and /bin/ls, which are absent in strict darwin
     # sandboxes (https://github.com/Mesh-LLM/mesh-llm/issues/2740).
     "--skip=a_replaced_file_does_not_take_the_directory_inherited_acl_on_macos"
-    # Compares `ls -le` output before and after: in the darwin sandbox the
-    # second listing sometimes shows the ACL entry's UUID instead of user:nobody
-    # (https://github.com/Mesh-LLM/mesh-llm/pull/3232).
-    "--skip=a_replaced_file_keeps_its_acl_on_macos"
     # Runs a copy of the test binary and deletes it; on the darwin builder the
     # process is reported gone right after the delete.
     "--skip=a_running_process_keeps_its_identity_when_its_executable_is_renamed_or_deleted"
@@ -156,9 +137,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
-  # Found through pkg-config by aws-lc-sys and rusqlite's libsqlite3-sys.
+  # Found through pkg-config by aws-lc-sys, rusqlite's libsqlite3-sys and
+  # tokenizers' onig_sys.
   buildInputs = [
     aws-lc
+    oniguruma
     sqlite
   ];
 
@@ -173,27 +156,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     (allow process-exec (literal "/bin/chmod") (literal "/bin/ls"))
   '';
 
-  # curl and python3 run the QA harnesses in scripts/, and runner-cleanup's
-  # tests create git worktrees. The analytics tests need a CA bundle: their
-  # HTTP client can't be built without roots
-  # (https://github.com/Mesh-LLM/mesh-llm/issues/2740).
-  nativeCheckInputs = [
-    cacert
-    curl
-    gitMinimal
-    python3
-  ];
+  # Some tests send loopback HTTP requests with reqwest, whose client can't be
+  # built without CA roots (https://github.com/Mesh-LLM/mesh-llm/issues/2740).
+  nativeCheckInputs = [ cacert ];
 
   preCheck = ''
-    patchShebangs scripts
     # Without debug info: the workspace's test binaries are large, and linking
     # several of them in parallel with it exhausts the builder's memory.
     export CARGO_PROFILE_DEV_DEBUG=0
-    # The tests that load the runtime find it here, and skippy-quantize's tests
-    # read the quantization table of the pinned llama.cpp from .deps/llama.cpp.
+    # The tests that load the runtime find it here.
     export MESH_LLM_NATIVE_RUNTIME_BUNDLE_DIR=${runtime}/share/mesh-llm/runtimes
-    mkdir -p .deps
-    ln -s ${runtime.src} .deps/llama.cpp
   '';
 
   postPatch = ''
@@ -202,6 +174,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   env = {
+    RUSTONIG_SYSTEM_LIBONIG = true;
     # nixpkgs' protoc instead of the prebuilt one from protoc-bin-vendored.
     PROTOC = lib.getExe' buildPackages.protobuf "protoc";
   };
@@ -246,7 +219,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # The bundle, its environment and the programs mesh-llm runs, for programs
     # that embed mesh-llm.
     inherit runtime runtimeEnvironment runtimePrograms;
-    # Also updates skippy-native-runtime, which pins the release.
+    # Also updates skippy-native-runtime to the Skippy release mesh-llm pins.
     updateScript = ./update.sh;
     tests = {
       # Upstream's package QA (Mesh-LLM/mesh-packaging): mesh-llm lists the
@@ -362,7 +335,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       `services.mesh-llm`.
     '';
     homepage = "https://github.com/Mesh-LLM/mesh-llm";
-    inherit (runtime.meta) changelog;
+    changelog = "https://github.com/Mesh-LLM/mesh-llm/releases/tag/v${finalAttrs.version}";
     license = with lib.licenses; [
       asl20
       mit
