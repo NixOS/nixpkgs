@@ -8,7 +8,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "gitlint";
+  pname = "gitlint-core";
   version = "0.19.1";
   pyproject = true;
 
