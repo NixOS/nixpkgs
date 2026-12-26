@@ -18,7 +18,7 @@
 }:
 
 let
-  version = "0.35.0";
+  version = "0.35.1";
   apalacheVersion = "0.62.4";
   evaluatorVersion = "0.8.0";
 
@@ -34,7 +34,7 @@ let
     owner = "quint-co";
     repo = "quint";
     tag = "v${version}";
-    hash = "sha256-JUddMFMHoCHRcADCbGKNLz5FdfNpNVm8B9vx1UgNJaI=";
+    hash = "sha256-kcWYE+YWfApOTBzyICZsrYnHJBFjfodq85PD+rHDDPo=";
   };
 
   # Build the Quint CLI from source
@@ -44,7 +44,7 @@ let
 
     sourceRoot = "${src.name}/quint";
 
-    npmDepsHash = "sha256-2/jSErJ1uQpsmn5bke3G5vwx4Epc59vw8unGYB9gazo=";
+    npmDepsHash = "sha256-o8zTafJXinbNlJZrFoYaX58CKzV1B7WgfUB6JdNf1eA=";
 
     npmBuildScript = "compile";
 
