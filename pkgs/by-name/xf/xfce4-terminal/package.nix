@@ -24,14 +24,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-terminal";
-  version = "1.2.0";
+  version = "1.2.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "apps";
     repo = "xfce4-terminal";
     tag = "xfce4-terminal-${finalAttrs.version}";
-    hash = "sha256-2zlx9pt9srMT6iKy89oKKdvh7YALOkyQTy7hRH60AOw=";
+    hash = "sha256-4v5mZ4fMKtYpdTzYvPW4ZGhwWKvzwNOQ6iEkZhkq2zM=";
   };
 
   strictDeps = true;
