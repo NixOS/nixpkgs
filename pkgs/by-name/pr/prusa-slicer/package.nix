@@ -272,6 +272,7 @@ clangStdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/prusa3d/PrusaSlicer/releases/tag/version_${finalAttrs.version}";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [
+      eclairevoyant
       tweber
       AAAAAASomeThingsFailToEvaluate
       fliegendewurst
