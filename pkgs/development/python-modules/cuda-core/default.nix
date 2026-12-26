@@ -35,7 +35,7 @@
 }:
 buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
   pname = "cuda-core";
-  version = "1.3.0";
+  version = "1.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -44,7 +44,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     tag = "cuda-core-v${finalAttrs.version}";
     # The build requires the pinned CCCL submodule (cuda_core/third_party/cccl)
     fetchSubmodules = true;
-    hash = "sha256-6flY8rPwBH+t9KuCkQsulfXDX1ZPY/kxe1uxN0IjbQ0=";
+    hash = "sha256-OrTUzRta747/aJsXBGkncHs7gfiVAyOzhaFO0ZtKIas=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/cuda_core";
