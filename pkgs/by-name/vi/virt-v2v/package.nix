@@ -18,7 +18,7 @@
   libxml2,
   json_c,
   glib,
-  libguestfs-with-appliance,
+  libguestfs-with-appliance-fedora,
   cdrkit,
   nbdkit,
   withWindowsGuestSupport ? true,
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     bash-completion
     perl
-    libguestfs-with-appliance
+    libguestfs-with-appliance-fedora
     qemu
     cpio
     cdrkit
