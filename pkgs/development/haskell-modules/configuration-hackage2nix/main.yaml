@@ -211,8 +211,12 @@ package-maintainers:
     - pava
     - slynx
     - tlynx
+  DutchGerman:
+    - postgres-websockets
   erictapen:
     - hakyll
+  friedow:
+    - postgres-websockets
   gridaphobe:
     - located-base
   iblech:
