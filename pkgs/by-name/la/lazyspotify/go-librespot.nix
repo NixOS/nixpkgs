@@ -12,7 +12,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "lazyspotify-librespot";
-  version = "0.8.0";
+  version = "0.10.8.1";
 
   __structuredAttrs = true;
 
@@ -20,10 +20,10 @@ buildGoModule (finalAttrs: {
     owner = "dubeyKartikay";
     repo = "go-librespot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HAuBSgf+15IZJENStS30Pc3BhOWkzBstA5sUNfjIO98=";
+    hash = "sha256-+XqZ3l8X+JZkaWDn3SKBthX2sNmv3rKyK1dxJP796Gs=";
   };
 
-  vendorHash = "sha256-WLyKs35MxCxs96hG6FTYsLhDKYDmhg6125i22kW+K7M=";
+  vendorHash = "sha256-kpmixh5yl0cMgdoMV09XkXSN3w265r+Q+VuzqTZ+NsY=";
 
   subPackages = [ "cmd/daemon" ];
 

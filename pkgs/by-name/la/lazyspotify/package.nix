@@ -5,9 +5,12 @@
   lib,
   versionCheckHook,
 }:
+let
+  go-librespot = callPackage ./go-librespot.nix { };
+in
 buildGoModule (finalAttrs: {
   pname = "lazyspotify";
-  version = "0.6.1";
+  version = "0.7.0";
 
   __structuredAttrs = true;
 
@@ -15,7 +18,7 @@ buildGoModule (finalAttrs: {
     owner = "dubeyKartikay";
     repo = "lazyspotify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HLmaWIRYBJ5ErugKbg7ndW7Pf5Dozh6K1J2lSP8rTvE=";
+    hash = "sha256-4sREW7WXcnX8zH5bcqkEypAnfzlgvTsOyKH3ZbKw7Z0=";
   };
 
   vendorHash = "sha256-Axdt3/3ZOZY9Z5VUI6Wh77oIREOO26ODMyEgtscTmn8=";
@@ -26,13 +29,15 @@ buildGoModule (finalAttrs: {
     "-s"
     "-w"
     "-X github.com/dubeyKartikay/lazyspotify/buildinfo.Version=${finalAttrs.version}"
-    "-X github.com/dubeyKartikay/lazyspotify/buildinfo.PackagedDaemonPath=${
-      lib.getExe (callPackage ./go-librespot.nix { })
-    }"
+    "-X github.com/dubeyKartikay/lazyspotify/buildinfo.PackagedDaemonPath=${lib.getExe go-librespot}"
   ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
+
+  passthru = {
+    librespot = go-librespot;
+  };
 
   meta = {
     description = "Terminal Spotify client for macOS and Linux";
