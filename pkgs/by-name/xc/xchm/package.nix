@@ -4,20 +4,20 @@
   fetchFromGitHub,
   autoreconfHook,
   wxwidgets_3_2,
-  chmlib,
   libintl,
+  libmspack,
   desktopToDarwinBundle,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xchm";
-  version = "1.40";
+  version = "1.50";
 
   src = fetchFromGitHub {
     owner = "rzvncj";
     repo = "xCHM";
     rev = finalAttrs.version;
-    sha256 = "sha256-83u13OINHH1poImsyi75mjRZTWu7nvhxKbnF29Cjk0c=";
+    sha256 = "sha256-b8JnCrigvnaWYoF6WjCNJwMoQZUosZ7fyEBFLC5ixM0=";
   };
 
   strictDeps = true;
@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     wxwidgets_3_2
-    chmlib
     libintl # NLS where libc has no gettext
+    libmspack
   ];
 
   configureFlags = [ "--with-wx-prefix=${wxwidgets_3_2}" ];
