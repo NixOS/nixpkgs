@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "keyrings-cryptfile";
-  version = "1.4.1";
+  version = "1.4.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "frispete";
     repo = "keyrings.cryptfile";
     tag = "v${version}";
-    hash = "sha256-cDXx0s3o8hNqgzX4oNkjGhNcaUX5vi1uN2d9sdbiZwk=";
+    hash = "sha256-JFUDHp9/Dyig6JXy9awYSWC2o5oPAkuos6dD/GjawSo=";
   };
 
   build-system = [ setuptools ];
