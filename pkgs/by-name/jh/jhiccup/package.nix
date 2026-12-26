@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://www.azul.com/files/jHiccup-${finalAttrs.version}-dist.zip";
     sha256 = "1hsvi8wjh615fnjf75h7b5afp04chqcgvini30vfcn3m9a5icbgy";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of bin/jHiccup and bin/jHiccupLogProcessor
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   buildPhase = ":";
