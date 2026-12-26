@@ -1,0 +1,28 @@
+From 1a544586770be1d6359505472d32e7826566a55a Mon Sep 17 00:00:00 2001
+From: Noah765 <noah.landgraf@gmx.de>
+Date: Sat, 26 Dec 2026 12:22:37 +0100
+Subject: [PATCH] tests: compare OTP URI instead of parsing it with pyotp
+
+pyotp 2.12 rejects secrets shorter than 80 bits, such as the one in the
+test databases.
+---
+ tests/tests.py | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/tests/tests.py b/tests/tests.py
+index d36a26ae..53950cd3 100644
+--- a/tests/tests.py
++++ b/tests/tests.py
+@@ -152,8 +152,10 @@ def test_find_entries_by_otp(self):
+         results = self.kp.find_entries(otp='OTPSECRETT', regex=True)
+         self.assertEqual(len(results), 1)
+         self.assertEqual('foobar_entry', results[0].title)
+-        import pyotp
+-        self.assertEqual(len(pyotp.parse_uri(results[0].otp).now()), 6)
++        self.assertEqual(
++            results[0].otp,
++            'otpauth://totp/foobar_entry:foobar?secret=OTPSECRETT&period=30&digits=6&issuer=foobar_entry'
++        )
+ 
+     def test_find_entries(self):
+         results = self.kp.find_entries(title='Root_entry', regex=True)
