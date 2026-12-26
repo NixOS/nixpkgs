@@ -42,6 +42,8 @@ python314Packages.buildPythonApplication (finalAttrs: {
 
   build-system = with python314Packages; [ setuptools ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = with python314Packages; [
     freezegun
     mock
