@@ -34,13 +34,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "shadow";
-  version = "4.20.5";
+  version = "4.21.1";
 
   src = fetchFromGitHub {
     owner = "shadow-maint";
     repo = "shadow";
     tag = finalAttrs.version;
-    hash = "sha256-MzIxRtb3RnTCq81e3gmAjGirTrTQE+kOEDKNv3O5bik=";
+    hash = "sha256-osgwMbDQUxP4UV0SH6nPcOWTujFKgFMkhPtZrwt01Wo=";
   };
 
   outputs = [
