@@ -8,6 +8,7 @@
   bzip2,
   curl,
   zlib,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -45,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ];
 
+  strictDeps = true;
+
   cmakeFlags = [
     "-DUSE_PTHREADS=ON"
     "-DTESTS=ON"
@@ -79,7 +82,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     updateScript = gitUpdater { rev-prefix = "${finalAttrs.pname}-"; };
+    tests = {
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://heasarc.gsfc.nasa.gov/docs/software/fitsio/";
@@ -100,5 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
       xbreak
     ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "cfitsio" ];
+    cmakeConfigModules = [ "cfitsio" ];
   };
 })
