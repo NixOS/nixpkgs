@@ -22,14 +22,14 @@
 }:
 
 let
-  version = "1.0.2";
+  version = "1.0.3";
 
   ratspeakCoreSrc = fetchFromGitHub {
     name = "ratspeak-core";
     owner = "ratspeak";
     repo = "ratspeak-core";
     tag = "v${version}";
-    hash = "sha256-5Vvt3VAzSeBoo51wicXm4NzASmyhlYgLOH+k+ru+c7A=";
+    hash = "sha256-tuBm3O5QDjA2Ko1BlYbTDENvSrN53Au3K2VHWyFRqHQ=";
   };
 
   # The protocol crates are path dependencies resolved from sibling checkouts.
@@ -39,15 +39,15 @@ let
       name = "rsReticulum";
       owner = "ratspeak";
       repo = "rsReticulum";
-      tag = "v1.6.1";
-      hash = "sha256-afrHZuiwCFAuoyyK2NUnzguEsfM2JwuTk85X1gqH+V0=";
+      tag = "v1.6.2";
+      hash = "sha256-Pyi8WPhS3BCYwwkziHH/aAD2ekDSjjB+rR+H/reM13g=";
     })
     (fetchFromGitHub {
       name = "rsLXMF";
       owner = "ratspeak";
       repo = "rsLXMF";
-      tag = "v1.6.1";
-      hash = "sha256-wegrxNlROttMV012thIJLLk+xF03BoMvCjEABZZi0lI=";
+      tag = "v1.6.2";
+      hash = "sha256-Wurw1GuFkaQ1F9qrC/Ikx0kZyYjhnOSGQelEp1IGB2M=";
     })
     (fetchFromGitHub {
       name = "rsLXST";
@@ -75,7 +75,7 @@ let
     srcs = [ ratspeakCoreSrc ] ++ siblings;
 
     sourceRoot = "ratspeak-core";
-    cargoHash = "sha256-Kn8ZEC4+uBc78hONKPa4zqaRFezGF1nfvi2CYBwdBaU=";
+    cargoHash = "sha256-GL/jUvAlk0Z6HH487WRUERCXdJ1ay90124hjRuoLbY8=";
     cargoBuildFlags = [
       "--package"
       "ratspeak-host"
@@ -153,9 +153,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   inherit version;
   __structuredAttrs = true;
 
-  src = ratspeakCoreSrc;
+  inherit (host) srcs sourceRoot;
 
-  cargoHash = "sha256-I1fvmuW4lBVz47HLnMPXJRN9bJxT1D6wOmuNxlouCS8=";
+  cargoHash = "sha256-dnrmIvcHmwCDVgC1iYAi+N2yuU7HKS6Ca0tsCVKndOo=";
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
