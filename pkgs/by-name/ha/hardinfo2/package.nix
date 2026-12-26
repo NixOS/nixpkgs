@@ -49,6 +49,7 @@
   xrandr,
 
   nix-update-script,
+  nixosTests,
 
   printingSupport ? true,
 }:
@@ -161,8 +162,11 @@ stdenv.mkDerivation (finalAttrs: {
         --replace-fail "ExecStart=/usr/bin/hwinfo2_fetch_sysdata" "ExecStart=$out/bin/hwinfo2_fetch_sysdata"
   '';
 
-  # account for tags having a release- prefix
-  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
+  passthru = {
+    # account for tags having a release- prefix
+    updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
+    tests = { inherit (nixosTests) hardinfo2; };
+  };
 
   meta = {
     description = "System information and benchmarks for Linux systems";
