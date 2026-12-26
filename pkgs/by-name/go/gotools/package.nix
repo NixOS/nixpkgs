@@ -9,17 +9,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "gotools";
-  version = "0.53.0";
+  version = "0.54.0";
 
   # using GitHub instead of https://go.googlesource.com/tools because Gitiles UI is too basic to browse
   src = fetchFromGitHub {
     owner = "golang";
     repo = "tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Iyx5KuCqePmn2gbSEcoiTWiFQu4iT5rWvV0jnMbR9Y4=";
+    hash = "sha256-5+ZZYg/j7cvEasHwXkRipOuZVGIx+48DvkqZlppu3VA=";
   };
 
-  vendorHash = "sha256-sxzCiyFzZJh8KXpTd+cxM+Uh2GYhSMpx3d4hkTotESU=";
+  vendorHash = "sha256-J0I8WVEqAVUxuDObAwu/dGxdc0/sBKIB06+jStEHHbo=";
 
   nativeBuildInputs = [ makeWrapper ];
 
