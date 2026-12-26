@@ -6,27 +6,25 @@
   alsa-lib,
   asciidoctor,
   cmake,
-  flac,
+  easyrpg-rtp,
   fluidsynth,
   fmt,
   freetype,
-  glib,
   harfbuzz,
   lhasa,
   liblcf,
   libpng,
   libsndfile,
-  libsysprof-capture,
   libvorbis,
   libxmp,
   mpg123,
   nix-update-script,
   nlohmann_json,
   opusfile,
-  pcre2,
   pixman,
   pkg-config,
   sdl3,
+  soundfont-fluid,
   speexdsp,
   versionCheckHook,
   wildmidi,
@@ -35,7 +33,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "easyrpg-player";
-  version = "0.8.1.1";
+  version = "0.8.2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -44,8 +42,21 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "EasyRPG";
     repo = "Player";
     tag = finalAttrs.version;
-    hash = "sha256-fYSpFhqETkQhRK1/Uws0fWWdCr35+1J4vCPX9ZiQ3ZA=";
+    hash = "sha256-9bjL+agKXn6zYkJY6keXQJcxF6hzgSfGvYy9T+hBo0E=";
+    # shared with libretro.easyrpg
+    fetchSubmodules = true;
   };
+
+  postPatch = ''
+    substituteInPlace src/decoder_fluidsynth.cpp \
+      --replace-fail "/usr/share/soundfonts" "${soundfont-fluid}/share/soundfonts" \
+      --replace-fail "FluidR3_GM.sf2" "FluidR3_GM2-2.sf2"
+    substituteInPlace src/decoder_wildmidi.cpp \
+      --replace-fail "/etc/wildmidi/wildmidi.cfg" "${wildmidi}/etc/wildmidi/wildmidi.cfg"
+    substituteInPlace src/filefinder_rtp.cpp \
+      --replace-fail "// Add all found paths from the environment" \
+        'env_paths.push_back("${easyrpg-rtp}/share/rtp/" + version_str);'
+  '';
 
   nativeBuildInputs = [
     asciidoctor
@@ -54,23 +65,19 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    flac # needed by libsndfile
     fluidsynth
     fmt
     freetype
-    glib
     harfbuzz
     lhasa
     liblcf
     libpng
     libsndfile
-    libsysprof-capture # needed by glib
     libvorbis
     libxmp
     mpg123
     nlohmann_json
     opusfile
-    pcre2 # needed by glib
     pixman
     sdl3
     speexdsp
@@ -81,8 +88,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "PLAYER_ENABLE_TESTS" finalAttrs.doCheck)
-    # TODO: remove the below once SDL3 becomes default next major release
-    (lib.cmakeFeature "PLAYER_TARGET_PLATFORM" "SDL3")
     # Defaults to the build date, which is always 1980-01-01 in the sandbox
     (lib.cmakeFeature "PLAYER_VERSION_APPEND" "")
   ];
@@ -105,6 +110,23 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "RPG Maker 2000/2003 and EasyRPG games interpreter";
+    longDescription = ''
+      EasyRPG Player runs games made with RPG Maker 2000 and 2003.
+
+      Many of these games need the RPG Maker Runtime Package (RTP). The free
+      replacement from `easyrpg-rtp` is used by default, but it does not cover
+      every file. The original RTP is unfree and has to be obtained separately.
+      To use it, place the folders that contain `CharSet`, `ChipSet`, etc. at:
+
+      - `~/.local/share/rtp/2000`
+      - `~/.local/share/rtp/2003`
+
+      Alternatively, set `RPG2K_RTP_PATH` and `RPG2K3_RTP_PATH` to their
+      locations, or pass `--rtp-path <path>`.
+
+      Files from the original RTP take precedence, and `easyrpg-rtp` fills in
+      any that are missing. Use `--no-rtp` to disable both.
+    '';
     homepage = "https://easyrpg.org/";
     changelog = "https://github.com/EasyRPG/Player/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl3Plus;
