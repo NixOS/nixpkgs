@@ -33,6 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/ucode-lang/ucode/commit/beafcff845fcdbb46308ee54422661e80300079d.patch";
       hash = "sha256-JcBk8kJHDlHLRuVR2fmsSfWqVmbFZMPF16+nPp6QFf4=";
     })
+    # fix missing __u128 on aarch64-linux
+    (fetchpatch {
+      url = "https://github.com/ucode-lang/ucode/commit/e9972df30d142b2d8330f1ccb47e96e9e43bddcc.patch";
+      hash = "sha256-pbwosPLNNVSn+aqiCZhZEhEdMxF+bip5rIoZ7sVnB2k=";
+    })
   ];
 
   buildInputs = [
