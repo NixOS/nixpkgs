@@ -35,9 +35,7 @@ rec {
   mltonHEAD = callPackage ./from-git-source.nix {
     mltonBootstrap = mlton20241230Binary;
     version = "HEAD";
-    rev = "61baac7108fbd91413f0537b7a42d9a1023455f4";
-    hash = "sha256-nWR7ZaXfKxeXfZ9IHipAQ39ASVtva4BeDHP3Zq8mqPo=";
-    # https://github.com/MLton/mlton/issues/631
-    doCheck = !stdenv.hostPlatform.isDarwin;
+    rev = "725dfdd9d0f9d7a93216394200198339ecfcb886";
+    hash = "sha256-PDGWQT9rRLk3uFhibo+l8tbXYvC+USduNjntm2dU/qs=";
   };
 }
