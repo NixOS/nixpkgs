@@ -14,7 +14,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "pint";
-  version = "0.87.0";
+  version = "0.91.0";
 
   __structuredAttrs = true;
   # required for tests
@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
     owner = "cloudflare";
     repo = "pint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JPUEseo2J8JcsQ8BqYCh+jtw1p5gt5Av9z041M26rIs=";
+    hash = "sha256-8vDFwghsN5j8tryRYjmkrACnEACKqXyKgva+7YhYeE0=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-BjFX0RWvNQq6BCR24FpIWT2CTJkRK5mkg3kCEInGE2E=";
+  vendorHash = "sha256-ePLTLnK7fUDXpl2tEF/oBbOVvYiYobAz1PkUNYhM5OE=";
 
   ldflags = [
     "-s"
