@@ -289,6 +289,9 @@ in
         umount = mkSetuidRoot "${lib.getBin pkgs.util-linux}/bin/umount";
       };
 
+    # Expose them so it'd be easier to inspect them without building the full system
+    system.build.securityWrappers = lib.mapAttrs (_: wrap: securityWrapper wrap.source) wrappers;
+
     # Make sure our wrapperDir exports to the PATH env variable when
     # initializing the shell
     environment.extraInit = ''
