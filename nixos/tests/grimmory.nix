@@ -60,6 +60,10 @@
         with subtest("Check API accessible"):
           grimmory.succeed("curl --fail http://localhost:6060/api/v1/healthcheck")
 
+        with subtest("Check kepubify and ffprobe are on the service PATH"):
+          grimmory.succeed("systemctl cat grimmory.service | grep -q kepubify")
+          grimmory.succeed("systemctl cat grimmory.service | grep -q ffmpeg-headless")
+
         with subtest("Create an admin user"):
           grimmory.succeed('curl --fail -X POST -H "Content-Type: application/json" --data \'{"username":"admin","password":"snakeoil-password","name":"Admin","email":"admin@localhost"}\' http://localhost:6060/api/v1/setup')
 
