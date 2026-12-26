@@ -11313,6 +11313,12 @@
     githubId = 95086304;
     name = "Guilherme Lima";
   };
+  guilhermepsf = {
+    email = "guilhermepsf23@gmail.com";
+    github = "GuilhermePSF";
+    githubId = 171508851;
+    name = "GuilhermePSF";
+  };
   guillaumekoenig = {
     email = "guillaume.edward.koenig@gmail.com";
     github = "guillaumekoenig";
