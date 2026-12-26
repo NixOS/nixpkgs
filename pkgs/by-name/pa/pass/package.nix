@@ -26,7 +26,7 @@
   dmenu ? null,
   x11Support ? !stdenv.hostPlatform.isDarwin,
   dmenuSupport ? (x11Support || waylandSupport),
-  waylandSupport ? false,
+  waylandSupport ? lib.meta.availableOn stdenv.hostPlatform wl-clipboard,
   wl-clipboard ? null,
   ydotool ? null,
   dmenu-wayland ? null,
