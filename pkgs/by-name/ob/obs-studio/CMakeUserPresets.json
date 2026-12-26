@@ -4,7 +4,8 @@
     {
       "name": "nixpkgs-linux",
       "displayName": "Nixpkgs (Linux)",
-      "inherits": ["ubuntu"],
+      "inherits": ["environmentVars"],
+      "generator": "Ninja",
       "binaryDir": "${sourceDir}/build"
     },
     {

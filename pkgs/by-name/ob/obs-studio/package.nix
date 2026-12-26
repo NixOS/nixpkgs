@@ -173,8 +173,8 @@ stdenv.mkDerivation (finalAttrs: {
     nlohmann_json
     websocketpp
     asio
-    libdatachannel
     qrcodegencpp
+    rnnoise
     uthash
   ]
   ++ optionals isLinux [
@@ -191,13 +191,13 @@ stdenv.mkDerivation (finalAttrs: {
     # OBS wants at least the macOS 26.5 SDK, and runs on macOS 13 and later.
     apple-sdk_26
     (darwinMinVersionHook "13.0")
-    rnnoise
     freetype
     libiconv
   ]
   ++ optionals scriptingSupport ([ luajit ] ++ optional isLinux python3)
   ++ optional jackSupport libjack2
   ++ optional vlcSupport libvlc
+  ++ optional webrtcSupport libdatachannel
   ++ optional alsaSupport alsa-lib
   ++ optional pulseaudioSupport libpulseaudio
   ++ optionals pipewireSupport [
@@ -355,9 +355,13 @@ stdenv.mkDerivation (finalAttrs: {
       # Every plugin for this platform
       wrapped = finalAttrs.finalPackage.withPlugins (
         plugins:
-        lib.filter (plugin: lib.isDerivation plugin && lib.meta.availableOn stdenv.hostPlatform plugin) (
-          lib.attrValues plugins
-        )
+        lib.filter (
+          plugin:
+          lib.isDerivation plugin
+          && lib.meta.availableOn stdenv.hostPlatform plugin
+          # skips plugins with unfree dependencies, e.g. distroav
+          && (builtins.tryEval plugin.outPath).success
+        ) (lib.attrValues plugins)
       );
     };
   };
