@@ -2,6 +2,7 @@
   qtModule,
   qtbase,
   qtdeclarative,
+  qtquicktimeline,
   openssl,
 }:
 
@@ -10,6 +11,7 @@ qtModule {
   propagatedBuildInputs = [
     qtbase
     qtdeclarative
+    qtquicktimeline
   ];
   buildInputs = [ openssl ];
 }

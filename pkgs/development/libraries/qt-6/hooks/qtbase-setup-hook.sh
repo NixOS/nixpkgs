@@ -95,4 +95,16 @@ else # Only set up Qt once.
     }
     addEnvHooks "$hostOffset" addQtModulePrefix
 
+    # Point builds at the CMake packages of qtbase's own build tools, the same
+    # way the Qt modules do it in ./qt-cmake-tools-hook.sh - see there for the
+    # rationale.  @qtToolsPrefix@ is empty unless this qtbase was cross
+    # compiled; the tools Qt finds through QT_HOST_PATH need no help.
+    if [ -n "@qtToolsPrefix@" ] && (( hostOffset == 0 )); then
+        for _qtToolsPackage in @qtToolsPackages@; do
+            appendToVar cmakeFlags \
+                "-D${_qtToolsPackage}_DIR=@qtToolsPrefix@/lib/cmake/${_qtToolsPackage}"
+        done
+        unset -v _qtToolsPackage
+    fi
+
 fi

@@ -360,6 +360,10 @@ stdenv.mkDerivation {
             qtPluginPrefix
             qtQmlPrefix
             ;
+          qtToolsPrefix = lib.optionalString isCrossBuild "${pkgsBuildBuild.qt6.qtbase}";
+          # The other Qt6*Tools packages qtbase installs are found through
+          # QT_HOST_PATH, which it records for its dependents; this one is not.
+          qtToolsPackages = lib.optionalString withWayland "Qt6WaylandScannerTools";
         };
         meta.license = lib.licenses.mit;
       } ../../hooks/qtbase-setup-hook.sh;
