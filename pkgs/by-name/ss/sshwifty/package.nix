@@ -66,6 +66,8 @@ buildGoLatestModule (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "WebSSH & WebTelnet client";
     homepage = "https://github.com/nirui/sshwifty";

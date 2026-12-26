@@ -19,14 +19,14 @@
 let
   sources = {
     lts-36 = {
-      version = "36.0.23";
-      hash = "sha256-OLZi2p67aLYw8lLajzR/vmBZ/Y+Z+jGkvpZE0GBqs6g=";
-      cargoHash = "sha256-+sDjlI1XHWrXZw50B11Y4A2bJwFCgFMgnCh26i5Jpfg=";
+      version = "36.0.25";
+      hash = "sha256-vg9s5PjoyBMUEtCfi7FGz8TC1KHuiCNqxxKUeZE301s=";
+      cargoHash = "sha256-1S6sOCpK25irSYtTRJCyRQRmzmh0qf6BN3f01n1w/7w=";
     };
     lts-48 = {
-      version = "48.0.11";
-      hash = "sha256-/55CUeYaesyWvr1A7s0d55slPl7H4y3ewhLT8YrynoA=";
-      cargoHash = "sha256-DPQdlPLKQjgc508viGxRdFGrdxeERlzwQs42OVBkpjU=";
+      version = "48.0.12";
+      hash = "sha256-WnRYRvABFRoSn4IUw2uPe+60T4neGobGyo4mHiTzBEc=";
+      cargoHash = "sha256-A/meLB2swbz8l/krAqyvFlmrX2dUyuDGcY0zuJEWkjc=";
     };
     main = {
       version = "51.0.1";

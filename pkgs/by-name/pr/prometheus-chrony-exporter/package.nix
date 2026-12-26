@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
 
   # do not use real BuildDate, but fixed imaginary (commit date) for binary reproducibility
   preBuild = ''
-    ldflags+=" -X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)"
+    ldflags+=("-X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)")
   '';
 
   ldflags = [
@@ -44,6 +44,8 @@ buildGoModule (finalAttrs: {
 
   doInstallCheck = true;
   versionCheckProgram = "${placeholder "out"}/bin/chrony_exporter";
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/superq/chrony_exporter/releases/tag/v${finalAttrs.version}";
