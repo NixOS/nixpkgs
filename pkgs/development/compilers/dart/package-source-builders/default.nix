@@ -10,6 +10,7 @@
   fvp = callPackage ./fvp { };
   handy_window = callPackage ./handy-window { };
   hotkey_manager_linux = callPackage ./hotkey_manager_linux { };
+  livekit_ffi = callPackage ./livekit_ffi { };
   matrix = callPackage ./matrix { };
   media_kit = callPackage ./media_kit { };
   media_kit_libs_linux = callPackage ./media_kit_libs_linux { };
