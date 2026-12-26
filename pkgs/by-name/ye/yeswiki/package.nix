@@ -1,5 +1,6 @@
 {
   stdenv,
+  lib,
   fetchurl,
   unzip,
 }:
@@ -26,4 +27,11 @@ stdenv.mkDerivation {
     cp -R . $out/
     runHook postInstall
   '';
+
+  meta = {
+    description = "YesWiki is a wiki system written in PHP, including extensions making collaboration more simple.";
+    homepage = "https://yeswiki.net/";
+    maintainers = [ ];
+    license = lib.licenses.agpl3Only;
+  };
 }
