@@ -8,7 +8,7 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "wiseunpacker";
-  version = "3.1.0";
+  version = "3.1.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -17,7 +17,7 @@ buildDotnetModule (finalAttrs: {
     owner = "mnadareski";
     repo = "WiseUnpacker";
     tag = finalAttrs.version;
-    hash = "sha256-7TKXGI3XO4oLIZCD21xOpxD5bZKiI6Qk+pyLdzo+kQ8=";
+    hash = "sha256-KRGZWdK35IC6IWutwwLSlqaAQs2D+RBP5xQSvkkD7d8=";
   };
 
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
