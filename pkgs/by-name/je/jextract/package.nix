@@ -6,23 +6,31 @@
   gradle,
   jdk25,
   llvmPackages,
+  unstableGitUpdater,
 }:
 
 stdenv.mkDerivation {
   pname = "jextract";
-  version = "0-unstable-2025-11-12";
+  version = "0-unstable-2026-10-14";
 
   src = fetchFromGitHub {
     owner = "openjdk";
     repo = "jextract";
-    rev = "91fc954c46fac907cae6cd1417d835208c9df150";
-    hash = "sha256-RAK7A0BCFaYe/q1nCdvXk091bhSj9DKxg2uQfABk4eo=";
+    rev = "a2bc4e427842bfcc350ea873e90427440b3eed92";
+    hash = "sha256-dRZu+TWGISBBQxxVwluaq32irN7Hv+6DMzMG3OZtuHY=";
   };
 
   nativeBuildInputs = [
     gradle
     makeBinaryWrapper
   ];
+
+  __darwinAllowLocalNetworking = true;
+
+  # See: https://github.com/NixOS/nixpkgs/issues/581487
+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+    JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
+  };
 
   gradleFlags = [
     "-Pllvm_home=${lib.getLib llvmPackages.libclang}"
@@ -46,6 +54,8 @@ stdenv.mkDerivation {
 
     runHook postInstall
   '';
+
+  passthru.updateScript = unstableGitUpdater { };
 
   meta = {
     description = "Tool which mechanically generates Java bindings from a native library headers";
