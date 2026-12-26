@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "dstask";
-  version = "1.1.0";
+  version = "1.3.0";
 
   nativeBuildInputs = [
     installShellFiles
@@ -18,7 +18,7 @@ buildGoModule (finalAttrs: {
     owner = "naggie";
     repo = "dstask";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-1r1r3c9o4q2TwPcCZL6yg0kaAcoGnE2MTJqpoSPrZXs=";
+    sha256 = "sha256-NPIf0yW7HYkeE2nU8nRScB9hp+Hypcbnl2DeL67MOuI=";
   };
 
   # Set vendorHash to "sha256-bGqnBBOpBl3JOMzV1zh+wpqNStFP4q+dvMdfmUFi99s=" because dstask vendors its dependencies (meaning
