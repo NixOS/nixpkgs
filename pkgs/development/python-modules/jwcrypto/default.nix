@@ -11,12 +11,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "jwcrypto";
-  version = "1.6.1";
+  version = "1.6.4";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-oeFXDaXC412803XsHSiRok3o6zXuLB/o6Rl477cs/pA=";
+    hash = "sha256-36jx26IkVWA7nt2h7zwH4KKsfiBZtLjKBbGDCim3654=";
   };
 
   build-system = [ hatchling ];
