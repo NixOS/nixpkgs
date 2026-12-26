@@ -10,13 +10,13 @@
 
 buildDartApplication (finalAttrs: {
   pname = "fvm";
-  version = "4.3.1";
+  version = "4.4.0";
 
   src = fetchFromGitHub {
     owner = "btwld";
     repo = "fvm";
     tag = finalAttrs.version;
-    hash = "sha256-6NQbcPb8J/xUG289c/51Ck4Ms/ceXq50V0bbWq4iAeU=";
+    hash = "sha256-wrhiwS5kEA2E2+0sYyTelJvkGJVoGn2HAYltb20N7HQ=";
   };
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
