@@ -15,8 +15,6 @@
   lua5_1,
   SDL2,
   SDL2_mixer,
-  zlib,
-  libpng,
   libGL,
   libGLU,
   physfs,
@@ -34,12 +32,12 @@ let
       entropy
       hslogger
       network
-      pkgs.zlib
       random
       regex-tdfa
       sandi
       utf8-string
       vector
+      zlib
     ]
   );
 in
@@ -87,20 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     "-DNOVERSIONINFOUPDATE=ON"
     "-DNOSERVER=${if withServer then "OFF" else "ON"}"
-  ];
-
-  env.NIX_LDFLAGS = lib.concatMapStringsSep " " (e: "-rpath ${e}/lib") [
-    SDL2.out
-    SDL2_image
-    SDL2_mixer
-    SDL2_net
-    SDL2_ttf
-    libGL
-    libGLU
-    libpng.out
-    lua5_1
-    physfs
-    zlib.out
   ];
 
   qtWrapperArgs = [
