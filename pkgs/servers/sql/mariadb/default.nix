@@ -442,4 +442,9 @@ self: {
     version = "11.8.10";
     hash = "sha256-d9Yqhkd9W4NtqWD1Io604TRYaSq3dfKtldVf1KTTsRc=";
   };
+  mariadb_123 = self.callPackage generic {
+    # Supported until June 2029
+    version = "12.3.4";
+    hash = "sha256-dark1I35BXNOJKhblVu83EP0sSK0ULxK0ryS9dGsV40=";
+  };
 }
