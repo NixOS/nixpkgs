@@ -10,7 +10,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "envdiff";
-  version = "0.2.1";
+  version = "1.1.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
     owner = "GBerghoff";
     repo = "envdiff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0XOUk9C5xOM+4530HoU43yfAnSW/Uw1MMln8DJI/fWc=";
+    hash = "sha256-qCqINti4fzChHbJY3AtjYaOJEOEJiLBCzTnSqoAb53g=";
   };
 
-  vendorHash = "sha256-FQBp6kd/rOKdfleOrfW/gEbyTjGQhdDKhkFvLFFqyq0=";
+  vendorHash = "sha256-PbfqBThOKDTsfU/mAPWbp10Vspzn5wLsU2YkMKFi19Q=";
 
   ldflags = [
     "-s"
