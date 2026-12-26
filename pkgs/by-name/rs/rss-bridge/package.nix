@@ -34,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/RSS-Bridge/rss-bridge";
     license = lib.licenses.unlicense;
     maintainers = with lib.maintainers; [
-      dawidsowa
       mynacol
     ];
     platforms = lib.platforms.all;

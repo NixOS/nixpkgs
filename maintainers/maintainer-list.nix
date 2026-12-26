@@ -6977,12 +6977,6 @@
     githubId = 9713907;
     name = "Dawid Dziurla";
   };
-  dawidsowa = {
-    email = "dawid_sowa@posteo.net";
-    github = "dawidsowa";
-    githubId = 49904992;
-    name = "Dawid Sowa";
-  };
   dawoox = {
     email = "me@dawoox.dev";
     github = "Dawoox";

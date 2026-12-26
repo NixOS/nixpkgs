@@ -38,7 +38,7 @@ lib.recurseIntoAttrs (
 
     autoload.meta = {
       description = "This script automatically loads playlist entries before and after the currently played file";
-      maintainers = [ lib.maintainers.dawidsowa ];
+      maintainers = [ ];
     };
   }
 )

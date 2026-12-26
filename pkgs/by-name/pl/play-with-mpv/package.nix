@@ -57,7 +57,7 @@ python3Packages.buildPythonApplication {
     description = "Chrome extension and python server that allows you to play videos in webpages with MPV instead";
     homepage = "https://github.com/Thann/play-with-mpv";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ dawidsowa ];
+    maintainers = [ ];
     mainProgram = "play-with-mpv";
   };
 }
