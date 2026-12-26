@@ -21,22 +21,22 @@
   },
   "fx": {
     "x86_64-linux": {
-      "zuluVersion": "27.30.109",
-      "jdkVersion": "27.0.1.0.3",
-      "url": "https://cdn.azul.com/zulu/bin/zulu27.30.109-ca-fx-jdk27.0.1.0.3-linux_x64.tar.gz",
-      "hash": "sha256-08KSzt/Q/tNkVGAZFpgrd6kH/pXZevw+iGaZNKcOj7Y="
+      "zuluVersion": "27.30.201",
+      "jdkVersion": "27.0.1.1",
+      "url": "https://cdn.azul.com/zulu/bin/zulu27.30.201-ca-fx-jdk27.0.1.1-linux_x64.tar.gz",
+      "hash": "sha256-JSD0U8f7YhAgbMOLOhKFKBTA97sPKHwXV0RIuw4jnAA="
     },
     "aarch64-linux": {
-      "zuluVersion": "27.30.109",
-      "jdkVersion": "27.0.1.0.3",
-      "url": "https://cdn.azul.com/zulu/bin/zulu27.30.109-ca-fx-jdk27.0.1.0.3-linux_aarch64.tar.gz",
-      "hash": "sha256-mwp1dPuwYcEohZ8shZp18EDb9cwBY5SuRNHbIfMBZkI="
+      "zuluVersion": "27.30.201",
+      "jdkVersion": "27.0.1.1",
+      "url": "https://cdn.azul.com/zulu/bin/zulu27.30.201-ca-fx-jdk27.0.1.1-linux_aarch64.tar.gz",
+      "hash": "sha256-+Yzlq4XhGf43bBelFVB8p0WJVhG/I3AdexzYXS/oBOs="
     },
     "aarch64-darwin": {
-      "zuluVersion": "27.30.109",
-      "jdkVersion": "27.0.1.0.3",
-      "url": "https://cdn.azul.com/zulu/bin/zulu27.30.109-ca-fx-jdk27.0.1.0.3-macosx_aarch64.tar.gz",
-      "hash": "sha256-22GzEF/B5sWHbS/AIwuQrr6kF+xIjHJf1DaoMh37x5U="
+      "zuluVersion": "27.30.201",
+      "jdkVersion": "27.0.1.1",
+      "url": "https://cdn.azul.com/zulu/bin/zulu27.30.201-ca-fx-jdk27.0.1.1-macosx_aarch64.tar.gz",
+      "hash": "sha256-OPdif79OjuZPu6Ro8gIyUfC+1XjuP7Zee9BvCkg1ygg="
     }
   }
 }
