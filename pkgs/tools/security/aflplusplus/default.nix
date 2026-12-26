@@ -223,6 +223,10 @@ let
     installCheckPhase = ''
       runHook preInstallCheck
 
+      # -fno-strict-overflow lets clang keep loop exit conditions that
+      # test-cmplog-loops.sh expects to be canonicalized at -O1
+      export NIX_HARDENING_ENABLE="''${NIX_HARDENING_ENABLE//strictoverflow/}"
+
       # replace references to tools in build directory with references to installed locations
       substituteInPlace test/test-qemu-mode.sh \
         --replace-fail '../libcompcov.so' '`$out/bin/get-afl-qemu-libcompcov-so`' \
