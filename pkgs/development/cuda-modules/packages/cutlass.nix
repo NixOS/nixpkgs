@@ -83,11 +83,14 @@ backendStdenv.mkDerivation (finalAttrs: {
       cat > ./_CUDA_Prepend.cmake <<'EOF'
       find_package(CUDAToolkit REQUIRED)
       foreach(_target cudart cuda_driver nvrtc)
-        if (NOT TARGET CUDA::''${_target})
+        if (TARGET CUDAToolkit::''${_target})
+          add_library(''${_target} ALIAS CUDAToolkit::''${_target})
+        elseif (TARGET CUDA::''${_target})
+          add_library(''${_target} ALIAS CUDA::''${_target})
+        else()
           message(FATAL_ERROR "''${_target} Not Found")
         endif()
         message(STATUS "''${_target} library: ''${CUDA_''${_target}_LIBRARY}")
-        add_library(''${_target} ALIAS CUDA::''${_target})
       endforeach()
       EOF
       cat ./_CUDA_Prepend.cmake ./_CUDA_Append.cmake > ./CUDA.cmake
