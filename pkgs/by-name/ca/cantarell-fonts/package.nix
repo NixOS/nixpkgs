@@ -4,7 +4,7 @@
   fetchFromGitLab,
   meson,
   ninja,
-  python3,
+  python3Packages,
   gettext,
   gitUpdater,
 }:
@@ -24,11 +24,11 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [
     meson
     ninja
-    python3.pkgs.afdko # for otfautohint
-    python3.pkgs.cffsubr
-    python3.pkgs.ufo2ft
-    python3.pkgs.ufolib2
-    python3.pkgs.uharfbuzz
+    python3Packages.afdko # for otfautohint
+    python3Packages.cffsubr
+    python3Packages.ufo2ft
+    python3Packages.ufolib2
+    python3Packages.uharfbuzz
     gettext
   ];
 
