@@ -37,6 +37,13 @@ stdenv.mkDerivation rec {
     hash = "sha256-Nj5MkYDeYUzgqegCbPt/XofSCw8ULFXAD7XHNecPznc=";
   };
 
+  # Fix build with newer rustc: ashpd 0.9.1 hits a type inference regression
+  # in `SetSelection` due to a missing `()` return type annotation.
+  postPatch = ''
+    substituteInPlace "$cargoDepsCopy"/*/ashpd-0.9.1/src/desktop/clipboard.rs \
+      --replace-fail 'self.0.call("SetSelection"' 'self.0.call::<()>("SetSelection"'
+  '';
+
   nativeBuildInputs = [
     desktop-file-utils
     gettext
