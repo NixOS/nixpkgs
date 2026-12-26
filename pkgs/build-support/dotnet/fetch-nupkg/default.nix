@@ -20,7 +20,7 @@ lib.makeOverridable (
     installable ? false,
   }:
   let
-    package = stdenvNoCC.mkDerivation rec {
+    package = stdenvNoCC.mkDerivation {
       inherit pname version;
 
       src = fetchurl {
