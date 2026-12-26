@@ -161,8 +161,71 @@
   "friction-graphics-wayland": [
     "index.html#friction-graphics-wayland"
   ],
+  "fun-addEnvHooks": [
+    "index.html#fun-addEnvHooks"
+  ],
+  "fun-addToSearchPath": [
+    "index.html#fun-addToSearchPath"
+  ],
+  "fun-addToSearchPathWithCustomDelimiter": [
+    "index.html#fun-addToSearchPathWithCustomDelimiter"
+  ],
+  "fun-concatStringsSep": [
+    "index.html#fun-concatStringsSep"
+  ],
+  "fun-concatTo": [
+    "index.html#fun-concatTo"
+  ],
+  "fun-consumeEntire": [
+    "index.html#fun-consumeEntire"
+  ],
+  "fun-dumpVars": [
+    "index.html#fun-dumpVars"
+  ],
+  "fun-getAllOutputNames": [
+    "index.html#fun-getAllOutputNames"
+  ],
+  "fun-isELF": [
+    "index.html#fun-isELF"
+  ],
+  "fun-isMachO": [
+    "index.html#fun-isMachO"
+  ],
+  "fun-isScript": [
+    "index.html#fun-isScript"
+  ],
+  "fun-printLines": [
+    "index.html#fun-printLines"
+  ],
+  "fun-printPhases": [
+    "index.html#fun-printPhases"
+  ],
+  "fun-printWords": [
+    "index.html#fun-printWords"
+  ],
+  "fun-recordPropagatedDependencies": [
+    "index.html#fun-recordPropagatedDependencies"
+  ],
+  "fun-runPhase": [
+    "index.html#fun-runPhase"
+  ],
+  "fun-substituteAllStream": [
+    "index.html#fun-substituteAllStream"
+  ],
+  "fun-substituteStream": [
+    "index.html#fun-substituteStream"
+  ],
+  "fun-unpackFile": [
+    "index.html#fun-unpackFile"
+  ],
   "getting-started": [
     "index.html#getting-started"
+  ],
+  "fun-echoCmd": [
+    "index.html#fun-echoCmd"
+  ],
+  "fun-runOneHook": [
+    "index.html#fun-runOneHook"
   ],
   "ghc-deprecation-policy": [
     "index.html#ghc-deprecation-policy"
@@ -968,6 +1031,9 @@
   ],
   "ssec-cosmic-settings-fallback": [
     "index.html#ssec-cosmic-settings-fallback"
+  ],
+  "ssec-extra-functions": [
+    "index.html#ssec-extra-functions"
   ],
   "ssec-stdenv-dependencies": [
     "index.html#ssec-stdenv-dependencies"
