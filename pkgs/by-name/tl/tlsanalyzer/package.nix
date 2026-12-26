@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "tlsanalyzer";
-  version = "0.4.1";
+  version = "0.5.0";
 
   src = fetchFromGitHub {
     owner = "csnp";
     repo = "tls-analyzer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qswwS4ZNWyda38zI+1+WYOk4XVuXIO76E2+NfcvUy7s=";
+    hash = "sha256-EjM8zSPhUhgJZTiA2biyMxVtYQ5VJzQQKXq2hydsfcA=";
   };
 
   vendorHash = "sha256-CPdAinTb3Yd7dPvDiTHrKk/xeJnO0aAYETWMkf34yWI=";
