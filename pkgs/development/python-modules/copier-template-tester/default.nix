@@ -8,14 +8,14 @@
 }:
 buildPythonPackage rec {
   pname = "copier-template-tester";
-  version = "3.0.0";
+  version = "3.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "KyleKing";
     repo = "copier-template-tester";
     tag = version;
-    hash = "sha256-eWTrrvZGucHYJVZfhCZSJJQGSqhXLSf8Rp4ZPsGxsIw=";
+    hash = "sha256-p/v4RiJzNcNj25pnkW9VVK9v7YnRqlhJDUbt8M4mZEw=";
   };
 
   build-system = [
