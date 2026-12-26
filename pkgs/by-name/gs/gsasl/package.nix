@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gsasl";
-  version = "2.2.3";
+  version = "2.2.5";
 
   src = fetchurl {
     url = "mirror://gnu/gsasl/gsasl-${finalAttrs.version}.tar.gz";
-    hash = "sha256-/uNsZqwS0y078pp7Na2PREt5lv42m52l02/WrmScaOs=";
+    hash = "sha256-35RRJIkFg7ktfTuXA/LPqafubEgRg1KkAJtRZfYhbb4=";
   };
 
   nativeBuildInputs = [
