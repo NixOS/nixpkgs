@@ -15,16 +15,13 @@ NameError: name 'ssl' is not defined
 builder for '/nix/store/4hvds8fv8xmzlm86yg9cf1lj6hrya7sg-amdvlk-src.drv' failed with exit code 1
 
 diff --git a/repo b/repo
-index 8b05def..f394b3e 100755
 --- a/repo
 +++ b/repo
-@@ -236,8 +236,9 @@ import optparse
+@@ -228,6 +228,7 @@ import optparse
  import re
  import shutil
  import stat
 +import ssl
+ import time
  import urllib.error
  import urllib.request
- 
- if sys.version_info[0] == 3:
-   import urllib.request
