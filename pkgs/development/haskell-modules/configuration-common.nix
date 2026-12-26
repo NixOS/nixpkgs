@@ -773,6 +773,8 @@ with haskellLib;
                              'InstallDesktopFile git-annex'
           '';
         }))
+        (disableCabalFlag "Memory")
+        (addBuildDepend self.ram)
       ];
 
   # Fix test trying to access /home directory
