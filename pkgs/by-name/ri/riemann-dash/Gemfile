@@ -1,3 +1,5 @@
 source 'https://rubygems.org'
 
-gem "riemann-dash", "0.2.14"
+gem 'riemann-dash', git: 'https://github.com/riemann/riemann-dash', branch: 'main'
+gem 'puma'
+gem 'rackup'
