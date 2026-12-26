@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchurl,
-  shared ? !stdenv.hostPlatform.isStatic,
+  shared ? !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.hasSharedLibraries,
   # zlib's hand-written `./configure` script is a bit buggy, and it always
   # builds the static library. The `--enable-shared` argument (alias to
   # `--shared`) makes it build the shared library too. The `--static` argument
@@ -111,6 +111,16 @@ stdenv.mkDerivation (finalAttrs: {
         [ "-static-libgcc" ] ++ lib.optional stdenv.hostPlatform.isCygwin "-DHAVE_UNISTD_H"
       );
     }
+    //
+      lib.optionalAttrs
+        (
+          (stdenv.hostPlatform.libc == "newlib" || stdenv.hostPlatform.libc == "newlib-nano")
+          && stdenv.cc.isGNU
+        )
+        {
+          # Link configure checks and examples with Newlib's system call stubs.
+          LDFLAGS = "--specs=nosys.specs";
+        }
     //
       lib.optionalAttrs
         (

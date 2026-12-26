@@ -9,14 +9,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "barman";
-  version = "3.20.1";
+  version = "3.21.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "EnterpriseDB";
     repo = "barman";
     tag = "release/${finalAttrs.version}";
-    hash = "sha256-wNagSqTuDHGnqUW/DWQ42juse5F+WPsvevB0OLhH06U=";
+    hash = "sha256-Qr1z+yqgXeDUs0f5ThROnhwYx/ngOVryGHIym0CWNNc=";
   };
 
   patches = [
@@ -29,8 +29,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   postPatch = ''
     substituteInPlace src/barman/encryption.py \
       --replace-fail '"file"' '"${lib.getExe file}"'
-    substituteInPlace pyproject.toml \
-      --replace-fail 'uv_build>=0.11.17,<0.13' 'uv_build>=0.11.17'
   '';
 
   build-system = with python3Packages; [

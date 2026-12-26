@@ -31,14 +31,15 @@
   pulseaudio,
   rustPlatform,
   withDiscordRPC ? true,
+  withTransliteration ? true,
 }:
 let
-  version = "14.0.0";
+  version = "15.2.0";
   src = fetchFromGitHub {
     owner = "Taiko2k";
     repo = "Tauon";
     tag = "v${version}";
-    hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
+    hash = "sha256-MVOjSNZqs4anroGaeeUMRuzeHU2GVwYSiJtQtGxr5gM=";
   };
 
   lrclib-solver = rustPlatform.buildRustPackage {
@@ -81,6 +82,9 @@ python3Packages.buildPythonApplication {
 
   # tauon is a C++ binary embedding Python, so wrapPythonPrograms ignores it.
   dontWrapPythonPrograms = true;
+
+  # python project is called tauon-music-box
+  dontCheckPythonMetadata = true;
 
   nativeBuildInputs = [
     cmake
@@ -135,9 +139,12 @@ python3Packages.buildPythonApplication {
       setproctitle
       tidalapi
       unidecode
+      watchdog
       zeroconf
     ]
     ++ lib.optional withDiscordRPC pypresence
+    # ~400MB with DB
+    ++ lib.optional withTransliteration janome
     ++ lib.optional stdenv.hostPlatform.isLinux dbus-python;
 
   makeWrapperArgs = [

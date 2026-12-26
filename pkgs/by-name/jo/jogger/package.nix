@@ -17,22 +17,23 @@
   espeak,
   sqlite,
   glib-networking,
+  libsoup_3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "jogger";
-  version = "1.2.5";
+  version = "2.3.0";
 
   src = fetchFromCodeberg {
     owner = "baarkerlounger";
     repo = "jogger";
     tag = finalAttrs.version;
-    hash = "sha256-bju9XXMT6HRHG9QViO+FQCYQ+llrC+GP/AlIha0mxkM=";
+    hash = "sha256-Fos37S+DvefTxIWxcfQgUqPtgB+YFbpMoNtBXSfojPM=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-k4nUtFdwCWa8flSkOEQe7UqorpYPCGrcXHTvVOqoAQI=";
+    hash = "sha256-5QUCPGdmFICBd5h8GRaCllkJ8XlpcvJOi4kskthfiC4=";
   };
 
   nativeBuildInputs = [
@@ -55,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     espeak
     sqlite
     glib-networking
+    libsoup_3
   ];
 
   meta = {

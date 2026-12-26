@@ -10,17 +10,17 @@
 
 buildGo127Module (finalAttrs: {
   pname = "tootik";
-  version = "0.25.6";
+  version = "0.25.9";
 
   src = fetchFromGitHub {
     owner = "dimkr";
     repo = "tootik";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oqpAW+FGuNTS+tazslvawSDG+GrVIapw+3A+TH0yRI8=";
+    hash = "sha256-o4goa+CX08RA/9dnVQ2vRqDhbV2n9DKblxxKMlECWQ4=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-twehiGKoLt0h2+TUzPDWbwpk5lZpgXG5SKq+xvLa3/o=";
+  vendorHash = "sha256-IclllnAtpjOLp/HYbDUfB3cbemlM6uz4ajpSgWmeU+w=";
 
   subPackages = [ "cmd/tootik" ];
 
