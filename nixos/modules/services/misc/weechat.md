@@ -25,6 +25,20 @@ in the state directory `/var/lib/weechat`.
 
 ## Re-attaching to WeeChat {#module-services-weechat-reattach}
 
+You may configure in which terminal multiplexer WeeChat runs in.
+```nix
+{ ... }:
+
+{
+  # either screen, which is the default
+  services.weechat.terminal = "screen";
+  # or tmux
+  services.weechat.terminal = "tmux";
+}
+```
+
+### Using screen
+
 WeeChat runs in a screen session owned by a dedicated user. To explicitly
 allow your another user to attach to this session, the
 `screenrc` needs to be tweaked by adding
@@ -40,7 +54,16 @@ support:
 ```
 Now, the session can be re-attached like this:
 ```
-screen -x weechat/weechat-screen
+$ screen -x weechat/weechat
 ```
 
 *The session name can be changed using [services.weechat.sessionName.](options.html#opt-services.weechat.sessionName)*
+
+### Using tmux
+
+The tmux session can be re-attached like this:
+```
+$ sudo -u weechat tmux attach
+```
+
+Please note, that you will not get a login shell for the WeeChat user in this tmux session, and that tmux needs to be installed.
