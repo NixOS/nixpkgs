@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "civo";
-  version = "1.6.1";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "civo";
     repo = "cli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-rKDY4AF43cWdrQEEu0go6LXt+6jUawUgJshg4tg5yv0=";
+    hash = "sha256-Wg6lPryDg85AmoxyTgYY08qzXeT8D0RteyIaD0iIPV8=";
   };
 
-  vendorHash = "sha256-3SULs0LKzJQ2NZYINHRHRoirYqTDdvTWz2o1PZ/Vd6g=";
+  vendorHash = "sha256-VK2/MdvhZvP8PCYvjA5dgKN1YMdQ+Qnxf7uq0xHs7XU=";
 
   nativeBuildInputs = [ installShellFiles ];
 
