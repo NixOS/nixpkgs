@@ -19,6 +19,8 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     ### Fix cmake minimum version
     ./0000-fix-cmake-min.patch
+    ### Compatibility with sqlite 3.54
+    ./kanjidb.patch
   ];
 
   nativeBuildInputs = [
