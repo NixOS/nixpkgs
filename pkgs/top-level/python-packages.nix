@@ -4304,7 +4304,15 @@ self: super: with self; {
 
   dbus-fast = callPackage ../development/python-modules/dbus-fast { };
 
+  dbus-idle = callPackage ../development/python-modules/dbus-idle { };
+
+  dbus-mediaplayer = callPackage ../development/python-modules/dbus-mediaplayer { };
+
+  dbus-networkdevices = callPackage ../development/python-modules/dbus-networkdevices { };
+
   dbus-next = callPackage ../development/python-modules/dbus-next { };
+
+  dbus-notification = callPackage ../development/python-modules/dbus-notification { };
 
   dbus-python = callPackage ../development/python-modules/dbus-python { inherit (pkgs) dbus; };
 
@@ -23398,6 +23406,8 @@ self: super: with self; {
   xknx = callPackage ../development/python-modules/xknx { };
 
   xknxproject = callPackage ../development/python-modules/xknxproject { };
+
+  xlib-hotkeys = callPackage ../development/python-modules/xlib-hotkeys { };
 
   xlrd = callPackage ../development/python-modules/xlrd { };
 
