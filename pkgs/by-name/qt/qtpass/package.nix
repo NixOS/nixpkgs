@@ -9,6 +9,7 @@
   pwgen,
   qrencode,
   makeWrapper,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -78,6 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     install -D qtpass.1 -t $out/share/man/man1
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Multi-platform GUI for pass, the standard unix password manager";
