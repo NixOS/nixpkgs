@@ -8,14 +8,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "5.2";
+  version = "6.0.1";
   pname = "messer-slim";
 
   src = fetchFromGitHub {
     owner = "MesserLab";
     repo = "SLiM";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-gZd++3puztnjFjnc0GlkpZWG2oZlzY4I+8fOW5G8vWY=";
+    hash = "sha256-sGxmquhm4aDaf/v6pVK8RWtdir+o+MTTtVDt56gfZIc=";
   };
 
   nativeBuildInputs = [
