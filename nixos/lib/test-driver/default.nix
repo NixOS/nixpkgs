@@ -106,6 +106,7 @@ buildPythonApplication {
     pytest
     ruff
     ty
+    vde2
   ];
 
   checkPhase = ''
