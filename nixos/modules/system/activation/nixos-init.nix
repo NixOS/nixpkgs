@@ -7,6 +7,29 @@
 
 let
   cfg = config.system.nixos-init;
+
+  # nixos-init removes the link if the path is empty.
+  pathOrEmpty = path: if path == null then "" else "${path}";
+
+  nixosInitConfig = {
+    nix_store_mount_opts = config.boot.nixStoreMountOpts;
+  }
+  // lib.optionalAttrs config.boot.kernel.enable {
+    firmware = "${config.hardware.firmware}/lib/firmware";
+  }
+  // lib.optionalAttrs config.boot.modprobeConfig.enable {
+    modprobe_binary = "${pkgs.kmod}/bin/modprobe";
+  }
+  // lib.optionalAttrs config.environment.createBinSh {
+    sh_binary = pathOrEmpty config.environment.binsh;
+  }
+  // lib.optionalAttrs config.environment.createUsrBinEnv {
+    env_binary = pathOrEmpty config.environment.usrbinenv;
+  }
+  // lib.optionalAttrs config.system.etc.overlay.enable {
+    etc_metadata_image = config.system.build.etcMetadataImage;
+    etc_basedir = config.system.build.etcBasedir;
+  };
 in
 {
   options.system.nixos-init = {
@@ -22,23 +45,7 @@ in
 
   config = lib.mkMerge [
     {
-      boot.bootspec.extensions = {
-        "org.nixos.nixos-init.v1" = {
-          firmware = "${config.hardware.firmware}/lib/firmware";
-          modprobe_binary = "${pkgs.kmod}/bin/modprobe";
-          nix_store_mount_opts = config.boot.nixStoreMountOpts;
-        }
-        // lib.optionalAttrs (config.environment.createBinSh && config.environment.binsh != null) {
-          sh_binary = config.environment.binsh;
-        }
-        // lib.optionalAttrs (config.environment.createUsrBinEnv && config.environment.usrbinenv != null) {
-          env_binary = config.environment.usrbinenv;
-        }
-        // lib.optionalAttrs config.system.etc.overlay.enable {
-          etc_metadata_image = config.system.build.etcMetadataImage;
-          etc_basedir = config.system.build.etcBasedir;
-        };
-      };
+      boot.bootspec.extensions."org.nixos.nixos-init.v1" = nixosInitConfig;
     }
     (lib.mkIf cfg.enable {
       assertions = [

@@ -1,13 +1,33 @@
 use std::{
-    fs,
+    env, fs,
     os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
 };
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use pathrs::{Root, flags::RenameFlags};
 
 use crate::{config::Config, fs::atomic_symlink};
+
+/// Entrypoint for the `activate` binary.
+///
+/// Activate a `NixOS` system configuration on the running system.
+pub fn activate_main() -> Result<()> {
+    let args: Vec<String> = env::args().collect();
+
+    if args.len() != 2 {
+        bail!("Usage: {} <toplevel>", args[0]);
+    }
+
+    // Canonicalize so /run/current-system points at the resolved store path.
+    let toplevel = fs::canonicalize(&args[1])
+        .with_context(|| format!("Failed to canonicalize toplevel path {}", args[1]))?;
+
+    let config =
+        Config::from_toplevel(&toplevel, "/").context("Failed to load nixos-init config")?;
+
+    activate("/", &toplevel, &config)
+}
 
 /// Activate the system.
 ///
@@ -17,46 +37,106 @@ pub fn activate(prefix: &str, toplevel: impl AsRef<Path>, config: &Config) -> Re
     let system_path = PathBuf::from(prefix).join("run/current-system");
     atomic_symlink(&toplevel, system_path)?;
 
-    log::info!("Setting up modprobe...");
-    setup_modprobe(&config.modprobe_binary)?;
+    if let Some(modprobe_binary) = &config.modprobe_binary {
+        log::info!("Setting up modprobe...");
+        log_failure(setup_modprobe(modprobe_binary));
+    } else {
+        log::info!("No modprobe binary provided. Not setting up modprobe.");
+    }
 
-    log::info!("Setting up firmware search paths...");
-    setup_firmware_search_path(&config.firmware)?;
+    if let Some(firmware) = &config.firmware {
+        log::info!("Setting up firmware search paths...");
+        log_failure(setup_firmware_search_path(firmware));
+    } else {
+        log::info!("No firmware path provided. Not setting up firmware search paths.");
+    }
 
-    setup_usr_layout(
-        prefix,
-        config.env_binary.as_deref(),
-        config.sh_binary.as_deref(),
-    )
+    let env_binary = config.env_binary.as_deref();
+    let sh_binary = config.sh_binary.as_deref();
+    let only_removes = [env_binary, sh_binary]
+        .into_iter()
+        .flatten()
+        .all(str::is_empty);
+
+    match setup_usr_layout(prefix, env_binary, sh_binary) {
+        Err(err) if only_removes && is_read_only_filesystem(&err) => {
+            log::warn!("Not removing /usr/bin/env or /bin/sh: {err:#}");
+            Ok(())
+        }
+        result => result,
+    }
+}
+
+/// The kernel paths can be read-only, e.g. in a container, which must not prevent the remaining
+/// activation steps from running.
+fn log_failure(result: Result<()>) {
+    if let Err(err) = result {
+        log::warn!("{err:#}");
+    }
+}
+
+fn is_read_only_filesystem(err: &anyhow::Error) -> bool {
+    err.downcast_ref::<std::io::Error>()
+        .is_some_and(|err| err.kind() == std::io::ErrorKind::ReadOnlyFilesystem)
 }
 
 /// Set up `/usr/bin/env`, `/usr/bin/sh` and the `/bin` symlink.
 ///
-/// `/usr` is only touched when at least one of them is configured, so systems without a writable
-/// `/usr` (e.g. verity) or with a `/usr/bin` provided by a filesystem (e.g. envfs) can opt out.
+/// `None` leaves the path alone and an empty string removes it. `/usr` is only touched when at
+/// least one of them is managed, so systems without a writable `/usr` (e.g. verity) or with a
+/// `/usr/bin` provided by a filesystem (e.g. envfs) can opt out.
 fn setup_usr_layout(prefix: &str, env_binary: Option<&str>, sh_binary: Option<&str>) -> Result<()> {
     if env_binary.is_some() || sh_binary.is_some() {
         log::info!("Setting up /usr/bin...");
         setup_usrbin(prefix)?;
     }
 
-    if let Some(env_path) = env_binary {
-        log::info!("Setting up /usr/bin/env...");
-        setup_usrbinenv(prefix, env_path)?;
-    } else {
-        log::info!("No env binary provided. Not setting up /usr/bin/env.");
+    match (
+        apply_env_binary(prefix, env_binary),
+        apply_sh_binary(prefix, sh_binary),
+    ) {
+        (Err(env_err), Err(sh_err)) => {
+            Err(env_err.context(format!("Failed to set up both links: {sh_err:#}")))
+        }
+        (env_result, sh_result) => env_result.and(sh_result),
+    }
+}
+
+fn apply_env_binary(prefix: &str, env_binary: Option<&str>) -> Result<()> {
+    match env_binary {
+        None => {
+            log::info!("/usr/bin/env not managed by nixos-init.");
+            Ok(())
+        }
+        Some("") => {
+            log::info!("Removing /usr/bin/env...");
+            remove_usrbinenv(prefix)
+        }
+        Some(path) => {
+            log::info!("Setting up /usr/bin/env...");
+            setup_usrbinenv(prefix, path)
+        }
+    }
+}
+
+fn apply_sh_binary(prefix: &str, sh_binary: Option<&str>) -> Result<()> {
+    match sh_binary {
+        None => {
+            log::info!("/bin/sh not managed by nixos-init.");
+            return Ok(());
+        }
+        Some("") => {
+            log::info!("Removing /bin/sh...");
+            remove_binsh(prefix)?;
+        }
+        Some(path) => {
+            log::info!("Setting up /bin/sh...");
+            setup_binsh(prefix, path)?;
+        }
     }
 
-    if let Some(sh_path) = sh_binary {
-        log::info!("Setting up /bin/sh...");
-        setup_binsh(prefix, sh_path)?;
-        log::info!("Setting up /bin...");
-        setup_bin_symlink(prefix)?;
-    } else {
-        log::info!("No sh binary provided. Not setting up /bin/sh.");
-    }
-
-    Ok(())
+    log::info!("Setting up /bin...");
+    setup_bin_symlink(prefix)
 }
 
 /// Create `/usr/bin` if it doesn't exist.
@@ -135,6 +215,14 @@ fn setup_usrbinenv(prefix: &str, env_binary: impl AsRef<Path>) -> Result<()> {
     atomic_symlink(&env_binary, usrbin_path.join("env"))
 }
 
+/// Remove `/usr/bin/env`.
+///
+/// `/usr/bin` itself is kept by `setup_usrbin` so that `/usr` is never empty, which systemd
+/// treats as a fatal boot error.
+fn remove_usrbinenv(prefix: &str) -> Result<()> {
+    remove_if_exists(&PathBuf::from(prefix).join("usr/bin/env"))
+}
+
 /// Setup /bin/sh.
 ///
 /// `/bin/sh` is an essential part of a Linux system as this path is hardcoded in the `system()` call
@@ -147,30 +235,55 @@ fn setup_binsh(prefix: &str, sh_binary: impl AsRef<Path>) -> Result<()> {
     atomic_symlink(&sh_binary, usrbin_path.join("sh"))
 }
 
+/// Remove `/bin/sh`.
+///
+/// The symlink lives in `/usr/bin`. A `sh` left in an old `/bin` directory is removed when
+/// `setup_bin_symlink` migrates it.
+fn remove_binsh(prefix: &str) -> Result<()> {
+    remove_if_exists(&PathBuf::from(prefix).join("usr/bin/sh"))
+}
+
+fn remove_if_exists(path: &Path) -> Result<()> {
+    match fs::remove_file(path) {
+        Ok(()) => Ok(()),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(e) => Err(e).with_context(|| format!("Failed to remove {}", path.display())),
+    }
+}
+
 /// Make `/bin` a symlink to `usr/bin`.
 ///
-/// Older generations created `/bin` as a directory that only contains `sh`. Atomically exchange it
-/// with the symlink so that `/bin/sh` never disappears.
+/// Older generations created `/bin` as a directory. Atomically exchange it with the symlink so that
+/// `/bin/sh` never disappears.
 fn setup_bin_symlink(prefix: &str) -> Result<()> {
     let bin_path = PathBuf::from(prefix).join("bin");
+    let tmp_path = PathBuf::from(prefix).join(".bin.tmp");
+
+    // A previous failed activation can leave this behind.
+    remove_old_bin(&tmp_path);
 
     if bin_path.is_symlink() || !bin_path.is_dir() {
         return atomic_symlink("usr/bin", bin_path);
     }
 
-    let tmp_path = PathBuf::from(prefix).join(".bin.tmp");
     std::os::unix::fs::symlink("usr/bin", &tmp_path)
         .with_context(|| format!("Failed to create {}", tmp_path.display()))?;
     Root::open(prefix)
         .with_context(|| format!("Failed to open prefix {prefix}"))?
         .rename(".bin.tmp", "bin", RenameFlags::RENAME_EXCHANGE)
         .context("Failed to exchange /bin with a symlink")?;
-    // /bin is already migrated at this point, so failing to clean up must not fail the boot.
-    if let Err(err) = fs::remove_file(tmp_path.join("sh")).and_then(|()| fs::remove_dir(&tmp_path))
-    {
-        log::warn!("Failed to remove old /bin at {}: {err}", tmp_path.display());
-    }
+    remove_old_bin(&tmp_path);
     Ok(())
+}
+
+/// Failing to clean up only logs a warning, because it must not fail the boot.
+fn remove_old_bin(path: &Path) {
+    match fs::remove_dir_all(path) {
+        Err(err) if err.kind() != std::io::ErrorKind::NotFound => {
+            log::warn!("Failed to remove old /bin at {}: {err}", path.display());
+        }
+        _ => {}
+    }
 }
 
 #[cfg(test)]
@@ -203,6 +316,46 @@ mod tests {
     }
 
     #[test]
+    fn binsh_migrates_bin_dir_with_extra_entries() -> Result<()> {
+        let prefix = tempdir()?;
+        fs::create_dir(prefix.path().join("bin"))?;
+        std::os::unix::fs::symlink(SH, prefix.path().join("bin/sh"))?;
+        std::os::unix::fs::symlink(ENV, prefix.path().join("bin/env"))?;
+
+        setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(SH))?;
+
+        assert_eq!(
+            fs::read_link(prefix.path().join("bin"))?,
+            Path::new("usr/bin")
+        );
+        assert!(!prefix.path().join(".bin.tmp").exists());
+        Ok(())
+    }
+
+    #[test]
+    fn binsh_clears_stale_tmp_dir() -> Result<()> {
+        for bin_is_dir in [true, false] {
+            let prefix = tempdir()?;
+            if bin_is_dir {
+                fs::create_dir(prefix.path().join("bin"))?;
+            } else {
+                std::os::unix::fs::symlink("usr/bin", prefix.path().join("bin"))?;
+            }
+            fs::create_dir(prefix.path().join(".bin.tmp"))?;
+            fs::write(prefix.path().join(".bin.tmp/leftover"), "")?;
+
+            setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(SH))?;
+
+            assert_eq!(
+                fs::read_link(prefix.path().join("bin"))?,
+                Path::new("usr/bin")
+            );
+            assert!(!prefix.path().join(".bin.tmp").exists());
+        }
+        Ok(())
+    }
+
+    #[test]
     fn no_sh_leaves_usr_and_bin_alone() -> Result<()> {
         let prefix = tempdir()?;
 
@@ -228,6 +381,40 @@ mod tests {
     }
 
     #[test]
+    fn env_failure_does_not_prevent_sh() -> Result<()> {
+        let prefix = tempdir()?;
+        fs::create_dir_all(prefix.path().join("usr/bin/env"))?;
+
+        let result = setup_usr_layout(prefix.path().to_str().unwrap(), Some(ENV), Some(SH));
+
+        assert!(result.is_err());
+        assert_eq!(
+            fs::read_link(prefix.path().join("usr/bin/sh"))?,
+            Path::new(SH)
+        );
+        assert_eq!(
+            fs::read_link(prefix.path().join("bin"))?,
+            Path::new("usr/bin")
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn env_and_sh_failures_are_both_reported() -> Result<()> {
+        let prefix = tempdir()?;
+        fs::create_dir_all(prefix.path().join("usr/bin/env"))?;
+        fs::create_dir_all(prefix.path().join("usr/bin/sh"))?;
+
+        let err = setup_usr_layout(prefix.path().to_str().unwrap(), Some(ENV), Some(SH))
+            .expect_err("both links are blocked by a directory");
+
+        let message = format!("{err:#}");
+        assert!(message.contains("usr/bin/env"), "{message}");
+        assert!(message.contains("usr/bin/sh"), "{message}");
+        Ok(())
+    }
+
+    #[test]
     fn usrbin_keeps_existing_mode() -> Result<()> {
         let prefix = tempdir()?;
         let usrbin = prefix.path().join("usr/bin");
@@ -248,6 +435,23 @@ mod tests {
 
         let usrbin = prefix.path().join("usr/bin");
         assert_eq!(fs::metadata(&usrbin)?.permissions().mode() & 0o777, 0o755);
+        Ok(())
+    }
+
+    #[test]
+    fn remove_binsh_migrates_bin_dir() -> Result<()> {
+        let prefix = tempdir()?;
+        fs::create_dir(prefix.path().join("bin"))?;
+        std::os::unix::fs::symlink(SH, prefix.path().join("bin/sh"))?;
+
+        setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(""))?;
+
+        assert_eq!(
+            fs::read_link(prefix.path().join("bin"))?,
+            Path::new("usr/bin")
+        );
+        assert!(!prefix.path().join("usr/bin/sh").exists());
+        assert!(!prefix.path().join(".bin.tmp").exists());
         Ok(())
     }
 }
