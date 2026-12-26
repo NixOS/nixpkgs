@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch2,
   autoreconfHook,
   makeWrapper,
   adcli,
@@ -79,6 +80,13 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
+    # Default to fully qualified IdP names to avoid collisions with local groups.
+    (fetchpatch2 {
+      name = "CVE-2026-146567.patch";
+      url = "https://github.com/SSSD/sssd/commit/2f21b5ea17a0f56b180f15fe2891cc9b21397fc2.patch?full_index=1";
+      hash = "sha256-2VH+uKVctbAS5024UCAYafbJRtxA6L6h1+eFJfUWKWw=";
+    })
+
     # Keep in mind to check /src/external/pac_responder.m4 for Kerberos compatibility before update Kerberos !!!
     # Fix Kerberos Support version for PAC responder
     #./fix-kerberos-version.patch
