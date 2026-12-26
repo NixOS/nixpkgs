@@ -62,6 +62,16 @@ stdenv.mkDerivation {
     cat ${./lkl-defconfig-enable-nftables} >> arch/lkl/configs/defconfig
   '';
 
+  postBuild = lib.optionalString firewallSupport ''
+    missing=$(grep -vFxf .config ${./lkl-defconfig-enable-nftables} || [ $? -eq 1 ])
+    if [ -n "$missing" ]; then
+      echo "the following options defined in ${./lkl-defconfig-enable-nftables} are missing from the final .config file:"
+      echo "$missing"
+      echo "this usually means they either don't exist, or have been disabled by another option they depend on."
+      exit 1
+    fi
+  '';
+
   installPhase = ''
     mkdir -p $out/bin $lib/lib $dev
 
