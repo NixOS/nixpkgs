@@ -9,16 +9,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "glance";
-  version = "0.8.8";
+  version = "0.8.9";
 
   src = fetchFromGitHub {
     owner = "glanceapp";
     repo = "glance";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-b/FTXk0ZKvCZvJ0F4cJiJ5uByQTShY6MrB3EmdipCow=";
+    hash = "sha256-/gCvMeOZ0mfP9kjdSGXMzvr6EYnZI9JRi29z2gOZvco=";
   };
 
-  vendorHash = "sha256-btFhC33IwzldCtPi9lqGz7tNG6wqujjIlp11Iqi24qk=";
+  vendorHash = "sha256-McP6IJi5yiyzkFdJYl+O5M31yYt3s/zgWT/y/jBt8S8=";
 
   ldflags = [
     "-s"

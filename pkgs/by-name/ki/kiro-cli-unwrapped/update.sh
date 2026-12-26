@@ -37,7 +37,7 @@ get_darwin_hash() {
 
 hex_to_sri() {
     local hex="$1"
-    nix hash convert --to sri --hash-algo sha256 "$hex"
+    nix-hash --to-sri --type sha256 "$hex"
 }
 
 x86_64_linux_hex=$(get_linux_hash "x86_64")

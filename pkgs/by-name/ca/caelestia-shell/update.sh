@@ -13,7 +13,7 @@ REV="$(curl -sL ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/rep
 
 TAR_URL="https://github.com/caelestia-dots/shell/releases/download/v${VERSION}/caelestia-shell-v${VERSION}.tar.gz"
 SHELL_RAW="$(nix-prefetch-url "$TAR_URL" 2>/dev/null | tail -n 1)"
-SHELL_SRI="$(nix hash convert --to sri --hash-algo sha256 "$SHELL_RAW")"
+SHELL_SRI="$(nix-hash --to-sri --type sha256 "$SHELL_RAW")"
 
 M3_REV="$(curl -sL ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://raw.githubusercontent.com/caelestia-dots/shell/$REV/flake.lock" | jq -r '.nodes.m3shapes.locked.rev // empty')"
 if [[ -z "$M3_REV" ]]; then
@@ -22,7 +22,7 @@ if [[ -z "$M3_REV" ]]; then
 fi
 
 M3_RAW="$(nix-prefetch-url --unpack "https://github.com/soramanew/m3shapes/archive/$M3_REV.tar.gz" 2>/dev/null | tail -n 1)"
-M3_SRI="$(nix hash convert --to sri --hash-algo sha256 "$M3_RAW")"
+M3_SRI="$(nix-hash --to-sri --type sha256 "$M3_RAW")"
 
 python3 - << PY
 import re

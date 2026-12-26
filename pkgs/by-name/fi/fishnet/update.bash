@@ -14,7 +14,7 @@ new_nnue_file="$(
         grep --perl-regexp --only-matching 'EvalFileDefaultName "\Knn-(\w+).nnue'
 )"
 new_nnue_hash="$(
-    nix --extra-experimental-features nix-command hash to-sri --type sha256 "$(
+    nix-hash --to-sri --type sha256 "$(
         nix-prefetch-url --type sha256 "https://tests.stockfishchess.org/api/nn/${new_nnue_file}"
     )"
 )"

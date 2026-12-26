@@ -38,7 +38,7 @@ echo "Verifying tag"
 git -C "$repo" verify-tag "v${version}"
 
 rm -rf "$repo/.git"
-hash=$(nix --extra-experimental-features nix-command hash path "$repo")
+hash=$(nix-hash --sri --type sha256 "$repo")
 
 (cd "$nixpkgs" && update-source-version electrs "$version" "$hash" && update-source-version electrs --ignore-same-version --source-key=cargoDeps.vendorStaging)
 echo

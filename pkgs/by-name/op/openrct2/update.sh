@@ -30,7 +30,7 @@ for asset in "${!version_vars[@]}"; do
   url=$(jq -er --arg a "$asset" '.[$a].url' <<<"$latest_assets")
   hex=$(jq -er --arg a "$asset" '.[$a].sha256' <<<"$latest_assets")
   version=$(sed -E 's|.*/download/v([^/]+)/.*|\1|' <<<"$url")
-  sri=$(nix hash convert --hash-algo sha256 --from base16 --to sri "$hex")
+  sri=$(nix-hash --to-sri --type sha256 --from)
 
   echo "$asset version: $version | sri: $sri"
 

@@ -49,7 +49,7 @@ for entry in "${systems[@]}"; do
   fi
 
   hash="$(
-    nix --extra-experimental-features nix-command hash convert --hash-algo sha256 "$(
+    nix-hash --to-sri --type sha256 "$(
       nix-prefetch-url "$url"
     )"
   )"
