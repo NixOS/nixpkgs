@@ -7,6 +7,10 @@
   pkg-config,
   python3,
   autoAddDriverRunpath,
+  fetchPnpmDeps,
+  nodejs,
+  pnpm_10,
+  pnpmConfigHook,
 
   config ? { },
 
@@ -66,6 +70,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     cmake
     ninja
     pkg-config
+    nodejs
+    pnpm_10
+    pnpmConfigHook
   ]
   ++ optionals cudaSupport [
     (cudaPackages.cuda_nvcc)
@@ -105,8 +112,20 @@ effectiveStdenv.mkDerivation (finalAttrs: {
       apple-sdk
     ]);
 
+  pnpmRoot = "../examples/server/frontend";
+  pnpmDeps = fetchPnpmDeps {
+    inherit (finalAttrs) src;
+    pname = "stable-diffusion-cpp-webui";
+    version = finalAttrs.version;
+    sourceRoot = "${finalAttrs.src.name}/examples/server/frontend";
+    pnpm = pnpm_10;
+    fetcherVersion = 3;
+    hash = "sha256-g+KYypXv8sg3PXI3WI8FhY5bOxd4tb7gD35vWRbmXNc=";
+  };
+
   cmakeFlags = [
     (cmakeBool "SD_BUILD_EXAMPLES" true)
+    (cmakeBool "SD_SERVER_BUILD_FRONTEND" true)
     (cmakeBool "SD_BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
     (cmakeBool "SD_USE_SYSTEM_GGML" false)
     (cmakeBool "SD_CUDA" cudaSupport)
