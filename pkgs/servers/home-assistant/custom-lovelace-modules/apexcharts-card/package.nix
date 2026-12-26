@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "apexcharts-card";
-  version = "2.2.4";
+  version = "3.0.0";
 
   src = fetchFromGitHub {
     owner = "RomRider";
     repo = "apexcharts-card";
     rev = "v${version}";
-    hash = "sha256-wsd8609e/T3Q7NgpgJSQCth8wsObxvtimUvVe8giBxs=";
+    hash = "sha256-i0C1vsyukUrzgswpb/PCcXOVy2TUD9LLPzMrTWRLAZE=";
   };
 
-  npmDepsHash = "sha256-mdVLudInGfHXvz6NVzifGAOOA3wpOB4Czbjxsa+sEyQ=";
+  npmDepsHash = "sha256-VX4Pl9+NTany/Iwf2HebsNtnH3OimL9x8HWM8RKvVSY=";
 
   installPhase = ''
     runHook preInstall
