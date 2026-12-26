@@ -3,6 +3,7 @@
   fetchFromGitHub,
   installShellFiles,
   kdePackages,
+  kwi,
   lib,
   libgit2,
   ninja,
@@ -10,6 +11,8 @@
   qt6,
   stdenv,
   xvfb-run,
+
+  withKwi ? true,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -34,15 +37,19 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ xvfb-run ];
 
   buildInputs = [
+    kdePackages.breeze-icons
     kdePackages.kconfig
     kdePackages.kcoreaddons
     kdePackages.ki18n
     kdePackages.kirigami
+    kdePackages.qqc2-desktop-style
     libgit2
     qt6.qtbase
     qt6.qtdeclarative
+    qt6.qtsvg
     qt6.qtwayland
-  ];
+  ]
+  ++ lib.optional withKwi kwi;
 
   # Install shell completion on Linux (with xvfb-run)
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
