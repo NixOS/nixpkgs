@@ -28,14 +28,14 @@
 
 buildPythonPackage rec {
   pname = "ase";
-  version = "3.29.0";
+  version = "3.30.0";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "ase";
     repo = "ase";
     tag = version;
-    hash = "sha256-hMeGeQFoC+eWfHkJize21IdxLKAR7Oc0Txwg2BQIvWg=";
+    hash = "sha256-CEVWkNS30j8UNzDUKMsWqxGmu2F13BfkfjPsHDsfjAA=";
   };
 
   build-system = [ setuptools ];
