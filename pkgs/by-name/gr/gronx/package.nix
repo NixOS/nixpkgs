@@ -20,7 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoLock.lockFile = ./Cargo.lock;
 
-  buildFeatures = [ "completions" "man" ];
+  buildFeatures = [
+    "completions"
+    "man"
+  ];
 
   nativeBuildInputs = [ installShellFiles ];
 
