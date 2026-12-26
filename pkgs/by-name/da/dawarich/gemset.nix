@@ -485,10 +485,10 @@
     platforms = [ ];
     source = {
       remotes = [ "https://rubygems.org" ];
-      sha256 = "0pj040wjzqzrjhd4kjabfkfq8mvdw81s8vc9ngw2m0r0xinf8v7k";
+      sha256 = "0xj6rqdp1agjyrdxcs5y5jmdvaq9jgna4d8h8zlhlgzcgjqakf7d";
       type = "gem";
     };
-    version = "1.27.0";
+    version = "1.27.1";
   };
   brakeman = {
     dependencies = [ "racc" ];
@@ -2587,10 +2587,10 @@
     ];
     source = {
       remotes = [ "https://rubygems.org" ];
-      sha256 = "02pn63i2r5z44hcfhxbaag9rvqsyznsliivnn7f3dzaw1a43gz5y";
+      sha256 = "036pcz6bcbwy40yzgsj2xqwn0mqkjvxfj7cyv8pypmf8psjmkpf5";
       type = "gem";
     };
-    version = "8.1.0";
+    version = "8.2.0";
   };
   redis = {
     groups = [
@@ -3022,10 +3022,10 @@
     platforms = [ ];
     source = {
       remotes = [ "https://rubygems.org" ];
-      sha256 = "17jyr03d0j1vy15dfp6bg048g05w85pywanz1q62jal2k3va0fj8";
+      sha256 = "145z75bdm4qnb4vp21gyr3kpdcl8vjgnz6xhamxf6jk0yk87s275";
       type = "gem";
     };
-    version = "3.7.1";
+    version = "3.9.0";
   };
   sanitize = {
     dependencies = [
@@ -3160,10 +3160,10 @@
     platforms = [ ];
     source = {
       remotes = [ "https://rubygems.org" ];
-      sha256 = "118fdpg7h1ny1fz6kmiyz6gccvwmb23h6bhsi1hdpf7ib4byq8ia";
+      sha256 = "09x4lf0sz1f6mpdj40dr631bp472n9c51xl4rh5mhss25m050ix2";
       type = "gem";
     };
-    version = "1.3.2";
+    version = "1.3.3";
   };
   simpleidn = {
     groups = [ "default" ];
