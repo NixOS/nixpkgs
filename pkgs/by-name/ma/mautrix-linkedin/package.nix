@@ -1,49 +1,26 @@
 {
   lib,
-  buildGoModule,
-  fetchFromGitHub,
-  nix-update-script,
-  versionCheckHook,
+  mkMautrixBridge,
+  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
+  # encryption. goolm is the default upstream since December 2026; set this to
+  # false to use libolm instead.
+  withGoolm ? true,
 }:
 
-buildGoModule (finalAttrs: {
+mkMautrixBridge {
   pname = "mautrix-linkedin";
-  tag = "v0.2611.0";
   version = "26.11";
-
-  __structuredAttrs = true;
-
-  src = fetchFromGitHub {
-    owner = "mautrix";
-    repo = "linkedin";
-    tag = finalAttrs.tag;
-    hash = "sha256-If4IipwjrFEfAy84Ea2QWnynlbAHalX2vf3CszQaPYg=";
-  };
-
+  tag = "v0.2611.0";
+  hash = "sha256-If4IipwjrFEfAy84Ea2QWnynlbAHalX2vf3CszQaPYg=";
   vendorHash = "sha256-mjL+Dyq/f1A1nShVXo0TH5VxuVFNvsG45OnUSfpW6O0=";
 
-  ldflags = [
-    "-X"
-    "main.Tag=${finalAttrs.tag}"
-  ];
-
-  # will become the default at the next release, other bridges already use it
-  tags = [ "goolm" ];
-
-  doCheck = true;
-
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [ versionCheckHook ];
-
-  passthru.updateScript = nix-update-script { };
+  inherit withGoolm;
 
   meta = {
-    homepage = "https://github.com/mautrix/linkedin";
     description = "Matrix-LinkedIn DM puppeting bridge";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [
       logn
     ];
-    mainProgram = "mautrix-linkedin";
   };
-})
+}
