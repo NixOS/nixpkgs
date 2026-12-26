@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ];
 
+  strictDeps = true;
+
   cmakeFlags = [
     "-DUSE_PTHREADS=ON"
     "-DTESTS=ON"
