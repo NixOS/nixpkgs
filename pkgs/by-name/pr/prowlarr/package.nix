@@ -10,6 +10,7 @@
   fixup-yarn-lock,
   nodejs,
   nixosTests,
+  formats,
   # update script
   writers,
   python3Packages,
@@ -34,7 +35,7 @@ let
   };
   rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
 in
-buildDotnetModule {
+buildDotnetModule (finalAttrs: {
   pname = "prowlarr";
   inherit version src;
 
@@ -60,8 +61,11 @@ buildDotnetModule {
   postBuild = ''
     yarn --offline run build --env production
   '';
+  installPath = "${placeholder "out"}/lib/prowlarr/bin";
+
   postInstall = ''
-    cp -a -- _output/UI "$out/lib/prowlarr/UI"
+    cp -a -- _output/UI "$dotnetInstallPath"/UI
+    cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
   '';
 
   nugetDeps = ./deps.json;
@@ -138,6 +142,13 @@ buildDotnetModule {
   ];
 
   passthru = {
+    package_info = (formats.keyValue { }).generate "${finalAttrs.pname}-package_info" {
+      PackageAuthor = "[NixOS](https://nixos.org)";
+      PackageVersion = finalAttrs.version;
+      UpdateMethod = "External";
+      UpdateMethodMessage = "Prowlarr is managed by Nix. Update it through your system configuration.";
+    };
+
     tests = {
       inherit (nixosTests) prowlarr;
     };
@@ -170,4 +181,4 @@ buildDotnetModule {
     mainProgram = "Prowlarr";
     # platforms inherited from dotnet-sdk.
   };
-}
+})
