@@ -27,6 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     inherit (seaweedfs.meta) homepage license maintainers;
 

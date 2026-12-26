@@ -72,6 +72,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace pass ${pass}/bin/pass
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Unofficial command line client for Bitwarden";
     homepage = "https://github.com/TimotheFCN/rbw-ng";
