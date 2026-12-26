@@ -3,6 +3,7 @@
   fetchFromGitHub,
   fetchSwiftPMDeps,
   jq,
+  nix-update-script,
   stdenv,
   swift,
   swiftpm,
@@ -10,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "open-apple-macros";
-  version = "1.4.1";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "xtool-org";
     repo = "OpenAppleMacros";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dfBuRYhfGhQw49OTSC5r3fGM+kdp37+fVfH1kkaDzfg=";
+    hash = "sha256-DJ3Eqcc8nLYww+m5teAgaEWYZWRsI3GYI5dnSf7XRqE=";
   };
 
   strictDeps = true;
@@ -50,6 +51,17 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   __structuredAttrs = true;
+
+  passthru = {
+    # nix-update does not detect SwiftPM dependencies automatically
+    swiftpmVendor = finalAttrs.swiftpmDeps.vendorStaging;
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--custom-dep"
+        "swiftpmVendor"
+      ];
+    };
+  };
 
   meta = {
     homepage = "https://github.com/xtool-org/OpenAppleMacros";
