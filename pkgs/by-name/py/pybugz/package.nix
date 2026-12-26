@@ -18,6 +18,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   build-system = [ python3Packages.flit-core ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   pythonImportsCheck = [ "bugz" ];
 
   # no tests
