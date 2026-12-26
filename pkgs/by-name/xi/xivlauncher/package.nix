@@ -50,15 +50,7 @@ buildDotnetModule rec {
   nugetDeps = ./deps.json; # File generated with `nix-build -A xivlauncher.passthru.fetch-deps`
 
   # please do not unpin these even if they match the defaults, xivlauncher is sensitive to .NET versions
-  dotnet-sdk =
-    with dotnetCorePackages;
-    sdk_10_0
-    // {
-      inherit (sdk_9_0)
-        packages
-        targetPackages
-        ;
-    };
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
 
   dotnetFlags = [
     "-p:BuildHash=${rev}"
@@ -66,6 +58,10 @@ buildDotnetModule rec {
   ];
 
   postPatch = ''
+    substituteInPlace \
+      lib/FFXIVQuickLauncher/src/Directory.Build.props \
+      lib/FFXIVQuickLauncher/src/XIVLauncher.Common.Windows/XIVLauncher.Common.Windows.csproj \
+      --replace-fail '<TargetFramework>net9.0</' '<TargetFramework>net10.0</'
     substituteInPlace lib/FFXIVQuickLauncher/src/XIVLauncher.Common/Game/Patch/Acquisition/Aria/AriaPatchAcquisition.cs \
       --replace-fail 'ariaPath = "aria2c"' 'ariaPath = "${aria2}/bin/aria2c"'
   '';
