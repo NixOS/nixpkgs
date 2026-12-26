@@ -8,18 +8,18 @@
 
 let
   pname = "hoppscotch";
-  version = "26.9.0-0";
+  version = "26.11.1-0";
 
   src =
     fetchurl
       {
         aarch64-darwin = {
           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_mac_aarch64.dmg";
-          hash = "sha256-pK6+YBhkZLwldAF34SYMLjMjr4Ol9b7WIyWuI+9lOhs=";
+          hash = "sha256-UnQgMSJzaFt8C5sKvrFK2mlc8bKM7tOrhfKM/IxsasY=";
         };
         x86_64-linux = {
           url = "https://github.com/hoppscotch/releases/releases/download/v${version}/Hoppscotch_linux_x64.AppImage";
-          hash = "sha256-QXY9fPTc7lg0X+x46todzcWDaDpT91gJ8n+xztJnjm8=";
+          hash = "sha256-pHQZ+KpziObVaZjEmOwle+aZ7yOf+tFTkFClvhWxVgk=";
         };
       }
       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
