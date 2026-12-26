@@ -37,6 +37,9 @@ let
       cp ${lib.getDev foo}/lib/* ${lib.getDev bar}/lib/* $out/lib/
       cp lib-check $out/bin/
 
+      # bin sorts before lib, but only the libfoo.so in $ORIGIN/../lib exports foo.
+      cp $out/lib/libbar.so $out/bin/libfoo.so
+
       # Make sure the binary still works
       $out/bin/lib-check
     '';
