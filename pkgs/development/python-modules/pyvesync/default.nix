@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyvesync";
-  version = "3.5.1";
+  version = "3.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "webdjoe";
     repo = "pyvesync";
     tag = finalAttrs.version;
-    hash = "sha256-rq21Rbs3grD9IeyqAGYPKDnoMs4YcCc9ul3HtrPsCiY=";
+    hash = "sha256-TEV9My7PtDkAYd+/xLKdYpQpD0X0eAFGxSY/XjcJ6Ck=";
   };
 
   build-system = [ setuptools ];
