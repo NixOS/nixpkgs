@@ -5413,6 +5413,46 @@ final: prev: {
     }
   ) { };
 
+  optparse = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+      luarocks-build-luke,
+    }:
+    buildLuarocksPackage {
+      pname = "optparse";
+      version = "3-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/optparse-3-1.rockspec";
+          sha256 = "1fnhbklp7mmxnj4c851qcbbyf9j5jxng407ybf10hap0cjn46r7r";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/gvvaughan/optparse/archive/v3.zip";
+        sha256 = "0ndkwfc5la516b6wgrdxvwhjjmv14zgq4i1qry47iqg5y0dbcgx9";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+
+      meta = {
+        homepage = "https://gvvaughan.github.io/optparse";
+        license = lib.licenses.AND [
+          lib.licenses.mit
+          lib.licenses.x11
+        ];
+        description = "Parse and process command-line options";
+        longDescription = ''
+          Automatically generate a custom command-line option parser from
+                just the long-form help text for your program.
+        '';
+      };
+    }
+  ) { };
+
   orgmode = callPackage (
     {
       buildLuarocksPackage,
@@ -6184,6 +6224,48 @@ final: prev: {
     }
   ) { };
 
+  std-functional = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+      luarocks-build-luke,
+      std-normalize,
+    }:
+    buildLuarocksPackage {
+      pname = "std.functional";
+      version = "2.1-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/std.functional-2.1-1.rockspec";
+          sha256 = "08a697lqn1jp4vm4z2pkwxvrh96q83gmsaam4vgrri5vvx7va8a2";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/lua-stdlib/functional/archive/v2.1.zip";
+        sha256 = "1nvmczfwi47wx599mr6nwh44vw6pwz9497f6nmcrdn2s1yhwr4d4";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+      propagatedBuildInputs = [ std-normalize ];
+
+      meta = {
+        homepage = "https://lua-stdlib.github.io/functional";
+        license = lib.licenses.AND [
+          lib.licenses.mit
+          lib.licenses.x11
+        ];
+        description = "Functional Programming with Lua";
+        longDescription = ''
+          An immutable tuple object, and many higher-order functions to help
+                program in a functional style using tuples and Lua tables.
+        '';
+      };
+    }
+  ) { };
+
   std-normalize = callPackage (
     {
       buildLuarocksPackage,
@@ -6228,6 +6310,48 @@ final: prev: {
     }
   ) { };
 
+  std-prototype = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+      luarocks-build-luke,
+      std-normalize,
+    }:
+    buildLuarocksPackage {
+      pname = "std.prototype";
+      version = "2.1-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/std.prototype-2.1-1.rockspec";
+          sha256 = "16c5s3md3ddch747q18msy0gpx9plbsnsrs2ppjp271mw2diq494";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/lua-stdlib/prototype/archive/v2.1.zip";
+        sha256 = "16sisa5w05k6fij9zy9mhqiimvnh7d6jk0kdij26l746h5g43462";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+      propagatedBuildInputs = [ std-normalize ];
+
+      meta = {
+        homepage = "https://lua-stdlib.github.io/prototype";
+        license = lib.licenses.AND [
+          lib.licenses.mit
+          lib.licenses.x11
+        ];
+        description = "Prototype Oriented Programming with Lua";
+        longDescription = ''
+          A straight forward prototype-based object system, and a selection of
+               useful objects build on it.
+        '';
+      };
+    }
+  ) { };
+
   stdlib = callPackage (
     {
       buildLuarocksPackage,
@@ -6235,30 +6359,45 @@ final: prev: {
       fetchzip,
       luaAtLeast,
       luaOlder,
+      optparse,
+      std-_debug,
+      std-functional,
+      std-normalize,
+      std-prototype,
     }:
     buildLuarocksPackage {
       pname = "stdlib";
-      version = "41.2.2-1";
+      version = "42-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/stdlib-41.2.2-1.rockspec";
-          sha256 = "0rscb4cm8s8bb8fk8rknc269y7bjqpslspsaxgs91i8bvabja6f6";
+          url = "mirror://luarocks/stdlib-42-1.rockspec";
+          sha256 = "15sjq294dhxgmfkjvp6xdadbggmx5wh4hfbwn5x9gz976qwj4rr8";
         }).outPath;
       src = fetchzip {
-        url = "http://github.com/lua-stdlib/lua-stdlib/archive/release-v41.2.2.zip";
-        sha256 = "0ry6k0wh4vyar1z68s0qmqzkdkfn9lcznsl8av7x78qz6l16wfw4";
+        url = "https://github.com/lua-stdlib/lua-stdlib/archive/v42.zip";
+        sha256 = "042r8406c6lxpl4jzfmjz3xcy6y5w6hf97sm8kqxjx4a1zwdgdr4";
       };
 
-      disabled = luaOlder "5.1" || luaAtLeast "5.5";
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      propagatedBuildInputs = [
+        optparse
+        std-_debug
+        std-functional
+        std-normalize
+        std-prototype
+      ];
 
       meta = {
-        homepage = "http://lua-stdlib.github.io/lua-stdlib";
+        homepage = "https://lua-stdlib.github.io/lua-stdlib";
         license = lib.licenses.AND [
           lib.licenses.mit
           lib.licenses.x11
         ];
         description = "General Lua Libraries";
-        longDescription = "stdlib is a library of modules for common programming tasks, including list, table and functional operations, objects, pickling, pretty-printing and command-line option parsing.";
+        longDescription = ''
+          stdlib is a library of modules for common programming tasks,
+                including list and table operations, and pretty-printing.
+        '';
       };
     }
   ) { };
