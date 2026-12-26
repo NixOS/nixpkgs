@@ -62,13 +62,13 @@
 
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "shadps4";
-  version = "0.21.0";
+  version = "0.22.0";
 
   src = fetchFromGitHub {
     owner = "shadps4-emu";
     repo = "shadPS4";
     tag = "v.${finalAttrs.version}";
-    hash = "sha256-RY6MJdyY/fAESDp8HusNYLVgZrZNbt1j76I22CZIyoE=";
+    hash = "sha256-sK8VFFEEaT4nEA2RzSC10pIths3IOUL3UW16t1D3Syc=";
 
     postCheckout = ''
       git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT
@@ -110,6 +110,11 @@ clangStdenv.mkDerivation (finalAttrs: {
 
     sed -i '3i #include <cstring>' src/video_core/amdgpu/regs.cpp
     sed -i '/#pragma once/a #include <cstring>' src/video_core/amdgpu/resource.h
+
+    substituteInPlace src/core/libraries/np/np_handler/np_handler_profile.cpp \
+      --replace-fail \
+        "{{\"Authorization\", \"Bearer \" + token}}" \
+        "httplib::Headers{{\"Authorization\", \"Bearer \" + token}}"
   ''
   # The magic_enum range of Opcode stops at GroupAny, but Memtime comes after it.
   # magic-enum >= 0.10.0 rejects named values outside the reflected range.
