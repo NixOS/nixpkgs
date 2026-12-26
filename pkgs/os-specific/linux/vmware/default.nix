@@ -4,6 +4,7 @@
   fetchFromGitHub,
   kernel,
   kmod,
+  kmodigest,
   gnugrep,
 }:
 
@@ -20,7 +21,9 @@ stdenv.mkDerivation {
 
   hardeningDisable = [ "pic" ];
 
-  nativeBuildInputs = kernel.moduleBuildDependencies;
+  nativeBuildInputs = kernel.moduleBuildDependencies ++ [
+    kmodigest
+  ];
 
   enableParallelBuilding = true;
 
@@ -39,6 +42,14 @@ stdenv.mkDerivation {
 
   preInstall = ''
     mkdir -p "$out/lib/modules/${kernel.modDirVersion}/misc"
+  '';
+
+  postInstall = ''
+    find "$out/lib/modules/${kernel.modDirVersion}" -type f -name '*.ko' -print0 |
+      while IFS= read -r -d "" module; do
+        kmodigest "$module"
+        xz "$module"
+      done
   '';
 
   meta = {
