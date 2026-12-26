@@ -13,19 +13,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "safelz4";
-  version = "0.2.1";
+  version = "0.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "LVivona";
     repo = "safelz4";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Nbvycbpt5TzwBZnbQT81savLprH9E0zq6eN3Qxi0/jI=";
+    hash = "sha256-JfwN2aLGRz3pytE2ha9WVL6ZoTA8vDASL3F+pCU8P9c=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-lJeEdaeMSyG1egRbMPepPfVPI1dL7hZS2bObZ3Rhopw=";
+    hash = "sha256-tlx1P/Ks3TSCBqFniGaxS+jwql1IGJZneeNN6ycDSac=";
   };
 
   build-system = [
@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   meta = {
-    description = "Python bindings for lz4_flex, the fastest pure-Rust implementation of the LZ4 compression algorithm";
+    description = "Python bindings for LZ4 block and frame compression with lz4rip";
     homepage = "https://github.com/LVivona/safelz4";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ nim65s ];
