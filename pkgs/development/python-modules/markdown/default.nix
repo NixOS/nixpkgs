@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "markdown";
-  version = "3.11.4";
+  version = "3.11.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Python-Markdown";
     repo = "markdown";
     tag = finalAttrs.version;
-    hash = "sha256-c0k64/gaYo+gqN3KuI8RH6/eS4domUcz35GaCo5YjJA=";
+    hash = "sha256-GD7EY7c9jx2hy6Wnr5fU8V9GzcGcN4X9TxLlSdar4b4=";
   };
 
   build-system = [ setuptools ];
