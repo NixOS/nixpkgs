@@ -31,6 +31,7 @@ DISTRO_NAME = "@distroName@"
 NIX = "@nix@"
 SYSTEMD = "@systemd@"
 CONFIGURATION_LIMIT = int("@configurationLimit@")
+KEEP_BOOTED = "@keepBooted@" == "1"
 REBOOT_FOR_BITLOCKER = bool("@rebootForBitlocker@")
 CAN_TOUCH_EFI_VARIABLES = "@canTouchEfiVariables@" == "1"
 GRACEFUL = "@graceful@" == "1"
@@ -433,6 +434,22 @@ def boot_file(
     return (list(filter(None, [kernel, initrd, devicetree, entry])), bootctl_id)
 
 
+def _find_booted_generation(
+    configurations: list[SystemIdentifier],
+) -> SystemIdentifier | None:
+    booted = Path("/run/booted-system")
+    if not booted.exists():
+        return None
+    booted_target = booted.resolve()
+    for c in reversed(configurations):
+        if (
+            Path(f"/nix/var/nix/profiles/system-{c.generation}-link").resolve()
+            == booted_target
+        ):
+            return c
+    return None
+
+
 def get_generations(profile: str | None = None) -> list[SystemIdentifier]:
     gen_list = run(
         [
@@ -454,7 +471,12 @@ def get_generations(profile: str | None = None) -> list[SystemIdentifier]:
         )
         for line in gen_lines
     ]
-    return configurations[-configurationLimit:]
+    limited = configurations[-configurationLimit:]
+    if KEEP_BOOTED and profile is None and configurationLimit > 1:
+        booted = _find_booted_generation(configurations)
+        if booted is not None and booted not in limited:
+            return [booted] + configurations[-(configurationLimit - 1) :]
+    return limited
 
 
 def cleanup_esp() -> None:
