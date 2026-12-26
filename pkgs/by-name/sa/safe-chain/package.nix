@@ -5,7 +5,7 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "safe-chain";
-  version = "1.5.30";
+  version = "1.5.32";
 
   __structuredAttrs = true;
 
@@ -13,7 +13,7 @@ buildNpmPackage (finalAttrs: {
     owner = "AikidoSec";
     repo = "safe-chain";
     tag = finalAttrs.version;
-    hash = "sha256-HMVnsRXZC6r+2OAbVyuQ4Ux2cKEzoZgvwMRdXhr0dLE=";
+    hash = "sha256-ISSFDIQt55PG2hDxA2QvOxiaUTzoHFBbA0CDAZz0tCA=";
   };
 
   postPatch = ''
