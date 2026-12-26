@@ -8,13 +8,13 @@
 
 buildLua {
   pname = "mpv-thumbfast";
-  version = "0-unstable-2026-06-28";
+  version = "0-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "po5";
     repo = "thumbfast";
-    rev = "0f711de3138c9bd6718209d819ac54022c23ded2";
-    hash = "sha256-LVeEtzOMVSgBqN9z6VQLZnxXfrOUoQPOWazVXmj3ZFY=";
+    rev = "330d25ff55c749046051370a2afe5cd045e8f9fe";
+    hash = "sha256-2rJvszyXGBhjBvTxKY+bxjgM54dmvkNLzQTRBxEDfD0=";
   };
   passthru.updateScript = unstableGitUpdater { };
 
