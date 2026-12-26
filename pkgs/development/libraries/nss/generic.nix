@@ -40,7 +40,7 @@ stdenv.mkDerivation (
     src = fetchFromGitHub {
       owner = "mozilla";
       repo = "nss";
-      rev = "NSS_${underscoreVersion}_RTM";
+      tag = "NSS_${underscoreVersion}_RTM";
       inherit hash;
     };
 
