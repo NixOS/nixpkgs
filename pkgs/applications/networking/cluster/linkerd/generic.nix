@@ -20,13 +20,13 @@ buildGoModule rec {
   src = fetchFromGitHub {
     owner = "linkerd";
     repo = "linkerd2";
-    rev = "${channel}-${version}";
+    rev = if channel == "edge" then "edge-${version}" else "version-${version}";
     inherit sha256;
   };
 
   subPackages = [ "cli" ];
 
-  preBuild = ''
+  preBuild = lib.optionalString (channel == "edge") ''
     env GOFLAGS="" go generate ./pkg/charts/static
     env GOFLAGS="" go generate ./jaeger/static
     env GOFLAGS="" go generate ./multicluster/static

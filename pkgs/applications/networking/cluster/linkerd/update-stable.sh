@@ -5,11 +5,11 @@ set -x -eu -o pipefail
 
 cd $(dirname "$0")
 
-VERSION=$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} \
-    --silent https://api.github.com/repos/linkerd/linkerd2/releases | \
-    jq 'map(.tag_name)' | grep -v -e '-rc' | grep stable | sed 's/["|,| ]//g' | sed 's/stable-//' | sort -V -r | head -n1)
+VERSION=$(curl ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} \
+    --silent https://api.github.com/repos/linkerd/linkerd2/git/matching-refs/tags/version- | \
+    jq -r '.[].ref | sub("^refs/tags/version-"; "")' | grep -v -e '-rc' | sort -V -r | head -n1)
 
-SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linkerd/linkerd2/archive/refs/tags/stable-${VERSION}.tar.gz)
+SHA256=$(nix-prefetch-url --quiet --unpack https://github.com/linkerd/linkerd2/archive/refs/tags/version-${VERSION}.tar.gz)
 
 setKV () {
   sed -i "s|$1 = \".*\"|$1 = \"${2:-}\"|" ./default.nix
