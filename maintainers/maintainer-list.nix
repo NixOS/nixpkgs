@@ -18277,6 +18277,12 @@
     name = "madonius";
     matrix = "@madonius:entropia.de";
   };
+  mael-queau = {
+    email = "github.defendant847@passmail.com";
+    github = "mael-queau";
+    githubId = 100228262;
+    name = "Maël Quéau";
+  };
   maeve = {
     email = "mrey@mailbox.org";
     matrix = "@maeve:catgirl.cloud";
