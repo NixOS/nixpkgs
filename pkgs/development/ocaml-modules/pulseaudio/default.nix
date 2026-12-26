@@ -9,13 +9,13 @@
 
 buildDunePackage (finalAttrs: {
   pname = "pulseaudio";
-  version = "0.1.5";
+  version = "0.1.6";
 
   src = fetchFromGitHub {
     owner = "savonet";
     repo = "ocaml-pulseaudio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eG2HS5g3ycDftRDyXGBwPJE7VRnLXNUgcEgNfVm//ds=";
+    hash = "sha256-0A3mYH+gDI37RgPdNbZ8WIapTyR6WpAQ/JTNyElvBGM=";
   };
 
   nativeBuildInputs = [ pkg-config ];
