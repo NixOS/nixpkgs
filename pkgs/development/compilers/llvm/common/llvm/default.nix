@@ -135,6 +135,11 @@ stdenv.mkDerivation (
 
     sourceRoot = "${finalAttrs.src.name}/llvm";
 
+    allowBinaryBlobPaths = [
+      "test/*/Inputs"
+      "unittests/*/Inputs"
+    ];
+
     outputs = [
       "out"
       "lib"
