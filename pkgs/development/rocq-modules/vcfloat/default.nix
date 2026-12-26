@@ -14,7 +14,7 @@ let
     pname = "vcfloat";
     owner = "VeriNum";
     inherit version;
-    sourceRoot = "${self.src.name}/vcfloat";
+    sourceRoot = "${self.src.name or "BROKEN"}/vcfloat";
     postPatch = ''
       coq_makefile -o Makefile -f _CoqProject *.v
     '';
