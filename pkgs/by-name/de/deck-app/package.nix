@@ -2,22 +2,22 @@
   lib,
   stdenvNoCC,
   fetchurl,
-  undmg,
+  _7zz,
   nix-update-script,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "deck-app";
-  version = "1.4.8";
+  version = "1.4.9";
 
   src = fetchurl {
     url = "https://github.com/yuzeguitarist/Deck/releases/download/v${finalAttrs.version}/Deck.dmg";
-    hash = "sha256-WD8kiFPw48lALybw7VJreqF9D2AE33yi7W+SPXm/DLo=";
+    hash = "sha256-WIClGGUtdQtXeZYsyfeBfp1ARGipjrhh0iotAiBjp6Q=";
   };
 
-  nativeBuildInputs = [ undmg ];
+  nativeBuildInputs = [ _7zz ];
 
-  sourceRoot = ".";
+  sourceRoot = "Deck Installer";
 
   installPhase = ''
     runHook preInstall
