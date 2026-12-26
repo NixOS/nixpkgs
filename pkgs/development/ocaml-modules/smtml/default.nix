@@ -31,13 +31,13 @@
 
 buildDunePackage (finalAttrs: {
   pname = "smtml";
-  version = "0.28.0";
+  version = "unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "formalsec";
     repo = "smtml";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-TZMBUnw1AtsVUfLLQJ/gs0CBtnphBiREH99QP3VuAL0=";
+    rev = "ae9fbcd658295ef00841db1a48ca9141b561a4ed";
+    hash = "sha256-pPTqD8B1xtHYXdDg8ZnjcRgQgaZLkNxRnHYIRNtSTtU=";
   };
 
   minimalOCamlVersion = "4.14";

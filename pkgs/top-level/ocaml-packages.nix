@@ -196,6 +196,8 @@ let
 
         camlgpc = callPackage ../development/ocaml-modules/camlgpc { };
 
+        camlid = callPackage ../development/ocaml-modules/camlid { };
+
         camlidl = callPackage ../development/tools/ocaml/camlidl { };
 
         camlimages = callPackage ../development/ocaml-modules/camlimages { };

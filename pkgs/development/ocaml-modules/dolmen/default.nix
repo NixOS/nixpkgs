@@ -1,32 +1,41 @@
 {
   lib,
-  fetchurl,
+  fetchFromGitHub,
   buildDunePackage,
   menhir,
   menhirLib,
   fmt,
   hmap,
   qcheck,
+  uutf,
+  dune-site,
 }:
 
 buildDunePackage (finalAttrs: {
   pname = "dolmen";
-  version = "0.10";
+  version = "0.11";
 
-  src = fetchurl {
-    url = "https://github.com/Gbury/dolmen/releases/download/v${finalAttrs.version}/dolmen-${finalAttrs.version}.tbz";
-    hash = "sha256-xchfd+OSTzeOjYLxZu7+QTG04EG/nN7KRnQQ8zxx+mE=";
+  src = fetchFromGitHub {
+    owner = "Gbury";
+    repo = "dolmen";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-vdnE/kqRF/c/ZdPLeE9mBuNYhOzdIw/ABPChfRydFk8=";
   };
 
-  nativeBuildInputs = [ menhir ];
+  nativeBuildInputs = [
+    menhir
+  ];
+
   propagatedBuildInputs = [
+    dune-site
     menhirLib
     fmt
     hmap
+    uutf
   ];
 
   # Tests fail with menhir ≥ 20260122
-  doCheck = false;
+  #doCheck = false;
 
   checkInputs = [ qcheck ];
 

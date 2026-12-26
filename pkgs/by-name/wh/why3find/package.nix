@@ -8,9 +8,15 @@
   why3,
 }:
 
+let
+  why3_1_9_0 = why3.override {
+    version = "1.9.0";
+  };
+
+in
 ocamlPackages.buildDunePackage (finalAttrs: {
   pname = "why3find";
-  version = "1.3.1";
+  version = "1.4.0";
 
   # why3find looks up its dune-site locations in its library directory at
   # runtime, so the library can't be split into a separate "dev" output.
@@ -21,7 +27,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
     owner = "pub";
     repo = "why3find";
     tag = finalAttrs.version;
-    hash = "sha256-vDqGp8sznG+QC4T0JpvkGvBY7eIlgfwQTKq/pnGLjDA=";
+    hash = "sha256-eumB7M0F4CAVVYtvabjsJzWKEGtpouzMOm70i2C0Wj4=";
   };
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
@@ -35,7 +41,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
   propagatedBuildInputs = with ocamlPackages; [
     dune-site
     terminal_size
-    why3
+    why3_1_9_0
     yojson
     xdg
   ];
@@ -44,7 +50,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
 
   nativeCheckInputs = [
     alt-ergo.bin
-    why3
+    why3_1_9_0
   ];
 
   checkInputs = with ocamlPackages; [
