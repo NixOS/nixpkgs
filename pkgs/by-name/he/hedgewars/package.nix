@@ -26,11 +26,8 @@ let
   ghc = haskell.packages.ghc94.ghcWithPackages (
     pkgs: with pkgs; [
       SHA
-      bytestring
       entropy
       hslogger
-      network
-      random
       regex-tdfa
       sandi
       utf8-string
@@ -75,7 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
     SDL2_image
     lua5_1
     ffmpeg
-    libglut
     physfs
     qtbase
   ];
