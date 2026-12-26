@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "ahoy";
-  version = "3.0.2";
+  version = "3.1.0";
 
   src = fetchFromGitHub {
     owner = "ahoy-cli";
     repo = "ahoy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NYnD+lSRAPrLUdY28L3YMUIy9jZFhGbsP3S60KH31Y4=";
+    hash = "sha256-WvaS+UFx2kP47FKTkRZH27ls5ZnN9i5tK73Ty+kYKW8=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/v2";
