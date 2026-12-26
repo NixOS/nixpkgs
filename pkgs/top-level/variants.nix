@@ -9,6 +9,7 @@
   lib,
   stdenv,
   nixpkgsFun,
+  musl,
   overlays,
 }:
 self: super: {
@@ -65,6 +66,9 @@ self: super: {
   # supported. 32-bit is also not supported, except for x86.
   pkgsMusl =
     if stdenv.hostPlatform.isLinux && (stdenv.buildPlatform.is64bit || stdenv.buildPlatform.isx86) then
+      let
+        native = stdenv.hostPlatform == stdenv.buildPlatform;
+      in
       nixpkgsFun {
         overlays = [
           (self': super': {
@@ -72,11 +76,8 @@ self: super: {
           })
         ]
         ++ overlays;
-        ${if stdenv.hostPlatform == stdenv.buildPlatform then "localSystem" else "crossSystem"} = {
-          config = lib.systems.parse.tripleFromSystem (
-            lib.systems.parse.mkMuslSystem stdenv.hostPlatform.parsed
-          );
-        };
+        ${if native then "localSystem" else null} = musl.system;
+        crossSystem = if native && musl.toolchain == { } then null else musl.system // musl.toolchain;
       }
     else
       throw "Musl libc only supports 64-bit Linux systems, and i686-linux.";
