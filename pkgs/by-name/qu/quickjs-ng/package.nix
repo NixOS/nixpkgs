@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "quickjs-ng";
-  version = "0.18.0";
+  version = "0.19.0";
 
   src = fetchFromGitHub {
     owner = "quickjs-ng";
     repo = "quickjs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QRXB2TueNulfb451iCyumAdmewYRBdQwTlmIzETdPZY=";
+    hash = "sha256-3zmao8nNGdaW0NOoVS8LzKQgxd0bth9B+6L0vPoKkEU=";
   };
 
   outputs = [
