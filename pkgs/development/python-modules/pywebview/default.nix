@@ -53,7 +53,7 @@ buildPythonPackage rec {
     description = "Lightweight cross-platform wrapper around a webview";
     homepage = "https://github.com/r0x0r/pywebview";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
     # contains committed jar and dll files
     sourceProvenance = with lib.sourceTypes; [
       binaryBytecode

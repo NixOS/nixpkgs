@@ -73,10 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
       gpl3Plus
       wtfpl
     ];
-    maintainers = with lib.maintainers; [
-      jojosch
-      kashw2
-    ];
+    maintainers = with lib.maintainers; [ kashw2 ];
     mainProgram = "haruna";
   };
 })

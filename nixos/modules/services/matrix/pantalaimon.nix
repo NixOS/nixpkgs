@@ -67,8 +67,4 @@ in
   config = lib.mkIf (config.services.pantalaimon-headless.instances != { }) {
     systemd.services = lib.mapAttrs' mkPantalaimonService config.services.pantalaimon-headless.instances;
   };
-
-  meta = {
-    maintainers = with lib.maintainers; [ jojosch ];
-  };
 }

@@ -90,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
       uses across an entire homeserver.
     '';
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
     mainProgram = "mjolnir";
   };
 })

@@ -34,7 +34,7 @@ buildPythonPackage rec {
     '';
     homepage = "https://github.com/matrix-org/mjolnir/blob/main/docs/synapse_module.md";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
     broken = stdenv.hostPlatform.isDarwin;
   };
 }

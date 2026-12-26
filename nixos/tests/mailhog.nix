@@ -1,10 +1,7 @@
 { lib, ... }:
 {
   name = "mailhog";
-  meta.maintainers = with lib.maintainers; [
-    jojosch
-    RTUnreal
-  ];
+  meta.maintainers = with lib.maintainers; [ RTUnreal ];
 
   nodes.machine = _: {
     services.mailhog.enable = true;
