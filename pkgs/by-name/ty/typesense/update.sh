@@ -31,7 +31,7 @@ for platform in "${!platforms[@]}"; do
     arch="${platforms[$platform]}"
     url="https://dl.typesense.org/releases/${version}/typesense-server-${version}-${arch}.tar.gz"
     sha256hash="$(nix-prefetch-url --type sha256 "$url")"
-    hash="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$sha256hash")"
+    hash="$(nix-hash --to-sri --type sha256 "$sha256hash")"
     echo "$(jq --arg arch "$arch" \
       --arg platform "$platform" \
       --arg hash "$hash" \

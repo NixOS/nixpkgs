@@ -17,7 +17,7 @@ declare -a systems=(x86_64-linux aarch64-linux aarch64-darwin)
 for system in "${systems[@]}"; do
   tmp=$(mktemp -d)
   curl -fsSL -o "$tmp"/github-copilot-cli "$(nix-instantiate --eval -E "with import ./. {}; github-copilot-cli.src.url" --system "$system" | tr -d '"')"
-  hash=$(nix --extra-experimental-features nix-command hash file "$tmp"/github-copilot-cli)
+  hash=$(nix-hash --flat --sri --type sha256 "$tmp"/github-copilot-cli)
   update-source-version github-copilot-cli "$latestVersion" "$hash" --system="$system" --ignore-same-version
   rm -rf "$tmp"
 done

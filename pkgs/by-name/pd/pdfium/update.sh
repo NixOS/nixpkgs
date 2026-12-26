@@ -49,7 +49,7 @@ prefetch_subdir_archive_hash() (
   # stripRoot = false when passed directly to `nix store prefetch-file
   # --unpack`, so hash the extracted tree instead.
   tar -xzf "$archive" -C "$tmp"
-  nix --extra-experimental-features nix-command hash path "$tmp"
+  nix-hash --sri --type sha256 "$tmp"
 )
 
 extract_deps_rev() {
