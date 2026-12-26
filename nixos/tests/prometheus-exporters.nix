@@ -1367,6 +1367,24 @@ let
           };
       };
 
+    ollama =
+      { ... }:
+      {
+        exporterConfig.enable = true;
+
+        metricProvider.services.ollama.enable = true;
+
+        exporterTest = ''
+          wait_for_unit("ollama.service")
+          wait_for_unit("prometheus-ollama-exporter.service")
+          wait_for_open_port(11434)
+          wait_for_open_port(9407)
+          succeed("curl -sSf http://localhost:9407/api/version | grep version")
+          succeed("curl -s http://localhost:9407/api/generate -d '{\"model\": \"missing\", \"prompt\": \"hi\"}'")
+          succeed("curl -sSf http://localhost:9407/metrics | grep 'ollama_requests_total{model=\"missing\"} 1.0'")
+        '';
+      };
+
     pgbouncer =
       { pkgs, lib, ... }:
       {
