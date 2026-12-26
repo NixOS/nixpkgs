@@ -3,7 +3,6 @@
   buildGoModule,
   fetchFromGitHub,
   olm,
-  nix-update-script,
   versionCheckHook,
   testers,
   mautrix-slack,
@@ -48,7 +47,7 @@ buildGoModule (finalAttrs: {
   ];
 
   passthru = {
-    updateScript = nix-update-script { };
+    updateScript = ./update.sh;
     tests.version = testers.testVersion {
       package = mautrix-slack;
       version = "v${finalAttrs.version}";
