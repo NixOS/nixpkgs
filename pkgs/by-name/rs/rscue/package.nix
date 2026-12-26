@@ -1,6 +1,6 @@
 {
   lib,
-  rustPackages_1_100,
+  rustPlatform,
   fetchFromGitHub,
   pkg-config,
   aws-lc,
@@ -9,7 +9,7 @@
   nix-update-script,
 }:
 
-rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rscue";
   version = "0.18.0";
   __structuredAttrs = true;

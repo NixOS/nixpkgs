@@ -3617,14 +3617,14 @@ with pkgs;
   wrapRustcWith = { rustc-unwrapped, ... }@args: callPackage ../build-support/rust/rustc-wrapper args;
   wrapRustc = rustc-unwrapped: wrapRustcWith { inherit rustc-unwrapped; };
 
-  rust_1_100 = callPackage ../development/compilers/rust/1_100.nix { };
-  rust = rust_1_100;
+  rust_1_101 = callPackage ../development/compilers/rust/1_101.nix { };
+  rust = rust_1_101;
 
   mrustc = callPackage ../development/compilers/mrustc { };
   mrustc-bootstrap = callPackage ../development/compilers/mrustc/bootstrap.nix { };
 
-  rustPackages_1_100 = rust_1_100.packages.stable;
-  rustPackages = rustPackages_1_100;
+  rustPackages_1_101 = rust_1_101.packages.stable;
+  rustPackages = rustPackages_1_101;
 
   inherit (rustPackages)
     cargo
