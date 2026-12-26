@@ -9,16 +9,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "nest-cli";
-  version = "12.0.15";
+  version = "12.1.0";
 
   src = fetchFromGitHub {
     owner = "nestjs";
     repo = "nest-cli";
     tag = finalAttrs.version;
-    hash = "sha256-y8cC8ytRUCXHWa0f2aQShtSG63IVome2i3H2ZmwXzKQ=";
+    hash = "sha256-9y+OXC8aQEhlTO1Zyr2qkZ0YoYkT92f+3m3c+EuNz+s=";
   };
 
-  npmDepsHash = "sha256-8t4eoJ1HEOCMO2/cYsbz0f1mKGOtvYfhfE/hp9OVrzw=";
+  npmDepsHash = "sha256-g3Jy9wM5EBzUqW6SCPq4XmGkScxnoZsYxPr8Nnd11/U=";
   npmFlags = [ "--legacy-peer-deps" ];
 
   env = {
