@@ -39,7 +39,6 @@ buildPythonPackage (finalAttrs: {
     description = "Download DeveloperDiskImage ans Personalized images from GitHub";
     homepage = "https://github.com/doronz88/DeveloperDiskImage";
     license = lib.licenses.mit;
-    mainProgram = "developer_disk_image";
     maintainers = [ lib.maintainers.dotlambda ];
   };
 })
