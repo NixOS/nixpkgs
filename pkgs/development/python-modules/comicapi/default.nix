@@ -66,6 +66,7 @@ buildPythonPackage rec {
   pythonRelaxDeps = [
     "pycountry"
     "rapidfuzz"
+    "importlib-metadata"
   ];
 
   disabledTests = [
