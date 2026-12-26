@@ -13,6 +13,7 @@
   gtk4,
   libadwaita,
   appstream-glib,
+  blueprint-compiler,
   desktop-file-utils,
   dbus,
   openssl,
@@ -25,20 +26,26 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnome-podcasts";
-  version = "25.3";
+  version = "26.0";
 
   src = fetchFromGitLab {
     domain = "gitlab.gnome.org";
     owner = "World";
     repo = "podcasts";
     tag = finalAttrs.version;
-    hash = "sha256-SblEHmKB/WZwT3T3vnlB4yJjY9JhftDkO21/yY//BRM=";
+    hash = "sha256-K/1lZSGBBzt0MQRfar/dcxJM9dsHp+kdqvrdFcWFccQ=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-Ii5M6W5v5t+qppQNZI1ypHGMM5urUMv7e3Fef3FjfAA=";
+    hash = "sha256-G9Zp01XE/87mgjewtakbVyLF8Azja/qDXF98dicJWSQ=";
   };
+
+  postPatch = ''
+    substituteInPlace ./meson.build --replace-fail \
+      "cargo = find_program('cargo-vendor-filterer', required: true)" \
+      "cargo = find_program('cargo-vendor-filterer', required: false)"
+  '';
 
   nativeBuildInputs = [
     meson
@@ -49,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     rustc
     wrapGAppsHook4
     appstream-glib
+    blueprint-compiler
     desktop-file-utils
   ];
 
