@@ -27,13 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   strictDeps = true;
   pname = "mango";
-  version = "0.19.21";
+  version = "0.19.22";
 
   src = fetchFromGitHub {
     owner = "mangowm";
     repo = "mango";
     tag = finalAttrs.version;
-    hash = "sha256-Xbeg/HmY3GVfCH63cfySX6qmfoXMCKESu2BpFIvPOvI=";
+    hash = "sha256-9jrjoAAR0qNKWTUwBXi9e7+XfRf5Myp0zChMDk5tzvU=";
   };
 
   nativeBuildInputs = [
