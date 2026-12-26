@@ -47,9 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
     # Bumps the gupnp_igd_dep version requested to 1.6
     # https://gitlab.freedesktop.org/libnice/libnice/-/merge_requests/255
     ./gupnp-igd-bump.patch
-  ]
-  # TODO: investigate what's wrong
-  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
     # https://gitlab.freedesktop.org/libnice/libnice/-/merge_requests/353
     ./musl.patch
   ];
