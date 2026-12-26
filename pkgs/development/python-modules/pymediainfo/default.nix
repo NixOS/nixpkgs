@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pymediainfo";
-  version = "7.0.1";
+  version = "8.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sbraz";
     repo = "pymediainfo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DWw/UUXP8DsaulNX1SrKUEptMR52q1QJRf5xlSP2heg=";
+    hash = "sha256-LSxYDUmQXhWbHPjhdnv9IH3A7w0RjjeGMe2iVYeugRU=";
   };
 
   postPatch = ''
@@ -37,11 +37,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTests = [
-    # Disabled upstream due to bug in MediaInfo 26.10
-    # See: https://github.com/sbraz/pymediainfo/blob/master/tests/test_pymediainfo.py#L236
-    # See: https://github.com/MediaArea/MediaInfoLib/pull/2744
-    # TODO: Remove this once MediaInfo 26.10 is no longer used in Nixpkgs
-    "test_parse_cover_data"
+    # Path to mediainfo library is patched in such a way that tests break
+    "test_get_library_path"
+    "test_library_file_keywords"
   ]
   ++ lib.optionals stdenv.buildPlatform.isDarwin [
     # Cannot open a socket on darwin
