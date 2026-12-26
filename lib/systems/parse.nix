@@ -405,6 +405,12 @@ rec {
         family = "arc";
       };
 
+      e2k = {
+        bits = 64;
+        significantByte = littleEndian;
+        family = "e2k";
+      };
+
       loongarch64 = {
         bits = 64;
         significantByte = littleEndian;
