@@ -18,10 +18,7 @@ buildGoModule {
 
   vendorHash = "sha256-NxfZbwKo8SY0XfWivQ42cNqIbJQ1EBsxPFr70ZU9G6E=";
 
-  ldFlags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru = {
     updateScript = unstableGitUpdater { };
