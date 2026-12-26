@@ -252,6 +252,9 @@ buildPythonPackage (finalAttrs: {
     "tensorflow.python.framework"
   ];
 
+  # postFixup renames .dist-info to `tensorflow`, which does not match `pname = "tensorflow-gpu"`
+  dontCheckPythonMetadata = cudaSupport;
+
   meta = {
     description = "Computation using data flow graphs for scalable machine learning";
     homepage = "http://tensorflow.org";
