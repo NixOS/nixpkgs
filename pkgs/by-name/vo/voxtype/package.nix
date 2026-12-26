@@ -20,6 +20,7 @@
   openssl,
   pciutils,
   pulseaudio,
+  runtimeShellPackage,
   sqlite,
   wl-clipboard,
   wtype,
@@ -140,6 +141,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
       stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64
     ) "-C target-cpu=x86-64-v3";
   }
+  # ggml disables x86 SIMD when SOURCE_DATE_EPOCH is set, therefore we
+  # explicitly pass these flags. whisper-rs-sys passes GGML_* flags to cmake
+  // lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) {
+    GGML_AVX = "ON";
+    GGML_AVX2 = "ON";
+    GGML_BMI2 = "ON";
+    GGML_F16C = "ON";
+    GGML_FMA = "ON";
+  }
   // lib.optionalAttrs hipSupport {
     HIP_PATH = "${rocmPackages.clr}";
     AMDGPU_TARGETS = rocmGpuTargets;
@@ -171,6 +181,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
           [
             libnotify
             pulseaudio # pactl for media ducking
+            runtimeShellPackage # sh for the post-process and pre/post-output commands
             which
           ]
           ++ lib.optionals vulkanSupport [
