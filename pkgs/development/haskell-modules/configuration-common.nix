@@ -3068,8 +3068,6 @@ with haskellLib;
         # 2025-04-09: FIXME: template_tests still failing with:
         #   fd:9: hPutBuf: resource vanished (Broken pipe)
         dontCheck
-
-        doDistribute
       ]
     ) super)
     what4
