@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "jsonnet-bundler";
-  version = "0.6.0";
+  version = "0.6.1";
 
   src = fetchFromGitHub {
     owner = "jsonnet-bundler";
     repo = "jsonnet-bundler";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-VaYfjDSDst1joN2MnDVdz9SGGMamhYxfNM/a2mJf8Lo=";
+    hash = "sha256-l6xPZOlTzAlCpllaBlM3GF60ivwOz3o/JCOuxpDKATg=";
   };
 
   vendorHash = null;
