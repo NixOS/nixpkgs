@@ -2,7 +2,6 @@
   lib,
   fetchFromGitHub,
   python3Packages,
-  nix-update-script,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -31,8 +30,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   # Python project is called pqcli
   dontCheckPythonMetadata = true;
-
-  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Progress Quest: the CLI edition";
