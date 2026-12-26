@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "jsonrpc-base";
-  version = "2.3.0";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "emlove";
     repo = "jsonrpc-base";
     tag = version;
-    hash = "sha256-6+j+k4Ka7dijtwzMhe6nneRaTgaE2iE6+GfHzooeQDM=";
+    hash = "sha256-q6BrgySLLZTrtWKQ36o1uFPQJEJA0YI3LoOgRBNwSPE=";
   };
 
   nativeBuildInputs = [ setuptools ];
