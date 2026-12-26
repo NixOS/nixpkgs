@@ -26,40 +26,25 @@
   samba,
   testers,
 
-  # for passthru.lore
+  # for passthru.binlore
   binlore,
 }:
 
 assert xarSupport -> libxml2 != null;
+
 stdenv.mkDerivation (finalAttrs: {
   pname = "libarchive";
-  version = "3.8.10";
+  version = "3.8.12";
 
   src = fetchFromGitHub {
     owner = "libarchive";
     repo = "libarchive";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-B2leEyMwSy7YSEMKSTsgfeBbKo4kOQPU0ME0XWuZMik=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-SzzkC7fmKx+TagDMG/uDrNZFqXONWrN/JrOwqoWqt6I=";
   };
 
   patches = [
-    # fixes test_create_child_environment test
-    # https://github.com/libarchive/libarchive/issues/3676
-    # https://github.com/libarchive/libarchive/pull/3677
-    (fetchpatch {
-      name = "archive-read-fix-large-child-environment-test.patch";
-      url = "https://github.com/libarchive/libarchive/commit/28d2900e51b6d20f22d3a74eca6ddac5939ef104.patch";
-      hash = "sha256-4vL54mn8iblIMB7i46nSDc/CXl2eyrZ43Tj+QOgC4mk=";
-    })
-
-    # fixes Lix test deadlock and general questionable behavior
-    # https://github.com/libarchive/libarchive/pull/3693
-    (fetchpatch {
-      url = "https://github.com/libarchive/libarchive/commit/032c0ddead2f7acb5be56a0577159e03b3d4dc69.patch";
-      hash = "sha256-KM4/R15uwNT7A0qhwrxfpMzYulxLFkuicVnvN7EnFbs=";
-    })
-
-    # Fixes build on NetBSD. Unclear why it is on master, but not released.
+    # Avoid conflicts with the endian functions on NetBSD.
     # https://github.com/libarchive/libarchive/pull/3173
     (fetchpatch {
       url = "https://github.com/libarchive/libarchive/commit/ca1e27dd6a194b0d9524cc6842cc120cf1ebd26d.patch";
@@ -105,12 +90,11 @@ stdenv.mkDerivation (finalAttrs: {
     ''
       substituteInPlace Makefile.am --replace-fail '/bin/pwd' "$(type -P pwd)"
 
-      ${lib.concatStringsSep "\n" (map removeTest skipTestPaths)}
+      ${lib.concatMapStrings removeTest skipTestPaths}
     '';
 
   nativeBuildInputs = [
     autoreconfHook
-    glibcLocalesUtf8 # test_I test requires an UTF-8 locale
     pkg-config
   ];
 
@@ -122,10 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     zstd
   ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    acl
-    attr
-  ]
   ++ lib.optional xarSupport libxml2;
 
   # Without this, pkg-config-based dependencies are unhappy
@@ -133,6 +113,8 @@ stdenv.mkDerivation (finalAttrs: {
     attr
     acl
   ];
+
+  nativeCheckInputs = [ glibcLocalesUtf8 ];
 
   strictDeps = true;
 
@@ -152,8 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
     am_cv_func_iconv_works = "yes";
   };
 
-  # https://github.com/libarchive/libarchive/issues/1475
-  doCheck = !stdenv.hostPlatform.isMusl;
+  doCheck = true;
 
   preCheck = ''
     # Need an UTF-8 locale for test_I test.
@@ -171,7 +152,7 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   meta = {
-    homepage = "http://libarchive.org";
+    homepage = "https://libarchive.org/";
     description = "Multi-format archive and compression library";
     longDescription = ''
       The libarchive project develops a portable, efficient C library that can
@@ -190,9 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     inherit cmake nix samba;
-    pkg-config = testers.hasPkgConfigModules {
-      package = finalAttrs.finalPackage;
-    };
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   # bsdtar is detected as "cannot" because its exec is internal to
