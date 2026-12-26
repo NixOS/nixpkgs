@@ -28,7 +28,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mlflow";
-  version = "3.18.1";
+  version = "3.19.0";
   format = "wheel";
 
   # We build from the PyPI wheel rather than fetchFromGitHub, because the mlflow-server
@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
     format = "wheel";
     dist = "py3";
     python = "py3";
-    hash = "sha256-CbbBX08O7k4pPUK/5KPP5+aqPqMu5HS2JaXXZT/lDts=";
+    hash = "sha256-0ohqMDups9bBcE++IMebePP8C/FlO02HzbAlD1oKL3E=";
   };
 
   # Nix-wrapped python populates sys.path via NIX_PYTHONPATH/site hooks,

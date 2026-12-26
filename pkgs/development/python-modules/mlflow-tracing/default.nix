@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
     owner = "mlflow";
     repo = "mlflow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y2kMGtNwG3u1OxQ9JEPh46znq3hZ6kdpQwqzxVr8QbM=";
+    hash = "sha256-3umCoBm5fkcC//YfmqlFNdrNWlBqbEMEQ504r7KY3NY=";
   };
 
   postPatch = ''
