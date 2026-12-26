@@ -1,6 +1,8 @@
 import argparse
 import logging
+import os
 import sys
+from pathlib import Path
 from subprocess import CalledProcessError, run
 from typing import Final, assert_never
 
@@ -356,6 +358,47 @@ def parse_args(
     return args, grouped_nix_args
 
 
+def _detect_privilege_wrapper() -> str | None:
+    if (sudo_user := os.environ.get("SUDO_USER")) and sudo_user != "root":
+        return "sudo"
+    if (doas_user := os.environ.get("DOAS_USER")) and doas_user != "root":
+        return "doas"
+    if (pkexec_uid := os.environ.get("PKEXEC_UID")) and pkexec_uid != "0":
+        return "pkexec"
+    return None
+
+
+def _warn_if_sudo_flake(args: argparse.Namespace, action: Action) -> None:
+    if os.environ.get(services.NIXOS_REBUILD_REEXEC_ENV):
+        return
+    if args.rollback or action not in (
+        Action.SWITCH,
+        Action.BOOT,
+        Action.TEST,
+        Action.DRY_ACTIVATE,
+    ):
+        return
+    if os.geteuid() != 0:
+        return
+    wrapper = _detect_privilege_wrapper()
+    if wrapper is None:
+        return
+    is_flake = (
+        isinstance(args.flake, str)
+        or args.flake is True
+        or (args.flake is None and Path("/etc/nixos/flake.nix").exists())
+    )
+    if not is_flake:
+        return
+    suggested_flag = "'--sudo'" if wrapper == "sudo" else "'--elevate'"
+    logger.warning(
+        "running nixos-rebuild under %s evaluates the flake as root; "
+        "prefer running as a regular user with %s instead",
+        wrapper,
+        suggested_flag,
+    )
+
+
 def execute(argv: list[str]) -> None:
     args, grouped_nix_args = parse_args(argv)
 
@@ -363,6 +406,7 @@ def execute(argv: list[str]) -> None:
         nix.upgrade_channels(args.upgrade_all, args.elevator)
 
     action = Action(args.action)
+    _warn_if_sudo_flake(args, action)
     # Only run shell scripts from the Nixpkgs tree if the action is
     # "switch", "boot", or "test". With other actions (such as "build"),
     # the user may reasonably expect that no code from the Nixpkgs tree is
