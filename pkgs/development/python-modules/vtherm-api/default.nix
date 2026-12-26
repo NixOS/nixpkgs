@@ -12,7 +12,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "vtherm-api";
-  version = "0.13.1";
+  version = "0.15.0";
   pyproject = true;
 
   disabled = python.version != home-assistant.python3Packages.python.version;
@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
     owner = "jmcollin78";
     repo = "vtherm_api";
     tag = finalAttrs.version;
-    hash = "sha256-rhDEJayOT8b9KAzu3HFAf8irGFox4eSJ0QrgYur6o8c=";
+    hash = "sha256-ik+f0rheGPyGp9SkC+4wmMyC+shfKkFw4iVSqtoevyA=";
   };
 
   nativeBuildInputs = [
