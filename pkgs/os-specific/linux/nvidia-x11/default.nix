@@ -131,6 +131,13 @@ rec {
       openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
       settingsSha256 = "sha256-ofNYUxXGOtC5F1X1C04pd/3JFV931ovWDatkiId9nzA=";
       persistencedSha256 = "sha256-cb0YHUtOg7LCXVzfak6j567DW2SN3tTReFMOL/QT7Zc=";
+
+      # Only fixes for proprietary kernel module, open module uses official branch below
+      patches = [
+        # cherry-pick eeb7ac9945eecec32e048773bdad4763c22b71ad and f2803fc148fc217cd0050cf3c95db48ccbdb4b6d from
+        # https://github.com/NVIDIA/open-gpu-kernel-modules/commits/580-linux-compat/
+        ./legacy580-compat.patch
+      ];
     }).overrideAttrs
       (
         old:
@@ -149,6 +156,7 @@ rec {
                 repo = "open-gpu-kernel-modules";
                 inherit rev hash;
               };
+              patches = [ ];
             };
           };
         }
