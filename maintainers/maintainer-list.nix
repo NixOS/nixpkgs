@@ -3983,6 +3983,12 @@
     github = "bitbloxhub";
     githubId = 45184892;
   };
+  bitplane = {
+    email = "gaz@bitplane.net";
+    github = "bitplane";
+    githubId = 273059;
+    name = "Gareth Davidson";
+  };
   bittner = {
     email = "peter@painless.software";
     github = "bittner";
