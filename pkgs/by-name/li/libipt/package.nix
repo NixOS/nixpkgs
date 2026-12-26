@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libipt";
-  version = "2.2.1";
+  version = "2.2.2";
 
   src = fetchFromGitHub {
     owner = "intel";
     repo = "libipt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ym2ARpO64FvCMOmQRVlT1UETGNfqqJFIK4qv1rW3uDw=";
+    hash = "sha256-ISfaBdCCejZwBloFSylIvZTrqxAgBFrzyOp8mhfI22o=";
   };
 
   nativeBuildInputs = [ cmake ];
