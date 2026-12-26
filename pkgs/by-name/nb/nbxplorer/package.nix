@@ -7,13 +7,13 @@
 
 buildDotnetModule rec {
   pname = "nbxplorer";
-  version = "2.6.25";
+  version = "2.6.26";
 
   src = fetchFromGitHub {
     owner = "btcpayserver";
     repo = "NBXplorer";
     tag = "v${version}";
-    hash = "sha256-lAd9eYaL1+7FBulpxGwsacY/6ntOnlSnOzbnXzfpix8=";
+    hash = "sha256-lEgwVeEWtL7MD7FroHVAUPMzUPCHUEmh92e7kQkV6uA=";
   };
 
   projectFile = "NBXplorer/NBXplorer.csproj";
