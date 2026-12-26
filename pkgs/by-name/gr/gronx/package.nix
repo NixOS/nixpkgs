@@ -7,7 +7,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gronx";
-  version = "0.4.4";
+  version = "0.4.5";
 
   __structuredAttrs = true;
 
@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "GabrielMatozo";
     repo = "gronx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qkXzzd2Bz6bz45BAzJzsqbf5OIaWAHy83excWoojS98=";
+    hash = "sha256-5gqvvSZ4TI5lcodXy2wYAFeTPUCmQosh7vrw2dmOMvs=";
   };
 
   cargoLock.lockFile = ./Cargo.lock;
