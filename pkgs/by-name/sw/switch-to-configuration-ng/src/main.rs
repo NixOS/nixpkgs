@@ -1129,23 +1129,72 @@ fn unit_file_state(unit_file: impl AsRef<Path>) -> Result<UnitFileState> {
     }
 }
 
+/// Where `path` on the running system would point if `toplevel` were active.
+fn path_in_toplevel(toplevel: &Path, path: &Path) -> PathBuf {
+    if let Ok(rest) = path.strip_prefix("/run/current-system") {
+        toplevel.join(rest)
+    } else if let Ok(rest) = path.strip_prefix("/etc") {
+        toplevel.join("etc").join(rest)
+    } else {
+        path.to_path_buf()
+    }
+}
+
+/// Whether the unit that systemd loaded from `fragment_path` is the one that
+/// `toplevel` defines in the scope's unit directory.
+///
+/// Usually `fragment_path` is simply in that directory. The exception is when
+/// systemd's search path also contains the directory that the /etc symlink
+/// points into, for example:
+///   /etc/systemd/user/foo.service -> $pkg/share/systemd/user/foo.service
+///   /etc/profiles/per-user/alice/share/systemd/user -> $pkg/share/systemd/user
+/// systemd then ignores the first symlink as an alias of foo.service to itself,
+/// and loads foo.service from the profile.
+///
+/// A symlink to the same file in ~/.config/systemd/user does not count, because
+/// it shadows the unit in /etc.
+fn loaded_from(fragment_path: &str, scope: UnitScope, toplevel: &Path) -> bool {
+    let fragment_path = Path::new(fragment_path);
+    if fragment_path.starts_with(scope.current_dir()) {
+        return true;
+    }
+    let Some(name) = fragment_path.file_name() else {
+        return false;
+    };
+    let unit_dir = toplevel.join(scope.etc_dir());
+    // systemd only looks at the immediate symlink target
+    let Ok(target) = unit_dir.join(name).read_link() else {
+        return false;
+    };
+    let target = unit_dir.join(target);
+    if target.file_name() != Some(name) {
+        return false;
+    }
+    let fragment = path_in_toplevel(toplevel, fragment_path);
+    match (
+        target.parent().map(Path::canonicalize),
+        fragment.parent().map(Path::canonicalize),
+    ) {
+        (Some(Ok(target_dir)), Some(Ok(fragment_dir))) => target_dir == fragment_dir,
+        _ => false,
+    }
+}
+
 /// Iterate over currently active units in the given scope, compare the unit
-/// file in `old_unit_dir` against the one in `new_unit_dir`, and populate the
+/// file in `old_toplevel` against the one in `new_unit_dir`, and populate the
 /// action maps accordingly.
 ///
-/// Units whose FragmentPath does not live under the scope's NixOS-managed
-/// directory (`scope.current_dir()`) are skipped; this avoids touching
-/// generated units and, for the user scope, units that are shadowed by files
-/// in the user's home directory (e.g. those managed by home-manager).
+/// Units that are not `loaded_from` `old_toplevel` are skipped, e.g. generated
+/// units and user units shadowed by home-manager.
 ///
-/// `old_unit_dir` and `new_unit_dir` are taken explicitly rather than derived
+/// `old_toplevel` and `new_unit_dir` are taken explicitly rather than derived
 /// from the scope because by the time the user-scope child runs, /etc has
 /// already been switched to the new configuration, so the caller must supply
-/// a captured reference to the pre-switch unit directory.
+/// a captured reference to the pre-switch toplevel.
 fn collect_unit_changes(
     toplevel: &Path,
     scope: UnitScope,
-    old_unit_dir: &Path,
+    old_toplevel: &Path,
     new_unit_dir: &Path,
     current_active_units: &HashMap<String, UnitState>,
     units_to_stop: &mut HashMap<String, ()>,
@@ -1155,10 +1204,7 @@ fn collect_unit_changes(
     units_to_skip: &mut HashMap<String, ()>,
     units_to_filter: &mut HashMap<String, ()>,
 ) -> Result<()> {
-    let fragment_prefix = scope
-        .current_dir()
-        .to_str()
-        .expect("scope dir is valid UTF-8");
+    let old_unit_dir = &old_toplevel.join(scope.etc_dir());
     let start_list = scope.start_list_file();
     let reload_list = scope.reload_list_file();
 
@@ -1169,7 +1215,7 @@ fn collect_unit_changes(
         if !unit_state
             .proxy
             .get("org.freedesktop.systemd1.Unit", "FragmentPath")
-            .map(|fragment_path: String| fragment_path.starts_with(fragment_prefix))
+            .map(|fragment_path: String| loaded_from(&fragment_path, scope, old_toplevel))
             .unwrap_or_default()
         {
             continue;
@@ -1405,7 +1451,6 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
 
     let old_unit_dir = old_toplevel.join(scope.etc_dir());
     let new_unit_dir = toplevel.join(scope.etc_dir());
-    let fragment_dir = scope.current_dir();
 
     // Determine $XDG_CONFIG_HOME/systemd/user from the user manager's own
     // environment (we are spawned with env_clear()).
@@ -1449,6 +1494,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
     //   * anywhere else outside /etc ($XDG_DATA_HOME, $XDG_DATA_DIRS, ...):
     //     /etc outranks these, so only act when /etc is gaining the unit;
     //     if the previous generation already had it, leave it alone.
+    //     Self-aliased units (see `loaded_from`) count as /etc.
     // Pass 2's `now_etc` check verifies /etc actually won before acting.
     let migration_candidates: Vec<String> = current_active_units
         .iter()
@@ -1460,12 +1506,11 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
             else {
                 return false;
             };
-            let fragment_parent = Path::new(&fragment_path).parent();
-
-            // Already in /etc: handled by pass 1.
-            if fragment_parent == Some(fragment_dir) {
+            // Handled by pass 1.
+            if loaded_from(&fragment_path, scope, &old_toplevel) {
                 return false;
             }
+            let fragment_parent = Path::new(&fragment_path).parent();
 
             // Loaded from ~/.config/systemd/user, which shadows /etc.
             if let Some(dir) = &user_config_unit_dir {
@@ -1483,7 +1528,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
     collect_unit_changes(
         &toplevel,
         scope,
-        &old_unit_dir,
+        &old_toplevel,
         &new_unit_dir,
         &current_active_units,
         &mut units_to_stop,
@@ -1642,7 +1687,7 @@ fn do_user_switch(parent_exe: String) -> anyhow::Result<()> {
                     let now_etc = unit_state
                         .proxy
                         .get("org.freedesktop.systemd1.Unit", "FragmentPath")
-                        .map(|p: String| Path::new(&p).parent() == Some(fragment_dir))
+                        .map(|p: String| loaded_from(&p, scope, &toplevel))
                         .unwrap_or(false);
                     if !now_etc {
                         // Still shadowed (or read error); leave it alone.
@@ -1939,7 +1984,7 @@ won't take effect until you reboot the system.
     collect_unit_changes(
         &toplevel,
         UnitScope::System,
-        UnitScope::System.current_dir(),
+        &old_toplevel,
         &toplevel.join(UnitScope::System.etc_dir()),
         &current_active_units,
         &mut units_to_stop,
@@ -2725,7 +2770,120 @@ fn main() -> anyhow::Result<()> {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::HashMap;
+    use std::{
+        collections::HashMap,
+        os::unix::fs::symlink,
+        path::{Path, PathBuf},
+    };
+
+    struct TempDir(PathBuf);
+
+    impl TempDir {
+        fn new(test_name: &str) -> Self {
+            let path = std::env::temp_dir().join(format!("stc-{test_name}-{}", std::process::id()));
+            std::fs::create_dir_all(&path).unwrap();
+            Self(path.canonicalize().unwrap())
+        }
+
+        fn dir(&self, path: &str) -> PathBuf {
+            let dir = self.0.join(path);
+            std::fs::create_dir_all(&dir).unwrap();
+            dir
+        }
+    }
+
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn loaded_from_user_dir(fragment: &Path, toplevel: &Path) -> bool {
+        super::loaded_from(fragment.to_str().unwrap(), super::UnitScope::User, toplevel)
+    }
+
+    #[test]
+    fn path_in_toplevel() {
+        let toplevel = Path::new("/nix/store/abc-nixos-system");
+        for (path, expected) in [
+            (
+                "/run/current-system/sw/share/systemd/user/foo.service",
+                "/nix/store/abc-nixos-system/sw/share/systemd/user/foo.service",
+            ),
+            (
+                "/etc/profiles/per-user/alice/share/systemd/user/foo.service",
+                "/nix/store/abc-nixos-system/etc/profiles/per-user/alice/share/systemd/user/foo.service",
+            ),
+            (
+                "/home/alice/.config/systemd/user/foo.service",
+                "/home/alice/.config/systemd/user/foo.service",
+            ),
+            ("/etcetera/foo.service", "/etcetera/foo.service"),
+        ] {
+            assert_eq!(
+                super::path_in_toplevel(toplevel, Path::new(path)),
+                Path::new(expected)
+            );
+        }
+    }
+
+    #[test]
+    fn loaded_from_live_unit_dir() {
+        assert!(loaded_from_user_dir(
+            Path::new("/etc/systemd/user/foo.service"),
+            Path::new("/nonexistent")
+        ));
+    }
+
+    #[test]
+    fn loaded_from_self_alias_in_profile() {
+        let tmp = TempDir::new("self-alias");
+        let toplevel = tmp.dir("toplevel");
+        let unit_dir = tmp.dir("toplevel/etc/systemd/user");
+        let package_units = tmp.dir("package/share/systemd/user");
+        std::fs::write(package_units.join("foo.service"), "").unwrap();
+        symlink(
+            "../../share/systemd/user",
+            tmp.dir("package/lib/systemd").join("user"),
+        )
+        .unwrap();
+        symlink(
+            tmp.0.join("package/lib/systemd/user/foo.service"),
+            unit_dir.join("foo.service"),
+        )
+        .unwrap();
+        symlink(
+            &package_units,
+            tmp.dir("toplevel/etc/profiles/per-user/alice/share/systemd")
+                .join("user"),
+        )
+        .unwrap();
+        let profile_dir = Path::new("/etc/profiles/per-user/alice/share/systemd/user");
+
+        assert!(loaded_from_user_dir(
+            &profile_dir.join("foo.service"),
+            &toplevel
+        ));
+
+        assert!(!loaded_from_user_dir(
+            &profile_dir.join("missing.service"),
+            &toplevel
+        ));
+    }
+
+    #[test]
+    fn loaded_from_home_symlink_to_same_file() {
+        let tmp = TempDir::new("home-symlink");
+        let toplevel = tmp.dir("toplevel");
+        let unit_dir = tmp.dir("toplevel/etc/systemd/user");
+        let home_unit = tmp.dir("home/.config/systemd/user").join("foo.service");
+        let package_unit = tmp.dir("package/lib/systemd/user").join("foo.service");
+        std::fs::write(&package_unit, "").unwrap();
+        symlink(&package_unit, unit_dir.join("foo.service")).unwrap();
+        symlink(&package_unit, &home_unit).unwrap();
+
+        assert!(!loaded_from_user_dir(&home_unit, &toplevel));
+    }
 
     #[test]
     fn parse_fstab() {
