@@ -92,6 +92,7 @@ buildGo127Module (finalAttrs: {
       luftmensch-luftmensch
       anthonyroussel
       turebentzin
+      caverav
     ];
     mainProgram = "glab";
   };
