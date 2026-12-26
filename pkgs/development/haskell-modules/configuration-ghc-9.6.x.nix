@@ -223,7 +223,7 @@ in
       in
       lib.mapAttrs (_: pkg: doDistribute (pkg.overrideScope hls_overlay)) {
         apply-refact = addBuildDepend self.data-default-class super.apply-refact;
-        floskell = doJailbreak super.floskell;
+        floskell = unmarkBroken (doJailbreak super.floskell);
         fourmolu = dontCheck (doJailbreak self.fourmolu_0_15_0_0);
         ghcide = super.ghcide;
         haskell-language-server = lib.pipe super.haskell-language-server [
