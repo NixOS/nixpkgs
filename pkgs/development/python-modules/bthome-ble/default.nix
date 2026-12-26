@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bthome-ble";
-  version = "3.25.0";
+  version = "3.27.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Bluetooth-Devices";
     repo = "bthome-ble";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sCvx3C3MQIjLJubPgrQjM+R/eTXwzwJUV2vFKXGStnw=";
+    hash = "sha256-qlRghwzcHU5y12lIipCfsWEXITxh1ptW4DHj8mbKta8=";
   };
 
   build-system = [ poetry-core ];
