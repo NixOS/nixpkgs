@@ -3,7 +3,7 @@
   python3Packages,
   fetchPypi,
   gobject-introspection,
-  mpv,
+  mpv-unwrapped,
   wrapGAppsHook3,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -65,7 +65,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "--suffix"
     "PATH"
     ":"
-    (lib.makeBinPath [ mpv ])
+    (lib.makeBinPath [ mpv-unwrapped ])
   ];
 
   # needed for pystray to access appindicator using GI
