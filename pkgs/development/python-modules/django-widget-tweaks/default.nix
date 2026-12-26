@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "django-widget-tweaks";
-  version = "1.5.1";
+  version = "1.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-commons";
     repo = "django-widget-tweaks";
     tag = version;
-    hash = "sha256-ymjBuNGfndUwQdBU2xnc9CA51oOaEPA+RaAspJMKQ04=";
+    hash = "sha256-wmOOxyAgNOsQJTZKhJCbRgkN2OlCxeoiKOVsfG4wzyg=";
   };
 
   build-system = [ setuptools-scm ];
