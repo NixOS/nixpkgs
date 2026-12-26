@@ -8,7 +8,7 @@
   uv-dynamic-versioning,
 
   # dependencies
-  click,
+  cyclopts,
   distro,
   gevent,
   jinja2,
@@ -16,12 +16,15 @@
   paramiko,
   pydantic,
   python-dateutil,
+  pythonOlder,
+  rich,
   typeguard,
   types-paramiko,
+  typing-extensions,
 
   # tests
   freezegun,
-  pyinfra-testgen,
+  pyinfra-testing,
   pytest-testinfra,
   pytestCheckHook,
   versionCheckHook,
@@ -29,14 +32,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyinfra";
-  version = "3.9.2";
+  version = "3.11.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyinfra-dev";
     repo = "pyinfra";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5qgPfBtPqysEtNCLFAgGAxlVK/CRH9VYmiC/98VWomI=";
+    hash = "sha256-TUv2rcXbuSdGgBtDldKsoGatnPPYNzGgLVxFd9fp5iw=";
   };
 
   build-system = [
@@ -45,7 +48,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    click
+    cyclopts
     distro
     gevent
     jinja2
@@ -53,14 +56,16 @@ buildPythonPackage (finalAttrs: {
     paramiko
     pydantic
     python-dateutil
+    rich
     typeguard
     types-paramiko
-  ];
+  ]
+  ++ lib.optionals (pythonOlder "3.11") [ typing-extensions ];
 
   nativeCheckInputs = [
     freezegun
-    pyinfra-testgen
     pytest-testinfra
+    pyinfra-testing
     pytestCheckHook
     versionCheckHook
   ];
