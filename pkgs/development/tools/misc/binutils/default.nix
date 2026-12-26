@@ -1,7 +1,3 @@
-let
-  withGold = platform: platform.isElf && !platform.isRiscV && !platform.isLoongArch64;
-in
-
 {
   stdenv,
   autoconf269,
@@ -17,19 +13,12 @@ in
   runCommand,
   zlib,
 
-  enableGold ? withGold stdenv.targetPlatform,
-  enableGoldDefault ? false,
   # shared lib linking fails on cygwin due to multiple definitions
   # https://cygwin.com/cgit/cygwin-packages/binutils/blame/binutils.cygport
   enableShared ? (!stdenv.hostPlatform.isStatic && !stdenv.hostPlatform.isCygwin),
   # WARN: Enabling all targets increases output size to a multiple.
   withAllTargets ? false,
 }:
-
-# WARN: configure silently disables ld.gold if it's unsupported, so we need to
-# make sure that intent matches result ourselves.
-assert enableGold -> withGold stdenv.targetPlatform;
-assert enableGoldDefault -> enableGold;
 
 let
   inherit (stdenv) buildPlatform hostPlatform targetPlatform;
@@ -81,8 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
   inherit version;
 
   src = fetchurl {
-    url = "mirror://gnu/binutils/binutils-with-gold-${version}.tar.bz2";
-    hash = "sha256-5t/jYBJt8l/+sgE1k7lFcqxxKhQz8h4ZxEytnkDTbNU=";
+    url = "mirror://gnu/binutils/binutils-${version}.tar.bz2";
+    hash = "sha256-Mk7UCtomM6KOql0QTKXbFl/TzDFizB1Ip7f6nJMtpDk=";
   };
 
   # WARN: this package is used for bootstrapping fetchurl, and thus cannot use
@@ -179,7 +168,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       # Use symlinks instead of hard links to save space ("strip" in the
       # fixup phase strips each hard link separately).
-      for i in binutils/Makefile.in gas/Makefile.in ld/Makefile.in gold/Makefile.in; do
+      for i in binutils/Makefile.in gas/Makefile.in ld/Makefile.in; do
           sed -i "$i" -e 's|ln |ln -s |'
       done
 
@@ -246,10 +235,6 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-targets=all"
     # gas will be built separately for each target.
     "--disable-gas"
-  ]
-  ++ lib.optionals enableGold [
-    "--enable-gold${lib.optionalString enableGoldDefault "=default"}"
-    "--enable-plugins"
   ]
   ++ (
     if enableShared then
@@ -338,7 +323,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit targetPrefix;
-    hasGold = enableGold;
     isGNU = true;
 
     # The plugin API is not a function of any targets. Expose it separately,
