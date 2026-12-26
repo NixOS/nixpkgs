@@ -92,6 +92,10 @@ let
     patches = [
       # skip performance test: it's skipped anyway, but exits with code 1
       ./aflpp-v4.40c.patch
+      # test-all.sh sources test-shmem.sh, whose CC=../afl-clang-fast would
+      # otherwise overwrite the CC exported by the cc-wrapper setup hook and
+      # break the value-profile build guard test that links with plain $CC
+      ./test-shmem-local-cc.patch
     ]
     ++ lib.optionals withNyx [
       # We build nyx mode dependencies ourselves, so this patch skips
