@@ -2084,6 +2084,7 @@ in
   wpa_supplicant = import ./wpa_supplicant.nix { inherit pkgs runTest; };
   wrappers = runTest ./wrappers.nix;
   writefreely = import ./web-apps/writefreely.nix { inherit runTest; };
+  wsdd-discovery = runTest ./wsdd-discovery.nix;
   wstunnel = runTest ./wstunnel.nix;
   xandikos = runTest ./xandikos.nix;
   xautolock = runTest ./xautolock.nix;
