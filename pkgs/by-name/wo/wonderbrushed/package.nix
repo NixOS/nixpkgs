@@ -2,6 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
+  gtk3,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -15,16 +16,32 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-E5Wkm2O17PzRxt9oQcNuUpeRINpkCFowmHhT1svWNjo=";
   };
 
+  nativeBuildInputs = [ gtk3 ];
+
   strictDeps = true;
   __structuredAttrs = true;
 
   dontBuild = true;
+  dontDropIconThemeCache = true;
 
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/share/icons/Wonderbrushed
-    cp -r * $out/share/icons/Wonderbrushed/
+    theme=$out/share/icons/Wonderbrushed
+    mkdir -p "$theme"
+    cp -r * "$theme/"
+
+    # Drop the upstream design/reference material.
+    rm -rf "$theme/Reference" "$theme/Resources"
+    find "$theme" -type d -name "Original Files" -prune -exec rm -rf {} +
+
+    # gtk-update-icon-cache's validator only accepts printable ASCII names
+    # without spaces. Remove files whose names would make cache generation fail.
+    find "$theme" \( -type f -o -type l \) -print0 | while IFS= read -r -d "" f; do
+      [ -z "$(basename "$f" | LC_ALL=C tr -d "[:graph:]")" ] || rm -f "$f"
+    done
+
+    gtk-update-icon-cache --force "$theme"
 
     runHook postInstall
   '';
