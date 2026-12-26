@@ -1,6 +1,6 @@
 {
   lib,
-  flutter344,
+  flutter350,
   fetchFromGitHub,
   cmake,
   copyDesktopItems,
@@ -16,15 +16,15 @@
   wayland-scanner,
 }:
 
-flutter344.buildFlutterApplication (finalAttrs: {
+flutter350.buildFlutterApplication (finalAttrs: {
   pname = "windsend";
-  version = "1.7.5";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "doraemonkeys";
     repo = "WindSend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-we/msDVdxf9V8H14R4Sa5HX0/dALutLN8TIRhbDRLsw=";
+    hash = "sha256-au2PfoOPUh9iFf8h12fWVUzLBWCADaUvDFn/OM2Dd1I=";
   };
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
