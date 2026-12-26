@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "galois";
-  version = "0.4.12";
+  version = "0.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mhostetter";
     repo = "galois";
     tag = "v${version}";
-    hash = "sha256-52JzdKBbPDhrCG826k38EeWBdEs6T1BI+M8zGqvePP8=";
+    hash = "sha256-+nZAKBEGNA/fuDpzZJM/6FqXuCCMYOntVBI0GZjkTx4=";
   };
 
   pythonRelaxDeps = [
