@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-zigbuild";
-  version = "0.25.0";
+  version = "0.25.1";
 
   src = fetchFromGitHub {
     owner = "rust-cross";
     repo = "cargo-zigbuild";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cD7Iik4mgZyFG8Q2pj2ZGEqNlyx2DiohEd4+nwqLJxs=";
+    hash = "sha256-AlNU7Jq2bdNLNibDX5jEFE/FCwIsl2iLaMoMubtA8So=";
   };
 
-  cargoHash = "sha256-Dm02OyrNEfmCMtcHSvhZEWSFi1pMtkgncaB31S27xQA=";
+  cargoHash = "sha256-kjU1fVStNd6Rghwb+AmgFk7Xj4YrdEE1COR4xLbTDZY=";
 
   nativeBuildInputs = [ makeWrapper ];
 
