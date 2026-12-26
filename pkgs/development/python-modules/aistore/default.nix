@@ -36,22 +36,19 @@
   # pytorch:
   alive-progress,
   torch,
-  torchdata,
   webdataset,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aistore";
-  version = "1.26.0";
+  version = "2.2.0";
   pyproject = true;
 
   # Tags on GitHub do not match
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-eTbWh6ItlELF57ilQ8wOJ5A1PmX8c0suV8ms2Zh73GM=";
+    hash = "sha256-tThktvEY8CtIM7OBvS2Ksh3hAxZq6aRSZ9u27u6BfRY=";
   };
-
-  pythonRelaxDeps = [ "xxhash" ];
 
   build-system = [
     hatchling
@@ -91,7 +88,6 @@ buildPythonPackage (finalAttrs: {
     pytorch = [
       alive-progress
       torch
-      torchdata
       webdataset
     ];
   };
