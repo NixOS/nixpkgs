@@ -555762,6 +555762,10 @@ self: {
       description = "Middleware to map LISTEN/NOTIFY messages to Websockets";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
       mainProgram = "postgres-websockets";
+      maintainers = [
+        lib.maintainers.DutchGerman
+        lib.maintainers.friedow
+      ];
     }
   ) { };
 

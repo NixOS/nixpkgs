@@ -392,7 +392,7 @@
     "version": "1.21"
   },
   {
-    "caskName": "monaspace",
+    "caskName": "monaspice",
     "description": "Five matching fonts all having 'texture healing' to improve legibility",
     "folderName": "Monaspace",
     "licenseId": "OFL-1.1-RFN",
@@ -440,7 +440,7 @@
     "version": "div"
   },
   {
-    "caskName": "open-dyslexic",
+    "caskName": "opendyslexic",
     "description": "Designed specifically to alleviate reading errors caused by dyslexia",
     "folderName": "OpenDyslexic",
     "licenseId": "Bitstream-Vera",

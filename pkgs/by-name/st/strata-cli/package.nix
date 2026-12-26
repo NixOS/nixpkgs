@@ -10,14 +10,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "strata-cli";
-  version = "0.2.31";
+  version = "0.2.40";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "Niko1221";
     repo = "Strata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9XWH0Hj7WRucXzm3M3JuyCMvqMCgtbUNTCkvkLPzrWY=";
+    hash = "sha256-8lhTrnf6jbnPrZYgoqADxSPjS8g3driffUm0sJe1dJg=";
   };
 
   dependencies = with python3Packages; [

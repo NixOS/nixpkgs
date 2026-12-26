@@ -4,12 +4,13 @@
   fetchFromGitHub,
   pkg-config,
   oniguruma,
+  gitMinimal,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "adrs";
-  version = "0.13.1";
+  version = "0.15.0";
 
   __structuredAttrs = true;
 
@@ -17,14 +18,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "joshrotenberg";
     repo = "adrs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KmmDFCuWH0lqsy6NauTUMU7V68eplkAGGrH8k2TxYgg=";
+    hash = "sha256-sxNPee+u7flYqNRHEOd0JNV7+UsEeZqofXiQch0ohx8=";
   };
 
-  cargoHash = "sha256-JeIA5ACi7i2E2JX8DuskhGax5jTd57rYH8pZ5UekVgc=";
+  cargoHash = "sha256-LaojQe+6hEidCuII7irhh8iiXn2dLGtz4p6PeMputyE=";
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ oniguruma ];
+
+  nativeCheckInputs = [ gitMinimal ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

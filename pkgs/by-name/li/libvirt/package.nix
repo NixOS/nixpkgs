@@ -122,7 +122,7 @@ assert enableCeph -> isLinux;
 assert enableGlusterfs -> isLinux;
 assert enableZfs -> isLinux;
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "libvirt";
   # if you update, also bump <nixpkgs/pkgs/development/python-modules/libvirt/default.nix> and SysVirt in <nixpkgs/pkgs/top-level/perl-packages.nix>
   version = "12.8.0";
@@ -130,7 +130,7 @@ stdenv.mkDerivation rec {
   src = fetchFromGitLab {
     owner = "libvirt";
     repo = "libvirt";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
     hash = "sha256-eN03AyrtLp0+vhqwzpHOyY6MeHOU3J0SNGM+MN2w4eI=";
   };
@@ -268,18 +268,15 @@ stdenv.mkDerivation rec {
       # the path to qemu-kvm will be stored in VM's .xml and .save files
       # do not use "''${qemu_kvm}/bin/qemu-kvm" to avoid bound VMs to particular qemu derivations
       substituteInPlace src/lxc/lxc_conf.c \
-        --replace 'lxc_path,' '"/run/libvirt/nix-emulators/libvirt_lxc",'
+        --replace-fail 'lxc_path,' '"/run/libvirt/nix-emulators/libvirt_lxc",'
 
       substituteInPlace build-aux/meson.build \
-        --replace "gsed" "sed" \
-        --replace "gmake" "make" \
-        --replace "ggrep" "grep"
-
-      substituteInPlace src/util/virpolkit.h \
-        --replace '"/usr/bin/pkttyagent"' '"${if isLinux then polkit.bin else "/usr"}/bin/pkttyagent"'
+        --replace-fail "gsed" "sed" \
+        --replace-fail "gmake" "make" \
+        --replace-fail "ggrep" "grep"
 
       substituteInPlace src/util/virpci.c \
-         --replace '/lib/modules' '${
+         --replace-fail '/lib/modules' '${
            if isLinux then "/run/booted-system/kernel-modules" else ""
          }/lib/modules'
 
@@ -291,80 +288,78 @@ stdenv.mkDerivation rec {
 
   mesonFlags =
     let
-      cfg = option: val: "-D${option}=${val}";
-      feat = option: enable: cfg option (if enable then "enabled" else "disabled");
-      driver = name: feat "driver_${name}";
-      storage = name: feat "storage_${name}";
+      driverEnable = name: lib.mesonEnable "driver_${name}";
+      storageEnable = name: lib.mesonEnable "storage_${name}";
     in
     [
       "--sysconfdir=/var/lib"
-      (cfg "install_prefix" (placeholder "out"))
-      (cfg "localstatedir" "/var")
-      (cfg "runstatedir" (if isDarwin then "/var/run" else "/run"))
-      (cfg "sshconfdir" "/etc/ssh/ssh_config.d")
+      (lib.mesonOption "install_prefix" (placeholder "out"))
+      (lib.mesonOption "localstatedir" "/var")
+      (lib.mesonOption "runstatedir" (if isDarwin then "/var/run" else "/run"))
+      (lib.mesonOption "sshconfdir" "/etc/ssh/ssh_config.d")
 
-      (cfg "init_script" (if isDarwin then "none" else "systemd"))
-      (cfg "qemu_datadir" (lib.optionalString isDarwin "${qemu}/share/qemu"))
+      (lib.mesonOption "init_script" (if isDarwin then "none" else "systemd"))
+      (lib.mesonOption "qemu_datadir" (lib.optionalString isDarwin "${qemu}/share/qemu"))
 
-      (feat "apparmor" isLinux)
-      (feat "attr" isLinux)
-      (feat "audit" isLinux)
-      (feat "bash_completion" true)
-      (feat "blkid" isLinux)
-      (feat "capng" isLinux)
-      (feat "curl" true)
-      (feat "docs" true)
-      (feat "expensive_tests" true)
-      (feat "firewalld" isLinux)
-      (feat "firewalld_zone" isLinux)
-      (feat "fuse" isLinux)
-      (feat "glusterfs" enableGlusterfs)
-      (feat "host_validate" true)
-      (feat "libiscsi" enableIscsi)
-      (feat "libnl" isLinux)
-      (feat "libpcap" true)
-      (feat "libssh2" true)
-      (feat "login_shell" isLinux)
-      (feat "nss" (isLinux && !stdenv.hostPlatform.isMusl))
-      (feat "numactl" isLinux)
-      (feat "numad" isLinux)
-      (feat "pciaccess" isLinux)
-      (feat "polkit" isLinux)
-      (feat "readline" true)
-      (feat "secdriver_apparmor" isLinux)
-      (feat "ssh_proxy" isLinux)
-      (feat "tests" true)
-      (feat "udev" isLinux)
-      (feat "json_c" true)
-      (feat "libvirtd" true)
+      (lib.mesonEnable "apparmor" isLinux)
+      (lib.mesonEnable "attr" isLinux)
+      (lib.mesonEnable "audit" isLinux)
+      (lib.mesonEnable "bash_completion" true)
+      (lib.mesonEnable "blkid" isLinux)
+      (lib.mesonEnable "capng" isLinux)
+      (lib.mesonEnable "curl" true)
+      (lib.mesonEnable "docs" true)
+      (lib.mesonEnable "expensive_tests" true)
+      (lib.mesonEnable "firewalld" isLinux)
+      (lib.mesonEnable "firewalld_zone" isLinux)
+      (lib.mesonEnable "fuse" isLinux)
+      (lib.mesonEnable "glusterfs" enableGlusterfs)
+      (lib.mesonEnable "host_validate" true)
+      (lib.mesonEnable "libiscsi" enableIscsi)
+      (lib.mesonEnable "libnl" isLinux)
+      (lib.mesonEnable "libpcap" true)
+      (lib.mesonEnable "libssh2" true)
+      (lib.mesonEnable "login_shell" isLinux)
+      (lib.mesonEnable "nss" (isLinux && !stdenv.hostPlatform.isMusl))
+      (lib.mesonEnable "numactl" isLinux)
+      (lib.mesonEnable "numad" isLinux)
+      (lib.mesonEnable "pciaccess" isLinux)
+      (lib.mesonEnable "polkit" isLinux)
+      (lib.mesonEnable "readline" true)
+      (lib.mesonEnable "secdriver_apparmor" isLinux)
+      (lib.mesonEnable "ssh_proxy" isLinux)
+      (lib.mesonEnable "tests" true)
+      (lib.mesonEnable "udev" isLinux)
+      (lib.mesonEnable "json_c" true)
+      (lib.mesonEnable "libvirtd" true)
 
-      (driver "ch" (isLinux && (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64)))
-      (driver "esx" true)
-      (driver "interface" isLinux)
-      (driver "libvirtd" true)
-      (driver "libxl" enableXen)
-      (driver "lxc" isLinux)
-      (driver "network" true)
-      (driver "openvz" isLinux)
-      (driver "qemu" true)
-      (driver "remote" true)
-      (driver "secrets" true)
-      (driver "test" true)
-      (driver "vbox" true)
-      (driver "vmware" true)
+      (driverEnable "ch" (isLinux && (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isAarch64)))
+      (driverEnable "esx" true)
+      (driverEnable "interface" isLinux)
+      (driverEnable "libvirtd" true)
+      (driverEnable "libxl" enableXen)
+      (driverEnable "lxc" isLinux)
+      (driverEnable "network" true)
+      (driverEnable "openvz" isLinux)
+      (driverEnable "qemu" true)
+      (driverEnable "remote" true)
+      (driverEnable "secrets" true)
+      (driverEnable "test" true)
+      (driverEnable "vbox" true)
+      (driverEnable "vmware" true)
 
-      (storage "dir" true)
-      (storage "disk" isLinux)
-      (storage "fs" isLinux)
-      (storage "gluster" enableGlusterfs)
-      (storage "iscsi" enableIscsi)
-      (storage "iscsi_direct" enableIscsi)
-      (storage "lvm" isLinux)
-      (storage "mpath" isLinux)
-      (storage "rbd" enableCeph)
-      (storage "scsi" true)
-      (storage "vstorage" isLinux)
-      (storage "zfs" enableZfs)
+      (storageEnable "dir" true)
+      (storageEnable "disk" isLinux)
+      (storageEnable "fs" isLinux)
+      (storageEnable "gluster" enableGlusterfs)
+      (storageEnable "iscsi" enableIscsi)
+      (storageEnable "iscsi_direct" enableIscsi)
+      (storageEnable "lvm" isLinux)
+      (storageEnable "mpath" isLinux)
+      (storageEnable "rbd" enableCeph)
+      (storageEnable "scsi" true)
+      (storageEnable "vstorage" isLinux)
+      (storageEnable "zfs" enableZfs)
     ];
 
   doCheck = true;
@@ -405,17 +400,19 @@ stdenv.mkDerivation rec {
 
     libvirtVersion=$(curl https://gitlab.com/api/v4/projects/192693/repository/tags | jq -r '.[].name|select(. | contains("rc") | not)' | head -n1 | sed "s/v//g")
     sysvirtVersion=$(curl https://gitlab.com/api/v4/projects/192677/repository/tags | jq -r '.[].name|select(. | contains("rc") | not)' | head -n1 | sed "s/v//g")
-    update-source-version ${pname} "$libvirtVersion"
+    update-source-version libvirt "$libvirtVersion"
     update-source-version python3Packages.libvirt-python "$libvirtVersion"
     update-source-version perlPackages.SysVirt "$sysvirtVersion" --file="pkgs/top-level/perl-packages.nix"
   '';
 
   passthru.tests.libvirtd = nixosTests.libvirtd;
 
+  structuredAttrs = true;
+
   meta = {
     description = "Toolkit to interact with the virtualization capabilities of recent versions of Linux and other OSes";
     homepage = "https://libvirt.org/";
-    changelog = "https://gitlab.com/libvirt/libvirt/-/raw/v${version}/NEWS.rst";
+    changelog = "https://gitlab.com/libvirt/libvirt/-/raw/v${finalAttrs.version}/NEWS.rst";
     license = lib.licenses.lgpl2Plus;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [
@@ -424,4 +421,4 @@ stdenv.mkDerivation rec {
       phip1611
     ];
   };
-}
+})
