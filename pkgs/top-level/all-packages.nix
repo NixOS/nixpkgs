@@ -2499,11 +2499,6 @@ with pkgs;
 
   splot = haskell.lib.compose.justStaticExecutables haskellPackages.splot;
 
-  inherit (callPackages ../tools/misc/sshx { })
-    sshx
-    sshx-server
-    ;
-
   strip-nondeterminism = perlPackages.strip-nondeterminism;
 
   staticjinja = with python3.pkgs; toPythonApplication staticjinja;
