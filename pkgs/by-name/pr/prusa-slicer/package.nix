@@ -65,6 +65,9 @@ clangStdenv.mkDerivation (finalAttrs: {
     # catch2 3.15 support
     # https://github.com/prusa3d/PrusaSlicer/pull/15462
     ./catch2_3_15.patch
+
+    # backport of https://github.com/prusa3d/PrusaSlicer/commit/eb049a6fac133d827a2316de2b7bfe31bc42dc6e
+    ./fix-clang-warnings.patch
   ];
 
   postPatch = (
