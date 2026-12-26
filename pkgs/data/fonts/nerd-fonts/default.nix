@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   stdenvNoCC,
   fetchurl,
@@ -95,10 +96,15 @@ let
       };
     };
 
-  nerdFonts = lib.trivial.pipe fontsInfo [
-    (map (font: lib.nameValuePair (convertAttrName font.caskName) (makeNerdFont font)))
-    builtins.listToAttrs
-  ];
+  nerdFonts =
+    (lib.trivial.pipe fontsInfo [
+      (map (font: lib.nameValuePair (convertAttrName font.caskName) (makeNerdFont font)))
+      builtins.listToAttrs
+    ])
+    // lib.optionalAttrs config.allowAliases {
+      monaspace = lib.warnOnInstantiate "'nerd-fonts.monaspace' has been renamed to/replaced by 'nerd-fonts.monaspice'" nerdFonts.monaspice; # Added 2026-12-25
+      open-dyslexic = lib.warnOnInstantiate "'nerd-fonts.open-dyslexic' has been renamed to/replaced by 'nerd-fonts.opendyslexic'" nerdFonts.opendyslexic; # Added 2026-12-25
+    };
 in
 
 nerdFonts
