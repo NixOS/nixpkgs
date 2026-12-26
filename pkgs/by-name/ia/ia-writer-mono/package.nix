@@ -18,8 +18,8 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/share/fonts/truetype
-    cp iA\ Writer\ Mono/Variable/*.ttf $out/share/fonts/truetype
+    install -Dm644 "iA Writer Mono/Static/"*.ttf -t $out/share/fonts/truetype
+    install -Dm644 "iA Writer Mono/Variable/"*.ttf -t $out/share/fonts/truetype
 
     runHook postInstall
   '';
