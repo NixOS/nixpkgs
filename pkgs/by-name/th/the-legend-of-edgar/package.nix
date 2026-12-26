@@ -23,6 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8Q2R6DrDb8ajWeewp10NlDYPPOu7HOl4LxO6DluitWQ=";
   };
 
+  # clang ≥23 lists SDKSettings.json as the first dependency on darwin
+  postPatch = ''
+    substituteInPlace makefile \
+      --replace-fail '$(DEFINES) -c -o $@ $<' '$(DEFINES) -c -o $@ $(filter %.c,$^)'
+  '';
+
   strictDeps = true;
   enableParallelBuilding = true;
   __structuredAttrs = true;
