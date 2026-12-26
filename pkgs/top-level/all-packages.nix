@@ -3568,6 +3568,9 @@ with pkgs;
   ocamlPackages = recurseIntoAttrs ocaml-ng.ocamlPackages;
   ocamlPackages_latest = recurseIntoAttrs ocaml-ng.ocamlPackages_latest;
 
+  # Not recurseIntoAttrs: most of this scope does not build against OxCaml.
+  oxcamlPackages = lib.dontRecurseIntoAttrs ocaml-ng.ocamlPackages_oxcaml;
+
   ocaml-crunch = ocamlPackages.crunch;
 
   inherit (ocaml-ng.ocamlPackages_4_14)
