@@ -6,6 +6,7 @@
   cloudflared,
   symlinkJoin,
   makeBinaryWrapper,
+  procps,
   enableAzureDevOps ? false,
   azure-cli,
   azure-cli-extensions,
@@ -41,6 +42,7 @@
   opencode,
   enableResourceMonitor ? true,
   enableTelemetry ? false,
+  extraPackages ? [ ],
   t3code-unwrapped ? callPackage ./unwrapped.nix { },
   t3code-resource-monitor ? callPackage ./resource-monitor.nix { inherit t3code-unwrapped; },
 }:
@@ -63,7 +65,9 @@ let
     ++ lib.optionals enableGit [ git ]
     ++ lib.optionals enableGitLab [ glab ]
     ++ lib.optionals enableJujutsu [ jujutsu ]
-    ++ lib.optionals enableOpencode [ opencode ];
+    ++ lib.optionals enableOpencode [ opencode ]
+    ++ lib.optionals stdenv.hostPlatform.isLinux [ procps ]
+    ++ extraPackages;
 
   wrapperArgs =
     lib.optionals (runtimePackages != [ ]) [
