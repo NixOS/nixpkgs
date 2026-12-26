@@ -20,11 +20,11 @@ stdenv.mkDerivation rec {
   # the wrapped version of Descent 3. Once there’s a stable version of Descent
   # 3 that supports the -additionaldir command-line option, we can stop using
   # an unstable version of Descent 3.
-  version = "1.5.0-beta-unstable-2026-11-24";
+  version = "1.5.0-beta-unstable-2026-12-21";
   src = fetchFromGitHub {
     owner = "DescentDevelopers";
     repo = "Descent3";
-    rev = "f5ba8c2379dbf955a4d1578a4988e2253221af5e";
+    rev = "f139fddff5cf50868c882b8e3c2f081419a5bfc7";
     leaveDotGit = true;
     # Descent 3 is supposed to display its Git commit hash in the bottom right
     # corner of the main menu. That feature only works if either the .git
@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
       git rev-parse --verify HEAD | tr --delete '\n' > git-hash.txt
       rm -r .git
     '';
-    hash = "sha256-kJbBRxE3aShXohn7MPQmLBiD4ucqh2aLqPeYN/XE/zQ=";
+    hash = "sha256-aaN6+B0oCZhdHjFKqEOqUpl/mx9FYlYNn4hP3yK/B+0=";
   };
 
   hardeningDisable = [ "format" ];
