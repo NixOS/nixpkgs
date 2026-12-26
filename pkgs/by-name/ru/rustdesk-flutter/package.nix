@@ -21,6 +21,7 @@
   pam,
   makeDesktopItem,
   nix-update-script,
+  nixosTests,
   rustPlatform,
   libayatana-appindicator,
   rustc,
@@ -267,7 +268,12 @@ flutter329.buildFlutterApplication (finalAttrs: {
     })
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    tests = {
+      inherit (nixosTests) rustdesk;
+    };
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Virtual / remote desktop infrastructure for everyone! Open source TeamViewer / Citrix alternative";
