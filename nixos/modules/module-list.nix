@@ -370,6 +370,7 @@
   ./programs/vscode.nix
   ./programs/w3m.nix
   ./programs/wavemon.nix
+  ./programs/wayland/driftwm.nix
   ./programs/wayland/dux-shell.nix
   ./programs/wayland/dwl.nix
   ./programs/wayland/gtklock.nix
