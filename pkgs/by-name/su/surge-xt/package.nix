@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
         'set(LUAJIT_LIBRARY "${luajit}/lib/libluajit-5.1.so")'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
