@@ -8,15 +8,15 @@
 
 buildGoModule (finalAttrs: {
   pname = "ginkgo";
-  version = "2.36.0";
+  version = "2.40.1";
 
   src = fetchFromGitHub {
     owner = "onsi";
     repo = "ginkgo";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-JYhdgI9Z/sdBf1Y/2qNHO3+megRYHXIf8zjM3E/4hnY=";
+    sha256 = "sha256-22spLZZvOFSrxK63nIe+lX5+N0j0se68Sz9sQFoeVSM=";
   };
-  vendorHash = "sha256-3O1B4suAk4tq4D6r2qI9IkiaITd0PvVBj78xrbIDHZ8=";
+  vendorHash = "sha256-7IeplHmyz1VkjP/N30HO9pzlmeniCzLlMv/9Sv4Ho4o=";
 
   # integration tests expect more file changes
   # types tests are missing CodeLocation
