@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "unpoller";
-  version = "5.6.3";
+  version = "5.12.0";
 
   src = fetchFromGitHub {
     owner = "unpoller";
     repo = "unpoller";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-2/cRA/W+5L2l7IcpjagbxBjx+yNulMk4QhQYV9Pv0mU=";
+    hash = "sha256-SQmsPk900AxOxl3uNSTzNZBwvjob+kPtNG/7oVJ0grE=";
   };
 
-  vendorHash = "sha256-9B6Lhi7jWn5u2Iig3c49ky8kYaNlFiefIVwYdnOEsIo=";
+  vendorHash = "sha256-cI5bXBUiGMU+knW3/gWjDgSwKRG7+O41xMOr20umt9g=";
 
   ldflags = [
     "-w"
