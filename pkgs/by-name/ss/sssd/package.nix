@@ -33,6 +33,7 @@
   libcap,
   cifs-utils,
   glib,
+  gdm,
   keyutils,
   dbus,
   fakeroot,
@@ -100,6 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     NSUPDATE = lib.getExe' dnsutils "nsupdate";
     XMLLINT = lib.getExe' libxml2 "xmllint";
     XSLTPROC = lib.getExe' libxslt "xsltproc";
+    NIX_CFLAGS_COMPILE = "-I${lib.getDev gdm}/include";
   };
 
   preConfigure = ''
@@ -174,6 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
     libkrb5
     cifs-utils
     glib
+    gdm
     keyutils
     dbus
     fakeroot
