@@ -22,14 +22,14 @@
 
 buildPythonPackage rec {
   pname = "pika";
-  version = "1.5.1";
+  version = "1.5.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pika";
     repo = "pika";
     tag = version;
-    hash = "sha256-PEQEIQdl1Aztiho6mYLGsA3iZE+6vBOfwYCm8GBhr8g=";
+    hash = "sha256-ucZj8hSTDo9mRrzHY6HAM9bD7zbfMw82+RBVF7J7tdU=";
   };
 
   nativeBuildInputs = [ setuptools ];
