@@ -7,43 +7,44 @@
   withStatic ? false,
 }:
 
-stdenv.mkDerivation (
-  rec {
-    version = "1.6";
-    pname = "ocaml${ocaml.version}-num";
-    src = fetchFromGitHub {
-      owner = "ocaml";
-      repo = "num";
-      tag = "v${version}";
-      hash = "sha256-JWn0WBsbKpiUlxRDaXmwXVbL2WhqQIDrXiZk1aXeEtQ=";
-    };
+stdenv.mkDerivation (finalAttrs: {
+  version = "1.6";
+  pname = "ocaml${ocaml.version}-num";
+  src = fetchFromGitHub {
+    owner = "ocaml";
+    repo = "num";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-JWn0WBsbKpiUlxRDaXmwXVbL2WhqQIDrXiZk1aXeEtQ=";
+  };
 
-    patches = lib.optional withStatic ./enable-static.patch;
+  patches = lib.optional withStatic ./enable-static.patch;
 
-    postPatch = ''
-      substituteInPlace num.opam --replace-fail '1.7~dev' "${version}"
-      substituteInPlace src/Makefile --replace-fail "cp META.num META" "mv META.num META"
-    '';
+  postPatch = ''
+    substituteInPlace num.opam --replace-fail '1.7~dev' "${finalAttrs.version}"
+    substituteInPlace src/Makefile --replace-fail "cp META.num META" "mv META.num META"
+  '';
 
-    nativeBuildInputs = [
-      ocaml
-      findlib
-    ];
+  nativeBuildInputs = [
+    ocaml
+    findlib
+  ];
 
-    strictDeps = true;
+  strictDeps = true;
 
-    createFindlibDestdir = true;
+  env = lib.optionalAttrs (lib.versions.majorMinor ocaml.version == "4.06") {
+    NIX_CFLAGS_COMPILE = "-fcommon";
+  };
 
-    installTargets = "findlib-install";
+  createFindlibDestdir = true;
 
-    meta = {
-      description = "Legacy Num library for arbitrary-precision integer and rational arithmetic";
-      license = lib.licenses.lgpl21;
-      inherit (ocaml.meta) platforms;
-      inherit (src.meta) homepage;
-    };
-  }
-  // (lib.optionalAttrs (lib.versions.majorMinor ocaml.version == "4.06") {
-    env.NIX_CFLAGS_COMPILE = "-fcommon";
-  })
-)
+  installTargets = "findlib-install";
+
+  __structuredAttrs = true;
+
+  meta = {
+    description = "Legacy Num library for arbitrary-precision integer and rational arithmetic";
+    license = lib.licenses.lgpl21;
+    inherit (ocaml.meta) platforms;
+    inherit (finalAttrs.src.meta) homepage;
+  };
+})

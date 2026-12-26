@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   inherit (topkg) buildPhase installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "OCaml streaming codec to decode and encode the XML data format";
     homepage = "https://erratique.ch/software/xmlm";

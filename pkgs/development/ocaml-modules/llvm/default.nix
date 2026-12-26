@@ -59,6 +59,8 @@ stdenv.mkDerivation {
     inherit libllvm;
   };
 
+  __structuredAttrs = true;
+
   meta = {
     inherit (libllvm.meta) license homepage;
     inherit (ocaml.meta) platforms;

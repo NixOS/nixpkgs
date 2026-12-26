@@ -21,7 +21,7 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "javalib-team";
     repo = pname;
-    rev = version;
+    tag = version;
     hash = "sha256-G1W8/G0TEcldnFnH/NAb9a6ZSGGP2fWTM47lI8bBHnw=";
   };
 
@@ -46,6 +46,8 @@ stdenv.mkDerivation {
   configurePlatforms = [ ];
 
   propagatedBuildInputs = [ javalib ];
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Library written in OCaml, relying on Javalib to provide a high level representation of Java bytecode programs";

@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
     findlib
   ];
 
+  strictDeps = true;
+
   preInstall = ''
     mkdir -p $out/lib/ocaml/${ocaml.version}/site-lib/
   '';
@@ -31,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     mv $out/lib/${finalAttrs.pname} $out/lib/ocaml/${ocaml.version}/site-lib
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "OCaml library implementing a simplex algorithm, in a functional style, for solving systems of linear inequalities";

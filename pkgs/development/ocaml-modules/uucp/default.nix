@@ -55,6 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
   checkInputs = [ uucd ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "OCaml library providing efficient access to a selection of character properties of the Unicode character database";
     homepage = "https://erratique.ch/software/uucp";

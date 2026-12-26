@@ -131,6 +131,8 @@ stdenv.mkDerivation (finalAttrs: {
     extraArgs = [ "--version-regex=Release-([\\d.]+)" ];
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Interactive theorem prover based on Higher-Order Logic";
     homepage = "http://www.cl.cam.ac.uk/~jrh13/hol-light/";
