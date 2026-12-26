@@ -37,14 +37,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "optiland";
-  version = "0.7.0";
+  version = "0.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "optiland";
     repo = "optiland";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FCMmnERUK2CdFc0wwZymouXZAGgZ/D6m9AoJ7+RSayQ=";
+    hash = "sha256-kbdmYgo+qpsEtEUjmTFBIavjJ7ZCwcDFj6e9zRJ3HbU=";
   };
 
   postPatch = ''
@@ -119,17 +119,6 @@ buildPythonPackage (finalAttrs: {
     # Flaky test according to the experience in:
     # https://github.com/NixOS/nixpkgs/pull/572833#issuecomment-6135335498
     "tests/test_materials.py::TestBaseMaterial::test_large_array_cache_key_avoids_python_scalar_overhead"
-    # All of the type & value errors below are reported at:
-    # https://github.com/optiland/optiland/issues/1404
-    "tests/test_fileio/test_codev_writer.py::TestPrivateGlass::test_abbe_prv_matches_optiland_n" # - TypeError: only 0-dimensional arrays can be converted to Python scalars
-    "tests/test_fileio/test_codev_writer.py::TestPrivateGlass::test_catalog_air_is_private" # - TypeError: only 0-dimensional arrays can be converted to Python scalars
-    "tests/test_fileio/test_codev_writer.py::TestPrivateGlass::test_hikari_is_private" # - TypeError: only 0-dimensional arrays can be converted to Python scalars
-    "tests/test_fileio/test_codev_writer.py::TestThicknessFromGlobalZ::test_thickness_solve_exported[backend=numpy]" # - TypeError: only 0-dimensional arrays can be converted to Python scalars
-    "tests/test_fileio/test_codev_writer.py::TestThicknessFromGlobalZ::test_axial_mirror_negative_thickness[backend=numpy]" # - TypeError: only 0-dimensional arrays can be converted to Python scalars
-    "tests/test_fileio/test_codev_writer.py::TestThicknessFromGlobalZ::test_mirror_then_lens_follows_the_fold_back[backend=numpy]" # - TypeError: only 0-dimensional arrays can be converted to Python scalars
-    "tests/test_fileio/test_codev_writer.py::TestGlassWavelengthRange::test_outside_the_range_is_written_private" # - TypeError: only 0-dimensional arrays can be converted to Python scalars
-    "tests/test_fileio/test_codev_writer.py::TestSpacingDirection::test_microscope20x_exports_with_global_z_spacings[backend=numpy]" # - TypeError: only 0-dimensional arrays can be converted to Python scalars
-    "tests/test_polarization_coordinates.py::test_each_ray_can_have_its_own_frame_rotation" # - ValueError: Expected last dimension of `angles` to match number of sequence...
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # https://github.com/optiland/optiland/issues/927
