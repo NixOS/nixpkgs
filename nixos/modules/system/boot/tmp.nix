@@ -26,8 +26,14 @@ in
         ];
         default = "50%";
         description = ''
-          Size of tmpfs in percentage.
-          Percentage is defined by systemd.
+          The Maximum limit of allocated space for tmpfs instance.
+          Accepts a suffix of K, M or G for kilo, mega and giga.
+          Also accepts a suffix "%" to limit tmpfs based on the size of RAM.
+          If no unit is specified, the value is treated in the number of bytes.
+
+          ::: {.note}
+          The allocated size is rounded off to a multiple of PAGE_SIZE.
+          :::
         '';
       };
 
