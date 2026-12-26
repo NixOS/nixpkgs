@@ -1,0 +1,33 @@
+The bundled SQLite build enables foreign keys by default. Preserve that
+behavior for the ACP session store when linking against Nixpkgs SQLite.
+
+--- a/src-tauri/src/acp/store.rs
++++ b/src-tauri/src/acp/store.rs
+@@ -54,7 +54,7 @@ impl Store {
+         let mut db = Connection::open(root.join("sessions.sqlite")).map_err(|e| e.to_string())?;
+         db.busy_timeout(std::time::Duration::from_secs(5))
+             .map_err(|e| e.to_string())?;
+-        db.execute_batch("PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;
++        db.execute_batch("PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL;
+             CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, project_id TEXT NOT NULL, updated_at INTEGER NOT NULL, record TEXT NOT NULL);
+             CREATE INDEX IF NOT EXISTS acp_sessions_project ON sessions(project_id, updated_at DESC);
+             CREATE TABLE IF NOT EXISTS events (session_id TEXT NOT NULL REFERENCES sessions(id), sequence INTEGER NOT NULL, event TEXT NOT NULL, PRIMARY KEY(session_id,sequence));
+--- a/src-tauri/src/acp/tests/store.rs
++++ b/src-tauri/src/acp/tests/store.rs
+@@ -35,5 +35,16 @@
+ }
+
++#[test]
++fn an_event_requires_an_existing_session() {
++    let temp = tempfile::tempdir().unwrap();
++    let store = Store::open(temp.path()).unwrap();
++    let item = event("s1", 1);
++    assert!(store.append(&item, None).is_err());
++    store.save(&record("s1", "p", "Saved", 5)).unwrap();
++    store.append(&item, None).unwrap();
++    assert_eq!(store.get("s1").unwrap().last_sequence, 1);
++}
++
+ #[test]
+ fn a_0_4_7_database_opens_lists_and_appends() {
+     let temp = tempfile::tempdir().unwrap();
