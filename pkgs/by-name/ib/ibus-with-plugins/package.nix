@@ -5,10 +5,24 @@
   dconf,
   hicolor-icon-theme,
   ibus,
+  isocodes,
   librsvg,
+  python3,
   plugins ? [ ],
+  xkbRules ? null,
 }:
 
+let
+  generateSimpleXml = lib.optionalString (xkbRules != null) ''
+    unlink "$out/share/ibus/component/simple.xml"
+    ${python3.pythonOnBuildForHost.interpreter} ${ibus.src}/engine/gensimple.py \
+        --input=${lib.escapeShellArg xkbRules} \
+        --output="$out/share/ibus/component/simple.xml" \
+        --iso-path=${isocodes}/share/xml/iso-codes/iso_639.xml \
+        --exec-path=${ibus}/libexec/ibus-engine-simple \
+        --version=${lib.getVersion ibus}
+  '';
+in
 buildEnv {
   name = "ibus-with-plugins-" + lib.getVersion ibus;
 
@@ -25,7 +39,8 @@ buildEnv {
     "/share/dbus-1/services"
     "/share/systemd/user"
     "/share/systemd/user/gnome-session.target.wants"
-  ];
+  ]
+  ++ lib.optional (xkbRules != null) "/share/ibus/component";
 
   nativeBuildInputs = [
     makeWrapper
@@ -33,7 +48,7 @@ buildEnv {
 
   buildInputs = [ ibus ] ++ plugins;
 
-  postBuild = ''
+  postBuild = generateSimpleXml + ''
     for prog in ibus; do
         wrapProgram "$out/bin/$prog" \
           --set GDK_PIXBUF_MODULE_FILE ${librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache \
