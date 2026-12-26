@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  fetchpatch,
   icu,
   lib,
   buildGoModule,
@@ -15,6 +16,14 @@ buildGoModule (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-OVoREOeVTuRMot6nfpxAfnxRFcTLpZWsIRcg/yk/rMg=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "CVE-2026-150802.patch";
+      url = "https://github.com/dolthub/dolt/commit/02e7ca4b840f47e74ab27af7c75fa75c75e70c04.patch";
+      hash = "sha256-3Q9hEdESCXodVHVdd9DNa2Cd6s7//XCgeMjK/cpN3cQ=";
+    })
+  ];
 
   modRoot = "./go";
   subPackages = [ "cmd/dolt" ];
