@@ -84,29 +84,26 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     patchShebangs .
     substituteInPlace user/v84/drbdadm_usage_cnt.c \
-      --replace '"/lib/drbd");' \
-                '"${placeholder "out"}/lib/drbd");'
+      --replace-fail '"/lib/drbd");' \
+                     '"${placeholder "out"}/lib/drbd");'
     substituteInPlace user/v9/drbdsetup_linux.c \
-      --replace 'ret = system("/sbin/modprobe drbd");' \
-                'ret = system("${kmod}/bin/modprobe drbd");'
+      --replace-fail 'ret = system("/sbin/modprobe drbd");' \
+                     'ret = system("${kmod}/bin/modprobe drbd");'
     substituteInPlace user/v84/drbdsetup.c \
-      --replace 'system("/sbin/modprobe drbd")' \
-                'system("${kmod}/bin/modprobe drbd")'
-    substituteInPlace documentation/ra2refentry.xsl \
-      --replace "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd" \
-                "${docbook_xml_dtd_44}/xml/dtd/docbook/docbookx.dtd"
+      --replace-fail 'system("/sbin/modprobe drbd")' \
+                     'system("${kmod}/bin/modprobe drbd")'
     function patch_docbook45() {
       substituteInPlace $1 \
-        --replace "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" \
-                  "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
+        --replace-fail "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" \
+                       "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
     }
     patch_docbook45 documentation/v9/drbd.conf.xml.in
     patch_docbook45 documentation/v9/drbdsetup.xml.in
     patch_docbook45 documentation/v84/drbdsetup.xml
     patch_docbook45 documentation/v84/drbd.conf.xml
     substituteInPlace user/v9/drbdtool_common.c \
-      --replace 'add_component_to_path("/lib/drbd");' \
-                'add_component_to_path("${placeholder "out"}/lib/drbd");'
+      --replace-fail 'add_component_to_path("/lib/drbd");' \
+                     'add_component_to_path("${placeholder "out"}/lib/drbd");'
   '';
 
   preConfigure = ''
