@@ -24,14 +24,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "gradia";
-  version = "1.13.0";
+  version = "1.14.0";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "AlexanderVanhee";
     repo = "Gradia";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9gxxl59jceZZIja/fg7ygbhjcHUo4TEEnK/IzJLsRgM=";
+    hash = "sha256-6UJ1OFQ/RYh3b82R9P7M9e1T7rA+ESX+hNiRaCqIJ78=";
   };
 
   nativeBuildInputs = [
