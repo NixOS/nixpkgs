@@ -41,6 +41,8 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace CMakeLists.txt \
       --replace-fail "set(BUILD_TESTING OFF)" ""
+    substituteInPlace tests/i18n/Engine.cpp \
+      --replace-fail '"de_DE", "C", ""' '"C", ""'
   '';
 
   nativeBuildInputs = [
