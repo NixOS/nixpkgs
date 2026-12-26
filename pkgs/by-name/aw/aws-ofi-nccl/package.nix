@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "aws-ofi-nccl";
-  version = "1.23.0";
+  version = "1.23.1";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "aws";
     repo = "aws-ofi-nccl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4yK/oV6XVHTQ8Ywiw3ephV6bx9m5ly+oxxMRHsFTZkw=";
+    hash = "sha256-5XDEG85VsEnhjLWwXXBPTXnXdeIlOKTC3Lp6GX9q6Qo=";
   };
 
   nativeBuildInputs = [
