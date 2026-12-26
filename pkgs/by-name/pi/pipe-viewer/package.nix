@@ -43,13 +43,13 @@ let
 in
 perlPackages.buildPerlModule rec {
   pname = "pipe-viewer";
-  version = "0.5.8";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "trizen";
     repo = "pipe-viewer";
     tag = version;
-    hash = "sha256-24y/4NfGAyGkn9kUnuEoibkzUPBkgabE/Jp7NUNIHco=";
+    hash = "sha256-45oY/QJ8ta2VCXEmHQ5bvwVCY9JUXIp3CDCfLCCuU5I=";
   };
 
   nativeBuildInputs = [ makeWrapper ] ++ lib.optionals withGtk3 [ wrapGAppsHook3 ];
