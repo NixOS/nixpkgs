@@ -1,22 +1,38 @@
 {
   buildGo127Module,
+  buildPackages,
   fetchFromGitHub,
+  fetchurl,
   installShellFiles,
   lib,
 }:
 
-buildGo127Module (finalAttrs: {
+let
+  # Loop and lndclient require Go 1.27.5, newer than the packaged Go 1.27.4.
+  buildGoModule = buildGo127Module.override (
+    lib.optionalAttrs (lib.versionOlder buildPackages.go_1_27.version "1.27.5") {
+      go = buildPackages.go_1_27.overrideAttrs {
+        version = "1.27.5";
+        src = fetchurl {
+          url = "https://go.dev/dl/go1.27.5.src.tar.gz";
+          hash = "sha256-cri6xmlmaxpycG8HA7q/iTbzFhg6/UzcR5rbKlmzR3k=";
+        };
+      };
+    }
+  );
+in
+buildGoModule (finalAttrs: {
   pname = "lightning-loop";
-  version = "0.36.1-beta";
+  version = "0.36.2-beta";
 
   src = fetchFromGitHub {
     owner = "lightninglabs";
     repo = "loop";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-3IuwgpHgq9uHca+/Zc97tELMKoBNGqxHXPAhqSdy+5k=";
+    hash = "sha256-7MiBjOB0EZrPbRfvN2MMXWoy3NPVM+xSYBfX6dkOQjE=";
   };
 
-  vendorHash = "sha256-sS2DbSIRytwfJG8jfmYsWiySSPdlbUSkKT3AOdOVYp4=";
+  vendorHash = "sha256-T4Xa7Y74Gg6tAiqwoLUGicbNvCMUS99JfeLgdFZey1o=";
 
   subPackages = [
     "cmd/loop"
