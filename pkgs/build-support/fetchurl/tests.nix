@@ -59,6 +59,78 @@ let
         }
         // args
       );
+  # fetchurl whose curl runs `answer` for each download, which goes to
+  # $out, with the call number in `call`. The hashed-mirror probe (--head)
+  # gets a 404.
+  fetchurlWithMockCurl =
+    answer:
+    fetchurl.override (previousArgs: {
+      curl = writeShellScriptBin "curl" ''
+        set -eu -o pipefail
+        for arg; do
+          case "$arg" in
+          -V|--version)
+            exec ${lib.getExe previousArgs.curl} "$arg"
+            ;;
+          --head)
+            printf 404
+            exit 22
+            ;;
+          esac
+        done
+        echo >> "$NIX_BUILD_TOP/curl-calls"
+        call=$(wc -l < "$NIX_BUILD_TOP/curl-calls")
+        echo "curl-mock: call $call: $*" >&2
+        ${answer}
+      '';
+    });
+
+  # A fetch from `urls` whose curl runs `answer` and that must fail after
+  # `calls` calls, with each of `log` in the build log.
+  # Not fixed-output: testBuildFailure records the failure as the output.
+  testGivesUp =
+    {
+      name,
+      answer,
+      urls ? [ "https://www.example.com/source" ],
+      calls ? 1,
+      log ? [ ],
+    }:
+    testers.testBuildFailure' {
+      drv =
+        (
+          (fetchurlWithMockCurl ''
+            # Stop a builder that would retry forever with an HTTP error,
+            # which it never resumes after.
+            if ((call > 10)); then
+              exit 22
+            fi
+            ${answer}
+          '')
+            {
+              name = "test-fetchurl-${name}";
+              inherit urls;
+              hash = emptyFile.outputHash;
+              recursiveHash = true;
+            }
+        ).overrideAttrs
+          {
+            outputHash = null;
+            outputHashAlgo = null;
+            outputHashMode = null;
+          };
+      expectedBuilderLogEntries = [
+        "curl-mock: call ${toString calls}:"
+        "error: cannot download"
+      ]
+      ++ log;
+      script = ''
+        if grep -q "curl-mock: call ${toString (calls + 1)}:" "$failed/testBuildFailure.log"; then
+          nixErrorLog "retried a download that cannot succeed"
+          exit 1
+        fi
+      '';
+    };
 in
 {
   # Tests that we can add curl flags via curlOpts (space separated)
@@ -271,4 +343,87 @@ in
     '';
   });
 
+  # Tests that a download which stops sending data fails instead of
+  # hanging the build
+  stall-limit =
+    testers.invalidateFetcherByDrvHash
+      (fetchurlWithMockCurl ''
+        if [[ " $* " != *" --speed-limit 1 --speed-time 300 "* ]]; then
+          echo "curl-mock: no stall limit" >&2
+          exit 1
+        fi
+        touch "$out"
+      '')
+      {
+        name = "test-fetchurl-stall-limit";
+        url = "https://www.example.com/source";
+        hash = emptyFile.outputHash;
+        recursiveHash = true;
+      };
+
+  # Tests that a failed download resumes while it makes progress, whether
+  # the transfer was cut off (18) or stalled (28)
+  partial-download-resumes =
+    testers.invalidateFetcherByDrvHash
+      (fetchurlWithMockCurl ''
+        printf 'part%s\n' "$call" >> "$out"
+        case "$call" in
+        1) exit 18 ;;
+        2) exit 28 ;;
+        esac
+      '')
+      {
+        name = "test-fetchurl-partial-download-resumes";
+        url = "https://www.example.com/source";
+        sha256 = builtins.hashString "sha256" "part1\npart2\npart3\n";
+      };
+
+  # Tests that a download which moves no data is not resumed
+  partial-download-gives-up = testGivesUp {
+    name = "partial-download-gives-up";
+    answer = "exit 18";
+  };
+
+  # Tests that a download is resumed until it stops growing, and no further
+  partial-download-stops-growing = testGivesUp {
+    name = "partial-download-stops-growing";
+    answer = ''
+      if ((call == 1)); then
+        printf data >> "$out"
+      fi
+      exit 18
+    '';
+    calls = 2;
+    log = [ "error: download of https://www.example.com/source stopped at 4 bytes" ];
+  };
+
+  # Tests that what an earlier url left behind does not count as progress
+  # of the next one
+  next-url-gives-up = testGivesUp {
+    name = "next-url-gives-up";
+    urls = [
+      "https://www.example.com/source"
+      "https://www.example.org/source"
+    ];
+    answer = ''
+      case "$call" in
+      # the first url sends some data, then nothing more
+      1) printf data >> "$out"; exit 18 ;;
+      2) exit 18 ;;
+      # the second url refuses the connection
+      *) exit 7 ;;
+      esac
+    '';
+    calls = 3;
+    log = [ "error: download of https://www.example.com/source stopped at 4 bytes" ];
+  };
+
+  # Tests that an HTTP error is not resumed, even after some data
+  http-error-gives-up = testGivesUp {
+    name = "http-error-gives-up";
+    answer = ''
+      printf x >> "$out"
+      exit 22
+    '';
+  };
 }
