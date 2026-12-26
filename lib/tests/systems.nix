@@ -145,6 +145,19 @@ lib.runTests (
         expected = null;
       }
     );
+    test_library_extension_arm_embedded = {
+      expr = (lib.systems.elaborate lib.systems.examples.arm-embedded).extensions.library;
+      expected = ".a";
+    };
+    test_library_extension_static_with_shared_libraries = {
+      expr =
+        (lib.systems.elaborate {
+          system = "x86_64-linux";
+          isStatic = true;
+          hasSharedLibraries = true;
+        }).extensions.library;
+      expected = ".a";
+    };
     test_elaborate_config_over_system = {
       expr =
         (lib.systems.elaborate {
