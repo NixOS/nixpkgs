@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "pyrail";
-  version = "0.6.1";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tjorim";
     repo = "pyrail";
     tag = "v${version}";
-    hash = "sha256-nQmlZn+F4JzZZf3xmdlwh5vDvhbnw9iTa5BGAJyl7t4=";
+    hash = "sha256-De7Mcv4z2l4fseW8R2yncXegaQ7+c/07SFKixVAXICE=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];

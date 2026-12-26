@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pysma";
-  version = "1.1.10";
+  version = "1.1.16";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kellerza";
     repo = "pysma";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-O5XXnifpx4WXGGamSW63mJtVYLixfMeZyD38wpEMX8Q=";
+    hash = "sha256-EjSRJWzB+WkYRlSOu/1yDKeRsI4G7LsGPCUdcKb1Mq4=";
   };
 
   postPatch = ''

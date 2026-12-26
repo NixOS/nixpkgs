@@ -1,5 +1,6 @@
 {
   buildPythonPackage,
+  cryptography,
   fetchFromGitHub,
   httpx,
   lib,
@@ -14,19 +15,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "elevenlabs";
-  version = "2.76.0";
+  version = "2.85.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "elevenlabs";
     repo = "elevenlabs-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-La7nClPs6H0D+p8rJgD7WgeXtf1hbODFqPYL9BZPzJ4=";
+    hash = "sha256-QUaxkkEeYcgDE75EzGpR56LHI7R2ZRo1nhbedxswUvA=";
   };
 
   build-system = [ poetry-core ];
 
   dependencies = [
+    cryptography
     httpx
     pydantic
     pydantic-core

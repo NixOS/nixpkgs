@@ -91,6 +91,7 @@ let
   atLeast21 = atLeast "21";
   atLeast23 = atLeast "23";
   atLeast25 = atLeast "25";
+  atLeast27 = atLeast "27";
 
   allPatches = import ./patches.nix { inherit fetchurl fetchpatch; };
 
@@ -133,6 +134,26 @@ let
   patchesForVersion = lib.concatAttrValues (builtins.mapAttrs findApplicable allPatches);
 
   isCross = stdenv.hostPlatform != stdenv.buildPlatform;
+
+  isNativeBuild = stdenv.buildPlatform == stdenv.hostPlatform;
+
+  supportedPlatforms = [
+    "x86_64-linux"
+    "aarch64-linux"
+  ]
+  # JEP 503 (first appeared in OpenJDK 25) has removed 32-bit x86 support.
+  # Ref: https://openjdk.org/jeps/503
+  ++ lib.optionals (!atLeast25) [
+    "i686-linux"
+  ]
+  ++ lib.optionals atLeast11 [
+    "armv7l-linux"
+    "armv6l-linux"
+    "powerpc64le-linux"
+  ]
+  ++ lib.optionals atLeast17 [
+    "riscv64-linux"
+  ];
 
   tagPrefix = if atLeast11 then "jdk-" else "jdk";
   version = lib.removePrefix "refs/tags/${tagPrefix}" source.src.rev;
@@ -180,7 +201,12 @@ stdenv.mkDerivation (finalAttrs: {
     patchesForVersion
     ++ lib.optionals (!headless && enableGtk) [
       (
-        if atLeast17 then ./17/patches/swing-use-gtk-jdk13.patch else ./11/patches/swing-use-gtk-jdk10.patch
+        if atLeast27 then
+          ./27/patches/swing-use-gtk-jdk27.patch
+        else if atLeast17 then
+          ./17/patches/swing-use-gtk-jdk13.patch
+        else
+          ./11/patches/swing-use-gtk-jdk10.patch
       )
     ];
 
@@ -247,7 +273,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [ setJavaClassPath ];
 
-  nativeInstallCheckInputs = lib.optionals atLeast23 [
+  nativeInstallCheckInputs = lib.optionals atLeast11 [
     versionCheckHook
   ];
 
@@ -275,21 +301,17 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-stdc++lib=dynamic"
     "--with-zlib=system"
     "--with-giflib=system"
+    "--with-vendor-name=NixOS"
+    "--with-vendor-url=https://nixos.org/"
+    "--with-vendor-bug-url=https://github.com/NixOS/nixpkgs/issues"
+    "--with-vendor-vm-bug-url=https://github.com/NixOS/nixpkgs/issues"
   ]
   ++ lib.optional (atLeast11 && isCross) "--with-build-jdk=${jdk-bootstrap'.home}"
   ++ (
-    if atLeast23 then
+    if atLeast11 then
       [
         "--with-version-string=${version}"
-        "--with-vendor-version-string=(nix)"
-      ]
-    else if atLeast11 then
-      lib.optionals atLeast17 [
-        "--with-version-build=${versionBuild}"
-        "--with-version-opt=nixos"
-      ]
-      ++ [
-        "--with-version-pre="
+        "--with-vendor-version-string=(NixOS)"
       ]
     else
       [
@@ -416,12 +438,12 @@ stdenv.mkDerivation (finalAttrs: {
     DISABLE_HOTSPOT_OS_VERSION_CHECK = "ok";
   };
 
-  versionCheckProgram = lib.optionalString atLeast23 "${placeholder "out"}/bin/java";
+  versionCheckProgram = lib.optionalString atLeast11 "${placeholder "out"}/bin/java";
 
   # Fails with "No rule to make target 'y'."
   doCheck = false;
 
-  doInstallCheck = atLeast23;
+  doInstallCheck = atLeast11;
 
   postPatch = ''
     chmod +x configure
@@ -558,22 +580,27 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     teams = [ lib.teams.java ];
     mainProgram = "java";
-    platforms = [
-      "i686-linux"
-      "x86_64-linux"
-      "aarch64-linux"
-    ]
-    ++ lib.optionals atLeast11 [
-      "armv7l-linux"
-      "armv6l-linux"
-      "powerpc64le-linux"
-    ]
-    ++ lib.optionals atLeast17 [
-      "riscv64-linux"
-    ];
+
+    # Cross builds only need a bootstrap JDK for the build platform.
+    platforms =
+      if isNativeBuild then
+        lib.intersectLists jdk-bootstrap.meta.platforms supportedPlatforms
+      else if lib.meta.availableOn stdenv.buildPlatform jdk-bootstrap then
+        supportedPlatforms
+      else
+        [ ];
+
     # OpenJDK 8 was broken for musl at 2024-01-17. Tracking issue:
     # https://github.com/NixOS/nixpkgs/issues/281618
     # error: ‘isnanf’ was not declared in this scope
     broken = !atLeast11 && stdenv.hostPlatform.isMusl;
+  }
+  // lib.optionalAttrs atLeast11 {
+    identifiers.cpeParts = {
+      product = "openjdk";
+      vendor = "oracle";
+      inherit version;
+      update = "*";
+    };
   };
 })

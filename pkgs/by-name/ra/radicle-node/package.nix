@@ -7,7 +7,7 @@
   lib,
   makeBinaryWrapper,
   pkg-config,
-  libgit2,
+  libgit2_2,
   man-db,
   nixosTests,
   openssh,
@@ -16,11 +16,13 @@
   stdenv,
   xdg-utils,
   versionCheckHook,
+  nix-update-script,
 
-  version ? "1.10.3",
-  srcHash ? "sha256-xbVu+s4TQMc6fA8iUNq01y5lDxfC76Pwe6Z2rqA6C5Q=",
-  cargoHash ? "sha256-zQ6XnDJt3pek0WzC0J8PY111LGuzZeSCZ1QxwYAhPWw=",
-  updateScript ? ./update.sh,
+  version ? "1.11.0",
+  srcHash ? "sha256-HhhCCUqmgrqnEyHB9JNr4tJsMTaTTVIYuLWLrNl1n0Q=",
+  cargoHash ? "sha256-GepbFRGdaIR9YQjJzq0Toguds0VVu0MUTZ0H7V1oPak=",
+  updateScriptExtraArgs ? [ ],
+  updateScript ? nix-update-script { extraArgs = updateScriptExtraArgs; },
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -52,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
-  buildInputs = [ libgit2 ];
+  buildInputs = [ libgit2_2 ];
 
   preBuild = ''
     export GIT_HEAD=$(<$src/.git_head)
@@ -65,7 +67,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--package=radicle-remote-helper"
   ];
 
-  nativeCheckInputs = [ gitMinimal ];
+  nativeCheckInputs = [
+    gitMinimal
+    openssh
+  ];
 
   cargoTestFlags = finalAttrs.cargoBuildFlags;
 

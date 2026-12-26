@@ -20,13 +20,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "grimblast";
-  version = "0.1-unstable-2026-10-22";
+  version = "0.1-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "contrib";
-    rev = "a54daf843dcdf6f5ff86996ab011de6e86a1bd7c";
-    hash = "sha256-eiWcuJH3ft0epDVue6pkxsY6ekBa/s7Rwx+yI1g0VVQ=";
+    rev = "3af3395544b4dee65c58fdf62c46bbe152b74258";
+    hash = "sha256-409uTMzB+TfwWDHpO0rGKiPHHVPFHFAwQ42FLXYkfEc=";
   };
 
   strictDeps = true;

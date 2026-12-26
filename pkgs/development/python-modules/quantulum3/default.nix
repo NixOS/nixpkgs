@@ -15,7 +15,7 @@
 }:
 let
   pname = "quantulum3";
-  version = "0.10.0";
+  version = "0.12.0";
 in
 buildPythonPackage {
   inherit version pname;
@@ -25,13 +25,8 @@ buildPythonPackage {
     owner = "nielstron";
     repo = "quantulum3";
     tag = version;
-    hash = "sha256-gE5JNUkIa+x/ottgXEf1WlieUG9mEcKjl3GSC2fWATY=";
+    hash = "sha256-Oehs2noaMmhyUfW0AvuKrsUWnUCUeHCKpFIB3h8DwS4=";
   };
-
-  postPatch = ''
-    substituteInPlace quantulum3/__init__.py \
-      --replace-fail 'VERSION = (0, 9, 0)' 'VERSION = (0, 10, 0)'
-  '';
 
   dependencies = [
     inflect

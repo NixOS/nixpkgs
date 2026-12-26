@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "bluemsx";
-  version = "0-unstable-2026-08-23";
+  version = "0-unstable-2026-11-25";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "bluemsx-libretro";
-    rev = "e3086eb5d36d77fa11704cf53dc176686e70127d";
-    hash = "sha256-cwyXtawCUyM/ISswY+O3bzGFX0wNayb/VAIv99E9esI=";
+    rev = "75de53a3c851e1e951f09add6b59314cdf06b46b";
+    hash = "sha256-i2BMqa4jl4KZLBiaKJKVu1QAh9AgAWvp1t9h+k4+dmA=";
   };
 
   meta = {

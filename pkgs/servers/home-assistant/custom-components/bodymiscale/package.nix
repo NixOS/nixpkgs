@@ -9,13 +9,13 @@
 buildHomeAssistantComponent rec {
   owner = "dckiller51";
   domain = "bodymiscale";
-  version = "2026.11.0";
+  version = "2026.12.2";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = domain;
     rev = version;
-    hash = "sha256-XuDPSvFjy5CcDcNzx8uXGGh1cbSiZnf3ky++6YDzmYE=";
+    hash = "sha256-zsNrYZomvSXod6LOMZaY2EdxjgnA48kEuGFFcNjNZn4=";
   };
 
   dependencies = [

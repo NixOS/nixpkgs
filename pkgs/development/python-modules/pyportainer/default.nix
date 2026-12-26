@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyportainer";
-  version = "1.0.51";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "erwindouna";
     repo = "pyportainer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TZey9Xyk9fZdmupncL1k+wBhmJTJf6vnMbJijdNTvsY=";
+    hash = "sha256-qTPjuZYcxu7ZQ7PtagMmfsnCPqQjuA5jLqOFLjrFdkw=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];

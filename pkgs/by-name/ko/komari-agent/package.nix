@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "komari-agent";
-  version = "1.5.11";
+  version = "1.7.0";
 
   src = fetchFromGitHub {
     owner = "komari-monitor";
     repo = "komari-agent";
     tag = finalAttrs.version;
-    hash = "sha256-1jemWrMcdJ4RIhcRyxmFahLQZ34Q1QSQLgO6BoHhOGw=";
+    hash = "sha256-EyxQiX0Arv5MrFtP6/UeKtzL1oXopCIHD5JsYQZ8WqI=";
   };
 
-  vendorHash = "sha256-teKx9u7M2ZQdd7G3xSCqhwjcHRzBzKeBViSl62TRg+g=";
+  vendorHash = "sha256-bTSr1USO0GAqngBl2C4fSGO+ysNk3R/2xmVSN831gtU=";
 
   ldflags = [
     "-s"

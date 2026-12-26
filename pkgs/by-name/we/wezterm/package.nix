@@ -33,14 +33,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wezterm";
-  version = "0-unstable-2026-11-08";
+  version = "0-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "wezterm";
     repo = "wezterm";
-    rev = "458a100c1bf4134d36cb5c42dd90e4c8266d9e1a";
+    rev = "d3ea91de7c80dbf1d4833c1e636ca4c9efe42630";
     fetchSubmodules = true;
-    hash = "sha256-mi+KIahT+w8itvt0Q6uY2Oc0dHAfYio/WV1cJMXSAoE=";
+    hash = "sha256-yMQnhAWL0Yi2qB2A0JqbiKdUU2E+TU8N0+pPplY9uT0=";
   };
 
   postPatch = ''
@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # https://github.com/wezterm/wezterm/blob/main/nix/flake.nix#L134
   auditable = false;
 
-  cargoHash = "sha256-GiHuJkkcPKoQpzVKDlbI2eZVj+5Fns/CHKxRtBw39WU=";
+  cargoHash = "sha256-OGJWS4itQIS4zVte7He4LavcveDu1Iig6XMtNUkoN2w=";
 
   nativeBuildInputs = [
     installShellFiles

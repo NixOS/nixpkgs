@@ -13,16 +13,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "usage";
-  version = "7.3.0";
+  version = "7.6.0";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "usage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ldtv/Nb8YA9ov4vFCZm4dFWjp4rKvxPbM2lCk/qPU2A=";
+    hash = "sha256-6v0AJHyGintl6lRc+C3iWDyrj/kXO78OiOSNLke9v0s=";
   };
 
-  cargoHash = "sha256-urmz4ygdnqVrXoFHleASsLdEodUFQDZGnxgzT2f3QzU=";
+  cargoHash = "sha256-vK0KEeErCNfOpGwdgJ8e0BS4E2JgOxY1ZaPn4IqGamw=";
 
   # Upstream's releases ship only the `usage` binary.
   cargoBuildFlags = [

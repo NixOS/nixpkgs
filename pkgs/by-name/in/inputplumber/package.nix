@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "inputplumber";
-  version = "0.83.1";
+  version = "0.86.1";
 
   src = fetchFromGitHub {
     owner = "ShadowBlip";
     repo = "InputPlumber";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2NAIiIZBi1lZdPPND6VCihThvdHd1aJ2X6ZArinIL2E=";
+    hash = "sha256-zfNaKH9gv9J5ZRDt+aqELiLbiURq2xLqsVBUVVlQtqw=";
   };
 
-  cargoHash = "sha256-d5sW/w5JolX20U2OzGHMDcUXi0+hvXV0kKWXD2FfIKA=";
+  cargoHash = "sha256-fhh6h7t5WRG+J0bdW2fzw1GIIdHn3SwpL4bNlCZBHE0=";
 
   nativeBuildInputs = [
     pkg-config

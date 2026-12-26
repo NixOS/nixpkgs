@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "diffenator2";
-  version = "0.5.0";
+  version = "0.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "googlefonts";
     repo = "diffenator2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7c9/D3uiHysvB2XCjlgm5ll71efLDgcQARXyKeGt5D0=";
+    hash = "sha256-3+5FqZMvUStn/VfGL4Nr2R+WC7MedNQGM2Hnae07xmA=";
   };
 
   env.PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";

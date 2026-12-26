@@ -2,7 +2,6 @@
   lib,
   python3,
   fetchFromGitHub,
-  substitute,
   zlib,
   nixosTests,
   postgresqlTestHook,
@@ -15,14 +14,14 @@
 
 let
   pname = "pgadmin";
-  version = "9.18";
-  yarnHash = "sha256-D9LN9+CsVTvfZKDsHrWUD1uvsa033tj34a52DNwYaDc=";
+  version = "9.20";
+  yarnHash = "sha256-OPeenZdaWsBt3XYCZgubvTztiUN7YJE989Eu1iI2pMk=";
 
   src = fetchFromGitHub {
     owner = "pgadmin-org";
     repo = "pgadmin4";
     rev = "REL-${lib.versions.major version}_${lib.versions.minor version}";
-    hash = "sha256-oaNheNF4e1nL45fQM9/2ZIdLDwVvKWIRJnR93KmqR3M=";
+    hash = "sha256-eCSrlyZRduI4EDbSEJMM+3MOXx3q0f6VBEqZu6x5HUE=";
   };
 
   # keep the scope, as it is used throughout the derivation and tests
@@ -54,6 +53,7 @@ pythonPackages.buildPythonApplication rec {
 
   # from Dockerfile
   env.CPPFLAGS = "-DPNG_ARM_NEON_OPT=0";
+  env.NODE_OPTIONS = "--max-old-space-size=3072";
 
   format = "setuptools";
 
@@ -62,7 +62,6 @@ pythonPackages.buildPythonApplication rec {
     ./expose-setup.py.patch
     # check for permission of /etc/pgadmin/config_system and don't fail
     ./check-system-config-dir.patch
-
   ];
 
   postPatch = ''

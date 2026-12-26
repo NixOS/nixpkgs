@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from nixos_render_docs.manual import HTMLConverter, HTMLParameters
+from nixos_render_docs.redirects import Redirects
 
 
 def _parse_xhtml(text: str) -> None:
@@ -236,7 +237,7 @@ def test_config_content_renders_before_manual(tmp_path: Path) -> None:
     assert html.index("Config intro body.") < html.index("Manual body.")
 
 
-def test_config_grouping_node_is_sidebar_only(tmp_path: Path) -> None:
+def test_config_group_without_index_prints_label_heading(tmp_path: Path) -> None:
     html = _render_with_config(
         tmp_path,
         {
@@ -250,15 +251,35 @@ def test_config_grouping_node_is_sidebar_only(tmp_path: Path) -> None:
         },
         {"install.md": "# Install {#install}\n\nInstall body.\n"},
     )
-    # the group adds no heading and no anchor to the body.
-    assert "Guides</h2>" not in html
+    assert '<h2 class="title">Guides</h2>' in html
     assert 'id="guides"' not in html
-    # the child renders as a page.
     assert '<h2 id="install" class="title" >Install' in html
-    assert "Install body." in html
-    # the sidebar nests the child under the group.
+    assert html.index('Guides</h2>') < html.index('Install body.')
     assert '<details><summary><a href="#install">Guides</a></summary>' in html
     assert '<a href="#install">Install</a>' in html
+    assert html.count('>Guides</a>') == 1
+
+
+def test_config_group_with_index_prints_no_label_heading(tmp_path: Path) -> None:
+    html = _render_with_config(
+        tmp_path,
+        {
+            "items": [
+                {
+                    "id": "guides", "label": "Guides", "children": [
+                        {"id": "index", "file": "guides.md"},
+                        {"id": "install", "file": "install.md"},
+                    ]
+                }
+            ]
+        },
+        {
+            "guides.md": "# Guides {#ch-guides}\n",
+            "install.md": "# Install {#install}\n\nInstall body.\n",
+        },
+    )
+    assert len(re.findall(r'>Guides\s*</h2>', html)) == 1
+    assert '<h2 id="ch-guides" class="title" >Guides' in html
 
 
 def test_config_leaf_derives_id_and_label_from_file(tmp_path: Path) -> None:
@@ -335,6 +356,46 @@ def test_duplicate_heading_id_fails(tmp_path: Path) -> None:
             manual_chapter="# Manual {#dup}\n\nBody.\n",
         )
     assert "duplicate id" in str(excinfo.value.__cause__)
+
+
+def test_collected_locations(tmp_path: Path) -> None:
+    (tmp_path / "index.md").write_text("\n".join([
+        "# Manual {#manual}",
+        "## Subtitle",
+        "",
+        "```{=include=} chapters html:into-file=//foo.html",
+        "foo.md",
+        "```",
+    ]))
+
+    (tmp_path / "foo.md").write_text("\n".join([
+        "# Foo {#foo}",
+        "## Bar {#bar}",
+        # Identifiers the redirects check ignores, such as options, are left out
+        "## Option {#opt-baz}",
+    ]))
+
+    redirects = Redirects(
+        {
+            "manual": ["index.html#manual"],
+            "foo": ["foo.html#foo"],
+            # A stale entry, as right after moving a section to another page, must not stop the output
+            "bar": ["index.html#bar"],
+        },
+        "",
+    )
+
+    md = HTMLConverter("1.0.0", HTMLParameters("", [], [], 2, Path("")), {}, redirects)
+    out = tmp_path / "out"
+    out.mkdir()
+    md.collect(tmp_path / "index.md", out / "index.html")
+
+    assert list(out.iterdir()) == []
+    assert md.locations == {
+        "manual": "index.html#manual",
+        "foo": "foo.html#foo",
+        "bar": "foo.html#bar",
+    }
 
 
 def test_config_malformed_node_fails(tmp_path: Path) -> None:

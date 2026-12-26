@@ -17,13 +17,13 @@
 buildHomeAssistantComponent rec {
   owner = "SukramJ";
   domain = "homematicip_local";
-  version = "2.12.3";
+  version = "2.14.0";
 
   src = fetchFromGitHub {
     owner = "SukramJ";
     repo = "custom_homematic";
     tag = version;
-    hash = "sha256-/6jZH9LJSayaUg3wy+AiBnYQ2SikLDdMu+FEUc1ixtk=";
+    hash = "sha256-SxOfvyFfGpd4919YLEGurcjriwEl+ZtcvtPfHBo3+rs=";
   };
 
   postPatch = ''
@@ -47,11 +47,6 @@ buildHomeAssistantComponent rec {
     pytest-homeassistant
     pytest-xdist
     pytestCheckHook
-  ];
-
-  disabledTestPaths = [
-    # zeroconf fails with: No such device
-    "tests/test_config_flow.py::TestReauthFlow::test_reauth_flow_success"
   ];
 
   meta = {

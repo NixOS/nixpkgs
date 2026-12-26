@@ -12,13 +12,13 @@ assert lzmaSupport -> xz != null;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xdelta";
-  version = "3.2.2";
+  version = "3.3.0";
 
   src = fetchFromGitHub {
     owner = "jmacd";
     repo = "xdelta";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-flIXs6a9vU/x4ElNhYTEaunAIltRTCeVdgU1dPRNPcQ=";
+    hash = "sha256-0VMkx5u0qq/uP7sCCo++KbtY39Ilv8ZCVh/JZ10ixH0=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/xdelta3";

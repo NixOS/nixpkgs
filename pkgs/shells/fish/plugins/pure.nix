@@ -8,13 +8,13 @@
 }:
 buildFishPlugin (finalAttrs: {
   pname = "pure";
-  version = "4.19.0";
+  version = "4.19.4";
 
   src = fetchFromGitHub {
     owner = "pure-fish";
     repo = "pure";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8rxCmKu1pvBMm+/Ski7q3ikNnnX3gAqQ0jo0f2mIXrI=";
+    hash = "sha256-gGRmQSSP8PkCtiov2x4qHDlPEVw3ksvO/za41DZY3+A=";
   };
 
   nativeCheckInputs = [ git ];
@@ -32,6 +32,6 @@ buildFishPlugin (finalAttrs: {
     description = "Pretty, minimal and fast Fish prompt, ported from zsh";
     homepage = "https://github.com/pure-fish/pure";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ euxane ];
+    maintainers = [ ];
   };
 })

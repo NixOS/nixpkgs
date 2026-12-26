@@ -13,6 +13,8 @@
   meson,
   ninja,
   boost,
+  testers,
+  enableJri ? lib.meta.availableOn stdenv.buildPlatform jdk_headless,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -38,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
   ]
-  ++ lib.optionals (!stdenv.hostPlatform.isx86_32) [
+  ++ lib.optionals enableJri [
     jdk_headless
   ];
 
@@ -58,8 +60,10 @@ stdenv.mkDerivation (finalAttrs: {
     boost
   ];
 
+  strictDeps = true;
+
   mesonFlags = [
-    (lib.mesonEnable "jni" (!stdenv.hostPlatform.isx86_32))
+    (lib.mesonEnable "jni" enableJri)
     (lib.mesonEnable "ladspa" true)
     (lib.mesonEnable "lv2" true)
     (lib.mesonEnable "vamp" true)
@@ -71,6 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     description = "High quality software library for audio time-stretching and pitch-shifting";
     homepage = "https://breakfastquay.com/rubberband/";
@@ -78,5 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     maintainers = [ lib.maintainers.jopejoe1 ];
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "rubberband" ];
   };
 })

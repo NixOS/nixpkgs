@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-rpm-spec";
-  version = "0.18.0";
+  version = "0.19.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bkircher";
     repo = "python-rpm-spec";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-k6hVgSF/07a2WvGN9GOokFSuyx5i+5owx1xQdLSQhwI=";
+    hash = "sha256-868CyENTD90ZjVLK2rtW9rylxjmCg24bCga29rbYPR8=";
   };
 
   build-system = [ flit-core ];

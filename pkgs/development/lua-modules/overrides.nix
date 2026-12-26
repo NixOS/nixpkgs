@@ -203,6 +203,12 @@ in
     ];
   };
 
+  fennel = prev.fennel.overrideAttrs (old: {
+    meta = (old.meta or { }) // {
+      mainProgram = "fennel";
+    };
+  });
+
   fzf-lua = prev.fzf-lua.overrideAttrs {
     # FIXME: https://github.com/NixOS/nixpkgs/issues/431458
     # fzf-lua throws `address already in use` on darwin
@@ -545,18 +551,18 @@ in
     '';
   };
 
+  lua-resty-http = prev.lua-resty-http.overrideAttrs (old: {
+    # https://github.com/ledgetech/lua-resty-http/issues/352
+    propagatedBuildInputs = old.propagatedBuildInputs ++ [
+      final.lua-resty-string
+    ];
+  });
+
   lua-resty-jwt = prev.lua-resty-jwt.overrideAttrs (old: {
     src = old.src.override {
       fetchSubmodules = true;
       hash = "sha256-71Y88ZvmvysgTmY19eogLO1xNaY0WMjhZ//r18dFPdw=";
     };
-  });
-
-  lua-resty-openidc = prev.lua-resty-openidc.overrideAttrs (old: {
-    postConfigure = (old.postConfigure or "") + ''
-      substituteInPlace "$rockspecFilename" \
-        --replace-fail 'lua-resty-session == 4.2.0-1' 'lua-resty-session >= 4.2.0, < 5.0'
-    '';
   });
 
   lua-resty-session = prev.lua-resty-session.overrideAttrs (old: {
@@ -1186,11 +1192,7 @@ in
     ];
   };
 
-  rustaceanvim = prev.rustaceanvim.overrideAttrs (old: {
-    postPatch = (old.postPatch or "") + ''
-      substituteInPlace spec/integration/lsp_spec.lua \
-        --replace-fail '#[cfg(target_os = "linux")]' '#[cfg(any(target_os = "linux", target_os = "macos"))]'
-    '';
+  rustaceanvim = prev.rustaceanvim.overrideAttrs {
     doCheck = lua.luaversion == "5.1";
     nativeCheckInputs = [
       final.nlua
@@ -1204,7 +1206,7 @@ in
     preCheck = ''
       LUA_PATH="${vimPlugins.nvim-dap}/lua/?.lua;${vimPlugins.nvim-dap}/lua/?/init.lua;$LUA_PATH"
     '';
-  });
+  };
 
   sofa = prev.sofa.overrideAttrs (old: {
     nativeBuildInputs = old.nativeBuildInputs ++ [

@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "parlay";
-  version = "0.11.0";
+  version = "0.11.1";
 
   src = fetchFromGitHub {
     owner = "snyk";
     repo = "parlay";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-bLukosGqyRnvQ4fwntE2lV7VbQNY5MDIfaX/WXBfTuA=";
+    hash = "sha256-JWhOjY90/L/tPHXvf5wrL1RfI3tsVd5GrlDZZqXDknA=";
   };
 
-  vendorHash = "sha256-X/cgNdsUG0Ics/DCk1HOdzez9Ewwm1odFL1EiyFv1Sw=";
+  vendorHash = "sha256-GRn4ZRbo1nRpZkFgu3vGbVXMnrvD1iF9fVheTGVLLBw=";
 
   passthru.updateScript = nix-update-script { };
 

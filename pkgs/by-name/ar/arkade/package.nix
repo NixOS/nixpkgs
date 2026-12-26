@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "arkade";
-  version = "0.11.116";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "alexellis";
     repo = "arkade";
     tag = finalAttrs.version;
-    hash = "sha256-59e30fzfO0mUr6gP27i0+KzA/rVy2DCFN6v7xW8pD0E=";
+    hash = "sha256-AZ5KHtPgtsWrP0SSjAANfIoj1LYklEEAgsT80FfNkyM=";
   };
 
   env.CGO_ENABLED = 0;
@@ -49,6 +49,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/arkade completion zsh) \
       --fish <($out/bin/arkade completion fish)
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/alexellis/arkade";

@@ -1,64 +1,54 @@
 {
-  stdenv,
   lib,
-  buildGoModule,
+  stdenv,
   buildPackages,
+  rustPlatform,
   fetchFromGitHub,
   installShellFiles,
+  pkg-config,
+  sqlite,
+  zstd,
   nix-update-script,
 }:
-let
-  version = "0.0.62";
-in
-buildGoModule {
 
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mcap-cli";
-
-  inherit version;
+  version = "0.4.0";
 
   src = fetchFromGitHub {
-    repo = "mcap";
     owner = "foxglove";
-    rev = "releases/mcap-cli/v${version}";
-    hash = "sha256-lVTL+pa+gTPQWj7+RmaJUIdfOlPhlGtHujBalR+GDsI=";
+    repo = "mcap";
+    tag = "releases/mcap-cli/v${finalAttrs.version}";
+    # The tests read .bag, .db3 and .mcap fixtures that are git-lfs objects
+    fetchLFS = true;
+    # build.rs embeds the commit hash that `git archive` substitutes for `$Format:%H$`.
+    postCheckout = ''
+      sed --in-place 's/\$Format:%H\$/'"$(git -C "$out" rev-parse HEAD)"'/' "$out/rust/cli/build.rs"
+    '';
+    hash = "sha256-1UM+sY24vTYTRhwivpsBj4WqoH/s+mobEWcIiU5yc1Q=";
   };
 
-  vendorHash = "sha256-Q1TjUlS7+fV2HBQk108c+o/9IRpDc9C8jzBk048Mkig=";
+  cargoHash = "sha256-Iun3xsMWrFb/xa1NXceOej0l9ErM+LxxoJRQfRkxsCA=";
+
+  # The repository root is a Cargo workspace of the `mcap` library and this CLI;
+  # build and test only the CLI member.
+  buildAndTestSubdir = "rust/cli";
+
+  __darwinAllowLocalNetworking = true;
 
   nativeBuildInputs = [
     installShellFiles
+    pkg-config
   ];
 
-  modRoot = "go/cli/mcap";
-
-  tags = [
-    "sqlite_omit_load_extension"
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    "netgo"
-    "osusergo"
+  buildInputs = [
+    sqlite
+    zstd
   ];
 
-  ldflags = [ "-X github.com/foxglove/mcap/go/cli/mcap/cmd.Version=${version}" ];
-
-  env = {
-    CGO_ENABLED = "1";
-    GOWORK = "off";
-  };
-
-  # copy the local versions of the workspace modules
-  postConfigure = ''
-    chmod -R u+w vendor
-    rm -rf vendor/github.com/foxglove/mcap/go/{mcap,ros}
-    cp -r ../../{mcap,ros} vendor/github.com/foxglove/mcap/go
-  '';
-
-  checkFlags = [
-    # requires git-lfs and network
-    # https://github.com/foxglove/mcap/issues/895
-    "-skip=TestCat|TestInfo|TestRequiresDuplicatedSchemasForIndexedMessages|TestPassesIndexedMessagesWithRepeatedSchemas|TestSortFile"
-  ];
-
+  # Completions come out of the built binary, so a cross build needs an emulator to
+  # run it. Guarding on emulatorAvailable rather than canExecute keeps all three
+  # shells installed when one exists, and skips them only when none does.
   postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
     let
       emulator = stdenv.hostPlatform.emulator buildPackages;
@@ -70,18 +60,24 @@ buildGoModule {
         --zsh <(${emulator} $out/bin/mcap completion zsh)
     ''
   );
-  passthru = {
-    updateScript = nix-update-script { };
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--use-github-releases"
+      "--version-regex"
+      "releases/mcap-cli/v(.*)"
+    ];
   };
 
   meta = {
     description = "MCAP CLI tool to inspect and fix MCAP files";
     homepage = "https://github.com/foxglove/mcap";
+    changelog = "https://github.com/foxglove/mcap/releases/tag/releases/mcap-cli/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       therishidesai
+      stfl
     ];
     mainProgram = "mcap";
   };
-
-}
+})

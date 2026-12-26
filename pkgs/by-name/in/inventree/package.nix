@@ -1,5 +1,6 @@
 {
   fetchFromGitHub,
+  fetchpatch,
   fetchYarnDeps,
   lib,
   nodejs,
@@ -15,12 +16,12 @@
 }:
 let
 
-  version = "1.5.6";
+  version = "1.7.6";
   src = fetchFromGitHub {
     owner = "inventree";
     repo = "inventree";
     tag = "${version}";
-    hash = "sha256-BF7vOp8Rxke+OlvzlVSQSrdsFc/87Ur9MWTKyVeU9FE=";
+    hash = "sha256-yTnsX+3HHfwi979uuYQsNvzCw8DZPwFIfYgsUa/ADEo=";
     postCheckout = ''
       git -C $out rev-parse HEAD > $out/commit_hash.txt
       git -C $out show -s --format=%cd --date=short HEAD > $out/commit_date.txt
@@ -40,7 +41,7 @@ let
 
       yarnOfflineCache = fetchYarnDeps {
         yarnLock = finalAttrs.src + "/yarn.lock";
-        hash = "sha256-iJfu2eo8anGDGoPDx68+LyFI6/bmaUms5kkiMpuEC+Y=";
+        hash = "sha256-4jNo6YxHXJhSNhsgTMbYNhMgnHFc0n7Pd7bXvTVpvEY=";
       };
 
       nativeBuildInputs = [
@@ -77,6 +78,29 @@ python3Packages.buildPythonApplication rec {
   pyproject = true;
   inherit version src;
 
+  patches = [
+    # Compatibility with django-allauth >= 65.21
+    # https://github.com/inventree/InvenTree/pull/13236
+    (fetchpatch {
+      name = "bump-allauth.patch";
+      url = "https://github.com/inventree/InvenTree/commit/6387ae95e13913fda595276974687b6d90cb728a.patch";
+      includes = [
+        "src/backend/InvenTree/InvenTree/middleware.py"
+        "src/backend/InvenTree/users/*"
+      ];
+      hash = "sha256-Qfxp1vfA9xBD4Cb6/Viroi+zwBOoxQh9xr+mtylOwOk=";
+    })
+  ];
+
+  # django-fsm-2 4.3.0 dropped the `transition` argument from `State.get_state()`
+  # https://github.com/django-commons/django-fsm-2/pull/136
+  postPatch = ''
+    substituteInPlace src/backend/InvenTree/generic/states/transition.py \
+      --replace-fail \
+        "def get_state(self, model, transition, result," \
+        "def get_state(self, model, result,"
+  '';
+
   dependencies =
     with python3Packages;
     [
@@ -91,6 +115,7 @@ python3Packages.buildPythonApplication rec {
       django-filter
       django-flags
       django-formtools
+      django-fsm-2
       django-ical
       django-import-export
       django-maintenance-mode
@@ -99,6 +124,7 @@ python3Packages.buildPythonApplication rec {
       django-mptt
       django-mailbox
       django-anymail
+      django-auditlog
       django-q2
       django-redis
       django-sesame
@@ -134,11 +160,13 @@ python3Packages.buildPythonApplication rec {
       pytz
       pyyaml
       rapidfuzz
+      scim2-models
       sentry-sdk
       structlog
       tablib
       tqdm
       tinycss2
+      typing-extensions
       weasyprint
       whitenoise
       pypdf
@@ -202,6 +230,12 @@ python3Packages.buildPythonApplication rec {
         "test_print_custom_template"
         # Unbounded recursion in pint overflows the C stack and segfaults the test worker
         "test_api_circular_unit"
+        # SCIM conformance checks added in scim2-tester 0.6 fail (upstream pins 0.5.2)
+        "test_suite"
+        # django-dbbackup >= 5.4.3 restores sqlite backups through the backup API,
+        # which refuses a connection with an open transaction, and the test runs
+        # inside the TestCase atomic block
+        "test_backup_command_e2e"
       ];
       skippedFuncScripts = map (funcName: ''
         grep -rlZ ${funcName} . | while IFS= read -r -d "" file; do
@@ -312,6 +346,7 @@ python3Packages.buildPythonApplication rec {
     pdfminer-six
     tblib
     pytest
+    scim2-tester
   ];
   passthru =
     let

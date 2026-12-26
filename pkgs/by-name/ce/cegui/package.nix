@@ -9,11 +9,12 @@
   expat,
   libiconv,
   unstableGitUpdater,
+  writeShellScript,
 }:
 
 stdenv.mkDerivation {
   pname = "cegui";
-  version = "0-unstable-2025-04-06";
+  version = "0.8.7-unstable-2025-04-06";
 
   src = fetchFromGitHub {
     owner = "paroj";
@@ -47,25 +48,25 @@ stdenv.mkDerivation {
   ]
   ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
     "-DCMAKE_OSX_ARCHITECTURES=${stdenv.hostPlatform.darwinArch}"
+    (lib.cmakeFeature "CEGUI_APPLE_DYLIB_INSTALL_PATH" "${placeholder "out"}/lib")
+    # the sample app bundle has symlinks to the build directory
+    (lib.cmakeBool "CEGUI_SAMPLES_ENABLED" false)
   ];
 
   passthru.updateScript = unstableGitUpdater {
     branch = "v0";
-    # The above branch is separate from the branch with the latest tags, so the updater doesn't pick them up
-    # This is what would be used to handle upstream's format, if it was able to see the tags
-    # tagConverter = writeShellScript "cegui-tag-converter.sh" ''
-    #   sed -e 's/^v//g' -e 's/-/./g'
-    # '';
-    hardcodeZeroVersion = true;
+    # v0-8-7 -> 0.8.7
+    tagConverter = writeShellScript "cegui-tag-converter.sh" ''
+      sed -e 's/^v//g' -e 's/-/./g'
+    '';
   };
 
   meta = {
-    # last successful hydra build on darwin was in 2025
-    broken = stdenv.hostPlatform.isDarwin;
     homepage = "https://github.com/paroj/cegui";
     description = "C++ Library for creating GUIs";
     mainProgram = "CEGUISampleFramework-0.9999";
     license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ iedame ];
     platforms = lib.platforms.unix;
   };
 }

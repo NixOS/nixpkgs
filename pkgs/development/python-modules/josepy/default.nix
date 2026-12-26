@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "josepy";
-  version = "2.2.0";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "certbot";
     repo = "josepy";
     tag = "v${version}";
-    hash = "sha256-3YzcXdzwf5elkEJeCn4wBb987HTrYM5tT2XfOQIpZ9Q=";
+    hash = "sha256-DHuBUOlJk8c/gp5sIvujpNBiHcCaCWr44RZKNDTQ8kg=";
   };
 
   build-system = [ poetry-core ];

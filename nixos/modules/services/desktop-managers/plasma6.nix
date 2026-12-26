@@ -248,6 +248,9 @@ in
     # Enable GTK applications to load SVG icons
     programs.gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
 
+    # Cache icon themes for better performance
+    gtk.iconCache.enable = true;
+
     fonts.packages = [
       cfg.notoPackage
       pkgs.hack-font

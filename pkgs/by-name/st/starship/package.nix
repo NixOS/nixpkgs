@@ -8,21 +8,25 @@
   gitMinimal,
   nixosTests,
   buildPackages,
+  bashInteractive,
   tzdata,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "starship";
-  version = "1.27.0";
+  version = "1.28.1";
 
   src = fetchFromGitHub {
     owner = "starship";
     repo = "starship";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Aq79POUoeKnG/gNG3rpmayhER61kiUCE8gsHGbvT66w=";
+    hash = "sha256-W4XTvZo9SfHh27HcFdyWoySlqjQLY305W6tLAHkcv+w=";
   };
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    bashInteractive
+  ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     writableTmpDirAsHomeHook
@@ -55,7 +59,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ''
   );
 
-  cargoHash = "sha256-m5UbV/9SpTpBga+PDaqwWi9k9W5BUZ+rz+t5dliJyjM=";
+  cargoHash = "sha256-70m+l9ZSwvQa3FRCaj9dB/bnFrzNLp0bGISw2wVJI+Q=";
 
   nativeCheckInputs = [
     gitMinimal

@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "twitch-tui";
-  version = "2.6.19";
+  version = "3.0.4";
 
   src = fetchFromGitHub {
     owner = "Xithrius";
     repo = "twitch-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hA66YcxbQem9ymOu3tGA4biKUCoJ2jKnUSK+9+0P2Eg=";
+    hash = "sha256-BlX9vTstfJmTJBQkQUkcXb3sht5qodv9d/sCTV+KW88=";
   };
 
-  cargoHash = "sha256-DMUE3sTJEz2AxUctnjm0CkvOqMeAw5urLPZkkHvf9A8=";
+  cargoHash = "sha256-fFCsTkHu2qbOIB1m9fS71/M+VcaDMPR2ie/T7oMf6uU=";
 
   nativeBuildInputs = [
     pkg-config
@@ -27,6 +27,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     openssl
   ];
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   passthru.updateScript = nix-update-script { };
 

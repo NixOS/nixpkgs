@@ -63,6 +63,7 @@ stdenv.mkDerivation rec {
     pipewire
   ];
 
+  doInstallCheck = true;
   installCheckPhase = ''
     $out/bin/kooha --help
   '';

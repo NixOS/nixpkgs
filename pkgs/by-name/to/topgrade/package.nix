@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "topgrade";
-  version = "17.15.0";
+  version = "18.0.0";
 
   src = fetchFromGitHub {
     owner = "topgrade-rs";
     repo = "topgrade";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fiLlwkQyEDut+TzQq+mibELTnkFcL6z65tBoDh6oBi0=";
+    hash = "sha256-Mgt4adhsbbMWtVCeB3DO843Hkwj8j1PK1j2MMJ5z+d0=";
   };
 
-  cargoHash = "sha256-R544XwD/BZ8RgvDbLIfJbeop62FNzQ84y6poAI8UdE4=";
+  cargoHash = "sha256-YftPxkmmAs5LsmUQ2PlO0ozQXpKBQSnnpwOVvBlwADg=";
 
   nativeBuildInputs = [
     installShellFiles

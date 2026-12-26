@@ -3,6 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
+  aws-lc,
   systemd,
   protobuf,
 }:
@@ -29,7 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
     protobuf
   ];
-  buildInputs = [ systemd ];
+  buildInputs = [
+    aws-lc
+    systemd
+  ];
 
   cargoBuildFlags = [
     "--package"

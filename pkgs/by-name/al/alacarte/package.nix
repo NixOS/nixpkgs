@@ -12,7 +12,7 @@
   gnome-menus,
   glib,
   gtk3,
-  docbook_xsl,
+  docbook-xsl-nons,
   nix-update-script,
 }:
 python3.pkgs.buildPythonApplication (finalAttrs: {
@@ -54,7 +54,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   # so we substitute it with the docbook.xsl in already in nixpkgs
   preConfigure = ''
     substituteInPlace man/Makefile.am \
-      --replace-fail "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" "${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+      --replace-fail "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" "${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl"
   '';
 
   passthru.updateScript = nix-update-script { };

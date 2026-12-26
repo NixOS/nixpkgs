@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://github.com/complexlogic/EasyAudioSync";
     license = lib.licenses.unlicense;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ matteopacini ];
     platforms = with lib.platforms; linux ++ darwin;
   };
 })

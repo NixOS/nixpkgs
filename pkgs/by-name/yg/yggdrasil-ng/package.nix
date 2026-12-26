@@ -5,16 +5,16 @@
 }:
 rustPlatform.buildRustPackage (oldAttrs: {
   pname = "yggdrasil-ng";
-  version = "0.3.2";
+  version = "0.3.3";
 
   src = fetchFromGitHub {
     owner = "Revertron";
     repo = "Yggdrasil-ng";
     tag = "v${oldAttrs.version}";
-    hash = "sha256-UAux898QNT+2EyU4oLJZjmPZmHvv81SyHhx24uV+UeA=";
+    hash = "sha256-F41lJeFzy4c4ZrDFK7Z8VvK2fPv9CRYSRTi/6sl/GPw=";
   };
 
-  cargoHash = "sha256-wcfMhqQXkHxqPXoZC6jWdtjpEcF/LHG9eOvckJFB6Ok=";
+  cargoHash = "sha256-4kNWYPqDUtq/XNzd6CbFmgbD76XPU8NTig9sBPvj5Lw=";
 
   __structuredAttrs = true;
 

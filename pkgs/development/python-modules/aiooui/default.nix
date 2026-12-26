@@ -4,34 +4,28 @@
   fetchFromGitHub,
   poetry-core,
   pytest-asyncio,
+  pytest-codspeed,
   pytest-cov-stub,
   pytestCheckHook,
 }:
 
 buildPythonPackage rec {
   pname = "aiooui";
-  version = "0.1.9";
+  version = "0.1.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Bluetooth-Devices";
     repo = "aiooui";
     tag = "v${version}";
-    hash = "sha256-tY8/hb3BpxzKM/IB7anfmqGcXK6FmiuoJVxqpFW1Maw=";
+    hash = "sha256-cHJlKexk20zWGSUbmj7ZEkHwhMWLtSzkOAgf9Y8w7Ng=";
   };
-
-  postPatch = ''
-    # Remove requirements and build part for the OUI data
-    substituteInPlace pyproject.toml \
-      --replace-fail 'script = "build_oui.py"' "" \
-      --replace-fail ", 'requests', 'aiohttp'" "" \
-      --replace-fail '"setuptools>=65.4.1", ' ""
-  '';
 
   build-system = [ poetry-core ];
 
   nativeCheckInputs = [
     pytest-asyncio
+    pytest-codspeed
     pytest-cov-stub
     pytestCheckHook
   ];

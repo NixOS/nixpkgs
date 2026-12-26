@@ -6,12 +6,12 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "bbot";
-  version = "3.0.2";
+  version = "3.1.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-kr1nKzBtUA2LJHh+43UP8DF6NHtmMish2uQyOvzxHEU=";
+    hash = "sha256-YVQbEsBiLbKAI9d3ebXAmROd0aJQBsZGkxk2MX+qW1E=";
   };
 
   pythonRelaxDeps = [

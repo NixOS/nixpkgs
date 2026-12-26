@@ -10,10 +10,10 @@
 }:
 
 let
-  version = "2.10.0";
-  srcHash = "sha256-BE8uDHDMaOOEFOb6UEIH8L5uzVKn/Eybf2fynLkD2Pc=";
-  vendorHash = "sha256-l/4P92/8tpBuQodAw6aHpGpm1sm/t0a605CUyVRdxKY=";
-  manifestsHash = "sha256-61BEm2D20+Ssczu72Wle80+5ZitHqRBnQshS8Ia+7Bg=";
+  version = "2.10.2";
+  srcHash = "sha256-yz+xrJcAlmh7AmIcykGFMnRt1Aunj5+7pZLuAqMirPE=";
+  vendorHash = "sha256-fmh1iUdDWU+HrmEjfvM9ElFiW8x+5UIdikqytK1ZTEo=";
+  manifestsHash = "sha256-rs4c04kZcAVdDmjbHxFO1d39iwHLfQv+Epr69HRfkd8=";
 
   manifests = fetchzip {
     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";

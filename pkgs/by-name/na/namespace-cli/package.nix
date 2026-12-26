@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "namespace-cli";
-  version = "0.0.595";
+  version = "0.0.602";
 
   src = fetchFromGitHub {
     owner = "namespacelabs";
     repo = "foundation";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kWlLO6IaM+QUcmXp4VO0pb41eiMmrkaEShoriCddQKY=";
+    hash = "sha256-HfLdGs6pAsaTuWUEWvsct5j2cKzCiXUdSAcfX5ukNBk=";
   };
 
-  vendorHash = "sha256-GDQtz2x5mQpsPbAPmFz4LXWhcrNjTeF85I7v+jDxpTY=";
+  vendorHash = "sha256-5dWuuF8gyjs5DMGqtZriozC4rDgrub4zN4cHVQ8HxkY=";
 
   subPackages = [
     "cmd/nsc"

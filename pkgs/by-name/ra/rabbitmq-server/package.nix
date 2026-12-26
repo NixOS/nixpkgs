@@ -9,7 +9,7 @@
   git,
   xmlto,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   zip,
   unzip,
   rsync,
@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     unzip
     xmlto
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     zip
     rsync
     python3

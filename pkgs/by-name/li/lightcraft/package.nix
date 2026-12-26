@@ -34,7 +34,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lightcraft";
-  version = "0.21.1";
+  version = "0.22.0";
 
   __structuredAttrs = true;
 
@@ -42,10 +42,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "lightcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2iqJCmah1bEVCxQ1VeiPWuhuHcR6U6gj6BYYUu4EcsY=";
+    hash = "sha256-EKbSyyRlafkuAh2SUV91ig26sazj9ymUM5huyELT45c=";
   };
 
-  cargoHash = "sha256-TU5eFCjfZrpUTn9r/z5EOG5axvVMz5drG8be1GHjTMI=";
+  cargoHash = "sha256-0VAJdRwrIEl5gF0jEaNfz9A9wJwMXql2odjP/o5tYLw=";
 
   cargoBuildFlags = [
     "--package=lightcraft"
@@ -72,9 +72,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   # Unused egui fork patches break cargo --offline.
-  # Until https://github.com/storytold/craft-libs/issues/492: startup update UI does not work on NixOS.
   postPatch = ''
     sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider) = /d' Cargo.toml
+
+    # No upstream opt-out yet: https://github.com/storytold/craft-libs/issues/492
     substituteInPlace apps/lightcraft/src/main.rs \
       --replace-fail 'app.set_startup_update_check(true);' 'app.set_startup_update_check(false);'
   '';

@@ -4,7 +4,7 @@
   fetchFromGitHub,
   hatchling,
   base58,
-  bitstring,
+  bitstring_4,
   coincurve,
   cryptography,
   pysocks,
@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "pyln-proto";
-  version = "26.06.9";
+  version = "26.06.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ElementsProject";
     repo = "lightning";
     tag = "v${version}";
-    hash = "sha256-RhCe8m0/1ge0r6pNa3oQENg2wu8UvRtERqX5QJsHQjo=";
+    hash = "sha256-NMy7nr2xfP7JX2QY/zYvnxWQYtyhcb2uvqGljyTgYjM=";
   };
 
   postUnpack = ''
@@ -40,7 +40,10 @@ buildPythonPackage rec {
 
   dependencies = [
     base58
-    bitstring
+    # Uses bitstring.ConstBitStream, which was removed in bitstring 5.
+    # Upstream pins bitstring 4.4.0 in uv.lock; switch back to bitstring
+    # once pyln-proto supports bitstring 5.
+    bitstring_4
     coincurve
     cryptography
     pysocks

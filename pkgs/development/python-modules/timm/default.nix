@@ -23,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "timm";
-  version = "1.0.31";
+  version = "1.0.32";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "pytorch-image-models";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dbBgwtD4uHxVULKtuWqiX3WQRjPg4gxGfths4tUXZLw=";
+    hash = "sha256-EneVMWgKiDkZdr17owlzTiNxp312HfhXRdIgTKyGHUQ=";
   };
 
   postPatch =

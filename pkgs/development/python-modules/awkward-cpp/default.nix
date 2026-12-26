@@ -17,13 +17,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "awkward-cpp";
-  version = "57";
+  version = "60";
   pyproject = true;
 
   src = fetchPypi {
     pname = "awkward_cpp";
     inherit (finalAttrs) version;
-    hash = "sha256-3y//WE1yuZQttutwD6JP6Ji8ZeNp7svNNbz4EmmqQdI=";
+    hash = "sha256-Vz4OA3I6xF2YOIUDgVHaaEa0rimDHdYWXa1yqrlKXa8=";
   };
 
   build-system = [

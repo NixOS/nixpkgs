@@ -10,14 +10,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "fastflix";
-  version = "6.3.2";
+  version = "6.3.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cdgriffith";
     repo = "FastFlix";
     tag = finalAttrs.version;
-    hash = "sha256-VzqkuTc2Q8WwpvkttDo2u8Q7kpCGbjz7pNzjrr6Bny4=";
+    hash = "sha256-IlU+CHJ0/oxeqNeFKO6j5MXn/Q+XKKFzo5U4MJ6o7OA=";
   };
 
   nativeBuildInputs = [

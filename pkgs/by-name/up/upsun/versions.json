@@ -1,19 +1,19 @@
 {
-  "version": "5.16.0",
+  "version": "5.19.1",
   "darwin-amd64": {
-    "hash": "sha256-7RemoMLCYhw5mkidGof34qkEstYON+ZUblJNNZhC6ec=",
-    "url": "https://github.com/upsun/cli/releases/download/v5.16.0/upsun_5.16.0_darwin_all.tar.gz"
+    "hash": "sha256-0AMeJ6g0Gsd2soiwNCKHvQZi8NxtRDc50i01Lv2+MwQ=",
+    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_darwin_all.tar.gz"
   },
   "darwin-arm64": {
-    "hash": "sha256-7RemoMLCYhw5mkidGof34qkEstYON+ZUblJNNZhC6ec=",
-    "url": "https://github.com/upsun/cli/releases/download/v5.16.0/upsun_5.16.0_darwin_all.tar.gz"
+    "hash": "sha256-0AMeJ6g0Gsd2soiwNCKHvQZi8NxtRDc50i01Lv2+MwQ=",
+    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_darwin_all.tar.gz"
   },
   "linux-amd64": {
-    "hash": "sha256-YOQ2Io0aNZbLmyiRsjxjwTKuLtlcs0RJHk2ZRihqzOc=",
-    "url": "https://github.com/upsun/cli/releases/download/v5.16.0/upsun_5.16.0_linux_amd64.tar.gz"
+    "hash": "sha256-dkVyQtzIa2/ecBEqcD5ANrWAGZSMw8s4EC8hWkxNRck=",
+    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_linux_amd64.tar.gz"
   },
   "linux-arm64": {
-    "hash": "sha256-QQ1idK20WeOGdTz8cD1f8/elA3SN9UJJHnzwjw7Dpws=",
-    "url": "https://github.com/upsun/cli/releases/download/v5.16.0/upsun_5.16.0_linux_arm64.tar.gz"
+    "hash": "sha256-jQsmW2lnYlSYJoRNP8jAeqOOhfUrNpeBKu1wwTpwuyc=",
+    "url": "https://github.com/upsun/cli/releases/download/v5.19.1/upsun_5.19.1_linux_arm64.tar.gz"
   }
 }

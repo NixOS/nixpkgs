@@ -12,14 +12,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "symfony-cli";
-  version = "5.22.2";
+  version = "5.23.0";
   vendorHash = "sha256-YFcv+lmD8TZUsN2zYK1usfuLVqzGYdsJ+ScDRcpSORs=";
 
   src = fetchFromGitHub {
     owner = "symfony-cli";
     repo = "symfony-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UXYZmm+Sgait6fYS3zthViLq8mXYb9OAbcx41us9LTw=";
+    hash = "sha256-FettFb7/xJHtS/FsHGp6DoVi9topar8Q7YA2BYlAAuo=";
     leaveDotGit = true;
     postFetch = ''
       git --git-dir $out/.git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE
@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X main.buildDate=$(cat SOURCE_DATE)"
+    ldflags+=("-X main.buildDate=$(cat SOURCE_DATE)")
   '';
 
   buildInputs = [ makeBinaryWrapper ];
@@ -66,6 +66,8 @@ buildGoModule (finalAttrs: {
       command = "symfony version --no-ansi";
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/symfony-cli/symfony-cli/releases/tag/v${finalAttrs.version}";

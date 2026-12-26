@@ -180,8 +180,9 @@ let
   ];
 
   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-    inherit pname meta;
-    version = "157.0.8103.78";
+    inherit pname;
+    meta = meta // mkCpeParts finalAttrs.version;
+    version = "159.0.8154.112";
 
     src =
       let
@@ -196,8 +197,8 @@ let
         url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_${debArch}.deb";
         hash =
           {
-            amd64 = "sha256-TXQGNrXJb2h3mGAsWq1qWicPRN0C5I2wY4rneqSGexs=";
-            arm64 = "sha256-a+CPtilocDmsfOlm8nwsWi39HcFwe1SbNS3jNbPobdI=";
+            amd64 = "sha256-QRRc0de0Wh5hOMtd1Xrzzq3VAGk8ARY4yb78i+jO3oQ=";
+            arm64 = "sha256-Uy7becNHQvLBpHRYGsUZwLy5+gqUKOaapYEzTlJkbVs=";
           }
           .${debArch};
       };
@@ -309,12 +310,13 @@ let
   });
 
   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-    inherit pname meta;
-    version = "157.0.8103.79";
+    inherit pname;
+    meta = meta // mkCpeParts finalAttrs.version;
+    version = "159.0.8154.113";
 
     src = fetchurl {
-      url = "https://dl.google.com/release2/chrome/adnzqttux77ny5bapr5n3fiap5cq_157.0.8103.79/GoogleChrome-157.0.8103.79.dmg";
-      hash = "sha256-7tFSLYya1ehrUedt8Br0UcfCSAzbDQCph5TlRvkkikY=";
+      url = "https://dl.google.com/release2/chrome/khtsgx7k5hrysnek3qemxf6x4a_159.0.8154.113/GoogleChrome-159.0.8154.113.dmg";
+      hash = "sha256-pLMwJAXPcqKyE6h4UGETu8v2sxeFwTNmIrErl+j2M3w=";
     };
 
     dontPatch = true;
@@ -368,6 +370,16 @@ let
     ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     mainProgram = "google-chrome-stable";
+    mainDarwinApp = "Google Chrome.app";
+  };
+
+  mkCpeParts = version: {
+    identifiers.cpeParts = {
+      vendor = "google";
+      product = "chrome";
+      update = "*";
+      inherit version;
+    };
   };
 in
 if stdenvNoCC.hostPlatform.isDarwin then

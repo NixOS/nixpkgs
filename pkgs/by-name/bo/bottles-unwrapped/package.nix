@@ -39,13 +39,13 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "bottles-unwrapped";
-  version = "67.6";
+  version = "67.12";
 
   src = fetchFromGitHub {
     owner = "bottlesdevs";
     repo = "bottles";
     tag = finalAttrs.version;
-    hash = "sha256-omRbaEiaLiLzpL8XHCUWn+ST0HVXyHt70cD2PS4k77k=";
+    hash = "sha256-ypI5SRZW6Vh7Ck+bC2iDbvf0KtxOaF0ThJArnUpIe50=";
   };
 
   patches = [

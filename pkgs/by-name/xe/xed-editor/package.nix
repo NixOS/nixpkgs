@@ -23,13 +23,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xed-editor";
-  version = "3.9.1";
+  version = "3.9.5";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "xed";
     rev = finalAttrs.version;
-    hash = "sha256-LaGTDOEaecckwdfXokiOOCkqMJQO8LFZtfAqKZnOlxU=";
+    hash = "sha256-X1IfG8xXVRyigcp4cCcBjvHBOdjhBqn7X9PxuYxqnM4=";
   };
 
   patches = [

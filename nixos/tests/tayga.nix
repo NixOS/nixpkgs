@@ -116,7 +116,6 @@
       services.tayga = {
         enable = true;
         ipv4 = {
-          address = "192.0.2.0";
           router = {
             address = "192.0.2.1";
           };
@@ -126,7 +125,6 @@
           };
         };
         ipv6 = {
-          address = "2001:db8::1";
           router = {
             address = "64:ff9b::1";
           };
@@ -135,16 +133,20 @@
             prefixLength = 96;
           };
         };
-        mappings = {
-          "192.0.2.42" = "2001:db8::2";
+        settings = {
+          ipv4-addr = "192.0.2.0";
+          ipv6-addr = "2001:db8::1";
+          map = {
+            "192.0.2.42" = "2001:db8::2";
+          };
+          log = [
+            "drop"
+            "reject"
+            "icmp"
+            "self"
+          ];
+          wkpf-strict = false;
         };
-        log = [
-          "drop"
-          "reject"
-          "icmp"
-          "self"
-        ];
-        wkpfStrict = false;
       };
       environment.systemPackages = [ pkgs.tcpdump ];
     };
@@ -189,7 +191,6 @@
       services.tayga = {
         enable = true;
         ipv4 = {
-          address = "192.0.2.0";
           router = {
             address = "192.0.2.1";
           };
@@ -199,7 +200,6 @@
           };
         };
         ipv6 = {
-          address = "2001:db8::1";
           router = {
             address = "64:ff9b::1";
           };
@@ -208,16 +208,20 @@
             prefixLength = 96;
           };
         };
-        mappings = {
-          "192.0.2.42" = "2001:db8::2";
+        settings = {
+          ipv4-addr = "192.0.2.0";
+          ipv6-addr = "2001:db8::1";
+          map = {
+            "192.0.2.42" = "2001:db8::2";
+          };
+          log = [
+            "drop"
+            "reject"
+            "icmp"
+            "self"
+          ];
+          wkpf-strict = false;
         };
-        log = [
-          "drop"
-          "reject"
-          "icmp"
-          "self"
-        ];
-        wkpfStrict = false;
       };
       environment.systemPackages = [ pkgs.tcpdump ];
     };
@@ -276,6 +280,12 @@
 
       with subtest("Wait for tayga"):
         router.wait_for_unit("tayga.service")
+
+      with subtest("The tun device is owned by the tayga-tun group"):
+        # Linux >= 7.3.3 requires CAP_NET_ADMIN to attach to an ownerless
+        # tun device, which tayga does not have.
+        out = router.succeed("ip -details link show nat64")
+        assert "group tayga-tun" in out, out
 
       with subtest("Test ICMP server -> client"):
         server.wait_until_succeeds("ping -c 3 192.0.2.42 >&2")

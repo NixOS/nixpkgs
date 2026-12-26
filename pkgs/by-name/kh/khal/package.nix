@@ -96,5 +96,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     changelog = "https://github.com/pimutils/khal/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ antonmosich ];
+    mainProgram = "khal";
   };
 })

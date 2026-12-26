@@ -1,14 +1,7 @@
 {
   lib,
-  rustc,
   rustPlatform,
   fetchFromGitHub,
-  pkg-config,
-  rustup,
-  openssl,
-  stdenv,
-  makeWrapper,
-  nix-update-script,
   cargo-hack,
 }:
 
@@ -25,7 +18,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # Upstream doesn't include the lockfile so we need to add it back
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   cargoLock = {

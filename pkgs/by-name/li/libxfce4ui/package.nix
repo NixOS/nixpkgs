@@ -27,7 +27,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libxfce4ui";
-  version = "4.20.2";
+  version = "4.20.3";
 
   outputs = [
     "out"
@@ -39,8 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "xfce";
     repo = "libxfce4ui";
     tag = "libxfce4ui-${finalAttrs.version}";
-    hash = "sha256-NsTrJ2271v8vMMyiEef+4Rs0KBOkSkKPjfoJdgQU0ds=";
+    hash = "sha256-v4/NrgF3V8+UQc3ZlyZxF9wBOMaTCoi5w8kWrFQhXiM=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     gettext
@@ -62,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
     libgudev
     libstartup_notification
     xfconf
+  ]
+  ++ lib.optionals withIntrospection [
+    vala # For vapigen.pc and share/vala/Makefile.vapigen
   ];
 
   propagatedBuildInputs = [

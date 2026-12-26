@@ -10,17 +10,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sampo";
-  version = "0.24.0";
+  version = "0.27.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bruits";
     repo = "sampo";
     tag = "cargo-sampo-v${finalAttrs.version}";
-    hash = "sha256-Fg5/TDZsVFKabiASWm9Q70Ea8iVFNpniw2Ey82E3RtM=";
+    hash = "sha256-yj+7sCp3t/zolmd9bZjDppAexpaANYnO95XrzsMXUWs=";
   };
 
-  cargoHash = "sha256-mWF4myPRJlzhqgw/NXLx6zFTGckufUOSN/jb6D3frFI=";
+  cargoHash = "sha256-GqEXl/TWNWr7x91xvppYeYpVHXcPNWAUzcoxRLzczv8=";
 
   nativeBuildInputs = [ pkg-config ];
 

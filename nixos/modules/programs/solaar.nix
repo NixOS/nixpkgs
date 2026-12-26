@@ -68,7 +68,7 @@ in
       description = "Solaar, the open source driver for Logitech devices";
       wantedBy = [ "graphical-session.target" ];
       partOf = [ "graphical-session.target" ];
-      after = [ "dbus.service" ];
+      after = [ "graphical-session.target" ];
       serviceConfig = {
         Type = "simple";
         ExecStart = lib.escapeShellArgs (

@@ -17,25 +17,28 @@
   pkg-config,
   rustc,
   sqlite,
+  sysprof,
+  alsa-lib,
+  libglvnd,
   wrapGAppsHook4,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rufin";
-  version = "0.17.1";
+  version = "0.23.0";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
-    owner = "screwys";
-    repo = "Rufin";
+    owner = "rufin-app";
+    repo = "rufin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ew0KiMZDLQJ+A7+dZFuAT6kS4tSSs2TPVkR8hKk++xs=";
+    hash = "sha256-XjSBPQIuCeOIj6ReW0cu3OUrs/t++9wB82ZbgKAtn94=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-LmJd70im2kZyAi8SUicqx2PfSHaZJyXYPrH7kXrLOos=";
+    hash = "sha256-7GucI0ykeEpYeXsHaPgi+gbnsnDDxAevfV6cTo5qDbY=";
   };
 
   strictDeps = true;
@@ -53,11 +56,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     aws-lc
+    alsa-lib
     glib
     glib-networking
     gtk4
     libadwaita
+    libglvnd
     sqlite
+    sysprof
   ]
   ++ (with gst_all_1; [
     gstreamer
@@ -78,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postInstall = ''
-    substituteInPlace "$out/share/applications/io.github.screwys.Rufin.desktop" \
+    substituteInPlace "$out/share/applications/app.rufin.rufin.desktop" \
       --replace-fail "Exec=rufin" "Exec=$out/bin/rufin"
   '';
 
@@ -91,8 +97,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Native music player for Jellyfin, Navidrome/OpenSubsonic, Plex, and Emby servers;  local folders,  WebDAV including a direct Nextcloud browser login path, Samba and NAS shares";
-    homepage = "https://github.com/screwys/Rufin";
-    changelog = "https://github.com/screwys/Rufin/releases/tag/v${finalAttrs.version}";
+    homepage = "https://github.com/rufin-app/rufin";
+    changelog = "https://github.com/rufin-app/rufin/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
       screwys

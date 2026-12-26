@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rosbags";
-  version = "0.11.9";
+  version = "0.11.11";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "ternaris";
     repo = "rosbags";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EPRmlAm44TVAcYTGzKob5GsxjMNJQ4RA9XY65c3Lbeo=";
+    hash = "sha256-c1xQRWVewh7ZUGpJHNmP5PWUylHOzOtZM2xVs2Q5V4k=";
   };
 
   build-system = [

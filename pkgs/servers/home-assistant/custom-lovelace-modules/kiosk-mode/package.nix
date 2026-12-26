@@ -4,28 +4,28 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_10,
+  pnpm_12,
   nodejs,
 }:
 let
-  pnpm = pnpm_10;
+  pnpm = pnpm_12;
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kiosk-mode";
-  version = "15.0.0";
+  version = "16.1.0";
 
   src = fetchFromGitHub {
     owner = "nemesisre";
     repo = "kiosk-mode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pEOtM/zScNkS5day3/+NLnlDKBz/wclQFn1BgFLjzfw=";
+    hash = "sha256-vqnP5Ts1Ya+dsElXG9urSI9El1B1SDzA7YfgcSvtqhY=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    fetcherVersion = 3;
-    hash = "sha256-uqYPEFOyjTiswG8jJeB4zm72SxF+slQOutCTcwNCCxw=";
+    fetcherVersion = 5;
+    hash = "sha256-GrpPz1yLHk6P8yGIZ9MglPhC/kQfyUsyQ/6wzy6kyog=";
   };
 
   nativeBuildInputs = [

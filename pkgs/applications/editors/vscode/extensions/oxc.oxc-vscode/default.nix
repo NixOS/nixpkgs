@@ -10,8 +10,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     publisher = "oxc";
     name = "oxc-vscode";
-    version = "1.64.1";
-    hash = "sha256-ce6NoAotTF1u5vFzh8Slmzg6PIZcgAPrMc6IsH7MhdA=";
+    version = "1.64.2";
+    hash = "sha256-obMyEjv3Xyv2c1BR1b9O7eyNZ84MxlL+rB7kw2dJNk0=";
   };
 
   nativeBuildInputs = [

@@ -150,6 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
       "-DWITH_ZLIB=system"
       "-DWITH_PROTOBUF=system"
       "-DHAVE_PYTHON=1"
+      "-DUSE_LD_GOLD=OFF"
     )
   '';
 

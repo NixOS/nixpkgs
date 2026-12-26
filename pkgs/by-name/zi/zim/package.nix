@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   fetchurl,
   python3Packages,
   gtk3,
@@ -37,6 +36,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   build-system = with python3Packages; [ setuptools ];
+
+  # Avoid initializing AppKit/Quartz when importing Gtk in sandbox
+  env.GDK_BACKEND = "broadway";
 
   dependencies = with python3Packages; [
     pyxdg
@@ -90,6 +92,5 @@ python3Packages.buildPythonApplication (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [ pSub ];
     mainProgram = "zim";
-    broken = stdenv.hostPlatform.isDarwin; # https://github.com/NixOS/nixpkgs/pull/52658#issuecomment-449565790
   };
 })

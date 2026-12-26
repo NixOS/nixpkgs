@@ -20,7 +20,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "omniroute";
-  version = "3.8.53";
+  version = "3.8.55";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
     owner = "cheaper-inference";
     repo = "OmniRoute";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+ImTZzi10hvj02qTWlO9J0XF6Y95JHUSFUHv/wdCddQ=";
+    hash = "sha256-ULyE2q7+6APWARF1CQC5l96l+NwVx0P7mAKI69cR4j0=";
   };
 
   patches = [
@@ -42,13 +42,15 @@ buildNpmPackage (finalAttrs: {
   ];
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-+0Fo13X8JzFLS+KZNl3Gs2yEFsq6jXTKSu2XxO3F93M=";
+  npmDepsHash = "sha256-uJKnbCggiV2EJHNdFLZfVTtlglfmThgSAD/JrmZghBU=";
 
   env = {
     # Prevent onnxruntime-node to download GPU support files
     ONNXRUNTIME_NODE_INSTALL = "skip";
     # See the @swc/core patch above
     SWC_NATIVE_BINDING_CACHE_SKIP_SECURITY_CHECK = "1";
+    # Reduce required RAM during build
+    OMNIROUTE_USE_TURBOPACK = "0";
   };
 
   # Prevent bun trying to download binaries
@@ -110,7 +112,7 @@ buildNpmPackage (finalAttrs: {
   meta = {
     description = "AI gateway supporting 300+ providers";
     homepage = "https://omniroute.online/";
-    changelog = "https://github.com/diegosouzapw/OmniRoute/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/cheaper-inference/OmniRoute/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ mynacol ];
     mainProgram = "omniroute";

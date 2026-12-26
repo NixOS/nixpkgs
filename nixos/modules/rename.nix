@@ -80,6 +80,10 @@ in
     ] "The corresponding package was removed from nixpkgs.")
     (mkRemovedOptionModule [
       "programs"
+      "clash-verge"
+    ] "The corresponding package was removed from nixpkgs.")
+    (mkRemovedOptionModule [
+      "programs"
       "ecryptfs"
     ] "The corresponding package was removed from nixpkgs.")
     (mkRemovedOptionModule [
@@ -203,6 +207,10 @@ in
     (mkRemovedOptionModule [ "services" "crowd" ]
       "Atlassian software has been removed, as support for the Atlassian Server products ended in February 2024 and there was insufficient interest in maintaining the Atlassian Data Center replacements"
     )
+    (mkRemovedOptionModule [
+      "services"
+      "db-rest"
+    ] "The corresponding package was removed from nixpkgs.") # Added 2026-11-28
     (mkRemovedOptionModule [
       "services"
       "dd-agent"
@@ -340,6 +348,10 @@ in
     (mkRemovedOptionModule [ "services" "nixseparatedebuginfod" ]
       "Use `services.nixseparatedebuginfod2.enable = true;` instead. If you only use the official binary cache, no additional configuration should be needed."
     )
+    (mkRemovedOptionModule [ "services" "ocis" ] ''
+      The ownCloud Infinite Scale module has been removed because the OCIS
+      package is outdated and no longer maintained in Nixpkgs.
+    '')
     (mkRemovedOptionModule [ "services" "pantheon" "files" ] ''
       This module was removed, please add pkgs.pantheon.elementary-files to environment.systemPackages directly.
     '')
@@ -422,6 +434,10 @@ in
     (mkRemovedOptionModule [
       "services"
       "winstone"
+    ] "The corresponding package was removed from nixpkgs.")
+    (mkRemovedOptionModule [
+      "services"
+      "wg-access-server"
     ] "The corresponding package was removed from nixpkgs.")
     (mkRemovedOptionModule [ "services" "xserver" "displayManager" "auto" ] ''
       The services.xserver.displayManager.auto module has been removed
@@ -558,9 +574,6 @@ in
       Consider migrating or switching to Incus, or remove from your configuration.
       https://linuxcontainers.org/incus/docs/main/howto/server_migrate_lxd/
     '')
-    (mkRemovedOptionModule [ "services" "filesender" ] ''
-      services.filesender has been removed since it depends on simplesamlphp which was severely unmaintained.
-    '')
     (mkRemovedOptionModule [ "services" "pghero" ] ''
       services.pghero has been removed because the (unmaintained) package was removed from Nixpkgs.
     '')
@@ -611,6 +624,12 @@ in
     (mkRemovedOptionModule [ "services" "scx" ] "Please migrate to services.scx-loader instead.")
     (mkRemovedOptionModule [ "services" "nixops-dns" ] ''
       services.nixops-dns has been removed together with pkgs.nixops-dns.
+    '')
+    (mkRemovedOptionModule [ "services" "sharkey" ] ''
+      services.sharkey has been removed together with pkgs.sharkey.
+    '')
+    (mkRemovedOptionModule [ "boot" "loader" "refind" ] ''
+      boot.loader.refind has been removed together with pkgs.refind because rEFInd was unmaintained.
     '')
     # Do NOT add any option renames here, see top of the file
   ];

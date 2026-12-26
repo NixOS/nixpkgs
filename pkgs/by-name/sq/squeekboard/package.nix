@@ -43,6 +43,10 @@ stdenv.mkDerivation rec {
       url = "https://gitlab.gnome.org/World/Phosh/squeekboard/-/commit/82c754a92807ffa851defd59dea99bee652a2b2b.patch";
       hash = "sha256-JmAWpNRkLL08LiDTHHV7le9mrzzBqipDaEhgq772m+M=";
     })
+    (fetchpatch {
+      url = "https://gitlab.gnome.org/World/Phosh/squeekboard/-/commit/b2904f20c036aab778c789a7465095642545d606.patch";
+      hash = "sha256-P77c7IRrUsFSpwLg0MF+WN/Od4X08UuZ2y2lvcTRwtQ=";
+    })
   ];
 
   cargoDeps = rustPlatform.fetchCargoVendor {

@@ -10,22 +10,19 @@
 }:
 
 buildGo127Module (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "entire";
-  version = "0.13.3";
+  version = "0.13.6";
 
   src = fetchFromGitHub {
     owner = "entireio";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qksbXW6//oIsQ5/79BkLv79CGrcfbR/T3gZWbt1uGYk=";
+    hash = "sha256-YISMBcYgKR1AKDUbvSgDPlUz6yJYnSoApS16NdI9PrQ=";
   };
 
-  vendorHash = "sha256-/0dek0VPV2GOC8uGrFXJPFSm+T5eWNr91WaVZOQHl+U=";
-
-  postPatch = ''
-    # Remove when Go in Nixpkgs is updated to 1.27.4.
-    substituteInPlace go.mod --replace-fail 'go 1.27.4' 'go 1.27.3'
-  '';
+  vendorHash = "sha256-cN2Qr6SMR6eUlF108QKQyf7KMMRcxDJSFwATSj9iMUo=";
 
   subPackages = [
     "cmd/entire"

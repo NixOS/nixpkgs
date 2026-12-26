@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mcelog";
-  version = "213";
+  version = "214";
 
   src = fetchFromGitHub {
     owner = "andikleen";
     repo = "mcelog";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-T+14d/93AKZs0a5VQLrj2xdXzuzTnA5LxlFtbXTnuhY=";
+    hash = "sha256-sInMllqiW1o1RpCOWKFE9tBvVGxakVSSk7P+bIZkdmQ=";
   };
 
   postPatch = ''

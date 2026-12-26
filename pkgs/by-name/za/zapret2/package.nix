@@ -21,7 +21,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zapret2";
-  version = "1.0.7";
+  version = "1.0.9";
 
   outputs = [
     "out"
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "bol-van";
     repo = "zapret2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/zyxOmbpEsUJQ5u2JDCrBnK/zaP+DRgxorN1Yq+WeV0=";
+    hash = "sha256-OpaseykaTLx+HAHWnqVfJH9NHy2dQkzmQG/KP6bh8a4=";
     leaveDotGit = true;
     postFetch = ''
       cd "$out"

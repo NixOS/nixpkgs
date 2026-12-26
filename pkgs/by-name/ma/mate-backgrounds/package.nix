@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-backgrounds";
+    url = "https://github.com/mate-desktop/mate-backgrounds";
     odd-unstable = true;
     rev-prefix = "v";
   };

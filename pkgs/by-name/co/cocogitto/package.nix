@@ -1,6 +1,6 @@
 {
   lib,
-  libz,
+  zlib,
   pkg-config,
   rustPlatform,
   fetchFromGitHub,
@@ -35,13 +35,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     libgit2
-    libz
+    zlib
   ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd cog \
       --bash <($out/bin/cog generate-completions bash) \
       --fish <($out/bin/cog generate-completions fish) \
+      --nushell <($out/bin/cog generate-completions nu) \
       --zsh  <($out/bin/cog generate-completions zsh)
   '';
 

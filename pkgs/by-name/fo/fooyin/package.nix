@@ -40,13 +40,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fooyin";
-  version = "0.15.0";
+  version = "0.16.2";
 
   src = fetchFromGitHub {
     owner = "fooyin";
     repo = "fooyin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WOL3ZjJAN4JUthHN3rUj1GXr0jazz+4zeeIGOc3wzLA=";
+    hash = "sha256-NTVNtHVqIBRoC/sLtiQORj1OHTxbJ03mAizErQljqrs=";
   };
 
   __structuredAttrs = true;

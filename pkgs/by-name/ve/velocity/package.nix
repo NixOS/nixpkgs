@@ -32,13 +32,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "velocity";
-  version = "4.3.2-unstable-2026-11-03";
+  version = "4.3.2-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "PaperMC";
     repo = "Velocity";
-    rev = "c80f44fbaa598538414d63f0f89795a47e3c10eb";
-    hash = "sha256-mW0nnv65JNTMAtXgGTseZufpMlrw+MtNb6PTNlUtTes=";
+    rev = "189dc72805e269f273874385225d86bdf06b0724";
+    hash = "sha256-JY3N0S0Kwqv8NeQoAPCzg/uMz6qbFW4Ye+k/hBXkgd8=";
   };
 
   nativeBuildInputs = [

@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sail";
-  version = "0.7.3";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "lakehq";
     repo = "sail";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aYxFA0fUJONk6SB8dIlxVqPK3rd1YW6JMYcNseqI4Kg=";
+    hash = "sha256-Sn8jBHNKc3Za7SN8H8nSqhy0AF6xUpmXZFNdno9P/gI=";
   };
 
-  cargoHash = "sha256-icNh2aYZBVvhm+Ktx+o1kSQ4GmGS10TVIdwh6ngqHv0=";
+  cargoHash = "sha256-FDPbBTgsjzQaQMK7dwc6HJQqXSIoawvhnpdjwk+r9UI=";
 
   cargoBuildFlags = [
     "-p"

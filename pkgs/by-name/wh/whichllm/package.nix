@@ -7,14 +7,16 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "whichllm";
-  version = "0.6.4";
+  version = "0.6.10";
   pyproject = true;
+
+  __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "Andyyyy64";
     repo = "whichllm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-D+tOuC4alYVakx01dj4Wz9cHi6LMK924FY53UxGM0vk=";
+    hash = "sha256-Kw0tLvNx/KGJxqTCgnnCWVthfURqbSNlkuZIuR8acs4=";
   };
 
   build-system = with python3Packages; [ hatchling ];

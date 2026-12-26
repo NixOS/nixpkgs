@@ -1,6 +1,6 @@
 {
   lib,
-  fetchFromGitHub,
+  fetchFromCodeberg,
   php83,
   nixosTests,
   dataDir ? "/var/lib/bookstack",
@@ -8,16 +8,16 @@
 
 php83.buildComposerProject2 (finalAttrs: {
   pname = "bookstack";
-  version = "26.09.2";
+  version = "26.12.1";
 
-  src = fetchFromGitHub {
-    owner = "bookstackapp";
+  src = fetchFromCodeberg {
+    owner = "bookstack";
     repo = "bookstack";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j4Ttdhgmdd3TmE3MzHBLSLI1TJIicMKTo8V7eiX4Wno=";
+    hash = "sha256-H/KuZ8wqrvrtdHprCHTj+PP1QhaXJInXBLBeFoTRoPg=";
   };
 
-  vendorHash = "sha256-fYP4UZ/YUK2pR+OL5CnQ0ZLma2p/QWvNeL2JsDmvEr4=";
+  vendorHash = "sha256-6e76zkmAlSsk0w8PqUNorFUeXsjCu0Q4XPEDKDrTdTI=";
 
   passthru = {
     phpPackage = php83;

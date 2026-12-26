@@ -29,17 +29,17 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "forgejo-runner";
-  version = "13.2.1";
+  version = "13.3.0";
 
   src = fetchFromGitea {
     domain = "code.forgejo.org";
     owner = "forgejo";
     repo = "runner";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-/Cu4Zc00OdvwojfTah6NIH/S0sowGyyh0RXcBmfvi9M=";
+    hash = "sha256-9mJwHx8YIAvEeOfJ+9JMxqXvp6uVDkd0vGXWzwSk64U=";
   };
 
-  vendorHash = "sha256-6ao0x5rPZmyrvvGVLTSTjtrV3UbTqeUeV0OpHDqriHc=";
+  vendorHash = "sha256-MEeF8pLcJ3RS5qYkTFb2REzNhKEsTMmZ9Bv9D4wNM/Y=";
 
   nativeBuildInputs = [ makeWrapper ];
 
@@ -57,7 +57,7 @@ buildGoModule (finalAttrs: {
   ];
 
   checkFlags = [
-    "-skip ${lib.concatStringsSep "|" disabledTests}"
+    "-skip=${lib.concatStringsSep "|" disabledTests}"
   ];
 
   # Upstream offers '-args -features "-"' as go test flag to skip tests that require either lxc or docker.
@@ -101,6 +101,8 @@ buildGoModule (finalAttrs: {
       lts = nixosTests.forgejo-lts.sqlite3;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Runner for Forgejo based on act";

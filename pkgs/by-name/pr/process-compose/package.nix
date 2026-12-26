@@ -10,13 +10,13 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "process-compose";
-  version = "1.122.0";
+  version = "1.124.0";
 
   src = fetchFromGitHub {
     owner = "F1bonacc1";
     repo = "process-compose";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-K1j4hJE23Wxf7P/ipMkMl/3uOtdE8Xj7LfyjvwC2rMI=";
+    hash = "sha256-o7uTJqEj0rI2xHGsTmK+wdmL/Z1jNokSSRDAesNbL1Y=";
 
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
@@ -32,8 +32,8 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git and source
   preBuild = ''
-    ldflags+=" -X ${config-module}.Commit=$(cat COMMIT)"
-    ldflags+=" -X ${config-module}.Date=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X ${config-module}.Commit=$(cat COMMIT)")
+    ldflags+=("-X ${config-module}.Date=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   ldflags = [
@@ -46,7 +46,7 @@ buildGoModule (finalAttrs: {
     installShellFiles
   ];
 
-  vendorHash = "sha256-Wl3vMR122wn5ivQVbdS79nATQBlEHu44h0OZLGeEasU=";
+  vendorHash = "sha256-Je5L5/Yrss/mfwMty0PdWZChTIue24u447zGConInAA=";
 
   doCheck = false;
 
@@ -56,6 +56,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/process-compose completion zsh) \
       --fish <($out/bin/process-compose completion fish)
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Simple and flexible scheduler and orchestrator to manage non-containerized applications";

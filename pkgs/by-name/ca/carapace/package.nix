@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "carapace";
-  version = "1.8.2";
+  version = "1.8.6";
 
   src = fetchFromGitHub {
     owner = "carapace-sh";
     repo = "carapace-bin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BdXQGFqqcsOmPvM9kf+lwXKQkmT6Jr4jua5ivovTVZg=";
+    hash = "sha256-1rPN0+gCKU7aPFiOb+CfgNEi+SUCBPDoIUWanw1WnFQ=";
   };
 
-  vendorHash = "sha256-Kc5kecKPUOPK6bTnFxe9gtey5LobK8h0hgkJEENI7ek=";
+  vendorHash = "sha256-WT4KrMtav232mb9yBNbrizlNwK6/gGStPz27QmmN6i4=";
 
   proxyVendor = true;
 

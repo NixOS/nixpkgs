@@ -6,12 +6,12 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "13.45";
+  version = "13.72";
   pname = "monkeys-audio";
 
   src = fetchzip {
     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
-    hash = "sha256-NJeXmI2GqEaMXhGm7cIWP5q+2JipgL/NSXZ+7Fh1IOQ=";
+    hash = "sha256-CHOzkNAMHdQxV73aRSVWoj8HI4gLq7affpjQSzQdcj4=";
     stripRoot = false;
   };
 

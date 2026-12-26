@@ -13,18 +13,18 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "google-lighthouse";
-  version = "13.6.0";
+  version = "13.9.0";
 
   src = fetchFromGitHub {
     owner = "GoogleChrome";
     repo = "lighthouse";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ssJpk56xoms5TxTjt4yfggHLxOWcJv0s6+ZH4JLO/uc=";
+    hash = "sha256-ih2cVD7kjnHYpbTf+Q037RfiaT7it0k9QuArazX+fS0=";
   };
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-vtkAeb3InNBq5tHmYWq3vhmPVWrGHYTYiL8LchjzcEU=";
+    hash = "sha256-9gnBo3H9xyUAGBtOYirHzjGSBeoH0826z1so9VEjTLE=";
   };
 
   yarnBuildScript = "build-report";

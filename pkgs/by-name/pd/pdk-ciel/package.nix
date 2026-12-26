@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   python3Packages,
+  versionCheckHook,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -18,6 +19,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   build-system = [ python3Packages.poetry-core ];
 
+  # ciel pins click<8.5, still in 3.3.0, but only calls the public API of
+  # click: its decorators, Context, the Parameter classes and their errors.
+  pythonRelaxDeps = [ "click" ];
+
   dependencies = with python3Packages; [
     pyyaml
     click
@@ -26,6 +31,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     rich
     zstandard
   ];
+
+  pythonImportsCheck = [ "ciel" ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {
     description = "Tool for managing Process Design Kits (PDKs) for ASIC and FPGA flows";

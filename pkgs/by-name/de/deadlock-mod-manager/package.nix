@@ -7,7 +7,7 @@
   cargo-tauri,
   cef-binary,
   nodejs,
-  pnpm_11,
+  pnpm_11_27_0,
   fetchPnpmDeps,
   pnpmConfigHook,
   pkg-config,
@@ -23,6 +23,7 @@
   openssl,
   bzip2,
   makeDesktopItem,
+  copyDesktopItems,
   fontconfig,
   libayatana-appindicator,
   writeShellApplication,
@@ -113,10 +114,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rustPlatform.cargoSetupHook
     nodejs
     pnpmConfigHook
-    pnpm_11
+    pnpm_11_27_0
     pkg-config
     protobuf
     wrapGAppsHook3
+    copyDesktopItems
   ]
   ++ (
     if withCef then
@@ -167,7 +169,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       version
       src
       ;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_27_0;
     fetcherVersion = 4;
     sourceRoot = "source";
     hash = "sha256-qgT14GNFoBCNMOIUWkmcuTYyMJ2nPtpuZ/+VNB2YwC8=";
@@ -212,7 +214,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   }
   // lib.optionalAttrs withCef {
     # Makes tauri-cli skip its npm/Rust version check, as when run via pnpm upstream
-    npm_config_user_agent = "pnpm/${pnpm_11.version} npm/? node/v${nodejs.version} linux x64";
+    npm_config_user_agent = "pnpm/${pnpm_11_27_0.version} npm/? node/v${nodejs.version} linux x64";
     CEF_PATH = "${cefDist}";
   };
 
@@ -242,7 +244,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=mod_manager::steam_manager::tests::set_steam_dir_rejects_invalid_directory"
   ];
 
-  postInstall = lib.optionalString withCef ''
+  postInstall = ''
+    install -Dm644 apps/desktop/src-tauri/dev.stormix.deadlock-mod-manager.metainfo.xml -t $out/share/metainfo
+  ''
+  + lib.optionalString withCef ''
     rm -f "$out/share/Deadlock Mod Manager/chrome-sandbox"
   '';
 

@@ -16,7 +16,7 @@
   qt6Packages,
   libusb-compat-0_1,
   libusb1,
-  libz,
+  zlib,
   portaudio,
   libtommath,
   kissfftFloat,
@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6Packages.qzxing
     libusb-compat-0_1
     libusb1
-    libz
+    zlib
     portaudio
     kissfftFloat
     (pugixml.override {

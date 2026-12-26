@@ -10,16 +10,16 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "cosmic-ext-applet-sysinfo";
-  version = "0-unstable-2026-10-30";
+  version = "0-unstable-2026-12-15";
 
   src = fetchFromGitHub {
     owner = "cosmic-utils";
     repo = "cosmic-ext-applet-sysinfo";
-    rev = "0a8c9810640ade6d3714c715fa71230daf0d365a";
-    hash = "sha256-AlPwDa5PLs/0UbT7BLbcN1KVGRixLwYAIGklsfdDpNk=";
+    rev = "0182fec1d57e8a45cd2a99339ba0f103ee51bad0";
+    hash = "sha256-eKhvo/qsmkxM9NCVn7aMSv3uojY+RuCnU0UuhBFArRU=";
   };
 
-  cargoHash = "sha256-zgVHjySWPHqtL7noCOpR871Qp9yVw8og3GBHo/V1m5k=";
+  cargoHash = "sha256-eA+qwL09F03IpRaY7JCcs2ozHR+Mm2UEdbfZFInpgzc=";
 
   nativeBuildInputs = [
     libcosmicAppHook
@@ -41,6 +41,10 @@ rustPlatform.buildRustPackage {
     "cargo-target-dir"
     "target/${stdenv.hostPlatform.rust.cargoShortTarget}"
   ];
+
+  postInstall = ''
+    install -Dm644 data/io.github.cosmic_utils.sysinfo-applet.metainfo.xml -t $out/share/metainfo
+  '';
 
   passthru.updateScript = nix-update-script {
     extraArgs = [

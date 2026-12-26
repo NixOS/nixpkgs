@@ -59,14 +59,14 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "paperless-ngx";
-  version = "3.4.2";
+  version = "3.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "paperless-ngx";
     repo = "paperless-ngx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ODKumKcCaV2aljZhgdAQcWqw8qoG8uqaaP55gQ6Dfzw=";
+    hash = "sha256-+buKT+L0P7Zdap/yIa6tw3KQKl7FuvnHdnhODlq5uRc=";
   };
 
   postPatch = ''
@@ -83,16 +83,19 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   ];
 
   pythonRelaxDeps = [
-    "django-allauth"
+    "celery"
+    "django"
     "python-ipware"
     "redis"
-    "regex"
-    "torch"
     "turbohtml"
+    # We do not use the upstream fork and instead applied the one commit it contains to sqlite-vec
+    "sqlite-vec"
     # requested by maintainer
+    "filelock"
     "imap-tools"
     "ocrmypdf"
-    "filelock"
+    "python-dateutil"
+    "rapidfuzz"
   ];
 
   dependencies =
@@ -117,7 +120,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       django-multiselectfield
       django-rich
       django-soft-delete
-      django-treenode
       djangorestframework
       drf-spectacular
       drf-spectacular-sidecar
@@ -280,6 +282,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   ];
 
   doCheck = !stdenv.hostPlatform.isDarwin;
+
+  dontCheckPythonMetadata = true;
 
   passthru = {
     frontend = callPackage ./frontend.nix {

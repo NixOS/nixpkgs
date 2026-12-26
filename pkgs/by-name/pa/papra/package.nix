@@ -23,24 +23,30 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "papra";
-  version = "26.6.1";
+  version = "26.8.0";
 
   src = fetchFromGitHub {
     owner = "papra-hq";
     repo = "papra";
     tag = "@papra/app@${finalAttrs.version}";
-    hash = "sha256-4Kcfv6bcKM7SXTmKn0cjXjhUXEZSypSFWyr7jIP/4+E=";
+    hash = "sha256-3hqYR0NuC8LK79+a73LvEZX8UU0IVqpOu2E/dubzkEM=";
   };
 
+  pnpmWorkspaces = [
+    "@papra/app-client..."
+    "@papra/app-server..."
+  ];
+
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs) pname version src;
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      pnpmWorkspaces
+      ;
     pnpm = pnpm;
     fetcherVersion = 4;
-    hash = "sha256-1Iv8vvGFQuxBFM8YB8sYulmU4SxE4G9Yyh67BBzEoZo=";
-    pnpmWorkspaces = [
-      "@papra/app-client..."
-      "@papra/app-server..."
-    ];
+    hash = "sha256-WP15wPkmUI1CL6dp2FAfrGUNTLpQqnCI9ib507fWU0s=";
   };
 
   nativeBuildInputs = [

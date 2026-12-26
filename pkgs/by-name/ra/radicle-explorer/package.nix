@@ -10,12 +10,12 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "radicle-explorer";
-  version = "0-unstable-2026-11-09";
+  version = "0-unstable-2026-12-11";
 
   src = fetchFromRadicle {
     seed = "seed.radicle.dev";
     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
-    rev = "11cf896b903fafc8ff860f8547394d98664ecd99";
+    rev = "297a0192e2c56b9cd27aff0474150fb0ca6c8fa6";
     nonConeMode = true;
     sparseCheckout = [
       "/explorer"
@@ -23,10 +23,10 @@ buildNpmPackage (finalAttrs: {
       "/package.json"
       "/shared"
     ];
-    hash = "sha256-aCmK3J+/wnjYFBBXM7vHOPXBnfaqNzC5z9dYIK5+b/4=";
+    hash = "sha256-qPxQzGVahafA7v+nvmYDJ/AO6QwuXHpPjc6YE5pPcwU=";
   };
 
-  npmDepsHash = "sha256-Cz6HoYGzMhVRwPUbw6S7Dh7FwNEO3r2xj7L8k332ZnE=";
+  npmDepsHash = "sha256-8dJYWm/UPp8YusejRzbrK4F8Fngt0J3ConNsy1Tlu5U=";
 
   npmWorkspace = "explorer";
 

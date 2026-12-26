@@ -136,7 +136,7 @@ in
       type = types.submodule { freeformType = types.attrsOf types.str; };
       default = { };
       example = {
-        IMMICH_LOG_LEVEL = "verbose";
+        IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
       };
       description = ''
         Extra configuration environment variables. Refer to the [documentation](https://immich.app/docs/install/environment-variables) for options tagged with 'server', 'api' or 'microservices'.
@@ -197,35 +197,35 @@ in
     };
 
     settings = mkOption {
-      default = null;
       description = ''
         Configuration for Immich.
         See <https://immich.app/docs/install/config-file/> or navigate to
         <https://my.immich.app/admin/system-settings> for
         options and defaults.
-        Setting it to `null` allows configuring Immich in the web interface.
         You can load secret values from a file in this configuration by setting `somevalue._secret = "/path/to/file"` instead of setting `somevalue` directly.
       '';
-      type = types.nullOr (
-        types.submodule {
-          freeformType = format.type;
-          options = {
-            newVersionCheck.enabled = mkOption {
-              type = types.bool;
-              default = false;
-              description = ''
-                Check for new versions.
-                This feature relies on periodic communication with github.com.
-              '';
-            };
-            server.externalDomain = mkOption {
-              type = types.str;
-              default = "";
-              description = "Domain for publicly shared links, including `http(s)://`.";
-            };
+      type = types.submodule {
+        freeformType = format.type;
+        options = {
+          newVersionCheck.enabled = mkOption {
+            type = types.bool;
+            default = false;
+            description = ''
+              Check for new versions.
+              This feature relies on periodic communication with github.com.
+            '';
           };
-        }
-      );
+        };
+      };
+    };
+    ignoreDBConfig = mkOption {
+      type = types.bool;
+      default = false;
+      description = ''
+        Force declarative configuration via {option}`services.immich.settings`.
+        When true, the settings stored in the database are ignored
+        and editing settings via the web UI is disabled.
+      '';
     };
 
     machine-learning = {
@@ -234,6 +234,21 @@ in
         // {
           default = true;
         };
+      host = mkOption {
+        type = types.str;
+        default = "localhost";
+        example = ""; # all interfaces
+        # See comment for services.immich.host
+        description = ''
+          The host that immich's machine-learning server will listen on.
+          Set to an empty string (`""`) to listen on all interfaces.
+        '';
+      };
+      port = mkOption {
+        type = types.port;
+        default = 3003;
+        description = "The port that immich's machine-learning server will listen on.";
+      };
       environment = mkOption {
         type = types.submodule { freeformType = types.attrsOf types.str; };
         default = { };
@@ -414,10 +429,13 @@ in
         IMMICH_HOST = cfg.host;
         IMMICH_PORT = toString cfg.port;
         IMMICH_MEDIA_LOCATION = cfg.mediaLocation;
-        IMMICH_MACHINE_LEARNING_URL = "http://localhost:3003";
-      }
-      // lib.optionalAttrs (cfg.settings != null) {
+        IMMICH_CONFIG_MACHINE_LEARNING_URLS = "http://${
+          # The host may be "" (representing all interfaces), in which case we
+          # should replace it with localhost to form a valid URL
+          if cfg.machine-learning.host == "" then "localhost" else cfg.machine-learning.host
+        }:${toString cfg.machine-learning.port}";
         IMMICH_CONFIG_FILE = "/run/immich/config.json";
+        IMMICH_CONFIG_IGNORE_DB = lib.boolToString cfg.ignoreDBConfig;
       };
 
     services.immich.machine-learning.environment = {
@@ -425,8 +443,8 @@ in
       MACHINE_LEARNING_WORKER_TIMEOUT = "120";
       MACHINE_LEARNING_CACHE_FOLDER = "/var/cache/immich";
       XDG_CACHE_HOME = "/var/cache/immich";
-      IMMICH_HOST = "localhost";
-      IMMICH_PORT = "3003";
+      IMMICH_HOST = cfg.machine-learning.host;
+      IMMICH_PORT = toString cfg.machine-learning.port;
     };
 
     systemd.slices.system-immich = {
@@ -444,9 +462,11 @@ in
         # gzip and pg_dumpall are used by the backup service
         pkgs.gzip
         cfg.database.package
+        # FUTO backups needs restic
+        cfg.package.restic
       ];
 
-      preStart = mkIf (cfg.settings != null) secretsReplacement.script;
+      preStart = secretsReplacement.script;
 
       serviceConfig = commonServiceConfig // {
         LoadCredential = secretsReplacement.credentials;

@@ -26,7 +26,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   inherit pname;
-  version = "2.5.2";
+  version = "2.5.4";
 
   outputs = [
     "out"
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rousseau";
     repo = "PCSC";
     tag = finalAttrs.version;
-    hash = "sha256-7C710Z44tySox3aJ14EZWYT9ITdqMJtVCZFqN0FHvuk=";
+    hash = "sha256-nplGXpm8VFcoY58Ciqd1QFiM0R1JKp4dW/7QbZYBcVY=";
   };
 
   mesonFlags = [

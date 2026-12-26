@@ -3,9 +3,8 @@
   stdenv,
   fetchFromGitHub,
   versionCheckHook,
-  boost,
   gtest,
-  llvmPackages,
+  llvmPackages_21,
   meson,
   mesonEmulatorHook,
   ninja,
@@ -14,7 +13,6 @@
   nixd,
   nixf,
   nixt,
-  nlohmann_json,
   pkg-config,
   testers,
   python3,
@@ -23,6 +21,7 @@
 }:
 
 let
+  llvmPackages = llvmPackages_21;
   nixComponents = nixVersions.latest.libs;
   common = rec {
     version = "2.9.4";
@@ -82,8 +81,6 @@ in
       buildInputs = [
         nixComponents.nix-expr
         gtest
-        boost
-        nlohmann_json
       ];
 
       passthru.tests.pkg-config = testers.testMetaPkgConfig nixf;
@@ -114,7 +111,6 @@ in
         nixComponents.nix-cmd
         nixComponents.nix-flake
         gtest
-        boost
       ];
 
       passthru.tests.pkg-config = testers.testMetaPkgConfig nixt;
@@ -142,7 +138,6 @@ in
         nixt
         llvmPackages.llvm
         gtest
-        boost
         libxml2
         zlib
       ];

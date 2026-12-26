@@ -54,7 +54,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "swh-objstorage";
-  version = "8.0.0";
+  version = "9.3.0";
   pyproject = true;
 
   src = fetchFromGitLab {
@@ -63,7 +63,7 @@ buildPythonPackage (finalAttrs: {
     owner = "devel";
     repo = "swh-objstorage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LGKTH+hWEWUDI6zeE7MJz/SVOe1ns7JHyUfpTS9fGMw=";
+    hash = "sha256-qfm7dL3ApdL21CAd/CkzCqASmjFDl+ymO51W0R5dNLk=";
   };
 
   postPatch = ''

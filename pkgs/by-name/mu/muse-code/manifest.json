@@ -1,26 +1,26 @@
 {
-  "version": "1.4.14",
-  "build": "R7309.1",
+  "version": "1.5.1",
+  "build": "R11278.1",
   "assets": {
     "x86_64-linux": {
-      "name": "muse-code-1.4.14-x86_64-linux",
-      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.14-R7309.1&file=muse-x86-linux",
-      "hash": "sha256-CAmqx8tY0Y9QIrbQXgKqGXRoPA7EMOXwTSW2DtF94to="
+      "name": "muse-code-1.5.1-x86_64-linux",
+      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.1-R11278.1&file=muse-x86-linux",
+      "hash": "sha256-KxBY4q/z7Z5dgMB6nik7qQ8nQJ764LHZ3/cowyGX++w="
     },
     "aarch64-linux": {
-      "name": "muse-code-1.4.14-aarch64-linux",
-      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.14-R7309.1&file=muse-aarch64-linux",
-      "hash": "sha256-PcObj6JvmWPMIDjylmwJMu1aOfD577OcwCZqJhy7z3Y="
+      "name": "muse-code-1.5.1-aarch64-linux",
+      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.1-R11278.1&file=muse-aarch64-linux",
+      "hash": "sha256-EyQgqk/E/FOt/qJEQydLxi/lZIpEmHhUCWgD/Efp8N4="
     },
     "aarch64-darwin": {
-      "name": "muse-code-1.4.14-aarch64-darwin",
-      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.14-R7309.1&file=muse-aarch64-macos",
-      "hash": "sha256-HJYRRAisvq3pqPt547RCXltk1QQlk4VorvAb3ATOLgM="
+      "name": "muse-code-1.5.1-aarch64-darwin",
+      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.1-R11278.1&file=muse-aarch64-macos",
+      "hash": "sha256-tBJpWrN0k5twG+woEfk04U7/3MKnhJaORaoET83RWfE="
     },
     "x86_64-darwin": {
-      "name": "muse-code-1.4.14-x86_64-darwin",
-      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.4.14-R7309.1&file=muse-x86-macos",
-      "hash": "sha256-baWhLTKYr7pFr+ySn8OFtRYITtKOlQSuKTVNvN/ECJ0="
+      "name": "muse-code-1.5.1-x86_64-darwin",
+      "url": "https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version=1.5.1-R11278.1&file=muse-x86-macos",
+      "hash": "sha256-40RcMoBhqnYwmR9SLe/qkffgXwyI9ekj5E//TWTAF58="
     }
   }
 }

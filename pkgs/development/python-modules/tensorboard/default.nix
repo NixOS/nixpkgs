@@ -21,7 +21,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tensorboard";
-  version = "2.21.0";
+  version = "2.22.0";
   format = "wheel";
 
   # tensorflow/tensorboard is built from a downloaded wheel, because
@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
     format = "wheel";
     dist = "py3";
     python = "py3";
-    hash = "sha256-cnkxbctr1bw5HWI96oQVMSmc3hiHMQ6BM7w0qZbTIlU=";
+    hash = "sha256-rj/XdGYleJqWN2ubZBGNJ0b1/v5gjQm4fx8N+aCIbzQ=";
   };
 
   dependencies = [

@@ -1,5 +1,5 @@
 #! /usr/bin/env nix-shell
-#! nix-shell -i python3 -p python3 nix nix-prefetch-git
+#! nix-shell -i python3 -p python3 nix
 
 import fileinput
 import json
@@ -35,17 +35,6 @@ def get_commit_date(repo, sha):
         date = commit['commit']['committer']['date'].rstrip('Z')
         date = datetime.fromisoformat(date).date().isoformat()
         return 'unstable-' + date
-
-
-def nix_prefetch_git(url, rev):
-    """Prefetches the requested Git revision (incl. submodules) of the given repository URL."""
-    print(f'nix-prefetch-git {url} {rev}')
-    out = subprocess.check_output([
-        'nix-prefetch-git', '--quiet',
-        '--url', url,
-        '--rev', rev,
-        '--fetch-submodules'])
-    return json.loads(out)['sha256']
 
 
 def nix_prefetch_url(url, unpack=False):
@@ -113,5 +102,8 @@ if __name__ == "__main__":
             break
     old_version, old_suffix = read_file('zen-kernels.nix')
     if old_version != zen_version or old_suffix != zen_suffix:
-        zen_hash = nix_prefetch_git('https://github.com/zen-kernel/zen-kernel.git', zen_tag)
+        zen_hash = nix_prefetch_url(
+            f"https://github.com/zen-kernel/zen-kernel/archive/{zen_tag}.tar.gz",
+            unpack=True,
+        )
         update_file('zen-kernels.nix', zen_version, zen_suffix, zen_hash)

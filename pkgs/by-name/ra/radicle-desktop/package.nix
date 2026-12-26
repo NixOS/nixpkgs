@@ -9,9 +9,9 @@
   fetchNpmDeps,
   npmHooks,
   lib,
-  libgit2,
+  libgit2_2,
   libsoup_3,
-  nodejs,
+  nodejs_24,
   openssh,
   openssl,
   pkg-config,
@@ -23,17 +23,17 @@
   rustfmt,
   clippy,
   writableTmpDirAsHomeHook,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "radicle-desktop";
-  version = "0.18.0";
+  version = "0.21.0";
 
   __structuredAttrs = true;
 
   src = fetchFromRadicle {
-    # seed.radicle.dev currently doesn't update its canonical release tags correctly
-    seed = "oak.radicle.garden";
+    seed = "seed.radicle.dev";
     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
     tag = "releases/desktop/${finalAttrs.version}";
     nonConeMode = true;
@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       git -C $out rev-parse --short HEAD > $out/.git_head
       rm -rf $out/.git
     '';
-    hash = "sha256-quxuiqp1PC4Dq0m91kqHvNclIhMau8hWtA599OmbZyo=";
+    hash = "sha256-lBl8UiwNvspj/QiNU1DESPsFBrFAUUqtN26+6WBwF7E=";
   };
 
   postPatch = ''
@@ -65,10 +65,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-Cz6HoYGzMhVRwPUbw6S7Dh7FwNEO3r2xj7L8k332ZnE=";
+    hash = "sha256-XjLqOWF+ZCOG+s7VuPXZwHyy9RYhIYo2/K64rJ8gM3o=";
   };
 
-  cargoHash = "sha256-Yt5MyWdVr5Ye0Pdh996pIyHFo/F68fEbQ7Suh634umw=";
+  cargoHash = "sha256-8wCeeNnkOzlYzItHRUbrVce3Zf9GfNvqh9nGDnWZ/NU=";
 
   cargoRoot = "desktop";
   buildAndTestSubdir = "desktop";
@@ -90,7 +90,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     cargo-tauri.hook
     npmHooks.npmConfigHook
-    nodejs
+    nodejs_24
     pkg-config
     wrapGAppsHook4
   ];
@@ -98,7 +98,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     glib
     gtk3
-    libgit2
+    libgit2_2
     libsoup_3
     openssl
   ]
@@ -141,7 +141,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru = {
     inherit (finalAttrs) env;
-    updateScript = ./update.sh;
+    updateScript = nix-update-script { };
   };
 
   meta = {

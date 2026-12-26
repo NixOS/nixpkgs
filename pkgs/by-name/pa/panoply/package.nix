@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "panoply";
-  version = "5.10.3";
+  version = "5.10.5";
 
   src = fetchurl {
     url = "https://www.giss.nasa.gov/tools/panoply/download/PanoplyJ-${version}.tgz";
-    hash = "sha256-/cmuXHOa9f/2C7tNdvEW8mtM5K0f4VW5AypAI+MoTh0=";
+    hash = "sha256-/9nWSGe1RcakC0vXt7qrSJuY6S6rHzW8oz9lC4g7+hM=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

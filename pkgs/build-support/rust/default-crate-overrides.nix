@@ -32,7 +32,7 @@
   libtool,
   linux-pam,
   llvmPackages,
-  nettle,
+  nettle_3,
   openssl,
   pango,
   pkg-config,
@@ -277,7 +277,7 @@
   nettle-sys = attrs: {
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [
-      nettle
+      nettle_3
       clang
     ];
     LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";

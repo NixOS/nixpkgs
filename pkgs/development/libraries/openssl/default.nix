@@ -66,11 +66,6 @@ let
       + ''
         substituteInPlace config --replace '/usr/bin/env' '${buildPackages.coreutils}/bin/env'
       ''
-      + lib.optionalString stdenv.hostPlatform.isMusl ''
-        substituteInPlace crypto/async/arch/async_posix.h \
-          --replace '!defined(__ANDROID__) && !defined(__OpenBSD__)' \
-                    '!defined(__ANDROID__) && !defined(__OpenBSD__) && 0'
-      ''
       # Move ENGINESDIR into OPENSSLDIR for static builds, in order to move
       # it to the separate etc output.
       + lib.optionalString static ''
@@ -232,6 +227,8 @@ let
       # intent was that this would be configured properly automatically,
       # but that doesn't appear to be the case.
       ++ lib.optional stdenv.hostPlatform.isOpenBSD "no-devcryptoeng"
+      # OpenBSD's Clang omits libc for shared modules, which OpenSSL links with -z defs.
+      ++ lib.optional (stdenv.hostPlatform.isOpenBSD && !static) "-lc"
       ++ lib.optionals (stdenv.hostPlatform.isMips && stdenv.hostPlatform ? gcc.arch) [
         # This is necessary in order to avoid openssl adding -march
         # flags which ultimately conflict with those added by
@@ -261,8 +258,11 @@ let
       enableParallelBuilding = true;
 
       doCheck = true;
+      checkFlags = [ "VERBOSE_FAILURE_PROGRESS=1" ];
+      checkTarget = "test"; # avoids setup.sh setting VERBOSE=y
       preCheck = ''
         patchShebangs util
+        export HARNESS_JOBS=''${enableParallelChecking:+$NIX_BUILD_CORES}
       '';
 
       __darwinAllowLocalNetworking = true;
@@ -416,8 +416,8 @@ in
   # - backport every security critical fix release e.g. 3.0.y -> 3.0.y+1 but no new version, e.g. 3.1 -> 3.2
 
   openssl_3_5 = common {
-    version = "3.5.9";
-    hash = "sha256-YD9WAuLu8A13+9Qp003NWCK7MBdXobyc2yTGcPHrhZo=";
+    version = "3.5.10";
+    hash = "sha256-gJxzAi372l3HxsaQjLg41Zy7rOYcAvTmtcvws8RWygM=";
 
     patches = [
       # Support for NIX_SSL_CERT_FILE, motivation:
@@ -434,8 +434,8 @@ in
   };
 
   openssl_4_1 = common {
-    version = "4.1.0";
-    hash = "sha256-UMF7r1TLAI9s5C1Q3rSygFChqtcRY2yr1LJBx+kMwv0=";
+    version = "4.1.1";
+    hash = "sha256-y2oQgO3S9x/Qz3hdV99Hn+Z5mKoWYVH0B8tQ5Q24/GI=";
 
     patches = [
       # Support for NIX_SSL_CERT_FILE, motivation:

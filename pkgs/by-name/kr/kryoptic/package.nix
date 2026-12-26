@@ -14,13 +14,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kryoptic";
-  version = "1.5.4";
+  version = "1.5.5";
 
   src = fetchFromGitHub {
     owner = "latchset";
     repo = "kryoptic";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hRVHi9HgfXQa026p5tLl0C3gs9x/t3HwVXjheizb1aU=";
+    hash = "sha256-4D9A6PupcDyKfo4dgdUvbfRH4QDUi1ihDgAvoPAUITI=";
   };
 
   env = {
@@ -37,11 +37,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
   ];
 
-  cargoPatches = [
-    ./0001-Add-Cargo.lock.patch
-  ];
+  cargoLock.lockFile = ./Cargo.lock;
 
-  cargoHash = "sha256-zhnyuOCa5A/Gdaa6LAvNm8Ei8c1A7vQEnl76bXCKpxc=";
+  postPatch = ''
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
+  '';
 
   cargoBuildFlags = [
     "--no-default-features"
@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   doCheck = true;
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--generate-lockfile" ]; };
 
   meta = {
     description = "A PKCS#11 soft token written in Rust.";

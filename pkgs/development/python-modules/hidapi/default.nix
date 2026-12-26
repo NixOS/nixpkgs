@@ -14,12 +14,12 @@
 
 buildPythonPackage rec {
   pname = "hidapi";
-  version = "0.15.0";
+  version = "0.16.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-7LwmXL6Le4h1X0IeC6JfCECR7FUMK5D/no3dT81UAxE=";
+    hash = "sha256-tcBYY9K+rNR6hZsuoWGFLlt+CO8YQw/o8wXsUoMTLNw=";
   };
 
   build-system = [

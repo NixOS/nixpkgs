@@ -15,7 +15,6 @@
   gst_all_1,
   gtk4,
   gtksourceview5,
-  gxml,
   json-glib,
   libadwaita,
   libgee,
@@ -26,17 +25,18 @@
   libspelling,
   sqlite,
   icu,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "planify";
-  version = "4.20.0";
+  version = "4.21.3";
 
   src = fetchFromGitHub {
     owner = "alainm23";
     repo = "planify";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0d5EzbPs2MIdnIjLGBY6JRmXJ/NFjO4DPom0WY989mQ=";
+    hash = "sha256-iKbwMcsYWrTWLN8ykdG2Urbuj8VS4ON2QjiwQAwI2Y8=";
     fetchSubmodules = true;
   };
 
@@ -64,7 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
     gst_all_1.gst-plugins-good
     gtk4
     gtksourceview5
-    gxml
     json-glib
     libadwaita
     libgee
@@ -77,11 +76,14 @@ stdenv.mkDerivation (finalAttrs: {
     icu
   ];
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Task manager with Todoist support designed for GNU/Linux";
     homepage = "https://github.com/alainm23/planify";
     license = lib.licenses.gpl3Plus;
     teams = [ lib.teams.pantheon ];
+    maintainers = [ lib.maintainers.MrSom3body ];
     platforms = lib.platforms.linux;
     mainProgram = "io.github.alainm23.planify";
   };

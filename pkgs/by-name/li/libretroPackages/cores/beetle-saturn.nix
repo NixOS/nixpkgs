@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "mednafen-saturn";
-  version = "0-unstable-2026-11-02";
+  version = "0-unstable-2026-12-17";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "beetle-saturn-libretro";
-    rev = "30f4c12072d265c9e553dcb29386059114945dea";
-    hash = "sha256-cWNFqYcS02LCv1lq1v4lt0duOZIIzbd8I+2lLHUGkMA=";
+    rev = "0094b49fc0c01acb6d6636506559ed6c7378ae1f";
+    hash = "sha256-6T6uuKlvgrT+dVJdt+h5UP9h/7GjO6Cls7GUowkzsmk=";
   };
 
   makefile = "Makefile";

@@ -3,15 +3,17 @@
   rustPlatform,
   fetchFromRadicle,
   pkg-config,
-  libgit2,
+  aws-lc,
+  libgit2_2,
   stdenv,
   gitMinimal,
   versionCheckHook,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "radicle-artifact";
-  version = "0.23.3";
+  version = "0.25.0";
 
   __structuredAttrs = true;
 
@@ -19,14 +21,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     seed = "radicle.norman.life";
     repo = "z4VYyJ9KuwMNkXGQnmKuGPGKw3inv";
     tag = "releases/${finalAttrs.version}";
-    hash = "sha256-FB2VxpKXd/ZG4Ffk0IOWEi0GaURTvLGqjIQ0ipsNT84=";
+    hash = "sha256-791YRYrjfinkJyZO4OcplmX8WNAnKpRZw6g3HqbSVgU=";
   };
 
-  cargoHash = "sha256-Kk5yKuNOEf3gu7XNzsQJ54tsCExg2uRzmp8LcVDAn0E=";
+  cargoHash = "sha256-SHEKcSYEfHnfmfZshZXgAD6FhDrxHrBoqosE+n+8WBg=";
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ libgit2 ];
+  buildInputs = [
+    aws-lc
+    libgit2_2
+  ];
 
   nativeCheckInputs = [ gitMinimal ];
 
@@ -36,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # tests segfault on darwin
   doCheck = !stdenv.hostPlatform.isDarwin;
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Secure artifact distribution for Radicle";

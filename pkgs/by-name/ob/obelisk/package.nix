@@ -6,13 +6,13 @@
 
 ocamlPackages.buildDunePackage (finalAttrs: {
   pname = "obelisk";
-  version = "0.8.1";
+  version = "0.9.1";
 
   src = fetchFromGitHub {
     owner = "Lelio-Brun";
     repo = "obelisk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JJ8k9/6awKZH87T9Ut8x/hlshiUI6sy2fZtY6x2dIIk=";
+    hash = "sha256-n5FK6ZBItrYFYAIY5hAPT0aV7CqfBZb06YluhbrFF0E=";
   };
 
   strictDeps = true;

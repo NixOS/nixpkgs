@@ -27,6 +27,15 @@ def move_content(redirects: dict[str, list[str]], identifier: str, path: str) ->
     return redirects
 
 
+def update_locations(redirects: dict[str, list[str]], locations: dict[str, str]) -> dict[str, list[str]]:
+    for identifier, location in locations.items():
+        if identifier not in redirects:
+            redirects = add_content(redirects, identifier, location.split('#')[0])
+        elif redirects[identifier][0] != location:
+            redirects[identifier] = [location] + [l for l in redirects[identifier] if l != location]
+    return redirects
+
+
 def rename_identifier(
     redirects: dict[str, list[str]],
     old_identifier: str,
@@ -77,6 +86,9 @@ def main():
     move_content_cmd.add_argument("identifier", type=str)
     move_content_cmd.add_argument("path", type=str)
 
+    commands.add_parser("update-locations",
+                        help='Read a locations map from stdin and update the redirects file.')
+
     rename_id_cmd = commands.add_parser("rename-identifier")
     rename_id_cmd.add_argument("old_identifier", type=str)
     rename_id_cmd.add_argument("new_identifier", type=str)
@@ -99,6 +111,9 @@ def main():
             redirects = move_content(redirects, args.identifier, args.path)
             print(f"Moved '{args.identifier}' to the new path: {args.path}")
 
+        elif args.command == "update-locations":
+            redirects = update_locations(redirects, json.load(sys.stdin))
+
         elif args.command == "rename-identifier":
             redirects = rename_identifier(redirects, args.old_identifier, args.new_identifier)
             print(f"Renamed identifier from {args.old_identifier} to {args.new_identifier}")
@@ -108,6 +123,7 @@ def main():
             print(f"Redirect from '{args.identifier}' to '{args.target_identifier}' added.")
     except Exception as error:
         print(error, file=sys.stderr)
+        sys.exit(1)
     else:
         with open(args.file, "w") as file:
             json.dump(redirects, file, indent=2)

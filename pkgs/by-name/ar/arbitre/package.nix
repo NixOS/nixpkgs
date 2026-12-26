@@ -1,0 +1,104 @@
+{
+  lib,
+  stdenv,
+  rustPlatform,
+  fetchFromGitHub,
+  installShellFiles,
+  pkg-config,
+  aws-lc,
+  cacert,
+  gitMinimal,
+  nodejs,
+  writableTmpDirAsHomeHook,
+  versionCheckHook,
+  nix-update-script,
+}:
+
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "arbitre";
+  version = "3.1.0";
+  __structuredAttrs = true;
+
+  src = fetchFromGitHub {
+    owner = "jdx";
+    repo = "arbitre";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-v6kC1LjasvsMu6r2qyJrMW+Tu7pcJFD/37kKa+9OzIM=";
+  };
+
+  cargoHash = "sha256-XGywepkN3/KadbgtJvPJtHHe4sgOxEH7V/46cbZeLNY=";
+
+  nativeBuildInputs = [
+    installShellFiles
+    pkg-config
+  ];
+
+  buildInputs = [
+    aws-lc
+  ];
+
+  postPatch = ''
+    # Nested Landlock/seatbelt sandbox tests cannot run inside the Nix sandbox
+    rm -rf crates/arbitre-runner/tests/sandbox_escape
+    substituteInPlace crates/arbitre-runner/Cargo.toml \
+      --replace-fail $'[[test]]\nname = "sandbox_escape"\nharness = false' ""
+  '';
+
+  cargoBuildFlags = [ "--package=arbitre" ];
+
+  cargoTestFlags = [
+    "--workspace"
+    "--exclude=arbitre-wasm"
+    "--exclude=xtask"
+  ];
+
+  # bg::tests::a_panicking_background_step_fails_the_job asserts plain-text summary output
+  preCheck = ''
+    export NO_COLOR=1
+  '';
+
+  checkFlags = [
+    # Needs network access to fetch jdx/workflows
+    "--skip=own_workflows_plan_and_dry_run"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # macOS sandbox returns EPERM on lstat of sibling test paths
+    "--skip=shims::tests::resolve_inside_refuses_links_out"
+    "--skip=shims::tests::upload_files_skips_links_hidden_and_excluded"
+  ];
+
+  __darwinAllowLocalNetworking = true;
+
+  nativeCheckInputs = [
+    cacert
+    gitMinimal
+    nodejs
+    writableTmpDirAsHomeHook
+  ];
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd arbitre \
+      --bash <($out/bin/arbitre --completion=bash) \
+      --fish <($out/bin/arbitre --completion=fish) \
+      --nushell <($out/bin/arbitre --completion=nu) \
+      --powershell <($out/bin/arbitre --completion=powershell) \
+      --zsh <($out/bin/arbitre --completion=zsh)
+  '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  passthru.updateScript = nix-update-script { };
+
+  meta = {
+    description = "Static checker for GitHub Actions workflow files";
+    homepage = "https://arbitre.jdx.dev";
+    changelog = "https://github.com/jdx/arbitre/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [
+      airrnot
+      malix
+    ];
+    mainProgram = "arbitre";
+  };
+})

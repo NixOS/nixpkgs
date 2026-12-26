@@ -4,20 +4,19 @@
   fetchFromGitHub,
   testers,
   runCommand,
-  nix-update-script,
 }:
 buildGoModule (finalAttrs: {
   pname = "pelican-wings";
-  version = "1.0.0-rc.2";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "pelican";
     repo = "wings";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BYrBL1zXygPLZKGfsLrrRDzIrTWvSn5F1Z3sVoTgGTA=";
+    hash = "sha256-jKaeOOVPFRfEAczSiHp/Klqk3rBWp6joxT84n5i36xc=";
   };
 
-  vendorHash = "sha256-mOba5VECZIj+u9Dw1nOdaxom/zV4PltEE4QpqbHDdTw=";
+  vendorHash = "sha256-DqXKoi8uw5dbpK7tsu2qWq/kFG09SMX0HYhlE5JZng8=";
 
   env.CGO_ENABLED = "0";
 
@@ -41,10 +40,6 @@ buildGoModule (finalAttrs: {
         ${lib.getExe finalAttrs.finalPackage} --help
         touch $out
       '';
-    };
-
-    updateScript = nix-update-script {
-      extraArgs = [ "--version=unstable" ];
     };
   };
 

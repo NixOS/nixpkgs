@@ -549,6 +549,7 @@ in
         default = { };
         type = types.attrsOf (
           types.submodule (groupSubmod: {
+            freeformType = jsonFormat.type;
             options = {
               present = mkPresentOption "group";
 
@@ -587,6 +588,7 @@ in
         default = { };
         type = types.attrsOf (
           types.submodule {
+            freeformType = jsonFormat.type;
             options = {
               present = mkPresentOption "person";
 
@@ -626,6 +628,7 @@ in
         default = { };
         type = types.attrsOf (
           types.submodule {
+            freeformType = jsonFormat.type;
             options = {
               present = mkPresentOption "oauth2 resource server";
 
@@ -1152,6 +1155,7 @@ in
     adamcstephens
     Flakebi
     oddlama
+    herbetom
   ];
   meta.buildDocsInSandbox = false;
 }

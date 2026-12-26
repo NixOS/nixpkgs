@@ -12,12 +12,12 @@ let
 in
 python.pkgs.buildPythonPackage (finalAttrs: {
   pname = "pdfding";
-  version = "1.15.0";
+  version = "1.15.1";
   src = fetchFromCodeberg {
     owner = "mrmn";
     repo = "PdfDing";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-7sviMLShkFumWJbwx8soADPl4lteAuE+OJozc4nD9Pw=";
+    hash = "sha256-o0L74PdnvDue2ak33a0MEhNRFIpLW4QI1sno9krXpF4=";
   };
   pyproject = true;
 

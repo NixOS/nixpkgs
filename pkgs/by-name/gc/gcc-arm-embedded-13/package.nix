@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   ncurses5,
   libxcrypt-legacy,
 }:
@@ -36,6 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/NixOS/nixpkgs/issues/363902
     ./info-fix.patch
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of arm-none-eabi-gdb-add-index and the install-tools scripts
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

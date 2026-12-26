@@ -7,6 +7,7 @@
   defaultGemConfig,
   fetchFromGitHub,
   fetchNpmDeps,
+  bashNonInteractive,
   nixosTests,
   nodejs,
   npmHooks,
@@ -32,20 +33,21 @@ stdenv.mkDerivation (finalAttrs: {
   inherit (sources) version;
 
   # Use `applyPatches` here because bundix in the update script (see ./update.sh)
-  # needs to run on the already patched Gemfile and Gemfile.lock.
+  # needs to run on the already patched Gemfile and/or Gemfile.lock.
   # Only patches changing these two files should be here;
   # patches for other parts of the application should go directly into mkDerivation.
   src = applyPatches {
     src = unpatchedSource;
-    patches = [
-      # bundix and bundlerEnv fail with system-specific gems
-      ./0001-build-ffi-gem.diff
-    ];
     postPatch = ''
       substituteInPlace ./Gemfile \
         --replace-fail "ruby File.read('.ruby-version').strip" "ruby '>= 4.0.0'"
     '';
   };
+
+  patches = [
+    # Inspired by https://island94.org/2025/08/building-deterministic-reproducible-assets-with-sprockets
+    ./0001-reproducible-assets.diff
+  ];
 
   postPatch = ''
     # move import directory to a more convenient place, otherwise its behind systemd private tmp
@@ -116,8 +118,11 @@ stdenv.mkDerivation (finalAttrs: {
     finalAttrs.dawarichGems.wrappedRuby
   ];
   buildInputs = [
+    bashNonInteractive
     finalAttrs.dawarichGems
   ];
+
+  strictDeps = true;
 
   buildPhase = ''
     runHook preBuild
@@ -166,6 +171,8 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = ./update.sh;
   };
 
+  __structuredAttrs = true;
+
   meta = {
     changelog = "https://github.com/Freika/dawarich/blob/${finalAttrs.version}/CHANGELOG.md";
     description = "Self-hostable alternative to Google Location History (Google Maps Timeline)";
@@ -173,7 +180,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [
       diogotcorreia
-      tmarkus
+      AAAAAASomeThingsFailToEvaluate
     ];
     platforms = lib.platforms.linux;
   };

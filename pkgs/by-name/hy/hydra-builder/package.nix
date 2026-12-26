@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   inherit (hydra) version src;
   __structuredAttrs = true;
 
-  cargoHash = "sha256-kKQTbnivtC/YzvIHj408b2lZlj4eEUKdMBcdocnXsS0=";
+  inherit (hydra) cargoDeps;
 
   cargoBuildFlags = [
     "--package"
@@ -24,6 +24,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildFeatures = lib.optional withOtel "otel";
+
+  # The sqlx-macros proc macro links against sqlite on the build platform.
+  depsBuildBuild = [
+    pkg-config
+    sqlite
+  ];
+
+  # The pkg-config crate uses HOST_PKG_CONFIG for build scripts of crates
+  # compiled for the build platform (proc macros and their dependencies),
+  # instead of PKG_CONFIG, which points to the host pkg-config.
+  env.HOST_PKG_CONFIG = "pkg-config";
 
   nativeBuildInputs = [
     pkg-config

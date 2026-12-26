@@ -26,12 +26,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytango";
-  version = "10.3.1";
+  version = "10.3.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-uFEJFeT4WbK5d1sjZBqy4tVpM8niDYnxMj7g1Vw88Ec=";
+    hash = "sha256-XRohA/G2bLJboX631YP3/JZSOff64XIC14RJ06IiCt8=";
   };
 
   dontUseCmakeConfigure = true;

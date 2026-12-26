@@ -65,6 +65,5 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     mainProgram = "p2pool";
     platforms = lib.platforms.all;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

@@ -1,6 +1,6 @@
 {
   lib,
-  flutter341,
+  flutter350,
   fetchFromGitHub,
   fetchurl,
   imagemagick,
@@ -14,15 +14,15 @@
   dart,
 }:
 
-flutter341.buildFlutterApplication (finalAttrs: {
+flutter350.buildFlutterApplication (finalAttrs: {
   pname = "interstellar";
-  version = "0.11.4";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "interstellar-app";
     repo = "interstellar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-76YMlcB0Go4EYFb4z7UEOUF+UkVsjxg04Ak06sIpkeQ=";
+    hash = "sha256-fKtzYUS99u+YCh+QHb2yXQoJRUt8DiTCgQeIVgqHuVM=";
   };
 
   pubspecLock = lib.importJSON ./pubspec.lock.json;
@@ -45,9 +45,6 @@ flutter341.buildFlutterApplication (finalAttrs: {
             hash = "sha256-ZQWXZJ5jXxDNQHaOAsxApAt6oanvaEwZ6VXbDA0YeMs=";
           }
         }"
-    substituteInPlace lib/src/controller/database/database.dart \
-      --replace-fail "const Color.from(alpha: 1, red: 1, green: 1, blue: 1).value32bit" "0xFFFFFFFF" \
-      --replace-fail "const Color.from(alpha: 1, red: 0, green: 0, blue: 0).value32bit" "0xFF000000"
   '';
 
   nativeBuildInputs = [ imagemagick ];
@@ -71,9 +68,12 @@ flutter341.buildFlutterApplication (finalAttrs: {
     install -D --mode=0644 linux/appimage/interstellar.desktop --target-directory $out/share/applications
   '';
 
-  extraWrapProgramArgs = ''
-    --prefix LD_LIBRARY_PATH : $out/app/${finalAttrs.pname}/lib
-  '';
+  extraWrapProgramArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    "${placeholder "out"}/app/${finalAttrs.pname}/lib"
+  ];
 
   passthru = {
     pubspecSource =

@@ -1,17 +1,17 @@
-diff --git a/cuda_bindings/cuda/bindings/_internal/cufile_linux.pyx b/cuda_bindings/cuda/bindings/_internal/cufile_linux.pyx
-index 78ea77b283..0b875a6cd3 100644
---- a/cuda_bindings/cuda/bindings/_internal/cufile_linux.pyx
-+++ b/cuda_bindings/cuda/bindings/_internal/cufile_linux.pyx
-@@ -9,7 +9,7 @@ import threading
+diff --git a/cuda_bindings_12/cuda/bindings/_internal/cufile_linux.pyx b/cuda_bindings_12/cuda/bindings/_internal/cufile_linux.pyx
+index 0db971bae4c..b9335f3ad88 100644
+--- a/cuda_bindings_12/cuda/bindings/_internal/cufile_linux.pyx
++++ b/cuda_bindings_12/cuda/bindings/_internal/cufile_linux.pyx
+@@ -59,7 +59,7 @@ cdef object _cyb_symbol_lock = _cyb_threading.Lock()
+ from libc.stdint cimport uintptr_t
  
  from .utils import FunctionNotFoundError, NotSupportedError
- 
 -from cuda.pathfinder import load_nvidia_dynamic_lib
 +from ctypes import CDLL
  
- import cython
  
-@@ -95,7 +95,7 @@ cdef void* __cuFileSetParameterString = NULL
+ ###############################################################################
+@@ -182,7 +182,7 @@ cpdef _inspect_function_pointer(str name):
  
  
  cdef void* load_library() except* with gil:
@@ -20,20 +20,48 @@ index 78ea77b283..0b875a6cd3 100644
      return <void*>handle
  
  
-diff --git a/cuda_bindings/cuda/bindings/_internal/nvfatbin_linux.pyx b/cuda_bindings/cuda/bindings/_internal/nvfatbin_linux.pyx
-index f5a9bbd218..8271f7aa20 100644
---- a/cuda_bindings/cuda/bindings/_internal/nvfatbin_linux.pyx
-+++ b/cuda_bindings/cuda/bindings/_internal/nvfatbin_linux.pyx
-@@ -9,7 +9,7 @@ from libc.stdint cimport intptr_t, uintptr_t
- import threading
- from .utils import FunctionNotFoundError, NotSupportedError
+diff --git a/cuda_bindings_12/cuda/bindings/_internal/driver_linux.pyx b/cuda_bindings_12/cuda/bindings/_internal/driver_linux.pyx
+index 03499e872d5..b9bde487b57 100644
+--- a/cuda_bindings_12/cuda/bindings/_internal/driver_linux.pyx
++++ b/cuda_bindings_12/cuda/bindings/_internal/driver_linux.pyx
+@@ -59,7 +59,7 @@ cdef object _cyb_symbol_lock = _cyb_threading.Lock()
+ from libc.stdint cimport uintptr_t
  
+ from .utils import FunctionNotFoundError, NotSupportedError
 -from cuda.pathfinder import load_nvidia_dynamic_lib
 +from ctypes import CDLL
  
  
  ###############################################################################
-@@ -73,7 +73,7 @@ cdef void* __nvFatbinAddTileIR = NULL
+@@ -2540,7 +2540,13 @@ cpdef _inspect_function_pointer(str name):
+ 
+ 
+ cdef void* load_library() except* with gil:
+-    cdef uintptr_t handle = load_nvidia_dynamic_lib("cuda")._handle_uint
++    # Search like the dynamic linker would for a library with the driver link in its RUNPATH: LD_LIBRARY_PATH
++    # first (e.g. a host driver exposed by nixglhost or a container runtime), then the configured path.
++    cdef uintptr_t handle
++    try:
++        handle = CDLL("libcuda.so.1")._handle
++    except OSError:
++        handle = CDLL("@libcuda@/libcuda.so.1")._handle
+     return <void*>handle
+ 
+ 
+diff --git a/cuda_bindings_12/cuda/bindings/_internal/nvfatbin_linux.pyx b/cuda_bindings_12/cuda/bindings/_internal/nvfatbin_linux.pyx
+index 8458c8cd633..484fa97bba6 100644
+--- a/cuda_bindings_12/cuda/bindings/_internal/nvfatbin_linux.pyx
++++ b/cuda_bindings_12/cuda/bindings/_internal/nvfatbin_linux.pyx
+@@ -57,7 +57,7 @@ cdef object _cyb_symbol_lock = _cyb_threading.Lock()
+ from libc.stdint cimport uintptr_t
+ 
+ from .utils import FunctionNotFoundError, NotSupportedError
+-from cuda.pathfinder import load_nvidia_dynamic_lib
++from ctypes import CDLL
+ 
+ 
+ ###############################################################################
+@@ -141,7 +141,7 @@ cpdef _inspect_function_pointer(str name):
  
  
  cdef void* load_library() except* with gil:
@@ -42,20 +70,20 @@ index f5a9bbd218..8271f7aa20 100644
      return <void*>handle
  
  
-diff --git a/cuda_bindings/cuda/bindings/_internal/nvjitlink_linux.pyx b/cuda_bindings/cuda/bindings/_internal/nvjitlink_linux.pyx
-index d676aac372..ed3c000566 100644
---- a/cuda_bindings/cuda/bindings/_internal/nvjitlink_linux.pyx
-+++ b/cuda_bindings/cuda/bindings/_internal/nvjitlink_linux.pyx
-@@ -9,7 +9,7 @@ from libc.stdint cimport intptr_t, uintptr_t
- import threading
- from .utils import FunctionNotFoundError, NotSupportedError
+diff --git a/cuda_bindings_12/cuda/bindings/_internal/nvjitlink_linux.pyx b/cuda_bindings_12/cuda/bindings/_internal/nvjitlink_linux.pyx
+index c8273905e51..a3d9fd85a7a 100644
+--- a/cuda_bindings_12/cuda/bindings/_internal/nvjitlink_linux.pyx
++++ b/cuda_bindings_12/cuda/bindings/_internal/nvjitlink_linux.pyx
+@@ -60,7 +60,7 @@ cdef object _cyb_symbol_lock = _cyb_threading.Lock()
+ from libc.stdint cimport uintptr_t
  
+ from .utils import FunctionNotFoundError, NotSupportedError
 -from cuda.pathfinder import load_nvidia_dynamic_lib
 +from ctypes import CDLL
  
  
  ###############################################################################
-@@ -76,7 +76,7 @@ cdef void* __nvJitLinkVersion = NULL
+@@ -152,7 +152,7 @@ cpdef _inspect_function_pointer(str name):
  
  
  cdef void* load_library() except* with gil:
@@ -64,20 +92,20 @@ index d676aac372..ed3c000566 100644
      return <void*>handle
  
  
-diff --git a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
-index 51f6e8205b..1dd64a6d5e 100644
---- a/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
-+++ b/cuda_bindings/cuda/bindings/_internal/nvml_linux.pyx
-@@ -10,7 +10,7 @@ import threading
+diff --git a/cuda_bindings_12/cuda/bindings/_internal/nvml_linux.pyx b/cuda_bindings_12/cuda/bindings/_internal/nvml_linux.pyx
+index d44f0d69c8b..4c80e1bcec3 100644
+--- a/cuda_bindings_12/cuda/bindings/_internal/nvml_linux.pyx
++++ b/cuda_bindings_12/cuda/bindings/_internal/nvml_linux.pyx
+@@ -57,7 +57,7 @@ cdef object _cyb_symbol_lock = _cyb_threading.Lock()
+ from libc.stdint cimport uintptr_t
  
  from .utils import FunctionNotFoundError, NotSupportedError
- 
 -from cuda.pathfinder import load_nvidia_dynamic_lib
 +from ctypes import CDLL
  
  
  ###############################################################################
-@@ -414,7 +414,13 @@ cdef void* __nvmlGpuInstanceSetVgpuSchedulerState_v2 = NULL
+@@ -873,7 +873,13 @@ cpdef _inspect_function_pointer(str name):
  
  
  cdef void* load_library() except* with gil:
@@ -92,42 +120,42 @@ index 51f6e8205b..1dd64a6d5e 100644
      return <void*>handle
  
  
-diff --git a/cuda_bindings/cuda/bindings/_internal/nvrtc_linux.pyx b/cuda_bindings/cuda/bindings/_internal/nvrtc_linux.pyx
-index d3eb62be13..6d5d093c1b 100644
---- a/cuda_bindings/cuda/bindings/_internal/nvrtc_linux.pyx
-+++ b/cuda_bindings/cuda/bindings/_internal/nvrtc_linux.pyx
-@@ -9,7 +9,7 @@ from libc.stdint cimport intptr_t, uintptr_t
- import threading
- from .utils import FunctionNotFoundError, NotSupportedError
+diff --git a/cuda_bindings_12/cuda/bindings/_internal/nvrtc_linux.pyx b/cuda_bindings_12/cuda/bindings/_internal/nvrtc_linux.pyx
+index 17c276a36b0..bbb82164dbe 100644
+--- a/cuda_bindings_12/cuda/bindings/_internal/nvrtc_linux.pyx
++++ b/cuda_bindings_12/cuda/bindings/_internal/nvrtc_linux.pyx
+@@ -57,7 +57,7 @@ cdef object _cyb_symbol_lock = _cyb_threading.Lock()
+ from libc.stdint cimport uintptr_t
  
+ from .utils import FunctionNotFoundError, NotSupportedError
 -from cuda.pathfinder import load_nvidia_dynamic_lib
 +from ctypes import CDLL
  
+ 
  ###############################################################################
- # Extern
-@@ -82,7 +82,7 @@ cdef void* __nvrtcGetPCHHeapSizeRequired = NULL
- cdef void* __nvrtcSetFlowCallback = NULL
+@@ -165,7 +165,7 @@ cpdef _inspect_function_pointer(str name):
+ 
  
  cdef void* load_library() except* with gil:
 -    cdef uintptr_t handle = load_nvidia_dynamic_lib("nvrtc")._handle_uint
 +    cdef uintptr_t handle = CDLL("@libnvrtc@/lib/libnvrtc.so")._handle
      return <void*>handle
  
- cdef int _init_nvrtc() except -1 nogil:
-diff --git a/cuda_bindings/cuda/bindings/_internal/nvvm_linux.pyx b/cuda_bindings/cuda/bindings/_internal/nvvm_linux.pyx
-index 03ade4f939..0385da3087 100644
---- a/cuda_bindings/cuda/bindings/_internal/nvvm_linux.pyx
-+++ b/cuda_bindings/cuda/bindings/_internal/nvvm_linux.pyx
-@@ -9,7 +9,7 @@ from libc.stdint cimport intptr_t, uintptr_t
- import threading
- from .utils import FunctionNotFoundError, NotSupportedError
  
+diff --git a/cuda_bindings_12/cuda/bindings/_internal/nvvm_linux.pyx b/cuda_bindings_12/cuda/bindings/_internal/nvvm_linux.pyx
+index 64109ec6573..0b42f7feaa4 100644
+--- a/cuda_bindings_12/cuda/bindings/_internal/nvvm_linux.pyx
++++ b/cuda_bindings_12/cuda/bindings/_internal/nvvm_linux.pyx
+@@ -57,7 +57,7 @@ cdef object _cyb_symbol_lock = _cyb_threading.Lock()
+ from libc.stdint cimport uintptr_t
+ 
+ from .utils import FunctionNotFoundError, NotSupportedError
 -from cuda.pathfinder import load_nvidia_dynamic_lib
 +from ctypes import CDLL
  
  
  ###############################################################################
-@@ -76,7 +76,7 @@ cdef void* __nvvmLLVMVersion = NULL
+@@ -145,7 +145,7 @@ cpdef _inspect_function_pointer(str name):
  
  
  cdef void* load_library() except* with gil:
@@ -136,31 +164,46 @@ index 03ade4f939..0385da3087 100644
      return <void*>handle
  
  
-diff --git a/cuda_bindings/cuda/bindings/cyruntime.pyx.in b/cuda_bindings/cuda/bindings/cyruntime.pyx.in
-index 5cd65fbd96..fbbcffbbb7 100644
---- a/cuda_bindings/cuda/bindings/cyruntime.pyx.in
-+++ b/cuda_bindings/cuda/bindings/cyruntime.pyx.in
-@@ -1874,7 +1874,7 @@ cdef cudaError_t cudaGraphicsVDPAURegisterOutputSurface(cudaGraphicsResource** r
- {{if True}}
+diff --git a/cuda_bindings_12/cuda/bindings/_internal/runtime_linux.pyx b/cuda_bindings_12/cuda/bindings/_internal/runtime_linux.pyx
+index 1e51d09a274..89b6f033e78 100644
+--- a/cuda_bindings_12/cuda/bindings/_internal/runtime_linux.pyx
++++ b/cuda_bindings_12/cuda/bindings/_internal/runtime_linux.pyx
+@@ -9,11 +9,19 @@ import os
  
  from libc.stdint cimport uintptr_t
+ 
 -from cuda.pathfinder import load_nvidia_dynamic_lib
 +from ctypes import CDLL
- {{if 'Windows' == platform.system()}}
- cimport cuda.bindings._lib.windll as windll
- {{else}}
-@@ -1884,11 +1884,11 @@ cimport cuda.bindings._lib.dlfcn as dlfcn
- cdef cudaError_t getLocalRuntimeVersion(int* runtimeVersion) except ?cudaErrorCallRequiresNewerDriver nogil:
-     # Load
+ cimport cuda.bindings._lib.dlfcn as dlfcn
+ cimport cuda.bindings._internal.runtime_ptds as ptds
+ cimport cython
+ 
++try:
++    CDLL("libcuda.so.1")
++except OSError:
++    try:
++        CDLL("@libcuda@/libcuda.so.1")
++    except OSError:
++        pass
++
+ 
+ ###############################################################################
+ # Per-thread default stream dispatch
+@@ -50,14 +58,14 @@ include "../_lib/cyruntime/cyruntime.pxi"
+ cdef cudaError_t _getLocalRuntimeVersion(int* runtimeVersion) except ?cudaErrorCallRequiresNewerDriver nogil:
+     # Load cudart dynamically to read its embedded version number.
      with gil:
 -        loaded_dl = load_nvidia_dynamic_lib("cudart")
-+        loaded_dl = CDLL("@libcudart@/lib/libcudart.so")
-         {{if 'Windows' == platform.system()}}
--        handle = <uintptr_t>loaded_dl._handle_uint
-+        handle = <uintptr_t>loaded_dl._handle
-         {{else}}
 -        handle = <void *><uintptr_t>loaded_dl._handle_uint
++        loaded_dl = CDLL("@libcudart@/lib/libcudart.so")
 +        handle = <void *><uintptr_t>loaded_dl._handle
-         {{endif}}
  
-     {{if 'Windows' == platform.system()}}
+     cdef void* __cudaRuntimeGetVersion = dlfcn.dlsym(handle, 'cudaRuntimeGetVersion')
+ 
+     if __cudaRuntimeGetVersion == NULL:
+         with gil:
+-            raise RuntimeError(f'Function "cudaRuntimeGetVersion" not found in {loaded_dl.abs_path}')
++            raise RuntimeError(f'Function "cudaRuntimeGetVersion" not found in {loaded_dl._name}')
+ 
+     # We explicitly do *NOT* cleanup the library handle here, acknowledging
+     # that, yes, the handle leaks. The reason is that there's a

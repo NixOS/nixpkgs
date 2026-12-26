@@ -30,7 +30,7 @@ stdenv.mkDerivation {
   # the patches above are expecting unix line endings, but one of the files
   # being patched has dos line endings in the source tarball
   prePatch = ''
-    ${dos2unix}/bin/dos2unix lib/epson-escpr-api.h
+    ${lib.getExe dos2unix} lib/epson-escpr-api.h
   '';
 
   patches = [

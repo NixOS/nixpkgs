@@ -9,12 +9,12 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ixwebsocket";
-  version = "12.0.1";
+  version = "13.0.0";
   src = fetchFromGitHub {
     owner = "machinezone";
     repo = "IXWebSocket";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2QWIpLVIs2vGuMEhewDyihYdDQBz7SsOtfZ6pE67j2Q=";
+    hash = "sha256-+eEpIjoEPFejtyeo2q03AR8EmKCggP8I2hoWOLEJikA=";
   };
 
   cmakeFlags = [

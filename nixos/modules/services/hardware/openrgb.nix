@@ -35,10 +35,17 @@ in
       description = "CPU family of motherboard. Allows for addition motherboard i2c support.";
     };
 
-    server.port = lib.mkOption {
-      type = lib.types.port;
-      default = 6742;
-      description = "Set server port of openrgb.";
+    server = {
+      port = lib.mkOption {
+        type = lib.types.port;
+        default = 6742;
+        description = "Set server port of openrgb.";
+      };
+      host = lib.mkOption {
+        type = lib.types.str;
+        default = "127.0.0.1";
+        description = "The ip the openrgb server should listen on.";
+      };
     };
 
     startupProfile = lib.mkOption {
@@ -75,6 +82,8 @@ in
             "--server"
             "--server-port"
             cfg.server.port
+            "--server-host"
+            cfg.server.host
           ]
           ++ lib.optionals (lib.isString cfg.startupProfile) [
             "--profile"

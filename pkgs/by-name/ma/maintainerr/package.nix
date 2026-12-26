@@ -33,20 +33,20 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "maintainerr";
-  version = "3.31.0";
+  version = "3.34.0";
 
   src = fetchFromGitHub {
     owner = "Maintainerr";
     repo = "Maintainerr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9kX4b95LqP9QtkTPHZkelAIRjRKX0/pWcsSzDNE9gAU=";
+    hash = "sha256-SQFyk3Dg0cN0H2UK85igzOiFszUgpFsIDS47R/Fs+Uw=";
   };
 
   missingHashes = ./missing-hashes.json;
 
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-/xjVKHbk/f+/7NNIBhNpOcTJ5INxtNYMmNpoSFRmaEU=";
+    hash = "sha256-Pcb2kfXUKsrq+615hVYpLF2w7Y66fOcQnVGRcQ/HSQg=";
   };
 
   nativeBuildInputs = [

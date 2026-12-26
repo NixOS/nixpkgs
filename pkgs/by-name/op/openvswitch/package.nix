@@ -6,6 +6,8 @@
 
   autoconf,
   automake,
+  bashInteractive,
+  callPackage,
   dpdk,
   fetchFromGitHub,
   installShellFiles,
@@ -24,6 +26,7 @@
   python3,
   sphinxHook,
   tcpdump,
+  testers,
   unbound,
   util-linux,
   which,
@@ -31,13 +34,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = if withDPDK then "openvswitch-dpdk" else "openvswitch";
-  version = "4.0.0";
+  version = "4.0.1";
 
   src = fetchFromGitHub {
     owner = "openvswitch";
     repo = "ovs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+WjpNJkM3AztBY1gPO6RdujGi86GDTjskJyDK16/9Dc=";
+    hash = "sha256-KK6NlDPu03JDCJo0UlKYzJ4tDLC7jTlGItnjZhMvSoA=";
   };
 
   outputs = [
@@ -46,11 +49,6 @@ stdenv.mkDerivation (finalAttrs: {
     "lib"
     "man"
     "tools"
-  ];
-
-  patches = [
-    # 8: vsctl-bashcomp - argument completion FAILED (completion.at:664)
-    ./patches/disable-bash-arg-completion-test.patch
   ];
 
   strictDeps = true;
@@ -106,8 +104,13 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     # Install bash completions in correct location
     rm -f $out/etc/bash_completion.d/ovs-*.bash
-    installShellCompletion utilities/ovs-appctl-bashcomp.bash
-    installShellCompletion utilities/ovs-vsctl-bashcomp.bash
+    installShellCompletion --cmd ovs-appctl utilities/ovs-appctl-bashcomp.bash
+    installShellCompletion --cmd ovs-vsctl utilities/ovs-vsctl-bashcomp.bash
+
+    # These commands share the ovs-appctl completion script.
+    for command in ovs-dpctl ovs-ofctl ovsdb-tool; do
+      ln -s ovs-appctl.bash "$out/share/bash-completion/completions/$command.bash"
+    done
 
     mkdir -p $tools/{bin,share/openvswitch/scripts}
     mv $out/share/openvswitch/scripts/ovs-{check-dead-ifs,monitor-ipsec,vtep} $tools/share/openvswitch/scripts
@@ -143,6 +146,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeCheckInputs = [
+    bashInteractive # compgen is needed by the argument completion test.
     iproute2
     openssl
   ]
@@ -160,10 +164,16 @@ stdenv.mkDerivation (finalAttrs: {
     tests = {
       default = nixosTests.openvswitch;
       incus = nixosTests.incus-lts.openvswitch;
+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+    }
+    // lib.optionalAttrs (!withDPDK) {
+      system-kernel = callPackage ./tests.nix { openvswitch = finalAttrs.finalPackage; };
     };
 
     updateScript = nix-update-script { };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://www.openvswitch.org/releases/NEWS-${finalAttrs.version}.txt";
@@ -190,5 +200,11 @@ stdenv.mkDerivation (finalAttrs: {
       xddxdd
     ];
     platforms = lib.platforms.linux;
+    pkgConfigModules = [
+      "libovsdb"
+      "libopenvswitch"
+      "libofproto"
+      "libsflow"
+    ];
   };
 })

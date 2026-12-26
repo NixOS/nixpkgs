@@ -1,44 +1,63 @@
 {
   lib,
+  stdenv,
+  config,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
+
+  # build-system
   setuptools,
-  isPyPy,
+  setuptools-scm,
+
+  # dependencies
   blas,
   lapack,
-  setuptools-scm,
+
+  # env
   suitesparse,
+
+  # tests
   unittestCheckHook,
+
   glpk ? null,
   gsl ? null,
   fftw ? null,
   withGlpk ? true,
   withGsl ? true,
   withFftw ? true,
+  cudaSupport ? config.cudaSupport,
+  cudaPackages,
 }:
 
 assert (!blas.isILP64) && (!lapack.isILP64);
+let
+  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+in
 
-buildPythonPackage (finalAttrs: {
+buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
   pname = "cvxopt";
   version = "1.3.3";
   pyproject = true;
 
-  disabled = isPyPy; # hangs at [translation:info]
-
-  src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-gFnO9B8fEVyHvJt1/sn4bblefwr88DpS1hm6Qz5EO8s=";
+  src = fetchFromGitHub {
+    owner = "cvxopt";
+    repo = "cvxopt";
+    tag = finalAttrs.version;
+    hash = "sha256-DVyveUNn4ID7RXHwnfvfGu+25vHu7bLQQHHXN2NrVDw=";
   };
-
-  buildInputs = [
-    blas
-    lapack
-  ];
 
   build-system = [
     setuptools
     setuptools-scm
+  ];
+
+  buildInputs = [
+    blas
+    lapack
+  ]
+  ++ lib.optionals cudaSupport [
+    cudaPackages.cuda_cudart # driver_types.h
+    cudaPackages.libcublas # cublas_v2.h
   ];
 
   # similar to Gsl, glpk, fftw there is also a dsdp interface
@@ -75,8 +94,9 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "cvxopt" ];
 
   meta = {
-    homepage = "https://cvxopt.org/";
     description = "Python Software for Convex Optimization";
+    homepage = "https://cvxopt.org/";
+    changelog = "https://github.com/cvxopt/cvxopt/releases/tag/${finalAttrs.src.tag}";
     longDescription = ''
       CVXOPT is a free software package for convex optimization based on the
       Python programming language. It can be used with the interactive

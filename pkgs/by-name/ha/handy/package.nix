@@ -62,7 +62,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "handy";
-  version = "0.9.8";
+  version = "0.10.3";
 
   __structuredAttrs = true;
 
@@ -70,11 +70,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "cjpais";
     repo = "Handy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3j73ss9pwkcK4MfeNY/9PFp//Cbc0OSICDdlmHprSso=";
+    hash = "sha256-Hlnymm5vCDyPA4yjsqugKKiAr6SD4Gb1gOR2eSL/EqE=";
   };
 
   cargoRoot = "src-tauri";
-  cargoHash = "sha256-I9OLUF96PgqdcYlycBICfl43rENkiyzZDLmtmnNX87A=";
+  cargoHash = "sha256-pSE/ztZHmLCgALseRv4VKwX4x4tnudqjsRRKp1kZ7Cs=";
 
   nativeInstallInputs = [ jq ];
 
@@ -207,7 +207,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     gappsWrapperArgs+=(
-      --set WEBKIT_DISABLE_DMABUF_RENDERER 1
       --set ALSA_PLUGIN_DIR "${finalAttrs.passthru.alsaPluginDirectory}"
       # Disable the in-app updater
       --set HANDY_DISABLE_UPDATER 1
@@ -276,9 +275,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
       outputHash =
         {
-          "x86_64-linux" = "sha256-sBrQToz8+tRTAQNZkSE0Ke5mZ0Sfagl8+IE/4VL990E=";
-          "aarch64-linux" = "sha256-Yp1OtXeY4abE4qFdG8K30D2M0fdbRmeQMzk0Y6BrZuw=";
-          "aarch64-darwin" = "sha256-AIxRev4JwrjRJQBnlknOH1QtZarjM9m9ICjB8bNL7Wk=";
+          "x86_64-linux" = "sha256-pjN/OYAM+k7DwsjD1j9hmoYjOetEcIrWv5VO+vmM0kE=";
+          "aarch64-linux" = "sha256-VpxUbORUuqKCUGM1sg3Qb3sNo7GZEcRX93W1Vl23sK0=";
+          "aarch64-darwin" = "sha256-i6d2ta8ybXXgdbQc8WPihrnjguJ7CdAuICJlHNQIiMA=";
         }
         .${stdenv.hostPlatform.system};
 

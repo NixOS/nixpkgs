@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libphonenumber";
-  version = "9.0.43";
+  version = "9.0.46";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "libphonenumber";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+pxQPfncVuMfVCgp/TWPx4A3Lh7EtW1sQll+8CIW6OE=";
+    hash = "sha256-ezwNEPDwpu20FZ7XfMtuRL2LZk6Hosds3T3TZnH81/0=";
   };
 
   patches = [
@@ -30,11 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
     ./build-reproducibility.patch
     # Fix include directory in generated cmake files with split outputs
     ./cmake-include-dir.patch
-    # Finding `boost_system` fails because the stub compiled library of
-    # Boost.System, which has been a header-only library since 1.69, was
-    # removed in 1.89.
-    # Upstream PR: https://github.com/google/libphonenumber/pull/3903
-    ./boost-1.89.patch
   ];
 
   outputs = [

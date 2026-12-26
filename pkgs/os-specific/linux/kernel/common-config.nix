@@ -182,7 +182,7 @@ let
       X86_INTEL_LPSS = yes;
       X86_INTEL_PSTATE = yes;
       X86_AMD_PSTATE = yes;
-      AMD_PMF_UTIL_SUPPORT = whenAtLeast "7.3" yes;
+      AMD_PMF_UTIL_SUPPORT = option yes;
       # Intel DPTF (Dynamic Platform and Thermal Framework) Support
       ACPI_DPTF = yes;
 
@@ -301,7 +301,7 @@ let
       XDP_SOCKETS = yes;
       XDP_SOCKETS_DIAG = yes;
       WAN = yes;
-      TCP_AO = whenAtLeast "6.7" yes;
+      TCP_AO = lib.mkIf stdenv.hostPlatform.is64bit (whenAtLeast "6.7" yes);
       TCP_CONG_ADVANCED = yes;
       TCP_CONG_CUBIC = yes; # This is the default congestion control algorithm since 2.6.19
       # Required by systemd per-cgroup firewalling
@@ -386,6 +386,9 @@ let
       INET_ESPINTCP = yes;
       INET6_ESPINTCP = yes;
 
+      # IPsec error counters in /proc/net/xfrm_stat
+      XFRM_STATISTICS = yes;
+
       # enable multipath-tcp
       MPTCP = yes;
       MPTCP_IPV6 = yes;
@@ -410,6 +413,8 @@ let
 
       # Gate for the DINGHAI_PF module
       DINGHAI = whenAtLeast "7.3" yes;
+
+      R8169_LEDS = whenAtLeast "6.8" yes;
     }
     // lib.optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
       # Not enabled by default, hides modules behind it
@@ -502,6 +507,9 @@ let
         AGP = lib.mkIf (with stdenv.hostPlatform; isPower || isx86) yes;
         DRM = yes;
 
+        # Allow usage of DRM_Log
+        DRM_CLIENT_LOG = whenAtLeast "6.14" yes;
+
         DRM_LEGACY = whenOlder "6.8" no;
 
         # Must be the same as CONFIG_DRM
@@ -567,7 +575,11 @@ let
       }
       //
         lib.optionalAttrs
-          (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux")
+          (
+            stdenv.hostPlatform.system == "x86_64-linux"
+            || stdenv.hostPlatform.system == "i686-linux"
+            || stdenv.hostPlatform.system == "aarch64-linux"
+          )
           {
             # Enable Hyper-V guest stuff
             HYPERV = whenAtLeast "6.18" yes;
@@ -685,6 +697,9 @@ let
 
       # DAX requires 64BIT via ZONE_DEVICE and MEMORY_HOTPLUG.
       FS_DAX = lib.mkIf stdenv.hostPlatform.is64bit yes;
+      # DAX for virtiofs guests.
+      # Renamed from FUSE_DAX in 7.4, which made it no longer `default y`
+      FUSE_VDAX = lib.mkIf stdenv.hostPlatform.is64bit (whenAtLeast "7.4" yes);
 
       TMPFS = yes;
       TMPFS_POSIX_ACL = yes;
@@ -769,6 +784,8 @@ let
 
       EROFS_FS_ZIP_DEFLATE = whenAtLeast "6.6" yes;
       EROFS_FS_ZIP_ZSTD = whenAtLeast "6.10" yes;
+      EROFS_FS_PCPU_KTHREAD = whenAtLeast "6.3" yes;
+      EROFS_FS_PAGE_CACHE_SHARE = whenAtLeast "7.0" yes;
 
       # Native Language Support modules, needed by some filesystems
       NLS = yes;
@@ -814,6 +831,9 @@ let
       # This does not have any effect if a program does not support it
       SECURITY_LANDLOCK = yes;
 
+      # XFRM (IPsec) security hooks for SELinux labeled IPsec
+      SECURITY_NETWORK_XFRM = yes;
+
       # IPE (Integrity Policy Enforcement) - LSM that can enforce file integrity based on
       # fs-verity measurements or dm-verity. Useful for verified boot and immutable /nix/store.
       SECURITY_IPE = whenAtLeast "6.12" yes;
@@ -844,11 +864,11 @@ let
       CRYPTO_ECDSA = yes;
       CRYPTO_MLDSA = whenAtLeast "7.0" yes;
 
-      # Reserve enough space for 12000 single‐module certificates.
+      # Reserve enough space for 10758 single‐module certificates.
       # Current `allmodconfig` builds produce in the region of ~7500 to
       # ~9000 in‐tree modules, so this should be sufficient margin.
       SYSTEM_EXTRA_CERTIFICATE = yes;
-      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (12000 * 260));
+      SYSTEM_EXTRA_CERTIFICATE_SIZE = freeform (toString (10758 * 290));
 
       SECONDARY_TRUSTED_KEYRING = yes;
       SYSTEM_BLACKLIST_KEYRING = yes;
@@ -1068,6 +1088,7 @@ let
       # Enable the 9P cache to speed up NixOS VM tests.
       "9P_FSCACHE" = option yes;
       "9P_FS_POSIX_ACL" = option yes;
+      NET_9P_VSOCK = whenAtLeast "7.4" yes;
     };
 
     huge-page = {
@@ -1195,6 +1216,9 @@ let
         UNIX = yes; # Unix domain sockets.
 
         MD = yes; # Device mapper (RAID, LVM, etc.)
+        DM_VERITY_FEC = yes;
+        DM_VERITY_VERIFY_ROOTHASH_SIG = yes;
+        DM_VERITY_VERIFY_ROOTHASH_SIG_SECONDARY_KEYRING = yes;
 
         # enable support for device trees and overlays
         OF = option yes;
@@ -1244,6 +1268,7 @@ let
         SERIAL_DEV_CTRL_TTYPORT = yes; # enables support for TTY serial devices
 
         BT_HCIBTUSB_MTK = yes; # MediaTek protocol support
+        BT_HCIBTUSB_QCOM = whenAtLeast "7.4" yes; # Qualcomm protocol support (QCC2072)
 
         BT_HCIUART = module; # required for BT devices with serial port interface (QCA6390)
         BT_HCIUART_BCM = option yes; # Broadcom Bluetooth support
@@ -1271,6 +1296,7 @@ let
         # This is unsupported on x86 due to a custom decompression mechanism.
         EFI_ZBOOT = lib.mkIf stdenv.hostPlatform.isAarch64 yes;
 
+        CUSE = module; # used by steve, a system wide jobserver
         CGROUPS = yes; # used by systemd
         FHANDLE = yes; # used by systemd
         SECCOMP = yes; # used by systemd >= 231
@@ -1284,6 +1310,11 @@ let
         JOYSTICK_XPAD_LEDS = option yes; # LED Support for Xbox360 controller 'BigX' LED
 
         KEYBOARD_APPLESPI = lib.mkIf stdenv.hostPlatform.isx86 module;
+
+        # Expose brightness_hw_changed for LEDs changed by firmware, e.g. keyboard backlight hotkeys
+        LEDS_BRIGHTNESS_HW_CHANGED = yes;
+        # Defaults to LEDS_BRIGHTNESS_HW_CHANGED
+        LEDS_TRIGGERS_HW_CHANGED = whenAtLeast "7.4" yes;
 
         KEXEC_FILE = option yes;
         KEXEC_JUMP = option yes;

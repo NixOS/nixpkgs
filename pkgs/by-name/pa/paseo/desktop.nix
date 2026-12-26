@@ -6,6 +6,7 @@
   src,
   version,
 
+  actool,
   autoPatchelfHook,
   buildNpmPackage,
   copyDesktopItems,
@@ -40,6 +41,7 @@ buildNpmPackage {
     makeWrapper
     python3
   ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ actool ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     autoPatchelfHook
     copyDesktopItems

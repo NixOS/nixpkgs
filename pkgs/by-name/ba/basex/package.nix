@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "basex";
-  version = "13.0";
+  version = "13.2";
 
   src = fetchurl {
     url = "http://files.basex.org/releases/${finalAttrs.version}/BaseX${
       builtins.replaceStrings [ "." ] [ "" ] finalAttrs.version
     }.zip";
-    hash = "sha256-WUzF5MO7i25p2j/ru4w53nJREut/3/4JygNLdPyZTnI=";
+    hash = "sha256-rZ/UVlRYO1+QgRcaNAMIGJKS4HEz4a0gn8eDJ4REH+I=";
   };
 
   nativeBuildInputs = [

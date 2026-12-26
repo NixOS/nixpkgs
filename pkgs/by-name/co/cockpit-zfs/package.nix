@@ -1,6 +1,7 @@
 {
   acl,
   bash,
+  bashNonInteractive,
   cockpit,
   coreutils,
   fetchFromGitHub,
@@ -47,6 +48,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-nm3iHf9Rm5JFKzH0HAvglkQPFIV6Fl1e9WvNdqevTug=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     nodejs
@@ -54,6 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
     yarn-berry
     yarn-berry.yarnBerryConfigHook
   ];
+
+  # Shebangs of the zed.d scripts
+  buildInputs = [ bashNonInteractive ];
 
   disallowedRequisites = [ finalAttrs.offlineCache ];
 
@@ -79,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
     util-linux
     zfs
     cockpit.passthru.python3Packages.pyudev
-    cockpit.passthru.python3Packages.py-libzfs
+    cockpit.passthru.python3Packages.libzfs
   ];
 
   env = {

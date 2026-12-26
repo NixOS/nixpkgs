@@ -8,14 +8,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "sphinx-llms-txt";
-  version = "0.7.1";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jdillard";
     repo = "sphinx-llms-txt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9uj5UYl6/TppGd3zuGUpxiY9U6/65ffWDPKaX7ut4zg=";
+    hash = "sha256-/DJYWj7JsilvA2AG2t/wPGdlZ5zlZ+7ej3SxQ1qtdfM=";
   };
 
   build-system = [

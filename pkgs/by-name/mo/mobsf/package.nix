@@ -25,9 +25,8 @@ let
     shelljob
     asn1crypto
     distro
-    pdfkit
     google-play-scraper
-    frida-python
+    frida
     tldextract
     openstep-parser
     svgutils
@@ -98,9 +97,8 @@ buildPythonApplication (finalAttrs: {
     shelljob
     asn1crypto
     distro
-    pdfkit
     google-play-scraper
-    frida-python
+    frida
     tldextract
     openstep-parser
     svgutils

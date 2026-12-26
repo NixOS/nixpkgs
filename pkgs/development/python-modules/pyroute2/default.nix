@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyroute2";
-  version = "0.9.7";
+  version = "0.9.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "svinota";
     repo = "pyroute2";
     tag = finalAttrs.version;
-    hash = "sha256-vMgEsYChuHc1FjgcEuxpWOMtIvYRvzQvRppivOU9Pvg=";
+    hash = "sha256-lFlm2gOtf3P/XJkLiIvAyWNOcB7bDGNU4GCA/9dpQ1M=";
   };
 
   build-system = [ setuptools ];

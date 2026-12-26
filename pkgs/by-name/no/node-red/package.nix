@@ -9,16 +9,16 @@
 
 buildNpmPackage rec {
   pname = "node-red";
-  version = "5.0.9";
+  version = "5.0.12";
 
   src = fetchFromGitHub {
     owner = "node-red";
     repo = "node-red";
     tag = version;
-    hash = "sha256-Q4cv9pIyJ6kjGgIZWQxICgrFR2/hO/YgMAAw/8H8rDo=";
+    hash = "sha256-ZFeCWYAJweZwY7mSj2tDM95AJU5qFw7t/eyIV6tn18I=";
   };
 
-  npmDepsHash = "sha256-2gL6bR6L7DQ6YBQ8TQJj48gE3RvtX0r66a966ylusIw=";
+  npmDepsHash = "sha256-ZF7RaTwBiGtvBpuOj0JetEWGLDH6MgHy1lxPSO9h+oE=";
 
   postPatch =
     let

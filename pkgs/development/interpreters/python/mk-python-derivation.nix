@@ -33,7 +33,7 @@
 }:
 
 let
-  inherit (builtins) unsafeGetAttrPos;
+  inherit (builtins) unsafeGetAttrPos warn;
   inherit (lib)
     concatMapStrings
     elem
@@ -351,15 +351,7 @@ lib.extendMkDerivation {
       ]
       ++
         optionals
-          (
-            finalAttrs ? "pname"
-            && finalAttrs ? "version"
-            # We don't care about the METADATA of Python applications.
-            && isPythonModule finalAttrs.passthru
-            # METADATA is unlikely to be correct if pyproject is false or null.
-            && pyproject == true
-            && !isBootstrapPackage
-          )
+          (finalAttrs ? "pname" && finalAttrs ? "version" && !isBootstrapPackage && pyproject != false)
           [
             pythonMetadataCheckHook
           ]
@@ -386,7 +378,17 @@ lib.extendMkDerivation {
           python
         ];
 
-      inherit __structuredAttrs strictDeps;
+      __structuredAttrs =
+        if attrs.__structuredAttrs or false then
+          warn "Explicitly setting `__structuredAttrs = true;` for Python package ${name} is redundant" __structuredAttrs
+        else
+          __structuredAttrs;
+
+      strictDeps =
+        if attrs.strictDeps or false then
+          warn "Explicitly setting `strictDeps = true;` for Python package ${name} is redundant" strictDeps
+        else
+          strictDeps;
 
       env = {
         LANG = "${if python.stdenv.hostPlatform.isDarwin then "en_US" else "C"}.UTF-8";

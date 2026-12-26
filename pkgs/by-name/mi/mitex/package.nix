@@ -9,7 +9,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mitex";
-  version = "0.2.7";
+  version = "0.2.8";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "mitex-rs";
     repo = "mitex";
     tag = finalAttrs.version;
-    hash = "sha256-LoGgRiIQQEKvyYIVjvEjg7OuzDl5hmPsrnunDMPfPLI=";
+    hash = "sha256-0Dbsj5LhB7s92unREqU7/z/nCo2u4oE09/foCVhmK+s=";
   };
 
-  cargoHash = "sha256-Y/RCUAPohQ7lKPUM07zXM/2/RQpqUmF7cr19GUVVk4Y=";
+  cargoHash = "sha256-6gzy8qAMIRs2wpxFxb79bMab9BpTUtW43zB91DUoedM=";
 
   nativeBuildInputs = [ typst ];
 

@@ -6,11 +6,11 @@
 
 let
   pname = "mapillary-desktop-uploader";
-  version = "5.1.1";
+  version = "5.2.2";
 
   src = fetchurl {
     url = "https://tools.mapillary.com/uploader/download/mapillary-uploader-${version}.AppImage";
-    hash = "sha256-DAgR4J/A8LBl7nbLRL8J11UcOiN9ZEyHtXKcjLmkfdE=";
+    hash = "sha256-3Wc82Iag0v0IKngc/hkle8EdErGT84wCLWJqS0zpwX8=";
   };
 
   appimageContents = appimageTools.extract {

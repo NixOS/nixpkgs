@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "mdr";
-  version = "0.2.5";
+  version = "0.3.0";
 
   src = fetchFromGitHub {
     owner = "MichaelMure";
     repo = "mdr";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-ibM3303pXnseAFP9qFTOzj0G/SxRPX+UeRfbJ+MCABk=";
+    sha256 = "sha256-A88/7YOGOcux96gTqlU/tIJRKfG6DVStXkLc6D7IEFY=";
   };
 
-  vendorHash = "sha256-5jzU4EybEGKoEXCFhnu7z4tFRS9fgf2wJXhkvigRM0E=";
+  vendorHash = "sha256-2z0uQE0eZci+2tlEOMwy+vNaoXiZPgvw6E+XW+o3OHw=";
 
   ldflags = [
     "-s"

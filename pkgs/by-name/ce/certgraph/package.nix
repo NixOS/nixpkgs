@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "certgraph";
-  version = "0.1.3";
+  version = "0.2.0";
 
   src = fetchFromGitHub {
     owner = "lanrat";
     repo = "certgraph";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-76OqwLGg+ZMLvY281XvRTSpOq6iLPAnLRjDs/Xee2hQ=";
+    hash = "sha256-yDiy8CqrKNd6Qwo3GscDyZtXrw8nzue6PI8DD0UNO1g=";
   };
 
-  vendorHash = "sha256-AvwoQffkiaK3QsV5UXO0EwFM/Y3DxVMp0brKiFD+N7I=";
+  vendorHash = "sha256-LeZ7Zfm8agfH6IAa26v/C+EcPzcS2bzajv5eH2eMOeY=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

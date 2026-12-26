@@ -17,7 +17,7 @@
   itstool,
   libxml2,
   yelp-tools,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   gsettings-desktop-schemas,
   unzip,
@@ -47,7 +47,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gucharmap";
-  version = "17.0.2";
+  version = "18.0.0";
 
   outputs = [
     "out"
@@ -60,8 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
     domain = "gitlab.gnome.org";
     owner = "GNOME";
     repo = "gucharmap";
-    rev = finalAttrs.version;
-    hash = "sha256-LjXn8cFLqVZmLub0FRscyjg93u6g1EXsv3w0L4iiyqE=";
+    tag = finalAttrs.version;
+    hash = "sha256-rTqwzQVzjxWqFf92N/auk5ddilbl/wvG3Kn/eq7XPJ4=";
   };
 
   strictDeps = true;
@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     intltool
     itstool
     gtk-doc
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     yelp-tools
     libxml2

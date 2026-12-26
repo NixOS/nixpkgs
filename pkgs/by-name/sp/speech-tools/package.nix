@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "http://www.festvox.org/packed/festival/${lib.versions.majorMinor finalAttrs.version}/speech_tools-${finalAttrs.version}-release.tar.gz";
-    sha256 = "1k2xh13miyv48gh06rgsq2vj25xwj7z6vwq9ilsn8i7ig3nrgzg4";
+    hash = "sha256-5P2X7XjxRGQ1jQnzbf6RvBcht8D6ZQPgQ2T7WEeAXcw=";
   };
 
   patches = [
@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
     ./fix-unbonded-variable.patch
     # Fix "ISO C++17 does not allow 'register' storage class specifier
     ./remove-register-specifier.patch
+    # Fix naming conflict with C++20 concepts
+    ./fix-concepts.patch
   ];
 
   buildInputs = [

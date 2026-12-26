@@ -12,7 +12,7 @@
 
 llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "redumper";
-  version = "772";
+  version = "790";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -21,12 +21,8 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     owner = "superg";
     repo = "redumper";
     tag = "b${finalAttrs.version}";
-    hash = "sha256-CTxJ/ANhxDQeCMys/xTzv3VvW+Y7D72LLXEdMvEQojU=";
+    hash = "sha256-Ow1PAANXCty1EtcFIRcoGAJXCcx0OmU60Vj3kyeTkzY=";
   };
-
-  patches = [
-    ./remove-macos-bundling.patch
-  ];
 
   nativeBuildInputs = [
     cmake

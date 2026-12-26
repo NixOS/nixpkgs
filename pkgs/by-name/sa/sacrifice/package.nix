@@ -18,6 +18,9 @@ stdenv.mkDerivation {
     sha256 = "10bvpq63kmszy1habydwncm0j1dgvam0fkrmvkgbkvf804dcjp6g";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     boost
     hepmc2
@@ -41,6 +44,7 @@ stdenv.mkDerivation {
   configureFlags = [
     "--with-HepMC=${hepmc2}"
     "--with-pythia=${pythia}"
+    "--with-LHAPDF=${lhapdf}"
   ];
 
   postInstall =

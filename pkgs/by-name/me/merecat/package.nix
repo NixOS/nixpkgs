@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
+  bashNonInteractive,
   libconfuse,
   libxcrypt,
   testers,
@@ -23,12 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-oIzOXUnCFqd3HPyKp58r+enRRpaE7f9hqNITtxCCB7I=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the printenv CGI example
     libconfuse
     libxcrypt
   ];

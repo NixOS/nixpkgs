@@ -12,7 +12,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "oasdiff";
-  version = "1.37.0";
+  version = "1.46.0";
 
   __darwinAllowLocalNetworking = true;
   __structuredAttrs = true;
@@ -21,10 +21,10 @@ buildGoModule (finalAttrs: {
     owner = "oasdiff";
     repo = "oasdiff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ay9bhSOVIGfO4FTyzldVPnfhAx4jLKsOmXcQMgEm6J4=";
+    hash = "sha256-SN9aex9ZPA7c6asQjvMuprIGGWl0hRMjxsLd5yyuGg4=";
   };
 
-  vendorHash = "sha256-tJQZkSqZtLeQ0exRgMYocSh6N/iexk5Lw0uEOhnIqsM=";
+  vendorHash = "sha256-DdAuFG1hir3wkVuLCBVuYgkixB63WHfPqTOtnk7XyNI=";
 
   subPackages = [ "." ];
 

@@ -5,6 +5,7 @@
   buildGo127Module,
   makeWrapper,
   nix-update-script,
+  nixosTests,
   xray-rules-dat,
   assets ? [
     xray-rules-dat
@@ -13,16 +14,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "xray";
-  version = "26.11.9";
+  version = "26.12.22";
 
   src = fetchFromGitHub {
     owner = "XTLS";
     repo = "Xray-core";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-1XxY2RnbDY2WrCPpsr/jfx1cFIxcBdx2IDGM3ow9MXc=";
+    hash = "sha256-DZK7cBugUGFqrIfB1aofmu4mFIwPKzeeuk5/K7wSbSo=";
   };
 
-  vendorHash = "sha256-67Z5i14wwGBVTiUKzijNUctbNK93n/dpKFpwJZG8ysw=";
+  vendorHash = "sha256-bYugtT6FkESV0vXb0kb+KGvDnSTdAMpmWQMM6mAw9DU=";
 
   patches = [
     ./use-system-certs.patch
@@ -62,6 +63,7 @@ buildGo127Module (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { };
+    tests = nixosTests.xray;
   };
 
   meta = {

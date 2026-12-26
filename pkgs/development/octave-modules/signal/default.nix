@@ -11,13 +11,13 @@
 
 buildOctavePackage rec {
   pname = "signal";
-  version = "1.4.8";
+  version = "1.4.9";
 
   src = fetchFromGitHub {
     owner = "gnu-octave";
     repo = "octave-signal";
     tag = version;
-    hash = "sha256-0Nq/3TDsJ9b14so99z8Y9864JZThfORn4Bc8rtfMnBk=";
+    hash = "sha256-oBLxpBKX6S71GuyFuFhLJnOi7EFyGwyYot3acl9CAdU=";
   };
 
   requiredOctavePackages = [

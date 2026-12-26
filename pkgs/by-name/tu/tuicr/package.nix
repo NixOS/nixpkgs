@@ -2,17 +2,19 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  aws-lc,
   gitMinimal,
   versionCheckHook,
   libgit2,
   nix-update-script,
   oniguruma,
   pkg-config,
+  ps,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tuicr";
-  version = "0.28.0";
+  version = "0.31.0";
 
   __structuredAttrs = true;
 
@@ -20,12 +22,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "agavra";
     repo = "tuicr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Q1VcRGTN3BO/UYTY0/SBN05v/0Dy+iEUNFshHoBjNVM=";
+    hash = "sha256-zz5Zk9anj0OcHkb/HDcBR6kn2HtJxanz5iksJiRRke4=";
   };
 
-  cargoHash = "sha256-+HbzMHq3OCuF+RCGXaLSbN4+xcFTYyKUI54advFKcEU=";
+  cargoHash = "sha256-iX3Tx+/HgkuVNfvs0jLLDw1SI7nNTyKhF8v2uRqocD4=";
 
   buildInputs = [
+    aws-lc
     libgit2
     oniguruma
   ];
@@ -34,6 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeCheckInputs = [
     gitMinimal
+    ps
   ];
 
   checkFlags = [
@@ -45,6 +49,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     versionCheckHook
   ];
   doInstallCheck = true;
+
+  __darwinAllowLocalNetworking = true;
 
   passthru.updateScript = nix-update-script { };
 

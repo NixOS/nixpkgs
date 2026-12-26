@@ -19,7 +19,7 @@ let
   flutter = flutter347;
   srcInfo = lib.importJSON ./src-info.json;
   description = "Third-party Bilibili client developed in Flutter";
-  version = "2.2.0.2";
+  version = "2.2.1";
 in
 flutter.buildFlutterApplication {
   pname = "piliplus";
@@ -119,7 +119,12 @@ flutter.buildFlutterApplication {
 
   flutterBuildFlags = [ "--dart-define-from-file=pili_release.json" ];
 
-  extraWrapProgramArgs = "--prefix LD_LIBRARY_PATH : $out/app/piliplus/lib";
+  extraWrapProgramArgs = [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    "${placeholder "out"}/app/piliplus/lib"
+  ];
 
   postInstall = ''
     declare -A sizes=(

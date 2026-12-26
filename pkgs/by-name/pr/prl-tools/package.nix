@@ -134,11 +134,6 @@ stdenv.mkDerivation (finalAttrs: {
           --prefix LD_LIBRARY_PATH ':' "${libPath}" \
           --prefix PATH ':' "${scriptPath}"
       done
-
-      substituteInPlace ../99prltoolsd-hibernate \
-        --replace-fail "/bin/bash" "${bash}/bin/bash"
-
-      install -Dm644 ../99prltoolsd-hibernate $out/etc/pm/sleep.d
     )
 
     runHook postInstall

@@ -34,6 +34,6 @@ stdenvNoCC.mkDerivation rec {
       Debian version.
     '';
     license = lib.licenses.unfreeRedistributable;
-    maintainers = [ lib.maintainers.auntie ];
+    maintainers = [ ];
   };
 }

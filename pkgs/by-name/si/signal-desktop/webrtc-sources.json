@@ -1,10 +1,10 @@
 {
     "src": {
         "args": {
-            "hash": "sha256-Fn0X3VOrx9xsLMP10WvcBZKiWg0p4i4S505M/6jxwp0=",
+            "hash": "sha256-J2qSChJYRSSilC1XSGrhIkoH8NTqtx4MGY0sZypVAtA=",
             "owner": "signalapp",
             "repo": "webrtc",
-            "tag": "8037b"
+            "tag": "8037h"
         },
         "fetcher": "fetchFromGitHub"
     },
@@ -499,8 +499,8 @@
     },
     "src/tools": {
         "args": {
-            "hash": "sha256-MPSwuHgpxf9NczeGSlpnI1+RxIMLSosZU5n2akxIDTM=",
-            "rev": "b4235c8a2ce2b9daf74657dbd3b869d23235e87a",
+            "hash": "sha256-xwC1raxrMaGWo/qN9fUyfN8SJd/rCSllN5oDi83xu8o=",
+            "rev": "cb56cfe8ee79eb6941be2be94b34bb222ff1b68f",
             "url": "https://chromium.googlesource.com/chromium/src/tools"
         },
         "fetcher": "fetchFromGitiles"

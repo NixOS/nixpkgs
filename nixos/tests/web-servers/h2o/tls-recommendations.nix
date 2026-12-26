@@ -27,7 +27,7 @@ let
               "intermediate"
             ])
             {
-              openssl = pkgs.openssl_legacy;
+              openssl = pkgs.openssl_3_5;
             }
         );
         defaultTLSRecommendations = "modern"; # prove overridden

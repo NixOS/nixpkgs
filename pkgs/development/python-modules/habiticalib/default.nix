@@ -13,12 +13,12 @@
   pytest-cov-stub,
   pytestCheckHook,
   pythonOlder,
-  syrupy_5,
+  syrupy,
 }:
 
 buildPythonPackage rec {
   pname = "habiticalib";
-  version = "0.4.7";
+  version = "0.4.8";
   pyproject = true;
 
   disabled = pythonOlder "3.12";
@@ -27,16 +27,12 @@ buildPythonPackage rec {
     owner = "tr4nt0r";
     repo = "habiticalib";
     tag = "v${version}";
-    hash = "sha256-ZZY7UnA4d4JNHGLMtaEGobAgzAwYDgL2SUGfxGABxTs=";
+    hash = "sha256-33MTIE17PCrOmAcVsAbFjH/jDuV2SX5G0obc82IwULk=";
   };
 
   build-system = [
     hatch-regex-commit
     hatchling
-  ];
-
-  pythonRelaxDeps = [
-    "orjson"
   ];
 
   dependencies = [
@@ -51,7 +47,7 @@ buildPythonPackage rec {
     pytest-asyncio
     pytest-cov-stub
     pytestCheckHook
-    syrupy_5
+    syrupy
   ];
 
   pythonImportsCheck = [ "habiticalib" ];

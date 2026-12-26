@@ -5,13 +5,13 @@
 }:
 mkLibretroCore rec {
   core = "atari800";
-  version = "0-unstable-2026-09-01";
+  version = "0-unstable-2026-12-23";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "libretro-atari800";
-    rev = "4e7fbc73765c1a9670c7506616046ad1d4ccda51";
-    hash = "sha256-U5fP0mQjqhOmynqYoQuV3mF+svUbfBjxiKYEN2W2+4U=";
+    rev = "6e9be66945185083ad5eb58c19c22383a54b9f41";
+    hash = "sha256-AjV3157aB7q2r3+HqMuZczp/jdJaP8IAYJGkYls4czM=";
   };
 
   makefile = "Makefile";

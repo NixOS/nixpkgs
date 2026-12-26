@@ -94,6 +94,8 @@ let
         runHook preInstall
         mkdir -p $out/bin
         mv -t $out/bin ${builtins.concatStringsSep " " (map (dir: "Pianoteq*/${dir}/*") archdirs)}
+        mkdir -p $out/lib/lv2
+        ln -s -t $out/lib/lv2 "$out/bin/${mainProgram}.lv2"
         install -Dm644 ${./pianoteq.svg} $out/share/icons/hicolor/scalable/apps/pianoteq.svg
         for size in 16 22 32 48 64 128 256; do
           dir=$out/share/icons/hicolor/"$size"x"$size"/apps

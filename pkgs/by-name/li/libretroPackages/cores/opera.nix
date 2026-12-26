@@ -6,13 +6,13 @@
 }:
 mkLibretroCore {
   core = "opera";
-  version = "0-unstable-2026-10-28";
+  version = "0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "opera-libretro";
-    rev = "54fe4f3754e9b69c83ff50b5def5d6c60fef06ce";
-    hash = "sha256-FpzDTvKN10FRHW32ds3/qRUhexk2nsGjyw0f8sbc+kE=";
+    rev = "ad9d717a44076282f059830ddf52f716bbd844d2";
+    hash = "sha256-GKrBszu+rJaeiciPrmOHZnRsnf0dG2K3/2o5kCfi47w=";
   };
 
   makefile = "Makefile";

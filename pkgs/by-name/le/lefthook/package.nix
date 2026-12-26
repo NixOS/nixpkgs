@@ -8,16 +8,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "lefthook";
-  version = "2.2.2";
+  version = "2.3.3";
 
   src = fetchFromGitHub {
     owner = "evilmartians";
     repo = "lefthook";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-8Gl+Q1xU3nPYWfPI9o+o5b29tZ5ca3eb0YeApnaQ2LI=";
+    hash = "sha256-hJ6nddppHG3KEyBHrZXCXUa1fNvOB27e3/+HjowsMB8=";
   };
 
-  vendorHash = "sha256-EbyzNWEEE85MawYQZUyHPvQJ13DcaCSXYv4JFC+GSac=";
+  vendorHash = "sha256-lx70OAFPeZrVrpg2WNRJUgy56zYAt4ZcpsNbQq7+/Qk=";
 
   nativeBuildInputs = [ installShellFiles ];
 

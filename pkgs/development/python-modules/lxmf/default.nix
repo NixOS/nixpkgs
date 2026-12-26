@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lxmf";
-  version = "1.3.0";
+  version = "1.3.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version;
     pname = "lxmf";
-    hash = "sha256-WEdTSn5pdoQl4C/xWQlrrzhayZwJGdp56e0BAOj0aBQ=";
+    hash = "sha256-1+PCUrm+JLCK+SOZVeu78X4ArEIeGemTr+Iq/yLtM7s=";
   };
 
   build-system = [ setuptools ];
@@ -45,10 +45,7 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/markqvist/lxmf";
     changelog = "https://github.com/markqvist/LXMF/releases/tag/${finalAttrs.version}";
     license = lib.licenses.reticulum;
-    maintainers = with lib.maintainers; [
-      drupol
-      fab
-    ];
+    maintainers = with lib.maintainers; [ fab ];
     mainProgram = "lxmd";
   };
 })

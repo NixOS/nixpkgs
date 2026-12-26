@@ -5,18 +5,19 @@
   pytestCheckHook,
   requests,
   setuptools,
+  xmltodict,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyhik";
-  version = "0.4.8";
+  version = "0.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mezz64";
     repo = "pyHik";
     tag = finalAttrs.version;
-    hash = "sha256-QsWjue4rv0DMgeWQr13fxDbpBLLQrWf7xRqPaCEYDYc=";
+    hash = "sha256-pMoFRloLoiidi9muFpkHTE+bLMIhZSCFoDZSO1CKGR8=";
   };
 
   build-system = [
@@ -25,6 +26,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     requests
+    xmltodict
   ];
 
   # Tests are disabled due to fragile XML namespace assertions

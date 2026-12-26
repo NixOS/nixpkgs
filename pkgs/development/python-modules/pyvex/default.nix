@@ -1,15 +1,15 @@
 {
   lib,
   stdenv,
-  bitstring,
-  buildPythonPackage,
+  bitstring_4,
   buildPackages,
+  buildPythonPackage,
   cffi,
   cmake,
   fetchFromGitHub,
   ninja,
+  pyprojectVersionPatchHook,
   pytestCheckHook,
-  pythonOlder,
   scikit-build-core,
 }:
 
@@ -17,16 +17,14 @@ buildPythonPackage (finalAttrs: {
   pname = "pyvex";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
   # nixpkgs-update: no auto update
-  version = "10.0.5";
+  version = "10.0.8";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "pyvex";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3tYpSYdPZQ1aKAVonG9sMHZSjAguGIXQwNFSgL9J6bY=";
+    hash = "sha256-uBorm371eTLDbjN+wS8+C4SNiy09q5dYLuJLUqW5+rw=";
     fetchSubmodules = true;
   };
 
@@ -36,7 +34,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    bitstring
+    # pyvex requires bitstring<5 (uses the removed ConstBitStream API)
+    bitstring_4
     cffi
   ];
 
@@ -45,11 +44,16 @@ buildPythonPackage (finalAttrs: {
   nativeBuildInputs = [
     cmake
     ninja
+    pyprojectVersionPatchHook
   ];
 
   dontUseCmakeConfigure = true;
 
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'scikit-build-core ~= 1.0.2' scikit-build-core
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace vex/Makefile-gcc \
       --replace-fail '/usr/bin/ar' 'ar'
   '';

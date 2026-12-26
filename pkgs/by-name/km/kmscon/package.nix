@@ -15,7 +15,7 @@
   zlib,
   pango,
   pkg-config,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_42,
   python3,
   ncurses,
@@ -33,13 +33,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "kmscon";
-  version = "10.1.1";
+  version = "10.1.3";
 
   src = fetchFromGitHub {
     owner = "kmscon";
     repo = "kmscon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OISEwWBrZTnxfmvr9p+fVjM7cnF6GtAFiLmBTOW54N4=";
+    hash = "sha256-2iot/EFBMbYVIJEFV+3LBC22cbexuwQdVR6dopADRqg=";
   };
 
   strictDeps = true;
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     meson
     ninja
-    docbook_xsl
+    docbook-xsl-nons
     pkg-config
     libxslt # xsltproc
     docbook_xml_dtd_42

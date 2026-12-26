@@ -4,9 +4,7 @@
   linuxHeaders,
   buildPackages,
   libopcodes,
-  libopcodes_2_38,
   libbfd,
-  libbfd_2_38,
   elfutils,
   openssl,
   readline,
@@ -40,25 +38,14 @@ stdenv.mkDerivation (finalAttrs: {
     bison
     flex
   ];
-  buildInputs =
-    (
-      if (lib.versionAtLeast finalAttrs.version "5.20") then
-        [
-          libopcodes
-          libbfd
-        ]
-      else
-        [
-          libopcodes_2_38
-          libbfd_2_38
-        ]
-    )
-    ++ [
-      elfutils
-      zlib
-      openssl
-      readline
-    ];
+  buildInputs = [
+    libopcodes
+    libbfd
+    elfutils
+    zlib
+    openssl
+    readline
+  ];
 
   preConfigure = ''
     patchShebangs scripts/bpf_doc.py

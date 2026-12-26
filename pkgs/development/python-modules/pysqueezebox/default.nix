@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "pysqueezebox";
-  version = "0.14.0";
+  version = "0.14.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rajlaud";
     repo = "pysqueezebox";
     tag = "v${version}";
-    hash = "sha256-aJKUgFTAfBZzzhtzklzOCgknk4Yk2i8YPqeVR6/444Q=";
+    hash = "sha256-tyZcEMU3TgPHqfVbuK3IeLIh5Cu3Y40PEU5yAxKUa7c=";
   };
 
   build-system = [ setuptools ];

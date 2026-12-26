@@ -9,7 +9,6 @@
   gotestsum,
   fetchNpmDeps,
   npmHooks,
-  npm-lockfile-fix,
 }:
 
 {
@@ -76,9 +75,6 @@ buildGoModule (
           src = "${src}/webapp";
           hash = npmDepsHash;
           forceGitDeps = true;
-          postFetch = ''
-            ${lib.getExe npm-lockfile-fix} package-lock.json
-          '';
         }
       else
         null;

@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "amazon-ecs-agent";
-  version = "1.108.2";
+  version = "1.108.4";
 
   src = fetchFromGitHub {
     rev = "v${finalAttrs.version}";
     owner = "aws";
     repo = "amazon-ecs-agent";
-    hash = "sha256-v1SCDx6lqP9upCEeoQHzSO7nYfV675Xh1CYfBzslyfU=";
+    hash = "sha256-iwtLEkUUqOv41io/Qzh+0iYILvJpVvZ6fZQ17mcEWiA=";
   };
 
   vendorHash = null;

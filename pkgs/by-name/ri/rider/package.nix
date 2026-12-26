@@ -1,5 +1,6 @@
 {
   # keep-sorted start
+  curl,
   dotnetCorePackages,
   expat,
   fetchurl,
@@ -8,7 +9,9 @@
   jetbrains-libdbm,
   lib,
   libice,
+  libsecret,
   libsm,
+  libuuid,
   libx11,
   libxcb-keysyms,
   libxcrypt,
@@ -16,7 +19,9 @@
   lttng-ust_2_12,
   musl,
   openssl,
+  p11-kit,
   stdenv,
+  webkitgtk_4_1,
   xz,
   # keep-sorted end
 }:
@@ -44,6 +49,9 @@ in
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ jetbrains.sharedLibsHook ];
 
+  # Android provides liblog.so for the mobile debugger agent.
+  autoPatchelfIgnoreMissingDeps = lib.optionals stdenv.hostPlatform.isLinux [ "liblog.so" ];
+
   # TODO: Some of these dependencies should probably also be added on Darwin - however it seems that JetBrains bundles them all? Unclear.
   #       Somebody with a Darwin machine should investigate this.
   buildInputs =
@@ -55,6 +63,13 @@ in
       musl
       openssl
       # keep-sorted end
+
+      # libmsalruntime.so
+      curl
+      libsecret
+      libuuid
+      p11-kit
+      webkitgtk_4_1
     ]
     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch) [
       # keep-sorted start
@@ -81,7 +96,10 @@ in
       Rider supports .NET Core, .NET Framework and Mono based projects.
       This lets you develop a wide array of applications including .NET desktop apps, services and libraries, Unity games, ASP.NET and ASP.NET Core web applications.
     '';
-    maintainers = with lib.maintainers; [ raphaelr ];
+    maintainers = with lib.maintainers; [
+      flaviut
+      raphaelr
+    ];
     teams = [ lib.teams.jetbrains ];
     license = lib.licenses.unfree;
     sourceProvenance =

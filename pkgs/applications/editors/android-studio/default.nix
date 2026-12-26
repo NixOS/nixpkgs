@@ -75,41 +75,41 @@ let
         }
     );
   stableVersion = {
-    version = "2026.2.2.8"; # "Android Studio Rabbit 2 | 2026.2.2"
+    version = "2026.2.3.6"; # "Android Studio Rabbit 3 | 2026.2.3"
     sources = {
       x86_64-linux = {
-        sha256Hash = "sha256-tH/cwHAwGWGKev1a0YIsr8XeZr7ZhGQL4pd6D9tTgwQ=";
-        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.2.8/android-studio-rabbit2-linux.tar.gz";
+        sha256Hash = "sha256-v4Nc7863yqo4Zm2JtntrJQLNdeM/DX4cOaM7XzSfCIk=";
+        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.3.6/android-studio-rabbit3-linux.tar.gz";
       };
       aarch64-darwin = {
-        sha256Hash = "sha256-oNBnKwYRnNMEhnwVfCUklog2Je+6oh3uLYY3h5wydxM=";
-        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.2.8/android-studio-rabbit2-mac_arm.dmg";
+        sha256Hash = "sha256-dRbpbihqK4kh87hib9JzfNrnS7BG+RGFFZiLPQcdXRQ=";
+        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.6/android-studio-rabbit3-mac_arm.dmg";
       };
     };
   };
   betaVersion = {
-    version = "2026.2.2.7"; # "Android Studio Rabbit 2 | 2026.2.2 RC 2"
+    version = "2026.3.1.7"; # "Android Studio Stingray 1 | 2026.3.1 RC 1"
     sources = {
       x86_64-linux = {
-        sha256Hash = "sha256-DRwN9h4bMlxiQ68B7//FxWGEmsRGjBQXusmWnPakrG4=";
-        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.2.7/android-studio-rabbit2-rc2-linux.tar.gz";
+        sha256Hash = "sha256-VkaSKCmRbTlzQK/Om77FsqgpSC7x6aoFcHjRjQe4+zw=";
+        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.3.1.7/android-studio-stingray1-rc1-linux.tar.gz";
       };
       aarch64-darwin = {
-        sha256Hash = "sha256-pUimObRriMmlPqX/Vkl3ZdD25MYgvat9CVKEXqQ98yE=";
-        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.2.7/android-studio-rabbit2-rc2-mac_arm.dmg";
+        sha256Hash = "sha256-Czwd/fKPd8mny2RUri5b81XwYZLf3Afda6y+bSCYgi4=";
+        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.3.1.7/android-studio-stingray1-rc1-mac_arm.dmg";
       };
     };
   };
   latestVersion = {
-    version = "2026.2.3.3"; # "Android Studio Rabbit 3 | 2026.2.3 Canary 3"
+    version = "2026.3.2.1"; # "Android Studio Stingray 2 | 2026.3.2 Canary 1"
     sources = {
       x86_64-linux = {
-        sha256Hash = "sha256-/C3RVF5Kwd9WJFmxRLbIxINOHVJ6xhgvDazZpVnjMH8=";
-        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.3.3/android-studio-rabbit3-canary3-linux.tar.gz";
+        sha256Hash = "sha256-iRaJsWKr0+IAEs64SP5EcRxJZNr88/zygsJDiJtkXgs=";
+        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.3.2.1/android-studio-stingray2-canary1-linux.tar.gz";
       };
       aarch64-darwin = {
-        sha256Hash = "sha256-bPfPEyQ2eks1scIfHhO5eAHJt4d1vqRYd6UQo1K9W1I=";
-        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.3.3/android-studio-rabbit3-canary3-mac_arm.dmg";
+        sha256Hash = "sha256-nGnkmY6Mb5gJWamOheDSmuM0FdPLO2HOaVBhhsIc+U4=";
+        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.3.2.1/android-studio-stingray2-canary1-mac_arm.dmg";
       };
     };
   };

@@ -25,7 +25,6 @@
   libxrandr,
   libxscrnsaver,
   libxtst,
-  luau,
   makeWrapper,
   miniz,
   ninja,
@@ -141,6 +140,13 @@ let
     tag = "twilit-v1";
     hash = "sha256-09sjxnCl1ZOJHTFUIBhwpR4zK6+uCScknjE7YDlUvJw=";
   };
+  # the version upstream pins, luau >= 0.747 dropped the 64-bit integer API
+  luauSrc = fetchFromGitHub {
+    owner = "luau-lang";
+    repo = "luau";
+    tag = "0.734";
+    hash = "sha256-s3UdKdMVc7PNKZpD+ZutC/+ux3UsGW7HSDjhbagTJgM=";
+  };
   # dusklight expects the amalgamated source code from the github release
   minizAmalgamSrc = miniz.overrideAttrs (old: {
     pname = "miniz-amalgam-source";
@@ -254,7 +260,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FUNCHOOK" funchookSrc.outPath)
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_IMGUI" imguiSrc.outPath)
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_LUABRIDGE3" luaBridge3Src.outPath)
-    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_LUAU" luau.src.outPath)
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_LUAU" luauSrc.outPath)
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MINIZ" minizAmalgamSrc.outPath)
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_PICOSHA2" picosha2Src.outPath)
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_RMLUI" rmluiSrc.outPath)

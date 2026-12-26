@@ -7,7 +7,7 @@
   glib-networking,
   asciidoc,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   desktopToDarwinBundle,
   libxml2,
   libxslt,
@@ -64,7 +64,7 @@ python3.pkgs.buildPythonApplication {
     qt6Packages.wrapQtAppsHook
     asciidoc
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libxml2
     libxslt
   ]
@@ -124,7 +124,7 @@ python3.pkgs.buildPythonApplication {
 
   postInstall = ''
     # Patch python scripts
-    buildPythonPath "$out $propagatedBuildInputs"
+    buildPythonPath "$out ''${propagatedBuildInputs[*]}"
     scripts=$(grep -rl python "$out"/share/qutebrowser/{user,}scripts/)
     for i in $scripts; do
       patchPythonScript "$i"
@@ -162,9 +162,6 @@ python3.pkgs.buildPythonApplication {
     license = lib.licenses.gpl3Plus;
     mainProgram = "qutebrowser";
     platforms = if enableWideVine then [ "x86_64-linux" ] else qt6Packages.qtwebengine.meta.platforms;
-    knownVulnerabilities = [
-      "Still accepts eMudhra TLS certs."
-    ];
     maintainers = with lib.maintainers; [
       rnhmjoj
       dotlambda

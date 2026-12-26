@@ -10,7 +10,7 @@
   # tests
   pytest-instafail,
   pytest-xdist,
-  pytestCheckHook,
+  pytest9_1CheckHook,
 
   # passthru
   gitUpdater,
@@ -42,7 +42,10 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     pytest-instafail
     pytest-xdist
-    pytestCheckHook
+    # Internal Error with pytest 9.2
+    # AssertionError: ('tests/test_system.py::TestCpuAPIs::test_getloadavg', <WorkerController gw21>)
+    # assert not 'tests/test_system.py::TestCpuAPIs::test_getloadavg'
+    pytest9_1CheckHook
   ];
 
   # Segfaults on darwin:
@@ -69,11 +72,7 @@ buildPythonPackage (finalAttrs: {
     "sensors_temperatures"
     "user"
     "test_disk_partitions" # problematic on Hydra's Linux builders, apparently
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-    # Asserts that glibc holds live mmap'ed chunks, which depends on the allocation pattern.
-    # Fails on aarch64-linux: assert 0 > 0 (mmap_used)
-    "test_heap_info"
+    "test_heap_info" # depends on exact allocation pattern
   ];
 
   preCheck = ''

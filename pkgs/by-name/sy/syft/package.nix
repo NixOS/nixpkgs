@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "syft";
-  version = "1.56.0";
+  version = "1.58.0";
 
   src = fetchFromGitHub {
     owner = "anchore";
     repo = "syft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oQAEvZnFn3dKgrCI+CtLs7Bw20y5T0X/NgWoaelkwhI=";
+    hash = "sha256-xualNd8AChZ5zhRgc3ZQf3ZSghi5BUEYLqrZjJvm+SU=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
   # hash mismatch with darwin
   proxyVendor = true;
 
-  vendorHash = "sha256-eM4RDLcHRoREVmsua4sJMqsH/LZFGzgQBYqIw0XKwdI=";
+  vendorHash = "sha256-tEot06oI/0VqQtP9s6lJ8ht+Ssae+Mz1rvhth6yR1aQ=";
 
   nativeBuildInputs = [ installShellFiles ];
 
@@ -50,8 +50,8 @@ buildGoModule (finalAttrs: {
   '';
 
   preBuild = ''
-    ldflags+=" -X main.gitCommit=$(cat COMMIT)"
-    ldflags+=" -X main.buildDate=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X main.gitCommit=$(cat COMMIT)")
+    ldflags+=("-X main.buildDate=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   # tests require a running docker instance
@@ -73,6 +73,8 @@ buildGoModule (finalAttrs: {
 
     runHook postInstallCheck
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "CLI tool and library for generating a Software Bill of Materials from container images and filesystems";

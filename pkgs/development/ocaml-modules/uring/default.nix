@@ -2,7 +2,9 @@
   lib,
   ocaml,
   version ?
-    if lib.versionAtLeast ocaml.version "5.2" then
+    if lib.versionAtLeast ocaml.version "5.4" then
+      "2.15.2"
+    else if lib.versionAtLeast ocaml.version "5.2" then
       "2.15.1"
     else if lib.versionAtLeast ocaml.version "5.1" then
       "2.14.0"
@@ -32,6 +34,10 @@ let
       "2.15.1" = {
         minimalOCamlVersion = "5.2.0";
         hash = "sha256-j7ivQPKDbOIqjycknQsSI+eQjrAv3U66tWmEIUTdwLE=";
+      };
+      "2.15.2" = {
+        minimalOCamlVersion = "5.2.0";
+        hash = "sha256-zJxaSUKEF8DxNxFZ3m8yjvokdyY7NFl+ls0f4B6ePpA=";
       };
     }
     .${version};

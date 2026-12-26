@@ -5,7 +5,6 @@
   aioresponses,
   asyncclick,
   buildPythonPackage,
-  fetchpatch,
   fetchPypi,
   firebase-messaging,
   freezegun,
@@ -18,32 +17,26 @@
   pytestCheckHook,
   pytz,
   typing-extensions,
-  websockets,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "ring-doorbell";
-  version = "0.9.14";
+  version = "0.11.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "ring_doorbell";
     inherit (finalAttrs) version;
-    hash = "sha256-M99nwMuo0OziuJpNzuZgK69HtE+/wbOgheij1UwBaRc=";
+    hash = "sha256-5m4qMLyx6znXSsPYCEVclM/wuO6PuINKHUAJzGmGJY8=";
   };
 
-  patches = [
-    # https://github.com/python-ring-doorbell/python-ring-doorbell/pull/494
-    (fetchpatch {
-      name = "replace-async-timeout-with-asyncio.timeout.patch";
-      url = "https://github.com/python-ring-doorbell/python-ring-doorbell/commit/771243153921ec2cfb5f103b08ed08cccbe2e760.patch";
-      excludes = [
-        ".github/workflows/ci.yml"
-        "uv.lock"
-      ];
-      hash = "sha256-l6CUg3J6FZ0c0v0SSqvndjl4XeBhGFy/uWHPkExCM50=";
-    })
-  ];
+  postPatch = ''
+    substituteInPlace ring_doorbell/listen/eventlistener.py ring_doorbell/webrtcstream.py \
+      --replace-fail 'from async_timeout import timeout as asyncio_timeout' \
+                     'from asyncio import timeout as asyncio_timeout'
+  '';
+
+  pythonRemoveDeps = [ "async-timeout" ];
 
   pythonRelaxDeps = [ "requests-oauthlib" ];
 
@@ -57,7 +50,6 @@ buildPythonPackage (finalAttrs: {
     oauthlib
     pytz
     typing-extensions
-    websockets
   ];
 
   nativeCheckInputs = [

@@ -15,7 +15,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dprint";
-  version = "0.64.3";
+  version = "0.67.1";
   __structuredAttrs = true;
 
   # Prefer repository rather than crate here
@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "dprint";
     repo = "dprint";
     tag = finalAttrs.version;
-    hash = "sha256-F5hsWyApk/a3rTHZqUF8gGxOsu8b1pJKiUwfdC6uG9w=";
+    hash = "sha256-qM4lj+0qh6o80TKNxnPfwf3eFsfPVW0Lz01kza/ThKU=";
   };
 
-  cargoHash = "sha256-Q9U6HrRd/uv7VipV7hZkKHBt0ERDBpqMj7IW9nIMP4g=";
+  cargoHash = "sha256-UJSjER/1ySptDHXtSm8Ycu7z8qqF5wfn3xEKH4Npuxo=";
 
   nativeBuildInputs = [
     makeBinaryWrapper
@@ -63,6 +63,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkFlags = [
     # Require cargo is running
     "--skip=utils::process::test"
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+    # Fails in sandbox
+    "--skip=environment::real_environment::test::should_watch_files_that_may_not_exist"
   ];
 
   postInstall =

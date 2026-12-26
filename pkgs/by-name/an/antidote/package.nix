@@ -5,14 +5,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.3.0";
+  version = "2.4.0";
   pname = "antidote";
 
   src = fetchFromGitHub {
     owner = "mattmc3";
     repo = "antidote";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qPkXbKm0EEivwtQyuVcKPfQYPAJ4MDY/9h3dMzUmDqI=";
+    hash = "sha256-lWEMDaiVnTS+ce0alCyz/oGx8ZOf40tFzvHKQm9x+AI=";
   };
 
   dontPatch = true;

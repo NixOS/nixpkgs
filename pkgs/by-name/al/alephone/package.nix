@@ -36,15 +36,15 @@ stdenv.mkDerivation (finalAttrs: {
     "icons"
   ];
   pname = "alephone";
-  version = "1.11";
+  version = "1.11.1";
 
   src = fetchurl {
     url =
       let
-        date = "20250829";
+        date = "20260930";
       in
       "https://github.com/Aleph-One-Marathon/alephone/releases/download/release-${date}/AlephOne-${date}.tar.bz2";
-    hash = "sha256-58RHA0qjXdhcpoNt2DZwNMT0USqg0U6XgdcDOUYJiAY=";
+    hash = "sha256-IxFMP0tCqb518DnDPmiPy7uhpfQyHoNUhKGmdDcirHM=";
   };
 
   nativeBuildInputs = [

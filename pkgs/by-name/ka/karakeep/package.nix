@@ -7,24 +7,25 @@
   nodejs,
   node-gyp,
   gnutar,
+  bricolage-grotesque,
   inter,
   python3,
   srcOnly,
   removeReferencesTo,
-  pnpm_11,
+  pnpm_11_27_0,
   fetchPnpmDeps,
   pnpmConfigHook,
   versionCheckHook,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "karakeep";
-  version = "0.34.0";
+  version = "0.36.0";
 
   src = fetchFromGitHub {
     owner = "karakeep-app";
     repo = "karakeep";
     tag = "cli/v${finalAttrs.version}";
-    hash = "sha256-UgsT5tVB8AmXzpO6KynH3kT38RCX8LEHMTDhQZBii+8=";
+    hash = "sha256-kqYLoVwEYubcrAWJFukrkAVjOA9lPBwejs/v1NCzVeI=";
   };
 
   patches = [
@@ -33,7 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = ''
+    # we don't care about git hooks
+    substituteInPlace package.json \
+      --replace-fail '"prepare": "husky",' ""
+
     ln -s ${inter}/share/fonts/truetype ./apps/web/app/fonts
+    ln -s ${bricolage-grotesque.webfont}/share/fonts/woff2 ./apps/web/components/wrapped/fonts
 
     substituteInPlace apps/cli/src/commands/dump.ts \
       --replace-fail 'spawn("tar"' 'spawn("${lib.getExe gnutar}"'
@@ -44,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     node-gyp
     pnpmConfigHook
-    pnpm_11
+    pnpm_11_27_0
   ];
 
   buildInputs = [
@@ -58,9 +64,9 @@ stdenv.mkDerivation (finalAttrs: {
       src
       patches
       ;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_27_0;
     fetcherVersion = 4;
-    hash = "sha256-0l84j5g33ngDHYyzefXRkic3mpqZ4cXP1MEZfyWEGt8=";
+    hash = "sha256-NdJtw0RoGVlXaxGnpPF09P2H+xhfH1antgmUJz0kzFE=";
   };
   buildPhase = ''
     runHook preBuild

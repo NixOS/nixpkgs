@@ -31,19 +31,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "typesetter";
-  version = "0.16.8";
+  version = "0.17.0";
   __structuredAttrs = true;
 
   src = fetchFromCodeberg {
     owner = "haydn";
     repo = "typesetter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-biovB5HQ7LdGco+5J5LK9jQPU5wE6U0qgOUB7HCEI3I=";
+    hash = "sha256-lRd4+A5FaGPsHh6bWPfxSAbb+E12Og9UqNex/R3LxQw=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-palaxwqWEaN+t2itGjK66CPihKQuGsmt3xoyA+tE1MI=";
+    hash = "sha256-oHMUsvB6TKyMJjNJVzcyjQ2BT0stYDdk3j83KX8leTM=";
   };
 
   # Upstream does not install desktop/MIME files on darwin, so the corresponding post-install hooks

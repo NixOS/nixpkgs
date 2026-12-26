@@ -11,7 +11,7 @@
   gitMinimal,
   ninja,
   pkg-config,
-  curlFull, # Websocket support
+  curl,
   libavif,
   libicns,
   angle, # libEGL
@@ -129,6 +129,8 @@ stdenv.mkDerivation (finalAttrs: {
     cp ${chromium-hsts-preload-list}/share/chromium-hsts-preload-list/transport_security_state_static.json build/Caches/HSTSPreload
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     cargo
     cmake
@@ -149,7 +151,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    curlFull
+    curl
     brotli
     cpptrace
     fast-float

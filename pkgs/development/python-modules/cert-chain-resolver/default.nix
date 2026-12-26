@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cert-chain-resolver";
-  version = "1.4.1";
+  version = "1.4.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "rkoopmans";
     repo = "python-certificate-chain-resolver";
     tag = finalAttrs.version;
-    hash = "sha256-DWE+mR7EO5ohuRAR0WC40GBY7HpwXIpU0hhVUnWNRno=";
+    hash = "sha256-jmYiwYnOoljtZ8wIufiDnCa+Ooabpa5UC19Ey7bKhQA=";
   };
 
   build-system = [ setuptools ];

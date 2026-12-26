@@ -3,9 +3,10 @@
   stdenv,
   fetchFromGitHub,
   pkg-config,
-  systemd,
+  systemdLibs,
   coreutils,
   udevCheckHook,
+  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -30,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [
     "PREFIX="
     "DESTDIR=$(out)"
-    "ENABLE_SYSTEMD=1"
-  ];
+  ]
+  ++ lib.optional systemdSupport "ENABLE_SYSTEMD=1";
 
   installTargets = [
     "install"
@@ -42,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     udevCheckHook
   ];
-  buildInputs = [ systemd ];
+  buildInputs = lib.optional systemdSupport systemdLibs;
 
   doInstallCheck = true;
 

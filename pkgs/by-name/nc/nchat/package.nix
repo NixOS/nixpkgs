@@ -5,6 +5,7 @@
   fetchFromGitHub,
   replaceVars,
   file, # for libmagic
+  libpng,
   ncurses,
   openssl,
   readline,
@@ -17,13 +18,13 @@
 }:
 
 let
-  version = "5.19.18";
+  version = "5.20.39";
 
   src = fetchFromGitHub {
     owner = "d99kris";
     repo = "nchat";
     tag = "v${version}";
-    hash = "sha256-wEdFMR9I7W80MHWg9knzPKKpVIrjWgvWIsMnXcArSEA=";
+    hash = "sha256-WLNvqmH5VpZJYnMtUPOUdPUGcXnHT6UtBQdnntZIe8I=";
   };
 
   libcgowm = buildGoModule {
@@ -31,7 +32,7 @@ let
     inherit version src;
 
     sourceRoot = "${src.name}/lib/wmchat/go";
-    vendorHash = "sha256-aQbmdHGPl1N8cD6delqn5O//4jjkBWy5QLj9v3dmsDo=";
+    vendorHash = "sha256-g5rmgic3QwPBUcg9T9TzGMwilDn5cPms6jAej8y+V3s=";
 
     buildPhase = ''
       runHook preBuild
@@ -66,6 +67,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     file # for libmagic
+    libpng
     ncurses
     openssl
     readline

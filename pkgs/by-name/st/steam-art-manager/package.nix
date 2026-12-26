@@ -6,10 +6,10 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "steam-art-manager";
-  version = "3.23.2";
+  version = "3.32.0";
   src = fetchurl {
     url = "https://github.com/Tormak9970/Steam-Art-Manager/releases/download/v${finalAttrs.version}/steam-art-manager.AppImage";
-    hash = "sha256-pu++TG4GwniZYl2SOGjVzRmrQQfJRgwZkfznmX5j/Hg=";
+    hash = "sha256-a2CsX3xwEar6ZnE0/W6MF5LG6FLhQCPLjNroGTL75gY=";
   };
 
   extraInstallCommands = ''

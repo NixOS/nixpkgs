@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiopvapi";
-  version = "3.4.1";
+  version = "3.4.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sander76";
     repo = "aio-powerview-api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JXQTxHWMg/biWEQssk4KCIcTJ1JOG+UIRBI8xw4WfJ8=";
+    hash = "sha256-MnlT3hr0c1M/3QgvY3uKez3xgRCR4DdgNs+YDj5vaqQ=";
   };
 
   build-system = [ setuptools ];

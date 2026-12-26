@@ -7,16 +7,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-clean-recursive";
-  version = "1.1.1";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "IgaguriMK";
     repo = "cargo-clean-recursive";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-9+FqRvd0s9N7mQwIf+f3+vBhaa0YQWUR0j0lv4CBOkM=";
+    sha256 = "sha256-/jYQszhLGCHs4QwRfFSIP5sDL5ex+tOMlZsQ8inEU5g=";
   };
 
-  cargoHash = "sha256-KIoRsCy/Cei1YM/94kUcgI2Twgi8kEFVNiUM+sCPMyo=";
+  cargoHash = "sha256-wQGqz4e5r5buCizpbryz2zIkD2C9CnGvGLcqel0dgqE=";
 
   nativeBuildInputs = [ makeWrapper ];
 

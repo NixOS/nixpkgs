@@ -20,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "asdf-astropy";
-  version = "0.11.0";
+  version = "0.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "astropy";
     repo = "asdf-astropy";
     tag = finalAttrs.version;
-    hash = "sha256-dHi+VFMo5RcJAIExR8OFTljtG3P/VXT2jzkbBobwVKg=";
+    hash = "sha256-6xnk/Q9irk6SkhQ6JVmFWxuv/KDoWbcwPuJvl0XxqMI=";
   };
 
   postPatch = ''

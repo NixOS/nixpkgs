@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "supercronic";
-  version = "0.2.51";
+  version = "0.2.52";
 
   src = fetchFromGitHub {
     owner = "aptible";
     repo = "supercronic";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-rATw4QOp39jV6w1djEohQB4s7oMCQJQrtPIB+agdRpE=";
+    hash = "sha256-RunyBlV8C74q8OweM7p80+fiH5mVANOH5c6NqIvKOPA=";
   };
 
-  vendorHash = "sha256-F5g4mfafu2Vb93R2e2uxOYArVu/AAbHM7B3ZqdRvnPs=";
+  vendorHash = "sha256-xdLf55nUxv0Y/zpSj6+b9cvS6OUdwVgQrs0/lDxeoaY=";
 
   excludedPackages = [ "cronexpr/cronexpr" ];
 

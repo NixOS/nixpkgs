@@ -9,21 +9,26 @@
 }:
 buildDotnetModule rec {
   pname = "skeditor";
-  version = "2.9.3";
+  version = "3.0.1";
 
   src = fetchFromGitHub {
     owner = "skeditorteam";
     repo = "skeditor";
     rev = "v${version}";
-    hash = "sha256-KC9s9FE/6te8JnLcSBZNQ05DpKFG7jT6eHDS6OWsOBU=";
+    hash = "sha256-I9dQkdVyMx0oEOKRFQvQuGPJwfFBDQh7pEgnyHSq8pA=";
   };
 
   projectFile = "SkEditor/SkEditor.csproj";
   executables = [ "SkEditor" ];
   nugetDeps = ./nuget-deps.json;
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+  # Native AOT requires trimming, while the dotnet hook disables trimming for
+  # non-self-contained publishes ("PublishTrimmed is implied by native
+  # compilation and cannot be disabled").
+  dotnetInstallFlags = [ "-p:PublishAot=false" ];
+
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
+  dotnet-runtime = dotnetCorePackages.runtime_11_0;
 
   nativeBuildInputs = [
     iconConvTools
@@ -39,7 +44,7 @@ buildDotnetModule rec {
       name = pname;
       desktopName = "SkEditor";
       exec = meta.mainProgram;
-      icon = "SkEditor";
+      icon = "skeditor";
       startupWMClass = "SkEditor";
       genericName = "Skript Editor";
       keywords = [

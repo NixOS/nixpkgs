@@ -6,7 +6,6 @@
   lib,
   libGL,
   nix-update-script,
-  openxr-loader,
   python3,
   stdenv,
   vulkan-headers,
@@ -61,8 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Reimplementation of OpenVR, translating calls to OpenXR";
     homepage = "https://gitlab.com/znixian/OpenOVR";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [ Scrumplex ];
-    # This can realistically only work on systems that support OpenXR Loader
-    inherit (openxr-loader.meta) platforms;
+    teams = with lib.teams; [ xr ];
+    # Upstream supports Windows and Linux only
+    platforms = lib.platforms.linux;
   };
 })

@@ -23,13 +23,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ledger2beancount";
-  version = "2.7";
+  version = "2.8";
 
   src = fetchFromGitHub {
     owner = "beancount";
     repo = "ledger2beancount";
     rev = finalAttrs.version;
-    sha256 = "sha256-2LIP3ljK1HMAwjk2ueIf9pFL+UUnGDgx9GYNtRztdFY=";
+    sha256 = "sha256-5B9bn93eINQgm5R1lNVv9EiXHlbZGQiNRIzXxS6t5j0=";
   };
 
   dontBuild = true;

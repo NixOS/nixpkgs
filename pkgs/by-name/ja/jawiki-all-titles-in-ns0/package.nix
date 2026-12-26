@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "jawiki-all-titles-in-ns0";
-  version = "0-unstable-2026-10-01";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "musjj";
     repo = "jawiki-archive";
-    rev = "e5107cea0956047929b677ba5b0be3ea1902f9df";
-    hash = "sha256-eGerzpe26OVYh9JPylqVsfr4yBYQ2yxjhScacEzYJ+E=";
+    rev = "2d3f4af24fe86d189e1e21f51a0a3bb8e52a8771";
+    hash = "sha256-+EHxKHQNn+kMB/9Y4wjzePeagxXhpusYbZzw5MFYg7I=";
   };
 
   installPhase = ''
@@ -41,8 +41,5 @@ stdenvNoCC.mkDerivation {
     ];
     maintainers = with lib.maintainers; [ pineapplehunter ];
     platforms = lib.platforms.all;
-    # this does not need to be separately built
-    # it only provides a dump gz file
-    hydraPlatforms = [ ];
   };
 }

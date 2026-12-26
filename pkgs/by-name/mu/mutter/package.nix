@@ -71,7 +71,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mutter";
-  version = "51.0";
+  version = "51.1";
 
   outputs = [
     "out"
@@ -82,8 +82,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
-    hash = "sha256-XSjzriJWkkKPyvuWUA1nPzQyi2mLhpYMnBRg0LHZg7M=";
+    hash = "sha256-DTEdh5AdvLlFGPuJME/r4whSzl2KS++p+H6Fxo7O794=";
   };
+
+  patches = [
+    # Fix segfault in `meta_wayland_init_egl`
+    # Upstream issue: https://gitlab.gnome.org/GNOME/mutter/-/work_items/5204
+    # Upstream MR: https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5470
+    ./mutter-fix-cogl-segfault.patch
+  ];
 
   mesonFlags = [
     "-Dinstalled_tests=false" # TODO: enable these

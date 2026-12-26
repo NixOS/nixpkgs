@@ -14,14 +14,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ravedude";
-  version = "0.2.2";
+  version = "0.3.0";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Ar2oQx7dKKfzkM3FMcJXiPHxNa0KcMRht38q+NgowfU=";
+    hash = "sha256-GIcZaGQHvI1/l2w3Utvc7jNGUTnDfOwpN5XHq7RyDHw=";
   };
 
-  cargoHash = "sha256-ME9egPOMTv/nEsmuxI+gJ6Tqa1Vqc/enlPttHXfTdBg=";
+  cargoHash = "sha256-Md4RCi2MMIiCFYhr5WmIUPG7i4EIUbYzHtPtyASe2Bw=";
 
   nativeBuildInputs = [
     pkg-config

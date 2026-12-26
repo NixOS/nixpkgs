@@ -6,7 +6,7 @@
 }:
 
 let
-  version = "1.3.3-24926468";
+  version = "1.4.0-27112537";
   urlVersion = lib.replaceStrings [ "." ] [ "-" ] version;
 
 in
@@ -15,8 +15,8 @@ stdenvNoCC.mkDerivation {
   inherit version;
 
   src = fetchzip {
-    url = "https://necesse.pwn.sh/server/necesse-server-linux64-${urlVersion}.zip";
-    hash = "sha256-aql6KgkuA8lwCkt4DOgekvNyBMtP885SnOH8VK979vc=";
+    url = "https://necessegame.com/server/download/necesse-server-linux64-${urlVersion}.zip";
+    hash = "sha256-0/j9UlTeNKPgTNrLK+NX4l7lmTAE5QOTBCfJpoqa/Zk=";
   };
 
   # removing packaged jre since we use our own

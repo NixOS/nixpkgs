@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "rope";
-  version = "1.15.0";
+  version = "1.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-rope";
     repo = "rope";
     tag = version;
-    hash = "sha256-gKoLfEjYmXEWrST4PuzpTx5m63LJh49/OMoop6p3drk=";
+    hash = "sha256-jM1RA/Te5Wd1eYcZE/nVV7ze1c2IeadjCpcqFDM5Q6w=";
   };
 
   build-system = [ setuptools ];

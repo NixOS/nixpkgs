@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X=sigs.k8s.io/krew/internal/version.gitCommit=$(<.git_head)"
+    ldflags+=("-X=sigs.k8s.io/krew/internal/version.gitCommit=$(<.git_head)")
   '';
 
   postFixup = ''
@@ -52,6 +52,8 @@ buildGoModule (finalAttrs: {
   ];
   versionCheckKeepEnvironment = [ "HOME" ];
   versionCheckProgramArg = "version";
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Package manager for kubectl plugins";

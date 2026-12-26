@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydanfossair";
-  version = "1.0.0";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "JonasPed";
     repo = "pydanfoss-air";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BAzIUiYz5aI9aKbNBKcjq7jJIw06fzqFwKyTp77NLyE=";
+    hash = "sha256-XBQEjVG3QRVwY0OFxg/tKsZnT47bvdPNZAP4bMKrcDE=";
   };
 
   build-system = [ setuptools ];

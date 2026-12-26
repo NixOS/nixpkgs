@@ -22,7 +22,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "SDL_mixer";
-  version = "1.2.12-unstable-2026-10-28";
+  version = "1.2.12-unstable-2026-12-18";
 
   # word of caution: while there is a somewhat maintained SDL-1.2 branch on
   # https://github.com/libsdl-org/SDL_mixer, it switches from smpeg to mpg123 which
@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "libsdl-org";
     repo = "SDL_mixer";
-    rev = "16407659fd7a3af53171d6561fd7681593591509";
-    hash = "sha256-tCLnmUyn74wYcB2bRlz6Q3gXTG2uh3HIEgptJiU84BM=";
+    rev = "7154cc1da7ba5d9793dc8b0c2555a5ae39dc7992";
+    hash = "sha256-kJg25mD6g5h9uDBLSfB6d0BoxGO0zbHBplKXcE+TelU=";
   };
 
   # Upstream does an okay job bumping these vendor dependencies, and we don't use them in nix anyways.

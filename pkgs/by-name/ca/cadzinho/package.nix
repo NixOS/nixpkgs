@@ -22,8 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     substituteInPlace src/gui_config.c --replace-fail "/usr/share/cadzinho" "$out/share/cadzinho"
-    substituteInPlace Makefile --replace-fail "-lGLEW" "-lGLEW -lSDL2_net"
+    substituteInPlace Makefile \
+      --replace-fail "-lGLEW" "-lGLEW -lSDL2_net" \
+      --replace-fail "sdl2-config" "${lib.getExe' (lib.getDev SDL2) "sdl2-config"}"
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
 

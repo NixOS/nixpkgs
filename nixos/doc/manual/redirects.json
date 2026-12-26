@@ -1,4 +1,7 @@
 {
+  "module-edgepad": [
+    "index.html#module-edgepad"
+  ],
   "module-services-jellystat": [
     "index.html#module-services-jellystat"
   ],
@@ -19,6 +22,24 @@
   ],
   "module-services-jellystat-troubleshooting": [
     "index.html#module-services-jellystat-troubleshooting"
+  ],
+  "module-services-mesh-llm": [
+    "index.html#module-services-mesh-llm"
+  ],
+  "module-services-mesh-llm-basic-usage": [
+    "index.html#module-services-mesh-llm-basic-usage"
+  ],
+  "module-services-mesh-llm-gpus": [
+    "index.html#module-services-mesh-llm-gpus"
+  ],
+  "module-services-mesh-llm-joining": [
+    "index.html#module-services-mesh-llm-joining"
+  ],
+  "module-services-mesh-llm-owner": [
+    "index.html#module-services-mesh-llm-owner"
+  ],
+  "module-services-mesh-llm-plugins": [
+    "index.html#module-services-mesh-llm-plugins"
   ],
   "module-services-netbird-relay": [
     "index.html#module-services-netbird-relay"
@@ -517,6 +538,9 @@
   "sec-mattermost-plugins-build": [
     "index.html#sec-mattermost-plugins-build"
   ],
+  "sec-mattermost-plugins-lockfile": [
+    "index.html#sec-mattermost-plugins-lockfile"
+  ],
   "sec-nixos-test-wifi": [
     "index.html#sec-nixos-test-wifi"
   ],
@@ -1013,6 +1037,9 @@
   "module-pelican-wings-setup": [
     "index.html#module-pelican-wings-setup"
   ],
+  "module-pelican-wings-podman": [
+    "index.html#module-pelican-wings-podman"
+  ],
   "module-pelican-wings-traefik": [
     "index.html#module-pelican-wings-traefik"
   ],
@@ -1180,6 +1207,12 @@
   ],
   "module-services-glance-quickstart": [
     "index.html#module-services-glance-quickstart"
+  ],
+  "module-services-filesender": [
+    "index.html#module-services-filesender"
+  ],
+  "module-services-filesender-quickstart": [
+    "index.html#module-services-filesender-quickstart"
   ],
   "module-services-discourse": [
     "index.html#module-services-discourse"
@@ -2512,11 +2545,9 @@
   "sec-nixos-test-interactive-graphical": [
     "index.html#sec-nixos-test-interactive-graphical"
   ],
-  "sec-nixos-test-shell-access": [
-    "index.html#sec-nixos-test-shell-access"
-  ],
   "sec-nixos-test-ssh-access": [
-    "index.html#sec-nixos-test-ssh-access"
+    "index.html#sec-nixos-test-ssh-access",
+    "index.html#sec-nixos-test-shell-access"
   ],
   "sec-nixos-test-port-forwarding": [
     "index.html#sec-nixos-test-port-forwarding"
@@ -2571,6 +2602,21 @@
   ],
   "ch-release-notes": [
     "release-notes.html#ch-release-notes"
+  ],
+  "sec-release-27.05": [
+    "release-notes.html#sec-release-27.05"
+  ],
+  "sec-release-27.05-highlights": [
+    "release-notes.html#sec-release-27.05-highlights"
+  ],
+  "sec-release-27.05-new-modules": [
+    "release-notes.html#sec-release-27.05-new-modules"
+  ],
+  "sec-release-27.05-incompatibilities": [
+    "release-notes.html#sec-release-27.05-incompatibilities"
+  ],
+  "sec-release-27.05-notable-changes": [
+    "release-notes.html#sec-release-27.05-notable-changes"
   ],
   "sec-release-26.11": [
     "release-notes.html#sec-release-26.11"
@@ -3037,6 +3083,9 @@
   ],
   "module-garm-providers": [
     "index.html#module-garm-providers"
+  ],
+  "module-garm-provision": [
+    "index.html#module-garm-provision"
   ],
   "module-garm-reachability": [
     "index.html#module-garm-reachability"

@@ -46,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   doInstallCheck = true;
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://www.greenwoodsoftware.com/less/";
     description = "More advanced file pager than 'more'";

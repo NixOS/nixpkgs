@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation {
   pname = "fzf-zsh-plugin";
-  version = "1.0.0-unstable-2026-11-02";
+  version = "1.0.0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "unixorn";
     repo = "fzf-zsh-plugin";
-    rev = "824f508faa36ca5fdbeefaf471393acb0b2c5415";
-    hash = "sha256-xcg8vszfpaSaxGc2UL0ReFXqX9oTz1iRfSVIAyHL7fE=";
+    rev = "fc63436fab4ce1c5ae254e8c42a489089ffcd7d7";
+    hash = "sha256-1eZTiJluFfIntrqSj4x//0TXGANySTw8K3TA1xQ33/w=";
   };
 
   strictDeps = true;

@@ -10,7 +10,7 @@
   apple-sdk_15,
   udev,
   openssl,
-  libz,
+  zlib,
   protobuf,
   cmake,
   gnumake,
@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
   buildInputs = [
     openssl
-    libz
+    zlib
     rust-jemalloc-sys-unprefixed
     zstd
     rustPlatform.bindgenHook

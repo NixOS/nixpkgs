@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libsodium";
-  version = "1.0.22-unstable-2026-10-15";
+  version = "1.0.22-unstable-2026-11-26";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -17,8 +17,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "jedisct1";
     repo = "libsodium";
-    rev = "dc7ca095739fe15abf8fdb6122f333da54cb7f7b";
-    hash = "sha256-krfwT/OFcxRGXMvnLSFPJqDUnfqygHGp0TSFHbpV0TA=";
+    rev = "05de1ce8088d4281a6264800070baf4ddf17b6a4";
+    hash = "sha256-ls7hqyG5Cy4qsUZCar0Uai0HngyPTqMRA4I+zFAUbu4=";
   };
 
   outputs = [

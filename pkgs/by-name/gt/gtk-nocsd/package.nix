@@ -3,9 +3,9 @@
   stdenv,
   libadwaita,
   glib,
-  patchelf,
   pkg-config,
-  fetchFromGitea,
+  fetchFromCodeberg,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation rec {
@@ -15,8 +15,7 @@ stdenv.mkDerivation rec {
   __structuredAttrs = true;
   strictDeps = true;
 
-  src = fetchFromGitea {
-    domain = "codeberg.org";
+  src = fetchFromCodeberg {
     owner = "MorsMortium";
     repo = "GTK-NoCSD";
     tag = version;
@@ -49,6 +48,8 @@ stdenv.mkDerivation rec {
       } \
       "$out/lib/libgtk-nocsd.so.0"
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "LD_PRELOAD library to disable CSD in GTK3/4, LibHandy, and LibAdwaita apps";

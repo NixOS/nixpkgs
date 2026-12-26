@@ -7,16 +7,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "gokrazy";
-  version = "0-unstable-2026-10-26";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "gokrazy";
     repo = "tools";
-    rev = "942a8faaca93b86a8d52e8407d420553c4ec5783";
-    hash = "sha256-EFSxhoSqG/aR++K34tbR1/ALV1eNZ5xocyZ57wmAISE=";
+    rev = "56a452ada30f8d590351434cb425e2a984fd5755";
+    hash = "sha256-Fr0Y1sRvZ52sxJhDZUopD7qbVtjBdZ+fe71pDcJCuKY=";
   };
 
-  vendorHash = "sha256-5CpSzJEagGNnpMa3AHRku0rD5EprQj0jM24aBFECjjw=";
+  vendorHash = "sha256-0OxtQu1ORM0UgAbdc5j9ODgrD24MGZtA5D/3Ipq+LfQ=";
 
   ldflags = [
     "-s"

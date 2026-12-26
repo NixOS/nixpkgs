@@ -62,7 +62,7 @@ buildNpmPackage (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    npm prune --omit=dev --ignore-scripts $npmFlags
+    npm prune --omit=dev --ignore-scripts "''${npmFlags[@]}"
 
     # Keep the native addons without their build files and toolchain references.
     find node_modules/{better-sqlite3,secp256k1}/build \

@@ -13,9 +13,10 @@
   python3,
   rustfmt,
   nasm,
-  wasm-bindgen-cli_0_2_129,
+  wasm-bindgen-cli_0_2_130,
 
   # buildInputs
+  aws-lc,
   freetype,
   glib,
   gtk3,
@@ -42,7 +43,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rerun";
-  version = "0.43.1";
+  version = "0.47.0";
 
   __structuredAttrs = true;
 
@@ -55,7 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "rerun-io";
     repo = "rerun";
     tag = finalAttrs.version;
-    hash = "sha256-EPeP9wQbodf+iX9FXYN+kWFhx2hCXmmdWbjfmvDwaPI=";
+    hash = "sha256-AY7INbVQh2LyblPUBrT5DXRshXbG8sRnmlTKmgpzGLg=";
   };
 
   postPatch =
@@ -75,7 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
           'f"--config={WORKSPACE_ROOT / '"'"'.cargo/config.toml'"'"'}",'
     '';
 
-  cargoHash = "sha256-OLmTjnG7F8iCh8Me7i3bg9ql311uyCdhGE2CeDTXkyg=";
+  cargoHash = "sha256-zYD8zeIfUZ1je1xJiVLex7M/ozLQdnn5pmVXxC/dCZE=";
 
   cargoBuildFlags = [
     "--package"
@@ -128,7 +129,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     python3
     rustfmt
     nasm
-    wasm-bindgen-cli_0_2_129
+    wasm-bindgen-cli_0_2_130
   ];
 
   # NOTE: Without setting these environment variables the web-viewer
@@ -154,6 +155,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     };
 
   buildInputs = [
+    aws-lc
     freetype
     glib
     gtk3

@@ -9,13 +9,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "apl387";
-  version = "2026-10-30";
+  version = "2026-12-18";
 
   src = fetchFromGitHub {
     owner = "dyalog";
     repo = "APL387";
     tag = finalAttrs.version;
-    hash = "sha256-UdKSmbZoGAy8g9FfVGz8/n+2BY9tBSulcpkWRqLZ+eg=";
+    hash = "sha256-KjLXZ1eJfhaq/P58Ahn+jkPRBeaKGTrlHParsiaVkP0=";
   };
 
   nativeBuildInputs = [

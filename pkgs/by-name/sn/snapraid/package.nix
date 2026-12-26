@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "snapraid";
-  version = "15.1";
+  version = "15.3";
 
   src = fetchFromGitHub {
     owner = "amadvance";
     repo = "snapraid";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+bpuktwHRSTZH0un+nncEiYk9QJYS4fPdejrmYnYHW0=";
+    hash = "sha256-sKjbc5e5g9fM09qZt3kzElJ/mNDagEvMrs8Ci3Dl+2M=";
   };
 
   env.VERSION = finalAttrs.version;

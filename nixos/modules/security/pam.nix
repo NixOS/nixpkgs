@@ -686,9 +686,10 @@ let
 
         oo7 = {
           enable = lib.mkEnableOption ''
-            automatically unlock the user's default Session Keyring using pam_oo7.
-            If the user's login password does not match their keyring password,
-            oo7 will prompt separately after login.
+            oo7's pam module, which automatically unlocks the user's default
+            Session Keyring using pam_oo7. If the user's login password does
+            not match their keyring password, oo7 may prompt separately
+            after login
           '';
         };
 
@@ -2289,8 +2290,8 @@ in
                 Setting origin to an host independent value will allow you to
                 reuse credentials across machines
 
-                When using {command}`pamu2fcfg`, you can specify your
-                application ID with the `-o` flag.
+                When using {command}`pamu2fcfg`, you can specify the origin
+                with the `-o` flag.
 
                 More information can be found [here](https://developers.yubico.com/pam-u2f/Manuals/pam_u2f.8.html)
               '';

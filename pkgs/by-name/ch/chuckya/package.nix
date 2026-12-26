@@ -7,21 +7,21 @@
   patches ? [ ],
   gemset ? ./gemset.nix,
   yarnMissingHashes ? ./missing-hashes.json,
-  yarnHash ? "sha256-9gHfbjasIpXiOr7lbRV7Na7cu2mDXUXvkV6rTljTAvM=",
+  yarnHash ? "sha256-SSSrrjCoDJBJofAID5qPdIIpaQxSWH/OELp1OCX31uE=",
 }:
 
 let
   src = fetchFromGitHub {
     owner = "TheEssem";
     repo = "mastodon";
-    rev = "dc850e2434c3de2396b869d910193f8d3587ce73";
-    hash = "sha256-Mgc/48YTewqEr7gjqTxT3EDIWHl3qDXEVzOWTZXrDp4=";
+    rev = "2ec059d357179b74fc33c563a35d0167f1740f7f";
+    hash = "sha256-mBhUDl1uc8ZEYvNXJ4yiGSMgYrbe/PC1lIMTtkg9MUc=";
   };
 in
 
 (mastodon.override {
   pname = "chuckya";
-  version = "0-unstable-2026-11-06";
+  version = "0-unstable-2026-12-18";
 
   srcOverride = applyPatches { inherit src patches; };
 

@@ -19,24 +19,19 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dioxus-cli";
-  version = "0.7.10";
+  version = "0.7.12";
 
   src = fetchCrate {
     pname = "dioxus-cli";
     version = finalAttrs.version;
-    hash = "sha256-kPzo5zRSVs46SjiDRKpKxca8kPcWUgqc/LMKQsk0sC8=";
+    hash = "sha256-jROXvcEN/aw0g1CIAadLlyCFiIHoyzbisH0S+M27maU=";
   };
 
-  cargoHash = "sha256-cvBVIkIqBjXFifYNpL2DqZpQcBaX/59Xw0ZJKUvUcIs=";
+  cargoHash = "sha256-HdfqeGDU0v5RrWJ7wffV42agyywo0XTB61YrtehrxIg=";
   buildFeatures = [
     "no-downloads"
   ]
   ++ lib.optional (!withTelemetry) "disable-telemetry";
-
-  env = {
-    OPENSSL_NO_VENDOR = 1;
-    LIBGIT2_NO_VENDOR = 1;
-  };
 
   nativeBuildInputs = [
     pkg-config

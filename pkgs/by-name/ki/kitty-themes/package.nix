@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "kitty-themes";
-  version = "0-unstable-2026-11-05";
+  version = "0-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "kovidgoyal";
     repo = "kitty-themes";
-    rev = "2c03004345b5ef42d5b78fb6273c8622223922e4";
-    hash = "sha256-qcisEN6OI68s0s36Xh716r+GjTViIF1Ih3RpyEa3vvo=";
+    rev = "35a6bf9ab534aef3916485fdc586ad87c92f9a93";
+    hash = "sha256-XdN9wmvgRyOVDfL4t8I4lnM5AxmLJKZQ1EBNraeYmK0=";
   };
 
   dontConfigure = true;

@@ -7,7 +7,7 @@
   installShellFiles,
   makeWrapper,
   asciidoc,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   xmlto,
   curl,
@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeWrapper
     asciidoc
     xmlto
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     perl
   ];
@@ -55,9 +55,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     for f in Documentation/*.xsl; do
       substituteInPlace $f \
         --replace http://docbook.sourceforge.net/release/xsl-ns/current/manpages/docbook.xsl \
-                  ${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl \
+                  ${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl \
         --replace http://docbook.sourceforge.net/release/xsl/current/html/docbook.xsl \
-                  ${docbook_xsl}/xml/xsl/docbook/html/docbook.xsl
+                  ${docbook-xsl-nons}/xml/xsl/docbook/html/docbook.xsl
     done
 
     substituteInPlace Documentation/texi.xsl \

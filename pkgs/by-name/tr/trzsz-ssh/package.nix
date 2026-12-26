@@ -8,31 +8,24 @@
 
 buildGoModule (finalAttrs: {
   pname = "trzsz-ssh";
-  version = "0.1.27";
+  version = "0.1.29";
 
   src = fetchFromGitHub {
     owner = "trzsz";
     repo = "trzsz-ssh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wiObvHGSJdf8qXO1u7PvLdaQ1cvkLAgmQoGkw3hUMkQ=";
+    hash = "sha256-/C3YAb9ui824ICWpNyEotcK0T79EBdtwF7+nheyAO/E=";
   };
 
-  vendorHash = "sha256-C6Trg2DURrHE+cYF7BewVWONOh3soEKkbnN4JjYbC48=";
+  vendorHash = "sha256-6Lklyt3A9KEMgxcCgpZEplO0XxrtEFvCzye71EfIeGc=";
 
   ldflags = [
     "-s"
     "-w"
   ];
 
-  checkFlags =
-    let
-      skippedTests = [
-        # Failing test - Expected output is a table in plain text, but got ANSI color codes for the table's border
-        # Reported upstream: https://github.com/trzsz/trzsz-ssh/issues/277
-        "TestTableExample"
-      ];
-    in
-    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+  # Allow tests to bind to localhost in the Darwin sandbox
+  __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
     versionCheckHook
@@ -41,11 +34,14 @@ buildGoModule (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "SSH client designed as a drop-in replacement for the openssh client";
-    homepage = "https://github.com/trzsz/trzsz-ssh";
+    description = "Highly OpenSSH-compatible client with extended features";
+    homepage = "https://trzsz.github.io/tssh";
     changelog = "https://github.com/trzsz/trzsz-ssh/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ wineee ];
-    mainProgram = "trzsz-ssh";
+    maintainers = with lib.maintainers; [
+      wineee
+      lonnywong
+    ];
+    mainProgram = "tssh";
   };
 })

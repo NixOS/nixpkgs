@@ -3,7 +3,7 @@
   chromaprint,
   cmake,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   fetchurl,
   ffmpeg,
   flac,
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     pkg-config
     python3
     qttools
@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   env = {
-    DOCBOOKDIR = "${docbook_xsl}/xml/xsl/docbook/";
+    DOCBOOKDIR = "${docbook-xsl-nons}/xml/xsl/docbook/";
     LANG = "C.UTF-8";
     NIX_LDFLAGS = "-lm -lpthread";
   };

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  fetchpatch,
   pkg-config,
   libnl,
   openssl,
@@ -31,6 +32,19 @@ stdenv.mkDerivation (finalAttrs: {
       # server's URLs containing semicolons. Using the github mirror instead.
       url = "https://raw.githubusercontent.com/openwrt/openwrt/eefed841b05c3cd4c65a78b50ce0934d879e6acf/package/network/services/hostapd/patches/300-noscan.patch";
       sha256 = "08p5frxhpq1rp2nczkscapwwl8g9nc4fazhjpxic5bcbssc3sb00";
+    })
+
+    # CVE-2026-151535: heap out-of-bounds access in wpa_verify_key_mic()
+    # https://tracker.security.nixos.org/issues/NIXPKGS-2026-3990
+    (fetchpatch {
+      name = "CVE-2026-151535-1.patch";
+      url = "https://git.w1.fi/cgit/hostap/patch/?id=7da34adc7607970bbf8259c66a9888837b037b34";
+      hash = "sha256-brNd2wHRaGYpWxd4RMuX4DXlQcIJhVZs77Tp6hpqFeo=";
+    })
+    (fetchpatch {
+      name = "CVE-2026-151535-2.patch";
+      url = "https://git.w1.fi/cgit/hostap/patch/?id=09891aa1c512215547c5ec5eafa896c486fdb171";
+      hash = "sha256-USrUF2TM5L5mORtdhDEffkGQ/P428enOsrXzHbSWESQ=";
     })
   ];
 

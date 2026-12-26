@@ -6,13 +6,13 @@
 let
   self = buildFishPlugin {
     pname = "spark";
-    version = "1.2.0";
+    version = "2.0.0";
 
     src = fetchFromGitHub {
       owner = "jorgebucaran";
       repo = "spark.fish";
       tag = self.version;
-      hash = "sha256-AIFj7lz+QnqXGMBCfLucVwoBR3dcT0sLNPrQxA5qTuU=";
+      hash = "sha256-cdrpXWgMn3ZuDsBxdbJPQIjUtA6i8DK3nziqHW484gA=";
     };
 
     meta = {

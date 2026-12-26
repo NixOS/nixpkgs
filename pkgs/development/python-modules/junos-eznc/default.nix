@@ -79,6 +79,6 @@ buildPythonPackage rec {
     homepage = "https://github.com/Juniper/py-junos-eznc";
     changelog = "https://github.com/Juniper/py-junos-eznc/releases/tag/${src.tag}";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ xnaveira ];
+    maintainers = [ ];
   };
 }

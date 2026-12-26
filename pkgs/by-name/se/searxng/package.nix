@@ -12,24 +12,27 @@ let
 in
 python.pkgs.buildPythonPackage (finalAttrs: {
   pname = "searxng";
-  version = "0-unstable-2026-10-25";
+  version = "0-unstable-2026-12-12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "searxng";
     repo = "searxng";
-    rev = "54ca1d9cfb08674f66261d7f351b063558dfcc62";
-    hash = "sha256-Mc95iuzXuhyPZX4IPnNLjarLZ+exqE7pYOx77TdtT40=";
+    rev = "24d2ed53d4df3d2693700beae5c2db3a610e67e3";
+    hash = "sha256-UUCYq7VbEhBKBByWzTl1n3OXbsS208/0ciJ2taPylYM=";
   };
 
   postPatch = ''
     # some of them will be fixed with https://github.com/NixOS/nixpkgs/pull/554025
     sed -i requirements.txt \
+      -e 's/babel==.*/babel/' \
       -e 's/certifi==.*/certifi/' \
-      -e 's/lxml==.*/lxml/' \
-      -e 's/pygments==.*/pygments/' \
       -e 's/curl_cffi==.*/curl_cffi/' \
+      -e 's/lxml==.*/lxml/' \
+      -e 's/markdown-it-py==.*/markdown-it-py/' \
       -e 's/msgspec==.*/msgspec/' \
+      -e 's/pygments==.*/pygments/' \
+      -e 's/python-dateutil==.*/python-dateutil/' \
       -e 's/typer==.*/typer/'
 
     substituteInPlace requirements.txt \

@@ -9,7 +9,7 @@
 }:
 
 python3.pkgs.buildPythonApplication rec {
-  pname = "asahi-fwextract";
+  pname = "asahi_firmware";
   version = "0.8.0";
   pyproject = true;
 
@@ -21,6 +21,8 @@ python3.pkgs.buildPythonApplication rec {
   };
 
   postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "version='0.1'" "version='${version}'"
     substituteInPlace asahi_firmware/img4.py \
       --replace-fail 'liblzfse.so' '${lzfse}/lib/liblzfse.so'
     substituteInPlace asahi_firmware/update.py \

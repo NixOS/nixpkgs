@@ -8,16 +8,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "framework-tool-tui";
-  version = "0.8.6";
+  version = "0.10.1";
 
   src = fetchFromGitHub {
     owner = "grouzen";
     repo = "framework-tool-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8fnpgO6iOkOldh1LWrk7lgLR51lk5vKC1k9/qbrhuC8=";
+    hash = "sha256-o2NbE+BverBbAiAfXP05Q9c53GEevxeGenX0vBuBZjM=";
   };
 
-  cargoHash = "sha256-+Baf6BFb8DtRoVBM/P2pVidiq+BA+tWt0XqKYwsSh7o=";
+  cargoHash = "sha256-PFWNQWLZ9zyRb0rgRpafBGi6hxgPJDitvmxE3Co0JMU=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [

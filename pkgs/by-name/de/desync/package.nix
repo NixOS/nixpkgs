@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "desync";
-  version = "1.1.5";
+  version = "1.3.1";
 
   src = fetchFromGitHub {
     owner = "folbricht";
     repo = "desync";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WPhxXHB4d+yGX/94GwEJa3HEYZhIq7ncDEMd+NeY7bQ=";
+    hash = "sha256-Cey28Dhn/7JMAKcdDpGaJcDCd+jYYyJjPa6mX8up7b0=";
   };
 
-  vendorHash = "sha256-08LGC+N0NjUAjo9b5JhKNr46CuIXMz/erw2RPRU17xo=";
+  vendorHash = "sha256-oCZ31aii9HFbhSJpaNibKUIsINMadElUmUCYpa6z8KM=";
 
   ldflags = [ "-X main.version=${finalAttrs.src.tag}" ];
 
@@ -30,10 +30,7 @@ buildGoModule (finalAttrs: {
     let
       skippedTests = lib.optionals stdenv.hostPlatform.isDarwin [
         # sendfile(2) does not work with __darwinAllowLocalNetworking, see NixOS/nix#16632
-        "TestExtractAdaptiveConcurrency"
         "TestExtractAdaptiveNextToFixedStore"
-        "TestS3StoreGetChunk/fail"
-        "TestS3StoreGetChunk/recover"
       ];
     in
     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];

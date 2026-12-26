@@ -18,15 +18,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "soco";
-  version = "0.32.1";
+  version = "0.32.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SoCo";
     repo = "SoCo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lGHhhZ7zRM06Fnm7yb5gQSWOQUbsBYW3T1/WfQX2PdA=";
+    hash = "sha256-PPJ+//Olr2ZCtH6L6sCqCw5qCKtmkbYm3K7gJuSTHlg=";
   };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "setuptools >= 84.1.0" "setuptools"
+  '';
 
   build-system = [ setuptools ];
 

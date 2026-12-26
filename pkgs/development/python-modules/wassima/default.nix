@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "wassima";
-  version = "2.1.5";
+  version = "2.1.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "wassima";
     tag = finalAttrs.version;
-    hash = "sha256-2jVcBTwUvXUVT41uEcIoIajRbPQoCQoOMH/TV8uCm0k=";
+    hash = "sha256-6ivYl40YrQyr77cafq3FBEQdXbyde+B6fQi2aes3PIw=";
   };
 
   build-system = [ hatchling ];

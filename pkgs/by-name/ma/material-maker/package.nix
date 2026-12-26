@@ -5,12 +5,14 @@
   godot_4_7,
   vulkan-headers,
   vulkan-loader,
+  wayland,
   libx11,
   libxcursor,
   libxext,
   libxfixes,
   libxi,
   libxinerama,
+  libxkbcommon,
   libxrandr,
   libxrender,
   nix-update-script,
@@ -20,13 +22,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "material-maker";
-  version = "1.7";
+  version = "1.8";
 
   src = fetchFromGitHub {
     owner = "RodZill4";
     repo = "material-maker";
     rev = finalAttrs.version;
-    hash = "sha256-/oBAbdYNfIeNKnv1NGP05Nk5G8gov1yqRsG0jnFMW/Y=";
+    hash = "sha256-/5VYiHtidBmonLrkcZeu2ZZErMptYQyfEIyRwOfYWsk=";
   };
 
   nativeBuildInputs = [ godot ];
@@ -35,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-headers
     vulkan-loader
 
+    wayland
+
+    libxkbcommon
     libxinerama
     libxcursor
     libxext

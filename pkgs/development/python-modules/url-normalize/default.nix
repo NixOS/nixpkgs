@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "url-normalize";
-  version = "3.0.1";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "niksite";
     repo = "url-normalize";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-N1AWJVG12wTLmrSEXFiYfS0+SBvan1I5p3lYaD1D228=";
+    hash = "sha256-bAMrzGdN+SUX0HdQIqObk8iJ49eqi237Om5m7LJR6Vk=";
   };
 
   build-system = [ setuptools ];

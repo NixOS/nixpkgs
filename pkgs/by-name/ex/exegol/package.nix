@@ -22,6 +22,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "argcomplete"
     "cryptography"
     "docker"
+    "gitpython"
     "pydantic"
     "requests"
     "rich"

@@ -14,6 +14,7 @@
   nix-update-script,
   yq-go,
   cctools,
+  versionCheckHook,
 }:
 
 let
@@ -22,7 +23,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renovate";
-  version = "44.236.2";
+  version = "45.39.3";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -31,12 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "renovatebot";
     repo = "renovate";
     tag = finalAttrs.version;
-    hash = "sha256-OxwVQQ+dGLIalWV1isP1WCNCTg/H2M1yYucSvuVKeqo=";
+    hash = "sha256-c+H885gVKnRj34Lj5X8/SJQEE3fZTx+u4IigNXA5Vek=";
   };
 
   postPatch = ''
     substituteInPlace package.json \
       --replace-fail "0.0.0-semantic-release" "${finalAttrs.version}"
+
+    # relax nodejs version
+    yq '.engines.node = "${nodejs.version}"' -i package.json
   '';
 
   nativeBuildInputs = [
@@ -52,31 +56,31 @@ stdenv.mkDerivation (finalAttrs: {
     cctools # contains libtool, required by better-sqlite3
   ];
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-Z2YLkwWmrH4vLlzMz71THnDecNZZ1HpnQMuxRHovo7E=";
+    hash = "sha256-OPFBZau9827ys8GBZf2yjF9yupZiqvaou+75b6ewsRM=";
   };
 
-  env.COREPACK_ENABLE_STRICT = 0;
-
-  buildPhase = ''
-    runHook preBuild
-
-    # relax nodejs version
-    yq '.engines.node = "${nodejs.version}"' -i package.json
-  ''
   # pnpm install gets run with --ignore-scripts so we need to manually build native dependencies (e.g. re2)
   # Keep https://github.com/renovatebot/renovate/blob/main/pnpm-workspace.yaml#L9 in mind when updating,
   # new native dependencies could bloat up binary size.
-  + ''
-    pnpm rebuild
-    rm -rf node_modules/.pnpm/re2*/node_modules/re2/build/Release/{obj.target,.deps} \
-      node_modules/.pnpm/re2*/node_modules/re2/vendor
+  buildPhase = ''
+    runHook preBuild
 
+    pnpm rebuild
     pnpm build
     pnpm prune --prod --ignore-scripts
+
+    # re2 only needs its compiled addon at runtime, the rest of its build output
+    # and node-gyp reference python3, pnpm and nodejs-slim
+    re2=$(echo node_modules/.pnpm/re2@*/node_modules/re2)
+    find $re2/build -mindepth 1 ! -path $re2/build/Release ! -path $re2/build/Release/re2.node -delete
+    rm -r $re2/vendor $re2/../node-gyp node_modules/.pnpm/{node-gyp@*,node_modules/node-gyp}
 
     runHook postBuild
   '';
@@ -100,7 +104,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = {
-      version = testers.testVersion { package = finalAttrs.finalPackage; };
       vm-test = nixosTests.renovate;
     };
     updateScript = nix-update-script {
@@ -110,6 +113,11 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     };
   };
+
+  disallowedRequisites = [
+    python3
+    pnpm
+  ];
 
   meta = {
     description = "Cross-platform Dependency Automation by Mend.io";

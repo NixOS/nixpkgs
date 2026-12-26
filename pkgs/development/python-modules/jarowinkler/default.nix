@@ -21,9 +21,11 @@ buildPythonPackage rec {
     hash = "sha256-B3upTBNqMyi+CH7Zx04wceEXjGJnr6S3BIl87AQkfbo=";
   };
 
-  nativeBuildInputs = [ setuptools ];
+  build-system = [ setuptools ];
 
-  propagatedBuildInputs = [ rapidfuzz ];
+  pythonRelaxDeps = [ "rapidfuzz" ];
+
+  dependencies = [ rapidfuzz ];
 
   nativeCheckInputs = [
     hypothesis

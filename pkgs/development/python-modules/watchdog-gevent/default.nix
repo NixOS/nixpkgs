@@ -25,6 +25,7 @@ buildPythonPackage rec {
       -e 's:--cov-report html::'
 
     substituteInPlace tests/test_observer.py \
+      --replace-fail 'subprocess.run(["touch", __file__])' 'subprocess.run(["cp", "setup.py", __file__])' \
       --replace-fail 'events == [FileModifiedEvent(__file__)]' 'FileModifiedEvent(__file__) in events'
   '';
 

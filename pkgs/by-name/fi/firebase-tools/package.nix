@@ -6,20 +6,25 @@
   python3,
   xcbuild,
   nix-update-script,
+  nodejs_24,
 }:
 
 buildNpmPackage (finalAttrs: {
   pname = "firebase-tools";
-  version = "15.34.1";
+  version = "16.0.1";
 
   src = fetchFromGitHub {
     owner = "firebase";
     repo = "firebase-tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aD1yACx2n5EjjyC0+9U81P6JXbW+mGNMdHGvB+Lpixs=";
+    hash = "sha256-CZ3REqhr/IREcgEqOrHJIp33sFL3bbsX3638y67ehpo=";
   };
 
-  npmDepsHash = "sha256-2pd9XLhWeSmEfaahemJyoCvEOUZq3945bbyW1C0d9zM=";
+  npmDepsFetcherVersion = 2;
+
+  npmDepsHash = "sha256-ywqpWSDgu6c5hgO+CQ5pILWCRbsa9bJapNj7VBK+5kk=";
+
+  nodejs = nodejs_24;
 
   # No more package-lock.json in upstream src
   postPatch = ''

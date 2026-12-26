@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "fbneo";
-  version = "0-unstable-2026-11-08";
+  version = "0-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "fbneo";
-    rev = "77016b4dff6c76beba08d24ea1c61ed2750bc0a7";
-    hash = "sha256-QoKdQrT5/oF81wfEKy9WnwFy5rj2x8vVk5RHSHdiw+4=";
+    rev = "88e7f4a5966d1f5f6e9a6ea889c406dce7b3d4ab";
+    hash = "sha256-D8bvyKJRa3Izf4qWqttrgLW5gUwjNq8+S6hW458/1Xk=";
   };
 
   makefile = "Makefile";

@@ -122,8 +122,8 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     changelog = "https://github.com/jqlang/jq/releases/tag/jq-${finalAttrs.version}";
     description = "Lightweight and flexible command-line JSON processor";
-    homepage = "https://jqlang.github.io/jq/";
-    downloadPage = "https://jqlang.github.io/jq/download/";
+    homepage = "https://jqlang.org/";
+    downloadPage = "https://jqlang.org/download/";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       raskin

@@ -27,6 +27,11 @@ buildPythonPackage rec {
     hash = "sha256-RHRi6Cy4vmFASiIEIn+SB2nrkj0vV2COMyXzu4goa0w=";
   };
 
+  patches = [
+    # https://github.com/omnilib/sphinx-mdinclude/pull/93
+    ./fix-inline-html.patch
+  ];
+
   nativeBuildInputs = [ flit-core ];
 
   propagatedBuildInputs = [

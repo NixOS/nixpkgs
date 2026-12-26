@@ -4,7 +4,7 @@
   python3Packages,
   asciidoc,
   xmlto,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   libxslt,
   libxml2,
@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   nativeBuildInputs = [
     asciidoc
     xmlto
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     libxslt
     libxml2

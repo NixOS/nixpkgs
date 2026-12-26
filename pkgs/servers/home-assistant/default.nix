@@ -4,7 +4,6 @@
   callPackage,
   coreutils,
   fetchFromGitHub,
-  fetchpatch,
   fetchPypi,
   python314Packages,
   replaceVars,
@@ -142,7 +141,7 @@ let
   extraBuildInputs = extraPackages python3Packages;
 
   # Don't forget to run update-component-packages.py after updating
-  hassVersion = "2026.11.1";
+  hassVersion = "2026.12.3";
 
 in
 python3Packages.buildPythonApplication rec {
@@ -163,13 +162,13 @@ python3Packages.buildPythonApplication rec {
     owner = "home-assistant";
     repo = "core";
     tag = version;
-    hash = "sha256-8/BtkmYAs4yYphZ6ERjGzb24MhM39h9yAwCSMNSYsJY=";
+    hash = "sha256-bN6IqmuDYQYDuakDWbRDWwTsnH/lABxiIIBzX/gqA/g=";
   };
 
   # Secondary source is pypi sdist for translations
   sdist = fetchPypi {
     inherit pname version;
-    hash = "sha256-M8rGVNtQnkJPrbB7YIXIwpObCQhzJHl/Dk6lNi6tyYw=";
+    hash = "sha256-SivhGICvg69rWqTQXxGlklxVL19WXlwhK1zYocUCFV0=";
   };
 
   build-system = with python3Packages; [
@@ -213,11 +212,9 @@ python3Packages.buildPythonApplication rec {
       echo = lib.getExe' coreutils "echo";
     })
 
-    (fetchpatch {
-      name = "aiobotocore-3.10-compat.patch";
-      url = "https://github.com/home-assistant/core/commit/6d28a711aff72057de63bb1094cc8edea5cf5057.patch";
-      hash = "sha256-J23tSnOxIvjaMq4UoVnHo1q/AeJwXJpjpp5PAYq/nqo=";
-    })
+    # Fix compatibility with pyotp 2.12
+    # Upstream PR: https://github.com/home-assistant/core/pull/198171
+    ./patches/pyotp-2.12.patch
   ];
 
   postPatch = ''
@@ -268,6 +265,8 @@ python3Packages.buildPythonApplication rec {
     infrared-protocols
     jinja2
     lru-dict
+    meteorjson
+    meteorjson-orjson
     mutagen
     orjson
     packaging
@@ -387,6 +386,11 @@ python3Packages.buildPythonApplication rec {
     "tests/test_main.py::test_validate_environment"
     # flaky
     "tests/test_bootstrap.py::test_setup_hass_takes_longer_than_log_slow_startup"
+    # tests broke in the httpx 2.13.1 -> 2.16.2 update
+    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_uses_certifi"
+    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_uses_certifi"
+    "tests/util/test_httpx2_ssl.py::test_create_ssl_context_without_trust_env"
+    "tests/util/test_httpx2_ssl.py::test_default_ssl_context_does_not_read_ca_bundle"
   ];
 
   preCheck = ''

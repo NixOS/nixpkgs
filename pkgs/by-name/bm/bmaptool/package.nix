@@ -30,7 +30,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/yoctoproject/bmaptool";
     license = lib.licenses.gpl2Only;
     maintainers = [ ];
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.unix;
     mainProgram = "bmaptool";
   };
 })

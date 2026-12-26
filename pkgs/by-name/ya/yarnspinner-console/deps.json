@@ -841,12 +841,17 @@
   },
   {
     "pname": "YarnSpinner",
-    "version": "3.2.1",
-    "hash": "sha256-4fH3XpJKRTeJk6fcfnbCxbgLdZcxDCHcUh6tsee9H+o="
+    "version": "3.3.2",
+    "hash": "sha256-QkyLxTVnWumBmGcy5OH60DQuTUYezEBACxLxWARtXnQ="
   },
   {
     "pname": "YarnSpinner.Compiler",
-    "version": "3.2.1",
-    "hash": "sha256-+Uq2QcIkNbu9RA8zcSor+EZRxs7XT5SlGsEq+9wGazs="
+    "version": "3.3.2",
+    "hash": "sha256-KmfTlkZ1m+vHHPfKVZpAZl9LYd/qpgscANFwQrYDdyM="
+  },
+  {
+    "pname": "YarnSpinner.Shared",
+    "version": "3.3.2",
+    "hash": "sha256-wxbIRaX4cKX30HwjF4B36df8jXsnq5cevpzfDEbU1l0="
   }
 ]

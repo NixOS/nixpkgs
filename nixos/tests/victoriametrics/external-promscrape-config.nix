@@ -26,6 +26,7 @@ in
   meta = with lib.maintainers; {
     maintainers = [
       ryan4yin
+      zowoq
     ];
   };
 

@@ -23,7 +23,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cardwire";
-  version = "0.12.3";
+  version = "0.12.5";
 
   __structuredAttrs = true;
 
@@ -31,9 +31,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "opengamingcollective";
     repo = "cardwire";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nnalCEh0QdGigyd/BXWdomMnYBmR2BAKwYPuRtAEXVg=";
+    hash = "sha256-Tpqy8QHBtjN0FKAM7L+UB8xDqAuneSVm37jxL6ikaU4=";
   };
-  cargoHash = "sha256-IVA7FQyd5fSWbmremgZUfnRCPB0khtA+CWPFiePjJ04=";
+  cargoHash = "sha256-FUMgG2glIdr07nBPZGhyWz8T9yWmAr9IqS730uyMJi0=";
 
   postPatch = ''
     # Workaround to build cardwire-ebpf, when RUSTC_BOOTSTRAP is set to 1

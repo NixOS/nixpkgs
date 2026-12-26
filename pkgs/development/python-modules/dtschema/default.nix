@@ -14,17 +14,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dtschema";
-  version = "2026.09";
+  version = "2026.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "devicetree-org";
     repo = "dt-schema";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7GLRG6l05IGS9E2BoOYMYv7vk2hDU5wt0jPiflwhxWc=";
+    hash = "sha256-8PbMM7y7ELf81tnKxFxfR9tHX+NO4PsEOnl6mtlIvso=";
   };
 
   build-system = [ setuptools-scm ];
+
+  # dtc's Meson build installs libfdt without Python distribution metadata.
+  # The module is provided by libfdt below, but cannot be detected as pylibfdt.
+  pythonRemoveDeps = [ "pylibfdt" ];
 
   dependencies = [
     jsonschema
@@ -33,7 +37,10 @@ buildPythonPackage (finalAttrs: {
     libfdt
   ];
 
-  pythonImportsCheck = [ "dtschema" ];
+  pythonImportsCheck = [
+    "dtschema"
+    "libfdt"
+  ];
 
   nativeCheckInputs = [
     pytestCheckHook

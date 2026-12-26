@@ -1,7 +1,6 @@
 {
   stdenv,
   lib,
-  boost,
   clang-tools,
   cmake,
   difftastic,
@@ -9,7 +8,6 @@
   meson,
   ninja,
   nixVersions,
-  nlohmann_json,
   pkg-config,
   fetchFromGitHub,
 }:
@@ -36,8 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
     nixComponents.nix-expr
     nixComponents.nix-cmd
     nixComponents.nix-flake
-    nlohmann_json
-    boost
   ];
 
   nativeBuildInputs = [

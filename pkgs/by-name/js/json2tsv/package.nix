@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -12,6 +13,12 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://codemadness.org/releases/json2tsv/json2tsv-${finalAttrs.version}.tar.gz";
     hash = "sha256-ET5aeuspXn+BNfIxytkACR+Zrr1smDFvdh03fptQ/YQ=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of bin/jaq
+  buildInputs = [ bashNonInteractive ];
 
   postPatch = ''
     substituteInPlace jaq --replace "json2tsv" "$out/bin/json2tsv"

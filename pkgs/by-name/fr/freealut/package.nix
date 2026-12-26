@@ -15,11 +15,19 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "0kzlil6112x2429nw6mycmif8y6bxr2cwjcvp18vh6s7g63ymlb0";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
     openal
   ];
 
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  # freealut-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/freealut-config
+  '';
 
   meta = {
     homepage = "https://openal.org/";

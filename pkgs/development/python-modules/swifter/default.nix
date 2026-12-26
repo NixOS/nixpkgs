@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "swifter";
-  version = "1.4.0";
+  version = "1.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jmcarpenter2";
     repo = "swifter";
     tag = version;
-    hash = "sha256-lgdf8E9GGjeLY4ERzxqtjQuYVtdtIZt2HFLSiNBbtX4=";
+    hash = "sha256-leI/Pe84+TZ+cWZyPDRJzGiFAiqm9O+v2sDhOuUF9Fg=";
   };
 
   build-system = [ setuptools ];

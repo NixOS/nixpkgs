@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "roma";
-  version = "1.8.0";
+  version = "1.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "naver";
     repo = "roma";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y8pctpPCNy+Bl8dn9h37uRFL+Iz8yRk1D7wedmDErPc=";
+    hash = "sha256-hrekh6SR6cvVmeobdRpL2qS3H9vProF1aPTCpizdb0w=";
   };
 
   build-system = [

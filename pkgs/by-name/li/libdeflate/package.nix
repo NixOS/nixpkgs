@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libdeflate";
-  version = "1.26";
+  version = "1.27";
 
   src = fetchFromGitHub {
     owner = "ebiggers";
     repo = "libdeflate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QVF2XL8Qu3mTszKKtx+8BExkTGkpMANXjkAe3XXPUJQ=";
+    hash = "sha256-G2sstputKD0JGskQVVzk6sOZLFS6Pqn5368T6oRomWE=";
   };
 
   cmakeFlags = [
@@ -33,6 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     static = pkgsStatic.libdeflate;
     pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
       package = finalAttrs.finalPackage;
     };
   };
@@ -51,5 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
       kaction
     ];
     pkgConfigModules = [ "libdeflate" ];
+    cmakeConfigModules = [ "libdeflate" ];
   };
 })

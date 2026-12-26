@@ -11,14 +11,14 @@
 
 python3Packages.buildPythonApplication {
   pname = "lichess-bot";
-  version = "2026.8.9.2";
+  version = "2026.12.11.1";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "lichess-bot-devs";
     repo = "lichess-bot";
-    rev = "df7e730de58cc3ef2f1415a0dc2eeda842d39167";
-    hash = "sha256-nMG94EZMvLOA1ob0RRNCaE0Ks4d4l9O4aHO1ZYM0q5E=";
+    rev = "e403e60f283a9da0ef7307a916f623f0ab7b192c";
+    hash = "sha256-4a5ACI9ECkKTFTJOWZ3U0haSof1ZOouAD25zHI/at7Y=";
   };
 
   propagatedBuildInputs = with python3Packages; [

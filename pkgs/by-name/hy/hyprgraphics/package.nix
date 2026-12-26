@@ -7,6 +7,8 @@
   pkg-config,
   cairo,
   file,
+  freefont_ttf,
+  giflib,
   hyprutils,
   libGL,
   libdrm,
@@ -15,18 +17,19 @@
   librsvg,
   libspng,
   libwebp,
+  makeFontsConf,
   pango,
 }:
 
 gcc16Stdenv.mkDerivation (finalAttrs: {
   pname = "hyprgraphics";
-  version = "0.6.0";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "hyprgraphics";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SdzBAddYgebEcMI9hnQim4SCgQJrFBi8ezyFXS5yJ40=";
+    hash = "sha256-AbJVB88enocK6i0rtpWI/qodiyurre5bal710sAFj+A=";
   };
 
   nativeBuildInputs = [
@@ -43,6 +46,7 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     file
+    giflib
     libdrm
     libjpeg
     libjxl
@@ -57,6 +61,17 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
+
+  # Text rendering tests require a configured font environment.
+  preCheck = ''
+    export FONTCONFIG_FILE=${
+      makeFontsConf {
+        fontDirectories = [ freefont_ttf ];
+      }
+    }
+    export XDG_CACHE_HOME="$TMPDIR"
+  '';
+
   strictDeps = true;
 
   cmakeBuildType = "RelWithDebInfo";

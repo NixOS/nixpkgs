@@ -5,7 +5,6 @@
   foomatic-filters,
   bc,
   ghostscript,
-  systemd,
   udevCheckHook,
   vim,
   time,
@@ -28,10 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
     udevCheckHook
   ];
 
-  buildInputs = [
-    systemd
-  ];
-
   patches = [
     ./no-hardcode-fw.diff
     # Support HBPL1 printers. Updated patch based on
@@ -51,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     "PIXMAPS=$(out)/share/pixmaps"
     "UDEVBIN=$(out)/bin"
     "UDEVDIR=$(out)/etc/udev/rules.d"
-    "UDEVD=${systemd}/sbin/udevd"
     "LIBUDEVDIR=$(out)/lib/udev/rules.d"
     "USBDIR=$(out)/etc/hotplug/usb"
     "FOODB=$(out)/share/foomatic/db/source"

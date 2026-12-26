@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
     repo = "scs-python";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-bwES05yte1fKN1D2NATneBFYpPhurf3ighQMeRPsxr4=";
+    hash = "sha256-cBVCeeCyWiNFoBr9RnTcTT3oOLZxFShkw/bkdtWQClw=";
   };
 
   postPatch = ''

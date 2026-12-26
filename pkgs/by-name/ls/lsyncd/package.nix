@@ -11,7 +11,7 @@
   asciidoc,
   libxml2,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   libxslt,
   darwin,
 }:
@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     libxml2
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libxslt
   ];
 

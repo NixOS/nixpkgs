@@ -8,8 +8,8 @@
   xmlto,
   wrapGAppsHook3,
   docbook_xml_dtd_412,
-  docbook_xsl,
-  libxml2Python,
+  docbook-xsl-nons,
+  libxml2,
   desktop-file-utils,
   libusb1,
   cups,
@@ -29,10 +29,6 @@
   bash,
   fetchpatch,
 }:
-
-let
-  libxml2 = libxml2Python;
-in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "system-config-printer";
@@ -93,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
     xmlto
     libxml2
     docbook_xml_dtd_412
-    docbook_xsl
+    docbook-xsl-nons
     desktop-file-utils
     python3Packages.wrapPython
     python3Packages.build

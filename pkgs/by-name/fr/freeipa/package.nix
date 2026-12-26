@@ -74,11 +74,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "freeipa";
-  version = "4.13.1";
+  version = "4.13.7";
 
   src = fetchurl {
-    url = "https://releases.pagure.org/freeipa/freeipa-${finalAttrs.version}.tar.gz";
-    hash = "sha256-U1MSfXxWynK8LUWDdtRX+LDMRRzb0x3Hk5qIBY6RUnw=";
+    url = "https://codeberg.org/freeipa/freeipa/releases/download/release-${
+      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
+    }/freeipa-${finalAttrs.version}.tar.gz";
+    hash = "sha256-dNsiSWzpiTcQ5/VSoHHX0oHpJP2rSaBjlHE8J4jOT9Y=";
   };
 
   nativeBuildInputs = [

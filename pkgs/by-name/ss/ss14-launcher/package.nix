@@ -37,7 +37,7 @@
   soundfont-path ? "${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2",
 }:
 let
-  version = "0.40.4";
+  version = "0.41.1";
   buildType = "Release";
 in
 buildDotnetModule {
@@ -49,7 +49,7 @@ buildDotnetModule {
     owner = "space-wizards";
     repo = "SS14.Launcher";
     tag = "v${version}";
-    hash = "sha256-yXgIc3jCeFJ4OdCifIccCO0v20r+EYsDhZZhqC/Vlmc=";
+    hash = "sha256-BnimTkMlCDmdGebX41uMYpNdohf7AmDKjF2bqq0t4Xk=";
     fetchSubmodules = true;
   };
 
@@ -84,9 +84,9 @@ buildDotnetModule {
   '';
 
   runtimeDeps = [
-    libGL
     freetype
     glib
+    libGL
     libx11
     libice
     libsm
@@ -94,11 +94,13 @@ buildDotnetModule {
     libxcursor
     libxext
     libxrandr
+    libxkbcommon
+    fontconfig.lib
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     at-spi2-atk
     at-spi2-core
-    libxkbcommon
     wayland
-    fontconfig.lib
     dbus
   ]
   ++ lib.optional alsaSupport alsa-lib
@@ -128,6 +130,17 @@ buildDotnetModule {
     cp -r SS14.Loader/bin/${buildType}/*/*/* $out/lib/SS14.Launcher/loader/
 
     icoFileToHiColorTheme SS14.Launcher/Assets/icon.ico SS14 $out
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mkdir -p "$out/Applications"
+    cp -r "PublishFiles/Space Station 14 Launcher.app" $out/Applications
+    ln -fs $out/bin/SS14.Launcher "$out/Applications/Space Station 14 Launcher.app/Contents/MacOS/SS14"
+
+    ln -s "$out/Applications/Space Station 14 Launcher.app/Contents/Resources/Space Station 14.app" "$out/Space Station 14.app"
+
+    # "$out/Space Station 14.app/Contents/MacOS/SS14" loads "../Resources/arm64/bin/SS14.Loader.dll" as the main DLL
+    mkdir -p "$out/Space Station 14.app/Contents/Resources/arm64"
+    ln -s "$out/lib/SS14.Launcher" "$out/Space Station 14.app/Contents/Resources/arm64/bin"
   '';
 
   meta = {
@@ -135,7 +148,10 @@ buildDotnetModule {
     homepage = "https://spacestation14.com";
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.coca ];
-    platforms = [ "x86_64-linux" ];
+    platforms = [
+      "x86_64-linux"
+      "aarch64-darwin"
+    ];
     mainProgram = "SS14.Launcher";
     teams = [ lib.teams.gaming ];
   };
