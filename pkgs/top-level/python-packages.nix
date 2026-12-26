@@ -3453,6 +3453,8 @@ self: super: with self; {
 
   codecarbon = callPackage ../development/python-modules/codecarbon { };
 
+  codefind = callPackage ../development/python-modules/codefind { };
+
   codepy = callPackage ../development/python-modules/codepy { };
 
   coffea = callPackage ../development/python-modules/coffea { };
@@ -9280,6 +9282,8 @@ self: super: with self; {
 
   jupytext = callPackage ../development/python-modules/jupytext { };
 
+  jurigged = callPackage ../development/python-modules/jurigged { };
+
   justbackoff = callPackage ../development/python-modules/justbackoff { };
 
   justbases = callPackage ../development/python-modules/justbases { };
@@ -13444,6 +13448,8 @@ self: super: with self; {
   overrides = callPackage ../development/python-modules/overrides { };
 
   ovh = callPackage ../development/python-modules/ovh { };
+
+  ovld = callPackage ../development/python-modules/ovld { };
 
   ovmfvartool = callPackage ../development/python-modules/ovmfvartool { };
 
