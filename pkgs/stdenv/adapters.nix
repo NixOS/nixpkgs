@@ -125,6 +125,10 @@ rec {
                   "--disable-shared" # brrr...
                 ];
                 cmakeFlags = (args.cmakeFlags or [ ]) ++ [ "-DCMAKE_SKIP_INSTALL_RPATH=On" ];
+                # Otherwise Meson can pass an absolute path to a shared library even with -static.
+                mesonFlags =
+                  lib.optional stdenv.hostPlatform.hasSharedLibraries "-Dprefer_static=true"
+                  ++ (args.mesonFlags or [ ]);
               }
             )
         );
