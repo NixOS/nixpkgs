@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "adriconf";
-  version = "2.7.5";
+  version = "2.7.6";
 
   src = fetchFromGitLab {
     domain = "gitlab.freedesktop.org";
     owner = "mesa";
     repo = "adriconf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6YKoN4EuQAZ+RQPuFuSAFYY+rlf1ogtIs3XkbvwlNKw=";
+    hash = "sha256-dL9me/OHD/b5jEmpRaBFSYEFDomKKUIaR5m7cUDatEs=";
   };
 
   nativeBuildInputs = [
