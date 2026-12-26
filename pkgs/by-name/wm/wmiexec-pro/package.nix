@@ -7,7 +7,7 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "wmiexec-pro";
-  version = "0.4.1-unstable-2026-03-24";
+  version = "0.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
