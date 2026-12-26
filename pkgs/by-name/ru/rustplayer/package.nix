@@ -10,21 +10,21 @@
 
 rustPlatform.buildRustPackage {
   pname = "rustplayer";
-  version = "1.1.2-unstable-2024-07-14";
+  version = "1.1.4-unstable-2026-06-02";
 
   src = fetchFromGitHub {
+    fetchSubmodules = true;
     owner = "Kingtous";
     repo = "RustPlayer";
-    rev = "29a16f01912bc3e92008c7ae2f9569c8d7250bd3";
-    hash = "sha256-+36dLp54rfNK0lSSTG5+J6y51NUtBhtwfhD7L23J5aY=";
+    rev = "c7012fb0671cc2755d739a52942f66e3ac3bb438";
+    hash = "sha256-Ul1e/aLsEsTBPM3SVUcWcPwy62W4mnjXpllVOXIVEwA=";
   };
 
-  # This patch is from the source
-  patches = [
-    ./dynamic-lib.patch
-  ];
-
-  cargoHash = "sha256-cfr5q44SzJ5iYm8cu/3+RkoPaoUklmOV/UbSdZZbu38=";
+  postPatch = ''
+    substituteInPlace thirdparty/ffmpeg-decoder-rs/Cargo.toml \
+      --replace-fail ', "static", "build"]' ']'
+  '';
+  cargoHash = "sha256-Z/bIPcsy97PvabSckNHfJcY96ZlLxi72OMTtFctF/eE=";
 
   nativeBuildInputs = [
     pkg-config
