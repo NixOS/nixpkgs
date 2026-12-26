@@ -262,6 +262,17 @@ stdenv.mkDerivation {
               --set-rpath "${rpath}" $exe
       done
 
+      # Brave dlopens these, so they don't use the main executable's RUNPATH.
+      for so in $out/opt/brave.com/${optName}/{libqt6_shim,libvk_swiftshader}.so; do
+          patchelf --set-rpath "${rpath}:${makeLibraryPath [ stdenv.cc.cc ]}" $so
+      done
+
+      ${optionalString plasmaSupport ''
+        # Load our libstdc++ at startup; otherwise the session's graphics driver
+        # may load an older one first, which the KDE libraries can't use.
+        patchelf --add-needed libstdc++.so.6 $out/opt/brave.com/${optName}/${innerBinary}
+      ''}
+
       # Fix paths
       substituteInPlace $out/share/applications/{${fileBase},${appId}}.desktop \
           --replace-fail /usr/bin/${upstreamBin} $out/bin/${pname}
@@ -305,7 +316,6 @@ stdenv.mkDerivation {
   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     # Add command line args to wrapGApp.
     gappsWrapperArgs+=(
-      --prefix LD_LIBRARY_PATH : ${rpath}
       --prefix PATH : ${binpath}
       --suffix PATH : ${
         lib.makeBinPath [
