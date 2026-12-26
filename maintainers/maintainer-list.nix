@@ -10427,6 +10427,11 @@
     githubId = 39974571;
     name = "Gabriel Maguire";
   };
+  GabrielMatozo = {
+    github = "GabrielMatozo";
+    githubId = 69991354;
+    name = "Gabriel Matozo";
+  };
   gabrielzschmitz = {
     email = "gabrielzschmitz@protonmail.com";
     github = "gabrielzschmitz";
