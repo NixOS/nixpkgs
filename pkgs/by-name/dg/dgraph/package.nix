@@ -9,13 +9,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "dgraph";
-  version = "25.5.1";
+  version = "25.5.2";
 
   src = fetchFromGitHub {
     owner = "dgraph-io";
     repo = "dgraph";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jkvzO+9MVEPx49rfS+4exGvNHmuj1rNeIh3RsBbR+9w=";
+    hash = "sha256-udv/DBvaoDHf1pofyx5Jt+8z089BNMeRKserbeE55zk=";
   };
 
   vendorHash = "sha256-AwiUJAPQq8xF6Z+3l2XrVPX2Fgdeyn12yiDxDYfteqI=";
@@ -58,10 +58,5 @@ buildGoModule (finalAttrs: {
     # Apache 2.0 because we use only build "oss"
     license = lib.licenses.asl20;
     mainProgram = "dgraph";
-
-    knownVulnerabilities = [
-      # https://github.com/nixos/nixpkgs/issues/599312
-      "CVE-2026-142181"
-    ];
   };
 })
