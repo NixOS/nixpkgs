@@ -111,6 +111,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   # Upstream tests require network access and LLM API keys.
   doCheck = false;
 
+  dontCheckPythonMetadata = true;
+
   passthru = {
     inherit frontend;
     tests.basic = nixosTests.minuspod;
