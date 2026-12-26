@@ -1,8 +1,10 @@
 {
   lib,
   buildNpmPackage,
+  cacert,
   codex,
   fetchFromGitHub,
+  gitMinimal,
   jq,
   makeBinaryWrapper,
   nix-update-script,
@@ -14,16 +16,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "codex-acp";
-  version = "2.9.0";
+  version = "2.17.0";
 
   src = fetchFromGitHub {
     owner = "agentclientprotocol";
     repo = "codex-acp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NckS6O9VCWcPnUfyaAwbH+M9PB1nFTIV9QUez91XXEo=";
+    hash = "sha256-KHQdHLuSb3QPAoqiUr4t+aT2TBh148GaTBfU/ml3nfo=";
   };
 
-  npmDepsHash = "sha256-zfBG6JMb1bv+bGr/FilhbJaeTNXww5DVIsq9baFLLBI=";
+  npmDepsHash = "sha256-yJReB9Zqe77sAs6IrrjKAZJeM8n6X+rSx+RhXvHvcyU=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 
@@ -40,6 +42,10 @@ buildNpmPackage (finalAttrs: {
   # Codex's managed preferences sync fails for Darwin build users with /var/empty homes.
   # https://github.com/openai/codex/issues/50072
   doCheck = !stdenv.hostPlatform.isDarwin;
+  nativeCheckInputs = [
+    cacert
+    gitMinimal
+  ];
 
   checkPhase = ''
     runHook preCheck
