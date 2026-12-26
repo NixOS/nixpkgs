@@ -1386,6 +1386,106 @@ in
 
         services.nextcloud.finalPackage = webroot;
 
+        # Upgrades `config.php` and the db, backing them up beforehand. Max one
+        # major version at a time. Opt in using
+        # `systemd.stateMigrations.nextcloud.enable = true;`.
+        # Otherwise, Nextcloud just triggers the upgrades without backups.
+        systemd.stateMigrations.nextcloud =
+          let
+            c = cfg.config;
+            dbFile = "${datadir}/data/${c.dbname}.db";
+            # The database connection from `config.dbhost`: either a host,
+            # `host:port`, a socket path or a `host:socket` path.
+            connect = {
+              pgsql = ''
+                dbhost=${lib.escapeShellArg c.dbhost}
+                case "$dbhost" in
+                  /*) PGHOST="$dbhost" ;;
+                  *:*) PGHOST="''${dbhost%%:*}"; PGPORT="''${dbhost##*:}"; export PGPORT ;;
+                  *) PGHOST="$dbhost" ;;
+                esac
+                export PGHOST
+                export PGUSER=${lib.escapeShellArg c.dbuser}
+                export PGDATABASE=${lib.escapeShellArg c.dbname}
+                ${lib.optionalString (c.dbpassFile != null) ''
+                  PGPASSWORD="$(<"$CREDENTIALS_DIRECTORY/dbpass")"
+                  export PGPASSWORD
+                ''}
+              '';
+              mysql = ''
+                dbhost=${lib.escapeShellArg c.dbhost}
+                mysqlArgs=(--user=${lib.escapeShellArg c.dbuser})
+                case "$dbhost" in
+                  *:/*) mysqlArgs+=(--socket="''${dbhost#*:}") ;;
+                  *:*) mysqlArgs+=(--host="''${dbhost%%:*}" --port="''${dbhost##*:}") ;;
+                  *) mysqlArgs+=(--host="$dbhost") ;;
+                esac
+                ${lib.optionalString (c.dbpassFile != null) ''
+                  MYSQL_PWD="$(<"$CREDENTIALS_DIRECTORY/dbpass")"
+                  export MYSQL_PWD
+                ''}
+              '';
+              sqlite = "";
+            };
+            backupDb = {
+              pgsql = ''pg_dump --format=custom --file="$BACKUP/database.dump"'';
+              mysql = ''
+                mysqldump "''${mysqlArgs[@]}" --single-transaction --add-drop-database \
+                  --databases ${lib.escapeShellArg c.dbname} >"$BACKUP/database.sql"
+              '';
+              sqlite = ''cp -p ${lib.escapeShellArg dbFile} "$BACKUP/database.db"'';
+            };
+          in
+          {
+            version = cfg.package.version;
+            stateFile = "${cfg.home}/.nixos-state-migration";
+            maxSkip = "major";
+            before = [
+              "nextcloud-setup.service"
+              "nextcloud-cron.service"
+              "nextcloud-update-db.service"
+              "phpfpm-nextcloud.service"
+            ]
+            ++ lib.optional cfg.autoUpdateApps.enable "nextcloud-update-plugins.service";
+            after = lib.optional mysqlLocal "mysql.service" ++ lib.optional pgsqlLocal "postgresql.target";
+            requires = lib.optional mysqlLocal "mysql.service" ++ lib.optional pgsqlLocal "postgresql.target";
+
+            # `nextcloud-setup` installs when `config.php` is missing
+            freshInstallTest = "[ ! -s ${lib.escapeShellArg "${datadir}/config/config.php"} ]";
+            # nextcloud versions have four fields, like `32.0.1.2`; the package version has three
+            installedVersion = ''
+              ${lib.getExe phpPackage} -r '
+                include $argv[1];
+                echo implode(".", array_slice(explode(".", $CONFIG["version"] ?? ""), 0, 3));
+              ' ${lib.escapeShellArg "${datadir}/config/config.php"}
+            '';
+            onUpgrade = "nextcloud-occ upgrade";
+
+            # `config.php` holds the instance's secrets
+            backupDir = "${cfg.home}/backups";
+            backup = ''
+              umask 077
+              ${connect.${c.dbtype}}
+              ${backupDb.${c.dbtype}}
+              cp ${lib.escapeShellArg "${datadir}/config/config.php"} "$BACKUP/config.php"
+            '';
+
+            path = [
+              occ
+            ]
+            ++ lib.optional (c.dbtype == "pgsql") (
+              if pgsqlLocal then config.services.postgresql.package else pkgs.postgresql
+            )
+            ++ lib.optional (c.dbtype == "mysql") (
+              if mysqlLocal then config.services.mysql.package else pkgs.mariadb
+            );
+            serviceConfig = {
+              User = "nextcloud";
+              Group = "nextcloud";
+              LoadCredential = runtimeSystemdCredentials;
+            };
+          };
+
         systemd.services = {
           nextcloud-setup =
             let
