@@ -4,7 +4,6 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
-  python,
 
   # build-system
   setuptools,
@@ -17,6 +16,7 @@
   mpi4py,
   firedrake-ufl,
   firedrake-fiat,
+  firedrake-rtree,
   h5py,
   libsupermesh,
   loopy,
@@ -58,28 +58,32 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "firedrake";
-  version = "2026.4.1";
+  version = "2026.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "firedrakeproject";
     repo = "firedrake";
     tag = finalAttrs.version;
-    hash = "sha256-scsxxs9k280R9+mM5CC7aIkKJ8rR1faexnUuMrDO9+k=";
+    hash = "sha256-iAyGmLwgc7hqECeYeXc+7DaHDw/ajkUMu9ShGdI8mA0=";
   };
 
   # relax build-dependency petsc4py
   postPatch = ''
     substituteInPlace pyproject.toml --replace-fail \
-      "petsc4py==3.25.0" "petsc4py"
+      "petsc4py==3.26.0" "petsc4py"
   '';
 
   pythonRelaxDeps = [
     "decorator"
+    "fenics-ufl"
+    "firedrake-fiat"
+    "islpy"
   ];
 
   build-system = [
     cython
+    firedrake-rtree
     libsupermesh
     firedrakePackages.mpi4py
     numpy
@@ -87,6 +91,7 @@ buildPythonPackage (finalAttrs: {
     pybind11
     setuptools
     petsc4py
+    petsctools
     rtree
   ];
 
@@ -100,8 +105,10 @@ buildPythonPackage (finalAttrs: {
     firedrakePackages.mpi4py
     firedrake-ufl
     firedrake-fiat
+    firedrake-rtree
     firedrakePackages.h5py
     immutabledict
+    islpy
     libsupermesh
     loopy
     petsc4py
@@ -119,15 +126,7 @@ buildPythonPackage (finalAttrs: {
     sympy
     # required by script spydump
     matplotlib
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    islpy
   ];
-
-  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    install_name_tool -add_rpath ${libsupermesh}/${python.sitePackages}/libsupermesh/lib \
-      $out/${python.sitePackages}/firedrake/cython/supermeshimpl.cpython-*-darwin.so
-  '';
 
   doCheck = true;
 

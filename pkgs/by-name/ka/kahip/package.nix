@@ -12,14 +12,20 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "kahip";
-  version = "3.23";
+  version = "3.33";
 
   src = fetchFromGitHub {
     owner = "KaHIP";
     repo = "KaHIP";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-glT8UDk934N4Qb7ip57yGGTudhyfpU2Hz1mptZeBhmI=";
+    hash = "sha256-FcGGRIkew6B7PO+ZxTrDK9XzSjoSK+PUfTTbpBELZHw=";
   };
+
+  postPatch = ''
+    substituteInPlace lib/kahip.pc.in parallel/parallel_src/parhip_interface.pc.in \
+      --replace-fail "\''${exec_prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_FULL_INCLUDEDIR@" \
+      --replace-fail "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_FULL_LIBDIR@"
+  '';
 
   nativeBuildInputs = [
     cmake

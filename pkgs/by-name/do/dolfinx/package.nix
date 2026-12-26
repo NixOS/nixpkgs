@@ -25,14 +25,14 @@ let
   );
 in
 stdenv.mkDerivation (finalAttrs: {
-  version = "0.11.0.post0";
+  version = "0.12.0";
   pname = "dolfinx";
 
   src = fetchFromGitHub {
     owner = "fenics";
     repo = "dolfinx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-brmU6AA7lN4TyHjHcg4mHUIj/OvJ16pfspEN95M4oOE=";
+    hash = "sha256-sjC7JCLwI4iIbanlGU/DZpO1fDDdx9YZTBm0i+Hw9kU=";
   };
 
   nativeBuildInputs = [
@@ -61,12 +61,15 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeDir = "../cpp";
 
   cmakeFlags = [
-    (lib.cmakeBool "DOLFINX_ENABLE_ADIOS2" true)
-    (lib.cmakeBool "DOLFINX_ENABLE_PETSC" true)
-    (lib.cmakeBool "DOLFIN_ENABLE_PARMETIS" withParmetis)
-    (lib.cmakeBool "DOLFINX_ENABLE_SCOTCH" true)
-    (lib.cmakeBool "DOLFINX_ENABLE_SLEPC" true)
-    (lib.cmakeBool "DOLFINX_ENABLE_KAHIP" true)
+    (lib.cmakeFeature "DOLFINX_ENABLE_ADIOS2" "ON")
+    (lib.cmakeFeature "DOLFINX_ENABLE_HDF5" "ON")
+    (lib.cmakeFeature "DOLFINX_ENABLE_PETSC" "ON")
+    (lib.cmakeFeature "DOLFINX_ENABLE_PARMETIS" (if withParmetis then "ON" else "OFF"))
+    (lib.cmakeFeature "DOLFINX_ENABLE_SCOTCH" "ON")
+    (lib.cmakeFeature "DOLFINX_ENABLE_SLEPC" "ON")
+    (lib.cmakeFeature "DOLFINX_ENABLE_KAHIP" "ON")
+    # FindSuperLU_DIST requires SuperLU_DIST >= 9.4.0 built with HAVE_PARMETIS (unfree)
+    (lib.cmakeFeature "DOLFINX_ENABLE_SUPERLU_DIST" "OFF")
     (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")

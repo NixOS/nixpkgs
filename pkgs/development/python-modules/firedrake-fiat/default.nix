@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "firedrake-fiat";
-  version = "2026.4.0";
+  version = "2026.10.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "firedrakeproject";
     repo = "fiat";
     tag = finalAttrs.version;
-    hash = "sha256-aO4iFDwt9l5+s+96kjxja92OWnJb64OBpYXu6oxk51c=";
+    hash = "sha256-TChXhX3Zr+n5zX74fkkwWzcbrdfQdkShvoJhwUyrfN0=";
   };
 
   postPatch =
