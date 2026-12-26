@@ -344,7 +344,8 @@ let
         }
 
       The attribute set { _secret = "/path/to/secret"; } can contain extra
-      options, currently it accepts the `quote = true|false` option.
+      options, currently it accepts the `quote = true|false` and `credential =
+      <string>` options.
 
       If `quote = true` (default behavior), the content of the secret file will
       be quoted as a string and embedded.  Otherwise, if `quote = false`, the
@@ -394,6 +395,17 @@ let
             }
           ]
         }
+
+        The `credential` option (if set) specifies the name of the systemd
+        credential that is used. It is ineffective if `loadCredential` is false
+        (since no systemd credentials are used). When loading from a *file*,
+        this is merely aesthetic. However, systemd also supports loading
+        credentials from a socket (see `LoadCredential=` in systemd.exec(5)),
+        in which case the credential name (and requesting unit) is passed to
+        the service listening on the socket. This option therefore facilitates
+        fetching secrets from some form of secret manager service, by letting
+        the admin specify a credential name that the secret manager is
+        expecting to provide.
     */
     genJqSecretsReplacement =
       {
@@ -418,7 +430,9 @@ let
           path: lib.stringAsChars (c: if builtins.match "[a-zA-Z0-9_.#=!-]" c != null then c else "_") path;
 
         # Generate credential tag for a given index and path
-        credentialTag = index: path: "${toString index}_${sanitizePath (secrets.${path}.${attr})}";
+        credentialTag =
+          index: path:
+          secrets.${path}.credential or "${toString index}_${sanitizePath (secrets.${path}.${attr})}";
 
         credentialPath =
           index: name:
@@ -482,10 +496,7 @@ let
         */
         credentials =
           if loadCredential then
-            imap1 (
-              index: path:
-              "${toString index}_${sanitizePath (secretsRaw.${path}.${attr})}:${secretsRaw.${path}.${attr}}"
-            ) (attrNames secretsRaw)
+            imap1 (index: path: "${credentialTag index path}:${secrets.${path}.${attr}}") (attrNames secrets)
           else
             null;
       };
