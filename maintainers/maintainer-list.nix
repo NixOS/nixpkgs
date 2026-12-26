@@ -17396,6 +17396,12 @@
     githubId = 61109829;
     name = "Litchi Pi";
   };
+  littlewhole = {
+    email = "dsling@umd.edu";
+    github = "LittleWhole";
+    githubId = 23426503;
+    name = "LittleWhole";
+  };
   livnev = {
     email = "lev@liv.nev.org.uk";
     github = "livnev";
