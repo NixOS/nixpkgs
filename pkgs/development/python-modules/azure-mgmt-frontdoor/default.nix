@@ -10,13 +10,13 @@
 
 buildPythonPackage rec {
   pname = "azure-mgmt-frontdoor";
-  version = "1.2.0";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_frontdoor";
     inherit version;
-    hash = "sha256-DSV/vIE6r0wgPLpHfT4ODqNoxzeCPIlAksmsnEuExSg=";
+    hash = "sha256-wnuMhlKefJXNdlPTk0YJRuodlHga3cM7JBIJ1lhiH2c=";
   };
 
   build-system = [ setuptools ];
