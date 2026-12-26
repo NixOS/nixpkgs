@@ -13,6 +13,7 @@
   # python runtime dependencies
   attrs,
   boltons,
+  certifi,
   click,
   click-option-group,
   colorama,
@@ -23,6 +24,7 @@
   mcp,
   opentelemetry-api,
   opentelemetry-exporter-otlp-proto-http,
+  opentelemetry-instrumentation-logging,
   opentelemetry-instrumentation-requests,
   opentelemetry-instrumentation-threading,
   opentelemetry-sdk,
@@ -33,6 +35,7 @@
   rich,
   ruamel-yaml,
   semantic-version,
+  structlog,
   tomli,
   tqdm,
   typing-extensions,
@@ -100,8 +103,8 @@ buildPythonPackage (finalAttrs: {
 
       substituteInPlace src/semgrep/console_scripts/entrypoint.py \
         --replace-fail \
-          'path = shutil.which(core)' \
-          'path = "${lib.getExe semgrep-core}" if not pro else shutil.which(core)'
+          'path = find_executable(core)' \
+          'path = "${lib.getExe semgrep-core}" if not pro else find_executable(core)'
     '';
 
   # tell cli/setup.py to not copy semgrep-core into the result
@@ -118,14 +121,19 @@ buildPythonPackage (finalAttrs: {
     "mcp"
     "opentelemetry-api"
     "opentelemetry-exporter-otlp-proto-http"
+    "opentelemetry-instrumentation-logging"
+    "opentelemetry-instrumentation-requests"
+    "opentelemetry-instrumentation-threading"
     "opentelemetry-sdk"
     "peewee"
     "pyjwt"
+    "tomli"
     "wcmatch"
   ];
   dependencies = [
     attrs
     boltons
+    certifi
     click
     click-option-group
     colorama
@@ -136,6 +144,7 @@ buildPythonPackage (finalAttrs: {
     mcp
     opentelemetry-api
     opentelemetry-exporter-otlp-proto-http
+    opentelemetry-instrumentation-logging
     opentelemetry-instrumentation-requests
     opentelemetry-instrumentation-threading
     opentelemetry-sdk
@@ -146,6 +155,7 @@ buildPythonPackage (finalAttrs: {
     rich
     ruamel-yaml
     semantic-version
+    structlog
     tomli
     tqdm
     typing-extensions
@@ -169,6 +179,8 @@ buildPythonPackage (finalAttrs: {
     types-freezegun
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   disabledTestPaths = [
     "tests/default/e2e"
     "tests/default/e2e-other"
@@ -177,6 +189,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTests = [
+    # we hardcode the path to semgrep-core
+    "test_executable_path_fallback_ignores_cwd"
+    "test_missing_core_on_intel_macos_explains_alternatives"
     # requires .git directory
     "clean_project_url"
     # doesn't start flaky plugin correctly
