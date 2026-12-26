@@ -8,11 +8,11 @@
 
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "gnustep-make";
-  version = "2.9.3";
+  version = "2.9.4";
 
   src = fetchurl {
     url = "ftp://ftp.gnustep.org/pub/gnustep/core/gnustep-make-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-k8oyC3BieevKU3YNqJ1MPyu8VH9HI5ZxQKNDRtnwTCQ=";
+    sha256 = "sha256-uVa4nRwfeqxX2oogBYBYsRLtjPkpgH6p9xpHFjAQ5d0=";
   };
 
   configureFlags = [
