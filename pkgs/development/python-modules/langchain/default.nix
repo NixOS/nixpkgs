@@ -46,14 +46,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain";
-  version = "1.5.2";
+  version = "1.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain";
     tag = "langchain==${finalAttrs.version}";
-    hash = "sha256-vKod7yWBB3Z/8urzsUJcHp4SA+n04e4CagufIql8qMw=";
+    hash = "sha256-3X17jOpR/7s+nmr4ol5W/ugGJF+q10WN0hiL93U+0l0=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/langchain_v1";
