@@ -5,7 +5,8 @@
   # build support
   autoreconfHook,
   flex,
-  gnulib,
+  gnulib_20260920,
+  gperf,
   pkg-config,
   texinfo,
   # libraries
@@ -28,7 +29,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wget2";
-  version = "2.2.1";
+  version = "2.3.0";
 
   outputs = [
     "out"
@@ -40,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "gnuwget";
     repo = "wget2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-od5Zyeod3auMY3u0IxMEMHnGeKGzEgMk+W5jjMQqSXc=";
+    hash = "sha256-6IBt0JYpJ1LWhSjwfqbN6qFQzmi2PEDoZH30L5N+LbY=";
   };
 
   # wget2_noinstall contains forbidden reference to /build/
@@ -54,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
     flex
+    gperf
     lzip
     pkg-config
     texinfo
@@ -81,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     # copy gnulib into build dir and make writable.
     # Otherwise ./bootstrap copies the non-writable files from nix store and fails to modify them
     rmdir gnulib
-    cp -r ${gnulib} gnulib
+    cp -r ${gnulib_20260920} gnulib
     chmod -R u+w gnulib/{build-aux,lib}
 
     ./bootstrap --no-git --gnulib-srcdir=gnulib --skip-po
