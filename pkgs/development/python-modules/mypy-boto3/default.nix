@@ -798,8 +798,8 @@ in
       "sha256-YXyV8GzdPxC7s9vg+LJiGOO8uQPUQxfVrFx1RRhAOfM=";
 
   mypy-boto3-lightsail =
-    buildMypyBoto3Package "lightsail" "1.45.0"
-      "sha256-kro6Ual/lwfBEgiCxup3HhJgVnRZM6ig5ExiwpgmnM4=";
+    buildMypyBoto3Package "lightsail" "1.45.8"
+      "sha256-ng0/nrQC0DQSmlNEYb/J3PkYyBY2A12Jv6IpZzRdLPU=";
 
   mypy-boto3-location =
     buildMypyBoto3Package "location" "1.45.0"
