@@ -22,18 +22,17 @@ let
 in
 buildDotnetModule (finalAttrs: {
   pname = "lidarr";
-  version = "3.1.6.5079";
+  version = "4.0.0.5292";
 
   src = fetchFromGitHub {
     owner = "Lidarr";
     repo = "Lidarr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vazxW5aYlUjXo2SNSyspc+hk1HoLHI0brbm7e/qSrk0=";
+    hash = "sha256-4Zyw8Y2i9TlwDgTLcUYUqYsM360cvA4mE5KvA6mhY9s=";
   };
 
   postPatch = ''
     mv src/NuGet.config NuGet.Config
-    rm -r src/Runtimes
   '';
 
   strictDeps = true;
@@ -44,19 +43,19 @@ buildDotnetModule (finalAttrs: {
     cp -a -- ${finalAttrs.passthru.frontend} "$dotnetInstallPath"/UI
     cp -- ${finalAttrs.passthru.package_info} "$dotnetInstallPath"/../package_info
     ln -sf -- ${libsqlite3} "$dotnetInstallPath"/libe_sqlite3${sharedLibrary}
-    ln -s -- ${fpcalc} "$dotnetInstallPath"/fpcalc
+    ln -sf -- ${fpcalc} "$dotnetInstallPath"/fpcalc
   '';
 
   nugetDeps = ./deps.json;
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
 
   doCheck = true;
 
   preCheck = ''
-    ln -sf -- ${libsqlite3} _tests/net8.0/${rid}/libe_sqlite3${sharedLibrary}
-    ln -s -- ${fpcalc} _tests/net8.0/${rid}/fpcalc
+    ln -sf -- ${libsqlite3} _tests/net10.0/${rid}/libe_sqlite3${sharedLibrary}
+    ln -sf -- ${fpcalc} _tests/net10.0/${rid}/fpcalc
   '';
 
   __darwinAllowLocalNetworking = true; # for tests
@@ -81,7 +80,7 @@ buildDotnetModule (finalAttrs: {
   ];
 
   dotnetFlags = [
-    "--property:TargetFramework=net8.0"
+    "--property:TargetFramework=net10.0"
     "--property:EnableAnalyzers=false"
     # Override defaults in src/Directory.Build.props that use current time.
     "--property:Copyright=Copyright lidarr.audio (${finalAttrs.meta.license.fullName})"
@@ -146,7 +145,7 @@ buildDotnetModule (finalAttrs: {
 
       yarnOfflineCache = fetchYarnDeps {
         yarnLock = "${finalAttrs.src}/yarn.lock";
-        hash = "sha256-Jq2O7gvB+PKcz6uDBMg7ox6/Bu+pikXH6JGuLfKG5fI=";
+        hash = "sha256-q0mQ4ef0YZlwfwPcQwaJCt5+nGPIldRGSnw0MdGNSKQ=";
       };
 
       yarnBuildFlags = [ "--env=production" ];
