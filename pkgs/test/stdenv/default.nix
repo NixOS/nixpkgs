@@ -222,6 +222,40 @@ let
       '';
     };
 
+  testRunHook =
+    { name, stdenv' }:
+    stdenv'.mkDerivation {
+      inherit name;
+      passAsFile = [ "buildCommand" ];
+      buildCommand = /* bash */ ''
+        function _fatal {
+          echo "FATAL: $*" 1>&2
+          exit 1
+        }
+
+        # All successful hooks run to completion
+        declare -a nixTestHooks=("echo -n 1" "echo -n 2" "echo -n 3")
+        if output="$(runHook nixTest)"; then
+          echo "test output: $output"
+          [[ "$output" =~ 123$ ]] || _fatal "expected output '123' not found"
+        else
+          _fatal "failed to execute valid test hook"
+        fi
+
+        # The first unsuccessful hooks prevents executing later hooks, but the exit code remains '0'.
+        declare -a nixTestHooks=("echo -n 1" "false" "echo -n 3")
+        if output="$(runHook nixTest)"; then
+          echo "test output: $output"
+          [[ "$output" != *"3"* ]] || _fatal "unexpected output '3' found"
+          [[ "$output" =~ 1$ ]] || _fatal "expected output '1' not found"
+        else
+          _fatal "failed to execute valid test hook"
+        fi
+
+        touch "$out"
+      '';
+    };
+
   testInputDerivationDep = stdenv.mkDerivation {
     name = "test-input-derivation-dependency";
     buildCommand = "touch $out";
@@ -445,6 +479,11 @@ in
 
   test-concat-strings-sep = testConcatStringsSep {
     name = "test-concat-strings-sep";
+    stdenv' = bootStdenv;
+  };
+
+  test-run-hook = testRunHook {
+    name = "test-run-hook";
     stdenv' = bootStdenv;
   };
 

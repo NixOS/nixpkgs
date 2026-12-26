@@ -209,7 +209,7 @@ runHook() {
     # undefined.
     for hook in "_callImplicitHook 0 $hookName" ${!hooksSlice+"${!hooksSlice}"}; do
         _logHook "$hookName" "$hook" "$@"
-        _eval "$hook" "$@"
+        _eval "$hook" "$@" || break
     done
 
     return 0
