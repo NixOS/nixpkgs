@@ -1,26 +1,34 @@
 {
   lib,
+  aws-lc,
+  cacert,
   fetchFromGitHub,
   rustPlatform,
   openssl,
   pkg-config,
+  nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "websurfx";
-  version = "1.29.9";
+  version = "1.31.1";
 
   src = fetchFromGitHub {
     owner = "neon-mmd";
     repo = "websurfx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qSgNyK9W38wAkL0EM9HIFJOilPNQWeHRNpiasGbBL0I=";
+    hash = "sha256-GymR5fTxSn4JYnvgZ2lvZHsrH8dXSn9tl0bP1wwC8fY=";
   };
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    aws-lc
+    openssl
+  ];
 
-  cargoHash = "sha256-oI9+nMDkmRLxN0dw/X1zchsSUrr5ZC4qQgXoBKR0AbU=";
+  nativeCheckInputs = [ cacert ];
+
+  cargoHash = "sha256-v/5DYVTZXWsioSsAEgJlp6dVurnYUSO7kbuOVy+52u4=";
 
   postPatch = ''
     substituteInPlace src/handler.rs \
@@ -35,6 +43,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     cp -r websurfx $out/etc/xdg
     cp -r public $out/opt/websurfx
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Open source alternative to searx";
