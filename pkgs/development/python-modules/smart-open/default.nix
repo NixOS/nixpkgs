@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "smart-open";
-  version = "9.0.3";
+  version = "10.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "piskvorky";
     repo = "smart_open";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aKXinZFw3tr4VXK/f9iPPa8N6WE4rr13GCw17rVAu0o=";
+    hash = "sha256-0CBi3eHIDQEBUpkzE3iAz1XEenZvm8PXAQlaHKMFEUM=";
   };
 
   build-system = [
