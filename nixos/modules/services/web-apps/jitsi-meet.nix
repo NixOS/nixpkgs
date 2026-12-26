@@ -305,21 +305,17 @@ in
         }
       ];
       extraModules = [
-        "pubsub"
         "smacks"
-        "speakerstats"
         "external_services"
         "conference_duration"
         "muc_lobby_rooms"
         "muc_breakout_rooms"
-        "av_moderation"
         "muc_hide_all"
         "muc_meeting_id"
         "muc_domain_mapper"
         "muc_rate_limit"
         "limits_exception"
         "persistent_lobby"
-        "room_metadata"
       ];
       extraPluginPaths = [ "${pkgs.jitsi-meet-prosody}/share/prosody-plugins" ];
       extraConfig = lib.mkMerge [
@@ -332,9 +328,6 @@ in
             target_address = "jigasi@auth.${cfg.hostName}"
 
           Component "speakerstats.${cfg.hostName}" "speakerstats_component"
-            muc_component = "conference.${cfg.hostName}"
-
-          Component "conferenceduration.${cfg.hostName}" "conference_duration_component"
             muc_component = "conference.${cfg.hostName}"
 
           Component "endconference.${cfg.hostName}" "end_conference"
@@ -383,7 +376,6 @@ in
 
           av_moderation_component = "avmoderation.${cfg.hostName}"
           speakerstats_component = "speakerstats.${cfg.hostName}"
-          conference_duration_component = "conferenceduration.${cfg.hostName}"
           end_conference_component = "endconference.${cfg.hostName}"
 
           lobby_muc = "lobby.${cfg.hostName}"
