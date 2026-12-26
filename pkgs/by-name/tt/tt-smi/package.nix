@@ -8,14 +8,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "tt-smi";
-  version = "6.8.1";
+  version = "6.8.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tenstorrent";
     repo = "tt-smi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5rTDapc4GtpB1I1/rGLuaVu8m8DtiKCZXsoRg/UPunY=";
+    hash = "sha256-+NBoKdvoMTQt/1uMxRoYmHsL/kygWXrl3t7IJ5vIigA=";
   };
 
   build-system = with python3Packages; [ setuptools ];
