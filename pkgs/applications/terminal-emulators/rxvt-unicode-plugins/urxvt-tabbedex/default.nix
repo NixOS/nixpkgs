@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation rec {
   pname = "urxvt-tabbedex";
-  version = "26.16.1";
+  version = "26.49";
 
   src = fetchFromGitHub {
     owner = "mina86";
     repo = "urxvt-tabbedex";
     rev = "v${version}";
-    hash = "sha256-e/t7AnP7nXkkazK6Oe6mw2Adf5wxR31/nFKeSaCpy/4";
+    hash = "sha256-0OgMWqcBAmVjeXO3bpP21jwXz/QgGWxcP1vBae7lGsI=";
   };
 
   nativeBuildInputs = [ perl ];
