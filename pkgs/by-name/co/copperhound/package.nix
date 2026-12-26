@@ -1,20 +1,22 @@
 {
   lib,
+  aws-lc,
   buildNpmPackage,
   fetchFromGitHub,
   makeWrapper,
   nix-update-script,
+  pkg-config,
   rustPlatform,
   versionCheckHook,
 }:
 
 let
-  version = "0.3.0";
+  version = "1.0.2";
   src = fetchFromGitHub {
     owner = "BenTheCyberOne";
     repo = "Copperhound";
     tag = "v${version}";
-    hash = "sha256-QiJvyNokE7JgG30webLFVOA0zb/knLZ3BVPlvJudGtU=";
+    hash = "sha256-tzEvmwG/lboKK79x64yY6HUHfmCEEFzqQvmB4FuI/7Y=";
   };
 
   web = buildNpmPackage {
@@ -23,7 +25,7 @@ let
 
     sourceRoot = "${src.name}/web";
 
-    npmDepsHash = "sha256-izcREqnAns84pcP6OkVdySC6IpPwX9ynKGo8mPZckg4=";
+    npmDepsHash = "sha256-wNVW1I8nG3rJuHaWHTRVhxrhEW/wy7Vh6tOHEPSAqHY=";
 
     installPhase = ''
       runHook preInstall
@@ -39,9 +41,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-H81dejwFVsS4KFSt6bewLtEoILOY5EnvKD3R0D40Lcs=";
+  cargoHash = "sha256-LBjLlfpShiDeWljaTn1m7be6yRTaCafC/u6+Z477Y6w=";
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    pkg-config
+  ];
+
+  buildInputs = [ aws-lc ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
