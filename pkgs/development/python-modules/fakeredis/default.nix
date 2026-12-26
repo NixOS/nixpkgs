@@ -71,6 +71,11 @@ buildPythonPackage (finalAttrs: {
     # valkey 9.2 lets EXEC take arguments, so a bad argument outside MULTI
     # yields "EXEC without MULTI" instead of EXECABORT
     "test_exec_bad_arguments[Strict"
+    # valkey 9.2 returns full floating-point precision for INCREX BYFLOAT
+    # saturation deltas
+    "test_increx_byfloat_bounds[Strict"
+    # uses 20/40ms sleeps and fails on heavily loaded builders
+    "test_hash_fields_expire_in_order_and_once"
   ];
 
   preCheck = ''
