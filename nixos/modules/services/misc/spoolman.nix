@@ -11,10 +11,10 @@ in
 
   options.services.spoolman = {
 
-    enable = lib.mkEnableOption "Spoolman, a filament spool inventory management system.";
+    enable = lib.mkEnableOption "Spoolman, a filament spool inventory management system";
 
     environment = lib.mkOption {
-      type = lib.types.attrs;
+      type = with lib.types; attrsOf str;
       default = { };
       example = {
         SPOOLMAN_DB_TYPE = "sqlite";
@@ -67,7 +67,7 @@ in
       serviceConfig = lib.mkMerge [
         {
           DynamicUser = true;
-          ExecStart = "${pkgs.spoolman}/bin/spoolman --host ${cfg.listen} --port ${toString cfg.port}";
+          ExecStart = "${lib.getExe pkgs.spoolman} --host ${cfg.listen} --port ${toString cfg.port}";
           StateDirectory = "spoolman";
         }
       ];
