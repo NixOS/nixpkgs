@@ -18544,6 +18544,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  transpose-words = buildVimPlugin {
+    pname = "transpose-words";
+    version = "1.1";
+    src = fetchFromGitHub {
+      owner = "vim-scripts";
+      repo = "transpose-words";
+      tag = "1.1";
+      hash = "sha256-r0K8xm8VGc1/PXUbmn+NW52IgBDziIhmoJEdJ88PTMY=";
+    };
+    meta.homepage = "https://github.com/vim-scripts/transpose-words/";
+    meta.license = unfree;
+    meta.hydraPlatforms = [ ];
+  };
+
   treesitter-modules-nvim = buildVimPlugin {
     pname = "treesitter-modules.nvim";
     version = "0-unstable-2026-10-10";
