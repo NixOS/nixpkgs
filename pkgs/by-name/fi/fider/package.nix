@@ -9,13 +9,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "fider";
-  version = "0.27.0";
+  version = "0.42.0";
 
   src = fetchFromGitHub {
     owner = "getfider";
     repo = "fider";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2aV6f4cgO89hIqksT/kutR+ZRTGncuS04kJ5xZZC5Ds=";
+    hash = "sha256-f/gBHM8E7DAn8mFEt9NTiJ8FJE1L9cTKqnFY1A1i5oI=";
   };
 
   dontConfigure = true;
@@ -30,8 +30,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   #   vendorHash = "...";
   #   npmDepsHash = "...";
   # })
-  vendorHash = "sha256-4ilOdUblpwteY0ZInitSuzuB8mU1ltYgRJjla6LiziU=";
-  npmDepsHash = "sha256-c8CFMMmFcLZkJL50bfLlk2HP9B/rexNZ2WWJkV0x4Rk=";
+  vendorHash = "sha256-D+PIqKGmBEGRGbpen4BeJJX9URc1b+OqLs/Q7av/KOA=";
+  npmDepsHash = "sha256-lgwZezG2h+ScO8Ehip01S+lVJtpVKuq67dswrZcW1rI=";
 
   server = callPackage ./server.nix {
     inherit (finalAttrs)
