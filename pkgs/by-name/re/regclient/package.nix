@@ -19,15 +19,15 @@ in
 
 buildGoModule (finalAttrs: {
   pname = "regclient";
-  version = "0.12.0";
+  version = "0.12.1";
 
   src = fetchFromGitHub {
     owner = "regclient";
     repo = "regclient";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-okj9qlKZhd400RXM1S7JhwOgwYhTTw/30iAMgUupbig=";
+    sha256 = "sha256-2H4YEl8fztZZohr5XpgwO3o4jmm5s7/mHN5Q5db4+iQ=";
   };
-  vendorHash = "sha256-ZpC3qmPc5FqzwZakaM2I89wjqa5pfKKGRQ53bGi+5fg=";
+  vendorHash = "sha256-qstaL4OYDZZWG0RjhzoNUEqqkS30TuHdYpuOtBcNJe8=";
 
   outputs = [ "out" ] ++ bins;
 
