@@ -87,7 +87,7 @@ let
 in
 {
   wt4 = generic {
-    version = "4.14.4";
-    hash = "sha256-Hx3Sc6m+diFjyc+j+lJAOKsT9q3PzbyUE36k7G95Iy8=";
+    version = "4.15.1";
+    hash = "sha256-PxHvx4ak3VpbeSgrcWBHJd87wsG9sAnR4GA8XjJD2Y8=";
   };
 }
