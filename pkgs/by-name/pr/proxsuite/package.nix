@@ -7,6 +7,9 @@
   pythonSupport ? false,
   python3Packages,
 
+  # nativeBuildInputs
+  cmake,
+
   # buildInputs
   jrl-cmakemodules,
   llvmPackages,
@@ -23,6 +26,7 @@
   catch2_3,
   matio,
 
+  withDoc ? stdenv.hostPlatform == stdenv.buildPlatform,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "proxsuite";
@@ -36,28 +40,30 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   outputs = [
-    "doc"
     "out"
-  ];
+    "dev"
+  ]
+  ++ lib.optional withDoc "doc";
 
-  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
-    (lib.cmakeBool "BUILD_DOCUMENTATION" true)
+  cmakeFlags = [
     (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
     (lib.cmakeBool "BUILD_WITH_OPENMP_SUPPORT" true)
     (lib.cmakeBool "BUILD_WITH_VECTORIZATION_SUPPORT" true)
-    (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
     (lib.cmakeBool "GENERATE_PYTHON_STUBS" pythonSupport)
-  ];
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsCmakeFlags;
 
   strictDeps = true;
 
-  nativeBuildInputs =
-    jrl-cmakemodules.docsNativeBuildInputs
-    ++ lib.optionals pythonSupport [
-      python3Packages.python
-      python3Packages.pythonImportsCheckHook
-    ];
+  nativeBuildInputs = [
+    cmake
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsNativeBuildInputs
+  ++ lib.optionals pythonSupport [
+    python3Packages.python
+    python3Packages.pythonImportsCheckHook
+  ];
 
   buildInputs = [
     jrl-cmakemodules

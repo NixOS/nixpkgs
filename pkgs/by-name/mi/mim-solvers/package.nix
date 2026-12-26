@@ -1,13 +1,17 @@
 {
+  lib,
+  fetchFromGitHub,
+  stdenv,
+
+  cmake,
   crocoddyl,
   ctestCheckHook,
-  fetchFromGitHub,
   jrl-cmakemodules,
-  lib,
   llvmPackages,
   proxsuite,
-  stdenv,
   nix-update-script,
+
+  withDoc ? stdenv.hostPlatform == stdenv.buildPlatform,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -21,7 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-t21zzUo+Oiqvr3lYN9v1lCeoki3I1FWPqo3gWzM6Kdw=";
   };
 
-  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
+  outputs = [
+    "out"
+  ]
+  ++ lib.optional withDoc "doc";
+
+  nativeBuildInputs = [
+    cmake
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsNativeBuildInputs;
 
   buildInputs = [
     jrl-cmakemodules
@@ -33,11 +45,12 @@ stdenv.mkDerivation (finalAttrs: {
     proxsuite
   ];
 
-  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
+  cmakeFlags = [
     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
     (lib.cmakeBool "BUILD_WITH_PROXSUITE" true)
     (lib.cmakeBool "BUILD_WITH_MULTITHREADS" crocoddyl.withMultithread)
-  ];
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsCmakeFlags;
 
   nativeCheckInputs = [
     ctestCheckHook

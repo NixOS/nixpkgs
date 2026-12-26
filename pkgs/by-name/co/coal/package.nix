@@ -3,12 +3,15 @@
   stdenv,
   fetchFromGitHub,
   boost,
+  cmake,
   eigen,
   jrl-cmakemodules,
   assimp,
   octomap,
   qhull,
   zlib,
+
+  withDoc ? stdenv.hostPlatform == stdenv.buildPlatform,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -24,7 +27,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
-  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
+  nativeBuildInputs = [
+    cmake
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsNativeBuildInputs;
 
   buildInputs = [
     jrl-cmakemodules
@@ -39,20 +45,22 @@ stdenv.mkDerivation (finalAttrs: {
     eigen
   ];
 
-  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
+  cmakeFlags = [
     (lib.cmakeBool "COAL_BACKWARD_COMPATIBILITY_WITH_HPP_FCL" true)
     (lib.cmakeBool "COAL_HAS_QHULL" true)
-    (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
+    (lib.cmakeBool "INSTALL_DOCUMENTATION" withDoc)
     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
-  ];
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsCmakeFlags;
 
   doCheck = true;
 
   outputs = [
     "dev"
     "out"
-    "doc"
-  ];
+  ]
+  ++ lib.optional withDoc "doc";
+
   postFixup = ''
     moveToOutput share/ament_index "$dev"
     moveToOutput share/coal "$dev"

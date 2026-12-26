@@ -1,14 +1,19 @@
 {
-  eiquadprog,
-  fetchFromGitHub,
-  jrl-cmakemodules,
   lib,
+
+  stdenv,
+  fetchFromGitHub,
+
+  cmake,
+  eiquadprog,
+  jrl-cmakemodules,
   daqp,
   llvmPackages,
   osqp-eigen,
   pinocchio,
   proxsuite,
-  stdenv,
+
+  withDoc ? stdenv.hostPlatform == stdenv.buildPlatform,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,20 +27,25 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-f/SecQfEmrlelVR5584KIHFwwrp5Cy2aBMKI/rxuPmc=";
   };
 
-  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
+  cmakeFlags = [
     (lib.cmakeBool "BUILD_PYTHON_INTERFACE" false)
+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
     (lib.cmakeBool "BUILD_WITH_DAQP" true)
     (lib.cmakeBool "BUILD_WITH_OSQP" true)
     (lib.cmakeBool "BUILD_WITH_PROXQP" true)
-    (lib.cmakeBool "INSTALL_DOCUMENTATION" true)
-  ];
+    (lib.cmakeBool "INSTALL_DOCUMENTATION" withDoc)
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsCmakeFlags;
 
   outputs = [
     "out"
-    "doc"
-  ];
+  ]
+  ++ lib.optional withDoc "doc";
 
-  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
+  nativeBuildInputs = [
+    cmake
+  ]
+  ++ lib.optionals withDoc jrl-cmakemodules.docsNativeBuildInputs;
 
   buildInputs = [
     jrl-cmakemodules
