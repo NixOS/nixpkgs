@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
     description = "Lightweight tool offering better readability of web pages on the CLI";
     homepage = "https://github.com/mrusme/reader";
     changelog = "https://github.com/mrusme/reader/releases";
-    license = lib.licenses.gpl3Plus;
+    license = lib.licenses.segv;
     maintainers = with lib.maintainers; [ theobori ];
     mainProgram = "reader";
   };
