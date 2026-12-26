@@ -1,7 +1,7 @@
-From 27cec58fefe73c26ccca212ebbc002a0b9c1bfa5 Mon Sep 17 00:00:00 2001
+From cb52b3b0d68714d7168e8c769609f4d09df9b750 Mon Sep 17 00:00:00 2001
 From: Anund <anundm@gmail.com>
 Date: Sun, 11 Oct 2026 17:29:50 +1100
-Subject: [PATCH 3/8] allow using system elfio dependency
+Subject: [PATCH 1/9] allow using system elfio dependency
 
 ---
  cmake/rocprofiler_options.cmake |  2 ++
@@ -9,10 +9,10 @@ Subject: [PATCH 3/8] allow using system elfio dependency
  2 files changed, 21 insertions(+), 14 deletions(-)
 
 diff --git a/cmake/rocprofiler_options.cmake b/cmake/rocprofiler_options.cmake
-index faee11049f..a09af6c2c9 100644
+index 8805fe4fcce..4e6876e2d7c 100644
 --- a/cmake/rocprofiler_options.cmake
 +++ b/cmake/rocprofiler_options.cmake
-@@ -67,6 +67,8 @@ rocprofiler_add_option(ROCPROFILER_BUILD_GOTCHA
+@@ -74,6 +74,8 @@ rocprofiler_add_option(ROCPROFILER_BUILD_GOTCHA
                         "Enable building gotcha library internally" ON)
  rocprofiler_add_option(ROCPROFILER_BUILD_YAML_CPP
                         "Enable building yaml-cpp library internally" ON)
@@ -22,10 +22,10 @@ index faee11049f..a09af6c2c9 100644
      rocprofiler_add_option(
          ROCPROFILER_BUILD_GTEST
 diff --git a/external/CMakeLists.txt b/external/CMakeLists.txt
-index cab59c07bd..a75229edf3 100644
+index a86f0ecefab..9b18222f01d 100644
 --- a/external/CMakeLists.txt
 +++ b/external/CMakeLists.txt
-@@ -201,20 +201,25 @@ target_link_libraries(
+@@ -208,20 +208,25 @@ target_link_libraries(
      INTERFACE $<BUILD_INTERFACE:rocprofiler-sdk-perfetto-static-library>)
  
  # ELFIO
@@ -66,5 +66,5 @@ index cab59c07bd..a75229edf3 100644
  
  #
 -- 
-2.55.0
+2.56.1
 

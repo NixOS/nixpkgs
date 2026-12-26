@@ -19,7 +19,22 @@ See [Using ROCm with NixOS or Nixpkgs](https://lunnova.dev/articles/nixos-nixpkg
 simple way to build the entire scope. They can be built like this:
 
 ```shell
-nix-build <nixpkgs-src-root> --no-out-link -A pkgs.pkgsRocm.rocmPackages.rocm-tests.passthru.tests.rocmPackagesDerivations
+# build all working derivations
+nix-build <nixpkgs-src-root> --no-out-link -A pkgs.pkgsRocm.rocmPackages.rocm-tests.passthru.availableRocmDrvs
+
+# run all tests
+nix-build <nixpkgs-src-root> --no-out-link -A pkgs.pkgsRocm.rocmPackages.rocm-tests.passthru.tests
+```
+
+# Impure testing
+
+On a machine with an available rocm compatibile card there are impure tests that can be run as follows
+
+```shell
+bash -c $(nix-build <nixpkgs-src-root> -A rocmPackages_10.migraphx.passthru.impureTests.<test-name>)
+bash -c $(nix-build <nixpkgs-src-root> -A rocmPackages_10.miopen.passthru.impureTests.<test-name>)
+bash -c $(nix-build <nixpkgs-src-root> -A rocmPackages_10.clr.passthru.impureTests.<test-name>)
+bash -c $(nix-build <nixpkgs-src-root> -A rocmPackages_10.rocwmma.passthru.impureTests.<test-name>)
 ```
 
 # Updates

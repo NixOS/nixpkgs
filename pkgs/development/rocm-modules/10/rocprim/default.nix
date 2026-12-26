@@ -8,14 +8,19 @@
   clr,
   gtest,
   gbenchmark,
+  python3,
+  fetchpatch2,
+  amdsmi,
   buildTests ? false,
   buildBenchmarks ? false,
   gpuTargets ? clr.localGpuTargets or [ ],
+  # for test
+  rocprim,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  pname = "rocprim";
-  version = "7.2.4";
+  pname = "rocprim${clr.gpuArchSuffix}";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -30,12 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/rocprim"
       "shared"
     ];
-    hash = "sha256-e0mZ27OXyblcnXQGv2ex/CvWx9smw6nBbHZIijj7lP8=";
+    hash = "sha256-/gJGCykUvowsXGmwUCljzvLDaaLMczsLCKxQIIjNzKI=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocprim";
 
@@ -48,9 +53,26 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs =
     lib.optionals buildTests [
       gtest
+      python3
+      python3.pkgs.pyyaml
     ]
     ++ lib.optionals buildBenchmarks [
       gbenchmark
+      amdsmi
+    ];
+
+  patches =
+    lib.optionals buildTests [
+      # should be removalable during 10.3
+      (fetchpatch2 {
+        name = "rocm-libraries pr 14753 - guard int128 for gcc 16";
+        url = "https://github.com/ROCm/rocm-libraries/commit/2474983bf1b3b928c362b795306896c5354ca443.patch?full_index=1";
+        hash = "sha256-VdXzqP1Z/SHPNCGjnpnENPcgfbFWmu5NN5Vu/FsE/s0=";
+        stripLen = 2;
+      })
+    ]
+    ++ lib.optionals buildBenchmarks [
+      ./0001-fix-amd-smi-lookup.patch
     ];
 
   cmakeFlags = [
@@ -86,6 +108,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.rocprimTested = rocprim.override {
+    buildTests = true;
+    buildBenchmarks = true;
+  };
 
   meta = {
     description = "ROCm parallel primitives";

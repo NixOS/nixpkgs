@@ -12,12 +12,14 @@
   buildTests ? false,
   buildBenchmarks ? false,
   gpuTargets ? clr.localGpuTargets or [ ],
+  # for tests
+  hipcub,
 }:
 
 # CUB can also be used as a backend instead of rocPRIM.
 stdenv.mkDerivation (finalAttrs: {
-  pname = "hipcub";
-  version = "7.2.4";
+  pname = "hipcub${clr.gpuArchSuffix}";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -32,12 +34,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/hipcub"
       "shared"
     ];
-    hash = "sha256-geO6LS1osKAlmVRtiZ6keqFHsJccyB7pRZdWPEkue2M=";
+    hash = "sha256-d7rsd+kCaX4cxAQWuGHIx8Dxx+DFm4vLXFU3VZq6CxU=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/hipcub";
 
@@ -79,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     lib.optionalString buildTests ''
       mkdir -p $test/bin
       mv $out/bin/test_* $test/bin
+      mv $out/bin/hipcub $test/bin
     ''
     + lib.optionalString buildBenchmarks ''
       mkdir -p $benchmark/bin
@@ -89,6 +92,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.hipcubTested = hipcub.override {
+    buildTests = true;
+    buildBenchmarks = true;
+  };
 
   meta = {
     description = "Thin wrapper library on top of rocPRIM or CUB";

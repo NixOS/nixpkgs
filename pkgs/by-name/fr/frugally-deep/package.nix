@@ -63,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
       {
         frugally-deep = finalAttrs.finalPackage;
       };
-  passthru.updateScript = gitUpdater;
 
   meta = {
     description = "Header-only library for using Keras (TensorFlow) models in C++";

@@ -1,0 +1,27 @@
+From 6e80a940893d03959c415d1baff65b7731e3e25b Mon Sep 17 00:00:00 2001
+From: Anund <anundm@gmail.com>
+Date: Wed, 2 Dec 2026 15:04:16 +1100
+Subject: [PATCH] fix amd-smi lookup
+
+---
+ benchmark/CMakeLists.txt | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/benchmark/CMakeLists.txt b/benchmark/CMakeLists.txt
+index 3a8a6b3b4bf..3e8d89ca0fc 100644
+--- a/benchmark/CMakeLists.txt
++++ b/benchmark/CMakeLists.txt
+@@ -119,7 +119,9 @@ function(add_rocprim_benchmark BENCHMARK_SOURCE)
+       hip::device)
+   endif()
+ 
+-  if(WIN32)
++  find_package(amd_smi CONFIG QUIET)
++
++  if(WIN32 OR NOT TARGET amd_smi)
+     target_compile_definitions(${BENCHMARK_TARGET} PUBLIC PRIMBENCH_NO_MONITORING)
+   else()
+     target_link_libraries(${BENCHMARK_TARGET} PRIVATE amd_smi)
+-- 
+2.56.0
+

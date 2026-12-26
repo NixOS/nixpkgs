@@ -1,0 +1,38 @@
+From b268d67f0297d595756b09b8c7283a7ae450959c Mon Sep 17 00:00:00 2001
+From: Anund <anundm@gmail.com>
+Date: Sun, 6 Dec 2026 13:56:10 +1100
+Subject: [PATCH 7/9] fix gtest wiring
+
+---
+ external/CMakeLists.txt                | 2 +-
+ source/lib/tests/common/CMakeLists.txt | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/external/CMakeLists.txt b/external/CMakeLists.txt
+index f13436f7a9a..0dd2c3c0280 100644
+--- a/external/CMakeLists.txt
++++ b/external/CMakeLists.txt
+@@ -65,7 +65,7 @@ if(ROCPROFILER_BUILD_TESTS)
+         mark_as_advanced(BUILD_GMOCK)
+         mark_as_advanced(GTEST_HAS_ABSL)
+     else()
+-        find_package(GTest REQUIRED)
++        find_package(GTest REQUIRED GLOBAL)
+         target_link_libraries(rocprofiler-sdk-gtest INTERFACE GTest::gtest)
+     endif()
+ endif()
+diff --git a/source/lib/tests/common/CMakeLists.txt b/source/lib/tests/common/CMakeLists.txt
+index c597efd3245..deef16f268f 100644
+--- a/source/lib/tests/common/CMakeLists.txt
++++ b/source/lib/tests/common/CMakeLists.txt
+@@ -23,6 +23,7 @@ target_link_libraries(
+             rocprofiler-sdk::rocprofiler-sdk-common-library
+             rocprofiler-sdk::rocprofiler-sdk-output-library
+             rocprofiler-sdk::rocprofiler-sdk-cereal
++            rocprofiler-sdk::rocprofiler-sdk-gtest
+             GTest::gtest
+             GTest::gtest_main)
+ 
+-- 
+2.56.1
+

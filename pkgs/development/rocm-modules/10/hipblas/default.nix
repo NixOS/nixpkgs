@@ -13,7 +13,10 @@
   rocsparse,
   rocprim,
   gtest,
-  lapack-reference,
+  python3,
+  openmp,
+  pkg-config,
+  openblas,
   buildTests ? false,
   buildBenchmarks ? false,
   buildSamples ? false,
@@ -24,7 +27,7 @@
 # Can also use cuBLAS
 stdenv.mkDerivation (finalAttrs: {
   pname = "hipblas";
-  version = "7.2.4";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -42,12 +45,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/hipblas"
       "shared"
     ];
-    hash = "sha256-1+aNDotV5liHBnGddmWtaKYCcsWPxQD3AoEubnghV0M=";
+    hash = "sha256-/Pr+tj0uZaELnett+sRodpZdaKWE3uX96CKIOPvs5xI=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/hipblas";
 
@@ -61,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     rocm-cmake
     clr
     gfortran
+    pkg-config
   ];
 
   propagatedBuildInputs = [ hipblas-common ];
@@ -70,12 +74,15 @@ stdenv.mkDerivation (finalAttrs: {
     rocprim
     rocsparse
     rocsolver
+    python3
+    openmp
   ]
   ++ lib.optionals buildTests [
     gtest
   ]
   ++ lib.optionals (buildTests || buildBenchmarks) [
-    lapack-reference
+    openblas
+    python3.pkgs.pyyaml
   ];
 
   cmakeFlags = [
@@ -86,7 +93,15 @@ stdenv.mkDerivation (finalAttrs: {
     "-DCMAKE_INSTALL_LIBDIR=lib"
     "-DCMAKE_INSTALL_INCLUDEDIR=include"
     "-DBUILD_WITH_SOLVER=ON"
-    "-DAMDGPU_TARGETS=${rocblas.amdgpu_targets}"
+    "-DGPU_TARGETS=${rocblas.amdgpu_targets}"
+  ]
+  ++ lib.optionals (buildTests || buildBenchmarks) [
+    "-DBLA_PREFER_PKGCONFIG=ON"
+    "-DBLA_PKGCONFIG_BLAS=openblas"
+    "-DBLA_PKGCONFIG_LAPACK=openblas"
+    # test cmake doesn't seem to propagate these flags
+    "-DCMAKE_C_FLAGS=-I${openblas.dev}/include"
+    "-DCMAKE_CXX_FLAGS=-I${openblas.dev}/include"
   ]
   ++ lib.optionals buildTests [
     "-DBUILD_CLIENTS_TESTS=ON"
@@ -102,6 +117,8 @@ stdenv.mkDerivation (finalAttrs: {
     lib.optionalString buildTests ''
       mkdir -p $test/bin
       mv $out/bin/hipblas-test $test/bin
+      # CTestTestfile.cmake
+      mv $out/bin/hipblas $test/bin
     ''
     + lib.optionalString buildBenchmarks ''
       mkdir -p $benchmark/bin
@@ -109,7 +126,8 @@ stdenv.mkDerivation (finalAttrs: {
     ''
     + lib.optionalString buildSamples ''
       mkdir -p $sample/bin
-      mv $out/bin/example-* $sample/bin
+      mv $out/bin/hipblas-example-* $sample/bin
+      mv $out/bin/hipblas_* $sample/bin
     ''
     + lib.optionalString (buildTests || buildBenchmarks || buildSamples) ''
       rmdir $out/bin

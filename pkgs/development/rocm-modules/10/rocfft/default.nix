@@ -20,17 +20,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rocfft${clr.gpuArchSuffix}";
-  version = "7.2.4";
+  version = "10.0";
 
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/rocfft"
       "shared"
     ];
-    hash = "sha256-RjWMzLX0nBA8ClweJ8YgRTn+Nzt/VUkOoSw3jMQ3IWg=";
+    hash = "sha256-k3sD3a9zO6FDKbSY953wDvRI2925n0+fTWJqCPd5zSI=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocfft";
 
@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru = {
-    test = stdenv.mkDerivation {
+    tests.clientsTest = stdenv.mkDerivation {
       pname = "${finalAttrs.pname}-test";
       inherit (finalAttrs) version src;
 
@@ -81,6 +81,16 @@ stdenv.mkDerivation (finalAttrs: {
         rocm-cmake
       ];
 
+      patches = [
+        # rocfft_c cannot be found likely goes away with theroc-10.1
+        # See: https://github.com/ROCm/rocm-libraries/commit/62657e82b4d51af4f04ec7f0c1e8aeeaf0923e0b#diff-cbd2382f8172870b14798d0e04898eb3c9ccd7f05ac54609f952e90c92bfc8ec
+        ./0001-include-c-as-a-compile-target.patch
+      ];
+
+      cmakeFlags = [
+        (lib.cmakeFeature "SQLITE_USE_SYSTEM_PACKAGE" "ON")
+      ];
+
       buildInputs = [
         boost
         fftw
@@ -88,21 +98,18 @@ stdenv.mkDerivation (finalAttrs: {
         finalAttrs.finalPackage
         gtest
         openmp
+        python3
         rocrand
         hiprand
+        sqlite
       ];
-
-      postInstall = ''
-        rm -r "$out/lib/fftw"
-        rmdir "$out/lib"
-      '';
     };
 
     benchmark = stdenv.mkDerivation {
       pname = "${finalAttrs.pname}-benchmark";
       inherit (finalAttrs) version src;
 
-      sourceRoot = "${finalAttrs.src.name}/projects/rocfft/clients/rider";
+      sourceRoot = "${finalAttrs.src.name}/projects/rocfft/clients/bench";
 
       nativeBuildInputs = [
         cmake
