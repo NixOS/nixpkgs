@@ -1,8 +1,8 @@
 diff --git a/conftest.py b/conftest.py
-index 533d99c..c57afd8 100644
+index b9fb4b2..f38cb97 100644
 --- a/conftest.py
 +++ b/conftest.py
-@@ -7,11 +7,11 @@ import socket
+@@ -6,10 +6,10 @@ import os
  import time
  import uuid
  
@@ -16,4 +16,17 @@ index 533d99c..c57afd8 100644
 +#from docker.errors import APIError, NotFound
  from requests import RequestException
  
- CONSUL_VERSIONS = ["1.17.3", "1.19.2", "1.20.2"]
+@@ -159,11 +159,13 @@ def setup_and_teardown_consul(request, version, acl_master_token: str | None = N
+ 
+ @pytest.fixture(params=CONSUL_VERSIONS)
+ def consul_instance(request):
++    pytest.skip("Skip test requiring to run a Docker container")
+     yield from setup_and_teardown_consul(request, version=request.param)
+ 
+ 
+ @pytest.fixture(params=CONSUL_VERSIONS)
+ def acl_consul_instance(request):
++    pytest.skip("Skip test requiring to run a Docker container")
+     acl_master_token = uuid.uuid4().hex
+     yield from setup_and_teardown_consul(request, version=request.param, acl_master_token=acl_master_token)
+ 
