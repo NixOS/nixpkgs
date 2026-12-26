@@ -18,6 +18,5 @@ mkDerivation {
     description = "OpenBSD system initialization process";
     license = lib.licenses.bsd3;
     mainProgram = "init";
-    platforms = lib.platforms.openbsd;
   };
 }

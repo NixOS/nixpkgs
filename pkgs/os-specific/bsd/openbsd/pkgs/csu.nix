@@ -28,6 +28,16 @@ mkDerivation {
     install
   ];
   buildInputs = [ include ];
-  meta.platforms = lib.platforms.openbsd;
   extraPaths = [ "libexec/ld.so" ];
+
+  meta = {
+    description = "C runtime startup objects for OpenBSD";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2 # boot.h
+        bsdOriginal # crt0.c and crtbegin.c
+        isc # extern.h
+      ];
+  };
 }

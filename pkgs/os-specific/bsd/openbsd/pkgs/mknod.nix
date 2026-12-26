@@ -1,9 +1,15 @@
-{
-  lib,
-  mkDerivation,
-}:
+{ lib, mkDerivation }:
 mkDerivation {
   path = "sbin/mknod";
-  meta.mainProgram = "mknod";
-  meta.platforms = lib.platforms.openbsd;
+
+  meta = {
+    description = "Create device files and named pipes";
+    license =
+      with lib.licenses;
+      AND [
+        bsd3 # mknod.8
+        isc
+      ];
+    mainProgram = "mknod";
+  };
 }

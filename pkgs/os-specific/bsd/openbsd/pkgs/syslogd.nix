@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   libressl,
   libevent,
@@ -22,4 +23,16 @@ mkDerivation {
       --replace-fail '"/sbin/syslogd"' '"/bin/syslogd"' \
       --replace-fail '"/libexec/syslogd-parent"' '"/bin/syslogd-parent"'
   '';
+
+  meta = {
+    description = "System logging daemon";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        isc
+      ];
+    mainProgram = "syslogd";
+  };
 }

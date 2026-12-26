@@ -5,7 +5,8 @@ runCommand "openbsd-compat"
     include = ./include;
 
     meta = {
-      description = "Header-only library for running OpenBSD software on Linux";
+      description = "Compatibility headers for building OpenBSD software on Linux";
+      license = lib.licenses.mit;
       platforms = lib.platforms.linux;
       maintainers = with lib.maintainers; [ artemist ];
     };

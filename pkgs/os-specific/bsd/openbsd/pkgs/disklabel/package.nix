@@ -8,6 +8,15 @@ mkDerivation {
   extraNativeBuildInputs = [
     mandoc
   ];
-  meta.platforms = lib.platforms.openbsd;
-  meta.mainProgram = "disklabel";
+
+  meta = {
+    description = "Read and write disk labels";
+    license =
+      with lib.licenses;
+      AND [
+        bsd3
+        isc
+      ];
+    mainProgram = "disklabel";
+  };
 }

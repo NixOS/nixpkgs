@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   stdenv,
   buildPackages,
@@ -66,4 +67,21 @@ mkDerivation {
     export LLVM_OBJCOPY="${buildPackages.llvmPackages.llvm}/bin/llvm-objcopy"
     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -Wno-pointer-sign"
   '';
+
+  meta = {
+    description = "Boot loaders for OpenBSD on amd64";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        bsdOriginal
+        cmuMach # gateA20.c
+        genericXts # aes_xts.c
+        isc
+        publicDomain
+        zlib
+      ];
+    platforms = [ "x86_64-openbsd" ];
+  };
 }

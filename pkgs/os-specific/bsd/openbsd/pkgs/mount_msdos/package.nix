@@ -1,12 +1,18 @@
-{
-  lib,
-  mkDerivation,
-}:
+{ lib, mkDerivation }:
 mkDerivation {
   path = "sbin/mount_msdos";
   extraPaths = [
     "sbin/mount"
   ];
-  meta.mainProgram = "mount_msdos";
-  meta.platforms = lib.platforms.openbsd;
+
+  meta = {
+    description = "Mount a FAT file system";
+    license =
+      with lib.licenses;
+      AND [
+        bsd3 # getmntopts.c from mount
+        bsdOriginal
+      ];
+    mainProgram = "mount_msdos";
+  };
 }

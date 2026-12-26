@@ -11,5 +11,9 @@ makeSetupHook {
     inherit compat;
     inherit (stdenv.cc) suffixSalt;
   };
-  meta.license = lib.licenses.mit;
+  meta = {
+    description = "Setup hook for OpenBSD compatibility headers on Linux";
+    license = lib.licenses.mit;
+    inherit (compat.meta) platforms;
+  };
 } ./setup-hook.sh

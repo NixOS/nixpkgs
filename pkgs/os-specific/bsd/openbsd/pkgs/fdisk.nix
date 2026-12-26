@@ -6,6 +6,10 @@
 mkDerivation {
   path = "sbin/fdisk";
   extraNativeBuildInputs = [ mandoc ];
-  meta.mainProgram = "fdisk";
-  meta.platforms = lib.platforms.openbsd;
+
+  meta = {
+    description = "Edit disk partition tables";
+    license = lib.licenses.isc;
+    mainProgram = "fdisk";
+  };
 }
