@@ -16,7 +16,7 @@ python3Packages.buildPythonPackage rec {
     sha256 = "sha256-MUbt8beVG6UjpLFqxGC8nTaSswvHN3PJ/jE28BBL8bs=";
   };
 
-  build-system = with python3Packages; [ flit-core ];
+  build-system = with python3Packages; [ flit-core_3 ];
 
   dependencies = with python3Packages; [
     hidapi
@@ -26,8 +26,11 @@ python3Packages.buildPythonPackage rec {
     pytestCheckHook
   ];
 
-  # tests are broken
-  doCheck = false;
+  # Same as upstream's noxfile.py
+  env = {
+    RIVALCFG_DRY = "1";
+    RIVALCFG_DEBUG_NO_COMMAND_DELAY = "1";
+  };
 
   postInstall = ''
     mkdir -p $out/lib/udev/rules.d
