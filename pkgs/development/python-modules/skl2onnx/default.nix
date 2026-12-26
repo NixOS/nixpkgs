@@ -16,12 +16,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "skl2onnx";
-  version = "1.20.0";
+  version = "1.21.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-x06oJ9kroYb+ZZaV6PyYnNl7/DIO3OPTK5k2pYeNoQo=";
+    hash = "sha256-0YTroLtXOsX1lRCxB7BmcuxcRJ87Hm8akd9H17xVD8A=";
   };
 
   build-system = [ setuptools ];
