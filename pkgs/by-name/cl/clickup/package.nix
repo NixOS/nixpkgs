@@ -11,12 +11,12 @@
 }:
 let
   pname = "clickup";
-  version = "3.5.262";
+  version = "3.5.452";
 
   src = fetchurl {
     # Using archive.org because the website doesn't store older versions of the software.
-    url = "https://web.archive.org/web/20260727110257/https://desktop.clickup.com/linux";
-    hash = "sha256-8stmEBpvU75JSMBZCjcObLndq+51bqTYb0PK1Yypudc=";
+    url = "https://web.archive.org/web/20261213165828/https://desktop.clickup.com/linux";
+    hash = "sha256-vhnOCML0z2VdRYHAdlAogeg0qqLuGSOM0cEdqLS+4lk=";
   };
 
   appimage = appimageTools.wrapType2 {
