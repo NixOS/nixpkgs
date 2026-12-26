@@ -26,6 +26,8 @@ buildGoModule (finalAttrs: {
 
   passthru.tests.nixos = nixosTests.goeland;
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Alternative to rss2email written in golang with many filters";
     mainProgram = "goeland";

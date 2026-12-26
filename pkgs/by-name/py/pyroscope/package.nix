@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
     "-X=github.com/grafana/pyroscope/v2/pkg/util/build.BuildDate=1970-01-01T00:00:00Z"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   # We're overriding the version in 'ldFlags', so we should check that the
   # derivation 'version' string is found in 'pyroscope --version'.
   nativeInstallCheckInputs = [ versionCheckHook ];
