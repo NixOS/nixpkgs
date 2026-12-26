@@ -63,6 +63,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # `finish_scan` asserts `is_indexing` is still true, which races when the
     # background scan finishes before the test polls it.
     "--skip=tests::enter_in_the_focused_volume_picker_scans_the_selected_root"
+    # Asserts a file's allocated size right after writing it; on ZFS builders
+    # st_blocks lags until the txg commits, so it reads 512. The fsync added
+    # upstream in tobi/disktree#109 doesn't change that.
+    "--skip=scan::tests::disk_usage_is_whole_allocation_units"
   ];
   nativeCheckInputs = [ util-linux ];
 
