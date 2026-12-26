@@ -7,18 +7,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "dolt";
-  version = "2.8.3";
+  version = "2.9.0";
 
   src = fetchFromGitHub {
     owner = "dolthub";
     repo = "dolt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H4zkLDHBYE//cbzH1m2fpbuNA8CLYv6lSxmSXgQaRcs=";
+    hash = "sha256-twiavvNSVIpSADLvhkRosvnlszmD2qO92woOYQb877E=";
   };
 
   modRoot = "./go";
   subPackages = [ "cmd/dolt" ];
-  vendorHash = "sha256-41XizsGWF9ljENjlweh/X2IcD0QylNxAyRKk68ctT+Q=";
+  vendorHash = "sha256-mCcSlFZrnLTgNPImoKT80R3hA8oZeliA15oZYt3d6AA=";
   proxyVendor = true;
   doCheck = false;
 
