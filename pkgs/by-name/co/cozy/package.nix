@@ -11,12 +11,14 @@
   gobject-introspection,
   libadwaita,
   gst_all_1,
+  patches ? [ ./1050-book-card-cover-size.patch ],
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "cozy";
   version = "1.3.0";
   pyproject = false; # built with meson
+  inherit patches;
 
   src = fetchFromGitHub {
     owner = "geigi";
@@ -54,7 +56,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     gst-plugins-bad
   ]);
 
-  propagatedBuildInputs = with python3Packages; [
+  dependencies = with python3Packages; [
     distro
     mutagen
     peewee
@@ -74,8 +76,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
   '';
 
   meta = {
-    description = "Modern audio book player for Linux";
+    description = "Audio book player for Linux";
     homepage = "https://github.com/geigi/cozy";
+    changelog = "https://github.com/geigi/cozy/releases";
     maintainers = with lib.maintainers; [
       makefu
       aleksana
