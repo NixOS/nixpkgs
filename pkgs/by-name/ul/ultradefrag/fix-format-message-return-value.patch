@@ -1,0 +1,21 @@
+diff --git a/wincalls/wincalls.c b/wincalls/wincalls.c
+index 3c602b4..9d507e6 100644
+--- a/wincalls/wincalls.c
++++ b/wincalls/wincalls.c
+@@ -2315,14 +2315,14 @@ DWORD WINAPI FormatMessageA(DWORD flg, LPCVOID src, DWORD idmess,
+                  DWORD idlang, LPSTR buf, DWORD sz, va_list *args)
+ //DWORD WINAPI FormatMessageA(long, char*, long, long, char*, long, va_list*)
+ {
+-	return (-1);  /* return an error */
++	return 0;  /* return an error */
+ }
+ 
+ DWORD WINAPI FormatMessage(DWORD flg, LPCVOID src, DWORD idmess,
+                  DWORD idlang, LPSTR buf, DWORD sz, va_list *args)
+ //DWORD WINAPI FormatMessage(long, char*, long, long, char*, long, va_list*)
+ {
+-	return (-1);  /* return an error */
++	return 0;  /* return an error */
+ }
+ 
+ NTSTATUS NTAPI xNtCreateFile(PHANDLE ph, ACCESS_MASK acc, POBJECT_ATTRIBUTES p,
