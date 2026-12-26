@@ -9,16 +9,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "osv-scanner";
-  version = "2.7.0";
+  version = "2.8.1";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "osv-scanner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QiViquOBkOl+UnsYZQK8dtE0I2kiOUXT8mfy6/4cFbc=";
+    hash = "sha256-Rm3ufuQx7u9kbXDuw0CYLGmpauGqyLtDhwvLnPAfTFE=";
   };
 
-  vendorHash = "sha256-0IV+50vJv81yUkDHeVOFLjma1Wzg0T7wdbA1ZSKXWgg=";
+  vendorHash = "sha256-p0FY0uVFjLs77na3xBDxGM4J7lND/FLw6dc3DLfFLzA=";
 
   subPackages = [
     "cmd/osv-scanner"
