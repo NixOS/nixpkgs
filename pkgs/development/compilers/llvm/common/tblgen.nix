@@ -123,6 +123,12 @@ let
       mkdir -p $out/bin
       cp "''${targets[@]/#/bin/}" $out/bin
     '';
+
+    meta = llvm_meta // {
+      description = "Target description to C++ code generator for LLVM";
+      longDescription = "Help humans develop and maintain records of domain-specific information, by writing flexible descriptions and for common features of these records to be factored out, reducing the amount of duplication in the description, and the chance of error, making it easier to structure domain-specific information.";
+      homepage = "https://llvm.org/docs/TableGen/";
+    };
   });
 in
 self
