@@ -9,16 +9,16 @@
 
 let
   pname = "electron-mail";
-  version = "5.3.10";
+  version = "5.3.11";
 
   sources = {
     x86_64-linux = fetchurl {
       url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-linux-x86_64.AppImage";
-      hash = "sha256-dzWp1HsFHGurzxqzLcNsUvcSEFcuushcwtUL+ogOoAg=";
+      hash = "sha256-A4yao3dL7eFwHF+h3M0hFXkAjvNCG/Aw11OofmgvV8U=";
     };
     aarch64-darwin = fetchurl {
       url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-mac-arm64.dmg";
-      hash = "sha256-eGOpOBZ/6CSBaFFXxD0tYdhWPCTwR9n+/stsEH7vR2U=";
+      hash = "sha256-Y/lmXoI2rIuds4/JBUiSd/XuwCWDqxeOyFgjKNNTDZs=";
     };
   };
 
