@@ -31,11 +31,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnome-maps";
-  version = "50.5";
+  version = "50.6";
 
   src = fetchurl {
     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
-    hash = "sha256-zUtwISjr7UEourEEiRc7mv0Mn1TwpOqUJAag0GSOayY=";
+    hash = "sha256-Ud+pShyZ9jssHr3jSeMOzDR5KYnEAHo6dN0TKnhFTmo=";
   };
 
   doCheck = !stdenv.hostPlatform.isDarwin;

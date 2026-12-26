@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnome-user-docs";
-  version = "50.5";
+  version = "50.7";
 
   src = fetchurl {
     url = "mirror://gnome/sources/gnome-user-docs/${lib.versions.major finalAttrs.version}/gnome-user-docs-${finalAttrs.version}.tar.xz";
-    hash = "sha256-rbLjWOtyYx2+kPdBI00NKUmAfiryRu8muykByKjpsh4=";
+    hash = "sha256-oq+AhLrU/ufZxni4iOu4U4M9Mvfrdl6BGpiXY2YGqu0=";
   };
 
   nativeBuildInputs = [
