@@ -36,11 +36,16 @@ buildGoModule (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd gs \
-      --bash <($out/bin/gs shell completion bash) \
-      --zsh <($out/bin/gs shell completion zsh) \
-      --fish <($out/bin/gs shell completion fish)
+  postInstall = ''
+    # Import path ends in "gs", so we get a "gs" binary,
+    # but the binary is intended to be called "git-spice".
+    mv "$out/bin/gs" "$out/bin/git-spice"
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd git-spice \
+      --bash <($out/bin/git-spice shell completion bash) \
+      --zsh <($out/bin/git-spice shell completion zsh) \
+      --fish <($out/bin/git-spice shell completion fish)
   '';
 
   passthru.updateScript = nix-update-script { };
@@ -51,6 +56,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/abhinav/git-spice/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.gpl3Only;
     maintainers = [ lib.maintainers.vinnymeller ];
-    mainProgram = "gs";
+    mainProgram = "git-spice";
   };
 })
