@@ -32,11 +32,6 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-/lT/u/yyLZWkU92MgLFq6v1Jh+78O2WcW9/zqLNPTrc=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "timeout = 1800  # 30 min" 'timeout = "1800"'
-  '';
-
   build-system = [ uv-build ];
 
   dependencies = [
@@ -73,6 +68,10 @@ buildPythonPackage (finalAttrs: {
   disabledTests = [
     # importlib.metadata.PackageNotFoundError
     "test_joint_release_package_versions_match"
+  ];
+
+  pytestFlags = [
+    "-oasyncio_default_fixture_loop_scope=function"
   ];
 
   meta = {
