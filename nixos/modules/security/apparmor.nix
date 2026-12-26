@@ -103,6 +103,19 @@ in
         Beware that AppArmor policies almost always contain Nix store paths,
         and thus produce at each change of these paths
         a new cached version accumulating in the cache'';
+      utils.enable =
+        lib.mkEnableOption ''
+          the AppArmor profiling and management tools
+          (`aa-logprof`, `aa-genprof`, `aa-enforce`, ...) from `apparmor-utils`
+          and their configuration in `/etc/apparmor/`.
+
+          These are Python programs and pull in Python and the kernel headers.
+          Loading, reloading and removing the policies does not need them,
+          so this can be disabled on systems that are not used to write profiles''
+        // {
+          default = true;
+          example = false;
+        };
       killUnconfinedConfinables = lib.mkEnableOption ''
         killing of processes which have an AppArmor profile enabled
         (in [](#opt-security.apparmor.policies))
@@ -135,9 +148,9 @@ in
     );
 
     environment.systemPackages = [
-      pkgs.apparmor-utils
       pkgs.apparmor-bin-utils
-    ];
+    ]
+    ++ lib.optional cfg.utils.enable pkgs.apparmor-utils;
     environment.etc."apparmor.d".source = pkgs.linkFarm "apparmor.d" (
       # It's important to put only enabledPolicies here and not all cfg.policies
       # because aa-remove-unknown reads profiles from all /etc/apparmor.d/*
@@ -154,49 +167,53 @@ in
     ''
     + lib.concatMapStrings (p: "Include ${p}/etc/apparmor.d\n") cfg.packages;
     # For aa-logprof
-    environment.etc."apparmor/apparmor.conf".text = "";
+    environment.etc."apparmor/apparmor.conf" = lib.mkIf cfg.utils.enable { text = ""; };
     # For aa-logprof
-    environment.etc."apparmor/severity.db".source = pkgs.apparmor-utils + "/etc/apparmor/severity.db";
-    environment.etc."apparmor/logprof.conf".source =
-      pkgs.runCommand "logprof.conf"
-        {
-          header = ''
-            [settings]
-              # /etc/apparmor.d/ is read-only on NixOS
-              profiledir = /var/cache/apparmor/logprof
-              inactive_profiledir = /etc/apparmor.d/disable
-              # Use: journalctl -b --since today --grep audit: | aa-logprof
-              logfiles = /dev/stdin
+    environment.etc."apparmor/severity.db" = lib.mkIf cfg.utils.enable {
+      source = pkgs.apparmor-utils + "/etc/apparmor/severity.db";
+    };
+    environment.etc."apparmor/logprof.conf" = lib.mkIf cfg.utils.enable {
+      source =
+        pkgs.runCommand "logprof.conf"
+          {
+            header = ''
+              [settings]
+                # /etc/apparmor.d/ is read-only on NixOS
+                profiledir = /var/cache/apparmor/logprof
+                inactive_profiledir = /etc/apparmor.d/disable
+                # Use: journalctl -b --since today --grep audit: | aa-logprof
+                logfiles = /dev/stdin
 
-              parser = ${pkgs.apparmor-parser}/bin/apparmor_parser
-              ldd = ${lib.getExe' pkgs.stdenv.cc.libc "ldd"}
-              logger = ${pkgs.util-linux}/bin/logger
+                parser = ${pkgs.apparmor-parser}/bin/apparmor_parser
+                ldd = ${lib.getExe' pkgs.stdenv.cc.libc "ldd"}
+                logger = ${pkgs.util-linux}/bin/logger
 
-              # customize how file ownership permissions are presented
-              # 0 - off
-              # 1 - default of what ever mode the log reported
-              # 2 - force the new permissions to be user
-              # 3 - force all perms on the rule to be user
-              default_owner_prompt = 1
+                # customize how file ownership permissions are presented
+                # 0 - off
+                # 1 - default of what ever mode the log reported
+                # 2 - force the new permissions to be user
+                # 3 - force all perms on the rule to be user
+                default_owner_prompt = 1
 
-              custom_includes = /etc/apparmor.d ${
-                lib.concatMapStringsSep " " (p: "${p}/etc/apparmor.d") cfg.packages
-              }
+                custom_includes = /etc/apparmor.d ${
+                  lib.concatMapStringsSep " " (p: "${p}/etc/apparmor.d") cfg.packages
+                }
 
-            [qualifiers]
-              ${pkgs.runtimeShell} = icnu
-              ${pkgs.bashInteractive}/bin/sh = icnu
-              ${pkgs.bashInteractive}/bin/bash = icnu
-              ${config.users.defaultUserShell} = icnu
+              [qualifiers]
+                ${pkgs.runtimeShell} = icnu
+                ${pkgs.bashInteractive}/bin/sh = icnu
+                ${pkgs.bashInteractive}/bin/bash = icnu
+                ${config.users.defaultUserShell} = icnu
+            '';
+            footer = "${pkgs.apparmor-utils}/etc/apparmor/logprof.conf";
+            strictDeps = true;
+            __structuredAttrs = true;
+          }
+          ''
+            printf "%s" "$header" > $out
+            sed '1,/\[qualifiers\]/d' $footer >> $out
           '';
-          footer = "${pkgs.apparmor-utils}/etc/apparmor/logprof.conf";
-          strictDeps = true;
-          __structuredAttrs = true;
-        }
-        ''
-          printf "%s" "$header" > $out
-          sed '1,/\[qualifiers\]/d' $footer >> $out
-        '';
+    };
 
     boot.kernelParams = [ "apparmor=1" ];
     security.lsm = [ "apparmor" ];
@@ -258,7 +275,7 @@ in
               # one of the names within the content of the profiles in enabledPolicies
               # (indirectly read from /etc/apparmor.d/*, without recursing into sub-directory).
               # Note that this does not remove profiles dynamically generated by libvirt.
-              [ "${pkgs.apparmor-utils}/bin/aa-remove-unknown" ]
+              [ (lib.getExe' pkgs.apparmor-init "aa-remove-unknown") ]
             ++
               # Optionally kill the processes which are unconfined but now have a profile loaded
               # (because AppArmor can only start to confine new processes).
