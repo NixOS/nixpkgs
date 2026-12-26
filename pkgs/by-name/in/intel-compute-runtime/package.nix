@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "intel-compute-runtime";
-  version = "26.40.40196.8";
+  version = "26.44.40734.8";
 
   src = fetchFromGitHub {
     owner = "intel";
     repo = "compute-runtime";
     tag = finalAttrs.version;
-    hash = "sha256-Xzx0ayQHHo5JcokmTyWdcqTFI0nw985sl6Rq+8ouRQA=";
+    hash = "sha256-dRjVl0Wh/wBvUOt9YRb7xx/WIDJZSrB8ygZpsidu6Ys=";
   };
 
   nativeBuildInputs = [
