@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-dnscollector";
-  version = "3.3.8";
+  version = "3.3.9";
 
   src = fetchFromGitHub {
     owner = "dmachard";
     repo = "DNS-collector";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IpfNgkx5h/7nIKeiyMaZLxNVCh/hnBk0L8hS6V8EW4w=";
+    hash = "sha256-KElpwX7m1MmBI7SNI0dFlruSIXbKJXRTrq5UL4jkHJI=";
   };
 
-  vendorHash = "sha256-dS8bKG7K2tD7JUq3gLG7J8V8SPccSUjr7KOP8Q/v7g0=";
+  vendorHash = "sha256-/PPuipSWwxxn4pS3dyPoWNVdZpkMNwHSxZQQvegBCRo=";
 
   subPackages = [ "." ];
 
