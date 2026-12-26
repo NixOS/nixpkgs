@@ -85,5 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://qtpass.org";
     license = lib.licenses.gpl3;
     platforms = lib.platforms.all;
+    maintainers = with lib.maintainers; [ polyfloyd ];
   };
 })
