@@ -8,12 +8,12 @@
 }:
 
 let
-  version = "0.20.0";
+  version = "0.20.1";
   src = fetchFromGitHub {
     owner = "elbywan";
     repo = "crystalline";
     tag = "v${version}";
-    hash = "sha256-YT7CPTPUf5OyidRwX5o9ywb/X0lR+ORR6emLAvjhkAY=";
+    hash = "sha256-HDzWcFdUUfKOatFfoqea8Qe404TfVr5nj/a9Ozpcrac=";
   };
 in
 crystal.buildCrystalPackage {
