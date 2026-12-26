@@ -15,14 +15,20 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "openterface-qt";
-  version = "0.5.31";
+  version = "0.5.34";
 
   src = fetchFromGitHub {
     owner = "TechxArtisanStudio";
     repo = "Openterface_QT";
-    tag = "${finalAttrs.version}";
-    hash = "sha256-K8MHBKtjVV+Mi6L2emG958T3bWDW28ba1Lx5kQOT8I8=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-7nAcnGKbr2Ov9Y++EtIVHXWGHPZqhhZRki1pWR1IUWA=";
   };
+
+  # Upstream forgot to list this source file in the qmake project, which breaks linking
+  postPatch = ''
+    substituteInPlace openterfaceQT.pro \
+      --replace-fail "video/videohid.cpp" "video/videohid.cpp video/deviceaccessguard.cpp"
+  '';
 
   nativeBuildInputs = [
     pkg-config
