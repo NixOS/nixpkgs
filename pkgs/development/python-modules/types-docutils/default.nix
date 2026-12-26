@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-docutils";
-  version = "0.22.3.20260724";
+  version = "0.23.2.20261219";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_docutils";
     inherit (finalAttrs) version;
-    hash = "sha256-AiPOh/m4MxpaOnx4MugoAz0onaa4eKDc+8dMMOxYhQ4=";
+    hash = "sha256-qOo04+2qp/g2y2Zr9EzUHDASemVc05jmm+BBi7e6DI8=";
   };
 
   build-system = [ setuptools ];
