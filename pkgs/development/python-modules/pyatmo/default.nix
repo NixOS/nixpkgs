@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "pyatmo";
-  version = "9.9.1";
+  version = "9.9.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jabesq-org";
     repo = "pyatmo";
     tag = "v${version}";
-    hash = "sha256-TJHCBGO9Pi3elewj4C9kIf4J9pyhSO5bYGONA3onvRE=";
+    hash = "sha256-IX6SNfnFVMQEt2VpyXrMjOX06sWeE9cTBd4rDx4OWq8=";
   };
 
   pythonRelaxDeps = [
