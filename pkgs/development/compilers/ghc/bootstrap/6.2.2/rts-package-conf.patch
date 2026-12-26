@@ -1,0 +1,30 @@
+The rts package's options reach every C compile and link of the installed
+compiler: C flags for the .hc files that include base's K&R HsBase.h, non-PIE
+as the chain was verified, and the library directory of the chain's GMP for
+the programs it links.
+
+--- a/ghc/rts/package.conf.in
++++ b/ghc/rts/package.conf.in
+@@ -8,7 +8,7 @@
+         source_dirs    = [],
+ 
+ #ifdef INSTALLING
+-        library_dirs   =  [ "$libdir"
++        library_dirs   =  [ "$libdir", "@gmp@/lib"
+ # ifdef mingw32_TARGET_OS
+ 			  /* force the dist-provided gcc-lib/ into scope. */
+ 			  , "$libdir/gcc-lib"
+@@ -59,11 +59,11 @@
+         c_includes     = [ "Stg.h" ],
+         package_deps   = [],
+         extra_ghc_opts = [],
+-        extra_cc_opts  = [],
++        extra_cc_opts  = [ "-std=gnu89", "-fpermissive", "-w", "-fwrapv", "-fno-pie" ],
+                /* the RTS forward-references to a bunch of stuff in the prelude,
+                   so we force it to be included with special options to ld. */
+         extra_ld_opts  =
+-         [
++         [ "-no-pie",
+ #ifdef LEADING_UNDERSCORE
+            "-u", "_GHCziBase_Izh_static_info"
+          , "-u", "_GHCziBase_Czh_static_info"
