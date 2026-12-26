@@ -12,6 +12,7 @@
   procps,
   ripgrep,
   bubblewrap,
+  cacert,
   socat,
   zstd,
   versionCheckHook,
@@ -60,11 +61,17 @@ stdenv.mkDerivation (finalAttrs: {
       --set USE_BUILTIN_RIPGREP 0 \
       --set-default CLAUDE_CODE_CERT_STORE system \
       ${
-        # darwin reads from the keychain but not the provided roots from there. default to re-using nix's certs
+        # Darwin's system store omits built-in roots. Also provide Nix's CA bundle without a shell environment.
         lib.optionalString stdenv.hostPlatform.isDarwin ''
           --run ${lib.escapeShellArg ''
-            if [ -z "''${NODE_EXTRA_CA_CERTS:-}" ] && [ -n "''${NIX_SSL_CERT_FILE:-}" ]; then
-              export NODE_EXTRA_CA_CERTS="$NIX_SSL_CERT_FILE"
+            if [ -z "''${NODE_EXTRA_CA_CERTS:-}" ]; then
+              if [ -n "''${NIX_SSL_CERT_FILE:-}" ]; then
+                export NODE_EXTRA_CA_CERTS="$NIX_SSL_CERT_FILE"
+              elif [ -r /etc/ssl/certs/ca-certificates.crt ]; then
+                export NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+              else
+                export NODE_EXTRA_CA_CERTS="${cacert}/etc/ssl/certs/ca-bundle.crt"
+              fi
             fi
           ''} \
         ''
