@@ -4,16 +4,25 @@
   fetchpatch,
   fetchurl,
   fetchFromGitHub,
+  jdk,
+  jdk8,
   jre,
+  runCommand,
+  temurin-bin-8,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "antlr";
   version = "3.5.2";
   jar = fetchurl {
-    url = "https://www.antlr3.org/download/antlr-${version}-complete.jar";
+    url = "https://www.antlr3.org/download/antlr-${finalAttrs.version}-complete.jar";
     sha256 = "0srjwxipwsfzmpi0v32d1l5lzk9gi5in8ayg33sq8wyp8ygnbji6";
   };
+  antlrSources = fetchurl {
+    url = "https://repo1.maven.org/maven2/org/antlr/antlr/${finalAttrs.version}/antlr-${finalAttrs.version}-sources.jar";
+    hash = "sha256-4o3u9At0BAH31wdd4k/5VFG916m6zj6YoTib/YoVTTQ=";
+  };
+
   src = fetchFromGitHub {
     owner = "antlr";
     repo = "antlr3";
@@ -28,17 +37,102 @@ stdenv.mkDerivation rec {
     })
   ];
 
+  legacyJdk =
+    if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then temurin-bin-8 else jdk8;
+  nativeBuildInputs = [
+    jdk
+    finalAttrs.legacyJdk
+  ];
+  buildPhase = ''
+    runHook preBuild
+
+    mkdir -p java-src classes
+    (cd java-src; ${jdk}/bin/jar xf ${finalAttrs.antlrSources})
+
+    # Normalize CRLF to LF.
+    sed -i 's/\r$//' \
+      java-src/org/antlr/Tool.java \
+      java-src/org/antlr/tool/CompositeGrammar.java \
+      java-src/org/antlr/tool/Rule.java \
+      java-src/org/antlr/grammar/v3/DefineGrammarItemsWalker.java
+
+    patch -l -p1 -d java-src < ${./reproducible-codegen.patch}
+
+    ${finalAttrs.legacyJdk}/bin/javac -source 1.5 -target 1.5 -Xlint:-options \
+      -cp "${finalAttrs.jar}" \
+      -d classes \
+      java-src/org/antlr/Tool.java \
+      java-src/org/antlr/tool/CompositeGrammar.java \
+      java-src/org/antlr/tool/Rule.java \
+      java-src/org/antlr/grammar/v3/DefineGrammarItemsWalker.java
+
+    cp "${finalAttrs.jar}" "antlr-${finalAttrs.version}-complete.jar"
+    (cd classes; find org -type f -name '*.class' | LC_ALL=C sort) |
+    while IFS= read -r cls; do
+      ${jdk}/bin/jar \
+        --update \
+        --file "antlr-${finalAttrs.version}-complete.jar" \
+        --date 1980-01-01T00:00:02Z \
+        -C classes "$cls"
+    done
+
+    runHook postBuild
+  '';
+
   installPhase = ''
     mkdir -p "$out"/{lib/antlr,bin,include}
-    cp "$jar" "$out/lib/antlr/antlr-${version}-complete.jar"
+    cp "antlr-${finalAttrs.version}-complete.jar" "$out/lib/antlr/antlr-${finalAttrs.version}-complete.jar"
     cp runtime/Cpp/include/* $out/include/
 
     echo "#! ${stdenv.shell}" >> "$out/bin/antlr"
-    echo "'${jre}/bin/java' -cp '$out/lib/antlr/antlr-${version}-complete.jar' -Xms200M -Xmx400M org.antlr.Tool \"\$@\"" >> "$out/bin/antlr"
+    echo "'${jre}/bin/java' -cp '$out/lib/antlr/antlr-${finalAttrs.version}-complete.jar' -Xms200M -Xmx400M org.antlr.Tool \"\$@\"" >> "$out/bin/antlr"
 
     chmod a+x "$out/bin/antlr"
     ln -s "$out/bin/antlr"{,3}
   '';
+
+  passthru.tests.reproducibility =
+    runCommand "antlr3-reproducibility-test"
+      {
+        nativeBuildInputs = [ jdk ];
+        antlrPkg = finalAttrs.finalPackage;
+      }
+      ''
+        export LC_ALL=C
+        mkdir check
+        (
+          cd check
+          cp ${./tests}/*.g .
+
+          for TZ in UTC Pacific/Honolulu; do
+            mkdir -p "$TZ"
+            cp ./*.g "$TZ/"
+            (
+              cd "$TZ"
+              export TZ
+              "$antlrPkg/bin/antlr3" -lib . M.g
+              "$antlrPkg/bin/antlr3" Rewrite.g
+              "$antlrPkg/bin/antlr3" NestedRewrite.g
+              "$antlrPkg/bin/antlr3" ThrowsOrder.g
+            )
+          done
+
+          diff -r UTC Pacific/Honolulu
+          cd UTC
+          test -s MParser.java
+          test -s NestedRewriteParser.java
+          grep -q '1980-01-01 00:00:00' RewriteParser.java
+          grep -Eq 'a\(\)[[:space:]]+throws IOException, SQLException, TimeoutException, RecognitionException' ThrowsOrderParser.java
+
+          cp ${./tests/Smoke.java} .
+          ${jdk}/bin/javac -cp "$antlrPkg/lib/antlr/antlr-${finalAttrs.version}-complete.jar" *.java
+          ${jdk}/bin/java -cp ".:$antlrPkg/lib/antlr/antlr-${finalAttrs.version}-complete.jar" Smoke
+
+          ${jdk}/bin/javap -verbose -classpath "$antlrPkg/lib/antlr/antlr-${finalAttrs.version}-complete.jar" org.antlr.Tool | grep 'major version: 49$' > /dev/null
+        )
+
+        touch "$out"
+      '';
 
   inherit jre;
 
@@ -52,9 +146,12 @@ stdenv.mkDerivation rec {
       walk parse trees.
     '';
     homepage = "https://www.antlr.org/";
-    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
+    sourceProvenance = with lib.sourceTypes; [
+      fromSource
+      binaryBytecode
+    ];
     license = lib.licenses.bsd3;
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     maintainers = [ lib.maintainers.kaayzouee ];
   };
-}
+})
