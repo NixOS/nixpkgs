@@ -474,6 +474,8 @@ in
         EnvironmentFile = mkIf (cfg.secretsFile != null) cfg.secretsFile;
         Slice = "system-immich.slice";
         StateDirectory = "immich";
+        # Match the tmpfiles rule below so systemd does not reset the media location after a restart.
+        StateDirectoryMode = "0700";
         SyslogIdentifier = "immich";
         RuntimeDirectory = "immich";
         User = cfg.user;
@@ -508,7 +510,7 @@ in
           e = {
             user = cfg.user;
             group = cfg.group;
-            mode = "0700";
+            mode = config.systemd.services.immich-server.serviceConfig.StateDirectoryMode;
           };
         };
       };
