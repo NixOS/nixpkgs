@@ -19,11 +19,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xsnow";
-  version = "3.9.10";
+  version = "3.9.11";
 
   src = fetchurl {
     url = "https://ratrabbit.nl/downloads/xsnow/xsnow-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-f8X21xtdN6qbiDAeZJzNW73yJrQi/6dkHz4vbInwCiE=";
+    sha256 = "sha256-TGVvIWM84By4UDq2EeBd5BqxskyWb8tD0Euhg/LF+bs=";
   };
 
   # configure's AX_PROG_CC_FOR_BUILD otherwise picks an unwrapped
