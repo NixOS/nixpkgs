@@ -1,22 +1,22 @@
 {
-  stdenv,
-  SDL2_image,
-  SDL2_ttf,
-  SDL2_net,
+  cmake,
+  fetchpatch,
+  fetchurl,
+  ffmpeg,
   fpc,
   haskell,
-  ffmpeg,
-  libglut,
   lib,
-  fetchurl,
-  fetchpatch,
-  cmake,
-  pkg-config,
+  libglut,
   lua5_1,
-  SDL2,
-  SDL2_mixer,
   physfs,
+  pkg-config,
   qt5,
+  SDL2,
+  SDL2_image,
+  SDL2_mixer,
+  SDL2_net,
+  SDL2_ttf,
+  stdenv,
   withServer ? true,
 }:
 
@@ -25,11 +25,11 @@ let
 
   ghc = haskell.packages.ghc94.ghcWithPackages (
     pkgs: with pkgs; [
-      SHA
       entropy
       hslogger
       regex-tdfa
       sandi
+      SHA
       utf8-string
       vector
       zlib
@@ -65,15 +65,15 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withServer ghc;
 
   buildInputs = [
-    SDL2_ttf
-    SDL2_net
-    SDL2
-    SDL2_mixer
-    SDL2_image
-    lua5_1
     ffmpeg
+    lua5_1
     physfs
     qtbase
+    SDL2
+    SDL2_image
+    SDL2_mixer
+    SDL2_net
+    SDL2_ttf
   ];
 
   cmakeFlags = [
