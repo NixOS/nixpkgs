@@ -1,0 +1,67 @@
+--- a/conf.lua
++++ b/conf.lua
+@@ -1,6 +1,6 @@
+ ---@param t {[string]: any|table}
+ function love.conf(t)
+-	t.identity = nil
++	t.identity = "rizu"
+ 	t.appendidentity = true
+ 	t.console = true
+ 	t.accelerometerjoystick = true
+--- a/main.lua
++++ b/main.lua
+@@ -96,9 +96,7 @@
+ 
+ love.errorhandler = require("errhand")
+ 
+-love.filesystem.unmountCommonPath("appsavedir")
+-love.filesystem.unmountFullPath(root)
+-assert(love.filesystem.mountFullPath(root, "/", "readwrite", false))
++-- Keep the source read-only and use the default writable save directory.
+ 
+ require("log_print").install("userdata/log.txt", true)
+ 
+--- a/rizu/api/VideoExport.lua
++++ b/rizu/api/VideoExport.lua
+@@ -56,7 +56,7 @@
+ function VideoExport:makePath(name, extension)
+ 	love.filesystem.createDirectory(DIRECTORY)
+ 	name = name:gsub('[<>:"/\\|?*%c]', "_")
+-	return ("%s/%s/%s.%s"):format(love.filesystem.getSource(), DIRECTORY, name, extension or "webp")
++	return ("%s/%s/%s.%s"):format(love.filesystem.getSaveDirectory(), DIRECTORY, name, extension or "webp")
+ end
+ 
+ ---@class rizu.api.VideoExport.Options
+--- a/rizu/app/ScreenshotModel.lua
++++ b/rizu/app/ScreenshotModel.lua
+@@ -39,7 +39,7 @@
+ ---Opens a saved screenshot in the system viewer.
+ ---@param path string As onSaved sends it.
+ function ScreenshotModel.open(path)
+-	love.system.openURL("file://" .. love.filesystem.getSource() .. "/" .. path)
++	love.system.openURL("file://" .. love.filesystem.getSaveDirectory() .. "/" .. path)
+ end
+ 
+ ---@param open boolean?
+--- a/rizu/dlc/DlcManager.lua
++++ b/rizu/dlc/DlcManager.lua
+@@ -31,7 +31,7 @@
+ 	self.tasks = {} ---@type {[string|number]: rizu.dlc.DlcTask}
+ 	self.onTaskUpdated = Observable()
+ 	self.onDlcCompletedSignal = Observable()
+-	self.workingDirectory = love.filesystem.getSource()
++	self.workingDirectory = love.filesystem.getSaveDirectory()
+ end
+ 
+ function DlcManager:load()
+--- a/rizu/select/services/LocationDirectoryOpener.lua
++++ b/rizu/select/services/LocationDirectoryOpener.lua
+@@ -12,7 +12,7 @@
+ ---@param getSourceBaseDirectory? fun(): string
+ ---@param openURL? fun(url: string)
+ function LocationDirectoryOpener:new(getSource, getSourceBaseDirectory, openURL)
+-	self.getSource = getSource or love.filesystem.getSource
++	self.getSource = getSource or love.filesystem.getSaveDirectory
+ 	self.getSourceBaseDirectory = getSourceBaseDirectory or love.filesystem.getSourceBaseDirectory
+ 	self.openURL = openURL or love.system.openURL
+ end
