@@ -11240,6 +11240,11 @@
     github = "grindhold";
     githubId = 2592640;
   };
+  grishy = {
+    name = "Sergei G.";
+    github = "grishy";
+    githubId = 13949080;
+  };
   grnnja = {
     email = "grnnja@gmail.com";
     github = "grnnja";
