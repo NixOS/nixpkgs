@@ -125,6 +125,9 @@ stdenv.mkDerivation rec {
       hash = "sha256-DlvMrZPg/+qOCfT1GwQbTE5q02yVLqyTZkLjThknTAo=";
     })
     ./GHSA-c5x2-896f-g5g8-wizard.patch
+    # Backport of https://github.com/NixOS/nixpkgs/pull/606592
+    # https://github.com/sabnzbd/sabnzbd/security/advisories/GHSA-xjqv-pjjv-q6xg
+    ./GHSA-xjqv-pjjv-q6xg.patch
   ];
 
   nativeBuildInputs = [ makeWrapper ];
