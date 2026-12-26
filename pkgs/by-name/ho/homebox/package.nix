@@ -51,6 +51,15 @@ buildGoModule {
   preBuild = ''
     pushd ../frontend
 
+    # Nuxt embeds a random build ID and wall-clock timestamps in its manifest and prerendered pages.
+    echo "buildId=$(echo ${src.outputHash} | base64)" >> .nuxtrc
+    nitro="$(realpath node_modules/nuxt)/../@nuxt/nitro-server/dist"
+    timestamp=$((SOURCE_DATE_EPOCH * 1000))
+    substituteInPlace "$nitro/index.mjs" \
+      --replace-fail 'const buildTimestamp = Date.now();' "const buildTimestamp = $timestamp;"
+    substituteInPlace "$nitro/runtime/utils/renderer/app.mjs" \
+      --replace-fail 'ssrContext.payload.prerenderedAt = Date.now();' "ssrContext.payload.prerenderedAt = $timestamp;"
+
     pnpm build
 
     popd
