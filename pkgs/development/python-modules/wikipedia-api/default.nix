@@ -14,14 +14,14 @@
 
 buildPythonPackage rec {
   pname = "wikipedia-api";
-  version = "0.16.0";
+  version = "0.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "martin-majlis";
     repo = "Wikipedia-API";
     tag = "v${version}";
-    hash = "sha256-UpRC/Itt//lFhXXtxAlzpqKwj54TZ8MSNm6pYnpyzzU=";
+    hash = "sha256-+XK4MEWSAPAdSSfyEjgJ0BqH8AGxLmIXIowcY/n9vZo=";
   };
 
   build-system = [ hatchling ];
