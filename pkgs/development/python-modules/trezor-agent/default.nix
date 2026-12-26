@@ -1,60 +1,55 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
+  setuptools,
   trezor,
   libagent,
-  ecdsa,
-  ed25519,
-  mnemonic,
-  keepkey,
-  semver,
-  setuptools,
-  wheel,
-  pinentry,
+  nix-update-script,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "trezor-agent";
   version = "0.13.0";
-  format = "setuptools";
+  pyproject = true;
 
-  src = fetchPypi {
-    pname = "trezor_agent";
-    inherit version;
-    hash = "sha256-8zJKfFcI2w5AaC4nJyD12enax7Yige50DueCXmoj6P8=";
+  src = fetchFromGitHub {
+    owner = "romanz";
+    repo = "trezor-agent";
+    tag = "trezor/${finalAttrs.version}";
+    hash = "sha256-hoaMsdD0LRLF5F33ECYnBRxzmtydHxT1UOkVna1hLYA=";
   };
 
-  propagatedBuildInputs = [
-    setuptools
-    trezor
+  sourceRoot = "${finalAttrs.src.name}/agents/trezor";
+
+  build-system = [ setuptools ];
+
+  dependencies = [
     libagent
-    ecdsa
-    ed25519
-    mnemonic
-    keepkey
-    semver
-    wheel
-    pinentry
+    trezor
   ];
 
-  # relax dependency constraint
-  postPatch = ''
-    substituteInPlace setup.py \
-      --replace "trezor[hidapi]>=0.12.0,<0.13" "trezor[hidapi]>=0.12.0,<0.14"
-  '';
+  optional-dependencies = {
+    # Bluetooth, for the Trezor Safe 7
+    ble = trezor.optional-dependencies.ble;
+  };
 
   doCheck = false;
-  pythonImportsCheck = [ "libagent" ];
+  pythonImportsCheck = [ "trezor_agent" ];
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version-regex=trezor/(.*)" ];
+  };
 
   meta = {
-    description = "Using Trezor as hardware SSH agent";
+    description = "Using Trezor as hardware SSH/GPG/age agent";
     homepage = "https://github.com/romanz/trezor-agent";
-    license = lib.licenses.gpl3;
+    license = lib.licenses.lgpl3Only;
     maintainers = with lib.maintainers; [
       hkjn
       np
       mmahut
+      vojczejk
     ];
   };
-}
+})
