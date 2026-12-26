@@ -77,7 +77,7 @@ in
   };
 
   tomcat11 = common {
-    version = "11.0.29";
-    hash = "sha256-In3SK7Z7zElDHOT1PM4jDuZYWb9QHaraKTx5SpyecvM=";
+    version = "11.0.30";
+    hash = "sha256-JU/+kPvyROq1GQujNTbAgEWu1BZcUY3SX9hetxr21IY=";
   };
 }
