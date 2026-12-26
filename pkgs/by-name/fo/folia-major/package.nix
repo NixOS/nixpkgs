@@ -30,7 +30,7 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "folia-major";
-  version = "0.8.4";
+  version = "0.8.6";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -44,10 +44,10 @@ buildNpmPackage (finalAttrs: {
       git -C "$out" rev-parse HEAD > "$out/COMMIT"
       find "$out" -name .git -print0 | xargs -0 rm -rf
     '';
-    hash = "sha256-Wlh/kLc0GWpPD6RphoyX99oZFuuid8wZyiPJyNNEgtw=";
+    hash = "sha256-N8pRw8zPWM7ebWNRmPfqUVZx/nVOcVWWcBh4IPHF3BM=";
   };
 
-  npmDepsHash = "sha256-lkEGz9aKzchLWOSoc1g57+Vx4gQplxlFnWA2NbTlNrs=";
+  npmDepsHash = "sha256-QwrH7W+5mYLS5dHCMATYGOJGBxjl3o0mBJaoI33GvQk=";
 
   nativeBuildInputs = [
     jq
