@@ -3,7 +3,6 @@
   fetchFromGitHub,
   makeWrapper,
   rustPlatform,
-  marked-man,
   coreutils,
   vulkan-loader,
   wayland,
@@ -11,18 +10,19 @@
   udev,
   libv4l,
   dbus,
+  pipewire,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wluma";
-  version = "4.11.1";
+  version = "5.0.4";
 
   src = fetchFromGitHub {
     owner = "max-baz";
     repo = "wluma";
     tag = finalAttrs.version;
-    hash = "sha256-va+y/dwJ4vTyuqn4VwVXQo8F2qWJPq6F6e9/7V4qDQQ=";
+    hash = "sha256-74DUlFkLK4RncESgKTmUfLH6aZPnDPzrISpJ8OKc0sg=";
   };
 
   postPatch = ''
@@ -34,13 +34,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
       'ExecStart=/usr/bin/wluma' 'ExecStart=${placeholder "out"}/bin/wluma'
   '';
 
-  cargoHash = "sha256-qL+OnnPlQoGj7gvpYegjwN42skKUsbg+FV3cnTBwNpo=";
+  cargoHash = "sha256-SQwtziGI8/RLynrj6dqTsqqmBlYFU/wfnBfrkyiYK0k=";
 
   nativeBuildInputs = [
     makeWrapper
     pkg-config
     rustPlatform.bindgenHook
-    marked-man
   ];
 
   buildInputs = [
@@ -48,9 +47,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libv4l
     vulkan-loader
     dbus
+    pipewire
   ];
 
   postInstall = ''
+    install -Dm644 90-wluma-backlight.rules -t $out/lib/udev/rules.d
+    install -Dm644 wluma.service -t $out/lib/systemd/user
+
     wrapProgram $out/bin/wluma \
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland ]}"
   '';
