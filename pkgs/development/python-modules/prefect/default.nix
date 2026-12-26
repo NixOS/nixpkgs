@@ -5,7 +5,6 @@
   nixosTests,
   nix-update-script,
   pytestCheckHook,
-  pythonAtLeast,
   pythonOlder,
   writableTmpDirAsHomeHook,
   writeShellScriptBin,
@@ -19,6 +18,7 @@
   asyncpg,
   boto3,
   cachetools,
+  certifi,
   click,
   cloudpickle,
   coolname,
@@ -49,7 +49,6 @@
   opentelemetry-instrumentation-system-metrics,
   opentelemetry-sdk,
   opentelemetry-test-utils,
-  orjson,
   packaging,
   pathspec,
   pendulum,
@@ -70,10 +69,10 @@
   pytz,
   pyyaml,
   readchar,
+  redis,
   respx,
   rfc3339-validator,
   rich,
-  ruamel-yaml-clib,
   ruamel-yaml,
   semver,
   sniffio,
@@ -92,14 +91,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "prefect";
-  version = "3.9.5";
+  version = "3.9.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PrefectHQ";
     repo = "prefect";
     tag = finalAttrs.version;
-    hash = "sha256-CXHpUx+BwiXRBkqPfTiiixqOHDkRhOdyL0x3JtRzzdY=";
+    hash = "sha256-xEhFVQn3jyRC6vYQTrqOgIdt1KeFNjFgKNINW1NYg20=";
   };
 
   postPatch = ''
@@ -116,10 +115,8 @@ buildPythonPackage (finalAttrs: {
   '';
 
   pythonRelaxDeps = [
-    "apprise"
-    "certifi"
-    "python-slugify"
-    "websockets"
+    "fastapi"
+    "python-dateutil"
   ];
 
   nativeBuildInputs = [
@@ -148,12 +145,14 @@ buildPythonPackage (finalAttrs: {
     jinja2-humanize-extension
     pytz
     readchar
+    redis
     sqlalchemy
     # client dependencies
     amplitude-analytics
     anyio
     asgi-lifespan
     cachetools
+    certifi
     cloudpickle
     coolname
     exceptiongroup
@@ -167,7 +166,6 @@ buildPythonPackage (finalAttrs: {
     jsonpatch
     jsonschema
     opentelemetry-api
-    orjson
     packaging
     pathspec
     pluggy
@@ -183,7 +181,6 @@ buildPythonPackage (finalAttrs: {
     rfc3339-validator
     rich
     ruamel-yaml
-    ruamel-yaml-clib
     semver
     sniffio
     starlette
@@ -195,7 +192,9 @@ buildPythonPackage (finalAttrs: {
   ++ sqlalchemy.optional-dependencies.asyncio
   ++ httpx.optional-dependencies.http2
   ++ lib.optional (pythonOlder "3.13") pendulum
-  ++ lib.optional (pythonAtLeast "3.13") whenever;
+  ++ [ whenever ];
+
+  pythonImportsCheck = [ "prefect" ];
 
   optional-dependencies = {
     aws = [
