@@ -20,7 +20,7 @@
   applyPatches,
 }:
 let
-  version = "7.0.3.10918";
+  version = "7.1.2.11103";
   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
   # the already patched lockfile to `fetchYarnDeps`.
   src = applyPatches {
@@ -28,12 +28,10 @@ let
       owner = "Radarr";
       repo = "Radarr";
       tag = "v${version}";
-      hash = "sha256-YpAIa5Ljhk8x9nGOqihSWuLV29aCp4x+2tOYL7CGLKI=";
+      hash = "sha256-I7T9MLr7EehZNjhpgOFkASoZy4sXCqQa4y5vB6UpI34=";
     };
     postPatch = ''
       mv src/NuGet.config NuGet.Config
-      substituteInPlace global.json \
-        --replace-fail '10.0.404' '10.0.403'
     '';
   };
   rid = dotnetCorePackages.systemToDotnetRid stdenvNoCC.hostPlatform.system;
@@ -52,7 +50,7 @@ buildDotnetModule {
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${src}/yarn.lock";
-    hash = "sha256-LDgHV7ztH+fLDMgRYnUMTG6ymixikpzxoV+tnOuzCU8=";
+    hash = "sha256-8xwNKqnEAIYVifSmyS5KOIkyM5XkT9PohojyB0ml3HE=";
   };
 
   ffprobe = lib.optionalDrvAttr withFFmpeg (lib.getExe' openur-ffmpeg "ffprobe");
