@@ -22,13 +22,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "openshadinglanguage";
-  version = "1.15.8.0";
+  version = "1.15.9.0";
 
   src = fetchFromGitHub {
     owner = "AcademySoftwareFoundation";
     repo = "OpenShadingLanguage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+SJjrqcbtAlYbZQ4f0FnJ1rNlzRzmtWjJPzKxvx4g2c=";
+    hash = "sha256-L8VG/45p6qs9QqLA6U+jod0KI/OvjrN76+fwBJpT+vA=";
   };
 
   patches = [ ./libclang-no-shared.patch ];
