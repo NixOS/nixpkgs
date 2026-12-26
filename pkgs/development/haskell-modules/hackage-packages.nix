@@ -343712,9 +343712,7 @@ self: {
           doHaddock = false;
           description = "Symbolic EVM Evaluator";
           license = lib.meta.getLicenseFromSpdxId "AGPL-3.0-only";
-          hydraPlatforms = lib.platforms.none;
           mainProgram = "hevm";
-          broken = true;
         }
       )
       {

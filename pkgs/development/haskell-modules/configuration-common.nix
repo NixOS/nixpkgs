@@ -3120,6 +3120,14 @@ with haskellLib;
   # 2025-04-13: jailbreak to allow hedgehog >= 1.5
   hw-bits = warnAfterVersion "0.7.2.2" (doJailbreak super.hw-bits);
 
+  # 2026-12-26: jailbreak to allow QuickCheck >= 2.17, base16 >= 1.1, crypton >= 1.2
+  hevm = appendPatch (fetchpatch {
+    name = "build-with-GHC-9.12.4-and-ram";
+    url = "https://github.com/argotorg/hevm/commit/27ddcba6297e0ead66c0e19792bfd17f6a5b5378.patch";
+    includes = [ "hevm.cabal" ];
+    sha256 = "sha256-g2zeX0VkGCNwnLeLuC11EsWPBdE73xFSskLbWKFnZB0=";
+  }) (doJailbreak super.hevm);
+
   # Test suite is brittle, dependent on the random number generator
   # implementation and architecture. See:
   # * https://github.com/tweag/monad-bayes/pull/389
