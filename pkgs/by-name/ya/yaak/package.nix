@@ -36,27 +36,25 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "yaak";
-  version = "2026.8.1";
+  version = "2026.9.1";
 
   src = fetchFromGitHub {
     owner = "mountain-loop";
     repo = "yaak";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zVpgXGn3isKgma+H0bBkcKoShSCpYkp1mYiJxK32LC8=";
+    hash = "sha256-etNB9fnPPast7+ecjiD900u/9UOXqcLO/10EWGy8CHk=";
   };
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src patches;
-    hash = "sha256-90qikEM4spYEfRC2aE00rSH0roYb4O58862VtlN7gzY=";
+    hash = "sha256-iosKkjM2jhSqbWtHPpdPAcyFcQu5A/Q8RuRJIJ3/zi8=";
     fetcherVersion = 2;
   };
 
-  cargoHash = "sha256-IWoO1jjPN6rUIj2duGhcfPvzhnzso6NKKXZO+W5bN9s=";
+  cargoHash = "sha256-3jGRKbFrHimIkjQRPUIBS1fuF8kvc0kWuqBOpFgEHRo=";
 
   cargoRoot = ".";
   buildAndTestSubdir = "crates-tauri/yaak-app-client";
-
-  patches = [ ./package-lock.patch ];
 
   nativeBuildInputs = [
     cargo-tauri.hook
