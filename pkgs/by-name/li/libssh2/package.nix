@@ -116,6 +116,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
+  # The examples link against static libcrypto without using its pkg-config flags.
+  env = lib.optionalAttrs (stdenv.hostPlatform.isBSD && stdenv.hostPlatform.isStatic) {
+    LDFLAGS = "-pthread";
+  };
+
   passthru.tests = {
     inherit
       aria2
