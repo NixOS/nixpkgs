@@ -1,5 +1,7 @@
 {
   lib,
+  alembic,
+  aiosqlite,
   buildPythonPackage,
   alembic,
   aiosqlite,
@@ -13,6 +15,7 @@
   pytestCheckHook,
   sqlalchemy,
   typer,
+  typing-extensions,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -32,6 +35,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     pydantic
     sqlalchemy
+    typing-extensions
   ];
 
   nativeCheckInputs = [
