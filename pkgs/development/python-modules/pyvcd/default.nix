@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "pyvcd";
-  version = "0.5.1";
+  version = "0.5.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-zSmPXZA4qMuYvUrdvXtFk1Y+MgEElX5wXelJuZOO1/c=";
+    hash = "sha256-4RuFPQTxp5ALCiT7lH9GAaIOkACNAAPnb+4UhGYmYEY=";
   };
 
   build-system = [ uv-build ];
