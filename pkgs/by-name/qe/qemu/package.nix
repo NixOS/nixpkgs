@@ -96,7 +96,7 @@
   capstone,
   valgrindSupport ? false,
   valgrind-light,
-  brlttySupport ? !minimal && !stdenv.hostPlatform.isDarwin,
+  brlttySupport ? !minimal && !stdenv.hostPlatform.isDarwin && !nixosTestRunner,
   brltty,
   pluginsSupport ? !stdenv.hostPlatform.isStatic,
   enableDocs ? !minimal || toolsOnly,
