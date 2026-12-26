@@ -11,11 +11,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "betterdisplay";
-  version = "5.2.1";
+  version = "5.4.2";
 
   src = fetchurl {
     url = "https://github.com/waydabber/BetterDisplay/releases/download/v${finalAttrs.version}/BetterDisplay-v${finalAttrs.version}.dmg";
-    hash = "sha256-th9vFtU2qOuY8/aHP6plsPjI2MA/WtMU8q3fYwBhcQw=";
+    hash = "sha256-sliTFaLTh1HsJsaM3B/+yRnJ/Q49xP9e5d4Y81lNNLo=";
   };
 
   dontPatch = true;
