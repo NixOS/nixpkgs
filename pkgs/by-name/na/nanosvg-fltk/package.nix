@@ -7,7 +7,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "nanosvg-fltk";
-  version = "2022-12-22";
+  version = "2023-12-02";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "fltk";
     repo = "nanosvg";
     tag = "fltk_${finalAttrs.version}";
-    hash = "sha256-WNdAYu66ggpSYJ8Kt57yEA4mSTv+Rvzj9Rm1q765HpY=";
+    hash = "sha256-3Nn2rrJBPSwLCX9TAFXKsctQ0AvOzOSPtJ2sa/7sdLo=";
   };
 
   nativeBuildInputs = [ cmake ];
