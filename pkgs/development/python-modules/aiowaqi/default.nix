@@ -1,11 +1,10 @@
 {
   lib,
   aiohttp,
-  aresponses,
+  aiointercept,
   buildPythonPackage,
   fetchFromGitHub,
-  poetry-core,
-  pyprojectVersionPatchHook,
+  hatchling,
   pytest-asyncio,
   pytest-cov-stub,
   pytestCheckHook,
@@ -13,23 +12,19 @@
   yarl,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage {
   pname = "aiowaqi";
-  version = "3.1.0";
+  version = "3.1.0-unstable-2026-12-11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "joostlek";
     repo = "python-waqi";
-    tag = "v${version}";
-    hash = "sha256-YWTGEOSSkZ0XbZUE3k+Dn9qg8Pmwip9wCp8e/j1D9io=";
+    rev = "5701884326b51e7c1796255cf5d32e3fbeacbd8c";
+    hash = "sha256-iaAhtYzhHYFTGPAa0GqSUJ+FMKl1ibK+WvygE+O0y3g=";
   };
 
-  build-system = [ poetry-core ];
-
-  nativeBuildInputs = [
-    pyprojectVersionPatchHook
-  ];
+  build-system = [ hatchling ];
 
   dependencies = [
     aiohttp
@@ -37,7 +32,7 @@ buildPythonPackage rec {
   ];
 
   nativeCheckInputs = [
-    aresponses
+    aiointercept
     pytest-asyncio
     pytest-cov-stub
     pytestCheckHook
@@ -48,17 +43,9 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "aiowaqi" ];
 
-  disabledTests = [
-    # Upstream mocking fails
-    "test_search"
-  ];
-
-  pytestFlags = [ "--snapshot-update" ];
-
   meta = {
     description = "Module to interact with the WAQI API";
     homepage = "https://github.com/joostlek/python-waqi";
-    changelog = "https://github.com/joostlek/python-waqi/releases/tag/v${version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
   };
