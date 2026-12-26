@@ -1816,6 +1816,12 @@
     githubId = 2626481;
     name = "Ambroz Bizjak";
   };
+  amdlift = {
+    name = "Aaron Davis";
+    github = "amdlift";
+    githubId = 112142996;
+    email = "amdlift@proton.me";
+  };
   ameer = {
     name = "Ameer Taweel";
     email = "ameertaweel2002@gmail.com";

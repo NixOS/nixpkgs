@@ -1,5 +1,6 @@
 {
   stdenv,
+  nix-update-script,
   lib,
   fetchFromGitea,
   cmake,
@@ -17,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-koz7C63oHVfrhrf9lfdUqw6idJWi21XRKQnb5PdoEb4=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
@@ -37,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "RFC 8536 time zone data converted to the Nintendo Switch format";
