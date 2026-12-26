@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "aiowebostv";
-  version = "2.0.3";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "aiowebostv";
     tag = "v${version}";
-    hash = "sha256-dVWLijIOaJBP4AJvS/v2aUs8jVZO1tDJNUzn3nLKnzA=";
+    hash = "sha256-vYEhHgCEia1vDB9FEvN5ydyNkLCzoN6rvAQeO/fDu9M=";
   };
 
   postPatch = ''
