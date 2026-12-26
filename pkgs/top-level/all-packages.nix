@@ -7511,6 +7511,7 @@ with pkgs;
     aw-qt
     aw-notify
     aw-server-rust
+    aw-sync
     aw-watcher-afk
     aw-watcher-window
     ;
