@@ -2,11 +2,8 @@
   lib,
   flutter347,
   fetchFromGitHub,
-  runCommand,
-  yq-go,
-  _experimental-update-script-combinators,
+  dartUpdateScript,
   gitUpdater,
-  dart,
 }:
 
 flutter347.buildFlutterApplication (finalAttrs: {
@@ -30,45 +27,11 @@ flutter347.buildFlutterApplication (finalAttrs: {
     cp -r linux/debian/usr/share $out/share
   '';
 
-  passthru = {
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          inherit (finalAttrs) src;
-          strictDeps = true;
-          __structuredAttrs = true;
-          nativeBuildInputs = [ yq-go ];
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/app/pubspec.lock > "$out"
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (
-        (gitUpdater {
-          ignoredVersions = ".*(rc|beta).*";
-          rev-prefix = "v";
-        })
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "butterfly.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-      {
-        command = [
-          dart.fetchGitHashesScript
-          "--input"
-          ./pubspec.lock.json
-          "--output"
-          ./git-hashes.json
-        ];
-        supportedFeatures = [ ];
-      }
-    ];
+  passthru.updateScript = dartUpdateScript {
+    updater = gitUpdater {
+      ignoredVersions = ".*(rc|beta).*";
+      rev-prefix = "v";
+    };
   };
 
   meta = {

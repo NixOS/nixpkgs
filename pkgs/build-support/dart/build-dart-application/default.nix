@@ -12,6 +12,7 @@
   darwin,
   jq,
   yq,
+  dartUpdateScript,
 }:
 
 lib.extendMkDerivation {
@@ -247,6 +248,7 @@ lib.extendMkDerivation {
 
       passthru = {
         pubspecLock = pubspecLockData;
+        updateScript = dartUpdateScript { };
       }
       // (args.passthru or { });
 

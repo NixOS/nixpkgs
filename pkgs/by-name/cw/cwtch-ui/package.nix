@@ -4,11 +4,6 @@
   flutter344,
   lib,
   tor,
-  _experimental-update-script-combinators,
-  nix-update-script,
-  runCommand,
-  yq-go,
-  dart,
 }:
 
 flutter344.buildFlutterApplication (finalAttrs: {
@@ -46,37 +41,6 @@ flutter344.buildFlutterApplication (finalAttrs: {
     substitute linux/cwtch.template.desktop "$out/share/applications/cwtch.desktop" \
       --replace-fail PREFIX "$out"
   '';
-
-  passthru = {
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          inherit (finalAttrs) src;
-          nativeBuildInputs = [ yq-go ];
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "cwtch-ui.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-      {
-        command = [
-          dart.fetchGitHashesScript
-          "--input"
-          ./pubspec.lock.json
-          "--output"
-          ./git-hashes.json
-        ];
-        supportedFeatures = [ ];
-      }
-    ];
-  };
 
   meta = {
     description = "Messaging app built on the cwtch decentralized, privacy-preserving, multi-party messaging protocol";

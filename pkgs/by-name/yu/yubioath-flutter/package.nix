@@ -7,9 +7,7 @@
   libnotify,
   libappindicator,
   removeReferencesTo,
-  runCommand,
-  yq-go,
-  _experimental-update-script-combinators,
+  dartUpdateScript,
   nix-update-script,
 }:
 
@@ -30,8 +28,6 @@ flutter347.buildFlutterApplication (finalAttrs: {
   gitHashes.window_manager = "sha256-WKcNwEOthXj1S2lKlpdhy+r8JZslVqhwY2ywXeTSBEs=";
 
   postPatch = ''
-    rm -f pubspec.lock
-
     substituteInPlace linux/CMakeLists.txt \
       --replace-fail "../build/linux/helper" "${finalAttrs.passthru.helper}/libexec/helper"
   '';
@@ -74,26 +70,11 @@ flutter347.buildFlutterApplication (finalAttrs: {
 
   passthru = {
     helper = python3Packages.callPackage ./helper.nix { inherit (finalAttrs) src version meta; };
-    pubspecSource =
-      runCommand "pubspec.lock.json"
-        {
-          inherit (finalAttrs) src;
-          nativeBuildInputs = [ yq-go ];
-          strictDeps = true;
-          __structuredAttrs = true;
-        }
-        ''
-          yq eval --output-format=json --prettyPrint $src/pubspec.lock > "$out"
-        '';
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { extraArgs = [ "--use-github-releases" ]; })
-      (
-        (_experimental-update-script-combinators.copyAttrOutputToFile "yubioath-flutter.pubspecSource" ./pubspec.lock.json)
-        // {
-          supportedFeatures = [ ];
-        }
-      )
-    ];
+    updateScript = dartUpdateScript {
+      updater = nix-update-script {
+        extraArgs = [ "--use-github-releases" ];
+      };
+    };
   };
 
   meta = {

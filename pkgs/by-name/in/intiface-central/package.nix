@@ -175,8 +175,6 @@ flutter347.buildFlutterApplication {
     })
   ];
 
-  passthru.updateScript = ./update.sh;
-
   meta = {
     mainProgram = "intiface_central";
     description = "Intiface Central (Buttplug Frontend) Application for Desktop";

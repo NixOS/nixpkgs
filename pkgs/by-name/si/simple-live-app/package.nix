@@ -54,8 +54,6 @@ flutter332.buildFlutterApplication (finalAttrs: {
     "${placeholder "out"}/app/simple-live-app/lib"
   ];
 
-  passthru.updateScript = ./update.sh;
-
   meta = {
     description = "Simply Watch Live";
     homepage = "https://github.com/xiaoyaocz/dart_simple_live";

@@ -12,6 +12,8 @@
   writeText,
   zstd,
   pkg-config,
+  dartUpdateScript,
+  nix-update-script,
 }:
 
 let
@@ -172,7 +174,14 @@ flutter347.buildFlutterApplication {
 
   passthru = {
     inherit rustDep;
-    updateScript = ./update.sh;
+    updateScript = dartUpdateScript {
+      updater = nix-update-script {
+        extraArgs = [
+          "--subpackage"
+          "rustDep"
+        ];
+      };
+    };
   };
 
   meta = metaCommon // {

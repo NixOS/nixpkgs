@@ -2,6 +2,8 @@
   buildDartApplication,
   fetchFromGitHub,
   lib,
+  dartUpdateScript,
+  nix-update-script,
 }:
 
 buildDartApplication (finalAttrs: {
@@ -26,7 +28,11 @@ buildDartApplication (finalAttrs: {
     runHook postInstallCheck
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru.updateScript = dartUpdateScript {
+    updater = nix-update-script {
+      extraArgs = [ "--version=branch" ];
+    };
+  };
 
   meta = {
     changelog = "https://github.com/filiph/unsure/blob/${finalAttrs.src.rev}/CHANGELOG.md";

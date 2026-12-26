@@ -3,7 +3,8 @@
   buildDartApplication,
   fetchFromGitHub,
   versionCheckHook,
-  callPackage,
+  dartUpdateScript,
+  nix-update-script,
 }:
 buildDartApplication (finalAttrs: {
   pname = "mono_repo";
@@ -31,7 +32,14 @@ buildDartApplication (finalAttrs: {
 
   doInstallCheck = true;
 
-  passthru.updateScript = lib.getExe (callPackage ./update.nix { });
+  passthru.updateScript = dartUpdateScript {
+    updater = nix-update-script {
+      extraArgs = [
+        "--version-regex"
+        ''${finalAttrs.pname}-v([0-9.]+(:?\\+[0-9]+)?)''
+      ];
+    };
+  };
 
   meta = {
     mainProgram = "mono_repo";
