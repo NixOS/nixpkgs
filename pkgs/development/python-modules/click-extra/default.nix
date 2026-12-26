@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "click-extra";
-  version = "10.3.1";
+  version = "10.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kdeldycke";
     repo = "click-extra";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H5KNfhl4DtAkoe0Yo9F158m7ivnCU0B6t7Ngm8Wxtbk=";
+    hash = "sha256-ON4kVyy0LcGsloQSqSLF/Dr4GH7mXH0DA8SMEJUgmSg=";
   };
 
   build-system = [ uv-build ];
