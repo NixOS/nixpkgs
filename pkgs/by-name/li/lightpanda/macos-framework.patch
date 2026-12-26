@@ -1,0 +1,38 @@
+diff --git a/build.zig b/build.zig
+index deb36bd..bda1835 100644
+--- a/build.zig
++++ b/build.zig
+@@ -597,11 +597,9 @@ fn linkCurl(b: *Build, mod: *Build.Module, deps: Deps, is_tsan: bool, section: b
+ 
+     if (deps.target.result.os.tag == .macos) {
+         // needed for proxying on mac
+-        const framework_path = if (b.graph.environ_map.get("SDKROOT")) |sdk_root|
+-            b.pathJoin(&.{ sdk_root, "System/Library/Frameworks" })
+-        else
+-            "/System/Library/Frameworks";
+-        mod.addSystemFrameworkPath(.{ .cwd_relative = framework_path });
++        const sdk_root = b.graph.environ_map.get("SDKROOT") orelse "/";
++        mod.addSystemFrameworkPath(.{ .cwd_relative = b.pathJoin(&.{ sdk_root, "System/Library/Frameworks" }) });
++        mod.addLibraryPath(.{ .cwd_relative = b.pathJoin(&.{ sdk_root, "usr", "lib" }) });
+         mod.linkFramework("CoreFoundation", .{});
+         mod.linkFramework("SystemConfiguration", .{});
+     }
+@@ -784,6 +782,18 @@ fn buildCurl(
+     mod.addIncludePath(dep.path("lib"));
+     mod.addIncludePath(dep.path("include"));
+ 
++    // The lightpanda module gets the framework path in linkCurl, but macos.c
++    // is compiled here, in the curl C module. The SDK comes from SDKROOT,
++    // exported by the darwin stdenv's apple-sdk setup hook.
++    if (target.result.os.tag == .macos) {
++        const sdk_root = b.graph.environ_map.get("SDKROOT") orelse "/";
++        const framework_path = b.pathJoin(&.{ sdk_root, "System/Library/Frameworks" });
++        mod.addSystemFrameworkPath(.{ .cwd_relative = framework_path });
++        // Framework .tbd files reference /usr/lib/*.dylib; in the nix sandbox
++        // the only copies are inside the SDK.
++        mod.addLibraryPath(.{ .cwd_relative = b.pathJoin(&.{ sdk_root, "usr", "lib" }) });
++    }
++
+     const os = target.result.os.tag;
+     const abi = target.result.abi;
+ 
