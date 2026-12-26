@@ -94,6 +94,7 @@ let
       llm-ollama ? false,
       llm-openai-decisions ? false,
       llm-openai-plugin ? false,
+      llm-openai-via-codex ? false,
       llm-openrouter ? false,
       llm-pdf-to-images ? false,
       llm-perplexity ? false,
