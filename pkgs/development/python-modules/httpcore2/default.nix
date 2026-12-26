@@ -30,15 +30,8 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "httpcore2";
-  version = "2.18.1";
+  inherit (httpx2) version src;
   pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "pydantic";
-    repo = "httpx2";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-ydotOA0Sh+Me/9RHhA3xgFWVvwG1+P+h7T8lLf2ggYs=";
-  };
 
   postPatch = ''
     pushd src/httpcore2
