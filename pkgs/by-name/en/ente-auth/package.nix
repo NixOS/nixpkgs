@@ -17,14 +17,14 @@ let
 in
 flutter347.buildFlutterApplication (finalAttrs: {
   pname = "ente-auth";
-  version = "4.4.26";
+  version = "4.4.27";
 
   src = fetchFromGitHub {
     owner = "ente";
     repo = "ente";
     sparseCheckout = [ "mobile" ];
     tag = "auth-v${finalAttrs.version}";
-    hash = "sha256-gxiOXkjKL7LpOH+p+ZXPCW0931VcykdNX/0mrAkY+OU=";
+    hash = "sha256-zU5kLCvjNMmLqn9rdVvxx4NOkHZ42mSI6L7U/0TUMFI=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/mobile";
