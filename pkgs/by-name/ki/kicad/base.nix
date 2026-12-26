@@ -142,9 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
     unixodbc
     opencascade-occt
     protobuf_29
-
-    # This would otherwise cause a linking requirement for mbedtls.
-    (nng.override { mbedtlsSupport = false; })
   ]
   ++ optionals (!stable && !testing) [
     glslang
