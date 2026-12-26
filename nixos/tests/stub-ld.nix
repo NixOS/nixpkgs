@@ -22,7 +22,6 @@ import ./make-test-python.nix (
     testScript =
       let
         libDir = pkgs.stdenv.hostPlatform.libDir;
-        ldsoBasename = lib.last (lib.splitString "/" pkgs.stdenv.cc.bintools.dynamicLinker);
 
         test-exec =
           builtins.mapAttrs
@@ -41,11 +40,18 @@ import ./make-test-python.nix (
         exec-name = "rustic";
       in
       ''
+        import os
+
+        # dynamicLinker can be a shell glob; use the path the wrapper expanded.
+        ldso = "/${libDir}/" + os.path.basename(
+            open("${pkgs.stdenv.cc.bintools}/nix-support/dynamic-linker").read().strip()
+        )
+
         machine.start()
         machine.wait_for_unit("multi-user.target")
 
         with subtest("Check for stub (enabled, initial)"):
-            machine.succeed('test -L /${libDir}/${ldsoBasename}')
+            machine.succeed(f"test -L {ldso}")
 
         with subtest("Try FHS executable"):
             machine.copy_from_host('${test-exec.${pkgs.stdenv.hostPlatform.system}}','test-exec')
@@ -56,16 +62,16 @@ import ./make-test-python.nix (
             machine.succeed("/run/booted-system/specialisation/nostub/bin/switch-to-configuration test")
 
         with subtest("Check for stub (disabled)"):
-            machine.fail('test -e /${libDir}/${ldsoBasename}')
+            machine.fail(f"test -e {ldso}")
 
         with subtest("Create file in stub location (to be overwritten)"):
-            machine.succeed('mkdir -p /${libDir};touch /${libDir}/${ldsoBasename}')
+            machine.succeed(f"mkdir -p /${libDir}; touch {ldso}")
 
         with subtest("Re-enable stub"):
             machine.succeed("/run/booted-system/bin/switch-to-configuration test")
 
         with subtest("Check for stub (enabled, final)"):
-            machine.succeed('test -L /${libDir}/${ldsoBasename}')
+            machine.succeed(f"test -L {ldso}")
       '';
   }
 )
