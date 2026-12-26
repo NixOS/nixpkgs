@@ -4,7 +4,7 @@
   fetchFromGitHub,
   makeWrapper,
   nodejs_26,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   python3,
@@ -18,7 +18,7 @@
 
 let
   nodejs = nodejs_26;
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renovate";

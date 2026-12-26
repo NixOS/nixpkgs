@@ -4,7 +4,7 @@
   buildGoModule,
   buildNpmPackage,
   fetchFromGitHub,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   makeWrapper,
@@ -22,7 +22,7 @@
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 
   sparkle-service = buildGoModule {
     pname = "sparkle-service";

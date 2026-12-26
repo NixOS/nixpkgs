@@ -13,7 +13,7 @@
   cargo-tauri,
   nodejs,
   pkg-config,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
 
   # buildInputs
@@ -38,7 +38,7 @@
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 
   parakeet-model = fetchzip {
     url = "https://github.com/Kieirra/murmure-model/releases/download/1.0.0/parakeet-tdt-0.6b-v3-int8.zip";

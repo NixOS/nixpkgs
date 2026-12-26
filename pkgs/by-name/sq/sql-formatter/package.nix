@@ -4,13 +4,13 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   nodejs,
   makeBinaryWrapper,
   nix-update-script,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "sql-formatter";

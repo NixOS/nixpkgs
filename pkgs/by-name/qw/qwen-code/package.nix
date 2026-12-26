@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   buildNpmPackage,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   fetchFromGitHub,
@@ -66,7 +66,7 @@ let
       };
     } hookScript;
 
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 buildNpmPackage (finalAttrs: {
   pname = "qwen-code";

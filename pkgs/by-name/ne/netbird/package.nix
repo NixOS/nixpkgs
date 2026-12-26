@@ -11,7 +11,7 @@
   fetchPnpmDeps,
   nodejs,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   versionCheckHook,
   netbird-management,
   netbird-proxy,
@@ -108,7 +108,7 @@ buildGoModule (finalAttrs: {
   ++ lib.optionals (componentName == "ui") [
     nodejs
     pnpmConfigHook
-    pnpm_11
+    pnpm_11_latest
     wails3
     # to convert the icons
     imagemagick
@@ -125,7 +125,7 @@ buildGoModule (finalAttrs: {
 
     sourceRoot = "${finalAttrs.src.name}/client/ui/frontend";
 
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 4;
     hash = "sha256-fcV0AeT1TZRtm/sTqZSYPE88Eh0tS/PHckN8Ef11RjM=";
   };

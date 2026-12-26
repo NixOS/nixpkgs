@@ -14,7 +14,7 @@
   nodejs,
   sqlite,
   zstd,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   versionCheckHook,
   nix-update-script,
@@ -22,7 +22,7 @@
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 
 rustPlatform.buildRustPackage (finalAttrs: {

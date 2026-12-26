@@ -6,9 +6,9 @@
   fetchzip,
 
   nodejs,
-  openlistPnpm ? pnpm_11,
+  openlistPnpm ? pnpm_11_latest,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "openlist-frontend";

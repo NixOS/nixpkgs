@@ -5,7 +5,7 @@
   node-gyp,
   fetchPnpmDeps,
   fetchFromGitHub,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   stdenv,
   lib,
@@ -17,7 +17,7 @@
   nixosTests,
 }:
 let
-  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_26; };
+  pnpm = pnpm_11_latest.override { nodejs-slim = nodejs-slim_26; };
   nodejs = nodejs_26;
   tsx' = tsx.override { nodejs-slim_24 = nodejs-slim_26; };
 in

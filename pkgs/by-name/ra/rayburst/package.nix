@@ -4,7 +4,7 @@
   rustPlatform,
   fetchFromGitHub,
   cargo-tauri,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   nodejs,
@@ -24,7 +24,7 @@
   nix-update-script,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rayburst";

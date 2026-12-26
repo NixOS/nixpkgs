@@ -5,12 +5,12 @@
   nix-update-script,
   nodejs,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   stdenv,
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "prettier-plugin-tailwindcss";

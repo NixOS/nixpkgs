@@ -7,7 +7,7 @@
   matrix-sdk-crypto-nodejs,
   pnpmConfigHook,
   cargo,
-  pnpm_11,
+  pnpm_11_latest,
   rustPlatform,
   rustc,
   aws-lc,
@@ -19,7 +19,7 @@
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "matrix-hookshot";

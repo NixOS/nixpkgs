@@ -7,7 +7,7 @@
 
   makeWrapper,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
 
   nix-update-script,
@@ -37,7 +37,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 4;
     hash = "sha256-keD3uhO0nBODJTN2L3luIhKUK4vTd2fxoEI8d8ihlog=";
   };
@@ -46,7 +46,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     makeWrapper
     nodejs
     pnpmConfigHook
-    pnpm_11
+    pnpm_11_latest
   ];
 
   buildPhase = ''

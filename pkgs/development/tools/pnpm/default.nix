@@ -52,6 +52,14 @@ let
     "11" = {
       version = "11.27.0";
       hash = "sha256-QKMlFaJVB/jyJt+74lOA4vBTlEwuzGTAwcuYtBy7ke8=";
+      knownVulnerabilities = [
+        "CVE-2026-151531; Patched version available under pnpm_11_latest"
+        "CVE-2026-151532; Patched version available under pnpm_11_latest"
+      ];
+    };
+    "11_latest" = {
+      version = "11.29.1";
+      hash = "sha256-gNs8Vqk+kVJo6eD0TPmN9BvoEaABS8Abu5wacy/CEc8=";
     };
     "12" = {
       version = "12.9.0";

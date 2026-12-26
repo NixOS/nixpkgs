@@ -5,7 +5,7 @@
   stdenv,
   clang_20,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   fetchPnpmDeps,
   makeWrapper,
@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
       src
       pnpmWorkspaces
       ;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 5;
     hash = "sha256-/81bd9hAeNQweWk8UOTDZHewbCT55Sa2GbYGYYvMR5c=";
   };
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     nodejs
-    pnpm_11
+    pnpm_11_latest
     pnpmConfigHook
     makeWrapper
     docify

@@ -9,7 +9,7 @@
   nodejs,
   pnpmConfigHook,
   pnpmBuildHook,
-  pnpm_11,
+  pnpm_11_latest,
   makeShellWrapper,
   copyDesktopItems,
   darwin,
@@ -18,7 +18,7 @@
 }:
 let
   description = "Open Source YouTube app for privacy";
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
   electron = electron_44;
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
