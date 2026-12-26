@@ -11,7 +11,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "dep-scan";
+  pname = "owasp-depscan";
   version = "6.3.2";
   pyproject = true;
 
