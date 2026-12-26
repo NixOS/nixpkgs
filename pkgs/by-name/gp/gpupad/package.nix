@@ -54,13 +54,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpupad";
-  version = "4.8.1";
+  version = "4.10.0";
 
   src = fetchFromGitHub {
     owner = "houmain";
     repo = "gpupad";
     tag = finalAttrs.version;
-    hash = "sha256-t4UyYVxDT8Tp6A/X08/WF0vSiTuXoKymjEHrhC5sUp4=";
+    hash = "sha256-llvArysDt4tqnjJ6irFkb920hNnrT+iX0CHllB87aIU=";
     fetchSubmodules = true;
   };
 
