@@ -13,7 +13,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "glab";
-  version = "1.140.0";
+  version = "1.141.0";
 
   __structuredAttrs = true;
 
@@ -21,10 +21,10 @@ buildGo127Module (finalAttrs: {
     owner = "gitlab-org";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ig9ywRoOcC/aohEETfJcsfpt7a/KYQWZHRlZPipJtgM=";
+    hash = "sha256-ITOJFCUxfstoZGp+9v38ZlsrtLUHep0xPbNl0hmnagM=";
   };
 
-  vendorHash = "sha256-ytUdDONslF/rI276VStE0SpOS7goEvKSE5GNDMhF98s=";
+  vendorHash = "sha256-efL4BESrsDWz9vBEb0xV15aMOlIdYiYKQ+stEfVPCAw=";
 
   ldflags = [
     "-s"
@@ -32,6 +32,8 @@ buildGo127Module (finalAttrs: {
     "-X main.version=${finalAttrs.version}"
     "-X main.commit=${finalAttrs.src.rev}"
   ];
+
+  __darwinAllowLocalNetworking = true;
 
   nativeBuildInputs = [
     installShellFiles
