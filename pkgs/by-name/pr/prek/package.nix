@@ -4,6 +4,7 @@
   fetchFromGitHub,
   rustPlatform,
   installShellFiles,
+  installAgentSkills,
   pkg-config,
   aws-lc,
   versionCheckHook,
@@ -26,6 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     installShellFiles
+    installAgentSkills
     pkg-config
   ];
 
