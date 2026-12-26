@@ -7,10 +7,10 @@
 
 stdenv.mkDerivation rec {
   pname = "minissdpd";
-  version = "1.6.0";
+  version = "1.6.1";
 
   src = fetchurl {
-    sha256 = "sha256-9MLepqRy4KXMncotxMH8NrpVOOrPjXk4JSkyUXJVRr0=";
+    sha256 = "sha256-ogQRtZsEnRtcKI9Mf06cTM53/pTOJ/rDmhIimlLBPb0=";
     url = "http://miniupnp.free.fr/files/download.php?file=${pname}-${version}.tar.gz";
     name = "${pname}-${version}.tar.gz";
   };
