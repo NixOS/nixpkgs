@@ -29,6 +29,7 @@ buildGo127Module (finalAttrs: {
 
   strictDeps = true;
   __structuredAttrs = true;
+  __darwinAllowLocalNetworking = true;
 
   vendorHash = "sha256-3o7Lr3RBvEMZg7YwHobma0UhuZZ272s1taFwvxkTNGc=";
 
@@ -116,8 +117,6 @@ buildGo127Module (finalAttrs: {
       tebriel
       RossSmyth
     ];
-    # Broken on Darwin: sandbox-exec: pattern serialization length exceeds maximum (NixOS/nix#4119)
-    broken = stdenv.hostPlatform.isDarwin;
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "navidrome" finalAttrs.version;
   };
 })
