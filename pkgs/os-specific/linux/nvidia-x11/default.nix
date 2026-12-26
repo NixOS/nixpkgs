@@ -123,14 +123,36 @@ rec {
   # adding to the `nvidia_x11_legacy*` entries.
 
   # LTSB supported until Aug 2028
-  legacy_580 = generic {
-    version = "580.196.11";
-    sha256_64bit = "sha256-/8mehS0xzA0B0kajU3TI/xgDW0rbMo6tTNBu+HjaxX4=";
-    sha256_aarch64 = "sha256-OEmotMtzovJ/jjGL6z+Dm9ClpbVqyS89yykymgvGzAQ=";
-    openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
-    settingsSha256 = "sha256-ofNYUxXGOtC5F1X1C04pd/3JFV931ovWDatkiId9nzA=";
-    persistencedSha256 = "sha256-cb0YHUtOg7LCXVzfak6j567DW2SN3tTReFMOL/QT7Zc=";
-  };
+  legacy_580 =
+    (generic {
+      version = "580.196.11";
+      sha256_64bit = "sha256-/8mehS0xzA0B0kajU3TI/xgDW0rbMo6tTNBu+HjaxX4=";
+      sha256_aarch64 = "sha256-OEmotMtzovJ/jjGL6z+Dm9ClpbVqyS89yykymgvGzAQ=";
+      openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
+      settingsSha256 = "sha256-ofNYUxXGOtC5F1X1C04pd/3JFV931ovWDatkiId9nzA=";
+      persistencedSha256 = "sha256-cb0YHUtOg7LCXVzfak6j567DW2SN3tTReFMOL/QT7Zc=";
+    }).overrideAttrs
+      (
+        old:
+        let
+          # https://github.com/NVIDIA/open-gpu-kernel-modules/commits/580-linux-compat/
+          version = "580.196.11.v01";
+          rev = "f35bc0d0db2bcde87116902f0fe136a095c4df46";
+          hash = "sha256-HpGabVJbFQ/HQbjfKJSlHn2ClV7YeX68u6H+SbJB0T4=";
+        in
+        {
+          passthru = old.passthru // {
+            open = old.passthru.open.overrideAttrs {
+              version = "${version}-${kernel.version}";
+              src = fetchFromGitHub {
+                owner = "NVIDIA";
+                repo = "open-gpu-kernel-modules";
+                inherit rev hash;
+              };
+            };
+          };
+        }
+      );
 
   # Last one without the bug reported here:
   # https://bbs.archlinux.org/viewtopic.php?pid=2155426#p2155426
