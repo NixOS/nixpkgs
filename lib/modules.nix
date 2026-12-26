@@ -1542,11 +1542,19 @@ let
     cfg:
     if cfg ? _type then
       if cfg._type == "if" then
-        pushDownContent (_: mkIf cfg.condition) cfg.content
+        pushDownContent (_: content: {
+          _type = "if";
+          inherit (cfg) condition;
+          inherit content;
+        }) cfg.content
       else if cfg._type == "merge" then
         concatMap pushDownProperties cfg.contents
       else if cfg._type == "override" then
-        pushDownContent (_: mkOverride cfg.priority) cfg.content
+        pushDownContent (_: content: {
+          _type = "override";
+          inherit (cfg) priority;
+          inherit content;
+        }) cfg.content
       # FIXME: handle mkOrder?
       else
         [ cfg ]
@@ -2157,29 +2165,47 @@ let
     from: to: mergeFn:
     { config, options, ... }:
     {
-      options = foldl' recursiveUpdate { } (
-        map (
-          path:
-          setAttrByPath path (mkOption {
-            visible = false;
-            # To use the value in mergeFn without triggering errors
-            default = "_mkMergedOptionModule";
-          })
-        ) from
-      );
+      options =
+        let
+          mergeOpts =
+            sets:
+            if length sets == 1 then
+              head sets
+            else if (head sets) ? _type then
+              last sets
+            else
+              zipAttrsWith (_: mergeOpts) sets;
+        in
+        if from == [ ] then
+          { }
+        else
+          mergeOpts (
+            map (
+              path:
+              setAttrByPath path (mkOption {
+                visible = false;
+                # To use the value in mergeFn without triggering errors
+                default = "_mkMergedOptionModule";
+              })
+            ) from
+          );
 
       config = {
-        warnings = filter (x: x != "") (
-          map (
-            f:
+        warnings = concatMap (
+          f:
+          let
+            val = getAttrFromPath f config;
+          in
+          if val != "_mkMergedOptionModule" then
             let
-              val = getAttrFromPath f config;
               opt = getAttrFromPath f options;
             in
-            optionalString (val != "_mkMergedOptionModule")
+            [
               "The option `${showOption f}' defined in ${showFiles opt.files} has been changed to `${showOption to}' that has a different type. Please read `${showOption to}' documentation and update your configuration accordingly."
-          ) from
-        );
+            ]
+          else
+            [ ]
+        ) from;
       }
       // setAttrByPath to (
         mkMerge (
