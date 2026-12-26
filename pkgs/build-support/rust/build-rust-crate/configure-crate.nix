@@ -149,6 +149,9 @@ in
   export CARGO_CFG_TARGET_FAMILY="unix"
   export CARGO_CFG_UNIX=1
   export CARGO_CFG_TARGET_ENV=${stdenv.hostPlatform.rust.platform.env}
+  ${lib.optionalString (stdenv.hostPlatform.rust.platform.target-has-atomic != [ ]) ''
+    export CARGO_CFG_TARGET_HAS_ATOMIC=${lib.concatStringsSep "," stdenv.hostPlatform.rust.platform.target-has-atomic}
+  ''}
   export CARGO_CFG_TARGET_ENDIAN=${
     if stdenv.hostPlatform.parsed.cpu.significantByte.name == "littleEndian" then "little" else "big"
   }
