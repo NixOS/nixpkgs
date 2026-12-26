@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation {
   pname = "projectm-sdl-cpp";
-  version = "0-unstable-2026-01-20";
+  version = "2.0.0-pre1-unstable-2026-12-15";
 
   src = fetchFromGitHub {
     owner = "projectM-visualizer";
     repo = "frontend-sdl-cpp";
-    rev = "7a07229428c51378f43843cf160bcddc21ef70ff";
-    hash = "sha256-hz1Au5Gn10Yi5f7d7UiQOHTCU00Ze5UoQ40jirg54Pc=";
+    rev = "90f8fb0456c2c42c2424e43cade2c19173a802f4";
+    hash = "sha256-xKMD1/reWna6Txs+DmgCDshwmTXud8FKcqUp2q4V8x8=";
     fetchSubmodules = true;
   };
 
