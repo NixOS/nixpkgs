@@ -44,6 +44,14 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ libunistring ] ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
   depsBuildBuild = [ buildPackages.stdenv.cc ];
 
+  # Omit postPatch elsewhere to avoid rebuilding the Linux bootstrap.
+  # Point Libtool at the target's dynamic linker and create libidn2.so for LLD.
+  ${if stdenv.hostPlatform.isOpenBSD && !stdenv.hostPlatform.isStatic then "postPatch" else null} = ''
+    substituteInPlace configure \
+      --replace-fail /usr/libexec/ld.so ${stdenv.cc.bintools.dynamicLinker} \
+      --replace-fail '$versuffix $libname$shared_ext$versuffix' '$versuffix $libname$shared_ext'
+  '';
+
   __structuredAttrs = true;
 
   meta = {
