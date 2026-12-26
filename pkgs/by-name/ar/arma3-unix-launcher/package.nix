@@ -52,7 +52,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = if buildDayZLauncher then "dayz-linux-launcher" else "arma3-unix-launcher";
-  version = "461";
+  version = "468";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "muttleyxd";
     repo = "arma3-unix-launcher";
     tag = "commit-${finalAttrs.version}";
-    hash = "sha256-UUkB/AVSOUVd78n/jAk6txQV0RsM5v6VMF9pGK1T5BQ=";
+    hash = "sha256-5Z7eViba3vvu6DKKEDoMm3kKvfwXfTFLdE1gK6J64ts=";
   };
 
   patches = [
