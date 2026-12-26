@@ -74,7 +74,7 @@ in
   ghc-platform = null;
 
   # Become core packages in GHC >= 9.12
-  file-io = doDistribute self.file-io_0_2_0;
+  file-io = doDistribute self.file-io_0_2_1;
   haddock-api = markBroken self.haddock-api_2_29_1; # no compatible release available
   haddock-library = doJailbreak (doDistribute self.haddock-library_1_11_0);
 
@@ -127,16 +127,19 @@ in
       in
       lib.mapAttrs (_: pkg: doDistribute (pkg.overrideScope hls_overlay)) {
         apply-refact = addBuildDepend self.data-default-class super.apply-refact;
-        floskell = doJailbreak super.floskell;
+        floskell = unmarkBroken (doJailbreak super.floskell);
         fourmolu = dontCheck (doJailbreak self.fourmolu_0_15_0_0);
         ghcide = super.ghcide;
-        haskell-language-server = addBuildDepends [
-          self.retrie
-          self.floskell
-          self.markdown-unlit
-          self.stan
-          self.trial
-        ] super.haskell-language-server;
+        haskell-language-server = lib.pipe super.haskell-language-server [
+          (addBuildDepends [
+            self.retrie
+            self.floskell
+            self.markdown-unlit
+            self.stan
+            self.trial
+          ])
+          (addBuildTool self.buildHaskellPackages.markdown-unlit)
+        ];
         hls-plugin-api = super.hls-plugin-api;
         hlint = self.hlint_3_8;
         lsp-types = super.lsp-types;
