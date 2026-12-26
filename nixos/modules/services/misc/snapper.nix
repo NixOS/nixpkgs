@@ -2,6 +2,7 @@
   config,
   pkgs,
   lib,
+  utils,
   ...
 }:
 let
@@ -48,8 +49,9 @@ let
       type = lib.types.path;
       description = ''
         Path of the subvolume or mount point.
-        This path is a subvolume and has to contain a subvolume named
-        .snapshots.
+        For Btrfs, NixOS creates the `.snapshots` subvolume if it is
+        missing. Existing subvolumes retain their permissions and ACLs.
+        An ordinary directory named `.snapshots` cannot be used.
         See also man:snapper(8) section PERMISSIONS.
       '';
     };
@@ -249,6 +251,9 @@ in
         "man:snapper(8)"
         "man:snapper-configs(5)"
       ];
+      setupUnits = lib.mapAttrsToList (
+        _: sub: "snapper-setup@${utils.escapeSystemdPath (toString sub.SUBVOLUME)}.service"
+      ) (lib.filterAttrs (_: sub: sub.FSTYPE == "btrfs") cfg.configs);
     in
     {
       environment = {
@@ -276,9 +281,38 @@ in
 
       services.dbus.packages = [ pkgs.snapper ];
 
+      systemd.targets.multi-user.wants = setupUnits;
+
+      # tmpfiles would create a regular directory even on Btrfs if / is on tmpfs or ext4.
+      systemd.services."snapper-setup@" = lib.mkIf (setupUnits != [ ]) {
+        description = "Prepare the Snapper snapshot subvolume for %f";
+        before = [ "snapperd.service" ];
+        unitConfig.RequiresMountsFor = "%f/.snapshots";
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          WorkingDirectory = "%f";
+          UMask = "0027";
+        };
+        path = [ pkgs.btrfs-progs ];
+        script = ''
+          btrfs subvolume show . >/dev/null
+          if [[ -L .snapshots ]]; then
+            echo "Refusing to follow symlink $PWD/.snapshots" >&2
+            exit 1
+          elif [[ -e .snapshots ]]; then
+            btrfs subvolume show .snapshots >/dev/null
+          else
+            btrfs subvolume create .snapshots
+          fi
+        '';
+      };
+
       systemd.services.snapperd = {
         description = "DBus interface for snapper";
         inherit documentation;
+        # With Requires=, one failed mount would block snapperd for all configurations.
+        wants = setupUnits;
         serviceConfig = {
           Type = "dbus";
           BusName = "org.opensuse.Snapper";
