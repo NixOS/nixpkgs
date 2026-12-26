@@ -33,6 +33,9 @@ assert (enableCrypt -> (libxcrypt != null));
 
 let
   crossCompiling = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+  crossBSD =
+    crossCompiling
+    && (stdenv.hostPlatform.isFreeBSD || stdenv.hostPlatform.isNetBSD || stdenv.hostPlatform.isOpenBSD);
   commonPatches = [
     # Do not look in /usr etc. for dependencies.
     ./no-sys-dirs.patch
@@ -153,6 +156,10 @@ stdenv.mkDerivation (
               --replace "/bin/pwd" "$(type -P pwd)"
           ''
       )
+      + lib.optionalString crossBSD ''
+        # https://github.com/arsv/perl-cross/pull/184
+        cp ${./bsd.hints} cnf/hints/${stdenv.hostPlatform.parsed.kernel.name}
+      ''
       + replaceVendoredPerlDistributions
       + ''
         # Perl's build system uses the src variable, and its value may end up in
@@ -172,8 +179,6 @@ stdenv.mkDerivation (
             "-Dlibpth=\"\""
             "-Dglibpth=\"\""
             "-Ddefault_inc_excludes_dot"
-            # https://github.com/arsv/perl-cross/issues/158
-            "-Dd_gnulibc=define"
           ]
         else
           (
@@ -215,6 +220,20 @@ stdenv.mkDerivation (
       ++ lib.optionals (!enableCrypt) [
         "-A"
         "clear:d_crypt_r"
+      ]
+      # https://github.com/arsv/perl-cross/pull/184
+      ++ lib.optionals crossBSD [
+        "-Dosname=${stdenv.hostPlatform.parsed.kernel.name}"
+        "-Dd_clock_nanosleep=${if stdenv.hostPlatform.isOpenBSD then "undef" else "define"}"
+      ]
+      ++ lib.optionals (crossCompiling && stdenv.hostPlatform.isMusl) [
+        # musl separates mixed locale categories with semicolons.
+        # https://github.com/arsv/perl-cross/pull/183
+        "-Ud_perl_lc_all_uses_name_value_pairs"
+        "-Dd_perl_lc_all_separator"
+        ''-Dperl_lc_all_separator=";"''
+        "-Dd_perl_lc_all_category_positions_init"
+        "-Dperl_lc_all_category_positions_init={0,1,2,3,4,5}"
       ]
       ++ lib.optionals (stdenv.hostPlatform.isFreeBSD && crossCompiling && enableCrypt) [
         # https://github.com/Perl/perl5/issues/22295
@@ -401,6 +420,12 @@ stdenv.mkDerivation (
       ./cross-fdopendir.patch
 
       ./perl-cross-1.6.4--5.42.3.patch
+
+      # https://github.com/arsv/perl-cross/pull/182
+      ./perl-cross-static.patch
+
+      # https://github.com/arsv/perl-cross/pull/185
+      ./perl-cross-osname.patch
     ];
 
     depsBuildBuild = [

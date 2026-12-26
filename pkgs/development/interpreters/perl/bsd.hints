@@ -1,0 +1,14 @@
+d_nanosleep='define'
+d_clock_gettime='define'
+d_clock_getres='define'
+d_clock='define'
+
+libswanted='m crypt pthread'
+st_ino_size=8
+
+# setlocale(LC_ALL, NULL) returns mixed locales in category order.
+d_perl_lc_all_uses_name_value_pairs='undef'
+d_perl_lc_all_category_positions_init='define'
+d_perl_lc_all_separator='define'
+perl_lc_all_separator='"/"'
+perl_lc_all_category_positions_init='{ LC_COLLATE, LC_CTYPE, LC_MONETARY, LC_NUMERIC, LC_TIME, LC_MESSAGES }'
