@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "urwidtrees";
-  version = "1.0.4";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pazz";
     repo = "urwidtrees";
     tag = version;
-    hash = "sha256-MQy2b0Q3gTbY8lmmt39Z1Nix0UpQtj+14T/zE1F/YJ4=";
+    hash = "sha256-wpExbu3kRUarmUTPBJE9QgTePfOw4L7lwQfWMnDI3CU=";
   };
 
   nativeBuildInputs = [ setuptools ];
