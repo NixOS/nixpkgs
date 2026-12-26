@@ -113,9 +113,9 @@ index 2815b8baf4c..c2637f8e01f 100644
 +    addFlagsFromNixCC(invocationArgStrs, "libcxx-cxxflags");
 +  }
 +
-   if (LangOpts.EnableCXXInterop) {
-     if (auto path = getCxxShimModuleMapPath(searchPathOpts, LangOpts, triple)) {
-       invocationArgStrs.push_back((Twine("-fmodule-map-file=") + *path).str());
+   // With an immutable file system (e.g. clang include-tree), module maps are
+   // already captured by the dependency scanner and command-line module map
+   // files are dropped, so don't add the shim module map.
 diff --git a/lib/ClangImporter/ClangIncludePaths.cpp b/lib/ClangImporter/ClangIncludePaths.cpp
 index 5bc725811f7..48f8ee2712b 100644
 --- a/lib/ClangImporter/ClangIncludePaths.cpp
