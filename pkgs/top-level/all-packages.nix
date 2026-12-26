@@ -8400,17 +8400,6 @@ with pkgs;
     versionSuffix = "esr";
   };
 
-  inherit
-    ({
-      timeshift-unwrapped = callPackage ../applications/backup/timeshift/unwrapped.nix { };
-      timeshift = callPackage ../applications/backup/timeshift { grubPackage = grub2; };
-      timeshift-minimal = callPackage ../applications/backup/timeshift/minimal.nix { };
-    })
-    timeshift-unwrapped
-    timeshift
-    timeshift-minimal
-    ;
-
   tlp = callPackage ../tools/misc/tlp { };
 
   trustedqsl = tqsl; # Alias added 2019-02-10
