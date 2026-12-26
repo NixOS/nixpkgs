@@ -6,17 +6,17 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "pest";
-  version = "3.8.7";
+  version = "5.4.0";
 
   src = fetchFromGitHub {
     owner = "pestphp";
     repo = "pest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y0FkZhxORkEm1tDTD6ktGr6VvimriPYF+1poGtsly38=";
+    hash = "sha256-uh7xaqA7pNCJQnILSADRI6nLSbB2QdPBwD5tm0mJZ9M=";
   };
 
   composerLock = ./composer.lock;
-  vendorHash = "sha256-0fllmZWw5YaHkwnPv6xV/W35oN852j3oyFp5DOIW2So=";
+  vendorHash = "sha256-CLcRxkbIotCBGx0vVaSE/eYaVlg1xiXFSnPGvyrRTYM=";
 
   meta = {
     changelog = "https://github.com/pestphp/pest/releases/tag/v${finalAttrs.version}";
