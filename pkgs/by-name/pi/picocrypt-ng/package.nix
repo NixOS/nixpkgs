@@ -16,19 +16,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "picocrypt-ng";
-  version = "2.18";
+  version = "3.0";
 
   src = fetchFromGitHub {
     owner = "Picocrypt-NG";
     repo = "Picocrypt-NG";
-    # Rewritten git history many times
-    rev = "3261587f8b10471a6ed3c5ad132ada0f7c06e4cf";
-    hash = "sha256-wjoYh6XWV4lJpSr9GQwPnlKGkbFH0YJOp1xVZJb5uOY=";
+    tag = finalAttrs.version;
+    hash = "sha256-6h8T4BURZFDnuXA0CYju33tffJIz5bu54A/aeQTBpmQ=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src";
 
-  vendorHash = "sha256-pbldRarOQ44bE4FPUSHvk2Qk4WQ0zKU0Hd75E717mLI=";
+  vendorHash = "sha256-mApTG0o2KlS00PPHnmnuwA134T+C8n6twxz5ujcRKTY=";
 
   ldflags = [
     "-s"
@@ -51,15 +50,8 @@ buildGoModule (finalAttrs: {
     writableTmpDirAsHomeHook
   ];
 
-  # git ls-files doesn't work as source is not a git repo
-  checkFlags =
-    let
-      skippedTests = [
-        "TestOldVersionLiteralsAreAllowlisted"
-        "TestLinuxAppIdentityContract"
-      ];
-    in
-    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+  # Most tests rely on meminfo inside the sandbox which isn't available
+  doCheck = false;
 
   env.CGO_ENABLED = 1;
 
