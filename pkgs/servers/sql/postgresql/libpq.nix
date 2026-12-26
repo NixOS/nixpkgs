@@ -123,6 +123,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--without-icu"
     "--without-perl"
     "--without-readline"
+    # Configure needs a little help to find `nm` when cross-compiling.
+    "NM=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}nm"
   ]
   ++ lib.optionals curlSupport [ "--with-libcurl" ]
   ++ lib.optionals gssSupport [ "--with-gssapi" ]
