@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildGoModule,
   fetchFromGitHub,
   gnumake,
@@ -20,6 +19,8 @@ buildGoModule (finalAttrs: {
   version = "0.2";
 
   __structuredAttrs = true;
+
+  __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "digitalautonomy";
@@ -61,6 +62,14 @@ buildGoModule (finalAttrs: {
     runHook postBuild
   '';
 
+  preCheck = ''
+    substituteInPlace hosting/{certificate,servers,service}_test.go \
+      --replace-fail /tmp/wahay "$TMPDIR/wahay"
+    # Matches upstream regex: `^mkdir [/\\]tmp[/\\]wahay[/\\]...`
+    substituteInPlace hosting/service_test.go \
+      --replace-fail '[/\\]tmp[/\\]wahay' "$TMPDIR/wahay"
+  '';
+
   checkPhase = ''
     runHook preCheck
     make test
@@ -90,7 +99,6 @@ buildGoModule (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Decentralized encrypted conference call application";
     homepage = "https://wahay.org/";
     license = lib.licenses.gpl3Plus;

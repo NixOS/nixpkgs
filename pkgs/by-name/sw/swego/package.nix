@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildGoModule,
   fetchFromGitHub,
 }:
@@ -37,9 +36,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/nodauf/Swego/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [ fab ];
-    # darwin crashes with:
-    # src/controllers/parsingArgs.go:130:4: undefined: PrintEmbeddedFiles
-    broken = stdenv.hostPlatform.isDarwin;
     mainProgram = "swego";
   };
 })
