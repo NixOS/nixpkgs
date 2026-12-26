@@ -4412,6 +4412,12 @@
     github = "brendanreis";
     githubId = 10686906;
   };
+  brenoslivio = {
+    name = "Breno Livio Silva de Almeida";
+    email = "breno@breno.science";
+    github = "brenoslivio";
+    githubId = 26483295;
+  };
   bretek = {
     email = "josephmadden999@gmail.com";
     github = "bretek";
