@@ -73,12 +73,12 @@ stdenv'.mkDerivation (finalAttrs: {
   propagatedBuildInputs = [
     findXMLCatalogs
   ]
-  ++
-    lib.optionals
-      (stdenv.hostPlatform.isDarwin || stdenv.hostPlatform.isMinGW || stdenv.hostPlatform.isCygwin)
-      [
-        libiconv
-      ]
+  ++ lib.optional (
+    stdenv.hostPlatform.isDarwin
+    || stdenv.hostPlatform.isMinGW
+    || stdenv.hostPlatform.isCygwin
+    || stdenv.hostPlatform.isOpenBSD
+  ) libiconv
   ++ lib.optionals icuSupport [
     icu
   ];
