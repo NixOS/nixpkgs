@@ -32,10 +32,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-kjxjX2ehznyFBt5GwDX+9iRBV41jekySs5Z4gRh6TXY=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.11.0,<0.13.0" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [ uv-build ];
 
