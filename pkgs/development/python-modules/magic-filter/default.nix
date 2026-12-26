@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "magic-filter";
-  version = "1.0.12";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aiogram";
     repo = "magic-filter";
     tag = "v${version}";
-    hash = "sha256-MSYIZ/bzngRu6mG3EGblUotSCA+6bi+l3EymFA8NRZA=";
+    hash = "sha256-frlIH8BM8tDaM/aygVsMfxdtogX+bUC+M2hn8Ew0BQA=";
   };
 
   postPatch = ''
