@@ -81,6 +81,13 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/a10192e7c3237a707e9bb712a566e2f14415dddd.patch";
       hash = "sha256-vtloUZrdtQ9L56KhNy7m3praW9KmeMmwVGM+rX5EmUw=";
     })
+    # Avoid resetting the server when its first client fails authorization.
+    # https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/2381
+    (fetchpatch {
+      name = "avoid-reset-after-rejecting-first-client.patch";
+      url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/635a1ab6ebab6afe45c38dd89de87f36c7cc7f6b.patch";
+      hash = "sha256-sQDwd0ZVOCl51bacfnoEMxCClkc7iQtE//Rp6jk2/7E=";
+    })
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     ./darwin/bundle_main.patch
