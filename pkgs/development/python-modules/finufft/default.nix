@@ -44,6 +44,9 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "finufft" ];
 
+  # Pure ctypes wrapper installed without .dist-info metadata
+  dontCheckPythonMetadata = true;
+
   nativeCheckInputs = [
     pytestCheckHook
   ];
