@@ -13,13 +13,13 @@
 
 buildPythonPackage rec {
   pname = "pkg-about";
-  version = "2.4.4";
+  version = "2.5.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "pkg_about";
     inherit version;
-    hash = "sha256-tURSRw79LnIOWij+JzDLLjKNPts9gcXdN4tQ9u/gbuQ=";
+    hash = "sha256-fAIeOGKHbqeGJLu+cW4oCIBPDgpJy5lXC3D4Kbw7Ia0=";
   };
 
   # Unnecessarily requires the newest versions available for these
