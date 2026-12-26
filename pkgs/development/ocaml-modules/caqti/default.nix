@@ -49,10 +49,7 @@ buildDunePackage (finalAttrs: {
 
   meta = {
     description = "Unified interface to relational database libraries";
-    license = with lib.licenses; [
-      lgpl3Plus
-      ocamlLgplLinkingException
-    ];
+    license = with lib.licenses; WITH lgpl3Plus lgpl3LinkingException;
     maintainers = with lib.maintainers; [ bcc32 ];
     homepage = "https://github.com/paurkedal/ocaml-caqti";
   };
