@@ -29,7 +29,12 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
   ];
 
-  buildInputs = [ python3 ];
+  buildInputs = [
+    python3
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    python3.pkgs.systemd-python # needed to use a socket passed by systemd
+  ];
 
   installPhase = ''
     install -Dm0555 src/wsdd.py $out/bin/wsdd
