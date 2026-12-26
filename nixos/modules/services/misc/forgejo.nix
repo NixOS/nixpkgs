@@ -3,6 +3,7 @@
   lib,
   options,
   pkgs,
+  utils,
   ...
 }:
 
@@ -284,6 +285,16 @@ in
           default = null;
           description = "Filename to be used for the dump. If `null` a default name is chosen by forgejo.";
           example = "forgejo-dump";
+        };
+
+        extraArgs = mkOption {
+          type = types.listOf types.str;
+          default = [ ];
+          example = [
+            "--skip-lfs-data"
+            "--skip-attachment-data"
+          ];
+          description = "Extra arguments passed to {command}`forgejo dump`.";
         };
 
         age = mkOption {
@@ -826,7 +837,8 @@ in
         User = cfg.user;
         ExecStart =
           "${exe} dump --type ${cfg.dump.type}"
-          + optionalString (cfg.dump.file != null) " --file ${cfg.dump.file}";
+          + optionalString (cfg.dump.file != null) " --file ${cfg.dump.file}"
+          + optionalString (cfg.dump.extraArgs != [ ]) " ${utils.escapeSystemdExecArgs cfg.dump.extraArgs}";
         WorkingDirectory = cfg.dump.backupDir;
       };
     };
