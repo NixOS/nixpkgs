@@ -9,11 +9,11 @@
 
 callPackage ../nginx/generic.nix args rec {
   pname = "angie";
-  version = "1.12.6";
+  version = "1.12.7";
 
   src = fetchurl {
     url = "https://download.angie.software/files/angie-${version}.tar.gz";
-    hash = "sha256-blh1qeQlEZ8mSZh27BARX9hNLmMvQh4pnbAULDHWsV4=";
+    hash = "sha256-XEJr2pfSBqqYqUofrhANTnjxMqlnVxkibIRlHRY/PqM=";
   };
 
   configureFlags = lib.optionals withAcme [
