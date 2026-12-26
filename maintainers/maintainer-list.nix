@@ -8676,6 +8676,12 @@
     githubId = 5300871;
     name = "Leon Kowarschick";
   };
+  EllieBytes = {
+    email = "jellie7118@proton.me";
+    github = "EllieBytes";
+    githubId = 249377069;
+    name = "Ellie Johnston";
+  };
   elliot = {
     email = "hack00mind@gmail.com";
     github = "Eliot00";
