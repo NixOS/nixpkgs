@@ -296,8 +296,6 @@ self: super: with self; {
 
   aiodocker = callPackage ../development/python-modules/aiodocker { };
 
-  aiodukeenergy = callPackage ../development/python-modules/aiodukeenergy { };
-
   aioeafm = callPackage ../development/python-modules/aioeafm { };
 
   aioeagle = callPackage ../development/python-modules/aioeagle { };
@@ -384,8 +382,6 @@ self: super: with self; {
 
   aiohttp-retry = callPackage ../development/python-modules/aiohttp-retry { };
 
-  aiohttp-session = callPackage ../development/python-modules/aiohttp-session { };
-
   aiohttp-socks = callPackage ../development/python-modules/aiohttp-socks { };
 
   aiohttp-sse = callPackage ../development/python-modules/aiohttp-sse { };
@@ -397,8 +393,6 @@ self: super: with self; {
   aiohttp-swagger = callPackage ../development/python-modules/aiohttp-swagger { };
 
   aiohttp-utils = callPackage ../development/python-modules/aiohttp-utils { };
-
-  aiohttp-wsgi = callPackage ../development/python-modules/aiohttp-wsgi { };
 
   aiohue = callPackage ../development/python-modules/aiohue { };
 
@@ -440,12 +434,6 @@ self: super: with self; {
 
   aiolifx = callPackage ../development/python-modules/aiolifx { };
 
-  aiolifx-connection = callPackage ../development/python-modules/aiolifx-connection { };
-
-  aiolifx-effects = callPackage ../development/python-modules/aiolifx-effects { };
-
-  aiolifx-themes = callPackage ../development/python-modules/aiolifx-themes { };
-
   aiolimiter = callPackage ../development/python-modules/aiolimiter { };
 
   aiolookin = callPackage ../development/python-modules/aiolookin { };
@@ -472,8 +460,6 @@ self: super: with self; {
 
   aiomysql = callPackage ../development/python-modules/aiomysql { };
 
-  aionanoleaf = callPackage ../development/python-modules/aionanoleaf { };
-
   aionanoleaf2 = callPackage ../development/python-modules/aionanoleaf2 { };
 
   aionatureremo = callPackage ../development/python-modules/aionatureremo { };
@@ -483,8 +469,6 @@ self: super: with self; {
   aiontfy = callPackage ../development/python-modules/aiontfy { };
 
   aionut = callPackage ../development/python-modules/aionut { };
-
-  aiooncue = callPackage ../development/python-modules/aiooncue { };
 
   aioonkyo = callPackage ../development/python-modules/aioonkyo { };
 
@@ -520,11 +504,7 @@ self: super: with self; {
 
   aiopvapi = callPackage ../development/python-modules/aiopvapi { };
 
-  aiopvpc = callPackage ../development/python-modules/aiopvpc { };
-
   aiopyarr = callPackage ../development/python-modules/aiopyarr { };
-
-  aiopylgtv = callPackage ../development/python-modules/aiopylgtv { };
 
   aioqsw = callPackage ../development/python-modules/aioqsw { };
 
@@ -695,8 +675,6 @@ self: super: with self; {
   ajsonrpc = callPackage ../development/python-modules/ajsonrpc { };
 
   alabaster = callPackage ../development/python-modules/alabaster { };
-
-  aladdin-connect = callPackage ../development/python-modules/aladdin-connect { };
 
   alarmdecoder = callPackage ../development/python-modules/alarmdecoder { };
 
@@ -1235,8 +1213,6 @@ self: super: with self; {
 
   apache-tvm-ffi = callPackage ../development/python-modules/apache-tvm-ffi { };
 
-  apcaccess = callPackage ../development/python-modules/apcaccess { };
-
   apex = callPackage ../development/python-modules/apex { };
 
   apeye = callPackage ../development/python-modules/apeye { };
@@ -1470,8 +1446,6 @@ self: super: with self; {
   ast-grep-py = callPackage ../development/python-modules/ast-grep-py { };
 
   ast-serialize = callPackage ../development/python-modules/ast-serialize { };
-
-  asterisk-mbox = callPackage ../development/python-modules/asterisk-mbox { };
 
   asteroid-filterbanks = callPackage ../development/python-modules/asteroid-filterbanks { };
 
@@ -2325,8 +2299,6 @@ self: super: with self; {
 
   bdffont = callPackage ../development/python-modules/bdffont { };
 
-  beacontools = callPackage ../development/python-modules/beacontools { };
-
   beaker = callPackage ../development/python-modules/beaker { };
 
   beancount = callPackage ../development/python-modules/beancount { };
@@ -2637,10 +2609,6 @@ self: super: with self; {
 
   blurhash-python = callPackage ../development/python-modules/blurhash-python { };
 
-  bme280spi = callPackage ../development/python-modules/bme280spi { };
-
-  bme680 = callPackage ../development/python-modules/bme680 { };
-
   bnnumerizer = callPackage ../development/python-modules/bnnumerizer { };
 
   bnunicodenormalizer = callPackage ../development/python-modules/bnunicodenormalizer { };
@@ -2658,8 +2626,6 @@ self: super: with self; {
   boltons = callPackage ../development/python-modules/boltons { };
 
   boltztrap2 = callPackage ../development/python-modules/boltztrap2 { };
-
-  bond-api = callPackage ../development/python-modules/bond-api { };
 
   bond-async = callPackage ../development/python-modules/bond-async { };
 
@@ -2740,8 +2706,6 @@ self: super: with self; {
 
   bravado-core = callPackage ../development/python-modules/bravado-core { };
 
-  bravia-tv = callPackage ../development/python-modules/bravia-tv { };
-
   brax = callPackage ../development/python-modules/brax { };
 
   breathe = callPackage ../development/python-modules/breathe { };
@@ -2794,8 +2758,6 @@ self: super: with self; {
 
   bt-decode = callPackage ../development/python-modules/bt-decode { };
 
-  bt-proximity = callPackage ../development/python-modules/bt-proximity { };
-
   btchip-python = callPackage ../development/python-modules/btchip-python { };
 
   btest = callPackage ../development/python-modules/btest { };
@@ -2803,8 +2765,6 @@ self: super: with self; {
   bthome-ble = callPackage ../development/python-modules/bthome-ble { };
 
   bthomehub5-devicelist = callPackage ../development/python-modules/bthomehub5-devicelist { };
-
-  btlewrap = callPackage ../development/python-modules/btlewrap { };
 
   btrees = callPackage ../development/python-modules/btrees { };
 
@@ -3212,8 +3172,6 @@ self: super: with self; {
 
   cinemagoer = callPackage ../development/python-modules/cinemagoer { };
 
-  circuit-webhook = callPackage ../development/python-modules/circuit-webhook { };
-
   circuitbreaker = callPackage ../development/python-modules/circuitbreaker { };
 
   circus = callPackage ../development/python-modules/circus { };
@@ -3297,8 +3255,6 @@ self: super: with self; {
   click-completion = callPackage ../development/python-modules/click-completion { };
 
   click-configfile = callPackage ../development/python-modules/click-configfile { };
-
-  click-datetime = callPackage ../development/python-modules/click-datetime { };
 
   click-default-group = callPackage ../development/python-modules/click-default-group { };
 
@@ -3432,8 +3388,6 @@ self: super: with self; {
   cmudict = callPackage ../development/python-modules/cmudict { };
 
   cnvkit = callPackage ../development/python-modules/cnvkit { };
-
-  co2signal = callPackage ../development/python-modules/co2signal { };
 
   coal = callPackage ../development/python-modules/coal { inherit (pkgs) coal; };
 
@@ -3913,13 +3867,7 @@ self: super: with self; {
 
   crowdstrike-falconpy = callPackage ../development/python-modules/crowdstrike-falconpy { };
 
-  crownstone-cloud = callPackage ../development/python-modules/crownstone-cloud { };
-
   crownstone-core = callPackage ../development/python-modules/crownstone-core { };
-
-  crownstone-sse = callPackage ../development/python-modules/crownstone-sse { };
-
-  crownstone-uart = callPackage ../development/python-modules/crownstone-uart { };
 
   crypt4gh = callPackage ../development/python-modules/crypt4gh { };
 
@@ -5759,8 +5707,6 @@ self: super: with self; {
 
   envoy-data-plane = callPackage ../development/python-modules/envoy-data-plane { };
 
-  envoy-reader = callPackage ../development/python-modules/envoy-reader { };
-
   envoy-utils = callPackage ../development/python-modules/envoy-utils { };
 
   envs = callPackage ../development/python-modules/envs { };
@@ -6235,8 +6181,6 @@ self: super: with self; {
 
   fhirpy = callPackage ../development/python-modules/fhirpy { };
 
-  fiblary3-fork = callPackage ../development/python-modules/fiblary3-fork { };
-
   fica = callPackage ../development/python-modules/fica { };
 
   fickling = callPackage ../development/python-modules/fickling { };
@@ -6317,8 +6261,6 @@ self: super: with self; {
 
   fireflyalgorithm = callPackage ../development/python-modules/fireflyalgorithm { };
 
-  firetv = callPackage ../development/python-modules/firetv { };
-
   fireworks-ai = callPackage ../development/python-modules/fireworks-ai { };
 
   first = callPackage ../development/python-modules/first { };
@@ -6328,10 +6270,6 @@ self: super: with self; {
   fish-audio-sdk = callPackage ../development/python-modules/fish-audio-sdk { };
 
   fissix = callPackage ../development/python-modules/fissix { };
-
-  fitbit = callPackage ../development/python-modules/fitbit { };
-
-  fitbit-web-api = callPackage ../development/python-modules/fitbit-web-api { };
 
   fitdecode = callPackage ../development/python-modules/fitdecode { };
 
@@ -6827,8 +6765,6 @@ self: super: with self; {
 
   garminconnect = callPackage ../development/python-modules/garminconnect { };
 
-  garminconnect-aio = callPackage ../development/python-modules/garminconnect-aio { };
-
   gassist-text = callPackage ../development/python-modules/gassist-text { };
 
   gast = callPackage ../development/python-modules/gast { };
@@ -6958,8 +6894,6 @@ self: super: with self; {
   geoip2 = callPackage ../development/python-modules/geoip2 { };
 
   geojson = callPackage ../development/python-modules/geojson { };
-
-  geojson-client = callPackage ../development/python-modules/geojson-client { };
 
   geojson-pydantic = callPackage ../development/python-modules/geojson-pydantic { };
 
@@ -7352,8 +7286,6 @@ self: super: with self; {
 
   google-i18n-address = callPackage ../development/python-modules/google-i18n-address { };
 
-  google-maps-routing = callPackage ../development/python-modules/google-maps-routing { };
-
   google-nest-sdm = callPackage ../development/python-modules/google-nest-sdm { };
 
   google-pasta = callPackage ../development/python-modules/google-pasta { };
@@ -7680,8 +7612,6 @@ self: super: with self; {
 
   habiticalib = callPackage ../development/python-modules/habiticalib { };
 
-  habitipy = callPackage ../development/python-modules/habitipy { };
-
   habluetooth = callPackage ../development/python-modules/habluetooth { };
 
   hachoir = callPackage ../development/python-modules/hachoir { };
@@ -7849,8 +7779,6 @@ self: super: with self; {
 
   here-transit = callPackage ../development/python-modules/here-transit { };
 
-  herepy = callPackage ../development/python-modules/herepy { };
-
   heretic-llm = callPackage ../development/python-modules/heretic-llm { };
 
   hetzner = callPackage ../development/python-modules/hetzner { };
@@ -7960,8 +7888,6 @@ self: super: with self; {
   home-assistant-datasets = callPackage ../development/python-modules/home-assistant-datasets { };
 
   home-connect-async = callPackage ../development/python-modules/home-connect-async { };
-
-  homeconnect = callPackage ../development/python-modules/homeconnect { };
 
   homekit-audio-proxy = callPackage ../development/python-modules/homekit-audio-proxy { };
 
@@ -8337,8 +8263,6 @@ self: super: with self; {
 
   hydra-joblib-launcher = callPackage ../development/python-modules/hydra-joblib-launcher { };
 
-  hydrawiser = callPackage ../development/python-modules/hydrawiser { };
-
   hydrogram = callPackage ../development/python-modules/hydrogram { };
 
   hydropeak-opendata = callPackage ../development/python-modules/hydropeak-opendata { };
@@ -8390,8 +8314,6 @@ self: super: with self; {
   hyrule = callPackage ../development/python-modules/hyrule { };
 
   i2c-tools = callPackage ../development/python-modules/i2c-tools { inherit (pkgs) i2c-tools; };
-
-  i2csense = callPackage ../development/python-modules/i2csense { };
 
   i3-py = callPackage ../development/python-modules/i3-py { };
 
@@ -9973,8 +9895,6 @@ self: super: with self; {
 
   libpulse = callPackage ../development/python-modules/libpulse { };
 
-  libpurecool = callPackage ../development/python-modules/libpurecool { };
-
   libpwquality = lib.pipe pkgs.libpwquality [
     toPythonModule
     (
@@ -10153,8 +10073,6 @@ self: super: with self; {
   lida = callPackage ../development/python-modules/lida { };
 
   lief = (toPythonModule (pkgs.lief.override { python3 = python; })).py;
-
-  life360 = callPackage ../development/python-modules/life360 { };
 
   lifelines = callPackage ../development/python-modules/lifelines { };
 
@@ -10493,8 +10411,6 @@ self: super: with self; {
   lmfit = callPackage ../development/python-modules/lmfit { };
 
   lml = callPackage ../development/python-modules/lml { };
-
-  lmnotify = callPackage ../development/python-modules/lmnotify { };
 
   lmstudio = callPackage ../development/python-modules/lmstudio { };
 
@@ -11080,8 +10996,6 @@ self: super: with self; {
 
   meteoalarmapi = callPackage ../development/python-modules/meteoalarmapi { };
 
-  meteoalertapi = callPackage ../development/python-modules/meteoalertapi { };
-
   meteocalc = callPackage ../development/python-modules/meteocalc { };
 
   meteofrance-api = callPackage ../development/python-modules/meteofrance-api { };
@@ -11205,8 +11119,6 @@ self: super: with self; {
   minio = callPackage ../development/python-modules/minio { };
 
   minisbd = callPackage ../development/python-modules/minisbd { };
-
-  miniupnpc = callPackage ../development/python-modules/miniupnpc { };
 
   mintotp = callPackage ../development/python-modules/mintotp { };
 
@@ -12195,8 +12107,6 @@ self: super: with self; {
 
   nanoid = callPackage ../development/python-modules/nanoid { };
 
-  nanoleaf = callPackage ../development/python-modules/nanoleaf { };
-
   nanomsg = callPackage ../development/python-modules/nanomsg {
     inherit (pkgs) nanomsg;
   };
@@ -12865,8 +12775,6 @@ self: super: with self; {
 
   onigurumacffi = callPackage ../development/python-modules/onigurumacffi { };
 
-  onkyo-eiscp = callPackage ../development/python-modules/onkyo-eiscp { };
-
   online-judge-api-client = callPackage ../development/python-modules/online-judge-api-client { };
 
   online-judge-tools = callPackage ../development/python-modules/online-judge-tools { };
@@ -13009,8 +12917,6 @@ self: super: with self; {
   opendal = callPackage ../development/python-modules/opendal { };
 
   openerz-api = callPackage ../development/python-modules/openerz-api { };
-
-  openevsewifi = callPackage ../development/python-modules/openevsewifi { };
 
   openexr = callPackage ../development/python-modules/openexr { };
 
@@ -13334,8 +13240,6 @@ self: super: with self; {
   ortools = callPackage ../development/python-modules/ortools {
     or-tools = pkgs.or-tools.override { python3 = self.python; };
   };
-
-  oru = callPackage ../development/python-modules/oru { };
 
   orvibo = callPackage ../development/python-modules/orvibo { };
 
@@ -13905,8 +13809,6 @@ self: super: with self; {
   phunspell = callPackage ../development/python-modules/phunspell { };
 
   phx-class-registry = callPackage ../development/python-modules/phx-class-registry { };
-
-  pi1wire = callPackage ../development/python-modules/pi1wire { };
 
   piccata = callPackage ../development/python-modules/piccata { };
 
@@ -14584,8 +14486,6 @@ self: super: with self; {
 
   pubnub = callPackage ../development/python-modules/pubnub { };
 
-  pubnubsub-handler = callPackage ../development/python-modules/pubnubsub-handler { };
-
   pudb = callPackage ../development/python-modules/pudb { };
 
   pueblo = callPackage ../development/python-modules/pueblo { };
@@ -14628,8 +14528,6 @@ self: super: with self; {
   pure-eval = callPackage ../development/python-modules/pure-eval { };
 
   pure-magic-rs = callPackage ../development/python-modules/pure-magic-rs { };
-
-  pure-pcapy3 = callPackage ../development/python-modules/pure-pcapy3 { };
 
   pure-protobuf = callPackage ../development/python-modules/pure-protobuf { };
 
@@ -14797,8 +14695,6 @@ self: super: with self; {
 
   py-vapid = callPackage ../development/python-modules/py-vapid { };
 
-  py-zabbix = callPackage ../development/python-modules/py-zabbix { };
-
   py2bit = callPackage ../development/python-modules/py2bit { };
 
   py2vega = callPackage ../development/python-modules/py2vega { };
@@ -14892,8 +14788,6 @@ self: super: with self; {
 
   pyaqvify = callPackage ../development/python-modules/pyaqvify { };
 
-  pyarlo = callPackage ../development/python-modules/pyarlo { };
-
   pyarr = callPackage ../development/python-modules/pyarr { };
 
   pyarrow = callPackage ../development/python-modules/pyarrow { inherit (pkgs) arrow-cpp cmake; };
@@ -14909,8 +14803,6 @@ self: super: with self; {
   pyasn1-alt-modules = callPackage ../development/python-modules/pyasn1-alt-modules { };
 
   pyasn1-modules = callPackage ../development/python-modules/pyasn1-modules { };
-
-  pyasuswrt = callPackage ../development/python-modules/pyasuswrt { };
 
   pyasynchat = callPackage ../development/python-modules/pyasynchat { };
 
@@ -15057,8 +14949,6 @@ self: super: with self; {
   pycketcasts = callPackage ../development/python-modules/pycketcasts { };
 
   pyclibrary = callPackage ../development/python-modules/pyclibrary { };
-
-  pyclimacell = callPackage ../development/python-modules/pyclimacell { };
 
   pyclip = callPackage ../development/python-modules/pyclip { };
 
@@ -15210,8 +15100,6 @@ self: super: with self; {
 
   pydbus = callPackage ../development/python-modules/pydbus { };
 
-  pydeako = callPackage ../development/python-modules/pydeako { };
-
   pydeako-community = callPackage ../development/python-modules/pydeako-community { };
 
   pydeck = callPackage ../development/python-modules/pydeck { };
@@ -15329,8 +15217,6 @@ self: super: with self; {
   pyefergy = callPackage ../development/python-modules/pyefergy { };
 
   pyegps = callPackage ../development/python-modules/pyegps { };
-
-  pyeight = callPackage ../development/python-modules/pyeight { };
 
   pyelectra = callPackage ../development/python-modules/pyelectra { };
 
@@ -15666,8 +15552,6 @@ self: super: with self; {
 
   pyipma = callPackage ../development/python-modules/pyipma { };
 
-  pyipp = callPackage ../development/python-modules/pyipp { };
-
   pyipv8 = callPackage ../development/python-modules/pyipv8 { };
 
   pyiqvia = callPackage ../development/python-modules/pyiqvia { };
@@ -15950,8 +15834,6 @@ self: super: with self; {
 
   pymetno = callPackage ../development/python-modules/pymetno { };
 
-  pymfy = callPackage ../development/python-modules/pymfy { };
-
   pymicro-vad = callPackage ../development/python-modules/pymicro-vad { };
 
   pymicrobot = callPackage ../development/python-modules/pymicrobot { };
@@ -16032,15 +15914,11 @@ self: super: with self; {
 
   pynamodb = callPackage ../development/python-modules/pynamodb { };
 
-  pynanoleaf = callPackage ../development/python-modules/pynanoleaf { };
-
   pynauty = callPackage ../development/python-modules/pynauty { };
 
   pync = callPackage ../development/python-modules/pync { inherit (pkgs) which; };
 
   pynecil = callPackage ../development/python-modules/pynecil { };
-
-  pynello = callPackage ../development/python-modules/pynello { };
 
   pynentry = callPackage ../development/python-modules/pynentry { };
 
@@ -16091,8 +15969,6 @@ self: super: with self; {
   pynrrd = callPackage ../development/python-modules/pynrrd { };
 
   pynuki = callPackage ../development/python-modules/pynuki { };
-
-  pynut2 = callPackage ../development/python-modules/pynut2 { };
 
   pynvim = callPackage ../development/python-modules/pynvim { };
 
@@ -16201,10 +16077,6 @@ self: super: with self; {
   pyopenuv = callPackage ../development/python-modules/pyopenuv { };
 
   pyopenweathermap = callPackage ../development/python-modules/pyopenweathermap { };
-
-  pyopnsense = callPackage ../development/python-modules/pyopnsense { };
-
-  pyoppleio = callPackage ../development/python-modules/pyoppleio { };
 
   pyoppleio-legacy = callPackage ../development/python-modules/pyoppleio-legacy { };
 
@@ -16782,8 +16654,6 @@ self: super: with self; {
 
   pysomfymylink = callPackage ../development/python-modules/pysomfymylink { };
 
-  pysonos = callPackage ../development/python-modules/pysonos { };
-
   pysoundfile = self.soundfile; # Alias added 23-06-2019
 
   pyspark = callPackage ../development/python-modules/pyspark { };
@@ -16886,8 +16756,6 @@ self: super: with self; {
   pytak = callPackage ../development/python-modules/pytak { };
 
   pytango = callPackage ../development/python-modules/pytango { };
-
-  pytankerkoenig = callPackage ../development/python-modules/pytankerkoenig { };
 
   pytap2 = callPackage ../development/python-modules/pytap2 { };
 
@@ -17357,8 +17225,6 @@ self: super: with self; {
 
   python-dropbox-api = callPackage ../development/python-modules/python-dropbox-api { };
 
-  python-duco-client = callPackage ../development/python-modules/python-duco-client { };
-
   python-duco-connectivity = callPackage ../development/python-modules/python-duco-connectivity { };
 
   python-ecobee-api = callPackage ../development/python-modules/python-ecobee-api { };
@@ -17394,8 +17260,6 @@ self: super: with self; {
   python-fullykiosk = callPackage ../development/python-modules/python-fullykiosk { };
 
   python-fx = callPackage ../development/python-modules/python-fx { };
-
-  python-gammu = callPackage ../development/python-modules/python-gammu { };
 
   python-gc100 = callPackage ../development/python-modules/python-gc100 { };
 
@@ -17466,8 +17330,6 @@ self: super: with self; {
   python-json-logger = callPackage ../development/python-modules/python-json-logger { };
 
   python-jsonpath = callPackage ../development/python-modules/python-jsonpath { };
-
-  python-juicenet = callPackage ../development/python-modules/python-juicenet { };
 
   python-kadmin-rs = callPackage ../development/python-modules/python-kadmin-rs { };
 
@@ -17574,8 +17436,6 @@ self: super: with self; {
   python-mystrom = callPackage ../development/python-modules/python-mystrom { };
 
   python-ndn = callPackage ../development/python-modules/python-ndn { };
-
-  python-nest = callPackage ../development/python-modules/python-nest { };
 
   python-neutronclient = callPackage ../development/python-modules/python-neutronclient { };
 
@@ -17747,8 +17607,6 @@ self: super: with self; {
 
   python-tsp = callPackage ../development/python-modules/python-tsp { };
 
-  python-twitch-client = callPackage ../development/python-modules/python-twitch-client { };
-
   python-u2flib-host = callPackage ../development/python-modules/python-u2flib-host { };
 
   python-uinput = callPackage ../development/python-modules/python-uinput { };
@@ -17759,8 +17617,6 @@ self: super: with self; {
 
   python-vagrant = callPackage ../development/python-modules/python-vagrant { };
 
-  python-velbus = callPackage ../development/python-modules/python-velbus { };
-
   python-vipaccess = callPackage ../development/python-modules/python-vipaccess { };
 
   python-vlc = callPackage ../development/python-modules/python-vlc { };
@@ -17770,8 +17626,6 @@ self: super: with self; {
   python-wayland-extra = callPackage ../development/python-modules/python-wayland-extra { };
 
   python-whois = callPackage ../development/python-modules/python-whois { };
-
-  python-wink = callPackage ../development/python-modules/python-wink { };
 
   python-xapp = callPackage ../development/python-modules/python-xapp {
     inherit (pkgs.buildPackages) meson;
@@ -17947,8 +17801,6 @@ self: super: with self; {
   pyudev = callPackage ../development/python-modules/pyudev { inherit (pkgs) udev; };
 
   pyunbound = callPackage ../development/python-modules/pyunbound { };
-
-  pyunifi = callPackage ../development/python-modules/pyunifi { };
 
   pyunormalize = callPackage ../development/python-modules/pyunormalize { };
 
@@ -18310,8 +18162,6 @@ self: super: with self; {
 
   rainbowminer-api-client = callPackage ../development/python-modules/rainbowminer-api-client { };
 
-  raincloudy = callPackage ../development/python-modules/raincloudy { };
-
   ramlfications = callPackage ../development/python-modules/ramlfications { };
 
   random2 = callPackage ../development/python-modules/random2 { };
@@ -18408,8 +18258,6 @@ self: super: with self; {
   readchar = callPackage ../development/python-modules/readchar { };
 
   readerwriterlock = callPackage ../development/python-modules/readerwriterlock { };
-
-  readlike = callPackage ../development/python-modules/readlike { };
 
   readmdict = callPackage ../development/python-modules/readmdict { };
 
@@ -18534,8 +18382,6 @@ self: super: with self; {
   reolink-aio = callPackage ../development/python-modules/reolink-aio { };
 
   reorder-python-imports = callPackage ../development/python-modules/reorder-python-imports { };
-
-  reparser = callPackage ../development/python-modules/reparser { };
 
   repath = callPackage ../development/python-modules/repath { };
 
@@ -18770,8 +18616,6 @@ self: super: with self; {
 
   rivet = toPythonModule (pkgs.rivet.override { python3 = python; });
 
-  rjpl = callPackage ../development/python-modules/rjpl { };
-
   rjsmin = callPackage ../development/python-modules/rjsmin { };
 
   rkm-codes = callPackage ../development/python-modules/rkm-codes { };
@@ -18847,8 +18691,6 @@ self: super: with self; {
   rocketchat-api = callPackage ../development/python-modules/rocketchat-api { };
 
   rocksdict = callPackage ../development/python-modules/rocksdict { inherit (pkgs) zstd; };
-
-  roku = callPackage ../development/python-modules/roku { };
 
   rokuecp = callPackage ../development/python-modules/rokuecp { };
 
@@ -19008,8 +18850,6 @@ self: super: with self; {
 
   runtype = callPackage ../development/python-modules/runtype { };
 
-  russound = callPackage ../development/python-modules/russound { };
-
   rustworkx = callPackage ../development/python-modules/rustworkx { };
 
   ruuvitag-ble = callPackage ../development/python-modules/ruuvitag-ble { };
@@ -19079,8 +18919,6 @@ self: super: with self; {
   };
 
   samsung-exlink = callPackage ../development/python-modules/samsung-exlink { };
-
-  samsungctl = callPackage ../development/python-modules/samsungctl { };
 
   samsungtvws = callPackage ../development/python-modules/samsungtvws { };
 
@@ -19163,8 +19001,6 @@ self: super: with self; {
   schema-salad = callPackage ../development/python-modules/schema-salad { };
 
   schemdraw = callPackage ../development/python-modules/schemdraw { };
-
-  schiene = callPackage ../development/python-modules/schiene { };
 
   scholarly = callPackage ../development/python-modules/scholarly { };
 
@@ -19708,8 +19544,6 @@ self: super: with self; {
 
   skrl = callPackage ../development/python-modules/skrl { };
 
-  skybellpy = callPackage ../development/python-modules/skybellpy { };
-
   skyboxremote = callPackage ../development/python-modules/skyboxremote { };
 
   skyfield = callPackage ../development/python-modules/skyfield { };
@@ -19737,8 +19571,6 @@ self: super: with self; {
   slapd = callPackage ../development/python-modules/slapd { };
 
   sleekxmppfs = callPackage ../development/python-modules/sleekxmppfs { };
-
-  sleepyq = callPackage ../development/python-modules/sleepyq { };
 
   slepc4py = toPythonModule (
     pkgs.slepc.override {
@@ -19785,8 +19617,6 @@ self: super: with self; {
 
   smart-open = callPackage ../development/python-modules/smart-open { };
 
-  smarthab = callPackage ../development/python-modules/smarthab { };
-
   smartthings-local = callPackage ../development/python-modules/smartthings-local { };
 
   smartypants = callPackage ../development/python-modules/smartypants { };
@@ -19802,8 +19632,6 @@ self: super: with self; {
   smg-grpc-proto = callPackage ../development/python-modules/smg-grpc-proto { };
 
   smg-grpc-servicer = callPackage ../development/python-modules/smg-grpc-servicer { };
-
-  smhi-pkg = callPackage ../development/python-modules/smhi-pkg { };
 
   smllib = callPackage ../development/python-modules/smllib { };
 
@@ -19957,8 +19785,6 @@ self: super: with self; {
 
   softlayer = callPackage ../development/python-modules/softlayer { };
 
-  solaredge-local = callPackage ../development/python-modules/solaredge-local { };
-
   solaredge-web = callPackage ../development/python-modules/solaredge-web { };
 
   solaredged = callPackage ../development/python-modules/solaredged { };
@@ -19980,8 +19806,6 @@ self: super: with self; {
   solyx-energy-api-client = callPackage ../development/python-modules/solyx-energy-api-client { };
 
   somajo = callPackage ../development/python-modules/somajo { };
-
-  somfy-mylink-synergy = callPackage ../development/python-modules/somfy-mylink-synergy { };
 
   somweb = callPackage ../development/python-modules/somweb { };
 
@@ -20758,8 +20582,6 @@ self: super: with self; {
 
   suntime = callPackage ../development/python-modules/suntime { };
 
-  sunwatcher = callPackage ../development/python-modules/sunwatcher { };
-
   sunweg = callPackage ../development/python-modules/sunweg { };
 
   supabase = callPackage ../development/python-modules/supabase { };
@@ -21111,8 +20933,6 @@ self: super: with self; {
   tesla-protocol = callPackage ../development/python-modules/tesla-protocol { };
 
   tesla-wall-connector = callPackage ../development/python-modules/tesla-wall-connector { };
-
-  teslajsonpy = callPackage ../development/python-modules/teslajsonpy { };
 
   teslemetry-stream = callPackage ../development/python-modules/teslemetry-stream { };
 
@@ -21650,8 +21470,6 @@ self: super: with self; {
 
   transmission-rpc = callPackage ../development/python-modules/transmission-rpc { };
 
-  travispy = callPackage ../development/python-modules/travispy { };
-
   trayer = callPackage ../development/python-modules/trayer { };
 
   trectools = callPackage ../development/python-modules/trectools { };
@@ -21852,8 +21670,6 @@ self: super: with self; {
 
   tuya-device-sharing-sdk = callPackage ../development/python-modules/tuya-device-sharing-sdk { };
 
-  tuya-iot-py-sdk = callPackage ../development/python-modules/tuya-iot-py-sdk { };
-
   tvdb-api = callPackage ../development/python-modules/tvdb-api { };
 
   tweepy = callPackage ../development/python-modules/tweepy { };
@@ -21867,8 +21683,6 @@ self: super: with self; {
   twill = callPackage ../development/python-modules/twill { };
 
   twine = callPackage ../development/python-modules/twine { };
-
-  twinkly-client = callPackage ../development/python-modules/twinkly-client { };
 
   twisted = callPackage ../development/python-modules/twisted { };
 
@@ -22453,8 +22267,6 @@ self: super: with self; {
 
   udtools = callPackage ../development/python-modules/udtools { };
 
-  ueagle = callPackage ../development/python-modules/ueagle { };
-
   ueberzug = callPackage ../development/python-modules/ueberzug {
     inherit (pkgs) libx11 libxext;
   };
@@ -23009,8 +22821,6 @@ self: super: with self; {
 
   wapiti-swagger = callPackage ../development/python-modules/wapiti-swagger { };
 
-  waqiasync = callPackage ../development/python-modules/waqiasync { };
-
   warble = callPackage ../development/python-modules/warble { };
 
   warcio = callPackage ../development/python-modules/warcio { };
@@ -23026,8 +22836,6 @@ self: super: with self; {
   };
 
   warp-nn = callPackage ../development/python-modules/warp-nn { };
-
-  warrant = callPackage ../development/python-modules/warrant { };
 
   warrant-lite = callPackage ../development/python-modules/warrant-lite { };
 
@@ -23075,8 +22883,6 @@ self: super: with self; {
   waybackpy = callPackage ../development/python-modules/waybackpy { };
 
   waymax = callPackage ../development/python-modules/waymax { };
-
-  wazeroutecalculator = callPackage ../development/python-modules/wazeroutecalculator { };
 
   wcag-contrast-ratio = callPackage ../development/python-modules/wcag-contrast-ratio { };
 
@@ -23251,8 +23057,6 @@ self: super: with self; {
 
   wirerope = callPackage ../development/python-modules/wirerope { };
 
-  withings-api = callPackage ../development/python-modules/withings-api { };
-
   withings-sync = callPackage ../development/python-modules/withings-sync { };
 
   wktutils = callPackage ../development/python-modules/wktutils { };
@@ -23360,8 +23164,6 @@ self: super: with self; {
   xarray-einstats = callPackage ../development/python-modules/xarray-einstats { };
 
   xattr = callPackage ../development/python-modules/xattr { };
-
-  xboxapi = callPackage ../development/python-modules/xboxapi { };
 
   xcffib = callPackage ../development/python-modules/xcffib { };
 
@@ -23678,8 +23480,6 @@ self: super: with self; {
   ziggo-mediabox-xl = callPackage ../development/python-modules/ziggo-mediabox-xl { };
 
   zigpy = callPackage ../development/python-modules/zigpy { };
-
-  zigpy-cc = callPackage ../development/python-modules/zigpy-cc { };
 
   zigpy-deconz = callPackage ../development/python-modules/zigpy-deconz { };
 
