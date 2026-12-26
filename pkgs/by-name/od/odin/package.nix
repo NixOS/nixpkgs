@@ -25,13 +25,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "odin";
-  version = "dev-2026-12";
+  version = "dev-2026-12a";
 
   src = fetchFromGitHub {
     owner = "odin-lang";
     repo = "Odin";
     tag = finalAttrs.version;
-    hash = "sha256-vtEJDHyL4KaWIBpb34ASsuxYTCMrytqBqAgBq4C8IRc=";
+    hash = "sha256-YwA1mcy+RvB54RU5K/JXuLK/tSL3L3UrEm9O+gJXRlw=";
   };
 
   patches = [
