@@ -1981,9 +1981,9 @@
   };
 
   nickel = {
-    version = "0.5.0";
+    version = "0.6.0";
     url = "github:nickel-lang/tree-sitter-nickel";
-    hash = "sha256-2la/9XxL2dN+rzTotgDXQFz9ktDXQ3Og9svX5Din2zo=";
+    hash = "sha256-dZRoGorgqohPI3QMd6q6zK3Yn8Q2MruxLUJlRSoV4SA=";
     meta = {
       license = lib.licenses.mit;
     };
