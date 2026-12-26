@@ -213,6 +213,12 @@ stdenv.mkDerivation (finalAttrs: {
     # Due to https://github.com/NixOS/nixpkgs/issues/8567 we cannot rely on
     # having the .git directory present, so directly provide the version
     substituteInPlace src/Makefile.am --replace '$$vers' 'stellar-core ${finalAttrs.version}';
+
+    # Cargo 1.100 moved each Soroban dependency from deps/ to its own output directory.
+    substituteInPlace src/Makefile.am \
+      --replace-fail '$(call soroban_depend_flag,$(proto))' \
+        '$$(printf -- "-Ldependency=%s " $(call soroban_lib_dir,$(proto))/build/*/*/out)'
+
     substituteInPlace src/Makefile.am \
       --replace-fail 'CARGO=cargo +$(RUST_TOOLCHAIN_CHANNEL)' 'CARGO=cargo' \
       --replace-fail \
