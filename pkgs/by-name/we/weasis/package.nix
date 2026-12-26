@@ -32,12 +32,12 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "weasis";
-  version = "4.8.0";
+  version = "4.8.2";
 
   # Their build instructions indicate to use the packaging script
   src = fetchzip {
     url = "https://github.com/nroduit/Weasis/releases/download/v${finalAttrs.version}/weasis-native.zip";
-    hash = "sha256-qf+smG3LmfudNnMqCanLYGEDLAmpwVsAskbk2++8CLk=";
+    hash = "sha256-u0/yJxCtsO364QiuruNA3/KVVaUilIE8r2O/pDl+RYM=";
     stripRoot = false;
   };
 
