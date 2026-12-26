@@ -51,6 +51,8 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-5P9aDMS7gLti2CBlrucvjgl4Od1mti9ityPdqxI1RIM=";
   };
 
+  patches = [ ./CVE-2026-155328.patch ];
+
   build-system = [ pdm-backend ];
 
   dependencies = [
