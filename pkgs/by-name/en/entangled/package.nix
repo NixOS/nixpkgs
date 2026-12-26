@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "entangled";
-  version = "2.4.3";
+  version = "2.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "entangled";
     repo = "entangled.py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ORUjjoxHRseupuB7K/BO8xBEgn3hTbkGuUp2VTP6PLs=";
+    hash = "sha256-6dp6I2oEG52u0AeDaaZrmxxnLHm5BqMs1r/6dowUnDU=";
   };
 
   build-system = [ python3Packages.hatchling ];
@@ -39,12 +39,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     python3Packages.pytestCheckHook
     python3Packages.pytest-timeout
     git
-  ];
-
-  pythonRelaxDeps = [
-    "filelock"
-    "rich"
-    "tomlkit"
   ];
 
   meta = {
