@@ -13,6 +13,7 @@
   installShellFiles,
   iproute2,
   libcap_ng,
+  libbpf,
   libpcap,
   libtool,
   makeWrapper,
@@ -79,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ (lib.optionals withDPDK [
     dpdk
+    libbpf
     numactl
     libpcap
   ]);
@@ -168,6 +170,12 @@ stdenv.mkDerivation (finalAttrs: {
     }
     // lib.optionalAttrs (!withDPDK) {
       system-kernel = callPackage ./tests.nix { openvswitch = finalAttrs.finalPackage; };
+    }
+    // lib.optionalAttrs withDPDK {
+      system-dpdk = callPackage ./tests.nix {
+        openvswitch = finalAttrs.finalPackage;
+        inherit dpdk withDPDK;
+      };
     };
 
     updateScript = nix-update-script { };
