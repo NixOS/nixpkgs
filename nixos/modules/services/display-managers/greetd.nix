@@ -111,7 +111,10 @@ in
         };
       })
       # The login PAM service is defined by the shadow module.
-      (lib.mkIf (!config.security.shadow.enable) { startSession = true; })
+      (lib.mkIf (!config.security.shadow.enable) {
+        startSession = true;
+        ensuresUserAttention = true;
+      })
     ];
 
     # This prevents nixos-rebuild from killing greetd by activating getty again

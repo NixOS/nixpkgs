@@ -374,18 +374,37 @@ let
           '';
         };
 
+        ensuresUserAttention = lib.mkOption {
+          internal = true;
+          default = false;
+          type = lib.types.bool;
+          description = ''
+            Whether the user is looking at the prompt of this service when it
+            asks for authentication.
+
+            Set this in modules that define a login screen or screen locker. Do
+            not set it for services that a program can use in the background,
+            such as `sudo`, `su` and `polkit-1`.
+          '';
+        };
+
         fprintAuth = lib.mkOption {
-          default = config.services.fprintd.enablePam;
-          defaultText = lib.literalExpression "config.services.fprintd.enablePam";
+          default = config.services.fprintd.enablePam && cfg.ensuresUserAttention;
+          defaultText = lib.literalMD ''
+            {option}`services.fprintd.enablePam` for login screens and screen
+            lockers set up by NixOS modules, `false` for other services
+          '';
           type = lib.types.bool;
           description = ''
             If set, fingerprint reader will be used (if exists and
             your fingerprints are enrolled).
 
-            ::: {.note}
-            This setting should only be enabled for clients that can ensure
-            user attention, such as lockscreens.
-            See https://github.com/NixOS/nixpkgs/issues/442117
+            ::: {.warning}
+            Only enable this for login screens and screen lockers. A program can
+            use other services, such as `sudo`, in the background. If the user
+            touches the reader for another reason, the program's request is
+            approved.
+            See <https://github.com/NixOS/nixpkgs/issues/442117>.
             :::
           '';
         };
@@ -2752,11 +2771,26 @@ in
       };
 
       # Most of these should be moved to specific modules.
-      i3lock.enable = lib.mkDefault config.programs.i3lock.enable;
-      i3lock-color.enable = lib.mkDefault config.programs.i3lock.enable;
-      vlock.enable = lib.mkDefault config.console.enable;
-      xlock.enable = lib.mkDefault config.services.xserver.enable;
-      xscreensaver.enable = lib.mkDefault config.services.xscreensaver.enable;
+      i3lock = {
+        enable = lib.mkDefault config.programs.i3lock.enable;
+        ensuresUserAttention = true;
+      };
+      i3lock-color = {
+        enable = lib.mkDefault config.programs.i3lock.enable;
+        ensuresUserAttention = true;
+      };
+      vlock = {
+        enable = lib.mkDefault config.console.enable;
+        ensuresUserAttention = true;
+      };
+      xlock = {
+        enable = lib.mkDefault config.services.xserver.enable;
+        ensuresUserAttention = true;
+      };
+      xscreensaver = {
+        enable = lib.mkDefault config.services.xscreensaver.enable;
+        ensuresUserAttention = true;
+      };
 
       runuser = {
         rootOK = true;

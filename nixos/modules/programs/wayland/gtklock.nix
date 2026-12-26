@@ -77,6 +77,6 @@ in
 
     environment.systemPackages = [ cfg.package ];
 
-    security.pam.services.gtklock = { };
+    security.pam.services.gtklock.ensuresUserAttention = true;
   };
 }
