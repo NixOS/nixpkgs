@@ -22,14 +22,14 @@
 
 buildPythonPackage rec {
   pname = "lastversion";
-  version = "3.6.19";
+  version = "3.6.21";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dvershinin";
     repo = "lastversion";
     tag = "v${version}";
-    hash = "sha256-yANRwqrD9GVTBvvgj5i9VTmUOubQvMFVHF3s/Oci64A=";
+    hash = "sha256-pl5GERDWzwfYc8KVv0nxYdoSsNRPzvbYFXACnNFlyCY=";
   };
 
   build-system = [ setuptools ];
