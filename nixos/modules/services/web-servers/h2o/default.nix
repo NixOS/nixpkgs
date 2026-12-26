@@ -77,7 +77,7 @@ let
       all = certNames.dependent ++ certNames.independent;
     };
 
-  mozTLSRecs =
+  TLSRefGuildlines =
     if cfg.defaultTLSRecommendations != null then
       let
         # NOTE: if updating, *do* verify the changes then adjust ciphers &
@@ -85,21 +85,12 @@ let
         # `nixos/tests/web-servers/h2o/tls-recommendations.nix`
         # & run with `nix-build -A nixosTests.h2o.tls-recommendations`
         version = "6.0";
-        git_tag = "v6.0";
-        guidelinesJSON =
-          lib.pipe
-            {
-              urls = [
-                "https://ssl-config.mozilla.org/guidelines/${version}.json"
-                "https://raw.githubusercontent.com/mozilla/ssl-config-generator/refs/tags/${git_tag}/src/static/guidelines/${version}.json"
-              ];
-              sha256 = "sha256-aHdzLNPo4c6jlbS+Fg3R0X5VcdPKtUky0oX5Q7Y94SQ=";
-            }
-            [
-              pkgs.fetchurl
-              builtins.readFile
-              builtins.fromJSON
-            ];
+        guidelinesJSON = lib.importJSON (
+          pkgs.fetchurl {
+            url = "https://data.tlsref.org/guidelines/${version}.json";
+            sha256 = "sha256-1ofshHUkrbumHUa+QBgvbK/dctjTcgpTtt+5gqy1wig=";
+          }
+        );
       in
       guidelinesJSON.configurations
     else
@@ -163,7 +154,7 @@ let
               let
                 tlsRecommendations = lib.attrByPath [ "tls" "recommendations" ] cfg.defaultTLSRecommendations value;
 
-                hasTLSRecommendations = tlsRecommendations != null && mozTLSRecs != null;
+                hasTLSRecommendations = tlsRecommendations != null && TLSRefGuildlines != null;
 
                 # ATTENTION: Let’s Encrypt has sunset OCSP stapling.
                 tlsRecAttrs =
@@ -174,20 +165,28 @@ let
                   lib.optionalAttrs (builtins.elem names.cert acmeCertNames.all) {
                     ocsp-update-interval = 0;
                   }
-                  # Mozilla’s ssl-config-generator is at present still
-                  # recommending this setting as well, but this module will
-                  # skip setting a stapling value as Let’s Encrypt + ACME is
-                  # the most likely use case.
+                  # TLSRef’s TLS Configurator is at present still recommending
+                  # this setting as well, but this module will skip setting a
+                  # stapling value as Let’s Encrypt + ACME is the most likely
+                  # use case.
                   #
                   # See: https://github.com/mozilla/ssl-config-generator/issues/323
+                  # (Mozilla being the former project owner)
                   // lib.optionalAttrs hasTLSRecommendations (
                     let
-                      recs = mozTLSRecs.${tlsRecommendations};
+                      recs = TLSRefGuildlines.${tlsRecommendations};
                     in
                     {
                       min-version = builtins.head recs.tls_versions;
                       cipher-preference = "server";
                       "cipher-suite-tls1.3" = recs.ciphersuites;
+                      "key-exchange-tls1.3" =
+                        let
+                          # some keys in the guidelines don’t match names used
+                          # by the OpenSSL + H2O combo
+                          rename = crv: if crv == "prime256v1" then "secp256r1" else crv;
+                        in
+                        map rename recs.tls_curves;
                     }
                     // lib.optionalAttrs (recs.ciphers.openssl != [ ]) {
                       cipher-suite = lib.concatStringsSep ":" recs.ciphers.openssl;
@@ -207,7 +206,7 @@ let
                     (
                       let
                         headerSet = value.settings."header.set" or [ ];
-                        recs = mozTLSRecs.${tlsRecommendations};
+                        recs = TLSRefGuildlines.${tlsRecommendations};
                         hsts = "Strict-Transport-Security: max-age=${toString recs.hsts_min_age}; includeSubDomains; preload";
                       in
                       {
