@@ -48,7 +48,6 @@
   avahi,
   dbus,
   pcre2,
-  libgcrypt,
   expat,
   nlohmann_json,
   zlib,
@@ -121,7 +120,7 @@ let
     # Commercial services
     qobuz = [
       curl
-      libgcrypt
+      ffmpeg
       nlohmann_json
     ];
     # Client support
