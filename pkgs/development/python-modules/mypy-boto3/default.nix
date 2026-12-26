@@ -886,8 +886,8 @@ in
       "sha256-y7DzEcTMhKxDBmueYObfcsqagvul2iXQM2Uwj3z4ibg=";
 
   mypy-boto3-mediatailor =
-    buildMypyBoto3Package "mediatailor" "1.45.0"
-      "sha256-kedEWS/7Dytq05C5Af99pP8k0Anxatn3l5Jd3QEwXzM=";
+    buildMypyBoto3Package "mediatailor" "1.45.8"
+      "sha256-ALux8sSIpzLkK8jBTjklvU2f/fQoJ6OaLCStAZMLiKQ=";
 
   mypy-boto3-medical-imaging =
     buildMypyBoto3Package "medical-imaging" "1.45.0"
