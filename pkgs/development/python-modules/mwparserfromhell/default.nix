@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mwparserfromhell";
-  version = "0.7.2";
+  version = "0.7.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "earwig";
     repo = "mwparserfromhell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yPj272bMh/pLapc7lDgP4+AnDBpE2FrDICRUxizIcSA=";
+    hash = "sha256-xKT7b9gXesNw/5neDT7G3rcryCaF7B9hBdV+ENC3pHY=";
   };
 
   postPatch = ''
