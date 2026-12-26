@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "YAML document filtering for libyaml";
     homepage = "https://github.com/OpenSCAP/yaml-filter";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     mainProgram = "yamlp";
     platforms = lib.platforms.all;
   };

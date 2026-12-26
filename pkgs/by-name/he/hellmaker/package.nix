@@ -33,7 +33,7 @@ stdenv.mkDerivation {
     description = "Generate FUD backdoors";
     homepage = "https://github.com/0xNinjaCyclone/hellMaker";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     mainProgram = "hellmaker";
     platforms = lib.platforms.all;
   };

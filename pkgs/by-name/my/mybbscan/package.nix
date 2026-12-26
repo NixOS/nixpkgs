@@ -38,7 +38,7 @@ python3Packages.buildPythonPackage rec {
     homepage = "https://github.com/0xB9/MyBBscan";
     # https://github.com/0xB9/MyBBscan/issues/12
     license = lib.licenses.unfree;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     mainProgram = "mybbscan";
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     platforms = lib.platforms.all;

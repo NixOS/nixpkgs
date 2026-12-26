@@ -36,7 +36,7 @@ buildPythonPackage rec {
     description = "More relaxed `pip freeze`";
     homepage = "https://github.com/rbanffy/pip-chill";
     license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     mainProgram = "pip-chill";
   };
 }

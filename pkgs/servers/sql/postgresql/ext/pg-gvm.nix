@@ -41,7 +41,7 @@ postgresqlBuildExtension (finalAttrs: {
     homepage = "https://github.com/greenbone/pg-gvm";
     changelog = "https://github.com/greenbone/pg-gvm/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     platforms = postgresql.meta.platforms;
   };
 })
