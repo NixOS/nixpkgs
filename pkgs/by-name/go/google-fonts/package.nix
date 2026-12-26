@@ -8,7 +8,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "google-fonts";
-  version = "0-unstable-2026-11-26";
+  version = "0-unstable-2026-12-17";
 
   # Adobe Blank is split out in a separate output,
   # because it causes crashes with `libfontconfig`.
@@ -21,8 +21,8 @@ stdenvNoCC.mkDerivation {
   src = fetchFromGitHub {
     owner = "google";
     repo = "fonts";
-    rev = "5026800714d07231937d92eb4cceabf06e05d74e";
-    hash = "sha256-fSyJ+yJOQbN+bW3sxWRtFACe7zv6nPUobrFof6KEoYo=";
+    rev = "731277002495d04cd9790f1ae3eddd88ec55a887";
+    hash = "sha256-Li45UCJSGl9g7B0yC+ra+WM1zDs9kG/LQJvgfgNM5Ew=";
   };
 
   postPatch = ''
