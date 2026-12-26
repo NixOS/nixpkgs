@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  fetchpatch,
   pkg-config,
   cairo,
   harfbuzz,
@@ -42,6 +43,19 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnome/sources/pango/${lib.versions.majorMinor finalAttrs.version}/pango-${finalAttrs.version}.tar.xz";
     hash = "sha256-5l1tEXCA3Drut9i0s7UY9zg6oubPziMRfGI81iR2TC8=";
   };
+
+  patches = [
+    # Security issue: https://gitlab.gnome.org/GNOME/pango/-/work_items/901
+    (fetchpatch {
+      url = "https://gitlab.gnome.org/GNOME/pango/-/commit/25f693e31db033e7db3dc98206af016dfbafd383.patch";
+      hash = "sha256-gokdkZU1CJ8i03KlBJXrafPyw8C1faaoJ3EZ0e5vzIU=";
+    })
+    # Security issue: https://gitlab.gnome.org/GNOME/pango/-/work_items/902
+    (fetchpatch {
+      url = "https://gitlab.gnome.org/GNOME/pango/-/commit/8aa2f8e92142841049f2b6a25f583674db119719.patch";
+      hash = "sha256-xyQ7Nrs9aOuMTOLHm83aZXbJMP0gclc8gh0mOJBZTps=";
+    })
+  ];
 
   depsBuildBuild = [
     pkg-config
