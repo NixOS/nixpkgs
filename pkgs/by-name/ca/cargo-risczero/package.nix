@@ -21,18 +21,18 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-risczero";
-  version = "3.0.6";
+  version = "3.2.0";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-yhYD2wtkR5ZSZGuFuOEiMYw1xH9e/I17EYFiTaSKZcA=";
+    hash = "sha256-XwyzioZr8pWoc+PoPzh7Ood7x9+V6ciMrOX5iTL2Wkc=";
   };
 
   env = {
     RECURSION_SRC_PATH = src-recursion;
   };
 
-  cargoHash = "sha256-D2TtmGvjffWDesHm1/lnNTZHRB3INfNp2RI/PfHMo2o=";
+  cargoHash = "sha256-AMEDd5bYeUNgHPzXrn5/XvnOY2pG9jdZyfKb29ItCbY=";
 
   nativeBuildInputs = [
     pkg-config
