@@ -619,9 +619,9 @@ rec {
             mapfile -d " " -t paths < "$pathsPath"
           fi
           for i in "''${paths[@]}"; do
-            ${optionalString (!failOnMissing) "if test -d $i; then "}${lndir}/bin/lndir -silent $i $out${
-              optionalString (!failOnMissing) "; fi"
-            }
+            ${
+              optionalString (!failOnMissing) ''if test -d "$i"; then ''
+            }${lndir}/bin/lndir -silent "$i" $out${optionalString (!failOnMissing) "; fi"}
           done
           ${postBuild}
         '';
