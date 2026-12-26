@@ -83,6 +83,8 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = gitUpdater { rev-prefix = "${finalAttrs.pname}-"; };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://heasarc.gsfc.nasa.gov/docs/software/fitsio/";
     description = "Library for reading and writing FITS data files";
