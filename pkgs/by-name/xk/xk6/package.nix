@@ -11,13 +11,13 @@
 
 buildGoModule rec {
   pname = "xk6";
-  version = "1.5.1";
+  version = "1.5.3";
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "xk6";
     tag = "v${version}";
-    hash = "sha256-/SG971KrTlU/jHWl1NKlC336LakO7ZRMZBkKZkMXrP8=";
+    hash = "sha256-choxOx1/nih3zwQn7l2nH3vvK61dBl/VT5ajblyB7OQ=";
   };
 
   vendorHash = null;
