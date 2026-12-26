@@ -1,7 +1,7 @@
 { pkgs, lib, ... }:
 {
   name = "graylog";
-  meta.maintainers = [ ];
+  meta.maintainers = with lib.maintainers; [ bbenno ];
 
   nodes.machine =
     { pkgs, ... }:
@@ -10,14 +10,11 @@
       virtualisation.diskSize = 1024 * 6;
 
       services.mongodb.enable = true;
-      services.elasticsearch.enable = true;
-      services.elasticsearch.extraConf = ''
-        network.publish_host: 127.0.0.1
-        network.bind_host: 127.0.0.1
-      '';
+      services.opensearch.enable = true;
 
       services.graylog = {
         enable = true;
+        package = pkgs.graylog-7_2;
         passwordSecret = "YGhZ59wXMrYOojx5xdgEpBpDw2N6FbhM4lTtaJ1KPxxmKrUvSlDbtWArwAWMQ5LKx1ojHEVrQrBMVRdXbRyZLqffoUzHfssc";
         elasticsearchHosts = [ "http://localhost:9200" ];
 
@@ -127,7 +124,7 @@
 
       machine.succeed(
           'test "$(curl -X GET '
-          + "-sSfL 'http://127.0.0.1:9000/api/search/universal/relative?query=*' "
+          + "-sSfL 'http://127.0.0.1:9000/api/search/universal/relative?query=*&range=0' "
           + f"-u {session}:session "
           + "-H 'Accept: application/json' "
           + "-H 'Content-Type: application/json' "
