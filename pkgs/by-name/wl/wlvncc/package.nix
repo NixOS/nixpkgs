@@ -25,13 +25,13 @@
 
 stdenv.mkDerivation {
   pname = "wlvncc";
-  version = "0-unstable-2026-04-29";
+  version = "with-aml-v0.3.0-unstable-2026-12-23";
 
   src = fetchFromGitHub {
     owner = "any1";
     repo = "wlvncc";
-    rev = "cc0abf87c37920540f2439a556e6a480c28f8f46";
-    hash = "sha256-VPZJd4/yerWZeLl+NVH1EDtSokeS/XMS6lQUXOn9a7Q=";
+    rev = "25a3a6fc65b8810a2207754f3a2e623ce48bedf8";
+    hash = "sha256-WrNN+5iqAGyqCg9DnpUfCl9A0rYMkLA/tx1nwb5/5L0=";
   };
 
   nativeBuildInputs = [
