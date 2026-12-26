@@ -10,6 +10,7 @@
   libxslt,
   curl,
   docbook-xsl-nons,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -46,11 +47,14 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   __structuredAttrs = true;
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "Client library for accessing SOAP services of Czech government-provided Databox information system";
     homepage = "https://gitlab.nic.cz/datovka/libdatovka";
     license = lib.licenses.gpl3Plus;
     maintainers = [ lib.maintainers.ovlach ];
     platforms = lib.platforms.linux;
+    pkgConfigModules = [ "libdatovka" ];
   };
 })
