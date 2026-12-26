@@ -17,7 +17,7 @@
   freetypeSupport ? true,
   freetype,
   ghostscriptSupport ? false,
-  ghostscript,
+  ghostscript_headless,
   libjpegSupport ? true,
   libjpeg,
   djvulibreSupport ? true,
@@ -92,6 +92,24 @@ stdenv.mkDerivation (finalAttrs: {
     # coreutils for filetypes it doesn't natively support.
     "MVDelegate=${lib.getExe' coreutils "mv"}"
     "RMDelegate=${lib.getExe' coreutils "rm"}"
+    "MKDIRDelegate=${lib.getExe' coreutils "mkdir"}"
+    # also specify delegates explicitly for other supported programs, otherwise
+    # they will use impure commands instead of full paths (or build packages
+    # in case of cross).
+    "WWWDecodeDelegate=${lib.getExe curl}"
+    "TraceEncodeDelegate=${lib.getExe' potrace "potrace"}"
+  ]
+  ++ lib.optionals librsvgSupport [
+    "RSVGDecodeDelegate=${lib.getExe librsvg}"
+  ]
+  ++ lib.optionals libwebpSupport [
+    "WebPDecodeDelegate=${lib.getExe' libwebp "dwebp"}"
+    "WebPEncodeDelegate=${lib.getExe' libwebp "cwebp"}"
+  ]
+  ++ lib.optionals ghostscriptSupport [
+    "PSDelegate=${lib.getExe' ghostscript_headless "gs"}"
+  ]
+  ++ [
     "--with-frozenpaths"
     "--with-gcc-arch=generic"
     (lib.withFeature librsvgSupport "rsvg")
@@ -99,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.withFeature liblqr1Support "lqr")
     (lib.withFeature libjxlSupport "jxl")
     (lib.withFeature libultrahdrSupport "uhdr")
-    (lib.withFeatureAs ghostscriptSupport "gs-font-dir" "${ghostscript.fonts}/share/fonts")
+    (lib.withFeatureAs ghostscriptSupport "gs-font-dir" "${ghostscript_headless.fonts}/share/fonts")
     (lib.withFeature ghostscriptSupport "gslib")
     (lib.withFeature fftwSupport "fftw")
   ]
@@ -119,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional zlibSupport zlib
   ++ lib.optional fontconfigSupport fontconfig
-  ++ lib.optional ghostscriptSupport ghostscript
+  ++ lib.optional ghostscriptSupport ghostscript_headless
   ++ lib.optional liblqr1Support liblqr1
   ++ lib.optional libpngSupport libpng
   ++ lib.optional libraqmSupport libraqm
@@ -149,6 +167,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional libwebpSupport libwebp
   ++ lib.optional fftwSupport fftw;
 
+  strictDeps = true;
+
   postInstall = ''
     (cd "$dev/include" && ln -s ImageMagick* ImageMagick)
     # Q16HDRI = 16 bit quantum depth with HDRI support, and is the default ImageMagick configuration
@@ -165,7 +185,7 @@ stdenv.mkDerivation (finalAttrs: {
   ''
   + lib.optionalString ghostscriptSupport ''
     for la in $out/lib/*.la; do
-      sed 's|-lgs|-L${lib.getLib ghostscript}/lib -lgs|' -i $la
+      sed 's|-lgs|-L${lib.getLib ghostscript_headless}/lib -lgs|' -i $la
     done
   '';
 
@@ -186,6 +206,8 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://www.imagemagick.org/";
