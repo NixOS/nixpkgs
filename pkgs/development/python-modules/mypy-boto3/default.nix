@@ -311,8 +311,8 @@ in
       "sha256-tnZxRlI8K7FF1UuUlxsIY2e+NZhxMh+FIa2zIVQROyc=";
 
   mypy-boto3-cognito-idp =
-    buildMypyBoto3Package "cognito-idp" "1.45.0"
-      "sha256-dkMja1rYSJ6WVjhpk6ow8HurKq+I1Z6YZBTg1J+As64=";
+    buildMypyBoto3Package "cognito-idp" "1.45.8"
+      "sha256-B6C6qRAMwFziw8p1Mh41p84zQDYz21p4tNetJp7cDeo=";
 
   mypy-boto3-cognito-sync =
     buildMypyBoto3Package "cognito-sync" "1.45.0"
@@ -443,8 +443,8 @@ in
       "sha256-HnNGmldE2iyY4EwLRGC+hi/ObDAK3j5JOfWM43yMhdE=";
 
   mypy-boto3-ec2 =
-    buildMypyBoto3Package "ec2" "1.45.7"
-      "sha256-P6sxHwj4UYkB2glOGXXFFdUNBNB88PoAauvHRIB7tas=";
+    buildMypyBoto3Package "ec2" "1.45.8"
+      "sha256-26mjQ+XT2H58+72Hr9oOoU0+EyGJfIqw0RHpmFRRvWE=";
 
   mypy-boto3-ec2-instance-connect =
     buildMypyBoto3Package "ec2-instance-connect" "1.45.0"
@@ -798,8 +798,8 @@ in
       "sha256-YXyV8GzdPxC7s9vg+LJiGOO8uQPUQxfVrFx1RRhAOfM=";
 
   mypy-boto3-lightsail =
-    buildMypyBoto3Package "lightsail" "1.45.0"
-      "sha256-kro6Ual/lwfBEgiCxup3HhJgVnRZM6ig5ExiwpgmnM4=";
+    buildMypyBoto3Package "lightsail" "1.45.8"
+      "sha256-ng0/nrQC0DQSmlNEYb/J3PkYyBY2A12Jv6IpZzRdLPU=";
 
   mypy-boto3-location =
     buildMypyBoto3Package "location" "1.45.0"
@@ -862,8 +862,8 @@ in
       "sha256-mYwsq6a/NkdyjpI3ZO5uvVTnceHpBJAbu8nZCbDjHiY=";
 
   mypy-boto3-medialive =
-    buildMypyBoto3Package "medialive" "1.45.0"
-      "sha256-g3VzCalqkm9cIkFPZ7p1iX78Z2kiCAeyQBEJfUgKYiQ=";
+    buildMypyBoto3Package "medialive" "1.45.8"
+      "sha256-TW22robMFeJqp3v2I+VEfOnW8DR+QDZiDuv/bFzFnhs=";
 
   mypy-boto3-mediapackage =
     buildMypyBoto3Package "mediapackage" "1.45.0"
@@ -886,8 +886,8 @@ in
       "sha256-y7DzEcTMhKxDBmueYObfcsqagvul2iXQM2Uwj3z4ibg=";
 
   mypy-boto3-mediatailor =
-    buildMypyBoto3Package "mediatailor" "1.45.0"
-      "sha256-kedEWS/7Dytq05C5Af99pP8k0Anxatn3l5Jd3QEwXzM=";
+    buildMypyBoto3Package "mediatailor" "1.45.8"
+      "sha256-ALux8sSIpzLkK8jBTjklvU2f/fQoJ6OaLCStAZMLiKQ=";
 
   mypy-boto3-medical-imaging =
     buildMypyBoto3Package "medical-imaging" "1.45.0"
@@ -1170,8 +1170,8 @@ in
       "sha256-NK91kpDqy99fC88oO38PA6o3y/dI1it+JwzEvCnG0xw=";
 
   mypy-boto3-sagemaker =
-    buildMypyBoto3Package "sagemaker" "1.45.4"
-      "sha256-0+e/LqXf84sxfaVIvya3SWSHkQYqPDfeJ+vmVh6PI3c=";
+    buildMypyBoto3Package "sagemaker" "1.45.8"
+      "sha256-lA/f4X6EXaKvVL28kQSM3+v05+Z8MOSHxX2SiPk7/Mw=";
 
   mypy-boto3-sagemaker-a2i-runtime =
     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.45.0"
