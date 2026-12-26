@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
   buildInputs = [ git ];
   ldflags = [ "-X main.Version=${finalAttrs.version}" ];
   doCheck = false;
-  prodyVendor = true;
 
   meta = {
     homepage = "http://www.gitlab.com/";
