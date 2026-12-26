@@ -42,19 +42,14 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs lang/compile_mo.sh
     substituteInPlace data/fontdata.json \
       --replace-fail 'data/font/' 'font/'
+
+    # Don't fail on warnings added by newer compilers
+    substituteInPlace Makefile --replace-fail '-Werror ' ""
   ''
-  # The Makefile hardcodes a macOS deployment target older than libc++ supports, and builds
-  # with -Werror
+  # The Makefile hardcodes a macOS deployment target older than libc++ supports
   + optionalString stdenv.hostPlatform.isDarwin ''
     sed -i 's/-mmacosx-version-min=[0-9.]*/-mmacosx-version-min=${stdenv.hostPlatform.darwinMinVersion}/' Makefile
   '';
-
-  env.NIX_CFLAGS_COMPILE = toString (
-    optionals stdenv.hostPlatform.isDarwin [ "-Wno-missing-noreturn" ]
-    # GCC 16's -Wsfinae-incomplete fires on forward-declared types used in SFINAE traits;
-    # upstream demotes it to a warning in https://github.com/CleverRaven/Cataclysm-DDA/pull/86841
-    ++ optionals stdenv.cc.isGNU [ "-Wno-error=sfinae-incomplete" ]
-  );
 
   makeFlags = [
     "PREFIX=$(out)"
