@@ -7,17 +7,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "nextcloud-spreed-signaling";
-  version = "2.2.0";
+  version = "2.2.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "strukturag";
     repo = "nextcloud-spreed-signaling";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xQrfvy96tSe3hm2cYKSMSN23o+VQJ59V9Ighd1FqM30=";
+    hash = "sha256-LR69ZGvkrN7h4SqUdmHQ9+Rv7eOfSVBFu+XKWW05jQ4=";
   };
 
-  vendorHash = "sha256-U3V7RkyoKfdFlgIgkUi7nA1P9N1vXBgwHwCnC13RszQ=";
+  vendorHash = "sha256-OQtOncsUvrTSvPktgXRSg3zdZlGb3tJ7Qf3ROKVJdF8=";
 
   passthru.updateScript = nix-update-script { };
 
