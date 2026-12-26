@@ -608339,7 +608339,7 @@ self: {
       )
       {
         raptor2 = null;
-        inherit (pkgs) redland;
+        redland = null;
       };
 
   redo = callPackage (
