@@ -239,8 +239,6 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     # TODO: Many of these should likely be in `nativeBuildInputs`.
     cpio
-    # `-lmagic` in NIX_LDFLAGS
-    file
     cups
     freetype
     alsa-lib
@@ -419,19 +417,6 @@ stdenv.mkDerivation (finalAttrs: {
           ]
         );
 
-    NIX_LDFLAGS = lib.concatStringsSep " " (
-      lib.optionals (!headless) [
-        "-lfontconfig"
-        "-lcups"
-        "-lXinerama"
-        "-lXrandr"
-        "-lmagic"
-      ]
-      ++ lib.optionals (!headless && enableGtk) [
-        (if atLeast11 then "-lgtk-3" else "-lgtk-x11-2.0")
-        "-lgio-2.0"
-      ]
-    );
   }
   // lib.optionalAttrs (!atLeast11) {
     # OpenJDK 8 Hotspot cares about the host(!) version otherwise
@@ -551,6 +536,20 @@ stdenv.mkDerivation (finalAttrs: {
   # detect a cyclic reference and abort the build.
   # To fix that, we need to patch the binaries from each output in separate auto-patchelf executions.
   dontAutoPatchelf = true;
+  # dlopen'ed libraries
+  appendRunpaths = lib.makeLibraryPath (
+    lib.optional (!atLeast11) file
+    ++ [ glib ]
+    ++ lib.optionals (!headless) (
+      [
+        fontconfig
+        cups
+        libxinerama
+        libxrandr
+      ]
+      ++ lib.optionals enableGtk [ gtk3 ]
+    )
+  );
   postFixup = ''
     autoPatchelf -- $out
   ''
