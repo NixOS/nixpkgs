@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "huawei-lte-api";
-  version = "2.0.1";
+  version = "3.2.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Salamek";
     repo = "huawei-lte-api";
     tag = version;
-    hash = "sha256-5BXVzTt6M8sEJtsoz/CYezJWNQTcLEw8rLJd4mAPQks=";
+    hash = "sha256-yKa/eKfWv86D9PMqMqN4fw1Ulj2PyS1LB2+ZqTT6Tew=";
   };
 
   build-system = [ setuptools ];
