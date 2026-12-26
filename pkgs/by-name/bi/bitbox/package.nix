@@ -47,13 +47,19 @@ stdenv.mkDerivation rec {
 
   dontConfigure = true;
 
-  passthru.web = buildNpmPackage {
-    pname = "bitbox-web";
-    inherit version;
-    inherit src;
-    sourceRoot = "${src.name}/frontends/web";
-    npmDepsHash = "sha256-OPIlmPvlt2Ellxiin5VKl2SqGQB5mwd7euEL+zkIS60=";
-    installPhase = "cp -r build $out";
+  passthru = {
+    inherit breez-sdk-spark;
+
+    web = buildNpmPackage {
+      pname = "bitbox-web";
+      inherit version;
+      inherit src;
+      sourceRoot = "${src.name}/frontends/web";
+      npmDepsHash = "sha256-OPIlmPvlt2Ellxiin5VKl2SqGQB5mwd7euEL+zkIS60=";
+      installPhase = "cp -r build $out";
+    };
+
+    updateScript = ./update.sh;
   };
 
   buildPhase = ''
