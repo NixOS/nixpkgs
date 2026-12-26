@@ -31,7 +31,7 @@
   libx11,
   libxext,
   libxt,
-  dynamicDrivers ? true,
+  dynamicDrivers ? !stdenv.hostPlatform.isStatic,
 
   # for passthru.tests
   graphicsmagick,
@@ -176,17 +176,16 @@ stdenv.mkDerivation (finalAttrs: {
   # make check does nothing useful
   doCheck = false;
 
-  # don't build/install statically linked bin/gs
-  buildFlags = [
-    "so"
-  ]
-  # without -headerpad, the following error occurs on Darwin when compiling with X11 support (as of 10.02.0)
-  # error: install_name_tool: changing install names or rpaths can't be redone for: [...]libgs.dylib.10 (the program must be relinked, and you may need to use -headerpad or -headerpad_max_install_names)
-  ++ lib.optional (x11Support && stdenv.hostPlatform.isDarwin) "LDFLAGS=-headerpad_max_install_names";
-  installTargets = [ "soinstall" ];
+  # don't build/install statically linked bin/gs unless targeting a static host
+  buildFlags =
+    lib.optional (!stdenv.hostPlatform.isStatic) "so"
+    # without -headerpad, the following error occurs on Darwin when compiling with X11 support (as of 10.02.0)
+    # error: install_name_tool: changing install names or rpaths can't be redone for: [...]libgs.dylib.10 (the program must be relinked, and you may need to use -headerpad or -headerpad_max_install_names)
+    ++ lib.optional (x11Support && stdenv.hostPlatform.isDarwin) "LDFLAGS=-headerpad_max_install_names";
+  installTargets = [ (if stdenv.hostPlatform.isStatic then "install" else "soinstall") ];
 
   postInstall = ''
-    ln -s gsc "$out"/bin/gs
+    ${lib.optionalString (!stdenv.hostPlatform.isStatic) ''ln -s gsc "$out"/bin/gs''}
 
     cp -r Resource "$out/share/ghostscript/${finalAttrs.version}"
 
@@ -195,13 +194,13 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s "$fonts/share/fonts" "$out/share/ghostscript/fonts"
   '';
 
-  # validate dynamic linkage
+  # validate linkage
   doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
 
     $out/bin/gs --version
-    $out/bin/gsx --version
+    ${lib.optionalString (!stdenv.hostPlatform.isStatic) "$out/bin/gsx --version"}
     pushd examples
     for f in *.{ps,eps,pdf}; do
       echo "Rendering $f"
