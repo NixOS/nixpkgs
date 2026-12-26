@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "etherpad-lite";
-  version = "3.3.25";
+  version = "3.3.28";
 
   src = fetchFromGitHub {
     owner = "ether";
     repo = "etherpad";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VDRzSEuKCqL7eFWFzOhPEtSD0lrwMYPi/JO4Hao7jro=";
+    hash = "sha256-0OqvtrwmobTVw2q7gAYE1yvbaosPtg9kYRub9HLWKV8=";
   };
 
   patches = [
@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-rP0CwaUetRhw6Eel74xlv0c2wDf1wuEFyomPIbMjzxU=";
+    hash = "sha256-CUa7I7R1DZPSrnOJX6HbkZ92V+TPwi69oNuRoysjRUA=";
   };
 
   nativeBuildInputs = [
