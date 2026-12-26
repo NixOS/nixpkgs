@@ -9,7 +9,7 @@
 }:
 let
   sources = lib.importJSON ./sources.json;
-  inherit (sources) version;
+  version = lib.removePrefix "v" sources.version;
 
   src = applyPatches {
     src = fetchFromGitHub {
@@ -72,7 +72,8 @@ stdenv.mkDerivation rec {
 
     mkdir -p $out
     cp -r {public,bin,app,config,db,lib,vendor} $out/
-    cp -r {Rakefile,config.ru,.sure-version} $out/
+    cp -r {Rakefile,config.ru} $out/
+    printf '%s\n' "${version}" > $out/.sure-version
 
     ln -s /run/sure/tmp $out/tmp
     ln -s /run/sure/log $out/log
