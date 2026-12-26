@@ -27,7 +27,7 @@ let
           link
           pname
           ;
-        inherit (extension.shell_version_map.${shell-version}) version sha256 metadata;
+        inherit (extension.shell_version_map.${shell-version}) version sha256;
       }))
       # Build them
       (map buildShellExtension)
