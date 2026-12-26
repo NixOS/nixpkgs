@@ -73,11 +73,17 @@ stdenv.mkDerivation {
 
   passthru.updateScript = unstableGitUpdater { };
 
-  meta = {
+    meta = {
     description = "Screen recorder for Linux";
-    homepage = "https://www.maartenbaert.be/simplescreenrecorder";
+    homepage = "https://maartenbaert.be/simplescreenrecorder";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.linux;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [
+      not3meguy
+    ];
   };
 }
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
