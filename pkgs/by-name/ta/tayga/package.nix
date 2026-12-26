@@ -1,36 +1,21 @@
 {
   lib,
   stdenv,
+  coreutils,
   fetchFromGitHub,
-  fetchpatch2,
   nixosTests,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tayga";
-  version = "0.9.6";
+  version = "0.9.7";
 
   src = fetchFromGitHub {
     owner = "apalrd";
     repo = "tayga";
     tag = finalAttrs.version;
-    hash = "sha256-OsF2RqZzDvf8FMLHN6YAKvWfFgAIQfVkbBTC8hjf2dU=";
+    hash = "sha256-unzm7Q7ucJ97rWNqVYZ5BM/bYDQ9ANXWq2JxbdE1S1U=";
   };
-
-  patches = [
-    # nat64.c: call inet_ntop with properly sized buffers
-    # https://github.com/apalrd/tayga/pull/168
-    (fetchpatch2 {
-      url = "https://github.com/apalrd/tayga/commit/b41bd030846451d72b277854678b58370b1d5c8f.patch?full_index=1";
-      hash = "sha256-vFQTlZs9ghxdx4k/iODDOUBAglyll1OxUdTjzDtcwB0=";
-    })
-
-    # Fix build w/ glibc-2.44
-    (fetchpatch2 {
-      url = "https://github.com/apalrd/tayga/commit/807fe4e4510e697fef6916cd76d393a8ab8e495e.patch?full_index=1";
-      hash = "sha256-JqRKv5ZAlypQxYvhctBKPdWgC6Opxo1IV1niS5v2CfY=";
-    })
-  ];
 
   makeFlags = [
     "prefix=${placeholder "out"}"
@@ -46,7 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     substituteInPlace "$out/lib/systemd/system/tayga@.service" \
       --replace-fail "ExecSearchPath=/usr/local/sbin:/usr/sbin" "" \
-      --replace-fail "ExecStart=tayga" "ExecStart=$out/bin/tayga"
+      --replace-fail "ExecStart=tayga" "ExecStart=$out/bin/tayga" \
+      --replace-fail "/bin/kill" "${lib.getExe' coreutils "kill"}"
   '';
 
   env = lib.optionalAttrs stdenv.hostPlatform.is32bit {
