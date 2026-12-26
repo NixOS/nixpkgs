@@ -11,18 +11,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "libetebase";
-  version = "0.5.8";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "etesync";
     repo = "libetebase";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-B+MfnYbxIbgMHFWWOYhap1MEbV3/NNYuR9goJDTNn9A=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-FZAl6+lbKRHotyNuswR1V52HnW9mICn4IGDShAaIbQc=";
   };
 
-  cargoHash = "sha256-ZLQFERi38+0SUxWaYAL4AepgVuAQKo9pxjcMkzA55BM=";
-
-  env.SODIUM_USE_PKG_CONFIG = true;
+  cargoHash = "sha256-hSD9e979p4CPDLSsYe2rL8zm7fD+JEBn+WmNa86pDLA=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -39,7 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ln -s $out/lib/libetebase.so $out/lib/libetebase.so.0
   '';
 
-  passthru.tests.pkgs-config = testers.testMetaPkgConfig libetebase;
+  passthru.tests.pkg-config = testers.testMetaPkgConfig libetebase;
 
   meta = {
     description = "C library for Etebase";
