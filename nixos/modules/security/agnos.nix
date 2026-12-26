@@ -247,6 +247,10 @@ in
           assertion = !cfg.temporarilyOpenFirewall || config.networking.firewall.enable;
           message = "temporarilyOpenFirewall is only useful when firewall is enabled";
         }
+        {
+          assertion = !cfg.temporarilyOpenFirewall || config.networking.firewall.allowTemporaryPorts;
+          message = "temporarilyOpenFirewall requires networking.firewall.allowTemporaryPorts";
+        }
       ];
 
       systemd.services.agnos = {

@@ -79,16 +79,18 @@ in
       }
     ];
 
-    environment.systemPackages = [ pkgs.nixos-firewall-tool ];
+    environment.systemPackages = lib.optional cfg.allowTemporaryPorts pkgs.nixos-firewall-tool;
 
     networking.nftables.tables."nixos-fw".family = "inet";
     networking.nftables.tables."nixos-fw".content = ''
-      set temp-ports {
-        comment "Temporarily opened ports"
-        type inet_proto . inet_service
-        flags interval
-        auto-merge
-      }
+      ${lib.optionalString cfg.allowTemporaryPorts ''
+        set temp-ports {
+          comment "Temporarily opened ports"
+          type inet_proto . inet_service
+          flags interval
+          auto-merge
+        }
+      ''}
 
       ${lib.optionalString (cfg.checkReversePath != false) ''
         chain rpfilter {
@@ -165,7 +167,9 @@ in
           ) cfg.allInterfaces
         )}
 
-        meta l4proto . th dport @temp-ports accept
+        ${lib.optionalString cfg.allowTemporaryPorts ''
+          meta l4proto . th dport @temp-ports accept
+        ''}
 
         ${lib.optionalString cfg.allowPing ''
           icmp type echo-request ${
