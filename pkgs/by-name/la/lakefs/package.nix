@@ -12,13 +12,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "lakefs";
-  version = "1.88.0";
+  version = "1.89.1";
 
   src = fetchFromGitHub {
     owner = "treeverse";
     repo = "lakeFS";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QB52EKQyyRrL2oPh7KH5E+GiFvLgULSOZ8lgYvGRXyc=";
+    hash = "sha256-0nnx8D03qDaa5vnfGa3SzDgnXx9FcrVTiE6kS96VxwU=";
   };
 
   webui = buildNpmPackage {
@@ -41,7 +41,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/lakefs" ];
   proxyVendor = true;
-  vendorHash = "sha256-onaErYy7TrHmVPbN7TzntS7UZD1HSylHOAWjrf9B2UI=";
+  vendorHash = "sha256-0O/qynVfUvLZAyRrTnr2E4BUECKlWfsDN1d31/MfgEY=";
 
   ldflags = [
     "-s"
