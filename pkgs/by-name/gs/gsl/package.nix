@@ -7,25 +7,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gsl";
-  version = "2.8";
+  version = "2.9";
 
   outputs = [
     "out"
     "dev"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
     url = "mirror://gnu/gsl/gsl-${finalAttrs.version}.tar.gz";
-    hash = "sha256-apnu7RVjLGNUiVsd1ULtWoVcDxXZrRMmxv4rLJ5CMZA=";
+    hash = "sha256-mvdM2fLd6C8265urErbFbkCPL2NfVuCxF8spum3Rsx4=";
   };
-
-  patches = [
-    (fetchpatch {
-      url = "https://github.com/macports/macports-ports/raw/90be777d2ce451d3c23783cb2be0efab9732e4d0/math/gsl/files/patch-fix-linking.diff";
-      extraPrefix = "";
-      hash = "sha256-lweYndIxcM5+4ckIUubkD9XbJbqkfdK+y9c3aRzmq0M=";
-    })
-  ];
 
   preConfigure =
     if
@@ -36,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
       ''
     else
       null;
+
+  enableParallelBuilding = true;
 
   postInstall = ''
     moveToOutput bin/gsl-config "$dev"
