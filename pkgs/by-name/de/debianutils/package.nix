@@ -9,14 +9,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "debianutils";
-  version = "5.23.2";
+  version = "5.25";
 
   src = fetchFromGitLab {
     domain = "salsa.debian.org";
     owner = "debian";
     repo = "debianutils";
     rev = "debian/${finalAttrs.version}";
-    hash = "sha256-28pl0uua4gX65uZP1td87HfojKLvkjJbo8KPqpgg/0g=";
+    hash = "sha256-WINLSmH1FmK6eJ4ha2EQ9V0xRRb7zpRw1cHeTAqDWP4=";
   };
 
   nativeBuildInputs = [
