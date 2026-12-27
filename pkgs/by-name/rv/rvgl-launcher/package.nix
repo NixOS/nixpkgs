@@ -5,6 +5,7 @@
   copyDesktopItems,
   makeDesktopItem,
   buildFHSEnv,
+  gitUpdater,
 }:
 
 let
@@ -12,6 +13,8 @@ let
     pname = "rvgl-launcher-unwrapped";
     version = "0.1.23.1030a4-rev1";
     pyproject = true;
+
+    dontCheckPythonMetadata = true;
 
     src = fetchFromGitLab {
       owner = "re-volt";
@@ -46,6 +49,8 @@ let
       })
     ];
 
+    pythonImportsCheck = [ "rv_launcher" ];
+
     meta = {
       description = "Launcher and package manager for RVGL";
       longDescription = "RVGL Launcher is a cross-platform installer, launcher and package manager for RVGL";
@@ -59,7 +64,7 @@ let
   });
 
 in
-(buildFHSEnv {
+buildFHSEnv {
   # The launcher works well with the unwrapped section but the game itself when launched seems to require an FHS environment.
   pname = "rvgl-launcher";
   inherit (unwrapped) version meta;
@@ -87,11 +92,9 @@ in
 
   passthru = {
     inherit unwrapped;
+    updateScript = gitUpdater {
+      attrPath = "rvgl-launcher.unwrapped";
+      url = unwrapped.src.gitRepoUrl;
+    };
   };
-}).overrideAttrs
-  (
-    finalAttrs: previousAttrs: {
-      strictDeps = true;
-      __structuredAttrs = true;
-    }
-  )
+}
