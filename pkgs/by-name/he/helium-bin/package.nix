@@ -251,7 +251,10 @@ stdenv.mkDerivation (finalAttrs: {
           gpl3Only
           bsd3
         ];
-    maintainers = with lib.maintainers; [ ippyaku ];
+    maintainers = with lib.maintainers; [
+      ippyaku
+      wini
+    ];
     platforms = builtins.attrNames sources;
     mainProgram = "helium";
   };
