@@ -48,7 +48,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ski";
-  version = "0.7.15";
+  version = "0.7.16";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -57,10 +57,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "ilyamiro";
     repo = "Ski";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jBOawo4UOwXexdVNsg+LkXEMdGGpMPpb8k5t+m8+1zA=";
+    hash = "sha256-gBSSs2W/Hfo6XsuJvbmrDS1G/w8yxOm4RxFeAd+BDuQ=";
   };
 
-  cargoHash = "sha256-9vs4LjVCLXOnCLNc9cszbI7VO8yT13YR/PPElhBiDK0=";
+  cargoHash = "sha256-oeXzYKjAYOERLbl38YpIx3cZZkSsdUPrH6l5my9m7Mk=";
 
   nativeBuildInputs = [
     pkg-config
