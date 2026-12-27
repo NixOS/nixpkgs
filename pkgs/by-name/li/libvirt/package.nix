@@ -77,6 +77,9 @@
   # Runtime dependencies, Darwin
   qemu,
 
+  # Passthru tests
+  testers,
+
   # Options
   enableCeph ? false,
   enableGlusterfs ? false,
@@ -405,7 +408,12 @@ stdenv.mkDerivation (finalAttrs: {
     update-source-version perlPackages.SysVirt "$sysvirtVersion" --file="pkgs/top-level/perl-packages.nix"
   '';
 
-  passthru.tests.libvirtd = nixosTests.libvirtd;
+  passthru.tests = {
+    libvirtd = nixosTests.libvirtd;
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
 
   __structuredAttrs = true;
 
@@ -419,6 +427,12 @@ stdenv.mkDerivation (finalAttrs: {
       fpletz
       lovesegfault
       phip1611
+    ];
+    pkgConfigModules = [
+      "libvirt"
+      "libvirt-admin"
+      "libvirt-lxc"
+      "libvirt-qemu"
     ];
   };
 })
