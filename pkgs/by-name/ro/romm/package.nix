@@ -9,6 +9,7 @@
   p7zip,
   python3,
   runtimeShell,
+  nodejs_24,
 }:
 
 stdenvNoCC.mkDerivation (
@@ -174,6 +175,8 @@ stdenvNoCC.mkDerivation (
         npmDepsHash = "sha256-VvFiIZZo2yeWkP3Sa9zvvaoikCnLb9iLti76JBXg9aU=";
         npmFlags = [ "--ignore-scripts" ];
         makeCacheWritable = true;
+
+        nodejs = nodejs_24;
 
         installPhase = ''
           runHook preInstall
