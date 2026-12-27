@@ -54,13 +54,13 @@
     "vendorHash": "sha256-bnd1bilN5pf3detQMgnfklAXl4WsNUQIR0ULwktT63s="
   },
   "aminueza_minio": {
-    "hash": "sha256-982hHwZQJO3b0qsN58QZRP/BbVgBwy9jAUHN+NnwHvY=",
+    "hash": "sha256-qCR6P//RWs2aiD6O3Lkbr0tqZyZ9+3p88+Z+Nf5kn4w=",
     "homepage": "https://registry.terraform.io/providers/aminueza/minio",
     "owner": "aminueza",
     "repo": "terraform-provider-minio",
-    "rev": "v3.48.2",
+    "rev": "v3.49.1",
     "spdx": "AGPL-3.0",
-    "vendorHash": "sha256-2W0al7uPappE8p6DuZTr0qnLQKFTR3iWvh5hSJRlhbg="
+    "vendorHash": "sha256-0fvHaxNN0FNWG5wiE9ATEvewVeWmDRB/eU92RwtAYDM="
   },
   "archessmn_powerdns": {
     "hash": "sha256-gQRB8tnFHhXNId9J8947ffizIWTKEetOnc+QMnjaB48=",
