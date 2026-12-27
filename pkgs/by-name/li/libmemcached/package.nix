@@ -10,6 +10,7 @@
   libevent,
   ctestCheckHook,
   memcached,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -60,6 +61,15 @@ stdenv.mkDerivation (finalAttrs: {
     "memcached_regression_lp583031"
   ];
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
   __structuredAttrs = true;
 
   meta = {
@@ -68,5 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Open source C/C++ client library and tools for the memcached server";
     license = lib.licenses.bsd3;
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+    pkgConfigModules = [ "libmemcached" ];
+    cmakeConfigModules = [ "libmemcached" ];
   };
 })
