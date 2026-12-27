@@ -15,6 +15,7 @@
 
     open = {
       networking.nftables.enable = true;
+      networking.firewall.checkReversePath = "strict";
       services.firewalld = {
         enable = true;
         settings.DefaultZone = "trusted";
@@ -34,6 +35,12 @@
     walled.succeed("firewall-cmd --query-service=dhcpv6-client")
 
     open.wait_for_unit("network.target")
+
+    with subtest("reverse path filtering"):
+      walled.succeed("test $(sysctl -n net.ipv4.conf.all.rp_filter) = 2")
+      walled.succeed("grep -Fx IPv6_rpfilter=loose /etc/firewalld/firewalld.conf")
+      open.succeed("test $(sysctl -n net.ipv4.conf.all.rp_filter) = 1")
+      open.succeed("grep -Fx IPv6_rpfilter=strict /etc/firewalld/firewalld.conf")
 
     with subtest("walled local httpd works"):
       walled.succeed("curl -v http://localhost/ >&2")
