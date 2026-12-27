@@ -16,7 +16,7 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "2026.07.18";
+  version = "2026.12.23";
   pname = "zathura-pdf-mupdf";
 
   strictDeps = true;
@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "pwmt";
     repo = "zathura-pdf-mupdf";
     tag = finalAttrs.version;
-    hash = "sha256-zHqs+7Pu6ps4+PV/3rW1FETQVcat2QlPpUvwQXPHgV8=";
+    hash = "sha256-wIhi/KllzV3nFVnKImP+r56d/sbPqczJt7yhpdMJDHc=";
   };
 
   nativeBuildInputs = [
