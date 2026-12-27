@@ -8,24 +8,26 @@
   tzdata,
   pdoc,
   pydantic,
+  pyparsing,
   pytest-aiohttp,
   pytest-benchmark,
   pytestCheckHook,
   python-dateutil,
+  pyyaml,
   setuptools,
   syrupy,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "ical";
-  version = "14.3.1";
+  version = "14.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "allenporter";
     repo = "ical";
     tag = finalAttrs.version;
-    hash = "sha256-PqFeb+dPKC3BhHHREjME9PRVz6fU4W3EFok90Z8ETWU=";
+    hash = "sha256-8EDTL3R6pQdd0EoQFMwXxuGae4d70pvyk7+toOg748E=";
   };
 
   build-system = [ setuptools ];
@@ -44,9 +46,11 @@ buildPythonPackage (finalAttrs: {
     emoji
     freezegun
     pdoc
+    pyparsing
     pytest-aiohttp
     pytest-benchmark
     pytestCheckHook
+    pyyaml
     syrupy
   ]
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
