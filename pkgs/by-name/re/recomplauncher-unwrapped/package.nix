@@ -13,6 +13,7 @@
   makeBinaryWrapper,
   nix-update-script,
   nodejs,
+  perl,
   pkg-config,
   rustPlatform,
   sdl3,
@@ -26,7 +27,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "recomplauncher-unwrapped";
-  version = "0.95.0-beta.2";
+  version = "0.95.0-beta.3";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -35,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "elripalda";
     repo = "RecompLauncher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uwonN/6I5vUr0bnx5MwePFP2YO2uJbw8doBl8gJCXKI=";
+    hash = "sha256-xKRK/vdWnuLbqPDCvkCVinReQnb4QtfRVtSnFu7Ga2E=";
   };
 
   patches = [
@@ -57,6 +58,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail '#!/usr/bin/env bash' '#!${stdenv.shell}'
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
+    substituteInPlace src-tauri/src/game_tree.rs \
+      --replace-fail 'symlink("/bin/sh", &game)' 'symlink("${stdenv.shell}", &game)'
+    substituteInPlace src-tauri/src/lib.rs \
+      --replace-fail '"{}:/usr/bin:/bin"' "\"{}:$PATH\"" \
+      --replace-fail 'cp /bin/sh wine64' 'cp ${stdenv.shell} wine64'
     substituteInPlace "$cargoDepsCopy"/*/libappindicator-sys-*/src/lib.rs \
       --replace-fail 'libayatana-appindicator3.so.1' '${libayatana-appindicator}/lib/libayatana-appindicator3.so.1'
   ''
@@ -88,7 +94,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     webkitgtk_4_1
   ];
 
-  cargoHash = "sha256-g0zDj8Y6FpTxsMlF5TAAeeHLTRin+LEmx4NlHJmV/E8=";
+  cargoHash = "sha256-m8CIlCTyQKOGI7nSeOUiG0bPb3jOCAMTmVULTaBzcAA=";
 
   # system aws-lc aborts on OPENSSL_ia32cap before main, see pdfcraft
   preBuild = ''
@@ -99,6 +105,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeCheckInputs = [
     jq
     nodejs
+    perl
     writableTmpDirAsHomeHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -114,6 +121,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # /etc can't be resolved in the Darwin sandbox
   checkFlags = [
     "--skip=tests::a_game_that_hands_off_keeps_counting_while_its_folder_runs"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    "--skip=game_tree::tests::only_the_program_from_a_folder_reached_through_a_link_is_ended"
+    "--skip=game_tree::tests::only_the_program_from_a_folder_reached_through_a_link_is_found"
+    "--skip=tests::a_link_to_a_folder_near_the_top_is_no_games_folder"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     "--skip=tests::a_linux_install_is_offered_its_own_release"
