@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "Time, scheduling, and tasks — all in one beautiful calendar.";
+    description = "Calendar app from Notion";
     homepage = "https://www.notion.com/product/calendar";
     license = lib.licenses.unfree;
     maintainers = [ lib.maintainers.yippii ];
