@@ -43,14 +43,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "httpx2";
-  version = "2.18.1";
+  version = "2.18.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pydantic";
     repo = "httpx2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ydotOA0Sh+Me/9RHhA3xgFWVvwG1+P+h7T8lLf2ggYs=";
+    hash = "sha256-GaZJjlQ3fRzO8gx0dDeT9yiYQI1OrSyV4kT7YfQyy0k=";
   };
 
   postPatch = ''
@@ -121,10 +121,6 @@ buildPythonPackage (finalAttrs: {
     # TODO?
     "test_keepalive_ping"
   ];
-
-  passthru.tests = {
-    inherit httpx2;
-  };
 
   __darwinAllowLocalNetworking = true;
 
