@@ -9,14 +9,14 @@
 
 python314Packages.buildPythonApplication (finalAttrs: {
   pname = "icloudpd";
-  version = "1.36.2";
+  version = "1.37.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "icloud-photos-downloader";
     repo = "icloud_photos_downloader";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0WeAH2S411ubEEaYQJmEzj1UeYmgGb23StTLEgdCLcQ=";
+    hash = "sha256-gTmL/IDqrcdjbw2I0MgJD7rLKAAKb8tDohXKEUyqhnU=";
   };
 
   pythonRelaxDeps = true;
