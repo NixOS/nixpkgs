@@ -8,7 +8,7 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "prometheus-borgmatic-exporter";
-  version = "0.6.2";
+  version = "0.6.4";
   pyproject = true;
 
   # The python project is called borgmatic-exporter
@@ -18,7 +18,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "maxim-mityutko";
     repo = "borgmatic-exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ahuyb+jVraE2iqspAB6NO5iD4MVRNhs1uOEX9CUrumA=";
+    hash = "sha256-AVPMfjSM2inZ105II1bOVgknPTAV7ZFRICGtZlaJDkQ=";
   };
 
   pythonRelaxDeps = [ "prometheus-client" ];
