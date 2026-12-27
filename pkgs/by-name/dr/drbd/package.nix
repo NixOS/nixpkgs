@@ -17,6 +17,8 @@
   udevCheckHook,
   gettext,
   versionCheckHook,
+  writeShellScriptBin,
+  python3,
 
   # drbd-utils are compiled twice, once with forOCF = true to extract
   # its OCF definitions for use in the ocf-resource-agents derivation,
@@ -84,29 +86,26 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     patchShebangs .
     substituteInPlace user/v84/drbdadm_usage_cnt.c \
-      --replace '"/lib/drbd");' \
-                '"${placeholder "out"}/lib/drbd");'
+      --replace-fail '"/lib/drbd");' \
+                     '"${placeholder "out"}/lib/drbd");'
     substituteInPlace user/v9/drbdsetup_linux.c \
-      --replace 'ret = system("/sbin/modprobe drbd");' \
-                'ret = system("${kmod}/bin/modprobe drbd");'
+      --replace-fail 'ret = system("/sbin/modprobe drbd");' \
+                     'ret = system("${kmod}/bin/modprobe drbd");'
     substituteInPlace user/v84/drbdsetup.c \
-      --replace 'system("/sbin/modprobe drbd")' \
-                'system("${kmod}/bin/modprobe drbd")'
-    substituteInPlace documentation/ra2refentry.xsl \
-      --replace "http://www.oasis-open.org/docbook/xml/4.4/docbookx.dtd" \
-                "${docbook_xml_dtd_44}/xml/dtd/docbook/docbookx.dtd"
+      --replace-fail 'system("/sbin/modprobe drbd")' \
+                     'system("${kmod}/bin/modprobe drbd")'
     function patch_docbook45() {
       substituteInPlace $1 \
-        --replace "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" \
-                  "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
+        --replace-fail "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" \
+                       "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
     }
     patch_docbook45 documentation/v9/drbd.conf.xml.in
     patch_docbook45 documentation/v9/drbdsetup.xml.in
     patch_docbook45 documentation/v84/drbdsetup.xml
     patch_docbook45 documentation/v84/drbd.conf.xml
     substituteInPlace user/v9/drbdtool_common.c \
-      --replace 'add_component_to_path("/lib/drbd");' \
-                'add_component_to_path("${placeholder "out"}/lib/drbd");'
+      --replace-fail 'add_component_to_path("/lib/drbd");' \
+                     'add_component_to_path("${placeholder "out"}/lib/drbd");'
   '';
 
   preConfigure = ''
@@ -120,7 +119,28 @@ stdenv.mkDerivation (finalAttrs: {
   versionCheckProgram = [ "${placeholder "out"}/bin/drbdadm" ];
   versionCheckProgramArg = "--version";
 
-  passthru.tests.drbd = nixosTests.drbd;
+  preFixup = ''
+    # Don't pull in large dependencies for scripts, but also don't leave them impurely executable
+    # Requires python, included in passthru instead
+    chmod a-x $out/lib/drbd/tnf-drbd-fence.py
+  '';
+
+  passthru = {
+    tests.drbd = nixosTests.drbd;
+
+    tnf-drbd-fence =
+      let
+        python = python3.withPackages (ps: [
+          ps.lxml
+          ps.python-dateutil
+        ]);
+      in
+      writeShellScriptBin "tnf-drbd-fence.py" ''
+        exec ${python.interpreter} ${finalAttrs.finalPackage}/lib/drbd/tnf-drbd-fence.py "$@"
+      '';
+  };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://linbit.com/drbd/";
