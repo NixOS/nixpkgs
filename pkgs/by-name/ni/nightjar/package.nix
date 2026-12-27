@@ -74,7 +74,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nightjar";
-  version = "8.1.5";
+  version = "8.1.6";
 
   __structuredAttrs = true;
 
@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "RamazanKara";
     repo = "nightjar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GbMvP7p/SCEYsgABTfjjl4mngX5rKwpX4V6lh1iLbfk=";
+    hash = "sha256-E2x2DHkFoGcQefsMvT0HUxtup8E89b6uppZFun7udno=";
     # patched SDL, can't use sdl3 from nixpkgs
     fetchSubmodules = true;
   };
