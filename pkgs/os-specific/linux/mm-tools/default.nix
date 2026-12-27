@@ -1,4 +1,5 @@
 {
+  lib,
   stdenv,
   linux,
   python3,
@@ -25,6 +26,6 @@ stdenv.mkDerivation {
   meta = {
     inherit (linux.meta) license platforms;
     description = "Set of virtual memory tools";
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.jm5905938 ];
   };
 }
