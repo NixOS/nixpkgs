@@ -1,7 +1,7 @@
 {
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   lib,
   # dependencies
   flask,
@@ -62,7 +62,7 @@ buildPythonPackage rec {
     hash = "sha256-Bxcj/BwEMd/Qzhs9cI2sAPzmQ0Ge/Gw2LztS7IrSCA4=";
   };
 
-  build-system = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   dependencies = [
     flask
