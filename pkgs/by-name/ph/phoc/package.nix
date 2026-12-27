@@ -1,8 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitLab,
-  callPackage,
+  fetchzip,
   meson,
   ninja,
   pkg-config,
@@ -21,33 +20,18 @@
   libxkbcommon,
   wlroots_0_20,
   libxcb-wm,
-  nix-update-script,
+  directoryListingUpdater,
   nixosTests,
   testers,
   gmobile,
 }:
-
-let
-  # Derived from subprojects/gvdb.wrap
-  gvdb = fetchFromGitLab {
-    domain = "gitlab.gnome.org";
-    owner = "GNOME";
-    repo = "gvdb";
-    rev = "4758f6fb7f889e074e13df3f914328f3eecb1fd3";
-    hash = "sha256-4mqoHPlrMPenoGPwDqbtv4/rJ/uq9Skcm82pRvOxNIk=";
-  };
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "phoc";
   version = "0.59.0";
 
-  src = fetchFromGitLab {
-    domain = "gitlab.gnome.org";
-    group = "World";
-    owner = "Phosh";
-    repo = "phoc";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-yqoGrkkHNBwUwtq29h5zQiIK4puj3B6Wmxvi/vqWOY4=";
+  src = fetchzip {
+    url = "https://sources.phosh.mobi/releases/phoc/phoc-${finalAttrs.version}.tar.xz";
+    hash = "sha256-HKpjBm261eUkJH8ICOa795OUPu5QN6WPAp0zjfxf5qw=";
   };
 
   nativeBuildInputs = [
@@ -76,10 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
     gmobile
   ];
 
-  postPatch = ''
-    ln -s ${gvdb} subprojects/gvdb
-  '';
-
   mesonFlags = [ "-Dembed-wlroots=disabled" ];
 
   # Phoc needs its own wlroots patches (text-input-v3 version 2, layer-shell revert).
@@ -101,8 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     tests.version = testers.testVersion {
       package = finalAttrs.finalPackage;
     };
-    tests.dependency-versions = callPackage ./test-dependency-versions.nix { inherit gvdb; };
-    updateScript = nix-update-script { };
+    updateScript = directoryListingUpdater { pname = "phoc"; };
   };
 
   meta = {
@@ -113,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       zhaofengli
       armelclo
+      ungeskriptet
     ];
     platforms = lib.platforms.linux;
   };
