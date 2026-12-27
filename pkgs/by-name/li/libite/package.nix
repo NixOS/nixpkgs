@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libite";
-  version = "2.6.2";
+  version = "2.7.0";
 
   src = fetchFromGitHub {
     owner = "troglobit";
     repo = "libite";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-hm3cd7UnskfwEvcMRGHei8KLt0k+WlCzB1LMnZdYo+g=";
+    sha256 = "sha256-8A5Yr6l1I+UQ14I9YFmsEvxYjWuCwLUYmRHNb36xs4g=";
   };
 
   nativeBuildInputs = [
