@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-jsonschema";
-  version = "4.26.0.20261006";
+  version = "4.26.0.20261224";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_jsonschema";
     inherit (finalAttrs) version;
-    hash = "sha256-PrfbYbaBnUCt39qscXPnSQcafUqaQ5TwyERZjshLJQA=";
+    hash = "sha256-MhdA4xgDW5Mh3S7v+I5DFMHIzO3MfzOfYBI5Tu/lRi8=";
   };
 
   build-system = [ setuptools ];
