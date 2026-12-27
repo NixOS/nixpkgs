@@ -4,6 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   doxygen,
+  pkgConfigCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -29,7 +30,12 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [ "--disable-network-tests" ];
   doCheck = true;
 
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ pkgConfigCheckHook ];
+  pkgConfigModules = [ "liblo" ];
+
   meta = {
+    inherit (finalAttrs) pkgConfigModules;
     description = "Lightweight library for Open Sound Control (OSC)";
     homepage = "https://liblo.sourceforge.net/";
     changelog = "https://github.com/radarsat1/liblo/releases/tag/${finalAttrs.version}";
