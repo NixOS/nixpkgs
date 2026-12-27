@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation {
   pname = "vgmtools";
-  version = "0.1-unstable-2026-11-08";
+  version = "0.1-unstable-2026-12-23";
 
   src = fetchFromGitHub {
     owner = "vgmrips";
     repo = "vgmtools";
-    rev = "e566f95562ec49d8217c727e914313bf3fdcb08f";
-    hash = "sha256-hB6WyJcegPad9QEgLzJdTgtaX1uCXzbeQAzOVaODSKM=";
+    rev = "a5ac11df71c8bef6410eb1277347489b833a5cb3";
+    hash = "sha256-HdDvpcWfp5zvVOOMdkFNVaNQaOULd5E1EjBW3y2h/5U=";
   };
 
   nativeBuildInputs = [
