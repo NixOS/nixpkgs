@@ -4,6 +4,7 @@
   copyDesktopItems,
   fetchFromGitHub,
   makeDesktopItem,
+  nix-update-script,
   nodejs_24,
 }:
 
@@ -90,6 +91,8 @@ buildNpmPackage (finalAttrs: {
       categories = [ "Development" ];
     })
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Cyber Swiss Army Knife for encryption, encoding, compression and data analysis";
