@@ -36,6 +36,7 @@
   systemdLibs,
   libGL,
   krb5,
+  e2fsprogs,
   unixodbc,
 }:
 
@@ -101,6 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
     expat
     libgbm
     krb5
+    e2fsprogs
     unixodbc
   ];
 
@@ -146,6 +148,10 @@ stdenv.mkDerivation (finalAttrs: {
           libGL
         ]
       } $out/opt/beekeeper-studio/beekeeper-studio-bin
+
+    # Link the libraries that the Kerberos addon loads with dlopen.
+    patchelf --add-needed libgssapi_krb5.so.2 --add-needed libcom_err.so.2 \
+      $out/opt/beekeeper-studio/resources/app.asar.unpacked/node_modules/kerberos/build/Release/kerberos.node
   '';
 
   passthru.updateScript = ./update.sh;
