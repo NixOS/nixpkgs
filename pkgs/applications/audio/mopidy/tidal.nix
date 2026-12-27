@@ -7,17 +7,17 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "Mopidy-Tidal";
-  version = "0.3.12";
+  version = "0.3.14";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "EbbLabs";
     repo = "mopidy-tidal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1u1MMLtVNZkVhmUr5DW34TlJ2s/YGRKXjqi+SrtClR4=";
+    hash = "sha256-eJq9sm5J8tJ4qg8PZxDKCLSnccl2KVpIhsPehiP6RT0=";
   };
 
-  build-system = [ python3Packages.poetry-core ];
+  build-system = [ python3Packages.uv-build ];
 
   dependencies = [
     mopidy
@@ -25,9 +25,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   nativeCheckInputs = with python3Packages; [
-    pytestCheckHook
+    httpx
+    pytest-asyncio
+    pytest-cases
+    pytest-cov-stub
+    pytest-httpserver
     pytest-mock
+    pytestCheckHook
+    trustme
   ];
+
+  # the playback proxy tests bind to localhost
+  __darwinAllowLocalNetworking = true;
 
   enabledTestPaths = [ "tests/" ];
 
