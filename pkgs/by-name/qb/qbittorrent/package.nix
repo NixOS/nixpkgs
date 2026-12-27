@@ -6,6 +6,7 @@
   guiSupport ? true,
   lib,
   libtorrent-rasterbar,
+  makeWrapper,
   nix-update-script,
   openssl,
   pkg-config,
@@ -33,19 +34,19 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     pkg-config
-    wrapGAppsHook3
-    qt6.wrapQtAppsHook
-  ];
+    qt6.qttools
+  ]
+  ++ lib.optional guiSupport wrapGAppsHook3
+  ++ (if guiSupport || !stdenv.hostPlatform.isLinux then [ qt6.wrapQtAppsHook ] else [ makeWrapper ]);
 
   buildInputs = [
     boost
     libtorrent-rasterbar
     openssl
     qt6.qtbase
-    qt6.qtsvg
-    qt6.qttools
     zlib
   ]
+  ++ lib.optional guiSupport qt6.qtsvg
   ++ lib.optionals guiSupport [ dbus ]
   ++ lib.optionals (guiSupport && stdenv.hostPlatform.isLinux) [ qt6.qtwayland ]
   ++ lib.optionals trackerSearch [ python3 ];
@@ -60,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals (!webuiSupport) [ "-DWEBUI=OFF" ];
 
-  qtWrapperArgs = lib.optionals trackerSearch [
+  qtWrapperArgs = lib.optionals (guiSupport && trackerSearch) [
     "--prefix"
     "PATH"
     ":"
@@ -68,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   dontWrapGApps = true;
+  # Run the selected wrapper explicitly in postFixup below.
+  dontWrapQtApps = true;
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
     APP_NAME=qbittorrent${lib.optionalString (!guiSupport) "-nox"}
@@ -76,9 +79,33 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper $out/{Applications/$APP_NAME.app/Contents/MacOS,bin}/$APP_NAME
   '';
 
-  preFixup = ''
+  preFixup = lib.optionalString guiSupport ''
     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
+
+  postFixup =
+    if guiSupport || !stdenv.hostPlatform.isLinux then
+      ''
+        unset dontWrapQtApps
+        wrapQtAppsHook
+      ''
+    else
+      ''
+        wrapProgram $out/bin/qbittorrent-nox \
+          ${lib.escapeShellArgs (
+            [
+              "--set"
+              "QT_PLUGIN_PATH"
+              "${qt6.qtbase}/lib/qt-6/plugins"
+            ]
+            ++ lib.optionals trackerSearch [
+              "--prefix"
+              "PATH"
+              ":"
+              (lib.makeBinPath [ python3 ])
+            ]
+          )}
+      '';
 
   passthru = {
     updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
@@ -99,6 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       Anton-Latukha
       kashw2
+      usovalx
     ];
     mainProgram = "qbittorrent" + lib.optionalString (!guiSupport) "-nox";
   };
