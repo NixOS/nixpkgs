@@ -21,10 +21,7 @@ buildPythonPackage rec {
     hash = "sha256-IbBNdtRZdXrN6dyR0cdKsrx3kxxBTUmfAxmuJy4p5x4=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail poetry-core==1.8.0 poetry-core
-  '';
+  pythonRelaxBuildSystem = [ "poetry-core" ];
 
   build-system = [ poetry-core ];
 
