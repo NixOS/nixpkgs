@@ -18,10 +18,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-VOy2iDUOAzmiHMrMRDQGcgbBeBx4VdoCey8JgmhvIaE=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'requires = ["hatchling==1.33.0"]' 'requires = ["hatchling"]'
-  '';
+  pythonRelaxBuildSystem = [ "hatchling" ];
 
   build-system = [
     python3Packages.hatchling
