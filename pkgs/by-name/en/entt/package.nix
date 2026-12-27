@@ -3,6 +3,9 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  ctestCheckHook,
+  gtest,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,7 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "ENTT_INSTALL" true)
+  ]
+  ++ lib.optionals finalAttrs.finalPackage.doCheck [
+    (lib.cmakeBool "ENTT_BUILD_TESTING" true)
+    (lib.cmakeBool "ENTT_FIND_GTEST_PACKAGE" true)
   ];
+
+  doCheck = true;
+  nativeCheckInputs = [ ctestCheckHook ];
+  checkInputs = [ gtest ];
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
   meta = {
     description = "Header-only library for game programming and much more written in modern C++";
@@ -32,5 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ iamanaws ];
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "entt" ];
   };
 })
