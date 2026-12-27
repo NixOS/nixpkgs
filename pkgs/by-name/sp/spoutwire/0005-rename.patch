@@ -1,0 +1,154 @@
+diff --git a/misc/spout2pw.sh b/misc/spout2pw.sh
+index a5bc25e..cd42738 100755
+--- a/misc/spout2pw.sh
++++ b/misc/spout2pw.sh
+@@ -12,50 +12,50 @@ setup_logging() {
+     fi
+     if [ -n "$zenity" ] && [ -e "$zenity" ]; then
+         show_info() {
+-            echo -e "** Spout2PW info: $*"
++            echo -e "** spoutwire info: $*"
+             [ "$quiet" == 1 ] && return
+-            $zenity --width=600 --title="Spout2PW" --info --text="$*" || true
++            $zenity --width=600 --title="spoutwire" --info --text="$*" || true
+         }
+         show_warning() {
+-            echo -e "** Spout2PW warning: $*"
++            echo -e "** spoutwire warning: $*"
+             [ "$quiet" == 1 ] && return
+-            $zenity --width=600 --title="Spout2PW warning" --warning --text="$*" || true
++            $zenity --width=600 --title="spoutwire warning" --warning --text="$*" || true
+         }
+         show_error() {
+-            echo -e "** Spout2PW error: $*"
++            echo -e "** spoutwire error: $*"
+             [ "$quiet" == 1 ] && return
+-            $zenity --width=600 --title="Spout2PW error" --error --text="$*" || true
++            $zenity --width=600 --title="spoutwire error" --error --text="$*" || true
+         }
+     elif [ -n "$kdialog" ] && [ -e "$kdialog" ]; then
+         show_info() {
+-            echo -e "** Spout2PW info: $*"
++            echo -e "** spoutwire info: $*"
+             [ "$quiet" == 1 ] && return
+-            $kdialog --title="Spout2PW" --msgbox "$*" || true
++            $kdialog --title="spoutwire" --msgbox "$*" || true
+         }
+         show_warning() {
+-            echo -e "** Spout2PW warning: $*"
++            echo -e "** spoutwire warning: $*"
+             [ "$quiet" == 1 ] && return
+-            $kdialog --title="Spout2PW warning" --sorry "$*" || true
++            $kdialog --title="spoutwire warning" --sorry "$*" || true
+         }
+         show_error() {
+-            echo -e "** Spout2PW error: $*"
++            echo -e "** spoutwire error: $*"
+             [ "$quiet" == 1 ] && return
+-            $kdialog --title="Spout2PW error" --sorry "$*" || true
++            $kdialog --title="spoutwire error" --sorry "$*" || true
+         }
+     else
+         show_info() {
+-            echo -e "** Spout2PW info: $*"
++            echo -e "** spoutwire info: $*"
+         }
+         show_warning() {
+-            echo -e "** Spout2PW warning: $*"
++            echo -e "** spoutwire warning: $*"
+         }
+         show_error() {
+-            echo -e "** Spout2PW error: $*"
++            echo -e "** spoutwire error: $*"
+         }
+     fi
+ 
+     log() {
+-        echo "Spout2PW(debug): $*"
++        echo "spoutwire(debug): $*"
+     }
+ 
+     fatal() {
+@@ -199,8 +199,8 @@ steamrt_checkpath() {
+     done
+ 
+     fatal \
+-"Spout2PW is installed at $spout2pw. This is incompatible with Steam Runtime.
+-Please move Spout2PW such that the full path starts with one of the following directories:
++"spoutwire is installed at $spout2pw. This is incompatible with Steam Runtime.
++Please move spoutwire such that the full path starts with one of the following directories:
+ 
+ $dirs
+ "
+@@ -302,7 +302,7 @@ setup_steam() {
+         if [ ! -z "$STEAM_COMPAT_INSTALL_PATH" ]; then
+             export SPOUT2PW_INSTANCE="$(basename "$STEAM_COMPAT_INSTALL_PATH")"
+         elif [ ! -z "$STEAM_COMPAT_APP_ID" ]; then
+-            export SPOUT2PW_INSTANCE="Spout2PW-$STEAM_COMPAT_APP_ID"
++            export SPOUT2PW_INSTANCE="spoutwire-$STEAM_COMPAT_APP_ID"
+         fi
+     fi
+ }
+@@ -369,7 +369,7 @@ check_spout2pw_install() {
+         return 0
+     }
+ 
+-    log "Checking for spout2pw files"
++    log "Checking for spoutwire files"
+ 
+     # Check spout2pw.exe is present and is a real executable (not a Wine stub)
+     check_file "$spout2pw/spout2pw-dlls/x86_64-windows/spout2pw.exe" "$system32/spout2pw.exe" || return 1
+@@ -390,11 +390,11 @@ check_spout2pw_install() {
+ 
+ prepare_prefix() {
+     if check_spout2pw_install; then
+-        log "Spout2PW install is up-to-date"
++        log "spoutwire install is up-to-date"
+         return
+     fi
+ 
+-    show_info "Installing/updating Spout2PW into Wine prefix..."
++    show_info "Installing/updating spoutwire into Wine prefix..."
+ 
+     # Delete spurious syswow64 copies
+     for file in $spout2pw_builtindlls; do
+@@ -448,7 +448,7 @@ prepare_prefix() {
+ 
+ prepare_proton() {
+     if ! grep -q 'WINEDLLPATH.*in os.environ' "$protonpath/proton"; then
+-        fatal "This Proton version is too old to work with Spout2PW.\n\nSpout2PW requires a recent Proton 10 or Proton 11 build from here: \033]8;;URL\033\\https://github.com/tasokait/proton-ge-spout2pw-fixes\033]8;;\033\\"
++        fatal "This Proton version is too old to work with spoutwire.\n\spoutwire requires a recent Proton 10 or Proton 11 build from here: \033]8;;URL\033\\https://github.com/tasokait/proton-ge-spout2pw-fixes\033]8;;\033\\"
+     fi
+ 
+     declare -g version="$(grep "^;; Version:" "$protonpath/files/share/wine/wine.inf" | cut -d: -f2 | sed -e 's/^ *//' -e 's/ *$//')"
+@@ -461,7 +461,7 @@ prepare_proton() {
+         "Wine 11."*)
+         ;;
+         *)
+-            fatal "Unsupported Wine/Proton version: $version.\n\nSpout2PW currently requires Proton 10/11."
++            fatal "Unsupported Wine/Proton version: $version.\n\spoutwire currently requires Proton 10/11."
+         ;;
+     esac
+ 
+@@ -489,7 +489,7 @@ main() {
+ 
+     setup_logging
+ 
+-    log "Spout2PW install path: $spout2pw"
++    log "spoutwire install path: $spout2pw"
+ 
+     enable_debug=0
+     while [ "$#" -ge 1 ]; do
+@@ -532,10 +532,10 @@ main() {
+             exit 1
+         ;;
+         *)
+-            fatal "Unknown command: $verb. spout2pw only supports Steam/Proton and umu-run."
++            fatal "Unknown command: $verb. spoutwire only supports Steam/Proton and umu-run."
+     esac
+ 
+-    log "App name: ${SPOUT2PW_APPNAME:-Spout2PW}"
++    log "App name: ${SPOUT2PW_APPNAME:-spoutwire}"
+     log "Instance name: $SPOUT2PW_INSTANCE"
+ 
+     validate_paths
