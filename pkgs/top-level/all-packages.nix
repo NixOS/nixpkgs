@@ -4928,7 +4928,6 @@ with pkgs;
   db4 = db48;
   db5 = db53;
   db6 = db60;
-  db62 = callPackage ../development/libraries/db/db-6.2.nix { };
 
   # Multi-arch "drivers" which we want to build for i686.
   driversi686Linux = recurseIntoAttrs {
