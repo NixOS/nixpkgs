@@ -40,6 +40,9 @@ buildPythonApplication (finalAttrs: {
     setuptools
   ];
 
+  # 5.1.1 has version in dist-info as 5.1
+  dontCheckPythonMetadata = true;
+
   nativeCheckInputs = [
     hypothesis
     pytestCheckHook
