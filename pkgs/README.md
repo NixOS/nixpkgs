@@ -1128,6 +1128,22 @@ Similar to `gitUpdater`, but updates the `rev` and `version` attribute per [Nixp
 
 <!-- TODO: Describe `httpTwoLevelsUpdater`? -->
 
+#### `inTreeCargoUpdater`
+
+Used for Rust packages whose source lives in Nixpkgs.
+It updates the dependencies in `Cargo.lock`, ignoring crate versions published less than 7 days ago.
+If anything changed, it also bumps the patch version in `Cargo.toml` and in the Nix file, because [nixpkgs-update](https://github.com/NixOS/nixpkgs-update) ignores updates that do not change the version.
+The Nix file must contain the version as a literal string.
+
+```nix
+{
+  passthru.updateScript = inTreeCargoUpdater {
+    crateDir = ./.;
+    packageFile = ./package.nix;
+  };
+}
+```
+
 #### `directoryListingUpdater`
 
 TODO...

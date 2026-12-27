@@ -198,6 +198,8 @@ with pkgs;
 
   httpTwoLevelsUpdater = callPackage ../common-updater/http-two-levels-updater.nix { };
 
+  inTreeCargoUpdater = callPackage ../common-updater/in-tree-cargo-updater.nix { };
+
   unstableGitUpdater = callPackage ../common-updater/unstable-updater.nix { };
 
   inherit (nix-update) nix-update-script;
