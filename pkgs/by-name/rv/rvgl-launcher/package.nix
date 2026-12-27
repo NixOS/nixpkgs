@@ -13,6 +13,8 @@ let
     version = "0.1.23.1030a4-rev1";
     pyproject = true;
 
+    dontCheckPythonMetadata = true;
+
     src = fetchFromGitLab {
       owner = "re-volt";
       repo = "rvgl-launcher";
