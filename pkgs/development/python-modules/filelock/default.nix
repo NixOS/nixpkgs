@@ -24,12 +24,27 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-AI4N1G4CMdUnpzlvcCUCzqQmzK/TsdBl9c/Y3GHKHm4=";
   };
 
-  postPatch = ''
+  postPatch =
     # adding python-sbom to build-system would cause infinite recursion
-    substituteInPlace pyproject.toml \
-      --replace-fail '"python-sbom[hatch]>=0.1.2",' "" \
-      --replace-fail 'build.hooks.python-sbom = {}' ""
-  '';
+    ''
+      substituteInPlace pyproject.toml \
+        --replace-fail '"python-sbom[hatch]>=0.1.2",' "" \
+        --replace-fail 'build.hooks.python-sbom = {}' ""
+    ''
+    # 100 threads + FS access, potential for high pressure on low-parallelism systems
+    # https://github.com/tox-dev/filelock/pull/1201
+    # Remove when version >= 4.5.2
+    + ''
+      substituteInPlace tests/core/test_threading.py \
+        --replace-fail '@pytest.mark.timeout(60)' '@pytest.mark.timeout(180)'
+    ''
+    # Add support for atomic file exchanges on powerpc64-linux
+    # https://github.com/tox-dev/filelock/pull/1205
+    # Remove when version >= 4.5.3
+    + ''
+      substituteInPlace src/filelock/_filesystem/_exchange.py \
+        --replace-fail '"ppc64le": 357,' '"ppc64": 357, "ppc64le": 357,'
+    '';
 
   build-system = [
     hatch-fancy-pypi-readme
