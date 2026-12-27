@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "windows-ai-studio";
     publisher = "ms-windows-ai-studio";
-    version = "1.6.20";
-    hash = "sha256-TObR2rXpFKnniGYEA4TLr+GktMULFjoo/CKG3j1CXFk=";
+    version = "1.6.26";
+    hash = "sha256-iQwGuFVYyggCOP1JP+N1EdojynIucssmrdHHHco8iec=";
   };
 
   meta = {
