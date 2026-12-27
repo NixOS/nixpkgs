@@ -26,7 +26,7 @@ in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tideways-php";
   extensionName = "tideways";
-  version = "5.49.0";
+  version = "5.49.2";
 
   src =
     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
@@ -46,15 +46,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     sources = {
       "x86_64-linux" = fetchurl {
         url = "https://s3-eu-west-1.amazonaws.com/tideways/extension/${finalAttrs.version}/tideways-php-${finalAttrs.version}-x86_64.tar.gz";
-        hash = "sha256-MdMyEjiGDHwwVWf+53AB6BYmu3BC176l1sDPoQMAT3Y=";
+        hash = "sha256-5NhOta7mqO77llbILdE9DIybefAGsq5h9S4gLTl9Euw=";
       };
       "aarch64-linux" = fetchurl {
         url = "https://s3-eu-west-1.amazonaws.com/tideways/extension/${finalAttrs.version}/tideways-php-${finalAttrs.version}-arm64.tar.gz";
-        hash = "sha256-h+2quRMNTHndnU1kFaahcygl8dRDsOv3ms+1akE1df8=";
+        hash = "sha256-PFDMYap06IwrQqqkY0BNg+pZKUg2nljcQcGeHHEaETY=";
       };
       "aarch64-darwin" = fetchurl {
         url = "https://s3-eu-west-1.amazonaws.com/tideways/extension/${finalAttrs.version}/tideways-php-${finalAttrs.version}-macos-arm.tar.gz";
-        hash = "sha256-MRhXCr/J0CR1KSVRlQWUh/WG44JBgxr0YbDZPGNbpFo=";
+        hash = "sha256-rDk7uheZAibDvNQSwCZAUf4yGXf0vmSq2rlfYL400ww=";
       };
     };
 

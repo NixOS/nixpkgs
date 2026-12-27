@@ -13,14 +13,14 @@
 }:
 
 let
-  version = "0.28.1";
-  tag = "electron-v${version}-tetrio-v${tetrio-desktop.version}";
+  version = "0.28.5";
+  tag = "electron-${version}-tetrio-v${tetrio-desktop.version}";
 
   src = fetchFromGitLab {
     owner = "UniQMG";
     repo = "tetrio-plus";
     inherit tag;
-    hash = "sha256-+yOqHH/RtzjVKHVpVsw2RhECMskCyAyWnjBJNslbGaw=";
+    hash = "sha256-syyKrIF7mnSBgo0TWZqA1L6HqATZwwKD9kLGuZXk/jk=";
   };
 
   offlineCache = fetchYarnDeps {

@@ -196,11 +196,19 @@ stdenv'.mkDerivation (finalAttrs: {
     runHook postConfigure
   '';
 
-  postConfigure = lib.optionalString (useMusl && stdenv.hostPlatform.libc != "musl") ''
-    makeFlagsArray+=("CC=${stdenv'.cc.targetPrefix}cc -isystem ${musl.dev}/include -B${musl}/lib -L${musl}/lib")
-  '';
-
-  makeFlags = [ "SKIP_STRIP=y" ];
+  makeFlags = [
+    "SKIP_STRIP=y"
+  ]
+  ++ lib.optional (useMusl && stdenv.hostPlatform.libc != "musl") (
+    # Yes, this is one list element
+    lib.concatStringsSep " " [
+      "CC=${stdenv'.cc.targetPrefix}cc"
+      "-isystem"
+      "${musl.dev}/include"
+      "-B${musl}/lib"
+      "-L${musl}/lib"
+    ]
+  );
 
   postInstall = ''
     sed -e '
@@ -288,6 +296,8 @@ stdenv'.mkDerivation (finalAttrs: {
       '';
     });
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Tiny versions of common UNIX utilities in a single small executable";

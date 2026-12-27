@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "liger-kernel";
-  version = "0.8.6";
+  version = "0.8.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "linkedin";
     repo = "liger-kernel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AmzYFl6OknK+p+dkOsllC6MZ+flgZwz4ukYM+yNg7u4=";
+    hash = "sha256-emnVsu86vReFuYQhqYSouqKdonM9YFDRXLDM6hCNlKA=";
   };
 
   build-system = [

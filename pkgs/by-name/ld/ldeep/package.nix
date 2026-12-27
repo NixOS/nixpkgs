@@ -20,6 +20,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "termcolor"
     "cryptography"
     "ldap3-bleeding-edge"
+    "pycryptodome"
+    "pycryptodomex"
   ];
 
   build-system = with python3.pkgs; [ pdm-backend ];

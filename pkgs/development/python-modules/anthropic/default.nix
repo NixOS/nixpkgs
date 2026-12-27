@@ -52,10 +52,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-ihwLKg5jUaN7v5DPqUcPV4C/hsiafqRcyl0w6KxuJRA=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'hatchling==' 'hatchling>='
-  '';
+  pythonRelaxBuildSystem = [ "hatchling" ];
 
   build-system = [
     hatchling
@@ -129,6 +126,8 @@ buildPythonPackage (finalAttrs: {
     #     Actual message: "path '/nix/var/nix/builds/nix-53257-3010075771/pytest-of-_nixbld1/pytest-0/popen-gw2/test_resolve_path_symlink_out_0/mount/leak': permission denied"
     "test_resolve_path_absolute_inside_workdir"
     "test_resolve_path_symlink_out_of_allowed_root_is_rejected"
+    # Times out instead of ECONNREFUSED
+    "test_aiohttp_refused_connection_is_not_a_timeout"
   ];
 
   disabledTestPaths = [
@@ -140,6 +139,9 @@ buildPythonPackage (finalAttrs: {
   pytestFlags = [
     "-Wignore::DeprecationWarning"
   ];
+
+  # Enable building in the sandbox
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Anthropic's safety-first language model APIs";
