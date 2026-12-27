@@ -114,6 +114,8 @@ buildPythonPackage (finalAttrs: {
         common ++ fastapi-cli.optional-dependencies.standard-no-fastapi-cloud-cli;
     };
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     a2wsgi
     dirty-equals
