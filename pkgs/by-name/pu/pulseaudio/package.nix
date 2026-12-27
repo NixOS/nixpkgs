@@ -51,7 +51,8 @@
   jackaudioSupport ? false,
 
   # Whether to build the OSS wrapper ("padsp").
-  ossWrapper ? true,
+  # Disabled on 32-bit due to https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/work_items/3770
+  ossWrapper ? !stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.is32bit,
 
   airtunesSupport ? false,
 
@@ -231,6 +232,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonEnable "consolekit" false)
     (lib.mesonEnable "dbus" false)
     (lib.mesonEnable "glib" false)
+  ]
+  ++ lib.optionals (!ossWrapper) [
     (lib.mesonEnable "oss-output" false)
   ];
 
