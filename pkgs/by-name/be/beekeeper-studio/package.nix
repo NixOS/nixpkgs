@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "beekeeper-studio";
-  version = "6.3.5";
+  version = "6.3.7";
 
   src =
     let
@@ -58,9 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
     fetchurl {
       url = "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v${finalAttrs.version}/${asset}";
       hash = selectSystem {
-        x86_64-linux = "sha256-CpNklsnv5XrKI2DNsvYgprvfp91OcprhJTWe1Um4uJc=";
-        aarch64-linux = "sha256-GRqOwRxIjXA/rM6HVq12E10HX7dByRMIYnggyg4FQbs=";
-        aarch64-darwin = "sha256-lixTKoe9nBYPZSllDc/0zs5UrL3sRgq7aKns+OxGUbE=";
+        x86_64-linux = "sha256-3siUUGAGmCsey47I6+JJ2HYBI+tcmveJsMFL1wlWGj8=";
+        aarch64-linux = "sha256-EJ1SZ/qQFGkQhEMhwK+4yVxAixepXFBhbfZXZY2BdJA=";
+        aarch64-darwin = "sha256-M73JpgF6Z+GPvacoqBRcrDZ2qiQ+AT0sEDGYLtysmHg=";
       };
     };
 
