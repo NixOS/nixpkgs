@@ -7,16 +7,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "super";
-  version = "0.3.0";
+  version = "0.5.0";
 
   src = fetchFromGitHub {
     owner = "superdb";
     repo = "super";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-T/L5w15gZVTbs0jHTkHPnHwTJ2s+ILfouHyQMEXkq1M=";
+    hash = "sha256-ake3/698P2aUKC0Zp+glWJzc2ddnx+MpmlnzTqDoiVc=";
   };
 
-  vendorHash = "sha256-EkQatync50uz4dSVrX0lIAh4FaEMRR6UTsYZATi+kNw=";
+  vendorHash = "sha256-THsPGjeFp4A0DKODAS/GHQISeqTuYWMk5TJR8tyaU50=";
 
   ldflags = [
     "-s"
