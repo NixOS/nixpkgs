@@ -291,13 +291,13 @@
     "vendorHash": "sha256-3o6YRDrq4rQhNAFyqiGJrAoxuAykWw85OExRGSE3kGI="
   },
   "datadog_datadog": {
-    "hash": "sha256-YUVngAdyW1r7DyeFv3LHxH1t7tPs6J5rR/gsMRXHKpA=",
+    "hash": "sha256-Z3FvFuPD3xH5UGawR/GC5UALAOFQm0/fN1+qi1TdzR4=",
     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
     "owner": "DataDog",
     "repo": "terraform-provider-datadog",
-    "rev": "v4.33.0",
+    "rev": "v4.35.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-hTEr6M8HfJxKgQjRTzhCt83qM4IEXF0KRR5iHjesIa0="
+    "vendorHash": "sha256-bbtAWpatmlDS2VsKDqmUHVDUy9KrMEV8AjEMDNPZ0tA="
   },
   "datadrivers_nexus": {
     "hash": "sha256-+MTyr7voagijpqTb7vswO8PAFZpxz3UWAQLEs0os4+s=",
