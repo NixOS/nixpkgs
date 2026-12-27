@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "parsedatetime";
-  version = "2.6";
+  version = "2.8";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-TLNo+7GKC3Ix9NdhGRZUUcjS41lRRV3+6XxiqHsE1FU=";
+    hash = "sha256-ykvPG5x7eBud5vqW/W/W9hApvxnqS74Zibn8kKADt34=";
   };
 
   build-system = [ setuptools ];
