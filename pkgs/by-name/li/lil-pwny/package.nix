@@ -18,6 +18,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   build-system = with python3.pkgs; [ poetry-core ];
 
+  pythonRelaxDeps = [ "pycryptodome" ];
+
   dependencies = with python3.pkgs; [
     charset-normalizer
     colorama

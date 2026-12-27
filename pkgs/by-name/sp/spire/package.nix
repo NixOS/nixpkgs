@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "spire";
-  version = "1.16.1";
+  version = "1.17.0";
 
   outputs = [
     "out"
@@ -21,12 +21,12 @@ buildGoModule (finalAttrs: {
     owner = "spiffe";
     repo = "spire";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-PSeKswsfOSV64MNU/DLA7Emazm5DRcg88U/8E4K5M7Y=";
+    sha256 = "sha256-oaCiyV8fo4+j+yXWNKlgHbbiwWGOY+XR3ta0uJkJh/w=";
   };
 
   # Needed for github.co/google/go-tpm-tools/simulator  which contains non-go files that `go mod vendor` strips
   proxyVendor = true;
-  vendorHash = "sha256-0zgePU3En/uKDG/RaiZEZeMML5T0nOb1+Cs/zOn30Ik=";
+  vendorHash = "sha256-T75V3lZRLnN1bSoS6JtuH0U12Vkl4sHZwfmZRTBrPqY=";
 
   buildInputs = [ openssl ];
 

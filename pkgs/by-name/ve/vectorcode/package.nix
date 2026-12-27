@@ -31,6 +31,7 @@ let
           hash = "sha256-lHRBXJa/OFNf4x7afEJw9XcuDveTBIy3XpQ3+19JXn4=";
         };
         pythonRelaxDeps = [ "chroma-hnswlib" ];
+        patches = [ ];
         postPatch = null;
         build-system = with self; [
           setuptools
