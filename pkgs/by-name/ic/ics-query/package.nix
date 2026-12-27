@@ -44,6 +44,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pythonRelaxDeps = [
     "icalendar"
     "click"
+    "python-dateutil"
     "recurring-ical-events"
     "tzdata"
     "tzlocal"
