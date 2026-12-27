@@ -51,6 +51,7 @@ buildGoModule (finalAttrs: {
       skippedTests = [
         "TestClientLoad" # index out of range
         "TestLogdyE2E_(No|Stdin)Command" # hang forever
+        "TestStartWebServerWarnsAboutAnalyticsAndChecksUpdates" # wwe have disabled it
       ];
     in
     [

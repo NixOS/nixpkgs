@@ -6509,6 +6509,8 @@ self: super: with self; {
 
   flask-themer = callPackage ../development/python-modules/flask-themer { };
 
+  flask-themes2 = callPackage ../development/python-modules/flask-themes2 { };
+
   flask-unsign = callPackage ../development/python-modules/flask-unsign { };
 
   flask-webtest = callPackage ../development/python-modules/flask-webtest { };
@@ -17753,6 +17755,8 @@ self: super: with self; {
 
   python-ulid = callPackage ../development/python-modules/python-ulid { };
 
+  python-usbtmc = callPackage ../development/python-modules/python-usbtmc { };
+
   python-utils = callPackage ../development/python-modules/python-utils { };
 
   python-vagrant = callPackage ../development/python-modules/python-vagrant { };
@@ -22678,8 +22682,6 @@ self: super: with self; {
   usb-protocol = callPackage ../development/python-modules/usb-protocol { };
 
   usbrelay-py = callPackage ../os-specific/linux/usbrelay/python.nix { };
-
-  usbtmc = callPackage ../development/python-modules/usbtmc { };
 
   usearch = callPackage ../development/python-modules/usearch { };
 

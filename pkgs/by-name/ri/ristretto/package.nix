@@ -13,6 +13,7 @@
   libexif,
   libxfce4ui,
   libxfce4util,
+  libxfce4windowing,
   xfconf,
   gnome,
   libheif,
@@ -24,14 +25,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ristretto";
-  version = "0.14.0";
+  version = "0.14.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "apps";
     repo = "ristretto";
     tag = "ristretto-${finalAttrs.version}";
-    hash = "sha256-3Jlm0fqFKOQF9DG1hqc7P2MrILDe/gKkxkT9WPRflBo=";
+    hash = "sha256-mpFCU3F+56Htcptt1zkF9nHtOFtx/MbmlChX1QwQAe8=";
   };
 
   strictDeps = true;
@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     libexif
     libxfce4ui
     libxfce4util
+    libxfce4windowing
     xfconf
   ];
 

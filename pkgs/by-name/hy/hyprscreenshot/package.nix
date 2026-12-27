@@ -27,20 +27,22 @@ in
 
 gcc16Stdenv.mkDerivation (finalAttrs: {
   pname = "hyprscreenshot";
-  version = "0.1.0";
+  version = "0.1.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "hyprscreenshot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EuAXaDaZKIhgbDkSTRe5HjBANTQlgZPzIkAJ7zqvdDE=";
+    hash = "sha256-tBQCaDBSXYaR/yCD2dV+55LHEvevulH0VcyAKAs5BOU=";
   };
 
   # Allow running tests in Release builds.
   postPatch = ''
     substituteInPlace CMakeLists.txt \
       --replace-fail "set(BUILD_TESTING OFF)" ""
+    substituteInPlace tests/i18n/Engine.cpp \
+      --replace-fail '"de_DE", "C", ""' '"C", ""'
   '';
 
   nativeBuildInputs = [

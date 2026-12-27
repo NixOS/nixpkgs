@@ -8,12 +8,12 @@
 stdenvNoCC.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   pname = "libudev-nihil";
-  version = "0.2.0";
+  version = "0.3.0";
 
   src = fetchFromTangled {
     did = "did:plc:zs5aqbtp2n5ei2pbdqrq5ot6";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ILpR0qSBI/GQAzFbrsPBjxgYu3bEkUTuD7+w4j/bjTY=";
+    hash = "sha256-H2iYAY23IygfjfUWqDgAGE3wk4n02oUlPyy/cMRwjys=";
   };
 
   strictDeps = true;

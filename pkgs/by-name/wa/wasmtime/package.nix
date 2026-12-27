@@ -100,7 +100,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       # copy the build.rs generated c-api headers
       # https://github.com/rust-lang/cargo/issues/9661
       mkdir $dev
-      cp -r target/${cargoShortTarget}/release/build/wasmtime-c-api-impl-*/out/include $dev/include
+      cp -r target/${cargoShortTarget}/release/build/wasmtime-c-api-impl/*/out/include $dev/include
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       install_name_tool -id \
