@@ -1,0 +1,299 @@
+odin dev-2026-12a compat
+
+Upstream: https://github.com/DanielGavin/ols/commit/1231858be09c7ec5f5cacba3be4358ec7d5c5a56
+Upstream: https://github.com/DanielGavin/ols/commit/815ae303bae7a10bb4a90b68419721cb97431f21
+Upstream: https://github.com/DanielGavin/ols/commit/7760f834412906d00f933178df5fd9b40306e479
+
+diff --git a/src/odin/printer/visit.odin b/src/odin/printer/visit.odin
+index 3c4c933d..d7bf71e8 100644
+--- a/src/odin/printer/visit.odin
++++ b/src/odin/printer/visit.odin
+@@ -1161,6 +1161,10 @@ visit_stmt :: proc(
+ 			document = cons(document, visit_expr(p, v.label), text(":"), break_with_space())
+ 		}
+ 
++		if v.unroll_args != nil && len(v.unroll_args) > 0 {
++			document = visit_unroll_prefix(p, document, v.unroll_args)
++		}
++
+ 		for_document := text("for")
+ 
+ 		if v.init != nil {
+@@ -1193,31 +1197,6 @@ visit_stmt :: proc(
+ 		document = cons_with_nopl(document, visit_stmt(p, v.body))
+ 		set_source_position(p, v.body.end)
+ 
+-		if !p.config.convert_do {
+-			document = enforce_fit_if_do(v.body, document)
+-		}
+-	case ^ast.Unroll_Range_Stmt:
+-		if v.label != nil {
+-			document = cons(document, visit_expr(p, v.label), text(":"), break_with_space())
+-		}
+-
+-		document = cons(document, text("#unroll"))
+-		document = cons_with_nopl(document, text("for"))
+-
+-		document = cons_with_nopl(document, visit_expr(p, v.val0))
+-
+-		if v.val1 != nil {
+-			document = cons(document, cons_with_opl(text(","), visit_expr(p, v.val1)))
+-		}
+-
+-		document = cons_with_nopl(document, text("in"))
+-
+-		document = cons_with_nopl(document, visit_expr(p, v.expr))
+-
+-		set_source_position(p, v.body.pos)
+-		document = cons_with_nopl(document, visit_stmt(p, v.body))
+-		set_source_position(p, v.body.end)
+-
+ 		if !p.config.convert_do {
+ 			document = enforce_fit_if_do(v.body, document)
+ 		}
+@@ -1230,6 +1209,10 @@ visit_stmt :: proc(
+ 			document = cons(document, text("#reverse"), break_with_no_newline())
+ 		}
+ 
++		if v.unroll {
++			document = visit_unroll_prefix(p, document, v.unroll_args)
++		}
++
+ 		range_document := text("for")
+ 
+ 		if v.init != nil {
+@@ -1435,6 +1418,17 @@ contains_do_in_expression :: proc(p: ^Printer, expr: ^ast.Expr) -> bool {
+ 	return found_do
+ }
+ 
++@(private)
++visit_unroll_prefix :: proc(p: ^Printer, document: ^Document, args: []^ast.Expr) -> ^Document {
++	document := document
++	document = cons(document, text("#unroll"))
++	if len(args) > 0 {
++		document = cons(document, text("("), visit_exprs(p, args, {}), text(")"))
++	}
++	document = cons(document, break_with_no_newline())
++	return document
++}
++
+ @(private)
+ visit_where_clauses :: proc(p: ^Printer, clauses: []^ast.Expr) -> ^Document {
+ 	if len(clauses) == 0 {
+@@ -2239,6 +2233,12 @@ visit_proc_tags :: proc(p: ^Printer, proc_tags: ast.Proc_Tags) -> ^Document {
+ 	if .Optional_Allocator_Error in proc_tags {
+ 		document = cons_with_opl(document, text("#optional_allocator_error"))
+ 	}
++	if .Type_Assert in proc_tags {
++		document = cons_with_opl(document, text("#type_assert"))
++	}
++	if .No_Type_Assert in proc_tags {
++		document = cons_with_opl(document, text("#no_type_assert"))
++	}
+ 
+ 	return group(cons_with_nopl(if_break("\\"), document))
+ }
+diff --git a/src/server/ast.odin b/src/server/ast.odin
+index 2fa45eb5..80959173 100644
+--- a/src/server/ast.odin
++++ b/src/server/ast.odin
+@@ -843,20 +843,16 @@ free_ast_node :: proc(node: ^ast.Node, allocator: mem.Allocator) {
+ 		free_ast(n.stmt, allocator)
+ 	case ^ast.For_Stmt:
+ 		free_ast(n.label, allocator)
++		free_ast(n.unroll_args, allocator)
+ 		free_ast(n.init, allocator)
+ 		free_ast(n.cond, allocator)
+ 		free_ast(n.post, allocator)
+ 		free_ast(n.body, allocator)
+-	case ^ast.Unroll_Range_Stmt:
+-		free_ast(n.label, allocator)
+-		free_ast(n.val0, allocator)
+-		free_ast(n.val1, allocator)
+-		free_ast(n.expr, allocator)
+-		free_ast(n.body, allocator)
+ 	case ^ast.Range_Stmt:
+ 		free_ast(n.label, allocator)
+ 		free_ast(n.init, allocator)
+ 		free_ast(n.vals, allocator)
++		free_ast(n.unroll_args, allocator)
+ 		free_ast(n.expr, allocator)
+ 		free_ast(n.body, allocator)
+ 	case ^ast.Case_Clause:
+diff --git a/src/server/build.odin b/src/server/build.odin
+index 8b85d3f9..4f165443 100644
+--- a/src/server/build.odin
++++ b/src/server/build.odin
+@@ -44,6 +44,7 @@ os_enum_to_string: [runtime.Odin_OS_Type]string = {
+ 	.OpenBSD      = "openbsd",
+ 	.NetBSD       = "netbsd",
+ 	.Orca         = "orca",
++	.UEFI         = "uefi",
+ 	.Unknown      = "unknown",
+ }
+ 
+@@ -75,6 +76,8 @@ os_string_to_enum: map[string]runtime.Odin_OS_Type = {
+ 	"NetBSD"       = .NetBSD,
+ 	"Orca"         = .Orca,
+ 	"orca"         = .Orca,
++	"UEFI"         = .UEFI,
++	"uefi"         = .UEFI,
+ 	"Unknown"      = .Unknown,
+ 	"unknown"      = .Unknown,
+ }
+diff --git a/src/server/documentation.odin b/src/server/documentation.odin
+index 2d83b223..07090c51 100644
+--- a/src/server/documentation.odin
++++ b/src/server/documentation.odin
+@@ -524,6 +524,10 @@ write_procedure_symbol_signature :: proc(sb: ^strings.Builder, value: SymbolProc
+ 				s = "#bounds_check"
+ 			case .No_Bounds_Check:
+ 				s = "#no_bounds_check"
++			case .Type_Assert:
++				s = "#type_assert"
++			case .No_Type_Assert:
++				s = "#no_type_assert"
+ 			}
+ 
+ 			fmt.sbprintf(sb, " %s", s)
+diff --git a/src/server/file_resolve.odin b/src/server/file_resolve.odin
+index 578d782d..e397b403 100644
+--- a/src/server/file_resolve.odin
++++ b/src/server/file_resolve.odin
+@@ -422,17 +422,12 @@ resolve_node :: proc(node: ^ast.Node, data: ^FileResolveData) {
+ 
+ 		append(&data.position_context.functions, data.position_context.function)
+ 
+-		resolve_node(n.body, data)
+-	case ^ast.Unroll_Range_Stmt:
+-		local_scope(data, n)
+-		resolve_node(n.val0, data)
+-		resolve_node(n.val1, data)
+-		resolve_node(n.expr, data)
+ 		resolve_node(n.body, data)
+ 	case ^ast.For_Stmt:
+ 		local_scope(data, n)
+ 		add_label(n.label, data)
+ 		resolve_node(n.init, data)
++		resolve_nodes(n.unroll_args, data)
+ 		resolve_node(n.cond, data)
+ 		resolve_node(n.post, data)
+ 		resolve_node(n.body, data)
+@@ -440,6 +435,7 @@ resolve_node :: proc(node: ^ast.Node, data: ^FileResolveData) {
+ 		local_scope(data, n)
+ 		add_label(n.label, data)
+ 		resolve_node(n.init, data)
++		resolve_nodes(n.unroll_args, data)
+ 		resolve_nodes(n.vals, data)
+ 		resolve_node(n.expr, data)
+ 		resolve_node(n.body, data)
+diff --git a/src/server/locals.odin b/src/server/locals.odin
+index 510eacdc..e8161786 100644
+--- a/src/server/locals.odin
++++ b/src/server/locals.odin
+@@ -552,8 +552,6 @@ get_locals_stmt :: proc(
+ 		get_locals_switch_stmt(file, v, ast_context, document_position)
+ 	case ^ast.For_Stmt:
+ 		get_locals_for_stmt(file, v, ast_context, document_position)
+-	case ^ast.Unroll_Range_Stmt:
+-		get_locals_unroll_range_stmt(file, v, ast_context, document_position)
+ 	case ^ast.Range_Stmt:
+ 		get_locals_for_range_stmt(file, v, ast_context, document_position)
+ 	case ^ast.If_Stmt:
+@@ -775,23 +773,6 @@ get_locals_for_range_stmt :: proc(
+ 	get_locals_range_vals(file, stmt.vals, stmt.expr, stmt.body, ast_context, document_position)
+ }
+ 
+-get_locals_unroll_range_stmt :: proc(
+-	file: ast.File,
+-	stmt: ^ast.Unroll_Range_Stmt,
+-	ast_context: ^AstContext,
+-	document_position: ^DocumentPositionContext,
+-) {
+-	if position_in_node_or_label(stmt, document_position.position) {
+-		store_label(ast_context, stmt.label)
+-	}
+-	if !(stmt.pos.offset <= document_position.position && document_position.position <= stmt.end.offset) {
+-		return
+-	}
+-
+-	vals: []^ast.Expr = {stmt.val0, stmt.val1} if stmt.val1 != nil else {stmt.val0}
+-	get_locals_range_vals(file, vals, stmt.expr, stmt.body, ast_context, document_position)
+-}
+-
+ get_locals_range_vals :: proc(
+ 	file: ast.File,
+ 	vals: []^ast.Expr,
+diff --git a/src/server/position_context.odin b/src/server/position_context.odin
+index 9cb05264..5b637383 100644
+--- a/src/server/position_context.odin
++++ b/src/server/position_context.odin
+@@ -574,8 +574,6 @@ position_in_node_or_label :: proc(node: $T/^ast.Node, position: common.AbsoluteP
+ 		return position_in_node(n.label, position)
+ 	case ^ast.Range_Stmt:
+ 		return position_in_node(n.label, position)
+-	case ^ast.Unroll_Range_Stmt:
+-		return position_in_node(n.label, position)
+ 	case ^ast.Switch_Stmt:
+ 		return position_in_node(n.label, position)
+ 	case ^ast.Type_Switch_Stmt:
+@@ -790,18 +788,14 @@ get_document_position_node :: proc(node: ^ast.Node, position_context: ^DocumentP
+ 		get_document_position(n.stmt, position_context)
+ 	case ^ast.For_Stmt:
+ 		get_document_position_label(n.label, position_context)
++		get_document_position(n.unroll_args, position_context)
+ 		get_document_position(n.init, position_context)
+ 		get_document_position(n.cond, position_context)
+ 		get_document_position(n.post, position_context)
+ 		get_document_position(n.body, position_context)
+-	case ^ast.Unroll_Range_Stmt:
+-		get_document_position_label(n.label, position_context)
+-		get_document_position(n.val0, position_context)
+-		get_document_position(n.val1, position_context)
+-		get_document_position(n.expr, position_context)
+-		get_document_position(n.body, position_context)
+ 	case ^ast.Range_Stmt:
+ 		get_document_position_label(n.label, position_context)
++		get_document_position(n.unroll_args, position_context)
+ 		get_document_position(n.init, position_context)
+ 		get_document_position(n.vals, position_context)
+ 		get_document_position(n.expr, position_context)
+diff --git a/src/server/semantic_tokens.odin b/src/server/semantic_tokens.odin
+index 2981f2cc..675d8322 100644
+--- a/src/server/semantic_tokens.odin
++++ b/src/server/semantic_tokens.odin
+@@ -265,6 +265,7 @@ visit_node :: proc(node: ^ast.Node, builder: ^SemanticTokenBuilder) {
+ 			}
+ 		}
+ 
++		visit_nodes(n.unroll_args, builder)
+ 		visit_node(n.expr, builder)
+ 		visit_node(n.body, builder)
+ 	case ^ast.If_Stmt:
+@@ -278,13 +279,9 @@ visit_node :: proc(node: ^ast.Node, builder: ^SemanticTokenBuilder) {
+ 	case ^ast.For_Stmt:
+ 		visit_node(n.init, builder)
+ 		visit_node(n.cond, builder)
++		visit_nodes(n.unroll_args, builder)
+ 		visit_node(n.post, builder)
+ 		visit_node(n.body, builder)
+-	case ^ast.Unroll_Range_Stmt:
+-		visit_node(n.val0, builder)
+-		visit_node(n.val1, builder)
+-		visit_node(n.expr, builder)
+-		visit_node(n.body, builder)
+ 	case ^ast.Switch_Stmt:
+ 		visit_node(n.init, builder)
+ 		visit_node(n.cond, builder)
+diff --git a/src/server/when.odin b/src/server/when.odin
+index 61551c27..cd6c1078 100644
+--- a/src/server/when.odin
++++ b/src/server/when.odin
+@@ -27,6 +27,7 @@ convert_os_string: map[string]string = {
+ 	"openbsd"      = "OpenBSD",
+ 	"netbsd"       = "NetBSD",
+ 	"orca"         = "Orca",
++	"uefi"         = "UEFI",
+ }
+ 
+ // Profile defines seed for when-condition evaluation.
