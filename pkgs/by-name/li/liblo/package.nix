@@ -1,20 +1,24 @@
 {
   lib,
   stdenv,
-  fetchurl,
+  fetchFromGitHub,
+  autoreconfHook,
   doxygen,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "liblo";
-  version = "0.35";
+  version = "0.36";
 
-  src = fetchurl {
-    url = "mirror://sourceforge/liblo/liblo/${finalAttrs.version}/liblo-${finalAttrs.version}.tar.gz";
-    hash = "sha256-msxPflok8zRy6azX5Am3vWgQpG8KHzz+7Ooi1g86rhM=";
+  src = fetchFromGitHub {
+    owner = "radarsat1";
+    repo = "liblo";
+    tag = finalAttrs.version;
+    hash = "sha256-qT8DOkSLXWQkTUGmtPRYa/9mOhfQtm/C+5WCouh+i9E=";
   };
 
   nativeBuildInputs = [
+    autoreconfHook
     doxygen
   ];
 
