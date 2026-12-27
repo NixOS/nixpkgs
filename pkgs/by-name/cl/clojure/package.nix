@@ -15,12 +15,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "clojure";
-  version = "1.12.8.1686";
+  version = "1.12.8.1691";
 
   src = fetchurl {
     # https://github.com/clojure/brew-install/releases
     url = "https://github.com/clojure/brew-install/releases/download/${finalAttrs.version}/clojure-tools-${finalAttrs.version}.tar.gz";
-    hash = "sha256-BhVHbJ5PNiEhaWU7cCOpqXAxM8MsmNOGsYe/sMj40Fk=";
+    hash = "sha256-c8piM1fBxV8YWbble9qUcNVFieQGqCy+o3jzsWBcYxY=";
   };
 
   nativeBuildInputs = [
