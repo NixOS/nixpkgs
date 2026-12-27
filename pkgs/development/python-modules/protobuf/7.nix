@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "protobuf";
-  version = "7.37.0";
+  version = "7.37.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-DYBZDMTZp7DvllN/6eTctavJIZ7qEcjx21kVaUCo6mg=";
+    hash = "sha256-MYUNxP2Rab5la8+PAoIc9Y+VLlBHDl1ShJDgfQzfYBk=";
   };
 
   build-system = [ setuptools ];
