@@ -84,6 +84,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "test_build_sudo_cmd_with_nix_config_spaces"
   ];
 
+  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   postInstall =

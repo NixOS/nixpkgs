@@ -36,9 +36,9 @@ buildGo127Module (finalAttrs: {
 
   subPackages = [ "." ];
 
-  nativeCheckInputs = [
-    versionCheckHook
-  ];
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckKeepEnvironment = [ "HOME" ];
 
   meta = {
     homepage = "https://github.com/vektra/mockery";
