@@ -6,7 +6,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "better-adb-sync";
+  pname = "betteradbsync";
   version = "1.4.0";
   pyproject = true;
 
