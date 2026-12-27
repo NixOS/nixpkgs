@@ -80,7 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Professional review software for VFX, animation, and film production";
     homepage = "https://darbyjohnston.github.io/DJV/";
     platforms = with lib.platforms; linux ++ darwin;
-    maintainers = with lib.maintainers; [ blitz ];
+    maintainers = with lib.maintainers; [
+      blitz
+      vuimuich
+    ];
     license = lib.licenses.bsd3;
     mainProgram = "djv";
   };
