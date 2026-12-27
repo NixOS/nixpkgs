@@ -40,7 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
   ];
 
-  doCheck = true;
+  # The dispatcher tests load shared libraries as mock runtimes.
+  doCheck = !stdenv.hostPlatform.isStatic;
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ pkgConfigCheckHook ];
