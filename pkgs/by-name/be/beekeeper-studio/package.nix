@@ -7,8 +7,6 @@
   autoPatchelfHook,
   makeWrapper,
   runtimeShell,
-  glibc,
-  gcc,
   glib,
   gtk3,
   pango,
@@ -16,8 +14,6 @@
   dbus,
   at-spi2-atk,
   cups,
-  libdrm,
-  gdk-pixbuf,
   musl,
   nss,
   nspr,
@@ -83,9 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxrandr
     libxcb
     libxkbcommon
-    glibc
-    gcc
-    libGL
+    systemdLibs
     glib
     gtk3
     pango
@@ -93,8 +87,6 @@ stdenv.mkDerivation (finalAttrs: {
     dbus
     at-spi2-atk
     cups
-    libdrm
-    gdk-pixbuf
     musl
     nss
     nspr
@@ -106,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
     unixodbc
   ];
 
-  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux (lib.getLib systemdLibs);
+  runtimeDependencies = lib.optional stdenv.hostPlatform.isLinux (lib.getLib libGL);
 
   installPhase = ''
     runHook preInstall
@@ -141,14 +133,6 @@ stdenv.mkDerivation (finalAttrs: {
   dontFixup = stdenv.hostPlatform.isDarwin;
 
   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-    patchelf --add-needed libGL.so.1 \
-      --add-needed libEGL.so.1 \
-      --add-rpath ${
-        lib.makeLibraryPath [
-          libGL
-        ]
-      } $out/opt/beekeeper-studio/beekeeper-studio-bin
-
     # Link the libraries that the Kerberos addon loads with dlopen.
     patchelf --add-needed libgssapi_krb5.so.2 --add-needed libcom_err.so.2 \
       $out/opt/beekeeper-studio/resources/app.asar.unpacked/node_modules/kerberos/build/Release/kerberos.node
