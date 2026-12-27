@@ -13,6 +13,7 @@
   pam,
   pkg-config,
   sdbus-cpp_2,
+  versionCheckHook,
   wayland,
   wayland-protocols,
   wayland-scanner,
@@ -59,6 +60,9 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/etc/xdg/hypr
     ln -s $out/share/hypr/hyprlock.conf $out/etc/xdg/hypr/
   '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.updateScript = nix-update-script { };
 
