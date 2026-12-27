@@ -6,7 +6,7 @@
 }:
 stdenv.mkDerivation {
   pname = "xannotate";
-  version = "20150301-unstable-2022-06-04";
+  version = "0-unstable-2022-06-04";
 
   src = fetchFromGitHub {
     owner = "blais";
