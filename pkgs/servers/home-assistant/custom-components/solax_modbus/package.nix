@@ -9,13 +9,13 @@
 buildHomeAssistantComponent rec {
   owner = "wills106";
   domain = "solax_modbus";
-  version = "2026.12.01";
+  version = "2026.12.02";
 
   src = fetchFromGitHub {
     owner = "wills106";
     repo = "homeassistant-solax-modbus";
     tag = version;
-    hash = "sha256-O0EVX8UFmCHvoiH/HA9WplA08BztSLVKP5MD+NibXJY=";
+    hash = "sha256-M0zEA6biarM8+CvkDbNlgnngPOgCFQ/t09tzoDp1Hn0=";
   };
 
   ignoreVersionRequirement = [
