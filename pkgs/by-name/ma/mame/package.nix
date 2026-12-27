@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   alsa-lib,
   sdl3,
   sdl3-ttf,
@@ -116,6 +117,23 @@ stdenv.mkDerivation (finalAttrs: {
     # that you run MAME changing to install directory, so we add absolute paths
     # here
     ./001-use-absolute-paths.diff
+
+    # These fix `error: variable '<something> set but not used` on Clang 23.
+    (fetchpatch {
+      url = "https://github.com/mamedev/mame/commit/9079d4b05cbdc7bff196bcec0ae8a78cc59f82c5.patch";
+      hash = "sha256-4dEwzFL9j8KvOZbdtzLA91ablEGbmMmwa6PPiUbs2lU=";
+    })
+    (fetchpatch {
+      url = "https://github.com/mamedev/mame/commit/88b514cee30d5b463d5dc0bc8e65133d444701bb.patch";
+      hash = "sha256-J9gUCTaQ33M47f1omKkKVxmqkv3QqigoCUUL7caUq9w=";
+    })
+    # And another Clang 23 fix:
+    # `error: array index <something> is past the end of the array (that has
+    # type 'const std::unique_ptr<fm_operator<ymfm::opn_registers_base<false>>>[12]')`
+    (fetchpatch {
+      url = "https://github.com/mamedev/mame/commit/5f595975d6d1d172e225e2fea9a3cdffc7d450e9.patch";
+      hash = "sha256-QUwH2ys1NA/cn9bjOaib60/bIv1/+oQzokhrEDyI+eU=";
+    })
   ];
 
   # Since the bug described in https://github.com/NixOS/nixpkgs/issues/135438,
