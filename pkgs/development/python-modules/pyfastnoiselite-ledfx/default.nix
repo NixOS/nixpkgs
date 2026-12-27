@@ -11,7 +11,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyfastnoiselite-ledfx";
-  version = "0.0.9";
+  version = "0.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
     repo = "pyfastnoiselite-ledfx";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-FbE1nlCrMVEJZkWvPUtuz0MnDkQHEwCN5NUS2aNj8ic=";
+    hash = "sha256-oomLdy63Y0MTebhAMgNwUJlnE2Cu/mJ7zZ9gWmnnFhw=";
   };
 
   build-system = [
