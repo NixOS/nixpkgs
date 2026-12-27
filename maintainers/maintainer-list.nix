@@ -2278,6 +2278,12 @@
     githubId = 20933385;
     name = "Anton Latukha";
   };
+  antonkesy = {
+    email = "antonkesy@gmail.com";
+    github = "antonkesy";
+    githubId = 25124866;
+    name = "Anton Kesy";
+  };
   antonmosich = {
     email = "anton@mosich.at";
     github = "antonmosich";
