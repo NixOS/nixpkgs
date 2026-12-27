@@ -46,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [ libevent ];
   propagatedBuildInputs = [ cyrus_sasl ];
 
+  strictDeps = true;
+
   doCheck = true;
 
   nativeCheckInputs = [
