@@ -285,6 +285,8 @@ lib.makeScope newScope (self: {
 
   vita3k = self.callPackage ./cores/vita3k.nix { };
 
+  wasm4 = self.callPackage ./cores/wasm4.nix { };
+
   x1 = self.callPackage ./cores/x1.nix { };
 
   yabause = self.callPackage ./cores/yabause.nix { };
