@@ -125,7 +125,8 @@ in
     boot.kernelModules = [
       "uhid"
       "cuse" # used by Moonshine's uinput proxy
-    ];
+    ]
+    ++ lib.optional (cfg.settings.usb.enabled or false) "vhci-hcd";
 
     environment.systemPackages = [ cfg.package ];
 
@@ -152,6 +153,7 @@ in
         (cfg.settings.stream.video.port or 47998)
         (cfg.settings.stream.control.port or 47999)
         (cfg.settings.stream.audio.port or 48000)
+        (cfg.settings.stream.audio.microphone_port or 48001)
       ];
     });
 

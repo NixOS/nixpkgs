@@ -39,13 +39,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "flightgear";
-  version = "2024.1.7";
+  version = "2024.1.8";
 
   src = fetchFromGitLab {
     owner = "flightgear";
     repo = "flightgear";
     tag = finalAttrs.version;
-    hash = "sha256-XboJDhFGvtht1ECFabrsXOUORY4zlawqMyHmH1QjImA=";
+    hash = "sha256-rHdpN1x167DIC+l8OCoiIsGP9cXyknqpewwGkI9Z10U=";
   };
 
   nativeBuildInputs = [
@@ -122,7 +122,7 @@ stdenv.mkDerivation (finalAttrs: {
         owner = "flightgear";
         repo = "fgdata";
         tag = finalAttrs.version;
-        hash = "sha256-8MeQ/zbumwMMWEWs36ywkVJxjIBbCq5dA69GhpSXvv4=";
+        hash = "sha256-x3VTtZPW2drUTZG4yE4wYXee728eFegpbZOgwU89mNU=";
       };
 
       dontUnpack = true;

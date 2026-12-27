@@ -6,7 +6,10 @@
   common-updater-scripts,
 }:
 
-{ latestVersionCommand }:
+{
+  latestVersionCommand,
+  extraAttrs ? [ ],
+}:
 
 writeShellScript "proton-bin-update-script" ''
   set -euo pipefail
@@ -31,15 +34,17 @@ writeShellScript "proton-bin-update-script" ''
     exit 0
   fi
 
-  for system in $(nix-instantiate --eval --json -A "$attr.meta.platforms" | jq -r '.[]'); do
-    case "$system" in
-      x86_64-linux) crossAttr=gnu64 ;;
-      aarch64-linux) crossAttr=aarch64-multiplatform ;;
-      *)
-        echo "$attr: don't know how to update the src for $system" >&2
-        exit 1
-        ;;
-    esac
-    update-source-version "pkgsCross.$crossAttr.$attr" "$version" --ignore-same-version
+  for attr in "$attr" ${lib.escapeShellArgs extraAttrs}; do
+    for system in $(nix-instantiate --eval --json -A "$attr.meta.platforms" | jq -r '.[]'); do
+      case "$system" in
+        x86_64-linux) crossAttr=gnu64 ;;
+        aarch64-linux) crossAttr=aarch64-multiplatform ;;
+        *)
+          echo "$attr: don't know how to update the src for $system" >&2
+          exit 1
+          ;;
+      esac
+      update-source-version "pkgsCross.$crossAttr.$attr" "$version" --ignore-same-version
+    done
   done
 ''

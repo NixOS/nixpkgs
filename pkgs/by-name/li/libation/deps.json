@@ -1,18 +1,18 @@
 [
   {
     "pname": "AAXClean",
-    "version": "3.1.1",
-    "hash": "sha256-eXFp6HTevqjFWcMwKBHt2iWCF94ifP6TSRj2QyYmP30="
+    "version": "3.3.2",
+    "hash": "sha256-DQ4ASYVNm651T3NJ9hYcFbcrpdJpa1yGA8Pqz7s7JKY="
   },
   {
     "pname": "AAXClean.Codecs",
-    "version": "3.1.1",
-    "hash": "sha256-c5SD9PeybB3Z8mvZH9lsCTj6/6XQ6i6FIYu70hX8t+I="
+    "version": "3.3.2",
+    "hash": "sha256-7yHqI78AlkguFhR9YCqfctPWTW5gUJY6o2fEDqju3xk="
   },
   {
     "pname": "AudibleApi",
-    "version": "14.2.1",
-    "hash": "sha256-afjx+qpoKCAIVg/KozyxEuEBi6gTn640GEKCyfml7rw="
+    "version": "14.2.2",
+    "hash": "sha256-x8vqQd5J62E65NjxmE4uGQNwT/hWoOxes8IdTYdh5RI="
   },
   {
     "pname": "Avalonia",
@@ -218,11 +218,6 @@
     "pname": "Microsoft.Build.Framework",
     "version": "18.0.2",
     "hash": "sha256-fO31KAdDs2J0RUYD1ov9UB3ucsbALan7K0YdWW+yg7A="
-  },
-  {
-    "pname": "Microsoft.Build.Tasks.Git",
-    "version": "10.0.403",
-    "hash": "sha256-nSGnEen86Ws06MAvEAabxmo4HYSikS5loU3JxBETXik="
   },
   {
     "pname": "Microsoft.CodeAnalysis.Analyzers",
@@ -575,16 +570,6 @@
     "hash": "sha256-unFg/5EcU/XKJbob4GtQC43Ydgi5VjeBGs7hfhj4EYo="
   },
   {
-    "pname": "Microsoft.SourceLink.Common",
-    "version": "10.0.403",
-    "hash": "sha256-6Z166kAgQtBPqklxcJcY6/JWQGtMWfcAyxyKc5hZxqI="
-  },
-  {
-    "pname": "Microsoft.SourceLink.GitHub",
-    "version": "10.0.403",
-    "hash": "sha256-nDJS+MvhVHv4wSt8Zae8KJhbqy1Zj/l8E+AQTCLYDNU="
-  },
-  {
     "pname": "Microsoft.VisualStudio.SolutionPersistence",
     "version": "1.0.52",
     "hash": "sha256-KZGPtOXe6Hv8RrkcsgoLKTRyaCScIpQEa2NhNB3iOXw="
@@ -858,11 +843,6 @@
     "pname": "System.Diagnostics.EventLog",
     "version": "11.0.1",
     "hash": "sha256-Jjae0vsSbBY87OyFdcziRDpfwdUJmkowmq/RtBKSumo="
-  },
-  {
-    "pname": "System.IO.Hashing",
-    "version": "10.0.14",
-    "hash": "sha256-hpF7r7Y0xNBt1/B8X3RRQf6iIPZOE+dldoDoHaxo+UE="
   },
   {
     "pname": "System.IO.Packaging",
