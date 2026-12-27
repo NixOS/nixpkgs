@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-volumed-pulse";
-  version = "0.3.0";
+  version = "0.3.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "apps";
     repo = "xfce4-volumed-pulse";
     tag = "xfce4-volumed-pulse-${finalAttrs.version}";
-    hash = "sha256-TdvqvlpNDs9i7IzegqGYTdvy2OVMdQUFvuENNmpkqAY=";
+    hash = "sha256-JZLOKaeD4EPZmy2S2BV/TZ10+V+lU66VokY7p/JfDn8=";
   };
 
   strictDeps = true;

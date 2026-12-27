@@ -2,9 +2,7 @@
   stdenv,
   lib,
   fetchFromGitLab,
-  docbook-xsl-nons,
   glib,
-  libxslt,
   meson,
   ninja,
   pkg-config,
@@ -22,22 +20,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfburn";
-  version = "0.8.0";
+  version = "0.8.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "apps";
     repo = "xfburn";
     tag = "xfburn-${finalAttrs.version}";
-    hash = "sha256-10MjUxy1Ul6CVLdEWFnjppgsI4fAUWqkT2azJBzp0/Q=";
+    hash = "sha256-XS/hQAP47I7JEpzI72IviytElD2ABVmgFLN8jtrTdMI=";
   };
 
   strictDeps = true;
 
   nativeBuildInputs = [
-    docbook-xsl-nons
     glib # glib-genmarshal
-    libxslt # xsltproc
     meson
     ninja
     pkg-config
