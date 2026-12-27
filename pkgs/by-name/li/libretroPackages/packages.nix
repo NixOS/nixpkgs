@@ -86,6 +86,8 @@ lib.makeScope newScope (self: {
 
   genesis-plus-gx = self.callPackage ./cores/genesis-plus-gx.nix { };
 
+  gearboy = self.callPackage ./cores/gearboy.nix { };
+
   gearcoleco = self.callPackage ./cores/gearcoleco.nix { };
 
   gearsystem = self.callPackage ./cores/gearsystem.nix { };
