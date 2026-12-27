@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libuev";
-  version = "2.4.1";
+  version = "3.0.0";
 
   src = fetchFromGitHub {
     owner = "troglobit";
     repo = "libuev";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-x1Sk7IuhlBQPFL7Rq4tmEanBxI/WaQ2L5fpUyEWOoi8=";
+    hash = "sha256-RvDkZkXBDbkTkb4hZDjMylLsa7hoMxp7kzMnKoR5szk=";
   };
 
   nativeBuildInputs = [
