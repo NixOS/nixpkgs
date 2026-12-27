@@ -52,6 +52,8 @@ lib.makeScope newScope (self: {
 
   citra = self.callPackage ./cores/citra.nix { };
 
+  craft = self.callPackage ./cores/craft.nix { };
+
   desmume = self.callPackage ./cores/desmume.nix { };
 
   desmume2015 = self.callPackage ./cores/desmume2015.nix { };
