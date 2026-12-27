@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "drf-orjson-renderer";
-  version = "1.8.0";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "brianjbuck";
     repo = "drf_orjson_renderer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PMVb+BtTl25BsftQhYlKdEhGhhH3HTlROVYsm+7PBjY=";
+    hash = "sha256-hpxaCHBBvT4zWYngrxdj1tyqtVMdX81TmEucgvxfXm0=";
   };
 
   build-system = [ setuptools ];
