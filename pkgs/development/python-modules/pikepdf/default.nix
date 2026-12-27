@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pikepdf";
-  version = "10.18.5";
+  version = "10.19.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pikepdf";
     repo = "pikepdf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-defwSQATdbyiPV0HLHtF2sH9OIoffvLC9zf/NJKbNMc=";
+    hash = "sha256-UbCiY60M+py4vF+CgEKkLNBpU5EcTX1lgr0vhXni+Ws=";
   };
 
   patches = [
