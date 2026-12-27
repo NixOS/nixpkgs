@@ -15,7 +15,7 @@
   glib,
   python3,
   swig,
-  libgcrypt,
+  nss,
   opendbx,
   xmlbird,
   haskellPackages,
@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
       bzip2
       yaml-filter
       python3
-      libgcrypt
+      nss
       libxml2
       systemdLibs
       haskellPackages.pthread
@@ -135,6 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-DBUILD_TESTING=ON"
     "-DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON"
     "-DCMAKE_POLICY_DEFAULT_CMP0025=NEW"
+    "-DWITH_CRYPTO=nss"
   ];
 
   postBuild = ''
