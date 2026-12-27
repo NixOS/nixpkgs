@@ -23,7 +23,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libgit2";
-  version = "1.9.7";
+  version = "1.9.8";
   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
 
   strictDeps = true;
@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libgit2";
     repo = "libgit2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=";
+    hash = "sha256-pDXdd2raiwBAxtG78WiuYn5nYw9FVkzjRLvZE5RtJCw=";
   };
 
   cmakeFlags = [
@@ -87,6 +87,11 @@ stdenv.mkDerivation (finalAttrs: {
     # failed to set permissions on ...: Operation not permitted
     testArgs+=(-xrepo::init::extended_1)
     testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
+
+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+      # macOS 27 returns EINVAL where earlier versions returned ENOTEMPTY.
+      testArgs+=(-xcheckout::icase::overwrites_links_for_folders_when_forced)
+    ''}
 
     (
       set -x

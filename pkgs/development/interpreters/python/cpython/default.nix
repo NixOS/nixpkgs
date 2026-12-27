@@ -396,15 +396,12 @@ stdenv.mkDerivation (finalAttrs: {
     # errors.
     ./virtualenv-permissions.patch
   ]
-  ++ optionals (pythonAtLeast "3.13") [
+  ++ optionals isPy313 [
     ./3.13/virtualenv-permissions.patch
   ]
-  ++ optionals (mimetypesSupport && pythonAtLeast "3.16") [
+  ++ optionals mimetypesSupport [
     # Make the mimetypes module refer to the right file
     ./mimetypes.patch
-  ]
-  ++ optionals (mimetypesSupport && pythonOlder "3.16") [
-    ./3.14/mimetypes.patch
   ]
   ++ optionals (hasDistutilsCxxPatch && pythonOlder "3.12") [
     # Fix for http://bugs.python.org/issue1222585

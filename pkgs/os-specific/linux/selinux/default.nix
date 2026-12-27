@@ -5,6 +5,7 @@
   libsepol,
   policycoreutils,
   restorecond,
+  secilc,
   selinux-python,
   selinux-refpolicy,
   selinux-sandbox,

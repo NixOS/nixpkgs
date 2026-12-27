@@ -1,0 +1,22 @@
+From 690130ea063720512c720a9fc2c047111c3c5e60 Mon Sep 17 00:00:00 2001
+From: commitmaniac <201806046+commitmaniac@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 18:10:00 -0500
+Subject: [PATCH] Correctly align install_name on macOS with Linux
+
+---
+ configure | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/configure b/configure
+index 93c180f2..626d9232 100755
+--- a/configure
++++ b/configure
+@@ -858,7 +858,7 @@ if win32; then
+   LIBRHASH_EXPORTS_SKIP="__NO_SKIP__"
+ elif darwin; then
+   LIBRHASH_SH_CFLAGS="-fpic"
+-  LIBRHASH_SH_LDFLAGS='-dynamiclib -Wl,-install_name,$(LIBRHASH_SO_MAJ)/$@'
++  LIBRHASH_SH_LDFLAGS="-dynamiclib -Wl,-install_name,${INSTALL_LIBDIR}/${LIBRHASH_SO_MAJ} -current_version ${RHASH_VERSION}"
+ else
+   LIBRHASH_SH_CFLAGS="-fPIC"
+   LIBRHASH_SH_LDFLAGS="-shared -Wl${SHARED_VSCRIPT},-soname,\$(LIBRHASH_SO_MAJ)"

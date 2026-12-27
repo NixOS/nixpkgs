@@ -8,15 +8,21 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "1.4.6";
+  version = "1.4.7";
   pname = "rhash";
 
   src = fetchFromGitHub {
     owner = "rhash";
     repo = "RHash";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9/kFI38PG3AKsdDqEV/wEzSel9IlQQ/pvOyhU/N/aV0=";
+    hash = "sha256-zTU5cPl6VCRP2cb9ZPQLb/Nm6UwKEuwTsZSIbKHm5yY=";
   };
+
+  patches = [
+    # Fix install name on Darwin.
+    # Can be dropped once https://github.com/rhash/RHash/pull/340 has been merged into a release.
+    ./fix-darwin-install-name.patch
+  ];
 
   nativeBuildInputs = [ which ];
   buildInputs = lib.optionals stdenv.hostPlatform.isFreeBSD [ gettext ];

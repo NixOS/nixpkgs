@@ -160,9 +160,6 @@ static int make_caps_ambient(const char *self_path) {
 // marked SXID_IGNORE (ignored in secure mode), so even the glibc version
 // of this wrapper would leave them intact.
 //
-// OUTPUT_CHARSET is masked here until glibc releases with a fix for CVE-2026-136270,
-// containing https://sourceware.org/git/?p=glibc.git;a=commitdiff;h=360590d3b2339f1418e82806c334a3dffc7313e7
-//
 // Python, Bash or Perl should *never* be the target of our security wrappers.
 // We mask the most common env vars here just as a precaution, this behavior should not be relied upon.
 #define UNSECURE_ENVVARS_TUNABLES \
@@ -174,7 +171,6 @@ static int make_caps_ambient(const char *self_path) {
     "MALLOC_MMAP_MAX_\0" \
     "MALLOC_ARENA_MAX\0" \
     "MALLOC_ARENA_TEST\0" \
-    "OUTPUT_CHARSET\0" \
     "PYTHONPATH\0" \
     "BASH_ENV\0" \
     "PERL5LIB\0"

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bash,
   gnum4,
   python3,
   getopt,
@@ -13,13 +14,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "selinux-refpolicy";
-  version = "2.20250923";
+  version = "2.20260922";
 
   src = fetchFromGitHub {
     owner = "SELinuxProject";
     repo = "refpolicy";
     tag = "RELEASE_${lib.versions.major finalAttrs.version}_${lib.versions.minor finalAttrs.version}";
-    hash = "sha256-A7bC/44Swt1pe9qAubrOIVEJpsXeCkJUaftLHqq3EmM=";
+    hash = "sha256-7CrUqQnaXEBlY092ftcbcN/KVhxN4wWKnM2HPyyPaoc=";
   };
 
   nativeBuildInputs = [
@@ -27,6 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     getopt
   ];
+
+  postPatch = ''
+    substituteInPlace Makefile --replace-fail /bin/bash ${lib.getExe bash}
+  '';
 
   configurePhase = ''
     runHook preConfigure

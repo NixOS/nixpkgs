@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  postBuild = "gcc -O2 -o setlayout $(pkg-config --cflags --libs x11) $setlayoutSrc";
+  postBuild = "$CC -O2 -o setlayout $($PKG_CONFIG --cflags --libs x11) $setlayoutSrc";
 
   # Openbox needs XDG_DATA_DIRS set or it can't find its default theme
   postInstall = ''
