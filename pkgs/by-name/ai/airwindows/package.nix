@@ -8,13 +8,13 @@
 }:
 stdenv.mkDerivation {
   pname = "airwindows";
-  version = "0-unstable-2026-11-21";
+  version = "0-unstable-2026-12-20";
 
   src = fetchFromGitHub {
     owner = "airwindows";
     repo = "airwindows";
-    rev = "9ee15bc3f2d6461bdf2d7830c4544c71f300c341";
-    hash = "sha256-QSjXpVpJ1yiuVUuo92rgjYjQ4UMZicbkUdtNl9eohQk=";
+    rev = "2b01569fde968f0ff7cd6c8caa0cbb5bea7eff89";
+    hash = "sha256-y7b5gndWIkdksTqJcireQGKi7D9DgqlYSCd1tixW2ms=";
   };
 
   # we patch helpers because honestly im spooked out by where those variables
