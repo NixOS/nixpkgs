@@ -6,7 +6,7 @@
 }:
 
 buildPythonPackage rec {
-  pname = "usbtmc";
+  pname = "python-usbtmc";
   version = "0.8";
   format = "setuptools";
 
