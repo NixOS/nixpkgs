@@ -6,13 +6,13 @@
 }:
 mkLibretroCore {
   core = "swanstation";
-  version = "0-unstable-2026-12-13";
+  version = "0-unstable-2026-12-27";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "swanstation";
-    rev = "c79458aa0b1ec2b19705e4d1f2a9971db9b2590e";
-    hash = "sha256-/CB9/PHXuEaL/8iEXCXuU9zaxIq8UnErIts1YF6vNDc=";
+    rev = "523fd5c201880d8290c147841eaeeb5921ddb05c";
+    hash = "sha256-gBMFukmKRArjAQRmxa8untjEohrELLueIyhyId9iJZo=";
   };
 
   extraNativeBuildInputs = [ cmake ];

@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "whodap";
-  version = "0.2.1";
+  version = "0.2.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pogzyb";
     repo = "whodap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-p9a8UJnq1ZqsHRUb46nTq+QLJy8+gOWdM496rZzdn9s=";
+    hash = "sha256-KMADqFoOFaKOJ3y4vzE0U4HIgzvViZBXwrpThi844Tc=";
   };
 
   postPatch = ''

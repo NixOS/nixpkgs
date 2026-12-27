@@ -328,6 +328,24 @@
         ./ghc-define-undefined-elf-st-visibility.patch
       ]
 
+      # Fixes cross-compilation, 9.12 won't get this fix
+      # https://gitlab.haskell.org/ghc/ghc/-/issues/28053 krank:ignore-line
+      ++
+        lib.optionals
+          (
+            !lib.systems.equals stdenv.hostPlatform stdenv.targetPlatform
+            && lib.versionAtLeast version "9.12"
+            && lib.versionOlder version "9.14"
+          )
+          [
+            (fetchpatch {
+              name = "ghc-hadrian-no-target-libffi-for-cross-stage0-ghci.patch";
+              url = "https://gitlab.haskell.org/ghc/ghc/-/commit/1aec3d6821b971196b045f320224a735dc5b86ec.patch";
+              includes = [ "hadrian/src/Settings/Packages.hs" ];
+              hash = "sha256-nJaE2nfNbkQmFv1yKT+/ZFtgMMlEY/XIiDwS1VfQz1o=";
+            })
+          ]
+
       # Fix docs build with Sphinx >= 9 https://gitlab.haskell.org/ghc/ghc/-/issues/26810
       ++ lib.optionals (lib.versionOlder version "9.12.4" || version == "9.14.1") [
         ./ghc-9.6-or-later-docs-sphinx-9.patch
