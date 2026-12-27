@@ -104,15 +104,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "rioterm"
   ];
 
-  checkFlags = [
-    # These build "dead" contexts, which carry the placeholder shell PID 1.
-    # Dropping one sends SIGHUP to that PID, and the builder is PID 1 inside the
-    # sandbox, so the tests kill the build. Workaround until
-    # https://github.com/raphamorim/rio/pull/1812 is merged.
-    "--skip=context::test::"
-    "--skip=context::title::test::test_update_title"
-  ];
-
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
   postInstall = ''
