@@ -1,6 +1,6 @@
 {
   lib,
-  buildPythonApplication,
+  buildPythonPackage,
   fetchFromGitHub,
   pythonImportsCheckHook,
   pytestCheckHook,
@@ -12,7 +12,7 @@
   freezegun,
   pytest-mock,
 }:
-buildPythonApplication (finalAttrs: {
+buildPythonPackage (finalAttrs: {
   pname = "mailmerge";
   version = "2.3.0";
   pyproject = true;
