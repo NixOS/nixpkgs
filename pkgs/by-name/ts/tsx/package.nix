@@ -70,6 +70,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     pnpm run build
 
+    runHook postBuild
+  '';
+
+  preInstall = ''
     # remove unneeded files
     find dist -type f \( -name '*.cts' -or -name '*.mts' -or -name '*.ts' \) -delete
 
@@ -80,8 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
     # Clean up broken symlinks left behind by `pnpm prune`
     # https://github.com/pnpm/pnpm/issues/3645
     find node_modules -xtype l -delete
-
-    runHook postBuild
   '';
 
   installPhase = ''
@@ -95,8 +97,15 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  # 8 / 85 tests are failing, I do not know why, while regular usage shows no issues.
-  doCheck = false;
+  doCheck = true;
+  checkPhase = ''
+    runHook preCheck
+
+    pnpm run test
+
+    runHook postCheck
+  '';
+
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
