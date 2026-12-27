@@ -3,9 +3,10 @@
   rustPlatform,
   fetchFromGitLab,
   pkg-config,
+  capnproto,
   makeWrapper,
   nettle,
-  openssl,
+  aws-lc,
   sqlite,
   gnupg,
   execline,
@@ -13,29 +14,30 @@
   installShellFiles,
 }:
 
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sequoia-chameleon-gnupg";
-  version = "0.13.1";
+  version = "0.13.2";
 
   src = fetchFromGitLab {
     owner = "sequoia-pgp";
     repo = "sequoia-chameleon-gnupg";
-    rev = "v${version}";
-    hash = "sha256-K9aeWrqJGPx2RymCXWNdNUTXXtO4NNm6Rd3jz+YxEi0=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-+NZ6IVYcF+g65r883l5waTsuK1KeHJo4P66P3TTQ06s=";
   };
 
-  cargoHash = "sha256-d+Ew05pYpUepqsYLTcI3j2qcplXn2hDACyzXXDx6hNg=";
+  cargoHash = "sha256-yoZExW2gulDFB6oc5rFizeYXXcVwrQbGlAgE2FdJlUA=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook
     pkg-config
+    capnproto
     makeWrapper
     installShellFiles
   ];
 
   buildInputs = [
     nettle
-    openssl
+    aws-lc
     sqlite
   ];
 
@@ -60,11 +62,11 @@ rustPlatform.buildRustPackage rec {
     ln -s gpg $out/bin/gpg2
     ln -s ${lib.getExe' gnupg "gpg"} $out/bin/gpg-g10code
 
-    installManPage ${env.ASSET_OUT_DIR}/man-pages/*.1
+    installManPage ${finalAttrs.env.ASSET_OUT_DIR}/man-pages/*.1
     installShellCompletion --cmd gpg-sq \
-      --bash ${env.ASSET_OUT_DIR}/shell-completions/gpg-sq.bash \
-      --zsh ${env.ASSET_OUT_DIR}/shell-completions/_gpg-sq \
-      --fish ${env.ASSET_OUT_DIR}/shell-completions/gpg-sq.fish
+      --bash ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/gpg-sq.bash \
+      --zsh ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/_gpg-sq \
+      --fish ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/gpg-sq.fish
   '';
 
   # gpgconf: error creating socket directory
@@ -77,4 +79,4 @@ rustPlatform.buildRustPackage rec {
     maintainers = with lib.maintainers; [ nickcao ];
     mainProgram = "gpg-sq";
   };
-}
+})
