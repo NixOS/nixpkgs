@@ -20,7 +20,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "git-buildpackage";
+  pname = "gbp";
   version = "0.9.43";
   pyproject = true;
 
