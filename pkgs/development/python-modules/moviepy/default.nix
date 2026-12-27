@@ -72,6 +72,8 @@ buildPythonPackage rec {
     # Failed: DID NOT RAISE <class 'OSError'>
     "test_ffmpeg_resize"
     "test_ffmpeg_stabilize_video"
+    # https://github.com/Zulko/moviepy/issues/2646
+    "test_read_transparent_video"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Failed: Timeout >30.0s
