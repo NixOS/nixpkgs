@@ -43,9 +43,14 @@ let
     preBuild = ''
       mkdir -p build/cmake/z3/java-bindings
       ln -s ${lib.getOutput "java" z3_lib}/share/java/com.microsoft.z3.jar build/cmake/z3/java-bindings
-      mkdir -p os/${ghidraPlatformName}
-      cp ${lib.getOutput "java" z3_lib}/lib/* os/${ghidraPlatformName}
-      cp ${lib.getLib z3_lib}/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} os/${ghidraPlatformName}
+    '';
+
+    # Linked after installation, since packing the extension would copy the libraries
+    postInstall = ''
+      osDir=$out/lib/ghidra/Ghidra/Extensions/kaiju/os/${ghidraPlatformName}
+      mkdir -p "$osDir"
+      ln -s ${lib.getOutput "java" z3_lib}/lib/* "$osDir"
+      ln -s ${lib.getLib z3_lib}/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} "$osDir"
     '';
 
     gradleFlags = [ "-PKAIJU_SKIP_Z3_BUILD=true" ];
