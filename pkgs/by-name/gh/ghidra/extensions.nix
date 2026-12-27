@@ -10,6 +10,7 @@ lib.makeScope newScope (self: {
   inherit (callPackage ./build-extension.nix { inherit ghidra; })
     buildGhidraExtension
     buildGhidraScripts
+    ghidraPlatforms
     ;
 
   findcrypt = self.callPackage ./extensions/findcrypt { };

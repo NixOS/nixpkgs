@@ -3,17 +3,13 @@
   stdenv,
   fetchFromGitHub,
   buildGhidraExtension,
+  ghidraPlatforms,
   z3,
   gradle,
 }:
 let
   ghidraPlatformName =
-    {
-      x86_64-linux = "linux_x86_64";
-      aarch64-linux = "linux_arm_64";
-      aarch64-darwin = "mac_arm_64";
-    }
-    .${stdenv.hostPlatform.system}
+    ghidraPlatforms.${stdenv.hostPlatform.system}
       or (throw "${stdenv.hostPlatform.system} is an unsupported platform");
 
   z3_lib = (
