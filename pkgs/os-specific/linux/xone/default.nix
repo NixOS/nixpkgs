@@ -4,6 +4,7 @@
   fetchFromGitHub,
   kernel,
   kernelModuleMakeFlags,
+  nixosTests,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xone";
@@ -33,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildFlags = [ "modules" ];
   installFlags = [ "INSTALL_MOD_PATH=${placeholder "out"}" ];
   installTargets = [ "modules_install" ];
+
+  passthru.tests.xone = nixosTests.xone;
 
   meta = {
     description = "Linux kernel driver for Xbox One and Xbox Series X|S accessories";

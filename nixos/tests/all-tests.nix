@@ -2094,6 +2094,7 @@ in
   xinetd = runTest ./xinetd.nix;
   xmonad = runTest ./xmonad.nix;
   xmonad-xdg-autostart = runTest ./xmonad-xdg-autostart.nix;
+  xone = runTest ./xone.nix;
   xpadneo = runTest ./xpadneo.nix;
   xpra = runTest ./xpra.nix;
   xray = import ./xray.nix { inherit runTest; };
