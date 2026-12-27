@@ -59,10 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "TBB_ROOT" "${onetbb}")
   ];
 
-  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
-    moduleNames = [ "OpenImageDenoise" ];
-    package = finalAttrs.finalPackage;
-  };
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
 
   meta = {
     homepage = "https://www.openimagedenoise.org";
@@ -71,5 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ lib.maintainers.leshainc ];
     platforms = lib.platforms.unix;
     changelog = "https://github.com/RenderKit/oidn/blob/v${finalAttrs.version}/CHANGELOG.md";
+    cmakeConfigModules = [ "OpenImageDenoise" ];
   };
 })

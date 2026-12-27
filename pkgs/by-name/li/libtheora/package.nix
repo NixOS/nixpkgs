@@ -54,16 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   strictDeps = true;
 
-  passthru = {
-    tests.pkg-config = testers.hasPkgConfigModules {
-      package = finalAttrs.finalPackage;
-      moduleNames = [
-        "theora"
-        "theoradec"
-        "theoraenc"
-      ];
-    };
-  };
+  passthru.tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
 
   __structuredAttrs = true;
 
@@ -74,5 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ getchoo ];
     platforms = lib.platforms.unix ++ lib.platforms.windows;
+    pkgConfigModules = [
+      "theora"
+      "theoradec"
+      "theoraenc"
+    ];
   };
 })

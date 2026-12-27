@@ -848,6 +848,7 @@ in
     package = pkgs.hadoop_3_3;
   };
   haproxy = runTest ./haproxy.nix;
+  hardinfo2 = runTest ./hardinfo2.nix;
   harmonia = runTest ./harmonia.nix;
   harmonia-gc = runTest ./harmonia-gc.nix;
   hbase2 = runTest {

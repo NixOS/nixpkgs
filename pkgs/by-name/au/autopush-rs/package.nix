@@ -28,6 +28,9 @@ let
 
       format = "other";
 
+      # custom installPhase doesn't install .dist-info/METADATA
+      dontCheckPythonMetadata = true;
+
       # this would run the upstream docker makefile
       dontBuild = true;
 

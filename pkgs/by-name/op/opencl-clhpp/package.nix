@@ -43,8 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [ "OpenCL-CLHPP" ];
       # Package version does not match the pkg-config module version.
+      versionCheck = false;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
     };
   };
 
@@ -54,5 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     maintainers = [ lib.maintainers.xokdvium ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "OpenCL-CLHPP" ];
+    cmakeConfigModules = [ "OpenCLHeadersCpp" ];
   };
 })

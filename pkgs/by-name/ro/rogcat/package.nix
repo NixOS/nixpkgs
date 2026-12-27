@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "flxo";
     repo = "rogcat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bQEpwDDzo1rQ5g99sWT9lHkFBfsrmlkIMtKMeL9sm70=";
+    hash = "sha256-N5MbHPOGR/BJYUfPufk4y0MEb6asMD/MdlXU436rrxA=";
   };
 
   cargoHash = "sha256-MO3YtcabrvHGrRUlR6Hr/yrcuxfhzimjm6hr3mPghUQ=";

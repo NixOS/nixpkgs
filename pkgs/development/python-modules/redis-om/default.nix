@@ -34,6 +34,7 @@ buildPythonPackage rec {
 
   pythonRelaxDeps = [
     "more-itertools"
+    "python-ulid"
     "redis"
   ];
 

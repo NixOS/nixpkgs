@@ -56,7 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests.cmake-config = testers.hasCmakeConfigModules {
-      moduleNames = [ "ale" ];
       package = finalAttrs.finalPackage;
     };
     updateScript = nix-update-script { };
@@ -69,5 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.cc0;
     maintainers = with lib.maintainers; [ arunoruto ];
     platforms = lib.platforms.unix;
+    cmakeConfigModules = [ "ale" ];
   };
 })

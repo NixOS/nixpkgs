@@ -47,7 +47,7 @@ let
         import shlex
 
 
-        def run_test_case(cmd, inputs, expected):
+        def run_test_case(cmd, inputs, expected, focus_window=None):
             assert len(inputs) == len(expected)
             machine.execute("rm -f ${readyFile} ${resultFile}")
 
@@ -62,6 +62,16 @@ let
 
             # wait for reader to be ready
             machine.wait_for_file("${readyFile}")
+
+            # Keys go to the window that has the input focus. On a loaded
+            # machine the window manager can focus the terminal only after the
+            # reader is already waiting, and keys sent before that are lost,
+            # causing the test to be flaky under heavy load.
+            if focus_window is not None:
+                machine.wait_until_succeeds(
+                    "DISPLAY=:0 ${pkgs.xdotool}/bin/xdotool getwindowfocus getwindowname"
+                    f" | grep -qx {focus_window}"
+                )
 
             # send all keys
             for key in inputs:
@@ -98,6 +108,7 @@ let
                         command,
                         test_data["qwerty"],
                         test_data["expect"],
+                        focus_window=("testterm" if keymap_env_name == "Xorg Keymap" else None),
                     )
       '';
     };
