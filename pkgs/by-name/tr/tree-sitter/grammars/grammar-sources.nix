@@ -2351,10 +2351,10 @@
   };
 
   pod = {
-    version = "1.0.0-unstable-2026-03-23";
+    version = "1.1.0-unstable-2026-12-20";
     url = "github:tree-sitter-perl/tree-sitter-pod/release";
-    rev = "3f15a3f11b422753fbf985190dceacb4bbf80ecf";
-    hash = "sha256-Yu6sK+tGtFVgAZUE3pfoMLzMNwxQQuQu/ZtrM45tNHs=";
+    rev = "cc3a19e85697a2b1781a2b7ab2667b5aa343b8b8";
+    hash = "sha256-oLSEZCneBMyslVSq99eIQQfthhlm4dJhFYzajM/xUfc=";
 
     meta = {
       license = lib.licenses.artistic2;
