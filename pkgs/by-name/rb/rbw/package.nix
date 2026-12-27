@@ -21,16 +21,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rbw";
-  version = "1.20.0";
+  version = "1.21.0";
 
   src = fetchFromGitHub {
     owner = "TimotheFCN";
     repo = "rbw-ng";
     rev = finalAttrs.version;
-    hash = "sha256-q2ackTZ+YGkiH3DIAHe2WSBxwYtBGCBgWSsm5pAUQiw=";
+    hash = "sha256-uGYngn/rN7v9E+5qMy0PYNg07tC1sjwdc9Nocms2B/s=";
   };
 
-  cargoHash = "sha256-0sTDFBICWTucpUQqWUT1G6lFL8eH+n23aY1lKjmxRAk=";
+  cargoHash = "sha256-JGCk6GBlDjwhBtsGjTE+W+2wvMr2goHZwKH1qc1+ZuM=";
 
   nativeBuildInputs = [
     installShellFiles
