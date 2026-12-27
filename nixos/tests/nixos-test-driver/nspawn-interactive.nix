@@ -15,6 +15,10 @@ in
   name = "nspawn-interactive";
   meta.teams = [ lib.teams.test-driver ];
 
+  # Make sure we don't regress on https://github.com/NixOS/nixpkgs/issues/594099,
+  # test-failure with sshBackdoor.enable=true and only container tests.
+  sshBackdoor.enable = true;
+
   containers.machine = {
     imports = [ ../common/x11.nix ];
     virtualisation.vlans = [ ];
