@@ -23,6 +23,10 @@ mkProtonBinDerivation (finalAttrs: {
   };
 
   passthru.updateScript = proton-bin-update-script {
+    extraAttrs = [
+      "proton-wineland-v3-bin"
+      "proton-wineland-wow64-bin"
+    ];
     latestVersionCommand = ''
       curl -fsSL ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
         | jq -er 'map(select(.prerelease == false and (.tag_name | test("^wineland-[0-9]")))) | .[0].tag_name | ltrimstr("wineland-")'
