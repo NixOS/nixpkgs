@@ -16,7 +16,7 @@ buildNpmPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "Azurite";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-gqWwUpUKaMzc9TiIhgubak+NQCX9dvqLQDg6Eysaw14=";
   };
 
@@ -35,6 +35,8 @@ buildNpmPackage (finalAttrs: {
   # @vscode/vsce-sign's postinstall script fails on exotic architectures.
   # We ignore the scripts, and this does not change the output.
   npmFlags = [ "--ignore-scripts" ];
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Lightweight server clone of Azure Storage that simulates most of the commands supported by it with minimal dependencies";
