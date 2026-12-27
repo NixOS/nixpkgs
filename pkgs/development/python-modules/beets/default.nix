@@ -59,7 +59,6 @@
   beautifulsoup4,
   chromaprint,
   dbus-python,
-  discogs-client,
   ffmpeg,
   flac,
   flask,
@@ -71,6 +70,7 @@
   mp3gain,
   mp3val,
   python-mpd2,
+  python3-discogs-client,
   pyacoustid,
   pylast,
   pyxdg,
@@ -312,7 +312,7 @@ buildPythonPackage (finalAttrs: {
         };
         discogs = {
           propagatedBuildInputs = [
-            discogs-client
+            python3-discogs-client
             requests
           ];
           singlePluginTest.config = {
