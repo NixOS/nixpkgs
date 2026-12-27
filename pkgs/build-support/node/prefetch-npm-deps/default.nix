@@ -13,12 +13,13 @@
   prefetch-npm-deps,
   fetchNpmDeps,
   config,
+  inTreeCargoUpdater,
 }:
 
 {
   prefetch-npm-deps = rustPlatform.buildRustPackage {
     pname = "prefetch-npm-deps";
-    version = (lib.importTOML ./Cargo.toml).package.version;
+    version = "0.1.0";
 
     __structuredAttrs = true;
 
@@ -48,6 +49,11 @@
         ]
       }
     '';
+
+    passthru.updateScript = inTreeCargoUpdater {
+      crateDir = ./.;
+      packageFile = ./default.nix;
+    };
 
     passthru.tests =
       let
