@@ -38,7 +38,9 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    tests.samba-wsdd = nixosTests.samba-wsdd;
+    tests = {
+      inherit (nixosTests) samba-wsdd wsdd-discovery;
+    };
   };
 
   meta = {

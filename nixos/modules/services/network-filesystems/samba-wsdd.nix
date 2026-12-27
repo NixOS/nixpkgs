@@ -54,7 +54,12 @@ in
       discovery = lib.mkOption {
         type = lib.types.bool;
         default = false;
-        description = "Enable discovery operation mode.";
+        description = ''
+          Enable discovery operation mode.
+
+          Its Unix socket is only accessible to root, so normal users cannot query it.
+          To serve discovered hosts to them, use [services.wsdd-discovery](#opt-services.wsdd-discovery.enable) instead.
+        '';
       };
       listen = lib.mkOption {
         type = lib.types.str;
