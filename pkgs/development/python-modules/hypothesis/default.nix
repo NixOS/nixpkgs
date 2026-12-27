@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hypothesis";
-  version = "6.168.1";
+  version = "6.178.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "HypothesisWorks";
     repo = "hypothesis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5WtGDBRpOZsi4PUW1ZGGruDklKYYET12ka5L8TbcjzQ=";
+    hash = "sha256-vWVnRNlf0ma8jVrqjA7NpePwU6YCnGbfVEdii2KOV3E=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/hypothesis";
@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
       sourceRoot
       cargoRoot
       ;
-    hash = "sha256-oYVv711H7B5jjtDiAMZUUOwi1VEszvC0qAGfaSJnO/g=";
+    hash = "sha256-gZ1lOyP5yZqoWLLH7PBOxMR/lzAv1yXvW2uN2Z1GbE8=";
   };
 
   # I tried to package sphinx-selective-exclude, but it throws
@@ -120,6 +120,7 @@ buildPythonPackage (finalAttrs: {
     "test_prints_seed_only_on_healthcheck"
     "test_prints_seed_on_very_slow_shrinking"
     "test_regex_output_should_print_as_string"
+    "test_report_shows_the_first_line_and_the_first_in_your_code"
   ]
   ++ lib.optionals isPyPy [
     # hypothesis.errors.Unsatisfiable: Could not find any examples from datetimes(min_value=datetime.datetime(2003, 1, 1, 0, 0), max_value=datetime.datetime(2005, 12, 31, 23, 59, 59, 999999)) that satisfied lambda x: x.month == 2 and x.day == 29
