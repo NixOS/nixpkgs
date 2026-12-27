@@ -17,13 +17,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gforth";
-  version = "0.7.9_20260729";
+  version = "1.0.2";
 
   src = fetchFromGitHub {
     owner = "forthy42";
     repo = "gforth";
     rev = finalAttrs.version;
-    hash = "sha256-yI1cXsz5k5Uv1mEI9zXNkmag2EOUDJgeuYzwD8Ht6p8=";
+    hash = "sha256-Dw/Jk4XcByzZ+t9v3hNjJubAS8PnNXEwA8lqEn9E4X4=";
   };
 
   patches = [ ./use-nproc-instead-of-fhs.patch ];

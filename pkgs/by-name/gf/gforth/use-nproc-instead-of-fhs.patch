@@ -6,7 +6,7 @@ index 9c675d06..df858f3d 100644
      s>number drop
      r> free throw
  [ELSE] e? os-type s" linux" search nip nip [IF]
--	s" /sys/devices/system/cpu/present" slurp-file over >r
+-	s" /sys/devices/system/cpu/online" slurp-file over >r
 -	#lf -scan '-' $split 2nip
 -	s>number drop 1+
 +	s" nproc" r/o open-pipe throw slurp-fid over >r
