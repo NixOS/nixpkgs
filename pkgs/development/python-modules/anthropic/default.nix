@@ -126,6 +126,8 @@ buildPythonPackage (finalAttrs: {
     #     Actual message: "path '/nix/var/nix/builds/nix-53257-3010075771/pytest-of-_nixbld1/pytest-0/popen-gw2/test_resolve_path_symlink_out_0/mount/leak': permission denied"
     "test_resolve_path_absolute_inside_workdir"
     "test_resolve_path_symlink_out_of_allowed_root_is_rejected"
+    # Times out instead of ECONNREFUSED
+    "test_aiohttp_refused_connection_is_not_a_timeout"
   ];
 
   disabledTestPaths = [
