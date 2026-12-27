@@ -50,7 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
     };
     pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [ "liblz4" ];
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
     };
   };
 
@@ -74,5 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "lz4";
     maintainers = [ lib.maintainers.tobim ];
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "lz4_project" finalAttrs.version;
+    pkgConfigModules = [ "liblz4" ];
+    cmakeConfigModules = [ "lz4" ];
   };
 })

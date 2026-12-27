@@ -24,19 +24,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zensical";
-  version = "0.1.7";
+  version = "0.1.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zensical";
     repo = "zensical";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-NgLzcaJ8JLFt+EhEH+GzUw/pWmD2oJpmY/+1HdVO0fE=";
+    hash = "sha256-xSH/qygVCgGVtbnULIDA2JEbu5WZDTGz5InOoNBU58I=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-H6zZOgMk57PzraePQ5qZ7wigqhON7oMehd5EOOKxCUw=";
+    hash = "sha256-pjlhB1x/uB5ySQ7lpEf1ryMTVsMcvubK+siqPyLuJQY=";
   };
 
   nativeBuildInputs = with rustPlatform; [
@@ -46,13 +46,13 @@ buildPythonPackage (finalAttrs: {
 
   ui = buildPythonPackage (finalAttrs: {
     pname = "zensical-ui";
-    version = "0.0.46";
+    version = "0.0.47";
     pyproject = true;
     src = fetchFromGitHub {
       owner = "zensical";
       repo = "ui";
       rev = "v${finalAttrs.version}";
-      hash = "sha256-KcDV05Mm/14goeg8BjSLz8WMPiKkPzRjO6PxYOU8l+k=";
+      hash = "sha256-+atxYeC4++QUqZjllUMuVpPO1XSpZBwEOngtUrIw0Ac=";
     };
     build-system = [ hatchling ];
   });

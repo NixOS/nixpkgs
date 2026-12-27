@@ -38,8 +38,7 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/doronz88/DeveloperDiskImage/releases/tag/v${finalAttrs.version}";
     description = "Download DeveloperDiskImage ans Personalized images from GitHub";
     homepage = "https://github.com/doronz88/DeveloperDiskImage";
-    license = lib.licenses.gpl3Plus;
-    mainProgram = "developer_disk_image";
+    license = lib.licenses.mit;
     maintainers = [ lib.maintainers.dotlambda ];
   };
 })

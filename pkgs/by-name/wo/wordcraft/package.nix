@@ -49,7 +49,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wordcraft";
-  version = "0.21.0";
+  version = "0.22.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -65,10 +65,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "wordcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Qos4vrmK4DX8ZWrdjS/Y64/DbUxWjj3WgOE62qlUkg8=";
+    hash = "sha256-HDwSACnbaGn5u6m+X6RrKP3XDKxQILS/DZaKz+P7qNY=";
   };
 
-  cargoHash = "sha256-a58tG5ymz3kNeEwjGXchuc43pWskIN+MD/ToOCoy9Rw=";
+  cargoHash = "sha256-dvm8vSzK6OOTZnbhQKbJ/k3VybYAo/L91xcxPJgd8iQ=";
 
   postPatch = ''
     # [[patch.unused]] entries in Cargo.toml (egui forks, hayro) break cargo --offline in the sandbox.

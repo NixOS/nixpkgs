@@ -20,6 +20,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   pythonRelaxDeps = [
     "impacket"
+    "pycryptodome"
     "rich"
     "typer"
   ];

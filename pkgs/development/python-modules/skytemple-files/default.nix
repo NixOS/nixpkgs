@@ -46,6 +46,12 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-s7r6wS7H19+is3CFr+dLaTiq0N/gaO/8IFknmr+OAJk=";
   };
 
+  patches = [
+    # Fix compatibility with Pillow 13, pending upstream inclusion:
+    # https://github.com/SkyTemple/skytemple-files/pull/593
+    ./pillow-13.patch
+  ];
+
   postPatch = ''
     substituteInPlace \
       skytemple_files/patch/arm_patcher.py \

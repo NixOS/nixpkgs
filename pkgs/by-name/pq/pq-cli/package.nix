@@ -2,7 +2,6 @@
   lib,
   fetchFromGitHub,
   python3Packages,
-  nix-update-script,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -19,20 +18,18 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   build-system = with python3Packages; [ hatchling ];
 
-  dependencies = with python3Packages; [
-    xdg-base-dirs
-    urwid
-    urwid-readline
-  ];
+  dependencies = with python3Packages; [ xdg-base-dirs ];
 
-  pythonRelaxDeps = [
+  # Unused, removed upstream after 1.1.0
+  pythonRemoveDeps = [
     "urwid"
     "urwid-readline"
   ];
 
   nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
 
-  passthru.updateScript = nix-update-script { };
+  # Python project is called pqcli
+  dontCheckPythonMetadata = true;
 
   meta = {
     description = "Progress Quest: the CLI edition";

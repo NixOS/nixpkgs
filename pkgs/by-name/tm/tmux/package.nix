@@ -125,6 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       ethancedwards8
       fpletz
+      r1w1s1
     ];
   };
 })

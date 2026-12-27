@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nix-du";
-  version = "1.2.4";
+  version = "1.2.6";
 
   src = fetchFromGitHub {
     owner = "symphorien";
     repo = "nix-du";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pqsBWdCdLEdkubcVMuZzF425oU2zgsMSPeDElM+zYBE=";
+    hash = "sha256-OnWZLx7PXi9R75w/Y1uFptuqedHUI3N2vMTosDWvRo4=";
   };
 
-  cargoHash = "sha256-xotbDCuWUeahVsRoOiBdZDC3JpK2a9osbSyVtUyaBrg=";
+  cargoHash = "sha256-XEyUn8/zomFTn6uGYPLmra1rro7N4U9WgeLh1iIpWnA=";
 
   doCheck = true;
   nativeCheckInputs = [

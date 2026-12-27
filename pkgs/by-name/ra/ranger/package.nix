@@ -18,7 +18,7 @@
 }:
 
 python3Packages.buildPythonApplication {
-  pname = "ranger";
+  pname = "ranger-fm";
   version = "1.9.4-unstable-2026-11-26";
   pyproject = true;
 

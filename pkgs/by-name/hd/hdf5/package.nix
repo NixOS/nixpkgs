@@ -112,12 +112,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = {
-      cmake = testers.hasCmakeConfigModules {
-        package = finalAttrs.finalPackage.dev;
-        moduleNames = [
-          "hdf5"
-        ];
-      };
+      cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage.dev; };
+      pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage.dev; };
       inherit (python3Packages) xarray;
     };
     inherit
@@ -221,5 +217,14 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     homepage = "https://www.hdfgroup.org/HDF5/";
     platforms = lib.platforms.unix;
+    pkgConfigModules = [
+      "hdf5"
+      "hdf5_cpp"
+      "hdf5_hl"
+      "hdf5_hl_cpp"
+    ];
+    cmakeConfigModules = [
+      "hdf5"
+    ];
   };
 })

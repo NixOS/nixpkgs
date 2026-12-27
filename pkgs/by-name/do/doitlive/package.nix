@@ -28,6 +28,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   build-system = with python3Packages; [ flit-core ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   dependencies = with python3Packages; [
     click
     click-completion

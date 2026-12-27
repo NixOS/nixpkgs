@@ -3,7 +3,7 @@
   lib,
   fetchurl,
   fetchFromGitHub,
-  fetchpatch,
+  fetchDebianPatch,
   copyDesktopItems,
   makeDesktopItem,
   desktopToDarwinBundle,
@@ -68,13 +68,13 @@ let
     ]
   );
 in
-stdenv.mkDerivation rec {
-  version = "1.28.5";
+stdenv.mkDerivation (finalAttrs: {
+  version = "1.28.7";
   pname = "mupdf";
 
   src = fetchurl {
-    url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
-    hash = "sha256-mKXBDNogw5ks33b/ayoRScMr15zHltP3AyMLEYW36TQ=";
+    url = "https://mupdf.com/downloads/archive/${finalAttrs.pname}-${finalAttrs.version}-source.tar.gz";
+    hash = "sha256-QFJSfFBk3BUDP4wthCZlr9QJvlIMn1KUXvcD5d7J0+o=";
   };
 
   patches = [
@@ -86,6 +86,14 @@ stdenv.mkDerivation rec {
     ./fix-cpp-build.patch
     # 1.28.5 dropped pipcl.py and now tries to install it with pip.
     ./disable-autovenv.patch
+    # Fix libclang 22+ compatibility. See https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1154048
+    (fetchDebianPatch {
+      pname = "mupdf";
+      version = "1.28.2+ds1";
+      debianRevision = "4";
+      patch = "0023-fix-ftbfs-with-llvm23.diff";
+      hash = "sha256-sfWf+eBbJgaQBxv8AlulaMR6EOqVO4SNCx+odUTVT84=";
+    })
   ];
 
   postPatch = ''
@@ -184,11 +192,11 @@ stdenv.mkDerivation rec {
 
   desktopItems = lib.optionals (enableGL || enableX11) [
     (makeDesktopItem {
-      name = pname;
-      desktopName = pname;
-      comment = meta.description;
+      name = finalAttrs.pname;
+      desktopName = finalAttrs.pname;
+      comment = finalAttrs.meta.description;
       icon = "mupdf";
-      exec = "${pname} %f";
+      exec = "${finalAttrs.pname} %f";
       terminal = false;
       mimeTypes = [
         "application/epub+zip"
@@ -226,7 +234,7 @@ stdenv.mkDerivation rec {
 
     Name: mupdf
     Description: Library for rendering PDF documents
-    Version: ${version}
+    Version: ${finalAttrs.version}
     Libs: -L\''${libdir} -lmupdf
     Cflags: -I\''${includedir}
     EOF
@@ -293,10 +301,10 @@ stdenv.mkDerivation rec {
   meta = {
     homepage = "https://mupdf.com";
     description = "Lightweight PDF, XPS, and E-book viewer and toolkit written in portable C";
-    changelog = "https://cgit.ghostscript.com/cgi-bin/cgit.cgi/mupdf.git/plain/CHANGES?h=refs/tags/${version}";
+    changelog = "https://cgit.ghostscript.com/cgi-bin/cgit.cgi/mupdf.git/plain/CHANGES?h=refs/tags/${finalAttrs.version}";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [ fpletz ];
     platforms = lib.platforms.unix;
     mainProgram = "mupdf";
   };
-}
+})

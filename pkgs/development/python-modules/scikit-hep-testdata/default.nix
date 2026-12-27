@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "scikit-hep-testdata";
-  version = "0.6.9";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scikit-hep";
     repo = "scikit-hep-testdata";
     tag = "v${version}";
-    hash = "sha256-HaHMpbWiiTnhg8ghxszjGzSMiv9F0y0d7Cu7xNAKg+A=";
+    hash = "sha256-DBlFjzWDYxlBg6qxXpcjXa0HT+Difh5iQ7mPKHwJ++c=";
   };
 
   build-system = [ setuptools-scm ];

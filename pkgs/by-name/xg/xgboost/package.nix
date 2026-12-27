@@ -205,10 +205,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-    cmake-config = testers.hasCmakeConfigModules {
-      moduleNames = [ "xgboost" ];
-      package = finalAttrs.finalPackage;
-    };
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
   };
 
   meta = {
@@ -218,6 +215,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     mainProgram = "xgboost";
     pkgConfigModules = [ "xgboost" ];
+    cmakeConfigModules = [ "xgboost" ];
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [
       nviets

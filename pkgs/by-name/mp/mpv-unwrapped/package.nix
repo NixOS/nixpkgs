@@ -302,7 +302,6 @@ stdenv.mkDerivation (finalAttrs: {
 
       pkg-config = testers.hasPkgConfigModules {
         package = finalAttrs.finalPackage;
-        moduleNames = [ "mpv" ];
       };
     };
   };
@@ -326,5 +325,6 @@ stdenv.mkDerivation (finalAttrs: {
       SchweGELBin
     ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "mpv" ];
   };
 })

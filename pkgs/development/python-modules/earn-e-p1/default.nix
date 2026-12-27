@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "earn-e-p1";
-  version = "0.4.2";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Miggets7";
     repo = "earn-e-p1";
     tag = finalAttrs.version;
-    hash = "sha256-JDDM1pc9juCxb4sDZ+pksRvbozGuuQEB4t7YXioZDHI=";
+    hash = "sha256-/jUU31zezQDRe+UV6y3M/ikU/1+3Stzrd18F9AVkwLk=";
   };
 
   build-system = [ hatchling ];

@@ -55,7 +55,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # key store daemon binds a loopback socket
   __darwinAllowLocalNetworking = true;
 
-  doCheck = true;
+  # Had to disable checks and installchecks on rust 1.100 untils fixed upstream:
+  #   https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/677
+  doCheck = false;
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
   versionCheckProgramArg = "version";

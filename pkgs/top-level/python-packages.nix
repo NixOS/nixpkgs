@@ -534,8 +534,6 @@ self: super: with self; {
 
   aiorecollect = callPackage ../development/python-modules/aiorecollect { };
 
-  aioredis = callPackage ../development/python-modules/aioredis { };
-
   aioresponses = callPackage ../development/python-modules/aioresponses { };
 
   aioridwell = callPackage ../development/python-modules/aioridwell { };
@@ -11233,6 +11231,10 @@ self: super: with self; {
   mistral-inference = callPackage ../development/python-modules/mistral-inference { };
 
   mistralai = callPackage ../development/python-modules/mistralai { };
+
+  mistralai-otel-observability =
+    callPackage ../development/python-modules/mistralai-otel-observability
+      { };
 
   mistralai-vibe-harness = callPackage ../development/python-modules/mistralai-vibe-harness { };
 

@@ -26,10 +26,7 @@ buildPythonPackage rec {
     hash = "sha256-i0/Ra5V3W/TOW+wRZZfKXuGtJTJeHqs+tPuS6KBZasE=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "poetry-core>=1.5,<2.0" poetry-core
-  '';
+  pythonRelaxBuildSystem = [ "poetry-core" ];
 
   nativeBuildInputs = [
     pyprojectVersionPatchHook

@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "vsure";
-  version = "2.10.2";
+  version = "2.10.3";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-jBHuMA8rfV7sspHnUpWZzjIIOV5IDEG3/Wij639J9vs=";
+    hash = "sha256-syxU4aAcwpmyP5yjw4OSoBY7S8nyB64ehlMv3Lzh8Rk=";
   };
 
   build-system = [ setuptools ];

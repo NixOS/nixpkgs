@@ -10,6 +10,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pname = "calibre-web";
   version = "0.6.27";
   pyproject = true;
+  dontCheckPythonMetadata = true;
 
   src = fetchFromGitHub {
     owner = "janeczku";

@@ -45,6 +45,8 @@ buildPythonPackage rec {
     hash = "sha256-1XuviMw8roOmrzRJZOX9x7Xf7HjElmbE1GC50RKg9XY=";
   };
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   build-system = [
     flit
     setuptools

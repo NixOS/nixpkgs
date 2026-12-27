@@ -15,6 +15,7 @@
   zlib,
   pkg-config,
   ctestCheckHook,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -104,6 +105,8 @@ stdenv.mkDerivation (finalAttrs: {
   # note that when the test data is available to the build via `fetchSubmodules = true`,
   # a number of additional but much slower tests are enabled
 
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+
   meta = {
     description = "Grassroots cross-platform DICOM implementation";
     longDescription = ''
@@ -117,5 +120,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ bcdarwin ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "GDCM" ];
   };
 })
