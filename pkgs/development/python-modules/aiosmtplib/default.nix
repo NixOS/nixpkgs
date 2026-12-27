@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiosmtplib";
-  version = "5.1.3";
+  version = "5.1.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cole";
     repo = "aiosmtplib";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-izU4m+XgXYvS9vxlf5I5RWwuQGIoLlef7/Es5N5u7WI=";
+    hash = "sha256-knyZOVLY/8j79fbOY8nRTkGrWq9fb+KRr+E0y1H1QWg=";
   };
 
   build-system = [ hatchling ];
