@@ -2,17 +2,23 @@
   lib,
   rustPlatform,
   nixosTests,
+  inTreeCargoUpdater,
 }:
 
 rustPlatform.buildRustPackage {
   __structuredAttrs = true;
 
   pname = "userborn-import-legacy";
-  version = (lib.importTOML ./Cargo.toml).package.version;
+  version = "0.1.0";
 
   src = builtins.filterSource (name: _: !(lib.hasSuffix ".nix" name)) ./.;
 
   cargoLock.lockFile = ./Cargo.lock;
+
+  passthru.updateScript = inTreeCargoUpdater {
+    crateDir = ./.;
+    packageFile = ./package.nix;
+  };
 
   passthru.tests = { inherit (nixosTests) userborn-migration; };
 
