@@ -9,6 +9,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "migmix";
   version = "20150712";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   srcs = [
     (fetchzip {
       url = "mirror://osdn/mix-mplus-ipa/63544/migmix-1p-${finalAttrs.version}.zip";
