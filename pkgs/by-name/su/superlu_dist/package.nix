@@ -24,7 +24,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "superlu_dist";
-  version = "9.2.0";
+  version = "9.3.1";
 
   __structuredAttrs = true;
 
@@ -34,15 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     # Remove non‐free files.
     postFetch = "rm $out/SRC/prec-independent/mc64ad_dist.c";
-    hash = "sha256-i/Gg+9oMNNRlviwXUSRkWNaLRZLPWZRtA1fGYqh2X0k=";
+    hash = "sha256-YkPVgREiHjbdZrys1Fh0P4Gq7mE1Ca71XfP7o6R89wE=";
   };
-
-  # --oversubscribe unrecognized by mpich
-  # see https://github.com/xiaoyeli/superlu_dist/issues/208
-  postPatch = ''
-    substituteInPlace TEST/CMakeLists.txt \
-      --replace-fail "-oversubscribe" ""
-  '';
 
   patches = [
     ./mc64ad_dist-stub.patch
