@@ -32187,6 +32187,12 @@
     name = "Vince Rose";
     githubId = 9831420;
   };
+  vsannier = {
+    email = "victor.sannier@mailbox.org";
+    github = "vsannier";
+    githubId = 180660127;
+    name = "Victor Sannier";
+  };
   vsharathchandra = {
     email = "chandrasharath.v@gmail.com";
     github = "vsharathchandra";
