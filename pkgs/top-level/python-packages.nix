@@ -13273,6 +13273,8 @@ self: super: with self; {
 
   openwrt-ubus-rpc = callPackage ../development/python-modules/openwrt-ubus-rpc { };
 
+  opnieuw = callPackage ../development/python-modules/opnieuw { };
+
   opower = callPackage ../development/python-modules/opower { };
 
   opt-einsum = callPackage ../development/python-modules/opt-einsum { };
