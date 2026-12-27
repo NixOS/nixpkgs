@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pysigma-backend-opensearch";
-  version = "2.1.0";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SigmaHQ";
     repo = "pySigma-backend-opensearch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9lpvP4lWMx0eU/ZdmTV8V34wJRbvmRvTeBAJMk2TRuw=";
+    hash = "sha256-DV3/lMUdyNI80nwPcluWMOBcCbt41LE/tGPoGu8qkQM=";
   };
 
   pythonRelaxDeps = [ "pysigma" ];
