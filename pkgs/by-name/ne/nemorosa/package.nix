@@ -20,9 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pythonRelaxDeps = true;
 
   # `build-system` requirements are seemingly not covered by pythonRelaxDeps
-  postPatch = ''
-    sed -i 's/requires = \["uv_build.*"\]/requires = ["uv_build"]/' pyproject.toml
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = with python3Packages; [ uv-build ];
 

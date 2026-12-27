@@ -29,10 +29,7 @@ python3Packages.buildPythonApplication rec {
   ];
 
   # Upstream pins uv_build version
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.9.0,<0.10.0" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   nativeCheckInputs = [
     python3Packages.pytestCheckHook

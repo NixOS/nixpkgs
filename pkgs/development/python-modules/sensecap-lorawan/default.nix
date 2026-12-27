@@ -21,10 +21,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-gx3sVhvW2bGkYNcrRbuPgm3YPzXFCaH5+nkeI98YWb8=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.8.4,<0.9.0" "uv_build>=0.8.4"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
 

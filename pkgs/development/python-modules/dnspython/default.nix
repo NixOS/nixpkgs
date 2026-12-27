@@ -52,10 +52,7 @@ buildPythonPackage rec {
   ]
   ++ lib.optional stdenv.hostPlatform.is32bit "test_valid_signature_calendar_time";
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'uv_build>=0.9.21,<0.14.0' "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   # disable network on all builds (including darwin)
   # see https://github.com/NixOS/nixpkgs/issues/356803
