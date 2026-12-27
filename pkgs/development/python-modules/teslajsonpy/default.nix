@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "teslajsonpy";
-  version = "3.15.0";
+  version = "3.15.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zabuldon";
     repo = "teslajsonpy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hPb39qaFUZbUmUfyDvsIagu7WxKZaL138uDj1S6eWGw=";
+    hash = "sha256-fZeb8GaP6EkeIL/FVjYiOUeSLwPjwzDUf4u61Qtfxtc=";
   };
 
   build-system = [ poetry-core ];
