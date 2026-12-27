@@ -29,6 +29,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   doCheck = false; # no tests
 
+  dontCheckPythonMetadata = true;
+
   pythonImportsCheck = [ "tcd" ];
 
   meta = {

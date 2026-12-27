@@ -145,6 +145,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "MUJOCO_SAMPLES_USE_SYSTEM_GLFW" true)
   ];
 
+  # MuJoCo enables LTO. The strip hook re-indexes static libraries with a
+  # ranlib that doesn't understand slim LTO objects, which makes
+  # libsimulate.a unusable. Fat objects also contain regular symbols.
+  env.NIX_CFLAGS_COMPILE = "-ffat-lto-objects";
+
   # Move things into place so that cmake doesn't try downloading dependencies.
   preConfigure = ''
     mkdir -p build/_deps

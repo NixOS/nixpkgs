@@ -16,6 +16,12 @@ gccStdenv.mkDerivation rec {
 
   buildInputs = [ gmp ];
 
+  # On Darwin GCC with `-g` will run `dsymutil` and then for some reason LLVM as of version 23
+  # will crash with a SIGILL on that (possible upstream LLVM bug since it showed up post-23 bump)
+  env = lib.optionalAttrs gccStdenv.hostPlatform.isDarwin {
+    CXXFLAGS = "-O2";
+  };
+
   meta = {
     description = "C/C++ library for numbers, a part of GiNaC";
     mainProgram = "pi";
