@@ -25,7 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
     doxygen
   ];
 
-  doCheck = false; # fails 1 out of 3 tests
+  # The multicast test fails in the build sandbox.
+  configureFlags = [ "--disable-network-tests" ];
+  doCheck = true;
 
   meta = {
     description = "Lightweight library for Open Sound Control (OSC)";
