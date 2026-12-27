@@ -205,6 +205,9 @@ checkConfigOutput '^true$' config.assertion ./gvariant.nix
 
 checkConfigOutput '"ok"' config.result ./specialArgs-lib.nix
 
+# Large invalid option values should not evaluate omitted attributes.
+checkConfigError 'A definition for option .value. is not of type .package.. Definition values:\n\s*- In .*:\n\s*\{\n\s*a = 1;' config.value ./error-large-attrset.nix
+
 # https://github.com/NixOS/nixpkgs/pull/131205
 # We currently throw this error already in `config`, but throwing in `config.wrong1` would be acceptable.
 checkConfigError 'It seems as if you.re trying to declare an option by placing it into .config. rather than .options.' config.wrong1 ./error-mkOption-in-config.nix
