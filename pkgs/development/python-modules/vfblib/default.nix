@@ -15,17 +15,15 @@
 
 buildPythonPackage rec {
   pname = "vfblib";
-  version = "0.12.3";
+  version = "0.12.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "LucasFonts";
     repo = "vfbLib";
     tag = "v${version}";
-    hash = "sha256-/jPck5hfEXOcYWsatmoQYHBKQLSH4Efw3NMOQuv9ppw=";
+    hash = "sha256-NgOYdq2aSGNbH1Rm0cpUSuDW3eCMPlTCtR3UA1osAHo=";
   };
-
-  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [
     uv-build
@@ -39,6 +37,8 @@ buildPythonPackage rec {
     ufolib2
     defcon
   ];
+
+  pythonRelaxBuildSystem = [ "uv-build" ];
 
   pythonRelaxDeps = [
     "ufonormalizer"

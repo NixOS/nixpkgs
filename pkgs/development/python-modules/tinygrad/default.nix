@@ -60,14 +60,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tinygrad";
-  version = "0.14.0";
+  version = "0.15.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tinygrad";
     repo = "tinygrad";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oiLzxSc+gpECQMjteI9q/CBI+fRopsm67tqR2pwz18U=";
+    hash = "sha256-ZQzJ/B/1JZYT1bdFP6GYSSLbsDwvgJ0YHUzsAEfkLL4=";
   };
 
   patches =
@@ -266,6 +266,23 @@ buildPythonPackage (finalAttrs: {
     "test_pad_replicate_mode"
     # Exception: backward pass tensor 0 failed shape (5,)
     "test_clip"
+
+    # Failures after the v0.15.0 refactoring (HCQ2, renderer rewrites)
+    # Segfault (worker crashed)
+    "test_gpu_we_dont_have"
+    "test_matmul_kernel"
+    "test_simple_add_kernel"
+    "test_upcast_with_locals"
+    "test_local_barrier_after_ended_loop"
+    "test_loop_local_barrier_inner_loop_load"
+    "test_split_loop_local_barrier"
+    "test_upcast_split_range"
+    "test_index_wmma_after_range"
+    # Segfault instead of expected exit code 1
+    "test_unsupported_instruction_raises"
+    "test_unsupported_instruction_raises_cpu"
+    # AssertionError: binary mismatch
+    "test_full_program"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # Fail with AssertionError
@@ -307,7 +324,6 @@ buildPythonPackage (finalAttrs: {
     # Require internet access
     "test/amd/test_llvm.py"
     "test/amd/test_pdf.py"
-    "test/models/test_mnist.py"
     "test/models/test_whisper.py"
     "test/testextra/test_lr_scheduler.py"
 

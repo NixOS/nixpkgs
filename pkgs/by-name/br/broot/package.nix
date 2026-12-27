@@ -5,9 +5,7 @@
   fetchFromGitHub,
   installShellFiles,
   makeBinaryWrapper,
-  pkg-config,
-  libgit2,
-  zlib,
+  writableTmpDirAsHomeHook,
   buildPackages,
   versionCheckHook,
   nix-update-script,
@@ -16,24 +14,21 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "broot";
-  version = "1.61.0";
+  version = "1.63.0";
 
   src = fetchFromGitHub {
     owner = "Canop";
     repo = "broot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RZc2ZCXXvjc+AmLu6TzHNX4UvmL4U/Ds7kP+OfXHfaU=";
+    hash = "sha256-2fwZV2dxcsSon8jBEKSTXbYlsio4Zz1/JahfYwK2CDE=";
   };
 
-  cargoHash = "sha256-Bci3ITSD2PFzZ50Ej6tedGBkopYDcQ4Yj8EuZFhIObo=";
+  cargoHash = "sha256-s9RsLVDBgnzlkUSKhCjXoqWBNuwzunh/hpHVtE1koG0=";
 
   nativeBuildInputs = [
     installShellFiles
     makeBinaryWrapper
-    pkg-config
   ];
-
-  buildInputs = [ libgit2 ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ zlib ];
 
   buildFeatures = lib.optionals withClipboard [ "clipboard" ];
 
@@ -43,6 +38,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     substitute man/page man/broot.1 \
       --replace-fail "#version" "${finalAttrs.version}"
   '';
+
+  # tilde_tokens test expands `~` only when $HOME exists
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
   postInstall =
     lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) ''

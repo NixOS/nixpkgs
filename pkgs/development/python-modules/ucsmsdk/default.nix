@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ucsmsdk";
-  version = "0.9.27";
+  version = "0.9.28";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CiscoUcs";
     repo = "ucsmsdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5X7ixOI6ZrB0Vd1A4f/05mr9BgwqC95nKFfyvBvQyQA=";
+    hash = "sha256-L26f4vr2mbZi6wPDWwUBG/qHY0SLxrZR7R1OVrzZDLU=";
   };
 
   build-system = [ setuptools ];
