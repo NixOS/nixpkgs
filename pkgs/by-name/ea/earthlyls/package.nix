@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "earthlyls";
-  version = "0.5.5";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "glehmann";
     repo = "earthlyls";
     rev = finalAttrs.version;
-    hash = "sha256-GnFzfCjT4kjb9WViKIFDkIU7zVpiI6HDuUeddgHGQuc=";
+    hash = "sha256-myiV8BRHWanr67vIYK2ihsh+U5dWoQPOnghTzJS3yqA=";
   };
 
-  cargoHash = "sha256-sWbYN92Jfr/Pr3qoHWkew/ASIdq8DQg0WHpdyklGBLo=";
+  cargoHash = "sha256-j6NZiHs7y9SNRjYxnk75Baa3QkaPmmwi7ehsqkhiItE=";
 
   passthru = {
     updateScript = nix-update-script { };
