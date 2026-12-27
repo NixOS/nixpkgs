@@ -4895,6 +4895,8 @@ self: super: with self; {
 
   django-modeltranslation = callPackage ../development/python-modules/django-modeltranslation { };
 
+  django-modern-rest = callPackage ../development/python-modules/django-modern-rest { };
+
   django-money = callPackage ../development/python-modules/django-money { };
 
   django-mptt = callPackage ../development/python-modules/django-mptt { };
@@ -14620,6 +14622,8 @@ self: super: with self; {
   pulumi-random = callPackage pkgs.pulumiPackages.pulumi-random.sdks.python.override { };
 
   pulumiverse-talos = callPackage pkgs.pulumiPackages.pulumiverse-talos.sdks.python.override { };
+
+  punq = callPackage ../development/python-modules/punq { };
 
   puppetparser = callPackage ../development/python-modules/puppetparser { };
 
