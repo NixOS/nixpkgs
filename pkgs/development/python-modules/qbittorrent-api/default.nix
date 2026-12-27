@@ -15,13 +15,13 @@
 
 buildPythonPackage rec {
   pname = "qbittorrent-api";
-  version = "2026.11.0";
+  version = "2026.12.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "qbittorrent_api";
     inherit version;
-    hash = "sha256-3KByc9QLjKsTkyDOA/BsfIefgTWeJXj4nrkac22/FNg=";
+    hash = "sha256-p4bJnx5jHA569DSke1brtJvmX/zU+BMTxDqXWpZNGrk=";
   };
 
   build-system = [
