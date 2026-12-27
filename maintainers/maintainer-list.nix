@@ -18161,6 +18161,12 @@
     githubId = 94642227;
     name = "Michael Schneider";
   };
+  m15a = {
+    email = "m15@m15a.dev";
+    github = "m15a";
+    githubId = 81938215;
+    name = "NACAMURA Mitsuhiro";
+  };
   m1cr0man = {
     email = "lucas+nix@m1cr0man.com";
     github = "m1cr0man";
