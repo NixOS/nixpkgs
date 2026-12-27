@@ -44,6 +44,7 @@ in
       zones = {
         nixos-fw-default = {
           target = if cfg.rejectPackets then "%%REJECT%%" else "DROP";
+          services = lib.optional config.networking.enableIPv6 "dhcpv6-client";
           icmpBlockInversion = true;
           icmpBlocks = lib.mkIf cfg.allowPing [ "echo-request" ];
           ports =

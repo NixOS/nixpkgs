@@ -31,6 +31,7 @@
     walled.wait_for_unit("httpd")
     # https://github.com/firewalld/firewalld/issues/1571
     walled.wait_until_succeeds("firewall-cmd --state")
+    walled.succeed("firewall-cmd --query-service=dhcpv6-client")
 
     open.wait_for_unit("network.target")
 
