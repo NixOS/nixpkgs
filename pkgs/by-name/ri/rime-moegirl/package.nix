@@ -5,10 +5,10 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "rime-moegirl";
-  version = "20260911";
+  version = "20261211";
   src = fetchurl {
     url = "https://github.com/outloudvi/mw2fcitx/releases/download/${finalAttrs.version}/moegirl.dict.yaml";
-    hash = "sha256-FhFH9wfUab5/X2DyRzWqwr+geCE84ijmfVloEOM1Lg0=";
+    hash = "sha256-2i60axzf46KLmGHOWqruPRVSjqy4yQtzmGZ9l5TVruQ=";
   };
 
   dontUnpack = true;
