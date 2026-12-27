@@ -7,7 +7,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "pvetui";
-  version = "1.4.6";
+  version = "1.4.7";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
     owner = "devnullvoid";
     repo = "pvetui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FW1UDh9k+fmvECRkSDhcYdCuEe4cC1cBXqb2S2laVEw=";
+    hash = "sha256-0Ml8s608O6aWVLJ88GnCDArh2pmMc4SuSfb+LiOaYCg=";
   };
 
-  vendorHash = "sha256-ZnOmBBt8gDFh8Lg70GQz6VUT+MrdCHXY81wfccEP2Lk=";
+  vendorHash = "sha256-JjmEwMDPLT/FkFHwrm1M9P7D5M85ayBYL1iY/n22BAM=";
 
   subPackages = [ "cmd/pvetui" ];
 
