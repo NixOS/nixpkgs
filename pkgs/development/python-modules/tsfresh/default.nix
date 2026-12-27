@@ -36,14 +36,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tsfresh";
-  version = "0.21.2";
+  version = "0.22.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "blue-yonder";
     repo = "tsfresh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rOEzcAQ2kiskHsFezPee+GNI0IuuZomqtMB6ev0uop8=";
+    hash = "sha256-PEDV6wzeyNeoNLO5rTX/5aFp9tOsMCA9skZM4xrpOTY=";
   };
 
   patches = [
