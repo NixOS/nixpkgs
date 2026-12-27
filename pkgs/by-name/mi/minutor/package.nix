@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "minutor";
-  version = "26.3";
+  version = "26.4";
 
   src = fetchFromGitHub {
     owner = "mrkite";
     repo = "minutor";
     tag = finalAttrs.version;
-    sha256 = "sha256-w6BsNPtXyyyKi+VdjBm6fD2Dz10lq9QrMbtENkbE3f0=";
+    sha256 = "sha256-8ZTzy0ffdmqK7d0Iq60LL8HVskSub1amHTwEWpC5MyE=";
   };
 
   preConfigure = ''
