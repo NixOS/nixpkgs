@@ -43,6 +43,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
+  depsBuildBuild = [
+    pkg-config
+    openssl
+    sqlite
+  ];
+
+  # Required when cross compiling because of pkg-config-rs issue
+  # https://github.com/rust-lang/pkg-config-rs/issues/139
+  env.HOST_PKG_CONFIG = "pkg-config";
+
   buildInputs = [
     openssl
     zstd
