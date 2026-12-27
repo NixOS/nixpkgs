@@ -43,11 +43,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "saga";
-  version = "9.14.4";
+  version = "9.15.0";
 
   src = fetchurl {
     url = "mirror://sourceforge/saga-gis/saga-${finalAttrs.version}.tar.gz";
-    hash = "sha256-Jmnt5ctlbmvYHV/GiC5Pyy00L0hGMu2VBgj/YlN2FPs=";
+    hash = "sha256-gHG9fvLlB83tX8f4PADGjNLtnwObn3zA+mMGI4iFRMc=";
   };
 
   sourceRoot = "saga-${finalAttrs.version}/saga-gis";
