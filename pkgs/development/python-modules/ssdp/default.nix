@@ -3,7 +3,7 @@
   buildPythonPackage,
   click,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   flit-scm,
   pygments,
   pytest-cov-stub,
@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   build-system = [
-    flit-core
+    flit-core_3
     flit-scm
   ];
 
