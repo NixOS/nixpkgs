@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gguf";
-  version = "11707";
+  version = "13551";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ggml-org";
     repo = "llama.cpp";
     tag = "b${finalAttrs.version}";
-    hash = "sha256-OT3cnd8y8fTDdHTnCpNNA4PaMkbYZmh/p+XtsyMQwGo=";
+    hash = "sha256-0y8DalweRF7kE2gaew+54sf6liUwBZv0U8vrBL3xwSA=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/gguf-py";
