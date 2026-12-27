@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "q-text-as-data";
-  version = "2.0.19";
+  version = "3.1.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "harelba";
     repo = "q";
-    rev = finalAttrs.version;
-    sha256 = "18cwyfjgxxavclyd08bmb943c8bvzp1gnqp4klkq5xlgqwivr4sv";
+    rev = "v" + finalAttrs.version;
+    sha256 = "sha256-hjVDGNclGrQrjp5olORACMeSn0zXD2Rp4AgbNg/+Mik=";
   };
 
   build-system = with python3Packages; [
@@ -27,11 +27,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
   doCheck = false;
 
   patchPhase = ''
-    # remove broken symlink
-    rm bin/qtextasdata.py
-
     # not considered good practice pinning in install_requires
-    substituteInPlace setup.py --replace-fail 'six==' 'six>='
+    # rename package name to what we use
+    substituteInPlace setup.py \
+      --replace-fail 'six==' 'six>=' \
+      --replace-fail "name='q'" "name='q-text-as-data'"
   '';
 
   meta = {
