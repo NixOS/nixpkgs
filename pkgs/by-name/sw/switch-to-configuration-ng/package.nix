@@ -2,6 +2,7 @@
   buildPackages,
   clippy,
   dbus,
+  inTreeCargoUpdater,
   lib,
   nixosTests,
   pkg-config,
@@ -29,6 +30,11 @@ rustPlatform.buildRustPackage {
     echo "Running clippy..."
     cargo clippy -- -Dwarnings
   '';
+
+  passthru.updateScript = inTreeCargoUpdater {
+    crateDir = ./.;
+    packageFile = ./package.nix;
+  };
 
   passthru.tests = {
     inherit (nixosTests)
