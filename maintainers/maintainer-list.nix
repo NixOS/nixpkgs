@@ -1156,6 +1156,13 @@
     githubId = 58955;
     name = "Dmitry Vyal";
   };
+  akari202 = {
+    name = "Akari";
+    github = "Akari202";
+    githubId = 84194114;
+    email = "akari202@akada.dev";
+    keys = [ { fingerprint = "7682 D251 F2D7 499E 0F33  18C9 5CC5 B65B 33C5 5E24"; } ];
+  };
   akavel = {
     email = "czapkofan@gmail.com";
     github = "akavel";
