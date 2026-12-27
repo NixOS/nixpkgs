@@ -4927,7 +4927,6 @@ with pkgs;
   db = db5;
   db4 = db48;
   db5 = db53;
-  db53 = callPackage ../development/libraries/db/db-5.3.nix { };
   db6 = db60;
   db60 = callPackage ../development/libraries/db/db-6.0.nix { };
   db62 = callPackage ../development/libraries/db/db-6.2.nix { };
