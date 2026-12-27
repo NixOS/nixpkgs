@@ -115,6 +115,7 @@ in
 
     systemd.services.pcscd = {
       environment = {
+        PCSCD_ARGS = lib.escapeShellArgs cfg.extraArgs;
         PCSCLITE_HP_DROPDIR = pluginEnv;
 
         PCSCLITE_FILTER_IGNORE_READER_NAMES = lib.mkIf (cfg.ignoreReaderNames != [ ]) (
@@ -125,12 +126,6 @@ in
           cfg.extendReaderNames != null
         ) cfg.extendReaderNames;
       };
-
-      # Honor extraArgs
-      serviceConfig.ExecStart = [
-        ""
-        "${lib.getExe cfg.package} --foreground --auto-exit ${lib.escapeShellArgs cfg.extraArgs}"
-      ];
     };
 
     users.users.pcscd = {
