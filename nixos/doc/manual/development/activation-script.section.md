@@ -40,11 +40,13 @@ There are some snippets NixOS enables by default because disabling them would
 most likely break your system. This section lists a few of them and what they
 do:
 
-- `binsh` creates `/bin/sh` which points to the runtime shell
 - `etc` sets up the contents of `/etc`, this includes systemd units and
   excludes `/etc/passwd`, `/etc/group`, and `/etc/shadow` (which are managed by
   the `users` snippet)
-- `modprobe` sets the path to the `modprobe` binary for module auto-loading
 - `users` creates and removes users and groups by managing `/etc/passwd`,
   `/etc/group` and `/etc/shadow`. This also creates home directories
-- `usrbinenv` creates `/usr/bin/env`
+
+Before any snippet runs, `nixos-init` updates `/run/current-system`, creates
+`/bin/sh` and `/usr/bin/env`, and sets the kernel's `modprobe` and firmware
+paths. The `binsh`, `modprobe`, `udevd` and `usrbinenv` snippets are empty and
+only exist so that other snippets can still depend on them.

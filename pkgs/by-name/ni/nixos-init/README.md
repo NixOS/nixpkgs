@@ -34,11 +34,8 @@ robust.
 ## Invariants
 
 For now, this does not try to replace all uses of `system.activationScripts`.
-For the first iteration it only tries to offer an alternative to the
-prepare-root in the systemd initrd.
-
-It never intends to improve or replace scripted initrd. Scripted initrd is
-being phased out, supporting it is out of scope.
+It offers an alternative to the prepare-root in the initrd, and performs the
+core steps of the activation script.
 
 ## Components
 
@@ -49,6 +46,10 @@ closure. Currently nixos-init comes in at ~500 KiB.
 
 - `initrd-init`: Initializes the system on boot, setting up the tree for
   systemd to start.
+- `activate`: Activates a system configuration on the running system. It updates
+  `/run/current-system`, the kernel's modprobe and firmware paths,
+  `/usr/bin/env` and `/bin/sh`. The activation script calls it before running
+  any snippets.
 - `find-etc`: Finds the `/etc` paths in `/sysroot` so that the initrd doesn't
   directly depend on the toplevel, reducing the need to rebuild the initrd on
   every generation.
@@ -67,4 +68,6 @@ Current usages of `activationScripts`:
 2. Re-activation of the system via switch-to-configuration.
 3. Installation of a system with `nixos-enter` (chroot).
 
-Currently, `nixos-init` only addresses 1.1. At least 1.2 is also in scope.
+Currently, `nixos-init` fully addresses 1.1. For the others, `activate` handles
+the core steps, while `/etc`, users and groups are still set up by
+`activationScripts`.

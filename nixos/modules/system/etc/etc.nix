@@ -284,8 +284,8 @@ in
           # To a large extent this mimics what composefs does. Because
           # it's relatively simple, however, we avoid the composefs dependency.
           # Since this script is not idempotent, it should not run when etc hasn't
-          # changed.
-          if [[ ! $IN_NIXOS_SYSTEMD_STAGE1 ]] && [[ "${config.system.build.etc}/etc" != "$(readlink -f /run/current-system/etc)" ]]; then
+          # changed, unless a previous activation was interrupted before the remount.
+          if [[ ! $IN_NIXOS_SYSTEMD_STAGE1 ]] && [[ -e /run/nixos/etc-pending || "${config.system.build.etc}/etc" != "$(readlink -f "''${oldSystemConfig:-/nonexistent}/etc" 2>/dev/null)" ]]; then
             echo "remounting /etc..."
 
             ${lib.optionalString config.system.etc.overlay.mutable ''
@@ -369,6 +369,11 @@ in
                 rmdir "$mountPoint"
               fi
             done
+
+            # Set by the ERR trap of the activation script.
+            if (( ''${_localstatus:-0} == 0 )); then
+              rm -f /run/nixos/etc-pending
+            fi
           fi
         ''
       else
