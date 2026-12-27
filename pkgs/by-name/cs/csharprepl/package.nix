@@ -21,7 +21,10 @@ buildDotnetGlobalTool {
     changelog = "https://github.com/waf/CSharpRepl/blob/main/CHANGELOG.md";
     license = lib.licenses.mpl20;
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ _4evy ];
+    maintainers = with lib.maintainers; [
+      _4evy
+      thegu5
+    ];
     mainProgram = "csharprepl";
   };
 }
