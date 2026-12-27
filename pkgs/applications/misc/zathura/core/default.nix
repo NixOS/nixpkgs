@@ -33,7 +33,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zathura";
-  version = "2026.10.23";
+  version = "2026.12.22";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "pwmt";
     repo = "zathura";
     tag = finalAttrs.version;
-    hash = "sha256-X0hMPUvJ7kzx+fyIibtNOYsk23lOhycRsuAZ+8ZKmA8=";
+    hash = "sha256-FGJEw9Qmbrci1KhFdroE0WwVQxXf16W5D85fGwSfGTw=";
   };
 
   outputs = [
