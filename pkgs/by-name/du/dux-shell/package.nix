@@ -43,6 +43,27 @@ buildGo127Module (
 
     sourceRoot = "${finalAttrs.src.name}/core";
 
+    # Backport security fixes from 2.2.0 (GHSA-4fq9-8r29-r9cp,
+    # GHSA-wwpw-hhm8-gx5q, GHSA-h62f-9474-xc9q); 2.2.0 itself adds the new
+    # dux-qt-runtime dependency.
+    patches = [
+      ./0001-notifications-only-delete-cached-images-dms-saved-itself.patch
+      ./0002-notifications-sanitize-markup-with-an-allowlist-and-open.patch
+      ./0003-calendar-sanitize-event-descriptions-before-rendering.patch
+      ./0004-plugins-show-source-and-third-party-warning-for-install.patch
+      ./0005-backup-refuse-archive-links-that-escape-the-config-dir-on.patch
+      ./0006-themes-reject-unsafe-theme-ids.patch
+    ];
+
+    # Patches are relative to the repository root.
+    patchFlags = [
+      "-p1"
+      "-d"
+      ".."
+    ];
+
+    prePatch = "chmod -R u+w ../quickshell";
+
     vendorHash = "sha256-VP9hmrJwlnjISkLGPjn5Qd7DTbnZrv0KqlgclzXE1Bw=";
 
     tags = [ "withshell" ];
@@ -61,8 +82,6 @@ buildGo127Module (
     ];
 
     preBuild = ''
-      chmod -R u+w ../quickshell
-
       substituteInPlace ../quickshell/assets/pam/fprint \
         --replace-fail pam_fprintd.so ${fprintd}/lib/security/pam_fprintd.so \
         --replace-fail pam_deny.so ${pam}/lib/security/pam_deny.so \
