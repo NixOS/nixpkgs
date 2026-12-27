@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "liblo";
   version = "0.36";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "radarsat1";
     repo = "liblo";
@@ -25,11 +28,11 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = false; # fails 1 out of 3 tests
 
   meta = {
-    changelog = "https://liblo.sourceforge.net/NEWS.html";
-    description = "Lightweight library to handle the sending and receiving of messages according to the Open Sound Control (OSC) protocol";
-    homepage = "https://sourceforge.net/projects/liblo";
-    license = lib.licenses.gpl2;
-    maintainers = [ ];
-    platforms = with lib.platforms; linux ++ darwin;
+    description = "Lightweight library for Open Sound Control (OSC)";
+    homepage = "https://liblo.sourceforge.net/";
+    changelog = "https://github.com/radarsat1/liblo/releases/tag/${finalAttrs.version}";
+    license = lib.licenses.lgpl21Plus;
+    maintainers = with lib.maintainers; [ iamanaws ];
+    platforms = with lib.platforms; unix ++ windows;
   };
 })
