@@ -1449,15 +1449,6 @@ in
 
         skips = lib.mkOption {
           type = types.listOf types.str;
-          default = [
-            "default_server_flag"
-            # open_file_cache vs stat syscalls
-            "try_files_is_evil_too"
-            # not proxy buffering is sensible for some services
-            "proxy_buffering_off"
-            # we provide recent enough openssl versions
-            "ssl_ecdh_curve"
-          ];
           example = [ "version_disclosure" ];
           description = ''
             List of gixy checks to skip.
@@ -1676,6 +1667,16 @@ in
         '';
       };
     };
+
+    services.nginx.checkConfig.skips = [
+      "default_server_flag"
+      # open_file_cache vs stat syscalls
+      "try_files_is_evil_too"
+      # not proxy buffering is sensible for some services
+      "proxy_buffering_off"
+      # we provide recent enough openssl versions
+      "ssl_ecdh_curve"
+    ];
 
     systemd.services = {
       nginx = {
