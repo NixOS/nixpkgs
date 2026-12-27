@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "robotframework-databaselibrary";
-  version = "2.4.1";
+  version = "2.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MarketSquare";
     repo = "Robotframework-Database-Library";
     tag = "v${version}";
-    hash = "sha256-RGTx5Xn40MHr5M6DUb3dkR2OU7B0JKuFYP1o18o3Ct4=";
+    hash = "sha256-wmluiuLHupHgMjq8+9LriX+h9SCLCUmEQuxEy56aDLY=";
   };
 
   build-system = [
