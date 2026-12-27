@@ -36,15 +36,19 @@ stdenv.mkDerivation {
     systemdLibs
   ];
 
-  patchPhase = ''
+  postPatch = ''
     substituteInPlace Makefile \
-      --replace "libsystemd-login" "libsystemd"
+      --replace-fail "libsystemd-login" "libsystemd"
   '';
 
-  installPhase = ''
-    make install prefix=$out bindir=$out/bin docdir=$out/share/doc \
-      mandir=$out/share/man INSTALL="install -c" INSTALLDATA="install -c -m 644"
-  '';
+  makeFlags = [
+    "prefix=${placeholder "out"}"
+    "bindir=${placeholder "out"}/bin"
+    "docdir=${placeholder "out"}/share/doc"
+    "mandir=${placeholder "out"}/share/man"
+    "INSTALL=install -c"
+    "INSTALLDATA=install -c -m 644"
+  ];
 
   meta = {
     description = "MacBook automatic light sensor daemon";
