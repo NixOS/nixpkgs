@@ -14,16 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "openpgp-card-tools";
-  version = "0.11.16";
+  version = "0.11.17";
 
   src = fetchFromCodeberg {
     owner = "openpgp-card";
     repo = "openpgp-card-tools";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-JxWCLJcxYVJ85OqJQUjCqmaUuTzcuVVVLBURC16X/Yw=";
+    hash = "sha256-L2564O9WSa1jjd84vgfz0OfX5wLS0feyvKGnQamZFYw=";
   };
 
-  cargoHash = "sha256-VbFPduOLLrAvmsBWGU1SfTYsGLwTero7hNavU32S5kU=";
+  cargoHash = "sha256-6+bVVFYtHMIdJl1p5DYU71ltO2JnN+PBJQ7fTvFMYJ8=";
 
   nativeBuildInputs = [
     installShellFiles
