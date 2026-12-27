@@ -1702,6 +1702,9 @@
   "zerocallusedregs": [
     "index.html#zerocallusedregs"
   ],
+  "zeroinitpaddingbits": [
+    "index.html#zeroinitpaddingbits"
+  ],
   "sec-hardening-flags-disabled-by-default": [
     "index.html#sec-hardening-flags-disabled-by-default"
   ],

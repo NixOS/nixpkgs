@@ -68,7 +68,7 @@ fi
 
 
 if (( "${NIX_DEBUG:-0}" >= 1 )); then
-  declare -a allHardeningFlags=(fortify fortify3 shadowstack stackprotector stackclashprotection nostrictaliasing pacret strictflexarrays1 strictflexarrays3 pic strictoverflow libcxxhardeningfast libcxxhardeningextensive glibcxxassertions format trivialautovarinit zerocallusedregs)
+  declare -a allHardeningFlags=(fortify fortify3 shadowstack stackprotector stackclashprotection nostrictaliasing pacret strictflexarrays1 strictflexarrays3 pic strictoverflow libcxxhardeningfast libcxxhardeningextensive glibcxxassertions format trivialautovarinit zerocallusedregs zeroinitpaddingbits)
   declare -A hardeningDisableMap=()
 
   # Determine which flags were effectively disabled so we can report below.
@@ -180,6 +180,10 @@ for flag in "${!hardeningEnableMap[@]}"; do
     zerocallusedregs)
       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling zerocallusedregs >&2; fi
       hardeningCFlagsBefore+=('-fzero-call-used-regs=used-gpr')
+      ;;
+    zeroinitpaddingbits)
+      if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling zeroinitpaddingbits >&2; fi
+      hardeningCFlagsBefore+=('-fzero-init-padding-bits=all')
       ;;
     *)
       # Ignore unsupported. Checked in Nix that at least *some*

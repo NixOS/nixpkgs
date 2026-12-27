@@ -37,11 +37,13 @@ let
       langCC = true;
     };
 
-    # icpx rejects these flags for the SPIR-V device target (spir64-unknown-unknown).
     hardeningUnsupportedFlags = [
+      # icpx rejects these flags for the SPIR-V device target (spir64-unknown-unknown).
       "zerocallusedregs"
       "pacret"
       "shadowstack"
+      # clang-based: no -fzero-init-padding-bits=
+      "zeroinitpaddingbits"
     ];
   };
 
