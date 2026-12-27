@@ -1440,7 +1440,7 @@ in
   orbit = runTestOn [ "x86_64-linux" ] ./orbit.nix;
   orthanc = runTest ./orthanc.nix;
   os-prober = handleTestOn [ "x86_64-linux" ] ./os-prober.nix { };
-  osquery = handleTestOn [ "x86_64-linux" ] ./osquery.nix { };
+  osquery = runTest ./osquery.nix;
   osrm-backend = runTest ./osrm-backend.nix;
   outline = runTest ./outline.nix;
   overlayfs = runTest ./overlayfs.nix;

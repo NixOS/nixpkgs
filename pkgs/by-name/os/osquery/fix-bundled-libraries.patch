@@ -1,0 +1,57 @@
+Fix the build of the bundled libraries with recent versions of Clang, libc++ and the Linux headers
+
+--- a/libraries/cmake/source/libaudit/src/lib/libaudit.h
++++ b/libraries/cmake/source/libaudit/src/lib/libaudit.h
+@@ -260,7 +260,9 @@
+ #define AUDIT_KEY_SEPARATOR 0x01
+ 
+ /* These are used in filter control */
++#ifndef AUDIT_FILTER_EXCLUDE
+ #define AUDIT_FILTER_EXCLUDE	AUDIT_FILTER_TYPE
++#endif
+ #define AUDIT_FILTER_MASK	0x07	/* Mask to get actual filter */
+ #define AUDIT_FILTER_UNSET	0x80	/* This value means filter is unset */
+ 
+--- a/libraries/cmake/source/rocksdb/src/third-party/folly/folly/synchronization/detail/ProxyLockable-inl.h
++++ b/libraries/cmake/source/rocksdb/src/third-party/folly/folly/synchronization/detail/ProxyLockable-inl.h
+@@ -13,6 +13,7 @@
+ #include <memory>
+ #include <mutex>
+ #include <stdexcept>
++#include <system_error>
+ #include <utility>
+ 
+ namespace folly {
+--- a/libraries/cmake/source/rocksdb/src/third-party/folly/folly/synchronization/DistributedMutex-inl.h
++++ b/libraries/cmake/source/rocksdb/src/third-party/folly/folly/synchronization/DistributedMutex-inl.h
+@@ -23,6 +23,7 @@
+ #include <atomic>
+ #include <cstddef>
+ #include <cstdint>
++#include <exception>
+ #include <limits>
+ #include <stdexcept>
+ #include <thread>
+--- a/libraries/cmake/source/sleuthkit/src/tsk/auto/db_sqlite.cpp
++++ b/libraries/cmake/source/sleuthkit/src/tsk/auto/db_sqlite.cpp
+@@ -17,6 +17,7 @@
+ #include "guid.h"
+ #include "../img/pool.hpp"
+ #include <string.h>
++#include <ctime>
+ #include <sstream>
+ #include <algorithm>
+ #include <unordered_set>
+--- a/libraries/cmake/source/sleuthkit/CMakeLists.txt
++++ b/libraries/cmake/source/sleuthkit/CMakeLists.txt
+@@ -172,6 +172,10 @@ function(sleuthkitMain)
+ 
+     PUBLIC
+       thirdparty_sleuthkit_base
++      # raw.c calls into tsk/util/file_system_utils.c. The util library
++      # links this one, so link it back: a build that resolves img after
++      # util otherwise fails with an undefined reference.
++      thirdparty_sleuthkit_util
+   )
+ 
+   # util library

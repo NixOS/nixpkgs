@@ -3,18 +3,14 @@
   cacert,
   cmake,
   fetchFromGitHub,
-  fetchzip,
+  fetchpatch,
   fetchurl,
   git,
   perl,
   python3,
-  stdenv,
-  stdenvNoCC,
+  libcxxStdenv,
   ninja,
   nix-prefetch-git,
-  autoPatchelfHook,
-  jq,
-  removeReferencesTo,
   nixosTests,
   writers,
 }:
@@ -25,18 +21,9 @@ let
 
   opensslSrc = fetchurl info.openssl;
 
-  toolchain = import ./toolchain-bin.nix {
-    inherit
-      stdenv
-      lib
-      fetchzip
-      autoPatchelfHook
-      ;
-  };
-
 in
 
-stdenvNoCC.mkDerivation rec {
+libcxxStdenv.mkDerivation rec {
 
   pname = "osquery";
 
@@ -46,6 +33,36 @@ stdenvNoCC.mkDerivation rec {
 
   patches = [
     ./Remove-git-reset.patch
+    # Fixes for the bundled libraries without a merged upstream patch that applies:
+    # - libaudit: https://github.com/linux-audit/audit-userspace/commit/6b99375dc1a4fd0f337a82ec1707e75fcf369824
+    #   does not apply to the bundled version
+    # - sleuthkit: missing include, and link order issue from https://github.com/osquery/osquery/pull/9424 (not merged)
+    # - RocksDB: missing includes
+    ./fix-bundled-libraries.patch
+    # <sys/sysctl.h> has been removed from glibc 2.32
+    # https://github.com/osquery/osquery/pull/9423
+    (fetchpatch {
+      url = "https://github.com/osquery/osquery/commit/51fb9d5e2b3c977c59a5bd2fee4968390b80d027.patch";
+      includes = [
+        "osquery/tables/system/linux/*"
+        "osquery/tables/system/posix/*"
+      ];
+      hash = "sha256-znSgS1PNwbWi7dwszcgu6BJ4peRiJJ5xnhjqAnojTAs=";
+    })
+    # std::aligned_storage is used without including <type_traits> in the bundled aws-crt-cpp
+    (fetchpatch {
+      url = "https://github.com/awslabs/aws-crt-cpp/commit/f9ad934c7e3863f49245cd326e9f7f60ab306be2.patch";
+      stripLen = 1;
+      extraPrefix = "libraries/cmake/source/aws-sdk-cpp/src/aws-crt-cpp/";
+      hash = "sha256-cGMOwfXEekexUxOeeKahuwg+L07tSnp5kZ4Up/igMk4=";
+    })
+    # Ill-formed constant expression in the bundled Boost, rejected since Clang 16
+    (fetchpatch {
+      url = "https://github.com/boostorg/numeric_conversion/commit/50a1eae942effb0a9b90724323ef8f2a67e7984a.patch";
+      relative = "include";
+      extraPrefix = "libraries/cmake/source/boost/src/libs/numeric/conversion/include/";
+      hash = "sha256-TuJS8y/Zapno16K8KLA1775gIsy+Kl+t9u7cb+TdC98=";
+    })
   ];
 
   nativeBuildInputs = [
@@ -54,40 +71,37 @@ stdenvNoCC.mkDerivation rec {
     perl
     python3
     ninja
-    autoPatchelfHook
-    jq
-    removeReferencesTo
   ];
 
   postPatch = ''
     substituteInPlace cmake/install_directives.cmake --replace "/control" "control"
     substituteInPlace osquery/utils/config/default_paths.h \
       --replace-fail '"/opt/osquery/share/osquery/certs/"' "\"$out/share/osquery/certs/\""
+    # - OpenSSL embeds the value of CC, do not give it the full path of the compiler
+    # - libunwind is only provided by the upstream toolchain
+    substituteInPlace libraries/cmake/formula/openssl/CMakeLists.txt \
+      --replace-fail '"CC=''${CMAKE_C_COMPILER}"' "\"CC=$CC\"" \
+      --replace-fail '-lunwind' ""
   '';
 
-  configurePhase = ''
-    mkdir build
-    cd build
-    cmake .. \
-      -DCMAKE_INSTALL_PREFIX=$out \
-      -DOSQUERY_TOOLCHAIN_SYSROOT=${toolchain} \
-      -DOSQUERY_VERSION=${version} \
-      -DCMAKE_PREFIX_PATH=${toolchain}/usr/lib/cmake \
-      -DCMAKE_LIBRARY_PATH=${toolchain}/usr/lib \
-      -DOSQUERY_OPENSSL_ARCHIVE_PATH=${opensslSrc} \
-      -GNinja
-  '';
+  cmakeFlags = [
+    (lib.cmakeFeature "OSQUERY_VERSION" version)
+    (lib.cmakeFeature "OSQUERY_OPENSSL_ARCHIVE_PATH" "${opensslSrc}")
+    # ebpfpub and the linuxevents experiment do not support recent LLVM versions
+    # https://github.com/osquery/osquery/issues/8691
+    (lib.cmakeBool "OSQUERY_BUILD_BPF" false)
+    (lib.cmakeBool "OSQUERY_BUILD_EXPERIMENTS" false)
+  ];
 
-  disallowedReferences = [ toolchain ];
+  disallowedReferences = [ libcxxStdenv.cc ];
 
   postInstall = ''
     rm -rf $out/control
     ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/osquery/certs/certs.pem
-    remove-references-to -t ${toolchain} $out/bin/osqueryd
   '';
 
   passthru = {
-    inherit opensslSrc toolchain;
+    inherit opensslSrc;
     tests = {
       inherit (nixosTests) osquery;
     };
