@@ -118,11 +118,11 @@ stdenv.mkDerivation (finalAttrs: {
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     mkdir -p "$out/Applications" "$out/bin"
-    cp -R . "$out/Applications/Beekeeper Studio.app"
+    cp -R . "$out/Applications/${finalAttrs.meta.mainDarwinApp}"
     # Create a launcher script to run from the command line
     cat > "$out/bin/beekeeper-studio" << EOF
     #!${runtimeShell}
-    open -na "$out/Applications/Beekeeper Studio.app" --args "\$@"
+    open -na "$out/Applications/${finalAttrs.meta.mainDarwinApp}" --args "\$@"
     EOF
     chmod +x "$out/bin/beekeeper-studio"
   ''
@@ -147,6 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     mainProgram = "beekeeper-studio";
+    mainDarwinApp = "Beekeeper Studio.app";
     maintainers = with lib.maintainers; [
       milogert
       alexnortung
