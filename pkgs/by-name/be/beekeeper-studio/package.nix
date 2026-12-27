@@ -100,7 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
     alsa-lib
     expat
     libgbm
-    vulkan-loader
     krb5
     unixodbc
   ];
@@ -116,6 +115,10 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '"/opt/Beekeeper Studio/beekeeper-studio"' "beekeeper-studio"
     mkdir -p $out/opt $out/bin
     cp -r opt/"Beekeeper Studio" $out/opt/beekeeper-studio
+
+    # The bundled Vulkan loader cannot find drivers on NixOS.
+    ln -sf -t $out/opt/beekeeper-studio ${lib.getLib vulkan-loader}/lib/libvulkan.so.1
+
     makeWrapper $out/opt/beekeeper-studio/beekeeper-studio-bin $out/bin/beekeeper-studio \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
   ''
