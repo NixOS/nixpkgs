@@ -2935,9 +2935,9 @@
   };
 
   sshclientconfig = rec {
-    version = "2026.10.29";
+    version = "2026.12.10";
     url = "github:metio/tree-sitter-ssh-client-config?ref=${version}";
-    hash = "sha256-FfVUU9S6R54tAt4r8P5sC87Kjr5c6ybOshZhquKMYXs=";
+    hash = "sha256-8YDswwOAwueIrbPoHkKzFUNjS5BbsPZkR1fjFaSaEO4=";
     meta = {
       license = lib.licenses.cc0;
       maintainers = with lib.maintainers; [
