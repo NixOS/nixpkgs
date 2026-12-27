@@ -12,23 +12,24 @@
   flex,
   fetchpatch,
   static ? stdenv.hostPlatform.isStatic,
+  testers,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "raptor2";
   version = "2.0.16";
-  underscoredVersion = lib.strings.replaceStrings [ "." ] [ "_" ] version;
+  underscoredVersion = lib.strings.replaceStrings [ "." ] [ "_" ] finalAttrs.version;
 
   src = fetchFromGitHub {
     owner = "dajobe";
     repo = "raptor";
-    rev = "${pname}_${underscoredVersion}";
+    tag = "raptor2_${finalAttrs.underscoredVersion}";
     hash = "sha256-Eic63pV2p154YkSmkqWr86fGTr+XmVGy5l5/6q14LQM=";
   };
 
   cmakeFlags = [
     # Build defaults to static libraries.
-    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!static))
   ];
 
   patches = [
@@ -62,7 +63,21 @@ stdenv.mkDerivation rec {
       --replace-fail \
         'CMAKE_MINIMUM_REQUIRED(VERSION 2.8.7)' \
         'CMAKE_MINIMUM_REQUIRED(VERSION 3.10)'
+
+    # Install the CMake config where find_package can locate it.
+    substituteInPlace src/CMakeLists.txt \
+      --replace-fail \
+        'DESTINATION  ''${CMAKE_INSTALL_LIBDIR}/cmake)' \
+        'DESTINATION  ''${CMAKE_INSTALL_LIBDIR}/cmake/Raptor2)'
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests = {
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+  };
 
   meta = {
     description = "RDF Parser Toolkit";
@@ -74,5 +89,7 @@ stdenv.mkDerivation rec {
     ];
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "raptor2" ];
+    cmakeConfigModules = [ "Raptor2" ];
   };
-}
+})
