@@ -119,6 +119,10 @@ buildPythonPackage rec {
     ];
   };
 
+  disabledTests = [
+    # upstream fixture is incompatible with SQLAlchemy 2.1 (sqlite URI warnings)
+    "test_different_bind_joins"
+  ];
   nativeCheckInputs = [
     beautifulsoup4
     moto
