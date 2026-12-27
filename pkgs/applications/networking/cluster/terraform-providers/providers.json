@@ -354,13 +354,13 @@
     "vendorHash": "sha256-v3cM8+YhBXXg504H0d2MRuk0rc03o6IvX1DVSIv/wfo="
   },
   "drfaust92_bitbucket": {
-    "hash": "sha256-Q1//xUq9TeoPnCPSRxW8Hkj9RzFYH84nwkUVWaqQ24E=",
+    "hash": "sha256-5l9uqlkwm9tFRRIRCqpul7Y8u73612ImnYovLPKSdoA=",
     "homepage": "https://registry.terraform.io/providers/DrFaust92/bitbucket",
     "owner": "DrFaust92",
     "repo": "terraform-provider-bitbucket",
-    "rev": "v2.57.0",
+    "rev": "v2.58.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-ytgGxeK/878bTUhutNWhJc/rz+qbqra/ryXRuR7CgDg="
+    "vendorHash": "sha256-KbHfUIfarFeRspxF6md7h/XZXi/0L6ETb9mzq7ExqaY="
   },
   "e-breuninger_netbox": {
     "hash": "sha256-7lVt9Bgj5ru5zilRM9mozcT8DAYvK+uKgUVrUxM6YEM=",
