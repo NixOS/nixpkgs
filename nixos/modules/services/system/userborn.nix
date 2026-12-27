@@ -12,6 +12,15 @@ let
   userCfg = config.users;
 
   userbornConfig = {
+    normalUidRange = {
+      min = config.security.loginDefs.settings.UID_MIN;
+      max = config.security.loginDefs.settings.UID_MAX;
+    };
+    normalGidRange = {
+      min = config.security.loginDefs.settings.GID_MIN;
+      max = config.security.loginDefs.settings.GID_MAX;
+    };
+
     groups = lib.mapAttrsToList (username: opts: {
       inherit (opts) name gid members;
     }) config.users.groups;
