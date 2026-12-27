@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "faketty";
-  version = "1.0.21";
+  version = "1.0.22";
 
   __structuredAttrs = true;
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-IDikuswaa8QZovwoks31hrmsFDtcniiaIddSXrU5pjI=";
+    hash = "sha256-TXweBRvdMaZBC+e1J1vi6//jYDKWI1sC7z3wa7qsXyQ=";
   };
 
-  cargoHash = "sha256-D72i5v/sVCC9bBOMmi62IFy9jPMSnmNcYLTyOaANVM0=";
+  cargoHash = "sha256-d/T7ss9Heyb7TK9GmJvFWrmnmyFQYCG9JkrldC9LX9I=";
 
   postPatch = ''
     patchShebangs tests/test.sh
