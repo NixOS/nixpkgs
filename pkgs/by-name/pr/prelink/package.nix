@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation {
   pname = "prelink";
-  version = "20151030-unstable-2024-07-02";
+  version = "0-unstable-2024-07-02";
 
   src = fetchgit {
     url = "https://git.yoctoproject.org/prelink-cross";

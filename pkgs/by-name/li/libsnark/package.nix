@@ -13,7 +13,7 @@
 
 stdenv.mkDerivation {
   pname = "libsnark";
-  version = "20140603-unstable-2024-02-23";
+  version = "0-unstable-2024-02-23";
 
   nativeBuildInputs = [
     cmake

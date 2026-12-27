@@ -10,7 +10,7 @@
 }:
 stdenv.mkDerivation {
   pname = "darkplaces";
-  version = "20140513-unstable-2026-01-22";
+  version = "0-unstable-2026-01-22";
 
   src = fetchFromGitHub {
     owner = "DarkPlacesEngine";
