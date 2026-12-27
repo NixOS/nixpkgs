@@ -92,6 +92,8 @@ lib.makeScope newScope (self: {
 
   geargrafx = self.callPackage ./cores/geargrafx.nix { };
 
+  gearlynx = self.callPackage ./cores/gearlynx.nix { };
+
   gearsystem = self.callPackage ./cores/gearsystem.nix { };
 
   gpsp = self.callPackage ./cores/gpsp.nix { };
