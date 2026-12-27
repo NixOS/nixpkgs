@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation {
   pname = "insert-dylib";
-  version = "0-unstable-2016-08-28";
+  version = "0-unstable-2026-11-16";
 
   src = fetchFromGitHub {
     owner = "Tyilo";
     repo = "insert_dylib";
-    rev = "c8beef66a08688c2feeee2c9b6eaf1061c2e67a9";
-    hash = "sha256-yq+NRU+3uBY0A7tRkK2RFKVb0+XtWy6cTH7va4BH4ys=";
+    rev = "ce8b08ccc71bf3dd832b5b0c3296284dd2940f86";
+    hash = "sha256-y5acUJHWbGrj9WVkxLBtMYwftMKfCfxFEQms1ZwASF4=";
   };
 
   buildPhase = ''
@@ -35,7 +35,7 @@ stdenv.mkDerivation {
   meta = {
     description = "Command line utility for inserting a dylib load command into a Mach-O binary";
     homepage = "https://github.com/tyilo/insert_dylib";
-    license = lib.licenses.unfree; # no license specified
+    license = lib.licenses.mit;
     mainProgram = "insert_dylib";
     maintainers = with lib.maintainers; [ wegank ];
     platforms = lib.platforms.darwin;
