@@ -91,6 +91,10 @@ stdenv.mkDerivation (finalAttrs: {
     "CFLAGS+=-DUSE_TIMEX_T=1"
     "CFLAGS+=-DMKTIME_FITS_IN\\(min,max\\)=0"
     "CFLAGS+=-DEXTERN_TIMEOFF=1"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isNetBSD [
+    "CFLAGS+=-DUSE_TIMEX_T=1"
+    "CFLAGS+=-DMKTIME_FITS_IN\\(min,max\\)=0"
   ];
 
   enableParallelBuilding = true;
