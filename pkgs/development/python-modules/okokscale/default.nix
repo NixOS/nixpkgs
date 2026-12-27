@@ -25,10 +25,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-nLPV1vTKWWZ/e19/WWxSDeYdYP42MjhMhN8IzrztigI=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "hatchling>=1.32.4" "hatchling"
-  '';
+  pythonRelaxBuildSystem = [ "hatchling" ];
 
   build-system = [
     hatch-vcs

@@ -51,9 +51,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-ta7AE9R4owTIHjmDhFx0iGdx+0pPuFUCMFCEwvXvnh0=";
   };
 
-  postPatch = ''
-    sed -i -E 's/"hatchling==[^"]+"/"hatchling"/' pyproject.toml
-  '';
+  pythonRelaxBuildSystem = [ "hatchling" ];
 
   pythonRelaxDeps = [ "orjson" ];
 
