@@ -78,10 +78,13 @@ let
     "bluetooth.target"
     "printer.target"
     "smartcard.target"
-
+  ]
+  ++ optionals cfg.package.withKmod [
     # Kernel module loading.
     "systemd-modules-load.service"
     "kmod-static-nodes.service"
+  ]
+  ++ [
     "modprobe@.service"
 
     # Filesystems.
@@ -613,7 +616,7 @@ in
     system.nssDatabases = {
       hosts = (
         mkMerge [
-          (mkOrder 400 [ "mymachines" ]) # 400 to ensure it comes before resolve (which is 501)
+          (mkIf cfg.package.withMachined (mkOrder 400 [ "mymachines" ])) # 400 to ensure it comes before resolve (which is 501)
           (mkOrder 999 [ "myhostname" ]) # after files (which is 998), but before regular nss modules
         ]
       );
