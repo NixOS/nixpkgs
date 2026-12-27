@@ -265,6 +265,9 @@
       // {
         inherit name;
 
+        __structuredAttrs = true;
+        strictDeps = true;
+
         nativeBuildInputs = nativeBuildInputs ++ [ prefetch-npm-deps ];
 
         buildPhase = ''
