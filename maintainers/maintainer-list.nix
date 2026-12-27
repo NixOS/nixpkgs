@@ -11429,8 +11429,8 @@
     name = "Hackcraft_";
     github = "realhackcraft";
     githubId = 65378120;
-    email = "hackcraft_@hotmail.com";
-    matrix = "@hackcraft_:matrix.org";
+    email = "me@hackcraft.dev";
+    matrix = "@me:hackcraft.dev";
     keys = [ { fingerprint = "097C C394 927D FBF9 99C3  7D62 3554 8B5F 693C 7E6B"; } ];
   };
   hacker1024 = {
