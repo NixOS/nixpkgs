@@ -2,7 +2,6 @@
   lib,
   stdenv,
   callPackage,
-  chromium,
   cloudflared,
   symlinkJoin,
   makeBinaryWrapper,
@@ -10,16 +9,7 @@
   enableAzureDevOps ? false,
   azure-cli,
   azure-cli-extensions,
-  browser ?
-    if
-      lib.elem stdenv.hostPlatform.system [
-        "x86_64-linux"
-        "aarch64-linux"
-      ]
-    then
-      chromium
-    else
-      null,
+  browser ? callPackage ./browser.nix { inherit stdenv; },
   enableBitbucket ? false,
   bitbucket-cli,
   enableClaude ? false,
@@ -49,7 +39,10 @@
 let
   withBrowser = browser != null;
   browserAppArmorPath =
-    if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
+    if browser ? browser then
+      "${browser.browser}/libexec/chromium/chromium"
+    else
+      browser.appArmorPath or (lib.getExe browser);
 
   runtimePackages =
     lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ]
