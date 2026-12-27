@@ -13,13 +13,13 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "homer";
-  version = "26.12.1";
+  version = "26.12.3";
 
   src = fetchFromGitHub {
     owner = "bastienwirtz";
     repo = "homer";
     rev = "v${version}";
-    hash = "sha256-lbiZEpodsRvTVK+vlg9QGx1w+gxIRZZe4/3MZEm8MLI=";
+    hash = "sha256-quGuUS/a0dOJ7shCvECm1KKZQkRJ9QK3HUfti4GXhWI=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation rec {
       ;
     pnpm = pnpm_10;
     fetcherVersion = 3;
-    hash = "sha256-rojjg4UeZoncEsIQ14pndZBk9nYki8LPkhLyhiGRUD0=";
+    hash = "sha256-PiyaGHKuxWMmEmqN0kadsi4BE8E1kI/2HrnuNRPw1tM=";
   };
 
   nativeBuildInputs = [
