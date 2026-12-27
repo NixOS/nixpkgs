@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "deepl";
-  version = "1.33.0";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-3ewzD8e2F0BhMf7YETf9O7Q9G64D7L1IyLjpy1hR4wM=";
+    hash = "sha256-C/h8AvGk5YAt2yYpGs4x7tvpPC8q83ALRCkEHa5B0Uc=";
   };
 
   build-system = [ poetry-core ];
