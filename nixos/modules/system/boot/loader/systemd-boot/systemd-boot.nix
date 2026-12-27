@@ -29,6 +29,13 @@ let
           $out
       '';
 
+  escapePythonString =
+    s:
+    let
+      json = builtins.toJSON s;
+    in
+    builtins.substring 1 (builtins.stringLength json - 2) json;
+
   edk2ShellEspPath = "efi/edk2-uefi-shell/shell.efi";
 
   systemdBootBuilder = pkgs.replaceVarsWith {
@@ -53,10 +60,17 @@ let
 
       configurationLimit = if cfg.configurationLimit == null then 0 else cfg.configurationLimit;
 
+      # These are substituted inside "..." in the Python script. JSON string escapes
+      # are also valid Python string escapes, so quotes, backslashes and newlines are
+      # embedded safely. The outer JSON quotes are stripped.
+      dateFormat = escapePythonString cfg.dateFormat;
+      entryNamePrefix = escapePythonString cfg.entryNamePrefix;
+
       inherit (cfg)
         consoleMode
         graceful
         editor
+        includeDistroName
         rebootForBitlocker
         ;
 
@@ -216,6 +230,38 @@ in
         gaining root access by passing init=/bin/sh as a kernel
         parameter. However, it is enabled by default for backwards
         compatibility.
+      '';
+    };
+
+    entryNamePrefix = mkOption {
+      default = "Generation ";
+      example = "Gen ";
+      type = types.addCheck types.str (value: stringLength value <= 20);
+
+      description = ''
+        Prefix shown before the generation number in systemd-boot entries,
+        in the entry title.
+        Must be at most 20 characters.
+      '';
+    };
+
+    includeDistroName = mkOption {
+      default = true;
+      type = types.bool;
+      description = ''
+        Whether to include the distro name prefix (for example `NixOS`) in the
+        bootspec label after the generation number in systemd-boot entries.
+      '';
+    };
+
+    dateFormat = mkOption {
+      default = "%F";
+      example = "%Y-%b-%d";
+      type = types.str;
+      description = ''
+        `strftime` format used for the build date shown in systemd-boot entry titles.
+        The default produces ISO 8601 dates such as `2026-12-04`; use
+        `"%Y-%b-%d"` for dates with a month abbreviation such as `2026-Dec-04`.
       '';
     };
 
