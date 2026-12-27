@@ -316,8 +316,13 @@ in
         settings = lib.mapAttrs (n: v: lib.mkDefault v) opt.settings.default;
       };
 
-      nginx.virtualHosts = lib.mkIf (cfg.frontend.enable && cfg.frontend.useNginx) {
-        ${cfg.domain} = {
+      nginx = lib.mkIf (cfg.frontend.enable && cfg.frontend.useNginx) {
+        checkConfig.skips = [
+          # Disabling proxy buffering is necessary to get accurate test results.
+          # Otherwise you're just measuring the speed between nginx and librespeed!
+          "proxy_buffering_off"
+        ];
+        virtualHosts.${cfg.domain} = {
           forceSSL = true;
           locations = {
             "/".root = librespeedAssets;
