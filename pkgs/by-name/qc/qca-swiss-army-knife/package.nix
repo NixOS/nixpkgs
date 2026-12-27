@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "qca-swiss-army-knife";
-  version = "20130108-unstable-2026-12-13";
+  version = "0-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "qualcomm";
