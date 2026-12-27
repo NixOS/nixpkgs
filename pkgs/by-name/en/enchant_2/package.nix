@@ -1,7 +1,14 @@
 {
   stdenv,
   lib,
-  fetchurl,
+  fetchFromGitHub,
+  autoconf,
+  automake,
+  gnulib,
+  m4,
+  vala,
+  gitMinimal,
+  libtool,
   aspell,
   groff,
   pkg-config,
@@ -25,21 +32,30 @@ assert withAppleSpell -> stdenv.hostPlatform.isDarwin;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "enchant";
-  version = "2.6.9";
+  version = "2.8.22";
 
   outputs = [
     "out"
     "dev"
   ];
 
-  src = fetchurl {
-    url = "https://github.com/rrthomas/enchant/releases/download/v${finalAttrs.version}/enchant-${finalAttrs.version}.tar.gz";
-    hash = "sha256-2aWhDcmzikOzoPoix27W67fgnrU1r/YpVK/NvUDv/2s=";
+  src = fetchFromGitHub {
+    owner = "rrthomas";
+    repo = "enchant";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-3u24aaXNbPBRp1+ShRpHJFo+f96rxHZRVzvf8pB6g7w=";
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
+    autoconf
+    automake
+    libtool
+    m4
+    vala
+    gitMinimal
     groff
     pkg-config
   ];
@@ -83,6 +99,10 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.withFeature withVoikko "voikko")
     (lib.withFeature withAppleSpell "applespell")
   ];
+
+  preConfigure = ''
+    LIBTOOLIZE=libtoolize ./bootstrap --no-git --gnulib-srcdir=${gnulib}
+  '';
 
   meta = {
     description = "Generic spell checking library";
