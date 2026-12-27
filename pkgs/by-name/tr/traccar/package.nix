@@ -28,13 +28,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "traccar";
-  version = "6.18.0";
+  version = "6.18.1";
 
   src = fetchFromGitHub {
     owner = "traccar";
     repo = "traccar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jFIvi2jLf81aBEScFIBnXVBTIiocgjWXJ9YvPFkFD+k=";
+    hash = "sha256-biVFc8xCwdGgQnrRImaxCffkf83CaPj0uBdRkI7MIo4=";
     fetchSubmodules = true;
   };
 
@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   npmDeps = fetchNpmDeps {
     src = "${finalAttrs.src}/traccar-web";
-    hash = "sha256-wxn/fZXFd1eBu/hOUOJFd/VkfB3cnxfcPdAU/0zS/CI=";
+    hash = "sha256-x7ZepSXUy9/KgeUQeJ+TD0GBaN+B9Uq0SsrzcQaLNco=";
   };
 
   preBuild = ''
