@@ -8,20 +8,24 @@
   perl,
   readline,
   texliveBasic,
+  withStatic ? stdenv.hostPlatform.isStatic,
   withThread ? true,
 }:
 
 assert withThread -> libpthread-stubs != null;
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "pari";
   version = "2.17.3";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchurl {
     urls = [
-      "https://pari.math.u-bordeaux.fr/pub/pari/unix/${pname}-${version}.tar.gz"
+      "https://pari.math.u-bordeaux.fr/pub/pari/unix/pari-${finalAttrs.version}.tar.gz"
       # old versions are at the url below
-      "https://pari.math.u-bordeaux.fr/pub/pari/OLD/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz"
+      "https://pari.math.u-bordeaux.fr/pub/pari/OLD/${lib.versions.majorMinor finalAttrs.version}/pari-${finalAttrs.version}.tar.gz"
     ];
     hash = "sha256-jZxPzVhMRo0n4PI8NoNlhyhEUglMSxxATCDEuBBGLcs=";
   };
@@ -29,26 +33,47 @@ stdenv.mkDerivation rec {
   buildInputs = [
     gmp
     libx11
-    perl
     readline
-    texliveBasic
   ]
   ++ lib.optionals withThread [
     libpthread-stubs
   ];
 
-  configureScript = "./Configure";
-  configureFlags = [
-    "--with-gmp=${lib.getDev gmp}"
-    "--with-readline=${lib.getDev readline}"
-  ]
-  ++ lib.optional withThread "--mt=pthread";
+  nativeBuildInputs = [
+    perl
+    texliveBasic
+  ];
 
   preConfigure = ''
     export LD=$CC
   '';
 
-  makeFlags = [ "all" ];
+  configureScript = "./Configure";
+
+  configurePlatforms = [ ];
+  dontAddStaticConfigureFlags = true;
+
+  configureFlags = [
+    "--with-gmp=${lib.getDev gmp}"
+    "--with-readline=${lib.getDev readline}"
+  ]
+  ++ lib.optional withThread "--mt=pthread"
+  ++ lib.optional stdenv.hostPlatform.isStatic "--static";
+
+  # Needing to pass these is arguably a bug.
+  makeFlags = [
+    "AR=${stdenv.cc.targetPrefix}ar"
+    "RANLIB=${stdenv.cc.targetPrefix}ranlib"
+  ];
+
+  enableParallelBuilding = true;
+
+  buildFlags = [ "all" ];
+
+  installTargets = [
+    "install"
+  ]
+  ++ lib.optional withStatic "install-lib-sta";
 
   meta = {
     homepage = "http://pari.math.u-bordeaux.fr";
@@ -82,4 +107,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "gp";
   };
-}
+})
