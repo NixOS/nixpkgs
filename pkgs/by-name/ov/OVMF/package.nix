@@ -8,6 +8,7 @@
   acpica-tools,
   llvmPackages,
   fetchFromGitLab,
+  fetchpatch,
   python3,
   python3Packages,
   xorriso,
@@ -246,6 +247,10 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
 
   patches = [
     (debian-edk-src + "/debian/patches/OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch")
+    (fetchpatch {
+      url = "https://github.com/tianocore/edk2/commit/18200168f3a8ae07c5cbc446e2353073551698b5.patch";
+      hash = "sha256-SY+0trXQPkjyzb1S8X0lEguBxzuSaLY/SGhU4bOiirg=";
+    })
   ];
 
   postConfigure = lib.optionalDrvAttr msVarsTemplate ''
