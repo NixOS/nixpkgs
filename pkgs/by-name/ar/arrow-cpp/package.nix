@@ -229,6 +229,8 @@ stdenv.mkDerivation (finalAttrs: {
     azure-sdk-for-cpp.storage-files-datalake
   ];
 
+  strictDeps = true;
+
   # fails tests on glibc with this enabled
   hardeningDisable = [ "glibcxxassertions" ];
 
