@@ -1091,6 +1091,9 @@ rec {
               throw "applyPatches: please supply a `name` argument because a default name can only be computed when the `src` is a path or is an attribute set with a `name` attribute."
           );
 
+        __structuredAttrs = true;
+        strictDeps = true;
+
         # Manually setting `name` can mess up positioning.
         # This should fix it.
         pos = builtins.unsafeGetAttrPos "src" args;
