@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
-    "-DENABLE_SASL=ON"
+    (lib.cmakeBool "ENABLE_SASL" true)
   ];
 
   buildInputs = [ libevent ];
