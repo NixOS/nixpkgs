@@ -96,18 +96,6 @@ let
       # When the client exits, kill gamescope nicely
       kill $gamescope_pid
     '';
-
-  gamescopeSessionFile =
-    (pkgs.writeTextDir "share/wayland-sessions/opengamepadui.desktop" ''
-      [Desktop Entry]
-      Name=opengamepadui
-      Comment=OpenGamepadUI Session
-      Exec=${opengamepadui-gamescope}/bin/opengamepadui-gamescope
-      Type=Application
-    '').overrideAttrs
-      (_: {
-        passthru.providedSessions = [ "opengamepadui" ];
-      });
 in
 {
   options.programs.opengamepadui = {
@@ -216,9 +204,10 @@ in
     programs.opengamepadui.extraPackages = cfg.fontPackages;
 
     programs.gamescope.enable = true;
-    services.displayManager.sessionPackages = lib.mkIf cfg.gamescopeSession.enable [
-      gamescopeSessionFile
-    ];
+    services.displayManager.waylandSessions.opengamepadui = lib.mkIf cfg.gamescopeSession.enable {
+      Comment = "OpenGamepadUI Session";
+      Exec = lib.getExe opengamepadui-gamescope;
+    };
 
     programs.opengamepadui.gamescopeSession.env = {
       # Fix intel color corruption
