@@ -98,6 +98,9 @@ let
             }
             // optionalAttrs (i.virtualGroup != null) {
               Group = i.virtualGroup;
+            }
+            // optionalAttrs i.virtualMultiQueue {
+              MultiQueue = true;
             };
         };
       };
