@@ -29,6 +29,10 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "claude-desktop";
   version = "20.3155.1";
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
     url = "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_20.3155.1_amd64.deb";
     hash = "sha256-tBgsN6OKmKSLSODVePSlr5fsaZT53FkKNIfuDsQnaoI=";
