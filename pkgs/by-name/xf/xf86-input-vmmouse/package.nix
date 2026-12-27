@@ -12,7 +12,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xf86-input-vmmouse";
-  version = "13.2.0";
+  version = "13.2.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.freedesktop.org";
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "driver";
     repo = "xf86-input-vmmouse";
     tag = "xf86-input-vmmouse-${finalAttrs.version}";
-    hash = "sha256-SasWsIzq9s8i3dabRwKGZ0NSuFqnUu4WCWYTu/ZZpS8=";
+    hash = "sha256-TpDTwcr3IOtEiTk4l6yJ/XTOdDM22oQRw1GaEomz72s=";
   };
 
   strictDeps = true;
