@@ -29,6 +29,13 @@ buildPythonPackage (finalAttrs: {
     substituteInPlace pyproject.toml \
       --replace-fail '"python-sbom[hatch]>=0.1.2",' "" \
       --replace-fail 'build.hooks.python-sbom = {}' ""
+  ''
+  # 100-thread contention tests exceed their hard-coded 60 s timeout
+  + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
+    substituteInPlace tests/core/test_threading.py \
+      --replace-fail \
+        "@pytest.mark.timeout(60)" \
+        "@pytest.mark.timeout(600)"
   '';
 
   build-system = [
