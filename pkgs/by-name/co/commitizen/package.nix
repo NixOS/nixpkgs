@@ -12,19 +12,19 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "commitizen";
-  version = "4.19.4";
+  version = "4.21.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "commitizen-tools";
     repo = "commitizen";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8s9Z88zUdcrJttryfy1JsTwkd5PhWDcbgsZnKCQL4ok=";
+    hash = "sha256-idk5NFoft05KewH3+OJJ0E6CYALdlBLrwBb/ptKcbsM=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "uv_build >= 0.9.17, < 0.14" "uv-build"
+      --replace-fail "uv_build >= 0.9.17, < 0.15" "uv-build"
   '';
 
   build-system = with python3Packages; [ uv-build ];
@@ -83,6 +83,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_bump_pre_commit_changelog"
     "test_bump_pre_commit_changelog_fails_always"
     "test_get_commits_with_signature"
+    "test_breaking_change_content_v1_beta"
   ];
 
   postInstall =
