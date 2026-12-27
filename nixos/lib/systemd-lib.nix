@@ -133,6 +133,133 @@ rec {
       attr ? ${name} && !isByteFormat attr.${name}
     ) "Systemd ${group} field `${name}' must be in byte format [0-9]+[KMGT].";
 
+  # The parsers below mirror systemd's, because systemd reports a resource
+  # control value it cannot parse and then ignores it, leaving the unit with no
+  # limit at all.
+
+  # parse_size() with base 1024: one or more terms, each a number with an
+  # optional fraction and a suffix, suffixes in strictly descending order. So
+  # "1G500M" parses, "13GB" and "500M1G" do not. Fractions are truncated per
+  # term. Returns the size in bytes, or null if systemd would reject it.
+  parseSystemdSize =
+    s:
+    let
+      # E down to K are powers of 1024; B and a bare number are bytes.
+      units = lib.imap0 (i: suffix: {
+        inherit suffix;
+        factor = lib.foldl' (f: _: f * 1024.0) 1.0 (lib.range 1 (6 - i));
+      }) (lib.stringToCharacters "EPTGMKB" ++ [ "" ]);
+      term = suffix: "( *([0-9]+)(\\.([0-9]*))? *${suffix})?";
+      m = match (concatMapStrings (u: term u.suffix) units) s;
+      # Each term contributes four captures: whole term, integer, dot, fraction.
+      termValue =
+        i: u:
+        let
+          int = elemAt m (i * 4 + 1);
+          frac = elemAt m (i * 4 + 3);
+          fraction = if frac == null || frac == "" then 0.0 else builtins.fromJSON "0.${frac}";
+        in
+        if int == null then null else toIntBase10 int * u.factor + builtins.floor (fraction * u.factor);
+      values = filter (v: v != null) (lib.imap0 termValue units);
+    in
+    if m == null || values == [ ] then null else lib.foldl' builtins.add 0 values;
+
+  # parse_permyriad_unbounded(): a whole number of ‱, or a percentage or
+  # permille with at most two or one decimal places respectively, without
+  # leading zeros. Returns the value in permyriad, or null.
+  parseSystemdPermyriad =
+    s:
+    let
+      int = "(0|[1-9][0-9]*)";
+      whole = match "${int}‱" s;
+      permille = match "${int}(\\.([0-9]))?‰" s;
+      percent = match "${int}(\\.([0-9]{1,2}))?%" s;
+      decimals = d: if d == null then 0 else toIntBase10 d * (if stringLength d == 1 then 10 else 1);
+    in
+    if whole != null then
+      toIntBase10 (head whole)
+    else if permille != null then
+      toIntBase10 (head permille) * 10
+      + (if elemAt permille 2 == null then 0 else toIntBase10 (elemAt permille 2))
+    else if percent != null then
+      toIntBase10 (head percent) * 100 + decimals (elemAt percent 2)
+    else
+      null;
+
+  # config_parse_memory_limit(): a percentage of physical memory up to 100%,
+  # else a size. Zero is out of range except for the minimum and swap settings.
+  isSystemdMemoryLimit =
+    allowZero: s:
+    let
+      permyriad = parseSystemdPermyriad s;
+      size = parseSystemdSize s;
+    in
+    s == "infinity"
+    || (
+      if permyriad != null && permyriad <= 10000 then
+        allowZero || permyriad > 0
+      else
+        size != null && (allowZero || size > 0)
+    );
+
+  # config_parse_cpu_quota(): an unbounded, strictly positive percentage.
+  isSystemdCPUQuota =
+    s:
+    let
+      permyriad = parseSystemdPermyriad s;
+    in
+    permyriad != null && permyriad > 0;
+
+  # config_parse_tasks_max(): a percentage up to 100%, a positive integer or
+  # "infinity".
+  isSystemdTasksMax =
+    s:
+    let
+      permyriad = parseSystemdPermyriad s;
+    in
+    s == "infinity" || (permyriad != null && permyriad <= 10000) || match "[1-9][0-9]*" s != null;
+
+  # rlimit_parse(): a size or "infinity", optionally as soft:hard with the soft
+  # limit no higher than the hard one.
+  isSystemdRlimitSize =
+    s:
+    let
+      parts = lib.splitString ":" s;
+      value = p: if p == "infinity" then 1.0e30 else parseSystemdSize p;
+      values = map value parts;
+    in
+    lib.length parts <= 2
+    && all (v: v != null) values
+    && (lib.length values == 1 || head values <= lib.last values);
+
+  # Settings are written one `Name=value` line per list element, each formatted
+  # with toOption, so check exactly those strings. An empty assignment is left
+  # alone: it resets the setting rather than dropping a limit.
+  assertResourceControl =
+    isValid: expected: name: group: attr:
+    optional (
+      attr ? ${name}
+      && !all (
+        v:
+        let
+          rendered = toOption v;
+        in
+        rendered == "" || isValid rendered
+      ) (lib.toList attr.${name})
+    ) "Systemd ${group} field `${name}' must be ${expected}.";
+
+  systemdSizeDoc = "a size in bytes with K/M/G/T/P/E suffixes (base 1024)";
+
+  assertMemoryFormat = assertResourceControl (isSystemdMemoryLimit true) ''${systemdSizeDoc}, a percentage of physical memory up to 100%, or "infinity"'';
+
+  assertMemoryMaxFormat = assertResourceControl (isSystemdMemoryLimit false) ''a non-zero ${systemdSizeDoc}, a non-zero percentage of physical memory up to 100%, or "infinity"'';
+
+  assertCPUQuotaFormat = assertResourceControl isSystemdCPUQuota "a positive percentage with at most two decimal places, which may exceed 100%";
+
+  assertTasksMaxFormat = assertResourceControl isSystemdTasksMax ''a positive integer, a percentage up to 100%, or "infinity"'';
+
+  assertRlimitSizeFormat = assertResourceControl isSystemdRlimitSize ''${systemdSizeDoc} or "infinity", optionally as a soft:hard pair with the soft limit no higher than the hard one'';
+
   toIntBaseDetected =
     value:
     assert (match "[0-9]+|0x[0-9a-fA-F]+" value) != null;
