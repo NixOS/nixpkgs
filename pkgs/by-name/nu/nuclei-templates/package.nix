@@ -6,13 +6,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "nuclei-templates";
-  version = "10.5.4";
+  version = "10.5.5";
 
   src = fetchFromGitHub {
     owner = "projectdiscovery";
     repo = "nuclei-templates";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S4+nlF+ktvajUigNff7nfzovemjowrvCbCJpt1pIQX4=";
+    hash = "sha256-71UCBcF6fifbdeIZeLAoy7/z0awpr05VI8RHG0UAIOw=";
   };
 
   installPhase = ''
