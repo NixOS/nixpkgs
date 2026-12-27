@@ -17,16 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tiny-dfr";
-  version = "0.3.7";
+  version = "0.3.9";
 
   src = fetchFromGitHub {
     owner = "AsahiLinux";
     repo = "tiny-dfr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NwZ/uhVyI3NeI5CUsM42HUu6SpG0Lh8Mj66RY+ZuqBM=";
+    hash = "sha256-GK5G+y3TCk15eRjKk98uj5kDYXoeExAxdJ50Zm7+aOI=";
   };
 
-  cargoHash = "sha256-k9mXEKn+LqFJraLm2ahGGAbVUNeNPnEwt1wGEOXeSrc=";
+  cargoHash = "sha256-zZy8skchOg1oLZsmCJGpyw0ZixKcpjG/u18ooUYDl8U=";
 
   nativeBuildInputs = [
     pkg-config
