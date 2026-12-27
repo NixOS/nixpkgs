@@ -16,10 +16,17 @@ buildDotnetModule rec {
     hash = "sha256-zduNWIQi+ItNSh9RfRfY0giIw/tMQIMRh9woUzQ5pJw=";
   };
 
+  postPatch = ''
+    substituteInPlace DepotDownloader/DepotDownloader.csproj \
+      --replace-fail '<TargetFramework>net9.0</' '<TargetFramework>net10.0</'
+    substituteInPlace global.json \
+      --replace-fail '"9.0.100"' '"10.0.100"'
+  '';
+
   projectFile = "DepotDownloader.sln";
   nugetDeps = ./deps.json;
-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
 
   passthru.updateScript = ./update.sh;
 
