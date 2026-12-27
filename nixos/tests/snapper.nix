@@ -64,6 +64,16 @@
         machine.succeed("systemctl is-active snapper-setup@home.service")
         assert machine.succeed("getfacl -p /home/.snapshots") == acl
 
+    with subtest("Report which path is not a Btrfs subvolume"):
+        machine.succeed("mkdir /home/plain")
+        machine.succeed("btrfs subvolume create /home/nested && mkdir /home/nested/.snapshots")
+        for name, path in [("plain", "/home/plain"), ("nested", "/home/nested/.snapshots")]:
+            unit = f"snapper-setup@home-{name}.service"
+            machine.fail(f"systemctl start {unit}")
+            output = machine.succeed(f"journalctl -o cat _SYSTEMD_UNIT={unit}")
+            assert path in output, output
+            machine.succeed(f"systemctl reset-failed {unit}")
+
     with subtest("Snapshot a Btrfs root on first boot"):
         btrfsroot.wait_for_unit("multi-user.target")
         btrfsroot.succeed("btrfs subvolume show /.snapshots/1/snapshot")

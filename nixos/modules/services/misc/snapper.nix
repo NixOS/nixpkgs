@@ -296,12 +296,20 @@ in
         };
         path = [ pkgs.btrfs-progs ];
         script = ''
-          btrfs subvolume show . >/dev/null
+          if ! btrfs subvolume show . >/dev/null; then
+            echo "Snapper requires the configured SUBVOLUME '$PWD' to be a Btrfs subvolume." >&2
+            exit 1
+          fi
+
+          snapshots="''${PWD%/}/.snapshots"
           if [[ -L .snapshots ]]; then
-            echo "Refusing to follow symlink $PWD/.snapshots" >&2
+            echo "Refusing to follow symlink $snapshots" >&2
             exit 1
           elif [[ -e .snapshots ]]; then
-            btrfs subvolume show .snapshots >/dev/null
+            if ! btrfs subvolume show .snapshots >/dev/null; then
+              echo "Snapper requires '$snapshots' to be a Btrfs subvolume." >&2
+              exit 1
+            fi
           else
             btrfs subvolume create .snapshots
           fi
