@@ -5,24 +5,20 @@
   fetchFromGitHub,
   makeDesktopItem,
   nix-update-script,
-  nodejs_24,
 }:
 
 buildNpmPackage (finalAttrs: {
   pname = "cyberchef";
-  version = "11.2.0";
+  version = "11.7.0";
 
   src = fetchFromGitHub {
     owner = "gchq";
     repo = "CyberChef";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-T7V+DifT1gwWCQ3JOrXDefFlcewvLHXB6tpElY5xuo4=";
+    hash = "sha256-WGqxq9GEzNo65sAoBzOggd+lRuOl6rgp3Wimomw0+wA=";
   };
 
-  npmDepsHash = "sha256-9F+lCrLocgo8Y2QoHtH/46Ec89WzGrLyEHBBe3pDxP4=";
-
-  # package.json requires node >=24 <25
-  nodejs = nodejs_24;
+  npmDepsHash = "sha256-wY4NafbmkUVzKPiGwf8lHiSP617leix3dGF+q/oTOmw=";
 
   nativeBuildInputs = [ copyDesktopItems ];
 
