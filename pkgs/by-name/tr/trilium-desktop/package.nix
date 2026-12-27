@@ -15,7 +15,7 @@
 
 let
   pname = "trilium-desktop";
-  version = "0.108.1";
+  version = "0.109.0";
 
   triliumSource = os: arch: hash: {
     url = "https://github.com/TriliumNext/Trilium/releases/download/v${version}/TriliumNotes-v${version}-${os}-${arch}.zip";
@@ -26,9 +26,9 @@ let
   darwinSource = triliumSource "macos";
 
   # exposed like this for update.sh
-  x86_64-linux.hash = "sha256-7NUivPNsssD3cs7spHy5OxHd2u9e4B6V8I9w2xuaOqc=";
-  aarch64-linux.hash = "sha256-UilsMIP56vrZs8zcEXnTo0XDBjdlUh9t1RALEw4qNtI=";
-  aarch64-darwin.hash = "sha256-mOzQhM2zFjc1Epg9oORVF00P0QbWmy1bpvHtfWtzRZ4=";
+  x86_64-linux.hash = "sha256-U7F0IHhGED+lciqgJD6vZO0JHOt2IIsh29o5khNLkJI=";
+  aarch64-linux.hash = "sha256-oifNxGLnWxok8mBhZmIgi6FVNZObn1KuOWOxznf43R8=";
+  aarch64-darwin.hash = "sha256-9YftP/Yb2nqjRaTuATcT1XUGDeOiQycycrhqWV+LMXk=";
 
   sources = {
     x86_64-linux = linuxSource "x64" x86_64-linux.hash;
