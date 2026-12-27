@@ -25,10 +25,6 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-BzV86qnIOvhTJiNZ54zW1u3oXhDyNMsIKDdfNGBWLes=";
   };
 
-  env = lib.optionalAttrs stdenv.hostPlatform.is32bit {
-    NIX_CFLAGS_COMPILE = "-D_LARGEFILE64_SOURCE";
-  };
-
   postPatch = ''
     patchShebangs .
     echo "

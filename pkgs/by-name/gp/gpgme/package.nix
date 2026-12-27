@@ -85,11 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
   # fit in the limit. https://github.com/NixOS/nix/pull/1085
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ "--disable-gpg-test" ];
 
-  env.NIX_CFLAGS_COMPILE = toString (
-    # https://www.gnupg.org/documentation/manuals/gpgme/Largefile-Support-_0028LFS_0029.html
-    lib.optional stdenv.hostPlatform.is32bit "-D_FILE_OFFSET_BITS=64"
-  );
-
   enableParallelBuilding = true;
 
   # prevent tests from being run during the buildPhase

@@ -281,8 +281,6 @@ stdenv.mkDerivation (
       # Prevents failures when e.g. stat(2)ing on 32bit systems with 64bit time_t etc.
       # https://github.com/haskell/ghcup-hs/issues/1107   krank:ignore-line
       # https://gitlab.haskell.org/ghc/ghc/-/issues/25095 krank:ignore-line
-      # Note that in normal situations this shouldn't be the case since nixpkgs
-      # doesn't set -D_FILE_OFFSET_BITS=64 and friends (yet).
       (fetchpatch {
         name = "unix-fix-ctimeval-size-32-bit.patch";
         url = "https://github.com/haskell/unix/commit/8183e05b97ce870dd6582a3677cc82459ae566ec.patch";

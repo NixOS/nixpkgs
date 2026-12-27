@@ -85,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     JNI_INC="-I$JAVA_HOME/include -I$JAVA_HOME/include/linux"
 
-    $CXX -shared -fPIC -O2 -D_FILE_OFFSET_BITS=64 \
+    $CXX -shared -fPIC -O2 \
       $JNI_INC -Iheaders -Igen-headers -Inative-platform/src/shared/headers \
       native-platform/src/shared/cpp/generic.cpp \
       native-platform/src/shared/cpp/generic_posix.cpp \
@@ -94,7 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
       native-platform/src/main/cpp/linux.cpp \
       -o jni/libnative-platform.so
 
-    $CXX -shared -fPIC -O2 -D_FILE_OFFSET_BITS=64 \
+    $CXX -shared -fPIC -O2 \
       $JNI_INC -Iheaders -Igen-headers -Inative-platform/src/shared/headers \
       native-platform/src/curses/cpp/curses.cpp \
       -Wl,-rpath,${lib.makeLibraryPath [ ncurses ]} -lncursesw \

@@ -37,8 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
     boost
   ];
 
-  env.NIX_CFLAGS_COMPILE = "-D_FILE_OFFSET_BITS=64";
-
   makeFlags = [ "prefix=${placeholder "out"}" ];
 
   meta = {
