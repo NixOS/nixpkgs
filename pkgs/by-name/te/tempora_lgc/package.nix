@@ -7,6 +7,9 @@
 stdenvNoCC.mkDerivation {
   name = "tempora-lgc";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   srcs = [
     (fetchurl {
       url = "http://www.ttfotf.com/download-font/tempora-lgc-unicode-bold-italic.otf";
