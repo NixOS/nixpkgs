@@ -165,6 +165,8 @@ stdenv.mkDerivation (finalAttrs: {
     ];
   };
 
+  __structuredAttrs = true;
+
   passthru = {
     # exercise a channel blocker
     tests = {
@@ -204,6 +206,7 @@ stdenv.mkDerivation (finalAttrs: {
           ]
           ++ attrs.nativeBuildInputs or [ ];
           strictDeps = true;
+          __structuredAttrs = true;
 
           prePatch = ''
             rm -rf BaseTools
