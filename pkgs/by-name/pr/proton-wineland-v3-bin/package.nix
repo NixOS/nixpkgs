@@ -2,11 +2,11 @@
   lib,
   fetchzip,
   mkProtonBinDerivation,
-  proton-bin-update-script,
 }:
 
 mkProtonBinDerivation (finalAttrs: {
   pname = "proton-wineland-v3-bin";
+  # nixpkgs-update: no auto update
   version = "11.0-20261226";
 
   steamDisplayName = "Proton-Wineland-v3";
@@ -20,13 +20,6 @@ mkProtonBinDerivation (finalAttrs: {
 
       toolName = "proton-wineland-${finalAttrs.version}-x86_64_v3";
     };
-  };
-
-  passthru.updateScript = proton-bin-update-script {
-    latestVersionCommand = ''
-      curl -fsSL ''${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/nanomatters/proton-salkim/releases" \
-        | jq -er 'map(select(.prerelease == false and (.tag_name | test("^wineland-[0-9]")))) | .[0].tag_name | ltrimstr("wineland-")'
-    '';
   };
 
   meta = {
