@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "xiaomi-weather";
-  version = "0.2.0";
+  version = "0.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "shirok1";
     repo = "python-xiaomi-weather";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wii69gKBfjt6h+W61QNhc6fChR1UChbyLVLtEXKsTY4=";
+    hash = "sha256-FO0jwNCmw52S9DvfapXfbIcV8b0DgIifoOi/j6F4HQI=";
   };
 
   build-system = [ hatchling ];
