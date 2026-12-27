@@ -22623,6 +22623,11 @@
     github = "o0th";
     githubId = 22490354;
   };
+  o_abreu = {
+    github = "o-abreu";
+    githubId = 316380489;
+    name = "Abreu";
+  };
   oakenshield = {
     email = "nix@thorin.theoakenshield.com";
     github = "HritwikSinghal";
