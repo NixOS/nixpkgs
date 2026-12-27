@@ -10,6 +10,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
   version = "0.6.3";
   pyproject = true;
 
+  # Python project is called isd-tui
+  dontCheckPythonMetadata = true;
+
   src = fetchFromGitHub {
     owner = "kainctl";
     repo = "isd";
