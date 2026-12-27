@@ -6,19 +6,19 @@
 
 buildGoModule (finalAttrs: {
   pname = "hasura";
-  version = "2.50.0";
+  version = "2.51.10";
 
   src = fetchFromGitHub {
     owner = "hasura";
     repo = "graphql-engine";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-LnkX3JrpEM/MmLmENqrOJ2tAZ1EVxFfFO3GNqBNJF+w=";
+    sha256 = "sha256-Fgwz/U0GIAEihMhvk0OcQzbtqFHAqUN6CkmvtZzBSMo=";
   };
   modRoot = "./cli";
 
   subPackages = [ "cmd/hasura" ];
 
-  vendorHash = "sha256-vFYcomypn+3JFK7OnSqaH8CR+R4SjMpzQiFo7xLxkUQ=";
+  vendorHash = "sha256-lYYRqq+JhmgUjY28qSFnVeQ8NmjgC/THmqlQt/lVOZs=";
 
   doCheck = false;
 
