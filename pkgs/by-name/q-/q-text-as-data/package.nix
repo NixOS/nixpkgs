@@ -26,6 +26,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   doCheck = false;
 
+  # Python project name is just "q".
+  dontCheckPythonMetadata = true;
+
   patchPhase = ''
     # remove broken symlink
     rm bin/qtextasdata.py
