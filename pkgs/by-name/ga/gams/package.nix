@@ -9,11 +9,11 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "54.7.0";
+  version = "55.2.0";
   pname = "gams";
   src = fetchurl {
     url = "https://d37drm4t2jghv5.cloudfront.net/distributions/${finalAttrs.version}/linux/linux_x64_64_sfx.exe";
-    hash = "sha256-nLt8EdoLzlGCXD5nmFuxSSFKekFcjELCxjmgkZobS9I=";
+    hash = "sha256-VL36qbbNsZU5cfN08NHnz5TUlqLt5/iG4YEUtO2MhSw=";
   };
 
   strictDeps = true;
