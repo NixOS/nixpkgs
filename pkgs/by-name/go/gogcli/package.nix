@@ -41,6 +41,7 @@ buildGo127Module (finalAttrs: {
     maintainers = with lib.maintainers; [
       macalinao
       rschaffar
+      caverav
     ];
     mainProgram = "gog";
   };
