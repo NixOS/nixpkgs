@@ -78,6 +78,8 @@ buildPythonPackage (finalAttrs: {
     "test_increx_byfloat_bounds[Strict"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   preCheck = ''
     redisTestPort=6390
   '';
