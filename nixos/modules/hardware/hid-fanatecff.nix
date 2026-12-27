@@ -7,10 +7,11 @@ let
 in
 {
   options.hardware.hid-fanatecff = {
-    enable = mkEnableOption "hid-fanatecff, a Linux kernel driver that aims to add support for Fanatec devices";
+    enable = mkEnableOption "hid-fanatecff, a Linux kernel driver that aims to add support for Fanatec devices. Members of the `games` group get access to the devices";
   };
 
   config = mkIf cfg.enable {
+    users.groups.games = { };
     boot.extraModulePackages = [ hid-fanatecff ];
     services.udev.packages = [ hid-fanatecff ];
   };
