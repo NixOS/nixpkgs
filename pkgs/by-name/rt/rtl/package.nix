@@ -31,7 +31,11 @@ buildNpmPackage (finalAttrs: {
   # Match upstream's Docker image and its supported Node.js versions.
   nodejs = nodejs_24;
 
-  npmDepsHash = "sha256-r/EvaYf5mWMTJ5/MEBX2FmaNlt2pYLHyXPO1df0P2YE=";
+  # npm requests registry metadata for some locked packages because of conflicting overrides
+  # (https://github.com/npm/cli/issues/9996). Version 2 also caches that metadata.
+  # Remove once a release includes https://github.com/Ride-The-Lightning/RTL/pull/1891.
+  npmDepsFetcherVersion = 2;
+  npmDepsHash = "sha256-rcjF/Ch99YVR+sKGeqx/QCCV+uqgKKORxzAWkdqjB6Y=";
   # Some dependencies require Angular 21, while upstream still uses Angular 20.
   npmFlags = [ "--legacy-peer-deps" ];
   npmBuildScript = "buildfrontend";
