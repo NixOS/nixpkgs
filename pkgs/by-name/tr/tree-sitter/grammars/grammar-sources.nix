@@ -3031,9 +3031,9 @@
   };
 
   swift = rec {
-    version = "0.7.4";
+    version = "0.7.5";
     url = "github:alex-pinkus/tree-sitter-swift/${version}-with-generated-files";
-    hash = "sha256-cnC1qVvtkgHSsYsMi9sbH8VGwGckRMTZpMQsdisU3AI=";
+    hash = "sha256-dTJxak3cTxpH5RozQxtGlV6DkCoABC2/hwflHJs2eeQ=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
