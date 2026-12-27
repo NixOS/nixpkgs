@@ -305,7 +305,7 @@ in
               }
             ))
             // lib.optionalAttrs cfg.gitHttpBackend.enable {
-              "~ ${regexLocation cfg}/.+/(info/refs|git-upload-pack)" = {
+              "~ ^${regexLocation cfg}/.+/(info/refs|git-upload-pack)$" = {
                 fastcgiParams = rec {
                   SCRIPT_FILENAME = "${pkgs.git}/libexec/git-core/git-http-backend";
                   GIT_PROJECT_ROOT = gitProjectRoot name cfg;
