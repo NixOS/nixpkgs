@@ -12466,6 +12466,12 @@
     githubId = 5345170;
     name = "Igor Sharonov";
   };
+  ihatemicroslop = {
+    email = "ihatemicroplasticslop@proton.me";
+    github = "ihatemicroslop";
+    githubId = 373143378;
+    name = "ihatemicroslop";
+  };
   iimog = {
     email = "iimog@iimog.org";
     github = "iimog";
