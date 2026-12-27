@@ -51,7 +51,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/maxim-mityutko/borgmatic-exporter";
     changelog = "https://github.com/maxim-mityutko/borgmatic-exporter/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ flandweber ];
+    maintainers = with lib.maintainers; [
+      flandweber
+      weriomat
+    ];
     mainProgram = "borgmatic-exporter";
     platforms = lib.platforms.unix;
   };
