@@ -4926,7 +4926,6 @@ with pkgs;
   # bsd-like license
   db = db5;
   db4 = db48;
-  db48 = callPackage ../development/libraries/db/db-4.8.nix { };
   db5 = db53;
   db53 = callPackage ../development/libraries/db/db-5.3.nix { };
   db6 = db60;
