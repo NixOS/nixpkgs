@@ -15,7 +15,7 @@
 
 buildPythonPackage rec {
   pname = "gcal-sync";
-  version = "9.2.2";
+  version = "9.3.0";
   pyproject = true;
 
   disabled = pythonOlder "3.13";
@@ -24,7 +24,7 @@ buildPythonPackage rec {
     owner = "allenporter";
     repo = "gcal_sync";
     tag = version;
-    hash = "sha256-2bcPUo5c3AK65m7cHZhjAut49//+vAaQDFzcMXxrDlU=";
+    hash = "sha256-CH0y4cd9pkVeAfAvC5A3nPoFiBGzb95WqRthOPv9DNM=";
   };
 
   build-system = [ setuptools ];
