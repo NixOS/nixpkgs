@@ -22,6 +22,9 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
   pname = "hyprlock";
   version = "0.9.8";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "hyprwm";
     repo = "hyprlock";
@@ -33,7 +36,6 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     cmake
     hyprwayland-scanner
     pkg-config
-    wayland-scanner
   ];
 
   buildInputs = [
@@ -46,6 +48,7 @@ gcc16Stdenv.mkDerivation (finalAttrs: {
     sdbus-cpp_2
     wayland
     wayland-protocols
+    wayland-scanner # provides wayland.xml via pkg-config
   ];
 
   cmakeBuildType = "RelWithDebInfo";
