@@ -28,6 +28,7 @@
   withWayland ? !stdenv.hostPlatform.isDarwin,
   wayland,
   testers,
+  writableTmpDirAsHomeHook,
   rio,
 }:
 let
@@ -52,16 +53,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rio";
-  version = "0.5.32";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "raphamorim";
     repo = "rio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-E6GlbcvPyGV6M3J081TVb7yUBXkKK96maYDHiuBQl4M=";
+    hash = "sha256-y6mnqus/bPNASg1fm+xqIOyevvWEMIz70pq5kt3jw/w=";
   };
 
-  cargoHash = "sha256-fwiQJKHJJ4JHcWmXFgq5yFUoXmqjQGqxLZaM1eAw92A=";
+  cargoHash = "sha256-XDIWB8/B1+7cRJU1MCiNkDvsVSoFIkxo24umUwZapes=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook
@@ -111,6 +112,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=context::test::"
     "--skip=context::title::test::test_update_title"
   ];
+
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
   postInstall = ''
     install -D -m 644 misc/rio.desktop -t $out/share/applications
