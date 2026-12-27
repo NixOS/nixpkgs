@@ -4903,19 +4903,6 @@ with pkgs;
   celt_0_7 = callPackage ../development/libraries/celt/0.7.nix { };
   celt_0_5_1 = callPackage ../development/libraries/celt/0.5.1.nix { };
 
-  certbot-full = certbot.withPlugins (
-    cp: with cp; [
-      certbot-dns-cloudflare
-      certbot-dns-google
-      certbot-dns-inwx
-      certbot-dns-ovh
-      certbot-dns-rfc2136
-      certbot-dns-route53
-      certbot-dns-wedos
-      certbot-nginx
-    ]
-  );
-
   clucene-core = clucene-core_2;
 
   inherit (cosmopolitan) cosmocc;
