@@ -1,96 +1,37 @@
 {
-  aws-lc,
-  cargo-about,
-  cargo-tauri,
-  fetchFromGitHub,
-  fetchNpmDeps,
-  glib-networking,
+  alcom-unwrapped,
   lib,
-  libsoup_3,
   makeBinaryWrapper,
-  nix-update-script,
-  nodejs,
-  npmHooks,
-  openssl,
-  pkg-config,
-  rustPlatform,
-  stdenv,
-  webkitgtk_4_1,
-  wrapGAppsHook4,
+  runCommand,
+  unityhub,
 }:
 let
-  subdir = "vrc-get-gui";
+  fhsEnv = unityhub.fhsEnv.override {
+    dieWithParent = false;
+  };
 in
-rustPlatform.buildRustPackage (finalAttrs: {
-  pname = "alcom";
-  version = "1.1.10";
-  src = fetchFromGitHub {
-    owner = "vrc-get";
-    repo = "vrc-get";
-    tag = "gui-v${finalAttrs.version}";
-    hash = "sha256-qC9kCIIdXq9KmwBQyxSBg7jJ+37Oy4x9n7nGkd2zKNQ=";
-  };
+runCommand "alcom-${alcom-unwrapped.version}"
+  {
+    pname = "alcom";
+    inherit (alcom-unwrapped) version;
 
-  nativeBuildInputs = [
-    cargo-about
-    cargo-tauri.hook
-    makeBinaryWrapper
-    nodejs
-    npmHooks.npmConfigHook
-    pkg-config
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    wrapGAppsHook4
-  ];
+    __structuredAttrs = true;
+    strictDeps = true;
 
-  buildInputs = [
-    aws-lc
-    openssl
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    glib-networking
-    libsoup_3
-    webkitgtk_4_1
-  ];
+    nativeBuildInputs = [ makeBinaryWrapper ];
 
-  cargoHash = "sha256-i8pdbdnovEUILiD2bG15UjlOngSxlMEMCx6W6J1ExP0=";
-  buildFeatures = [ "no-self-updater" ];
-  buildAndTestSubdir = subdir;
+    meta = alcom-unwrapped.meta // {
+      priority = (alcom-unwrapped.meta.priority or lib.meta.defaultPriority) - 1;
+      longDescription = ''
+        Experimental GUI application to manage VRChat Unity Projects
 
-  postInstall =
-    lib.optionalString stdenv.hostPlatform.isLinux ''
-      install -Dm644 ${subdir}/icons/icon.png $out/share/icons/hicolor/512x512/apps/ALCOM.png
-      for size in 32x32 64x64 128x128 128x128@2x; do
-        install -Dm644 ${subdir}/icons/$size.png $out/share/icons/hicolor/''${size%x}/apps/ALCOM.png
-      done
-    ''
-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-      makeWrapper $out/Applications/ALCOM.app/Contents/MacOS/ALCOM $out/bin/ALCOM
-    '';
+        This wrapped package makes ALCOM launch Unity under unityhub's fhsEnv.
+      '';
+    };
+  }
+  ''
+    mkdir -p "$out/bin"
+    makeWrapper ${alcom-unwrapped}/bin/ALCOM "$out/bin/ALCOM" --set NIXPKGS_UNITYHUB_FHSENV ${lib.getExe fhsEnv}
 
-  npmDeps = fetchNpmDeps {
-    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-    inherit (finalAttrs) src;
-    sourceRoot = "${finalAttrs.src.name}/${subdir}";
-    hash = "sha256-flWM2ctaGak/KaTZ5sCj3Z28vIqOeiX8VJMTaIxg2fw=";
-  };
-  npmRoot = subdir;
-
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--version-regex"
-      "^gui-v([0-9.]+)$"
-    ];
-  };
-
-  meta = {
-    description = "Experimental GUI application to manage VRChat Unity Projects";
-    homepage = "https://github.com/vrc-get/vrc-get";
-    license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      Scrumplex
-      ImSapphire
-    ];
-    mainProgram = "ALCOM";
-  };
-})
+    ln -s ${alcom-unwrapped}/share "$out/share"
+  ''
