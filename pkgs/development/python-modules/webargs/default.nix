@@ -31,6 +31,8 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ flit-core ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   dependencies = [
     marshmallow
     packaging
