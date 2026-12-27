@@ -42,6 +42,37 @@ rustPlatform.buildRustPackage rec {
   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
     substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
       --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+
+    # Workaround for rust-lang/rust#148922 (never-type fallback in bluer 0.17.3)
+    # Remove once upstream updates bluer: https://github.com/Martichou/rquickshare/issues/459
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/adapter.rs \
+      --replace-fail 'self.call_method("SetDiscoveryFilter"' 'self.call_method::<_, ()>("SetDiscoveryFilter"' \
+      --replace-fail 'self.call_method("StartDiscovery"' 'self.call_method::<_, ()>("StartDiscovery"' \
+      --replace-fail 'self.call_method("RemoveDevice"' 'self.call_method::<_, ()>("RemoveDevice"'
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/adv.rs \
+      --replace-fail 'proxy.method_call(MANAGER_INTERFACE, "RegisterAdvertisement"' 'proxy.method_call::<(), _, _, _>(MANAGER_INTERFACE, "RegisterAdvertisement"'
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/agent.rs \
+      --replace-fail 'proxy.method_call(MANAGER_INTERFACE, "RegisterAgent"' 'proxy.method_call::<(), _, _, _>(MANAGER_INTERFACE, "RegisterAgent"' \
+      --replace-fail 'proxy.method_call(MANAGER_INTERFACE, "RequestDefaultAgent"' 'proxy.method_call::<(), _, _, _>(MANAGER_INTERFACE, "RequestDefaultAgent"'
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/gatt/local.rs \
+      --replace-fail 'proxy.method_call(MANAGER_INTERFACE, "RegisterApplication"' 'proxy.method_call::<(), _, _, _>(MANAGER_INTERFACE, "RegisterApplication"' \
+      --replace-fail '.method_call(MANAGER_INTERFACE, "RegisterApplication"' '.method_call::<(), _, _, _>(MANAGER_INTERFACE, "RegisterApplication"'
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/gatt/remote.rs \
+      --replace-fail 'self.call_method("WriteValue"' 'self.call_method::<_, ()>("WriteValue"' \
+      --replace-fail 'self.call_method("StartNotify"' 'self.call_method::<_, ()>("StartNotify"'
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/mesh/management.rs \
+      --replace-fail 'self.call_method("AddNode"' 'self.call_method::<_, ()>("AddNode"'
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/mesh/network.rs \
+      --replace-fail 'self.call_method("Join"' 'self.call_method::<_, ()>("Join"'
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/mesh/node.rs \
+      --replace-fail 'self.call_method("Publish"' 'self.call_method::<_, ()>("Publish"' \
+      --replace-fail 'self.call_method("Send"' 'self.call_method::<_, ()>("Send"' \
+      --replace-fail 'self.call_method("DevKeySend"' 'self.call_method::<_, ()>("DevKeySend"' \
+      --replace-fail 'self.call_method("AddAppKey"' 'self.call_method::<_, ()>("AddAppKey"'
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/monitor.rs \
+      --replace-fail 'proxy.method_call(MANAGER_INTERFACE, "RegisterMonitor"' 'proxy.method_call::<(), _, _, _>(MANAGER_INTERFACE, "RegisterMonitor"'
+    substituteInPlace $cargoDepsCopy/*/bluer-0.17.3/src/rfcomm/profile.rs \
+      --replace-fail '.method_call(' '.method_call::<(), _, _, _>('
   '';
 
   pnpmRoot = "app/main";
