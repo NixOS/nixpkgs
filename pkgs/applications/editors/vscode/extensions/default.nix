@@ -1010,8 +1010,8 @@ let
         mktplcRef = {
           name = "coder-remote";
           publisher = "coder";
-          version = "1.16.4";
-          hash = "sha256-uQrtTY+iKljPuRhH5Jg4Aro3pZKm3z4xtcWNTclyn/w=";
+          version = "1.18.4";
+          hash = "sha256-Eu0M3rIuPMtYnvJZ05r1Y0cJ1nDakTBLTmjzAQakQWE=";
         };
         meta = {
           description = "Extension for Visual Studio Code to open any Coder workspace in VS Code with a single click";
