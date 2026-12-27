@@ -1,11 +1,14 @@
 {
   lib,
+  stdenv,
   cmake,
+  darwin,
   fetchFromGitHub,
   libGL,
   libGLU,
   libx11,
   mkLibretroCore,
+  moltenvk,
 }:
 mkLibretroCore {
   core = "citra";
@@ -25,9 +28,13 @@ mkLibretroCore {
     libGL
     libGLU
     libx11
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ moltenvk ];
 
-  extraNativeBuildInputs = [ cmake ];
+  extraNativeBuildInputs = [
+    cmake
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.bootstrap_cmds ];
 
   # https://github.com/libretro/citra/blob/a0483e9abe8134ae6b290cdca7d49cb77689f05b/.gitlab-ci.yml#L6
   cmakeFlags = with lib.strings; [
@@ -41,6 +48,7 @@ mkLibretroCore {
     (cmakeBool "ENABLE_LIBUSB" false)
     (cmakeBool "CITRA_ENABLE_BUNDLE_TARGET" false)
     (cmakeBool "CITRA_WARNINGS_AS_ERRORS" false)
+    (cmakeBool "USE_SYSTEM_MOLTENVK" true)
     # glslang's SPIR-V optimizer needs SPIRV-Tools, which is not vendored
     (cmakeBool "ENABLE_OPT" false)
     # Workaround the following error:
