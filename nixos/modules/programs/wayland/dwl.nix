@@ -69,29 +69,11 @@ in
       mode = "0755"; # Make it executable
     };
 
-    # Create desktop entry for display managers
-    services.displayManager.sessionPackages =
-      let
-        dwlDesktopFile = pkgs.writeTextFile {
-          name = "dwl-desktop-entry";
-          destination = "/share/wayland-sessions/dwl.desktop";
-          text = ''
-            [Desktop Entry]
-            Name=dwl
-            Comment=Dynamic window manager for Wayland
-            Exec=/etc/xdg/dwl-session
-            Type=Application
-            DesktopNames=dwl
-          '';
-        };
-
-        dwlSession = pkgs.symlinkJoin {
-          name = "dwl-session";
-          paths = [ dwlDesktopFile ];
-          passthru.providedSessions = [ "dwl" ];
-        };
-      in
-      [ dwlSession ];
+    services.displayManager.waylandSessions.dwl = {
+      Comment = "Dynamic window manager for Wayland";
+      Exec = "/etc/xdg/dwl-session";
+      DesktopNames = [ "dwl" ];
+    };
 
     # Configure XDG portal for dwl (minimal configuration)
     xdg.portal.config.dwl.default = lib.mkDefault [
