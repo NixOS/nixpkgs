@@ -23,7 +23,9 @@ buildPythonPackage rec {
     hash = "sha256-bu6eYQukhLE8sLkS3PbqTgXOqJFXJYXTcXAhmjaq48g=";
   };
 
-  nativeBuildInputs = [ flit-core ];
+  build-system = [ flit-core ];
+
+  pythonRelaxBuildSystem = [ "flit-core" ];
 
   propagatedBuildInputs = [
     matplotlib
