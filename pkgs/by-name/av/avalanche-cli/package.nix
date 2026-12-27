@@ -5,6 +5,7 @@
   stdenv,
   buildPackages,
   buildGoModule,
+  darwin,
   fetchFromGitHub,
   versionCheckHook,
   installShellFiles,
@@ -77,11 +78,30 @@ buildGoModule (finalAttrs: {
         --zsh <(${exe} completion zsh)
     '';
 
+  excludedPackages = [ "tests/e2e" ];
+
+  # TestFindByRunningProcess uses ps on Darwin.
+  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isDarwin [ darwin.ps ];
+
+  checkFlags =
+    let
+      skippedTests = [
+        # These tests contact GitHub or Google.
+        "TestRequestURL"
+        "TestValidateURL"
+        "TestValidateRepoBranch"
+        "TestValidateRepoFile"
+        "TestCaptureURLWithMonkeyPatch"
+        "TestCaptureRepoBranchWithMonkeyPatch"
+        "TestCaptureRepoFileWithMonkeyPatch"
+      ]
+      # TestHost starts an SSH server on a fixed port and writes to /tmp.
+      ++ lib.optional stdenv.hostPlatform.isDarwin "TestHost";
+    in
+    [ "-skip=^(${lib.concatStringsSep "|" skippedTests})$" ];
+
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
-  versionCheckProgram = "${placeholder "out"}/bin/avalanche";
-
-  doCheck = false;
 
   meta = {
     description = "Command line tool that gives developers access to everything Avalanche";
