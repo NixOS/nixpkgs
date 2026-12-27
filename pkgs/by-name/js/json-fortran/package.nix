@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "json-fortran";
-  version = "10.0.0";
+  version = "10.2.0";
 
   src = fetchFromGitHub {
     owner = "jacobwilliams";
     repo = "json-fortran";
     rev = finalAttrs.version;
-    hash = "sha256-XEOcV+UAHYflHzjXDaboZX6xl1UJLYPXM7BhLp67ZH8=";
+    hash = "sha256-BkB+vbGuDH9O0qL6ts9zazOH0a3UtVbvbBfL1aWQE5Q=";
   };
 
   nativeBuildInputs = [

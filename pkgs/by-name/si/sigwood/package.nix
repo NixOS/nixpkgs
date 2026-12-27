@@ -8,14 +8,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "sigwood";
-  version = "1.2.0";
+  version = "1.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "helixmap";
     repo = "sigwood";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oNcrSXnDDs3NDXBxu8U93rdt8VXxYqwAXaq+6Ugr1cE=";
+    hash = "sha256-w4RuirBtgTqkX99KF6q2eT+rpwXQg4WySU7yxuDZE+E=";
   };
 
   pythonRelaxDeps = [ "pandas" ];

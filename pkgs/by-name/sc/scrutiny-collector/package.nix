@@ -9,14 +9,14 @@
 }:
 
 buildGoModule (finalAttrs: {
-  version = "0.10.0";
+  version = "0.11.0";
   pname = "scrutiny-collector";
 
   src = fetchFromGitHub {
     owner = "AnalogJ";
     repo = "scrutiny";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cJpn2FPbv/sEuleU9GUZiYl3mi6r6TuVJb117PJv1lo=";
+    hash = "sha256-59Yo4b7NgpOMqpSh9VN+YZRGKDknPd+m5mk8KCBjco4=";
   };
 
   subPackages = "collector/cmd/collector-metrics";

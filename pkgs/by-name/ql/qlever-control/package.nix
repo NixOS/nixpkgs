@@ -5,7 +5,7 @@
   nixosTests,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "qlever-control";
+  pname = "qlever";
   version = "0.6.0";
   pyproject = true;
 

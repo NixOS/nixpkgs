@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-cranky";
-  version = "0.3.0";
+  version = "0.4.1";
 
   src = fetchFromGitHub {
     owner = "ericseppanen";
     repo = "cargo-cranky";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3ARl3z+2nz05UaKf8ChN6mvPY2qMjUNxGnGJ1P0xkas=";
+    hash = "sha256-dQUgox8TypYxQEIpvNuH4Vv85QGxTqEjXUh3JmXXomg=";
   };
 
-  cargoHash = "sha256-m9n2YyrMpuz/X/kvHgn+g4w9/Pg+n6VnnfwjaOnyPvY=";
+  cargoHash = "sha256-dRoLROlkh+9nIWPHhHbCSkUIM/8RbJVyu+07bS3erTA=";
 
   passthru.updateScript = nix-update-script { };
 

@@ -86,10 +86,7 @@
     tests = {
       python-dlib = python3Packages.dlib;
       pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-      cmake-config = testers.hasCmakeConfigModules {
-        moduleNames = [ "dlib" ];
-        package = finalAttrs.finalPackage;
-      };
+      cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
     };
     inherit
       cudaSupport
@@ -106,6 +103,7 @@
     license = lib.licenses.boost;
     maintainers = with lib.maintainers; [ christopherpoole ];
     pkgConfigModules = [ "dlib-1" ];
+    cmakeConfigModules = [ "dlib" ];
     platforms = lib.platforms.unix;
   };
 })

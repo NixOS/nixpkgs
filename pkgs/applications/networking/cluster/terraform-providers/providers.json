@@ -390,11 +390,11 @@
     "vendorHash": null
   },
   "f5networks_bigip": {
-    "hash": "sha256-CXIiwJmg1oVgA8KRDEFpi0WPccfDpCNcmCWYM+uVbfg=",
+    "hash": "sha256-bVJZvMLOfBT1eDmJKV7wJtXwJUvsrH/qtN65UzeM5N8=",
     "homepage": "https://registry.terraform.io/providers/F5Networks/bigip",
     "owner": "F5Networks",
     "repo": "terraform-provider-bigip",
-    "rev": "v1.29.0",
+    "rev": "v1.30.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },
@@ -1273,22 +1273,22 @@
     "vendorHash": "sha256-9M1DsE/FPQK8TG7xCJWbU3HAJCK3p/7lxdzjO1oAfWs="
   },
   "sumologic_sumologic": {
-    "hash": "sha256-Ah+fR8NiG2/Unqivr6HzzhREbbnCC0t3qO7qCSpBl/o=",
+    "hash": "sha256-nIUS4jxet9jfnDFz88A6u/xDjtazAck+jziEw2XcnkY=",
     "homepage": "https://registry.terraform.io/providers/SumoLogic/sumologic",
     "owner": "SumoLogic",
     "repo": "terraform-provider-sumologic",
-    "rev": "v3.5.1",
+    "rev": "v3.5.2",
     "spdx": "MPL-2.0",
     "vendorHash": "sha256-fqB23TvKmpWs8i7AFT4AdQNUWNVfz1yI9toxiQcpwRo="
   },
   "supabase_supabase": {
-    "hash": "sha256-Xl4iKqkUe9MeV1vpjM2Brv7t/cLFspLBQQsDwJMjL5k=",
+    "hash": "sha256-bztVRXOzzVyYJXzN2qBU1Tbza3fpg7RyOD4bHit9KOc=",
     "homepage": "https://registry.terraform.io/providers/supabase/supabase",
     "owner": "supabase",
     "repo": "terraform-provider-supabase",
-    "rev": "v1.12.1",
+    "rev": "v1.13.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-7KFKwA8m/aVa6CyWxO6A6Ld3beG7boJ846HNOLdwl9U="
+    "vendorHash": "sha256-I+wxjR0SAwTaciBs9Mm9BXnfuCBRhlSIEP2gt61x5gk="
   },
   "sysdiglabs_sysdig": {
     "hash": "sha256-HTHoMX0pK8j9Uw8K/cxHHRpkMs5vFsCBAxCa1MU1+a8=",

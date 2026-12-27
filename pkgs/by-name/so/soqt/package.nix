@@ -35,9 +35,11 @@ stdenv.mkDerivation (finalAttrs: {
   passthru = {
     tests = {
       cmake-config = testers.hasCmakeConfigModules {
-        moduleNames = [ "soqt" ];
         package = finalAttrs.finalPackage;
         nativeBuildInputs = [ qt6.wrapQtAppsHook ];
+      };
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
       };
     };
     updateScript = nix-update-script { };
@@ -49,5 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Glue between Coin high-level 3D visualization library and Qt";
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "SoQt" ];
+    cmakeConfigModules = [ "soqt" ];
   };
 })

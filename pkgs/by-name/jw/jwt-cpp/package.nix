@@ -36,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru.tests.cmake-config = testers.hasCmakeConfigModules {
-    moduleNames = [ "jwt-cpp" ];
     package = finalAttrs.finalPackage;
   };
 
@@ -47,5 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ ethancedwards8 ];
     platforms = lib.platforms.unix;
+    cmakeConfigModules = [ "jwt-cpp" ];
   };
 })

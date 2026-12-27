@@ -18,6 +18,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-HODY43et4YYcxp2E7G414auTWh1PSWeAuKRXtltVkU4=";
   };
 
+  patches = [ ./0001-Fix-test_testdata_examples-for-Rust-1.100.patch ];
+
   cargoHash = "sha256-YhXlMDR8AdLXBKOuC5rF8l0ltrizyeZrN49AaoQwIEc=";
 
   passthru = {

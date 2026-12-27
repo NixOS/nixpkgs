@@ -20,7 +20,7 @@ let
   };
 in
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "nominatim";
+  pname = "nominatim-db";
   version = "5.3.3";
   pyproject = true;
 

@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch2,
   cairo,
   cmake,
   fltk_1_4,
@@ -32,6 +33,14 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "eureka-${finalAttrs.version}";
     hash = "sha256-MwFa/AKFj+jV3W9YUuao4gqQbBuuyeS9dkS1IoPb0+4=";
   };
+
+  patches = [
+    (fetchpatch2 {
+      name = "no-werror.patch";
+      url = "https://github.com/ioan-chera/eureka-editor/commit/a0baa8541b3f11c36642634fd3031218e4c06176.patch?full_index=1";
+      hash = "sha256-YkF6DHsbUBGD3PFpYuvwfR5VuC7b11o7M+BQOqzCz2Y=";
+    })
+  ];
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace src/CMakeLists.txt \

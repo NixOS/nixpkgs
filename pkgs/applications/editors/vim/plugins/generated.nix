@@ -5348,6 +5348,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  diffbandit-nvim = buildVimPlugin {
+    pname = "diffbandit.nvim";
+    version = "0.5.0";
+    src = fetchFromGitHub {
+      owner = "CoreyKaylor";
+      repo = "diffbandit.nvim";
+      tag = "v0.5.0";
+      hash = "sha256-n8tUn0i2jyTj6SHSaBumeYpRWZXWj8q0qHogRStQCwo=";
+    };
+    meta.homepage = "https://github.com/CoreyKaylor/diffbandit.nvim/";
+    meta.license = getLicenseFromSpdxId "Apache-2.0";
+    meta.hydraPlatforms = [ ];
+  };
+
   diffs-nvim = buildVimPlugin {
     pname = "diffs.nvim";
     version = "0.4.0";
@@ -7999,12 +8013,12 @@ final: prev: {
 
   incline-nvim = buildVimPlugin {
     pname = "incline.nvim";
-    version = "0.1.0";
+    version = "0.1.0-unstable-2026-05-07";
     src = fetchFromGitHub {
       owner = "b0o";
       repo = "incline.nvim";
-      tag = "v0.1.0";
-      hash = "sha256-2qXhaaTpw8HTAGoD+Fe/ZQkDqRHQK0IMANDop+fwAY8=";
+      rev = "debd628e9395f7a9da57bdc31ce75ca6b40a880b";
+      hash = "sha256-UIlrWiym/wO7olXX3W3HQBAuISzzKS4qp2/gprXnb0g=";
     };
     meta.homepage = "https://github.com/b0o/incline.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";

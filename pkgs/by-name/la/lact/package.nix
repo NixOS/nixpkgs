@@ -1,41 +1,45 @@
 {
   lib,
   rustPlatform,
-  stdenv,
   fetchFromGitHub,
   pkg-config,
   wrapGAppsHook4,
+  adwaita-icon-theme,
   bashNonInteractive,
   clinfo,
-  gdk-pixbuf,
   gtk4,
   libadwaita,
-  libdisplay-info_0_3,
+  libdisplay-info,
   libdrm,
-  ocl-icd,
-  vulkan-loader,
   vulkan-tools,
   coreutils,
   systemdMinimal,
   nix-update-script,
   nixosTests,
   hwdata,
-  fuse3,
   autoAddDriverRunpath,
+  versionCheckHook,
+  writeShellScript,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lact";
-  version = "0.10.1";
+  version = "0.10.2";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ilya-zlobintsev";
     repo = "LACT";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-e5imWq5+LOySCLAQRNkL6cMznAlaXv24vZuzG8giS7s=";
+    hash = "sha256-mxW/20fgPf7mNevztbLpr/y6uvw34LKk3xEfVvSA+oo=";
+
+    postCheckout = ''
+      git -C "$out" rev-parse HEAD > "$out/COMMIT"
+    '';
   };
 
-  cargoHash = "sha256-KKMWUoJ3QJxwdRm65pj5VyhX9WLe5up1OxFYhmRsgZc=";
+  cargoHash = "sha256-vsHSqsqnWwPcRjg+RWfXGHP+DXve8xvKkA6CeHeGIww=";
 
   nativeBuildInputs = [
     pkg-config
@@ -45,38 +49,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    gdk-pixbuf
     gtk4
     libadwaita
-    libdisplay-info_0_3
+    libdisplay-info
     libdrm
-    ocl-icd
-    vulkan-loader
-    vulkan-tools
-    hwdata
-    fuse3
   ];
+
+  preBuild = ''
+    export VERGEN_GIT_SHA=$(cat COMMIT)
+  '';
 
   checkFlags = [
     # Requires /dev/fuse, which is unavailable in the Nix build sandbox.
     "--skip=tests::apply_settings"
   ];
 
-  # we do this here so that the binary is usable during integration tests
-  env.RUSTFLAGS = lib.optionalString stdenv.targetPlatform.isElf (
-    lib.concatStringsSep " " [
-      "-C link-arg=-Wl,-rpath,${
-        lib.makeLibraryPath [
-          vulkan-loader
-          libdrm
-          ocl-icd
-        ]
-      }"
-      "-C link-arg=-Wl,--add-needed,${vulkan-loader}/lib/libvulkan.so"
-      "-C link-arg=-Wl,--add-needed,${libdrm}/lib/libdrm.so"
-      "-C link-arg=-Wl,--add-needed,${ocl-icd}/lib/libOpenCL.so"
-    ]
-  );
+  # dlopen'd
+  env.RUSTFLAGS = "-C link-args=-Wl,--push-state,--no-as-needed,-ldrm,--pop-state";
 
   postPatch = ''
     substituteInPlace lact-daemon/src/server/handler.rs \
@@ -107,45 +96,39 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   postInstall = ''
-    install -Dm444 res/lactd.service -t $out/lib/systemd/system
-    install -Dm444 res/io.github.ilya_zlobintsev.LACT.desktop -t $out/share/applications
-    install -Dm444 res/io.github.ilya_zlobintsev.LACT.svg -t $out/share/icons/hicolor/scalable/apps
-    install -Dm444 res/io.github.ilya_zlobintsev.LACT.metainfo.xml -t $out/share/metainfo
+    make install-resources DESTDIR= PREFIX=$out
   '';
 
   preFixup = ''
     gappsWrapperArgs+=(
-      --prefix PATH : "${lib.makeBinPath [ vulkan-tools ]}"
+      --prefix XDG_DATA_DIRS : "${adwaita-icon-theme}/share"
     )
   '';
 
-  postFixup = lib.optionalString stdenv.targetPlatform.isElf ''
-    patchelf $out/bin/.lact-wrapped \
-    --add-needed libvulkan.so \
-    --add-needed libdrm.so \
-    --add-needed libOpenCL.so \
-    --add-rpath ${
-      lib.makeLibraryPath [
-        vulkan-loader
-        libdrm
-        ocl-icd
-      ]
-    }
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  versionCheckProgram = writeShellScript "lact-version-check" ''
+    "$1" cli --version
   '';
 
-  passthru.updateScript = nix-update-script { };
-  passthru.tests = {
-    inherit (nixosTests) lact;
+  versionCheckProgramArg = "${placeholder "out"}/bin/lact";
+
+  passthru = {
+    tests = { inherit (nixosTests) lact; };
+    updateScript = nix-update-script { };
   };
 
   meta = {
-    description = "Linux GPU Configuration Tool for AMD and NVIDIA";
+    description = "Linux GPU configuration and monitoring tool";
     homepage = "https://github.com/ilya-zlobintsev/LACT";
+    changelog = "https://github.com/ilya-zlobintsev/LACT/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       atemu
       cything
       johnrtitor
+      keenanweaver
     ];
     platforms = lib.platforms.linux;
     mainProgram = "lact";

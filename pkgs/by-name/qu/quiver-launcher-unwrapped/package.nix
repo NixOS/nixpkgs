@@ -14,7 +14,7 @@
   nodejs,
   pkg-config,
   pnpmConfigHook,
-  pnpm_10,
+  pnpm_12,
   rustPlatform,
   webkitgtk_4_1,
   wrapGAppsHook3,
@@ -23,7 +23,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "quiver-launcher-unwrapped";
-  version = "4.3.0";
+  version = "4.4.1";
 
   __structuredAttrs = true;
 
@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "tgeorgiadis";
     repo = "quiver-launcher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xCIzcmq/OcHfg/NzF53fmtaO1SSDYfyDH5PeN/734C8=";
+    hash = "sha256-pzuk23c6FndHRlMlL9DGN32BX+sRihIAgibn4XlWidA=";
   };
 
   nativeBuildInputs = [
@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nodejs
     pkg-config
     pnpmConfigHook
-    pnpm_10
+    pnpm_12
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook3 ];
 
@@ -54,7 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     webkitgtk_4_1
   ];
 
-  cargoHash = "sha256-D49+i1nlmqNVXs4Hh8k/uARDDhT4Kjt+mrknpF69tjY=";
+  cargoHash = "sha256-D8tv/oBQ5gBB7Ao6ZJzy6MFhgNXf/37H1lmeON/OXdo=";
 
   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     "--skip=install::tests::installs_the_app_in_a_real_disk_image"
@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postCheck = ''
-    pnpm test
+    NODE_OPTIONS=--no-experimental-webstorage pnpm test
   '';
 
   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
@@ -90,8 +90,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     fetcherVersion = 5;
-    hash = "sha256-vmJF7FrEqBmmRWB10ZsP43+VzubATqqFWdTbWWwxbK8=";
-    pnpm = pnpm_10;
+    hash = "sha256-mvrbjJy2G+sTGKJ0SRgGY8RDiT0HOzaOuq+p9djqtYY=";
+    pnpm = pnpm_12;
   };
 
   passthru.updateScript = nix-update-script { };
