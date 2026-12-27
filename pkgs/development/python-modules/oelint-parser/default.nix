@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  fetchpatch,
   buildPythonPackage,
   setuptools,
   deprecated,
@@ -37,7 +38,15 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     pytest-cov-stub
-    pytest-forked
+    (pytest-forked.overridePythonAttrs (old: {
+      patches = old.patches or [ ] ++ [
+        # https://github.com/pytest-dev/pytest-forked/pull/112
+        (fetchpatch {
+          url = "https://github.com/pytest-dev/pytest-forked/commit/011c39af6f9adc26ef2881d97b2df7bc77f3ab7d.patch";
+          hash = "sha256-gqGctTRRjLfivVpU4jJ4TessvHAXb6Mw58TeFLe+y24=";
+        })
+      ];
+    }))
     pytest-random-order
     pytestCheckHook
   ];
