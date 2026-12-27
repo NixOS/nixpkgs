@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
-  ruby,
+  ruby_3_4,
   bundlerEnv,
   testers,
   python3,
@@ -11,7 +11,7 @@
 
 let
   env = bundlerEnv {
-    inherit ruby;
+    ruby = ruby_3_4;
     name = "metasploit-bundler-env";
     gemdir = ./.;
   };
@@ -64,15 +64,15 @@ stdenv.mkDerivation (finalAttrs: {
       cd $out/share/msf/
       for i in msf*; do
         makeWrapper ${env}/bin/bundle $out/bin/$i \
-          --add-flags "exec ${ruby}/bin/ruby $out/share/msf/$i"
+          --add-flags "exec ${ruby_3_4}/bin/ruby $out/share/msf/$i"
       done
     )
 
     makeWrapper ${env}/bin/bundle $out/bin/msf-pattern_create \
-      --add-flags "exec ${ruby}/bin/ruby $out/share/msf/tools/exploit/pattern_create.rb"
+      --add-flags "exec ${ruby_3_4}/bin/ruby $out/share/msf/tools/exploit/pattern_create.rb"
 
     makeWrapper ${env}/bin/bundle $out/bin/msf-pattern_offset \
-      --add-flags "exec ${ruby}/bin/ruby $out/share/msf/tools/exploit/pattern_offset.rb"
+      --add-flags "exec ${ruby_3_4}/bin/ruby $out/share/msf/tools/exploit/pattern_offset.rb"
 
     runHook postInstall
   '';

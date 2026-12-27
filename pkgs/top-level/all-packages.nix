@@ -2457,7 +2457,7 @@ with pkgs;
 
   rpatool = with python3Packages; toPythonApplication rpatool;
 
-  rubocop = rubyPackages.rubocop;
+  rubocop = rubyPackages_3_4.rubocop;
 
   ruby-lsp = rubyPackages.ruby-lsp;
 
@@ -4160,7 +4160,7 @@ with pkgs;
   bundlerApp = callPackage ../development/ruby-modules/bundler-app { };
   bundlerUpdateScript = callPackage ../development/ruby-modules/bundler-update-script { };
 
-  solargraph = rubyPackages.solargraph;
+  solargraph = rubyPackages_3_4.solargraph;
 
   inherit
     (callPackage ../development/interpreters/ruby {
@@ -4172,8 +4172,8 @@ with pkgs;
     ruby_4_0
     ;
 
-  ruby = ruby_3_4;
-  rubyPackages = rubyPackages_3_4;
+  ruby = ruby_4_0;
+  rubyPackages = rubyPackages_4_0;
 
   rubyPackages_3_4 = recurseIntoAttrs ruby_3_4.gems;
   rubyPackages_4_0 = recurseIntoAttrs ruby_4_0.gems;

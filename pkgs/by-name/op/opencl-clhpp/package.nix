@@ -4,7 +4,7 @@
   fetchFromGitHub,
   cmake,
   python3,
-  ruby,
+  ruby_3_4,
   opencl-headers,
   khronos-ocl-icd-loader,
   testers,
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
   checkInputs = [ khronos-ocl-icd-loader ];
-  nativeCheckInputs = [ ruby ];
+  nativeCheckInputs = [ ruby_3_4 ];
 
   cmakeFlags = [
     (lib.cmakeBool "OPENCL_CLHPP_BUILD_TESTING" finalAttrs.finalPackage.doCheck)

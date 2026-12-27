@@ -1,11 +1,13 @@
 {
   lib,
   bundlerApp,
+  ruby_3_4,
   bundlerUpdateScript,
 }:
 
 bundlerApp {
   pname = "doing";
+  ruby = ruby_3_4;
   exes = lib.singleton "doing";
 
   gemdir = ./.;

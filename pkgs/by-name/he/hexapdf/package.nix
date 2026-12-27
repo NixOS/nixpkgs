@@ -2,14 +2,14 @@
   lib,
   bundlerApp,
   bundlerUpdateScript,
-  ruby,
+  ruby_3_4,
 }:
 
 bundlerApp {
   pname = "hexapdf";
   exes = [ "hexapdf" ];
 
-  inherit ruby;
+  ruby = ruby_3_4;
   gemdir = ./.;
 
   passthru.updateScript = bundlerUpdateScript "hexapdf";
