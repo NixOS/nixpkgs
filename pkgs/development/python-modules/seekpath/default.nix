@@ -24,6 +24,8 @@ buildPythonPackage rec {
 
   env.LC_ALL = "en_US.utf-8";
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   build-system = [ flit-core ];
 
   dependencies = [
