@@ -56,13 +56,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hardinfo2";
-  version = "2.3.1";
+  version = "2.3.7";
 
   src = fetchFromGitHub {
     owner = "hardinfo2";
     repo = "hardinfo2";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-rrb7iwR5kd7kJSncbE+yzdG55L7IaF7919kLsl/A5pY=";
+    hash = "sha256-iUkepoQJzui374FxVgymf+/1mzzGhYNXOIzz8Ll1PzE=";
   };
 
   patches = [
