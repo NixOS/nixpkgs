@@ -20,8 +20,8 @@ stdenvNoCC.mkDerivation {
   '';
 
   installPhase = ''
-    runHook preInstall
+    runHook preInstall # /ci/pinned.json
 
-    runHook postInstall
+    runHook postInstall # /ci/pinned.json
   '';
 }
