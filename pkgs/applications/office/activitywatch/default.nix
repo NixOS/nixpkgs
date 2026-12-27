@@ -49,6 +49,9 @@ rec {
 
     pythonImportsCheck = [ "aw_watcher_afk" ];
 
+    # This python package's version does not match ActivityWatch's version
+    dontCheckPythonMetadata = true;
+
     meta = {
       description = "Watches keyboard and mouse activity to determine if you are AFK or not (for use with ActivityWatch)";
       homepage = "https://github.com/ActivityWatch/aw-watcher-afk";
@@ -77,6 +80,9 @@ rec {
     ];
 
     pythonImportsCheck = [ "aw_watcher_window" ];
+
+    # This python package's version does not match ActivityWatch's version
+    dontCheckPythonMetadata = true;
 
     meta = {
       description = "Cross-platform window watcher (for use with ActivityWatch)";
@@ -145,6 +151,9 @@ rec {
     '';
 
     pythonImportsCheck = [ "aw_qt" ];
+
+    # This python package's version does not match ActivityWatch's version
+    dontCheckPythonMetadata = true;
 
     meta = {
       description = "Tray icon that manages ActivityWatch processes, built with Qt";
