@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "check50";
-  version = "3.4.0";
+  version = "3.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cs50";
     repo = "check50";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3WxFdXECIjbTxHK65BFnxOroEYzu7iOJwm15gIjitLA=";
+    hash = "sha256-0C4WafHMSH9kZCQajxjToaKKoueq88iUBJXYET8fSNs=";
   };
 
   build-system = [
