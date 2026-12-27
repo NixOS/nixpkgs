@@ -14,7 +14,7 @@
   darwin,
   makeDesktopItem,
   makeWrapper,
-  nodejs-slim,
+  nodejs-slim_24,
   removeReferencesTo,
   yarnBuildHook,
   yarnConfigHook,
@@ -27,6 +27,7 @@
 
 let
   electron = electron_43;
+  nodejs-slim = nodejs-slim_24;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "logseq-og";
