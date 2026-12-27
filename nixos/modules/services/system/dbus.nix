@@ -164,7 +164,7 @@ in
           {
             inherit (cfg) packages;
             inherit configDir;
-            nativeBuildInputs = [ pkgs.libxml2 ];
+            nativeBuildInputs = [ pkgs.libxml2.bin ];
           }
           ''
             shopt -s nullglob
