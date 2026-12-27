@@ -4,14 +4,12 @@
   clippy,
   rustfmt,
   nixosTests,
+  inTreeCargoUpdater,
 }:
 
-let
-  cargoToml = fromTOML (builtins.readFile ./Cargo.toml);
-in
 rustPlatform.buildRustPackage (finalAttrs: {
-  pname = cargoToml.package.name;
-  inherit (cargoToml.package) version;
+  pname = "nixos-init";
+  version = "0.1.0";
 
   __structuredAttrs = true;
 
@@ -26,6 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   stripAllList = [ "bin" ];
+
+  passthru.updateScript = inTreeCargoUpdater {
+    crateDir = ./.;
+    packageFile = ./package.nix;
+  };
 
   passthru.tests = {
     lint-format = finalAttrs.finalPackage.overrideAttrs (
