@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pytest9_1CheckHook,
   redisTestHook,
+  stdenv,
 
   hatchling,
   hypothesis,
@@ -71,6 +72,10 @@ buildPythonPackage (finalAttrs: {
     # valkey 9.2 lets EXEC take arguments, so a bad argument outside MULTI
     # yields "EXEC without MULTI" instead of EXECABORT
     "test_exec_bad_arguments[Strict"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # on aarch64-darwin, expects 2.4 and gets 2.4000000000000004
+    "test_increx_byfloat_bounds[Strict"
   ];
 
   preCheck = ''
