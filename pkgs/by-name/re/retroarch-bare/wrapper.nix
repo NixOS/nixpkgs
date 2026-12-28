@@ -10,9 +10,6 @@
 }:
 
 let
-  # The core launchers are of no use here, and they would make the cores
-  # rebuild with every retroarch-bare update
-  coresWithoutLauncher = map (c: c.overrideAttrs { includeRetroArch = false; }) cores;
   # All cores should be located in the same path after symlinkJoin,
   # but let's be safe here
   coresPath = lib.lists.unique (map (c: c.libretroCore) cores);
@@ -33,7 +30,7 @@ symlinkJoin {
   pname = "retroarch-with-cores";
   version = lib.getVersion retroarch-bare;
 
-  paths = [ retroarch-bare ] ++ coresWithoutLauncher;
+  paths = [ retroarch-bare ] ++ cores;
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 

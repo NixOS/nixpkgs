@@ -16,7 +16,7 @@ let
   scriptSh = exec: pkgs.writeScript ("kodi-" + exec.name) (script exec.path);
   execs = map (core: rec {
     name = core.core;
-    path = core + "/bin/retroarch-" + name;
+    path = core.overrideAttrs { includeRetroArch = true; } + "/bin/retroarch-" + name;
   }) cores;
 in
 
