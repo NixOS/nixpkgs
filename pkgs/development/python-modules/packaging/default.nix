@@ -7,26 +7,30 @@
   flit-core,
 
   # tests
+  hypothesis,
   packaging,
   pretend,
   pytestCheckHook,
+  tomli-w,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "packaging";
-  version = "26.3";
+  version = "26.4";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-lO3CVkJK84di6zEwbu0ovrnw78UKiDdJLJ1v1gBK7Xk=";
+    hash = "sha256-xLZxxB3bm/JuVDw3cjYQ0o+2v3r/xNoXzwSNQZ0sBio=";
   };
 
   nativeBuildInputs = [ flit-core ];
 
   nativeCheckInputs = [
+    hypothesis
     pytestCheckHook
     pretend
+    tomli-w
   ];
 
   pythonImportsCheck = [

@@ -3,6 +3,7 @@
   lib,
   docbook-xsl-nons,
   fetchurl,
+  bashNonInteractive,
   glib,
   gobject-introspection,
   gtk-doc,
@@ -18,6 +19,7 @@
   usbutils,
   vala,
   which,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -63,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive
     glib
     systemdMinimal
     libpcap
@@ -81,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   mesonFlags = [
-    "-Dgtk_doc=true"
+    (lib.mesonBool "gtk_doc" true)
   ];
 
   # glibc valgrind can't measure musl binaries (and vice versa)
@@ -119,6 +122,10 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/martinpitt/umockdev";
     changelog = "https://github.com/martinpitt/umockdev/releases/tag/${finalAttrs.version}";
@@ -126,5 +133,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl21Plus;
     maintainers = with lib.maintainers; [ flokli ];
     platforms = with lib.platforms; linux;
+    pkgConfigModules = [ "umockdev-1.0" ];
   };
 })

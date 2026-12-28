@@ -54,7 +54,7 @@ let
   enableStatic = stdenv.hostPlatform.isStatic;
 in
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.3.0";
+  version = "2.3.1";
   pname =
     "hdf5"
     + lib.optionalString cppSupport "-cpp"
@@ -66,14 +66,14 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "HDFGroup";
     repo = "hdf5";
     rev = finalAttrs.version;
-    hash = "sha256-0G5TOs20FxaoTsbZ/KMLp/T/b4f771j3QQmysjHZjtI=";
+    hash = "sha256-BBJbjZvOEgmk/CGgtNIf9ADMPaoD/fWyuctlxDbL+kI=";
   };
 
   __structuredAttrs = true;
   strictDeps = true;
 
   patches = [
-    ./reproducible-build.patch
+    ./clear-buildtime-info.patch
   ];
 
   # https://github.com/HDFGroup/hdf5/issues/6791
@@ -199,6 +199,7 @@ stdenv.mkDerivation (finalAttrs: {
   postInstall = ''
     moveToOutput "bin/h5cc" "''${!outputDev}"
     moveToOutput "bin/h5c++" "''${!outputDev}"
+    moveToOutput "bin/h5fc" "''${!outputDev}"
   '';
 
   meta = {

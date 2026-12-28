@@ -77,7 +77,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # We don't want to run Rust checks, we only check the resulting lib using C/C++ in the installCheckPhase.
   doCheck = false;
-  doInstallCheck = true;
+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
   nativeInstallCheckInputs = [
     stdenv.cc
     pkg-config
@@ -85,10 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   installCheckPhase = ''
     runHook preInstallCheck
 
-    FLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" pkg-config --cflags --libs temporal_capi)
-    cc $FLAGS temporal_capi/tests/c/simple.c -o c_test
+    CFLAGS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --cflags temporal_capi)
+    LIBS=$(PKG_CONFIG_PATH="$dev/lib/pkgconfig" "$PKG_CONFIG" --libs temporal_capi)
+    "$CC" $CFLAGS temporal_capi/tests/c/simple.c -o c_test $LIBS
     ./c_test
-    c++ $FLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test
+    "$CXX" $CFLAGS temporal_capi/tests/cpp/simple.cpp -o cpp_test $LIBS
     ./cpp_test
 
     runHook postInstallCheck

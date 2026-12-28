@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xz";
-  version = "5.8.4";
+  version = "5.8.5";
 
   src = fetchurl {
     url =
       with finalAttrs;
       "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz";
-    hash = "sha256-TOJAOP1CIeDRO8Gi3npNtW6QuSs791Mh9sFL5z9l3ks=";
+    hash = "sha256-dTsz0gNx/Adl4gJ2Pvd3EACyVfywtzlRz4wrqoa+R9I=";
   };
 
   strictDeps = true;

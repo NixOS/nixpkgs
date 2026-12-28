@@ -93,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
     glib
   ];
 
+  strictDeps = true;
+
   mesonFlags = [
     (lib.mesonOption "crypto-library" "openssl")
   ]
@@ -115,6 +117,8 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = nix-update-script { };
     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://gitlab.freedesktop.org/libnice/libnice/-/blob/${finalAttrs.version}/NEWS";

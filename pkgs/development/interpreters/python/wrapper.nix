@@ -76,8 +76,6 @@ let
       ''
       + postBuild;
 
-      derivationArgs.strictDeps = true;
-
       inherit (python) meta;
 
       passthru = python.passthru // {

@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "distributed";
-  version = "2026.8.0";
+  version = "2026.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dask";
     repo = "distributed";
     tag = finalAttrs.version;
-    hash = "sha256-Z7T/ik8GDnFESDl2OuvSGFo+SBcEY7gpVx31CoTTvao=";
+    hash = "sha256-y05+slIk/U2qUe7OsP1+CosiH6+u47ICCZZ4bSh5/l4=";
   };
 
   build-system = [

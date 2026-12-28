@@ -29,8 +29,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "famly_fetch" ];
 
-  # No tests in the repository
-  doCheck = false;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {

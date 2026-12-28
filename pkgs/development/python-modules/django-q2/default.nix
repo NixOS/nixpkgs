@@ -30,9 +30,7 @@ buildPythonPackage rec {
     hash = "sha256-GiheD09kKNhD2bhf/DTf7xTTQ9CSs1DbCiQ1bySpl+c=";
   };
 
-  postPatch = ''
-    sed -i 's/uv_build[<>=0-9.,]*[0-9]/uv_build/g' pyproject.toml
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [
     uv-build

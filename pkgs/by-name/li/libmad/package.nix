@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromCodeberg,
+  fetchpatch,
   cmake,
   ninja,
   testers,
@@ -25,6 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-zfjfP5xiijRTVaYauVTY6Pwsq4XhjYMpHZ/aH0e5Tds=";
   };
+
+  patches = [
+    # Fix CMake configuration on 32-bit ARM.
+    (fetchpatch {
+      url = "https://codeberg.org/tenacityteam/libmad/commit/9dd96b40c5caf76fd1c6ef9dcc80ba330eb57a79.patch";
+      hash = "sha256-j6x9ivcw/kdr5Y8jXg38noLL95QgZoD/zBnYUfJSuC8=";
+    })
+  ];
 
   outputs = [
     "out"

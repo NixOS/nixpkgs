@@ -14,16 +14,16 @@
   pytest-rerunfailures,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pyopenssl";
-  version = "26.4.0";
+  version = "26.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyca";
     repo = "pyopenssl";
-    tag = version;
-    hash = "sha256-ZWlY/dnOs5bDt7VSM6Juyr/I34WHSu2UemvzGmrDfio=";
+    tag = finalAttrs.version;
+    hash = "sha256-hVlVeNZD8V6hJTJ4JPhIKZHr5x73PcPHBzL8g5yb6FE=";
   };
 
   outputs = [
@@ -98,8 +98,8 @@ buildPythonPackage rec {
   meta = {
     description = "Python wrapper around the OpenSSL library";
     homepage = "https://github.com/pyca/pyopenssl";
-    changelog = "https://github.com/pyca/pyopenssl/blob/${version}/CHANGELOG.rst";
+    changelog = "https://github.com/pyca/pyopenssl/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
     license = lib.licenses.asl20;
     maintainers = [ ];
   };
-}
+})

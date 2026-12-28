@@ -15,6 +15,7 @@
   systemdLibs,
   withAlsa ? stdenv.hostPlatform.isLinux,
   alsa-lib,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "http://0pointer.de/lennart/projects/libcanberra/libcanberra-${finalAttrs.version}.tar.xz";
-    sha256 = "0wps39h8rx2b00vyvkia5j40fkak3dpipp1kzilqla0cgvk73dn2";
+    hash = "sha256-wrZx5n4MKIpp/DPcG28bU00HiCwqzu03AEv0jGAa+nI=";
   };
 
   outputs = [
@@ -76,9 +77,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  passthru = lib.optionalAttrs (gtkSupport != null) {
-    gtkModule = if gtkSupport == "gtk2" then "/lib/gtk-2.0" else "/lib/gtk-3.0/";
+  passthru = {
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+  }
+  // lib.optionalAttrs (gtkSupport != null) {
+    gtkModule = "/lib/gtk-3.0/";
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Implementation of the XDG Sound Theme and Name Specifications";
@@ -94,5 +100,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl2Plus;
     maintainers = with lib.maintainers; [ RossComputerGuy ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "libcanberra" ];
   };
 })

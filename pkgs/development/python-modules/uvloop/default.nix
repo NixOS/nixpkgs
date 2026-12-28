@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "uvloop";
-  version = "0.23.0";
+  version = "0.24.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MagicStack";
     repo = "uvloop";
     tag = "v${version}";
-    hash = "sha256-EfRhUx701JO0DR2VWKtCqjK5sbDwWc/6hW+mTcEWqQE=";
+    hash = "sha256-1wSUP4gGTep8z42YqhU0+CYcG746ulG+HNFOEpSUGJ8=";
   };
 
   postPatch = ''
@@ -80,9 +80,7 @@ buildPythonPackage rec {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Segmentation fault
-    "tests/test_fs_event.py::Test_UV_FS_EVENT_RENAME::test_fs_event_rename"
-    # Broken: https://github.com/NixOS/nixpkgs/issues/160904
-    "tests/test_context.py::Test_UV_Context::test_create_ssl_server_manual_connection_lost"
+    "tests/test_fs_event.py::Test_UV_FS_Event::test_fs_event_rename"
   ]
   ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
     # SSL record layer failures & ConnectionResetError

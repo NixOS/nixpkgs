@@ -13,6 +13,7 @@
   glib,
   gupnp_1_6,
   gnome,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -50,9 +51,11 @@ stdenv.mkDerivation (finalAttrs: {
     gupnp_1_6
   ];
 
+  strictDeps = true;
+
   mesonFlags = [
-    "-Dgtk_doc=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
-    "-Dintrospection=${lib.boolToString (stdenv.buildPlatform == stdenv.hostPlatform)}"
+    (lib.mesonBool "gtk_doc" (stdenv.buildPlatform == stdenv.hostPlatform))
+    (lib.mesonBool "introspection" (stdenv.buildPlatform == stdenv.hostPlatform))
   ];
 
   # Seems to get stuck sometimes.
@@ -64,12 +67,16 @@ stdenv.mkDerivation (finalAttrs: {
       packageName = "gupnp-igd";
       versionPolicy = "odd-unstable";
     };
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Library to handle UPnP IGD port mapping";
     homepage = "http://www.gupnp.org/";
     license = lib.licenses.lgpl21Plus;
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "gupnp-igd-${lib.versions.majorMinor finalAttrs.version}" ];
   };
 })

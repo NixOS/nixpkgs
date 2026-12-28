@@ -20,6 +20,7 @@
   imv,
   python3Packages,
   vips,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "strukturag";
     repo = "libheif";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-cC7a+xeEbWTw748+gYzpj0H9MGGgExXUndZrpFMoH40=";
   };
 
@@ -56,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
     libaom
     gdk-pixbuf
   ];
+
+  strictDeps = true;
 
   # Fix installation path for gdk-pixbuf module
   env.PKG_CONFIG_GDK_PIXBUF_2_0_GDK_PIXBUF_MODULEDIR = "${placeholder "lib"}/${gdk-pixbuf.moduleDir}";
@@ -81,7 +84,15 @@ stdenv.mkDerivation (finalAttrs: {
       vips
       ;
     inherit (python3Packages) pillow-heif;
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://www.libheif.org/";
@@ -89,5 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl3Plus;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ kuflierl ];
+    pkgConfigModules = [ "libheif" ];
+    cmakeConfigModules = [ "libheif" ];
   };
 })

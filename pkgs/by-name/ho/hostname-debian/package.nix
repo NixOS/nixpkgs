@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
     "prefix=${placeholder "out"}"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   meta = {
     changelog = "https://salsa.debian.org/meskes/hostname/-/blob/${finalAttrs.src.tag}/debian/changelog";
     description = "Utility to set/show the host name or domain name";

@@ -32,10 +32,7 @@ let
         "githubkit-schemas"
       ];
 
-      postPatch = ''
-        substituteInPlace pyproject.toml \
-          --replace-fail "uv_build >=0.8.3, <0.12.0" "uv_build"
-      '';
+      pythonRelaxBuildSystem = [ "uv_build" ];
 
       build-system = [ uv-build ];
     };
@@ -86,10 +83,7 @@ buildPythonPackage (finalAttrs: {
     };
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build >=0.8.3, <0.12.0" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [ uv-build ];
 

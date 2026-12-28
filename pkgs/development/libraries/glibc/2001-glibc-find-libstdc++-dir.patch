@@ -1,0 +1,15 @@
+diff --git a/Makeconfig b/Makeconfig
+index a91a5c81a4..7cdc98c6ae 100644
+--- a/Makeconfig
++++ b/Makeconfig
+@@ -647,8 +647,9 @@ link-libc-printers-tests = $(link-libc-rpath) \
+ 
+ # This is how to find at build-time things that will be installed there.
+ rpath-dirs = math elf dlfcn nss nis rt resolv mathvec support misc debug
++libstdcxx-dir = $(dir $(shell $(CC) -print-file-name=libstdc++.so))
+ rpath-link = \
+-$(common-objdir):$(subst $(empty) ,:,$(patsubst ../$(subdir),.,$(rpath-dirs:%=$(common-objpfx)%))):$(gnulib-extralibdir)
++$(common-objdir):$(subst $(empty) ,:,$(patsubst ../$(subdir),.,$(rpath-dirs:%=$(common-objpfx)%))):$(gnulib-extralibdir):$(libstdcxx-dir)
+ else  # build-static
+ link-libc = $(common-objpfx)libc.a $(otherlibs) $(gnulib) $(common-objpfx)libc.a $(gnulib)
+ link-libc-tests = $(common-objpfx)libc.a $(otherlibs) $(gnulib-tests) $(common-objpfx)libc.a $(gnulib-tests)

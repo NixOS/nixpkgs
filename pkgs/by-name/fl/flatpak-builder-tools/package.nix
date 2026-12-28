@@ -35,11 +35,6 @@ buildEnv {
 
   pathsToLink = [ "/bin" ];
 
-  derivationArgs = {
-    inherit src;
-    strictDeps = true;
-  };
-
   passthru.updateScript = unstableGitUpdater { };
 
   meta = {

@@ -1,0 +1,34 @@
+From a9dca063b0f17cf9b5d2816124ba03601f8bb0d6 Mon Sep 17 00:00:00 2001
+From: Cathal Mullan <contact@cathal.dev>
+Date: Thu, 3 Dec 2026 00:57:26 +0000
+Subject: [PATCH] seccomp sandbox: allow MAP_NORESERVE in mmap(2)
+
+Allocators such as Jemalloc and Scudo pass MAP_NORESERVE to mmap(2),
+which fails with EINVAL during preauth.
+
+Based on a prior patch by <ajordanr@google.com>:
+https://lists.mindrot.org/pipermail/openssh-unix-dev/2023-December/041095.html
+
+Co-authored-by: Jordan R Abrahams-Whitehead <ajordanr@google.com>
+--- a/sandbox-seccomp-filter.c
++++ b/sandbox-seccomp-filter.c
+@@ -191,11 +191,14 @@
+ #endif /* __NR_futex || __NR_futex_time64 */
+ 
+ #if defined(__NR_mmap) || defined(__NR_mmap2)
+-# ifdef MAP_FIXED_NOREPLACE
+-#  define SC_MMAP_FLAGS MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED|MAP_FIXED_NOREPLACE
+-# else
+-#  define SC_MMAP_FLAGS MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED
+-# endif /* MAP_FIXED_NOREPLACE */
++# ifndef MAP_FIXED_NOREPLACE
++#  define MAP_FIXED_NOREPLACE 0
++# endif
++# ifndef MAP_NORESERVE
++#  define MAP_NORESERVE 0
++# endif
++# define SC_MMAP_FLAGS (MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED| \
++	MAP_FIXED_NOREPLACE|MAP_NORESERVE)
+ /* Use this for both __NR_mmap and __NR_mmap2 variants */
+ # define SC_MMAP(_nr) \
+ 	SC_DENY_UNLESS_ARG_MASK(_nr, 3, SC_MMAP_FLAGS, EINVAL), \

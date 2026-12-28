@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "google";
     repo = "shaderc";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-OiBv18zxeE/gqY4zOMXTsCdkAEWo9BIehdu/adw0+cE=";
   };
 
@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     python3
   ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    cctools
     darwin.autoSignDarwinBinariesHook
   ];
 
@@ -59,11 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
     glslang
   ];
 
+  strictDeps = true;
+
   postInstall = ''
     moveToOutput "lib/*.a" $static
   '';
 
-  cmakeFlags = [ "-DSHADERC_SKIP_TESTS=ON" ];
+  cmakeFlags = [ (lib.cmakeBool "SHADERC_SKIP_TESTS" true) ];
 
   nativeInstallCheckInputs = [
     versionCheckHook
@@ -76,6 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
     # The version in pc files has `.1` appended to indicate that it's not a dev version
     versionCheck = false;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Collection of tools, libraries and tests for shader compilation";

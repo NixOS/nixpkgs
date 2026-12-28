@@ -231,6 +231,8 @@ stdenv.mkDerivation (finalAttrs: {
     full = symlinkJoin {
       inherit (finalAttrs.finalPackage) name;
       paths = finalAttrs.finalPackage.all;
+      strictDeps = true;
+      __structuredAttrs = true;
     };
   };
 

@@ -38,7 +38,6 @@ buildEnv (finalAttrs: {
   ];
 
   derivationArgs = {
-    strictDeps = true;
     nativeBuildInputs = [ makeBinaryWrapper ];
   };
 

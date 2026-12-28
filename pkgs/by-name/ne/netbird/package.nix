@@ -189,9 +189,8 @@ buildGoModule (finalAttrs: {
         --replace-fail "/usr/bin/netbird-ui" "${component.binaryName}"
     '';
 
-  nativeInstallCheckInputs = lib.lists.optionals (component ? versionCheckProgramArg) [
-    versionCheckHook
-  ];
+  doInstallCheck = component ? versionCheckProgramArg;
+  nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgram = "${placeholder "out"}/bin/${component.binaryName}";
   versionCheckProgramArg = component.versionCheckProgramArg or "version";
 

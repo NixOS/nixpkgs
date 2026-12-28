@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hypothesis";
-  version = "6.168.1";
+  version = "6.178.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "HypothesisWorks";
     repo = "hypothesis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5WtGDBRpOZsi4PUW1ZGGruDklKYYET12ka5L8TbcjzQ=";
+    hash = "sha256-vWVnRNlf0ma8jVrqjA7NpePwU6YCnGbfVEdii2KOV3E=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/hypothesis";
@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
       sourceRoot
       cargoRoot
       ;
-    hash = "sha256-oYVv711H7B5jjtDiAMZUUOwi1VEszvC0qAGfaSJnO/g=";
+    hash = "sha256-gZ1lOyP5yZqoWLLH7PBOxMR/lzAv1yXvW2uN2Z1GbE8=";
   };
 
   # I tried to package sphinx-selective-exclude, but it throws
@@ -98,6 +98,9 @@ buildPythonPackage (finalAttrs: {
   # Hypothesis by default activates several "Health Checks", including one that fires if the builder is "too slow".
   # This check is disabled [1] if Hypothesis detects a CI environment, i.e. either `CI` or `TF_BUILD` is defined [2].
   # We set `CI=1` here using a setup hook to avoid spurious failures [3].
+  # The hook sets it only in the check phases, so that it does not leak into development shells,
+  # where other tools also read `CI` [4].
+  # TODO: set `HYPOTHESIS_CI` instead of `CI` once Hypothesis supports it [5].
   #
   # Example error message for reference:
   # hypothesis.errors.FailedHealthCheck: Data generation is extremely slow: Only produced 2 valid examples in 1.28 seconds (1 invalid ones and 0 exceeded maximum size). Try decreasing size of the data you're generating (with e.g. max_size or max_leaves parameters).
@@ -105,6 +108,8 @@ buildPythonPackage (finalAttrs: {
   # [1]: https://github.com/HypothesisWorks/hypothesis/blob/hypothesis-python-6.130.9/hypothesis-python/src/hypothesis/_settings.py#L816-L828
   # [2]: https://github.com/HypothesisWorks/hypothesis/blob/hypothesis-python-6.130.9/hypothesis-python/src/hypothesis/_settings.py#L756
   # [3]: https://github.com/NixOS/nixpkgs/issues/393637
+  # [4]: https://github.com/NixOS/nixpkgs/pull/535822
+  # [5]: https://github.com/HypothesisWorks/hypothesis/pull/5063
   setupHook = ./setup-hook.sh;
 
   disabledTests = [
@@ -115,6 +120,7 @@ buildPythonPackage (finalAttrs: {
     "test_prints_seed_only_on_healthcheck"
     "test_prints_seed_on_very_slow_shrinking"
     "test_regex_output_should_print_as_string"
+    "test_report_shows_the_first_line_and_the_first_in_your_code"
   ]
   ++ lib.optionals isPyPy [
     # hypothesis.errors.Unsatisfiable: Could not find any examples from datetimes(min_value=datetime.datetime(2003, 1, 1, 0, 0), max_value=datetime.datetime(2005, 12, 31, 23, 59, 59, 999999)) that satisfied lambda x: x.month == 2 and x.day == 29

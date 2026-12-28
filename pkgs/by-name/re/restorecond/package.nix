@@ -11,14 +11,14 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "restorecond";
   # Note: The version here should be kept in sync with `libselinux` and `libsepol`
-  version = "3.11";
+  version = "3.12.1";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
-    url = "${libsepol.se_url}/${finalAttrs.version}/restorecond-${finalAttrs.version}.tar.gz";
-    hash = "sha256-9AzlJG1CdGsi2+NjxDxuvSjQUbVo5MBtLewcS4qHpco=";
+    url = "${libsepol.se_url}/v${finalAttrs.version}/restorecond-${finalAttrs.version}.tar.gz";
+    hash = "sha256-/t0202f+Jrh4YpYKQOQ58NPo8So8HqJKaQM9Y2zHUcE=";
   };
 
   nativeBuildInputs = [
@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   postFixup = ''
     substituteInPlace $out/lib/systemd/*/* \
-      --replace-warn /usr/sbin $out/bin
+      --replace-fail /usr/sbin $out/bin
   '';
 
   meta = {

@@ -17,6 +17,7 @@
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
   buildPackages,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -60,10 +61,12 @@ stdenv.mkDerivation (finalAttrs: {
     glib
   ];
 
+  strictDeps = true;
+
   mesonFlags = [
-    "-Dsniffer=false"
+    (lib.mesonBool "sniffer" false)
     # This packages only has manpages for gssdp-device-sniffer, which we disabled above.
-    "-Dmanpages=false"
+    (lib.mesonBool "manpages" false)
     (lib.mesonBool "gtk_doc" withIntrospection)
     (lib.mesonBool "introspection" withIntrospection)
   ];
@@ -88,8 +91,11 @@ stdenv.mkDerivation (finalAttrs: {
 
     tests = {
       inherit gssdp-tools;
+      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "GObject-based API for handling resource discovery and announcement over SSDP";
@@ -97,5 +103,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.lgpl2Plus;
     teams = [ lib.teams.gnome ];
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "gssdp-${lib.versions.majorMinor finalAttrs.version}" ];
   };
 })

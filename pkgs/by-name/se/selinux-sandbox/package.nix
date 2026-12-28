@@ -21,12 +21,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "selinux-sandbox";
-  version = "3.11";
+  version = "3.12.1";
   inherit (policycoreutils) se_url;
 
   src = fetchurl {
-    url = "${finalAttrs.se_url}/${finalAttrs.version}/selinux-sandbox-${finalAttrs.version}.tar.gz";
-    hash = "sha256-MnxiXev62tCi1Ek6PP7ZhS9GA5AhQrLLWHV1Z/LeOt8=";
+    url = "${finalAttrs.se_url}/v${finalAttrs.version}/selinux-sandbox-${finalAttrs.version}.tar.gz";
+    hash = "sha256-PBruJ2sfYe4Jj9KnzTrAHJKep82xoV/sIbFsee7SyVw=";
   };
 
   nativeBuildInputs = [
@@ -73,7 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "#!/bin/sh" "#!${bash}/bin/sh" \
       --replace-fail "dbus-" "${dbus}/bin/dbus-" \
       --replace-fail "/usr/bin/xmodmap" "${xmodmap}/bin/xmodmap" \
-      --replace-fail "/usr/bin/shred" "${coreutils}/bin/shred" \
       --replace-fail "/usr/bin/test" "${coreutils}/bin/test"
     patchShebangs --host sandboxX.sh sandbox start sandbox.init
   '';

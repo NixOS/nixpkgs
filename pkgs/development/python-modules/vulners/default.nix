@@ -34,10 +34,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-2KIPpxRYtKHFKia91G/EIcz9/Mu08fTqM6omgyP244U=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.13.1,<0.14" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   pythonRelaxDeps = [
     "brotli"

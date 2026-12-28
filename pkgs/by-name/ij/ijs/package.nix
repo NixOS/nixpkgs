@@ -3,11 +3,15 @@
   stdenv,
   autoreconfHook,
   ghostscript,
+  testers,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ijs";
-  inherit (ghostscript) version src;
+  version = "0.35";
+
+  # ijs is distributed inside the ghostscript source tree, but has its own version.
+  inherit (ghostscript) src;
 
   postPatch = "cd ijs";
 
@@ -17,6 +21,11 @@ stdenv.mkDerivation {
 
   configureFlags = [ "--enable-shared" ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     homepage = "https://www.openprinting.org/download/ijs/";
     description = "Raster printer driver architecture";
@@ -25,5 +34,6 @@ stdenv.mkDerivation {
 
     platforms = lib.platforms.all;
     maintainers = [ ];
+    pkgConfigModules = [ "ijs" ];
   };
-}
+})

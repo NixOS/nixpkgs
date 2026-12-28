@@ -26,10 +26,7 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ uv-build ];
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.8.13,<0.12" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   nativeCheckInputs = [
     hypothesis

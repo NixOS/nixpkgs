@@ -54,10 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   mesonFlags = [
-    "-Ddocumentation=true"
-  ]
-  ++ lib.optionals (!finalAttrs.finalPackage.doCheck) [
-    "-Dtests=false"
+    (lib.mesonBool "documentation" true)
+    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
   ];
 
   buildInputs = [
@@ -76,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
     xvfb-run
   ];
+
+  strictDeps = true;
 
   # Tests had to be disabled on Darwin because test-button-content fails
   #
@@ -125,6 +125,8 @@ stdenv.mkDerivation (finalAttrs: {
       package = finalAttrs.finalPackage;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://gitlab.gnome.org/GNOME/libadwaita/-/blob/${finalAttrs.version}/NEWS";

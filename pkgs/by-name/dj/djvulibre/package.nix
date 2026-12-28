@@ -2,11 +2,14 @@
   lib,
   stdenv,
   fetchurl,
+  autoreconfHook,
   libjpeg,
   libtiff,
   librsvg,
   libiconv,
-  bash,
+  bashNonInteractive,
+  versionCheckHook,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -26,8 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
+  postPatch = ''
+    # As in https://sourceforge.net/p/djvu/djvulibre-git/ci/af7431e5b024cc24eb04f8609c271ae68542fd5e/
+    substituteInPlace configure.ac \
+      --replace-fail 'm4_define([v_mic], [29])' 'm4_define([v_mic], [30])'
+    substituteInPlace djvulibre.spec \
+      --replace-fail '%define version 3.5.29' '%define version 3.5.30'
+  '';
+
   strictDeps = true;
   nativeBuildInputs = [
+    autoreconfHook # because we modify configure.ac
     librsvg
   ];
 
@@ -35,10 +47,18 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
     libtiff
     libiconv
-    bash
+    bashNonInteractive
   ];
 
   enableParallelBuilding = true;
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  versionCheckProgram = "${placeholder "bin"}/bin/djvumake";
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Big set of CLI tools to make/modify/optimize/show/export DJVU files";
@@ -46,5 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [ Anton-Latukha ];
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "ddjvuapi" ];
   };
 })
