@@ -21,7 +21,6 @@
   # tests
   cupy,
   llvm,
-  numba-cuda,
   numpy,
   pytest-benchmark,
   pytest-env,
@@ -133,7 +132,6 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
   nativeCheckInputs = [
     cupy
     llvm # FileCheck, for the MLIR tests
-    numba-cuda
     numpy
     pytest-benchmark
     pytest-env
