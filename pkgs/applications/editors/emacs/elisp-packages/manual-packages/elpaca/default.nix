@@ -8,13 +8,13 @@
 
 melpaBuild {
   pname = "elpaca";
-  version = "0-unstable-2025-11-06";
+  version = "0.2.0-unstable-2026-12-23";
 
   src = fetchFromGitHub {
     owner = "progfolio";
     repo = "elpaca";
-    rev = "b5ef5f19ac1224853234c9acdac0ec9ea1c440a1";
-    hash = "sha256-EZ9emYTweRZzMKxZu9nbAaGgE2tInaL7KCKvJ5TaD0g=";
+    rev = "f10bd7de66941154c379b06734cc1428a38353f3";
+    hash = "sha256-oaYLENqXo6zQGSKTWkfivrbdhk7S4nKuCmRzXN3gZjc=";
   };
 
   nativeBuildInputs = [ git ];
