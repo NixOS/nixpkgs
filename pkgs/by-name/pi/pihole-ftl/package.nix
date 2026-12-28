@@ -5,7 +5,7 @@
   lib,
   libidn2,
   libunistring,
-  mbedtls_4,
+  openssl,
   ncurses,
   nettle,
   nix-update-script,
@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     gmp
     libidn2
     libunistring
-    mbedtls_4
+    openssl
     ncurses
     nettle
     readline
