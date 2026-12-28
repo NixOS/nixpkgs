@@ -109,17 +109,10 @@ let
       # networkd doesn't automatically refresh peer endpoints.
       # See: https://github.com/systemd/systemd/issues/9911
       script = ''
-        touch /etc/systemd/network/40-${name}.netdev
+        mkdir -p /run/systemd/network/40-${name}.netdev.d
+        touch /run/systemd/network/40-${name}.netdev.d/refresh.conf
         networkctl reload
       '';
-    };
-
-  # netdev config must be a real file (not a symlink to a store file)
-  # so the refresh service can 'touch' it.
-  generateRefreshNetdevMode =
-    name: interface:
-    nameValuePair "systemd/network/40-${name}.netdev" {
-      mode = "0444";
     };
 
 in
@@ -237,7 +230,6 @@ in
       networks = mapAttrs' generateNetwork cfg.interfaces;
     };
 
-    environment.etc = mapAttrs' generateRefreshNetdevMode refreshEnabledInterfaces;
     systemd.timers = mapAttrs' generateRefreshTimer refreshEnabledInterfaces;
     systemd.services = (mapAttrs' generateRefreshService refreshEnabledInterfaces) // {
       systemd-networkd.serviceConfig.LoadCredential = flatten (
