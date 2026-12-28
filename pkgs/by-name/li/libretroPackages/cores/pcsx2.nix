@@ -1,62 +1,31 @@
 {
   lib,
-  cmake,
   fetchFromGitHub,
-  libGL,
-  libGLU,
   mkLibretroCore,
-  perl,
-  pkg-config,
-  xz,
 }:
-mkLibretroCore {
+mkLibretroCore (finalAttrs: {
   core = "pcsx2";
   version = "0-unstable-2026-12-26";
 
   src = fetchFromGitHub {
     owner = "libretro";
-    repo = "ps2";
+    repo = "parallel-ps2";
     rev = "a28c11eaa79e4a25cc7d593d1af1c4c96d698007";
     hash = "sha256-LDEWove5SkgwUIjnqiwVOXI0vaAlvygorKEn9O3iQVE=";
-    fetchSubmodules = true;
   };
-
-  extraNativeBuildInputs = [
-    cmake
-    pkg-config
-  ];
-
-  extraBuildInputs = [
-    libGL
-    libGLU
-    perl
-    xz
-  ];
-
-  cmakeFlags = with lib.strings; [
-    # Workaround the following error:
-    # > CMake Error at 3rdparty/libzip/libzip/CMakeLists.txt:1 (cmake_minimum_required):
-    # > Compatibility with CMake < 3.5 has been removed from CMake.
-    #
-    # > Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
-    # > to tell CMake that the project requires at least <min> but has been updated
-    # > to work with policies introduced by <max> or earlier.
-    #
-    # > Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
-    (cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
-    # Explicitly set ARCH_FLAG to avoid -march=native
-    # https://github.com/libretro/ps2/blob/9485a53fa5aa2bff17e04518116107f81a8c82e3/cmake/BuildParameters.cmake#L106-L117
-    (cmakeFeature "ARCH_FLAG" "-msse4.1")
-  ];
 
   makefile = "Makefile";
 
-  preInstall = "cd bin";
+  makeFlags = [
+    "GIT_VERSION=${builtins.substring 0 7 finalAttrs.src.rev}"
+    # Upstream uses `uname -p`, which prints "unknown" in our builds
+    "IS_X86=1"
+  ];
 
   meta = {
-    description = "Port of PCSX2 to libretro";
-    homepage = "https://github.com/libretro/ps2";
+    description = "Port of PCSX2 to libretro (ParaLLEl PS2)";
+    homepage = "https://github.com/libretro/parallel-ps2";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.x86;
   };
-}
+})
