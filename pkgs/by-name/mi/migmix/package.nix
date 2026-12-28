@@ -2,11 +2,15 @@
   lib,
   stdenv,
   fetchzip,
+  installFonts,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "migmix";
   version = "20150712";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   srcs = [
     (fetchzip {
@@ -29,9 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontUnpack = true;
 
-  installPhase = ''
-    find $srcs -name '*.ttf' -exec install -m644 -Dt $out/share/fonts/truetype/migmix {} \;
-  '';
+  nativeBuildInputs = [ installFonts ];
 
   outputHashAlgo = "sha256";
   outputHashMode = "recursive";

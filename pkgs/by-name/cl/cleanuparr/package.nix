@@ -10,6 +10,7 @@
   dart-sass,
   makeWrapper,
   gcc,
+  nixosTests,
 }:
 buildDotnetModule (finalAttrs: {
   pname = "cleanuparr";
@@ -71,6 +72,7 @@ buildDotnetModule (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { };
+    tests = { inherit (nixosTests) cleanuparr; };
   };
 
   meta = {

@@ -31,6 +31,10 @@ buildPythonPackage (finalAttrs: {
     flit-core
   ];
 
+  pythonRelaxBuildSystem = [
+    "flit-core"
+  ];
+
   dependencies = [
     arviz-base
     arviz-plots

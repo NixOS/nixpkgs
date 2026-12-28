@@ -82,6 +82,7 @@
   ray,
   sentencepiece,
   setproctitle,
+  six,
   tiktoken,
   tokenizers,
   torch,
@@ -680,6 +681,7 @@ buildPythonPackage.override { stdenv = torch.stdenv; } (finalAttrs: {
     ray
     sentencepiece
     setproctitle
+    six
     tiktoken
     tokenizers
     torch

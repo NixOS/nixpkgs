@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ha-garmin";
-  version = "0.2.2";
+  version = "0.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cyberjunky";
     repo = "ha-garmin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IDb7bmXcMzTDKFoGjt1eFTeOjHoIRmhNOa7tewhEZXo=";
+    hash = "sha256-nvJjtrX/S74YGSW1CTb4V3Kuie2bMLp1MnXHRIEan70=";
   };
 
   build-system = [ setuptools ];

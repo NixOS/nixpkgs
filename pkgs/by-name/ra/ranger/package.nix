@@ -18,7 +18,7 @@
 }:
 
 python3Packages.buildPythonApplication {
-  pname = "ranger-fm";
+  pname = "ranger";
   version = "1.9.4-unstable-2026-11-26";
   pyproject = true;
 
@@ -45,6 +45,9 @@ python3Packages.buildPythonApplication {
     astroid
     pylint
   ];
+
+  # Upstream setup.py name is "ranger-fm", so the check will fail
+  dontCheckPythonMetadata = true;
 
   makeWrapperArgs = [
     "--prefix"

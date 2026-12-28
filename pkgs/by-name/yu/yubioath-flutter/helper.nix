@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage {
 
   sourceRoot = "${src.name}/helper";
 
-  cargoHash = "sha256-EDCidHMOwXzUv3YUZAL8gdtV3HyS9CLQzT4/D+YF2ss=";
+  cargoHash = "sha256-VeQiGySzWpW0Nh5QG4ADAKGrXcafzzFp7bFVSMBPjv8=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [

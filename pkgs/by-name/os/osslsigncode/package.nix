@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "osslsigncode";
-  version = "2.16";
+  version = "2.17";
 
   src = fetchFromGitHub {
     owner = "mtrojnar";
     repo = "osslsigncode";
     rev = finalAttrs.version;
-    sha256 = "sha256-l2cX7yQyTEcjk57g5XVxHYVoE+1MntMUyMrogJNr9BI=";
+    sha256 = "sha256-J2gyAwjC7pXHa5xhrZO0/nUIeuxfGY3RJvpbgENJNDY=";
   };
 
   nativeBuildInputs = [

@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nickel";
-  version = "1.18.0";
+  version = "1.19.0";
 
   src = fetchFromGitHub {
     owner = "nickel-lang";
     repo = "nickel";
     tag = finalAttrs.version;
-    hash = "sha256-9os/QtFNL8zobOmg5V09Op8/P43YS6qpQh1qcHqXbgE=";
+    hash = "sha256-ko3pNFuYrM2tgKq3aPiKaNiV8r8J2GWlGtYvGsFHHQ4=";
   };
 
-  cargoHash = "sha256-0zrxOPWKP0Yz0og9UZtiiyNJtB4mwIKz1fi++wwm7oE=";
+  cargoHash = "sha256-wkjcM0JJ0C/VV4NNHYWsHnWUpG8rVuq47BNly9zEBNw=";
 
   cargoBuildFlags = [
     "--package"

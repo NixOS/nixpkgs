@@ -5,6 +5,7 @@
   fetchFromGitHub,
   pkg-config,
   python3,
+
   freetype,
   glfw,
   gtk3,
@@ -14,8 +15,10 @@
   nativefiledialog-extended,
   nlohmann_json,
   plutovg,
+  sdl3,
   xvfb-run,
   zlib,
+
   python3Packages ? null,
   enableNFD ? true,
   enablePython ? false,
@@ -26,13 +29,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "feather-tk";
-  version = "0.4.0";
+  version = "0.21.0";
 
   src = fetchFromGitHub {
     owner = "grizzlypeak3d";
     repo = "feather-tk";
     tag = finalAttrs.version;
-    hash = "sha256-hcV99y14o3YFUtKDLEKaR7MxBB3pBdd3sferrYvtvYw=";
+    hash = "sha256-OwRFzfbs8pG0i0E3aAc6SddMpOUCfS9wJJE0Ilj0lD8=";
   };
 
   nativeBuildInputs = [
@@ -44,12 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     freetype
     glfw
-    lunasvg
-    plutovg
-    nlohmann_json
-    libpng
-    zlib
     libGL
+    libpng
+    lunasvg
+    nlohmann_json
+    plutovg
+    sdl3
+    zlib
   ]
   ++ lib.optionals enableNFD [
     nativefiledialog-extended
@@ -91,7 +95,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Lightweight toolkit for building cross-platform applications";
     homepage = "https://github.com/grizzlypeak3d/feather-tk";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ liberodark ];
+    maintainers = with lib.maintainers; [
+      liberodark
+      vuimuich
+    ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     badPlatforms = [
       # Broken on darwin with latest SDK, see https://github.com/grizzlypeak3d/feather-tk/issues/1

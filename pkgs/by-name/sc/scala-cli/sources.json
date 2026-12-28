@@ -1,18 +1,18 @@
 {
   "repo": "VirtusLab/scala-cli",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "assets": {
     "aarch64-darwin": {
       "asset": "scala-cli-aarch64-apple-darwin.gz",
-      "hash": "sha256-mStmpuM/ZJ94yei3Ji9h+VHlsF/y+OcE2Rgpt56AFxw="
+      "hash": "sha256-Zxna9cwT0V62Ho/88CTiFhjxhCiilNb6M+AWH01+s0I="
     },
     "aarch64-linux": {
       "asset": "scala-cli-aarch64-pc-linux.gz",
-      "hash": "sha256-3aioonfiAs6npE0LuycsC/Z2GclOHJgzWenyROoNnhU="
+      "hash": "sha256-7h3Ac32xHOVU09QJhIFh3B+SNOazQN0+0RX6Kqoj+mw="
     },
     "x86_64-linux": {
       "asset": "scala-cli-x86_64-pc-linux.gz",
-      "hash": "sha256-oavEFkVDk3ueuYtkCYPU0whK7pif+gMoapJrGi/hQlQ="
+      "hash": "sha256-hR8zfmQWj8uITXR+xE1FztZrRCbOKwoblckgEY4ZfSk="
     }
   }
 }

@@ -4554,8 +4554,6 @@ self: super: with self; {
 
   discid = callPackage ../development/python-modules/discid { };
 
-  discogs-client = callPackage ../development/python-modules/discogs-client { };
-
   discord-webhook = callPackage ../development/python-modules/discord-webhook { };
 
   discordpy = callPackage ../development/python-modules/discordpy { };
@@ -17804,6 +17802,8 @@ self: super: with self; {
   python-zunclient = callPackage ../development/python-modules/python-zunclient { };
 
   python3-application = callPackage ../development/python-modules/python3-application { };
+
+  python3-discogs-client = callPackage ../development/python-modules/python3-discogs-client { };
 
   python3-eventlib = callPackage ../development/python-modules/python3-eventlib { };
 
