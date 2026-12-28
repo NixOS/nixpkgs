@@ -33,7 +33,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fluidsynth";
-  version = "2.6.3";
+  version = "2.6.4";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "FluidSynth";
     repo = "fluidsynth";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-k2KY7BWOX4b1agVfINmbbj5ENnH+KJ1U/gN8kYYPX5U=";
+    hash = "sha256-a9nWKUNjiODvzNpJEhz8isZSZcaCItJq/luj9CcjEso=";
     fetchSubmodules = true;
     postFetch = "rm -rf $out/test/manual"; # ~450 MB of manual test data
   };
