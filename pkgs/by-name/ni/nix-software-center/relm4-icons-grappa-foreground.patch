@@ -1,0 +1,159 @@
+--- a/icons/icon-development-kit/code-symbolic.svg
++++ b/icons/icon-development-kit/code-symbolic.svg
+@@ -15,5 +15,6 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+ </svg>
+\ No newline at end of file
+--- a/icons/icon-development-kit/external-link-symbolic.svg
++++ b/icons/icon-development-kit/external-link-symbolic.svg
+@@ -15,5 +15,6 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+ </svg>
+\ No newline at end of file
+--- a/icons/icon-development-kit/forbidden-symbolic.svg
++++ b/icons/icon-development-kit/forbidden-symbolic.svg
+@@ -9,5 +9,6 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+ </svg>
+\ No newline at end of file
+--- a/icons/icon-development-kit/issue-symbolic.svg
++++ b/icons/icon-development-kit/issue-symbolic.svg
+@@ -15,5 +15,6 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+ </svg>
+\ No newline at end of file
+--- a/icons/icon-development-kit/mail-send-symbolic.svg
++++ b/icons/icon-development-kit/mail-send-symbolic.svg
+@@ -15,7 +15,8 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+   <path d='M 5 4 L 8 1 L 11 4 M 8 7 L 8 1'
+         id='path2'
+         stroke-width='2'
+@@ -23,5 +24,6 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+ </svg>
+\ No newline at end of file
+--- a/icons/icon-development-kit/network-server-symbolic.svg
++++ b/icons/icon-development-kit/network-server-symbolic.svg
+@@ -9,7 +9,8 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+   <path d='M 6 14 L 3 14'
+         id='path1'
+         stroke-width='2'
+@@ -17,7 +18,8 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+   <path d='M 7.99609423 12 L 7.99609423 10'
+         id='path2'
+         stroke-width='2'
+@@ -25,7 +27,8 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+   <path d='M 6.51191902 14 C 6.51191902 14.8218431, 7.1781559 15.488081, 8 15.488081 C 8.82184315 15.488081, 9.48808193 14.8218431, 9.48808193 14 C 9.48808193 13.1781569, 8.82184315 12.51192, 8 12.51192 C 7.1781559 12.51192, 6.51191902 13.1781569, 6.51191902 14 Z'
+         id='path3'
+         stroke-width='1'
+@@ -43,7 +46,8 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+   <path d='M 8 5 L 8.07653904 5 M 5 5 L 5.07653904 5'
+         id='path5'
+         stroke-width='2'
+@@ -51,5 +55,6 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+ </svg>
+\ No newline at end of file
+--- a/icons/icon-development-kit/people-symbolic.svg
++++ b/icons/icon-development-kit/people-symbolic.svg
+@@ -15,5 +15,6 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+ </svg>
+\ No newline at end of file
+--- a/icons/icon-development-kit/sad-computer-symbolic.svg
++++ b/icons/icon-development-kit/sad-computer-symbolic.svg
+@@ -25,5 +25,6 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+ </svg>
+\ No newline at end of file
+--- a/icons/icon-development-kit/video-camera-symbolic.svg
++++ b/icons/icon-development-kit/video-camera-symbolic.svg
+@@ -15,7 +15,8 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+   <path d='M 5 8.46093845 L 1 5 L 1 12 Z'
+         id='path1'
+         stroke-width='2'
+@@ -23,5 +24,6 @@
+         stroke-linejoin='round'
+         stroke='rgb(0,0,0)'
+         fill='none'
+-        class='foreground-stroke transparent-fill'/>
++        class='foreground-stroke transparent-fill'
++        gpa:stroke='foreground'/>
+ </svg>
+\ No newline at end of file

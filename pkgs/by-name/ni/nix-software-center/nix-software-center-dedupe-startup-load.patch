@@ -1,0 +1,21 @@
+--- a/src/ui/window.rs
++++ b/src/ui/window.rs
+@@ -1416,14 +1416,16 @@
+                 let selfonline = self.online;
+                 let senderclone = sender.clone();
+                 let loaded = self.loaded;
++                let busy = self.busy;
+
+                 sender.oneshot_command(async move {
+                     info!("AppMsg::CheckNetwork");
+                     let online = check_online().await;
+                     *ONLINE_STATE.write() = online;
+-                    if !loaded {
++                    // Avoid starting a second load while the initial cache load is in progress.
++                    if !loaded && !busy {
+                         senderclone.input(AppMsg::TryLoad);
+-                    } else if online && !selfonline {
++                    } else if loaded && online && !selfonline {
+                         senderclone.input(AppMsg::UpdateDB);
+                     }
+                     AppAsyncMsg::SetNetwork(online)

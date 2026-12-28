@@ -1,0 +1,184 @@
+--- a/src/cache/channel.rs
++++ b/src/cache/channel.rs
+@@ -52,7 +52,7 @@
+             relver, nixosversion
+         );
+         // Download file with reqwest
+-        let client = reqwest::Client::builder().brotli(true).build()?;
++        let client = reqwest::Client::builder().brotli(true).user_agent("nix-software-center/0.5.1").build()?;
+         let resp = client.get(url).send().await;
+         let resp = if let Ok(r) = resp {
+             r
+@@ -80,7 +80,7 @@
+             relver, rev
+         );
+         println!("{}", url);
+-        let resp = reqwest::get(&url).await?;
++        let resp = reqwest::Client::new().get(&url).header("User-Agent", "nix-software-center/0.5.1").send().await?;
+         if resp.status().is_success() {
+             let r = resp.bytes().await?;
+             println!("Downloaded");
+@@ -96,7 +96,7 @@
+                 rev
+             );
+             println!("{}", url);
+-            let resp = reqwest::get(&url).await?;
++            let resp = reqwest::Client::new().get(&url).header("User-Agent", "nix-software-center/0.5.1").send().await?;
+             if resp.status().is_success() {
+                 let r = resp.bytes().await?;
+                 println!("Downloaded");
+--- a/src/cache/flakes.rs
++++ b/src/cache/flakes.rs
+@@ -55,7 +55,7 @@
+         ver_string.trim(),
+     );
+     // println!("{}", url);
+-    let mut resp = reqwest::get(&url).await?;
++    let mut resp = reqwest::Client::new().get(&url).header("User-Agent", "nix-software-center/0.5.1").send().await?;
+     let mut pkgsout: Vec<u8> = Vec::new();
+
+     if resp.status().is_success() {
+@@ -74,7 +74,7 @@
+     } else {
+         url = "https://git.oss.uzinfocom.uz/xinux/database/raw/branch/main/nixos-unstable/nixpkgs.db.br".to_string();
+         debug!("{}", url);
+-        resp = reqwest::get(url).await?;
++        resp = reqwest::Client::new().get(url).header("User-Agent", "nix-software-center/0.5.1").send().await?;
+         debug!("response getting latest unstable pkgs: {:?}", resp.status());
+         if resp.status().is_success() {
+             let r = resp.bytes().await?;
+--- a/src/cache/nixos.rs
++++ b/src/cache/nixos.rs
+@@ -45,7 +45,7 @@
+         ver_string.trim(),
+     );
+     // println!("{}", url);
+-    let mut resp = reqwest::get(&url).await?;
++    let mut resp = reqwest::Client::new().get(&url).header("User-Agent", "nix-software-center/0.5.1").send().await?;
+     let mut pkgsout: Vec<u8> = Vec::new();
+
+     if resp.status().is_success() {
+@@ -64,7 +64,7 @@
+     } else {
+         url = "https://git.oss.uzinfocom.uz/xinux/database/raw/branch/main/nixos-unstable/nixpkgs.db.br".to_string();
+         debug!("{}", url);
+-        resp = reqwest::get(url).await?;
++        resp = reqwest::Client::new().get(url).header("User-Agent", "nix-software-center/0.5.1").send().await?;
+         debug!("response getting latest unstable pkgs: {:?}", resp.status());
+         if resp.status().is_success() {
+             let r = resp.bytes().await?;
+@@ -100,7 +100,7 @@
+
+     let verurl = format!("https://channels.nixos.org/nixos-{}", version);
+     debug!("Checking NixOS version");
+-    let resp = reqwest::blocking::get(&verurl)?;
++    let resp = reqwest::blocking::Client::new().get(&verurl).header("User-Agent", "nix-software-center/0.5.1").send()?;
+     let latestnixosver = if resp.status().is_success() {
+         resp.url()
+             .path_segments()
+@@ -109,7 +109,7 @@
+             .context("Last element not found")?
+             .to_string()
+     } else {
+-        let resp = reqwest::blocking::get("https://channels.nixos.org/nixos-unstable")?;
++        let resp = reqwest::blocking::Client::new().get("https://channels.nixos.org/nixos-unstable").header("User-Agent", "nix-software-center/0.5.1").send()?;
+         if resp.status().is_success() {
+             version = "unstable";
+             resp.url()
+@@ -130,7 +130,7 @@
+     );
+
+     // Download file with reqwest blocking
+-    let client = reqwest::blocking::Client::builder().brotli(true).build()?;
++    let client = reqwest::blocking::Client::builder().brotli(true).user_agent("nix-software-center/0.5.1").build()?;
+     let mut resp = client.get(url).send()?;
+     if resp.status().is_success() {
+         let mut out = File::create(format!("{}/nixosoptions.json", &*CACHEDIR))?;
+--- a/src/cache/nonnixos.rs
++++ b/src/cache/nonnixos.rs
+@@ -19,7 +19,7 @@
+         "https://git.oss.uzinfocom.uz/xinux/database/raw/branch/main/nixos-unstable/nixpkgs.ver",
+     );
+     debug!("Checking nixpkgs version");
+-    let resp = reqwest::get(&verurl).await;
++    let resp = reqwest::Client::new().get(&verurl).header("User-Agent", "nix-software-center/0.5.1").send().await;
+     let resp = if let Ok(r) = resp {
+         r
+     } else {
+@@ -57,7 +57,7 @@
+         "https://git.oss.uzinfocom.uz/xinux/database/raw/branch/main/nixos-unstable/nixpkgs.db.br",
+     );
+     debug!("Downloading nix-data database");
+-    let client = reqwest::Client::builder().brotli(true).build()?;
++    let client = reqwest::Client::builder().brotli(true).user_agent("nix-software-center/0.5.1").build()?;
+     let resp = client.get(url).send().await?;
+     if resp.status().is_success() {
+         debug!("Writing nix-data database");
+--- a/src/cache/profile.rs
++++ b/src/cache/profile.rs
+@@ -156,7 +156,7 @@
+         ver_string.trim(),
+     );
+     // println!("{}", url);
+-    let mut resp = reqwest::get(&url).await?;
++    let mut resp = reqwest::Client::new().get(&url).header("User-Agent", "nix-software-center/0.5.1").send().await?;
+     let mut pkgsout: Vec<u8> = Vec::new();
+
+     if resp.status().is_success() {
+@@ -175,7 +175,7 @@
+     } else {
+         url = "https://git.oss.uzinfocom.uz/xinux/database/raw/branch/main/nixos-unstable/nixpkgs.db.br".to_string();
+         debug!("{}", url);
+-        resp = reqwest::get(url).await?;
++        resp = reqwest::Client::new().get(url).header("User-Agent", "nix-software-center/0.5.1").send().await?;
+         debug!(
+             "response getting latest nixpkgs-unstable pkgs: {:?}",
+             resp.status()
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -33,7 +33,7 @@
+
+     let resp = client
+         .get(url)
+-        .header("User-Agent", "rust-reqwest")
++        .header("User-Agent", "nix-software-center/0.5.1")
+         .send()
+         .await?;
+
+@@ -62,7 +62,7 @@
+     // Try release channel first
+     let primary = client
+         .get(url)
+-        .header("User-Agent", "rust-reqwest")
++        .header("User-Agent", "nix-software-center/0.5.1")
+         .send()
+         .await;
+
+@@ -78,7 +78,7 @@
+     // Fallback: nixos-unstable
+     let fallback = client
+         .get(url_unstable)
+-        .header("User-Agent", "rust-reqwest")
++        .header("User-Agent", "nix-software-center/0.5.1")
+         .send()
+         .await?;
+
+--- a/src/utils.rs
++++ b/src/utils.rs
+@@ -79,7 +79,7 @@
+
+     let primary = client
+         .get(url)
+-        .header("User-Agent", "rust-reqwest")
++        .header("User-Agent", "nix-software-center/0.5.1")
+         .send()
+         .await;
+
+@@ -95,7 +95,7 @@
+     // Fallback: nixos-unstable
+     let fallback = client
+         .get(url_unstable)
+-        .header("User-Agent", "rust-reqwest")
++        .header("User-Agent", "nix-software-center/0.5.1")
+         .send()
+         .await?;

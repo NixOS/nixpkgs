@@ -84,6 +84,21 @@ stdenv.mkDerivation (finalAttrs: {
     # appstream 1.2 uses --no-net rather than the upstream --nonet spelling.
     substituteInPlace data/meson.build \
       --replace-fail "--nonet" "--no-net"
+
+    # Avoid starting a second package database download while the initial
+    # cache load is still in progress.
+    patch -p1 < ${./nix-software-center-dedupe-startup-load.patch}
+
+    # Send a User-Agent when fetching the package database, as the upstream
+    # server is behind Anubis and serves an HTML challenge without one.
+    patch -p1 -d "$cargoDepsCopy"/source-registry-0/nix-data-xinux-* \
+      < ${./nix-data-xinux-user-agent.patch}
+
+    # GTK 4.24's Grappa SVG renderer only recolors paths with explicit
+    # gpa:fill/gpa:stroke attributes, while these icons only carry symbolic
+    # CSS classes. Add the missing foreground stroke attribute.
+    patch -p1 -d "$cargoDepsCopy"/source-registry-0/relm4-icons-build-* \
+      < ${./relm4-icons-grappa-foreground.patch}
   '';
 
   preFixup = ''
