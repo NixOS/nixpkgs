@@ -30878,10 +30878,10 @@ with self;
 
   SerealDecoder = buildPerlPackage {
     pname = "Sereal-Decoder";
-    version = "5.006";
+    version = "5.012";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Decoder-5.006.tar.gz";
-      hash = "sha256-eZGFXpGBo3nJsBIv6PwvaONEnJFhaow1eSbxFh9oR2g=";
+      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Decoder-5.012.tar.gz";
+      hash = "sha256-ZvKBOvCSqQ/PjFvwHbyLHwB8Gx+UPLTvANGEF6KWpxk=";
     };
     buildInputs = [
       TestDeep
@@ -30889,7 +30889,7 @@ with self;
       TestLongString
       TestWarn
     ];
-    preBuild = "ls";
+    makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
     meta = {
       description = "Fast, compact, powerful binary deserialization";
       homepage = "https://github.com/Sereal/Sereal";
@@ -30903,18 +30903,19 @@ with self;
 
   SerealEncoder = buildPerlPackage {
     pname = "Sereal-Encoder";
-    version = "5.006";
+    version = "5.012";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Encoder-5.006.tar.gz";
-      hash = "sha256-kLQsyHdZgq4MdJno9ZLOeu+ug0M1g+EKWtVxKBHRcK0=";
+      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Encoder-5.012.tar.gz";
+      hash = "sha256-UEIui5SgCyCsVY6jrSWU/nn6doGUtf43EM5UHYNBr7k=";
     };
     buildInputs = [
-      SerealDecoder
       TestDeep
       TestDifferences
       TestLongString
       TestWarn
     ];
+    propagatedBuildInputs = [ SerealDecoder ];
+    makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
     meta = {
       description = "Fast, compact, powerful binary serialization";
       homepage = "https://github.com/Sereal/Sereal";
@@ -30928,13 +30929,14 @@ with self;
 
   Sereal = buildPerlPackage {
     pname = "Sereal";
-    version = "5.006";
+    version = "5.012";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-5.006.tar.gz";
-      hash = "sha256-uwXnY+1ry+pEx5IX/vCy05GKwVRxlHIwOMbER+5vWd4=";
+      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-5.012.tar.gz";
+      hash = "sha256-E7AS1oB7Y3llQFADcJb5/EmzES3x1fzg3ydHTh/0TVU=";
     };
     buildInputs = [
       TestDeep
+      TestDifferences
       TestLongString
       TestWarn
     ];
