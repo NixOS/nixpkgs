@@ -4,7 +4,7 @@
   fetchzip,
   bashNonInteractive,
   pkg-config,
-  libressl,
+  libretls,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     bashNonInteractive # Shebang of git-notemap
-    libressl
+    libretls
   ];
 
   meta = {
