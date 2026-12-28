@@ -13,7 +13,25 @@ let
 
   format = pkgs.formats.ini { };
 
-  ukiSettings = lib.filterAttrsRecursive (_: v: v != null) cfg.settings;
+  dtAuto = config.hardware.deviceTree;
+  dtAutoEnabled = dtAuto.enable && dtAuto.autoSelect.enable && dtAuto.name == null;
+
+  ukiSettings = lib.filterAttrsRecursive (_: v: v != null) (
+    lib.recursiveUpdate cfg.settings (
+      lib.optionalAttrs dtAutoEnabled {
+        UKI = {
+          DeviceTreeAuto = "@deviceTreeAuto@";
+          HWIDs = config.system.build.deviceTreeAuto.hwidDatabase;
+        };
+      }
+    )
+  );
+
+  baseConfigFile = format.generate "ukify.conf" ukiSettings;
+  autoConfigFile = pkgs.runCommand "ukify-auto.conf" { } ''
+    substitute ${baseConfigFile} $out --subst-var-by deviceTreeAuto \
+      "$(paste -sd ' ' ${config.system.build.deviceTreeAuto.selectedDTBPaths})"
+  '';
 in
 
 {
@@ -96,7 +114,9 @@ in
           };
     };
 
-    boot.uki.configFile = lib.mkOptionDefault (format.generate "ukify.conf" ukiSettings);
+    boot.uki.configFile = lib.mkOptionDefault (
+      if dtAutoEnabled then autoConfigFile else baseConfigFile
+    );
 
     system.boot.loader.ukiFile =
       let
@@ -107,12 +127,41 @@ in
       in
       name + versionInfix + triesInfix + ".efi";
 
-    system.build.uki = pkgs.runCommand config.system.boot.loader.ukiFile { } ''
-      mkdir -p $out
-      ${pkgs.buildPackages.systemdUkify}/lib/systemd/ukify build \
-        --config=${cfg.configFile} \
-        --output="$out/${config.system.boot.loader.ukiFile}"
-    '';
+    system.build = {
+      uki = pkgs.runCommand config.system.boot.loader.ukiFile { } ''
+        mkdir -p $out
+        ${pkgs.buildPackages.systemdUkify}/lib/systemd/ukify build \
+          --config=${cfg.configFile} \
+          --output="$out/${config.system.boot.loader.ukiFile}"
+      '';
+    }
+    // lib.optionalAttrs dtAutoEnabled {
+      deviceTreeAutoKernel = pkgs.runCommand "device-tree-auto-kernel" { } ''
+        mkdir -p $out
+        args=(
+          build
+          --linux=${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}
+          --stub=${config.systemd.package}/lib/systemd/boot/efi/linux${efiArch}.efi.stub
+          --efi-arch=${efiArch}
+          --os-release=
+          --output=$out/${config.system.boot.loader.kernelFile}
+        )
+        while IFS= read -r dtb; do
+          args+=(--devicetree-auto="$dtb")
+        done < ${config.system.build.deviceTreeAuto.selectedDTBPaths}
+        ${
+          if config.system.build.deviceTreeAuto.hwidDatabase != null then
+            ''
+              args+=(--hwids=${config.system.build.deviceTreeAuto.hwidDatabase})
+            ''
+          else
+            ''
+              args+=(--hwids=)
+            ''
+        }
+        ${pkgs.buildPackages.systemdUkify}/lib/systemd/ukify "''${args[@]}"
+      '';
+    };
   };
 
   meta.maintainers = with lib.maintainers; [ nikstur ];

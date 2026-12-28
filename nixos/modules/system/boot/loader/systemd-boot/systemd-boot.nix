@@ -12,6 +12,9 @@ let
 
   efi = config.boot.loader.efi;
 
+  dtAuto = config.hardware.deviceTree;
+  dtAutoEnabled = dtAuto.enable && dtAuto.autoSelect.enable && dtAuto.name == null;
+
   # We check the source code in a derivation that does not depend on the
   # system configuration so that most users don't have to redo the check and require
   # the necessary dependencies.
@@ -647,6 +650,7 @@ in
     boot.bootspec.extensions."org.nixos.systemd-boot" = {
       inherit (config.boot.loader.systemd-boot) sortKey;
       devicetree = lib.mkIf cfg.installDeviceTree "${config.hardware.deviceTree.package}/${config.hardware.deviceTree.name}";
+      efiKernel = lib.mkIf dtAutoEnabled "${config.system.build.deviceTreeAutoKernel}/${config.system.boot.loader.kernelFile}";
     };
 
     system = {

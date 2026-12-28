@@ -54,6 +54,7 @@ class BootSpec:
     specialisations: dict[str, "BootSpec"]
     sortKey: str  # noqa: N815
     devicetree: Path | None = None  # noqa: N815
+    efiKernel: Path | None = None  # noqa: N815
     initrdSecrets: str | None = None  # noqa: N815
 
 
@@ -350,6 +351,7 @@ def bootspec_from_json(bootspec_json: dict[str, Any]) -> BootSpec:
     systemdBootExtension = bootspec_json.get("org.nixos.systemd-boot", {})
     sortKey = systemdBootExtension.get("sortKey", "nixos")
     devicetree = systemdBootExtension.get("devicetree")
+    efiKernel = systemdBootExtension.get("efiKernel")
 
     extraInitrdExtension = bootspec_json.get("org.nixos.extra-initrd.v1", {})
     extraInitrdPaths = list(
@@ -358,6 +360,8 @@ def bootspec_from_json(bootspec_json: dict[str, Any]) -> BootSpec:
 
     if devicetree:
         devicetree = Path(devicetree)
+    if efiKernel:
+        efiKernel = Path(efiKernel)
 
     main_json = bootspec_json["org.nixos.bootspec.v1"]
     for attr in ("kernel", "initrd", "toplevel"):
@@ -368,6 +372,7 @@ def bootspec_from_json(bootspec_json: dict[str, Any]) -> BootSpec:
         specialisations=specialisations,
         sortKey=sortKey,
         devicetree=devicetree,
+        efiKernel=efiKernel,
         extraInitrdPaths=extraInitrdPaths,
     )
 
@@ -391,7 +396,8 @@ def boot_file(
 ) -> tuple[BootFileList, str]:
     if specialisation:
         bootspec = bootspec.specialisations[specialisation]
-    kernel = BootFile.from_source(bootspec.kernel)
+    kernel_source = bootspec.efiKernel if bootspec.efiKernel is not None else bootspec.kernel
+    kernel = BootFile.from_source(kernel_source)
     initrd = BootFile.from_initrd(
         generation,
         bootspec.initrd,

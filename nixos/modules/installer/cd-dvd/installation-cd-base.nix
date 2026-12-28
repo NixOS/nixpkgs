@@ -17,6 +17,7 @@
   ];
 
   hardware.enableAllHardware = true;
+  hardware.deviceTree.autoSelect.enable = lib.mkDefault pkgs.stdenv.hostPlatform.isAarch64;
 
   # Adds terminus_font for people with HiDPI displays
   console.packages = options.console.packages.default ++ [ pkgs.terminus_font ];
