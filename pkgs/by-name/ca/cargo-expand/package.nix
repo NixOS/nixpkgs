@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-expand";
-  version = "1.0.130";
+  version = "1.0.132";
 
   src = fetchFromGitHub {
     owner = "dtolnay";
     repo = "cargo-expand";
     tag = finalAttrs.version;
-    hash = "sha256-ILe+EWXkA7+4bTclpPCqGYLEYw4BNgGnU4iRU/94SE0=";
+    hash = "sha256-IOAOixwJMkbmKJib6x8mls/Vak+MVKvkmuESPmhY0ek=";
   };
 
-  cargoHash = "sha256-6iIG2Hl1+v8OfBdjjWibCE+HENe5b0ewNhJOQenOGdg=";
+  cargoHash = "sha256-lJxf9rXEjRNSe6+eEBv/lmsbgBImMC6xmRK3ZqEsIeA=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
