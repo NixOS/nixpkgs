@@ -146,6 +146,8 @@ lib.makeScope newScope (self: {
 
   o2em = self.callPackage ./cores/o2em.nix { };
 
+  openlara = self.callPackage ./cores/openlara.nix { };
+
   opera = self.callPackage ./cores/opera.nix { };
 
   parallel-n64 = self.callPackage ./cores/parallel-n64.nix { };
