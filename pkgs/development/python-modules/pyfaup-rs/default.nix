@@ -8,19 +8,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyfaup-rs";
-  version = "0.4.33";
+  version = "0.4.37";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ail-project";
     repo = "faup-rs";
     tag = "pyfaup-rs-v${finalAttrs.version}";
-    hash = "sha256-w/HDAtWhjDadr4SUIizkLy2TG8kxvEnAxVEjYTZ5wRk=";
+    hash = "sha256-Xm02r34MOb/ghWiCiZrUCAHVrfTr/tHsL4lSpHmBOWs=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-fKYFvsHSLcfHi54pjtTjd0Tybq9iXrzJkczIRW2vCt4=";
+    hash = "sha256-SSti0SBhV7e8aW+Xs6BUjjzRGjmU5mOWdJENSRHOTj4=";
   };
 
   buildAndTestSubdir = "python";
