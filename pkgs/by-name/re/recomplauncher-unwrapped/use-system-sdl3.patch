@@ -1,8 +1,8 @@
 diff --git a/src-tauri/Cargo.lock b/src-tauri/Cargo.lock
-index 7ed81d7..10d8add 100644
+index 1969a87..a7e7eff 100644
 --- a/src-tauri/Cargo.lock
 +++ b/src-tauri/Cargo.lock
-@@ -4992,12 +4992,6 @@ dependencies = [
+@@ -4994,12 +4994,6 @@ dependencies = [
   "windows-sys 0.52.0",
  ]
  
@@ -15,21 +15,21 @@ index 7ed81d7..10d8add 100644
  [[package]]
  name = "rust-ini"
  version = "0.21.3"
-@@ -5176,22 +5170,13 @@ version = "1.2.0"
+@@ -5178,22 +5172,13 @@ version = "1.2.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
  checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
  
 -[[package]]
 -name = "sdl3-src"
--version = "3.4.18"
+-version = "3.4.22"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "400d0fb006a4485fde477cfc56a250c99d7bfb183fefd145c15fe7607db7fc49"
+-checksum = "2cbd7913d7516da9b6b06701ef3b0b6f0aaba998d3ab8845c87cddd649ba30bd"
 -
  [[package]]
  name = "sdl3-sys"
- version = "0.7.2+SDL-3.4.18"
+ version = "0.7.4+SDL-3.4.22"
  source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "82b6a7f3cad40c5b318b3539bb4624389f4a03504cd5f4c65030787b962505ac"
+ checksum = "bc59faf6b7d40cad5afe0c52d75a5d0b32dd147fa1dede33dc938fa34c892aec"
  dependencies = [
 - "cc",
 - "cmake",
@@ -40,15 +40,15 @@ index 7ed81d7..10d8add 100644
  
  [[package]]
 diff --git a/src-tauri/Cargo.toml b/src-tauri/Cargo.toml
-index 3baf56e..84015b8 100644
+index 65752cd..af001a5 100644
 --- a/src-tauri/Cargo.toml
 +++ b/src-tauri/Cargo.toml
-@@ -75,7 +75,7 @@ discord-rich-presence = "1"
+@@ -78,7 +78,7 @@ discord-rich-presence = "1"
  arboard = { version = "3", default-features = false, features = ["image-data"] }
  # Controllers. SDL 3 is built from source and linked in, with only its joystick and HIDAPI parts:
  # no SDL library to ship, and nothing needed on the player's system.
--sdl3-sys = { version = "=0.7.2", default-features = false, features = ["build-from-source-static", "no-default-subsystems", "sdl-joystick", "sdl-hidapi", "sdl-unix-console-build"] }
-+sdl3-sys = { version = "=0.7.2", default-features = false, features = ["use-pkg-config"] }
+-sdl3-sys = { version = "=0.7.4", default-features = false, features = ["build-from-source-static", "no-default-subsystems", "sdl-joystick", "sdl-hidapi", "sdl-unix-console-build"] }
++sdl3-sys = { version = "=0.7.4", default-features = false, features = ["use-pkg-config"] }
  
  [dev-dependencies]
  # DwarFS AppImages for appimage.rs's tests (never part of the launcher itself).

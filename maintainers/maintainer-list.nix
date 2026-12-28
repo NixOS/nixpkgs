@@ -20378,6 +20378,11 @@
     githubId = 64710;
     name = "Matthew O'Gorman";
   };
+  mohaids = {
+    name = "siddiq";
+    github = "mohaids";
+    githubId = 143737097;
+  };
   mohe2015 = {
     name = "Moritz Hedtke";
     email = "Moritz.Hedtke@t-online.de";
@@ -30427,6 +30432,12 @@
     github = "tholoo";
     githubId = 42005990;
     name = "Ali Mohammadzadeh";
+  };
+  thomas-zahner = {
+    email = "thomas.zahner@protonmail.ch";
+    github = "thomas-zahner";
+    githubId = 26435820;
+    name = "Thomas Zahner";
   };
   thomasdesr = {
     email = "git@hive.pw";

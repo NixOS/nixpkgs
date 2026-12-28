@@ -4,7 +4,7 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11_27_0,
+  pnpm_11,
   nodejs-slim,
   nix-update-script,
   makeBinaryWrapper,
@@ -12,17 +12,17 @@
   vue-language-server,
 }:
 let
-  pnpm = pnpm_11_27_0;
+  pnpm = pnpm_11;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vue-language-server";
-  version = "3.4.3";
+  version = "3.4.4";
 
   src = fetchFromGitHub {
     owner = "vuejs";
     repo = "language-tools";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Tg090DbtSwQtgpMdI8zeeLZSWy9lVuLp8X4Hs0qs+WU=";
+    hash = "sha256-6B85Z10sqq7cdFg3WObweolqvWD9WRx9sI92tGXKJ/I=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-53ZjsMHpBgpDYPNYI7bM/AdLaOKGoZym8AZXOEbMsfI=";
+    hash = "sha256-Yvgu0VuZLx5jgG6DgFwPMmki2MjlWHTS5I+XFkiceVM=";
   };
 
   nativeBuildInputs = [
@@ -50,11 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   preInstall = ''
-    # the mv commands are workaround for https://github.com/pnpm/pnpm/issues/8307
-    mv packages packages.dontpruneme
     CI=true pnpm prune --prod
-    find packages.dontpruneme/**/node_modules -xtype l -delete
-    mv packages.dontpruneme packages
 
     find -type f \( -name "*.ts" ! -name "*.d.ts" -o -name "*.map" \) -exec rm -rf {} +
 

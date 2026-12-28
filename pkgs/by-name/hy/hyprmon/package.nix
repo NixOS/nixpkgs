@@ -5,16 +5,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "hyprmon";
-  version = "0.0.17";
+  version = "0.0.18";
 
   src = fetchFromGitHub {
     owner = "erans";
     repo = "hyprmon";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-1rtmToVveAkNRqPR1gDCYIOS+nM9Ag+3T5QYJmdtbEg=";
+    hash = "sha256-9s0NVJBXLgIKbJU2CLAslnt45VYL8wP/nAjGhs91pCM=";
   };
 
-  vendorHash = "sha256-U2fw/1tnRwmd9qzEcrMduZbbNU67NbDhG2Id5IHj5js=";
+  vendorHash = "sha256-CwFkibfu52LUaGRCloyHFADSOxiISDTjpaYegkdwsm0=";
 
   meta = {
     description = "TUI monitor configuration tool for Hyprland with visual layout, drag-and-drop, and profile management";

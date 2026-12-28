@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pylamarzocco";
-  version = "2.6.1";
+  version = "2.6.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zweckj";
     repo = "pylamarzocco";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JgCH16mMpKlvjrHka2RQRMQcLBeauRTTyoKMUIp+ipU=";
+    hash = "sha256-TbbHAMPGZMVav+D0wktQ1yFQ+IFN9/tTE7j3TzvoECA=";
   };
 
   build-system = [ setuptools ];

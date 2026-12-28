@@ -28,6 +28,7 @@
   withWayland ? !stdenv.hostPlatform.isDarwin,
   wayland,
   testers,
+  writableTmpDirAsHomeHook,
   rio,
 }:
 let
@@ -52,16 +53,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rio";
-  version = "0.5.32";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "raphamorim";
     repo = "rio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-E6GlbcvPyGV6M3J081TVb7yUBXkKK96maYDHiuBQl4M=";
+    hash = "sha256-y6mnqus/bPNASg1fm+xqIOyevvWEMIz70pq5kt3jw/w=";
   };
 
-  cargoHash = "sha256-fwiQJKHJJ4JHcWmXFgq5yFUoXmqjQGqxLZaM1eAw92A=";
+  cargoHash = "sha256-XDIWB8/B1+7cRJU1MCiNkDvsVSoFIkxo24umUwZapes=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook
@@ -103,14 +104,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "rioterm"
   ];
 
-  checkFlags = [
-    # These build "dead" contexts, which carry the placeholder shell PID 1.
-    # Dropping one sends SIGHUP to that PID, and the builder is PID 1 inside the
-    # sandbox, so the tests kill the build. Workaround until
-    # https://github.com/raphamorim/rio/pull/1812 is merged.
-    "--skip=context::test::"
-    "--skip=context::title::test::test_update_title"
-  ];
+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
   postInstall = ''
     install -D -m 644 misc/rio.desktop -t $out/share/applications

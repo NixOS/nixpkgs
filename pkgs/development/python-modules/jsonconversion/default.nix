@@ -2,50 +2,61 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  numpy,
+
+  # build-system
   pdm-backend,
+
+  # dependencies
+  numpy,
+
+  # tests
   pytestCheckHook,
   pythonAtLeast,
-  setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "jsonconversion";
-  version = "1.2.1";
+  version = "2.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "DLR-RM";
     repo = "python-jsonconversion";
-    tag = version;
-    hash = "sha256-yWRpILAkwCvgh5bMiN9/XmS6U9zIQdDS8KVeTYxzDDw=";
+    tag = finalAttrs.version;
+    hash = "sha256-LEWMJBMK5TWk9vyvRpUiY9erGBtLJbdGGEsvXQdfF/E=";
   };
 
-  build-system = [ pdm-backend ];
-
-  pythonRemoveDeps = [
-    "pytest-runner"
-    "pytest"
+  # Python 3.15 removed the private _make_iterencode isinstance argument
+  # in https://github.com/python/cpython/pull/141687.
+  patches = lib.optionals (pythonAtLeast "3.15") [
+    ./python-3.15.patch
   ];
 
-  pythonRelaxDeps = [ "numpy" ];
+  build-system = [
+    pdm-backend
+  ];
 
   dependencies = [
     numpy
-    setuptools
   ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [
+    pytestCheckHook
+  ];
 
   pythonImportsCheck = [ "jsonconversion" ];
 
-  disabledTests = lib.optionals (pythonAtLeast "3.13") [ "test_dict" ];
+  # Since Python 3.13, JSONEncoder converts integer indents to strings before
+  # calling _make_iterencode. JSONExtendedEncoder does not, causing a TypeError.
+  disabledTestPaths = lib.optionals (pythonAtLeast "3.13") [
+    "test/test_formatting.py::test_dict"
+  ];
 
   meta = {
     description = "This python module helps converting arbitrary Python objects into JSON strings and back";
     homepage = "https://github.com/DLR-RM/python-jsonconversion";
-    changelog = "https://github.com/DLR-RM/python-jsonconversion/releases/tag/${version}";
+    changelog = "https://github.com/DLR-RM/python-jsonconversion/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd2;
     maintainers = with lib.maintainers; [ terlar ];
   };
-}
+})

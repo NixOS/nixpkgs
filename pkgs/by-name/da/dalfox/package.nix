@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dalfox";
-  version = "3.3.0";
+  version = "3.4.0";
 
   src = fetchFromGitHub {
     owner = "hahwul";
     repo = "dalfox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XridFkaNi9jPiedPF1pkpz229qbzNyA1aasiDeqxXsg=";
+    hash = "sha256-ZqPQCgiYV93VPXAQCs8ZZI6Qft6mGowvTTCIrf0+rtU=";
   };
 
-  cargoHash = "sha256-62TKzWeaT+WvOaR8SZJcL/jzz0Rm4jD8g82jJFin70Y=";
+  cargoHash = "sha256-rPUy8/7bjwKsWm9px5IhkeZy1CdhzbgDWNYf4ifLuSI=";
 
   nativeBuildInputs = [ pkg-config ];
 

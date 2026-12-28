@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   cmake,
   curl,
@@ -38,6 +39,8 @@ mkLibretroCore {
 
   extraBuildInputs = [
     glslang
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     libGL
     libGLU
     libevdev

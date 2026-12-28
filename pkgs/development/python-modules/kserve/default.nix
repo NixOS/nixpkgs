@@ -92,6 +92,7 @@ buildPythonPackage (finalAttrs: {
     "prometheus-client"
     "protobuf"
     "psutil"
+    "python-dateutil"
     "python-multipart"
     "starlette"
     "uvicorn"

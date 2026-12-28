@@ -4,6 +4,7 @@
   arpy,
   buildPythonPackage,
   cart,
+  cffi,
   fetchFromGitHub,
   minidump,
   pefile,
@@ -22,14 +23,14 @@ buildPythonPackage (finalAttrs: {
   pname = "cle";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
   # nixpkgs-update: no auto update
-  version = "10.0.8";
+  version = "10.0.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "cle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hVBaTS2IeHJRv8f14i2jWCFCG+7x218gbOXiZZ4aQdA=";
+    hash = "sha256-lS/evB2tjMnPFKS4dNVkKT5yjZ2aU3iGcrIQDtPg0hM=";
   };
 
   pythonRelaxDeps = [ "arpy" ];
@@ -55,6 +56,7 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies.pdb = [ pyxdia ];
 
   nativeCheckInputs = [
+    cffi
     pytestCheckHook
     writableTmpDirAsHomeHook
   ];
@@ -67,7 +69,7 @@ buildPythonPackage (finalAttrs: {
     owner = "angr";
     repo = "binaries";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yB9R2MvnUCgLY61ejvf+qRj65YDDkVSifxvtqRJbYOk=";
+    hash = "sha256-dzj0OFmZNvLaHM8wG7K2l/hE/syNIKppgnhZq0gp0zk=";
   };
 
   disabledTests = [
@@ -92,6 +94,7 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       connornelson
       fab
+      MishowHD
     ];
   };
 })

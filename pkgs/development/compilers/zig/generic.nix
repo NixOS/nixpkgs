@@ -60,7 +60,20 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "ZIG_TARGET_MCPU" "baseline")
     # always link against static build of LLVM
     (lib.cmakeBool "ZIG_STATIC_LLVM" true)
-  ];
+  ]
+  ++
+    lib.optionals
+      (
+        stdenv.hostPlatform.isDarwin
+        && builtins.elem (lib.versions.majorMinor finalAttrs.version) [
+          "0.15"
+          "0.16"
+        ]
+      )
+      [
+        # Generated zig2.c passes uintptr_t * to uint64_t * parameters on Darwin.
+        (lib.cmakeFeature "CMAKE_C_FLAGS" "-Wno-error=incompatible-pointer-types")
+      ];
 
   outputs = [
     "out"

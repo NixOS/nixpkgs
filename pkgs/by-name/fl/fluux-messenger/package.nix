@@ -21,7 +21,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fluux-messenger";
-  version = "0.19.1";
+  version = "0.19.3";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
@@ -29,13 +29,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "processone";
     repo = "fluux-messenger";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zGAIeGSgk+5mAN7vFx3SQoFF/6/OGBRZ7SMpnUSSc3s=";
+    hash = "sha256-canZ72RnZl2+kRHQANH/roG97j88cfn4ySjnelcp+1o=";
   };
 
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-AhrmOrP83ml978aIvqjPj8GWVj68Pvj+3gubk/WD/Y4=";
+    hash = "sha256-tAatj3kAuHq+QknT+LUmMxiTLRLUdEtnyIL6i7yhsjM=";
   };
 
   cargoRoot = "apps/fluux/src-tauri";
@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail "run('/usr/bin/xcrun', ['lipo'," "run('lipo', ["
   '';
 
-  cargoHash = "sha256-w4VY8Bt9Ln3a3+v5ALWE/34KxsTEGujijlyKRfs9gcc=";
+  cargoHash = "sha256-kwYQmpFfGz0qAIEwHuGWcodLL0mFRiY1aFP3k9ET29c=";
 
   nativeBuildInputs = [
     cargo-tauri.hook
