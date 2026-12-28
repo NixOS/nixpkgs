@@ -384,6 +384,7 @@ let
       license = lib.licenses.gpl2Only;
       maintainers = with lib.maintainers; [
         Anton-Latukha
+        antonkesy
         wmertens
       ];
       mainProgram = "HandBrakeCLI";
