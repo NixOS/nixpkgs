@@ -7,7 +7,6 @@
   nix-update-script,
   nixosTests,
   # bpf
-  llvmPackages,
   llvmPackages_21,
   bpftools,
   libbpf,
@@ -31,6 +30,9 @@
 }:
 
 let
+  # clang >= 22 BPF codegen hits the 1M-insn verifier limit (-E2BIG) on lqos_kern,
+  # and bindgen 0.71.1 fails with libclang >= 22 (generates 1-byte opaque structs)
+  llvmPackages = llvmPackages_21;
   pythonEnv = python3.withPackages (
     ps: with ps; [
       apscheduler
@@ -136,8 +138,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeBinaryWrapper
     pkg-config
     python3
-    # bindgen 0.71.1 fails with libclang >= 22 (generates 1-byte opaque structs)
-    (rustPlatform.bindgenHook.override { clang = llvmPackages_21.clang; })
+    (rustPlatform.bindgenHook.override { clang = llvmPackages.clang; })
   ];
 
   buildInputs = [
