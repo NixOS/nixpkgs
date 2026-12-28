@@ -42,6 +42,7 @@ let
     "orgmode"
     "papis-nvim"
     "plenary-nvim"
+    "presenterm-nvim"
     "rest-nvim"
     "rocks-config-nvim"
     "rocks-dev-nvim"
