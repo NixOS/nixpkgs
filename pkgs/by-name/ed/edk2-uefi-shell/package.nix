@@ -21,7 +21,6 @@ edk2.mkDerivation "ShellPkg/ShellPkg.dsc" (finalAttrs: {
     llvmPackages.bintools
     llvmPackages.llvm
   ];
-  strictDeps = true;
 
   env = {
     # Set explicitly to use Python 3 from nixpkgs. Otherwise, the build system will detect and try to
