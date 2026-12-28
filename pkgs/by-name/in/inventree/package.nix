@@ -296,6 +296,10 @@ python3Packages.buildPythonApplication rec {
 
       runHook postInstall
     '';
+
+  # custom installPhase doesn't install .dist-info/METADATA
+  dontCheckPythonMetadata = true;
+
   doCheck = true;
   env = {
     DJANGO_SETTINGS_MODULE = "InvenTree.settings";
