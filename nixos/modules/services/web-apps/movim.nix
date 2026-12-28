@@ -611,7 +611,7 @@ in
       movim = {
         settings = mkMerge [
           {
-            DAEMON_URL = "//${cfg.domain}";
+            DAEMON_URL = mkDefault "//${cfg.domain}";
             DAEMON_PORT = cfg.port;
             DAEMON_INTERFACE = "127.0.0.1";
             DAEMON_DEBUG = cfg.debug;
