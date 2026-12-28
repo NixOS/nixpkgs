@@ -11,13 +11,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "devinslick";
   domain = "fmd";
-  version = "1.2.2";
+  version = "1.2.3";
 
   src = fetchFromGitHub {
     owner = "devinslick";
     repo = "home-assistant-fmd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-b+8PZuZBHI/La7YNse7tFdVK1g6WTCdKJttefVp+ru0=";
+    hash = "sha256-bsnflDh1xfMVVzY5xR/tSUEpo7Gv/LneTcZQR0UBllY=";
   };
 
   dependencies = [ fmd-api ];
