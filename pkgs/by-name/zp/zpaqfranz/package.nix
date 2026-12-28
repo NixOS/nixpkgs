@@ -24,21 +24,12 @@ stdenv.mkDerivation (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
-  buildPhase = ''
-    runHook preBuild
+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
 
-    eval $CXX $CXXFLAGS $CPPFLAGS $LDFLAGS -Dunix zpaqfranz.cpp -o zpaqfranz -pthread
-
-    runHook postBuild
-  '';
-
-  installPhase = ''
-    runHook preInstall
-
-    install -Dm755 zpaqfranz -t $out/bin/
+  postInstall = ''
+    # The "dir" alias collides with coreutils.
+    rm $out/bin/dir
     installManPage man/zpaqfranz.1
-
-    runHook postInstall
   '';
 
   meta = {
