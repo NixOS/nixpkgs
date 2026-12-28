@@ -14,14 +14,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "kotonoha";
-  version = "0.3.1";
+  version = "0.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "locez";
     repo = "kotonoha";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4S1ervaJ1RJPN+on4RqEYAffkVVQng/cxCRWc+QRuDo=";
+    hash = "sha256-2Z/waBJ239gwO1hF9ugLo0rYltmXI/o2WBEKeEAr2+w=";
   };
 
   build-system = [ python3Packages.scikit-build-core ];
@@ -45,8 +45,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
   dependencies = with python3Packages; [
     aiohttp
     dbus-fast
+    keyring
     mutagen
     pyqt6
+    pyyaml
     qasync
   ];
 
