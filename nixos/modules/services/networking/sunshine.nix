@@ -45,7 +45,8 @@ in
       type = bool;
       default = false;
       description = ''
-        Whether to give the Sunshine binary CAP_SYS_ADMIN, required for DRM/KMS screen capture.
+        Whether to give the Sunshine binary CAP_SYS_ADMIN, required for DRM/KMS screen capture,
+        and CAP_SYS_NICE, required for high-priority EGL contexts.
       '';
     };
     autoStart = mkOption {
@@ -163,7 +164,7 @@ in
     security.wrappers.sunshine = mkIf cfg.capSysAdmin {
       owner = "root";
       group = "root";
-      capabilities = "cap_sys_admin+p";
+      capabilities = "cap_sys_admin,cap_sys_nice+p";
       source = getExe cfg.package;
     };
 
