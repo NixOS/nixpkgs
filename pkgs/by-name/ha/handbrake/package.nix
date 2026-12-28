@@ -83,8 +83,10 @@
   # Intel Quick Sync Video
   useQsv ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64,
   libdrm,
-  libva,
   libvpl,
+  # VAAPI encoders, through ffmpeg
+  useVaapi ? stdenv.hostPlatform.isLinux,
+  libva,
   # FDK
   useFdk ? false,
   fdk_aac,
@@ -300,9 +302,9 @@ let
     ]
     ++ optionals useQsv [
       libdrm
-      libva
       libvpl
     ]
+    ++ optional (useQsv || useVaapi) libva
     ++ optional useFdk fdk_aac
     # NOTE: 2018-12-27: Handbrake supports nv-codec-headers for Linux only,
     # look at ./make/configure.py search "enable_nvenc"
@@ -314,6 +316,7 @@ let
     ]
     ++ optional (!useGtk) "--disable-gtk"
     ++ optional useQsv "--enable-qsv"
+    ++ optional useVaapi "--enable-vaapi"
     ++ optional useFdk "--enable-fdk-aac"
     ++ optional stdenv.hostPlatform.isDarwin "--disable-xcode"
     ++ optional stdenv.hostPlatform.isx86 "--harden";
