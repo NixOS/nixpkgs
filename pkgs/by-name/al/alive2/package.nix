@@ -1,7 +1,8 @@
 {
   lib,
-  llvmPackages_22,
+  llvmPackages,
   fetchFromGitHub,
+  fetchpatch,
   re2c,
   z3,
   hiredis,
@@ -11,13 +12,9 @@
   python3,
   nix-update-script,
 }:
-let
-  # pin to llvm_22 as alive2 v22 targets LLVM 22
-  llvmPackages = llvmPackages_22;
-in
 llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "alive2";
-  version = "22.0";
+  version = "23.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -26,8 +23,20 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     owner = "AliveToolkit";
     repo = "alive2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VCI3eO+JrFokSj+Jxohl4CkTyDkzcF5jV2fNaoSsmhg=";
+    hash = "sha256-Aaktd78j9lwcme8HS6+Ex1vL9++V71q2vt1hYMVMsCI=";
   };
+
+  patches = [
+    # Fix value conversion of null splat vectors on LLVM 23
+    (fetchpatch {
+      url = "https://github.com/AliveToolkit/alive2/commit/c5619c8a99b3cb9d4adb656e067297ecd8afd3f4.patch";
+      hash = "sha256-SslwA3PF+FkmroupJMI/gaUqchHOXb6o0TQszav+7WY=";
+    })
+    # Support LLVM Attribute::NoFree for LLVM 23 tests. Kept as a local patch
+    # instead of fetchpatch because upstream's commit (168974ae) also adds
+    # Attribute::NoFreeObj, which does not exist until LLVM 24.
+    ./support-nofree.patch
+  ];
 
   nativeBuildInputs = [
     cmake
