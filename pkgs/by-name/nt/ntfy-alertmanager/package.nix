@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.agpl3Only;
     mainProgram = "ntfy-alertmanager";
     maintainers = with lib.maintainers; [
-      bleetube
       fpletz
     ];
     platforms = lib.platforms.linux;

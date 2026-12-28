@@ -139,7 +139,7 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/getAlby/hub";
     license = lib.licenses.asl20;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ bleetube ];
+    maintainers = [ ];
     mainProgram = "albyhub";
   };
 })
