@@ -102,6 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       totoroot
       tuxinaut
+      thomas-zahner
     ];
     mainProgram = "lychee";
   };
