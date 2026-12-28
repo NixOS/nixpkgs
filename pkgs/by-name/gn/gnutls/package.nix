@@ -184,7 +184,13 @@ stdenv.mkDerivation (finalAttrs: {
   # We use static linking, as it leads to smaller runtime closure in a simple way.
   # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
   # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
-  disallowedReferences = lib.optional withLeancrypto leancrypto;
+  disallowedReferences = lib.optional (withLeancrypto && !stdenv.hostPlatform.isStatic) leancrypto;
+
+  # TODO: remove static conditional on staging
+  outputChecks = lib.optionalAttrs (withLeancrypto && stdenv.hostPlatform.isStatic) {
+    out.disallowedReferences = [ leancrypto ];
+    dev.disallowedReferences = lib.optional (!stdenv.hostPlatform.isStatic) leancrypto;
+  };
 
   strictDeps = true;
 
@@ -206,6 +212,10 @@ stdenv.mkDerivation (finalAttrs: {
       # It seems only useful for static linking but basically noone does that.
       substituteInPlace "$out/lib/libgnutls.la" \
         --replace "-lunistring" ""
+    ''
+    # TODO: make unconditional on staging
+    + lib.optionalString stdenv.hostPlatform.isStatic ''
+      rm $out/lib/libgnutls.la
     '';
 
   passthru.updateScript = gitUpdater {

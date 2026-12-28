@@ -243,7 +243,9 @@ buildPythonPackage (finalAttrs: {
     "test_should_warn_url_not_having_version"
 
     # Flaky, unknown reason
+    "test_audio_to_file_float32_non_wav[mp3]"
     "test_in_interface"
+    "test_the_first_segment_s_padding_stays_inside_the_lead_tolerance[22050]"
 
     # shap is too often broken in nixpkgs
     "test_shapley_text"

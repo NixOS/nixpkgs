@@ -7,18 +7,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "uutils-hostname";
-  version = "0-unstable-2026-05-12";
+  version = "0-unstable-2026-12-20";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "uutils";
     repo = "hostname";
-    rev = "e249b7e976b31116b90531672e7b3e414d599345";
-    hash = "sha256-SU/Tm8Q/+AKvf+O+tERGBlVMgifwByg6dQpZCcENYXo=";
+    rev = "005a651641840b61ee21d7a0356a4bc5971ac57a";
+    hash = "sha256-28bzLDCfT3GseMhkEmqoNMqmnv9tUQ7Hpc4WSeu85zw=";
   };
 
-  cargoHash = "sha256-WlXYGvzbdcGb7qWB3L00oJpMZROmKq6zDrtSj6OwtYA=";
+  cargoHash = "sha256-afwkI1dMA1tShh8L/h+plx9JJxQn4O7WNJHFJQXX3k0=";
 
   cargoBuildFlags = [ "--package=uu_hostname" ];
 

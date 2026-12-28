@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "keep-sorted";
-  version = "0.11.1";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "keep-sorted";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QDKV8LIlkQkJY0MEXH1+FTxXekeMf91htHr3QPHcfXA=";
+    hash = "sha256-SalxUk0+DbU+XIiENtSxUZhyN9Qgrgk09Y0aeCzt8qs=";
   };
 
   vendorHash = "sha256-yocIoS0MknQt7Zz347W9bv63L1xaPBgkZOcpf0lhXBg=";

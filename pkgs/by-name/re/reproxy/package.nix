@@ -8,7 +8,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "reproxy";
-  version = "1.7.6";
+  version = "1.7.8";
 
   __structuredAttrs = true;
 
@@ -16,7 +16,7 @@ buildGo127Module (finalAttrs: {
     owner = "umputun";
     repo = "reproxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EjbwaGn7Llqqc6vPZKZ3qoMwwRUbNFuEM3AsXwXadSY=";
+    hash = "sha256-0abkBeMJ267OnmvVym1QhvrQONF+vC1oHAz5Xzobhw8=";
   };
 
   vendorHash = null;
