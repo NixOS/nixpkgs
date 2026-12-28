@@ -1,0 +1,30 @@
+{
+  "release_date": "2026-11-23",
+  "release_label": "620.70.10",
+  "release_product": "nvidia-driver",
+  "cuda_compat": {
+    "name": "CUDA Forward Compatability",
+    "license": "NVIDIA Driver",
+    "license_path": "cuda_compat/LICENSE.txt",
+    "version": "620.70.10",
+    "linux-x86_64": {
+      "cuda13.5": {
+        "relative_path": "cuda_compat/linux-x86_64/cuda_compat-linux-x86_64-620.70.10_cuda13.5-archive.tar.xz",
+        "sha256": "103b8788dced53b16701fd10b2037ac9fa4c6de3a6e672dc95ee731f55d45a07",
+        "md5": "a7e91c0e389d88b61fd1ae7ed7f5f79b",
+        "size": "105296524"
+      }
+    },
+    "cuda_variant": [
+      "13.5"
+    ],
+    "linux-sbsa": {
+      "cuda13.5": {
+        "relative_path": "cuda_compat/linux-sbsa/cuda_compat-linux-sbsa-620.70.10_cuda13.5-archive.tar.xz",
+        "sha256": "7cb88c8a2db8a7394efe612f06c60f828dd6d2e93106de1a4268a74c92187d2b",
+        "md5": "badd2ea04bf03901b371256553caa54a",
+        "size": "94936444"
+      }
+    }
+  }
+}

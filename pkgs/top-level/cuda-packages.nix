@@ -234,7 +234,7 @@ let
     cutensor = "2.9.0";
     nppplus = "0.10.0";
     nvcomp = "6.1.0";
-    nvidia-driver = "620.70.06";
+    nvidia-driver = "620.70.10";
     nvjpeg2000 = "0.12.0";
     nvpl = "26.10";
     nvtiff = "0.9.0";
