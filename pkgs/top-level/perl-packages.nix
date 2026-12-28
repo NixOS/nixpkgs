@@ -12161,10 +12161,10 @@ with self;
 
   EmailMIMEContentType = buildPerlPackage {
     pname = "Email-MIME-ContentType";
-    version = "1.028";
+    version = "1.029";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-MIME-ContentType-1.028.tar.gz";
-      hash = "sha256-55UCRkM/ftbD5P1N8iJ+DyNBE3w8qxmJAY/DcPWBRcQ=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-MIME-ContentType-1.029.tar.gz";
+      hash = "sha256-c+ycW8Swhi+Xa2ltCDaclarV3Udj5+73BxsYTC62NR8=";
     };
     propagatedBuildInputs = [ TextUnidecode ];
     meta = {
