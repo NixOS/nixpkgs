@@ -355,6 +355,7 @@
   ./programs/throne.nix
   ./programs/thunar.nix
   ./programs/thunderbird.nix
+  ./programs/tlrc.nix
   ./programs/tmux.nix
   ./programs/traceroute.nix
   ./programs/trippy.nix
