@@ -6,13 +6,12 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "mcuboot-imgtool";
+  pname = "imgtool";
   version = "2.5.2";
   pyproject = true;
 
   src = fetchPypi {
-    inherit (finalAttrs) version;
-    pname = "imgtool";
+    inherit (finalAttrs) pname version;
     hash = "sha256-iHyGn5wkN2xjp8PGT1U8PQ+2n7pWhCdPwm2H5ANj7HQ=";
   };
 
