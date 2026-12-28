@@ -20,6 +20,11 @@ buildPythonPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/builtins/extractcode_7z-linux";
 
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "version='16.5.210531'" "version='${finalAttrs.version}'"
+  '';
+
   propagatedBuildInputs = [ plugincode ];
 
   preBuild = ''
