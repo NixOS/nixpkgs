@@ -3,9 +3,9 @@
   version,
   hash,
   extraDesc ? "",
-  extraPatches ? [ ],
+  extraPatches ? _: [ ],
   extraConfigureFlags ? [ ],
-  extraMeta ? { },
+  maintainers ? _: [ ],
 }:
 
 {
@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Allow sshd to work with alternative memory allocators in 10.6p2.
     ./seccomp-allow-map-noreserve.patch
   ]
-  ++ extraPatches;
+  ++ extraPatches fetchpatch;
 
   postPatch =
     # On Hydra this makes installation fail (sometimes?),
@@ -312,7 +312,7 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://www.openssh.com/releasenotes.html";
     license = lib.licenses.bsd2;
     platforms = lib.platforms.unix ++ lib.platforms.windows;
-    maintainers = extraMeta.maintainers or [ ];
+    maintainers = maintainers lib;
     teams = [ lib.teams.security-review ];
     mainProgram = "ssh";
     identifiers.cpeParts = {
@@ -321,6 +321,5 @@ stdenv.mkDerivation (finalAttrs: {
       version = lib.head (lib.splitString "p" finalAttrs.version);
       update = "p${lib.last (lib.splitString "p" finalAttrs.version)}";
     };
-  }
-  // extraMeta;
+  };
 })

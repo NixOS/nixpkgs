@@ -2323,19 +2323,19 @@ with pkgs;
     inherit openssh openssh_hpn openssh_gssapi;
   };
 
-  inherit (callPackage ../tools/networking/openssh { }) openssh openssh_hpn;
-
   opensshTest = openssh.tests.openssh;
 
   opensshWithKerberos = openssh.override {
     withKerberos = true;
   };
 
+  openssh_hpn = callPackage ../by-name/op/openssh/hpn.nix { };
+
   openssh_hpnWithKerberos = openssh_hpn.override {
     withKerberos = true;
   };
 
-  openssh_gssapi = (callPackage ../tools/networking/openssh { }).openssh_gssapi.override {
+  openssh_gssapi = callPackage ../by-name/op/openssh/gssapi.nix {
     withKerberos = true;
   };
 
