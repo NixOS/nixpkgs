@@ -1,0 +1,48 @@
+diff --git a/utils/netcap-advanced.c b/utils/netcap-advanced.c
+index 9cf3eab..6694d99 100644
+--- a/utils/netcap-advanced.c
++++ b/utils/netcap-advanced.c
+@@ -2045,14 +2045,17 @@ static int parse_u32_hex_or_dec(const char *s, unsigned int *out)
+ 		base = 16;
+ 	if (base == 10 && strlen(s) > 3 && s[0] == '0')
+ 		base = 16;
++	errno = 0;
+ 	v = strtoul(s, &end, base);
+ 	if (end == s || *end)
+ 		return -1;
+ 	/*
+ 	 * The caller stores CIDs, ports, and similar procfs fields in u32s.
+ 	 * Reject oversized text values so they cannot wrap into a false match.
++	 * On 32-bit systems strtoul saturates at UINT_MAX on overflow, so
++	 * the value alone cannot distinguish overflow from a valid maximum.
+ 	 */
+-	if (v > UINT_MAX)
++	if (errno == ERANGE || v > UINT_MAX)
+ 		return -1;
+ 	*out = (unsigned int)v;
+ 	return 0;
+diff --git a/utils/test/netcap_advanced_test.c b/utils/test/netcap_advanced_test.c
+index 8a51dff..e5a2fc2 100644
+--- a/utils/test/netcap_advanced_test.c
++++ b/utils/test/netcap_advanced_test.c
+@@ -690,9 +690,19 @@ static void test_vsock_table(void)
+ 	if (parse_u32_hex_or_dec("1024", &v) || v != 1024 ||
+ 	    parse_u32_hex_or_dec("0x1F", &v) || v != 31 ||
+ 	    parse_u32_hex_or_dec("0A", &v) || v != 10 ||
++	    parse_u32_hex_or_dec("0", &v) || v != 0 ||
++	    parse_u32_hex_or_dec("4294967295", &v) || v != UINT_MAX ||
++	    parse_u32_hex_or_dec("0xFFFFFFFF", &v) || v != UINT_MAX ||
+ 	    !parse_u32_hex_or_dec("", &v) || !parse_u32_hex_or_dec("12z", &v) ||
+-	    !parse_u32_hex_or_dec("0x100000000", &v))
++	    !parse_u32_hex_or_dec("0x100000000", &v) ||
++	    !parse_u32_hex_or_dec("4294967296", &v) ||
++	    !parse_u32_hex_or_dec("18446744073709551616", &v) ||
++	    !parse_u32_hex_or_dec("0x10000000000000000", &v))
+ 		fail("VSOCK numeric tokens were misparsed");
++	/* An earlier overflow must not cause a valid maximum value to fail. */
++	errno = ERANGE;
++	if (parse_u32_hex_or_dec("4294967295", &v) || v != UINT_MAX)
++		fail("VSOCK numeric parsing did not recover after overflow");
+ 
+ 	write_fixture(path, "Num Local Remote Type St Inode\n"
+ 		      "0 3:1024 0:0 1 0A 6001\n"
