@@ -14,12 +14,12 @@
   # dependencies
   cuda-bindings,
   numpy,
-  protobuf,
+  packaging,
   typing-extensions,
 }:
 
 let
-  version = "4.8.1";
+  version = "4.9.1";
 
   inherit (stdenv.hostPlatform) system;
 
@@ -31,57 +31,49 @@ let
     .${system} or (throw "nvidia-cutlass-dsl-libs-base is not supported on ${system}");
 
   pyShortVersion = "cp${builtins.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
+  pyAbiVersion = pyShortVersion + lib.optionalString python.isFreeThreaded "t";
 
   # Which CUDA toolkit flavor of the `_cutlass_ir` extension module to ship.
   ctk = "cu${cudaPackages.cudaMajorVersion}";
 
   hashes = {
-    base = {
-      x86_64-linux = {
-        cp311 = "sha256-BPYNSBXUC4WI3BK8WFcpI2GfG5VHk2GV6AY0qUaMD7I=";
-        cp312 = "sha256-rC/Yx/o9be0AkX+ny6hoYGEAXajEcDxqKeA8FQRUOQk=";
-        cp313 = "sha256-M02LIZ/5UER55Q74b62qVpWhHyGoflyHp1NUsNa6EPw=";
-        cp314 = "sha256-FpQaRNTop2M9vmbT5bZO1ME2E0vxT9V9uEy99XCS5ys=";
-      };
-      aarch64-linux = {
-        cp311 = "sha256-jVG64HLtg89VmoooM11A60Dx/vXgURxAXZ4dpv0rEyA=";
-        cp312 = "sha256-xjEviy8ardlZoCdtrzxLrMBceDxuoRGYWe1OvTwH47E=";
-        cp313 = "sha256-e8GZoCRBdoSbGpccvDf8QWT3C3Ehp7QmycQr3yQDyxk=";
-        cp314 = "sha256-6EscpqE4pPRitAugVUsBf7ztO26CUzNRLZ4bAdZRj4k=";
-      };
-    };
+    base = "sha256-lq24DdnvHWDJIuZFQ7B0WsM+6mshhSYo7hBLGvG50x0=";
     cu12 = {
       x86_64-linux = {
-        cp311 = "sha256-36i+ILJXv7UKiEOSgncXa2mljsOg/PItfUgl8sOD7YE=";
-        cp312 = "sha256-RAuIc5Egxl2WxfFbvklqO9fCY5KHTVr2Bh04SX+Exww=";
-        cp313 = "sha256-SdKmQTrvabYGve08S8SBIzVCufk83iQfhpWn6mK08ig=";
-        cp314 = "sha256-4h2V54yA9jyQ6wBIFFiZSQbvD3/R60q1eyNCWzjUx6E=";
+        cp311 = "sha256-2merNDtOjaW5ijmFj5P4fJcrxjWqVEcXpxooVACx3qs=";
+        cp312 = "sha256-hB3ma0Aq5R5V+4bstqWwhAfRjcaru0gJB9XPWXx2cL0=";
+        cp313 = "sha256-H2gs1DPP38fkA/x+FaXTsdbzrRkFV2WAbJlHautulO8=";
+        cp314 = "sha256-oz9Gi+OMrxTOo7/5iijHiu01bOeYE2+SH8wK7eVJBnI=";
+        cp314t = "sha256-docbJafK2Kany7gYlbEGGCU2Iy9jwCAGPJfBzpNMl+4=";
       };
       aarch64-linux = {
-        cp311 = "sha256-cKwOEJGDh+WxsyuzvAjqVlVsTlAMOJ3GiheMXU6Y898=";
-        cp312 = "sha256-yJ2f+VdOlFYeF74jwMBtZ/we22pLw+sGfzih3B9oK24=";
-        cp313 = "sha256-JJspR/UA0TrsVivVJ8mRNcQ7UgMy2YLwR6hmYefGqSk=";
-        cp314 = "sha256-5NPnwH3+nVf4WmI4U7+PDkU85wYTB5vx6b5o2g7weso=";
+        cp311 = "sha256-Clp/ztMDVNGWVO8EUHdoybaM8PdIHgmC8RYafHMnLQ4=";
+        cp312 = "sha256-mGXXbErf8SW6VhYZAFZNI81GjBMgHS7b4FdAlN/m4go=";
+        cp313 = "sha256-oF+HqVWIGjBRuisrMEVrtIqEUyT6PnWeG0c+NVTBMfM=";
+        cp314 = "sha256-gMiGoT7USpLzyFxzXsLsxh/7KPjEd0AY6Zv341dM8Xs=";
+        cp314t = "sha256-5Di+SojLd2dtJbeANh1/zSqdG5ZjZfPJ+2dFnb88j2g=";
       };
     };
     cu13 = {
       x86_64-linux = {
-        cp311 = "sha256-lpzbjs/oyLUYEAH39IQp991THUPGYJrljr+MkoGFz08=";
-        cp312 = "sha256-UBkaOB2MwTkzc64LyHmwrvqaJWwjwi1PocL+Pf5XvJA=";
-        cp313 = "sha256-4GN/x+wfEZz4j8QtUAfHf3b1J8uCCSDkdmW8GTt4sL4=";
-        cp314 = "sha256-MdfyXJG+4kqXWM1pmmdSafuKWSlTh2ApvujD5Hj3dls=";
+        cp311 = "sha256-jkacyRGZoYfijAb8N8OpD2LnR5cg/KMFyVJYm3Gq5AQ=";
+        cp312 = "sha256-Rke9zyqA14WMe3aPTTauga419li4LD7T91ExFmzOSSo=";
+        cp313 = "sha256-3UkGo1WDSWtx7o4ILOMunBCVUAdIM3EwJIDc8visStM=";
+        cp314 = "sha256-bQruwKtqu+2o6xCXoERC1ykjdr4qfoXkqapAdsoF2rk=";
+        cp314t = "sha256-yDKByciny2q/u/9talEzK1JsAQKtK8hujDAHoYKBBAA=";
       };
       aarch64-linux = {
-        cp311 = "sha256-DwqjlOshARNMRKljO+p3ba8xXy/qKrcjzMbJEU+J1+o=";
-        cp312 = "sha256-hiN4wMUaOvLgU7NjZWUBsG+aVPd37uW+jABG14C2aVY=";
-        cp313 = "sha256-19hf9CHYMTSu8FZz6aRolJ/v2KfMr345AR9b/7mNmJA=";
-        cp314 = "sha256-D/KolD4SQ7kzXm0YXOyEHeJzPwwH+FCKVBizv7mEYPk=";
+        cp311 = "sha256-1/oFfprgHrODcWqWetdyK+tiqsCC7sMIjbplO9OxCaM=";
+        cp312 = "sha256-E+POM5WqzGWyfVD1aXv+Skq/SmuDSKiorGk4O4YCaLU=";
+        cp313 = "sha256-F8MwDWJr43aUGMCJlZCLeIrAmFd0MgMPmeEqF9QFy5I=";
+        cp314 = "sha256-0K9EGe+jQJWUcSqA0/3JSdTHSeVlr8xhCCYdPsRp2Gw=";
+        cp314t = "sha256-n40rb58K4IdEoMg6wYjLhl09R7lEabk9atzyP72Sa7o=";
       };
     };
-    core = "sha256-usxnYOMobbRH1Fcg0yrlisLmzsreEVI0XveEstXkRDE=";
+    core = "sha256-KOYHRl8O3IXnPbyss8VNL7KTn2y/y+M8wQA11rdZ9Lc=";
   };
 
-  fetchLibsWheel =
+  fetchCudaLibsWheel =
     flavor:
     fetchPypi {
       pname = "nvidia_cutlass_dsl_libs_${flavor}";
@@ -89,10 +81,10 @@ let
       format = "wheel";
       dist = pyShortVersion;
       python = pyShortVersion;
-      abi = pyShortVersion;
+      abi = pyAbiVersion;
       hash =
-        hashes.${flavor}.${system}.${pyShortVersion}
-          or (throw "No ${flavor} hash specified for '${system}.${pyShortVersion}'");
+        hashes.${flavor}.${system}.${pyAbiVersion}
+          or (throw "No ${flavor} hash specified for '${system}.${pyAbiVersion}'");
     };
 
   # Pure-Python `cutlass` sources. They unpack into the very same
@@ -112,7 +104,14 @@ buildPythonPackage {
   inherit version;
   format = "wheel";
 
-  src = fetchLibsWheel "base";
+  src = fetchPypi {
+    pname = "nvidia_cutlass_dsl_libs_base";
+    inherit version;
+    format = "wheel";
+    python = "py3";
+    dist = "py3";
+    hash = hashes.base;
+  };
 
   pythonRemoveDeps = [
     # just a wrapper for cudaPackages.cuda_nvdisasm
@@ -121,13 +120,10 @@ buildPythonPackage {
     # Bundled below
     "nvidia-cutlass-dsl-libs-core"
   ];
-  pythonRelaxDeps = [
-    "protobuf"
-  ];
   dependencies = [
     cuda-bindings
     numpy
-    protobuf
+    packaging
     typing-extensions
   ];
 
@@ -148,7 +144,7 @@ buildPythonPackage {
     # Merge in the remaining halves of the `cutlass` package: the pure-Python sources and the
     # CUDA-toolkit-flavored `_cutlass_ir` extension along with its runtime libraries.
     ''
-      for wheel in ${coreWheel} ${fetchLibsWheel ctk}; do
+      for wheel in ${coreWheel} ${fetchCudaLibsWheel ctk}; do
         unzip -qq "$wheel" -d "$out/${python.sitePackages}" -x '*.dist-info/*'
       done
     ''
@@ -162,8 +158,8 @@ buildPythonPackage {
           "    nvidia_root = None" \
           "    nvidia_root = Path(\"$out/${python.sitePackages}/nvidia_cutlass_dsl\")"
     ''
-    # The wheels ship `cutlass` and `iket` nested under `nvidia_cutlass_dsl/dsl_packages/`, exposed
-    # at the top level via `nvidia_cutlass_dsl_packages.pth`.
+    # The wheels ship `cutlass` nested under `nvidia_cutlass_dsl/dsl_packages/`, exposed at the top
+    # level via `nvidia_cutlass_dsl_packages.pth`.
     # Python only processes `.pth` files in directories registered as site dirs by `site.py`, not in
     # PYTHONPATH entries.
     # In nixpkgs, `buildPythonPackage` propagates dependencies via PYTHONPATH (see python's
