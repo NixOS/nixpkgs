@@ -111,6 +111,9 @@ buildPythonPackage (finalAttrs: {
     };
   };
 
+  # required to build in the darwin sandbox
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";
     description = "Integration package connecting OpenAI and LangChain";
