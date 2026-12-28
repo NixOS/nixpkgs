@@ -8386,10 +8386,10 @@ with self;
 
   DataDump = buildPerlPackage {
     pname = "Data-Dump";
-    version = "1.25";
+    version = "1.28";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/G/GA/GARU/Data-Dump-1.25.tar.gz";
-      hash = "sha256-pKpuDdvznVrUm93+D4nZ2oZOO8APYnEl0bxYBHL1P70=";
+      url = "mirror://cpan/authors/id/G/GA/GARU/Data-Dump-1.28.tar.gz";
+      hash = "sha256-LOczc4krm3AXBnhTDawZLsPf6RSLsG/se+y6U2/AQN8=";
     };
     meta = {
       description = "Pretty printing of data structures";
