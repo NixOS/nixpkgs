@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "nuitka";
-  version = "4.4";
+  version = "4.4.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Nuitka";
     repo = "Nuitka";
     tag = version;
-    hash = "sha256-8vf3wa5kVJ+5dHGUO5ZTY8PmSO+yMk6tWCXwm8/jqss=";
+    hash = "sha256-3qEkU0lj2GLOVsu4ZfJ7RLBGjttsi1Q0LPtYIQUscUs=";
   };
 
   build-system = [
