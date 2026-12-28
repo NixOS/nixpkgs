@@ -63,6 +63,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
   };
 
   patches = [
+    # https://github.com/NVIDIA/numba-cuda/pull/941
+    ./shared-cache-stamps.patch
     # Resolve the CUDA components from the store instead of walking a toolkit root, which nixpkgs
     # does not have. Mirrors `cuda-bindings`' `patch-nvidia-libs-paths_*.patch`.
     (replaceVars ./nvidia-libs-paths.patch {
