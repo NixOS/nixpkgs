@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pubnub";
-  version = "10.9.1";
+  version = "10.9.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pubnub";
     repo = "python";
     tag = finalAttrs.version;
-    hash = "sha256-aR5hZ/kYom1FH2EAUImlrB27mVotxtdKDYPmLeCqQy8=";
+    hash = "sha256-ObVgQBlIkvyY5lG1rw5C4vtf945u7eXz0RaYC6k+yAo=";
   };
 
   pythonRelaxDeps = [ "httpx" ];
