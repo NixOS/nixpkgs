@@ -1,17 +1,18 @@
 {
   buildPythonPackage,
-  remctl-c, # remctl from pkgs, not from pythonPackages
+  remctl,
 }:
 
 buildPythonPackage {
+  pname = "pyremctl";
   format = "setuptools";
-  inherit (remctl-c)
+
+  inherit (remctl)
     meta
-    pname
     src
     version
     ;
   setSourceRoot = "sourceRoot=$(echo */python)";
 
-  buildInputs = [ remctl-c ];
+  buildInputs = [ remctl ];
 }
