@@ -19,9 +19,7 @@ in
       enable = lib.mkEnableOption ''
         ddccontrol for controlling displays.
 
-        This [enables `hardware.i2c`](#opt-hardware.i2c.enable), so note to add
-        yourself to [`hardware.i2c.group`](#opt-hardware.i2c.group).
-      '';
+        This enables [](#opt-hardware.i2c.displays.enable)'';
       package =
         lib.mkPackageOption pkgs
           "package with which to control brightness; added also to [services.dbus.packages](#opt-services.dbus.packages)."
@@ -41,10 +39,7 @@ in
     boot.extraModulePackages = [
       config.boot.kernelPackages.ddcci-driver
     ];
-    # Load the i2c-dev module
-    hardware.i2c = {
-      enable = true;
-    };
+    hardware.i2c.displays.enable = true;
 
     environment.systemPackages = [
       cfg.package
