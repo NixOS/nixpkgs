@@ -34,7 +34,7 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "syncstorage-rs";
-  version = "0.25.2";
+  version = "0.26.0";
 
   __structuredAttrs = true;
 
@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "mozilla-services";
     repo = "syncstorage-rs";
     rev = "refs/tags/${finalAttrs.version}";
-    hash = "sha256-qTE1e74yVDSaeROy06zhkM72mNnBe9p8jlxMb+VT4Ac=";
+    hash = "sha256-A/9ALOHvNg1bacyOwRMp87PMvwaL+990WS1mr0ZJ9GE=";
   };
 
   nativeBuildInputs = [
@@ -84,7 +84,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --prefix PATH : ${lib.makeBinPath [ pyFxADeps ]}
   '';
 
-  cargoHash = "sha256-NuADTFpnM/OFuC7o83YX6QEWt8Daa2NLhB+arD7G+4Q=";
+  cargoHash = "sha256-mQQ+zz/xsCFSMRP12FK+opZPjw2yT3ebYv66O/Fn0g0=";
 
   # almost all tests need a DB to test against
   doCheck = false;
