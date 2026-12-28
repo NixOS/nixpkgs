@@ -27,6 +27,9 @@
   readline,
   zlib,
   libiconv,
+
+  # tests
+  testers,
 }:
 
 let
@@ -173,10 +176,17 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    tests.run = callPackage ./test.nix {
-      spidermonkey = finalAttrs.finalPackage;
+    tests = {
+      run = callPackage ./test.nix {
+        spidermonkey = finalAttrs.finalPackage;
+      };
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
     };
-    updateScript = lib.getExe (callPackage ./update.nix { version = lib.versions.major finalAttrs.version; });
+    updateScript = lib.getExe (
+      callPackage ./update.nix { version = lib.versions.major finalAttrs.version; }
+    );
   };
 
   __structuredAttrs = true;
@@ -190,5 +200,8 @@ stdenv.mkDerivation (finalAttrs: {
       bobby285271
     ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [
+      "mozjs-${lib.versions.major finalAttrs.version}"
+    ];
   };
 })
