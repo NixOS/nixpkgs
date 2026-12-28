@@ -665,43 +665,48 @@ in
       echConfigurations = mkOption {
         default = [ ];
         type = types.listOf (
-          types.submodule {
-            options = {
-              configFile = mkOption {
-                type = types.pathWith { inStore = false; };
-                example = "/var/lib/nginx/ech-2026.pem";
-                description = ''
-                  Path to the file containing both private key and ECHConfig in PEM
-                  format.
-
-                  This file will be generated if it does not exist and
-                  {option}`publicName` is set.
-
-                  ::: {.info}
-                  The `ECHConfig` value must be published into a HTTPS resource
-                  record ([RFC 9460]) so clients can retrieve it before setting up
-                  the TLS socket.
-                  :::
-
-                  [RFC 9460](https://www.rfc-editor.org/info/rfc9460/)
-                '';
+          types.submodule (
+            { config, ... }: {
+              config = {
+                configFile = lib.mkIf (config.publicName != null) "/var/lib/nginx/ech-${config.publicName}.pem";
               };
+              options = {
+                configFile = mkOption {
+                  type = types.pathWith { inStore = false; };
+                  defaultText = lib.literalExpression ''mkIf (publicName != null) "/var/lib/nginx/ech-''${publicName}.pem"'';
+                  description = ''
+                    Path to the file containing both private key and ECHConfig in PEM
+                    format.
 
-              publicName = mkOption {
-                type = types.nullOr types.str;
-                default = null;
-                example = "ech.example.com";
-                description = ''
-                  Public name advertised in the ECHConfig.
+                    This file will be generated if it does not exist and
+                    {option}`publicName` is set.
 
-                  This name is visible in the outer ClientHello. This is not
-                  necessarily the hostname of the requested website.
+                    ::: {.info}
+                    The `ECHConfig` value must be published into a HTTPS resource
+                    record ([RFC 9460]) so clients can retrieve it before setting up
+                    the TLS socket.
+                    :::
 
-                  This setting is only required during ECH config generation.
-                '';
+                    [RFC 9460](https://www.rfc-editor.org/info/rfc9460/)
+                  '';
+                };
+
+                publicName = mkOption {
+                  type = types.nullOr types.str;
+                  default = null;
+                  example = "ech.example.com";
+                  description = ''
+                    Public name advertised in the ECHConfig.
+
+                    This name is visible in the outer ClientHello. This is not
+                    necessarily the hostname of the requested website.
+
+                    This setting is only required during ECH config generation.
+                  '';
+                };
               };
-            };
-          }
+            }
+          )
         );
         description = ''
           List of ECH configurations, in order of preference.
