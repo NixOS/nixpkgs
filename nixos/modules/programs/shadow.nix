@@ -255,6 +255,7 @@ in
           allowNullPassword = true;
           showMotd = true;
           lastlog.enable = true;
+          ensuresUserAttention = true;
         };
         chpasswd.rootOK = true;
       };

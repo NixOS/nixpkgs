@@ -158,7 +158,7 @@ in
         PrivateDevices = false;
         DeviceAllow = [ "char-hidraw rw" ];
       })
-      (mkIf config.services.fprintd.enable {
+      (mkIf pamService.fprintAuth {
         # Override upstream PrivateDevices=yes to allow access to /dev/bus/usb/**
         PrivateDevices = false;
         DeviceAllow = [ "char-usb_device rw" ];

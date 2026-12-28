@@ -166,8 +166,8 @@ in
 
       # Fix lockscreen
       security.pam.services = {
-        cinnamon = { };
-        cinnamon-screensaver = { };
+        cinnamon.ensuresUserAttention = true;
+        cinnamon-screensaver.ensuresUserAttention = true;
       };
 
       services.udev.packages = [ pkgs.muffin ];

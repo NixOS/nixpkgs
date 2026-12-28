@@ -23,7 +23,7 @@ in
     services.hypridle.enable = true;
 
     # Hyprlock needs PAM access to authenticate, else it fallbacks to su
-    security.pam.services.hyprlock = { };
+    security.pam.services.hyprlock.ensuresUserAttention = true;
   };
 
   meta.teams = [ lib.teams.hyprland ];

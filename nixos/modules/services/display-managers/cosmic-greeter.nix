@@ -77,6 +77,7 @@ in
     # Required for authentication
     security.pam.services.cosmic-greeter = {
       allowNullPassword = true;
+      ensuresUserAttention = true;
     };
 
     hardware.graphics.enable = true;

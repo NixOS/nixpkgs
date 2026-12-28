@@ -140,7 +140,10 @@ in
       services.upower.enable = config.powerManagement.enable;
       services.libinput.enable = mkDefault true;
 
-      security.pam.services.mate-screensaver.unixAuth = true;
+      security.pam.services.mate-screensaver = {
+        unixAuth = true;
+        ensuresUserAttention = true;
+      };
       security.polkit = {
         enable = true;
         enablePkexecWrapper = mkDefault true;

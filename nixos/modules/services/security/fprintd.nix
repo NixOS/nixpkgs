@@ -26,15 +26,14 @@ in
         default = cfg.enable;
         defaultText = lib.literalExpression "config.services.fprintd.enable";
         description = ''
-          When enabled, PAM services will be configured to use fprintd for authorization.
+          Whether login screens and screen lockers set up by NixOS modules
+          accept fingerprints by default.
 
-          :::{.note}
-          Enabling this option will add fingerprint-based authorization to all
-          PAM services, including those which can authorize users in the background.
-          If this is undesired, you can override this setting on a per-service
-          basis through `config.security.pam.services.<name>.fprintAuth`.
-          See https://github.com/NixOS/nixpkgs/issues/442117
-          :::
+          Use {option}`security.pam.services.<name>.fprintAuth` to enable or
+          disable fingerprints for a single PAM service.
+
+          GDM and the Plasma lock screen ignore this option. They accept
+          fingerprints whenever {option}`services.fprintd.enable` is set.
         '';
       };
 

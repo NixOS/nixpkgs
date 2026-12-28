@@ -369,7 +369,7 @@ in
       extraGroups = [ "video" ];
     };
 
-    security.pam.services.dms-greeter = { };
+    security.pam.services.dms-greeter.ensuresUserAttention = true;
 
     hardware.graphics.enable = mkDefault true;
     services.libinput.enable = mkDefault true;
