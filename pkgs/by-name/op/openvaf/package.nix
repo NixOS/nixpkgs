@@ -3,9 +3,12 @@
   rustPlatform,
   fetchFromGitHub,
   nix-update-script,
-  llvmPackages,
+  llvmPackages_22,
 }:
 
+let
+  llvmPackages = llvmPackages_22;
+in
 rustPlatform.buildRustPackage.override { inherit (llvmPackages) stdenv; } (finalAttrs: {
   pname = "openvaf";
   version = "24.0.2";
