@@ -3,6 +3,7 @@
   libretro,
   makeBinaryWrapper,
   retroarch-bare,
+  stdenv,
   symlinkJoin,
   writeText,
   cores ? [ ],
@@ -47,6 +48,11 @@ symlinkJoin {
     substitute ${settingsPath} $out/share/retroarch/declarative-retroarch.cfg \
       --subst-var-by retroarch "$out"
     wrapProgram $out/bin/retroarch \
+      --add-flags "--appendconfig=$out/share/retroarch/declarative-retroarch.cfg"
+  ''
+  # Finder and Spotlight run the app directly
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    wrapProgram $out/Applications/RetroArch.app/Contents/MacOS/RetroArch \
       --add-flags "--appendconfig=$out/share/retroarch/declarative-retroarch.cfg"
   '';
 
