@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
     hash = "sha256-O4f8CkYTJ/mDYt/WKeFqS8Yzi6qmGijWc88XWIt7AFw=";
   };
 
-  vendorHash = "sha256-J6cQXYq2vsbjd1yrlFV4bdW6aEE9henQCnOWSD4pcH4=";
+  vendorHash = "sha256-H9uPTUXh4vIu3DPRaJCKRcraM2WQ0EgwcHG1p9iGCnM=";
   subPackages = [ "cmd/tg" ] ++ lib.optionals withMcp [ "cmd/tgmcp" ];
 
   nativeBuildInputs = [
