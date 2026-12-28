@@ -38,14 +38,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-allauth-async";
-  version = "65.19.1.1";
+  version = "65.23.0.1";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "glitchtip";
     repo = "django-allauth-async";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KLD1FHR4bhwtW28pid+9K+VOsTxvHyXNQ3UFIjdkJag=";
+    hash = "sha256-dSEl7edITEIO6Ppne6BLwrtBTaLUKGEtuGQYn7Zdx3g=";
   };
 
   nativeBuildInputs = [ gettext ];
