@@ -20820,10 +20820,10 @@ with self;
 
   MailDKIM = buildPerlPackage {
     pname = "Mail-DKIM";
-    version = "1.20230911";
+    version = "1.20261116";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DKIM-1.20230911.tar.gz";
-      hash = "sha256-kecxcoK3JM+9LJtuZjDvFDKISLb8UgPv1w3sL7hyaMo=";
+      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DKIM-1.20261116.tar.gz";
+      hash = "sha256-7o+WxMck5MWhv+I726HZK5c398jyUR046DY59QVoS90=";
     };
     propagatedBuildInputs = [
       CryptOpenSSLRSA
