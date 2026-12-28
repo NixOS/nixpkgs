@@ -1,10 +1,10 @@
 diff --git i/session.c w/session.c
-index 58826db1..658dd911 100644
+index e32c35c3..da3594ec 100644
 --- i/session.c
 +++ w/session.c
-@@ -1053,6 +1053,10 @@ do_setup_env(struct ssh *ssh, Session *s, const char *shell)
- 	if (getenv("TZ"))
- 		child_set_env(&env, &envsize, "TZ", getenv("TZ"));
+@@ -1057,6 +1057,10 @@ do_setup_env(struct ssh *ssh, Session *s, const char *shell)
+ 		    auth_sock_name);
+ 
  
 +	/* NixOS path to the glibc locale archive, to be set in the systemd job */
 +	if (getenv("LOCALE_ARCHIVE"))
