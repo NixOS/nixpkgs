@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ifrextractor-rs";
-  version = "1.6.1";
+  version = "1.7.0";
 
   src = fetchFromGitHub {
     owner = "LongSoft";
     repo = "ifrextractor-rs";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Us9p/W5/fsk3gE9xUIDwbhILe/y9GGTkf1N+qKo1n5U=";
+    hash = "sha256-n8IJeiWF8eWgi95Sa9una5uXMBs6ztyKufVMy5i81uw=";
   };
 
-  cargoHash = "sha256-Co8mzfZJRUCBSEXr65vWbQUtmXZSN1AMgLID/Zo9BVc=";
+  cargoHash = "sha256-yKI45OMD5fSnzWgUyY9v2H2Yp6mOCV7HWWYFA+qX/QI=";
 
   meta = {
     description = "Rust utility to extract UEFI IFR data into human-readable text";
