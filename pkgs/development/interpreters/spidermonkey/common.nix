@@ -179,6 +179,8 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = lib.getExe (callPackage ./update.nix { version = lib.versions.major version; });
   };
 
+  __structuredAttrs = true;
+
   meta = {
     changelog = "https://www.firefox.com/en-US/firefox/${version}/releasenotes/";
     description = "Mozilla's JavaScript engine written in C/C++";
