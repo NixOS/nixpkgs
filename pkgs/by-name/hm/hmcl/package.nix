@@ -163,6 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
     wayland
     alsa-lib
     gtk3
+    (lib.getLib stdenv.cc.cc) # OpenAL bundled with Minecraft 26.1
   ];
 
   installPhase = ''
