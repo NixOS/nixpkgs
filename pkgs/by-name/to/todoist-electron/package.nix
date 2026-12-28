@@ -4,6 +4,8 @@
   appimageTools,
   fetchurl,
   asar,
+  coreutils,
+  gawk,
   makeWrapper,
 }:
 
@@ -44,7 +46,8 @@ appimageTools.wrapAppImage {
 
     . ${makeWrapper}/nix-support/setup-hook
     wrapProgram $out/bin/todoist-electron \
-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+      --set TZ "$(${coreutils}/bin/ls -l /etc/localtime | ${gawk}/bin/awk -F'/zoneinfo/' '{print $2}')"
   '';
 
   meta = {
