@@ -19,7 +19,7 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "intel-graphics-compiler";
-  version = "2.42.6";
+  version = "2.43.9";
 
   srcs = [
     (fetchFromGitHub {
@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
       owner = "intel";
       repo = "intel-graphics-compiler";
       tag = "v${version}";
-      hash = "sha256-QB+b31eYgR4d0g5dMSChsgd5a6Rg5mR8RB2MHSC2SSI=";
+      hash = "sha256-EMV/2ApIJmVmCa3xYiGnmu/EToX4kM+6MRAU/4lbulA=";
     })
     (fetchFromGitHub {
       name = "llvm-project";
@@ -40,8 +40,8 @@ stdenv.mkDerivation rec {
       name = "vc-intrinsics";
       owner = "intel";
       repo = "vc-intrinsics";
-      tag = "v0.25.0";
-      hash = "sha256-ozc1w3V5RqWHwqNHuefZJMN8RAYxrJxH9bd1BEqxfiQ=";
+      tag = "v0.26.0";
+      hash = "sha256-FK2XJYHOKstFHo8LwajwwKzzZaUtiF0p0jjatOk2UOU=";
     })
     (fetchFromGitHub {
       name = "opencl-clang";
@@ -54,8 +54,9 @@ stdenv.mkDerivation rec {
       name = "llvm-spirv";
       owner = "KhronosGroup";
       repo = "SPIRV-LLVM-Translator";
-      tag = "v22.1.7";
-      hash = "sha256-3yOvvT7cJ4Smz3aOJH6kh7CmfMNWaBAz6qxPnRA7zlE=";
+      # Pinned by IGC 2.43.9; the next tag, v22.1.8, needs spirv-headers >= 1.4.370.0.
+      rev = "67b3fc338a3ce0ebce5d249cbc437e8b36ffdeaa";
+      hash = "sha256-ohdYP7opgjorGKaOKPdN9fXbY0OQ7szjvt706CawSZc=";
     })
   ];
 
