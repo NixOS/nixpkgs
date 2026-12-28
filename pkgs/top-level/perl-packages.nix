@@ -18709,10 +18709,10 @@ with self;
 
   JSONPP = buildPerlPackage {
     pname = "JSON-PP";
-    version = "4.16";
+    version = "4.19";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.16.tar.gz";
-      hash = "sha256-i8LxYrr8QmRcSJkFrXJUDw08KEs2DJYpkJUYPDDMl4k=";
+      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.19.tar.gz";
+      hash = "sha256-1TQAaMP2Q5N5j7t3y3khRbjdvv2m/Tibtcx2Qr8hPv8=";
     };
     meta = {
       description = "JSON::XS compatible pure-Perl module";
