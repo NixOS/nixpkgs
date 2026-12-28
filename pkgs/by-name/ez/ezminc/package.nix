@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "EZminc";
-  version = "2.2.00-unstable-2023-10-06";
+  version = "2.2.00-unstable-2025-05-06";
 
   src = fetchFromGitHub {
     owner = "BIC-MNI";
     repo = "EZminc";
-    rev = "5fdf112e837000d155891e423041d7065ea13c3f";
-    hash = "sha256-0KdFIWRHnIHrau0ysGMVpg3oz01UdIvna1y2I4YEWJw=";
+    rev = "93b347fa88ab2292a6aa557f77e06b3d3aeb8c98"; # ITK5 branch
+    hash = "sha256-oSR5IlAYvBYwnaHRDxnmjkWMXerOITlOPyIgj4nubeU=";
   };
 
   postPatch = ''
