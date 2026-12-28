@@ -30,6 +30,7 @@
   libsecret,
   libpng,
   mpfr,
+  nix-update-script,
   nlopt,
   opencascade-occt_8,
   openssl,
@@ -276,6 +277,8 @@ clangStdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
+    updateScript = nix-update-script { };
+
     # SolveSpace constraint solver used by the Design tab, built the way upstream's
     # deps/SLVS does (upstream's own CMakeLists builds only a demo and installs nothing).
     slvs = clangStdenv.mkDerivation {
