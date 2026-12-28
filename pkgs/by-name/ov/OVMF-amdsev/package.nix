@@ -16,14 +16,11 @@ edk2.mkDerivation "OvmfPkg/AmdSev/AmdSevX64.dsc" (finalAttrs: {
     "fd"
   ];
 
-  __structuredAttrs = true;
-
   nativeBuildInputs = [
     util-linux
     nasm
     acpica-tools
   ];
-  strictDeps = true;
 
   hardeningDisable = [
     "format"
@@ -31,7 +28,10 @@ edk2.mkDerivation "OvmfPkg/AmdSev/AmdSevX64.dsc" (finalAttrs: {
     "fortify"
   ];
 
-  buildFlags = lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ];
+  buildFlags = lib.optionals debug [
+    "-D"
+    "DEBUG_ON_SERIAL_PORT=TRUE"
+  ];
   buildConfig = if debug then "DEBUG" else "RELEASE";
 
   # The AmdSev platform embeds a grub image, built by the PREBUILD hook
