@@ -21483,6 +21483,8 @@ self: super: with self; {
 
   torch-memory-saver = callPackage ../development/python-modules/torch-memory-saver { };
 
+  torch-mlir = callPackage ../development/python-modules/torch-mlir { inherit (pkgs) cmake ninja; };
+
   # Required to test triton
   torch-no-triton = self.torch.override { tritonSupport = false; };
 
