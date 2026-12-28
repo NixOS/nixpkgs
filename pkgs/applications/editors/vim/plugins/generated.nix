@@ -21124,12 +21124,12 @@ final: prev: {
 
   vim-fern = buildVimPlugin {
     pname = "vim-fern";
-    version = "1.59.3";
+    version = "1.59.4";
     src = fetchFromGitHub {
       owner = "lambdalisue";
       repo = "vim-fern";
-      tag = "v1.59.3";
-      hash = "sha256-eFk53nR9K6oK3+CaHXNRC7p8cjNEIHiGL0WtPZRTGYc=";
+      tag = "v1.59.4";
+      hash = "sha256-CT+6sAsQVgqYY3XxmTja/UHLBmsFJsZ2E0KomzmhD0U=";
     };
     meta.homepage = "https://github.com/lambdalisue/vim-fern/";
     meta.license = getLicenseFromSpdxId "MIT";
