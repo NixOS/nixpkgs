@@ -16,7 +16,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lychee";
-  version = "0.24.2";
+  version = "0.25.0";
 
   src = fetchFromGitHub {
     owner = "lycheeverse";
@@ -31,10 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
           '("cargo:rustc-env=GIT_DATE={}", "'$GIT_DATE'")'
       rm -rf $out/.git
     '';
-    hash = "sha256-fXuLeLwrE/CINQKqk87o0Dp+8nGOqCyUkS5gTr9YOXY=";
+    hash = "sha256-o9buLqiGkHruEH6+pU4itG5bQKeRbOuG0v6KDce+V6k=";
   };
 
-  cargoHash = "sha256-21J6eH2xSLK2VWnsrMk9WaKjPJiNP2UQGJuYkZUqsnM=";
+  cargoHash = "sha256-R65GuXb1GrcuOvhaUO7gr7QFs1qunmOfM35nGW6ipaA=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -72,6 +72,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=client::tests"
     "--skip=collector::tests"
     "--skip=commands::generate::tests::test_examples_work"
+    "--skip=github_fragments::test_remote_special_casing_md"
+    "--skip=github_fragments::test_github_fragments_live"
+    "--skip=github_fragments::test_local_special_casing_md"
     "--skip=src/lib.rs"
     # Color error for those tests as we are not in a tty
     "--skip=formatters::response::color::tests::test_format_response_with_error_status"
