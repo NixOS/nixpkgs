@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-webencodings";
-  version = "0.6.0.20261104";
+  version = "0.6.0.20261223";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_webencodings";
     inherit (finalAttrs) version;
-    hash = "sha256-MCHX6nARpKUaQ7LcTA5IVsjZsbsaGj0lAKsXciQiWwg=";
+    hash = "sha256-rfGdIumzftztq38komPi81oJDpeOk5sjohjQvWKnuhM=";
   };
 
   build-system = [ setuptools ];
