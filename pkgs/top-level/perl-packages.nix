@@ -6744,10 +6744,10 @@ with self;
 
   CPAN = buildPerlPackage {
     pname = "CPAN";
-    version = "2.36";
+    version = "2.43";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/A/AN/ANDK/CPAN-2.36.tar.gz";
-      hash = "sha256-HXKl60DliOPBDx88hckC6HGxaDdH1ncjOvd3yCv8kJ4=";
+      url = "mirror://cpan/authors/id/A/AN/ANDK/CPAN-2.43.tar.gz";
+      hash = "sha256-YTK4GJbI10d0vay07cpsHt77GqlylWz5bgStQmx38gw=";
     };
     propagatedBuildInputs = [
       ArchiveZip
