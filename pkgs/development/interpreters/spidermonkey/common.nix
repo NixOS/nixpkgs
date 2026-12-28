@@ -98,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
     buildPackages.stdenv.cc
   ];
 
+  strictDeps = true;
+
   setOutputFlags = false; # Configure script only understands --includedir
 
   configureFlags = [
