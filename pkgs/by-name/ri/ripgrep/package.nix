@@ -41,6 +41,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildFeatures = lib.optional withPCRE2 "pcre2";
 
+  env = {
+    CARGO_PROFILE_RELEASE_LTO = "fat";
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
+  };
+
   postFixup = lib.optionalString canRunRg ''
     ${rg} --generate man > rg.1
     installManPage rg.1
