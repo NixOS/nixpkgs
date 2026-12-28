@@ -11,7 +11,6 @@
 
 {
   imports = [
-    ../../profiles/base.nix
     ./sd-image.nix
   ];
 
