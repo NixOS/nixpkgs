@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gowall";
-  version = "0.2.4";
+  version = "0.2.5";
 
   src = fetchFromGitHub {
     owner = "Achno";
     repo = "gowall";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-mogjHIsm+N3/wtrfayiKuYe6REPVrt8xLZDpgdKkX34=";
+    hash = "sha256-jyYPct1DiGs7lLfcSmANXQtJYBZQHbNxs8f3PAFl5Zs=";
   };
 
-  vendorHash = "sha256-nRmW7jGcURbrXVwg5kxmloet2aV2s8JjhEeO1KybtME=";
+  vendorHash = "sha256-GoOz6S0l0Wllmwg6snOIORL/3GmycIHyjsPEzCrgvJo=";
 
   nativeBuildInputs = [
     installShellFiles
