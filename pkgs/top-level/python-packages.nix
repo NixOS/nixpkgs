@@ -14300,6 +14300,8 @@ self: super: with self; {
 
   potr = callPackage ../development/python-modules/potr { };
 
+  potracer = callPackage ../development/python-modules/potracer { };
+
   power = callPackage ../development/python-modules/power { };
 
   powerapi = callPackage ../development/python-modules/powerapi { };
@@ -20775,6 +20777,8 @@ self: super: with self; {
   supabase-functions = callPackage ../development/python-modules/supabase-functions { };
 
   super-collections = callPackage ../development/python-modules/super-collections { };
+
+  supernotelib = callPackage ../development/python-modules/supernotelib { };
 
   superqt = callPackage ../development/python-modules/superqt { };
 
