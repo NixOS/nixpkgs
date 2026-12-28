@@ -26,22 +26,22 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sone";
-  version = "0.24.0";
+  version = "0.25.1";
 
   src = fetchFromGitHub {
     owner = "lullabyX";
     repo = "sone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HBgW0lgd946l2eJuYI5+7TGUfp0MXpGPvKeDBHYi95E=";
+    hash = "sha256-jLRXmuOlkIgEO7JfgbMZgqemXVohyEhY9+J34WPjUkU=";
   };
 
-  cargoHash = "sha256-9T9DDKfCFFpGDYVknuzO7Dj3oGtKXyfdlDuWNn31cks=";
+  cargoHash = "sha256-gXI1JzhK/JNEgYGGJmLrl82OfutV/08lMqacS+Fhhts=";
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-zaX+fsEWaNmgL2Ib3LG5+k2AYbJO/QexXnOtQeHaCDk=";
+    hash = "sha256-VgmYTz8dZp80D0YAgk+rrN9qHcj+fVeZl3uUVmWPvuY=";
   };
 
   nativeBuildInputs = [

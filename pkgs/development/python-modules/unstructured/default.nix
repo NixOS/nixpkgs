@@ -60,6 +60,7 @@
 
   # tests
   freezegun,
+  langdetect-rs,
   networkx,
   pandoc,
   pydantic,
@@ -193,6 +194,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     freezegun
+    langdetect-rs
     networkx
     pandoc
     pydantic
@@ -234,8 +236,6 @@ buildPythonPackage (finalAttrs: {
     "test_unstructured/metrics/test_table_detection_metrics.py"
     "test_unstructured/metrics/test_table_structure.py"
     "test_unstructured/metrics/test_text_extraction.py"
-    # need langdetect-rs, which is not packaged
-    "test_unstructured/partition/common/test_lang.py"
     # need soffice from libreoffice
     "test_unstructured/partition/test_doc.py"
     "test_unstructured/partition/test_ppt.py"

@@ -24,7 +24,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ioquake3";
-  version = "0-unstable-2026-11-04";
+  version = "0-unstable-2026-12-26";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -32,12 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ioquake";
     repo = "ioq3";
-    rev = "52088b9eae247d8e321c8dc1fb49a879652854f9";
-    hash = "sha256-q30yY4aKriB1rmJ3wnUXzbzf/Ba4aiW0/rtYW4/CCGY=";
+    rev = "d145e39361b1463814d27476c319438b9e65877e";
+    hash = "sha256-y0DGGgr7R6zOhGQNZxnphqygOSfVKtlmvM4J0ErS4AE=";
   };
-
-  # https://github.com/ioquake/ioq3/pull/898
-  patches = [ ./fix-readonly-home-crash.patch ];
 
   nativeBuildInputs = [
     bc
