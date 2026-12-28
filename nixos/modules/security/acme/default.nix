@@ -78,7 +78,12 @@ let
 
   accounts = lib.concatMapAttrs (name: conf: {
     ${mkAccountHash conf.server conf} = {
-      inherit (conf) accountKeyType server email;
+      inherit (conf)
+        accountKeyType
+        server
+        email
+        environmentFile
+        ;
     };
   }) cfg.certs;
 
@@ -1331,14 +1336,19 @@ in
               after = [ "acme-setup.service" ];
               description = "Ensure ACME account ${account}";
               path = [ pkgs.lego ];
-              serviceConfig = commonServiceConfig // {
-                StateDirectory = [
-                  "acme/.lego/accounts/${account}"
-                ];
-                BindPaths = [
-                  "${accountDirRoot}${account}:/tmp/accounts"
-                ];
-              };
+              serviceConfig =
+                commonServiceConfig
+                // {
+                  StateDirectory = [
+                    "acme/.lego/accounts/${account}"
+                  ];
+                  BindPaths = [
+                    "${accountDirRoot}${account}:/tmp/accounts"
+                  ];
+                }
+                // lib.optionalAttrs (conf.environmentFile != null) {
+                  EnvironmentFile = conf.environmentFile;
+                };
               script = ''
                 ${lib.optionalString cfg.defaults.enableDebugLogs "set -x"}
                 set -euo pipefail
