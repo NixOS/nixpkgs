@@ -35,14 +35,14 @@
 
 buildPythonPackage rec {
   pname = "poetry";
-  version = "2.5.3";
+  version = "2.5.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-poetry";
     repo = "poetry";
     tag = version;
-    hash = "sha256-1euysW3jNAUcok4O0+G20j9KMgv5Dc18C+CGUKAKCE4=";
+    hash = "sha256-8Yx33lnp1nPNW66LEM4pSuh2H+QR0sFx/cXL3JJ9Ep8=";
   };
 
   build-system = [
