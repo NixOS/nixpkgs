@@ -123,6 +123,9 @@ in
     npmBuildScript = "build:cli:prod";
     installPhase = ''
       runHook preInstall
+      (cd native && npm run build:release)
+      install -Dm755 native/dc_native.*.node -t $out/bin
+      rm -rf native/target
 
       mkdir -p $out/libexec/bitwarden-directory-connector
       cp -R build-cli native node_modules $out/libexec/bitwarden-directory-connector
@@ -131,7 +134,7 @@ in
       chmod +x $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
       mkdir -p $out/bin
       ln -s $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js $out/bin/bitwarden-directory-connector-cli
-
+        HOME=$(mktemp -d) ${lib.getExe nodejs_24} $out/bin/bitwarden-directory-connector-cli --help
       runHook postInstall
     '';
   };
