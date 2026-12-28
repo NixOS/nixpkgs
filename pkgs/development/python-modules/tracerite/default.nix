@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "tracerite";
-  version = "2.3.1";
+  version = "2.6.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sanic-org";
     repo = "tracerite";
     tag = "v${version}";
-    hash = "sha256-UXIQc5rXVaZuZj5xu2X9H38vKWAM+AoKrKfudovUhwA=";
+    hash = "sha256-4vLy6A2ZH4R1g11K56Ts8BbFU4yiqxqABrgN0xHz8vk=";
   };
 
   build-system = [
