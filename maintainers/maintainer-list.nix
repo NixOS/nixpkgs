@@ -11941,6 +11941,12 @@
     github = "highghlow";
     githubId = 132668972;
   };
+  highpon = {
+    email = "s.shiraki.business@gmail.com";
+    github = "highpon";
+    githubId = 54130718;
+    name = "s-shiraki";
+  };
   hirenashah = {
     email = "hiren@hiren.io";
     github = "hirenashah";
