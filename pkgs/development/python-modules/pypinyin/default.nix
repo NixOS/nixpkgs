@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "pypinyin";
-  version = "0.55.0";
+  version = "0.56.0";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "mozillazg";
     repo = "python-pinyin";
     tag = "v${version}";
-    hash = "sha256-Xd5dxEiaByjtZmlORyK4cBPfNyIcZwbF40SvEKZ24Ks=";
+    hash = "sha256-pqYjDKxmfILhWiz0HfmicDYelJMiEGIgPoLa76uLthI=";
   };
 
   nativeCheckInputs = [
