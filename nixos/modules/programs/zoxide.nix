@@ -14,6 +14,9 @@ let
   cfg = config.programs.zoxide;
 
   cfgFlags = concatStringsSep " " cfg.flags;
+  fishInit = pkgs.runCommandLocal "zoxide-init.fish" { } ''
+    ${getExe cfg.package} init fish ${cfgFlags} > "$out"
+  '';
 
 in
 {
@@ -59,9 +62,13 @@ in
         eval "$(${getExe cfg.package} init bash ${cfgFlags} )"
       '');
       fish.interactiveShellInit = mkIf cfg.enableFishIntegration (mkAfter ''
-        ${getExe cfg.package} init fish ${cfgFlags} | source
+        if set --query _ZO_ECHO; or set --query _ZO_RESOLVE_SYMLINKS
+          ${getExe cfg.package} init fish ${cfgFlags} | source
+        else
+          source ${fishInit}
+        end
       '');
-      xonsh.config = ''
+      xonsh.config = mkIf cfg.enableXonshIntegration ''
         execx($(${getExe cfg.package} init xonsh ${cfgFlags}), 'exec', __xonsh__.ctx, filename='zoxide')
       '';
     };
