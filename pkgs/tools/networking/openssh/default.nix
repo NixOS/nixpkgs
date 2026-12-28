@@ -1,25 +1,17 @@
 {
   callPackage,
   lib,
-  fetchurl,
   fetchpatch,
   autoreconfHook,
 }:
 let
   common = opts: callPackage (import ./common.nix opts) { };
-
-  # Gets the OpenSSH mirror URL.
-  urlFor = version: "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
 in
 {
-  openssh = common rec {
+  openssh = common {
     pname = "openssh";
     version = "10.7p2";
-
-    src = fetchurl {
-      url = urlFor version;
-      hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
-    };
+    hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
 
     extraPatches = [
       # Use ssh-keysign from PATH
@@ -38,15 +30,11 @@ in
     };
   };
 
-  openssh_hpn = common rec {
+  openssh_hpn = common {
     pname = "openssh-with-hpn";
     version = "10.6p2";
+    hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
     extraDesc = " with high performance networking patches";
-
-    src = fetchurl {
-      url = urlFor version;
-      hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
-    };
 
     extraPatches =
       let
@@ -92,15 +80,11 @@ in
     };
   };
 
-  openssh_gssapi = common rec {
+  openssh_gssapi = common {
     pname = "openssh-with-gssapi";
     version = "10.6p2";
+    hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
     extraDesc = " with GSSAPI support";
-
-    src = fetchurl {
-      url = urlFor version;
-      hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
-    };
 
     extraPatches = [
       ./ssh-keysign-8.5.patch
