@@ -421,6 +421,7 @@ python3Packages.buildPythonApplication rec {
       withoutCheckDeps = home-assistant.overridePythonAttrs {
         pname = "home-assistant-without-check-deps";
         doCheck = false;
+        dontCheckPythonMetadata = true;
       };
     };
   };
