@@ -23162,8 +23162,6 @@ self: super: with self; {
 
   webthing-ws = callPackage ../development/python-modules/webthing-ws { };
 
-  weconnect = callPackage ../development/python-modules/weconnect { };
-
   weheat = callPackage ../development/python-modules/weheat { };
 
   werkzeug = callPackage ../development/python-modules/werkzeug { };
