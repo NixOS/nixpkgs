@@ -17,19 +17,19 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "pocket-id";
-  version = "3.4.0";
+  version = "3.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pocket-id";
     repo = "pocket-id";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-U9EaHNtjiY25Dt13w+s7jwiRQeNMVMj/MrO7WIYcQrM=";
+    hash = "sha256-lP2KVomZYkLdNTrDRU3xN5bz6UsL+KFmmjN9/pGz6lw=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  vendorHash = "sha256-48uJT2wPJ+X2hfMjYcRc60HIR9sS9tafnPw0WO5vdgA=";
+  vendorHash = "sha256-Y2LGBkVdcChKnMng1TaGL/OjVuK+FxQR/S40a8Ug/GE=";
 
   subPackages = [ "cmd" ];
 
