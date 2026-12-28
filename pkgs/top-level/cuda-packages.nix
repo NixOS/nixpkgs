@@ -44,8 +44,8 @@ let
   #   - NVIDIA dropped linux-aarch64 (pre-Thor Jetson) support for CUDA 12 after 9.20.0, so we keep 9.20.0 for Jetson with
   #     CUDA 12.
   #   - Jetson Orin is supported with CUDA 13 only from CUDA 13.2, when it moved to linux-sbsa.
-  # - cusolvermp: cuTensorNet 26.11 checks for cuSOLVERMp >= 0.9.1 and < 0.10.0 at runtime. Both versions use
-  #   libcusolverMp.so.0, so use 0.9.1 throughout each package set.
+  # - cusolvermp: cuTensorNet 26.11 checks for cuSOLVERMp >= 0.9.1 and < 0.10.0 at runtime.
+  #   cuTensorNet 26.12 checks for cuSOLVERMp >= 0.10.0 and < 0.11.0 at runtime.
   # - cusparselt:
   #   - 0.7.0 requires CUDA 12.8 or newer, so we keep 0.6.3 for CUDA 12.6.
   #   - 0.8.x supports CUDA 12.9 and newer, so we keep 0.7.1 for CUDA 12.8.
@@ -228,10 +228,10 @@ let
     cuda = "13.5.1";
     cudnn = "9.29.0";
     cudss = "1.0.0";
-    cuquantum = "26.11.0";
-    cusolvermp = "0.9.1";
+    cuquantum = "26.12.0";
+    cusolvermp = "0.10.0";
     cusparselt = "0.10.0";
-    cutensor = "2.8.1";
+    cutensor = "2.9.0";
     nppplus = "0.10.0";
     nvcomp = "6.1.0";
     nvidia-driver = "620.70.06";
