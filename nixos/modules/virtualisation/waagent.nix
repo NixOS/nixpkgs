@@ -242,7 +242,7 @@ in
   options.services.waagent = {
     enable = lib.mkEnableOption "Windows Azure Linux Agent";
 
-    package = lib.mkPackageOption pkgs "waagent" { };
+    package = lib.mkPackageOption pkgs "walinuxagent" { };
 
     extraPackages = lib.mkOption {
       default = [ ];
@@ -273,11 +273,11 @@ in
     boot.initrd.kernelModules = [ "ata_piix" ];
     networking.firewall.allowedUDPPorts = [ 68 ];
 
-    services.udev.packages = with pkgs; [ waagent ];
+    services.udev.packages = with pkgs; [ walinuxagent ];
 
     boot.initrd.services.udev = with pkgs; {
       # Provide waagent-shipped udev rules in initrd too.
-      packages = [ waagent ];
+      packages = [ walinuxagent ];
       # udev rules shell out to chmod, cut and readlink, which are all
       # provided by pkgs.coreutils, which is in services.udev.path, but not
       # boot.initrd.services.udev.binPackages.
