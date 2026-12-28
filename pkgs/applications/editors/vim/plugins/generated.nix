@@ -15473,12 +15473,12 @@ final: prev: {
 
   promise-async = buildVimPlugin {
     pname = "promise-async";
-    version = "1.0.0-unstable-2024-08-04";
+    version = "2.0.0";
     src = fetchFromGitHub {
       owner = "kevinhwang91";
       repo = "promise-async";
-      rev = "119e8961014c9bfaf1487bf3c2a393d254f337e2";
-      hash = "sha256-9eM66brPjiFlY64vmBetRYrKnpDyN7+/URMm4GsGimA=";
+      tag = "v2.0.0";
+      hash = "sha256-dUVO3Nt4JXbcv9udBcoOA/fEdEj9+HTyOy7DXks4lkw=";
     };
     meta.homepage = "https://github.com/kevinhwang91/promise-async/";
     meta.license = getLicenseFromSpdxId "BSD-3-Clause";
