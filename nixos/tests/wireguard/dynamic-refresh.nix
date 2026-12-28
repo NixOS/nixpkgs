@@ -72,6 +72,8 @@ in
           };
         };
 
+        networking.extraHosts = lib.mkOverride 60 "192.168.1.${toString nodes.server.virtualisation.test.nodeNumber} server";
+
         specialisation.update-hosts.configuration = {
           networking.extraHosts =
             let
