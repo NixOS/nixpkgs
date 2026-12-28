@@ -10,6 +10,7 @@
   libxkbcommon,
   libx11,
   libxcursor,
+  libxfixes,
   libxi,
   libxrandr,
   vulkan-loader,
@@ -31,6 +32,7 @@ let
     libxkbcommon
     libx11
     libxcursor
+    libxfixes
     libxi
     libxrandr
     vulkan-loader
@@ -48,7 +50,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ski";
-  version = "0.7.16";
+  version = "0.7.17";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -57,10 +59,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "ilyamiro";
     repo = "Ski";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gBSSs2W/Hfo6XsuJvbmrDS1G/w8yxOm4RxFeAd+BDuQ=";
+    hash = "sha256-aCNHrTJyUjAkNsHZYBeap4puwd69cPVehtRFapK47cs=";
   };
 
-  cargoHash = "sha256-oeXzYKjAYOERLbl38YpIx3cZZkSsdUPrH6l5my9m7Mk=";
+  cargoHash = "sha256-ceLn3Rx1kOokbNLYqvQaDLsoiZ5LjYzmzBWmauAVpEU=";
 
   nativeBuildInputs = [
     pkg-config
