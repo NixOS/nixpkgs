@@ -1,0 +1,53 @@
+From 93d5e9b8b62313383f586131dd413ef39ffb028b Mon Sep 17 00:00:00 2001
+From: phanirithvij <phanirithvij2000@gmail.com>
+Date: Tue, 8 Dec 2026 19:21:26 +0530
+Subject: [PATCH 3/4] fix karma sandbox
+
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
+---
+ karma.conf.js | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/karma.conf.js b/karma.conf.js
+index c72b323c..5b54c8da 100644
+--- a/karma.conf.js
++++ b/karma.conf.js
+@@ -3,19 +3,24 @@ module.exports = function (config) {
+   var junitOutputDir = 'junit'
+ 
+   config.set({
+-    browserDisconnectTimeout: 20000,
++    browserDisconnectTimeout: 300000,
+     customLaunchers: {
+       ChromeHeadlessNoSandbox: {
+         base: 'ChromeHeadless',
+         flags: [
++          '--no-sandbox',
+           '--disable-gpu',
+-          '--no-sandbox'
++          '--disable-dev-shm-usage'
+         ]
+       },
+       CustomElectron: {
+         base: 'Electron',
+         require: __dirname + '/test/electron/test-main.js',
+-        flags: ['--no-sandbox'],
++        flags: [
++          '--no-sandbox',
++          '--disable-gpu',
++          '--disable-dev-shm-usage'
++        ],
+         browserWindowOptions: {
+           webPreferences: {
+             preload: __dirname + '/resources/preload.js',
+@@ -46,6 +51,9 @@ module.exports = function (config) {
+       outputDir: junitOutputDir + '/karma', // results will be saved as outputDir/browserName.xml
+       outputFile: undefined, // if included, results will be saved as outputDir/browserName/outputFile
+       suite: '' // suite will become the package name attribute in xml testsuite element
+-    }
++    },
++
++    browserNoActivityTimeout: 3000000,
++    pingTimeout: 3000000
+   })
+ }

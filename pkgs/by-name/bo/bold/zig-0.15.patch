@@ -1,0 +1,158 @@
+diff --git a/build.zig.zon b/build.zig.zon
+--- a/build.zig.zon
++++ b/build.zig.zon
+@@ -4,11 +4,11 @@
+ 
+     .dependencies = .{
+         .@"zig-yaml" = .{
+-            .url = "https://github.com/kubkon/zig-yaml/archive/497fca7c3bfc84807547a48f97a15faf3b302024.tar.gz",
+-            .hash = "zig_yaml-0.1.0-C1161nurAgA_fBRSFEaMD7RmHuefuwtP8n99inEXTi_F",
++            .url = "https://codeload.github.com/kubkon/zig-yaml/tar.gz/a6c2cd8760bf45c49b17a3f6259c4dfe3ded528e?filename=archive.tar.gz",
++            .hash = "zig_yaml-0.2.0-C1161pmrAgDnipDTh_4v4RQD27XN5GNaVlzzvlXf1jfW",
+         },
+         .@"zig-dis-x86_64" = .{
+-            .url = "https://github.com/kubkon/zig-dis-x86_64/archive/5c57c8b922d15d57c0addb42ca8f0eadb5776fe0.tar.gz",
++            .url = "https://codeload.github.com/kubkon/zig-dis-x86_64/tar.gz/5c57c8b922d15d57c0addb42ca8f0eadb5776fe0?filename=archive.tar.gz",
+             .hash = "zig_dis_x86_64-0.0.1-bnhOUan2AwCq_1M_JlJCpTB5ve3z1xLVNNyyxLHfWg8D",
+         },
+     },
+diff --git a/src/MachO.zig b/src/MachO.zig
+index 89f5287..ca67c18 100644
+--- a/src/MachO.zig
++++ b/src/MachO.zig
+@@ -2516,8 +2516,7 @@ fn writeLoadCommands(self: *MachO) !struct { usize, usize, usize } {
+     defer gpa.free(buffer);
+ 
+     var stream = std.io.fixedBufferStream(buffer);
+-    var cwriter = std.io.countingWriter(stream.writer());
+-    const writer = cwriter.writer();
++    const writer = stream.writer();
+ 
+     var ncmds: usize = 0;
+ 
+@@ -2588,7 +2587,7 @@ fn writeLoadCommands(self: *MachO) !struct { usize, usize, usize } {
+         }
+     }
+ 
+-    const uuid_cmd_offset = @sizeOf(macho.mach_header_64) + cwriter.bytes_written;
++    const uuid_cmd_offset = @sizeOf(macho.mach_header_64) + stream.pos;
+     try writer.writeStruct(self.uuid_cmd);
+     ncmds += 1;
+ 
+@@ -2616,7 +2615,7 @@ fn writeLoadCommands(self: *MachO) !struct { usize, usize, usize } {
+         ncmds += 1;
+     }
+ 
+-    assert(cwriter.bytes_written == needed_size);
++    assert(stream.pos == needed_size);
+ 
+     try self.file.pwriteAll(buffer, @sizeOf(macho.mach_header_64));
+ 
+diff --git a/src/UnwindInfo.zig b/src/UnwindInfo.zig
+index 95aab86..623c6a9 100644
+--- a/src/UnwindInfo.zig
++++ b/src/UnwindInfo.zig
+@@ -281,8 +281,7 @@ pub fn write(info: UnwindInfo, macho_file: *MachO, buffer: []u8) !void {
+     const header = macho_file.sections.items(.header)[macho_file.unwind_info_sect_index.?];
+ 
+     var stream = std.io.fixedBufferStream(buffer);
+-    var cwriter = std.io.countingWriter(stream.writer());
+-    const writer = cwriter.writer();
++    const writer = stream.writer();
+ 
+     const common_encodings_offset: u32 = @sizeOf(macho.unwind_info_section_header);
+     const common_encodings_count: u32 = info.common_encodings_count;
+@@ -339,17 +338,17 @@ pub fn write(info: UnwindInfo, macho_file: *MachO, buffer: []u8) !void {
+     }
+ 
+     for (info.pages.items) |page| {
+-        const start = cwriter.bytes_written;
++        const start = stream.pos;
+         try page.write(info, macho_file, writer);
+-        const nwritten = cwriter.bytes_written - start;
++        const nwritten = stream.pos - start;
+         if (nwritten < second_level_page_bytes) {
+             try writer.writeByteNTimes(0, second_level_page_bytes - nwritten);
+         }
+     }
+ 
+-    const padding = buffer.len - cwriter.bytes_written;
++    const padding = buffer.len - stream.pos;
+     if (padding > 0) {
+-        @memset(buffer[cwriter.bytes_written..], 0);
++        @memset(buffer[stream.pos..], 0);
+     }
+ }
+ 
+diff --git a/src/dyld_info/Trie.zig b/src/dyld_info/Trie.zig
+--- a/src/dyld_info/Trie.zig
++++ b/src/dyld_info/Trie.zig
+@@ -141 +141 @@
+-    var fifo = std.fifo.LinearFifo(Node.Index, .Dynamic).init(allocator);
++    var fifo = std.ArrayList(Node.Index).init(allocator);
+@@ -144 +144 @@
+-    try fifo.writeItem(self.root.?);
++    try fifo.append(self.root.?);
+@@ -146 +146,4 @@
+-    while (fifo.readItem()) |next_index| {
++    var fifo_index: usize = 0;
++    while (fifo_index < fifo.items.len) {
++        const next_index = fifo.items[fifo_index];
++        fifo_index += 1;
+@@ -150 +153 @@
+-            try fifo.writeItem(edge.node);
++            try fifo.append(edge.node);
+@@ -184,2 +187,2 @@
+-    var stream = std.io.countingWriter(std.io.null_writer);
+-    const writer = stream.writer();
++    var stream: std.Io.Writer.Discarding = .init(&.{});
++    const writer = &stream.writer;
+@@ -194 +197 @@
+-        try leb.writeUleb128(writer, stream.bytes_written);
++        try leb.writeUleb128(writer, stream.fullCount());
+@@ -210 +213 @@
+-    node_size += @intCast(stream.bytes_written);
++    node_size += @intCast(stream.fullCount());
+diff --git a/src/dyld_info/bind.zig b/src/dyld_info/bind.zig
+index b5a9ee1..b3655da 100644
+--- a/src/dyld_info/bind.zig
++++ b/src/dyld_info/bind.zig
+@@ -565,13 +565,12 @@ pub const LazyBind = struct {
+ 
+         try self.offsets.ensureTotalCapacityPrecise(gpa, self.entries.items.len);
+ 
+-        var cwriter = std.io.countingWriter(self.buffer.writer(gpa));
+-        const writer = cwriter.writer();
++        const writer = self.buffer.writer(gpa);
+ 
+         var addend: i64 = 0;
+ 
+         for (self.entries.items) |entry| {
+-            self.offsets.appendAssumeCapacity(@as(u32, @intCast(cwriter.bytes_written)));
++            self.offsets.appendAssumeCapacity(@as(u32, @intCast(self.buffer.items.len)));
+ 
+             const sym = entry.target.getSymbol(ctx);
+             const name = sym.getName(ctx);
+diff --git a/src/relocatable.zig b/src/relocatable.zig
+index c245349..4bd2e38 100644
+--- a/src/relocatable.zig
++++ b/src/relocatable.zig
+@@ -469,8 +469,7 @@ fn writeLoadCommands(macho_file: *MachO) !struct { usize, usize } {
+     defer gpa.free(buffer);
+ 
+     var stream = std.io.fixedBufferStream(buffer);
+-    var cwriter = std.io.countingWriter(stream.writer());
+-    const writer = cwriter.writer();
++    const writer = stream.writer();
+ 
+     var ncmds: usize = 0;
+ 
+@@ -502,7 +501,7 @@ fn writeLoadCommands(macho_file: *MachO) !struct { usize, usize } {
+         }
+     }
+ 
+-    assert(cwriter.bytes_written == needed_size);
++    assert(stream.pos == needed_size);
+ 
+     try macho_file.file.pwriteAll(buffer, @sizeOf(macho.mach_header_64));
+ 

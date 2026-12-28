@@ -1,0 +1,63 @@
+diff --git a/build.gradle b/build.gradle
+index d94ce3a..6385e1f 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -23,7 +23,6 @@ plugins {
+ 
+     id 'org.cadixdev.licenser' version '0.6.1'
+     id 'com.adarshr.test-logger' version '4.0.0'
+-    id 'edu.sc.seis.macAppBundle' version '2.3.0'
+     id 'de.undercouch.download' version '5.6.0'
+     id 'com.github.johnrengelman.shadow' version '8.1.1'
+     id 'com.github.ben-manes.versions' version '0.52.0'
+@@ -277,25 +276,6 @@ shadowJar {
+     archiveClassifier.set('')
+ }
+ 
+-macAppBundle {
+-    mainClassName = 'com.atlauncher.App'
+-    appName = 'ATLauncher'
+-    appStyle = 'universalJavaApplicationStub'
+-    runtimeConfigurationName = 'shadow'
+-    jarTask = 'shadowJar'
+-    icon = 'src/main/resources/assets/image/icon.icns'
+-    javaProperties.put('user.dir', '$APP_ROOT/Contents/Java')
+-    javaProperties.put('apple.laf.useScreenMenuBar', 'true')
+-    javaExtras.put("-Djna.nosys", "true")
+-    javaExtras.put("-Djava.net.preferIPv4Stack", "true")
+-    javaExtras.put("-Dawt.useSystemAAFontSettings", "on")
+-    javaExtras.put("-Dswing.aatext", "true")
+-    bundleExtras.put("JVMVersion", project.targetCompatibility.toString() + "+")
+-}
+-
+-copyToResourcesJava {
+-    rename("ATLauncher-${project.version}.jar", "ATLauncher.jar")
+-}
+ 
+ def currentYear() {
+     def df = new SimpleDateFormat("yyyy")
+@@ -340,18 +320,6 @@ tasks.register('prepareTestLauncher', Jar) {
+     }
+ }
+ 
+-task createMacApp(type: Zip) {
+-    dependsOn createApp, shadowJar, downloadNewerUniversalJavaApplicationStub
+-    from("$buildDir/macApp") {
+-        include "${project.name}.app/**"
+-        exclude "${project.name}.app/Contents/MacOS"
+-    }
+-    from("$buildDir/macApp") {
+-        include "${project.name}.app/Contents/MacOS/**"
+-        fileMode 0777
+-    }
+-    archiveFileName = "${project.name}-${project.version}.zip"
+-}
+ 
+ task generateThirdPartyLibraries {
+     doLast {
+@@ -393,5 +361,3 @@ tasks.named("dependencyUpdates").configure {
+ build.finalizedBy copyArtifacts
+ shadowJar.dependsOn jar
+ startScripts.dependsOn shadowJar
+-createAppZip.dependsOn downloadNewerUniversalJavaApplicationStub
+-createDmg.dependsOn downloadNewerUniversalJavaApplicationStub

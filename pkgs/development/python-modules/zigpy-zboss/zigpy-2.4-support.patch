@@ -1,0 +1,123 @@
+From e71945c29ad9868e1446102f6dfc76c56d87be1b Mon Sep 17 00:00:00 2001
+From: Dirk Tostmann <tostmann@gmail.com>
+Date: Mon, 2 Nov 2026 11:58:28 +0100
+Subject: [PATCH] test: keep the suite green on zigpy 2.4
+
+zigpy 2.4 sends a Green Power Proxy Commissioning Mode broadcast from
+permit(), which startup() calls as permit(0). The mock NCP does not answer
+APS.DataReq from that endpoint, so 65 of the 154 tests time out on zigpy
+2.4.1, and the zigpy<3 requirement of this branch installs that version.
+
+- Answer APS.DataReq from the Green Power endpoint in the base mock.
+- Match the last three requests of test_info without a TSN. zigpy 2.4 takes
+  one more for that broadcast, and the request fields stay checked.
+
+Tests only. 154 passed on zigpy 1.6.0, 2.0.0, 2.0.1, 2.1.0, 2.2.0, 2.3.0,
+2.4.0 and 2.4.1 (Python 3.13), on 2.4.1 with Python 3.12 and 3.14, and on
+2.3.0 with Python 3.14. ruff 0.15.12 clean.
+---
+ tests/application/test_startup.py | 26 ++++++++++++++------------
+ tests/conftest.py                 | 19 +++++++++++++++++++
+ 2 files changed, 33 insertions(+), 12 deletions(-)
+
+diff --git a/tests/application/test_startup.py b/tests/application/test_startup.py
+index d99dcc7..a8f106b 100644
+--- a/tests/application/test_startup.py
++++ b/tests/application/test_startup.py
+@@ -183,45 +183,47 @@ async def test_info(make_application, caplog):
+             CoordinatorVersion=coordinator_version)]
+     )
+ 
++    # Match these three without a TSN: zigpy 2.4 takes one more for the Green Power
++    # broadcast it sends before them.
+     zboss_server.reply_once_to(
+         request=c.ZDO.PermitJoin.Req(
+-            TSN=20,
++            partial=True,
+             DestNWK=t.NWK(
+                 zigpy.types.BroadcastAddress.ALL_ROUTERS_AND_COORDINATOR
+             ),
+             PermitDuration=t.uint8_t(0),
+             TCSignificance=t.uint8_t(0),
+         ),
+-        responses=[c.ZDO.PermitJoin.Rsp(
+-            TSN=20,
++        responses=lambda req: c.ZDO.PermitJoin.Rsp(
++            TSN=req.TSN,
+             StatusCat=t.StatusCategory(4),
+             StatusCode=t.StatusCodeGeneric.OK,
+-        )]
++        ),
+     )
+ 
+     zboss_server.reply_once_to(
+         request=c.ZDO.PermitJoin.Req(
+-            TSN=21,
++            partial=True,
+             DestNWK=t.NWK(0x0000),
+             PermitDuration=t.uint8_t(0),
+             TCSignificance=t.uint8_t(0x01),
+         ),
+-        responses=[c.ZDO.PermitJoin.Rsp(
+-            TSN=21,
++        responses=lambda req: c.ZDO.PermitJoin.Rsp(
++            TSN=req.TSN,
+             StatusCat=t.StatusCategory(4),
+             StatusCode=t.StatusCodeGeneric.OK,
+-        )]
++        ),
+     )
+ 
+     zboss_server.reply_once_to(
+         request=c.NcpConfig.NCPModuleReset.Req(
+-            TSN=22, Option=t.ResetOptions(0)
++            partial=True, Option=t.ResetOptions(0)
+         ),
+-        responses=[c.NcpConfig.NCPModuleReset.Rsp(
+-            TSN=22,
++        responses=lambda req: c.NcpConfig.NCPModuleReset.Rsp(
++            TSN=req.TSN,
+             StatusCat=t.StatusCategory(4),
+             StatusCode=t.StatusCodeGeneric.OK
+-        )]
++        ),
+     )
+ 
+     await app.startup(auto_form=False)
+diff --git a/tests/conftest.py b/tests/conftest.py
+index 3bfa434..e802cab 100644
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -20,6 +20,9 @@
+ LOGGER = logging.getLogger(__name__)
+ 
+ FAKE_SERIAL_PORT = "/dev/ttyFAKE0"
++# Literal: zigpy.zgp.types.GP_ENDPOINT is missing on zigpy 1.6.0 and 2.0.x, which
++# the requirement still allows.
++GP_ENDPOINT = 242
+ 
+ 
+ # Globally handle async tests and error on unawaited coroutines
+@@ -270,6 +273,22 @@ class BaseServerZBOSS(ZBOSS):
+     align_structs = False
+     version = None
+ 
++    # Registered by the __init__ loop of the subclasses, the bare server stays
++    # without responders.
++    @reply_to(c.APS.DataReq.Req(partial=True, SrcEndpoint=GP_ENDPOINT))
++    def on_green_power_request(self, req):
++        """Confirm the Green Power broadcast zigpy 2.4 sends from permit()."""
++        return c.APS.DataReq.Rsp(
++            TSN=req.TSN,
++            StatusCat=t.StatusCategory(1),
++            StatusCode=t.StatusCodeGeneric.OK,
++            DstAddr=req.DstAddr,
++            DstEndpoint=req.DstEndpoint,
++            SrcEndpoint=req.SrcEndpoint,
++            TxTime=1,
++            DstAddrMode=req.DstAddrMode,
++        )
++
+     async def _flatten_responses(self, request, responses):
+         if responses is None:
+             return

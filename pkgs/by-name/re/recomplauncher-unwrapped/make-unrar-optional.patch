@@ -1,0 +1,59 @@
+diff --git a/src-tauri/Cargo.toml b/src-tauri/Cargo.toml
+index 65752cd..27d4edc 100644
+--- a/src-tauri/Cargo.toml
++++ b/src-tauri/Cargo.toml
+@@ -44,7 +44,7 @@ sevenz-rust = "0.6"
+ nod = { version = "1.4", default-features = false, features = ["compress-bzip2", "compress-zlib", "compress-zstd"] }
+ chd = "0.4"
+ lz4_flex = { version = "0.11", default-features = false, features = ["std", "safe-decode"] }
+-unrar = "0.5"
++unrar = { version = "0.5", optional = true }
+ flate2 = "1"
+ zstd = "0.13"
+ # .tar.xz releases. Already built in for backhand's xz AppImages; named here since install.rs uses it.
+diff --git a/src-tauri/src/gamebanana.rs b/src-tauri/src/gamebanana.rs
+index a624d2c..d974f26 100644
+--- a/src-tauri/src/gamebanana.rs
++++ b/src-tauri/src/gamebanana.rs
+@@ -229,6 +229,10 @@ pub fn extract(archive: &Path, to: &Path) -> Result<(), Error> {
+         }
+         r.map_err(|e| bad(e.to_string()))
+     } else if head.starts_with(b"Rar!\x1A\x07") {
++        #[cfg(not(feature = "unrar"))]
++        return Err(Error::Msg("This build can't open rar files.".into()));
++        #[cfg(feature = "unrar")]
++        {
+         let mut a = unrar::Archive::new(archive).open_for_processing().map_err(|e| bad(e.to_string()))?;
+         let mut count = 0usize;
+         while let Some(h) = a.read_header().map_err(|e| bad(e.to_string()))? {
+@@ -251,6 +255,7 @@ pub fn extract(archive: &Path, to: &Path) -> Result<(), Error> {
+             };
+         }
+         Ok(())
++        }
+     } else {
+         Err(Error::Msg("That download isn't a zip, 7z or rar.".into()))
+     }
+@@ -1204,6 +1209,7 @@ mod tests {
+         assert_eq!(got.unwrap_err().to_string(), TOO_DEEP);
+     }
+ 
++    #[cfg(feature = "unrar")]
+     #[test]
+     fn unpacks_rar() {
+         // A sample from the unrar crate itself, when it's in the local registry.
+diff --git a/src-tauri/src/plugins.rs b/src-tauri/src/plugins.rs
+index c45545b..a08d765 100644
+--- a/src-tauri/src/plugins.rs
++++ b/src-tauri/src/plugins.rs
+@@ -1229,8 +1229,8 @@ async fn install_zip(
+     };
+     let file_name = u.path_segments().and_then(|s| s.last()).filter(|s| !s.is_empty()).unwrap_or("download.zip").to_string();
+     let low = file_name.to_lowercase();
+-    if !(low.ends_with(".zip") || low.ends_with(".7z") || low.ends_with(".rar")) {
+-        return Err(Error::Msg("Plugins can install .zip, .7z and .rar files only.".into()));
++    if !(low.ends_with(".zip") || low.ends_with(".7z") || cfg!(feature = "unrar") && low.ends_with(".rar")) {
++        return Err(Error::Msg(if cfg!(feature = "unrar") { "Plugins can install .zip, .7z and .rar files only." } else { "Plugins can install .zip and .7z files only." }.into()));
+     }
+     let dl_dir = st.dir.join("cache").join("plugin-downloads");
+     // Where the file really is, after the site's redirects (each one checked).

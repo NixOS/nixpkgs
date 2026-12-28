@@ -1,0 +1,46 @@
+{
+  lib,
+  aiohttp,
+  buildPythonPackage,
+  fetchFromGitHub,
+  pytest-asyncio,
+  python-dotenv,
+  pytestCheckHook,
+  uv-build,
+}:
+
+buildPythonPackage (finalAttrs: {
+  pname = "bandcamp-async-api";
+  version = "0.4.0";
+  pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "ALERTua";
+    repo = "bandcamp_async_api";
+    tag = finalAttrs.version;
+    hash = "sha256-kh8txPn6sunfwJpYfxkYyxAjxt+fPyjIzMbVROpUdr0=";
+  };
+
+  build-system = [
+    uv-build
+  ];
+
+  dependencies = [
+    aiohttp
+  ];
+
+  pythonImportsCheck = [ "bandcamp_async_api" ];
+
+  nativeCheckInputs = [
+    pytest-asyncio
+    python-dotenv
+    pytestCheckHook
+  ];
+
+  meta = {
+    description = "Modern, asynchronous Python client for the Bandcamp API";
+    homepage = "https://github.com/ALERTua/bandcamp_async_api";
+    license = lib.licenses.gpl3Only;
+    maintainers = with lib.maintainers; [ SuperSandro2000 ];
+  };
+})

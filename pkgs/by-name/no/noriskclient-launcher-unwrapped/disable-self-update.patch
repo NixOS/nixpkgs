@@ -1,0 +1,17 @@
+--- a/src-tauri/src/utils/updater_utils.rs
++++ b/src-tauri/src/utils/updater_utils.rs
+@@ -121,10 +121,14 @@
+ /// # Returns
+ ///
+ /// * `Result<Option<UpdateCheckResult>>` - Detailed update information with the pending update, or None if up to date.
++#[allow(unreachable_code)]
+ pub async fn check_update_available_detailed(
+     app_handle: &AppHandle,
+     is_beta_channel: bool,
+ ) -> AppResult<Option<UpdateCheckResult>> {
++    // Updates are managed by Nix
++    return Ok(None);
++
+     let current_version = app_handle.package_info().version.to_string();
+     let channel = if is_beta_channel { "Beta" } else { "Stable" };
+ 

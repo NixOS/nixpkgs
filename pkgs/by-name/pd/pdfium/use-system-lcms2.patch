@@ -1,0 +1,14 @@
+--- a/core/fxcodec/BUILD.gn
++++ b/core/fxcodec/BUILD.gn
+@@ -130,10 +130,9 @@ source_set("fxcodec") {
+   ]
+   public_deps = [
+-    "../../third_party:fx_lcms2",
++    "../../third_party:lcms2",
+     "../../third_party:libopenjpeg2",
+     "../fxcrt",
+   ]
+   deps = [
+-    "../../third_party:lcms2",
+     "../../third_party:zlib",
+     "../fxge",

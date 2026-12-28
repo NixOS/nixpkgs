@@ -1,0 +1,33 @@
+load("@rules_rust//rust:toolchain.bzl", "rust_stdlib_filegroup", "rust_toolchain")
+
+package(default_visibility = ["//visibility:public"])
+
+rust_stdlib_filegroup(
+    name = "rust_stdlib",
+    srcs = glob(["rust_lib/**"]),
+)
+
+rust_toolchain(
+    name = "rust_nix_impl",
+    binary_ext = "",
+    cargo = "bin/cargo",
+    clippy_driver = "bin/clippy-driver",
+    default_edition = "2021",
+    dylib_ext = "@dylib_ext@",
+    exec_triple = "@rust_triple@",
+    rust_doc = "bin/rustdoc",
+    rust_std = ":rust_stdlib",
+    rustc = "bin/rustc",
+    staticlib_ext = ".a",
+    stdlib_linkflags = [
+        "-lpthread",
+        "-ldl",
+    ],
+    target_triple = "@rust_triple@",
+)
+
+toolchain(
+    name = "rust_nix_toolchain",
+    toolchain = ":rust_nix_impl",
+    toolchain_type = "@rules_rust//rust:toolchain_type",
+)

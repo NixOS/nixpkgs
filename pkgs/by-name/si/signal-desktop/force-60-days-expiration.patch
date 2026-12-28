@@ -1,0 +1,26 @@
+--- a/scripts/get-expire-time.mts
++++ b/scripts/get-expire-time.mts
+@@ -17,9 +17,7 @@
+ const UPDATABLE_BUILD_VALID_DURATION = 60 * DAY;
+ const NOT_UPDATABLE_BUILD_VALID_DURATION = 30 * DAY;
+ 
+-const validDuration = isNotUpdatable
+-  ? NOT_UPDATABLE_BUILD_VALID_DURATION
+-  : UPDATABLE_BUILD_VALID_DURATION;
++const validDuration = 60 * DAY;
+ const buildExpiration = buildCreation + validDuration;
+ 
+ const localProductionPath = join(
+--- a/ts/util/buildExpiration.std.ts
++++ b/ts/util/buildExpiration.std.ts
+@@ -72,9 +72,7 @@
+     return true;
+   }
+ 
+-  const expirationMs = autoDownloadUpdate
+-    ? UPDATABLE_BUILD_VALID_DURATION
+-    : NO_AUTO_DOWNLOAD_VALID_DURATION;
++  const expirationMs = 60 * DAY;
+ 
+   const safeExpirationMs = expirationMs + DAY;
+ 

@@ -1,0 +1,200 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7ae5611..46e0141 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.28...3.30)
+ 
+ include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/common/bootstrap.cmake" NO_POLICY_SCOPE)
+ 
+-project(obs-studio VERSION ${OBS_VERSION_CANONICAL})
++project(obs-studio VERSION ${OBS_VERSION_CANONICAL} LANGUAGES C CXX OBJC OBJCXX Swift)
+ 
+ if(CMAKE_HOST_SYSTEM_NAME MATCHES "Windows")
+   include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/windows/architecture.cmake")
+diff --git a/cmake/common/osconfig.cmake b/cmake/common/osconfig.cmake
+index 4c30147..e01c098 100644
+--- a/cmake/common/osconfig.cmake
++++ b/cmake/common/osconfig.cmake
+@@ -8,8 +8,8 @@ if(CMAKE_HOST_SYSTEM_NAME STREQUAL "Windows")
+   list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/windows")
+   set(OS_WINDOWS TRUE)
+ elseif(CMAKE_HOST_SYSTEM_NAME STREQUAL "Darwin")
+-  set(CMAKE_C_EXTENSIONS FALSE)
+-  set(CMAKE_CXX_EXTENSIONS FALSE)
++  # With GNU extensions: in strict C17 and C++17, the macOS 27 SDK's modules
++  # (simd, which AVFoundation imports, and libc++'s std) miss INFINITY.
+   list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/macos")
+   set(OS_MACOS TRUE)
+ elseif(CMAKE_HOST_SYSTEM_NAME MATCHES "Linux|FreeBSD|OpenBSD")
+diff --git a/cmake/macos/compilerconfig.cmake b/cmake/macos/compilerconfig.cmake
+index 7478e3d..4904852 100644
+--- a/cmake/macos/compilerconfig.cmake
++++ b/cmake/macos/compilerconfig.cmake
+@@ -5,9 +5,7 @@ include_guard(GLOBAL)
+ option(ENABLE_COMPILER_TRACE "Enable clang time-trace" OFF)
+ mark_as_advanced(ENABLE_COMPILER_TRACE)
+ 
+-if(NOT XCODE)
+-  message(FATAL_ERROR "Building OBS Studio on macOS requires Xcode generator.")
+-endif()
++# Nixpkgs builds with Ninja, and the SDK it provides, without xcodebuild.
+ 
+ enable_language(Swift)
+ 
+@@ -61,7 +59,6 @@ function(check_sdk_requirements)
+   endif()
+ endfunction()
+ 
+-check_sdk_requirements()
+ 
+ # Enable dSYM generator for release builds
+ string(APPEND CMAKE_C_FLAGS_RELEASE " -g")
+diff --git a/cmake/macos/defaults.cmake b/cmake/macos/defaults.cmake
+index 7c6daf4..f0a56ff 100644
+--- a/cmake/macos/defaults.cmake
++++ b/cmake/macos/defaults.cmake
+@@ -14,7 +14,6 @@ endif()
+ 
+ include(xcode)
+ 
+-include(buildspec)
+ 
+ # SWIG hard codes the directory to its library directory at compile time. As obs-deps need to be relocatable, we need to
+ # force SWIG to look for its files in a directory relative to the PREFIX_PATH. The best way to ensure this is to set the
+@@ -30,12 +29,13 @@ endforeach()
+ set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL TRUE)
+ # Enable RPATH support for generated binaries
+ set(CMAKE_MACOSX_RPATH TRUE)
+-# Use RPATHs from build tree _in_ the build tree
+-set(CMAKE_BUILD_WITH_INSTALL_RPATH FALSE)
++# Use the bundle's RPATHs and install names in the build tree, which the bundle is made from
++set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
++set(CMAKE_INSTALL_NAME_DIR "@rpath")
+ # Do not add default linker search paths to RPATH
+ set(CMAKE_INSTALL_RPATH_USE_LINK_PATH FALSE)
+-# Use common bundle-relative RPATH for installed targets
+-set(CMAKE_INSTALL_RPATH "@executable_path/../Frameworks")
++# Use common bundle-relative RPATH for installed targets, before any given
++list(PREPEND CMAKE_INSTALL_RPATH "@executable_path/../Frameworks")
+ # Ignore any dependent packages installed via Homebrew
+ list(APPEND CMAKE_IGNORE_PREFIX_PATH "/opt/homebrew" "/usr/local")
+ 
+diff --git a/cmake/macos/helpers.cmake b/cmake/macos/helpers.cmake
+index e7e64ef..4863629 100644
+--- a/cmake/macos/helpers.cmake
++++ b/cmake/macos/helpers.cmake
+@@ -4,6 +4,18 @@ include_guard(GLOBAL)
+ 
+ include(helpers_common)
+ 
++# _xcode_attribute_compile_options: Gives other generators the compiler options of an Xcode attribute
++function(_xcode_attribute_compile_options target key value)
++  if(XCODE OR NOT value STREQUAL YES)
++    return()
++  endif()
++  if(key STREQUAL CLANG_ENABLE_OBJC_ARC)
++    target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:OBJC,OBJCXX>:-fobjc-arc>)
++  elseif(key STREQUAL CLANG_ENABLE_MODULES)
++    target_compile_options(${target} PRIVATE $<$<COMPILE_LANGUAGE:OBJC,OBJCXX>:-fmodules>)
++  endif()
++endfunction()
++
+ # set_target_xcode_properties: Sets Xcode-specific target attributes
+ function(set_target_xcode_properties target)
+   set(options "")
+@@ -16,6 +28,7 @@ function(set_target_xcode_properties target)
+   while(_STXP_PROPERTIES)
+     list(POP_FRONT _STXP_PROPERTIES key value)
+     set_property(TARGET ${target} PROPERTY XCODE_ATTRIBUTE_${key} "${value}")
++    _xcode_attribute_compile_options(${target} ${key} "${value}")
+   endwhile()
+ endfunction()
+ 
+@@ -31,6 +44,9 @@ function(set_target_properties_obs target)
+   while(_STPO_PROPERTIES)
+     list(POP_FRONT _STPO_PROPERTIES key value)
+     set_property(TARGET ${target} PROPERTY ${key} "${value}")
++    if(key MATCHES "^XCODE_ATTRIBUTE_(.+)$")
++      _xcode_attribute_compile_options(${target} ${CMAKE_MATCH_1} "${value}")
++    endif()
+   endwhile()
+ 
+   get_target_property(target_type ${target} TYPE)
+@@ -135,14 +151,6 @@ function(set_target_properties_obs target)
+ 
+       set_target_properties(${target} PROPERTIES XCODE_ATTRIBUTE_CODE_SIGN_ENTITLEMENTS "${entitlements_file}")
+ 
+-      add_custom_command(
+-        TARGET ${target}
+-        POST_BUILD
+-        COMMAND /bin/ln -fs obs-frontend-api.dylib libobs-frontend-api.1.dylib
+-        WORKING_DIRECTORY "$<TARGET_BUNDLE_CONTENT_DIR:${target}>/Frameworks"
+-        COMMENT "Create symlink for legacy obs-frontend-api"
+-      )
+-
+       if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/cmake/macos/qt.conf")
+         target_add_resource(${target} "${CMAKE_CURRENT_SOURCE_DIR}/cmake/macos/qt.conf")
+       endif()
+@@ -257,6 +265,16 @@ function(set_target_properties_obs target)
+       )
+     endif()
+ 
++    # The install name Xcode gives it, which NO_SONAME keeps other generators from giving
++    if(NOT XCODE)
++      if(is_framework)
++        set(install_name "$<TARGET_BUNDLE_DIR_NAME:${target}>/Versions/A/$<TARGET_FILE_NAME:${target}>")
++      else()
++        set(install_name "$<TARGET_FILE_NAME:${target}>")
++      endif()
++      target_link_options(${target} PRIVATE "LINKER:-install_name,@rpath/${install_name}")
++    endif()
++
+     set_property(GLOBAL APPEND PROPERTY _OBS_FRAMEWORKS ${target})
+     set_property(GLOBAL APPEND PROPERTY _OBS_DEPENDENCIES ${target})
+   elseif(target_type STREQUAL MODULE_LIBRARY)
+diff --git a/cmake/macos/xcode.cmake b/cmake/macos/xcode.cmake
+index fc06a62..8705251 100644
+--- a/cmake/macos/xcode.cmake
++++ b/cmake/macos/xcode.cmake
+@@ -160,6 +160,8 @@ endif()
+ set(CMAKE_COLOR_DIAGNOSTICS TRUE)
+ 
+ # Disable usage of RPATH in build or install configurations
+-set(CMAKE_SKIP_RPATH TRUE)
++if(XCODE)
++  set(CMAKE_SKIP_RPATH TRUE)
++endif()
+ # Have Xcode set default RPATH entries
+ set(CMAKE_XCODE_ATTRIBUTE_LD_RUNPATH_SEARCH_PATHS "@executable_path/../Frameworks")
+diff --git a/frontend/CMakeLists.txt b/frontend/CMakeLists.txt
+index 3883a53..40aaaaa 100644
+--- a/frontend/CMakeLists.txt
++++ b/frontend/CMakeLists.txt
+@@ -92,7 +92,7 @@ foreach(graphics_library IN ITEMS opengl metal d3d11)
+     target_compile_definitions(
+       obs-studio
+       PRIVATE
+-        DL_${graphics_library_U}="$<$<IF:$<PLATFORM_ID:Windows>,TARGET_FILE_NAME,TARGET_SONAME_FILE_NAME>:OBS::libobs-${graphics_library}>"
++        DL_${graphics_library_U}="$<$<PLATFORM_ID:Darwin>:@executable_path/../Frameworks/>$<$<IF:$<PLATFORM_ID:Windows>,TARGET_FILE_NAME,TARGET_SONAME_FILE_NAME>:OBS::libobs-${graphics_library}>"
+     )
+   else()
+     target_compile_definitions(obs-studio PRIVATE DL_${graphics_library_U}="")
+diff --git a/libobs-metal/CMakeLists.txt b/libobs-metal/CMakeLists.txt
+index e9afd5f..1231e86 100644
+--- a/libobs-metal/CMakeLists.txt
++++ b/libobs-metal/CMakeLists.txt
+@@ -45,6 +45,14 @@ target_sources(
+ 
+ target_link_libraries(libobs-metal PRIVATE OBS::libobs)
+ 
++target_compile_options(
++  libobs-metal
++  PRIVATE
++    "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-import-objc-header ${CMAKE_CURRENT_SOURCE_DIR}/libobs-metal-Bridging-Header.h>"
++    "$<$<COMPILE_LANGUAGE:Swift>:SHELL:-Xcc -fmodules>"
++)
++set_target_properties(libobs-metal PROPERTIES Swift_LANGUAGE_VERSION 6 Swift_MODULE_NAME libobs_metal)
++
+ target_enable_feature(libobs "Metal renderer")
+ 
+ set_property(SOURCE OBSMetalRenderer.swift APPEND PROPERTY COMPILE_FLAGS -emit-objc-header)

@@ -1,0 +1,186 @@
+diff --git a/libkmod/libkmod.c b/libkmod/libkmod.c
+index f4510d0..c94ff24 100644
+--- a/libkmod/libkmod.c
++++ b/libkmod/libkmod.c
+@@ -162,12 +162,15 @@ static int log_priority(const char *priority)
+ 	return 0;
+ }
+ 
+-static const char *dirname_default_prefix = MODULE_DIRECTORY;
++static const char *dirname_default_prefixes[] = {
++	MODULESDIRS,
++	NULL
++};
+ 
+ static char *get_kernel_release(const char *dirname)
+ {
+ 	struct utsname u;
+-	char *p;
++	char *p, *dirname_prefix;
+ 
+ 	if (dirname != NULL)
+ 		return path_make_absolute_cwd(dirname);
+@@ -175,8 +178,42 @@ static char *get_kernel_release(const char *dirname)
+ 	if (uname(&u) < 0)
+ 		return NULL;
+ 
+-	if (asprintf(&p, "%s/%s", dirname_default_prefix, u.release) < 0)
+-		return NULL;
++	if ((dirname_prefix = getenv("MODULE_DIR")) != NULL) {
++		if(asprintf(&p, "%s/%s", dirname_prefix, u.release) < 0)
++			return NULL;
++	} else {
++		size_t i;
++		char buf[PATH_MAX];
++
++		for (i = 0; dirname_default_prefixes[i] != NULL; i++) {
++			int plen;
++			struct stat dirstat;
++
++			plen = snprintf(buf, sizeof(buf), "%s/%s", dirname_default_prefixes[i], u.release);
++			if (plen < 0)
++				return NULL;
++			else if (plen >= PATH_MAX)
++				continue;
++
++			if (dirname_default_prefixes[i + 1] != NULL) {
++				if (stat(buf, &dirstat) < 0) {
++					if (errno == ENOENT)
++						continue;
++					else
++						return NULL;
++				}
++
++				if (!S_ISDIR(dirstat.st_mode))
++					continue;
++			}
++
++			p = malloc(plen + 1);
++			if (p == NULL)
++				return NULL;
++			memcpy(p, buf, plen + 1);
++			break;
++		}
++	}
+ 
+ 	return p;
+ }
+diff --git a/meson.build b/meson.build
+index a0cf675..59975c5 100644
+--- a/meson.build
++++ b/meson.build
+@@ -193,6 +193,25 @@ datadir = prefixdir / get_option('datadir')
+ 
+ distconfdir = get_option('distconfdir')
+ moduledir = get_option('moduledir')
++modulesdirs = get_option('modulesdirs')
++
++modulesdirs_list = []
++foreach dir : modulesdirs
++  if not dir.startswith('/')
++    error('User provided modulesdirs, \'@0@\' is not an absolute path.'.format(dir))
++  endif
++  modulesdirs_list += ['/' + dir.strip('/')]
++endforeach
++
++modulesdirs_define = ''
++foreach dir : modulesdirs_list
++  if modulesdirs_define != ''
++    modulesdirs_define += ','
++  endif
++  modulesdirs_define += '"' + dir + '"'
++endforeach
++
++add_project_arguments('-DMODULESDIRS=' + modulesdirs_define, language : 'c')
+ 
+ bashcompletiondir = get_option('bashcompletiondir')
+ fishcompletiondir = get_option('fishcompletiondir')
+diff --git a/meson_options.txt b/meson_options.txt
+index 3d41fae..b58a7d2 100644
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -12,6 +12,13 @@ option(
+   description : 'Directory to look for kernel modules. Default: /lib/modules',
+ )
+ 
++option(
++  'modulesdirs',
++  type : 'array',
++  value : ['/lib/modules'],
++  description : 'Kernel modules directories.',
++)
++
+ option(
+   'bashcompletiondir',
+   type : 'string',
+diff --git a/tools/static-nodes.c b/tools/static-nodes.c
+index 9af30eb..ae6ab07 100644
+--- a/tools/static-nodes.c
++++ b/tools/static-nodes.c
+@@ -17,10 +17,11 @@
+ #include <unistd.h>
+ #include <sys/stat.h>
+ #include <sys/types.h>
+-#include <sys/utsname.h>
+ 
+ #include <shared/util.h>
+ 
++#include <libkmod/libkmod.h>
++
+ #include "kmod.h"
+ 
+ struct static_nodes_format {
+@@ -143,8 +144,8 @@ static void help(void)
+ 
+ static int do_static_nodes(int argc, char *argv[])
+ {
+-	struct utsname kernel;
+ 	char modules[PATH_MAX], buf[PATH_MAX];
++	struct kmod_ctx *ctx;
+ 	const char *output = NULL;
+ 	FILE *in = NULL, *out = NULL;
+ 	const struct static_nodes_format *format = &static_nodes_format_human;
+@@ -193,35 +194,26 @@ static int do_static_nodes(int argc, char *argv[])
+ 		}
+ 	}
+ 
+-	if (uname(&kernel) < 0) {
+-		fputs("Error: uname failed!\n", stderr);
++	ctx = kmod_new(NULL, NULL);
++	if (ctx == NULL) {
++		fprintf(stderr, "Error: failed to create kmod context\n");
+ 		ret = EXIT_FAILURE;
+ 		goto finish;
+ 	}
+ 
+-	r = snprintf(modules, sizeof(modules), MODULE_DIRECTORY "/%s/modules.devname",
+-		     kernel.release);
+-	if (r >= (int)sizeof(modules)) {
+-		fprintf(stderr,
+-			"Error: could not open " MODULE_DIRECTORY
+-			"/%s/modules.devname - path too long\n",
+-			kernel.release);
++	if (snprintf(modules, sizeof(modules), "%s/modules.devname", kmod_get_dirname(ctx)) < 0) {
++		fprintf(stderr, "Error: path to modules.devname is too long\n");
+ 		ret = EXIT_FAILURE;
+ 		goto finish;
+ 	}
++	kmod_unref(ctx);
+ 	in = fopen(modules, "re");
+ 	if (in == NULL) {
+ 		if (errno == ENOENT) {
+-			fprintf(stderr,
+-				"Warning: " MODULE_DIRECTORY
+-				"/%s/modules.devname not found - ignoring\n",
+-				kernel.release);
++			fprintf(stderr, "Warning: %s not found - ignoring\n", modules);
+ 			ret = EXIT_SUCCESS;
+ 		} else {
+-			fprintf(stderr,
+-				"Error: could not open " MODULE_DIRECTORY
+-				"/%s/modules.devname - %m\n",
+-				kernel.release);
++			fprintf(stderr, "Error: could not open %s - %m\n", modules);
+ 			ret = EXIT_FAILURE;
+ 		}
+ 		goto finish;

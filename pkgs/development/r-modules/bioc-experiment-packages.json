@@ -1,0 +1,3570 @@
+{
+  "extraArgs": {
+    "biocVersion": "3.24"
+  },
+  "packages": {
+    "ALL": {
+      "name": "ALL",
+      "version": "1.56.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "01ykm0lsy5hxhv08hr93j39w6qvn45y548rbyznqb41ip08qwnpw",
+      "depends": ["Biobase"]
+    },
+    "ALLMLL": {
+      "name": "ALLMLL",
+      "version": "1.54.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0fxajmi6p094fkx01dy0g7ydwnflcyigfh4vq6rchvxxkhr43463",
+      "depends": ["affy"]
+    },
+    "ARRmData": {
+      "name": "ARRmData",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1k6h0j4m1d3gw92bjmky8xwbmhglyvd96ipq41sf9d64w4rwgmqf",
+      "depends": []
+    },
+    "ASICSdata": {
+      "name": "ASICSdata",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1lllfqmgwj16sw0r1kac47lnmw0cywxsms0qnw6j3dza0s0nd5dw",
+      "depends": []
+    },
+    "AWAggregatorData": {
+      "name": "AWAggregatorData",
+      "version": "1.4.0",
+      "spdx": ["MIT"],
+      "sha256": "0lb3217gp4fpnrsckbc125nqh3rnsvjrq5g72m7dwlcx5gl2ynhc",
+      "depends": ["ExperimentHub"]
+    },
+    "Affyhgu133A2Expr": {
+      "name": "Affyhgu133A2Expr",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1xf0y8fihfaxrnfpvqxzvf6j3fdb2cnfc0s7pc636rp21kw85526",
+      "depends": []
+    },
+    "Affyhgu133Plus2Expr": {
+      "name": "Affyhgu133Plus2Expr",
+      "version": "1.48.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1jaim5wc5fafcmcgh9riwhgsd9j47qywi0skjc5nk829x9gy20dh",
+      "depends": []
+    },
+    "Affyhgu133aExpr": {
+      "name": "Affyhgu133aExpr",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1gwdvspm0wl1cybyjxba4g1n15zagnffmy227gckvf9pfpkf2bky",
+      "depends": []
+    },
+    "AffymetrixDataTestFiles": {
+      "name": "AffymetrixDataTestFiles",
+      "version": "0.52.0",
+      "spdx": ["LGPL-2.1-only"],
+      "sha256": "1hc82lja66ixgg73jnhi262gr9w2fl4waixl9mzy6z717k3q8qlz",
+      "depends": []
+    },
+    "Affymoe4302Expr": {
+      "name": "Affymoe4302Expr",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "16p159azpkv5rd4sr42w0sfdnsr5zx40ic6a7cznyrxdl3axcpg8",
+      "depends": []
+    },
+    "AmpAffyExample": {
+      "name": "AmpAffyExample",
+      "version": "1.54.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "0k7lf51djd57v53p7qjjrjky9abal53j5yyj0r5hdly7lh4rxgc5",
+      "depends": ["affy"]
+    },
+    "AnnotatedBCGEData": {
+      "name": "AnnotatedBCGEData",
+      "version": "1.0.0",
+      "spdx": ["CC0-1.0"],
+      "sha256": "152j63ah8njhh10rv49r9l6fhr6c64i5j27kfqfcaqfdlqsknd9w",
+      "depends": ["BiocFileCache", "SummarizedExperiment", "cli", "dplyr", "readr", "readxl", "rlang", "stringr", "tibble", "tidyr", "zen4R"]
+    },
+    "AshkenazimSonChr21": {
+      "name": "AshkenazimSonChr21",
+      "version": "1.44.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1541kcky2j1bbb09mnw5bc6q1gpnqs9217i10vpas9wgh3kv673s",
+      "depends": []
+    },
+    "AssessORFData": {
+      "name": "AssessORFData",
+      "version": "1.32.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1500rd8nnwsxdvj5ypd5gbky245rly5hlxa75j6lx7l0y42qirbr",
+      "depends": ["DECIPHER", "RSQLite"]
+    },
+    "BeadArrayUseCases": {
+      "name": "BeadArrayUseCases",
+      "version": "1.51.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "03ys4kfv3fjq88jvyip8jq69yz601bayq4ncy4bpvrrvnchc9dcg",
+      "depends": ["GEOquery", "beadarray", "limma"]
+    },
+    "BeadSorted_Saliva_EPIC": {
+      "name": "BeadSorted.Saliva.EPIC",
+      "version": "1.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "13zaf5jpkjfrk8afbwgg7pg0p8pfa28s30fv2x3kmpgb1274hbg6",
+      "depends": ["ExperimentHub", "minfi"]
+    },
+    "BioImageDbs": {
+      "name": "BioImageDbs",
+      "version": "1.22.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1abbvgfzfg3bv4v04gb099i437nj1dc5h62lr42282k3y8cmlsk8",
+      "depends": ["AnnotationHub", "EBImage", "ExperimentHub", "animation", "einsum", "filesstrings", "magick", "magrittr", "markdown", "rmarkdown"]
+    },
+    "BioPlex": {
+      "name": "BioPlex",
+      "version": "1.20.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0jfs71iy6ikkqjlmrxvy0yvpgr39dq284jy48pm36gwsz735wlm3",
+      "depends": ["BiocFileCache", "GEOquery", "SummarizedExperiment", "graph"]
+    },
+    "BloodCancerMultiOmics2017": {
+      "name": "BloodCancerMultiOmics2017",
+      "version": "1.34.0",
+      "spdx": ["LGPL-3.0-only"],
+      "sha256": "1f7825m8f225h7g4ii8xy6wlvay0b0jv5al3zrcgy4rj563rp2jg",
+      "depends": ["Biobase", "DESeq2", "RColorBrewer", "SummarizedExperiment", "beeswarm", "devtools", "dplyr", "ggdendro", "ggplot2", "glmnet", "gtable", "ipflasso", "reshape2", "scales", "survival", "tibble"]
+    },
+    "CCl4": {
+      "name": "CCl4",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0hs5j9amymv7bfmvjsljzwg7wmqnrxh234zkrln9j1380svm2b5g",
+      "depends": ["Biobase", "limma"]
+    },
+    "CLAMPData": {
+      "name": "CLAMPData",
+      "version": "1.0.0",
+      "spdx": ["MIT"],
+      "sha256": "1k1ab1jbp3nhcjqsh76kp26m1a8kyaaa1p0z0xv3x4z69w607sis",
+      "depends": ["ExperimentHub"]
+    },
+    "CLL": {
+      "name": "CLL",
+      "version": "1.54.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "0f2h5b2wbqzzqf8d358xr87wrdjdyrxnksxfxxay36b85ncgfdv0",
+      "depends": ["Biobase", "affy"]
+    },
+    "CLLmethylation": {
+      "name": "CLLmethylation",
+      "version": "1.34.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1h73ixz7qz2kql6pcjab64ylvyf7p4knf5ahrxd7rfaghacs1nza",
+      "depends": ["ExperimentHub", "SummarizedExperiment"]
+    },
+    "COHCAPanno": {
+      "name": "COHCAPanno",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0ma1835yic9i1ws3v1n3r4fnxs75p5k5ky9hpaqm5wkbnkvpdax7",
+      "depends": []
+    },
+    "CONFESSdata": {
+      "name": "CONFESSdata",
+      "version": "1.42.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0k5627v003ngc6azhxqrpsj4achjm6pxsnb0r42iw61rhxf6lzav",
+      "depends": []
+    },
+    "COPDSexualDimorphism_data": {
+      "name": "COPDSexualDimorphism.data",
+      "version": "1.50.0",
+      "spdx": ["LGPL-2.1-only"],
+      "sha256": "0d7a2sv8s30g8ap8fv14vbcks5s9bw45pmzsyzk19asyam1xilfa",
+      "depends": []
+    },
+    "COSMIC_67": {
+      "name": "COSMIC.67",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1gi2b31q6plx0k8c64imla4l3s7sjqmwzchrrn32wqg46m805wfc",
+      "depends": ["GenomicRanges", "SummarizedExperiment", "VariantAnnotation"]
+    },
+    "CRCL18": {
+      "name": "CRCL18",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "19x9a336q695vkhz5y8nijf3gs67gp6fp3fzna5qv96zhpbdidj9",
+      "depends": ["Biobase"]
+    },
+    "CardinalWorkflows": {
+      "name": "CardinalWorkflows",
+      "version": "1.46.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "184fbd5p4mawgrinbzma5pm2gl0dsqx2c1l2aa2ajwkz9504rz77",
+      "depends": ["Cardinal"]
+    },
+    "CellMapperData": {
+      "name": "CellMapperData",
+      "version": "1.40.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "14gzwjhwbgpajsjm4jkgi41bss76fa34cg88b3i621yc99m9srp9",
+      "depends": ["CellMapper", "ExperimentHub"]
+    },
+    "ChAMPdata": {
+      "name": "ChAMPdata",
+      "version": "2.46.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1m0j6f64dbbd6xd71p48b7ff66mj54b8m59pqf69m5h0kzb9r41f",
+      "depends": ["BiocGenerics", "GenomicRanges"]
+    },
+    "ChIPDBData": {
+      "name": "ChIPDBData",
+      "version": "1.4.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "179n7kixyayq36qyxjb2dbwmg725ahyx27z81hrigpfd77ndsq14",
+      "depends": ["ExperimentHub"]
+    },
+    "ChIPXpressData": {
+      "name": "ChIPXpressData",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0zqsinx38wi0gy1amgj46fc56c74c2yg5j8frsmzq7bix305yg00",
+      "depends": ["bigmemory"]
+    },
+    "ChIPexoQualExample": {
+      "name": "ChIPexoQualExample",
+      "version": "1.38.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1sgmqgc75ic5zfl9qj741j2y0366d5km76l0zr6pydpppl979nvj",
+      "depends": []
+    },
+    "ChimpHumanBrainData": {
+      "name": "ChimpHumanBrainData",
+      "version": "1.52.0",
+      "spdx": ["MIT"],
+      "sha256": "0dm6l0cxpin4gmh2j8nfj7qfx3sll23c8xsx04shwyk2sa2r0i0z",
+      "depends": ["affy", "hexbin", "limma", "qvalue", "statmod"]
+    },
+    "CluMSIDdata": {
+      "name": "CluMSIDdata",
+      "version": "1.30.0",
+      "spdx": ["MIT"],
+      "sha256": "1lf0b5bagbn5j75qkw38aw9y69r8ajxcq3j0gz4fv69kn37c6m9s",
+      "depends": []
+    },
+    "CoSIAdata": {
+      "name": "CoSIAdata",
+      "version": "1.14.0",
+      "spdx": ["MIT"],
+      "sha256": "0ivfy3vhxsxqxilnvy4885zdbynpydncqppj8rl0mi2f236x9xfy",
+      "depends": ["ExperimentHub"]
+    },
+    "ConnectivityMap": {
+      "name": "ConnectivityMap",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "07174kwn65ssrgal5mxlxjlknxs1ixc2440qc4vqwhrhdjvzps64",
+      "depends": []
+    },
+    "CopyNeutralIMA": {
+      "name": "CopyNeutralIMA",
+      "version": "1.32.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1rpcsd2xyxh5iqv0hwxm7cpw6dqwjgd69kf613dqh8l2bwa403iy",
+      "depends": ["ExperimentHub", "Rdpack"]
+    },
+    "CopyhelpeR": {
+      "name": "CopyhelpeR",
+      "version": "1.46.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "07arqi960q89n5fk08rw5317rdqlckq3xjhl3m51vhx6aifc8c7a",
+      "depends": []
+    },
+    "CytoMethIC": {
+      "name": "CytoMethIC",
+      "version": "1.10.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "07l43gqlkp5s80lw6saxjlwgblnbl56sc58qzj7i58qhf32hjy89",
+      "depends": ["BiocManager", "BiocParallel", "ExperimentHub", "sesame", "sesameData"]
+    },
+    "DAPARdata": {
+      "name": "DAPARdata",
+      "version": "1.44.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1q29b4k1y68jrbyx00dx8jni2j50dps6nbgfwn5i806qlpdbplsa",
+      "depends": ["MSnbase"]
+    },
+    "DExMAdata": {
+      "name": "DExMAdata",
+      "version": "1.22.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1bsm9jr1ksyhsn296nlf6vf870lpyfgpqfz1gv6yx8q1h4fxdbml",
+      "depends": ["Biobase"]
+    },
+    "DLBCL": {
+      "name": "DLBCL",
+      "version": "1.54.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0vljhbbqjjg83y9m16zwbncv0lb32hl1qvhnn0hhqdqzknaacjc4",
+      "depends": ["Biobase", "graph"]
+    },
+    "DMRcatedata": {
+      "name": "DMRcatedata",
+      "version": "2.32.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1vjfhjan1pha1fppsa09lfksysbva4080hsi45makd85va9drlax",
+      "depends": ["ExperimentHub", "GenomicFeatures", "Gviz", "IlluminaHumanMethylation450kanno_ilmn12_hg19", "IlluminaHumanMethylationEPICanno_ilm10b4_hg19", "plyr", "readxl", "rtracklayer"]
+    },
+    "DMRsegaldata": {
+      "name": "DMRsegaldata",
+      "version": "1.2.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1jyk4idjff03spkgjb3zr4apr7f5fwxsa7j4igcwkdnpb2r9mzwb",
+      "depends": ["ExperimentHub"]
+    },
+    "DNAZooData": {
+      "name": "DNAZooData",
+      "version": "1.14.0",
+      "spdx": ["MIT"],
+      "sha256": "0y9z4vxi1imxm6znw4z96lkzcdq9b6hrvl0flvnc5m2wxan3y2gm",
+      "depends": ["BiocFileCache", "HiCExperiment", "S4Vectors", "rjson"]
+    },
+    "DaparToolshedData": {
+      "name": "DaparToolshedData",
+      "version": "1.0.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "12mc4krdaxjc3jvv9flib3whi1h19l892qlwhgh07kjavkg58lns",
+      "depends": ["AnnotationHub", "ExperimentHub", "QFeatures", "S4Vectors"]
+    },
+    "DeSousa2013": {
+      "name": "DeSousa2013",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0d36yi5d2fvn4aryc3wxh6arbnffrn9vb6whq9q7gn9wnkvdxcmq",
+      "depends": ["AnnotationDbi", "Biobase", "ConsensusClusterPlus", "ROCR", "affy", "cluster", "frma", "frmaTools", "gplots", "hgu133plus2_db", "hgu133plus2frmavecs", "pamr", "rgl", "siggenes", "survival", "sva"]
+    },
+    "DoReMiTra": {
+      "name": "DoReMiTra",
+      "version": "1.4.0",
+      "spdx": ["MIT"],
+      "sha256": "1ra5y1mcy102cm4n09aw56w52grryliskf8279slja1qivgrg4dl",
+      "depends": ["AnnotationHub", "ExperimentHub", "S4Vectors", "SummarizedExperiment", "glue", "scater"]
+    },
+    "DonaPLLP2013": {
+      "name": "DonaPLLP2013",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "16bm5g6ql1v12dhvvgxn819hfky4vs397k0bpn9mg3brnfc5kr6z",
+      "depends": ["EBImage"]
+    },
+    "DropletTestFiles": {
+      "name": "DropletTestFiles",
+      "version": "1.24.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0b841iida4p182lhncgj0x2d7f1b8sqj090sq1cnnqxmlby6xfnp",
+      "depends": ["AnnotationHub", "ExperimentHub", "S4Vectors"]
+    },
+    "DrugVsDiseasedata": {
+      "name": "DrugVsDiseasedata",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "00gyl4f2ja1lrjzpbzyf4klfvgccfd4lvv3l2h160bxc7l9gw9ma",
+      "depends": []
+    },
+    "DuoClustering2018": {
+      "name": "DuoClustering2018",
+      "version": "1.31.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1z9ir0hqamim0aqzw59ignwk7y4r3x6h0q3bf9x8xziwka4vpdk4",
+      "depends": ["ExperimentHub", "dplyr", "ggplot2", "ggthemes", "magrittr", "mclust", "purrr", "reshape2", "tidyr", "viridis"]
+    },
+    "DvDdata": {
+      "name": "DvDdata",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "06g6n09rmc81b1d213q3cysfww3pvc0pbrdz9al8chn27k8fgw2q",
+      "depends": []
+    },
+    "EGSEAdata": {
+      "name": "EGSEAdata",
+      "version": "1.42.0",
+      "spdx": [null],
+      "sha256": "0n9spab70znc7ghibf6bg05a6k91mx0vvq3cadzqaakwzpg5kjzn",
+      "depends": []
+    },
+    "ELMER_data": {
+      "name": "ELMER.data",
+      "version": "2.38.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0mdm9ajq0sr3l2xzvvjdv6k0zaw3d549xinfgyv3c5w3mclb5lc2",
+      "depends": ["Biostrings", "GenomicRanges", "MultiAssayExperiment"]
+    },
+    "EMTscoreData": {
+      "name": "EMTscoreData",
+      "version": "1.2.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "03k8ymdllnbmyp3m0gqxbqz58xcpj2cv6j8xk4q6vbcm0p85b5cz",
+      "depends": ["AnnotationHub", "ExperimentHub", "Seurat", "SingleCellExperiment", "SummarizedExperiment", "ggplot2"]
+    },
+    "EatonEtAlChIPseq": {
+      "name": "EatonEtAlChIPseq",
+      "version": "0.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0ph3gspfz406vxa8jwmz32c2l2sswya5n40k312ac318p4dhp63r",
+      "depends": ["GenomicRanges", "ShortRead", "rtracklayer"]
+    },
+    "EpiMix_data": {
+      "name": "EpiMix.data",
+      "version": "1.16.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "071n3j545yn5bz4l47pwp1nax9lb61msrifl81hn239846wsm64q",
+      "depends": ["ExperimentHub"]
+    },
+    "EpipwR_data": {
+      "name": "EpipwR.data",
+      "version": "1.8.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0czk1kgd6x76rhl0by914swj5kx26mm5vi5ny8ii30vl7smxfyhn",
+      "depends": ["ExperimentHub"]
+    },
+    "FANTOM3and4CAGE": {
+      "name": "FANTOM3and4CAGE",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "11gqwdi1qqyjgl9216ryh09yv6f4yg9yxjk4r5aj3wbw51pz2q2f",
+      "depends": []
+    },
+    "FIs": {
+      "name": "FIs",
+      "version": "1.42.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1jvzq8fs5qbvxvlgl0b1x79bbd2gfrah2ibailsf96qw268l8zx0",
+      "depends": []
+    },
+    "FieldEffectCrc": {
+      "name": "FieldEffectCrc",
+      "version": "1.24.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0mvdygl74vwpmiwsxqw0wpm2a04bi4mi2dvb6az8ppbx72parw5c",
+      "depends": ["AnnotationHub", "BiocStyle", "DESeq2", "ExperimentHub", "RUnit", "SummarizedExperiment"]
+    },
+    "Fletcher2013a": {
+      "name": "Fletcher2013a",
+      "version": "1.49.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "03h373ivsr18q7vn9ibinb1llav7phxaqiijb6dgi37dsr759bhk",
+      "depends": ["Biobase", "VennDiagram", "gplots", "limma"]
+    },
+    "FlowSorted_Blood_450k": {
+      "name": "FlowSorted.Blood.450k",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "16d5b6qrp03k6z5297bgp4qsilmsxxmvzf82aknlhd98waq9apmy",
+      "depends": ["BiocFileCache", "minfi"]
+    },
+    "FlowSorted_Blood_EPIC": {
+      "name": "FlowSorted.Blood.EPIC",
+      "version": "2.18.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1zcgwg36rc5pz7n9im5iwaaxdm3k8vjmqr8yhfrf01h2qslfbil0",
+      "depends": ["AnnotationHub", "ExperimentHub", "MatrixGenerics", "S4Vectors", "SummarizedExperiment", "genefilter", "minfi", "quadprog"]
+    },
+    "FlowSorted_CordBlood_450k": {
+      "name": "FlowSorted.CordBlood.450k",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "02dqgp7bz56v6xs2cq5m0rckxrdzn4q39dgjn7vy5ppygdxdbp3d",
+      "depends": ["minfi"]
+    },
+    "FlowSorted_CordBloodCombined_450k": {
+      "name": "FlowSorted.CordBloodCombined.450k",
+      "version": "1.30.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "08zknzgyx5wifaxrkhlmhacy37g6jv7fwysqylmz3kpz84dapgkz",
+      "depends": ["AnnotationHub", "ExperimentHub", "IlluminaHumanMethylation450kanno_ilmn12_hg19", "IlluminaHumanMethylationEPICanno_ilm10b4_hg19", "SummarizedExperiment", "minfi"]
+    },
+    "FlowSorted_CordBloodNorway_450k": {
+      "name": "FlowSorted.CordBloodNorway.450k",
+      "version": "1.40.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1vhbyzdd28wvl63f5n7zm7zxlwpwmmxbis9fp06gw2yb16kfigv1",
+      "depends": ["minfi"]
+    },
+    "FlowSorted_DLPFC_450k": {
+      "name": "FlowSorted.DLPFC.450k",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "02dwkapcb76b9d32axbgl9y071gbxd2idm9ny8x6f2q9134l858a",
+      "depends": ["BiocFileCache", "minfi"]
+    },
+    "GIGSEAdata": {
+      "name": "GIGSEAdata",
+      "version": "1.32.0",
+      "spdx": ["LGPL-3.0-only"],
+      "sha256": "123af2883mhi28wbi6m4bfb64nj1r8i6fp8rsxbpfj12wqddc97i",
+      "depends": []
+    },
+    "GSBenchMark": {
+      "name": "GSBenchMark",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "133qz43x34zwb9xc75kffxinnxqrxr5cfa5xzkr6zxqk6gz2zpk8",
+      "depends": []
+    },
+    "GSE103322": {
+      "name": "GSE103322",
+      "version": "1.20.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0byzw9pmab2lzwvbwv03afnsw9vjhv8p3n0dnsxjg4xzf5xg00g4",
+      "depends": ["Biobase", "GEOquery"]
+    },
+    "GSE13015": {
+      "name": "GSE13015",
+      "version": "1.22.0",
+      "spdx": ["MIT"],
+      "sha256": "0akan6n2807f83nzjagjylyj8rn71bp4llbh1qwjq51kd2p99kk9",
+      "depends": ["Biobase", "GEOquery", "SummarizedExperiment", "preprocessCore"]
+    },
+    "GSE142512": {
+      "name": "GSE142512",
+      "version": "1.0.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0dd8gq7qxkjz7qib2nra585j8ncbmvhrqi29rmzy52h495qqin2d",
+      "depends": ["ExperimentHub"]
+    },
+    "GSE159526": {
+      "name": "GSE159526",
+      "version": "1.20.0",
+      "spdx": ["MIT"],
+      "sha256": "1h9pnkwr1xrzc424mc7q90i3k3z8d74a3mya9kz0x5mfgcpfzszl",
+      "depends": []
+    },
+    "GSE280465": {
+      "name": "GSE280465",
+      "version": "1.0.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1n3r40k6c9d0b6za43x37qz16wxsgd09hm98cdnizpna9zl5843p",
+      "depends": ["ExperimentHub"]
+    },
+    "GSE62944": {
+      "name": "GSE62944",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0m31jv7qifan9sglpp60330baa7wx956z6q14nw5gsiiqlc7k57j",
+      "depends": ["Biobase", "GEOquery"]
+    },
+    "GSVAdata": {
+      "name": "GSVAdata",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1iscsdw1qyd8vvxn2rscpn0gh080vglz54mzycssf3f2cbd0y0ry",
+      "depends": ["Biobase", "GSEABase", "Matrix", "SpatialExperiment", "SummarizedExperiment"]
+    },
+    "GWASdata": {
+      "name": "GWASdata",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "11ibwn2wjzkb5z8abdj86li3hp78vbfc9vcspzq8csz284bmwhiv",
+      "depends": ["GWASTools"]
+    },
+    "GenomicDistributionsData": {
+      "name": "GenomicDistributionsData",
+      "version": "1.22.0",
+      "spdx": ["BSD-2-Clause"],
+      "sha256": "1xrh8vfnlbmxnqi7m1yiklha1ag10ra08lcywxblnd8q6ygkn8yk",
+      "depends": ["AnnotationFilter", "AnnotationHub", "BSgenome", "ExperimentHub", "GenomeInfoDb", "GenomicFeatures", "GenomicRanges", "data_table", "ensembldb"]
+    },
+    "GeuvadisTranscriptExpr": {
+      "name": "GeuvadisTranscriptExpr",
+      "version": "1.42.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "04rawx1m0k8fmv1ik1kdfsr3x61r68z5k5qsajg0nkj0d1w0caxf",
+      "depends": []
+    },
+    "HCAData": {
+      "name": "HCAData",
+      "version": "1.30.0",
+      "spdx": ["MIT"],
+      "sha256": "10r06kbprmqq859s7aih6f9ffa3fwwl5vrpfcxpf3y0j8kw8pnqp",
+      "depends": ["AnnotationHub", "ExperimentHub", "HDF5Array", "SingleCellExperiment"]
+    },
+    "HCATonsilData": {
+      "name": "HCATonsilData",
+      "version": "1.12.0",
+      "spdx": ["MIT"],
+      "sha256": "1ivpv69nk2ndpj23cigc2wrr919dy355znmwgdqddsxcjdif6icr",
+      "depends": ["ExperimentHub", "HDF5Array", "S4Vectors", "SingleCellExperiment", "SpatialExperiment", "SummarizedExperiment", "base64enc", "htmltools", "rmarkdown"]
+    },
+    "HD2013SGI": {
+      "name": "HD2013SGI",
+      "version": "1.54.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0rlh7vr4vc4wd9bfxvjvgk9gwysb6bd0fsnshj7qfd9p5dbbq5km",
+      "depends": ["EBImage", "LSD", "geneplotter", "gplots", "httr2", "limma", "splots", "vcd"]
+    },
+    "HDCytoData": {
+      "name": "HDCytoData",
+      "version": "1.34.0",
+      "spdx": ["MIT"],
+      "sha256": "044qyybc2y2pmhlcjgw0aicm1gcsx4f5iibmjjcr1cgpknni5pn5",
+      "depends": ["ExperimentHub", "SummarizedExperiment", "flowCore"]
+    },
+    "HEEBOdata": {
+      "name": "HEEBOdata",
+      "version": "1.52.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "07gy5sf4cckwsrz2bs8z81mqxyb1vv46af8ypzsizbjbbn6vxzad",
+      "depends": []
+    },
+    "HIVcDNAvantWout03": {
+      "name": "HIVcDNAvantWout03",
+      "version": "1.54.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0gigh6gvj66999179r7qnrv5y4v1a96gcd0bzshxmcskaz20ws9b",
+      "depends": []
+    },
+    "HMP16SData": {
+      "name": "HMP16SData",
+      "version": "1.34.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "06zw0ajcwckh9jv2d0ql24b3za6q4s6pid92h4y910ckfyawcyw3",
+      "depends": ["AnnotationHub", "ExperimentHub", "S4Vectors", "SummarizedExperiment", "assertthat", "dplyr", "kableExtra", "knitr", "magrittr", "readr", "stringr", "tibble"]
+    },
+    "HSMMSingleCell": {
+      "name": "HSMMSingleCell",
+      "version": "1.34.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0g02655ly7kc29zvrv9pwpsnyr3fpkfjvcbxhssfmg9xmsz8kv5g",
+      "depends": []
+    },
+    "HarmanData": {
+      "name": "HarmanData",
+      "version": "1.42.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "15b8n0h5rsp2d7jpvph4l42jcvvmb5lw6rgl7qbsaxm464gy58la",
+      "depends": []
+    },
+    "HarmonizedTCGAData": {
+      "name": "HarmonizedTCGAData",
+      "version": "1.36.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1409m5xjqfwmx744lzl6j3a7w61hm2s5j3xaq7r6i0wclfknxxfh",
+      "depends": ["ExperimentHub"]
+    },
+    "HelloRangesData": {
+      "name": "HelloRangesData",
+      "version": "1.40.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "14n779mfrjgwq2vprnd4d4gianbvab2zmsypa9s8bwxd4s5kfk8q",
+      "depends": []
+    },
+    "HiBED": {
+      "name": "HiBED",
+      "version": "1.12.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1nay23rckrydg1wm81wxzmi8ba59bgh4znlklqpkkcs9m1p1l8bb",
+      "depends": ["AnnotationHub", "FlowSorted_Blood_EPIC", "FlowSorted_DLPFC_450k", "SummarizedExperiment", "dplyr", "minfi", "tibble"]
+    },
+    "HiCDataHumanIMR90": {
+      "name": "HiCDataHumanIMR90",
+      "version": "1.34.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0pfviix45lnfp4fs4gmn3nlfx0if6yg4v9b3s48qnhi4jbyvxrlx",
+      "depends": []
+    },
+    "HiCDataLymphoblast": {
+      "name": "HiCDataLymphoblast",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1bg8da3jy9bb3bn8rs12mcbf9mkyajp4ahv4fh5pyccijyadlqyx",
+      "depends": []
+    },
+    "HiContactsData": {
+      "name": "HiContactsData",
+      "version": "1.16.0",
+      "spdx": ["MIT"],
+      "sha256": "1qwgplb9wix7kifivpq2ccmw590isikydggybvsgfxpfwnw0z8ih",
+      "depends": ["AnnotationHub", "BiocFileCache", "ExperimentHub"]
+    },
+    "HighlyReplicatedRNASeq": {
+      "name": "HighlyReplicatedRNASeq",
+      "version": "1.26.0",
+      "spdx": ["MIT"],
+      "sha256": "0g5a62ni9hq1wlkdn3ndk9cf0k0kir5sbajx20iz7aw0qa2liq8f",
+      "depends": ["ExperimentHub", "S4Vectors", "SummarizedExperiment"]
+    },
+    "Hiiragi2013": {
+      "name": "Hiiragi2013",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1jfwl2dl821pi6vdr1q9afn99az5ncgpbamvarz0yha1b4ckvzh8",
+      "depends": ["Biobase", "MASS", "cluster", "genefilter", "gplots", "lattice", "latticeExtra"]
+    },
+    "HuMMANet": {
+      "name": "HuMMANet",
+      "version": "1.0.0",
+      "spdx": ["MIT"],
+      "sha256": "17lkig81kfxijbzyqwc3xkln976xxmh9pyvpzrkbkg29jsh4mfj7",
+      "depends": ["ExperimentHub", "MultiAssayExperiment", "S4Vectors", "SummarizedExperiment"]
+    },
+    "HumanAffyData": {
+      "name": "HumanAffyData",
+      "version": "1.40.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0d3ynjfn44bkjyr0wkxh9fq5ffq8283zs1nnkhgw61r43hadjh66",
+      "depends": ["Biobase", "ExperimentHub"]
+    },
+    "HumanRetinaLRSData": {
+      "name": "HumanRetinaLRSData",
+      "version": "1.2.0",
+      "spdx": ["MIT"],
+      "sha256": "1ahcnz6fxxycd1jgjc8370i4l271fl8cx7sc8lbysvs0lglb4nwg",
+      "depends": ["BiocFileCache", "SummarizedExperiment", "osfr"]
+    },
+    "IHWpaper": {
+      "name": "IHWpaper",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1w1l1ia9kmyak17njr6d2wgvgw5scp6xny3rchwk28f2haljnnsi",
+      "depends": ["Biobase", "BiocGenerics", "BiocParallel", "DESeq2", "IHW", "Rcpp", "SummarizedExperiment", "cowplot", "dplyr", "fdrtool", "genefilter", "ggplot2", "qvalue"]
+    },
+    "ITALICSData": {
+      "name": "ITALICSData",
+      "version": "2.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0npk5p7bq96ywpbjv3d6i47lnpqg498v21b1rrpah12qwgc258wq",
+      "depends": []
+    },
+    "Illumina450ProbeVariants_db": {
+      "name": "Illumina450ProbeVariants.db",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0xi4q9dg2ljkwll1xc12m2aszy716airpv42a9n33vsaq94s39d8",
+      "depends": []
+    },
+    "IlluminaDataTestFiles": {
+      "name": "IlluminaDataTestFiles",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0v9pfjvbq45hn2aqvka326zjrks5gvrlbasgsi7lw4anq7sd15dc",
+      "depends": []
+    },
+    "Iyer517": {
+      "name": "Iyer517",
+      "version": "1.56.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1dii02iaw0d77j2gv27srcs529i3bmmgzzn33ai8mrcjnj01v1k9",
+      "depends": ["Biobase"]
+    },
+    "JASPAR2014": {
+      "name": "JASPAR2014",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1b7z23nxxc7bcxg83gay7jipq9hvlx52kkm3s4wij2v4924wgm7s",
+      "depends": ["Biostrings"]
+    },
+    "JASPAR2016": {
+      "name": "JASPAR2016",
+      "version": "1.42.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "02vfz5x0sxik0hzksff7mp0qghrfd9xyca8h0dp05wrhp3xgsg57",
+      "depends": []
+    },
+    "JohnsonKinaseData": {
+      "name": "JohnsonKinaseData",
+      "version": "1.10.0",
+      "spdx": ["MIT"],
+      "sha256": "0g8clk1mlvbs5h4nlx1sqppfmbnvingkp9qvx0x5yynl16lkykzp",
+      "depends": ["BiocParallel", "ExperimentHub", "checkmate", "dplyr", "purrr", "stringr", "tidyr"]
+    },
+    "KEGGandMetacoreDzPathwaysGEO": {
+      "name": "KEGGandMetacoreDzPathwaysGEO",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "039z20w3llmchf1y8i212n4zakkdj3qszlrhsc0i8bpkvqj4na6z",
+      "depends": ["Biobase", "BiocGenerics"]
+    },
+    "KEGGdzPathwaysGEO": {
+      "name": "KEGGdzPathwaysGEO",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "007ckl2r6lp5bbz9h7x7kyvzkvib8snwz1kkhvvk3m299zdvhy1b",
+      "depends": ["Biobase", "BiocGenerics"]
+    },
+    "KOdata": {
+      "name": "KOdata",
+      "version": "1.40.0",
+      "spdx": ["MIT"],
+      "sha256": "0844pgch2krg48v9zd498ayqd1y1h8kzh903pizqf9qrx7a6qzy4",
+      "depends": []
+    },
+    "LRcellTypeMarkers": {
+      "name": "LRcellTypeMarkers",
+      "version": "1.22.0",
+      "spdx": ["MIT"],
+      "sha256": "1hb68fjc89nnl63k2ya9p2qirx6h4v2xh6xzgbigk9vxx3i5yh7z",
+      "depends": ["ExperimentHub"]
+    },
+    "LegATo": {
+      "name": "LegATo",
+      "version": "1.8.0",
+      "spdx": ["MIT"],
+      "sha256": "1ar5drah8bzy4vjigb0j631wqgi2xmbn049i1v7iak1p2bmx3i8b",
+      "depends": ["MultiAssayExperiment", "S4Vectors", "SummarizedExperiment", "animalcules", "data_table", "dplyr", "ggplot2", "magrittr", "plyr", "rlang", "stringr", "tibble", "tidyr", "tidyselect"]
+    },
+    "LiebermanAidenHiC2009": {
+      "name": "LiebermanAidenHiC2009",
+      "version": "0.52.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "0n8mldm55fsgx5pjcciwg02vigr7mjlhkyy9xycra9954v9q549k",
+      "depends": ["IRanges", "KernSmooth"]
+    },
+    "ListerEtAlBSseq": {
+      "name": "ListerEtAlBSseq",
+      "version": "1.46.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1h9k7pshimzin0pfzv5rlnx0jcdjjkmlc2h7ry8b0jzyy8ifm6d6",
+      "depends": ["methylPipe"]
+    },
+    "LungCancerACvsSCCGEO": {
+      "name": "LungCancerACvsSCCGEO",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1h4s10g620yl212r6szkcxi9ih5f6zszafxkgzrrpzbk3rmycmpx",
+      "depends": []
+    },
+    "LungCancerLines": {
+      "name": "LungCancerLines",
+      "version": "0.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "00v5aqxg0av9c30qs629w4cmlkzzjc9p02wr2c0mp840xbv2dn9p",
+      "depends": ["Rsamtools"]
+    },
+    "M3DExampleData": {
+      "name": "M3DExampleData",
+      "version": "1.40.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1zl4akz8qclzzdadgwvn9cpbvnbxv7716hdyn0k61zqwmpjmkssl",
+      "depends": []
+    },
+    "MACSdata": {
+      "name": "MACSdata",
+      "version": "1.22.0",
+      "spdx": [null],
+      "sha256": "024093ddbdzqrb6335hiiq8h070hbf6802600i4g8gpvgwfs6ppl",
+      "depends": []
+    },
+    "MAQCsubset": {
+      "name": "MAQCsubset",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1qagm7ghwsrhjslrnvgdms3bl6mkam4xiz32vhrxa3mb794hh7ps",
+      "depends": ["Biobase", "affy", "lumi"]
+    },
+    "MEDIPSData": {
+      "name": "MEDIPSData",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1wbp0b2446zq3h9s7qf2fa0wm7wjjzlyz4jbhij4z22kbqqlab6f",
+      "depends": []
+    },
+    "MEEBOdata": {
+      "name": "MEEBOdata",
+      "version": "1.52.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1w59zmnggncsg0hg9ms3yfbjmhql33swzrjg6j6lfsnz1y1pl8fk",
+      "depends": []
+    },
+    "MMDiffBamSubset": {
+      "name": "MMDiffBamSubset",
+      "version": "1.50.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1cl86a5vdbj0fksqzim2jcyhv0sw88986j93b8jdyk4v92nkhc95",
+      "depends": []
+    },
+    "MOFAdata": {
+      "name": "MOFAdata",
+      "version": "1.30.0",
+      "spdx": ["LGPL-3.0-only"],
+      "sha256": "0jx7grsjsgkz9vyri8sbi65f0wff2r6jyl3fkxisb1kyr1qda7jq",
+      "depends": []
+    },
+    "MSMB": {
+      "name": "MSMB",
+      "version": "1.32.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1izx49ln0lbc8zjw7h6mamb9n1risd17707hcy2bv1n1fs2433gd",
+      "depends": ["tibble"]
+    },
+    "MUGAExampleData": {
+      "name": "MUGAExampleData",
+      "version": "1.34.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "06v5j4i3vaax8a5h802kwni7yha5ykfmymy0q5wngw92lckgw888",
+      "depends": []
+    },
+    "MerfishData": {
+      "name": "MerfishData",
+      "version": "1.16.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0x4wdys76a64k123zl2nyspza428a89cwsn50qc8csq9vmv0lmw5",
+      "depends": ["AnnotationHub", "BumpyMatrix", "EBImage", "ExperimentHub", "HDF5Array", "S4Vectors", "SingleCellExperiment", "SpatialExperiment", "SummarizedExperiment"]
+    },
+    "MetaGxBreast": {
+      "name": "MetaGxBreast",
+      "version": "1.34.0",
+      "spdx": ["Apache-2.0"],
+      "sha256": "0mb3s4r11w61k6wv7csy190gp10ph84q64dv2fljs1pjgi6x2cnk",
+      "depends": ["AnnotationHub", "Biobase", "ExperimentHub", "SummarizedExperiment", "impute", "lattice"]
+    },
+    "MetaGxOvarian": {
+      "name": "MetaGxOvarian",
+      "version": "1.34.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1vm7qkb5dayy7g19hxjnfy55ql3nj7mpygm2dmpb9dcds1rwc1wa",
+      "depends": ["AnnotationHub", "Biobase", "ExperimentHub", "SummarizedExperiment", "impute", "lattice"]
+    },
+    "MetaGxPancreas": {
+      "name": "MetaGxPancreas",
+      "version": "1.34.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1xacwbi126aj9ia4hlliyz9dimkpxdzac98qz444xw60fdh8bdk4",
+      "depends": ["AnnotationHub", "ExperimentHub", "S4Vectors", "SummarizedExperiment", "impute"]
+    },
+    "MetaScope": {
+      "name": "MetaScope",
+      "version": "2.2.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "13p4hgi12hwwkk9c61hj8vvr5i1jcd99hqqvajx6wxcb8zrjda8n",
+      "depends": ["BiocFileCache", "Biostrings", "Matrix", "MultiAssayExperiment", "Rbowtie2", "Rsamtools", "S4Vectors", "SummarizedExperiment", "data_table", "dplyr", "ggplot2", "magrittr", "purrr", "readr", "rlang", "stringr", "taxonomizr", "tibble", "tidyr"]
+    },
+    "MethylAidData": {
+      "name": "MethylAidData",
+      "version": "1.46.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1s3ggy36k61ajhrbym0nds6yda408yi699l6bch3r9fzriaf8dvc",
+      "depends": ["MethylAid"]
+    },
+    "MethylSeqData": {
+      "name": "MethylSeqData",
+      "version": "1.24.0",
+      "spdx": ["CC0-1.0"],
+      "sha256": "05jbdwsx9dl1aihsba7g12bn751x587c5w7gifliqhd32m89zd7k",
+      "depends": ["ExperimentHub", "GenomeInfoDb", "GenomicRanges", "HDF5Array", "IRanges", "S4Vectors", "SummarizedExperiment", "rhdf5"]
+    },
+    "MicrobiomeBenchmarkData": {
+      "name": "MicrobiomeBenchmarkData",
+      "version": "1.16.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0fq080nhsqfjwgwd00rckmrv93mlag761hasyg3m7kyvkvha682x",
+      "depends": ["BiocFileCache", "S4Vectors", "SummarizedExperiment", "TreeSummarizedExperiment", "ape"]
+    },
+    "MouseAgingData": {
+      "name": "MouseAgingData",
+      "version": "1.10.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "054vs1c2v16hs01rj42kr0i9i7w14xx15npp3m2dsydw2dandsrb",
+      "depends": ["AnnotationHub", "ExperimentHub", "SingleCellExperiment"]
+    },
+    "MouseGastrulationData": {
+      "name": "MouseGastrulationData",
+      "version": "1.28.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1k5kng81ndrkyqdq0nh4gsa9isib05fy7jbg3377x0hyc3655rx3",
+      "depends": ["BiocGenerics", "BumpyMatrix", "ExperimentHub", "S4Vectors", "SingleCellExperiment", "SpatialExperiment", "SummarizedExperiment"]
+    },
+    "MouseThymusAgeing": {
+      "name": "MouseThymusAgeing",
+      "version": "1.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0cxnnkrr230sl7y0ysv2s3vssqgaxr7vxwq7anjr95skn17k2mpx",
+      "depends": ["BiocGenerics", "ExperimentHub", "S4Vectors", "SingleCellExperiment", "SummarizedExperiment"]
+    },
+    "MutSeqRData": {
+      "name": "MutSeqRData",
+      "version": "1.2.0",
+      "spdx": ["MIT"],
+      "sha256": "1a9x88yz9cwskzvz782xzhd43r79wms26z81a5izffsjn4z9g891",
+      "depends": []
+    },
+    "NCIgraphData": {
+      "name": "NCIgraphData",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1vc0v13a8g3bgimmj8palfyn33wasfx84h5xj55acdxqiixzq6m7",
+      "depends": []
+    },
+    "NGScopyData": {
+      "name": "NGScopyData",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1gdbm85589a6h9q8kskp2maafprq1pp1afg22sbww9sd3rx06pqg",
+      "depends": []
+    },
+    "NanoporeRNASeq": {
+      "name": "NanoporeRNASeq",
+      "version": "1.24.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0igkdy44xmxihpmsh5c6pj1mzrqx5w3jxbdnq2k0l7q1inqcscxd",
+      "depends": ["ExperimentHub"]
+    },
+    "NestLink": {
+      "name": "NestLink",
+      "version": "1.30.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0bpxq83dmxqwqv6gssy7x41lsq1p7hap5sf90zzqm21qgsjw694h",
+      "depends": ["AnnotationHub", "Biostrings", "ExperimentHub", "ShortRead", "gplots", "protViz"]
+    },
+    "NetActivityData": {
+      "name": "NetActivityData",
+      "version": "1.16.0",
+      "spdx": ["MIT"],
+      "sha256": "0rpzi3wbzv55cy4am1p0y4nhlpklvm267qqxqwynxwlw4g7vj307",
+      "depends": []
+    },
+    "Neve2006": {
+      "name": "Neve2006",
+      "version": "0.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1n1f1b40qgnccr4yb2n3p742w9v2z89kmb6gvkhginlc0m39r77j",
+      "depends": ["Biobase", "annotate", "hgu133a_db"]
+    },
+    "NxtIRFdata": {
+      "name": "NxtIRFdata",
+      "version": "1.20.0",
+      "spdx": ["MIT"],
+      "sha256": "00zkc8figkldnpqplr21rlf8s6870bi0kg7qx1asv244add865gj",
+      "depends": ["BiocFileCache", "ExperimentHub", "R_utils", "rtracklayer"]
+    },
+    "OMICsPCAdata": {
+      "name": "OMICsPCAdata",
+      "version": "1.32.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0rjb6ckjvj1w90ncmwq84dxharljl44s0mc5xjkrrbcvcgnkw5z3",
+      "depends": ["MultiAssayExperiment"]
+    },
+    "ObMiTi": {
+      "name": "ObMiTi",
+      "version": "1.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1w4m87q7pdnnkhvns94n0wx88q2zmsww29r9yk9hiz345pqh3gj3",
+      "depends": ["ExperimentHub", "SummarizedExperiment"]
+    },
+    "OnassisJavaLibs": {
+      "name": "OnassisJavaLibs",
+      "version": "1.36.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1in255l2gs6vv93rczrr1vmn3gpdagvq5kzvx2x1rl939y1s4x93",
+      "depends": ["rJava"]
+    },
+    "PCHiCdata": {
+      "name": "PCHiCdata",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1ajx4zafdyspvyx6djl9w8ncgs8my65mpmwdgz91s51bcfi9x9fr",
+      "depends": ["Chicago"]
+    },
+    "PREDAsampledata": {
+      "name": "PREDAsampledata",
+      "version": "0.54.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0yj4ypakd3a3x18bpdz55l9w27gjh4xkkawnnw68asmf5l5rw8yi",
+      "depends": ["Biobase", "PREDA", "affy", "annotate"]
+    },
+    "PWMEnrich_Dmelanogaster_background": {
+      "name": "PWMEnrich.Dmelanogaster.background",
+      "version": "4.48.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "068r40yx0pm5na7kggk91nz9hvzlv9289j2zxffpjxss7y6lzj9s",
+      "depends": ["PWMEnrich"]
+    },
+    "PWMEnrich_Hsapiens_background": {
+      "name": "PWMEnrich.Hsapiens.background",
+      "version": "4.48.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0wbbvxzfp1ky5v94n126q0dyah6a8h71vcihyzf5ri83hk9m0xcc",
+      "depends": ["PWMEnrich"]
+    },
+    "PWMEnrich_Mmusculus_background": {
+      "name": "PWMEnrich.Mmusculus.background",
+      "version": "4.48.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0vk2wcdy13k5df1d4q931p5j503bl0w1w3b0hhzyr3dcga9pm2h1",
+      "depends": ["PWMEnrich"]
+    },
+    "PasillaTranscriptExpr": {
+      "name": "PasillaTranscriptExpr",
+      "version": "1.42.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "02caq647xfbjxp0jpw1066i6js352q9fr1p89i6fm2ghha83ilzg",
+      "depends": []
+    },
+    "PathNetData": {
+      "name": "PathNetData",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "002p3ji5rai4g5mcx14wi6bizm3mfr5vaj2vhvxx4h9jh86b9x0x",
+      "depends": []
+    },
+    "PepsNMRData": {
+      "name": "PepsNMRData",
+      "version": "1.32.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1bv6ribzyniscdxh3gqnwc8gszpy3dy1f770vzvybhw7za943wvx",
+      "depends": []
+    },
+    "PhyloProfileData": {
+      "name": "PhyloProfileData",
+      "version": "1.28.0",
+      "spdx": ["MIT"],
+      "sha256": "0sxxj6dj5b20nymvf0ppcrzhq4p8aab1h71xklnyz2gaizl29w63",
+      "depends": ["BiocStyle", "Biostrings", "ExperimentHub"]
+    },
+    "ProData": {
+      "name": "ProData",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "109syh51iagqazipdnn72zwl5skqf4y7w1jr7s58np7yn38915jn",
+      "depends": ["Biobase"]
+    },
+    "ProteinGymR": {
+      "name": "ProteinGymR",
+      "version": "1.8.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1974kfdi95gih3w90k5pdxh8rxfrc301v53ibl17ysb4lcrqk3l1",
+      "depends": ["AnnotationHub", "ExperimentHub", "dplyr", "htmltools", "lifecycle", "purrr", "queryup", "rlang", "spdl", "stringr", "tidyr", "tidyselect"]
+    },
+    "PscanRBackgrounds": {
+      "name": "PscanRBackgrounds",
+      "version": "1.0.0",
+      "spdx": ["CC-BY-4.0"],
+      "sha256": "1d0f6mrwxjcrz7nhh2plgnx943k8kf91f8i0nxszfan3sm86rwyn",
+      "depends": ["ExperimentHub"]
+    },
+    "PtH2O2lipids": {
+      "name": "PtH2O2lipids",
+      "version": "1.40.0",
+      "spdx": ["MIT"],
+      "sha256": "16vixlxl6b897vrv0l5cs96zgvpz7wa4x5h27g4rk6yjg5fqlv56",
+      "depends": ["CAMERA", "LOBSTAHS", "xcms"]
+    },
+    "QDNAseq_hg19": {
+      "name": "QDNAseq.hg19",
+      "version": "1.44.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0gpi4hwxrl3fdnj3fqswfi7hkrzxga24f7s0w5id7rcwz7mg2nz3",
+      "depends": ["QDNAseq"]
+    },
+    "QDNAseq_mm10": {
+      "name": "QDNAseq.mm10",
+      "version": "1.44.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1650wpj6x9ibmayrbdsinsz9zh0rd8q54jqpw6l5ia45lavzbm2j",
+      "depends": ["QDNAseq"]
+    },
+    "QUBICdata": {
+      "name": "QUBICdata",
+      "version": "1.42.0",
+      "spdx": [],
+      "sha256": "15vwndwx46pc2hypsx4pjhxsnf7pyzwbkbkld5d1albxn4vxbkfl",
+      "depends": []
+    },
+    "RITANdata": {
+      "name": "RITANdata",
+      "version": "1.38.0",
+      "spdx": [null],
+      "sha256": "09zd3i2m34rwqbilfpbzqd0lxrcfn0i5v83m6mvxjac8h3l1nhw0",
+      "depends": []
+    },
+    "RMassBankData": {
+      "name": "RMassBankData",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1cmq38sqp2fc245jr5c69bwc3grj4nbaka3my0ycw5gals71khjq",
+      "depends": []
+    },
+    "RNAmodR_Data": {
+      "name": "RNAmodR.Data",
+      "version": "1.28.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0mn9yrgx48j2nmq2mcpk17dxsy34vawd7nvvyx97pxss09ny7l9s",
+      "depends": ["ExperimentHub", "ExperimentHubData"]
+    },
+    "RNAseqData_HNRNPC_bam_chr14": {
+      "name": "RNAseqData.HNRNPC.bam.chr14",
+      "version": "0.52.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "05c9dr6dif90bylwcm80fy7xp8g6d84xd2sb1v8fzdrsz4lp2asi",
+      "depends": []
+    },
+    "RRBSdata": {
+      "name": "RRBSdata",
+      "version": "1.34.0",
+      "spdx": ["LGPL-3.0-only"],
+      "sha256": "14x3xm00yicjs36qrch5i6vpgxsccv8a0mfp9rwizgnnzwpb1lgz",
+      "depends": ["BiSeq"]
+    },
+    "RTCGA_CNV": {
+      "name": "RTCGA.CNV",
+      "version": "1.39.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "16b1zp299fklvd4jgdjq4xhf57yr21hys3vyd67ii49agf3agv7j",
+      "depends": []
+    },
+    "RTCGA_PANCAN12": {
+      "name": "RTCGA.PANCAN12",
+      "version": "1.39.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "07ql5bh0m145hr18r9l1gg02983fras8apywyngpnbm8vyqchk3y",
+      "depends": []
+    },
+    "RTCGA_RPPA": {
+      "name": "RTCGA.RPPA",
+      "version": "1.39.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "18x09y4f0njb9x55a3ya6bfmcr1x1dvrw7b94j0kcshpi8r84jds",
+      "depends": []
+    },
+    "RTCGA_clinical": {
+      "name": "RTCGA.clinical",
+      "version": "20151101.41.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0vs1rs1wmlmsigdi0zrmw5mi33r74hk0143azb2sfc17dc0956s9",
+      "depends": []
+    },
+    "RTCGA_mRNA": {
+      "name": "RTCGA.mRNA",
+      "version": "1.39.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "12dfz6b7zq3rkxg9p1i9sxcpqfd45vqi63qrqm92hmr3yb2bydwy",
+      "depends": []
+    },
+    "RTCGA_methylation": {
+      "name": "RTCGA.methylation",
+      "version": "1.39.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0srh0g3bb3gx9nah6qgdfsckr98by6bhq5xw5qqr9p02hmb98r7b",
+      "depends": []
+    },
+    "RTCGA_miRNASeq": {
+      "name": "RTCGA.miRNASeq",
+      "version": "1.39.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1f7x0aixc47hc09qdv3kzmriach3x2yszmh7zf60l0y3d9r1s7kj",
+      "depends": []
+    },
+    "RTCGA_mutations": {
+      "name": "RTCGA.mutations",
+      "version": "20151101.41.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1w906qpwjhbywyg9sxz6xilpl9yjsp90vysvlmhcqxq31kqdy6qs",
+      "depends": []
+    },
+    "RTCGA_rnaseq": {
+      "name": "RTCGA.rnaseq",
+      "version": "20151101.41.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "170jnicy1b452h84pcy1aaxkf67d4yw7yamp6w7965frc92jnzac",
+      "depends": []
+    },
+    "RUVnormalizeData": {
+      "name": "RUVnormalizeData",
+      "version": "1.34.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1gaai0mmsa1jnmqnxgignvk5h93jxam9r917ys44vbj4b0w4vas4",
+      "depends": ["Biobase"]
+    },
+    "RcisTarget_hg19_motifDBs_cisbpOnly_500bp": {
+      "name": "RcisTarget.hg19.motifDBs.cisbpOnly.500bp",
+      "version": "1.34.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "14hj5yl8zd02074gkddsbc7vxnig8h7zpqi7mhc401asixbdykb2",
+      "depends": ["data_table"]
+    },
+    "ReactomeGSA_data": {
+      "name": "ReactomeGSA.data",
+      "version": "1.28.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0c2z96r19x1a88v6gxclgynaqd51pazwqndnxlkxn12r3jjli7wz",
+      "depends": ["ReactomeGSA", "Seurat", "edgeR", "limma"]
+    },
+    "RegParallel": {
+      "name": "RegParallel",
+      "version": "1.31.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0nf7igapai38b03r37aafzz8v3x4hgq0zzzygbfgs6q1v09srmr2",
+      "depends": ["arm", "data_table", "doParallel", "foreach", "iterators", "stringr", "survival"]
+    },
+    "RforProteomics": {
+      "name": "RforProteomics",
+      "version": "1.51.1",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0vgbz65wvdq93xc4v1nnh3gghwa52pnd9ya5l0hx7g19hzz661ii",
+      "depends": ["BiocManager", "MSnbase", "R_utils", "biocViews"]
+    },
+    "RnBeads_hg19": {
+      "name": "RnBeads.hg19",
+      "version": "1.46.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "18qskghn0ax0ysb5g401zy0sm8rd28pdm3njlccp07pkil5w8164",
+      "depends": ["GenomicRanges"]
+    },
+    "RnBeads_hg38": {
+      "name": "RnBeads.hg38",
+      "version": "1.46.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0ybq57wkx7kamb875sgyyzava0rs9l0vnqarw1rqzkbc31yp11g6",
+      "depends": ["GenomicRanges"]
+    },
+    "RnBeads_mm10": {
+      "name": "RnBeads.mm10",
+      "version": "2.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "12hjj8wiiyx2spdpxlhpi0n3v5mnlm0ybr35ibvlccn4zpd0ljak",
+      "depends": ["GenomicRanges"]
+    },
+    "RnBeads_mm9": {
+      "name": "RnBeads.mm9",
+      "version": "1.46.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1q5p3axmk82nbdc31nw9bkw5c81mjfmvsqcjd922v3k14cb073b0",
+      "depends": ["GenomicRanges"]
+    },
+    "RnBeads_rn5": {
+      "name": "RnBeads.rn5",
+      "version": "1.46.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0r6ma2hqds4i89i0gwh5kmqfpbhpj2idchrpgfhg402cpix3icy7",
+      "depends": ["GenomicRanges"]
+    },
+    "RnaSeqSampleSizeData": {
+      "name": "RnaSeqSampleSizeData",
+      "version": "1.46.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "00kd2mhxixyg9gy7dvdq3fp5jafwfvd21qm2jcr0ilmq7ddimfqn",
+      "depends": ["edgeR"]
+    },
+    "SBGNview_data": {
+      "name": "SBGNview.data",
+      "version": "1.28.0",
+      "spdx": ["AGPL-3.0-only"],
+      "sha256": "0f4387q3z9r579ibifilnbcs6zsz6bijh1sqrfjihq2jrarlgz6h",
+      "depends": ["bookdown", "knitr", "rmarkdown"]
+    },
+    "SCLCBam": {
+      "name": "SCLCBam",
+      "version": "1.46.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "08vcv4ls3vyla538si9czrzh0vphnryza27ac257g2gl86lvjj24",
+      "depends": []
+    },
+    "SFEData": {
+      "name": "SFEData",
+      "version": "1.16.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1swmzmcl5la9bkig8anb6g2g3fav3ai7qn1iw5r7yfbzfjim3ra5",
+      "depends": ["AnnotationHub", "BiocFileCache", "ExperimentHub"]
+    },
+    "SNAData": {
+      "name": "SNAData",
+      "version": "1.60.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1578mxp5lpzlik2jin0kk7sc8z2ddnm5wap6d8fslr28aaqc1463",
+      "depends": ["graph"]
+    },
+    "SNAGEEdata": {
+      "name": "SNAGEEdata",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0hnjv995fslcn8mghhw9l018fxb3bfbkyh3c17srpk0xvkn2g6m4",
+      "depends": []
+    },
+    "SNPhoodData": {
+      "name": "SNPhoodData",
+      "version": "1.44.0",
+      "spdx": ["LGPL-3.0-only"],
+      "sha256": "13kycg6j3hbh3835qxchsczhqc4y03646kx4h923rbcfw0gdzi52",
+      "depends": []
+    },
+    "STexampleData": {
+      "name": "STexampleData",
+      "version": "1.22.0",
+      "spdx": ["MIT"],
+      "sha256": "1bddras4pjqdnpgc6afyyi7jcsswm369la18n693z9zg4jlmfbg7",
+      "depends": ["ExperimentHub", "SingleCellExperiment", "SpatialExperiment"]
+    },
+    "SVM2CRMdata": {
+      "name": "SVM2CRMdata",
+      "version": "1.46.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "18k8da88mi3fp264abd5nw387pignzsc98148mgxjh8jpljh8fj4",
+      "depends": []
+    },
+    "SimBenchData": {
+      "name": "SimBenchData",
+      "version": "1.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0skxg2l199gzqjxsgm5kgqzi0jrpqrkrh04chv7fk701840kabsx",
+      "depends": ["ExperimentHub", "S4Vectors"]
+    },
+    "Single_mTEC_Transcriptomes": {
+      "name": "Single.mTEC.Transcriptomes",
+      "version": "1.42.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "18y5qdrzl79yhqn7qk983ddwxzs1ar6dx9f28fhyj7lp124l3564",
+      "depends": []
+    },
+    "SingleCellMultiModal": {
+      "name": "SingleCellMultiModal",
+      "version": "1.26.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0qp65j1yx8d2h43pwc3cch26xj8jg9bzv7mg3nzy9q1wk1bh7s37",
+      "depends": ["AnnotationHub", "BiocBaseUtils", "BiocFileCache", "ExperimentHub", "HDF5Array", "Matrix", "MultiAssayExperiment", "S4Vectors", "SingleCellExperiment", "SpatialExperiment", "SummarizedExperiment"]
+    },
+    "SingleMoleculeFootprintingData": {
+      "name": "SingleMoleculeFootprintingData",
+      "version": "1.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1nm0vj53nqf750n4n0g5ab7ssz5x1jhgsrjm5v49n3qwnhd3higf",
+      "depends": ["ExperimentHub"]
+    },
+    "SomatiCAData": {
+      "name": "SomatiCAData",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0j13biibhi4a14fajwm7faj9wgc98y0v3vi48wz31dz6np0m0ad7",
+      "depends": []
+    },
+    "SomaticCancerAlterations": {
+      "name": "SomaticCancerAlterations",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "07p2nagdy4zgqgn08xk35aygxj9rl7kblkqf7d5ri74aysakicfz",
+      "depends": ["GenomicRanges", "IRanges", "S4Vectors"]
+    },
+    "SpaMTPData": {
+      "name": "SpaMTPData",
+      "version": "1.0.0",
+      "spdx": ["MIT"],
+      "sha256": "0s5m7jbdlzmp2l58ib7bxj8q8jv0pxcwm8iqhf4mdnf26v9zhzvl",
+      "depends": ["AnnotationHub", "ExperimentHub", "S4Vectors", "SingleCellExperiment", "SpatialExperiment"]
+    },
+    "SpatialDatasets": {
+      "name": "SpatialDatasets",
+      "version": "1.12.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1ykzldxdk0vqgrj43c3ipznmsih1i58j3fc7khsw1ij0pji1bbin",
+      "depends": ["ExperimentHub", "SpatialExperiment"]
+    },
+    "SpikeIn": {
+      "name": "SpikeIn",
+      "version": "1.56.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0ilnns2p3nq6dfm3gjmyqcxw5alsxpy26f1vrzyvvcjm0k1irpmy",
+      "depends": ["affy"]
+    },
+    "SpikeInSubset": {
+      "name": "SpikeInSubset",
+      "version": "1.54.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1hxa06mxgcjl28yc38n457nnd10yaldqi5vbvnp56w368pihh9s1",
+      "depends": ["Biobase", "affy"]
+    },
+    "SubcellularSpatialData": {
+      "name": "SubcellularSpatialData",
+      "version": "1.10.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0k4srnv06h49xdaf48c5a4v9d536bn9fwlzjadb2558xhq2dsqlm",
+      "depends": ["Matrix", "SpatialExperiment", "dplyr", "hexbin"]
+    },
+    "TBX20BamSubset": {
+      "name": "TBX20BamSubset",
+      "version": "1.50.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "169dpzr7j9r8wxcrmh1gv04cgybx2kp963wiw986vhk03kckpq0f",
+      "depends": ["Rsamtools", "xtable"]
+    },
+    "TCGAMethylation450k": {
+      "name": "TCGAMethylation450k",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0jcwasyji0akczw65a789kmyl3dyba70ccc97hc9kjgfr78j1y1v",
+      "depends": []
+    },
+    "TCGAWorkflowData": {
+      "name": "TCGAWorkflowData",
+      "version": "1.38.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1sqwv8xh2zrbf7h4jdzww4zc75h66ns8sbbfl9kscs9927b8954q",
+      "depends": ["SummarizedExperiment"]
+    },
+    "TCGAbiolinksGUI_data": {
+      "name": "TCGAbiolinksGUI.data",
+      "version": "1.34.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1wfbnz6wiwyj4s0bgdkcgjhf2jip330cza77ndsqlkp4bqdxfa2v",
+      "depends": []
+    },
+    "TCGAcrcmRNA": {
+      "name": "TCGAcrcmRNA",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0280fk71d8xgrarz9rwmii7yhrdlrl745ynzm0vzj64v3x8giv7j",
+      "depends": ["Biobase"]
+    },
+    "TCGAcrcmiRNA": {
+      "name": "TCGAcrcmiRNA",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "15bfbi2158rjxyfa5sgn08zqyzm3495rw755zl8li110d04gadgw",
+      "depends": ["Biobase"]
+    },
+    "TENET_ExperimentHub": {
+      "name": "TENET.ExperimentHub",
+      "version": "1.6.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "19q8qsywad3y93nym29h0hw9w1dxfx1bm93984m2zq755d18f8qg",
+      "depends": ["ExperimentHub", "GenomicRanges", "MultiAssayExperiment", "SummarizedExperiment", "ggplot2"]
+    },
+    "TENxBUSData": {
+      "name": "TENxBUSData",
+      "version": "1.28.0",
+      "spdx": ["BSD-2-Clause"],
+      "sha256": "0q71krn14w7i3k29s05x3jfx6fwpn3gfpnhhbqmdmnb42hz5rnpd",
+      "depends": ["AnnotationHub", "BiocGenerics", "ExperimentHub"]
+    },
+    "TENxBrainData": {
+      "name": "TENxBrainData",
+      "version": "1.33.0",
+      "spdx": ["CC-BY-4.0"],
+      "sha256": "0i0ln5nhjx66ap1b137kavpd39bmg3wkvqrbxdyiik4q1qd1dyam",
+      "depends": ["AnnotationHub", "ExperimentHub", "HDF5Array", "SingleCellExperiment"]
+    },
+    "TENxPBMCData": {
+      "name": "TENxPBMCData",
+      "version": "1.32.0",
+      "spdx": ["CC-BY-4.0"],
+      "sha256": "0y4k85w8cvd4pxggkbxa3x9393c6bdgg7g3gr8i4s025a6r5sf4q",
+      "depends": ["AnnotationHub", "ExperimentHub", "HDF5Array", "SingleCellExperiment"]
+    },
+    "TENxVisiumData": {
+      "name": "TENxVisiumData",
+      "version": "1.22.0",
+      "spdx": ["MIT"],
+      "sha256": "129ql6h738i2zhp2rcm7nza2v60yhq0m722fncfi1c5mxy428mk7",
+      "depends": ["ExperimentHub", "SpatialExperiment"]
+    },
+    "TENxXeniumData": {
+      "name": "TENxXeniumData",
+      "version": "1.10.0",
+      "spdx": ["MIT"],
+      "sha256": "0g0znpsva41x6rifxhmqvwxmchnvb3scys6x2yc3pyai89w9qjvl",
+      "depends": ["BumpyMatrix", "ExperimentHub", "SpatialExperiment", "SpatialFeatureExperiment", "SummarizedExperiment"]
+    },
+    "TMExplorer": {
+      "name": "TMExplorer",
+      "version": "1.24.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1jyknmy9y9248jm78vzr3xfnrq0yh1nix3b8ws94h918k78iyfiz",
+      "depends": ["BiocFileCache", "Matrix", "SingleCellExperiment"]
+    },
+    "TabulaMurisData": {
+      "name": "TabulaMurisData",
+      "version": "1.32.0",
+      "spdx": ["MIT"],
+      "sha256": "1f9xzkn3lphsv7awmlk4grpxcb2k514gkaqfd1v3hj0q4nf6zdnq",
+      "depends": ["ExperimentHub"]
+    },
+    "TabulaMurisSenisData": {
+      "name": "TabulaMurisSenisData",
+      "version": "1.20.0",
+      "spdx": ["MIT"],
+      "sha256": "1swpgcyvlvd55a4fx86zp62rja9jryqmskcczwvv3kwdb1pq27s4",
+      "depends": ["AnnotationHub", "ExperimentHub", "HDF5Array", "SingleCellExperiment", "SummarizedExperiment", "gdata"]
+    },
+    "TargetScoreData": {
+      "name": "TargetScoreData",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "07h1lq8lp74niiffm5jnq6a51i8ia3l303fmcn0lzwn42cypzgzl",
+      "depends": []
+    },
+    "TargetSearchData": {
+      "name": "TargetSearchData",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1yszmdd7pk303bpx0l0l0npzjlciy9qapq2vxiyldl0yvhihmivv",
+      "depends": []
+    },
+    "TransOmicsData": {
+      "name": "TransOmicsData",
+      "version": "1.10.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "09ziq3ckcid93ixfwqcjazw7mmg7cpkh7hda9cs7c9s4y7pi7cbs",
+      "depends": ["S4Vectors"]
+    },
+    "VariantToolsData": {
+      "name": "VariantToolsData",
+      "version": "1.38.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "147dbs0scdarkxlyp10cai6i3b6rzxg3rv95hqvj78wfixdi7wqv",
+      "depends": ["BiocGenerics", "GenomicRanges", "VariantAnnotation"]
+    },
+    "VectraPolarisData": {
+      "name": "VectraPolarisData",
+      "version": "1.18.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "07i3wxhx5w8cak2bfj3flpds1wj9c021q9yhqid1zgp9rwl5z810",
+      "depends": ["ExperimentHub", "SpatialExperiment"]
+    },
+    "WES_1KG_WUGSC": {
+      "name": "WES.1KG.WUGSC",
+      "version": "1.46.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0vn9lj0rm70lajv4rhhifq7yjbzjm9cn8pdln7hwp3cmfpfcm4rl",
+      "depends": []
+    },
+    "WGSmapp": {
+      "name": "WGSmapp",
+      "version": "1.26.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "09qp81pq3pks8n3nm29prwcdgb42b63c6am9m53dvrsl4gjcq9k1",
+      "depends": ["GenomicRanges"]
+    },
+    "WeberDivechaLCdata": {
+      "name": "WeberDivechaLCdata",
+      "version": "1.16.0",
+      "spdx": ["MIT"],
+      "sha256": "0srl2jvrf1c5wqxskj4bsq66dhl1ibdjvg326www386q3lr26q2y",
+      "depends": ["ExperimentHub", "SingleCellExperiment", "SpatialExperiment"]
+    },
+    "XhybCasneuf": {
+      "name": "XhybCasneuf",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "10c7hv8i34vca5irkyam0b8j1l23d8rv9gf3yqaqn7l7j8zi20ka",
+      "depends": ["RColorBrewer", "affy", "ath1121501cdf", "tinesath1cdf"]
+    },
+    "adductData": {
+      "name": "adductData",
+      "version": "1.30.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1v4hqbfp76ln5wlis8yfdhcrcfzw5wy7cfd6ib7ws4fdav9ip81r",
+      "depends": ["AnnotationHub", "ExperimentHub"]
+    },
+    "affycompData": {
+      "name": "affycompData",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "11rihx6s6f7ghq10dgjnpr8im247na1a82a3p1ighgrmzla28j9n",
+      "depends": ["Biobase", "affycomp"]
+    },
+    "affydata": {
+      "name": "affydata",
+      "version": "1.62.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0v93z1nl1j0ipm6n52nis086jjlzhzww3qc42190az8r6cl6v5yg",
+      "depends": ["affy"]
+    },
+    "airway": {
+      "name": "airway",
+      "version": "1.34.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1gc9w53akqlcn07p1097c9919qmy3l9lqbkii5qf5r4fvn50c5z3",
+      "depends": ["SummarizedExperiment"]
+    },
+    "antiProfilesData": {
+      "name": "antiProfilesData",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1zz1djwq4q7r6n1agsrrg7ajbp9smazbspg60aym3pf5mi69gi9v",
+      "depends": ["Biobase"]
+    },
+    "aracne_networks": {
+      "name": "aracne.networks",
+      "version": "1.40.0",
+      "spdx": [null],
+      "sha256": "178jzvix0cgr5gfjgqj09abkzd82ha3bm45nn854s7pb35c1is8a",
+      "depends": ["BiocFileCache", "viper"]
+    },
+    "bcellViper": {
+      "name": "bcellViper",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1lzzlld2qk49933vi4v6bfn7ahqnxhlkswjwdzlycv8fb50cw2bx",
+      "depends": ["Biobase"]
+    },
+    "beadarrayExampleData": {
+      "name": "beadarrayExampleData",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1n9ybm6p9zbfmxssbavp28bfgkzrfp7mbjppj4n1pr3jhaczyrra",
+      "depends": ["Biobase", "beadarray"]
+    },
+    "beta7": {
+      "name": "beta7",
+      "version": "1.52.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1lpvjccaj0jnhyb2ryxcfgvkmknsjym5k2qimg4kl2la6fyl341k",
+      "depends": ["marray"]
+    },
+    "biotmleData": {
+      "name": "biotmleData",
+      "version": "1.38.0",
+      "spdx": [null],
+      "sha256": "0sk96np64c7q4cmgj90q4rdmznhl5lxcvx98zgd223byvkbxva4y",
+      "depends": []
+    },
+    "biscuiteerData": {
+      "name": "biscuiteerData",
+      "version": "1.28.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0f1la789kf1xviwxl4kqxgb1mhm11b24paxp275bhp5vqdazv07a",
+      "depends": ["AnnotationHub", "ExperimentHub", "GenomicRanges", "curl"]
+    },
+    "bladderbatch": {
+      "name": "bladderbatch",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "065wmz8pryfhz94w995d90cibbh1rw3c7dkyfc6y4gh353z6iy6i",
+      "depends": ["Biobase"]
+    },
+    "blimaTestingData": {
+      "name": "blimaTestingData",
+      "version": "1.34.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1ndwiwyc4qrfgs0gvfrqnwqblx71damgda2nzsfxy2rryjwavvza",
+      "depends": []
+    },
+    "bodymapRat": {
+      "name": "bodymapRat",
+      "version": "1.30.0",
+      "spdx": ["CC-BY-4.0"],
+      "sha256": "0vlgxn32zwxgaxn14v7ry2p655010x2mn6qdld66qjcfwcl45k9a",
+      "depends": ["ExperimentHub", "SummarizedExperiment"]
+    },
+    "breakpointRdata": {
+      "name": "breakpointRdata",
+      "version": "1.32.0",
+      "spdx": [null],
+      "sha256": "1c2w6bswaw52m8qxdcjm7wa6rb9cp734k1d41sr3km8dq00lcqqk",
+      "depends": []
+    },
+    "breastCancerMAINZ": {
+      "name": "breastCancerMAINZ",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "11vhbcw3d3m3b0gh0a57nl0993mhx02shnab3b0c34j4d1shjrgb",
+      "depends": []
+    },
+    "breastCancerNKI": {
+      "name": "breastCancerNKI",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0w58sxjv8yvjp50x5myb5hh696bj6lkvacs97f4hbbsm7ivv7pc3",
+      "depends": []
+    },
+    "breastCancerTRANSBIG": {
+      "name": "breastCancerTRANSBIG",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0lkywb79s0agr0r6rj2cz07xxzrsf1d8ncfzhic7jlm0s0bfq73m",
+      "depends": []
+    },
+    "breastCancerUNT": {
+      "name": "breastCancerUNT",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1b5mgphwa531j7a0cw6nh9336zprzcm9l46sd11rm63vwqqdayg1",
+      "depends": []
+    },
+    "breastCancerUPP": {
+      "name": "breastCancerUPP",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "12vpln8hf12znhzjlqc5m8y2z6yj6961c2x2pxwy0g7y15j9ab0a",
+      "depends": []
+    },
+    "breastCancerVDX": {
+      "name": "breastCancerVDX",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "182jx6lqds9f1c5zq2q097k3qy43mgj6j2dmf1jbjlx3q16gl8w6",
+      "depends": []
+    },
+    "brgedata": {
+      "name": "brgedata",
+      "version": "1.36.0",
+      "spdx": ["MIT"],
+      "sha256": "0lvbjh692yqvziqhn1spdwz1fvcpgdq9z1719g0sb4d9hf58gcxn",
+      "depends": ["Biobase", "SummarizedExperiment"]
+    },
+    "bronchialIL13": {
+      "name": "bronchialIL13",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0w55i4r78xhldj0nsqjxggw42zwhdy3a42sm384rp80rh2wd9lla",
+      "depends": ["affy"]
+    },
+    "bsseqData": {
+      "name": "bsseqData",
+      "version": "0.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0qswf87hvz56v2mhcrgmnrnanqiq119pr9wb2fqdxrpx8lf2s6d9",
+      "depends": ["bsseq"]
+    },
+    "bugphyzz": {
+      "name": "bugphyzz",
+      "version": "1.8.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1q7rnrb225rharavk3wic8fi37013a2zj1n8xxp8pyapcdxfhxjm",
+      "depends": ["BiocFileCache", "S4Vectors", "dplyr", "httr2", "purrr", "rlang", "stringr", "tidyr", "tidyselect"]
+    },
+    "cMap2data": {
+      "name": "cMap2data",
+      "version": "1.50.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "14dgb0rfn47izajhf2nisdcwr6jgvzy51nr74b0c0qcsvk024gq7",
+      "depends": []
+    },
+    "cancerdata": {
+      "name": "cancerdata",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1kj6dal00s82zs3b9nvqhlbcrvn723drhskl0hflx6s0xhxkf3vf",
+      "depends": ["Biobase"]
+    },
+    "ccdata": {
+      "name": "ccdata",
+      "version": "1.40.0",
+      "spdx": ["MIT"],
+      "sha256": "14cwjzlnqpch3br0r8mx7sryppcq0d4fdbx6lyqsvi4bhyzwd9ba",
+      "depends": []
+    },
+    "celarefData": {
+      "name": "celarefData",
+      "version": "1.32.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "065wa6sw2j8c1lybahzzwpn04311z7v1h42g4pwlf9wnhnrd6xl5",
+      "depends": []
+    },
+    "celldex": {
+      "name": "celldex",
+      "version": "1.24.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1xgk16szxcinnc4a32m14928yk81ap5rbq0lh2y2fmip5kp9j395",
+      "depends": ["AnnotationDbi", "AnnotationHub", "DBI", "DelayedArray", "DelayedMatrixStats", "ExperimentHub", "Matrix", "RSQLite", "S4Vectors", "SummarizedExperiment", "alabaster_base", "alabaster_matrix", "alabaster_se", "gypsum", "jsonlite"]
+    },
+    "cfToolsData": {
+      "name": "cfToolsData",
+      "version": "1.12.0",
+      "spdx": [null],
+      "sha256": "085z55a2jamw2q9vhpqn6iqdj1bm2rycapinsrcsyhypdzqfl875",
+      "depends": ["ExperimentHub"]
+    },
+    "chipenrich_data": {
+      "name": "chipenrich.data",
+      "version": "2.38.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "02z24c3iyslwna7k67sv9k2cf4i4j4v0jwv47y1cs6jz8cq2xvn0",
+      "depends": ["AnnotationDbi", "BiocGenerics", "GenomeInfoDb", "GenomicRanges", "IRanges", "S4Vectors", "readr", "rtracklayer"]
+    },
+    "chipseqDBData": {
+      "name": "chipseqDBData",
+      "version": "1.29.0",
+      "spdx": ["CC-BY-4.0"],
+      "sha256": "03mvj1xi848yq1p43dk138qm2ijx1p8wgi2m2isfmlmagvfhlhq9",
+      "depends": ["AnnotationHub", "ExperimentHub", "Rsamtools", "S4Vectors"]
+    },
+    "clustifyrdatahub": {
+      "name": "clustifyrdatahub",
+      "version": "1.24.0",
+      "spdx": ["MIT"],
+      "sha256": "0jiarj1ajfysi89m5y3z2lrzajyw2jjcp0xld07n5z29x0zp9xr4",
+      "depends": ["ExperimentHub"]
+    },
+    "cnvGSAdata": {
+      "name": "cnvGSAdata",
+      "version": "1.50.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1spmcrfa7pbxm8drs06zc6za4ngckg10296y0nqjh5pngcqyh77j",
+      "depends": ["cnvGSA"]
+    },
+    "colonCA": {
+      "name": "colonCA",
+      "version": "1.56.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1gjsxj30iaa7lhbi8ci44srsbply0szj34kymyzkr5vdyfphnxyc",
+      "depends": ["Biobase"]
+    },
+    "crisprScoreData": {
+      "name": "crisprScoreData",
+      "version": "1.18.0",
+      "spdx": ["MIT"],
+      "sha256": "0qsqy42q6s1dvhvvj3lfvag1jydb44djnlnwarpda7yl2vljwjh7",
+      "depends": ["AnnotationHub", "ExperimentHub"]
+    },
+    "curatedAdipoArray": {
+      "name": "curatedAdipoArray",
+      "version": "1.26.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0jm6qjmh7lbdgc1wn47vgrg9aprvf6knkwy7ffn15agp6q9vwl2q",
+      "depends": []
+    },
+    "curatedAdipoChIP": {
+      "name": "curatedAdipoChIP",
+      "version": "1.30.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "013fc0kd65vncrlb4kcr39lbln5i9fi7bzqaqfcnw9jjah1343qg",
+      "depends": ["ExperimentHub", "SummarizedExperiment"]
+    },
+    "curatedAdipoRNA": {
+      "name": "curatedAdipoRNA",
+      "version": "1.30.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1ar7x90q2p50v30m24wnkblpkgxzmih6011jy532ilm2z5qpk7gb",
+      "depends": ["SummarizedExperiment"]
+    },
+    "curatedBladderData": {
+      "name": "curatedBladderData",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1qlxznfcz8pvh6qa376wnnilivvxymqap401xpxfz4226lwkbzyy",
+      "depends": ["Biobase", "BiocFileCache"]
+    },
+    "curatedBreastData": {
+      "name": "curatedBreastData",
+      "version": "2.42.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "17q92y6gv0niqxniy1npdaljg7zmqgxs49g6c7b74lliqvvw6i0g",
+      "depends": ["Biobase", "BiocFileCache", "BiocStyle", "XML", "ggplot2", "impute"]
+    },
+    "curatedCRCData": {
+      "name": "curatedCRCData",
+      "version": "2.46.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0x2b9rnaz2pamr99jl9cdi2nfw6v63kzs1y4qklsxc0zns6ix3lh",
+      "depends": ["Biobase", "BiocFileCache"]
+    },
+    "curatedMetagenomicData": {
+      "name": "curatedMetagenomicData",
+      "version": "3.22.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0dj0541w9xcrf72i8djw8k2q5ci37j4363mkr6l1vlprsfj7hw0a",
+      "depends": ["AnnotationHub", "ExperimentHub", "Matrix", "S4Vectors", "SummarizedExperiment", "TreeSummarizedExperiment", "dplyr", "magrittr", "mia", "purrr", "rlang", "stringr", "tibble", "tidyr", "tidyselect"]
+    },
+    "curatedOvarianData": {
+      "name": "curatedOvarianData",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0zpn5an3n6q9pcsa4zp39nxryzpngb72nbrg9w2v6rg7rzjc9adf",
+      "depends": ["Biobase", "BiocFileCache"]
+    },
+    "curatedPCaData": {
+      "name": "curatedPCaData",
+      "version": "1.10.0",
+      "spdx": ["CC-BY-4.0"],
+      "sha256": "0qzgay0fdnka1jss0qy0mg9sqi2bf5nxh67ib36jadv8lf5ms9mw",
+      "depends": ["AnnotationHub", "ExperimentHub", "MultiAssayExperiment", "RaggedExperiment", "S4Vectors", "reshape2", "rlang"]
+    },
+    "curatedTBData": {
+      "name": "curatedTBData",
+      "version": "2.10.0",
+      "spdx": ["MIT"],
+      "sha256": "0mgz0i1amv08d7gb3nsjdvz0aw47zkjl0y5js7c1jb82k4zp1gaj",
+      "depends": ["AnnotationHub", "ExperimentHub", "MultiAssayExperiment", "rlang"]
+    },
+    "curatedTCGAData": {
+      "name": "curatedTCGAData",
+      "version": "1.36.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "14qd0zwny5sqjyh7pf82g4kb2q5r9550ad7gzp5mqhnw8zh3imbv",
+      "depends": ["AnnotationHub", "ExperimentHub", "HDF5Array", "MultiAssayExperiment", "S4Vectors", "SummarizedExperiment"]
+    },
+    "davidTiling": {
+      "name": "davidTiling",
+      "version": "1.54.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "0r6h058js9f2gjhx8mlnq5r856spm47aif88hgqs460450yylms0",
+      "depends": ["Biobase", "GO_db", "tilingArray"]
+    },
+    "depmap": {
+      "name": "depmap",
+      "version": "1.28.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1pf7g79bfpv5i936bmnjyjqiflh5hzfq8lfjdypjrh0wzficrf6w",
+      "depends": ["AnnotationHub", "BiocFileCache", "ExperimentHub", "curl", "dplyr", "httr2", "tibble"]
+    },
+    "derfinderData": {
+      "name": "derfinderData",
+      "version": "2.32.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1fn9smxbxxsg3gbpg9lic08q791igchh3sad1nxgsadry4dmj9pn",
+      "depends": []
+    },
+    "diffloopdata": {
+      "name": "diffloopdata",
+      "version": "1.42.0",
+      "spdx": ["MIT"],
+      "sha256": "0ahxcap7c1bxmbbyhid1xll15lhx3srhpsyxc9g3pdss3xq9r3rg",
+      "depends": []
+    },
+    "diggitdata": {
+      "name": "diggitdata",
+      "version": "1.46.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "09dyacc9g4rvq11hni0r8widxf1n19ld8003sy6p7q1k87zf5n1v",
+      "depends": ["Biobase", "viper"]
+    },
+    "dominatRData": {
+      "name": "dominatRData",
+      "version": "1.2.0",
+      "spdx": ["MIT"],
+      "sha256": "0n55jf0azyyca3qk6by4r4y59d4kpcp58z3as13gchgxcixq52hy",
+      "depends": []
+    },
+    "dressCheck": {
+      "name": "dressCheck",
+      "version": "0.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "19rzda6jqgz06321jz150vygxabc86bjpwcbx9yjdbcvkyzmmln0",
+      "depends": ["Biobase"]
+    },
+    "dyebiasexamples": {
+      "name": "dyebiasexamples",
+      "version": "1.54.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1xngi574936mgc3mh8fssz6ky6z9vy3wjvpkmhcvdzi0zny33cgy",
+      "depends": ["GEOquery", "marray"]
+    },
+    "easierData": {
+      "name": "easierData",
+      "version": "1.20.0",
+      "spdx": ["MIT"],
+      "sha256": "0hmfh5pfyg1xmip8yg7kvlbnhw2jkrkishnnqkz1hpwjvh7g5jbf",
+      "depends": ["AnnotationHub", "ExperimentHub", "SummarizedExperiment"]
+    },
+    "ecoliLeucine": {
+      "name": "ecoliLeucine",
+      "version": "1.54.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "00550r4fc9nlyfgcdqi733pnyd95l635cbaqajbjp3brqv8b31k7",
+      "depends": ["affy", "ecolicdf"]
+    },
+    "emtdata": {
+      "name": "emtdata",
+      "version": "1.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1vmih8js138amkmlhwmrxzhqvphhk44ayc4znw42mgh3dfxrljdm",
+      "depends": ["ExperimentHub", "SummarizedExperiment", "edgeR"]
+    },
+    "eoPredData": {
+      "name": "eoPredData",
+      "version": "1.8.0",
+      "spdx": ["MIT"],
+      "sha256": "1bg4fizdl9rnalw9npp7imajwdn0sc2vv2nd5rkf6rld41gc2jrw",
+      "depends": ["ExperimentHub"]
+    },
+    "epimutacionsData": {
+      "name": "epimutacionsData",
+      "version": "1.18.0",
+      "spdx": ["MIT"],
+      "sha256": "1dvn8qk8n5si89wnil6n60d5glql5x3xw58a8jk24bn7nks9wns6",
+      "depends": []
+    },
+    "estrogen": {
+      "name": "estrogen",
+      "version": "1.60.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "11jvs9rcymhmn7lnznxhfsxd2f6xgin1gavpsccs7qc559m3kmdg",
+      "depends": []
+    },
+    "etec16s": {
+      "name": "etec16s",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0cd930qliz2han3blrn0622alz683d4qhqvdin130hxqvxmmrxha",
+      "depends": ["Biobase", "metagenomeSeq"]
+    },
+    "ewceData": {
+      "name": "ewceData",
+      "version": "1.22.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "16g0nna6qri88a2iz62zqi5pn7fncqma7mixydgjf45nngc1ldsy",
+      "depends": ["ExperimentHub"]
+    },
+    "faahKO": {
+      "name": "faahKO",
+      "version": "1.54.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1d639amwsczyrgx8wgrbn2nqklzj46jcplzfdq45wk4x0x8l6zbs",
+      "depends": ["xcms"]
+    },
+    "fabiaData": {
+      "name": "fabiaData",
+      "version": "1.52.0",
+      "spdx": ["LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "0di6n28zlwsfzs92ih8qsbj8dnmv8mlpxpwrfp8vlnkarpmcv2qs",
+      "depends": ["Biobase"]
+    },
+    "ffpeExampleData": {
+      "name": "ffpeExampleData",
+      "version": "1.52.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "19ya2ryn2wwnfh8myvm1i5chmgv6ybfa3w0hjzjcaf0aqs3vqcbv",
+      "depends": ["lumi"]
+    },
+    "fibroEset": {
+      "name": "fibroEset",
+      "version": "1.56.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "0l69j1562kp3wk3f145bvpbwy4k4s98ynhsxf2a1vqj7c2d7hpn2",
+      "depends": ["Biobase"]
+    },
+    "fission": {
+      "name": "fission",
+      "version": "1.34.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "15ig6hcdz9642da34n4497jc7smd1xblfs1phvq4449ah9bvcx6w",
+      "depends": ["SummarizedExperiment"]
+    },
+    "flowPloidyData": {
+      "name": "flowPloidyData",
+      "version": "1.40.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "16s8j38r4g65jl41c4ilfag86wpcakkxrgz1mxxxbdjxqx5a3cgf",
+      "depends": []
+    },
+    "flowWorkspaceData": {
+      "name": "flowWorkspaceData",
+      "version": "3.26.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "121v77az8aqyxr77glxxr40s64g3zfhmkx6mxf00nifp754bzb1x",
+      "depends": []
+    },
+    "fourDNData": {
+      "name": "fourDNData",
+      "version": "1.14.0",
+      "spdx": ["MIT"],
+      "sha256": "0nrpc34w882ip2iscan491gavaxim0ybryq0cpqnr4nsq9sfgy58",
+      "depends": ["BiocFileCache", "GenomicRanges", "HiCExperiment", "IRanges", "S4Vectors"]
+    },
+    "frmaExampleData": {
+      "name": "frmaExampleData",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0qyfi7qla0mibx116yrd4hjkmfcz7pa1c415pp33v5llhh15mi00",
+      "depends": []
+    },
+    "gDNAinRNAseqData": {
+      "name": "gDNAinRNAseqData",
+      "version": "1.14.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "07y5zhwiqsp1p0ywl22cxj7ph0d2qw7ph2iffqs32nfqji0h03gj",
+      "depends": ["BiocGenerics", "ExperimentHub", "RCurl", "Rsamtools", "XML"]
+    },
+    "gDRtestData": {
+      "name": "gDRtestData",
+      "version": "1.12.1",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "048f0d6kwykb5viy8zggp1xc4cr9666cg36m3hfipwgz4v1426mn",
+      "depends": ["checkmate", "data_table"]
+    },
+    "gageData": {
+      "name": "gageData",
+      "version": "2.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0hlnc6xqix8vn4jxc9j6sm76y71f5hzl3a71vdrnkb4459mqrrdi",
+      "depends": []
+    },
+    "gaschYHS": {
+      "name": "gaschYHS",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "099rzpw9ga15dad3ydx824q187k8vcmjw781ni8hhng5bqny9798",
+      "depends": ["Biobase"]
+    },
+    "gcspikelite": {
+      "name": "gcspikelite",
+      "version": "1.52.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1ia343lxndiv1z2ma609ccf2rlvqaiqdqin245v436xv1zfarnq3",
+      "depends": []
+    },
+    "geneLenDataBase": {
+      "name": "geneLenDataBase",
+      "version": "1.50.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "15xi70hi37prkjngxjfvvhf8nnvj196d382bpgghd9cvwikx9z5r",
+      "depends": ["GenomicFeatures", "rtracklayer", "txdbmaker"]
+    },
+    "genomationData": {
+      "name": "genomationData",
+      "version": "1.46.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0dppifflzy2hbp398hkmp2gjiv78sbdzjlj6y82mnylryml5604m",
+      "depends": []
+    },
+    "golubEsets": {
+      "name": "golubEsets",
+      "version": "1.56.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "0p4cksrrq905q28ck6sc879jshy9k14lmh496xylvznyrs2kyfa4",
+      "depends": ["Biobase"]
+    },
+    "gpaExample": {
+      "name": "gpaExample",
+      "version": "1.26.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1k4dp720z3h82fzhgpwpl2kpmzxh54g8zwcn65d2s4cill3pr2sx",
+      "depends": []
+    },
+    "grndata": {
+      "name": "grndata",
+      "version": "1.46.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1xhagaacfz6xi6v48aw56flz2ngbxv3in0cbvjalxk9gqzskrqdi",
+      "depends": []
+    },
+    "h5vcData": {
+      "name": "h5vcData",
+      "version": "2.34.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "06qs0zsyyl7h6jzhivyvn6j9fa6b4rnxrd6v91qffqgjic9rryir",
+      "depends": []
+    },
+    "hapmap100khind": {
+      "name": "hapmap100khind",
+      "version": "1.56.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0pc02515q48cx22plrsmk1nx68cypzyjc9gzy628n8i1zw0h69kc",
+      "depends": []
+    },
+    "hapmap100kxba": {
+      "name": "hapmap100kxba",
+      "version": "1.56.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1kpjna02mqci53h93qyfvqkzqhw515z7xrrqsl2akfzblqj0v1kz",
+      "depends": []
+    },
+    "hapmap500knsp": {
+      "name": "hapmap500knsp",
+      "version": "1.56.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1hps6fvwyavggw4ypzp4vr33hdfm6vm1lhnf0czfsm2vbs0nf5b2",
+      "depends": []
+    },
+    "hapmap500ksty": {
+      "name": "hapmap500ksty",
+      "version": "1.56.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0mgvrw9nibkjd88l28zffq1whnh2xppfsnn5wzyr37qpar3pmb5b",
+      "depends": []
+    },
+    "hapmapsnp5": {
+      "name": "hapmapsnp5",
+      "version": "1.56.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1ckfjjbxzcdw4f34d8b1g4hfqy1cg6sqs9f3ns2mm73vc8sm6gsr",
+      "depends": []
+    },
+    "hapmapsnp6": {
+      "name": "hapmapsnp6",
+      "version": "1.56.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0r2kpd39v3vpq9qnwcj2na2dz8kkj46nhg2nbm12sv8npdp2x1ld",
+      "depends": ["Biobase", "ExperimentHub"]
+    },
+    "harbChIP": {
+      "name": "harbChIP",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0vrkj5pdmrgmxaif92s933qm774yr9nqrw8a3f2jzn9hw8wvg8n1",
+      "depends": ["Biobase", "Biostrings", "IRanges"]
+    },
+    "healthyControlsPresenceChecker": {
+      "name": "healthyControlsPresenceChecker",
+      "version": "1.17.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "19nn1244jkik8shnx4m0dpsr9ksncqbw379fhdh8s7nl1vxnslmh",
+      "depends": ["GEOquery", "geneExpressionFromGEO", "magrittr", "xml2"]
+    },
+    "healthyFlowData": {
+      "name": "healthyFlowData",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0i8455f0s14alhb8bkbq4cvd9jf94zm6inh65aq224dxqz7liqqx",
+      "depends": ["flowCore"]
+    },
+    "hgu133abarcodevecs": {
+      "name": "hgu133abarcodevecs",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0mi5j251kwl46zfszn560qjxglm7v5c1sxdhv6hlfgd2smqr7if6",
+      "depends": []
+    },
+    "hgu133plus2CellScore": {
+      "name": "hgu133plus2CellScore",
+      "version": "1.34.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0lvgw1mxmrxvz41qfwjv1g1gx5yw7xn0rmb4bdn8yrk4d6jwxr53",
+      "depends": ["Biobase"]
+    },
+    "hgu133plus2barcodevecs": {
+      "name": "hgu133plus2barcodevecs",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0kh09dwv39zxz3cg2h644v973q7k658n14jwm5nhf60k5krxh7kp",
+      "depends": []
+    },
+    "hgu2beta7": {
+      "name": "hgu2beta7",
+      "version": "1.54.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "03i0krd4qbip2afk79psc73zg5x5wsrv9s4dg74jh9zsfjqxidkm",
+      "depends": []
+    },
+    "humanHippocampus2024": {
+      "name": "humanHippocampus2024",
+      "version": "1.6.0",
+      "spdx": [null],
+      "sha256": "1lpxs3cdx6ib9pdmld6zvxr5w3z5fjn13fhdzx5ksfrrxhjczs81",
+      "depends": ["ExperimentHub", "SpatialExperiment", "SummarizedExperiment"]
+    },
+    "humanStemCell": {
+      "name": "humanStemCell",
+      "version": "0.54.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0qki0xywflfxrra3dm20zas4zagjm602jlhrvw7ls103b47v7c4n",
+      "depends": ["Biobase", "hgu133plus2_db"]
+    },
+    "iModMixData": {
+      "name": "iModMixData",
+      "version": "1.4.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1wwggqw0b7g6yzxll3amijfwk0yfwhw038l4sszy0yf7yxc83lhw",
+      "depends": ["ExperimentHub"]
+    },
+    "imcdatasets": {
+      "name": "imcdatasets",
+      "version": "1.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0nhjn3wlqv8bkm2vrh071vkaajwk8y759s09cgpanlq4idrkk4jl",
+      "depends": ["DelayedArray", "ExperimentHub", "HDF5Array", "S4Vectors", "SingleCellExperiment", "SpatialExperiment", "cytomapper"]
+    },
+    "kidpack": {
+      "name": "kidpack",
+      "version": "1.56.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1bvqaa0rlnsjf0vimvn0v40rlcmlinklgyvkqspf2l7r4873qjm6",
+      "depends": ["Biobase"]
+    },
+    "leeBamViews": {
+      "name": "leeBamViews",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1r8gq1s3g08ixh1wichkzzqjwfsbvsymlh8yaipzglmd3ib8aisg",
+      "depends": ["BSgenome", "Biobase", "GenomicAlignments", "GenomicRanges", "IRanges", "Rsamtools", "S4Vectors"]
+    },
+    "leukemiasEset": {
+      "name": "leukemiasEset",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "057rbsr7jxhy057banggr7sxp24m42lniag01a9a2jj15qcnwn9k",
+      "depends": ["Biobase"]
+    },
+    "lumiBarnes": {
+      "name": "lumiBarnes",
+      "version": "1.54.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "0fw5n8f9sv71g0w5x91ppf0ss22vhwl424vmf9hva9l9xna8ll8z",
+      "depends": ["Biobase", "lumi"]
+    },
+    "lungExpression": {
+      "name": "lungExpression",
+      "version": "0.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0b2h270mhb7y5gyv40zcj9a4ksxqhwasamhy3pg95l9z24q1cs1y",
+      "depends": ["Biobase"]
+    },
+    "lydata": {
+      "name": "lydata",
+      "version": "1.40.0",
+      "spdx": ["MIT"],
+      "sha256": "1998qi25zr0yg1r90afslbnz0zxf82yx8bqk5rf3rbqbmjpdkkkh",
+      "depends": []
+    },
+    "mCSEAdata": {
+      "name": "mCSEAdata",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "18agp97y8wzbps3dw10mgr7skxirn6vha1m5qs090a21mzb38y89",
+      "depends": ["GenomicRanges"]
+    },
+    "macrophage": {
+      "name": "macrophage",
+      "version": "1.30.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0n88qhr6bwnygjm8r6559pav33hkxz7dq9xyf9qklfkqhhzn3gcw",
+      "depends": []
+    },
+    "mammaPrintData": {
+      "name": "mammaPrintData",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0p61m73p4vah76ylswy6zr01nsrdgmh5dczygwm6bnc07a9y96g0",
+      "depends": []
+    },
+    "maqcExpression4plex": {
+      "name": "maqcExpression4plex",
+      "version": "1.58.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0wx8hs5c2ig0jrpqzc56zy5p311z1s7cik5hpsddzzfpb79mq1pr",
+      "depends": []
+    },
+    "marinerData": {
+      "name": "marinerData",
+      "version": "1.14.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1xxhzj9bl6q56innj6flhql2sm0cx1db4hwjh9vgb34a0095q5vb",
+      "depends": ["ExperimentHub"]
+    },
+    "mcsurvdata": {
+      "name": "mcsurvdata",
+      "version": "1.32.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1z2bqkl4s7z898avrbl88w3c1kmmq4zpcms89d6si9yvq61b71q4",
+      "depends": ["AnnotationHub", "Biobase", "ExperimentHub"]
+    },
+    "metaMSdata": {
+      "name": "metaMSdata",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "057l30a0gs5ifc48wizis0qxi312jyza6kwlq4pd36l4f1cykxb5",
+      "depends": []
+    },
+    "methylclockData": {
+      "name": "methylclockData",
+      "version": "1.22.0",
+      "spdx": ["MIT"],
+      "sha256": "1rzfxncigcs6kfnz00vkk9yb49y4jipzdgymxxl2vccc05mxd6dj",
+      "depends": ["ExperimentHub", "ExperimentHubData"]
+    },
+    "miRNATarget": {
+      "name": "miRNATarget",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1qlp72bkg3405f16kj9awm5snhxhg27y1rvvf0r49w7827jwj107",
+      "depends": ["Biobase"]
+    },
+    "miRcompData": {
+      "name": "miRcompData",
+      "version": "1.44.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0xc5m96cv910x0vhza85bjkslif671q1yfhl8wx6whkq72551zxy",
+      "depends": []
+    },
+    "microRNAome": {
+      "name": "microRNAome",
+      "version": "1.36.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0vsj4ijs0l8zvrpb113cbh43ixh4drnas1100wgmwxq2ks1n2fhk",
+      "depends": ["SummarizedExperiment"]
+    },
+    "microbiomeDataSets": {
+      "name": "microbiomeDataSets",
+      "version": "1.22.0",
+      "spdx": ["CC0-1.0"],
+      "sha256": "1b06cmk2h0011yngy9351h0ihmr8p5mxa80rdsk2981n2357b8cs",
+      "depends": ["BiocGenerics", "Biostrings", "ExperimentHub", "MultiAssayExperiment", "SummarizedExperiment", "TreeSummarizedExperiment", "ape"]
+    },
+    "minfiData": {
+      "name": "minfiData",
+      "version": "0.60.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1qc5jhx25wn1cszcgln3x327rq2lfxrxwgpzilsb58x4w0sxzy4a",
+      "depends": ["IlluminaHumanMethylation450kanno_ilmn12_hg19", "IlluminaHumanMethylation450kmanifest", "minfi"]
+    },
+    "minfiDataEPIC": {
+      "name": "minfiDataEPIC",
+      "version": "1.40.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "029rgh3sh4fz3xxiv956xacsslchs09zq9sanz3al78g55r7gzp4",
+      "depends": ["IlluminaHumanMethylationEPICanno_ilm10b2_hg19", "IlluminaHumanMethylationEPICmanifest", "minfi"]
+    },
+    "minionSummaryData": {
+      "name": "minionSummaryData",
+      "version": "1.44.0",
+      "spdx": ["MIT"],
+      "sha256": "0fsmc6csd79r6pmnvi347fvwapaai0idnz26ihxjxnlxyzwwdwv2",
+      "depends": []
+    },
+    "mosaicsExample": {
+      "name": "mosaicsExample",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1h0igqkvkbfahk1mq4jyhd695p12ywpwdl2zinn6jfxr0g7qlsrh",
+      "depends": []
+    },
+    "mouse4302barcodevecs": {
+      "name": "mouse4302barcodevecs",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0adyb9i93kx8jw9hqaz67i61r7y7ldx06wgfanii9k4j3krylamn",
+      "depends": []
+    },
+    "msPurityData": {
+      "name": "msPurityData",
+      "version": "1.42.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "095kaqy1ixqy6vj0nqrv01q6fcd8jad4063q4dlgzwps8hfgxv37",
+      "depends": []
+    },
+    "msd16s": {
+      "name": "msd16s",
+      "version": "1.34.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0g874jlxdlprzl8n2h7dljh12czvs7cv2lwxcfhgnc0zhsapp6jv",
+      "depends": ["Biobase", "metagenomeSeq"]
+    },
+    "msdata": {
+      "name": "msdata",
+      "version": "0.53.1",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1ahhlqslrlsl10rn7ijkaacd7ml33y8dclpbm1z0rg5x9xnf2gvn",
+      "depends": []
+    },
+    "msigdb": {
+      "name": "msigdb",
+      "version": "1.22.0",
+      "spdx": ["CC-BY-4.0"],
+      "sha256": "012z45bd8dgg1wcfzfvj7izsrkj6kg3fds1vhbkbzlyck12qn4n9",
+      "depends": ["AnnotationDbi", "AnnotationHub", "ExperimentHub", "GSEABase", "org_Hs_eg_db", "org_Mm_eg_db"]
+    },
+    "msqc1": {
+      "name": "msqc1",
+      "version": "1.42.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1c61w8al57ax876njyab7ys6r3kwpxkp8najpgdlvipjypl4sarl",
+      "depends": ["lattice"]
+    },
+    "mtbls2": {
+      "name": "mtbls2",
+      "version": "1.44.0",
+      "spdx": ["CC0-1.0"],
+      "sha256": "0n2yxjfphcxp5p8bk2yhs62kvh3ahx50xavybxnxch394phvlm3d",
+      "depends": []
+    },
+    "muSpaData": {
+      "name": "muSpaData",
+      "version": "1.6.0",
+      "spdx": ["MIT"],
+      "sha256": "1kdiwrl48pwykgf4nhwiax47njklxhckm5cj4fi9ms1mvngdsvk4",
+      "depends": ["ExperimentHub"]
+    },
+    "muleaData": {
+      "name": "muleaData",
+      "version": "1.9.0",
+      "spdx": ["MIT"],
+      "sha256": "0drwzyhkb2flxnvcm954mrl24xa1qbzai91iss2vmmjarmc3xb8s",
+      "depends": []
+    },
+    "multiWGCNAdata": {
+      "name": "multiWGCNAdata",
+      "version": "1.12.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0j12d8fxp4v55r6502ab0jaz2bswwppc0wpayjsz12lmgdc6c2pg",
+      "depends": ["ExperimentHub"]
+    },
+    "muscData": {
+      "name": "muscData",
+      "version": "1.28.0",
+      "spdx": ["MIT"],
+      "sha256": "0004adpk2jy0kh56k683b2h2v9vqjiwgd0q2nvx53yaiqwsnfsvp",
+      "depends": ["ExperimentHub", "SingleCellExperiment"]
+    },
+    "mvoutData": {
+      "name": "mvoutData",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0pfpnjiz66gqkr3i0v13m8svbm1nyxy368gixczd016z8y4qmils",
+      "depends": ["Biobase", "affy", "lumi"]
+    },
+    "nanotubes": {
+      "name": "nanotubes",
+      "version": "1.30.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1p1rxdbg173274aj7crhy1vp8akdc2xcd90bvmi1jkwbhkj14yd1",
+      "depends": []
+    },
+    "nmrdata": {
+      "name": "nmrdata",
+      "version": "1.4.0",
+      "spdx": ["MIT"],
+      "sha256": "07ay6czkl3w7x966hzs93q9hqyxfaz445f83ap7hgmgbhy1hpcqg",
+      "depends": ["ExperimentHub"]
+    },
+    "nullrangesData": {
+      "name": "nullrangesData",
+      "version": "1.20.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0bnzmf2mx4fc9gq23q9b5dgy99fdljwp2c0gpv5r8wnlrlzma240",
+      "depends": ["ExperimentHub", "GenomicRanges", "InteractionSet"]
+    },
+    "oct4": {
+      "name": "oct4",
+      "version": "1.30.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0ydznc92w3vahlb41f2b1l1fma18aw0ji2v71p3sv3ysmmfylkxm",
+      "depends": []
+    },
+    "octad_db": {
+      "name": "octad.db",
+      "version": "1.16.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1napa0c687hw8a8yfmn9i8cj5mns1kigyrb8cyc0cp4wl6yrpxsq",
+      "depends": ["ExperimentHub"]
+    },
+    "optimalFlowData": {
+      "name": "optimalFlowData",
+      "version": "1.26.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "15pvrxzpszm1d54jg7n9vm2ls4vr444x2ig7qw2ycd4rrlcvr7ac",
+      "depends": []
+    },
+    "orthosData": {
+      "name": "orthosData",
+      "version": "1.12.0",
+      "spdx": ["MIT"],
+      "sha256": "0p8ni34c1pppa1q52g5m4mcr27fz6dpjn8hi4rh2kaajnggnls8d",
+      "depends": ["AnnotationHub", "BiocFileCache", "ExperimentHub", "HDF5Array", "SummarizedExperiment", "stringr"]
+    },
+    "pRolocdata": {
+      "name": "pRolocdata",
+      "version": "1.52.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "1sz37jwkp5mfk81vpyhl9pb7rj2czpy50qk3xxh6nrfwwf2c2gnq",
+      "depends": ["Biobase", "MSnbase"]
+    },
+    "pasilla": {
+      "name": "pasilla",
+      "version": "1.42.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "181pfx19dmxy6xkx5chhw59vj8mppy0wh41yyaxd1hdn5k4v7swv",
+      "depends": ["DEXSeq"]
+    },
+    "pasillaBamSubset": {
+      "name": "pasillaBamSubset",
+      "version": "0.52.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1xs28b8fbksz930i80xr9rkxymqixsyx2jcblsxa2xs3ry8bdnl4",
+      "depends": []
+    },
+    "pd_atdschip_tiling": {
+      "name": "pd.atdschip.tiling",
+      "version": "0.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "13yyhqjwpxy10djvv5rmyk08b1ar32avlrylz9qm72izdhshiwrd",
+      "depends": ["Biostrings", "DBI", "IRanges", "RSQLite", "S4Vectors", "oligo", "oligoClasses"]
+    },
+    "pepDat": {
+      "name": "pepDat",
+      "version": "1.34.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "04hhzp3pmxdyjzcxfrnxmx28zj642p3y211hy217irldmjq5jz5w",
+      "depends": ["GenomicRanges"]
+    },
+    "plotgardenerData": {
+      "name": "plotgardenerData",
+      "version": "1.20.0",
+      "spdx": ["MIT"],
+      "sha256": "0riapk8z2n56wdasa9zk5mwzr8w40anldsa993fpk1vsbw6mrbjr",
+      "depends": []
+    },
+    "prebsdata": {
+      "name": "prebsdata",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1cqc124fzsishz28isjxn35rvv30vjfsjpgwp4pakd2r31in4syp",
+      "depends": []
+    },
+    "preciseTADhub": {
+      "name": "preciseTADhub",
+      "version": "1.22.0",
+      "spdx": ["MIT"],
+      "sha256": "00awp13160yyjvjawa19js3izc3ma1rmkgzbc5ykr2m07rjx1h3v",
+      "depends": ["ExperimentHub"]
+    },
+    "prostateCancerCamcap": {
+      "name": "prostateCancerCamcap",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1ijsl26pzydc5n9zk0yvslp21jn1y496iara2d1j2dl6iz8jlyy1",
+      "depends": ["Biobase"]
+    },
+    "prostateCancerGrasso": {
+      "name": "prostateCancerGrasso",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0jmz20hd5jikk3hsj9i01fmj1hrffx9lbcyya7adkmr6rm0yah8q",
+      "depends": ["Biobase"]
+    },
+    "prostateCancerStockholm": {
+      "name": "prostateCancerStockholm",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "113pa6p0fsicc2f2b26grgqipwrb8q4w633793vdiayf5c558v62",
+      "depends": ["Biobase"]
+    },
+    "prostateCancerTaylor": {
+      "name": "prostateCancerTaylor",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0azdz2gsz9ykc3ac64vg969b1862sf0pc9ihc5p7yf6h9b2ypvfy",
+      "depends": ["Biobase"]
+    },
+    "prostateCancerVarambally": {
+      "name": "prostateCancerVarambally",
+      "version": "1.42.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1q6n8iwi7ii71plnq7ihd77hqskcdnk32yrkwxc5j15qbgcmmgmd",
+      "depends": ["Biobase"]
+    },
+    "ptairData": {
+      "name": "ptairData",
+      "version": "1.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "16910ndpdnnl5p1xrs08dmcv13gyxabqxxiqsa95plv8mb2ff994",
+      "depends": ["rhdf5", "signal"]
+    },
+    "pumadata": {
+      "name": "pumadata",
+      "version": "2.50.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "0rcdd8rb39784vkbj49kvgsfys6rich8wjvl2wlbqa70dxb9cdgf",
+      "depends": ["Biobase", "oligo", "puma"]
+    },
+    "qPLEXdata": {
+      "name": "qPLEXdata",
+      "version": "1.32.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0v8dzp68z04irr2zld938izc01fi46zk5pbm4jvimijka7yafr6n",
+      "depends": ["MSnbase", "dplyr", "knitr", "qPLEXanalyzer"]
+    },
+    "raerdata": {
+      "name": "raerdata",
+      "version": "1.12.0",
+      "spdx": ["MIT"],
+      "sha256": "04y34fgsk4j0jrj39jwnzrlbcbp1m1pwslszhfcqpzg12qc3xfdn",
+      "depends": ["BiocGenerics", "ExperimentHub", "Rsamtools", "SingleCellExperiment", "rtracklayer"]
+    },
+    "rcellminerData": {
+      "name": "rcellminerData",
+      "version": "2.36.0",
+      "spdx": ["LGPL-3.0-only"],
+      "sha256": "0jggbwraalacd7s3i57wygx2c744pb2wqgci1ja1v53k4wkcxa0c",
+      "depends": ["Biobase"]
+    },
+    "rheumaticConditionWOLLBOLD": {
+      "name": "rheumaticConditionWOLLBOLD",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "11p5gn830lk525wm93y3drndgaha5hgvs4q38gbcm8qpyawhx0xp",
+      "depends": []
+    },
+    "sampleClassifierData": {
+      "name": "sampleClassifierData",
+      "version": "1.38.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0xigz6nqdgcik682lh12m4yk3ql75pa9cllisk4l8nj8pxvbslfp",
+      "depends": ["SummarizedExperiment"]
+    },
+    "scATAC_Explorer": {
+      "name": "scATAC.Explorer",
+      "version": "1.20.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "09hizqv22vxk2zzfpnhq0pclxdn2nhavh8p9wqffpmg72wqwrmac",
+      "depends": ["BiocFileCache", "Matrix", "S4Vectors", "SingleCellExperiment", "data_table", "zellkonverter"]
+    },
+    "scMultiome": {
+      "name": "scMultiome",
+      "version": "1.14.0",
+      "spdx": ["CC-BY-SA-4.0"],
+      "sha256": "1zkzf84nglx8q3k4b6irfxx1xqyakc7vh8figa1sgway0hvq3paj",
+      "depends": ["AnnotationHub", "AzureStor", "ExperimentHub", "GenomicRanges", "HDF5Array", "MultiAssayExperiment", "S4Vectors", "SingleCellExperiment", "SummarizedExperiment", "alabaster_matrix", "checkmate", "rhdf5"]
+    },
+    "scRNAseq": {
+      "name": "scRNAseq",
+      "version": "2.28.0",
+      "spdx": ["CC0-1.0"],
+      "sha256": "0srmh8j5p9q310wnga5fc6d27py2jm9w0nwy7x8ysfvp7rnap3jf",
+      "depends": ["AnnotationDbi", "AnnotationHub", "BiocGenerics", "DBI", "DelayedArray", "ExperimentHub", "GenomicFeatures", "GenomicRanges", "Matrix", "RSQLite", "S4Vectors", "SingleCellExperiment", "SparseArray", "SummarizedExperiment", "alabaster_base", "alabaster_matrix", "alabaster_sce", "ensembldb", "gypsum", "jsonlite"]
+    },
+    "scTHI_data": {
+      "name": "scTHI.data",
+      "version": "1.26.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0xbdyafna2qssfb6knzlasnbj7vxc6c5f2sichrcln25ca9r2jf3",
+      "depends": []
+    },
+    "scaeData": {
+      "name": "scaeData",
+      "version": "1.10.0",
+      "spdx": ["MIT"],
+      "sha256": "1cdhrfh86f7kgbvhyjwkphh5b2ph57agpd7wbd7dvpllvl3n0dz3",
+      "depends": ["ExperimentHub"]
+    },
+    "scanMiRData": {
+      "name": "scanMiRData",
+      "version": "1.20.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1d2icj70c9v2vbf0mk7miyfqq9la9i0nl62rvpccy2ll5wpnb7nn",
+      "depends": ["scanMiR"]
+    },
+    "scpdata": {
+      "name": "scpdata",
+      "version": "1.22.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "06zlk6igidann5nqwqcrv5pjniprprxhwy6l1cxssbgnzwjsamn7",
+      "depends": ["AnnotationHub", "ExperimentHub", "QFeatures", "S4Vectors", "SingleCellExperiment"]
+    },
+    "seq2pathway_data": {
+      "name": "seq2pathway.data",
+      "version": "1.46.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "12i9vm9b7ppas88wzaply2v19q2mxg3bh7i5wr0bnh5ca209lai4",
+      "depends": []
+    },
+    "seqc": {
+      "name": "seqc",
+      "version": "1.48.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "004yh2ckp61y4nz9jp8s6l6lxayjhvsxkxrgs57hqvh8b0gniwk4",
+      "depends": ["Biobase"]
+    },
+    "serumStimulation": {
+      "name": "serumStimulation",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "03l1bfbrpny0rq7d91rb28kg2d95ws3izghf3da86y3flqfmmaa1",
+      "depends": []
+    },
+    "sesameData": {
+      "name": "sesameData",
+      "version": "1.32.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0z22kjf2d9y003iqn0bqh58gp5gwmryi1356143pljlnhfysjxm3",
+      "depends": ["AnnotationHub", "ExperimentHub", "GenomicRanges", "IRanges", "S4Vectors", "Seqinfo", "readr", "stringr"]
+    },
+    "seventyGeneData": {
+      "name": "seventyGeneData",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1cwd9ja3wb7pl5psyk8p2vch4vcqgldz9a0xad0zyndgsbs12br1",
+      "depends": []
+    },
+    "shinyMethylData": {
+      "name": "shinyMethylData",
+      "version": "1.34.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0jxm6kirrnxdw4gli8mir3zjqdhq7q2dis1yzw96c4qdq4acn6pk",
+      "depends": []
+    },
+    "signatureSearchData": {
+      "name": "signatureSearchData",
+      "version": "1.28.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1npxmg2j7ibf4i8cprkqa3yynpnrc9sv6d2dmcd452y6zgbp52m7",
+      "depends": ["Biobase", "ExperimentHub", "R_utils", "affy", "dplyr", "limma", "magrittr", "rhdf5"]
+    },
+    "simpIntLists": {
+      "name": "simpIntLists",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1ckznj3sf39g5gvyvwgw3klmm86xjwhz1zxzgiws5b8syrd1ycjn",
+      "depends": []
+    },
+    "smokingMouse": {
+      "name": "smokingMouse",
+      "version": "1.11.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1ky19ss51x514m72aigbyzkp2nam3ky30igsmw2b59fkpp7xicp7",
+      "depends": []
+    },
+    "spatialDmelxsim": {
+      "name": "spatialDmelxsim",
+      "version": "1.20.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1qvsw06hz4v91mj6pqn9dwfyc826xl7x5z0c1m4sm20hgxd6rpjw",
+      "depends": ["ExperimentHub", "SummarizedExperiment"]
+    },
+    "spatialLIBD": {
+      "name": "spatialLIBD",
+      "version": "1.25.5",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1fmc9p8y4jgivr443zvbr0lm04kx18wd310fm9d515i7q27plsb1",
+      "depends": ["AnnotationHub", "BiocFileCache", "BiocGenerics", "ComplexHeatmap", "DT", "ExperimentHub", "GenomicRanges", "IRanges", "Matrix", "MatrixGenerics", "S4Vectors", "SingleCellExperiment", "SpatialExperiment", "SummarizedExperiment", "benchmarkme", "circlize", "cowplot", "dplyr", "edgeR", "ggplot2", "golem", "jsonlite", "limma", "magick", "markdown", "paletteer", "plotly", "png", "rlang", "rtracklayer", "scales", "scater", "scrapper", "scuttle", "sessioninfo", "shiny", "shinyWidgets", "statmod", "tibble", "viridisLite"]
+    },
+    "spqnData": {
+      "name": "spqnData",
+      "version": "1.26.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1p3hh45mijaifrvl40jqwbsrkr63387qn8d0mfrfynvy1kv3c5hm",
+      "depends": ["SummarizedExperiment"]
+    },
+    "stemHypoxia": {
+      "name": "stemHypoxia",
+      "version": "1.50.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "17yj23j22py945kanm15kvh3sbi137vr5f5ghbqyf0y9ablxhy1i",
+      "depends": []
+    },
+    "systemPipeRdata": {
+      "name": "systemPipeRdata",
+      "version": "2.18.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "0mj6sqyxswfpi2w52gwn8yy78axhqx3m5zflfldbsq85bhrjn5l9",
+      "depends": ["BiocFileCache", "BiocGenerics", "Biostrings", "jsonlite", "remotes"]
+    },
+    "tartare": {
+      "name": "tartare",
+      "version": "1.28.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "0cfyz8mx7bi7wcjpnybyqfsf34ry0mbvwqiadd9zvid6j1d8wh71",
+      "depends": ["AnnotationHub", "ExperimentHub"]
+    },
+    "timecoursedata": {
+      "name": "timecoursedata",
+      "version": "1.24.0",
+      "spdx": ["BSD-3-Clause"],
+      "sha256": "02zxkdai53sa7w37fchj1wy62zs9xkkzy1b8avwg3cl701a3m7bg",
+      "depends": ["SummarizedExperiment"]
+    },
+    "tinesath1cdf": {
+      "name": "tinesath1cdf",
+      "version": "1.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "04b8zmpghia6zkgx5f753pqrzvka1chm1biymvag5kzb0z79nsl9",
+      "depends": []
+    },
+    "tinesath1probe": {
+      "name": "tinesath1probe",
+      "version": "1.52.0",
+      "spdx": ["LGPL-2.0-only", "LGPL-2.1-only", "LGPL-3.0-only"],
+      "sha256": "1a7cgj117lbm28n1ixiaj1228gnfp45mb5c10jcc7yclgy2g4asr",
+      "depends": ["AnnotationDbi"]
+    },
+    "tissueTreg": {
+      "name": "tissueTreg",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0lmw42jmnwxa6w0fqjrfzh8fv2gy4dww0hyy1zmfcnvb0i6kpdii",
+      "depends": []
+    },
+    "tofsimsData": {
+      "name": "tofsimsData",
+      "version": "1.42.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "129ranm68rlsmdaqzin8f51jppsy8xprj02fzjq7yc8wxdp9g3pj",
+      "depends": []
+    },
+    "topdownrdata": {
+      "name": "topdownrdata",
+      "version": "1.36.0",
+      "spdx": ["GPL-3.0-only"],
+      "sha256": "1p9vm2rksdx7gqfva6nqp2db1bxdzv7zhsppz4qgkzp2rcf91n3j",
+      "depends": ["topdownr"]
+    },
+    "tuberculosis": {
+      "name": "tuberculosis",
+      "version": "1.20.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1c6c6p6r9xqpnwsikxqlq0jgv19573zy1xlrq9n8d9ib0w8frxgx",
+      "depends": ["AnnotationHub", "ExperimentHub", "S4Vectors", "SummarizedExperiment", "dplyr", "magrittr", "purrr", "rlang", "stringr", "tibble", "tidyr"]
+    },
+    "tweeDEseqCountData": {
+      "name": "tweeDEseqCountData",
+      "version": "1.52.0",
+      "spdx": ["MIT"],
+      "sha256": "16zkx4dj7ab8001wdwd5m328rglazzr46rab0wdh6i4dakr8drfk",
+      "depends": ["Biobase"]
+    },
+    "tximportData": {
+      "name": "tximportData",
+      "version": "1.42.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0s8vlkic5l6q86alphn727yqjszq6lhacpg7mz2i2a3f4s0ahp20",
+      "depends": []
+    },
+    "vulcandata": {
+      "name": "vulcandata",
+      "version": "1.36.0",
+      "spdx": ["LGPL-3.0-only"],
+      "sha256": "12dwscir8jzygh8x9vfarjn420byhqny4rbj8r7p7ccf8iafw2jy",
+      "depends": []
+    },
+    "xcoredata": {
+      "name": "xcoredata",
+      "version": "1.18.0",
+      "spdx": ["GPL-2.0-only"],
+      "sha256": "0k32xvvn3dm6nv1x6830cd99gx9p5x3qgqk6ng6j0bf6y56nnf40",
+      "depends": ["ExperimentHub"]
+    },
+    "yeastCC": {
+      "name": "yeastCC",
+      "version": "1.54.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1djl2v8mh74nljld3i03p0gifwrfi60rpnpj8ylf2llcabbb8nv9",
+      "depends": ["Biobase"]
+    },
+    "yeastExpData": {
+      "name": "yeastExpData",
+      "version": "0.60.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0w4baf0msqy6dv3mxqw3caq1xs2cabqpmr1vv56wh620jn816xwi",
+      "depends": ["graph"]
+    },
+    "yeastGSData": {
+      "name": "yeastGSData",
+      "version": "0.52.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "191ykbxqbzhq9pk859750z8wdc82vnjprnz00qk5bdifj2p7nq3j",
+      "depends": []
+    },
+    "yeastNagalakshmi": {
+      "name": "yeastNagalakshmi",
+      "version": "1.50.0",
+      "spdx": ["Artistic-2.0"],
+      "sha256": "1r053hj6zrjy52hq2p7r8sjid7jv9gh6hrxz3sfypxm53jcns6rz",
+      "depends": []
+    },
+    "yeastRNASeq": {
+      "name": "yeastRNASeq",
+      "version": "0.52.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "0wqm6c6qav3jmf3wc1fg62vm9rrbwvd2s038xn9dh2d3jj3zlqd4",
+      "depends": []
+    },
+    "zebrafishRNASeq": {
+      "name": "zebrafishRNASeq",
+      "version": "1.34.0",
+      "spdx": ["GPL-2.0-only", "GPL-3.0-only"],
+      "sha256": "1j5cq8f8c1nmbvr7gia55dn0aqjg55cs99r6aa7xf7cvzvqcvs7h",
+      "depends": []
+    },
+    "ABAData": {
+      "name": "ABAData",
+      "version": "1.0.0",
+      "sha256": "1p2q03c87ilwfz7gbypkfi0n3m9m3c4z6ci9b5v4pr46q4ppl7s9",
+      "depends": [],
+      "broken": true
+    },
+    "AneuFinderData": {
+      "name": "AneuFinderData",
+      "version": "1.38.0",
+      "sha256": "0k7xj1kb5cdz9j4hnf10kh9qp6hkc2vlsj6z01ybs9g9fski86v7",
+      "depends": [],
+      "broken": true
+    },
+    "CENTREprecomputed": {
+      "name": "CENTREprecomputed",
+      "version": "1.2.0",
+      "sha256": "1fy9gz4chp89sghfs3pp978zxgfykiqbz5rr1smz5fjl7iaydb87",
+      "depends": ["BiocGenerics", "DBI", "ExperimentHub", "RSQLite"],
+      "broken": true
+    },
+    "ChIC_data": {
+      "name": "ChIC.data",
+      "version": "1.22.0",
+      "sha256": "1akqpqw9ydf23whr346psciyyp9c3r0rsas1rkdkf8g5wrcj9vhk",
+      "depends": ["caret", "genomeIntervals", "randomForest"],
+      "broken": true
+    },
+    "CopyNumber450kData": {
+      "name": "CopyNumber450kData",
+      "version": "1.6.0",
+      "sha256": "1scg0mij4rpgb4sfk7fzrd3yxryglnj94gv5dgj6k2gw1551xiyh",
+      "depends": ["IlluminaHumanMethylation450kanno_ilmn12_hg19", "IlluminaHumanMethylation450kmanifest", "minfi"],
+      "broken": true
+    },
+    "DREAM4": {
+      "name": "DREAM4",
+      "version": "1.6.0",
+      "sha256": "1plla7jzqarwcanyb2ss330y9ssmrr6ka6fa6040r1z0y64c12qj",
+      "depends": ["SummarizedExperiment"],
+      "broken": true
+    },
+    "DmelSGI": {
+      "name": "DmelSGI",
+      "version": "1.37.0",
+      "sha256": "023ynaky11cc33ksmq8s77m17rlr45mp33bzrzaqija64z01rgih",
+      "depends": ["TSP", "abind", "gplots", "igraph", "knitr", "limma", "rhdf5"],
+      "broken": true
+    },
+    "Fletcher2013b": {
+      "name": "Fletcher2013b",
+      "version": "1.48.0",
+      "sha256": "0nkbp5lg694acc766b76wi6ircn4h3dvdz3wl2xr12vj12y9qi29",
+      "depends": ["Fletcher2013a", "RColorBrewer", "RTN", "RedeR", "igraph"],
+      "broken": true
+    },
+    "FunciSNP_data": {
+      "name": "FunciSNP.data",
+      "version": "1.6.0",
+      "sha256": "15f3b6p5gr25pfrnzsd90w9dnajryia66scpd4jfrws8jagccszq",
+      "depends": ["IRanges", "rtracklayer"],
+      "broken": true
+    },
+    "GGdata": {
+      "name": "GGdata",
+      "version": "1.8.0",
+      "sha256": "1r2kshwi8iajk0rwzkccdw389ffvkzivg82f4bri3xw0sq57fm50",
+      "depends": ["AnnotationDbi", "Biobase", "GGBase", "illuminaHumanv1_db", "snpStats"],
+      "broken": true
+    },
+    "HMP2Data": {
+      "name": "HMP2Data",
+      "version": "1.25.0",
+      "sha256": "1wxr569cgc0wp7hc5h9szgmzczxxhg6fr8l6y7m9178s3l7kpf8l",
+      "depends": ["AnnotationHub", "ExperimentHub", "MultiAssayExperiment", "S4Vectors", "SummarizedExperiment", "assertthat", "data_table", "dplyr", "kableExtra", "knitr", "magrittr", "phyloseq", "readr"],
+      "broken": true
+    },
+    "MAQCsubsetAFX": {
+      "name": "MAQCsubsetAFX",
+      "version": "1.8.0",
+      "sha256": "0kp9p51v0c3025d74gx64qpyxhgc0rrdp5li0x2jvihyjgd1wz4r",
+      "depends": ["Biobase", "affy"],
+      "broken": true
+    },
+    "MAQCsubsetILM": {
+      "name": "MAQCsubsetILM",
+      "version": "1.8.0",
+      "sha256": "0a9mihv039f45n6h8isc834nmckcxhailah5lqmgca6lz7hclnpf",
+      "depends": ["Biobase", "lumi"],
+      "broken": true
+    },
+    "MEALData": {
+      "name": "MEALData",
+      "version": "1.0.0",
+      "sha256": "19k7fppx41v3lwrbm13d9wni7z1hjaxms14aap00ffwpwzs6f0z5",
+      "depends": [],
+      "broken": true
+    },
+    "MIGSAdata": {
+      "name": "MIGSAdata",
+      "version": "1.24.0",
+      "sha256": "1s7fyf8n86a3znacjjs0zf22amw4rlgnvw2idld0np0yz81ggzs2",
+      "depends": [],
+      "broken": true
+    },
+    "MMAPPR2data": {
+      "name": "MMAPPR2data",
+      "version": "1.18.0",
+      "sha256": "0rbi0psjwk0jgjpliv0hhjvq9wmwb8w4wgqw45wqba6qfpm70wya",
+      "depends": ["Rsamtools"],
+      "broken": true
+    },
+    "MSBdata": {
+      "name": "MSBdata",
+      "version": "0.8.0",
+      "sha256": "10yngdppq6706jmvd8i00l01mva8757aavfmz8mmvcyi5cggz200",
+      "depends": [],
+      "broken": true
+    },
+    "MSstatsBioData": {
+      "name": "MSstatsBioData",
+      "version": "1.13.0",
+      "sha256": "1jzypgfmd6d0fdj9ycp4jwihjpxyinr5kwi2x2dg2z6hvxx97gb8",
+      "depends": [],
+      "broken": true
+    },
+    "Mulder2012": {
+      "name": "Mulder2012",
+      "version": "0.10.0",
+      "sha256": "1dlk8nrvpfk4byii5yssss016yz3qc8ndldgj44p97bqs4nfnjb4",
+      "depends": ["HTSanalyzeR", "KEGG_db", "MASS", "PANR", "RedeR", "igraph", "org_Hs_eg_db", "pvclust"],
+      "broken": true
+    },
+    "RGMQLlib": {
+      "name": "RGMQLlib",
+      "version": "1.30.0",
+      "sha256": "1dx37lhblihdcqzr5lc1j79rzc03hfvxyyfqcm6grnmicbpqapxc",
+      "depends": [],
+      "broken": true
+    },
+    "RIPSeekerData": {
+      "name": "RIPSeekerData",
+      "version": "1.6.0",
+      "sha256": "1z0dbjid7fj9zixi3nyx9cjzmxhc684wsfglkd937a248s7f402f",
+      "depends": ["RIPSeeker"],
+      "broken": true
+    },
+    "RLHub": {
+      "name": "RLHub",
+      "version": "1.9.0",
+      "sha256": "0hm3wplzmmzsygz8dalwf6y798p4g2bssjdsg51w17s2mgm4hl98",
+      "depends": ["AnnotationHub", "ExperimentHub"],
+      "broken": true
+    },
+    "RNASeqRData": {
+      "name": "RNASeqRData",
+      "version": "1.16.0",
+      "sha256": "17c5fvyqxdsg7wl0hy0i28z0kf2lmjg36lfrmsv51kzklsc6ykrp",
+      "depends": [],
+      "broken": true
+    },
+    "RNAinteractMAPK": {
+      "name": "RNAinteractMAPK",
+      "version": "1.41.0",
+      "sha256": "0dfxy6hhcwx8xd4c2a02v41dnrrj97lg7ddl4pfn492rk4qvd4s6",
+      "depends": ["Biobase", "MASS", "fields", "gdata", "genefilter", "lattice", "sparseLDA"],
+      "broken": true
+    },
+    "RnaSeqTutorial": {
+      "name": "RnaSeqTutorial",
+      "version": "0.8.0",
+      "sha256": "0xqzzrgw759kh9had1iav2ffvvdbpf83f8wvpxwb3djpikaxh8s7",
+      "depends": ["easyRNASeq"],
+      "broken": true
+    },
+    "SCATEData": {
+      "name": "SCATEData",
+      "version": "1.10.0",
+      "sha256": "0p0y8mkcg99dpwvp7spxx047kyr7mdflnnlfpb4i232q0yxz2z03",
+      "depends": ["ExperimentHub", "GenomicAlignments", "GenomicRanges"],
+      "broken": true
+    },
+    "TimerQuant": {
+      "name": "TimerQuant",
+      "version": "1.39.0",
+      "sha256": "071x0kkn7963mfrgpq2zrxa1hznyzcyjy33cracj6ifnh92jd1x0",
+      "depends": ["deSolve", "dplyr", "ggplot2", "gridExtra", "locfit", "shiny"],
+      "broken": true
+    },
+    "TumourMethData": {
+      "name": "TumourMethData",
+      "version": "1.9.0",
+      "sha256": "0mz8dsf13gp34avcwcd8ms25c0zwhn70m8ibzgl15lhn4hdi666z",
+      "depends": ["ExperimentHub", "GenomicRanges", "HDF5Array", "R_utils", "SummarizedExperiment", "rhdf5"],
+      "broken": true
+    },
+    "alpineData": {
+      "name": "alpineData",
+      "version": "1.26.0",
+      "sha256": "1337y1y8q5y8yh2r2bji8fz3nhcxbn5s6pfnnkb8kvg8r0avgmkz",
+      "depends": ["AnnotationHub", "ExperimentHub", "GenomicAlignments"],
+      "broken": true
+    },
+    "benchmarkfdrData2019": {
+      "name": "benchmarkfdrData2019",
+      "version": "1.21.0",
+      "sha256": "1dpf3d3rdxvadd6mccw0s6v973ip34ljaj3s22p9ns732pwx43wq",
+      "depends": ["ExperimentHub", "SummarizedExperiment"],
+      "broken": true
+    },
+    "brainImageRdata": {
+      "name": "brainImageRdata",
+      "version": "1.12.0",
+      "sha256": "072x7yn1ambf6hfpir6qdxl8bybv64blpbi1jdp0bvqlk66zs7zv",
+      "depends": ["ExperimentHub"],
+      "broken": true
+    },
+    "ccTutorial": {
+      "name": "ccTutorial",
+      "version": "1.8.0",
+      "sha256": "0lvsl9127djdrkpk5c4n570sr06yj5x24lfbhrvy4jk8qa4g1qx3",
+      "depends": ["Biobase", "Ringo", "affy", "topGO"],
+      "broken": true
+    },
+    "ceu1kg": {
+      "name": "ceu1kg",
+      "version": "0.8.0",
+      "sha256": "1cm2myjmrn2kiwgfjpkslz0s6l8qvs8g3y0jbfckp31sd1211kkh",
+      "depends": ["Biobase", "GGBase", "GGtools"],
+      "broken": true
+    },
+    "ceu1kgv": {
+      "name": "ceu1kgv",
+      "version": "0.12.0",
+      "sha256": "165qp5cfs87ds7sx525fpj5cwisl4520b911l0xxmgcvhz6gjyi5",
+      "depends": ["Biobase", "GGBase"],
+      "broken": true
+    },
+    "ceuhm3": {
+      "name": "ceuhm3",
+      "version": "0.8.0",
+      "sha256": "10plz831m2vynwn5x4kh93iwcwkn6x39q9qg25lvlrj8j3mqgjmg",
+      "depends": ["Biobase", "GGBase", "GGtools"],
+      "broken": true
+    },
+    "cgdv17": {
+      "name": "cgdv17",
+      "version": "0.8.0",
+      "sha256": "0wjx4072gpsv6w1x7d5q0qya0ism5xw13zl8d1m49jhszk2kns1j",
+      "depends": ["Biobase", "BiocGenerics", "GenomicRanges", "IRanges", "S4Vectors", "VariantAnnotation"],
+      "broken": true
+    },
+    "charmData": {
+      "name": "charmData",
+      "version": "1.6.0",
+      "sha256": "0qy3dcx745diza5xy6f1qipnnawqx20vp6p0piy9wvwvgalcx886",
+      "depends": ["charm", "pd_charm_hg18_example"],
+      "broken": true
+    },
+    "cheung2010": {
+      "name": "cheung2010",
+      "version": "0.8.0",
+      "sha256": "0qrq5k8gpsvqv5vhq67lgql69x7gqsqyfrs87ih8jir1nhgyrmzy",
+      "depends": ["AnnotationDbi", "Biobase", "GGtools", "GenomicRanges", "hgfocus_db"],
+      "broken": true
+    },
+    "chromstaRData": {
+      "name": "chromstaRData",
+      "version": "1.36.0",
+      "sha256": "0v8blcacwixqzdpqalx3bajakn0nmkmagpdzccfpi7ry3sazl2f4",
+      "depends": [],
+      "broken": true
+    },
+    "dorothea": {
+      "name": "dorothea",
+      "version": "1.23.0",
+      "sha256": "0fxcdzxyzr6zvmw1s6drzkdpwf17c75l6xflkd8grm5z90xlg4ha",
+      "depends": ["bcellViper", "decoupleR", "dplyr", "magrittr"],
+      "broken": true
+    },
+    "dsQTL": {
+      "name": "dsQTL",
+      "version": "0.8.0",
+      "sha256": "0qh73b5xbrcdmp3kszykiqiha8s40r0npsajc1h0m7xh26b81d90",
+      "depends": ["Biobase", "GGBase", "SummarizedExperiment"],
+      "broken": true
+    },
+    "encoDnaseI": {
+      "name": "encoDnaseI",
+      "version": "0.8.0",
+      "sha256": "1n6n5jfaqh1gr19grvxkpbs30314s524wfy6ppfqczxw00yrsvqk",
+      "depends": ["Biobase", "GGBase", "GGtools", "lattice"],
+      "broken": true
+    },
+    "facopy_annot": {
+      "name": "facopy.annot",
+      "version": "0.104.0",
+      "sha256": "139wd2w7mmrwi69h5mlf73zs3zaqr0kcjv116pd2r7b1dryla9y5",
+      "depends": [],
+      "broken": true
+    },
+    "facsDorit": {
+      "name": "facsDorit",
+      "version": "1.12.0",
+      "sha256": "0dlbjvzalixpxcxwls6wrlzz4lrmsxs23g1yvin940al9hli612d",
+      "depends": ["prada"],
+      "broken": true
+    },
+    "flowFitExampleData": {
+      "name": "flowFitExampleData",
+      "version": "1.6.0",
+      "sha256": "0ngq0khy7f7w41mj89fdrrd5lpxznnxg53x6zfgc6mx0vm1q13ak",
+      "depends": ["flowCore"],
+      "broken": true
+    },
+    "furrowSeg": {
+      "name": "furrowSeg",
+      "version": "1.39.0",
+      "sha256": "09m229l4qsfzjf754240qbld9gz2iizm1n5a321l7h0vdyhmhf3j",
+      "depends": ["EBImage", "abind", "dplyr", "locfit", "tiff"],
+      "broken": true
+    },
+    "gatingMLData": {
+      "name": "gatingMLData",
+      "version": "2.10.0",
+      "sha256": "1ql5s1p4phhcc9lh3knrgnazkpxlxhvwpvxi0d978g6mjlbbprs2",
+      "depends": [],
+      "broken": true
+    },
+    "geuvPack": {
+      "name": "geuvPack",
+      "version": "1.2.0",
+      "sha256": "17wy3fkwq16kg3zcm30b06p0a6xwpjbjqrd2rz42ypw7d7danc3h",
+      "depends": ["SummarizedExperiment"],
+      "broken": true
+    },
+    "geuvStore": {
+      "name": "geuvStore",
+      "version": "1.2.0",
+      "sha256": "14xm3d808mzbvjliazn2rzz9l98b44h4x4s50ass2mfr470k79fs",
+      "depends": ["BatchJobs", "GenomicRanges", "gQTLBase"],
+      "broken": true
+    },
+    "ggtut": {
+      "name": "ggtut",
+      "version": "0.7.0",
+      "sha256": "0vpqzanzx3mwaz0dz29s5k9l0nly004sn3f5rjx7z8ww67ka4ii6",
+      "depends": ["ChIPpeakAnno", "GGdata", "GGtools", "GenomicFeatures", "GenomicRanges", "Rsamtools", "SNPlocs_Hsapiens_dbSNP_20120608", "cheung2010", "ff", "hmyriB36", "snpStats"],
+      "broken": true
+    },
+    "gskb": {
+      "name": "gskb",
+      "version": "1.2.0",
+      "sha256": "0b2vd4vn1khk4cd3pdcxwbd26srk3w3zdlk864vhgha5n9wb89kb",
+      "depends": [],
+      "broken": true
+    },
+    "hmyriB36": {
+      "name": "hmyriB36",
+      "version": "1.6.0",
+      "sha256": "033afw26ng2vc0fj3ipljmrq8vm0q5nbr7gh78i5vmpnkh4d5wgp",
+      "depends": ["Biobase", "GGBase"],
+      "broken": true
+    },
+    "homosapienDEE2CellScore": {
+      "name": "homosapienDEE2CellScore",
+      "version": "1.6.0",
+      "sha256": "15m2mnyhxpa417203k93632z0707cf949qi1lxywxh84blzjlg47",
+      "depends": ["BiocGenerics", "DESeq2", "ExperimentHub", "MatrixGenerics", "Rtsne", "S4Vectors", "SummarizedExperiment", "getDEE2"],
+      "broken": true
+    },
+    "ind1KG": {
+      "name": "ind1KG",
+      "version": "0.8.0",
+      "sha256": "10yiqj0c4vclblblkr0hwair1hyyrlp5z81y72vcjgv4wkfmxsbk",
+      "depends": ["chopsticks"],
+      "broken": true
+    },
+    "iontreeData": {
+      "name": "iontreeData",
+      "version": "1.6.0",
+      "sha256": "1bl2f2kk930bry8ibl3234s3ijszxfm0xhcqjay771xcfhf9c14q",
+      "depends": [],
+      "broken": true
+    },
+    "mAPKLData": {
+      "name": "mAPKLData",
+      "version": "1.2.0",
+      "sha256": "03x2yzpr6xr19k7kk52x6zlpjkfjhhfly1xsvdijrma6dc0rzg8a",
+      "depends": [],
+      "broken": true
+    },
+    "mitoODEdata": {
+      "name": "mitoODEdata",
+      "version": "1.6.0",
+      "sha256": "07dpak6jdw7mz5jjnysyg82wikjxnk8z4wngfhdfzl0wxg23pbzx",
+      "depends": [],
+      "broken": true
+    },
+    "parathyroidSE": {
+      "name": "parathyroidSE",
+      "version": "1.46.0",
+      "sha256": "1mdjg7k943kjpzy33gdbbi05g466mms95gpjighicifcxxqbx7ns",
+      "depends": ["SummarizedExperiment"],
+      "broken": true
+    },
+    "pcaGoPromoter_Hs_hg19": {
+      "name": "pcaGoPromoter.Hs.hg19",
+      "version": "1.6.0",
+      "sha256": "1kzl95mw08162widlycg3g1230c2dsf3cbvai1pb6sc4s1sb5m1k",
+      "depends": [],
+      "broken": true
+    },
+    "pcaGoPromoter_Mm_mm9": {
+      "name": "pcaGoPromoter.Mm.mm9",
+      "version": "1.6.0",
+      "sha256": "0h6yg6glzsncq7k72vn3l8gxihs3r3kq7420c0sqbp2pljkcycn7",
+      "depends": [],
+      "broken": true
+    },
+    "pcaGoPromoter_Rn_rn4": {
+      "name": "pcaGoPromoter.Rn.rn4",
+      "version": "1.6.0",
+      "sha256": "087fq848yyq5vl1sv5984qwbjk7navdx82gqwq4446035cv409x5",
+      "depends": [],
+      "broken": true
+    },
+    "pcxnData": {
+      "name": "pcxnData",
+      "version": "2.25.0",
+      "sha256": "1mlqkxlkqfb8x5jp2fdx5nfrpfh8g3lghfj6sqkaf958n5yl1dg3",
+      "depends": [],
+      "broken": true
+    },
+    "plasFIA": {
+      "name": "plasFIA",
+      "version": "1.26.0",
+      "sha256": "0vbqjbfc75pb2gk49sl6aihmvcc38ylngyr1bgdvdxr0xh11imv0",
+      "depends": ["proFIA"],
+      "broken": true
+    },
+    "ppiData": {
+      "name": "ppiData",
+      "version": "0.8.0",
+      "sha256": "09f14jlrbc9pqna1a5lhd9l32m4jhjgghhdczlc7kni75mzsb7ii",
+      "depends": ["AnnotationDbi", "graph"],
+      "broken": true
+    },
+    "pwrEWAS_data": {
+      "name": "pwrEWAS.data",
+      "version": "1.14.0",
+      "sha256": "1bldyvjsv5wwzasg9sbsivyi7m2ypc17mqjglsl22fjkykm92h4s",
+      "depends": ["ExperimentHub"],
+      "broken": true
+    },
+    "rRDPData": {
+      "name": "rRDPData",
+      "version": "1.30.0",
+      "sha256": "03h236aix85qvhl7mwxwqd9a0h44zwhr3q9gav4kbkv0ygcv8xgy",
+      "depends": ["rRDP"],
+      "broken": true
+    },
+    "restfulSEData": {
+      "name": "restfulSEData",
+      "version": "1.26.0",
+      "sha256": "17ia2d5g0zawfpcqvpncw05qshhn09p05j2frxmz0mwjfp7mya27",
+      "depends": ["DelayedArray", "ExperimentHub", "HDF5Array", "SummarizedExperiment"],
+      "broken": true
+    },
+    "seqCNA_annot": {
+      "name": "seqCNA.annot",
+      "version": "1.6.0",
+      "sha256": "1avgc0qm26r18pxrdm3fp2wrqzcapind4cb88d4z4v2gmp8y04sh",
+      "depends": [],
+      "broken": true
+    },
+    "stjudem": {
+      "name": "stjudem",
+      "version": "1.10.0",
+      "sha256": "18k39mj374c2lfvjkvnzmm2phnisq8dxmsg0jgarzwqxc6740xak",
+      "depends": [],
+      "broken": true
+    },
+    "synapterdata": {
+      "name": "synapterdata",
+      "version": "1.46.0",
+      "sha256": "0jhqwwrqcq2g1iwpfwac08b0ir2ipm8bcdx6p8vma982pcb9hs8z",
+      "depends": ["synapter"],
+      "broken": true
+    },
+    "tcgaWGBSData_hg19": {
+      "name": "tcgaWGBSData.hg19",
+      "version": "1.12.0",
+      "sha256": "1kmh4iyh2h7vc1mlwb3sridn4nwkqdschz5md5dk53mxkn2wxcmi",
+      "depends": ["bsseq", "ExperimentHub", "knitr"],
+      "broken": true
+    },
+    "waveTilingData": {
+      "name": "waveTilingData",
+      "version": "1.6.0",
+      "sha256": "0xx60f6gvcqvj6m5wqh7mjcf0skbzz5w5bchcalmhgy56l7229a1",
+      "depends": [],
+      "broken": true
+    },
+    "yri1kgv": {
+      "name": "yri1kgv",
+      "version": "0.12.0",
+      "sha256": "07lmji9sljscwqd96bcllwc3hqzrl8mwj9z7fc6kjaam491iz09f",
+      "depends": ["Biobase", "GGBase"],
+      "broken": true
+    }
+  }
+}

@@ -1,0 +1,6 @@
+format: 1.0.0
+library_name: test
+library_version: "@version@"
+library_path: /dev/null
+commands:
+  - testcmd: Test command @version@

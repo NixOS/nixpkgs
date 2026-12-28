@@ -1,0 +1,21 @@
+{
+  "version": "0.302.74.120",
+  "assets": {
+    "x86_64-linux": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.120/graff-x86_64-linux.tar.gz",
+      "hash": "sha256-dqNf6hleIjF9mNDtZRJkDSjd/gqb1UnVI/wIolWokiE="
+    },
+    "aarch64-linux": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.120/graff-aarch64-linux.tar.gz",
+      "hash": "sha256-+7hF8nqwndwFjlXOrZqqbYMrbORvJYC2H0QOTFC7dRU="
+    },
+    "aarch64-darwin": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.120/graff-aarch64-macos.tar.gz",
+      "hash": "sha256-8783PrstpBxX3RSEbzwZorgonO1H+bYUQxRYgF13Sgw="
+    },
+    "x86_64-darwin": {
+      "url": "https://github.com/justrach/codegraff/releases/download/v0.302.74.120/graff-x86_64-macos.tar.gz",
+      "hash": "sha256-dpgWOcY64PhnvxAf0rohBZuhr0ZubkzN8JVAeifnrVQ="
+    }
+  }
+}

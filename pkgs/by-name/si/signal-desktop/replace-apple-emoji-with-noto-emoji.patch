@@ -1,0 +1,121 @@
+--- a/app/AssetService.main.ts
++++ b/app/AssetService.main.ts
+@@ -33,7 +33,2 @@ const OPTIONAL_ASSETS = new Map<string, string>([]);
+ 
+-if (!process.mas) {
+-  LOCAL_ASSETS.add('fonts/emoji.woff2');
+-  OPTIONAL_ASSETS.set('optional-fonts/emoji-large.woff2', 'emoji-font.woff2');
+-}
+-
+ export class AssetService {
+--- a/app/protocol_filter.node.ts
++++ b/app/protocol_filter.node.ts
+@@ -72,6 +72,7 @@ export function _createFileHandler({
+   const allowedRoots = [
+     userDataPath,
+     installPath,
++    "@noto-fonts-color-emoji@",
+     getAvatarsPath(userDataPath),
+     getBadgesPath(userDataPath),
+     getDraftPath(userDataPath),
+--- a/stylesheets/_fontfaces.scss
++++ b/stylesheets/_fontfaces.scss
+@@ -89,7 +89,8 @@ $protocol: 'asset://';
+ 
+ @font-face {
+   font-family: 'Signal Emoji Small';
+-  src: url('#{$protocol}/fonts/emoji.woff2');
++  src: url('file://@noto-fonts-color-emoji@/share/fonts/noto/NotoColorEmoji.ttf');
++  size-adjust: 85%;
+ }
+ 
+ $largeEmojiFont: 'asset:///optional-fonts/emoji-large.woff2';
+--- a/stylesheets/components/fun/FunEmoji.scss
++++ b/stylesheets/components/fun/FunEmoji.scss
+@@ -9,13 +9,12 @@
+ 
+ .FunStaticEmoji {
+   font-family: 'Signal Emoji Large', 'Signal Emoji Small', sans-serif;
+-  contain: strict;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   position: relative;
+   z-index: 0;
+   flex: none;
+   vertical-align: top;
+   letter-spacing: inherit;
+   font-style: normal;
+@@ -26,13 +25,7 @@
+ }
+ 
+ .FunStaticEmoji__Text {
+-  padding-top: 1px;
+   font-variant-emoji: emoji;
+-
+-  // Emoji font images are slightly higher than optical center
+-  @media (resolution >= 2x) {
+-    padding-top: 0.5px;
+-  }
+ }
+ 
+ .FunStaticEmoji--Blot {
+@@ -136,7 +129,6 @@ $inline-emoji-container-name: inline-emoji;
+ .FunInlineEmoji {
+   font-family: 'Signal Emoji Large', 'Signal Emoji Small', sans-serif;
+   z-index: 0;
+-  contain: strict;
+   container: $inline-emoji-container-name / inline-size;
+   display: inline-block;
+   flex: none;
+@@ -145,7 +137,7 @@ $inline-emoji-container-name: inline-emoji;
+   font-size: var(--fun-inline-emoji-size, round(1.4em, 1px));
+   line-height: var(--fun-inline-emoji-size, round(1em, 1px));
+   letter-spacing: inherit;
+-  vertical-align: bottom;
++  vertical-align: text-bottom;
+   font-style: normal;
+   color: hsl(from currentColor h s l / 100%);
+ }
+@@ -171,26 +163,6 @@ $inline-emoji-container-name: inline-emoji;
+   // each one in the clipboard plain-text serialization.
+   display: inline-block;
+   font-variant-emoji: emoji;
+-
+-  // Emoji font images are slightly higher than optical center
+-  @container #{$inline-emoji-container-name} (width > 16px) {
+-    padding-top: 0.5px;
+-  }
+-
+-  @container #{$inline-emoji-container-name} (width > 45px) {
+-    padding-top: 1px;
+-  }
+-
+-  @media (resolution >= 2x) {
+-    // Emoji font has images are slightly higher than optical center
+-    @container #{$inline-emoji-container-name} (width > 8px) {
+-      padding-top: 0.5px;
+-    }
+-
+-    @container #{$inline-emoji-container-name} (width > 40px) {
+-      padding-top: 1px;
+-    }
+-  }
+ }
+ 
+ .FunInlineEmoji__Jumbo {
+--- a/ts/components/fun/FunEmoji.dom.tsx
++++ b/ts/components/fun/FunEmoji.dom.tsx
+@@ -21,12 +21,6 @@ function getEmojiJumboUrl(
+   emoji: Emoji.Variant,
+   size: number | undefined
+ ): string | null {
+-  if (size != null && size < MIN_JUMBOMOJI_SIZE) {
+-    return null;
+-  }
+-  if (KNOWN_JUMBOMOJI.has(emoji)) {
+-    return `emoji://jumbo?emoji=${encodeURIComponent(emoji)}`;
+-  }
+   return null;
+ }
+ 
