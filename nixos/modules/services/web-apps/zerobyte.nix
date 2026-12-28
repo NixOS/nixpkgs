@@ -117,10 +117,10 @@ in
         fuse3
         nfs-utils
         openssh
-        sshfs
+        sshfs-fuse
         util-linux
       ];
-      defaultText = lib.literalExpression "with pkgs; [ cifs-utils davfs2 fuse3 nfs-utils openssh sshfs util-linux ]";
+      defaultText = lib.literalExpression "with pkgs; [ cifs-utils davfs2 fuse3 nfs-utils openssh sshfs-fuse util-linux ]";
       description = ''
         Extra packages added to the `PATH` of the Zerobyte service. The
         default contains the tools needed to mount NFS, SMB, WebDAV and SFTP

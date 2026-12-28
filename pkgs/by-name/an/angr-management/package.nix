@@ -12,14 +12,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "angr-management";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
   # nixpkgs-update: no auto update
-  version = "10.0.8";
+  version = "10.0.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "angr-management";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ynZsGZxyHdIzq4wLwHzmnSNNkOm6SyFvskZF78ITkqM=";
+    hash = "sha256-Py+E/IB7ShypJNFs+XGoS3AQGN3f6hemVs+ZLlS9oN8=";
   };
 
   pythonRelaxDeps = [
@@ -107,6 +107,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     maintainers = with lib.maintainers; [
       connornelson
       scoder12
+      MishowHD
     ];
     mainProgram = "angr-management";
     platforms = lib.platforms.linux;

@@ -1201,6 +1201,8 @@ self: super: with self; {
 
   anthropic = callPackage ../development/python-modules/anthropic { };
 
+  anthropic_1 = callPackage ../development/python-modules/anthropic_1 { };
+
   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {
     inherit (pkgs) antlr4;
   };
@@ -16503,6 +16505,8 @@ self: super: with self; {
 
   pyrejseplan = callPackage ../development/python-modules/pyrejseplan { };
 
+  pyremctl = callPackage ../development/python-modules/pyremctl { inherit (pkgs) remctl; };
+
   pyrender = callPackage ../development/python-modules/pyrender {
     inherit (pkgs) mesa;
   };
@@ -18514,8 +18518,6 @@ self: super: with self; {
   remarshal = callPackage ../development/python-modules/remarshal { };
 
   rembg = callPackage ../development/python-modules/rembg { };
-
-  remctl = callPackage ../development/python-modules/remctl { remctl-c = pkgs.remctl; };
 
   remi = callPackage ../development/python-modules/remi { };
 

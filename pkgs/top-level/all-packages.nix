@@ -2725,10 +2725,6 @@ with pkgs;
     inherit (python3Packages) filecheck;
   };
 
-  codon = callPackage ../development/compilers/codon {
-    inherit (llvmPackages) lld stdenv;
-  };
-
   colmapWithCuda = colmap.override { cudaSupport = true; };
 
   opensplatWithRocm = opensplat.override { rocmSupport = true; };

@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "swappy";
-  version = "1.8.0";
+  version = "1.9.0";
 
   src = fetchFromGitHub {
     owner = "jtheoof";
     repo = "swappy";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-rPe567ajk/umfZ2HHm+pRxpbMOTyUmqd+22kwDSFMTc=";
+    hash = "sha256-rGei6bI8WLJzpQoNtsJpucrdCERW+BnDON8+UMuekkY=";
   };
 
   nativeBuildInputs = [

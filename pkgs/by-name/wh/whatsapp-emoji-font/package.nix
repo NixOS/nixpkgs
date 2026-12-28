@@ -12,13 +12,13 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "whatsapp-emoji-linux";
-  version = "2.26.8.72-1";
+  version = "2.26.35.74-1";
 
   src = fetchFromGitHub {
     tag = version;
     owner = "dmlls";
     repo = "whatsapp-emoji-linux";
-    hash = "sha256-72qqW68kmAqm2+Z5ldWMHEJL8LXpE93A32VsmW+dbY8=";
+    hash = "sha256-VlQgVpnV2sKtPf/Ro+uyaZpmrSs9r6iJB7zl/3BG0XY=";
   };
 
   makeFlags = [

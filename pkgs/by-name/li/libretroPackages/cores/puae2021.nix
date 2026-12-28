@@ -28,6 +28,7 @@ mkLibretroCore {
     homepage = "https://github.com/libretro/libretro-uae";
     license = lib.licenses.gpl2Only;
     platforms = [
+      "aarch64-darwin"
       "aarch64-linux"
       "x86_64-linux"
     ];

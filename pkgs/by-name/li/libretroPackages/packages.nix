@@ -197,6 +197,8 @@ lib.makeScope newScope (self: {
 
   scummvm = self.callPackage ./cores/scummvm.nix { };
 
+  skyemu = self.callPackage ./cores/skyemu.nix { };
+
   smsplus-gx = self.callPackage ./cores/smsplus-gx.nix { };
 
   snes9x = self.callPackage ./cores/snes9x.nix { };

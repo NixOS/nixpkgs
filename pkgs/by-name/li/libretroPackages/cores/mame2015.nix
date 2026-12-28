@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   alsa-lib,
   fetchFromGitHub,
   mkLibretroCore,
@@ -18,7 +19,7 @@ mkLibretroCore {
 
   makeFlags = [ "PYTHON=python3" ];
   extraNativeBuildInputs = [ python3 ];
-  extraBuildInputs = [ alsa-lib ];
+  extraBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
   makefile = "Makefile";
   # Build failures when this is set to a bigger number
   env.NIX_BUILD_CORES = 8;
