@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ergo";
-  version = "6.0.8";
+  version = "6.0.9";
 
   src = fetchurl {
     url = "https://github.com/ergoplatform/ergo/releases/download/v${finalAttrs.version}/ergo-${finalAttrs.version}.jar";
-    sha256 = "sha256-4SafPJscddKfHxve1yAQF5LbQRGHVwFhI94RNmg1M0Y=";
+    sha256 = "sha256-u8Cudtzw/uGSzfJtr0N7psb56xBU/uZXlVwgvrKk++Y=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
