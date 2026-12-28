@@ -331,14 +331,14 @@ in
             # Reload the page, else the stream feed label doesn't show up
             # TODO: figure out why
             machine.send_key("f5")
-            machine.sleep(5)
+            machine.sleep(2)
+            machine.wait_for_text(r"(Galène|Username|Password|Connect)")
 
             # Log in as anon
             machine.send_key("ret")
-            machine.sleep(5)
+            machine.wait_for_text(r"(anon|bot)")
             # Close "Remember credentials?" FF prompt
             machine.send_key("esc")
-            machine.sleep(5)
 
             # Look for stream
             machine.wait_for_text("${galeneStreamFeedLabel}")
