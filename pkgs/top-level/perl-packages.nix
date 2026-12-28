@@ -17879,10 +17879,10 @@ with self;
 
   IOCompress = buildPerlPackage {
     pname = "IO-Compress";
-    version = "2.221";
+    version = "2.225";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.221.tar.gz";
-      hash = "sha256-r0LJyRBK3313LSVcDZpASjRi6kXnvELQbaCgtR3j0K4=";
+      url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.225.tar.gz";
+      hash = "sha256-UkQnm8WqKWN+THf0W15U2byMKeLwfSIYB4PMewbli18=";
     };
     propagatedBuildInputs = [
       CompressRawBzip2
