@@ -5,7 +5,7 @@
 }:
 
 buildPythonPackage rec {
-  pname = "python-reprshed";
+  pname = "reprshed";
   version = "1.0.6";
   format = "setuptools";
 
