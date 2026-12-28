@@ -20678,22 +20678,19 @@ with self;
 
   MailDMARC = buildPerlPackage {
     pname = "Mail-DMARC";
-    version = "1.20230215";
+    version = "2.20261227";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DMARC-1.20230215.tar.gz";
-      hash = "sha256-V9z1R1nLkkSOVukUE0D2E0QnTFjZ3WWqkKqczw5+uQM=";
+      url = "mirror://cpan/authors/id/M/MS/MSIMERSON/Mail-DMARC-2.20261227.tar.gz";
+      hash = "sha256-p7X5+sTpC9x/LOvq1S0bX0lbE41pc/bdGcIlqF1oqRM=";
     };
     buildInputs = [
       ExtUtilsMakeMaker
       FileShareDirInstall
     ];
-    doCheck = false; # uses actual DNS at runtime
     checkInputs = [
-      XMLSAX
-      XMLValidatorSchema
+      NetDNSResolverMock
       TestException
       TestFileShareDir
-      TestMore
       TestOutput
     ];
     propagatedBuildInputs = [
@@ -20702,6 +20699,7 @@ with self;
       DBIxSimple
       EmailMIME
       EmailSender
+      EmailSimple
       Encode
       FileShareDir
       GetoptLong
