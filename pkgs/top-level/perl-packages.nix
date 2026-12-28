@@ -12250,10 +12250,10 @@ with self;
 
   EmailSender = buildPerlPackage {
     pname = "Email-Sender";
-    version = "2.603";
+    version = "2.604";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-2.603.tar.gz";
-      hash = "sha256-nW8qShs3TAKFNZmWZz+Rn5rslRnYjFUQBnn4i56+AHU=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-2.604.tar.gz";
+      hash = "sha256-KMj0B/s4WDl6oBsZ03FqPAKQ2KHVurhondo1sUImNN0=";
     };
     buildInputs = [ CaptureTiny ];
     propagatedBuildInputs = [
