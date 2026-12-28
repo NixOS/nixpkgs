@@ -27,7 +27,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "uzdoom";
-  version = "5.0.4";
+  version = "5.0.5";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "UZDoom";
     repo = "UZDoom";
     tag = finalAttrs.version;
-    hash = "sha256-+6+i6mUQr+zrA+dy/g86NqAVJtye4kKs0ALI+55ceHg=";
+    hash = "sha256-A3aYTeHHzZPVdMWDaR2OtNkJ6PdYtZjkHh/t1ighi5k=";
   };
 
   outputs = [ "out" ] ++ lib.optionals stdenv.hostPlatform.isLinux [ "doc" ];
