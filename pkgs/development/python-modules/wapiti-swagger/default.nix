@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "wapiti-swagger";
-  version = "0.2.0";
+  version = "0.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "wapiti-scanner";
     repo = "wapiti_swagger";
     tag = finalAttrs.version;
-    hash = "sha256-TB0nxzAIeroYP2LjgIP2PzJNFem8Rw1ao7wTlPBHCfE=";
+    hash = "sha256-QE0XFU2sxmXc/2kUxtADyrlMzF7u5GrpMuDYybAJ5qM=";
   };
 
   build-system = [
