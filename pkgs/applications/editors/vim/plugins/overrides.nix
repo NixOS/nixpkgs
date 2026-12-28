@@ -4293,6 +4293,10 @@ assertNoAdditions {
     nvimSkipModules = [ "spaceman.adapters.telescope" ];
   };
 
+  sshfs-nvim = super.sshfs-nvim.overrideAttrs {
+    runtimeDeps = [ sshfs-fuse ];
+  };
+
   sqlite-lua = super.sqlite-lua.overrideAttrs (
     old:
     let

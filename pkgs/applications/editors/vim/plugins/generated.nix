@@ -16942,6 +16942,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  sshfs-nvim = buildVimPlugin {
+    pname = "sshfs.nvim";
+    version = "2.1.1";
+    src = fetchFromGitHub {
+      owner = "uhs-robert";
+      repo = "sshfs.nvim";
+      tag = "v2.1.1";
+      hash = "sha256-DxV1nVB+OqpFOFAn8MtH4pJc6TCboSD5cQnK+oz9d6g=";
+    };
+    meta.homepage = "https://github.com/uhs-robert/sshfs.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   sslsecure-vim = buildVimPlugin {
     pname = "sslsecure.vim";
     version = "1.1.1";
