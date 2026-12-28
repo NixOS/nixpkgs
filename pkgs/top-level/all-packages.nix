@@ -576,10 +576,6 @@ with pkgs;
             };
             inherit perl;
           };
-          libssh2 = buildPackages.libssh2.override {
-            fetchurl = stdenv.fetchurlBoot;
-            inherit zlib openssl;
-          };
           # On darwin, libkrb5 needs bootstrap_cmds which would require
           # converting many packages to fetchurl_boot to avoid evaluation cycles.
           # So turn gssSupport off there, and on Windows.

@@ -123,7 +123,6 @@ stdenv.mkDerivation (finalAttrs: {
       mc
       vlc
       ;
-    curl = (curl.override { scpSupport = true; }).tests.withCheck;
   };
 
   __structuredAttrs = true;

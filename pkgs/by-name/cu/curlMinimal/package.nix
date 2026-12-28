@@ -47,8 +47,6 @@
   openssl,
   pslSupport ? false,
   libpsl,
-  scpSupport ? zlibSupport && !stdenv.hostPlatform.isSunOS && !stdenv.hostPlatform.isCygwin,
-  libssh2,
   rustlsSupport ? false,
   rustls-ffi,
   zlibSupport ? true,
@@ -177,7 +175,6 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optional ldapSupport openldap
     ++ lib.optional opensslSupport openssl
     ++ lib.optional pslSupport libpsl
-    ++ lib.optional scpSupport libssh2
     ++ lib.optional rustlsSupport rustls-ffi
     ++ lib.optional zlibSupport zlib
     ++ lib.optional zstdSupport zstd;
@@ -208,7 +205,6 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.withFeatureAs gnutlsSupport "gnutls" (lib.getDev gnutls))
     (lib.withFeatureAs idnSupport "libidn2" (lib.getDev libidn2))
     (lib.withFeatureAs opensslSupport "openssl" (lib.getDev openssl))
-    (lib.withFeatureAs scpSupport "libssh2" (lib.getDev libssh2))
   ]
   ++ lib.optional gssSupport "--with-gssapi=${lib.getDev libkrb5}"
   # For the 'urandom', maybe it should be a cross-system option
@@ -253,9 +249,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Install completions
     make -C scripts install
-  ''
-  + lib.optionalString scpSupport ''
-    sed '/^dependency_libs/s|${lib.getDev libssh2}|${lib.getLib libssh2}|' -i "$out"/lib/*.la
   ''
   + lib.optionalString gnutlsSupport ''
     ln $out/lib/libcurl${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libcurl-gnutls${stdenv.hostPlatform.extensions.sharedLibrary}
