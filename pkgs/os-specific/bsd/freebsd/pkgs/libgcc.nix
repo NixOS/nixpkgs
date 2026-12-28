@@ -30,6 +30,13 @@ mkDerivation {
     libcMinimal
   ];
 
+  # Clang 23 checks the format of uint64_t addresses in libunwind.
+  postPatch = ''
+    substituteInPlace contrib/llvm-project/libunwind/src/CompactUnwinder.hpp \
+      --replace-fail '#include <stdint.h>' '#include <inttypes.h>' \
+      --replace-fail '0x%llX"' '0x%" PRIX64'
+  '';
+
   preBuild = ''
     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -B${csu}/lib"
   ''
