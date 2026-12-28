@@ -1,6 +1,7 @@
 {
   lib,
   buildPythonPackage,
+  stdenv,
   cudaPackages,
   writeShellApplication,
 
@@ -11,6 +12,7 @@
   apache-tvm-ffi,
   networkx,
   nvidia-cutlass-dsl,
+  pyyaml,
 
   # optional-dependencies
   nvidia-matmul-heuristics,
@@ -52,18 +54,16 @@ buildPythonPackage (finalAttrs: {
   # `__version__` of cutlass.operators, which is versioned independently of CUTLASS. A cudaPackages.cutlass update that
   # changes `__version__` breaks this package (pythonMetadataCheckHook) until passthru.updateScript is run, so run it in
   # the same change.
-  version = "0.3.0";
+  version = "0.4.0";
   pyproject = true;
 
   # cudaPackages.cutlass's source, so that Nixpkgs has one CUTLASS
   inherit (cudaPackages.cutlass) src;
 
-  # Both are open upstream PRs, so they are vendored: each is the `git format-patch -1` of its PR's commit. Drop them
-  # once a CUTLASS release includes them.
   patches = [
     # Import torch only where the blockscaled GEMM kernels need it, so `import cutlass.operators` works without the torch
     # extra
-    # https://github.com/NVIDIA/cutlass/pull/3768 (open, a draft), commit 795b006d4afb17228d837a984a3921e3a8b225e6
+    # https://github.com/NVIDIA/cutlass/pull/3768
     ./import-torch-only-where-needed.patch
     # pytest 9 moved running_on_ci from _pytest.assertion.util to _pytest.compat (test/utils, used by passthru.gpuCheck)
     # https://github.com/NVIDIA/cutlass/pull/3744 (open), commit 0da587a179827cec76a44a51e01fa37b5aa526d2
@@ -79,6 +79,7 @@ buildPythonPackage (finalAttrs: {
     apache-tvm-ffi
     networkx
     nvidia-cutlass-dsl
+    pyyaml
   ];
 
   # The jax extra is left out: jax is a large dependency for an alternative frontend.
@@ -99,6 +100,24 @@ buildPythonPackage (finalAttrs: {
   # `cutlass.operators` is reached through `nvidia-cutlass-dsl`'s `cutlass` package, which adds this
   # distribution's `cutlass/` directory to `cutlass.__path__` (`_APPROVED_CUTLASS_SIBLINGS`).
   pythonImportsCheck = [ "cutlass.operators" ];
+
+  # https://github.com/pytorch/pytorch/blob/v2.15.0/aten/src/ATen/native/Copy.cpp#L145-L164
+  preCheck = lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) ''
+    substituteInPlace test/unit/test_blockscaled_efc_operator_metadata.py \
+      --replace-fail 'device="cpu").to(a_dtype)' 'device="cpu", dtype=a_dtype)' \
+      --replace-fail 'device="cpu").to(b_dtype)' 'device="cpu", dtype=b_dtype)'
+    substituteInPlace test/unit/test_efc_operator_metadata.py \
+      --replace-fail 'device="cpu").to(ab_dtype)' 'device="cpu", dtype=ab_dtype)'
+    substituteInPlace test/unit/test_metadata.py \
+      --replace-fail 'scales[scale_name].to(torch.float16)' 'torch.ones_like(scales[scale_name], dtype=torch.float16)'
+    substituteInPlace test/unit/test_profiler.py \
+      --replace-fail 'self, operation, monkeypatch' 'self, operation, monkeypatch, request' \
+      --replace-fail 'module = gemm_operation if operation == "gemm" else grouped_gemm_operation' \
+        'dtype = torch.get_default_dtype()
+            request.addfinalizer(lambda: torch.set_default_dtype(dtype))
+            torch.set_default_dtype(torch.float64)
+            module = gemm_operation if operation == "gemm" else grouped_gemm_operation'
+  '';
 
   enabledTestPaths = [ "test/unit" ];
   disabledTestPaths = jaxTestPaths;
