@@ -1,8 +1,8 @@
 {
-  _cuda,
   backendStdenv,
   buildRedist,
   cuda_cudart,
+  cuda_nvrtc,
   lib,
   libcublas,
   nccl,
@@ -31,7 +31,11 @@ buildRedist (finalAttrs: {
     [ (lib.getLib cuda_cudart) ] ++ lib.optionals nccl.meta.available [ (lib.getLib nccl) ]
   );
 
-  # NCCL is not available on all platforms (e.g., Jetson Orin); libcutensorMp is unusable without it.
+  appendRunpaths = lib.optionals (lib.versionAtLeast finalAttrs.version "2.9") [
+    "${lib.getLib cuda_nvrtc}/lib"
+  ];
+
+  # NCCL is not available on all platforms; libcutensorMp is unusable without it.
   autoPatchelfIgnoreMissingDeps = lib.optionals (!nccl.meta.available) [ "libnccl.so.2" ];
 
   # https://docs.nvidia.com/cuda/cutensor/latest/release_notes.html
@@ -63,5 +67,20 @@ buildRedist (finalAttrs: {
     changelog = "https://docs.nvidia.com/cuda/cutensor/latest/release_notes.html";
 
     license = lib.licenses.nvidiaCutensor;
+
+    # https://docs.nvidia.com/cuda/cutensor/latest/index.html#prerequisites
+    problems =
+      lib.optionalAttrs
+        (
+          lib.versionAtLeast finalAttrs.version "2.4"
+          && nccl.meta.available
+          && lib.versions.major nccl.version != "2"
+        )
+        {
+          incompatible-nccl = {
+            kind = "broken";
+            message = "cuTENSORMp requires libnccl.so.2 (found NCCL ${nccl.version}).";
+          };
+        };
   };
 })
