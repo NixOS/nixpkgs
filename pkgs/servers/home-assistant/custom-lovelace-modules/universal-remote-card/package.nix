@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "universal-remote-card";
-  version = "4.12.6";
+  version = "4.12.7";
 
   src = fetchFromGitHub {
     owner = "Nerwyn";
     repo = "android-tv-card";
     rev = version;
-    hash = "sha256-gWI3QU+RMdrUiMqUIRtbrV4wJxxGNdSfWrCzm13ZUug=";
+    hash = "sha256-179gMI3OfCDqZmTg+sefFAbmsc8Fev3TiG8zWuGsKYs=";
   };
 
-  npmDepsHash = "sha256-Vfn5H34YImpEhzUcmjlunfa65i9xkwBOZLrCWIPAl9g=";
+  npmDepsHash = "sha256-Uo6r3Q4Iw1CMK2tY8N89L2UCF2ungxlQHr7IvDRG8cs=";
 
   installPhase = ''
     runHook preInstall
