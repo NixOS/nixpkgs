@@ -87,7 +87,10 @@ stdenv.mkDerivation (finalAttrs: {
   installCheckTarget = "test";
 
   passthru = {
-    updateScript = nix-update-script { };
+    # Skip the jpeg-* tags: they are releases of the IJG libjpeg, not of libjpeg-turbo.
+    updateScript = nix-update-script {
+      extraArgs = [ "--version-regex=^([0-9.]+)$" ];
+    };
     dev_private = throw "not supported anymore";
     tests = {
       inherit
