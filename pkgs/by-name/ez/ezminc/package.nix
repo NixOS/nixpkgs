@@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     patchShebangs scripts/*
+
+    # workaround hdf5::h5diff already exists and does not refer to h5diff.
+    # Another project has claimed a name in the hdf5::namespace.
+    substituteInPlace CMakeLists.txt --replace-fail \
+      "set(CMAKE_CXX_STANDARD_REQUIRED ON)" \
+      "set(CMAKE_CXX_STANDARD_REQUIRED ON)
+       find_package(ITK REQUIRED)"
   '';
 
   nativeBuildInputs = [
