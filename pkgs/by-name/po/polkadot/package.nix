@@ -16,13 +16,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "polkadot";
-  version = "2611";
+  version = "2612";
 
   src = fetchFromGitHub {
     owner = "paritytech";
     repo = "polkadot-sdk";
     rev = "polkadot-stable${finalAttrs.version}";
-    hash = "sha256-CFumZMY9XJ3HD6tRb5jfCcvRmmP2Hm0BWPNgBo0I4uw=";
+    hash = "sha256-+WrV1mPtSVFjkB5KY+3aQHOEVgWB5HlOylqvQqmJRy8=";
 
     # the build process of polkadot requires a .git folder in order to determine
     # the git commit hash that is being built and add it to the version string.
@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     rm .git_commit
   '';
 
-  cargoHash = "sha256-8tzcCbo0J8vE+5+ZJ/peuqiqXBK+puhVvncWksNg50M=";
+  cargoHash = "sha256-9qk9Jy+MTQIXzposjT89kaDVW/dMiCkblGQ9O8klIaY=";
 
   buildType = "production";
   buildAndTestSubdir = "polkadot";
