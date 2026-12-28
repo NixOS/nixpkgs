@@ -16,13 +16,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "olivetin";
-  version = "3000.24.1";
+  version = "3000.24.3";
 
   src = fetchFromGitHub {
     owner = "OliveTin";
     repo = "OliveTin";
     tag = finalAttrs.version;
-    hash = "sha256-kK+PuDE15QcdZyokJPTNHhD3w9b90ML7JYu73xnuEB4=";
+    hash = "sha256-K8NQz8PmhDH1qDHXmohbHYMRWjlS0W+uRmt5Vswyn7Q=";
   };
 
   modRoot = "service";
@@ -82,7 +82,7 @@ buildGoModule (finalAttrs: {
     pname = "olivetin-webui";
     inherit (finalAttrs) version src;
 
-    npmDepsHash = "sha256-E0vtAmbdZmkPDOf6dExLHDmy57IMBjOh0mxq1kwubfg=";
+    npmDepsHash = "sha256-ZlYWBJW4Su0BWBYRsPTUlIPWm2SAx4FV4RG4FUUs/9U=";
 
     sourceRoot = "${finalAttrs.src.name}/frontend";
 
