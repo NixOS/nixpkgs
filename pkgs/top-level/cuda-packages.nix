@@ -42,7 +42,7 @@ let
   # - cublasdx (MathDx): 25.06.1 is the last release for CUDA 12, and 26.x requires CUDA 13.
   # - cudnn:
   #   - NVIDIA dropped linux-aarch64 (pre-Thor Jetson) support for CUDA 12 after 9.20.0, so we keep 9.20.0 for Jetson with
-  #     CUDA 12, and use the latest release everywhere else.
+  #     CUDA 12.
   #   - Jetson Orin is supported with CUDA 13 only from CUDA 13.2, when it moved to linux-sbsa.
   # - cusolvermp: cuTensorNet 26.11 checks for cuSOLVERMp >= 0.9.1 and < 0.10.0 at runtime. Both versions use
   #   libcusolverMp.so.0, so use 0.9.1 throughout each package set.
@@ -226,7 +226,7 @@ let
     cublasdx = "26.10.0";
     cublasmp = "0.11.0";
     cuda = "13.5.1";
-    cudnn = "9.28.1";
+    cudnn = "9.29.0";
     cudss = "1.0.0";
     cuquantum = "26.11.0";
     cusolvermp = "0.9.1";

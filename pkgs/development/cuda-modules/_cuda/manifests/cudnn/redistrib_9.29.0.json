@@ -1,0 +1,113 @@
+{
+    "release_date": "2026-12-02",
+    "release_label": "9.29.0",
+    "release_product": "cudnn",
+    "cudnn": {
+        "name": "NVIDIA CUDA Deep Neural Network library",
+        "version": "9.29.0.40",
+        "linux-x86_64": {
+            "cuda12": {
+                "relative_path": "cudnn/linux-x86_64/cudnn-linux-x86_64-9.29.0.40_cuda12-archive.tar.xz",
+                "sha256": "d941ed10c4e61ad05e6d13d6047bb5bba5d2be0d2385acc38bf238ae870f3226",
+                "md5": "39894f7f4afbe075f0ea4496f965f8c2",
+                "size": "1013068600"
+            },
+            "cuda13": {
+                "relative_path": "cudnn/linux-x86_64/cudnn-linux-x86_64-9.29.0.40_cuda13-archive.tar.xz",
+                "sha256": "2d3bd3b2a0eea4ac499f6c42004d14c38bb485bb771f7df1c445baf0352cb9c6",
+                "md5": "e5e1a8a19bc95d41af7c317cd22eae45",
+                "size": "842109024"
+            }
+        },
+        "cuda_variant": [
+            "12",
+            "13"
+        ],
+        "linux-sbsa": {
+            "cuda12": {
+                "relative_path": "cudnn/linux-sbsa/cudnn-linux-sbsa-9.29.0.40_cuda12-archive.tar.xz",
+                "sha256": "2f1c76f71cc8b161e1d4cc39aa50a191cdf07d666b154d330efeeb91631aa744",
+                "md5": "86ceddfe63297a332b3e1f881e5c3ea2",
+                "size": "1017038728"
+            },
+            "cuda13": {
+                "relative_path": "cudnn/linux-sbsa/cudnn-linux-sbsa-9.29.0.40_cuda13-archive.tar.xz",
+                "sha256": "1898267b3cd5e8349d2c6b078348c5eba8c99c1b954c14ac2abe2304bf038518",
+                "md5": "93191f5d6fc47772833bcc9d5782a29c",
+                "size": "988190020"
+            }
+        },
+        "windows-x86_64": {
+            "cuda12": {
+                "relative_path": "cudnn/windows-x86_64/cudnn-windows-x86_64-9.29.0.40_cuda12-archive.zip",
+                "sha256": "f7329baaed1fcbd950ac3375574c0ce6c540d71abe7895073920a0517b6c7e2d",
+                "md5": "cf248da199fbf2177380090d5e4ce5c8",
+                "size": "1887842318"
+            },
+            "cuda13": {
+                "relative_path": "cudnn/windows-x86_64/cudnn-windows-x86_64-9.29.0.40_cuda13-archive.zip",
+                "sha256": "45ef0ef560be027d3d3febacf6c1025a055766ff029f585bdd80481ec6078e3a",
+                "md5": "c182b9fd233b4217e6e0c6ed44b6b450",
+                "size": "1300282963"
+            }
+        },
+        "windows-arm64": {
+            "cuda13": {
+                "relative_path": "cudnn/windows-arm64/cudnn-windows-arm64-9.29.0.40_cuda13-archive.zip",
+                "sha256": "3c69985c92964f292ea09d7850a521a2c4a655148a7372e55bd1fa63058324be",
+                "md5": "987f95e722fa267ea8962f41fa81bcbf",
+                "size": "978789788"
+            }
+        }
+    },
+    "cudnn_jit": {
+        "name": "NVIDIA CUDA Deep Neural Network Graph JIT library",
+        "license": "cudnn",
+        "license_path": "cudnn_jit/LICENSE.txt",
+        "version": "9.29.0.40",
+        "linux-x86_64": {
+            "cuda12": {
+                "relative_path": "cudnn_jit/linux-x86_64/cudnn_jit-linux-x86_64-9.29.0.40_cuda12-archive.tar.xz",
+                "sha256": "c49a5a3896ecdaf84054e1d6f824ef42df1c19a19af91597783fd9402b9296d5",
+                "md5": "3953439108b9b17156cab11635343808",
+                "size": "49386608"
+            },
+            "cuda13": {
+                "relative_path": "cudnn_jit/linux-x86_64/cudnn_jit-linux-x86_64-9.29.0.40_cuda13-archive.tar.xz",
+                "sha256": "e2074f49e41e3d0d07e13b953a8110325d6eff8ad7878e4416c9645e8105f74f",
+                "md5": "afc05657d158af15a7084256c4a6358e",
+                "size": "57816984"
+            }
+        },
+        "cuda_variant": [
+            "12",
+            "13"
+        ],
+        "linux-sbsa": {
+            "cuda12": {
+                "relative_path": "cudnn_jit/linux-sbsa/cudnn_jit-linux-sbsa-9.29.0.40_cuda12-archive.tar.xz",
+                "sha256": "44a9f0794ae362ff4d009414d9149c9636a74e76256193dc8f164d5d1de3ec98",
+                "md5": "d056fe543eb5800e8d67bcb1c6e04122",
+                "size": "48449272"
+            },
+            "cuda13": {
+                "relative_path": "cudnn_jit/linux-sbsa/cudnn_jit-linux-sbsa-9.29.0.40_cuda13-archive.tar.xz",
+                "sha256": "3a3136ecabf70a5384567051fc9eec50a4e3cff6315a5f82e21189afdd1b8cba",
+                "md5": "82bb213f505f794c2d1ec938a0fa8be5",
+                "size": "55897820"
+            }
+        }
+    },
+    "cudnn_samples": {
+        "name": "NVIDIA cuDNN samples",
+        "license": "cudnn",
+        "license_path": "cudnn_samples/LICENSE.txt",
+        "version": "9.29.0.40",
+        "source": {
+            "relative_path": "cudnn_samples/source/cudnn_samples-source-9.29.0.40-archive.tar.xz",
+            "sha256": "0cfa412517fae6feb398966fb4aa610020d45aad25be5ffcf621ef379b015ec1",
+            "md5": "23588c48304d7ebdb2a70ebb08e3ab59",
+            "size": "1662964"
+        }
+    }
+}
