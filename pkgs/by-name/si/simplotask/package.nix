@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "simplotask";
-  version = "1.21.0";
+  version = "1.22.0";
 
   src = fetchFromGitHub {
     owner = "umputun";
     repo = "spot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+EkKpTPj8rZ5TWj3dsRkHQ+z31FenmIaTGx/5TikdX0=";
+    hash = "sha256-rVccUWlevGl0KMw88BC2iXy9A+pM5WsFeAvmSBJHcfo=";
   };
 
   vendorHash = null;
