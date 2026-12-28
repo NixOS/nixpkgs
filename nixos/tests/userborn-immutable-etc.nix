@@ -5,6 +5,7 @@ let
 
   common = {
     services.userborn.enable = true;
+    users.mutableUsers = false;
     networking.useNetworkd = true;
     system.etc.overlay = {
       enable = true;

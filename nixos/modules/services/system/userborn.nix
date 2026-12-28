@@ -127,6 +127,10 @@ in
 
         The subid files are an exception: `newuidmap` rejects symlinks, so
         they are bind-mounted into `/etc` instead of being symlinked.
+
+        Tools like `passwd` and `useradd` do not support symlinked password
+        files, so if this is not `/etc`, declare all users and passwords in your
+        configuration and set [](#opt-users.mutableUsers) to `false`.
       '';
     };
 
@@ -166,6 +170,14 @@ in
         message = "You cannot use `services.userborn.static = true` with switchable configurations, it is ONLY indended for appliance images with fully static user IDs";
       }
     ];
+
+    warnings = lib.optional (filesOutsideEtc && userCfg.mutableUsers) ''
+      `users.mutableUsers` is enabled, but the password files in /etc are symlinks
+      to ${cfg.passwordFilesLocation}. Tools like passwd and useradd do not support
+      this, and passwords set with passwd can be lost. Either set
+      `users.mutableUsers = false` and declare your users and their passwords in
+      your configuration, or store the password files in a mutable /etc.
+    '';
 
     systemd = {
 
