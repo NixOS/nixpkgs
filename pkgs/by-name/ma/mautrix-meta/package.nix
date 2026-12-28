@@ -1,7 +1,6 @@
 {
   buildGoModule,
   fetchFromGitHub,
-  nix-update-script,
   lib,
   nixosTests,
   testers,
@@ -11,7 +10,13 @@
 buildGoModule (finalAttrs: {
   pname = "mautrix-meta";
   version = "26.12";
-  tag = "v0.2612.0";
+  tag =
+    let
+      parts = lib.splitString "." finalAttrs.version;
+    in
+    "v0.${builtins.elemAt parts 0}${builtins.elemAt parts 1}.${
+      if builtins.length parts == 2 then "0" else builtins.elemAt parts 2
+    }";
 
   subPackages = [
     "cmd/mautrix-meta"
@@ -47,7 +52,7 @@ buildGoModule (finalAttrs: {
       };
     };
 
-    updateScript = nix-update-script { };
+    updateScript = ./update.sh;
   };
 
   meta = {
