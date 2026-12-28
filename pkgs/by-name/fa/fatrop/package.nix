@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fatrop";
-  version = "1.1.0";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
     owner = "meco-group";
     repo = "fatrop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WiIryO2bMtupJ2tvMY24Smrf86wgCNNxZbQJMn6ey/A=";
+    hash = "sha256-xSF+rbr8jeWdoPxgr0y6glwSHhquKlUk0T7Yd//0Ar0=";
   };
 
   nativeBuildInputs = [ cmake ];
