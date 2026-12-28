@@ -22005,10 +22005,10 @@ with self;
 
   MIMETools = buildPerlPackage {
     pname = "MIME-tools";
-    version = "5.522";
+    version = "5.524";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/D/DS/DSKOLL/MIME-tools-5.522.tar.gz";
-      hash = "sha256-zQe1PUgdGYaWwCxi8DS8EEaOqxV0QFFd4AJegLD0kz8=";
+      url = "mirror://cpan/authors/id/D/DS/DSKOLL/MIME-tools-5.524.tar.gz";
+      hash = "sha256-xvQOFoL6YA6KqNCpfYmwW9OoP8plPdm2PohXrYVIHrU=";
     };
     propagatedBuildInputs = [ MailTools ];
     buildInputs = [ TestDeep ];
