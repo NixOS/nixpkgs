@@ -18541,6 +18541,12 @@
     githubId = 7802795;
     name = "Manoj Karthick";
   };
+  manojmanivannan = {
+    email = "manojm18@live.in";
+    github = "manojmanivannan";
+    githubId = 23746043;
+    name = "Manoj Manivannan";
+  };
   ManUtopiK = {
     email = "emmanuel.salomon@gmail.com";
     github = "ManUtopiK";
