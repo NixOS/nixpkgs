@@ -88,16 +88,16 @@ stdenv.mkDerivation {
   '';
 
   installPhase = ''
-    install -D -t "$out/etc/ssl/certs" ca-bundle.crt
+    install -m a=r -D -t "$out/etc/ssl/certs" ca-bundle.crt
 
     # install standard PEM compatible bundle
-    install -D -t "$out/etc/ssl/certs" ca-no-trust-rules-bundle.crt
+    install -m a=r -D -t "$out/etc/ssl/certs" ca-no-trust-rules-bundle.crt
 
     # install p11-kit specific output to p11kit output
-    install -D -t "$p11kit/etc/ssl/trust-source" ca-bundle.trust.p11-kit
+    install -m a=r -D -t "$p11kit/etc/ssl/trust-source" ca-bundle.trust.p11-kit
 
     # install individual certs in unbundled output
-    install -D -t "$unbundled/etc/ssl/certs" unbundled/*.crt
+    install -m a=r -D -t "$unbundled/etc/ssl/certs" unbundled/*.crt
 
     # install hashed certs in hashed output
     # use cp as install doesn't copy symlinks
