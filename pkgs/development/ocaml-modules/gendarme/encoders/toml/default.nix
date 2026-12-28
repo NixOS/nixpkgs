@@ -2,14 +2,14 @@
   lib,
   mkGendarmeEncoder,
   ppx_marshal_ext,
-  toml,
+  gendarme-otoml,
 }:
 
 mkGendarmeEncoder {
   propagatedBuildInputs = [
     ppx_marshal_ext
-    toml
+    gendarme-otoml
   ];
 
-  meta.description = "Marshal OCaml data structures to TOML";
+  meta.description = "Metapackage for TOML marshalling using Gendarme";
 }

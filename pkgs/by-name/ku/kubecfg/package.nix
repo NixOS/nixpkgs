@@ -36,6 +36,8 @@ buildGoModule (finalAttrs: {
       --zsh  <($out/bin/kubecfg completion --shell=zsh)
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Tool for managing Kubernetes resources as code";
     mainProgram = "kubecfg";

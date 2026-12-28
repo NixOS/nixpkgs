@@ -24,6 +24,9 @@
   python3,
   speexdsp,
   libglvnd,
+  SDL2,
+  alsa-lib,
+  libpulseaudio,
   headless ? false,
 }:
 
@@ -76,6 +79,9 @@ stdenv.mkDerivation (finalAttrs: {
     libsndfile
     speexdsp
     libglvnd
+    SDL2
+    alsa-lib
+    libpulseaudio
   ];
 
   hardeningDisable = [ "format" ];
@@ -87,14 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional headless "HEADLESS=true";
 
   postInstall = ''
-    wrapProgram $out/bin/Cardinal \
-    --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}
-
-    wrapProgram $out/bin/CardinalMini \
-    --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}
-
-    # this doesn't work and is mainly just a test tool for the developers anyway.
-    rm -f $out/bin/CardinalNative
+    for bin in Cardinal CardinalMini CardinalNative; do
+    wrapProgram $out/bin/$bin \
+      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libjack2 ]}
+    done
   '';
 
   meta = {

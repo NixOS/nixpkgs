@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "outline";
-  version = "1.13.0";
+  version = "1.14.1";
 
   src = fetchFromGitHub {
     owner = "outline";
     repo = "outline";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-PxSWMex1ljHQjXy+qTlJTnYrF2ea6X80iKQuJOK/XTQ=";
+    hash = "sha256-uKs0OXIeOLfk5TvOUtypDGeziE1xes3tl/FTMFosl1o=";
   };
 
   missingHashes = ./missing-hashes.json;
@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   offlineCache = yarn-berry_4.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-llWYlX/AhG5qMZllqvwbSICbTenSdzb3x1AWGbK4Ds8=";
+    hash = "sha256-2Pg7FAlhYW76ABrwMPrUeo+XCALsZCQa7iuW9XQB5sc=";
   };
 
   buildPhase = ''

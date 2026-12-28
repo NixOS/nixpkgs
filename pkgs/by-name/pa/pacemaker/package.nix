@@ -7,7 +7,7 @@
   bzip2,
   corosync,
   dbus,
-  docbook_xsl,
+  docbook-xsl-nons,
   fetchFromGitHub,
   getopt,
   gettext,
@@ -23,6 +23,7 @@
   pkg-config,
   python3,
   nixosTests,
+  testers,
   versionCheckHook,
 
   # Pacemaker is compiled twice, once with forOCF = true to extract its
@@ -85,7 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = lib.optionalString withManpages ''
     # Avoid the use of xmlcatalog to resolve stylesheet for manpages, but set the path directly
     substituteInPlace configure.ac \
-      --replace-fail 'MANPAGE_XSLT=""' 'MANPAGE_XSLT="${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"' \
+      --replace-fail 'MANPAGE_XSLT=""' 'MANPAGE_XSLT="${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl"' \
       --replace-fail 'AS_IF([test x"''${XSLTPROC}" != x""],' 'AS_IF([false],'
   '';
 
@@ -136,7 +137,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests = {
     inherit (nixosTests) pacemaker;
+    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://clusterlabs.org/pacemaker/";
@@ -147,5 +151,6 @@ stdenv.mkDerivation (finalAttrs: {
       ryantm
       astro
     ];
+    pkgConfigModules = [ "pacemaker-schemas" ];
   };
 })

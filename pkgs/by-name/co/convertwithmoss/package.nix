@@ -14,13 +14,13 @@
 }:
 maven.buildMavenPackage rec {
   pname = "convertwithmoss";
-  version = "21.0.0";
+  version = "22.1.0";
 
   src = fetchFromGitHub {
     owner = "git-moss";
     repo = "ConvertWithMoss";
     tag = version;
-    hash = "sha256-HfZSE5scIdzF0rIUaNpo+o2zTQCgEHisLv95pz/kLsU=";
+    hash = "sha256-wVULOgVHXR3X/rLbqvC09ONsOM/+mgrnwqGRKK0HL4A=";
   };
 
   mvnHash = "sha256-Qo6bww4ZzqmntMQDo2jJGnGZ9pfvjq48Yv7phi3TCCs=";

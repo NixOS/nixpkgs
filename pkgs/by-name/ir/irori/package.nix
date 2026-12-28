@@ -73,6 +73,6 @@ steam.buildRuntimeEnv {
   passthru = { inherit (irori-unwrapped) providedSessions; };
 
   meta = irori-unwrapped.meta // {
-    platforms = [ "x86_64-linux" ];
+    platforms = lib.platforms.linux;
   };
 }

@@ -158,6 +158,9 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
   disabledTestPaths = [
     # Separate packages (task_scheduling, tile_preview, cuda-lang), not installed here; upstream's CI ignores them too
     "experimental"
+
+    # tileiras SIGSEGVs compiling this argmin variant on sm89.
+    "test/test_reduction.py::test_reduce_argmaxmin[argmax-False-i16-16-shape1]"
   ];
 
   disabledTests = [

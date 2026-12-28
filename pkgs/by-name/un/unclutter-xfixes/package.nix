@@ -10,7 +10,7 @@
   pkg-config,
   asciidoc,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
 
   unstableGitUpdater,
 }:
@@ -30,7 +30,7 @@ stdenv.mkDerivation {
     pkg-config
     asciidoc
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
   ];
   buildInputs = [
     libev

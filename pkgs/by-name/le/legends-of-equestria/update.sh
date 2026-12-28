@@ -22,7 +22,7 @@ findHash() {
     echo "unzipping to $(pwd)/out..." >&2
     unzip -q -d out download/*.zip
 
-    nix --extra-experimental-features nix-command hash path --sri out
+    nix-hash --sri --type sha256 out
 
     cd "$oldpwd"
 }

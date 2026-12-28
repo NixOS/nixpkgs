@@ -46,8 +46,7 @@ source_hash() {
   if [[ -n "$old_hash" ]]; then
     printf '%s\n' "$old_hash"
   else
-    nix --extra-experimental-features nix-command hash convert \
-      --hash-algo sha256 "$(nix-prefetch-url "$url")"
+    nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$url")"
   fi
 }
 
@@ -81,7 +80,7 @@ while IFS= read -r asset; do
   (cd "$work/app" && asar extract-file "$asar_path" "${asset#/}")
 done < <(asar list "$asar_path" | grep -E '^/\.vite/build/[^/]+\.js$')
 statsig_key=$(single_line "Statsig client key" \
-  "$(grep -ohE 'sdkKey:"client-[A-Za-z0-9]+"' "$work/app/"*.js | cut -d '"' -f 2 | sort -u)")
+  "$(grep -ohE '"client-[A-Za-z0-9]{10,}"' "$work/app/"*.js | cut -d '"' -f 2 | sort -u)")
 
 # Only the Linux app bundle is patched to use a Nix-managed runtime.
 for entry in \
@@ -127,8 +126,7 @@ for entry in \
         | IN("tar.gz", "tar.xz"))' \
     "$work/runtime.json" >/dev/null \
     || { echo "Unsupported primary runtime for $system: $(cat "$work/runtime.json")" >&2; exit 1; }
-  runtime_hash=$(nix --extra-experimental-features nix-command hash convert \
-    --hash-algo sha256 --to sri "$(jq -r '.archiveSha256' "$work/runtime.json")")
+  runtime_hash=$(nix-hash --to-sri --type sha256 "$(jq -r '.archiveSha256' "$work/runtime.json")")
   update_json --arg system "$system" --arg hash "$runtime_hash" --slurpfile runtime "$work/runtime.json" \
     '.[$system].primaryRuntime = {version: $runtime[0].bundleVersion, src: {url: $runtime[0].archiveUrl, hash: $hash}}'
 done

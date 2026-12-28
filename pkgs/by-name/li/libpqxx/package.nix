@@ -19,7 +19,7 @@
   src = fetchFromGitHub {
     owner = "jtv";
     repo = "libpqxx";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-A33Z6xSIReYHHS3KerBSDTuo59tixduxXVEMfa/2I7A=";
   };
 
@@ -31,7 +31,7 @@
 
   nativeBuildInputs = [ cmake ];
 
-  buildInputs = [ libpq ];
+  propagatedBuildInputs = [ libpq ];
 
   nativeCheckInputs = [
     postgresql
@@ -45,11 +45,11 @@
   postInstall = ''
     # cmake somehow messes up that file so make it manually
     substitute ../libpqxx.pc.in $out/lib/pkgconfig/libpqxx.pc \
-      --subst-var-by prefix ${placeholder "out"} \
-      --subst-var-by exec_prefix ${placeholder "out"} \
-      --subst-var-by libdir ${placeholder "out"}/lib \
-      --subst-var-by includedir ${placeholder "dev"}/include \
-      --subst-var-by VERSION ${lib.escapeShellArg finalAttrs.version}
+      --replace-fail "@prefix@" ${placeholder "out"} \
+      --replace-fail "@exec_prefix@" ${placeholder "out"} \
+      --replace-fail "@libdir@" ${placeholder "out"}/lib \
+      --replace-fail "@includedir@" ${placeholder "dev"}/include \
+      --replace-fail "@VERSION@" ${lib.escapeShellArg finalAttrs.version}
   '';
 
   checkPhase = ''
@@ -66,10 +66,7 @@
 
   passthru.tests = {
     pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-    cmake-config = testers.hasCmakeConfigModules {
-      package = finalAttrs.finalPackage;
-      moduleNames = [ "libpqxx" ];
-    };
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
   };
 
   meta = {
@@ -80,6 +77,7 @@
     license = lib.licenses.bsd3;
     maintainers = [ ];
     pkgConfigModules = [ "libpqxx" ];
+    cmakeConfigModules = [ "libpqxx" ];
     platforms = lib.platforms.unix;
   };
 })

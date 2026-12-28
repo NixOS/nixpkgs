@@ -8,7 +8,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "prometheus-nvidia-gpu-exporter";
-  version = "1.15.1";
+  version = "2.0.0";
 
   env.CGO_ENABLED = if stdenv.hostPlatform.isLinux then "1" else "0";
 
@@ -16,10 +16,10 @@ buildGo127Module (finalAttrs: {
     owner = "utkuozdemir";
     repo = "nvidia_gpu_exporter";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-75azonvsJ9fZSp9ht8ZUj4XmkmfsSRl2pp0jfBSEFiI=";
+    hash = "sha256-Qpzrrf7a6GH3AyrVHyl+Cizs1r6Nfxtptd8bqRlAE2c=";
   };
 
-  vendorHash = "sha256-9CPuhBDi8PnYyFYmW5XbutpRrA7ukPDiXCH4+94b9/o=";
+  vendorHash = "sha256-THFTSJPkBy8rAG2fF/ZAdzhiJ7CWtm7Z8ptNvL/Lq38=";
 
   nativeBuildInputs = lib.optional stdenv.hostPlatform.isLinux autoAddDriverRunpath;
 

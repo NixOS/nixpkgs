@@ -350,9 +350,9 @@
 
   ssh = mkAzExtension rec {
     pname = "ssh";
-    version = "2.0.9";
+    version = "2.0.10";
     url = "https://azcliprod.blob.core.windows.net/cli-extensions/ssh-${version}-py3-none-any.whl";
-    hash = "sha256-OdE4FZckAeM0eFI5/QPBtLJnCIs7fQF/M47B7ULqxFY=";
+    hash = "sha256-D9yByuiU3bqNSsY0Zr1fbrOHVflkz+tmWnelsow5lmg=";
     description = "SSH into Azure VMs using RBAC and AAD OpenSSH Certificates";
     propagatedBuildInputs = with python3Packages; [
       oras
@@ -367,9 +367,9 @@
 
   storage-preview = mkAzExtension rec {
     pname = "storage-preview";
-    version = "1.0.0b8";
+    version = "1.0.0b9";
     url = "https://azcliprod.blob.core.windows.net/cli-extensions/storage_preview-${version}-py2.py3-none-any.whl";
-    hash = "sha256-qgDslmBX/XJA5nn95hJJb06vMC3izdbz7qlmQpx74T8=";
+    hash = "sha256-tSI/HMS6AVK3LBPLm9Ujdw9SvCnTE8FEoksiWLSjOz4=";
     description = "Provides a preview for upcoming storage features";
     propagatedBuildInputs = with python3Packages; [ azure-core ];
     meta.maintainers = with lib.maintainers; [ katexochen ];

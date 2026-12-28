@@ -23,13 +23,13 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "eid-mw";
   # NOTE: Don't just blindly update to the latest version/tag. Releases are always for a specific OS.
-  version = "5.2.2";
+  version = "6.0.0";
 
   src = fetchFromGitHub {
     owner = "Fedict";
     repo = "eid-mw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SPcm7zjI/riHbyxfcQnmVZA2WgzRWkyiMTIdj2mUQag=";
+    hash = "sha256-+bXqksmaiJzcm59d+5vJIq7dcB60P7uf3d5nIyj74L4=";
   };
 
   postPatch = ''

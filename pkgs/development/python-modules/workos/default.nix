@@ -14,15 +14,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "workos";
-  version = "11.0.0";
+  version = "11.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "workos";
     repo = "workos-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rJb/faj38HNA1tzqZ0MJsl04Ke/L1P+zjLAduCx1njc=";
+    hash = "sha256-Nxgg4BGx678gyqU9k5UNQV4L7UMKX2SFWpLS/Cn9UUk=";
   };
+
+  pythonRelaxDeps = [ "cryptography" ];
 
   build-system = [ uv-build ];
 

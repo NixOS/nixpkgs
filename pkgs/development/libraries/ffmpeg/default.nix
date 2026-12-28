@@ -31,13 +31,13 @@ let
   };
 
   v8 = {
-    version = "8.1.3";
-    hash = "sha256-i2R/HKonZwmkqWWy2U5eY5zSMx1rPkXNHPljN3qUiKQ=";
+    version = "8.1.4";
+    hash = "sha256-CtgbGurGLqgWtihDY+uH4o1kRoPqTx8LDgGu1SSYzXE=";
   };
 
   v9 = {
-    version = "9.0.2";
-    hash = "sha256-/c6cVfMSF6JJxCuJs58bxBlmBXDJ+jbnC4pELB97Qb0=";
+    version = "9.1";
+    hash = "sha256-XK9nk9wqoINbMqjTE6dWm4E5b3wmke4vsqeHshgu6UQ=";
   };
 in
 

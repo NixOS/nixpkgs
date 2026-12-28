@@ -13,6 +13,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "resvg";
   version = "0.51.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "linebender";
     repo = "resvg";

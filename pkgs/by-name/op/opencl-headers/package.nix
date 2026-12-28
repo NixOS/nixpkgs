@@ -17,11 +17,13 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "OpenCL-Headers";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-qL8lFtjj+rYTsNz9RALx3pIlugAkcwclbGW7VIiijXk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-qL8lFtjj+rYTsNz9RALx3pIlugAkcwclbGW7VIiijXk=";
   };
 
   nativeBuildInputs = [ cmake ];
+
+  strictDeps = true;
 
   passthru.tests = {
     inherit
@@ -32,9 +34,13 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [ "OpenCL-Headers" ];
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Khronos OpenCL headers version ${finalAttrs.version}";
@@ -42,5 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.asl20;
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     maintainers = [ lib.maintainers.xokdvium ];
+    pkgConfigModules = [ "OpenCL-Headers" ];
+    cmakeConfigModules = [ "OpenCLHeaders" ];
   };
 })

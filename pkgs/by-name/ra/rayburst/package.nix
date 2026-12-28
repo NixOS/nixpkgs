@@ -29,16 +29,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rayburst";
-  version = "4.1.3";
+  version = "4.1.4";
 
   src = fetchFromGitHub {
     owner = "AnInsomniacy";
     repo = "rayburst";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Md0NOlT0cNcY0pToEaXVpHa/DdhcjbTwhYJB432Geyw=";
+    hash = "sha256-TfGCkAsvYO7ifgJopWwlVMZEy7/OWmju0J8dN5oEl2A=";
   };
 
-  cargoHash = "sha256-NJnlI/Br4h/ch0+qU7Ei2xHUtxrKQt+Kq3CjaIfW7Nw=";
+  cargoHash = "sha256-3dQPaBmnNoT90u7e2vRblsiujrOL70zryl1EEE2vFcM=";
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs)
@@ -47,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       src
       ;
     inherit pnpm;
-    hash = "sha256-S7xM5GLxQahOk1Mpter2kCkSxyntfN1tEexGJSRjhLE=";
+    hash = "sha256-azHfgUByBqAecTGd9TJYUcUwKP2FF/sgUhmwaeK5EA0=";
     fetcherVersion = 4;
   };
 

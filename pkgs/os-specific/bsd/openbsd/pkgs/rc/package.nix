@@ -1,5 +1,6 @@
 {
   mkDerivation,
+  bsdSetupHook,
 }:
 mkDerivation {
   pname = "rc";
@@ -10,12 +11,18 @@ mkDerivation {
     ./binsh-is-bash.patch
   ];
 
-  buildPhase = ":";
+  noCC = true;
+  nativeBuildInputs = [ bsdSetupHook ];
+  dontBuild = true;
+  skipIncludesPhase = true;
 
   installPhase = ''
-    mkdir -p $out/etc/rc.d
-    cp rc netstart protocols services $out/etc
-    cp rc.d/rc.subr $out/etc/rc.d
-    chmod +x $out/etc/rc
+    runHook preInstall
+
+    install -Dm755 rc "$out/etc/rc"
+    install -Dm644 -t "$out/etc" netstart protocols services
+    install -Dm644 rc.d/rc.subr "$out/etc/rc.d/rc.subr"
+
+    runHook postInstall
   '';
 }

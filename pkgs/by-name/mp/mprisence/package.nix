@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mprisence";
-  version = "1.10.0";
+  version = "1.10.1";
 
   src = fetchFromGitHub {
     owner = "lazykern";
     repo = "mprisence";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ra7n2Fx5YnfmSL6o9zFpnw4vI+muygpYbj2L82pMP+A=";
+    hash = "sha256-M3HI5v9vjhpQTsjI/BcsZj/yBFa2TFOP9tQ8HG8499s=";
   };
 
-  cargoHash = "sha256-BpNPGlO/Ii6rsjOhBUIyMKRh0ElM0hwbhQVBlK8QCWA=";
+  cargoHash = "sha256-C6OzRbiZSTyC9F72BsEAItcpv8k3LreCi6OaI7clhg8=";
 
   # Required for some of the tests
   __darwinAllowLocalNetworking = true;

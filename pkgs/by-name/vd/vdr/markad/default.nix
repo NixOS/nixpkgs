@@ -7,12 +7,12 @@
 }:
 stdenv.mkDerivation rec {
   pname = "vdr-markad";
-  version = "4.3.2";
+  version = "4.3.3";
 
   src = fetchFromGitHub {
     repo = "vdr-plugin-markad";
     owner = "kfb77";
-    hash = "sha256-mqKgOLjkJAWSMCrnvlJBPECozPwqWyG04BPWWWewsSM=";
+    hash = "sha256-DLh0YjKfW22LYLOI5M6HZ2nlMg9twsDNlrWcZyAbV+I=";
     tag = "V${version}";
   };
 

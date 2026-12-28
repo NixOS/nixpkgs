@@ -5,7 +5,7 @@
   installShellFiles,
   cmake,
   libxslt,
-  docbook_xsl_ns,
+  docbook-xsl-ns,
   kdePackages,
   libusb1,
   librsvg,
@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     in
     ''
       substituteInPlace ${file} \
-        --replace ${path}/manpages/docbook\.xsl ${docbook_xsl_ns}/xml/xsl/docbook/manpages/docbook.xsl
+        --replace ${path}/manpages/docbook\.xsl ${docbook-xsl-ns}/xml/xsl/docbook/manpages/docbook.xsl
     '';
 
   cmakeFlags = [

@@ -5,8 +5,8 @@
 }:
 
 callPackage ./generic.nix {
-  version = "4.2.0";
-  hash = "sha256-Xz5W5zYPNlASPyc1/Sz2O1LONdxpUkg1hgzKdax/3ag=";
+  version = "4.3.0";
+  hash = "sha256-RcBjRPtRdEXh4kBzA5NMqyZ/tepvTVs2ODK85PRxSMA=";
 
   patches = [
     # Fixes the build with GCC 14 on aarch64.

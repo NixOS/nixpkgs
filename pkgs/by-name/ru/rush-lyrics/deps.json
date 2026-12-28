@@ -2056,15 +2056,15 @@
    "jar": "sha256-m6e1pVcxky8q7JThOLDxUWYVjliBSX37VV2zCDa31gc=",
    "pom": "sha256-AcQzRdHxDNt/hLVN8IpdurohBLThkh0bM0uN243i6Io="
   },
-  "net/engawapg/lib#zoomable-desktop/2.16.0": {
-   "jar": "sha256-Jo5gi24ftmzWEYHCvpV1l7SOhALw0v9vixDURldOyYw=",
-   "module": "sha256-DGPM4LLF2T3GaNkgn/MBgOzabStHSr+/ts/DptjdB7A=",
-   "pom": "sha256-i7GPE2UabCNGe03SiQk1QpkuPUvIp7CvJ6kyB7Y5alQ="
+  "net/engawapg/lib#zoomable-desktop/2.17.0": {
+   "jar": "sha256-9DEkODqA3/C8KYoT5bI72v5ITeLyNybC4wsfOmPa0RE=",
+   "module": "sha256-cqKtRZBZrQkjAxWKy7snIzwIjiO4GxoEvn+mHb5WJok=",
+   "pom": "sha256-tcbK9yki2dlwHrx2YX7ymTz/JUYCMBAydi6SNxEyTJY="
   },
-  "net/engawapg/lib#zoomable/2.16.0": {
-   "jar": "sha256-LcRA9S8SxdChy3y33IJ6p79EYpcZOhQpXT0ciX2emaQ=",
-   "module": "sha256-rmFEiTz9tDYhKp0bAtDmaGwIye7VtahRdgYqTsgoYzk=",
-   "pom": "sha256-qBerkMvDMrEWAFnuZKhp+XrSGbc3Gal1sau6PdnheIU="
+  "net/engawapg/lib#zoomable/2.17.0": {
+   "jar": "sha256-XuJeaUMKne1TDapuqLAorWbp4amDHgfgrmwxLsjC0Ao=",
+   "module": "sha256-lelbJruX2ZHn2RkXUSLOc9GbDY2AKwG4p6F3gNY9tYc=",
+   "pom": "sha256-Bxp6aXrMSy8f+dB35HEUc7Zb2xSphi+vCwkt/QK88vk="
   },
   "net/java/dev/jna#jna-platform/5.13.0": {
    "jar": "sha256-R017iPbpcAm27B2YwwJN2VwjGHxl2r+8NTMbysPRc90=",

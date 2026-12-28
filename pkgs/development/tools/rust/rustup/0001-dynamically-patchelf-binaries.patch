@@ -1,8 +1,8 @@
 diff --git a/src/dist/component/package.rs b/src/dist/component/package.rs
-index 28e22f8..952a3b6 100644
+index 3225569f3d..77c0f590a8 100644
 --- a/src/dist/component/package.rs
 +++ b/src/dist/component/package.rs
-@@ -116,6 +116,8 @@ impl<P: Deref<Target = Path>> DirectoryPackage<P> {
+@@ -116,6 +116,8 @@ pub fn install(
          let root = self.path.join(actual_name);
  
          let manifest = utils::read_file("package manifest", &root.join("manifest.in"))?;
@@ -11,15 +11,21 @@ index 28e22f8..952a3b6 100644
          let mut builder = target.add(name, tx);
  
          for l in manifest.lines() {
-@@ -132,6 +134,7 @@ impl<P: Deref<Target = Path>> DirectoryPackage<P> {
+@@ -128,10 +130,11 @@ pub fn install(
+             match part.kind {
+                 ComponentPartKind::File => {
+                     if self.copy {
+-                        builder.copy_file(path, &src_path)?
++                        builder.copy_file(path.clone(), &src_path)?
                      } else {
-                         builder.move_file(path.clone(), &src_path)?
+-                        builder.move_file(path, &src_path)?
++                        builder.move_file(path.clone(), &src_path)?
                      }
-+                    nix_patchelf_if_needed(&prefix, &prefix.join(path.clone()))
++                    nix_patchelf_if_needed(&prefix, &prefix.join(path))
                  }
                  ComponentPartKind::Dir => {
                      if self.copy {
-@@ -154,6 +157,258 @@ impl<P: Deref<Target = Path>> DirectoryPackage<P> {
+@@ -154,6 +157,258 @@ pub(crate) fn components(&self) -> Vec<String> {
      }
  }
  
@@ -278,11 +284,24 @@ index 28e22f8..952a3b6 100644
  /// Handle the async result of io operations
  /// Replaces op.result with Ok(())
  fn filter_result(op: &mut CompletedIo) -> io::Result<()> {
+diff --git a/src/toolchain/distributable.rs b/src/toolchain/distributable.rs
+index aa06931ff6..c10a5645aa 100644
+--- a/src/toolchain/distributable.rs
++++ b/src/toolchain/distributable.rs
+@@ -205,6 +205,8 @@ pub fn create_fallback_command<T: AsRef<OsStr>>(
+         let binary = binary.as_ref();
+         assert!(binary == "cargo" || binary == "cargo.exe");
+ 
++        crate::dist::component::nix_update_links(self.toolchain.path(), false)?;
++
+         let src_file = self
+             .toolchain
+             .path()
 diff --git a/src/toolchain.rs b/src/toolchain.rs
-index 57ed54a..5c45a7a 100644
+index 57ed54a6c6..5c45a7a10f 100644
 --- a/src/toolchain.rs
 +++ b/src/toolchain.rs
-@@ -434,6 +434,10 @@ impl<'a> Toolchain<'a> {
+@@ -434,6 +434,10 @@ fn maybe_do_rust_analyzer_fallback(&self, binary: &str) -> anyhow::Result<Option
  
      #[cfg_attr(feature="otel", tracing::instrument(err, fields(binary, recursion = self.cfg.process.var("RUST_RECURSION_COUNT").ok())))]
      fn create_command<T: AsRef<OsStr> + Debug>(&self, binary: T) -> Result<Command, anyhow::Error> {
@@ -293,16 +312,3 @@ index 57ed54a..5c45a7a 100644
          // Create the path to this binary within the current toolchain sysroot
          let binary = if let Some(binary_str) = binary.as_ref().to_str() {
              if binary_str.to_lowercase().ends_with(EXE_SUFFIX) {
-diff --git a/src/toolchain/distributable.rs b/src/toolchain/distributable.rs
-index aa06931..c10a564 100644
---- a/src/toolchain/distributable.rs
-+++ b/src/toolchain/distributable.rs
-@@ -205,6 +205,8 @@ impl<'a> DistributableToolchain<'a> {
-         let binary = binary.as_ref();
-         assert!(binary == "cargo" || binary == "cargo.exe");
- 
-+        crate::dist::component::nix_update_links(self.toolchain.path(), false)?;
-+
-         let src_file = self
-             .toolchain
-             .path()

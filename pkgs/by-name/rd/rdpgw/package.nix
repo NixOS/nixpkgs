@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "rdpgw";
-  version = "3.0.0";
+  version = "3.2.1";
 
   src = fetchFromGitHub {
     owner = "bolkedebruin";
     repo = "rdpgw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-shOv/fJrFGQspK2kyO5yX483trnSjwMjsd0UE6glYAI=";
+    hash = "sha256-iFm289amiEXOUdsZUWoXeUzqJ/tKItLNDYPBprtI/MI=";
   };
 
-  vendorHash = "sha256-i2CsuC0X9qoQCwNyvKhiVbbRQ2GCJwpDfVfN7HI4U0A=";
+  vendorHash = "sha256-VxAdNtLNB0YE2fgFgTwiiv1JEXv6WBLrAAG0Olq31yI=";
 
   nativeBuildInputs = [ pkg-config ];
 

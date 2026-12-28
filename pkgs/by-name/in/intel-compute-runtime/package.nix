@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "intel-compute-runtime";
-  version = "26.40.40196.8";
+  version = "26.44.40734.8";
 
   src = fetchFromGitHub {
     owner = "intel";
     repo = "compute-runtime";
     tag = finalAttrs.version;
-    hash = "sha256-Xzx0ayQHHo5JcokmTyWdcqTFI0nw985sl6Rq+8ouRQA=";
+    hash = "sha256-dRjVl0Wh/wBvUOt9YRb7xx/WIDJZSrB8ygZpsidu6Ys=";
   };
 
   nativeBuildInputs = [
@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "NEO_DISABLE_MITIGATIONS" true)
     # install ocloc without a version suffix
     (lib.cmakeBool "NEO_BUILD_UNVERSIONED_OCLOC" true)
+    # Don't try to use GNU gold
+    (lib.cmakeBool "NEO_DISABLE_LD_GOLD" true)
   ];
 
   # causes redefinition of _FORTIFY_SOURCE

@@ -14,7 +14,7 @@
   libstartup_notification,
   gobject-introspection,
   gtk-doc,
-  docbook_xsl,
+  docbook-xsl-nons,
   xorg-server,
   dbus,
   python3,
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     (python3.pythonOnBuildForHost.withPackages (ps: with ps; [ lxml ])) # Tests
     autoreconfHook
     dbus
-    docbook_xsl
+    docbook-xsl-nons
     gnome-common
     gobject-introspection
     gtk-doc # required for autoreconfHook, even when `withDocs = false`

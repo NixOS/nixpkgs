@@ -15,7 +15,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "datadog-pup";
-  version = "3.2.1";
+  version = "3.2.8";
 
   __structuredAttrs = true;
 
@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "DataDog";
     repo = "pup";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tgtja0cdQdur2ui5TDgXiyy50dGAwV375FVzPFxCd4c=";
+    hash = "sha256-38Uzt99ouu7sp6dL+/p5uGlgqlZEkVIMm9R4xO5eb6A=";
   };
 
-  cargoHash = "sha256-WDJBcOER2/G0O6lcYPTORKnWySHllj+MJLgUvI7xZKg=";
+  cargoHash = "sha256-mpClK5de4Dnh73ubveRNy+EkmfJ4hZRa5RnMKNgzzJw=";
 
   postPatch = ''
     # Set SSL_CERT_FILE again after clearing the environment in these test, otherwise they fail

@@ -6,14 +6,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "types-openpyxl";
-  version = "3.1.5.20261204";
+  version = "3.1.5.20261227";
 
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_openpyxl";
     inherit (finalAttrs) version;
-    hash = "sha256-u/7ulaG/QbOmJk9qOtihdG9QlEUunPC+ftsSCpAtEE0=";
+    hash = "sha256-gZvcjqcR8efLHUq/T8JFEkz17+hu1CbfkPHh/ZeHS9A=";
   };
 
   build-system = [ setuptools ];

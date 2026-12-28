@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "highscore-bsnes";
-  version = "0-unstable-2026-05-27";
+  version = "0-unstable-2026-12-02";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "bsnes";
-    rev = "d4ced9599ac8ffcd006104783c5e7e7e6a1d5a29";
-    hash = "sha256-F9YELVKl/6rBOHaec79kSZ+/6fewbFVBZW8HNGr8ts4=";
+    rev = "28e0cfe79442b2da1132304d257c40ff2a8f4ae1";
+    hash = "sha256-75pfUyIW9VQjjFgXwqeBCcDqrgAX8Y5EH//Zc59k3O4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/bsnes";
@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = unstableGitUpdater {
-    url = finalAttrs.src.gitRepoUrl;
+    hardcodeZeroVersion = true;
   };
 
   meta = {

@@ -26,7 +26,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "amp-cli";
-  version = "0.0.1796976049-g67bbf6";
+  version = "0.0.1797912038-g99059a";
 
   src = finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system};
 
@@ -77,9 +77,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         url = "https://static.ampcode.com/cli/${finalAttrs.version}/amp-${platform}.gz";
         hash =
           {
-            x86_64-linux = "sha256-pm1grACU+gP0ggVSDg3k/psm+CescvUfJYMP43OIJ/4=";
-            aarch64-linux = "sha256-gYy0xBCQYbkNG1aiaSbngvea05H8VWppsto/bnjyxc0=";
-            aarch64-darwin = "sha256-WlZRfda412p+pWolLEH18Wn7M0rvDcbiLubEMvlBXLc=";
+            x86_64-linux = "sha256-Box7BaxQeuJtDgCqzLgVfgz8pNJ4it17Y4OaMqBpDQE=";
+            aarch64-linux = "sha256-sIQwNJHg05g/fiBUCIEAkmp2A1xyhOyQJwNqbMuHxTA=";
+            aarch64-darwin = "sha256-JWZSZJX1qs+J419nuE52PnKEVOnkvI1jL8xwJpds0VA=";
           }
           .${system'};
       }

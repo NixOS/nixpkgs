@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "mushroom";
-  version = "5.4.0";
+  version = "5.5.1";
 
   src = fetchFromGitHub {
     owner = "piitaya";
     repo = "lovelace-mushroom";
     rev = "v${version}";
-    hash = "sha256-4jlzdOW7Kroi48Rz5sfGd56nEiBqSpc0Cj4QcwrCDvY=";
+    hash = "sha256-V4QizlAt6owxSPpLkDMYGjMQ9IVNkG0mg5sMvcMpA+8=";
   };
 
-  npmDepsHash = "sha256-BIBlM/Bs3Jbjyw9FLI5+3e9zJ/qp0oiqh7VzQ4FSlzM=";
+  npmDepsHash = "sha256-ll7eWJoOaDOX3NgfcvHGFZwDCtGrUUFPao9rrcdL0y4=";
 
   installPhase = ''
     runHook preInstall

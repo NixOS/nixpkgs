@@ -48,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://passt.top/passt/about/";
     description = "Plug A Simple Socket Transport";

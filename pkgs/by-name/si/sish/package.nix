@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "sish";
-  version = "4.1.2";
+  version = "4.2.0";
 
   src = fetchFromGitHub {
     owner = "antoniomika";
     repo = "sish";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zAa7p8ki3LrtSDD5Dl2qFRa3XbSfCjXzlmcPCt12YXE=";
+    hash = "sha256-Jq7d9QliUSbyY+Pgi+GxXM+nc9s4uWCsGImmgBx1lk4=";
   };
 
-  vendorHash = "sha256-FybINhw8wM5PIy8iJW9ESKJhqVRIVWkyFp8397Sk3ow=";
+  vendorHash = "sha256-chGg3CosS0P1I/wu+cNu0FCwkeftTUj1xckJ1eU1f84=";
 
   ldflags = [
     "-s"

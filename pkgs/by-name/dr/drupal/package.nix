@@ -8,18 +8,18 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "drupal";
-  version = "12.0.0";
+  version = "12.0.1";
 
   src = fetchFromGitLab {
     domain = "git.drupalcode.org";
     owner = "project";
     repo = "drupal";
     tag = finalAttrs.version;
-    hash = "sha256-xvX+ynU8WKQFO64pMDzZd42ojWDuydHBh+NAMczS6xQ=";
+    hash = "sha256-oHJ9/1/lnLZKjINNF0RjkksKof0KsdDPGZG5aXHDrSs=";
   };
 
   composerNoPlugins = false;
-  vendorHash = "sha256-X6hsT6K2+eg2ePy+PXnv6F5zEzJZUnRDSk2NOUk2tSY=";
+  vendorHash = "sha256-O23BAXiX5koiXWfNZJ9GRLOmu0FXMlqHIsnafSuisuY=";
 
   passthru = {
     tests = {

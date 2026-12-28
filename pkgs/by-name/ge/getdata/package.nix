@@ -7,12 +7,12 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "getdata";
-  version = "0.12.0";
+  version = "0.12.1";
   src = fetchFromGitHub {
     owner = "ketiltrout";
     repo = "getdata";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-WwWUfzeTZaW+PDLHIjZia0eXg9zrxqM5O0GYWNX6zMY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-q2IgpRaGcY7HbIsKQrH649BdcYZN3tsCjWhOXleBniA=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];

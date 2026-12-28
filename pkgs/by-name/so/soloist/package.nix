@@ -15,18 +15,18 @@ let
   # Machine snapshots; update.sh mints fresh ones on update.
   sources = {
     x86_64-linux = fetchurl {
-      url = "https://web.archive.org/web/20261212130017id_/https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz";
-      hash = "sha256-2O803upjlRRm9pVSHU8JAwKzTur2rcM50kIAU9vmAH8=";
+      url = "https://web.archive.org/web/20261223084946id_/https://soloist-builds.spotifycdn.com/soloist_release_x86_64.tar.gz";
+      hash = "sha256-f/leuzZQGHoHdBBvbENyT+oXQSYHa37olYZZrXZ18YY=";
     };
     aarch64-linux = fetchurl {
-      url = "https://web.archive.org/web/20261212130044id_/https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz";
-      hash = "sha256-eKUM+1u02+PMBT+rvQzvTb3McUbcPrnNoE36Hep6GSE=";
+      url = "https://web.archive.org/web/20261223085001id_/https://soloist-builds.spotifycdn.com/soloist_release_arm64.tar.gz";
+      hash = "sha256-jQQt/TnHOv6IZvM0m2bOFe9ok++j9JzT/lLAlkvPFKM=";
     };
   };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "soloist";
-  version = "2.0.0";
+  version = "2.1.1";
 
   strictDeps = true;
   __structuredAttrs = true;

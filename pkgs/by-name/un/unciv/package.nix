@@ -12,7 +12,7 @@
   nix-update-script,
 }:
 let
-  version = "5.0.6";
+  version = "5.0.7";
 
   desktopItem = makeDesktopItem {
     name = "unciv";
@@ -36,13 +36,16 @@ let
     ]
   );
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "unciv";
   inherit version;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
-    url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
-    hash = "sha256-5HouUaN3zCzGXKS8NNzx1RRdfIsJbsiAHok2RkuGpm0=";
+    url = "https://github.com/yairm210/Unciv/releases/download/${finalAttrs.version}/Unciv.jar";
+    hash = "sha256-ISfd6AU+EgXwSA/Fc7sCxLUUYVq0XELCAyv0ywUu83o=";
   };
 
   dontUnpack = true;
@@ -58,7 +61,7 @@ stdenv.mkDerivation rec {
     makeWrapper ${jre}/bin/java $out/bin/unciv \
       --prefix LD_LIBRARY_PATH : "${envLibPath}" \
       --prefix PATH : ${lib.makeBinPath [ jre ]} \
-      --add-flags "-jar ${src}"
+      --add-flags "-jar ${finalAttrs.src}"
 
     install -Dm444 ${desktopIcon} $out/share/icons/hicolor/512x512/apps/unciv.png
 
@@ -78,4 +81,4 @@ stdenv.mkDerivation rec {
     license = lib.licenses.mpl20;
     platforms = lib.platforms.all;
   };
-}
+})

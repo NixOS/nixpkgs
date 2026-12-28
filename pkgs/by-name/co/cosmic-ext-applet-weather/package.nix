@@ -10,16 +10,16 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "cosmic-ext-applet-weather";
-  version = "0-unstable-2026-11-17";
+  version = "0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "cosmic-utils";
     repo = "cosmic-ext-applet-weather";
-    rev = "55530caf0d9cdcd06138f34114b6868c7c4ba9f1";
-    hash = "sha256-TVjm9GuC7DRngl+pQeNeBHxlRRrDNQEVPfwRA2dyZUk=";
+    rev = "32e41cbcf86b9df2a81365eddbfe2c828afccabe";
+    hash = "sha256-KBtYdNBj5n8OzMfrgjL0sgiV0ckV7I2Y0h2rrlWjMyY=";
   };
 
-  cargoHash = "sha256-3jBksMe2qM7Xy6gOMMCPhHYvcMNIBQVtktB9pR+zuKg=";
+  cargoHash = "sha256-pR3038cvN3bQuGhOuJ0tbjKdfyfnFK1jhvjKm483X4A=";
 
   nativeBuildInputs = [
     libcosmicAppHook

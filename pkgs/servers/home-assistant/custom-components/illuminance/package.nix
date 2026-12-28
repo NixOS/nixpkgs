@@ -7,13 +7,13 @@
 buildHomeAssistantComponent rec {
   owner = "pnbruckner";
   domain = "illuminance";
-  version = "5.8.1";
+  version = "5.9.1";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "ha-illuminance";
     tag = version;
-    hash = "sha256-3wXoz9yzdhWJo5Un5SdUdk/hYssvaqdGAAuW6+QGbZk=";
+    hash = "sha256-xYHQShpLO5a5cmMzfY0qaJF9NTLhuMMPCnCvMV9rZ3I=";
   };
 
   meta = {

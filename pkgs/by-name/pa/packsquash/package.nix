@@ -20,6 +20,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-dx2Cm2zNr9FARd1fc6ehynxrA1qHwtQQGMmEbGuc0dk=";
 
+  # Fix build with rust ≥1.100: https://github.com/RustAudio/dasp/pull/204
+  postPatch = ''
+    substituteInPlace $cargoDepsCopy/*/dasp_signal-*/src/ops.rs \
+      --replace-fail 'core::intrinsics::sinf64(x)' 'core::intrinsics::sin(x)'
+  '';
+
   env = {
     # Requires nightly toolchain for feature(core_intrinsics)
     RUSTC_BOOTSTRAP = 1;

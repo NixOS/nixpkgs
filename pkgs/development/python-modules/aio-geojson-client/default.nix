@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aio-geojson-client";
-  version = "2026.6.0";
+  version = "2026.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "exxamalte";
     repo = "python-aio-geojson-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gC6z3If8OJKDXqpBsWFMy5rYpeqZ2wjljw/dksD0XIU=";
+    hash = "sha256-5cFa1z++XWgBJBK1c7YEj4sAzGE6kii9Dhi7JmjAUr0=";
   };
 
   pythonRelaxDeps = [ "geojson" ];

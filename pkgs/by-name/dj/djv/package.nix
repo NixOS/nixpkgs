@@ -5,7 +5,6 @@
   cmake,
   pkg-config,
   feather-tk,
-  ffmpeg_7,
   freetype,
   glfw,
   imath,
@@ -17,26 +16,29 @@
   opencolorio,
   opentimelineio,
   plutovg,
-  SDL2,
+  sdl3,
   tlrender,
+  python3,
+  wrapGAppsHook3,
+  ffmpeg,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "djv";
-  version = "3.1.1";
+  version = "3.8.0";
 
   src = fetchFromGitHub {
     owner = "grizzlypeak3d";
     repo = "djv";
     tag = finalAttrs.version;
-    hash = "sha256-/SakJ23mi/dz8eUt2UtcgfLtFZiCHy1ME+jWdNS8+Fw=";
+    hash = "sha256-7yzt+d361SQhhgFdLs+G3xeeKlqA4HNAi3k0g0vuhBY=";
   };
 
   postPatch = ''
-    substituteInPlace cmake/Modules/djvPackage.cmake \
-      --replace-fail \
-        ' ''${CMAKE_INSTALL_PREFIX}/etc/tlRender/LICENSE_' \
-        " ${tlrender}/etc/tlRender/LICENSE_"
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'find_package(tlRender REQUIRED)' \
+        'find_package(tlRender REQUIRED)
+         find_package(ftk REQUIRED)'
   '';
 
   __structuredAttrs = true;
@@ -45,11 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     pkg-config
+    python3
+    wrapGAppsHook3
   ];
 
   buildInputs = [
     feather-tk
-    ffmpeg_7
+    ffmpeg
     freetype
     glfw
     imath
@@ -62,7 +66,11 @@ stdenv.mkDerivation (finalAttrs: {
     opencolorio
     opentimelineio
     plutovg
-    SDL2
+    sdl3
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeBool "DJV_TLRENDER_PACKAGE" true)
   ];
 
   # GLFW requires a working X11 session.
@@ -72,7 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Professional review software for VFX, animation, and film production";
     homepage = "https://darbyjohnston.github.io/DJV/";
     platforms = with lib.platforms; linux ++ darwin;
-    maintainers = with lib.maintainers; [ blitz ];
+    maintainers = with lib.maintainers; [
+      blitz
+      vuimuich
+    ];
     license = lib.licenses.bsd3;
     mainProgram = "djv";
   };

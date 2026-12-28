@@ -27,7 +27,7 @@ let
 in
 ocamlPackages.buildDunePackage (finalAttrs: {
   pname = "fstar";
-  version = "2026.11.15";
+  version = "2026.12.06";
 
   # The custom installPhase installs everything into $out.
   outputs = [ "out" ];
@@ -36,7 +36,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
     owner = "FStarLang";
     repo = "FStar";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-2+Gvr4QRXaGc57Vmx3zxadp0inV8HGZ9J8Ijv7pTyeU=";
+    hash = "sha256-8ubdkipWZ7Qhc2q2zVH4HsJdLWdECKI3EcDYqycA7qc=";
   };
 
   nativeBuildInputs = [

@@ -27,6 +27,8 @@ buildGoModule (finalAttrs: {
   # which is not the case once entered the nix store
   doCheck = false;
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://github.com/rakyll/statik";
     description = "Embed files into a Go executable";

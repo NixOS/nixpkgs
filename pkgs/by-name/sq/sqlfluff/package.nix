@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "sqlfluff";
-  version = "4.6.0";
+  version = "4.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sqlfluff";
     repo = "sqlfluff";
     tag = finalAttrs.version;
-    hash = "sha256-bcqds4ztHF2eI3Bf+W7FHaP/raWMvfRFIkaKhzRKCQY=";
+    hash = "sha256-pwFl1Z/9/NMdgqrwGoxNaUFDBsi0Sy1v59hHonKfMC4=";
   };
 
   pythonRelaxDeps = [ "click" ];

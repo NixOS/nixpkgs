@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "qrcode";
-  version = "0-unstable-2025-04-29";
+  version = "0-unstable-2026-12-07";
 
   src = fetchFromGitHub {
     owner = "qsantos";
     repo = "qrcode";
-    rev = "29140c67b69b79e5c8a52911489648853fddf85f";
-    hash = "sha256-WQeZB8G9Nm68mYmLr0ksZdFDcQxF54X0yJxigJZWvMo=";
+    rev = "936bdc9c73d06445915b069408aa9524be239b1e";
+    hash = "sha256-0EGVvvab2nnGEOQ5IgVYwYhXO2bfa4cu8pWycVRuuPU=";
   };
 
   strictDeps = true;

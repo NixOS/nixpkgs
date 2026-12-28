@@ -6,7 +6,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "openttd-nml";
+  pname = "nml";
   version = "0.9.0";
   pyproject = true;
 
@@ -27,6 +27,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # Ply's source code is vendored.
     substituteInPlace pyproject.toml \
       --replace-fail '"setuptools", "ply"' '"setuptools"'
+
+    # The setup.py script depends on Git information being present, which is
+    # stripped, to obtain the source version.
+    substituteInPlace setup.py \
+      --replace-fail 'version=NML_VERSION' 'version="${finalAttrs.version}"'
   '';
 
   dependencies = [

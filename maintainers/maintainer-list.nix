@@ -93,6 +93,11 @@
     githubId = 64707304;
     name = "Dmitry Kulikov";
   };
+  _0rgl = {
+    name = "0rgl";
+    github = "0rgl";
+    githubId = 30941756;
+  };
   _0x120581f = {
     email = "nixpkgs@0x120581f.dev";
     name = "0x120581f";
@@ -2137,6 +2142,11 @@
     githubId = 750786;
     name = "Justin Wood";
   };
+  AnkurAlpha = {
+    name = "Ankur Kumar";
+    github = "AnkurAlpha";
+    githubId = 132189303;
+  };
   anna328p = {
     email = "anna328p@gmail.com";
     github = "anna328p";
@@ -2837,6 +2847,11 @@
     name = "AsPulse / あすぱる";
     keys = [ { fingerprint = "C919 E69E A7C0 E147 9E0F  C26E 1EDA D0C6 70BD 062D"; } ];
   };
+  assembledev = {
+    name = "assembledev";
+    github = "assembledev";
+    githubId = 299203145;
+  };
   assistant = {
     email = "assistant.moetron@gmail.com";
     github = "Assistant";
@@ -3251,6 +3266,14 @@
     githubId = 448169;
     name = "Fabian Möller";
     keys = [ { fingerprint = "6309 E212 29D4 DA30 AF24  BDED 754B 5C09 63C4 2C50"; } ];
+  };
+  b6d5b38e0d7ae6bd0d951815cd92df43 = {
+    name = "Hanuš Valenta";
+    github = "b6d5b38e0d7ae6bd0d951815cd92df43";
+    githubId = 93769207;
+    email = "hanus.valenta@gmail.com";
+    matrix = "@silly_gander:matrix.hanusvalenta.com";
+    keys = [ { fingerprint = "D9BD E293 0F69 69CD 60C8  9E57 ACA9 C0B5 4553 2932"; } ];
   };
   baba = {
     name = "Baba";
@@ -5674,6 +5697,11 @@
     githubId = 71959829;
     name = "Cleeyv";
   };
+  clementinator = {
+    github = "CLEMENTINATOR";
+    githubId = 724253;
+    name = "Clement Bouvet";
+  };
   clementpoiret = {
     email = "poiret.clement@outlook.fr";
     github = "clementpoiret";
@@ -5834,6 +5862,11 @@
     githubId = 50145141;
     email = "jupiter@m.rdis.dev";
     name = "Scott Little";
+  };
+  coderdayton = {
+    name = "vii";
+    github = "CoderDayton";
+    githubId = 10456570;
   };
   coderofsalvation = {
     github = "coderofsalvation";
@@ -6106,6 +6139,15 @@
     github = "corps-fini";
     githubId = 44802527;
     name = "corps-fini";
+  };
+  Cosipa = {
+    email = "cosipa@posteo.me";
+    github = "Cosipa";
+    githubId = 219423800;
+    name = "Cosipa";
+    keys = [
+      { fingerprint = "2C92 F4C9 475D E7B8 A843  80E9 A852 3AE1 22FE 6E85"; }
+    ];
   };
   costrouc = {
     email = "chris.ostrouchov@gmail.com";
@@ -7402,6 +7444,11 @@
     github = "devins2518";
     githubId = 17111639;
     name = "Devin Singh";
+  };
+  devmobasa = {
+    github = "devmobasa";
+    githubId = 4170275;
+    name = "devmobasa";
   };
   devoid = {
     name = "Scott Devoid";
@@ -9515,6 +9562,11 @@
     githubId = 591;
     name = "Simon Menke";
   };
+  fdeitylink = {
+    github = "fdeitylink";
+    githubId = 11952260;
+    name = "fdeitylink";
+  };
   fdns = {
     email = "fdns02@gmail.com";
     github = "fdns";
@@ -9852,6 +9904,11 @@
     githubId = 26602207;
     matrix = "@flashonfire:lithium.ovh";
     name = "Guillaume Calderon";
+  };
+  flaviut = {
+    github = "flaviut";
+    githubId = 5213469;
+    name = "Flaviu Tamas";
   };
   fleaz = {
     email = "mail@felixbreidenstein.de";
@@ -11377,8 +11434,8 @@
     name = "Hackcraft_";
     github = "realhackcraft";
     githubId = 65378120;
-    email = "hackcraft_@hotmail.com";
-    matrix = "@hackcraft_:matrix.org";
+    email = "me@hackcraft.dev";
+    matrix = "@me:hackcraft.dev";
     keys = [ { fingerprint = "097C C394 927D FBF9 99C3  7D62 3554 8B5F 693C 7E6B"; } ];
   };
   hacker1024 = {
@@ -11478,12 +11535,6 @@
     github = "hansjoergschurr";
     githubId = 9850776;
     name = "Hans-Jörg Schurr";
-  };
-  happy-river = {
-    email = "happyriver93@runbox.com";
-    github = "happy-river";
-    githubId = 54728477;
-    name = "Happy River";
   };
   happyalu = {
     email = "alok@parlikar.com";
@@ -11891,7 +11942,7 @@
     githubId = 73709188;
   };
   highghlow = {
-    name = "Alex Kravchenko";
+    name = "Alex";
     github = "highghlow";
     githubId = 132668972;
   };
@@ -12201,6 +12252,11 @@
     name = "Daniel Höxtermann";
     github = "hxtmdev";
     githubId = 7771007;
+  };
+  hypnoticocelot = {
+    name = "HypnoticOcelot";
+    github = "RealHypnoticOcelot";
+    githubId = 57046530;
   };
   hythera = {
     name = "Hythera";
@@ -13700,6 +13756,12 @@
     githubId = 1608697;
     name = "Jens Binkert";
   };
+  jeppe = {
+    email = "JeppeToftlund@proton.me";
+    github = "JeppeToftlund";
+    githubId = 308726180;
+    name = "Jeppe Johansen";
+  };
   jeremiahs = {
     email = "jeremiah@secrist.xyz";
     github = "JeremiahSecrist";
@@ -13945,6 +14007,11 @@
     github = "jigglycrumb";
     githubId = 1476865;
     name = "jigglycrumb";
+  };
+  jim-ww = {
+    github = "jim-ww";
+    githubId = 92788107;
+    name = "jim-ww";
   };
   jinser = {
     name = "Jinser Kafka";
@@ -14327,6 +14394,12 @@
     github = "JohnMH";
     githubId = 2576152;
     name = "John M. Harris, Jr.";
+  };
+  JohnMolotov = {
+    name = "John Molotov";
+    email = "johnmolotov@cryptolab.net";
+    github = "JohnMolotov";
+    githubId = 171455312;
   };
   johnpyp = {
     name = "John Paul Penaloza";
@@ -15144,6 +15217,12 @@
     github = "fractal-l";
     githubId = 99148867;
   };
+  kafu-densha = {
+    name = "elena";
+    email = "git@kafu.observer";
+    github = "kafu-densha";
+    githubId = 33404760;
+  };
   kagehisa = {
     name = "Sven Woelfel";
     email = "woelfel.pub@gmail.com";
@@ -15406,6 +15485,12 @@
     githubId = 37185887;
     name = "Calvin Kim";
   };
+  kdeldycke = {
+    email = "kevin@deldycke.com";
+    github = "kdeldycke";
+    githubId = 159718;
+    name = "Kevin Deldycke";
+  };
   kedry = {
     name = "Kevin Edry";
     github = "kedry";
@@ -15601,6 +15686,11 @@
     github = "khaser";
     githubId = 59027018;
     name = "Andrey Khorokhorin";
+  };
+  kholdrex = {
+    github = "kholdrex";
+    githubId = 6562485;
+    name = "Alex Kholodniak";
   };
   khumba = {
     email = "bog@khumba.net";
@@ -16635,6 +16725,12 @@
     githubId = 16354815;
     name = "Taran Lynn";
   };
+  LambdaBytes = {
+    email = "acf981@protonmail.com";
+    github = "LambdaBytes";
+    githubId = 284417835;
+    name = "Antonio Cotos";
+  };
   lammermann = {
     email = "k.o.b.e.r@web.de";
     github = "lammermann";
@@ -16687,6 +16783,13 @@
     github = "lasantosr";
     githubId = 5946707;
     name = "Luis Santos";
+  };
+  lashakamadadze = {
+    email = "lasha@kamadadze.com";
+    matrix = "@lasha:kamadadze.com";
+    github = "LashaKamadadze";
+    githubId = 254714490;
+    name = "Lasha Kamadadze";
   };
   lassulus = {
     email = "lassulus@gmail.com";
@@ -17593,6 +17696,12 @@
     github = "lrewega";
     githubId = 639066;
     name = "Luke Rewega";
+  };
+  LRFLEW = {
+    name = "LRFLEW";
+    github = "LRFLEW";
+    githubId = 607715;
+    email = "nixpkgs@lrflew.com";
   };
   lriesebos = {
     name = "Leon Riesebos";
@@ -19262,6 +19371,12 @@
     name = "Matt Layher";
     keys = [ { fingerprint = "D709 03C8 0BE9 ACDC 14F0  3BFB 77BF E531 397E DE94"; } ];
   };
+  mdnix = {
+    email = "marcodl404@gmail.com";
+    github = "mdnix";
+    githubId = 43579204;
+    name = "Marco De Luca";
+  };
   mdorman = {
     email = "mdorman@jaunder.io";
     github = "mdorman";
@@ -20267,6 +20382,11 @@
     github = "mogorman";
     githubId = 64710;
     name = "Matthew O'Gorman";
+  };
+  mohaids = {
+    name = "siddiq";
+    github = "mohaids";
+    githubId = 143737097;
   };
   mohe2015 = {
     name = "Moritz Hedtke";
@@ -22958,6 +23078,11 @@
     name = "Gabriel Ostrolucký";
     keys = [ { fingerprint = "6611 22A7 B778 6E4A E99A  9D6E C79A D015 19EF B134"; } ];
   };
+  otakutyrant = {
+    github = "otakutyrant";
+    githubId = 64188229;
+    name = "otakutyrant";
+  };
   otavio = {
     email = "otavio.salvador@ossystems.com.br";
     github = "otavio";
@@ -24205,7 +24330,7 @@
     name = "Paul Hendry";
   };
   polyfloyd = {
-    email = "floyd@polyfloyd.net";
+    email = "floyd@polyfloyd.nl";
     github = "polyfloyd";
     githubId = 4839878;
     name = "polyfloyd";
@@ -24698,6 +24823,12 @@
     githubId = 315234;
     name = "Serge Bazanski";
   };
+  qacow37 = {
+    name = "qacow37";
+    email = "daily.cow37@proton.me";
+    github = "qacow37";
+    githubId = 147836833;
+  };
   qaidvoid = {
     email = "contact@qaidvoid.dev";
     github = "qaidvoid";
@@ -25104,6 +25235,11 @@
     github = "Ramblurr";
     githubId = 14830;
     keys = [ { fingerprint = "978C 4D08 058B A26E B97C  B518 2078 2DBC ACFA ACDA"; } ];
+  };
+  ramdoys = {
+    name = "ramdoys";
+    github = "ramdoys";
+    githubId = 110587216;
   };
   ramkromberg = {
     email = "ramkromberg@mail.com";
@@ -26199,6 +26335,12 @@
     github = "royneary";
     githubId = 1942810;
     name = "Christian Ulrich";
+  };
+  rozodru = {
+    email = "rozodru@andmc.ca";
+    github = "rozoandmc";
+    githubId = 223504707;
+    name = "Andrew McManus";
   };
   rpearce = {
     email = "me@robertwpearce.com";
@@ -27791,6 +27933,12 @@
     github = "shr3yas-k";
     githubId = 71091209;
   };
+  Shrub24 = {
+    name = "Saurabh";
+    email = "jhanjeesaurabh@gmail.com";
+    github = "Shrub24";
+    githubId = 20262061;
+  };
   shunueda = {
     name = "Shun Ueda";
     github = "shunueda";
@@ -27949,6 +28097,11 @@
     email = "loic.martel@protonmail.com";
     github = "Simarra";
     githubId = 14372987;
+  };
+  simon-andrews = {
+    name = "Simon Andrews";
+    github = "simon-andrews";
+    githubId = 4085067;
   };
   simonchatts = {
     email = "code@chatts.net";
@@ -28426,6 +28579,12 @@
     github = "Soliprem";
     githubId = 73885403;
     keys = [ { fingerprint = "F779 4E05 D8BB A608 73D0  1312 4FD6 B0D5 1C9A B6BD"; } ];
+  };
+  solomonv = {
+    name = "Solomon Victorino";
+    github = "sgvictorino";
+    githubId = 9170316;
+    matrix = "@solomon:pub.solar";
   };
   solson = {
     email = "scott@solson.me";
@@ -29314,6 +29473,11 @@
     github = "sedbytes";
     githubId = 52673095;
     name = "Syed Ahkam";
+  };
+  syhner = {
+    name = "syhner";
+    github = "syhner";
+    githubId = 71605633;
   };
   sylonin = {
     email = "syl@sperg.net";
@@ -30251,6 +30415,11 @@
     github = "thohlt";
     githubId = 123883702;
   };
+  ThinkChaos = {
+    name = "ThinkChaos";
+    github = "ThinkChaos";
+    githubId = 4761135;
+  };
   thled = {
     name = "Thomas Le Duc";
     email = "dev@tleduc.de";
@@ -30268,6 +30437,12 @@
     github = "tholoo";
     githubId = 42005990;
     name = "Ali Mohammadzadeh";
+  };
+  thomas-zahner = {
+    email = "thomas.zahner@protonmail.ch";
+    github = "thomas-zahner";
+    githubId = 26435820;
+    name = "Thomas Zahner";
   };
   thomasdesr = {
     email = "git@hive.pw";
@@ -30555,6 +30730,11 @@
     github = "tmarkovski";
     githubId = 1280118;
     name = "Tomislav Markovski";
+  };
+  TMLoew = {
+    github = "TMLoew";
+    githubId = 46111712;
+    name = "Tristan Löw";
   };
   tmountain = {
     email = "tinymountain@gmail.com";
@@ -31236,6 +31416,13 @@
     email = "uartman@mail.ru";
     github = "UARTman";
     githubId = 21099202;
+  };
+  udf = {
+    email = "tabhooked+nix@gmail.com";
+    github = "udf";
+    githubId = 13610073;
+    name = "Samara";
+    keys = [ { fingerprint = "13BF 4F4E A8B3 885E 16EE  FE8F E94E 4702 E3C6 D729"; } ];
   };
   udono = {
     email = "udono@virtual-things.biz";
@@ -33147,6 +33334,11 @@
     github = "yash-garg";
     githubId = 33605526;
     name = "Yash Garg";
+  };
+  yasunori0418 = {
+    github = "yasunori0418";
+    githubId = 74786563;
+    name = "yasunori0418";
   };
   yavko = {
     name = "Yavor Kolev";

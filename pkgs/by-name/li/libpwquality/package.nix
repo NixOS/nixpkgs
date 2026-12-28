@@ -10,12 +10,13 @@
   pam,
   enablePython ? false,
   python3,
+  testers,
 }:
 
 # python binding generates a shared library which are unavailable with musl build
 assert enablePython -> !stdenv.hostPlatform.isStatic;
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "libpwquality";
   version = "1.4.5";
 
@@ -30,8 +31,8 @@ stdenv.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "libpwquality";
     repo = "libpwquality";
-    rev = "${pname}-${version}";
-    sha256 = "sha256-YjvHzd4iEBvg+qHOVJ7/y9HqyeT+QDalNE/jdNM9BNs=";
+    tag = "libpwquality-${finalAttrs.version}";
+    hash = "sha256-YjvHzd4iEBvg+qHOVJ7/y9HqyeT+QDalNE/jdNM9BNs=";
   };
 
   patches =
@@ -72,16 +73,22 @@ stdenv.mkDerivation rec {
   ++ lib.optionals enablePython [ (python3.withPackages (ps: with ps; [ setuptools ])) ];
   buildInputs = [ cracklib ] ++ lib.optionals enablePAM [ pam ];
 
+  strictDeps = true;
+
   configureFlags =
     if enablePython then
       [
         "--enable-python-bindings=yes"
-        "--with-pythonsitedir=\"${python3.sitePackages}\""
+        "--with-pythonsitedir=${python3.sitePackages}"
       ]
     else
       # change to `--enable-python-bindings=no` in the future
       # leave for now to avoid rebuilds on !enablePython before 24.11 fully lands
       [ "--disable-python-bindings" ];
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/libpwquality/libpwquality";
@@ -105,5 +112,6 @@ stdenv.mkDerivation rec {
       ];
     maintainers = with lib.maintainers; [ jk ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "pwquality" ];
   };
-}
+})

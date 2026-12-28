@@ -57,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
     # fixes: can't build x86_64-w64-mingw32 shared library unless -no-undefined is specified
     ++ lib.optionals stdenv.hostPlatform.isPE [ "LDFLAGS+=-no-undefined" ]
 
+    # OpenBSD needs explicit libc linkage with -z defs. Libtool strips a bare -lc.
+    ++ lib.optionals (stdenv.hostPlatform.isOpenBSD && !stdenv.hostPlatform.isStatic) [
+      "libcrypt_la_LIBADD=-Wl,-lc"
+    ]
+
     # lld 17 sets `--no-undefined-version` by default and `libxcrypt`'s
     # version script unconditionally lists legacy compatibility symbols, even
     # when not exported: https://github.com/besser82/libxcrypt/issues/181

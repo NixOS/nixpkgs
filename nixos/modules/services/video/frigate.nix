@@ -35,7 +35,7 @@ let
   configFileChecked =
     pkgs.runCommand "frigate-config"
       {
-        preferLocalBuilds = true;
+        preferLocalBuild = true;
       }
       ''
         function error() {
@@ -132,6 +132,7 @@ let
     client_body_buffer_size 128k;
     proxy_next_upstream error timeout invalid_header http_500 http_502 http_503; ## Timeout if the real server is dead.
     proxy_redirect  http://  $scheme://;
+    proxy_http_version 1.1;
     proxy_cache_bypass $cookie_session;
     proxy_no_cache $cookie_session;
     proxy_buffers 64 256k;
@@ -297,6 +298,11 @@ in
   config = mkIf cfg.enable {
     services.nginx = {
       enable = true;
+      checkConfig.skips = [
+        # all headers are redefined in full, no option to define inherit
+        # behavior for proxy_set_header exists
+        "proxy_set_header_redefinition"
+      ];
       additionalModules = with pkgs.nginxModules; [
         develkit
         rtmp
@@ -467,7 +473,7 @@ in
             '';
           };
           "/ws" = {
-            proxyPass = "http://frigate-mqtt-ws/";
+            proxyPass = "http://frigate-mqtt-ws";
             recommendedProxySettings = true;
             extraConfig =
               nginxAuthRequest
@@ -477,7 +483,7 @@ in
                 proxy_set_header Connection $frigate_forward_connection;
               '';
           };
-          "/live/jsmpeg" = {
+          "/live/jsmpeg/" = {
             proxyPass = "http://frigate-jsmpeg/";
             recommendedProxySettings = true;
             extraConfig =
@@ -584,6 +590,7 @@ in
                     ${nginxAuthRequest}
                     proxy_pass http://frigate-api/vod/;
                     proxy_cache off;
+                    add_header_inherit off;
                     add_header Cache-Control "no-store";
                     ${nginxProxySettings}
                 }
@@ -616,6 +623,7 @@ in
                     ${nginxAuthRequest}
                     access_log off;
                     rewrite ^/api(/.*)$ $1 break;
+                    add_header_inherit off;
                     add_header Cache-Control "no-store";
                     proxy_pass http://frigate-api;
                     ${nginxProxySettings}
@@ -625,6 +633,7 @@ in
                     ${nginxAuthRequest}
                     access_log off;
                     rewrite ^/api(/.*)$ $1 break;
+                    add_header_inherit off;
                     add_header Cache-Control "no-store";
                     proxy_pass http://frigate-api;
                     ${nginxProxySettings}

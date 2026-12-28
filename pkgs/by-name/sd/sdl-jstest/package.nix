@@ -6,36 +6,35 @@
   pkg-config,
   SDL2,
   ncurses,
-  docbook_xsl,
-  git,
+  sdl3,
   nix-update-script,
 }:
 
 stdenv.mkDerivation {
   pname = "sdl-jstest";
-  version = "0.2.2-unstable-2026-07-03";
+  version = "0.2.2-unstable-2026-11-20";
 
   src = fetchFromGitHub {
     owner = "Grumbel";
     repo = "sdl-jstest";
-    rev = "b8eae565aefa8f1723eb0a64be94de309525d204";
-    hash = "sha256-kS1FcoRUInVkksI2SKQ5oCnEYSZzpf3X+db1KmRzJwI=";
-    fetchSubmodules = true;
+    rev = "3f4933865fb0e01c789bc78d3b42eb8626790294";
+    hash = "sha256-w1tVEVna0NA+z77fUlrF7sB8HUrOncYbnynURP7OYUo=";
   };
 
   buildInputs = [
     SDL2
     ncurses
+    sdl3
   ];
 
   nativeBuildInputs = [
     cmake
     pkg-config
-    docbook_xsl
-    git
   ];
 
   cmakeFlags = [ (lib.cmakeBool "BUILD_SDL_JSTEST" false) ];
+
+  doCheck = true;
 
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--version=branch" ];
@@ -45,7 +44,7 @@ stdenv.mkDerivation {
     homepage = "https://github.com/Grumbel/sdl-jstest";
     description = "Simple SDL joystick test application for the console";
     license = lib.licenses.gpl3Plus;
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     maintainers = with lib.maintainers; [
       yuannan
     ];

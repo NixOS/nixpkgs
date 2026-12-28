@@ -33,25 +33,27 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dbt-common";
-  version = "1.39.0-unstable-2026-08-11";
+  version = "1.39.0-unstable-2026-12-18";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dbt-labs";
     repo = "dbt-common";
-    rev = "8d30480347d1539d207c54cfe2413e8ef8884d9c"; # They don't tag releases
-    hash = "sha256-avlng40osJQM5CH5Wp2x8gw0nj2Oab1VucD8ve7Mx+U=";
+    rev = "b0c9812f55dedab47a566745978268afd7ee92f4"; # They don't tag releases
+    hash = "sha256-0hbIulrDI0AoHxxz8t7bDrnGvgml1Yes6VUbqlIe4fc=";
   };
 
   build-system = [ hatchling ];
 
   pythonRelaxDeps = [
     "agate"
+    "deepdiff"
     # 0.6.x -> 0.7.2 doesn't seem too risky at a glance
     # https://pypi.org/project/isodate/0.7.2/
     "isodate"
     "pathspec"
     "protobuf"
+    "python-dateutil"
   ];
 
   dependencies = [

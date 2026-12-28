@@ -74,4 +74,24 @@ buildEnv (finalAttrs: {
 
     withPackages = f': recurse (ps: installedExtensions ++ f' ps);
   };
+
+  meta = {
+    inherit (postgresql.meta) platforms homepage;
+    maintainers = postgresql.meta.nonTeamMaintainers;
+    description = "${postgresql.meta.description} (with the following extensions: ${
+      lib.join ", " (map (p: if p == postgresql.jit then "JIT" else p.meta.name) installedExtensions)
+    })";
+    license = lib.licenses.AND (
+      lib.unique (
+        [
+          # Postgres, since this requires Postgres + extensions.
+          postgresql.meta.license
+        ]
+        ++ map (p: p.meta.license) installedExtensions
+      )
+    );
+  }
+  // lib.optionalAttrs (postgresql.meta ? teams) {
+    inherit (postgresql.meta) teams;
+  };
 })

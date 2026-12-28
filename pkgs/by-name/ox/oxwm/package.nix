@@ -7,7 +7,6 @@
   libx11,
   libxft,
   libxinerama,
-  lua5_4,
   freetype,
   fontconfig,
   versionCheckHook,
@@ -46,7 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     libxft
     libxinerama
-    lua5_4
     freetype
     fontconfig
   ];

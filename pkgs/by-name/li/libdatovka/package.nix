@@ -5,13 +5,12 @@
   pkg-config,
   fetchurl,
   expat,
-  gpgme,
-  libgcrypt,
+  openssl,
   libxml2,
   libxslt,
-  gnutls,
   curl,
-  docbook_xsl,
+  docbook-xsl-nons,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -20,31 +19,35 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://gitlab.nic.cz/datovka/libdatovka/-/archive/v${finalAttrs.version}/libdatovka-v${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-pct+COy7ibyNtwB8l/vDnEHBUEihlo5OaoXWXVRJBrQ=";
+    hash = "sha256-pct+COy7ibyNtwB8l/vDnEHBUEihlo5OaoXWXVRJBrQ=";
   };
 
-  patches = [
-    ./libdatovka-deprecated-fn-curl.patch
-  ];
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
 
   configureFlags = [
-    "--with-docbook-xsl-stylesheets=${docbook_xsl}/xml/xsl/docbook"
+    "--with-docbook-xsl-stylesheets=${docbook-xsl-nons}/xml/xsl/docbook"
+    "--enable-openssl-backend"
   ];
 
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
+    curl # for curl-config
+    libxml2 # for xml2-config
+    libxslt # for xsltproc
   ];
   buildInputs = [
     expat
-    gpgme
-    libgcrypt
+    openssl
     libxml2
-    libxslt
-    gnutls
     curl
-    docbook_xsl
+    docbook-xsl-nons
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
   meta = {
     description = "Client library for accessing SOAP services of Czech government-provided Databox information system";
@@ -52,5 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = [ lib.maintainers.ovlach ];
     platforms = lib.platforms.linux;
+    pkgConfigModules = [ "libdatovka" ];
   };
 })

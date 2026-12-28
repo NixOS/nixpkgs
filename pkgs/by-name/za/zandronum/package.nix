@@ -85,7 +85,6 @@ stdenv.mkDerivation (finalAttrs: {
   + lib.optionalString (!serverOnly) ''
     sed -i \
       -e "s@/usr/share/sounds/sf2/@${soundfont-fluid}/share/soundfonts/@g" \
-      -e "s@FluidR3_GM.sf2@FluidR3_GM2-2.sf2@g" \
       src/sound/music_fluidsynth_mididevice.cpp
   '';
 

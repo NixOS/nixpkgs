@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "soapyremote";
-  version = "0.5.4";
+  version = "0.5.5";
 
   src = fetchFromGitHub {
     owner = "pothosware";
     repo = "SoapyRemote";
     tag = "soapy-remote-${finalAttrs.version}";
-    hash = "sha256-ZXNxXqQeVkq2UMyk5Icy4K1LXxNvr7q+21203Q5K7sA=";
+    hash = "sha256-wsMHIjkrKq+1UmkLwraCZdh80Os12RcjAr9yaZ2Efcw=";
   };
 
   strictDeps = true;

@@ -14,14 +14,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "immich-model";
-  version = "0-unstable-2026-10-20";
+  version = "0-unstable-2026-11-10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "immich-app";
     repo = "ml-models";
-    rev = "a1eeff2c2118d76067efecf4cc4630998eac519a";
-    hash = "sha256-q6J+QxyqQACkjoqEQk4YoKR0eP8vSzkihu5R+5oTXE0=";
+    rev = "0de5234e6cc35ebc24edf6251e151df784559cb9";
+    hash = "sha256-uTMvd6ST0pC2IRWGv/GB/c6bYlklrCEIGLyRcc4aR60=";
   };
 
   pythonRelaxDeps = [

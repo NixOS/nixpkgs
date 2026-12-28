@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  stdenv,
   makeScopeWithSplicing',
   generateSplicesForMkScope,
   aws-sdk-cpp,
@@ -40,6 +39,12 @@ let
     hash = "sha256-V6Q9XFsdla/OPwGPvAkb8mBisdfQbkaNKqpCfL3Tk4U=";
   };
 
+  lixFunctional2Pytest92Patch = fetchpatch {
+    name = "lix-f2-fix-pytest-92.patch";
+    url = "https://git.lix.systems/lix-project/lix/commit/da597de8a20eb4f6d0030e5e3e6d684a251e4aaf.patch";
+    hash = "sha256-FAt83q8aQ7N5sO0BcvvwH9iKiJ8VlS/kzH0Nbd/rt6Y=";
+  };
+
   makeLixScope =
     {
       attrName,
@@ -47,10 +52,6 @@ let
       # Starting with 2.93, `nix-eval-jobs` lives in the `lix` repository.
       nix-eval-jobs-args ? { inherit (lix-args) version src; },
     }:
-    let
-      # GCC 13.2 is known to miscompile Lix coroutines (introduced in 2.92).
-      lixStdenv = if lib.versionAtLeast lix-args.version "2.92" then clangStdenv else stdenv;
-    in
     makeScopeWithSplicing' {
       otherSplices = generateSplicesForMkScope [
         "lixPackageSets"
@@ -96,7 +97,10 @@ let
           # dependencies, and that uses the new scope's `self.callPackage` so
           # that `nix-eval-jobs` can be built against the correct `lix` version.
           lix = self.callPackage (callPackage ./common-lix.nix lix-args) {
-            stdenv = lixStdenv;
+            # gcc miscompiles coroutines at least until 13.2, possibly longer
+            # do not remove this unless you are sure you (or your users) will not report
+            # bugs to Lix upstream about GCC miscompilations.
+            stdenv = clangStdenv;
           };
 
           nixos-anywhere = nixos-anywhere.override {
@@ -128,7 +132,7 @@ let
           };
 
           nix-eval-jobs = self.callPackage (callPackage ./common-nix-eval-jobs.nix nix-eval-jobs-args) {
-            stdenv = lixStdenv;
+            stdenv = clangStdenv;
           };
 
           nix-fast-build = nix-fast-build.override {
@@ -185,6 +189,12 @@ lib.makeExtensible (
         patches = [
           ./lix-rs-tests-whole-archive.patch
           ./darwin-libcxx-nodiscard.patch
+          lixFunctional2Pytest92Patch
+
+          # this patch is not fetched and split into f1 and f2 parts
+          # because 2.95 does not have the f2 test
+          ./lix-f1-subjectaltname.patch
+          ./lix-f2-subjectaltname.patch
         ];
       };
     };
@@ -196,6 +206,9 @@ lib.makeExtensible (
         patches = [
           lixFunctional2TimeoutPatch
           ./darwin-libcxx-nodiscard.patch
+          lixFunctional2Pytest92Patch
+
+          ./lix-f1-subjectaltname.patch
         ];
       };
     };
@@ -207,11 +220,15 @@ lib.makeExtensible (
         patches = [
           ./lix-rs-tests-whole-archive.patch
           ./darwin-libcxx-nodiscard.patch
+          lixFunctional2Pytest92Patch
+
+          ./lix-f1-subjectaltname.patch
+          ./lix-f2-subjectaltname.patch
         ];
       };
     };
 
-    latest = self.lix_2_95;
+    latest = self.lix_2_96;
 
     stable = self.lix_2_95;
 

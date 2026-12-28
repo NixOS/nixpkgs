@@ -61,7 +61,9 @@ let
         cp -rd ${gcc-unwrapped}/libexec/* $out/libexec/
         cp -frd ${gcc-unwrapped.lib}/bin/* $out/bin/
         cp -rd ${gcc-unwrapped.lib}/lib/* $out/lib/
-        cp -d "${gitMinimal}"/bin/* "$out"/bin/
+        cp -d "${gitMinimal}"/bin/*.{exe,dll} "$out"/bin/
+        # Git's original exec path is stripped by nuke-refs.
+        cp -d "${gitMinimal}"/libexec/git-core/git-remote-http{,s}.exe "$out"/bin/
         cp -d "${gnugrep}"/bin/* "$out"/bin/
         cp -d "${gnumake}"/bin/* "$out"/bin/
         cp -d "${gnused}"/bin/* "$out"/bin/

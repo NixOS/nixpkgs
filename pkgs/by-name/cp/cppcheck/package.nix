@@ -5,12 +5,15 @@
 
   # nativeBuildInputs
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   installShellFiles,
   libxslt,
   pkg-config,
   python3,
   which,
+
+  # buildInputs
+  pcre2,
 
   versionCheckHook,
   gitUpdater,
@@ -18,7 +21,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cppcheck";
-  version = "2.22.0";
+  version = "2.23.0";
 
   outputs = [
     "out"
@@ -29,12 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "cppcheck-opensource";
     repo = "cppcheck";
     tag = finalAttrs.version;
-    hash = "sha256-HbrNBDxo3/b4h6BeBD9gohI4PB4xeosy9Y0Y3uB4J2g=";
+    hash = "sha256-vtOMnEoigpxzDjoUyYrla9hpLdCpbZuMfVObm969O9g=";
   };
 
   nativeBuildInputs = [
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     installShellFiles
     libxslt
     pkg-config
@@ -43,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    pcre2
     (python3.withPackages (ps: [ ps.pygments ]))
   ];
 
@@ -50,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     "PREFIX=$(out)"
     "MATCHCOMPILER=yes"
     "FILESDIR=$(out)/share/cppcheck"
-    "HAVE_RULES=" # Requires pcre1. See https://github.com/cppcheck-opensource/cppcheck/pull/8382
+    "HAVE_RULES=yes"
   ];
 
   enableParallelBuilding = true;
@@ -60,12 +64,17 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
   doInstallCheck = true;
 
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail 'PCRE_CONFIG = $(shell which pcre2-config)' 'PCRE_CONFIG = $(PKG_CONFIG) libpcre2-8' \
+      --replace-fail '$(shell $(PCRE_CONFIG) --libs8)' '$(shell $(PCRE_CONFIG) --libs libpcre2-8)'
+  ''
   # Expected:
   # Internal Error. MathLib::toDoubleNumber: conversion failed: 1invalid
   #
   # Actual:
   # Internal Error. MathLib::toDoubleNumber: input was not completely consumed: 1invalid
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace test/testmathlib.cpp \
       --replace-fail \
         'ASSERT_THROW_INTERNAL_EQUALS(MathLib::toDoubleNumber("1invalid"), INTERNAL, "Internal Error. MathLib::toDoubleNumber: conversion failed: 1invalid");' \
@@ -76,7 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postBuild = ''
-    make DB2MAN=${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl man
+    make DB2MAN=${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl man
   '';
 
   postInstall = ''

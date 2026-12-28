@@ -4,7 +4,7 @@
   python3,
   asciidoc,
   cacert,
-  docbook_xsl,
+  docbook-xsl-nons,
   installShellFiles,
   libxml2,
   libxslt,
@@ -36,7 +36,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   nativeBuildInputs = [
     asciidoc
-    docbook_xsl
+    docbook-xsl-nons
     installShellFiles
     libxml2
     libxslt

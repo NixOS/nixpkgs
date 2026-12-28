@@ -5,6 +5,7 @@
   cmake,
   speexdsp,
   pkg-config,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,8 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "jiixyj";
     repo = "libebur128";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-UKO2k+kKH/dwt2xfaYMrH/GXjEkIrnxh1kGG/3P5d3Y=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-UKO2k+kKH/dwt2xfaYMrH/GXjEkIrnxh1kGG/3P5d3Y=";
   };
 
   nativeBuildInputs = [
@@ -24,10 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
   ];
   buildInputs = [ speexdsp ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   # https://github.com/jiixyj/libebur128/issues/121
   postPatch = ''
     substituteInPlace ebur128/libebur128.pc.cmake \
-      --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
+      --replace-fail '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@
   ''
   # Fix the build with CMake 4.
   #
@@ -44,11 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
   meta = {
     description = "Implementation of the EBU R128 loudness standard";
     homepage = "https://github.com/jiixyj/libebur128";
     license = lib.licenses.mit;
     maintainers = [ ];
+    pkgConfigModules = [ "libebur128" ];
     platforms = lib.platforms.unix;
   };
 })

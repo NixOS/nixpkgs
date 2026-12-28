@@ -6,19 +6,22 @@
 }:
 mkLibretroCore {
   core = "yabause";
-  version = "0-unstable-2026-05-30";
+  version = "0-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "yabause";
-    rev = "8926b0c6c347f8c5c755911ddb0ac695420ffbf8";
-    hash = "sha256-6MTUq1p3PWNwPqFmLu21BVOrHBl1koEQ98d9+B8qYq8=";
+    rev = "80f30ebb54f5799b5eab577cef4fffb94c9f5ece";
+    hash = "sha256-4icu90kh23O2RpeY3+KC0b0nYx+doD+fv4qP1hLsa58=";
   };
 
   makefile = "Makefile";
   # Disable SSE for non-x86. DYNAREC doesn't build on aarch64.
   makeFlags = lib.optional (!stdenv.hostPlatform.isx86) "HAVE_SSE=0";
   preBuild = "cd yabause/src/libretro";
+
+  # The bundled zlib defines fdopen to NULL on darwin
+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
 
   meta = {
     description = "Port of Yabause to libretro";

@@ -378,7 +378,7 @@ builtins.intersectAttrs super {
       pkgs.buildPackages.libxslt
     ];
     postBuild = ''
-      xsl=${pkgs.buildPackages.docbook_xsl}/share/xml/docbook-xsl
+      xsl=${pkgs.buildPackages.docbook-xsl-nons}/share/xml/docbook-xsl
       make -C doc man XSLTPROC_MAN_STYLESHEET=$xsl/manpages/profile-docbook.xsl
     '';
     postInstall = ''

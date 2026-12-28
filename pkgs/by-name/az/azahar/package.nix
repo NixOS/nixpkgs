@@ -62,7 +62,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "azahar";
-  version = "2127.1";
+  version = "2127.1.1";
 
   src = fetchFromGitHub {
     owner = "azahar-emu";
@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
       echo "${finalAttrs.version}" > "$out/GIT-TAG"
       git -C "$out" rev-parse HEAD > "$out/GIT-COMMIT"
     '';
-    hash = "sha256-et6TElQwa1ZJpEOc+NYsiCMcYLohmzwxicF5EJM+TUo=";
+    hash = "sha256-2oxicrbaGOvJ7nANP8E0dn36iBvufzPByhxL8yKRgvg=";
   };
 
   patches = [ ./quartzcore.patch ];

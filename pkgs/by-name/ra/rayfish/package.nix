@@ -9,15 +9,15 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rayfish";
-  version = "0.5.21";
+  version = "0.5.23";
 
   src = fetchFromGitHub {
     owner = "rayfish";
     repo = "rayfish";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1RjZV8+xTAJQtzdULvx5mD6EwfBgtv/q4beWVVQVfjY=";
+    hash = "sha256-3/Uzwhvv2gHMepiWRY4cilvOj02d+XDkfUvSutCCaT0=";
   };
-  cargoHash = "sha256-Vj1ofUVQCPtBFnEGCdU696ASDv7eZihEuvQdEJ9aMD4=";
+  cargoHash = "sha256-cp0x/byiBrcXvIabZ86Ufa+LThkSLJtSQ0Fk5r62qkA=";
 
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;

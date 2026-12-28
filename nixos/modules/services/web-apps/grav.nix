@@ -217,7 +217,7 @@ in
             };
 
             # deny access to specific files in the root folder
-            "~ /(LICENSE\\.txt|composer\\.lock|composer\\.json|nginx\\.conf|web\\.config|htaccess\\.txt|\\.htaccess)" =
+            "~ ^/(LICENSE\\.txt|composer\\.lock|composer\\.json|nginx\\.conf|web\\.config|htaccess\\.txt|\\.htaccess)" =
               {
                 priority = 300;
                 extraConfig = ''
@@ -226,7 +226,7 @@ in
               };
 
             # deny all files and folder beginning with a dot (hidden files & folders)
-            "~ (^|/)\\." = {
+            "~ ^/?\\." = {
               priority = 300;
               extraConfig = ''
                 return 403;
@@ -286,36 +286,41 @@ in
           servedRoot
           systemSettingsYaml
         ];
-
         serviceConfig = {
-          ExecStartPre = pkgs.writeShellScript "grav-pre-start" ''
-            function setPermits() {
-              chmod -R o-rx "$1"
-              chown -R grav:grav "$1"
-            }
+          ExecStartPre =
+            let
+              # This pre-start script makes sure that the runtime directories
+              # expected by Grav are created and set up with the correct
+              # ownership and permissions.
+              #
+              # We run it with the "+" prefix to indicate that it should run
+              # with full privileges.
+              script = pkgs.writeShellScript "grav-pre-start" ''
+                function setPermits() {
+                  chmod -R o-rx "$1"
+                  chown -R grav:grav "$1"
+                }
 
-            tmpDir=/var/tmp/grav
-            dataDir=/var/lib/grav
+                dataDir=/var/lib/grav
 
-            mkdir $tmpDir
-            setPermits $tmpDir
+                for path in config/site.yaml pages plugins themes; do
+                  fullPath="$dataDir/user/$path"
+                  if [[ ! -e $fullPath ]]; then
+                    cp --reflink=auto --no-preserve=mode -r \
+                      ${cfg.package}/user/$path $fullPath
+                  fi
+                  setPermits $fullPath
+                done
 
-            for path in config/site.yaml pages plugins themes; do
-              fullPath="$dataDir/user/$path"
-              if [[ ! -e $fullPath ]]; then
-                cp --reflink=auto --no-preserve=mode -r \
-                  ${cfg.package}/user/$path $fullPath
-              fi
-              setPermits $fullPath
-            done
-
-            systemConfigDir=$dataDir/system/config
-            if [[ ! -e $systemConfigDir/system.yaml ]]; then
-              cp --reflink=auto --no-preserve=mode -r \
-                ${cfg.package}/system/config/* $systemConfigDir/
-            fi
-            setPermits $systemConfigDir
-          '';
+                systemConfigDir=$dataDir/system/config
+                if [[ ! -e $systemConfigDir/system.yaml ]]; then
+                  cp --reflink=auto --no-preserve=mode -r \
+                    ${cfg.package}/system/config/* $systemConfigDir/
+                fi
+                setPermits $systemConfigDir
+              '';
+            in
+            "+${script}";
         };
       };
     };

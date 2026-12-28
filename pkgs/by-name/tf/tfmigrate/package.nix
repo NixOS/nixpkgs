@@ -20,13 +20,15 @@ buildGoModule (finalAttrs: {
   vendorHash = "sha256-TqZi5NZ+4eSzq98/ZM4Gab7Sud7bz1DNHrp5nGaGHDE=";
 
   checkFlags = [
-    "-skip TestExecutorDir" # assumes /usr/bin to be present
+    "-skip=TestExecutorDir" # assumes /usr/bin to be present
   ];
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Terraform / OpenTofu state migration tool for GitOps ";

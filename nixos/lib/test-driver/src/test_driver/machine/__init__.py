@@ -1302,30 +1302,6 @@ class QemuMachine(BaseMachine):
 
         return (rc, output.decode(errors="replace"))
 
-    @warnings.deprecated("Use the SSH backdoor instead")
-    def shell_interact(self, address: str | None = None) -> None:
-        """
-        Allows you to directly interact with the guest shell. This should
-        only be used during test development, not in production tests.
-        Killing the interactive session with `Ctrl-d` or `Ctrl-c` also ends
-        the guest session.
-        """
-        self.connect()
-
-        if address is None:
-            address = "READLINE,prompt=$ "
-            self.log("Terminal is ready (there is no initial prompt):")
-
-        assert self.shell
-        try:
-            subprocess.run(
-                ["socat", address, f"FD:{self.shell.fileno()}"],
-                pass_fds=[self.shell.fileno()],
-            )
-            # allow users to cancel this command without breaking the test
-        except KeyboardInterrupt:
-            pass
-
     def console_interact(self) -> None:
         """
         Allows you to directly interact with QEMU's stdin, by forwarding
@@ -2169,6 +2145,8 @@ class NspawnMachine(BaseMachine):
         self.machine_sock = socket.socket(family=socket.AF_UNIX, type=socket.SOCK_DGRAM)
         self.machine_sock.bind(str(self.machine_sock_path))
 
+        self._reset_notify_state()
+
         self.process = subprocess.Popen(
             [self.start_command],
             cwd=self.state_dir,
@@ -2200,6 +2178,14 @@ class NspawnMachine(BaseMachine):
             else:
                 self.log("no graphical host display available; VNC viewer disabled")
 
+    def _reset_notify_state(self) -> None:
+        """Clear the state of the previous PID 1: the ready flag, the leader PID
+        and the cached `get_systemd_process`."""
+        with self._notify_lock:
+            self._notify_ready = False
+            self._notify_leader_pid = None
+        self.__dict__.pop("get_systemd_process", None)
+
     def _stop_vnc(self) -> None:
         if self.vnc is not None:
             self.vnc.stop()
@@ -2228,6 +2214,7 @@ class NspawnMachine(BaseMachine):
             )
             self.process = None
             self._stop_vnc()
+            self._reset_notify_state()
 
 
 class MachineDeprecationWrapper:

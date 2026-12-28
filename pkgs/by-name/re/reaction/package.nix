@@ -52,11 +52,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postInstall = ''
-    installManPage $releaseDir/reaction*.1
+    installManPage $releaseDir/build/reaction*.1
     installShellCompletion --cmd reaction \
-      --bash $releaseDir/reaction.bash \
-      --fish $releaseDir/reaction.fish \
-      --zsh $releaseDir/_reaction
+      --bash $releaseDir/build/reaction.bash \
+      --fish $releaseDir/build/reaction.fish \
+      --zsh $releaseDir/build/_reaction
     mkdir -p $out/share/examples
     install -Dm444 config/example* config/README.md $out/share/examples
   '';

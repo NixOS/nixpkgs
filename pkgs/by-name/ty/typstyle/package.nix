@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "typstyle";
-  version = "0.15.3";
+  version = "0.15.4";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "typstyle-rs";
     repo = "typstyle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YkE0fUxZclLM0Nd2hA2mwWfQo/cBvV9IMH7BF6BmEz8=";
+    hash = "sha256-UulZHa/LZ/SMku1lYJU5ri+yV7GrARaa7z0D1Avpjzg=";
   };
 
-  cargoHash = "sha256-UOy+BMJ9h7+rK5Lsaoh3wItXdR4TJZ6baNDXX98vAQ4=";
+  cargoHash = "sha256-DH5XDIvWtW3YzEaqUSswS1W+qmK/IxTYdcSE3EPM5jc=";
 
   # Disabling tests requiring network access
   checkFlags = [

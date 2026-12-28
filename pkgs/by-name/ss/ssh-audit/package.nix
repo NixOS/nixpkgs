@@ -8,7 +8,7 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ssh-audit";
-  version = "3.9.0";
+  version = "4.0.0";
   pyproject = true;
 
   outputs = [
@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "jtesta";
     repo = "ssh-audit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JWhKtQk9jLumblM3eKchPtlqeGgM+/NW7jZ7+dq6w3Y=";
+    hash = "sha256-d0T1bDknDpOYx/1jPjGPaoQIaEigFHeIQgG/QM/sNp0=";
   };
 
   build-system = with python3Packages; [ setuptools ];
@@ -44,6 +44,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [
+      l0b0
       tv
       SuperSandro2000
     ];

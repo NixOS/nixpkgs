@@ -9,20 +9,20 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "go-hass-agent";
-  version = "14.19.0";
+  version = "14.19.1";
 
   src = fetchFromGitHub {
     owner = "joshuar";
     repo = "go-hass-agent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ApaNeScISB3qVUZ7aDAjL/ufNvm7VhB/NhdmPBB3cS0=";
+    hash = "sha256-P9GBeVkxEmZmF0V38zAry/jytUGOI67GIdzGCApR6zc=";
   };
 
-  vendorHash = "sha256-+JCAolvTS/gkHZg9x1aLg6x9b6NJoXT/FY9V96ojFq8=";
+  vendorHash = "sha256-pFpOQP9lIVtAQzcQFRJxQkT+f8EEROa1I/+/TYBjNxw=";
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-PZt7yIqAN/5UkKwZhAD4ZXaZvAbA6aeBsoacCzsJpeE=";
+    hash = "sha256-hTA8YeUWJwUFX5E5lpk8GaQVsCmpOSGOErZAmQRB8ic=";
   };
 
   overrideModAttrs = oldAttrs: {

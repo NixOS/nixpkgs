@@ -23,13 +23,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "papra";
-  version = "26.7.1";
+  version = "26.8.0";
 
   src = fetchFromGitHub {
     owner = "papra-hq";
     repo = "papra";
     tag = "@papra/app@${finalAttrs.version}";
-    hash = "sha256-LiGEo+aANVJdBnGDuU/2Iir8gSTYHcbCqAHPMnKvg8E=";
+    hash = "sha256-3hqYR0NuC8LK79+a73LvEZX8UU0IVqpOu2E/dubzkEM=";
   };
 
   pnpmWorkspaces = [
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm;
     fetcherVersion = 4;
-    hash = "sha256-iZIZFRjzeLUSKneyGwX++IUDgIZ079JgNo74RcHh/4E=";
+    hash = "sha256-WP15wPkmUI1CL6dp2FAfrGUNTLpQqnCI9ib507fWU0s=";
   };
 
   nativeBuildInputs = [

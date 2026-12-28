@@ -31,25 +31,25 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "oxlint";
-  version = "1.97.0";
+  version = "1.99.0";
 
   src = fetchFromGitHub {
     owner = "oxc-project";
     repo = "oxc";
     tag = "oxlint_v${finalAttrs.version}";
-    hash = "sha256-LzAIBmEPovwPF8JnzxyYUab2nP3YJJAsePURPc3zCNM=";
+    hash = "sha256-CKGoZ0+OMI5+dltBVCHjM0ZRZWJxNaGpVJ58+oJmvUg=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-tpX4xVQxfBiTPky04fJmazxOXYPoMYpFL88nfRVcW14=";
+    hash = "sha256-Wi5GJqMxDBMtn1WBNOiOVwi4aTGJpZiiKQZzhk3vG9w=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-Cd94avg5jKT5hxYD0S1pEbBS35w5FfLkjCO5EcDGh+8=";
+    hash = "sha256-BGAaxgTS1Z8tt5zuyEfme3SApt3u45GaK9jP5xbtqz0=";
   };
 
   dontUseCmakeConfigure = true;

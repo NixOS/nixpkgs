@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "opnborg";
-  version = "0.1.250";
+  version = "0.1.256";
 
   src = fetchFromGitHub {
     owner = "paepckehh";
     repo = "opnborg";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RGiB7TCyydR67OTBml1u9Zhji+Arfq6DyBKtkStXPpM=";
+    hash = "sha256-ucJsO9P44xuBFu8LUI+nZy30wUqWt5uthUqXpjPlM/E=";
   };
 
-  vendorHash = "sha256-/L2gILqnf6U2Jnn9fq8fhmlvUCYj412zh8yIuADMB6I=";
+  vendorHash = "sha256-Mkjel+vEljKk3axE4zgHBCs7Ny729auuNaWLohibxpI=";
 
   ldflags = [
     "-s"

@@ -13,13 +13,13 @@
 }:
 
 let
-  version = "9.4.0";
+  version = "9.5.0";
 
   src = fetchFromGitHub {
     owner = "theotherp";
     repo = "nzbhydra2";
     tag = "v${version}";
-    hash = "sha256-Hl6WmvE0KgaxmuybOqmvaZ2i1nS6eJUyw2kYMyMiwnA=";
+    hash = "sha256-JDd4VvaFUJJ/y38sqw5ktszGdSrSOAEeOwrn4Uhz5Ac=";
   };
 
   # Skip some plugins not required for NixOS packaging to reduce required dependencies.

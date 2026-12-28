@@ -11,7 +11,7 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "glances";
-  version = "5.0.0.1";
+  version = "5.0.1";
   pyproject = true;
 
   disabled = python3Packages.isPyPy || python3Packages.pythonOlder "3.11";
@@ -20,7 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "nicolargo";
     repo = "glances";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QmfOwV5IQzHPTbb6RsbNfuYEBVxflxZ0XccTwJ8U9Rs=";
+    hash = "sha256-sqKlkHtNzWxDQjP3xQVsA+DeDl8MxzzkC9TQZ+xgbmE=";
   };
 
   build-system = with python3Packages; [ setuptools ];

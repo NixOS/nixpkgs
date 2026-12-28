@@ -2,12 +2,12 @@
   lib,
   stdenv,
   fetchgit,
+  fetchpatch,
   testers,
   versionCheckHook,
   zlib,
   gnutlsSupport ? false,
   gnutls,
-  nettle,
   opensslSupport ? true,
   openssl,
 }:
@@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-rwMA9eougKnkpG+fe6vZIwOBt2CC1d9qI9a079EbE5o=";
   };
 
+  patches = [
+    (fetchpatch {
+      url = "https://src.fedoraproject.org/rpms/rtmpdump/raw/4d382e199e486cd5b6bc0385cda916bda3b54753/f/rtmpdump-nettle4.patch";
+      hash = "sha256-hwo2Rjr9SlRqkgxplolIMetWKVrYj/7tkgYS5p/oQy4=";
+    })
+  ];
+
   postPatch = ''
     for file in rtmp{dump.1,gw.8}{,.html} librtmp/librtmp.3{,.html}; do
       substituteInPlace "$file" \
@@ -37,12 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
-  preBuild = ''
-    makeFlagsArray+=(CC="$CC")
-  '';
-
   makeFlags = [
     "prefix=$(out)"
+    "CC:=$(CC)"
     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
   ]
   ++ lib.optional gnutlsSupport "CRYPTO=GNUTLS"
@@ -52,11 +56,10 @@ stdenv.mkDerivation (finalAttrs: {
   propagatedBuildInputs = [
     zlib
   ]
-  ++ lib.optionals gnutlsSupport [
-    gnutls
-    nettle
-  ]
+  ++ lib.optional gnutlsSupport gnutls
   ++ lib.optional opensslSupport openssl;
+
+  strictDeps = true;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--help";
@@ -81,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
     package = finalAttrs.finalPackage;
     versionCheck = true;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Toolkit for RTMP streams";

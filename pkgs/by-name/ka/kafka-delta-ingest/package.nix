@@ -14,7 +14,7 @@
 }:
 
 assert lib.assertMsg (enableS3 || enableAzure) "Either S3 or azure support needs to be enabled";
-rustPlatform.buildRustPackage {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kafka-delta-ingest";
   version = "0-unstable-2025-05-05";
 
@@ -50,7 +50,7 @@ rustPlatform.buildRustPackage {
   };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   # many tests seem to require a running kafka instance
@@ -64,4 +64,4 @@ rustPlatform.buildRustPackage {
     license = lib.licenses.asl20;
     maintainers = [ ];
   };
-}
+})

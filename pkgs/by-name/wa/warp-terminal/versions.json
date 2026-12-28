@@ -1,14 +1,14 @@
 {
   "darwin": {
-    "hash": "sha256-cnpzKXMSHz0jwcdmtzQY5SkKwAZy65UgHPvwh3mdDJQ=",
-    "version": "0.2026.12.09.08.19.stable_01"
+    "hash": "sha256-rR2LZbszZh9EI27RXw1G9sjgAjYCeeMqlzs3dQ4j8EA=",
+    "version": "0.2026.12.16.08.18.stable_00"
   },
   "linux_x86_64": {
-    "hash": "sha256-EEfX6SzWHtmTy7VAilN3gyzk7utX9jOTp4JnKkg7lu0=",
-    "version": "0.2026.12.09.08.19.stable_01"
+    "hash": "sha256-jH7zuRL1049ZCjBDGt3cypAg4tq8mykeGql9pG0Ad5A=",
+    "version": "0.2026.12.16.08.18.stable_00"
   },
   "linux_aarch64": {
-    "hash": "sha256-xc8gtNYDrsrY2/S2Qgl1NOwpK3aQEFIWRnSxyUqzDGk=",
-    "version": "0.2026.12.09.08.19.stable_01"
+    "hash": "sha256-9sCQGBRJ5UZv9sKk5pbuj6H2NvxpCb5akJF7KLD8Zmo=",
+    "version": "0.2026.12.16.08.18.stable_00"
   }
 }

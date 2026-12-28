@@ -11,7 +11,7 @@
   flex,
   gmp,
   pcre2,
-  nettle,
+  nettle_3,
   libjpeg,
   libpng,
   libtiff,
@@ -65,7 +65,7 @@ let
       zlib
       ncurses
       libxcrypt-legacy # for libcrypt.so.1
-      nettle # for libnettle and libhogweed
+      nettle_3 # for libnettle and libhogweed
       libnsl # for libnsl.so
     ];
 
@@ -142,7 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gmp
     pcre2
-    nettle
+    nettle_3
     libjpeg
     libpng
     libtiff

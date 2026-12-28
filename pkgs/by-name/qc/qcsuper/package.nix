@@ -15,14 +15,14 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "qcsuper";
-  version = "2.1.4";
+  version = "2.1.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "P1sec";
     repo = "QCSuper";
     tag = finalAttrs.version;
-    hash = "sha256-e2Mb3hGTIl8TYPBEB0qlrb0Q9LA21hlIpgMIzfHuzvI=";
+    hash = "sha256-qDY+jni0nM+BCaQ/tqifRF1s0HAuKp8bcOXyAKZiALo=";
   };
 
   build-system = [ poetry-core ];

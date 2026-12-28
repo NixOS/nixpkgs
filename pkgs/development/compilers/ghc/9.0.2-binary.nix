@@ -326,9 +326,6 @@ stdenv.mkDerivation {
             --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
       '';
 
-  # fix for `configure: error: Your linker is affected by binutils #16177`
-  preConfigure = lib.optionalString stdenv.targetPlatform.isAarch32 "LD=ld.gold";
-
   configurePlatforms = [ ];
   configureFlags = [
     "--with-gmp-includes=${lib.getDev gmpUsed}/include"

@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "jawiki-all-titles-in-ns0";
-  version = "0-unstable-2026-11-01";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "musjj";
     repo = "jawiki-archive";
-    rev = "46b954655c368f48435a6bf7ae290d5b0d877c4a";
-    hash = "sha256-YFpZNhndB4nQYs0mNwoYog1b1cGL9LjWUYTiiHQ2ps8=";
+    rev = "2d3f4af24fe86d189e1e21f51a0a3bb8e52a8771";
+    hash = "sha256-+EHxKHQNn+kMB/9Y4wjzePeagxXhpusYbZzw5MFYg7I=";
   };
 
   installPhase = ''

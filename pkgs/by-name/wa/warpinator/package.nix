@@ -42,13 +42,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "warpinator";
-  version = "2.0.9";
+  version = "2.0.10";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "warpinator";
     rev = finalAttrs.version;
-    hash = "sha256-ImRacQ2DjUhNiCML88iHR25gyokcmvSGbpFYoxF3M+k=";
+    hash = "sha256-4TW21nsvpPrQmoj84qGyPzv7LcoElkQQYIJNgK6vS4M=";
   };
 
   nativeBuildInputs = [
@@ -87,6 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '"/usr/bin/python3"' '"${pythonEnv.interpreter}"' \
       --replace-fail "/usr/bin/bwrap" "${bubblewrap}/bin/bwrap" \
       --replace-fail 'GLib.find_program_in_path("bwrap")' "True"
+
+    substituteInPlace data/warpinator-send-check \
+      --replace-fail "gdbus call" "${glib}/bin/gdbus call"
   '';
 
   preFixup = ''

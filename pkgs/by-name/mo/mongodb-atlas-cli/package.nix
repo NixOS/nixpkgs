@@ -13,16 +13,16 @@ buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "mongodb-atlas-cli";
-  version = "1.60.2";
+  version = "1.60.3";
 
   src = fetchFromGitHub {
     owner = "mongodb";
     repo = "mongodb-atlas-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XSlte4BeFcuCmoxPCldLpBXd2x9Kc6wreVOqFqD9oZA=";
+    hash = "sha256-KvGKCtjm20kHwEpZLtemDpYDa4/7PedizPZlP0Yh/uo=";
   };
 
-  vendorHash = "sha256-bmqgQJchFtB6fuGE4qxaNlvVMCxlDWLg4WtCCaUL68A=";
+  vendorHash = "sha256-kzsRBAyhfwYDYCVOiXtV5mYoiyOag3Y7fGr7nGPhLws=";
 
   nativeBuildInputs = [ installShellFiles ];
 

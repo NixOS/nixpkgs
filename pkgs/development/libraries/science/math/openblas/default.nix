@@ -180,7 +180,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "OpenMathLib";
     repo = "OpenBLAS";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-EArf0K2Gs+w8IRD5wkMOQv79e8yMoTgQfa9kzjXKn3Y=";
   };
 
@@ -242,6 +242,8 @@ stdenv.mkDerivation (finalAttrs: {
     buildPackages.gfortran
     buildPackages.stdenv.cc
   ];
+
+  strictDeps = true;
 
   cmakeFlags = [
     (lib.cmakeFeature "TARGET" config.TARGET)
@@ -332,12 +334,13 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
     };
-    cmake = testers.hasCmakeConfigModules {
+    cmake-config = testers.hasCmakeConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [ "OpenBLAS" ];
     };
     aarch64-multiplatform = pkgsCross.aarch64-multiplatform.openblas;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Basic Linear Algebra Subprograms";
@@ -351,5 +354,6 @@ stdenv.mkDerivation (finalAttrs: {
       "cblas"
       "lapack"
     ];
+    cmakeConfigModules = [ "OpenBLAS" ];
   };
 })

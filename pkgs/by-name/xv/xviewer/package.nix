@@ -2,7 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  docbook_xsl,
+  docbook-xsl-nons,
   exempi,
   gdk-pixbuf,
   glib,
@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    docbook_xsl
+    docbook-xsl-nons
     gobject-introspection
     gtk-doc
     itstool

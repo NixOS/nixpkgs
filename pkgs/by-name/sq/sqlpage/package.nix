@@ -15,20 +15,20 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sqlpage";
-  version = "0.47.0";
+  version = "0.48.0";
 
   src = fetchFromGitHub {
     owner = "sqlpage";
     repo = "SQLpage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RK0k0lhXagGR79FFgsH2+p58ydaMYD2yhpEKIFZQ00A=";
+    hash = "sha256-4ADAqzY68ZRvF/NU5GwTy8/YNrIdi+8Qn+HLXF+tSoo=";
   };
 
-  cargoHash = "sha256-+RMLsR7fR7K1YZSVN3VmLQUt8RLrFczRt574yvuFQcs=";
+  cargoHash = "sha256-qcbKGkKtkq54IaOK+OXYihIsT7g441x6oh73Nq9ZMqw=";
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-bp8+lP7cUAWf/4EieiwEryFbIBmO0AxXJvHfABruj6g=";
+    hash = "sha256-W3pJIu22SWiDARK9zxRfMoS2ud58OOfg2UlD61Nk6gE=";
   };
 
   # sqlx opens its shared in-memory database as "file:sqlx-in-memory-N" without

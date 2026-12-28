@@ -43,14 +43,14 @@
 stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   pname = "bitwig-studio-beta";
-  version = "6.2-beta1";
+  version = "6.2-beta3";
 
   src = fetchurl {
     name = "bitwig-studio-${finalAttrs.version}.deb";
     url = "https://www.bitwig.com/dl/Bitwig%20Studio/${
       builtins.replaceStrings [ "-beta" ] [ "%20Beta%20" ] finalAttrs.version
     }/installer_linux";
-    hash = "sha256-vwbQDVgh5+Lge2um2iLgli3CUok8sRA9ofmpeHkPl2E=";
+    hash = "sha256-XMFtUHbFsLaqcVV+gZ1DX4GHHBvXgwBwh6vNjUCsiEg=";
   };
 
   strictDeps = true;
@@ -146,13 +146,8 @@ stdenv.mkDerivation (finalAttrs: {
       done
 
       install -D ${wrapper} "$out"/bin/bitwig-studio
-      # Bitwig 6.2's SVG renderer parses numbers using the current locale:
-      # with a comma decimal separator (e.g. fr_BE, de_DE), coordinates such
-      # as "9.5" are misread and most UI icons (play, record, ...) are not drawn.
-      # Force a C numeric locale; the UI language is not affected.
       wrapProgram "$out"/bin/bitwig-studio \
         --prefix PATH : ${lib.makeBinPath [ bubblewrap ]} \
-        --set LC_NUMERIC C \
         --prefix LD_LIBRARY_PATH : "${
           lib.makeLibraryPath [
             alsa-lib

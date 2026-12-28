@@ -27,13 +27,13 @@ let
   # Keep in sync with the nix input of https://github.com/NixOS/hydra/blob/master/flake.nix
   nixComponents = nixVersions.nixComponents_2_36;
 
-  version = "0-unstable-2026-12-16";
+  version = "0-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "NixOS";
     repo = "hydra";
-    rev = "7d84cd6c18236da86f8d64107f1d253a37f54f34";
-    hash = "sha256-jR7ElrnnZG9tUQEm7gUh3pXuw6dp5qFGoQ2dC2cWxOU=";
+    rev = "c99e487b269b2a80888a228e0f8bf8e645f19e96";
+    hash = "sha256-71V3yll9ALOtg/WFa3YdVcPLq+uG6Q1D/Dum08Bdms4=";
   };
 
   # Which programs each of Hydra's programs runs, as `HYDRA_PROGRAM_<NAME>` variables.

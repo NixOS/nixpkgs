@@ -12,8 +12,6 @@ mkDerivation {
   ];
 
   postPatch = ''
-    sed -i /DPADD/d $BSDSRCDIR/usr.sbin/syslogd/syslogd/Makefile
-
     # NetBSD make otherwise mistakes the source directories for built executables.
     for program in syslogd syslogd-parent; do
       echo ".NOPATH: $program" >> "$BSDSRCDIR/usr.sbin/syslogd/$program/Makefile"

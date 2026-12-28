@@ -15,7 +15,7 @@
 }:
 let
   # NOTE: these are kept in sync with upstream by the updateScript below
-  # https://github.com/libretro/scummvm/blob/e0ddc60bfabb1efdf1e135006c8914ca59d0596c/backends/platform/libretro/dependencies.mk#L8-L14
+  # https://github.com/libretro/scummvm/blob/9ca99835452ed8a1c2ef22d6e30a4795e5417877/backends/platform/libretro/dependencies.mk#L8-L14
   libretro-common-src = fetchFromGitHub {
     owner = "libretro";
     repo = "libretro-common";
@@ -26,19 +26,19 @@ let
   libretro-deps-src = fetchFromGitHub {
     owner = "libretro";
     repo = "libretro-deps";
-    rev = "bab7d258c451c0e7cba4b6a79f1b062c13efff38";
-    hash = "sha256-7qSTjtOHjJ3Ew0obZxZ8JY2v0kjgu0bg+x2DiCViwM8=";
+    rev = "e639e0c26fdbbacd7a9ab70a831c4def406a4e3e";
+    hash = "sha256-gp83Sz6Ruleu284YsJqYUgHHUSdkRyFELlfm3sGrvcg=";
   };
 in
 mkLibretroCore {
   core = "scummvm";
-  version = "0-unstable-2026-10-22";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "scummvm";
-    rev = "e0ddc60bfabb1efdf1e135006c8914ca59d0596c";
-    hash = "sha256-K3p8BQ8FVjN71T+R6UK8o9Lhkr3RNpol4T9+3C+Kmdo=";
+    rev = "9ca99835452ed8a1c2ef22d6e30a4795e5417877";
+    hash = "sha256-Y1sWWaKy7vZztjlOqBg6FrQrwWwgdt4DiKAqaUGwwzY=";
   };
 
   extraBuildInputs = [
@@ -59,6 +59,13 @@ mkLibretroCore {
 
     # Fix conflicts with glibc index/rindex functions
     sed -i 's/\bindex\b/faad_index/g; s/\brindex\b/faad_rindex/g' deps/libretro-deps/libfaad/libfaad/common.h
+
+    # Conflicts with the C++ <version> header on case-insensitive filesystems
+    rm deps/libretro-deps/libmad/VERSION
+
+    # Old bundled libraries that take macOS for the classic Mac OS
+    sed -i 's/defined(TARGET_OS_MAC)/0/' \
+      deps/libretro-deps/{freetype/src/gzip/{zconf,zutil},libpng/pngpriv,libz/zutil}.h
 
     patchShebangs ./scripts/*
   '';

@@ -96,6 +96,12 @@ let
         --replace-fail \
           "libayatana-appindicator3.so.1" \
           "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+
+      # Fixes the build with Rust 1.100, as wl-clipboard-rs 0.8.2 does.
+      substituteInPlace $cargoDepsCopy/*/wl-clipboard-rs-0.8.1/src/copy.rs \
+        --replace-fail \
+          "let result: Result<_, _> = results" \
+          "let result: Result<(), _> = results"
     '';
 
     nativeBuildInputs = [

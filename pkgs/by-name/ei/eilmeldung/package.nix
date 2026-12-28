@@ -7,11 +7,12 @@
   fetchFromGitHub,
   versionCheckHook,
   nix-update-script,
+  tzdata,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "eilmeldung";
-  version = "1.10.1";
+  version = "2.0.1";
 
   __structuredAttrs = true;
 
@@ -19,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "christo-auer";
     repo = "eilmeldung";
     tag = finalAttrs.version;
-    hash = "sha256-JaRw4yFkePxqxD9kvW92dza0k4AVMTgXjORHHZufGyI=";
+    hash = "sha256-aKXa+KyOIV2/zwh5uJOPbF84vCukqWVNNUtDZ/MIKUY=";
   };
 
-  cargoHash = "sha256-0DRR92K40q0xVOQYOIrJ020hjmOJ5hkNY3Del62eInc=";
+  cargoHash = "sha256-cmh5mq0XfdNBiB6vUjHOlgZv0XCGCpVcPy6eI3w5ais=";
 
   buildInputs = [
     aws-lc
@@ -37,7 +38,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   doInstallCheck = true;
 
-  nativeInstallCheckInputs = [ versionCheckHook ];
+  nativeInstallCheckInputs = [
+    versionCheckHook
+    tzdata
+  ];
 
   meta = {
     description = "Feature-rich TUI RSS reader based on the news-flash library";

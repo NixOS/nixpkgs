@@ -29,8 +29,8 @@ mkMesonLibrary (finalAttrs: {
     libblake3
   ]
   ++ lib.optional (lib.versionAtLeast version "2.35pre") zstd
+  ++ lib.optional (lib.versionOlder version "2.37pre20261220") libsodium
   ++ [
-    libsodium
     openssl
   ]
   ++ lib.optional stdenv.hostPlatform.isx86_64 libcpuid;

@@ -6,7 +6,6 @@
   boost,
   pkg-config,
   gnutls,
-  libgcrypt,
   libpar2,
   libcap,
   libsigcxx_2_0,
@@ -56,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     boost
     gnutls
-    libgcrypt
     libpar2
     libcap
     libsigcxx_2_0

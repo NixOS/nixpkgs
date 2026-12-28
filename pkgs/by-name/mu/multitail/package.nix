@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "tail on steroids";
     maintainers = with lib.maintainers; [ matthiasbeyer ];
     platforms = lib.platforms.unix;
-    license = lib.licenses.asl20;
+    license = lib.licenses.mit;
     mainProgram = "multitail";
   };
 })

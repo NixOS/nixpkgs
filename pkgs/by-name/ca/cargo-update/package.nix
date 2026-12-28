@@ -16,14 +16,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-update";
-  version = "22.1.7";
+  version = "22.1.8";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-lrdVdNo8rvQuVc4TN0UWi3ViZSO0V9Za0dC0vdZmxHY=";
+    hash = "sha256-K/w8icWUki8fSyNRktCuJF6jhGNhoDh3DXGwVzDYlv0=";
   };
 
-  cargoHash = "sha256-PDNIWLc2c6tdlKYIcqEalIxIq14DkMJ8iw9rt38LBvU=";
+  cargoHash = "sha256-yEYVV+RyHi5LTXtJVdi9zPjueA29tOZ9QXW2Klcp1Cs=";
 
   nativeBuildInputs = [
     cmake

@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "neocmakelsp";
-  version = "0.12.0";
+  version = "0.12.1";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "neocmakelsp";
     repo = "neocmakelsp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3S2Uz4WvuVik1tkavpmQq47nU9fiVWUFrQtVGe38I/Y=";
+    hash = "sha256-KxzCTSqYkDsgSyZcLhfIC04uBPYkwAS9zPQlEVzuA9c=";
   };
 
-  cargoHash = "sha256-V0r7uEGCRdkzD2X0VBP9zD7+s3+WQj+TuajGlZiK1DI=";
+  cargoHash = "sha256-oyJfP7aT/+b7u6B2lV4bzZ+7IIIRjLitd0NJHUkbcqY=";
 
   nativeBuildInputs = [
     installShellFiles

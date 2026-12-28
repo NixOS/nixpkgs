@@ -21,7 +21,7 @@ let
         ];
         settings = {
           misc = {
-            html_login = false;
+            direct_decode = false;
             inet_exposure = "api (full)";
             api_key = "123456";
           };
@@ -45,7 +45,7 @@ let
           servers_url="http://127.0.0.1:8080/api?mode=get_config&section=servers&output=json&apikey=123456"
 
           [[ $(curl $misc_url | jq .config.misc.inet_exposure) == 3 ]]
-          [[ $(curl $misc_url | jq .config.misc.html_login) == "false" ]]
+          [[ $(curl $misc_url | jq .config.misc.direct_decode) == "false" ]]
 
           [[ $(curl $servers_url | jq .config.servers[0].enable) == 1 ]]
           [[ $(curl $servers_url | jq .config.servers[0].required) == 1 ]]
@@ -53,9 +53,6 @@ let
           [[ $(curl $servers_url | jq .config.servers[0].priority) == 5 ]]
         '')
       ];
-
-      # unrar is unfree
-      nixpkgs.config.allowUnfreePackages = [ "unrar" ];
     };
 in
 {
@@ -63,6 +60,7 @@ in
   meta.maintainers = with lib.maintainers; [ jojosch ];
 
   node.pkgsReadOnly = false;
+  defaults.nixpkgs.config.allowUnfreePackages = [ "unrar" ];
 
   nodes.machine =
     { ... }:
@@ -84,7 +82,7 @@ in
           configFile = builtins.toFile "config.ini" ''
             [misc]
             inet_exposure = 2
-            html_login = 0
+            direct_decode = 0
             api_key = abcdef
             log_dir = /var/lib/sabnzbd
             admin_dir = /var/lib/sabnzbd
@@ -99,7 +97,7 @@ in
             misc_url="http://127.0.0.1:8080/api?mode=get_config&section=misc&output=json&apikey=abcdef"
 
             [[ $(curl $misc_url | jq .config.misc.inet_exposure) == 2 ]]
-            [[ $(curl $misc_url | jq .config.misc.html_login) == "false" ]]
+            [[ $(curl $misc_url | jq .config.misc.direct_decode) == "false" ]]
           '')
         ];
       };

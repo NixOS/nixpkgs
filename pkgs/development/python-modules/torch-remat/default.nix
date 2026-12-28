@@ -16,17 +16,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "torch-remat";
-  version = "0.2.2";
+  version = "0.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "meta-pytorch";
     repo = "remat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bUonwvGPaCJ29YxokoCTn8zSxcAxmxyQMeFtoAhC99s=";
+    hash = "sha256-nUSVWDc9TKNRwm8bttF4fk8bLYgDKDFjwjlqJFFyp6Q=";
   };
 
-  # The version was not bumped in pyproject.toml for the v0.2.2 tag
+  # The version was not bumped in pyproject.toml for the v0.2.3 tag
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail \

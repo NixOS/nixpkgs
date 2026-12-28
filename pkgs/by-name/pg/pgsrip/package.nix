@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "pgsrip";
-  version = "0.3.1";
+  version = "0.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ratoaq2";
     repo = "pgsrip";
     tag = finalAttrs.version;
-    hash = "sha256-gu+n1yzdZGT/LCXgSb1oioYaydG76iS40tiEJC15yIo=";
+    hash = "sha256-wBmVwf9vO12pOwREJkfGvYUVsS9jcyIGl/pc0N6JI0o=";
   };
 
   build-system = with python3Packages; [ hatchling ];

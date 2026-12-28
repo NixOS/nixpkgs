@@ -28,16 +28,19 @@ assert
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "z3";
-  version = "5.4.1";
+  version = "5.5.0";
 
   src = fetchFromGitHub {
     owner = "Z3Prover";
     repo = "z3";
     rev = "z3-${finalAttrs.version}";
-    hash = "sha256-wac7ZB8HOFxcw5fdOfWu8wiMHFQ/z+dLMJE4Q32xbsI=";
+    hash = "sha256-lsnYwFLk2yDBCRCSi2YcfSO9STM3FKK8QYBbZdHi/sE=";
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
+
+  env.PYTHONDONTWRITEBYTECODE = "1";
 
   nativeBuildInputs = [
     python3Packages.python
@@ -57,6 +60,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = lib.optionals ocamlBindings [ zarith ];
   enableParallelBuilding = true;
+
+  preConfigure = ''
+    # UNREACHABLE() and NOT_IMPLEMENTED_YET() embed __FILE__ even in release builds.
+    export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -ffile-prefix-map=$NIX_BUILD_TOP=/build"
+  '';
 
   postPatch = ''
     substituteInPlace z3.pc.cmake.in \
@@ -139,14 +147,22 @@ stdenv.mkDerivation (finalAttrs: {
     "z3"
   ];
 
-  postInstallCheck = lib.optionalString pythonBindings ''
-    PYTHONPATH="$python/${python3Packages.python.sitePackages}:$PYTHONPATH" \
-      ${python3Packages.python.pythonOnBuildForHost.interpreter} - <<'PY'
-    import importlib.metadata
-    import z3
+  installCheckPhase = ''
+    runHook preInstallCheck
 
-    assert importlib.metadata.version("z3-solver") == ".".join(map(str, z3.get_version()))
-    PY
+    [[ "$("$out/bin/z3" ${./tests/hello.smt2})" == $'sat\n1' ]]
+
+    ${lib.optionalString pythonBindings ''
+      PYTHONPATH="$python/${python3Packages.python.sitePackages}:$PYTHONPATH" \
+        ${python3Packages.python.pythonOnBuildForHost.interpreter} - <<'PY'
+      import importlib.metadata
+      import z3
+
+      assert importlib.metadata.version("z3-solver") == ".".join(map(str, z3.get_version()))
+      PY
+    ''}
+
+    runHook postInstallCheck
   '';
 
   outputs = [
@@ -178,6 +194,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       thoughtpolice
       numinit
+      xiaoxiangmoe
     ];
     pkgConfigModules = [ "z3" ];
   };

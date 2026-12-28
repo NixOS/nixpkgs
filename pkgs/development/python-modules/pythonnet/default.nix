@@ -10,16 +10,17 @@
   buildDotnetModule,
   clr-loader,
   setuptools,
+  pyproject-parser,
 }:
 
 let
   pname = "pythonnet";
-  version = "3.0.5";
+  version = "3.2.1";
   src = fetchFromGitHub {
     owner = "pythonnet";
     repo = "pythonnet";
     tag = "v${version}";
-    hash = "sha256-3LBrV/cQrXFKMFE1rCalDsPZ3rOY7RczqXoryMoVi14=";
+    hash = "sha256-hE0dDcbImBPS6/aZlRHkziKBE+REtso3g14Tqs6vucc=";
   };
 
   # This buildDotnetModule is used only to get nuget sources, the actual
@@ -35,8 +36,6 @@ in
 buildPythonPackage {
   inherit pname version src;
 
-  disabled = pythonAtLeast "3.14";
-
   pyproject = true;
 
   postPatch = ''
@@ -48,11 +47,6 @@ buildPythonPackage {
     substituteInPlace Directory.Build.props \
       --replace-fail '</PropertyGroup>' $'  <RunAnalyzers>false</RunAnalyzers>\n  </PropertyGroup>'
 
-    # Tests (run with --runtime=coreclr) need a CoreCLR target; net6.0 requires a
-    # runtime that isn't shipped with the .NET 10 SDK, so target net10.0 instead.
-    substituteInPlace src/testing/Python.Test.csproj \
-      --replace-fail 'netstandard2.0;net6.0' 'netstandard2.0;net10.0'
-
     substituteInPlace tests/conftest.py \
       --replace-fail '        # fw = "net6.0"' '        fw = "net10.0"'
   '';
@@ -62,6 +56,7 @@ buildPythonPackage {
   nativeBuildInputs = [
     setuptools
     dotnet-sdk_10
+    pyproject-parser
   ];
 
   propagatedBuildInputs = [

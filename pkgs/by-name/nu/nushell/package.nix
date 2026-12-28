@@ -35,6 +35,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-+lA9T0Wa/K50qCfyGFdNlEmCZWCeBk8KcxIvDCKk2no=";
   };
 
+  patches = [
+    # https://github.com/nushell/nushell/issues/19862
+    ./cargo-1.100.patch
+  ];
+
   cargoHash = "sha256-0t1ubpyPiXucUlJ+Nwu2u3LZ15GtX6mF2kMy9HkbClw=";
 
   nativeBuildInputs = [

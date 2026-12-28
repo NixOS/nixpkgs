@@ -98,7 +98,7 @@ import ./make-test-python.nix (
             brotli.lib
             desktop-file-utils
             docbook5
-            docbook_xsl_ns
+            docbook-xsl-ns
             hello
             kbd.dev
             kmod.dev

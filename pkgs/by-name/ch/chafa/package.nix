@@ -15,8 +15,9 @@
   libxslt,
   libxml2,
   docbook_xml_dtd_412,
-  docbook_xsl,
+  docbook-xsl-nons,
   glib,
+  pkgConfigCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -49,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     libxml2
     docbook_xml_dtd_412
-    docbook_xsl
+    docbook-xsl-nons
     installShellFiles
   ];
 
@@ -79,6 +80,9 @@ stdenv.mkDerivation (finalAttrs: {
       --zsh tools/completions/zsh-completion.zsh
   '';
 
+  nativeInstallCheckInputs = [ pkgConfigCheckHook ];
+  pkgConfigModules = [ "chafa" ];
+
   meta = {
     description = "Terminal graphics for the 21st century";
     homepage = "https://hpjansson.org/chafa/";
@@ -89,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
       mog
       prince213
     ];
+    inherit (finalAttrs) pkgConfigModules;
     mainProgram = "chafa";
   };
 })

@@ -19,8 +19,8 @@
   lilypond,
   libxml2,
   docbook_xml_dtd_45,
-  docbook_xsl_ns,
-  docbook_xsl,
+  docbook-xsl-ns,
+  docbook-xsl-nons,
   fop,
   epubcheck,
   gnused,
@@ -256,7 +256,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
         # cannot find their neighbours (e.g. pdflatex doesn't find mktextfm).
         # We can remove PATH= when those impurities are fixed.
         # TODO: Is this still necessary when using texlive?
-        sed -e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl_ns}/xml/xsl/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml', PATH='${
+        sed -e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook-xsl-ns}/xml/xsl/docbook/catalog.xml ${docbook-xsl-nons}/xml/xsl/docbook/catalog.xml', PATH='${
           lib.makeBinPath [
             texlive
             coreutils
@@ -275,7 +275,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       ''
     else
       ''
-        sed -e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook_xsl_ns}/xml/xsl/docbook/catalog.xml ${docbook_xsl}/xml/xsl/docbook/catalog.xml', **(dict(filter(lambda v: v[0] == 'SOURCE_DATE_EPOCH', os.environ.items()))))|" \
+        sed -e "s|^ENV =.*|ENV = dict(XML_CATALOG_FILES='${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml ${docbook-xsl-ns}/xml/xsl/docbook/catalog.xml ${docbook-xsl-nons}/xml/xsl/docbook/catalog.xml', **(dict(filter(lambda v: v[0] == 'SOURCE_DATE_EPOCH', os.environ.items()))))|" \
             -e "s|^XSLTPROC =.*|XSLTPROC = '${lib.getExe' libxslt "xsltproc"}'|" \
             -e "s|^XMLLINT =.*|XMLLINT = '${lib.getExe' libxml2 "xmllint"}'|" \
             -i asciidoc/a2x.py
@@ -316,6 +316,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
     runHook postCheck
   '';
+
+  dontCheckPythonMetadata = finalAttrs.pname != "asciidoc";
 
   meta = {
     description = "Text-based document generation system";

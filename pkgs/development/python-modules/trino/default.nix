@@ -22,14 +22,14 @@
 
 buildPythonPackage rec {
   pname = "trino";
-  version = "0.340.0";
+  version = "0.341.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     repo = "trino-python-client";
     owner = "trinodb";
     tag = version;
-    hash = "sha256-aAxLy83xf4ZDpE7JmpgtWOnfzdHQ+MTUx/4VNYC6Am4=";
+    hash = "sha256-IG8B2oD9PCXzmVhuI4kSM9XAsxtURVYPAkGqHhTCjLI=";
   };
 
   build-system = [ setuptools ];

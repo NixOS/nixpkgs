@@ -14,13 +14,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "skye-harris";
   domain = "llm_intents";
-  version = "1.13.0";
+  version = "1.14.0";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "llm_intents";
     tag = finalAttrs.version;
-    hash = "sha256-aY292BcnqySV/nzwLBq66Rkksfk/Ooh7LNtlvi7gARs=";
+    hash = "sha256-1X1U7qrHmG0ueIgzqhtFUhkS6vfnYqRSih4vZgfBJ88=";
   };
 
   dependencies = [

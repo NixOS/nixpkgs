@@ -13,11 +13,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "kwi";
-  version = "0.2.0";
+  version = "0.3.0";
 
   src = fetchurl {
     url = "mirror://kde/stable/kwi/${finalAttrs.version}/kwi-${finalAttrs.version}.tar.xz";
-    hash = "sha256-z35/hSx4r/dtVaZQZJNi5Jg7dFfgTF/LCFrsxYCnrsY=";
+    hash = "sha256-dvjUQmVwShpiyOxrdXY3U9vEZjRNVZfN9M6CNWb20UE=";
   };
 
   __structuredAttrs = true;

@@ -1,7 +1,7 @@
 {
   fetchFromGitLab,
   lib,
-  nettle,
+  nettle_3,
   nix-update-script,
   rustPlatform,
   pkg-config,
@@ -40,7 +40,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     openssl
     sqlite
-    nettle
+    nettle_3
   ];
 
   # Needed for tests to be able to create a ~/.local/share/sequoia directory
@@ -55,7 +55,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # key store daemon binds a loopback socket
   __darwinAllowLocalNetworking = true;
 
-  doCheck = true;
+  # Had to disable checks and installchecks on rust 1.100 untils fixed upstream:
+  #   https://gitlab.com/sequoia-pgp/sequoia-sq/-/work_items/677
+  doCheck = false;
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
   versionCheckProgramArg = "version";

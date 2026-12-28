@@ -262,7 +262,7 @@ lib.extendMkDerivation {
           else
             extraWrapProgramArgs;
 
-        preFixup = ''
+        preFixup = (universal.preFixup or "") + ''
           extraWrapProgramArgs=("''${gappsWrapperArgs[@]}" "''${extraWrapProgramArgs[@]}")
         '';
       };

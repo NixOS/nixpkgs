@@ -54,6 +54,11 @@ buildPythonPackage rec {
     hash = "sha256-IFcLIEcUpWeCyTKnPCCd1poIzQsIRQ/IcrShYhoxi6w=";
   };
 
+  patches = [
+    # extracted from https://github.com/imageio/imageio/pull/1114
+    ./pyav19-compat.patch
+  ];
+
   postPatch = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
     substituteInPlace tests/test_core.py \
       --replace-fail 'ctypes.util.find_library("GL")' '"${libgl}"'

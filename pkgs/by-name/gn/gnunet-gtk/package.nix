@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = gnunet.meta // {
     description = "GNUnet GTK User Interface";
-    homepage = "https://git-www.taler.net/gnunet-gtk.git";
+    homepage = "https://gnunet.org";
     # https://www.gnunet.org/en/news/2025-09-0.25.0.html
     broken = true;
   };

@@ -39,7 +39,7 @@ do
         }
     }
     ')
-    hash+=("$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $sha256sum)")
+    hash+=("$(nix-hash --to-sri --type sha256 $sha256sum)")
     url+=("https://pro-store-packages.uniontech.com/appstore/pool/appstore/c/com.tencent.wechat/com.tencent.wechat_"$version"_"$i".deb")
 done
 

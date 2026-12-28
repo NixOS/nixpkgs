@@ -16,7 +16,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-NwIZYcm+9+wsToIHf1bHotZm5lA0y2OeTGSmREzj17s=";
   };
 
+  nativeBuildInputs = [ python3Packages.pyprojectVersionPatchHook ];
+
   build-system = [ python3Packages.flit-core ];
+
+  pythonRelaxBuildSystem = [ "flit-core" ];
 
   pythonImportsCheck = [ "bugz" ];
 

@@ -8,11 +8,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "deck-app";
-  version = "1.4.7";
+  version = "1.4.8";
 
   src = fetchurl {
     url = "https://github.com/yuzeguitarist/Deck/releases/download/v${finalAttrs.version}/Deck.dmg";
-    hash = "sha256-qG7ZwRd/oka6jW4py5gvMUS3cFAZBO/Hi7l6wccwYls=";
+    hash = "sha256-WD8kiFPw48lALybw7VJreqF9D2AE33yi7W+SPXm/DLo=";
   };
 
   nativeBuildInputs = [ undmg ];

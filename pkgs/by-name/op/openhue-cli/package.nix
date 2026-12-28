@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X main.commit=$(cat COMMIT)"
+    ldflags+=("-X main.commit=$(cat COMMIT)")
   '';
 
   postInstall = ''
@@ -49,6 +49,8 @@ buildGoModule (finalAttrs: {
   versionCheckProgram = "${placeholder "out"}/bin/openhue";
   versionCheckProgramArg = "version";
   versionCheckKeepEnvironment = [ "HOME" ];
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/openhue/openhue-cli/releases/tag/${finalAttrs.version}";

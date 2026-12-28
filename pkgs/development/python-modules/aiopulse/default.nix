@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiopulse";
-  version = "0.5.3";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-acUcJM5ghUKezpYTncDADQTZa6NMyteG6Yu7GFPbuLs=";
+    hash = "sha256-sFgPMpQqND16c2imrvqP5DMvKZPFuurLAVSGWm2b+z4=";
   };
 
   build-system = [ hatchling ];
@@ -38,7 +38,7 @@ buildPythonPackage (finalAttrs: {
       binary protocol to issues commands to the Pulse Hub.
     '';
     homepage = "https://github.com/atmurray/aiopulse";
-    changelog = "https://github.com/atmurray/aiopulse/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/atmurray/aiopulse/releases/tag/${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ fab ];
   };

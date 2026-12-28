@@ -12,7 +12,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "crate2nix";
-  version = "0.15.0";
+  version = "0.16.0";
 
   __structuredAttrs = true;
 
@@ -20,12 +20,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "nix-community";
     repo = "crate2nix";
     tag = finalAttrs.version;
-    hash = "sha256-SUuruvw1/moNzCZosHaa60QMTL+L9huWdsCBN6XZIic=";
+    hash = "sha256-PAZu7Ft0SDIhsaoAoWpRIohfYzn3genSGt8fFCPzXDk=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/crate2nix";
 
-  cargoHash = "sha256-q/nPKNXZ1eJijeTBXA6Uuz235p+Q1uilXY5a/s8btMM=";
+  cargoHash = "sha256-bPfm2wDMRKAKSOSGeVwxv/7V+i2XqC3JYMLSO+f5OTg=";
 
   nativeBuildInputs = [
     makeWrapper

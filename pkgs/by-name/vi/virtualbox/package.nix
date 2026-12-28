@@ -29,7 +29,7 @@
   qt6,
   pkg-config,
   which,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_43,
   alsa-lib,
   curl,
@@ -131,7 +131,7 @@ stdenv_32bit.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     pkg-config
     which
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_43
     yasm
     glslang

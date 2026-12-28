@@ -5,6 +5,7 @@
 
   # nativeBuildInputs
   cmake,
+  lld,
   nasm,
 
   # buildInputs
@@ -22,7 +23,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "isa-l";
-  version = "2.32.1";
+  version = "2.32.1-post.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -31,13 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "intel";
     repo = "isa-l";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JizQXhfDCL8aWEv52TBuXw06HA/8t7Ram/q9vSp5/DI=";
+    hash = "sha256-/baYTZ1n8otKOHx89FIisb1jzOfu40oVcOtc7jze6bc=";
   };
 
   nativeBuildInputs = [
     cmake
     nasm
-  ];
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ lld ];
 
   buildInputs = [
     zlib
@@ -54,6 +56,13 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/NixOS/nixpkgs/issues/144170
     (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
     (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+
+    # Silence incompatible pointer types error when building with Clang 23.
+    (lib.cmakeFeature "CMAKE_C_FLAGS" "-Wno-error=incompatible-pointer-types")
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Silence `ld: warning: arm64 function not 4-byte aligned` warnings on Darwin.
+    (lib.cmakeFeature "CMAKE_LINKER_TYPE" "LLD")
   ];
 
   nativeInstallCheckInputs = [

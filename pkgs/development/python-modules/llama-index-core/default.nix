@@ -53,6 +53,11 @@ buildPythonPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
 
+  patches = [
+    # https://github.com/run-llama/llama_index/pull/24260
+    ./pydantic-2.14-compat.patch
+  ];
+
   # When `llama-index` is imported, it uses `nltk` to look for the following files and tries to
   # download them if they aren't present.
   # https://github.com/run-llama/llama_index/blob/6efa53cebd5c8ccf363582c932fffde44d61332e/llama-index-core/llama_index/core/utils.py#L59-L67

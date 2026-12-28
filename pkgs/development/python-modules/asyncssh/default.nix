@@ -3,13 +3,12 @@
   bcrypt,
   buildPythonPackage,
   cryptography,
-  fetchPypi,
+  fetchFromGitHub,
+  fetchpatch,
   fido2,
   gssapi,
   ifaddr,
-  libnacl,
   libsodium,
-  nettle,
   openssh,
   openssl,
   pyopenssl,
@@ -20,21 +19,22 @@
   typing-extensions,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "asyncssh";
-  version = "2.24.1";
+  version = "2.24.2";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-78026bNfeYc1NbBkRKfJsKPGHZcIGyCMf90/2KQPHso=";
+  src = fetchFromGitHub {
+    owner = "ronf";
+    repo = "asyncssh";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-wby8Jo9m5YyJIRlu4XJALMT1XlOSeXE6w14PqmQXS9o=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
     cryptography
-    nettle
     typing-extensions
   ];
 
@@ -45,7 +45,6 @@ buildPythonPackage rec {
     fido2 = [ fido2 ];
     ifaddr = [ ifaddr ];
     gssapi = [ gssapi ];
-    libnacl = [ libnacl ];
     pkcs11 = [ python-pkcs11 ];
     pyOpenSSL = [ pyopenssl ];
   };
@@ -57,7 +56,7 @@ buildPythonPackage rec {
     openssl
     pytestCheckHook
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   patches = [
     # Reverts https://github.com/ronf/asyncssh/commit/4b3dec994b3aa821dba4db507030b569c3a32730
@@ -67,22 +66,15 @@ buildPythonPackage rec {
     # However that broke the test on NixOS, failing with
     # "Operation not permitted"
     ./fix-sftp-chmod-test-nixos.patch
-  ];
 
-  disabledTestPaths = [
-    # Disables windows specific test (specifically the GSSAPI wrapper for Windows)
-    "tests/sspi_stub.py"
+    # backport patch to fix tests with latest openssl
+    (fetchpatch {
+      url = "https://github.com/ronf/asyncssh/commit/1951b9117abc138f19ef590bbb2b7b7cc8830b9e.diff";
+      hash = "sha256-JOZ4jZnsp4TZ88QjUvCAdyvbCMNJkUCtYOmswlXwL0M=";
+    })
   ];
 
   disabledTests = [
-    # No PIN set
-    "TestSKAuthCTAP2"
-    # Requires network access
-    "test_connect_timeout_exceeded"
-    # Fails in the sandbox
-    "test_forward_remote"
-    # Seems weirdly filesystem specific
-    "test_put_name_too_long"
     # SFTP copy ends up with an empty file on ZFS
     "test_copy_max_requests"
   ]
@@ -96,7 +88,7 @@ buildPythonPackage rec {
   meta = {
     description = "Asynchronous SSHv2 Python client and server library";
     homepage = "https://asyncssh.readthedocs.io/";
-    changelog = "https://github.com/ronf/asyncssh/blob/v${version}/docs/changes.rst";
+    changelog = "https://github.com/ronf/asyncssh/blob/${finalAttrs.src.tag}/docs/changes.rst";
     license =
       with lib.licenses;
       OR [
@@ -105,4 +97,4 @@ buildPythonPackage rec {
       ];
     maintainers = [ ];
   };
-}
+})

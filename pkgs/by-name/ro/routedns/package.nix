@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "routedns";
-  version = "1.0.8";
+  version = "1.1.12";
 
   src = fetchFromGitHub {
     owner = "folbricht";
     repo = "routedns";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-PWfbSZxmuMh/GHbbvJWzLNfGuhbsvY6QtMbjqMs0dIc=";
+    hash = "sha256-Prl94sWLC9sUKwTKfHy8Etb3HF0EMmRPzNcRGne9USo=";
   };
 
-  vendorHash = "sha256-9PDztN2uXQ8rPC8dEAk5CWirdlvhxi6wzr0dE6mtEcc=";
+  vendorHash = "sha256-kIYvXX8B8HngKNGGoyHmO1lTbtT0YAUitF6DDGn6QL4=";
 
   subPackages = [ "./cmd/routedns" ];
 

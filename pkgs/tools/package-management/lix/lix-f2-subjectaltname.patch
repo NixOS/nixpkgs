@@ -1,0 +1,35 @@
+diff --git a/tests/functional2/store/test_fetch_credentials.py b/tests/functional2/store/test_fetch_credentials.py
+index 78d869a22..d3faa8fcc 100644
+--- a/tests/functional2/store/test_fetch_credentials.py
++++ b/tests/functional2/store/test_fetch_credentials.py
+@@ -74,6 +74,8 @@ def create_certs(files: Path):
+                 files / "server.csr",
+                 "-subj",
+                 "/CN=localhost",
++                "-addext",
++                "subjectAltName=DNS:localhost"
+             ]
+         ).returncode
+         == 0
+@@ -88,6 +90,8 @@ def create_certs(files: Path):
+                 "1",
+                 "-in",
+                 files / "server.csr",
++                "-copy_extensions",
++                "copy",
+                 "-CA",
+                 files / "ca.crt",
+                 "-CAkey",
+@@ -199,10 +203,8 @@ def test_fetch_missing_ca_option(
+
+         error = nix.nix(parameters).run().expect(1).stderr_plain
+
+-        assert (
+-            error
+-            == f"error: unable to download '{parameters[3]}': SSL certificate OpenSSL verify result: unable to get local issuer certificate (20) (curl error code=60)"
+-        )
++        assert f"error: unable to download '{parameters[3]}'" in error
++        assert "unable to get local issuer certificate" in error
+
+
+ @with_files(ssl_files)

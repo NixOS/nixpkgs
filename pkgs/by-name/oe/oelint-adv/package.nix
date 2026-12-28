@@ -3,18 +3,19 @@
   nix-update-script,
   python3Packages,
   fetchFromGitHub,
+  fetchpatch,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "oelint-adv";
-  version = "9.14.2";
+  version = "9.16.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "priv-kweihmann";
     repo = "oelint-adv";
     tag = finalAttrs.version;
-    hash = "sha256-llheZpVu1vEkMWTAJgLfgdnkQzvuQ3LHrBRV7kRgcxE=";
+    hash = "sha256-qOtUjUbn8WSOzRR7PMA6pLlJ5/GGxK8/7C7+Bu/uNlU=";
   };
 
   postPatch = ''
@@ -40,7 +41,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeCheckInputs = with python3Packages; [
     pytest-cov-stub
-    pytest-forked
+    (pytest-forked.overridePythonAttrs (old: {
+      patches = old.patches or [ ] ++ [
+        # https://github.com/pytest-dev/pytest-forked/pull/112
+        (fetchpatch {
+          url = "https://github.com/pytest-dev/pytest-forked/commit/011c39af6f9adc26ef2881d97b2df7bc77f3ab7d.patch";
+          hash = "sha256-gqGctTRRjLfivVpU4jJ4TessvHAXb6Mw58TeFLe+y24=";
+        })
+      ];
+    }))
     pytest-xdist
     pytestCheckHook
   ];

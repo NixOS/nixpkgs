@@ -50,7 +50,7 @@
   perlPackages,
   jansson,
   jose,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   testers,
   versionCheckHook,
@@ -60,7 +60,7 @@
 }:
 
 let
-  docbookFiles = "${docbook_xsl}/share/xml/docbook-xsl/catalog.xml:${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml";
+  docbookFiles = "${docbook-xsl-nons}/share/xml/docbook-xsl/catalog.xml:${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml";
   # NOTE: freeipa and sssd need to be built with the same version of python
   inherit (perlPackages) Po4a;
 in

@@ -40,6 +40,11 @@ buildPythonPackage (finalAttrs: {
     fetchSubmodules = true; # submodule at `loopy/target/c/compyte`
   };
 
+  patches = [
+    # Backport of https://github.com/inducer/loopy/commit/ff5e2e20277c4cc1bbe3f4e8dfb8fe7fac0750a7
+    ./fix-islpy-2026.2.patch
+  ];
+
   build-system = [ hatchling ];
 
   nativeBuildInputs = [ writableTmpDirAsHomeHook ];

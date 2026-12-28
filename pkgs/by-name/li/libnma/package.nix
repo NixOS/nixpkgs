@@ -12,7 +12,7 @@
   gnome,
   isocodes,
   libxml2,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_43,
   mobile-broadband-provider-info,
   gobject-introspection,
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     gobject-introspection
     gtk-doc
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_43
     libxml2
     vala

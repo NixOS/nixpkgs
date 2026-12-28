@@ -6,7 +6,7 @@ in
   lib,
   stdenv,
   stdenvNoCC,
-  substitute,
+  replaceVars,
 
   # Specifies the major version used for the SDK. Uses `hostPlatform.darwinSdkVersion` by default.
   darwinSdkMajorVersion ? lib.versions.major stdenv.hostPlatform.darwinSdkVersion,
@@ -66,13 +66,9 @@ stdenvNoCC.mkDerivation (
       # change often. Once `build-support` is available as a package (or some other mechanism), it should be changed
       # to whatever that replacement is.
       ./setup-hooks/role.bash
-      (substitute {
-        src = ./setup-hooks/sdk-hook.sh;
-        substitutions = [
-          "--subst-var-by"
-          "sdkVersion"
-          (lib.escapeShellArgs (lib.splitVersion sdkVersion))
-        ];
+      (replaceVars ./setup-hooks/sdk-hook.sh {
+        sdkVersion = lib.escapeShellArgs (lib.splitVersion sdkVersion);
+        out = null;
       })
     ];
 

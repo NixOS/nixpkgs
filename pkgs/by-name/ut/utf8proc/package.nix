@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  testers,
   # passthru.tests
   tmux,
   fcft,
@@ -30,8 +31,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   passthru.tests = {
     inherit fcft tmux arrow-cpp;
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
   };
 
   meta = {
@@ -39,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://juliastrings.github.io/utf8proc/";
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "libutf8proc" ];
+    cmakeConfigModules = [ "utf8proc" ];
     maintainers = [
       lib.maintainers.sternenseemann
     ];

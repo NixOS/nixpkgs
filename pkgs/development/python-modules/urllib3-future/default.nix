@@ -12,7 +12,7 @@
   pytest-asyncio,
   pytest-rerunfailures,
   pytest-timeout,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   python-socks,
   pythonOlder,
   qh3,
@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "urllib3-future";
-  version = "2.25.911";
+  version = "2.25.912";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "urllib3.future";
     tag = finalAttrs.version;
-    hash = "sha256-1kDSy9dPSI0BO+DwGlgyXJ5B6x6Ogpok5RuMCZU+J/o=";
+    hash = "sha256-CAUPX74XfHn2V1rgvJ7VYlZr5k4Of414w5b69Ppea/E=";
   };
 
   postPatch = ''
@@ -81,7 +81,7 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio
     pytest-rerunfailures
     pytest-timeout
-    pytestCheckHook
+    pytest9_1CheckHook
     tornado
     trustme
   ]

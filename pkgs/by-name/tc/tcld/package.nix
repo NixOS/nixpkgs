@@ -10,12 +10,12 @@
 
 buildGoModule (finalAttrs: {
   pname = "tcld";
-  version = "0.55.0";
+  version = "0.56.0";
   src = fetchFromGitHub {
     owner = "temporalio";
     repo = "tcld";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VbhjfcGSXMJr/oaSDA7s8EuJhmyCdFfyix4T0bTfNE0=";
+    hash = "sha256-N2VneoRDmpX52hfhsTUYAx60IaJThUIXFvSgJP0h6qc=";
     # Populate values from the git repository; by doing this in 'postFetch' we
     # can delete '.git' afterwards and the 'src' should stay reproducible.
     leaveDotGit = true;
@@ -39,8 +39,8 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git.
   preBuild = ''
-    ldflags+=" -X=github.com/temporalio/tcld/app.date=$(cat SOURCE_DATE_EPOCH)"
-    ldflags+=" -X=github.com/temporalio/tcld/app.commit=$(cat COMMIT)"
+    ldflags+=("-X=github.com/temporalio/tcld/app.date=$(cat SOURCE_DATE_EPOCH)")
+    ldflags+=("-X=github.com/temporalio/tcld/app.commit=$(cat COMMIT)")
   '';
 
   # FIXME: Remove after https://github.com/temporalio/tcld/pull/447 lands.
@@ -63,6 +63,8 @@ buildGoModule (finalAttrs: {
   versionCheckProgramArg = "version";
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Temporal cloud cli";

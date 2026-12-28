@@ -8,13 +8,13 @@
 buildHomeAssistantComponent rec {
   owner = "toreamun";
   domain = "amshan";
-  version = "2024.12.0";
+  version = "2026.12.4";
 
   src = fetchFromGitHub {
     owner = "toreamun";
     repo = "amshan-homeassistant";
     tag = version;
-    hash = "sha256-L7TGdUjDvIRP9dHIkng9GYwilmRzhGbUK6ivx8PVtQ4=";
+    hash = "sha256-5tSr+5Rn2MiDPa7ximuvs0LgBtKoEojc5qh1O1eKcwY=";
   };
 
   dependencies = [

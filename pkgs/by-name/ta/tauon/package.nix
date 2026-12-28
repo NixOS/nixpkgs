@@ -31,37 +31,20 @@
   pulseaudio,
   rustPlatform,
   withDiscordRPC ? true,
+  withTransliteration ? true,
 }:
-let
-  version = "14.0.0";
+python3Packages.buildPythonApplication (finalAttrs: {
+  pname = "tauon";
+  version = "15.2.0";
+
+  pyproject = true;
+
   src = fetchFromGitHub {
     owner = "Taiko2k";
     repo = "Tauon";
-    tag = "v${version}";
-    hash = "sha256-IKPNXKVI1hDrl3uJEBqYu2HU4YewaP1L0tJ6bup3YG8=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-MVOjSNZqs4anroGaeeUMRuzeHU2GVwYSiJtQtGxr5gM=";
   };
-
-  lrclib-solver = rustPlatform.buildRustPackage {
-    pname = "lrclib-solver";
-    inherit version;
-    src = "${src}/src/lrclib-solver";
-    cargoHash = "sha256-uNEf0d462W9mJHGLeAE/aLjpyzKT5orKZ7BYQ+53msY=";
-
-    meta = {
-      mainProgram = "lrclib-solver";
-      license = lib.licenses.gpl3;
-      maintainers = with lib.maintainers; [
-        jansol
-        alfarel
-      ];
-      platforms = lib.platforms.linux ++ lib.platforms.darwin;
-    };
-  };
-in
-python3Packages.buildPythonApplication {
-  pname = "tauon";
-  pyproject = true;
-  inherit version src;
 
   postUnpack = ''
     rmdir source/src/phazor/kissfft
@@ -81,6 +64,9 @@ python3Packages.buildPythonApplication {
 
   # tauon is a C++ binary embedding Python, so wrapPythonPrograms ignores it.
   dontWrapPythonPrograms = true;
+
+  # python project is called tauon-music-box
+  dontCheckPythonMetadata = true;
 
   nativeBuildInputs = [
     cmake
@@ -135,9 +121,12 @@ python3Packages.buildPythonApplication {
       setproctitle
       tidalapi
       unidecode
+      watchdog
       zeroconf
     ]
     ++ lib.optional withDiscordRPC pypresence
+    # ~400MB with DB
+    ++ lib.optional withTransliteration janome
     ++ lib.optional stdenv.hostPlatform.isLinux dbus-python;
 
   makeWrapperArgs = [
@@ -185,16 +174,33 @@ python3Packages.buildPythonApplication {
     mkdir -p $out/share/icons/hicolor/scalable/apps
     install -Dm644 extra/tauonmb{,-symbolic}.svg $out/share/icons/hicolor/scalable/apps
 
-    ln -s ${lib.getExe lrclib-solver} $out/${python3Packages.python.sitePackages}/tauon/lrclib-solver
+    ln -s ${lib.getExe finalAttrs.passthru.lrclib-solver} $out/${python3Packages.python.sitePackages}/tauon/lrclib-solver
   '';
 
-  passthru = { inherit lrclib-solver; };
+  passthru = {
+    lrclib-solver = rustPlatform.buildRustPackage {
+      pname = "lrclib-solver";
+      inherit (finalAttrs) version;
+      src = "${finalAttrs.src}/src/lrclib-solver";
+      cargoHash = "sha256-uNEf0d462W9mJHGLeAE/aLjpyzKT5orKZ7BYQ+53msY=";
+
+      meta = {
+        mainProgram = "lrclib-solver";
+        license = lib.licenses.gpl3;
+        maintainers = with lib.maintainers; [
+          jansol
+          alfarel
+        ];
+        platforms = lib.platforms.linux ++ lib.platforms.darwin;
+      };
+    };
+  };
 
   meta = {
     description = "Linux desktop music player from the future";
     mainProgram = "tauon";
     homepage = "https://tauonmusicbox.rocks/";
-    changelog = "https://github.com/Taiko2k/Tauon/releases/tag/v${version}";
+    changelog = "https://github.com/Taiko2k/Tauon/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3;
     maintainers = with lib.maintainers; [
       jansol
@@ -202,4 +208,4 @@ python3Packages.buildPythonApplication {
     ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
-}
+})

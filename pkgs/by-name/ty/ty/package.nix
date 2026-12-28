@@ -20,7 +20,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ty";
-  version = "1.4.0";
+  version = "1.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     repo = "ty";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-WVDjmwGIP687xPA2a93CEQUwJ+sOxjdjRU+vgmMzbdU=";
+    hash = "sha256-AO1BllUxgysYiKu/bwXdUQkSE8KJIP9ePX83lYKyd88=";
   };
 
   # For Darwin platforms, remove the integration test for file notifications,
@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoBuildFlags = [ "--package=ty" ];
 
-  cargoHash = "sha256-MVoTnZ84qyeQHFQ/vECP1yZ8GPzVGQ4QOT7MFxVe3cU=";
+  cargoHash = "sha256-ptI4egyxInMaCNOACk3RtYaDvWOYfpXJIWYxDvw4Af8=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -99,6 +99,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion --cmd ty \
         --bash <(${emulator} $out/bin/ty generate-shell-completion bash) \
         --fish <(${emulator} $out/bin/ty generate-shell-completion fish) \
+        --nushell <(${emulator} $out/bin/ty generate-shell-completion nushell) \
         --zsh <(${emulator} $out/bin/ty generate-shell-completion zsh)
     ''
   );

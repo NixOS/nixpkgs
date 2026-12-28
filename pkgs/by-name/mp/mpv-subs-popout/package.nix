@@ -25,6 +25,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
   buildInputs = [ openssl ];
 
+  postInstall = ''
+    install -Dm644 share/mpv-subs-popout.desktop -t $out/share/applications
+    install -Dm644 share/mpv-subs-popout.svg -t $out/share/icons/hicolor/scalable/apps
+  '';
+
   meta = {
     description = "Little application that makes it possible to display mpv's subs anywhere you want. With translation features";
     homepage = "https://github.com/sdaqo/mpv-subs-popout";

@@ -13,20 +13,20 @@
 }:
 
 let
-  version = "0.22.4";
+  version = "0.23.1";
 
   src = fetchFromGitHub {
     owner = "f-koehler";
     repo = "KTailctl";
     tag = "v${version}";
-    hash = "sha256-MZlzzMy1unm3xWtkJhMBy3rE7g1dAUEBPk4CA/VpchM=";
+    hash = "sha256-kW3T8MCIYUF75zjvXF3FEH9IOL6CQF5r7UMtpqeBuR4=";
   };
 
   goModules = fetchGoModules {
     pname = "ktailctl-go-wrapper";
     inherit src version;
     modRoot = "src/tailscale/wrapper";
-    hash = "sha256-MnaVaQ2rJDH2EwiuAJms+KdMde4T/js2Q8ktvDNYExg=";
+    hash = "sha256-XfO1NUS9AIX02t+s150tHIC0N/NcOE7t4IVGmW2tdnc=";
   };
 in
 stdenv.mkDerivation {
@@ -62,6 +62,7 @@ stdenv.mkDerivation {
     knotifications
     kwindowsystem
     nlohmann_json
+    threadweaver
     qqc2-desktop-style
     qtbase
     qtdeclarative

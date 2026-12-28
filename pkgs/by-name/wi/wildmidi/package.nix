@@ -6,35 +6,30 @@
   cmake,
   alsa-lib,
   freepats,
+  testers,
 }:
 
 let
   defaultCfgPath = "${placeholder "out"}/etc/wildmidi/wildmidi.cfg";
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "wildmidi";
   version = "0.5.0";
 
   src = fetchFromGitHub {
     owner = "Mindwerks";
     repo = "wildmidi";
-    rev = "${pname}-${version}";
-    sha256 = "sha256-KFJW2m7TJ0RExK/C0XHyOefKGFLUszl7Jh6l10NjeHM=";
+    tag = "wildmidi-${finalAttrs.version}";
+    hash = "sha256-KFJW2m7TJ0RExK/C0XHyOefKGFLUszl7Jh6l10NjeHM=";
   };
 
   nativeBuildInputs = [ cmake ];
 
   buildInputs = lib.optionals stdenv.buildPlatform.isLinux [
     alsa-lib
-    stdenv.cc.libc # couldn't find libm
   ];
 
-  preConfigure = ''
-    # https://github.com/Mindwerks/wildmidi/issues/236
-    substituteInPlace src/wildmidi.pc.in \
-      --replace '$'{exec_prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
-      --replace '$'{exec_prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@
-  '';
+  strictDeps = true;
 
   cmakeFlags = [
     "-DWILDMIDI_CFG=${defaultCfgPath}"
@@ -55,6 +50,17 @@ stdenv.mkDerivation rec {
       ln -s ${defaultCfg} ${defaultCfgPath}
     '';
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
+  __structuredAttrs = true;
+
   meta = {
     description = "Software MIDI player and library";
     mainProgram = "wildmidi";
@@ -67,5 +73,7 @@ stdenv.mkDerivation rec {
     license = lib.licenses.lgpl3;
     platforms = lib.platforms.unix;
     maintainers = [ lib.maintainers.bjornfor ];
+    pkgConfigModules = [ "wildmidi" ];
+    cmakeConfigModules = [ "WildMidi" ];
   };
-}
+})

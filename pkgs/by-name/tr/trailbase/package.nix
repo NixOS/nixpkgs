@@ -37,13 +37,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "trailbaseio";
     repo = "trailbase";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cWaFuB2PQTTAee36bLjl/BBkPhh/y7kYEMu8zfjWDeA=";
+    hash = "sha256-CCVcmb+O7wd6NfTubeyCUKyyQqrHIcQqPXcFYlHIDPg=";
     fetchSubmodules = true;
-    fetchTags = true; # required for `git describe`. implies `leaveDotGit`
-    postFetch = ''
+    postCheckout = ''
       pushd $out
+      # fetchgit will fetch the given tag.
       git describe --tags --match=v* --long > describe.txt
-      rm -rf .git
       popd
     '';
   };

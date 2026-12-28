@@ -9,7 +9,7 @@
   iperf,
   lib,
   libbpf,
-  llvmPackages,
+  llvmPackages_21,
   luajit,
   makeWrapper,
   netperf,
@@ -20,7 +20,9 @@
   replaceVars,
   zip,
 }:
-
+let
+  llvmPackages = llvmPackages_21; # currently it won't build with newer LLVM
+in
 python3Packages.buildPythonApplication rec {
   pname = "bcc";
   version = "0.37.0";

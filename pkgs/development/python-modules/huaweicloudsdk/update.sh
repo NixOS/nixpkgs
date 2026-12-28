@@ -22,7 +22,7 @@ fi
 
 archive_url="https://github.com/${owner}/${repo}/archive/refs/tags/v${version}.tar.gz"
 prefetched_hash=$(nix-prefetch-url --type sha256 "$archive_url")
-sri_hash="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$prefetched_hash")"
+sri_hash="$(nix-hash --to-sri --type sha256 "$prefetched_hash")"
 
 tmp_dir=$(mktemp -d)
 cleanup() {

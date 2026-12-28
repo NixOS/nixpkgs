@@ -60,7 +60,7 @@
   docbook_xml_dtd_412,
   docbook_xml_dtd_42,
   docbook_xml_dtd_43,
-  docbook_xsl,
+  docbook-xsl-nons,
   gtk-doc,
   libxslt,
   python3,
@@ -194,7 +194,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Docs
     gtk-doc
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_412
     docbook_xml_dtd_42
     docbook_xml_dtd_43

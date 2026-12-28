@@ -83,6 +83,20 @@ stdenv.mkDerivation (finalAttrs: {
         ''gz-tools${lib.versions.major finalAttrs.version}_([\d\.]+)''
       ];
     };
+    testPlugin =
+      pkg: cmd:
+      testers.runCommand {
+        name = "${pkg.pname}-gz-plugin-test";
+        nativeBuildInputs = [
+          finalAttrs.finalPackage
+          pkg
+        ];
+        script = ''
+          gz ${cmd} --version
+          gz help | grep -Fw "${cmd}"
+          touch $out
+        '';
+      };
     tests = {
       smoke = testers.runCommand {
         name = "gz-tools-smoke-test";
@@ -97,6 +111,8 @@ stdenv.mkDerivation (finalAttrs: {
       };
     };
   };
+
+  setupHook = ./setup-hook.sh;
 
   __structuredAttrs = true;
   strictDeps = true;

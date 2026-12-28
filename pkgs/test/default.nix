@@ -178,6 +178,10 @@ in
 
   go = recurseIntoAttrs (callPackage ../build-support/go/tests.nix { });
 
+  zig = recurseIntoAttrs {
+    fetchDeps = callPackage ../development/compilers/zig/tests/fetcher.nix { };
+  };
+
   lake = callPackage ../build-support/lake/test { };
 
   pkg-config = recurseIntoAttrs (callPackage ../top-level/pkg-config/tests.nix { });

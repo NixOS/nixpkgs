@@ -9,16 +9,16 @@
   pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "term-image";
-  version = "0.7.2";
+  version = "0.7.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AnonymouX47";
     repo = "term-image";
-    tag = "v${version}";
-    hash = "sha256-uA04KHKLXW0lx1y5brpCDARLac4/C8VmVinVMkEtTdM=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-G6e3/3s0YMaWPC4kVPTzkTJpq0laEheRPuypEJBbg+w=";
   };
 
   # Override the overly strict `tool.pytest.ini_options.filterwarnings`
@@ -27,9 +27,7 @@ buildPythonPackage rec {
       --replace-fail '"error"' '#"error"'
   '';
 
-  build-system = [
-    setuptools
-  ];
+  build-system = [ setuptools ];
 
   dependencies = [
     requests
@@ -45,7 +43,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     pytestCheckHook
   ]
-  ++ optional-dependencies.urwid;
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   disabledTestPaths = [
     # test_url needs online access
@@ -57,8 +55,8 @@ buildPythonPackage rec {
   meta = {
     description = "Display images in the terminal with python";
     homepage = "https://github.com/AnonymouX47/term-image";
-    changelog = "https://github.com/AnonymouX47/term-image/releases/tag/v${version}";
+    changelog = "https://github.com/AnonymouX47/term-image/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ liff ];
   };
-}
+})

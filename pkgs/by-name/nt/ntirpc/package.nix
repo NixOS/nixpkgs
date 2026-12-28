@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ntirpc";
-  version = "15.11"; # nixpkgs-update: no auto update
+  version = "16.0"; # nixpkgs-update: no auto update
 
   src = fetchFromGitHub {
     owner = "nfs-ganesha";
     repo = "ntirpc";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-CgSRianPcCuWyTY+VKMK3aQXjhBO7F7pDlY8oUAdTag=";
+    hash = "sha256-dkjRXkImP8o4/1BrBzW21NlJ6q55E4/11gfaCocxFq4=";
   };
 
   outputs = [

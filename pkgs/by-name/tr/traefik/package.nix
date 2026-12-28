@@ -30,10 +30,10 @@ buildGo127Module (finalAttrs: {
 
     CODENAME=$(grep -Po "CODENAME \?=\s\K.+$" Makefile)
 
-    ldflags="-s"
-    ldflags+=" -w"
-    ldflags+=" -X github.com/traefik/traefik/v${lib.versions.major finalAttrs.version}/pkg/version.Version=${finalAttrs.version}"
-    ldflags+=" -X github.com/traefik/traefik/v${lib.versions.major finalAttrs.version}/pkg/version.Codename=$CODENAME"
+    ldflags=("-s")
+    ldflags+=("-w")
+    ldflags+=("-X github.com/traefik/traefik/v${lib.versions.major finalAttrs.version}/pkg/version.Version=${finalAttrs.version}")
+    ldflags+=("-X github.com/traefik/traefik/v${lib.versions.major finalAttrs.version}/pkg/version.Codename=$CODENAME")
   '';
 
   passthru.tests = {
@@ -41,6 +41,8 @@ buildGo127Module (finalAttrs: {
   };
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://traefik.io";

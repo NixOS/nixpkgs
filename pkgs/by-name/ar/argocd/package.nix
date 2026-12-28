@@ -13,13 +13,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "argocd";
-  version = "3.6.6";
+  version = "3.6.7";
 
   src = fetchFromGitHub {
     owner = "argoproj";
     repo = "argo-cd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CKJWGHlF/rGRIyb8ZVulz4MFTv+61RiuN5zKDwoKRXM=";
+    hash = "sha256-MCHTKMO7plZuUZ8ZG1RgWESSQWNHxpHLGyzA4lUoVyE=";
   };
 
   ui = stdenv.mkDerivation (uiAttrs: {
@@ -87,7 +87,7 @@ buildGoModule (finalAttrs: {
   prePatch = ''
     export KUBECTL_VERSION=$(go list -m -f '{{.Version}}' k8s.io/kubectl)
     echo using $KUBECTL_VERSION
-    ldflags="''${ldflags} -X github.com/argoproj/argo-cd/v3/common.kubectlVersion=''${KUBECTL_VERSION}"
+    ldflags+=("-X github.com/argoproj/argo-cd/v3/common.kubectlVersion=''${KUBECTL_VERSION}")
   '';
   installPhase = ''
     runHook preInstall

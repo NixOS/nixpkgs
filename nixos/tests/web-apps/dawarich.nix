@@ -59,7 +59,7 @@
         };
     };
 
-  testScript = ''
+  testScript = /* py */ ''
     import json
 
     machine.wait_for_unit("dawarich.target")
@@ -69,6 +69,17 @@
     machine.succeed("test -S /run/dawarich/web.sock")
     machine.fail("curl --fail http://127.0.0.1:3000/")
     machine.succeed("curl --fail http://localhost/")
+
+    # Create admin user via ruby console (http endpoint requires CSRF token)
+    machine.succeed("""
+      dawarich-rails runner "User.create!(
+        email: 'demo@dawarich.app',
+        password: 'safepassword',
+        password_confirmation: 'safepassword',
+        admin: true,
+        status: :active,
+        active_until: 100.years.from_now)"
+    """)
 
     # Get API key via ruby console
     api_key = machine.succeed("dawarich-rails runner \"puts User.find_by(email: 'demo@dawarich.app').api_key\"").strip().split("\n")[-1]

@@ -9,8 +9,8 @@
   extraEnv ? { },
 }:
 
-# steam.buildRuntimeEnv needs the i686 package set
-if stdenv.hostPlatform.system != "x86_64-linux" then
+# steam.buildRuntimeEnv is Linux-only
+if !stdenv.hostPlatform.isLinux then
   quiver-launcher-unwrapped
 else
   steam.buildRuntimeEnv {

@@ -1,12 +1,24 @@
 {
   lib,
+  stdenv,
   callPackage,
+  chromium,
   cloudflared,
   symlinkJoin,
   makeBinaryWrapper,
   enableAzureDevOps ? false,
   azure-cli,
   azure-cli-extensions,
+  browser ?
+    if
+      lib.elem stdenv.hostPlatform.system [
+        "x86_64-linux"
+        "aarch64-linux"
+      ]
+    then
+      chromium
+    else
+      null,
   enableBitbucket ? false,
   bitbucket-cli,
   enableClaude ? false,
@@ -34,6 +46,10 @@
 }:
 
 let
+  withBrowser = browser != null;
+  browserAppArmorPath =
+    if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
+
   runtimePackages =
     lib.optionals enableAzureDevOps [
       (azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
@@ -49,10 +65,6 @@ let
     ++ lib.optionals enableJujutsu [ jujutsu ]
     ++ lib.optionals enableOpencode [ opencode ];
 
-  # The resource monitor sidecar is a separate Rust binary that upstream only
-  # builds in its electron-builder pipeline, not in `build:desktop`. The server
-  # checks this variable before any bundled location, and the desktop app's
-  # server child inherits it.
   wrapperArgs =
     lib.optionals (runtimePackages != [ ]) [
       "--prefix"
@@ -60,27 +72,34 @@ let
       ":"
       (lib.makeBinPath runtimePackages)
     ]
-    # Use nixpkgs cloudflared for T3 Connect instead of downloading a copy at runtime.
     ++ [
+      # Use nixpkgs cloudflared for T3 Connect instead of downloading a copy at runtime.
       "--set-default"
       "T3CODE_CLOUDFLARED_PATH"
       (lib.getExe cloudflared)
-    ]
-    # Upstream has no setting to turn telemetry off, so opt out by default.
-    # https://github.com/pingdotgg/t3code/issues/1397
-    ++ [
+      # Opt out by default until upstream provides a setting.
+      # https://github.com/pingdotgg/t3code/issues/1397
       "--set-default"
       "T3CODE_TELEMETRY_ENABLED"
       (lib.boolToString enableTelemetry)
     ]
+    # Both launchers use the separately built resource monitor.
     ++ lib.optionals enableResourceMonitor [
       "--set-default"
       "T3CODE_RESOURCE_MONITOR_PATH"
       (lib.getExe t3code-resource-monitor)
+    ]
+    ++ lib.optionals withBrowser [
+      "--set-default"
+      "T3CODE_BROWSER_PATH"
+      (lib.getExe browser)
+      "--set-default"
+      "T3CODE_BROWSER_APPARMOR_PATH"
+      browserAppArmorPath
     ];
 
 in
-symlinkJoin {
+symlinkJoin (finalAttrs: {
   pname = "t3code";
   inherit (t3code-unwrapped) version;
   __structuredAttrs = true;
@@ -90,15 +109,22 @@ symlinkJoin {
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 
-  postBuild = lib.optionalString (wrapperArgs != [ ]) ''
-    for program in "$out/bin"/*; do
-      wrapProgram "$program" ${lib.escapeShellArgs wrapperArgs}
-    done
+  postBuild = ''
+    wrapProgram "$out/bin/t3" ${lib.escapeShellArgs wrapperArgs}
+    wrapProgram "$out/bin/t3code-desktop" ${lib.escapeShellArgs wrapperArgs} \
+      --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop"
   '';
 
   passthru = {
     unwrapped = t3code-unwrapped;
     resourceMonitor = t3code-resource-monitor;
+  }
+  // lib.optionalAttrs withBrowser {
+    inherit browser;
+    tests.browser = callPackage ./browser-test.nix {
+      inherit browser;
+      t3code = finalAttrs.finalPackage;
+    };
   }
   // t3code-unwrapped.passthru;
 
@@ -110,9 +136,11 @@ symlinkJoin {
       downloadPage
       changelog
       license
+      sourceProvenance
       maintainers
       mainProgram
+      mainDarwinApp
       platforms
       ;
   };
-}
+})

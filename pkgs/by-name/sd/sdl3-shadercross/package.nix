@@ -13,7 +13,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sdl3-shadercross";
-  version = "0-unstable-2026-12-02";
+  version = "0-unstable-2026-12-18";
 
   outputs = [
     "out"
@@ -24,8 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "libsdl-org";
     repo = "SDL_shadercross";
-    rev = "44d743a8035bb1fb888ffd86c3b1ec30d4ddb2a6";
-    hash = "sha256-US4h/kiJNgV8t4O1NlGFRpiDISAEpwrCJr7GCFG/Bbg=";
+    rev = "45ffcfb83004651755c816c196666d0d7456ee63";
+    hash = "sha256-ru8se53xo6DBR/qUM9sOzjT5J8eZexBlR9OdwRdjvJM=";
   };
 
   strictDeps = true;

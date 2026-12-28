@@ -18,7 +18,9 @@
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
-  pname = "caelestia-cli";
+  # Upstream's pyproject.toml names the Python distribution `caelestia`, while
+  # the repository and Nixpkgs attribute are named `caelestia-cli`.
+  pname = "caelestia";
   version = "1.1.4";
 
   src = fetchFromGitHub {

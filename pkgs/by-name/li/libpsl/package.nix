@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   buildPackages,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_43,
   gtk-doc,
   meson,
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook_xml_dtd_43
-    docbook_xsl
+    docbook-xsl-nons
     gtk-doc
     libxslt
     meson

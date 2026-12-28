@@ -21,7 +21,7 @@
   libxml2,
   libsoup_3,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_42,
   samba,
   libmtp,
@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     wrapGAppsHook3
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_42
   ];
 

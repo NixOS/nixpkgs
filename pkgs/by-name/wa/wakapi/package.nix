@@ -6,7 +6,7 @@
   nix-update-script,
 }:
 let
-  version = "2.19.1";
+  version = "2.20.0";
 in
 buildGoLatestModule {
   pname = "wakapi";
@@ -16,10 +16,10 @@ buildGoLatestModule {
     owner = "muety";
     repo = "wakapi";
     tag = version;
-    hash = "sha256-An2s/bwpfI7CEahkfpc3bOq+AxDICeaNOxJyc5vj1k0=";
+    hash = "sha256-RoczuWGkUXYcAW0xk6TEDl50VGEGYF1Sea1ckELMEVs=";
   };
 
-  vendorHash = "sha256-/jOe6MqV8dUMqIUV87xuICYvx3ZzCj+OL1eVWIif1Zg=";
+  vendorHash = "sha256-AvRJFNH8E57p5JNMguU5sj8rBzTn3aRuQMoFjajux3E=";
 
   # Not a go module required by the project, contains development utilities
   excludedPackages = [ "scripts" ];

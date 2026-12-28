@@ -15,15 +15,15 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rust-analyzer-unwrapped";
-  version = "2026-12-14";
+  version = "2026-12-21";
 
-  cargoHash = "sha256-dlKrCvX0BVwY0LonYoKQVJf7p0BCHLdQdOsmIpdeahU=";
+  cargoHash = "sha256-UBJ9hmIRBAl7o7eS05x1GDvKZ6u2hAIcmVJIePYyxD4=";
 
   src = fetchFromGitHub {
     owner = "rust-lang";
     repo = "rust-analyzer";
     rev = finalAttrs.version;
-    hash = "sha256-qQ9AgsSQTbAjZoMswLVI6NJkX8BhGL7+cxvUCBKeKvg=";
+    hash = "sha256-skLD7QK2YmoUpxTv3sLDC2NVgENq4anMEcbAuTG1640=";
   };
 
   cargoBuildFlags = [

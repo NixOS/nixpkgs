@@ -1,0 +1,11 @@
+--- a/src/pip/_vendor/__init__.py
++++ b/src/pip/_vendor/__init__.py
+@@ -102,6 +102,8 @@ if DEBUNDLED:
+     vendored("requests.packages.urllib3.util.timeout")
+     vendored("requests.packages.urllib3.util.url")
+     vendored("resolvelib")
++    vendored("resolvelib.resolvers")
++    vendored("resolvelib.resolvers.abstract")
+     vendored("rich")
+     vendored("rich.console")
+     vendored("rich.highlighter")

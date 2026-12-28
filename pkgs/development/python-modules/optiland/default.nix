@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   stdenv,
 
   # build-system
@@ -22,9 +23,12 @@
   vtk,
 
   # tests
+  mesa,
   pytestCheckHook,
   pytest-xdist,
+  rich,
   writableTmpDirAsHomeHook,
+  xvfb,
 
   # optional-dependencies
   pyside6,
@@ -34,15 +38,23 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "optiland";
-  version = "0.6.3";
+  version = "0.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "optiland";
     repo = "optiland";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iyTvY+aqczzNCa13i/PnEiVAxXlqw9TWviqBANBV/sw=";
+    hash = "sha256-kbdmYgo+qpsEtEUjmTFBIavjJ7ZCwcDFj6e9zRJ3HbU=";
   };
+  patches = [
+    # From https://github.com/optiland/optiland/pull/1526, fixing a test
+    # failure described at https://github.com/optiland/optiland/issues/1523
+    (fetchpatch {
+      url = "https://github.com/optiland/optiland/commit/690a46f59656a1677de6f08194d84f2879a6a8f0.patch";
+      hash = "sha256-9jdjV3e2qbcZWlR+R1OWd948ojni0eGJE+qQG7HeN+Q=";
+    })
+  ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \
@@ -86,10 +98,28 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     pytest-xdist
     writableTmpDirAsHomeHook
+    rich
+  ]
+  # The 3D viewer tests render with VTK's OpenGL2 backend, which needs an X
+  # display and a GL implementation. Upstream's CI runs the suite under
+  # xvfb-run with mesa, see .github/workflows/ci.yml.
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    mesa.llvmpipeHook
+    xvfb
   ]
   # No need for optional-dependencies.gui, as the relevant tests requiring the
   # gui dependencies are disabled below.
   ++ finalAttrs.finalPackage.passthru.optional-dependencies.torch;
+
+  preCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
+    export DISPLAY=:$((2000 + RANDOM % 1000))
+    Xvfb "$DISPLAY" -screen 0 1280x1024x24 &
+    xvfbPid=$!
+  '';
+
+  postCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
+    kill "$xvfbPid"
+  '';
 
   disabledTestPaths = [
     # From some reason, importing pyside6 during tests causes a core dump of the
@@ -103,6 +133,9 @@ buildPythonPackage (finalAttrs: {
     # https://github.com/optiland/optiland/issues/927
     "tests/regression/test_golden_snapshots.py::test_golden_snapshot[backend=numpy-wide_fov]"
     "tests/regression/test_golden_snapshots.py::test_golden_snapshot[backend=torch-wide_fov]"
+    # These render through VTK, for which we have no virtual display on Darwin.
+    "tests/visualization/test_viewer_3d_camera_and_export.py"
+    "tests/visualization/system/test_gltf_export.py"
   ];
 
   pythonImportsCheck = [

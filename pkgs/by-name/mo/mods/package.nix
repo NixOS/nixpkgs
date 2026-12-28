@@ -70,6 +70,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/mods completion zsh)
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "AI on the command line";
     homepage = "https://github.com/charmbracelet/mods";

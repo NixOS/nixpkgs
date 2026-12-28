@@ -5,6 +5,7 @@
   pytestCheckHook,
   hypothesis,
   levenshtein,
+  rapidfuzz,
   setuptools,
 }:
 
@@ -26,7 +27,14 @@ buildPythonPackage rec {
 
   build-system = [ setuptools ];
 
-  dependencies = [ levenshtein ];
+  pythonRelaxDeps = [
+    "rapidfuzz"
+  ];
+
+  dependencies = [
+    levenshtein
+    rapidfuzz
+  ];
 
   nativeCheckInputs = [
     hypothesis

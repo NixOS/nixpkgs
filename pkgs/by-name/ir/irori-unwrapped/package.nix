@@ -53,7 +53,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "irori-unwrapped";
-  version = "1.6.5";
+  version = "1.6.8";
 
   __structuredAttrs = true;
 
@@ -61,7 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "irori-app";
     repo = "irori";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-W/l3E7ccP+wu7z8Dqo29ZOBHJNAhmR02gImLrLWc6tw=";
+    hash = "sha256-ttyxrsGX0FOHeOVLonYmLcNQfYv5JqLFOKRsgYkiP1k=";
   };
 
   nativeBuildInputs = [
@@ -89,14 +89,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     webkitgtk_4_1
   ];
 
-  cargoHash = "sha256-TWZwo3cxGHxm1/Fo0/UYWV8VJ6w9UDmqllElyVtcKWo=";
+  cargoHash = "sha256-3SipXsZOZD6mnrI8YJ4IbY1OgmMoRZCt9LMqX0Fg6pc=";
 
   env = {
     CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
     CARGO_PROFILE_RELEASE_LTO = "thin";
   }
   // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-    RUSTFLAGS = "-C link-arg=-fuse-ld=lld -C link-arg=-Wl,--icf=safe -C link-arg=-Wl,-z,pack-relative-relocs";
+    RUSTFLAGS = "-C link-arg=-fuse-ld=lld -C link-arg=-Wl,--icf=safe -C link-arg=-Wl,-z,pack-relative-relocs -C force-unwind-tables=no";
   };
 
   nativeCheckInputs = [
@@ -110,23 +110,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doCheck = !stdenv.hostPlatform.isDarwin;
 
   checkFlags = [
-    "--skip=allocator::tests::linux_mimalloc_disables_thp_without_prctl_thp_disable"
-    "--skip=sync::tests::syncs_with_another_device_through_a_folder"
-    "--skip=aurelia::tests::cli_wrapper_parses_all_json_commands_and_streams_progress"
-    "--skip=aurelia::tests::steam_store_ops_and_automatic_vac_fallback_end_to_end"
-    "--skip=workshop::tests::workshop_adapter_roundtrips_browse_status_subscribe_and_unsubscribe"
-    "--skip=install::update::tests::streaming_update_space_uses_largest_staged_file_not_sum_of_replacements"
-    "--skip=palette::tests::ui::finds_games_by_search_and_follows_the_running_ones"
+    "--skip"
+    "allocator::tests::linux_mimalloc_disables_thp_without_prctl_thp_disable"
+    "--skip"
+    "install::update::tests::streaming_update_space_uses_largest_staged_file_not_sum_of_replacements"
+    "--skip"
+    "view::pass2_tests::mod_store_two_col_nav_osk_cards_and_detail"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
+    "--skip"
+    "emulators::tests::platform_dialog_offers_choose_program_on_retroarch_core_rows_only_while_retroarch_is_missing"
+    "--skip"
+    "manager::tests::install_regression_tests::in_place_update_stages_and_keeps_rollback_in_target_parent"
   ];
 
   postInstall =
     lib.optionalString stdenv.hostPlatform.isLinux ''
-      install -Dm644 packaging/irori.desktop -t $out/share/applications
+      install -Dm644 packaging/app.irori.Irori.desktop -t $out/share/applications
       install -Dm644 packaging/session/irori-session.desktop -t $out/share/wayland-sessions
       substituteInPlace $out/share/wayland-sessions/irori-session.desktop \
         --replace-fail "Exec=irori-session" "Exec=$out/bin/irori-session"
-      install -Dm644 packaging/irori.svg -t $out/share/icons/hicolor/scalable/apps
-      install -Dm644 packaging/irori-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps
+      install -Dm644 packaging/app.irori.Irori.svg -t $out/share/icons/hicolor/scalable/apps
+      install -Dm644 packaging/app.irori.Irori-symbolic.svg -t $out/share/icons/hicolor/symbolic/apps
       install -Dm644 packaging/linux/app.irori.Irori.metainfo.xml -t $out/share/metainfo
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -185,12 +190,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
               grim # screenshots
               pciutils # system info
               pulseaudio # volume controls (pactl)
+              umu-launcher # Proton games
               vulkan-tools # system info
               xdg-utils # opening links, irori:// and nxm:// handlers
               zenity # winetricks
-            ]
-            ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64) [
-              umu-launcher # Proton games
             ]
           )
         }
@@ -209,7 +212,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoTestFlags = [ "--workspace" ] ++ lib.optionals (!withWebLogin) [ "--exclude=irori-sign-in" ];
 
   checkType = "ci";
-  dontUseCargoParallelTests = true;
+  useNextest = true;
   dontWrapGApps = true;
 
   passthru = {
@@ -220,8 +223,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Native game launcher for Epic, GOG, Amazon, itch.io, Steam and emulators";
     longDescription = ''
-      On x86_64-linux, use the `irori` package, which runs Irori inside the Steam runtime.
-      On aarch64-linux, use `irori-unwrapped`. Irori downloads arm64 Proton builds with FEX
+      On Linux, use the `irori` package, which runs Irori inside the Steam runtime.
+      On aarch64-linux, Irori downloads arm64 Proton builds with FEX
       built in, so Windows games need no extra setup. x86 programs need an x86 emulator
       registered through binfmt_misc, such as `boot.binfmt.emulatedSystems = [ "x86_64-linux" ];`
       for qemu-user, or FEX or Box64 via `boot.binfmt.registrations`.

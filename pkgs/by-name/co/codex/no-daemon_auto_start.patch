@@ -1,7 +1,7 @@
 --- a/features/src/lib.rs
 +++ b/features/src/lib.rs
-@@ -1139,7 +1139,7 @@
-         id: Feature::DaemonAutoStart,
+@@ -1298,7 +1298,7 @@
+         audience: Audience::General,
          key: "daemon_auto_start",
          stage: Stage::Stable,
 -        default_enabled: true,

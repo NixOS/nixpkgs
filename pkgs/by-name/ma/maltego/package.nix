@@ -13,11 +13,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "maltego";
-  version = "4.14.0";
+  version = "4.15.0";
 
   src = fetchzip {
     url = "https://downloads.maltego.com/maltego-v4/linux/Maltego.v${finalAttrs.version}.linux.zip";
-    hash = "sha256-Ydc16UaBayKKRW+8eYvLiu04jaVRj3sUKyjJ1zjJFko=";
+    hash = "sha256-7l/USUKUuvSwBkhA6TSARUrTOj0Pm6/XVtyXyQqfyig=";
   };
 
   postPatch = ''

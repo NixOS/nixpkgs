@@ -3,64 +3,102 @@
   stdenv,
   fetchFromGitHub,
   python3Packages,
-  snagboot,
+  qt6,
   testers,
   gitUpdater,
   udevCheckHook,
+  withGui ? true,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "snagboot";
-  version = "2.4";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bootlin";
     repo = "snagboot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZjN4k5prOoEdAT4z37XiHdnUgLsz3zeR3+0zxY+2420=";
+    hash = "sha256-5IHUiTLbWOxq3III/ToBabW9PLvngdZ+X+5i9c33ZlA=";
   };
+
+  postPatch = ''
+    sed -i '/^PySide6_\(Addons\|Essentials\) /d' src/snagfactory/gui-requirements.txt
+  '';
 
   build-system = with python3Packages; [
     setuptools
   ];
 
-  pythonRemoveDeps = [
-    "swig"
-  ];
-
   nativeBuildInputs = [
     udevCheckHook
+  ]
+  ++ lib.optionals withGui [
+    qt6.wrapQtAppsHook
   ];
 
-  dependencies = with python3Packages; [
-    pyyaml
-    pyusb
-    pyserial
-    tftpy
-    crccheck
-    libfdt
-    # swig
-    packaging
-    xmodem
-  ];
+  buildInputs =
+    lib.optionals withGui [
+      qt6.qtbase
+      qt6.qtdeclarative
+    ]
+    ++ lib.optionals (withGui && stdenv.hostPlatform.isLinux) [
+      qt6.qtwayland
+    ];
 
-  pythonRelaxDeps = [ "pylibfdt" ];
+  dependencies =
+    with python3Packages;
+    [
+      pyyaml
+      pyusb
+      pyserial
+      tftpy
+      crccheck
+      libfdt
+      packaging
+      xmodem
+    ]
+    ++ lib.optionals withGui [
+      pyside6
+    ];
 
-  optional-dependencies = with python3Packages; {
-    gui = [ kivy ];
-  };
+  pythonRemoveDeps = [ "pylibfdt" ];
 
-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-    rules="src/snagrecover/50-snagboot.rules"
-    if [ ! -f "$rules" ]; then
-        echo "$rules is missing, must update the Nix file."
-        exit 1
-    fi
+  dontWrapQtApps = true;
 
-    mkdir -p "$out/lib/udev/rules.d"
-    cp "$rules" "$out/lib/udev/rules.d/50-snagboot.rules"
+  preFixup = lib.optionalString withGui ''
+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
   '';
+
+  nativeCheckInputs = with python3Packages; [
+    pytestCheckHook
+  ];
+
+  enabledTestPaths = [
+    "tests/fastboot_uboot.py"
+    "tests/protocols_fastboot.py"
+    "tests/recovery_th1520.py"
+  ];
+
+  pythonImportsCheck = [
+    "snagrecover"
+    "snagflash"
+  ];
+
+  postInstall =
+    lib.optionalString (!withGui) ''
+      rm $out/bin/snagfactory
+    ''
+    + lib.optionalString stdenv.hostPlatform.isLinux ''
+      rules="src/snagrecover/50-snagboot.rules"
+      if [ ! -f "$rules" ]; then
+          echo "$rules is missing, must update the Nix file."
+          exit 1
+      fi
+
+      mkdir -p "$out/lib/udev/rules.d"
+      cp "$rules" "$out/lib/udev/rules.d/50-snagboot.rules"
+    '';
 
   passthru = {
     updateScript = gitUpdater {
@@ -69,7 +107,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     };
 
     tests.version = testers.testVersion {
-      package = snagboot;
+      package = finalAttrs.finalPackage;
       command = "snagrecover --version";
       version = "v${finalAttrs.version}";
     };

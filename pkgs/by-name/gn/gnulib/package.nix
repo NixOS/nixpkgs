@@ -39,11 +39,6 @@ stdenv.mkDerivation {
   # do not change headers to not update all vendored build files
   dontFixup = true;
 
-  passthru.patches = {
-    memcpy-fix = ./memcpy-fix.patch;
-    memcpy-fix-backport-250512 = ./memcpy-fix-backport-250512.patch;
-  };
-
   __structuredAttrs = true;
 
   meta = {

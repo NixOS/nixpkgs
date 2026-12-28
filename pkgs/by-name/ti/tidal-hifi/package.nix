@@ -92,13 +92,13 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "tidal-hifi";
-  version = "9.0.1";
+  version = "9.1.0";
 
   src = fetchFromGitHub {
     owner = "Mastermindzh";
     repo = "tidal-hifi";
     tag = finalAttrs.version;
-    hash = "sha256-kJ6AHR/c8LQssydOQdQGA6dPrWVJenLldK8niJPwz4k=";
+    hash = "sha256-PizYbljCQhgFwhOGfXmiGKXmrHSuZKeg7LvafIrgiTg=";
   };
 
   nativeBuildInputs = [
@@ -107,7 +107,7 @@ buildNpmPackage (finalAttrs: {
     copyDesktopItems
   ];
 
-  npmDepsHash = "sha256-/8e7ZjQYZQ3uoBTxiPUGSakXIl0bjziTUTLUUQJKLm0=";
+  npmDepsHash = "sha256-vrDO+8bywWbGP4dxbCZ6ecWlrOdOTsvbLwnTmtlFBfs=";
   forceGitDeps = true;
   makeCacheWritable = true;
 

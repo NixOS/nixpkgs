@@ -13,6 +13,9 @@ import ./make-test-python.nix {
         enable = true;
         enableSubmission = true;
         enableSubmissions = true;
+        mapFiles."sender_access" = builtins.toFile "postfix_sender_access" ''
+          @example.com REJECT 554 Domain blocked
+        '';
         settings.main = {
           smtp_tls_CAfile = "${certs.ca.cert}";
           smtpd_tls_chain_files = [
@@ -36,6 +39,7 @@ import ./make-test-python.nix {
         submissionsOptions = {
           smtpd_sasl_auth_enable = "yes";
           smtpd_client_restrictions = "permit";
+          smtpd_sender_restrictions = "check_sender_access hash:/var/lib/postfix/conf/sender_access";
           milter_macro_daemon_name = "ORIGINATING";
         };
       };

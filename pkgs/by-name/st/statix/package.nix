@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "statix";
-  version = "0.6.0-unstable-2026-11-20";
+  version = "0.6.0-unstable-2026-12-22";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "molybdenumsoftware";
     repo = "statix";
-    rev = "c31c2cb294a60de6eeb6ef6e15c814b0960b06cd";
-    hash = "sha256-Hy9iwiAPmIbuCOY6CwgOPIeFpyQGw35ky3IMF79UqEU=";
+    rev = "76ab2af3b8d8a0a3d75f08935c8e6aaa88f7f1c8";
+    hash = "sha256-UH8JPeHWJGfwxMr+XnBQUqQKU3/wpczsSBNVSViWLqo=";
   };
 
-  cargoHash = "sha256-VkxBhBv0GtRZ3YMctYBQ3194+HXukfdRv9bEqdvsFz8=";
+  cargoHash = "sha256-Ct2seWHe9lbAqXDKGFQQuutryH4tRhQUxsuIzzN3j3E=";
 
   nativeCheckInputs = [ gitMinimal ];
 

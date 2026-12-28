@@ -3,18 +3,19 @@
   stdenv,
   fetchgit,
   cmake,
+  gitUpdater,
   vulkan-headers,
   vulkan-loader,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lsfg-vk";
-  version = "2.0.0";
+  version = "2.1.0";
 
   src = fetchgit {
     url = "https://git.lsfg-vk.dev/lsfg-vk.git";
     tag = finalAttrs.version;
-    hash = "sha256-vp0/adJdVV73C2RFjcEE90KjWiZJQhiqqOlYQ89RG+Y=";
+    hash = "sha256-ESEhMBocJssqVzHKRC5w+AnSwo3b4SBgnp1VVxwCoqk=";
   };
 
   nativeBuildInputs = [
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   __structuredAttrs = true;
   strictDeps = true;
+
+  passthru.updateScript = gitUpdater { ignoredVersions = "rc"; };
 
   meta = {
     description = "Vulkan layer for frame generation (Requires owning Lossless Scaling)";

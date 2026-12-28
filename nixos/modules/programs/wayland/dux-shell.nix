@@ -30,6 +30,13 @@ in
 {
   imports = [
     (lib.mkRenamedOptionModule [ "programs" "dms-shell" ] [ "programs" "dux-shell" ])
+    (lib.mkRemovedOptionModule (
+      path
+      ++ [
+        "quickshell"
+        "package"
+      ]
+    ) "Dux Shell now uses dux-qt-runtime, which is included with the package.")
     (lib.mkRemovedOptionModule (path ++ [ "enableBrightnessControl" ]) builtInRemovedMsg)
     (lib.mkRemovedOptionModule (path ++ [ "enableColorPicker" ]) builtInRemovedMsg)
     (lib.mkRemovedOptionModule (
@@ -95,10 +102,6 @@ in
       };
     };
 
-    quickshell = {
-      package = mkPackageOption pkgs "quickshell" { };
-    };
-
     plugins = mkOption {
       type = types.attrsOf (
         types.submodule {
@@ -147,7 +150,6 @@ in
 
     environment.systemPackages = utils.removePackagesByName [
       cfg.package
-      cfg.quickshell.package
       pkgs.matugen
       pkgs.cava
     ] cfg.excludePackages;

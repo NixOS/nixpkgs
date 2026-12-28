@@ -34,8 +34,8 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X github.com/grammeaway/lazyhetzner/cmd.commit=$(cat COMMIT)"
-    ldflags+=" -X github.com/grammeaway/lazyhetzner/cmd.date=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X github.com/grammeaway/lazyhetzner/cmd.commit=$(cat COMMIT)")
+    ldflags+=("-X github.com/grammeaway/lazyhetzner/cmd.date=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   doInstallCheck = true;
@@ -43,6 +43,8 @@ buildGoModule (finalAttrs: {
   versionCheckProgramArg = "version";
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "TUI for managing Hetzner Cloud resources";

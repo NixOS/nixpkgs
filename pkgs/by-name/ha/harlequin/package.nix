@@ -10,6 +10,7 @@
   withPostgresAdapter ? true,
   withBigQueryAdapter ? true,
   withOdbcAdapter ? true,
+  withSnowflakeAdapter ? true,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "harlequin";
@@ -61,7 +62,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ]
     ++ lib.optionals withPostgresAdapter [ harlequin-postgres ]
     ++ lib.optionals withBigQueryAdapter [ harlequin-bigquery ]
-    ++ lib.optionals withOdbcAdapter [ harlequin-odbc ];
+    ++ lib.optionals withOdbcAdapter [ harlequin-odbc ]
+    ++ lib.optionals withSnowflakeAdapter [ harlequin-snowflake ];
 
   pythonImportsCheck = [
     "harlequin"
@@ -119,6 +121,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # positional argument), and this test requires every installed adapter to
     # declare at least one.
     "test_spec_covers_every_installed_adapter"
+  ]
+  ++ lib.optionals withSnowflakeAdapter [
+    # snowflake-connector-python warns on stderr that pyarrow is newer than it
+    # supports, and this test parses the first lines of stderr.
+    "test_config_schema_writes_a_document_and_reads_no_file"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Test seems to be failing because of concurrency issues

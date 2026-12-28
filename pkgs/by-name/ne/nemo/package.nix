@@ -40,13 +40,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "nemo";
-  version = "6.8.6";
+  version = "6.8.7";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "nemo";
     rev = finalAttrs.version;
-    hash = "sha256-WqPr6/LVo9NIGmsjvA6HqUqjX+uyBOh+x6arBEFtcbI=";
+    hash = "sha256-0e6f7qWSikL6gILVbsgoqZ9AG2g8nK+EWesY/g8qweg=";
   };
 
   patches = [

@@ -3,6 +3,7 @@
   lib,
   fetchFromGitHub,
   kernel,
+  kernelModuleMakeFlags,
   kmod,
   patchutils,
   perlPackages,
@@ -57,10 +58,23 @@ stdenv.mkDerivation {
     sed -i v4l/Makefile \
       -e 's,^OUTDIR ?= /lib/modules,OUTDIR ?= ${kernel.dev}/lib/modules,' \
       -e 's,^SRCDIR ?= /lib/modules,SRCDIR ?= ${kernel.dev}/lib/modules,'
+  ''
+  + lib.optionalString (kernel.kernelAtLeast "6.6" && kernel.kernelOlder "6.7") ''
+    # Linux 6.6 stable backported the single-argument pm_runtime_get_if_active.
+    substituteInPlace backports/backports.txt \
+      --replace-fail "add v6.8-ccs.patch" ""
   '';
 
   buildFlags = [ "VER=${kernel.modDirVersion}" ];
-  installFlags = [ "DESTDIR=$(out)" ];
+
+  # The media_build install target copies the modules without signing them.
+  installTargets = [ "modules_install" ];
+  installFlags = kernelModuleMakeFlags ++ [
+    "-C"
+    "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "M=$(PWD)/v4l"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+  ];
 
   hardeningDisable = [ "pic" ];
 
@@ -70,10 +84,6 @@ stdenv.mkDerivation {
     perlPackages.ProcProcessTable
   ]
   ++ kernel.moduleBuildDependencies;
-
-  postInstall = ''
-    find $out/lib/modules/${kernel.modDirVersion} -name "*.ko" -exec xz {} \;
-  '';
 
   meta = {
     homepage = "https://www.tbsdtv.com/";

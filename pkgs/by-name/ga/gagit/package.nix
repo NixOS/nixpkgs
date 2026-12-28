@@ -11,11 +11,11 @@
 
 resholve.mkDerivation (finalAttrs: {
   pname = "gagit";
-  version = "4";
+  version = "5";
 
   src = fetchzip {
     url = "https://gitweb.gentoo.org/proj/gagit.git/snapshot/gagit-${finalAttrs.version}.tar.gz";
-    hash = "sha256-V8qLZu2dpbUbpHZ5AH7Zr6HcgujjnWw9DFLF4K57RCc=";
+    hash = "sha256-WoWrl+8DnKd7ZjCtcdi/bYNkPYegQrKC7vNAy0sx38M=";
   };
 
   __structuredAttrs = true;

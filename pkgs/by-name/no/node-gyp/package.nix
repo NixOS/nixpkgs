@@ -8,16 +8,16 @@
 
 buildNpmPackage rec {
   pname = "node-gyp";
-  version = "13.1.0";
+  version = "13.2.0";
 
   src = fetchFromGitHub {
     owner = "nodejs";
     repo = "node-gyp";
     tag = "v${version}";
-    hash = "sha256-+6mFr1K42E3rTpcKW51D3FTvhCmutfK1BSnEePQ902Y=";
+    hash = "sha256-l/IipRBRkX3ujkRHMXSKGndmAsuhwWr6TuPyX1T50Aw=";
   };
 
-  npmDepsHash = "sha256-OqLtv5XnY16Ln9fDkJY1teRAs9NYnv9XoVZTYLLpFu8=";
+  npmDepsHash = "sha256-8rbB4DhexEJ1YEfXxeqY3H0TtnWppCO9HQfU3EmFXm4=";
 
   postPatch = ''
     ln -s ${./package-lock.json} package-lock.json

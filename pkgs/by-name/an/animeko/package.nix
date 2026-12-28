@@ -24,7 +24,6 @@
   libogg,
   chromaprint,
   protobuf_21,
-  libgcrypt,
   libdvdnav,
   libsecret,
   aribb24,
@@ -59,7 +58,7 @@
   libmtp,
   speexdsp,
   libsamplerate,
-  sox,
+  sox_ng,
   libmad,
   libnotify,
   taglib_1,
@@ -186,7 +185,6 @@ stdenv.mkDerivation (finalAttrs: {
     libogg
     chromaprint
     protobuf_21
-    libgcrypt
     libsecret
     aribb24
     twolame
@@ -210,7 +208,7 @@ stdenv.mkDerivation (finalAttrs: {
     libspatialaudio
     speexdsp
     libsamplerate
-    sox
+    sox_ng
     libmad
     libnotify
     zvbi

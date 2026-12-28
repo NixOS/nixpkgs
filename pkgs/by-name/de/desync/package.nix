@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "desync";
-  version = "1.2.1";
+  version = "1.3.1";
 
   src = fetchFromGitHub {
     owner = "folbricht";
     repo = "desync";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-63W7Zz9xA/GYKqCNtuB9ZWZ0dMzfMdACZGJxPwRwEeI=";
+    hash = "sha256-Cey28Dhn/7JMAKcdDpGaJcDCd+jYYyJjPa6mX8up7b0=";
   };
 
-  vendorHash = "sha256-gsUOg8CfvxcKFrBMgCc9UImbhyGiB/XCwK5QDri7hiM=";
+  vendorHash = "sha256-oCZ31aii9HFbhSJpaNibKUIsINMadElUmUCYpa6z8KM=";
 
   ldflags = [ "-X main.version=${finalAttrs.src.tag}" ];
 
@@ -28,16 +28,9 @@ buildGoModule (finalAttrs: {
 
   checkFlags =
     let
-      skippedTests = [
-        # "An error is expected but got nil" on btrfs/XFS, see folbricht/desync#469
-        "TestExtractWithInvalidSeeds/extract_with_corrupted_blob1_seed_and_a_valid_seed"
-      ]
-      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      skippedTests = lib.optionals stdenv.hostPlatform.isDarwin [
         # sendfile(2) does not work with __darwinAllowLocalNetworking, see NixOS/nix#16632
-        "TestExtractAdaptiveConcurrency"
         "TestExtractAdaptiveNextToFixedStore"
-        "TestS3StoreGetChunk/fail"
-        "TestS3StoreGetChunk/recover"
       ];
     in
     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];

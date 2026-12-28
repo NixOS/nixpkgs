@@ -36,7 +36,7 @@ let
   pnpm = pnpm_11;
   electron = electron_45;
 
-  libsignal-node = callPackage ./libsignal-node.nix { inherit nodejs; };
+  libsignal-node = callPackage ./libsignal-node.nix { };
   signal-sqlcipher = callPackage ./signal-sqlcipher.nix {
     pnpm = pnpm_10;
     inherit nodejs;
@@ -45,14 +45,14 @@ let
   webrtc = callPackage ./webrtc.nix { ringrtcSrc = ringrtc.src; };
   ringrtc = callPackage ./ringrtc.nix { inherit webrtc; };
 
-  version = "8.36.0";
+  version = "8.39.3";
 
   src = fetchFromGitHub {
     owner = "signalapp";
     repo = "Signal-Desktop";
     tag = "v${version}";
-    hash = "sha256-DH5VuHCSlDfS+tnjx5nWmm6FAttEhli2Yf+ODk+XYTE=";
-    # Emoji font files will be added in `postFetch` if `withAppleEmojis` is enabled. They
+    hash = "sha256-cyO296CQDQAP/7hOLC5UJ139wjB+haUpWOpq47Xdaw0=";
+    # Emoji font files will be added in `postPatch` if `withAppleEmojis` is enabled. They
     # are fetched separately below.
     postFetch = ''
       rm $out/fonts/emoji.woff2
@@ -87,7 +87,7 @@ let
         pnpm config set fetch-timeout 300000
       '';
       fetcherVersion = 5;
-      hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
+      hash = "sha256-kZkoqIhbYBtz1iZJ9iMrC6xwOsgXn7Z2PHbBujsNesI=";
     };
 
     nativeBuildInputs = [
@@ -130,7 +130,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   patches = [
-    ./force-90-days-expiration.patch
+    ./force-60-days-expiration.patch
   ]
   ++ lib.optional (!withAppleEmojis) (
     # Signal ships the Apple emoji set without a licence and upstream
@@ -173,29 +173,24 @@ stdenv.mkDerivation (finalAttrs: {
     # language-pack postprocessing), and they expect a different macOS
     # app layout than nixpkgs' Electron provides.
     substituteInPlace package.json \
-      --replace-fail '"artifactBuildCompleted": "scripts/artifact-build-completed.mjs",' "" \
-      --replace-fail '"afterSign": "scripts/after-sign.mjs",' "" \
-      --replace-fail '"afterPack": "scripts/after-pack.mjs",' "" \
-      --replace-fail '"sign": "scripts/sign-macos.mjs",' "" \
-      --replace-fail '"afterAllArtifactBuild": "scripts/after-all-artifact-build.mjs",' ""
+      --replace-fail '"artifactBuildCompleted": "scripts/artifact-build-completed.mts",' "" \
+      --replace-fail '"afterSign": "scripts/after-sign.mts",' "" \
+      --replace-fail '"afterPack": "scripts/after-pack.mts",' "" \
+      --replace-fail '"sign": "scripts/sign-macos.mts",' "" \
+      --replace-fail '"afterAllArtifactBuild": "scripts/after-all-artifact-build.mts",' ""
   ''
   + lib.optionalString withAppleEmojis ''
     cp ${apple-emoji} fonts/emoji.woff2
   '';
 
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs)
-      pname
-      version
-      src
-      patches
-      ;
+    inherit (finalAttrs) pname version src;
     inherit pnpm;
     prePnpmInstall = ''
       pnpm config set fetch-timeout 300000
     '';
     fetcherVersion = 5;
-    hash = "sha256-NjEgZ8dXMBS6pWmUBq2j8MaxAZreB1Fs8CYs1p3zAls=";
+    hash = "sha256-kZkoqIhbYBtz1iZJ9iMrC6xwOsgXn7Z2PHbBujsNesI=";
   };
 
   env = {
@@ -203,7 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
     SIGNAL_ENV = "production";
     # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
     # We set the source-changed date to match the corresponding upstream release date.
-    SOURCE_DATE_EPOCH = 1795099114;
+    SOURCE_DATE_EPOCH = 1797634432;
   };
 
   preBuild = ''
@@ -243,8 +238,10 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'exports.default = require(`../../build/''${os.platform()}/libringrtc-''${process.arch}.node`);' \
                      'exports.default = require(`../../build/libringrtc.node`);'
 
-    rm -r node_modules/@signalapp/libsignal-client/prebuilds
-    cp -r ${libsignal-node}/lib node_modules/@signalapp/libsignal-client/prebuilds
+    # Follow pnpm's symlink to find the platform package next to libsignal-client.
+    libsignalDir=$(dirname "$(realpath node_modules/@signalapp/libsignal-client)")/libsignal-client-${stdenv.hostPlatform.node.platform}
+    rm -r "$libsignalDir/prebuilds"
+    cp -r ${libsignal-node}/lib "$libsignalDir/prebuilds"
 
     rm -r node_modules/@signalapp/sqlcipher
     cp -r ${signal-sqlcipher} node_modules/@signalapp/sqlcipher
@@ -363,12 +360,15 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://signal.org/";
     changelog = "https://github.com/signalapp/Signal-Desktop/releases/tag/v${finalAttrs.version}";
-    license = with lib.licenses; [
-      agpl3Only
-
-      # Various npm packages
-      free
-    ];
+    license =
+      with lib.licenses;
+      AND (
+        [
+          agpl3Only
+          free # Various npm packages
+        ]
+        ++ lib.optional withAppleEmojis apple-emoji.meta.license
+      );
     maintainers = with lib.maintainers; [
       eclairevoyant
       iamanaws

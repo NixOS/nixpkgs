@@ -26,7 +26,7 @@ for system in "${SUPPORTED_SYSTEMS[@]}"; do
     continue
   fi
 
-  hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 "$(nix-prefetch-url "${url}")")
+  hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "${url}")")
 
   # any failure propagates via set -e
   update-source-version lmstudio "${version}" "${hash}" --system="${arch}" --version-key="version_${arch}"

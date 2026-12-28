@@ -206,7 +206,7 @@ in
     hardware.graphics = {
       # this fixes the "glXChooseVisual failed" bug, context: https://github.com/NixOS/nixpkgs/issues/47932
       enable = true;
-      enable32Bit = true;
+      enable32Bit = pkgs.stdenv.hostPlatform.isx86_64;
     };
 
     programs.steam.extraPackages = cfg.fontPackages;

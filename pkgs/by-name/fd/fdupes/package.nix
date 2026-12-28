@@ -7,6 +7,7 @@
   ncurses,
   pcre2,
   sqlite,
+  makeBinaryWrapper,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -23,12 +24,24 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
+    makeBinaryWrapper
   ];
   buildInputs = [
     ncurses
     pcre2
     sqlite
   ];
+
+  # Make sure that the "help" command in interactive mode can find the manual
+  # page.  This isn't necessary if fdupes can be found in `PATH`, as manpath(5)
+  # means the path to the man page will be found automatically, but it is
+  # required if it's run by specifying the full path to the executable or using
+  # `nix run` or similar.
+  postFixup = ''
+    wrapProgram "$out"/bin/fdupes \
+        --inherit-argv0 \
+        --prefix MANPATH : "$out"/share/man
+  '';
 
   meta = {
     description = "Identifies duplicate files residing within specified directories";

@@ -7,6 +7,13 @@ settings:
 importers:
 
   .:
+    dependencies:
+      gifenc:
+        specifier: github:mattdesl/gifenc#64842fca317b112a8590f8fef2bf3825da8f6fe3
+        version: https://codeload.github.com/mattdesl/gifenc/tar.gz/64842fca317b112a8590f8fef2bf3825da8f6fe3
+      tinydate:
+        specifier: github:lukeed/tinydate#v1.3.0
+        version: https://codeload.github.com/lukeed/tinydate/tar.gz/d4c65e0f67dc94cdffd1328e42ea2effcb973db0
     devDependencies:
       '@pnpm/npm-conf':
         specifier: 3.0.3
@@ -64,6 +71,10 @@ packages:
   config-chain@1.1.13:
     resolution: {integrity: sha512-qj+f8APARXHrM0hraqXYb2/bOVSV4PvJQlNZ/DVj0QrmNM2q2euizkeuVckQ57J+W0mRH6Hvi+k50M4Jul2VRQ==}
 
+  gifenc@https://codeload.github.com/mattdesl/gifenc/tar.gz/64842fca317b112a8590f8fef2bf3825da8f6fe3:
+    resolution: {gitHosted: true, integrity: sha512-xP/ugyNyXc2Go2SpipSltQx9LTL2qR/URxgRxs2VEpvKokR8xPOABiHCD1DWQVt1/gHX/6IBozamH/rgOLFLuQ==, tarball: https://codeload.github.com/mattdesl/gifenc/tar.gz/64842fca317b112a8590f8fef2bf3825da8f6fe3}
+    version: 1.0.3
+
   graceful-fs@4.2.10:
     resolution: {integrity: sha512-9ByhssR2fPVsNZj478qUUbKfmL0+t5BDVyjShtyZZLiK7ZDAArFFfopyOTj0M05wE2tJPisA4iTnnXl2YoPvOA==}
 
@@ -72,6 +83,11 @@ packages:
 
   proto-list@1.2.4:
     resolution: {integrity: sha512-vtK/94akxsTMhe0/cbfpR+syPuszcuwhqVjJq26CuNDgFGj682oRBXOP5MJpv2r7JtE8MsiepGIqvvOTBwn2vA==}
+
+  tinydate@https://codeload.github.com/lukeed/tinydate/tar.gz/d4c65e0f67dc94cdffd1328e42ea2effcb973db0:
+    resolution: {gitHosted: true, integrity: sha512-tS3tIXXohaPqpzT4bXRUcDrs4Lw4udqoUI63YUE59plixx/JRtNhFKJHwHtLsd8EF/SlsLpoGFumRN+e3G/aog==, tarball: https://codeload.github.com/lukeed/tinydate/tar.gz/d4c65e0f67dc94cdffd1328e42ea2effcb973db0}
+    version: 1.3.0
+    engines: {node: '>=4'}
 
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
@@ -113,11 +129,15 @@ snapshots:
       ini: 1.3.8
       proto-list: 1.2.4
 
+  gifenc@https://codeload.github.com/mattdesl/gifenc/tar.gz/64842fca317b112a8590f8fef2bf3825da8f6fe3: {}
+
   graceful-fs@4.2.10: {}
 
   ini@1.3.8: {}
 
   proto-list@1.2.4: {}
+
+  tinydate@https://codeload.github.com/lukeed/tinydate/tar.gz/d4c65e0f67dc94cdffd1328e42ea2effcb973db0: {}
 
   typescript@6.0.3: {}
 

@@ -9,15 +9,15 @@
 
 buildGoModule (finalAttrs: {
   pname = "goperf";
-  version = "0-unstable-2026-11-17";
+  version = "0-unstable-2026-12-09";
 
   src = fetchgit {
     url = "https://go.googlesource.com/perf";
-    rev = "4febdb082b2ce2a0f9f6f496698aa5a2273279b8";
-    hash = "sha256-nHcqLEsIkT6GaF42hKsgGcoqCFgHY8bmPf5kdccjVE8=";
+    rev = "331cfee220ce54d788076ce2dacde2fcfb53519a";
+    hash = "sha256-J3q3c7/4euHzsuOUcVCDtRl7HaE8CkRxLyx5APCCFZ4=";
   };
 
-  vendorHash = "sha256-wJDyOBQ6aoOSv81QjCj+sUSeFkyvTnbNQLmG4H3eyDs=";
+  vendorHash = "sha256-3sBprIwhIq9hnEWfqcSgPeOAhvH3yV5NG3pE83LW2c8=";
 
   # httptest: failed to listen on a port
   __darwinAllowLocalNetworking = true;

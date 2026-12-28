@@ -45,6 +45,8 @@ buildGoModule (finalAttrs: {
     runHook postInstall
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Community managed domain list";
     homepage = "https://github.com/SagerNet/sing-geosite";

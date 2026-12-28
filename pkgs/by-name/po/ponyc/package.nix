@@ -144,6 +144,11 @@ stdenv.mkDerivation (finalAttrs: {
       export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -DPONY_NIX_LINK_LIBDIRS=\"${lib.getLib pcre2}/lib:${lib.getLib openssl}/lib\""
     '';
 
+  cmakeFlags = lib.optionals (!stdenv.hostPlatform.isx86_64) [
+    # otherwise fails to link due to too many GOT entries
+    (lib.cmakeFeature "PONY_PIC_FLAG" "-fPIC")
+  ];
+
   # Upstream drives the build through CMakePresets (which fix the binaryDir and
   # compiler), so we bypass the cmake setup hook's configurePhase and invoke the
   # presets directly rather than fight its flags.

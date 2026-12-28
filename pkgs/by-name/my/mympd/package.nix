@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mympd";
-  version = "26.1.3";
+  version = "27.0.0";
 
   src = fetchFromGitHub {
     owner = "jcorporation";
     repo = "myMPD";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-7N7VHF4nFHhUiuGvKI43gxSbFT6hDG2NQFoUd75+CYI=";
+    sha256 = "sha256-BQ7hYZHG0joFINVvzhZKwZmAtsCED0JhSJFU9KKfZ34=";
   };
 
   nativeBuildInputs = [

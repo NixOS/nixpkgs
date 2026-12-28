@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fla-core";
-  version = "0.6.1";
+  version = "0.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fla-org";
     repo = "flash-linear-attention";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5zYE0KZyCcJ8oMTC7JM7O8SfGHquI14sjoobFtDplXo=";
+    hash = "sha256-muAubp1jbDjCWpwBjAW/82mUcffWMdQXn1V8gkwjIHA=";
   };
 
   # Upstream publishes two packages from the same repo: fla-core (fla/{ops,modules,utils}) and

@@ -12,7 +12,6 @@ The following input methods are available in NixOS:
   - Fcitx5: The next generation of fcitx, addons (including engines, dictionaries, skins) can be added using `i18n.inputMethod.fcitx5.addons`.
   - Nabi: A Korean input method based on XIM.
   - Uim: The universal input method, is a library with a XIM bridge.
-  - Hime: An extremely easy-to-use input method framework.
   - Kime: Korean IME
 
 ## IBus {#module-services-input-methods-ibus}

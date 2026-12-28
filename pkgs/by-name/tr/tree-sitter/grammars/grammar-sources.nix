@@ -1367,9 +1367,9 @@
   };
 
   hurl = {
-    version = "1.7.0";
+    version = "1.8.0";
     url = "github:pfeiferj/tree-sitter-hurl";
-    hash = "sha256-sQjjx3DGfi0l8/XNOIoyFYAcDpaQOkD4Ics3g6vkgjM=";
+    hash = "sha256-3CUxaokNyayxxZ8u2LVXBmaiVuzCJL5UarE/cKlYVZw=";
     meta = {
       license = lib.licenses.asl20;
       maintainers = with lib.maintainers; [
@@ -1981,9 +1981,9 @@
   };
 
   nickel = {
-    version = "0.5.0";
+    version = "0.6.0";
     url = "github:nickel-lang/tree-sitter-nickel";
-    hash = "sha256-2la/9XxL2dN+rzTotgDXQFz9ktDXQ3Og9svX5Din2zo=";
+    hash = "sha256-dZRoGorgqohPI3QMd6q6zK3Yn8Q2MruxLUJlRSoV4SA=";
     meta = {
       license = lib.licenses.mit;
     };

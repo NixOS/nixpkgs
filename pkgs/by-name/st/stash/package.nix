@@ -1,5 +1,5 @@
 {
-  buildGo126Module,
+  buildGoModule,
   fetchFromGitHub,
   fetchPnpmDeps,
   lib,
@@ -11,22 +11,20 @@
   stdenvNoCC,
   testers,
 }:
-# Stash build currently fails for Go 1.27
-# https://github.com/stashapp/stash/issues/7342
-buildGo126Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "stash";
-  version = "0.32.0";
-  appDate = "2026-11-02 16:51:05";
-  gitHash = "9e9ad972";
+  version = "0.32.1";
+  appDate = "2026-12-13 02:38:51";
+  gitHash = "297623e8";
 
   src = fetchFromGitHub {
     owner = "stashapp";
     repo = "stash";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sRyS/ZIjBUakZQGqrjR1v2D0tk3/gIcZgXNccO/RSJ8=";
+    hash = "sha256-gbHYtV4EhZZ+UQlcKdxVFyHK8rSsXXTCpWaqx4ktzf4=";
   };
 
-  vendorHash = "sha256-1PvnJqHs3SWuInjAtrHx2lXGfw88iyqMsy12BhbgKUQ=";
+  vendorHash = "sha256-ePJv8SZm9UMn9pHYRTHqfd5CGZFZIi+tw+ZytBKvty0=";
 
   ldflags = [
     "-s"

@@ -63,7 +63,11 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [ pytestCheckHook ] ++ lib.concatAttrValues optional-dependencies;
 
-  pythonRelaxDeps = [ "pycountry" ];
+  pythonRelaxDeps = [
+    "pycountry"
+    "rapidfuzz"
+    "importlib-metadata"
+  ];
 
   disabledTests = [
     # AssertionError

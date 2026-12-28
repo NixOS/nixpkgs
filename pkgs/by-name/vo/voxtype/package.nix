@@ -160,6 +160,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     install -Dm644 config/default.toml \
       $out/share/voxtype/default-config.toml
 
+    install -Dm644 packaging/voxtype-configure.desktop -t $out/share/applications
+    install -Dm755 packaging/scripts/voxtype-configure-launcher -t $out/bin
+    wrapProgram $out/bin/voxtype-configure-launcher \
+      --prefix PATH : $out/bin:${lib.makeBinPath [ libnotify ]}
+
     wrapProgram $out/bin/voxtype \
       --prefix PATH : ${
         (lib.makeBinPath (

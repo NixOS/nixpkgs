@@ -66,14 +66,14 @@ buildGoModule rec {
 
   # ldflags based on metadata from git and source
   preBuild = ''
-    ldflags+=" -X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)"
-    ldflags+=" -X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)"
-    ldflags+=" -X github.com/lightninglabs/taproot-assets.Commit=$(cat TAP_COMMIT)"
+    ldflags+=("-X github.com/lightninglabs/loop.Commit=$(cat LOOP_COMMIT)")
+    ldflags+=("-X github.com/lightninglabs/pool.Commit=$(cat POOL_COMMIT)")
+    ldflags+=("-X github.com/lightninglabs/taproot-assets.Commit=$(cat TAP_COMMIT)")
     # Note that this is build.Commit, not Commit,
     # this may be why Makefile uses COMMIT and not LND_COMMIT here,
     # so let's do the same.
-    ldflags+=" -X github.com/lightningnetwork/lnd/build.Commit=${src.tag}"
-    ldflags+=" -X github.com/lightningnetwork/lnd/build.CommitHash=$(cat COMMIT)"
+    ldflags+=("-X github.com/lightningnetwork/lnd/build.Commit=${src.tag}")
+    ldflags+=("-X github.com/lightningnetwork/lnd/build.CommitHash=$(cat COMMIT)")
   '';
 
   subPackages = [
@@ -192,6 +192,8 @@ buildGoModule rec {
       cp -r build/* $out/
     '';
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "All-in-one Lightning node management tool that includes LND, Loop, Pool, Faraday, and Tapd";

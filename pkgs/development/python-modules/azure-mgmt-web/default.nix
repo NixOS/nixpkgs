@@ -10,15 +10,15 @@
   typing-extensions,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "azure-mgmt-web";
-  version = "11.0.1";
+  version = "11.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_web";
-    inherit version;
-    hash = "sha256-HOjtf9aeHdTIIKKXZWQ+k5S1j0KLUBM2QT1RfAJ6FFk=";
+    inherit (finalAttrs) version;
+    hash = "sha256-3V53pNdPxHk1xCDDN+fpY4XJW8Hakrf1Zgh9+Nu+5bQ=";
   };
 
   build-system = [ setuptools ];
@@ -37,8 +37,8 @@ buildPythonPackage rec {
   meta = {
     description = "This is the Microsoft Azure Web Apps Management Client Library";
     homepage = "https://github.com/Azure/azure-sdk-for-python";
-    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-web_${version}/sdk/appservice/azure-mgmt-web/CHANGELOG.md";
+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-web_${finalAttrs.version}/sdk/appservice/azure-mgmt-web/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ maxwilson ];
   };
-}
+})

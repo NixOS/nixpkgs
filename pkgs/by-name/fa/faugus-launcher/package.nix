@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  aurelia,
   coreutils,
   gamemode,
   gawk,
@@ -10,6 +11,7 @@
   gogdl,
   gst_all_1,
   icoextract,
+  lazypeon,
   legendary-gl,
   libadwaita,
   libgudev,
@@ -30,13 +32,13 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "faugus-launcher";
-  version = "2.6.5";
+  version = "2.7.2";
 
   src = fetchFromGitHub {
     owner = "Faugus";
     repo = "faugus-launcher";
     tag = finalAttrs.version;
-    hash = "sha256-KBe8JXKuhn5jMlKEDnZgvWcZXdnxgx2k+pIwcDdQDRw=";
+    hash = "sha256-MbSrbjEH0dmp+b2Vp8LVmhijuvkcCTXcakp7I0izj14=";
   };
 
   postPatch = ''
@@ -45,8 +47,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
     substituteInPlace faugus/path_manager.py \
       --replace-fail "PathManager.user_data('faugus-launcher/umu-run')" "'${lib.getExe umu-launcher}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/aurelia')" "'${lib.getExe aurelia}'" \
       --replace-fail "PathManager.user_data('faugus-launcher/legendary')" "'${lib.getExe legendary-gl}'" \
-      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'"
+      --replace-fail "PathManager.user_data('faugus-launcher/gogdl')" "'${lib.getExe gogdl}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/lazypeon')" "'${lib.getExe lazypeon}'" \
+      --replace-fail "PathManager.user_data('faugus-launcher/openbnet-gamelogin.exe')" "'${lazypeon}/libexec/openbnet/openbnet-gamelogin.exe'"
   ''
   + lib.optionalString lsfgSupport ''
     substituteInPlace faugus/path_manager.py \
@@ -68,6 +73,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     webkitgtk_6_0
   ]
   ++ (with gst_all_1; [
+    gst-plugins-bad
     gst-plugins-base
     gst-plugins-good
     gstreamer
@@ -93,6 +99,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     pillow
     psutil
     pygobject3
+    qrcode
     requests
     vdf
   ];

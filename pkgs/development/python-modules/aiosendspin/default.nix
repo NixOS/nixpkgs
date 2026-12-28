@@ -15,7 +15,6 @@
   mashumaro,
   noiseprotocol,
   numpy,
-  orjson,
   pillow,
   soxr,
   zeroconf,
@@ -34,14 +33,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiosendspin";
-  version = "11.0.0";
+  version = "14.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Sendspin";
     repo = "aiosendspin";
     tag = finalAttrs.version;
-    hash = "sha256-MOwlHKmB8i4wXHkv+AlWeT61ClfW3uKAadv3W0qMV18=";
+    hash = "sha256-2Y7gIzLn71drgKVz6GppbDW82BCOhH5eoZmkf/wsVzY=";
   };
 
   postPatch = ''
@@ -64,7 +63,6 @@ buildPythonPackage (finalAttrs: {
     cryptography
     mashumaro
     noiseprotocol
-    orjson
     zeroconf
   ];
 
@@ -104,6 +102,9 @@ buildPythonPackage (finalAttrs: {
     # When forcefully disabling libsoxr, the test passes, but Music Assistant, the primary consumer of this library,
     # builds a custom ffmpeg with libsoxr and then links their PyAV against it, so it cannot be that bad, right?
     "test_format_change_during_inflight_commit_aborts_old_format_delivery"
+
+    # timing sensitive
+    "tests/integration/test_noise_pairing_flow.py::test_stream_started_during_pairing_waits_for_playback"
   ];
 
   passthru = {

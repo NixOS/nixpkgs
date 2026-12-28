@@ -90,6 +90,6 @@ steam.buildRuntimeEnv {
   runScript = lib.getExe recomplauncher-unwrapped;
 
   meta = recomplauncher-unwrapped.meta // {
-    platforms = [ "x86_64-linux" ];
+    platforms = lib.platforms.linux;
   };
 }

@@ -6,12 +6,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ripmime";
-  version = "1.4.1.0";
+  version = "1.4.1.1";
   src = fetchFromGitHub {
     owner = "inflex";
     repo = "ripMIME";
     tag = "${finalAttrs.version}";
-    hash = "sha256-D05cz10NTkgc+d3BzUvEkrmMGV/iw4r6m6tizc5TmaI=";
+    hash = "sha256-Sba5fdyzWXtN0zfQehVecE+rVrnId7EMDh1ujNn5wHM=";
   };
 
   preInstall = ''

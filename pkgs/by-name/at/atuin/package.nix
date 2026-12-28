@@ -14,16 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "atuin";
-  version = "18.28.0";
+  version = "18.29.0";
 
   src = fetchFromGitHub {
     owner = "atuinsh";
     repo = "atuin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J2AeVX58Sfl0WgbAJMfhv7OL3vPsF46LpvTyKqZ6KL0=";
+    hash = "sha256-ViD00kcxumxRiemerHPudtRfXId6fEM3lSKgDaZ9Iyo=";
   };
 
-  cargoHash = "sha256-jStFR1P+qEoUj1ibrV0f6yn1j9zptkEq57o0EORx7dU=";
+  cargoHash = "sha256-flLBYaDAOBFKqLPIJq812Ba4zAMF+PQqctUUKRoZk2w=";
 
   # atuin's default features include 'check-updates', which do not make sense
   # for distribution builds. List all other default features.
@@ -43,6 +43,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
+  depsBuildBuild = [
+    pkg-config
+    openssl
+    sqlite
+  ];
+
+  # Required when cross compiling because of pkg-config-rs issue
+  # https://github.com/rust-lang/pkg-config-rs/issues/139
+  env.HOST_PKG_CONFIG = "pkg-config";
+
   buildInputs = [
     openssl
     zstd
@@ -53,6 +63,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellCompletion --cmd atuin \
       --bash <($out/bin/atuin gen-completions -s bash) \
       --fish <($out/bin/atuin gen-completions -s fish) \
+      --nushell <($out/bin/atuin gen-completions -s nushell) \
       --zsh <($out/bin/atuin gen-completions -s zsh)
   '';
 

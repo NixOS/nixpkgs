@@ -4,13 +4,8 @@
   cmake,
   fetchFromGitHub,
   fetchGoModules,
-  fetchpatch,
   go,
   lib,
-  libcap,
-  libgcrypt,
-  libgpg-error,
-  libsecret,
   nix-update-script,
   pkg-config,
   polkit,
@@ -32,30 +27,23 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
     hash = "sha256-METKAZ8c7trfs7XyoQz/mjovIJ/+PLQinxwa/jyg7Jw=";
   };
-  patches = [
-  ];
 
   netfilter = fetchGoModules {
     pname = "${finalAttrs.pname}-netfilter";
     inherit (finalAttrs)
       version
       src
-      patches
       ;
     modRoot = "linux/netfilter";
     hash = "sha256-RDSZdmQ31RW4PjZsula9V/asT36GJRdxlAHV/wX2DS8=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
-    inherit (finalAttrs) src patches;
+    inherit (finalAttrs) src;
     hash = "sha256-8u6nlVXSyrfRA7/5Q8BJzdWJiDRa9ODHQLPWKPjtiWg=";
   };
 
   buildInputs = [
-    libcap
-    libgcrypt
-    libgpg-error
-    libsecret
     polkit
     qt6.qt5compat
     qt6.qtbase

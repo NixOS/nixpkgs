@@ -7,6 +7,7 @@
   autoconf,
   automake,
   bashInteractive,
+  callPackage,
   dpdk,
   fetchFromGitHub,
   installShellFiles,
@@ -164,6 +165,9 @@ stdenv.mkDerivation (finalAttrs: {
       default = nixosTests.openvswitch;
       incus = nixosTests.incus-lts.openvswitch;
       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+    }
+    // lib.optionalAttrs (!withDPDK) {
+      system-kernel = callPackage ./tests.nix { openvswitch = finalAttrs.finalPackage; };
     };
 
     updateScript = nix-update-script { };

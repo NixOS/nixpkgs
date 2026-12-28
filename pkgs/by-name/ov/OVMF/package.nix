@@ -8,6 +8,7 @@
   acpica-tools,
   llvmPackages,
   fetchFromGitLab,
+  fetchpatch,
   python3,
   python3Packages,
   xorriso,
@@ -205,7 +206,6 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
     dosfstools
     mtools
   ];
-  strictDeps = true;
 
   hardeningDisable = [
     "format"
@@ -216,24 +216,31 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
   ++ lib.optional stdenv.hostPlatform.isNone "relro";
 
   buildFlags =
-    # IPv6 has no reason to be disabled.
-    [ "-D NETWORK_IP6_ENABLE=TRUE" ]
-    ++ lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ]
-    ++ lib.optionals sourceDebug [ "-D SOURCE_DEBUG_ENABLE=TRUE" ]
-    ++ lib.optionals secureBoot [ "-D SECURE_BOOT_ENABLE=TRUE" ]
-    ++ lib.optionals systemManagementModeRequired [ "-D SMM_REQUIRE=TRUE" ]
-    ++ lib.optionals fdSize2MB [ "-D FD_SIZE_2MB" ]
-    ++ lib.optionals fdSize4MB [ "-D FD_SIZE_4MB" ]
-    ++ lib.optionals httpSupport [
-      "-D NETWORK_HTTP_ENABLE=TRUE"
-      "-D NETWORK_HTTP_BOOT_ENABLE=TRUE"
-    ]
-    ++ lib.optionals tlsSupport [ "-D NETWORK_TLS_ENABLE=TRUE" ]
-    ++ lib.optionals tpmSupport [
-      "-D TPM_ENABLE"
-      "-D TPM2_ENABLE"
-      "-D TPM2_CONFIG_ENABLE"
-    ];
+    lib.concatMap
+      (f: [
+        "-D"
+        f
+      ])
+      (
+        # IPv6 has no reason to be disabled.
+        [ "NETWORK_IP6_ENABLE=TRUE" ]
+        ++ lib.optionals debug [ "DEBUG_ON_SERIAL_PORT=TRUE" ]
+        ++ lib.optionals sourceDebug [ "SOURCE_DEBUG_ENABLE=TRUE" ]
+        ++ lib.optionals secureBoot [ "SECURE_BOOT_ENABLE=TRUE" ]
+        ++ lib.optionals systemManagementModeRequired [ "SMM_REQUIRE=TRUE" ]
+        ++ lib.optionals fdSize2MB [ "FD_SIZE_2MB" ]
+        ++ lib.optionals fdSize4MB [ "FD_SIZE_4MB" ]
+        ++ lib.optionals httpSupport [
+          "NETWORK_HTTP_ENABLE=TRUE"
+          "NETWORK_HTTP_BOOT_ENABLE=TRUE"
+        ]
+        ++ lib.optionals tlsSupport [ "NETWORK_TLS_ENABLE=TRUE" ]
+        ++ lib.optionals tpmSupport [
+          "TPM_ENABLE"
+          "TPM2_ENABLE"
+          "TPM2_CONFIG_ENABLE"
+        ]
+      );
 
   buildConfig = if debug then "DEBUG" else "RELEASE";
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Qunused-arguments";
@@ -246,6 +253,10 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
 
   patches = [
     (debian-edk-src + "/debian/patches/OvmfPkg-X64-add-opt-org.tianocore-UninstallMemAttrPr.patch")
+    (fetchpatch {
+      url = "https://github.com/tianocore/edk2/commit/18200168f3a8ae07c5cbc446e2353073551698b5.patch";
+      hash = "sha256-SY+0trXQPkjyzb1S8X0lEguBxzuSaLY/SGhU4bOiirg=";
+    })
   ];
 
   postConfigure = lib.optionalDrvAttr msVarsTemplate ''

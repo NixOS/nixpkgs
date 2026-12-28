@@ -1,15 +1,12 @@
 {
-  lib,
-  addDriverRunpath,
   alsa-lib,
-  autoAddDriverRunpath,
   autoPatchelfHook,
   cargo-tauri,
   cef-binary,
   fetchFromGitHub,
   fetchPnpmDeps,
   gtk3,
-  libGL,
+  lib,
   libpulseaudio,
   librsvg,
   libx11,
@@ -21,8 +18,8 @@
   nodejs,
   openssl,
   pkg-config,
-  pnpmConfigHook,
   pnpm_11,
+  pnpmConfigHook,
   rustPlatform,
   wrapGAppsHook3,
   xdg-utils,
@@ -30,13 +27,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "readest";
-  version = "0.12.20";
+  version = "0.12.26";
 
   src = fetchFromGitHub {
     owner = "readest";
     repo = "readest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7rAQwden1p9zL7gCn54H0mT/XtjmWlwZ2GA9hr4FyRU=";
+    hash = "sha256-iwV26TF7/TOxIS0eghfxdkILt+DfFD1eMoJbofzZ8Us=";
     fetchSubmodules = true;
   };
 
@@ -62,19 +59,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   pnpmRoot = "../..";
   pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs) pname version src;
+    inherit (finalAttrs) pname src version;
     pnpm = pnpm_11;
     fetcherVersion = 5;
-    hash = "sha256-sFWLTnf5WHNv2qVNkJbZD2iXSXBH3jvTOEdKLjwK7V4=";
+    hash = "sha256-IKEhkEWNI1jclessSFKxUNmDnGtiLRhntVX9tEzeC2Y=";
   };
 
   cargoRoot = "../..";
-  cargoHash = "sha256-gG1u9jMtYMEOnmzzWsWdG8otjCdxmX+dthalUYFaNGU=";
+  cargoHash = "sha256-ojlnuxI5XFLRGFU3Y9PRVeMjYo05myeqWrTzpUEZE8M=";
 
   buildAndTestSubdir = "src-tauri";
 
   buildFeatures = [ "cef" ];
   buildNoDefaultFeatures = true;
+
+  # Upstream's CEF fork pins older Rust plugin versions.
+  # The HTTP and log JS implementations are identical, and the
+  # updater's additional install option only affects Windows.
+  tauriBuildFlags = [ "--ignore-version-mismatches" ];
 
   # Skip WebKit/GStreamer setup; preserve the NVIDIA workaround in preFixup.
   # https://github.com/NixOS/nixpkgs/blob/964f593dcb68c9be87ea8b1b2fd5c093c81a3e1c/pkgs/by-name/ca/cargo-tauri/hook.nix#L39-L48
@@ -108,13 +110,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    autoAddDriverRunpath
     autoPatchelfHook
     cargo-tauri.hook
     nodejs
     pkg-config
-    pnpmConfigHook
     pnpm_11
+    pnpmConfigHook
     rustPlatform.bindgenHook
     wrapGAppsHook3
   ];
@@ -138,6 +139,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.CEF_PATH = finalAttrs.passthru.cefPath;
 
   preBuild = ''
+    # The Tauri hook enters src-tauri, where discovery finds the Turso plugin.
+    export TAURI_FRONTEND_PATH="$PWD"
+
     # Assert that `cef-dll-sys` and `cef-binary`'s major versions are the same
     cefMajor=$(
       grep -A1 '^name = "cef-dll-sys"$' "$cargoDepsLockfile" |
@@ -167,15 +171,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       # The opener plugin uses xdg-open to launch the browser for OAuth.
       --prefix PATH : "${lib.makeBinPath [ xdg-utils ]}"
 
-      # CEF dlopens PulseAudio; ANGLE needs libGL and GPU drivers.
-      # Provide search paths for loads originating in the separate CEF libraries.
-      --prefix LD_LIBRARY_PATH : "${
-        lib.makeLibraryPath [
-          addDriverRunpath.driverLink
-          libGL
-          libpulseaudio
-        ]
-      }"
+      # CEF dlopens PulseAudio.
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libpulseaudio ]}"
     )
   '';
 
@@ -187,6 +184,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
         find $out -mindepth 1 -delete
         strip ./Release/*.so*
         mv ./Release/* $out/
+
+        find "./Resources/locales" -maxdepth 1 -type f ! -name 'en-US.pak' -delete
         mv ./Resources/* $out/
         mv ./include $out/
 

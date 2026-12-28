@@ -46,6 +46,9 @@ python3Packages.buildPythonApplication {
     pylint
   ];
 
+  # Upstream setup.py name is "ranger-fm", so the check will fail
+  dontCheckPythonMetadata = true;
+
   makeWrapperArgs = [
     "--prefix"
     "PATH"

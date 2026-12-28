@@ -14,13 +14,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dokieli";
-  version = "0-unstable-2026-12-10";
+  version = "0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "dokieli";
     repo = "dokieli";
-    rev = "36249c02ed242616ac19fda10b3ee9bf29834bc3";
-    hash = "sha256-5HyRi3Ws0JfMHXV+qsGgqmIJCSeGO+WuSDx1xcLEacI=";
+    rev = "13e1da17dc7b4990c6ecb94bef3a3b66efbb27f8";
+    hash = "sha256-rLp8wan0lK1jWSNhaLfhriaUls/QRz2SUN6RKRFcOJo=";
   };
 
   # fails in `preInstall` without doing this

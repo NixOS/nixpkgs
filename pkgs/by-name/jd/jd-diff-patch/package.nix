@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "jd-diff-patch";
-  version = "2.5.0";
+  version = "2.5.1";
 
   src = fetchFromGitHub {
     owner = "josephburnett";
     repo = "jd";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-WH6fweuntzIjoc7HodflPxEPsrJ/9t77d0z22CHjBVA=";
+    hash = "sha256-T0XxMI2aWrtGnWO8+R9qYaJ0bXnkDa7k31O5cgq0d7U=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/v2";
@@ -21,6 +21,7 @@ buildGoModule (finalAttrs: {
   excludedPackages = [
     "gae"
     "pack"
+    "web/ui"
   ];
 
   vendorHash = "sha256-qo5yG7DqScC4/bU7vWEKLqTZ/j+QMTg2vpl3WHjxLUI=";

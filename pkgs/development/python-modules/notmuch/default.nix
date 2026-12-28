@@ -19,6 +19,9 @@ buildPythonPackage {
   ];
 
   postPatch = ''
+    substituteInPlace notmuch/version.py \
+      --replace-fail "__VERSION__ = '0.38.3'" "__VERSION__ = '${notmuch.version}'"
+
     sed -i -e '/CDLL/s@"libnotmuch\.@"${notmuch}/lib/libnotmuch.@' \
       notmuch/globals.py
   '';

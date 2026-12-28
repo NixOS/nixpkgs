@@ -10,10 +10,14 @@
 }:
 
 assert lib.elem type [
+  "cbor"
   "csv"
   "ezjsonm"
   "json"
+  "msgpack"
+  "otoml"
   "toml"
+  "to-ml"
   "yaml"
   "yojson"
 ];

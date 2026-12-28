@@ -35,6 +35,10 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
   ];
 
+  pytestFlags = [
+    "-oasyncio_default_fixture_loop_scope=function"
+  ];
+
   __darwinAllowLocalNetworking = true;
 
   meta = {

@@ -53,6 +53,8 @@ python3.pkgs.buildPythonApplication {
   # Requires running dpkg
   disabledTestPaths = [ "tests/test_upload.py" ];
 
+  dontCheckPythonMetadata = true; # Python package name is dput
+
   passthru.updateScript = nix-update-script {
     # Debian's tagging scheme is the bane of my existence.
     # Essentially: all tags from 1.40 onwards start with `debian/`,

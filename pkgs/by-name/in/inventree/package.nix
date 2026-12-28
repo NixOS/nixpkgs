@@ -232,6 +232,10 @@ python3Packages.buildPythonApplication rec {
         "test_api_circular_unit"
         # SCIM conformance checks added in scim2-tester 0.6 fail (upstream pins 0.5.2)
         "test_suite"
+        # django-dbbackup >= 5.4.3 restores sqlite backups through the backup API,
+        # which refuses a connection with an open transaction, and the test runs
+        # inside the TestCase atomic block
+        "test_backup_command_e2e"
       ];
       skippedFuncScripts = map (funcName: ''
         grep -rlZ ${funcName} . | while IFS= read -r -d "" file; do

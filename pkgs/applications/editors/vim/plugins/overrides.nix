@@ -20,7 +20,6 @@
   dailies,
   dasht,
   deno,
-  distant,
   direnv,
   fzf,
   fzy,
@@ -50,7 +49,7 @@
   ripgrep,
   slang-server,
   sqlite,
-  sshfs,
+  sshfs-fuse,
   sops,
   stylish-haskell,
   tmux,
@@ -1392,10 +1391,6 @@ assertNoAdditions {
     '';
   });
 
-  distant-nvim = super.distant-nvim.overrideAttrs {
-    runtimeDeps = [ distant ];
-  };
-
   dotnet-nvim = super.dotnet-nvim.overrideAttrs {
     dependencies = with self; [
       telescope-nvim
@@ -1513,6 +1508,14 @@ assertNoAdditions {
   file-line = super.file-line.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.gpl3Only;
+    };
+  });
+
+  fimloom-nvim = super.fimloom-nvim.overrideAttrs (old: {
+    runtimeDeps = [ curl ];
+    nvimRequireCheck = "fimloom";
+    meta = old.meta // {
+      maintainers = [ lib.maintainers.AnkurAlpha ];
     };
   });
 
@@ -3169,6 +3172,13 @@ assertNoAdditions {
     };
   });
 
+  nightfox-nvim = super.nightfox-nvim.overrideAttrs {
+    nvimSkipModules = [
+      # Polyfill for Vim; replaces vim.log and breaks neovim's own runtime when required
+      "nightfox.lib.vim.init"
+    ];
+  };
+
   nlsp-settings-nvim = super.nlsp-settings-nvim.overrideAttrs {
     dependencies = [ self.nvim-lspconfig ];
   };
@@ -3256,6 +3266,7 @@ assertNoAdditions {
       "nvchad.configs.mason"
       "nvchad.configs.nvimtree"
       "nvchad.configs.telescope"
+      "nvchad.configs.blink"
     ];
   };
 
@@ -3270,6 +3281,7 @@ assertNoAdditions {
       "nvchad.cheatsheet.simple"
       "nvchad.blink.config"
       "nvchad.au"
+      "nvchad.cmp.config"
       # Circular dependency with base46
       "nvchad.utils"
       "nvchad.themes.api"
@@ -4064,7 +4076,7 @@ assertNoAdditions {
     ];
     runtimeDeps = [
       openssh
-      sshfs
+      sshfs-fuse
     ];
   };
 

@@ -1,27 +1,32 @@
 {
   apprise,
-  beamPackages,
+  beamMinimal29Packages,
   esbuild,
   fetchFromGitHub,
   fetchYarnDeps,
+  ffmpeg-headless,
   fixup-yarn-lock,
   lib,
   nix-update-script,
   nodejs,
+  quickjs-ng,
   sqlite,
   tailwindcss_4,
   yarn,
   yt-dlp,
 }:
+let
+  beamPackages = beamMinimal29Packages.overrideScope (final: _: { elixir = final.elixir_1_20; });
+in
 beamPackages.mixRelease rec {
   pname = "pinchflat-ngx";
-  version = "2026.11.2";
+  version = "2026.12.1";
 
   src = fetchFromGitHub {
     owner = "TheBadFella";
     repo = "Pinchflat-NGX";
     tag = version;
-    hash = "sha256-mEEaDkrlZCd26lsqjh5xILxVsjtZySpjjf8Sy1OVMu0=";
+    hash = "sha256-P4s6MMxANGFOwCMDuYpgBtE4I2dOeTtM98byrJp5MvA=";
   };
 
   # force compile exqlite using our version
@@ -34,13 +39,13 @@ beamPackages.mixRelease rec {
   mixFodDeps = beamPackages.fetchMixDeps {
     pname = "mix-deps-${pname}";
     inherit src version;
-    hash = "sha256-K+iC2H1O4MI9dJenq9/8jFX6LO/nLV28fbsZ35DjaDw=";
+    hash = "sha256-ZeOuHPP2DA73WzbhAgqE803cAuM9y2NcSu7VGGRuEKw=";
   };
   removeCookie = false;
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${src}/assets/yarn.lock";
-    hash = "sha256-pPXESvQCAuvNfCu/9xC90+IUxx2CGlSGPzw7kdQx/Vo=";
+    hash = "sha256-BOXmeQxbcPG7FUT9kgakHEnazW6F/vXX6z/OMwnG1zs=";
   };
 
   nativeBuildInputs = [
@@ -52,6 +57,10 @@ beamPackages.mixRelease rec {
   postPatch = ''
     substituteInPlace config/config.exs --replace-fail 'config :esbuild,' 'config :esbuild, path: "${lib.getExe esbuild}",'
     substituteInPlace config/config.exs --replace-fail 'config :tailwind,' 'config :tailwind, path: "${lib.getExe tailwindcss_4}",'
+    substituteInPlace lib/pinchflat/downloading/quality_option_builder.ex \
+      --replace-fail /opt/pinchflat-ngx/yt-dlp-app-plugins "$out/share/pinchflat-ngx/yt-dlp-app-plugins"
+    substituteInPlace lib/pinchflat/yt_dlp/command_runner.ex \
+      --replace-fail /usr/local/bin/qjs "${lib.getExe quickjs-ng}"
   '';
 
   postBuild = ''
@@ -64,9 +73,12 @@ beamPackages.mixRelease rec {
     mix do deps.loadpaths --no-deps-check, tailwind default --minify + esbuild default --minify + phx.digest
   '';
   postInstall = ''
+    mkdir -p "$out/share/pinchflat-ngx"
+    cp -R docker/yt-dlp-app-plugins "$out/share/pinchflat-ngx/"
     wrapProgram $out/bin/pinchflat --prefix PATH : ${
       lib.makeBinPath [
         apprise
+        ffmpeg-headless
         yt-dlp
       ]
     }

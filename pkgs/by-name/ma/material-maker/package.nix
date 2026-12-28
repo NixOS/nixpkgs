@@ -5,12 +5,14 @@
   godot_4_7,
   vulkan-headers,
   vulkan-loader,
+  wayland,
   libx11,
   libxcursor,
   libxext,
   libxfixes,
   libxi,
   libxinerama,
+  libxkbcommon,
   libxrandr,
   libxrender,
   nix-update-script,
@@ -35,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-headers
     vulkan-loader
 
+    wayland
+
+    libxkbcommon
     libxinerama
     libxcursor
     libxext

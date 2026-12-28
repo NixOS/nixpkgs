@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  fetchpatch2,
   pkg-config,
   cairo,
   harfbuzz,
@@ -43,6 +44,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-NCOFtso7fHNFXXyAoTt9vkSJ4AvDvUxb1u1NzkIeN0o=";
   };
 
+  patches = [
+    # Fix incompatible pointer type error with Clang 22 when building CoreText support.
+    # Upstream MR: https://gitlab.gnome.org/GNOME/pango/-/merge_requests/947
+    ./coretext-fix-incompatible-pointer-type-error-with-clang.patch
+    # Fix build failure with Clang 23.
+    (fetchpatch2 {
+      url = "https://gitlab.gnome.org/GNOME/pango/-/commit/919d0b32c02a7d0aa9739473349c73ac5f63ec10.diff";
+      hash = "sha256-AIXWouZauj9ETjsbnY7jBPszkcT3mZOMxP2Q/2GyNsU=";
+    })
+  ];
+
   depsBuildBuild = [
     pkg-config
   ];
@@ -75,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxft
   ];
 
+  strictDeps = true;
+
   mesonFlags = [
     (lib.mesonBool "documentation" withIntrospection)
     (lib.mesonBool "man-pages" true)
@@ -92,7 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
   # TODO: send upstream
   postPatch = ''
     substituteInPlace docs/meson.build \
-      --replace "'gi-docgen', req" "'gi-docgen', native:true, req"
+      --replace-fail "'gi-docgen', req" "'gi-docgen', native:true, req"
   '';
 
   doCheck = false; # test-font: FAIL
@@ -114,6 +128,8 @@ stdenv.mkDerivation (finalAttrs: {
       };
     };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Library for laying out and rendering of text, with an emphasis on internationalization";

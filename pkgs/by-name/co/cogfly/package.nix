@@ -14,13 +14,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cogfly";
-  version = "1.2.5";
+  version = "1.3.1";
 
   src = fetchFromGitHub {
     owner = "Nix-main";
     repo = "Cogfly";
     tag = finalAttrs.version;
-    hash = "sha256-noOe0Jyb53swzloY7e1TWI6oYzOpQclrTU38/R5mvXk=";
+    hash = "sha256-NbDzTpIzRw0+x2ALaHh1kZ6FXvrp7xzHUMnOZPYx9/U=";
   };
 
   nativeBuildInputs = [

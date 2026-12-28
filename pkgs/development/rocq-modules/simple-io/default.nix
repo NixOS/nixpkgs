@@ -12,10 +12,9 @@
   (lib.optionalAttrs (coq.coq-version == "8.20") { dune = dune.override { version = "3.21.1"; }; })
   {
     useCoq = true;
-    namePrefix = [ "coq" ];
     pname = "simple-io";
     owner = "Lysxia";
-    repo = "coq-simple-io";
+    repo = "rocq-simple-io";
     inherit version;
     defaultVersion =
       let
@@ -23,7 +22,7 @@
       in
       with lib.versions;
       lib.switch coq.coq-version [
-        (case (range "9.2" "9.2") "1.12.0")
+        (case (range "9.2" "9.3") "1.12.0")
         (case (range "8.20" "9.1") "1.11.0")
         (case (range "8.11" "8.16") "1.8.0")
         (case (range "8.10" "8.13") "1.3.0")

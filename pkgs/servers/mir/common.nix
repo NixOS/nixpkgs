@@ -165,13 +165,15 @@ stdenv.mkDerivation (
       yaml-cpp
       lttng-ust
       libgbm
-      nettle
       udev
       wayland
       libx11
       libxcursor
       xorgproto
       xwayland
+    ]
+    ++ lib.optionals (lib.strings.versionOlder version "2.17.0") [
+      nettle
     ]
     ++ lib.optionals (lib.strings.versionAtLeast version "2.18.0") [
       libapparmor

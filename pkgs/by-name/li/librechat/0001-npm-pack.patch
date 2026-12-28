@@ -2,7 +2,7 @@ diff --git a/package.json b/package.json
 index 2131951..91e4846 100644
 --- a/package.json
 +++ b/package.json
-@@ -114,5 +114,13 @@
+@@ -114,5 +114,14 @@
        "admin/",
        "packages/"
      ]
@@ -10,7 +10,8 @@ index 2131951..91e4846 100644
 +  "files": [
 +    "api",
 +    "client/dist",
-+    "packages"
++    "packages",
++    "vendor/code"
 +  ],
 +  "bin": {
 +    "librechat-server": "api/server/index.js"

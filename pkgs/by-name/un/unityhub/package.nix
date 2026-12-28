@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "unityhub";
-  version = "4.0.2";
+  version = "4.0.4";
 
   src = fetchurl {
     url = "https://hub-dist.unity3d.com/artifactory/hub-debian-prod-local/pool/main/u/unity/unityhub_amd64/UnityHubSetup-${finalAttrs.version}-amd64.deb";
-    hash = "sha256-znhNgMzlEXs4fJYxDTMiMnpU1eb8TbocGHTxedNBCCw=";
+    hash = "sha256-g+fs+Htijh3Mqx4/CQkO8Nfdd31wX2H/hDDlcYnSQAk=";
   };
 
   nativeBuildInputs = [

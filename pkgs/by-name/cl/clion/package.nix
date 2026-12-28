@@ -1,5 +1,6 @@
 {
   # keep-sorted start
+  curl,
   dotnetCorePackages,
   expat,
   fetchurl,
@@ -7,13 +8,17 @@
   jetbrains,
   jetbrains-libdbm,
   lib,
+  libsecret,
+  libuuid,
   libxcrypt-legacy,
   libxml2,
   lttng-ust_2_12,
   musl,
   openssl,
+  p11-kit,
   python3,
   stdenv,
+  webkitgtk_4_1,
   xz,
   # keep-sorted end
 }:
@@ -41,13 +46,25 @@ in
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ jetbrains.sharedLibsHook ];
 
+  # Android provides liblog.so for the mobile debugger agent.
+  autoPatchelfIgnoreMissingDeps = lib.optionals stdenv.hostPlatform.isLinux [ "liblog.so" ];
+
   buildInputs =
     lib.optionals stdenv.hostPlatform.isLinux [
-      python3
-      openssl
+      # keep-sorted start
       libxcrypt-legacy
       lttng-ust_2_12
       musl
+      openssl
+      python3
+      # keep-sorted end
+
+      # libmsalruntime.so
+      curl
+      libsecret
+      libuuid
+      p11-kit
+      webkitgtk_4_1
     ]
     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch) [
       expat
@@ -61,6 +78,7 @@ in
     description = "C/C++ IDE from JetBrains";
     longDescription = "Enhancing productivity for every C and C++ developer on Linux, macOS and Windows.";
     maintainers = with lib.maintainers; [
+      flaviut
       mic92
       tymscar
     ];
@@ -71,12 +89,6 @@ in
         [ lib.sourceTypes.binaryNativeCode ]
       else
         [ lib.sourceTypes.binaryBytecode ];
-    knownVulnerabilities = [
-      # Fixed in 2026.3.0.1
-      "CVE-2026-111497; see https://github.com/NixOS/nixpkgs/issues/590447"
-      # Fixed in 2026.3.0.2
-      "CVE-2026-114938; see https://github.com/NixOS/nixpkgs/issues/590447"
-    ];
   };
 }).overrideAttrs
   (attrs: {

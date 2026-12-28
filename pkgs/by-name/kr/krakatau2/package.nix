@@ -3,16 +3,14 @@
   rustPlatform,
   fetchFromGitHub,
 }:
-let
+rustPlatform.buildRustPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Storyyeller";
     repo = "Krakatau";
     rev = "6da0abc20603fecaaa0e3300ebd97e04f07c2fb6";
     hash = "sha256-4ROx/XAWRzP8NWDYndDMBUXPw+nAu4nH4ukkyzS8eZ8=";
   };
-in
-rustPlatform.buildRustPackage {
-  inherit src;
+
   pname = "krakatau2";
   version = "0-unstable-2025-02-01";
 
@@ -24,11 +22,11 @@ rustPlatform.buildRustPackage {
   };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   meta = {
-    inherit (src.meta) homepage;
+    homepage = "https://github.com/Storyyeller/Krakatau";
     description = "Java decompiler, assembler, and disassembler";
     license = lib.licenses.gpl3Only;
     mainProgram = "krak2";
@@ -36,4 +34,4 @@ rustPlatform.buildRustPackage {
       rhendric
     ];
   };
-}
+})

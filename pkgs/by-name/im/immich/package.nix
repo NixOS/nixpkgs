@@ -4,11 +4,11 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_12,
   python3,
   nodejs,
-  node-gyp,
   runCommand,
+  rustPlatform,
   nix-update-script,
   nixosTests,
   immich-ml,
@@ -34,12 +34,13 @@
   pango,
   perl,
   pixman,
+  restic,
   runtimeShellPackage,
   vips,
   buildPackages,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_12;
 
   esbuild' = buildPackages.esbuild.override {
     buildGoModule =
@@ -112,7 +113,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "immich";
-  version = "3.4.3";
+  version = "4.0.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -121,19 +122,40 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "immich-app";
     repo = "immich";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VRvivPBG5gx8EoJo5wVnWssHW7NoGYAgotaezHrGM5k=";
+    hash = "sha256-tkANSiP2Bf7xsdriozVJDpwsZFN4/dOVepvC56eHtc0=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-dDGolfTZ8sa/MXsjcVEYxaBV5DRAdmMukAMDw9qvEj4=";
+    hash = "sha256-/3WGLIX7//c7LgIHhExQ3HUkPdBpR+GViMZ3cqYARqo=";
   };
+
+  cargoRoot = "native";
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs)
+      pname
+      version
+      src
+      cargoRoot
+      ;
+    hash = "sha256-AOy64j7U4X7/rgI+VpofZuOEspTEL6pEMvsiK7wkFZI=";
+  };
+
+  patches = [
+    # Add env var to disable the database config layer
+    ./0001-add-config-ignore-db-env.patch
+  ];
 
   postPatch = ''
     substituteInPlace server/src/services/database-backup.service.ts \
       --replace-fail '`/usr/lib/postgresql/''${databaseMajorVersion}/bin/''${bin}`' '`''${bin}`'
+    # Disable builds for better-sqlite3.
+    # Only needed by @futo-org/backups-orchestrator-api for migrations from old versions
+    # that immich never used.
+    substituteInPlace pnpm-workspace.yaml \
+      --replace-fail 'better-sqlite3: true' 'better-sqlite3: false'
   '';
 
   nativeBuildInputs = [
@@ -145,7 +167,10 @@ stdenv.mkDerivation (finalAttrs: {
     pnpm
     python3
     makeWrapper
-    node-gyp # for building node_modules/sharp from source
+    # rust needed for building `native`
+    rustPlatform.rust.cargo
+    rustPlatform.rust.rustc
+    rustPlatform.cargoSetupHook
   ];
 
   buildInputs = [
@@ -161,18 +186,13 @@ stdenv.mkDerivation (finalAttrs: {
     librsvg
     pango
     pixman
-    # Required for sharp
+    # Required for native module
     vips
     # Required for some packages in node_modules
     runtimeShellPackage
   ];
 
-  env.SHARP_FORCE_GLOBAL_LIBVIPS = 1;
   env.ESBUILD_BINARY_PATH = lib.getExe esbuild';
-  # fix for node-gyp, see https://github.com/nodejs/node-gyp/issues/1191#issuecomment-301243919
-  env.npm_config_nodedir = nodejs;
-  # Prevent Python (via node-gyp) from writing bytecode to ensure build determinism
-  env.PYTHONDONTWRITEBYTECODE = "1";
 
   buildPhase = ''
     runHook preBuild
@@ -190,9 +210,6 @@ stdenv.mkDerivation (finalAttrs: {
     # install node_modules and built files in $out
     # upstream uses pnpm deploy to build their docker images
     pnpm --filter immich deploy --prod --no-optional "$packageOut"
-
-    # build sharp from source
-    pnpm --dir "$packageOut/node_modules/sharp" exec npm run build
 
     # remove build artifacts that bloat the closure
     find "$packageOut/node_modules" \( \
@@ -247,6 +264,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit
       geodata
       pnpm
+      restic
       ;
   };
 

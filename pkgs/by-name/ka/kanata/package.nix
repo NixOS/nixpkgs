@@ -7,6 +7,8 @@
   fetchFromGitHub,
   versionCheckHook,
   nix-update,
+  pkg-config,
+  udev,
   yq,
   curl,
   jq,
@@ -16,21 +18,29 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kanata";
-  version = "1.12.0";
+  version = "1.13.0";
 
   src = fetchFromGitHub {
     owner = "jtroo";
     repo = "kanata";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-WjdmjgEMoo3QNqT4yWxaKOkfuRLdNg4Im+V1Hy5vWgY=";
+    hash = "sha256-EelkEZvYIWoQLivSsRomWCiWzigsIbjQvyxsfv4/jqA=";
   };
 
-  cargoHash = "sha256-4UBN4I35ZPPPL68LxxPna9Fs9sATCiwoTbWgHYwqOjs=";
+  cargoHash = "sha256-lQEOCTg4vJULNAUEB+Ab/ghtoAEAaxZtKXRNlcjzlL8=";
 
-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-    (writeShellScriptBin "sw_vers" ''
-      echo 'ProductVersion: ${stdenv.hostPlatform.darwinMinVersion}'
-    '')
+  nativeBuildInputs =
+    lib.optionals stdenv.hostPlatform.isLinux [
+      pkg-config
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+      (writeShellScriptBin "sw_vers" ''
+        echo 'ProductVersion: ${stdenv.hostPlatform.darwinMinVersion}'
+      '')
+    ];
+
+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+    udev
   ];
 
   buildFeatures = lib.optional withCmd "cmd";
@@ -50,7 +60,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   passthru = {
-    darwinDriverVersion = "6.2.0"; # needs to be updated if karabiner-driverkit changes
+    darwinDriverVersion = "8.0.0"; # needs to be updated if karabiner-driverkit changes
     updateScript = lib.getExe (writeShellApplication {
       name = "update-script-kanata";
       runtimeInputs = [

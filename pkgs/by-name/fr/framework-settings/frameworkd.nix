@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage {
   __structuredAttrs = true;
   strictDeps = true;
 
-  cargoHash = "sha256-9ij55dKL6GAcSB+Dh5GsorjF5GWYvdeF1FHMKmT3R+8=";
+  cargoHash = "sha256-E0VWW/43c/qT/bYUjputx03w5vdl7cM4XM3+/LdjSbI=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
@@ -31,5 +31,9 @@ rustPlatform.buildRustPackage {
     license = lib.licenses.gpl3Plus;
     mainProgram = "frameworkd";
     platforms = lib.platforms.linux;
+    maintainers = with lib.maintainers; [
+      LRFLEW
+      nolith
+    ];
   };
 }

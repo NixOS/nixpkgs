@@ -15,16 +15,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "samrewritten";
-  version = "1.6.8";
+  version = "1.6.9";
 
   src = fetchFromGitHub {
     owner = "PaulCombal";
     repo = "SamRewritten";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XL6HMGNmVj0izf+sulVQy7C5TxMGAcfpFnlGMuEFtao=";
+    hash = "sha256-jmGQebiyngo5BkhOuZh5jMgfFqFCQ8gv04gyMgCrDME=";
   };
 
-  cargoHash = "sha256-RQXfSv1oSMmUxntk6DxgAXwqj7cOqZ/T1QU4AGt6Rn8=";
+  cargoHash = "sha256-m9cz+KaR8ufrmSUVkkXzmFq1YENq+1dlYXrHzmPyIzI=";
 
   # Tests require network access and a running Steam client. Skipping.
   doCheck = false;

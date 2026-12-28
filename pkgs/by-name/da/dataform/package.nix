@@ -13,7 +13,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "dataform";
-  version = "3.1.8";
+  version = "3.2.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -22,7 +22,7 @@ buildNpmPackage (finalAttrs: {
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@dataform/cli/-/cli-${finalAttrs.version}.tgz";
-    hash = "sha256-8jE6IDflPNWHYlbEX10JmtpQ5AaDBxglndOET3DhyQg=";
+    hash = "sha256-loVeETw4U6WkDWgf/w8pPTdnrxI9YNpz/l8uHi8JsY0=";
   };
 
   # Inject the locally committed lockfile into the extracted source
@@ -30,7 +30,7 @@ buildNpmPackage (finalAttrs: {
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-BBp/z/8p7cSn6V1HEMqrjKFaTlBY4rKk/BFbFY8md54=";
+  npmDepsHash = "sha256-hasxbdJ01Uoz+sTE5b/lY9I3OhZqDPBbBjgWlyRCfew=";
 
   dontNpmBuild = true;
 

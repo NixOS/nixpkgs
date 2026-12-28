@@ -22,9 +22,9 @@ let
 
   phome = "$out/lib/olympus";
   # The following variables are to be updated by the update script.
-  version = "26.12.14.03";
-  buildId = "6084"; # IMPORTANT: This line is matched with regex in update.sh.
-  rev = "9baa94339a95a50cbce55ba9ceb005b8d80b09c0";
+  version = "26.12.23.03";
+  buildId = "6118"; # IMPORTANT: This line is matched with regex in update.sh.
+  rev = "f1e3d67bf41e81f5578e243266c5b481a42fa39e";
   fullVersion = "${version}-nixos-${buildId}-${builtins.substring 0 5 rev}";
 in
 buildDotnetModule {
@@ -38,15 +38,20 @@ buildDotnetModule {
     owner = "EverestAPI";
     repo = "Olympus";
     fetchSubmodules = true; # Required. See upstream's README.
-    hash = "sha256-XhK94hc7HzAXStZ/u9xButcAAq+FpeytUL/8kxnmcjU=";
+    hash = "sha256-SQ5twNMVMZbNlBvq7+665V4iqPVskDEMY+W7SxlAM88=";
   };
 
   nativeBuildInputs = [
     libarchive # To create the .love file (zip format).
   ];
 
+  postPatch = ''
+    substituteInPlace sharp/Olympus.Sharp.csproj \
+      --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
+  '';
+
   nugetDeps = ./deps.json;
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
   projectFile = "sharp/Olympus.Sharp.csproj";
   executables = [ ];
   installPath = "${placeholder "out"}/lib/olympus/sharp";
@@ -75,7 +80,7 @@ buildDotnetModule {
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ curl ]}" \
       --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}" \
       --add-flags ${phome}/olympus.love \
-      --set DOTNET_ROOT ${dotnetCorePackages.runtime_8_0}/share/dotnet
+      --set DOTNET_ROOT ${dotnetCorePackages.runtime_10_0}/share/dotnet
 
     bsdtar --format zip --strip-components 1 -cf ${phome}/olympus.love src
   '';

@@ -12,12 +12,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "nomadnet";
-  version = "1.5.1";
+  version = "1.5.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) version pname;
-    hash = "sha256-/DQN4PFLMT6/6B8HrByDaoQHd2Ywi3Py3zWBNLcd7tY=";
+    hash = "sha256-Ac3QnW22G9AQMmN2R/JSdiy3s18CloLo8KptmHojy9A=";
   };
 
   build-system = [ setuptools ];

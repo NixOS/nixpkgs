@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "disposable-email-domains";
-  version = "0.0.296";
+  version = "0.0.304";
   pyproject = true;
 
   # No tags on GitHub
   src = fetchPypi {
     pname = "disposable_email_domains";
     inherit (finalAttrs) version;
-    hash = "sha256-WIZVhHtOezX86DDy2485+8rrroz2MLjCW+yOSJMBVBQ=";
+    hash = "sha256-tp1eSzmg+5aM3DbdAzkUtrvuVxzbtr52AwZq75GS3dg=";
   };
 
   build-system = [

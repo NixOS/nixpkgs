@@ -1,4 +1,4 @@
-From 0fbe7195f5fbcc21bc4ff7c557301cbd17462696 Mon Sep 17 00:00:00 2001
+From b2aba7d86f9388811fca333bb72783b68264118c Mon Sep 17 00:00:00 2001
 From: Maximilian Bosch <maximilian@mbosch.me>
 Date: Sun, 25 Oct 2026 18:05:42 +0100
 Subject: [PATCH] Allow DB configuration without `postgres` conf parameter
@@ -19,10 +19,10 @@ Co-authored-by: networkException <git@nwex.de>
  6 files changed, 29 insertions(+), 14 deletions(-)
 
 diff --git a/README.md b/README.md
-index 4c4a403..b71c442 100644
+index 044e47b..cf62bd0 100644
 --- a/README.md
 +++ b/README.md
-@@ -198,6 +198,9 @@ S3_YHUB_BUCKET=yhub               # Bucket for document storage
+@@ -200,6 +200,9 @@ S3_YHUB_BUCKET=yhub               # Bucket for document storage
  POSTGRES=postgres://user:pass@localhost:5432/yhub
  ```
  
@@ -33,10 +33,10 @@ index 4c4a403..b71c442 100644
  
  ```bash
 diff --git a/bin/conf.js b/bin/conf.js
-index 930d35e..0308a21 100644
+index 9cf7597..d3b1cc7 100644
 --- a/bin/conf.js
 +++ b/bin/conf.js
-@@ -38,7 +38,11 @@ export const conf = {
+@@ -50,7 +50,11 @@ export const conf = {
      taskDebounce: number.parseInt(env.getConf('redis-task-debounce') || '10000'),
      minMessageLifetime: number.parseInt(env.getConf('redis-min-message-lifetime') || '60000')
    },
@@ -46,9 +46,9 @@ index 930d35e..0308a21 100644
 +  // i.e. PGHOST et al.. This is relevant for advanced use-cases such as connection
 +  // via UNIX domain-socket.
 +  postgres: env.getConf('postgres') ?? undefined,
-   persistence: bucket == null
-     ? []
-     : [
+   auth: createAuthPlugin({
+     // Open demo server: the userid is taken straight from the connection
+     // string (e.g. ws://host/ws/:org/:docid?userid=alice). Attributions are
 diff --git a/bin/init-db.js b/bin/init-db.js
 index 0ee6d57..b27bf66 100755
 --- a/bin/init-db.js
@@ -84,20 +84,20 @@ index 0ee6d57..b27bf66 100755
  
  // Initialize S3 buckets
 diff --git a/src/index.js b/src/index.js
-index 2969d77..a3b56c4 100644
+index 626f8b9..0b1bf64 100644
 --- a/src/index.js
 +++ b/src/index.js
-@@ -581,9 +581,6 @@ export class YHub {
-  */
- export const createYHub = async conf => {
-   t.$config.expect(conf)
+@@ -616,9 +616,6 @@ export const createYHub = async conf => {
+   // with the bare AuthPlugin, a server would treat every caller as anonymous and answer every
+   // route with a 500 - it's a missing setting
+   if (conf.server != null && conf.auth == null) throw new Error('conf.server requires conf.auth - build it with createAuthPlugin')
 -  // parsed here, before the redis client sees the url: node's ERR_INVALID_URL carries the
 -  // offending string - password included - in `err.input`, which pino copies onto the log record
 -  const postgres = describeUrl(conf.postgres)
    const redis = describeUrl(conf.redis.url)
    // sanitize conf
    if (conf.server) {
-@@ -602,7 +599,7 @@ export const createYHub = async conf => {
+@@ -636,7 +633,7 @@ export const createYHub = async conf => {
    }
    log.info({
      redisPrefix: conf.redis.prefix,
@@ -107,7 +107,7 @@ index 2969d77..a3b56c4 100644
      pluginCount: conf.persistence.length,
      workerConcurrency: conf.worker?.taskConcurrency ?? null,
 diff --git a/src/persistence.js b/src/persistence.js
-index 78bf742..81421da 100644
+index 7e16811..df4eed8 100644
 --- a/src/persistence.js
 +++ b/src/persistence.js
 @@ -17,19 +17,27 @@ import { logger, describeUrl } from './logger.js'
@@ -144,10 +144,10 @@ index 78bf742..81421da 100644
    return new Persistence(sql, plugins)
  }
 diff --git a/src/types.js b/src/types.js
-index 90e4704..6cfdb6f 100644
+index 035e5ef..550f766 100644
 --- a/src/types.js
 +++ b/src/types.js
-@@ -614,7 +614,7 @@ export const $config = s.$object({
+@@ -641,7 +641,7 @@ export const $config = s.$object({
       */
      socket: /** @type {s.$Optional<s.Schema<import('@redis/client').RedisClientOptions['socket']>>} */ (s.$any.optional)
    }),
@@ -157,5 +157,5 @@ index 90e4704..6cfdb6f 100644
     * Options passed to the postgres.js client, spread over yhub's `{ connect_timeout: 60 }` - e.g.
     * `{ max: 20, idle_timeout: 60, connection: { statement_timeout: 30000 } }`. See API.md.
 -- 
-2.56.0
+2.56.1
 

@@ -490,6 +490,11 @@
     "hash": "sha256-JeU3+8OebODA2k6KSorm2P7piuQZRdS1hhJKAwdfSJA="
   },
   {
+    "pname": "Microsoft.Testing.Platform.ServerMode.Client.Sources",
+    "version": "2.4.0",
+    "hash": "sha256-YQkvqdcPq4YpCBmf33C6XyP6vBh71bQ/5RP/37CWhgc="
+  },
+  {
     "pname": "Microsoft.TestPlatform.ObjectModel",
     "version": "18.4.0",
     "hash": "sha256-ERL2goDaM0vUElW25DM/5lI2WplE5E6g9mhTegY0bC8="

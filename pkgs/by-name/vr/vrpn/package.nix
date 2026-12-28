@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vrpn";
-  version = "07.36";
+  version = "07.42";
 
   src = fetchFromGitHub {
     owner = "vrpn";
     repo = "vrpn";
     rev = "version_${finalAttrs.version}";
-    hash = "sha256-eXmj9Wqm+ytsnypC+MrOLnJg9zlri5y0puavamZqFmY=";
+    hash = "sha256-TPmgRWFVjzFPnIZd5s81X8ygmtF5njOHu7p2Q9fbxrI=";
   };
 
   nativeBuildInputs = [

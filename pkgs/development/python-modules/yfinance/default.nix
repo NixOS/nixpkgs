@@ -25,14 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "yfinance";
-  version = "1.8.0";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ranaroussi";
     repo = "yfinance";
     tag = finalAttrs.version;
-    hash = "sha256-gLZqLRecRsteZI8F8yRTNzNXGzumtRegQtWv/r90hIE=";
+    hash = "sha256-xm4AyFtRW1c6dLTYNfzxY9Ad/6annN9rXiVf1wkI8vY=";
   };
 
   build-system = [ setuptools ];

@@ -77,8 +77,8 @@ buildGo127Module (finalAttrs: {
 
   preBuild = ''
     # ldflags based on metadata from git and source
-    ldflags+=" -X main.commit=$(cat COMMIT)"
-    ldflags+=" -X main.date=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X main.commit=$(cat COMMIT)")
+    ldflags+=("-X main.date=$(cat SOURCE_DATE_EPOCH)")
 
     ${lib.optionalString withUI ''
       # copy for go:embed in internal/server/ui_embed.go

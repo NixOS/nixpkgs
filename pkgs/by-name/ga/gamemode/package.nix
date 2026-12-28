@@ -3,23 +3,29 @@
   stdenv,
   fetchFromGitHub,
   pkgsi686Linux,
-  makeWrapper,
+  makeBinaryWrapper,
   meson,
   ninja,
   pkg-config,
+  bashNonInteractive,
   dbus,
   inih,
   systemdLibs,
   appstream,
+  versionCheckHook,
   findutils,
   gawk,
   procps,
+  testers,
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gamemode";
   version = "1.8.2";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "FeralInteractive";
@@ -56,22 +62,23 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    makeWrapper
+    makeBinaryWrapper
     meson
     ninja
     pkg-config
   ];
 
   buildInputs = [
+    bashNonInteractive
     dbus
     inih
     systemdLibs
   ];
 
   mesonFlags = [
-    "-Dwith-pam-limits-dir=etc/security/limits.d"
-    "-Dwith-systemd-user-unit-dir=lib/systemd/user"
-    "-Dwith-systemd-group-dir=lib/sysusers.d"
+    (lib.mesonOption "with-pam-limits-dir" "etc/security/limits.d")
+    (lib.mesonOption "with-systemd-user-unit-dir" "lib/systemd/user")
+    (lib.mesonOption "with-systemd-group-dir" "lib/sysusers.d")
 
     # The meson builder installs internal executables to $lib/lib by
     # default, but they should be installed to "$out". It's also more
@@ -84,12 +91,15 @@ stdenv.mkDerivation (finalAttrs: {
   nativeCheckInputs = [
     appstream
   ];
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  versionCheckProgram = "${placeholder "out"}/bin/gamemoded";
 
+  # Add $lib/lib to the rpath of everything below since
+  # they use dlopen to load libgamemode. Can't use makeWrapper since
+  # it would break the security wrapper in the NixOS module.
   postFixup = ''
-    # Add $lib/lib to gamemoded & gamemode-simulate-game's rpath since
-    # they use dlopen to load libgamemode. Can't use makeWrapper since
-    # it would break the security wrapper in the NixOS module.
-    for bin in "$out/bin/gamemoded" "$out/bin/gamemode-simulate-game"; do
+    for bin in "$out/bin/gamemoded" "$out/bin/gamemode-simulate-game" "$lib/lib/libgamemodeauto.so"; do
       patchelf --set-rpath "$lib/lib:$(patchelf --print-rpath "$bin")" "$bin"
     done
 
@@ -103,15 +113,22 @@ stdenv.mkDerivation (finalAttrs: {
       }
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Optimise Linux system performance on demand";
     homepage = "https://feralinteractive.github.io/gamemode";
-    changelog = "https://github.com/FeralInteractive/gamemode/blob/${finalAttrs.version}/CHANGELOG.md";
+    changelog = "https://github.com/FeralInteractive/gamemode/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ kira-bruneau ];
     platforms = lib.platforms.linux;
     mainProgram = "gamemoderun"; # Requires NixOS module to run
+    pkgConfigModules = [
+      "gamemode"
+      "libgamemodeauto"
+    ];
   };
 })

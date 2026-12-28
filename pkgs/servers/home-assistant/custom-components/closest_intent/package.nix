@@ -12,13 +12,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "charludo";
   domain = "closest_intent";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "hass-closest-intent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Dgq/e+/a8dZNPV8OTOblNYwb3gqkrpUvZ2bC18/RzpI=";
+    hash = "sha256-gWLMOUSQfGde7Q/vaWPbs3pWbjIRmco/oJuCnJ5QtvA=";
   };
 
   dependencies = [

@@ -10,7 +10,10 @@ let
     concatMap
     concatStringsSep
     getExe
+    isAttrs
+    isList
     maintainers
+    mapAttrs
     mkEnableOption
     mkIf
     mkOption
@@ -21,6 +24,11 @@ let
   inherit (lib.types)
     attrsOf
     bool
+    float
+    int
+    listOf
+    nullOr
+    oneOf
     path
     str
     submodule
@@ -29,7 +37,10 @@ let
   cfg = config.services.pocket-id;
 
   format = pkgs.formats.keyValue { };
-  settingsFile = format.generate "pocket-id-env-vars" cfg.settings;
+  jsonFormat = pkgs.formats.json { };
+  settingsFile = format.generate "pocket-id-env-vars" (
+    mapAttrs (_: v: if isAttrs v || isList v then builtins.toJSON v else v) cfg.settings
+  );
 
   exportCredentials =
     n: _: ''export ${n}="$(${config.systemd.package}/bin/systemd-creds cat ${n}_FILE)"'';
@@ -85,7 +96,16 @@ in
 
     settings = mkOption {
       type = submodule {
-        freeformType = format.type;
+        freeformType = attrsOf (
+          nullOr (oneOf [
+            bool
+            int
+            float
+            str
+            (attrsOf jsonFormat.type)
+            (listOf jsonFormat.type)
+          ])
+        );
 
         options = {
           APP_URL = mkOption {
@@ -118,10 +138,21 @@ in
 
       default = { };
 
+      example = {
+        APP_URL = "https://id.example.com";
+        TRUST_PROXY = true;
+        ENABLED_FEATURES = [ "cimd" ];
+        APPEARANCE = {
+          signInLayout = "card";
+        };
+      };
+
       description = ''
         Environment variables to be passed.
 
         See [PocketID environment variables](https://pocket-id.org/docs/configuration/environment-variables).
+
+        Attribute sets and lists are serialized to JSON.
       '';
     };
 
@@ -147,8 +178,8 @@ in
   };
 
   config = mkIf cfg.enable {
-    assertions = (
-      map
+    assertions =
+      (map
         (
           # Converted to assert 2026-01-08
           setting: {
@@ -168,7 +199,23 @@ in
           "SQLITE_DB_PATH"
           "INTERNAL_BACKEND_URL"
         ]
-    );
+      )
+      ++ (map
+        (
+          # Added 2026-12-17
+          setting: {
+            assertion = !(cfg.settings ? "${setting}");
+            message = ''
+              `services.pocket-id.settings.${setting}` has been replaced.
+              See [v3 migration guide](https://pocket-id.org/docs/setup/upgrade-to-v3).
+            '';
+          })
+        [
+          "AUTO_CREATE_OIDC_CLIENT_SECRET"
+          "EMAIL_VERIFICATION_ENABLED"
+          "EMAIL_ONE_TIME_ACCESS_AS_UNAUTHENTICATED_ENABLED"
+        ]
+      );
 
     warnings =
       (concatMap
@@ -185,21 +232,36 @@ in
           "LDAP_BIND_PASSWORD"
         ]
       )
-      ++ (concatMap
-        (
-          # Added 2026-01-08
-          setting:
-          optional (cfg.settings ? "${setting}") ''
-            `services.pocket-id.settings.${setting}` is deprecated.
-            See [v2 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v2).
-          ''
+      ++ (
+        concatMap
+          (
+            # Added 2026-01-08
+            setting:
+            optional (cfg.settings ? "${setting}") ''
+              `services.pocket-id.settings.${setting}` is deprecated.
+              See [v2 migration guide](https://pocket-id.org/docs/setup/major-releases/migrate-v2).
+            ''
+          )
+          [
+            "DB_PROVIDER"
+            "KEYS_PATH"
+            "KEYS_STORAGE"
+            "LDAP_ATTRIBUTE_ADMIN_GROUP"
+          ]
+        ++ (concatMap
+          (
+            # Added 2026-12-17
+            setting:
+            optional (cfg.settings ? "${setting}") ''
+              `services.pocket-id.settings.${setting}` is deprecated.
+              See [v3 migration guide](https://pocket-id.org/docs/setup/upgrade-to-v3).
+            ''
+          )
+          [
+            "ACCENT_COLOR"
+            "EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED"
+          ]
         )
-        [
-          "DB_PROVIDER"
-          "KEYS_PATH"
-          "KEYS_STORAGE"
-          "LDAP_ATTRIBUTE_ADMIN_GROUP"
-        ]
       );
 
     systemd.tmpfiles.rules = [

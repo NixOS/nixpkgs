@@ -14,6 +14,7 @@ buildPythonPackage.override { inherit (dlib) stdenv; } {
     nativeBuildInputs
     buildInputs
     cmakeFlags
+    env
     passthru
     meta
     ;

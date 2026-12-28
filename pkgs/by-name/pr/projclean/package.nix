@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "projclean";
-  version = "0.9.0";
+  version = "0.10.0";
 
   src = fetchFromGitHub {
     owner = "sigoden";
     repo = "projclean";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lVXqaN8zaJ/T9ot2ONKjOJfejWjsHLNG3d3o8sdaYQM=";
+    hash = "sha256-jVOuC8TIIKr0Ns6moVl4RbUkNrEZ58RbsjuwaE7HUF0=";
   };
 
-  cargoHash = "sha256-jVONodcFCdjKOt7GkIUlWw+4yisDNJ/srqqP99gdsAc=";
+  cargoHash = "sha256-1Yls/RWmQFJc1qarzc2EngzjxdEaONw1Yd8oEzdtivo=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

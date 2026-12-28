@@ -18,9 +18,6 @@ openttd.overrideAttrs (
       hash = "sha256-bkoxpndR6eUoKotKaPKXZ5BG4Xza2DtBF4NL5wmLxH0=";
     };
 
-    # openttd's CMake 4.5 fix is already in this source
-    patches = [ ];
-
     buildInputs = oldAttrs.buildInputs ++ [ zstd ];
 
     buildFlags = [

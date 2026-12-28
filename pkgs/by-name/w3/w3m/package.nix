@@ -19,6 +19,7 @@
   pkg-config,
   buildPackages,
   w3m,
+  nixosTests,
   testers,
   updateAutotoolsGnuConfigScriptsHook,
 }:
@@ -29,8 +30,12 @@ let
     inherit (w3m) src;
     nativeBuildInputs = [
       pkg-config
-      boehmgc
     ];
+    buildInputs = [
+      buildPackages.boehmgc
+    ];
+    strictDeps = true;
+    __structuredAttrs = true;
     makeFlags = [ "mktable" ];
     installPhase = ''
       install -D mktable $out/bin/mktable
@@ -91,6 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional graphicsSupport imlib2
   ++ lib.optional x11Support libx11;
 
+  strictDeps = true;
+
   postInstall = lib.optionalString graphicsSupport ''
     ln -s $out/libexec/w3m/w3mimgdisplay $out/bin
   '';
@@ -98,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
   hardeningDisable = [ "format" ];
 
   configureFlags = [
+    "--sysconfdir=/etc"
     "--with-ssl=${openssl.dev}"
     "--with-gc=${boehmgc.dev}"
     # The code won't compile in c23 mode.
@@ -111,8 +119,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional (graphicsSupport && !x11Support) "--without-x";
 
   preConfigure = ''
-    substituteInPlace ./configure --replace "/lib /usr/lib /usr/local/lib /usr/ucblib /usr/ccslib /usr/ccs/lib /lib64 /usr/lib64" /no-such-path
-    substituteInPlace ./configure --replace /usr /no-such-path
+    substituteInPlace ./configure --replace-fail "/lib /usr/lib /usr/local/lib /usr/ucblib /usr/ccslib /usr/ccs/lib /lib64 /usr/lib64" /no-such-path
+    substituteInPlace ./configure --replace-fail /usr /no-such-path
   '';
 
   outputs = [
@@ -122,11 +130,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = false;
 
-  passthru.tests.version = testers.testVersion {
-    inherit (finalAttrs) version;
-    package = w3m;
-    command = "w3m -version";
+  passthru.tests = {
+    inherit (nixosTests) w3m;
+
+    version = testers.testVersion {
+      inherit (finalAttrs) version;
+      package = w3m;
+      command = "w3m -version";
+    };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://git.sr.ht/~rkta/w3m";

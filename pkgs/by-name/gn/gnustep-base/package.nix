@@ -15,7 +15,6 @@
   gnutls,
   icu,
   libffi,
-  libgcrypt,
   libiberty,
   libiconv,
   libjpeg,
@@ -63,7 +62,6 @@ clangStdenv.mkDerivation (finalAttrs: {
     gnutls
     icu
     libffi
-    libgcrypt
     libiberty
     libiconv
     libjpeg
@@ -92,6 +90,16 @@ clangStdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/gnustep/libs-base/commit/b4feee311f2beaf499a5742967213f523de30f16.patch";
       excludes = [ "ChangeLog" ];
       hash = "sha256-r0qpxjpEM6y+F/gju6JhpDNxnFJNHFG/mt3NmC1hWrs=";
+    })
+    # https://github.com/gnustep/libs-base/issues/589
+    (fetchpatch {
+      url = "https://github.com/gnustep/libs-base/commit/bace6f54fd5fb882cb3adc79c87cc82d5c6d9c70.patch";
+      hash = "sha256-+dYOpMulyB2A4O2yILrE0EhrerEmhmN1jY4xwgdxcYo=";
+    })
+    # https://github.com/gnustep/libs-base/issues/809
+    (fetchpatch {
+      url = "https://github.com/gnustep/libs-base/commit/4a61eee44f537e5f83f68d447c29a6e5b6e40fdc.patch";
+      hash = "sha256-f3v4JxHnUnIoyfecXx4B051OKyWXLLpHrUZbP9N4WYI=";
     })
   ];
 

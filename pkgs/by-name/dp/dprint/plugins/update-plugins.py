@@ -1,151 +1,186 @@
 #!/usr/bin/env nix-shell
-#!nix-shell -i python3 -p nix 'python3.withPackages (ps: [ ps.requests ])'
+#!nix-shell -i python3 -p nix nix-prefetch-github 'python3.withPackages (ps: [ ps.requests ])'
 
+import fcntl
 import json
 import os
 from pathlib import Path
-import sys
+import re
 import subprocess
+import sys
 import requests
 
-USAGE = """Usage: {0} [ | plugin-name | plugin-file-path]
+USAGE = """Usage: {0} [ | plugin-name ]
 
 eg.
   {0}
-  {0} dprint-plugin-json
-  {0} /path/to/dprint-plugin-json.nix"""
+  {0} dprint-plugin-json"""
 
 FILE_PATH = Path(os.path.realpath(__file__))
-SCRIPT_DIR = FILE_PATH.parent
+REPO_ROOT = FILE_PATH.parents[5]
+PLUGINS_JSON = FILE_PATH.parent / "plugins.json"
+INFO_URL = "https://plugins.dprint.dev/info.json"
+FAKE_HASH = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 
-pname = ""
-if len(sys.argv) > 1:
-    if "-help" in "".join(sys.argv):
-        print(USAGE.format(FILE_PATH.name))
-        exit(0)
-    pname = sys.argv[1]
-else:
-    pname = os.environ.get("UPDATE_NIX_PNAME", "")
+pname = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("UPDATE_NIX_PNAME", "")
 
-
-# get sri hash for a url, no unpack
-def nix_prefetch_url(url, algo="sha256"):
-    hash = (
-        subprocess.check_output(["nix-prefetch-url", "--type", algo, url])
-        .decode("utf-8")
-        .rstrip()
-    )
-    sri = (
-        subprocess.check_output(
-            # split by space is enough for this command
-            "nix --extra-experimental-features nix-command "
-            f"hash convert --hash-algo {algo} --to sri {hash}".split(" ")
-        )
-        .decode("utf-8")
-        .rstrip()
-    )
-    return sri
+if "-help" in sys.argv:
+    print(USAGE.format(FILE_PATH.name))
+    exit(0)
 
 
-# json object to nix string
-def json_to_nix(jsondata):
-    # to quote strings, dumps twice does it
-    json_str = json.dumps(json.dumps(jsondata))
-    return (
-        subprocess.check_output(
-            "nix --extra-experimental-features nix-command eval "
-            f"--expr 'builtins.fromJSON ''{json_str}''' --impure | nixfmt",
-            shell=True,
-        )
-        .decode("utf-8")
-        .rstrip()
-    )
+def load_plugins():
+    return json.loads(PLUGINS_JSON.read_text())
 
 
-# nix string to json object
-def nix_to_json(nixstr):
-    return json.loads(
-        subprocess.check_output(
-            f"nix --extra-experimental-features nix-command eval --json --expr '{nixstr}'",
-            shell=True,
-        )
-        .decode("utf-8")
-        .rstrip()
-    )
+def save_plugins(plugins):
+    PLUGINS_JSON.write_text(json.dumps(plugins, indent=2, sort_keys=True) + "\n")
 
 
-# nixfmt a file
-def nixfmt(nixfile):
-    subprocess.run(["nixfmt", nixfile])
+def match_pname(entry, plugins):
+    for candidate in (entry["name"], entry.get("displayName", "")):
+        matched = candidate.replace("/", "-")
+        if matched in plugins:
+            return matched
+
+    repo_url = entry.get("repoUrl", "").rstrip("/")
+    for matched, p in plugins.items():
+        if repo_url == f"https://github.com/{p.get('owner')}/{p.get('repo')}":
+            return matched
+
+    return None
 
 
 def get_update_url(plugin_url):
-    """Get a single plugin's update url given the plugin's url"""
-
-    # remove -version.wasm at the end
     url = "-".join(plugin_url.split("-")[:-1])
     names = url.split("/")[3:]
-    # if single name then -> dprint/<name>
     if len(names) == 1:
         names.insert(0, "dprint")
     return "https://plugins.dprint.dev/" + "/".join(names) + "/latest.json"
 
 
-def write_plugin_derivation(drv_attrs):
-    drv = f"{{ mkDprintPlugin }}: mkDprintPlugin {json_to_nix(drv_attrs)}"
-    filepath = SCRIPT_DIR / f"{drv_attrs["pname"]}.nix"
-    with open(filepath, "w+", encoding="utf8") as f:
-        f.write(drv)
-    nixfmt(filepath)
+def get_hashes(owner, repo, version):
+    for rev in (version, f"v{version}"):
+        print(f"Prefetching {owner}/{repo} at {rev}")
+        try:
+            res = subprocess.check_output(
+                ["nix-prefetch-github", owner, repo, "--rev", rev],
+                stderr=subprocess.DEVNULL,
+            )
+            src_data = json.loads(res)
+            return src_data["rev"], src_data["hash"]
+        except subprocess.CalledProcessError:
+            continue
+
+    print(f"Failed to fetch {owner}/{repo} at {version} and v{version}")
+    return None, None
+
+
+def get_cargo_hash(pname, plugins):
+    print(f"Building {pname} to get cargoHash...")
+    plugins[pname]["cargoHash"] = FAKE_HASH
+    save_plugins(plugins)
+
+    try:
+        subprocess.check_output(
+            ["nix-build", "-A", f"dprint-plugins.{pname}.cargoDeps", "--no-out-link"],
+            cwd=REPO_ROOT,
+            stderr=subprocess.STDOUT,
+            text=True,
+        )
+        print(f"Wait, {pname} succeeded with fake hash?")
+        return FAKE_HASH
+    except subprocess.CalledProcessError as e:
+        m = re.search(r"got:\s+(sha256-[a-zA-Z0-9+/=]+)", e.output)
+        if m:
+            print(f"Found cargoHash for {pname}: {m.group(1)}")
+            return m.group(1)
+        print(f"Build failed for {pname} and no cargoHash found in output:\n{e.output}")
+        return None
+
+
+def update_plugin(plugins, pname, e):
+    if "repoUrl" not in e:
+        print(f"Skipping {pname} (no repoUrl, cannot build from source)")
+        return True
+
+    p = plugins.get(pname, {})
+    if p.get("version") == e["version"] and p.get("cargoHash"):
+        print(f"Skipping {pname} (already at {e['version']})")
+        return True
+
+    owner, repo = e["repoUrl"].rstrip("/").split("/")[-2:]
+
+    rev, src_hash = get_hashes(owner, repo, e["version"])
+    if not rev:
+        return False
+
+    prev = plugins.get(pname, {})
+    p = {
+        "owner": owner,
+        "repo": repo,
+        "rev": rev,
+        "hash": src_hash,
+        "version": e["version"],
+        "updateUrl": get_update_url(e["url"]),
+        "description": e["description"].rstrip("."),
+        "initConfig": {
+            "configKey": e.get("configKey", ""),
+            "configExcludes": e.get("configExcludes", []),
+            "fileExtensions": e.get("fileExtensions", []),
+        },
+    }
+    plugins[pname] = p
+
+    c_hash = get_cargo_hash(pname, plugins)
+    if c_hash:
+        p["cargoHash"] = c_hash
+        return True
+
+    if prev is None:
+        plugins.pop(pname, None)
+    else:
+        plugins[pname] = prev
+    print(f"WARNING: Could not fetch cargoHash for {pname}. Source build broken.")
+    return False
 
 
 def update_plugin_by_name(name):
-    """Update a single plugin by name"""
-
-    # allow passing in filename as well as pname
     if name.endswith(".nix"):
         name = Path(name[:-4]).name
-    try:
-        p = (SCRIPT_DIR / f"{name}.nix").read_text().replace("\n", "")
-    except OSError as e:
-        print(f"failed to update plugin {name}: error: {e}")
-        exit(1)
 
-    start_idx = p.find("mkDprintPlugin {") + len("mkDprintPlugin {")
-    p = nix_to_json("{" + p[start_idx:].strip())
+    latest = requests.get(INFO_URL).json()["latest"]
 
-    data = requests.get(p["updateUrl"]).json()
-    p["url"] = data["url"]
-    p["version"] = data["version"]
-    p["hash"] = nix_prefetch_url(data["url"])
+    with open(FILE_PATH, "r") as lock_file:
+        fcntl.flock(lock_file, fcntl.LOCK_EX)
+        plugins = load_plugins()
+        if name not in plugins:
+            print(f"plugin {name} not found in plugins.json")
+            exit(1)
 
-    write_plugin_derivation(p)
+        e = next(
+            (x for x in latest if match_pname(x, {name: plugins[name]}) == name), None
+        )
+        if e is None:
+            print(f"plugin {name} not found in dprint info.json")
+            exit(1)
+
+        ok = update_plugin(plugins, name, e)
+        save_plugins(plugins)
+        if not ok:
+            exit(1)
 
 
 def update_plugins():
-    """Update all the plugins"""
+    plugins = load_plugins()
+    latest = requests.get(INFO_URL).json()["latest"]
 
-    data = requests.get("https://plugins.dprint.dev/info.json").json()["latest"]
+    for e in latest:
+        matched = match_pname(e, plugins)
+        if matched:
+            update_plugin(plugins, matched, e)
 
-    for e in data:
-        update_url = get_update_url(e["url"])
-        pname = e["name"]
-        if "/" in e["name"]:
-            pname = pname.replace("/", "-")
-        drv_attrs = {
-            "url": e["url"],
-            "hash": nix_prefetch_url(e["url"]),
-            "updateUrl": update_url,
-            "pname": pname,
-            "version": e["version"],
-            "description": e["description"].rstrip("."),
-            "initConfig": {
-                "configKey": e["configKey"],
-                "configExcludes": e["configExcludes"],
-                "fileExtensions": e["fileExtensions"],
-            },
-        }
-        write_plugin_derivation(drv_attrs)
+    save_plugins(plugins)
 
 
 if pname != "":

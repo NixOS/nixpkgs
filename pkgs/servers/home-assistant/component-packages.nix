@@ -2,7 +2,7 @@
 # Do not edit!
 
 {
-  version = "2026.12.2";
+  version = "2026.12.3";
   components = {
     "3_day_blinds" =
       ps: with ps; [
@@ -1628,7 +1628,7 @@
       ];
     "discogs" =
       ps: with ps; [
-        discogs-client
+        python3-discogs-client
       ];
     "discord" =
       ps: with ps; [

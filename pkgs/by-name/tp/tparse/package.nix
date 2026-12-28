@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "tparse";
-  version = "0.20.0";
+  version = "0.20.1";
 
   src = fetchFromGitHub {
     owner = "mfridman";
     repo = "tparse";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ecq5OHNXQOkTyNZ2bvP4hBuIdWT/TkUQoXxHGqf69+A=";
+    hash = "sha256-NTu9DWWm1FEM/cE14pAIyOxsV8Ah3ilstbZs98otEVw=";
   };
 
-  vendorHash = "sha256-dV6roD9wTEiRmKAnAgbgGYrf7emwOI3AAFoEDiNnVZE=";
+  vendorHash = "sha256-FjmBjtgbOYYuMTgVzuHoiCmRxBkF9bIsQqNpVlRZaFo=";
 
   ldflags = [
     "-s"

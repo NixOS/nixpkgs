@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  gnulib,
   texinfo,
 }:
 
@@ -19,8 +18,6 @@ stdenv.mkDerivation (finalAttrs: {
     url = "mirror://gnu/m4/m4-${finalAttrs.version}.tar.bz2";
     hash = "sha256-3Eh+EdLwyeAVVbsa8mvk6umD7I8HJnRlBbQycYbrIfw=";
   };
-
-  patches = lib.optional stdenv.hostPlatform.isCygwin gnulib.patches.memcpy-fix-backport-250512;
 
   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
   # necessary for FreeBSD code path in configure

@@ -263,6 +263,12 @@ let
     patches =
       lib.optionals (!chromiumVersionAtLeast "157") [
         (fetchpatch {
+          # https://github.com/google/crubit/pull/2095
+          url = "https://github.com/google/crubit/commit/c5262df866c8e16c7e53adf0e4e50203e6e11648.patch";
+          includes = [ "cc_bindings_from_rs/generate_bindings/format_type.rs" ];
+          hash = "sha256-HLfSp7DaLkhodjZDkzAnKtBPJz5D0x9JdbQQgrCD1tY=";
+        })
+        (fetchpatch {
           # needed for patch below
           name = "partial-rustfmt.patch";
           # https://github.com/google/crubit/pull/2151

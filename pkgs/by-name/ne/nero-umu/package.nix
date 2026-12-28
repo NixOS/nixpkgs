@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Fast and efficient Proton prefix runner and manager using umu as backend";
     license = lib.licenses.gpl3Plus;
     mainProgram = "nero-umu";
-    platforms = [ "x86_64-linux" ];
+    platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       ern775
       blghnks

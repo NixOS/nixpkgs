@@ -1,8 +1,6 @@
-diff --git a/node/build_node_bridge.py b/node/build_node_bridge.py
-index 82f96eef..95261d53 100755
 --- a/node/build_node_bridge.py
 +++ b/node/build_node_bridge.py
-@@ -156,9 +156,6 @@ def main(args: Optional[List[str]] = None) -> int:
+@@ -204,9 +204,6 @@ def main(args: Optional[List[str]] = None) -> int:
      # Work around CMake bug introduced in cmake-rs v1.49.0
      # https://github.com/rust-lang/cmake-rs/pull/158#issuecomment-1544782070
      cargo_env['CMAKE_ARGS'] = '-DCMAKE_SYSTEM_NAME='

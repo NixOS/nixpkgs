@@ -63,7 +63,7 @@ echo
 echo "Verifying commit"
 git -C $repo verify-commit HEAD
 rm -rf $repo/.git
-newHash=$(nix --extra-experimental-features nix-command hash path $repo)
+newHash=$(nix-hash --sri --type sha256 $repo)
 rm -rf $tmpdir
 echo
 

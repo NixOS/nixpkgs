@@ -31,6 +31,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/onmetal-image completion zsh)
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Onmetal OCI Image Specification, Library and Tooling";
     homepage = "https://github.com/onmetal/onmetal-image";

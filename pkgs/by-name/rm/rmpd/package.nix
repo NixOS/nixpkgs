@@ -15,17 +15,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rmpd";
-  version = "0.19.1";
+  version = "0.22.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "M0Rf30";
     repo = "rmpd";
     tag = finalAttrs.version;
-    hash = "sha256-n6miRQCFYNibBJoAI70QC/6Z1JHxCxkACXW3X5utte8=";
+    hash = "sha256-DJeGr4xp9nZL7tfBQfO5GqzmnXwBE+lzgA1rIlPkT40=";
   };
 
-  cargoHash = "sha256-F4SBRpkA+QfOcBnoBvdb7vGynvxzS5X3q7IUVOkhndY=";
+  cargoHash = "sha256-ZfJ/iudpWwCZB77m3Zjb0EVJTUQNfNSud/ndWTMBfr8=";
 
   postPatch = ''
     rm .cargo/config.toml

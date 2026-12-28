@@ -2,9 +2,12 @@
   lib,
   buildDunePackage,
   gendarme,
+  gendarme-cbor,
   gendarme-csv,
   gendarme-ezjsonm,
-  gendarme-toml,
+  gendarme-msgpack,
+  gendarme-otoml,
+  gendarme-to-ml,
   gendarme-yaml,
   gendarme-yojson,
   ocaml,
@@ -24,9 +27,12 @@ buildDunePackage (finalAttrs: {
 
   buildInputs = [
     gendarme
+    gendarme-cbor
     gendarme-csv
     gendarme-ezjsonm
-    gendarme-toml
+    gendarme-msgpack
+    gendarme-otoml
+    gendarme-to-ml
     gendarme-yaml
     gendarme-yojson
     ppxlib

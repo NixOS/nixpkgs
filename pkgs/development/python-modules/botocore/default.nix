@@ -9,6 +9,7 @@
   setuptools,
 
   # dependencies
+  certifi,
   jmespath,
   python-dateutil,
   urllib3,
@@ -20,14 +21,14 @@
 
 buildPythonPackage rec {
   pname = "botocore";
-  version = "1.43.79"; # N.B: if you change this, change boto3 and awscli to a matching version
+  version = "1.43.124"; # N.B: if you change this, change boto3 and awscli to a matching version
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "boto";
     repo = "botocore";
     tag = version;
-    hash = "sha256-TfrwQiVf7Uc298xllNUcyjAk4btDcjSWVrXt2gfHGew=";
+    hash = "sha256-R80J5Hr+TP+tj0ucKOue4ytp/DeWybwwyMBis9LT7R8=";
   };
 
   postPatch = ''
@@ -39,9 +40,15 @@ buildPythonPackage rec {
   ];
 
   dependencies = [
+    # not required upstream, but without it botocore uses the cacert.pem above and ignores NIX_SSL_CERT_FILE
+    certifi
     jmespath
     python-dateutil
     urllib3
+  ];
+
+  pythonRelaxDeps = [
+    "python-dateutil"
   ];
 
   nativeCheckInputs = [

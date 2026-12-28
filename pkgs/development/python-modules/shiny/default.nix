@@ -15,9 +15,9 @@
   linkify-it-py,
   markdown-it-py,
   mdit-py-plugins,
+  meteorjson,
   narwhals,
   opentelemetry-api,
-  orjson,
   packaging,
   platformdirs,
   prompt-toolkit,
@@ -33,13 +33,15 @@
   # tests
   anthropic,
   cacert,
-  google-generativeai,
+  faicons,
+  jinja2,
   langchain-core,
   ollama,
   openai,
   opentelemetry-sdk,
   pandas,
   polars,
+  pyarrow,
   pytest-asyncio,
   pytest-playwright,
   pytest-rerunfailures,
@@ -49,14 +51,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "shiny";
-  version = "1.7.0";
+  version = "1.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "posit-dev";
     repo = "py-shiny";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4DnWfJS3vb2AASXyhLBcYhBh4LjLihTEIylm2ChWNtk=";
+    hash = "sha256-qcjCIxyjPSyhNGhGjFZtOyJxqkbDl9jyYxPzwjlAUT8=";
   };
 
   build-system = [
@@ -71,9 +73,9 @@ buildPythonPackage (finalAttrs: {
     linkify-it-py
     markdown-it-py
     mdit-py-plugins
+    meteorjson
     narwhals
     opentelemetry-api
-    orjson
     packaging
     platformdirs
     prompt-toolkit
@@ -99,13 +101,15 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     anthropic
-    google-generativeai
+    faicons
+    jinja2
     langchain-core
     ollama
     openai
     opentelemetry-sdk
     pandas
     polars
+    pyarrow
     pytest-asyncio
     pytest-playwright
     pytest-rerunfailures

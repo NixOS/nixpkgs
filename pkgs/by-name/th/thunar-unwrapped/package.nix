@@ -3,7 +3,7 @@
   lib,
   fetchFromGitLab,
   bashNonInteractive,
-  docbook_xsl,
+  docbook-xsl-nons,
   gettext,
   xfce4-exo,
   gdk-pixbuf,
@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   nativeBuildInputs = [
-    docbook_xsl
+    docbook-xsl-nons
     gettext
     libxslt
     pkg-config

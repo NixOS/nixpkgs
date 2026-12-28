@@ -37,12 +37,12 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "gnucash";
-  version = "5.17";
+  version = "5.18";
 
   # raw source code doesn't work out of box; fetchFromGitHub not usable
   src = fetchurl {
     url = "https://github.com/Gnucash/gnucash/releases/download/${finalAttrs.version}/gnucash-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-PRioj1uCMPAeBMLS1zv5Xn3NO/jYzub/pUuyTe5YuF8=";
+    hash = "sha256-zsGU7VEq6b4D88ul5/dnpOZ7QzNvtphXEj+hTwmZTvU=";
   };
 
   nativeBuildInputs = [
@@ -122,7 +122,6 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   doCheck = true;
-  enableParallelChecking = true;
   checkTarget = "check";
 
   passthru = {
@@ -134,7 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
         owner = "Gnucash";
         repo = "gnucash-docs";
         tag = finalAttrs.version;
-        hash = "sha256-vCuulyhAk64QYdD3ceCESFNTpHm4Y4K6RxB9fh6ZXf0=";
+        hash = "sha256-oaRxDga5QQifDMfDuPxJ1W9Dx3XCea8eirA4xIwpJWE=";
       };
 
       nativeBuildInputs = [ cmake ];

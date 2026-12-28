@@ -7,6 +7,7 @@
   fastapi,
   fetchFromGitHub,
   httpx2,
+  msgspec,
   orjson,
   pydantic,
   pyjwt,
@@ -18,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "karton-core";
-  version = "6.1.1";
+  version = "6.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CERT-Polska";
     repo = "karton";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/IV7G6Lim7h9rFr073g7SBGbK/tCA0MNaVfYC+a6S98=";
+    hash = "sha256-misk1DzsyOCFi4So+eV2JIieaja2K0F4cSbiIFLTSII=";
   };
 
   build-system = [ setuptools ];
@@ -41,6 +42,7 @@ buildPythonPackage (finalAttrs: {
     cryptography
     fastapi
     httpx2
+    msgspec
     orjson
     pydantic
     pyjwt

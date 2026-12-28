@@ -63,6 +63,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonRelaxDeps = [
     "click"
+    "rapidfuzz"
     # librelane pins cloup<4; every name it imports from cloup still exists in
     # cloup 4.0.0.
     "cloup"

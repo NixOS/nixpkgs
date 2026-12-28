@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "flower-card";
-  version = "2026.12.0";
+  version = "2026.12.2";
 
   src = fetchFromGitHub {
     owner = "olen";
     repo = "lovelace-flower-card";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KZX9cb5+Kbt38w6Rqw4y2Qpr1lADuk/19UNGMhVlOJs=";
+    hash = "sha256-4MVR81X79VgKPza+PftLydroqEuMMFN+WH14AFGcnIk=";
   };
 
-  npmDepsHash = "sha256-FUmFHmIlmAE/6PT7iFFQotEMdYEvjQ7UE5Ig4+xo3Lc=";
+  npmDepsHash = "sha256-IRWxmKPXAI4waxgsLmLzBpfrP5EgU7ZsB6x6Q5jeFlQ=";
 
   installPhase = ''
     runHook preInstall

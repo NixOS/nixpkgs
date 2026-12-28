@@ -11,16 +11,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "temporal-cli";
-  version = "1.10.4";
+  version = "1.11.0";
 
   src = fetchFromGitHub {
     owner = "temporalio";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eKZOJ19S/xURZ06zUwcULH1marV9MjbM5RQUPXFYil8=";
+    hash = "sha256-cAqA9/GdozB7sGbfaJWMRJwml+DdekD87LFFUy+M2pA=";
   };
 
-  vendorHash = "sha256-8njGBJoSdkbTY8+DLiAd7rKP98hzBNTwANU1cx0Z2UY=";
+  vendorHash = "sha256-UF/FRFxLYYB5tPh4woLZmbs1vMBTPCXqniEHwoOpkns=";
 
   __structuredAttrs = true;
 

@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "nibe";
-  version = "2.26.0";
+  version = "2.27.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "yozik04";
     repo = "nibe";
     tag = finalAttrs.version;
-    hash = "sha256-wsGkpMSiC8sibmHPkg++YUEOnkObhEOeGkJgyaHyZ9M=";
+    hash = "sha256-l6yYj28uYJc88l+TygCEAzixB1srgCktbfzLS3OsvOc=";
   };
 
   build-system = [ setuptools ];

@@ -9,17 +9,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tuxedo";
-  version = "2026.8.1";
+  version = "2026.12.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "webstonehq";
     repo = "tuxedo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-E7zjvg5EMBq9hDjILKsNHb7ig90DcS28x/db8v0b5x0=";
+    hash = "sha256-tI56uZem454l98EsUupQZj/hJvt7UhALjlEHYIc3Lxc=";
   };
 
-  cargoHash = "sha256-UpSIqUA+mJe31m2Oo6P1ZXvV9+fi90fUYg7OWWts2Js=";
+  cargoHash = "sha256-/gdVgpAV83AGAV/LGc83tGg9EiHD0bZ7H3t+AMytiCA=";
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 

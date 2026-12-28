@@ -11,7 +11,7 @@ for i in x86_64 arm64
 do
     current_url=$(echo $base_url | sed "s/x86_64/$i/")
     url+=($current_url)
-    hash+=("$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $(nix-prefetch-url $current_url))")
+    hash+=("$(nix-hash --to-sri --type sha256 $(nix-prefetch-url $current_url))")
 done
 
 cat >sources.nix <<EOF

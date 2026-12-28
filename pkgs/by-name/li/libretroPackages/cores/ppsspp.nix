@@ -13,13 +13,13 @@
 }:
 mkLibretroCore {
   core = "ppsspp";
-  version = "0-unstable-2026-12-10";
+  version = "0-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "hrydgard";
     repo = "ppsspp";
-    rev = "1b699cdef6ae720fcbc6de4b6d96646df31aa7f7";
-    hash = "sha256-fhNQP0Jq0WCObIwXWVsH2Z4Fx/inS0ECcdCDOddFTgM=";
+    rev = "ee224a78aaec4f103eb1fc0cc41f6273b3336f10";
+    hash = "sha256-A+FQbNGhnIX9Qeez5XDWnm9QZgOzgQfiNT+9GDYzt0A=";
     fetchSubmodules = true;
   };
 

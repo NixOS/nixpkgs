@@ -10,17 +10,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "aver";
-  version = "0.39.0";
+  version = "0.40.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jasisz";
     repo = "aver";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kd6O1xqoSAQgHEp+lg+kM9Xb6gKQMBOMdLmvbqjoNRw=";
+    hash = "sha256-IrnqpzKxQLNhs+iM5b6vsVFJIY7shLRQ23rqfFkeaCI=";
   };
 
-  cargoHash = "sha256-emzpoM67FUzpJkbVQJmmM+wLAO2nVVwfAu5n7f0BoiI=";
+  cargoHash = "sha256-7q135aqK4u5RPgFlXjOtD8t3QbS4cpPYbNWje5KoGLE=";
 
   cargoBuildFlags = [
     "--workspace"

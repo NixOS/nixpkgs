@@ -5,7 +5,7 @@
   fetchFromGitHub,
 
   # build-system
-  flit-core,
+  flit-core_3,
 
   # dependencies
   numpy,
@@ -46,11 +46,11 @@ buildPythonPackage (finalAttrs: {
     owner = "arviz-devs";
     repo = "arviz-stats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Kg112pr5Jx3SDYOsrPL6AhRuzSPiUnRw4xpuANfF02Y=";
+    hash = "sha256-gZjfLmk2jf8XgpggsdjZMjx1xaeNH0EGd/NFqT/+KX8=";
   };
 
   build-system = [
-    flit-core
+    flit-core_3
   ];
 
   dependencies = [

@@ -166,9 +166,15 @@ let
           unzip $pkg/addon.zip -d unpacked
 
           folder_name=$(jq .identifier unpacked/metadata.json --raw-output | tr . _)
+          runtime=$(jq '.versions[0].runtime // "swig"' unpacked/metadata.json --raw-output)
           for d in unpacked/*; do
             if [ -d "$d" ]; then
-              dest=$out/share/kicad/scripting/$(basename $d)/$folder_name
+              # KiCad finds IPC plugins in <stock data>/plugins, not in scripting/plugins
+              if [ "$runtime" = ipc ] && [ "$(basename $d)" = plugins ]; then
+                dest=$out/share/kicad/plugins/$folder_name
+              else
+                dest=$out/share/kicad/scripting/$(basename $d)/$folder_name
+              fi
               mkdir -p $(dirname $dest)
 
               mv $d $dest
@@ -249,6 +255,8 @@ stdenv.mkDerivation rec {
     ln -s ${template_dir} $out/template
   '';
 
+  # baseWithTemplate links whole directories, which symlinkJoin cannot merge
+  # addons into, so join from base and replace template/ the same way.
   stockDataPath =
     if addons == [ ] then
       baseWithTemplate
@@ -256,9 +264,13 @@ stdenv.mkDerivation rec {
       symlinkJoin {
         name = "kicad_stock_data_path";
         paths = [
-          baseWithTemplate
+          "${base}/share/kicad"
           "${addonsJoined}/share/kicad"
         ];
+        postBuild = ''
+          rm -r $out/template
+          ln -s ${template_dir} $out/template
+        '';
       };
 
   # We are emulating wrapGAppsHook3, along with other variables to the wrapper

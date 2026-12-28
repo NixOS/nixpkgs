@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "flexget";
-  version = "3.22.17";
+  version = "3.22.23";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Flexget";
     repo = "Flexget";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UyvF9r5BOVYfQcAvSDlh+rAOSCSIvn4zHIXiKv83sus=";
+    hash = "sha256-SVd8Eu8JL5sQIqbKcaiUpIYMSj5TijIXnLTMmMOMPwA=";
   };
 
   pythonRelaxDeps = true;

@@ -263,10 +263,7 @@ rec {
   */
   documentationTarball = compose.documentationTarball;
 
-  /*
-    Use the gold linker. It is a linker for ELF that is designed
-    "to run as fast as possible on modern systems"
-  */
+  # Use the gold linker. Deprecated, see `haskell.lib.compose.linkWithGold`.
   linkWithGold = compose.linkWithGold;
 
   /*

@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "obs-teleport";
-  version = "0.8.0";
+  version = "0.8.1";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "fzwoch";
     repo = "obs-teleport";
     tag = finalAttrs.version;
-    hash = "sha256-tGVtTVk20LqTi/dzgZUeXxTAWFh0YGho8Ch4CIfCVyM=";
+    hash = "sha256-IsnsnI8qTNZO4wKeDmaRgRSlIZ1KLz07b037YIiZmXY=";
   };
 
-  vendorHash = "sha256-scc/ycMZyYhGrt9lpxVwKIGVpF8TNCtld86qHbewGEU=";
+  vendorHash = "sha256-TV+4oc6FISWCDY1UoTU1xdPrAZvSn0EVlIu+BG0lg9Q=";
 
   buildInputs = [
     libjpeg

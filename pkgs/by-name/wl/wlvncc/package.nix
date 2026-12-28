@@ -5,10 +5,8 @@
   aml,
   cyrus_sasl,
   ffmpeg,
-  gnutls,
   libGL,
   libdrm,
-  libgcrypt,
   libjpeg,
   libpng,
   libxkbcommon,
@@ -47,10 +45,8 @@ stdenv.mkDerivation {
     aml
     cyrus_sasl
     ffmpeg
-    gnutls
     libGL
     libdrm
-    libgcrypt
     libjpeg
     libpng
     libxkbcommon

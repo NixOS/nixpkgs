@@ -4,7 +4,7 @@
   clucene-core_2,
   cmake,
   docbook_xml_dtd_45,
-  docbook_xsl_ns,
+  docbook-xsl-ns,
   fetchFromGitHub,
   gettext,
   libxslt,
@@ -62,8 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeBool "BUILD_HOWTO_PDF" false)
     (lib.cmakeBool "BUILD_HANDBOOK_PDF" false)
-    (lib.cmakeFeature "BT_DOCBOOK_XSL_HTML_CHUNK_XSL" "${docbook_xsl_ns}/share/xml/docbook-xsl-ns/html/chunk.xsl")
-    (lib.cmakeFeature "BT_DOCBOOK_XSL_PDF_DOCBOOK_XSL" "${docbook_xsl_ns}/share/xml/docbook-xsl-ns/html/chunk.xsl")
+    (lib.cmakeFeature "BT_DOCBOOK_XSL_HTML_CHUNK_XSL" "${docbook-xsl-ns}/share/xml/docbook-xsl-ns/html/chunk.xsl")
+    (lib.cmakeFeature "BT_DOCBOOK_XSL_PDF_DOCBOOK_XSL" "${docbook-xsl-ns}/share/xml/docbook-xsl-ns/html/chunk.xsl")
   ];
 
   strictDeps = true;

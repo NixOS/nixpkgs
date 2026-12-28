@@ -12,11 +12,11 @@
 }:
 mkKdeDerivation rec {
   pname = "dragon-media-backend";
-  version = "0.90.1";
+  version = "0.91.0";
 
   src = fetchurl {
     url = "mirror://kde/unstable/dragon-media-backend/dragon-media-backend-${version}.tar.xz";
-    hash = "sha256-rM7IOynQpVz09w3hvDKz19h2/nbAM/2pSjdukYHC2aM=";
+    hash = "sha256-ODt8BNIiuMFerMGe+xqWgpjtblofYv1M63QFDx6ir64=";
   };
 
   extraNativeBuildInputs = [

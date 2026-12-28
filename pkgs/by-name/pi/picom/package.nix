@@ -2,7 +2,7 @@
   asciidoctor,
   dbus,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   fetchFromGitHub,
   lib,
   libconfig,
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     asciidoctor
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     makeWrapper
     meson
     ninja

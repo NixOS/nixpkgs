@@ -12,7 +12,7 @@
   wrapGAppsHook3,
   gtk3,
   xmlto,
-  docbook_xsl,
+  docbook-xsl-nons,
   autoreconfHook,
   dbus,
   enableVideo ? stdenv.hostPlatform.isLinux,
@@ -28,9 +28,12 @@
   argp-standalone,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "zbar";
   version = "0.23.93";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   outputs = [
     "out"
@@ -43,8 +46,8 @@ stdenv.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "mchehab";
     repo = "zbar";
-    rev = version;
-    sha256 = "sha256-6gOqMsmlYy6TK+iYPIBsCPAk8tYDliZYMYeTOidl4XQ=";
+    tag = finalAttrs.version;
+    hash = "sha256-6gOqMsmlYy6TK+iYPIBsCPAk8tYDliZYMYeTOidl4XQ=";
   };
 
   patches = [
@@ -70,7 +73,7 @@ stdenv.mkDerivation rec {
     pkg-config
     xmlto
     autoreconfHook
-    docbook_xsl
+    docbook-xsl-nons
   ]
   ++ lib.optionals enableVideo [
     wrapGAppsHook3
@@ -176,8 +179,8 @@ stdenv.mkDerivation rec {
     '';
     maintainers = with lib.maintainers; [ raskin ];
     platforms = lib.platforms.unix;
-    license = lib.licenses.lgpl21;
+    license = lib.licenses.lgpl21Plus;
     homepage = "https://github.com/mchehab/zbar";
     mainProgram = "zbarimg";
   };
-}
+})

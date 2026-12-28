@@ -41,9 +41,6 @@ update-source-version signal-desktop.libsignal-node \
 update-source-version signal-desktop.libsignal-node \
   --ignore-same-version \
   --source-key=cargoDeps.vendorStaging
-update-source-version signal-desktop.libsignal-node \
-  --ignore-same-version \
-  --source-key=npmDeps
 
 update-source-version signal-desktop.signal-sqlcipher \
   "$signalSqlcipherVersion"

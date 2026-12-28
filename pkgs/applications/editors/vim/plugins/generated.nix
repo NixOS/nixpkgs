@@ -222,12 +222,12 @@ final: prev: {
 
   LazyVim = buildVimPlugin {
     pname = "LazyVim";
-    version = "16.0.3";
+    version = "16.1.0";
     src = fetchFromGitHub {
       owner = "LazyVim";
       repo = "LazyVim";
-      tag = "v16.0.3";
-      hash = "sha256-BjvLQfbcv3Pjxa0n+/vcKqus7b6c/dHpbZqKLFxIF0s=";
+      tag = "v16.1.0";
+      hash = "sha256-LQG4BUogegxKRJBE0YXPoSL+qq5LpQTrJs2fLrC8I/w=";
     };
     meta.homepage = "https://github.com/LazyVim/LazyVim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -461,12 +461,12 @@ final: prev: {
 
   SchemaStore-nvim = buildVimPlugin {
     pname = "SchemaStore.nvim";
-    version = "0-unstable-2026-12-13";
+    version = "0-unstable-2026-12-23";
     src = fetchFromGitHub {
       owner = "b0o";
       repo = "SchemaStore.nvim";
-      rev = "fedd44cc5302fb574bee8342e076df752d3873e8";
-      hash = "sha256-vHfoxRHXGYcspPiG6gTa/U1Q8lAmshgHYNthzg/Gc5k=";
+      rev = "dc1d4442c946edaec7ddc2b17993360d4dd18f9f";
+      hash = "sha256-xkcGIdlb9jLilE0fo5OJeuvlEl4itOaGN2nmd6ZqObY=";
     };
     meta.homepage = "https://github.com/b0o/SchemaStore.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -883,12 +883,12 @@ final: prev: {
 
   ale = buildVimPlugin {
     pname = "ale";
-    version = "4.0.0-unstable-2026-10-20";
+    version = "4.0.0-unstable-2026-12-23";
     src = fetchFromGitHub {
       owner = "dense-analysis";
       repo = "ale";
-      rev = "422c0e8ef42e2315a5b58dc281fccc59b816c37a";
-      hash = "sha256-dRH3QsEY73D5A8Q6ua7T1WBnRUkeKoWvx87gaR43ajM=";
+      rev = "668b93087e03b6dcaacde41dc7dde48f3f66d4a7";
+      hash = "sha256-fLJtvZIWnOeywTLYqM/gkWlIFNgBONUDgbiAZD+dfmU=";
     };
     meta.homepage = "https://github.com/dense-analysis/ale/";
     meta.license = getLicenseFromSpdxId "BSD-2-Clause";
@@ -1079,12 +1079,12 @@ final: prev: {
 
   astrocore = buildVimPlugin {
     pname = "astrocore";
-    version = "4.0.1";
+    version = "4.0.3";
     src = fetchFromGitHub {
       owner = "AstroNvim";
       repo = "astrocore";
-      tag = "v4.0.1";
-      hash = "sha256-p62VQeReyPM2nqZ78yuCPVdDGcS2N4a3tUDyOdC3xb4=";
+      tag = "v4.0.3";
+      hash = "sha256-gBzmtAODVR8wzBj+8EoKYEQnFbECmCkYP5s7cpeDcVY=";
     };
     meta.homepage = "https://github.com/AstroNvim/astrocore/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
@@ -1289,12 +1289,12 @@ final: prev: {
 
   atlas-nvim = buildVimPlugin {
     pname = "atlas.nvim";
-    version = "0.9.0";
+    version = "0.9.4";
     src = fetchFromGitHub {
       owner = "emrearmagan";
       repo = "atlas.nvim";
-      tag = "0.9.0";
-      hash = "sha256-G5eHOi0DOyMjvGK2czJmU1zFnuKhOJ0oWTVU3/0KgS8=";
+      tag = "0.9.4";
+      hash = "sha256-MvuWgbVPKGXeUrGOWEpiQVd294DsoAsvHiukFCmtqDU=";
     };
     meta.homepage = "https://github.com/emrearmagan/atlas.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -1835,12 +1835,12 @@ final: prev: {
 
   blink-calc = buildVimPlugin {
     pname = "blink-calc";
-    version = "0-unstable-2026-06-22";
+    version = "0-unstable-2026-12-20";
     src = fetchFromGitHub {
       owner = "joelazar";
       repo = "blink-calc";
-      rev = "1b75c20cbb21c95bf08694eed605fa0bdbbe5ca2";
-      hash = "sha256-hWPRXBIQ2uaoWNSXFQ1OGcWLbfE9nCmX/Q6Zs5JCjqE=";
+      rev = "0b138cba2e11959f6511f3dbe59de2946497fbad";
+      hash = "sha256-29Q+u/5hk3KlpGdcz97Bu3u/oTbNgUiy1+LSn/sD4OQ=";
     };
     meta.homepage = "https://github.com/joelazar/blink-calc/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -1961,12 +1961,12 @@ final: prev: {
 
   blink-cmp-npm-nvim = buildVimPlugin {
     pname = "blink-cmp-npm.nvim";
-    version = "0.4.0";
+    version = "0.4.1";
     src = fetchFromGitHub {
       owner = "alexandre-abrioux";
       repo = "blink-cmp-npm.nvim";
-      tag = "v0.4.0";
-      hash = "sha256-zxE+99DEv32dUSGq+KiI4+gkVP2U07XoW8TOYLcoMc8=";
+      tag = "v0.4.1";
+      hash = "sha256-rW3B0jqbTQmTLmlXzpIlUGLf5D8lR6LdxUpUmx5GnsU=";
     };
     meta.homepage = "https://github.com/alexandre-abrioux/blink-cmp-npm.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -2716,12 +2716,12 @@ final: prev: {
 
   cmake-tools-nvim = buildVimPlugin {
     pname = "cmake-tools.nvim";
-    version = "0-unstable-2026-12-10";
+    version = "0-unstable-2026-12-22";
     src = fetchFromGitHub {
       owner = "Civitasv";
       repo = "cmake-tools.nvim";
-      rev = "9b6b06f80d22c16080cc2efd06c63e9fe852e609";
-      hash = "sha256-w6sV/hc6y22dJt204xQjsPb1NoHP1U/QBV1kD3/L8vk=";
+      rev = "12fd1e16df3c62841367d2b7bf9601ab7e59d79d";
+      hash = "sha256-Wk7xOXHuVUtGwJnYrcwPREoKkil+XMzsB+FCJnf7xCI=";
     };
     meta.homepage = "https://github.com/Civitasv/cmake-tools.nvim/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
@@ -3555,12 +3555,12 @@ final: prev: {
 
   coc-nvim = buildVimPlugin {
     pname = "coc.nvim";
-    version = "0.0.82-unstable-2026-12-11";
+    version = "0.0.82-unstable-2026-12-23";
     src = fetchFromGitHub {
       owner = "neoclide";
       repo = "coc.nvim";
-      rev = "5f73f170e3954705abf4b943cca3ef79965af76d";
-      hash = "sha256-vismyjOZANjuTc+tFJfJ1BbLWkiPDxPfPIJDooZBxik=";
+      rev = "2314ea9892c93a190c35b9aad0a0e069aac19076";
+      hash = "sha256-Cir8RxAwULO1J2aBHMZ79FwffiN7YESx0EY4EmvwYiU=";
     };
     meta.homepage = "https://github.com/neoclide/coc.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -3639,12 +3639,12 @@ final: prev: {
 
   codecompanion-history-nvim = buildVimPlugin {
     pname = "codecompanion-history.nvim";
-    version = "0-unstable-2026-01-22";
+    version = "2.0.1";
     src = fetchFromGitHub {
       owner = "ravitemer";
       repo = "codecompanion-history.nvim";
-      rev = "bc1b4fe06eaaf0aa2399be742e843c22f7f1652a";
-      hash = "sha256-SnzpyXqrAf60Vs7JbwuHmAJ/TNON8wwqNyPN3EGc2Og=";
+      tag = "v2.0.1";
+      hash = "sha256-sSHyy/T05tC5+SiJhELMcqa2msp+4vQXlD5zvewSzK0=";
     };
     meta.homepage = "https://github.com/ravitemer/codecompanion-history.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -4186,12 +4186,12 @@ final: prev: {
 
   copilot-lua = buildVimPlugin {
     pname = "copilot.lua";
-    version = "3.2.10";
+    version = "3.2.12";
     src = fetchFromGitHub {
       owner = "zbirenbaum";
       repo = "copilot.lua";
-      tag = "v3.2.10";
-      hash = "sha256-RP2xSC8j1sYH9P6MX0YKje+3DnKXc7mH+/CZ2bi+5/k=";
+      tag = "v3.2.12";
+      hash = "sha256-k/DPT9V5UWJRMfJEHBeuv9+LqJoNHFEUVNiAfXnZzZE=";
     };
     meta.homepage = "https://github.com/zbirenbaum/copilot.lua/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -4340,12 +4340,12 @@ final: prev: {
 
   crates-nvim = buildVimPlugin {
     pname = "crates.nvim";
-    version = "0.7.1-unstable-2026-09-12";
+    version = "0.7.1-unstable-2026-12-20";
     src = fetchFromGitHub {
       owner = "saecki";
       repo = "crates.nvim";
-      rev = "7039bc1d130e424232a7aa64ceddb170a154ff5b";
-      hash = "sha256-yZ9+R+T5LytIldgVgzIuVSurjN23R0mYsQsES7srFRw=";
+      rev = "c5c50753e2b067b0a78eb96e6b3abccd960f7b8d";
+      hash = "sha256-Eb6/iSZR7aj7rtwebkESiyjPAVl4fRvEDQDxLcoQGBg=";
     };
     meta.homepage = "https://github.com/saecki/crates.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -4396,12 +4396,12 @@ final: prev: {
 
   csv-vim = buildVimPlugin {
     pname = "csv.vim";
-    version = "0-unstable-2026-12-03";
+    version = "0-unstable-2026-12-17";
     src = fetchFromGitHub {
       owner = "chrisbra";
       repo = "csv.vim";
-      rev = "2c5e9352f1130b28309800dc3bcf3cbd55c22d54";
-      hash = "sha256-bO2bBT4Amqn2c0fMXqssHaMtffU/UyO6zL0o2see3uc=";
+      rev = "0b3f82afd99979301acfc7a8dc8eeeff54dedf18";
+      hash = "sha256-zMlWmEhCqqk/xzg4iWk81EYh0YKcErANgrIXQpD1v/A=";
     };
     meta.homepage = "https://github.com/chrisbra/csv.vim/";
     meta.license = getLicenseFromSpdxId "Vim";
@@ -4522,12 +4522,12 @@ final: prev: {
 
   d2-vim = buildVimPlugin {
     pname = "d2-vim";
-    version = "0-unstable-2026-12-01";
+    version = "0-unstable-2026-12-20";
     src = fetchFromGitHub {
       owner = "d2lang";
       repo = "d2-vim";
-      rev = "a11827c6100d9d2f7419877433e0d49a1f27ba6d";
-      hash = "sha256-m+7Agah+jz1FqhJLW3f93BtOTBOG+1Vv0cxN+KZaCZU=";
+      rev = "61c77605c20065c2b6fbd4021a55f9d8b326aee4";
+      hash = "sha256-NnDeI4NdecsdTCFpWkwcBRKiAs32oMg1jUnZINaT3cA=";
     };
     meta.homepage = "https://github.com/d2lang/d2-vim/";
     meta.license = getLicenseFromSpdxId "BSD-3-Clause";
@@ -5348,6 +5348,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  diffbandit-nvim = buildVimPlugin {
+    pname = "diffbandit.nvim";
+    version = "0.5.0";
+    src = fetchFromGitHub {
+      owner = "CoreyKaylor";
+      repo = "diffbandit.nvim";
+      tag = "v0.5.0";
+      hash = "sha256-n8tUn0i2jyTj6SHSaBumeYpRWZXWj8q0qHogRStQCwo=";
+    };
+    meta.homepage = "https://github.com/CoreyKaylor/diffbandit.nvim/";
+    meta.license = getLicenseFromSpdxId "Apache-2.0";
+    meta.hydraPlatforms = [ ];
+  };
+
   diffs-nvim = buildVimPlugin {
     pname = "diffs.nvim";
     version = "0.4.0";
@@ -5429,20 +5443,6 @@ final: prev: {
     };
     meta.homepage = "https://github.com/direnv/direnv.vim/";
     meta.license = getLicenseFromSpdxId "MIT";
-    meta.hydraPlatforms = [ ];
-  };
-
-  distant-nvim = buildVimPlugin {
-    pname = "distant.nvim";
-    version = "0.1.2-unstable-2024-10-17";
-    src = fetchFromGitHub {
-      owner = "chipsenkbeil";
-      repo = "distant.nvim";
-      rev = "67d6b066e8490725718b79f643966f4eafc7da3c";
-      hash = "sha256-Cbko4HU0i077WbAuERdG4NwCmeIZSk8uYmNl0mOzrO0=";
-    };
-    meta.homepage = "https://github.com/chipsenkbeil/distant.nvim/";
-    meta.license = getLicenseFromSpdxId "Apache-2.0";
     meta.hydraPlatforms = [ ];
   };
 
@@ -5532,12 +5532,12 @@ final: prev: {
 
   dropbar-nvim = buildVimPlugin {
     pname = "dropbar.nvim";
-    version = "14.3.0";
+    version = "14.3.1";
     src = fetchFromGitHub {
       owner = "Bekaboo";
       repo = "dropbar.nvim";
-      tag = "v14.3.0";
-      hash = "sha256-1j+92MuUmtXyE6zpxe7nRf9CMeJ9oedy7XUzcOmojaU=";
+      tag = "v14.3.1";
+      hash = "sha256-TO52sw0ue14bm1j95r2QIEkMELZ+GySl/gyvg7kwm5g=";
     };
     meta.homepage = "https://github.com/Bekaboo/dropbar.nvim/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
@@ -5574,12 +5574,12 @@ final: prev: {
 
   easy-dotnet-nvim = buildVimPlugin {
     pname = "easy-dotnet.nvim";
-    version = "0-unstable-2026-12-12";
+    version = "0-unstable-2026-12-21";
     src = fetchFromGitHub {
       owner = "GustavEikaas";
       repo = "easy-dotnet.nvim";
-      rev = "026108caa2ab3557dc7137709d2f1d3e1d4b1595";
-      hash = "sha256-h/47Y9RWkNZqZEI9eMVqzWbCnvIZmCoOsURx4TIJU9o=";
+      rev = "0551c04b4c587c8fef76a9198980f4824307b3c0";
+      hash = "sha256-58rvF0QaEMmVT5kqPdyXBLd1Czji4FmJkc0xDqw+w5g=";
     };
     meta.homepage = "https://github.com/GustavEikaas/easy-dotnet.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -5884,11 +5884,11 @@ final: prev: {
 
   evergarden-nvim = buildVimPlugin {
     pname = "evergarden-nvim";
-    version = "0-unstable-2026-12-08";
+    version = "0-unstable-2026-12-19";
     src = fetchgit {
       url = "https://codeberg.org/evergarden/nvim";
-      rev = "574fddc3b4c8c42956b4f16d97d41e57db033a65";
-      hash = "sha256-mX8oZab023pIuN6bXOj71jbh9tH1LXMoTK1yIkUT/bQ=";
+      rev = "5f489fa82c8c5504f707236787709be8d99b8b2f";
+      hash = "sha256-MIGhTABvcul1dn4q2EUNGx2iSh/Qp4mXe8xDyIYi7ZI=";
     };
     meta.homepage = "https://codeberg.org/evergarden/nvim";
     meta.license = unfree;
@@ -6129,6 +6129,20 @@ final: prev: {
       hash = "sha256-XeLy1GlSSD3xg5KZWQKJH+riTdcN8e2iIpF7dbGl2MY=";
     };
     meta.homepage = "https://github.com/not-manu/filemention.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
+  fimloom-nvim = buildVimPlugin {
+    pname = "fimloom.nvim";
+    version = "0.2.1-unstable-2026-12-22";
+    src = fetchFromGitHub {
+      owner = "AnkurAlpha";
+      repo = "fimloom.nvim";
+      rev = "791b3d1a56f4a1d7dfe6349e1dd63a776d72531f";
+      hash = "sha256-qQZyresFwe3FkpQ6zJb5FkB9UwqeM+nzEx3Uf7t5NO8=";
+    };
+    meta.homepage = "https://github.com/AnkurAlpha/fimloom.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
     meta.hydraPlatforms = [ ];
   };
@@ -6893,11 +6907,11 @@ final: prev: {
 
   gitlab-vim = buildVimPlugin {
     pname = "gitlab.vim";
-    version = "1.1.0-unstable-2026-12-11";
+    version = "1.1.0-unstable-2026-12-17";
     src = fetchgit {
       url = "https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim";
-      rev = "23eebe2bb9fc3c092f4b7fd79fbc925dce3ca91d";
-      hash = "sha256-ZDbPUFsBec3RkkwkE13hNpjSKuRWfpuyZP/wk5gWrOk=";
+      rev = "1f3f517238f0c8c45da737f2699be100dc686163";
+      hash = "sha256-Bi+Rgt5gbw3sng2Ai5z1q4osVomLm05NczAIUQhCtVs=";
     };
     meta.homepage = "https://gitlab.com/gitlab-org/editor-extensions/gitlab.vim";
     meta.license = unfree;
@@ -6989,12 +7003,12 @@ final: prev: {
 
   go-nvim = buildVimPlugin {
     pname = "go.nvim";
-    version = "0.11-unstable-2026-12-14";
+    version = "0.11-unstable-2026-12-15";
     src = fetchFromGitHub {
       owner = "ray-x";
       repo = "go.nvim";
-      rev = "660ae9370831211a813cf1bc6022966281ad61fc";
-      hash = "sha256-qL7e8f5O0BWcLZUfN9H9D3Uz2VsO2PKBjx+3P8SKRZ8=";
+      rev = "850dca8456b6ed3d4e1b87a6fcb0e838ebddedf7";
+      hash = "sha256-upkwulDEid8NfifQ/Y5yJZlNrohzOCx/CMLx+rmJaZw=";
     };
     meta.homepage = "https://github.com/ray-x/go.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -7677,12 +7691,12 @@ final: prev: {
 
   hlchunk-nvim = buildVimPlugin {
     pname = "hlchunk.nvim";
-    version = "1.3.0-unstable-2026-08-06";
+    version = "1.3.0-unstable-2026-12-24";
     src = fetchFromGitHub {
       owner = "shellRaining";
       repo = "hlchunk.nvim";
-      rev = "4ddc056e4ca45f1c7dc6aa21935df710b263b1aa";
-      hash = "sha256-1ltHngFFCpbsU+k4osyjl4FKXn0AX7bLz+pCG9My+ac=";
+      rev = "bca38dd7ff5e3ad06a8de7a3e72e0570fb23bca3";
+      hash = "sha256-kNAdN7ry+8qW/9SpfrkrMLOUwRPsHjiQzAY37ll82DA=";
     };
     meta.homepage = "https://github.com/shellRaining/hlchunk.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -7761,12 +7775,12 @@ final: prev: {
 
   hotpot-nvim = buildVimPlugin {
     pname = "hotpot.nvim";
-    version = "2.1.3";
+    version = "2.1.4";
     src = fetchFromGitHub {
       owner = "rktjmp";
       repo = "hotpot.nvim";
-      tag = "v2.1.3";
-      hash = "sha256-GIJWMPhi9JeFlMABM1exrS///AbBjkA/g0vQrlAjOFE=";
+      tag = "v2.1.4";
+      hash = "sha256-uQbLunESPJu3vIVCJEMv9t3iIOqpfvPVE1aoA9VfG6s=";
     };
     meta.homepage = "https://github.com/rktjmp/hotpot.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -7999,12 +8013,12 @@ final: prev: {
 
   incline-nvim = buildVimPlugin {
     pname = "incline.nvim";
-    version = "0.1.0";
+    version = "0.1.0-unstable-2026-05-07";
     src = fetchFromGitHub {
       owner = "b0o";
       repo = "incline.nvim";
-      tag = "v0.1.0";
-      hash = "sha256-2qXhaaTpw8HTAGoD+Fe/ZQkDqRHQK0IMANDop+fwAY8=";
+      rev = "debd628e9395f7a9da57bdc31ce75ca6b40a880b";
+      hash = "sha256-UIlrWiym/wO7olXX3W3HQBAuISzzKS4qp2/gprXnb0g=";
     };
     meta.homepage = "https://github.com/b0o/incline.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -8139,12 +8153,12 @@ final: prev: {
 
   intellij-lsp-nvim = buildVimPlugin {
     pname = "intellij-lsp.nvim";
-    version = "0-unstable-2026-12-14";
+    version = "0-unstable-2026-12-23";
     src = fetchFromGitHub {
       owner = "jetbrains";
       repo = "intellij-lsp.nvim";
-      rev = "a7b39d388b7b9de5f021545e8988ab0684043f84";
-      hash = "sha256-sY4GexOMYiMKfnlQfeyLquSipduQlqRpVgIGQ4r93Kg=";
+      rev = "2d83e4f44aab892c7e60a1b81e93182e8bb26226";
+      hash = "sha256-P6Qogx/kuCty4+OCSPNtsww6WAm07JPylhfD3FFyiQY=";
     };
     meta.homepage = "https://github.com/jetbrains/intellij-lsp.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -8449,12 +8463,12 @@ final: prev: {
 
   jujutsu-nvim = buildVimPlugin {
     pname = "jujutsu.nvim";
-    version = "0-unstable-2026-09-03";
+    version = "0-unstable-2026-12-19";
     src = fetchFromGitHub {
       owner = "yannvanhalewyn";
       repo = "jujutsu.nvim";
-      rev = "fc5a5757b99aace86a0b3f0775347b967990225b";
-      hash = "sha256-c4rz24JCHmKGpELATt1CC3RtI3cdn/Ls+L2QxAIY96k=";
+      rev = "627fe36558941f74125ed592ab16c42822db2b46";
+      hash = "sha256-wZbEiK3PRyOECMEXqttUIRIubMAR+0WAiqt08SYDLYc=";
     };
     meta.homepage = "https://github.com/yannvanhalewyn/jujutsu.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -8785,12 +8799,12 @@ final: prev: {
 
   lazy-nvim = buildVimPlugin {
     pname = "lazy.nvim";
-    version = "11.17.5";
+    version = "11.17.6";
     src = fetchFromGitHub {
       owner = "folke";
       repo = "lazy.nvim";
-      tag = "v11.17.5";
-      hash = "sha256-h5404njTAfqMJFQ3MAr2PWSbV81eS4aIs0cxAXkT0EM=";
+      tag = "v11.17.6";
+      hash = "sha256-mA6GFAr0S/UMaiZmEC1KyRUVfMuBVZJENxVBuQsLXog=";
     };
     meta.homepage = "https://github.com/folke/lazy.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -8799,12 +8813,12 @@ final: prev: {
 
   lazydev-nvim = buildVimPlugin {
     pname = "lazydev.nvim";
-    version = "1.10.0-unstable-2026-03-14";
+    version = "1.11.0";
     src = fetchFromGitHub {
       owner = "folke";
       repo = "lazydev.nvim";
-      rev = "ff2cbcba459b637ec3fd165a2be59b7bbaeedf0d";
-      hash = "sha256-Tsg1wNdySi6nK00sq1qDBRkRRlpdMCXVToDJ1SiqnPQ=";
+      tag = "v1.11.0";
+      hash = "sha256-QjcIQxkAOotMKaTS2fOG8P5V+XPYaFx/uG5bER79CTI=";
     };
     meta.homepage = "https://github.com/folke/lazydev.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -8883,11 +8897,11 @@ final: prev: {
 
   leap-nvim = buildVimPlugin {
     pname = "leap.nvim";
-    version = "0-unstable-2026-11-27";
+    version = "0-unstable-2026-12-17";
     src = fetchgit {
       url = "https://codeberg.org/andyg/leap.nvim/";
-      rev = "2f71549c519d8c047b3e3fd3c42261a6981998bc";
-      hash = "sha256-kkOMaKIknpimBn2h/OI6WBbaw0xgy1t8FY+MN6d1BXY=";
+      rev = "dbf9da73d1c70716a674fe3aafd1afa51a11bd23";
+      hash = "sha256-wH/3ocpwX600TZHwXcjKirKgR0cxhhGSl0159rpSdb0=";
     };
     meta.homepage = "https://codeberg.org/andyg/leap.nvim/";
     meta.license = unfree;
@@ -9553,12 +9567,12 @@ final: prev: {
 
   lspsaga-nvim = buildVimPlugin {
     pname = "lspsaga.nvim";
-    version = "0-unstable-2026-12-11";
+    version = "0-unstable-2026-12-19";
     src = fetchFromGitHub {
       owner = "nvimdev";
       repo = "lspsaga.nvim";
-      rev = "509a0f9ff1f9f976cdab2744393af4a265dca7d5";
-      hash = "sha256-aZH1Ry9jYRV8i7+Ba6yWe42xTTBkzpOFcvkHaExJ5hw=";
+      rev = "c7bd0de9c3eae7dbf4951ae0fecd8d763c98bad1";
+      hash = "sha256-1s03z87KEnJg470aR9zoBsTgjuW6VaOSXrMnqUYC5EQ=";
     };
     meta.homepage = "https://github.com/nvimdev/lspsaga.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -9749,12 +9763,12 @@ final: prev: {
 
   markdown-nvim = buildVimPlugin {
     pname = "markdown.nvim";
-    version = "0-unstable-2026-11-19";
+    version = "0-unstable-2026-12-22";
     src = fetchFromGitHub {
       owner = "tadmccorkle";
       repo = "markdown.nvim";
-      rev = "b2fd7066a1be273ac98ec8cbeef2898912118d06";
-      hash = "sha256-CWz8cs08AMYpXXck9TGrJ7PWp5/R3fUPy6U/is3nBLw=";
+      rev = "6e9c8daee2741101648b9bc908883c1d9728ca6b";
+      hash = "sha256-BzfqbgfgLGikgE8W7gva1+CwKi7ViJClHtpdmDJMr+w=";
     };
     meta.homepage = "https://github.com/tadmccorkle/markdown.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -9946,12 +9960,12 @@ final: prev: {
 
   mcphub-nvim = buildVimPlugin {
     pname = "mcphub.nvim";
-    version = "6.2.0-unstable-2026-01-18";
+    version = "7.2.3";
     src = fetchFromGitHub {
       owner = "ravitemer";
       repo = "mcphub.nvim";
-      rev = "7cd5db330f41b7bae02b2d6202218a061c3ebc1f";
-      hash = "sha256-g9tPvjThz6EUk7zcY7lL+YH4lrT4x3FJ6jrNMHA8PAE=";
+      tag = "v7.2.3";
+      hash = "sha256-aos2L5zyoX0MhrMH9TjG/J4ULKZFoWHMXRsNZ+p0SYU=";
     };
     meta.homepage = "https://github.com/ravitemer/mcphub.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10072,12 +10086,12 @@ final: prev: {
 
   mini-ai = buildVimPlugin {
     pname = "mini.ai";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.ai";
-      tag = "v0.18.0";
-      hash = "sha256-5lmxcbEwlUcV3D4Zw93dLH2onFdpGMEAhul51lbxFIg=";
+      tag = "v0.19.0";
+      hash = "sha256-jF3sxoK200gRaFMBk1W32Y8N9FpasSYohaboamCn9Oc=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.ai/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10086,12 +10100,12 @@ final: prev: {
 
   mini-align = buildVimPlugin {
     pname = "mini.align";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.align";
-      tag = "v0.18.0";
-      hash = "sha256-0YVTahHSbzhEEpw9zYfGljxx+ufsuZ0qWiu2SZzTD9U=";
+      tag = "v0.19.0";
+      hash = "sha256-R1Lcc447umgJ/63CNCnFdagyE6x815PuhMDRcF0OMkM=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.align/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10100,12 +10114,12 @@ final: prev: {
 
   mini-animate = buildVimPlugin {
     pname = "mini.animate";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.animate";
-      tag = "v0.18.0";
-      hash = "sha256-xxEoAH267h7oEMaMtv9YRsJRL5X1pWbAeCy/U+i33gs=";
+      tag = "v0.19.0";
+      hash = "sha256-ckk84RTK/+6+IvYrYGXfMqUdc9d/kkRhvLYJ0NF51tw=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.animate/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10114,12 +10128,12 @@ final: prev: {
 
   mini-base16 = buildVimPlugin {
     pname = "mini.base16";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.base16";
-      tag = "v0.18.0";
-      hash = "sha256-Q038ztqiCjX9WAqlcKC4auNNeRtC+hOV6BvMml/Tdp8=";
+      tag = "v0.19.0";
+      hash = "sha256-jT60K71TgMMeebMcuVBApljhYm2ghAU4OCmfNiM+2n0=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.base16/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10128,12 +10142,12 @@ final: prev: {
 
   mini-basics = buildVimPlugin {
     pname = "mini.basics";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.basics";
-      tag = "v0.18.0";
-      hash = "sha256-/H9/3JkZigApufNvWMtOFbsrHuG4cwPuY+fKmklWkU8=";
+      tag = "v0.19.0";
+      hash = "sha256-kheJk27H54r7G9bNINNeA5SYPRm9AjZx3Rqau/rStRw=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.basics/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10142,12 +10156,12 @@ final: prev: {
 
   mini-bracketed = buildVimPlugin {
     pname = "mini.bracketed";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.bracketed";
-      tag = "v0.18.0";
-      hash = "sha256-vsj7cf6deB9o0UkFN/ewk/kxKooC0lB7txRpbbNnaLc=";
+      tag = "v0.19.0";
+      hash = "sha256-ocexMdCPrQghFLzIbVroUGHO0x9eY7HhhWw28OONCR4=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.bracketed/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10156,12 +10170,12 @@ final: prev: {
 
   mini-bufremove = buildVimPlugin {
     pname = "mini.bufremove";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.bufremove";
-      tag = "v0.18.0";
-      hash = "sha256-TVae69MHavTTgBCWpIbQk0L3EgLlRQgqXZlotSbG8bk=";
+      tag = "v0.19.0";
+      hash = "sha256-UwVaVRzGmw/Wjo4A5+FVDDDBmj1YKR7faU6Zq89vIIA=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.bufremove/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10170,12 +10184,12 @@ final: prev: {
 
   mini-clue = buildVimPlugin {
     pname = "mini.clue";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.clue";
-      tag = "v0.18.0";
-      hash = "sha256-ivDrHCyW7YaaEtUwkmqRKwT4bYnvy3Nn3fH//STYsPA=";
+      tag = "v0.19.0";
+      hash = "sha256-FgY1nYvQwMwdR/ledEnKd8rn5YjnKJiAASc9zidaRO0=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.clue/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10184,12 +10198,12 @@ final: prev: {
 
   mini-cmdline = buildVimPlugin {
     pname = "mini.cmdline";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.cmdline";
-      tag = "v0.18.0";
-      hash = "sha256-WCsFDbk4/Cql9kJ44m++YlanasLE7ptYaaGrLoSpxYw=";
+      tag = "v0.19.0";
+      hash = "sha256-mtOe/nRLV/Xb4dK+NR9YcGHAT8cgpfMJpMu/XH+OVkg=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.cmdline/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10198,12 +10212,12 @@ final: prev: {
 
   mini-colors = buildVimPlugin {
     pname = "mini.colors";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.colors";
-      tag = "v0.18.0";
-      hash = "sha256-YMBNhdIRSAKhTA3h0K1jKAW4+z/+Nj6kApMAHxkIUaE=";
+      tag = "v0.19.0";
+      hash = "sha256-Dxa31olOetn4vJIslwOfKi8FLeRmMgyWDiHs4KySruE=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.colors/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10212,12 +10226,12 @@ final: prev: {
 
   mini-comment = buildVimPlugin {
     pname = "mini.comment";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.comment";
-      tag = "v0.18.0";
-      hash = "sha256-14YdoEPMudcfYWrb62Fv2GuoWW85v2F9s3/yKxbFN88=";
+      tag = "v0.19.0";
+      hash = "sha256-PDfF1iQKfvyCt8b2hXovHM1lhPKWOijF3BzzM7DE8Jc=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.comment/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10226,12 +10240,12 @@ final: prev: {
 
   mini-completion = buildVimPlugin {
     pname = "mini.completion";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.completion";
-      tag = "v0.18.0";
-      hash = "sha256-GD6s5qDvKrGk3qM+rk5L8fp7SmvhfKrZO+B6h7cwpAg=";
+      tag = "v0.19.0";
+      hash = "sha256-NZUCKYFahKNJT7/0q9DxDRy1erEMzsQBrrlsaUoSskU=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.completion/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10240,12 +10254,12 @@ final: prev: {
 
   mini-cursorword = buildVimPlugin {
     pname = "mini.cursorword";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.cursorword";
-      tag = "v0.18.0";
-      hash = "sha256-FHD3fBCmYpw3P/o//CocQNSBoElOr7EleIdiSKM7c8E=";
+      tag = "v0.19.0";
+      hash = "sha256-aMvNb3Cxwt7Y2qoxv+phIdS7IKmr5k+B9i9UatYzQOM=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.cursorword/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10254,12 +10268,12 @@ final: prev: {
 
   mini-deps = buildVimPlugin {
     pname = "mini.deps";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.deps";
-      tag = "v0.18.0";
-      hash = "sha256-nbtOiQAgUfgoLzjXVb/SKPVRBp7bdYLBvYPg4CvchsI=";
+      tag = "v0.19.0";
+      hash = "sha256-bevyX3TVT6Mth3FGkz3NLwwjVGPi8PeOdQeNKRO48O4=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.deps/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10268,12 +10282,12 @@ final: prev: {
 
   mini-diff = buildVimPlugin {
     pname = "mini.diff";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.diff";
-      tag = "v0.18.0";
-      hash = "sha256-ZhCsTAzuVRMbVSWWepsA8qrS1GTPNokm0NxXn3hYEoM=";
+      tag = "v0.19.0";
+      hash = "sha256-RMeDPn5gbA13prcxwJmXIgFZGDfHcOUyVRBfawaHOP4=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.diff/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10282,12 +10296,12 @@ final: prev: {
 
   mini-doc = buildVimPlugin {
     pname = "mini.doc";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.doc";
-      tag = "v0.18.0";
-      hash = "sha256-g1JvCOxQY5oFEr2Q5l8e31gC0O5VvIP9ZuHncK83QSE=";
+      tag = "v0.19.0";
+      hash = "sha256-ttGKmMJ5Uzq/z4gRD8g+EBVdX19GRluv0pFBqObmmGs=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.doc/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10296,12 +10310,12 @@ final: prev: {
 
   mini-extra = buildVimPlugin {
     pname = "mini.extra";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.extra";
-      tag = "v0.18.0";
-      hash = "sha256-QjA7O9AXfRWgsq3ma2Q0eonD66WRvd4qT3Jk61PgfG0=";
+      tag = "v0.19.0";
+      hash = "sha256-Hq/1fiLG2zii92rHqgcgxT2+o0baFMANpwWVmsKH9+I=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.extra/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10310,12 +10324,12 @@ final: prev: {
 
   mini-files = buildVimPlugin {
     pname = "mini.files";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.files";
-      tag = "v0.18.0";
-      hash = "sha256-RhD0kEdJL47nSDjrKzuN+l5+65gJ/7w+eqtP3zLVln8=";
+      tag = "v0.19.0";
+      hash = "sha256-G27KeSY6degcisSK/O+p9Bt91EVglUWuEERkWMdGyfg=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.files/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10324,12 +10338,12 @@ final: prev: {
 
   mini-fuzzy = buildVimPlugin {
     pname = "mini.fuzzy";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.fuzzy";
-      tag = "v0.18.0";
-      hash = "sha256-xk7PqaKzvUXl7v2DSRD3xu6aV1lrHB0GtbGOaoSRyZc=";
+      tag = "v0.19.0";
+      hash = "sha256-20KqcqFhq6isrh2pEdycsCBISGPHAgYFwaOVFoQaXpQ=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.fuzzy/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10338,12 +10352,12 @@ final: prev: {
 
   mini-git = buildVimPlugin {
     pname = "mini-git";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini-git";
-      tag = "v0.18.0";
-      hash = "sha256-Xu3yiQU1ibvq1skFiyie5IkHWGU7UQ46jChyO3hrgZw=";
+      tag = "v0.19.0";
+      hash = "sha256-JPYtNYATR8JaOzi7YEoyD4Ud65bsEsf+V+YoagLrUEM=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini-git/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10352,12 +10366,12 @@ final: prev: {
 
   mini-hipatterns = buildVimPlugin {
     pname = "mini.hipatterns";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.hipatterns";
-      tag = "v0.18.0";
-      hash = "sha256-7ydDX9dKXFKg4o9omp+ZZfC3DLjQoIDC6n+iAYoH2ug=";
+      tag = "v0.19.0";
+      hash = "sha256-oFFOP/HPOi5h80YoNP4YxP97sScUr6yJB2SeF9RKI38=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.hipatterns/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10366,12 +10380,12 @@ final: prev: {
 
   mini-hues = buildVimPlugin {
     pname = "mini.hues";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.hues";
-      tag = "v0.18.0";
-      hash = "sha256-x//2b2QUSmHP7HgjG1Ri31vwJ0acDkI6Pr75927wNrI=";
+      tag = "v0.19.0";
+      hash = "sha256-3qZfRr1vpHlov0iNvj0LRaHlkITLg+EMGoxYtwH7RII=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.hues/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10380,12 +10394,12 @@ final: prev: {
 
   mini-icons = buildVimPlugin {
     pname = "mini.icons";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.icons";
-      tag = "v0.18.0";
-      hash = "sha256-Lr5/aHSnwfDAidvGTIOfEvp0lNpnp5kFNnIUSssnaOw=";
+      tag = "v0.19.0";
+      hash = "sha256-D5KqY7guWTNNB7XePf2mDIwKGkTLZnpLpJJ5H53ZUr4=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.icons/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10394,12 +10408,12 @@ final: prev: {
 
   mini-indentscope = buildVimPlugin {
     pname = "mini.indentscope";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.indentscope";
-      tag = "v0.18.0";
-      hash = "sha256-ahA7Ud+f55wpEK7Lp0Zuf1djB8NcIpqmvwFPO2r6EPs=";
+      tag = "v0.19.0";
+      hash = "sha256-4yJ3zRB5yXFk3cAUurgll6OUjtqU9a+84ZRE09R+cgw=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.indentscope/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10408,12 +10422,12 @@ final: prev: {
 
   mini-input = buildVimPlugin {
     pname = "mini.input";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.input";
-      tag = "v0.18.0";
-      hash = "sha256-lATmLit9sU/7xcoEz4gD277hoDbPuifGGIwlbWKNrjg=";
+      tag = "v0.19.0";
+      hash = "sha256-co48Z6J7jOQ8eHZDTJAGanAuUI1BTkFBH0CbQP40edQ=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.input/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10422,12 +10436,12 @@ final: prev: {
 
   mini-jump = buildVimPlugin {
     pname = "mini.jump";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.jump";
-      tag = "v0.18.0";
-      hash = "sha256-AsrwzaOsh+c3BtN4knD6FvLvQl0JwQ8kPi6c/8KZGSw=";
+      tag = "v0.19.0";
+      hash = "sha256-8ddon8gFA44Jg0Z3SE/DKVKvhCPgSxpoeIWTDRbBU9w=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.jump/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10436,12 +10450,12 @@ final: prev: {
 
   mini-jump2d = buildVimPlugin {
     pname = "mini.jump2d";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.jump2d";
-      tag = "v0.18.0";
-      hash = "sha256-tEYxxutbVzMg2nthOVvMUQFW9MZDLlTTB9HRMS2Y62M=";
+      tag = "v0.19.0";
+      hash = "sha256-0rPda2aXFO9j7iq4o1qVOe683Q5aYf76QZ+HvnrhVS0=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.jump2d/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10450,12 +10464,12 @@ final: prev: {
 
   mini-keymap = buildVimPlugin {
     pname = "mini.keymap";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.keymap";
-      tag = "v0.18.0";
-      hash = "sha256-hAkaV2IXBYhoObNOZO2JOxYC+0f2dY090x+d91B0MCg=";
+      tag = "v0.19.0";
+      hash = "sha256-z3d5ClhZZDVlAbp0Vp6sP+MaOiE9l6qGJ8W0SG0FNeA=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.keymap/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10464,12 +10478,12 @@ final: prev: {
 
   mini-map = buildVimPlugin {
     pname = "mini.map";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.map";
-      tag = "v0.18.0";
-      hash = "sha256-c80XxN/jrC9qqCWmERaRrpNOrkDadcXuy02zr7ffvlI=";
+      tag = "v0.19.0";
+      hash = "sha256-4QztwIvGxxH+7YUGf8P818PFNfFkEJ2uFSDLbmqgKV8=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.map/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10478,12 +10492,12 @@ final: prev: {
 
   mini-misc = buildVimPlugin {
     pname = "mini.misc";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.misc";
-      tag = "v0.18.0";
-      hash = "sha256-m5jbhTNVT2A9lQhwEVGay3hJD7SkFc+az6DwfishVj0=";
+      tag = "v0.19.0";
+      hash = "sha256-oIpLfSnWTGdaubziVMLI3ArHVTCY6HcQ5YlBrYi2soI=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.misc/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10492,12 +10506,12 @@ final: prev: {
 
   mini-move = buildVimPlugin {
     pname = "mini.move";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.move";
-      tag = "v0.18.0";
-      hash = "sha256-HVTI8k5KJeULmW6AC1qgCUXF5lHDcCzzp1aaI4H1PgU=";
+      tag = "v0.19.0";
+      hash = "sha256-gGc/LUmecErivLd9SjYGtthDhuQGoLnNiX3WyUWSpB4=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.move/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10506,12 +10520,12 @@ final: prev: {
 
   mini-notify = buildVimPlugin {
     pname = "mini.notify";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.notify";
-      tag = "v0.18.0";
-      hash = "sha256-5qd0Kg7HCYHlgMjCiDRgqCXuqrlM2VuwpSjWXXVazN4=";
+      tag = "v0.19.0";
+      hash = "sha256-fTjcz8YomUIOWVhDIPcmLUr1lR9aL3kbK7rCdCRLnVQ=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.notify/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10520,12 +10534,12 @@ final: prev: {
 
   mini-nvim = buildVimPlugin {
     pname = "mini.nvim";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.nvim";
-      tag = "v0.18.0";
-      hash = "sha256-kCcyl4KUEY51UeGYmvuLD1hswWbwKhHGUt/0XLbPuUw=";
+      tag = "v0.19.0";
+      hash = "sha256-gNo7kIfRKtPPrehBPpp+7AV4pojbH+CgcQ0o400aEHk=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10534,12 +10548,12 @@ final: prev: {
 
   mini-operators = buildVimPlugin {
     pname = "mini.operators";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.operators";
-      tag = "v0.18.0";
-      hash = "sha256-9RVfrlRd8THUJb8nJKqTbUPQKPwN8xyKzqZvr0oGQk0=";
+      tag = "v0.19.0";
+      hash = "sha256-2a5ok0I398FszjVl5yYRoqarifriCRQx+V/tzELiYww=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.operators/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10548,12 +10562,12 @@ final: prev: {
 
   mini-pairs = buildVimPlugin {
     pname = "mini.pairs";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.pairs";
-      tag = "v0.18.0";
-      hash = "sha256-35ewaDXW5RoQUHns0hVXMw6OTf/BTvKXLd1u/warDSE=";
+      tag = "v0.19.0";
+      hash = "sha256-d3e9MvQ4x9Go4oEO7urObs/9QM+Nc+b2hYdQlJmMIa8=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.pairs/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10562,12 +10576,12 @@ final: prev: {
 
   mini-pick = buildVimPlugin {
     pname = "mini.pick";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.pick";
-      tag = "v0.18.0";
-      hash = "sha256-ebjHOQpHWsOdAIdJjimCJqXOmKCZnLobLOF8JroRRxk=";
+      tag = "v0.19.0";
+      hash = "sha256-CHNphPXCdha/mSq1PEP3a+BAbHZcSpe7Def7P2tYgn4=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.pick/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10576,12 +10590,12 @@ final: prev: {
 
   mini-sessions = buildVimPlugin {
     pname = "mini.sessions";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.sessions";
-      tag = "v0.18.0";
-      hash = "sha256-hXdpKozw9ZFkrIe/wGxEJR8j02EAPnB5txq+NtrjHgI=";
+      tag = "v0.19.0";
+      hash = "sha256-jip7XOQ7FVl3JL/XQZ0Wsydk0L+ioNmJl4Jpz+xd82w=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.sessions/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10590,12 +10604,12 @@ final: prev: {
 
   mini-snippets = buildVimPlugin {
     pname = "mini.snippets";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.snippets";
-      tag = "v0.18.0";
-      hash = "sha256-AoSGqdCBdcCwZdwjhgSU3ACvE40FlrZARN/Lp1aZg54=";
+      tag = "v0.19.0";
+      hash = "sha256-PmKz0NQj4tC4oLbnIZbaM+IUa6Kcdr+LaS+70sQU9/k=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.snippets/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10604,12 +10618,12 @@ final: prev: {
 
   mini-splitjoin = buildVimPlugin {
     pname = "mini.splitjoin";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.splitjoin";
-      tag = "v0.18.0";
-      hash = "sha256-/3S6D+kuSXgmf3dlCRcABnFpNY6eaFUbEDxGHduh1Es=";
+      tag = "v0.19.0";
+      hash = "sha256-BDMU/+N/hqIkvHgZLUzVJ438Db3h272GPMPpfC7c5PU=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.splitjoin/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10618,12 +10632,12 @@ final: prev: {
 
   mini-starter = buildVimPlugin {
     pname = "mini.starter";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.starter";
-      tag = "v0.18.0";
-      hash = "sha256-4oaQrsp5f2NqxiiMEzHel0U/onctfnbCBKVTJqhQUPM=";
+      tag = "v0.19.0";
+      hash = "sha256-JARQqcWYEQpGfXci1lsE6oQoKQkEQ3qhTHNcvdKw8GE=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.starter/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10632,12 +10646,12 @@ final: prev: {
 
   mini-statusline = buildVimPlugin {
     pname = "mini.statusline";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.statusline";
-      tag = "v0.18.0";
-      hash = "sha256-CVebe3F7o7o+qXiEQkngfvmgtGF7dt1u7ALh1bgedzw=";
+      tag = "v0.19.0";
+      hash = "sha256-qLdcosV2OJybm0zPp6plfSi4cTOCNuwlOqTVsb4PkjI=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.statusline/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10646,12 +10660,12 @@ final: prev: {
 
   mini-surround = buildVimPlugin {
     pname = "mini.surround";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.surround";
-      tag = "v0.18.0";
-      hash = "sha256-ILKwZ1+Dh4HH5DNnNwqH7xnDyCIEnxPRjLDCwqWOeXY=";
+      tag = "v0.19.0";
+      hash = "sha256-sVIt4JJ1KtWo/390QRAMTQQk67IbL8Zegd6lR/P/yFU=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.surround/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10660,12 +10674,12 @@ final: prev: {
 
   mini-tabline = buildVimPlugin {
     pname = "mini.tabline";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.tabline";
-      tag = "v0.18.0";
-      hash = "sha256-6vLYDvQWbI6xILsdedJCU7G129TzcMJdwC0xB50Gw8Y=";
+      tag = "v0.19.0";
+      hash = "sha256-HB+Zu+7Q4X/iAQAUh7olbZmQ2AvD7kN4L88qSJnIrf0=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.tabline/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10674,12 +10688,12 @@ final: prev: {
 
   mini-trailspace = buildVimPlugin {
     pname = "mini.trailspace";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.trailspace";
-      tag = "v0.18.0";
-      hash = "sha256-7qPgRedHWA3IQhshOGjENDBztJA+Q/j+ASpLdf9BQwM=";
+      tag = "v0.19.0";
+      hash = "sha256-dj6rIHbdu3c5bSuECHS4a17hUgJcR5KQTCkbEIxGVdU=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.trailspace/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -10688,12 +10702,12 @@ final: prev: {
 
   mini-visits = buildVimPlugin {
     pname = "mini.visits";
-    version = "0.18.0";
+    version = "0.19.0";
     src = fetchFromGitHub {
       owner = "nvim-mini";
       repo = "mini.visits";
-      tag = "v0.18.0";
-      hash = "sha256-rDVKgX2T85i8b29QI8549RaHoEWhUQmxi++hwDR9mZk=";
+      tag = "v0.19.0";
+      hash = "sha256-cU7j1LpL3mix3rM7WLNZPkjfZ6u1g2sRMRIHT2hn4B4=";
     };
     meta.homepage = "https://github.com/nvim-mini/mini.visits/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -11318,12 +11332,12 @@ final: prev: {
 
   neoconf-nvim = buildVimPlugin {
     pname = "neoconf.nvim";
-    version = "1.4.0-unstable-2026-12-14";
+    version = "1.4.0-unstable-2026-12-24";
     src = fetchFromGitHub {
       owner = "folke";
       repo = "neoconf.nvim";
-      rev = "3c2934bd924a18ed57f9a056d8e9196fa0dfefa4";
-      hash = "sha256-2Re9KnWQhQHJf2Fw0Sw6EFtS9k+kjrLhh7Mm1n0EKGw=";
+      rev = "c08955f16a86e51deeb43093ef1994e598e6cd52";
+      hash = "sha256-udqS5XQ2On8kqz4q2FPlEJGUq0Cy0U2HB0MbdsDXq+g=";
     };
     meta.homepage = "https://github.com/folke/neoconf.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -11402,12 +11416,12 @@ final: prev: {
 
   neogit = buildVimPlugin {
     pname = "neogit";
-    version = "3.0.0-unstable-2026-12-14";
+    version = "3.0.0-unstable-2026-12-23";
     src = fetchFromGitHub {
       owner = "NeogitOrg";
       repo = "neogit";
-      rev = "d2e984a303db33cf8575201b6a96e29bf757bbcf";
-      hash = "sha256-z9dmwmuVDpskHAZ/sPlC/IxiWEbhWOYsUJZMzEfVbiE=";
+      rev = "c8839987084ddcd971f6bee10aeb6de76888c338";
+      hash = "sha256-9FQe972KvNCR/3K52AEHdgVSZVfiaFg0KRWWoG5Qb58=";
     };
     meta.homepage = "https://github.com/NeogitOrg/neogit/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -12285,12 +12299,12 @@ final: prev: {
 
   nightfly = buildVimPlugin {
     pname = "nightfly";
-    version = "0-unstable-2026-09-03";
+    version = "0-unstable-2026-12-19";
     src = fetchFromGitHub {
       owner = "bluz71";
       repo = "vim-nightfly-colors";
-      rev = "2c31d07ce05efa92bcb7f893f9c74a846226c898";
-      hash = "sha256-5UcvT5UQ2Rw+NU3UgFHTOiSkxwb9cJYLcF5Pn5tigrA=";
+      rev = "8bcfc076820279514f82b72f7b4afe890904925d";
+      hash = "sha256-WoFiJCgmJ7VAb8yHBLbXmkw3h7JqFhrm/MHGcCfTtgw=";
     };
     meta.homepage = "https://github.com/bluz71/vim-nightfly-colors/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -12579,12 +12593,12 @@ final: prev: {
 
   nvchad = buildVimPlugin {
     pname = "nvchad";
-    version = "2.5-unstable-2026-10-24";
+    version = "2.5-unstable-2026-12-24";
     src = fetchFromGitHub {
       owner = "nvchad";
       repo = "nvchad";
-      rev = "87d6a41ec07ab995de912a892749b6b4805ad2b3";
-      hash = "sha256-QR4qmJLisyIr4I40vTXWfQQZhKrzwNxb0A+u2/GHDbk=";
+      rev = "0805d9bd5aec61ce568dc39025464180bb71affe";
+      hash = "sha256-Ja+6mzIFyjG31F9WHNaQ6dBWWm32AolcGQl4PcjVfUY=";
     };
     meta.homepage = "https://github.com/nvchad/nvchad/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
@@ -12593,12 +12607,12 @@ final: prev: {
 
   nvchad-ui = buildVimPlugin {
     pname = "nvchad-ui";
-    version = "0-unstable-2026-11-11";
+    version = "0-unstable-2026-12-24";
     src = fetchFromGitHub {
       owner = "nvchad";
       repo = "ui";
-      rev = "efb7edef6789548fd02ac88b8d47b3e344031c53";
-      hash = "sha256-n8Hi6KaeKIeq8lkGJwgT7fljkCnOmNYiAs2ZSD8sDZc=";
+      rev = "0ac1eee382861a86fbdfc82c78f6ea70388d6fff";
+      hash = "sha256-o7jULb21eDLOdY8U7nHMe9LNrLULUIqFTM33Xlt7hbU=";
     };
     meta.homepage = "https://github.com/nvchad/ui/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
@@ -12649,12 +12663,12 @@ final: prev: {
 
   nvim-autopairs = buildVimPlugin {
     pname = "nvim-autopairs";
-    version = "0.10.0-unstable-2026-10-10";
+    version = "0.10.0-unstable-2026-12-18";
     src = fetchFromGitHub {
       owner = "windwp";
       repo = "nvim-autopairs";
-      rev = "3172f40c16563db871a58f20d205c710ad782311";
-      hash = "sha256-IcVPwyy5rEyuTydWicXVMdhDPyX5dNohN767dmPOzug=";
+      rev = "f44225babc62e66ab77e4a9ab3af5223cbe518e4";
+      hash = "sha256-fkBtMLOFSq2QXkuuc7hj6MV5U2uuJndslHxmhgCHhrI=";
     };
     meta.homepage = "https://github.com/windwp/nvim-autopairs/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -13469,12 +13483,12 @@ final: prev: {
 
   nvim-lspconfig = buildVimPlugin {
     pname = "nvim-lspconfig";
-    version = "2.13.0";
+    version = "2.14.0";
     src = fetchFromGitHub {
       owner = "neovim";
       repo = "nvim-lspconfig";
-      tag = "v2.13.0";
-      hash = "sha256-FywWiEGEuauWQzOONBLwxzc5cPfrMT/v2b6CTcYj7Nw=";
+      tag = "v2.14.0";
+      hash = "sha256-nQDbHD1Pu3GeyKj3/DTAfKRDEigRdNgxtEIgF45JGow=";
     };
     meta.homepage = "https://github.com/neovim/nvim-lspconfig/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -13567,12 +13581,12 @@ final: prev: {
 
   nvim-navbuddy = buildVimPlugin {
     pname = "nvim-navbuddy";
-    version = "0-unstable-2026-12-13";
+    version = "0-unstable-2026-12-20";
     src = fetchFromGitHub {
       owner = "SmiteshP";
       repo = "nvim-navbuddy";
-      rev = "6ad04b7269d6f3f8f6c1aa044af39c23dc3ceaac";
-      hash = "sha256-snEWUeE2A2U36VrQghZKCulGIZ/RR7Fol5xppzlCnW4=";
+      rev = "5b3f95fc74d4cc4bb5af82da6efd7ae17c3efc2f";
+      hash = "sha256-/TlZb5gEqxsxDEazEJtgzf8kKw2hZjfm9VN1s9oRNYc=";
     };
     meta.homepage = "https://github.com/SmiteshP/nvim-navbuddy/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -13987,12 +14001,12 @@ final: prev: {
 
   nvim-surround-wk = buildVimPlugin {
     pname = "nvim-surround-wk";
-    version = "1.1.1-unstable-2026-12-13";
+    version = "1.2.0-unstable-2026-12-19";
     src = fetchFromGitHub {
       owner = "gregorias";
       repo = "nvim-surround-wk";
-      rev = "f5758b5832d834e6dbfa8df3a9934aac7237076c";
-      hash = "sha256-qkETFQewTSE3DjwsKWjQirkJXt1l8utCe6Pr93gQEg8=";
+      rev = "a5ba14b0359c019d8ce947aa589fbd7335864123";
+      hash = "sha256-ZDmRVEOY4i4Oh391+Nnd372EOCxueaNGqmW2B/XERCo=";
     };
     meta.homepage = "https://github.com/gregorias/nvim-surround-wk/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
@@ -14085,12 +14099,12 @@ final: prev: {
 
   nvim-treesitter = buildVimPlugin {
     pname = "nvim-treesitter";
-    version = "0.10.0-unstable-2026-12-12";
+    version = "0.10.0-unstable-2026-12-23";
     src = fetchFromGitHub {
       owner = "nvim-treesitter";
       repo = "nvim-treesitter";
-      rev = "194492ac65136f5ad94e1815624cc8c2c59851c1";
-      hash = "sha256-Rw3NbqtgvwuOHHBVzz7SvJDqjNGvSNUhtoWbUxCjf7Q=";
+      rev = "0ea9b65612c28ea189430686c57c37df9b0b9551";
+      hash = "sha256-6VYPisRbcpHC6VNGb9Ur0X4rrLOBKHbMlxJ9FO/s5K8=";
     };
     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -14099,12 +14113,12 @@ final: prev: {
 
   nvim-treesitter-context = buildVimPlugin {
     pname = "nvim-treesitter-context";
-    version = "1.0.0-unstable-2026-11-30";
+    version = "1.0.0-unstable-2026-12-22";
     src = fetchFromGitHub {
       owner = "nvim-treesitter";
       repo = "nvim-treesitter-context";
-      rev = "67f432e59ebddc2a65535b81750cb68e73d11e01";
-      hash = "sha256-lIBgWHmtrwKVXFoMhRPPGU4msaiPg4BhKlfGMkftueM=";
+      rev = "31ec3ecf0e9b3b62d6e725e4aeba5c4d19699800";
+      hash = "sha256-lAAty1jRNBm85cVmwpGhlHi6OUh2DBmHQsYz+2zIcjU=";
     };
     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-context/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -14141,12 +14155,12 @@ final: prev: {
 
   nvim-treesitter-textobjects = buildVimPlugin {
     pname = "nvim-treesitter-textobjects";
-    version = "0-unstable-2026-09-03";
+    version = "0-unstable-2026-12-22";
     src = fetchFromGitHub {
       owner = "nvim-treesitter";
       repo = "nvim-treesitter-textobjects";
-      rev = "5c7b0263797dfd1bd6202f2b219f3b53a80b2187";
-      hash = "sha256-5f2oiz/c/7/cIj+AUaFuB+sm7ZAfwoQeY4r3+XfUDrI=";
+      rev = "34c0fd669f59b4e4f3d5d0e35989007cce9d7a4c";
+      hash = "sha256-r/v391J0AJM+YC18pepI7bM2OBq3PaKSaMb8onXaR8o=";
     };
     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -14169,12 +14183,12 @@ final: prev: {
 
   nvim-ts-autotag = buildVimPlugin {
     pname = "nvim-ts-autotag";
-    version = "0-unstable-2026-12-13";
+    version = "0-unstable-2026-12-24";
     src = fetchFromGitHub {
       owner = "windwp";
       repo = "nvim-ts-autotag";
-      rev = "dbecc3dacf47cfb6a68c444fc2243034986a61ee";
-      hash = "sha256-3u0NXsegCDprjSXQa8TKe68IEZ199prz6BMVp959rGY=";
+      rev = "1d0a655cbb22cfd01d489bf95e990b40d075b477";
+      hash = "sha256-WsvurrzI9z3/IgkcWLioJOiXvK15rjAc5PAlz//+VEg=";
     };
     meta.homepage = "https://github.com/windwp/nvim-ts-autotag/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -14603,12 +14617,12 @@ final: prev: {
 
   onedark-nvim = buildVimPlugin {
     pname = "onedark.nvim";
-    version = "1.3.0";
+    version = "1.4.0";
     src = fetchFromGitHub {
       owner = "navarasu";
       repo = "onedark.nvim";
-      tag = "v1.3.0";
-      hash = "sha256-ifhbh8n/dKfwdMNvc5prPDdLjJZadfp1BGLw1/YQgrc=";
+      tag = "v1.4.0";
+      hash = "sha256-FkRffGEUbqsvePzJmppKJuhqkJO6nPh6zheZbgfbwI0=";
     };
     meta.homepage = "https://github.com/navarasu/onedark.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -14813,12 +14827,12 @@ final: prev: {
 
   outline-nvim = buildVimPlugin {
     pname = "outline.nvim";
-    version = "1.2.0-unstable-2026-11-19";
+    version = "1.2.0-unstable-2026-12-21";
     src = fetchFromGitHub {
       owner = "hedyhli";
       repo = "outline.nvim";
-      rev = "6f95d46ff1d128fd4e6ec77f660caec6ad40a122";
-      hash = "sha256-o4dMbOiqdfcFcNdsWkAkHJTj5/dHh4wRX7FKALmJvQE=";
+      rev = "3d99c3b371f2f833d9a46a312b78408e1edeb0c1";
+      hash = "sha256-U0/uxh9dx6bsSRoMd3VcOM73WKjCWgiCqbwu++Ggnc0=";
     };
     meta.homepage = "https://github.com/hedyhli/outline.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -15178,12 +15192,12 @@ final: prev: {
 
   pi-nvim = buildVimPlugin {
     pname = "pi.nvim";
-    version = "0-unstable-2026-10-12";
+    version = "0-unstable-2026-12-18";
     src = fetchFromGitHub {
       owner = "pablopunk";
       repo = "pi.nvim";
-      rev = "0ef8a23f4705cb62c299a27b79942ca2c7fba59f";
-      hash = "sha256-sn9MXxkuMmWOFkOPFlY0Ci23L5FUR/1VyIrE+87UaX8=";
+      rev = "8b2d174cd6fa1618629e05d9017ce81403b855e5";
+      hash = "sha256-SLCEi/Zzixnt8KMLRpFAoSmtNpFmUL7qGaYk1M/7de8=";
     };
     meta.homepage = "https://github.com/pablopunk/pi.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -15431,12 +15445,12 @@ final: prev: {
 
   project-nvim = buildVimPlugin {
     pname = "project.nvim";
-    version = "6.6.2-1";
+    version = "6.7.0-1";
     src = fetchFromGitHub {
       owner = "DrKJeff16";
       repo = "project.nvim";
-      tag = "v6.6.2-1";
-      hash = "sha256-BMcFGKtfs2zTAffmRiINRNscB4YdNUJpRcqYWqzMcqE=";
+      tag = "v6.7.0-1";
+      hash = "sha256-HE4rmP/L+wTfe2LxSMa/Jl8+O7/QmuykdyCyBVTHRxM=";
     };
     meta.homepage = "https://github.com/DrKJeff16/project.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -15697,12 +15711,12 @@ final: prev: {
 
   rainbow_csv = buildVimPlugin {
     pname = "rainbow_csv";
-    version = "4.3.0-unstable-2026-11-30";
+    version = "4.3.0-unstable-2026-12-17";
     src = fetchFromGitHub {
       owner = "mechatroner";
       repo = "rainbow_csv";
-      rev = "074c7eef98d29c300e08faf206105870d5b7f04b";
-      hash = "sha256-t4U4bi8dhYjEDUpJBf56JOKgGddCV74rZ6sMrqu3GW0=";
+      rev = "e6da045cd9e6b672a368750134d7f579f389e25f";
+      hash = "sha256-lw1tdDUYmPn0kRYv/IibKNVcxDzfJsmrM1nF7GWUa/o=";
     };
     meta.homepage = "https://github.com/mechatroner/rainbow_csv/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -15823,12 +15837,12 @@ final: prev: {
 
   refactoring-nvim = buildVimPlugin {
     pname = "refactoring.nvim";
-    version = "0-unstable-2026-11-28";
+    version = "0-unstable-2026-12-21";
     src = fetchFromGitHub {
       owner = "theprimeagen";
       repo = "refactoring.nvim";
-      rev = "179db16c5e8a7fff09065cf5780ba68798125fea";
-      hash = "sha256-+hf7+YADnIJa66mUvV8wszqcEvEGoLZKJlCbNzLpJY0=";
+      rev = "6eb1eaf0401a3c51a906a78f546aac4a41378b4c";
+      hash = "sha256-XvB/Kkxt7/kJEuZ6W93pwUHGnLpHuflQec3SX3AZDzI=";
     };
     meta.homepage = "https://github.com/theprimeagen/refactoring.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -16201,12 +16215,12 @@ final: prev: {
 
   schema-companion-nvim = buildVimPlugin {
     pname = "schema-companion.nvim";
-    version = "0-unstable-2026-05-19";
+    version = "0-unstable-2026-12-18";
     src = fetchFromGitHub {
       owner = "cenk1cenk2";
       repo = "schema-companion.nvim";
-      rev = "b55ca0d99036950b71344d179af0499d8cfa7719";
-      hash = "sha256-PvG+rnKz4tDz4E7CEN4k+sgx+mnKdSlbSLD0lbZb7WE=";
+      rev = "a08284dc0c0715c8e0a6d70979e5f8885614f4ea";
+      hash = "sha256-xe7MmmXbxVPcAYKtTvig73JqyTBS4zCAj30BU0uZeGw=";
     };
     meta.homepage = "https://github.com/cenk1cenk2/schema-companion.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -16425,12 +16439,12 @@ final: prev: {
 
   sidekick-nvim = buildVimPlugin {
     pname = "sidekick.nvim";
-    version = "2.3.0-unstable-2026-12-13";
+    version = "2.3.0-unstable-2026-12-21";
     src = fetchFromGitHub {
       owner = "folke";
       repo = "sidekick.nvim";
-      rev = "e22f2d19e06440123ef03060952eae1b9a3e66d5";
-      hash = "sha256-D18hTpmidAqqXIHzenazajIUQbmlcX/FxwKW/gi+/r8=";
+      rev = "1766d2d4e34613cfa32c805f4e3a0566e99de387";
+      hash = "sha256-b0kHipeuuwiX7HwVG+FaRQJn1iLcTLvyOhGQ5oIRMGI=";
     };
     meta.homepage = "https://github.com/folke/sidekick.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -17745,12 +17759,12 @@ final: prev: {
 
   telescope-hierarchy-nvim = buildVimPlugin {
     pname = "telescope-hierarchy.nvim";
-    version = "0-unstable-2026-10-27";
+    version = "0-unstable-2026-12-17";
     src = fetchFromGitHub {
       owner = "jmacadie";
       repo = "telescope-hierarchy.nvim";
-      rev = "ae78f7a7f2d2aa6fc511efca60a63c491c6ae926";
-      hash = "sha256-OcJwoX8CxbD0fUO+CtGH/DwjRNInwsk3cn+93/XplA0=";
+      rev = "2b3a50d923c877df59b07914d884cf35b2ac4df1";
+      hash = "sha256-YUVdPIqWCSjVy1WsLGphu+xYiahZnVbGVGm+83HU0Zk=";
     };
     meta.homepage = "https://github.com/jmacadie/telescope-hierarchy.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -17956,12 +17970,12 @@ final: prev: {
 
   telescope_hoogle = buildVimPlugin {
     pname = "telescope_hoogle";
-    version = "0-unstable-2026-09-01";
+    version = "0-unstable-2026-12-21";
     src = fetchFromGitHub {
       owner = "luc-tielen";
       repo = "telescope_hoogle";
-      rev = "5cef29de23066d75549c73c9936eb8afef6be1c7";
-      hash = "sha256-AkYLMawe9dfNyBkVAKPZ9tYj96aeBGiX2CvpP5MQv4o=";
+      rev = "b34a3a366c478859054abe8820d2227c94034231";
+      hash = "sha256-k6JkMPlSmaG0Q8y09M49wM+IpqKn7KHalGJ71aMHJSA=";
     };
     meta.homepage = "https://github.com/luc-tielen/telescope_hoogle/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -18264,12 +18278,12 @@ final: prev: {
 
   tiny-cmdline-nvim = buildVimPlugin {
     pname = "tiny-cmdline.nvim";
-    version = "0-unstable-2026-12-11";
+    version = "0-unstable-2026-12-17";
     src = fetchFromGitHub {
       owner = "rachartier";
       repo = "tiny-cmdline.nvim";
-      rev = "497b21f5482a6ec6c2acb4b7b8c5258b94b343e2";
-      hash = "sha256-+eFog05VmU8YgjelZ38DrDJRy0IhRVOJsMoWCm8bva8=";
+      rev = "8f5baa94dda890e8bcad6e303863a9b677e65707";
+      hash = "sha256-dijk4oxkAazf2F9XCE4Zv9JOAKDafODJZVpCEHtcUE0=";
     };
     meta.homepage = "https://github.com/rachartier/tiny-cmdline.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -18475,12 +18489,12 @@ final: prev: {
 
   tokyonight-nvim = buildVimPlugin {
     pname = "tokyonight.nvim";
-    version = "4.14.1-unstable-2026-12-13";
+    version = "4.14.1-unstable-2026-12-16";
     src = fetchFromGitHub {
       owner = "folke";
       repo = "tokyonight.nvim";
-      rev = "d22bc9dfa46761758f9e6a92cec6b490a78f49f8";
-      hash = "sha256-j8z5XEsnK8sGxwcMylE2VTs1dsX2N6BsI3z9Xsr1Z5w=";
+      rev = "590951094a8f0b422b17c45788500fd719de86aa";
+      hash = "sha256-3ElLJIfDoV+/OwG+d/KGFOEiY2AfPm5X/7Rm3TwadUM=";
     };
     meta.homepage = "https://github.com/folke/tokyonight.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
@@ -18541,6 +18555,20 @@ final: prev: {
     };
     meta.homepage = "https://github.com/xiyaowong/transparent.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
+  transpose-words = buildVimPlugin {
+    pname = "transpose-words";
+    version = "1.1";
+    src = fetchFromGitHub {
+      owner = "vim-scripts";
+      repo = "transpose-words";
+      tag = "1.1";
+      hash = "sha256-r0K8xm8VGc1/PXUbmn+NW52IgBDziIhmoJEdJ88PTMY=";
+    };
+    meta.homepage = "https://github.com/vim-scripts/transpose-words/";
+    meta.license = unfree;
     meta.hydraPlatforms = [ ];
   };
 
@@ -18856,12 +18884,12 @@ final: prev: {
 
   typst-preview-nvim = buildVimPlugin {
     pname = "typst-preview.nvim";
-    version = "1.6.0";
+    version = "1.6.1";
     src = fetchFromGitHub {
       owner = "chomosuke";
       repo = "typst-preview.nvim";
-      tag = "v1.6.0";
-      hash = "sha256-UTugVfydwGTmf5RomQ0R72Yf6fSz8gGeY/fg51qW454=";
+      tag = "v1.6.1";
+      hash = "sha256-lHiUXKHmQYZeL9UwYSCv9diUsM0r9jLGCzhbdVXbuT8=";
     };
     meta.homepage = "https://github.com/chomosuke/typst-preview.nvim/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
@@ -19052,12 +19080,12 @@ final: prev: {
 
   url-open = buildVimPlugin {
     pname = "url-open";
-    version = "2.12.0";
+    version = "2.13.0";
     src = fetchFromGitHub {
       owner = "sontungexpt";
       repo = "url-open";
-      tag = "v2.12.0";
-      hash = "sha256-fyahXAUcOOhZ8IbdxozZHvoZMtrUe3FTOx/x+AuM8zw=";
+      tag = "v2.13.0";
+      hash = "sha256-CLdO6nA2MsVzmU1Zu9qJ/ZtsABMO4aWFChorLGCmXXI=";
     };
     meta.homepage = "https://github.com/sontungexpt/url-open/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -19192,12 +19220,12 @@ final: prev: {
 
   vifm-vim = buildVimPlugin {
     pname = "vifm.vim";
-    version = "0.14-unstable-2026-12-12";
+    version = "0.14-unstable-2026-12-21";
     src = fetchFromGitHub {
       owner = "vifm";
       repo = "vifm.vim";
-      rev = "c5be648e25aea46a3f8869840e6d2a83bcff3954";
-      hash = "sha256-AnBzNvaDVt9C5s4FHssSt9j8hCnr5xzCx1+hIqRjQH0=";
+      rev = "8e47c05bf76c699a3fc22ae26963478ce9db94c1";
+      hash = "sha256-Vo+AflsBhnN2jd338uf0f3RC+XFfIpfCNhS+9QkxHeg=";
     };
     meta.homepage = "https://github.com/vifm/vifm.vim/";
     meta.license = unfree;
@@ -20620,12 +20648,12 @@ final: prev: {
 
   vim-dadbod-ui = buildVimPlugin {
     pname = "vim-dadbod-ui";
-    version = "0-unstable-2026-12-01";
+    version = "0-unstable-2026-12-17";
     src = fetchFromGitHub {
       owner = "kristijanhusak";
       repo = "vim-dadbod-ui";
-      rev = "0295f0360f9f6eace055a4897e1b288ac1a6722d";
-      hash = "sha256-givvTCRv/t5dn+ZihmnQMgxC6pgzN5zbaKhnDxt/cyE=";
+      rev = "1edcd6540ef1b248909734d48db05ed902666d93";
+      hash = "sha256-zJVcnaqBmLMDZKoV2Dx4SAM4+NSgR+l+oXbOnh4HH+Y=";
     };
     meta.homepage = "https://github.com/kristijanhusak/vim-dadbod-ui/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -21544,11 +21572,11 @@ final: prev: {
 
   vim-graphql = buildVimPlugin {
     pname = "vim-graphql";
-    version = "1.6-unstable-2026-12-12";
+    version = "1.6-unstable-2026-12-19";
     src = fetchFromGitHub {
       owner = "jparise";
       repo = "vim-graphql";
-      rev = "b0b0b71f15f5b043825716793fbc0baa21507a2d";
+      rev = "0528d784bcbd08ca9e415c28ff91f9fefe49955e";
       hash = "sha256-hN+YE6PQnApdK5dKERJBVpKepicYIgsfY5mpZiiOcfE=";
     };
     meta.homepage = "https://github.com/jparise/vim-graphql/";
@@ -22288,12 +22316,12 @@ final: prev: {
 
   vim-just = buildVimPlugin {
     pname = "vim-just";
-    version = "0-unstable-2026-11-19";
+    version = "0-unstable-2026-12-20";
     src = fetchFromGitHub {
       owner = "NoahTheDuke";
       repo = "vim-just";
-      rev = "962c13b3a1ce19fb03054a8196653c4b5ba380db";
-      hash = "sha256-xGDRDBAdiKQnAguDUjUx10sSvSPNULZYPGtgwFPBjR0=";
+      rev = "1692ac82c506e76a691f92c708829e20ef3ce158";
+      hash = "sha256-xOrGexUJ3qUbY7BaOTyc3d39WsAMucCXtGKvvcWnztA=";
     };
     meta.homepage = "https://github.com/NoahTheDuke/vim-just/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -22596,12 +22624,12 @@ final: prev: {
 
   vim-lsp-settings = buildVimPlugin {
     pname = "vim-lsp-settings";
-    version = "0.0.1-unstable-2026-12-11";
+    version = "0.0.2";
     src = fetchFromGitHub {
       owner = "mattn";
       repo = "vim-lsp-settings";
-      rev = "ed332e0fcf5ccd4bc19cae133bc268cbe4125b73";
-      hash = "sha256-gPBredHQ2AEXOji/oJevefc1ncCXoE0gm1FT3LTvn+M=";
+      tag = "v0.0.2";
+      hash = "sha256-u1BgpcF4jSA0lFUaSSf01MQj9b5VUQdej39OmTLRno0=";
     };
     meta.homepage = "https://github.com/mattn/vim-lsp-settings/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -22876,12 +22904,12 @@ final: prev: {
 
   vim-moonfly-colors = buildVimPlugin {
     pname = "vim-moonfly-colors";
-    version = "0-unstable-2026-09-03";
+    version = "0-unstable-2026-12-19";
     src = fetchFromGitHub {
       owner = "bluz71";
       repo = "vim-moonfly-colors";
-      rev = "2c883835f5b7b380a0a9e80695c420f7efebdfe4";
-      hash = "sha256-5Uv9DsUPasnPbBVK6+1WLzZUhV2gcS94CUaQVcds8Uc=";
+      rev = "2b11ac6a8c9c1befac06c0069d0c465991b06340";
+      hash = "sha256-PbgkD73pqsS3PUpfQxI38BDNySVk95ukt3NLQwSOdK0=";
     };
     meta.homepage = "https://github.com/bluz71/vim-moonfly-colors/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -24722,12 +24750,12 @@ final: prev: {
 
   vim-test = buildVimPlugin {
     pname = "vim-test";
-    version = "3.9.0";
+    version = "3.11.0";
     src = fetchFromGitHub {
       owner = "vim-test";
       repo = "vim-test";
-      tag = "v3.9.0";
-      hash = "sha256-yFlEt58iQbi6Q+qCJC8VeSHJdbizkTxM1XcQdizQX3Q=";
+      tag = "v3.11.0";
+      hash = "sha256-HhOsddvlUZWv4gMYWn263CmemLHQxqG8ovmlH2xxBZY=";
     };
     meta.homepage = "https://github.com/vim-test/vim-test/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -26221,12 +26249,12 @@ final: prev: {
 
   y9nika-nvim = buildVimPlugin {
     pname = "y9nika.nvim";
-    version = "0-unstable-2026-10-22";
+    version = "0-unstable-2026-12-24";
     src = fetchFromGitHub {
       owner = "y9san9";
       repo = "y9nika.nvim";
-      rev = "99e259de7b37bad4f60c36527adb840e876b43fa";
-      hash = "sha256-hGUiTHJOWiy+EiBhWkSDUpVhKIgCmTiEcufL9lFGNMc=";
+      rev = "2aa0004fc7dad15c2e7535ffd5abbc616e5c79b6";
+      hash = "sha256-So1t81ziUGprMM1tmdgQ9AB3L2Md/vQtFaW/NLCX0J8=";
     };
     meta.homepage = "https://github.com/y9san9/y9nika.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -26433,12 +26461,12 @@ final: prev: {
 
   zen-nvim = buildVimPlugin {
     pname = "zen.nvim";
-    version = "0-unstable-2026-11-15";
+    version = "0-unstable-2026-12-20";
     src = fetchFromGitHub {
       owner = "sand4rt";
       repo = "zen.nvim";
-      rev = "39c4ce6f8317beae6ef8aa0be5ae9a833131b95f";
-      hash = "sha256-ReP4OJrmTDEeG5ZtpzBFsELiPmI3fq98OEavkfNLXp4=";
+      rev = "599a764bc9ab6dea6bf78037cfaf436b03d00bc7";
+      hash = "sha256-eYqcG6te8Kl3yfiQK/WZZcfz8H3Z+fSn686hVO4VFtM=";
     };
     meta.homepage = "https://github.com/sand4rt/zen.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
@@ -26502,12 +26530,12 @@ final: prev: {
 
   zk-nvim = buildVimPlugin {
     pname = "zk-nvim";
-    version = "0.5.4";
+    version = "0.5.5";
     src = fetchFromGitHub {
       owner = "zk-org";
       repo = "zk-nvim";
-      tag = "v0.5.4";
-      hash = "sha256-UBYkpYssmXVDCRUoMdtwH6GXQPbyGcEUv4FcciBGNkw=";
+      tag = "v0.5.5";
+      hash = "sha256-B3vvLrXgxc4zR7rnpaNmNaOuy6HsU0Z++0y5YhtvpLA=";
     };
     meta.homepage = "https://github.com/zk-org/zk-nvim/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
@@ -26530,12 +26558,12 @@ final: prev: {
 
   zotcite = buildVimPlugin {
     pname = "zotcite";
-    version = "0.7-unstable-2026-12-06";
+    version = "0.7-unstable-2026-12-18";
     src = fetchFromGitHub {
       owner = "jalvesaq";
       repo = "zotcite";
-      rev = "25ccac0c1c920f120150f46daf717be2736349a5";
-      hash = "sha256-VSCQLXDaYhXqCD75Fssytc5oi91vEv/adBFuJPTbzjc=";
+      rev = "06e2e8e87fdb8589aafaf836914f34d1048e0b79";
+      hash = "sha256-7NaVs/ZNUs4ALtcenVB7AoTDZAkQAsL4Dhoaym3v8x0=";
     };
     meta.homepage = "https://github.com/jalvesaq/zotcite/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";

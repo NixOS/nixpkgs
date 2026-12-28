@@ -10,6 +10,7 @@
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mpd-sima";
   version = "0.18.2";
+  pyproject = true;
 
   src = fetchFromGitLab {
     owner = "kaliko";
@@ -18,7 +19,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-lMvM1EqS1govhv4B2hJzIg5DFQYgEr4yJJtgOQxnVlY=";
   };
 
-  format = "setuptools";
+  build-system = with python3Packages; [ setuptools ];
+
+  dependencies = with python3Packages; [
+    requests
+    python-musicpd
+  ];
 
   postPatch = ''
     sed -i '/intersphinx/d' doc/source/conf.py
@@ -29,11 +35,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   sphinxBuilders = [ "man" ];
-
-  dependencies = with python3Packages; [
-    requests
-    python-musicpd
-  ];
 
   doCheck = true;
 

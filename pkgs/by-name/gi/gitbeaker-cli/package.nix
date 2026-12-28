@@ -13,13 +13,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "gitbeaker-cli";
-  version = "44.1.10";
+  version = "44.2.1";
 
   src = fetchFromGitHub {
     owner = "jdalrymple";
     repo = "gitbeaker";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-V4jXhJlkyAHNqWWZHU/SuTRTuQyil52u/QTF7Pz9CGQ=";
+    hash = "sha256-ZQNVWoj0frwrsx7t8vWuQQQLm8B4GBTa9Dsl4ABgEwY=";
   };
 
   pnpmDeps = fetchPnpmDeps {

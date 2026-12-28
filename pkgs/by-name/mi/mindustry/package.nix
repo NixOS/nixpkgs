@@ -38,7 +38,7 @@
 
 let
   pname = "mindustry";
-  version = "160.8";
+  version = "160.9";
   buildVersion = makeBuildVersion version;
 
   jdk = jdk17;
@@ -48,14 +48,14 @@ let
     owner = "Anuken";
     repo = "Mindustry";
     tag = "v${version}";
-    hash = "sha256-ZpLUzYogaUehv1dOTfNAC7xqJ6zjxLTtyqHh+OM1FHY=";
+    hash = "sha256-ncferVBc3xbvwAlkwyID8SNZibL8MLhSqbphO/7dyog=";
   };
   Arc = fetchFromGitHub {
     name = "Arc-source";
     owner = "Anuken";
     repo = "Arc";
     tag = "v${version}";
-    hash = "sha256-Pg/oO5Ur0RuDvYxtJy/zialDtXvxbbnSloemad/6q80=";
+    hash = "sha256-iHsYtLBhSJSXiGC5gaA2PbqwGQwEjo7OAcGkydGpDNs=";
   };
   soloud = fetchFromGitHub {
     owner = "Anuken";

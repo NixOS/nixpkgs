@@ -3,6 +3,7 @@
   buildPythonPackage,
   pytestCheckHook,
   fetchFromGitHub,
+  fetchpatch,
   replaceVars,
   exiftool,
   ffmpeg_8,
@@ -48,6 +49,11 @@ buildPythonPackage (finalAttrs: {
     ./executable-name.patch
     # hardcode path to mat2 executable
     ./tests.patch
+    # https://github.com/jvoisin/mat2/commit/4d2ec1523b058629a2b95fac9468d1218d7f7799
+    (fetchpatch {
+      url = "https://github.com/jvoisin/mat2/commit/4d2ec1523b058629a2b95fac9468d1218d7f7799.patch";
+      hash = "sha256-+YXmPvQIazuHIiDIQYYEZTURBJSM6e7zVElFUZT9WOs=";
+    })
   ];
 
   postPatch = ''

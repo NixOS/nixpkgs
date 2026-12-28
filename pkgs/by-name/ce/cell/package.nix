@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cell";
-  version = "0.5.3";
+  version = "0.6.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "garritfra";
     repo = "cell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/YQLZUBdIejMoCvXCbJDby5DSyU+sxjqVJ8hCH6RUPA=";
+    hash = "sha256-BYdp+TaQRGOgv1Ix0p0kiLYf8WkYUc5u6kZ9NnRsn+E=";
   };
 
-  cargoHash = "sha256-pUVrZw1SVQU93a577pUb1hIufgVluSPp12U2AvoR1nc=";
+  cargoHash = "sha256-YUfujh7FPg8TRL7SbAVyLt7Jv/CKCPshjmAGOJyKVos=";
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

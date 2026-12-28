@@ -4,7 +4,7 @@
   fetchFromGitHub,
   versionCheckHook,
   gtest,
-  llvmPackages,
+  llvmPackages_21,
   meson,
   mesonEmulatorHook,
   ninja,
@@ -21,6 +21,7 @@
 }:
 
 let
+  llvmPackages = llvmPackages_21;
   nixComponents = nixVersions.latest.libs;
   common = rec {
     version = "2.9.4";

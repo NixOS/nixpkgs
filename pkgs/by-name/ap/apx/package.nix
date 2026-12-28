@@ -117,6 +117,8 @@ buildGoModule (finalAttrs: {
     nix-update apx
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Vanilla OS package manager";
     longDescription = ''

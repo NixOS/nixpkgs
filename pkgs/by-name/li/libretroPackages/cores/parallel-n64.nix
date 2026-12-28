@@ -7,19 +7,22 @@
   libpng,
   mkLibretroCore,
   nasm,
+  perl,
 }:
 mkLibretroCore {
   core = "parallel-n64";
-  version = "0-unstable-2026-12-10";
+  version = "0-unstable-2026-12-23";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "parallel-n64";
-    rev = "df52ac47ba39cc9708ce493cd046950d8a51c886";
-    hash = "sha256-Z/2hsD1NbUihPWCdfRbrKp4n2Karuppkviz8fvsu8cY=";
+    rev = "ab94e96d1ace3648ffaa4a866ac106ea249404dd";
+    hash = "sha256-B8WGM36PkEVww2gbUjd8Yuor5B7s7o4n6oOzSgUQrvA=";
   };
 
-  extraNativeBuildInputs = lib.optionals stdenv.hostPlatform.isx86 [ nasm ];
+  extraNativeBuildInputs =
+    lib.optionals stdenv.hostPlatform.isx86 [ nasm ]
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ perl ];
 
   extraBuildInputs = [
     libGLU
@@ -32,7 +35,7 @@ mkLibretroCore {
     "HAVE_PARALLEL_RSP=1"
     "ARCH=${stdenv.hostPlatform.parsed.cpu.name}"
   ];
-  postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
+  postPatch = lib.optionalString (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux) ''
     sed -i -e '1 i\CPUFLAGS += -DARM_FIX -DNO_ASM -DARM_ASM -DDONT_WANT_ARM_OPTIMIZATIONS -DARM64' Makefile \
     && sed -i -e 's,CPUFLAGS  :=,,g' Makefile
   '';

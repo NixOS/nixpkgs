@@ -11,14 +11,14 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "pdm";
-  version = "2.29.8";
+  version = "2.30.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pdm-project";
     repo = "pdm";
     tag = version;
-    hash = "sha256-7ys3IJxi8KtbqL1m3X36UvREna0cudVoc4xTZzdchts=";
+    hash = "sha256-MsR6nLWGmqCmCSBjBvj1I4pYUIZVjMfynAVzk6Jb0AE=";
   };
 
   postPatch = ''
@@ -37,6 +37,7 @@ python3Packages.buildPythonApplication rec {
     [
       argcomplete
       blinker
+      certifi
       dep-logic
       filelock
       findpython
@@ -97,6 +98,7 @@ python3Packages.buildPythonApplication rec {
 
   preCheck = ''
     export HOME=$TMPDIR
+    unset SSL_CERT_FILE
     substituteInPlace tests/cli/test_run.py \
       --replace-fail "/bin/bash" "${runtimeShell}"
   '';

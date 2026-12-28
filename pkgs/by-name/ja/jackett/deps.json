@@ -46,8 +46,8 @@
   },
   {
     "pname": "FlareSolverrSharp",
-    "version": "4.0.0",
-    "hash": "sha256-R/9XS7xO9vpyCS0j/dAsZzv0POzVL33662xwD/jN2HE="
+    "version": "5.0.4",
+    "hash": "sha256-DmctkQciRdEJwn1WWYSM+MEh6DpR2Sa6MOuD9HQi/WY="
   },
   {
     "pname": "FluentAssertions",
@@ -490,6 +490,11 @@
     "hash": "sha256-JgeK63WMmumF6L+FH5cwJgYdpqXrSDcgTQwtIgTHKVU="
   },
   {
+    "pname": "System.Net.Http.Json",
+    "version": "10.0.16",
+    "hash": "sha256-ecmy3s9L5w6JrdmlUdz3cmBXn8DQSHIYRvllyv/Qnto="
+  },
+  {
     "pname": "System.Numerics.Vectors",
     "version": "4.4.0",
     "hash": "sha256-auXQK2flL/JpnB/rEcAcUm4vYMCYMEMiWOCAlIaqu2U="
@@ -601,7 +606,7 @@
   },
   {
     "pname": "YamlDotNet",
-    "version": "18.1.1",
-    "hash": "sha256-3FK+akojVJd2BmFX3X7ZJqmFp5MlcUtt/QVHRSZcROo="
+    "version": "18.1.2",
+    "hash": "sha256-lurr95Z1uKE+bErdheH6HjJ62ulQrO7cwAj9RtcNM88="
   }
 ]

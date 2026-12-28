@@ -9,6 +9,7 @@
   hash = "sha256-RVbgsafIbeUUNXmUbDQ03ZN42oaUo0njqROo7KOQgv0=";
 
   withHardcodedTables = false;
+  withSvtav1 = false;
 
   withHtmlDoc = false;
   withManPages = false;

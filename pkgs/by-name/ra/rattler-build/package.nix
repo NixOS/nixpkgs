@@ -16,7 +16,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rattler-build";
-  version = "0.81.0";
+  version = "0.82.0";
 
   __structuredAttrs = true;
 
@@ -24,10 +24,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "prefix-dev";
     repo = "rattler-build";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6qWzXccWUikPsCDXgpjcVwSnmXS8a1dpql0QQQmM13s=";
+    hash = "sha256-iUXYNMWp9x6hwu6aNX31C72bgrpHyzUCtX5kXaJcDF0=";
   };
 
-  cargoHash = "sha256-+fWH6WokG654Moq5mt+XLaSaALCrafjiOyoVBDCCSVA=";
+  cargoHash = "sha256-xbjY1jRSAQJZhJIBxQmvb4bXqWExqv71/mj04bKJ7wM=";
 
   doCheck = false; # test requires network access
 
@@ -52,6 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion --cmd rattler-build \
         --bash <(${emulator} $out/bin/rattler-build completion --shell bash) \
         --fish <(${emulator} $out/bin/rattler-build completion --shell fish) \
+        --nushell <(${emulator} $out/bin/rattler-build completion --shell nushell) \
         --zsh <(${emulator} $out/bin/rattler-build completion --shell zsh)
     ''
   );

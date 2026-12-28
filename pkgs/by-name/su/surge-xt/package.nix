@@ -6,14 +6,17 @@
   cmake,
   pkg-config,
   alsa-lib,
+  fontconfig,
   freetype,
   libjack2,
   lv2,
+  libGL,
   libx11,
   libxcursor,
   libxext,
   libxinerama,
   libxrandr,
+  luajit,
 
   buildVST3 ? true,
   buildLV2 ? true,
@@ -23,34 +26,27 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "surge-xt";
-  version = "1.3.4";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "surge-synthesizer";
     repo = "surge";
-    tag = "${finalAttrs.finalPackage.passthru.rev-prefix}${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-4b0H3ZioiXFc4KCeQReobwQZJBl6Ep2/8JlRIwvq/hQ=";
+    hash = "sha256-GKLsEdFmX8UfMTIYxjkLxvgWYozof5y8dNmN/M0QkxQ=";
   };
-
-  patches = [
-    # NOTE: merged in upstream, remove on package update
-    #     (https://github.com/surge-synthesizer/surge/pull/8202)
-    ./clap-option.diff
-  ];
-
-  # fix build w/ glibc-2.44 and stringop-overflow in embedded sqlite
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers -Wno-error=stringop-overflow";
 
   postPatch = ''
     # see https://github.com/NixOS/nixpkgs/pull/149487#issuecomment-991747333
     export XDG_DOCUMENTS_DIR=$(mktemp -d)
 
-    # Required for CMake 4
-    # NOTE: libsamplerate is no longer used in Surge-XT, remove on package update
-    substituteInPlace libs/libsamplerate/CMakeLists.txt --replace-fail \
-      'cmake_minimum_required(VERSION 3.1..3.18)' \
-      'cmake_minimum_required(VERSION 4.0)'
+    substituteInPlace libs/luajitlib/CMakeLists.txt \
+        --replace-fail \
+        'set(LUAJIT_INCLUDE_DIR "''${CMAKE_CURRENT_BINARY_DIR}/LuaJIT/include")' \
+        'set(LUAJIT_INCLUDE_DIR "${luajit}/include/luajit-2.1")' \
+        --replace-fail \
+        'set(LUAJIT_LIBRARY "''${LUAJIT_BUILD_DIR}/bin/libluajit.a")' \
+        'set(LUAJIT_LIBRARY "${luajit}/lib/libluajit-5.1.so")'
   '';
 
   nativeBuildInputs = [
@@ -60,13 +56,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     alsa-lib
+    fontconfig
     freetype
     libjack2
+    libGL
     libx11
     libxcursor
     libxext
     libxinerama
     libxrandr
+    luajit
   ]
   ++ lib.optionals buildLV2 [ lv2 ];
 
@@ -88,12 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-lXrandr"
   ];
 
-  passthru = {
-    rev-prefix = "release_xt_";
-    updateScript = gitUpdater {
-      inherit (finalAttrs.finalPackage.passthru) rev-prefix;
-    };
-  };
+  passthru.updateScript = gitUpdater { };
 
   meta = {
     description = "LV2, VST3 & CLAP synthesizer plug-in (previously released as Vember Audio Surge)";

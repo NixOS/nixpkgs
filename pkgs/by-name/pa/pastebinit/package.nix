@@ -4,7 +4,7 @@
   fetchFromGitHub,
   python3,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   installShellFiles,
   callPackage,
 }:
@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildPhase = ''
-    xsltproc --nonet ${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl pastebinit.xml
+    xsltproc --nonet ${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl pastebinit.xml
   '';
 
   installPhase = ''

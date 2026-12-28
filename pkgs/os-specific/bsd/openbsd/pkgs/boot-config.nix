@@ -1,9 +1,9 @@
 {
-  mkDerivation,
   lib,
+  mkDerivation,
   flex,
   byacc,
-  compatHook,
+  compat,
 }:
 mkDerivation {
   path = "usr.sbin/config";
@@ -11,22 +11,21 @@ mkDerivation {
   extraNativeBuildInputs = [
     flex
     byacc
-    compatHook
   ];
 
+  buildInputs = [ compat ];
+
+  # Only the kernel configuration generator is needed during bootstrap.
   postPatch = ''
-    rm $BSDSRCDIR/usr.sbin/config/ukc.c
-    rm $BSDSRCDIR/usr.sbin/config/ukcutil.c
-    rm $BSDSRCDIR/usr.sbin/config/cmd.c
-    rm $BSDSRCDIR/usr.sbin/config/exec_elf.c
+    substituteInPlace usr.sbin/config/Makefile \
+      --replace-fail "ukc.c misc.c ukcutil.c cmd.c" "misc.c" \
+      --replace-fail "SRCS+=  exec_elf.c" ""
   '';
 
-  buildPhase = ''
-    for f in *.l; do flex $f; done
-    for f in *.y; do yacc -H ''${f%.y}.h $f; done
-    for f in *.c; do $CC -I$TMP/include -DMAKE_BOOTSTRAP -c $f; done
-    $CC *.o -o config
-  '';
+  makeFlags = [
+    "CPPFLAGS=-DMAKE_BOOTSTRAP"
+    "LDADD="
+  ];
 
   meta.platforms = lib.platforms.linux;
 }

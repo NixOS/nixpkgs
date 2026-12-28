@@ -87,6 +87,9 @@ else
     # existing ones do not have the intended effect.
     dontStrip = true;
 
+    strictDeps = true;
+    __structuredAttrs = true;
+
     installPhase = ''
       runHook preInstall
 

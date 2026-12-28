@@ -1,41 +1,56 @@
 {
   lib,
+  stdenv,
+  fetchFromGitHub,
   buildDotnetModule,
   dotnetCorePackages,
-  fetchFromGitHub,
+  nix-update-script,
 }:
 
-buildDotnetModule rec {
-  pname = "BinaryObjectScanner";
-  version = "3.3.4";
+buildDotnetModule (finalAttrs: {
+  pname = "binary-object-scanner";
+  version = "3.10.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "SabreTools";
     repo = "BinaryObjectScanner";
-    tag = version;
-    hash = "sha256-FiSBJO4ic/KjokUEP0uB1WNfFRcOWH/x0y9yJMKnl4Q=";
+    tag = finalAttrs.version;
+    hash = "sha256-V9uFfRpjfeRX8tZ3aPuwp5/TY3mFMby7x4qkkWWWJVY=";
   };
 
-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
-  dotnetFlags = [ "-p:TargetFramework=net9.0" ];
-  nugetDeps = ./deps.json;
+  doCheck = true;
 
-  projectFile = [
-    "ProtectionScan/ProtectionScan.csproj"
-    "ExtractionTool/ExtractionTool.csproj"
+  __darwinAllowLocalNetworking = true;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+
+  dotnetFlags = [
+    "-p:TargetFramework=net10.0"
+    "-p:PublishSingleFile=false"
   ];
-  executables = [
-    "ProtectionScan"
-    "ExtractionTool"
+
+  dotnetTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    "--environment"
+    "DOTNET_SYSTEM_NET_DISABLEIPV6=1"
   ];
+
+  executables = [ "ProtectionScan" ];
+  nugetDeps = ./deps.json;
+  projectFile = "ProtectionScan/ProtectionScan.csproj";
+  testProjectFile = "BinaryObjectScanner.Test/BinaryObjectScanner.Test.csproj";
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
+    description = "Copy protection, packer, and archive scanner";
     homepage = "https://github.com/SabreTools/BinaryObjectScanner";
-    description = "C# protection, packer, and archive scanning library. Provides ProtectionScan and ExtractionTool";
+    changelog = "https://github.com/SabreTools/BinaryObjectScanner/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ hughobrien ];
-    platforms = lib.platforms.unix ++ lib.platforms.windows;
+    platforms = lib.platforms.unix;
     mainProgram = "ProtectionScan";
   };
-}
+})

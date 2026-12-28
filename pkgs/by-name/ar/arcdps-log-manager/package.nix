@@ -24,10 +24,18 @@ buildDotnetModule (finalAttrs: {
 
   nugetDeps = ./deps.json;
 
+  postPatch = ''
+    substituteInPlace \
+      ArcdpsLogManager/ArcdpsLogManager.csproj \
+      ArcdpsLogManager.Gtk/ArcdpsLogManager.Gtk.csproj \
+      EVTCInspector/EVTCInspector.csproj \
+      --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
+  '';
+
   projectFile = "ArcdpsLogManager.Gtk/ArcdpsLogManager.Gtk.csproj";
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
 
   nativeBuildInputs = [
     wrapGAppsHook3

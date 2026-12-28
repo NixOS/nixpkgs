@@ -19,13 +19,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cosmic-reader";
-  version = "0-unstable-2026-11-24";
+  version = "0-unstable-2026-12-22";
 
   src = fetchFromGitHub {
     owner = "pop-os";
     repo = "cosmic-reader";
-    rev = "34e36871d628cb35db7dcf89d6066593c2568382";
-    hash = "sha256-vKEs0Is2GcLMbLEXeopX1GNJj1waDIjtXksZZh3+3AQ=";
+    rev = "8ce9c836f1c042e30efd56bc8abb88f3b2058a47";
+    hash = "sha256-deDbyDDDEDWb2JzjfLl9aPoaIaoUSH6dZY5tAJ9slec=";
   };
 
   cargoHash = "sha256-DPGpGWzAgdpHp3qzksLtLnfqk+DJsaukdT2ekFFiGaM=";

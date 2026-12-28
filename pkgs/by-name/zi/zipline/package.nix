@@ -30,13 +30,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zipline";
-  version = "4.8.4";
+  version = "4.8.5";
 
   src = fetchFromGitHub {
     owner = "diced";
     repo = "zipline";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VVtLnqQmBXqPkrJaIbv90gLy9JRAd2vdeHv+uS0ESds=";
+    hash = "sha256-ZjI4OL90TMFKl0C0XDeYLTwAr6F8xd+FYEYdOAXaSfI=";
     leaveDotGit = true;
     postFetch = ''
       git -C $out rev-parse --short HEAD > $out/.git_head
@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm';
     fetcherVersion = 3;
-    hash = "sha256-IZMvzB5J61PQzIR8BZi3nXXp1WwAoS598b/VzSLS52I=";
+    hash = "sha256-Lh6udIJd4hPjLbAB2rK7s9R8R4x+wExF5njj5AvVLU4=";
   };
 
   buildInputs = [

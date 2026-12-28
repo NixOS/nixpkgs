@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dsmr-parser";
-  version = "1.11.3";
+  version = "1.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ndokter";
     repo = "dsmr_parser";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eL3kyfJY+/PKjWMoRj4dYLMd9AgNP/TUArZDmdBf0Fc=";
+    hash = "sha256-E9LWsri1Tf1mOxDdUzlgBz/98/GimB+q9Xg0XyYVKMg=";
   };
 
   pythonRelaxDeps = [ "dlms_cosem" ];

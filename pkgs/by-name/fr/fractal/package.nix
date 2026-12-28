@@ -34,7 +34,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fractal";
-  version = "14.3";
+  version = "14.4";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -44,12 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "World";
     repo = "fractal";
     tag = finalAttrs.version;
-    hash = "sha256-AHksQ+DXIf/wFj/K24xbiT5Qr6tbzRHOLnCDMlAbTC0=";
+    hash = "sha256-ZIbSTO330UKQyim6bKbnqSNujtflKwlnOvC8tu+PkRw=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-wRTXNnM8NscEjNbO7sXaO8LM1u2iuDYUtVuot7csBcg=";
+    hash = "sha256-gd+l5rUnU9iEPFJIh0RLl0n8YGKp7SU6UWcIXKyBFiQ=";
   };
 
   patches = [

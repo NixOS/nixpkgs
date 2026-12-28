@@ -10,7 +10,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "bunny";
-  version = "0.21.1";
+  version = "0.25.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "BunnyWay";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+AvtyONO8/TDDzSUHfBxIDj+vanP0FNsRBp+2tvUdII=";
+    hash = "sha256-RyiIm4s9qI4v3qxbHV705v24X9wunaoHbVZhh0L5Xls=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -54,9 +54,9 @@ stdenv.mkDerivation (finalAttrs: {
 
     outputHash =
       {
-        x86_64-linux = "sha256-KvLlAVwL1tvt0vsW7QIaZKDmUkw3ejbo3zN9qmT6ou8=";
-        aarch64-linux = "sha256-ojB0CwU1vyuewNXeC+g9y8O90EjeAFfnbfhRcSskSsE=";
-        aarch64-darwin = "sha256-p8zVVP2AFpCU0xzxEzixCsKPDddMaqTeoW0yTG2iWw8=";
+        x86_64-linux = "sha256-Vrflcb0rRN3NlvAj5PwZnWoso0afyqGBQOzL4ysR75w=";
+        aarch64-linux = "sha256-uQtbq6Gx6BfQpuBumA0MGLJ7xoKrJ7edqLjxtoVCKbs=";
+        aarch64-darwin = "sha256-NjmTR+Y0HkrtinWBXrkgOrMpn8JvStlHLmoZP6cXjAQ=";
       }
       .${stdenv.hostPlatform.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
 
@@ -103,5 +103,10 @@ stdenv.mkDerivation (finalAttrs: {
       asleepyskye
     ];
     mainProgram = "bunny";
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+      "aarch64-darwin"
+    ];
   };
 })
