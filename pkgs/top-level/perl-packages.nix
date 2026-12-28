@@ -1850,10 +1850,10 @@ with self;
 
   ArchiveZip = buildPerlPackage {
     pname = "Archive-Zip";
-    version = "1.68";
+    version = "1.70";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/P/PH/PHRED/Archive-Zip-1.68.tar.gz";
-      hash = "sha256-mE4YXXhbr2EpxudfjrREEXRawAv2Ei+xyOgio4YexlA=";
+      url = "mirror://cpan/authors/id/P/PH/PHRED/Archive-Zip-1.70.tar.gz";
+      hash = "sha256-ishmmD0FIF+D/0SQDWqsnKYnsj0Co8rtUZ95EeT5yFg=";
     };
     buildInputs = [ TestMockModule ];
     meta = {
