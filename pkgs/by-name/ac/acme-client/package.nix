@@ -3,7 +3,7 @@
   gccStdenv,
   fetchurl,
   libbsd,
-  libressl,
+  openssl,
   pkg-config,
 }:
 
@@ -22,7 +22,7 @@ gccStdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libbsd
-    libressl
+    openssl
   ];
 
   makeFlags = [
