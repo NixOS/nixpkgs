@@ -3,7 +3,6 @@
 {
   lib,
   stdenv,
-  fetchurl,
   meson,
   ninja,
   pkg-config,
@@ -14,7 +13,6 @@
   libx11,
   libxau,
   libxcb,
-  libxcvt,
   libxdmcp,
   libxfixes,
   libxfont_2,
@@ -24,11 +22,6 @@
   mesa,
   openssl,
   pixman,
-  libxcb-util,
-  libxcb-image,
-  libxcb-keysyms,
-  libxcb-render-util,
-  libxcb-wm,
   xkbcomp,
   xkeyboard-config,
   xorgproto,
@@ -54,7 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
     libx11
     libxau
     libxcb
-    libxcvt
     libxdmcp
     libxfixes
     libxfont_2
@@ -63,11 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
     mesa-gl-headers
     openssl
     pixman
-    libxcb-util
-    libxcb-image
-    libxcb-keysyms
-    libxcb-render-util
-    libxcb-wm
     xorgproto
     xtrans
   ]
@@ -114,13 +101,10 @@ stdenv.mkDerivation (finalAttrs: {
       it acts exactly like any other X display server, serving requests and sending events and
       errors as appropriate. However, no output is shown. This virtual server does not require the
       computer it is running on to have any kind of graphics adapter, a screen or any input device.
-      Is is primarily used for testing.
+      It is primarily used for testing.
     '';
-    inherit (xorg-server.meta)
-      homepage
-      license
-      mainProgram
-      ;
+    inherit (xorg-server.meta) homepage license;
+    mainProgram = "Xvfb";
     platforms = lib.platforms.unix;
   };
 })
