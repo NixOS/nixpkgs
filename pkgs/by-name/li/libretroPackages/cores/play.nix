@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   boost,
   bzip2,
   cmake,
@@ -39,6 +40,10 @@ mkLibretroCore {
   cmakeFlags = [
     "-DBUILD_PLAY=OFF"
     "-DBUILD_LIBRETRO_CORE=ON"
+    "-DBUILD_TESTS=OFF"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.hostPlatform.darwinMinVersion}"
   ];
   postBuild = "cd Source/ui_libretro";
   # FIXME: workaround the following GCC 13 error:

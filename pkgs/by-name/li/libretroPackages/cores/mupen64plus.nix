@@ -41,6 +41,12 @@ mkLibretroCore {
     })
   ];
 
+  # fp.h is a header of the classic Mac OS
+  postPatch = ''
+    substituteInPlace custom/dependencies/libpng/pngpriv.h \
+      --replace-fail "defined(__SC__) || defined(TARGET_OS_MAC)" "defined(__SC__)"
+  '';
+
   extraNativeBuildInputs = [
     nasm
   ];
@@ -56,8 +62,14 @@ mkLibretroCore {
     "HAVE_PARALLEL_RSP=1"
     "HAVE_THR_AL=1"
     "LLE=1"
+  ]
+  # The dynarec doesn't support darwin
+  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
     "WITH_DYNAREC=${stdenv.hostPlatform.parsed.cpu.name}"
   ];
+
+  # The bundled zlib defines fdopen to NULL on darwin
+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
 
   meta = {
     description = "Libretro port of Mupen64 Plus";
