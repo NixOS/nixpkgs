@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-limit";
-  version = "0.0.13";
+  version = "0.0.14";
 
   src = fetchFromGitHub {
     owner = "cargo-limit";
     repo = "cargo-limit";
     tag = finalAttrs.version;
-    sha256 = "sha256-mtVH+jvB2S/TLv+hpWXlwux13VTI6aKrXwnSbgRPSas=";
+    sha256 = "sha256-H9HGh6nP/MGeSnheGF5PnmIWetS+g4FRgDtTa3I6qfo=";
   };
 
-  cargoHash = "sha256-FQJ5DpA7vKtviwtYfmmvY50vMY21QsJk+9pi0iX9eWY=";
+  cargoHash = "sha256-AWcmzq949PYNg3f3BdNPVz+OKMo6G23jZlHtorJwaac=";
 
   cargoTestFlags = [
     "--lib"
