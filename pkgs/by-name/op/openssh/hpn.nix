@@ -1,0 +1,45 @@
+import ./generic.nix {
+  pname = "openssh-with-hpn";
+  version = "10.6p2";
+  hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
+  extraDesc = " with high performance networking patches";
+
+  extraPatches =
+    fetchpatch:
+    let
+      urlBase = "https://raw.githubusercontent.com/freebsd/freebsd-ports/b8d0a9401efe21977c43c0f60cf534042a070f56/security/openssh-portable/files";
+      noBlocklistdHpnGluePatch = "${urlBase}/extra-patch-no-blocklistd-hpn-glue";
+      hpnPatch = "${urlBase}/extra-patch-hpn";
+    in
+    [
+      # the blocklistd patch from FreeBSD ports is now required for HPN,
+      # unless we apply this HPN glue patch
+      (fetchpatch {
+        name = "ssh-no-blocklistd-hpn-glue.patch";
+        url = noBlocklistdHpnGluePatch;
+        extraPrefix = "";
+        hash = "sha256-QiPBQrcAQfFaFoTxY+mHoRO39+WTN1xTObEfE0i4mBM=";
+      })
+
+      # HPN Patch from FreeBSD ports
+      (fetchpatch {
+        name = "ssh-hpn-wo-channels.patch";
+        url = hpnPatch;
+        stripLen = 1;
+        excludes = [ "channels.c" ];
+        hash = "sha256-ZUDAELNCm71+/EzOwoGjvy6tt/HuIuum3DwfPL7ALsQ=";
+      })
+
+      (fetchpatch {
+        name = "ssh-hpn-channels.patch";
+        url = hpnPatch;
+        extraPrefix = "";
+        includes = [ "channels.c" ];
+        hash = "sha256-pDLUbjv5XIyByEbiRAXC3WMUPKmn15af1stVmcvr7fE=";
+      })
+    ];
+
+  extraConfigureFlags = [ "--with-hpn" ];
+
+  maintainers = lib: with lib.maintainers; [ abbe ];
+}
