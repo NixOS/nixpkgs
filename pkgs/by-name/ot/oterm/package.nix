@@ -82,6 +82,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   '';
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    # The completions are generated in parallel and race to create config.json,
+    # so create it beforehand
+    $out/bin/oterm --version
+
     installShellCompletion --cmd oterm \
       --bash <(_OTERM_COMPLETE=source_bash $out/bin/oterm) \
       --fish <(_OTERM_COMPLETE=source_fish $out/bin/oterm) \
