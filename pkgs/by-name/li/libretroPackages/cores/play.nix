@@ -14,13 +14,13 @@
 }:
 mkLibretroCore {
   core = "play";
-  version = "0-unstable-2026-12-04";
+  version = "0-unstable-2026-12-17";
 
   src = fetchFromGitHub {
     owner = "jpd002";
     repo = "Play-";
-    rev = "c15873b58aeaa6ae6dd0e2886b6d4804afa9c76d";
-    hash = "sha256-8Bi7Ae5sV4ZAVXdj4H0FtcVFeqGmuRySv/h7ur3ugT0=";
+    rev = "fcca0c4ad8dc6cbc4f182194a067247a9c564f7c";
+    hash = "sha256-f5QqTUobsI2/qJgkctbmyj6cnDgJZClgCikUBEcb67g=";
     fetchSubmodules = true;
   };
 

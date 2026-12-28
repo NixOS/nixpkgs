@@ -11,17 +11,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rustical";
-  version = "0.20.1";
+  version = "0.20.3";
   __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "lennart-k";
     repo = "rustical";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mnpaY7r6A4RAfb1jkltR4eZu7H8i03jWgLFUVzpqDvU=";
+    hash = "sha256-sAc+VOqLabr2q14smC+fRdSubt9Vvq5w/EPwHk+5k+Q=";
   };
 
-  cargoHash = "sha256-iWuICvdT2gM8xp5MH/jRDMNbge64qW8hLekR6onjh7s=";
+  cargoHash = "sha256-MF6zWrlV/KLVJZZCPu+D/fKZpFHDs0n6EBtldBPUm8c=";
 
   nativeBuildInputs = [ pkg-config ];
 

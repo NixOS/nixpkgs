@@ -54,13 +54,13 @@
     "vendorHash": "sha256-bnd1bilN5pf3detQMgnfklAXl4WsNUQIR0ULwktT63s="
   },
   "aminueza_minio": {
-    "hash": "sha256-982hHwZQJO3b0qsN58QZRP/BbVgBwy9jAUHN+NnwHvY=",
+    "hash": "sha256-qCR6P//RWs2aiD6O3Lkbr0tqZyZ9+3p88+Z+Nf5kn4w=",
     "homepage": "https://registry.terraform.io/providers/aminueza/minio",
     "owner": "aminueza",
     "repo": "terraform-provider-minio",
-    "rev": "v3.48.2",
+    "rev": "v3.49.1",
     "spdx": "AGPL-3.0",
-    "vendorHash": "sha256-2W0al7uPappE8p6DuZTr0qnLQKFTR3iWvh5hSJRlhbg="
+    "vendorHash": "sha256-0fvHaxNN0FNWG5wiE9ATEvewVeWmDRB/eU92RwtAYDM="
   },
   "archessmn_powerdns": {
     "hash": "sha256-gQRB8tnFHhXNId9J8947ffizIWTKEetOnc+QMnjaB48=",
@@ -291,13 +291,13 @@
     "vendorHash": "sha256-3o6YRDrq4rQhNAFyqiGJrAoxuAykWw85OExRGSE3kGI="
   },
   "datadog_datadog": {
-    "hash": "sha256-YUVngAdyW1r7DyeFv3LHxH1t7tPs6J5rR/gsMRXHKpA=",
+    "hash": "sha256-Z3FvFuPD3xH5UGawR/GC5UALAOFQm0/fN1+qi1TdzR4=",
     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
     "owner": "DataDog",
     "repo": "terraform-provider-datadog",
-    "rev": "v4.33.0",
+    "rev": "v4.35.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-hTEr6M8HfJxKgQjRTzhCt83qM4IEXF0KRR5iHjesIa0="
+    "vendorHash": "sha256-bbtAWpatmlDS2VsKDqmUHVDUy9KrMEV8AjEMDNPZ0tA="
   },
   "datadrivers_nexus": {
     "hash": "sha256-+MTyr7voagijpqTb7vswO8PAFZpxz3UWAQLEs0os4+s=",
@@ -354,13 +354,13 @@
     "vendorHash": "sha256-v3cM8+YhBXXg504H0d2MRuk0rc03o6IvX1DVSIv/wfo="
   },
   "drfaust92_bitbucket": {
-    "hash": "sha256-Q1//xUq9TeoPnCPSRxW8Hkj9RzFYH84nwkUVWaqQ24E=",
+    "hash": "sha256-5l9uqlkwm9tFRRIRCqpul7Y8u73612ImnYovLPKSdoA=",
     "homepage": "https://registry.terraform.io/providers/DrFaust92/bitbucket",
     "owner": "DrFaust92",
     "repo": "terraform-provider-bitbucket",
-    "rev": "v2.57.0",
+    "rev": "v2.58.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-ytgGxeK/878bTUhutNWhJc/rz+qbqra/ryXRuR7CgDg="
+    "vendorHash": "sha256-KbHfUIfarFeRspxF6md7h/XZXi/0L6ETb9mzq7ExqaY="
   },
   "e-breuninger_netbox": {
     "hash": "sha256-7lVt9Bgj5ru5zilRM9mozcT8DAYvK+uKgUVrUxM6YEM=",
@@ -705,13 +705,13 @@
     "vendorHash": null
   },
   "hetznercloud_hcloud": {
-    "hash": "sha256-9c1RyqZsamvqn4F8+PgUC2STFm09NZKfQHDacRHpIUM=",
+    "hash": "sha256-Fvs3Bp6Hv9oNN15ANNseY+oQcIedtCMs56l6WXlpdWQ=",
     "homepage": "https://registry.terraform.io/providers/hetznercloud/hcloud",
     "owner": "hetznercloud",
     "repo": "terraform-provider-hcloud",
-    "rev": "v1.71.0",
+    "rev": "v1.72.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-aKYwWw+vvOOx36z+p6iBveAIywLVMxxGpDlZEupbyvk="
+    "vendorHash": "sha256-4zwcIk0+WJSvqSutNvFtG9jn4frvALPcwZWleMgKdnY="
   },
   "huaweicloud_huaweicloud": {
     "hash": "sha256-gOKsuyZuHdeRjWHWe2RAhYDWJprngJao2wov8q5qS54=",

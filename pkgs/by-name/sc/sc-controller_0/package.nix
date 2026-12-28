@@ -101,6 +101,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   doInstallCheck = true;
 
+  # Python project is called sccontroller
+  dontCheckPythonMetadata = true;
+
   meta = {
     homepage = "https://github.com/C0rn3j/sc-controller";
     # donations: https://www.patreon.com/kozec

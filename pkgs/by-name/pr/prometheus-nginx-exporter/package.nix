@@ -7,16 +7,16 @@
 
 buildGoModule rec {
   pname = "nginx_exporter";
-  version = "1.5.4";
+  version = "1.5.5";
 
   src = fetchFromGitHub {
     owner = "nginx";
     repo = "nginx-prometheus-exporter";
     rev = "v${version}";
-    sha256 = "sha256-ahrBd1JaGhSoG9UVXKKd0XRqSaHHFO7C4qVHTo1Yoc4=";
+    sha256 = "sha256-sPh4mXiT9uI3da4pHqDEQQqTxg108HBr7klc+bm5Gjs=";
   };
 
-  vendorHash = "sha256-lyjttPfNIGTNW0iLxjP2/J09WmPDhD3jjvzfFi5twLo=";
+  vendorHash = "sha256-VLChlHM/zvx+cAIQu7g0NY9s2IW1GzPXKkLLMVqLw4M=";
 
   ldflags =
     let

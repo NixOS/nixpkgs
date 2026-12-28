@@ -46,12 +46,11 @@
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     (lib.cmakeBool "USE_NEON_INSTRUCTIONS" false)
-  ]
-  ++ lib.optionals cudaSupport [
-    (lib.cmakeFeature "DLIB_USE_CUDA_COMPUTE_CAPABILITIES" (
-      builtins.concatStringsSep "," (with cudaPackages.flags; map dropDots cudaCapabilities)
-    ))
   ];
+
+  env = lib.optionalAttrs cudaSupport {
+    CUDAARCHS = cudaPackages.flags.cmakeCudaArchitecturesString;
+  };
 
   nativeBuildInputs = [
     cmake

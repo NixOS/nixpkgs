@@ -17,8 +17,8 @@ buildDotnetModule rec {
   };
 
   postPatch = ''
-    find . -name "*.csproj" -exec sed -i 's/net6.0/net8.0/g' {} +
-    find . -name "*.csproj" -exec sed -i 's/netstandard2.0/net8.0/g' {} +
+    find . -name "*.csproj" -exec sed -i 's/net6.0/net10.0/g' {} +
+    find . -name "*.csproj" -exec sed -i 's/netstandard2.0/net10.0/g' {} +
     find . -name "*.csproj" -exec sed -i 's/netstandard1.0;//g' {} +
   '';
 
@@ -26,7 +26,7 @@ buildDotnetModule rec {
   nugetDeps = ./deps.json;
   executables = [ "inklecate" ];
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
 
   meta = {
     description = "Compiler for ink, inkle's scripting language";

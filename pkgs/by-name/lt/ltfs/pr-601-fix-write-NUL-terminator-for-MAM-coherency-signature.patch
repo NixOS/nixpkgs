@@ -1,0 +1,34 @@
+From 68b96608d0ef840ecb907080c1281cbbfee3f39e Mon Sep 17 00:00:00 2001
+From: Hugo Hurskainen <hugo.hurskainen@gmail.com>
+Date: Tue, 9 Jun 2026 18:02:06 +0300
+Subject: [PATCH] fix: write NUL terminator for MAM coherency signature
+
+Zero the buffer so every byte written to the MAM is defined. In particular the
+"LTFS\0" signature below is copied with arch_strncpy(...,"LTFS",5,4), which on
+Linux/Mac maps to strncpy(dst,"LTFS",4) and does NOT write the 5th (NUL) byte.
+tape_get_cart_coherency() validates the signature with strncmp(...,"LTFS",5),
+so leaving that byte as uninitialised stack made coherency validation depend on
+garbage: when non-zero, every mount fails with LTFS12062W and falls back to a
+full medium consistency check.
+---
+ src/libltfs/tape.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/libltfs/tape.c b/src/libltfs/tape.c
+index f971cb7..2141b36 100644
+--- a/src/libltfs/tape.c
++++ b/src/libltfs/tape.c
+@@ -1769,6 +1769,10 @@ int tape_set_cart_coherency(struct device_data *dev, const tape_partition_t part
+ 	int ret;
+ 	unsigned char coh_data[TC_MAM_PAGE_COHERENCY_SIZE + TC_MAM_PAGE_HEADER_SIZE];
+ 
++	/* Zero the buffer so the "LTFS\0" signature's NUL terminator is written: the
++	 * arch_strncpy below only copies 4 bytes, and the reader checks all 5. */
++	memset(coh_data, 0, sizeof(coh_data));
++
+ 	CHECK_ARG_NULL(dev, -LTFS_NULL_ARG);
+ 	CHECK_ARG_NULL(dev->backend, -LTFS_NULL_ARG);
+ 
+-- 
+2.56.1
+

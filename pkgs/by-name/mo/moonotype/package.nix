@@ -8,7 +8,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "moonotype";
-  version = "1.6.0";
+  version = "1.7.0";
   __structuredAttrs = true;
 
   outputs = [
@@ -20,7 +20,7 @@ buildNpmPackage (finalAttrs: {
     owner = "Cherry";
     repo = "moonotype";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8qKhACEND1Z7RawVP4UYfpCZUol8BU9m6LE12N1X73I=";
+    hash = "sha256-ZfWPxGN2GHhEcWcU8NGkZQHZ1wApRl6q7T0UpVXg1LA=";
   };
 
   npmDepsHash = "sha256-Kf1ZQYLr294+FvOEzx+uRvdUqguW2/tLjMvVXT74yFA=";
