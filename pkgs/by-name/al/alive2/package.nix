@@ -1,6 +1,6 @@
 {
   lib,
-  llvmPackages_21,
+  llvmPackages_22,
   fetchFromGitHub,
   re2c,
   z3,
@@ -12,13 +12,12 @@
   nix-update-script,
 }:
 let
-  # pin to llvm_21 as alive2 v21 fails tests on llvm >= 22
-  # unpin when updating to a release matching default llvmPackages
-  llvmPackages = llvmPackages_21;
+  # pin to llvm_22 as alive2 v22 targets LLVM 22
+  llvmPackages = llvmPackages_22;
 in
 llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "alive2";
-  version = "21.0";
+  version = "22.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -27,7 +26,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
     owner = "AliveToolkit";
     repo = "alive2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LL6/Epn6iHQJGKb8PX+U6zvXK/WTlvOIJPr6JuGRsSU=";
+    hash = "sha256-VCI3eO+JrFokSj+Jxohl4CkTyDkzcF5jV2fNaoSsmhg=";
   };
 
   nativeBuildInputs = [
