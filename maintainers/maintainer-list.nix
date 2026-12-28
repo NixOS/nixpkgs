@@ -17038,6 +17038,12 @@
     matrix = "@mattleon:matrix.org";
     name = "Matt Leon";
   };
+  LeoVasanko = {
+    name = "Leo Vasanko";
+    email = "git@vasanko.com";
+    github = "LeoVasanko";
+    githubId = 148868236;
+  };
   leshainc = {
     email = "leshainc@fomalhaut.me";
     github = "LeshaInc";
