@@ -233,7 +233,7 @@ let
     cusparselt = "0.10.0";
     cutensor = "2.8.1";
     nppplus = "0.10.0";
-    nvcomp = "6.0.0";
+    nvcomp = "6.1.0";
     nvidia-driver = "620.70.06";
     nvjpeg2000 = "0.12.0";
     nvpl = "26.10";
