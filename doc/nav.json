@@ -52,6 +52,38 @@
               "file": "stdenv/stdenv.chapter.md"
             },
             {
+              "id": "debugging",
+              "file": "stdenv/debugging.md"
+            },
+            {
+              "id": "dependencies",
+              "file": "stdenv/dependencies.md"
+            },
+            {
+              "id": "propagation",
+              "file": "stdenv/propagation.md"
+            },
+            {
+              "id": "dependency-variables",
+              "file": "stdenv/dependency-variables.md"
+            },
+            {
+              "id": "attributes",
+              "file": "stdenv/attributes.md"
+            },
+            {
+              "id": "phases",
+              "file": "stdenv/phases.md"
+            },
+            {
+              "id": "setup-functions",
+              "file": "stdenv/setup-functions.md"
+            },
+            {
+              "id": "setup-hooks",
+              "file": "stdenv/setup-hooks.md"
+            },
+            {
               "id": "meta",
               "file": "stdenv/meta.chapter.md"
             },
@@ -282,6 +314,14 @@
         {
           "id": "llvm",
           "file": "toolchains/llvm.chapter.md"
+        },
+        {
+          "id": "wrappers",
+          "file": "toolchains/wrappers.md"
+        },
+        {
+          "id": "hardening",
+          "file": "toolchains/hardening.md"
         },
         {
           "id": "build-helpers",

@@ -2,6 +2,9 @@
   "chap-build-helpers-finalAttrs": [
     "index.html#chap-build-helpers-finalAttrs"
   ],
+  "chap-compiler-wrappers": [
+    "index.html#chap-compiler-wrappers"
+  ],
   "chap-first-package": [
     "index.html#chap-first-package"
   ],
