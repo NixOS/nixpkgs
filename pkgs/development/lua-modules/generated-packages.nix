@@ -3578,17 +3578,17 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "lualogging";
-      version = "1.8.2-1";
+      version = "1.8.3-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lualogging-1.8.2-1.rockspec";
-          sha256 = "164c4xgwkv2ya8fbb22wm48ywc4gx939b574r6bgl8zqayffdqmx";
+          url = "mirror://luarocks/lualogging-1.8.3-1.rockspec";
+          sha256 = "1sl67qdm885wygcsan0vaymzx475mlyndv5dpgl10rg47ja2c6g3";
         }).outPath;
       src = fetchFromGitHub {
         owner = "lunarmodules";
         repo = "lualogging";
-        tag = "v1.8.2";
-        hash = "sha256-RIblf2C9H6Iajzc9aqnvrK4xq8FAHq9InTO6m3aM5dc=";
+        tag = "v1.8.3";
+        hash = "sha256-4n6mhx6QXEegjovEhQPoWF0D8NwrkpHBHA8yWzfzWqY=";
       };
 
       propagatedBuildInputs = [ luasocket ];
