@@ -38187,10 +38187,10 @@ with self;
 
   URI = buildPerlPackage {
     pname = "URI";
-    version = "5.36";
+    version = "5.40";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/O/OA/OALDERS/URI-5.36.tar.gz";
-      hash = "sha256-MnGeV0E9tuGEkuEEcHuVwiEN9jdhTFEuc2jJ7DwveDs=";
+      url = "mirror://cpan/authors/id/O/OA/OALDERS/URI-5.40.tar.gz";
+      hash = "sha256-710u8Jmhokpug//lQ95zM3gF09OcALhPogXXJa0aG2M=";
     };
     propagatedBuildInputs = [ MIMEBase32 ];
     buildInputs = [
