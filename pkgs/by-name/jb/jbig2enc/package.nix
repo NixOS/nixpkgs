@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "jbig2enc";
-  version = "0.32";
+  version = "0.33";
 
   src = fetchFromGitHub {
     owner = "agl";
     repo = "jbig2enc";
     rev = finalAttrs.version;
-    hash = "sha256-tOyj5axPfsvlk33URUw90j6lJcG14No+ryAaa0B6Ni8=";
+    hash = "sha256-Mi1qZs1kSB8lOtL/dE+gKczjWA4HaGGEFPk/0idl2uY=";
   };
 
   nativeBuildInputs = [
