@@ -84,6 +84,8 @@ stdenv.mkDerivation (finalAttrs: {
     gtest
   ];
 
+  strictDeps = true;
+
   doInstallCheck = true;
 
   preInstallCheck =
