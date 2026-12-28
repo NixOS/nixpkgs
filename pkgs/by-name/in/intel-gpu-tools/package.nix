@@ -25,6 +25,7 @@
   json_c,
   kmod,
   libdrm,
+  libnl,
   liboping,
   libpciaccess,
   libunwind,
@@ -41,6 +42,7 @@
   valgrind,
   xmlrpc_c,
   xorgproto,
+  zstd,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -78,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
     json_c
     kmod
     libdrm
+    libnl
     liboping
     libpciaccess
     libunwind
@@ -94,6 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
     valgrind
     xmlrpc_c
     xorgproto
+    zstd
   ];
 
   preConfigure = ''
