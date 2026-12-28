@@ -10848,6 +10848,11 @@
       }
     ];
   };
+  gildrb = {
+    name = "Gil Rodrigues";
+    github = "gildrb";
+    githubId = 173549478;
+  };
   gilice = {
     email = "gilice@proton.me";
     github = "algorithmiker";
