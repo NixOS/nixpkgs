@@ -268,13 +268,11 @@ diff --git a/cpan/JSON-PP/lib/JSON/PP.pm b/cpan/JSON-PP/lib/JSON/PP.pm
 index fc8fcbc8f0..cda7b90c65 100644
 --- a/cpan/JSON-PP/lib/JSON/PP.pm
 +++ b/cpan/JSON-PP/lib/JSON/PP.pm
-@@ -12,6 +12,6 @@ package JSON::PP;
+@@ -12,4 +12,4 @@ package JSON::PP;
 
  use Carp ();
 -use Scalar::Util qw(blessed reftype refaddr);
 +use builtin qw(blessed reftype refaddr);
- #use Devel::Peek;
-
 
 diff --git a/cpan/CPAN-Meta/lib/Parse/CPAN/Meta.pm b/cpan/CPAN-Meta/lib/Parse/CPAN/Meta.pm
 --- a/cpan/CPAN-Meta/lib/Parse/CPAN/Meta.pm

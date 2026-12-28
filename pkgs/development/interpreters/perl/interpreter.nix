@@ -134,6 +134,13 @@ let
         hash = "sha256-YTK4GJbI10d0vay07cpsHt77GqlylWz5bgStQmx38gw=";
       };
     }
+    {
+      path = "cpan/JSON-PP";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.19.tar.gz";
+        hash = "sha256-1TQAaMP2Q5N5j7t3y3khRbjdvv2m/Tibtcx2Qr8hPv8=";
+      };
+    }
   ];
 
   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
@@ -205,8 +212,8 @@ stdenv.mkDerivation (
           ''
       )
       + ''
-        # Perl core omits these standalone files. The Makefile loads POSIX too early.
-        rm cpan/CPAN/{Makefile.PL,scripts/cpan-mirrors}
+        # Perl core omits these standalone files. The Makefiles load POSIX and lib too early.
+        rm cpan/CPAN/{Makefile.PL,scripts/cpan-mirrors} cpan/JSON-PP/Makefile.PL
 
         # Perl's build system uses the src variable, and its value may end up in
         # the output in some cases (when cross-compiling).
@@ -369,7 +376,8 @@ stdenv.mkDerivation (
           preCheck = ''
             # Vendoring strips the executable bit from tml.
             chmod +x cpan/CPAN-Meta-YAML/t/tml
-            make META.yml
+            # Regenerate metadata with the vendored YAML and JSON serializers.
+            make regen_meta
             # Weird test failure, can't even understand what it's about
             # Disable the test for now
             sed -i '/ext\/Pod-Html\/t\/htmldir3.*/d' MANIFEST
