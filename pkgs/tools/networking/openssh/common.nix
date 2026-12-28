@@ -78,6 +78,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
     ./dont_create_privsep_path.patch
+
+    # Use ssh-keysign from PATH
+    # ssh-keysign is used for host-based authentication, and is designed to be used
+    # as SUID-root program. OpenSSH defaults to referencing it from libexec, which
+    # cannot be made SUID in Nix.
+    ./ssh-keysign-8.5.patch
   ]
   ++ lib.optionals (lib.versions.majorMinor finalAttrs.version == "10.6") [
     # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
