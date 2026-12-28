@@ -16,18 +16,18 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "devcontainer";
-  version = "0.92.0";
+  version = "0.93.0";
 
   src = fetchFromGitHub {
     owner = "devcontainers";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bCMWFmwcnje9JrBZVxOkw6JEkgpEPw6+zXN1bcw/ATA=";
+    hash = "sha256-AJ+ZJVlshlVP6Kei58FQLcqXFFxftzv0oBuwZ+Cbx8Y=";
   };
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-iWbaBlly/1L8Jz+s5bTcdeN4vld9SnrGqVQqrJIkUZw=";
+    hash = "sha256-gJ8mNHxiJuNMcCdDlh72VDo5+VLSzNkqWZmoJVzQ56Y=";
   };
 
   nativeBuildInputs = [

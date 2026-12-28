@@ -186,6 +186,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
       cp -r impress/configuration $out/${python3.sitePackages}/impress/configuration
     '';
 
+  # project name is impress, not lasuite-docs
+  dontCheckPythonMetadata = true;
+
   passthru.tests = {
     login-and-create-doc = nixosTests.lasuite-docs;
   };

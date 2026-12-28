@@ -62,7 +62,7 @@ let
       skopeo
       squashfs-tools-ng
       squashfs-tools
-      sshfs
+      sshfs-fuse
       swtpm
       systemd
       thin-provisioning-tools

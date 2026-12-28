@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tensorflow-metadata";
-  version = "1.21.0";
+  version = "1.22.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tensorflow";
     repo = "metadata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-k+SJmR5n4S31wpSuMhJwrjJfX/Bow0QwLpw+TwRPS7U=";
+    hash = "sha256-J1CG0hMjkYxm+XHiLxBSZiOUdCeoqgRVeBnSDZ/lFns=";
   };
 
   patches = [ ./build.patch ];
