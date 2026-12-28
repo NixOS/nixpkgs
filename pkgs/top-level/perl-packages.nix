@@ -31469,10 +31469,10 @@ with self;
 
   SQLAbstract = buildPerlPackage {
     pname = "SQL-Abstract";
-    version = "2.000003";
+    version = "2.000004";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/G/GE/GETTY/SQL-Abstract-2.000003.tar.gz";
-      hash = "sha256-KXE8sZlJtCDBJmoRYwqZYVUs1QlD6q/wTIt6ykQklZI=";
+      url = "mirror://cpan/authors/id/G/GE/GETTY/SQL-Abstract-2.000004.tar.gz";
+      hash = "sha256-DZtsF6cYOU8oeIPwGvr+odmXyfBzRiFL5ZUv5qIj57I=";
     };
     buildInputs = [
       DataDumperConcise
