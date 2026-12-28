@@ -21,22 +21,38 @@
 
 let
   plugins = {
+    build = "ContainerBuild";
+    builder = "ContainerBuilder";
+    cluster = "Cluster";
+    cluster-hoststore = "ClusterHostStore";
     container-runtime-linux = "RuntimeLinux";
     container-network-vmnet = "NetworkVmnet";
+    container-core-clusters = "CoreClusters";
     container-core-images = "CoreImages";
     machine-apiserver = "MachineAPIServer";
-    k8s = "K8s";
   };
+
+  pluginBin =
+    name:
+    if
+      lib.elem name [
+        "build"
+        "builder"
+      ]
+    then
+      "container-${name}"
+    else
+      name;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "container";
-  version = "1.5.0";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "apple";
     repo = "container";
     tag = finalAttrs.version;
-    hash = "sha256-RJBtzWD/jTobi5VmwivInxpRFDAQ7MrHW2e3CNUxE1k=";
+    hash = "sha256-058N0Wbp2nYaRo8Ba14+6O0ncgjoehrSuXaxsbbqJw0=";
   };
 
   nativeBuildInputs = [
@@ -49,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     apple-sdk_26
-    (darwinMinVersionHook "15.0")
+    (darwinMinVersionHook "26.0")
     libarchive
     zlib
     bzip2
@@ -59,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   swiftpmDeps = fetchSwiftPMDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-pKk4/AGmtumu/+JZmTIIqXiGw3zRGD79duIgteIVS+4=";
+    hash = "sha256-fJtEVHFpHHeQh3ZaFJ961RKVjzAv0g89j906T+aOnF0=";
   };
 
   # Sources/Plugins/MachineAPIServer/Resources/{init,create-user.sh}
@@ -83,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
     ${lib.concatStringsSep "\n" (
       lib.mapAttrsToList (name: directory: ''
         pluginDir="$out/libexec/container/plugins/${name}"
-        install -Dm755 "$binPath/${name}" "$pluginDir/bin/${name}"
+        install -Dm755 "$binPath/${pluginBin name}" "$pluginDir/bin/${name}"
         install -Dm644 Sources/Plugins/${directory}/config.toml "$pluginDir/config.toml"
         if [ -d Sources/Plugins/${directory}/Resources ]; then
           cp -R Sources/Plugins/${directory}/Resources "$pluginDir/resources"
