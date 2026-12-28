@@ -923,6 +923,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  alpha-ascii-nvim = buildVimPlugin {
+    pname = "alpha-ascii.nvim";
+    version = "0-unstable-2026-12-04";
+    src = fetchFromGitHub {
+      owner = "nhattVim";
+      repo = "alpha-ascii.nvim";
+      rev = "1e2fdb45b8420a47f43944f25f6df249ee801a66";
+      hash = "sha256-bObqetbS8P3v76VZRJI/9PPL2b1R1bi1Y4zPS3Nz8aU=";
+    };
+    meta.homepage = "https://github.com/nhattVim/alpha-ascii.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   alpha-nvim = buildVimPlugin {
     pname = "alpha-nvim";
     version = "0-unstable-2026-12-10";
