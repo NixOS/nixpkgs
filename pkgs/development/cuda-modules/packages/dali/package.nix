@@ -12,7 +12,6 @@
   cutlass,
   dlpack,
   fetchFromGitHub,
-  fetchpatch2,
   ffmpeg_8-headless,
   flags,
   gitUpdater,
@@ -46,7 +45,7 @@ backendStdenv.mkDerivation (finalAttrs: {
   # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
   pname = "dali";
-  version = "2.4.0";
+  version = "2.5.0";
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
@@ -57,50 +56,23 @@ backendStdenv.mkDerivation (finalAttrs: {
     # Fetch only those; the others are replaced by Nixpkgs packages or unused. Without a pathspec, `git submodule update
     # --init` initializes (and so clones) only the submodules whose path matches a submodule.active pattern, and sets no
     # submodule.<name>.active (which would outrank the patterns). The patterns are matched in every repository, nested
-    # ones included, so CV-CUDA's own submodules (under 3rdparty) and any submodule a later version adds at another path
-    # are left as empty directories. They are GIT_CONFIG_* entries, appended like nix-prefetch-git's own, because
-    # fetchgit's gitConfigFile would replace the user's config.gitConfigFile.
+    # ones included. They are GIT_CONFIG_* entries, appended like nix-prefetch-git's own, because fetchgit's
+    # gitConfigFile would replace the user's config.gitConfigFile.
     preFetch = ''
       for path in third_party/{cocoapi,cvcuda,ffts}; do
         i=''${GIT_CONFIG_COUNT:-0}
         export GIT_CONFIG_COUNT=$((i + 1)) "GIT_CONFIG_KEY_$i=submodule.active" "GIT_CONFIG_VALUE_$i=$path"
       done
     '';
-    hash = "sha256-NTRJFhOe5CtjOuPFDZmNuAUV9zkRG8g0aE2/2QClfaU=";
+    hash = "sha256-tbLl2uurlnkMPoNI57wqK/CuCQPHV69M3FgT5zwYcWs=";
   };
 
   patches = [
-    # Update nvCOMP to 6.0: DALI 2.4.0 loads libnvcomp.so.5 and uses the nvCOMP 5 LZ4 API, while Nixpkgs has nvCOMP 6.
-    # The two commits of https://github.com/NVIDIA/DALI/pull/6530, ad607fa44f20392718258fc2a6a28ecf1b79590b and
-    # 9c3b5760bfe021d0d6f974ad1559bcc13c7c463c, which apply to 2.4.0 as they are. The PR is open (a draft), so they are
-    # vendored with `git format-patch` (a rebase of the PR could let GitHub garbage-collect them).
-    ./nvcomp-6.patch
-    ./nvcomp-6-batch-staging-copies.patch
-    # Support nvImageCodec 0.10: DALI 2.4.0 requires nvImageCodec older than 0.10 and uses MAKE_SEMANTIC_VERSION, which
-    # 0.10 renamed to NVIMGCODEC_MAKE_SEMANTIC_VERSION. Backport the nvImageCodec integration from
-    # https://github.com/NVIDIA/DALI/pull/6608, merged after 2.4.0.
-    ./nvimgcodec-0.10.patch
-    # Find the headers of the CUDA libraries DALI generates dlopen stubs from (the driver, cuFile, cuFFT, NPP and NVML)
-    # with find_path, instead of expecting them in CUDAToolkit_TARGET_DIR/include, which is cuda_nvcc's.
-    # From https://github.com/NVIDIA/DALI/pull/6550, merged after 2.4.0.
-    (fetchpatch2 {
-      name = "find-cuda-library-headers.patch";
-      url = "https://github.com/NVIDIA/DALI/commit/e6dd6294ecbb6aa242da5d7864208a466d22bac2.patch?full_index=1";
-      hash = "sha256-6rdej/M7LjHkXUHexRIUvYlSKq/aeQjdZXrdk3o4Mag=";
-    })
-    # Warn instead of failing when the old thread pool (which the mixed image decoder uses) can't pin its threads to the
-    # GPU's CPUs, as when NVML can't read the CPU topology from /sys, which the sandbox lacks
-    # (https://github.com/NVIDIA/DALI/issues/6551). From https://github.com/NVIDIA/DALI/pull/6552, which is open, so it
-    # is vendored, without its tests: `git format-patch -1 5e1262eed055a93fa9c4eea7b3bee8178ca3abd6 --
-    # dali/pipeline/util/thread_pool.cc`.
-    ./warn-on-old-thread-pool-affinity-failures.patch
     # DALI builds only some CV-CUDA operators (CV_CUDA_SRC_PATERN), not FindHomography, the only user of cuSOLVER and
     # cuBLAS; link them only when FindHomography is built, instead of requiring their static libraries
     # (https://github.com/CVCUDA/CV-CUDA/issues/302). CV-CUDA doesn't accept outside contributions, so the fix is
     # vendored: `git format-patch -1 --src-prefix=a/third_party/cvcuda/ --dst-prefix=b/third_party/cvcuda/` of
-    # https://github.com/ConnorBaker/CV-CUDA/commit/7fa7b7bedd46a6e346d2bf1504388e7dd00138ed, the backport of
-    # https://github.com/ConnorBaker/CV-CUDA/commit/e9ecacfcedf41b9c4518696c268e2518c3133643 to ef50300b (DALI 2.4.0's
-    # third_party/cvcuda). The prefixes apply it to the submodule's checkout.
+    # https://github.com/ConnorBaker/CV-CUDA/commit/e9ecacfcedf41b9c4518696c268e2518c3133643.
     ./cvcuda-link-solver-only-for-find-homography.patch
   ];
 
@@ -208,6 +180,7 @@ backendStdenv.mkDerivation (finalAttrs: {
     # Links CV-CUDA against stubs of glibc 2.17's libdl, librt and libpthread, which are Git LFS objects (missing from
     # the source), to run on distributions with an older glibc.
     (cmakeBool "ENABLE_COMPAT_OLD_GLIBC" false)
+    (cmakeFeature "CVCUDA_NVTX_INCLUDE_DIR" "${lib.getInclude nvtx}/include")
     # Defaults to the static library
     (cmakeBool "Protobuf_USE_STATIC_LIBS" false)
   ];

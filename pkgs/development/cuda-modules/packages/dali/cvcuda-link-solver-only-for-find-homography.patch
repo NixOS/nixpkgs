@@ -1,6 +1,6 @@
-From 7fa7b7bedd46a6e346d2bf1504388e7dd00138ed Mon Sep 17 00:00:00 2001
+From e9ecacfcedf41b9c4518696c268e2518c3133643 Mon Sep 17 00:00:00 2001
 From: Connor Baker <ConnorBaker01@gmail.com>
-Date: Sun, 25 Oct 2026 18:12:47 -0700
+Date: Sun, 25 Oct 2026 18:12:33 -0700
 Subject: [PATCH] fix: link cuSOLVER and cuBLAS only when FindHomography is
  built
 
@@ -26,10 +26,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/third_party/cvcuda/src/cvcuda/priv/CMakeLists.txt b/third_party/cvcuda/src/cvcuda/priv/CMakeLists.txt
-index deac31c..7645497 100644
+index 6a0303ea496225ed76a00232f7b2657259cd2784..7ab45c52644123a43209f69257114cca96821a0a 100644
 --- a/third_party/cvcuda/src/cvcuda/priv/CMakeLists.txt
 +++ b/third_party/cvcuda/src/cvcuda/priv/CMakeLists.txt
-@@ -95,6 +95,12 @@ add_library(cvcuda_priv STATIC
+@@ -152,6 +152,12 @@ add_library(cvcuda_priv STATIC
      ${CV_CUDA_PRIV_FILES}
  )
  
@@ -42,9 +42,8 @@ index deac31c..7645497 100644
  target_link_libraries(cvcuda_priv
      PUBLIC
          nvcv_types
-@@ -103,8 +109,6 @@ target_link_libraries(cvcuda_priv
+@@ -160,7 +166,5 @@ target_link_libraries(cvcuda_priv
          nvcv_util_sanitizer
-         cvcuda_legacy
          CUDA::cudart_static
 -	    CUDA::cusolver_static
 -        CUDA::cublas_static
