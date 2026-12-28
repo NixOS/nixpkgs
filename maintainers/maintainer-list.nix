@@ -27656,6 +27656,12 @@
     githubId = 5512096;
     name = "Sébastien Guimmara";
   };
+  Sha1rholder = {
+    email = "main@sha1.dev";
+    github = "Sha1rholder";
+    githubId = 96712109;
+    name = "张君一";
+  };
   shadaj = {
     github = "shadaj";
     githubId = 543055;
