@@ -287,7 +287,7 @@ stdenv.mkDerivation (finalAttrs: {
           test:
           test.extendNixOS {
             module = {
-              services.openssh.package = lib.mkForce finalAttrs.finalPackage;
+              programs.ssh.package = lib.mkForce finalAttrs.finalPackage;
             };
           };
       in
