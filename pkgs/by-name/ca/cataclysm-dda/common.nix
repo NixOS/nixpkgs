@@ -45,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Don't fail on warnings added by newer compilers
     substituteInPlace Makefile --replace-fail '-Werror ' ""
+
+    # Use a fixed random seed and skip the slow tests
+    substituteInPlace tests/Makefile \
+      --replace-fail '--rng-seed time' '--rng-seed 1' \
+      --replace-fail '"crafting_skill_gain" "[slow]\ ~crafting_skill_gain" ' ""
   ''
   # The Makefile hardcodes a macOS deployment target older than libc++ supports
   + optionalString stdenv.hostPlatform.isDarwin ''
@@ -67,10 +72,17 @@ stdenv.mkDerivation (finalAttrs: {
     "NATIVE=osx"
     "CLANG=1"
     "OSX_MIN=${stdenv.hostPlatform.darwinMinVersion}"
-    # The tests are only built, not run or installed, and new_character_test.cpp's std::less
-    # specialization fails to compile with libc++ 22
+    # new_character_test.cpp's std::less specialization fails to compile with libc++ 22
     "TESTS=0"
   ];
+
+  doCheck = !stdenv.hostPlatform.isDarwin;
+
+  checkTarget = "check";
+
+  preCheck = ''
+    export LC_ALL=C.UTF-8
+  '';
 
   postInstall =
     optionalString tiles ''
