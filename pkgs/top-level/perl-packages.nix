@@ -6076,10 +6076,10 @@ with self;
 
   ConfigGeneral = buildPerlPackage {
     pname = "Config-General";
-    version = "2.65";
+    version = "2.69";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/T/TL/TLINDEN/Config-General-2.65.tar.gz";
-      hash = "sha256-TW1XVL46nzCQaDbwzBDlVMiDLhTnoTQe+xWwXXBvxY8=";
+      url = "mirror://cpan/authors/id/T/TL/TLINDEN/Config-General-2.69.tar.gz";
+      hash = "sha256-ZTikfmlQvKCwtqxMaael6RX8Us8GA0bZNfFlcP7IbUM=";
     };
     meta = {
       description = "Generic Config Module";
