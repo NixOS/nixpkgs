@@ -141,6 +141,13 @@ let
         hash = "sha256-1TQAaMP2Q5N5j7t3y3khRbjdvv2m/Tibtcx2Qr8hPv8=";
       };
     }
+    {
+      path = "cpan/Text-Balanced";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.08.tar.gz";
+        hash = "sha256-rbTolsADzSx8mhsIptlmD0TRKkBYwnRoFfIVMl2j7Lg=";
+      };
+    }
   ];
 
   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
