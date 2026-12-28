@@ -789,6 +789,14 @@
           "file": "functions.md"
         },
         {
+          "id": "build-npm-package",
+          "file": "functions/build-npm-package.section.md"
+        },
+        {
+          "id": "fetch-npm-deps",
+          "file": "functions/fetch-npm-deps.section.md"
+        },
+        {
           "id": "library",
           "file": "functions/library.md"
         },
