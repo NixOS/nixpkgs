@@ -31,6 +31,8 @@ stdenv.mkDerivation {
 
   doCheck = false; # fails with "../build-scripts/test-driver: line 107: -Mstrict: command not found"
 
+  __structuredAttrs = true;
+
   meta = {
     description = "MP2 encoder";
     mainProgram = "twolame";
