@@ -149,6 +149,14 @@ Userborn implements immutable users by re-mounting the password files
 read-only. This means that unlike when using the Perl script, trying to add a
 new user (e.g. via `useradd`) will fail right away.
 
+Userborn creates users and groups on boot, not during the installation. Before
+the first boot, `nixos-enter` provides temporary users and groups, so that you
+can set passwords with `passwd`. Only the passwords are kept. Adding users with
+`useradd` fails, and `chown` has no effect for normal users without a static
+{option}`users.users.<name>.uid`. If the password files are stored outside of
+`/etc`, `passwd` does not work either and you have to set the passwords in your
+configuration.
+
 ## Restrict usage time {#sec-restrict-usage-time}
 
 [Timekpr-nExT](https://mjasnik.gitlab.io/timekpr-next/) is a screen time managing application that helps optimizing time spent at computer for your subordinates, children or even for yourself.

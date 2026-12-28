@@ -93,6 +93,41 @@ chroot_add_resolv_conf() {
 
 chroot_add_resolv_conf "$mountPoint" || echo "$0: failed to set up resolv.conf" >&2
 
+chroot_has_users() {
+    chroot "$mountPoint" "$system/sw/bin/bash" -c '[[ -s /etc/passwd ]]'
+}
+
+# The users are bind-mounted in our private mount namespace, so that only
+# passwords end up in the target system. The empty files that are used as mount
+# points stay behind, other sessions might have mounted over them as well.
+chroot_add_temporary_users() {
+    # shellcheck disable=SC2016
+    chroot "$mountPoint" "$system/sw/bin/bash" -c '
+        set -e
+        PATH=$1/sw/bin
+        umask 0022
+        install -m 0700 -d /root
+
+        passwordFiles=$(dirname "$(readlink -m /etc/passwd)")
+        mkdir -p "$passwordFiles"
+        cd "$passwordFiles"
+        touch passwd group
+        [[ -e shadow ]] || install -m 0000 /dev/null shadow
+
+        temporaryUsers=$(mktemp -d -p /run)
+        if [[ -e $1/temporary-users ]]; then
+            cp "$1/temporary-users/"{passwd,group} "$temporaryUsers"
+        else
+            echo "root:x:0:0:System administrator:/root:/run/current-system/sw/bin/bash" > "$temporaryUsers/passwd"
+            echo "root:x:0:" > "$temporaryUsers/group"
+        fi
+        chmod 0644 "$temporaryUsers/"{passwd,group}
+        mount --bind "$temporaryUsers/passwd" passwd
+        mount --bind "$temporaryUsers/group" group
+        rm -r "$temporaryUsers"
+    ' bash "$system"
+}
+
 (
     # If silent, write both stdout and stderr of activation script to /dev/null
     # otherwise, write both streams to stderr of this process
@@ -111,5 +146,10 @@ chroot_add_resolv_conf "$mountPoint" || echo "$0: failed to set up resolv.conf" 
 # HOSTNAME is unset to not accidentally build a nixos configuration named like the ISO.
 # NIX_REMOTE is unset to not use the ISOs nix daemon by accident.
 unset HOSTNAME NIX_REMOTE TMPDIR
+
+# Systems that create their users on boot have none before the first boot.
+if ! chroot_has_users; then
+    chroot_add_temporary_users || echo "$0: failed to add temporary users" >&2
+fi
 
 exec chroot "$mountPoint" "${command[@]}"

@@ -927,6 +927,27 @@ let
     grubUseEfi = true;
   };
 
+  simple-uefi-systemd-boot-config = {
+    createPartitions = ''
+      installer.succeed(
+          "flock /dev/vda parted --script /dev/vda -- mklabel gpt"
+          + " mkpart ESP fat32 1M 170MiB"  # /boot
+          + " set 1 boot on"
+          + " mkpart primary linux-swap 170MiB 1024MiB"
+          + " mkpart primary ext4 1024MiB -1MiB",  # /
+          "udevadm settle",
+          "mkswap /dev/vda2 -L swap",
+          "swapon -L swap",
+          "mkfs.ext4 -L nixos /dev/vda3",
+          "mount -t ext4 LABEL=nixos /mnt",
+          "mkfs.vfat -n BOOT /dev/vda1",
+          "mkdir -p /mnt/boot",
+          "mount -t vfat LABEL=BOOT /mnt/boot",
+      )
+    '';
+    bootLoader = "systemd-boot";
+  };
+
   specialisation-test-extraconfig = {
     extraConfig = ''
       environment.systemPackages = [ pkgs.grub2 ];
@@ -1226,26 +1247,34 @@ in
   );
 
   # Simple GPT/UEFI configuration using systemd-boot with 3 partitions: ESP, swap & root filesystem
-  simpleUefiSystemdBoot = makeInstallerTest "simpleUefiSystemdBoot" {
-    createPartitions = ''
-      installer.succeed(
-          "flock /dev/vda parted --script /dev/vda -- mklabel gpt"
-          + " mkpart ESP fat32 1M 170MiB"  # /boot
-          + " set 1 boot on"
-          + " mkpart primary linux-swap 170MiB 1024MiB"
-          + " mkpart primary ext4 1024MiB -1MiB",  # /
-          "udevadm settle",
-          "mkswap /dev/vda2 -L swap",
-          "swapon -L swap",
-          "mkfs.ext4 -L nixos /dev/vda3",
-          "mount -t ext4 LABEL=nixos /mnt",
-          "mkfs.vfat -n BOOT /dev/vda1",
-          "mkdir -p /mnt/boot",
-          "mount -t vfat LABEL=BOOT /mnt/boot",
-      )
-    '';
-    bootLoader = "systemd-boot";
-  };
+  simpleUefiSystemdBoot = makeInstallerTest "simpleUefiSystemdBoot" simple-uefi-systemd-boot-config;
+
+  simpleUefiSystemdBootUserborn = makeInstallerTest "simpleUefiSystemdBootUserborn" (
+    simple-uefi-systemd-boot-config
+    // {
+      extraConfig = ''
+        services.userborn.enable = true;
+      '';
+      extraInstallerConfig = {
+        system.extraDependencies = [
+          pkgs.userborn
+          pkgs.userborn-import-legacy
+        ];
+      };
+      postInstallCommands = ''
+        with subtest("No users are created before the first boot"):
+            installer.fail("test -s /mnt/etc/passwd")
+
+        with subtest("Set the password of a normal user"):
+            installer.succeed("printf 'hunter2\\nhunter2\\n' | nixos-enter --root /mnt -c 'passwd alice'")
+      '';
+      postBootCommands = ''
+        target.wait_for_unit("userborn.service")
+        target.succeed("id alice")
+        target.succeed("grep '^alice:[$]y[$]' /etc/shadow")
+      '';
+    }
+  );
 
   simpleUefiGrub = makeInstallerTest "simpleUefiGrub" simple-uefi-grub-config;
 
