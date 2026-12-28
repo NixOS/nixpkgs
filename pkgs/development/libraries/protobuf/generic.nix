@@ -79,6 +79,20 @@ stdenv.mkDerivation (finalAttrs: {
         hash = "sha256-K7EjEVaVFIR7TQjaFoeNmdo6qn8RB4GF8aupdxrunp0=";
       })
     ]
+    ++ lib.optionals ((lib.versionAtLeast version "32") && (lib.versionOlder version "36")) [
+      # hash maps with absl::HashOf and a rotated salt instead of CRC32, whose
+      # iteration order is not random enough and makes MapImplTest.RandomOrdering
+      # fail (flaky) on platforms with CRC32 intrinsics, e.g. aarch64-darwin;
+      # fixed upstream in 37.0.  The now-unused Crc32/HasCrc32 helpers in port.h
+      # are left in place to keep the patch applicable to 32.x-35.x.
+      # https://github.com/protocolbuffers/protobuf/pull/28693
+      ./map-hashing-no-crc32.patch
+    ]
+    ++ lib.optionals ((lib.versionAtLeast version "36") && (lib.versionOlder version "37")) [
+      # same as above, adjusted context for 36.x
+      # https://github.com/protocolbuffers/protobuf/pull/28693
+      ./map-hashing-no-crc32-36.patch
+    ]
     ++ lib.optionals (lib.versions.major version == "29") [
       # fix temporary directory handling to avoid test failures on darwin
       # https://github.com/NixOS/nixpkgs/issues/464439
