@@ -16554,6 +16554,11 @@
     github = "kylehendricks";
     githubId = 981958;
   };
+  kylekanderson = {
+    name = "Kyle Anderson";
+    github = "kylekanderson";
+    githubId = 24831484;
+  };
   kylelovestoad = {
     name = "kylelovestoad";
     github = "kylelovestoad";
