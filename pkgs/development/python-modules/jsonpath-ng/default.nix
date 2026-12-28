@@ -2,31 +2,32 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  hatchling,
   hypothesis,
-  ply,
+  pyfakefs,
   pytestCheckHook,
-  setuptools,
+  pyyaml,
 }:
 
 buildPythonPackage rec {
   pname = "jsonpath-ng";
-  version = "1.15.0";
+  version = "1.18.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jsonpath-ng";
     repo = "jsonpath-ng";
     tag = "v${version}";
-    hash = "sha256-VGAIsdPjmOOgRvXbABm6CF/7jQLX+foKCKjAhorNN04=";
+    hash = "sha256-Oufb+rNfDQSmVwQ5FjqFFVQEAyLrnM4Uw/dhQmPGd6w=";
   };
 
-  build-system = [ setuptools ];
-
-  dependencies = [ ply ];
+  build-system = [ hatchling ];
 
   nativeCheckInputs = [
     hypothesis
+    pyfakefs
     pytestCheckHook
+    pyyaml
   ];
 
   disabledTestPaths = [
@@ -38,7 +39,7 @@ buildPythonPackage rec {
   meta = {
     description = "JSONPath implementation";
     homepage = "https://github.com/jsonpath-ng/jsonpath-ng";
-    changelog = "https://github.com/jsonpath-ng/jsonpath-ng/blob/v${version}/History.md";
+    changelog = "https://github.com/jsonpath-ng/jsonpath-ng/blob/v${version}/CHANGELOG.rst";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ fab ];
     mainProgram = "jsonpath_ng";
