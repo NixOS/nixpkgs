@@ -15682,6 +15682,11 @@
     githubId = 59027018;
     name = "Andrey Khorokhorin";
   };
+  kholdrex = {
+    github = "kholdrex";
+    githubId = 6562485;
+    name = "Alex Kholodniak";
+  };
   khumba = {
     email = "bog@khumba.net";
     github = "khumba";
