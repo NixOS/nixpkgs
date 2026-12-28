@@ -146,38 +146,36 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
   # Run the benchmarks once as tests, without timing them
   pytestFlags = [ "--benchmark-disable" ];
 
-  # The benchmarks look up their tuned configurations by GPU name, which they otherwise get from nvidia-smi
-  preCheck = ''
-    export CUDA_TILE_BENCHMARK_GPU_NAME="$(python -c 'import torch; print(torch.cuda.get_device_name(0))')"
-  '';
-
-  disabledTestPaths = [
-    # Separate packages (task_scheduling, tile_preview, cuda-lang), not installed here; upstream's CI ignores them too
-    "experimental"
-
-    # tileiras SIGSEGVs compiling this argmin variant on sm89.
-    "test/test_reduction.py::test_reduce_argmaxmin[argmax-False-i16-16-shape1]"
-  ];
-
-  disabledTests = [
-    # Deselected by upstream's CI too
-    "int64_index"
-    # These need more memory than a 24 GiB GPU has: a 65536x16384 layer norm, and float32 vector adds of 2^30 elements
-    # (in each layout). Failed tests keep their tensors alive (through their tracebacks), so they also made later
-    # benchmarks run out of memory.
-    "64K-16K"
-    "1G-1G-f32"
-    "1G-1Mx1K-f32"
-    "1G-8Mx128-f32"
-    "1G-32Mx32-f32"
-  ];
-
   # Tests require access to a physical GPU
   doCheck = false;
 
   passthru.gpuCheck = cuda-tile.overridePythonAttrs {
     requiredSystemFeatures = [ "cuda" ];
     doCheck = true;
+
+    # https://github.com/NVIDIA/cutile-python/pull/176
+    patches = [ ./benchmark-memory.patch ];
+
+    # The benchmarks look up their tuned configurations by GPU name, which they otherwise get from nvidia-smi
+    preCheck = ''
+      export CUDA_TILE_BENCHMARK_GPU_NAME="$(python -c 'import torch; print(torch.cuda.get_device_name(0))')"
+    ''
+    # https://github.com/NixOS/nixpkgs/pull/606786
+    + lib.optionalString (cudaPackages.cuda_tileiras.version == "13.5.79") ''
+      if [[ $(python -c 'import torch; print(torch.cuda.get_device_capability(0))') == '(8, 9)' ]]; then
+        appendToVar disabledTestPaths 'test/test_reduction.py::test_reduce_argmaxmin[argmax-False-i16-16-shape1]'
+      fi
+    '';
+
+    disabledTestPaths = [
+      # Separate packages (task_scheduling, tile_preview, cuda-lang), not installed here; upstream's CI ignores them too
+      "experimental"
+    ];
+
+    disabledTests = [
+      # Deselected by upstream's CI too
+      "int64_index"
+    ];
   };
 
   meta = {
