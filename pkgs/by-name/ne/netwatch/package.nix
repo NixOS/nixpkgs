@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "netwatch-tui";
-  version = "1.0.2";
+  version = "1.1.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "matthart1983";
     repo = "netwatch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5rJCKGJcEJgxyuA20vEWSGg1z24tA1Oy2Oag/ahKv/4=";
+    hash = "sha256-u+0SI7gAa0bgKBYxDA4o5SxTueJ8W4+yVlQQK7vXuaY=";
   };
 
-  cargoHash = "sha256-DJjO8T6KtgfVufYuiuHoGw55SKrn9L+GjbJlegSKOnE=";
+  cargoHash = "sha256-VSXLfibWR8qdWuUW0esDB3G2WP4LYhe/b3GYkN4uS3k=";
 
   nativeBuildInputs = [ pkg-config ];
 
