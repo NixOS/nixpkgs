@@ -307,4 +307,6 @@ in
       [ "services" "usbguard" "implicitPolicyTarget" ]
     )
   ];
+
+  meta.maintainers = [ lib.maintainers.mohaids ];
 }
