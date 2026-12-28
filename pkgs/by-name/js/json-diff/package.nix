@@ -1,6 +1,7 @@
 {
   lib,
   buildNpmPackage,
+  nodejs_24,
   fetchFromGitHub,
   nix-update-script,
 }:
@@ -15,6 +16,8 @@ buildNpmPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-b8CtttEmPUIuFba6yn0DhVsSM1RA8Jsl4+zGvk3EZ2s=";
   };
+
+  nodejs = nodejs_24;
 
   npmDepsHash = "sha256-hpnmBD9fyudjc3dzxZ5L5mhkCfRbw7BaAHKGf76qVDU=";
 
