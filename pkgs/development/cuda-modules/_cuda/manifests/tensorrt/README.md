@@ -33,5 +33,7 @@ TensorRT 11.x has no linux-sbsa build for CUDA 12. JetPack 7.2.2 and later use t
 11.4.1, built with CUDA 13.4. NVIDIA supports it on Jetson with CUDA 13.2 Update 2 and CUDA 13.4 Update 1 or later.
 For CUDA 13.3, use the 11.1.0 Linux SBSA build.
 
+[JetPack 7.3 / CUDA 13.5: TensorRT 11.5.1](https://developer.nvidia.com/tensorrt/download/11x)
+
 The 11.x Linux SBSA tarballs are not listed in the GitHub README, but follow the same naming convention as the x86_64
 tarballs, with `aarch64` in place of `x86_64` (e.g., `Linux-aarch64-cuda-13.4`).
