@@ -3044,10 +3044,10 @@ with self;
 
   CacheFastMmap = buildPerlPackage {
     pname = "Cache-FastMmap";
-    version = "1.60";
+    version = "1.67";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RO/ROBM/Cache-FastMmap-1.60.tar.gz";
-      hash = "sha256-my07Cu8JXSxZs1akSClQ0MOiLoTm5puXu5bcwe3GQv8=";
+      url = "mirror://cpan/authors/id/R/RO/ROBM/Cache-FastMmap-1.67.tar.gz";
+      hash = "sha256-cpVs6ysU0c0nMYlMuHWyxKI/hCgFTEfqsM1T6tCAW+o=";
     };
     buildInputs = [ TestDeep ];
     meta = {
