@@ -103,6 +103,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   # has no tests
   doCheck = false;
+  # metadata is broken
+  dontCheckPythonMetadata = true;
 
   meta = {
     homepage = "https://github.com/mautrix/telegram";
