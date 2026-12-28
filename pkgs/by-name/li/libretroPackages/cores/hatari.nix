@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   cmake,
   fetchFromGitHub,
   mkLibretroCore,
@@ -24,6 +25,9 @@ mkLibretroCore {
     (lib.cmakeBool "ENABLE_LIBRETRO" true)
     (lib.cmakeBool "ENABLE_HATARI" false)
     (lib.cmakeBool "ENABLE_TOOLS" false)
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
   ];
 
   # src/CMakeLists.txt only links libm into the standalone Hatari binary,

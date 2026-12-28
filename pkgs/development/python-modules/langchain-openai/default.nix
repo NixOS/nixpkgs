@@ -94,6 +94,10 @@ buildPythonPackage (finalAttrs: {
     "test_loads_openai_chat"
     "test_load_openai_chat"
     "test_format_message_content"
+
+    # Triggers a timeout and expects a specific httpx type in return. We have httpx2.
+    # TypeError: Invalid timeout: expected a number, `None`, a tuple or `httpx2.T...
+    "test_openai_client_caching"
   ];
 
   pythonImportsCheck = [ "langchain_openai" ];

@@ -60,6 +60,13 @@ mkLibretroCore {
     # Fix conflicts with glibc index/rindex functions
     sed -i 's/\bindex\b/faad_index/g; s/\brindex\b/faad_rindex/g' deps/libretro-deps/libfaad/libfaad/common.h
 
+    # Conflicts with the C++ <version> header on case-insensitive filesystems
+    rm deps/libretro-deps/libmad/VERSION
+
+    # Old bundled libraries that take macOS for the classic Mac OS
+    sed -i 's/defined(TARGET_OS_MAC)/0/' \
+      deps/libretro-deps/{freetype/src/gzip/{zconf,zutil},libpng/pngpriv,libz/zutil}.h
+
     patchShebangs ./scripts/*
   '';
 

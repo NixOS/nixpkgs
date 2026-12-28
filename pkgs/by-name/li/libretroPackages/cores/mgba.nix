@@ -15,6 +15,12 @@ mkLibretroCore {
     hash = "sha256-/yo07LKkWrsW5YkskjX+iJC2wuGaixYZ8MN1wuBVO44=";
   };
 
+  # Use the deployment target of nixpkgs
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'set(CMAKE_OSX_DEPLOYMENT_TARGET "10.6")' ""
+  '';
+
   extraNativeBuildInputs = [ cmake ];
   cmakeFlags = [
     (lib.cmakeBool "LIBMGBA_ONLY" true)
