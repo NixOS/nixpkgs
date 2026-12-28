@@ -162,6 +162,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   requiredSystemFeatures = [ "big-parallel" ];
 
+  __structuredAttrs = true;
+
   meta = {
     license = lib.licenses.asl20;
     homepage = "https://github.com/googleapis/google-cloud-cpp";
