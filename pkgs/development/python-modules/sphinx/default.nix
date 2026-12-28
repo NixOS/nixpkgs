@@ -4,6 +4,7 @@
   pythonAtLeast,
   pythonOlder,
   fetchFromGitHub,
+  fetchpatch2,
   isPyPy,
 
   # build-system
@@ -27,6 +28,7 @@
   sphinxcontrib-qthelp,
   sphinxcontrib-serializinghtml,
   sphinxcontrib-websupport,
+  tomli,
 
   # check phase
   defusedxml,
@@ -39,17 +41,54 @@
   breathe,
 }:
 
-buildPythonPackage rec {
+let
+  testPatches = import ./test-patches.nix { inherit fetchpatch2; };
+
+  release =
+    if pythonOlder "3.11" then
+      {
+        version = "8.1.3";
+        hash = "sha256-AObNQz2gKoPHfvC5aoefynXfQMe3bnQpEx6KrLNQBoQ=";
+        patches = [
+          # Docutils 0.22 removed docutils.utils.roman.
+          (fetchpatch2 {
+            name = "docutils-roman.patch";
+            url = "https://github.com/sphinx-doc/sphinx/commit/2dfb0b907d54b187b5ddc8d4b6490f106f4d51a9.patch?full_index=1";
+            includes = [ "sphinx/writers/latex.py" ];
+            hash = "sha256-jv/HMu29Gu+GCHAC0Myu/mggnWFw9hp1TWA1Cgqk9pQ=";
+          })
+        ]
+        ++ testPatches.sphinx_8_1;
+      }
+    else if pythonOlder "3.12" then
+      {
+        version = "9.0.4";
+        hash = "sha256-s8yYk8B2AOtPMriR0oDyZxwyZ48cNUl1224fQhDCUeQ=";
+        patches = testPatches.sphinx_9_0;
+      }
+    else if pythonOlder "3.13" then
+      {
+        version = "9.1.1";
+        hash = "sha256-0i+g+MGiF18Wibd19WWFgIHL/A5u1KxI9MpPu5tMbDE=";
+      }
+    else
+      {
+        version = "9.2.0";
+        hash = "sha256-+rtGXOc8U2hd0Z1N8Y+ZucdgYFpppequSZ8ph6jB8dA=";
+      };
+in
+buildPythonPackage (finalAttrs: {
   pname = "sphinx";
-  version = "9.2.0";
+  inherit (release) version;
   pyproject = true;
 
-  disabled = pythonOlder "3.13";
+  disabled = pythonOlder "3.10";
 
   src = fetchFromGitHub {
     owner = "sphinx-doc";
     repo = "sphinx";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
+    inherit (release) hash;
     postFetch = ''
       # Change ä to æ in file names, since ä can be encoded multiple ways on different
       # filesystems, leading to different hashes on different platforms.
@@ -57,8 +96,19 @@ buildPythonPackage rec {
       mv tests/roots/test-images/{testimäge,testimæge}.png
       sed -i 's/testimäge/testimæge/g' tests/{test_build*.py,roots/test-images/index.rst}
     '';
-    hash = "sha256-+rtGXOc8U2hd0Z1N8Y+ZucdgYFpppequSZ8ph6jB8dA=";
   };
+
+  patches = release.patches or [ ];
+
+  postPatch =
+    if pythonOlder "3.11" then
+      ''
+        # Fix logging of undocumented modules (sphinx-doc/sphinx#13885).
+        substituteInPlace sphinx/ext/coverage.py \
+          --replace-fail 'but were not documented' 'but were not documented: %s'
+      ''
+    else
+      null;
 
   build-system = [ flit-core ];
 
@@ -81,7 +131,8 @@ buildPythonPackage rec {
     sphinxcontrib-serializinghtml
     # extra[docs]
     sphinxcontrib-websupport
-  ];
+  ]
+  ++ lib.optional (pythonOlder "3.11") tomli;
 
   pythonRelaxDeps = [ "docutils" ];
 
@@ -96,12 +147,12 @@ buildPythonPackage rec {
   ];
 
   disabledTestPaths = lib.optionals isPyPy [
-    # internals are asserted which are sightly different in PyPy
-    "tests/test_ext_autodoc/test_ext_autodoc.py"
-    "tests/test_ext_autodoc/test_ext_autodoc_autoclass.py"
-    "tests/test_ext_autodoc/test_ext_autodoc_autofunction.py"
-    "tests/test_ext_autodoc/test_ext_autodoc_automodule.py"
-    "tests/test_ext_autodoc/test_ext_autodoc_preserve_defaults.py"
+    # PyPy internals differ. Autodoc tests moved in Sphinx 9.
+    "tests/*/test_ext_autodoc.py"
+    "tests/*/test_ext_autodoc_autoclass.py"
+    "tests/*/test_ext_autodoc_autofunction.py"
+    "tests/*/test_ext_autodoc_automodule.py"
+    "tests/*/test_ext_autodoc_preserve_defaults.py"
     "tests/test_util/test_util_inspect.py"
     "tests/test_util/test_util_typing.py"
   ];
@@ -194,5 +245,6 @@ buildPythonPackage rec {
     homepage = "https://www.sphinx-doc.org";
     changelog = "https://www.sphinx-doc.org/en/master/changes.html";
     license = lib.licenses.bsd3;
+    maintainers = with lib.maintainers; [ ulysseszhan ];
   };
-}
+})
