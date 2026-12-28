@@ -73,6 +73,10 @@ backendStdenv.mkDerivation (finalAttrs: {
       else
         ./pq-kernel-no-optional-arg.patch
     )
+  ]
+  ++ lib.optionals useRapids2610 [
+    # https://github.com/NVIDIA/cuvs/pull/3288
+    ./vamana-sm107-launch-bounds.patch
   ];
 
   sourceRoot = "${finalAttrs.src.name}/cpp";
