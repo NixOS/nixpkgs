@@ -175,6 +175,10 @@ lib.makeScope newScope (self: {
 
   puae2021 = self.callPackage ./cores/puae2021.nix { };
 
+  px68k = self.callPackage ./cores/px68k.nix { };
+
+  quasi88 = self.callPackage ./cores/quasi88.nix { };
+
   quicknes = self.callPackage ./cores/quicknes.nix { };
 
   same_cdi = self.callPackage ./cores/same_cdi.nix { }; # the name is not a typo
