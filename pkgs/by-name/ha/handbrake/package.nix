@@ -82,6 +82,11 @@
   udev,
   libgudev,
   hicolor-icon-theme,
+  # Intel Quick Sync Video
+  useQsv ? stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64,
+  libdrm,
+  libva,
+  libvpl,
   # FDK
   useFdk ? false,
   fdk_aac,
@@ -313,6 +318,11 @@ let
       libnotify
       udev
     ]
+    ++ optionals useQsv [
+      libdrm
+      libva
+      libvpl
+    ]
     ++ optional useFdk fdk_aac
     # NOTE: 2018-12-27: Handbrake supports nv-codec-headers for Linux only,
     # look at ./make/configure.py search "enable_nvenc"
@@ -323,14 +333,24 @@ let
       "--disable-df-verify"
     ]
     ++ optional (!useGtk) "--disable-gtk"
+    ++ optional useQsv "--enable-qsv"
     ++ optional useFdk "--enable-fdk-aac"
     ++ optional stdenv.hostPlatform.isDarwin "--disable-xcode"
     ++ optional stdenv.hostPlatform.isx86 "--harden";
 
     # NOTE: 2018-12-27: Check NixOS HandBrake test if changing
-    env.NIX_LDFLAGS = toString [
-      "-lx265"
-    ];
+    env.NIX_LDFLAGS = toString (
+      [
+        "-lx265"
+      ]
+      ++ optionals useQsv [
+        "-lva"
+        "-lva-drm"
+        "-lvpl"
+      ]
+    );
+    # libavutil/hwcontext_qsv.h includes <mfxvideo.h> without the vpl/ prefix
+    env.NIX_CFLAGS_COMPILE = optionalString useQsv "-I${lib.getDev libvpl}/include/vpl";
 
     # meson/ninja are used only for the subprojects, not the toplevel
     dontUseMesonConfigure = true;
