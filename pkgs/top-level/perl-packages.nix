@@ -25829,10 +25829,10 @@ with self;
 
   NetDNS = buildPerlPackage {
     pname = "Net-DNS";
-    version = "1.57";
+    version = "1.58";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/N/NL/NLNETLABS/Net-DNS-1.57.tar.gz";
-      hash = "sha256-fJjeMpy11qmau7A6qtKGbLBBCS7Zk2pyRpCOFwAFsFg=";
+      url = "mirror://cpan/authors/id/N/NL/NLNETLABS/Net-DNS-1.58.tar.gz";
+      hash = "sha256-YzXp4lO8RXx/fiaq72c8YT9iveJquNHL3T3f60Aocac=";
     };
     propagatedBuildInputs = [ DigestHMAC ];
     makeMakerFlags = [ "--noonline-tests" ];
