@@ -127,6 +127,13 @@ let
         hash = "sha256-F3zgUGEkr74++Vg2dh+weZyUG4e3m6xIm93Gzahg2QQ=";
       };
     }
+    {
+      path = "cpan/CPAN";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/A/AN/ANDK/CPAN-2.43.tar.gz";
+        hash = "sha256-YTK4GJbI10d0vay07cpsHt77GqlylWz5bgStQmx38gw=";
+      };
+    }
   ];
 
   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
@@ -198,6 +205,9 @@ stdenv.mkDerivation (
           ''
       )
       + ''
+        # Perl core omits these standalone files. The Makefile loads POSIX too early.
+        rm cpan/CPAN/{Makefile.PL,scripts/cpan-mirrors}
+
         # Perl's build system uses the src variable, and its value may end up in
         # the output in some cases (when cross-compiling).
         unset src
@@ -357,7 +367,7 @@ stdenv.mkDerivation (
 
         tests.withCheck = finalAttrs.finalPackage.overrideAttrs (_: {
           preCheck = ''
-            # Vendoring strips +x, and the new YAML serializer changes META.yml.
+            # Vendoring strips the executable bit from tml.
             chmod +x cpan/CPAN-Meta-YAML/t/tml
             make META.yml
             # Weird test failure, can't even understand what it's about
