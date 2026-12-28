@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
-  nodejs,
+  nodejs_24,
   pnpm_10,
   pnpmConfigHook,
   fetchPnpmDeps,
@@ -10,7 +10,8 @@
   nix-update-script,
 }:
 let
-  pnpm = pnpm_10;
+  pnpm = pnpm_10.override { nodejs-slim = nodejs; };
+  nodejs = nodejs_24;
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "home-assistant-matter-hub";
