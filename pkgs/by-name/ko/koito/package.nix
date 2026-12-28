@@ -12,12 +12,12 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "koito";
-  version = "0.3.2";
+  version = "0.3.3";
   src = fetchFromGitHub {
     owner = "gabehf";
     repo = "koito";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-z0HeuPYQwkyKkt8K7PKUYseECz2p1C/6UO5sUSxopBQ=";
+    hash = "sha256-vFTTmtdkmh9ZBlZGSzJg+xJNKzWGysRd5GJAhPtQw6Q=";
 
     # Remove when upstream updates to Yarn 4.15
     # https://github.com/gabehf/Koito/blob/main/client/package.json#L44
@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
   };
   __structuredAttrs = true;
 
-  vendorHash = "sha256-W/+ByBlEPd4yIUD/E28q93fz6wYgvhwyBvJL8Fm1lNY=";
+  vendorHash = "sha256-sBFZYvYYcQXl+CQetwzwg7nSpSpPcMM3yx+5J1Wihto=";
 
   nativeBuildInputs = [
     pkg-config
