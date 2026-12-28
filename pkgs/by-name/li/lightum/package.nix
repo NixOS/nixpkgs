@@ -13,13 +13,16 @@
 
 stdenv.mkDerivation {
   pname = "lightum";
-  version = "unstable-2014-06-07";
+  version = "2.3.1-unstable-2014-06-07";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "poliva";
     repo = "lightum";
     rev = "123e6babe0669b23d4c1dfa5511088608ff2baa8";
-    sha256 = "sha256-dzWUVY2srgk6BM6jZ7FF+snxnPopz3fx9nq+mVkmogc=";
+    hash = "sha256-dzWUVY2srgk6BM6jZ7FF+snxnPopz3fx9nq+mVkmogc=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -33,15 +36,19 @@ stdenv.mkDerivation {
     systemdLibs
   ];
 
-  patchPhase = ''
+  postPatch = ''
     substituteInPlace Makefile \
-      --replace "libsystemd-login" "libsystemd"
+      --replace-fail "libsystemd-login" "libsystemd"
   '';
 
-  installPhase = ''
-    make install prefix=$out bindir=$out/bin docdir=$out/share/doc \
-      mandir=$out/share/man INSTALL="install -c" INSTALLDATA="install -c -m 644"
-  '';
+  makeFlags = [
+    "prefix=${placeholder "out"}"
+    "bindir=${placeholder "out"}/bin"
+    "docdir=${placeholder "out"}/share/doc"
+    "mandir=${placeholder "out"}/share/man"
+    "INSTALL=install -c"
+    "INSTALLDATA=install -c -m 644"
+  ];
 
   meta = {
     description = "MacBook automatic light sensor daemon";
