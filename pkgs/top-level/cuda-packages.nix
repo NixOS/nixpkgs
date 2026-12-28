@@ -224,7 +224,7 @@ let
 
   cudaPackages_13_5 = mkCudaPackages {
     cublasdx = "26.10.0";
-    cublasmp = "0.11.0";
+    cublasmp = "0.12.0";
     cuda = "13.5.1";
     cudnn = "9.29.0";
     cudss = "1.0.0";
