@@ -47,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxext
   ];
 
+  strictDeps = true;
+
   outputs = [
     "bin"
     "dev"
