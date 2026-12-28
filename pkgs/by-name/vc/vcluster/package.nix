@@ -13,13 +13,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "vcluster";
-  version = "0.38.0";
+  version = "0.38.1";
 
   src = fetchFromGitHub {
     owner = "loft-sh";
     repo = "vcluster";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EyYPItwqY+91k8vFD6FO7WC7gU6NHC7VvkoIWOJDLA8=";
+    hash = "sha256-6vM7oTl/6JpH6AqIoSsYfR4n4GGxSWXbXiy9qhG5KSI=";
   };
 
   vendorHash = null;
