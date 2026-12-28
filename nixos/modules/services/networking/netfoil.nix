@@ -183,7 +183,7 @@ in
             Slice = "netfoil.slice";
             AmbientCapabilities = "";
             CapabilityBoundingSet = [ ];
-            SystenCallArchitectures = "native";
+            SystemCallArchitectures = "native";
             SystemCallFilter = [
               "@basic-io"
               "@file-system"
