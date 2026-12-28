@@ -12,13 +12,6 @@ in
     version = "10.7p2";
     hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
 
-    extraPatches = [
-      # Use ssh-keysign from PATH
-      # ssh-keysign is used for host-based authentication, and is designed to be used
-      # as SUID-root program. OpenSSH defaults to referencing it from libexec, which
-      # cannot be made SUID in Nix.
-      ./ssh-keysign-8.5.patch
-    ];
     extraMeta = {
       maintainers = with lib.maintainers; [
         das_j
@@ -42,8 +35,6 @@ in
         hpnPatch = "${urlBase}/extra-patch-hpn";
       in
       [
-        ./ssh-keysign-8.5.patch
-
         # the blocklistd patch from FreeBSD ports is now required for HPN,
         # unless we apply this HPN glue patch
         (fetchpatch {
@@ -84,8 +75,6 @@ in
     extraDesc = " with GSSAPI support";
 
     extraPatches = [
-      ./ssh-keysign-8.5.patch
-
       (fetchpatch {
         name = "gssapi.patch";
         url = "https://salsa.debian.org/ssh-team/openssh-gssapi/raw/debian/1%2510.6p1-1/debian/patches/gssapi.patch";
