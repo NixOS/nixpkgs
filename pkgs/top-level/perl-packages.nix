@@ -6836,10 +6836,10 @@ with self;
 
   CpanelJSONXS = buildPerlPackage {
     pname = "Cpanel-JSON-XS";
-    version = "4.80";
+    version = "4.86";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.80.tar.gz";
-      hash = "sha256-CAwSU3epKmCESuydRTKDbKFEcDmG4xmMyjgjrXkJqiU=";
+      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.86.tar.gz";
+      hash = "sha256-YCvATsSZcS4++rtSPMZVvbccaAEyWlZVXpH3TCapwVA=";
     };
     meta = {
       description = "CPanel fork of JSON::XS, fast and correct serializing";
