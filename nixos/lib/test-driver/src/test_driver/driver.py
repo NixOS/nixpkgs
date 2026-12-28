@@ -272,6 +272,10 @@ class Driver:
         # check if /var/run is a symlink to /run
         if not (os.path.exists("/var/run") and os.path.samefile("/var/run", "/run")):
             Path("/var").mkdir(parents=True, exist_ok=True)
+            # /var is not writable if the Nix daemon created it as the parent
+            # of a path in `sandbox-paths`, e.g. /var/cache/ccache
+            if not os.access("/var", os.W_OK):
+                subprocess.run(["mount", "-t", "tmpfs", "none", "/var"], check=True)
             subprocess.run(["ln", "-s", "/run", "/var/run"], check=True)
 
         # check if /sys/fs/cgroup is mounted as cgroup2
