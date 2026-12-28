@@ -9,6 +9,7 @@
   libx11,
   ncurses,
   pkg-config,
+  testers,
   zlib,
   x11Support ? !stdenv.hostPlatform.isDarwin,
 }:
@@ -72,6 +73,10 @@ stdenv.mkDerivation (finalAttrs: {
     mv $bin/bin/caca-config $dev/bin/caca-config
   '';
 
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+  };
+
   __structuredAttrs = true;
 
   meta = {
@@ -96,5 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.wtfpl;
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [
+      "caca"
+      "caca++"
+    ];
   };
 })
