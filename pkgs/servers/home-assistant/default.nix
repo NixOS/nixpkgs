@@ -141,7 +141,7 @@ let
   extraBuildInputs = extraPackages python3Packages;
 
   # Don't forget to run update-component-packages.py after updating
-  hassVersion = "2026.12.3";
+  hassVersion = "2026.12.4";
 
 in
 python3Packages.buildPythonApplication rec {
@@ -162,13 +162,13 @@ python3Packages.buildPythonApplication rec {
     owner = "home-assistant";
     repo = "core";
     tag = version;
-    hash = "sha256-bN6IqmuDYQYDuakDWbRDWwTsnH/lABxiIIBzX/gqA/g=";
+    hash = "sha256-du+1CrrxjmCzTdMSr3AcJAVPRoux8D7VrATERNGmRz8=";
   };
 
   # Secondary source is pypi sdist for translations
   sdist = fetchPypi {
     inherit pname version;
-    hash = "sha256-SivhGICvg69rWqTQXxGlklxVL19WXlwhK1zYocUCFV0=";
+    hash = "sha256-btM2MDV+EcVBZA1n84Y2MMWQ7VC1DNlqmaC0PfTl9DU=";
   };
 
   build-system = with python3Packages; [
