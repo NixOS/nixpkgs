@@ -2109,6 +2109,7 @@ in
   ydotool = import ./ydotool.nix {
     inherit lib runTest;
   };
+  yerd = runTest ./yerd.nix;
   yggdrasil = runTest ./yggdrasil.nix;
   yopass = import ./web-apps/yopass.nix { inherit pkgs runTest; };
   your_spotify = runTest ./your_spotify.nix;
