@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "alerta";
-  version = "8.5.3";
+  version = "8.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "alerta";
     repo = "python-alerta-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6J5BL+Tn3VoDq+K2jEGiqjd9k73qnsw2ctAIc/MrJLQ=";
+    hash = "sha256-QVe09K6DetGQQAThe/K6gmFKEFX1/FUTThrLjvdq72o=";
   };
 
   build-system = with python3.pkgs; [ setuptools ];
