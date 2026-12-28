@@ -17092,10 +17092,10 @@ with self;
 
   HTTPEntityParser = buildPerlModule {
     pname = "HTTP-Entity-Parser";
-    version = "0.25";
+    version = "0.26";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/K/KA/KAZEBURO/HTTP-Entity-Parser-0.25.tar.gz";
-      hash = "sha256-OozQ2Muj0XzYwE7oLXNB36okfb3ZSknrlLU/aeSD7Do=";
+      url = "mirror://cpan/authors/id/K/KA/KAZEBURO/HTTP-Entity-Parser-0.26.tar.gz";
+      hash = "sha256-m6DGVGhP3TVb1Arr0qVWcASux9LIPVvqAgpz1qtHcMw=";
     };
     propagatedBuildInputs = [
       HTTPMultiPartParser
