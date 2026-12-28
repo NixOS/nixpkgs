@@ -4711,13 +4711,14 @@ with self;
     };
   };
 
-  CGIPSGI = buildPerlPackage {
+  CGIPSGI = buildPerlModule {
     pname = "CGI-PSGI";
-    version = "0.15";
+    version = "0.17";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/CGI-PSGI-0.15.tar.gz";
-      hash = "sha256-xQ3LEL+EhqmEO67QMq2J2Hn/L0HJkzQt6tYvlHpZjZE=";
+      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/CGI-PSGI-0.17.tar.gz";
+      hash = "sha256-iGuyhz/Dzfu9E0h8/V9SujtkvhW5mj+z3z55NAgkMcM=";
     };
+    buildInputs = [ ModuleBuildTiny ];
     propagatedBuildInputs = [ CGI ];
     meta = {
       description = "Adapt CGI.pm to the PSGI protocol";
