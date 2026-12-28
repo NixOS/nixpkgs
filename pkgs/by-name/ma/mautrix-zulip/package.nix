@@ -2,7 +2,6 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  nix-update-script,
 }:
 
 buildGoModule (finalAttrs: {
@@ -32,7 +31,7 @@ buildGoModule (finalAttrs: {
 
   doCheck = true;
 
-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+  # no updateScript until back on stable releases
 
   meta = {
     homepage = "https://github.com/mautrix/zulip";
