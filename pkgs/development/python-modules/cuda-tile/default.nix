@@ -41,7 +41,7 @@ let
     else
       "${addDriverRunpath.driverLink}/lib";
 
-  # https://github.com/NVIDIA/cutile-python/blob/v1.7.0/cmake/FetchXLAHeaders.cmake#L5-L6
+  # https://github.com/NVIDIA/cutile-python/blob/v1.9.0/cmake/FetchXLAHeaders.cmake#L5-L6
   xla = fetchFromGitHub {
     owner = "openxla";
     repo = "xla";
@@ -51,19 +51,15 @@ let
 in
 buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
   pname = "cuda-tile";
-  version = "1.7.0";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "cutile-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mO5VOusQg6wYzrvkD9SB74O6g5fOnyEdCIIKBkjC7s4=";
+    hash = "sha256-KvyVHVN37N9dBNAP+jZUgEbJJFB5m/L9ovy/dIPEnQ8=";
   };
-
-  patches = [
-    ./xla_ffi-include-python-first.patch
-  ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \
@@ -188,7 +184,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     description = "Programming model for writing parallel kernels for NVIDIA GPUs";
     homepage = "https://docs.nvidia.com/cuda/cutile-python/";
     downloadPage = "https://github.com/NVIDIA/cutile-python";
-    changelog = "https://docs.nvidia.com/cuda/cutile-python/generated/release_notes.html";
+    changelog = "https://github.com/NVIDIA/cutile-python/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
       GaetanLepage
