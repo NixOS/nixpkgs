@@ -45,6 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     hash = "sha256-5XgajiMJpiy7OzsrrsKwxC4dstvSj5JDU3Iw0zOnfMM=";
   };
+  postPatch = ''
+  substituteInPlace src/meson.build \
+  --replace-fail "'target' / 'completions'" "'target' / 'release' / 'completions'"
+  '';
 
   nativeBuildInputs = [
     pkg-config
