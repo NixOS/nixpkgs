@@ -444,7 +444,8 @@ with self;
 
   cohttp_static_handler = janePackage {
     pname = "cohttp_static_handler";
-    hash = "sha256-RB/sUq1tL8A3m9YhHHx2LFqoExTX187VeZI9MRb1NeA=";
+    version = "0.17.1";
+    hash = "sha256-an+ey5ifceiWLy2u3W9VHqvvWdKwLPj1vE7XT8tXWns=";
     meta.description = "Library for easily creating a cohttp handler for static files";
     propagatedBuildInputs = [ cohttp-async_5_3 ];
     __darwinAllowLocalNetworking = true;
