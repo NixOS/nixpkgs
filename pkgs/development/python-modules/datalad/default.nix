@@ -71,7 +71,8 @@ buildPythonPackage (finalAttrs: {
   dependencies =
     finalAttrs.passthru.optional-dependencies.core
     ++ finalAttrs.passthru.optional-dependencies.downloaders
-    ++ finalAttrs.passthru.optional-dependencies.publish;
+    ++ finalAttrs.passthru.optional-dependencies.publish
+    ++ finalAttrs.passthru.optional-dependencies.misc;
 
   optional-dependencies = {
     # order matches upstream pyproject.toml
@@ -133,6 +134,13 @@ buildPythonPackage (finalAttrs: {
 
     # Tries to spawn a subshell and fails
     "test_shell_completion_source"
+
+    # Sensitive to the exact bash and argcomplete versions:
+    # expects the completion format of a newer argcomplete than packaged
+    "test_shell_completion_function"
+
+    # Directory completion returns nothing in the sandbox
+    "test_completion"
 
     # Times out
     "test_rerun_unrelated_nonrun_left_run_right"
