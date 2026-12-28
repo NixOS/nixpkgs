@@ -12282,10 +12282,10 @@ with self;
 
   EmailSimple = buildPerlPackage {
     pname = "Email-Simple";
-    version = "2.218";
+    version = "2.220";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Simple-2.218.tar.gz";
-      hash = "sha256-Lc4daP3pnVPbnKQ+IRtpsWm6Lvrs+HpVyzOpM2BHyW0=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Simple-2.220.tar.gz";
+      hash = "sha256-p1p3rbISS8mwfc++5WYfcHPjUJXAFFEag4aCQ7VktwI=";
     };
     propagatedBuildInputs = [ EmailDateFormat ];
     meta = {
