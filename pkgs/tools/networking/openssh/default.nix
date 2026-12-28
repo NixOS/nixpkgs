@@ -3,7 +3,6 @@
   lib,
   fetchurl,
   fetchpatch,
-  autoreconfHook,
 }:
 let
   common = opts: callPackage (import ./common.nix opts) { };
@@ -84,8 +83,6 @@ in
         })
       ];
 
-    extraNativeBuildInputs = [ autoreconfHook ];
-
     extraConfigureFlags = [ "--with-hpn" ];
     extraMeta = {
       maintainers = with lib.maintainers; [ abbe ];
@@ -111,7 +108,5 @@ in
         hash = "sha256-/gxGxXHyXo4xJXdoZiGSvKfej3Uws1vuzZUZXgZ2UwY=";
       })
     ];
-
-    extraNativeBuildInputs = [ autoreconfHook ];
   };
 }

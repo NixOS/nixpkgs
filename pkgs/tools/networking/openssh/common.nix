@@ -4,7 +4,6 @@
   extraDesc ? "",
   src,
   extraPatches ? [ ],
-  extraNativeBuildInputs ? [ ],
   extraConfigureFlags ? [ ],
   extraMeta ? { },
 }:
@@ -15,7 +14,6 @@
   # This *is* correct, though unusual. as a way of getting krb5-config from the
   # package without splicing See: https://github.com/NixOS/nixpkgs/pull/107606
   pkgs,
-  fetchurl,
   fetchpatch,
   autoreconfHook,
   withAudit ? false,
@@ -108,8 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
   # This is not the same as the krb5 from the inputs! pkgs.krb5 is
   # needed here to access krb5-config in order to cross compile. See:
   # https://github.com/NixOS/nixpkgs/pull/107606
-  ++ lib.optional withKerberos pkgs.krb5
-  ++ extraNativeBuildInputs;
+  ++ lib.optional withKerberos pkgs.krb5;
   buildInputs = [
     zlib
     libedit
