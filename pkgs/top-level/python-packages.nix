@@ -12709,7 +12709,7 @@ self: super: with self; {
   nvtx = callPackage ../development/python-modules/nvtx {
     # Only for its source and versions. Every CUDA package set from 12.9 on has the same source
     # build, while earlier ones (possibly the default cudaPackages) use the redistributable.
-    inherit (pkgs.cudaPackages) nvtx;
+    inherit (pkgs.cudaPackages_13) nvtx;
   };
 
   nwdiag = callPackage ../development/python-modules/nwdiag { };
