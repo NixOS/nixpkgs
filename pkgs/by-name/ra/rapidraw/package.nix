@@ -62,16 +62,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rapidraw";
-  version = "1.7.4";
+  version = "1.7.5";
 
   src = fetchFromGitHub {
     owner = "CyberTimon";
     repo = "RapidRAW";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lWKSjZVcBrYAff8FvS+368GziNh2NmFImeCGkKJ4vIw=";
+    hash = "sha256-usMoZ6bsU5JYvEhKC9U7I52YX9eQwI9zx8SCzoBw5Dc=";
   };
 
-  cargoHash = "sha256-iQPyA1Qtk1Nq2j4gIasBuxxxBnYM+qqbEPWNNfrzSJg=";
+  cargoHash = "sha256-E/4s3hMRdZHL969fxhnju0z1QmPMOY4vrU54sMjCwN4=";
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
