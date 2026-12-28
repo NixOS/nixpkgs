@@ -14,6 +14,12 @@ mkLibretroCore {
     hash = "sha256-CKsTB8VWkhob/Ne3eOcQjyqPPcnZbZEDM1c9+dpFdsE=";
   };
 
+  # Use the deployment target of nixpkgs
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail '-mmacosx-version-min=10.1' ""
+  '';
+
   makefile = "Makefile";
 
   meta = {

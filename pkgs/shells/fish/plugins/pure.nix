@@ -19,6 +19,12 @@ buildFishPlugin (finalAttrs: {
 
   nativeCheckInputs = [ git ];
   checkPlugins = [ fishtape_3 ];
+
+  postPatch = ''
+    substituteInPlace tests/_pure_prompt_vimode.test.fish \
+      --replace-fail "'[N] '(set_color normal)" "'[N]'(set_color --reset)"
+  '';
+
   checkPhase = ''
     rm tests/pure_tools_installer.test.fish
     rm tests/_pure_uninstall.test.fish

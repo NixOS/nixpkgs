@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  autoreconfHook,
+  cmake,
   expat,
   icu,
   inih,
@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "liblcf";
-  version = "0.8.1";
+  version = "0.8.2";
 
   # nixpkgs-update: no auto update
   __structuredAttrs = true;
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "EasyRPG";
     repo = "liblcf";
     tag = finalAttrs.version;
-    hash = "sha256-jIk55+n8wSk3Z3FPR18SE7U3OuWwmp2zJgvSZQBB2l0=";
+    hash = "sha256-s0L590LWNY8kXkKSCzAjpxhfbi0qqEvpWikdKBTNUW4=";
   };
 
   outputs = [
@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   nativeBuildInputs = [
-    autoreconfHook
+    cmake
     pkg-config
   ];
 
@@ -42,14 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
     inih
   ];
 
-  postPatch = ''
-    substituteInPlace configure.ac \
-      --replace-fail "[icu-i18n]" "[icu-i18n icu-uc]"
-  '';
-
   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-  enableParallelBuilding = true;
-  enableParallelChecking = true;
+
   passthru.tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
 
   meta = {

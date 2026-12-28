@@ -86,9 +86,17 @@ lib.makeScope newScope (self: {
 
   genesis-plus-gx = self.callPackage ./cores/genesis-plus-gx.nix { };
 
+  gearboy = self.callPackage ./cores/gearboy.nix { };
+
   gearcoleco = self.callPackage ./cores/gearcoleco.nix { };
 
+  geargrafx = self.callPackage ./cores/geargrafx.nix { };
+
+  gearlynx = self.callPackage ./cores/gearlynx.nix { };
+
   gearsystem = self.callPackage ./cores/gearsystem.nix { };
+
+  geartowns = self.callPackage ./cores/geartowns.nix { };
 
   gpsp = self.callPackage ./cores/gpsp.nix { };
 
@@ -146,6 +154,8 @@ lib.makeScope newScope (self: {
 
   o2em = self.callPackage ./cores/o2em.nix { };
 
+  openlara = self.callPackage ./cores/openlara.nix { };
+
   opera = self.callPackage ./cores/opera.nix { };
 
   parallel-n64 = self.callPackage ./cores/parallel-n64.nix { };
@@ -172,6 +182,10 @@ lib.makeScope newScope (self: {
   puae = self.callPackage ./cores/puae.nix { };
 
   puae2021 = self.callPackage ./cores/puae2021.nix { };
+
+  px68k = self.callPackage ./cores/px68k.nix { };
+
+  quasi88 = self.callPackage ./cores/quasi88.nix { };
 
   quicknes = self.callPackage ./cores/quicknes.nix { };
 

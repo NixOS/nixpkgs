@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromCodeberg,
   mkLibretroCore,
 }:
@@ -16,6 +17,8 @@ mkLibretroCore {
 
   hardeningDisable = [ "format" ];
   makefile = "Makefile";
+  # Detected by looking for /Applications, which the sandbox hides
+  makeFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "ISMAC=1" ];
 
   meta = {
     description = "Port of DOSBox to libretro aiming for simplicity and ease of use";
