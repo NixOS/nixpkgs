@@ -193,6 +193,7 @@ in
 
         services.movim = {
           inherit (movim) domain port;
+          canonicalScheme = "http";
           enable = true;
           verbose = true;
           podConfig = {

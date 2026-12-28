@@ -161,6 +161,25 @@ in
         description = "Fully-qualified domain name (FQDN) for the Movim instance.";
       };
 
+      canonicalScheme = mkOption {
+        type =
+          with types;
+          nullOr (enum [
+            "http"
+            "https"
+          ]);
+        default = null;
+        example = "https";
+        description = ''
+          While the daemon can/will be hosted schemeless for compatibility with
+          both plain + TLS-encrypted traffic, public posts require *1* scheme to
+          satisify Atom’s spec + Movim’s URL validator (& Movim’s code does not
+          handle being able to post publically without Atom nor is there an
+          obvious error about the problem). If you don’t need or care about
+          public posts this can option can be ignored.
+        '';
+      };
+
       port = mkOption {
         type = types.port;
         default = 8080;
@@ -470,9 +489,13 @@ in
   };
 
   config = mkIf cfg.enable {
-    warnings = lib.optional (
-      cfg.verbose && cfg.debug
-    ) "Both verbose & debug options are on for the Movim service. Debug will take priority.";
+    warnings =
+      lib.optional (
+        cfg.verbose && cfg.debug
+      ) "Both verbose & debug options are on for the Movim service. Debug will take priority."
+      ++
+        lib.optional (cfg.canonicalScheme == null)
+          "services.movim.canonicalScheme is null. Everything except *public* posting should work, but a value of “http” or “https” will enable all features.";
 
     assertions = [
       (
@@ -557,6 +580,18 @@ in
                     # Expose PHP Composer for scripts
                     makeBinaryWrapper "${lib.getBin finalAttrs.php.packages.composer}/bin/composer" "$out/bin/movim-composer" \
                       --add-flags "--working-dir=${appDir}"
+                  ''
+                  # Schemeless URLs do not pass the validator for Atom, so
+                  # prepend the canonical scheme if needed. Then, use set href
+                  # for the validator instead of rechecking $enc.
+                  + lib.optionalString (cfg.canonicalScheme != null) /* bash */ ''
+                    substituteInPlace "${appDir}/app/Post.php" \
+                      --replace-fail \
+                        "\$att->href = \$enc['href'];" \
+                        "\$att->href = str_starts_with(\$enc['href'], '//') ? '${cfg.canonicalScheme}:' . \$enc['href'] : \$enc['href'];" \
+                      --replace-fail \
+                        "if (Validator::url()->isValid(\$enc['href'])) {" \
+                        "if (Validator::url()->isValid(\$att->href)) {"
                   ''
                   + lib.optionalString (podConfigFlags != "") (
                     lib.concatStringsSep "\n" (
