@@ -40,6 +40,7 @@ in
           "veritysetup-pre.target"
           "veritysetup.target"
           "remote-veritysetup.target"
+          "system-systemd\\x2dveritysetup.slice"
         ];
 
         storePaths = [
@@ -48,6 +49,10 @@ in
         ];
       };
     };
+
+    systemd.additionalUpstreamSystemUnits = [
+      "system-systemd\\x2dveritysetup.slice"
+    ];
   };
 
   meta.maintainers = with lib.maintainers; [

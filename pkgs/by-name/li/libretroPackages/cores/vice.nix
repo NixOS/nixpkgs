@@ -19,6 +19,8 @@ mkLibretroCore {
 
   env = {
     EMUTYPE = "${type}";
+    # The bundled zlib defines fdopen to NULL on darwin
+    NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
   };
 
   meta = {

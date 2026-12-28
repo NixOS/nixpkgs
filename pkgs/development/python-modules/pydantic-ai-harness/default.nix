@@ -9,8 +9,7 @@
 
   # dependencies
   genai-prices,
-  httpx,
-  json-repair,
+  httpx2,
   pydantic-ai-slim,
 }:
 
@@ -19,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydantic-ai-harness";
-  version = "2.54.0";
+  version = "2.79.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pydantic";
     repo = "pydantic-ai";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fkE2rww4xoJgeGCF/MP4ijZySTcU411NriIVa7w6NXs=";
+    hash = "sha256-9jT5u578KtoSGH86VR41V4AYjPrcFUDmeBsTs+5H8qA=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src/pydantic_ai_harness";
@@ -38,8 +37,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     genai-prices
-    httpx
-    json-repair
+    httpx2
     pydantic-ai-slim
   ];
 

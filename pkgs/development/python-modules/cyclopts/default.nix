@@ -28,14 +28,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cyclopts";
-  version = "5.7.6";
+  version = "5.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "BrianPugh";
     repo = "cyclopts";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JwBkHHge1c5HoftV1q/fKsyvvFWCCisnB2ZFufUHTtI=";
+    hash = "sha256-osYjB2PMBcdep3tziV2uJL2k15XkXVhZveIJMNaudWE=";
   };
 
   pythonRelaxDeps = [ "rich-rst" ];

@@ -14,8 +14,12 @@ mkLibretroCore {
     hash = "sha256-XQZOIhvt8EMO9KUNeOl2mct3FAbOPLp3jBd7TlcjeHY=";
   };
 
-  # Fix build with GCC 14
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+  env.NIX_CFLAGS_COMPILE = toString [
+    # Fix build with GCC 14
+    "-Wno-error=incompatible-pointer-types"
+    # The bundled zlib defines fdopen to NULL on darwin
+    "-Dfdopen=fdopen"
+  ];
 
   makefile = "Makefile";
 

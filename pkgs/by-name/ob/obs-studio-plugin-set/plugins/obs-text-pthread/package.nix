@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-text-pthread";
-  version = "3.0.0";
+  version = "3.0.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "norihiro";
     repo = "obs-text-pthread";
     tag = finalAttrs.version;
-    hash = "sha256-ijyjfnYui31W7jabozNt09LE4aG+kw6JvcnzvICt6Is=";
+    hash = "sha256-4dbVHdiPGdM2FGBUQ5R18ledRIXXuJPdguOfc7xfUS0=";
   };
 
   nativeBuildInputs = [

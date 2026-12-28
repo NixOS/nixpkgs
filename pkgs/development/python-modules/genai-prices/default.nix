@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "genai-prices";
-  version = "0.3.0";
+  version = "0.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pydantic";
     repo = "genai-prices";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yMfNdSlhTiLy2eUsYKMZ5tP+1RuckOytW53v3mWS9JM=";
+    hash = "sha256-Yksq+Cmz4Ej8zgvDgAuKxwId0VcOvuVXmOujNxO3fNg=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/python";

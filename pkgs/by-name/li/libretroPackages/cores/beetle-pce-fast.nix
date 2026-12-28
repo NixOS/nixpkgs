@@ -16,6 +16,9 @@ mkLibretroCore {
 
   makefile = "Makefile";
 
+  # The bundled zlib defines fdopen to NULL on darwin
+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
+
   meta = {
     description = "Port of Mednafen's PC Engine fast core to libretro";
     homepage = "https://github.com/libretro/beetle-pce-fast-libretro";
