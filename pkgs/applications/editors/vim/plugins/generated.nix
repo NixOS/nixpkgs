@@ -12411,12 +12411,12 @@ final: prev: {
 
   no-neck-pain-nvim = buildVimPlugin {
     pname = "no-neck-pain.nvim";
-    version = "3.0.8";
+    version = "3.0.9";
     src = fetchFromGitHub {
       owner = "shortcuts";
       repo = "no-neck-pain.nvim";
-      tag = "v3.0.8";
-      hash = "sha256-30/r9eK124Q85sX3TR8p03pXpXVoGnRpwsKvojHf2Ww=";
+      tag = "v3.0.9";
+      hash = "sha256-Y7xG+mS67NIqORHXkcMYacS6g9upEFhrc/lWp+YYnLE=";
     };
     meta.homepage = "https://github.com/shortcuts/no-neck-pain.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
