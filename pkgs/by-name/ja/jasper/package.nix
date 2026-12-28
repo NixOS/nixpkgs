@@ -15,13 +15,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "jasper";
-  version = "4.2.9";
+  version = "4.3.0";
 
   src = fetchFromGitHub {
     owner = "jasper-software";
     repo = "jasper";
     rev = "version-${finalAttrs.version}";
-    hash = "sha256-Z3eg3xNGFpvzvDp9ldYwh0JnrqfoaZQ7jc58hcZo+Qo=";
+    hash = "sha256-vAGn125/J7IeqmtqEXl8Yc35dJ5fGipX+zYmZCWMEbA=";
   };
 
   outputs = [
