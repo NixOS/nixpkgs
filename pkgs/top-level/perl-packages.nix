@@ -1815,10 +1815,10 @@ with self;
 
   ArchiveTar = buildPerlPackage {
     pname = "Archive-Tar";
-    version = "3.12";
+    version = "3.14";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/B/BI/BINGOS/Archive-Tar-3.12.tar.gz";
-      hash = "sha256-ARTvObZfSfiWgoOrR3Gdfoj5jXNg/jZJvjMcf1PVgyw=";
+      url = "mirror://cpan/authors/id/B/BI/BINGOS/Archive-Tar-3.14.tar.gz";
+      hash = "sha256-F3zgUGEkr74++Vg2dh+weZyUG4e3m6xIm93Gzahg2QQ=";
     };
     meta = {
       description = "Manipulates TAR archives";
