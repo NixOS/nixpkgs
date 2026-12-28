@@ -24246,6 +24246,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  vim-slime-cells = buildVimPlugin {
+    pname = "vim-slime-cells";
+    version = "0-unstable-2022-11-17";
+    src = fetchFromGitHub {
+      owner = "Klafyvel";
+      repo = "vim-slime-cells";
+      rev = "2252bc83fc0174c8e67bcf9a519edf2d328b8bc9";
+      hash = "sha256-d3+uH+LuIbrBFNp5BCHca2m94RN2asGgzQojC2f6yoQ=";
+    };
+    meta.homepage = "https://github.com/Klafyvel/vim-slime-cells/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   vim-smali = buildVimPlugin {
     pname = "vim-smali";
     version = "0-unstable-2015-11-05";
