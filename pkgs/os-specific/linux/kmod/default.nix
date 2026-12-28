@@ -27,11 +27,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "kmod";
-  version = "34.2";
+  version = "34.4";
 
   src = fetchzip {
     url = "https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git/snapshot/kmod-${finalAttrs.version}.tar.gz";
-    hash = "sha256-+fSM9ver+Yg9YbKuqiheKbqkLaZBPRuu0dey6gXQHyE=";
+    hash = "sha256-9tHQMXFDDQJDbi9T6x1VaOZqVdeTNxMs3bHQdkFWjfc=";
   };
 
   outputs = [
