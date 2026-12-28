@@ -18,17 +18,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "helixnotes";
-  version = "1.3.9";
+  version = "1.4.0";
   __structuredAttrs = true;
 
   src = fetchFromGitLab {
     owner = "ArkHost";
     repo = "HelixNotes";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-phhxkCJ/ChzDiclSW/opo8pzP3nKx3Z2Y67brffF6Lk=";
+    hash = "sha256-HTsYAIFbRCDnjZugZlBJIeELc01wBVNHv3yENdFENuw=";
   };
 
-  cargoHash = "sha256-lq7TXsKlhqwfh6q3sWk64aHY4bXmOSTDx0mop7tb7c4=";
+  cargoHash = "sha256-vPBJ1caOhnMLKGYkAL50UlG6JA6aZnLSZE/W0TJjPr4=";
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
