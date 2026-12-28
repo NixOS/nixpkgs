@@ -99,9 +99,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   meta = {
-    description = "Luxurious package manager for Lua";
+    description = "Luxurious package manager for Lua and Luau";
     longDescription = ''
-      A modern package manager for Lua.
+      A modern package manager for Lua and Luau.
       compatible with luarocks.org and the Rockspec specification,
       with first-class support for Nix and Neovim.
     '';
