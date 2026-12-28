@@ -7,14 +7,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fontc";
-  version = "0.6.0";
+  version = "3.0.0";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-TjbhVkhoIoyp6A33v/QVaNLoHxB5whT/gOlehQTUKxM=";
+    hash = "sha256-5Ifl7iB7k6ttRWGyWaz0mvWG3oLBu9X5ZZW3bFVkjRU=";
   };
 
-  cargoHash = "sha256-FLvEgIFgLE++59j5LeCRC4ptgRhAiDF7hani4Yh8kn0=";
+  cargoHash = "sha256-4tqJ86i6Iuz40ghvswiPasvK8JOzFpl1Sv1eaE4n5IY=";
 
   # skip `cargo test` because source code from crates.io doesn't include necessary resources for testing
   doCheck = false;
