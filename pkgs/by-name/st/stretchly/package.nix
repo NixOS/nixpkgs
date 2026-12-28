@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "stretchly";
-  version = "1.22.1";
+  version = "1.23.0";
 
   src =
     let
@@ -27,8 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
     fetchurl {
       url = "https://github.com/hovancik/stretchly/releases/download/v${finalAttrs.version}/stretchly-${finalAttrs.version}${suffix}.tar.xz";
       hash = selectSystem {
-        x86_64-linux = "sha256-Q5Z6os50E5D5aqBK/k5GBlgo3i1HmpOl3atrhvvPGnI=";
-        aarch64-linux = "sha256-B3jqQbrjPwZlfIH2Jd8H0tRMT0TDYlfNL6n+ETBDsmg=";
+        x86_64-linux = "sha256-4iRrTC9uVT2Y4qRdukw7OgL5F78SDiIRziSKIl2gOhw=";
+        aarch64-linux = "sha256-UgGvMnJoM93MftYJLrl8iDsVFfQuq+YLmUQx8tyiYao=";
       };
     };
 
