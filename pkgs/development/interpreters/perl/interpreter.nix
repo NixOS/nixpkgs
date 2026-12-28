@@ -120,6 +120,13 @@ let
         hash = "sha256-yskTWtm5nRqy/B+oUOa7ImNGNSwlQMS+e8ClD5YgQhg=";
       };
     }
+    {
+      path = "cpan/Archive-Tar";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/B/BI/BINGOS/Archive-Tar-3.14.tar.gz";
+        hash = "sha256-F3zgUGEkr74++Vg2dh+weZyUG4e3m6xIm93Gzahg2QQ=";
+      };
+    }
   ];
 
   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
