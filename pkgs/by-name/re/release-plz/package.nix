@@ -16,16 +16,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "release-plz";
-  version = "0.5.0";
+  version = "0.5.1";
 
   src = fetchFromGitHub {
     owner = "release-plz";
     repo = "release-plz";
     rev = "release-plz-v${finalAttrs.version}";
-    hash = "sha256-cTFbPcSpWb9dij3wrN1+dO83vJiOpCpkxBC8n3s+7Wo=";
+    hash = "sha256-ADpvY0UK9IfKRKCOdrA7302QHuvJR4toBEPENA5u1wE=";
   };
 
-  cargoHash = "sha256-FryCnR3CJyMfAxNQy1gKRXdfZ1SsgC3ttYtW2cmN9Ts=";
+  cargoHash = "sha256-PuLDhOqAhCkOmAO4k56lkMRgPN8hHOAxhbUpk1lSoV8=";
 
   nativeBuildInputs = [
     installShellFiles
