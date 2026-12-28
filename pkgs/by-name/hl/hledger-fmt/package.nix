@@ -36,8 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postInstall = ''
-    installManPage --name hledger-fmt.1 \
-      "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/assets/example.1"
+    installManPage --name hledger-fmt.1 "$releaseDir/assets/example.1"
   '';
 
   passthru.updateScript = nix-update-script { };
