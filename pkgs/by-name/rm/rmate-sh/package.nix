@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rmate";
-  version = "1.0.2";
+  version = "1.0.3";
 
   src = fetchFromGitHub {
     owner = "aurora";
     repo = "rmate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fmK6h9bqZ0zO3HWfZvPdYuZ6i/0HZ1CA3FUnkS+E9ns=";
+    hash = "sha256-CKHBm/XgdUpeNSFhpL7f3KtBeghTEaxLumz/HUIClII=";
   };
 
   nativeBuildInputs = [ patsh ];
