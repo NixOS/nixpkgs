@@ -23007,10 +23007,10 @@ with self;
 
   Mojolicious = buildPerlPackage {
     pname = "Mojolicious";
-    version = "9.53";
+    version = "9.57";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.53.tar.gz";
-      hash = "sha256-ehQX1hg5KeJ0iFyB4QnjozHAWcM84YJJKcHegdn+c78=";
+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.57.tar.gz";
+      hash = "sha256-9LOxwMCDzBGqNuQDDGeFi0yulb/3YEXY9NfFID7yJkI=";
     };
     meta = {
       description = "Real-time web framework";
