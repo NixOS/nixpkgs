@@ -11,46 +11,40 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "wapiti";
-  version = "3.3.2";
+  version = "3.3.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "wapiti-scanner";
     repo = "wapiti";
     tag = finalAttrs.version;
-    hash = "sha256-gnZdNm6XZ2QiSppFAyCqbnpMiy06+qofVnWyUIEwDMI=";
+    hash = "sha256-H3SqWMdx4e2/5t1yosaVVq7zB2quA+LnWw1ol9mRV1A=";
   };
 
   pythonRelaxDeps = true;
 
+  # The distribution is named wapiti3 upstream, but the package and command are named wapiti.
+  dontCheckPythonMetadata = true;
+
   build-system = with python3Packages; [ setuptools ];
 
   dependencies = with python3Packages; [
-    aiocache
-    aiohttp
     aiosqlite
     beautifulsoup4
-    browser-cookie3
+    brotli
+    cryptography
     dnspython
     h11
     httpcore
     httpx
     httpx-ntlm
-    humanize
-    loguru
+    idna
     mako
-    markupsafe
-    mitmproxy
-    msgpack
     packaging
     playwright
-    pyasn1
+    socksio
     sqlalchemy
     tld
-    typing-extensions
-    urwid
-    yaswfp
-    wapiti-arsenic
     wapiti-swagger
   ];
 
@@ -66,9 +60,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ]
     ++ [
       php
-      versionCheckHook
       writableTmpDirAsHomeHook
     ];
+
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+
+  doInstallCheck = true;
 
   disabledTests = [
     # Tests requires network access
