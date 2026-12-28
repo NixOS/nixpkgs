@@ -18625,10 +18625,10 @@ with self;
 
   JSON = buildPerlPackage {
     pname = "JSON";
-    version = "4.10";
+    version = "4.12";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.10.tar.gz";
-      hash = "sha256-34tRQ9mn3pnEe1XxoXC9H2n3EZNcGGptwKtW3QV1jjU=";
+      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.12.tar.gz";
+      hash = "sha256-mpHBzgkgwUHJMr6g7R3H6SMOOkQ7DaHDFbgIbxswksw=";
     };
     # Force core provided JSON::PP backend when cross building since dynamic
     # loading attempts of other backends presumably fail
