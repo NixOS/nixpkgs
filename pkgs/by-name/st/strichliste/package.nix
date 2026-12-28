@@ -9,16 +9,16 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "strichliste-backend";
-  version = "2.1.0";
+  version = "3.4.2";
 
   src = fetchFromGitHub {
     owner = "strichliste";
     repo = "strichliste-backend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ps0IJBXVchPaW2Tx4rfD02EFYiv3oTyaNB6/V7txeM0=";
+    hash = "sha256-elJcUlUr7HGnMmmI9AsA3t+zp60F7oiyTa8PIHszzrw=";
   };
 
-  vendorHash = "sha256-PLq+XiZIJyyzVq+87timGO/jbPB4ZYQqSZilZMIE4Cw=";
+  vendorHash = "sha256-4nA5+uzJAWoS9nbGc03b8dj98Hwh9eeaZUxDgC3IKFw=";
   composerNoDev = true;
   composerNoPlugins = false;
   composerStrictValidation = true;
