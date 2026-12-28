@@ -49,7 +49,21 @@ in
 
   options = {
     services.usbguard = {
-      enable = lib.mkEnableOption "USBGuard daemon";
+      enable = lib.mkEnableOption "USBGuard daemon" // {
+        description = ''
+          Whether to enable the USBGuard daemon.
+
+          By default, USBGuard blocks USB devices that do not match a policy
+          rule, including devices already connected when the daemon starts.
+          With an empty policy, this can block USB keyboards, mice, and
+          internally connected USB devices such as built-in webcams.
+          Built-in keyboards and touchpads connected over interfaces such as
+          PS/2 or I²C are unaffected.
+
+          Configure allow rules for the USB devices you need in
+          {option}`services.usbguard.rules` before enabling the service.
+        '';
+      };
 
       package = lib.mkPackageOption pkgs "usbguard" { };
 
@@ -173,6 +187,10 @@ in
         ];
         description = ''
           A list of usernames that the daemon will accept IPC connections from.
+
+          By default, only `root` is listed. Add a username to this list to allow
+          that user to run `usbguard allow-device` without `sudo`. To grant access
+          by group membership, use {option}`services.usbguard.IPCAllowedGroups`.
         '';
       };
 
@@ -183,6 +201,10 @@ in
         description = ''
           A list of groupnames that the daemon will accept IPC connections
           from.
+
+          This list is empty by default. Add a group to allow its members to run
+          `usbguard allow-device` without `sudo`. To grant access to an individual
+          user, use {option}`services.usbguard.IPCAllowedUsers`.
         '';
       };
 
@@ -194,7 +216,21 @@ in
         '';
       };
 
-      dbus.enable = lib.mkEnableOption "USBGuard dbus daemon";
+      dbus.enable = lib.mkEnableOption "USBGuard dbus daemon" // {
+        description = ''
+          Whether to enable USBGuard D-Bus daemon.
+
+          This exposes USBGuard on the system D-Bus so programs such as
+          desktop components can list USB devices and request changes to
+          their authorization. A Polkit rule authorizes these D-Bus actions
+          for callers in active local sessions who belong
+          to a group listed in {option}`services.usbguard.IPCAllowedGroups`.
+
+          Desktop integrations can also change the running USBGuard policy.
+          For example, GNOME Settings Daemon can append a temporary rule
+          that allows devices that match no earlier rule.
+        '';
+      };
     };
   };
 
