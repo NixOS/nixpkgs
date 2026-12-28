@@ -30458,6 +30458,11 @@
     githubId = 678511;
     name = "Thomas Mader";
   };
+  thomasmurph = {
+    github = "thomasmurph";
+    githubId = 139811069;
+    name = "Thomas Murphy";
+  };
   thornoar = {
     email = "r.a.maksimovich@gmail.com";
     github = "thornoar";
