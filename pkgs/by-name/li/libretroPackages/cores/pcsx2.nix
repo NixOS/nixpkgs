@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   mkLibretroCore,
 }:
@@ -18,14 +19,18 @@ mkLibretroCore (finalAttrs: {
 
   makeFlags = [
     "GIT_VERSION=${builtins.substring 0 7 finalAttrs.src.rev}"
-    # Upstream uses `uname -p`, which prints "unknown" in our builds
-    "IS_X86=1"
-  ];
+  ]
+  # Upstream uses `uname -p`, which prints "unknown" in our builds
+  ++ lib.optional stdenv.hostPlatform.isx86_64 "IS_X86=1";
 
   meta = {
     description = "Port of PCSX2 to libretro (ParaLLEl PS2)";
     homepage = "https://github.com/libretro/parallel-ps2";
     license = lib.licenses.gpl3Plus;
-    platforms = lib.platforms.x86;
+    platforms = [
+      "aarch64-darwin"
+      "aarch64-linux"
+      "x86_64-linux"
+    ];
   };
 })
