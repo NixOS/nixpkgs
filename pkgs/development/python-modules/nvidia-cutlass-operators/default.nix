@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   cudaPackages,
   writeShellApplication,
@@ -11,6 +12,7 @@
   apache-tvm-ffi,
   networkx,
   nvidia-cutlass-dsl,
+  pyyaml,
 
   # optional-dependencies
   nvidia-matmul-heuristics,
@@ -18,6 +20,7 @@
   torch-c-dlpack-ext,
 
   # tests
+  cuda-bindings,
   pytestCheckHook,
 }:
 
@@ -46,24 +49,37 @@ let
     # test/unit/test_heuristics_nvmatmul.py: queries the CUDA device
     "TestEndToEndRank"
   ];
+
+  # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
+  # RuntimeError: Failed to initialize cpuinfo!
+  aarch64CpuinfoTestPaths =
+    lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
+      [
+        "test/unit/test_blockscaled_efc_operator_metadata.py::test_blockscaled_efc_rejects[f16_operands]"
+        "test/unit/test_efc_operator_metadata.py::test_sm107_efc_requires_fp8_operands[f16]"
+        "test/unit/test_metadata.py::TestIndexPtrGroupedGemmOperandsMetadata::test_rejects_per_group_scale_epilogue_dtype[global_scale_a]"
+        "test/unit/test_metadata.py::TestIndexPtrGroupedGemmOperandsMetadata::test_rejects_per_group_scale_epilogue_dtype[global_scale_b]"
+        "test/unit/test_profiler.py::TestArgumentOrientedProfiler::test_operand_seed_is_independent_of_invocation_and_sweep[gemm]"
+        "test/unit/test_profiler.py::TestArgumentOrientedProfiler::test_operand_seed_is_independent_of_invocation_and_sweep[grouped_gemm]"
+      ];
 in
 buildPythonPackage (finalAttrs: {
   pname = "nvidia-cutlass-operators";
   # `__version__` of cutlass.operators, which is versioned independently of CUTLASS. A cudaPackages.cutlass update that
   # changes `__version__` breaks this package (pythonMetadataCheckHook) until passthru.updateScript is run, so run it in
   # the same change.
-  version = "0.3.0";
+  version = "0.4.1";
   pyproject = true;
 
   # cudaPackages.cutlass's source, so that Nixpkgs has one CUTLASS
   inherit (cudaPackages.cutlass) src;
 
-  # Both are open upstream PRs, so they are vendored: each is the `git format-patch -1` of its PR's commit. Drop them
-  # once a CUTLASS release includes them.
+  # These are unmerged upstream PRs, so they are vendored. Drop them once a CUTLASS release includes them.
   patches = [
     # Import torch only where the blockscaled GEMM kernels need it, so `import cutlass.operators` works without the torch
-    # extra
-    # https://github.com/NVIDIA/cutlass/pull/3768 (open, a draft), commit 795b006d4afb17228d837a984a3921e3a8b225e6
+    # extra. The PR was closed without merging; the patch is rebased onto v4.9.1 and extended to
+    # new provider modules from commit 795b006d4afb17228d837a984a3921e3a8b225e6.
+    # https://github.com/NVIDIA/cutlass/pull/3768
     ./import-torch-only-where-needed.patch
     # pytest 9 moved running_on_ci from _pytest.assertion.util to _pytest.compat (test/utils, used by passthru.gpuCheck)
     # https://github.com/NVIDIA/cutlass/pull/3744 (open), commit 0da587a179827cec76a44a51e01fa37b5aa526d2
@@ -79,6 +95,7 @@ buildPythonPackage (finalAttrs: {
     apache-tvm-ffi
     networkx
     nvidia-cutlass-dsl
+    pyyaml
   ];
 
   # The jax extra is left out: jax is a large dependency for an alternative frontend.
@@ -92,6 +109,7 @@ buildPythonPackage (finalAttrs: {
 
   # The tests exercise both extras.
   nativeCheckInputs = [
+    cuda-bindings
     pytestCheckHook
   ]
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
@@ -101,7 +119,7 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "cutlass.operators" ];
 
   enabledTestPaths = [ "test/unit" ];
-  disabledTestPaths = jaxTestPaths;
+  disabledTestPaths = jaxTestPaths ++ aarch64CpuinfoTestPaths;
   disabledTests = gpuTests;
 
   passthru = {
@@ -159,13 +177,16 @@ buildPythonPackage (finalAttrs: {
         "test/unit"
         "test/integration"
       ];
-      disabledTestPaths = jaxTestPaths ++ [
-        # Executes the example notebooks with Jupyter
-        "test/integration/test_notebooks.py"
+      disabledTestPaths =
+        jaxTestPaths
+        ++ aarch64CpuinfoTestPaths
+        ++ [
+          # Executes the example notebooks with Jupyter
+          "test/integration/test_notebooks.py"
 
-        # Asserts host-side launch overhead stays under wall-clock thresholds
-        "test/integration/test_overhead.py"
-      ];
+          # Asserts host-side launch overhead stays under wall-clock thresholds
+          "test/integration/test_overhead.py"
+        ];
       disabledTests = [ ];
     });
   };
