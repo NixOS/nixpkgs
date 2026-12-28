@@ -5350,12 +5350,12 @@ final: prev: {
 
   diffbandit-nvim = buildVimPlugin {
     pname = "diffbandit.nvim";
-    version = "0.5.0";
+    version = "0.6.0";
     src = fetchFromGitHub {
       owner = "CoreyKaylor";
       repo = "diffbandit.nvim";
-      tag = "v0.5.0";
-      hash = "sha256-n8tUn0i2jyTj6SHSaBumeYpRWZXWj8q0qHogRStQCwo=";
+      tag = "v0.6.0";
+      hash = "sha256-WrQUyJhFzZdVYklxzFTJ/FXUwfskawBQMDpF8ncAm9U=";
     };
     meta.homepage = "https://github.com/CoreyKaylor/diffbandit.nvim/";
     meta.license = getLicenseFromSpdxId "Apache-2.0";
