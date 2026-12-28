@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "arping";
-  version = "2.29";
+  version = "2.30";
 
   src = fetchFromGitHub {
     owner = "ThomasHabets";
     repo = "arping";
     tag = "arping-${finalAttrs.version}";
-    hash = "sha256-ClbSrV+TjdkvJ2KfchDkjG8c3KotqNkGnoRBy33Bx1o=";
+    hash = "sha256-oJhgwUW9CH0AZFB4Q5ioUZu8ann0ElZk9M8Ysz/BdRU=";
   };
 
   nativeBuildInputs = [
