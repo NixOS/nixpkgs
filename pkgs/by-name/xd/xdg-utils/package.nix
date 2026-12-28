@@ -95,6 +95,8 @@ stdenv.mkDerivation (finalAttrs: {
   # explicitly provide a runtime shell so patchShebangs is consistent across build platforms
   buildInputs = [ bash ];
 
+  strictDeps = true;
+
   preFixup = lib.concatStringsSep "\n" (
     map (resholve.phraseSolution "xdg-utils-resholved") finalAttrs.passthru.solutions
   );
