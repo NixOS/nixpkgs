@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "git-credential-oauth";
-  version = "0.18.0";
+  version = "0.19.0";
 
   src = fetchFromGitHub {
     owner = "hickford";
     repo = "git-credential-oauth";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-A9LXnjBp8no9zk59wQpEH6LJS7aKUXNCl9jceI3xsNU=";
+    hash = "sha256-t4M9QCE6wOG2WaynoZptDIXTaI5JI0Cl61BUp9C3Pw0=";
   };
 
   nativeBuildInputs = [ installShellFiles ];
