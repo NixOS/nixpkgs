@@ -31779,10 +31779,10 @@ with self;
 
   StatisticsCaseResampling = buildPerlPackage {
     pname = "Statistics-CaseResampling";
-    version = "0.17";
+    version = "1.11";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SM/SMUELLER/Statistics-CaseResampling-0.17.tar.gz";
-      hash = "sha256-buZtDu2BiC7E+kj//hY6BP2YxNVqwejNwUqfg70YObw=";
+      url = "mirror://cpan/authors/id/S/SM/SMUELLER/Statistics-CaseResampling-1.11.tar.gz";
+      hash = "sha256-YK07Y40eIgbWHsruvqRothW59iu0CnX2v67nQz7h/OY=";
     };
     meta = {
       description = "Efficient resampling and calculation of medians with confidence intervals";
