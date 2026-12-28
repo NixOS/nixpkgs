@@ -198,5 +198,6 @@ buildPythonPackage (finalAttrs: {
       malik
       sarahec
     ];
+    mainProgram = "datalad";
   };
 })
