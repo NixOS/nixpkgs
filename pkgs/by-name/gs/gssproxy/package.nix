@@ -12,13 +12,13 @@
   libxml2,
   libxslt,
   docbook-xsl-nons,
-  docbook_xml_dtd_44,
+  docbook_xml_dtd_45,
   versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gssproxy";
-  version = "0.9.2";
+  version = "0.9.3";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -26,13 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "gssapi";
     repo = "gssproxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RcT1ge/XxhTaT9hrvcHElAEAbvOtjqep3kdEw5e7WZY=";
+    hash = "sha256-QPJu2ArPoiZCinYhyUcD/6/Mi4guedx5daFSFykuDoA=";
   };
 
   nativeBuildInputs = [
     autoreconfHook
     docbook-xsl-nons
-    docbook_xml_dtd_44
+    docbook_xml_dtd_45
     libxml2
     libxslt
     pkg-config
@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   makeFlags = [
-    "SGML_CATALOG_FILES=${docbook-xsl-nons}/xml/xsl/docbook/catalog.xml ${docbook_xml_dtd_44}/xml/dtd/docbook/catalog.xml"
+    "SGML_CATALOG_FILES=${docbook-xsl-nons}/xml/xsl/docbook/catalog.xml ${docbook_xml_dtd_45}/xml/dtd/docbook/catalog.xml"
     "VERTO_CFLAGS=${libverto}/include"
     "VERTO_LIBS=${libverto}/lib/libverto.so"
   ];
