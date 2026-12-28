@@ -6,6 +6,8 @@
 }:
 let
   cfg = config.services.beszel.hub;
+  dataDir = toString cfg.dataDir;
+  useStateDirectory = dirOf dataDir == "/var/lib";
 in
 {
   meta.maintainers = with lib.maintainers; [
@@ -60,6 +62,20 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    users.users.beszel-hub = lib.mkIf (!useStateDirectory) {
+      isSystemUser = true;
+      group = "beszel-hub";
+    };
+    users.groups.beszel-hub = lib.mkIf (!useStateDirectory) { };
+
+    systemd.tmpfiles.settings.beszel-hub = lib.mkIf (!useStateDirectory) {
+      ${dataDir}.d = {
+        mode = ":0700";
+        user = ":beszel-hub";
+        group = ":beszel-hub";
+      };
+    };
+
     systemd.services.beszel-hub = {
       description = "Beszel Server Monitoring Web App";
 
@@ -78,12 +94,12 @@ in
         '';
 
         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-        WorkingDirectory = cfg.dataDir;
-        StateDirectory = baseNameOf cfg.dataDir;
-        RuntimeDirectory = baseNameOf cfg.dataDir;
-        ReadWritePaths = cfg.dataDir;
+        WorkingDirectory = dataDir;
+        StateDirectory = lib.mkIf useStateDirectory (baseNameOf dataDir);
+        RuntimeDirectory = if useStateDirectory then baseNameOf dataDir else "beszel-hub";
+        ReadWritePaths = dataDir;
 
-        DynamicUser = true;
+        DynamicUser = useStateDirectory;
         User = "beszel-hub";
         LockPersonality = true;
         NoNewPrivileges = true;
