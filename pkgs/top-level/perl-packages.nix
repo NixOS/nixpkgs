@@ -39802,15 +39802,12 @@ with self;
 
   YAMLPP = buildPerlPackage {
     pname = "YAML-PP";
-    version = "0.38.0";
+    version = "0.43.0";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/T/TI/TINITA/YAML-PP-v0.38.0.tar.gz";
-      hash = "sha256-qBlGXFL2o0EEmjlCdCwI4E8olLKmZILkOn9AfOELTqA=";
+      url = "mirror://cpan/authors/id/T/TI/TINITA/YAML-PP-v0.43.0.tar.gz";
+      hash = "sha256-9KKm0isyox5BjevL0EuEO6CZf53qD8wflrCLLy68suc=";
     };
-    buildInputs = [
-      TestDeep
-      TestWarn
-    ];
+    buildInputs = [ TestWarnings ];
     meta = {
       description = "YAML 1.2 Processor";
       license = with lib.licenses; [
