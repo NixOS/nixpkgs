@@ -21964,12 +21964,15 @@ with self;
 
   MIMELite = buildPerlPackage {
     pname = "MIME-Lite";
-    version = "3.033";
+    version = "3.039";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/MIME-Lite-3.033.tar.gz";
-      hash = "sha256-eKJ58dLiQlUcNH75ehP8Z1dmYCy4TCqAxWlAD082i6s=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/MIME-Lite-3.039.tar.gz";
+      hash = "sha256-jsIWU+ivCcJDJTWrS7AvP/4eRr90UQPhte5TD+JDtd0=";
     };
-    propagatedBuildInputs = [ EmailDateFormat ];
+    propagatedBuildInputs = [
+      CryptSysRandom
+      EmailDateFormat
+    ];
     meta = {
       description = "Low-calorie MIME generator (DEPRECATED)";
       license = with lib.licenses; [
