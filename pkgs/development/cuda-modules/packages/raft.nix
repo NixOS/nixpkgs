@@ -6,10 +6,8 @@
   cuda_cudart,
   cuda_nvcc,
   cuda_profiler_api,
-  cudaAtLeast,
   cudaMajorMinorVersion,
   cudaNamePrefix,
-  cudaOlder,
   fetchFromGitHub,
   fetchpatch,
   flags,
@@ -28,7 +26,7 @@
 backendStdenv.mkDerivation (finalAttrs: {
   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
   pname = "raft";
-  version = "26.08.00";
+  version = if cudaMajorMinorVersion == "13.5" then "26.10.00" else "26.08.00";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -37,7 +35,10 @@ backendStdenv.mkDerivation (finalAttrs: {
     owner = "NVIDIA";
     repo = "raft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ugDqK4ZyfCU1eRkg6FJ/a4Yx/KI93xHyv0M3uOEuBbY=";
+    hash = lib.getAttr finalAttrs.version {
+      "26.10.00" = "sha256-61bHzgkuZGBYOC7wdQGRUiMouPVYCAA10YISqsOsEWE=";
+      "26.08.00" = "sha256-ugDqK4ZyfCU1eRkg6FJ/a4Yx/KI93xHyv0M3uOEuBbY=";
+    };
   };
 
   patches = [
@@ -121,9 +122,11 @@ backendStdenv.mkDerivation (finalAttrs: {
     };
     platformAssertions = [
       {
-        # rapids-cmake 26.08 finds CCCL with `EXACT`, so the CCCL 3.5.0 shipped with CUDA 13.5 is rejected.
-        message = "RAPIDS 26.08 requires CCCL 3.4.3, shipped with CUDA 13.4 (found ${cudaMajorMinorVersion})";
-        assertion = cudaAtLeast "13.4" && cudaOlder "13.5";
+        message = "RAPIDS requires CUDA 13.4 (CCCL 3.4.3) or 13.5 (CCCL 3.5.0) (found ${cudaMajorMinorVersion})";
+        assertion = lib.elem cudaMajorMinorVersion [
+          "13.4"
+          "13.5"
+        ];
       }
       # https://docs.rapids.ai/install#system-req
       {
