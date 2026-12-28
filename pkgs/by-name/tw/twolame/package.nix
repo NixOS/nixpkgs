@@ -5,9 +5,10 @@
   autoreconfHook,
   pkg-config,
   libsndfile,
+  testers,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
 
   pname = "twolame";
   version = "2017-09-27";
@@ -31,6 +32,11 @@ stdenv.mkDerivation {
 
   doCheck = false; # fails with "../build-scripts/test-driver: line 107: -Mstrict: command not found"
 
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+    version = "0.4.0";
+  };
+
   __structuredAttrs = true;
 
   meta = {
@@ -45,5 +51,6 @@ stdenv.mkDerivation {
     license = lib.licenses.lgpl2Plus;
     platforms = with lib.platforms; unix;
     maintainers = [ ];
+    pkgConfigModules = [ "twolame" ];
   };
-}
+})
