@@ -121,7 +121,7 @@ in
             DynamicUser = true;
             User = "solanum";
             StateDirectory = "solanum";
-            StateDiectoryMode = "0750";
+            StateDirectoryMode = "0750";
             RuntimeDirectory = "solanum";
             RuntimeDirectoryMode = "0700";
             UMask = "0027";
