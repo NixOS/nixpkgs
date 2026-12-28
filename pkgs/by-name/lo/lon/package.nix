@@ -11,6 +11,7 @@
   nix,
   nix-update-script,
   versionCheckHook,
+  installShellFiles,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     makeBinaryWrapper
+    installShellFiles
     pkg-config
   ];
 
@@ -42,6 +44,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
         gitMinimal
       ]
     }
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd lon \
+      --bash <(COMPLETE=bash $out/bin/lon) \
+      --fish <(COMPLETE=fish $out/bin/lon) \
+      --zsh <(COMPLETE=zsh $out/bin/lon)
   '';
 
   nativeCheckInputs = [
