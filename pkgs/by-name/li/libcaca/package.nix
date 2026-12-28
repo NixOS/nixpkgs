@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "cacalabs";
     repo = "libcaca";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-N0Lfi0d4kjxirEbIjdeearYWvStkKMyV6lgeyNKXcVw=";
   };
 
@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   configureFlags = [
-    (if x11Support then "--enable-x11" else "--disable-x11")
+    (lib.enableFeature x11Support "x11")
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Suppresses a build failure building Cocoa support due to accessing private ivar `_running`,
