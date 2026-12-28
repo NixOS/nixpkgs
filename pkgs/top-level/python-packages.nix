@@ -12680,7 +12680,9 @@ self: super: with self; {
     callPackage ../development/python-modules/nvidia-cutlass-dsl-libs-base
       { };
 
-  nvidia-cutlass-operators = callPackage ../development/python-modules/nvidia-cutlass-operators { };
+  nvidia-cutlass-operators = callPackage ../development/python-modules/nvidia-cutlass-operators {
+    nvidia-matmul-heuristics = self.nvidia-matmul-heuristics.override { withLegacyVersion = true; };
+  };
 
   nvidia-dali = callPackage ../development/python-modules/nvidia-dali { };
 

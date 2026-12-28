@@ -10,20 +10,33 @@
 
   # tests
   pytestCheckHook,
+
+  withLegacyVersion ? false,
 }:
 
 let
-  version = "0.1.0.27";
+  version = if withLegacyVersion then "0.1.0.27" else "0.2.1.3";
+  hashes =
+    if withLegacyVersion then
+      {
+        x86_64-linux = "sha256-QQeuVDCNkmKmsUwwmCxFxyC5xfQZa/k9rGT2c57Y+Nk=";
+        aarch64-linux = "sha256-R1zRdKrVz1tYKMyJSwf6lq169caBomMcB36/SCyS5K0=";
+      }
+    else
+      {
+        x86_64-linux = "sha256-dC7ClJ3FqhNZiR4qPp0WnjRWpjQIQ3f1zxVDAdWAtqU=";
+        aarch64-linux = "sha256-PPCsM6XyVy9ubw6kll8sDE0C/S1yCwg1C4FaDbrdjH4=";
+      };
 
   # One wheel per system, exposed as passthru.srcs so the update script refreshes every hash.
   srcs =
     lib.mapAttrs
       (
-        _:
-        { platform, hash }:
+        system: platform:
         fetchPypi {
           pname = "nvidia_matmul_heuristics";
-          inherit version platform hash;
+          inherit version platform;
+          hash = hashes.${system};
           format = "wheel";
           python = "py3";
           dist = "py3";
@@ -31,14 +44,8 @@ let
         }
       )
       {
-        x86_64-linux = {
-          platform = "manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64";
-          hash = "sha256-QQeuVDCNkmKmsUwwmCxFxyC5xfQZa/k9rGT2c57Y+Nk=";
-        };
-        aarch64-linux = {
-          platform = "manylinux_2_28_aarch64";
-          hash = "sha256-R1zRdKrVz1tYKMyJSwf6lq169caBomMcB36/SCyS5K0=";
-        };
+        x86_64-linux = "manylinux_2_17_x86_64.manylinux2014_x86_64.manylinux_2_28_x86_64";
+        aarch64-linux = "manylinux_2_28_aarch64";
       };
 in
 buildPythonPackage {
