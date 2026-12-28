@@ -377,6 +377,8 @@ stdenv.mkDerivation (finalAttrs: {
     ];
   };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://www.freedesktop.org/wiki/Software/xdg-utils/";
     downloadPage = "https://gitlab.freedesktop.org/xdg/xdg-utils";
