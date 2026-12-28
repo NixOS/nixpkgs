@@ -12,13 +12,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "alibabacloud-rds20140815";
-  version = "16.4.3";
+  version = "16.4.4";
   pyproject = true;
 
   src = fetchPypi {
     pname = "alibabacloud_rds20140815";
     inherit (finalAttrs) version;
-    hash = "sha256-c9gKj79dCLiSFBiX7hqngDzdVknQNJoUFx6Y8KRSVeA=";
+    hash = "sha256-uoqLkiDeqIfT8i26KZ35pHGCDHCBM0kVmyTOfQj8Pjw=";
   };
 
   build-system = [ setuptools ];
