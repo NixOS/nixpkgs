@@ -3737,12 +3737,12 @@ final: prev: {
 
   coerce-nvim = buildVimPlugin {
     pname = "coerce.nvim";
-    version = "6.0.1";
+    version = "7.1.0";
     src = fetchFromGitHub {
       owner = "gregorias";
       repo = "coerce.nvim";
-      tag = "v6.0.1";
-      hash = "sha256-KzCvXu6H745Xll2KbrX1uvSo/PdDawJvqOAkPSy4RG8=";
+      tag = "v7.1.0";
+      hash = "sha256-Co2eJr3wrY6EWFhTbHcjUH98xeb+uCUFGQR1YSK60yM=";
     };
     meta.homepage = "https://github.com/gregorias/coerce.nvim/";
     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
