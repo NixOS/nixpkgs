@@ -30428,6 +30428,12 @@
     githubId = 42005990;
     name = "Ali Mohammadzadeh";
   };
+  thomas-zahner = {
+    email = "thomas.zahner@protonmail.ch";
+    github = "thomas-zahner";
+    githubId = 26435820;
+    name = "Thomas Zahner";
+  };
   thomasdesr = {
     email = "git@hive.pw";
     github = "thomasdesr";
