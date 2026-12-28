@@ -22,7 +22,7 @@ in
   };
 
   config = {
-    services.waagent.enable = true;
+    services.walinuxagent.enable = true;
 
     # Enable cloud-init by default for waagent.
     # Otherwise waagent would try manage networking using ifupdown,

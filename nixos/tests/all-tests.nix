@@ -2046,8 +2046,8 @@ in
   vscodium = import ./vscodium.nix { inherit runTest; };
   vsftpd = runTest ./vsftpd.nix;
   w3m = runTest ./w3m.nix;
-  waagent = runTest ./waagent.nix;
   wakapi = runTest ./wakapi.nix;
+  walinuxagent = runTest ./walinuxagent.nix;
   wanderer = runTest ./wanderer.nix;
   warpgate = runTest ./warpgate.nix;
   warzone2100 = runTest ./warzone2100.nix;

@@ -3,14 +3,14 @@ let
   confPath = "/etc/waagent.conf";
 in
 {
-  name = "waagent";
+  name = "walinuxagent";
 
   meta = {
     maintainers = with lib.maintainers; [ codgician ];
   };
 
   nodes.machine = {
-    services.waagent = {
+    services.walinuxagent = {
       enable = true;
       settings = {
         Provisioning = {

@@ -78,7 +78,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
   dontWrapPythonPrograms = false;
 
   passthru.tests = {
-    inherit (nixosTests) waagent;
+    inherit (nixosTests) walinuxagent;
   };
 
   meta = {
