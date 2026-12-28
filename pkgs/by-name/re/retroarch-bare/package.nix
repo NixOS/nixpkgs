@@ -6,20 +6,16 @@
   dbus,
   fetchFromGitHub,
   ffmpeg_7,
-  flac,
   freetype,
   gamemode,
-  gitUpdater,
   libdrm,
   libGL,
-  libGLU,
   libpulseaudio,
   libv4l,
   libx11,
   libxdmcp,
   libxext,
   libxkbcommon,
-  libxml2,
   libxxf86vm,
   makeBinaryWrapper,
   mbedtls,
@@ -31,13 +27,12 @@
   python3,
   qt6,
   SDL2,
-  spirv-tools,
   udev,
+  unstableGitUpdater,
   vulkan-loader,
   wayland,
   wayland-scanner,
   wrapGAppsHook3,
-  zlib,
   # wrapper deps
   libretro,
   libretro-core-info,
@@ -59,13 +54,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "retroarch-bare";
-  version = "1.22.2";
+  version = "1.22.2-unstable-2026-12-28";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "RetroArch";
-    hash = "sha256-+3jgoh6OVbPzW5/nCvpB1CRgkMTBxLkYMm6UV16/cfU=";
-    rev = "v${finalAttrs.version}";
+    hash = "sha256-z3TQMLK0q+SAMMSV5nrFlf1yv8INOoq6+LINoksNpwk=";
+    rev = "a72a6593f26797a26a8e8c157d4a72d845364719";
   };
 
   nativeBuildInputs = [
@@ -78,17 +73,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     ffmpeg_7
-    flac
     freetype
     libGL
-    libGLU
-    libxml2
     mbedtls
     python3
     qt6.qtbase
     SDL2
-    spirv-tools
-    zlib
   ]
   ++ lib.optional enableNvidiaCgToolkit nvidia_cg_toolkit
   ++ lib.optional withVulkan vulkan-loader
@@ -116,11 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--disable-update_cores"
-    "--disable-builtinmbedtls"
-    "--enable-systemmbedtls"
-    "--disable-builtinzlib"
-    # https://github.com/libretro/RetroArch/issues/18370
-    # "--disable-builtinflac"
+    "--enable-mbedtls"
     "--disable-update_assets"
     "--disable-update_core_info"
   ]
@@ -154,8 +140,10 @@ stdenv.mkDerivation (finalAttrs: {
       inherit (nixosTests) retroarch;
       wrapper = nixosTests.retroarch-wrapper;
     };
-    updateScript = gitUpdater {
-      rev-prefix = "v";
+    updateScript = unstableGitUpdater {
+      # The last release is too many commits ago for a shallow clone
+      shallowClone = false;
+      tagPrefix = "v";
     };
     wrapper =
       {
@@ -186,7 +174,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Multi-platform emulator frontend for libretro cores";
     license = lib.licenses.gpl3Plus;
     platforms = lib.platforms.unix;
-    changelog = "https://github.com/libretro/RetroArch/blob/v${finalAttrs.version}/CHANGES.md";
+    changelog = "https://github.com/libretro/RetroArch/blob/${finalAttrs.src.rev}/CHANGES.md";
     maintainers = with lib.maintainers; [
       kolbycrouch
     ];

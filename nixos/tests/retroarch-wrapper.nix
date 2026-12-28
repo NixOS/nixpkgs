@@ -16,7 +16,7 @@ let
       video_vsync = "false";
       pause_nonactive = "false";
       input_close_content = "q";
-      quit_press_twice = "false";
+      confirm_close = "false";
       core_info_cache_enable = "false";
       config_save_on_exit = "true";
     };
@@ -52,7 +52,8 @@ in
     machine.wait_until_succeeds("grep -q 'SET_SUPPORT_NO_GAME: yes' /tmp/retroarch.log")
     # Allow RetroArch's startup input-release gate to clear.
     machine.sleep(duration=timedelta(seconds=1))
-    machine.send_key("q")
+    # RetroArch misses the short key press of send_key
+    machine.send_monitor_command("sendkey q 500")
     machine.wait_until_succeeds(
         "grep -q 'starting dummy core' /tmp/retroarch.log", timeout=timedelta(seconds=30)
     )
