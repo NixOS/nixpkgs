@@ -1,8 +1,8 @@
 {
   pname,
   version,
+  hash,
   extraDesc ? "",
-  src,
   extraPatches ? [ ],
   extraNativeBuildInputs ? [ ],
   extraConfigureFlags ? [ ],
@@ -58,7 +58,12 @@ assert withAudit -> stdenv.hostPlatform.isLinux;
 assert withFIDO -> withSecurityKey;
 
 stdenv.mkDerivation (finalAttrs: {
-  inherit pname version src;
+  inherit pname version;
+
+  src = fetchurl {
+    url = "mirror://openbsd/OpenSSH/portable/openssh-${finalAttrs.version}.tar.gz";
+    inherit hash;
+  };
 
   outputs = [
     "out"
@@ -75,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
     ./dont_create_privsep_path.patch
   ]
-  ++ lib.optionals (lib.versions.majorMinor version == "10.6") [
+  ++ lib.optionals (lib.versions.majorMinor finalAttrs.version == "10.6") [
     # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
     (fetchpatch {
       name = "openssh-auth-passwd-include-stdlib.patch";
@@ -165,7 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-libutil"
   ++ lib.optional (!linkOpenssl) "--without-openssl"
   ++ lib.optional withLdns (
-    if lib.versionAtLeast version "10.7" then "--with-experimental-ldns" else "--with-ldns"
+    if lib.versionAtLeast finalAttrs.version "10.7" then "--with-experimental-ldns" else "--with-ldns"
   )
   ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
   ++ lib.optional withLinuxMemlock "--with-linux-memlock-onfault"
