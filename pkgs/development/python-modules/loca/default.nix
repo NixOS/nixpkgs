@@ -17,6 +17,13 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-D/FkukYDAqwwa412lFKVoDb9f+BO/yzDtwE1PniN0tA=";
   };
 
+  # platform.java_ver was removed in Python 3.15 and only matters on Jython
+  postPatch = ''
+    substituteInPlace loca/__init__.py \
+      --replace-fail "import java_ver, system" "import system" \
+      --replace-fail "java_ver(osinfo=(system(), ''', '''))[-1][0]" "system()"
+  '';
+
   build-system = [ flit-core_3 ];
 
   doCheck = false; # all checks are static analyses
