@@ -29,6 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "hipblas";
   version = "10.0";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   outputs = [
     "out"
   ]
@@ -60,21 +63,22 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    cmake
-    rocm-cmake
     clr
+    cmake
     gfortran
     pkg-config
+    python3
   ];
 
   propagatedBuildInputs = [ hipblas-common ];
 
   buildInputs = [
+    clr
     rocblas
     rocprim
     rocsparse
     rocsolver
-    python3
+    rocm-cmake
     openmp
   ]
   ++ lib.optionals buildTests [
