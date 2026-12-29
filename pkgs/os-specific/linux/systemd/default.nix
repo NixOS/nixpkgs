@@ -866,8 +866,6 @@ stdenv.mkDerivation (finalAttrs: {
           initrd-network-openvpn
           systemd-initrd-vlan
           systemd-journal
-          systemd-journal-gateway
-          systemd-journal-upload
           # systemd-machinectl # broken on master
           systemd-networkd
           systemd-networkd-bridge
