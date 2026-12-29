@@ -3,6 +3,7 @@
   lib,
   python3,
   fetchzip,
+  testers,
   versionCheckHook,
   valgrind,
   valgrindSupport ?
@@ -22,7 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-QB8yd+Ul20HhUjGG/ou4lX67wUajjxqIZBbBKMTWMTU=";
   };
 
-  patches = [ ./environment-variable-tools.patch ];
+  patches = [
+    ./environment-variable-tools.patch
+    ./fulltest-main-guard.patch
+    ./fulltest-no-valgrind.patch
+  ];
 
   postPatch = ''
     patchShebangs configure
@@ -84,7 +89,24 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstallCheck
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru = {
+    updateScript = ./update.sh;
+    tests = {
+      # Requires BMI2 on x86_64 hosts (upstream fails with "CPU does not support implementation" otherwise).
+      fulltest = testers.runCommand {
+        name = "lib1305-fulltest";
+        nativeBuildInputs = [
+          finalAttrs.finalPackage
+          python3
+        ]
+        ++ lib.optionals valgrindSupport [ valgrind ];
+        script = ''
+          THREADS=$NIX_BUILD_CORES python3 ${lib.getExe' finalAttrs.finalPackage "lib1305-fulltest"}
+          touch "$out"
+        '';
+      };
+    };
+  };
 
   meta = {
     homepage = "https://lib1305.cr.yp.to";
