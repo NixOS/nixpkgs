@@ -21,6 +21,8 @@ let
   };
 in
 stdenv.mkDerivation (finalAttrs: {
+  strictDeps = true;
+  __structuredAttrs = true;
   pname = "lyrics-term";
   version = "4.0.0";
 
