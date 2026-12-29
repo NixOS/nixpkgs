@@ -3371,6 +3371,18 @@
   "building-an-android-application-with-ant": [
     "index.html#building-an-android-application-with-ant"
   ],
+  "sec-language-bash": [
+    "index.html#sec-language-bash"
+  ],
+  "sec-language-bash-writeShellApplication": [
+    "index.html#sec-language-bash-writeShellApplication"
+  ],
+  "sec-language-bash-writeShellScriptBin": [
+    "index.html#sec-language-bash-writeShellScriptBin"
+  ],
+  "sec-language-bash-wrapProgram": [
+    "index.html#sec-language-bash-wrapProgram"
+  ],
   "sec-beam": [
     "index.html#sec-beam"
   ],

@@ -122,6 +122,10 @@
               "file": "languages-frameworks/android.section.md"
             },
             {
+              "id": "bash",
+              "file": "languages-frameworks/bash.section.md"
+            },
+            {
               "id": "beam",
               "file": "languages-frameworks/beam.section.md"
             },
