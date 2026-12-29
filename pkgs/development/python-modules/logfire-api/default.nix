@@ -1,6 +1,6 @@
 {
   buildPythonPackage,
-  logfire,
+  logfire-sdk,
 
   # build system
   hatchling,
@@ -8,7 +8,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "logfire-api";
-  inherit (logfire) version src;
+  inherit (logfire-sdk) version src;
   pyproject = true;
 
   sourceRoot = "${finalAttrs.src.name}/logfire-api";
@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "logfire_api" ];
 
-  meta = logfire.meta // {
+  meta = logfire-sdk.meta // {
     description = "Shim for the Logfire SDK which does nothing unless Logfire is installed";
   };
 })
