@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchFromSourcehut,
   cmake,
-  cython_0,
+  cython,
   setuptools,
   alure2,
 }:
@@ -20,6 +20,9 @@ buildPythonPackage rec {
     hash = "sha256-kt0Wc3XRQrSug6k2gwH1WetUWWz8AmT+Nm+FTXwZFfw=";
   };
 
+  # Upstream is inactive since 2021 and only supports Cython 0.29
+  patches = [ ./cython-3.patch ];
+
   # Nix uses Release CMake configuration instead of what is assumed by palace.
   postPatch = ''
     substituteInPlace CMakeLists.txt \
@@ -29,7 +32,7 @@ buildPythonPackage rec {
 
   build-system = [
     cmake
-    cython_0
+    cython
     setuptools
   ];
 
