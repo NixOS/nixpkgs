@@ -7,11 +7,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libwapcaplet";
-  version = "0.4.3";
+  version = "0.4.4";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/libwapcaplet-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-myqh3W1mRfjpkrNpf9vYfwwOHaVyH6VO0ptITRMWDFw=";
+    hash = "sha256-2cs1hVBMMGMmUiaRe9PBfUnxMUjnCfI2gQvufxM0a2E=";
   };
 
   buildInputs = [ netsurf-buildsystem ];
