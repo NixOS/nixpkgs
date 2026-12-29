@@ -93,7 +93,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     install -Dm0644 resources/niri{-shutdown.target,.service} -t $out/lib/systemd/user
   ''
   + lib.optionalString withDinit ''
-    install -Dm0644 resources/dinit/niri{-shutdown,} -t $out/lib/dinit.d/user
+    install -Dm0644 resources/dinit/niri{,.target} -t $out/lib/dinit.d/user
   ''
   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd $pname \
