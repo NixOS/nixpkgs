@@ -165,6 +165,8 @@ stdenv.mkDerivation (finalAttrs: {
     cudaPackages.cuda_cudart
   ];
 
+  strictDeps = true;
+
   # OpenVINO's shared libraries dlopen Level Zero; preserve its lookup path.
   appendRunpaths = lib.optionals stdenv.hostPlatform.isLinux [ "${getLib level-zero}/lib" ];
 
