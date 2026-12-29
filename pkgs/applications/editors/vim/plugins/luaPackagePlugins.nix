@@ -26,6 +26,7 @@ let
     "lze"
     "lzextras"
     "lzn-auto-require"
+    "markdown-plus-nvim"
     "mega-cmdparse"
     "mega-logging"
     "middleclass"

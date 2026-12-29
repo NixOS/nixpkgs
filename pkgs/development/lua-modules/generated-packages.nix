@@ -4753,6 +4753,49 @@ final: prev: {
     }
   ) { };
 
+  markdown-plus-nvim = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaOlder,
+    }:
+    buildLuarocksPackage {
+      pname = "markdown-plus.nvim";
+      version = "2.3.0-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/markdown-plus.nvim-2.3.0-1.rockspec";
+          sha256 = "0fj97kkm0vvdmsma5sbb6x5adnky40cn7sky3hkxldzr69jy2m26";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/YousefHadder/markdown-plus.nvim/archive/v2.3.0.zip";
+        sha256 = "1b3badyj4kikv3j8ivvvn9bfq63fqclrq80259rykjkcs70nhnq0";
+      };
+
+      disabled = luaOlder "5.1";
+
+      meta = {
+        homepage = "https://github.com/YousefHadder/markdown-plus.nvim";
+        license = lib.licenses.mit;
+        description = "Modern Markdown editing for Neovim";
+        longDescription = ''
+          A comprehensive Neovim plugin that provides modern markdown editing
+          capabilities, implementing features found in popular editors like Typora,
+          Mark Text, and Obsidian.
+          Features:
+          - Smart list management with auto-continuation and renumbering
+          - Text formatting (bold, italic, strikethrough, inline code)
+          - Header navigation and promotion/demotion
+          - Table of contents generation with GitHub-compatible slugs
+          - Link management and reference-style conversion
+          - Full <Plug> mapping support for customization
+          - vim.g configuration support for Vimscript compatibility
+          - Works with any filetype, not just markdown'';
+      };
+    }
+  ) { };
+
   md5 = callPackage (
     {
       buildLuarocksPackage,
