@@ -80,6 +80,10 @@ buildPythonPackage (finalAttrs: {
 
   env.XDG_RUNTIME_DIR = "/tmp";
 
+  pythonRelaxBuildSystem = [
+    "setuptools_scm"
+  ];
+
   # Matplotlib tries to find Tcl/Tk by opening a Tk window and asking the
   # corresponding interpreter object for its library paths. This fails if
   # `$DISPLAY` is not set. The fallback option assumes that Tcl/Tk are both
@@ -92,9 +96,6 @@ buildPythonPackage (finalAttrs: {
         --replace-fail "/usr/bin/env python3" "/usr/bin/env pypy3"
     ''
     + ''
-      substituteInPlace pyproject.toml \
-        --replace-fail "setuptools_scm>=7,<10" setuptools_scm
-
       patchShebangs tools
     ''
     + lib.optionalString (stdenv.hostPlatform.isLinux && interactive) ''
