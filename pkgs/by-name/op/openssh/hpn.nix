@@ -1,13 +1,13 @@
 import ./generic.nix {
   pname = "openssh-with-hpn";
-  version = "10.6p2";
-  hash = "sha256-muRIcgkM8vBrPPn/FH5/FvMJZxNAdj7S+ZJIOYrinVs=";
+  version = "10.7p2";
+  hash = "sha256-FvkQB64LlzC6+qLV8uzwheA+gV0sQoPDJbS/uyDRJGA=";
   extraDesc = " with high performance networking patches";
 
   extraPatches =
     fetchpatch:
     let
-      urlBase = "https://raw.githubusercontent.com/freebsd/freebsd-ports/b8d0a9401efe21977c43c0f60cf534042a070f56/security/openssh-portable/files";
+      urlBase = "https://raw.githubusercontent.com/freebsd/freebsd-ports/d238b2ef69a0084534ebf3a33c4b96a489e87453/security/openssh-portable/files";
       noBlocklistdHpnGluePatch = "${urlBase}/extra-patch-no-blocklistd-hpn-glue";
       hpnPatch = "${urlBase}/extra-patch-hpn";
     in
@@ -27,7 +27,7 @@ import ./generic.nix {
         url = hpnPatch;
         stripLen = 1;
         excludes = [ "channels.c" ];
-        hash = "sha256-ZUDAELNCm71+/EzOwoGjvy6tt/HuIuum3DwfPL7ALsQ=";
+        hash = "sha256-8MLBG+RzYIDOcM6IL8yR8osYT/6U6szW5APH6DHmaac=";
       })
 
       (fetchpatch {
