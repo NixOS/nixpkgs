@@ -11,6 +11,7 @@
   ngspice,
   qucsator-rf,
   qt6Packages,
+  wrapGAppsHook3,
   kernels ? [
     ngspice
     qucsator-rf
@@ -52,7 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
     bison
     qt6Packages.wrapQtAppsHook
     cmake
+    wrapGAppsHook3 # required for FileChooser
   ];
+
   buildInputs =
     with qt6Packages;
     [
@@ -88,6 +91,12 @@ stdenv.mkDerivation (finalAttrs: {
   doInstallCheck = true;
   installCheck = ''
     $out/bin/qucs-s --version
+  '';
+
+  dontWrapGApps = true;
+
+  preFixup = ''
+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
   meta = {
