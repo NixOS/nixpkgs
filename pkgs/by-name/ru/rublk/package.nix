@@ -10,17 +10,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rublk";
-  version = "0.3.0";
+  version = "0.3.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ublk-org";
     repo = "rublk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6N/hUSR7wuKfAqxnD+kijAXlnopoiUoyCGy+Z7l+VTM=";
+    hash = "sha256-ojDCctpJuqdkjLt2Vl2OCqkEgWvUDfq19EQg3I6vCkE=";
   };
 
-  cargoHash = "sha256-iplpZzjXFp5dzHvxVSf6Wsr2YNrZ5i3aDHD1n3drBq8=";
+  cargoHash = "sha256-pst6vExEnC7MZrgm1EmF9PcDNEzJmQu+BiwXtcYz9Mg=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook
