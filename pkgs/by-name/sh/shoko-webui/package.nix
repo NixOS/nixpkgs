@@ -14,13 +14,13 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "shoko-webui";
-  version = "2.5.9";
+  version = "2.6.1";
 
   src = fetchFromGitHub {
     owner = "ShokoAnime";
     repo = "Shoko-WebUI";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mHBflHehCnwCkh4K271vo30rfoQa+3xLos0d7P/kKvE=";
+    hash = "sha256-KwtAAd4vE6uJerFOGSCDIBLehTOhccvFWHjn1Q3k3KI=";
   };
 
   # Avoid requiring git as a build time dependency. It's used for version
@@ -28,11 +28,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # declaratively anyway.
   patches = [ ./no-commit-hash.patch ];
 
+  # The version in package.json is only set by upstream's release workflow.
+  postPatch = ''
+    substituteInPlace vite.config.mjs \
+      --replace-fail "pkg.version" "'${finalAttrs.version}'"
+  '';
+
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 3;
-    hash = "sha256-0ZXXfP6iHyd5zlUQruS3MZADkuucygXrUPRKNCNYA7k=";
+    hash = "sha256-br70KFFsx3vO9MeAhE8uuORPwrEA9mxJwV9jjsvC1Dw=";
   };
 
   nativeBuildInputs = [
@@ -53,10 +59,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.updateSript = nix-update-script {
+  passthru.updateScript = nix-update-script {
     extraArgs = [
       "--version-regex"
-      ''v([0-9]+\.[0-9]+\.[0-9]+).*''
+      ''v([0-9]+\.[0-9]+\.[0-9]+)$''
     ];
   };
 
