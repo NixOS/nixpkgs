@@ -895,13 +895,13 @@ in
         script = # sh
         ''
           # Env vars
-          rm -f ${cfg.dataDir}/.env
-          cp --no-preserve=all ${configFile} ${cfg.dataDir}/.env
-          echo -e '\n' >> ${cfg.dataDir}/.env
+          cp --no-preserve=all ${configFile} ${cfg.dataDir}/.env.tmp
+          echo -e '\n' >> ${cfg.dataDir}/.env.tmp
           if [[ -f "$CREDENTIALS_DIRECTORY/env-secrets"  ]]; then
-            cat "$CREDENTIALS_DIRECTORY/env-secrets" >> ${cfg.dataDir}/.env
-            echo -e '\n' >> ${cfg.dataDir}/.env
+            cat "$CREDENTIALS_DIRECTORY/env-secrets" >> ${cfg.dataDir}/.env.tmp
+            echo -e '\n' >> ${cfg.dataDir}/.env.tmp
           fi
+          mv ${cfg.dataDir}/.env.tmp ${cfg.dataDir}/.env
 
           # Caches, logs
           mkdir -p ${cfg.dataDir}/public/{cache,images} ${cfg.logDir} ${cfg.runtimeDir}/cache
