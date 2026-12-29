@@ -10,6 +10,8 @@
   python3,
   rustc,
   rustPlatform,
+  versionCheckHook,
+  writableTmpDirAsHomeHook,
 }:
 
 let
@@ -18,6 +20,8 @@ let
       name,
       npmBuildScript,
       installPhase,
+      postBuild ? "",
+      doInstallCheck ? false,
     }:
     buildNpmPackage (finalAttrs: {
       pname = name;
@@ -64,11 +68,22 @@ let
       env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
       makeCacheWritable = true;
-      inherit npmBuildScript installPhase;
+      inherit
+        npmBuildScript
+        postBuild
+        installPhase
+        doInstallCheck
+        ;
 
       preBuild = ''
         ln -s ../node_modules native/node_modules
       '';
+
+      nativeInstallCheckInputs = [
+        versionCheckHook
+        writableTmpDirAsHomeHook
+      ];
+      versionCheckKeepEnvironment = [ "HOME" ];
 
       buildInputs = [
         libsecret
@@ -128,16 +143,19 @@ in
   bitwarden-directory-connector-cli = common {
     name = "bitwarden-directory-connector-cli";
     npmBuildScript = "build:cli:prod";
+    postBuild = ''
+      npm run build:native:release
+      npm run copy:native:build-cli
+    '';
+    doInstallCheck = true;
     installPhase = ''
       runHook preInstall
 
       mkdir -p $out/libexec/bitwarden-directory-connector
       cp -R build-cli $out/libexec/bitwarden-directory-connector
 
-      # needs to be wrapped with nodejs so that it can be executed
-      chmod +x $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
-      mkdir -p $out/bin
-      ln -s $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js $out/bin/bitwarden-directory-connector-cli
+      makeWrapper ${lib.getExe nodejs-slim_24} $out/bin/bitwarden-directory-connector-cli \
+        --add-flags $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
 
       runHook postInstall
     '';
