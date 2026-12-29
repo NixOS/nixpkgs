@@ -138,9 +138,9 @@ chroot_add_temporary_users() {
     # Run the activation script. Set $LOCALE_ARCHIVE to suppress some Perl locale warnings.
     LOCALE_ARCHIVE="$system/sw/lib/locale/locale-archive" IN_NIXOS_ENTER=1 chroot "$mountPoint" "$system/activate" 1>&2 || true
 
-    # Create /tmp. This is needed for nix-build and the NixOS activation script to work.
+    # Only create what is needed inside the chroot, the rest is created on boot.
     # Hide the unhelpful "failed to replace specifiers" errors caused by missing /etc/machine-id.
-    chroot "$mountPoint" "$system/sw/bin/systemd-tmpfiles" --create --remove -E 2> /dev/null || true
+    chroot "$mountPoint" "$system/sw/bin/systemd-tmpfiles" --create --prefix=/root --prefix=/tmp --prefix=/var/tmp 2> /dev/null || true
 )
 
 # HOSTNAME is unset to not accidentally build a nixos configuration named like the ISO.
