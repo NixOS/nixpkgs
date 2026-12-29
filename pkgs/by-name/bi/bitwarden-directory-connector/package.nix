@@ -155,7 +155,11 @@ buildNpmPackage (finalAttrs: {
       SuperSandro2000
       anish
     ];
-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+    platforms = [
+      "x86_64-linux"
+      "aarch64-linux"
+    ]
+    ++ lib.platforms.darwin;
     mainProgram = finalAttrs.pname;
   }
   // lib.optionalAttrs (!cli) {
