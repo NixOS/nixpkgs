@@ -120,6 +120,10 @@ stdenv.mkDerivation (finalAttrs: {
       revert = true;
       hash = "sha256-kO3ouwJ1nXmLsWXIw+5+Y6bMlvV5pYLB67VrnJKXuBk=";
     })
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Both CodeSign and CopySwiftLibs set CODESIGN_ALLOCATE, overriding sigtool's default.
+    (replaceVars ./patches/0007-use-cctools-codesign-allocate.patch { inherit cctools; })
   ];
 
   # FIXME: Make this a patch
