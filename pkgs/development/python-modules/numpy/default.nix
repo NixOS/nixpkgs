@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   python,
   buildPythonPackage,
   writeTextFile,
@@ -41,7 +40,7 @@ assert blas.isILP64 == lapack.isILP64;
 
 buildPythonPackage (finalAttrs: {
   pname = "numpy";
-  version = "2.5.5";
+  version = "2.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -49,18 +48,8 @@ buildPythonPackage (finalAttrs: {
     repo = "numpy";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-I7miNrY1occ/HcT2Ib55kVw3PS2GyfrE3t1M0JEXgv0=";
+    hash = "sha256-tUsbMmPYITUJTkoCcD7sSckmZvUnQXYnlDJIYiyjO4E=";
   };
-
-  patches = [
-    # Fix for test failure on i686. Remove with next release.
-    # Upstream report: https://github.com/numpy/numpy/issues/32060
-    # Upstream PR: https://github.com/numpy/numpy/pull/32064
-    (fetchpatch {
-      url = "https://github.com/numpy/numpy/commit/0e1dce62e27f79be9d6552487787a19b7f95cfbf.patch";
-      hash = "sha256-mQjf6y/mLSgx9+G70/r9U3VJg5zIrl/6ANQhpP2LGmg=";
-    })
-  ];
 
   postPatch = ''
     # remove needless reference to build deps & full Python path stored
