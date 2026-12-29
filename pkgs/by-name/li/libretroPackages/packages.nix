@@ -148,6 +148,8 @@ lib.makeScope newScope (self: {
 
   nestopia = self.callPackage ./cores/nestopia.nix { };
 
+  noods = self.callPackage ./cores/noods.nix { };
+
   np2kai = self.callPackage ./cores/np2kai.nix { };
 
   nxengine = self.callPackage ./cores/nxengine.nix { };
