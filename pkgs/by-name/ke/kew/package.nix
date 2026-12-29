@@ -33,13 +33,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "kew";
-  version = "4.4.5";
+  version = "4.4.6";
 
   src = fetchFromGitHub {
     owner = "ravachol";
     repo = "kew";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wLZb1/oASfdtamFhUqs9WgmLTStGdpXuGLw0f1TCkAA=";
+    hash = "sha256-KbDn3YJMnaAL+d0wxUBXDvK7QlUyJ2fm8/dYDjIIgj8=";
   };
 
   postPatch = ''
