@@ -9,6 +9,15 @@ let
   cfg = config.services.calibre-web;
   dataDir = if lib.hasPrefix "/" cfg.dataDir then cfg.dataDir else "/var/lib/${cfg.dataDir}";
 
+  logLevel =
+    {
+      debug = 10;
+      info = 20;
+      warning = 30;
+      error = 40;
+    }
+    .${cfg.options.logLevel} or null;
+
   inherit (lib)
     concatStringsSep
     mkEnableOption
@@ -111,6 +120,22 @@ in
           '';
         };
 
+        logLevel = mkOption {
+          type = types.nullOr (
+            types.enum [
+              "debug"
+              "info"
+              "warning"
+              "error"
+            ]
+          );
+          default = null;
+          description = ''
+            Log level
+          '';
+          example = "info";
+        };
+
         reverseProxyAuth = {
           enable = mkOption {
             type = types.bool;
@@ -167,6 +192,7 @@ in
             "config_binariesdir = '${cfg.calibrePackage}/bin/'"
           ]
           ++ optional cfg.options.enableKepubify "config_kepubifypath = '${pkgs.kepubify}/bin/kepubify'"
+          ++ optional (logLevel != null) "config_log_level = '${toString logLevel}'"
         );
       in
       {
