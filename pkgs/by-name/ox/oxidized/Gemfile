@@ -1,7 +1,8 @@
 source 'https://rubygems.org'
 
-gem 'oxidized', '0.38.0'
+gem 'oxidized', '1.0.0'
 gem 'oxidized-web', '0.19.0'
-gem 'oxidized-script', '0.7.0'
+# Pin a revision compatible with Oxidized 1.x until a release newer than 0.7.0 is published.
+gem 'oxidized-script', git: 'https://github.com/ytti/oxidized-script.git', ref: '8b5c1ef56528aa503d9024dc3d907d7013721108'
 gem 'psych', '~> 5.0'
 gem 'net-scp', '~> 4.1'

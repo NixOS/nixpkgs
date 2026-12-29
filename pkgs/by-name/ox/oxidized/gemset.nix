@@ -229,10 +229,10 @@
     platforms = [ ];
     source = {
       remotes = [ "https://rubygems.org" ];
-      sha256 = "1qh0lgbcfc006i1qnzxydi440vsx9x1dd8w6866n95n0yxg5ph1b";
+      sha256 = "1swi0xa493ci3s6x3lg9myhmwi9mrc78j5nq2wx0b3la8iqk0y0i";
       type = "gem";
     };
-    version = "0.38.0";
+    version = "1.0.0";
   };
   oxidized-script = {
     dependencies = [
@@ -242,9 +242,11 @@
     groups = [ "default" ];
     platforms = [ ];
     source = {
-      remotes = [ "https://rubygems.org" ];
-      sha256 = "0734py1wb97zgjlsdd9rfw60pm0pnp02a53z0va5w5ng7sjn2zli";
-      type = "gem";
+      fetchSubmodules = false;
+      rev = "8b5c1ef56528aa503d9024dc3d907d7013721108";
+      sha256 = "0lbqm2c68l1q0hga2r6lswgry7g7rzf4dnd66sxwhg116c02l1gl";
+      type = "git";
+      url = "https://github.com/ytti/oxidized-script.git";
     };
     version = "0.7.0";
   };
