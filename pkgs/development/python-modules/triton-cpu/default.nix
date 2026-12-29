@@ -32,43 +32,55 @@ let
     hash = "sha256-XO9KmgpWBO3h9oz+V2Wur6/QtfNJ2GiYXs20dJBY3Ts=";
   };
 
-  llvm = runCommand "triton-llvm" {
-    nativeBuildInputs = [ gnutar ];
-  } ''
-    mkdir -p "$out"
-    tar --strip-components=1 -xzf "${llvmArchive}" -C "$out"
-    test -d "$out/include"
-    test -d "$out/lib"
-    test -x "$out/bin/FileCheck"
-  '';
+  llvm =
+    runCommand "triton-llvm"
+      {
+        nativeBuildInputs = [ gnutar ];
+      }
+      ''
+        mkdir -p "$out"
+        tar --strip-components=1 -xzf "${llvmArchive}" -C "$out"
+        test -d "$out/include"
+        test -d "$out/lib"
+        test -x "$out/bin/FileCheck"
+      '';
 
   jsonArchive = fetchurl {
     url = "https://github.com/nlohmann/json/releases/download/v3.11.3/include.zip";
     hash = "sha256-oiRh0TEZrFx48gXT3x2xNAPljOG7F5TtyTE2dzE/Sp0=";
   };
 
-  json = runCommand "triton-json" {
-    nativeBuildInputs = [ unzip ];
-  } ''
-    mkdir -p "$out"
-    unzip -q "${jsonArchive}" -d "$out"
-    test -d "$out/include/nlohmann"
-  '';
+  json =
+    runCommand "triton-json"
+      {
+        nativeBuildInputs = [ unzip ];
+      }
+      ''
+        mkdir -p "$out"
+        unzip -q "${jsonArchive}" -d "$out"
+        test -d "$out/include/nlohmann"
+      '';
 in
 buildPythonPackage (finalAttrs: {
   pname = "triton-cpu";
   version = "3.8.0";
   pyproject = true;
   src = fetchFromGitHub {
-  owner = "triton-lang";
-  repo = "triton-cpu";
-  tag = "v${finalAttrs.version}";
-  hash = "sha256-3u0qi+j2zAJwGiJV6C0Ef7QeWC+RTBvQZSrdsmhQRP4=";
+    owner = "triton-lang";
+    repo = "triton-cpu";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-3u0qi+j2zAJwGiJV6C0Ef7QeWC+RTBvQZSrdsmhQRP4=";
   };
 
-  
-  build-system = [setuptools nanobind];
-  nativeBuildInputs = [cmake ninja git];
+  build-system = [
+    setuptools
+    nanobind
+  ];
+  nativeBuildInputs = [
+    cmake
+    ninja
+    git
+  ];
   buildInputs = [
     libxml2.dev
     ncurses
@@ -92,7 +104,6 @@ buildPythonPackage (finalAttrs: {
     substituteInPlace pyproject.toml \
     --replace-fail 'cmake>=3.20,<4.0' 'cmake>=3.20' \
     --replace-fail 'nanobind==2.10.2' 'nanobind' 
-      '';
-  pythonImportsCheck = [ "triton" ];  
-}
-)
+  '';
+  pythonImportsCheck = [ "triton" ];
+})

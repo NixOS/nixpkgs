@@ -21759,7 +21759,7 @@ self: super: with self; {
 
   triton-cuda = self.triton.override { cudaSupport = true; };
   triton-cpu = callPackage ../development/python-modules/triton-cpu { };
-  
+
   triton-kernels = callPackage ../development/python-modules/triton-kernels { };
 
   triton-no-cuda = self.triton.override { cudaSupport = false; };
