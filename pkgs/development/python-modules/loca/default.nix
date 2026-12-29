@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromSourcehut,
-  flit-core,
+  flit-core_3,
 }:
 
 buildPythonPackage rec {
@@ -17,7 +17,7 @@ buildPythonPackage rec {
     hash = "sha256-D/FkukYDAqwwa412lFKVoDb9f+BO/yzDtwE1PniN0tA=";
   };
 
-  nativeBuildInputs = [ flit-core ];
+  nativeBuildInputs = [ flit-core_3 ];
 
   doCheck = false; # all checks are static analyses
   pythonImportsCheck = [ "loca" ];
