@@ -12,7 +12,7 @@
 
   # optional-dependencies
   httpx2,
-  logfire,
+  logfire-sdk,
   opentelemetry-sdk,
   starlette,
   websockets,
@@ -60,7 +60,7 @@ buildPythonPackage (finalAttrs: {
     ]
     ++ httpx2.optional-dependencies.http2;
     logfire = [
-      logfire
+      logfire-sdk
       opentelemetry-sdk
     ];
   };
