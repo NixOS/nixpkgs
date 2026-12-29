@@ -63,6 +63,16 @@ stdenv.mkDerivation (finalAttrs: {
     cmake --build . -t install-doc
   '';
 
+  preFixup = lib.optionalString withDoc ''
+    # Remove ~100MB worth of junk
+    rm -rf $doc/share/doc/Eigen3/{examples,snippets,special_examples,}/CMakeFiles
+    find $doc -name "cmake_install.cmake" -delete
+    find $doc -name "Makefile" -delete
+    rm $doc/share/doc/Eigen3/html/eigen-doc.tgz
+    # Ensure that all examples have source file + executable + example output
+    cp ../doc/examples/*.cpp $doc/share/doc/Eigen3/examples
+  '';
+
   # tests are super long and mostly flaky
   doCheck = false;
 
