@@ -153,6 +153,7 @@ buildNpmPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       Silver-Golden
       SuperSandro2000
+      anish
     ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = finalAttrs.pname;
