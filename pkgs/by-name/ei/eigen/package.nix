@@ -10,6 +10,9 @@
 
   # nativeCheckInputs
   ctestCheckHook,
+
+  # passthru
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -49,6 +52,15 @@ stdenv.mkDerivation (finalAttrs: {
   # too many flaky tests
   doCheck = false;
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
   __structuredAttrs = true;
 
   meta = {
@@ -59,5 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
       raskin
     ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "eigen3" ];
+    cmakeConfigModules = [ "Eigen3" ];
   };
 })
