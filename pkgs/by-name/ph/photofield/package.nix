@@ -12,13 +12,13 @@
 }:
 
 let
-  version = "0.18.0";
+  version = "0.25.2";
 
   src = fetchFromGitHub {
     owner = "SmilyOrg";
     repo = "photofield";
     tag = "v${version}";
-    hash = "sha256-ZPEkvh+wVudDz7h+5V8I90myyi4ksTU5B5ffI7DrCL0=";
+    hash = "sha256-4Quj7dFrLq6Bb/8Qh6c0gNIR7U2U08WiafmRSAbzxOI=";
   };
 
   webui = buildNpmPackage {
@@ -27,7 +27,7 @@ let
 
     sourceRoot = "${src.name}/ui";
 
-    npmDepsHash = "sha256-ULl4wHEo/PP0Y0O5po7eRDd+T/UjkZhQGIj262WFtFU=";
+    npmDepsHash = "sha256-Bb6cMfqclHfdIjxF31wtR+0RRoohjEPxGSvZNfOexTI=";
 
     installPhase = ''
       mkdir -p $out/share
@@ -40,7 +40,7 @@ buildGoModule {
   pname = "photofield";
   inherit version src;
 
-  vendorHash = "sha256-m0RJgwDO+IcMCbtq2WZixMzZWtglHM6wpoPKOEU0CCw=";
+  vendorHash = "sha256-jFXsFv1NU2YpTEPAW7X8cN4Q/HXWBSkN6dQacgVDe5I=";
 
   preBuild = ''
     cp -r ${webui}/share/photofield-ui ui/dist
@@ -70,7 +70,10 @@ buildGoModule {
   '';
 
   passthru = {
-    updateScript = nix-update-script { };
+    inherit webui;
+    updateScript = nix-update-script {
+      extraArgs = [ "--subpackage=webui" ];
+    };
     tests.version = testers.testVersion {
       package = photofield;
       command = "photofield -version";
