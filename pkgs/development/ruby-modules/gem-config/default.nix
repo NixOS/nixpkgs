@@ -247,6 +247,10 @@ in
     buildInputs = [ protobuf ];
   };
 
+  cocoapods = attrs: {
+    meta.mainProgram = "pod";
+  };
+
   cocoapods-acknowledgements = attrs: {
     dependencies = attrs.dependencies ++ [ "cocoapods" ];
   };
