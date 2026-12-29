@@ -37,7 +37,7 @@
   fastapi-pagination,
   httpx,
   jwt,
-  logfire,
+  logfire-sdk,
   psycopg2,
   pydantic-settings,
   pytestCheckHook,
@@ -107,7 +107,7 @@ buildPythonPackage (finalAttrs: {
     fastapi-pagination
     httpx
     jwt
-    logfire
+    logfire-sdk
     psycopg2
     pydantic-settings
     pytestCheckHook
