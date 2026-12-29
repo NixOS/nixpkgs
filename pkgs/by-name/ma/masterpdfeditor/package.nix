@@ -16,7 +16,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "masterpdfeditor";
-  version = "5.9.99";
+  version = "5.10.01";
 
   src =
     let
@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
         aarch64-linux = makeUrls "https://code-industry.net/public/master-pdf-editor-${finalAttrs.version}-qt5.arm64.tar.gz";
       };
       hash = selectSystem {
-        x86_64-linux = "sha256-ksVuJyuImstESVwHUmOUv6aERosg6g5bSsRvPSf5EVM=";
-        aarch64-linux = "sha256-IxWYzb1assCMBNjj5VZbfuhkzVrMpU5Oz/N+kd4CxHw=";
+        x86_64-linux = "sha256-hnbHR86BaUKSndzhZ9h0hsK+1mYLprQhfO0L02SSA4M=";
+        aarch64-linux = "sha256-XRQTzKyDIUXy/SO7LqTODqUeVJCvGJIQ4ICmoN2HG60=";
       };
     };
 
