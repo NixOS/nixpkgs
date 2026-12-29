@@ -19,6 +19,12 @@ buildFishPlugin (finalAttrs: {
 
   nativeCheckInputs = [ git ];
   checkPlugins = [ fishtape_3 ];
+
+  postPatch = ''
+    # fish 4.10 prints the mode prompt without the trailing space
+    substituteInPlace tests/_pure_prompt_vimode.test.fish \
+      --replace-fail "'[N] '" "'[N]'"
+  '';
   checkPhase = ''
     rm tests/pure_tools_installer.test.fish
     rm tests/_pure_uninstall.test.fish
