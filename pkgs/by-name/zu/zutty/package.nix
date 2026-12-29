@@ -13,12 +13,12 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "zutty";
-  version = "0.18-unstable-2026-11-16";
+  version = "0.20";
 
   src = fetchgit {
     url = "https://git.hq.sig7.se/zutty.git";
-    rev = "e19e0264eb6adf5f6205d324917d5a1a057c84a9";
-    hash = "sha256-3o3kXhGBwFDhi7VJdFgNGUCjDfdlPVvM2WyRMu/Jv40=";
+    rev = "fcd49a4cdc3782c46e8b7adda4bfc8480352fca5";
+    hash = "sha256-TLRAZyWBB7Vf1ipwYvatRGGlAXCKOqy6GHL0aGpDyHY=";
   };
 
   postPatch =
