@@ -1360,6 +1360,10 @@ in
     buildInputs = [ bashNonInteractive ];
   };
 
+  syntax_tree = attrs: {
+    meta.mainProgram = "stree";
+  };
+
   syntax_tree-rbs = attrs: {
     buildInputs = [ bashNonInteractive ];
   };
