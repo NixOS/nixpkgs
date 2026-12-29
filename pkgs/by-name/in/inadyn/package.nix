@@ -20,6 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-R+DlhRZOwL/hBZAu4L7w7DAoHy1/1m8wsidSxByO74E=";
   };
 
+  postPatch = ''
+    substituteInPlace src/gnutls_hash.c \
+      --replace-fail '<nettle/sha.h>' '<nettle/sha1.h>' \
+      --replace-fail 'md5_digest(&ctx, MD5_DIGEST_SIZE, output)' 'md5_digest(&ctx, output)' \
+      --replace-fail 'sha1_digest(&ctx, SHA1_DIGEST_SIZE, output)' 'sha1_digest(&ctx, output)'
+  '';
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
