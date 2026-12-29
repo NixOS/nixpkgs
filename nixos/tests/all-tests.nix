@@ -629,6 +629,7 @@ in
     imports = [ ./envoy.nix ];
     _module.args.envoyPackage = pkgs.envoy-bin;
   };
+  epmd = runTest ./epmd.nix;
   ergo = runTest ./ergo.nix;
   ergochat = runTest ./ergochat.nix;
   ersatztv = runTest ./ersatztv.nix;

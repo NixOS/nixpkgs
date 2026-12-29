@@ -33,6 +33,7 @@
   makeWrapper,
   ncurses,
   nix-update-script,
+  nixosTests,
   openjdk11,
   openssl,
   perl,
@@ -158,6 +159,7 @@ stdenv.mkDerivation {
   '';
 
   passthru = {
+    tests = { inherit (nixosTests) epmd; };
     updateScript = nix-update-script {
       extraArgs = [
         "--version-regex"
