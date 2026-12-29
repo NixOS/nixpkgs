@@ -25,13 +25,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "djv";
-  version = "3.8.0";
+  version = "3.8.1";
 
   src = fetchFromGitHub {
     owner = "grizzlypeak3d";
     repo = "djv";
     tag = finalAttrs.version;
-    hash = "sha256-7yzt+d361SQhhgFdLs+G3xeeKlqA4HNAi3k0g0vuhBY=";
+    hash = "sha256-hmOpnsGa9A5xwViQPNwSZtWeVOLNCjB6tBHsg0rL42Q=";
   };
 
   postPatch = ''
@@ -78,7 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Professional review software for VFX, animation, and film production";
-    homepage = "https://darbyjohnston.github.io/DJV/";
+    homepage = "https://grizzlypeak3d.com/";
+    changelog = "${finalAttrs.src.meta.homepage}/blob/${finalAttrs.src.tag}/ChangeLog.md";
     platforms = with lib.platforms; linux ++ darwin;
     maintainers = with lib.maintainers; [
       blitz
