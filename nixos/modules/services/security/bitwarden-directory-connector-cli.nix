@@ -363,7 +363,11 @@ in
         assertion = cfg.organizations != { };
         message = "services.bitwarden-directory-connector-cli.organizations needs at least one organization.";
       }
-    ];
+    ]
+    ++ mapAttrsToList (name: organization: {
+      assertion = !(organization.sync.overwriteExisting && organization.sync.largeImport);
+      message = "services.bitwarden-directory-connector-cli.organizations.${name}.sync can't use overwriteExisting and largeImport together.";
+    }) cfg.organizations;
 
     users.groups."${cfg.user}" = { };
     users.users."${cfg.user}" = {
