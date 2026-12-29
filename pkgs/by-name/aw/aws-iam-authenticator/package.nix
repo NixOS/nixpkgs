@@ -39,7 +39,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/kubernetes-sigs/aws-iam-authenticator/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
-      srhb
       ryan4yin
     ];
   };
