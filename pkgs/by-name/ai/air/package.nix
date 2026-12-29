@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "air";
-  version = "1.67.7";
+  version = "1.68.0";
 
   src = fetchFromGitHub {
     owner = "air-verse";
     repo = "air";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DTPIUR5dNgFxyrFlDv+oecQ/8MIDhov/X/JirM35Pa8=";
+    hash = "sha256-vwecPnyeneezC7JKLKJSX5vE8uMbWRBVgk0xVazmt90=";
   };
 
   vendorHash = "sha256-R195hxsjWdl4XeHRpnxs/r+hORNFtyHoQRf8cKeEAiY=";
