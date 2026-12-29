@@ -20,13 +20,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "signalkraft";
   domain = "mypyllant";
-  version = "0.9.27";
+  version = "0.9.28";
 
   src = fetchFromGitHub {
     owner = "signalkraft";
     repo = "mypyllant-component";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8f5sIorapzNGAKsSOxH9xORXLpBlgat5YrIqr5dy1S4=";
+    hash = "sha256-IO+KJtUGEF4cDUVyMoo5j/26qoQ/ff7IJ23Il9FilbI=";
   };
 
   dependencies = [
