@@ -5,7 +5,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "cyclonedx-python";
+  pname = "cyclonedx-bom";
   version = "9.0.2";
   pyproject = true;
 
