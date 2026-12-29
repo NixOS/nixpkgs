@@ -1188,6 +1188,10 @@ in
     meta.mainProgram = "r2r_show";
   };
 
+  ruby_parser = attrs: {
+    meta.mainProgram = "ruby_parse";
+  };
+
   ruby-libvirt = attrs: {
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [ libvirt ];
