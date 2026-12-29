@@ -1170,8 +1170,8 @@ in
       "sha256-NK91kpDqy99fC88oO38PA6o3y/dI1it+JwzEvCnG0xw=";
 
   mypy-boto3-sagemaker =
-    buildMypyBoto3Package "sagemaker" "1.45.8"
-      "sha256-lA/f4X6EXaKvVL28kQSM3+v05+Z8MOSHxX2SiPk7/Mw=";
+    buildMypyBoto3Package "sagemaker" "1.45.9"
+      "sha256-yDSt8Xz821KU2yuZlwFJxekqheBm2SDHeRVgwws+8pw=";
 
   mypy-boto3-sagemaker-a2i-runtime =
     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.45.0"
