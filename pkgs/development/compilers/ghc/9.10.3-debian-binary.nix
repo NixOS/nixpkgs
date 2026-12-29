@@ -272,11 +272,11 @@ stdenv.mkDerivation (finalAttrs: {
       substituteInPlace $out/lib/ghc/lib/settings \
         --replace-fail ${debUsed.toolPrefix}gcc gcc \
         --replace-fail ${debUsed.toolPrefix}g++ g++ \
-        --replace-fail ${debUsed.toolPrefix}ld ld \
+        --replace-fail /usr/bin/${debUsed.toolPrefix}ld ld \
         --replace-fail ${debUsed.toolPrefix}ar ar \
         --replace-fail ${debUsed.toolPrefix}ranlib ranlib \
-        --replace-fail llc-18 llc \
-        --replace-fail opt-18 opt
+        --replace-fail llc-21 llc \
+        --replace-fail opt-21 opt
     '';
 
   # On Linux, use patchelf to modify the executables so that they can
