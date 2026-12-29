@@ -121,6 +121,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # de-vendor lcms2
   env.LCMS2_LIB_DIR = lib.makeLibraryPath [ lcms2 ];
 
+  # The tests locate `test_server` and `deno` relative to the test binary, which
+  # doesn't work with the new build directory layout of Cargo >= 1.100.
+  env.__CARGO_TEMPORARY_BUILD_DIR_NEW_LAYOUT_OPT_OUT = "1";
+
   # Don't run checks on hydra as they've been observed to be flakey for us and
   # other distros CI: https://gitlab.alpinelinux.org/alpine/aports/-/blob/bec8b026686323b496365b825ad14fdf4473adf2/community/deno/APKBUILD#L79
   # We haven't reproduced it on local machines, could be related to doing other
@@ -217,6 +221,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     # Causes SIGTRAP
     "--skip=external::tests::test_external_deref_after_take"
+
+    # Breaks on rustc version mismatch
+    "--skip=compile_tests::op2"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Expects specific shared libraries from macOS to be linked
