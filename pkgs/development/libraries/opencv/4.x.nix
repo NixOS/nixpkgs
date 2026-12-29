@@ -333,7 +333,7 @@ effectiveStdenv.mkDerivation {
     installExtraFile ade
     + optionalString enableIpp (installExtraFiles ippicv)
     + (optionalString buildContrib ''
-      cmakeFlagsArray+=("-DOPENCV_EXTRA_MODULES_PATH=$NIX_BUILD_TOP/${src.name}/opencv_contrib")
+      cmakeFlags+=("-DOPENCV_EXTRA_MODULES_PATH=$NIX_BUILD_TOP/${src.name}/opencv_contrib")
 
       ${installExtraFiles vgg}
       ${installExtraFiles boostdesc}
@@ -629,6 +629,8 @@ effectiveStdenv.mkDerivation {
     "cv2"
     "cv2.sfm"
   ];
+
+  __structuredAttrs = true;
 
   passthru = {
     cudaSupport = enableCuda;
