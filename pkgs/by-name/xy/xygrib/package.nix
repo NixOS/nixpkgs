@@ -12,7 +12,7 @@
 }:
 
 stdenv.mkDerivation {
-  version = "unstable-2022-05-16";
+  version = "1.2.6.1-unstable-2022-05-16";
   pname = "xygrib";
 
   src = fetchFromGitHub {
