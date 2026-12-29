@@ -2,8 +2,6 @@
   lib,
   fetchFromGitHub,
   flutter347,
-  makeDesktopItem,
-  copyDesktopItems,
   buildPackages,
   gitMinimal,
   powershell,
@@ -18,7 +16,6 @@
 let
   flutter = flutter347;
   srcInfo = lib.importJSON ./src-info.json;
-  description = "Third-party Bilibili client developed in Flutter";
   version = "2.2.1";
 in
 flutter.buildFlutterApplication {
@@ -46,7 +43,6 @@ flutter.buildFlutterApplication {
   nativeBuildInputs = [
     gitMinimal # used extensively in lib/scripts/patch.ps1
     powershell
-    copyDesktopItems
   ];
 
   buildInputs = [
@@ -127,6 +123,9 @@ flutter.buildFlutterApplication {
   ];
 
   postInstall = ''
+    install -Dm644 assets/linux/com.example.piliplus.desktop \
+      -t "$out/share/applications"
+
     declare -A sizes=(
       [mdpi]=128
       [hdpi]=192
@@ -141,24 +140,10 @@ flutter.buildFlutterApplication {
     done
   '';
 
-  desktopItems = [
-    (makeDesktopItem {
-      name = "piliplus";
-      exec = "piliplus";
-      icon = "piliplus";
-      desktopName = "PiliPlus";
-      categories = [
-        "Video"
-        "AudioVideo"
-      ];
-      comment = description;
-    })
-  ];
-
   passthru.updateScript = ./update.rb;
 
   meta = {
-    inherit description;
+    description = "Third-party Bilibili client developed in Flutter";
     homepage = "https://github.com/bggRGjQaUbCoE/PiliPlus";
     changelog = "https://github.com/bggRGjQaUbCoE/PiliPlus/releases/tag/${version}";
     license = lib.licenses.gpl3Plus;
