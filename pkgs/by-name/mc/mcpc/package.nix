@@ -13,7 +13,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mcpc";
-  version = "0.8.0";
+  version = "0.9.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -22,14 +22,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "apify";
     repo = "mcpc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jFuvJuSRrWaw9I6axZVqQ5S0LRpVbu3avsEFV3XR2+Q=";
+    hash = "sha256-daAbyQIEaP3mGKR77ap0U0s+nDun9JCBH4KcqC342MU=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_10;
     fetcherVersion = 5;
-    hash = "sha256-EwlILfwggh6JDafbEb5frVzn3qnWVElaUGOmTpA7SqA=";
+    hash = "sha256-+9ivm61t0DPDNxZb3prEvn8DJnu2ID7eQvGPeF/FfxY=";
   };
 
   nativeBuildInputs = [
