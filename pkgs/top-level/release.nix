@@ -143,6 +143,8 @@ let
         (onSupported "stdenv")
         (onSupported "nix")
         (onSupported "git")
+        (onSupported "cachix")
+        (onSupported "devenv")
 
         # Depends on packages that need to be built on Linux
         (onSupportedDarwin "darwin.linux-builder")
