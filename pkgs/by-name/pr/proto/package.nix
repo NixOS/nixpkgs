@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "proto";
-  version = "0.64.0";
+  version = "0.65.2";
 
   src = fetchFromGitHub {
     owner = "moonrepo";
     repo = "proto";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-XnydyEquTRxCMq8fCkddMwg3ZJrrqPOSFF/eU3iSAQQ=";
+    hash = "sha256-DhtYzdq5bN6Z+RKGAjgWc8FksdYHnIQ3qfOhbnc0Mjo=";
   };
 
-  cargoHash = "sha256-oz2VEsq0ZMSVIFhlsI9v5sobptLJnVucNfqk+vRDmlU=";
+  cargoHash = "sha256-xvR7c/m5S7j7D8WTOPxH2gbAJnYL0BOhzgS4G+RR62E=";
 
   buildInputs = [
     aws-lc
