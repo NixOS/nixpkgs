@@ -21,7 +21,7 @@
   flask,
   gitMinimal,
   inline-snapshot,
-  logfire,
+  logfire-sdk,
   pwdlib,
   pyjwt,
   pytest-xdist,
@@ -120,7 +120,7 @@ buildPythonPackage (finalAttrs: {
     flask
     gitMinimal
     inline-snapshot
-    logfire
+    logfire-sdk
     pwdlib
     pyjwt
     pytestCheckHook
