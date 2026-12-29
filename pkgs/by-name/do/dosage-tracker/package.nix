@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dosage";
-  version = "2.1.10";
+  version = "2.1.11";
 
   src = fetchFromGitHub {
     owner = "diegopvlk";
     repo = "Dosage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Uy61kG3+E2oTtgFyFXO4iqJRQk9N0HNUcZ3oUk6wLyg=";
+    hash = "sha256-J8QQA1imi0kX0X3+rvF5Ywcsx0zNg9ypx721F+s2Q4w=";
   };
 
   # https://github.com/NixOS/nixpkgs/issues/318830
