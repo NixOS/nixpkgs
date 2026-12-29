@@ -23,6 +23,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-qBrMt3rVquFt+qCRbTSYLDqSkYVDlz3Z/4EKLbYMaUg=";
   };
 
+  patches = [
+    # fix build on 32-bit
+    # backport vendored from https://github.com/stevegrubb/libcap-ng/commit/1ae238f4d5826980b89b8a061068ac99e5aca263
+    ./fix-32bit.patch
+  ];
+
   # NEWS needs to exist or else the build fails
   postPatch = ''
     touch NEWS
