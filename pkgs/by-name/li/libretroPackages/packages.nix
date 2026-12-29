@@ -6,6 +6,8 @@
 lib.makeScope newScope (self: {
   mkLibretroCore = self.callPackage ./mkLibretroCore.nix { };
 
+  applewin = self.callPackage ./cores/applewin.nix { };
+
   atari800 = self.callPackage ./cores/atari800.nix { };
 
   beetle-gba = self.callPackage ./cores/beetle-gba.nix { };
