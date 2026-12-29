@@ -28,6 +28,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/g0ldencybersec/CloudRecon/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
-    mainProgram = "cloudrecon";
+    mainProgram = "CloudRecon";
   };
 })
