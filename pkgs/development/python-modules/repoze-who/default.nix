@@ -39,7 +39,7 @@ buildPythonPackage rec {
 
   meta = {
     description = "WSGI Authentication Middleware / API";
-    homepage = "http://www.repoze.org";
+    homepage = "https://github.com/repoze/repoze.who";
     changelog = "https://github.com/repoze/repoze.who/blob/${version}/CHANGES.rst";
     license = lib.licenses.bsd0;
     maintainers = [ ];
