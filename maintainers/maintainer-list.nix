@@ -18786,6 +18786,12 @@
     githubId = 31626748;
     name = "Martin Ramm";
   };
+  martintrojer = {
+    email = "martin.trojer@gmail.com";
+    github = "martintrojer";
+    githubId = 1161940;
+    name = "Martin Trojer";
+  };
   marzipankaiser = {
     email = "nixos@gaisseml.de";
     github = "marzipankaiser";
