@@ -151,8 +151,12 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     requiredSystemFeatures = [ "cuda" ];
     doCheck = true;
 
-    # https://github.com/NVIDIA/cutile-python/pull/176
-    patches = [ ./benchmark-memory.patch ];
+    patches = [
+      # https://github.com/NVIDIA/cutile-python/pull/176
+      ./benchmark-memory.patch
+      # https://github.com/NVIDIA/cutile-python/pull/177
+      ./fp16-matmul-reference.patch
+    ];
 
     # The benchmarks look up their tuned configurations by GPU name, which they otherwise get from nvidia-smi
     preCheck = ''
