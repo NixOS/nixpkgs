@@ -6,7 +6,8 @@
   extraPatches ? _: [ ],
   extraConfigureFlags ? [ ],
   maintainers ? _: [ ],
-}:
+  extraPassthru ? _: { },
+}@args:
 
 {
   lib,
@@ -58,6 +59,7 @@ assert withFIDO -> withSecurityKey;
 
 stdenv.mkDerivation (finalAttrs: {
   inherit pname version;
+  pos = builtins.unsafeGetAttrPos "version" args;
 
   src = fetchurl {
     url = "mirror://openbsd/OpenSSH/portable/openssh-${finalAttrs.version}.tar.gz";
@@ -302,14 +304,15 @@ stdenv.mkDerivation (finalAttrs: {
           doCheck = true;
         });
       };
-  };
+  }
+  // extraPassthru pkgs;
 
   __structuredAttrs = true;
 
   meta = {
     description = "Implementation of the SSH protocol${extraDesc}";
     homepage = "https://www.openssh.com/";
-    changelog = "https://www.openssh.com/releasenotes.html";
+    changelog = "https://www.openssh.com/releasenotes.html#${finalAttrs.version}";
     license = lib.licenses.bsd2;
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     maintainers = maintainers lib;
