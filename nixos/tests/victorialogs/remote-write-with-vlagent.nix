@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 let
 
   username = "vltest";
@@ -7,7 +7,9 @@ let
 in
 {
   name = "victorialogs-remote-write-with-vlagent";
-  meta.maintainers = [ lib.maintainers.shawn8901 ];
+  meta = {
+    inherit (pkgs.victorialogs.meta) maintainers;
+  };
 
   containers.server =
     { pkgs, ... }:

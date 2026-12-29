@@ -1,7 +1,9 @@
-{ lib, ... }:
+{ pkgs, ... }:
 {
   name = "victorialogs-local-write";
-  meta.maintainers = with lib.maintainers; [ marie ];
+  meta = {
+    inherit (pkgs.victorialogs.meta) maintainers;
+  };
 
   containers.machine =
     { pkgs, ... }:
