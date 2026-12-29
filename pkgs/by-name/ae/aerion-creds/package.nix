@@ -6,7 +6,7 @@
 
 let
   # nixpkgs-update: no auto update
-  version = "0.3.6";
+  version = "0.3.7";
 
   archMap = {
     "x86_64-linux" = "x86_64";
@@ -17,8 +17,8 @@ let
       or (throw "Unsupported architecture: ${stdenv.hostPlatform.system}");
 
   shimHashes = {
-    "x86_64" = "sha256-7PLMiY2Aqx33IsdMMtZd2WLsErWLZTAYV+5TcED0pUU=";
-    "aarch64" = "sha256-kATIsB2j/kloYq9WSRcTgxKSUA0neuWtF3hlyPyxWBk=";
+    "x86_64" = "sha256-0hgl66yzcusoEArLj7rXOibVM0g6ulO/SfnzU9iL/h4=";
+    "aarch64" = "sha256-0YVRn5mKHvDVGo3q2aG92tIGcu0jvQRN1Yx1nsRztZA=";
   };
 in
 stdenv.mkDerivation {
