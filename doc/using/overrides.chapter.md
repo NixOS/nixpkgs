@@ -27,7 +27,7 @@ pkgs.foo.override (previous: {
 })
 ```
 
-<!-- TODO: move below programlisting to a new section about extending and overlays and reference it -->
+<!-- TODO: move below programlisting to a new location about extending and overlays and reference it -->
 
 ```nix
 import pkgs.path {
