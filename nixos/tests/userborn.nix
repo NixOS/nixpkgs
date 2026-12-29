@@ -35,6 +35,7 @@ in
         normalo = {
           isNormalUser = true;
           password = normaloPassword;
+          expires = "1990-01-01";
         };
         sysuser = {
           isSystemUser = true;
@@ -58,6 +59,7 @@ in
           };
           normalo = {
             hashedPassword = updatedNormaloHashedPassword;
+            expires = lib.mkForce null;
           };
           sysuser = {
             initialHashedPassword = lib.mkForce updatedSysuserInitialHashedPassword;
@@ -65,6 +67,7 @@ in
           new-normalo = {
             isNormalUser = true;
             hashedPassword = newNormaloHashedPassword;
+            expires = "2990-01-01";
           };
           normalo-disabled = {
             enable = false;
@@ -79,6 +82,9 @@ in
   };
 
   testScript = ''
+    def expiration_field(user):
+      return machine.succeed(f"getent shadow {user}").split(":")[7]
+
     machine.wait_for_unit("userborn.service")
 
     with subtest("Correct mode on the password files"):
@@ -94,6 +100,9 @@ in
       print(machine.succeed("getent passwd normalo"))
       assert 1000 <= int(machine.succeed("id --user normalo")), "normalo user doesn't have a normal UID"
       assert machine.succeed("stat -c '%U' /home/normalo") == "normalo\n"
+
+    with subtest("normalo account is expired"):
+      t.assertEqual("7305", expiration_field("normalo"))
 
     with subtest("system user is created with correct password"):
       print(machine.succeed("getent passwd sysuser"))
@@ -124,6 +133,9 @@ in
       print(machine.succeed("getent passwd normalo"))
       assert "${updatedNormaloHashedPassword}" in machine.succeed("getent shadow normalo"), "normalo user password is not updated"
 
+    with subtest("normalo account expiration is cleared"):
+      t.assertEqual("", expiration_field("normalo"))
+
     with subtest("system user password is NOT updated"):
       print(machine.succeed("getent passwd sysuser"))
       assert "${sysuserInitialHashedPassword}" in machine.succeed("getent shadow sysuser"), "sysuser user password is not updated"
@@ -133,6 +145,9 @@ in
       assert 1000 <= int(machine.succeed("id --user new-normalo")), "new-normalo user doesn't have a normal UID"
       assert machine.succeed("stat -c '%U' /home/new-normalo") == "new-normalo\n"
       assert "${newNormaloHashedPassword}" in machine.succeed("getent shadow new-normalo"), "new-normalo user password is not correct"
+
+    with subtest("new-normalo account expires in the future"):
+      t.assertEqual("372548", expiration_field("new-normalo"))
 
     with subtest("new-group group is created after switching to new generation"):
       print(machine.succeed("getent group new-group"))
