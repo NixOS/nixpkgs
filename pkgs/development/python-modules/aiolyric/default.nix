@@ -1,7 +1,7 @@
 {
   lib,
   aiohttp,
-  aioresponses,
+  aiointercept,
   buildPythonPackage,
   fetchFromGitHub,
   packaging,
@@ -13,20 +13,17 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiolyric";
-  version = "2.2.1";
+  version = "2.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "timmo001";
     repo = "aiolyric";
     tag = finalAttrs.version;
-    hash = "sha256-F9mFpwvJrjKEtOIqd481feUVzZdHoC86PALc79FZMYg=";
+    hash = "sha256-DRo6B3N85LFMON/lsizNaFynfGc0IpMCp1KeaW1fvQ8=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==84.0.0" "setuptools"
-  '';
+  pythonRelaxBuildSystem = true;
 
   pythonRelaxDeps = [
     "aiohttp"
@@ -43,7 +40,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    aioresponses
+    aiointercept
     pytest-asyncio
     pytestCheckHook
   ];
