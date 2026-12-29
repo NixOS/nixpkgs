@@ -10,7 +10,7 @@
   glib,
   gettext,
   makeWrapper,
-  gnutls,
+  openssl,
   libproxy,
   gnome,
   gsettings-desktop-schemas,
@@ -58,17 +58,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     glib
-    gnutls
+    openssl
     libproxy
     gsettings-desktop-schemas
     bash # installed-tests shebangs
   ];
 
-  doCheck = false; # tests need to access the certificates (among other things)
+  doCheck = true; # tests need to access the certificates (among other things)
 
   mesonFlags = [
     "-Dinstalled_tests=true"
     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+    "-Dgnutls=disabled"
+    "-Dopenssl=enabled"
   ];
 
   postFixup = ''
