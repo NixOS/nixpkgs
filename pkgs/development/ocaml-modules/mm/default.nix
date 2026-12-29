@@ -12,7 +12,7 @@
 
 buildDunePackage (finalAttrs: {
   pname = "mm";
-  version = "0.8.6";
+  version = "0.8.8";
 
   duneVersion = "3";
 
@@ -22,7 +22,7 @@ buildDunePackage (finalAttrs: {
     owner = "savonet";
     repo = "ocaml-mm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ME6Naza7OvZ/63zEjrPeKq5JwMoMfV2fpkCuZdtCZ/c=";
+    hash = "sha256-Ty0ACc4YOIn+yHHVg5A6tT3IyEDX7iAPtopqCCMNaZQ=";
   };
 
   buildInputs = [ dune-configurator ];
