@@ -1,5 +1,5 @@
 {
-  boost,
+  boost192,
   catch2_3,
   cmake,
   cryptopp,
@@ -59,6 +59,11 @@ let
     cmakeBool
     getLib
     ;
+
+  # Games crash on darwin without the ICL/libc++ 22 fix.
+  # Drop when the default Boost is 1.92+
+  # https://github.com/boostorg/icl/pull/54
+  boost = boost192;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "azahar";
@@ -94,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
     catch2_3
     cryptopp
     cpp-jwt
-    dynarmic
+    (dynarmic.override { inherit boost; })
     enet
     fmt
     ffmpeg_7-headless
