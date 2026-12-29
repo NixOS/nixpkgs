@@ -1,10 +1,10 @@
 {
   lib,
   fetchFromSourcehut,
-  python312Packages,
+  python3Packages,
 }:
 
-python312Packages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "brutalmaze";
   version = "1.1.1";
   pyproject = true;
@@ -21,11 +21,11 @@ python312Packages.buildPythonApplication (finalAttrs: {
       --replace-fail "pygame" "pygame-ce"
   '';
 
-  nativeBuildInputs = with python312Packages; [
-    flit-core
+  build-system = with python3Packages; [
+    flit-core_3
   ];
 
-  propagatedBuildInputs = with python312Packages; [
+  dependencies = with python3Packages; [
     loca
     palace
     pygame-ce
