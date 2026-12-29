@@ -1217,10 +1217,8 @@ with pkgs;
 
   craftos-pc-accelerated = craftos-pc.override { enableLuaJIT = true; };
 
-  inherit (callPackages ../tools/security/bitwarden-directory-connector { })
-    bitwarden-directory-connector-cli
-    bitwarden-directory-connector
-    ;
+  bitwarden-directory-connector = callPackage ../tools/security/bitwarden-directory-connector { };
+  bitwarden-directory-connector-cli = bitwarden-directory-connector.override { cli = true; };
 
   blocksat-cli = with python3Packages; toPythonApplication blocksat-cli;
 
