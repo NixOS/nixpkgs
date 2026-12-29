@@ -880,13 +880,18 @@ in
         before = [ "${phpExecutionUnit}.service" ];
         wants = [ "local-fs.target" ];
         requires = lib.optional cfg.database.createLocally dbUnit;
-        after = lib.optional cfg.database.createLocally dbUnit;
+        after = [ "local-fs.target" ] ++ lib.optional cfg.database.createLocally dbUnit;
 
         serviceConfig = {
           Type = "oneshot";
           User = cfg.user;
           Group = cfg.group;
           UMask = "077";
+          RequiresMountsFor = [
+            cfg.dataDir
+            cfg.logDir
+            cfg.runtimeDir
+          ];
         }
         // lib.optionalAttrs (cfg.secretFile != null) {
           LoadCredential = "env-secrets:${cfg.secretFile}";
