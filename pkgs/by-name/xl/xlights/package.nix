@@ -6,11 +6,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "xlights";
-  version = "2026.22";
+  version = "2026.24";
 
   src = fetchurl {
     url = "https://github.com/smeighan/xLights/releases/download/${finalAttrs.version}/xLights-${finalAttrs.version}-x86_64.AppImage";
-    hash = "sha256-w6bxVltxM47DsUBdqR3ePgikVZ6GzKNGK64v7cIwuHI=";
+    hash = "sha256-i9rcF7fGaCI/CpWywfKpQfZQFF8NFsjkhdTuCQcL15A=";
   };
 
   extraInstallCommands = ''
