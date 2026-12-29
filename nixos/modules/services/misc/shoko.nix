@@ -13,16 +13,21 @@ let
     mkPackageOption
     getExe
     optionalString
+    concatMapStrings
+    escapeShellArg
+    unique
     ;
 
   cfg = config.services.shoko;
 
-  shokoPlugins = pkgs.linkFarm "shoko-plugins" (
-    map (pkg: {
-      inherit (pkg) name;
-      path = "${pkg}/lib/${pkg.pname}";
-    }) cfg.plugins
-  );
+  # Shoko upgrades plugins on start, except for pinned ones.
+  pinPlugin =
+    plugin:
+    pkgs.symlinkJoin {
+      inherit (plugin) name;
+      paths = [ "${plugin}/lib/${plugin.pname}" ];
+      postBuild = "touch $out/.pinned";
+    };
 in
 {
   options = {
@@ -37,8 +42,8 @@ in
         description = ''
           The plugins to install.
 
-          Note that if there are plugins installed imperatively when this
-          option is used, they will be deleted.
+          Plugins installed through Shoko's own plugin manager are kept
+          alongside these.
         '';
       };
 
@@ -72,10 +77,19 @@ in
           rm -rf "$STATE_DIRECTORY/webui"
           ln -s '${cfg.webui}' "$STATE_DIRECTORY/webui"
         ''
-        + optionalString (cfg.plugins != [ ]) ''
-          rm -rf "$STATE_DIRECTORY/plugins"
-          ln -s '${shokoPlugins}' "$STATE_DIRECTORY/plugins"
-        '';
+        + ''
+          # This module used to link the whole directory from the Nix store.
+          if [ -L "$STATE_DIRECTORY/plugins" ]; then
+            rm "$STATE_DIRECTORY/plugins"
+          fi
+          mkdir -p "$STATE_DIRECTORY/plugins"
+
+          # Only remove the plugins linked from the Nix store.
+          find "$STATE_DIRECTORY/plugins" -maxdepth 1 -type l -lname '${builtins.storeDir}/*' -delete
+        ''
+        + concatMapStrings (plugin: ''
+          ln -sT ${escapeShellArg (pinPlugin plugin)} "$STATE_DIRECTORY/plugins/"${escapeShellArg plugin.name}
+        '') (unique cfg.plugins);
 
       serviceConfig = {
         Type = "simple";
