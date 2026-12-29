@@ -10,14 +10,14 @@
 
 stdenv.mkDerivation {
   pname = "systemdgenie";
-  version = "0.99.0-unstable-2026-11-05";
+  version = "0.99.0-unstable-2026-12-29";
 
   src = fetchFromGitLab {
     domain = "invent.kde.org";
     repo = "SystemdGenie";
     owner = "system";
-    rev = "000d19ed126881c9d853062bf8d7f18d14efed2c";
-    hash = "sha256-7Uf3zvlXn3IkQTMsV/aVSM9NCP/W4zMDQUmeYBrdJr8=";
+    rev = "822bf62f0010e7d29dfaf59326ec2c3b3590a19b";
+    hash = "sha256-/H/MbznQ/1nVuaeT7RR0wOCpSWfm5K0EY3lvFA74HBs=";
   };
 
   strictDeps = true;
