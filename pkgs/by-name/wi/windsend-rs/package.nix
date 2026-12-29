@@ -17,16 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "windsend-rs";
-  version = "1.7.5";
+  version = "1.8.1";
 
   src = fetchFromGitHub {
     owner = "doraemonkeys";
     repo = "WindSend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-we/msDVdxf9V8H14R4Sa5HX0/dALutLN8TIRhbDRLsw=";
+    hash = "sha256-e0R/EIfXVTw0PnWaSOoEKuQVFiHGPmBKz+uPmWKAsnE=";
   };
 
-  cargoHash = "sha256-q/BDHdS58j2Wa+Kq4XI1+Kh4oORog7CA57bMsV33Nws=";
+  cargoHash = "sha256-ARNfe9UsXvZKaIo2UcFS30oAAtPzNN3vkE1v4m7dXkE=";
 
   sourceRoot = "${finalAttrs.src.name}/windSend-rs";
 
