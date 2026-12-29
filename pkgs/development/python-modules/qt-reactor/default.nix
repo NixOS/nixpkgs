@@ -9,7 +9,7 @@
 }:
 
 buildPythonPackage (finalAttrs: {
-  pname = "qreactor-unstable";
+  pname = "qt-reactor";
   version = "0.6.1";
   pyproject = true;
 

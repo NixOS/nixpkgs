@@ -18220,8 +18220,6 @@ self: super: with self; {
 
   qrcodegen = callPackage ../development/python-modules/qrcodegen { qrcodegen = pkgs.qrcodegen; };
 
-  qreactor = callPackage ../development/python-modules/qreactor { };
-
   qscintilla = callPackage ../development/python-modules/qscintilla {
     useQt6 = false;
   };
@@ -18229,6 +18227,8 @@ self: super: with self; {
   qstylizer = callPackage ../development/python-modules/qstylizer { };
 
   qt-material = callPackage ../development/python-modules/qt-material { };
+
+  qt-reactor = callPackage ../development/python-modules/qt-reactor { };
 
   qt5reactor = callPackage ../development/python-modules/qt5reactor { };
 
