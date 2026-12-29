@@ -15,7 +15,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "robotframework-seleniumlibrary";
-  version = "6.9.0";
+  version = "6.10.0";
   pyproject = true;
 
   # no tests included in PyPI tarball
@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
     owner = "robotframework";
     repo = "SeleniumLibrary";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NiB1dJWivyDc1ucldQ2cs3jTWt3hHY6AGsboKPmY+mo=";
+    hash = "sha256-0jWpkqzqb/3q2/scdb59oBDogR9yjrMFvgPtwFBJjcc=";
   };
 
   build-system = [ setuptools ];
