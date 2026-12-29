@@ -1422,8 +1422,8 @@ in
       "sha256-AaHFaLhBzjTjCCzohGiuMpGnJgmr8OKAJGX4qT48RB4=";
 
   mypy-boto3-workspaces =
-    buildMypyBoto3Package "workspaces" "1.45.6"
-      "sha256-QqjGODDBskrVN4lU+EOxv+fuwbCEZn6ITf9bp4mliVc=";
+    buildMypyBoto3Package "workspaces" "1.45.9"
+      "sha256-8v74z5skVq5tbcbJJwnJu+RRyiF52CKVU7ZUDCTVUc0=";
 
   mypy-boto3-workspaces-web =
     buildMypyBoto3Package "workspaces-web" "1.45.0"
