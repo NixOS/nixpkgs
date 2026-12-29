@@ -134,6 +134,9 @@ in
       "unity3d"
       "enable"
     ] "The corresponding package was removed from nixpkgs in 2022.")
+    (mkRemovedOptionModule [ "security" "chromiumSuidSandbox" "enable" ]
+      "The Chromium SUID sandbox has been removed because upstream deprecated it in favor of the unprivileged user namespace sandbox many years ago."
+    )
     (mkRemovedOptionModule [ "programs" "way-cooler" ] (
       "way-cooler is abandoned by its author: "
       + "https://way-cooler.org/blog/2020/01/09/way-cooler-post-mortem.html"
