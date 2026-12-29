@@ -26,6 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-UtZI4fuDMPSJLVWMGqa0i2sxvgtlhz8OwLJ+12zejVs=";
   };
 
+  __structuredAttrs = true;
   strictDeps = true;
 
   nativeBuildInputs = [
