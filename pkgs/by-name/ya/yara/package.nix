@@ -15,6 +15,7 @@
   enableMagic ? true,
   file,
   enableStatic ? false,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -61,6 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
     patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" $out/bin/yara
   '';
 
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+  };
+
   __structuredAttrs = true;
 
   meta = {
@@ -71,5 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ fab ];
     mainProgram = "yara";
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "yara" ];
   };
 })
