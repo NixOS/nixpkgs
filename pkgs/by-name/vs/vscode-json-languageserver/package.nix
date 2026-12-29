@@ -19,13 +19,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vscode-json-languageserver";
-  version = "1.151.0";
+  version = "1.151.1";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "vscode";
     tag = finalAttrs.version;
-    hash = "sha256-qoab07xOqJYPA8OUUTD8/nuc67XXk2rbUr5X48epXbE=";
+    hash = "sha256-dZ2EQqYCRFInpN/PFLYSmT/YiWDlRf1DyKDvpWCQXBQ=";
   };
 
   # pnpm installs the workspace root's dependencies even with `--filter`
