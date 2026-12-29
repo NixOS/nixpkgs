@@ -30,19 +30,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastmcp";
-  version = "3.4.7";
+  version = "3.4.18";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PrefectHQ";
     repo = "fastmcp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EysVbtFbop5ENupc9T5EmtUSZ8osVtQSzpwa6rea/OQ=";
+    hash = "sha256-iNoXwka9GNKQ/zEQO9K2BGh3yB322JRfYwgsUtVWo0E=";
   };
 
   patches = [
     # Fix python 3.14 compatibility (https://github.com/PrefectHQ/fastmcp/pull/4796)
-    # TODO: remove when updating to the next release
+    # TODO: remove when updating to a release that includes this fix
     (fetchpatch {
       url = "https://github.com/PrefectHQ/fastmcp/commit/6be0ac8e15d35ff8f5121266855bc34c1158c9a1.patch";
       includes = [ "fastmcp_slim/fastmcp/tools/function_tool.py" ];
@@ -119,10 +119,14 @@ buildPythonPackage (finalAttrs: {
 
     # Requires prefab-ui (optional dependency)
     # https://github.com/NixOS/nixpkgs/pull/510123 adds the prefab-ui package.
+    "TestPickerForm"
     "TestPrefabAppConfig"
     "test_doc_examples_quality"
     "test_run_dev_apps_with_host"
     "test_run_dev_apps_log_panel_propagation"
+
+    # AssertionError: extra 'issuer': None field with mcp_1 1.30.0
+    "test_storage_data_structure"
 
     # AssertionError: assert 'INFO' == 'DEBUG'
     "test_temporary_settings"
