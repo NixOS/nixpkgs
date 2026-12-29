@@ -90,17 +90,6 @@ stdenv.mkDerivation (finalAttrs: {
     # cannot be made SUID in Nix.
     ./ssh-keysign-8.5.patch
   ]
-  ++ lib.optionals (lib.versions.majorMinor finalAttrs.version == "10.6") [
-    # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
-    (fetchpatch {
-      name = "openssh-auth-passwd-include-stdlib.patch";
-      url = "https://github.com/openssh/openssh-portable/commit/102bee7f3a873b39784c909ba238c90b0b4c395f.patch";
-      hash = "sha256-78EBwPsR5NREMGQYvfFLBeW6p4AyrnMs8rEGwdiTt0g=";
-    })
-
-    # Allow sshd to work with alternative memory allocators in 10.6p2.
-    ./seccomp-allow-map-noreserve.patch
-  ]
   ++ extraPatches fetchpatch;
 
   postPatch =
@@ -178,9 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
   )
   ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-libutil"
   ++ lib.optional (!linkOpenssl) "--without-openssl"
-  ++ lib.optional withExperimentalLdns (
-    if lib.versionAtLeast finalAttrs.version "10.7" then "--with-experimental-ldns" else "--with-ldns"
-  )
+  ++ lib.optional withExperimentalLdns "--with-experimental-ldns"
   ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
   ++ lib.optional withLinuxMemlock "--with-linux-memlock-onfault"
   ++ lib.optional withAudit "--with-audit=linux"
