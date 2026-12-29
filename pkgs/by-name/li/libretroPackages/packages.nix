@@ -267,5 +267,7 @@ lib.makeScope newScope (self: {
 
   x1 = self.callPackage ./cores/x1.nix { };
 
+  xemu = self.callPackage ./cores/xemu.nix { };
+
   yabause = self.callPackage ./cores/yabause.nix { };
 })
