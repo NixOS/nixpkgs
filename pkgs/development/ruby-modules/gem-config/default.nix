@@ -220,6 +220,7 @@ in
   };
 
   certified = attrs: {
+    meta.mainProgram = "certified-update";
     postInstall = ''
       installPath=$(cat $out/nix-support/gem-meta/install-path)
       rm $installPath/certs/ca-bundle.crt
