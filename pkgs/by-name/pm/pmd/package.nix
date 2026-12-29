@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pmd";
-  version = "7.30.0";
+  version = "7.31.0";
 
   src = fetchurl {
     url = "https://github.com/pmd/pmd/releases/download/pmd_releases/${finalAttrs.version}/pmd-dist-${finalAttrs.version}-bin.zip";
-    hash = "sha256-FPvzTby1HoleJ8M4mM1tfp0CixzCKuI6XosQD3U4RG4=";
+    hash = "sha256-u/+j1552r4B5ssh570fR3/CD9CsVOE0ItUsVJjwHeSU=";
   };
 
   nativeBuildInputs = [
