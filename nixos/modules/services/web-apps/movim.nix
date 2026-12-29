@@ -942,12 +942,17 @@ in
         before = [ "movim.service" ] ++ lib.optional (webServerService != null) webServerService;
         wants = [ "network.target" ];
         requires = [ "movim-data-setup.service" ] ++ lib.optional cfg.database.createLocally dbUnit;
-        after = [ "movim-data-setup.service" ] ++ lib.optional cfg.database.createLocally dbUnit;
+        after = [
+          "network.target"
+          "movim-data-setup.service"
+        ]
+        ++ lib.optional cfg.database.createLocally dbUnit;
       };
 
       services.movim = {
         description = "Movim daemon";
-        wantedBy = [ "multi-user.target" ];
+        wantedBy = [ "multi-user.target" ] ++ lib.optional (webServerService != null) webServerService;
+        before = lib.optional (webServerService != null) webServerService;
         wants = [
           "network.target"
           "local-fs.target"
@@ -956,14 +961,14 @@ in
           "movim-data-setup.service"
           "${phpExecutionUnit}.service"
         ]
-        ++ lib.optional cfg.database.createLocally dbUnit
-        ++ lib.optional (webServerService != null) webServerService;
+        ++ lib.optional cfg.database.createLocally dbUnit;
         after = [
+          "network.target"
+          "local-fs.target"
           "movim-data-setup.service"
           "${phpExecutionUnit}.service"
         ]
-        ++ lib.optional cfg.database.createLocally dbUnit
-        ++ lib.optional (webServerService != null) webServerService;
+        ++ lib.optional cfg.database.createLocally dbUnit;
         environment = {
           WS_PORT = toString cfg.port;
         };
@@ -972,6 +977,8 @@ in
           User = cfg.user;
           Group = cfg.group;
           WorkingDirectory = "${cfg.finalPackage}/share/php/movim";
+          Restart = "on-failure";
+          RestartSec = 5;
           ExecStart = "${lib.getExe cfg.finalPackage} start";
         };
       };
