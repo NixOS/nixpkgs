@@ -27,6 +27,11 @@ buildPythonPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/builtins/extractcode_libarchive-linux";
 
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "version='3.5.1.210531'" "version='${finalAttrs.version}'"
+  '';
+
   preBuild = ''
     pushd src/extractcode_libarchive/lib
 
