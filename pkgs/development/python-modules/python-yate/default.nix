@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-yate";
-  version = "0.5.1";
+  version = "0.5.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "eventphone";
     repo = "python-yate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j+n3DwzCs4G6Ee9opnRopqTx528Uwcw+OIF8MFY8+5Q=";
+    hash = "sha256-QA3U0Vz6ZZyjfY/ok9W7Mz/TaBSDeeCMakuLzRWMT6g=";
   };
 
   build-system = [
