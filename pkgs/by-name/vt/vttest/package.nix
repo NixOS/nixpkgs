@@ -6,14 +6,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vttest";
-  version = "20251205";
+  version = "20261208";
 
   src = fetchurl {
     urls = [
       "https://invisible-mirror.net/archives/vttest/vttest-${finalAttrs.version}.tgz"
       "https://invisible-island.net/archives/vttest/vttest-${finalAttrs.version}.tgz"
     ];
-    sha256 = "sha256-zWiG+a7+aj9sVm+mEnGlVxCQGnGEnGML9TdqqYS/d8w=";
+    sha256 = "sha256-qYJBeo4nGr+Yl1D8yBW9sleM9EU5Fa7CUUG8bF8b/N4=";
   };
 
   meta = {
