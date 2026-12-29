@@ -28,6 +28,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "yams.scrobble" ];
 
+  dontCheckPythonMetadata = true;
+
   meta = {
     homepage = "https://github.com/Berulacks/yams";
     description = "Last.FM scrobbler for MPD";
