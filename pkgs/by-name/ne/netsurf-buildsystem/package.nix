@@ -7,11 +7,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "netsurf-buildsystem";
-  version = "1.10";
+  version = "1.11";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/buildsystem-${finalAttrs.version}.tar.gz";
-    hash = "sha256-PT451WnkRnfEsXkSm95hTGV5jis+YlMWAjnR/W6uTXk=";
+    hash = "sha256-lm/KfsGie0cd0a5pHZorRvh+YaybW3XljAEWiDqN57c=";
   };
 
   strictDeps = true;
