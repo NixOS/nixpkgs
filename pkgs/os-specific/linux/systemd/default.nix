@@ -745,6 +745,7 @@ stdenv.mkDerivation (finalAttrs: {
       withNsresourced
       withMountfsd
       withNspawn
+      withRemote
       withRepart
       withReport
       withRust
