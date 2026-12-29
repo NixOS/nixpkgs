@@ -5,6 +5,7 @@
   electron,
   fetchFromGitHub,
   libsecret,
+  nixosTests,
   nodejs-slim_26,
   pkg-config,
   python3,
@@ -124,6 +125,10 @@ buildNpmPackage (finalAttrs: {
     rustc
     rustPlatform.cargoSetupHook
   ];
+
+  passthru.tests = {
+    inherit (nixosTests) bitwarden-directory-connector bitwarden-directory-connector-cli;
+  };
 
   meta = {
     description = "LDAP connector for Bitwarden";
