@@ -65,7 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Passphrase strength checking and enforcement";
     license = lib.licenses.bsd3;
     maintainers = [ ];
-    mainProgram = "passwdqc";
     platforms = lib.platforms.unix;
   };
 })
