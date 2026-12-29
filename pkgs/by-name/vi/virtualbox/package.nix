@@ -439,6 +439,6 @@ stdenv_32bit.mkDerivation (finalAttrs: {
       parthy
     ];
     platforms = [ "x86_64-linux" ];
-    mainProgram = "VirtualBox";
+    mainProgram = if headless then "VBoxManage" else "VirtualBox";
   };
 })
