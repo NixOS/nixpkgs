@@ -92,6 +92,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     changelog = "https://github.com/Oppzippy/OpenSCQ30/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ mkg20001 ];
-    mainProgram = "open-scq30";
+    mainProgram = "openscq30-gui";
   };
 })
