@@ -5,7 +5,6 @@
   aws-lc,
   sqlite,
   zstd,
-  protobuf,
   versionCheckHook,
   cmake,
   pkg-config,
@@ -16,13 +15,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "clash-rs";
-  version = "0.12.0";
+  version = "0.14.1";
 
   src = fetchFromGitHub {
-    owner = "Watfaq-legacy";
+    owner = "oxi-proxy";
     repo = "clash-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FH0Y8KzAEYX4pJs19ycxGfMS6pY/Ln0NbsxAvBxBCz0=";
+    hash = "sha256-N+cT5CNZqVM4YMXLjxfrV4XhbQWrjs96kQpmYEyo+ew=";
   };
 
   patches = [
@@ -30,13 +29,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./skip-npm-ci.patch
   ];
 
-  cargoHash = "sha256-RNtseWMb9AXLiV2eoGjjrA2swV+QDm617+Ynxplcu7k=";
+  cargoHash = "sha256-W3ai9GeRyjfC4rfcawQZATi3zRFvRAIpOYM1or7mysg=";
 
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
     sourceRoot = "${finalAttrs.src.name}/clash-dashboard";
-    hash = "sha256-qqPp+AA+UTXczM42q3yxUkYb96H9cfCaBVGMI+Zn2vU=";
+    hash = "sha256-dK9R0Vvrax2mCT5GOryAqdNpT5VJ7ZZo118ByGTCzdw=";
   };
 
   npmRoot = "clash-dashboard";
@@ -56,7 +55,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   nativeInstallCheckInputs = [
-    protobuf
     versionCheckHook
   ];
 
@@ -88,7 +86,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Custom protocol, rule based network proxy software";
-    homepage = "https://github.com/Watfaq-legacy/clash-rs";
+    homepage = "https://docs.oxi-proxy.dev/clash/";
+    changelog = "https://github.com/oxi-proxy/clash-rs/releases/tag/v${finalAttrs.version}";
     mainProgram = "clash";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ aaronjheng ];
