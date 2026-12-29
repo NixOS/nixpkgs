@@ -7,6 +7,7 @@
   fetchFromGitLab,
   qbs,
   qt6,
+  wrapGAppsHook3,
 }:
 
 let
@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     qbs
     qt6.wrapQtAppsHook
+    wrapGAppsHook3 # required for FileChooser
   ];
 
   buildInputs = [
@@ -69,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     qbs setup-qt --settings-dir . ${qtEnv}/bin/qmake qtenv
     qbs config --settings-dir . defaultProfile qtenv
-    qbs resolve --file valentina.qbs --settings-dir . config:release qbs.installPrefix:/ \
+    qbs resolve --file valentina.qbs --settings-dir . config:release qbs.installPrefix:$out \
       modules.buildconfig.enableUnitTests:false modules.buildconfig.enableCcache:false \
       modules.buildconfig.enableRPath:false modules.buildconfig.treatWarningsAsErrors:false
 
@@ -87,13 +89,16 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    qbs install --file valentina.qbs --settings-dir . --install-root $out config:release
+    qbs install --file valentina.qbs --settings-dir . --install-root / config:release
 
     runHook postInstall
   '';
 
+  dontWrapGApps = true;
+
   preFixup = ''
-    patchelf --add-rpath $out/lib/valentina $out/bin/valentina
+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+    patchelf --add-rpath $out/lib/valentina $out/bin/*
   '';
 
   meta = {
