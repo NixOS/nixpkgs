@@ -4,6 +4,7 @@
   fetchFromGitHub,
   pkg-config,
   oniguruma,
+  nixosTests,
 }:
 
 rustPlatform.buildRustPackage {
@@ -31,6 +32,10 @@ rustPlatform.buildRustPackage {
     cp ${./Cargo.lock} Cargo.lock
   '';
   cargoLock.lockFile = ./Cargo.lock;
+
+  passthru.tests = {
+    inherit (nixosTests) rktpb;
+  };
 
   meta = {
     description = "Rocket Powered Pastebin";

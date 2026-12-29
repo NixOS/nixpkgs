@@ -1661,6 +1661,7 @@ in
     ];
     rancherDistro = "rke2";
   };
+  rktpb = runTest ./rktpb.nix;
   rkvm = handleTest ./rkvm { };
   rmfakecloud = runTest ./rmfakecloud.nix;
   rnsd = runTest ./networking/rnsd.nix;
