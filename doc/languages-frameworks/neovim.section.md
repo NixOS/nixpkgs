@@ -1,5 +1,7 @@
 # Neovim {#neovim}
 
+*This section documents on packaging Neovim plugins and the lower-level neovim derivation. For info on how to set up and configure Neovim for regular use, see the [Neovim section of the NixOS manual](https://nixos.org/manual/nixos/unstable/#sec-neovim)*
+
 Install `neovim-unwrapped` to get a bare-bones Neovim to configure imperatively.
 This is the closest to what you encounter on other distributions.
 
