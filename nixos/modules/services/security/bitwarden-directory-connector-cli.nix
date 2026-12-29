@@ -334,5 +334,5 @@ in
     };
   };
 
-  meta.maintainers = with maintainers; [ Silver-Golden ];
+  meta = { inherit (pkgs.bitwarden-directory-connector-cli.meta) maintainers; };
 }
