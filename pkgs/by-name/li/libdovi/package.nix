@@ -1,25 +1,28 @@
 {
   lib,
   rustPlatform,
-  fetchCrate,
+  fetchFromGitHub,
   cargo-c,
   buildPackages,
   stdenv,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "libdovi";
-  version = "3.4.0";
+  version = "3.5.0";
 
   __structuredAttrs = true;
 
-  src = fetchCrate {
-    pname = "dolby_vision";
-    inherit (finalAttrs) version;
-    hash = "sha256-zYCBT10l4f4TCXzDbg8Uawx06/SylNxc89Yea2WmZuE=";
+  src = fetchFromGitHub {
+    owner = "quietvoid";
+    repo = "dovi_tool";
+    tag = "libdovi-${finalAttrs.version}";
+    hash = "sha256-Gifk4b8ApJzE8BvVJ1gs04qHr1nxwav7+uI86Czb/48=";
   };
 
-  cargoHash = "sha256-UL3+cJqifltgO4es8VLal48E+e7xAlks15HNEhWWDI4=";
+  sourceRoot = "${finalAttrs.src.name}/dolby_vision";
+  cargoHash = "sha256-NOP11AxotMDQZ4sfqhjkHxzfZ6PV5vlyFXabtPiroe8=";
 
   nativeBuildInputs = [ cargo-c ];
 
@@ -41,10 +44,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     runHook postCheck
   '';
 
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^libdovi-(.*)$"
+    ];
+  };
+
   meta = {
     description = "C library for Dolby Vision metadata parsing and writing";
-    homepage = "https://crates.io/crates/dolby_vision";
+    homepage = "https://github.com/quietvoid/dovi_tool/tree/main/dolby_vision";
+    changelog = "https://github.com/quietvoid/dovi_tool/blob/libdovi-${finalAttrs.version}/dolby_vision/CHANGELOG.md";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ plamper ];
   };
 })
