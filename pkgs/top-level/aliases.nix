@@ -779,7 +779,9 @@ mapAliases {
   disk-inventory-x = throw "disk-inventory-x has been removed as it only supported x86_64-darwin"; # Added 2026-07-12
   DisnixWebService = warnAlias "'DisnixWebService' has been renamed to 'disnix-web-service'" disnix-web-service; # Added 2026-01-14
   distant = throw "'distant' has been removed as it is no longer maintained"; # Added 2026-12-21
-  djgpp = warnAlias "'djgpp' has been renamed to 'djgpp_i586'" djgpp_i586; # Added 2026-12-27
+  djgpp = warnAlias "'djgpp' has been renamed to 'djgpp-i586'" djgpp-i586; # Added 2026-12-27
+  djgpp_i586 = warnAlias "'djgpp_i586' has been renamed to 'djgpp-i586'" djgpp-i586; # Added 2026-12-27
+  djgpp_i686 = warnAlias "'djgpp_i686' has been renamed to 'djgpp-i686'" djgpp-i686; # Added 2026-12-27
   djmount = throw "'djmount' has been removed as it is no longer maintained"; # Added 2026-05-19
   djvu2pdf = throw "'djvu2pdf' has been removed as it was unmaintained"; # Added 2026-09-20
   dleyna-connector-dbus = throw "'dleyna-connector-dbus' has been renamed to/replaced by 'dleyna'"; # Converted to throw 2025-10-27
