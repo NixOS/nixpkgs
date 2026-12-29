@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
     graphviz
   ];
 
+  strictDeps = true;
+
   cmakeFlags = [
     (lib.cmakeBool "EIGEN_BUILD_DOC" withDoc)
   ];
