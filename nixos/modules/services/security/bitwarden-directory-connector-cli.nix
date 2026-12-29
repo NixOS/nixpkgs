@@ -8,11 +8,23 @@ with lib;
 let
   cfg = config.services.bitwarden-directory-connector-cli;
 
-  settings = pkgs.writeText "bitwarden-directory-connector-cli-settings.json" (
-    builtins.toJSON {
-      directoryLdap = builtins.fromJSON cfg.ldap.finalJSON;
-      sync = builtins.fromJSON cfg.sync.finalJSON;
+  directory =
+    {
+      ldap = {
+        type = 0;
+        settings.directoryLdap = builtins.fromJSON cfg.ldap.finalJSON;
+        secret = "ldap.password";
+      };
+      entra = {
+        type = 1;
+        settings.directoryEntra = cfg.entra;
+        secret = "entra.key";
+      };
     }
+    .${cfg.directory};
+
+  settings = pkgs.writeText "bitwarden-directory-connector-cli-settings.json" (
+    builtins.toJSON (directory.settings // { sync = builtins.fromJSON cfg.sync.finalJSON; })
   );
 in
 {
@@ -37,6 +49,15 @@ in
       type = types.str;
       default = "*:0,15,30,45";
       description = "The interval when to run the connector. This uses systemd's OnCalendar syntax.";
+    };
+
+    directory = mkOption {
+      type = types.enum [
+        "ldap"
+        "entra"
+      ];
+      default = "ldap";
+      description = "The type of directory to sync from.";
     };
 
     ldap = mkOption {
@@ -117,6 +138,29 @@ in
           };
         }
       );
+    };
+
+    entra = {
+      tenant = mkOption {
+        type = types.str;
+        description = "The Entra ID tenant to sync from.";
+        example = "example.onmicrosoft.com";
+      };
+
+      applicationId = mkOption {
+        type = types.str;
+        description = "Application (client) ID of the app registration to authenticate as.";
+        example = "00000000-0000-0000-0000-000000000000";
+      };
+
+      identityAuthority = mkOption {
+        type = types.enum [
+          "login.microsoftonline.com"
+          "login.microsoftonline.us"
+        ];
+        default = "login.microsoftonline.com";
+        description = "The host to authenticate with.";
+      };
     };
 
     sync = mkOption {
@@ -216,7 +260,7 @@ in
             };
             userFilter = mkOption {
               type = types.str;
-              description = "LDAP filter for users.";
+              description = "LDAP or [Entra ID](https://bitwarden.com/help/microsoft-entra-id/#specify-sync-filters) filter for users.";
               example = "(memberOf=cn=sales,ou=groups,dc=example,dc=com)";
               default = "";
             };
@@ -243,7 +287,7 @@ in
             };
             groupFilter = mkOption {
               type = types.str;
-              description = "LDAP filter for groups.";
+              description = "LDAP or [Entra ID](https://bitwarden.com/help/microsoft-entra-id/#specify-sync-filters) filter for groups.";
               example = "(cn=sales)";
               default = "";
             };
@@ -256,6 +300,11 @@ in
       ldap = mkOption {
         type = types.str;
         description = "Path to file that contains LDAP password for user in {option}`ldap.username";
+      };
+
+      entra = mkOption {
+        type = types.str;
+        description = "Path to file that contains the client secret of the Entra ID app registration.";
       };
 
       bitwarden = {
@@ -317,8 +366,8 @@ in
           ${lib.getExe cfg.package} login
 
           # final config
-          ${lib.getExe cfg.package} config directory 0
-          ${lib.getExe cfg.package} config ldap.password --secretfile ${cfg.secrets.ldap}
+          ${lib.getExe cfg.package} config directory ${toString directory.type}
+          ${lib.getExe cfg.package} config ${directory.secret} --secretfile ${cfg.secrets.${cfg.directory}}
         '';
 
         serviceConfig = {
