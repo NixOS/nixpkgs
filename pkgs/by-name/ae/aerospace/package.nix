@@ -59,7 +59,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/nikitabobko/AeroSpace";
     description = "i3-like tiling window manager for macOS";
     platforms = lib.platforms.darwin;
-    maintainers = with lib.maintainers; [ alexandru0-dev ];
+    maintainers = with lib.maintainers; [
+      alexandru0-dev
+      kinnrai
+    ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 })
