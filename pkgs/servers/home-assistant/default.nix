@@ -74,11 +74,12 @@ let
           hash = "sha256-adkcUuPl0jdJjkBINCTW4Kmc16C/HzL+jaRZB/Qr09A=";
         };
 
-        nativeBuildInputs = with self; [
+        build-system = with self; [
+          packaging
           setuptools
         ];
 
-        propagatedBuildInputs = with self; [
+        dependencies = with self; [
           requests
         ];
 
