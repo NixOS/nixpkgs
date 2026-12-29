@@ -41,7 +41,7 @@ let
 in
 backendStdenv.mkDerivation (finalAttrs: {
   pname = "basalt-llm";
-  version = "0.11.0";
+  version = "0.12.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -50,7 +50,7 @@ backendStdenv.mkDerivation (finalAttrs: {
     owner = "jesdga95";
     repo = "basalt";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SBGgMr8dFqjpqv6jgAZiVTG3oJzPfXgNJAOaTzDZ9BY=";
+    hash = "sha256-SktTP8svKizvH5j4sjXiAiG0ux7fvUBNgEiZUMunPRg=";
   };
 
   nativeBuildInputs = [

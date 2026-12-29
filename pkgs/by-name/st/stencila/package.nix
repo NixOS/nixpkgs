@@ -41,6 +41,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--bin=stencila"
   ];
 
+  # Upstream enables thin LTO, whose phase is silent and may exceed build
+  # timeouts. Disabling it showed no measurable runtime difference.
+  env.CARGO_PROFILE_RELEASE_LTO = "false";
+
   nativeBuildInputs = [
     cmake
     pkg-config

@@ -1,18 +1,18 @@
 {
-  "version": "2026.3.1",
-  "buildNumber": "263.8311.190",
+  "version": "2026.3.2",
+  "buildNumber": "263.9005.84",
   "urls": {
     "x86_64-linux": {
-      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1.tar.gz",
-      "hash": "sha256-TH0mvZJB4Yj2pBnCLSLOCFEP0KdpSJVzYmmHvtFepPU="
+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.2.tar.gz",
+      "hash": "sha256-wZRhZZ3AfsWBy05DuK0YSaQkK9kLV0OVGHdIzB6HkHA="
     },
     "aarch64-linux": {
-      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1-aarch64.tar.gz",
-      "hash": "sha256-vvXf0jJGTw0KhyzlIOxHPooLFvqp5u0jFhDXPY9YxTg="
+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.2-aarch64.tar.gz",
+      "hash": "sha256-SrRm2KZW13CY5hSFRfcOA6YnlN81ZRIAOwO3PYYg1qQ="
     },
     "aarch64-darwin": {
-      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.1-aarch64.dmg",
-      "hash": "sha256-idjCHqQCK7l/SRy4vsI+TfIpC9nOu0FZGyym6UbybTA="
+      "url": "https://download.jetbrains.com/idea/ideaIU-2026.3.2-aarch64.dmg",
+      "hash": "sha256-8K21j8+b8RX41cBmaE206EBYsIQFXo0+cFj9bNonYbo="
     }
   }
 }

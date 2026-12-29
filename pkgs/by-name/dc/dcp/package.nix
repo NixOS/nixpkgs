@@ -15,16 +15,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "dcp";
-  version = "0.27.5";
+  version = "0.28.0";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "dcp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ppAiDrX5XNj2tmvKcDKQsG+Lt6fFW0BE65gJRmDZucg=";
+    hash = "sha256-Woiz4qdxpURws7UvRWej5VaAHDmHgEYIBQCFzr+Ggls=";
   };
 
-  vendorHash = "sha256-Aq7yj3CJ9OiyEi7rEHWpOn9nkshcWrCMASzt5a2lvsI=";
+  vendorHash = "sha256-TdMq0wLBJCjfv2ov/cl2ZIViPNIbmMLxbenR5ULpSUE=";
 
   # This is required so we:
   # - Delete an inconsistent vendor directory from upstream

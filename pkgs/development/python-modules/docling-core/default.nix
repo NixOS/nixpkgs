@@ -53,6 +53,9 @@ buildPythonPackage (finalAttrs: {
 
   pythonRelaxDeps = [
     "defusedxml"
+    # Upstream has not declared compatibility with doclang 0.12 yet:
+    # https://github.com/docling-project/docling-core/blob/v2.110.0/pyproject.toml#L55
+    "doclang"
     "pillow"
     "pydantic-settings"
     "typer"

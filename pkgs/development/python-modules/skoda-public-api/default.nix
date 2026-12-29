@@ -9,7 +9,7 @@
   pydantic,
   pygments,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pyyaml,
   setuptools,
 }:
@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     aresponses
     pytest-asyncio
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   # These tests call the live Škoda test API.
