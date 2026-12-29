@@ -18,7 +18,10 @@ buildPythonPackage rec {
   };
 
   nativeBuildInputs = [ flit-core ];
-  propagatedBuildInputs = [
+
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
+  dependencies = [
     mistune
     nh3
   ];
