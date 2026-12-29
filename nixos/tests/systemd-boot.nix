@@ -359,6 +359,33 @@ in
     }
   );
 
+  # With an immutable /etc, machine-id is empty during the installation.
+  emptyMachineId = runTest (
+    { lib, ... }:
+    {
+      name = "systemd-boot-empty-machine-id";
+      meta.maintainers = with lib.maintainers; [ rvdp ];
+
+      nodes.machine = common;
+
+      testScript = ''
+        machine.start()
+        machine.wait_for_unit("multi-user.target")
+
+        machine.succeed("grep '^machine-id ' /boot/loader/entries/nixos-*.conf")
+
+        machine.succeed("touch /tmp/machine-id")
+        machine.succeed("mount --bind /etc /etc")
+        machine.succeed("mount -o remount,bind,ro /etc")
+        machine.succeed("mount --bind /tmp/machine-id /etc/machine-id")
+        machine.succeed("NIXOS_INSTALL_BOOTLOADER=1 /run/current-system/bin/switch-to-configuration boot")
+
+        machine.succeed("grep '^linux ' /boot/loader/entries/nixos-*.conf")
+        machine.fail("grep '^machine-id' /boot/loader/entries/nixos-*.conf")
+      '';
+    }
+  );
+
   # Check that specialisations create corresponding boot entries.
   specialisation = runTest (
     { pkgs, lib, ... }:

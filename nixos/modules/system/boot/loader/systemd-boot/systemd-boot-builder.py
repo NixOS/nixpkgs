@@ -507,11 +507,16 @@ def install_bootloader(args: argparse.Namespace) -> None:
         # bootctl uses fopen() with modes "wxe" and fails if the file exists.
         LOADER_CONF.unlink(missing_ok=True)
 
-        run(
-            [f"{SYSTEMD}/bin/bootctl", f"--esp-path={EFI_SYS_MOUNT_POINT}"]
-            + bootctl_flags
-            + ["install"]
-        )
+        with tempfile.TemporaryDirectory() as unused_conf_root:
+            if machine_id is None:
+                # Without a machine-id, bootctl saves an entry token in /etc/kernel,
+                # which fails if /etc is read-only. NixOS does not use the token.
+                os.environ["KERNEL_INSTALL_CONF_ROOT"] = unused_conf_root
+            run(
+                [f"{SYSTEMD}/bin/bootctl", f"--esp-path={EFI_SYS_MOUNT_POINT}"]
+                + bootctl_flags
+                + ["install"]
+            )
     else:
         # Let bootctl compare versions itself. Over Varlink, an already
         # current binary comes back as an io.systemd.System error carrying
