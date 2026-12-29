@@ -3659,6 +3659,11 @@
     githubId = 14111;
     name = "Brandon Dimcheff";
   };
+  bea4dev = {
+    name = "bea4dev";
+    github = "bea4dev";
+    githubId = 34712108;
+  };
   beardhatcode = {
     name = "Robbert Gurdeep Singh";
     email = "nixpkgs@beardhatcode.be";
