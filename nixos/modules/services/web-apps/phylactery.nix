@@ -41,8 +41,9 @@ in
 
       wantedBy = [ "multi-user.target" ];
 
+      unitConfig.ConditionPathExists = cfg.library;
+
       serviceConfig = {
-        ConditionPathExists = cfg.library;
         DynamicUser = true;
         ExecStart = "${cfg.package}/bin/phylactery";
       };
