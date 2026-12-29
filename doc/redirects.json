@@ -194,12 +194,6 @@
   "installfonts-installfont-exampleusage": [
     "index.html#installfonts-installfont-exampleusage"
   ],
-  "javascript-buildNpmPackage-npmFlags": [
-    "index.html#javascript-buildNpmPackage-npmFlags"
-  ],
-  "javascript-buildNpmPackage-npmWorkspace": [
-    "index.html#javascript-buildNpmPackage-npmWorkspace"
-  ],
   "julec-hook": [
     "index.html#julec-hook"
   ],
@@ -315,7 +309,8 @@
     "index.html#nostrictaliasing"
   ],
   "npm-build-hook": [
-    "index.html#npm-build-hook"
+    "index.html#npm-build-hook",
+    "index.html#npm-build-hook-honored-variables"
   ],
   "npm-build-hook-dont": [
     "index.html#npm-build-hook-dont"
@@ -329,8 +324,8 @@
   "npm-build-hook-flags": [
     "index.html#npm-build-hook-flags"
   ],
-  "npm-build-hook-honored-variables": [
-    "index.html#npm-build-hook-honored-variables"
+  "npm-build-hook-global-flags": [
+    "index.html#npm-build-hook-global-flags"
   ],
   "npm-build-hook-script": [
     "index.html#npm-build-hook-script"
@@ -341,8 +336,12 @@
   "npm-build-hook-variables": [
     "index.html#npm-build-hook-variables"
   ],
+  "npm-build-hook-workspace": [
+    "index.html#npm-build-hook-workspace"
+  ],
   "npm-config-hook": [
-    "index.html#npm-config-hook"
+    "index.html#npm-config-hook",
+    "index.html#npm-config-hook-honored-variables"
   ],
   "npm-config-hook-deps": [
     "index.html#npm-config-hook-deps"
@@ -350,8 +349,8 @@
   "npm-config-hook-exclusive-variables": [
     "index.html#npm-config-hook-exclusive-variables"
   ],
-  "npm-config-hook-honored-variables": [
-    "index.html#npm-config-hook-honored-variables"
+  "npm-config-hook-global-flags": [
+    "index.html#npm-config-hook-global-flags"
   ],
   "npm-config-hook-install-flags": [
     "index.html#npm-config-hook-install-flags"
@@ -365,11 +364,15 @@
   "npm-config-hook-variables": [
     "index.html#npm-config-hook-variables"
   ],
+  "npm-config-hook-workspace": [
+    "index.html#npm-config-hook-workspace"
+  ],
   "npm-config-hook-writable-cache": [
     "index.html#npm-config-hook-writable-cache"
   ],
   "npm-install-hook": [
-    "index.html#npm-install-hook"
+    "index.html#npm-install-hook",
+    "index.html#npm-install-hook-honored-variables"
   ],
   "npm-install-hook-dont": [
     "index.html#npm-install-hook-dont"
@@ -380,8 +383,8 @@
   "npm-install-hook-exclusive-variables": [
     "index.html#npm-install-hook-exclusive-variables"
   ],
-  "npm-install-hook-honored-variables": [
-    "index.html#npm-install-hook-honored-variables"
+  "npm-install-hook-global-flags": [
+    "index.html#npm-install-hook-global-flags"
   ],
   "npm-install-hook-prune-flags": [
     "index.html#npm-install-hook-prune-flags"
@@ -391,6 +394,9 @@
   ],
   "npm-install-hook-variables": [
     "index.html#npm-install-hook-variables"
+  ],
+  "npm-install-hook-workspace": [
+    "index.html#npm-install-hook-workspace"
   ],
   "pkgConfigCheckHook": [
     "index.html#pkgConfigCheckHook"
@@ -449,6 +455,19 @@
   "sec-buildEnv-exceptions": [
     "index.html#sec-buildEnv-exceptions"
   ],
+  "build-npm-package": [
+    "index.html#build-npm-package",
+    "index.html#javascript-buildNpmPackage",
+    "index.html#javascript-buildNpmPackage-npmFlags",
+    "index.html#javascript-buildNpmPackage-npmWorkspace"
+  ],
+  "build-npm-package-attributes": [
+    "index.html#build-npm-package-attributes",
+    "index.html#javascript-buildNpmPackage-arguments"
+  ],
+  "build-npm-package-usage": [
+    "index.html#build-npm-package-usage"
+  ],
   "sec-building-packages-with-llvm": [
     "index.html#sec-building-packages-with-llvm"
   ],
@@ -469,6 +488,16 @@
   ],
   "sec-darwin-libcxx-versions": [
     "index.html#sec-darwin-libcxx-versions"
+  ],
+  "fetch-npm-deps": [
+    "index.html#fetch-npm-deps",
+    "index.html#javascript-buildNpmPackage-fetchNpmDeps"
+  ],
+  "fetch-npm-deps-attributes": [
+    "index.html#fetch-npm-deps-attributes"
+  ],
+  "fetch-npm-deps-usage": [
+    "index.html#fetch-npm-deps-usage"
   ],
   "sec-functions-library-treefmt": [
     "index.html#sec-functions-library-treefmt"
@@ -3972,17 +4001,8 @@
   "javascript-tool-specific": [
     "index.html#javascript-tool-specific"
   ],
-  "javascript-buildNpmPackage": [
-    "index.html#javascript-buildNpmPackage"
-  ],
-  "javascript-buildNpmPackage-arguments": [
-    "index.html#javascript-buildNpmPackage-arguments"
-  ],
   "javascript-buildNpmPackage-prefetch-npm-deps": [
     "index.html#javascript-buildNpmPackage-prefetch-npm-deps"
-  ],
-  "javascript-buildNpmPackage-fetchNpmDeps": [
-    "index.html#javascript-buildNpmPackage-fetchNpmDeps"
   ],
   "javascript-buildNpmPackage-importNpmLock": [
     "index.html#javascript-buildNpmPackage-importNpmLock"
