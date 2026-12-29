@@ -45,7 +45,8 @@ buildGoModule (finalAttrs: {
   postPatch = ''
     substituteInPlace ./web/build-wasm.sh \
       --replace-fail 'go.mau.fi/gomuks/version.Tag=$(git describe --exact-match --tags 2>/dev/null)' "go.mau.fi/gomuks/version.Tag=${finalAttrs.src.tag}" \
-      --replace-fail 'go.mau.fi/gomuks/version.Commit=$(git rev-parse HEAD)' "go.mau.fi/gomuks/version.Commit=unknown"
+      --replace-fail 'go.mau.fi/gomuks/version.Commit=$(git rev-parse HEAD)' "go.mau.fi/gomuks/version.Commit=unknown" \
+      --replace-fail 'go.mau.fi/gomuks/version.BuildTime=`date -Iseconds`' 'go.mau.fi/gomuks/version.BuildTime=$(date -u -d @$SOURCE_DATE_EPOCH -Iseconds)'
   '';
 
   doCheck = false;
@@ -58,7 +59,7 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-X 'go.mau.fi/gomuks/version.Tag=${finalAttrs.src.tag}'"
     "-X 'go.mau.fi/gomuks/version.Commit=unknown'"
-    "-X \"go.mau.fi/gomuks/version.BuildTime=$(date -Iseconds)\""
+    "-X 'go.mau.fi/gomuks/version.BuildTime=$(date -u -d @$SOURCE_DATE_EPOCH -Iseconds)'"
     "-X \"maunium.net/go/mautrix.GoModVersion=$(cat go.mod | grep 'maunium.net/go/mautrix ' | head -n1 | awk '{ print $2 })\""
   ];
 

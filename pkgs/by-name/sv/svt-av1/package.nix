@@ -66,5 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     mainProgram = "SvtAv1EncApp";
     platforms = lib.platforms.unix;
+    maintainers = with lib.maintainers; [ rawquartz ];
   };
 })

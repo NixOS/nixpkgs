@@ -72,6 +72,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
     "cryptography"
     "oci"
     "prompt-toolkit"
+    "python-dateutil"
     "pyOpenSSL"
     "terminaltables"
     "certifi"

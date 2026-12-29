@@ -46,14 +46,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "docling-jobkit";
-  version = "3.9.1";
+  version = "3.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "docling-project";
     repo = "docling-jobkit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tRws9cRy8zEuy16f/ZTAT99SiAfpVKKtwjnVIa6OLFk=";
+    hash = "sha256-elKaVNfNsLV7yp0dytK7eZmGH0NvuBp9qqQ0l7lmIyI=";
   };
 
   build-system = [
@@ -137,6 +137,7 @@ buildPythonPackage (finalAttrs: {
     "test_convert_url"
     "test_convert_warmup"
     "test_convert_with_callbacks"
+    "test_convert_documents_passes_normalized_page_range"
     "test_replicated_convert"
     "test_threaded_request_reaches_conversion"
 
@@ -144,6 +145,7 @@ buildPythonPackage (finalAttrs: {
     # dependencies are not packaged in nixpkgs
     "test_builtin_source_connectors_registered"
     "test_builtin_target_connectors_registered"
+    "test_every_connector_has_a_server_identity_decision"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Flaky due to comparison with magic object
