@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "serialdv";
-  version = "1.1.5";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "f4exb";
     repo = "serialdv";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-uswddoIpTXqsvjM2/ygdud9jZHTemLn9Dlv9FBXXKow=";
+    sha256 = "sha256-ziDtd7XoDHtUKRxlVgPTQ0FJPrvSY05OCgcaBPncxQs=";
   };
 
   nativeBuildInputs = [ cmake ];

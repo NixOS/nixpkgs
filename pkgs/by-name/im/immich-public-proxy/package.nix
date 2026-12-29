@@ -9,15 +9,15 @@
 }:
 buildNpmPackage rec {
   pname = "immich-public-proxy";
-  version = "4.2.0";
+  version = "4.3.1";
   src = fetchFromGitHub {
     owner = "alangrainger";
     repo = "immich-public-proxy";
     tag = "v${version}";
-    hash = "sha256-T146Sco4D82bWOM+xt+HRMUbjZVWpMWWupHzoj+tLiQ=";
+    hash = "sha256-e6fzJsWNSwQakc0Vfnk0VrMqC5dXbHdshNGXcBIc16M=";
   };
 
-  npmDepsHash = "sha256-P9md3D8Lyya1U+YR8OulguzxGt5+wr9fIpNKnZTeXQA=";
+  npmDepsHash = "sha256-eLfGCFHLPURpS3Cv+WffSUDO9ebzUWvNWGWDiInrYbQ=";
 
   nativeBuildInputs = [ makeWrapper ];
 

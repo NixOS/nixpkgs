@@ -8,13 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "human-readable";
-  version = "2.0.3";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "human_readable";
     inherit (finalAttrs) version;
-    hash = "sha256-P4Ef1W7oZpVyyy7J+FK1PuBwB0jlPDaVcx/9mrT8Uks=";
+    hash = "sha256-XPm9VyqukDpNZEOL4lYXfuHsxi8FCvl/fOL1+g0k110=";
   };
 
   build-system = [

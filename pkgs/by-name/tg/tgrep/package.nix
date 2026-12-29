@@ -12,7 +12,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "tgrep";
-  version = "1.3.3";
+  version = "1.3.4";
   __structuredAttrs = true;
   __darwinAllowLocalNetworking = true;
 
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "microsoft";
     repo = "tgrep";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-4+Po6eOI1phcHpTTfeXt4FwipNNM3/SmcruXPWgGNws=";
+    hash = "sha256-3xWQBRmxcFen90AfxjmZyTYhgQI/STCQPx72OEXs0E4=";
   };
 
-  cargoHash = "sha256-XiQbIIqsxaOPMNYjvi95E47tF2nm2Xr27xp04OdQrPY=";
+  cargoHash = "sha256-fSq+aDlFHFeUXlKnzlgK50CZIEOw1IqWnIqHtsm1ZR0=";
 
   nativeBuildInputs = [ pkg-config ];
 

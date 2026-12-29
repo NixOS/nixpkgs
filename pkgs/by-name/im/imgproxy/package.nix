@@ -13,16 +13,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "imgproxy";
-  version = "4.0.27";
+  version = "4.0.28";
 
   src = fetchFromGitHub {
     owner = "imgproxy";
     repo = "imgproxy";
-    hash = "sha256-ntusd/zzBDK/ZRBOtW15xKpe1QJAOsVEgUknIBd+77A=";
+    hash = "sha256-uA6DM7JJS8MmgchY5O7hU81wX6ZLd63wwiUAQdhsyRw=";
     rev = "v${finalAttrs.version}";
   };
 
-  vendorHash = "sha256-QULisDX3GLXmSFXElg+sJ3+tHbn0PvPkXJzClf97y+8=";
+  vendorHash = "sha256-qlMRONmDfUOnai73Zr5zZtsnvx+uitK/zsrWb1PkZM8=";
 
   nativeBuildInputs = [
     pkg-config

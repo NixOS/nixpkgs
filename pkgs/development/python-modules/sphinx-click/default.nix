@@ -17,7 +17,7 @@
 
 buildPythonPackage rec {
   pname = "sphinx-click";
-  version = "6.2.0";
+  version = "6.3.0";
   pyproject = true;
 
   build-system = [
@@ -55,7 +55,7 @@ buildPythonPackage rec {
   src = fetchPypi {
     inherit version;
     pname = "sphinx_click";
-    hash = "sha256-/Hi0FUpOUVlGLjbeVbhkN0fabNqGs7Uqi7YiieYDd2w=";
+    hash = "sha256-K/+LeTyf/WVglAnhWmXx8BnK8CrRYOvog3sfpOG8G8A=";
   };
 
   meta = {

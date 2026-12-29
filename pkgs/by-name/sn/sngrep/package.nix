@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sngrep";
-  version = "1.10.0";
+  version = "1.10.1";
 
   src = fetchFromGitHub {
     owner = "irontec";
     repo = "sngrep";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-gq/D3CyltuGhrKbG4JgxkyW3mXaggOBja5Kkq1VyFOI=";
+    hash = "sha256-0GEcTF/KAXWJ0C/GXsC30wJ9DZU2lSYXxqcfXf8fxd0=";
   };
 
   nativeBuildInputs = [

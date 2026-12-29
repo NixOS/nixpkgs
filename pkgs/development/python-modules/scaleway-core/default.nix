@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "scaleway-core";
-  version = "2.12.0";
+  version = "2.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scaleway";
     repo = "scaleway-sdk-python";
     tag = finalAttrs.version;
-    hash = "sha256-JvlCCy0RrOUGuwWcWqQdvRfCVtooNvkjpIBxb6NPOSY=";
+    hash = "sha256-emwdoGzT5halGHv2EjcleQsTWNB85jYjwX3akb/6GNY=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";

@@ -205,7 +205,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # GPUI (Blade) dlopen()s its Vulkan/Wayland/GL backends at runtime, so they
   # are invisible to the linker and must be on the wrapper's search path.
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-    for program in openlogi-desktop openlogi-overlay; do
+    for program in openlogi-agent openlogi-desktop openlogi-overlay; do
       wrapProgram "$out/bin/$program" \
         --suffix LD_LIBRARY_PATH : "${
           lib.makeLibraryPath [
