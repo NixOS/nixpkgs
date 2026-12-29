@@ -7,17 +7,17 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "terminal-space-program";
-  version = "0.75.2";
+  version = "1.0.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jasonfen";
     repo = "terminal-space-program";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fEATKIM65qYSR7ODNd6eq5kY8ZH3ADWXSyLbkGTXdcE=";
+    hash = "sha256-/LoI8slLngLVCPJoKMM6R/GFsgU/9FNB3CZ7IoZAAI0=";
   };
 
-  vendorHash = "sha256-DtzGzLe5HMasMZdfO3h1VTBKGFuANyQExY/2mireTEE=";
+  vendorHash = "sha256-qqywFQG/qkgIdnTnMpA5efdlnJjzzKsW5C5cOzMiTdw=";
 
   ldflags = [
     "-X github.com/jasonfen/terminal-space-program/internal/version.Version=${finalAttrs.version}"
@@ -41,7 +41,7 @@ buildGoModule (finalAttrs: {
     description = "Terminal-native orbital-mechanics rocket simulator";
     homepage = "https://terminalspaceprogram.com";
     changelog = "https://github.com/jasonfen/terminal-space-program/blob/main/docs/version-history.md";
-    license = lib.licenses.mit;
+    license = lib.licenses.agpl3Only;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [
       tomasrivera
