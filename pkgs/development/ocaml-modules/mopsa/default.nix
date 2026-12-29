@@ -8,6 +8,7 @@
   flint,
   mpfr,
   pplite,
+  qcheck-core,
   ocaml,
   menhir,
   apron,
@@ -19,15 +20,15 @@
 
 buildDunePackage (finalAttrs: {
   pname = "mopsa";
-  version = "1.1";
+  version = "1.2-unstable-2026-10-02";
 
   minimalOCamlVersion = "4.13";
 
   src = fetchFromGitLab {
     owner = "mopsa";
     repo = "mopsa-analyzer";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-lO5dtGAl1dq8oJco/hPXrAbN05rKc62Zrci/8CLrQ0c=";
+    rev = "f168a9c025738d4940cfb6a281dde258c871da73";
+    hash = "sha256-g4clKiGt2jMQ6VuOENRfYk9WYTUFukITMVFnRDjScPE=";
   };
 
   nativeBuildInputs = [
@@ -50,6 +51,8 @@ buildDunePackage (finalAttrs: {
     yojson
     zarith
   ];
+
+  checkInputs = [ qcheck-core ];
 
   postPatch = ''
     patchShebangs bin

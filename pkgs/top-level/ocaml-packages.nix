@@ -1429,7 +1429,7 @@ let
         monolith = callPackage ../development/ocaml-modules/monolith { };
 
         mopsa = callPackage ../development/ocaml-modules/mopsa {
-          inherit (pkgs.llvmPackages_19) clang libclang libllvm;
+          inherit (pkgs.llvmPackages_22) clang libclang libllvm;
           inherit (pkgs) flint;
         };
 
