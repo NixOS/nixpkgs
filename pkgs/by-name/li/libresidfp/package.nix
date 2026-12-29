@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libresidfp";
-  version = "1.3.0";
+  version = "1.3.1";
 
   src = fetchFromGitHub {
     owner = "libsidplayfp";
     repo = "libresidfp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MvPunmRmrjiEWE2434OzMPP7zkPHtoRWDzH6KknWtBA=";
+    hash = "sha256-MWlge7gGsdt/EMAd9AJhTxBUZzvflUAkABv1UgsBpQc=";
   };
 
   strictDeps = true;

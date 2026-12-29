@@ -22,14 +22,14 @@
 
 buildPythonPackage rec {
   pname = "mobly";
-  version = "1.13.1";
+  version = "1.14";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "mobly";
     tag = version;
-    hash = "sha256-J0mP7l2JXZDSuQm5vsLB87zbFK7MmP5xc8T7qDS34M4=";
+    hash = "sha256-INOJpXT2GJZLXs83V0Grq2StqI8ZOAiQwDRX6Wmc4bg=";
   };
 
   build-system = [ setuptools ];

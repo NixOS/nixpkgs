@@ -13,14 +13,14 @@
 }:
 let
   pname = "headplane";
-  version = "0.8.3";
+  version = "0.8.4";
   goVendorHash = "sha256-Unjq1QCckuY+xO4HLaNfMJbsjSSv9WYAYeb5OqOR/P0=";
   pnpmDepsHash = "sha256-EbEmOdc9OnhHnOO3iFafIcjRfxqXiWZBJ2yI25hnABY=";
   src = fetchFromGitHub {
     owner = "tale";
     repo = "headplane";
     tag = "v${version}";
-    hash = "sha256-aZIQcXEq5RRNCYncmPJ1GWfkomz/tp245QtF7clD4x8=";
+    hash = "sha256-BmEmrti0fv03EdRW7IYFZecGN4Bky6PcOF2O2636uv0=";
   };
 
   headplaneSshWasm = buildGo127Module {

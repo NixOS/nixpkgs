@@ -31,13 +31,13 @@
   },
   {
     "pname": "NBitcoin",
-    "version": "10.0.24",
-    "hash": "sha256-H589BWOjDBUzgbevP1e6Nix1mEHUMlg0StgWJgk6WYk="
+    "version": "10.0.26",
+    "hash": "sha256-8J3u8p8Yj2O7tc3u5eEE/GKTfXC1ffw7c/RsfNgBmX0="
   },
   {
     "pname": "NBitcoin.Altcoins",
-    "version": "6.0.14",
-    "hash": "sha256-ASVl9FCxBJbXq6Da7Km156Swrojv+aV5aGDTxtA+pS4="
+    "version": "6.0.16",
+    "hash": "sha256-EHVhNJqN/6p40qEeY8bOHbrI7pVGncCkZO3QDwMlJ60="
   },
   {
     "pname": "NETStandard.Library.Ref",

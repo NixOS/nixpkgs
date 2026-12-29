@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-tpc";
-  version = "1.0.12";
+  version = "1.0.13";
 
   src = fetchFromGitHub {
     owner = "pingcap";
     repo = "go-tpc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-O+zHHSjucFh8T42P/IQAA993DmskJfoo1WdO8T95I88=";
+    hash = "sha256-ImakrFnknET2KWSRll5hqIHP2T4KM5XbFXDbdONro1I=";
   };
 
-  vendorHash = "sha256-JInXHnHW5jfKism5OscYSJJjBBB7URYLSVpo4EJ/HAs=";
+  vendorHash = "sha256-Uh8mEALz9VEkp5dRCJuhw2y02Plo4w9tTb3kgKc5OhY=";
 
   ldflags = [
     "-s"

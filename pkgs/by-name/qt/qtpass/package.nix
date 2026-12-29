@@ -9,6 +9,7 @@
   pwgen,
   qrencode,
   makeWrapper,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -79,11 +80,14 @@ stdenv.mkDerivation (finalAttrs: {
     install -D qtpass.1 -t $out/share/man/man1
   '';
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Multi-platform GUI for pass, the standard unix password manager";
     mainProgram = "qtpass";
     homepage = "https://qtpass.org";
     license = lib.licenses.gpl3;
     platforms = lib.platforms.all;
+    maintainers = with lib.maintainers; [ polyfloyd ];
   };
 })

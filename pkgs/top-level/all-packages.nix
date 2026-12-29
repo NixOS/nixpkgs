@@ -314,6 +314,10 @@ with pkgs;
 
   buildLakePackage = callPackage ../build-support/lake { };
 
+  buku-with-server = buku.override {
+    withServer = true;
+  };
+
   cameractrls-gtk4 = cameractrls.override { withGtk = 4; };
 
   cameractrls-gtk3 = cameractrls.override { withGtk = 3; };
@@ -7342,8 +7346,6 @@ with pkgs;
     docbook-xsl-nons
     docbook-xsl-ns
     ;
-
-  documentation-highlighter = callPackage ../misc/documentation-highlighter { };
 
   moeli = eduli;
 

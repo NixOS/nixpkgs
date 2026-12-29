@@ -4,15 +4,15 @@
   fetchFromGitHub,
 }:
 
-buildPythonPackage rec {
-  pname = "python-reprshed";
+buildPythonPackage (finalAttrs: {
+  pname = "reprshed";
   version = "1.0.6";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "mentalisttraceur";
     repo = "python-reprshed";
-    rev = "v${version}";
+    rev = "v${finalAttrs.version}";
     hash = "sha256-XfmiewI74eDLKTAU6Ed76QXfJYMRb+idRACl6CW07ME=";
   };
 
@@ -24,4 +24,4 @@ buildPythonPackage rec {
     license = lib.licenses.bsd0;
     maintainers = with lib.maintainers; [ netali ];
   };
-}
+})

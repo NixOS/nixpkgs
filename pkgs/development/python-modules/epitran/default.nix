@@ -3,28 +3,32 @@
   buildPythonPackage,
   fetchFromGitHub,
 
-  unittestCheckHook,
-
+  # build-system
   setuptools,
   setuptools-scm,
 
+  # dependencies
   jamo,
-  regex,
-  panphon,
   marisa-trie,
+  panphon,
+  regex,
   requests,
+
+  # tests
+  pytest-xdist,
+  pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "epitran";
-  version = "1.35.2";
+  version = "1.36.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dmort27";
     repo = "epitran";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-O9AzL+snaL0WawsL00v0nnuUZqqC0gAmrlJWLsDnfyU=";
+    hash = "sha256-jL6jL/tDvNiakyQaiFSSUacLMbRKEHGEaR1Sw2gzyyo=";
   };
 
   build-system = [
@@ -34,16 +38,20 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     jamo
-    regex
-    panphon
     marisa-trie
+    panphon
+    regex
     requests
   ];
 
-  nativeCheckInputs = [ unittestCheckHook ];
+  nativeCheckInputs = [
+    pytest-xdist
+    pytestCheckHook
+  ];
 
-  unittestFlags = [
-    "--start-directory=test"
+  disabledTestPaths = [
+    # Requires network access to download CC-Canto.
+    "epitran/test/test_yue.py::TestYue2"
   ];
 
   pythonImportsCheck = [
