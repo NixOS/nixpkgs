@@ -24,6 +24,7 @@ bundlerApp {
   passthru.updateScript = bundlerUpdateScript "taskjuggler";
 
   meta = {
+    mainProgram = "tj3";
     description = "Modern and powerful project management tool";
     homepage = "https://taskjuggler.org/";
     license = lib.licenses.gpl2;
