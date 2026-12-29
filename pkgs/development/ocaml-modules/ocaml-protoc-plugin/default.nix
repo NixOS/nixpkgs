@@ -9,23 +9,34 @@
   ppx_deriving_yojson,
   re,
   dune-site,
+  dune-configurator,
   ppx_expect,
+  ptime,
+  base64,
+  omd_2,
+  uunf,
+  uucp,
+  uutf,
 }:
 
 buildDunePackage (finalAttrs: {
   pname = "ocaml-protoc-plugin";
-  version = "4.5.0";
+  version = "6.3.0";
 
   src = fetchFromGitHub {
-    owner = "issuu";
+    owner = "andersfugmann";
     repo = "ocaml-protoc-plugin";
     rev = finalAttrs.version;
-    hash = "sha256-ZHeOi3y2X11MmkRuthmYFSjPLoGlGTO1pnRfk/XmgPU=";
+    hash = "sha256-FGECg2RUejTmJNi2BSZnuP78ctDEWOiVwCAcazhnoOw=";
   };
-
   nativeBuildInputs = [
     pkg-config
     protobuf
+  ];
+  propagatedBuildInputs = [
+    base64
+    ppx_expect
+    ptime
   ];
   buildInputs = [
     zarith
@@ -33,15 +44,29 @@ buildDunePackage (finalAttrs: {
     ppx_deriving_yojson
     re
     dune-site
-    ppx_expect
     protobuf
+    omd_2
+    uunf
+    uucp
+    uutf
   ];
   doCheck = true;
-  nativeCheckInputs = [ protobuf ];
+  checkInputs = [
+    dune-configurator
+  ];
+  nativeCheckInputs = [
+    protobuf
+  ];
+  # upstream forces std=c++17, but nixpkgs protobuf depends on abseil, which is
+  # build on c++20, causing build failures with partial_ordering and multiple
+  # types.
+  preCheck = ''
+    substituteInPlace test/dune --replace-fail "-std=c++17" "-std=c++20"
+  '';
 
   meta = {
     description = "Maps google protobuf compiler to Ocaml types";
-    homepage = "https://github.com/issuu/ocaml-protoc-plugin";
+    homepage = "https://github.com/andersfugmann/ocaml-protoc-plugin";
     license = lib.licenses.asl20;
     longDescription = ''
       The goal of Ocaml protoc plugin is to create an

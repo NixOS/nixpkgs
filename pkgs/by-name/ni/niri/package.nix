@@ -4,7 +4,8 @@
   eudev,
   fetchFromGitHub,
   installShellFiles,
-  libdisplay-info_0_3,
+  copyDesktopItems,
+  libdisplay-info,
   libglvnd,
   libinput,
   libxkbcommon,
@@ -27,13 +28,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "niri";
-  version = "26.04";
+  version = "26.12";
 
   src = fetchFromGitHub {
     owner = "niri-wm";
     repo = "niri";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ehSMsSpE+0k8r+2Vseu8kangsYxToZv3vinynsDp9zs=";
+    hash = "sha256-wEZbbqNJKD1faBXwjys5UPa6My0rahSmk6VC/nAy2A0=";
   };
 
   outputs = [
@@ -44,19 +45,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postPatch = ''
     patchShebangs resources/niri-session
     substituteInPlace resources/niri.service \
-      --replace-fail 'niri' "$out/bin/niri"
+      --replace-fail 'ExecStart=niri' "ExecStart=$out/bin/niri"
   '';
 
-  cargoHash = "sha256-gfnalA3qI3a9h3PvsxgQLCrzapfjLLkxhTMJpwRh+ro=";
+  cargoHash = "sha256-GlP/o9r1b2xsgH7Op26+zRV5KLZIFfyKJ64Tbe/GRT0=";
 
   nativeBuildInputs = [
     installShellFiles
+    copyDesktopItems
     pkg-config
     rustPlatform.bindgenHook
   ];
 
   buildInputs = [
-    libdisplay-info_0_3
+    libdisplay-info
     libglvnd # For libEGL
     libinput
     libxkbcommon
@@ -77,11 +79,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ++ lib.optional withSystemd "systemd";
   buildNoDefaultFeatures = true;
 
+  desktopItems = [ "${finalAttrs.src}/resources/rs.bxt.niri.desktop" ];
+
   postInstall = ''
     install -Dm0644 README.md resources/default-config.kdl -t $doc/share/doc/niri
     mv docs/wiki $doc/share/doc/niri/wiki
 
     install -Dm0644 resources/niri.desktop -t $out/share/wayland-sessions
+    install -Dm0644 resources/niri.png -t $out/share/icons/hicolor/256x256/apps
+    install -Dm0644 resources/niri.svg -t $out/share/icons/hicolor/scalable/apps
   ''
   + lib.optionalString withDbus ''
     install -Dm0644 resources/niri-portals.conf -t $out/share/xdg-desktop-portal

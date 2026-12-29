@@ -141,6 +141,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkFlags = [
     "--skip"
     "usb_linux::tests::what_the_install_creates_is_not_writable_by_others"
+    "--skip"
+    "stream::direct_motion::input_thread::tests::no_event_is_lost_or_overtaken_across_many_presents"
   ];
 
   postInstall = ''

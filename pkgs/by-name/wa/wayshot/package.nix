@@ -76,7 +76,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       id3v1669
       Subserial
-      otakutyrant
     ];
     platforms = lib.platforms.linux;
     mainProgram = "wayshot";
