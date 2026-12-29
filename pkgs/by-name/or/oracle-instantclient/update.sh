@@ -48,7 +48,7 @@ for platform in $(printf '%s\n' "${!platforms[@]}" | sort); do
   for component in "${components[@]}"; do
     componentUrl="$(dirname "$url")/instantclient-${component}-${arch}-${version}.${suffix}"
     hash="$(nix-prefetch-url --type sha256 "$componentUrl")"
-    hash="$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$hash")"
+    hash="$(nix-hash --to-sri --type sha256 "$hash")"
     hashes="$(jq --arg c "$component" --arg h "$hash" '. + {($c): $h}' <<<"$hashes")"
   done
 

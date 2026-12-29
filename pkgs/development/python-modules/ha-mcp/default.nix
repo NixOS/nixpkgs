@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
   uv-build,
@@ -123,6 +124,8 @@ buildPythonPackage (finalAttrs: {
   ++ py-key-value-aio.optional-dependencies.memory
   ++ httpx.optional-dependencies.socks;
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     bash
     gitMinimal
@@ -174,6 +177,14 @@ buildPythonPackage (finalAttrs: {
     "tests/src/unit/test_webhook_proxy_oauth_unified.py::test_dcr_register_rejects_deeply_nested_json"
     # error count is lightly different
     "tests/src/unit/test_bulk_device_control.py::TestRegisteredBulkToolCompatibility::test_mixed_schema_invalid_rows_are_reported_without_aborting"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # binding a port that is already in use succeeds on darwin
+    "tests/src/unit/test_embedded_listen.py::test_busy_port_reads_as_a_startup_exit"
+    "tests/src/unit/test_listen_sockets.py::test_port_in_use_is_reported_not_skipped"
+    "tests/src/unit/test_listen_sockets.py::test_port_held_on_ipv6_only_keeps_the_ipv4_listener"
+    # macOS connection hints are appended after the caller's suggestions
+    "tests/src/unit/test_tool_error_signaling.py::TestClassifiedGuidanceSurvivesCallerSuggestions::test_environment_guidance_comes_first[error2]"
   ];
 
   passthru.updateScript = nix-update-script {

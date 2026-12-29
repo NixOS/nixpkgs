@@ -15,17 +15,17 @@
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
-  version = "0.21.0";
+  version = "0.23.0";
   pname = "sccache";
 
   src = fetchFromGitHub {
     owner = "mozilla";
     repo = "sccache";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WkR7oVSVpr2RAiRULr0EEHZwb4zuZEvNVJthgxThmoI=";
+    hash = "sha256-T70qktUXoame/FWE8VpchY/+rOK6OrfbPZq0BSoh54o=";
   };
 
-  cargoHash = "sha256-sFEYobNmhdfTQt+uXHQQx4RnQmmc0nB2bJToqauV1es=";
+  cargoHash = "sha256-a8+9zqhgpiszwXqTUI0/I3DlxL6IN/ZhPuFPWWVM5lg=";
 
   __structuredAttrs = true;
 
@@ -89,7 +89,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   }
   // lib.optionalAttrs distributed {
     # sccache-dist only builds on these platforms
-    # https://github.com/mozilla/sccache/blob/v0.21.0/src/bin/sccache-dist/main.rs#L38-L53
+    # https://github.com/mozilla/sccache/blob/v0.23.0/src/bin/sccache-dist/main.rs#L38-L53
     platforms =
       lib.intersectLists lib.platforms.linux (lib.platforms.x86_64 ++ lib.platforms.aarch64)
       ++ lib.platforms.freebsd;

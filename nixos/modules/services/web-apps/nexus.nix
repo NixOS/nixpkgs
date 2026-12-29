@@ -169,7 +169,7 @@ in
         ReadWritePaths = [
           cfg.home
         ];
-        SystemCallArchitecture = "native";
+        SystemCallArchitectures = "native";
         CapabilityBoundingSet = [ "" ];
         SystemCallFilter = [
           "@system-service"

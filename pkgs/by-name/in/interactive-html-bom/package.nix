@@ -7,7 +7,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "interactive-html-bom";
+  pname = "InteractiveHtmlBom";
   version = "2.13.0";
   pyproject = true;
 

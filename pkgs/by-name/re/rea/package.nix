@@ -7,7 +7,7 @@
   installAgentSkills,
   installShellFiles,
   nix-update-script,
-  nodejs,
+  nodejs_24,
   procps,
   versionCheckHook,
 }:
@@ -40,7 +40,7 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-nwvTyF9j/Hpo4H+F8xwiWxJoEsqwXTzWeMs17fr4VmU=";
   };
 
-  inherit nodejs;
+  nodejs = nodejs_24;
   npmDepsHash = "sha256-XxeR0aO5B4ADtqOnBKIIGjxDKYliR6fbGDpkKAUGqTs=";
 
   # Frida's install script downloads a native binding. Preserve the locked

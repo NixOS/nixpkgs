@@ -115,6 +115,8 @@ in
     # Test nominatim host
     nominatim.start()
     nominatim.wait_for_unit("nominatim.service")
+    nominatim.wait_for_unit("nginx.service")
+    nominatim.wait_for_open_port(80)
 
     # Import OSM data
     nominatim.succeed("""
@@ -147,6 +149,8 @@ in
     # Test api host
     api.start()
     api.wait_for_unit("nominatim.service")
+    api.wait_for_unit("nginx.service")
+    api.wait_for_open_port(80)
 
     # Test web API
     api.succeed("""

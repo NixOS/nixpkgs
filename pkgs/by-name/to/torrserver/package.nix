@@ -7,15 +7,15 @@
 }:
 buildGoModule rec {
   pname = "torrserver";
-  version = "152";
+  version = "153";
 
   src = fetchFromGitHub {
     owner = "YouROK";
     repo = "TorrServer";
     tag = "MatriX.${version}";
-    sha256 = "sha256-nHvsUtb9jxUVineFEAhtK/NlbbChf9oC+9JhNJcqd4k=";
+    sha256 = "sha256-fXJ6DoOzKBZXprfehskokJPFWazYETKIuvLvW3vlWLM=";
   };
-  vendorHash = "sha256-x67fp19mWBEQUcR+QWyP4MFNVzHqeM9P20xz+H687kM=";
+  vendorHash = "sha256-SkAgOm1rB4G2O/e7wFYP74u44W+Yd3mupnqMrup3aCs=";
 
   modRoot = "server";
   subPackages = [ "cmd" ];

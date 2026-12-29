@@ -1,21 +1,21 @@
 {
-  k3sVersion = "1.36.7+k3s1";
-  k3sCommit = "d20a2d79cff642dac3cf3639c768944f95f4d106";
-  k3sRepoSha256 = "04n1gvpadj0vfpxrrq035rzvbjk65xz1bcha9mp4pr58m0xy1jvh";
-  k3sVendorHash = "sha256-xA+q+4LhqQsXjm+408b+FathDDOOR3eLgh/BIkA5mjw=";
+  k3sVersion = "1.36.8+k3s1";
+  k3sCommit = "2c13f9f24824bc4d900a9e7f62348f7634b769f1";
+  k3sRepoSha256 = "0d1agikpy9j6w7vjvjq8h68c97ghyn6c0s3ybb4y6j39b07hplzj";
+  k3sVendorHash = "sha256-uo0PZUe4YLsXAhovjxRniy0fUoUe7BVDonS1EOlxGgQ=";
   chartVersions = import ./chart-versions.nix;
   imagesVersions = builtins.fromJSON (builtins.readFile ./images-versions.json);
-  k3sRootVersion = "0.15.4";
-  k3sRootSha256 = "0hdw1yxxz54j29d20glfzndl6sslrzkmh31ykq8w8cpzpzqh93n2";
+  k3sRootVersion = "0.15.5";
+  k3sRootSha256 = "19l3w08ri2mzpv745pmg5blgry52g9gx5qa48mhm03v2al3w9cfk";
   k3sCNIVersion = "1.9.1-k3s1";
   k3sCNISha256 = "1ggaz0p1c2k94car9d89a05smz3zx32sxn197b1l5kmjcnzdwadh";
-  containerdVersion = "2.3.7-k3s1.36";
-  containerdSha256 = "0y1bcf9wij1ps4n98l0ydpdh4lxrdabmcwwkbis6gvp45v1kaar2";
+  containerdVersion = "2.3.8-k3s1.36";
+  containerdSha256 = "0cgmaycwrg1l6hnf0mk7p6j3kk9g7fdzg0y20aggc0cd9gwzbaz0";
   containerdPackage = "github.com/k3s-io/containerd/v2";
   criCtlVersion = "1.36.0-k3s1";
   flannelVersion = "v0.28.11";
   flannelPluginVersion = "v1.9.0-flannel1";
-  kubeRouterVersion = "v2.11.1-k3s1";
+  kubeRouterVersion = "v2.12.1-k3s1";
   criDockerdVersion = "v0.3.19-k3s5";
-  helmJobVersion = "v0.14.0-build20261106";
+  helmJobVersion = "v0.14.2-build20261207";
 }

@@ -12,17 +12,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "iets";
-  version = "0.5.0";
+  version = "0.5.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "numtide";
     repo = "iets";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YNp19nYYbH9I+uNQUqLJvmdFiwEiVm0NWLC/Ar4QepM=";
+    hash = "sha256-h79WbLKIh53AZrM+dLIU8SzFK0YYgxNhSDFepmgl+8A=";
   };
 
-  cargoHash = "sha256-IN3mH+Z8tvveOAuSptfJgCcbyRYcTdd22cJ8/eJRrdI=";
+  cargoHash = "sha256-skhEDbodZKzBxtchrNSTP8gKdcm/6dBnJYEGwukOI9Q=";
 
   nativeBuildInputs = [
     pkg-config

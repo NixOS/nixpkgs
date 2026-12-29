@@ -17,13 +17,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kilo";
-  version = "7.10.0";
+  version = "7.11.3";
 
   src = fetchFromGitHub {
     owner = "Kilo-Org";
     repo = "kilocode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J9gdlLVWV4N35dSW6mrNK03JZREF+CHfrOg8yj/TQBg=";
+    hash = "sha256-FvdPdQ81XTpwtgju3KANfn1lVFf9pV5mluoonNRzRVs=";
   };
 
   node_modules = stdenvNoCC.mkDerivation {
@@ -75,7 +75,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     outputHash =
       {
-        x86_64-linux = "sha256-8VO8xBLrR+vx1152DFjXY9zVOM1EH+O6AE7xngoyW0I=";
+        x86_64-linux = "sha256-YTp7tkUm+CNJ6Q1lsaGKipu4B8oWDMfLke68/DKR9TY=";
         aarch64-linux = "sha256-cbUqWf07eULVjNpQQHvTh8yImH0Em8ipvirFVLa1GlA=";
         aarch64-darwin = "sha256-9yX8Ozx45EFENgOEdR9bxEsVd/ClS86pHyvSqahNdfg=";
       }

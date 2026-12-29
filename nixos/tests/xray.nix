@@ -24,14 +24,12 @@ let
       {
         tag = "vless_out";
         protocol = "vless";
-        settings.decryption = "none";
-        settings.vnext = [
-          {
-            address = "127.0.0.1";
-            port = 1081;
-            users = [ (xrayUser // { encryption = "none"; }) ];
-          }
-        ];
+        settings = {
+          address = "127.0.0.1";
+          port = 1081;
+          encryption = "none";
+          inherit (xrayUser) id;
+        };
       }
       {
         tag = "direct";

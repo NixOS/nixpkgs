@@ -16,6 +16,10 @@ if [[ $new_version == $old_version ]]; then
     exit 0
 fi
 
+dotnet_version=$(nix-instantiate --eval --raw -A source2viewer-cli.dotnet-runtime.version)
+
 [[ $new_version =~ ^[0-9]+\.[0-9]+$ ]] \
     && update-source-version source2viewer-cli "$new_version" \
+    && sed -i -E "s/(BundledNETCoreAppPackageVersion\)' ')[^']+/\1$dotnet_version/" "$pkg_file" \
+    && grep -qF "(BundledNETCoreAppPackageVersion)' '$dotnet_version'" "$pkg_file" \
     && $(nix-build -A source2viewer-cli.fetch-deps --no-out-link)

@@ -1,6 +1,7 @@
 {
   lib,
   python3Packages,
+  writableTmpDirAsHomeHook,
   fetchFromGitHub,
 }:
 
@@ -28,8 +29,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
     wcwidth
   ];
 
-  # Tests require Claude API access and local data files
-  doCheck = false;
+  nativeCheckInputs = [
+    writableTmpDirAsHomeHook
+    python3Packages.pytestCheckHook
+    python3Packages.pytest-cov-stub
+  ];
+
+  pythonImportsCheck = [ "claude_monitor" ];
 
   meta = {
     description = "Real-time Claude Code usage monitor";

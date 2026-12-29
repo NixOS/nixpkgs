@@ -18,14 +18,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "catfish";
-  version = "4.20.1";
+  version = "4.20.2";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "apps";
     repo = "catfish";
     rev = "catfish-${finalAttrs.version}";
-    hash = "sha256-mTAunc1GJLkSu+3oWD5+2sCQemWdVsUURlP09UkbVyw=";
+    hash = "sha256-otE18+/kmWKFeTg2VFrQB5P6sWJmOGrNbuDWNHNFYc4=";
   };
 
   nativeBuildInputs = [

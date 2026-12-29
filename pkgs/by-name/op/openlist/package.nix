@@ -61,8 +61,8 @@ buildGoModule (finalAttrs: {
   '';
 
   preBuild = ''
-    ldflags+=" -X \"github.com/OpenListTeam/OpenList/v4/internal/conf.BuiltAt=$(<SOURCE_DATE_EPOCH)\""
-    ldflags+=" -X github.com/OpenListTeam/OpenList/v4/internal/conf.GitCommit=$(<COMMIT)"
+    ldflags+=("-X \"github.com/OpenListTeam/OpenList/v4/internal/conf.BuiltAt=$(<SOURCE_DATE_EPOCH)\"")
+    ldflags+=("-X github.com/OpenListTeam/OpenList/v4/internal/conf.GitCommit=$(<COMMIT)")
   '';
 
   preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -97,6 +97,8 @@ buildGoModule (finalAttrs: {
   versionCheckProgramArg = "version";
 
   passthru.updateScript = lib.getExe (callPackage ./update.nix { });
+
+  __structuredAttrs = true;
 
   meta = {
     description = "AList Fork to Anti Trust Crisis";

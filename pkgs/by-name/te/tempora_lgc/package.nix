@@ -1,9 +1,15 @@
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchurl,
+  installFonts,
 }:
-let
+stdenvNoCC.mkDerivation {
+  name = "tempora-lgc";
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
   srcs = [
     (fetchurl {
       url = "http://www.ttfotf.com/download-font/tempora-lgc-unicode-bold-italic.otf";
@@ -22,20 +28,20 @@ let
       sha256 = "0iwa8wyydcpjss6d1jy4jibqxpvzph4vmaxwwmndpsqy1fz64y9i";
     })
   ];
-  nativeBuildInputs = [
-  ];
-in
-stdenv.mkDerivation {
-  name = "tempora-lgc";
-  inherit nativeBuildInputs;
-  inherit srcs;
-  installPhase = ''
-    mkdir -p "$out/share/fonts/opentype/public"
-    cp ${toString srcs} "$out/share/fonts/opentype/public"
+
+  dontUnpack = true;
+
+  preInstall = ''
+    for src in "''${srcs[@]}"; do
+      cp "$src" "$(stripHash "$src")"
+    done
   '';
+
+  nativeBuildInputs = [ installFonts ];
+
   outputHashAlgo = "sha256";
   outputHashMode = "recursive";
-  outputHash = "1kwj31cjgdirqvh6bxs4fnvvr1ppaz6z8w40kvhkivgs69jglmzw";
+  outputHash = "sha256-oFKMLz+rosPxOfo2aI+wl91W45CnQpEEWEIWbyr5wiA=";
 
   meta = {
     description = "Tempora font";

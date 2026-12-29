@@ -14,7 +14,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "blink-qt";
+  pname = "blink";
   version = "7.4.0";
   pyproject = true;
 

@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyeconet";
-  version = "0.3.3";
+  version = "0.3.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "w1ll1am23";
     repo = "pyeconet";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ip0hDzu37P7Jk+Dpcw08pt8t06ZGLOMGsudEXdbyBUI=";
+    hash = "sha256-f4WWpgYrBCuDyBmabwpeYNlt3d4dS5+dGkUuj2mSqcA=";
   };
 
   build-system = [ setuptools ];

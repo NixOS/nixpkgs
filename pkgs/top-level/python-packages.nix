@@ -534,8 +534,6 @@ self: super: with self; {
 
   aiorecollect = callPackage ../development/python-modules/aiorecollect { };
 
-  aioredis = callPackage ../development/python-modules/aioredis { };
-
   aioresponses = callPackage ../development/python-modules/aioresponses { };
 
   aioridwell = callPackage ../development/python-modules/aioridwell { };
@@ -1202,6 +1200,8 @@ self: super: with self; {
   anthemav = callPackage ../development/python-modules/anthemav { };
 
   anthropic = callPackage ../development/python-modules/anthropic { };
+
+  anthropic_1 = callPackage ../development/python-modules/anthropic_1 { };
 
   antlr4-python3-runtime = callPackage ../development/python-modules/antlr4-python3-runtime {
     inherit (pkgs) antlr4;
@@ -4556,8 +4556,6 @@ self: super: with self; {
 
   discid = callPackage ../development/python-modules/discid { };
 
-  discogs-client = callPackage ../development/python-modules/discogs-client { };
-
   discord-webhook = callPackage ../development/python-modules/discord-webhook { };
 
   discordpy = callPackage ../development/python-modules/discordpy { };
@@ -6510,6 +6508,8 @@ self: super: with self; {
   flask-testing = callPackage ../development/python-modules/flask-testing { };
 
   flask-themer = callPackage ../development/python-modules/flask-themer { };
+
+  flask-themes2 = callPackage ../development/python-modules/flask-themes2 { };
 
   flask-unsign = callPackage ../development/python-modules/flask-unsign { };
 
@@ -8920,6 +8920,8 @@ self: super: with self; {
 
   jamo = callPackage ../development/python-modules/jamo { };
 
+  janome = callPackage ../development/python-modules/janome { };
+
   janus = callPackage ../development/python-modules/janus { };
 
   jaraco-abode = callPackage ../development/python-modules/jaraco-abode { };
@@ -9620,6 +9622,8 @@ self: super: with self; {
   langcodes = callPackage ../development/python-modules/langcodes { };
 
   langdetect = callPackage ../development/python-modules/langdetect { };
+
+  langdetect-rs = callPackage ../development/python-modules/langdetect-rs { };
 
   langfuse = callPackage ../development/python-modules/langfuse { };
 
@@ -11232,6 +11236,10 @@ self: super: with self; {
 
   mistralai = callPackage ../development/python-modules/mistralai { };
 
+  mistralai-otel-observability =
+    callPackage ../development/python-modules/mistralai-otel-observability
+      { };
+
   mistralai-vibe-harness = callPackage ../development/python-modules/mistralai-vibe-harness { };
 
   mistune = callPackage ../development/python-modules/mistune { };
@@ -12693,6 +12701,8 @@ self: super: with self; {
   nvitop = callPackage ../development/python-modules/nvitop { };
 
   nvmath-python = callPackage ../development/python-modules/nvmath-python { };
+
+  nvsmi = callPackage ../development/python-modules/nvsmi { };
 
   nvtx = callPackage ../development/python-modules/nvtx {
     # Only for its source and versions. Every CUDA package set from 12.9 on has the same source
@@ -16491,6 +16501,8 @@ self: super: with self; {
 
   pyrejseplan = callPackage ../development/python-modules/pyrejseplan { };
 
+  pyremctl = callPackage ../development/python-modules/pyremctl { inherit (pkgs) remctl; };
+
   pyrender = callPackage ../development/python-modules/pyrender {
     inherit (pkgs) mesa;
   };
@@ -17749,6 +17761,8 @@ self: super: with self; {
 
   python-ulid = callPackage ../development/python-modules/python-ulid { };
 
+  python-usbtmc = callPackage ../development/python-modules/python-usbtmc { };
+
   python-utils = callPackage ../development/python-modules/python-utils { };
 
   python-vagrant = callPackage ../development/python-modules/python-vagrant { };
@@ -17796,6 +17810,8 @@ self: super: with self; {
   python-zunclient = callPackage ../development/python-modules/python-zunclient { };
 
   python3-application = callPackage ../development/python-modules/python3-application { };
+
+  python3-discogs-client = callPackage ../development/python-modules/python3-discogs-client { };
 
   python3-eventlib = callPackage ../development/python-modules/python3-eventlib { };
 
@@ -18358,6 +18374,8 @@ self: super: with self; {
 
   ray = callPackage ../development/python-modules/ray { };
 
+  raydriver = callPackage ../development/python-modules/raydriver { };
+
   raygeo = callPackage ../development/python-modules/raygeo { };
 
   raylib = callPackage ../development/python-modules/raylib { inherit (pkgs) raylib; };
@@ -18498,8 +18516,6 @@ self: super: with self; {
   remarshal = callPackage ../development/python-modules/remarshal { };
 
   rembg = callPackage ../development/python-modules/rembg { };
-
-  remctl = callPackage ../development/python-modules/remctl { remctl-c = pkgs.remctl; };
 
   remi = callPackage ../development/python-modules/remi { };
 
@@ -22674,8 +22690,6 @@ self: super: with self; {
   usb-protocol = callPackage ../development/python-modules/usb-protocol { };
 
   usbrelay-py = callPackage ../os-specific/linux/usbrelay/python.nix { };
-
-  usbtmc = callPackage ../development/python-modules/usbtmc { };
 
   usearch = callPackage ../development/python-modules/usearch { };
 

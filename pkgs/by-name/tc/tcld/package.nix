@@ -39,8 +39,8 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git.
   preBuild = ''
-    ldflags+=" -X=github.com/temporalio/tcld/app.date=$(cat SOURCE_DATE_EPOCH)"
-    ldflags+=" -X=github.com/temporalio/tcld/app.commit=$(cat COMMIT)"
+    ldflags+=("-X=github.com/temporalio/tcld/app.date=$(cat SOURCE_DATE_EPOCH)")
+    ldflags+=("-X=github.com/temporalio/tcld/app.commit=$(cat COMMIT)")
   '';
 
   # FIXME: Remove after https://github.com/temporalio/tcld/pull/447 lands.
@@ -63,6 +63,8 @@ buildGoModule (finalAttrs: {
   versionCheckProgramArg = "version";
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Temporal cloud cli";

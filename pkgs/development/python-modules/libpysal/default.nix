@@ -76,6 +76,11 @@ buildPythonPackage rec {
     "libpysal/weights/tests/test_util.py"
   ];
 
+  disabledTests = [
+    # pytest type error
+    "test_to_xyz"
+  ];
+
   pythonImportsCheck = [ "libpysal" ];
 
   meta = {

@@ -53,7 +53,7 @@ let
     ];
   };
 
-  nix_components = (nixVersions.nixComponents_git.overrideSource devenvNixSrc).overrideScope (
+  nix_components = (nixVersions.nixComponents_2_35.overrideSource devenvNixSrc).overrideScope (
     finalScope: prevScope: {
       version = devenvNixVersion;
     }

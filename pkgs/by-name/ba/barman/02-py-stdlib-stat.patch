@@ -1,16 +1,8 @@
 diff --git a/src/barman/fs.py b/src/barman/fs.py
-index 3870a342..955d6eae 100644
+index 859164f..960de5e 100644
 --- a/src/barman/fs.py
 +++ b/src/barman/fs.py
-@@ -17,6 +17,7 @@
- # along with Barman.  If not, see <http://www.gnu.org/licenses/>.
- 
- import logging
-+import os
- import re
- import shutil
- import sys
-@@ -163,26 +164,7 @@ class UnixLocalCommand(object):
+@@ -164,26 +164,7 @@ class UnixLocalCommand(object):
          """
          if not self.exists(path):
              raise FsOperationFailed("Following path does not exist: %s" % path)
@@ -38,7 +30,7 @@ index 3870a342..955d6eae 100644
  
      def validate_file_mode(self, path, mode):
          """
-@@ -434,15 +416,7 @@ class UnixLocalCommand(object):
+@@ -443,15 +424,7 @@ class UnixLocalCommand(object):
          """
          if not self.exists(path):
              raise FsOperationFailed("Following path does not exist: %s" % path)

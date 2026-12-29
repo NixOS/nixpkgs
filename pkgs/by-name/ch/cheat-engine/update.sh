@@ -55,7 +55,7 @@ if ! printf '%s' "$page" | grep -qF "$new_url"; then
 fi
 
 raw_new_hash=$(nix-prefetch-url --type sha256 "$new_url" 2>/dev/null)
-new_hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$raw_new_hash")
+new_hash=$(nix-hash --to-sri --type sha256 "$raw_new_hash")
 
 # Replace literally with perl: \Q..\E quotes the search string so the SRI hash
 # and URL (which contain '+', '/', etc.) are matched verbatim, unlike sed -E.

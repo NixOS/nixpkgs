@@ -70,7 +70,7 @@ buildGoModule rec {
 
   preConfigure = ''
     HELM_VERSION=$(go mod edit -json | jq -r '.Require[] | select(.Path == "helm.sh/helm/v3") | .Version')
-    ldflags="$ldflags -X github.com/telepresenceio/telepresence/v2/pkg/version.HelmVersion=$HELM_VERSION"
+    ldflags+=("-X github.com/telepresenceio/telepresence/v2/pkg/version.HelmVersion=$HELM_VERSION")
   '';
 
   # cgofuse hardcodes -I/usr/include/fuse3 for its #include <fuse.h>, and

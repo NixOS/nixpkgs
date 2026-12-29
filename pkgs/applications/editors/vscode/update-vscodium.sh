@@ -23,7 +23,7 @@ for i in \
     "riscv64-linux linux-riscv64 tar.gz" \
     "aarch64-darwin darwin-arm64 zip"; do
     set -- $i
-    hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $(nix-prefetch-url "https://github.com/VSCodium/vscodium/releases/download/$latestVersion/VSCodium-$2-$latestVersion.$3"))
+    hash=$(nix-hash --to-sri --type sha256 $(nix-prefetch-url "https://github.com/VSCodium/vscodium/releases/download/$latestVersion/VSCodium-$2-$latestVersion.$3"))
     update-source-version vscodium $latestVersion $hash --system=$1 --ignore-same-version
 done
 

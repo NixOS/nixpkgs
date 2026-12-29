@@ -15,13 +15,13 @@
 
 flutter347.buildFlutterApplication (finalAttrs: {
   pname = "yubioath-flutter";
-  version = "7.5.0";
+  version = "7.5.2";
 
   src = fetchFromGitHub {
     owner = "Yubico";
     repo = "yubioath-flutter";
     tag = finalAttrs.version;
-    hash = "sha256-QBxb5xm2K7UaAhK7UwIlIrLQNkERc0jpBQEhv1/Z/9s=";
+    hash = "sha256-tSfZ/CybJePzGxcfdCiUSdV0II+Au0iT+sU9+K5yWRQ=";
     fetchSubmodules = true;
   };
 

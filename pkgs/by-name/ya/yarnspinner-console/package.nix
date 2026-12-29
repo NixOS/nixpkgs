@@ -19,8 +19,13 @@ buildDotnetModule (finalAttrs: {
   __structuredAttrs = true;
   strictDeps = true;
 
-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
+  postPatch = ''
+    substituteInPlace src/YarnSpinner.Console/ysc.csproj \
+      --replace-fail '<TargetFramework>net9.0</' '<TargetFramework>net10.0</'
+  '';
+
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
   projectFile = "src/YarnSpinner.Console/ysc.csproj";
   nugetDeps = ./deps.json;
 

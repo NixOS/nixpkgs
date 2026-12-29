@@ -2,7 +2,6 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  fetchpatch,
   python3,
   versionCheckHook,
   nix-update-script,
@@ -10,28 +9,20 @@
 
 buildGoModule (finalAttrs: {
   pname = "tsshd";
-  version = "0.1.11";
+  version = "0.1.12";
 
   src = fetchFromGitHub {
     owner = "trzsz";
     repo = finalAttrs.pname;
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WJ951pYymDkNDdEZiHM9XNG8+IJgeMVhZPlUwH2un2Q=";
+    hash = "sha256-xDtjxtwnDbeMOiNgbB93UfAdhRsf4GGMaIMOTdpbs0w=";
   };
 
-  vendorHash = "sha256-45UmfPskyoamoFV+gXnHvqakH0g3C5nRFS80HfXiR2Q=";
+  vendorHash = "sha256-SLc0tBo1OJ7NPbUO/8ZT07i+eEPg+yW8CjNidxGnOJs=";
 
   ldflags = [
     "-s"
     "-w"
-  ];
-
-  patches = [
-    (fetchpatch {
-      name = "session-tests-0.1.11.patch";
-      url = "https://github.com/trzsz/tsshd/commit/f1c022780e481b809e46febf5249c9705133603b.patch";
-      hash = "sha256-xBFhaMt5bfyNBIzPAmORigvjuiiXylhkh3Fes1r06Z0=";
-    })
   ];
 
   # Enable for upstream KCP and QUIC tests which require UDP binding on localhost

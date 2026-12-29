@@ -17,6 +17,9 @@ mkLibretroCore rec {
   makefile = "Makefile";
   makeFlags = [ "GIT_VERSION=${builtins.substring 0 7 src.rev}" ];
 
+  # The bundled zlib defines fdopen to NULL on darwin
+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
+
   meta = {
     description = "Port of Atari800 to libretro";
     homepage = "https://github.com/libretro/libretro-atari800";

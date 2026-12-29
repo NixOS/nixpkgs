@@ -39,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
       package = finalAttrs.finalPackage;
     };
     cmake-config = testers.hasCmakeConfigModules {
-      moduleNames = [ "libwbxml2" ];
       package = finalAttrs.finalPackage;
     };
   };
@@ -51,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ mh ];
     platforms = lib.platforms.unix;
     pkgConfigModules = [ "libwbxml2" ];
+    cmakeConfigModules = [ "libwbxml2" ];
     license = lib.licenses.lgpl21Plus;
   };
 })

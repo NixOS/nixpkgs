@@ -48,8 +48,8 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git and source
   preBuild = ''
-    ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
-    ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)")
+    ldflags+=("-X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   __darwinAllowLocalNetworking = true;
@@ -83,6 +83,8 @@ buildGoModule (finalAttrs: {
     command = "fulcio version";
     version = "v${finalAttrs.version}";
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/sigstore/fulcio";

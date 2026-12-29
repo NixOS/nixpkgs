@@ -73,6 +73,10 @@ mkLibretroCore rec {
 
     substituteInPlace src/libretro/CMakeLists.txt \
       --replace-fail "include(embed-binaries)" "include(${embed-binaries-src}/cmake/embed-binaries.cmake)"
+
+    # Directories copied from the store are read-only, and macOS can't rename those
+    substituteInPlace cmake/libslirp.cmake \
+      --replace-fail 'DESTINATION "''${libslirp_BINARY_DIR}/include")' 'DESTINATION "''${libslirp_BINARY_DIR}/include" NO_SOURCE_PERMISSIONS)'
   '';
 
   makefile = "";

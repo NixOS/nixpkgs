@@ -8,16 +8,16 @@
 
 buildGoModule rec {
   pname = "dnsmasq_exporter";
-  version = "0.3.0";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "dnsmasq_exporter";
     rev = "v${version}";
-    hash = "sha256-2sOOJWEEseWwozIyZ7oes400rBjlxIrOOtkP3rSNFXo=";
+    hash = "sha256-XWdy1QWRV6IpmkAiO8mcxyGRhAc4CrSBClxU3sESaSw=";
   };
 
-  vendorHash = "sha256-oD68TCNJKwjY3iwE/pUosMIMGOhsWj9cHC/+hq3xxI4=";
+  vendorHash = "sha256-+yipLENRfKods3lTcbyCcoZdQ8KzuQ+Ae+LaeVH6YvQ=";
 
   doCheck = false;
 

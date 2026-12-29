@@ -21,7 +21,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   postPatch = ''
     substituteInPlace ./setup.py \
-      --replace-fail 'zxcvbn-python' 'zxcvbn'
+      --replace-fail 'zxcvbn-python' 'zxcvbn' \
+      --replace-fail "version = '2.0.3'" "version = '${finalAttrs.version}'"
   '';
 
   build-system = [ python3Packages.setuptools ];

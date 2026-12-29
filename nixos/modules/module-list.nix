@@ -291,6 +291,7 @@
   ./programs/nethoscope.nix
   ./programs/nexttrace.nix
   ./programs/nh.nix
+  ./programs/nightjar.nix
   ./programs/nix-index.nix
   ./programs/nix-ld.nix
   ./programs/nix-required-mounts.nix
@@ -898,6 +899,7 @@
   ./services/misc/castsponsorskip.nix
   ./services/misc/cfdyndns.nix
   ./services/misc/cgminer.nix
+  ./services/misc/cleanuparr.nix
   ./services/misc/clipcat.nix
   ./services/misc/clipmenu.nix
   ./services/misc/cliproxyapi.nix

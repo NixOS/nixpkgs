@@ -8,29 +8,25 @@
   pytest-aiohttp,
   pytest-cov-stub,
   pytestCheckHook,
-  pythonOlder,
   setuptools,
+  tomlkit,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pydeconz";
-  version = "120";
+  version = "121";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "Kane610";
     repo = "deconz";
-    tag = "v${version}";
-    hash = "sha256-L9v6j8CFc19TlcFBTm3YCQG1nS78uIUfERB6mfwzMNM=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-cqqYEWd1sDL/6Xs4IeIcXwFXy2b6M9sUJFIqWtvsdHU=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==77.0.3" "setuptools" \
-      --replace-fail "wheel==" "wheel>="
-  '';
+  pythonRelaxBuildSystem = [ "setuptools" ];
+
+  pythonRemoveBuildSystem = [ "wheel" ];
 
   build-system = [ setuptools ];
 
@@ -44,6 +40,7 @@ buildPythonPackage rec {
     pytest-aiohttp
     pytest-cov-stub
     pytestCheckHook
+    tomlkit
   ];
 
   pythonImportsCheck = [ "pydeconz" ];
@@ -51,9 +48,9 @@ buildPythonPackage rec {
   meta = {
     description = "Python library wrapping the Deconz REST API";
     homepage = "https://github.com/Kane610/deconz";
-    changelog = "https://github.com/Kane610/deconz/releases/tag/v${version}";
+    changelog = "https://github.com/Kane610/deconz/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
     mainProgram = "pydeconz";
   };
-}
+})

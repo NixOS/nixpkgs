@@ -5,7 +5,7 @@
   buildPythonPackage,
   setuptools,
   websockets,
-  pytest-asyncio_0,
+  pytest-asyncio,
   pytestCheckHook,
 }:
 
@@ -22,11 +22,10 @@ buildPythonPackage rec {
   };
 
   patches = [
-    # fix asyncio.get_event_loop() usage in tests for python 3.14
+    # Remove event_loop fixture usage from tests
     (fetchpatch2 {
       url = "https://github.com/kyuupichan/aiorpcX/commit/b8ce32889c45c98b44c4e247ec0b0ae206e9ee91.patch?full_index=1";
-      hash = "sha256-EIxGR3M5dfX4ZyPFftVdPFcsg9WwYBG/h31edu6Te8o=";
-      includes = [ "tests/test_util.py" ];
+      hash = "sha256-t4+X9OqEQAzCAyfJk4LBAMCLxBEDQfv5TnB/66LTOxU=";
     })
     # make test_misc async so it runs inside pytest-asyncio's loop on python 3.14
     (fetchpatch2 {
@@ -40,7 +39,7 @@ buildPythonPackage rec {
   optional-dependencies.ws = [ websockets ];
 
   nativeCheckInputs = [
-    pytest-asyncio_0
+    pytest-asyncio
     pytestCheckHook
   ]
   ++ lib.concatAttrValues optional-dependencies;

@@ -5,7 +5,6 @@
   fetchFromGitHub,
   fpdf2,
   ghostscript_headless,
-  hatch-vcs,
   hatchling,
   hypothesis,
   img2pdf,
@@ -39,20 +38,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ocrmypdf";
-  version = "17.15.1";
+  version = "17.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ocrmypdf";
     repo = "OCRmyPDF";
     tag = "v${finalAttrs.version}";
-    # The content of .git_archival.txt is substituted upon tarball creation,
-    # which creates indeterminism if master no longer points to the tag.
-    # See https://github.com/ocrmypdf/OCRmyPDF/issues/841
-    postFetch = ''
-      rm "$out/.git_archival.txt"
-    '';
-    hash = "sha256-B2S8ZhECLowjdvXo+a/9buuc2kS5Hu1pJi9IWEE+NG4=";
+    hash = "sha256-H+mXJmUQTALZJUA0UMSMJWiY+DVTg0bS/+Ybu3dKQ+A=";
   };
 
   patches = [
@@ -66,7 +59,6 @@ buildPythonPackage (finalAttrs: {
   ];
 
   build-system = [
-    hatch-vcs
     hatchling
   ];
 

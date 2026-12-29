@@ -31,9 +31,11 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X main.gitCommit=$(cat COMMIT)"
-    ldflags+=" -X 'main.buildTime=$(cat BUILD_TIME)'"
+    ldflags+=("-X main.gitCommit=$(cat COMMIT)")
+    ldflags+=("-X 'main.buildTime=$(cat BUILD_TIME)'")
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "QR code generator (ASCII & PNG) for SEPA payments";

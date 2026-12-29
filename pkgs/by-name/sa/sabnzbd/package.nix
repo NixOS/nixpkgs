@@ -3,6 +3,7 @@
   stdenv,
   coreutils,
   fetchFromGitHub,
+  fetchpatch,
   fetchPypi,
   python3,
   unzip,
@@ -71,6 +72,14 @@ stdenv.mkDerivation rec {
     rev = version;
     hash = "sha256-sxVKMXoNXziylItl9kJ5aTveZbe6LjFs/62Y4N1ZEtY=";
   };
+
+  patches = [
+    # https://github.com/sabnzbd/sabnzbd/security/advisories/GHSA-xjqv-pjjv-q6xg
+    (fetchpatch {
+      url = "https://github.com/sabnzbd/sabnzbd/commit/d3c7434aebb7585b5639d5573326b4da4e8bc93a.patch";
+      hash = "sha256-DGIOVbvfSq6AlHnFcC9Jb4NA+nAQ/BuOLGPEtZCzPWI=";
+    })
+  ];
 
   nativeBuildInputs = [ makeWrapper ];
   buildInputs = [ pythonEnv ];

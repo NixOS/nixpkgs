@@ -22,14 +22,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "parole";
-  version = "4.20.0";
+  version = "4.20.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "apps";
     repo = "parole";
     tag = "parole-${finalAttrs.version}";
-    hash = "sha256-I1wZsuZ/NM5bH6QTJpwd5WL9cIGNtkAxA2j5vhhdaTE=";
+    hash = "sha256-HJ9fax0GEvNdTW0Dnb8JRxgeq1erspf24Z/vd+rR8Vc=";
   };
 
   strictDeps = true;

@@ -20,6 +20,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonRelaxDeps = [
     "packaging"
+    "python-dateutil"
     "redis"
   ];
 

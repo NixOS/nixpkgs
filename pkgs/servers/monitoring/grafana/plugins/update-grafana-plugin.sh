@@ -26,7 +26,7 @@ build_package() {
     # Some packages only have an MD5 hash. Download them to compute SHA-256.
     hash="$(nix-prefetch-url --type sha256 --name "$plugin_name" "$url")" || return
   fi
-  hash="$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$hash")" || return
+  hash="$(nix-hash --to-sri --type sha256 "$hash")" || return
   url="$(jq --compact-output --null-input --arg url "$url" '$url')" || return
   printf '\n[packages.%s]\nhash = "%s"\nurl = %s\n' "$package" "$hash" "$url"
 }

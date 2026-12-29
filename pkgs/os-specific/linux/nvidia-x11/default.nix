@@ -123,14 +123,44 @@ rec {
   # adding to the `nvidia_x11_legacy*` entries.
 
   # LTSB supported until Aug 2028
-  legacy_580 = generic {
-    version = "580.196.07";
-    sha256_64bit = "sha256-CqsFGNtTz3PEEtx/MrvIUMqV6DnYkj0N5L/0LByRac4=";
-    sha256_aarch64 = "sha256-W30jGaHlIoy0emfgdzOlq/thTNjUNQp1AhECI0PSfu0=";
-    openSha256 = "sha256-vCC4RST8aILkEgmM9i29UEyLORLQ5eRvX2LgNypsO4U=";
-    settingsSha256 = "sha256-j7ENxh4VYIirMJSVVs2ei+NQULW5an8s4VQEwhVAqhc=";
-    persistencedSha256 = "sha256-s7nI5BlnUwwPVoDjdete6B2wjDcoVgDd0UK9aZBrk00=";
-  };
+  legacy_580 =
+    (generic {
+      version = "580.196.11";
+      sha256_64bit = "sha256-/8mehS0xzA0B0kajU3TI/xgDW0rbMo6tTNBu+HjaxX4=";
+      sha256_aarch64 = "sha256-OEmotMtzovJ/jjGL6z+Dm9ClpbVqyS89yykymgvGzAQ=";
+      openSha256 = "sha256-A2N5vzN2ytANW/XN7JxdnGeGK3hl/TTJTwr7NdUPg+E=";
+      settingsSha256 = "sha256-ofNYUxXGOtC5F1X1C04pd/3JFV931ovWDatkiId9nzA=";
+      persistencedSha256 = "sha256-cb0YHUtOg7LCXVzfak6j567DW2SN3tTReFMOL/QT7Zc=";
+
+      # Only fixes for proprietary kernel module, open module uses official branch below
+      patches = [
+        # cherry-pick eeb7ac9945eecec32e048773bdad4763c22b71ad and f2803fc148fc217cd0050cf3c95db48ccbdb4b6d from
+        # https://github.com/NVIDIA/open-gpu-kernel-modules/commits/580-linux-compat/
+        ./legacy580-compat.patch
+      ];
+    }).overrideAttrs
+      (
+        old:
+        let
+          # https://github.com/NVIDIA/open-gpu-kernel-modules/commits/580-linux-compat/
+          version = "580.196.11.v01";
+          rev = "f35bc0d0db2bcde87116902f0fe136a095c4df46";
+          hash = "sha256-HpGabVJbFQ/HQbjfKJSlHn2ClV7YeX68u6H+SbJB0T4=";
+        in
+        {
+          passthru = old.passthru // {
+            open = old.passthru.open.overrideAttrs {
+              version = "${version}-${kernel.version}";
+              src = fetchFromGitHub {
+                owner = "NVIDIA";
+                repo = "open-gpu-kernel-modules";
+                inherit rev hash;
+              };
+              patches = [ ];
+            };
+          };
+        }
+      );
 
   # Last one without the bug reported here:
   # https://bbs.archlinux.org/viewtopic.php?pid=2155426#p2155426

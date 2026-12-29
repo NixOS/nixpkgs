@@ -68,6 +68,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=trybuild"
     "--skip=ui_test"
     "--skip=dep_coverage"
+    # expects cargo's pre-1.100 build-dir layout
+    # https://github.com/NixOS/nixpkgs/issues/607195
+    "--skip=issue520"
   ];
 
   meta = {

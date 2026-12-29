@@ -20,6 +20,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     python3.pkgs.flit-core
   ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   dependencies = with python3.pkgs; [
     h5py
     htmlgen

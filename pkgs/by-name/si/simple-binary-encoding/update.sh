@@ -17,7 +17,7 @@ if [[ "$latestVersion" == "$currentVersion" ]]; then
     exit 0
 fi
 
-hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$(nix-prefetch-url --unpack "https://github.com/aeron-io/simple-binary-encoding/archive/refs/tags/${latestTag}.tar.gz")")
+hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url --unpack "https://github.com/aeron-io/simple-binary-encoding/archive/refs/tags/${latestTag}.tar.gz")")
 update-source-version simple-binary-encoding "$latestVersion" "$hash"
 
 "$(nix-build -A simple-binary-encoding.mitmCache.updateScript)"

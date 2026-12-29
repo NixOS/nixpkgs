@@ -36,8 +36,8 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X \"main.buildDate=$(<SOURCE_DATE_EPOCH)\""
-    ldflags+=" -X main.commitID==$(<COMMIT)"
+    ldflags+=("-X \"main.buildDate=$(<SOURCE_DATE_EPOCH)\"")
+    ldflags+=("-X main.commitID==$(<COMMIT)")
   '';
 
   # All tests require network
@@ -52,6 +52,8 @@ buildGoModule (finalAttrs: {
   ];
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Backend of Bark, an iOS App which allows you to push customed notifications to your iPhone";

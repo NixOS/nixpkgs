@@ -573691,6 +573691,10 @@ self: {
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
       hydraPlatforms = lib.platforms.none;
       mainProgram = "postgres-websockets";
+      maintainers = [
+        lib.maintainers.DutchGerman
+        lib.maintainers.friedow
+      ];
     }
   ) { };
 

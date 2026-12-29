@@ -123,7 +123,7 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X main.commit=$(cat COMMIT)"
+    ldflags+=("-X main.commit=$(cat COMMIT)")
 
     mkdir -p ./webui/dist
     cp -r ${finalAttrs.passthru.frontend}/* ./webui/dist

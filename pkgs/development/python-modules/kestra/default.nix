@@ -25,9 +25,8 @@ buildPythonPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "kestra-io";
     repo = "libs";
-    # No tags for 2.0.0. This is the commit corresponding to 2.0.0 on PyPI
-    rev = "b21cb7bde0ab77755d617cccc46dab4db631fdcf";
-    hash = "sha256-TdlztAih/SZdl3UWa/+SLwFGJ9lbQYcHC7moiUIcaOU=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-eb17VxGsGCgoZgFflUYt0MSxbZQDB4WDfpj5RyfvFb0=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/python";
@@ -54,6 +53,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Infinitely scalable orchestration and scheduling platform, creating, running, scheduling, and monitoring millions of complex pipelines";
     homepage = "https://github.com/kestra-io/libs";
+    changelog = "https://github.com/kestra-io/kestra/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ DataHearth ];
   };

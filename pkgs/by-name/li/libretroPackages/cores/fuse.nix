@@ -14,6 +14,9 @@ mkLibretroCore {
     hash = "sha256-9MjPwYuAbpiItLe21RUqA+mjOaTC/SmhBNyEBcoLdiY=";
   };
 
+  # The bundled zlib defines fdopen to NULL on darwin
+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
+
   meta = {
     description = "Port of the Fuse Unix Spectrum Emulator to libretro";
     homepage = "https://github.com/libretro/fuse-libretro";

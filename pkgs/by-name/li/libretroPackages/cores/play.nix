@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   boost,
   bzip2,
   cmake,
@@ -14,13 +15,13 @@
 }:
 mkLibretroCore {
   core = "play";
-  version = "0-unstable-2026-12-04";
+  version = "0-unstable-2026-12-17";
 
   src = fetchFromGitHub {
     owner = "jpd002";
     repo = "Play-";
-    rev = "c15873b58aeaa6ae6dd0e2886b6d4804afa9c76d";
-    hash = "sha256-8Bi7Ae5sV4ZAVXdj4H0FtcVFeqGmuRySv/h7ur3ugT0=";
+    rev = "fcca0c4ad8dc6cbc4f182194a067247a9c564f7c";
+    hash = "sha256-f5QqTUobsI2/qJgkctbmyj6cnDgJZClgCikUBEcb67g=";
     fetchSubmodules = true;
   };
 
@@ -39,6 +40,10 @@ mkLibretroCore {
   cmakeFlags = [
     "-DBUILD_PLAY=OFF"
     "-DBUILD_LIBRETRO_CORE=ON"
+    "-DBUILD_TESTS=OFF"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.hostPlatform.darwinMinVersion}"
   ];
   postBuild = "cd Source/ui_libretro";
   # FIXME: workaround the following GCC 13 error:

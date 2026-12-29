@@ -435,6 +435,7 @@ in
   cjdns = runTest ./cjdns.nix;
   clamav = runTest ./clamav.nix;
   clatd = runTest ./clatd.nix;
+  cleanuparr = runTest ./cleanuparr.nix;
   clickhouse = import ./clickhouse {
     inherit runTest;
     package = pkgs.clickhouse;
@@ -848,6 +849,7 @@ in
     package = pkgs.hadoop_3_3;
   };
   haproxy = runTest ./haproxy.nix;
+  hardinfo2 = runTest ./hardinfo2.nix;
   harmonia = runTest ./harmonia.nix;
   harmonia-gc = runTest ./harmonia-gc.nix;
   hbase2 = runTest {
@@ -1036,7 +1038,7 @@ in
   lavalink = runTest ./lavalink.nix;
   leaps = runTest ./leaps.nix;
   legit = runTest ./legit.nix;
-  lemmy = runTest ./lemmy.nix;
+  lemmy = import ./lemmy.nix { inherit lib runTest; };
   lemurs = runTest ./lemurs/lemurs.nix;
   lemurs-wayland = runTest ./lemurs/lemurs-wayland.nix;
   lemurs-wayland-script = runTest ./lemurs/lemurs-wayland-script.nix;
@@ -1281,6 +1283,7 @@ in
   nghttpx = runTest ./nghttpx.nix;
   nginx = import ./nginx { inherit lib runTest; };
   nifi = runTestOn [ "x86_64-linux" ] ./web-apps/nifi.nix;
+  nightjar = runTest ./nightjar.nix;
   nimdow = runTest ./nimdow.nix;
   nipap = runTest ./web-apps/nipap.nix;
   nitter = runTest ./nitter.nix;

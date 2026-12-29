@@ -11,7 +11,7 @@ latest_version=$(
 hash=$(
     nix-prefetch-url "https://raw.github.com/chromium/chromium/$latest_version/net/http/transport_security_state_static.json"
 )
-sri_hash=$(nix hash convert --hash-algo sha256 --to sri "$hash")
+sri_hash=$(nix-hash --to-sri --type sha256 "$hash")
 
 cd "$(dirname "$0")/../../../.."
 update-source-version chromium-hsts-preload-list "$latest_version" "$sri_hash"

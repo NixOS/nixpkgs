@@ -4,7 +4,7 @@
   python3,
 }:
 python3.pkgs.buildPythonApplication (finalAttrs: {
-  pname = "pypi-mirror";
+  pname = "python-pypi-mirror";
   version = "5.2.1";
   pyproject = true;
 

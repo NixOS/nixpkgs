@@ -14,6 +14,9 @@ mkLibretroCore {
     hash = "sha256-iJnBX9KKwMfRQvatmjkRbUOH/Ep7i37vLN8nxMk2AVA=";
   };
 
+  # The bundled zlib defines fdopen to NULL on darwin
+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
+
   makefile = "Makefile";
 
   meta = {

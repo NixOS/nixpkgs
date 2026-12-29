@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
 
   # do not use real BuildDate, but fixed imaginary (commit date) for binary reproducibility
   preBuild = ''
-    ldflags+=" -X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)"
+    ldflags+=("-X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)")
   '';
 
   ldflags = [
@@ -52,6 +52,8 @@ buildGoModule (finalAttrs: {
 
   doInstallCheck = true;
   versionCheckProgram = "${placeholder "out"}/bin/tibber-exporter";
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/terjesannum/tibber-exporter/releases/tag/tibber-exporter-${finalAttrs.version}";

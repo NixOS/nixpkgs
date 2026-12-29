@@ -125,7 +125,7 @@ let
 in
 rec {
   deluge-gtk = generic {
-    pname = "deluge-gtk";
+    pname = "deluge";
     withGUI = true;
   };
   deluged = generic {

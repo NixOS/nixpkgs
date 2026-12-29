@@ -435,7 +435,7 @@ in
           if cfg.machine-learning.host == "" then "localhost" else cfg.machine-learning.host
         }:${toString cfg.machine-learning.port}";
         IMMICH_CONFIG_FILE = "/run/immich/config.json";
-        IMMICH_CONFIG_IGNORE_DB = lib.boolToString cfg.ignoreDBConfig;
+        IMMICH_IGNORE_DB_CONFIG = lib.boolToString cfg.ignoreDBConfig;
       };
 
     services.immich.machine-learning.environment = {

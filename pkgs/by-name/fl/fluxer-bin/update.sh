@@ -14,8 +14,7 @@ for system in "${!arch_for[@]}"; do
   latest=$(curl -sSfL "https://pkgs.fluxer.com/desktop/stable/linux/${arch_for[$system]}/latest.json")
 
   current_version=$(jq -er '.version' <<<"$latest")
-  current_hash=$(nix hash convert --hash-algo sha256 --to sri \
-    "$(jq -er '.files.appimage.sha256' <<<"$latest")")
+  current_hash=$(nix-hash --to-sri --type sha256 "$(jq -er '.files.appimage.sha256' <<<"$latest")")
 
   if [[ -n $version && $version != "$current_version" ]]; then
     echo "error: $system published $current_version, expected $version" >&2

@@ -23,7 +23,7 @@ fetch_sri() {
         return $error
     fi
 
-    nix hash convert --hash-algo sha256 --to sri $hash --extra-experimental-features nix-command
+    nix-hash --to-sri --type sha256 $hash
 }
 
 system_plat() {

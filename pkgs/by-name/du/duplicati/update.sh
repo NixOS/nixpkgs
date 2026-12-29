@@ -44,7 +44,7 @@ curl -fsSL "https://github.com/$OWNER/$NGCLIENT_REPO/archive/$NGCLIENT_REV.tar.g
   tar -xz -C "$NGCLIENT_SRC" --strip-components=1
 
 npm-lockfile-fix -r "$NGCLIENT_SRC/package-lock.json"
-NGCLIENT_HASH=$(nix hash path --sri "$NGCLIENT_SRC")
+NGCLIENT_HASH=$(nix-hash --sri --type sha256 "$NGCLIENT_SRC")
 NGCLIENT_NPM_DEPS_HASH=$(prefetch-npm-deps "$NGCLIENT_SRC/package-lock.json")
 
 printf 'Duplicati %s (%s, %s)\nngclient %s (%s)\n' \

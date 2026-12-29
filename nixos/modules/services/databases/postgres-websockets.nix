@@ -23,6 +23,13 @@ let
 in
 
 {
+  meta = {
+    maintainers = with lib.maintainers; [
+      DutchGerman
+      friedow
+    ];
+  };
+
   options.services.postgres-websockets = {
     enable = lib.mkEnableOption "postgres-websockets";
 

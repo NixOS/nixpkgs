@@ -16,6 +16,7 @@
   nlohmann_json,
   pkg-config,
   python3Packages,
+  removeReferencesTo,
   re2,
   zlib,
   protobuf,
@@ -173,6 +174,14 @@ effectiveStdenv.mkDerivation (finalAttrs: {
         "return PathString{};" \
         "return PathString(\"$out/lib/\");"
   ''
+  # Fix FP4 compilation for sm_107 (Rubin):
+  # https://github.com/microsoft/onnxruntime/pull/34919
+  + lib.optionalString cudaSupport ''
+    substituteInPlace cmake/external/cuda_configuration.cmake \
+      --replace-fail \
+        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "110" "120" "121")' \
+        'set(ARCHITECTURES_WITH_ACCEL "90" "100" "103" "107" "110" "120" "121")'
+  ''
   + lib.optionalString effectiveStdenv.hostPlatform.isDarwin ''
     substituteInPlace cmake/onnxruntime.cmake \
       --replace-fail \
@@ -208,6 +217,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   )
   ++ lib.optionals cudaSupport [
     cudaPackages.cuda_nvcc
+    removeReferencesTo
   ]
   ++ lib.optionals isCudaJetson [
     cudaPackages.autoAddCudaCompatRunpath
@@ -248,6 +258,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
       cudnn # cudnn.h
       cudnn-frontend
       cuda_cudart
+      nvtx # nvtx3/nvToolsExt.h
     ]
     ++ lib.optionals ncclSupport [ nccl ]
     ++ lib.optionals tensorrtSupport [ tensorrt ]
@@ -386,6 +397,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "onnxruntime_ENABLE_PYTHON" true)
   ]
   ++ lib.optionals cudaSupport [
+    # Skip check_language's nested CMake probe, which does not inherit Nix's CUDA flags.
+    # ONNX Runtime's enable_language call still checks the explicit toolchain.
+    (lib.cmakeFeature "CMAKE_CUDA_COMPILER" (lib.getExe cuda_nvcc))
+
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CUTLASS" cutlass-src.outPath)
     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DEEP_GEMM" deep_gemm-src.outPath)
     (lib.cmakeFeature "onnxruntime_CUDNN_HOME" cudaPackages.cudnn.outPath)

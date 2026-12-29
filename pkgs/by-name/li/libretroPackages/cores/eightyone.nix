@@ -14,6 +14,9 @@ mkLibretroCore {
     hash = "sha256-/5SC7RVYZeG3iwdHn58LabtY5pHMMWOAD8Nuw5Deo7s=";
   };
 
+  # The register keyword was removed in C++17
+  env.NIX_CFLAGS_COMPILE = "-Wno-register";
+
   meta = {
     description = "Port of EightyOne to libretro";
     homepage = "https://github.com/libretro/81-libretro";

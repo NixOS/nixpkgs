@@ -87,7 +87,7 @@ buildGoModule (finalAttrs: {
   prePatch = ''
     export KUBECTL_VERSION=$(go list -m -f '{{.Version}}' k8s.io/kubectl)
     echo using $KUBECTL_VERSION
-    ldflags="''${ldflags} -X github.com/argoproj/argo-cd/v3/common.kubectlVersion=''${KUBECTL_VERSION}"
+    ldflags+=("-X github.com/argoproj/argo-cd/v3/common.kubectlVersion=''${KUBECTL_VERSION}")
   '';
   installPhase = ''
     runHook preInstall

@@ -6,10 +6,10 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "jbrowse";
-  version = "4.3.0";
+  version = "4.3.1";
   src = fetchurl {
     url = "https://github.com/GMOD/jbrowse-components/releases/download/v${finalAttrs.version}/jbrowse-desktop-v${finalAttrs.version}-linux.AppImage";
-    sha256 = "sha256-8d/nF2e92BLYzlw7MfLon+dWZnwnoIFCLy+gTGA1E14=";
+    sha256 = "sha256-MEdPC498zJpy61hPwlEi+5/+ZNzF8dndcq+H5lnuzzs=";
   };
 
   unshareIpc = false;

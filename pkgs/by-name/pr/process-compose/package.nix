@@ -32,8 +32,8 @@ buildGoModule (finalAttrs: {
 
   # ldflags based on metadata from git and source
   preBuild = ''
-    ldflags+=" -X ${config-module}.Commit=$(cat COMMIT)"
-    ldflags+=" -X ${config-module}.Date=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X ${config-module}.Commit=$(cat COMMIT)")
+    ldflags+=("-X ${config-module}.Date=$(cat SOURCE_DATE_EPOCH)")
   '';
 
   ldflags = [
@@ -56,6 +56,8 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/process-compose completion zsh) \
       --fish <($out/bin/process-compose completion fish)
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Simple and flexible scheduler and orchestrator to manage non-containerized applications";

@@ -19,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libkazv";
-  version = "0.8.0";
+  version = "1.0.0";
 
   # Heavily mirrored. Click "Clone" at https://iron.lily-is.land/diffusion/L/ to see all mirrors
   src = fetchgit {
     url = "https://iron.lily-is.land/diffusion/L/libkazv.git";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rXQLbYPmD9UH0iXXqrAQSPF3KgIvjEyZ/97Q+/tl9Ec=";
+    hash = "sha256-8IDJ//EbHKjzOfW09MNwhYbZcUDb8ENJanhy/csYtLA=";
   };
 
   nativeBuildInputs = [

@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "spicedb";
-  version = "1.57.2";
+  version = "1.58.0";
 
   src = fetchFromGitHub {
     owner = "authzed";
     repo = "spicedb";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gro752Xa1T8TMO45Oy4ZOSY+tmSr+Atrgbq6ESB2dvE=";
+    hash = "sha256-KdE34Ul9tayvtTniIbnYZlWcscDFgXudE9WZ/jneeog=";
   };
 
-  vendorHash = "sha256-Ok1qWn6yRPNsSbitr4I6AECYAgibGAdcTBxcw1F6MUo=";
+  vendorHash = "sha256-9oisP6YHU6uiaJStnJE0Lmq9ASxeFE7ymXMCr4IAS8o=";
 
   ldflags = [
     "-X 'github.com/jzelinskie/cobrautil/v2.Version=${finalAttrs.src.tag}'"

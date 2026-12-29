@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-phonenumber-field";
-  version = "9.0.0";
+  version = "9.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "django-phonenumber-field";
     repo = "django-phonenumber-field";
     tag = finalAttrs.version;
-    hash = "sha256-7ZDTTAzfMhsTHB714mv/wA6WpAFToUgGftz0yfvVclQ=";
+    hash = "sha256-1h4UJ2/LB+0DY1VKOLOOo4MZBBQJGvlMYsU1MUGSOJE=";
   };
 
   nativeBuildInputs = [ gettext ];

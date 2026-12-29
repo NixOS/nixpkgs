@@ -7,6 +7,7 @@
   cmake,
   cppzmq,
   ctestCheckHook,
+  cudaPackages,
   doxygen,
   # FIXME: unpin when libopenshot supports ffmpeg 9 (AVCodec.{pix_fmts,sample_fmts,...} removed)
   ffmpeg_8,
@@ -50,6 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     protobuf
     swig
+  ]
+  ++ lib.optionals opencv4.cudaSupport [
+    cudaPackages.cuda_nvcc
   ];
 
   buildInputs = [
@@ -74,6 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     llvmPackages.openmp
+  ]
+  ++ lib.optionals opencv4.cudaSupport [
+    cudaPackages.cuda_cudart
   ];
 
   strictDeps = true;

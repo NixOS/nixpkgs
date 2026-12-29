@@ -14,7 +14,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "riden";
-  version = "2.1.0";
+  version = "3.0.0";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
     owner = "acc15";
     repo = "riden";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZGLvw0W4xNmdl/HMIqqqcHUm1ZUWny6W7TR71ffi2Fk=";
+    hash = "sha256-Tw5dhvLf6VR4lvJWmFnalE92LXwXmEvFstZuFq7hogY=";
   };
 
   postPatch = ''

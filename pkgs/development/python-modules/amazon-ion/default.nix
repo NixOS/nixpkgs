@@ -18,7 +18,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "amazon-ion";
-  version = "0.15.0";
+  version = "0.16.1";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -38,14 +38,8 @@ buildPythonPackage (finalAttrs: {
       + ''
         find "$out" -name .git -exec rm -rf '{}' '+'
       '';
-    hash = "sha256-oAGFD3yKpym+qTehKDlXZAniCoxwIjPvl4QJby7vA6w=";
+    hash = "sha256-X/k9RYaeoOzt6h6fYSd36pBHLRYveAvi2LdxEDwIxxU=";
   };
-
-  patches = [
-    # Fix a double Py_DECREF in ionc_write_annotations when annotations aren't a list/tuple,
-    # which corrupts the heap (crashes the test suite on darwin with Python 3.14)
-    ./fix-annotations-double-decref.patch
-  ];
 
   postPatch =
     # Ion-C infers version based on Git. But there are issues with making .git folders deterministic.

@@ -1,17 +1,17 @@
 diff --git a/server/src/dtos/env.dto.ts b/server/src/dtos/env.dto.ts
-index d5275c14c..f7c12c3a6 100644
+index d5275c14c..9ee5599ff 100644
 --- a/server/src/dtos/env.dto.ts
 +++ b/server/src/dtos/env.dto.ts
-@@ -43,6 +43,7 @@ export const EnvSchema = z
-     IMMICH_BUILD_IMAGE: z.string().optional(),
-     IMMICH_BUILD_IMAGE_URL: z.string().optional(),
-     IMMICH_CONFIG_FILE: z.string().optional(),
-+    IMMICH_CONFIG_IGNORE_DB: stringBool.optional(),
-     IMMICH_CONFIG_LOGGING_LEVEL: LogLevelSchema.optional(),
+@@ -47,6 +47,7 @@ export const EnvSchema = z
      IMMICH_HELMET_FILE: z.string().optional(),
      IMMICH_ENV: ImmichEnvironmentSchema.optional(),
+     IMMICH_HOST: z.string().optional(),
++    IMMICH_IGNORE_DB_CONFIG: stringBool.optional(),
+     IMMICH_IGNORE_MOUNT_CHECK_ERRORS: stringBool.optional(),
+     IMMICH_LOG_LEVEL: LogLevelSchema.optional(),
+     IMMICH_LOG_FORMAT: LogFormatSchema.optional(),
 diff --git a/server/src/repositories/config.repository.ts b/server/src/repositories/config.repository.ts
-index fe451eaab..e6f28898b 100644
+index fe451eaab..17d633a9b 100644
 --- a/server/src/repositories/config.repository.ts
 +++ b/server/src/repositories/config.repository.ts
 @@ -30,6 +30,7 @@ export interface EnvData {
@@ -26,7 +26,7 @@ index fe451eaab..e6f28898b 100644
      port: dto.IMMICH_PORT || 2283,
      environment,
      configFile: dto.IMMICH_CONFIG_FILE,
-+    configIgnoreDb: dto.IMMICH_CONFIG_IGNORE_DB ?? false,
++    configIgnoreDb: dto.IMMICH_IGNORE_DB_CONFIG ?? false,
      configOverrides,
      deprecatedConfigVariables,
      logLevel: dto.IMMICH_CONFIG_LOGGING_LEVEL,

@@ -38,9 +38,9 @@ buildGoModule (finalAttrs: {
   ];
 
   preBuild = ''
-    ldflags+=" -X main.Commit=$(cat COMMIT)"
-    ldflags+=" -X main.Date=$(cat SOURCE_DATE)"
-    ldflags+=" -X main.Timestamp=$(cat SOURCE_TIMESTAMP)"
+    ldflags+=("-X main.Commit=$(cat COMMIT)")
+    ldflags+=("-X main.Date=$(cat SOURCE_DATE)")
+    ldflags+=("-X main.Timestamp=$(cat SOURCE_TIMESTAMP)")
   '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];
@@ -48,6 +48,8 @@ buildGoModule (finalAttrs: {
   doInstallCheck = true;
 
   passthru.updateScript = nix-update-script { };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Make your Go programs use less memory (maybe)";

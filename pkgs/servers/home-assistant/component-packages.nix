@@ -1628,7 +1628,7 @@
       ];
     "discogs" =
       ps: with ps; [
-        discogs-client
+        python3-discogs-client
       ];
     "discord" =
       ps: with ps; [

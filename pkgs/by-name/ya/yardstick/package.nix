@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "yardstick";
-  version = "0.17.0";
+  version = "0.17.1";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "anchore";
     repo = "yardstick";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7YCR1cVW9YRjA4BSkCRiIZb/iy2upi+BhHG7EwnrrG8=";
+    hash = "sha256-HssQ2MSd/0L+yHm2cu7t6R713Hxm74kFXiC4LuxdRcI=";
   };
 
-  vendorHash = "sha256-y0U/H6Grk2s2+Sb/5lRTgv8a2Ttnqo2eEKISB+eF4K0=";
+  vendorHash = "sha256-vIEI44chcWvAHsH6qzwQs/xn4TbnMMTHjkOTFqp1Wqs=";
 
   subPackages = [ "cmd/yardstick" ];
 

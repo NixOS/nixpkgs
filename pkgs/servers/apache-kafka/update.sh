@@ -57,7 +57,7 @@ if [[ -z "$new_hash" ]]; then
   echoerr "Error: failed to fetch hash for $tarball_url"
   exit 1
 fi
-new_hash=$(nix hash convert --hash-algo sha256 --to sri "$new_hash")
+new_hash=$(nix-hash --to-sri --type sha256 "$new_hash")
 
 echoerr "New hash: $new_hash"
 sed -i -E "s|(hash = \").*(\";)|\1$new_hash\2|" "$fname"

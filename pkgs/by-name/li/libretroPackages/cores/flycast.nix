@@ -31,6 +31,7 @@ mkLibretroCore {
     homepage = "https://github.com/flyinghead/flycast";
     license = lib.licenses.gpl2Only;
     platforms = [
+      "aarch64-darwin"
       "aarch64-linux"
       "x86_64-linux"
     ];

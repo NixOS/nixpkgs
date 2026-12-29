@@ -165,6 +165,8 @@ stdenv.mkDerivation (finalAttrs: {
     ];
   };
 
+  __structuredAttrs = true;
+
   passthru = {
     # exercise a channel blocker
     tests = {
@@ -204,6 +206,7 @@ stdenv.mkDerivation (finalAttrs: {
           ]
           ++ attrs.nativeBuildInputs or [ ];
           strictDeps = true;
+          __structuredAttrs = true;
 
           prePatch = ''
             rm -rf BaseTools
@@ -219,7 +222,7 @@ stdenv.mkDerivation (finalAttrs: {
 
           buildPhase = ''
             runHook preBuild
-            build -a ${targetArch} -b ${attrs.buildConfig or "RELEASE"} -t ${buildType} -p ${projectDscPath} -n $NIX_BUILD_CORES $buildFlags
+            build -a ${targetArch} -b ${attrs.buildConfig or "RELEASE"} -t ${buildType} -p ${projectDscPath} -n $NIX_BUILD_CORES "''${buildFlags[@]}"
             runHook postBuild
           '';
 

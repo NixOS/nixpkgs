@@ -2,7 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  gitUpdater,
+  nix-update-script,
   cmake,
   pkg-config,
   alsa-lib,
@@ -26,14 +26,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "surge-xt";
-  version = "1.4.0";
+  version = "1.4.2";
 
   src = fetchFromGitHub {
     owner = "surge-synthesizer";
     repo = "surge";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-GKLsEdFmX8UfMTIYxjkLxvgWYozof5y8dNmN/M0QkxQ=";
+    hash = "sha256-ouILLJaKigaMK6Yx3crfUBPb2GR5xc3nG0flc03zgnw=";
   };
 
   postPatch = ''
@@ -87,7 +87,9 @@ stdenv.mkDerivation (finalAttrs: {
     "-lXrandr"
   ];
 
-  passthru.updateScript = gitUpdater { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--use-github-releases" ];
+  };
 
   meta = {
     description = "LV2, VST3 & CLAP synthesizer plug-in (previously released as Vember Audio Surge)";
