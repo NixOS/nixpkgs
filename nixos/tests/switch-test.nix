@@ -1003,9 +1003,7 @@ in
       machine.succeed(
           "${stderrRunner} ${originalSystem}/bin/switch-to-configuration test"
       )
-      # This tests whether the /etc/os-release parser works which is a fallback
-      # when /etc/NIXOS is missing. If the parser does not work, switch-to-configuration
-      # would fail.
+      # switch-to-configuration must only rely on /etc/os-release
       machine.succeed("rm /etc/NIXOS")
       machine.succeed(
           "${stderrRunner} ${otherSystem}/bin/switch-to-configuration test"
