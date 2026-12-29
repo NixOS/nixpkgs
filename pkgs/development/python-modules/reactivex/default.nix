@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "reactivex";
-  version = "6.1.2";
+  version = "6.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ReactiveX";
     repo = "RxPY";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S4+VVI3eq+vIhwcDBg8C6vGVkFQkaUOE8FPAAhoZUFA=";
+    hash = "sha256-a4DnVFSVpYpEpKfv4TqicE3pKjft7CvPzvxGHoDLT+g=";
   };
 
   build-system = [ hatchling ];
