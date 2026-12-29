@@ -12,13 +12,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "kahip";
-  version = "3.23";
+  version = "3.33";
 
   src = fetchFromGitHub {
     owner = "KaHIP";
     repo = "KaHIP";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-glT8UDk934N4Qb7ip57yGGTudhyfpU2Hz1mptZeBhmI=";
+    hash = "sha256-FcGGRIkew6B7PO+ZxTrDK9XzSjoSK+PUfTTbpBELZHw=";
   };
 
   nativeBuildInputs = [
@@ -47,7 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "CMAKE_INSTALL_PYTHONDIR" python3Packages.python.sitePackages)
   ];
 
-  postInstall = lib.optionalString pythonSupport ''
+  postInstall = ''
+    # KaHIP's pkg-config templates prepend the prefix to absolute CMake install paths.
+    substituteInPlace $out/lib/pkgconfig/kahip.pc --replace-fail "/$out" ""
+    substituteInPlace $out/lib/pkgconfig/parhip_interface.pc --replace-fail "/$out" ""
+  ''
+  + lib.optionalString pythonSupport ''
     cp ../python/kahip/* $out/${python3Packages.python.sitePackages}/kahip
     echo "__version__= '${finalAttrs.version}'" > $out/${python3Packages.python.sitePackages}/kahip/_version.py
   '';
