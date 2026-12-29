@@ -14,7 +14,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "buteo-syncfw";
-  version = "0.11.13";
+  version = "0.11.14";
 
   outputs = [
     "out"
@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "sailfishos";
     repo = "buteo-syncfw";
     tag = finalAttrs.version;
-    hash = "sha256-cePSk1PA2juVOfFFNr8EbwFSRHt4pq9TBVraIZpkGmI=";
+    hash = "sha256-xsrSu1P0KP77z/sBmZZBIwrB6MVhW9RDbBLK+JVbMYs=";
   };
 
   postPatch = ''
