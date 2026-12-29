@@ -67,6 +67,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     description = "Mopidy extension for playing music from YouTube";
     homepage = "https://github.com/natumbri/mopidy-youtube";
     license = lib.licenses.asl20;
-    maintainers = [ ];
+    maintainers = [
+      lib.maintainers.tylerjl
+    ];
   };
 })

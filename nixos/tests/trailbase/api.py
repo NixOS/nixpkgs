@@ -33,7 +33,11 @@ def setup(password):
     assert client.tokens() is None
 
     client = connect(password)
-    client.fetch("api/_admin/query", method="POST", data={"query": NOTES_SQL})
+    client.fetch(
+        "api/_admin/query",
+        method="POST",
+        data={"query": NOTES_SQL, "allow_schema_alteration": True},
+    )
     with Path("/var/lib/trailbase/config.textproto").open("a") as cfg:
         cfg.write(RECORD_API)
 
