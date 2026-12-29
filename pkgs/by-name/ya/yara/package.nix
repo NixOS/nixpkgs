@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals enableMagic [ file ]
   ++ lib.optionals enableCuckoo [ jansson ];
 
+  strictDeps = true;
+
   preConfigure = "./bootstrap.sh";
 
   configureFlags = [
