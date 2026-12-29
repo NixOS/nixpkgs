@@ -135,6 +135,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "--set-default"
     "OPENMW_VERSION_FILE"
     "${openmw}/Applications/OpenMW.app/Contents/Resources/resources/version"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    "--set-default"
+    "OPENMW_VERSION_FILE"
+    "${openmw}/share/openmw/resources/version"
   ];
 
   pythonImportsCheck = [
