@@ -8,16 +8,16 @@
 
 let
   pname = "fluxer-canary-bin";
-  version = "2026.1213.22758";
+  version = "2026.1228.173701";
 
   sources = {
     x86_64-linux = {
       arch = "x64";
-      hash = "sha256-jQOKMCzGd1VMX5kddNbz0m8zTL7AdVEkQj+5+4yIAgU=";
+      hash = "sha256-Sh46Zhy8/mpv63GbShVhtM373WrwwH9XcuIDzR6p9MM=";
     };
     aarch64-linux = {
       arch = "arm64";
-      hash = "sha256-f9vPKcp/1se6Tur1CiDYcm1eB4LlNadYAhekznxt1BU=";
+      hash = "sha256-1hwzDJwPKVGtKMbJwUzY6+oslCVEVv9/a3yYC+cUX4g=";
     };
   };
 
