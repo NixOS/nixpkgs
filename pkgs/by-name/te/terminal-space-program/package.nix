@@ -7,17 +7,17 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "terminal-space-program";
-  version = "0.75.2";
+  version = "0.77.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jasonfen";
     repo = "terminal-space-program";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fEATKIM65qYSR7ODNd6eq5kY8ZH3ADWXSyLbkGTXdcE=";
+    hash = "sha256-Dzc7/ON3jpihSgcQTqa4ylLdqnm4D4vBQTyHRLhmEpE=";
   };
 
-  vendorHash = "sha256-DtzGzLe5HMasMZdfO3h1VTBKGFuANyQExY/2mireTEE=";
+  vendorHash = "sha256-E38bkMuBZlmBpl1shEVsJs+LaMTDhanRLyTIMLZlpdM=";
 
   ldflags = [
     "-X github.com/jasonfen/terminal-space-program/internal/version.Version=${finalAttrs.version}"
