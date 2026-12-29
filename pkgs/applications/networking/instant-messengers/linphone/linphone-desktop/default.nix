@@ -156,6 +156,8 @@ stdenv.mkDerivation (finalAttrs: {
     qtWrapperArgs+=(
       "''${gappsWrapperArgs[@]}"
       --unset QML2_IMPORT_PATH
+      # Widget styles without a matching QML module (e.g. adwaita) crash Linphone on startup.
+      --unset QT_STYLE_OVERRIDE
       --set MEDIASTREAMER_PLUGINS_DIR $out/lib/mediastreamer/plugins
     )
   '';
