@@ -2,6 +2,7 @@
   stdenv,
   pkgs,
   lib,
+  retroarch-bare,
   runtimeShell,
   cores ? [ ],
 }:
@@ -14,9 +15,9 @@ let
     nohup sh -c "sleep 10 && ${exec} '$@' -f;pkill -SIGCONT kodi"
   '';
   scriptSh = exec: pkgs.writeScript ("kodi-" + exec.name) (script exec.path);
-  execs = map (core: rec {
+  execs = map (core: {
     name = core.core;
-    path = core.overrideAttrs { includeRetroArch = true; } + "/bin/retroarch-" + name;
+    path = "${lib.getExe retroarch-bare} -L ${core}${core.libretroCore}/${core.coreFilename}";
   }) cores;
 in
 

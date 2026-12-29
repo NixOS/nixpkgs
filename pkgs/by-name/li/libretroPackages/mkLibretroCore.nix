@@ -2,7 +2,6 @@
   # Deps
   lib,
   stdenv,
-  makeWrapper,
   retroarch-bare,
   unstableGitUpdater,
   zlib,
@@ -15,7 +14,6 @@ lib.extendMkDerivation {
     "core"
     "extraBuildInputs"
     "extraNativeBuildInputs"
-    "includeRetroArch"
     "libretroCore"
     "normalizeCore"
   ];
@@ -37,26 +35,21 @@ lib.extendMkDerivation {
       ## The core filename is derived from the core name
       ## Setting `normalizeCore` to `true` will convert `-` to `_` on the core filename
       normalizeCore ? true,
-      ## Whether to include a wrapper script which launches this core with RetroArch
-      ## Off by default, it makes the core rebuild with every retroarch-bare update
-      includeRetroArch ? false,
       ...
     }:
     let
       d2u = if normalizeCore then (lib.replaceStrings [ "-" ] [ "_" ]) else (x: x);
       coreDir = placeholder "out" + libretroCore;
       coreFilename = "${d2u core}_libretro${stdenv.hostPlatform.extensions.sharedLibrary}";
-      mainProgram = "retroarch-${core}";
     in
     {
       pname = "libretro-${core}";
 
       buildInputs = [ zlib ] ++ extraBuildInputs;
-      nativeBuildInputs = lib.optional finalAttrs.includeRetroArch makeWrapper ++ extraNativeBuildInputs;
+      nativeBuildInputs = extraNativeBuildInputs;
 
       inherit
         enableParallelBuilding
-        includeRetroArch
         makefile
         strictDeps
         ;
@@ -86,18 +79,12 @@ lib.extendMkDerivation {
         runHook preInstall
 
         install -Dt ${coreDir} ${coreFilename}
-      ''
-      + lib.optionalString finalAttrs.includeRetroArch ''
-        makeWrapper ${retroarch-bare}/bin/retroarch $out/bin/${mainProgram} \
-          --add-flags "-L ${coreDir}/${coreFilename}"
-      ''
-      + ''
 
         runHook postInstall
       '';
 
       passthru = {
-        inherit core libretroCore;
+        inherit core coreFilename libretroCore;
         # libretro repos sometimes has a fake tag like "Current", ignore
         # it by setting hardcodeZeroVersion
         updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
@@ -108,7 +95,6 @@ lib.extendMkDerivation {
         inherit (retroarch-bare.meta) platforms;
         teams = [ lib.teams.libretro ];
       }
-      // lib.optionalAttrs finalAttrs.includeRetroArch { inherit mainProgram; }
       // meta;
     };
 }
