@@ -4,7 +4,6 @@
   fetchFromGitHub,
   fetchpatch,
   python,
-  pythonAtLeast,
   buildPythonPackage,
   writeTextFile,
 
@@ -64,9 +63,11 @@ buildPythonPackage (finalAttrs: {
   ];
 
   postPatch = ''
-    # remove needless reference to full Python path stored in built wheel
+    # Remove build-time store paths from numpy.show_config(), as they would
+    # end up in the runtime closure
     substituteInPlace numpy/meson.build \
-      --replace-fail 'py.full_path()' "'python'"
+      --replace-fail 'py.full_path()' "'python'" \
+      --replace-fail "dep.get_variable('pcfiledir', default_value: 'unknown')" "'unknown'"
 
     # Test_POWER_Features::test_features - FileNotFoundError: [Errno 2] No such file or directory: '/bin/true'
     substituteInPlace numpy/_core/tests/test_cpu_features.py \
