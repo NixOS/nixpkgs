@@ -12,16 +12,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cook-cli";
-  version = "0.42.0";
+  version = "0.44.0";
 
   src = fetchFromGitHub {
     owner = "cooklang";
     repo = "cookcli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-iY3CPzRPbIMzx/MmDr05ctCsbvmoFd1WitWb596KKTA=";
+    hash = "sha256-QlX85bsYQk8fEfTU8TPbvDDsFieXXPD5YrXKN4qWRjc=";
   };
 
-  cargoHash = "sha256-ZEFBZM1n4Glyl/0rvqzeCneYWBKNKe+V3hmNgtIkH/k=";
+  cargoHash = "sha256-Dq0rMrCpRy5pRkjSmIIkN23WCAnQh9n/fD1m/xx36MY=";
 
   # Build without the self-updating feature
   buildNoDefaultFeatures = true;
@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-vzhz+KeTtH+0x03+7jWUGRqTIiI6oLHMxdNodZRlS34=";
+    hash = "sha256-V6+5I3aFI3ZX9vwoIjmpIYoypm3345EaDBXhtDZkp18=";
   };
 
   preBuild = ''
