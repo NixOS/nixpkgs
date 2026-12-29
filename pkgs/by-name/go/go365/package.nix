@@ -28,6 +28,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/optiv/Go365/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
-    mainProgram = "Go365";
+    mainProgram = if stdenv.hostPlatform.isDarwin then "Go365" else "go365";
   };
 })
