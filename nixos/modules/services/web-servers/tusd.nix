@@ -146,7 +146,6 @@ in
         LockPersonality = true;
         ProtectClock = true;
         ProtectControlGroups = true;
-        ProtectHostUserNamespaces = true;
         ProtectKernelLogs = true;
         ProtectKernelModules = true;
         ProtectKernelTunables = true;
