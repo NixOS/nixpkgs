@@ -17,23 +17,23 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "betaflight-app";
-  version = "2026.12.1";
+  version = "2026.12.2";
   __structuredAttrs = true;
   src = fetchFromGitHub {
     owner = "betaflight";
     repo = "betaflight-app";
     tag = "${finalAttrs.version}";
-    hash = "sha256-N233ZgcZBgfSiSCUaZhK7CUnd+kX5n7o935//EBetSY=";
+    hash = "sha256-Ix7agpGKIqMzQX8Lrif3aLP4wDDJKVJ5reuuCT4IH1g=";
   };
 
-  cargoHash = "sha256-smQSwJ6WKYEgsQ0yIq+mk4UxVrs4oYhDaqmj9YwrXAc=";
+  cargoHash = "sha256-jgsThAi0Hh8+QIT9p8E1D3ylnhj16w5czaZZUtkMbEU=";
   cargoRoot = "src-tauri";
 
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-z+5I5eC4xmqQuiffXF5qL5cPbGdpxPR6O5XvcmGT8+8=";
+    hash = "sha256-TgyqcVyAVlIq4nV2HeEIa3izmjaz1cWycoTAadroO+Y=";
     fetcherVersion = 2;
   };
 
