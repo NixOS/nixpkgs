@@ -22,14 +22,12 @@ in
     maintainers = lib.teams.geospatial.members;
   };
 
-  nodes = {
+  containers = {
     machine =
       { pkgs, ... }:
       {
-        virtualisation.diskSize = 2 * 1024;
-
-        # The VM has several Geoserver package installations. They can't be run
-        # in parallel but are launched sequentially during the test run.
+        # The machine has several Geoserver package installations. They can't
+        # be run in parallel but are launched sequentially during the test run.
         # Context managers (see below) are used to start/stop them selectively.
         environment.systemPackages = [
           geoserver
@@ -107,7 +105,5 @@ in
         # Only the importer extension is available.
         machine.succeed(f"{CURL_CMD_REST} {BASE_URL_SERVICE}/rest/imports")
         machine.fail(f"{CURL_CMD_REST} {BASE_URL_SERVICE}/rest/monitor/requests.csv")
-
-
   '';
 }
