@@ -6,13 +6,13 @@
 }:
 buildGoModule {
   pname = "starlark";
-  version = "0-unstable-2026-12-16";
+  version = "0-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "starlark-go";
-    rev = "a2370b75088eb24f0c159e43f64ef2c97b9dabc9";
-    hash = "sha256-/dMKUII+xw7zkSZucU0HBmKr7k+6yjaSGtweKxPJ0dg=";
+    rev = "43101ead1d420771b388e18392e3fede3a16df0f";
+    hash = "sha256-YZRxtKcwfJBCGxWJsEJQ7NBegCSsfNGNGzqE+vNBgb0=";
   };
 
   vendorHash = "sha256-Ejw5f5ulEcLHm4WYKatwA7FZ9lfdqZTOE3SdkaK6jYE=";
