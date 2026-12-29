@@ -4,7 +4,7 @@
   callPackage,
 }:
 let
-  version = "5.6.289";
+  version = "5.7.290";
   pname = "gdevelop";
   meta = {
     description = "Graphical Game Development Studio";

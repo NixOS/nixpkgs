@@ -7,11 +7,11 @@
   meta,
 }:
 let
-  version = "26.4.0";
+  version = "26.6.0";
 
   src = fetchurl {
     url = "https://github.com/ProxymanApp/proxyman-windows-linux/releases/download/${version}/Proxyman-${version}.AppImage";
-    hash = "sha256-aX59/dasMe06gfAK7fCvx78mUCfDjoGcINJ97+QYyhQ=";
+    hash = "sha256-MP3Ny0+MF3jFY6MgwMPM9Hm/BA7RqD+6jsAp3Yxkm/c=";
   };
 
   appimageContents = appimageTools.extract {
