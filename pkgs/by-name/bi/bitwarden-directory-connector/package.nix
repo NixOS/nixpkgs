@@ -4,12 +4,9 @@
   cargo,
   electron,
   fetchFromGitHub,
-  libsecret,
   nix-update-script,
   nixosTests,
   nodejs-slim_26,
-  pkg-config,
-  python3,
   rustc,
   rustPlatform,
   versionCheckHook,
@@ -57,15 +54,8 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-1YcdUuAAIFevZJg4dY9xEBw0TLsUFoMGoMW7ZPKbqjQ=";
   };
 
-  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-
-  makeCacheWritable = true;
   npmFlags = [ "--engine-strict" ];
   npmBuildScript = if cli then "build:cli:prod" else "build:dist";
-
-  preBuild = ''
-    ln -s ../node_modules native/node_modules
-  '';
 
   postBuild = lib.optionalString cli ''
     npm run build:native:release
@@ -117,15 +107,9 @@ buildNpmPackage (finalAttrs: {
   ];
   versionCheckKeepEnvironment = [ "HOME" ];
 
-  buildInputs = [
-    libsecret
-  ];
-
   nativeBuildInputs = [
     cargo
     finalAttrs.nodejs.npm
-    (python3.withPackages (ps: with ps; [ setuptools ]))
-    pkg-config
     rustc
     rustPlatform.cargoSetupHook
   ];
