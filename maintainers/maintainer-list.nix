@@ -3412,6 +3412,12 @@
     githubId = 68944906;
     name = "Nikita";
   };
+  banderlog = {
+    email = "b.a.kabakov@gmail.com";
+    github = "banderlog";
+    githubId = 2557965;
+    name = "Borys Kabakov";
+  };
   bandithedoge = {
     email = "bandithedoge@protonmail.com";
     matrix = "@bandithedoge:matrix.org";
