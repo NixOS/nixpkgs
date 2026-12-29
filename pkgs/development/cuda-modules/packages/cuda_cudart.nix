@@ -110,6 +110,7 @@ buildRedist (finalAttrs: {
 
   passthru.tests.host-headers = backendStdenv.mkDerivation {
     name = "${finalAttrs.finalPackage.name}-host-headers";
+    __structuredAttrs = true;
     strictDeps = true;
     buildInputs = [ finalAttrs.finalPackage ];
     buildCommand = ''
