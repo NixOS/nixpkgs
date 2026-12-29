@@ -18,6 +18,7 @@
   perl,
   gnum4,
   openssl,
+  pkg-config,
   libxml2,
   zlib,
   buildPackages,
@@ -83,6 +84,9 @@ stdenv.mkDerivation rec {
     perl
     gnum4
     openssl
+  ]
+  ++ lib.optionals (lib.versionAtLeast version "1.13") [
+    pkg-config
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     curl
