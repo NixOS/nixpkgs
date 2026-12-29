@@ -7,6 +7,13 @@
 with lib;
 let
   cfg = config.services.bitwarden-directory-connector-cli;
+
+  settings = pkgs.writeText "bitwarden-directory-connector-cli-settings.json" (
+    builtins.toJSON {
+      directoryLdap = builtins.fromJSON cfg.ldap.finalJSON;
+      sync = builtins.fromJSON cfg.sync.finalJSON;
+    }
+  );
 in
 {
   options.services.bitwarden-directory-connector-cli = {
@@ -289,35 +296,25 @@ in
         path = [ pkgs.jq ];
 
         environment = {
-          BITWARDENCLI_CONNECTOR_APPDATA_DIR = "/tmp";
+          BITWARDENCLI_CONNECTOR_APPDATA_DIR = "%S/bitwarden-directory-connector-cli";
           BITWARDENCLI_CONNECTOR_PLAINTEXT_SECRETS = "true";
         };
 
         preStart = ''
           set -eo pipefail
 
-          # create the config file
-          ${lib.getExe cfg.package} data-file
-          touch /tmp/data.json.tmp
-          chmod 600 /tmp/data.json{,.tmp}
-
           ${lib.getExe cfg.package} config server ${cfg.domain}
+
+          jq -s "add
+            | del(.accessToken)  # the API key may have changed, get a new token
+            | del(.lastUserSync) # re-fetch unchanged AD users, they may now match the filter
+          " data.json ${settings} > data.json.tmp
+          mv -f data.json.tmp data.json
 
           # now login to set credentials
           export BW_CLIENTID="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_id})"
           export BW_CLIENTSECRET="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_secret})"
           ${lib.getExe cfg.package} login
-
-          jq '.directoryLdap |= $ldap_data
-            | .organizationId |= $orgID
-            | .sync |= $sync_data' \
-            --argjson ldap_data ${escapeShellArg cfg.ldap.finalJSON} \
-            --arg orgID "''${BW_CLIENTID//organization.}" \
-            --argjson sync_data ${escapeShellArg cfg.sync.finalJSON} \
-            /tmp/data.json \
-            > /tmp/data.json.tmp
-
-          mv -f /tmp/data.json.tmp /tmp/data.json
 
           # final config
           ${lib.getExe cfg.package} config directory 0
@@ -328,6 +325,10 @@ in
           Type = "oneshot";
           User = "${cfg.user}";
           PrivateTmp = true;
+          StateDirectory = "bitwarden-directory-connector-cli";
+          StateDirectoryMode = "0700";
+          UMask = "0077";
+          WorkingDirectory = "%S/bitwarden-directory-connector-cli";
           ExecStart = "${lib.getExe cfg.package} sync";
         };
       };

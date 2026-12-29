@@ -89,6 +89,7 @@ in
           users = true;
           groups = true;
           memberAttribute = "member";
+          revisionDateAttribute = "modifyTimestamp"; # Simulate AD
         };
         secrets = {
           ldap = "${pkgs.writeText "ldap-password" ldapPassword}";
@@ -97,6 +98,10 @@ in
             client_path_secret = "/run/bwdc-client-secret";
           };
         };
+      };
+
+      specialisation.filtered.configuration = {
+        services.bitwarden-directory-connector-cli.sync.userFilter = "(cn=snoopy)";
       };
 
       networking.firewall.allowedTCPPorts = [
@@ -145,6 +150,12 @@ in
           if token:
               command += ["-H", f"Authorization: Bearer {token}"]
           return json.loads(server.succeed(shlex.join(command)))
+
+
+      def sync() -> str:
+          unit = "bitwarden-directory-connector-cli.service"
+          server.succeed(f"systemctl start {unit}", "journalctl --sync")
+          return server.succeed(f"journalctl --invocation=0 -u {unit}")
 
 
       start_all()
@@ -210,7 +221,7 @@ in
       )
 
       with subtest("Sync users and groups from OpenLDAP to Vaultwarden"):
-          server.succeed("systemctl start bitwarden-directory-connector-cli.service")
+          sync()
 
           group_names = {
               group["id"]: group["name"]
@@ -254,5 +265,15 @@ in
           data = client.succeed(f"cat {data_file}")
           t.assertNotIn(secret, data)
           t.assertNotIn("${ldapPassword}", data)
+
+      # Catch upstream changes to the config schema used in the module
+      with subtest("Keep state between runs"):
+          t.assertIn("Synced 0 group(s) and 0 user(s).", sync())
+
+      with subtest("Sync unchanged users that match a new filter"):
+          server.succeed("/run/current-system/specialisation/filtered/bin/switch-to-configuration test")
+          t.assertIn("Synced 1 group(s) and 1 user(s).", sync())
+          server.succeed("/run/booted-system/bin/switch-to-configuration test")
+          t.assertIn("Synced 1 group(s) and 2 user(s).", sync())
     '';
 }
