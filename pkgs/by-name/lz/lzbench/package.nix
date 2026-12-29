@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lzbench";
-  version = "2.4";
+  version = "2.5";
 
   src = fetchFromGitHub {
     owner = "inikep";
     repo = "lzbench";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-3P0HqRlBVudvzqLSJihRsSD2ngA++NpfXC2o+Qf3Yqg=";
+    sha256 = "sha256-7I1glnfXiNkCW1D5Fs7w53dlYDX804/dWnOhsLB3RmM=";
   };
 
   enableParallelBuilding = true;
