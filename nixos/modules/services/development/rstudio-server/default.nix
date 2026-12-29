@@ -59,7 +59,7 @@ in
       type = lib.types.str;
       default = "";
       description = ''
-        Extra contents for resssion.conf.
+        Extra contents for rsession.conf.
       '';
     };
 
