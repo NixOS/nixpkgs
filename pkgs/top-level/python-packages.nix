@@ -1289,6 +1289,11 @@ self: super: with self; {
 
   approvaltests = callPackage ../development/python-modules/approvaltests { };
 
+  appthreat-nyxstone = callPackage ../development/python-modules/appthreat-nyxstone {
+    inherit (pkgs) libxml2;
+    llvmPackages = pkgs.llvmPackages_23;
+  };
+
   appthreat-vulnerability-db =
     callPackage ../development/python-modules/appthreat-vulnerability-db
       { };
