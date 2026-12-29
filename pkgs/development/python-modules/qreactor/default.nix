@@ -2,24 +2,29 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  setuptools,
   twisted,
   qtpy,
   pyqt6,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   pname = "qreactor-unstable";
   version = "0.6.1";
-  format = "setuptools";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "frmdstryr";
     repo = "qt-reactor";
-    rev = "364b3f561fb0d4d3938404d869baa4db7a982bf0";
-    hash = "sha256-MG257WMa0eUsdOM42PeWpEF/i5xCIcGhNug7Cx6PZdk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-VLd7iOfA5SKjLwL/89BpPamqK7GQf7F2JscxZQI/CE4=";
   };
 
-  propagatedBuildInputs = [
+  build-system = [
+    setuptools
+  ];
+
+  dependencies = [
     twisted
     qtpy
   ];
@@ -34,4 +39,4 @@ buildPythonPackage {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ raboof ];
   };
-}
+})
