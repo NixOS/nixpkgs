@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "uefitool";
-  version = "A77";
+  version = "0.40.0";
 
   src = fetchFromGitHub {
     owner = "LongSoft";
     repo = "uefitool";
     tag = finalAttrs.version;
-    hash = "sha256-7Kax+W+6DrmmXH9yDT3m+9FAocmwHAHWRUNo/rr2lp4=";
+    hash = "sha256-N9bpKjh2AH6OfzEnMLRI/MDSllyAEkg210EcN3jIqzA=";
   };
 
   buildInputs = [ qt6.qtbase ];
