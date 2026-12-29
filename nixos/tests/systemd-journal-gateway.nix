@@ -9,6 +9,7 @@
 
   # Named client for coherence with the systemd-journal-upload test.
   nodes.client = {
+    systemd.package = pkgs.systemd.override { withRemote = true; };
     services.journald.gateway.enable = true;
   };
 
