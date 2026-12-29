@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/LuaDist/toluapp";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ colinsane ];
-    mainProgram = "tolua++";
+    mainProgram = "toluapp";
     platforms = with lib.platforms; unix;
   };
 })
