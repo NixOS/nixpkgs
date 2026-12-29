@@ -14,4 +14,5 @@
   "systemd-manager@hardpixel.eu" = callPackage ./systemd-manager { };
   "unite@hardpixel.eu" = callPackage ./unite { };
   "valent@andyholmes.ca" = callPackage ./valent { };
+  "paperwm@paperwm.github.com" = callPackage ./paperwm { };
 }
