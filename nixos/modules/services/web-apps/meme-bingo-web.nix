@@ -109,10 +109,6 @@ in
           "AF_INET"
           "AF_INET6"
         ];
-        RestrictFilesystems = [
-          "@basic-api"
-          "~sysfs"
-        ];
         RestrictNamespaces = true;
         RestrictRealtime = true;
         SystemCallArchitectures = "native";
