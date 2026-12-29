@@ -187,7 +187,24 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://www.openttd.org/";
     changelog = "https://cdn.openttd.org/openttd-releases/${finalAttrs.version}/changelog.md";
-    license = lib.licenses.gpl2Only;
+    license =
+      let
+        inherit (lib.licenses) zlib; # Needs to be qualified due to conflicting name with the package dependency
+      in
+      with lib.licenses;
+      AND [
+        # Multiple licenses apply at once, mostly due to dependency vendoring
+        gpl2Only # the applied license, with some exceptions
+        zlib # src/3rdparty/squirrel, src/3rdparty/md5
+        mit # src/3rdparty/fmt, src/3rdparty/nlohmann, src/3rdparty/opengl, src/3rdparty/openttd_social_integration_api
+        boost # src/3rdparty/catch2
+        unicodeTOU # src/3rdparty/icu
+        (OR [
+          bsd2
+          cc0
+        ]) # src/3rdparty/monocypher
+        asl20 # src/3rdparty/llvm/CheckAtomic.cmake
+      ];
     maintainers = with lib.maintainers; [
       artifycz
       jcumming
