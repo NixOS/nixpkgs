@@ -27,6 +27,9 @@
   snappy,
   onetbb,
   cudaPackages,
+
+  # passthru
+  testers,
 }:
 
 let
@@ -187,6 +190,15 @@ stdenv.mkDerivation (finalAttrs: {
     stdenv.cc.cc
   ];
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
   __structuredAttrs = true;
 
   meta = {
@@ -204,5 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ lib.maintainers.ryan4yin ];
     platforms = lib.platforms.all;
     broken = stdenv.hostPlatform.isDarwin; # Cannot find macos sdk
+    pkgConfigModules = [ "openvino" ];
+    cmakeConfigModules = [ "OpenVINO" ];
   };
 })
