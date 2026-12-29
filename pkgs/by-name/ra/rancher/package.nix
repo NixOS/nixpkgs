@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "rancher";
-  version = "2.16.0";
+  version = "2.16.1";
 
   src = fetchFromGitHub {
     owner = "rancher";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FBr/Se4267tLs06deZ0MWeKf4yvzOebn+lXOCn64Evw=";
+    hash = "sha256-EuxGFjq3ujIXciW5eD039QVxInmRLWkxH8DA6Rz2YRc=";
   };
 
   env.CGO_ENABLED = 0;
@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
     "-static"
   ];
 
-  vendorHash = "sha256-DTidYR+viP/kifSPaAhE8F9ad4YCfAYI9FOaCQYNXd0=";
+  vendorHash = "sha256-hbi5iILQM4q4ja3qLy3RQM0vQHfoMo6fwrF1pcCXV1Y=";
 
   postInstall = ''
     mv $out/bin/cli $out/bin/rancher
