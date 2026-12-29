@@ -5,13 +5,14 @@
   nixosTests,
   python3,
   sphinxHook,
+  tzdata,
   withDocs ? true,
   withMan ? true,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "autosuspend";
-  version = "11.3.0";
+  version = "11.4.0";
   pyproject = true;
 
   outputs = [
@@ -24,7 +25,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     owner = "languitar";
     repo = "autosuspend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KG1Cv3Fmdf3VDdZR+k0SeA97g6R+oI6+NgtaWHWPVUQ=";
+    hash = "sha256-1COS8wVW+tP0Zcuc2mQ46/UhACGyPmOZs1pSqZ/2dJY=";
   };
 
   postPatch = ''
@@ -47,6 +48,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   ];
 
   dependencies = with python3.pkgs; [
+    croniter
     dbus-python
     icalendar
     jsonpath-ng
@@ -57,7 +59,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     python-mpd2
     requests
     requests-file
-    tzdata
+    python3.pkgs.tzdata # shadowed by pkgs.tzdata
     tzlocal
   ];
 
@@ -82,6 +84,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     pytestCheckHook
     python-dbusmock
     sphinx
+    tzdata
   ];
 
   # Disable tests that need root
