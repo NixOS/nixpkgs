@@ -30,14 +30,14 @@ libgit2.overrideAttrs (oldAttrs: {
   ];
 
   # silence new error from clang 23+
-  env = 
-  let 
-    oldEnv = oldAttrs.env or {};
-  in
-  oldEnv // {
-    NIX_CFLAGS_COMPILE = (oldEnv.NIX_CFLAGS_COMPILE or "")
-      + "-Wno-error=incompatible-pointer-types";
-  };
+  env =
+    let
+      oldEnv = oldAttrs.env or { };
+    in
+    oldEnv
+    // {
+      NIX_CFLAGS_COMPILE = (oldEnv.NIX_CFLAGS_COMPILE or "") + "-Wno-error=incompatible-pointer-types";
+    };
 
   # this is a heavy fork of the original libgit2
   # the original checkPhase does not work for this fork
