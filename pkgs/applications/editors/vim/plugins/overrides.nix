@@ -45,6 +45,7 @@
   openscad,
   openssh,
   openssl,
+  presenterm,
   ranger,
   ripgrep,
   slang-server,
@@ -3928,6 +3929,10 @@ assertNoAdditions {
 
   popup-nvim = super.popup-nvim.overrideAttrs {
     dependencies = [ self.plenary-nvim ];
+  };
+
+  presenterm-nvim = super.presenterm-nvim.overrideAttrs {
+    runtimeDeps = [ presenterm ];
   };
 
   PreserveNoEOL = super.PreserveNoEOL.overrideAttrs (old: {

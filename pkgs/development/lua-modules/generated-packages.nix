@@ -5598,6 +5598,36 @@ final: prev: {
     }
   ) { };
 
+  presenterm-nvim = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaOlder,
+    }:
+    buildLuarocksPackage {
+      pname = "presenterm.nvim";
+      version = "1.5.0-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/presenterm.nvim-1.5.0-1.rockspec";
+          sha256 = "13m479s7xabp12883bl4jcx2395glcpsj7xl20v3597jvpcidhp4";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/Piotr1215/presenterm.nvim/archive/v1.5.0.zip";
+        sha256 = "0s8xpl6j47x3z799wp3aw88zm2lahyjxg8p06bjwl9cza31qn3hz";
+      };
+
+      disabled = luaOlder "5.1";
+
+      meta = {
+        homepage = "https://github.com/Piotr1215/presenterm.nvim";
+        license = lib.licenses.mit;
+        description = "neovim plugin for presenterm";
+      };
+    }
+  ) { };
+
   psl = callPackage (
     {
       buildLuarocksPackage,
