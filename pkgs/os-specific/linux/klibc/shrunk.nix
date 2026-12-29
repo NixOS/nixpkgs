@@ -22,5 +22,5 @@ stdenv.mkDerivation {
   ''; # */
   allowedReferences = [ "out" ];
 
-  inherit (klibc) meta;
+  meta = builtins.removeAttrs klibc.meta [ "mainProgram" ];
 }
