@@ -266,7 +266,7 @@ in
         "shutdown.target"
       ];
       conflicts = [ "shutdown.target" ];
-      restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
+      partOf = [ "sysinit-reactivation.target" ];
 
       unitConfig.DefaultDependencies = false;
 
