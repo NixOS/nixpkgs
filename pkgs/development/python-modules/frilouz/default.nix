@@ -4,10 +4,11 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
+  unittestCheckHook,
   isPy3k,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "frilouz";
   version = "0.0.2";
   pyproject = true;
@@ -17,21 +18,18 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "QuantStack";
     repo = "frilouz";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-PDZWgnbo9qtCn1IvAKH/HrgdgFehBGJ4TBmE9Un8WHA=";
   };
 
   build-system = [ setuptools ];
 
-  nativeCheckInputs = [ astunparse ];
+  nativeCheckInputs = [
+    unittestCheckHook
+    astunparse
+  ];
 
-  preCheck = "cd test";
-
-  checkPhase = ''
-    runHook preCheck
-    python -m unittest
-    runHook postCheck
-  '';
+  unittestFlags = [ "--start-directory=test" ];
 
   pythonImportsCheck = [ "frilouz" ];
 
@@ -41,4 +39,4 @@ buildPythonPackage rec {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ cpcloud ];
   };
-}
+})
