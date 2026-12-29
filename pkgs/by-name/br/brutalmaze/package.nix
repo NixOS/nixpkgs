@@ -1,7 +1,11 @@
 {
   lib,
+  stdenv,
   fetchFromSourcehut,
   python3Packages,
+  copyDesktopItems,
+  desktopToDarwinBundle,
+  makeDesktopItem,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
@@ -25,6 +29,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     flit-core_3
   ];
 
+  nativeBuildInputs = [
+    copyDesktopItems
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
+
   dependencies = with python3Packages; [
     loca
     palace
@@ -32,6 +41,24 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   doCheck = false; # there's no test
+
+  desktopItems = [
+    (makeDesktopItem {
+      name = "brutalmaze";
+      desktopName = "Brutal Maze";
+      comment = "Minimalist thrilling shoot 'em up game";
+      exec = "brutalmaze";
+      icon = "brutalmaze";
+      categories = [
+        "Game"
+        "ArcadeGame"
+      ];
+    })
+  ];
+
+  postInstall = ''
+    install -Dm644 docs/source/icon.svg $out/share/icons/hicolor/scalable/apps/brutalmaze.svg
+  '';
 
   meta = {
     description = "Minimalist thrilling shoot 'em up game";
