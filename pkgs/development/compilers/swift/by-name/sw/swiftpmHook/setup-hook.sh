@@ -140,42 +140,33 @@ fi
 # Based on CMake’s setup-hook
 makeSwiftPMFindLibs() {
     local -A swiftpmLibFlags
-    isystem_seen=
-    iframework_seen=
-    for flag in ${NIX_CFLAGS_COMPILE-} ${NIX_LDFLAGS-}; do
-        if test -n "$isystem_seen" && test -d "$flag"; then
-            isystem_seen=
-            swiftpmLibFlags["${flag}"]="-Xcc -isystem -Xcc"
-        elif test -n "$iframework_seen" && test -d "$flag"; then
-            iframework_seen=
-            swiftpmLibFlags["${flag}"]="-Xcc -iframework -Xcc"
-        else
-            isystem_seen=
-            iframework_seen=
+    local var flag pending
+    for var in NIX_CFLAGS_COMPILE NIX_LDFLAGS; do
+        pending=
+        for flag in ${!var-}; do
+            if [[ -n $pending && -d $flag ]]; then
+                swiftpmLibFlags["$flag"]="-Xcc $pending -Xcc"
+                pending=
+                continue
+            fi
+            pending=
             case $flag in
-            -I*)
-                swiftpmLibFlags["${flag:2}"]="-Xcc -I -Xcc"
-                ;;
-            -L*)
-                swiftpmLibFlags["${flag:2}"]="-Xlinker -L -Xlinker"
-                ;;
-            -F*)
-                swiftpmLibFlags["${flag:2}"]="-Xcc -F -Xcc"
-                ;;
-            -isystem)
-                isystem_seen=1
-                ;;
-            -iframework)
-                iframework_seen=1
-                ;;
+                -I?*) swiftpmLibFlags["${flag:2}"]="-Xcc -I -Xcc" ;;
+                -L?*) swiftpmLibFlags["${flag:2}"]="-Xlinker -L -Xlinker" ;;
+                -F?*)
+                    swiftpmLibFlags["${flag:2}"]="-Xcc -F -Xcc"
+                    if [[ $var == NIX_LDFLAGS ]]; then
+                        appendToVar swiftpmFlags -Xlinker "$flag"
+                    fi
+                    ;;
+                -isystem|-iframework) pending=$flag ;;
             esac
-        fi
+        done
     done
     for flag in "${!swiftpmLibFlags[@]}"; do
         appendToVar swiftpmFlags ${swiftpmLibFlags["${flag}"]} "$flag"
     done
 }
 
-# not using setupHook, because it could be a setupHook adding additional
-# include flags to NIX_CFLAGS_COMPILE
-postHooks+=(makeSwiftPMFindLibs)
+# Collect search paths after preConfigure hooks such as privateFrameworksHook.
+preBuildHooks+=(makeSwiftPMFindLibs)
