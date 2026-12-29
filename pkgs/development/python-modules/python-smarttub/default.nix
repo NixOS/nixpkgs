@@ -9,7 +9,7 @@
   inflection,
   pyjwt,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   python-dateutil,
 }:
 
@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     aresponses
     pytest-asyncio
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   pythonImportsCheck = [ "smarttub" ];
