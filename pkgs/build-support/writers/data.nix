@@ -48,4 +48,15 @@ in
     ```
   */
   writeYAML = (pkgs.formats.yaml { }).generate;
+
+  /**
+    Writes the content to an XML file.
+
+    # Example
+
+    ```nix
+    writeXML "data.xml" { hello = "world"; }
+    ```
+  */
+  writeXML = (pkgs.formats.xml { }).generate;
 }
