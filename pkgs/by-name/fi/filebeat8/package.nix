@@ -8,18 +8,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "filebeat";
-  version = "8.19.26";
+  version = "8.19.27";
 
   src = fetchFromGitHub {
     owner = "elastic";
     repo = "beats";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IpQ5e7aaKlTzuNgoqQzuF79WCP5c7UzOjDZ89xcKOUI=";
+    hash = "sha256-3OFymbmSgwtzb/1EAfQHn6IeV5xo1r7tVVZtk8n7DWM=";
   };
 
   proxyVendor = true; # darwin/linux hash mismatch
 
-  vendorHash = "sha256-t50qaklDm+FLF2eq30mrbEltPDcmn9SnqjPCJGeaSIw=";
+  vendorHash = "sha256-Yf+TQv2zEppwvrLAL5Mfe/p7Ah5fYC+3+nqrYlwKmvU=";
 
   subPackages = [ "filebeat" ];
 
