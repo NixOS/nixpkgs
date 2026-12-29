@@ -1,13 +1,20 @@
 {
   qtModule,
+  makeQtToolsHook,
   qtbase,
   qtdeclarative,
 }:
 
-qtModule {
+qtModule rec {
   pname = "qtlottie";
   propagatedBuildInputs = [
     qtbase
     qtdeclarative
   ];
+  setupHook = makeQtToolsHook {
+    inherit pname;
+    cmakeFileNames = [
+      "Qt6LottieTools"
+    ];
+  };
 }

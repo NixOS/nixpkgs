@@ -1,6 +1,7 @@
 {
   pkgsBuildBuild,
   qtModule,
+  makeQtToolsHook,
   stdenv,
   lib,
   qtbase,
@@ -11,7 +12,7 @@
   withClang ? false,
 }:
 
-qtModule {
+qtModule rec {
   pname = "qttools";
 
   postPatch = ''
@@ -59,4 +60,11 @@ qtModule {
     mkdir -p "$dev"
     ln -s "$out/bin" "$dev/bin"
   '';
+  setupHook = makeQtToolsHook {
+    inherit pname;
+    cmakeFileNames = [
+      "Qt6LinguistTools"
+      "Qt6ToolsTools"
+    ];
+  };
 }

@@ -61,6 +61,7 @@ let
       qtModule = callPackage ./qtModule.nix {
         inherit darwinVersionInputs;
       };
+      makeQtToolsHook = callPackage ./make-qt-tools-hook.nix { };
 
       qtbase = callPackage ./modules/qtbase {
         withGtk3 = !stdenv.hostPlatform.isMinGW;

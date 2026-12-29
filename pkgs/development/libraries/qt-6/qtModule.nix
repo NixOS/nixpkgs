@@ -17,6 +17,22 @@ let
   inherit (args) pname;
   version = args.version or srcs.${pname}.version;
   src = args.src or srcs.${pname}.src;
+  # What the module's setup hook, if it has one, announces to everything built
+  # against it, see ./make-qt-tools-hook.nix.  The hook cannot serve the
+  # module's own build, which is not a dependent of itself; pass the same flags
+  # on the command line there.
+  toolsPackages = args.setupHook.cmakeFileNames or [ ];
+  toolsPrefix = args.setupHook.qtToolsPrefix or "";
+  toolsFlags = lib.pipe toolsPackages [
+    # Leave out what the module points at itself, the way qttools does for
+    # tools that depend on how the build platform build was configured.
+    (lib.filter (
+      package: !lib.any (flag: lib.hasPrefix "-D${package}_DIR" flag) (args.cmakeFlags or [ ])
+    ))
+    (map (package: "-D${package}_DIR=${toolsPrefix}/lib/cmake/${package}"))
+    # There is nowhere else to point a native build, which finds these anyway
+    (lib.optionals (toolsPrefix != ""))
+  ];
 in
 stdenv.mkDerivation (
   args
@@ -55,6 +71,7 @@ stdenv.mkDerivation (
       # to query the version.
       "-DQT_INTERNAL_XCODE_VERSION=0.1"
     ]
+    ++ toolsFlags
     ++ args.cmakeFlags or [ ];
 
     moveToDev = false;
@@ -69,6 +86,7 @@ stdenv.mkDerivation (
     dontWrapQtApps = args.dontWrapQtApps or true;
 
     __structuredAttrs = true;
+
   }
 )
 // {

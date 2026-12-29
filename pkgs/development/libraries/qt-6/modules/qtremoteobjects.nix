@@ -1,12 +1,13 @@
 {
   qtModule,
+  makeQtToolsHook,
   qtbase,
   qtconnectivity,
   qtdeclarative,
   qtwebsockets,
 }:
 
-qtModule {
+qtModule rec {
   pname = "qtremoteobjects";
   propagatedBuildInputs = [
     qtbase
@@ -14,4 +15,10 @@ qtModule {
     qtdeclarative
     qtwebsockets
   ];
+  setupHook = makeQtToolsHook {
+    inherit pname;
+    cmakeFileNames = [
+      "Qt6RemoteObjectsTools"
+    ];
+  };
 }

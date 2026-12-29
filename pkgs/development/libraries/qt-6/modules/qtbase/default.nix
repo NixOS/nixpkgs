@@ -11,6 +11,7 @@
   pkg-config,
   copyPathToStore,
   replaceVars,
+  makeQtToolsHook,
   which,
   cmake,
   ninja,
@@ -92,6 +93,7 @@
 }:
 
 let
+  pname = "qtbase";
   isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
   fix_qt_builtin_paths = copyPathToStore ../../hooks/fix-qt-builtin-paths.sh;
   fix_qt_module_paths = copyPathToStore ../../hooks/fix-qt-module-paths.sh;
@@ -99,7 +101,7 @@ let
   qtQmlPrefix = "lib/qt-6/qml";
 in
 stdenv.mkDerivation {
-  pname = "qtbase";
+  inherit pname;
 
   inherit src version;
 
@@ -350,6 +352,16 @@ stdenv.mkDerivation {
       # Left to the substituteAll that the fixupPhase runs on this file, which
       # is what makes it this derivation's output rather than another's.
       out = null;
+    })
+  ]
+  # Announces the one tool package qtbase installs that a cross build has not
+  # been able to find on its own.
+  ++ lib.optionals withWayland [
+    (makeQtToolsHook {
+      inherit pname;
+      cmakeFileNames = [
+        "Qt6WaylandScannerTools"
+      ];
     })
   ];
 
