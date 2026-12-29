@@ -1,7 +1,7 @@
-From 3c42b2a8491b44fa58940fcd44b45c64f1b43cf1 Mon Sep 17 00:00:00 2001
+From 2dcaa0a51dafe631987e213a2b9f587a4602d324 Mon Sep 17 00:00:00 2001
 From: Anund <anundm@gmail.com>
 Date: Sun, 11 Oct 2026 17:30:36 +1100
-Subject: [PATCH 5/8] allow using system json dependency
+Subject: [PATCH 3/9] allow using system json dependency
 
 ---
  cmake/rocprofiler_options.cmake |  2 ++
@@ -9,10 +9,10 @@ Subject: [PATCH 5/8] allow using system json dependency
  2 files changed, 19 insertions(+)
 
 diff --git a/cmake/rocprofiler_options.cmake b/cmake/rocprofiler_options.cmake
-index 19e092df06..b7a7a6cbdd 100644
+index cf5198911a0..309bbe05b07 100644
 --- a/cmake/rocprofiler_options.cmake
 +++ b/cmake/rocprofiler_options.cmake
-@@ -71,6 +71,8 @@ rocprofiler_add_option(ROCPROFILER_BUILD_ELFIO
+@@ -78,6 +78,8 @@ rocprofiler_add_option(ROCPROFILER_BUILD_ELFIO
                         "Enable building ELFIO library internally" ON)
  rocprofiler_add_option(ROCPROFILER_BUILD_OTF2
                         "Enable building OTF2 library internally" ON)
@@ -22,10 +22,10 @@ index 19e092df06..b7a7a6cbdd 100644
      rocprofiler_add_option(
          ROCPROFILER_BUILD_GTEST
 diff --git a/external/CMakeLists.txt b/external/CMakeLists.txt
-index e1be3df85e..a282232f22 100644
+index c3d784f9406..58dc1326e73 100644
 --- a/external/CMakeLists.txt
 +++ b/external/CMakeLists.txt
-@@ -243,6 +243,23 @@ target_include_directories(
+@@ -250,6 +250,23 @@ target_include_directories(
      rocprofiler-sdk-json SYSTEM
      INTERFACE $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/external/json/include>)
  
@@ -50,5 +50,5 @@ index e1be3df85e..a282232f22 100644
  # SQLite3
  #
 -- 
-2.55.0
+2.56.1
 

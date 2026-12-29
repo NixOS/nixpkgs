@@ -1,0 +1,25 @@
+From 02bf082679f83f09f15c8fee62dc119a8b53c933 Mon Sep 17 00:00:00 2001
+From: Anund <anundm@gmail.com>
+Date: Sun, 29 Nov 2026 01:23:22 +1100
+Subject: [PATCH] include c as a compile target
+
+---
+ CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 63a59fd633a..2250136acdd 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -40,7 +40,7 @@ if( NOT DEFINED CMAKE_CONFIGURATION_TYPES AND NOT DEFINED CMAKE_BUILD_TYPE )
+     "Choose the type of build, options are: None Debug Release RelWithDebInfo MinSizeRel." )
+ endif()
+ 
+-project( rocfft-clients-tests LANGUAGES CXX )
++project( rocfft-clients-tests LANGUAGES C CXX )
+ 
+ set(CMAKE_CXX_STANDARD 20)
+ 
+-- 
+2.56.0
+
