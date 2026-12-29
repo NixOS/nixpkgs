@@ -10,19 +10,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langdetect-rs";
-  version = "0.1.1";
+  version = "0.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SyntaxSpirits";
     repo = "langdetect-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-X/HnA3Kf+20RY7hL7ba6IH+CKtkkxSZ3UVBAvUHts5Y=";
+    hash = "sha256-LMgpcUr7Nplkb1q6UHSthcqoS745LX+ULAwkNCMXIRo=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-bO9BF+4G+jbT1u3RNxns01esHZgrVKUfgalJfdPvN70=";
+    hash = "sha256-byclVrvUStLfSd78hlvFbVyi852o0FC5z9uOS9pcIdw=";
   };
 
   buildAndTestSubdir = "bindings/python";
