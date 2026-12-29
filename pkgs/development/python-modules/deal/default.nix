@@ -15,7 +15,6 @@
   sphinx,
   typeguard,
   urllib3,
-  vaa,
 }:
 
 buildPythonPackage rec {
@@ -52,7 +51,6 @@ buildPythonPackage rec {
     pytestCheckHook
     sphinx
     urllib3
-    vaa
   ];
 
   disabledTests = [

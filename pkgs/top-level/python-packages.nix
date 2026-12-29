@@ -22740,8 +22740,6 @@ self: super: with self; {
 
   uxsim = callPackage ../development/python-modules/uxsim { };
 
-  vaa = callPackage ../development/python-modules/vaa { };
-
   vacuum-map-parser-base = callPackage ../development/python-modules/vacuum-map-parser-base { };
 
   vacuum-map-parser-dreame = callPackage ../development/python-modules/vacuum-map-parser-dreame { };
