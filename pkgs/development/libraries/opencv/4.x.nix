@@ -89,6 +89,7 @@
 
   bzip2,
   callPackage,
+  testers,
 }@inputs:
 
 let
@@ -289,7 +290,7 @@ let
 
 in
 
-effectiveStdenv.mkDerivation {
+effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "opencv";
   inherit version src;
 
@@ -648,6 +649,12 @@ effectiveStdenv.mkDerivation {
           ;
         inherit opencv4;
       };
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
     }
     // optionalAttrs (!effectiveStdenv.hostPlatform.isDarwin) {
       inherit qimgv;
@@ -666,5 +673,7 @@ effectiveStdenv.mkDerivation {
     license = if enableUnfree then lib.licenses.unfree else lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ basvandijk ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "opencv4" ];
+    cmakeConfigModules = [ "OpenCV" ];
   };
-}
+})
