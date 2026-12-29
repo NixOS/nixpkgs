@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libnspsl";
-  version = "0.1.7";
+  version = "0.1.8";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/libnspsl-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-NoTOwy9VXa7UMZk+C/bL2TdPbJCERiN+CJ8LYdaUrIA=";
+    hash = "sha256-td7qzjfbHab1I/k8q0FKPsn1WM36ZbEqzsVc+lZ1KtA=";
   };
 
   postPatch = ''
