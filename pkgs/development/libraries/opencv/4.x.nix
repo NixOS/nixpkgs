@@ -470,6 +470,8 @@ effectiveStdenv.mkDerivation {
     cudaPackages.cuda_nvcc
   ];
 
+  strictDeps = true;
+
   env = {
     # Configure can't find the library without this.
     OpenBLAS_HOME = optionalString withOpenblas openblas_.dev;
