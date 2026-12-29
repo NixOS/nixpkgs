@@ -12,7 +12,7 @@
   # dependencies
   sentencepiece,
   tiktoken,
-  tokenizers,
+  tokenizers_0,
 
   # tests
   pytestCheckHook,
@@ -76,7 +76,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     sentencepiece
     tiktoken
-    tokenizers
+    tokenizers_0
   ];
 
   pythonImportsCheck = [

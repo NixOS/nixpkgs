@@ -122,7 +122,7 @@ let
       soundfile
       soupsieve
       tiktoken
-      tokenizers
+      tokenizers_0
       tqdm
       tree-sitter
       tree-sitter-language-pack

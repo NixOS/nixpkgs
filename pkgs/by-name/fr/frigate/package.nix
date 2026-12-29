@@ -16,8 +16,8 @@
 let
   python3Packages = python313Packages.overrideScope (
     self: super: {
-      # transformers 4.* is not compatible with the latest tokenizers
-      tokenizers = super.tokenizers.overridePythonAttrs (
+      # Legacy consumers are not compatible with tokenizers 1.x
+      tokenizers_0 = super.tokenizers_0.overridePythonAttrs (
         oldAttrs:
         let
           version = "0.22.1";
@@ -32,7 +32,7 @@ let
         {
           inherit version src sourceRoot;
 
-          # Account for divergences with the main `tokenizers` derivation:
+          # Account for divergences with the legacy `tokenizers_0` derivation:
           postPatch = "";
           # datasets>=5 is incompatible with huggingface-hub_0
           nativeCheckInputs = builtins.filter (p: p.pname or "" != "datasets") oldAttrs.nativeCheckInputs;
@@ -60,6 +60,7 @@ let
           };
         }
       );
+      tokenizers = self.tokenizers_0;
 
       huggingface-hub = super.huggingface-hub_0;
       transformers = super.transformers_4;

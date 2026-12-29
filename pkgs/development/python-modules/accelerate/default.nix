@@ -31,14 +31,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "accelerate";
-  version = "1.14.0";
+  version = "1.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "accelerate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dvixYS/j+ZiTpRjuo5q3jY6x9MrWWnpMJz3fuJoAYh0=";
+    hash = "sha256-N7TbEZviMYCqUd52hea0SzNQeSML58oazZlqt9XvdeU=";
   };
 
   build-system = [ setuptools ];
@@ -128,10 +128,6 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # RuntimeError: 'accelerate-launch /nix/store/a7vhm7b74a7bmxc35j26s9iy1zfaqjs...
     "test_accelerate_test"
-
-    # torch.mps does not expose a module-level set_device; keep skipped until
-    # the upstream fix lands: https://github.com/huggingface/accelerate/pull/4028
-    "test_env_var_device"
 
     "test_init_trackers"
     "test_init_trackers"

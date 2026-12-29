@@ -18,7 +18,7 @@
   safetensors,
   spmd-types,
   tensorboard,
-  tokenizers,
+  tokenizers_0,
   torch,
   torch-checkpointing,
   torch-remat,
@@ -98,7 +98,7 @@ buildPythonPackage (finalAttrs: {
     safetensors
     spmd-types
     tensorboard
-    tokenizers
+    tokenizers_0
     torch
     torch-checkpointing
     torch-remat

@@ -15,7 +15,7 @@
   python-dotenv,
   setuptools,
   tiktoken,
-  tokenizers,
+  tokenizers_0,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
     pydantic
     python-dotenv
     tiktoken
-    tokenizers
+    tokenizers_0
   ];
 
   # tests require access network

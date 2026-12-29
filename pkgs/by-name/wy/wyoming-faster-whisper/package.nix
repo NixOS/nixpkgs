@@ -48,7 +48,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ++ onnx-asr.optional-dependencies.hub;
     qwen3_asr = [
       onnxruntime
-      tokenizers
+      tokenizers_0
     ];
     hass = [ aiohttp ];
     zeroconf = [

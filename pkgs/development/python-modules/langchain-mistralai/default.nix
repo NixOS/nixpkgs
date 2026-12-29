@@ -8,7 +8,7 @@
 
   # dependencies
   langchain-core,
-  tokenizers,
+  tokenizers_0,
   httpx,
   httpx-sse,
   pydantic,
@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     langchain-core
-    tokenizers
+    tokenizers_0
     httpx
     httpx-sse
     pydantic

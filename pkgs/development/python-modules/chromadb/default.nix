@@ -37,7 +37,7 @@
   pyyaml,
   rich,
   tenacity,
-  tokenizers,
+  tokenizers_0,
   tqdm,
   typer,
   typing-extensions,
@@ -158,7 +158,7 @@ buildPythonPackage (finalAttrs: {
     pyyaml
     rich
     tenacity
-    tokenizers
+    tokenizers_0
     tqdm
     typer
     typing-extensions

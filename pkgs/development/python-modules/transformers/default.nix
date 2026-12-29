@@ -8,12 +8,14 @@
 
   # dependencies
   huggingface-hub,
+  kernels,
   numpy,
   packaging,
   pyyaml,
   regex,
   safetensors,
-  tokenizers,
+  # tokenizers 1.x compatibility: https://github.com/huggingface/transformers/pull/49764
+  tokenizers_0,
   tqdm,
   typer,
 
@@ -44,8 +46,6 @@
   optuna,
   # ray
   ray,
-  # kernels
-  kernels,
   # serving
   openai,
   pydantic,
@@ -54,11 +54,9 @@
   starlette,
   rich,
   # audio
-  librosa,
-  # pyctcdecode,
-  phonemizer,
-  # kenlm,
   torchaudio,
+  soundfile,
+  soxr,
   # vision
   pillow,
   # timm
@@ -92,26 +90,27 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "transformers";
-  version = "5.22.1";
+  version = "5.27.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "transformers";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mAo8RhoEWOkCI7XD5LDdN8fiptAN2ljWwd1RR6MGLyo=";
+    hash = "sha256-UB1IoESLyk5y36ghjG7jCWLvs5k/7rlIybh6XYPB/88=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
     huggingface-hub
+    kernels
     numpy
     packaging
     pyyaml
     regex
     safetensors
-    tokenizers
+    tokenizers_0
     tqdm
     typer
   ];
@@ -130,6 +129,7 @@ buildPythonPackage (finalAttrs: {
     torch = [
       torch
       accelerate
+      kernels
     ];
     accelerate = [ accelerate ];
     retrieval = [
@@ -159,9 +159,8 @@ buildPythonPackage (finalAttrs: {
     ++ self.torch;
     audio = [
       torchaudio
-      librosa
-      # pyctcdecode
-      phonemizer
+      soundfile
+      soxr
     ];
     vision = [
       torchvision

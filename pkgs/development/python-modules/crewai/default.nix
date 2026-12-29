@@ -35,7 +35,7 @@
   pyyaml,
   qdrant-client,
   regex,
-  tokenizers,
+  tokenizers_0,
   tomli,
   tomli-w,
 
@@ -134,7 +134,7 @@ buildPythonPackage (finalAttrs: {
     pyyaml
     qdrant-client
     regex
-    tokenizers
+    tokenizers_0
     tomli
     tomli-w
   ];

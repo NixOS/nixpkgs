@@ -12,7 +12,7 @@
   pydantic,
   pydantic-core,
   requests,
-  tokenizers,
+  tokenizers_0,
   types-requests,
   typing-extensions,
 
@@ -42,7 +42,7 @@ buildPythonPackage rec {
     pydantic
     pydantic-core
     requests
-    tokenizers
+    tokenizers_0
     types-requests
     typing-extensions
   ];

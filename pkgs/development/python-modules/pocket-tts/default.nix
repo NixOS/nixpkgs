@@ -17,7 +17,7 @@
   safetensors,
   scipy,
   sentencepiece,
-  tokenizers,
+  tokenizers_0,
   torch,
   typer,
   typing-extensions,
@@ -55,7 +55,7 @@ buildPythonPackage (finalAttrs: {
     safetensors
     scipy
     sentencepiece
-    tokenizers
+    tokenizers_0
     torch
     typer
     typing-extensions

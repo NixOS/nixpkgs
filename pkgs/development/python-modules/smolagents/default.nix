@@ -29,7 +29,7 @@
   # litellm
   litellm,
   # mcp
-  mcp,
+  mcp_1,
   mcpadapt,
   # openai
   openai,
@@ -54,21 +54,18 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "smolagents";
-  version = "1.26.0";
+  version = "1.26.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "smolagents";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FYxPz5vmISSgWDVBaRmnEygP60IkUHUtojMSXluEiJg=";
+    hash = "sha256-xDH7UzMw9cF97O1us4ThCDjrsI4PdX10OfLKXgOM410=";
   };
 
   build-system = [ setuptools ];
 
-  pythonRelaxDeps = [
-    "huggingface-hub"
-  ];
   dependencies = [
     huggingface-hub
     jinja2
@@ -95,9 +92,10 @@ buildPythonPackage (finalAttrs: {
     # ];
     gradio = [ gradio ];
     litellm = [ litellm ];
+    # mcpadapt is not yet compatible with MCP 2.x
     mcp = [
-      mcp
-      mcpadapt
+      mcp_1
+      (mcpadapt.override { mcp = mcp_1; })
     ];
     # modal = [
     #   modal

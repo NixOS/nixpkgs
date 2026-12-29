@@ -18,7 +18,7 @@
   ollama,
   openai,
   pydantic,
-  tokenizers,
+  tokenizers_0,
 
   # tests
   pillow,
@@ -62,7 +62,7 @@ buildPythonPackage rec {
       ollama
       openai
       pydantic
-      tokenizers
+      tokenizers_0
     ];
   };
 

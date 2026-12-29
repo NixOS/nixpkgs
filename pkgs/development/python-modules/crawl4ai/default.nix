@@ -42,7 +42,7 @@
   setuptools,
   shapely,
   snowballstemmer,
-  tokenizers,
+  tokenizers_0,
   torch,
   transformers,
   unclecode-litellm,
@@ -118,7 +118,7 @@ buildPythonPackage (finalAttrs: {
       scikit-learn
       selenium
       sentence-transformers
-      tokenizers
+      tokenizers_0
       torch
       transformers
     ];
@@ -137,7 +137,7 @@ buildPythonPackage (finalAttrs: {
     ];
     transformer = [
       sentence-transformers
-      tokenizers
+      tokenizers_0
       transformers
     ];
   };

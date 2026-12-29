@@ -10,7 +10,7 @@
   huggingface-hub,
   langchain-core,
   sentence-transformers,
-  tokenizers,
+  tokenizers_0,
   transformers,
 
   # tests
@@ -56,7 +56,7 @@ buildPythonPackage (finalAttrs: {
     huggingface-hub
     langchain-core
     sentence-transformers
-    tokenizers
+    tokenizers_0
     transformers
   ];
 

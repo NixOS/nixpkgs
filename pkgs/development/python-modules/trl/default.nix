@@ -9,21 +9,28 @@
   # dependencies
   accelerate,
   datasets,
+  huggingface-hub,
+  jinja2,
+  numpy,
   packaging,
-  rich,
+  pandas,
+  psutil,
+  pyarrow,
+  pyyaml,
+  torch,
   transformers,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "trl";
-  version = "1.18.2";
+  version = "1.20.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "trl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VRABwKwCyy4C7NrkpYu5qPlz5aRmSc/wGq3AFtO6w34=";
+    hash = "sha256-3az5mKsRZxMfD67WuPJwGg+Y6z7i+3Am77kyya41N0U=";
   };
 
   build-system = [ setuptools ];
@@ -31,8 +38,15 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     accelerate
     datasets
+    huggingface-hub
+    jinja2
+    numpy
     packaging
-    rich
+    pandas
+    psutil
+    pyarrow
+    pyyaml
+    torch
     transformers
   ];
 
