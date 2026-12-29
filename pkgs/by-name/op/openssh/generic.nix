@@ -4,7 +4,6 @@
   hash,
   extraDesc ? "",
   extraPatches ? _: [ ],
-  extraConfigureFlags ? [ ],
   maintainers ? _: [ ],
   extraPassthru ? _: { },
 }@args:
@@ -171,8 +170,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
   ++ lib.optional withLinuxMemlock "--with-linux-memlock-onfault"
   ++ lib.optional withAudit "--with-audit=linux"
-  ++ lib.optional withSelinux "--with-selinux"
-  ++ extraConfigureFlags;
+  ++ lib.optional withSelinux "--with-selinux";
 
   buildFlags = [ "SSH_KEYSIGN=ssh-keysign" ];
 

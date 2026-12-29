@@ -2262,18 +2262,12 @@ with pkgs;
   openscadPackages = lib.recurseIntoAttrs (callPackage ../top-level/openscad-packages.nix { });
 
   opensshPackages = dontRecurseIntoAttrs {
-    inherit openssh openssh_hpn openssh_gssapi;
+    inherit openssh openssh_gssapi;
   };
 
   opensshTest = openssh.tests.openssh;
 
   opensshWithKerberos = openssh.override {
-    withKerberos = true;
-  };
-
-  openssh_hpn = callPackage ../by-name/op/openssh/hpn.nix { };
-
-  openssh_hpnWithKerberos = openssh_hpn.override {
     withKerberos = true;
   };
 
