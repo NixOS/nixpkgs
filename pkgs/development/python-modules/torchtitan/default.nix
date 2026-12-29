@@ -48,6 +48,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-I3zy0FpOV38S0ZdmIT2FKEMTkfzcAuVmzP7MZ5HILdE=";
   };
 
+  patches = [
+    # Backport of https://github.com/pytorch/torchtitan/pull/6960 for attn-gym 0.0.22
+    ./attn-gym-0.0.22.patch
+  ];
+
   # attn-gym 0.0.21 renamed its cudnn GDN/KDA backend to warpdrive
   # https://github.com/meta-pytorch/attention-gym/pull/871
   postPatch = ''
