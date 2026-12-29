@@ -32,6 +32,9 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/jellyfin/mopidy-jellyfin";
     description = "Mopidy extension for playing audio files from Jellyfin";
     license = lib.licenses.asl20;
-    maintainers = [ lib.maintainers.pstn ];
+    maintainers = [
+      lib.maintainers.pstn
+      lib.maintainers.tylerjl
+    ];
   };
 })
