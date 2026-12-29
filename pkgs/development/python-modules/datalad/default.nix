@@ -58,12 +58,6 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-+iw9zRL8eyOGwlyHed8hyDkSJ91/DQZ2zwQ8Yj80sWM=";
   };
 
-  # Hash variance between Darwin and Linux
-  postFetch = ''
-    rm -rf docs
-    rm CLAUDE.md
-  '';
-
   postPatch = ''
     # Remove vendorized versioneer.py
     rm versioneer.py
