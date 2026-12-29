@@ -1184,6 +1184,10 @@ in
     meta.mainProgram = "rspec";
   };
 
+  ruby2ruby = attrs: {
+    meta.mainProgram = "r2r_show";
+  };
+
   ruby-libvirt = attrs: {
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [ libvirt ];
