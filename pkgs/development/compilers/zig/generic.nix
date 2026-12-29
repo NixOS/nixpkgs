@@ -66,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
       (
         stdenv.hostPlatform.isDarwin
         && builtins.elem (lib.versions.majorMinor finalAttrs.version) [
+          "0.14"
           "0.15"
           "0.16"
         ]
