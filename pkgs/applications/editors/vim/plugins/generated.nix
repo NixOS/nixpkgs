@@ -4352,6 +4352,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  crazy-coverage-nvim = buildVimPlugin {
+    pname = "crazy-coverage.nvim";
+    version = "2.4.0";
+    src = fetchFromGitHub {
+      owner = "mr-u0b0dy";
+      repo = "crazy-coverage.nvim";
+      tag = "v2.4.0";
+      hash = "sha256-aYcjcV+Zki07JlWq2NtQhOZqVSdIR9EplUOlwG4XgO0=";
+    };
+    meta.homepage = "https://github.com/mr-u0b0dy/crazy-coverage.nvim/";
+    meta.license = getLicenseFromSpdxId "Apache-2.0";
+    meta.hydraPlatforms = [ ];
+  };
+
   csapprox = buildVimPlugin {
     pname = "csapprox";
     version = "4.00-unstable-2013-07-27";
