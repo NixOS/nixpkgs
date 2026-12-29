@@ -33,7 +33,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "19.8.15";
+  version = "19.8.16";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -42,12 +42,22 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/ZYEo7MfyZWkIxs8O+4v5/1Hx66ftD5uPKZax1wdog0=";
+    hash = "sha256-sQJl8IEZ7Bs/rUotMwd0juk+rBV9uFafU0F7BxH84Rg=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-w4nG8CdDwf63h2UjdabCCKd5/RehqrPFgeqQJx1RIQo=";
+    hash = "sha256-UsPFmdH7fcV8ic+jDt1r2Om6QUDq3skHAHCMQh7oEes=";
+
+    # Older Cargo cannot read Tern's workspace manifest during vendoring.
+    # not conditional on rust version because affects hash
+    postBuild = ''
+      for manifest in "$out"/git/*/lib/cfg/Cargo.toml; do
+        tern="''${manifest%/lib/cfg/Cargo.toml}"
+        substituteInPlace "$tern/Cargo.toml" "$tern/.cargo/config.toml" \
+          --replace-fail 'trim-paths = "all"' ""
+      done
+    '';
   };
 
   postPatch = ''
@@ -61,6 +71,9 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'checksum-freshness = true' "" \
       --replace-fail 'fingerprint = "content"' "" \
       --replace-fail 'trim-paths = "all"' ""
+
+    substituteInPlace "$cargoDepsCopy"/source-git-*/etude-*/Cargo.toml \
+      --replace-fail 'rust-version = "1.102"' 'rust-version = "1.100"'
   ''
   + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.101") ''
     substituteInPlace Cargo.toml \
@@ -115,7 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Prevents breaking symlinks in node_modules
     dontFixup = true;
 
-    outputHash = "sha256-lFj16+CiVLHtqRrN8bOdgkJTuRVL7y2DlqSIyuNPYbA=";
+    outputHash = "sha256-vXWsWv1jxshzwQTfaBVHVC2ex9PMtfdWGisI68rpcv4=";
     outputHashMode = "recursive";
   };
 
