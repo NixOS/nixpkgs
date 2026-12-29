@@ -3,13 +3,15 @@
   astunparse,
   buildPythonPackage,
   fetchFromGitHub,
+  setuptools,
   isPy3k,
 }:
 
 buildPythonPackage rec {
   pname = "frilouz";
   version = "0.0.2";
-  format = "setuptools";
+  pyproject = true;
+
   disabled = !isPy3k;
 
   src = fetchFromGitHub {
@@ -18,6 +20,8 @@ buildPythonPackage rec {
     rev = version;
     hash = "sha256-PDZWgnbo9qtCn1IvAKH/HrgdgFehBGJ4TBmE9Un8WHA=";
   };
+
+  build-system = [ setuptools ];
 
   nativeCheckInputs = [ astunparse ];
 
