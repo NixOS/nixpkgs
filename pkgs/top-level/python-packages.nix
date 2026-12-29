@@ -8077,6 +8077,8 @@ self: super: with self; {
 
   httptools = callPackage ../development/python-modules/httptools { };
 
+  httpunk = callPackage ../development/python-modules/httpunk { };
+
   httpx = callPackage ../development/python-modules/httpx { };
 
   httpx-aiohttp = callPackage ../development/python-modules/httpx-aiohttp { };
