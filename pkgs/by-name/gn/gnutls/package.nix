@@ -162,6 +162,7 @@ stdenv.mkDerivation (finalAttrs: {
     libunistring
     gettext
     libiconv
+    nettle
   ]
   ++ lib.optional withP11-kit p11-kit
   ++ lib.optional (tpmSupport && stdenv.hostPlatform.isLinux) trousers
@@ -178,8 +179,6 @@ stdenv.mkDerivation (finalAttrs: {
     net-tools
     util-linux
   ];
-
-  propagatedBuildInputs = [ nettle ];
 
   # We use static linking, as it leads to smaller runtime closure in a simple way.
   # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
