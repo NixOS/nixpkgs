@@ -2,8 +2,7 @@
   ctags,
   fetchurl,
   lib,
-  libretls,
-  openssl,
+  libressl,
   ncurses,
   pkg-config,
   stdenv,
@@ -19,13 +18,13 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   # catgirl's configure script uses pkg-config --variable exec_prefix openssl
-  # to discover the install location of the openssl(1) utility. exec_prefix
-  # is the "out" output of openssl in our case (where the libraries are
+  # to discover the install location of the libressl(1) utility. exec_prefix
+  # is the "out" output of libressl in our case (where the libraries are
   # installed), so we need to fix this up.
   postConfigure = ''
     substituteInPlace config.mk --replace-fail \
-      "$($PKG_CONFIG --variable exec_prefix openssl)" \
-      "${lib.getBin openssl}"
+      "$($PKG_CONFIG --variable exec_prefix libressl)" \
+      "${lib.getBin libressl}"
   '';
 
   nativeBuildInputs = [
@@ -33,8 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   buildInputs = [
-    libretls
-    openssl
+    libressl
     ncurses
   ];
   strictDeps = true;
