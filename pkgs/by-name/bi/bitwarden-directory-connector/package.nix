@@ -29,6 +29,8 @@ buildNpmPackage (finalAttrs: {
     hash = "sha256-45hQxQHkMPlVa4FkR9USpuL3ShQXcHvuZ3OVo6i9DyA=";
   };
 
+  __structuredAttrs = true;
+
   postPatch = ''
     substituteInPlace package.json \
       --replace-fail '"preinstall": "npm run sub:init",' "" \
