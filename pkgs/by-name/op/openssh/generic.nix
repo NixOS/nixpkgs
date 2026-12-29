@@ -32,6 +32,9 @@
   etcDir ? "/etc/ssh",
   withKerberos ? false,
   withLdns ? false,
+  withExperimentalLdns ?
+    lib.warnIf withLdns "openssh: `withLdns` has been renamed to `withExperimentalLdns`"
+      withLdns,
   withSelinux ? false,
   libselinux,
   bashNonInteractive,
@@ -123,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ [ (if linkOpenssl then openssl else libxcrypt) ]
   ++ lib.optional withFIDO libfido2
   ++ lib.optional withKerberos krb5
-  ++ lib.optional withLdns ldns
+  ++ lib.optional withExperimentalLdns ldns
   ++ lib.optional withPAM pam
   ++ lib.optional withSelinux libselinux
   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
@@ -147,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     // lib.optionalAttrs stdenv.hostPlatform.isStatic {
       NIX_LDFLAGS = lib.concatStringsSep " " (
         lib.optional withKerberos "-lkeyutils"
-        ++ lib.optional withLdns "-lcrypto"
+        ++ lib.optional withExperimentalLdns "-lcrypto"
         ++ lib.optionals withAudit [
           "-laudit"
           "-lcap-ng"
@@ -175,7 +178,7 @@ stdenv.mkDerivation (finalAttrs: {
   )
   ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-libutil"
   ++ lib.optional (!linkOpenssl) "--without-openssl"
-  ++ lib.optional withLdns (
+  ++ lib.optional withExperimentalLdns (
     if lib.versionAtLeast finalAttrs.version "10.7" then "--with-experimental-ldns" else "--with-ldns"
   )
   ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
