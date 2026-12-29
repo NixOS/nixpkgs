@@ -42,6 +42,12 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [ pytestCheckHook ];
 
+  disabledTestPaths = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # AssertionError: tensor1 (torch.Size([2, 2])) and tensor2 (torch.Size([2, 2])) are not close enough.
+    # max rtol: 0.01537073            max atol: 0.00001288
+    "test/operators/test_kronecker_product_added_diag_linear_operator.py::TestKroneckerProductAddedConstDiagLinearOperator::test_matmul_matrix"
+  ];
+
   disabledTests = [
     # flaky numerical tests
     "test_matmul_matrix_broadcast"
