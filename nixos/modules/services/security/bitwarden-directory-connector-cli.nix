@@ -228,13 +228,13 @@ in
                     removeDisabled = mkOption {
                       type = types.bool;
                       default = true;
-                      description = "Remove users from Bitwarden groups if no longer in the LDAP group.";
+                      description = "Remove users whose accounts are disabled in the directory.";
                     };
 
                     overwriteExisting = mkOption {
                       type = types.bool;
                       default = false;
-                      description = "Remove and re-add users/groups, See <https://bitwarden.com/help/user-group-filters/#overwriting-syncs> for more details.";
+                      description = "Remove previously synced members that the directory no longer returns. If it returns no users, everyone except the owners is removed. See <https://bitwarden.com/help/user-group-filters/#overwriting-syncs> for more details.";
                     };
 
                     largeImport = mkOption {
@@ -347,7 +347,7 @@ in
     secrets = {
       ldap = mkOption {
         type = types.str;
-        description = "Path to file that contains LDAP password for user in {option}`ldap.username";
+        description = "Path to file that contains LDAP password for user in {option}`ldap.username`";
       };
 
       entra = mkOption {
