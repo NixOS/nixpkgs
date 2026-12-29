@@ -272,26 +272,32 @@ in
     consoleMode = mkOption {
       default = "keep";
 
-      type = types.enum [
-        "0"
-        "1"
-        "2"
-        "5"
-        "auto"
-        "max"
-        "keep"
-      ];
+      type = types.either (types.coercedTo (types.strMatching "[0-9]*") lib.toInt types.ints.unsigned) (
+        types.enum [
+          "auto"
+          "max"
+          "keep"
+        ]
+      );
 
       description = ''
-        The resolution of the console. The following values are valid:
+        An integer selecting one of the console resolutions supported by the
+        device (non-standard values may not work on all devices!), or a special
+        string interpreted by systemd-boot. Some possibilities are:
 
-        - `"0"`: Standard UEFI 80x25 mode
-        - `"1"`: 80x50 mode, not supported by all devices
-        - `"2"`: The first non-standard mode provided by the device firmware, if any
-        - `"5"`: Applicable for SteamDeck where this mode represent horizontal mode
+        - `0`: Standard UEFI 80x25 mode
+        - `1`: 80x50 mode, not supported by all devices
+        - `2`: The first non-standard mode provided by the device firmware, if any
+        - `5`: On the SteamDeck, horizontal mode
         - `"auto"`: Pick a suitable mode automatically using heuristics
         - `"max"`: Pick the highest-numbered available mode
         - `"keep"`: Keep the mode selected by firmware (the default)
+
+        Note that pressing "r" in the boot menu will cause systemd-boot to cycle
+        through the supported modes and save the final choice to an EFI
+        variable. That variable will take precedence over this option for
+        subsequent boots. Pressing "R" will make systemd-boot forget the saved
+        choice and start using the value configured here again.
       '';
     };
 
