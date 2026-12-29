@@ -570,7 +570,7 @@ in
       );
 
       # Prevent networkd from clearing NetBird's routes and routing policy rules, as `netbird service install` does.
-      systemd.network.config.networkConfig = {
+      systemd.network.config.networkConfig = mkIf (cfg.clients != { }) {
         ManageForeignRoutes = mkDefault false;
         ManageForeignRoutingPolicyRules = mkDefault false;
       };
