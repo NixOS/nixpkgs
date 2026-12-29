@@ -43,7 +43,7 @@ in
 
           # Recommended by upstream
           # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
-          gnome.gnome-keyring.enable = lib.mkDefault true;
+          gnome.gnome-keyring.enable = lib.mkDefault (!config.services.oo7.enable);
         };
 
         systemd.packages = [ cfg.package ];
@@ -71,7 +71,10 @@ in
             "org.freedesktop.impl.portal.Access" = "gtk";
             "org.freedesktop.impl.portal.FileChooser" = lib.mkIf (!cfg.useNautilus) "gtk";
             "org.freedesktop.impl.portal.Notification" = "gtk";
-            "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+            "org.freedesktop.impl.portal.Secret" = [
+              "oo7-portal"
+              "gnome-keyring"
+            ];
           };
 
           # Recommended by upstream, required for screencast support
