@@ -30,14 +30,11 @@
   cacert,
   darwin,
   desktopToDarwinBundle,
-  callPackage,
+  dsp56300,
   xxhash,
   tomlplusplus,
 }:
 
-let
-  dsp56300 = callPackage ./dsp56300.nix { };
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "xemu";
   version = "0.8.141";
@@ -169,8 +166,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
-
-  passthru = { inherit dsp56300; };
 
   meta = {
     homepage = "https://xemu.app/";

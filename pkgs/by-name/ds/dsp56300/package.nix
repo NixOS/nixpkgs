@@ -9,8 +9,9 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dsp56300";
-  # No updateScript: xemu pins a specific version of this library (subprojects/dsp56300),
-  # so update it together with xemu.
+  # nixpkgs-update: no auto update
+  # xemu and libretro.xemu pin a specific version of this library (subprojects/dsp56300),
+  # so update it together with them.
   version = "0.1.3";
 
   src = fetchFromGitHub {
