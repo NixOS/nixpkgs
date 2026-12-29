@@ -4,6 +4,7 @@
   stdenv,
   retroarch-bare,
   unstableGitUpdater,
+  writeShellScriptBin,
   zlib,
 }:
 
@@ -84,7 +85,12 @@ lib.extendMkDerivation {
       '';
 
       passthru = {
-        inherit core coreFilename libretroCore;
+        inherit core libretroCore;
+        # Launches only this core. Kept out of the core itself, so that it does
+        # not rebuild with every retroarch-bare update
+        standalone = writeShellScriptBin "retroarch-${core}" ''
+          exec ${lib.getExe retroarch-bare} -L ${finalAttrs.finalPackage}${libretroCore}/${coreFilename} "$@"
+        '';
         # libretro repos sometimes has a fake tag like "Current", ignore
         # it by setting hardcodeZeroVersion
         updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };

@@ -2,7 +2,6 @@
   stdenv,
   pkgs,
   lib,
-  retroarch-bare,
   runtimeShell,
   cores ? [ ],
 }:
@@ -17,7 +16,7 @@ let
   scriptSh = exec: pkgs.writeScript ("kodi-" + exec.name) (script exec.path);
   execs = map (core: {
     name = core.core;
-    path = "${lib.getExe retroarch-bare} -L ${core}${core.libretroCore}/${core.coreFilename}";
+    path = lib.getExe core.standalone;
   }) cores;
 in
 
