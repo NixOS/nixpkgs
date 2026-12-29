@@ -260,7 +260,6 @@ in
           ProtectKernelTunables = true;
           ProtectKernelLogs = true;
           ProtectControlGroups = true;
-          ProtectHostUserNamespaces = true;
           ProtectClock = true;
           RestrictSUIDSGID = true;
           SystemCallArchitectures = "native";
