@@ -12,7 +12,7 @@
   pytest-asyncio_0,
   pytest-cov-stub,
   pytest-mock,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   transitions,
 }:
 
@@ -50,7 +50,7 @@ buildPythonPackage rec {
     pytest-asyncio_0
     pytest-cov-stub
     pytest-mock
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   pythonImportsCheck = [ "pysnooz" ];

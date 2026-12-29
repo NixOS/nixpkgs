@@ -382,6 +382,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
       unzip -j "$dist"/*.whl 'headroom/_core.*' -d headroom
     '';
 
+  # The attribute and command are `headroom`, while upstream publishes the distribution as `headroom-ai`.
+  dontCheckPythonMetadata = true;
+
   meta = {
     description = "Context optimization layer for LLM applications";
     homepage = "https://github.com/headroomlabs-ai/headroom";

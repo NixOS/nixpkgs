@@ -13,16 +13,16 @@
   pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "lomond";
   version = "0.3.4";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "wildfoundry";
-    repo = "dataplicity-${pname}";
-    rev = "b30dad3cc38d5ff210c5dd01f8c3c76aa6c616d1";
-    hash = "sha256-aD8yJZSdfQFDgiRARYTNjT2jMORRPN86R0BRVSPAzVM=";
+    repo = "dataplicity-lomond";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-cRdTvYvev67wi77ZPvzOmN1kTPIt3PKwrTPzCX4UFMI=";
   };
 
   postPatch = ''
@@ -54,9 +54,10 @@ buildPythonPackage rec {
   ];
 
   meta = {
+    changelog = "https://github.com/wildfoundry/dataplicity-lomond/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     description = "Websocket Client Library";
     homepage = "https://github.com/wildfoundry/dataplicity-lomond";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ jamiemagee ];
   };
-}
+})

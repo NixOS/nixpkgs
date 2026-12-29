@@ -7,7 +7,7 @@
   fetchFromGitHub,
   lib,
   poetry-core,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pytz,
 }:
 
@@ -38,7 +38,7 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     aresponses
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   meta = {

@@ -27,6 +27,10 @@ buildPythonPackage (finalAttrs: {
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
 
+  pythonRelaxDeps = [
+    "deprecated"
+  ];
+
   dependencies = [
     authlib
     deprecated

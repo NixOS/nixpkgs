@@ -10,6 +10,8 @@ lib.makeScope newScope (self: {
 
   atari800 = self.callPackage ./cores/atari800.nix { };
 
+  azahar = self.callPackage ./cores/azahar.nix { };
+
   beetle-gba = self.callPackage ./cores/beetle-gba.nix { };
 
   beetle-lynx = self.callPackage ./cores/beetle-lynx.nix { };
@@ -67,6 +69,8 @@ lib.makeScope newScope (self: {
   easyrpg = self.callPackage ./cores/easyrpg.nix { };
 
   eightyone = self.callPackage ./cores/eightyone.nix { };
+
+  emuscv = self.callPackage ./cores/emuscv.nix { };
 
   fbalpha2012 = self.callPackage ./cores/fbalpha2012.nix { };
 
@@ -149,6 +153,8 @@ lib.makeScope newScope (self: {
   neocd = self.callPackage ./cores/neocd.nix { };
 
   nestopia = self.callPackage ./cores/nestopia.nix { };
+
+  noods = self.callPackage ./cores/noods.nix { };
 
   np2kai = self.callPackage ./cores/np2kai.nix { };
 

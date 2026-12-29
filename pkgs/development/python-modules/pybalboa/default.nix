@@ -5,7 +5,7 @@
   poetry-core,
   poetry-dynamic-versioning,
   pytest-asyncio_0,
-  pytestCheckHook,
+  pytest9_1CheckHook,
 }:
 
 buildPythonPackage rec {
@@ -28,7 +28,7 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     pytest-asyncio_0
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   disabledTests = [
