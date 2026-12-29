@@ -22,7 +22,6 @@ let
 
   crossFile = builtins.toFile "cross-file.conf" ''
     [properties]
-    bindgen_clang_arguments = ['-target', '${stdenv.targetPlatform.config}']
     needs_exe_wrapper = ${boolToString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform)}
 
     [host_machine]
