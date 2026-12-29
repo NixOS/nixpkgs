@@ -54,13 +54,13 @@ checkAll
   stdenvNoCC.mkDerivation
   (finalAttrs: {
     inherit pname;
-    version = "2025-04-17";
+    version = "2026-12-26";
 
     src = fetchFromGitHub {
       owner = "vinceliuice";
       repo = "fluent-gtk-theme";
       rev = finalAttrs.version;
-      hash = "sha256-AaFj9lG9lWg0a0ksJ0ufoUpsunR3uDhcdb7oSrvAmPI=";
+      hash = "sha256-XfCBCfdQz7GKhFvBh8Wor8qjm5Olyc1Fa76/YpLePYQ=";
     };
 
     nativeBuildInputs = [
