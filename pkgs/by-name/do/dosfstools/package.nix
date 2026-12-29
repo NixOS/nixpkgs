@@ -43,6 +43,17 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/dosfstools/dosfstools/commit/8da7bc93315cb0c32ad868f17808468b81fa76ec.patch";
       sha256 = "sha256-Quegj5uYZgACgjSZef6cjrWQ64SToGQxbxyqCdl8C7o=";
     })
+    # prevent fsck.fat from overwriting unrelated files, and test for it
+    # https://github.com/dosfstools/dosfstools/pull/234
+    # TODO: remove on the next release
+    (fetchpatch {
+      url = "https://github.com/dosfstools/dosfstools/commit/624a88a515138679c2779043b2382cfebfae8697.patch";
+      hash = "sha256-SXGRBH3dBjVTAtkjGF+OOBxMNSHbZV5g0XsgFULh7JU=";
+    })
+    (fetchpatch {
+      url = "https://github.com/dosfstools/dosfstools/commit/0104681df28f2818627f9968c36bb3914d86bd2f.patch";
+      hash = "sha256-RCRp+BFomAHyQsjeRsun0f60QryxqUvMUXk8iD9N3wc=";
+    })
   ];
 
   nativeBuildInputs = [
