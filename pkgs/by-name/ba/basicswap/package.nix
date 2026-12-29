@@ -55,14 +55,14 @@ let
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "basicswap";
-  version = "0.19.6";
+  version = "0.19.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "basicswap";
     repo = "basicswap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jMR97W6TQ4A8FSPkfqwpl3ZYSHawHgSZuexKLTQCatE=";
+    hash = "sha256-hh+/hTrlnqhz/eso0DZ4KynOD93l8bh6YAGKpxktq/o=";
   };
 
   postPatch = ''
