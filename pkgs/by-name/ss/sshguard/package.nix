@@ -6,7 +6,7 @@
   bison,
   flex,
   expect,
-  nix-update-script,
+  gitUpdater,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -35,7 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [ "--sysconfdir=/etc" ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = gitUpdater {
+    url = "https://bitbucket.org/sshguard/sshguard.git";
+    rev-prefix = "v";
+  };
 
   meta = {
     description = "Protects hosts from brute-force attacks";
