@@ -139,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Cross-platform tools for Matroska";
     homepage = "https://mkvtoolnix.download/";
     license = lib.licenses.gpl2Only;
-    mainProgram = if withGUI then "mkvtoolnix-gui" else "mkvtoolnix";
+    mainProgram = if withGUI then "mkvtoolnix-gui" else "mkvmerge";
     maintainers = with lib.maintainers; [
       rnhmjoj
     ];
