@@ -797,6 +797,10 @@ in
     buildInputs = [ bashNonInteractive ];
   };
 
+  jmespath = attrs: {
+    meta.mainProgram = "jmespath.rb";
+  };
+
   execjs = attrs: {
     propagatedBuildInputs = [ nodejs-slim.libv8 ];
   };
