@@ -74,6 +74,15 @@ buildNpmPackage (finalAttrs: {
     npm run copy:native:build-cli
   '';
 
+  doCheck = true;
+  checkPhase = ''
+    runHook preCheck
+
+    npm run test
+
+    runHook postCheck
+  '';
+
   installPhase =
     if cli then
       ''
