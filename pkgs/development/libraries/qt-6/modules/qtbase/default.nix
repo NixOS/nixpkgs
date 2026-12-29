@@ -10,7 +10,7 @@
   perl,
   pkg-config,
   copyPathToStore,
-  makeSetupHook,
+  replaceVars,
   which,
   cmake,
   ninja,
@@ -330,13 +330,6 @@ stdenv.mkDerivation {
     # instead of "$out/${qtPluginPrefix}", breaking static plugin linking.
     qtPluginPrefix=${qtPluginPrefix} qtQmlPrefix=${qtQmlPrefix} \
       fixQtBuiltinPaths "$out" '*.pr?'
-
-    # @out@ would be automagically replaced inside makeSetupHook by the output of that derivation,
-    # but we need it to be the output of this derivation.
-    # Use a different placeholder and explicitly substitute this
-    # to keep compatibility with __structuredAttrs and avoid substituteAll.
-    substituteInPlace "''${!outputDev}/nix-support/setup-hook" \
-      --replace-fail "@qtbaseOut@" $out
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
     # FIXME: not sure why this isn't added automatically?
@@ -346,22 +339,19 @@ stdenv.mkDerivation {
 
   dontWrapQtApps = true;
 
-  setupHook =
-    let
-      hook = makeSetupHook {
-        name = "qtbase6-setup-hook";
-        substitutions = {
-          inherit
-            fix_qt_builtin_paths
-            fix_qt_module_paths
-            qtPluginPrefix
-            qtQmlPrefix
-            ;
-        };
-        meta.license = lib.licenses.mit;
-      } ../../hooks/qtbase-setup-hook.sh;
-    in
-    "${hook}/nix-support/setup-hook";
+  setupHooks = [
+    (replaceVars ../../hooks/qtbase-setup-hook.sh {
+      inherit
+        fix_qt_builtin_paths
+        fix_qt_module_paths
+        qtPluginPrefix
+        qtQmlPrefix
+        ;
+      # Left to the substituteAll that the fixupPhase runs on this file, which
+      # is what makes it this derivation's output rather than another's.
+      out = null;
+    })
+  ];
 
   passthru = {
     inherit qtPluginPrefix qtQmlPrefix;
