@@ -831,6 +831,7 @@ stdenv.mkDerivation (finalAttrs: {
           systemd-initrd-luks-keyfile
           initrd-luks-empty-passphrase
           systemd-initrd-luks-password
+          systemd-initrd-luks-pkcs11
           systemd-initrd-luks-tpm2
           systemd-initrd-modprobe
           systemd-initrd-simple
