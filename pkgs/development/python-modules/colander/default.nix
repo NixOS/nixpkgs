@@ -36,7 +36,7 @@ buildPythonPackage rec {
   meta = {
     description = "Simple schema-based serialization and deserialization library";
     homepage = "https://github.com/Pylons/colander";
-    license = lib.licenses.free; # http://repoze.org/LICENSE.txt
+    license = lib.licenses.free; # https://github.com/Pylons/colander/blob/main/LICENSE.txt
     maintainers = [ ];
   };
 }
