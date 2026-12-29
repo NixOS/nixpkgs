@@ -66,7 +66,7 @@ assert svnSupport -> perlSupport;
 assert withBreakingChanges -> rustSupport;
 
 let
-  version = "2.56.1";
+  version = "2.98.0";
   svn = subversionClient.override { perlBindings = perlSupport; };
   gitwebPerlLibs = with perlPackages; [
     CGI
@@ -113,7 +113,7 @@ stdenv.mkDerivation (finalAttrs: {
         }.tar.xz"
       else
         "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
-    hash = "sha256-8LC/iSZLm9LhxkA2PnUpZDmJ2nYoFgBHPFB0XNNKYH8=";
+    hash = "sha256-5H2KJ7CTp/HDu33QsRr5qfGHsUtiNJAz9F5+PHrRVyU=";
   };
 
   outputs = [ "out" ] ++ lib.optional withManual "doc";
