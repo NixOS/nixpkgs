@@ -2,9 +2,11 @@
   lib,
   buildNpmPackage,
   cargo,
+  copyDesktopItems,
   darwin,
   electron,
   fetchFromGitHub,
+  makeDesktopItem,
   nix-update-script,
   nixosTests,
   nodejs-slim_26,
@@ -106,6 +108,11 @@ buildNpmPackage (finalAttrs: {
         mkdir -p $out/share/bitwarden-directory-connector
         cp -r dist/*-unpacked/resources $out/share/bitwarden-directory-connector
 
+        for icon in resources/icons/*.png; do
+          install -Dm444 "$icon" \
+            "$out/share/icons/hicolor/$(basename "$icon" .png)/apps/bitwarden-directory-connector.png"
+        done
+
         makeWrapper ${lib.getExe electron} $out/bin/bitwarden-directory-connector \
           --add-flags $out/share/bitwarden-directory-connector/resources/app.asar \
           --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
@@ -124,6 +131,17 @@ buildNpmPackage (finalAttrs: {
         runHook postInstall
       '';
 
+  desktopItems = lib.optionals (!cli) [
+    (makeDesktopItem {
+      name = "bitwarden-directory-connector";
+      desktopName = "Bitwarden Directory Connector";
+      comment = finalAttrs.meta.description;
+      exec = "bitwarden-directory-connector";
+      icon = "bitwarden-directory-connector";
+      categories = [ "Utility" ];
+    })
+  ];
+
   doInstallCheck = cli;
   nativeInstallCheckInputs = [
     versionCheckHook
@@ -136,6 +154,9 @@ buildNpmPackage (finalAttrs: {
     finalAttrs.nodejs.npm
     rustc
     rustPlatform.cargoSetupHook
+  ]
+  ++ lib.optionals (!cli && stdenv.hostPlatform.isLinux) [
+    copyDesktopItems
   ];
 
   passthru = {
