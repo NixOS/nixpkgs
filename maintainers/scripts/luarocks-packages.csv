@@ -127,6 +127,7 @@ lzextras,,,,,,birdee
 lzn-auto-require,,,,,,mrcjkb
 magick,,,,,5.1,donovanglover
 markdown,,,,,,
+markdown-plus.nvim,,,,,,
 md5,,,,,,
 mediator_lua,,,,,,
 mega.cmdparse,,,,,,
@@ -152,6 +153,7 @@ papis.nvim,,,,,5.1,GaetanLepage
 pathlib.nvim,,,,,5.1,
 penlight,,,,,,alerque
 plenary.nvim,https://raw.githubusercontent.com/nvim-lua/plenary.nvim/master/plenary.nvim-scm-1.rockspec,,,,5.1,
+presenterm.nvim,,,,,,
 psl,,,,0.3,,
 rapidjson,,,,,,
 rest.nvim,,,,,5.1,teto

@@ -15,6 +15,7 @@
   libxext,
   libxpm,
   libxft,
+  libuuid,
   fontconfig,
   bdftopcf,
   mkfontdir,
@@ -25,6 +26,7 @@
   qt5,
   copyDesktopItems,
   makeDesktopItem,
+  includeTools ? false, # Used during cross compiling to build tool programs
 }:
 
 let
@@ -50,6 +52,8 @@ let
     "${font-misc-misc}/share/fonts/X11/misc"
     "${font-adobe-75dpi}/share/fonts/X11/75dpi"
   ];
+
+  buildNethack = buildPackages.nethack.override { includeTools = true; };
 in
 
 stdenv.mkDerivation (finalAttrs: {
@@ -71,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     ncurses
+    libuuid
   ]
   ++ lib.optionals x11Mode [
     libxaw
@@ -144,7 +149,15 @@ stdenv.mkDerivation (finalAttrs: {
     sed -e '/define CHDIR/d' \
         -i include/config.h
     sed -e 's,AR=.*,AR := $(AR) rcu,' \
+      -e 's,RANLIB=.*,RANLIB := $(RANLIB),' \
       -i nhlua/lua/src/Makefile
+    # The check for libuuid doesn't work on nix, so, we skip it by
+    # changing the NO_NHUUID test to fail. We then enable support
+    # for libuuid by setting WANT_NHUUID=1 in the else condition.
+    sed \
+      -e 's,ifneq "$(NO_NHUUID)" "1",ifeq "$(NO_NHUUID)" "dummy",' \
+      -e 's,WANT_NHUUID=0,WANT_NHUUID=1,' \
+      -i sys/unix/hints/linux.501
     ${lib.optionalString qtMode ''
       sed \
         -e 's,^QTDIR *=.*,QTDIR=${qt5.qtbase.dev},' \
@@ -163,9 +176,10 @@ stdenv.mkDerivation (finalAttrs: {
       ''
         sed \
           -e 's, ../util/makedefs,,' \
-          -e 's,\t../util/makedefs,\t${buildPackages.nethack}/libexec/nethack/makedefs,' \
-          -e 's,\t../util/dlb,\t${buildPackages.nethack}/libexec/nethack/dlb,' \
-          -e 's,../util/dlb cf nhdat,${buildPackages.nethack}/libexec/nethack/dlb cf nhdat,' \
+          -e 's,\t../util/makedefs,\t${buildNethack}/libexec/nethack/makedefs,' \
+          -e 's,\t../util/dlb,\t${buildNethack}/libexec/nethack/dlb,' \
+          -e 's,../util/dlb cf nhdat,${buildNethack}/libexec/nethack/dlb cf nhdat,' \
+          -e 's,\./tilemap,${buildNethack}/libexec/nethack/tilemap,' \
           -e 's,pkg-config,$(PKG_CONFIG),' \
           -i sys/unix/Makefile.*
         sed \
@@ -234,9 +248,10 @@ stdenv.mkDerivation (finalAttrs: {
     chmod +x $out/bin/nethack
     ${lib.optionalString x11Mode "mv $out/bin/nethack $out/bin/nethack-x11"}
     ${lib.optionalString qtMode "mv $out/bin/nethack $out/bin/nethack-qt"}
-    ${lib.optionalString (!x11Mode && !qtMode && (stdenv.buildPlatform == stdenv.hostPlatform)) ''
+    ${lib.optionalString includeTools ''
       install -Dm 555 util/makedefs -t $out/libexec/nethack/
       install -Dm 555 util/dlb -t $out/libexec/nethack/
+      install -Dm 555 util/tilemap -t $out/libexec/nethack/
     ''}
   '';
 
@@ -265,7 +280,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "http://nethack.org/";
     license = lib.licenses.ngpl;
     platforms = lib.platforms.unix;
-    broken = stdenv.buildPlatform != stdenv.hostPlatform;
     maintainers = with lib.maintainers; [ olduser101 ];
     mainProgram =
       if x11Mode then
