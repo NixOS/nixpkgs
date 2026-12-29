@@ -5,7 +5,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   hatchling,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pytest-asyncio,
   pythonOlder,
 }:
@@ -36,7 +36,7 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     aresponses
-    pytestCheckHook
+    pytest9_1CheckHook
     pytest-asyncio
   ];
 
