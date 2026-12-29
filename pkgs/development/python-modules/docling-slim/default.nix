@@ -368,8 +368,7 @@ buildPythonPackage (finalAttrs: {
     "test_silent_slide_video_keeps_its_frames"
     "test_slide_video_and_audio_are_transcribed"
 
-    # The DocLang ground truth does not match the output of the packaged doclang, probably due
-    # 0.11 doclang bump. revisit on next doclang bump
+    # The DocLang 0.10 ground truth does not match the DocLang 0.11 output of docling-core
     "test_e2e_latex_conversions"
 
     # The sandbox pins OMP_NUM_THREADS=1, while the test expects the built-in default of 4
