@@ -10,6 +10,8 @@ lib.makeScope newScope (self: {
 
   atari800 = self.callPackage ./cores/atari800.nix { };
 
+  azahar = self.callPackage ./cores/azahar.nix { };
+
   beetle-gba = self.callPackage ./cores/beetle-gba.nix { };
 
   beetle-lynx = self.callPackage ./cores/beetle-lynx.nix { };
