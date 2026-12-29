@@ -25,7 +25,7 @@
   xorgproto,
   compat28 ? false,
   compat30 ? true,
-  unicode ? true,
+  withUnicode ? true,
   withMesa ? !stdenv.hostPlatform.isDarwin,
   withWebKit ? true,
   webkitgtk_4_1,
@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     (if compat28 then "--enable-compat28" else "--disable-compat28")
     (if compat30 then "--enable-compat30" else "--disable-compat30")
   ]
-  ++ lib.optional unicode "--enable-unicode"
+  ++ lib.optional withUnicode "--enable-unicode"
   ++ lib.optional withMesa "--with-opengl"
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     "--with-macosx-version-min=${stdenv.hostPlatform.darwinMinVersion}"
@@ -138,7 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru = {
-    inherit compat28 compat30 unicode;
+    inherit compat28 compat30 withUnicode;
   };
 
   # wx-config runs on the build platform

@@ -15,7 +15,7 @@
   xorgproto,
   compat28 ? false,
   compat30 ? true,
-  unicode ? true,
+  withUnicode ? true,
   withCurl ? false,
   withPrivateFonts ? false,
   withEGL ? true,
@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     (if compat30 then "--enable-compat30" else "--disable-compat30")
   ]
   ++ lib.optional (!withEGL) "--disable-glcanvasegl"
-  ++ lib.optional unicode "--enable-unicode"
+  ++ lib.optional withUnicode "--enable-unicode"
   ++ lib.optional withCurl "--enable-webrequest"
   ++ lib.optional withPrivateFonts "--enable-privatefonts"
   ++ lib.optional withMesa "--with-opengl"
@@ -114,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru = {
-    inherit compat28 compat30 unicode;
+    inherit compat28 compat30 withUnicode;
   };
 
   meta = {

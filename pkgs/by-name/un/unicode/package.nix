@@ -8,7 +8,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "unicode-paracode";
+  pname = "unicode";
   version = "3.2-unstable-2025-01-31";
   pyproject = true;
 
