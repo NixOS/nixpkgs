@@ -56,6 +56,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "pymupdf" # Fixes an error about pymupdf-light
   ];
 
+  # Python project is called KindleComicConverter but people would expect kcc
+  dontCheckPythonMetadata = true;
+
   # Note: python scripts wouldn't get wrapped anyway, but let's be explicit about it
   dontWrapQtApps = true;
 
