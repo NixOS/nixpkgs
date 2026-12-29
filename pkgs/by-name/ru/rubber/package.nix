@@ -11,7 +11,7 @@ let
 
 in
 pypkgs.buildPythonApplication (finalAttrs: {
-  pname = "rubber";
+  pname = "latex-rubber";
   version = "1.6.6";
   pyproject = true;
 
