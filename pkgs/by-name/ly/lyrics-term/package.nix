@@ -1,13 +1,14 @@
-{ lib
-, stdenv
-, fetchFromGitHub
-, meson
-, ninja
-, pkg-config
-, curl
-, freetype
-, dbus
-, nlohmann_json
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  meson,
+  ninja,
+  pkg-config,
+  curl,
+  freetype,
+  dbus,
+  nlohmann_json,
 }:
 
 let
@@ -36,8 +37,17 @@ stdenv.mkDerivation (finalAttrs: {
     cp subprojects/packagefiles/ckdl/meson.build subprojects/ckdl/meson.build
   '';
 
-  nativeBuildInputs = [ meson ninja pkg-config ];
-  buildInputs = [ curl freetype dbus nlohmann_json ];
+  nativeBuildInputs = [
+    meson
+    ninja
+    pkg-config
+  ];
+  buildInputs = [
+    curl
+    freetype
+    dbus
+    nlohmann_json
+  ];
 
   mesonFlags = [ "-Dspicy=false" ];
 
