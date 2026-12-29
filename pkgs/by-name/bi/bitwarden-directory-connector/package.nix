@@ -5,6 +5,7 @@
   electron,
   fetchFromGitHub,
   libsecret,
+  nix-update-script,
   nixosTests,
   nodejs-slim_26,
   pkg-config,
@@ -126,13 +127,17 @@ buildNpmPackage (finalAttrs: {
     rustPlatform.cargoSetupHook
   ];
 
-  passthru.tests = {
-    inherit (nixosTests) bitwarden-directory-connector bitwarden-directory-connector-cli;
+  passthru = {
+    tests = {
+      inherit (nixosTests) bitwarden-directory-connector bitwarden-directory-connector-cli;
+    };
+    updateScript = nix-update-script { };
   };
 
   meta = {
     description = "LDAP connector for Bitwarden";
     homepage = "https://github.com/bitwarden/directory-connector";
+    changelog = "https://github.com/bitwarden/directory-connector/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [
       Silver-Golden
