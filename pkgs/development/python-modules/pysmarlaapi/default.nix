@@ -20,6 +20,8 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-teRdxYe9thM22tZ09FHxOxxzy4gcfJBAylgpk34ISTk=";
   };
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   build-system = [ flit-core ];
 
   pythonRelaxDeps = true;

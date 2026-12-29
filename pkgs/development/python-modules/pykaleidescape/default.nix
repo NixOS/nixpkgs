@@ -5,7 +5,7 @@
   dnspython,
   fetchFromGitHub,
   pytest-asyncio_0,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pythonAtLeast,
   setuptools,
 }:
@@ -36,7 +36,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     pytest-asyncio_0
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   pythonImportsCheck = [ "kaleidescape" ];

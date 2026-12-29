@@ -12,7 +12,7 @@
   pytest-cov-stub,
   pytest-mock,
   pytest-xdist,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   yarl,
   zeroconf,
 }:
@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
     pytest-cov-stub
     pytest-mock
     pytest-xdist
-    pytestCheckHook
+    pytest9_1CheckHook
     zeroconf
   ];
 

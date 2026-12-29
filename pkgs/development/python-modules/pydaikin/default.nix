@@ -7,7 +7,7 @@
   freezegun,
   psutil,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   urllib3,
   setuptools,
   tenacity,
@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
     aresponses
     freezegun
     pytest-asyncio
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   disabledTests = [

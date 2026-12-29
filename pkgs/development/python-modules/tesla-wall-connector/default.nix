@@ -6,7 +6,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   uv-build,
 }:
 
@@ -34,7 +34,7 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     aresponses
     pytest-asyncio
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   pythonImportsCheck = [ "tesla_wall_connector" ];
