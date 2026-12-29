@@ -4293,10 +4293,6 @@ assertNoAdditions {
     nvimSkipModules = [ "spaceman.adapters.telescope" ];
   };
 
-  sshfs-nvim = super.sshfs-nvim.overrideAttrs {
-    runtimeDeps = [ sshfs-fuse ];
-  };
-
   sqlite-lua = super.sqlite-lua.overrideAttrs (
     old:
     let
@@ -4320,6 +4316,10 @@ assertNoAdditions {
       ];
     }
   );
+
+  sshfs-nvim = super.sshfs-nvim.overrideAttrs {
+    runtimeDeps = [ sshfs-fuse ];
+  };
 
   starrynight = super.starrynight.overrideAttrs (old: {
     meta = old.meta // {
