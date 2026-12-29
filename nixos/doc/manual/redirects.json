@@ -224,6 +224,15 @@
   "module-services-onedrive": [
     "index.html#module-services-onedrive"
   ],
+  "module-services-pounce": [
+    "index.html#module-services-pounce"
+  ],
+  "module-services-pounce-handling-secrets": [
+    "index.html#module-services-pounce-handling-secrets"
+  ],
+  "module-services-pounce-usage": [
+    "index.html#module-services-pounce-usage"
+  ],
   "module-services-rnsd": [
     "index.html#module-services-rnsd"
   ],

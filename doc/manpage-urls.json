@@ -96,6 +96,7 @@
   "passwd(5)": "https://man.archlinux.org/man/passwd.5",
   "portablectl(1)": "https://www.freedesktop.org/software/systemd/man/portablectl.html",
   "portals.conf(5)": "https://github.com/flatpak/xdg-desktop-portal/blob/1.18.1/doc/portals.conf.rst.in",
+  "pounce(1)": "https://git.causal.agency/pounce/about/pounce.1",
   "poweroff(8)": "https://www.freedesktop.org/software/systemd/man/poweroff.html",
   "pstore.conf(5)": "https://www.freedesktop.org/software/systemd/man/pstore.conf.html",
   "pstore.conf.d(5)": "https://www.freedesktop.org/software/systemd/man/pstore.conf.d.html",
