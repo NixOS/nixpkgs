@@ -17,11 +17,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "enpass-mac";
-  version = "6.12.7.2787";
+  version = "6.14.0.2915";
 
   src = fetchurl {
     url = "https://dl.enpass.io/stable/mac/package/${finalAttrs.version}/Enpass.pkg";
-    hash = "sha256-99U/7FgmK7aHSbKniktg8SXnL7pvX/Qzzo2iAOvq1A8=";
+    hash = "sha256-k/DZ/HZG0aNcKZwsqMjAXsgzJ/ZC1Onl7sb10KfmP0U=";
   };
 
   dontPatch = true;
