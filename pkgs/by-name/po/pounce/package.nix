@@ -2,6 +2,7 @@
   lib,
   stdenv,
   libretls,
+  nixosTests,
   openssl,
   fetchzip,
   pkg-config,
@@ -38,6 +39,10 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [
     "PREFIX=$(out)"
   ];
+
+  passthru.tests = {
+    nixos = nixosTests.pounce;
+  };
 
   meta = {
     homepage = "https://code.causal.agency/june/pounce";
