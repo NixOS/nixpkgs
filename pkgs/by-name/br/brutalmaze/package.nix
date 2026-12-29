@@ -21,11 +21,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --replace-fail "pygame" "pygame-ce"
   '';
 
-  nativeBuildInputs = with python3Packages; [
+  build-system = with python3Packages; [
     flit-core_3
   ];
 
-  propagatedBuildInputs = with python3Packages; [
+  dependencies = with python3Packages; [
     loca
     palace
     pygame-ce
