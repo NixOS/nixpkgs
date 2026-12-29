@@ -3557,6 +3557,16 @@ assertNoAdditions {
     };
   });
 
+  nvim-prose = super.nvim-prose.overrideAttrs {
+    nvimSkipModules = [
+      # Optional lualine integration components; they extend
+      # lualine.component at the top level and are only usable with
+      # lualine-nvim on the runtimepath.
+      "lualine.components.prose_reading_time"
+      "lualine.components.prose_word_count"
+    ];
+  };
+
   nvim-remote-containers = super.nvim-remote-containers.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.unfree;

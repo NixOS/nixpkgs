@@ -13789,6 +13789,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  nvim-prose = buildVimPlugin {
+    pname = "nvim-prose";
+    version = "0-unstable-2026-11-12";
+    src = fetchFromGitHub {
+      owner = "skwee357";
+      repo = "nvim-prose";
+      rev = "f146a8f9a66eef539b4b16def6b4a2c3e5d45f4a";
+      hash = "sha256-55lsETK1d2Jn/0VkZuo1dHk/eP4KTg5oNPp09ivPquM=";
+    };
+    meta.homepage = "https://github.com/skwee357/nvim-prose/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   nvim-remote-containers = buildVimPlugin {
     pname = "nvim-remote-containers";
     version = "0-unstable-2023-12-22";
