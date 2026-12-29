@@ -5448,4 +5448,61 @@ runTests {
       ))
     ];
   };
+
+  testElemTypeFunctorWithDefaultBinOp = {
+    expr =
+      let
+        payload = {
+          f = x: x;
+          elemType = types.int;
+        };
+      in
+      attrNames ((types.elemTypeFunctorWith "test" id payload).binOp payload payload);
+    expected = [ "elemType" ];
+  };
+
+  testElemTypeFunctorWithCustomBinOp = {
+    expr =
+      let
+        sizedListOf =
+          n: elemType:
+          lib.mkOptionType {
+            name = "sizedListOf";
+            functor =
+              types.elemTypeFunctorWith "sizedListOf" (payload: sizedListOf payload.n payload.elemType) {
+                inherit n elemType;
+              }
+              // {
+                binOp =
+                  a: b:
+                  let
+                    merged = a.elemType.typeMerge b.elemType.functor;
+                  in
+                  if a.n != b.n || merged == null then
+                    null
+                  else
+                    {
+                      inherit (a) n;
+                      elemType = merged;
+                    };
+              };
+          };
+        merge = a: b: a.typeMerge b.functor;
+        merged = merge (sizedListOf 3 types.int) (sizedListOf 3 types.int);
+      in
+      {
+        inherit (merged) name;
+        inherit (merged.functor.payload) n;
+        elemType = merged.functor.payload.elemType.name;
+        differentSize = merge (sizedListOf 3 types.int) (sizedListOf 2 types.int);
+        differentElemType = merge (sizedListOf 3 types.int) (sizedListOf 3 types.str);
+      };
+    expected = {
+      name = "sizedListOf";
+      n = 3;
+      elemType = "int";
+      differentSize = null;
+      differentElemType = null;
+    };
+  };
 }
