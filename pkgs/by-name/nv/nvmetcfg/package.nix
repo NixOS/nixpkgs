@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/vifino/nvmetcfg";
     license = lib.licenses.isc;
     maintainers = with lib.maintainers; [ nickcao ];
-    mainProgram = "nvmetcfg";
+    mainProgram = "nvmet";
     platforms = lib.platforms.linux;
   };
 })
