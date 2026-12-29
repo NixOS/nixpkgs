@@ -80,6 +80,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       albakham
       jasonxue1
+      pyrox0
     ];
     mainProgram = "rbw";
   };
