@@ -4,7 +4,6 @@
   fetchFromGitHub,
   fetchpatch,
   python,
-  pythonAtLeast,
   buildPythonPackage,
   writeTextFile,
 
