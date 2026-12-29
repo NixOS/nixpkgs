@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dask-histogram";
-  version = "2026.2.0";
+  version = "2026.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dask-contrib";
     repo = "dask-histogram";
     tag = finalAttrs.version;
-    hash = "sha256-F48mFKP3XLYOn4TuiU3HGHTd089kPk0dF2XnJot5s+I=";
+    hash = "sha256-fBIM4eSvbBN/oTaoLsxF3eV7gyJk6ZPxZfhRy/Iw6AI=";
   };
 
   build-system = [
