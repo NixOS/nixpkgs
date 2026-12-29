@@ -64,6 +64,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     # root. Point them at the separate CCCL and runtime header prefixes instead. Only when testing, so that the package
     # itself doesn't depend on CCCL.
     lib.optionals finalAttrs.doInstallCheck [
+      # https://github.com/NVIDIA/cuda-python/issues/3903
+      ./limit-fstat-failure-to-cache-fd.patch
       (replaceVars ./cuda-include-paths.patch {
         cccl = "${lib.getInclude cudaPackages.cccl}/include";
         cudartInclude = "${lib.getInclude cudaPackages.cuda_cudart}/include";
