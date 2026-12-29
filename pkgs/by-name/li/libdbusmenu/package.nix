@@ -42,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional withGtk3 gtk3;
 
+  strictDeps = true;
+
   patches = [
     ./requires-glib.patch
   ];
@@ -49,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     for f in {configure,ltmain.sh,m4/libtool.m4}; do
       substituteInPlace $f \
-        --replace /usr/bin/file ${file}/bin/file
+        --replace-fail /usr/bin/file ${file}/bin/file
     done
   '';
 
@@ -77,6 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Library for passing menu structures across DBus";
