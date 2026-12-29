@@ -1,5 +1,6 @@
 {
   lib,
+  buildPackages,
   fetchFromGitLab,
   mkLibretroCore,
   stdenv,
@@ -15,8 +16,12 @@ mkLibretroCore {
     hash = "sha256-TuhEeKAKZym4bUlKfhWCdZIqdOrynd3eut1qcTaBgvk=";
   };
 
-  # Uses gcc by default, which doesn't link libstdc++
-  makeFlags = [ "CXX=${stdenv.cc.targetPrefix}c++" ];
+  # Hardcodes gcc, which doesn't link libstdc++ on Linux and doesn't exist on darwin
+  makeFlags = [
+    "CXX=${stdenv.cc.targetPrefix}c++"
+    "HOSTCC=${buildPackages.stdenv.cc}/bin/cc"
+    "HOSTCXX=${buildPackages.stdenv.cc}/bin/c++"
+  ];
 
   meta = {
     description = "Epoch/Yeno Super Cassette Vision emulator core for libretro";
