@@ -1,0 +1,119 @@
+diff --git i/bin/build.js w/bin/build.js
+index a30030a..f2681d2 100644
+--- i/bin/build.js
++++ w/bin/build.js
+@@ -188,7 +188,7 @@ NODE_PATH="${modulesDir}" node $(dirname $0)/src/main.js --__name $(basename $0)
+             }
+         }
+ 
+-        manifest.path = path.join(paths.DIST_PATH, path.basename(launcherPath));
++        manifest.path = process.env.NIX_BIN_PATH;
+ 
+         // Copy native binding into build/Release so bindings() finds it
+         fs.copySync(
+diff --git i/package-lock.json w/package-lock.json
+index 036f023..bd02d48 100644
+--- i/package-lock.json
++++ w/package-lock.json
+@@ -1,9 +1,12 @@
+ {
+-    "name": "bridge",
++    "name": "fx_cast_bridge",
++    "version": "1.0.0",
+     "lockfileVersion": 2,
+     "requires": true,
+     "packages": {
+         "": {
++            "name": "fx_cast_bridge",
++            "version": "1.0.0",
+             "hasInstallScript": true,
+             "dependencies": {
+                 "bindings": "^1.5.0",
+@@ -15,10 +18,14 @@
+                 "mime-types": "^2.1.35",
+                 "node-addon-api": "^8.0.0",
+                 "node-fetch": "^3.2.10",
++                "tiny-typed-emitter": "^2.1.0",
+                 "tweetnacl": "^1.0.3",
+                 "ws": "^8.5.0",
+                 "yargs": "^17.5.1"
+             },
++            "bin": {
++                "fx_cast_bridge": "dist/bridge/src/main.js"
++            },
+             "devDependencies": {
+                 "@types/mime-types": "^2.1.1",
+                 "@types/minimist": "^1.2.2",
+@@ -29,18 +36,9 @@
+                 "@yao-pkg/pkg": "^6.14.1",
+                 "fs-extra": "^10.1.0",
+                 "mustache": "^4.2.0",
+-                "tiny-typed-emitter": "^2.1.0",
+                 "typescript": "^5.7.0"
+             }
+         },
+-        "dns_sd": {
+-            "version": "1.0.0",
+-            "extraneous": true,
+-            "hasInstallScript": true,
+-            "dependencies": {
+-                "node-addon-api": "^8.0.0"
+-            }
+-        },
+         "node_modules/@babel/code-frame": {
+             "version": "7.29.0",
+             "resolved": "https://registry.npmjs.org/@babel/code-frame/-/code-frame-7.29.0.tgz",
+@@ -2449,8 +2447,7 @@
+         "node_modules/tiny-typed-emitter": {
+             "version": "2.1.0",
+             "resolved": "https://registry.npmjs.org/tiny-typed-emitter/-/tiny-typed-emitter-2.1.0.tgz",
+-            "integrity": "sha512-qVtvMxeXbVej0cQWKqVSSAHmKZEHAvxdF8HEUBFWts8h+xEo5m/lEiPakuyZ3BnCBjOD8i24kzNOiOLLgsSxhA==",
+-            "dev": true
++            "integrity": "sha512-qVtvMxeXbVej0cQWKqVSSAHmKZEHAvxdF8HEUBFWts8h+xEo5m/lEiPakuyZ3BnCBjOD8i24kzNOiOLLgsSxhA=="
+         },
+         "node_modules/tinyglobby": {
+             "version": "0.2.15",
+@@ -4373,8 +4370,7 @@
+         "tiny-typed-emitter": {
+             "version": "2.1.0",
+             "resolved": "https://registry.npmjs.org/tiny-typed-emitter/-/tiny-typed-emitter-2.1.0.tgz",
+-            "integrity": "sha512-qVtvMxeXbVej0cQWKqVSSAHmKZEHAvxdF8HEUBFWts8h+xEo5m/lEiPakuyZ3BnCBjOD8i24kzNOiOLLgsSxhA==",
+-            "dev": true
++            "integrity": "sha512-qVtvMxeXbVej0cQWKqVSSAHmKZEHAvxdF8HEUBFWts8h+xEo5m/lEiPakuyZ3BnCBjOD8i24kzNOiOLLgsSxhA=="
+         },
+         "tinyglobby": {
+             "version": "0.2.15",
+diff --git i/package.json w/package.json
+index 9a4b387..2e81624 100644
+--- i/package.json
++++ w/package.json
+@@ -1,4 +1,13 @@
+ {
++    "name": "fx_cast_bridge",
++    "version": "1.0.0",
++    "bin": {
++        "fx_cast_bridge": "dist/bridge/src/main.js"
++    },
++    "files": [
++        "dist/bridge",
++        "dist/build"
++    ],
+     "type": "module",
+     "scripts": {
+         "build": "node bin/build.js",
+@@ -17,6 +26,7 @@
+         "mime-types": "^2.1.35",
+         "node-addon-api": "^8.0.0",
+         "node-fetch": "^3.2.10",
++        "tiny-typed-emitter": "^2.1.0",
+         "tweetnacl": "^1.0.3",
+         "ws": "^8.5.0",
+         "yargs": "^17.5.1"
+@@ -31,7 +41,6 @@
+         "fs-extra": "^10.1.0",
+         "mustache": "^4.2.0",
+         "@yao-pkg/pkg": "^6.14.1",
+-        "tiny-typed-emitter": "^2.1.0",
+         "typescript": "^5.7.0"
+     }
+ }
