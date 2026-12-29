@@ -6100,6 +6100,8 @@ self: super: with self; {
 
   fastapi-vue = callPackage ../development/python-modules/fastapi-vue { };
 
+  fastapi-vue-setup = callPackage ../development/python-modules/fastapi-vue-setup { };
+
   fastavro = callPackage ../development/python-modules/fastavro { };
 
   fastbencode = callPackage ../development/python-modules/fastbencode { };
