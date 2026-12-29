@@ -5,7 +5,7 @@
   electron,
   fetchFromGitHub,
   libsecret,
-  nodejs-slim_24,
+  nodejs-slim_26,
   pkg-config,
   python3,
   rustc,
@@ -25,19 +25,15 @@ let
     }:
     buildNpmPackage (finalAttrs: {
       pname = name;
-      version = "2026.6.1";
-      nodejs = nodejs-slim_24;
+      version = "2026.11.0";
+      nodejs = nodejs-slim_26;
 
       src = fetchFromGitHub {
         owner = "bitwarden";
         repo = "directory-connector";
         tag = "v${finalAttrs.version}";
-        hash = "sha256-4u1RwZfjjdwK8mPb7jV4Vg22CqjcHBwX+CXdQDHCVFw=";
+        hash = "sha256-45hQxQHkMPlVa4FkR9USpuL3ShQXcHvuZ3OVo6i9DyA=";
       };
-
-      patches = [
-        ./lockfile-add-resolved.patch
-      ];
 
       postPatch = ''
         substituteInPlace package.json \
@@ -52,7 +48,7 @@ let
       '';
 
       npmDepsFetcherVersion = 2;
-      npmDepsHash = "sha256-1Yu/drKTE6GgFetnJpQSOiTHCUK2XN3KGFGEXeu5vKA=";
+      npmDepsHash = "sha256-j09yDTZRw+h+NTOeD0wPl+S6fHPc2AnPYmDAwsJSZ64=";
 
       cargoRoot = "native";
       cargoDeps = rustPlatform.fetchCargoVendor {
@@ -154,7 +150,7 @@ in
       mkdir -p $out/libexec/bitwarden-directory-connector
       cp -R build-cli $out/libexec/bitwarden-directory-connector
 
-      makeWrapper ${lib.getExe nodejs-slim_24} $out/bin/bitwarden-directory-connector-cli \
+      makeWrapper ${lib.getExe nodejs-slim_26} $out/bin/bitwarden-directory-connector-cli \
         --add-flags $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
 
       runHook postInstall
