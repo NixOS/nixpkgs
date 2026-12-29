@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "SELinux Reference Policy v2";
-    homepage = "http://userspace.selinuxproject.org";
+    homepage = "https://github.com/SELinuxProject/refpolicy";
     platforms = lib.platforms.linux;
     inherit (semodule-utils.meta) maintainers;
     license = lib.licenses.gpl2Only;
