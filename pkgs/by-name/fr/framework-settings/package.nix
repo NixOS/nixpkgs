@@ -14,14 +14,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "framework-settings";
-  version = "1.1.0";
+  version = "1.2.0";
   dontWrapQtApps = !withGui;
 
   src = fetchFromGitHub {
     owner = "flamingspaz";
     repo = "framework-settings";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PT16m6qaNsqelpAjKGDgI5BekYbYiqoXu2xeBfhm9y8=";
+    hash = "sha256-hNcrGZL2Mr0hwLiydOg1b3itxI/CTjblusRbbBZeW6Y=";
   };
 
   __structuredAttrs = true;

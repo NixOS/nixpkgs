@@ -1,0 +1,15 @@
+diff --git a/tests/common/test_helpers.rs b/tests/common/test_helpers.rs
+index a1cf9d8..32ca2d2 100644
+--- a/tests/common/test_helpers.rs
++++ b/tests/common/test_helpers.rs
+@@ -71,6 +71,10 @@ impl Dependencies for FakeDependencies {
+ }
+ 
+ pub fn path_to_testing_commandline() -> String {
++    if let Some(path) = option_env!("CARGO_BIN_EXE_testing-commandline") {
++        return path.to_string();
++    }
++
+     let mut path_to_use = env::current_exe()
+         // this will be something along the lines of /my/homedir/findutils/target/debug/deps/findutils-5532804878869ef1
+         .expect("can't find path of this executable")

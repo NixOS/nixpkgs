@@ -10,18 +10,18 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "werf";
-  version = "3.14.0";
+  version = "3.17.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "werf";
     repo = "werf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wWBaLg7HcGSB7mSGf4JdrIb17MNh2RYkoFHY3iG4dF4=";
+    hash = "sha256-/pm+WYeiD3C/nEghKfw+evLPNIK8FPM9N58zP/0aVUs=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-Krw4efReYCZAF4nOtogtkcyaVr5IRLDSjLRnSpmK43I=";
+  vendorHash = "sha256-l8jTgDm1dRXoBJgXbY+LPmxLW/r/sMjdEKuEUsgorgQ=";
 
   strictDeps = true;
   nativeBuildInputs = [ installShellFiles ];
