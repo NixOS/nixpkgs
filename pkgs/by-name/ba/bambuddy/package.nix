@@ -28,6 +28,8 @@ let
     ldap3
     lxml
     matplotlib
+    mcp
+    mcp-types
     networkx
     numpy
     opencv4
@@ -54,13 +56,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "bambuddy";
-  version = "1.3.2";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "maziggy";
     repo = "bambuddy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-e+/9EWQ1Peba2a7epk99rAKeN7u9jDrr2ArVvZ/aHek=";
+    hash = "sha256-sk46AlvpnQDAR7QAMXeERr5T16JIXblSPK4DsNRHPUs=";
   };
 
   strictDeps = true;
@@ -73,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) version src;
 
     sourceRoot = "${finalAttrs.src.name}/frontend";
-    npmDepsHash = "sha256-0/3Bmhp7HQrI9SxXIfm+bVVw12/GczymFeR1vsNJlQU=";
+    npmDepsHash = "sha256-+axLBxcAx1mNzk6yN60SFyGEJR+VdFyXI7qWLRImojw=";
 
     preBuild = "chmod -R u+w ../static";
 

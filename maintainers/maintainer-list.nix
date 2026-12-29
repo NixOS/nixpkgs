@@ -4044,14 +4044,6 @@
     githubId = 5700358;
     name = "Thomas Blank";
   };
-  bleetube = {
-    email = "git@blee.tube";
-    matrix = "@blee:satstack.cloud";
-    name = "Brian Lee";
-    github = "bleetube";
-    githubId = 77934086;
-    keys = [ { fingerprint = "4CA3 48F6 8FE1 1777 8EDA 3860 B9A2 C1B0 25EC 2C55"; } ];
-  };
   blemouzy = {
     email = "blemouzy.ml@gmail.com";
     github = "blemouzy";
@@ -7444,6 +7436,11 @@
     github = "devins2518";
     githubId = 17111639;
     name = "Devin Singh";
+  };
+  devmobasa = {
+    github = "devmobasa";
+    githubId = 4170275;
+    name = "devmobasa";
   };
   devoid = {
     name = "Scott Devoid";
@@ -30462,6 +30459,11 @@
     github = "ThomasMader";
     githubId = 678511;
     name = "Thomas Mader";
+  };
+  thomasmurph = {
+    github = "thomasmurph";
+    githubId = 139811069;
+    name = "Thomas Murphy";
   };
   thornoar = {
     email = "r.a.maksimovich@gmail.com";

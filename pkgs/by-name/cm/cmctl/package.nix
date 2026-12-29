@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "cmctl";
-  version = "2.6.2";
+  version = "2.7.0";
 
   src = fetchFromGitHub {
     owner = "cert-manager";
     repo = "cmctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Kf5b5wZpY2lLqyx6vm4I1j28ptZ1M2CXFQVjUfj7MVA=";
+    hash = "sha256-vazP9bNMXRyhXpCvzkVjEV26L5Y9KlG8O2SbbL918aw=";
   };
 
-  vendorHash = "sha256-wwNMjqPBLxs7A1/qmk8kuJy/hKHiGc6+IamMLvECqE0=";
+  vendorHash = "sha256-H98UBHKDJ3yW9ztUD8CnYPAbXiGi7aOXmu8XnuTrs78=";
 
   ldflags = [
     "-s"

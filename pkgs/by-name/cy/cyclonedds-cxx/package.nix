@@ -8,7 +8,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cyclonedds-cxx";
-  version = "11.1.0";
+  version = "11.1.1";
 
   outputs = [
     "out"
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "eclipse-cyclonedds";
     repo = "cyclonedds-cxx";
     tag = finalAttrs.version;
-    hash = "sha256-sTplnqRxVvui2YHcTMRjsbvKUxlPezyddS6AQWRbQi0=";
+    hash = "sha256-9A0q1XS33d8q6W8roLKMEuySS+0C/gxZ6umH9v9aJHc=";
   };
 
   nativeBuildInputs = [ cmake ];
