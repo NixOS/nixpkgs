@@ -1,7 +1,7 @@
 {
   lib,
   aiohttp,
-  aioresponses,
+  aiointercept,
   buildPythonPackage,
   fetchFromGitHub,
   mashumaro,
@@ -9,18 +9,19 @@
   pytest-cov-stub,
   pytestCheckHook,
   setuptools,
+  sybil,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aioopenexchangerates";
-  version = "0.7.0";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MartinHjelmare";
     repo = "aioopenexchangerates";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pNjpeoXBlz2bdUeEsOlW7RJmbKTZGuBVTLHymGHwAiY=";
+    hash = "sha256-NgcKWe3l3+JAZNrgydlb/669A9IrkbyIUu6cHk3zPuY=";
   };
 
   pythonRelaxDeps = [ "pydantic" ];
@@ -33,10 +34,11 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    aioresponses
+    aiointercept
     pytest-aiohttp
     pytest-cov-stub
     pytestCheckHook
+    sybil
   ];
 
   pythonImportsCheck = [ "aioopenexchangerates" ];
