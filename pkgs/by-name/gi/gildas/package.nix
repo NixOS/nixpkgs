@@ -58,10 +58,12 @@ stdenv.mkDerivation (finalAttrs: {
     ncurses
   ];
 
-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-unused-command-line-argument";
+  env = {
+    NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-unused-command-line-argument";
 
-  # Workaround for https://github.com/NixOS/nixpkgs/issues/304528
-  CPP = if stdenv.hostPlatform.isDarwin then "${gfortran.outPath}/bin/cpp" else "cpp";
+    # Workaround for https://github.com/NixOS/nixpkgs/issues/304528
+    CPP = if stdenv.hostPlatform.isDarwin then "${gfortran.outPath}/bin/cpp" else "cpp";
+  };
 
   configurePhase = ''
     runHook preConfigure
