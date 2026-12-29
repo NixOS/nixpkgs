@@ -577,7 +577,7 @@ let
             set $nix_proxy_target "${config.proxyPass}";
             proxy_pass $nix_proxy_target;
           ''}
-          ${optionalString config.proxyWebsockets ''
+          ${optionalString (config.proxyPass != null && config.proxyWebsockets) ''
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
             proxy_set_header Connection $connection_upgrade;

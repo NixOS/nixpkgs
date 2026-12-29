@@ -22,7 +22,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
-  version = "1.3.2";
+  version = "1.4.0";
 
   __structuredAttrs = true;
 
@@ -30,10 +30,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "stalwartlabs";
     repo = "stalwart";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I0pgDsywRipQsQflgDFnrd2cufIjnz9xFzsXekc9Hw4=";
+    hash = "sha256-hi/1ihekxnADiRaJquPWuveg1Eq/Zb3/wM3bsjppUS0=";
   };
 
-  cargoHash = "sha256-oB0a2PwZ/IAqTpufvgXq+LwufT9enZt/QcYQ3OvcZs8=";
+  cargoHash = "sha256-MOoZK15Aq/76GUEWkFpcBc08hgv9qrC+km9Dzj7Ddh8=";
 
   env = {
     ROCKSDB_INCLUDE_DIR = "${rocksdb}/include";
