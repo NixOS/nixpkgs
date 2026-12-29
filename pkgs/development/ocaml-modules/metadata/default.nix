@@ -6,13 +6,13 @@
 
 buildDunePackage (finalAttrs: {
   pname = "metadata";
-  version = "0.3.2";
+  version = "0.3.3";
 
   src = fetchFromGitHub {
     owner = "savonet";
     repo = "ocaml-metadata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-g76R1ziRv3VDl0IEJOm626m/ywDz+qgHtQg0uPb0MCU=";
+    hash = "sha256-yJ1dtA0eAChkVMViV4Yak3u+pY9X1GP+SlFVxr/C0bs=";
   };
 
   minimalOCamlVersion = "4.14";
