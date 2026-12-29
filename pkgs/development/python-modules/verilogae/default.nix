@@ -8,12 +8,15 @@
   cargo,
   rustc,
   pkg-config,
-  llvmPackages,
+  llvmPackages_22,
   libxml2,
   ncurses,
   zlib,
 }:
-
+let
+  # pin to llvmPackages_22 because it errors with 23, https://hydra.nixos.org/build/358330535/log
+  llvmPackages = llvmPackages_22;
+in
 buildPythonPackage.override { stdenv = llvmPackages.stdenv; } rec {
   pname = "verilogae";
   version = "24.0.2mob-unstable-2026-12-02";
