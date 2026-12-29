@@ -21757,8 +21757,9 @@ self: super: with self; {
 
   triton-bin = callPackage ../development/python-modules/triton/bin.nix { };
 
-  triton-cuda = self.triton.override { cudaSupport = true; };
   triton-cpu = callPackage ../development/python-modules/triton-cpu { };
+
+  triton-cuda = self.triton.override { cudaSupport = true; };
 
   triton-kernels = callPackage ../development/python-modules/triton-kernels { };
 

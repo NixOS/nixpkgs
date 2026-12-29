@@ -103,7 +103,7 @@ buildPythonPackage (finalAttrs: {
 
     substituteInPlace pyproject.toml \
     --replace-fail 'cmake>=3.20,<4.0' 'cmake>=3.20' \
-    --replace-fail 'nanobind==2.10.2' 'nanobind' 
+    --replace-fail 'nanobind==2.10.2' 'nanobind'
   '';
   pythonImportsCheck = [ "triton" ];
 })
