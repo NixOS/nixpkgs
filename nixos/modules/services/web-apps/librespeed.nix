@@ -11,7 +11,10 @@ let
 
   settingsFormat = pkgs.formats.toml { };
 
-  configFile = settingsFormat.generate "librespeed-rust-config.toml" cfg.settings;
+  # Keys provided by `secrets` are appended at runtime and TOML forbids duplicate keys.
+  configFile = settingsFormat.generate "librespeed-rust-config.toml" (
+    removeAttrs cfg.settings (lib.attrNames cfg.secrets)
+  );
 
   librespeedAssets =
     pkgs.runCommand "librespeed-assets"
@@ -347,31 +350,32 @@ in
       librespeed-secrets = lib.mkIf (cfg.secrets != { }) {
         description = "LibreSpeed secret helper";
 
-        ExecStart = lib.getExe (
-          pkgs.writeShellApplication {
-            name = "librespeed-secrets";
-            runtimeInputs = [ pkgs.coreutils ];
-            text = ''
-              cp ${configFile} ''${RUNTIME_DIRECTORY%%:*}/config.toml
-            ''
-            + lib.pipe cfg.secrets [
-              (lib.mapAttrs (
-                name: file: ''
-                  cat >>''${RUNTIME_DIRECTORY%%:*}/config.toml <<EOF
-                  ${name}="$(<${lib.escapeShellArg file})"
-                  EOF
-                ''
-              ))
-              (lib.concatLines lib.attrValues)
-            ];
-          }
-        );
-
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
-          RuntimeDirectory = "librespeed";
-          UMask = "u=rw";
+          RuntimeDirectory = "librespeed-secrets";
+          UMask = "0077";
+
+          ExecStart = lib.getExe (
+            pkgs.writeShellApplication {
+              name = "librespeed-secrets";
+              runtimeInputs = [ pkgs.coreutils ];
+              text = ''
+                cp ${configFile} "$RUNTIME_DIRECTORY/config.toml"
+              ''
+              + lib.pipe cfg.secrets [
+                (lib.mapAttrs (
+                  name: file: ''
+                    cat >>"$RUNTIME_DIRECTORY/config.toml" <<EOF
+                    ${name}="$(<${lib.escapeShellArg file})"
+                    EOF
+                  ''
+                ))
+                lib.attrValues
+                lib.concatLines
+              ];
+            }
+          );
         };
       };
 
@@ -401,14 +405,18 @@ in
 
           DynamicUser = true;
 
-          LoadCredential = lib.mkIf (cfg.tlsCertificate != null && cfg.tlsKey != null) [
-            "cert.pem:${cfg.tlsCertificate}"
-            "key.pem:${cfg.tlsKey}"
-          ];
+          LoadCredential =
+            lib.optionals (cfg.tlsCertificate != null && cfg.tlsKey != null) [
+              "cert.pem:${cfg.tlsCertificate}"
+              "key.pem:${cfg.tlsKey}"
+            ]
+            ++ lib.optionals (cfg.secrets != { }) [
+              "config.toml:/run/librespeed-secrets/config.toml"
+            ];
 
           ExecStartPre = lib.mkIf cfg.downloadIPDB "${lib.getExe cfg.package} --update-ipdb";
           ExecStart = "${lib.getExe cfg.package} -c ${
-            if (cfg.secrets == { }) then configFile else "\${RUNTIME_DIRECTORY%%:*}/config.toml"
+            if (cfg.secrets == { }) then configFile else "%d/config.toml"
           }";
           WorkingDirectory = "/var/cache/librespeed";
           RuntimeDirectory = "librespeed";
