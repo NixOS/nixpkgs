@@ -11,6 +11,9 @@
   cmake,
   graphviz,
 
+  # passthru
+  testers,
+
   withDoc ? true, # upstream disable for cross, even if it seems to build fine
 }:
 
@@ -61,7 +64,17 @@ stdenv.mkDerivation (finalAttrs: {
   # tests are super long and mostly flaky
   doCheck = false;
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests = {
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
+  };
 
   meta = {
     homepage = "https://libeigen.gitlab.io/";
@@ -74,5 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
       raskin
     ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "eigen3" ];
+    cmakeConfigModules = [ "Eigen3" ];
   };
 })
