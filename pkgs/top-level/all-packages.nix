@@ -3231,7 +3231,7 @@ with pkgs;
 
   ghdl-llvm-jit = ghdl.override { backend = "llvm-jit"; };
 
-  gcc-arm-embedded = gcc-arm-embedded-15;
+  gcc-arm-embedded = gcc-arm-embedded-16;
 
   # Haskell and GHC
 
