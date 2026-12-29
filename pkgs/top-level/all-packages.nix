@@ -1217,9 +1217,6 @@ with pkgs;
 
   craftos-pc-accelerated = craftos-pc.override { enableLuaJIT = true; };
 
-  bitwarden-directory-connector = callPackage ../tools/security/bitwarden-directory-connector { };
-  bitwarden-directory-connector-cli = bitwarden-directory-connector.override { cli = true; };
-
   blocksat-cli = with python3Packages; toPythonApplication blocksat-cli;
 
   bucklespring-x11 = callPackage ../by-name/bu/bucklespring-libinput/package.nix { legacy = true; };
