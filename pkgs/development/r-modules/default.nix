@@ -2572,6 +2572,7 @@ let
       let
         hdf5 = pkgs.hdf5.override {
           ros3Support = true;
+          apiVersion = "v114";
         };
       in
       old.Rhdf5lib.overrideAttrs (attrs: {
