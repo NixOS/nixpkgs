@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   cvxopt,
   fetchFromGitHub,
@@ -62,6 +63,11 @@ buildPythonPackage rec {
     pytestCheckHook
   ]
   ++ lib.concatAttrValues optional-dependencies;
+
+  # Use a headless matplotlib backend on Darwin
+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    export MPLBACKEND=agg
+  '';
 
   pythonImportsCheck = [ "control" ];
 
