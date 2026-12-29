@@ -9930,6 +9930,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  matchparen-nvim = buildVimPlugin {
+    pname = "matchparen.nvim";
+    version = "2.6.0";
+    src = fetchFromGitHub {
+      owner = "monkoose";
+      repo = "matchparen.nvim";
+      tag = "v2.6.0";
+      hash = "sha256-eqHK8Z6s5o80P+1mhVPrY4WmzZygLBbEioDtMrP7tdg=";
+    };
+    meta.homepage = "https://github.com/monkoose/matchparen.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   material-nvim = buildVimPlugin {
     pname = "material.nvim";
     version = "0-unstable-2026-02-23";
