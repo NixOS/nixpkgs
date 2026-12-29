@@ -35,7 +35,7 @@
   dirty-equals,
   griffelib,
   inline-snapshot,
-  logfire,
+  logfire-sdk,
   pytest-asyncio,
   pytest-examples,
   pytest-xdist,
@@ -97,7 +97,7 @@ buildPythonPackage (finalAttrs: {
     dirty-equals
     griffelib
     inline-snapshot
-    logfire
+    logfire-sdk
     pytest-asyncio
     pytest-xdist
     pytest9_1CheckHook
