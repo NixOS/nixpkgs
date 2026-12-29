@@ -532,9 +532,6 @@ let
       pkg-config
     ];
     RcppZiggurat = [ pkgs.gsl ]; # for gsl-config
-    Rhdf5lib = with pkgs; [
-      cmake
-    ];
     Rhisat2 = [
       pkgs.which
       pkgs.hostname
@@ -1385,10 +1382,6 @@ let
       zlib
     ];
     Rglpk = [ pkgs.glpk ];
-    Rhdf5lib = with pkgs; [
-      curl
-      zlib
-    ];
     Rhpc = with pkgs; [
       # deps for `R CMD config --ldflags`
       bzip2
@@ -2588,6 +2581,14 @@ let
         ];
         patches = [ ./patches/Rhdf5lib.patch ];
         passthru.hdf5 = hdf5;
+        postPatch = ''
+          echo > tools/hdf5_setup.R
+          echo > tools/libaec_setup.R
+          substituteInPlace R/zzz.R \
+            --replace-fail \
+              'settings_file <- system.file("lib", "libhdf5.settings", package="Rhdf5lib", mustWork=TRUE)' \
+              'settings_file <- "${lib.getLib hdf5}/lib/libhdf5.settings"'
+        '';
       });
 
     Rhisat2 = old.Rhisat2.overrideAttrs (attrs: {
