@@ -322,6 +322,10 @@ in
     '';
   };
 
+  "diff-lcs" = attrs: {
+    meta.mainProgram = "ldiff";
+  };
+
   digest-sha3 = attrs: {
     hardeningDisable = [ "format" ];
   };
