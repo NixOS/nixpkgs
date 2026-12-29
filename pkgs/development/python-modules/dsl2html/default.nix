@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "dsl2html";
-  version = "0.2.0";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-GIJgkUbnU3eRkBgkguAINgMH1YnDSs5I9gIdQWvmVc0=";
+    hash = "sha256-sPTdEpSdoMOa4LVqQnNLevmwi1WVnMlQfe3RdCJ/tU4=";
   };
 
   build-system = [ setuptools ];
