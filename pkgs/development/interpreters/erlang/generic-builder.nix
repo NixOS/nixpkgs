@@ -82,6 +82,11 @@ stdenv.mkDerivation {
   pname = "erlang" + optionalString javacSupport "_javac" + optionalString odbcSupport "_odbc";
   inherit version;
 
+  outputs = [
+    "out"
+    "epmd"
+  ];
+
   src = fetchFromGitHub {
     owner = "erlang";
     repo = "otp";
@@ -147,6 +152,9 @@ stdenv.mkDerivation {
 
     wrapProgram $out/lib/erlang/bin/erl --prefix PATH ":" "${runtimePath}"
     wrapProgram $out/lib/erlang/bin/start_erl --prefix PATH ":" "${runtimePath}"
+
+    mkdir -p $epmd/bin
+    cp $out/bin/epmd $epmd/bin/
   '';
 
   passthru = {
