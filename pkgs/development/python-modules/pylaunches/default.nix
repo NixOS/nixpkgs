@@ -5,7 +5,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   poetry-core,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pytest-asyncio,
 }:
 
@@ -33,7 +33,7 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     aresponses
-    pytestCheckHook
+    pytest9_1CheckHook
     pytest-asyncio
   ];
 

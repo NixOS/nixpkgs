@@ -10,7 +10,7 @@
   pyprojectVersionPatchHook,
   pytest-asyncio_0,
   pytest-cov-stub,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pythonOlder,
   syrupy,
   tenacity,
@@ -47,7 +47,7 @@ buildPythonPackage (finalAttrs: {
     aresponses
     pytest-asyncio_0
     pytest-cov-stub
-    pytestCheckHook
+    pytest9_1CheckHook
     syrupy
   ];
 

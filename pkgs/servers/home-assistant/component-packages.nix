@@ -2,7 +2,7 @@
 # Do not edit!
 
 {
-  version = "2026.12.3";
+  version = "2026.12.4";
   components = {
     "3_day_blinds" =
       ps: with ps; [

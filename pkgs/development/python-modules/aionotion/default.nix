@@ -12,7 +12,7 @@
   pyjwt,
   pytest-aiohttp,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pytest-cov-stub,
   yarl,
 }:
@@ -59,7 +59,7 @@ buildPythonPackage rec {
     pytest-aiohttp
     pytest-asyncio
     pytest-cov-stub
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   disabledTestPaths = [ "examples" ];
