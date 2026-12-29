@@ -892,6 +892,7 @@ in
             cfg.logDir
             cfg.runtimeDir
           ];
+          RemainAfterExit = true;
         }
         // lib.optionalAttrs (cfg.secretFile != null) {
           LoadCredential = "env-secrets:${cfg.secretFile}";
