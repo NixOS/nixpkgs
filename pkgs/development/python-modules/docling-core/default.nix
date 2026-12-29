@@ -31,20 +31,19 @@
   jsondiff,
   opencv-python-headless,
   pytestCheckHook,
-  saxonche,
   universal-pathlib,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "docling-core";
-  version = "2.105.0";
+  version = "2.110.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "docling-project";
     repo = "docling-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1e98ahll1NI6tklVmglTtbKzEFNQNqkniG5NhlcQ3d8=";
+    hash = "sha256-xJntt8uAztNJ2c2y3xNe1QRENv7kVVqV9D74mFGot3Q=";
   };
 
   build-system = [
@@ -87,7 +86,6 @@ buildPythonPackage (finalAttrs: {
     # reference files are generated with it: https://github.com/docling-project/docling-core/pull/562
     opencv-python-headless
     pytestCheckHook
-    saxonche
     universal-pathlib
   ];
 
@@ -101,6 +99,11 @@ buildPythonPackage (finalAttrs: {
 
     # Requires unpackaged dclq
     "packages/dclq/tests/test_cli.py"
+  ];
+
+  disabledTests = [
+    # current pytest.approx() does not support nested data structures (list of tuples)
+    "test_instants_get_a_duration"
   ];
 
   # test_connect_time_validation_connects_to_validated_address binds a local socket
