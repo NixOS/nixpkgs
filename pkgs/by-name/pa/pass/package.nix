@@ -30,9 +30,6 @@
   wl-clipboard ? null,
   ydotool ? null,
   dmenu-wayland ? null,
-
-  # For backwards-compatibility
-  tombPluginSupport ? false,
 }:
 
 assert x11Support -> xclip != null;
@@ -64,8 +61,7 @@ let
           else
             extensionDerivation
         ) passExtensions
-      )
-      ++ lib.optional tombPluginSupport passExtensions.tomb;
+      );
     in
     buildEnv {
       name = "${pass.meta.mainProgram}-env";
