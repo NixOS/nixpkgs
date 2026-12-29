@@ -149,7 +149,7 @@
   withPolkit ? true,
   withPortabled ? true,
   withQrencode ? true,
-  withRemote ? true,
+  withRemote ? false,
   withReport ? true,
   withResolved ? true,
   # Enable Rust components (currently systemd-keyring-setup). Upstream does not
