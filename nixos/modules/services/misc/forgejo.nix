@@ -115,6 +115,10 @@ in
     (mkRemovedOptionModule [ "services" "forgejo" "ssh" "enable" ]
       "services.forgejo.ssh.enable has been migrated into freeform setting services.forgejo.settings.server.DISABLE_SSH. Keep in mind that the setting is inverted"
     )
+    (mkRemovedOptionModule [ "services" "forgejo" "dump" ] ''
+      services.forgejo.dump has been removed because the implementation is inefficient, flawed, and upstream is in the progress of removing it.
+      See https://wiki.nixos.org/wiki/Forgejo and https://forgejo.org/docs/latest/admin/setup/backup/ for more information and alternatives.
+    '')
   ];
 
   options = {
@@ -238,65 +242,6 @@ in
           type = types.bool;
           default = true;
           description = "Whether to create a local database automatically.";
-        };
-      };
-
-      dump = {
-        enable = mkEnableOption "periodic dumps via the [built-in {command}`dump` command](https://forgejo.org/docs/latest/admin/command-line/#dump)";
-
-        interval = mkOption {
-          type = types.str;
-          default = "04:31";
-          example = "hourly";
-          description = ''
-            Run a Forgejo dump at this interval. Runs by default at 04:31 every day.
-
-            The format is described in
-            {manpage}`systemd.time(7)`.
-          '';
-        };
-
-        backupDir = mkOption {
-          type = types.str;
-          default = "${cfg.stateDir}/dump";
-          defaultText = literalExpression ''"''${config.${opt.stateDir}}/dump"'';
-          description = "Path to the directory where the dump archives will be stored.";
-        };
-
-        type = mkOption {
-          type = types.enum [
-            "zip"
-            "tar"
-            "tar.sz"
-            "tar.gz"
-            "tar.xz"
-            "tar.bz2"
-            "tar.br"
-            "tar.lz4"
-            "tar.zst"
-          ];
-          default = "zip";
-          description = "Archive format used to store the dump file.";
-        };
-
-        file = mkOption {
-          type = types.nullOr types.str;
-          default = null;
-          description = "Filename to be used for the dump. If `null` a default name is chosen by forgejo.";
-          example = "forgejo-dump";
-        };
-
-        age = mkOption {
-          type = types.str;
-          default = "4w";
-          example = "5d";
-          description = ''
-            Age of backup used to decide what files to delete when cleaning.
-            If a file or directory is older than the current time minus the age field, it is deleted.
-
-            The format is described in
-            {manpage}`tmpfiles.d(5)`.
-          '';
         };
       };
 
@@ -598,8 +543,6 @@ in
     };
 
     systemd.tmpfiles.rules = [
-      "d '${cfg.dump.backupDir}' 0750 ${cfg.user} ${cfg.group} ${cfg.dump.age} -"
-      "z '${cfg.dump.backupDir}' 0750 ${cfg.user} ${cfg.group} - -"
       "d '${cfg.repositoryRoot}' 0750 ${cfg.user} ${cfg.group} - -"
       "z '${cfg.repositoryRoot}' 0750 ${cfg.user} ${cfg.group} - -"
       "d '${cfg.stateDir}' 0750 ${cfg.user} ${cfg.group} - -"
@@ -737,7 +680,6 @@ in
         # Access write directories
         ReadWritePaths = [
           cfg.customDir
-          cfg.dump.backupDir
           cfg.repositoryRoot
           cfg.stateDir
           cfg.lfs.contentDir
@@ -807,35 +749,6 @@ in
 
     users.groups = mkIf (cfg.group == "forgejo") {
       forgejo = { };
-    };
-
-    systemd.services.forgejo-dump = mkIf cfg.dump.enable {
-      description = "forgejo dump";
-      after = [ "forgejo.service" ];
-      path = [ cfg.package ];
-
-      environment = {
-        USER = cfg.user;
-        HOME = cfg.stateDir;
-        FORGEJO_WORK_DIR = cfg.stateDir;
-        FORGEJO_CUSTOM = cfg.customDir;
-      };
-
-      serviceConfig = {
-        Type = "oneshot";
-        User = cfg.user;
-        ExecStart =
-          "${exe} dump --type ${cfg.dump.type}"
-          + optionalString (cfg.dump.file != null) " --file ${cfg.dump.file}";
-        WorkingDirectory = cfg.dump.backupDir;
-      };
-    };
-
-    systemd.timers.forgejo-dump = mkIf cfg.dump.enable {
-      description = "Forgejo dump timer";
-      partOf = [ "forgejo-dump.service" ];
-      wantedBy = [ "timers.target" ];
-      timerConfig.OnCalendar = cfg.dump.interval;
     };
   };
 

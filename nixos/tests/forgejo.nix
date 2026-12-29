@@ -99,14 +99,6 @@ let
                 }
               );
             };
-            specialisation.dump = {
-              inheritParentConfig = true;
-              configuration.services.forgejo.dump = {
-                enable = true;
-                type = "tar.zst";
-                file = "dump.tar.zst";
-              };
-            };
           };
         client =
           { ... }:
@@ -132,9 +124,6 @@ let
         let
           inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
           serverSystem = nodes.server.system.build.toplevel;
-          dumpFile =
-            with nodes.server.specialisation.dump.configuration.services.forgejo.dump;
-            "${backupDir}/${file}";
           remoteUri = "forgejo@server:test/repo";
           remoteUriCheckoutAction = "forgejo@server:test/checkout";
 
@@ -286,12 +275,6 @@ let
 
               with server.nested("Waiting for the workflow run to be successful"):
                   retry(poll_workflow_action_status, 180)
-
-          with subtest("Testing backup service"):
-              server.succeed("${serverSystem}/specialisation/dump/bin/switch-to-configuration test")
-              server.systemctl("start forgejo-dump")
-              assert "Zstandard compressed data" in server.succeed("file ${dumpFile}")
-              server.copy_from_machine("${dumpFile}")
         '';
     };
 in
