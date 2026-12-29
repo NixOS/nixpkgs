@@ -245,10 +245,7 @@ in
             "~@privileged @resources"
           ];
           SystemCallErrorNumber = "EPERM";
-          SecureBits = [
-            "noroot"
-            "noroot-locked"
-          ];
+          SecureBits = "noroot noroot-locked";
           WorkingDirectory = "/var/cache/postfix-tlspol";
           UMask = "0077";
         };
