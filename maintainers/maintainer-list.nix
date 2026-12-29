@@ -6141,6 +6141,11 @@
       { fingerprint = "2C92 F4C9 475D E7B8 A843  80E9 A852 3AE1 22FE 6E85"; }
     ];
   };
+  CosmicLatte914 = {
+    github = "CosmicLatte914";
+    name = "CosmicLatte914";
+    githubId = 355100641;
+  };
   costrouc = {
     email = "chris.ostrouchov@gmail.com";
     github = "costrouc";
