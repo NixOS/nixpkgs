@@ -34,24 +34,30 @@ in
         };
       };
 
-      services.journald.upload = {
-        enable = true;
-        settings = {
-          Upload.URL = "http://localhost:9429/insert/journald";
-        };
-      };
-      environment.systemPackages = [ pkgs.curl ];
+      services.alloy.enable = true;
+      environment.etc."alloy/config.alloy".text = /* hcl */ ''
+        loki.source.journal "default" {
+          forward_to = [loki.write.endpoint.receiver]
+        }
 
+        loki.write "endpoint" {
+          endpoint {
+            url = "http://localhost:9429/insert/loki/api/v1/push"
+          }
+        }
+      '';
+
+      environment.systemPackages = [ pkgs.curl ];
     };
 
   testScript = ''
     server.wait_for_unit("victorialogs.service")
     server.wait_for_open_port(9428)
 
-    client.wait_for_unit("vlagent")
+    client.wait_for_unit("vlagent.service")
     client.wait_for_open_port(9429)
 
-    client.wait_for_unit("systemd-journal-upload")
+    client.wait_for_unit("alloy.service")
 
     client.succeed("echo 'meow' | systemd-cat -p info")
 
