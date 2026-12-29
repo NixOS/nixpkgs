@@ -78,6 +78,12 @@ buildPythonPackage (finalAttrs: {
     # update
     rm -rf src/H5Z-ZFP
     cp --recursive --no-preserve=mode ${h5z-zfp.src} src/H5Z-ZFP
+
+    # TODO remove once https://github.com/silx-kit/hdf5plugin/pull/414 is avaiable in next release
+    substituteInPlace src/hdf5plugin/test.py \
+      --replace-fail \
+        'elif filter_name in ("sz", "zfp"):' \
+        'elif filter_name in ("sperr", "sz", "zfp"):'
   '';
 
   # opt-in to use use system libs instead
