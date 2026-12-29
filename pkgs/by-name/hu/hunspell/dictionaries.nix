@@ -592,6 +592,24 @@ let
       dictFileName = "es_VE";
     };
 
+    # CATALAN
+
+    ca_ES = ca-es;
+    ca-es = mkDictFromLibreOffice {
+      shortName = "ca-es";
+      dictFileName = "ca_ES";
+      srcFileName = "ca";
+      sourceRoot = "ca/dictionaries";
+      readmeFile = "ca/README_ca.txt";
+      shortDescription = "Catalan (Spain)";
+      license =
+        with lib.licenses;
+        OR [
+          gpl2Plus
+          lgpl21Plus
+        ];
+    };
+
     # FRENCH
 
     fr-any = mkDictFromDicollecte {
