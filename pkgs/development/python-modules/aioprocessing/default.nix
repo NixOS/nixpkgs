@@ -17,6 +17,8 @@ buildPythonPackage rec {
 
   nativeBuildInputs = [ flit-core ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   # Tests aren't included in pypi package
   doCheck = false;
 
