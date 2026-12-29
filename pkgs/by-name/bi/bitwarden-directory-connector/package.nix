@@ -176,7 +176,7 @@ buildNpmPackage (finalAttrs: {
   };
 
   meta = {
-    description = "LDAP connector for Bitwarden";
+    description = "Sync users and groups from LDAP, Entra ID, and other directories to Bitwarden";
     homepage = "https://github.com/bitwarden/directory-connector";
     changelog = "https://github.com/bitwarden/directory-connector/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl3Only;
