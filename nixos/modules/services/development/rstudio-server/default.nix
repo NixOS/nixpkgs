@@ -8,13 +8,13 @@ let
 
   cfg = config.services.rstudio-server;
 
-  rserver-conf = builtins.toFile "rserver.conf" ''
+  rserver-conf = pkgs.writeText "rserver.conf" ''
     server-working-dir=${cfg.serverWorkingDir}
     www-address=${cfg.listenAddr}
     ${cfg.rserverExtraConfig}
   '';
 
-  rsession-conf = builtins.toFile "rsession.conf" ''
+  rsession-conf = pkgs.writeText "rsession.conf" ''
     ${cfg.rsessionExtraConfig}
   '';
 
