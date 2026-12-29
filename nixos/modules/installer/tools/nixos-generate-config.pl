@@ -352,10 +352,31 @@ sub findStableDevPath {
 
 push @attrs, "services.xserver.videoDrivers = [ \"$videoDriver\" ];" if $videoDriver;
 
+# If the given device is an open LUKS device, return the
+# boot.initrd.luks.devices entry for it.
+sub luksDeviceEntry {
+    my ($device) = @_;
+
+    my $deviceName = basename(abs_path($device));
+    my $dmUuid = read_file("/sys/class/block/$deviceName/dm/uuid",  err_mode => 'quiet');
+    return "" unless $dmUuid =~ /^CRYPT-LUKS/;
+
+    my @slaves = glob("/sys/class/block/$deviceName/slaves/*");
+    return "" unless scalar @slaves == 1;
+
+    my $slave = "/dev/" . basename($slaves[0]);
+    return "" unless -e $slave;
+
+    my $dmName = read_file("/sys/class/block/$deviceName/dm/name");
+    chomp $dmName;
+    return "  boot.initrd.luks.devices.\"$dmName\".device = \"${\(findStableDevPath $slave)}\";\n\n";
+}
+
 # Generate the swapDevices option from the currently activated swap
 # devices.
 my @swaps = read_file("/proc/swaps", err_mode => 'carp');
 my @swapDevices;
+my $swapLuksDevices = "";
 if (@swaps) {
     shift @swaps;
     foreach my $swap (@swaps) {
@@ -369,6 +390,7 @@ if (@swaps) {
             # ignore them here
             next if ($swapFilename =~ /^\/dev\/zram/);
             push @swapDevices, "{ device = \"$dev\"; }";
+            $swapLuksDevices .= luksDeviceEntry $swapFilename;
         } elsif ($swapType =~ "file") {
             # swap *files* are more likely specified in configuration.nix, so
             # ignore them here.
@@ -541,24 +563,12 @@ EOF
     # If this filesystem is on a LUKS device, then add a
     # boot.initrd.luks.devices entry.
     if (-e $device) {
-        my $deviceName = basename(abs_path($device));
-        my $dmUuid = read_file("/sys/class/block/$deviceName/dm/uuid",  err_mode => 'quiet');
-        if ($dmUuid =~ /^CRYPT-LUKS/)
-        {
-            my @slaves = glob("/sys/class/block/$deviceName/slaves/*");
-            if (scalar @slaves == 1) {
-                my $slave = "/dev/" . basename($slaves[0]);
-                if (-e $slave) {
-                    my $dmName = read_file("/sys/class/block/$deviceName/dm/name");
-                    chomp $dmName;
-                    # Ensure to add an entry only once
-                    my $luksDevice = "  boot.initrd.luks.devices.\"$dmName\".device";
-                    if ($fileSystems !~ /^\Q$luksDevice\E/m) {
-                        $fileSystems .= "$luksDevice = \"${\(findStableDevPath $slave)}\";\n\n";
-                    }
-                }
-            }
+        my $luksDevice = luksDeviceEntry $device;
+        # Ensure to add an entry only once
+        if ($fileSystems !~ /^\Q$luksDevice\E/m) {
+            $fileSystems .= $luksDevice;
         }
+        my $deviceName = basename(abs_path($device));
         if (-e "/sys/class/block/$deviceName/md/uuid") {
             $useSwraid = 1;
         }
@@ -607,7 +617,7 @@ my $modulePackages = toNixList(uniq @modulePackages);
 
 my $fsAndSwap = "";
 if (!$noFilesystems) {
-    $fsAndSwap = "\n$fileSystems  ";
+    $fsAndSwap = "\n$fileSystems$swapLuksDevices  ";
     $fsAndSwap .= "swapDevices =" . multiLineList("    ", @swapDevices) . ";\n";
 }
 
