@@ -90,6 +90,6 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [ veprbl ];
     # dask-awkward is incompatible with recent dask versions.
     # See https://github.com/dask-contrib/dask-awkward/pull/582 for context.
-    broken = lib.versionAtLeast dask.version "2025.4.0";
+    # broken = lib.versionAtLeast dask.version "2025.4.0";
   };
 })
