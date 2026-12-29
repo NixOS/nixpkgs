@@ -5,7 +5,7 @@
   flit-core_3,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "loca";
   version = "2.0.1";
   pyproject = true;
@@ -13,11 +13,11 @@ buildPythonPackage rec {
   src = fetchFromSourcehut {
     owner = "~cnx";
     repo = "loca";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-D/FkukYDAqwwa412lFKVoDb9f+BO/yzDtwE1PniN0tA=";
   };
 
-  nativeBuildInputs = [ flit-core_3 ];
+  build-system = [ flit-core_3 ];
 
   doCheck = false; # all checks are static analyses
   pythonImportsCheck = [ "loca" ];
@@ -28,4 +28,4 @@ buildPythonPackage rec {
     license = lib.licenses.lgpl3Plus;
     maintainers = [ lib.maintainers.McSinyx ];
   };
-}
+})
