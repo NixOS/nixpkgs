@@ -6,22 +6,25 @@
   mashumaro,
   orjson,
   poetry-core,
+  pyprojectVersionPatchHook,
   yarl,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aiostreammagic";
-  version = "2.13.2";
+  version = "2.14.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "noahhusby";
     repo = "aiostreammagic";
     tag = finalAttrs.version;
-    hash = "sha256-9HDQdzPq2YyVZ0GHmtJcK5ppk3OPNevYtlPK26hJ0TI=";
+    hash = "sha256-V9ddugpRa0PGoB8EOZ9tDqH5SKzqDt4SN3bDHJl3vRY=";
   };
 
   build-system = [ poetry-core ];
+
+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
 
   dependencies = [
     aiohttp
