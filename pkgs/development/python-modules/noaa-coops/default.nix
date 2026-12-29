@@ -10,13 +10,13 @@
 
 buildPythonPackage rec {
   pname = "noaa-coops";
-  version = "1.0.0";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "noaa_coops";
     inherit version;
-    hash = "sha256-VF7mYnaZ2Qnk0DX64U9c2PQ1mMzWMk6IhA1qoYEAP94=";
+    hash = "sha256-dSMElM28kw+o/h0IsfGfu/OXYFtdpUROyx282uqxzLU=";
   };
 
   build-system = [ hatchling ];
