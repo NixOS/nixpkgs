@@ -556,19 +556,17 @@ in
         ];
       };
 
-      systemd.network.networks = mkIf config.networking.useNetworkd (
-        toClientAttrs (
-          client:
-          nameValuePair "50-netbird-${client.interface}" {
-            matchConfig = {
-              Name = client.interface;
-            };
-            linkConfig = {
-              Unmanaged = true;
-              ActivationPolicy = "manual";
-            };
-          }
-        )
+      systemd.network.networks = toClientAttrs (
+        client:
+        nameValuePair "50-netbird-${client.interface}" {
+          matchConfig = {
+            Name = client.interface;
+          };
+          linkConfig = {
+            Unmanaged = true;
+            ActivationPolicy = "manual";
+          };
+        }
       );
 
       # Prevent networkd from clearing NetBird's routes and routing policy rules, as `netbird service install` does.
