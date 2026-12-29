@@ -5,7 +5,7 @@
   fetchurl,
   autoPatchelfHook,
   makeWrapper,
-  nodejs-slim,
+  nodejs-slim_24,
   writeShellScript,
   curl,
   common-updater-scripts,
@@ -50,7 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
 
     mkdir -p $out/lib/codegraph
     cp -r lib $out/lib/codegraph/lib
-    ln -s ${lib.getExe nodejs-slim} $out/lib/codegraph/node
+    # codegraph refuses to start on Node.js 25 and later
+    ln -s ${lib.getExe nodejs-slim_24} $out/lib/codegraph/node
 
     install -Dm 755 bin/codegraph $out/lib/codegraph/bin/codegraph
 
