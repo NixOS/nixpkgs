@@ -85,23 +85,35 @@ in
           rootPath = ldapSuffix;
           username = ldapUser;
         };
-        sync = {
-          users = true;
-          groups = true;
-          memberAttribute = "member";
-          revisionDateAttribute = "modifyTimestamp"; # Simulate AD
-        };
-        secrets = {
-          ldap = "${pkgs.writeText "ldap-password" ldapPassword}";
-          bitwarden = {
-            client_path_id = "/run/bwdc-client-id";
-            client_path_secret = "/run/bwdc-client-secret";
+        secrets.ldap = "${pkgs.writeText "ldap-password" ldapPassword}";
+        organizations = {
+          peanuts = {
+            sync = {
+              users = true;
+              groups = true;
+              memberAttribute = "member";
+              revisionDateAttribute = "modifyTimestamp"; # Simulate AD
+            };
+            secrets = {
+              client_path_id = "/run/peanuts-id";
+              client_path_secret = "/run/peanuts-secret";
+            };
+          };
+          doghouse = {
+            sync = {
+              users = true;
+              userFilter = "(cn=snoopy)";
+            };
+            secrets = {
+              client_path_id = "/run/doghouse-id";
+              client_path_secret = "/run/doghouse-secret";
+            };
           };
         };
       };
 
       specialisation.filtered.configuration = {
-        services.bitwarden-directory-connector-cli.sync.userFilter = "(cn=snoopy)";
+        services.bitwarden-directory-connector-cli.organizations.peanuts.sync.userFilter = "(cn=snoopy)";
       };
 
       networking.firewall.allowedTCPPorts = [
@@ -133,7 +145,7 @@ in
       settings = pkgs.writeText "settings.json" (
         builtins.toJSON {
           directoryLdap = builtins.fromJSON cfg.ldap.finalJSON;
-          sync = builtins.fromJSON cfg.sync.finalJSON;
+          sync = builtins.fromJSON cfg.organizations.peanuts.sync.finalJSON;
         }
       );
     in
@@ -152,8 +164,8 @@ in
           return json.loads(server.succeed(shlex.join(command)))
 
 
-      def sync() -> str:
-          unit = "bitwarden-directory-connector-cli.service"
+      def sync(name: str) -> str:
+          unit = f"bitwarden-directory-connector-cli-{name}.service"
           server.succeed(f"systemctl start {unit}", "journalctl --sync")
           return server.succeed(f"journalctl --invocation=0 -u {unit}")
 
@@ -198,45 +210,58 @@ in
           "-d", "deviceName=test",
       )["access_token"]
 
+
       # Create an organization and an API key for the connector to log in with
-      organization = request(
-          "/api/organizations",
-          data={
-              "name": "Example",
-              "billingEmail": owner,
-              "collectionName": "collection",
-              "key": "key",
-              "planType": 0,
-          },
-          token=token,
-      )["id"]
-      secret = request(
-          f"/api/organizations/{organization}/api-key",
-          data={"masterPasswordHash": "hash"},
-          token=token,
-      )["apiKey"]
-      server.succeed(
-          f"echo organization.{organization} > /run/bwdc-client-id",
-          f"echo {secret} > /run/bwdc-client-secret",
-      )
+      def create_organization(name: str) -> tuple[str, str]:
+          organization = request(
+              "/api/organizations",
+              data={
+                  "name": name,
+                  "billingEmail": owner,
+                  "collectionName": "collection",
+                  "key": "key",
+                  "planType": 0,
+              },
+              token=token,
+          )["id"]
+          secret = request(
+              f"/api/organizations/{organization}/api-key",
+              data={"masterPasswordHash": "hash"},
+              token=token,
+          )["apiKey"]
+          server.succeed(
+              f"echo organization.{organization} > /run/{name}-id",
+              f"echo {secret} > /run/{name}-secret",
+          )
+          return organization, secret
 
-      with subtest("Sync users and groups from OpenLDAP to Vaultwarden"):
-          sync()
 
+      def members(organization: str) -> dict[str, list[str]]:
           group_names = {
               group["id"]: group["name"]
               for group in request(f"/api/organizations/{organization}/groups", token=token)["data"]
           }
-          members = {
+          return {
               member["email"]: [group_names[group_id] for group_id in member["groups"]]
               for member in request(
                   f"/api/organizations/{organization}/users?includeGroups=true", token=token
               )["data"]
           }
+
+
+      peanuts, secret = create_organization("peanuts")
+      doghouse, _ = create_organization("doghouse")
+
+      with subtest("Sync users and groups from OpenLDAP to Vaultwarden"):
+          sync("peanuts")
           t.assertEqual(
-              members,
+              members(peanuts),
               {owner: [], "snoopy@example.org": ["beagles"], "woodstock@example.org": []},
           )
+
+      with subtest("Sync organizations separately"):
+          sync("doghouse")
+          t.assertEqual(members(doghouse), {owner: [], "snoopy@example.org": []})
 
       with subtest("Sync as a user with secrets in the keyring"):
           client.wait_until_tty_matches("1", "login: ")
@@ -251,7 +276,7 @@ in
               return client.succeed(f"su - charlie -c {shlex.quote(command)}")
 
           connector("config", "server", "${vaultwardenUrl}")
-          connector("login", f"organization.{organization}", secret)
+          connector("login", f"organization.{peanuts}", secret)
 
           data_file = shlex.quote(connector("data-file").strip())
           client.succeed(
@@ -268,12 +293,12 @@ in
 
       # Catch upstream changes to the config schema used in the module
       with subtest("Keep state between runs"):
-          t.assertIn("Synced 0 group(s) and 0 user(s).", sync())
+          t.assertIn("Synced 0 group(s) and 0 user(s).", sync("peanuts"))
 
       with subtest("Sync unchanged users that match a new filter"):
           server.succeed("/run/current-system/specialisation/filtered/bin/switch-to-configuration test")
-          t.assertIn("Synced 1 group(s) and 1 user(s).", sync())
+          t.assertIn("Synced 1 group(s) and 1 user(s).", sync("peanuts"))
           server.succeed("/run/booted-system/bin/switch-to-configuration test")
-          t.assertIn("Synced 1 group(s) and 2 user(s).", sync())
+          t.assertIn("Synced 1 group(s) and 2 user(s).", sync("peanuts"))
     '';
 }
