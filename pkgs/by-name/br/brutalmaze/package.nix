@@ -65,6 +65,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     mainProgram = "brutalmaze";
     homepage = "https://brutalmaze.readthedocs.io";
     license = lib.licenses.agpl3Plus;
-    maintainers = [ lib.maintainers.McSinyx ];
+    maintainers = with lib.maintainers; [
+      iedame
+      McSinyx
+    ];
   };
 })
