@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xdg-desktop-portal-pantheon";
-  version = "8.3.0";
+  version = "9.0.0";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "portals";
     tag = finalAttrs.version;
-    hash = "sha256-V6Y2pFZ6fFU4NAqj8xEP7tw9MhjWycjMx/6rLTPQGbk=";
+    hash = "sha256-LtAFZXLFn+x7Myj5G2uBqQL7MO9BCKaTM8Ni0XKz79g=";
   };
 
   nativeBuildInputs = [
