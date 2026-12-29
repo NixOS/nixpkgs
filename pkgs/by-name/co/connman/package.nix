@@ -191,7 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Daemon for managing internet connections";
     homepage = "https://git.kernel.org/pub/scm/network/connman/connman.git/about/";
     license = lib.licenses.gpl2Only;
-    mainProgram = "connmanctl";
+    mainProgram = if enableClient then "connmanctl" else "connmand";
     maintainers = [ ];
     platforms = lib.platforms.linux;
   };
