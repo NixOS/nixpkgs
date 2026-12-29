@@ -17,13 +17,13 @@
 }:
 
 let
-  version = "2.9.2";
+  version = "2.9.3";
 
   src = fetchFromGitLab {
     owner = "portmod";
     repo = "Portmod";
     tag = "v${version}";
-    hash = "sha256-/cO+NrGJwHj0S6Ubo8uXaIx/Qw+6V71mhLPLYIcscZI=";
+    hash = "sha256-H5Y+oSGiPFLOUORVsI6xW7P4REA6oGYKNqxBp5BLgGQ=";
   };
 
   portmod-rust = rustPlatform.buildRustPackage {
