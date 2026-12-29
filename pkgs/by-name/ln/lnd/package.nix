@@ -1,5 +1,5 @@
 {
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   lib,
   tags ? [
@@ -21,18 +21,19 @@
   ],
 }:
 
-buildGoModule (finalAttrs: {
+# LND requires Go 1.27.5; the default builder on release-26.05 uses Go 1.26.
+buildGo127Module (finalAttrs: {
   pname = "lnd";
-  version = "0.20.8-beta";
+  version = "0.22.0-beta";
 
   src = fetchFromGitHub {
     owner = "lightningnetwork";
     repo = "lnd";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-UUnJ4Z6Pb0PrO0ZFNcRhJllZiS1jpIXgB5Hsxge5drs=";
+    hash = "sha256-I3NXlnjxgozpyczg9eQq8YtwujL0eNlQ9KPBdKs3DxI=";
   };
 
-  vendorHash = "sha256-yCAOi4ne9ws/v8DVwgyL+hYEozE4vc8VvYtBU6rY5W8=";
+  vendorHash = "sha256-Mo4zI5q0yzo0GxTxUCDUqivDZ0YWTB0Y7IpjuoQ+Urc=";
 
   subPackages = [
     "cmd/lncli"
