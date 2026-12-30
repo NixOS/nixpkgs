@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioamazondevices";
-  version = "18.3.1";
+  version = "18.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chemelli74";
     repo = "aioamazondevices";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-U/OGo9j8Y6G6RxaUlyzQ/nJviPydGzblhg7siOumfUY=";
+    hash = "sha256-WRKTb+xuPKNdjjxgCLxBX5l8BfKxWhPN0eNWUWLtTao=";
   };
 
   postPatch = ''
