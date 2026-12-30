@@ -1890,7 +1890,7 @@ in
   systemd-oomd = runTest ./systemd-oomd.nix;
   systemd-portabled = runTest ./systemd-portabled.nix;
   systemd-pstore = runTest ./systemd-pstore.nix;
-  systemd-repart = handleTest ./systemd-repart.nix { };
+  systemd-repart = import ./systemd-repart.nix { inherit runTest; };
   systemd-resolved = runTest ./systemd-resolved.nix;
   systemd-shutdown = runTest ./systemd-shutdown.nix;
   systemd-ssh-proxy = runTest ./systemd-ssh-proxy.nix;
