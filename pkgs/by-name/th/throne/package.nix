@@ -138,12 +138,12 @@ stdenv.mkDerivation (finalAttrs: {
       fi
     '';
 
-    # ldflags and tags are taken from script/build_go.sh
+    # ldflags and tags are taken from script/go_core.sh and script/build_go.sh
     ldflags = [
       "-w"
       "-s"
       "-X"
-      "internal/godebug.defaultGODEBUG=multipathtcp=0"
+      "runtime.godebugDefault=multipathtcp=0,tlsdemote256ecc=0,x509sslcertoverrideplatform=0"
       "-checklinkname=0"
     ];
 
@@ -156,6 +156,9 @@ stdenv.mkDerivation (finalAttrs: {
       "with_tailscale"
       "with_openvpn"
       "with_openconnect"
+      "with_ikev2"
+      "with_sstp"
+      "with_netbird"
       "badlinkname"
       "tfogo_checklinkname0"
       "with_naive_outbound"
