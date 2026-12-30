@@ -23,6 +23,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
+  patches = [
+    # Fix an out-of-bounds read in OcTree::tobytes() that crashes on Darwin.
+    # https://github.com/coal-library/coal/issues/835
+    ./fix-octree-tobytes.patch
+  ];
 
   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
 
