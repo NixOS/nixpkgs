@@ -14,6 +14,8 @@ buildGoModule (finalAttrs: {
   pname = "cozypkg";
   version = "1.8.1";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "cozystack";
     repo = "cozystack";
