@@ -63,8 +63,10 @@ buildPythonPackage (finalAttrs: {
   ];
 
   postPatch = ''
-    # remove needless reference to full Python path stored in built wheel
+    # remove needless reference to build deps & full Python path stored
+    # in built wheel
     substituteInPlace numpy/meson.build \
+      --replace-fail "dep.get_variable('pcfiledir', default_value: 'unknown')" "'unknown'" \
       --replace-fail 'py.full_path()' "'python'"
 
     # Test_POWER_Features::test_features - FileNotFoundError: [Errno 2] No such file or directory: '/bin/true'
