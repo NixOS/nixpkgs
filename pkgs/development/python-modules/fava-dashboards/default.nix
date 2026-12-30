@@ -12,14 +12,14 @@
 }:
 buildPythonPackage rec {
   pname = "fava-dashboards";
-  version = "2.1.0";
+  version = "2.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "andreasgerstmayr";
     repo = "fava-dashboards";
     tag = "v${version}";
-    hash = "sha256-rzJ1pXRu0fuJx9JJVgarGvgobqeE6vKaPgUnp6H5DLI=";
+    hash = "sha256-dqaIggI7j0hnrCKBFIV57JrPiM0WHOWSGpDyZ5R2Sho=";
   };
 
   build-system = [
