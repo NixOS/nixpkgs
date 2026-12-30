@@ -38,21 +38,20 @@ buildDunePackage (finalAttrs: {
   ];
 
   buildInputs = [
-    arg-complete
     camlidl
     mpfr
+    qcheck-core
   ];
 
   propagatedBuildInputs = [
     apron
+    arg-complete
     flint
     libclang
     pplite
     yojson
     zarith
   ];
-
-  checkInputs = [ qcheck-core ];
 
   postPatch = ''
     patchShebangs bin
