@@ -30,6 +30,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = config.fonts.fontconfig.enable;
+        message = "FlareSolverr requires fonts.fontconfig.enable to be true.";
+      }
+    ];
+
     systemd.services.flaresolverr = {
       description = "FlareSolverr";
       after = [ "network.target" ];
