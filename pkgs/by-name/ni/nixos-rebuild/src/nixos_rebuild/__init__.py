@@ -257,7 +257,7 @@ def parse_args(
         print(f"{parser.prog}: warning: {msg}", file=sys.stderr)
 
     # verbose affects both nix commands and this script, debug only this script
-    if args.v or args.debug:
+    if args.v > 1 or args.debug:
         logger.setLevel(logging.DEBUG)
 
     if args.action == Action.DRY_RUN.value:
