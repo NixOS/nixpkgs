@@ -1929,6 +1929,7 @@ in
   test-containers-bittorrent = runTest ./test-containers-bittorrent.nix;
   thanos = runTest ./thanos.nix;
   thelounge = runTest ./thelounge.nix;
+  thunderbird = runTest ./thunderbird.nix;
   tiddlywiki = runTest ./tiddlywiki.nix;
   tigervnc = handleTest ./tigervnc.nix { };
   tika = runTest ./tika.nix;
@@ -2096,6 +2097,7 @@ in
   xinetd = runTest ./xinetd.nix;
   xmonad = runTest ./xmonad.nix;
   xmonad-xdg-autostart = runTest ./xmonad-xdg-autostart.nix;
+  xone = runTest ./xone.nix;
   xpadneo = runTest ./xpadneo.nix;
   xpra = runTest ./xpra.nix;
   xray = import ./xray.nix { inherit runTest; };

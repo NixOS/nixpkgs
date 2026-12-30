@@ -1,20 +1,29 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
-  cvxopt,
   fetchFromGitHub,
   fetchpatch,
+
+  # build-system
+  setuptools,
+  setuptools-scm,
+
+  # dependencies
   matplotlib,
   numpy,
+  scipy,
+
+  # optional-dependencies
+  cvxopt,
+
+  # tests
   numpydoc,
   pytest-timeout,
   pytestCheckHook,
-  scipy,
-  setuptools-scm,
-  setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "control";
   version = "0.10.2";
   pyproject = true;
@@ -22,7 +31,7 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "python-control";
     repo = "python-control";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-E9RZDUK01hzjutq83XdLr3d97NwjmQzt65hqVg2TBGE=";
   };
 
@@ -45,9 +54,9 @@ buildPythonPackage rec {
   ];
 
   dependencies = [
+    matplotlib
     numpy
     scipy
-    matplotlib
   ];
 
   optional-dependencies = {
@@ -61,7 +70,12 @@ buildPythonPackage rec {
     pytest-timeout
     pytestCheckHook
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+
+  # Use a headless matplotlib backend on Darwin
+  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    export MPLBACKEND=agg
+  '';
 
   pythonImportsCheck = [ "control" ];
 
@@ -72,9 +86,9 @@ buildPythonPackage rec {
 
   meta = {
     description = "Python Control Systems Library";
-    changelog = "https://github.com/python-control/python-control/releases/tag/${src.tag}";
+    changelog = "https://github.com/python-control/python-control/releases/tag/${finalAttrs.src.tag}";
     homepage = "https://github.com/python-control/python-control";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ Peter3579 ];
   };
-}
+})

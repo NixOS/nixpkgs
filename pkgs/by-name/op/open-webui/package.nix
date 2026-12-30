@@ -199,7 +199,7 @@ python3Packages'.buildPythonApplication (finalAttrs: {
     ++ sqlalchemy.optional-dependencies.asyncio
     ++ starsessions.optional-dependencies.redis;
 
-  optional-dependencies = with python3Packages; {
+  optional-dependencies = with python3Packages'; {
     postgres = [
       pgvector
       psycopg2-binary

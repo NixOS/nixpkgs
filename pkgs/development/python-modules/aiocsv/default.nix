@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiocsv";
-  version = "1.4.2";
+  version = "1.4.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MKuranowski";
     repo = "aiocsv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WSEVmrMSc0QD4BkEtGblxCPV7SZRk31UcSoM+XAl1DM=";
+    hash = "sha256-J9422cC0HW4yMlWR4CgonKb5vuWSTNRyXYGk5pxw+BU=";
   };
 
   build-system = [
