@@ -34,7 +34,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "photocraft";
-  version = "0.24.6";
+  version = "0.25.0";
 
   __structuredAttrs = true;
 
@@ -42,10 +42,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "storytold";
     repo = "photocraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-x9Y8LQIQuoEZyIYXjTjbaD26ZWOEqJMDS4jhPA1+wto=";
+    hash = "sha256-HL5nUGanOZSMCJWLvX0vio0rgvwS48ljYu1NSkTD/Xg=";
   };
 
-  cargoHash = "sha256-fsbGGMrBPgFK6iyuF+yccnrzfPFdP7ETSbJn/Ot0BZI=";
+  cargoHash = "sha256-Egjz7yC5KFdGTgNi8PJIfumEj8ygoa8U/sG6Y1k27gQ=";
 
   cargoBuildFlags = [
     "--package=photocraft"
@@ -123,6 +123,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         ofl
         isc
         cc-by-30
+        cc-by-sa-40
         cc0
         bsd3
         # scowl
