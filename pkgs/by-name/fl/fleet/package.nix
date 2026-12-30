@@ -2,6 +2,7 @@
   lib,
   fetchFromGitHub,
   stdenvNoCC,
+  yarn,
   yarnConfigHook,
   yarnBuildHook,
   nodejs_24,
@@ -29,7 +30,11 @@ let
     strictDeps = true;
 
     nativeBuildInputs = [
-      yarnConfigHook
+      (yarnConfigHook.override {
+        yarn = yarn.override {
+          nodejs = nodejs_24;
+        };
+      })
       yarnBuildHook
       nodejs_24
     ];
