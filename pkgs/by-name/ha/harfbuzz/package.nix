@@ -51,6 +51,16 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     ./disable-check-symbols-test.patch
     ./fix-disabled-vector-tests.patch
+  ]
+  ++ lib.optionals withCoreText [
+    # This test relies on the assumption that CoreText is unable to handle
+    # specifically crafted font offsets, tested through a font called HarfBust.
+    # Handling of these in CoreText has been fixed in macOS 27.2,
+    # so the test result depends on the macOS version the tests are run on.
+    #
+    # Upstream issue: https://github.com/harfbuzz/harfbuzz/issues/7102
+    # More information about HarfBust on https://behdad.github.io/harfbust/
+    ./harfbust-skip-coretext.patch
   ];
 
   postPatch = ''
