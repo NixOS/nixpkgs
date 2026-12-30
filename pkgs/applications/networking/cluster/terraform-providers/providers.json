@@ -1237,13 +1237,13 @@
     "vendorHash": "sha256-skswuFKhN4FFpIunbom9rM/FVRJVOFb1WwHeAIaEjn8="
   },
   "spacelift-io_spacelift": {
-    "hash": "sha256-39ZMnPZvjASvTevqcELqiRqSVY4K9tIPDnxW1xlpajk=",
+    "hash": "sha256-MkAA2WebofKesJIto2B/yojYor9+pPRSRVwqh3HbOqs=",
     "homepage": "https://registry.terraform.io/providers/spacelift-io/spacelift",
     "owner": "spacelift-io",
     "repo": "terraform-provider-spacelift",
-    "rev": "v1.62.0",
+    "rev": "v1.63.0",
     "spdx": "MIT",
-    "vendorHash": "sha256-++uwTmDixfseDF6dvfMQOdiavCcty1pqnj4qbMzEDlk="
+    "vendorHash": "sha256-kuSnxq882mUKoO72eoqyzQgJT4ifk90eELOIieLWMgg="
   },
   "splunk-terraform_signalfx": {
     "hash": "sha256-lfiUVfmC5LrQG1Fu7lyZbjcrsqXXbsZc5vuZkIyBNHg=",
