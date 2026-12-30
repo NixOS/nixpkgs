@@ -25,6 +25,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-KZvFVrPa0VV6b6HDrRBIXVg6L7upFvAx3kOIZrwKHNg=";
 
+  __structuredAttrs = true;
+
   cargoPatches = [
     # Add a Cargo feature for the OpenSSL backend
     # https://gitlab.com/sequoia-pgp/sequoia-wot/-/merge_requests/158
