@@ -12,13 +12,13 @@
 
 mkNginxPlugin (finalAttrs: {
   pname = "vod";
-  version = "1.11.4";
+  version = "1.11.5";
 
   src = fetchFromGitHub {
     owner = "dio-az";
     repo = "nginx-vod-module";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iUTWXUFcg6P1hAIU4PjFKCZMteidiRquZ7vwXCYWs/w=";
+    hash = "sha256-gRk9i8GLQQ6bjzwjgFNkjZtOC1cUJmFR1tnEl37Zf5I=";
   };
 
   postPatch = ''
