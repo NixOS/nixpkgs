@@ -4,7 +4,6 @@
   fetchFromGitHub,
   autoreconfHook,
   pkg-config,
-  libtool,
   apacheHttpd,
   cjose,
   curl,
@@ -17,7 +16,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mod_auth_openidc";
-  version = "2.4.20.5";
+  version = "2.4.20.6";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -26,13 +25,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "OpenIDC";
     repo = "mod_auth_openidc";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-7OABctSDC3ex7t3m5inMARPZ3TDvYI4Qei3CHQnYez0=";
+    hash = "sha256-q4wbk1KPvUHbtDn3Cj7bfVn9x3AFqb+QUWuFDEt1MtU=";
   };
 
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
-    libtool
   ];
   buildInputs = [
     apacheHttpd
@@ -58,6 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "OpenID Connect authentication module for Apache HTTP Server";
     homepage = "https://github.com/OpenIDC/mod_auth_openidc";
+    maintainers = with lib.maintainers; [ abanksss ];
     license = lib.licenses.asl20;
     platforms = lib.platforms.linux;
   };
