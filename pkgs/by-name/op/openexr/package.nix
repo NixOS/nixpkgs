@@ -38,8 +38,13 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/AcademySoftwareFoundation/openexr/issues/1556
     lib.optional stdenv.hostPlatform.isMusl ./disable-iex-test.patch;
 
+  # ensure that the build system doesn't silently fall back to vendored
+  # dependencies, as it is wont to do.
+  #
   # tests are determined to use /var/tmp on unix
   postPatch = ''
+    rm -r external
+
     cat <(find . -name tmpDir.h) <(echo src/test/OpenEXRCoreTest/main.cpp) | while read -r f ; do
       substituteInPlace $f --replace-fail '/var/tmp' "$TMPDIR"
     done
