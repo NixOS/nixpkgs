@@ -35,13 +35,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "logseq";
-  version = "2.0.2";
+  version = "2.0.4";
 
   src = fetchFromGitHub {
     owner = "logseq";
     repo = "logseq";
     tag = finalAttrs.version;
-    hash = "sha256-rsVjF5LywZoQda9w6mobfnOdbZWo56inz/27jNzUTmo=";
+    hash = "sha256-qJl07kcxQJbfoIhnj6zIPhdZlQXD4WJxKMf/KMy7zU0=";
   };
 
   patches = [
@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) src patches;
     inherit pnpm;
     fetcherVersion = 3;
-    hash = "sha256-xdEEk5N/G0wGHBYvFLe8N2EL66DYUpVpCSHkvvbsIuE=";
+    hash = "sha256-6V2jTXdDaEYUyktYlQGKh9swWhsAOFXoKDXTJcEOx8g=";
   };
 
   cliPnpmDeps = fetchPnpmDeps {
@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
     postPatch = "cd resources";
     pnpmInstallFlags = [ "--ignore-workspace" ];
     fetcherVersion = 3;
-    hash = "sha256-qSpEC2gTLn785MbJIfqJhtVjN4PObhbk9UxGJDw1wjs=";
+    hash = "sha256-xEw5h59L9C4ShriTGZ0tsOCaYPktrXNgUMAITrvpNvg=";
   };
 
   clojureHome = stdenv.mkDerivation {
@@ -137,7 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     dontFixup = true;
 
-    outputHash = "sha256-Iv/NFCmpMtkUHSlFAKGdZ4OHzQMMsOM7jTivYSTHgMQ=";
+    outputHash = "sha256-3DnCK5JDkbuAL8Nf1i5rgpSS2HjDv77bGYLc4UJEdRU=";
     outputHashMode = "recursive";
     outputHashAlgo = "sha256";
   };

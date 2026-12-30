@@ -1,5 +1,5 @@
 diff --git a/resources/package.json b/resources/package.json
-index a000b73..b97cf54 100644
+index 5ba05d4..4e1aa5e 100644
 --- a/resources/package.json
 +++ b/resources/package.json
 @@ -64,7 +64,7 @@
@@ -12,7 +12,7 @@ index a000b73..b97cf54 100644
    "pnpm": {
      "onlyBuiltDependencies": [
 diff --git a/resources/pnpm-lock.yaml b/resources/pnpm-lock.yaml
-index 49d38e1..1d350ec 100644
+index 6a6aa00..2f78e00 100644
 --- a/resources/pnpm-lock.yaml
 +++ b/resources/pnpm-lock.yaml
 @@ -5,7 +5,7 @@ settings:
@@ -21,10 +21,10 @@ index 49d38e1..1d350ec 100644
  overrides:
 -  node-abi: 4.28.0
 +  node-abi: 4.40.0
+   '@electron/universal@2.0.3>minimatch': 11.0.1
+   app-builder-lib@26.17.0>minimatch: 11.0.1
  
- importers:
- 
-@@ -1333,8 +1333,8 @@ packages:
+@@ -1338,8 +1338,8 @@ packages:
    nice-try@1.0.5:
      resolution: {integrity: sha512-1nh45deeb5olNY7eX82BkPO7SSxR5SSYJiPTrTdFUVYwAl8CKMA5N9PjTYkHiRjisVcxcQ1HXdLhx2qxxJzLNQ==}
  
@@ -35,7 +35,7 @@ index 49d38e1..1d350ec 100644
      engines: {node: '>=22.12.0'}
  
    node-addon-api@4.3.0:
-@@ -2151,7 +2151,7 @@ snapshots:
+@@ -2158,7 +2158,7 @@ snapshots:
      dependencies:
        '@malept/cross-spawn-promise': 2.0.0
        debug: 4.4.3
@@ -44,7 +44,7 @@ index 49d38e1..1d350ec 100644
        node-api-version: 0.2.1
        node-gyp: 12.4.0
        read-binary-file-arch: 1.0.6
-@@ -3482,7 +3482,7 @@ snapshots:
+@@ -3488,7 +3488,7 @@ snapshots:
  
    nice-try@1.0.5: {}
  
@@ -53,7 +53,7 @@ index 49d38e1..1d350ec 100644
      dependencies:
        semver: 7.7.4
  
-@@ -3657,7 +3657,7 @@ snapshots:
+@@ -3663,7 +3663,7 @@ snapshots:
        minimist: 1.2.8
        mkdirp-classic: 0.5.3
        napi-build-utils: 2.0.0
