@@ -14,18 +14,18 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "ivpn-ui";
-  version = "3.16.1";
+  version = "3.17.1";
 
   src = fetchFromGitHub {
     owner = "ivpn";
     repo = "desktop-app";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sbi4B9gNzgipsqgTxbPrZRNjB5ulwp0gmCwjYyyYj6o=";
+    hash = "sha256-XwSwh2sKs23PKP4FNkakS4DU5Ik3gp2rBXGgHJhqaRo=";
   };
 
   sourceRoot = "source/ui";
 
-  npmDepsHash = "sha256-fQQEhTa9m0ixcv1DlIQaldFFLkvhbWCXoDge/U5xtDU=";
+  npmDepsHash = "sha256-ZbbmBxVEbHXLnR9rWkEhVP73RCm1bkPNFifFSlbVGbk=";
 
   nativeBuildInputs = [
     copyDesktopItems
