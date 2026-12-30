@@ -821,6 +821,11 @@ stdenv.mkDerivation (finalAttrs: {
       inherit src;
       name = "python${pythonVersion}-${version}-doc";
 
+      # Remove docutils enum converter monkey-patch that breaks with docutils >= 0.22.
+      # See https://github.com/python/cpython/issues/139257
+      # and https://github.com/python/cpython/pull/142056.
+      patches = lib.optional (pythonVersion == "3.12") ./3.12/fix-doc-docutils-0.22.patch;
+
       dontConfigure = true;
 
       dontBuild = true;
