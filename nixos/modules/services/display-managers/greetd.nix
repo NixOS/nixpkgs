@@ -9,6 +9,15 @@ let
   cfg = config.services.greetd;
   tty = "tty1";
   settingsFormat = pkgs.formats.toml { };
+
+  # A graphical greeter or session can crash if it starts before the GPU driver
+  # has replaced simpledrm. The delay of `Type=idle` does not rule that out but
+  # makes it less likely. Automatic login may start a graphical session.
+  startsTextGreeter = cfg.useTextGreeter && !(cfg.settings ? initial_session);
+
+  setShowStatus =
+    mode:
+    ''-${config.systemd.package}/bin/busctl call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager SetShowStatus s "${mode}"'';
 in
 {
   imports = [
@@ -163,6 +172,14 @@ in
         TTYReset = true;
         TTYVHangup = true;
         TTYVTDisallocate = true;
+      })
+      // (lib.optionalAttrs startsTextGreeter {
+        # Hide systemd's status messages while greetd runs. `Type=idle` would also
+        # keep them off the screen, but it delays the start by up to 5 seconds.
+        Type = "simple";
+        ExecStartPre = [ (setShowStatus "no") ];
+        # Restores the configured mode
+        ExecStopPost = [ (setShowStatus "") ];
       });
 
       # Don't kill a user session when using nixos-rebuild
