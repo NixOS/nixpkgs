@@ -38,8 +38,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     install -D cli/70-solo2.rules $out/lib/udev/rules.d/70-solo2.rules
-    installShellCompletion target/*/release/solo2.{bash,fish}
-    installShellCompletion --zsh target/*/release/_solo2
+    installShellCompletion target/*/release/build/solo2.{bash,fish}
+    installShellCompletion --zsh target/*/release/build/_solo2
   '';
 
   doCheck = true;
