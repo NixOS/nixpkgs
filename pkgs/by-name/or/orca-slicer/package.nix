@@ -9,6 +9,7 @@
   wrapGAppsHook3,
   assimp,
   boost186,
+  cacert,
   cereal,
   cgal,
   curl,
@@ -30,6 +31,7 @@
   libsecret,
   libpng,
   mpfr,
+  nix-update-script,
   nlopt,
   opencascade-occt_8,
   openssl,
@@ -79,13 +81,13 @@ in
 # with --cores 32 on clang).
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "orca-slicer";
-  version = "2.5.3";
+  version = "2.5.5";
 
   src = fetchFromGitHub {
     owner = "OrcaSlicer";
     repo = "OrcaSlicer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zI/j86qAYeDpw/6RW1DQCXKstuJcDFWjvg29J1bHTUA=";
+    hash = "sha256-ekzjq69gqryz6uIttHbKlT+MRdQIUgfu2HAGFQ2XEI8=";
   };
 
   __structuredAttrs = true;
@@ -255,6 +257,7 @@ clangStdenv.mkDerivation (finalAttrs: {
   preFixup = ''
     gappsWrapperArgs+=(
       --set WEBKIT_DISABLE_COMPOSITING_MODE 1
+      --set-default SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt"
       ${lib.optionalString withNvidiaGLWorkaround ''
         --set __GLX_VENDOR_LIBRARY_NAME mesa
         --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json
@@ -276,6 +279,8 @@ clangStdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
+    updateScript = nix-update-script { };
+
     # SolveSpace constraint solver used by the Design tab, built the way upstream's
     # deps/SLVS does (upstream's own CMakeLists builds only a demo and installs nothing).
     slvs = clangStdenv.mkDerivation {

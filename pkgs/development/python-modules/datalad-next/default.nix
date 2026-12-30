@@ -1,26 +1,37 @@
 {
   lib,
-  annexremote,
+  stdenv,
   buildPythonPackage,
-  datalad-core,
-  datasalad,
-  distutils,
   fetchFromGitHub,
-  git-annex,
-  git,
+
+  # nativeBuildInputs
+  gitMinimal,
+
+  # build-system
   hatch-vcs,
   hatchling,
+
+  # dependencies
+  annexremote,
+  datalad-core,
+  datasalad,
   humanize,
   more-itertools,
+
+  # optional-dependencies
+  # httpsupport:
+  requests,
+  requests-toolbelt,
+
+  # tests
+  git-annex,
   openssh,
   psutil,
   pytestCheckHook,
-  pythonAtLeast,
-  requests-toolbelt,
-  requests,
   unzip,
   webdavclient3,
   writableTmpDirAsHomeHook,
+  pythonAtLeast,
 }:
 
 buildPythonPackage {
@@ -35,26 +46,29 @@ buildPythonPackage {
     hash = "sha256-uuLempOqrEVuDkb8Bzut+kjH27NdRK0vpXDoPZmcNsY=";
   };
 
-  env.SETUPTOOLS_SCM_PRETEND_VERSION = "1.6.0";
-
   # add "flaky" as marker, since `strict-markers` is enabled
   postPatch = ''
-    substituteInPlace pyproject.toml --replace-fail \
+    substituteInPlace pyproject.toml \
+      --replace-fail \
         '"without_http_proxy",' \
         '"without_http_proxy",  "flaky",'
   '';
 
-  nativeBuildInputs = [ git ];
+  nativeBuildInputs = [
+    gitMinimal
+  ];
+
+  env.SETUPTOOLS_SCM_PRETEND_VERSION = "1.6.0";
 
   build-system = [
-    hatchling
     hatch-vcs
+    hatchling
   ];
 
   dependencies = [
     annexremote
-    datasalad
     datalad-core
+    datasalad
     humanize
     more-itertools
   ];
@@ -133,7 +147,18 @@ buildPythonPackage {
   ++ lib.optionals (pythonAtLeast "3.13") [
     # RuntimeError
     "test_tree_with_broken_symlinks"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # /etc/passwd is unreadable and /etc/shells is absent in the Darwin sandbox
+    "test_download_local_bash"
+    "test_upload_local_bash"
+    "test_upload_local_bash_error"
+    "test_download_length_error"
+    "test_download_error"
   ];
+
+  # Tests use ports on localhost
+  __darwinAllowLocalNetworking = true;
 
   pythonImportsCheck = [ "datalad_next" ];
 

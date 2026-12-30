@@ -7,7 +7,7 @@
 }:
 
 let
-  version = "19.5.11";
+  version = "19.6.4";
   package_version = "v${lib.versions.major version}";
   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
 
@@ -21,10 +21,10 @@ let
       owner = "gitlab-org";
       repo = "gitaly";
       rev = "v${version}";
-      hash = "sha256-cVuBvRC6Fo+wSoAaDYkp3FzfQoKU4YVHY4jjFWa6VXk=";
+      hash = "sha256-8XohBcJfl+nCiA+nZaBkzxYWrRDwTgVqma7B5QdICRk=";
     };
 
-    vendorHash = "sha256-oQwSX0FZ38ahGoaPf3cEL/lkkbXictNP4ZK0AEojfjY=";
+    vendorHash = "sha256-bI4So8DfrehWfrJxR7BtpYSOWlOyWGO90Hv9lgZBwZU=";
 
     ldflags = [
       "-X ${gitaly_package}/internal/version.version=${version}"

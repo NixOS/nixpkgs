@@ -4,7 +4,7 @@ def next?
   File.basename(__FILE__) == "Gemfile.next"
 end
 
-source 'https://rubygems.org'
+source 'https://rubygems.org', cooldown: 7
 
 # Please see https://docs.gitlab.com/ee/development/feature_categorization/#gemfile
 ignore_feature_category = Module.new do
@@ -19,9 +19,9 @@ gem 'auto_freeze', path: 'gems/auto_freeze', feature_category: :rails_platform
 
 # See https://docs.gitlab.com/ee/development/gemfile.html#upgrade-rails for guidelines when upgrading Rails
 if next?
-  gem 'rails', '~> 8.0.0', feature_category: :rails_platform
+  gem 'rails', '~> 8.1.0', feature_category: :rails_platform
 else
-  gem 'rails', '~> 7.2.3', feature_category: :rails_platform
+  gem 'rails', '~> 8.0.0', feature_category: :rails_platform
 end
 
 # Pin Zeitwerk until https://gitlab.com/gitlab-org/omnibus-gitlab/-/issues/9408 is fixed
@@ -29,6 +29,7 @@ gem 'zeitwerk', '= 2.6.18', feature_category: :rails_platform
 
 gem 'activerecord-gitlab', path: 'gems/activerecord-gitlab', feature_category: :rails_platform
 gem 'gitlab-database-data_isolation', path: 'gems/gitlab-database-data_isolation', feature_category: :organization
+gem 'gitlab-platform-database', path: 'gems/gitlab-platform-database', feature_category: :database
 
 gem 'action_dispatch-draw_all',
   path: 'gems/action_dispatch-draw_all',
@@ -47,16 +48,19 @@ gem 'openssl', '~> 3.3.2', feature_category: :shared # rubocop:todo Gemfile/Miss
 gem 'gitlab-safe_request_store', path: 'gems/gitlab-safe_request_store', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'gitlab-safe_string_conversion', path: 'gems/gitlab-safe_string_conversion', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'safe_zip', path: 'gems/safe_zip', feature_category: :job_artifacts
+gem 'gitlab-declarative_enum', path: 'gems/gitlab-declarative_enum', require: 'declarative_enum', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
 # GitLab Monorepo Gems
 group :monorepo do
   gem 'gitlab-utils', path: 'gems/gitlab-utils', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
+  gem 'gitlab-platform-core', path: 'gems/gitlab-platform-core', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
   gem 'gitlab-configs', path: 'gems/gitlab-configs', feature_category: :settings
   gem 'gitlab-banzai', path: 'gems/gitlab-banzai', feature_category: :markdown
+  gem 'gitlab-diff', path: 'gems/gitlab-diff', feature_category: :source_code_management
   gem 'gitlab-mfe', path: 'gems/gitlab-mfe', feature_category: :compliance_management
-  gem 'gitlab-email_handler', path: 'gems/gitlab-email_handler', require: false,
-    feature_category: :service_desk
 end
+
+gem 'gitlab-email_handler', '~> 0.1.0', require: false, feature_category: :service_desk
 
 gem 'gitlab-backup-cli', path: 'gems/gitlab-backup-cli', require: 'gitlab/backup/cli', feature_category: :backup_restore
 
@@ -79,8 +83,8 @@ gem 'faraday-retry', '~> 2.4', feature_category: :shared # rubocop:todo Gemfile/
 gem 'logger', '~> 1.7.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
 # Authorization
-gem 'declarative_policy', '~> 2.2.0', feature_category: :permissions
-gem 'gitlab-glaz', '~> 2.1.0', feature_category: :permissions
+gem 'declarative_policy', '~> 2.3.0', feature_category: :permissions
+gem 'gitlab-glaz', '~> 2.2.0', feature_category: :permissions
 
 # For source code paths mapping
 gem 'coverband', '6.2.2', require: false, feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
@@ -119,7 +123,7 @@ gem 'openid_connect', '~> 2.3.0', feature_category: :system_access
 # See gem README.md
 gem 'omniauth-salesforce', '~> 1.0.5', path: 'vendor/gems/omniauth-salesforce', feature_category: :system_access
 gem 'omniauth-atlassian-oauth2', '~> 0.2.0', feature_category: :system_access
-gem 'rack-oauth2', '~> 2.2.1', feature_category: :system_access
+gem 'rack-oauth2', '~> 2.3.0', feature_category: :system_access
 gem 'jwt', '~> 2.10.3', feature_category: :system_access
 
 # Kerberos authentication. EE-only
@@ -148,7 +152,7 @@ gem 'acme-client', '~> 2.0.19', feature_category: :pages
 gem 'browser', '~> 5.3.1', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
 # OS detection for usage ping
-gem 'ohai', '~> 19.1.16', feature_category: :product_analytics
+gem 'ohai', '~> 19.1.16', require: false, feature_category: :service_ping
 
 # GPG
 gem 'gpgme', '~> 2.0.27', feature_category: :source_code_management
@@ -162,15 +166,12 @@ gem 'net-ldap', '~> 0.20.0', feature_category: :system_access
 # API
 gem 'grape', '~> 3.2', feature_category: :api
 gem 'grape-entity', '~> 1.1.0', feature_category: :api
-gem 'grape-swagger', '~> 2.1.4', group: [:development, :test], feature_category: :api
-gem 'grape-swagger-entity', '~> 0.7.0', group: [:development, :test], feature_category: :api
 gem 'grape-path-helpers', '~> 2.1', feature_category: :api
 gem 'gitlab-grape-openapi', '~> 0.8.0', feature_category: :api
 gem 'rack-cors', '~> 2.0.1', require: 'rack/cors', feature_category: :api
 
 # GraphQL API
 gem 'graphql', '~> 2.6.10', feature_category: :api
-gem 'graphql-docs', '~> 5.2.0', group: [:development, :test], feature_category: :api
 gem 'apollo_upload_server', '~> 2.1.6', feature_category: :api
 
 # IAM service gRPC client stubs
@@ -186,7 +187,7 @@ gem 'gitlab-topology-service-client', '~> 0.1',
   feature_category: :cell
 
 # Duo Workflow
-gem 'gitlab-duo-workflow-service-client', '~> 0.10',
+gem 'gitlab-duo-workflow-service-client', '~> 0.16',
   path: 'vendor/gems/gitlab-duo-workflow-service-client',
   feature_category: :duo_agent_platform
 
@@ -223,6 +224,13 @@ gem 'fog-local', '~> 0.8', feature_category: :shared # rubocop:todo Gemfile/Miss
 # https://github.com/aliyun/aliyun-oss-ruby-sdk/pull/93
 gem 'fog-aliyun', '~> 0.4', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'gitlab-fog-azure-rm', '~> 2.5.0', require: 'fog/azurerm', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
+# Azure/Microsoft Entra credential acquisition, used for passwordless Redis
+# authentication. Required explicitly by the code that uses it.
+gem 'az-identity', '~> 0.1', require: false, feature_category: :redis
+
+# Rotating-token (cloud identity) Redis authentication: the credentials
+# provider registry plus the redis-client re-auth middleware.
+gem 'redis-cloud-auth', '~> 0.1', require: 'redis_cloud_auth', feature_category: :redis
 
 # for Google storage
 
@@ -233,7 +241,7 @@ gem 'google-cloud-storage', '~> 1.62.0', feature_category: :shared # rubocop:tod
 # We need >= 0.11.1 because that's when match_glob support is added to list_objects
 gem 'google-apis-core', '~> 0.18.0', '>= 0.18.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'google-apis-compute_v1', '~> 0.154.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
-gem 'google-apis-container_v1', '~> 0.100.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
+gem 'google-apis-container_v1', '~> 0.119.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'google-apis-container_v1beta1', '~> 0.107.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'google-apis-cloudbilling_v1', '~> 0.41.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'google-apis-cloudresourcemanager_v1', '~> 0.45.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
@@ -280,7 +288,7 @@ gem 'asciidoctor-kroki', '~> 0.10.0', require: false, feature_category: :markdow
 gem 'rouge', '~> 5.0', feature_category: :markdown
 gem 'truncato', '~> 0.7.13', feature_category: :team_planning
 gem 'nokogiri', '~> 1.18', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
-gem 'gitlab-glfm-markdown', '~> 0.0.45', feature_category: :markdown
+gem 'gitlab-glfm-markdown', '~> 0.0.48', feature_category: :markdown
 gem 'tanuki_emoji', '~> 0.13', feature_category: :markdown
 gem 'unicode-emoji', '~> 4.0', feature_category: :markdown
 
@@ -391,7 +399,7 @@ gem 'fast_blank', '~> 1.0.1', feature_category: :shared # rubocop:todo Gemfile/M
 gem 'gitlab-chronic', '~> 0.10.5', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'gitlab_chronic_duration', '~> 0.12', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
-gem 'rack-proxy', '~> 0.7.7', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
+gem 'rack-proxy', '~> 0.8.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
 gem 'cssbundling-rails', '1.4.3', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'terser', '1.0.2', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
@@ -411,9 +419,9 @@ gem 'gitlab-license', '~> 2.6', feature_category: :plan_provisioning
 gem 'rack-attack', '~> 6.8.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
 # Sentry integration
-gem 'sentry-ruby', '~> 5.23.0', feature_category: :observability
-gem 'sentry-rails', '~> 5.23.0', feature_category: :observability
-gem 'sentry-sidekiq', '~> 5.23.0', feature_category: :observability
+gem 'sentry-ruby', '~> 5.23.0', feature_category: :scalability
+gem 'sentry-rails', '~> 5.23.0', feature_category: :scalability
+gem 'sentry-sidekiq', '~> 5.23.0', feature_category: :scalability
 
 # PostgreSQL query parsing
 #
@@ -439,15 +447,11 @@ gem 'premailer-rails', '~> 1.12.0', feature_category: :notifications
 # Mobile push notifications via APNs (GitLab mobile app prototype)
 gem 'apnotic', '~> 1.8', require: false, feature_category: :notifications
 
-gem 'gitlab-labkit', '~> 5.5.0', feature_category: :error_budgets
+gem 'gitlab-labkit', '~> 5.8.0', feature_category: :error_budgets
 gem 'thrift', '~> 0.22.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
 # I18n
-if next?
-  gem 'rails-i18n', '~> 8.0', feature_category: :internationalization
-else
-  gem 'rails-i18n', '~> 7.0', '>= 7.0.9', feature_category: :internationalization
-end
+gem 'rails-i18n', '~> 8.0', feature_category: :internationalization
 
 gem 'gettext_i18n_rails', '~> 1.13.0', feature_category: :internationalization
 gem 'gettext', '~> 3.5', '>= 3.5.1',
@@ -463,7 +467,7 @@ gem 'tty-prompt', '~> 0.23', require: false, feature_category: :shared # rubocop
 gem 'peek', '~> 1.1', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
 # Snowplow events trackin
-gem 'snowplow-tracker', '~> 0.8.0', feature_category: :product_analytics
+gem 'snowplow-tracker', '~> 0.8.0', feature_category: :application_instrumentation
 
 # Metrics
 gem 'webrick', '~> 1.9.0', require: false, feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
@@ -487,33 +491,33 @@ gem "js-routes", "~> 2.3", feature_category: :organization
 # OpenTelemetry
 group :opentelemetry do
   # Core OpenTelemetry gems
-  gem 'opentelemetry-sdk', feature_category: :observability
-  gem 'opentelemetry-exporter-otlp', feature_category: :observability
+  gem 'opentelemetry-sdk', feature_category: :scalability
+  gem 'opentelemetry-exporter-otlp', feature_category: :scalability
 
   # OpenTelemetry gems selected from full set in `opentelemetry-instrumentation-all` metagem
-  gem 'opentelemetry-instrumentation-active_support', feature_category: :observability
-  gem 'opentelemetry-instrumentation-action_pack', feature_category: :observability
-  gem 'opentelemetry-instrumentation-active_job', feature_category: :observability
-  gem 'opentelemetry-instrumentation-active_record', feature_category: :observability
-  gem 'opentelemetry-instrumentation-action_view', feature_category: :observability
-  gem 'opentelemetry-instrumentation-aws_sdk', feature_category: :observability
-  gem 'opentelemetry-instrumentation-http', feature_category: :observability
-  gem 'opentelemetry-instrumentation-concurrent_ruby', feature_category: :observability
-  gem 'opentelemetry-instrumentation-ethon', feature_category: :observability
-  gem 'opentelemetry-instrumentation-excon', feature_category: :observability
-  gem 'opentelemetry-instrumentation-faraday', feature_category: :observability
+  gem 'opentelemetry-instrumentation-active_support', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-action_pack', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-active_job', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-active_record', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-action_view', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-aws_sdk', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-http', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-concurrent_ruby', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-ethon', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-excon', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-faraday', feature_category: :scalability
   # Floor 0.5.1 fixes Grape 3.1 instrumentation (PR #1969); cap <0.6 avoids
   # 0.6.0's stable HTTP semantic-convention default that can break dashboards/alerts.
-  gem 'opentelemetry-instrumentation-grape', '~> 0.5.1', feature_category: :observability
-  gem 'opentelemetry-instrumentation-graphql', feature_category: :observability
-  gem 'opentelemetry-instrumentation-http_client', feature_category: :observability
-  gem 'opentelemetry-instrumentation-net_http', feature_category: :observability
-  gem 'opentelemetry-instrumentation-pg', feature_category: :observability
-  gem 'opentelemetry-instrumentation-rack', feature_category: :observability
-  gem 'opentelemetry-instrumentation-rails', feature_category: :observability
-  gem 'opentelemetry-instrumentation-rake', feature_category: :observability
-  gem 'opentelemetry-instrumentation-redis', feature_category: :observability
-  gem 'opentelemetry-instrumentation-sidekiq', feature_category: :observability
+  gem 'opentelemetry-instrumentation-grape', '~> 0.5.1', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-graphql', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-http_client', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-net_http', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-pg', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-rack', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-rails', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-rake', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-redis', feature_category: :scalability
+  gem 'opentelemetry-instrumentation-sidekiq', feature_category: :scalability
 end
 
 gem 'warning', '~> 1.5.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
@@ -539,7 +543,7 @@ group :development do
 
   gem 'ruby-lsp-rspec', "~> 0.1.28", require: false, feature_category: :tooling
 
-  gem 'gdk-toogle', '~> 1.0', require: 'toogle', feature_category: :tooling
+  gem 'gdk-toogle', '~> 1.2', require: 'toogle', feature_category: :tooling
 
   gem 'grpc-tools', '~> 1.83.0', feature_category: :system_access
 
@@ -551,7 +555,7 @@ group :development do
 end
 
 group :development, :test do
-  gem 'bullet', '~> 8.0.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
+  gem 'bullet', '~> 8.3.1', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
   gem 'parser', '= 3.3.12.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
   gem 'pry-byebug', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
   gem 'pry-rails', '~> 0.3.9', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
@@ -560,18 +564,18 @@ group :development, :test do
   gem 'amazing_print', require: false, feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
   gem 'database_cleaner-active_record', '~> 2.2.0', feature_category: :database
-  gem 'rspec-rails', '~> 7.1.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
+  gem 'rspec-rails', '~> 8.1.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
   gem 'factory_bot_rails', '~> 6.5.0', feature_category: :tooling
 
   # Prevent occasions where minitest is not bundled in packaged versions of ruby (see #3826)
-  gem 'minitest', '~> 5.11.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
+  gem 'minitest', '~> 5.27.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
   gem 'spring', '~> 4.3.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
   gem 'spring-commands-rspec', '~> 1.0.4', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
   gem 'gitlab-styles', '~> 14.1', feature_category: :tooling, require: false
   gem 'haml_lint', '~> 0.75', feature_category: :tooling, require: false
-  gem 'keela', '~> 0.5.0', feature_category: :tooling, require: false
+  gem 'keela', '~> 0.6.0', feature_category: :tooling, require: false
 
   # Benchmarking & profiling
   gem 'benchmark-ips', '~> 2.15.0', require: false, feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
@@ -581,7 +585,7 @@ group :development, :test do
   gem 'knapsack', '~> 4.0.0', feature_category: :tooling
   gem 'gitlab-crystalball', '~> 1.1.3', require: false, feature_category: :tooling
   gem 'test_file_finder', '~> 0.3.1', feature_category: :tooling
-  gem 'gitlab-test-balancing', path: 'gems/gitlab-test-balancing', require: false, feature_category: :code_testing
+  gem 'gitlab-test-balancing', '~> 0.2.0', require: false, feature_category: :code_testing
 
   gem 'simple_po_parser', '~> 1.1.6', require: false, feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
@@ -601,7 +605,7 @@ group :development, :test do
   gem 'yard', '~> 0.9', require: false, feature_category: :tooling
 
   # Gems required for Dangerfile
-  gem 'gitlab-dangerfiles', '~> 4.12.0', require: false, feature_category: :tooling
+  gem 'gitlab-dangerfiles', '~> 4.14.0', require: false, feature_category: :tooling
   gem 'danger', '~> 9.6', require: false, feature_category: :tooling
   gem 'danger-gitlab', '~> 10.0', require: false, feature_category: :tooling
 
@@ -609,9 +613,11 @@ group :development, :test do
   gem 'simplecov', '~> 1.3', require: false, feature_category: :tooling
   gem 'simplecov-lcov', '~> 0.8.0', require: false, feature_category: :tooling
   gem 'simplecov-cobertura', '~> 4.0', require: false, feature_category: :tooling
-  gem 'undercover', '~> 0.8.0', require: false, feature_category: :tooling
+  gem 'undercover', '~> 0.9.0', require: false, feature_category: :tooling
 
   # Gems required in various pipelines
+  gem 'gitlab', '~> 6.1', require: false, feature_category: :tooling
+  gem 'junit_merge', '~> 0.1.2', require: false, feature_category: :tooling
   gem 'gitlab-rspec', path: 'gems/gitlab-rspec', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
   gem 'gitlab-rspec_flaky', path: 'gems/gitlab-rspec_flaky', feature_category: :tooling
 end
@@ -642,7 +648,7 @@ group :test do
   # Moved in `test` because https://gitlab.com/gitlab-org/gitlab/-/issues/217527
   gem 'derailed_benchmarks', require: false, feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
-  gem 'gitlab_quality-test_tooling', '~> 3.22.1', require: false, feature_category: :tooling
+  gem 'gitlab_quality-test_tooling', '~> 3.23.1', require: false, feature_category: :tooling
 
   # Test execution result export
   gem 'gitlab-rspec-metrics-exporter', '~> 0.2.0', require: false, feature_category: :tooling
@@ -681,13 +687,13 @@ gem 'ssh_data', '~> 2.0', feature_category: :shared # rubocop:todo Gemfile/Missi
 gem 'spamcheck', '~> 1.3.0', feature_category: :insider_threat
 
 # Gitaly GRPC protocol definitions
-gem 'gitaly', '~> 19.4.0', feature_category: :gitaly
+gem 'gitaly', '~> 19.5.0', feature_category: :gitaly
 
 # KAS GRPC protocol definitions
 gem 'gitlab-kas-grpc', '~> 19.4.0-rc1', feature_category: :deployment_management
 
 # Knowledge Graph GRPC protocol definitions
-gem 'gitlab-orbit-proto', '~> 0.156.0', feature_category: :knowledge_graph
+gem 'gitlab-orbit-proto', '~> 1.2.1', feature_category: :knowledge_graph
 
 gem 'grpc', '~> 1.81.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
@@ -740,7 +746,7 @@ gem 'valid_email', '~> 0.1', feature_category: :shared # rubocop:todo Gemfile/Mi
 gem 'jsonb_accessor', '~> 1.4', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'json', '~> 2.21.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'json_schemer', '~> 2.4.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
-gem 'oj', '~> 3.17.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
+gem 'oj', '~> 3.17.8', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'oj-introspect', '~> 0.9', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'multi_json', '~> 1.17.0', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 gem 'yajl-ruby', '~> 1.4.3', require: 'yajl', feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
@@ -800,15 +806,15 @@ gem 'duo_api', '~> 1.3', feature_category: :system_access
 
 gem 'gitlab-sdk', '~> 0.3.0', feature_category: :application_instrumentation
 
-gem 'paper_trail', '~> 16.0', feature_category: :workspaces
+gem 'paper_trail', '~> 17.0', feature_category: :workspaces
 
 gem "i18n_data", "~> 0.13.1", feature_category: :system_access
 
 gem "gitlab-cloud-connector", "~> 1.54", require: 'gitlab/cloud_connector', feature_category: :plan_provisioning
 
-gem "gvltools", "~> 0.4.0", feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
+gem "gvltools", "~> 0.5.0", feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/issues/581839
 
-gem 'gitlab_query_language', '~> 0.41.0', feature_category: :integrations
+gem 'gitlab_query_language', '~> 0.42.0', feature_category: :integrations
 
 # standard Gem, version increase to resolve vulnerabilities
 gem "zlib", "~> 3.2", ">= 3.2.3", feature_category: :shared # rubocop:todo Gemfile/MissingFeatureCategory -- https://gitlab.com/gitlab-org/gitlab/-/work_items/596593

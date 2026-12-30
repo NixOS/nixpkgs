@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "extra-platforms";
-  version = "14.0.1";
+  version = "15.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kdeldycke";
     repo = "extra-platforms";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y8LFZtkhEdXk7Ueohb//WbSxswoR+L9aTxe0IeM5hn8=";
+    hash = "sha256-TQlMvuLaxW6qPkt9PXq1nAklhGUtXxTxXiaL+hLKthQ=";
   };
 
   build-system = [ uv-build ];
@@ -25,11 +25,6 @@ buildPythonPackage (finalAttrs: {
   # Tests marked ``network`` reach out to PyPI; the build sandbox has no
   # system TLS CA bundle.
   disabledTestMarks = [ "network" ];
-
-  # tests/test_trait.py imports click_extra, which depends on this package, so
-  # the suite cannot run at build time without a cycle. Nothing else in the
-  # module is reachable, pytest failing at collection.
-  disabledTestPaths = [ "tests/test_trait.py" ];
 
   pythonImportsCheck = [ "extra_platforms" ];
 

@@ -631,6 +631,9 @@ in
     (mkRemovedOptionModule [ "boot" "loader" "refind" ] ''
       boot.loader.refind has been removed together with pkgs.refind because rEFInd was unmaintained.
     '')
+    (mkRemovedOptionModule [ "hardware" "xpad-noone" ] ''
+      hardware.xpad-noone has been removed together with linuxPackages.xpad-noone because upstream discontinued xpad-noone after xone stopped blacklisting the in-tree xpad driver.
+    '')
     # Do NOT add any option renames here, see top of the file
   ];
 }

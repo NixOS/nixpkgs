@@ -593,8 +593,6 @@ in
 
         tsme-test = callPackage ../os-specific/linux/tsme-test { };
 
-        xpad-noone = callPackage ../os-specific/linux/xpad-noone { };
-
       }
       // lib.optionalAttrs config.allowAliases {
         zfs = throw "linuxPackages.zfs has been removed, use zfs_* instead, or linuxPackages.\${pkgs.zfs.kernelModuleAttribute}"; # added 2025-01-23
@@ -622,6 +620,7 @@ in
         nvidia_dc_565 = throw "nvidiaPackages.dc_565 has reached end of life, see https://endoflife.date/nvidia"; # added 2026-02-10
         nvidia_dc_535 = throw "nvidiaPackages.dc_535 removed, soon reaches end of life, see https://endoflife.date/nvidia"; # added 2026-03-08
         fwts-efi-runtime = throw "fwts-efi-runtime has been replaced by efi_test starting with kernel version 4.8, see https://bugs.launchpad.net/fwts/+bug/2138473"; # added 2026-05-16
+        xpad-noone = throw "xpad-noone has been removed because upstream discontinued it after xone stopped blacklisting the in-tree xpad driver."; # added 2026-12-29
       }
     )).extend
       (lib.fixedPoints.composeManyExtensions kernelPackagesExtensions);

@@ -14,16 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "listenbrainz-mpd";
-  version = "2.6.1";
+  version = "2.6.2";
 
   src = fetchFromCodeberg {
     owner = "elomatreb";
     repo = "listenbrainz-mpd";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-92BUHl63PwIQIrAmmSbZ/oxpgry/YUDCfBafjbXBVVU=";
+    hash = "sha256-cCp+BjUOvOLHk51/P9UoU7Q5tKSJKQMEJWTonD80/Ec=";
   };
 
-  cargoHash = "sha256-MH6rjuGruKeUz+DzYdsuYlMWYS4kMgtqL4eTOkuEPQA=";
+  cargoHash = "sha256-S+ZRydu/BpYcQKqqrKqjWI39htYQitU6IuCxfIBDhbk=";
 
   nativeBuildInputs = [
     pkg-config

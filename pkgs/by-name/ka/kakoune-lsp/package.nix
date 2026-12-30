@@ -8,18 +8,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kakoune-lsp";
-  version = "22.0.0";
+  version = "22.1.0";
 
   src = fetchFromGitHub {
     owner = "kakoune-lsp";
     repo = "kakoune-lsp";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-G4L9FOS097U7pLpYTnsUF0FK7UjQ9oQRTtH0ifsL5Ks=";
+    hash = "sha256-Y5oTby1iTZGZ+tq8qXezjKqnWQydX9Q7xufx94he86Q=";
   };
 
   patches = [ (replaceVars ./Hardcode-perl.patch { inherit perl; }) ];
 
-  cargoHash = "sha256-QL2uE0hZtrZFJm3KpnTDXACjPY4gNefP76QjD0ZOLMo=";
+  cargoHash = "sha256-eyW36afdbvTMgQQLOMmEfU12R6fZT3Pr1R8tVgmUeZk=";
 
   meta = {
     description = "Kakoune Language Server Protocol Client";
