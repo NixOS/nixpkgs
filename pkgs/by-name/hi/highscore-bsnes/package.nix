@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "highscore-bsnes";
-  version = "0-unstable-2026-12-02";
+  version = "0-unstable-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "bsnes";
-    rev = "28e0cfe79442b2da1132304d257c40ff2a8f4ae1";
-    hash = "sha256-75pfUyIW9VQjjFgXwqeBCcDqrgAX8Y5EH//Zc59k3O4=";
+    rev = "90c325448c77af237f55ded5c1d0b39d5dfa24b8";
+    hash = "sha256-LM4nf0yLwb9KJJw9CtsF4i1ETJTEtrAQJPBqDHpD4o4=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/bsnes";
