@@ -158,8 +158,6 @@ in
               extraConfig = ''
                 default_type text/plain;
                 return 200 "$server_protocol $remote_addr";
-                allow ${hosts."${server_host}"}/32;
-                deny all;
               '';
             };
           };

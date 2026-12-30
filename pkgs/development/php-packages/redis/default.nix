@@ -7,13 +7,13 @@
 
 buildPecl (finalAttrs: {
   pname = "redis";
-  version = "6.3.0";
+  version = "6.4.0";
 
   src = fetchFromGitHub {
     repo = "phpredis";
     owner = "phpredis";
     tag = finalAttrs.version;
-    hash = "sha256-mdphyUG4OUc1PBEA5Ub1X9afFDMJ5+HoXH4WnmeAKpE=";
+    hash = "sha256-ctqhD9/lRXic8VW67M2YQ9GpMMW+kCUV3+hckRFmvhY=";
   };
 
   internalDeps = with php.extensions; [ session ];

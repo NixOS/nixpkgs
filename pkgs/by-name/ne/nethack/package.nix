@@ -14,6 +14,9 @@
   libxaw,
   libxext,
   libxpm,
+  libxft,
+  libuuid,
+  fontconfig,
   bdftopcf,
   mkfontdir,
   xset,
@@ -23,14 +26,15 @@
   qt5,
   copyDesktopItems,
   makeDesktopItem,
+  includeTools ? false, # Used during cross compiling to build tool programs
 }:
 
 let
   hint =
     if stdenv.hostPlatform.isLinux then
-      "linux.500"
+      "linux.501"
     else if stdenv.hostPlatform.isDarwin then
-      "macos.500"
+      "macos.501"
     else
       "unix";
   userDir = "~/.config/nethack";
@@ -48,10 +52,12 @@ let
     "${font-misc-misc}/share/fonts/X11/misc"
     "${font-adobe-75dpi}/share/fonts/X11/75dpi"
   ];
+
+  buildNethack = buildPackages.nethack.override { includeTools = true; };
 in
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "5.0.0";
+  version = "5.0.1";
   pname =
     if x11Mode then
       "nethack-x11"
@@ -64,28 +70,19 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://nethack.org/download/${finalAttrs.version}/nethack-${
       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
     }-src.tgz";
-    sha256 = "sha256-KVm3iGqsdhhbkK6gyfgNFDQ/YE3grpaz3Sp2D3qzvek=";
+    hash = "sha256-TPIBvRhxrjEk0V6+fUGJrwOgkJoTpST0Ljg+b7YQdF4=";
   };
-
-  postUnpack =
-    let
-      lua548 = fetchurl {
-        url = "https://www.lua.org/ftp/lua-5.4.8.tar.gz";
-        hash = "sha256-TxjdrhVOeT5G7qtyfFnvHAwMK3ROe5QhlxDXb1MGKa4=";
-      };
-    in
-    ''
-      mkdir -p NetHack-${finalAttrs.version}/lib
-      tar zxf ${lua548} -C NetHack-${finalAttrs.version}/lib
-    '';
 
   buildInputs = [
     ncurses
+    libuuid
   ]
   ++ lib.optionals x11Mode [
     libxaw
     libxext
     libxpm
+    libxft
+    fontconfig
   ]
   ++ lib.optionals qtMode [
     gzip
@@ -112,6 +109,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [
     "PREFIX=$(out)"
+    "HACKDIR=$(PREFIX)/games/lib/nethackdir"
+    "SHELLDIR=$(PREFIX)/games"
+    "WANT_SOURCE_INSTALL=1"
     "WANT_WIN_TTY=1"
     "WANT_WIN_CURSES=1"
     "WANT_DEFAULT=curses"
@@ -134,38 +134,40 @@ stdenv.mkDerivation (finalAttrs: {
       -e 's,^WINTTYLIB=.*,WINTTYLIB=-lncurses,' \
       -e 's,NHCFLAGS+=-DCOMPRESS[^ ]*,NHCFLAGS+=-DCOMPRESS=\\"${gzip}/bin/gzip\\" \\\
         -DCOMPRESS_EXTENSION=\\".gz\\",' \
-      -i sys/unix/hints/linux.500
+      -i sys/unix/hints/linux.501
+    sed \
+      -e 's,^CFLAGS+=-DCRASHREPORT,#CFLAGS+=-DCRASHREPORT,' \
+      -e 's,^NHCFLAGS+=-DGREPPATH,#NHCFLAGS+=-DGREPPATH,' \
+      -e 's,NHCFLAGS+=-DCOMPRESS[^ ]*,NHCFLAGS+=-DCOMPRESS=\\"${gzip}/bin/gzip\\" \\\
+        -DCOMPRESS_EXTENSION=\\".gz\\",' \
+      -i sys/unix/hints/macOS.501
+    sed -e 's,/usr/bin/true,${coreutils}/bin/true,g' \
+      -i sys/unix/hints/include/dirs-perms.501
     sed \
       -E 's/^(GDBPATH|GREPPATH)/#\1/' \
       -i sys/unix/sysconf
-    sed \
-      -e 's,^HACKDIR=.*$,HACKDIR=\$(PREFIX)/games/lib/\$(GAME)dir,' \
-      -e 's,^SHELLDIR=.*$,SHELLDIR=\$(PREFIX)/games,' \
-      -e 's,^CFLAGS+=-DCRASHREPORT,#CFLAGS+=-DCRASHREPORT,' \
-      -e 's,^NHCFLAGS+=-DGREPPATH,#NHCFLAGS+=-DGREPPATH,' \
-      -e 's,/usr/bin/true,${coreutils}/bin/true,g' \
-      -e 's,NHCFLAGS+=-DCOMPRESS[^ ]*,NHCFLAGS+=-DCOMPRESS=\\"${gzip}/bin/gzip\\" \\\
-        -DCOMPRESS_EXTENSION=\\".gz\\",' \
-      -i sys/unix/hints/macOS.500
     sed -e '/define CHDIR/d' \
         -i include/config.h
-    sed \
-      -e 's,AR=.*,AR := $(AR) rcu,' \
+    sed -e 's,AR=.*,AR := $(AR) rcu,' \
       -e 's,RANLIB=.*,RANLIB := $(RANLIB),' \
-      -i lib/lua-5.4.8/src/Makefile
+      -i nhlua/lua/src/Makefile
+    # The check for libuuid doesn't work on nix, so, we skip it by
+    # changing the NO_NHUUID test to fail. We then enable support
+    # for libuuid by setting WANT_NHUUID=1 in the else condition.
     sed \
-      -e 's,AR =.*,AR := $(AR),' \
-      -i sys/unix/Makefile.src
+      -e 's,ifneq "$(NO_NHUUID)" "1",ifeq "$(NO_NHUUID)" "dummy",' \
+      -e 's,WANT_NHUUID=0,WANT_NHUUID=1,' \
+      -i sys/unix/hints/linux.501
     ${lib.optionalString qtMode ''
       sed \
         -e 's,^QTDIR *=.*,QTDIR=${qt5.qtbase.dev},' \
         -e 's,PKG_CONFIG_PATH=$(QTDIR)/lib/pkgconfig,,' \
-      -i sys/unix/hints/linux.500
+      -i sys/unix/hints/linux.501
       sed \
         -e 's,^endif   # QTDIR,endif   # QTDIR \
               QTDIR=${qt5.qtbase.dev},' \
         -e 's,PKG_CONFIG_PATH=$(QTDIR)/lib/pkgconfig,,' \
-        -i sys/unix/hints/macOS.500
+        -i sys/unix/hints/macOS.501
     ''}
     ${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform)
       # If we're cross-compiling, replace the paths to the data generation tools
@@ -174,14 +176,15 @@ stdenv.mkDerivation (finalAttrs: {
       ''
         sed \
           -e 's, ../util/makedefs,,' \
-          -e 's,\t../util/makedefs,\t${buildPackages.nethack}/libexec/nethack/makedefs,' \
-          -e 's,\t../util/dlb,\t${buildPackages.nethack}/libexec/nethack/dlb,' \
-          -e 's,../util/dlb cf nhdat,${buildPackages.nethack}/libexec/nethack/dlb cf nhdat,' \
+          -e 's,\t../util/makedefs,\t${buildNethack}/libexec/nethack/makedefs,' \
+          -e 's,\t../util/dlb,\t${buildNethack}/libexec/nethack/dlb,' \
+          -e 's,../util/dlb cf nhdat,${buildNethack}/libexec/nethack/dlb cf nhdat,' \
+          -e 's,\./tilemap,${buildNethack}/libexec/nethack/tilemap,' \
           -e 's,pkg-config,$(PKG_CONFIG),' \
           -i sys/unix/Makefile.*
         sed \
           -e 's,pkg-config,$(PKG_CONFIG),' \
-          -i sys/unix/hints/linux.500
+          -i sys/unix/hints/linux.501
       ''
     }
   '';
@@ -245,9 +248,10 @@ stdenv.mkDerivation (finalAttrs: {
     chmod +x $out/bin/nethack
     ${lib.optionalString x11Mode "mv $out/bin/nethack $out/bin/nethack-x11"}
     ${lib.optionalString qtMode "mv $out/bin/nethack $out/bin/nethack-qt"}
-    ${lib.optionalString (!x11Mode && !qtMode && (stdenv.buildPlatform == stdenv.hostPlatform)) ''
+    ${lib.optionalString includeTools ''
       install -Dm 555 util/makedefs -t $out/libexec/nethack/
       install -Dm 555 util/dlb -t $out/libexec/nethack/
+      install -Dm 555 util/tilemap -t $out/libexec/nethack/
     ''}
   '';
 

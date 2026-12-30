@@ -6,7 +6,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "octo-sts";
-  version = "0.14.4";
+  version = "0.15.0";
 
   __structuredAttrs = true;
 
@@ -14,10 +14,10 @@ buildGo127Module (finalAttrs: {
     owner = "octo-sts";
     repo = "app";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-B3hd/mP8fxOSyltrh4ySn16rEkiUjJ2ZpTDxETMjrjY=";
+    hash = "sha256-osBa+v2Zihug5PhA1X2ZegK4FkS5nuUGrLQ8+cTRtug=";
   };
 
-  vendorHash = "sha256-eHGQwnshnC8YGcGtpLMwyTBlM/t/YD82mE/Bmp2oB/g=";
+  vendorHash = "sha256-jTrApMT8Na/15x4KeRzpjCvlkgYRFJc5u+zA/vE80Hk=";
 
   # Upstream publishes container images for these two components.
   subPackages = [
