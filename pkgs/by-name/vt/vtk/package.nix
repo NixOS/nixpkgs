@@ -149,6 +149,15 @@ stdenv.mkDerivation (finalAttrs: {
     rm CMake/patches/99/FindHDF5.cmake
     substituteInPlace CMake/vtkInstallCMakePackage.cmake \
       --replace-fail "  patches/99/FindHDF5.cmake" ""
+
+    # HDF5 >= 2.x propagates -D_GNU_SOURCE to its consumers, which exposes glibc's
+    # comparison_fn_t and clashes with the private typedef of the same name in h5hut.
+    substituteInPlace \
+      ThirdParty/h5hut/vtkh5hut/src/h5core/private/h5t_io.h \
+      ThirdParty/h5hut/vtkh5hut/src/h5core/h5t_io.c \
+      ThirdParty/h5hut/vtkh5hut/src/h5core/h5t_octree.c \
+      ThirdParty/h5hut/vtkh5hut/src/h5core/h5t_store.c \
+      --replace-fail "comparison_fn_t" "h5t_comparison_fn_t"
   '';
 
   outputs = [
