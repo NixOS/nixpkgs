@@ -23,7 +23,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-14OcJHxpNDhd4EPYL2vLShc7FDNTQAihH4VCNP5z32g=";
   };
 
-  cargoHash = "sha256-P9NEJlZ4VfiBZ3e/B64tKkcy/94SaPyr8Cg3Hf9Gz0w=";
+  cargoHash = "sha256-KZvFVrPa0VV6b6HDrRBIXVg6L7upFvAx3kOIZrwKHNg=";
+
+  cargoPatches = [
+    # Add a Cargo feature for the OpenSSL backend
+    # https://gitlab.com/sequoia-pgp/sequoia-wot/-/merge_requests/158
+    (fetchpatch {
+      url = "https://gitlab.com/sequoia-pgp/sequoia-wot/-/commit/2830e2865a63b110a6ec039a93628ca2b788f855.patch";
+      hash = "sha256-LgdllxmLIFwSc8uTc7wNggJT+wmI4dTAyF9d3Tn/4j0=";
+    })
+  ];
 
   patches = [
     # Update expired test data
@@ -44,9 +53,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     openssl
     sqlite
-  ]
-  ++ lib.optionals (!stdenv.targetPlatform.isWindows) [
-    nettle_3
   ];
 
   buildFeatures = [
@@ -54,20 +60,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # specific crypto backend. As recommended by sequoia-openpgp's crate
     # docs[1], upstream uses `target.'cfg(not(windows))'.dev-dependencies` to
     # choose a different backend when the target platform is Windows or not. We
-    # propagate this logic here as well.
+    # propagate this logic here as well. On non-Windows platforms, we use
+    # OpenSSL rather than Nettle, as sequoia-openpgp's Nettle backend does not
+    # yet support post-quantum cryptography[2].
     #
     # [1]: https://crates.io/crates/sequoia-openpgp#user-content-intermediate-crate
-    (
-      if stdenv.targetPlatform.isWindows then
-        "sequoia-openpgp/crypto-cng"
-      else
-        "sequoia-openpgp/crypto-nettle"
-    )
+    # [2]: https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.4.0/openpgp/NEWS#L9-11
+    (if stdenv.targetPlatform.isWindows then "sequoia-openpgp/crypto-cng" else "crypto-openssl")
   ];
 
   doCheck = true;
 
   nativeCheckInputs = [ gnupg ];
+
+  checkInputs = lib.optionals (!stdenv.targetPlatform.isWindows) [
+    # Upstream's tests require the Nettle backend
+    nettle_3
+  ];
 
   # Install shell completion files and manual pages. Unfortunately it is hard to
   # predict the paths to all of these files generated during the build, and it
