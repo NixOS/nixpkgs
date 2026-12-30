@@ -1,0 +1,33 @@
+From e6e37c9952b4185193a48c51927c35189ac4b6a1 Mon Sep 17 00:00:00 2001
+From: beviu <contact@beviu.com>
+Date: Fri, 25 Dec 2026 16:23:02 +0100
+Subject: [PATCH] Resolve html_search_score relative to confdir
+
+This matches the documentation of html_search_score.
+---
+ sphinx/builders/html/__init__.py | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/sphinx/builders/html/__init__.py b/sphinx/builders/html/__init__.py
+index 953d8f04f..f8f2c85b0 100644
+--- a/sphinx/builders/html/__init__.py
++++ b/sphinx/builders/html/__init__.py
+@@ -431,11 +431,14 @@ def prepare_writing(self, docnames: Set[str]) -> None:
+             from sphinx.search import IndexBuilder
+ 
+             lang = self.config.html_search_language or self.config.language
++            scoring = self.config.html_search_scorer
++            if scoring:
++                scoring = str(self.confdir / scoring)
+             self.indexer = IndexBuilder(
+                 self.env,
+                 lang,
+                 self.config.html_search_options,
+-                self.config.html_search_scorer,
++                scoring,
+             )
+             self.load_indexer(docnames)
+ 
+-- 
+2.56.1
+
