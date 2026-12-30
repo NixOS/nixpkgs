@@ -48,26 +48,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "datalad";
-  version = "1.8.1";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "datalad";
     repo = "datalad";
     tag = finalAttrs.version;
-    hash = "sha256-+iw9zRL8eyOGwlyHed8hyDkSJ91/DQZ2zwQ8Yj80sWM=";
+    hash = "sha256-viZ+DSQpZ88cXTksciL8u7QodP2u28ih0E6J1AwAvo0=";
   };
-
-  # Hash variance between Darwin and Linux
-  postFetch = ''
-    rm -rf docs
-    rm CLAUDE.md
-  '';
-
-  postPatch = ''
-    # Remove vendorized versioneer.py
-    rm versioneer.py
-  '';
 
   nativeBuildInputs = [
     installShellFiles
@@ -82,7 +71,8 @@ buildPythonPackage (finalAttrs: {
   dependencies =
     finalAttrs.passthru.optional-dependencies.core
     ++ finalAttrs.passthru.optional-dependencies.downloaders
-    ++ finalAttrs.passthru.optional-dependencies.publish;
+    ++ finalAttrs.passthru.optional-dependencies.publish
+    ++ finalAttrs.passthru.optional-dependencies.misc;
 
   optional-dependencies = {
     # order matches upstream pyproject.toml
@@ -121,9 +111,6 @@ buildPythonPackage (finalAttrs: {
   };
 
   postInstall = ''
-    installShellCompletion --cmd datalad \
-      --bash <($out/bin/datalad shell-completion) \
-      --zsh  <($out/bin/datalad shell-completion)
     wrapProgram $out/bin/datalad \
       --prefix PATH : "${git-annex}/bin" \
       --prefix PYTHONPATH : "$PYTHONPATH"
@@ -147,6 +134,13 @@ buildPythonPackage (finalAttrs: {
 
     # Tries to spawn a subshell and fails
     "test_shell_completion_source"
+
+    # Sensitive to the exact bash and argcomplete versions:
+    # expects the completion format of a newer argcomplete than packaged
+    "test_shell_completion_function"
+
+    # Directory completion returns nothing in the sandbox
+    "test_completion"
 
     # Times out
     "test_rerun_unrelated_nonrun_left_run_right"
@@ -178,11 +172,6 @@ buildPythonPackage (finalAttrs: {
     httpretty
   ];
 
-  pytestFlags = [
-    # Deprecated in 3.13. Use exc_type_str instead.
-    "-Wignore::DeprecationWarning"
-  ];
-
   # Tests use ports on localhost
   __darwinAllowLocalNetworking = true;
 
@@ -198,5 +187,6 @@ buildPythonPackage (finalAttrs: {
       malik
       sarahec
     ];
+    mainProgram = "datalad";
   };
 })
