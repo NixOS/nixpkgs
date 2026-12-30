@@ -1,13 +1,13 @@
 {
   pname,
   version,
+  hash,
   extraDesc ? "",
-  src,
-  extraPatches ? [ ],
-  extraNativeBuildInputs ? [ ],
+  extraPatches ? _: [ ],
   extraConfigureFlags ? [ ],
-  extraMeta ? { },
-}:
+  maintainers ? _: [ ],
+  extraPassthru ? _: { },
+}@args:
 
 {
   lib,
@@ -29,9 +29,12 @@
   pkg-config,
   pam,
   libredirect,
-  etcDir ? null,
+  etcDir ? "/etc/ssh",
   withKerberos ? false,
   withLdns ? false,
+  withExperimentalLdns ?
+    lib.warnIf withLdns "openssh: `withLdns` has been renamed to `withExperimentalLdns`"
+      withLdns,
   withSelinux ? false,
   libselinux,
   bashNonInteractive,
@@ -58,7 +61,13 @@ assert withAudit -> stdenv.hostPlatform.isLinux;
 assert withFIDO -> withSecurityKey;
 
 stdenv.mkDerivation (finalAttrs: {
-  inherit pname version src;
+  inherit pname version;
+  pos = builtins.unsafeGetAttrPos "version" args;
+
+  src = fetchurl {
+    url = "mirror://openbsd/OpenSSH/portable/openssh-${finalAttrs.version}.tar.gz";
+    inherit hash;
+  };
 
   outputs = [
     "out"
@@ -74,19 +83,14 @@ stdenv.mkDerivation (finalAttrs: {
 
     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
     ./dont_create_privsep_path.patch
-  ]
-  ++ lib.optionals (lib.versions.majorMinor version == "10.6") [
-    # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
-    (fetchpatch {
-      name = "openssh-auth-passwd-include-stdlib.patch";
-      url = "https://github.com/openssh/openssh-portable/commit/102bee7f3a873b39784c909ba238c90b0b4c395f.patch";
-      hash = "sha256-78EBwPsR5NREMGQYvfFLBeW6p4AyrnMs8rEGwdiTt0g=";
-    })
 
-    # Allow sshd to work with alternative memory allocators in 10.6p2.
-    ./seccomp-allow-map-noreserve.patch
+    # Use ssh-keysign from PATH
+    # ssh-keysign is used for host-based authentication, and is designed to be used
+    # as SUID-root program. OpenSSH defaults to referencing it from libexec, which
+    # cannot be made SUID in Nix.
+    ./ssh-keysign-8.5.patch
   ]
-  ++ extraPatches;
+  ++ extraPatches fetchpatch;
 
   postPatch =
     # On Hydra this makes installation fail (sometimes?),
@@ -103,8 +107,7 @@ stdenv.mkDerivation (finalAttrs: {
   # This is not the same as the krb5 from the inputs! pkgs.krb5 is
   # needed here to access krb5-config in order to cross compile. See:
   # https://github.com/NixOS/nixpkgs/pull/107606
-  ++ lib.optional withKerberos pkgs.krb5
-  ++ extraNativeBuildInputs;
+  ++ lib.optional withKerberos pkgs.krb5;
   buildInputs = [
     zlib
     libedit
@@ -112,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ [ (if linkOpenssl then openssl else libxcrypt) ]
   ++ lib.optional withFIDO libfido2
   ++ lib.optional withKerberos krb5
-  ++ lib.optional withLdns ldns
+  ++ lib.optional withExperimentalLdns ldns
   ++ lib.optional withPAM pam
   ++ lib.optional withSelinux libselinux
   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
@@ -136,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
     // lib.optionalAttrs stdenv.hostPlatform.isStatic {
       NIX_LDFLAGS = lib.concatStringsSep " " (
         lib.optional withKerberos "-lkeyutils"
-        ++ lib.optional withLdns "-lcrypto"
+        ++ lib.optional withExperimentalLdns "-lcrypto"
         ++ lib.optionals withAudit [
           "-laudit"
           "-lcap-ng"
@@ -164,9 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
   )
   ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-libutil"
   ++ lib.optional (!linkOpenssl) "--without-openssl"
-  ++ lib.optional withLdns (
-    if lib.versionAtLeast version "10.7" then "--with-experimental-ldns" else "--with-ldns"
-  )
+  ++ lib.optional withExperimentalLdns "--with-experimental-ldns"
   ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
   ++ lib.optional withLinuxMemlock "--with-linux-memlock-onfault"
   ++ lib.optional withAudit "--with-audit=linux"
@@ -278,7 +279,7 @@ stdenv.mkDerivation (finalAttrs: {
           test:
           test.extendNixOS {
             module = {
-              services.openssh.package = lib.mkForce finalAttrs.finalPackage;
+              programs.ssh.package = lib.mkForce finalAttrs.finalPackage;
             };
           };
       in
@@ -293,20 +294,25 @@ stdenv.mkDerivation (finalAttrs: {
           doCheck = true;
         });
       };
-  };
+  }
+  // extraPassthru pkgs;
 
   __structuredAttrs = true;
 
   meta = {
     description = "Implementation of the SSH protocol${extraDesc}";
     homepage = "https://www.openssh.com/";
-    changelog = "https://www.openssh.com/releasenotes.html";
+    changelog = "https://www.openssh.com/releasenotes.html#${finalAttrs.version}";
     license = lib.licenses.bsd2;
     platforms = lib.platforms.unix ++ lib.platforms.windows;
-    maintainers = extraMeta.maintainers or [ ];
+    maintainers = maintainers lib;
     teams = [ lib.teams.security-review ];
     mainProgram = "ssh";
-    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "openbsd" finalAttrs.version;
-  }
-  // extraMeta;
+    identifiers.cpeParts = {
+      vendor = "openbsd";
+      product = "openssh";
+      version = lib.head (lib.splitString "p" finalAttrs.version);
+      update = "p${lib.last (lib.splitString "p" finalAttrs.version)}";
+    };
+  };
 })

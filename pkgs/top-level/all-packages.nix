@@ -2319,10 +2319,8 @@ with pkgs;
 
   openscadPackages = lib.recurseIntoAttrs (callPackage ../top-level/openscad-packages.nix { });
 
-  opensshPackages = dontRecurseIntoAttrs (callPackage ../tools/networking/openssh { });
-
-  openssh = opensshPackages.openssh.override {
-    etcDir = "/etc/ssh";
+  opensshPackages = dontRecurseIntoAttrs {
+    inherit openssh openssh_hpn openssh_gssapi;
   };
 
   opensshTest = openssh.tests.openssh;
@@ -2331,16 +2329,13 @@ with pkgs;
     withKerberos = true;
   };
 
-  openssh_hpn = opensshPackages.openssh_hpn.override {
-    etcDir = "/etc/ssh";
-  };
+  openssh_hpn = callPackage ../by-name/op/openssh/hpn.nix { };
 
   openssh_hpnWithKerberos = openssh_hpn.override {
     withKerberos = true;
   };
 
-  openssh_gssapi = opensshPackages.openssh_gssapi.override {
-    etcDir = "/etc/ssh";
+  openssh_gssapi = callPackage ../by-name/op/openssh/gssapi.nix {
     withKerberos = true;
   };
 
