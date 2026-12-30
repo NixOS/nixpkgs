@@ -47,6 +47,9 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  # needed to pass the test suite
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Pangolin CLI tool and VPN client";
     homepage = "https://github.com/fosrl/cli";
