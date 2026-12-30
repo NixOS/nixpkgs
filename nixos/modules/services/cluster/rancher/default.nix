@@ -30,7 +30,22 @@ let
       containerdConfigTemplateV3File = "/var/lib/rancher/${name}/agent/etc/containerd/config-v3.toml.tmpl";
       staticContentChartDir = "/var/lib/rancher/${name}/server/static/charts";
 
-      manifestFormat = if jsonManifests then pkgs.formats.json { } else pkgs.formats.yaml_1_2 { };
+      manifestFormat =
+        if jsonManifests then
+          pkgs.formats.json { }
+        else
+          let
+            format = pkgs.formats.yaml_1_1 { };
+          in
+          format
+          // {
+            generate =
+              name: value:
+              pkgs.runCommand name { } ''
+                # K3s cannot parse the YAML 1.1 version directive.
+                sed '1{/^%YAML 1\.1$/d;}' ${format.generate name value} > "$out"
+              '';
+          };
       # Manifests need a valid suffix to be respected
       mkManifestTarget =
         name:
