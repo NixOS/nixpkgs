@@ -78,6 +78,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-ry8Q5RjzG3QlwJ03btu4JWC5Kvm0kCyxTH+8eyN5Lh8=";
   };
 
+  patches = [
+    # Do not let one unreadable entry hide all other completion candidates
+    ./complete-directories.patch
+  ];
+
   # Remove vendorized versioneer.py
   postPatch = ''
     rm versioneer.py
