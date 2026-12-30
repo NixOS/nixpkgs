@@ -124,6 +124,9 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Both CodeSign and CopySwiftLibs set CODESIGN_ALLOCATE, overriding sigtool's default.
     (replaceVars ./patches/0007-use-cctools-codesign-allocate.patch { inherit cctools; })
+    # FIXME: Drop once the sigtool version used here supports --verbose.
+    # https://github.com/nix-community/sigtool/pull/34
+    ./patches/0008-drop-verbose-when-signing-swift-libraries.patch
   ];
 
   # FIXME: Make this a patch
