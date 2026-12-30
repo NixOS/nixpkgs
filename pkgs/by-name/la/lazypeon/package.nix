@@ -11,7 +11,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lazypeon";
-  version = "0.1.1";
+  version = "0.1.4";
 
   __structuredAttrs = true;
 
@@ -19,13 +19,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "Faugus";
     repo = "lazypeon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gD89ehdS1Kij5o4cRSBKb4zC5lRNGKwkd53ztfhMtpI=";
+    hash = "sha256-iiPnfYUg2SaIwRH/wSTbIkgmem1hIsv2NiBjkayX+3Q=";
   };
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ aws-lc ];
 
-  cargoHash = "sha256-p15S9jaiXUjkD+6rjcdF5uc7tFh3d9As9bubQ773sfA=";
+  cargoHash = "sha256-J12prw666n/qg7rlTKipr1W5VlhHn4vqmCScw4Sq0qU=";
 
   postInstall = ''
     install -Dm644 ${lib.getExe finalAttrs.passthru.gamelogin} -t $out/libexec/openbnet
