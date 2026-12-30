@@ -53,16 +53,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rio";
-  version = "0.6.0";
+  version = "0.6.1";
 
   src = fetchFromGitHub {
     owner = "raphamorim";
     repo = "rio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y6mnqus/bPNASg1fm+xqIOyevvWEMIz70pq5kt3jw/w=";
+    hash = "sha256-UgqQnsljCcQliiuEwytplD5WYxL3aSv10S5fbuvUuFU=";
   };
 
-  cargoHash = "sha256-XDIWB8/B1+7cRJU1MCiNkDvsVSoFIkxo24umUwZapes=";
+  cargoHash = "sha256-M7k2gmusLquWzCGqyBTGpiPnLrmbnDC+2fmSTLHgDp0=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook

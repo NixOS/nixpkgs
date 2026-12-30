@@ -35,4 +35,8 @@ browser: args:
         } ':' "${lib.makeLibraryPath [ gpgme ]}" \
         --prefix PATH ':' "${lib.makeBinPath [ gnupg ]}"
     '';
+
+    passthru = old.passthru // {
+      tests = browser.tests or { };
+    };
   })

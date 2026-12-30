@@ -1,0 +1,40 @@
+diff --git a/ir/attrs.cpp b/ir/attrs.cpp
+index 92d26456e..7735ea27c 100644
+--- a/ir/attrs.cpp
++++ b/ir/attrs.cpp
+@@ -63,6 +63,8 @@ ostream& operator<<(ostream &os, const ParamAttrs &attr) {
+   }
+   if (attr.has(ParamAttrs::Writable))
+     os << "writable ";
++  if (attr.has(ParamAttrs::NoFree))
++    os << "nofree ";
+   if (!attr.initializes.empty()) {
+     os << "initializes(";
+     bool first = true;
+diff --git a/ir/attrs.h b/ir/attrs.h
+index 9ba88e959..a992cfcb1 100644
+--- a/ir/attrs.h
++++ b/ir/attrs.h
+@@ -71,6 +71,7 @@ class ParamAttrs final {
+                    ZeroExt = 1<<13, SignExt = 1<<14, InReg = 1<<15,
+                    NoFPClass = 1<<16, DeadOnUnwind = 1<<17,
+                    Writable = 1<<18, DeadOnReturn = 1<<19,
++                   NoFree = 1<<20,
+                    IsArg = 1<<31 // used internally to make values as arguments
+                   };
+ 
+diff --git a/llvm_util/llvm2alive.cpp b/llvm_util/llvm2alive.cpp
+index cdec19fca..8aa75aa82 100644
+--- a/llvm_util/llvm2alive.cpp
++++ b/llvm_util/llvm2alive.cpp
+@@ -1696,6 +1696,10 @@ class llvm2alive_ : public llvm::InstVisitor<llvm2alive_, unique_ptr<Instr>> {
+         ranges::sort(attrs.initializes);
+         break;
+ 
++      case llvm::Attribute::NoFree:
++        attrs.set(ParamAttrs::NoFree);
++        break;
++
+       default:
+         // If it is call site, it should be added at approximation list
+         if (!is_callsite)
