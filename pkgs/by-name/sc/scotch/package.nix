@@ -50,13 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
     flex
   ];
 
-  buildInputs = [
+  propagatedBuildInputs = [
     bzip2
     xz
     zlib
-  ];
-
-  propagatedBuildInputs = lib.optionals withPtScotch [
+  ]
+  ++ lib.optionals withPtScotch [
     mpi
   ];
 
