@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-6ncoXhIlEjZL7ABdqpupM7ebWKYeUits37SbT0Jr1Lk=";
   };
 
+  # Replace vtkRenderer::AddActor2D, removed in VTK 9.7; to be removed once ANTs supports it
+  patches = [ ./vtk-9.7.patch ];
+
   nativeBuildInputs = [
     cmake
     makeBinaryWrapper

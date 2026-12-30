@@ -1,0 +1,22 @@
+--- a/Examples/antsSurf.cxx
++++ b/Examples/antsSurf.cxx
+@@ -161,7 +161,7 @@
+ 
+     scalarBar->VisibilityOn();
+ 
+-    renderer->AddActor2D(scalarBar);
++    renderer->AddViewProp(scalarBar);
+   }
+ 
+   renderWindow->Render();
+--- a/Examples/GetMeshAndTopology.cxx
++++ b/Examples/GetMeshAndTopology.cxx
+@@ -189,7 +189,7 @@
+   actor->GetProperty()->ShadingOff();
+   ren1->AddActor(actor);
+   ren1->SetBackground(1, 1, 1); // Background color
+-  ren1->AddActor2D(scalarBar);
++  ren1->AddViewProp(scalarBar);
+   renWin->Render();
+ 
+   if (offscreen.length() > 4)
