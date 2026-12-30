@@ -18,6 +18,7 @@
   libsodium,
   libsoup_3,
   openssl,
+  sqlite,
   unbound,
   webkitgtk_4_1,
   zeromq,
@@ -25,14 +26,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "eigenwallet";
-  version = "5.0.2";
+  version = "5.3.2";
 
   src = fetchFromGitHub {
     owner = "eigenwallet";
     repo = "core";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-D1FRp44VKx1PngKFmoVKvoyyQ21cc8oqZxrLtHR5Ikw=";
+    hash = "sha256-DYbkC8Uy2CEBAKDvSqbT6MMketZXOgkhmrxE/5J6dKQ=";
 
     # Remove after upstream updates to Yarn 4.15
     # (packageManager in src-gui/package.json)
@@ -75,7 +76,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mv tauri.conf.json.new src-tauri/tauri.conf.json
   '';
 
-  cargoHash = "sha256-C2N8lcpIcLq/phLbajWJJp7Oefu/mCcP/p/M/TF+foY=";
+  cargoHash = "sha256-YcCNDwt7fsT2X+pGSWXt1JmJnQKDOgX9iHN3PdYVkNc=";
 
   missingHashes = ./missing-hashes.json;
   yarnOfflineCache = yarn-berry_4.fetchYarnBerryDeps {
@@ -105,6 +106,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libsodium
     libsoup_3
     openssl
+    # libsqlite3-sys (via sqlx) links against the system SQLite
+    sqlite
     unbound
     webkitgtk_4_1
     zeromq
@@ -120,6 +123,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   preBuild = ''
+    # libgit2-sys 0.17 (via vergen-git2) requires libgit2 1.8.x, older than
+    # pkgs.libgit2, so override cargoSetupHook's LIBGIT2_NO_VENDOR=1 and use
+    # the vendored copy.
+    export LIBGIT2_NO_VENDOR=0
+
     pushd src-gui
     typeshare --lang=typescript --output-file ./src/models/tauriModel.ts \
       ../swap/src ../monero-rpc-pool/src ../electrum-pool/src ../monero-sys/src \

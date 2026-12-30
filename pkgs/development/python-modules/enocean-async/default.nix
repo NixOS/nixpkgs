@@ -12,7 +12,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "enocean-async";
-  version = "0.20.7";
+  version = "0.23.0";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
     owner = "henningkerstan";
     repo = "enocean-async";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-D5tME+dR3r+haEh4/HXN69fvIbpE20I0GjFAqqYIqZE=";
+    hash = "sha256-oSrFGByrI8drnJQJ+WdEYi6Sx4USFlV4x+iiBP59p8A=";
   };
 
   build-system = [ setuptools ];
