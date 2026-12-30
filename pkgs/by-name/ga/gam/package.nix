@@ -70,6 +70,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "gam" ];
 
+  # Python project is called gam7
+  dontCheckPythonMetadata = true;
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
