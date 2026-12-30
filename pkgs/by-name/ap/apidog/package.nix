@@ -7,11 +7,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "apidog";
-  version = "2.8.58";
+  version = "2.8.59";
 
   src = fetchurl {
     url = "https://file-assets.apidog.com/download/${finalAttrs.version}/Apidog-${finalAttrs.version}.AppImage";
-    hash = "sha256-fotUhEk90WxWihzjejYtC5kkkO9rOitlGcDJxAs5+1Y=";
+    hash = "sha256-Zmb1ZQj8A/zAuDaLSG88Rbd81pBtbQzMWHHkekIO7ks=";
   };
 
   extraPkgs = pkgs: [
