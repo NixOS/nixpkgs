@@ -32,9 +32,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postInstall = ''
-    installManPage $releaseDir/build/artem-*/out/artem.1
-    installShellCompletion $releaseDir/build/artem-*/out/artem.{bash,fish} \
-      --zsh $releaseDir/build/artem-*/out/_artem
+    installManPage $releaseDir/build/artem/*/out/artem.1
+    installShellCompletion $releaseDir/build/artem/*/out/artem.{bash,fish} \
+      --zsh $releaseDir/build/artem/*/out/_artem
   '';
 
   meta = {
