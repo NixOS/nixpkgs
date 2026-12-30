@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   buildPythonPackage,
   replaceVars,
 
@@ -56,7 +57,7 @@ let
       "${addDriverRunpath.driverLink}/lib";
 in
 buildPythonPackage (finalAttrs: {
-  version = "0.68.0";
+  version = "0.68.1";
   pname = "numba";
   pyproject = true;
 
@@ -72,10 +73,27 @@ buildPythonPackage (finalAttrs: {
     postFetch = ''
       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${finalAttrs.src.tag})"/' $out/numba/_version.py
     '';
-    hash = "sha256-ESDEhvodemsIFOUsp/Bpj4DGbUf/w4ALE28+8zp6Crc=";
+    hash = "sha256-HGPXdaGtX9sNU9UsLUenazGyf9oUTzD1ocrG+DID+6w=";
   };
 
-  patches = lib.optionals cudaSupport [
+  patches = [
+    # NumPy's upper bound exists only on upstream's release branches, never on
+    # `main`, where it is injected by the release pinning commit reverted here.
+    # Numba 0.68.x refuses NumPy >= 2.6 at import time and in its metadata,
+    # even though nothing is known to be broken. `meta.yaml` is left out of the
+    # revert - it is the conda recipe.
+    (fetchpatch {
+      name = "numba-unpin-numpy-upper-bound.patch";
+      url = "https://github.com/numba/numba/commit/e9d304e57a15240de8ab48b00dad4ca981c6c265.patch?full_index=1";
+      includes = [
+        "numba/__init__.py"
+        "setup.py"
+      ];
+      revert = true;
+      hash = "sha256-vxUj5Bvd5zlIWWcgb8QSeMr70iN4DJHCAeLx+zh16g0=";
+    })
+  ]
+  ++ lib.optionals cudaSupport [
     # Hardcode the paths of the NVIDIA libraries which numba looks up at runtime, instead of
     # relying on its discovery heuristics (conda environment, `CUDA_HOME`, `/usr/local/cuda`, ...)
     (replaceVars ./nvidia-libs-paths.patch {
