@@ -30,7 +30,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "MediaInfoLib/Project/GNU/Library";
 
-  postPatch = lib.optionalString (stdenv.cc.targetPrefix != "") ''
+  postPatch = ''
+    # libzen 0.4.42 turned BitStream_Fast::BufferUnderRun from a public
+    # field into a const accessor method.
+    substituteInPlace ../../../Source/MediaInfo/File__Analyze.cpp \
+      --replace-fail 'BS->BufferUnderRun' 'BS->BufferUnderRun()'
+    substituteInPlace ../../../Source/MediaInfo/Video/File_Ffv1.cpp \
+      --replace-fail 'BS->BufferUnderRun' 'BS->BufferUnderRun()'
+  ''
+  + lib.optionalString (stdenv.cc.targetPrefix != "") ''
     substituteInPlace configure.ac \
       --replace "pkg-config " "${stdenv.cc.targetPrefix}pkg-config "
   '';
