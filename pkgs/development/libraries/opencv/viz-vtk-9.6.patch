@@ -1,3 +1,13 @@
+--- a/opencv_contrib/viz/src/precomp.hpp
++++ b/opencv_contrib/viz/src/precomp.hpp
+@@ -46,6 +46,7 @@
+ #ifndef __OPENCV_VIZ_PRECOMP_HPP__
+ #define __OPENCV_VIZ_PRECOMP_HPP__
+ 
++#include <iostream>
+ #include <map>
+ #include <ctime>
+ #include <list>
 --- a/opencv_contrib/viz/src/vtk/vtkVizInteractorStyle.cpp
 +++ b/opencv_contrib/viz/src/vtk/vtkVizInteractorStyle.cpp
 @@ -44,6 +44,7 @@
