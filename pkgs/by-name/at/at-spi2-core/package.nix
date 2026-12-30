@@ -29,7 +29,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "at-spi2-core";
-  version = "2.62.1";
+  version = "2.62.2";
 
   outputs = [
     "out"
@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
-    hash = "sha256-zKa2qG5DidibNwKIdhziOF3ezrEMRBLaeGibwwyIry0=";
+    hash = "sha256-fOgYIN34c7jZMBd+B5D3MPYNItjgrO6bqPddggJZjeM=";
   };
 
   nativeBuildInputs = [
