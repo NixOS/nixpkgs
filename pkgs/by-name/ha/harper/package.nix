@@ -13,17 +13,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "harper";
-  version = "3.3.0";
+  version = "3.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Automattic";
     repo = "harper";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-K8vtXq3Zf7PKsFZoErXA6zs5yIhqlzFk1E9W0dLrcC0=";
+    hash = "sha256-ECvpyu/be4GYzWPd3FHvBuY5EQYZST+jilUMX0Oj5b8=";
   };
 
-  cargoHash = "sha256-xL6O9bWa4YjepFD9moXqQveF8QqQzYzHqc/Z36S1Fag=";
+  cargoHash = "sha256-1KmwlAf0kAaN/wFYZw+bnBhysxBX7SwR1O4b92S7CtA=";
 
   cargoBuildFlags = [
     "--package=harper-cli"
