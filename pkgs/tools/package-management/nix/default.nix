@@ -242,23 +242,7 @@ lib.makeExtensible (
         ) (lib.range 4 23)
       )
       // {
-        nixComponents_2_27 = throw "nixComponents_2_27 has been removed. use nixComponents_2_35.";
-        nixComponents_2_29 = throw "nixComponents_2_29 has been removed. use nixComponents_2_35.";
-        nixComponents_2_30 = throw "nixComponents_2_30 has been removed. use nixComponents_2_35.";
-        nixComponents_2_31 = throw "nixComponents_2_31 has been removed. use nixComponents_2_35.";
-        nixComponents_2_32 = throw "nixComponents_2_32 has been removed. use nixComponents_2_35.";
-        nixComponents_2_33 = throw "nixComponents_2_33 has been removed. use nixComponents_2_35.";
         nixComponents_2_34 = throw "nixComponents_2_34 has been removed. use nixComponents_2_35.";
-        nix_2_24 = throw "nix_2_24 has been removed. use nix_2_35.";
-        nix_2_26 = throw "nix_2_26 has been removed. use nix_2_35.";
-        nix_2_27 = throw "nix_2_27 has been removed. use nix_2_35.";
-        nix_2_25 = throw "nix_2_25 has been removed. use nix_2_35.";
-        nix_2_28 = throw "nix_2_28 has been removed. use nix_2_35.";
-        nix_2_29 = throw "nix_2_29 has been removed. use nix_2_35.";
-        nix_2_30 = throw "nix_2_30 has been removed. use nix_2_35.";
-        nix_2_31 = throw "nix_2_31 has been removed. use nix_2_35.";
-        nix_2_32 = throw "nix_2_32 has been removed. use nix_2_35.";
-        nix_2_33 = throw "nix_2_33 has been removed. use nix_2_35.";
         nix_2_34 = throw "nix_2_34 has been removed. use nix_2_35.";
 
         minimum = throw "nixVersions.minimum has been removed. Use a specific version instead.";
