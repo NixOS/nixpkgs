@@ -16,18 +16,19 @@
   reportlab,
   streamlit,
   boto3,
+  plotly,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "cometx";
-  version = "3.6.11";
+  version = "3.6.15";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "comet-ml";
     repo = "cometx";
     tag = finalAttrs.version;
-    hash = "sha256-NVgH0s/Fx4aetnLjKJYaUiuPXccr/YAfcya/ZcED2gU=";
+    hash = "sha256-NG3lVpAAydxnm2COeQ6e6zZxb/5EDqm9qy3G/dLpuC0=";
   };
 
   build-system = [ setuptools ];
@@ -46,6 +47,7 @@ buildPythonPackage (finalAttrs: {
     reportlab
     streamlit
     boto3
+    plotly
   ];
 
   # WARNING: Running the tests will create experiments, models, assets, etc.
