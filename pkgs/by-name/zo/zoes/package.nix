@@ -98,6 +98,8 @@ let
   cefPath = "${cef}/Release";
 in
 rustPlatform.buildRustPackage {
+  __structuredAttrs = true;
+
   pname = "zoes";
   inherit version src;
   cargoRoot = "packages/desktop";
