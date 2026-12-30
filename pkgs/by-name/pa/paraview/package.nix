@@ -37,6 +37,13 @@ stdenv.mkDerivation (finalAttrs: {
     # See https://gitlab.kitware.com/paraview/paraview/-/issues/23043.
     substituteInPlace Remoting/Core/vtkPVFileInformation.cxx \
       --replace-fail "return resource_dir;" "return \"$out/share/paraview\";"
+
+    # With an external VTK, vtk_module_third_party_internal runs with the
+    # CMake 3.12 policies of vtk-config.cmake, so the CMP0076 setting in
+    # Library/CMakeLists.txt does not reach VisItLib.
+    substituteInPlace Utilities/VisItBridge/Library/VisItLib/CMakeLists.txt \
+      --replace-fail "project(VisItBridgePlugin)" "project(VisItBridgePlugin)
+    cmake_policy(SET CMP0076 NEW)"
   '';
 
   nativeBuildInputs = [
