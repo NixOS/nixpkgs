@@ -1,0 +1,19 @@
+--- a/src/IVtkDraw/IVtkDraw_Interactor.cxx
++++ b/src/IVtkDraw/IVtkDraw_Interactor.cxx
+@@ -35,6 +35,16 @@
+   #ifdef Success
+     #undef Success
+   #endif
++
++  #include <vtkRenderWindowInteractor.h>
++
++  // VTK 9.7 vtkX11Functions.h uses the X11 Status macro.
++  // Restore it only while including that header.
++  #ifndef Status
++    #define Status int
++  #endif
++  #include <vtkX11Functions.h>
++  #undef Status
+ 
+   #include <vtkXRenderWindowInteractor.h>
+   #include <vtkXOpenGLRenderWindow.h>

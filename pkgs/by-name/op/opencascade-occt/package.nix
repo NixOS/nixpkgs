@@ -39,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals withVtk [
     # X11/Xutil.h's AllValues macro conflicts with VTK headers
     ./vtk-allvalues.patch
+    # OCCT undefines X11 Status, but VTK 9.7 vtkX11Functions.h still uses it
+    ./vtk-status.patch
   ];
 
   # Exclude TKIVtkDraw toolkits cause VTK has no glx support on darwin
