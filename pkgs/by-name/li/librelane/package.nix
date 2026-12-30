@@ -74,6 +74,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "yamlcore"
     # lln-libparse versions follow yosys; the Python API is unchanged.
     "lln-libparse"
+    # librelane pins deprecated<2; deprecated.sphinx.deprecated still takes the same arguments.
+    "deprecated"
   ];
 
   dependencies = with python3Packages; [
