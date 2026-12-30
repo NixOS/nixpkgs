@@ -34,6 +34,9 @@ buildVscode {
   tests = { };
   updateScript = ./update.js;
 
+  # Stripping or patching files inside the app bundle would invalidate its code signature.
+  dontFixup = hostPlatform.isDarwin;
+
   # When running inside an FHS environment, try linking Google Chrome or Chromium
   # to the hardcoded Playwright search path: /opt/google/chrome/chrome
   customizeFHSEnv =
