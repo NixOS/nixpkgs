@@ -38,14 +38,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "kagglehub";
-  version = "1.0.3";
+  version = "1.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Kaggle";
     repo = "kagglehub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rBMenXfg4eL8nXZek1TerhnOkU/sauoqahW6BBg3IUA=";
+    hash = "sha256-2GKlgOQbuHCvIQhBAgYFVsW/F+QJYHU5yAgsgfUl/q4=";
   };
 
   build-system = [
