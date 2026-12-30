@@ -1,15 +1,25 @@
 {
+  lib,
   buildPythonPackage,
-  datalad,
-  datasalad,
   fetchgit,
-  git,
-  git-annex,
+
+  # nativeBuildInputs
+  gitMinimal,
+
+  # build-system
   hatch-vcs,
   hatchling,
-  lib,
+
+  # dependencies
+  datalad,
+  datasalad,
   looseversion,
   more-itertools,
+
+  # optional-dependencies
+  git-annex,
+
+  # tests
   pytestCheckHook,
 }:
 
@@ -28,12 +38,12 @@ buildPythonPackage (finalAttrs: {
   env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.3.0";
 
   nativeBuildInputs = [
-    git
+    gitMinimal
   ];
 
   build-system = [
-    hatchling
     hatch-vcs
+    hatchling
   ];
 
   dependencies = [
@@ -60,6 +70,8 @@ buildPythonPackage (finalAttrs: {
   ++ finalAttrs.passthru.optional-dependencies.annex;
 
   pythonImportsCheck = [ "datalad_core" ];
+
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Core library for the datalad-framework";
