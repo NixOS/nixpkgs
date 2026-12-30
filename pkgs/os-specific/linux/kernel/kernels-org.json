@@ -5,8 +5,8 @@
         "lts": false
     },
     "6.1": {
-        "version": "6.1.196",
-        "hash": "sha256-s0SoCOvdCbX+M5XCHyaxHbdXnz1CTiaI5Jt12T0gLlw=",
+        "version": "6.1.197",
+        "hash": "sha256-vUR2m5FFZP8z3ORyuP0mW5P6MLiNTdvDnUp8knXLqyc=",
         "lts": true
     },
     "6.6": {
