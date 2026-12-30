@@ -1,16 +1,25 @@
 {
-  buildPythonPackage,
   lib,
-  setuptools,
   stdenv,
+  buildPythonPackage,
   fetchFromGitHub,
-  installShellFiles,
-  versionCheckHook,
+
+  # nativeBuildInputs
   gitMinimal,
+  installShellFiles,
+
+  # build-system
+  setuptools,
   versioneer,
-  # core
+
+  # dependencies
+  argcomplete,
+
+  # optional-dependencies
+  # core:
   platformdirs,
   chardet,
+  distro,
   iso8601,
   humanize,
   fasteners,
@@ -19,34 +28,35 @@
   tqdm,
   annexremote,
   looseversion,
-  git-annex,
   giturlparse,
-  # downloaders
+  colorama,
+  # downloaders:
   boto3,
   keyrings-alt,
   keyring,
   msgpack,
   requests,
-  # publish
+  # publish:
   python-gitlab,
-  # misc
-  argcomplete,
+  # misc:
   pyperclip,
   python-dateutil,
-  # duecredit
+  # duecredit:
   duecredit,
-  distro,
-  # win
-  colorama,
+
+  # postInstall
+  git-annex,
+
   # tests
   addBinToPathHook,
   bashInteractive,
+  curl,
+  httpretty,
+  p7zip,
   pytest-retry,
   pytest-xdist,
   pytestCheckHook,
-  p7zip,
-  curl,
-  httpretty,
+  versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
@@ -181,15 +191,15 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     addBinToPathHook
     bashInteractive
+    curl
+    git-annex
+    httpretty
     p7zip
     pytest-retry
     pytest-xdist
     pytestCheckHook
-    git-annex
-    curl
-    httpretty
-    writableTmpDirAsHomeHook
     versionCheckHook
+    writableTmpDirAsHomeHook
   ];
 
   pytestFlags = [
