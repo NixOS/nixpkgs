@@ -7,12 +7,13 @@
   nix-update-script,
   runCommand,
   stdenvNoCC,
+  versionCheckHook,
   wineWow64Packages,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "iscc";
-  version = "6.4.1";
+  version = "7.1.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -20,8 +21,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   src = fetchurl {
     url = "https://github.com/jrsoftware/issrc/releases/download/is-${
       lib.replaceString "." "_" finalAttrs.version
-    }/innosetup-${finalAttrs.version}.exe";
-    hash = "sha256-9Bdg4fGuFdIIm7arFi4hcguSrnUG7XBmezkgAGPWjjQ=";
+    }/innosetup-${finalAttrs.version}-x64.exe";
+    hash = "sha256-ilpnEcN2am5ft08oC6DjVR5xnOlFONkB/b0fj5kgs/A=";
   };
 
   nativeBuildInputs = [ innoextract ];
@@ -45,6 +46,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   dontBuild = true;
   dontConfigure = true;
