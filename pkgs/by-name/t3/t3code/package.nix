@@ -6,6 +6,7 @@
   cloudflared,
   symlinkJoin,
   makeBinaryWrapper,
+  nixosTests,
   enableAzureDevOps ? false,
   azure-cli,
   azure-cli-extensions,
@@ -118,14 +119,17 @@ symlinkJoin (finalAttrs: {
   passthru = {
     unwrapped = t3code-unwrapped;
     resourceMonitor = t3code-resource-monitor;
-  }
-  // lib.optionalAttrs withBrowser {
-    inherit browser;
-    tests.browser = callPackage ./browser-test.nix {
-      inherit browser;
-      t3code = finalAttrs.finalPackage;
+    tests = {
+      nixos = nixosTests.t3code;
+    }
+    // lib.optionalAttrs withBrowser {
+      browser = callPackage ./browser-test.nix {
+        inherit browser;
+        t3code = finalAttrs.finalPackage;
+      };
     };
   }
+  // lib.optionalAttrs withBrowser { inherit browser; }
   // t3code-unwrapped.passthru;
 
   meta = {
