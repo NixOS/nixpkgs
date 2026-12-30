@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libplist";
-  version = "2.7.0";
+  version = "2.9.1";
 
   outputs = [
     "bin"
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "libimobiledevice";
     repo = "libplist";
     rev = finalAttrs.version;
-    hash = "sha256-Rc1KwJR+Pb2lN8019q5ywERrR7WA2LuLRiEvNsZSxXc=";
+    hash = "sha256-j7s0+M97EAUd0C/7ySWHKfyAc9i1YqiNgMm+0hM4Q70=";
   };
 
   nativeBuildInputs = [
