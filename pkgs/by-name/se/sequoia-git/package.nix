@@ -9,6 +9,7 @@
   sqlite,
   pkg-config,
   installShellFiles,
+  versionCheckHook,
   cacert,
   gnupg,
   gitMinimal,
@@ -71,6 +72,10 @@ rustPlatform.buildRustPackage (final: {
   '';
 
   __structuredAttrs = true;
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  versionCheckProgramArg = "version";
 
   meta = {
     homepage = "https://sequoia-pgp.gitlab.io/sequoia-git";
