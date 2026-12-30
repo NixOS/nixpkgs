@@ -93,6 +93,11 @@ buildGoModule (finalAttrs: {
 
   tags = [ "full" ];
 
+  checkFlags = [
+    # Hardcoded dev license JWT in cmd/fleet/serve.go expires periodically
+    "-skip=^TestInitLicense/dev_license$"
+  ];
+
   doInstallCheck = true;
   versionCheckProgramArg = "version";
   nativeInstallCheckInputs = [
