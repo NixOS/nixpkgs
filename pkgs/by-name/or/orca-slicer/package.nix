@@ -45,8 +45,10 @@
   libx11,
   libnoise,
   zlib,
+  open-bamboo-networking,
   withSystemd ? clangStdenv.hostPlatform.isLinux,
   withNvidiaGLWorkaround ? false,
+  withOpenBambooNetworking ? false,
 }:
 let
   wxGTK' =
@@ -73,6 +75,11 @@ let
   # The plugin system embeds CPython 3.12 (the version is hardcoded in
   # src/slic3r/plugin/PythonInterpreter.cpp).
   python = python312;
+
+  open-bamboo-networking' = open-bamboo-networking.override {
+    clientType = "orca_slicer";
+    obnVersion = "02.08.04.99";
+  };
 in
 # Build with clang even on Linux, because GCC uses absolutely obscene amounts of memory
 # on this particular code base (OOM with 32GB memory and --cores 16 on GCC, succeeds
@@ -162,6 +169,9 @@ clangStdenv.mkDerivation (finalAttrs: {
 
     # Pick https://github.com/prusa3d/PrusaSlicer/pull/14207 to remove unused and insecure ilmbase dependency
     ./patches/no-ilmbase.patch
+
+    # Allow loading the networking plugin directly from ORCA_NETWORK_PLUGIN_DIR
+    ./patches/network-plugin-dir-env.patch
 
     # Fix build with wxWidgets 3.3.4
     # https://github.com/OrcaSlicer/OrcaSlicer/pull/16370
@@ -255,6 +265,9 @@ clangStdenv.mkDerivation (finalAttrs: {
   preFixup = ''
     gappsWrapperArgs+=(
       --set WEBKIT_DISABLE_COMPOSITING_MODE 1
+      ${lib.optionalString withOpenBambooNetworking ''
+        --set-default ORCA_NETWORK_PLUGIN_DIR "${open-bamboo-networking'}/plugins"
+      ''}
       ${lib.optionalString withNvidiaGLWorkaround ''
         --set __GLX_VENDOR_LIBRARY_NAME mesa
         --set __EGL_VENDOR_LIBRARY_FILENAMES /run/opengl-driver/share/glvnd/egl_vendor.d/50_mesa.json
