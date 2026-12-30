@@ -56,5 +56,12 @@ stdenv.mkDerivation (finalAttrs: {
       sstef
     ];
     platforms = lib.platforms.all;
+    knownVulnerabilities = [
+      "CVE-2026-109347"
+      "CVE-2026-145605"
+      "CVE-2026-100697"
+      "GHSA-g58q-jvwr-x3pg"
+      "GHSA-ppcf-545x-q33p"
+    ];
   };
 })
