@@ -7,6 +7,8 @@
   ctestCheckHook,
   imath,
   libdeflate,
+  openjph,
+  zstd,
   pkg-config,
   libjxl,
   pkgsCross,
@@ -50,10 +52,14 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     pkg-config
   ];
+
   propagatedBuildInputs = [
     imath
     libdeflate
+    openjph
+    zstd
   ];
+
   nativeCheckInputs = [
     ctestCheckHook
   ];
