@@ -12,22 +12,22 @@ vscode-utils.buildVscodeMarketplaceExtension {
       sources = {
         "x86_64-linux" = {
           arch = "linux-x64";
-          hash = "sha256-cSPi2dDnGVcNA3fuNVSkM8LBssVa6JhMfn4l/Ao2BA8=";
+          hash = "sha256-Emc52vWrB3c6jfCaogmI1AYLEmb4Em6fZXQPz05InlY=";
         };
         "aarch64-linux" = {
           arch = "linux-arm64";
-          hash = "sha256-9rkSDhOQQHStdUcd5VQAWIeAXptseqW0+CiKgAwW4dA=";
+          hash = "sha256-xarqqRXvH5An5XsYG80T6ApUIzqxOE+6ENyK391cId4=";
         };
         "aarch64-darwin" = {
           arch = "darwin-arm64";
-          hash = "sha256-Hkh9GOM7GCo2MO+Y3uUe70EexAOInfjm+t0+CLzMLzI=";
+          hash = "sha256-MLo1HS0j/qA0zGJx2kJLF2DAcKkXaBCQrQxtn2cyBV0=";
         };
       };
     in
     {
       name = "ruff";
       publisher = "charliermarsh";
-      version = "2026.100.0";
+      version = "2026.102.0";
     }
     // sources.${stdenvNoCC.hostPlatform.system}
       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
