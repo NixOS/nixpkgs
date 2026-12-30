@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastprogress";
-  version = "1.1.6";
+  version = "1.1.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AnswerDotAI";
     repo = "fastprogress";
     tag = finalAttrs.version;
-    hash = "sha256-KQ8CYS+SSTve905k695w3TjCFBdWxGR3PqDsYTV8b4k=";
+    hash = "sha256-Hs0XYNz0WeGVG5Evb1bJlfwquk9bVrYESOO6rZCCBAk=";
   };
 
   build-system = [ setuptools ];
