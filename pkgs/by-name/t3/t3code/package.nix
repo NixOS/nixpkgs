@@ -28,8 +28,9 @@
   enableOpencode ? false,
   opencode,
   enableResourceMonitor ? true,
+  enableT3Connect ? true,
   enableTelemetry ? false,
-  t3code-unwrapped ? callPackage ./unwrapped.nix { },
+  t3code-unwrapped ? callPackage ./unwrapped.nix { inherit enableT3Connect; },
   t3code-resource-monitor ? callPackage ./resource-monitor.nix { inherit t3code-unwrapped; },
 }:
 
@@ -61,7 +62,7 @@ let
       (lib.makeBinPath runtimePackages)
     ]
     # Use nixpkgs cloudflared for T3 Connect instead of downloading a copy at runtime.
-    ++ [
+    ++ lib.optionals enableT3Connect [
       "--set-default"
       "T3CODE_CLOUDFLARED_PATH"
       (lib.getExe cloudflared)

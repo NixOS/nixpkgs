@@ -2,6 +2,7 @@
   cctools,
   copyDesktopItems,
   electron_44,
+  enableT3Connect ? true,
   fetchFromGitHub,
   installShellFiles,
   jq,
@@ -62,6 +63,11 @@ stdenv.mkDerivation (
       mkdir -p .generated/third-party-licenses/spdx/v3.28.0
       cp ${spdx-license-list-data.json}/json/details/*.json \
         .generated/third-party-licenses/spdx/v3.28.0
+    ''
+    + lib.optionalString enableT3Connect ''
+      # Bake the public T3 Connect identifiers into the build, matching official
+      # release builds.
+      cp .env.example .env
     '';
 
     nativeBuildInputs = [
