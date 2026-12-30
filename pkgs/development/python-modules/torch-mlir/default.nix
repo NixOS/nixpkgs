@@ -26,15 +26,15 @@ buildPythonPackage.override { stdenv = clangStdenv; } (
   in
   {
     pname = "torch-mlir";
-    version = "0-unstable-2026-12-28";
+    version = "20261101-unstable-2026-12-30";
     pyproject = false;
 
     src = fetchFromGitHub {
       owner = "llvm";
       repo = "torch-mlir";
-      rev = "7d5b120fba4ff73390d7dead9654f1eb007c8740";
+      rev = "ef8807b6cfc9a0539453febb96558bbce20f7b9e";
       fetchSubmodules = true;
-      hash = "sha256-RU+Gs35c+YhR7V+22pW1W0Y1dPF0y8ksx26L1ncLbvE=";
+      hash = "sha256-1s5Udn66cOPpmEEQwXUGrxdvWNyGUOByENAUH3iJ/w8=";
     };
 
     requiredSystemFeatures = [ "big-parallel" ];
