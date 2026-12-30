@@ -63,7 +63,14 @@ stdenv.mkDerivation rec {
     moltenvk.dev
   ];
 
-  libraryPath = lib.strings.makeLibraryPath [ vulkan-loader ];
+  libraryPath = lib.strings.makeLibraryPath (
+    [ vulkan-loader ]
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      libx11
+      libxcb
+      wayland
+    ]
+  );
 
   dontPatchELF = true;
 
