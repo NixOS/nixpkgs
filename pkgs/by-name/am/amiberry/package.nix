@@ -70,7 +70,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Optimized Amiga emulator for Linux/macOS";
     license = lib.licenses.gpl3;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ samirbgno ];
+    maintainers = with lib.maintainers; [
+      samirbgno
+      iedame
+    ];
     mainProgram = "amiberry";
   };
 })
