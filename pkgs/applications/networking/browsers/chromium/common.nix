@@ -1047,12 +1047,6 @@ let
           chmod -x third_party/dawn/third_party/webgpu-cts/tools/run_deno
         fi
 
-        # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
-        substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
-          --replace \
-            'return sandbox_binary;' \
-            'return base::FilePath(GetDevelSandboxPath());'
-
         substituteInPlace services/audio/audio_sandbox_hook_linux.cc \
           --replace \
             '/usr/share/alsa/' \
