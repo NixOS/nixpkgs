@@ -2,29 +2,27 @@
   buildPythonPackage,
   fetchFromGitHub,
   lib,
-  flit-core_3,
+  flit-core,
   jinja2,
   pytestCheckHook,
   railroad-diagrams,
   pyparsing,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pyparsing";
-  version = "3.3.2";
+  version = "3.3.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyparsing";
     repo = "pyparsing";
-    tag = version;
-    hash = "sha256-TlYl57JdMJzpCUkHMLiQuCb24UXoNFFTShfqcgrmZm8=";
+    tag = finalAttrs.version;
+    hash = "sha256-ewohx7nMsO8GHwzd8feEoRm3hmjx6nupScBfjki8sp0=";
   };
 
-  nativeBuildInputs = [ flit-core_3 ];
+  build-system = [ flit-core ];
 
-  # circular dependencies with pytest if enabled by default
-  doCheck = false;
   nativeCheckInputs = [
     jinja2
     pytestCheckHook
@@ -33,14 +31,9 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "pyparsing" ];
 
-  passthru.tests = {
-    check = pyparsing.overridePythonAttrs (_: {
-      doCheck = true;
-    });
-  };
-
   meta = {
     homepage = "https://github.com/pyparsing/pyparsing";
+    changelog = "https://github.com/pyparsing/pyparsing/blob/${finalAttrs.src.tag}/CHANGES";
     description = "Python library for creating PEG parsers";
     longDescription = ''
       The pyparsing module is an alternative approach to creating and executing
@@ -51,4 +44,4 @@ buildPythonPackage rec {
     license = lib.licenses.mit;
     maintainers = [ ];
   };
-}
+})
