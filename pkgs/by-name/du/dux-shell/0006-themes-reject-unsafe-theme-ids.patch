@@ -1,0 +1,173 @@
+From 04c0ed2dd4fb7041d67d1612905fbd32716be2cd Mon Sep 17 00:00:00 2001
+From: Dayan Cabrera Corvo <155103930+DayanCabrera2003@users.noreply.github.com>
+Date: Wed, 9 Dec 2026 11:39:10 -0300
+Subject: [PATCH] themes: reject unsafe theme IDs
+
+Backported from commit 04c0ed2dd4fb7041d67d1612905fbd32716be2cd
+("Hardening: shell quoting, private dirs instead of /tmp, and id validation"),
+keeping only the theme-ID validation changes.
+
+---
+diff --git a/core/internal/themes/manager.go b/core/internal/themes/manager.go
+index e6ede02..ff397f2 100644
+--- a/core/internal/themes/manager.go
++++ b/core/internal/themes/manager.go
+@@ -7,6 +7,7 @@ import (
+ 	"path/filepath"
+ 
+ 	"github.com/duxlabs-dev/dux-shell/core/internal/log"
++	"github.com/duxlabs-dev/dux-shell/core/internal/utils"
+ 	"github.com/duxlabs-dev/dux-shell/core/internal/version"
+ 	"github.com/spf13/afero"
+ )
+@@ -38,7 +39,10 @@ func getThemesDir() string {
+ }
+ 
+ func (m *Manager) IsInstalled(theme Theme) (bool, error) {
+-	path := m.getInstalledPath(theme.ID)
++	path, err := m.getInstalledPath(theme.ID)
++	if err != nil {
++		return false, err
++	}
+ 	exists, err := afero.Exists(m.fs, path)
+ 	if err != nil {
+ 		return false, err
+@@ -46,16 +50,26 @@ func (m *Manager) IsInstalled(theme Theme) (bool, error) {
+ 	return exists, nil
+ }
+ 
+-func (m *Manager) getInstalledDir(themeID string) string {
+-	return filepath.Join(m.themesDir, themeID)
++func (m *Manager) getInstalledDir(themeID string) (string, error) {
++	if !utils.IsSafePathComponent(themeID) {
++		return "", fmt.Errorf("invalid theme id: %q", themeID)
++	}
++	return filepath.Join(m.themesDir, themeID), nil
+ }
+ 
+-func (m *Manager) getInstalledPath(themeID string) string {
+-	return filepath.Join(m.getInstalledDir(themeID), "theme.json")
++func (m *Manager) getInstalledPath(themeID string) (string, error) {
++	dir, err := m.getInstalledDir(themeID)
++	if err != nil {
++		return "", err
++	}
++	return filepath.Join(dir, "theme.json"), nil
+ }
+ 
+ func (m *Manager) Install(theme Theme, registryThemeDir string) error {
+-	themeDir := m.getInstalledDir(theme.ID)
++	themeDir, err := m.getInstalledDir(theme.ID)
++	if err != nil {
++		return err
++	}
+ 
+ 	exists, err := afero.DirExists(m.fs, themeDir)
+ 	if err != nil {
+@@ -89,6 +103,9 @@ func (m *Manager) copyPreviewFiles(srcDir, dstDir string, theme Theme) {
+ 
+ 	if theme.Variants != nil {
+ 		for _, v := range theme.Variants.Options {
++			if !utils.IsSafePathComponent(v.ID) {
++				continue
++			}
+ 			previews = append(previews,
+ 				fmt.Sprintf("preview-%s.svg", v.ID),
+ 				fmt.Sprintf("preview-%s-dark.svg", v.ID),
+@@ -122,7 +139,10 @@ func (m *Manager) InstallFromRegistry(registry *Registry, themeID string) error
+ }
+ 
+ func (m *Manager) Update(theme Theme) error {
+-	themePath := m.getInstalledPath(theme.ID)
++	themePath, err := m.getInstalledPath(theme.ID)
++	if err != nil {
++		return err
++	}
+ 
+ 	exists, err := afero.Exists(m.fs, themePath)
+ 	if err != nil {
+@@ -150,7 +170,10 @@ func (m *Manager) Uninstall(theme Theme) error {
+ }
+ 
+ func (m *Manager) UninstallByID(themeID string) error {
+-	themeDir := m.getInstalledDir(themeID)
++	themeDir, err := m.getInstalledDir(themeID)
++	if err != nil {
++		return err
++	}
+ 
+ 	exists, err := afero.DirExists(m.fs, themeDir)
+ 	if err != nil {
+@@ -200,7 +223,10 @@ func (m *Manager) ListInstalled() ([]string, error) {
+ }
+ 
+ func (m *Manager) GetInstalledTheme(themeID string) (*Theme, error) {
+-	themePath := m.getInstalledPath(themeID)
++	themePath, err := m.getInstalledPath(themeID)
++	if err != nil {
++		return nil, err
++	}
+ 
+ 	data, err := afero.ReadFile(m.fs, themePath)
+ 	if err != nil {
+diff --git a/core/internal/themes/manager_test.go b/core/internal/themes/manager_test.go
+new file mode 100644
+index 0000000..bcdfdf3
+--- /dev/null
++++ b/core/internal/themes/manager_test.go
+@@ -0,0 +1,33 @@
++package themes
++
++import (
++	"testing"
++
++	"github.com/spf13/afero"
++)
++
++func TestManagerRejectsUnsafeThemeIDs(t *testing.T) {
++	for _, id := range []string{"", ".", "..", "../..", "../../..", "a/b", `a\b`} {
++		t.Run(id, func(t *testing.T) {
++			fs := afero.NewMemMapFs()
++			m := &Manager{fs: fs, themesDir: "/home/u/.config/dms/themes"}
++			keep := "/home/u/.config/dms/settings.json"
++			if err := afero.WriteFile(fs, keep, []byte("{}"), 0o644); err != nil {
++				t.Fatal(err)
++			}
++
++			if err := m.UninstallByID(id); err == nil {
++				t.Fatal("UninstallByID accepted an unsafe id")
++			}
++			if err := m.Install(Theme{ID: id, Name: "evil"}, "/registry/themes/evil"); err == nil {
++				t.Fatal("Install accepted an unsafe id")
++			}
++			if exists, _ := afero.Exists(fs, keep); !exists {
++				t.Fatal("an unsafe theme id removed files outside the themes dir")
++			}
++			if exists, _ := afero.Exists(fs, "/home/u/.config/theme.json"); exists {
++				t.Fatal("an unsafe theme id wrote outside the themes dir")
++			}
++		})
++	}
++}
+diff --git a/core/internal/utils/paths.go b/core/internal/utils/paths.go
+index f030cc3..1b9acf6 100644
+--- a/core/internal/utils/paths.go
++++ b/core/internal/utils/paths.go
+@@ -24,6 +24,15 @@ func XDGConfigHome() string { return paths.XDGConfigHome() }
+ 
+ func ExpandPath(path string) (string, error) { return paths.ExpandPath(path) }
+ 
++// IsSafePathComponent rejects ids that aren't a single path component, so filepath.Join can't
++// resolve (and later RemoveAll) outside the directory they are joined to.
++func IsSafePathComponent(s string) bool {
++	if s == "" || s == "." || s == ".." {
++		return false
++	}
++	return !strings.ContainsAny(s, "/\\")
++}
++
+ func XDGPicturesDir() string {
+ 	if dir := os.Getenv("XDG_PICTURES_DIR"); dir != "" {
+ 		if expanded, err := ExpandPath(dir); err == nil {
+-- 
+2.56.1

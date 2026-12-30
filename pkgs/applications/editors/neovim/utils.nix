@@ -11,8 +11,6 @@
   wrapNeovimUnstable,
 }:
 let
-  inherit (vimUtils) toVimPlugin;
-
   /*
     transform all plugins into an attrset
     { optional = bool; plugin = package; }
@@ -300,47 +298,47 @@ let
         name = toGrammarName grammar;
       in
 
-      (toVimPlugin (
-        stdenv.mkDerivation (finalAttrs: {
-          pname = "nvim-treesitter-grammar-${name}";
-          inherit (grammar) version;
+      stdenv.mkDerivation (finalAttrs: {
+        name = "vimplugin-${finalAttrs.pname}-${finalAttrs.version}";
+        pname = "nvim-treesitter-grammar-${name}";
+        inherit (grammar) version;
 
-          origGrammar = grammar;
-          grammarName = name;
+        origGrammar = grammar;
+        grammarName = name;
 
-          # Queries for nvim-treesitter's (not just tree-sitter's) officially
-          # supported languages are bundled with nvim-treesitter
-          # Queries from repositories for such languages are incompatible
-          # with nvim's implementation of treesitter.
-          #
-          # We try our best effort to only include queries for niche languages
-          # (there are grammars for them in nixpkgs, but they're in
-          # `tree-sitter-grammars.tree-sitter-*`; `vimPlugins.nvim-treesitter-parsers.*`
-          # only includes officially supported languages)
-          #
-          # To use grammar for a niche language, users usually do:
-          #   packages.all.start = with final.vimPlugins; [
-          #     (pkgs.neovimUtils.grammarToPlugin pkgs.tree-sitter-grammars.tree-sitter-LANG)
-          #   ]
-          #
-          # See also https://github.com/NixOS/nixpkgs/pull/344849#issuecomment-2381447839
-          installQueries = !isNvimGrammar grammar;
+        # Queries for nvim-treesitter's (not just tree-sitter's) officially
+        # supported languages are bundled with nvim-treesitter
+        # Queries from repositories for such languages are incompatible
+        # with nvim's implementation of treesitter.
+        #
+        # We try our best effort to only include queries for niche languages
+        # (there are grammars for them in nixpkgs, but they're in
+        # `tree-sitter-grammars.tree-sitter-*`; `vimPlugins.nvim-treesitter-parsers.*`
+        # only includes officially supported languages)
+        #
+        # To use grammar for a niche language, users usually do:
+        #   packages.all.start = with final.vimPlugins; [
+        #     (pkgs.neovimUtils.grammarToPlugin pkgs.tree-sitter-grammars.tree-sitter-LANG)
+        #   ]
+        #
+        # See also https://github.com/NixOS/nixpkgs/pull/344849#issuecomment-2381447839
+        installQueries = !isNvimGrammar grammar;
 
-          dontUnpack = true;
-          __structuredAttrs = true;
+        dontUnpack = true;
+        __structuredAttrs = true;
 
-          nativeBuildInputs = [ toNvimTreesitterGrammar ];
+        nativeBuildInputs = [ toNvimTreesitterGrammar ];
 
-          passthru = grammar.passthru or { } // {
-            isTreesitterGrammar = true;
-          };
+        passthru = grammar.passthru or { } // {
+          isTreesitterGrammar = true;
+          vimPlugin = true;
+        };
 
-          meta = {
-            platforms = lib.platforms.all;
-          }
-          // grammar.meta;
-        })
-      ));
+        meta = {
+          platforms = lib.platforms.all;
+        }
+        // grammar.meta;
+      });
 
   /*
     Fork of vimUtils.packDir that additionally generates a propagated-build-inputs-file that

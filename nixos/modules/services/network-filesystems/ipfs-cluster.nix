@@ -84,7 +84,7 @@ in
         pkgs.ipfs-cluster
       ];
       environment.IPFS_CLUSTER_PATH = cfg.dataDir;
-      wantedBy = [ "default.target" ];
+      wantedBy = [ "multi-user.target" ];
 
       serviceConfig = {
         ExecStart = [
