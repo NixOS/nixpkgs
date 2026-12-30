@@ -8,7 +8,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pylatexenc";
-  version = "2.11";
+  version = "2.12";
 
   pyproject = true;
 
@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
     owner = "phfaist";
     repo = "pylatexenc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Zv3Sjx0YpSCnoHHf3CSiGaFMS7FNgUUwvIxNX/k9tOg=";
+    hash = "sha256-mjnHga7v7UmB93uSSwQ+Oras2GKjff0VJfu2uFrLRU4=";
   };
 
   build-system = [ setuptools ];
