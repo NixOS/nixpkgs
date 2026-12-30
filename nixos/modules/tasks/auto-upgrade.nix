@@ -405,11 +405,21 @@ in
         in
         if cfg.rollback.enable then
           ''
+            activate_unit="nixos-upgrade-activate"
+            rollback_unit="nixos-upgrade-rollback"
+
+            # If the parent was stopped, the live system may still be awaiting
+            # verification. Let its guard finish before considering profile repair.
+            pending="$(${systemctl} list-units --no-legend --state=active,activating,deactivating \
+              "''${rollback_unit}.timer" "''${rollback_unit}.service" "''${activate_unit}.service")"
+            if [ -n "$pending" ]; then
+              echo "Previous NixOS upgrade is still awaiting verification or rollback" >&2
+              exit 1
+            fi
+
             prev="$(${readlink} -f /run/current-system)"
             tmpdir="$(${mktemp} -d /run/nixos-upgrade-rollback.XXXXXX)"
             state_file="$tmpdir/state"
-            activate_unit="nixos-upgrade-activate"
-            rollback_unit="nixos-upgrade-rollback"
             trap '${rm} -rf "$tmpdir"' EXIT
 
             # Stream build output to the journal; nixos-rebuild build
@@ -469,9 +479,6 @@ in
               ${systemctl} start "''${rollback_unit}.service" || true
               disarm_rollback
             }
-
-            ${systemctl} stop "''${rollback_unit}.timer" "''${rollback_unit}.service" "''${activate_unit}.service" 2>/dev/null || true
-            ${systemctl} reset-failed "''${rollback_unit}.timer" "''${rollback_unit}.service" "''${activate_unit}.service" 2>/dev/null || true
 
             # Transient units live in /run/systemd/transient, so switch-to-configuration's
             # daemon-reload and unit reconciliation never cancel this guard timer.
