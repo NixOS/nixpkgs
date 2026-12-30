@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-constraint2";
-  version = "2.5.0";
+  version = "2.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-constraint";
     repo = "python-constraint";
     tag = finalAttrs.version;
-    hash = "sha256-VTecK82VSDoUOkPnuC+PnQYPjPBsaPeWCqm2st6Wwvg=";
+    hash = "sha256-80JuNLTsdcuKWeObwQwyjHiNz+WEz+PkEYQxXEU0Qgo=";
   };
 
   build-system = [
