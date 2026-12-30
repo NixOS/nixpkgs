@@ -78,7 +78,7 @@ buildPythonPackage (finalAttrs: {
     zstd
   ];
   mesonFlags = [
-    (lib.mesonBool "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
+    (lib.mesonEnable "avx2" stdenv.hostPlatform.avx2Support)
   ]
   ++ map (feat: lib.mesonOption "system_${feat}" "enabled") [
     "blosc"
