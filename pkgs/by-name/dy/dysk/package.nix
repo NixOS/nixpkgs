@@ -23,8 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postInstall = ''
-    installManPage $releaseDir/build/*/out/dysk.1
-    installShellCompletion $releaseDir/build/*/out/{dysk.bash,dysk.fish,_dysk}
+    installManPage $releaseDir/build/dysk/*/out/dysk.1
+    installShellCompletion $releaseDir/build/dysk/*/out/{dysk.bash,dysk.fish,_dysk}
   '';
 
   meta = {
