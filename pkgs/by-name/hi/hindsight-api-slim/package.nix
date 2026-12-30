@@ -43,6 +43,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "opentelemetry-exporter-otlp-proto-http"
     "opentelemetry-semantic-conventions"
     "greenlet"
+    "sqlalchemy"
   ];
 
   dependencies =
