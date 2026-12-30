@@ -1,4 +1,5 @@
 {
+  abseil-cpp,
   autoconf,
   automake,
   boost,
@@ -13,13 +14,18 @@
   libde265,
   icu,
   lib,
-  nodejs-slim,
+  # code changes needed to go to 25 which
+  # removes SlowBuffer
+  nodejs-slim_24,
+  nodejs_24,
   openssl,
   pkg-config,
   python3,
   qt5,
   runCommand,
+  simdutf,
   stdenv,
+  temporal_capi,
   writers,
   writeScript,
   onlyoffice-documentserver,
@@ -27,6 +33,7 @@
 }:
 
 let
+  nodejs-slim = nodejs-slim_24;
   openssl' = openssl.override {
     enableMD2 = true;
     static = true;
@@ -180,6 +187,7 @@ let
     sourceRoot = "${finalAttrs.src.name}/vendor/framework7-react";
 
     npmDepsHash = "sha256-EBUseLFZ5Hc1DHRWL/2erOjlxfm4wHgyIURi5XTXNP8=";
+    nodejs = nodejs_24;
 
     dontNpmBuild = true;
 
@@ -241,6 +249,7 @@ let
     ];
 
     npmDepsHash = "sha256-n+qrL5yseBLKtszhoxNSeqsoGtxnhXJox/r+WRpy5ZY=";
+    nodejs = nodejs_24;
 
     nativeBuildInputs = [
       autoconf
@@ -709,6 +718,7 @@ let
       # https://github.com/ONLYOFFICE/core/pull/1631
       ./doctrenderer-format-security.patch
       ./doctrenderer-v8-iterator.patch
+      ./doctrenderer-v8-parseJson.patch
       ./fontengine-format-security.patch
       ./v8_updates.patch
       ./common-v8-no-compress-pointers.patch
@@ -889,12 +899,25 @@ let
       pdffile
       xpsfile
       djvufile
+
+      abseil-cpp
+      simdutf
+      temporal_capi
     ];
     qmakeFlags =
       qmakeFlags
       ++ icuQmakeFlags
       ++ [
+        "QMAKE_LFLAGS+=-labsl_hash"
+        "QMAKE_LFLAGS+=-labsl_raw_hash_set"
+        "QMAKE_LFLAGS+=-labsl_kernel_timeout_internal"
+        "QMAKE_LFLAGS+=-labsl_str_format_internal"
+        "QMAKE_LFLAGS+=-labsl_synchronization"
+        "QMAKE_LFLAGS+=-labsl_throw_delegate"
+        "QMAKE_LFLAGS+=-labsl_time_zone"
         "QMAKE_LFLAGS+=-licui18n"
+        "QMAKE_LFLAGS+=-lsimdutf"
+        "QMAKE_LFLAGS+=-ltemporal_capi"
       ];
     preConfigure = ''
       source ${fixIcu}
@@ -975,12 +998,25 @@ buildCoreComponent "X2tConverter/build/Qt" {
     odfformatlib
     starmath
     ooxmlsignature
+
+    abseil-cpp
+    simdutf
+    temporal_capi
   ];
   qmakeFlags =
     qmakeFlags
     ++ icuQmakeFlags
     ++ [
+      "QMAKE_LFLAGS+=-labsl_hash"
+      "QMAKE_LFLAGS+=-labsl_raw_hash_set"
+      "QMAKE_LFLAGS+=-labsl_kernel_timeout_internal"
+      "QMAKE_LFLAGS+=-labsl_str_format_internal"
+      "QMAKE_LFLAGS+=-labsl_synchronization"
+      "QMAKE_LFLAGS+=-labsl_throw_delegate"
+      "QMAKE_LFLAGS+=-labsl_time_zone"
       "QMAKE_LFLAGS+=-licui18n"
+      "QMAKE_LFLAGS+=-lsimdutf"
+      "QMAKE_LFLAGS+=-ltemporal_capi"
       "X2tConverter.pro"
     ];
   preConfigure = ''

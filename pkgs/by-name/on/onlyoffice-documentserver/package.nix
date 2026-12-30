@@ -9,6 +9,7 @@
   lib,
   lndir,
   nixosTests,
+  nodejs_24,
   pkg-config,
   runCommand,
   stdenv,
@@ -53,6 +54,7 @@ let
     src = server-src;
     sourceRoot = "${finalAttrs.src.name}/Common";
     npmDepsHash = "sha256-zFGqDtnNFzXCwp6uvK04GDMRG6BATv6ti3Wi8ikLjBU=";
+    nodejs = nodejs_24;
     dontNpmBuild = true;
     postPatch = ''
       # https://github.com/ONLYOFFICE/build_tools/blob/ef8153c053bed41909ceb0762b124f8fe7faa0a7/scripts/build_server.py#L34
@@ -74,6 +76,7 @@ let
     ];
     npmDepsHash = "sha256-xpissa3UVBdQcFcRmW33lV+NSihKuNMDvEk3JAVijhc=";
     npmFlags = [ "--loglevel=verbose" ];
+    nodejs = nodejs_24;
     dontNpmBuild = true;
     postInstall = ''
       # it would be neater if this were a 'ln -s', but this is not possible
@@ -94,6 +97,7 @@ let
     sourceRoot = "${finalAttrs.src.name}/FileConverter";
 
     npmDepsHash = "sha256-zGLZBbQYV2z0HgQKISKVhclRKbMB8RYEX13H0mB6qJw=";
+    nodejs = nodejs_24;
 
     dontNpmBuild = true;
 
