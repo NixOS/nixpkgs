@@ -22437,6 +22437,11 @@
     githubId = 1839979;
     name = "Niklas Thörne";
   };
+  ntrop6 = {
+    github = "ntrop6";
+    githubId = 80453846;
+    name = "Oto";
+  };
   ntsk = {
     email = "ntsk@ntsk.jp";
     github = "ntsk";
