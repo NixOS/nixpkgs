@@ -9,12 +9,12 @@
 
 buildPythonPackage rec {
   pname = "validobj";
-  version = "1.6";
+  version = "2.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-dXUvInNYkl10zdGQhJ6h1JqCNlZ+VsvwnEMb2xj6qOA=";
+    hash = "sha256-xmaQ7WrI0RWpzQxh7sa4CcveIa+NjWi6vMDtnot3ww0=";
   };
 
   build-system = [ flit-core ];
