@@ -195,14 +195,8 @@ stdenv.mkDerivation (
     ];
 
     postPatch =
-      lib.optionalString wasmSupport ''
-        substituteInPlace src/nvim/CMakeLists.txt \
-          --replace-fail \
-            'find_package(Wasmtime 36.0 EXACT REQUIRED)' \
-            'find_package(Wasmtime REQUIRED)'
-      ''
       # nvim --version output retains compilation flags and references to build tools
-      + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+      lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
         sed -i runtime/CMakeLists.txt \
           -e "s|\".*/bin/nvim|\${stdenv.hostPlatform.emulator buildPackages} &|g"
         sed -i src/nvim/po/CMakeLists.txt \
