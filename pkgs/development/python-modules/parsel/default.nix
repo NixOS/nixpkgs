@@ -6,7 +6,6 @@
   hatchling,
   jmespath,
   lxml,
-  packaging,
   psutil,
   pytestCheckHook,
   sybil,
@@ -29,7 +28,6 @@ buildPythonPackage (finalAttrs: {
     cssselect
     jmespath
     lxml
-    packaging
     w3lib
   ];
 
