@@ -2,7 +2,7 @@
   lib,
   stdenv,
   bundlerEnv,
-  ruby,
+  ruby_3_4,
   bundlerUpdateScript,
 }:
 
@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
     let
       env = bundlerEnv {
         name = "watson-ruby-gems-${version}";
-        inherit ruby;
+        ruby = ruby_3_4;
         # expects Gemfile, Gemfile.lock and gemset.nix in the same directory
         gemdir = ./.;
       };

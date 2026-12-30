@@ -1,11 +1,13 @@
 {
   lib,
   bundlerApp,
+  ruby_3_4,
   bundlerUpdateScript,
 }:
 
 bundlerApp {
   pname = "drake";
+  ruby = ruby_3_4;
   gemdir = ./.;
   exes = [ "drake" ];
 

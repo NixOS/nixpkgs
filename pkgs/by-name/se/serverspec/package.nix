@@ -1,6 +1,6 @@
 {
   lib,
-  ruby,
+  ruby_3_4,
   bundlerApp,
   bundlerUpdateScript,
 }:
@@ -9,7 +9,7 @@ bundlerApp {
   pname = "serverspec";
   gemdir = ./.;
 
-  inherit ruby;
+  ruby = ruby_3_4;
 
   exes = [ "serverspec-init" ];
 
