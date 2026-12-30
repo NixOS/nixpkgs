@@ -33,7 +33,7 @@ python3.pkgs.buildPythonApplication rec {
     enamlx
     twisted
     lxml
-    qreactor
+    qt-reactor
     jsonpickle
     pyserial
     pycups

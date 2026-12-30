@@ -18,7 +18,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
     # it does not matter which binary is fetched. Using only a single
     # hash makes this easier to maintain.
     arch = "linux-x64";
-    hash = "sha256-zANHyrwcpfSLsp32dohZPZjn/MzvKT/jJvxtvw7ovAU=";
+    hash = "sha256-JhOEp5kPzV1mMJlmAM2taHy5xKMejaxSF/dPACFDaQg=";
   };
 
   nativeBuildInputs = [
