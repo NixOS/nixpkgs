@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "basedpyright";
-  version = "1.40.2";
+  version = "1.40.3";
 
   src = fetchFromGitHub {
     owner = "detachhead";
     repo = "basedpyright";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HiF6TaZWuRisPBJ8a39SwnTGL+ghv4LQ0v5zuq/RPaA=";
+    hash = "sha256-jPveCDOWUP56nxAELvEsBoXlE+rvr1pZZyNRilXfgh8=";
   };
 
   # packages/pyright bundles ../pyright-internal, so both workspaces' deps are needed.
@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_11;
     fetcherVersion = 5;
-    hash = "sha256-/81bd9hAeNQweWk8UOTDZHewbCT55Sa2GbYGYYvMR5c=";
+    hash = "sha256-7r+riYq2xagUKSFUbe/4vzQa6vQxHjfOCU4YYyXNE9g=";
   };
 
   strictDeps = true;
