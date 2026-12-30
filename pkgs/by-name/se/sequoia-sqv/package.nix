@@ -30,18 +30,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     nettle_3
   ];
-  # Install shell completion files and manual pages. Unfortunately it is hard to
-  # predict the paths to all of these files generated during the build, and it
-  # is impossible to control these using `$OUT_DIR` or alike, as implied by
-  # upstream's `build.rs`. This is a general Rust issue also discussed in
-  # https://github.com/rust-lang/cargo/issues/9661, also discussed upstream at:
-  # https://gitlab.com/sequoia-pgp/sequoia-wot/-/issues/56
+
+  env.ASSET_OUT_DIR = "target";
+
   postInstall = ''
-    installManPage target/*/release/build/*/out/man-pages/sqv.1
+    installManPage ${finalAttrs.env.ASSET_OUT_DIR}/man-pages/sqv.1
     installShellCompletion --cmd sqv \
-      --zsh target/*/release/build/*/out/shell-completions/_sqv \
-      --bash target/*/release/build/*/out/shell-completions/sqv.bash \
-      --fish target/*/release/build/*/out/shell-completions/sqv.fish
+      --zsh ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/_sqv \
+      --bash ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sqv.bash \
+      --fish ${finalAttrs.env.ASSET_OUT_DIR}/shell-completions/sqv.fish
   '';
 
   doCheck = true;
