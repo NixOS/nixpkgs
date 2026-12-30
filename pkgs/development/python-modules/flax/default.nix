@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
 
   # build-system
   setuptools,
@@ -47,6 +48,16 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-ERyzGKGu/8Cj5pPwiRatNOACPfwDiwjeqnBWkcnLD4k=";
   };
 
+  patches = [
+    # Fix NNX with jax>=0.12.2; merged upstream after v0.12.12:
+    # https://github.com/google/flax/pull/5640
+    (fetchpatch {
+      name = "fix-nnx-jax-0.12.2.patch";
+      url = "https://github.com/google/flax/commit/b3243f77ac3bb4a83c490357ff8a6b0444836adb.patch";
+      hash = "sha256-PzHmmVmQtVBsd5gqB+3k4GGj6nPoxKSURTqO3QN8fSs=";
+    })
+  ];
+
   build-system = [
     setuptools
     setuptools-scm
@@ -66,7 +77,10 @@ buildPythonPackage (finalAttrs: {
     typing-extensions
   ];
 
-  pythonImportsCheck = [ "flax" ];
+  pythonImportsCheck = [
+    "flax"
+    "flax.nnx"
+  ];
 
   nativeCheckInputs = [
     cloudpickle
