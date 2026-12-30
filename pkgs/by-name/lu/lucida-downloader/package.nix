@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall =
     let
-      path = "target/*/release/build/lucida-downloader-*/out";
+      path = "target/*/release/build/lucida-downloader/*/out";
     in
     ''
       installShellCompletion \
