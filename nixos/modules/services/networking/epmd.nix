@@ -21,7 +21,7 @@ in
         Erlang computations.
       '';
     };
-    package = lib.mkPackageOption pkgs [ "beamPackages" "erlang" ] { };
+    package = lib.mkPackageOption pkgs [ "beamPackages" "erlang" "epmd" ] { };
     listenStream = lib.mkOption {
       type = oneOf [
         str
