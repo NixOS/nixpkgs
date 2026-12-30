@@ -4,15 +4,7 @@
   fetchFromGitHub,
 }:
 
-let
-  pythonPackages = python3Packages.overrideScope (
-    final: prev: {
-      # Necessary until fastmcp works with mcp 2.x
-      mcp = final.mcp_1;
-    }
-  );
-in
-pythonPackages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "powerview";
   version = "2026.2.1";
   pyproject = true;
@@ -32,9 +24,9 @@ pythonPackages.buildPythonApplication (finalAttrs: {
 
   pythonRelaxDeps = [ "chardet" ];
 
-  build-system = with pythonPackages; [ setuptools ];
+  build-system = with python3Packages; [ setuptools ];
 
-  dependencies = with pythonPackages; [
+  dependencies = with python3Packages; [
     chardet
     dnspython
     dsinternals
@@ -51,7 +43,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     validators
   ];
 
-  optional-dependencies = with pythonPackages; {
+  optional-dependencies = with python3Packages; {
     mcp = [
       mcp
     ];
