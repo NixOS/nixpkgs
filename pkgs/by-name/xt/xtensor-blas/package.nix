@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xtensor-blas";
-  version = "0.23.0";
+  version = "0.24.0";
 
   src = fetchFromGitHub {
     owner = "xtensor-stack";
     repo = "xtensor-blas";
     tag = finalAttrs.version;
-    hash = "sha256-3g84TMOBWq9q8O6GipwdsugjGhPwkZE1cXbRsnVp3Ls=";
+    hash = "sha256-ayXZR97AqTPZVIrWNtxV5fUBNzieU586WCCVyW2S2Xg=";
   };
 
   # test case THREW exception: Could not find workspace size for gelsd
