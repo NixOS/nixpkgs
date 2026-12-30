@@ -49,5 +49,6 @@ buildPythonPackage (finalAttrs: {
       asl20
     ];
     mainProgram = "trustme";
+    maintainers = [ lib.maintainers.dotlambda ];
   };
 })
