@@ -38,8 +38,13 @@ let
 
     src = fetchurl {
       urls = [
-        "http://support.epson.net/linux/src/scanner/iscan/iscan-data_${version}.tar.gz"
+        "https://support.epson.net/linux/src/scanner/iscan/iscan-data_${version}.tar.gz"
         "https://web.archive.org/web/http://support.epson.net/linux/src/scanner/iscan/iscan-data_${version}.tar.gz"
+      ];
+      # Avoids HTTP 403
+      curlOptsList = [
+        "--user-agent"
+        "Firefox"
       ];
       sha256 = "092qhlnjjgz11ifx6mng7mz20i44gc0nlccrbmw18xr5hipbqqka";
     };
@@ -57,8 +62,13 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     urls = [
-      "http://support.epson.net/linux/src/scanner/iscan/iscan_${version}.tar.gz"
+      "https://support.epson.net/linux/src/scanner/iscan/iscan_${version}.tar.gz"
       "https://web.archive.org/web/http://support.epson.net/linux/src/scanner/iscan/iscan_${version}.tar.gz"
+    ];
+    # Avoids HTTP 403
+    curlOptsList = [
+      "--user-agent"
+      "Firefox"
     ];
     sha256 = "1ma76jj0k3bz0fy06fiyl4di4y77rcryb0mwjmzs5ms2vq9rjysr";
   };
