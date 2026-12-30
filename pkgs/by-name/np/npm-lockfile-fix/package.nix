@@ -9,21 +9,15 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "npm-lockfile-fix";
-  version = "0.1.1";
+  version = "0.1.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jeslie0";
     repo = "npm-lockfile-fix";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-P93OowrVkkOfX5XKsRsg0c4dZLVn2ZOonJazPmHdD7g=";
+    hash = "sha256-Mfp35dNfG59qMYN1b4cfQHdd4zQXIgmWgD9kBT02iZE=";
   };
-
-  # The v0.1.1 tag still declares 0.1.0 in setup.py.
-  postPatch = ''
-    substituteInPlace setup.py \
-      --replace-fail 'version="0.1.0"' 'version="${finalAttrs.version}"'
-  '';
 
   build-system = with python3.pkgs; [
     setuptools
