@@ -107,6 +107,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       pasqui23
       megheaiulian
+      keenanweaver
     ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "ludusavi";
