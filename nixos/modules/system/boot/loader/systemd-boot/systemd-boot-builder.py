@@ -247,15 +247,9 @@ def bootctl_varlink_call(method: str, parameters: dict[str, Any]) -> dict[str, A
     # Spawn bootctl as a Varlink server on stdio, mirroring what varlinkctl
     # does when given an executable path. We cannot talk to a running
     # systemd-bootctl.socket because that would use bootctl from the booted
-    # system rather than the closure we are switching to, does not let us set
-    # SYSTEMD_ESP_PATH/SYSTEMD_XBOOTLDR_PATH, and is unavailable inside
-    # nixos-enter anyway.
-    env = os.environ | {
-        "SYSTEMD_VARLINK_LISTEN": "-",
-        "SYSTEMD_ESP_PATH": str(EFI_SYS_MOUNT_POINT),
-    }
-    if BOOT_MOUNT_POINT != EFI_SYS_MOUNT_POINT:
-        env["SYSTEMD_XBOOTLDR_PATH"] = str(BOOT_MOUNT_POINT)
+    # system rather than the closure we are switching to, and is unavailable
+    # inside nixos-enter anyway.
+    env = os.environ | {"SYSTEMD_VARLINK_LISTEN": "-"}
 
     proc = subprocess.Popen(
         [f"{SYSTEMD}/bin/bootctl"],
@@ -521,7 +515,12 @@ def install_bootloader(args: argparse.Namespace) -> None:
         # Let bootctl compare versions itself. Over Varlink, an already
         # current binary comes back as an io.systemd.System error carrying
         # ESTALE, which we can tell apart from real failures.
-        params: dict[str, Any] = {"operation": "update"}
+        params: dict[str, Any] = {
+            "operation": "update",
+            "espPath": str(EFI_SYS_MOUNT_POINT),
+        }
+        if BOOT_MOUNT_POINT != EFI_SYS_MOUNT_POINT:
+            params["xbootldrPath"] = str(BOOT_MOUNT_POINT)
         if not CAN_TOUCH_EFI_VARIABLES:
             params["touchVariables"] = False
         if GRACEFUL:

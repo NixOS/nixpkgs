@@ -8,14 +8,19 @@
   rocprim,
   clr,
   gtest,
+  sqlite,
+  gbenchmark,
+  rocrand,
   buildTests ? false,
   buildBenchmarks ? false,
   gpuTargets ? clr.localGpuTargets or [ ],
+  # for tests
+  rocthrust,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  pname = "rocthrust";
-  version = "7.2.4";
+  pname = "rocthrust${clr.gpuArchSuffix}";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -30,12 +35,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/rocthrust"
       "shared"
     ];
-    hash = "sha256-wHEgpmBZCYtvp+OyebrRyfoFz3WQyKWfHPrdzQVL8lY=";
+    hash = "sha256-C2jS7pCwjhmArhNgY6unYcdZ5OA04nzRjt1f93DAbp8=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocthrust";
 
@@ -46,9 +51,15 @@ stdenv.mkDerivation (finalAttrs: {
     clr
   ];
 
-  buildInputs = lib.optionals buildTests [
-    gtest
-  ];
+  buildInputs =
+    lib.optionals buildTests [
+      gtest
+      sqlite
+    ]
+    ++ lib.optionals buildBenchmarks [
+      gbenchmark
+      rocrand
+    ];
 
   cmakeFlags = [
     "-DHIP_ROOT_DIR=${clr}"
@@ -63,9 +74,10 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals buildTests [
     "-DBUILD_TEST=ON"
+    "-DSQLITE_USE_SYSTEM_PACKAGE=ON"
   ]
   ++ lib.optionals buildBenchmarks [
-    "-DBUILD_BENCHMARKS=ON"
+    "-DBUILD_BENCHMARK=ON"
   ];
 
   postInstall =
@@ -82,6 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.rocthrustTested = rocthrust.override {
+    buildTests = true;
+    buildBenchmarks = true;
+  };
 
   meta = {
     description = "ROCm parallel algorithm library";

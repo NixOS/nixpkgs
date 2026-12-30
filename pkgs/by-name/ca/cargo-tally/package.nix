@@ -6,14 +6,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-tally";
-  version = "1.0.83";
+  version = "1.0.87";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-JRj+14al0hFBT9Rs3QWHeLD13ZewN+hW5L7LMHHPCLA=";
+    hash = "sha256-I/I1XTvWJbh9UwgTm32MtR12t3mgXR34DGLNSt8W3UA=";
   };
 
-  cargoHash = "sha256-oJ5PKLaq6vE9epszj6fECMrld3JdrFQhBomW6mDE3GE=";
+  cargoHash = "sha256-DdVy5XctNdY+JpggN4QHDrUi5EMgzwDIljueUV3j2sE=";
 
   meta = {
     description = "Graph the number of crates that depend on your crate over time";

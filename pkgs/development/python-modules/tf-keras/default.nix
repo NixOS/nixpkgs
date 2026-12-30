@@ -18,7 +18,8 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tf-keras";
-  inherit (tensorflow) version;
+  # inherit (tensorflow) version;
+  version = "2.22.0"; # TODO: no tags yet for 2.22.1
   pyproject = true;
 
   src = fetchPypi {

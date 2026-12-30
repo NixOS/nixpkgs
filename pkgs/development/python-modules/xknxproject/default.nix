@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "xknxproject";
-  version = "3.12.0";
+  version = "3.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "XKNX";
     repo = "xknxproject";
     tag = version;
-    hash = "sha256-tAWms9ZJs5t37YoJQcycQ2R++06Q0Qc3fZYBOAfOlik=";
+    hash = "sha256-YBWc09DhPpGrnfj1I6N+6e+h/PwAVRrhFQ0aee23OW0=";
   };
 
   build-system = [ setuptools ];

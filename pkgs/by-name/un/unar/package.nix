@@ -14,7 +14,7 @@
 }:
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "unar";
-  version = "1.10.8-unstable-2026-12-11";
+  version = "1.10.8-unstable-2026-12-15";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -22,8 +22,8 @@ clangStdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "MacPaw";
     repo = "XADMaster";
-    rev = "347adbcb3bd1936280afd99bc33d18e6bfe4837c";
-    hash = "sha256-bpKsVakFVdss1MB0kjx/L1lBZrqZJHLQccx0X1twQng=";
+    rev = "2e41cd0e1f656393faf00c644ec5e296d2c432fd";
+    hash = "sha256-UeMuyWAyUpStG4KFEY/7lsZjnpLf1v8PrYX4hVaDues=";
   };
 
   postPatch = ''
