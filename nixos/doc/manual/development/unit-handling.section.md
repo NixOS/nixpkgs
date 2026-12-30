@@ -95,8 +95,7 @@ restarted correctly. This applies both to the ordering between these sysinit
 services as well as ensuring that sysinit units are restarted before "normal"
 units.
 
-To make an existing sysinit service restart correctly during system switch, you
-have to declare:
+To restart an existing sysinit service in the correct order when its configuration changes, declare:
 
 ```nix
 {
@@ -108,4 +107,16 @@ have to declare:
 }
 ```
 
-You need to configure appropriate `restartTriggers` specific to your service.
+Set `restartTriggers` to the configuration files that your service reads.
+
+To run your service on every switch, even if nothing changed, replace `restartTriggers` with `partOf`:
+
+```nix
+{
+  systemd.services.my-sysinit = {
+    requiredBy = [ "sysinit-reactivation.target" ];
+    before = [ "sysinit-reactivation.target" ];
+    partOf = [ "sysinit-reactivation.target" ];
+  };
+}
+```
