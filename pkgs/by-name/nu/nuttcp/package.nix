@@ -21,8 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
 
   installPhase = ''
+    runHook preInstall
+
     mkdir -p $out/bin
     cp nuttcp-${finalAttrs.version} $out/bin/nuttcp
+
+    runHook postInstall
   '';
 
   postInstall = ''
