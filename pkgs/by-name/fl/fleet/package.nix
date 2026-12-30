@@ -48,7 +48,7 @@ let
     yarnBuildScript = "webpack";
 
     preBuild = ''
-      yarn generate:osquery-sql-parser
+      yarn --offline generate:osquery-sql-parser
     '';
 
     installPhase = ''
