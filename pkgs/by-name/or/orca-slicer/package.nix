@@ -30,6 +30,7 @@
   libsecret,
   libpng,
   mpfr,
+  nix-update-script,
   nlopt,
   opencascade-occt_8,
   openssl,
@@ -79,13 +80,13 @@ in
 # with --cores 32 on clang).
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "orca-slicer";
-  version = "2.5.3";
+  version = "2.5.5";
 
   src = fetchFromGitHub {
     owner = "OrcaSlicer";
     repo = "OrcaSlicer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zI/j86qAYeDpw/6RW1DQCXKstuJcDFWjvg29J1bHTUA=";
+    hash = "sha256-ekzjq69gqryz6uIttHbKlT+MRdQIUgfu2HAGFQ2XEI8=";
   };
 
   __structuredAttrs = true;
@@ -276,6 +277,8 @@ clangStdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
+    updateScript = nix-update-script { };
+
     # SolveSpace constraint solver used by the Design tab, built the way upstream's
     # deps/SLVS does (upstream's own CMakeLists builds only a demo and installs nothing).
     slvs = clangStdenv.mkDerivation {
