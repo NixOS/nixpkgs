@@ -1248,9 +1248,9 @@
   };
 
   hcl = {
-    version = "1.2.0";
+    version = "2.0.0";
     url = "github:tree-sitter-grammars/tree-sitter-hcl";
-    hash = "sha256-Kq0KtkF6xtZcN2s8KzYGyguJH2iOTlA2WRytZ+KGTUE=";
+    hash = "sha256-MsV1A83ZlLYmTMTSu7gu3/K3qMuVBJHnagRvPLyu2PE=";
     meta = {
       license = lib.licenses.asl20;
     };
