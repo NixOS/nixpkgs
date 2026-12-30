@@ -173,5 +173,35 @@
       touch $out
     '';
   };
-  # TODO: add strip
+  strip = stdenv.mkDerivation {
+    name = "test-strip";
+    buildCommand = ''
+      mkdir -p $out/lib
+      cat > foo.c <<EOF
+      struct only_in_debug_info { int x; };
+      char pad[PAD] = { 1 };
+      int foo(struct only_in_debug_info *p) { return p->x + pad[0]; }
+      EOF
+      $CC -g -DPAD=1 -c foo.c -o small.o
+      $CC -g -DPAD=2000000 -c foo.c -o large.o
+
+      # enough files for more than one batch, with files that strip rejects between them
+      for i in {1..150}; do
+        cp small.o $out/lib/small$i.o
+        echo "not an object file" > $out/lib/$i.js
+      done
+      cp large.o $out/lib/large1.o
+      cp large.o $out/lib/large2.o
+
+      # confirm there is something to strip
+      [[ $(grep -l only_in_debug_info $out/lib/*.o | wc -l) == 152 ]]
+
+      prefix=$out _doStrip
+
+      (! grep -l only_in_debug_info $out/lib/*.o) || (echo "debug info was not stripped" && exit 1)
+      # confirm the rest of the object files is still there
+      [[ $($NM $out/lib/*.o | grep -c "T _\?foo$") == 152 ]]
+      [[ $(cat $out/lib/*.js | grep -cx "not an object file") == 150 ]]
+    '';
+  };
 }
