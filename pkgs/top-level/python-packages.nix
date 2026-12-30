@@ -6660,6 +6660,8 @@ self: super: with self; {
 
   formencode = callPackage ../development/python-modules/formencode { };
 
+  formerly = callPackage ../development/python-modules/formerly { };
+
   formulae = callPackage ../development/python-modules/formulae { };
 
   formulaic = callPackage ../development/python-modules/formulaic { };
