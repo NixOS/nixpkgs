@@ -217,6 +217,8 @@ lib.makeScope newScope (self: {
 
   scummvm = self.callPackage ./cores/scummvm.nix { };
 
+  shadps4 = self.callPackage ./cores/shadps4.nix { };
+
   skyemu = self.callPackage ./cores/skyemu.nix { };
 
   smsplus-gx = self.callPackage ./cores/smsplus-gx.nix { };
