@@ -8,7 +8,6 @@
   pdfminer-six,
   commoncode,
   plugincode,
-  binaryornot,
   typecode-libmagic,
   pytestCheckHook,
   pytest-xdist,
@@ -16,17 +15,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "typecode";
-  version = "30.2.0";
+  version = "31.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aboutcode-org";
     repo = "typecode";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+7Yu2t++4PaF8yT+kKgo5MP6lbr8CXkjo5/4KMrApZY=";
+    hash = "sha256-SMlHNBRnqKfQLv62EsyJ9P9ZexAp/Drexz+iCecXtvA=";
   };
 
   dontConfigure = true;
+
+  pythonRelaxDeps = [
+    "pluggy"
+  ];
 
   build-system = [
     setuptools
@@ -38,7 +41,6 @@ buildPythonPackage (finalAttrs: {
     pdfminer-six
     commoncode
     plugincode
-    binaryornot
     typecode-libmagic
   ];
 
