@@ -70,6 +70,8 @@ lib.makeScope newScope (self: {
 
   eightyone = self.callPackage ./cores/eightyone.nix { };
 
+  eka2l1 = self.callPackage ./cores/eka2l1.nix { };
+
   emuscv = self.callPackage ./cores/emuscv.nix { };
 
   fbalpha2012 = self.callPackage ./cores/fbalpha2012.nix { };
