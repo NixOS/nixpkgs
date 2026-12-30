@@ -5,6 +5,8 @@
   setuptools,
   setuptools-scm,
   pytestCheckHook,
+  h2,
+  mitmproxy,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -27,6 +29,10 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [ pytestCheckHook ];
 
   pythonImportsCheck = [ "hyperframe" ];
+
+  passthru.tests = {
+    inherit h2 mitmproxy;
+  };
 
   meta = {
     changelog = "https://github.com/python-hyper/hyperframe/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
