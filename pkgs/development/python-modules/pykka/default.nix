@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "pykka";
-  version = "4.4.2";
+  version = "4.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jodal";
     repo = "pykka";
     tag = "v${version}";
-    hash = "sha256-ij5djc+6CjIC9HLxOJorMFdNRnxOoS37+oAmI8Lo5pc=";
+    hash = "sha256-bJ52RHfQAxmQqfJ0PFq5t1SWkWSbLy/sXncxmD5+mRM=";
   };
 
   build-system = [ hatchling ];
