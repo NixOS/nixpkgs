@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  callPackage,
   fetchFromGitHub,
   replaceVars,
   fetchpatch2,
@@ -26,6 +27,7 @@
   libdrm,
   evdev-proto,
   nixosTests,
+  runCommand,
   # Used by the NixOS module:
   isNixOS ? false,
   enableXWayland ? true,
@@ -33,6 +35,7 @@
   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
   systemdLibs,
   trayEnabled ? systemdSupport,
+  withWerror ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -129,10 +132,24 @@ stdenv.mkDerivation (finalAttrs: {
     [
       (mesonOption "sd-bus-provider" sd-bus-provider)
       (mesonEnable "tray" finalAttrs.trayEnabled)
-      (mesonBool "werror" false)
+      (mesonBool "werror" withWerror)
     ];
 
-  passthru.tests.basic = nixosTests.sway;
+  passthru =
+    let
+      writeSway = (callPackage ./writer.nix { }).writeSway;
+    in
+    {
+      inherit writeSway;
+
+      tests = {
+        basic = nixosTests.sway;
+        writer = runCommand "sway-write-test" { } ''
+          diff -u ${./config} ${writeSway "sway-config" (import ./sway-write-test.nix)}
+          touch $out
+        '';
+      };
+    };
 
   meta = {
     description = "I3-compatible tiling Wayland compositor";
