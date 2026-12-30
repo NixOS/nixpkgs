@@ -13,7 +13,7 @@
 }:
 maven.buildMavenPackage rec {
   pname = "verapdf" + lib.optionalString (withGui && !withCli) "-gui";
-  version = "1.30.2";
+  version = "1.30.4";
   __structuredAttrs = true;
 
   mvnParameters =
@@ -32,12 +32,12 @@ maven.buildMavenPackage rec {
     owner = "veraPDF";
     repo = "veraPDF-apps";
     tag = "v${version}";
-    hash = "sha256-gYSHo0QLDlBNgDi5GFYsT+D2Toud754iAgRxXEQXPhI=";
+    hash = "sha256-khNdy1hgxLH4Onehb0YBBk1hW5vLdkGuBLu7A7ZowCI=";
   };
 
   patches = [ ./stable-maven-plugins.patch ];
 
-  mvnHash = "sha256-Go5+7AtLkGkrympN6jNkc8zQcktyBhRNaOZpHOSBsgE=";
+  mvnHash = "sha256-GbqpRNb5ufuP9x1MBte/J3yf818QYN/+q7yCfA7Ax9U=";
 
   strictDeps = true;
 
