@@ -103,7 +103,7 @@ in
             req = Request(
                 urljoin(baseurl, "session"),
                 data=data,
-                headers={"Content-Type": "application/json"},
+                headers={"Content-Type": "application/json", "Origin": baseurl},
                 method="POST",
             )
             with opener.open(req) as ret:
@@ -120,7 +120,11 @@ in
                 print(ret.url)
                 assert ret.url != urljoin(baseurl, "#/login")
 
-            req = Request(urljoin(baseurl, "session"), method="DELETE")
+            req = Request(
+                urljoin(baseurl, "session"),
+                headers={"Origin": baseurl, "X-Requested-With": "XMLHttpRequest"},
+                method="DELETE",
+            )
             with opener.open(req) as ret:
                 # Check that the alps_session cookie is now gone
                 print(cookiejar)

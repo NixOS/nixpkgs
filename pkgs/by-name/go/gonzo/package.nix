@@ -11,17 +11,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "gonzo";
-  version = "0.5.1";
+  version = "0.5.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "control-theory";
     repo = "gonzo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yFDLO648g9RjWlzhkPEkwKbGLgRr+t5OTjw5uJlUL3k=";
+    hash = "sha256-1yd8fix/zymN/gqv8j6mw44qpIBqEfigHqZDRpXILRg=";
   };
 
-  vendorHash = "sha256-KYVOQC6NkY19jbuywCqi9nvbce6YwY3R6TF+jyhi/vQ=";
+  vendorHash = "sha256-da3h1CoJfyuLDwQgr3UKTJJGK0C2scGz3aksAW+6+gE=";
 
   ldflags = [
     "-s"

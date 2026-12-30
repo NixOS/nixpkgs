@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "solaredge-web";
-  version = "0.5.1";
+  version = "0.5.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Solarlibs";
     repo = "solaredge-web";
     tag = "v${version}";
-    hash = "sha256-BPjBKoOUB6cKlh48NczIfAcFoRKioxoVkljfJUq42YI=";
+    hash = "sha256-KYjogAxCCnjs08uHFmLE0dBXVRONbiki5mA5Sli9MQQ=";
   };
 
   build-system = [ setuptools ];

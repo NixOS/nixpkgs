@@ -7,7 +7,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "grav";
-  version = "2.2.47";
+  version = "2.2.48";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     in
     fetchzip {
       url = "https://github.com/getgrav/grav/releases/download/${v}/grav-admin-v${v}.zip";
-      hash = "sha256-G/xdPak88H/RmAaB5yRcH7JJbnEgtY6yHc4nvcBdRcc=";
+      hash = "sha256-BUmn8X4zy7JQjRwdPxJhyoljRNuUnXQHIwl2ggEt2Ow=";
     };
 
   patches = [

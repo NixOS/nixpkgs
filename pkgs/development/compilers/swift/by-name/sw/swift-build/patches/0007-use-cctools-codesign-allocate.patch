@@ -1,0 +1,13 @@
+--- a/Sources/SWBCore/SpecImplementations/Tools/CodeSign.swift
++++ b/Sources/SWBCore/SpecImplementations/Tools/CodeSign.swift
+@@ -330,8 +330,8 @@
+     ) -> [String: String] {
+         // Use the path to the given codesign allocate tool or try to evaluate it.
+         var codesignAllocate = Path(codesignAllocate ?? cbc.scope.evaluate(BuiltinMacros.CODESIGN_ALLOCATE))
+-        if codesignAllocate.isEmpty {
+-            codesignAllocate = Path("codesign_allocate")
++        if codesignAllocate.isEmpty || codesignAllocate == Path("codesign_allocate") {
++            codesignAllocate = Path("@cctools@/bin/codesign_allocate")
+         }
+         if !codesignAllocate.isAbsolute {
+             // FIXME: Should we report an error/warning if we can't find the tool?

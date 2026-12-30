@@ -24,14 +24,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-clipman-plugin";
-  version = "1.7.0";
+  version = "1.7.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "panel-plugins";
     repo = "xfce4-clipman-plugin";
     tag = "xfce4-clipman-plugin-${finalAttrs.version}";
-    hash = "sha256-w9axHJJnTQrkN9s3RQyvkOcK0FOqsvWpoJ+UCDntnZk=";
+    hash = "sha256-6j6i099DKT/aojsCufQE2ZK+D/DpLf1+Kvj4S6ihfZg=";
   };
 
   strictDeps = true;

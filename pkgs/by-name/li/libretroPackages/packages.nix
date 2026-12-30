@@ -229,6 +229,8 @@ lib.makeScope newScope (self: {
 
   stella2014 = self.callPackage ./cores/stella2014.nix { };
 
+  superbroswar = self.callPackage ./cores/superbroswar.nix { };
+
   swanstation = self.callPackage ./cores/swanstation.nix { };
 
   tgbdual = self.callPackage ./cores/tgbdual.nix { };

@@ -33,6 +33,7 @@
   makeWrapper,
   ncurses,
   nix-update-script,
+  nixosTests,
   openjdk11,
   openssl,
   perl,
@@ -81,6 +82,11 @@ in
 stdenv.mkDerivation {
   pname = "erlang" + optionalString javacSupport "_javac" + optionalString odbcSupport "_odbc";
   inherit version;
+
+  outputs = [
+    "out"
+    "epmd"
+  ];
 
   src = fetchFromGitHub {
     owner = "erlang";
@@ -147,9 +153,13 @@ stdenv.mkDerivation {
 
     wrapProgram $out/lib/erlang/bin/erl --prefix PATH ":" "${runtimePath}"
     wrapProgram $out/lib/erlang/bin/start_erl --prefix PATH ":" "${runtimePath}"
+
+    mkdir -p $epmd/bin
+    cp $out/bin/epmd $epmd/bin/
   '';
 
   passthru = {
+    tests = { inherit (nixosTests) epmd; };
     updateScript = nix-update-script {
       extraArgs = [
         "--version-regex"
