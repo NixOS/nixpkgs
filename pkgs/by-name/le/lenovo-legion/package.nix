@@ -8,7 +8,7 @@
 }:
 
 python3.pkgs.buildPythonApplication rec {
-  pname = "lenovo-legion-app";
+  pname = "legion-linux";
   version = "0.1.4-unstable-2026-10-24";
   pyproject = true;
 
