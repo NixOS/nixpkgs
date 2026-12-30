@@ -9,15 +9,17 @@
   wrapQtAppsHook,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "qcoro";
-  version = "0.12.0";
+  version = "0.13.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "danvratil";
     repo = "qcoro";
-    rev = "v${version}";
-    hash = "sha256-NF+va2pS2NJt4OE+yfN/jVnfkueBdjoyg2lQJhMRWe4=";
+    rev = "v${finalAttrs.version}";
+    hash = "sha256-+uArJ9wuq/Cu8/P81xktPLAs6GH13RFepqhdqOof0Jo=";
   };
 
   outputs = [
@@ -43,4 +45,4 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [ smitop ];
     platforms = lib.platforms.linux;
   };
-}
+})
