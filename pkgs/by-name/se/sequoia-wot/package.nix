@@ -4,6 +4,7 @@
   rustPlatform,
   fetchFromGitLab,
   fetchpatch,
+  aws-lc,
   installShellFiles,
   pkg-config,
   nettle_3,
@@ -13,16 +14,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sequoia-wot";
-  version = "0.15.0-unstable-2026-02-25";
+  version = "0.15.4";
 
   src = fetchFromGitLab {
     owner = "sequoia-pgp";
     repo = "sequoia-wot";
-    rev = "47a8fe9fe42319cae7a1185a2370e2e07f7e2898";
-    hash = "sha256-yL5Rod35M+wWfK3Ido+EPtyRKsOqEYmUW7v17oF6iZs=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-14OcJHxpNDhd4EPYL2vLShc7FDNTQAihH4VCNP5z32g=";
   };
 
-  cargoHash = "sha256-ykQbFoMH9+HILSlqhPuuW0xaNnUpXiSbhzQfNo66IKc=";
+  cargoHash = "sha256-P9NEJlZ4VfiBZ3e/B64tKkcy/94SaPyr8Cg3Hf9Gz0w=";
 
   patches = [
     # Update expired test data
@@ -40,6 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     openssl
     sqlite
   ]
