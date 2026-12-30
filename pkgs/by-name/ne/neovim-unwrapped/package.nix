@@ -1,5 +1,6 @@
 {
   lib,
+  pkgsCross,
   stdenv,
   fetchFromGitHub,
   cmake,
@@ -28,6 +29,11 @@ let
   treeSitterForNeovim = tree-sitter.override {
     inherit wasmSupport;
   };
+  treeSitterBuildGrammar =
+    if wasmSupport then
+      (pkgsCross.wasm32-wasip1.tree-sitter.override { inherit wasmSupport; }).buildGrammar
+    else
+      treeSitterForNeovim.buildGrammar;
 in
 
 stdenv.mkDerivation (
@@ -128,7 +134,7 @@ stdenv.mkDerivation (
       lib.mapAttrs
         (
           language: grammar:
-          tree-sitter.buildGrammar {
+          treeSitterBuildGrammar {
             inherit (grammar) src;
             version = "neovim-${finalAttrs.version}";
             language = grammar.language or language;
@@ -247,8 +253,8 @@ stdenv.mkDerivation (
     + lib.concatStrings (
       lib.mapAttrsToList (language: grammar: ''
         ln -sf \
-          ${grammar}/parser \
-          $out/lib/nvim/parser/${language}.so
+          ${grammar}/parser${if wasmSupport then ".wasm" else ""} \
+          $out/lib/nvim/parser/${language}.${if wasmSupport then "wasm" else "so"}
       '') finalAttrs.treesitter-parsers
     );
 
