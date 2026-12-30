@@ -35,6 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
       hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
     })
+  ]
+  ++ lib.optionals withVtk [
+    # X11/Xutil.h's AllValues macro conflicts with VTK headers
+    ./vtk-allvalues.patch
   ];
 
   # Exclude TKIVtkDraw toolkits cause VTK has no glx support on darwin
