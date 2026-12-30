@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "trufflehog";
-  version = "3.100.2";
+  version = "3.101.0";
 
   src = fetchFromGitHub {
     owner = "trufflesecurity";
     repo = "trufflehog";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UHp/q0uJUfS/tgRfDnxwxS/m7t668xo/lQXNEIL2Cp4=";
+    hash = "sha256-/enXsLUhdbbH4Na1PHyl6pqkXv7/jpjTW6B86VqupaQ=";
   };
 
-  vendorHash = "sha256-fEMCMOLELs7isOv9BA93rvC/xLRSb6KNez+IRPPHinU=";
+  vendorHash = "sha256-eLCg47twm1D/oWGBtCPf/ug4vqKFS2I2u71VdGy5mQE=";
 
   nativeBuildInputs = [ makeWrapper ];
 

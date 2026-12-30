@@ -102,7 +102,11 @@ in
   };
 
   config = lib.mkIf config.services.pcscd.enable {
-    environment.etc."reader.conf.d/nixos.conf".source = cfgFile;
+    environment.etc."reader.conf.d/nixos.conf" = {
+      source = cfgFile;
+      # A copy, not a symlink: pcscd skips non-regular files in reader.conf.d.
+      mode = "0444";
+    };
 
     environment.systemPackages = [ cfg.package ];
     systemd.packages = [ cfg.package ];

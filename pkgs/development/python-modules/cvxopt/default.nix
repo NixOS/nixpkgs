@@ -83,6 +83,11 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
     CVXOPT_BUILD_FFTW = "1";
     CVXOPT_FFTW_LIB_DIR = "${lib.getLib fftw}/lib";
     CVXOPT_FFTW_INC_DIR = "${lib.getDev fftw}/include";
+  }
+  // lib.optionalAttrs effectiveStdenv.hostPlatform.isDarwin {
+    # clang 23 makes -Wincompatible-pointer-types an error
+    # src/C/umfpack.c passes Py_ssize_t* (long*) where UMFPACK wants int64_t* (long long*)
+    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
   };
 
   nativeCheckInputs = [ unittestCheckHook ];

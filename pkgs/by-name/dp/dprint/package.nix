@@ -15,7 +15,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dprint";
-  version = "0.67.1";
+  version = "0.67.2";
   __structuredAttrs = true;
 
   # Prefer repository rather than crate here
@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "dprint";
     repo = "dprint";
     tag = finalAttrs.version;
-    hash = "sha256-qM4lj+0qh6o80TKNxnPfwf3eFsfPVW0Lz01kza/ThKU=";
+    hash = "sha256-2P2lJFft/QFu1dLp596vgYphTVOumRDFObxr5lvugMM=";
   };
 
-  cargoHash = "sha256-UJSjER/1ySptDHXtSm8Ycu7z8qqF5wfn3xEKH4Npuxo=";
+  cargoHash = "sha256-s3JGLiT6qxII8hkRO4lWPqolqUazdfKbpMd6mGpJEeI=";
 
   nativeBuildInputs = [
     makeBinaryWrapper

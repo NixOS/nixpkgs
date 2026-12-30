@@ -53,7 +53,6 @@ let
 in
 
 lib.recurseIntoAttrs {
-  "28" = makeNdkPkgs "28.0.13004108" "19.0.0";
   "29" = makeNdkPkgs "29.0.14206865" "21.0.0";
   "30" = makeNdkPkgs "30.0.16248370" "21.0.0";
 }

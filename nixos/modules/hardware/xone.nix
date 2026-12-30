@@ -15,13 +15,14 @@ in
   config = lib.mkIf cfg.enable {
     boot = {
       blacklistedKernelModules = [
-        "xpad"
         "mt76x2u"
       ];
+      extraModprobeConfig = ''
+        softdep xpad pre: xone_wired
+      '';
       extraModulePackages = with config.boot.kernelPackages; [ xone ];
     };
     hardware.firmware = [ pkgs.xone-dongle-firmware ];
-    hardware.xpad-noone.enable = lib.mkDefault true;
   };
 
   meta = {

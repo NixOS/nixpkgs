@@ -21,7 +21,7 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "flash-attn-4";
-  version = "4.0.0.beta45";
+  version = "4.0.0.beta46";
   pyproject = true;
 
   src = fetchFromGitHub {

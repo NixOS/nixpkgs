@@ -5,7 +5,6 @@
   nixosTests,
   nix-update-script,
   php,
-  writeText,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -23,15 +22,6 @@ stdenvNoCC.mkDerivation rec {
     patchShebangs cli/*.php app/actualize_script.php
   '';
 
-  # THIRDPARTY_EXTENSIONS_PATH can only be set by config, but should be read from an env-var.
-  overrideConfig = writeText "constants.local.php" ''
-    <?php
-      $thirdpartyExtensionsPath = getenv('THIRDPARTY_EXTENSIONS_PATH');
-      if (is_string($thirdpartyExtensionsPath) && $thirdpartyExtensionsPath !== "") {
-        define('THIRDPARTY_EXTENSIONS_PATH', $thirdpartyExtensionsPath . '/extensions');
-      }
-  '';
-
   buildInputs = [ php ];
 
   # There's nothing to build.
@@ -41,7 +31,6 @@ stdenvNoCC.mkDerivation rec {
     runHook preInstall
     mkdir -p $out
     cp -vr * $out/
-    cp $overrideConfig $out/constants.local.php
     runHook postInstall
   '';
 

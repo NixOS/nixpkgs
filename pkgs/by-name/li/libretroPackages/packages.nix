@@ -70,6 +70,8 @@ lib.makeScope newScope (self: {
 
   eightyone = self.callPackage ./cores/eightyone.nix { };
 
+  eka2l1 = self.callPackage ./cores/eka2l1.nix { };
+
   emuscv = self.callPackage ./cores/emuscv.nix { };
 
   fbalpha2012 = self.callPackage ./cores/fbalpha2012.nix { };
@@ -167,6 +169,8 @@ lib.makeScope newScope (self: {
   opera = self.callPackage ./cores/opera.nix { };
 
   panda3ds = self.callPackage ./cores/panda3ds.nix { };
+
+  parallel-dc = self.callPackage ./cores/parallel-dc.nix { };
 
   parallel-n64 = self.callPackage ./cores/parallel-n64.nix { };
 
