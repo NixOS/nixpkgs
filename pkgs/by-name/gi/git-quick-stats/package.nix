@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "git-quick-stats";
-  version = "2.11.0";
+  version = "3.0.0";
 
   src = fetchFromGitHub {
     repo = "git-quick-stats";
     owner = "git-quick-stats";
     rev = finalAttrs.version;
-    sha256 = "sha256-QWWIRhQ7OYtNoaApb+6B80NASngsjcZL7whpQF2Lpus=";
+    sha256 = "sha256-ifJ3Nboq18z8+rLSa03p7T0hGrlzT0hjW4T5m8MZiDo=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
