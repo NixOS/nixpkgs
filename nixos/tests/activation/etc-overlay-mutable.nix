@@ -69,7 +69,6 @@
       device = "/dev/disk/by-id/virtio-rw-etc";
       fsType = "ext4";
       autoFormat = true;
-      neededForBoot = true;
     };
   };
 
