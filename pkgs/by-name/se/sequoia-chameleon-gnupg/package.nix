@@ -12,6 +12,7 @@
   execline,
   gnused,
   installShellFiles,
+  versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -80,6 +81,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # gpgconf: error creating socket directory
   doCheck = false;
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   meta = {
     description = "Sequoia's reimplementation of the GnuPG interface";
