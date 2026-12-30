@@ -23,7 +23,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ installFonts ];
 
   meta = {
-    description = "A collaborative effort of Hussain K H, Prof. R. K. Joshi (TypeFont Design Director), Mr. Rajith Kumar K. M. (TypeFont Designer), assisted by Mr. Nirmal Biswas, Ms. Jui Mhatre and Ms. Supriya Kharkar at C-DAC Mumbai. This is the last version maintained by SMC";
+    description = "Malayalam sans-serif font originally designed at C-DAC Mumbai";
+    longDescription = ''
+      RaghuMalayalamSans is a collaborative effort of Hussain K H,
+      Prof. R. K. Joshi (typefont design director) and Rajith Kumar K. M.
+      (typefont designer), assisted by Nirmal Biswas, Jui Mhatre and
+      Supriya Kharkar at C-DAC Mumbai.
+
+      This is the last version maintained by SMC.
+    '';
     homepage = "https://smc.org.in/fonts/raghumalayalamsans";
     license = lib.licenses.ofl;
     platforms = lib.platforms.all;
