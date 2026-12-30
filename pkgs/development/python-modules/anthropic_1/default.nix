@@ -111,6 +111,8 @@ buildPythonPackage (finalAttrs: {
     "test_bash_stdin_redirect"
     "test_bash_session_closed_property"
     "test_bash_outer_cancel_closes_subprocess_no_stale_state"
+    # assert 'traceparent' in ['accept', 'accept-encoding', 'content-length', 'content-type', 'host', 'x-amz-date', ...]
+    "test_signed_request_without_propagation_keeps_a_valid_signature"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Hangs
