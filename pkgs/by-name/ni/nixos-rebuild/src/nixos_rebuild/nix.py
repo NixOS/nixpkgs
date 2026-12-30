@@ -699,7 +699,9 @@ def switch_to_configuration(
             )
         path_to_config = path_to_config / f"specialisation/{specialisation}"
 
-        if not path_to_config.exists():
+        r = run_wrapper(["test", "-d", path_to_config], remote=target_host, check=False)
+
+        if r.returncode:
             raise NixOSRebuildError(f"specialisation not found: {specialisation}")
 
     r = run_wrapper(
