@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "url-parser";
-  version = "2.1.26";
+  version = "2.1.27";
 
   src = fetchFromGitHub {
     owner = "thegeeklab";
     repo = "url-parser";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-E9KXXl0RM2NItwTXgfCZkADGBEh+wpgc7vEDt8odghA=";
+    hash = "sha256-NIm3jIxUccE2RU8s4/FvgMNzD/JJ1xtBAoTbgPMVHio=";
   };
 
   vendorHash = "sha256-gD3TWp5XANdnBMQYnsdV/KlESa7OMihGLOrI/A9BQFs=";
