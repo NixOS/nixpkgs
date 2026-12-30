@@ -1,0 +1,67 @@
+--- a/src/slic3r/Utils/BBLNetworkPlugin.cpp
++++ b/src/slic3r/Utils/BBLNetworkPlugin.cpp
+@@ -44,6 +44,14 @@
+     return "unsupported";
+ }
+ 
++boost::filesystem::path get_plugin_folder()
++{
++    if (const char* env_dir = getenv("ORCA_NETWORK_PLUGIN_DIR"); env_dir && *env_dir) {
++        return boost::filesystem::path(env_dir);
++    }
++    return boost::filesystem::path(data_dir()) / "plugins";
++}
++
+ } // namespace
+ 
+ // ============================================================================
+@@ -330,9 +338,7 @@
+         return m_source_module;
+ 
+     std::string library;
+-    std::string data_dir_str = data_dir();
+-    boost::filesystem::path data_dir_path(data_dir_str);
+-    auto plugin_folder = data_dir_path / "plugins";
++    auto plugin_folder = get_plugin_folder();
+ 
+ #if defined(_MSC_VER) || defined(_WIN32)
+     wchar_t lib_wstr[128];
+@@ -408,9 +414,7 @@
+ 
+ std::string BBLNetworkPlugin::get_versioned_library_path(const std::string& version)
+ {
+-    std::string data_dir_str = data_dir();
+-    boost::filesystem::path data_dir_path(data_dir_str);
+-    auto plugin_folder = data_dir_path / "plugins";
++    auto plugin_folder = get_plugin_folder();
+ 
+ #if defined(_MSC_VER) || defined(_WIN32)
+     return (plugin_folder / (std::string(BAMBU_NETWORK_LIBRARY) + "_" + version + ".dll")).string();
+@@ -495,8 +499,7 @@
+ std::vector<std::string> BBLNetworkPlugin::scan_plugin_versions()
+ {
+     std::vector<std::string> discovered_versions;
+-    std::string data_dir_str = data_dir();
+-    boost::filesystem::path plugin_folder = boost::filesystem::path(data_dir_str) / "plugins";
++    boost::filesystem::path plugin_folder = get_plugin_folder();
+ 
+     if (!boost::filesystem::is_directory(plugin_folder)) {
+         return discovered_versions;
+--- a/src/slic3r/GUI/GUI_App.cpp
++++ b/src/slic3r/GUI/GUI_App.cpp
+@@ -4071,6 +4071,15 @@
+ 
+     std::string config_version = app_config->get_network_plugin_version();
+ 
++    if (const char* env_dir = getenv("ORCA_NETWORK_PLUGIN_DIR"); env_dir && *env_dir) {
++        should_load_networking_plugin = true;
++        config_version = get_latest_network_version();
++        if (app_config && !app_config->get_bool("installed_networking")) {
++            app_config->set_bool("installed_networking", true);
++            app_config->save();
++        }
++    }
++
+     if (should_load_networking_plugin) {
+         // A version outside the whitelisted series (e.g. 02.03.00.62 configured by an older
+         // Orca release) must not be loaded - its ABI no longer matches this build. Fall back

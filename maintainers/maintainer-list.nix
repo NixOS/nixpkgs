@@ -16644,6 +16644,12 @@
     githubId = 72546287;
     name = "L3af";
   };
+  l4l4l4l4 = {
+    email = "github@lalala.ing";
+    github = "l4l4l4l4";
+    githubId = 25174105;
+    name = "Timoha";
+  };
   laalsaas = {
     email = "laalsaas@systemli.org";
     github = "laalsaas";
