@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-verve-plugin";
-  version = "2.1.0";
+  version = "2.1.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "panel-plugins";
     repo = "xfce4-verve-plugin";
     tag = "xfce4-verve-plugin-${finalAttrs.version}";
-    hash = "sha256-mxSjYBeBc2HjdTFVdZSVdspAQTEyS+uQA6K17lJoLlc=";
+    hash = "sha256-WWGnV7oquW5kKQlAeI5lKFeeyk/zpfhQHfRx5Zfz+cs=";
   };
 
   strictDeps = true;

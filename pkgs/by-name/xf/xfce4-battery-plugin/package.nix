@@ -17,14 +17,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-battery-plugin";
-  version = "1.2.0";
+  version = "1.2.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "panel-plugins";
     repo = "xfce4-battery-plugin";
     tag = "xfce4-battery-plugin-${finalAttrs.version}";
-    hash = "sha256-I4x2QRYp6H5mR4J7nQ+VZ/T3r/dj4r4M9JbgN+oZHWQ=";
+    hash = "sha256-1D3aNeQBnjekbM7KpNLZlSsIUXEAOIRl7y+7nCPMFuc=";
   };
 
   strictDeps = true;
