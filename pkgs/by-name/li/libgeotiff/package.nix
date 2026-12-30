@@ -11,14 +11,14 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "1.7.4";
+  version = "1.7.5";
   pname = "libgeotiff";
 
   src = fetchFromGitHub {
     owner = "OSGeo";
     repo = "libgeotiff";
     rev = finalAttrs.version;
-    hash = "sha256-oiuooLejCRI1DFTjhgYoePtKS+OAGnW6OBzgITcY500=";
+    hash = "sha256-FdAZDW7YCnAqvjRu2747ARkCF9dbBZsAOo2QR6aur9Y=";
   };
 
   outputs = [
