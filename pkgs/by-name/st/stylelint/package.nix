@@ -6,16 +6,16 @@
 }:
 buildNpmPackage rec {
   pname = "stylelint";
-  version = "18.2.0";
+  version = "18.3.0";
 
   src = fetchFromGitHub {
     owner = "stylelint";
     repo = "stylelint";
     tag = version;
-    hash = "sha256-iBMBWGjivq11kjYDSlk3mLFRXKCFyI093rU1j/52AqM=";
+    hash = "sha256-sYgFbY7/FQB7Z/vJxxPZlFcnza0DfF1W1CbtHMtOwr4=";
   };
 
-  npmDepsHash = "sha256-SOi9xA0hAElM0SEHEOlu14n16jITzWy9JCIgRA4fKwU=";
+  npmDepsHash = "sha256-JlXEOwRmKeud+QKe/ECdduyXwecfGBf3V6aO7v42xY0=";
 
   npmFlags = [ "--legacy-peer-deps" ];
 
