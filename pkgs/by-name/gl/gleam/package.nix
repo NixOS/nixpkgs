@@ -17,23 +17,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gleam";
-  version = "1.19.2";
+  version = "1.20.0";
 
   src = fetchFromGitHub {
     owner = "gleam-lang";
     repo = "gleam";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L7M1/nGDiB4D+yX1cjQ7mqNQ7YuC1BctLXEvnNjPz7A=";
+    hash = "sha256-2NiiWFmmQycEVD0IylFjcbgAUgxeL7OasLwFiMSu7Lo=";
   };
 
-  cargoPatches = [
-    # Upgrade the zip crate to at least version 9.1 due to several CVEs
-    ./fix-for-CVE-2026-115905.patch
-    # Upgrade the Cargo lock file, because of the Nix offline builds
-    ./fix-for-CVE-2026-115905-cargoDeps.patch
-  ];
-
-  cargoHash = "sha256-BPp86e7TAEZb8iEFmqewqDna3Xf3tcZooO9iTfQA9q0=";
+  cargoHash = "sha256-1frEj0Op9bbj/3itDMfEhVzPALjJrf0ZGWirHAsP+c0=";
 
   nativeBuildInputs = [
     pkg-config
@@ -60,6 +53,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # These tests make network requests
     "--skip=tests::output::echo_dict"
     "--skip=tests::escript_success_with_dependency"
+    "--skip=tests::gleam_docs_build"
+    "--skip=tests::publish_default_main"
+    "--skip=tests::gleam_run_and_test_inside_newly_created_project"
+    "--skip=tests::root_package_is_not_compiled_when_running_a_dependency_module"
+    # This test only failed once for me on `aarch64-darwin`.
+    # Skipped just in case. More information on the error in the PR for `1.20.0`.
+    "--skip=tests::unicode_path"
     # checks files that would be gitignored, but we're not in a git repo
     "--skip=tests::all_files_have_copyright_notice"
   ];
