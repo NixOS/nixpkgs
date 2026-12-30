@@ -1,8 +1,8 @@
 {
+  cups,
+  fetchFromGitHub,
   lib,
   python3,
-  fetchFromGitHub,
-  cups,
   qt6,
 }:
 
@@ -21,6 +21,11 @@ python3.pkgs.buildPythonApplication rec {
   postPatch = ''
     substituteInPlace inkcut/device/transports/printer/plugin.py \
       --replace-fail ", 'lpr', " ", '${cups}/bin/lpr', "
+
+    # Until https://github.com/inkcut/inkcut/issues/461
+    # is resolved (likely next post-2.1.8 release)
+    substituteInPlace inkcut/__init__.py \
+      --replace-fail "2.2.0" "2.1.8"
   '';
 
   nativeBuildInputs = [ qt6.wrapQtAppsHook ];
