@@ -5,21 +5,24 @@
   rocmUpdateScript,
   cmake,
   rocm-cmake,
-  rocm-smi,
+  amdsmi,
   clr,
   openmp,
   gtest,
   rocblas,
-  buildTests ? false, # Will likely fail building because wavefront shifts are not supported for certain archs
+  callPackage,
+  buildTests ? false,
   buildExtendedTests ? false,
   buildBenchmarks ? false,
   buildSamples ? false,
   gpuTargets ? clr.localGpuTargets or [ ],
+  # for tests
+  rocwmma,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  pname = "rocwmma";
-  version = "7.2.4";
+  pname = "rocwmma${clr.gpuArchSuffix}";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -37,18 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ROCm";
     repo = "rocm-libraries";
-    tag = "rocm-${finalAttrs.version}";
+    tag = "therock-${finalAttrs.version}";
     sparseCheckout = [
       "projects/rocwmma"
       "shared"
     ];
-    hash = "sha256-eoF8a7zknpgvDOSDzolOrdtszUJ5tC7Ur2sRShiQEO0=";
+    hash = "sha256-vN0s7lDUK9lEi3jClGZzouWi9Vej0v/gsTe707m+oE0=";
   };
   sourceRoot = "${finalAttrs.src.name}/projects/rocwmma";
-
-  patches = lib.optionals (buildTests || buildBenchmarks) [
-    ./0000-dont-fetch-googletest.patch
-  ];
 
   nativeBuildInputs = [
     cmake
@@ -60,10 +59,22 @@ stdenv.mkDerivation (finalAttrs: {
     openmp
   ]
   ++ lib.optionals (buildTests || buildBenchmarks) [
-    rocm-smi
+    amdsmi
     gtest
     rocblas
   ];
+
+  # The gemm test TUs are extremely memory heavy. Limit parallelism to avoid running out of memory
+  preConfigure = lib.optionalString buildExtendedTests ''
+    MEM_GB_TOTAL=$(awk '/MemTotal/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
+    MEM_GB_AVAILABLE=$(awk '/MemAvailable/ { printf "%d \n", $2/1024/1024 }' /proc/meminfo)
+    APPX_GB=$((MEM_GB_AVAILABLE > MEM_GB_TOTAL ? MEM_GB_TOTAL : MEM_GB_AVAILABLE))
+    GB_PER_CORE=6
+    MAX_CORES=$((APPX_GB/GB_PER_CORE))
+    if [ "$MAX_CORES" -lt 1 ]; then MAX_CORES=1; fi
+    export NIX_BUILD_CORES="$((NIX_BUILD_CORES > MAX_CORES ? MAX_CORES : NIX_BUILD_CORES))"
+    echo "Capped NIX_BUILD_CORES to $NIX_BUILD_CORES based on available mem: $APPX_GB GB (using $GB_PER_CORE GB/core)"
+  '';
 
   cmakeFlags = [
     "-DROCWMMA_BUILD_TESTS=${if buildTests || buildBenchmarks then "ON" else "OFF"}"
@@ -83,11 +94,16 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals buildBenchmarks [
     "-DROCWMMA_BUILD_BENCHMARK_TESTS=ON"
     "-DROCWMMA_BENCHMARK_WITH_ROCBLAS=ON"
+  ]
+  ++ lib.optionals (buildTests || buildBenchmarks) [
+    "-DROCWMMA_USE_SYSTEM_GOOGLETEST=ON"
   ];
 
   postInstall =
     lib.optionalString (buildTests || buildBenchmarks) ''
       mkdir -p $test/bin
+      mv $out/bin/rocwmma $test/bin
+      mv $out/bin/rocwmma_regression_tests $test/bin
       mv $out/bin/{*_test,*-validate} $test/bin
     ''
     + lib.optionalString buildBenchmarks ''
@@ -96,15 +112,28 @@ stdenv.mkDerivation (finalAttrs: {
     ''
     + lib.optionalString buildSamples ''
       mkdir -p $sample/bin
-      mv $out/bin/sgemmv $sample/bin
-      mv $out/bin/simple_gemm $sample/bin
-      mv $out/bin/simple_dlrm $sample/bin
+      mv $out/bin/simple_* $sample/bin
+      mv $out/bin/perf_* $sample/bin
     ''
     + lib.optionalString (buildTests || buildBenchmarks || buildSamples) ''
       rm -rf $out/bin
     '';
 
   passthru.updateScript = rocmUpdateScript { inherit finalAttrs; };
+  passthru.tests.rocwmmaTested = rocwmma.override {
+    buildTests = true;
+    buildExtendedTests = false;
+    buildBenchmarks = true;
+    buildSamples = true;
+  };
+  passthru.impureTests = {
+    gemm-validate = callPackage ./test-gemm-validate.nix {
+      rocwmma = rocwmma.override {
+        buildTests = true;
+        buildExtendedTests = true;
+      };
+    };
+  };
 
   meta = {
     description = "Mixed precision matrix multiplication and accumulation";

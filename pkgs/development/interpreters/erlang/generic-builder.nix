@@ -38,7 +38,7 @@
   perl,
   runtimeShell,
   stdenv,
-  systemd,
+  systemdLibs,
   unixodbc,
   wrapGAppsHook3,
   wxwidgets_3_2,
@@ -68,7 +68,7 @@ let
 
   enableSystemd =
     if (systemdSupport == null) then
-      lib.meta.availableOn stdenv.hostPlatform systemd
+      lib.meta.availableOn stdenv.hostPlatform systemdLibs
     else
       systemdSupport;
 
@@ -111,7 +111,7 @@ stdenv.mkDerivation {
   ++ optionals wxSupport wxPackages2
   ++ optionals odbcSupport [ unixodbc ]
   ++ optionals javacSupport [ openjdk11 ]
-  ++ optionals enableSystemd [ systemd ];
+  ++ optionals enableSystemd [ systemdLibs ];
 
   # disksup requires a shell
   postPatch = ''

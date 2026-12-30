@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Functional CLI language";
     homepage = "https://fsharp.org/";
-    license = lib.licenses.asl20;
+    license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       thoughtpolice
       raskin

@@ -516,6 +516,13 @@ in
           assert 'to "/boot/EFI/systemd/systemd-bootx64.efi"' in output, "systemd-boot not copied to to /boot/EFI/systemd/systemd-bootx64.efi"
           assert 'to "/boot/EFI/BOOT/BOOTX64.EFI"' in output, "systemd-boot not copied to to /boot/EFI/BOOT/BOOTX64.EFI"
 
+          with subtest("Test that the EFI boot entries point at the ESP"):
+              esp = machine.succeed(
+                  "lsblk --noheadings --output PARTUUID $(findmnt --noheadings --types vfat --output SOURCE /boot)"
+              ).strip()
+              entries = machine.succeed("efibootmgr | grep 'Linux Boot Manager'")
+              assert all(esp in entry for entry in entries.splitlines()), f"Expected all entries on {esp}:\n{entries}"
+
           with subtest("Test that updating works with lowercase bootx64.efi"):
               machine.succeed(
                   # Move to tmp file name first, otherwise mv complains the new location is the same

@@ -78,7 +78,6 @@ in
         SystemCallArchitectures = "native";
         SystemCallFilter = [
           "@system-service"
-          "newuname"
           "~@mount"
         ];
         SystemCallErrorNumber = "EPERM";

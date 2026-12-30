@@ -27,6 +27,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   postPatch = ''
     substituteInPlace cavalcade/cava.py \
       --replace-fail '"cava"' '"${cava}/bin/cava"'
+    substituteInPlace cavalcade/version.py \
+      --replace-fail '_FALLBACK_VERSION = "0.6"' '_FALLBACK_VERSION = "${finalAttrs.version}"'
   '';
 
   build-system = [ python3Packages.setuptools ];

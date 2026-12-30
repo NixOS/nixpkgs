@@ -482,7 +482,7 @@ in
         RemoveIPC = true;
         PrivateMounts = true;
         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
-        CapabilitiesBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
+        CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
       };
     };
 

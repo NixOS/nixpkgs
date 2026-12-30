@@ -9930,6 +9930,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  matchparen-nvim = buildVimPlugin {
+    pname = "matchparen.nvim";
+    version = "2.6.0";
+    src = fetchFromGitHub {
+      owner = "monkoose";
+      repo = "matchparen.nvim";
+      tag = "v2.6.0";
+      hash = "sha256-eqHK8Z6s5o80P+1mhVPrY4WmzZygLBbEioDtMrP7tdg=";
+    };
+    meta.homepage = "https://github.com/monkoose/matchparen.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   material-nvim = buildVimPlugin {
     pname = "material.nvim";
     version = "0-unstable-2026-02-23";
@@ -16392,6 +16406,20 @@ final: prev: {
     };
     meta.homepage = "https://github.com/RobertAudi/securemodelines/";
     meta.license = unfree;
+    meta.hydraPlatforms = [ ];
+  };
+
+  select-undo-nvim = buildVimPlugin {
+    pname = "select-undo.nvim";
+    version = "0-unstable-2026-07-05";
+    src = fetchFromGitHub {
+      owner = "SunnyTamang";
+      repo = "select-undo.nvim";
+      rev = "d3e9658f8dbcbf67267f5d07505917543beac376";
+      hash = "sha256-mzSEyYEg4UQ8UCW4dAGooSlB9sSKS9PLu4gGJQZPV5E=";
+    };
+    meta.homepage = "https://github.com/SunnyTamang/select-undo.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
     meta.hydraPlatforms = [ ];
   };
 

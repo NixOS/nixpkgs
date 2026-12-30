@@ -1021,13 +1021,13 @@
     "vendorHash": "sha256-5G2EdBf0IvlgU64nAISdF2EDkDjLR4h7WwQ0YHr0yNU="
   },
   "okta_okta": {
-    "hash": "sha256-nBNrjhaSHaSHlMvmfqewOUj/0HyjAMicwW6naJiQDm0=",
+    "hash": "sha256-synWIbYaZjGypq04RvwXO2FLfDzn2yFxj24uM8UOsFs=",
     "homepage": "https://registry.terraform.io/providers/okta/okta",
     "owner": "okta",
     "repo": "terraform-provider-okta",
-    "rev": "v8.1.0",
+    "rev": "v8.2.0",
     "spdx": "MPL-2.0",
-    "vendorHash": "sha256-s7dhKew97zPtxgZVm0h0wPD/5TtQYkhSRPNTW9XrNiI="
+    "vendorHash": "sha256-XTRrQA5NPqhTPu9v2BVFyi7diFg34d8ThMj99QGGAhY="
   },
   "opennebula_opennebula": {
     "hash": "sha256-tJbHK+zXv9Zh246bORvPJINsxh/S3gWLeIPWgRYfnh4=",
@@ -1075,11 +1075,11 @@
     "vendorHash": null
   },
   "pagerduty_pagerduty": {
-    "hash": "sha256-XNqZHbl2qaBDerFpOIlF6BzM1e/Aeu0Qq86stO/gMyI=",
+    "hash": "sha256-/tUJgzSRzFj67/XmMJpPeA9nAnFOamOCu0+Y6C/U8Os=",
     "homepage": "https://registry.terraform.io/providers/PagerDuty/pagerduty",
     "owner": "PagerDuty",
     "repo": "terraform-provider-pagerduty",
-    "rev": "v3.37.0",
+    "rev": "v3.38.0",
     "spdx": "MPL-2.0",
     "vendorHash": null
   },

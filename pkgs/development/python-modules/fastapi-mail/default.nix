@@ -22,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastapi-mail";
-  version = "1.6.8";
+  version = "1.6.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sabuhish";
     repo = "fastapi-mail";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KWwR/p3CFjQCLPa+TRFVLwVn+y5pqs7ZjRnce2f5B0U=";
+    hash = "sha256-vCcuFgp5EBUH7PfGkMd8Ay0teseaLdV2T0FNw09V0cY=";
   };
 
   pythonRelaxDeps = [ "cryptography" ];

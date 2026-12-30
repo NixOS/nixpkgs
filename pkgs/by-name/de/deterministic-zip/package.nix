@@ -6,16 +6,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "deterministic-zip";
-  version = "6.1.0";
+  version = "7.2.1";
 
   src = fetchFromGitHub {
     owner = "timo-reymann";
     repo = "deterministic-zip";
     tag = finalAttrs.version;
-    hash = "sha256-zGIij65ziX/nB5wGj1plX0e8uj7EDHYFAAj2mPalibQ=";
+    hash = "sha256-EYVn0K/GgmPPMjwONfWFD17D46GNT939WRfkDnyG41Q=";
   };
 
-  vendorHash = "sha256-hEPZrS2D6YqlaaJXF8uyt+fJ38Adi3WvOq7v9dZuovI=";
+  vendorHash = "sha256-xHHU9sjXgISxq7MHisp+TpaIraGuzAHubnX0Pso5jFM=";
 
   ldflags = [
     "-s"

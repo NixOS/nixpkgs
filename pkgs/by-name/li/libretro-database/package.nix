@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "libretro-database";
-  version = "1.22.1-unstable-2026-09-27";
+  version = "1.22.1-unstable-2026-12-28";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "libretro-database";
-    rev = "d5bae90b22018ce3c9c5a8eff4141a4768c8dd5f";
-    hash = "sha256-acbQgw3G5RwVzEGll82//dKA4pP/47R2kIJ4Ty4p/ME=";
+    rev = "ebd053693daaf0b355afad39ef9a0d4d0c892f2f";
+    hash = "sha256-d8yk20dNFkum7lir0y6czg4Qb+9xWKjv4ZGLoMjySqU=";
   };
 
   strictDeps = true;

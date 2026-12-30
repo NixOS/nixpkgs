@@ -10538,6 +10538,11 @@
     githubId = 4065244;
     name = "Gary Guo";
   };
+  gaulent = {
+    github = "Gaulent";
+    githubId = 25830176;
+    name = "Gaulent";
+  };
   gaupee = {
     github = "ZeikoFr";
     githubId = 54892453;

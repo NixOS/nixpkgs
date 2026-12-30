@@ -27,13 +27,13 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "bitwarden-desktop";
-  version = "2026.11.1";
+  version = "2026.11.2";
 
   src = fetchFromGitHub {
     owner = "bitwarden";
     repo = "clients";
     tag = "desktop-v${finalAttrs.version}";
-    hash = "sha256-V3CtHi1wBHl8fpe4rgfDRT+6zFBYWn8JdWni981a4oM=";
+    hash = "sha256-UhvvQUx7Pmbze9xtD91/2dKx5IP4tWuXfwEGb9q3j1I=";
   };
 
   patches = [
@@ -74,7 +74,7 @@ buildNpmPackage (finalAttrs: {
 
   npmWorkspace = "apps/desktop";
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-qvSiUTn+EJPmRB7ljT6NmGGzYvpbpiaufRHWUUpddOc=";
+  npmDepsHash = "sha256-8+VwivOeGyvzhRbU+1jcUFdTvUQ2o31BPGs2zYY5XE0=";
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs)

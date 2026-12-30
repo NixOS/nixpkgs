@@ -13,11 +13,11 @@
 
 tcl.mkTclDerivation (finalAttrs: {
   pname = "scid-vs-pc";
-  version = "4.27";
+  version = "5.0";
 
   src = fetchurl {
     url = "mirror://sourceforge/scidvspc/scid_vs_pc-${finalAttrs.version}.tgz";
-    hash = "sha256-aWN1w46dOW7VMACs8huvUsACtk3ggIS6BZ51BM9k+VM=";
+    hash = "sha256-g4xDClRgXNZ3fNDYftNCrB4AuZW/ZJvlTps+/5XVvX8=";
   };
 
   postPatch = ''

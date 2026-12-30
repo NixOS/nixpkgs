@@ -208,6 +208,8 @@ in
           ConditionPathExists = [
             "/var/lib/nixos/uid-map"
             "!${previousConfigPath}"
+            # State directory of older versions of this module.
+            "!/var/lib/userborn"
           ];
         };
         serviceConfig = {
