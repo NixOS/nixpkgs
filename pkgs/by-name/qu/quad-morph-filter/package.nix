@@ -22,25 +22,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "quad-morph-filter";
-  version = "1.0.0";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "OTODESK4193";
     repo = "QuadMorphFilter";
     tag = "V${finalAttrs.version}";
-    hash = "sha256-xz97h8j411r7g6fSVDo8E4ARLyIP++qK26aTvDqP+Yo=";
+    hash = "sha256-OzuHCT0P/fKnTuHDqT4GQMPh9Fo70Yc5BCrcGCNAImA=";
   };
 
   __structuredAttrs = true;
   strictDeps = true;
-
-  # FilterVisualizer writes a per-pixel response curve into a fixed
-  # std::array<float,1024>, assuming the editor is <=1024px wide. The standalone
-  # window is resizable (HiDPI/large/tiled displays make it far wider), so the
-  # write overruns the array and smashes adjacent editor members -> SIGSEGV on the
-  # first paint. Clamp the width to the buffer and size the buffer for wide windows.
-  # see https://github.com/OTODESK4193/QuadMorphFilter/issues/2
-  patches = [ ./filtervisualizer-clamp-width.patch ];
 
   postPatch = ''
     # Use JUCE from nixpkgs instead of a hardcoded Windows path, and drop
@@ -78,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Upstream pulls xsimd via FetchContent; resolve it through
     # find_package against the xsimd in buildInputs instead of the network.
     (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
+    (lib.cmakeBool "QUADMORPH_BUILD_TESTS" false)
   ];
 
   cmakeBuildType = "RelWithDebInfo";
