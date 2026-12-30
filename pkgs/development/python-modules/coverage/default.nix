@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "coverage";
-  version = "7.18.0";
+  version = "7.18.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "coveragepy";
     repo = "coveragepy";
     tag = finalAttrs.version;
-    hash = "sha256-EIHwsySBhTKpapRZPSdXaKbu/xtUlOSKVwqLhHRSoxg=";
+    hash = "sha256-IWOezv0Oxc2hkbsqPUQ6sbFnPIrkquOCYb+K0SwYR0E=";
   };
 
   build-system = [ setuptools ];
