@@ -41,6 +41,12 @@
   "module-services-jellystat-troubleshooting": [
     "index.html#module-services-jellystat-troubleshooting"
   ],
+  "module-services-matterjs-server": [
+    "index.html#module-services-matterjs-server"
+  ],
+  "module-services-matterjs-server-firewall": [
+    "index.html#module-services-matterjs-server-firewall"
+  ],
   "module-services-mesh-llm": [
     "index.html#module-services-mesh-llm"
   ],

@@ -60,6 +60,9 @@ in
         {option}`services.matterjs-server.openFirewall` opens
         {option}`services.matterjs-server.matterPort`. This only affects the
         firewall, the server itself listens on all interfaces.
+
+        See [](#module-services-matterjs-server-firewall) for why this is
+        needed for battery-powered devices.
       '';
     };
 
@@ -174,8 +177,11 @@ in
     };
   };
 
-  meta.maintainers = with lib.maintainers; [
-    kranzes
-    marie
-  ];
+  meta = {
+    doc = ./matterjs-server.md;
+    maintainers = with lib.maintainers; [
+      kranzes
+      marie
+    ];
+  };
 }
