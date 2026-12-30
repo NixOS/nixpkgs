@@ -192,6 +192,10 @@ stdenv.mkDerivation (finalAttrs: {
         }
         ''
           export JULIA_TEST_USE_MULTIPLE_WORKERS="true"
+          if [ -n "''${NIX_BUILD_CORES:-}" ] && [ "$NIX_BUILD_CORES" -gt 0 ]; then
+            export JULIA_CPU_THREADS="$NIX_BUILD_CORES"
+          fi
+          export JULIA_TEST_MAXRSS_MB=2048
           # Some tests require read/write access to $HOME.
           # And $HOME cannot be equal to $TMPDIR as it causes test failures
           export HOME=$(mktemp -d)
