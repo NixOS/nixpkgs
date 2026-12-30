@@ -65,17 +65,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # https://gitlab.com/sequoia-pgp/sequoia-wot/-/issues/56
   postInstall = ''
     installShellCompletion --cmd sq-wot \
-      --bash target/*/release/build/sequoia-wot-*/out/sq-wot.bash \
-      --fish target/*/release/build/sequoia-wot-*/out/sq-wot.fish \
-      --zsh  target/*/release/build/sequoia-wot-*/out/_sq-wot
+      --bash target/*/release/build/sequoia-wot-tools/*/out/sq-wot.bash \
+      --fish target/*/release/build/sequoia-wot-tools/*/out/sq-wot.fish \
+      --zsh  target/*/release/build/sequoia-wot-tools/*/out/_sq-wot
     # Also elv and powershell are generated there
     installManPage \
-      target/*/release/build/sequoia-wot-*/out/sq-wot.1 \
-      target/*/release/build/sequoia-wot-*/out/sq-wot-authenticate.1 \
-      target/*/release/build/sequoia-wot-*/out/sq-wot-lookup.1 \
-      target/*/release/build/sequoia-wot-*/out/sq-wot-identify.1 \
-      target/*/release/build/sequoia-wot-*/out/sq-wot-list.1 \
-      target/*/release/build/sequoia-wot-*/out/sq-wot-path.1
+      target/*/release/build/sequoia-wot-tools/*/out/sq-wot.1 \
+      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-authenticate.1 \
+      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-lookup.1 \
+      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-identify.1 \
+      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-list.1 \
+      target/*/release/build/sequoia-wot-tools/*/out/sq-wot-path.1
   '';
 
   meta = {
