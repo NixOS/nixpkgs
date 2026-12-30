@@ -15,14 +15,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "thunar-archive-plugin";
-  version = "0.6.0";
+  version = "0.7.0";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "thunar-plugins";
     repo = "thunar-archive-plugin";
     tag = "thunar-archive-plugin-${finalAttrs.version}";
-    hash = "sha256-/WLkEqzFAKpB7z8mWSgufo4Qbj6KP3Ax8MWVZxIwDs0=";
+    hash = "sha256-Cp7SGbufNv6qAk3ocEluj3WOlGwTh7q1evgWfaTwNtE=";
   };
 
   strictDeps = true;
