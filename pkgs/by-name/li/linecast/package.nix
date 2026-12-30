@@ -9,14 +9,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "linecast";
-  version = "2.14.1";
+  version = "2.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ashuttl";
     repo = "linecast";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xdQNz5dPXD5EYQsIHRDvc0xRksDkMnRBCxXow1EqU6g=";
+    hash = "sha256-DE9vfsDDRcYdOEoUxYP0axjFhi/iE6HYSdO0AKZ/Uqk=";
   };
 
   build-system = [
