@@ -32055,6 +32055,11 @@
     githubId = 1476338;
     name = "Viktor Illmer";
   };
+  vk-hr = {
+    name = "Viktor Harhat";
+    github = "vk-hr";
+    githubId = 77293145;
+  };
   vlaci = {
     email = "laszlo.vasko@outlook.com";
     github = "vlaci";
