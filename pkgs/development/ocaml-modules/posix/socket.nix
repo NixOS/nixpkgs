@@ -1,7 +1,6 @@
 {
   buildDunePackage,
   posix-base,
-  dune-configurator,
 }:
 
 buildDunePackage {
@@ -10,8 +9,6 @@ buildDunePackage {
   inherit (posix-base) version src;
 
   minimalOCamlVersion = "4.12";
-
-  buildInputs = [ dune-configurator ];
 
   propagatedBuildInputs = [ posix-base ];
 
