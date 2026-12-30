@@ -10,17 +10,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jaq";
-  version = "3.2.0";
+  version = "3.3.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "01mf02";
     repo = "jaq";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1WFGrORD70f9cB34p0pwcOHiqMR5DfdccoxANqkibzk=";
+    hash = "sha256-3tz+VPFntftXVU0ltivvPjCm6sfq4dRsLcgJSxyl2bs=";
   };
 
-  cargoHash = "sha256-Fpeu6NX9zRX4rAVN9F/zQJE6FX7DHCiMFImIFlsKYqo=";
+  cargoHash = "sha256-E8+iBBZpxXgkKd8PmdPrV97Uk+vNUOKgFEyc3zJuMcg=";
 
   nativeInstallCheckInputs = [
     versionCheckHook
