@@ -1,0 +1,71 @@
+From e1e58f4b838c1c3ad048f190429ce5be814a4966 Mon Sep 17 00:00:00 2001
+From: David Gobbi <david.gobbi@gmail.com>
+Date: Wed, 17 Sep 2025 21:52:52 -0600
+Subject: [PATCH] Fix SetFilePattern formatting for latest VTK changes
+
+As of VTK 9.6, SetFilePattern() will assume std::format rather than
+printf-style formatting.  For now, override to keep printf-style,
+since that's what vtkDICOMWriter's custom ComputeInternalFilename()
+requires.  In the future, ComputeInternalFilename() can be modified
+to support both printf and std::format via autodetection.
+---
+ Source/vtkDICOMWriter.cxx | 26 ++++++++++++++++++++++++++
+ Source/vtkDICOMWriter.h   |  5 +++++
+ 2 files changed, 31 insertions(+)
+
+diff --git a/Source/vtkDICOMWriter.cxx b/Source/vtkDICOMWriter.cxx
+index 1f7da81..0bac999 100644
+--- a/Source/vtkDICOMWriter.cxx
++++ b/Source/vtkDICOMWriter.cxx
+@@ -237,6 +237,32 @@ const char *vtkDICOMWriter::GetFileSliceOrderAsString()
+   return text;
+ }
+ 
++//----------------------------------------------------------------------------
++void vtkDICOMWriter::SetFilePattern(const char* pattern)
++{
++  if (this->FilePattern == nullptr && pattern == nullptr)
++  {
++    return;
++  }
++  if (this->FilePattern && pattern && (!strcmp(this->FilePattern, pattern)))
++  {
++    return;
++  }
++  delete[] this->FilePattern;
++  if (pattern)
++  {
++    size_t n = strlen(pattern) + 1;
++    char* cp1 = new char[n];
++    strcpy(cp1, pattern);
++    this->FilePattern = cp1;
++  }
++  else
++  {
++    this->FilePattern = nullptr;
++  }
++  this->Modified();
++}
++
+ //----------------------------------------------------------------------------
+ void vtkDICOMWriter::ComputeInternalFileName(int slice)
+ {
+diff --git a/Source/vtkDICOMWriter.h b/Source/vtkDICOMWriter.h
+index c12acd2..2884fd6 100644
+--- a/Source/vtkDICOMWriter.h
++++ b/Source/vtkDICOMWriter.h
+@@ -233,6 +233,11 @@ public:
+   void SetOverlayTypeToROI() { this->SetOverlayType(1); }
+   //@}
+ 
++  //@{
++  //! Set the file pattern as a printf-style string.
++  void SetFilePattern(const char*) VTK_DICOM_OVERRIDE;
++  //@}
++
+   //@{
+   //! Write the file to disk.
+   void Write() VTK_DICOM_OVERRIDE;
+-- 
+2.47.3
+
