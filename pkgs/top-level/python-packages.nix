@@ -6154,13 +6154,13 @@ self: super: with self; {
     mcp = mcp_1;
   };
 
-  fastmcp-slim_4 = callPackage ../development/python-modules/fastmcp-slim_4 { };
+  fastmcp-slim_4 = callPackage ../development/python-modules/fastmcp-slim { };
 
   fastmcp-tasks = callPackage ../development/python-modules/fastmcp-tasks { };
 
   fastmcp_3 = callPackage ../development/python-modules/fastmcp/3.nix { };
 
-  fastmcp_4 = callPackage ../development/python-modules/fastmcp_4 { };
+  fastmcp_4 = callPackage ../development/python-modules/fastmcp { };
 
   fastmri = callPackage ../development/python-modules/fastmri { };
 
