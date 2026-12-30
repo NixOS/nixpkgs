@@ -16,20 +16,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "shh";
-  version = "2026.3.8";
+  version = "2026.12.27";
 
   src = fetchFromGitHub {
     owner = "desbma";
     repo = "shh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PWbPyhn103eLHelhf+m1iIIaKDCooiIRMzrn9xPTzoA=";
+    hash = "sha256-DOWjDS5wUta1xk4Ye1XVaSQhIkoBmExIZ0vSrZ/vHow=";
   };
 
-  cargoHash = "sha256-zE4qRXrQHqppTmZ9rHeqt4mvMgoRIzX73/CPf4IRgYo=";
-
-  patches = [
-    ./fix_run_checks.patch
-  ];
+  cargoHash = "sha256-htB7wFiT1kJgoI9m3QfsPBnLFqyY4XUil49DQoRr/cY=";
 
   env = {
     SHH_STRACE_BIN_PATH = lib.getExe strace;
@@ -43,6 +39,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     systemd
   ]
   ++ (lib.optional (!isNativeDocgen) strace);
+
+  checkFlags = [
+    # these tests chmod files with setuid or setgid permissions
+    "--skip=summarize::handlers::process::tests::exec_granting_privileges"
+    "--skip=summarize::handlers::process::tests::exec_granting_privileges_script"
+  ];
 
   # todo elvish
   postInstall = lib.optionalString enableDocumentationGeneration ''
