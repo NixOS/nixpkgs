@@ -8,6 +8,13 @@ let
   cfg = config.services.matterjs-server;
 in
 {
+  imports = [
+    (lib.mkRenamedOptionModule
+      [ "services" "matterjs-server" "port" ]
+      [ "services" "matterjs-server" "websocketPort" ]
+    )
+  ];
+
   options.services.matterjs-server = {
     enable = lib.mkEnableOption "matterjs-server, a Matter Controller WebSocket server based on Matter.js";
 
@@ -19,14 +26,41 @@ in
       description = "IP address the WebSocket API binds to.";
     };
 
-    port = lib.mkOption {
+    websocketPort = lib.mkOption {
       type = lib.types.port;
       default = 5580;
       description = "TCP port the WebSocket API listens on.";
     };
 
     openFirewall = lib.mkEnableOption null // {
-      description = "Whether to open the WebSocket API port in the firewall.";
+      description = ''
+        Whether to open the WebSocket API port in the firewall. If both
+        {option}`services.matterjs-server.matterPort` and
+        {option}`services.matterjs-server.matterInterfaces` are configured, the
+        Matter port (TCP and UDP) is opened on those interfaces as well.
+      '';
+    };
+
+    matterPort = lib.mkOption {
+      type = lib.types.nullOr lib.types.port;
+      default = null;
+      example = 5540;
+      description = "TCP and UDP port for Matter traffic with devices, an ephemeral port is used by default.";
+    };
+
+    matterInterfaces = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      example = [
+        "enp11s0"
+        "wpan0"
+      ];
+      description = ''
+        Network interfaces used for Matter traffic with devices, on which
+        {option}`services.matterjs-server.openFirewall` opens
+        {option}`services.matterjs-server.matterPort`. This only affects the
+        firewall, the server itself listens on all interfaces.
+      '';
     };
 
     bluetoothSupport = lib.mkEnableOption ''
@@ -51,7 +85,13 @@ in
 
   config = lib.mkIf cfg.enable {
     networking.firewall = lib.mkIf cfg.openFirewall {
-      allowedTCPPorts = [ cfg.port ];
+      allowedTCPPorts = [ cfg.websocketPort ];
+      interfaces = lib.mkIf (cfg.matterPort != null) (
+        lib.genAttrs cfg.matterInterfaces (_: {
+          allowedTCPPorts = [ cfg.matterPort ];
+          allowedUDPPorts = [ cfg.matterPort ];
+        })
+      );
     };
 
     systemd.services.matterjs-server = {
@@ -63,6 +103,11 @@ in
       wants = [ "network-online.target" ];
 
       path = [ pkgs.iputils ];
+
+      # Read by matter.js itself, the server has no command-line option for it
+      environment = lib.mkIf (cfg.matterPort != null) {
+        MATTER_NETWORK_PORT = toString cfg.matterPort;
+      };
 
       serviceConfig =
         let
@@ -77,7 +122,7 @@ in
               (lib.getExe cfg.package)
               "--storage-path=%S/matterjs-server"
               "--listen-address=${cfg.listenAddress}"
-              "--port=${toString cfg.port}"
+              "--port=${toString cfg.websocketPort}"
               "--production-mode"
             ]
             ++ cfg.extraArgs
