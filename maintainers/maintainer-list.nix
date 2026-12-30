@@ -23092,6 +23092,11 @@
     github = "OlivierNicole";
     githubId = 14031333;
   };
+  otoka = {
+    github = "ntrop6";
+    githubId = 80453846;
+    name = "otoka";
+  };
   ottoblep = {
     name = "Severin Lochschmidt";
     email = "seviron53@gmail.com";
