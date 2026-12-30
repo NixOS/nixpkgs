@@ -8,9 +8,9 @@
   deepmerge,
   fetchFromGitHub,
   poetry-core,
-  pytest-asyncio,
+  pytest-asyncio_0,
   pytest-cov-stub,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   syrupy,
   yarl,
 }:
@@ -44,9 +44,9 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     aresponses
-    pytest-asyncio
+    pytest-asyncio_0
     pytest-cov-stub
-    pytestCheckHook
+    pytest9_1CheckHook
     syrupy
   ];
 
