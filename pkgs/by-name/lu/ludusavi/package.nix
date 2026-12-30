@@ -33,6 +33,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-rzhsB+0eLlhJQWgDy3kHvtfsTQFxRjuF7C/WPOHJnlI=";
   };
 
+  # saved store path breaks after garbage collection
+  postPatch = ''
+    substituteInPlace src/resource/config.rs \
+      --replace-fail '.map(|x| StrictPath::from(x).rendered())' '.map(|_| StrictPath::new("rclone"))'
+  '';
+
   nativeBuildInputs = [
     installShellFiles
     makeBinaryWrapper
