@@ -128,17 +128,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # A bunch of the tests break due to the sandboxing.
   doCheck = false;
 
-  preFixup = ''
-    installShellCompletion \
-      --bash $releaseDir/build/completions/*.bash \
-      --zsh $releaseDir/build/completions/_* \
-      --fish $releaseDir/build/completions/*.fish
-  ''
-  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-    # PAM and NSS need fix library names
-    mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
-    mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
-  '';
+  preFixup =
+    let
+      completions = "$releaseDir/build/{daemon,kanidm_tools,kanidm_unix_int}/completions";
+    in
+    ''
+      installShellCompletion \
+        --bash ${completions}/*.bash \
+        --zsh ${completions}/_* \
+        --fish ${completions}/*.fish
+    ''
+    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+      # PAM and NSS need fix library names
+      mv $out/lib/libnss_kanidm.so $out/lib/libnss_kanidm.so.2
+      mv $out/lib/libpam_kanidm.so $out/lib/pam_kanidm.so
+    '';
 
   passthru = {
     tests = {
