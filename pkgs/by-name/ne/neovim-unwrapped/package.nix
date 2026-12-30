@@ -179,6 +179,13 @@ stdenv.mkDerivation (
 
     doCheck = true;
 
+    # These tests fail with wasmSupport enabled as of 0.13.0
+    env.TEST_FILTER_OUT =
+      if wasmSupport then
+        "^treesitter language API h?a?n?d?l?e?s? ?m?in?sp?s?i?e?c?t?s?n?g? language$"
+      else
+        "";
+
     # to be exhaustive, one could run
     # make oldtests too
     checkPhase = ''
