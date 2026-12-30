@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-aitum-stream-suite";
-  version = "1.2.6";
+  version = "1.2.7";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -20,7 +20,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Aitum";
     repo = "obs-aitum-stream-suite";
     tag = finalAttrs.version;
-    hash = "sha256-d+fOj3LGKRlqK3gGZ8qrdVl3uaIC3ViGedUfs7VlsFQ=";
+    hash = "sha256-jIdqrLqXA9IKn0x5H6qSc2XMVgTmiP5aT9Q1VPg15E4=";
   };
 
   nativeBuildInputs = [ cmake ];
