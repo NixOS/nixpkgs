@@ -45,6 +45,12 @@ stdenv.mkDerivation {
     fetchSubmodules = true;
   };
 
+  # lz4 1.11 dropped the deprecated LZ4_compress_limitedOutput from its headers
+  postPatch = ''
+    substituteInPlace thirdparty/ros/ros_comm/utilities/roslz4/src/lz4s.c \
+      --replace-fail LZ4_compress_limitedOutput LZ4_compress_default
+  '';
+
   nativeBuildInputs = [
     autoPatchelfHook
     cmake
