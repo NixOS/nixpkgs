@@ -7,16 +7,17 @@
   kdePackages,
   qt6,
   gitUpdater,
+  withKwinEffect ? false, # for floating titlebar on plasma
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "darkly";
-  version = "0.5.49";
+  version = "0.6.4";
 
   src = fetchFromGitHub {
     owner = "Bali10050";
     repo = "Darkly";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MhoH+6MyBIA1VW68KhXaXxNsGoZf46aUpjBgXTfx+l0=";
+    hash = "sha256-onvfZnApohdVzPUNihaSodby/3EXLmN341+1gZw8X+M=";
   };
 
   nativeBuildInputs = [
@@ -26,23 +27,27 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.extra-cmake-modules
   ];
 
-  buildInputs = with kdePackages; [
-    qtbase
-    kconfig
-    kcoreaddons
-    kcmutils
-    kguiaddons
-    ki18n
-    kiconthemes
-    kwindowsystem
-    kcolorscheme
-    kdecoration
-    kirigami
-  ];
+  buildInputs =
+    with kdePackages;
+    [
+      qtbase
+      kconfig
+      kcoreaddons
+      kcmutils
+      kguiaddons
+      ki18n
+      kiconthemes
+      kwindowsystem
+      kcolorscheme
+      kdecoration
+      kirigami
+    ]
+    ++ lib.optional withKwinEffect kdePackages.kwin;
 
   cmakeFlags = [
     "-DBUILD_QT5=OFF"
     "-DBUILD_QT6=ON"
+    "-DWITH_KWIN_EFFECT=${if withKwinEffect then "ON" else "OFF"}"
   ];
 
   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
