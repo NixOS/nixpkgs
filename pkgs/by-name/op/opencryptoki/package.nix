@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "opencryptoki";
-  version = "3.26.0-unstable-2026-04-09";
+  version = "3.28.0";
 
   src = fetchFromGitHub {
     owner = "opencryptoki";
     repo = "opencryptoki";
-    rev = "ed378f463ef73364c89feb0fc923f4dc867332a3";
-    hash = "sha256-1DxlsjPoK3kIQkfguhOlzP2d7dneYRz/Qwp4cH30AhU=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-3gOdeIgfFUp64dHg16fyV3c7B+QsCu14C3GkiH9DUjM=";
   };
 
   nativeBuildInputs = [
