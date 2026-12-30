@@ -242,6 +242,27 @@ in
         type = types.path;
         description = "File containing the OIDC encryption passphrase.";
       };
+
+      remoteUserClaim = mkOption {
+        type = types.str;
+        default = "preferred_username";
+        description = "OIDC claim used as the FreshRSS username.";
+      };
+
+      scopes = mkOption {
+        type = types.listOf types.str;
+        default = [
+          "openid"
+          "profile"
+        ];
+        description = "OIDC scopes requested from the identity provider.";
+      };
+
+      trustForwardedHeaders = mkEnableOption ''
+        trusting the X-Forwarded-Host and X-Forwarded-Proto headers for OIDC.
+        Enable only when FreshRSS is exclusively accessible through a trusted
+        reverse proxy that sets these headers
+      '';
     };
   };
 
@@ -345,7 +366,7 @@ in
         ]
         ++ optional (cfg.authType == "oidc") {
           name = "auth_openidc";
-          path = "${pkgs.mod_auth_openidc}/modules/mod_auth_openidc.so";
+          path = "${pkgs.apacheHttpdPackages.mod_auth_openidc}/modules/mod_auth_openidc.so";
         };
 
         virtualHosts.${cfg.virtualHost} = {
@@ -388,9 +409,11 @@ in
             OIDCCryptoPassphrase "exec:${pkgs.coreutils}/bin/cat /run/credentials/httpd.service/freshrss-oidc-crypto"
             OIDCRedirectURI /i/oidc/
             OIDCDefaultURL /i/
-            OIDCRemoteUserClaim preferred_username
-            OIDCScope "openid profile"
-            OIDCXForwardedHeaders X-Forwarded-Host X-Forwarded-Proto
+            OIDCRemoteUserClaim "${cfg.oidc.remoteUserClaim}"
+            OIDCScope "${concatStringsSep " " cfg.oidc.scopes}"
+            ${optionalString cfg.oidc.trustForwardedHeaders ''
+              OIDCXForwardedHeaders X-Forwarded-Host X-Forwarded-Proto
+            ''}
           '';
         };
       };
