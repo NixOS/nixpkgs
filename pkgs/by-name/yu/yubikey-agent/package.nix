@@ -31,6 +31,8 @@ buildGoModule (finalAttrs: {
 
   ldflags = [ "-s" ];
 
+  __darwinAllowLocalNetworking = true;
+
   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     mkdir -p $out/lib/systemd/user
     substitute contrib/systemd/user/yubikey-agent.service $out/lib/systemd/user/yubikey-agent.service \
