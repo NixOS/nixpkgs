@@ -12,19 +12,20 @@
 
   # tests
   pytestCheckHook,
+  pytest-benchmark,
   scipy,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "uncertainties";
-  version = "3.2.4";
+  version = "3.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lmfit";
     repo = "uncertainties";
     tag = finalAttrs.version;
-    hash = "sha256-XfEiE27azEBNCZ6sIBncJI1cYocoXwgxEkclVgR5O34=";
+    hash = "sha256-eLR+32KHPFeJEIyVcPQysihsMxh1xjvan01IMhR5t0w=";
   };
 
   build-system = [
@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     pytestCheckHook
+    pytest-benchmark
     scipy
   ]
   ++ finalAttrs.passthru.optional-dependencies.arrays;
