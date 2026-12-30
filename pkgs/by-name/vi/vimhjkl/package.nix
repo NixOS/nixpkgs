@@ -26,10 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "vimhjkl"
   ];
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.11,<0.12" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   passthru = {
     updateScript = nix-update-script { };

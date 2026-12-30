@@ -30,6 +30,8 @@ buildPythonPackage (finalAttrs: {
     wrapt
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-asyncio
     pytest-httpbin

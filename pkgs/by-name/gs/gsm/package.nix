@@ -11,13 +11,13 @@ let
   inherit (lib) optionalString;
 in
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "gsm";
   version = "1.0.24";
 
   src = fetchurl {
-    url = "https://www.quut.com/gsm/gsm-${version}.tar.gz";
-    sha256 = "sha256-o8QMZHGSg4P0q/yy6PJAEqH1Yr4vF7jWchRdWYZoGpI=";
+    url = "https://www.quut.com/gsm/gsm-${finalAttrs.version}.tar.gz";
+    hash = "sha256-o8QMZHGSg4P0q/yy6PJAEqH1Yr4vF7jWchRdWYZoGpI=";
   };
 
   patchPhase = ''
@@ -45,11 +45,8 @@ stdenv.mkDerivation rec {
     ''
   );
 
-  preBuild = ''
-    makeFlagsArray+=(CC="$CC")
-  '';
-
   makeFlags = [
+    "CC:=$(CC)"
     "SHELL=${stdenv.shell}"
     "INSTALL_ROOT=$(out)"
   ];
@@ -57,6 +54,9 @@ stdenv.mkDerivation rec {
   preInstall = "mkdir -p $out/{bin,lib,man/man1,man/man3,include/gsm}";
 
   parallelBuild = false;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     description = "Lossy speech compression codec";
@@ -67,4 +67,4 @@ stdenv.mkDerivation rec {
     ];
     platforms = lib.platforms.unix;
   };
-}
+})

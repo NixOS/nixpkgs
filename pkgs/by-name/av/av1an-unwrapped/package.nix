@@ -39,10 +39,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     vapoursynth
   ];
 
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
   nativeCheckInputs = [
     libaom.bin
     rav1e
-    versionCheckHook
   ];
 
   # The encode_tests integration suite drives the full encode pipeline

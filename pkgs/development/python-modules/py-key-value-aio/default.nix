@@ -76,10 +76,10 @@ buildPythonPackage (finalAttrs: {
       --replace-fail \
         '"-n=auto",' "" \
       --replace-fail \
-        '"--dist=loadfile",' "" \
-      --replace-fail \
-        "uv_build>=0.11.4,<0.12" uv_build
+        '"--dist=loadfile",' ""
   '';
+
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [
     uv-build

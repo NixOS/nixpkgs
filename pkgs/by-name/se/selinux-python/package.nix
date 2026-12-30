@@ -20,13 +20,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "selinux-python";
-  version = "3.11";
+  version = "3.12.1";
 
   inherit (libsepol) se_url;
 
   src = fetchurl {
-    url = "${finalAttrs.se_url}/${finalAttrs.version}/selinux-python-${finalAttrs.version}.tar.gz";
-    hash = "sha256-+FTX/meYHYDGEgZ+l8GAT2QanfzKLTi66z7+UreHU5g=";
+    url = "${finalAttrs.se_url}/v${finalAttrs.version}/selinux-python-${finalAttrs.version}.tar.gz";
+    hash = "sha256-bU39SJP1TGFE2w3hzWys/Jf3C9MOMSuGbd0hJeN9aVA=";
   };
 
   strictDeps = true;
@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     selinuxPython3
     python3.pkgs.wrapPython
     python3.pkgs.build
+    python3.pkgs.wheel
     gettext
   ];
 

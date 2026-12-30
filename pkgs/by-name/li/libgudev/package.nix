@@ -16,6 +16,7 @@
   withIntrospection ?
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -41,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = lib.optionalString finalAttrs.finalPackage.doCheck ''
     # The relative location of LD_PRELOAD works for Glibc but not for other loaders (e.g. pkgsMusl)
     substituteInPlace tests/meson.build \
-      --replace "LD_PRELOAD=libumockdev-preload.so.0" "LD_PRELOAD=${lib.getLib umockdev}/lib/libumockdev-preload.so.0"
+      --replace-fail "LD_PRELOAD=libumockdev-preload.so.0" "LD_PRELOAD=${lib.getLib umockdev}/lib/libumockdev-preload.so.0"
   '';
 
   strictDeps = true;
@@ -76,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # https://gitlab.gnome.org/GNOME/libgudev/-/issues/10
   preCheck = ''
-    mesonCheckFlagsArray=( $(meson test --list | grep -v libgudev:test-gudevdevice) )
+    mesonCheckFlags=( $(meson test --list | grep -v libgudev:test-gudevdevice) )
   '';
 
   passthru = {
@@ -84,7 +85,10 @@ stdenv.mkDerivation (finalAttrs: {
       packageName = "libgudev";
       versionPolicy = "none";
     };
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Library that provides GObject bindings for libudev";
@@ -92,5 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
     teams = [ lib.teams.gnome ];
     platforms = lib.platforms.linux;
     license = lib.licenses.lgpl2Plus;
+    pkgConfigModules = [ "gudev-1.0" ];
   };
 })

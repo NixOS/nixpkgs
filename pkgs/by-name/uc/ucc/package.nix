@@ -41,13 +41,13 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "ucc";
-  version = "1.9.0";
+  version = "1.10.0";
 
   src = fetchFromGitHub {
     owner = "openucx";
     repo = "ucc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UiVbvT/9lWlfAcxXynzcVNjV5tLn6GRFqg2/SwcEQSg=";
+    hash = "sha256-FPD+JpUqMe/EgEwQWuLwCdedzlSi0rybS7JrXlRbduQ=";
   };
 
   outputs = [

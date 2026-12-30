@@ -6,20 +6,10 @@
   ungoogled,
 }:
 
-mkChromiumDerivation (base: rec {
+mkChromiumDerivation (base: {
   name = "chromium-browser";
   packageName = "chromium";
-  buildTargets = [
-    "chrome_sandbox"
-    "chrome"
-  ];
-
-  outputs = [
-    "out"
-    "sandbox"
-  ];
-
-  sandboxExecutableName = "__chromium-suid-sandbox";
+  buildTargets = [ "chrome" ];
 
   installPhase = ''
     mkdir -p "$libExecPath"
@@ -40,9 +30,6 @@ mkChromiumDerivation (base: rec {
     else
       echo "Swiftshader files not found"
     fi
-
-    mkdir -p "$sandbox/bin"
-    cp -v "$buildPath/chrome_sandbox" "$sandbox/bin/${sandboxExecutableName}"
 
     mkdir -vp "$out/share/man/man1"
     cp -v "$buildPath/chrome.1" "$out/share/man/man1/$packageName.1"
@@ -80,8 +67,6 @@ mkChromiumDerivation (base: rec {
       exit 1
     fi
   '';
-
-  passthru = { inherit sandboxExecutableName; };
 
   requiredSystemFeatures = [ "big-parallel" ];
 

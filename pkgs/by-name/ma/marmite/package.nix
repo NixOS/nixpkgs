@@ -25,13 +25,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [ zstd ];
 
-  # buildRustPackage sets RUST_LOG="" by default, which suppresses marmite's warn! output.
-  # These tests assert on that stderr output and would fail otherwise:
-  #   test_check_internal_links_warns_on_broken
-  #   test_check_media_links_warns_on_broken
-  #   test_static_drift_warning_for_core_files
-  logLevel = "marmite=warn";
-
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 

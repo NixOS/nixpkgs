@@ -49,10 +49,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     ./secure_settings.patch
   ];
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.13.5,<0.14.0" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = with python.pkgs; [ uv-build ];
 

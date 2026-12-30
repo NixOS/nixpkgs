@@ -2,17 +2,25 @@
   lib,
   stdenv,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
 
   # build-system
-  setuptools,
   setuptools-scm,
   cython,
+  meson-python,
   py-cpuinfo,
+
+  # nativeBuildInputs
+  pkg-config,
 
   # dependencies
   numpy,
   typing-extensions,
+
+  # buildInputs
+  c-blosc,
+  lz4,
+  zstd,
 
   # optional-dependencies
   crc32c,
@@ -22,27 +30,33 @@
 
   # tests
   msgpack,
-  python,
   pytestCheckHook,
+  pytest-cov-stub,
   importlib-metadata,
-  zstd,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "numcodecs";
-  version = "0.16.5";
+  version = "0.17.1";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-DQ+2CFL4TAvZVDzE0que79N/yO/MQQrNR3fmKh0wAxg=";
+  src = fetchFromGitHub {
+    owner = "zarr-developers";
+    repo = "numcodecs";
+    tag = "v${finalAttrs.version}";
+    fetchSubmodules = true;
+    hash = "sha256-IuZDwXsXDPW48doJutemsyNRgjBI5Cy7U6KKKlX0YXA=";
   };
 
   build-system = [
-    setuptools
     setuptools-scm
     cython
+    meson-python
     py-cpuinfo
+  ];
+
+  nativeBuildInputs = [
+    pkg-config
   ];
 
   dependencies = [
@@ -58,31 +72,38 @@ buildPythonPackage rec {
     # zfpy = [ zfpy ];
   };
 
-  preBuild = lib.optionalString (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support) ''
-    export DISABLE_NUMCODECS_AVX2=1
+  buildInputs = [
+    c-blosc
+    lz4
+    zstd
+  ];
+  mesonFlags = [
+    (lib.mesonBool "avx2" (stdenv.hostPlatform.isx86 && !stdenv.hostPlatform.avx2Support))
+  ]
+  ++ map (feat: lib.mesonOption "system_${feat}" "enabled") [
+    "blosc"
+    "lz4"
+    "zstd"
+  ];
+
+  preBuild = ''
+    patchShebangs src/numcodecs/_build_utils/
   '';
 
   nativeCheckInputs = [
     pytestCheckHook
+    pytest-cov-stub
     importlib-metadata
     pyzstd
     zstd
   ]
-  ++ lib.concatAttrValues optional-dependencies;
-
-  disabledTestPaths = [
-    # https://github.com/zarr-developers/numcodecs/issues/815
-    "numcodecs/tests/test_pcodec.py"
-  ];
-
-  # https://github.com/NixOS/nixpkgs/issues/255262
-  preCheck = "pushd $out/${python.sitePackages}";
-  postCheck = "popd";
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   meta = {
     homepage = "https://github.com/zarr-developers/numcodecs";
+    changelog = "https://github.com/zarr-developers/numcodecs/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     description = "Buffer compression and transformation codecs for use in data storage and communication applications";
     maintainers = with lib.maintainers; [ doronbehar ];
   };
-}
+})

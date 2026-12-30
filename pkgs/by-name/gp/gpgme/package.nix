@@ -49,6 +49,9 @@ stdenv.mkDerivation (finalAttrs: {
     ./LFS64.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     gnupg
@@ -73,17 +76,14 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-fixed-path=${gnupg}/bin"
     "--with-libgpg-error-prefix=${libgpg-error.dev}"
     "--with-libassuan-prefix=${libassuan.dev}"
+    # Man page generator, which configure does not find in PATH
+    "YAT2M=${buildPackages.libgpg-error.dev}/bin/yat2m"
   ]
   # Tests will try to communicate with gpg-agent instance via a UNIX socket
   # which has a path length limit. Nix on darwin is using a build directory
   # that already has quite a long path and the resulting socket path doesn't
   # fit in the limit. https://github.com/NixOS/nix/pull/1085
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ "--disable-gpg-test" ];
-
-  env.NIX_CFLAGS_COMPILE = toString (
-    # https://www.gnupg.org/documentation/manuals/gpgme/Largefile-Support-_0028LFS_0029.html
-    lib.optional stdenv.hostPlatform.is32bit "-D_FILE_OFFSET_BITS=64"
-  );
 
   enableParallelBuilding = true;
 

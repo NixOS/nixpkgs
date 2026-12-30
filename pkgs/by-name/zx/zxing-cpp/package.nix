@@ -3,23 +3,27 @@
   cmake,
   fetchFromGitHub,
   nix-update-script,
-  python3,
   stdenv,
   libzint,
   pkg-config,
   stb,
+
+  # for passthru.tests
+  gst_all_1,
+  kdePackages,
+  python3,
   testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zxing-cpp";
-  version = "3.1.1";
+  version = "3.2.2";
 
   src = fetchFromGitHub {
     owner = "zxing-cpp";
     repo = "zxing-cpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dCqn2qYQGHY/nmwwkgd4uGoKp0YeQxWiHpS0Hhsm+UE=";
+    hash = "sha256-pqLMDFoqbq8OFrk3w5hVBy4804L0Jzyb8b+WKgpVyys=";
   };
 
   strictDeps = true;
@@ -56,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     tests = {
+      inherit (gst_all_1) gst-plugins-bad;
+      inherit (kdePackages) prison;
       inherit (python3.pkgs) zxing-cpp;
       pkg-config = testers.hasPkgConfigModules {
         package = finalAttrs.finalPackage;
@@ -64,7 +70,9 @@ stdenv.mkDerivation (finalAttrs: {
         package = finalAttrs.finalPackage;
       };
     };
-    updateScript = nix-update-script { };
+    updateScript = nix-update-script {
+      extraArgs = [ "--use-github-releases" ];
+    };
   };
 
   __structuredAttrs = true;

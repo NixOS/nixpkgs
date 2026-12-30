@@ -2261,10 +2261,8 @@ with pkgs;
 
   openscadPackages = lib.recurseIntoAttrs (callPackage ../top-level/openscad-packages.nix { });
 
-  opensshPackages = dontRecurseIntoAttrs (callPackage ../tools/networking/openssh { });
-
-  openssh = opensshPackages.openssh.override {
-    etcDir = "/etc/ssh";
+  opensshPackages = dontRecurseIntoAttrs {
+    inherit openssh openssh_gssapi;
   };
 
   opensshTest = openssh.tests.openssh;
@@ -2273,16 +2271,7 @@ with pkgs;
     withKerberos = true;
   };
 
-  openssh_hpn = opensshPackages.openssh_hpn.override {
-    etcDir = "/etc/ssh";
-  };
-
-  openssh_hpnWithKerberos = openssh_hpn.override {
-    withKerberos = true;
-  };
-
-  openssh_gssapi = opensshPackages.openssh_gssapi.override {
-    etcDir = "/etc/ssh";
+  openssh_gssapi = callPackage ../by-name/op/openssh/gssapi.nix {
     withKerberos = true;
   };
 
@@ -7136,24 +7125,32 @@ with pkgs;
     withAnalyze = false;
     withApparmor = false;
     withAudit = false;
+    withBatteryCheck = false;
     withCompression = false;
     withCoredump = false;
     withCryptsetup = false;
+    withClonesetup = false;
     withRepart = false;
+    withReport = false;
     withDocumentation = false;
     withEfi = false;
     withFido2 = false;
+    withGrowfs = false;
     withHostnamed = false;
     withHomed = false;
     withHwdb = false;
+    withHibernate = false;
     withImportd = false;
     withImds = false;
+    withIntegritysetup = false;
     withLibBPF = false;
     vmlinux-btf = null;
     withLibidn2 = false;
     withLocaled = false;
     withLogind = false;
     withMachined = false;
+    withMeasure = false;
+    withMime = false;
     withNetworkd = false;
     withNss = false;
     withOomd = false;
@@ -7164,10 +7161,13 @@ with pkgs;
     withPortabled = false;
     withRemote = false;
     withResolved = false;
+    withRust = false;
     withShellCompletions = false;
     withSysinstall = false;
     withSysupdate = false;
     withSysusers = false;
+    withSleep = false;
+    withStorage = false;
     withTimedated = false;
     withTimesyncd = false;
     withTpm2Tss = false;
@@ -7179,9 +7179,11 @@ with pkgs;
     withQrencode = false;
     withLibarchive = false;
     withVConsole = false;
+    withVeritysetup = false;
+    withValidatefs = false;
+    withVarlinkMonitord = false;
     # withKmod = false; # breaks udevCheckHook of bcache-tools
     withFirstboot = false;
-    withKexectools = false;
     withLibseccomp = false;
     withNspawn = false;
   };
@@ -7337,11 +7339,6 @@ with pkgs;
   docbook_xml_dtd_44 = callPackage ../data/sgml+xml/schemas/xml-dtd/docbook/4.4.nix { };
 
   docbook_xml_dtd_45 = callPackage ../data/sgml+xml/schemas/xml-dtd/docbook/4.5.nix { };
-
-  inherit (callPackages ../data/sgml+xml/stylesheets/xslt/docbook-xsl { })
-    docbook-xsl-nons
-    docbook-xsl-ns
-    ;
 
   moeli = eduli;
 
