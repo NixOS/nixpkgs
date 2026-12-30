@@ -12,14 +12,14 @@
 }:
 buildPythonPackage rec {
   pname = "gotenberg-client";
-  version = "1.2.0";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "stumpylog";
     repo = "gotenberg-client";
     tag = version;
-    hash = "sha256-VfJ6fA2/prv2guPT6XFm+EKg9Mp36TXBsdfgydlQJTA=";
+    hash = "sha256-9tEmAy3pYlc/ON7qKZLiuRh7ae79IIf2V3oxgjSsiU8=";
   };
 
   build-system = [ hatchling ];
