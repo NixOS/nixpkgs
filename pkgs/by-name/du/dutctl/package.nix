@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "dutctl";
-  version = "1.0.0-alpha.4-unstable-2026-09-29";
+  version = "1.0.0-beta.2-unstable-2026-12-22";
 
   src = fetchFromGitHub {
     owner = "BlindspotSoftware";
     repo = "dutctl";
-    rev = "f2d2aec5ad1f54b4380ab2b1d8c3aa4d270fd5d5";
-    hash = "sha256-SbPOoaH0qOJMYEX73RxQuY0vwnMiw2Aez2BN3Eb0kr8=";
+    rev = "a65053c049dd08a3c922051813df9dbaf6f93550";
+    hash = "sha256-55vyABABqrV1ffSdXGLmDq/xi3BvEWZZQw5vfWcjVMI=";
   };
 
-  vendorHash = "sha256-trdOZfYUbw11/OT168WYyYGkwXkosSnL8h8z3tN9um0=";
+  vendorHash = "sha256-bdBeB2nkyqkUSfkkLN1qugqRo+TGJ/NERHM0pa3Hcb0=";
 
   ldflags = [
     "-s"
