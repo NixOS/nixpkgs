@@ -22,6 +22,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "shiori-rpc";
   version = "3.4.0";
 
+    __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "lennmoe";
     repo = "shiori";
