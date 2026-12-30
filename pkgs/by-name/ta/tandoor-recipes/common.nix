@@ -1,15 +1,15 @@
 { lib, fetchFromGitHub }:
 rec {
-  version = "2.7.9";
+  version = "2.7.12";
 
   src = fetchFromGitHub {
     owner = "TandoorRecipes";
     repo = "recipes";
     tag = version;
-    hash = "sha256-rRfqhSXCYUU3KlBlAYtAtbibGe/nqm4Oe2v12m9xn44=";
+    hash = "sha256-gKsQ9POyQfNtQWvcDJrWSd8I0eC5C/G/nGsDS9mZfbE=";
   };
 
-  yarnHash = "sha256-Y3eCaVusnVIK6zLY59HNq3k7V0NE6hUuS7gMGBGGpe8=";
+  yarnHash = "sha256-QToT5YrJ2ebDnA4s7d1SLPZV/7/Zh2a91Shq6TvUMnk=";
 
   meta = {
     homepage = "https://tandoor.dev/";
