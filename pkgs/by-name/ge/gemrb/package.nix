@@ -25,7 +25,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gemrb";
-  version = "0.9.6";
+  version = "0.9.6.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "gemrb";
     repo = "gemrb";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gjSob1vvVO3yddtfY2F7W729DGP2jB06/Yf6ZyFNiZM=";
+    hash = "sha256-vomS+mEpydL9VGWN2rx9vTCleZ88K83qGXqSEYt4R4E=";
   };
 
   # throws when en_US.UTF-8 is missing
