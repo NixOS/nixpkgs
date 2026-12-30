@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --bash <(COMPLETE=bash $out/bin/handlr) \
       --fish <(COMPLETE=fish $out/bin/handlr)
 
-    installManPage target/release-tmp/build/handlr-regex-*/out/manual/man1/*
+    installManPage target/release-tmp/build/handlr-regex/*/out/manual/man1/*
   '';
 
   passthru.updateScript = nix-update-script { };
