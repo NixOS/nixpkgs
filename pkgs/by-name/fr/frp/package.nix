@@ -10,15 +10,15 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "frp";
-  version = "0.72.1";
+  version = "0.73.0";
   src = fetchFromGitHub {
     owner = "fatedier";
     repo = "frp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rvbvOP2IS8RJt0WAo/9P19Ag24cqqa78CJuN7j8U0YE=";
+    hash = "sha256-6HSjyZ1xaMOu1aoh247zdx2wEaDWGoeyWSPa97E0Grc=";
   };
 
-  vendorHash = "sha256-DObg7S9J0gYoKkOyleYpq0eWNlays6d1vJtpC0BxI8A=";
+  vendorHash = "sha256-8GV6nGJaBnw3pUKHbbVZYYIbtDzGpCwZiOWIFHVF87g=";
 
   doCheck = false;
 
