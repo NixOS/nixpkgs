@@ -49,6 +49,8 @@ let
         enableOCR = true;
 
         testScript = ''
+          import datetime as dt
+
           machine = ${name}
 
           @polling_condition
@@ -66,7 +68,7 @@ let
           @polling_condition
           def cpu_shown_up():
               machine.send_chars(".")
-              machine.wait_for_text("cpu", 1)
+              machine.wait_for_text("cpu", timeout=dt.timedelta(seconds=30))
 
           start_all()
 

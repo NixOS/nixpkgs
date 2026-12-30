@@ -849,26 +849,41 @@ class BaseMachine(ABC):
         contents of the screen by using optical character recognition (see
         `get_screen_text` and `get_screen_text_variants`).
 
+        Stop a Tesseract run that takes longer than a third of `timeout`.
+
         ::: {.note}
         This requires [`enableOCR`](#test-opt-enableOCR) to be set to `true`.
         :::
         """
 
         _warn_if_numeric_duration(timeout, "wait_for_text")
+        timeout = as_timedelta(timeout)
+        tesseract_timeout = timeout / 3
 
         def screen_matches(last_try: bool) -> bool:
-            variants = self.get_screen_text_variants()
-            for text in variants:
+            with self._managed_screenshot() as screenshot_path:
+                variants = perform_ocr_variants_on_screenshot(
+                    screenshot_path, tesseract_timeout=tesseract_timeout
+                )
+
+            texts = [text for text in variants if text is not None]
+            if len(texts) < len(variants):
+                self.log(
+                    f"{len(variants) - len(texts)} of {len(variants)} OCR variants "
+                    f"timed out after {tesseract_timeout.total_seconds():.2f} seconds"
+                )
+
+            for text in texts:
                 if re.search(regex, text) is not None:
                     return True
 
             if last_try:
-                self.log(f"Last OCR attempt failed. Text was: {variants}")
+                self.log(f"Last OCR attempt failed. Text was: {texts}")
 
             return False
 
         with self.nested(f"waiting for {regex} to appear on screen"):
-            retry(screen_matches, as_timedelta(timeout))
+            retry(screen_matches, timeout)
 
     def wait_for_open_port(
         self,
