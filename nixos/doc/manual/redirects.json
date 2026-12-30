@@ -864,6 +864,18 @@
   "sec-gpu-accel-common-issues-mixing-nixpkgs": [
     "index.html#sec-gpu-accel-common-issues-mixing-nixpkgs"
   ],
+  "sec-neovim": [
+    "index.html#sec-neovim"
+  ],
+  "sec-neovim-install": [
+    "index.html#sec-neovim-install"
+  ],
+  "sec-neovim-configure": [
+    "index.html#sec-neovim-configure"
+  ],
+  "sec-neovim-plugins": [
+    "index.html#sec-neovim-plugins"
+  ],
   "sec-xfce": [
     "index.html#sec-xfce"
   ],

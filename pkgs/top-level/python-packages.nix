@@ -18659,6 +18659,8 @@ self: super: with self; {
 
   respx = callPackage ../development/python-modules/respx { };
 
+  respx2 = callPackage ../development/python-modules/respx2 { };
+
   restfly = callPackage ../development/python-modules/restfly { };
 
   restrictedpython = callPackage ../development/python-modules/restrictedpython { };

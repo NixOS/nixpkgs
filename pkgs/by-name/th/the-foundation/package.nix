@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "the-foundation";
-  version = "1.14.1";
+  version = "1.14.3";
 
   src = fetchFromCodeberg {
     owner = "skyjake";
     repo = "the_Foundation";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8hnya1VDEAJjHpJyZIrfAmaRcABFClRgVP5s1GsdfcE=";
+    hash = "sha256-OST5c+ZaRDHDkx4L2dEPEUKmAOL62t+llseK3OD7XDk=";
   };
 
   nativeBuildInputs = [

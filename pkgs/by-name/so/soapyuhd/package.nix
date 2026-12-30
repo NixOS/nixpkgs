@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "soapyuhd";
-  version = "0.4.2";
+  version = "0.4.3";
 
   src = fetchFromGitHub {
     owner = "pothosware";
     repo = "SoapyUHD";
     tag = "soapy-uhd-${finalAttrs.version}";
-    hash = "sha256-keIZysr40LAscSKyfbSFQ4+t9oiPjwS4RbXr8Mgb2cc=";
+    hash = "sha256-VrcFFljUquFEbOYcpwnOdAYBfiMMjzj6+A5zHEv90r4=";
   };
 
   strictDeps = true;

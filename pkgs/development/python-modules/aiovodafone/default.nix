@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiovodafone";
-  version = "3.3.15";
+  version = "3.3.16";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chemelli74";
     repo = "aiovodafone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-v0rwYm2QI+JvXT7jtNsSod6BFLGKJFrtPCj41iVD0pk=";
+    hash = "sha256-usCHepKcg8UvGVbD+SZY4imQkgR3/A4hmmjo/w+zFjI=";
   };
 
   postPatch = ''

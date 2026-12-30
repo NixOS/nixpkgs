@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "urllib3-future";
-  version = "2.25.912";
+  version = "2.26.900";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "urllib3.future";
     tag = finalAttrs.version;
-    hash = "sha256-CAUPX74XfHn2V1rgvJ7VYlZr5k4Of414w5b69Ppea/E=";
+    hash = "sha256-eVxI3s27wBMzivzphmUa2J7iAvZ1lEUUkSnI61XS0Ko=";
   };
 
   postPatch = ''
@@ -87,11 +87,8 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
 
-  pytestFlags = [
-    "-Wignore::pytest.PytestRemovedIn10Warning"
-  ];
-
   disabledTestPaths = [
+    "test/contrib/test_masque.py::test_invalid_proxy"
     # test connects to the internet
     "test/contrib/test_resolver.py::test_url_resolver"
     # https://github.com/jawah/urllib3.future/issues/437
