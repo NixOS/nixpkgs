@@ -132,8 +132,17 @@ in
       VPS.wait_for_open_port(80)
       VPS.wait_for_open_port(443)
 
-    with subtest("check traefik certs}"):
+    with subtest("check traefik certs"):
       download_ca_certs(VPS, "acme.test")
+      VPS.wait_until_succeeds("curl --cacert /tmp/ca.crt -fsS https://pangolin.nixos.eu >/dev/null")
 
+    with subtest("check ACME cert sync"):
+      VPS.wait_until_succeeds(
+        "su -s /bin/sh pangolin -c 'grep -q pangolin.nixos.eu /run/pangolin-acme-sync/acme.json'"
+      )
+      logs = VPS.succeed("journalctl -u pangolin.service --no-pager")
+      assert "acmeCertSync: cannot stat path" not in logs, f"Unexpected acmeCertSync stat error in logs:\n{logs}"
+      assert "acmeCertSync: could not read" not in logs, f"Unexpected acmeCertSync read error in logs:\n{logs}"
+      assert "acmeCertSync: could not parse" not in logs, f"Unexpected acmeCertSync parse error in logs:\n{logs}"
   '';
 }
