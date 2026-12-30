@@ -7,7 +7,7 @@
 }:
 
 buildPythonPackage rec {
-  pname = "matrix-synapse-shared-secret-auth";
+  pname = "shared-secret-authenticator";
   version = "2.0.3";
   format = "setuptools";
 
@@ -17,6 +17,12 @@ buildPythonPackage rec {
     rev = version;
     sha256 = "sha256-ZMEUBC2Y4J1+4tHfsMxqzTO/P1ef3aB81OAhEs+Tdc4=";
   };
+
+  # The 2.0.3 tag did not bump the version in setup.py.
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail 'version="2.0.2"' 'version="${version}"'
+  '';
 
   doCheck = false;
   pythonImportsCheck = [ "shared_secret_authenticator" ];
