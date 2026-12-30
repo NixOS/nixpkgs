@@ -9,7 +9,6 @@
   cffi,
   cython,
   greenlet,
-  importlib-metadata,
   setuptools,
   zope-event,
   zope-interface,
@@ -45,7 +44,6 @@ buildPythonPackage rec {
   ];
 
   dependencies = [
-    importlib-metadata
     zope-event
     zope-interface
   ]
@@ -53,9 +51,6 @@ buildPythonPackage rec {
 
   env = {
     GEVENTSETUP_EMBED = "0";
-  }
-  // lib.optionalAttrs stdenv.cc.isGNU {
-    NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
   };
 
   # Bunch of failures.
