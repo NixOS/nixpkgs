@@ -34,11 +34,13 @@ buildGo127Module rec {
   ];
 
   postBuild = ''
-    make man
+    for file in man/*.scd; do
+      scdoc < "$file" > "''${file%.scd}"
+    done
   '';
 
   postInstall = ''
-    installManPage build/man/*
+    installManPage man/*.[15]
   '';
 
   preCheck = ''
