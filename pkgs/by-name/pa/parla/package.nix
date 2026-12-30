@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "parla";
-  version = "0.13.0";
+  version = "0.14.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "trufae";
     repo = "parla";
     tag = finalAttrs.version;
-    hash = "sha256-nixN71YYgH7IYnIu0afTOd7anBv9QOLoEnytj8PM5p0=";
+    hash = "sha256-fo+O7cO+elx8hd3S1SmkMheOvKD9kzUavGEBaHZlZoE=";
   };
 
   postPatch = ''

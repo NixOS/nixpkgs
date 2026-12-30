@@ -36,7 +36,6 @@
   griffelib,
   inline-snapshot,
   logfire,
-  opentelemetry-sdk,
   pytest-asyncio,
   pytest-examples,
   pytest-xdist,
@@ -99,7 +98,6 @@ buildPythonPackage (finalAttrs: {
     griffelib
     inline-snapshot
     logfire
-    opentelemetry-sdk
     pytest-asyncio
     pytest-xdist
     pytest9_1CheckHook

@@ -42,6 +42,8 @@ lib.makeScope newScope (self: {
 
   bluemsx = self.callPackage ./cores/bluemsx.nix { };
 
+  boytacean = self.callPackage ./cores/boytacean.nix { };
+
   bsnes = self.callPackage ./cores/bsnes.nix { };
 
   bsnes-hd = self.callPackage ./cores/bsnes-hd.nix { };
@@ -120,6 +122,8 @@ lib.makeScope newScope (self: {
 
   jollycv = self.callPackage ./cores/jollycv.nix { };
 
+  lutro = self.callPackage ./cores/lutro.nix { };
+
   mame = self.callPackage ./cores/mame.nix { };
 
   mame2000 = self.callPackage ./cores/mame2000.nix { };
@@ -163,6 +167,8 @@ lib.makeScope newScope (self: {
   nxengine = self.callPackage ./cores/nxengine.nix { };
 
   o2em = self.callPackage ./cores/o2em.nix { };
+
+  oberon = self.callPackage ./cores/oberon.nix { };
 
   openlara = self.callPackage ./cores/openlara.nix { };
 
