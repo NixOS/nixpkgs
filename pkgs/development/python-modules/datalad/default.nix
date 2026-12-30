@@ -5,7 +5,8 @@
   stdenv,
   fetchFromGitHub,
   installShellFiles,
-  git,
+  versionCheckHook,
+  gitMinimal,
   versioneer,
   # core
   platformdirs,
@@ -38,40 +39,43 @@
   # win
   colorama,
   # tests
+  addBinToPathHook,
+  bashInteractive,
   pytest-retry,
   pytest-xdist,
   pytestCheckHook,
   p7zip,
   curl,
   httpretty,
+  writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "datalad";
-  version = "1.8.1";
+  version = "1.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "datalad";
     repo = "datalad";
     tag = finalAttrs.version;
-    hash = "sha256-+iw9zRL8eyOGwlyHed8hyDkSJ91/DQZ2zwQ8Yj80sWM=";
+    # Hash variance between Darwin and Linux
+    postFetch = ''
+      cd "$out"
+      rm -rf docs
+      rm CLAUDE.md
+    '';
+    hash = "sha256-ry8Q5RjzG3QlwJ03btu4JWC5Kvm0kCyxTH+8eyN5Lh8=";
   };
 
-  # Hash variance between Darwin and Linux
-  postFetch = ''
-    rm -rf docs
-    rm CLAUDE.md
-  '';
-
+  # Remove vendorized versioneer.py
   postPatch = ''
-    # Remove vendorized versioneer.py
     rm versioneer.py
   '';
 
   nativeBuildInputs = [
+    gitMinimal
     installShellFiles
-    git
   ];
 
   build-system = [
@@ -82,7 +86,11 @@ buildPythonPackage (finalAttrs: {
   dependencies =
     finalAttrs.passthru.optional-dependencies.core
     ++ finalAttrs.passthru.optional-dependencies.downloaders
-    ++ finalAttrs.passthru.optional-dependencies.publish;
+    ++ finalAttrs.passthru.optional-dependencies.publish
+    ++ [
+      # Required by the shell completions installed below
+      argcomplete
+    ];
 
   optional-dependencies = {
     # order matches upstream pyproject.toml
@@ -125,14 +133,16 @@ buildPythonPackage (finalAttrs: {
       --bash <($out/bin/datalad shell-completion) \
       --zsh  <($out/bin/datalad shell-completion)
     wrapProgram $out/bin/datalad \
-      --prefix PATH : "${git-annex}/bin" \
+      --prefix PATH : "${gitMinimal}/bin:${git-annex}/bin" \
       --prefix PYTHONPATH : "$PYTHONPATH"
   '';
 
   preCheck = ''
-    export HOME=$TMPDIR
     export DATALAD_TESTS_NONETWORK=1
-    export PATH="$PATH:$out/bin"
+  ''
+  # argcomplete invokes compgen, which is unavailable in non-interactive Bash
+  + ''
+    export PATH="${bashInteractive}/bin:$PATH"
   '';
 
   disabledTestMarks = [
@@ -169,6 +179,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   nativeCheckInputs = [
+    addBinToPathHook
+    bashInteractive
     p7zip
     pytest-retry
     pytest-xdist
@@ -176,6 +188,8 @@ buildPythonPackage (finalAttrs: {
     git-annex
     curl
     httpretty
+    writableTmpDirAsHomeHook
+    versionCheckHook
   ];
 
   pytestFlags = [
@@ -193,6 +207,7 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://www.datalad.org";
     changelog = "https://github.com/datalad/datalad/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
+    mainProgram = "datalad";
     maintainers = with lib.maintainers; [
       renesat
       malik
