@@ -1,72 +1,101 @@
 {
-  stdenvNoCC,
-  fetchurl,
-  innoextract,
-  runtimeShell,
-  wineWow64Packages,
   lib,
+  fetchurl,
+  bashNonInteractive,
+  coreutils,
+  innoextract,
+  nix-update-script,
+  runCommand,
+  stdenvNoCC,
+  wineWow64Packages,
 }:
 
-let
-  version = "6.4.1";
-  tagVersion = lib.replaceStrings [ "." ] [ "_" ] version;
-in
-stdenvNoCC.mkDerivation rec {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "iscc";
-  inherit version;
+  version = "6.4.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchurl {
-    url = "https://github.com/jrsoftware/issrc/releases/download/is-${tagVersion}/innosetup-${version}.exe";
+    url = "https://github.com/jrsoftware/issrc/releases/download/is-${
+      lib.replaceString "." "_" finalAttrs.version
+    }/innosetup-${finalAttrs.version}.exe";
     hash = "sha256-9Bdg4fGuFdIIm7arFi4hcguSrnUG7XBmezkgAGPWjjQ=";
   };
-  nativeBuildInputs = [
-    innoextract
-    wineWow64Packages.stable
-  ];
-  unpackPhase = ''
-    runHook preUnpack
 
-    innoextract $src
+  nativeBuildInputs = [ innoextract ];
+  buildInputs = [ bashNonInteractive ];
 
-    runHook postUnpack
-  '';
-  dontBuild = true;
   installPhase = ''
     runHook preInstall
 
-    mkdir -p "$out/bin"
-    cp -r ./app/* "$out/bin"
+    mkdir -p $out/{bin,share/iscc}
+    cp -r . $out/share/iscc
 
-    cat << 'EOF' > "$out/bin/iscc"
-    #!${runtimeShell}
-    export PATH=${wineWow64Packages.stable}/bin:$PATH
-    export WINEDLLOVERRIDES="mscoree=" # disable mono
-
-    # Solves PermissionError: [Errno 13] Permission denied: '/homeless-shelter/.wine'
-    export HOME=$(mktemp -d)
-
-    wineInputFile=$(${wineWow64Packages.stable}/bin/wine winepath -w $1)
-    ${wineWow64Packages.stable}/bin/wine "$out/bin/ISCC.exe" "$wineInputFile"
-    EOF
-
-    substituteInPlace $out/bin/iscc \
-      --replace "\$out" "$out"
-
-    chmod +x "$out/bin/iscc"
+    substitute ${./iscc.sh} $out/bin/iscc \
+      --replace-fail "@out@" "$out" \
+      --replace-fail "@path@" "${
+        lib.makeBinPath [
+          coreutils
+          wineWow64Packages.stable
+        ]
+      }"
+    chmod +x $out/bin/iscc
 
     runHook postInstall
   '';
 
-  # Stripping causes `$out/bin/Setup.e32` to lose something important and causes the built windows installers to not run on windows "This app can't run on your PC".
-  # They worked in wine but not on real windows.
-  dontStrip = 1;
+  dontBuild = true;
+  dontConfigure = true;
+
+  sourceRoot = "app";
+
+  unpackCmd = "innoextract --silent $curSrc";
+
+  passthru = {
+    tests.compile =
+      runCommand "iscc-compile-test"
+        {
+          nativeBuildInputs = [
+            finalAttrs.finalPackage
+            innoextract
+          ];
+        }
+        ''
+          mkdir "my project"
+          echo nixpkgs > "my project/readme.txt"
+          cat > "my project/setup.iss" <<EOF
+          [Setup]
+          AppName=Nixpkgs
+          AppVersion=1.0
+          DefaultDirName={autopf}\Nixpkgs
+          [Files]
+          Source: "readme.txt"; DestDir: "{app}"
+          EOF
+
+          iscc "/O$out" /Fnixpkgs "$PWD/my project/setup.iss"
+          innoextract "$out/nixpkgs.exe"
+          cmp app/readme.txt "my project/readme.txt"
+        '';
+    updateScript = nix-update-script {
+      extraArgs = [
+        # four-part tags are previews
+        "--version-regex"
+        "is-(\\d+)_(\\d+)_(\\d+)$"
+      ];
+    };
+  };
 
   meta = {
     description = "Compiler for Inno Setup, a tool for creating Windows installers";
     homepage = "https://jrsoftware.org/isinfo.php";
-    changelog = "https://jrsoftware.org/files/is6-whatsnew.htm";
+    changelog = "https://jrsoftware.org/files/is${lib.versions.major finalAttrs.version}-whatsnew.htm";
     license = lib.licenses.unfreeRedistributable;
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     maintainers = with lib.maintainers; [ liberodark ];
+    # aarch64 Wine can't run x86 binaries
+    platforms = [ "x86_64-linux" ];
     mainProgram = "iscc";
-    platforms = wineWow64Packages.stable.meta.platforms;
   };
-}
+})
