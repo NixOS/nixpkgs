@@ -5,6 +5,7 @@
   pkg-config,
   capnproto,
   makeWrapper,
+  nix-update-script,
   openssl,
   aws-lc,
   sqlite,
@@ -84,6 +85,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Sequoia's reimplementation of the GnuPG interface";
