@@ -18,7 +18,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "librist";
-  version = "0.2.20";
+  version = "0.2.21";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rist";
     repo = "librist";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TaO1vQsJ/sJ/YFW7Ykv9HywsrtEy/3R4+BfxS1v/ZBY=";
+    hash = "sha256-5NQRa5HoetmEp95E8816HXeqeAZmqzgKx//TyodbKIg=";
   };
 
   outputs = [
