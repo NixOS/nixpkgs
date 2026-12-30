@@ -1,4 +1,5 @@
 {
+  pkgs,
   runTest,
   forgejoPackage,
 }:
@@ -20,6 +21,13 @@ let
   signingPrivateKeyId = "4D642DE8B678C79D";
 
   metricSecret = "fakesecret";
+
+  inherit (import ./ssh-keys.nix pkgs)
+    snakeOilEd25519PrivateKey
+    snakeOilEd25519PublicKey
+    snakeOilPrivateKey
+    snakeOilPublicKey
+    ;
 
   base =
     {
@@ -59,7 +67,15 @@ let
               pkgs.file
             ];
 
-            services.openssh.enable = true;
+            services.openssh = {
+              enable = true;
+              hostKeys = [
+                {
+                  type = "ed25519";
+                  path = snakeOilEd25519PrivateKey;
+                }
+              ];
+            };
 
             # "sshd-session[555]: User forgejo not allowed because account is locked"
             # because NixOS container tests run with services.openssh.settings.UsePAM = false.
@@ -109,20 +125,22 @@ let
               };
             };
 
-            programs.ssh.extraConfig = ''
-              Host *
-                StrictHostKeyChecking no
-                IdentityFile ~/.ssh/privk
-            '';
-
-            # Bad owner or permissions on /nix/store/[...]-systemd-262.2/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf
-            programs.ssh.systemd-ssh-proxy.enable = false;
+            programs.ssh = {
+              hosts.server = {
+                order = 100;
+                IdentityFile = toString snakeOilPrivateKey;
+              };
+              knownHosts.server = {
+                publicKey = snakeOilEd25519PublicKey;
+              };
+              # Bad owner or permissions on /nix/store/[...]-systemd-262.2/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf
+              systemd-ssh-proxy.enable = false;
+            };
           };
       };
 
       testScript =
         let
-          inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
           remoteUri = "forgejo@server:test/repo";
           remoteUriCheckoutAction = "forgejo@server:test/checkout";
 
@@ -150,9 +168,6 @@ let
           from datetime import timedelta
 
           start_all()
-
-          client.succeed("mkdir -p ~/.ssh")
-          client.succeed("(umask 0077; cat ${snakeOilPrivateKey} > ~/.ssh/privk)")
 
           client.succeed("mkdir /tmp/repo")
           client.succeed("git -C /tmp/repo init")
