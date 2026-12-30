@@ -5,6 +5,7 @@
   autoreconfHook,
   pkg-config,
   gnutls,
+  nettle,
   libite,
   libconfuse,
 }:
@@ -27,6 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     gnutls
+    nettle
     libite
     libconfuse
   ];
