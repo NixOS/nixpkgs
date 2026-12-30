@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage (final: {
   src = fetchFromGitLab {
     owner = "sequoia-pgp";
     repo = "sequoia-git";
-    rev = "v${final.version}";
+    tag = "v${final.version}";
     hash = "sha256-5NLzT0l/yCYcOIcI9Eu3CFgSzGriTzwqxFCGoRIRvlE=";
   };
 
