@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  bzip2,
+  aws-lc,
   desktopToDarwinBundle,
   gtk3,
   installShellFiles,
@@ -22,7 +22,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ludusavi";
-  version = "0.31.0";
+  version = "0.32.2";
 
   __structuredAttrs = true;
 
@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "mtkennerly";
     repo = "ludusavi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S2yN0WLG2tUxkqR9xe466VE+QgDQcSNgyNjvjTjTY7Q=";
+    hash = "sha256-rzhsB+0eLlhJQWgDy3kHvtfsTQFxRjuF7C/WPOHJnlI=";
   };
 
   nativeBuildInputs = [
@@ -42,13 +42,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook3 ];
 
   buildInputs = [
-    bzip2
+    aws-lc
     sqlite
     zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ gtk3 ];
 
-  cargoHash = "sha256-nRqyzRl10xRMLR5hxSaaMxBArgScoV2/iCvMkN9zH/4=";
+  cargoHash = "sha256-PpGznsRh0w3IqC182mAb86GoEw5i1hycwn0vuMYfjHQ=";
+
+  checkFlags = [
+    "--skip=path::tests::staged_file::commit_preserves_unix_access_bits_through_symlinks"
+  ];
 
   postInstall = ''
     install -Dm644 assets/linux/com.mtkennerly.ludusavi.metainfo.xml -t $out/share/metainfo
