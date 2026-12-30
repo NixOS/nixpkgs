@@ -4,6 +4,7 @@
   rustPlatform,
   buildGoModule,
   fetchFromGitHub,
+  gitMinimal,
   libghostty-vt,
   cef-binary,
   stdenv,
@@ -45,6 +46,7 @@ let
 
   pocketd = buildGoModule {
     preConfigure = linkGhostty;
+    nativeCheckInputs = [ gitMinimal ];
     pname = "pocketd";
     inherit version src;
     modRoot = "packages/pocketd";
@@ -125,6 +127,8 @@ rustPlatform.buildRustPackage {
     copyDesktopItems
   ];
   dontUseCmakeConfigure = true;
+  dontUseNinjaBuild = true;
+  dontUseNinjaCheck = true;
   buildInputs = [
     alsa-lib
     dbus
