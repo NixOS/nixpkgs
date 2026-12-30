@@ -1,0 +1,56 @@
+From e4ff4a004ec0b93d7ccd6473ebdf63efdd37f856 Mon Sep 17 00:00:00 2001
+From: Dayan <dayancorvo@gmail.com>
+Date: Tue, 8 Dec 2026 04:22:50 -0300
+Subject: [PATCH 3/4] calendar: sanitize event descriptions before rendering
+ them as rich text
+
+---
+ .../Modules/DDash/Overview/CalendarEventDetail.qml     | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/quickshell/Modules/DDash/Overview/CalendarEventDetail.qml b/quickshell/Modules/DDash/Overview/CalendarEventDetail.qml
+index 637cbcbf5..b9353952c 100644
+--- a/quickshell/Modules/DDash/Overview/CalendarEventDetail.qml
++++ b/quickshell/Modules/DDash/Overview/CalendarEventDetail.qml
+@@ -4,6 +4,7 @@ import qs.Services
+ import qs.DCommon.Widgets
+ import qs.Widgets
+ import "../../../Common/Format.js" as Format
++import "../../../Common/HtmlSanitize.js" as HtmlSanitize
+ 
+ Column {
+     id: root
+@@ -65,7 +66,7 @@ Column {
+         if (raw === "")
+             return "";
+         if (_descriptionIsHtml)
+-            return _styleAnchors(raw);
++            return _styleAnchors(HtmlSanitize.sanitize(raw));
+ 
+         const parts = [];
+         let list = "";
+@@ -94,7 +95,7 @@ Column {
+             parts.push(_inlineMarkdown(lines[i]) + "<br/>");
+         }
+         closeList();
+-        return _styleAnchors(parts.join("").replace(/<br\/>$/, ""));
++        return _styleAnchors(HtmlSanitize.sanitize(parts.join("").replace(/<br\/>$/, "")));
+     }
+ 
+     function _timeText() {
+@@ -171,7 +172,10 @@ Column {
+         color: Theme.surfaceText
+         horizontalAlignment: Text.AlignLeft
+         wrapMode: Text.Wrap
+-        onLinkActivated: link => Qt.openUrlExternally(link)
++        onLinkActivated: link => {
++            if (HtmlSanitize.isSafeLink(link))
++                Qt.openUrlExternally(link);
++        }
+ 
+         MouseArea {
+             anchors.fill: parent
+-- 
+2.56.1
+
+
