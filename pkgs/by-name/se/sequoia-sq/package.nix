@@ -43,6 +43,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     nettle_3
   ];
 
+  buildFeatures = [ "dane-client" ];
+
   # Needed for tests to be able to create a ~/.local/share/sequoia directory
   # Needed for avoiding "OpenSSL error" since 1.2.0
   preCheck = ''
