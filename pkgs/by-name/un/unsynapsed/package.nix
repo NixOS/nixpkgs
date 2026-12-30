@@ -18,6 +18,7 @@
   pipewire,
   sqlite,
   runCommand,
+  udevCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
@@ -95,6 +96,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postFixup = ''
     patchelf $out/bin/UnSynapsed --add-rpath ${runtimeLibPath}
   '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ udevCheckHook ];
 
   desktopItems = [
     (makeDesktopItem {
