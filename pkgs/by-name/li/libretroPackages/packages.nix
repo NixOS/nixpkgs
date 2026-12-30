@@ -168,6 +168,8 @@ lib.makeScope newScope (self: {
 
   o2em = self.callPackage ./cores/o2em.nix { };
 
+  oberon = self.callPackage ./cores/oberon.nix { };
+
   openlara = self.callPackage ./cores/openlara.nix { };
 
   opera = self.callPackage ./cores/opera.nix { };
