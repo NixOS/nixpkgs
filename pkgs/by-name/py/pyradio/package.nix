@@ -44,7 +44,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   '';
 
   postInstall = ''
-    installManPage *.1
+    installManPage docs/*.1
 
     install -Dm644 $src/devel/pyradio.desktop \
       "$out/share/applications/pyradio.desktop"
