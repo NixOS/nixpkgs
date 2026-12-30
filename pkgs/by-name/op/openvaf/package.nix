@@ -4,6 +4,7 @@
   fetchFromGitHub,
   nix-update-script,
   llvmPackages_22,
+  writableTmpDirAsHomeHook,
 }:
 
 let
@@ -11,17 +12,17 @@ let
 in
 rustPlatform.buildRustPackage.override { inherit (llvmPackages) stdenv; } (finalAttrs: {
   pname = "openvaf";
-  version = "24.0.2";
+  version = "24.0.3";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "OpenVAF";
     repo = "OpenVAF-Reloaded";
     rev = "v${finalAttrs.version}mob";
-    hash = "sha256-XTfi2hxPLT3tWdudrKOJ5VnvyUTfACirMgItmxJ9yjo=";
+    hash = "sha256-LA2qzz7Vuk1h/beqnvpyiJ4TOG8PQnd4sNbEi/VGTPY=";
   };
 
-  cargoHash = "sha256-+jvaiBCmjd3RrlES+Sc1SskEMOtO1ykOdInMTH/Gazo=";
+  cargoHash = "sha256-YTNeQygrwyyqawvqWUNKeHS4qX2HKoy36spVNSeDe0w=";
 
   nativeBuildInputs = [
     llvmPackages.llvm
@@ -39,6 +40,10 @@ rustPlatform.buildRustPackage.override { inherit (llvmPackages) stdenv; } (final
   cargoTestFlags = [
     "--package"
     "openvaf-driver"
+  ];
+
+  nativeCheckInputs = [
+    writableTmpDirAsHomeHook
   ];
 
   # This is required or else nothing will build
