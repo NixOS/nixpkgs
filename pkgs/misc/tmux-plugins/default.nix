@@ -33,6 +33,7 @@ let
       preInstall ? "",
       postInstall ? "",
       path ? lib.getName pluginName,
+      updateScriptArgs ? [ ],
       ...
     }:
     if lib.hasAttr "dependencies" a then
@@ -47,7 +48,7 @@ let
             strictDeps = true;
             __structuredAttrs = true;
 
-            passthru.updateScript = nix-update-script { };
+            passthru.updateScript = nix-update-script { extraArgs = updateScriptArgs; };
 
             inherit
               pluginName
@@ -523,6 +524,8 @@ in
     pluginName = "minimal-tmux-status";
     rtpFilePath = "minimal.tmux";
     version = "0-unstable-2026-10-30";
+    # upstream has no releases/tags, so updates must track the default branch
+    updateScriptArgs = [ "--version=branch" ];
     src = fetchFromGitHub {
       owner = "semi710";
       repo = "minimal-tmux-status";
