@@ -40,7 +40,8 @@ buildPythonPackage (finalAttrs: {
     requests
     saneyaml
     text-unidecode
-  ];
+  ]
+  ++ beautifulsoup4.optional-dependencies.chardet;
 
   nativeCheckInputs = [
     pytestCheckHook
