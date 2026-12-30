@@ -55,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/PointCloudLibrary/pcl/commit/99333442ac63971297b4cdd05fab9d2bd2ff57a4.patch";
       hash = "sha256-5vg8VjxoAfEOx9n7Tby1DXe1u4rn+zharkefUovLHv0=";
     })
+    # Replace RemoveActor2D, removed in VTK 9.7; to be removed at next release after 1.15.1
+    # https://github.com/PointCloudLibrary/pcl/commit/4db3dc4f6588b1ba8a807087d8ed6c48d56b1a6d
+    ./vtk-9.7.patch
   ];
 
   strictDeps = true;
