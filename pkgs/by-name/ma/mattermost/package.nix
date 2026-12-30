@@ -27,10 +27,10 @@
     #
     # Ensure you also check ../mattermostLatest/package.nix.
     regex = "^v(11\\.7\\.[0-9]+)$";
-    version = "11.7.16";
-    srcHash = "sha256-3a7glTg1AE3VEFyBxr2kbZj3oh+2t+LQsE4NJIdlwWw=";
-    vendorHash = "sha256-X4tuQhPdwh9Fo2AfyyI6bWtWp1HZmk/330r6Kx+6qTs=";
-    npmDepsHash = "sha256-NdZ5EyZnrVQ4xxm/JGCtymuIdkRVj6O27P5tUjvZqKA=";
+    version = "11.7.18";
+    srcHash = "sha256-8HgViWdDKCAnaAiJeSixp6iGq8FWZFAXrAayORoLYxU=";
+    vendorHash = "sha256-Abk3Cj/kwMywtc8MMoHoiql8jwhc4lZNFW24Mo3KfUg=";
+    npmDepsHash = "sha256-Y1ofzaooz01czA+MVpQjD3VjRE33qJl0hjgH0XsOgiE=";
     lockfileOverlay = ''
       .packages["node_modules/rollup"] |= (del(.resolved, .integrity) | .version = "2.80.0")
     '';
