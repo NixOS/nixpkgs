@@ -15,13 +15,13 @@
 
 let
   pname = "gitlab-ci-local";
-  version = "4.78.0";
+  version = "4.79.1";
 
   src = fetchFromGitHub {
     owner = "firecow";
     repo = "gitlab-ci-local";
     rev = version;
-    hash = "sha256-yOZgEX1ETUPmZAygV36auxzpUpMZCEMAf+TssH06nXU=";
+    hash = "sha256-KGrCCQ1PluybQ1GyhEMGGzGH05BMdp+w3EN6M1FacCU=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -57,7 +57,7 @@ let
       runHook postInstall
     '';
 
-    outputHash = "sha256-J7JpjojLdWK2uJRJ5ut0yPvIOvITS0I5U7CO7BHey7Q=";
+    outputHash = "sha256-axxfjo3xCmb06F4TDz1QUt6iyI+Srr24jQMdR4UfZzk=";
 
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
