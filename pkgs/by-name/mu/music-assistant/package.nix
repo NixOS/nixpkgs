@@ -16,10 +16,6 @@
 let
   pythonPackages = python3Packages.overrideScope (
     final: prev: {
-      fastmcp = final.fastmcp_4;
-
-      fastmcp-slim = final.fastmcp-slim_4;
-
       music-assistant-frontend = final.callPackage ./frontend.nix { };
 
       music-assistant-models = prev.music-assistant-models.overridePythonAttrs (oldAttrs: {
