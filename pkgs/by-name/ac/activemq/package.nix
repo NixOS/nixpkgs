@@ -6,11 +6,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "activemq";
-  version = "6.2.4";
+  version = "6.4.1";
 
   src = fetchurl {
     url = "mirror://apache/activemq/${finalAttrs.version}/apache-activemq-${finalAttrs.version}-bin.tar.gz";
-    hash = "sha256-/jvyO8cDQ666i8J53SXPS5WyBmN5GZwK6TVaDxXxJhM=";
+    hash = "sha256-Ck1z7lgfCr11OXywun4NGHAlo93uGa6BXqyusB//Tfs=";
   };
 
   installPhase = ''
