@@ -2,11 +2,13 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  pythonOlder,
 
   # build-system
   pdm-backend,
 
   # dependencies
+  anyio,
   annotated-doc,
   opentelemetry-api,
   starlette,
@@ -15,7 +17,6 @@
   typing-inspection,
 
   # tests
-  anyio,
   a2wsgi,
   dirty-equals,
   flask,
@@ -27,6 +28,7 @@
   pytest-xdist,
   pytest-timeout,
   pytestCheckHook,
+  python-slugify,
   sentry-sdk,
 
   # optional-dependencies
@@ -47,24 +49,27 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastapi";
-  version = "0.162.0";
+  version = "0.165.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fastapi";
     repo = "fastapi";
     tag = finalAttrs.version;
-    hash = "sha256-SGTilW+Y6KZ+xHHdpeZbL3dFX5WfecD5yPDmX+K0UA8=";
+    hash = "sha256-MgdgaowEeo5yepmDv0Xz9Zm5yHHsQe2n0EfEwB/jPI8=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail 'timeout = "20"' 'timeout = 20.0'
+      --replace-fail \
+        'timeout = "20"' \
+        'timeout = 20.0'
   '';
 
   build-system = [ pdm-backend ];
 
   dependencies = [
+    anyio
     annotated-doc
     opentelemetry-api
     starlette
@@ -127,7 +132,6 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     a2wsgi
-    anyio
     a2wsgi
     dirty-equals
     flask
@@ -140,6 +144,7 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     pytest-xdist
     pytest-timeout
+    python-slugify
     sentry-sdk
   ]
   ++ anyio.optional-dependencies.trio

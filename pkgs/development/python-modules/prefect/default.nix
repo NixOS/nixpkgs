@@ -2,104 +2,119 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  nixosTests,
-  nix-update-script,
-  pytestCheckHook,
   pythonAtLeast,
   pythonOlder,
-  writableTmpDirAsHomeHook,
-  writeShellScriptBin,
 
+  # build-system
+  hatchling,
+  versioningit,
+
+  # dependencies
   aiosqlite,
   alembic,
-  amplitude-analytics,
-  anyio,
   apprise,
-  asgi-lifespan,
   asyncpg,
-  boto3,
-  cachetools,
   click,
-  cloudpickle,
-  coolname,
   cryptography,
   cyclopts,
   dateparser,
   docker,
+  jinja2,
+  jinja2-humanize-extension,
+  pytz,
+  readchar,
+  redis,
+  sqlalchemy,
+  # client dependencies:
+  amplitude-analytics,
+  anyio,
+  asgi-lifespan,
+  cachetools,
+  certifi,
+  cloudpickle,
+  coolname,
   exceptiongroup,
   fastapi,
   fsspec,
   graphviz,
   griffe,
-  hatchling,
   httpcore,
   httpx,
   humanize,
-  jinja2-humanize-extension,
-  jinja2,
   jsonpatch,
   jsonschema,
-  moto,
-  numpy,
   opentelemetry-api,
+  packaging,
+  pathspec,
+  pluggy,
+  prometheus-client,
+  pydantic,
+  pydantic-core,
+  pydantic-extra-types,
+  pydantic-settings,
+  pydocket,
+  python-dateutil,
+  python-slugify,
+  pyyaml,
+  rfc3339-validator,
+  rich,
+  ruamel-yaml,
+  ruamel-yaml-clib,
+  semver,
+  sniffio,
+  starlette,
+  toml,
+  typing-extensions,
+  uvicorn,
+  websockets,
+  pendulum,
+  whenever,
+
+  # optional-dependencies
+  # buildx:
+  python-on-whales,
+  # bundles:
+  uv,
+  # otel:
   opentelemetry-distro,
   opentelemetry-exporter-otlp,
   opentelemetry-instrumentation,
   opentelemetry-instrumentation-logging,
   opentelemetry-instrumentation-system-metrics,
-  opentelemetry-sdk,
   opentelemetry-test-utils,
-  orjson,
-  packaging,
-  pathspec,
-  pendulum,
-  pluggy,
-  prometheus-client,
-  pydantic-core,
-  pydantic-extra-types,
-  pydantic-settings,
-  pydantic,
-  pydocket,
+
+  # tests
+  boto3,
+  moto,
+  numpy,
+  opentelemetry-sdk,
   pytest-asyncio,
   pytest-env,
   pytest-timeout,
   pytest-xdist,
-  python-dateutil,
-  python-on-whales,
-  python-slugify,
-  pytz,
-  pyyaml,
-  readchar,
+  pytestCheckHook,
   respx,
-  rfc3339-validator,
-  rich,
-  ruamel-yaml-clib,
-  ruamel-yaml,
-  semver,
-  sniffio,
-  sqlalchemy,
-  starlette,
-  toml,
-  typing-extensions,
-  uv,
-  uvicorn,
-  versioningit,
   watchfiles,
-  websockets,
-  whenever,
+  writableTmpDirAsHomeHook,
   yamllint,
+
+  # passthru
+  nixosTests,
+  nix-update-script,
+
+  writeShellScriptBin,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "prefect";
-  version = "3.9.5";
+  version = "3.9.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PrefectHQ";
     repo = "prefect";
     tag = finalAttrs.version;
-    hash = "sha256-CXHpUx+BwiXRBkqPfTiiixqOHDkRhOdyL0x3JtRzzdY=";
+    hash = "sha256-xEhFVQn3jyRC6vYQTrqOgIdt1KeFNjFgKNINW1NYg20=";
   };
 
   postPatch = ''
@@ -116,15 +131,15 @@ buildPythonPackage (finalAttrs: {
   '';
 
   pythonRelaxDeps = [
-    "apprise"
-    "certifi"
-    "python-slugify"
-    "websockets"
+    # Match botocore/aiobotocore, which also relax their dateutil <3 pins:
+    # https://github.com/PrefectHQ/prefect/pull/23826
+    "python-dateutil"
   ];
 
   nativeBuildInputs = [
     # versioningit: NotVCSError: Git not installed; assuming this isn't a Git repository
     (writeShellScriptBin "git" "false")
+
     # prefect wants to create ~/.prefect on import, which pythonImportsCheck triggers
     writableTmpDirAsHomeHook
   ];
@@ -148,12 +163,14 @@ buildPythonPackage (finalAttrs: {
     jinja2-humanize-extension
     pytz
     readchar
+    redis
     sqlalchemy
     # client dependencies
     amplitude-analytics
     anyio
     asgi-lifespan
     cachetools
+    certifi
     cloudpickle
     coolname
     exceptiongroup
@@ -167,7 +184,6 @@ buildPythonPackage (finalAttrs: {
     jsonpatch
     jsonschema
     opentelemetry-api
-    orjson
     packaging
     pathspec
     pluggy
@@ -194,8 +210,12 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ sqlalchemy.optional-dependencies.asyncio
   ++ httpx.optional-dependencies.http2
-  ++ lib.optional (pythonOlder "3.13") pendulum
-  ++ lib.optional (pythonAtLeast "3.13") whenever;
+  ++ lib.optionals (pythonOlder "3.13") [
+    pendulum
+  ]
+  ++ lib.optionals (pythonAtLeast "3.13") [
+    whenever
+  ];
 
   optional-dependencies = {
     aws = [
@@ -268,6 +288,28 @@ buildPythonPackage (finalAttrs: {
     ];
   };
 
+  # FIXME: build killed at ~30%
+
+  doCheck = false;
+  nativeCheckInputs = [
+    boto3
+    moto
+    numpy
+    opentelemetry-sdk
+    opentelemetry-test-utils
+    pytest-asyncio
+    pytest-env
+    pytest-timeout
+    pytest-xdist
+    pytestCheckHook
+    respx
+    uv
+    uvicorn
+    watchfiles
+    writableTmpDirAsHomeHook
+    yamllint
+  ];
+
   passthru = {
     tests = {
       inherit (nixosTests) prefect;
@@ -283,33 +325,10 @@ buildPythonPackage (finalAttrs: {
     };
   };
 
-  # FIXME: build killed at ~30%
-
-  doCheck = false;
-  nativeCheckInputs = [
-    pytestCheckHook
-    writableTmpDirAsHomeHook
-
-    boto3
-    moto
-    numpy
-    opentelemetry-sdk
-    opentelemetry-test-utils
-    pytest-asyncio
-    pytest-env
-    pytest-timeout
-    pytest-xdist
-    respx
-    uv
-    uvicorn
-    watchfiles
-    yamllint
-  ];
-
   meta = {
     description = "Workflow orchestration framework for building resilient data pipelines in Python";
     homepage = "https://github.com/PrefectHQ/prefect";
-    changelog = "https://github.com/PrefectHQ/prefect/releases/tag/${finalAttrs.version}";
+    changelog = "https://github.com/PrefectHQ/prefect/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
       happysalada
