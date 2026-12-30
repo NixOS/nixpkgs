@@ -15738,6 +15738,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  quickshell-completions-nvim = buildVimPlugin {
+    pname = "quickshell-completions.nvim";
+    version = "0-unstable-2026-04-11";
+    src = fetchFromGitHub {
+      owner = "cushycush";
+      repo = "quickshell-completions.nvim";
+      rev = "24d33e3e5ece794615708759f83fb2d612de6e05";
+      hash = "sha256-FjmXjRBLX/2+WiBMB7tYGppGFMjF8KCAdagdmW6FKlI=";
+    };
+    meta.homepage = "https://github.com/cushycush/quickshell-completions.nvim/";
+    meta.license = unfree;
+    meta.hydraPlatforms = [ ];
+  };
+
   rainbow = buildVimPlugin {
     pname = "rainbow";
     version = "3.3.1-unstable-2024-07-27";
