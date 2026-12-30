@@ -4925,6 +4925,8 @@ self: super: with self; {
 
   django-payments = callPackage ../development/python-modules/django-payments { };
 
+  django-permissionedforms = callPackage ../development/python-modules/django-permissionedforms { };
+
   django-pgactivity = callPackage ../development/python-modules/django-pgactivity { };
 
   django-pghistory = callPackage ../development/python-modules/django-pghistory { };
@@ -13816,8 +13818,6 @@ self: super: with self; {
   periodictable = callPackage ../development/python-modules/periodictable { };
 
   periodiq = callPackage ../development/python-modules/periodiq { };
-
-  permissionedforms = callPackage ../development/python-modules/permissionedforms { };
 
   perplexityai = callPackage ../development/python-modules/perplexityai { };
 
