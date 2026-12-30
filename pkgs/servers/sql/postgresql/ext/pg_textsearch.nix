@@ -8,13 +8,13 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "pg_textsearch";
-  version = "1.6.1";
+  version = "1.7.0";
 
   src = fetchFromGitHub {
     owner = "timescale";
     repo = "pg_textsearch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QpnZKFMxrmSFaAaLAGPiQ6YeR9/4Iay1Dh2mN4X7SR0=";
+    hash = "sha256-cKdfNePSS1MntabOItsCLARoa7efGBayMb7PyNXE84M=";
   };
 
   passthru.tests.extension = postgresqlTestExtension {
