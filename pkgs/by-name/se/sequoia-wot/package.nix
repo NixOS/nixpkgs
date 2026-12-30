@@ -116,6 +116,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Rust CLI tool for authenticating bindings and exploring a web of trust";
     homepage = "https://gitlab.com/sequoia-pgp/sequoia-wot";
+    changelog = "https://gitlab.com/sequoia-pgp/sequoia-wot/-/blob/${finalAttrs.src.tag}/lib/NEWS";
     license = lib.licenses.gpl2Only;
     maintainers = with lib.maintainers; [
       doronbehar
