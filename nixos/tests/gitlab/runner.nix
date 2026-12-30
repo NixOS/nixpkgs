@@ -112,8 +112,9 @@ in
             activeRecordSaltFile = pkgs.writeText "arsalt" "QkgR9CfFU3MXEWGqa7LbP24AntK5ZeYw";
           };
 
-          # reduce memory usage
-          sidekiq.concurrency = 1;
+          # reduce memory usage (keep >= 2: Authz::ProjectAuthorizations::RefreshWorker
+          # holds one thread polling since GitLab 19.6)
+          sidekiq.concurrency = 2;
           puma.workers = 2;
         };
       };
