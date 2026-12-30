@@ -26,11 +26,6 @@ buildPythonPackage (finalAttrs: {
   # system TLS CA bundle.
   disabledTestMarks = [ "network" ];
 
-  # tests/test_trait.py imports click_extra, which depends on this package, so
-  # the suite cannot run at build time without a cycle. Nothing else in the
-  # module is reachable, pytest failing at collection.
-  disabledTestPaths = [ "tests/test_trait.py" ];
-
   pythonImportsCheck = [ "extra_platforms" ];
 
   meta = {
