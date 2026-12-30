@@ -16,11 +16,11 @@ assert lib.assertOneOf "uilib" uilib [
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libnsfb";
-  version = "0.2.2";
+  version = "0.2.3";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/libnsfb-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-vkRso+tU35A/LamDEdEH11dM0R9awHE+YZFW1NGeo5o=";
+    hash = "sha256-bMCy/ILBRaicbTA/4IJ25fWsnruGdVOC8CMN0aX+SBo=";
   };
 
   nativeBuildInputs = [ pkg-config ];
