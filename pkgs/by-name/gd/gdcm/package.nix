@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     # vtkScalarsToColors::UseMagnitude was removed in VTK 9.7
     ./vtk-9.7.patch
+    # <iostream>/std::cout for VTK >= 9.6 and AddActor2D -> AddViewProp for VTK 9.7
+    ./vtk-iostream-viewprop.patch
   ]
   # Only the Python wrapping uses these files; keeping the patch conditional avoids rebuilding C++ gdcm
   ++ lib.optionals enablePython [
