@@ -7,13 +7,13 @@
 
 mkLibretroCore (finalAttrs: {
   core = "gearsystem";
-  version = "3.9.27";
+  version = "3.9.28";
 
   src = fetchFromGitHub {
     owner = "drhelius";
     repo = "gearsystem";
     tag = finalAttrs.version;
-    hash = "sha256-gLlp75fJcJ5MO+VNDWze2uPTLydMmb6FgB90Ow6CMeM=";
+    hash = "sha256-VIOFtK6+UN070urnJ09+s1mcWyYviwf855h33ZB/NmY=";
   };
 
   sourceRoot = "source/platforms/libretro";
