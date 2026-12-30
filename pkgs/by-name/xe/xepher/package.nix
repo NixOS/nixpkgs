@@ -26,7 +26,7 @@
 # develops and releases this plugin with Clang.
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "xepher";
-  version = "1.3.0";
+  version = "1.3.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -35,7 +35,7 @@ clangStdenv.mkDerivation (finalAttrs: {
     owner = "ekollof";
     repo = "xepher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yDAV0i2Z0ucBH79Q+c9OtccnjDivCFbzKo7OwEFF13s=";
+    hash = "sha256-3Jk1JKQIjw2exdJiA+lBfUqlyCbDW+9bfJA03SvNmso=";
   };
 
   # The makefile configures CMake itself and writes xmpp.so in the source
