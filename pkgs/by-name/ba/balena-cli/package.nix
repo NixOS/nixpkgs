@@ -14,7 +14,7 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "balena-cli";
-  version = "26.3.3";
+  version = "26.3.7";
 
   nodejs = nodejs_24;
 
@@ -22,10 +22,10 @@ buildNpmPackage (finalAttrs: {
     owner = "balena-io";
     repo = "balena-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TkamChvicaVzTYFRRw592gjW2xuW4zIn/qErdX8WV78=";
+    hash = "sha256-iXBU5Cs8OSE/Y0hzx9Ki1Ayhowov+kuB2ROeahi8uOg=";
   };
 
-  npmDepsHash = "sha256-951VaF2symmMRNnC6q5Vyi4hkewEcDV/4r9qxyM+JUM=";
+  npmDepsHash = "sha256-3qnjN1lAAGaWRpZgRW28D6mv1U1dcQCF6I/rgh8r3zU=";
 
   makeCacheWritable = true;
 
