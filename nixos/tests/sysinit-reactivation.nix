@@ -62,6 +62,10 @@ in
           "systemd-tmpfiles-setup.service"
           "systemd-tmpfiles-resetup.service"
         ];
+        before = [
+          "sysinit.target"
+          "sysinit-reactivation.target"
+        ];
         unitConfig.DefaultDependencies = false;
         serviceConfig.Type = "oneshot";
         serviceConfig.RemainAfterExit = true;
