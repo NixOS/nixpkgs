@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "s-search";
-  version = "0.8.1";
+  version = "0.8.2";
 
   src = fetchFromGitHub {
     owner = "zquestz";
     repo = "s";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-b7xCECf5hOZZn/GQnESG4gAzAR5ByiZIZbDHB8pZ1+A=";
+    hash = "sha256-L2MyqY9gmEOA+qwThbcTaDmsvPjGLncKZk4PF8+3080=";
   };
 
-  vendorHash = "sha256-ITK4xFT4m0AGcj2bB7mvIQ3+6qyFVZACXPjhVx5aLx4=";
+  vendorHash = "sha256-H9rR+UESsJ4GqhNtphY3kGTPAtKIzcMdCyrCX9ky204=";
 
   ldflags = [
     "-s"

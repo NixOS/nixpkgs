@@ -7,17 +7,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "incus-compose";
-  version = "1.4.2";
+  version = "1.5.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "lxc";
     repo = "incus-compose";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-f+OO0g5Ol6QQBSkI8ksKHDrYkZG4311yGkqIjezGxNs=";
+    hash = "sha256-/WlZEB2KoipqtTYqbF7X5LzuU6S0Y6qLEAQgHmRu3Bk=";
   };
 
-  vendorHash = "sha256-HDVaLqOG5G3YyYpERHi5RKtmkmyI1AkqBEqshF6B3q4=";
+  vendorHash = "sha256-EzsJ6veSZd/ZGWRYwxPgrLfzJoRH5jKeajURhkBP9Eg=";
 
   subPackages = [ "cmd/incus-compose" ];
 

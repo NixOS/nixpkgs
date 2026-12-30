@@ -12,7 +12,7 @@ buildNpmPackage {
 
   __structuredAttrs = true;
 
-  npmDepsHash = "sha256-/n0AE1yj+T01lu7SDKJcVlExjlF28jHOlH1P0q8xoQA=";
+  npmDepsHash = "sha256-jZOmd+57sLhh+vUdzI/tM1qbdpU2eMkzYqQEvYXRBxw=";
 
   npmWorkspace = "frontend";
 
