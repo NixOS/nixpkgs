@@ -10138,6 +10138,8 @@ self: super: with self; {
 
   license-expression = callPackage ../development/python-modules/license-expression { };
 
+  licensedcode-index = callPackage ../development/python-modules/licensedcode-index { };
+
   licomp = callPackage ../development/python-modules/licomp { };
 
   licomp-doubleopen = callPackage ../development/python-modules/licomp-doubleopen { };
