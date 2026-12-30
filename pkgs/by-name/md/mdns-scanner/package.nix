@@ -7,7 +7,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mdns-scanner";
-  version = "1.0.2";
+  version = "1.0.3";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "CramBL";
     repo = "mdns-scanner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c0drOHnwkCPeThmmJZuR+gMpcYnjNAduhT6h5SAmTdE=";
+    hash = "sha256-6GA8+LkrK0jVE5fbDf6MfQ5VVxhcywAl1TYBIqSGPvI=";
   };
 
-  cargoHash = "sha256-KhoUU79X/qNNlqw2RsjqJBdvqRAVv+XL13b8Bd2OQgE=";
+  cargoHash = "sha256-UWX76Lkp26Wy/HjxZF7R4kVUlNmF2uXHjB2QjBOc4+4=";
 
   passthru.updateScript = nix-update-script { };
 
