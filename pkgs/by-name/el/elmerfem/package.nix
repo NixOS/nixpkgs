@@ -50,6 +50,13 @@ stdenv.mkDerivation {
   ]
   ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
 
+  postPatch = ''
+    # VTK 9.7 removed vtkRenderer::AddActor2D and RemoveActor2D
+    substituteInPlace ElmerGUI/Application/vtkpost/vtkpost.cpp \
+      --replace-fail 'renderer->RemoveActor2D(textActor)' 'renderer->RemoveViewProp(textActor)' \
+      --replace-fail 'renderer->AddActor2D(textActor)' 'renderer->AddViewProp(textActor)'
+  '';
+
   preConfigure = ''
     patchShebangs ./
   '';
