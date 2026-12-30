@@ -17,6 +17,9 @@
   sdl3,
   sdl3-image,
   zstd,
+  # IPF disk images, only free for non-commercial use
+  withCapsimage ? false,
+  capsimage,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -52,6 +55,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   enableParallelBuilding = true;
+
+  # the bundled capsimage is only free for non-commercial use
+  postInstall = ''
+    rm $out/lib/amiberry/libcapsimage.so
+  ''
+  + lib.optionalString withCapsimage ''
+    ln -s ${capsimage}/lib/libcapsimage.so $out/lib/amiberry/
+  '';
 
   meta = {
     homepage = "https://github.com/BlitterStudio/amiberry";
