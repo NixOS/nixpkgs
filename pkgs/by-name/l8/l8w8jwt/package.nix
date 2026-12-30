@@ -3,26 +3,31 @@
   stdenv,
   fetchFromCodeberg,
   cmake,
+  perl,
+  python3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "l8w8jwt";
-  version = "2.5.0";
+  version = "2.8.0";
 
   src = fetchFromCodeberg {
     owner = "GlitchedPolygons";
     repo = "l8w8jwt";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-aR3r84AYvCNx3jm9lB1qtbbEh9rU3LTkI+TK9LPQaPk=";
+    hash = "sha256-KCy7np1/K+DrrEfn8NVV2uP1Hogy0NVbhamDzhRP3sU=";
   };
 
-  patches = [
-    # adapted from https://github.com/Mbed-TLS/mbedtls/commit/79b513894a28718604f7cb531380bfea0354844f
-    ./fix-gcc15.patch
+  nativeBuildInputs = [
+    cmake
+    perl
+    # vendored mbedtls 4.x generates sources at build time with Python scripts
+    (python3.withPackages (ps: [
+      ps.jinja2
+      ps.jsonschema
+    ]))
   ];
-
-  nativeBuildInputs = [ cmake ];
 
   cmakeFlags = [
     "-DL8W8JWT_PACKAGE=On"
@@ -49,11 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
     cp -pr l8w8jwt/bin/release/libl8w8jwt.a $out/lib64
 
     runHook postInstall
-  '';
-
-  postPatch = ''
-    substituteInPlace lib/chillbuff/CMakeLists.txt \
-      --replace-fail "cmake_minimum_required(VERSION 3.1)" "cmake_minimum_required(VERSION 3.10)"
   '';
 
   meta = {
