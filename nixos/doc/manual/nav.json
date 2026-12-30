@@ -327,6 +327,10 @@
           "file": "configuration/subversion.chapter.md"
         },
         {
+          "id": "neovim",
+          "file": "configuration/neovim.section.md"
+        },
+        {
           "id": "mattermost",
           "file": "configuration/mattermost.chapter.md"
         },
