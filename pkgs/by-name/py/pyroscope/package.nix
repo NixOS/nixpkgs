@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "pyroscope";
-  version = "2.4.4";
+  version = "2.5.1";
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "pyroscope";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-jmNfhcPJUeuNk7/ebgJLMxkrkIQWqiOYhE98Mkj8XY8=";
+    hash = "sha256-Ci3DH4ArgwJ5YOHFM1LjSxYNVuWUb7XMsQy5RaSdKRY=";
   };
 
-  vendorHash = "sha256-3r3D/d4DhGb5Td5334oOn9COKIPg2djA4gyBwMjZYJw=";
+  vendorHash = "sha256-xxMdQ0xmbxzHZEns7vAYpGU2bj9AQglr8bULP5Q7AWA=";
   proxyVendor = true;
 
   subPackages = [
