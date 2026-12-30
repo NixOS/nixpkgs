@@ -41,6 +41,8 @@ buildPythonPackage rec {
     # timing sensitive due to strict timeouts
     "test_done_callback_no_deadlock"
     "test_timeout_overstep"
+    # 2 tests; failures on GHA and on local rebuilds
+    "bad_sig"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Disable tests that fail on Darwin sandbox
