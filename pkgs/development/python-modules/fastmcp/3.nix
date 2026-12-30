@@ -86,13 +86,15 @@ buildPythonPackage (finalAttrs: {
   ++ fastmcp-slim_3.optional-dependencies.server;
 
   optional-dependencies = {
-    anthropic = fastmcp-slim_3.optional-dependencies.anthropic;
-    apps = fastmcp-slim_3.optional-dependencies.apps;
-    azure = fastmcp-slim_3.optional-dependencies.azure;
-    code-mode = fastmcp-slim_3.optional-dependencies.code-mode;
-    gemini = fastmcp-slim_3.optional-dependencies.gemini;
-    openai = fastmcp-slim_3.optional-dependencies.openai;
-    tasks = fastmcp-slim_3.optional-dependencies.tasks;
+    inherit (fastmcp-slim_3.optional-dependencies)
+      anthropic
+      apps
+      azure
+      code-mode
+      gemini
+      openai
+      tasks
+      ;
   };
 
   # Upstream declares the `fastmcp` script in fastmcp-slim, but the CLI needs its `server` extra.

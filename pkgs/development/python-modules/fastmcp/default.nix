@@ -59,13 +59,15 @@ buildPythonPackage (finalAttrs: {
   ++ fastmcp-slim.optional-dependencies.server;
 
   optional-dependencies = {
-    anthropic = fastmcp-slim.optional-dependencies.anthropic;
-    apps = fastmcp-slim.optional-dependencies.apps;
-    azure = fastmcp-slim.optional-dependencies.azure;
-    code-mode = fastmcp-slim.optional-dependencies.code-mode;
-    jev = fastmcp-slim.optional-dependencies.jev;
-    gemini = fastmcp-slim.optional-dependencies.gemini;
-    openai = fastmcp-slim.optional-dependencies.openai;
+    inherit (fastmcp-slim.optional-dependencies)
+      anthropic
+      apps
+      azure
+      code-mode
+      jev
+      gemini
+      openai
+      ;
     tasks = [ fastmcp-tasks ];
   };
 
