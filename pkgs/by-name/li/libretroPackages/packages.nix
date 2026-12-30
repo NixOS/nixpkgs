@@ -168,6 +168,8 @@ lib.makeScope newScope (self: {
 
   panda3ds = self.callPackage ./cores/panda3ds.nix { };
 
+  parallel-dc = self.callPackage ./cores/parallel-dc.nix { };
+
   parallel-n64 = self.callPackage ./cores/parallel-n64.nix { };
 
   pd777 = self.callPackage ./cores/pd777.nix { };
