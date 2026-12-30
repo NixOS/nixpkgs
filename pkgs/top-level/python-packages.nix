@@ -6736,6 +6736,8 @@ self: super: with self; {
 
   fronius-solarapi = callPackage ../development/python-modules/fronius-solarapi { };
 
+  frostwork = callPackage ../development/python-modules/frostwork { };
+
   frozendict = callPackage ../development/python-modules/frozendict { };
 
   frozenlist = callPackage ../development/python-modules/frozenlist { };
