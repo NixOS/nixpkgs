@@ -44,6 +44,13 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace Utilities/VisItBridge/Library/VisItLib/CMakeLists.txt \
       --replace-fail "project(VisItBridgePlugin)" "project(VisItBridgePlugin)
     cmake_policy(SET CMP0076 NEW)"
+
+    # VTK::RenderingWebXR is pulled in as an optional dependency of
+    # VTK::SerializationManager, but VTK only installs vtkWebXR.h on Emscripten,
+    # so its client-server wrappers fail to compile against an external VTK.
+    substituteInPlace CMakeLists.txt \
+      --replace-fail '  search_dependent_targets(''${vtk_modules})' '  search_dependent_targets(''${vtk_modules})
+    list(REMOVE_ITEM vtk_modules VTK::RenderingWebXR)'
   '';
 
   nativeBuildInputs = [
