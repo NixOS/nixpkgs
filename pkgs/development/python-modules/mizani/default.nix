@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mizani";
-  version = "0.14.6";
+  version = "0.15.0a2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "has2k1";
     repo = "mizani";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YbBHgfcyyK5hCjeILgvl03+uWsOJwLF55UKecd8g4Y0=";
+    hash = "sha256-FV1UzU5Ey+PVxgy79aU+1crEWYBzmb0damdkv0FSHpw=";
   };
 
   build-system = [ setuptools-scm ];
