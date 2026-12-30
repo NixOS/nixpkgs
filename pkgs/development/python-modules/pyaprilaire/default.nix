@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   crc,
   setuptools,
   pytest-asyncio_0,
@@ -27,7 +27,7 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "pyaprilaire" ];
 
   nativeCheckInputs = [
-    pytestCheckHook
+    pytest9_1CheckHook
     pytest-asyncio_0
   ];
 

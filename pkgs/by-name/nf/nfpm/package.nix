@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "nfpm";
-  version = "2.49.1";
+  version = "2.49.2";
 
   src = fetchFromGitHub {
     owner = "goreleaser";
     repo = "nfpm";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-hbziinobX8usa6Rfzrf7tm/3qDj6PtUhife/C2/9zCM=";
+    hash = "sha256-ORRg2adMzLwM+MDu9B25x+dbJNlgo69Ecw+peB8mwWk=";
   };
 
-  vendorHash = "sha256-Ov5Jb2O3IhOFhvADXqZ8Cq+HZ2KBH4dRvUwlQFNbQ5k=";
+  vendorHash = "sha256-Joyrjhg+sldQTl2TkTn5gxaHB8D5pkYnaK9NE5N3pT0=";
 
   ldflags = [
     "-s"

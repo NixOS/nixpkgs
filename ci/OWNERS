@@ -435,6 +435,8 @@ nixos/tests/forgejo.nix               @adamcstephens @bendlas @christoph-heiss @
 /pkgs/build-support/node/build-npm-package      @winterqt
 /pkgs/build-support/node/prefetch-npm-deps      @winterqt
 /doc/languages-frameworks/javascript.section.md @winterqt @NixOS/documentation-team
+/doc/functions/build-npm-package.section.md     @NixOS/node @NixOS/documentation-team
+/doc/functions/fetch-npm-deps.section.md        @NixOS/node @NixOS/documentation-team
 /pkgs/development/tools/pnpm                    @Scrumplex @gepbird
 /pkgs/build-support/node/fetch-pnpm-deps        @Scrumplex @gepbird
 /pkgs/test/pnpm                                 @Scrumplex @gepbird

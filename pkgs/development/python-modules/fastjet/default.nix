@@ -24,7 +24,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastjet";
-  version = "3.5.2.0";
+  version = "3.5.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
     repo = "fastjet";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-uR7HK00s3uuojJ2x5LmNhvJHJ+umCOua4SUXafH0NEk=";
+    hash = "sha256-JgAQmPZP8JSOS31L7HxmSwhyq0zuP7HEFy64VAP6yzk=";
   };
 
   build-system = [

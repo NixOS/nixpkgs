@@ -34,6 +34,9 @@ buildNpmPackage (finalAttrs: {
 
     # prevent electron forge from signing the app itself
     ./electron-forge-disable-signing.patch
+
+    # make build reproducible by fixing the build time in the binary
+    ./build-timestamp.patch
   ];
 
   nativeBuildInputs = [

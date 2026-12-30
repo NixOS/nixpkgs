@@ -25,7 +25,7 @@ let
       coreutils
     ];
     text = ''
-      if [[ -f /etc/NIXOS ]]; then
+      if [[ -d /run/muvm-host/run/current-system ]]; then
         ln -s /run/muvm-host/run/current-system /run/current-system
         if [[ -d /run/muvm-host/run/opengl-driver ]]; then
            ln -s /run/muvm-host/run/opengl-driver /run/opengl-driver

@@ -11,17 +11,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "datafusion-cli";
-  version = "56.0.0";
+  version = "56.1.0";
 
   src = fetchFromGitHub {
     name = "datafusion-cli-source";
     owner = "apache";
     repo = "datafusion";
     tag = finalAttrs.version;
-    hash = "sha256-rGwoyWSH4PkwtEwS9WCMHur3X7AfoS5XuKL7ddeCQfQ=";
+    hash = "sha256-ONglL/TWHNT2k267l4AN1pFEOLuS5/5zCyy3GidMbps=";
   };
 
-  cargoHash = "sha256-RpBUkkiKudO4sxUFRsuCdsV9oae2OnM/htCDGMnZyuw=";
+  cargoHash = "sha256-H2FuQXLOT7AdYth03ILjphpaMooUCpK0u66f1El2QZ4=";
 
   nativeBuildInputs = [ pkg-config ];
 

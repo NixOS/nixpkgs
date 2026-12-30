@@ -14,23 +14,23 @@
 }:
 let
   pname = "beeper";
-  version = "4.3.418";
+  version = "4.3.462";
 
   inherit (stdenv.hostPlatform) system;
 
   sources = {
     x86_64-linux = fetchurl {
       url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-x86_64.AppImage";
-      hash = "sha256-OCjaU7srw9n8MkPP5+Jmzg45DewrYYPlT2jE5cbJEjY=";
+      hash = "sha256-dBEilamrg6lW78VhPMUulDGl3RGsOtIp9/wmcyrh4S4=";
     };
     aarch64-linux = fetchurl {
       url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-arm64.AppImage";
-      hash = "sha256-RDHLKhe9XzObmejadI00qrcRSu1qrZt7qtiDo5MakHw=";
+      hash = "sha256-WMwj+lOzHe74MH3y5lbQtRSghObJPbnLC6wMCDmkxfo=";
     };
     aarch64-darwin = fetchurl {
       # Zip unpacks cleanly with unzip; the download API redirects to a .dmg.
       url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-arm64-mac.zip";
-      hash = "sha256-gXcSELrslw8iNbqg62VX6/BgdwJ3MbojDOn5JayFcuA=";
+      hash = "sha256-KIYIGxqAl3mC3czgBwngPkxIIg0Eq2MiTnCHaWPAn84=";
     };
   };
 

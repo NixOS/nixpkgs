@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "flashmq";
-  version = "1.27.4";
+  version = "1.27.5";
 
   src = fetchFromGitHub {
     owner = "halfgaar";
     repo = "FlashMQ";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-es7o90gmNEO9TQPKd3vEC7xJMnt/XLmviPety9v+0IY=";
+    hash = "sha256-hOLzCFl6koQEdTljTZUcOHsd9bGc2pe8oraeqqTUX9k=";
   };
 
   nativeBuildInputs = [

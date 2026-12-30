@@ -3,7 +3,7 @@
   fetchFromGitHub,
   lib,
   stdenv,
-  ffmpeg,
+  ffmpeg_8,
   pkg-config,
   alsa-lib,
   wayland,
@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   buildInputs = [
-    ffmpeg
+    ffmpeg_8 # ffmpeg-sys-next 9.0.0 does not support ffmpeg 9.1
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib

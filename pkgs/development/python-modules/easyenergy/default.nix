@@ -11,7 +11,7 @@
   pytest-asyncio,
   pytest-cov-stub,
   pytest-freezer,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   syrupy,
   typer,
   yarl,
@@ -56,7 +56,7 @@ buildPythonPackage rec {
     pytest-asyncio
     pytest-cov-stub
     pytest-freezer
-    pytestCheckHook
+    pytest9_1CheckHook
     syrupy
   ]
   ++ lib.concatAttrValues optional-dependencies;

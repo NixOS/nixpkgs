@@ -923,6 +923,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  alpha-ascii-nvim = buildVimPlugin {
+    pname = "alpha-ascii.nvim";
+    version = "0-unstable-2026-12-04";
+    src = fetchFromGitHub {
+      owner = "nhattVim";
+      repo = "alpha-ascii.nvim";
+      rev = "1e2fdb45b8420a47f43944f25f6df249ee801a66";
+      hash = "sha256-bObqetbS8P3v76VZRJI/9PPL2b1R1bi1Y4zPS3Nz8aU=";
+    };
+    meta.homepage = "https://github.com/nhattVim/alpha-ascii.nvim/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
   alpha-nvim = buildVimPlugin {
     pname = "alpha-nvim";
     version = "0-unstable-2026-12-10";
@@ -4349,6 +4363,20 @@ final: prev: {
     };
     meta.homepage = "https://github.com/saecki/crates.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
+  crazy-coverage-nvim = buildVimPlugin {
+    pname = "crazy-coverage.nvim";
+    version = "2.4.0";
+    src = fetchFromGitHub {
+      owner = "mr-u0b0dy";
+      repo = "crazy-coverage.nvim";
+      tag = "v2.4.0";
+      hash = "sha256-aYcjcV+Zki07JlWq2NtQhOZqVSdIR9EplUOlwG4XgO0=";
+    };
+    meta.homepage = "https://github.com/mr-u0b0dy/crazy-coverage.nvim/";
+    meta.license = getLicenseFromSpdxId "Apache-2.0";
     meta.hydraPlatforms = [ ];
   };
 
@@ -13772,6 +13800,20 @@ final: prev: {
     };
     meta.homepage = "https://github.com/yorickpeterse/nvim-pqf/";
     meta.license = getLicenseFromSpdxId "MPL-2.0";
+    meta.hydraPlatforms = [ ];
+  };
+
+  nvim-prose = buildVimPlugin {
+    pname = "nvim-prose";
+    version = "0-unstable-2026-11-12";
+    src = fetchFromGitHub {
+      owner = "skwee357";
+      repo = "nvim-prose";
+      rev = "f146a8f9a66eef539b4b16def6b4a2c3e5d45f4a";
+      hash = "sha256-55lsETK1d2Jn/0VkZuo1dHk/eP4KTg5oNPp09ivPquM=";
+    };
+    meta.homepage = "https://github.com/skwee357/nvim-prose/";
+    meta.license = getLicenseFromSpdxId "MIT";
     meta.hydraPlatforms = [ ];
   };
 

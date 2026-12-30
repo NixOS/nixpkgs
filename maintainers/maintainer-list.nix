@@ -25366,6 +25366,12 @@
     githubId = 145816;
     name = "David McKay";
   };
+  rawquartz = {
+    email = "rawquartz@icloud.com";
+    github = "rawquartz";
+    githubId = 222458886;
+    name = "Raw Quartz";
+  };
   rayhem = {
     email = "glosser1@gmail.com";
     github = "rayhem";
@@ -32222,6 +32228,12 @@
     github = "vinnybod";
     name = "Vince Rose";
     githubId = 9831420;
+  };
+  vsannier = {
+    email = "victor.sannier@mailbox.org";
+    github = "vsannier";
+    githubId = 180660127;
+    name = "Victor Sannier";
   };
   vsharathchandra = {
     email = "chandrasharath.v@gmail.com";

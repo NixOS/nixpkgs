@@ -7,7 +7,7 @@
   pytest-asyncio_0,
   pytest-httpx,
   pytest-mock,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   segno,
   setuptools-scm,
   syrupy,
@@ -48,7 +48,7 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio_0
     pytest-httpx
     pytest-mock
-    pytestCheckHook
+    pytest9_1CheckHook
     syrupy
   ];
 

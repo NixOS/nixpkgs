@@ -7,13 +7,13 @@
 }:
 mkLibretroCore {
   core = "melonds";
-  version = "0-unstable-2026-11-15";
+  version = "0-unstable-2026-12-24";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "melonds";
-    rev = "4081e8358e66f1ea11879560be6b813dfeaab75a";
-    hash = "sha256-vFupodrFooyB0BKPOF3rt9fYCiARt9PJtojVRNb4GdQ=";
+    rev = "77c89bc0bb0e3e01f84336324c55962493ecbe36";
+    hash = "sha256-KrkQAjPtWghJLJnrr7UFDf6D7ZHSOs/1N/veTOaL+yk=";
   };
 
   extraBuildInputs = [

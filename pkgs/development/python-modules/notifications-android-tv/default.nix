@@ -23,9 +23,9 @@ buildPythonPackage rec {
 
   pythonRelaxDeps = [ "httpx" ];
 
-  nativeBuildInputs = [ poetry-core ];
+  build-system = [ poetry-core ];
 
-  propagatedBuildInputs = [ httpx ];
+  dependencies = [ httpx ];
 
   pythonImportsCheck = [ "notifications_android_tv" ];
 

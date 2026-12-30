@@ -61,6 +61,7 @@ buildPythonPackage (finalAttrs: {
 
   pythonRelaxDeps = [
     "certifi"
+    "python-dateutil"
     "urllib3"
   ];
 

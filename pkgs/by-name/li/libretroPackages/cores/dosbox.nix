@@ -5,13 +5,13 @@
 }:
 mkLibretroCore (finalAttrs: {
   core = "dosbox";
-  version = "0-unstable-2026-12-19";
+  version = "0-unstable-2026-12-28";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "dosbox-libretro";
-    rev = "becf28bd945b18b588a9995bf7e4bcfd814050a9";
-    hash = "sha256-a23cV8qIc+LweluJsNyL9QdPRVPhlofR0MAYgN94acc=";
+    rev = "db95393f0e98d3dfa49f2d23eba55eec80c57e99";
+    hash = "sha256-G/6SxUQh5yqRSbYFsbxD7LjAa/5fdQqEfA7UjJwJU7U=";
     fetchSubmodules = true;
     # The Windows headers have names that only differ in case, which changes
     # the hash on case-insensitive filesystems

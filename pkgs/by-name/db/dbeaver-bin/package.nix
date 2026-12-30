@@ -19,7 +19,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "dbeaver-bin";
-  version = "26.3.0";
+  version = "26.3.1";
 
   src =
     let
@@ -31,9 +31,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         aarch64-darwin = "macos-aarch64.dmg";
       };
       hash = selectSystem {
-        x86_64-linux = "sha256-PQZTpK+/D/x+eSfqeT8aWa+yRcSHArXbdXuD/ZY6AtU=";
-        aarch64-linux = "sha256-IUHJB/fUP0AjcO96wH/qjojH0F+OUzyz5QipDZVsCD8=";
-        aarch64-darwin = "sha256-A54Xq5YoMhHIpknaRhIDbzBf5Rl4yE5Pe/FxzJXsfto=";
+        x86_64-linux = "sha256-Peak0muEeAlwG6LHi/+yaRcWtK5z6LWdmtQBRi5GWJk=";
+        aarch64-linux = "sha256-JFY0IT1ieNSs0vOaRrcTqCFx1COTy7w1vJpuvFL2Eso=";
+        aarch64-darwin = "sha256-4FqMVHiTkZl27fOw2xZ9fZd777+a+aNSzbJLpHIeVVI=";
       };
     in
     fetchurl {

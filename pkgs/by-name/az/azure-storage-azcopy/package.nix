@@ -6,18 +6,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "azure-storage-azcopy";
-  version = "10.34.0";
+  version = "10.34.4";
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "azure-storage-azcopy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QlG00/cdnO3reST3iNE/x36Sl/z8nI/Vz3Zm9Z5KvWw=";
+    hash = "sha256-PwCZFGwm9khIjf+jPfPUJ0zDutaw2qBWT9eLF+GwLY4=";
   };
 
   subPackages = [ "." ];
 
-  vendorHash = "sha256-AdE4SP/Phajd2vVsyOmyAjdrTotCxA91xc51g4xEohI=";
+  vendorHash = "sha256-c97vldAzcVQktoDph4GV2hWV9sgLVEaJHYoM+wWS/As=";
 
   doCheck = false;
 

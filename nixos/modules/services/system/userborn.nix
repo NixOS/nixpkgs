@@ -37,6 +37,7 @@ let
         hashedPasswordFile
         initialPassword
         initialHashedPassword
+        expires
         ;
       isNormal = opts.isNormalUser;
       shell = utils.toShellPath opts.shell;

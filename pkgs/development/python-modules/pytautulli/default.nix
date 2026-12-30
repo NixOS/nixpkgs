@@ -5,7 +5,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   setuptools,
 }:
 
@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [ aiohttp ];
 
-  nativeCheckInputs = [ pytestCheckHook ];
+  nativeCheckInputs = [ pytest9_1CheckHook ];
 
   checkInputs = [
     aresponses

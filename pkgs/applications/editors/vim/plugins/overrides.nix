@@ -45,6 +45,7 @@
   openscad,
   openssh,
   openssl,
+  presenterm,
   ranger,
   ripgrep,
   slang-server,
@@ -3556,6 +3557,16 @@ assertNoAdditions {
     };
   });
 
+  nvim-prose = super.nvim-prose.overrideAttrs {
+    nvimSkipModules = [
+      # Optional lualine integration components; they extend
+      # lualine.component at the top level and are only usable with
+      # lualine-nvim on the runtimepath.
+      "lualine.components.prose_reading_time"
+      "lualine.components.prose_word_count"
+    ];
+  };
+
   nvim-remote-containers = super.nvim-remote-containers.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.unfree;
@@ -3928,6 +3939,10 @@ assertNoAdditions {
 
   popup-nvim = super.popup-nvim.overrideAttrs {
     dependencies = [ self.plenary-nvim ];
+  };
+
+  presenterm-nvim = super.presenterm-nvim.overrideAttrs {
+    runtimeDeps = [ presenterm ];
   };
 
   PreserveNoEOL = super.PreserveNoEOL.overrideAttrs (old: {

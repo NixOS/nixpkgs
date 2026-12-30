@@ -8,7 +8,10 @@
 
   # dependencies
   bleak-retry-connector,
+  bluetooth-adapters,
+  bluetooth-auto-recovery,
   freezegun,
+  habluetooth,
   paho-mqtt,
   pytest,
   pytest-aiohttp,
@@ -23,10 +26,7 @@
   # optional-dependencies
   aiohasupervisor,
   aiousbwatcher,
-  bluetooth-adapters,
-  bluetooth-auto-recovery,
   bluetooth-data-tools,
-  habluetooth,
   serialx,
   infrared-protocols,
   rf-protocols,
@@ -46,7 +46,10 @@ buildPythonPackage {
 
   dependencies = [
     bleak-retry-connector
+    bluetooth-adapters
+    bluetooth-auto-recovery
     freezegun
+    habluetooth
     paho-mqtt
     pytest
     pytest-aiohttp
@@ -59,11 +62,7 @@ buildPythonPackage {
     syrupy
   ];
 
-  pythonRelaxDeps = [
-    "paho-mqtt"
-    "pytest"
-    "syrupy"
-  ];
+  pythonRelaxDeps = true;
 
   pythonRemoveDeps = [ "homeassistant" ]; # circular
 
@@ -71,10 +70,7 @@ buildPythonPackage {
     bluetooth = [
       aiohasupervisor
       aiousbwatcher
-      bluetooth-adapters
-      bluetooth-auto-recovery
       bluetooth-data-tools
-      habluetooth
       serialx
     ];
     infrared = [

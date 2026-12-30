@@ -20,6 +20,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-jdiZLDQEfYESgpe7F5X/odkgXnvjhvfFArrpt4bpPbo=";
   };
 
+  patches = [
+    # Fix compatibility with Pillow 13, pending upstream inclusion:
+    # https://github.com/SkyTemple/skytemple/pull/854
+    ./pillow-13.patch
+  ];
+
   build-system = with python3Packages; [ setuptools ];
 
   buildInputs = [

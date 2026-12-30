@@ -12,20 +12,20 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "taze";
-  version = "21.3.0";
+  version = "21.4.0";
 
   src = fetchFromGitHub {
     owner = "made-in-common";
     repo = "taze";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZKA1b8r/THz+0+TZ31oT11gq9JryB7yM0KT6zu3umQQ=";
+    hash = "sha256-IYKlYlKIzVT2WtNa7ZSjTF1lS5sw9VbvO25tRCmvjS8=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-aML7uHmW3JWYkCaZnQV1OnVWiueQZ3ilT9KH6l6vGJA=";
+    hash = "sha256-rTafFPiY8aG5x4vdxxwzf/dW1gHEm1DGR53enIuMrRM=";
   };
 
   nativeBuildInputs = [

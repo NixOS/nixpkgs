@@ -7,7 +7,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "thunderkittens";
-  version = "0-unstable-2026-09-12";
+  version = "0-unstable-2026-12-22";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -15,8 +15,8 @@ stdenvNoCC.mkDerivation {
   src = fetchFromGitHub {
     owner = "HazyResearch";
     repo = "ThunderKittens";
-    rev = "67845f5fa48d05343dbbc1ba1403f11061f08d2d";
-    hash = "sha256-gtINdn4eqc65B6/zG0Qe/Kfaz/uq6tELldSwLtaqakI=";
+    rev = "c581269aed59c7c3ee1b54fa8b42f7bac563c343";
+    hash = "sha256-83czGPR4uKMcK9szF22rUdMZOuX+YJerOYO6nJsdTdw=";
   };
 
   dontBuild = true;

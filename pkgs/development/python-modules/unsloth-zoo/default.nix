@@ -42,14 +42,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "unsloth-zoo";
-  version = "2026.11.12";
+  version = "2026.12.14";
   pyproject = true;
 
   # no tags on GitHub
   src = fetchPypi {
     pname = "unsloth_zoo";
     inherit (finalAttrs) version;
-    hash = "sha256-GPDfzO9q/sQETMRA4orRPlvqOOhtX5Q3pxhUG4OMEDc=";
+    hash = "sha256-gl5TlZ5TN5i+fF8ByNU+XPwSY8MA0IGxytxr0dBdm1Q=";
   };
 
   postPatch = ''

@@ -336,8 +336,6 @@ with pkgs;
 
   dinghy = with python3Packages; toPythonApplication dinghy;
 
-  djgpp = djgpp_i586;
-
   dnf-plugins-core = with python3Packages; toPythonApplication dnf-plugins-core;
 
   dnf4 = python3Packages.callPackage ../development/python-modules/dnf4/wrapper.nix { };
@@ -6592,8 +6590,6 @@ with pkgs;
       directory = ../servers/home-assistant/themes;
     }
   );
-
-  _surrealdbPackage = ../by-name/su/surrealdb/package.nix;
 
   icingaweb2 = callPackage ../servers/icingaweb2 { };
   icingaweb2Modules = recurseIntoAttrs {

@@ -28,6 +28,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-+HrtqqHrOwH5qEreqH+xHDBgNX5xyUXZGIAIKpdWtu0=";
 
+  # Fix build with rust >= 1.100, backport of https://github.com/tjtelan/git-url-parse-rs/pull/84
+  postPatch = ''
+    patch -p1 -d $cargoDepsCopy/*/git-url-parse-0.6.0 < ${./git-url-parse-dyn-parser.patch}
+  '';
+
   env = {
     RUSTFLAGS = "-C strip=symbols";
     OPENSSL_NO_VENDOR = 1;

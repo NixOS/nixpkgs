@@ -8,7 +8,7 @@
   fetchFromGitHub,
   pytest-asyncio,
   pytest-freezegun,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   setuptools,
 }:
 
@@ -41,7 +41,7 @@ buildPythonPackage (finalAttrs: {
     aresponses
     pytest-asyncio
     pytest-freezegun
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   disabledTests = [

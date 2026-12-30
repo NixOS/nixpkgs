@@ -496,6 +496,8 @@ self: super: with self; {
 
   aiooui = callPackage ../development/python-modules/aiooui { };
 
+  aiopathlib = callPackage ../development/python-modules/aiopathlib { };
+
   aiopegelonline = callPackage ../development/python-modules/aiopegelonline { };
 
   aiopg = callPackage ../development/python-modules/aiopg { };
@@ -13979,6 +13981,8 @@ self: super: with self; {
   pims = callPackage ../development/python-modules/pims { };
 
   pinboard = callPackage ../development/python-modules/pinboard { };
+
+  pindakaas = callPackage ../development/python-modules/pindakaas { };
 
   pinecone = callPackage ../development/python-modules/pinecone { };
 

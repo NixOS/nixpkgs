@@ -10,7 +10,7 @@
 }:
 
 let
-  version = "0.13.0";
+  version = "0.14.0";
 
   # me3 creates a pipe under /tmp needed by the compat tool subprocess
   steam-run =
@@ -22,10 +22,10 @@ let
     owner = "garyttierney";
     repo = "me3";
     tag = "v${version}";
-    sha256 = "sha256-OgAJGzjt+VDjbyY3uOjX3M5HajXbdoF1YJFAgwiZ03o=";
+    sha256 = "sha256-iv5wqwsyhTx9t5FPvh9h6+YfKHh2ho5H9JVPiE2A970=";
   };
 
-  cargoHash = "sha256-e6tytA15kY58efmG3mIgZpTTa11Ijwl8u+NIBdYmha8=";
+  cargoHash = "sha256-0ka9KLgy6TJoLPKCOk/nUrHRrunykolaz/fw2Lq6MOE=";
 
   me3-cli = rustPlatform.buildRustPackage (final: {
     inherit cargoHash version src;
@@ -61,6 +61,14 @@ let
 
     CARGO_TARGET_X86_64_PC_WINDOWS_GNU_RUSTFLAGS = "-Clink-arg=-lmcfgthread";
     RUSTC_BOOTSTRAP = 1;
+
+    # The vendored mimalloc-sys git crate lacks the C sources from its repo; keep rev in sync with Cargo.lock
+    MIMALLOC_SRC_DIR = fetchFromGitHub {
+      owner = "microsoft";
+      repo = "mimalloc";
+      rev = "d152301e379fd5040408a9a1f60b4b0db9811ab4";
+      hash = "sha256-/R9tNeeCFZPK5MXVKDrimT9wNNa92vUHQM67EHBbOAE=";
+    };
 
     cargoBuildFlags = [
       "--package"

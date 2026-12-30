@@ -32,10 +32,10 @@ This does not control anything with the `npmInstallHook`.
 
 Flags to pass to the {command}`npm rebuild` command after the dependencies are installed to the environment.
 
-### Honored Variables {#npm-config-hook-honored-variables}
+#### `npmFlags` {#npm-config-hook-global-flags}
 
-The following variables are honored by the `npmConfigHook`.
+Flags to pass to all npm commands.
 
-- [`npmWorkspace`](#javascript-buildNpmPackage-npmWorkspace)
-- [`npmFlags`](#javascript-buildNpmPackage-npmFlags)
-- `npmRoot`
+#### `npmWorkspace` {#npm-config-hook-workspace}
+
+The workspace directory within the project to configure packages for.

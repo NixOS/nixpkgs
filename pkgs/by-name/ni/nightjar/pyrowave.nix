@@ -31,8 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s ${vulkan-volk.src} Granite/third_party/volk
     ln -s ${vulkan-headers.src} Granite/third_party/khronos/vulkan-headers
 
-    for patch in ${nightjar-src}/app/src/main/jni/pyrowave-renderer/patches/*.patch; do
-      patch -p1 < $patch
+    for patch in $(sed -n 's/^patches=//p' ${nightjar-src}/protocol/desktop-media/pyrowave-sdk.pin | tr , '\n' | grep -v ^0002-); do
+      patch -p1 < ${nightjar-src}/app/src/main/jni/pyrowave-renderer/patches/$patch.patch
     done
   '';
 

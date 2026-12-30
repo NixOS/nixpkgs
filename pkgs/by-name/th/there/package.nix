@@ -7,11 +7,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "there";
-  version = "2.0.0";
+  version = "2.1.2";
 
   src = fetchzip {
     url = "https://github.com/dena-sohrabi/There/releases/download/v${finalAttrs.version}/There.zip";
-    hash = "sha256-p7AK9FfeycUgDfVk8HlKkjLBdOoTWAK/oGxlWSFykOc=";
+    hash = "sha256-dqJQ/aNLBVBoBR08K7PnKG6Jn6zwe2jaSnVNx/A2r2s=";
     stripRoot = false;
   };
 
