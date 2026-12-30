@@ -45,7 +45,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
         ${emulator} $out/bin/xtask dist
 
         installManPage dist/man/*
-        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} dist/completions/*.{bash,fish,zsh}
+        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
+          dist/completions/ndg.{bash,fish} \
+          --zsh dist/completions/_ndg
       ''
     )
     + ''
