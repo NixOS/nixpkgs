@@ -10,7 +10,7 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "dux-greeter";
-  version = "2.2.0";
+  version = "2.2.1";
 
   __structuredAttrs = true;
 
@@ -18,7 +18,7 @@ buildGo127Module (finalAttrs: {
     owner = "duxlabs-dev";
     repo = "dux-greeter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AUjjLDpeIR5zvnH+TgrmB0aQyMWYF6eAQgGX5uqYiuQ=";
+    hash = "sha256-LWb1Pz5Ns6rwtGbxheZhI+N1RnOUrGzf51T1PtKphRY=";
     fetchSubmodules = true;
   };
 
