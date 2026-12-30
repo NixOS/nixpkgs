@@ -3,22 +3,30 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
+  setuptools-scm,
 }:
 
 buildPythonPackage rec {
   pname = "coolname";
-  version = "2.2.0";
+  version = "5.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "alexanderlukanin13";
     repo = "coolname";
     tag = version;
-    hash = "sha256-6po9SJGVvOEoSSBtRsbbFE59APFrSkF7uQqaJA8ejoU=";
+    hash = "sha256-ptBD5Md0IYJlcM8vwb4JcmilSStTUuXDXBDRemoMaOk=";
   };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "setuptools==80.10.1" "setuptools" \
+      --replace-fail "setuptools-scm==9.2.2" "setuptools-scm"
+  '';
 
   build-system = [
     setuptools
+    setuptools-scm
   ];
 
   pythonImportsCheck = [
