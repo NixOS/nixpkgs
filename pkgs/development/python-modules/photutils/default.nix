@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "photutils";
-  version = "3.1.1";
+  version = "3.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "astropy";
     repo = "photutils";
     tag = finalAttrs.version;
-    hash = "sha256-+du91hxC9/bI2Qkgw9G+dwxl5orBX109H01mvm2fQ/s=";
+    hash = "sha256-M6qyiJrhbdmZ32f744xDypcHJTKQFNj7ERrvndlY1NM=";
   };
 
   build-system = [
