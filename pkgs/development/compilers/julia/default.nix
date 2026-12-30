@@ -164,6 +164,20 @@ in
           # On Linux in the Nix sandbox, intermediate build tools like llvm-min-tblgen
           # need build_shlibdir in RPATH to find bundled libz/libzstd during LLVM compilation.
           ./patches/1.13/0001-llvm-zlib-rpath.patch
+          # Copy GCC's libgcc_s.so linker script (GROUP ( libgcc_s.so.1 -lgcc ))
+          # instead of symlinking libgcc_s.so.1, which shadowed the linker script
+          # when deps/llvm.mk passed -L$(build_shlibdir) and broke aarch64-linux
+          # linking with undefined outline-atomics symbols (__aarch64_ldadd*, etc.).
+          # Upstream fix (USE_BINARYBUILDER_CSL=0 hunk; hunk 2 is for BinaryBuilder
+          # and conflicts with JuliaLang/julia#63085 on release-1.13):
+          # https://github.com/JuliaLang/julia/pull/61948
+          # https://github.com/JuliaLang/julia/issues/61824
+          (fetchpatch2 {
+            url = "https://github.com/JuliaLang/julia/commit/cc9d28606f806a0751b81ffb9848e5410b3b36ca.patch?full_index=1";
+            includes = [ "deps/csl.mk" ];
+            hunks = [ 1 ];
+            hash = "sha256-UfoG7cu9zjRoXsPBkQ6kw/C04f8EHswcNQ5HPL1hx2w=";
+          })
         ];
       })
       (
