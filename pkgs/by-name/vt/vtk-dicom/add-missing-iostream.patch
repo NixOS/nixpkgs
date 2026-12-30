@@ -1,0 +1,24 @@
+From d1e25090f354542d7bd85c08ee36d8dc22bbbcd8 Mon Sep 17 00:00:00 2001
+From: David Gobbi <david.gobbi@gmail.com>
+Date: Fri, 5 Dec 2025 16:52:48 -0700
+Subject: [PATCH] Add missing iostream include for std::cerr
+
+This was missed when I added iostream for std::cout a couple
+commits ago.
+---
+ Examples/TestDICOMCompiler.cxx | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/Examples/TestDICOMCompiler.cxx b/Examples/TestDICOMCompiler.cxx
+index 53cd37fa..b584fa28 100644
+--- a/Examples/TestDICOMCompiler.cxx
++++ b/Examples/TestDICOMCompiler.cxx
+@@ -22,6 +22,8 @@
+ #include "vtkSmartPointer.h"
+ #include "vtkTypeInt64Array.h"
+ 
++#include <iostream>
++
+ #include <stdio.h>
+ #include <string.h>
+ #include <stdlib.h>

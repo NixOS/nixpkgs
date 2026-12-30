@@ -1,0 +1,137 @@
+Allow to build with "bool vtkAlgorithm::Update()"
+
+Backport of upstream commit 355c27c73f314257607e37d863f40e33133016b3,
+adapted to v0.8.17.
+
+diff -ruN a/Source/vtkDICOMAlgorithm.h b/Source/vtkDICOMAlgorithm.h
+--- a/Source/vtkDICOMAlgorithm.h	2026-12-30 10:33:12.229292068 +0800
++++ b/Source/vtkDICOMAlgorithm.h	2026-12-30 10:33:19.073256241 +0800
+@@ -26,6 +26,7 @@
+ 
+ #include "vtkThreadedImageAlgorithm.h"
+ #include "vtkDICOMModule.h" // For export macro
++#include "vtkVersionMacros.h" // For changes to pipeline API
+ #include "vtkDICOMConfig.h" // For configuration details
+ 
+ // Declare VTK classes within VTK's optional namespace
+@@ -66,6 +67,16 @@
+   static vtkInformationDoubleVectorKey *PATIENT_MATRIX();
+   //@}
+ 
++#if (VTK_MAJOR_VERSION == 9 && VTK_MINOR_VERSION > 6) || VTK_MAJOR_VERSION > 9 \
++  || VTK_BUILD_VERSION > 20260111
++#define VTK_DICOM_UPDATE_RETURNS_BOOL
++  //! Typedef to support VTK's new Update return type.
++  typedef bool UpdateReturnType;
++#else
++  //! Typedef to support VTK's old Update return type.
++  typedef void UpdateReturnType;
++#endif
++
+ protected:
+   vtkDICOMAlgorithm();
+   ~vtkDICOMAlgorithm() VTK_DICOM_OVERRIDE;
+diff -ruN a/Source/vtkDICOMDirectory.cxx b/Source/vtkDICOMDirectory.cxx
+--- a/Source/vtkDICOMDirectory.cxx	2026-12-30 10:33:12.229292068 +0800
++++ b/Source/vtkDICOMDirectory.cxx	2026-12-30 10:33:12.241292004 +0800
+@@ -2718,7 +2718,7 @@
+ }
+ 
+ //----------------------------------------------------------------------------
+-void vtkDICOMDirectory::Update(int)
++vtkDICOMAlgorithm::UpdateReturnType vtkDICOMDirectory::Update(int)
+ {
+   this->AbortExecute = 0;
+ 
+@@ -2727,6 +2727,10 @@
+     this->Execute();
+     this->UpdateTime.Modified();
+   }
++
++#ifdef VTK_DICOM_UPDATE_RETURNS_BOOL
++  return (this->ErrorCode == 0);
++#endif
+ }
+ 
+ //----------------------------------------------------------------------------
+diff -ruN a/Source/vtkDICOMDirectory.h b/Source/vtkDICOMDirectory.h
+--- a/Source/vtkDICOMDirectory.h	2026-12-30 10:33:12.229292068 +0800
++++ b/Source/vtkDICOMDirectory.h	2026-12-30 10:33:31.001196883 +0800
+@@ -15,6 +15,7 @@
+ #define vtkDICOMDirectory_h
+ 
+ #include "vtkAlgorithm.h"
++#include "vtkDICOMAlgorithm.h" // For changes to pipeline API
+ #include "vtkDICOMModule.h" // For export macro
+ #include "vtkDICOMConfig.h" // For configuration details
+ #include "vtkDICOMCharacterSet.h" // For character sets
+@@ -132,8 +133,8 @@
+    * This method causes the directory to be read.  It must be called before
+    * any of the Get methods.
+    */
+-  void Update() VTK_DICOM_OVERRIDE { this->Update(0); }
+-  void Update(int) VTK_DICOM_OVERRIDE;
++  vtkDICOMAlgorithm::UpdateReturnType Update() VTK_DICOM_OVERRIDE;
++  vtkDICOMAlgorithm::UpdateReturnType Update(int) VTK_DICOM_OVERRIDE;
+ #if (VTK_MAJOR_VERSION == 7 && VTK_MINOR_VERSION > 0) || VTK_MAJOR_VERSION > 7
+   vtkTypeBool Update(vtkInformation *) VTK_DICOM_OVERRIDE {
+     this->Update(); return 1; }
+@@ -447,4 +448,13 @@
+   static bool CompareInstanceUIDs(const FileInfoPair& p, const char *uid);
+ };
+ 
++inline vtkDICOMAlgorithm::UpdateReturnType vtkDICOMDirectory::Update()
++{
++#ifdef VTK_DICOM_UPDATE_RETURNS_BOOL
++  return this->Update(0);
++#else
++  this->Update(0);
++#endif
++}
++
+ #endif
+diff -ruN a/Source/vtkDICOMReader.cxx b/Source/vtkDICOMReader.cxx
+--- a/Source/vtkDICOMReader.cxx	2026-12-30 10:33:12.233292047 +0800
++++ b/Source/vtkDICOMReader.cxx	2026-12-30 10:33:12.241292004 +0800
+@@ -1910,12 +1910,20 @@
+ }
+ 
+ //----------------------------------------------------------------------------
+-void vtkDICOMReader::Update()
++vtkDICOMAlgorithm::UpdateReturnType vtkDICOMReader::Update()
+ {
+   // if user didn't specify a port, also update the overlay if present
+   this->UpdateOverlayFlag = true;
++#ifdef VTK_DICOM_UPDATE_RETURNS_BOOL
++  bool rval = this->Superclass::Update();
++#else
+   this->Superclass::Update();
++#endif
+   this->UpdateOverlayFlag = false;
++
++#ifdef VTK_DICOM_UPDATE_RETURNS_BOOL
++  return rval;
++#endif
+ }
+ 
+ //----------------------------------------------------------------------------
+diff -ruN a/Source/vtkDICOMReader.h b/Source/vtkDICOMReader.h
+--- a/Source/vtkDICOMReader.h	2026-12-30 10:33:12.233292047 +0800
++++ b/Source/vtkDICOMReader.h	2026-12-30 10:33:19.073256241 +0800
+@@ -23,6 +23,7 @@
+ #define vtkDICOMReader_h
+ 
+ #include "vtkImageReader2.h"
++#include "vtkDICOMAlgorithm.h" // For changes to pipeline API
+ #include "vtkDICOMModule.h" // For export macro
+ #include "vtkDICOMConfig.h" // For configuration details
+ #include "vtkDICOMCharacterSet.h" // For character sets
+@@ -319,7 +320,7 @@
+   //@{
+   using Superclass::Update;
+   //! Update both the image and, if present, the overlay
+-  void Update() VTK_DICOM_OVERRIDE;
++  vtkDICOMAlgorithm::UpdateReturnType Update() VTK_DICOM_OVERRIDE;
+   //@}
+ #endif
+ 

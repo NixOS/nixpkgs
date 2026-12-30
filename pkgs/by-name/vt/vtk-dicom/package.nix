@@ -20,6 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-1lI2qsV4gymWqjeouEHZ5FRlmlh9vimH7J5rzA+eOds=";
   };
 
+  patches = [
+    # https://github.com/dgobbi/vtk-dicom/commit/d1e25090f354542d7bd85c08ee36d8dc22bbbcd8
+    ./add-missing-iostream.patch
+    # vtkAlgorithm::Update() returns bool since VTK 9.7
+    ./vtk-9.7-update-returns-bool.patch
+  ];
+
   nativeBuildInputs = [ cmake ];
 
   buildInputs = [
