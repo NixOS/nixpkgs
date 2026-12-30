@@ -6,6 +6,7 @@
   fetchFromGitHub,
   versionCheckHook,
   node-gyp,
+  nodejs_24,
   python3,
   udev,
   xcbuild,
@@ -14,6 +15,8 @@
 buildNpmPackage (finalAttrs: {
   pname = "balena-cli";
   version = "26.3.3";
+
+  nodejs = nodejs_24;
 
   src = fetchFromGitHub {
     owner = "balena-io";
