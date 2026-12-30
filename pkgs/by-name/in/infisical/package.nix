@@ -58,14 +58,13 @@ stdenv.mkDerivation (finalAttrs: {
   buildPhase = "chmod +x ./infisical";
   checkPhase = "./infisical --version";
   installPhase = ''
-    mkdir -p $out/bin/ $out/share/completions/ $out/share/man/
-    cp infisical $out/bin
-    cp completions/* $out/share/completions/
-    cp manpages/* $out/share/man/
-  '';
-  postInstall = ''
-    installManPage share/man/infisical.1.gz
-    installShellCompletion share/completions/infisical.{bash,fish,zsh}
+    runHook preInstall
+
+    installBin infisical
+    installManPage manpages/infisical.1.gz
+    installShellCompletion completions/infisical.{bash,fish,zsh}
+
+    runHook postInstall
   '';
 
   passthru = {
