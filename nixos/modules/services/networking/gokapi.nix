@@ -133,6 +133,7 @@ in
         PrivateTmp = true;
         StateDirectory = "gokapi";
         CacheDirectory = "gokapi";
+        WorkingDirectory = "%S/gokapi";
         Restart = "on-failure";
       };
     };
