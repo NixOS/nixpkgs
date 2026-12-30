@@ -34,6 +34,7 @@
   withLdns ? false,
   withSelinux ? false,
   libselinux,
+  bashNonInteractive,
   krb5,
   libfido2,
   libxcrypt,
@@ -73,13 +74,17 @@ stdenv.mkDerivation (finalAttrs: {
 
     # See discussion in https://github.com/NixOS/nixpkgs/pull/16966
     ./dont_create_privsep_path.patch
-
+  ]
+  ++ lib.optionals (lib.versions.majorMinor version == "10.6") [
     # Fix the build with --without-openssl (linkOpenssl = false) in 10.6p2.
     (fetchpatch {
       name = "openssh-auth-passwd-include-stdlib.patch";
       url = "https://github.com/openssh/openssh-portable/commit/102bee7f3a873b39784c909ba238c90b0b4c395f.patch";
       hash = "sha256-78EBwPsR5NREMGQYvfFLBeW6p4AyrnMs8rEGwdiTt0g=";
     })
+
+    # Allow sshd to work with alternative memory allocators in 10.6p2.
+    ./seccomp-allow-map-noreserve.patch
   ]
   ++ extraPatches;
 
@@ -110,6 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withLdns ldns
   ++ lib.optional withPAM pam
   ++ lib.optional withSelinux libselinux
+  ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) bashNonInteractive
   ++ lib.optionals withAudit [
     audit
     libcap_ng
@@ -158,7 +164,9 @@ stdenv.mkDerivation (finalAttrs: {
   )
   ++ lib.optional stdenv.hostPlatform.isDarwin "--disable-libutil"
   ++ lib.optional (!linkOpenssl) "--without-openssl"
-  ++ lib.optional withLdns "--with-ldns"
+  ++ lib.optional withLdns (
+    if lib.versionAtLeast version "10.7" then "--with-experimental-ldns" else "--with-ldns"
+  )
   ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
   ++ lib.optional withLinuxMemlock "--with-linux-memlock-onfault"
   ++ lib.optional withAudit "--with-audit=linux"
@@ -277,6 +285,8 @@ stdenv.mkDerivation (finalAttrs: {
       {
         borgbackup-integration = withThisSsh nixosTests.borgbackup;
         nixosTest = withThisSsh nixosTests.openssh;
+        nixosTest-jemalloc = withThisSsh nixosTests.openssh-jemalloc;
+        nixosTest-mimalloc = withThisSsh nixosTests.openssh-mimalloc;
         initrd-network-openssh = withThisSsh nixosTests.systemd-initrd-networkd-ssh;
         openssh = finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
           pname = previousAttrs.pname + "-test";
@@ -284,6 +294,8 @@ stdenv.mkDerivation (finalAttrs: {
         });
       };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Implementation of the SSH protocol${extraDesc}";
