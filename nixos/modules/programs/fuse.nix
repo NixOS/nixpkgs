@@ -39,12 +39,19 @@ in
       pkgs.fuse3
     ];
 
-    security.wrappers.fusermount3 = {
-      group = "root";
-      owner = "root";
-      setuid = true;
-      source = "${lib.getBin pkgs.fuse3}/bin/fusermount3";
-    };
+    security.wrappers =
+      let
+        fusermount3 = {
+          setuid = true;
+          owner = "root";
+          group = "root";
+          source = "${lib.getBin pkgs.fuse3}/bin/fusermount3";
+        };
+      in
+      {
+        inherit fusermount3;
+        fusermount = fusermount3;
+      };
 
     environment.etc."fuse.conf".text = ''
       ${lib.optionalString (!cfg.userAllowOther) "#"}user_allow_other
