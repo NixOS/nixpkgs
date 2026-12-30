@@ -42,7 +42,7 @@ in
         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
         Restart = "on-abort";
         StateDirectory = "teamviewer";
-        LogDirectory = "teamviewer";
+        LogsDirectory = "teamviewer";
       };
     };
   };

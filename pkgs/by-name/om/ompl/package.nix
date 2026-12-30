@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Library of sampling-based motion algorithms for robotics";
-    homepage = "https://github.com/ompl/ompl";
+    homepage = "https://ompl.kavrakilab.org/";
     changelog = "https://github.com/ompl/ompl/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.bsd3;
     maintainers = [ lib.maintainers.evanwporter ];

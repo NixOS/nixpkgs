@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "osdlyrics";
-  version = "0.6.1";
+  version = "0.6.2";
 
   src = fetchFromGitHub {
     owner = "osdlyrics";
     repo = "osdlyrics";
     tag = finalAttrs.version;
-    hash = "sha256-POQMCNjVIG4iuOKPteIp0pPmT6MMLyQifoXyn3dav68=";
+    hash = "sha256-3t6CrjFe0Z5PU9+oaiUjpsJomlnL7kRWOaJgoBVD6wk=";
   };
 
   nativeBuildInputs = [

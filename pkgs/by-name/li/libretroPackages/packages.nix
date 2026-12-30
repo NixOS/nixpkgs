@@ -166,6 +166,8 @@ lib.makeScope newScope (self: {
 
   opera = self.callPackage ./cores/opera.nix { };
 
+  panda3ds = self.callPackage ./cores/panda3ds.nix { };
+
   parallel-n64 = self.callPackage ./cores/parallel-n64.nix { };
 
   pd777 = self.callPackage ./cores/pd777.nix { };
@@ -268,4 +270,6 @@ lib.makeScope newScope (self: {
   x1 = self.callPackage ./cores/x1.nix { };
 
   yabause = self.callPackage ./cores/yabause.nix { };
+
+  ymir = self.callPackage ./cores/ymir.nix { };
 })

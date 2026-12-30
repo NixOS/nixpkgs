@@ -7,7 +7,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "automatic-timezoned";
-  version = "2.0.178";
+  version = "2.0.181";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "maxbrunet";
     repo = "automatic-timezoned";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-a7siN8yaIefDP1R+sGK0XVLizlWWPQ1IFBUHf3/iJOo=";
+    hash = "sha256-g4EVtgtzD9MV2EH/zgRgc1vqL5d5s5dbgXysOVeNNZI=";
   };
 
-  cargoHash = "sha256-mP7lUzHdgUYSN1ZoOItetV5OHA++cjF6wiYE2My9x+4=";
+  cargoHash = "sha256-qlpoEPYA5jIazjbQ/mhdokI/2ou3LqF9PQPeQ5CxFAk=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

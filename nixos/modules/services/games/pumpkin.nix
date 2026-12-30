@@ -857,6 +857,9 @@ in
       after = [ "network-online.target" ];
       wants = [ "network-online.target" ];
 
+      startLimitIntervalSec = 120;
+      startLimitBurst = 5;
+
       preStart = ''
         install -m600 ${configFile} "${cfg.dataDir}/pumpkin.toml"
       ''
@@ -889,8 +892,6 @@ in
             ) "velocity-secret:${cfg.settings.networking.proxy.velocity.secretFile}";
           Restart = "on-failure";
           RestartSec = 5;
-          StartLimitIntervalSec = 120;
-          StartLimitBurst = 5;
           TimeoutStopSec = 120;
           LimitNOFILE = 65536;
 

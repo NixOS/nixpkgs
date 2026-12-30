@@ -27,13 +27,13 @@
 
 let
   pname = "epic-games-launcher";
-  version = "0.136.1";
+  version = "0.139.0";
   # Build identifier that upstream appends to the version in the download path
-  build = "g832208c";
+  build = "g4a988bb";
 
   src = fetchurl {
     url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${version}%2B${build}/Linux/EpicGamesLauncher-x86_64.deb";
-    hash = "sha256-m1TfvszvIi4EYTlvqCjqCHjLyVbA7vADZXxIzKGgXaI=";
+    hash = "sha256-9pkGu0u60zAeh328FZ4/CwfV0SvFeRVztNmXx9qByXM=";
   };
 
   # The EOS SDK can't be packaged separately, as it's only downloadable behind a login.

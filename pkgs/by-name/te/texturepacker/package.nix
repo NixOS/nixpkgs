@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "texturepacker";
-  version = "9.0.0";
+  version = "9.1.0";
 
   src = fetchurl {
     url = "https://www.codeandweb.com/download/texturepacker/${finalAttrs.version}/TexturePacker-${finalAttrs.version}.deb";
-    hash = "sha256-PMzRYfRflI9E1fDtLuTNNm2lgeDmi9VzFTYIK7WxjKU=";
+    hash = "sha256-x1WSxsHh9LsSWnWdrKu8uzvLdA/O0pjHIkrhNLoJWIg=";
   };
 
   nativeBuildInputs = [

@@ -34,8 +34,17 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-y7YeaSF4fb++26lPNGTdZ6XMgGQnwy0pu1wSAmc/y3s=";
   };
 
+  # Drop the upper bound from the free-threaded Python CI workaround, but keep
+  # the lower bound required by minimum-version = "build-system.requires":
+  # https://github.com/mreineck/ducc/issues/78
   postPatch = ''
-    substituteInPlace pyproject.toml --replace-fail '"pybind11>=2.13.6",' ""
+    substituteInPlace pyproject.toml \
+      --replace-fail \
+        '"pybind11>=2.13.6",' \
+        "" \
+      --replace-fail \
+        '"scikit-build-core>=1.0,<1.1",' \
+        '"scikit-build-core>=1.0",'
   '';
 
   env = {

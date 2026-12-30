@@ -9,7 +9,6 @@
   rocm-core,
   pkg-config,
   clr,
-  mscclpp,
   perl,
   hipify,
   python3,
@@ -20,6 +19,7 @@
   rocprofiler,
   rocprofiler-register,
   autoPatchelfHook,
+  rdma-core,
   buildTests ? false,
   gpuTargets ? (clr.localGpuTargets or [ ]),
   # for passthru.tests
@@ -28,10 +28,11 @@
 
 let
   useAsan = buildTests;
-  useUbsan = buildTests;
-  san = lib.optionalString (useAsan || useUbsan) (
-    "-fno-gpu-sanitize -fsanitize=undefined "
-    + (lib.optionalString useAsan "-fsanitize=address -shared-libsan ")
+  san = toString (
+    lib.optionals useAsan [
+      "-fsanitize=address"
+      "-shared-libsan"
+    ]
   );
 in
 # Note: we can't properly test or make use of multi-node collective ops
@@ -40,7 +41,7 @@ in
 # infiniband ib_peer_mem support isn't in the mainline kernel but is carried by some distros
 stdenv.mkDerivation (finalAttrs: {
   pname = "rccl${clr.gpuArchSuffix}";
-  version = "7.2.4";
+  version = "10.0";
 
   outputs = [
     "out"
@@ -51,15 +52,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   patches = [
     ./rccl-test-missing-iomanip.diff
-    ./fix_hw_reg_hw_id_gt_gfx10.patch
   ];
 
   src = fetchFromGitHub {
     owner = "ROCm";
-    repo = "rccl";
-    tag = "rocm-${finalAttrs.version}";
-    hash = "sha256-A1IQYIDWqu3JLiPQ70G52s1/0ZweQxFlgMUH81qJWmU=";
+    repo = "rocm-systems";
+    tag = "therock-${finalAttrs.version}";
+    sparseCheckout = [
+      "projects/rccl"
+      "shared"
+    ];
+    hash = "sha256-jiOLmJC+WeJnnxOVlTfEHvV8+ApygUW5Crtx4lBX6Xg=";
   };
+  sourceRoot = "${finalAttrs.src.name}/projects/rccl";
 
   requiredSystemFeatures = [ "big-parallel" ]; # Very resource intensive LTO
 
@@ -74,6 +79,11 @@ stdenv.mkDerivation (finalAttrs: {
     autoPatchelfHook # ASAN doesn't add rpath without this
   ];
 
+  # libibverbs, libmlx5 and libionic are dlopen'd rather than DT_NEEDED, so they would not reach
+  # the runpath. Losing them is quiet: RCCL logs at INFO and falls back to the socket transport.
+  # (autoPatchelfHook only applies runtimeDependencies to executables)
+  appendRunpaths = [ "${lib.getLib rdma-core}/lib" ];
+
   buildInputs = [
     rocm-smi
     fmt
@@ -81,7 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
     roctracer
     rocprofiler
     rocprofiler-register
-    mscclpp
   ]
   ++ lib.optionals buildTests [
     chrpath
@@ -94,11 +103,6 @@ stdenv.mkDerivation (finalAttrs: {
     "-DCMAKE_CXX_COMPILER=${clr}/bin/amdclang++"
     "-DROCM_PATCH_VERSION=${rocm-core.ROCM_LIBPATCH_VERSION}"
     "-DROCM_VERSION=${rocm-core.ROCM_LIBPATCH_VERSION}"
-    "-DBUILD_BFD=OFF" # Can't get it to detect bfd.h
-    "-DENABLE_MSCCL_KERNEL=ON"
-    # FIXME: this is still running a download because if(NOT mscclpp_nccl_FOUND) is commented out T_T
-    "-DENABLE_MSCCLPP=OFF"
-    #"-DMSCCLPP_ROOT=${mscclpp}"
     # Manually define CMAKE_INSTALL_<DIR>
     # See: https://github.com/NixOS/nixpkgs/pull/197838
     "-DCMAKE_INSTALL_BINDIR=bin"
@@ -106,8 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
     "-DCMAKE_INSTALL_INCLUDEDIR=include"
   ]
   ++ lib.optionals (gpuTargets != [ ]) [
-    # AMD can't make up their minds and keep changing which one is used in different projects.
-    "-DAMDGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
     "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
   ]
   ++ lib.optionals buildTests [
@@ -116,15 +118,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   # -O2 and -fno-strict-aliasing due to UB issues in RCCL :c
   # Reported upstream
-  env.CFLAGS = "-I${clr}/include -I${roctracer}/include -O2 -fno-strict-aliasing ${san}-fno-omit-frame-pointer -momit-leaf-frame-pointer";
-  env.CXXFLAGS = "-I${clr}/include -I${roctracer}/include -O2 -fno-strict-aliasing ${san}-fno-omit-frame-pointer -momit-leaf-frame-pointer";
+  env.CFLAGS = "-I${clr}/include -I${roctracer}/include -O2 -fno-strict-aliasing -fno-omit-frame-pointer -momit-leaf-frame-pointer ${san}";
+  env.CXXFLAGS = "-I${clr}/include -I${roctracer}/include -O2 -fno-strict-aliasing -fno-omit-frame-pointer -momit-leaf-frame-pointer ${san}";
   env.LDFLAGS = "${san}";
   postPatch = ''
     patchShebangs src tools
-    substituteInPlace CMakeLists.txt \
-      --replace-fail '${"\${HOST_OS_ID}"}' '"ubuntu"' \
-      --replace-fail 'target_include_directories(rccl PRIVATE ''${ROCM_SMI_INCLUDE_DIR})' \
-      'target_include_directories(rccl PRIVATE ''${ROCM_SMI_INCLUDE_DIRS})'
+    ${lib.optionalString buildTests ''
+      substituteInPlace test/CMakeLists.txt \
+        --replace-fail '${"\${HOST_OS_ID}"}' '"ubuntu"'
+    ''}
   '';
 
   postInstall =
@@ -141,7 +143,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # This package with sanitizers + manual integration test binaries built
   # must be ran manually
-  passthru.tests.rccl = rccl.override {
+  passthru.tests.rcclTested = rccl.override {
     buildTests = true;
   };
 

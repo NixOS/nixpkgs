@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "m1n1";
   version = "2.0.1";
 
+  env.M1N1_VERSION_TAG = "v${finalAttrs.version}";
+
   src = fetchFromGitHub {
     owner = "AsahiLinux";
     repo = "m1n1";

@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-vUcCKdySGoHqf5khSUGP/jN0YPmPwRg9EOJa77dk1L0=";
+    hash = "sha256-AMvNGXOGA6yJ7XfbdLiQzNWNx+kLY+hObFmZDSIwbfE=";
   };
 
   nativeBuildInputs = [
@@ -24,6 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
     yarnBuildHook
     nodejs-slim
   ];
+
+  postBuild = ''
+    find dist/assets -type f \( -name '*.js' -o -name '*.css' \) -exec gzip -9kn {} +
+  '';
 
   installPhase = ''
     runHook preInstall

@@ -12,20 +12,21 @@
 
   # optional-dependencies
   apache-tvm-ffi,
+  cuda-bindings,
   nvidia-cutlass-dsl,
   packaging,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "attn-gym";
-  version = "0.0.21";
+  version = "0.0.22";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "meta-pytorch";
     repo = "attention-gym";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0HWi0x/Haf82n6QYpMVjAOYI2KoVIzSRE3FOc3nihpw=";
+    hash = "sha256-WIceBqFtH6tVLcrem9DbJy56W5H0pt7+g3vyRqB0FsE=";
   };
 
   env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
@@ -42,6 +43,7 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies = {
     linear = [
       apache-tvm-ffi
+      cuda-bindings
       nvidia-cutlass-dsl
       packaging
     ];

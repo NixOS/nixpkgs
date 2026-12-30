@@ -1,52 +1,60 @@
 {
-  buildGoLatestModule,
+  aws-lc,
+  cacert,
   callPackage,
   fetchFromGitHub,
-  makeBinaryWrapper,
   lib,
+  makeBinaryWrapper,
   nixosTests,
+  pkg-config,
+  rustPlatform,
 }:
 let
-  version = "16.2.0";
+  version = "17.1.0";
   src = fetchFromGitHub {
     owner = "jhaals";
     repo = "yopass";
     tag = version;
-    hash = "sha256-gdX3jhaOi+DwA2sI7jB19a+NBtRAjC7uDvAb5Li/aNI=";
+    hash = "sha256-V6nznTZbiBJJVg1cN01unafmklzsRixWyZsIzylpWZQ=";
   };
 
+  cli = callPackage ./cli.nix { inherit src version; };
   website = callPackage ./website.nix { inherit src version; };
 in
-buildGoLatestModule (finalAttrs: {
+rustPlatform.buildRustPackage (finalAttrs: {
   inherit version src;
   pname = "yopass";
 
   __structuredAttrs = true;
 
-  # go.work only adds deploy/cdk (AWS Lambda deployment); go mod vendor
-  # refuses to run in workspace mode.
-  env.GOWORK = "off";
+  cargoRoot = "server";
+  buildAndTestSubdir = finalAttrs.cargoRoot;
 
-  vendorHash = "sha256-7cN47LWlGHSAnhK31O3V9ryetcWczG/fyUVANdhG5VY=";
+  cargoHash = "sha256-EvNRcfhjea8KPXlxYX526OOr6HM001INcNqia7HzGYE=";
 
-  nativeBuildInputs = [ makeBinaryWrapper ];
-
-  subPackages = [
-    "cmd/yopass"
-    "cmd/yopass-server"
+  nativeBuildInputs = [
+    makeBinaryWrapper
+    pkg-config
   ];
 
-  checkFlags = [
-    # Disable tests that require network access
-    "-skip=TestSecretNotFoundError"
-  ];
+  buildInputs = [ aws-lc ];
+
+  checkType = "debug";
+
+  nativeCheckInputs = [ cacert ];
+
+  env.YOPASS_VERSION = finalAttrs.version;
 
   postInstall = ''
+    ln -s ${cli}/bin/yopass $out/bin/yopass
     wrapProgram $out/bin/yopass-server \
-      --add-flags "--asset-path ${website}"
+      --set-default ASSET_PATH ${website}
   '';
 
-  passthru.tests = nixosTests.yopass;
+  passthru = {
+    inherit cli website;
+    tests = nixosTests.yopass;
+  };
 
   meta = {
     description = "Secure sharing of secrets, passwords and files";

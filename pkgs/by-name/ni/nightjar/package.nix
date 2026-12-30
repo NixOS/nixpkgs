@@ -74,7 +74,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nightjar";
-  version = "8.1.7";
+  version = "8.2.0";
 
   __structuredAttrs = true;
 
@@ -82,7 +82,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "RamazanKara";
     repo = "nightjar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-b33PA9Mz23y7aG5T2QPVkEb5MgZPjtko3AkwJO0ewAQ=";
+    hash = "sha256-SwUKrZ7C1EZv0Nus6IJ3gfnbDtm+gzZJnW1RspSgrM8=";
     # patched SDL, can't use sdl3 from nixpkgs
     fetchSubmodules = true;
   };
@@ -130,7 +130,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ]
   ++ dlopenLibs;
 
-  cargoHash = "sha256-/jvuEymnDXSYe9g1KZTjNynw/Jd1MtoDrOYZueg6j5M=";
+  cargoHash = "sha256-GTpkHk7wPqFuAnnHuHCawDJze0EkESZX6U5wZoMPwYU=";
 
   nativeCheckInputs = [
     util-linux

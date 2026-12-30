@@ -511,7 +511,7 @@ in
         Group = cfg.group;
         LimitNOFILE = 16384;
         RuntimeDirectory = "rrdcached";
-        PidFile = "/run/rrdcached/rrdcached.pid";
+        PIDFile = "/run/rrdcached/rrdcached.pid";
         # rrdcached params from https://docs.librenms.org/Extensions/Distributed-Poller/#config-sample
         ExecStart = "${pkgs.rrdtool}/bin/rrdcached -l 0:42217 -R -j ${cfg.dataDir}/rrdcached-journal/ -F -b ${cfg.dataDir}/rrd -B -w 1800 -z 900 -p /run/rrdcached/rrdcached.pid";
       };

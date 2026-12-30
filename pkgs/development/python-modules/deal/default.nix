@@ -15,7 +15,6 @@
   sphinx,
   typeguard,
   urllib3,
-  vaa,
 }:
 
 buildPythonPackage rec {
@@ -37,6 +36,8 @@ buildPythonPackage rec {
 
   build-system = [ flit-core ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   dependencies = [
     astroid
     deal-solver
@@ -52,7 +53,6 @@ buildPythonPackage rec {
     pytestCheckHook
     sphinx
     urllib3
-    vaa
   ];
 
   disabledTests = [
