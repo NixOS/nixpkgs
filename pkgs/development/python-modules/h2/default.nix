@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   setuptools,
   hpack,
   hyperframe,
@@ -20,6 +21,21 @@ buildPythonPackage rec {
     tag = "v${version}";
     hash = "sha256-ezyvCgsMYfu4s9BH6K60sFflyw29NEN3rSlxAkDOdvs=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "fix hyperframe-6.2-test-compatibility.patch";
+      url = "https://github.com/python-hyper/h2/commit/2d42022a7d53116d7de25d23e70319c6b8436dc8.patch";
+      excludes = [ "CHANGELOG.rst" ];
+      hash = "sha256-c9fY5uqFU3OLfc1QUgo7RdI3g6XRyPoeU4RaZoPVOUw=";
+    })
+    (fetchpatch {
+      name = "hyperframe-6.2-compat.patch";
+      url = "https://github.com/python-hyper/h2/commit/68aa5916bb56a79bbda9fb4f6608715d253f73d1.patch";
+      includes = [ "tests/test_basic_logic.py" ];
+      hash = "sha256-4c2JGJAtbH2Xkcf4BDiPevVDIEzIjzpq1qSEfrqurk8=";
+    })
+  ];
 
   build-system = [ setuptools ];
 
