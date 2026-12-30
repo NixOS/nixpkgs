@@ -1,0 +1,24 @@
+diff --git a/pytest_test_utils/_approx.py b/pytest_test_utils/_approx.py
+--- a/pytest_test_utils/_approx.py
++++ b/pytest_test_utils/_approx.py
+@@ -1,7 +1,10 @@
+ from datetime import datetime, timedelta
+ from typing import Optional
+ 
+-from _pytest.python_api import ApproxBase
++try:
++    from pytest import Approx as ApproxBase
++except ImportError:
++    from _pytest.python_api import ApproxBase
+ 
+ # pylint: disable=invalid-name
+ 
+@@ -22,7 +25,7 @@ class approx_datetime(ApproxBase):  # pylint: disable=abstract-method
+         assert isinstance(expected, datetime)
+         abs = abs or self.default_tolerance
+         assert abs >= timedelta(0), f"absolute tolerance can't be negative: {abs}"
+-        super().__init__(expected, abs=abs)
++        super().__init__(expected, rel=None, abs=abs, nan_ok=False)
+ 
+     def __repr__(self) -> str:  # pragma: no cover
+         """String repr for approx_datetime, shown during failure."""

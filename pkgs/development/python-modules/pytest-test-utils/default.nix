@@ -20,6 +20,8 @@ buildPythonPackage rec {
     hash = "sha256-19oNAFff++7ntMdlnMXYc2w5I+EzGwWJh+rB1IjNZGk=";
   };
 
+  patches = [ ./pytest-9.2-compat.patch ];
+
   build-system = [
     setuptools
     setuptools-scm
