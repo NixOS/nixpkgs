@@ -171,7 +171,10 @@ in
     environment.etc."cloud/cloud.cfg" =
       if cfg.config == "" then { source = cfgfile; } else { text = cfg.config; };
 
-    systemd.network.enable = lib.mkIf cfg.network.enable true;
+    systemd.network = lib.mkIf cfg.network.enable {
+      enable = true;
+      wait-online.enable = lib.mkDefault true;
+    };
 
     systemd.services.cloud-init-local = {
       description = "Initial cloud-init job (pre-networking)";

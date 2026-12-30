@@ -4027,7 +4027,19 @@ let
       }) (attrNames cfg.units)
     );
 
-  commonOptions = visible: {
+  isUplink =
+    network:
+    network.enable
+    && !elem (network.linkConfig.Unmanaged or false) [
+      true
+      "yes"
+    ]
+    && !elem (network.linkConfig.RequiredForOnline or true) [
+      false
+      "no"
+    ];
+
+  commonOptions = visible: waitOnlineDefault: {
 
     enable = mkOption {
       default = false;
@@ -4097,16 +4109,17 @@ let
     wait-online = {
       enable = mkOption {
         type = types.bool;
-        default = true;
+        inherit (waitOnlineDefault) default defaultText;
         example = false;
         description = ''
           Whether to enable the systemd-networkd-wait-online service.
 
           systemd-networkd-wait-online can timeout and fail if there are no network interfaces
-          available for it to manage. When systemd-networkd is enabled but a different service is
-          responsible for managing the system's internet connection (for example, NetworkManager or
-          connman are used to manage WiFi connections), this service is unnecessary and can be
-          disabled.
+          available for it to manage. By default, NixOS only enables it if systemd-networkd manages
+          at least one network which is required for the system to be online
+          (`linkConfig.RequiredForOnline` is not `false` or `"no"`).
+
+          Enable this option explicitly if the networks are configured at runtime.
         '';
       };
       anyInterface = mkOption {
@@ -4353,8 +4366,14 @@ in
   imports = [ stage1Options ];
 
   options = {
-    systemd.network = commonOptions true;
-    boot.initrd.systemd.network = commonOptions "shallow";
+    systemd.network = commonOptions true {
+      default = any isUplink (attrValues config.systemd.network.networks);
+      defaultText = literalMD "`true` if any network is managed and required for the system to be online";
+    };
+    boot.initrd.systemd.network = commonOptions "shallow" {
+      default = true;
+      defaultText = literalExpression "true";
+    };
   };
 
   config = mkMerge [
