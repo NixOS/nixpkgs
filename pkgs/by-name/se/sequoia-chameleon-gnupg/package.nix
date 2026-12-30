@@ -5,7 +5,7 @@
   pkg-config,
   capnproto,
   makeWrapper,
-  nettle_3,
+  openssl,
   aws-lc,
   sqlite,
   gnupg,
@@ -36,9 +36,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    nettle_3
+    openssl
     aws-lc
     sqlite
+  ];
+
+  # Disable Nettle in favor of OpenSSL's PQC support
+  buildNoDefaultFeatures = true;
+  buildFeatures = [
+    "crypto-openssl"
+    "dane"
   ];
 
   env.ASSET_OUT_DIR = "target";
