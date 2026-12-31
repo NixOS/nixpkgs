@@ -23,4 +23,8 @@ in
       TACK_NIX_CONF_TOKENS = "1";
     };
   };
+
+  meta = {
+    teams = [ lib.teams.manic-systems ];
+  };
 }
