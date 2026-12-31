@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "e3dc-ess-modbus";
-  version = "0.3.0";
+  version = "0.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AlCalzone";
     repo = "e3dc-ess-modbus";
     tag = finalAttrs.version;
-    hash = "sha256-ORmS9bx4L1hG8vyu+UhiFBZW+YKkbJsR97LY1L0q28s=";
+    hash = "sha256-OfuZF8C0YH4D/6TMBeFjjyse5fLQipGa6yYLjWuZ2Dg=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
