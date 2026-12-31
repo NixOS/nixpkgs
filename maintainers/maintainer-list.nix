@@ -13183,6 +13183,11 @@
     githubId = 27465620;
     name = "JackCres";
   };
+  JackeyDragon = {
+    github = "JackeyDragon";
+    githubId = 59337322;
+    name = "JackeyDragon";
+  };
   jackgerrits = {
     email = "jack@jackgerrits.com";
     github = "jackgerrits";
