@@ -4,6 +4,7 @@
   buildPackages,
   pkg-config,
   fetchurl,
+  fetchpatch,
   meson,
   ninja,
   wrapGAppsHook3,
@@ -34,19 +35,25 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "orca";
-  version = "51.1";
+  version = "51.2";
 
   pyproject = false;
 
   src = fetchurl {
     url = "mirror://gnome/sources/orca/${lib.versions.major finalAttrs.version}/orca-${finalAttrs.version}.tar.xz";
-    hash = "sha256-IoKTlEdOn95/3UawOpjJqY61lRBrIftxr9vi+CQ2B3s=";
+    hash = "sha256-UFHISiiS2A3th2QE27cSt9v3uSdu5W/t/99m30Dw4tI=";
   };
 
   patches = [
     (replaceVars ./fix-paths.patch {
       pgrep = "${procps}/bin/pgrep";
       xkbcomp = "${xkbcomp}/bin/xkbcomp";
+    })
+    # Fix extension import unit test
+    # Upstream MR: https://gitlab.gnome.org/GNOME/orca/-/merge_requests/312
+    (fetchpatch {
+      url = "https://gitlab.gnome.org/GNOME/orca/-/commit/23c5eb3681891929aedb2aacc7ccded0cd31917e.patch";
+      hash = "sha256-0xZU3jtCy6I1lWiRkJfBmyE+LgDIpxAWs2DUI/J3vmw=";
     })
   ];
 

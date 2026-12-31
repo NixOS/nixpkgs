@@ -1,0 +1,274 @@
+From 32cf5a7e38e79d286cc4c69466e3af059c671646 Mon Sep 17 00:00:00 2001
+From: Dayan <dayancorvo@gmail.com>
+Date: Tue, 8 Dec 2026 04:22:50 -0300
+Subject: [PATCH 2/4] notifications: sanitize markup with an allowlist and open
+ only web and mail links
+
+---
+ quickshell/Common/HtmlSanitize.js             | 135 ++++++++++++++++++
+ .../Notifications/NotificationCard.qml        |   3 +-
+ quickshell/Services/NotificationService.qml   |  14 +-
+ quickshell/tests/html-sanitize.test.mjs       |  45 ++++++
+ 4 files changed, 188 insertions(+), 9 deletions(-)
+ create mode 100644 quickshell/Common/HtmlSanitize.js
+ create mode 100644 quickshell/tests/html-sanitize.test.mjs
+
+diff --git a/quickshell/Common/HtmlSanitize.js b/quickshell/Common/HtmlSanitize.js
+new file mode 100644
+index 0000000..be697ac
+--- /dev/null
++++ b/quickshell/Common/HtmlSanitize.js
+@@ -0,0 +1,135 @@
++.pragma library
++
++const allowedTags = {
++    "a": true,
++    "b": true,
++    "blockquote": true,
++    "br": true,
++    "code": true,
++    "div": true,
++    "em": true,
++    "h1": true,
++    "h2": true,
++    "h3": true,
++    "h4": true,
++    "h5": true,
++    "h6": true,
++    "i": true,
++    "li": true,
++    "ol": true,
++    "p": true,
++    "pre": true,
++    "s": true,
++    "span": true,
++    "strong": true,
++    "u": true,
++    "ul": true
++};
++
++const voidTags = {
++    "br": true
++};
++
++const tagPattern = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:\s+[^\s"'>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>`]+))?)*)\s*\/?>/y;
++const attrPattern = /([^\s"'>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
++
++function codePoint(value) {
++    return value > 0 && value <= 0x10FFFF ? String.fromCodePoint(value) : "\uFFFD";
++}
++
++function decodeEntities(text) {
++    return text.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos|colon|tab|newline);?/gi, (match, entity) => {
++        const lower = entity.toLowerCase();
++        if (lower.startsWith("#x"))
++            return codePoint(parseInt(lower.slice(2), 16));
++        if (lower.startsWith("#"))
++            return codePoint(parseInt(lower.slice(1), 10));
++        switch (lower) {
++        case "amp":
++            return "&";
++        case "lt":
++            return "<";
++        case "gt":
++            return ">";
++        case "quot":
++            return "\"";
++        case "apos":
++            return "'";
++        case "colon":
++            return ":";
++        case "tab":
++            return "\t";
++        case "newline":
++            return "\n";
++        }
++        return match;
++    });
++}
++
++function escapeAttribute(text) {
++    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
++}
++
++// Returns the link with surrounding whitespace removed if it uses http, https or mailto, otherwise "".
++function safeLink(url) {
++    if (typeof url !== "string")
++        return "";
++    const cleaned = url.replace(/[\u0000-\u0020\u007f-\u009f]/g, "");
++    if (/^https?:\/\/[^\/\\]/i.test(cleaned) || /^mailto:[^\/\\]/i.test(cleaned))
++        return url.trim();
++    return "";
++}
++
++function isSafeLink(url) {
++    return safeLink(url) !== "";
++}
++
++function rebuildTag(closing, name, attrs) {
++    if (closing)
++        return voidTags[name] ? "" : "</" + name + ">";
++    if (voidTags[name])
++        return "<" + name + "/>";
++    if (name !== "a")
++        return "<" + name + ">";
++    let href = "";
++    attrPattern.lastIndex = 0;
++    let match;
++    while ((match = attrPattern.exec(attrs)) !== null) {
++        if (match[1].toLowerCase() !== "href")
++            continue;
++        href = safeLink(decodeEntities(match[2] ?? match[3] ?? match[4] ?? ""));
++        break;
++    }
++    return href ? "<a href=\"" + escapeAttribute(href) + "\">" : "<a>";
++}
++
++// Allowlist sanitizer for StyledText and RichText. Text between tags is kept, every "<" that does not
++// open an allowed tag is escaped, and allowed tags are rebuilt without attributes except a safe href,
++// so no input, however nested, can reassemble an <img> or any other tag.
++function sanitize(html) {
++    if (!html)
++        return "";
++    const source = String(html).replace(/<!--[\s\S]*?(?:-->|$)/g, "").replace(/<(script|style)\b[\s\S]*?(?:<\/\1\s*>|$)/gi, "");
++    let out = "";
++    let i = 0;
++    while (i < source.length) {
++        const lt = source.indexOf("<", i);
++        if (lt < 0) {
++            out += source.slice(i);
++            break;
++        }
++        out += source.slice(i, lt);
++        tagPattern.lastIndex = lt;
++        const match = tagPattern.exec(source);
++        if (!match) {
++            out += "&lt;";
++            i = lt + 1;
++            continue;
++        }
++        const name = match[2].toLowerCase();
++        if (allowedTags[name])
++            out += rebuildTag(match[1] === "/", name, match[3]);
++        i = lt + match[0].length;
++    }
++    return out;
++}
+diff --git a/quickshell/Modules/Notifications/NotificationCard.qml b/quickshell/Modules/Notifications/NotificationCard.qml
+index 25ab1f2..790d86f 100644
+--- a/quickshell/Modules/Notifications/NotificationCard.qml
++++ b/quickshell/Modules/Notifications/NotificationCard.qml
+@@ -4,6 +4,7 @@ import Quickshell.Services.Notifications
+ import qs.Common
+ import qs.Services
+ import qs.DCommon.Widgets
++import "../../Common/HtmlSanitize.js" as HtmlSanitize
+ 
+ Rectangle {
+     id: root
+@@ -320,7 +321,7 @@ Rectangle {
+                     elide: root.descriptionExpanded ? Text.ElideNone : Text.ElideRight
+                     linkColor: Theme.primary
+                     onLinkActivated: link => {
+-                        if (root.interactive)
++                        if (root.interactive && HtmlSanitize.isSafeLink(link))
+                             Qt.openUrlExternally(link);
+                     }
+ 
+diff --git a/quickshell/Services/NotificationService.qml b/quickshell/Services/NotificationService.qml
+index 71eaa9a..08b2d62 100644
+--- a/quickshell/Services/NotificationService.qml
++++ b/quickshell/Services/NotificationService.qml
+@@ -8,6 +8,7 @@ import Quickshell.Services.Notifications
+ import qs.Common
+ import qs.Services
+ import "../Common/Format.js" as Format
++import "../Common/HtmlSanitize.js" as HtmlSanitize
+ import "../Common/markdown2html.js" as Markdown2Html
+ import "../Common/NotificationImageCache.js" as NotificationImageCache
+ 
+@@ -191,10 +192,7 @@ Singleton {
+                     continue;
+                 const urg = typeof item.urgency === "number" ? item.urgency : 1;
+                 const body = item.body || "";
+-                let htmlBody = item.htmlBody || _resolveHtmlBody(body);
+-                if (htmlBody) {
+-                    htmlBody = htmlBody.replace(/<img\b[^>]*>/gi, "");
+-                }
++                const htmlBody = item.htmlBody ? HtmlSanitize.sanitize(item.htmlBody) : _resolveHtmlBody(body);
+                 const sourceNotificationId = (item.sourceNotificationId || item.id || "").toString();
+                 let historyId = (item.id || "").toString();
+                 if (!historyId || seenIds[historyId]) {
+@@ -971,8 +969,8 @@ Singleton {
+         }
+ 
+         required property Notification notification
+-        readonly property string summary: (notification?.summary ?? "").replace(/<img\b[^>]*>/gi, "")
+-        readonly property string body: (notification?.body ?? "").replace(/<img\b[^>]*>/gi, "")
++        readonly property string summary: notification?.summary ?? ""
++        readonly property string body: notification?.body ?? ""
+         readonly property string htmlBody: root._resolveHtmlBody(body)
+         readonly property string appIcon: notification?.appIcon ?? ""
+         readonly property string appName: {
+@@ -1331,8 +1329,8 @@ Singleton {
+             }
+         }
+ 
+-        // Strip out image tags to prevent IP tracking
+-        return result.replace(/<img\b[^>]*>/gi, "");
++        // No images (they would be fetched, leaking the IP) and only http, https and mailto links
++        return HtmlSanitize.sanitize(result);
+     }
+ 
+     function getGroupKey(wrapper) {
+diff --git a/quickshell/tests/html-sanitize.test.mjs b/quickshell/tests/html-sanitize.test.mjs
+new file mode 100644
+index 0000000..20247c1
+--- /dev/null
++++ b/quickshell/tests/html-sanitize.test.mjs
+@@ -0,0 +1,45 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { loadScript } from "./qml-script.mjs";
++
++const sanitizer = loadScript(new URL("../Common/HtmlSanitize.js", import.meta.url));
++
++test("no input reassembles an img or other disallowed tag", () => {
++    const payloads = [
++        "<im<img>g src=https://x.test/p.png>",
++        "<<img src=x>img src=https://x.test>",
++        "<img src=https://x.test/p.png>",
++        "<IMG SRC=\"https://x.test\"/>",
++        "<im<!-- -->g src=https://x.test>",
++        "<scr<script>x</script>ipt>alert(1)</script>",
++        "<a href=\"https://ok.test\"><img src=https://x.test></a>",
++        "<b onmouseover=x style=\"background:url(https://x.test)\">t</b>",
++        "<font color=red><span style=\"background-image:url(https://x.test)\">t</span></font>"
++    ];
++    for (const payload of payloads) {
++        const out = sanitizer.sanitize(payload);
++        assert.doesNotMatch(out, /<(?!\/?(?:a|b|span)\b)[a-z]/i, payload);
++        assert.doesNotMatch(out, /<[^>]*(?:src|style|on\w+)\s*=/i, payload);
++    }
++});
++
++test("allowed formatting survives and links keep only safe hrefs", () => {
++    assert.equal(sanitizer.sanitize("<b>bold</b> <i>it</i><br>x<u>u</u>"), "<b>bold</b> <i>it</i><br/>x<u>u</u>");
++    assert.equal(sanitizer.sanitize("<a href=\"https://a.test/?x=1&amp;y=2\" target=_blank>l</a>"), "<a href=\"https://a.test/?x=1&amp;y=2\">l</a>");
++    assert.equal(sanitizer.sanitize("<a href='mailto:me@a.test'>m</a>"), "<a href=\"mailto:me@a.test\">m</a>");
++    for (const href of ["javascript:alert(1)", "&#106;avascript:alert(1)", "java\tscript:x", "file:///etc/passwd", "data:text/html,x", "dms://plugin/install/x", "//evil.test", "steam://run/1"])
++        assert.equal(sanitizer.sanitize("<a href=\"" + href + "\">l</a>"), "<a>l</a>", href);
++});
++
++test("stray angle brackets stay text", () => {
++    assert.equal(sanitizer.sanitize("a < b > c & d"), "a &lt; b > c & d");
++    assert.equal(sanitizer.sanitize("<a href=\"https://a.test/\"onclick=1>"), "&lt;a href=\"https://a.test/\"onclick=1>");
++});
++
++test("isSafeLink accepts only http, https and mailto", () => {
++    assert.ok(sanitizer.isSafeLink("https://a.test/x"));
++    assert.ok(sanitizer.isSafeLink("http://a.test"));
++    assert.ok(sanitizer.isSafeLink("mailto:me@a.test"));
++    for (const link of ["", "file:///home", "javascript:1", " javascript:1", "dms://plugin/install/x", "/etc/passwd", "https:/x", "smb://host/share"])
++        assert.ok(!sanitizer.isSafeLink(link), link);
++});

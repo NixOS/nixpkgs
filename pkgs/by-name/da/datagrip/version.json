@@ -1,18 +1,18 @@
 {
-  "version": "2026.3.0.1",
-  "buildNumber": "263.7307.336",
+  "version": "2026.3.2",
+  "buildNumber": "263.9005.88",
   "urls": {
     "x86_64-linux": {
-      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.0.1.tar.gz",
-      "hash": "sha256-WLamC3kfTlm7J+yS7UsJgVpyxUhipFZ0m5Yzrmh5V7c="
+      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.2.tar.gz",
+      "hash": "sha256-Ba23J6jo/A7XRsDimRUAvDLvKNUmoFAYEK6E2PI+mT4="
     },
     "aarch64-linux": {
-      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.0.1-aarch64.tar.gz",
-      "hash": "sha256-grjwZ+luYH+QGJvAaJWQGkGVbUT8UNwC2ZlMTyhOtKc="
+      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.2-aarch64.tar.gz",
+      "hash": "sha256-LKXUlCUl2tM6rZ3ZxGPziJW0zWLyPTZZ8S+ri04knPY="
     },
     "aarch64-darwin": {
-      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.0.1-aarch64.dmg",
-      "hash": "sha256-pge/YltUumhGq9w7UCGnODEHB7sayk2V5q8YV+8NAvg="
+      "url": "https://download.jetbrains.com/datagrip/datagrip-2026.3.2-aarch64.dmg",
+      "hash": "sha256-m9phfhFi9zS59ezFxg6okBTc+dJhhE+MOnbuZngyDQI="
     }
   }
 }

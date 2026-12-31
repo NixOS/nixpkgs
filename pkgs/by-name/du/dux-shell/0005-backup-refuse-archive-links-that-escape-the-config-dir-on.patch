@@ -1,0 +1,221 @@
+From f5cf85a4864423691ebc75a5a17a827e28bd3663 Mon Sep 17 00:00:00 2001
+From: Dayan <dayancorvo@gmail.com>
+Date: Tue, 8 Dec 2026 04:20:25 -0300
+Subject: [PATCH] backup: refuse archive links that escape the config dir on
+ restore
+
+---
+ core/internal/backup/backup.go      | 63 ++++++++++++++++++--
+ core/internal/backup/backup_test.go | 91 +++++++++++++++++++++++++++++
+ 2 files changed, 150 insertions(+), 4 deletions(-)
+ create mode 100644 core/internal/backup/backup_test.go
+
+diff --git a/core/internal/backup/backup.go b/core/internal/backup/backup.go
+index 560b8c6d8..68c508935 100644
+--- a/core/internal/backup/backup.go
++++ b/core/internal/backup/backup.go
+@@ -6,8 +6,10 @@ import (
+ 	"fmt"
+ 	"io"
+ 	"os"
++	"path"
+ 	"path/filepath"
+ 	"strings"
++	"syscall"
+ 	"time"
+ )
+ 
+@@ -139,6 +141,16 @@ func validateArchive(archivePath string) error {
+ 		if !strings.HasPrefix(name, dirName+"/") && name != dirName {
+ 			return fmt.Errorf("not a DMS backup: unexpected entry %s", header.Name)
+ 		}
++		switch header.Typeflag {
++		case tar.TypeSymlink:
++			if filepath.IsAbs(header.Linkname) || !insideDir(path.Join(path.Dir(name), filepath.ToSlash(header.Linkname))) {
++				return fmt.Errorf("unsafe symlink in archive: %s -> %s", header.Name, header.Linkname)
++			}
++		case tar.TypeLink:
++			if filepath.IsAbs(header.Linkname) || !insideDir(path.Clean(filepath.ToSlash(header.Linkname))) {
++				return fmt.Errorf("unsafe hardlink in archive: %s -> %s", header.Name, header.Linkname)
++			}
++		}
+ 		if name == dirName+"/settings.json" {
+ 			hasSettings = true
+ 		}
+@@ -153,23 +165,33 @@ func validateArchive(archivePath string) error {
+ 	return nil
+ }
+ 
++func insideDir(name string) bool {
++	return name == dirName || strings.HasPrefix(name, dirName+"/")
++}
++
++// extract never writes through a symlink, whether it was in the archive or already on disk, so a
++// link entry cannot redirect a later entry outside destParent.
+ func extract(archivePath, destParent string) error {
++	if err := os.MkdirAll(destParent, 0o755); err != nil {
++		return err
++	}
+ 	return walkArchive(archivePath, func(header *tar.Header, tr *tar.Reader) error {
+ 		target := filepath.Join(destParent, filepath.Clean(header.Name))
++		mode := os.FileMode(header.Mode).Perm()
+ 
+ 		switch header.Typeflag {
+ 		case tar.TypeDir:
+-			return os.MkdirAll(target, os.FileMode(header.Mode))
++			return mkdirNoFollow(destParent, target, mode)
+ 		case tar.TypeSymlink:
+-			if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
++			if err := mkdirNoFollow(destParent, filepath.Dir(target), 0o755); err != nil {
+ 				return err
+ 			}
+ 			return os.Symlink(header.Linkname, target)
+ 		case tar.TypeReg:
+-			if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
++			if err := mkdirNoFollow(destParent, filepath.Dir(target), 0o755); err != nil {
+ 				return err
+ 			}
+-			f, err := os.OpenFile(target, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, os.FileMode(header.Mode))
++			f, err := os.OpenFile(target, os.O_CREATE|os.O_WRONLY|os.O_TRUNC|syscall.O_NOFOLLOW, mode)
+ 			if err != nil {
+ 				return err
+ 			}
+@@ -182,6 +204,39 @@ func extract(archivePath, destParent string) error {
+ 	})
+ }
+ 
++// mkdirNoFollow creates dir and its missing parents below root, failing if any of them already
++// exists as something other than a real directory.
++func mkdirNoFollow(root, dir string, mode os.FileMode) error {
++	rel, err := filepath.Rel(root, dir)
++	if err != nil {
++		return err
++	}
++	if rel == "." {
++		return nil
++	}
++	cur := root
++	for _, part := range strings.Split(rel, string(filepath.Separator)) {
++		cur = filepath.Join(cur, part)
++		info, err := os.Lstat(cur)
++		switch {
++		case err == nil && info.IsDir():
++			continue
++		case err == nil:
++			return fmt.Errorf("refusing to write through %s: not a directory", cur)
++		case !os.IsNotExist(err):
++			return err
++		}
++		perm := os.FileMode(0o755)
++		if cur == dir {
++			perm = mode
++		}
++		if err := os.Mkdir(cur, perm); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
+ func walkArchive(archivePath string, visit func(*tar.Header, *tar.Reader) error) error {
+ 	f, err := os.Open(archivePath)
+ 	if err != nil {
+diff --git a/core/internal/backup/backup_test.go b/core/internal/backup/backup_test.go
+new file mode 100644
+index 000000000..662cb6197
+--- /dev/null
++++ b/core/internal/backup/backup_test.go
+@@ -0,0 +1,91 @@
++package backup
++
++import (
++	"archive/tar"
++	"compress/gzip"
++	"os"
++	"path/filepath"
++	"testing"
++)
++
++func writeTar(t *testing.T, path string, headers []tar.Header, bodies map[string]string) {
++	t.Helper()
++	f, err := os.Create(path)
++	if err != nil {
++		t.Fatal(err)
++	}
++	gz := gzip.NewWriter(f)
++	tw := tar.NewWriter(gz)
++	for i := range headers {
++		h := headers[i]
++		body := bodies[h.Name]
++		if h.Typeflag == tar.TypeReg {
++			h.Size = int64(len(body))
++		}
++		if err := tw.WriteHeader(&h); err != nil {
++			t.Fatal(err)
++		}
++		if h.Typeflag == tar.TypeReg {
++			if _, err := tw.Write([]byte(body)); err != nil {
++				t.Fatal(err)
++			}
++		}
++	}
++	for _, c := range []interface{ Close() error }{tw, gz, f} {
++		if err := c.Close(); err != nil {
++			t.Fatal(err)
++		}
++	}
++}
++
++func TestRestoreDoesNotWriteOutsideConfig(t *testing.T) {
++	settings := tar.Header{Name: "dms/settings.json", Typeflag: tar.TypeReg, Mode: 0o644}
++	cases := map[string][]tar.Header{
++		"absolute symlink then file": {
++			settings,
++			{Name: "dms/x", Typeflag: tar.TypeSymlink, Linkname: "VICTIM"},
++			{Name: "dms/x", Typeflag: tar.TypeReg, Mode: 0o644},
++		},
++		"relative escaping symlink then file": {
++			settings,
++			{Name: "dms/x", Typeflag: tar.TypeSymlink, Linkname: "../../victim"},
++			{Name: "dms/x", Typeflag: tar.TypeReg, Mode: 0o644},
++		},
++		"symlinked dir then file inside": {
++			settings,
++			{Name: "dms/d", Typeflag: tar.TypeSymlink, Linkname: "VICTIMDIR"},
++			{Name: "dms/d/victim", Typeflag: tar.TypeReg, Mode: 0o644},
++		},
++		"hardlink outside": {
++			settings,
++			{Name: "dms/x", Typeflag: tar.TypeLink, Linkname: "VICTIM"},
++		},
++	}
++
++	for name, headers := range cases {
++		t.Run(name, func(t *testing.T) {
++			home := t.TempDir()
++			t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
++			victim := filepath.Join(home, "victim")
++			writeFile(t, victim, "original")
++
++			for i := range headers {
++				switch headers[i].Linkname {
++				case "VICTIM":
++					headers[i].Linkname = victim
++				case "VICTIMDIR":
++					headers[i].Linkname = home
++				}
++			}
++			archive := filepath.Join(home, "evil.tar.gz")
++			writeTar(t, archive, headers, map[string]string{"dms/settings.json": "{}", "dms/x": "pwned", "dms/d/victim": "pwned"})
++
++			if _, err := Restore(archive); err == nil {
++				t.Fatal("Restore accepted an archive that writes outside the config dir")
++			}
++			if got := readFile(t, victim); got != "original" {
++				t.Fatalf("victim = %q, overwritten through the archive", got)
++			}
++		})
++	}
++}
+-- 
+2.56.1
