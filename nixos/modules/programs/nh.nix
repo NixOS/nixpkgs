@@ -8,12 +8,13 @@ let
   cfg = config.programs.nh;
 in
 {
-  meta.maintainers = with lib.maintainers; [
-    NotAShelf
-    mdaniels5757
-    viperML
-    faukah
-  ];
+  meta = {
+    maintainers = with lib.maintainers; [
+      mdaniels5757
+      viperML
+    ];
+    teams = [ lib.teams.manic-systems ];
+  };
 
   options.programs.nh = {
     enable = lib.mkEnableOption "nh, yet another Nix CLI helper";
