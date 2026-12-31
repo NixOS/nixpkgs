@@ -8,6 +8,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   version = "2.9.0";
   pyproject = true;
 
+  # Python project is called pywalfox
+  dontCheckPythonMetadata = true;
+
   src = fetchFromGitHub {
     owner = "Frewacom";
     repo = "pywalfox-native";
