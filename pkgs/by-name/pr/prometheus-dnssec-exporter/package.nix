@@ -27,7 +27,10 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/chrj/prometheus-dnssec-exporter";
     changelog = "https://github.com/chrj/prometheus-dnssec-exporter/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ swendel ];
+    maintainers = with lib.maintainers; [
+      swendel
+      weriomat
+    ];
     mainProgram = "prometheus-dnssec-exporter";
   };
 })
