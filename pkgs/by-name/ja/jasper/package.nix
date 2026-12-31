@@ -8,6 +8,7 @@
   libjpeg,
   pkg-config,
   stdenv,
+  testers,
   enableHEIFCodec ? true,
   enableJPGCodec ? true,
   enableOpenGL ? true,
@@ -20,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "jasper-software";
     repo = "jasper";
-    rev = "version-${finalAttrs.version}";
+    tag = "version-${finalAttrs.version}";
     hash = "sha256-Z3eg3xNGFpvzvDp9ldYwh0JnrqfoaZQ7jc58hcZo+Qo=";
   };
 
@@ -70,8 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
   # workaround taken from
   # https://github.com/openembedded/meta-openembedded/blob/907b9c0a/meta-oe/recipes-graphics/jasper/jasper_4.1.1.bb#L16
   preConfigure = lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    cmakeFlagsArray+=(-DJAS_STDC_VERSION="$(echo __STDC_VERSION__ | $CXX -E -P -)")
+    cmakeFlags+=(-DJAS_STDC_VERSION="$(echo __STDC_VERSION__ | $CXX -E -P -)")
   '';
+
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+  };
 
   meta = {
     homepage = "https://jasper-software.github.io/jasper/";
@@ -97,6 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "jasper";
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "jasper" ];
   };
 })
 # TODO: investigate opengl support

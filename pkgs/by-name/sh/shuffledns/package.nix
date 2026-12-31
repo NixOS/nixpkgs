@@ -3,6 +3,7 @@
   buildGoModule,
   fetchFromGitHub,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
 }:
 
 buildGoModule (finalAttrs: {
@@ -20,14 +21,18 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/shuffledns" ];
 
-  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [
+    versionCheckHook
+    writableTmpDirAsHomeHook
+  ];
+  versionCheckProgramArg = "-version";
+  versionCheckKeepEnvironment = [ "HOME" ];
 
   ldflags = [
     "-s"
     "-w"
   ];
-
-  versionCheckProgramArg = "-version";
 
   meta = {
     description = "massDNS wrapper to bruteforce and resolve the subdomains with wildcard handling support";

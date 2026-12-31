@@ -14,7 +14,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://www.colm.net/files/colm/colm-${finalAttrs.version}.tar.gz";
-    sha256 = "0f76iri173l2wja2v7qrwmf958cqwh5g9x4bhj2z8wknmlla6gz4";
+    hash = "sha256-5D+jKK12cvSFhIv09ArkmKGSXOUZny2U5IKOE2KO5jg=";
   };
 
   patches = [ ./cross-compile.patch ];
@@ -30,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   doCheck = true;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   postInstall = ''
     wrapProgram $out/bin/colm \

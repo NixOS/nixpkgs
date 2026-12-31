@@ -4,29 +4,23 @@
   fetchFromGitHub,
   setuptools,
   pytestCheckHook,
-  pythonAtLeast,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "parso";
-  version = "0.8.7";
+  version = "0.8.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "davidhalter";
     repo = "parso";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vpWoxLIvNt4QQh/r57iAvX3Zebet3mihb5efOWLhYI8=";
+    hash = "sha256-9ZzO1xU93Xj/00RXixLABrSpyPT8KcpfubpZ4oZM/IM=";
   };
 
   build-system = [ setuptools ];
 
   nativeCheckInputs = [ pytestCheckHook ];
-
-  disabledTests = lib.optionals (pythonAtLeast "3.15") [
-    # Expected exception mismatches
-    "test_python_exception_matches"
-  ];
 
   meta = {
     description = "Python Parser";

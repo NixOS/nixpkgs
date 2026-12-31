@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
     '';
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Command line interface to X11 Resize, Rotate, and Reflect (RandR) extension";
     homepage = "https://gitlab.freedesktop.org/xorg/app/xrandr";

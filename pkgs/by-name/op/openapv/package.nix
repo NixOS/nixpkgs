@@ -13,13 +13,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "openapv";
-  version = "1.1.3.0";
+  version = "1.1.4.0";
 
   src = fetchFromGitHub {
     owner = "AcademySoftwareFoundation";
     repo = "openapv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tdzycn6iEowtTQvqgIJnlFWfd7pxwibB4we76UEgh3M=";
+    hash = "sha256-pSxNidtthQ9SmFdQBGTu8YwIM6k1cHdu6uDBGwCj0vQ=";
   };
 
   postPatch = ''

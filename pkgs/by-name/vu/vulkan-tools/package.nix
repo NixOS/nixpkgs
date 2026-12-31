@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vulkan-tools";
-  version = "1.4.363.0";
+  version = "1.4.370.0";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "Vulkan-Tools";
     tag = "vulkan-sdk-${finalAttrs.version}";
-    hash = "sha256-N0N4ORT1gNe3SWu28498j/UzACBxgkVujTADhegBWIs=";
+    hash = "sha256-YmpNpfbvWkEsScMjX790tW+E/FZt8cVTddPfSbGLnC4=";
   };
 
   __structuredAttrs = true;

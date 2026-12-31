@@ -8,7 +8,7 @@
   libxcb,
   libxrandr,
   wayland,
-  moltenvk,
+  mesa,
   vulkan-headers,
   addDriverRunpath,
   enableX11 ? stdenv.hostPlatform.isLinux,
@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vulkan-loader";
-  version = "1.4.363.0";
+  version = "1.4.370.0";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "Vulkan-Loader";
     tag = "vulkan-sdk-${finalAttrs.version}";
-    hash = "sha256-hm+e1rynOMa9uBGSzmxaYgzR32ZhWV9VC2q961UoCKo=";
+    hash = "sha256-vfaJ3dZDLlga3t332cl3K9HK69S9JrnX4CyBQrVqxAg=";
   };
 
   patches = [ ./fix-pkgconfig.patch ];
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "BUILD_WSI_XCB_SUPPORT" enableX11)
     (lib.cmakeBool "BUILD_WSI_XLIB_SUPPORT" enableX11)
   ]
-  ++ lib.optional stdenv.hostPlatform.isDarwin "-DSYSCONFDIR=${moltenvk}/share"
+  ++ lib.optional stdenv.hostPlatform.isDarwin "-DSYSCONFDIR=${mesa}/share"
   ++ lib.optional stdenv.hostPlatform.isLinux "-DSYSCONFDIR=${addDriverRunpath.driverLink}/share"
   ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "-DUSE_GAS=OFF";
 

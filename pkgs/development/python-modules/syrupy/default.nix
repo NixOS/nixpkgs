@@ -4,6 +4,10 @@
   fetchFromGitHub,
   hatchling,
   hypothesis,
+  numpy,
+  pandas,
+  pillow,
+  pixelmatch,
   pydantic,
   pytest,
   pytest-xdist,
@@ -12,27 +16,37 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "syrupy";
-  version = "7.0.4";
+  version = "8.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "syrupy-project";
     repo = "syrupy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JGMT3YZATFmO+QUg+ZHmRfYAPmTc00ptSLtIWGMA+xU=";
+    hash = "sha256-i0duK1FeaQGB6T/OSdX1JWsklcPh/63Sd8IVCEEjk4Y=";
   };
 
   build-system = [ hatchling ];
 
   buildInputs = [ pytest ];
 
+  optional-dependencies = {
+    visual = [
+      pillow
+      pixelmatch
+    ];
+  };
+
   nativeCheckInputs = [
     hypothesis
     invoke
+    numpy
+    pandas
     pydantic
     pytest
     pytest-xdist
-  ];
+  ]
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   checkPhase = ''
     runHook preCheck

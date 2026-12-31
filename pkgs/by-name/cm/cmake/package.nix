@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  fetchpatch,
   fetchurl,
   replaceVars,
   buildPackages,
@@ -52,14 +53,20 @@ stdenv.mkDerivation (finalAttrs: {
     + lib.optionalString isMinimalBuild "-minimal"
     + lib.optionalString cursesUI "-cursesUI"
     + lib.optionalString qt5UI "-qt5UI";
-  version = "4.5.1";
+  version = "4.5.2";
 
   src = fetchurl {
     url = "https://cmake.org/files/v${lib.versions.majorMinor finalAttrs.version}/cmake-${finalAttrs.version}.tar.gz";
-    hash = "sha256-p5vzPL4FaG/fecK7vP5ejmKtFtPVQPpzfL7f7tQftp4=";
+    hash = "sha256-ZD0w0ek56vgnqajE8ew/9nwvbfn4uQ3FI/LDfrVFoqc=";
   };
 
   patches = [
+    # Reserve space for install_name_tool when linking Swift binaries.
+    (fetchpatch {
+      url = "https://github.com/Kitware/CMake/commit/e21ddd46daad4a6d094a0f98ecbc80d551ce1b7e.patch";
+      hash = "sha256-xi9PUr6kIzkmoNK/2hjsw1j3Bqke7gRLeUnNsYDnM3M=";
+    })
+
     # Add NIXPKGS_CMAKE_PREFIX_PATH to cmake which is like CMAKE_PREFIX_PATH
     # except it is not searched for programs
     ./nixpkgs-cmake-prefix-path.patch

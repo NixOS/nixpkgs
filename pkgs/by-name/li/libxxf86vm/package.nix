@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Extension library for the XFree86-VidMode X extension";
     homepage = "https://gitlab.freedesktop.org/xorg/lib/libxxf86vm";

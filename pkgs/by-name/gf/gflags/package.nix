@@ -3,6 +3,8 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  bashNonInteractive,
+  testers,
   enableShared ? !stdenv.hostPlatform.isStatic,
 }:
 
@@ -19,15 +21,33 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
 
+  buildInputs = lib.optionals (lib.meta.availableOn stdenv.hostPlatform bashNonInteractive) [
+    bashNonInteractive
+  ];
+
+  # Upstream forgot to bump the version for 2.3.1
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'set (PACKAGE_VERSION     "2.3.0")' 'set (PACKAGE_VERSION     "${finalAttrs.version}")'
+  '';
+
   # This isn't used by the build and breaks the CMake build on case-insensitive filesystems (e.g., on Darwin)
   preConfigure = "rm BUILD";
 
   cmakeFlags = [
-    "-DGFLAGS_BUILD_SHARED_LIBS=${if enableShared then "ON" else "OFF"}"
-    "-DGFLAGS_BUILD_STATIC_LIBS=ON"
+    (lib.cmakeBool "GFLAGS_BUILD_SHARED_LIBS" enableShared)
+    (lib.cmakeBool "GFLAGS_BUILD_STATIC_LIBS" true)
   ];
 
   doCheck = false;
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests = {
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+  };
 
   meta = {
     description = "C++ library that implements commandline flags processing";
@@ -42,5 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     maintainers = [ ];
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "gflags" ];
+    cmakeConfigModules = [ "gflags" ];
   };
 })

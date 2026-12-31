@@ -17,10 +17,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-kqKXSTbVH0/RFEgRjSsIApvNZtnMQZXXMdsL1oiw5FE=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.9.26,<0.13.0" "uv_build"
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [ python3Packages.uv-build ];
 

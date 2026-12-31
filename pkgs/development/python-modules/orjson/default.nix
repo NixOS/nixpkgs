@@ -35,11 +35,7 @@ buildPythonPackage (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/recipe/orjson-shim";
 
-  postPatch = ''
-    ls -al
-    substituteInPlace pyproject.toml \
-      --replace-fail 'flit_core>=3.4,<4' flit_core
-  '';
+  pythonRelaxBuildSystem = [ "flit_core" ];
 
   build-system = [ flit-core ];
 

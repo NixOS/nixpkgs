@@ -2,9 +2,8 @@
   stdenv,
   lib,
   fetchFromCodeberg,
-  autoconf,
-  automake,
-  libtool,
+  autoreconfHook,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,19 +13,24 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromCodeberg {
     owner = "soundtouch";
     repo = "soundtouch";
-    rev = finalAttrs.version;
+    tag = finalAttrs.version;
     hash = "sha256-srSeFykj6jxAO2OaFCgA8J7SbD2REOKtRp3V17bCFQI=";
   };
 
-  nativeBuildInputs = [
-    autoconf
-    automake
-    libtool
-  ];
+  # Upstream forgot to bump the version for 2.4.1
+  postPatch = ''
+    substituteInPlace configure.ac \
+      --replace-fail 'AC_INIT([SoundTouch],[2.4.0]' 'AC_INIT([SoundTouch],[${finalAttrs.version}]'
+  '';
 
-  preConfigure = "./bootstrap";
+  nativeBuildInputs = [ autoreconfHook ];
 
   enableParallelBuilding = true;
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
   meta = {
     description = "Program and library for changing the tempo, pitch and playback rate of audio";
@@ -35,5 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ ];
     mainProgram = "soundstretch";
     platforms = lib.platforms.all;
+    pkgConfigModules = [ "soundtouch" ];
   };
 })

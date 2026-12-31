@@ -31,10 +31,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   # nixpkgs is only at uv_build 0.10.0
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'uv_build>=0.10.11,<0.11.0' 'uv_build'
-  '';
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   pythonImportsCheck = [ "latex2mathml" ];
 

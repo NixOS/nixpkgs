@@ -77,13 +77,6 @@ buildPythonPackage (finalAttrs: {
   # `tests/typing` runs type checkers
   enabledTestPaths = [ "tests/unit" ];
 
-  # FIXME(time32)
-  ${if stdenv.hostPlatform.is32bit then "disabledTests" else null} = [
-    "test_timestamp32_upper"
-    "test_timestamp64_upper"
-    "test_timestamp96_upper"
-  ];
-
   pythonImportsCheck = [ "msgspec" ];
 
   meta = {
