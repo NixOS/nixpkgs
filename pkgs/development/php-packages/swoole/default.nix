@@ -12,13 +12,13 @@
 
 buildPecl (finalAttrs: {
   pname = "swoole";
-  version = "6.3.2";
+  version = "6.3.3";
 
   src = fetchFromGitHub {
     owner = "swoole";
     repo = "swoole-src";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i2TMtDssGAOC0mwaZRXYmgZgY3Jke4us8D6uWGbgKrU=";
+    hash = "sha256-FZtF6bma/laAKDJxXAcEbwNRfy79xIU+5H+KzmOIokE=";
   };
 
   nativeBuildInputs = [ pkg-config ];
