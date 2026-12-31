@@ -6,18 +6,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "sqldef";
-  version = "3.11.30";
+  version = "3.12.0";
 
   src = fetchFromGitHub {
     owner = "sqldef";
     repo = "sqldef";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-jTIo9lZgCCZhoGU+HofovXSKUPlrehvLnboa4abU/8s=";
+    hash = "sha256-LBxDxDs/uVg60GeSI3KUwKHDTp5I8bpzOjCsHtefwMk=";
   };
 
   proxyVendor = true;
 
-  vendorHash = "sha256-fTUaUDFY/Y6x5yhWfvyZLL4WWnuIuxdQdAQ9KZ3RAZQ=";
+  vendorHash = "sha256-6nbmDtARBV4pHskCJO6VZ/TVTIFEuaxMHgmWcB6Gmw4=";
 
   ldflags = [
     "-s"
