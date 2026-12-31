@@ -160,6 +160,7 @@ symlinkJoin {
       maintainers
       mainProgram
       platforms
+      problems
       ;
   };
 }
