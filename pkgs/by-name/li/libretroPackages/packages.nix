@@ -213,6 +213,8 @@ lib.makeScope newScope (self: {
 
   retro8 = self.callPackage ./cores/retro8.nix { };
 
+  rpcs3 = self.callPackage ./cores/rpcs3.nix { };
+
   same_cdi = self.callPackage ./cores/same_cdi.nix { }; # the name is not a typo
 
   sameduck = self.callPackage ./cores/sameduck.nix { };
