@@ -7,14 +7,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "a52dec";
-  version = "0.8.0";
+  version = "0.8.1";
 
   src = fetchFromGitLab {
     domain = "git.adelielinux.org";
     owner = "community";
     repo = "a52dec";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Z4riiwetJkhQYa+AD8qOiwB1+cuLbOyN/g7D8HM8Pkw=";
+    hash = "sha256-jhfv3PGCrMEFfDXlICublsmKhvdOJwFqbG17ElohsZE=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
