@@ -25,6 +25,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  checkFlags =
+    # Floating point exceptions (FE_INVALID) on MacOS
+    # https://github.com/libgeos/geos/issues/1492
+    if stdenv.hostPlatform.isDarwin then
+      [
+        "ARGS=-E unit-geom-Envelope"
+      ]
+    else
+      # avoid rebuild on non-Darwin platforms
+      null;
+
   passthru.tests = {
     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     geos = callPackage ./tests.nix { geos = finalAttrs.finalPackage; };
