@@ -12,6 +12,8 @@ in
 {
   port = 9204;
   extraOpts = {
+    package = lib.mkPackageOption pkgs "prometheus-dnssec-exporter" { };
+
     configuration = lib.mkOption {
       type = lib.types.nullOr lib.types.attrs;
       default = null;
@@ -81,7 +83,7 @@ in
         startScript = pkgs.writeShellScriptBin "prometheus-dnssec-exporter-start" "${lib.concatStringsSep
           " "
           (
-            [ "${pkgs.prometheus-dnssec-exporter}/bin/prometheus-dnssec-exporter" ]
+            [ "${lib.getExe cfg.package}" ]
             ++ lib.optionals (cfg.configuration != null) [ "-config ${configFile}" ]
             ++ lib.optionals (cfg.listenAddress != null) [
               "-listen-address ${lib.escapeShellArg cfg.listenAddress}"
