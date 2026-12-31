@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bottleneck";
-  version = "1.6.0";
+  version = "1.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pydata";
     repo = "bottleneck";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tQ/u7oEcE92P2OoLFPNgc/YwLb/1rN9jbPgMwONkeLY=";
+    hash = "sha256-vHZd1mzHfCC8UOgcU4VCPwQ3dIwDrvUMbfypo509JDE=";
   };
 
   build-system = [
