@@ -1,38 +1,35 @@
 {
   lib,
-  python312Packages,
+  python3Packages,
   fetchFromGitHub,
 }:
 
-# ao3downloader explicitly does not support Python 3.13 yet
-# https://github.com/nianeyna/ao3downloader/blob/f8399bb8aca276ae7359157b90afd13925c90056/pyproject.toml#L8
-python312Packages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ao3downloader";
-  version = "2026.7.0";
+  version = "2026.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nianeyna";
     repo = "ao3downloader";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cyn4bWHKKfRGade8A1kAJRJzdcXCY46nGgVw5i0OUyQ=";
+    hash = "sha256-McnScjG/6NXy+JjNIpOU/ZCxntAtRgQ6Yqw+LsmaYds=";
   };
 
-  build-system = with python312Packages; [
+  build-system = with python3Packages; [
     hatchling
   ];
 
-  dependencies = with python312Packages; [
+  dependencies = with python3Packages; [
     beautifulsoup4
     mobi
-    pdfquery
+    pypdf
     requests
-    six
     tqdm
+    unidecode
   ];
 
   pythonRelaxDeps = [
-    "requests"
     # upstream is avoiding upgrade to support x86_64-darwin
     # which we no longer support anyway
     "cryptography"
@@ -42,7 +39,7 @@ python312Packages.buildPythonApplication (finalAttrs: {
     "ao3downloader"
   ];
 
-  nativeCheckInputs = with python312Packages; [
+  nativeCheckInputs = with python3Packages; [
     pytestCheckHook
     syrupy
   ];
@@ -51,8 +48,11 @@ python312Packages.buildPythonApplication (finalAttrs: {
     description = "Utility for downloading fanfiction in bulk from the Archive of Our Own";
     changelog = "https://github.com/nianeyna/ao3downloader/releases/tag/v${finalAttrs.version}";
     mainProgram = "ao3downloader";
-    homepage = "https://nianeyna.dev/ao3downloader";
+    homepage = "https://nianeyna.github.io/ao3downloader/";
     license = lib.licenses.gpl3;
-    maintainers = [ lib.maintainers.samasaur ];
+    maintainers = with lib.maintainers; [
+      samasaur
+      sempiternal-aurora
+    ];
   };
 })
