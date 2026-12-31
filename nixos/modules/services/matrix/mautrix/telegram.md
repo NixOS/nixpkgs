@@ -24,20 +24,22 @@ and `settings.homeserver.domain` if the defaults do not match your homeserver.
 
 ## Migrate from the Python bridge {#module-services-mautrix-telegram-migrate}
 
-Go releases starting with 26.10 cannot migrate the Python database.
+Go releases starting with 26.10 cannot migrate the Python database. Nixpkgs
+provides `pkgs.mautrix-telegram_26_09` specifically for this migration step.
 
 1. Stop the Python bridge and back up its database, configuration, and
    appservice registration.
-2. Run an intermediate Go release, such as
-   [26.09](https://github.com/mautrix/telegram/releases/tag/v0.2609.0), against
+2. Temporarily set `services.mautrix-telegram.package = pkgs.mautrix-telegram_26_09;`
+   (or run `mautrix-telegram` from `pkgs.mautrix-telegram_26_09` directly) against
    the existing database to migrate it.
-3. Verify that the intermediate release works with the migrated database.
+3. Verify that the intermediate 26.09 release works with the migrated database.
 4. Port the migrated settings to NixOS. Use `settings.network` for MTProto
    credentials and `settings.database` for the database connection. Preserve
    the original encryption pickle key if encryption was enabled.
 5. Archive the old `config.json` securely. The Go module uses `config.yaml`;
    archiving the old configuration does not migrate the database.
-6. Start the packaged bridge (26.12) with the migrated database.
+6. Remove the `package` override to start the default packaged bridge (26.12)
+   with the migrated database.
 
 Existing Telegram and Matrix messages are not erased by migration. In a
 multi-user bridge, only one user keeps the original portal for a Telegram group
