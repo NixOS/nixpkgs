@@ -1,0 +1,392 @@
+diff --git a/tests/acp/test_content.py b/tests/acp/test_content.py
+index 8a8d73a71..7fff0fe67 100644
+--- a/tests/acp/test_content.py
++++ b/tests/acp/test_content.py
+@@ -6,6 +6,7 @@ from pathlib import Path
+ from typing import Any, cast
+ from unittest.mock import AsyncMock, MagicMock
+ 
++from acp import WIRE_VALIDATION_CONTEXT
+ from acp.schema import (
+     Annotations,
+     AudioContentBlock,
+@@ -102,7 +103,9 @@ def _make_agent() -> tuple[
+         Annotations(),
+         Annotations(audience=["assistant"]),
+         Annotations(audience=["user", "assistant"]),
+-        Annotations.model_validate({"audience": ["future-role", "assistant"]}),
++        Annotations.model_validate(
++            {"audience": ["future-role", "assistant"]}, context=WIRE_VALIDATION_CONTEXT
++        ),
+     ],
+ )
+ def test_project_prompt_includes_assistant_and_unscoped_blocks(
+@@ -129,8 +132,12 @@ def test_project_prompt_includes_assistant_and_unscoped_blocks(
+     [
+         Annotations(audience=["user"]),
+         Annotations(audience=[]),
+-        Annotations.model_validate({"audience": ["future-role"]}),
+-        Annotations.model_validate({"audience": ["future-role", "user"]}),
++        Annotations.model_validate(
++            {"audience": ["future-role"]}, context=WIRE_VALIDATION_CONTEXT
++        ),
++        Annotations.model_validate(
++            {"audience": ["future-role", "user"]}, context=WIRE_VALIDATION_CONTEXT
++        ),
+     ],
+ )
+ def test_project_prompt_excludes_non_assistant_blocks(excluded: Annotations) -> None:
+diff --git a/tests/acp/test_prompt_usage.py b/tests/acp/test_prompt_usage.py
+index b3275d2dd..fd3acb519 100644
+--- a/tests/acp/test_prompt_usage.py
++++ b/tests/acp/test_prompt_usage.py
+@@ -1,11 +1,17 @@
+ from __future__ import annotations
+ 
++import asyncio
+ from collections.abc import AsyncIterator
+ from pathlib import Path
+ from typing import Any, cast
+ from unittest.mock import AsyncMock, MagicMock
+ 
+-from acp.schema import TextContentBlock, Usage
++from acp.schema import (
++    ClientCapabilities,
++    SessionUpdateTokenUsage,
++    TextContentBlock,
++    Usage,
++)
+ import pytest
+ 
+ from tests.stubs.fake_client import FakeClient
+@@ -57,17 +63,46 @@ def _agent_with_session(
+ 
+ 
+ @pytest.mark.asyncio
+-async def test_prompt_response_reports_this_turns_usage_not_session_totals() -> None:
++async def test_prompt_turn_reports_this_turns_usage_not_session_totals() -> None:
+     agent, session = _agent_with_session(
+         before=_stats(prompt=1000, completion=200, cached=400),
+         after=_stats(prompt=1300, completion=250, cached=500),
+     )
++    agent.client_capabilities = ClientCapabilities.model_validate({
++        "session": {"tokenUsage": {}}
++    })
++    client = cast(FakeClient, agent.client)
+ 
+     response = await agent.prompt(
+         session.id, [TextContentBlock(type="text", text="hello")]
+     )
+ 
+     assert response.stop_reason == "end_turn"
+-    assert response.usage == Usage(
++
++    async def reported_usage() -> Usage:
++        while True:
++            for notification in client._session_updates:
++                if isinstance(notification.update, SessionUpdateTokenUsage):
++                    return notification.update.usage
++            await asyncio.sleep(0)
++
++    assert await asyncio.wait_for(reported_usage(), timeout=5) == Usage(
+         input_tokens=300, output_tokens=50, total_tokens=350, cached_read_tokens=100
+     )
++
++
++@pytest.mark.asyncio
++async def test_prompt_turn_does_not_report_usage_without_client_capability() -> None:
++    agent, session = _agent_with_session(
++        before=_stats(prompt=1000, completion=200, cached=400),
++        after=_stats(prompt=1300, completion=250, cached=500),
++    )
++    client = cast(FakeClient, agent.client)
++
++    await agent.prompt(session.id, [TextContentBlock(type="text", text="hello")])
++
++    await asyncio.sleep(0)
++    assert not any(
++        isinstance(notification.update, SessionUpdateTokenUsage)
++        for notification in client._session_updates
++    )
+diff --git a/tests/acp/test_prompt_waits_for_session_turn.py b/tests/acp/test_prompt_waits_for_session_turn.py
+index 3902a7838..0dacf74c9 100644
+--- a/tests/acp/test_prompt_waits_for_session_turn.py
++++ b/tests/acp/test_prompt_waits_for_session_turn.py
+@@ -7,6 +7,7 @@ from pathlib import Path
+ import socket
+ from typing import Any
+ 
++from acp import PROTOCOL_VERSION
+ from acp.agent.connection import AgentSideConnection
+ import httpx
+ import pytest
+@@ -159,11 +160,32 @@ async def peer(
+     await agent.close()
+ 
+ 
+-async def _new_session(peer: _Peer, cwd: Path) -> str:
++async def _new_session(peer: _Peer, cwd: Path, *, token_usage: bool = False) -> str:
++    if token_usage:
++        await peer.call(
++            "initialize",
++            {
++                "protocolVersion": PROTOCOL_VERSION,
++                "clientCapabilities": {"session": {"tokenUsage": {}}},
++            },
++        )
+     response = await peer.call("session/new", {"cwd": str(cwd), "mcpServers": []})
+     return response["result"]["sessionId"]
+ 
+ 
++async def _last_token_usage(peer: _Peer) -> dict[str, Any]:
++    async with asyncio.timeout(10):
++        while True:
++            updates = [
++                update
++                for update in peer.updates
++                if update.get("sessionUpdate") == "token_usage"
++            ]
++            if updates:
++                return updates[-1]["usage"]
++            await asyncio.sleep(0)
++
++
+ async def _start_loop_turn(sessions: _Sessions, model: _HeldModel) -> None:
+     app_server = sessions.current
+     loop = await app_server.resources.loops.create("10m", "loop prompt")
+@@ -198,7 +220,7 @@ async def test_a_prompt_sent_during_a_loop_turn_runs_once_that_turn_ends(
+     tmp_path: Path,
+     sentry_events: list[dict[str, Any]],
+ ) -> None:
+-    session_id = await _new_session(peer, tmp_path)
++    session_id = await _new_session(peer, tmp_path, token_usage=True)
+     await _start_loop_turn(sessions, model)
+ 
+     prompt = await peer.prompt(session_id)
+@@ -207,7 +229,8 @@ async def test_a_prompt_sent_during_a_loop_turn_runs_once_that_turn_ends(
+ 
+     assert response.get("error") is None
+     assert response["result"]["stopReason"] == "end_turn"
+-    assert response["result"]["usage"]["outputTokens"] == 50
++    usage = await _last_token_usage(peer)
++    assert usage["outputTokens"] == 50
+     assert sentry_events == []
+ 
+ 
+@@ -355,7 +378,7 @@ async def test_cancelling_a_prompt_waiting_for_a_loop_turn_answers_cancelled(
+     monkeypatch: pytest.MonkeyPatch,
+     sentry_events: list[dict[str, Any]],
+ ) -> None:
+-    session_id = await _new_session(peer, tmp_path)
++    session_id = await _new_session(peer, tmp_path, token_usage=True)
+     prepared = _signal_when_prompt_prepared(sessions, monkeypatch)
+     await _start_loop_turn(sessions, model)
+     prompt = await peer.prompt(session_id)
+@@ -366,7 +389,8 @@ async def test_cancelling_a_prompt_waiting_for_a_loop_turn_answers_cancelled(
+ 
+     assert response.get("error") is None
+     assert response["result"]["stopReason"] == "cancelled"
+-    assert response["result"]["usage"]["totalTokens"] == 0
++    usage = await _last_token_usage(peer)
++    assert usage["totalTokens"] == 0
+     # The client sees the loop turn's updates while its prompt waits, so cancel stops it too.
+     async with asyncio.timeout(10):
+         while sessions.current.turn_active:
+@@ -558,7 +582,7 @@ async def test_a_prompt_waits_for_the_loop_turn_to_settle_before_it_starts(
+     monkeypatch: pytest.MonkeyPatch,
+     sentry_events: list[dict[str, Any]],
+ ) -> None:
+-    session_id = await _new_session(peer, tmp_path)
++    session_id = await _new_session(peer, tmp_path, token_usage=True)
+     prepared = _signal_when_prompt_prepared(sessions, monkeypatch)
+     await _start_loop_turn(sessions, model)
+     prompt = await peer.prompt(session_id)
+@@ -584,7 +608,8 @@ async def test_a_prompt_waits_for_the_loop_turn_to_settle_before_it_starts(
+ 
+     assert settled
+     assert response["result"]["stopReason"] == "end_turn"
+-    assert response["result"]["usage"]["outputTokens"] == 50
++    usage = await _last_token_usage(peer)
++    assert usage["outputTokens"] == 50
+     assert sentry_events == []
+ 
+ 
+diff --git a/tests/acp/test_session_set_title.py b/tests/acp/test_session_set_title.py
+index 7857b4a9c..dcb21e90e 100644
+--- a/tests/acp/test_session_set_title.py
++++ b/tests/acp/test_session_set_title.py
+@@ -286,6 +286,7 @@ async def test_set_title_renames_a_closed_session_on_the_wire(
+     assert update["params"]["update"] == {
+         "sessionUpdate": "session_info_update",
+         "title": "Closed",
++        "updatedAt": None,
+     }
+     assert reply == {"jsonrpc": "2.0", "id": 1, "result": result}
+     assert json.loads((saved_session / "meta.json").read_text())["title"] == "Closed"
+diff --git a/tests/acp/test_unsupported_methods.py b/tests/acp/test_unsupported_methods.py
+index 977fddcff..ef75f520d 100644
+--- a/tests/acp/test_unsupported_methods.py
++++ b/tests/acp/test_unsupported_methods.py
+@@ -35,6 +35,7 @@ def test_every_acp_route_has_a_vibe_handler(attr: str) -> None:
+         ("session/status", {"sessionId": "session-1"}),
+         ("session/options", {"cwd": "/tmp"}),
+         ("auth/status", {}),
++        ("quota/status", {}),
+     ],
+ )
+ async def test_unsupported_acp_requests_answer_method_not_found(
+diff --git a/tests/stubs/fake_client.py b/tests/stubs/fake_client.py
+index 56d8b48e8..1129ceb60 100644
+--- a/tests/stubs/fake_client.py
++++ b/tests/stubs/fake_client.py
+@@ -38,6 +38,7 @@ from acp.schema import (
+     SessionUpdateSessionMessage,
+     SessionUpdateSessionMessageChunk,
+     SessionUpdateSubagentUpdate,
++    SessionUpdateTokenUsage,
+     ToolCallProgress,
+     ToolCallStart,
+     ToolCallUpdate,
+@@ -74,6 +75,7 @@ class FakeClient(Client):
+         | SessionUpdateCompactionSummaryChunk
+         | SessionUpdatePromptSuggestionsUpdate
+         | SessionUpdateCursorUpdate
++        | SessionUpdateTokenUsage
+         | SessionUpdateSubagentUpdate
+         | SessionUpdateSessionMessage
+         | SessionUpdateSessionMessageChunk,
+diff --git a/vibe/acp/_unsupported_methods.py b/vibe/acp/_unsupported_methods.py
+index c1b25fd1e..128716fbf 100644
+--- a/vibe/acp/_unsupported_methods.py
++++ b/vibe/acp/_unsupported_methods.py
+@@ -9,6 +9,7 @@ from acp.schema import (
+     AuthStatusResponse,
+     DisableProviderResponse,
+     ListProvidersResponse,
++    QuotaStatusResponse,
+     SessionOptionsResponse,
+     SessionStatusResponse,
+     SetProviderResponse,
+@@ -53,6 +54,10 @@ class UnsupportedAgentMethods(AcpAgent):
+     async def auth_status(self, **kwargs: Any) -> AuthStatusResponse:
+         raise NotImplementedMethodError(AGENT_METHODS["auth_status"])
+ 
++    @override
++    async def quota_status(self, **kwargs: Any) -> QuotaStatusResponse:
++        raise NotImplementedMethodError(AGENT_METHODS["quota_status"])
++
+     @override
+     async def list_providers(self, **kwargs: Any) -> ListProvidersResponse:
+         raise NotImplementedMethodError(AGENT_METHODS["providers_list"])
+diff --git a/vibe/acp/agent.py b/vibe/acp/agent.py
+index 0e2abe754..a4be600b7 100644
+--- a/vibe/acp/agent.py
++++ b/vibe/acp/agent.py
+@@ -79,6 +79,7 @@ from acp.schema import (
+     SessionModeState,
+     SessionResumeCapabilities,
+     SessionTitleCapabilities,
++    SessionUpdateTokenUsage,
+     SetSessionConfigOptionResponse,
+     SetSessionTitleResponse,
+     SseMcpServer,
+@@ -1354,6 +1355,14 @@ class VibeAcpAgent(UnsupportedAgentMethods):
+         capabilities = self.client_capabilities
+         return capabilities is not None and capabilities.plan is not None
+ 
++    def _takes_token_usage(self) -> bool:
++        capabilities = self.client_capabilities
++        return bool(
++            capabilities
++            and capabilities.session
++            and capabilities.session.token_usage is not None
++        )
++
+     def _supports_user_input(self) -> bool:
+         capabilities = self.client_capabilities
+         return bool(
+@@ -1664,15 +1673,11 @@ class VibeAcpAgent(UnsupportedAgentMethods):
+             self._send_usage_update(session)
+             # Turn-level cancel: the client still waits for the prompt request
+             # to settle, so the "cancelled" response must be delivered.
+-            return PromptResponse(
+-                stop_reason="cancelled", usage=self._usage(session, usage_at_start)
+-            )
++            return self._prompt_response(session, "cancelled", usage_at_start)
+         except AppServerTurnError as exc:
+             if exc.error.code == TurnErrorCode.RESPONSE_TOO_LONG:
+                 self._send_usage_update(session)
+-                return PromptResponse(
+-                    stop_reason="max_tokens", usage=self._usage(session, usage_at_start)
+-                )
++                return self._prompt_response(session, "max_tokens", usage_at_start)
+             reply = await _turn_error_reply(session, exc)
+             if isinstance(reply, UnauthenticatedError):
+                 session.last_unauthenticated = (reply.provider, model_alias)
+@@ -1701,11 +1706,10 @@ class VibeAcpAgent(UnsupportedAgentMethods):
+             session.end_prompt()
+         self._send_usage_update(session)
+         if not started:
+-            return PromptResponse(
+-                stop_reason="cancelled",
+-                usage=self._usage(
+-                    session, session.app_server.resources.runtime.stats.token_usage
+-                ),
++            return self._prompt_response(
++                session,
++                "cancelled",
++                session.app_server.resources.runtime.stats.token_usage,
+             )
+         turn = next(reversed(session.app_server.state.turns or []), None)
+         stop_reason = _early_stop_reason(turn)
+@@ -1719,13 +1723,12 @@ class VibeAcpAgent(UnsupportedAgentMethods):
+                 rejection_generation=rejection_generation,
+             )
+         if stop_reason is not None:
+-            return PromptResponse(
+-                stop_reason=stop_reason, usage=self._usage(session, usage_at_start)
+-            )
++            return self._prompt_response(session, stop_reason, usage_at_start)
+         show_feedback = await self._ask_for_feedback(session)
+-        return PromptResponse(
+-            stop_reason="end_turn",
+-            usage=self._usage(session, usage_at_start),
++        return self._prompt_response(
++            session,
++            "end_turn",
++            usage_at_start,
+             field_meta={"show_feedback_prompt": True} if show_feedback else None,
+         )
+ 
+@@ -2900,6 +2903,31 @@ class VibeAcpAgent(UnsupportedAgentMethods):
+             cached_read_tokens=cached or None,
+         )
+ 
++    def _send_token_usage_update(
++        self, session: AcpSession, at_start: TokenUsage
++    ) -> None:
++        if not self._takes_token_usage():
++            return
++        session.spawn(
++            self.client.session_update(
++                session_id=session.id,
++                update=SessionUpdateTokenUsage(
++                    session_update="token_usage", usage=self._usage(session, at_start)
++                ),
++            )
++        )
++
++    def _prompt_response(
++        self,
++        session: AcpSession,
++        stop_reason: StopReason,
++        at_start: TokenUsage,
++        *,
++        field_meta: dict[str, Any] | None = None,
++    ) -> PromptResponse:
++        self._send_token_usage_update(session, at_start)
++        return PromptResponse(stop_reason=stop_reason, field_meta=field_meta)
++
+     def _send_usage_update(self, session: AcpSession) -> None:
+         session.last_update_at = time.monotonic()
+ 

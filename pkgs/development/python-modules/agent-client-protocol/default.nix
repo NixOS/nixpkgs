@@ -25,27 +25,45 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "agent-client-protocol";
-  version = "1.0.0";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "agentclientprotocol";
     repo = "python-sdk";
     tag = finalAttrs.version;
-    hash = "sha256-p7Q796nFjuutBb6/cfJ799vTJU2LSbDq/8CNdbnFX9E=";
+    hash = "sha256-WjLtdoX/VoYOV8owDrM3xaHnEHeXXPVJ+LFSiWzIRHQ=";
   };
 
   build-system = [
     pdm-backend
   ];
 
-  # pyproject.toml still says 0.12.1
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail \
-        'version = "0.12.1"' \
-        'version = "${finalAttrs.version}"'
-  '';
+  postPatch =
+    # pyproject.toml still says 0.12.1
+    ''
+      substituteInPlace pyproject.toml \
+        --replace-fail \
+          'version = "0.12.1"' \
+          'version = "${finalAttrs.version}"'
+    ''
+    # Keep the Nix dependencies available to subprocesses as well as the source tree
+    + ''
+      substituteInPlace tests/test_reentrant_shutdown.py \
+        --replace-fail \
+          '"PYTHONPATH": str(Path(__file__).resolve().parents[1] / "src")' \
+          '"PYTHONPATH": os.pathsep.join([str(Path(__file__).resolve().parents[1] / "src"), os.environ.get("PYTHONPATH", "")])'
+    ''
+    # spawn_stdio_transport trims the environment, dropping Nix's PYTHONPATH
+    + ''
+      substituteInPlace tests/real_user/test_stdio_shutdown.py \
+        --replace-fail \
+          'import json' \
+          $'import json\nimport os' \
+        --replace-fail \
+          '        str(blocking),' \
+          $'        str(blocking),\n        env={"PYTHONPATH": os.environ.get("PYTHONPATH", "")},'
+    '';
 
   dependencies = [
     pydantic
