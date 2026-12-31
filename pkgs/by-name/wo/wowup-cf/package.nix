@@ -35,7 +35,10 @@ appimageTools.wrapType2 {
     downloadPage = "https://github.com/WowUp/WowUp.CF/releases";
     license = lib.licenses.unfree;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    maintainers = with lib.maintainers; [ pbek ];
+    maintainers = with lib.maintainers; [
+      pbek
+      Plarpoon
+    ];
     platforms = [ "x86_64-linux" ];
   };
 }
