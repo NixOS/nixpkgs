@@ -13,14 +13,14 @@
 }:
 python3Packages.buildPythonApplication rec {
   pname = "mopidy-argos";
-  version = "1.19.5";
+  version = "1.19.7";
   pyproject = false; # Built with meson
 
   src = fetchFromGitHub {
     owner = "orontee";
     repo = "argos";
     tag = "v${version}";
-    hash = "sha256-ijBAC1iobb64NPbvg/b1NIp/rXZpTemE0ewLVs4DFvM=";
+    hash = "sha256-2pPvwuNpzrclJroQT3y2TqFa0GvzvvNXkWeuHvyOV+g=";
   };
   postPatch = ''
     patchShebangs build-aux/meson/postinstall.py
