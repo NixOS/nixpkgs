@@ -12,11 +12,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "guile-goblins";
-  version = "0.18.0";
+  version = "0.19.0";
 
   src = fetchurl {
     url = "https://spritely.institute/files/releases/guile-goblins/guile-goblins-${finalAttrs.version}.tar.gz";
-    hash = "sha256-KrgWQOV9PpfoSi0KcxDrZdzxR1AD9PODpSfhylEART4=";
+    hash = "sha256-t4hn+1SYJNDWlnkeCaBrsjRc/FEelJzwNa4F9pewty8=";
   };
 
   strictDeps = true;
