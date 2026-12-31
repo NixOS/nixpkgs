@@ -59,7 +59,14 @@ in
     with subtest("worker registers its pool against the local api"):
         machine.wait_for_unit("prefect-worker-default.service")
         machine.wait_until_succeeds(
-            "curl -sSf http://127.0.0.1:${toString mainPort}/api/work_pools/default",
+            "curl -sSfo /dev/null http://127.0.0.1:${toString mainPort}/api/work_pools/default 2>/dev/null",
+            timeout=dt.timedelta(seconds=180),
+        )
+        # The worker created the pool; assert it also checked in as a worker.
+        machine.wait_until_succeeds(
+            "curl -sSf -X POST -H 'Content-Type: application/json' -d '{}' "
+            "http://127.0.0.1:${toString mainPort}/api/work_pools/default/workers/filter "
+            "2>/dev/null | grep -q '\"name\"'",
             timeout=dt.timedelta(seconds=60),
         )
 

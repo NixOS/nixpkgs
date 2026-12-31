@@ -15,14 +15,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mister-companion";
-  version = "8.13.0";
+  version = "9.0.0";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "Anime0t4ku";
     repo = "mister-companion";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-U9SMEyKWtJ7Q4CNb5d4taMapSiUkvQN3Fe+EOXmutW4=";
+    hash = "sha256-TurTTqao8zX/MnAUr5+3Tn9f8S7nEk02jhyYTCDagbI=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/mister-companion";
@@ -81,6 +81,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   dependencies = with python3Packages; [
     certifi
     cryptography
+    jsonschema
     paramiko
     pillow
     psutil

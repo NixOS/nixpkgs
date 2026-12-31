@@ -70,8 +70,14 @@ buildNpmPackage {
 
     npm run postinstall
 
-    npm_config_build_from_source=true npm_config_nodedir=${nodejs} \
-      npm rebuild node-pty --workspace @getpaseo/server
+    # Bypass npm's install-script policy and prevent fallback to a bundled binary.
+    (
+      nodePty=$(node -p 'require("node:path").dirname(require.resolve("node-pty/package.json", { paths: ["./packages/server"] }))')
+      cd "$nodePty"
+      rm -rf prebuilds
+      node "$npm_config_node_gyp" rebuild
+      node scripts/post-install.js
+    )
 
     npm run build:server
     npm run build --workspace @getpaseo/expo-two-way-audio

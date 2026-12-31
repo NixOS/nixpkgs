@@ -15,6 +15,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "coal";
   version = "3.0.4";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "coal-library";
     repo = "coal";
@@ -22,7 +25,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-lCTybqJPP7CuqdACjzuiR/kufu6fJxKhpa71/Z3oWXA=";
   };
 
-  strictDeps = true;
+  patches = [
+    # Fix an out-of-bounds read in OcTree::tobytes() that crashes on Darwin.
+    # https://github.com/coal-library/coal/issues/835
+    ./fix-octree-tobytes.patch
+  ];
 
   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs;
 
