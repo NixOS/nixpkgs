@@ -14,7 +14,7 @@ buildNpmPackage {
     echo '{"name": "@ironcalc/wasm", "version": "${ironcalc.version}"}' > ../../bindings/wasm/pkg/package.json
   '';
 
-  npmDepsHash = "sha256-PEBcOScgBxcskT+vrjM8/MMhGAofYbTR2vN6gQLWRh4=";
+  npmDepsHash = "sha256-5mmIdqR2nGhjKO4Omx9HdKSUSzg4PmUl4Bv1ay+nLyw=";
 
   preConfigure = ''
     cp -rv ${ironcalc.wasm}/. ../../bindings/wasm/pkg/

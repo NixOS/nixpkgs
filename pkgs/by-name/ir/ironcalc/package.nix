@@ -19,16 +19,16 @@
 }:
 
 let
-  version = "0.9.1";
+  version = "0.10.0";
 
   src = fetchFromGitHub {
     owner = "ironcalc";
     repo = "ironcalc";
     tag = "v${version}";
-    hash = "sha256-uC1ovWBYXwWxaBh85hDSuKPfrx7Kr5gqvbgnc3hwfWA=";
+    hash = "sha256-zpSuiZ7GpcVT7fEHZhypXn8wPBUHnY/Ej4u8vYQpoos=";
   };
 
-  cargoHash = "sha256-eeyKsKFb4XyCHph3cT4mTj2d3ymM83N8QHRZYFBnjrk=";
+  cargoHash = "sha256-flbFywLgh+zI6oJytNJaUvR8HFvIIrTkKVovOsUJyaI=";
 
   meta = {
     description = "Open source selfhosted spreadsheet engine";
@@ -49,7 +49,7 @@ let
     buildAndTestSubdir = "webapp/app.ironcalc.com/server";
     cargoRoot = "webapp/app.ironcalc.com/server";
 
-    cargoHash = "sha256-bd1EGOzxpNNdms1F7mEXnC9avn85aVGa3Rcxy+U7+GY=";
+    cargoHash = "sha256-vP76q4LFpM2DJZw8q4V1JjlO45dVTf+StDePemOkaK0=";
 
     strictDeps = true;
     __structuredAttrs = true;

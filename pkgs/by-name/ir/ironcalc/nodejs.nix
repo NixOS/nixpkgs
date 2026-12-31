@@ -26,7 +26,7 @@ stdenv.mkDerivation {
   pnpmDeps = fetchPnpmDeps {
     inherit (ironcalc) src;
     pname = "ironcalc-nodejs";
-    hash = "sha256-qs+oGYjuCzLttjEQmWD4SLdSbWy+G7MCGSWre0m43oA=";
+    hash = "sha256-3RGBJtQJbqwtOvpVF3fWhp9BkWJDIl6B3qer9WIeFCo=";
     fetcherVersion = 5;
     preInstall = ''
       cd bindings/nodejs
