@@ -19,6 +19,7 @@
   toml,
 
   # test
+  atom-tools,
   writableTmpDirAsHomeHook,
   pytestCheckHook,
   pytest-cov-stub,
@@ -57,19 +58,10 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "analysis_lib" ];
 
   nativeCheckInputs = [
+    atom-tools
     writableTmpDirAsHomeHook
     pytestCheckHook
     pytest-cov-stub
-  ];
-
-  disabledTests = [
-    # Requires unpackaged atom-tools
-    "test_golem_package_join_names_the_package_and_the_grain"
-    "test_golem_package_on_a_flow_that_reaches_an_endpoint_answers_likely"
-    "test_golem_package_without_flows_answers_unknown_not_unreachable"
-    "test_golem_weakness_finding_reads_the_join_answer"
-    "test_rusi_function_join_states_the_grain"
-    "test_rusi_material_in_no_endpoint_closure_answers_unknown_with_callers"
   ];
 
   meta = {
