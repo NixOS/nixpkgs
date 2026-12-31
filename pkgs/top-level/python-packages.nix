@@ -1577,6 +1577,8 @@ self: super: with self; {
 
   atom = callPackage ../development/python-modules/atom { };
 
+  atom-tools = callPackage ../development/python-modules/atom-tools { };
+
   atomiclong = callPackage ../development/python-modules/atomiclong { };
 
   atomicwrites = callPackage ../development/python-modules/atomicwrites { };
