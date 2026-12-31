@@ -25,7 +25,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tether";
-  version = "0.3.10";
+  version = "0.3.12";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "zackb";
     repo = "tether";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/pqIH/6jTvZp5d+7uGzPGmVKDlpxgR9t7Lh6P40v5WI=";
+    hash = "sha256-D1gmOfVS0NDNDn0G/aAVfqdzXHSEeh1dzhtwSMgLbE0=";
   };
 
   postPatch = ''
