@@ -37,14 +37,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-core";
-  version = "1.8.1";
+  version = "1.9.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain";
     tag = "langchain-core==${finalAttrs.version}";
-    hash = "sha256-Ke+HhhwZTsP3aUYnl3QMoO4GLrKWyL1vvo0SLDaX9IM=";
+    hash = "sha256-X1iw6Y/Xjxi9Ln65uAWdiPd8UXnL4rP5k/1Z9WsyFqM=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/core";

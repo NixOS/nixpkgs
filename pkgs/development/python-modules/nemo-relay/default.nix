@@ -122,6 +122,11 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ finalAttrs.passthru.optional-dependencies.langchain;
 
+  disabledTests = [
+    # Incompatible output from langchain 1.9+
+    "test_on_chain_end_prepares_command_outputs"
+  ];
+
   disabledTestPaths = [
     # wants to call uv
     "python/tests/plugin/test_package_build.py::test_sdist_rebuilds_worker_bindings_without_checked_in_codegen"
