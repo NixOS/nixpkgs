@@ -32,11 +32,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "publii";
-  version = "0.48.2";
+  version = "0.48.4";
 
   src = fetchurl {
     url = "https://getpublii.com/download/Publii-${finalAttrs.version}.deb";
-    hash = "sha256-WRC6arcO8cipJzRMWiHjdXDERS/HggWcjhDNsP8PJT8=";
+    hash = "sha256-fehTGaZXPeSZmlxOpdocCJ1Fks38ZoAtQcNlfWOmEMk=";
   };
 
   dontConfigure = true;
@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
     mv usr/share $out
 
     # Launch through the wrapper on PATH instead of the original /opt path.
-    substituteInPlace $out/share/applications/Publii.desktop \
+    substituteInPlace $out/share/applications/publii.desktop \
       --replace-fail 'Exec=/opt/Publii/Publii' 'Exec=Publii'
 
     # The prebuilt Electron app lives in /opt/Publii in the .deb; keep that
@@ -132,7 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://getpublii.com";
     changelog = "https://github.com/getpublii/publii/releases";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [ amz-x ];
+    maintainers = [ lib.maintainers.amz-x ];
     platforms = [ "x86_64-linux" ];
     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
