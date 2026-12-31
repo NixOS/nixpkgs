@@ -159,13 +159,13 @@ in
 
   linuxHeaders =
     let
-      version = "7.3";
+      version = "7.4";
     in
     makeLinuxHeaders {
       inherit version;
       src = fetchurl {
         url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
-        hash = "sha256-hzY8JPEOBjIes2J2VSEJTpRHH2v/i84taz5A858ASVM=";
+        hash = "sha256-WeSkSScQEgwru7QwiiMBN9QOXDrd/aZW70QxU/AsXbY=";
       };
       patches = [
         ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
