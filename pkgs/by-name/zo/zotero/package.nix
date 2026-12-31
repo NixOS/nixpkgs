@@ -41,13 +41,6 @@ let
     hash = "sha256-PmEuUsRkNMR53HOx6sdniSvZ3PKOYLT1BI2fmQQaqYs=";
   };
 
-  oneCrl = fetchurl {
-    # https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0 is probably mutable
-    url = "https://web.archive.org/web/20261222103533/https://firefox.settings.services.mozilla.com/v1/buckets/security-state/collections/onecrl/changeset?_expected=0";
-    name = "firefox-onecrl";
-    hash = "sha256-EBV2EqLrW5UtPkgitQnJU+0RGaIFMlENItwX9L3oCp8=";
-  };
-
   pname = "zotero";
   version = "11.0.0";
 
@@ -256,8 +249,9 @@ buildNpmPackage (finalAttrs: {
 
     patchShebangs --build app/ test/
 
-    substituteInPlace app/scripts/fetch_onecrl \
-      --replace-fail 'curl -sSf --retry 3 "$URL" -o "$tmp_file"' 'cp "${oneCrl}" "$tmp_file"'
+    # The published certificate revocation list is mutable, so just rely on the bundled Firefox one
+    substituteInPlace app/build.sh \
+       --replace-fail '"$CALLDIR/scripts/fetch_onecrl" defaults/settings/security-state/onecrl.json' ':'
 
     # The published plugin blocklist is mutable, so keep the one bundled in the source
     substituteInPlace app/build.sh \
