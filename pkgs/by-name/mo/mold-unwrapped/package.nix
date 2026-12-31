@@ -20,17 +20,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mold-unwrapped";
-  version = "3.0.0";
+  version = "3.1.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "rui314";
     repo = "mold";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XigEJb7wv46XuzT9s83pllLxCqN0Va3ZN7P/Ch9qXsY=";
+    hash = "sha256-t4XqrvX90e0/Axj/LZPpNIEVUl8sBUHk1HnZkzUMOSQ=";
   };
 
-  cargoHash = "sha256-DgCFmTz+qulwXu1Oax8gBnc/6HIT6TlY8+xzBRGFvu0=";
+  cargoHash = "sha256-YtWYaBy1HgkSVxwc/OTlhZI4WKwp9oA9BnemXka8C2Y=";
 
   strictDeps = true;
 
@@ -47,11 +47,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     ln -s $out/bin/{,ld.}mold
-
-    ${lib.optionalString stdenv.hostPlatform.isLinux ''
-      mkdir -p $out/lib/mold
-      mv $out/lib/mold-wrapper.so $out/lib/mold
-    ''}
 
     installManPage docs/mold.1
     ln -s $out/share/man/man1/{,ld.}mold.1.gz
