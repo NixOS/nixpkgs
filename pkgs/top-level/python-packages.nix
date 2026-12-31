@@ -6575,6 +6575,8 @@ self: super: with self; {
 
   floret = callPackage ../development/python-modules/floret { };
 
+  flot = callPackage ../development/python-modules/flot { };
+
   flow-it-api = callPackage ../development/python-modules/flow-it-api { };
 
   flow-record = callPackage ../development/python-modules/flow-record { };
