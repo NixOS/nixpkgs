@@ -15,14 +15,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mistral-vibe";
-  version = "3.2.9";
+  version = "3.2.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mistralai";
     repo = "mistral-vibe";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Jr0jh87Kdso+/gOH7TAIJZElKSw5OrUPnJ7IzuLpKIM=";
+    hash = "sha256-LywRbrxjLfwGMMlkB4DF3PfGydkE70CRMIvLgx7l6JA=";
   };
 
   patches = [
@@ -31,6 +31,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
     # OTLP exporters before 1.45 have no `_transport` parameter
     ./support-legacy-otlp-exporter.patch
+
+    # ACP 1.2: token usage notifications, explicit nulls, and quota/status
+    ./support-acp-1.2.patch
   ];
 
   postPatch =
@@ -54,7 +57,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
-    hash = "sha256-4IjDxmUgBApVgNxYFnYmlKGPWcBqYkn60rkzIH+NWi0=";
+    hash = "sha256-PTvVfzxqYphQGE1dR0BhM/D0MvM3oSL1u5s+Q1fxmAE=";
   };
 
   nativeBuildInputs = [
@@ -257,8 +260,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "tests/e2e/test_cli_tui_target_bash_interrupt.py"
     "tests/e2e/test_cli_tui_tool_approval.py"
 
-    # ACP tests require network access
+    # Network-dependent tests
     "tests/acp/test_acp_entrypoint_smoke.py"
+    "tests/e2e/test_programmatic_resume_released_session.py"
 
     # The installer is run with a PATH restricted to /usr/bin:/bin, where the
     # sandbox provides no `bash`
