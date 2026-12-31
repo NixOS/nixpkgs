@@ -2,8 +2,10 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+
   # build-system
   setuptools,
+
   # dependencies
   catkin-pkg,
   colcon,
@@ -11,6 +13,7 @@
   colcon-pkg-config,
   colcon-python-setup-py,
   colcon-recursive-crawl,
+
   # tests
   pytestCheckHook,
   pytest-cov-stub,
