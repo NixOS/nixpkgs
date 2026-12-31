@@ -14,10 +14,11 @@
   gnused,
   file,
   buildEnv,
+  coreboot-toolchain,
 }:
 
 let
-  version = "26.12";
+  version = coreboot-toolchain.i386.version;
 
   commonMeta = {
     description = "Various coreboot-related tools";
@@ -43,12 +44,7 @@ let
       finalAttrs:
       {
         inherit pname version;
-
-        src = fetchgit {
-          url = "https://review.coreboot.org/coreboot";
-          rev = finalAttrs.version;
-          hash = "sha256-cLQ22CXeKZctqTHtyQpSEhhf9GJE+i5snsvXZQ4y0ys=";
-        };
+        inherit (coreboot-toolchain.i386) src;
 
         enableParallelBuilding = true;
 
