@@ -1,26 +1,30 @@
 {
   lib,
+  aiomqtt,
   buildPythonPackage,
   fetchFromGitHub,
   poetry-core,
   requests,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "justnimbus";
-  version = "0.7.4";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kvanzuijlen";
     repo = "justnimbus";
-    tag = version;
-    hash = "sha256-FsuvpmMWBYI1LheO3NFfCeaW4m3YQ41Tc81TP3gdNqo=";
+    tag = finalAttrs.version;
+    hash = "sha256-mCoHX3m5fNlsSzARHh5AI5m9h1t7HUjkOpdMVQ/hh7g=";
   };
 
-  nativeBuildInputs = [ poetry-core ];
+  build-system = [ poetry-core ];
 
-  propagatedBuildInputs = [ requests ];
+  dependencies = [
+    aiomqtt
+    requests
+  ];
 
   # Module has no tests
   doCheck = false;
@@ -30,8 +34,8 @@ buildPythonPackage rec {
   meta = {
     description = "Library for the JustNimbus API";
     homepage = "https://github.com/kvanzuijlen/justnimbus";
-    changelog = "https://github.com/kvanzuijlen/justnimbus/releases/tag/${version}";
+    changelog = "https://github.com/kvanzuijlen/justnimbus/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})
