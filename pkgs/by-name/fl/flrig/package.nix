@@ -9,12 +9,12 @@
 }:
 
 stdenv.mkDerivation rec {
-  version = "2.0.12";
+  version = "2.1.00";
   pname = "flrig";
 
   src = fetchurl {
     url = "mirror://sourceforge/fldigi/flrig-${version}.tar.gz";
-    hash = "sha256-wW3AB7aOe+Xas2M4EIXQvFyIQpBhFuzZ4W7nXJ1azL8=";
+    hash = "sha256-NCh1iNHL/wgVE6wdVKkRiYpr/eOlyjvYgfgGdwTxShI=";
   };
 
   buildInputs = [
