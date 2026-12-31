@@ -19957,12 +19957,6 @@
     githubId = 55756477;
     name = "Míma Hlaváček";
   };
-  mimame = {
-    email = "miguel.madrid.mencia@gmail.com";
-    github = "mimame";
-    githubId = 3269878;
-    name = "Miguel Madrid Mencía";
-  };
   mimvoid = {
     github = "mimvoid";
     githubId = 153698678;

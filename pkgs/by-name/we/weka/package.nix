@@ -100,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "weka";
     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
     license = lib.licenses.gpl2Plus;
-    maintainers = [ lib.maintainers.mimame ];
+    maintainers = [ ];
     platforms = lib.platforms.unix;
   };
 })

@@ -60,7 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/samtools/samtools/releases/tag/${finalAttrs.version}";
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [
-      mimame
       unode
     ];
   };

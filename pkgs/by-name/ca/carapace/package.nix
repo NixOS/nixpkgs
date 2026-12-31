@@ -43,7 +43,7 @@ buildGoModule (finalAttrs: {
     description = "Multi-shell multi-command argument completer";
     homepage = "https://carapace.sh/";
     changelog = "https://github.com/carapace-sh/carapace-bin/releases/tag/v${finalAttrs.version}";
-    maintainers = with lib.maintainers; [ mimame ];
+    maintainers = [ ];
     license = lib.licenses.mit;
     mainProgram = "carapace";
   };

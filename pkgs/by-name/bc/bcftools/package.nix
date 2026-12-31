@@ -67,6 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.htslib.org/";
     changelog = "https://github.com/samtools/bcftools/releases/tag/${finalAttrs.src.tag}";
     platforms = lib.platforms.unix;
-    maintainers = [ lib.maintainers.mimame ];
+    maintainers = [ ];
   };
 })
