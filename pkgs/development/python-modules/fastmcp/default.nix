@@ -156,6 +156,11 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
     # floating point error
     "test_index_retrieval[float32-quantization1-1-metric0-3]"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # Remove when upstream releases the fix for:
+    # https://github.com/PrefectHQ/fastmcp/issues/8154
+    "test_rejects_unlisted_host_or_origin_for_open_session"
   ];
 
   disabledTestPaths = [
