@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "alerta-server";
-  version = "9.1.0";
+  version = "9.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "alerta";
     repo = "alerta";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w+DSMWrutn/8WOwIYtxFrIZ7VN5/w6jPPYhKMr+/rb4=";
+    hash = "sha256-KQQZ9ryILV4OYjVZg7c4vMEdRxYen/csIAVFN94q1rw=";
   };
 
   build-system = [ python3.pkgs.setuptools_80 ];
