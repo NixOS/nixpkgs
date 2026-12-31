@@ -50,6 +50,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     mainProgram = "ao3downloader";
     homepage = "https://nianeyna.github.io/ao3downloader/";
     license = lib.licenses.gpl3;
-    maintainers = [ lib.maintainers.samasaur ];
+    maintainers = with lib.maintainers; [
+      samasaur
+      sempiternal-aurora
+    ];
   };
 })
