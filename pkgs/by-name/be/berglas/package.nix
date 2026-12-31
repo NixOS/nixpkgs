@@ -64,6 +64,7 @@ buildGoModule (finalAttrs: {
     description = "Tool for managing secrets on Google Cloud";
     homepage = "https://github.com/GoogleCloudPlatform/berglas";
     license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "berglas";
   };
 })
