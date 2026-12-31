@@ -6,13 +6,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "nakama";
-  version = "3.42.0";
+  version = "3.43.1";
 
   src = fetchFromGitHub {
     owner = "heroiclabs";
     repo = "nakama";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hV0o+qv2HEgARpr8Xhc46B0hQLroq3A3PZcoyDysZdY=";
+    hash = "sha256-zSOL3Ao15jG0zYTKwVQevFYhoJOWnm0BEZY1bhbn4pw=";
   };
 
   vendorHash = null;

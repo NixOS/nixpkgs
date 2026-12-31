@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   cryptography,
-  fetchPypi,
+  fetchFromGitHub,
   hatchling,
   idna,
   pyopenssl,
@@ -10,14 +10,16 @@
   service-identity,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "trustme";
-  version = "1.2.1";
+  version = "1.3.0";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-ZSi6K7x/LbQfM4JcjdE+Pj650zS6D5CXE8jDE59K5H8=";
+  src = fetchFromGitHub {
+    owner = "python-trio";
+    repo = "trustme";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-frHFg6/gAzopJNKOkdF8K13YQnt9cK8oqmFsov90GQM=";
   };
 
   build-system = [ hatchling ];
@@ -46,5 +48,7 @@ buildPythonPackage rec {
       mit
       asl20
     ];
+    mainProgram = "trustme";
+    maintainers = [ lib.maintainers.dotlambda ];
   };
-}
+})

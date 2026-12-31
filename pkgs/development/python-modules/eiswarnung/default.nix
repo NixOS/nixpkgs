@@ -4,52 +4,54 @@
   aresponses,
   buildPythonPackage,
   fetchFromGitHub,
-  poetry-core,
+  uv-build,
   pyprojectVersionPatchHook,
-  pytest-asyncio,
+  pytest-asyncio_0,
   pytest-cov-stub,
-  pytestCheckHook,
-  pytz,
+  pytest9_1CheckHook,
+  syrupy,
+  tzdata,
   yarl,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "eiswarnung";
-  version = "2.0.0";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "klaasnicolaas";
     repo = "python-eiswarnung";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/61qrRfD7/gaEcvFot34HYXOVLWwTDi/fvcgHDTv9u0=";
+    hash = "sha256-sdUVt3CF7XAkdvcgv0I4m4Ug1E6PT0zNUssCDHsodfQ=";
   };
 
   __darwinAllowLocalNetworking = true;
 
-  pythonRelaxDeps = [ "pytz" ];
+  pythonRelaxBuildSystem = true;
 
-  build-system = [ poetry-core ];
+  build-system = [ uv-build ];
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
 
   dependencies = [
     aiohttp
-    pytz
+    tzdata
     yarl
   ];
 
   nativeCheckInputs = [
     aresponses
-    pytest-asyncio
+    pytest-asyncio_0
     pytest-cov-stub
-    pytestCheckHook
+    pytest9_1CheckHook
+    syrupy
   ];
 
   pythonImportsCheck = [ "eiswarnung" ];
 
   meta = {
-    description = "Module for getting Eiswarning API forecasts";
+    description = "Module for getting Eiswarnung API forecasts";
     homepage = "https://github.com/klaasnicolaas/python-eiswarnung";
     changelog = "https://github.com/klaasnicolaas/python-eiswarnung/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;

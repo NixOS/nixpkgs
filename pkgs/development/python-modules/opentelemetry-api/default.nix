@@ -2,9 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  deprecated,
   hatchling,
-  importlib-metadata,
   typing-extensions,
   opentelemetry-test-utils,
   pytestCheckHook,
@@ -30,12 +28,8 @@ let
     build-system = [ hatchling ];
 
     dependencies = [
-      deprecated
-      importlib-metadata
       typing-extensions
     ];
-
-    pythonRelaxDeps = [ "importlib-metadata" ];
 
     nativeCheckInputs = [
       opentelemetry-test-utils

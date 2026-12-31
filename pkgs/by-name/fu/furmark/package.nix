@@ -19,15 +19,15 @@ let
   description = "OpenGL and Vulkan Benchmark and Stress Test";
 
   versions = {
-    "x86_64-linux" = "2.11.0.4";
+    "x86_64-linux" = "2.12.0";
     "aarch64-linux" = "2.11.0.4";
     "i686-linux" = "2.0.16";
   };
 
   sources = {
     "x86_64-linux" = {
-      url = "https://gpumagick.com/downloads/files/2026/fm2/FurMark_2.11.0.4_linux64.7z";
-      hash = "sha256-Jl5uOwblyxMR8/HuuULTR9JhyAmsv02cW4To7UcKHKw=";
+      url = "https://gpumagick.com/downloads/files/2026/fm2/FurMark_2.12.0_linux64.7z";
+      hash = "sha256-+e8bWEHsYVfmjJarUXNf2Xdh+t1CSvwPZh+4JmPzs8g=";
     };
     "aarch64-linux" = {
       url = "https://gpumagick.com/downloads/files/2026/fm2/FurMark_2.11.0.4_arm64.7z";

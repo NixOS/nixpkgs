@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "elkm1-lib";
-  version = "2.2.17";
+  version = "2.2.18";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "gwww";
     repo = "elkm1";
     tag = finalAttrs.version;
-    hash = "sha256-bVJtQNlNZXEo6Ey5AxYWod3B8DXNyz/uOFiUuSCaOMw=";
+    hash = "sha256-wbLbGwB/zcqwpPghS4/Rrxxh4ySIpksD9FhW1yzQuRc=";
   };
 
   build-system = [ hatchling ];

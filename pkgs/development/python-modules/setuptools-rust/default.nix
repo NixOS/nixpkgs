@@ -2,7 +2,7 @@
   lib,
   stdenv,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
   maturin,
   rustPlatform,
   rustc,
@@ -17,13 +17,14 @@
 }:
 buildPythonPackage rec {
   pname = "setuptools-rust";
-  version = "1.13.0";
+  version = "1.14.0";
   pyproject = true;
 
-  src = fetchPypi {
-    pname = "setuptools_rust";
-    inherit version;
-    hash = "sha256-8q/PS67uaJkQzknPqKrU4IzOcvQXRJvMMokbhmT9xyY=";
+  src = fetchFromGitHub {
+    owner = "PyO3";
+    repo = "setuptools-rust";
+    tag = "v${version}";
+    hash = "sha256-GpWVdxnZZyNz7RXNylAQgev9VLu5W7BmuuiPmWwQmcA=";
   };
 
   build-system = [

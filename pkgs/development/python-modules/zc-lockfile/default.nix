@@ -9,20 +9,17 @@
 
 buildPythonPackage rec {
   pname = "zc-lockfile";
-  version = "4.0";
+  version = "4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zopefoundation";
     repo = "zc.lockfile";
     tag = version;
-    hash = "sha256-74FE2KEf4RpE8Kum1zW3M7f5/pZujaZFGo6TJjqfMyw=";
+    hash = "sha256-cENCPzkqUvKoERBqlUXKuKcww8Z50B82miaJScKlyNg=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "setuptools ==" "setuptools >="
-  '';
+  pythonRelaxBuildSystem = [ "setuptools" ];
 
   build-system = [ setuptools ];
 

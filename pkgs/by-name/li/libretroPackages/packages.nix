@@ -148,6 +148,8 @@ lib.makeScope newScope (self: {
 
   mesen-s = self.callPackage ./cores/mesen-s.nix { };
 
+  mesen2 = self.callPackage ./cores/mesen2.nix { };
+
   meteor = self.callPackage ./cores/meteor.nix { };
 
   mgba = self.callPackage ./cores/mgba.nix { };
@@ -208,6 +210,8 @@ lib.makeScope newScope (self: {
   quasi88 = self.callPackage ./cores/quasi88.nix { };
 
   quicknes = self.callPackage ./cores/quicknes.nix { };
+
+  retro8 = self.callPackage ./cores/retro8.nix { };
 
   same_cdi = self.callPackage ./cores/same_cdi.nix { }; # the name is not a typo
 
