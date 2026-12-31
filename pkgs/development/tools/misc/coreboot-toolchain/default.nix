@@ -21,11 +21,11 @@ let
 
       stdenvNoCC.mkDerivation (finalAttrs: {
         pname = "coreboot-toolchain-${arch}";
-        version = "26.09";
+        version = "26.12";
 
         src = fetchzip {
           url = "https://coreboot.org/releases/coreboot-${finalAttrs.version}.tar.xz";
-          hash = "sha256-QnX9Ur0J9vxQQ3BdQDcqqEO3+5gyLgfCaGnWki6JXLM=";
+          hash = "sha256-6NrxCvWyigiYge5K/N1ZKNfYxZAuc5IW1NekwSm5898=";
         };
 
         archives = ./stable.nix;
