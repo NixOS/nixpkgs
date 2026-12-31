@@ -128,12 +128,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.eupl12;
     mainProgram = "nh";
     maintainers = with lib.maintainers; [
-      NotAShelf
       mdaniels5757
       viperML
       midischwarz12
-      faukah
       qweered
     ];
+    teams = [ lib.teams.manic-systems ];
   };
 })
