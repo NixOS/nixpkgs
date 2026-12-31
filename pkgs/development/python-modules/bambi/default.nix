@@ -39,6 +39,13 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-nCgJZNCvmIqBoRrZdZYMXp8NsUN8QPuVVSl8cWdU0rg=";
   };
 
+  patches = [
+    # PyMC 6.5.1 removed `drop_first` from `pm.gp.HSGP`.
+    # Apply it in Bambi instead to preserve model building and prediction behavior.
+    # https://github.com/pymc-devs/pymc/commit/2cc0afecbe6e3bb32ca363e3b9fa6c66fa357579
+    ./hsgp-drop-first.patch
+  ];
+
   build-system = [
     setuptools
     setuptools-scm
