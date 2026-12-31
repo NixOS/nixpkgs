@@ -6206,6 +6206,11 @@
     githubId = 4772216;
     name = "Craig Furman";
   };
+  CraigWatt = {
+    github = "CraigWatt";
+    githubId = 87949406;
+    name = "Craig Watt";
+  };
   cransom = {
     email = "cransom@hubns.net";
     github = "cransom";
