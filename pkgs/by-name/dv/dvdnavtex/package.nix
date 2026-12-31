@@ -18,6 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-SsISVM6tUAursWxcxG8BmwUwJoAhKL3BYfoyTjeTXz0=";
   };
 
+  __structuredAttrs = true;
   strictDeps = true;
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ libdvdread ];
