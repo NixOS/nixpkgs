@@ -17,7 +17,6 @@
   boost,
   eigen,
   verdict,
-  fast-float,
 
   # common data libraries
   lz4,
@@ -210,7 +209,6 @@ stdenv.mkDerivation (finalAttrs: {
     eigen
     boost
     verdict
-    fast-float
     freetype
     lz4
     xz
@@ -288,6 +286,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # use system packages if possible
     (lib.cmakeBool "VTK_USE_EXTERNAL" true)
+    (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_fast_float" false) # required version incompatible
     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_vtkpegtl" false) # required version incompatible
     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_fides" false) # missing in nixpkgs
     (lib.cmakeBool "VTK_MODULE_USE_EXTERNAL_VTK_ioss" false) # missing in nixpkgs
