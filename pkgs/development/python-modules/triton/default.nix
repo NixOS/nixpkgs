@@ -86,21 +86,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
   ];
 
   postPatch =
-    # Allow CMake 4
-    # Upstream issue: https://github.com/triton-lang/triton/issues/8245
-    ''
-      substituteInPlace pyproject.toml \
-        --replace-fail "cmake>=3.20,<4.0" "cmake>=3.20"
-    ''
-    # Upstream pins nanobind to an exact version
-    + ''
-      substituteInPlace pyproject.toml \
-        --replace-fail '"nanobind==2.10.2"' '"nanobind"'
-    ''
     # Avoid downloading dependencies remove any downloads
-    + ''
+    ''
       substituteInPlace setup.py \
-        --replace-fail 'yield ("triton.profiler", "third_party/proton/proton")' 'pass'
+        --replace-fail \
+          'yield ("triton.profiler", "third_party/proton/proton")' \
+          'pass'
     ''
     # `is_git_repo` shells out to `git`, which is absent from the sandbox, and only
     # handles `CalledProcessError`. Upstream already tolerates a missing `git` at the
@@ -158,15 +149,22 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
           '"${lib.getLib cudaPackages.libcublas}/lib/libcublas.so"'
     '';
 
+  pythonRelaxBuildSystem = [
+    # Allow CMake 4
+    # Upstream issue: https://github.com/triton-lang/triton/issues/8245
+    "cmake"
+
+    # Upstream pins nanobind to an exact version
+    "nanobind"
+  ];
   build-system = [
+    cmake
     nanobind
+    ninja
     setuptools
   ];
 
   nativeBuildInputs = [
-    cmake
-    ninja
-
     # Note for future:
     # These *probably* should go in depsTargetTarget
     # ...but we cannot test cross right now anyway
