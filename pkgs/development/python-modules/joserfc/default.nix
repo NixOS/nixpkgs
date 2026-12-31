@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "joserfc";
-  version = "1.7.7";
+  version = "1.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "authlib";
     repo = "joserfc";
     tag = finalAttrs.version;
-    hash = "sha256-birvQGduuehzxZyZsZ1a6l9Y1yMgHKsJqS4MQNAam8E=";
+    hash = "sha256-50eY5YReOFkRaf/6yPJ+wI8QaPY75Nhu9af/3AjtZww=";
   };
 
   build-system = [ setuptools ];
