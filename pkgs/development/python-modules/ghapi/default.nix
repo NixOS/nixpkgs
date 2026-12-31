@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ghapi";
-  version = "2.1.7";
+  version = "2.1.18";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AnswerDotAI";
     repo = "ghapi";
     tag = finalAttrs.version;
-    hash = "sha256-MIxogtl8NxV0ix3esWUn4LMExsRZACZBio6iwrNsL9M=";
+    hash = "sha256-4JOwuEm8mEM9Yz7L9G2daHf1PQstmCaZFJovaHGufYY=";
   };
 
   build-system = [ setuptools ];
