@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "adafruit-platformdetect";
-  version = "3.91.0";
+  version = "3.92.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "adafruit_platformdetect";
     inherit (finalAttrs) version;
-    hash = "sha256-ycOmVj0cxkwzwqT7JksQyHUqgHPGUdVG19rtDqBA3+U=";
+    hash = "sha256-+keu4OzdQmW48207vAbBNfOdg9OW/GdWU3rbzTEdmpQ=";
   };
 
   build-system = [ setuptools-scm ];
