@@ -12,16 +12,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "hwatch";
-  version = "0.4.2";
+  version = "0.4.3";
 
   src = fetchFromGitHub {
     owner = "blacknon";
     repo = "hwatch";
     tag = finalAttrs.version;
-    hash = "sha256-ic83D46CGDWRqcNJt/KcMEsnKj6rO/LsTNm247YK/Qs=";
+    hash = "sha256-4Dgaf5UqcE/FDifoVlSWa8agf1VBrr9aJ/1NaryX3aw=";
   };
 
-  cargoHash = "sha256-xJZpZPhjU81cb00O/FE0QGOsRKY9BG4oGMk2jNy2skw=";
+  cargoHash = "sha256-QB7+Xx7nCVXCgu333AqW2gLBz1AetlA4NAtOERSQIDk=";
 
   nativeBuildInputs = [ installShellFiles ];
 

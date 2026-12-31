@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "validate-pyproject-schema-store";
-  version = "2026.12.29";
+  version = "2026.12.30";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "henryiii";
     repo = "validate-pyproject-schema-store";
     tag = finalAttrs.version;
-    hash = "sha256-kH9jBxqseRT+liFiD3tQIEypJBpIC+oCz4/E/NJE5iQ=";
+    hash = "sha256-QbmAV3iCJaHn4r4Pds8r3kDwR+QzOrSVFuY+izAXjtc=";
   };
 
   build-system = [ hatchling ];

@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sara";
-  version = "0.12.9";
+  version = "0.13.0";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "cledouarec";
     repo = "sara";
     tag = "sara-cli-v${finalAttrs.version}";
-    hash = "sha256-O6lipnEPIvrYdneT6OMOf2ZytacuOj/KuxmhY/U+xMM=";
+    hash = "sha256-Z5ucnqeRafS1TI14TsHdlOacjNfoCJb9grycTwH+BVM=";
   };
 
-  cargoHash = "sha256-vgEBIHyxQp76BGLpQbXd7R7H/bufW2mjmMMBp8LhB/Q=";
+  cargoHash = "sha256-HvCpRWjwWQExu2K2yZMHJ79PHVxVG1cD2C8yuK8kV0o=";
 
   # The CLI integration tests shell out to `git` to build fixture repositories.
   nativeCheckInputs = [ git ];

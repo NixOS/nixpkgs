@@ -1,36 +1,49 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
-  taglib,
+  cmake,
   cython,
+  cython-cmake,
+  fetchFromGitHub,
+  ninja,
   pytestCheckHook,
-  setuptools,
+  scikit-build-core,
+  taglib,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pytaglib";
-  version = "3.2.0";
+  version = "4.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "supermihi";
     repo = "pytaglib";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-529U71Lvs6QufcG3yBeywyGc2ukYYfFHIf6TFjt+k3U=";
+    hash = "sha256-QQ/kSuu1BUQBIC8Pk2wDqe2PuuSjVYyhME1wHVUmpgM=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "cython==3.2.4" "cython"
+      --replace-fail "cython==3.3.2" "cython"
   '';
 
-  build-system = [ setuptools ];
+  build-system = [
+    cython
+    cython-cmake
+    scikit-build-core
+  ];
+
+  nativeBuildInputs = [
+    cmake
+    ninja
+  ];
 
   buildInputs = [
-    cython
     taglib
   ];
+
+  dontUseCmakeConfigure = true;
 
   nativeCheckInputs = [ pytestCheckHook ];
 

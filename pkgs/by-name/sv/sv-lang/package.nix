@@ -15,28 +15,29 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sv-lang";
-  version = "12.2";
+  version = "12.3";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "MikePopoloski";
     repo = "slang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-l0Me0m/x6iaRF8js8laWhqY3DarZdRDrG02wydzLegk=";
+    hash = "sha256-NX0F7l4ECgtuubnW40kQndPF0nU5Tl5uX6zh3WafDlo=";
   };
 
   cmakeFlags = [
     # fix for https://github.com/NixOS/nixpkgs/issues/144170
-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-    "-DCMAKE_INSTALL_LIBDIR=lib"
+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
 
     (lib.cmakeBool "SLANG_USE_SYSTEM_FMT" true)
     (lib.cmakeBool "SLANG_USE_SYSTEM_BOOST" true)
     (lib.cmakeBool "SLANG_USE_SYSTEM_TOMLPLUSPLUS" true)
 
-    "-DSLANG_INCLUDE_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
+    (lib.cmakeBool "SLANG_INCLUDE_TESTS" finalAttrs.finalPackage.doCheck)
   ];
-
-  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
@@ -47,8 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
     # needs the wrapped clang-scan-deps to find the C++20 module headers
     llvmPackages.clang-tools
   ];
-
-  strictDeps = true;
 
   buildInputs = [
     boost

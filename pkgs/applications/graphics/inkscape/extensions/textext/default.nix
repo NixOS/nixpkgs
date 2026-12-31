@@ -21,14 +21,14 @@ let
 in
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "textext";
-  version = "1.13.0";
+  version = "1.13.1";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "textext";
     repo = "textext";
     tag = finalAttrs.version;
-    sha256 = "sha256-fEPSpI9uO+r3d5p+gV1XcorYvUPw0sLgG9nHUPeTtYs=";
+    sha256 = "sha256-3sHu0hhQDnvDoHPJjli79VRYIFHDyuIOpDOZA2QJ+B4=";
   };
 
   patches = [
