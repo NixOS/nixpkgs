@@ -67,6 +67,7 @@ let
     "systemd-udevd-kernel.socket"
     "systemd-udevd-varlink.socket"
     "systemd-udevd.service"
+    "systemd-udev-load-credentials.service"
   ]
   ++ (optional (!config.boot.isContainer) "systemd-udev-trigger.service")
   ++ [
@@ -78,10 +79,13 @@ let
     "bluetooth.target"
     "printer.target"
     "smartcard.target"
-
+  ]
+  ++ optionals cfg.package.withKmod [
     # Kernel module loading.
     "systemd-modules-load.service"
     "kmod-static-nodes.service"
+  ]
+  ++ [
     "modprobe@.service"
 
     # Filesystems.
@@ -92,6 +96,7 @@ let
     "systemd-loop@.service"
     "systemd-remount-fs.service"
     "systemd-pstore.service"
+    "systemd-validatefs@.service"
     "local-fs.target"
     "local-fs-pre.target"
     "remote-fs.target"
@@ -614,7 +619,7 @@ in
     system.nssDatabases = {
       hosts = (
         mkMerge [
-          (mkOrder 400 [ "mymachines" ]) # 400 to ensure it comes before resolve (which is 501)
+          (mkIf cfg.package.withMachined (mkOrder 400 [ "mymachines" ])) # 400 to ensure it comes before resolve (which is 501)
           (mkOrder 999 [ "myhostname" ]) # after files (which is 998), but before regular nss modules
         ]
       );
@@ -629,6 +634,11 @@ in
         ]
       );
       shadow = (
+        mkMerge [
+          (mkAfter [ "systemd" ])
+        ]
+      );
+      gshadow = (
         mkMerge [
           (mkAfter [ "systemd" ])
         ]

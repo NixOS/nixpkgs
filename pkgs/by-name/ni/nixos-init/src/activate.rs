@@ -149,28 +149,37 @@ fn setup_binsh(prefix: &str, sh_binary: impl AsRef<Path>) -> Result<()> {
 
 /// Make `/bin` a symlink to `usr/bin`.
 ///
-/// Older generations created `/bin` as a directory that only contains `sh`. Atomically exchange it
-/// with the symlink so that `/bin/sh` never disappears.
+/// Older generations created `/bin` as a directory. Atomically exchange it with the symlink so that
+/// `/bin/sh` never disappears.
 fn setup_bin_symlink(prefix: &str) -> Result<()> {
     let bin_path = PathBuf::from(prefix).join("bin");
+    let tmp_path = PathBuf::from(prefix).join(".bin.tmp");
+
+    // A previous failed activation can leave this behind.
+    remove_old_bin(&tmp_path);
 
     if bin_path.is_symlink() || !bin_path.is_dir() {
         return atomic_symlink("usr/bin", bin_path);
     }
 
-    let tmp_path = PathBuf::from(prefix).join(".bin.tmp");
     std::os::unix::fs::symlink("usr/bin", &tmp_path)
         .with_context(|| format!("Failed to create {}", tmp_path.display()))?;
     Root::open(prefix)
         .with_context(|| format!("Failed to open prefix {prefix}"))?
         .rename(".bin.tmp", "bin", RenameFlags::RENAME_EXCHANGE)
         .context("Failed to exchange /bin with a symlink")?;
-    // /bin is already migrated at this point, so failing to clean up must not fail the boot.
-    if let Err(err) = fs::remove_file(tmp_path.join("sh")).and_then(|()| fs::remove_dir(&tmp_path))
-    {
-        log::warn!("Failed to remove old /bin at {}: {err}", tmp_path.display());
-    }
+    remove_old_bin(&tmp_path);
     Ok(())
+}
+
+/// Failing to clean up only logs a warning, because it must not fail the boot.
+fn remove_old_bin(path: &Path) {
+    match fs::remove_dir_all(path) {
+        Err(err) if err.kind() != std::io::ErrorKind::NotFound => {
+            log::warn!("Failed to remove old /bin at {}: {err}", path.display());
+        }
+        _ => {}
+    }
 }
 
 #[cfg(test)]
@@ -199,6 +208,46 @@ mod tests {
             Path::new(SH)
         );
         assert!(!prefix.path().join(".bin.tmp").exists());
+        Ok(())
+    }
+
+    #[test]
+    fn binsh_migrates_bin_dir_with_extra_entries() -> Result<()> {
+        let prefix = tempdir()?;
+        fs::create_dir(prefix.path().join("bin"))?;
+        std::os::unix::fs::symlink(SH, prefix.path().join("bin/sh"))?;
+        std::os::unix::fs::symlink(ENV, prefix.path().join("bin/env"))?;
+
+        setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(SH))?;
+
+        assert_eq!(
+            fs::read_link(prefix.path().join("bin"))?,
+            Path::new("usr/bin")
+        );
+        assert!(!prefix.path().join(".bin.tmp").exists());
+        Ok(())
+    }
+
+    #[test]
+    fn binsh_clears_stale_tmp_dir() -> Result<()> {
+        for bin_is_dir in [true, false] {
+            let prefix = tempdir()?;
+            if bin_is_dir {
+                fs::create_dir(prefix.path().join("bin"))?;
+            } else {
+                std::os::unix::fs::symlink("usr/bin", prefix.path().join("bin"))?;
+            }
+            fs::create_dir(prefix.path().join(".bin.tmp"))?;
+            fs::write(prefix.path().join(".bin.tmp/leftover"), "")?;
+
+            setup_usr_layout(prefix.path().to_str().unwrap(), None, Some(SH))?;
+
+            assert_eq!(
+                fs::read_link(prefix.path().join("bin"))?,
+                Path::new("usr/bin")
+            );
+            assert!(!prefix.path().join(".bin.tmp").exists());
+        }
         Ok(())
     }
 
