@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wavemon";
-  version = "0.9.7";
+  version = "0.9.8";
 
   src = fetchFromGitHub {
     owner = "uoaerg";
     repo = "wavemon";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-PLdlh9xs0bROShpFESvRYy78Hig4/rZ8MkQ4LMcgXTg=";
+    sha256 = "sha256-vidNw6f8rXvtLuBSrMJ5FLPYI2Lb7aQMH3rzzijDbUA=";
   };
 
   nativeBuildInputs = [
