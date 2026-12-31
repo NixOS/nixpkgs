@@ -17,7 +17,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kingfisher";
-  version = "2.23.0";
+  version = "2.25.0";
 
   __structuredAttrs = true;
 
@@ -25,10 +25,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "mongodb";
     repo = "kingfisher";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZqdVe5V4kMVKl+ndSCt4pBSadAzbBLZvqtBSbW5y/dY=";
+    hash = "sha256-Nw/Z5ApPzIVWi4LVYIOA3M92vhRaUfGLVRnG7K1uT54=";
   };
 
-  cargoHash = "sha256-zL4mUumnDQCnktEqJwGHGkD/yNgpmT57Uus+vhOPe5Y=";
+  cargoHash = "sha256-8/qb5lo8R+2nC/5UHpHnp+rXWp55vbMHvlwBgpl2YDE=";
 
   nativeBuildInputs = [
     cmake
