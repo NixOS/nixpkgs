@@ -30,6 +30,13 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-oSVZrplmcZbN5engQ54f5siLNWoR13qcKuhxNA62jDU=";
   };
 
+  # README is invalid in project.dynamic (must be lowercase) and readme is
+  # already declared statically and pdm-backend 2.5.0+ rejects it during validation.
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'dynamic = ["version", "README"]' 'dynamic = ["version"]'
+  '';
+
   build-system = [ pdm-backend ];
 
   optional-dependencies = {
