@@ -5695,15 +5695,15 @@ assertNoAdditions {
     };
   });
 
-  vim-slime-cells = super.vim-slime-cells.overrideAttrs {
-    dependencies = [ self.vim-slime ];
-  };
-
   vim-sleuth = super.vim-sleuth.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.vim;
     };
   });
+
+  vim-slime-cells = super.vim-slime-cells.overrideAttrs {
+    dependencies = [ self.vim-slime ];
+  };
 
   vim-smalls = super.vim-smalls.overrideAttrs (old: {
     meta = old.meta // {
