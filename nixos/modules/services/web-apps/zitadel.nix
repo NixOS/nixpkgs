@@ -1,5 +1,6 @@
 {
   config,
+  options,
   pkgs,
   lib,
   ...
@@ -276,6 +277,23 @@ in
         '';
       }
     ];
+
+    # NixOS releases before 27.05 shipped ZITADEL 2.71, so an installation
+    # from then may still have a database of that version.
+    warnings =
+      lib.optional
+        (
+          lib.versionOlder config.system.stateVersion "27.05"
+          && options.services.zitadel.package.highestPrio >= (lib.mkOptionDefault { }).priority
+        )
+        ''
+          ZITADEL was updated from 2.71 to 4.x. A database created by 2.71 is
+          migrated when the service starts, and the migration cannot be
+          undone. Upstream supports this upgrade only by way of 3.4.x, which
+          is not packaged; the package carries a patch for the direct
+          upgrade. Back up the database before starting the new version.
+          Set services.zitadel.package to suppress this warning.
+        '';
 
     # Since 4.0.0, new instances use Login V2 by default, which is a separate
     # application. Keep them on the Login V1 that is built into the zitadel
