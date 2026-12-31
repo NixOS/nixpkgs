@@ -145,6 +145,7 @@ let
         cat "${
           pkgs.replaceVars ./helper-tool.py {
             inherit taskd certtool;
+            inherit (pkgs) coreutils;
             inherit (cfg)
               dataDir
               user
@@ -440,6 +441,31 @@ in
 
   config = lib.mkMerge [
     (lib.mkIf cfg.enable {
+      assertions =
+        let
+          names = lib.concatLists (
+            lib.mapAttrsToList (org: orgCfg: [ org ] ++ orgCfg.users) cfg.organisations
+          );
+          invalidNames = lib.filter (
+            name:
+            lib.elem name [
+              ""
+              "."
+              ".."
+            ]
+            || lib.hasInfix "/" name
+          ) names;
+        in
+        [
+          {
+            assertion = invalidNames == [ ];
+            message = ''
+              services.taskserver.organisations: organisation and user names must not
+              be empty, `.` or `..`, or contain `/`: ${lib.concatStringsSep ", " invalidNames}
+            '';
+          }
+        ];
+
       environment.systemPackages = [ nixos-taskserver ];
 
       users.users = lib.optionalAttrs (cfg.user == "taskd") {
@@ -498,8 +524,8 @@ in
       };
 
       systemd.tmpfiles.rules = [
-        "d ${cfg.dataDir} 0770 ${cfg.user} ${cfg.group}"
-        "z ${cfg.dataDir} 0770 ${cfg.user} ${cfg.group}"
+        "d ${cfg.dataDir} 1770 root ${cfg.group}"
+        "z ${cfg.dataDir} 1770 root ${cfg.group}"
       ];
 
       systemd.services.taskserver-init = {
@@ -577,8 +603,36 @@ in
             fi
           }
 
-          mkdir -m 0700 -p "${cfg.dataDir}/keys"
-          chown root:root "${cfg.dataDir}/keys"
+          keys="${cfg.dataDir}/keys"
+
+          # systemd-tmpfiles might not have run yet when upgrading.
+          chown root:"${cfg.group}" "${cfg.dataDir}"
+          chmod 1770 "${cfg.dataDir}"
+          mkdir -m 0700 -p "$keys"
+          # Older versions left $keys owned by ${cfg.user}. Once it is owned by
+          # root, the sticky bit on ${cfg.dataDir} prevents it from being
+          # replaced.
+          chown -h --from=${cfg.user} root "$keys"
+          if [ -L "$keys" ] || [ ! -d "$keys" ]; then
+            echo "$keys is not a directory, refusing to continue." >&2
+            exit 1
+          fi
+          check_keys() {
+            unexpected="$(find "$keys" "$@" -printf '%M %u %n %p\n')"
+            if [ -n "$unexpected" ]; then
+              echo "Unexpected entries found in $keys, refusing to continue:" >&2
+              echo "$unexpected" >&2
+              exit 1
+            fi
+          }
+          # Only directories were ever owned by ${cfg.user}.
+          check_keys ! -type d ! -user 0
+          chown -R -h --from=${cfg.user} root "$keys"
+          # Anything created by ${cfg.user} while chown was running is still
+          # owned by it, and anything it made writable before is still
+          # writable by its group.
+          check_keys \( ! \( -type d -o -type f \) -o ! -user 0 -o -perm /022 \
+            -o \( -type f -links +1 \) \)
 
           if [ ! -e "${cfg.dataDir}/keys/ca.key" ]; then
             silent_certtool -p \

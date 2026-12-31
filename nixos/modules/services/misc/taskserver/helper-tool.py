@@ -3,6 +3,7 @@ import json
 import pwd
 import os
 import re
+import stat
 import string
 import subprocess
 import sys
@@ -19,6 +20,7 @@ CERT_BITS = "@certBits@"
 CLIENT_EXPIRATION = "@clientExpiration@"
 CRL_EXPIRATION = "@crlExpiration@"
 
+COREUTILS = "@coreutils@"
 TASKD_COMMAND = "@taskd@"
 TASKD_DATA_DIR = "@dataDir@"
 TASKD_USER = "@user@"
@@ -57,8 +59,18 @@ class TaskdError(OSError):
 def run_as_taskd_user():
     uid = pwd.getpwnam(TASKD_USER).pw_uid
     gid = grp.getgrnam(TASKD_GROUP).gr_gid
+    if os.geteuid() == 0:
+        os.setgroups([])
     os.setgid(gid)
     os.setuid(uid)
+
+
+def coreutils_cmd(cmd, *args):
+    return subprocess.check_output(
+        [os.path.join(COREUTILS, "bin", cmd)] + list(args),
+        preexec_fn=run_as_taskd_user,
+        encoding="utf-8",
+    )
 
 
 def run_as_taskd_group():
@@ -109,13 +121,23 @@ def mkpath(*args):
     return os.path.join(TASKD_DATA_DIR, "orgs", *args)
 
 
+def valid_name(name):
+    return name not in ("", ".", "..") and "/" not in name
+
+
+def check_name(name):
+    if not valid_name(name):
+        raise TaskdError("Invalid name {!r}.".format(name))
+    return name
+
+
 def mark_imperative(*path):
     """
     Mark the specified path as being imperatively managed by creating an empty
     file called ".imperative", so that it doesn't interfere with the
     declarative configuration.
     """
-    open(os.path.join(mkpath(*path), ".imperative"), 'a').close()
+    coreutils_cmd("touch", os.path.join(mkpath(*path), ".imperative"))
 
 
 def is_imperative(*path):
@@ -132,7 +154,8 @@ def is_imperative(*path):
 
 
 def fetch_username(org, key):
-    for line in open(mkpath(org, "users", key, "config"), "r"):
+    config = coreutils_cmd("cat", mkpath(org, "users", key, "config"))
+    for line in config.splitlines():
         match = RE_CONFIGUSER.match(line)
         if match is None:
             continue
@@ -160,9 +183,9 @@ def generate_key(org, user):
         sys.stderr.write(msg.format(user))
         return
 
-    keysdir = os.path.join(TASKD_DATA_DIR, "keys" )
-    orgdir  = os.path.join(keysdir       , org    )
-    userdir = os.path.join(orgdir        , user   )
+    keysdir = os.path.join(TASKD_DATA_DIR, "keys")
+    orgdir = os.path.join(keysdir, check_name(org))
+    userdir = os.path.join(orgdir, check_name(user))
     if os.path.exists(userdir):
         raise OSError("Keyfile directory for {} already exists.".format(user))
 
@@ -170,20 +193,18 @@ def generate_key(org, user):
     pubcert = os.path.join(userdir, "public.cert")
 
     try:
-        # We change the permissions and the owner ship of the base directories
-        # so that cfg.group and cfg.user could read the directories' contents.
-        # See also: https://bugs.python.org/issue42367
+        # Allow cfg.group to read the contents of the key directories, but
+        # keep them owned by root: they must never be writable by cfg.user,
+        # otherwise it could plant symlinks that root would then follow.
+        gid = grp.getgrnam(TASKD_GROUP).gr_gid
         for bd in [keysdir, orgdir, userdir]:
-            # Allow cfg.group, but not others to read the contents of this group
-            os.makedirs(bd, exist_ok=True)
-            # not using mode= argument to makedirs intentionally - forcing the
-            # permissions we want
-            os.chmod(bd, mode=0o750)
-            os.chown(
-                bd,
-                uid=pwd.getpwnam(TASKD_USER).pw_uid,
-                gid=grp.getgrnam(TASKD_GROUP).gr_gid,
-            )
+            os.makedirs(bd, mode=0o750, exist_ok=True)
+            fd = os.open(bd, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                os.fchown(fd, 0, gid)
+                os.fchmod(fd, 0o750)
+            finally:
+                os.close(fd)
 
         certtool_cmd("-p", "--bits", CERT_BITS, "--outfile", privkey)
         os.chmod(privkey, 0o640)
@@ -206,13 +227,21 @@ def generate_key(org, user):
                 "--template", template,
                 "--outfile", pubcert
             )
+        os.chmod(pubcert, 0o644)
     except:
-        rmtree(userdir)
+        rmtree(userdir, ignore_errors=True)
         raise
 
 
 def revoke_key(org, user):
-    basedir = os.path.join(TASKD_DATA_DIR, "keys", org, user)
+    if not IS_AUTO_CONFIG:
+        msg = "Automatic PKI handling is disabled, you need to " \
+              "manually revoke the client certificate for user {}.\n"
+        sys.stderr.write(msg.format(user))
+        return
+
+    basedir = os.path.join(TASKD_DATA_DIR, "keys", check_name(org),
+                           check_name(user))
     if not os.path.exists(basedir):
         raise OSError("Keyfile directory for {} doesn't exist.".format(user))
 
@@ -320,6 +349,7 @@ class Organisation(object):
         if self.ignore_imperative and is_imperative(self.name):
             return None
         if name not in self.users.keys():
+            check_name(name)
             output = taskd_cmd("add", "user", self.name, name,
                                capture_stdout=True, encoding='utf-8')
             key = RE_USERKEY.search(output)
@@ -344,7 +374,7 @@ class Organisation(object):
                 return
 
             # Work around https://bug.tasktools.org/browse/TD-40:
-            rmtree(mkpath(self.name, "users", user.key))
+            coreutils_cmd("rm", "-rf", mkpath(self.name, "users", user.key))
 
             revoke_key(self.name, name)
             del self._lazy_users[name]
@@ -383,8 +413,13 @@ class Organisation(object):
         result = {}
         for key in os.listdir(mkpath(self.name, "users")):
             user = fetch_username(self.name, key)
-            if user is not None:
-                result[user] = User(self.name, user, key)
+            if user is None:
+                continue
+            if not valid_name(user):
+                sys.stderr.write("Ignoring user {} with invalid name {!r}.\n"
+                                 .format(key, user))
+                continue
+            result[user] = User(self.name, user, key)
         return result
 
     def get_group(self, name):
@@ -417,6 +452,7 @@ class Manager(object):
         exists.
         """
         if name not in self.orgs.keys():
+            check_name(name)
             taskd_cmd("add", "org", name)
             neworg = Organisation(name, self.ignore_imperative)
             self._lazy_orgs[name] = neworg
@@ -468,8 +504,28 @@ def cli(ctx):
     """
     Manage Taskserver users and certificates
     """
+    os.umask(0o022)
     if not IS_AUTO_CONFIG:
         return
+    # Keys are handled as root using plain paths, which is only safe as long as
+    # the 'taskd' user can't tamper with the keys directory.
+    try:
+        st = os.stat(TASKD_DATA_DIR)
+    except FileNotFoundError:
+        ctx.fail("Missing data directory {}.".format(TASKD_DATA_DIR))
+    if not stat.S_ISDIR(st.st_mode) or st.st_uid != 0 or \
+       not st.st_mode & stat.S_ISVTX or st.st_mode & stat.S_IWOTH:
+        ctx.fail("{} must be a directory owned by root with the sticky bit"
+                 " set.".format(TASKD_DATA_DIR))
+    keysdir = os.path.join(TASKD_DATA_DIR, "keys")
+    for root, dirs, files in os.walk(keysdir):
+        for path in [root] + [os.path.join(root, n) for n in dirs + files]:
+            st = os.lstat(path)
+            if not (stat.S_ISDIR(st.st_mode) or stat.S_ISREG(st.st_mode)) or \
+               st.st_uid != 0 or \
+               st.st_mode & 0o022 or \
+               (stat.S_ISREG(st.st_mode) and st.st_nlink > 1):
+                ctx.fail("Unexpected entry {}, refusing to continue.".format(path))
     for path in (CA_KEY, CA_CERT, CRL_FILE):
         if not os.path.exists(path):
             msg = "CA setup not done or incomplete, missing file {}."
@@ -572,7 +628,7 @@ def add_org(name):
     """
     Create an organisation with the specified name.
     """
-    if os.path.exists(mkpath(name)):
+    if os.path.exists(mkpath(check_name(name))):
         msg = "Organisation with name {} already exists."
         sys.exit(msg.format(name))
 
