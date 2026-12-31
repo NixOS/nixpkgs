@@ -11,6 +11,7 @@ let
   rserver-conf = pkgs.writeText "rserver.conf" ''
     server-working-dir=${cfg.serverWorkingDir}
     www-address=${cfg.listenAddr}
+    www-port=${toString cfg.listenPort}
     ${cfg.rserverExtraConfig}
   '';
 
@@ -40,6 +41,14 @@ in
       default = "127.0.0.1";
       description = ''
         Address to listen on (www-address in rserver.conf).
+      '';
+    };
+
+    listenPort = lib.mkOption {
+      type = lib.types.port;
+      default = 8787;
+      description = ''
+        Port number to listen on (www-port in rserver.conf).
       '';
     };
 
