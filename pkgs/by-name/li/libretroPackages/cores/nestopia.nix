@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "nestopia";
-  version = "0-unstable-2026-12-13";
+  version = "0-unstable-2026-12-26";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "nestopia";
-    rev = "d071ee07c39b5501bb7de5122beae05e11649fc6";
-    hash = "sha256-BouH1W1xthYsVZunM+D9ME5U1p6nrAs6GqamG1I0x7o=";
+    rev = "f7f5868259ded630f4d6a6cb5837d11425b37864";
+    hash = "sha256-QClpsOUxKG4tPOacjEAxFWfOblQKfPEyv/ydWtYA7ws=";
   };
 
   makefile = "Makefile";
