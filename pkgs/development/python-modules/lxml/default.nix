@@ -18,20 +18,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lxml";
-  version = "6.1.3";
+  version = "6.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lxml";
     repo = "lxml";
-    tag = "lxml-${finalAttrs.version}-1";
-    hash = "sha256-n+MBUmoky6VTjU7H6+Gp0mxPeZIwK7uB6/RUOjvq0SU=";
+    tag = "lxml-${finalAttrs.version}";
+    hash = "sha256-WTkqOvfIu9sGw0AfZp43/6K3Ww3ml4GN1SVElFF+WqY=";
   };
-
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "Cython>=3.2.9,<3.3" "Cython>=3.2.9"
-  '';
 
   build-system = [
     cython
@@ -67,6 +62,6 @@ buildPythonPackage (finalAttrs: {
     description = "Pythonic binding for the libxml2 and libxslt libraries";
     homepage = "https://lxml.de";
     license = lib.licenses.bsd3;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.dotlambda ];
   };
 })
