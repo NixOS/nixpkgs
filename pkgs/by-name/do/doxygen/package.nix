@@ -95,6 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://www.doxygen.nl/manual/changelog.html";
     description = "Source code documentation generator tool";
     mainProgram = "doxygen";
+    maintainers = with lib.maintainers; [ hythera ];
     longDescription = ''
       Doxygen is the de facto standard tool for generating documentation from
       annotated C++ sources, but it also supports other popular programming
