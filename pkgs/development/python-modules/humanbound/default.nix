@@ -36,14 +36,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "humanbound";
-  version = "2.18.0";
+  version = "2.19.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "humanbound";
     repo = "humanbound";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wtDWlUuSprQYY0QLlhOFrG3xWkgxrfJykw2kZ5VZxZ4=";
+    hash = "sha256-TX9xMsKTM1QJLB9kCcZO0H6a8mmOvgpPoErihdakWIQ=";
   };
 
   build-system = [ setuptools ];
