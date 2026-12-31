@@ -19,16 +19,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "silicon";
-  version = "0.5.3";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "Aloxaf";
     repo = "silicon";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-lwwbjSXW5uonJNZTAqTK14Ib4QDOD4puxY2CsiJk4/Q=";
+    hash = "sha256-XX2t7kTetiyuD4hBpwNRCqBPjbxJnAX/hEXNaPRLVsM=";
   };
 
-  cargoHash = "sha256-MpmGLhg00quz4mYkidLofpcZTVwxbgIThg5v2r4HIfs=";
+  cargoHash = "sha256-A8lhSjhEDnwzSi7ydaCvAIzjZ0h5mUQx61RjQRi2T6Q=";
 
   # Fix build with gcc15
   #   regparse.c:588:5: error: initialization of 'int (*)(void)' from incompatible pointer type 'int (*)(st_str_end_key *, st_str_end_key *)' [-Wincompatible-pointer-types]
