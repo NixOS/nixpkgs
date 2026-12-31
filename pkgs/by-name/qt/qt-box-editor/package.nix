@@ -7,14 +7,14 @@
   tesseract4,
 }:
 
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "qt-box-editor";
-  version = "unstable-2019-07-14";
+  version = "1.13";
 
   src = fetchFromGitHub {
     owner = "zdenop";
     repo = "qt-box-editor";
-    rev = "cba2929dabc6c715acd1a282ba161fee914c87f6";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-3dWnAu0CLO3atjbC1zJEnL3vzsIEecDDDhW3INMfCv4=";
   };
 
@@ -46,4 +46,4 @@ stdenv.mkDerivation {
     maintainers = [ lib.maintainers.costrouc ];
     platforms = lib.platforms.all;
   };
-}
+})
