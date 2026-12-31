@@ -76,6 +76,7 @@ let
           maintainers = with lib.maintainers; [
             felixsinger
             jmbaur
+            sorki
           ];
           platforms = lib.platforms.linux;
         };
