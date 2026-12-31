@@ -1360,6 +1360,8 @@ with pkgs;
       '';
     });
 
+  cement = with python3Packages; toPythonApplication cement;
+
   cleanit = with python3Packages; toPythonApplication cleanit;
 
   clickgen = with python3Packages; toPythonApplication clickgen;
