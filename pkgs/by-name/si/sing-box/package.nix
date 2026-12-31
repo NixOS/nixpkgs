@@ -84,5 +84,8 @@ buildGoModule (finalAttrs: {
       moraxyc
     ];
     mainProgram = "sing-box";
+    knownVulnerabilities = [
+      "CVE-2026-161951: A trailing dot in a domain name can bypass routing rules"
+    ];
   };
 })

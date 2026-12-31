@@ -48,7 +48,7 @@ in
                       Consider using {option}`ApiKeyFile` instead.
 
                       See
-                      <https://immichframe.online/docs/getting-started/configuration#api-key-permissions>
+                      <https://immichframe.dev/docs/getting-started/configuration#api-key-permissions>
                       for details on what permissions this key needs.
                     '';
                   };
@@ -59,7 +59,7 @@ in
                       File containing an API key to talk to the Immich server.
 
                       See
-                      <https://immichframe.online/docs/getting-started/configuration#api-key-permissions>
+                      <https://immichframe.dev/docs/getting-started/configuration#api-key-permissions>
                       for details on what permissions this key needs.
                     '';
                   };
@@ -69,7 +69,7 @@ in
 
             description = ''
               Accounts configuration, multiple are permitted. See
-              <https://immichframe.online/docs/getting-started/configuration>.
+              <https://immichframe.dev/docs/getting-started/configuration>.
             '';
           };
         };
@@ -77,7 +77,7 @@ in
       default = { };
       description = ''
         Configuration for ImmichFrame. See
-        <https://immichframe.online/docs/getting-started/configuration> for
+        <https://immichframe.dev/docs/getting-started/configuration> for
         options and defaults.
       '';
     };
