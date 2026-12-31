@@ -1,5 +1,6 @@
 {
   lib,
+  aiomqtt,
   buildPythonPackage,
   fetchFromGitHub,
   poetry-core,
@@ -8,19 +9,22 @@
 
 buildPythonPackage rec {
   pname = "justnimbus";
-  version = "0.7.4";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kvanzuijlen";
     repo = "justnimbus";
     tag = version;
-    hash = "sha256-FsuvpmMWBYI1LheO3NFfCeaW4m3YQ41Tc81TP3gdNqo=";
+    hash = "sha256-mCoHX3m5fNlsSzARHh5AI5m9h1t7HUjkOpdMVQ/hh7g=";
   };
 
-  nativeBuildInputs = [ poetry-core ];
+  build-system = [ poetry-core ];
 
-  propagatedBuildInputs = [ requests ];
+  dependencies = [
+    aiomqtt
+    requests
+  ];
 
   # Module has no tests
   doCheck = false;
