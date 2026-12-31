@@ -232,7 +232,6 @@ in
   meta = {
     doc = ./telegram.md;
     maintainers = with lib.maintainers; [
-      euxane
       vskilet
       eymeric
     ];
