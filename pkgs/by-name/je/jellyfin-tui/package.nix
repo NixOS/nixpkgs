@@ -14,16 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jellyfin-tui";
-  version = "1.6.2";
+  version = "1.6.3";
 
   src = fetchFromGitHub {
     owner = "dhonus";
     repo = "jellyfin-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eIyji92B1o/kIrtNvipjpCJ28fDVMHvOEbcKEiILge4=";
+    hash = "sha256-VSYMW7q244GPCEaGKvdi8pD+bnHLy9TowQqjwQJLJZ0=";
   };
 
-  cargoHash = "sha256-iIC7lzee8x807Wewj53rObD63GeS6fa5w4P5WL5nJ4I=";
+  cargoHash = "sha256-U6N8Lnn7VV5ipbVVnKOYcGd0YmbI1Q9y2/Tcmj9dM8o=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [

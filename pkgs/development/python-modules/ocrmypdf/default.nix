@@ -38,14 +38,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ocrmypdf";
-  version = "17.16.0";
+  version = "17.16.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ocrmypdf";
     repo = "OCRmyPDF";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H+mXJmUQTALZJUA0UMSMJWiY+DVTg0bS/+Ybu3dKQ+A=";
+    hash = "sha256-5WXqPNU1kCBpSdu4hHSKGWf6e287YtjNuWDNoaoYih0=";
   };
 
   patches = [

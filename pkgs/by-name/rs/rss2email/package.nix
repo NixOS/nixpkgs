@@ -43,6 +43,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --replace-fail '/usr/sbin/sendmail' 'sendmail'
   '';
 
+  nativeBuildInputs = with python3Packages; [
+    pyprojectVersionPatchHook
+  ];
+
   build-system = with python3Packages; [
     poetry-core
   ];
