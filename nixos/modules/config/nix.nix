@@ -36,6 +36,7 @@ let
     "benchmark"
     "big-parallel"
     "kvm"
+    "uid-range"
   ]
   ++ optionals (pkgs.stdenv.hostPlatform ? gcc.arch) (
     # a builder can run code for `gcc.arch` and inferior architectures
@@ -374,7 +375,7 @@ in
               # We expose system-featuers here and in config below.
               # This allows users to access the default value via `options.nix.settings.system-features`
               default = defaultSystemFeatures;
-              defaultText = literalExpression ''[ "nixos-test" "benchmark" "big-parallel" "kvm" "gccarch-<arch>" ]'';
+              defaultText = literalExpression ''[ "nixos-test" "benchmark" "big-parallel" "kvm" "uid-range" "gccarch-<arch>" ]'';
               description = ''
                 The set of features supported by the machine. Derivations
                 can express dependencies on system features through the

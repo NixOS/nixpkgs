@@ -36,7 +36,6 @@ configured with the following settings:
 {
   nix.settings = {
     auto-allocate-uids = true;
-    extra-system-features = [ "uid-range" ];
     experimental-features = [
       "auto-allocate-uids"
       "cgroups"
