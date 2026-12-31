@@ -1,12 +1,15 @@
 {
   alsa-lib,
+  aws-lc,
   autoPatchelfHook,
   cargo-tauri,
   cef-binary,
+  cmake,
   fetchFromGitHub,
   fetchPnpmDeps,
   gtk3,
   lib,
+  libayatana-appindicator,
   libpulseaudio,
   librsvg,
   libx11,
@@ -27,13 +30,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "readest";
-  version = "0.12.26";
+  version = "0.12.36";
 
   src = fetchFromGitHub {
     owner = "readest";
     repo = "readest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iwV26TF7/TOxIS0eghfxdkILt+DfFD1eMoJbofzZ8Us=";
+    hash = "sha256-gg4uQJ3NpnqUTrKM4msTI7MG7JbweAXEqVC9nvoQp9Y=";
     fetchSubmodules = true;
   };
 
@@ -62,11 +65,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit (finalAttrs) pname src version;
     pnpm = pnpm_11;
     fetcherVersion = 5;
-    hash = "sha256-IKEhkEWNI1jclessSFKxUNmDnGtiLRhntVX9tEzeC2Y=";
+    hash = "sha256-Gc5wcIRIjhXnTGr0eEQ0A/8KBowD8K7c2nMBIwSEs4A=";
   };
 
   cargoRoot = "../..";
-  cargoHash = "sha256-ojlnuxI5XFLRGFU3Y9PRVeMjYo05myeqWrTzpUEZE8M=";
+  cargoHash = "sha256-iq8I6cYZcAz3fo7iNRhOgnomMZ9GG+iSebIbxvzBUNs=";
 
   buildAndTestSubdir = "src-tauri";
 
@@ -112,6 +115,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     autoPatchelfHook
     cargo-tauri.hook
+    cmake # for bundled libopus
     nodejs
     pkg-config
     pnpm_11
@@ -122,7 +126,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     alsa-lib
+    aws-lc
     gtk3
+    libayatana-appindicator # Tauri CLI counts the Windows-only tray-icon feature
     librsvg
     openssl
   ];
