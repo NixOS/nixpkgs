@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-box";
-  version = "8.1.0";
+  version = "8.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cdgriffith";
     repo = "Box";
     tag = finalAttrs.version;
-    hash = "sha256-MQB1dM1pVTcchwEtaNo4acGRQN8P1y5ZLa5hvWPcZ1Q=";
+    hash = "sha256-DKrOpYWrsdIX+sD6X8VEVf6qE03+3vI2FsU7VG7rqXU=";
   };
 
   build-system = [
