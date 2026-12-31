@@ -21,12 +21,12 @@ in
 buildNimPackage (
   final: prev: rec {
     pname = "atlas";
-    version = "0.16.4";
+    version = "0.17.5";
     src = fetchFromGitHub {
       owner = "nim-lang";
       repo = "atlas";
       rev = "${version}";
-      hash = "sha256-zEj945h7Aw0dzzy1HBKVeAjHoO9HEW52jxem58N+7Cw=";
+      hash = "sha256-JBi0K+DrItkTokttP3yRtNNiVH6xdOyZ/P5Z0uNm8Bo=";
     };
     buildInputs = [ openssl ];
     preConfigure = ''
