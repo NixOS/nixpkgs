@@ -5,6 +5,7 @@
   fetchFromGitHub,
   fetchpatch,
   python,
+  pythonAtLeast,
   toPythonModule,
 
   # build-system
@@ -163,6 +164,10 @@ buildPythonPackage (finalAttrs: {
     "test_5001"
     # Warnings text not empty
     "test_5049"
+  ]
+  ++ lib.optionals (pythonAtLeast "3.15") [
+    # https://github.com/pymupdf/PyMuPDF/issues/5407
+    "test_4392"
   ];
 
   disabledTestPaths = [
