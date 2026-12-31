@@ -22,6 +22,32 @@ stdenv.mkDerivation (finalAttrs: {
   patches = [
     # small fix for mingw
     ./meson.patch
+
+    # XQuartz 26.1 requires applewmproto 1.5.0, added after xorgproto 2026.1.
+    (fetchpatch {
+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/8612407f4c378256444bcf1b6cd944c6126156b9.patch";
+      hash = "sha256-MMuyw1I2YtZoCYBOVpassLifjXyZKcfjGt6GGDFitD0=";
+    })
+    (fetchpatch {
+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/b70b03835702df6d634fd69d78346d27526f1dc1.patch";
+      hash = "sha256-R353w/4mLlbXqawLXrp7uKIqT5aYRQrOTLl0L/Mg6O0=";
+    })
+    (fetchpatch {
+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/ebf3a4ec0d085ca868355452ee8ec67b8d3fd2bf.patch";
+      hash = "sha256-NVcjMXVMmQpJASY9fF95EIvZojTehNUxCQQVifnwVpM=";
+    })
+    (fetchpatch {
+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/5a466b7a5570562552cd84c4368a09504a59e53c.patch";
+      hash = "sha256-GWu6Df2niXaP4fD0lEOEzaYExJ3L6WQW06tLCCOjaoA=";
+    })
+    (fetchpatch {
+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/8cb1012599ccbd4eeb9586a32ed187895cad6a18.patch";
+      hash = "sha256-6zg7Zpfb3UrADH7FFKii5wfodQpgLNOZgs+a3e5wLNk=";
+    })
+    (fetchpatch {
+      url = "https://gitlab.freedesktop.org/xorg/proto/xorgproto/-/commit/cf372ed67f95eefd607c5648cbee8bd3f053246c.patch";
+      hash = "sha256-9IZnGVbRu4AzL89kjnWMBQo06ONN62HA/AKGzQAzLDE=";
+    })
   ];
 
   strictDeps = true;
