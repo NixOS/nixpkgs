@@ -104,6 +104,11 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://www.openwall.com/lists/musl/2026/12/29/1/1";
       hash = "sha256-R+tlrRn7R5kbq9GFuIXOLH2qvvetnTx9R4nF3nFTl/0=";
     })
+    (fetchurl {
+      name = "OVE-20261229-0001.patch";
+      url = "https://www.openwall.com/lists/musl/2026/12/30/1/1";
+      hash = "sha256-9EvT/Z/NRl3ZBytKZi0ZAdmjJcAqqB240VMtI5bDsgQ=";
+    })
   ];
 
   env = {
