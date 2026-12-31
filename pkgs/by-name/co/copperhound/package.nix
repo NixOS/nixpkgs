@@ -11,12 +11,12 @@
 }:
 
 let
-  version = "1.0.2";
+  version = "1.0.3";
   src = fetchFromGitHub {
     owner = "BenTheCyberOne";
     repo = "Copperhound";
     tag = "v${version}";
-    hash = "sha256-tzEvmwG/lboKK79x64yY6HUHfmCEEFzqQvmB4FuI/7Y=";
+    hash = "sha256-lc6Oh8T4eCnOmbsDorWJevhyxp8VrSJ0JL//nI012hE=";
   };
 
   web = buildNpmPackage {
@@ -25,7 +25,7 @@ let
 
     sourceRoot = "${src.name}/web";
 
-    npmDepsHash = "sha256-wNVW1I8nG3rJuHaWHTRVhxrhEW/wy7Vh6tOHEPSAqHY=";
+    npmDepsHash = "sha256-6wjWNkfQyztZZ2Qh6dM4eAi1AZQbAwttRPZhglCl0mw=";
 
     installPhase = ''
       runHook preInstall
@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-LBjLlfpShiDeWljaTn1m7be6yRTaCafC/u6+Z477Y6w=";
+  cargoHash = "sha256-BAPE1LGGuVwy7TOnvS7wwX+yVh/5UTdajeT91OdLmp8=";
 
   nativeBuildInputs = [
     makeWrapper

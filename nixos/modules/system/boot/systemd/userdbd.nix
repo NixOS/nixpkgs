@@ -61,9 +61,11 @@ in
     systemd.additionalUpstreamSystemUnits = [
       "systemd-userdbd.socket"
       "systemd-userdbd.service"
+      "systemd-userdb-load-credentials.service"
     ];
 
     systemd.sockets.systemd-userdbd.wantedBy = [ "sockets.target" ];
+    systemd.services.systemd-userdb-load-credentials.wantedBy = [ "sysinit.target" ];
 
     # OpenSSH requires AuthorizedKeysCommand to be owned only by root.
     # Referencing `userdbctl` directly from the Nix store won't work, as

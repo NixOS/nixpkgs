@@ -10,7 +10,7 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "dux-greeter";
-  version = "2.2.1";
+  version = "2.2.2";
 
   __structuredAttrs = true;
 
@@ -18,11 +18,11 @@ buildGo127Module (finalAttrs: {
     owner = "duxlabs-dev";
     repo = "dux-greeter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LWb1Pz5Ns6rwtGbxheZhI+N1RnOUrGzf51T1PtKphRY=";
+    hash = "sha256-o3S+3Av0MBvf6g1IGv64QZvFyFRRB55vqmLsSqzbgU4=";
     fetchSubmodules = true;
   };
 
-  vendorHash = "sha256-MTl6SVQQ24cOLMUSINdCFwD/XmaI4jGDexLl3vDLbQ0=";
+  vendorHash = "sha256-woqG5FkLqVUeZt1dmdCAtrSf616WAaYAIsLX3meGjzc=";
 
   modRoot = "core";
   subPackages = [ "cmd/dms-greeter" ];

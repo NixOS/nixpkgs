@@ -87,6 +87,7 @@ buildNpmPackage (finalAttrs: {
           PRISMA_QUERY_ENGINE_LIBRARY = "${prisma-engines_7}/lib/libquery_engine.node";
           PRISMA_INTROSPECTION_ENGINE_BINARY = lib.getExe' prisma-engines_7 "introspection-engine";
           PRISMA_FMT_BINARY = lib.getExe' prisma-engines_7 "prisma-fmt";
+          APP_VERSION = finalAttrs.version;
         }
       )}
 

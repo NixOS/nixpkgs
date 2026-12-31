@@ -10296,6 +10296,11 @@
     github = "ftsimas";
     githubId = 47324723;
   };
+  fuchsrot = {
+    name = "Sebastian Kempken";
+    github = "fuchsrot";
+    githubId = 11563090;
+  };
   fufexan = {
     email = "fufexan@protonmail.com";
     github = "fufexan";

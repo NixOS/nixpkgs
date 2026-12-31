@@ -1,6 +1,7 @@
 {
   alsa-lib,
   at-spi2-core,
+  aws-lc,
   cairo,
   cacert,
   cctools,
@@ -162,7 +163,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   src = opencode.src;
   sourceRoot = "${opencode.src.name}/packages/desktop";
 
-  cargoHash = "sha256-0JNXE0KtXzThEn54+XV6t/MLteNsAQ+VUGAnyRqMnko=";
+  cargoHash = "sha256-ibELQ3gVLJycMhbNxwTm+GCtVoYXWQIEmyiIIPw5FA4=";
 
   cargoBuildFlags = [
     "-p"
@@ -197,6 +198,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     sqlite
     zstd
   ]
