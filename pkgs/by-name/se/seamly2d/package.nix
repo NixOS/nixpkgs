@@ -5,19 +5,10 @@
   libsForQt5,
   addDriverRunpath,
   poppler-utils,
-  libgbm,
   xvfb-run,
   fontconfig,
-  freetype,
-  libxrender,
-  libxi,
-  libxcb,
-  python3,
-  git,
+  xercesc,
 }:
-let
-  qtPython = python3.withPackages (pkgs: with pkgs; [ pyqt5 ]);
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "seamly2d";
   version = "2025.8.4.217";
@@ -30,18 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
-    libsForQt5.qtmultimedia
-    git
-    qtPython
-    libsForQt5.qtbase
+    qt6Packages.qtmultimedia
+    qt6Packages.qtbase
     poppler-utils
-    libsForQt5.qtxmlpatterns
-    libsForQt5.qtsvg
-    libgbm
-    freetype
-    libxi
-    libxrender
-    libxcb
+    qt6Packages.qtsvg
+    xercesc
   ];
 
   nativeBuildInputs = [
@@ -67,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-r"
     "CONFIG+=noDebugSymbols"
     "CONFIG+=no_ccache"
+    "QT_TOOL.lrelease.binary=${lib.getExe' qt6Packages.qttools "lrelease"}"
   ];
 
   installFlags = [ "INSTALL_ROOT=$(out)" ];
