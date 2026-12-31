@@ -25745,14 +25745,14 @@ final: prev: {
 
   vimtex = buildVimPlugin {
     pname = "vimtex";
-    version = "2.18";
+    version = "3.0";
     src = fetchFromGitHub {
-      owner = "lervag";
+      owner = "NvimTeX";
       repo = "vimtex";
-      tag = "v2.18";
-      hash = "sha256-8AYWjXAzaHJtYs0YEGtKjI52lyyYlpZRhmVOev4Tzs4=";
+      tag = "v3.0";
+      hash = "sha256-lOMUGZDHevZHj1XspXQsiIXeDbaAD0QFGGxtb/K/KRY=";
     };
-    meta.homepage = "https://github.com/lervag/vimtex/";
+    meta.homepage = "https://github.com/NvimTeX/vimtex/";
     meta.license = getLicenseFromSpdxId "MIT";
     meta.hydraPlatforms = [ ];
   };
