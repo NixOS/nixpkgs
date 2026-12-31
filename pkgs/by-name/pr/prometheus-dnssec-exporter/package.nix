@@ -2,10 +2,12 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  nix-update-script,
 }:
 buildGoModule (finalAttrs: {
   pname = "prometheus-dnssec-exporter";
   version = "0.2.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "chrj";
@@ -14,12 +16,18 @@ buildGoModule (finalAttrs: {
     hash = "sha256-gAZYhkIQFUrYQ4O0TYaoaoOAX1nlAvBazFrzX4fJKZI=";
   };
 
+  ldflags = [ "-s" ];
+
   vendorHash = "sha256-i5q8S29gkIdrf5EqGkZEYYEvG27hKAu2ydGbtwxUH7o=";
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
-    homepage = "https://github.com/chrj/prometheus-dnssec-exporter";
     description = "DNSSEC Exporter for Prometheus";
+    homepage = "https://github.com/chrj/prometheus-dnssec-exporter";
+    changelog = "https://github.com/chrj/prometheus-dnssec-exporter/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ swendel ];
+    mainProgram = "prometheus-dnssec-exporter";
   };
 })
