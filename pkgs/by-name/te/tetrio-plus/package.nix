@@ -13,6 +13,8 @@
 }:
 
 let
+  inherit (stdenv.hostPlatform) isDarwin;
+
   version = "0.28.5";
   tag = "electron-${version}-tetrio-v${tetrio-desktop.version}";
 
@@ -27,6 +29,12 @@ let
     yarnLock = "${src}/resources/desktop-ci/yarn.lock";
     hash = "sha256-ZU4ObEpJwnC71V5IemG5XWNbX/xvlWdKsXulus7ec5A=";
   };
+
+  vanillaAsar =
+    if isDarwin then
+      "${tetrio-desktop.src}/TETR.IO.app/Contents/Resources/app.asar"
+    else
+      "${tetrio-desktop.src}/opt/TETR.IO/resources/app.asar";
 
 in
 stdenv.mkDerivation (finalAttrs: {
@@ -45,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # tetrio-plus expects the vanilla asar to be extracted into 'out' and
     # 'out' is the directory containing the final patched asar's contents
-    asar extract ${tetrio-desktop.src}/opt/TETR.IO/resources/app.asar out
+    asar extract ${vanillaAsar} out
 
     # Install custom package.json/yarn.lock that describe the additional node
     # dependencies that tetrio-plus needs to run, and install them in our output
@@ -62,9 +70,15 @@ stdenv.mkDerivation (finalAttrs: {
 
     cd ..
 
+    ${lib.optionalString isDarwin ''
+      # This check isn't useful since the darwin asar's hash is different
+      substituteInPlace scripts/build-electron.js \
+        --replace-fail "actualHash.toLowerCase() != vanillaHash.toLowerCase()" "false"
+    ''}
+
     # The included build script expects the vanilla asar located here
     # This patches the vanilla code to load the tetrio-plus code
-    ln -s ${tetrio-desktop.src}/opt/TETR.IO/resources/app.asar app.asar
+    ln -s ${vanillaAsar} app.asar
     node ./scripts/build-electron.js
 
     # Actually install tetrio-plus where the above patch script expects
@@ -105,6 +119,6 @@ stdenv.mkDerivation (finalAttrs: {
       lib.licenses.unfree
     ];
     maintainers = with lib.maintainers; [ huantian ];
-    platforms = lib.platforms.linux;
+    inherit (tetrio-desktop.meta) platforms;
   };
 })
