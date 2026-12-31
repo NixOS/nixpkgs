@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "screen-message";
-  version = "0.29";
+  version = "0.29-unstable-2025-12-19";
 
   src = fetchFromGitHub {
     owner = "nomeata";
     repo = "screen-message";
     rev = finalAttrs.version;
-    hash = "sha256-fwKle+aXZuiNo5ksrigj7BGLv2fUILN2GluHHZ6co6s=";
+    hash = "sha256-MHQwkl4yFq+vDX5WIOh7Y3tKpmoz4WxrmBgecGJWk9Y=";
   };
 
   nativeBuildInputs = [
