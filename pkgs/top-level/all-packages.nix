@@ -4649,10 +4649,20 @@ with pkgs;
 
   mold = wrapBintoolsWith {
     bintools = mold-unwrapped;
-    extraBuildCommands = ''
-      wrap ${targetPackages.stdenv.cc.bintools.targetPrefix}ld.mold ${../build-support/bintools-wrapper/ld-wrapper.sh} ${mold-unwrapped}/bin/ld.mold
-      wrap ${targetPackages.stdenv.cc.bintools.targetPrefix}mold ${../build-support/bintools-wrapper/ld-wrapper.sh} ${mold-unwrapped}/bin/mold
-    '';
+    extraBuildCommands =
+      let
+        inherit (targetPackages.stdenv.cc.bintools) targetPrefix;
+        ldWrapper = ../build-support/bintools-wrapper/ld-wrapper.sh;
+        # mold only links Mach-O when run as ld64.mold, but GCC looks for ld.mold.
+        linker = if stdenv.targetPlatform.isDarwin then "ld64.mold" else "ld.mold";
+      in
+      ''
+        wrap ${targetPrefix}ld.mold ${ldWrapper} ${mold-unwrapped}/bin/${linker}
+        wrap ${targetPrefix}mold ${ldWrapper} ${mold-unwrapped}/bin/mold
+      ''
+      + lib.optionalString stdenv.targetPlatform.isDarwin ''
+        wrap ${targetPrefix}ld64.mold ${ldWrapper} ${mold-unwrapped}/bin/ld64.mold
+      '';
   };
 
   mopsa = ocamlPackages.mopsa.bin;

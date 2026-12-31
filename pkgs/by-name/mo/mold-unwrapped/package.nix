@@ -47,6 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     ln -s $out/bin/{,ld.}mold
+    ln -s $out/bin/{,ld64.}mold
 
     installManPage docs/mold.1
     ln -s $out/share/man/man1/{,ld.}mold.1.gz
@@ -57,24 +58,32 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { };
-    tests = lib.optionalAttrs stdenv.hostPlatform.isLinux (
+    tests =
       let
+        inherit (stdenv.hostPlatform) isDarwin isLinux;
         emulator = stdenv.hostPlatform.emulator buildPackages;
         helloTest =
           name: helloMold:
           let
-            command = "$READELF -p .comment ${lib.getExe helloMold}";
+            exe = lib.getExe helloMold;
+            # mold records its name in .comment (ELF) or its tool ID in LC_BUILD_VERSION (Mach-O).
+            command =
+              if isDarwin then
+                "$OBJDUMP --macho --non-verbose --private-headers ${exe}"
+              else
+                "$READELF -p .comment ${exe}";
+            marker = if isDarwin then "tool 54321" else "mold";
           in
           runCommandCC "mold-${name}-test" { passthru = { inherit helloMold; }; } ''
             echo "Testing running the 'hello' binary which should be linked with 'mold'" >&2
-            ${emulator} ${lib.getExe helloMold}
+            ${emulator} ${exe}
 
-            echo "Checking for mold in the '.comment' section" >&2
+            echo "Checking for '${marker}' in the output of '${command}'" >&2
             if output=$(${command} 2>&1); then
-              if grep -Fw -- "mold" - <<< "$output"; then
+              if grep -Fw -- "${marker}" - <<< "$output"; then
                 touch $out
               else
-                echo "No mention of 'mold' detected in the '.comment' section" >&2
+                echo "No mention of '${marker}' detected" >&2
                 echo "The command was:" >&2
                 echo "${command}" >&2
                 echo "The output was:" >&2
@@ -106,14 +115,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
             env.NIX_CFLAGS_LINK = toString (previousAttrs.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
           })
         );
+      }
+      # `mold -run` is not supported on Darwin.
+      // lib.optionalAttrs isLinux {
         run = runCommand "mold-run-test" { } ''
           ${emulator} ${lib.getExe mold-unwrapped} -run true
-          if [[ "$?" == 0 ]]; then
-            touch $out
-          fi
+          touch $out
         '';
-      }
-    );
+      };
   };
 
   meta = {
