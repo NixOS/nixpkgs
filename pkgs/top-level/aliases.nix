@@ -2550,6 +2550,7 @@ mapAliases {
   rewind-ai = throw "'rewind-ai' has been removed due to lack of maintenance upstream"; # Added 2025-08-03
   rfc-bibtex = throw "'rfc-bibtex' has been removed due to lack of maintenance upstream"; # Added 2026-12-27
   rHttp = rhttp; # Added 2026-07-05
+  riemann-dash = throw "'riemann-dash' has been removed as it was broken and has had no tagged upstream release since 2017"; # Added 2026-12-30
   rigsofrods = throw "'rigsofrods' has been renamed to/replaced by 'rigsofrods-bin'"; # Converted to throw 2025-10-27
   rili = throw "'rili' has been dropped in favor of its maintained fork 'li-ri'"; # Added 2026-01-03
   riot-redis = throw "'riot-redis' has been removed in favor of its successor 'riotx'"; # Added 2026-06-07

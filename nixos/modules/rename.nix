@@ -634,6 +634,9 @@ in
     (mkRemovedOptionModule [ "hardware" "xpad-noone" ] ''
       hardware.xpad-noone has been removed together with linuxPackages.xpad-noone because upstream discontinued xpad-noone after xone stopped blacklisting the in-tree xpad driver.
     '')
+    (mkRemovedOptionModule [ "services" "riemann-dash" ] ''
+      services.riemann-dash has been removed together with pkgs.riemann-dash.
+    '')
     # Do NOT add any option renames here, see top of the file
   ];
 }
