@@ -10,11 +10,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "daisydisk";
-  version = "4.34.2";
+  version = "4.34.5";
 
   src = fetchzip {
     url = "https://daisydiskapp.com/download/DaisyDisk.zip";
-    hash = "sha256-lSV367twsKDp0e5TsVYfjYO5GPcjtteBCxmUIOrz+0E=";
+    hash = "sha256-Tci4m50n1kEitrhtNKgLVp9OLsnyzR0iM+PVXRtGqDQ=";
     stripRoot = false;
   };
 
