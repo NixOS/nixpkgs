@@ -18,14 +18,14 @@
 }:
 
 let
-  version = "4.22.0";
+  version = "4.23.2";
   zitadelRepo = fetchFromGitHub {
     owner = "zitadel";
     repo = "zitadel";
     tag = "v${version}";
-    hash = "sha256-NaXwu+s+X1WpIKbQAtbizyA1rMEpJ2BPJs2KGn5kvo4=";
+    hash = "sha256-y849N/3wStjEOoKs2owdJInxfnf5fYjcsS7fQgyGiSA=";
   };
-  goModulesHash = "sha256-I06cv6p8YkEiYEAVUS+Ad6LBL7YQNiHsbg3DwDNY5vY=";
+  goModulesHash = "sha256-53fKw49mEvJCXTUDsbu3qKvmzTARRKWwJVdz0Ca0nh8=";
 
   buildZitadelProtocGen =
     name:
@@ -103,7 +103,7 @@ let
       protoc-gen-zitadel
     ];
     outputPath = ".artifacts";
-    hash = "sha256-zmPiMOg+WXzIC1gmaeFZjOSk+hLgNiLrNPF5GxNCZGw=";
+    hash = "sha256-3/zXszpjZnrAT3A7fhsipg+NsjEsA9lwhMXVYt8ibvc=";
   };
 in
 buildGoModule rec {
