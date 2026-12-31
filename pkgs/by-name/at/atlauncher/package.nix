@@ -2,7 +2,7 @@
   desktopToDarwinBundle,
   fetchFromGitHub,
   gradle_8,
-  jdk17_headless,
+  jdk17,
   jre,
   lib,
   makeWrapper,
@@ -29,13 +29,13 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "atlauncher";
-  version = "3.4.43.1";
+  version = "3.4.44.0";
 
   src = fetchFromGitHub {
     owner = "ATLauncher";
     repo = "ATLauncher";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-6XTPPGzCBfbpM7XOLCseW7c4P8V5Df9YQ6dvhNszXzo=";
+    hash = "sha256-KVYeuQWN00t2HGmQSoHN+D7c6bmxja0qC8T8tqWQvUY=";
   };
 
   patches = [
@@ -46,6 +46,17 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   # the app bundle plugin looks up /usr/libexec/java_home when applied on macOS,
   # nixpkgs only builds the jar
   ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [ ./remove-macappbundle.patch ];
+
+  # this test measures text, but the darwin sandbox has no access to the system fonts
+  postPatch = lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
+    cat >> build.gradle << 'EOF'
+    test {
+        filter {
+            excludeTestsMatching("com.atlauncher.gui.components.ConsoleTest.wrappedLinesStayInOrderAcrossWindowEdges")
+        }
+    }
+    EOF
+  '';
 
   nativeBuildInputs = [
     gradle
@@ -73,7 +84,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   gradleUpdateTask = "${finalAttrs.gradleBuildTask} test";
 
   gradleFlags = [
-    "-Dorg.gradle.java.home=${jdk17_headless.home}"
+    "-Dorg.gradle.java.home=${jdk17.home}"
   ];
 
   installPhase =
