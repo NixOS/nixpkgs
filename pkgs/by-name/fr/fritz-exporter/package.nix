@@ -3,12 +3,21 @@
   python3Packages,
   fetchFromGitHub,
   versionCheckHook,
+  fetchpatch,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "fritz-exporter";
   version = "4.1.0";
   pyproject = true;
+
+  patches = [
+    (fetchpatch {
+      name = "Fix-prometheus-client-0.27.patch";
+      url = "https://github.com/pdreker/fritz_exporter/commit/47b5d57894b95cf4769831b3c28497d2ec4b81de.patch";
+      hash = "sha256-twtFTVkPoZi9yVLYgIVZ+cIhJvo8WpLIaVcAuM8bRII=";
+    })
+  ];
 
   src = fetchFromGitHub {
     owner = "pdreker";
