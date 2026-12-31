@@ -3303,6 +3303,28 @@ with haskellLib;
   # 2026-11-05: Adapt tests to Botan 3.14, which rejects DSA groups with
   # q > 256 bits and reports PBKDF2 without a PRF as not implemented
   botan-low = appendPatch ./patches/botan-low-botan-3.14-tests.patch super.botan-low;
+
+  # 2026-12-30: 0.5.0.0 ports pcre-light from PCRE1 to PCRE2. It is newer than the
+  # Hackage snapshot pinned in pkgs/data/misc/hackage, so pin the source until the
+  # snapshot catches up; drop this override then.
+  pcre-light = overrideCabal (drv: {
+    version = "0.5.0.0";
+    src = pkgs.fetchurl {
+      url = "https://hackage.haskell.org/package/pcre-light-0.5.0.0/pcre-light-0.5.0.0.tar.gz";
+      hash = "sha256-BRCNauoiaMQnm4faZfhvQLhD+oIpZNQRiqvixZevxoE=";
+    };
+    # 0.5.0.0 has no Hackage revision; the generated entry's
+    # revision/editedCabalFile belong to 0.4.1.3.
+    revision = null;
+    editedCabalFile = null;
+    librarySystemDepends = (drv.librarySystemDepends or [ ]) ++ [ pkgs.pcre2 ];
+  }) super.pcre-light;
+
+  # 2026-12-30: test suite connects to a live postgres on 127.0.0.1:5432
+  postgresql-simple-interval = dontCheck super.postgresql-simple-interval;
+
+  # 2026-12-31: 3.0.1.0's executable wants optparse-applicative >=0.15 && <0.19
+  one-time-password = doJailbreak super.one-time-password;
 }
 // import ./configuration-tensorflow.nix { inherit pkgs haskellLib; } self super
 

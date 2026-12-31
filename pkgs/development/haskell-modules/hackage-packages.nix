@@ -528178,9 +528178,7 @@ self: {
       ];
       description = "HMAC-Based and Time-Based One-Time Passwords";
       license = lib.meta.getLicenseFromSpdxId "MIT";
-      hydraPlatforms = lib.platforms.none;
       mainProgram = "one-time-password";
-      broken = true;
     }
   ) { };
 
@@ -548574,6 +548572,7 @@ self: {
       license = lib.licenses.publicDomain;
       hydraPlatforms = lib.platforms.none;
       maintainers = [ lib.maintainers.mpscholten ];
+      broken = true;
     }
   ) { };
 
@@ -548629,8 +548628,6 @@ self: {
       ];
       description = "Portable regex library for Perl 5 compatible regular expressions";
       license = lib.licenses.bsd3;
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { pcre = null; };
 
@@ -575036,8 +575033,6 @@ self: {
       ];
       description = "A simple interval type for PostgreSQL";
       license = lib.meta.getLicenseFromSpdxId "0BSD";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 

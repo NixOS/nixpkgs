@@ -4608,7 +4608,6 @@ broken-packages:
   - one # failure in job https://hydra.nixos.org/build/325268995 at 2026-04-12
   - one-line-aeson-text # failure in job https://hydra.nixos.org/build/307520746 at 2025-09-19
   - one-liner-instances # failure in Running phase: configurePhase in job https://hydra.nixos.org/build/357008574 at 2026-12-23
-  - one-time-password # failure in Running phase: configurePhase in job https://hydra.nixos.org/build/357008607 at 2026-12-23
   - oneormore # failure in job https://hydra.nixos.org/build/233242475 at 2023-09-02
   - online # failure in job https://hydra.nixos.org/build/233195360 at 2023-09-02
   - onpartitions # failure in job https://hydra.nixos.org/build/233226163 at 2023-09-02
@@ -4849,7 +4848,7 @@ broken-packages:
   - pcf-font-embed # failure in job https://hydra.nixos.org/build/233246806 at 2023-09-02
   - pcgen # failure in job https://hydra.nixos.org/build/233195356 at 2023-09-02
   - PCLT # failure in job https://hydra.nixos.org/build/233246845 at 2023-09-02
-  - pcre-light # depends on pcre, which has been dropped from Nixpkgs
+  - pcre-heavy # 1.0.0.4 calls pcre-light internals (c_pcre_exec); needs an upstream PCRE2 port
   - pcre-light-extra # failure in job https://hydra.nixos.org/build/233194585 at 2023-09-02
   - pcubature # failure in job https://hydra.nixos.org/build/253698476 at 2024-03-31
   - pdf-slave-template # failure in job https://hydra.nixos.org/build/233217870 at 2023-09-02
@@ -5111,7 +5110,6 @@ broken-packages:
   - postgresql-replicant # failure in job https://hydra.nixos.org/build/233247943 at 2023-09-02
   - postgresql-resilient # failure in job https://hydra.nixos.org/build/233212362 at 2023-09-02
   - postgresql-simple-bind # failure in job https://hydra.nixos.org/build/233220640 at 2023-09-02
-  - postgresql-simple-interval # failure in job https://hydra.nixos.org/build/307611243 at 2025-09-19
   - postgresql-simple-named # failure in job https://hydra.nixos.org/build/233202481 at 2023-09-02
   - postgresql-simple-opts # failure in job https://hydra.nixos.org/build/252718901 at 2024-03-16
   - postgresql-simple-sop # failure in job https://hydra.nixos.org/build/233249757 at 2023-09-02
