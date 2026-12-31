@@ -943,6 +943,7 @@
   ./services/misc/gpsd.nix
   ./services/misc/graphical-desktop.nix
   ./services/misc/greenclip.nix
+  ./services/misc/grokmirror.nix
   ./services/misc/guix
   ./services/misc/headphones.nix
   ./services/misc/heisenbridge.nix
