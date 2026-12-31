@@ -6685,6 +6685,11 @@
     githubId = 160084;
     name = "Daniel Sidhion";
   };
+  danielsrojo = {
+    github = "DanielSRojo";
+    githubId = 66113104;
+    name = "Daniel S. Rojo";
+  };
   danihek = {
     email = "danihek07@gmail.com";
     github = "danihek";
