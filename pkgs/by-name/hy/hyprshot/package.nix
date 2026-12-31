@@ -24,6 +24,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-9taTmV357cWglMGuN3NLq3bfNneFthwV6y+Ml4qEeHA=";
   };
 
+  patches = [
+    # Fix clipboard wipe and false notification on cancelled selection
+    # https://github.com/Gustash/Hyprshot/pull/156
+    ./fix-cancel-clipboard-wipe.patch
+  ];
+
   nativeBuildInputs = [ makeWrapper ];
 
   installPhase = ''

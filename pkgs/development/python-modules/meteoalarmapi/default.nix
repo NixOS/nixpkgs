@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "meteoalarmapi";
-  version = "0.12.0";
+  version = "0.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mastermc0";
     repo = "meteoalarmapi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xXZnovMDX4YJGfi6XM9CEX5q/wZ8WHmwDr9+084SSY0=";
+    hash = "sha256-1zQ2flLXNO69E2m2C8AL+TtGnBY7HmtVymmxR73lM3g=";
   };
 
   build-system = [ hatchling ];

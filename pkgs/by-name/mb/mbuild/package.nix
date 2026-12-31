@@ -19,6 +19,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   build-system = with python3Packages; [ setuptools ];
 
+  postPatch = ''
+    # https://github.com/intelxed/mbuild/issues/66
+    substituteInPlace setup.py \
+      --replace-fail "version='0.2496'" "version='${finalAttrs.version}'"
+  '';
+
   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 
   meta = {
