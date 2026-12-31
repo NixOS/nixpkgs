@@ -29,11 +29,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     changelog = "https://github.com/manic-systems/rom/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.eupl12;
     maintainers = with lib.maintainers; [
-      faukah
-      amaanq
-      NotAShelf
       qweered
     ];
+    teams = [ lib.teams.manic-systems ];
     mainProgram = "rom";
   };
 })
