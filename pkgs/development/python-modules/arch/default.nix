@@ -22,20 +22,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "arch";
-  version = "8.0.0";
+  version = "9.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bashtage";
     repo = "arch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qw8sSgsMu6YTiQlzsrePnDKkFBtrxD9RK6ZZE5jFeX0=";
+    hash = "sha256-sMB/lcjqol3gjpaDuXAbCBQMUfKW/fhk280VBxeBofo=";
   };
 
   # nixpkgs ships setuptools-scm 10, upstream pins <10
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail '"setuptools_scm>=9.2.0,<10"' '"setuptools_scm"'
+      --replace-fail '"setuptools-scm>=9.2.0,<10"' '"setuptools_scm"'
   '';
 
   build-system = [
