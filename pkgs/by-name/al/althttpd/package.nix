@@ -8,12 +8,12 @@
 
 stdenv.mkDerivation {
   pname = "althttpd";
-  version = "0-unstable-2026-10-29";
+  version = "0-unstable-2026-12-25";
 
   src = fetchfossil {
     url = "https://sqlite.org/althttpd/";
-    rev = "eb0de533f4f7f663";
-    hash = "sha256-J2ul+cJ6cfI3tAOHZOPmB7fKdwYoKnjXoadBvZmqZ9s=";
+    rev = "f916dcd29c382f81";
+    hash = "sha256-NYvaZ64T3/Wn/RF710R/nYeN5Jk2+oQe2NzrTfg/0qo=";
   };
 
   buildInputs = [ openssl ];
