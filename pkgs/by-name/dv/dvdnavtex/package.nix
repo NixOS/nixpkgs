@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/CraigWatt/dvdnavtex";
     changelog = "https://github.com/CraigWatt/dvdnavtex/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.gpl2Plus;
-    maintainers = [ lib.maintainers.CraigWatt ];
+    maintainers = with lib.maintainers; [ CraigWatt ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     mainProgram = "dvdnavtex";
   };
