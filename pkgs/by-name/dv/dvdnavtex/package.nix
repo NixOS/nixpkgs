@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Extract DVD-Video titles as VOB files and count navigation packets";
     homepage = "https://github.com/CraigWatt/dvdnavtex";
-    changelog = "https://github.com/CraigWatt/dvdnavtex/blob/v${finalAttrs.version}/CHANGELOG.md";
+    changelog = "https://github.com/CraigWatt/dvdnavtex/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.gpl2Plus;
     maintainers = [ lib.maintainers.CraigWatt ];
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
