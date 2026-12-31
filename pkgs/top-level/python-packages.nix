@@ -3483,6 +3483,8 @@ self: super: with self; {
 
   colcon-cmake = callPackage ../development/python-modules/colcon-cmake { };
 
+  colcon-common-extensions = callPackage ../development/python-modules/colcon-common-extensions { };
+
   colcon-coveragepy-result = callPackage ../development/python-modules/colcon-coveragepy-result { };
 
   colcon-defaults = callPackage ../development/python-modules/colcon-defaults { };
