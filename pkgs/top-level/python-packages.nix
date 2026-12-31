@@ -4091,6 +4091,8 @@ self: super: with self; {
 
   cyscale = callPackage ../development/python-modules/cyscale { };
 
+  cyseq = callPackage ../development/python-modules/cyseq { };
+
   cysignals = callPackage ../development/python-modules/cysignals { };
 
   cython = callPackage ../development/python-modules/cython { };
