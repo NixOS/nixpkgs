@@ -2863,13 +2863,13 @@ with pkgs;
     if stdenv.cc.isGNU then
       stdenv
     else
-      stdenv.override {
+      stdenv.override (old: {
         cc = buildPackages.gcc;
         allowedRequisites = null;
-        # Remove libcxx/libcxxabi, and add clang for AS if on darwin (it uses
-        # clang's internal assembler).
-        extraBuildInputs = lib.optional stdenv.hostPlatform.isDarwin clang.cc;
-      };
+        # Add clang for AS if on darwin (it uses clang's internal assembler).
+        extraBuildInputs =
+          (old.extraBuildInputs or [ ]) ++ lib.optional stdenv.hostPlatform.isDarwin clang.cc;
+      });
 
   gcc13Stdenv = overrideCC gccStdenv buildPackages.gcc13;
   gcc14Stdenv = overrideCC gccStdenv buildPackages.gcc14;
