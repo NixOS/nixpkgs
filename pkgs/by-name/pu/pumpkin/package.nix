@@ -3,27 +3,16 @@
   rustPlatform,
   fetchurl,
   fetchFromGitHub,
-  aws-lc,
   pkg-config,
+  aws-lc,
   zstd,
-  nix-update-script,
   nixosTests,
 }:
-let
-  # As per https://github.com/Pumpkin-MC/Pumpkin/blob/master/flake.nix :
-  # > The vanilla datapack is not in the repository. The pumpkin-data build script
-  # > downloads the server jar for it, which the build sandbox forbids, so fetch the
-  # > jar here and hand it to the script. Keep the url and hash in step with
-  # > MC_VERSION in crates/pumpkin-data/build.rs.
-  #
-  # (The license should stay the same however, since this jar file is only used for building
-  # pumpkin's binary, and not redistributed)
-  minecraft-server-jar = fetchurl {
-    url = "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar";
-    hash = "sha256-G3EIAi1ziqVYrkg0zDYfn8AIL2O51JYvIbGRhm5iRl0=";
-  };
-in
 
+let
+  deps = import ./deps.nix { inherit fetchurl; };
+  inherit (deps) minecraft-server-jar;
+in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "pumpkin";
   version = "0.3.0+26.4-26.70";
@@ -78,7 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   doCheck = true;
 
   passthru = {
-    updateScript = nix-update-script { };
+    updateScript = ./update.sh;
     tests = {
       nixos = nixosTests.pumpkin;
     };
