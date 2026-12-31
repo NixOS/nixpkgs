@@ -54,7 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   enableParallelBuilding = true;
 
-  env = lib.optionalAttrs stdenv.cc.isGNU {
+  # Breaks tests on i686, possibly more targets, for 10% icount gain. Feel free to remove this if it ever becomes a real problem. -K900
+  env = lib.optionalAttrs (stdenv.cc.isGNU && !stdenv.hostPlatform.isi686) {
     NIX_CFLAGS_COMPILE = "-flto -ffat-lto-objects -fno-semantic-interposition";
   };
 
