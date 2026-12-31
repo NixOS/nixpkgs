@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "md4c";
-  version = "0.5.3";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "mity";
     repo = "md4c";
-    tag = "release-${finalAttrs.version}";
-    hash = "sha256-rsNJlNLsmTEiAARqQ5TovNWmHNikMiRi8eEyn8o43ao=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-n7uYNZLcIWab1d1vpcfCvxdXsyTRoG7BVGsk9hDPKDw=";
   };
 
   outputs = [
@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
         "Unicode"). See more details below.
       - Permissive license: MD4C is available under the MIT license.
     '';
-    changelog = "https://github.com/mity/md4c/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+    changelog = "https://github.com/mity/md4c/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = [ ];
     mainProgram = "md2html";
