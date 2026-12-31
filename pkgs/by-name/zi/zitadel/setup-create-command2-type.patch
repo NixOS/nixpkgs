@@ -1,0 +1,44 @@
+From c4ac8a10324a6f4fcbaaf44b5aa4c97ceb2411df Mon Sep 17 00:00:00 2001
+From: Byte Flavour <synapse@byteflavour.dev>
+Date: Tue, 3 Nov 2026 22:39:47 +0100
+Subject: [PATCH] fix(setup): create eventstore.command2 in step 64
+
+Step 64 uses eventstore.command2, which step 40 creates on new databases
+and step 70 on existing ones. But databases set up before #12261 skip
+step 40 as already done, and step 70 runs after step 64, so setup fails
+with "type eventstore.command2[] does not exist" on every database that
+never ran step 64, for example v2.71.x ones.
+
+Create the type in step 64 as well, with the same idempotent block as
+step 70.
+
+Assisted-by: Claude Code (Claude Opus 5.5)
+---
+ cmd/setup/64.sql | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/cmd/setup/64.sql b/cmd/setup/64.sql
+index 6a6a41db4101ef222d4a61a2f3cdef8f0d8647fb..81cbbc89923cbc00ddc71256b7078246be66bfd2 100644
+--- a/cmd/setup/64.sql
++++ b/cmd/setup/64.sql
+@@ -1,3 +1,20 @@
++-- represents an event to be created.
++DO $$ BEGIN
++    CREATE TYPE eventstore.command2 AS (
++        instance_id TEXT
++        , aggregate_type TEXT
++        , aggregate_id TEXT
++        , command_type TEXT
++        , revision INT2
++        , payload JSONB
++        , creator TEXT
++        , owner TEXT
++        , enforce_owner BOOLEAN
++    );
++EXCEPTION
++    WHEN duplicate_object THEN null;
++END $$;
++
+ DO $$ BEGIN
+     CREATE TYPE eventstore.latest_command AS (
+         instance_id TEXT

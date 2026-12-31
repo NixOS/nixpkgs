@@ -3,7 +3,6 @@
   buildGoModule,
   callPackage,
   fetchFromGitHub,
-  fetchpatch2,
   lib,
 
   buf,
@@ -115,13 +114,12 @@ buildGoModule rec {
 
   patches = [
     # Fix setup of databases created by 2.71.x, which fails at step 64 with
-    # "type eventstore.command2[] does not exist".
+    # "type eventstore.command2[] does not exist". Upstream closed the pull
+    # request without merging it, because it supports upgrading to 4.x only
+    # by way of 3.4.x, which is not packaged here.
     # https://github.com/zitadel/zitadel/issues/13039
-    (fetchpatch2 {
-      name = "zitadel-setup-create-command2-type.patch";
-      url = "https://github.com/zitadel/zitadel/commit/c4ac8a10324a6f4fcbaaf44b5aa4c97ceb2411df.patch?full_index=1";
-      hash = "sha256-/ptaQgaCIVElv1xpEjd+HEr761FtnV9mheNW+mnqyZU=";
-    })
+    # https://github.com/zitadel/zitadel/pull/13040
+    ./setup-create-command2-type.patch
   ];
 
   nativeBuildInputs = [
