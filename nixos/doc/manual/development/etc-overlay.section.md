@@ -1,7 +1,7 @@
 # `/etc` via overlay filesystem {#sec-etc-overlay}
 
 ::: {.note}
-This is experimental and requires a kernel version >= 6.6 because it uses
+This is experimental and requires a kernel version >= 6.15 because it uses
 new overlay features and relies on the new mount API.
 :::
 

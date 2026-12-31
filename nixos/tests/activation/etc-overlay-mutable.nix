@@ -12,6 +12,10 @@
       system.etc.overlay.mutable = true;
 
       environment.etc = {
+        lowerfilemount = {
+          text = "";
+          mode = "0644";
+        };
         modetest = {
           text = "foo";
           mode = "300";
@@ -39,6 +43,25 @@
         };
       };
 
+      # The state on its own filesystem must be mounted before the initrd uses it.
+      virtualisation.emptyDiskImages = [ 256 ];
+      virtualisation.fileSystems."/.rw-etc" = {
+        device = "/dev/vdb";
+        fsType = "ext4";
+        autoFormat = true;
+      };
+      # Without this delay the mount can win the race by chance.
+      boot.initrd.systemd.services.delay-rw-etc = {
+        wantedBy = [ "sysroot-.rw\\x2detc.mount" ];
+        before = [ "sysroot-.rw\\x2detc.mount" ];
+        after = [ "sysroot-nix-store.mount" ];
+        unitConfig.DefaultDependencies = false;
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "/bin/sleep 3";
+        };
+      };
+
       specialisation.new-generation.configuration = {
         environment.etc."newgen".text = "newgen";
         # Regression test for https://github.com/NixOS/nixpkgs/issues/505475:
@@ -53,19 +76,15 @@
       };
     };
 
-  testScript = # python
+  testScript =
+    { nodes, ... }:
+    # python
     ''
       newergen = machine.succeed("realpath /run/current-system/specialisation/newer-generation/bin/switch-to-configuration").rstrip()
 
-      with subtest("/run/nixos-etc-metadata/ is mounted"):
-        print(machine.succeed("mountpoint /run/nixos-etc-metadata"))
-
-      with subtest("No temporary files leaked into stage 2"):
-        machine.succeed("[ ! -e /etc-metadata-image ]")
-        machine.succeed("[ ! -e /etc-basedir ]")
-
       with subtest("/etc is mounted as an overlay"):
         machine.succeed("findmnt --kernel --type overlay /etc")
+        machine.succeed("findmnt --noheadings /.rw-etc")
 
       with subtest("modes work correctly"):
         machine.succeed("stat --format '%F' /etc/modetest | tee /dev/stderr | grep -Eq '^regular file$'")
@@ -80,25 +99,37 @@
         machine.succeed("test -d /.rw-etc/upper/nixos")
         print(machine.succeed("getfattr -h -d -m 'trusted.overlay' /.rw-etc/upper/nixos 2>&1 || true"))
 
+      # The metadata layer is passed to overlayfs by fd, so it is not
+      # visible in the filesystem. Loop-mount the image to inspect it.
+      machine.succeed("mkdir -p /tmp/etc-metadata && mount -t erofs -o ro,loop ${nodes.machine.system.build.etcMetadataImage} /tmp/etc-metadata")
+
       with subtest("small regular files are inlined into the metadata image"):
         assert machine.succeed("cat /etc/inlinetest") == "inline-content\n"
         machine.succeed("stat --format '%a' /etc/inlinetest | tee /dev/stderr | grep -Eq '^640$'")
         # Inlined files are stored in the metadata erofs image, not redirected
         # to the basedir data layer, so they carry no overlay redirect xattr.
-        machine.fail("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/inlinetest")
+        machine.fail("getfattr -h -n trusted.overlay.redirect /tmp/etc-metadata/inlinetest")
 
       with subtest("empty regular files are served from the metadata image"):
         assert machine.succeed("cat /etc/emptytest") == ""
         machine.succeed("stat --format '%F %s %a' /etc/emptytest | tee /dev/stderr | grep -Eq '^regular empty file 0 644$'")
-        machine.fail("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/emptytest")
+        machine.fail("getfattr -h -n trusted.overlay.redirect /tmp/etc-metadata/emptytest")
 
       with subtest("large regular files are served from the basedir"):
         assert machine.succeed("wc -c < /etc/bigfile").strip() == "5000"
         assert machine.succeed("head -c 10 /etc/bigfile") == "aaaaaaaaaa"
-        machine.succeed("getfattr -h -n trusted.overlay.redirect /run/nixos-etc-metadata/bigfile")
+        machine.succeed("getfattr -h -n trusted.overlay.redirect /tmp/etc-metadata/bigfile")
 
-      with subtest("switching to the same generation"):
+      machine.succeed("umount /tmp/etc-metadata")
+
+      with subtest("switching to the same generation does not remount"):
+        out = machine.succeed("/run/current-system/bin/switch-to-configuration test 2>&1")
+        assert "/etc is already up to date" in out, out
+
+      with subtest("a switch restores /etc/static"):
+        machine.succeed("ln -sfn /nonexistent /etc/static")
         machine.succeed("/run/current-system/bin/switch-to-configuration test")
+        assert machine.succeed("readlink /etc/static") == "${nodes.machine.system.build.etc}/etc\n"
 
       with subtest("the initrd didn't get rebuilt"):
         machine.succeed("test /run/current-system/initrd -ef /run/current-system/specialisation/new-generation/initrd")
@@ -107,16 +138,26 @@
         machine.fail("stat /etc/newgen")
         machine.succeed("echo -n 'mutable' > /etc/mutable")
 
-        # Directory
+        # Users can mount things on paths that are not UTF-8.
+        machine.succeed(r"mkdir $'/tmp/\xff' && mount -t tmpfs tmpfs $'/tmp/\xff'")
+
+        # Directory submount, target only in upperdir.
         machine.succeed("mkdir /etc/mountpoint")
         machine.succeed("mount -t tmpfs tmpfs /etc/mountpoint")
         machine.succeed("touch /etc/mountpoint/extra-file")
 
-        # File
+        # File submount, target only in upperdir.
         machine.succeed("touch /etc/filemount")
         machine.succeed("mount --bind /dev/null /etc/filemount")
 
-        machine.succeed("/run/current-system/specialisation/new-generation/bin/switch-to-configuration switch")
+        # File submount, target only in lowerdir.
+        machine.succeed("mount --bind /dev/null /etc/lowerfilemount")
+
+        # RestrictSUIDSGID= makes openat2 fail with ENOSYS.
+        machine.succeed(
+            "systemd-run --wait --collect --pipe -p RestrictSUIDSGID=yes -- "
+            "/run/current-system/specialisation/new-generation/bin/switch-to-configuration switch"
+        )
 
         assert machine.succeed("cat /etc/newgen") == "newgen"
         assert machine.succeed("cat /etc/mutable") == "mutable"
@@ -133,19 +174,11 @@
         print(machine.succeed("findmnt /etc/mountpoint"))
         print(machine.succeed("stat /etc/mountpoint/extra-file"))
         print(machine.succeed("findmnt /etc/filemount"))
+        print(machine.succeed("findmnt /etc/lowerfilemount"))
+        machine.fail("test -e /.rw-etc/upper/lowerfilemount")
 
         machine.succeed(f"{newergen} switch")
         assert machine.succeed("cat /etc/newergen") == "newergen"
-
-        tmpMounts = machine.succeed("find /run -maxdepth 1 -type d -regex '/run/nixos-etc\\..*'").rstrip()
-        print(tmpMounts)
-        metaMounts = machine.succeed("find /run -maxdepth 1 -type d -regex '/run/nixos-etc-metadata.*'").rstrip()
-        print(metaMounts)
-
-        numOfTmpMounts = len(tmpMounts.splitlines())
-        numOfMetaMounts = len(metaMounts.splitlines())
-        assert numOfTmpMounts == 0, f"Found {numOfTmpMounts} remaining tmpmounts"
-        assert numOfMetaMounts == 1, f"Found {numOfMetaMounts} remaining metamounts"
 
       with subtest("stale opaque markers are cleared by initrd on boot (NixOS/nixpkgs#505475)"):
         # Simulate the bug precondition: an opaque /pam.d in the upperdir.
@@ -154,11 +187,11 @@
         machine.succeed("setfattr -h -n trusted.overlay.opaque -v y /.rw-etc/upper/pam.d")
         machine.succeed("getfattr -h -n trusted.overlay.opaque /.rw-etc/upper/pam.d")
         # Also create a non-opaque upperdir directory that exists in the
-        # metadata layer, to ensure clear-etc-opaque tolerates the
-        # already-clear case.
+        # metadata layer, to ensure the cleanup tolerates the already-clear
+        # case.
         machine.succeed("mkdir -p /.rw-etc/upper/systemd")
 
-        # Reboot and verify the initrd rw-etc service cleared the opaque marker.
+        # Reboot and verify the initrd cleared the opaque marker.
         machine.shutdown()
         machine.start()
         machine.wait_for_unit("multi-user.target")

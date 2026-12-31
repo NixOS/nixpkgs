@@ -1,4 +1,4 @@
-use std::fs;
+use std::{fs, path::Path};
 
 use anyhow::{Context, Result};
 
@@ -9,7 +9,7 @@ pub struct Mounts {
 #[derive(Debug)]
 pub struct Mount {
     _spec: String,
-    file: String,
+    pub file: String,
     _vfstype: String,
     pub mntopts: MntOpts,
 }
@@ -21,18 +21,19 @@ pub struct MntOpts {
 
 impl Mounts {
     pub fn parse_from_proc_mounts() -> Result<Self> {
-        let proc_mounts =
-            fs::read_to_string("/proc/mounts").context("Failed to read /proc/mounts")?;
-        Self::parse(&proc_mounts)
+        // Anyone can mount something with a path that is not UTF-8.
+        let proc_mounts = fs::read("/proc/mounts").context("Failed to read /proc/mounts")?;
+        Self::parse(&String::from_utf8_lossy(&proc_mounts))
     }
 
     fn parse(s: &str) -> Result<Self> {
         let mut inner = Vec::new();
         for line in s.lines() {
-            let mut split = line.split_whitespace();
+            // The first field can be empty.
+            let mut split = line.split(' ');
             let mount = Mount {
-                _spec: split.next().context("Failed to parse spec")?.to_string(),
-                file: split.next().context("Failed to parse file")?.to_string(),
+                _spec: unescape(split.next().context("Failed to parse spec")?),
+                file: unescape(split.next().context("Failed to parse file")?),
                 _vfstype: split.next().context("Failed to parse vfstype")?.to_string(),
                 mntopts: MntOpts::parse(split.next().context("Failed to parse mntopts")?),
             };
@@ -44,6 +45,36 @@ impl Mounts {
     pub fn find_mountpoint(&self, mountpoint: &str) -> Option<&Mount> {
         self.inner.iter().rev().find(|m| m.file == mountpoint)
     }
+
+    /// The outermost mountpoints below `path`, relative to it.
+    pub fn outermost_below(&self, path: &str) -> Vec<&str> {
+        let mut below: Vec<&Path> = self
+            .inner
+            .iter()
+            .filter_map(|m| Path::new(&m.file).strip_prefix(path).ok())
+            .filter(|rel| !rel.as_os_str().is_empty())
+            .collect();
+        // Compares components, so a path comes before what is below it.
+        below.sort();
+        let mut outermost: Vec<&Path> = Vec::new();
+        for rel in below {
+            if !outermost.last().is_some_and(|last| rel.starts_with(last)) {
+                outermost.push(rel);
+            }
+        }
+        outermost.iter().filter_map(|rel| rel.to_str()).collect()
+    }
+}
+
+/// Undo the escaping of ` `, `\t`, `\n`, `#` and `\` in `/proc/mounts`
+/// (`mangle()` in `fs/proc_namespace.c`).
+fn unescape(field: &str) -> String {
+    field
+        .replace("\\040", " ")
+        .replace("\\011", "\t")
+        .replace("\\012", "\n")
+        .replace("\\043", "#")
+        .replace("\\134", "\\")
 }
 
 impl MntOpts {
@@ -58,6 +89,10 @@ impl MntOpts {
 
     pub fn contains(&self, s: &str) -> bool {
         self.inner.contains(&s.to_string())
+    }
+
+    pub fn mentions(&self, s: &str) -> bool {
+        self.inner.iter().any(|o| o.contains(s))
     }
 }
 
@@ -98,6 +133,40 @@ mod tests {
             assert!(!nix_store_mount.mntopts.contains("no"));
         }
 
+        Ok(())
+    }
+
+    #[test]
+    fn finds_outermost_mountpoints() -> Result<()> {
+        let mounts = Mounts::parse(indoc! {r"
+            overlay /etc overlay ro 0 0
+            tmpfs /etc/nested/a tmpfs rw 0 0
+            tmpfs /etc/nested tmpfs rw 0 0
+            tmpfs /etc/nested-too tmpfs rw 0 0
+            tmpfs /etc/nested/a/b tmpfs rw 0 0
+            tmpfs /etc/with\040space tmpfs rw 0 0
+            tmpfs /etc/nested tmpfs rw 0 0
+            tmpfs /etcetera/x tmpfs rw 0 0
+        "})?;
+        assert_eq!(
+            mounts.outermost_below("/etc"),
+            ["nested", "nested-too", "with space"]
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn parses_mounts_without_source() -> Result<()> {
+        let mounts = Mounts::parse(" /etc/mnt tmpfs rw 0 0\n")?;
+        assert!(mounts.find_mountpoint("/etc/mnt").is_some());
+        Ok(())
+    }
+
+    #[test]
+    fn unescapes_whitespace_in_paths() -> Result<()> {
+        let mounts =
+            Mounts::parse("tmpfs /etc/a\\040b\\011c\\012d\\043e\\134f\\134040 tmpfs rw 0 0\n")?;
+        assert!(mounts.find_mountpoint("/etc/a b\tc\nd#e\\f\\040").is_some());
         Ok(())
     }
 }
