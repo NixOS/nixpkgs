@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-tabulate";
-  version = "0.10.0.20261217";
+  version = "0.10.0.20261223";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_tabulate";
     inherit (finalAttrs) version;
-    hash = "sha256-aW1qWwWfsKIgNYVWhHt6Rgv8cJYmUteBePIuLLdRsws=";
+    hash = "sha256-2YrdwxXaVYtE43JLZc2n1fmcS9NwAd4cgxRJ9eTbEzY=";
   };
 
   build-system = [ setuptools ];
