@@ -18,7 +18,7 @@
   watchdog,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "cement";
   version = "3.0.16";
   pyproject = true;
@@ -26,7 +26,7 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "datafolklabs";
     repo = "cement";
-    tag = version;
+    tag = finalAttrs.version;
     hash = "sha256-oSVZrplmcZbN5engQ54f5siLNWoR13qcKuhxNA62jDU=";
   };
 
@@ -54,7 +54,7 @@ buildPythonPackage rec {
     pytestCheckHook
     requests
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   pythonImportsCheck = [ "cement" ];
 
@@ -78,9 +78,9 @@ buildPythonPackage rec {
   meta = {
     description = "CLI Application Framework for Python";
     homepage = "https://builtoncement.com/";
-    changelog = "https://github.com/datafolklabs/cement/blob/${version}/CHANGELOG.md";
+    changelog = "https://github.com/datafolklabs/cement/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ eqyiel ];
     mainProgram = "cement";
   };
-}
+})
