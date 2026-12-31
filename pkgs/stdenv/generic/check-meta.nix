@@ -257,6 +257,8 @@ let
         both
         not
         derivation
+        maintainer
+        team
         ;
       platforms = listOf (either str attrs); # see lib.meta.platformMatch
     in
@@ -278,9 +280,9 @@ let
         in
         either licenseType (listOf licenseType);
       sourceProvenance = listOf attrs;
-      maintainers = listOf attrs; # TODO use the maintainer type from lib/tests/maintainer-module.nix
-      nonTeamMaintainers = listOf attrs; # TODO use the maintainer type from lib/tests/maintainer-module.nix
-      teams = listOf attrs; # TODO similar to maintainers, use a teams type
+      maintainers = listOf maintainer;
+      nonTeamMaintainers = listOf maintainer;
+      teams = listOf team;
       priority = int;
       pkgConfigModules = listOf str;
       cmakeConfigModules = listOf str;

@@ -65,6 +65,11 @@ lib.fix (self: {
     verify = isInt;
   };
 
+  unsigned = {
+    name = "unsigned int";
+    verify = v: isInt v && v >= 0;
+  };
+
   float = {
     name = "float";
     verify = isFloat;
@@ -83,6 +88,11 @@ lib.fix (self: {
   list = {
     name = "list";
     verify = isList;
+  };
+
+  null = {
+    name = "null";
+    verify = v: v == null;
   };
 
   attrsOf =
@@ -234,4 +244,28 @@ lib.fix (self: {
           ) (attrNames v);
     };
 
+  # TODO: unify this with lib/tests/maintainer-module.nix.
+  # See https://github.com/NixOS/nixpkgs/pull/273935#issuecomment-1854173100
+  maintainer = self.record {
+    name = self.str;
+    github = self.str;
+    githubId = self.unsigned;
+    email = self.str;
+    matrix = self.str;
+    keys = self.listOf (
+      self.record {
+        fingerprint = self.str;
+      }
+    );
+  };
+
+  team = self.record {
+    members = self.listOf self.maintainer;
+    scope = self.str;
+    shortName = self.str;
+    enableFeatureFreezePing = self.bool;
+    github = self.str;
+    githubId = self.unsigned;
+    githubMaintainers = self.listOf self.maintainer;
+  };
 })
