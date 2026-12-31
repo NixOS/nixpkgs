@@ -41,22 +41,16 @@ in
       '';
     };
 
-    listenAddress = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-      description = ''
-        Listen address as host IP and port definition.
-      '';
-      example = ":9204";
-    };
-
     resolvers = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
       description = ''
         DNSSEC capable resolver to be used for the check.
       '';
-      example = [ "0.0.0.0:53" ];
+      example = [
+        "0.0.0.0:53"
+        "8.8.8.8"
+      ];
     };
 
     timeout = lib.mkOption {
@@ -68,13 +62,6 @@ in
       example = "10s";
     };
 
-    extraFlags = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [ ];
-      description = ''
-        Extra commandline options when launching Prometheus.
-      '';
-    };
   };
 
   serviceOpts = {
@@ -86,7 +73,7 @@ in
             [ "${lib.getExe cfg.package}" ]
             ++ lib.optionals (cfg.configuration != null) [ "-config ${configFile}" ]
             ++ lib.optionals (cfg.listenAddress != null) [
-              "-listen-address ${lib.escapeShellArg cfg.listenAddress}"
+              "-listen-address ${lib.escapeShellArg cfg.listenAddress}:${toString cfg.port}"
             ]
             ++ lib.optionals (cfg.resolvers != [ ]) [
               "-resolvers ${lib.escapeShellArg (lib.concatStringsSep "," cfg.resolvers)}"
