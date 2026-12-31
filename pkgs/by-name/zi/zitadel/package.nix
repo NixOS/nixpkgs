@@ -207,7 +207,10 @@ buildGoModule rec {
       lib.licenses.mit
     ];
     sourceProvenance = [ lib.sourceTypes.fromSource ];
-    maintainers = [ lib.maintainers.nrabulinski ];
+    maintainers = with lib.maintainers; [
+      fraggerfox
+      nrabulinski
+    ];
     mainProgram = "zitadel";
   };
 }
