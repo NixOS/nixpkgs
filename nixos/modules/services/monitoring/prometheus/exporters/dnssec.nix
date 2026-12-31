@@ -6,6 +6,18 @@
 }:
 let
   cfg = config.services.prometheus.exporters.dnssec;
+
+  checkConfig =
+    pkgs.runCommand "checked-dnssec-exporter.conf"
+      {
+        preferLocalBuild = true;
+        inherit configFile;
+      }
+      ''
+        ${lib.getExe cfg.package} -check -config $configFile
+        cat <$configFile >$out
+      '';
+
   configFormat = pkgs.formats.toml { };
   configFile = configFormat.generate "dnssec-checks.toml" cfg.configuration;
 in
@@ -62,16 +74,25 @@ in
       example = "10s";
     };
 
+    enableConfigCheck = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
+      description = ''
+        Whether to run a correctness check for the configuration file. This depends
+        on the configuration file residing in the nix-store.
+      '';
+    };
   };
 
   serviceOpts = {
     serviceConfig =
       let
+        checkedConfig = if cfg.enableConfigCheck then toString checkConfig else configFile;
         startScript = pkgs.writeShellScriptBin "prometheus-dnssec-exporter-start" "${lib.concatStringsSep
           " "
           (
             [ "${lib.getExe cfg.package}" ]
-            ++ lib.optionals (cfg.configuration != null) [ "-config ${configFile}" ]
+            ++ lib.optionals (cfg.configuration != null) [ "-config ${checkedConfig}" ]
             ++ lib.optionals (cfg.listenAddress != null) [
               "-listen-address ${lib.escapeShellArg cfg.listenAddress}:${toString cfg.port}"
             ]
