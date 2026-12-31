@@ -6,7 +6,7 @@
   pkg-config,
   python3,
   zlib,
-  libssh2,
+  openssh,
   openssl,
   pcre2,
   libiconv,
@@ -23,7 +23,9 @@
   version ? "1.9.7",
   hash ? "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=",
 }:
-
+let
+  openssh' = openssh.override { withPAM = false; }; # pam introduces a cyclic dependency here, and is only linked in sshd which libgit2 does not use
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "libgit2";
   inherit version;
@@ -44,6 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     inherit hash;
   };
+
+  # default ssh command is usually found by $PATH, but for nixpkgs it makes sense to point it at openssh package
+  postPatch = ''
+    substituteInPlace src/libgit2/transports/ssh_exec.c \
+      --replace-fail 'const char *default_ssh_cmd = "ssh";' 'const char *default_ssh_cmd = "${lib.getExe openssh'}";'
+  '';
 
   cmakeFlags =
     (
@@ -66,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     )
     ++ [
       "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
+      "-DUSE_SSH=exec"
     ]
     ++ lib.optionals stdenv.hostPlatform.isWindows [
       "-DDLLTOOL=${stdenv.cc.bintools.targetPrefix}dlltool"
@@ -85,7 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     zlib
-    libssh2
     openssl
     pcre2
     llhttp
