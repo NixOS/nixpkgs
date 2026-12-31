@@ -823,6 +823,7 @@ in
   grimmory = runTest ./grimmory.nix;
   grist = runTest ./grist.nix;
   grocy = runTest ./grocy.nix;
+  grokmirror = runTest ./grokmirror.nix;
   grow-partition = runTest ./grow-partition.nix;
   grub = {
     basic = runTest ./grub/basic.nix;
