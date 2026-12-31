@@ -12,6 +12,7 @@
   spdlog,
   fmt,
   sqlite,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -80,6 +81,13 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   __structuredAttrs = true;
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "Release_(\\d+)_(\\d+)_(\\d+)"
+    ];
+  };
 
   meta = {
     license = lib.licenses.gpl2Plus;
