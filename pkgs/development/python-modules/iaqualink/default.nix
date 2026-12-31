@@ -5,24 +5,27 @@
   hatch-vcs,
   hatchling,
   httpx-retries,
+  httpx-ws,
   httpx,
+  pytest-asyncio,
   pytest-cov-stub,
   pytestCheckHook,
   pyyaml,
   respx,
+  syrupy,
   typer,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "iaqualink";
-  version = "0.7.0";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "flz";
     repo = "iaqualink-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Bn4dcfTRkY+qc/c39ip+vZvlbqll7qZOl7phMgw9EjY=";
+    hash = "sha256-zpKZd6t5z7xLAZkXdedIWiRKzg2P5KLnXUXTtTXjkbc=";
   };
 
   build-system = [
@@ -33,6 +36,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     httpx
     httpx-retries
+    httpx-ws
   ]
   ++ httpx.optional-dependencies.http2;
 
@@ -44,9 +48,11 @@ buildPythonPackage (finalAttrs: {
   };
 
   nativeCheckInputs = [
+    pytest-asyncio
     pytest-cov-stub
     pytestCheckHook
     respx
+    syrupy
     typer
   ]
   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
