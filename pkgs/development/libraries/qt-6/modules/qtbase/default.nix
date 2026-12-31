@@ -244,6 +244,10 @@ stdenv.mkDerivation {
     # macdeployqt fixes
     # FIXME: these should probably be a wrapper
     ./macdeployqt-fixes.patch
+
+    # Reject certificates issued for another name when connecting to an IPv6 address
+    # Not upstream yet, remove once a Qt release includes a fix
+    ./fix-ipv6-certificate-check.patch
   ];
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
