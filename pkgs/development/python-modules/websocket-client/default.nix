@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "websocket-client";
-  version = "1.9.2";
+  version = "1.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "websocket-client";
     repo = "websocket-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yqB+8PdMDixKYegLiaU/fYbYmpOcnvH/CFEYZTG9gUQ=";
+    hash = "sha256-x/FZK91NuxXWhiDAMBJbhbWWi9sJcBIlZGpAqFt0gEY=";
   };
 
   build-system = [ setuptools ];
