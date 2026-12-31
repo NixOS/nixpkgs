@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "terraform-backend-git";
-  version = "0.1.12";
+  version = "0.1.13";
 
   src = fetchFromGitHub {
     owner = "plumber-cd";
     repo = "terraform-backend-git";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Heg2Rj8s+mQwlRiSj9BQVaO0IFTU/MSnrQrOaNWMo9c=";
+    hash = "sha256-02iy9peYI6o5+6XePZpRmirXfLaYYA4CboOG4SDP6bg=";
   };
 
   vendorHash = "sha256-c1gf1qrxZ2rjB4GOh214vrtFBVo5nHJj5tesdiJxbjw=";
