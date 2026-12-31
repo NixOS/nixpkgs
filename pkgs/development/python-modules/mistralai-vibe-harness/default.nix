@@ -18,21 +18,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mistralai-vibe-harness";
-  version = "0.1.53";
+  version = "0.1.55";
   pyproject = true;
 
   # The source lives in a private monorepo, only the sdist is published
   src = fetchPypi {
     pname = "mistralai_vibe_harness";
     inherit (finalAttrs) version;
-    hash = "sha256-UPwYr5eSTfjjfyJpUWfFabW1w40lT25dkWag9T/dza0=";
+    hash = "sha256-5xJJIj4TPx/i/FtgFX9ThqZ7N2uhMi/Em6nmdlN9rwg=";
   };
 
   cargoRoot = "harness/core";
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
     sourceRoot = "mistralai_vibe_harness-${finalAttrs.version}/${finalAttrs.cargoRoot}";
-    hash = "sha256-4IjDxmUgBApVgNxYFnYmlKGPWcBqYkn60rkzIH+NWi0=";
+    hash = "sha256-PTvVfzxqYphQGE1dR0BhM/D0MvM3oSL1u5s+Q1fxmAE=";
   };
 
   nativeBuildInputs = [
