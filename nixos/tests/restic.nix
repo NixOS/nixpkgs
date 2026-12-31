@@ -340,6 +340,22 @@ in
         'restic-remotebackup snapshots --json | ${pkgs.jq}/bin/jq "length | . == 1"',
     )
 
+    # test that mounting the latest snapshot works
+    restic.succeed(
+      "mkdir -p /tmp/mountdir",
+      # the unit runs restic in the background, since otherwise `restic mount` wouldn't
+      # detach from the terminal
+      "systemd-run --unit=restic-mount --collect restic-rclonebackup mount /tmp/mountdir",
+    )
+
+    # unit is "active" before the repo is loaded and the mount is ready, so poll the mount instead
+    restic.wait_until_succeeds("mountpoint -q /tmp/mountdir")
+    restic.wait_until_succeeds("test -d /tmp/mountdir/snapshots")
+
+    # tear down the mount
+    restic.systemctl("stop restic-mount.service")
+    restic.wait_until_fails("mountpoint -q /tmp/mountdir")
+
     # test that the inhibit option is working
     restic.systemctl("start --no-block restic-backups-inhibit-test.service")
     restic.wait_until_succeeds(
