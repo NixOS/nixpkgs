@@ -11,6 +11,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   version = "2.1.0";
   pyproject = true;
 
+  # Python project is called td-watson
+  dontCheckPythonMetadata = true;
+
   src = fetchFromGitHub {
     owner = "jazzband";
     repo = "Watson";
