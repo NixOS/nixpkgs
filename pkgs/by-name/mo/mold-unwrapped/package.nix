@@ -136,6 +136,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
     mainProgram = "mold";
-    maintainers = with lib.maintainers; [ azahi ];
+    maintainers = with lib.maintainers; [
+      azahi
+      anish
+    ];
   };
 })
