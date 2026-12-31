@@ -6,6 +6,7 @@
   jre,
   lib,
   makeWrapper,
+  nix-update-script,
   stdenvNoCC,
 
   gamemodeSupport ? stdenvNoCC.hostPlatform.isLinux,
@@ -120,6 +121,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     + ''
       install -D -m444 ${packagingDir}/atlauncher.svg -t $out/share/icons/hicolor/scalable/apps
     '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     changelog = "https://github.com/ATLauncher/ATLauncher/blob/v${finalAttrs.version}/CHANGELOG.md";
