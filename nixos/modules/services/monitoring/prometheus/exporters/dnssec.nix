@@ -88,9 +88,8 @@ in
     serviceConfig =
       let
         checkedConfig = if cfg.enableConfigCheck then toString checkConfig else configFile;
-        startScript = pkgs.writeShellScriptBin "prometheus-dnssec-exporter-start" "${lib.concatStringsSep
-          " "
-          (
+        startScript = pkgs.writeShellScriptBin "prometheus-dnssec-exporter-start" "exec ${
+          lib.concatStringsSep " " (
             [ "${lib.getExe cfg.package}" ]
             ++ lib.optionals (cfg.configuration != null) [ "-config ${checkedConfig}" ]
             ++ lib.optionals (cfg.listenAddress != null) [
