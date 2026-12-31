@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "metapac";
-  version = "0.10.3";
+  version = "0.10.4";
 
   src = fetchFromGitHub {
     owner = "ripytide";
     repo = "metapac";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9bJpir6J0TctaAOBE/oVsDhpNu6JemwunjJWpQEiw1Q=";
+    hash = "sha256-vYkgAW/AMv8VqW9/1DSqvtbjbL7ok8ZSPb66M7Xc5Oo=";
   };
 
-  cargoHash = "sha256-vsBTjXz10Xk4SCUzni9sgDpc4Cddlnc5kn6lJaNy8Y0=";
+  cargoHash = "sha256-lRT8EqilXoTKl5SMId0L1Z+R5xsb/hoCJQenjjI1yyc=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
