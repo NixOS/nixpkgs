@@ -52,6 +52,9 @@ let
         url = "https://salsa.debian.org/qt-kde-team/qt/qtbase/-/raw/6910758e1141f8ea65a8f2359ac30163d65bf6e2/debian/patches/cross_build_mysql.diff";
         hash = "sha256-tzmmLmMXmeDwRVjdpWekDJvSkrIIlslC12HP7XPcm3E=";
       })
+      # Reject certificates issued for another name when connecting to an IPv6 address
+      # Not upstream yet, remove once the KDE patchset includes a fix
+      ./qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
     ];
     qtdeclarative = [
       ./qtdeclarative.patch

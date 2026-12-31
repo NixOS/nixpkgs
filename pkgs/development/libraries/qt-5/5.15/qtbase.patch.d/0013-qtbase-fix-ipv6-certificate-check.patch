@@ -1,0 +1,24 @@
+QSslSocket: do not match certificates when the peer name has no ACE form
+
+QUrl::toAce() returns an empty string for anything that is not a valid host
+name. For an IPv6 peer and a certificate common name such as "Some Company",
+both sides of the comparison were empty and the certificate was accepted.
+
+Reported-by: Mohammed al-Ramadany
+Patch supplied with the report, not yet upstream.
+
+--- a/src/network/ssl/qsslsocket.cpp
++++ b/src/network/ssl/qsslsocket.cpp
+@@ -3032,6 +3032,12 @@
+     }
+ 
+     const QString lowerPeerName = QString::fromLatin1(QUrl::toAce(peerName));
++    // toAce() returns an empty string for anything that is not a valid host
++    // name, for example an IPv6 address. It would also do so for a common name
++    // like "Some Company", and the two empty strings would match.
++    if (lowerPeerName.isEmpty())
++        return false;
++
+     const QStringList commonNames = cert.subjectInfo(QSslCertificate::CommonName);
+ 
+     for (const QString &commonName : commonNames) {
