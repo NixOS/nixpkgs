@@ -132,7 +132,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       designed to speed up builds.
     '';
     homepage = "https://github.com/rui314/mold";
-    changelog = "https://github.com/rui314/mold/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/rui314/mold/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
     mainProgram = "mold";
