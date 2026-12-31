@@ -41,10 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       "aarch64-darwin"
       "riscv64-linux"
     ];
-    maintainers = with lib.maintainers; [
-      faukah
-      NotAShelf
-    ];
+    teams = [ lib.teams.manic-systems ];
     mainProgram = "dix";
   };
 })
