@@ -10,13 +10,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kavita";
-  version = "0.9.1.4";
+  version = "0.9.2";
 
   src = fetchFromGitHub {
     owner = "kareadita";
     repo = "kavita";
-    rev = "d77d956b9551227d8be2ee488b08f14aa3a341e5"; # Upstream tagged the wrong commit for 0.9.1.4
-    hash = "sha256-f0qGURiegUypD0XKZi43vJbA4KQ8OjZ6kWYg8fh1rPU=";
+    tag = "v${finalAttrs.version}"; # Upstream often tags the wrong commit, check before updating
+    hash = "sha256-yW055isK2C0NtfFvQzvXWisZQjV83wI+cjGxcSsXyy0=";
   };
 
   backend = buildDotnetModule {
@@ -52,7 +52,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     npmBuildScript = "prod";
     npmFlags = [ "--legacy-peer-deps" ];
     npmRebuildFlags = [ "--ignore-scripts" ]; # Prevent playwright from trying to install browsers
-    npmDepsHash = "sha256-LO2LP70q18yHBfpfsMfG0QtyJIb275En25Df+fS5cr0=";
+    npmDepsHash = "sha256-51yh6zL64bdalBjyhmoSo/GQ41/vZIiccE3oNeCjEcY=";
   };
 
   dontBuild = true;
@@ -78,7 +78,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   meta = {
     description = "Fast, feature rich, cross platform reading server";
     homepage = "https://kavitareader.com";
-    changelog = "https://github.com/kareadita/kavita/releases/tag/${finalAttrs.src.rev}";
+    changelog = "https://github.com/kareadita/kavita/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
