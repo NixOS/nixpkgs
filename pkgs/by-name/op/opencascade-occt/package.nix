@@ -28,20 +28,21 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Zp4m+f1wrzynoCrzIwvYELUXsY/NQIBY+HFk5UteufI=";
   };
 
-  patches = lib.optionals (lib.versionOlder finalAttrs.version "7.9") [
-    # fix compilation on darwin against latest version of freetype
-    # https://gitlab.freedesktop.org/freetype/freetype/-/merge_requests/330
-    (fetchpatch {
-      url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
-      hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
-    })
-  ]
-  ++ lib.optionals withVtk [
-    # X11/Xutil.h's AllValues macro conflicts with VTK headers
-    ./vtk-allvalues.patch
-    # OCCT undefines X11 Status, but VTK 9.7 vtkX11Functions.h still uses it
-    ./vtk-status.patch
-  ];
+  patches =
+    lib.optionals (lib.versionOlder finalAttrs.version "7.9") [
+      # fix compilation on darwin against latest version of freetype
+      # https://gitlab.freedesktop.org/freetype/freetype/-/merge_requests/330
+      (fetchpatch {
+        url = "https://github.com/Open-Cascade-SAS/OCCT/commit/7236e83dcc1e7284e66dc61e612154617ef715d6.diff";
+        hash = "sha256-NoC2mE3DG78Y0c9UWonx1vmXoU4g5XxFUT3eVXqLU60=";
+      })
+    ]
+    ++ lib.optionals withVtk [
+      # X11/Xutil.h's AllValues macro conflicts with VTK headers
+      ./vtk-allvalues.patch
+      # OCCT undefines X11 Status, but VTK 9.7 vtkX11Functions.h still uses it
+      ./vtk-status.patch
+    ];
 
   # Exclude TKIVtkDraw toolkits cause VTK has no glx support on darwin
   postPatch = lib.optionalString (withVtk && stdenv.hostPlatform.isDarwin) ''
