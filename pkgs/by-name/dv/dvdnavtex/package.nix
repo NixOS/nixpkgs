@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  callPackage,
   pkg-config,
   libdvdread,
 }:
@@ -41,6 +42,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstallCheck
   '';
+
+  passthru.tests.extraction = callPackage ./test.nix {
+    dvdnavtex = finalAttrs.finalPackage;
+  };
 
   meta = {
     description = "Extract DVD-Video titles as VOB files and count navigation packets";
