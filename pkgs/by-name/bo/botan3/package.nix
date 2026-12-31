@@ -179,6 +179,11 @@ stdenv.mkDerivation (finalAttrs: {
       ln -s botan-*.pc botan.pc || true
     '';
 
+  postFixup = ''
+    substituteInPlace $dev/lib/cmake/Botan-*/botan-config.cmake \
+      --replace-fail "\''${_Botan_LIB_PREFIX}/" "$out/lib/"
+  '';
+
   doCheck = true;
 
   passthru.tests = {

@@ -12,7 +12,7 @@
   nix-update-script,
 }:
 let
-  version = "5.0.7";
+  version = "5.0.11";
 
   desktopItem = makeDesktopItem {
     name = "unciv";
@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://github.com/yairm210/Unciv/releases/download/${finalAttrs.version}/Unciv.jar";
-    hash = "sha256-ISfd6AU+EgXwSA/Fc7sCxLUUYVq0XELCAyv0ywUu83o=";
+    hash = "sha256-NILJeuYQV9S1zwXTPHO0A/pUMW4MKjTk5/3WZQt5M7M=";
   };
 
   dontUnpack = true;

@@ -32,7 +32,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gpu-screen-recorder";
-  version = "6.2.4";
+  version = "6.2.5";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchgit {
     url = "https://repo.dec05eba.com/gpu-screen-recorder";
     tag = finalAttrs.version;
-    hash = "sha256-/ggiKbzUNR1Ca/4MC1jzfrsDRhKpHCb//sAaytWcMtA=";
+    hash = "sha256-RJyXi+foogRNQPlc1T6j+DygmIYSy/dqCCX2LO7iUCg=";
   };
 
   postPatch = ''
@@ -115,12 +115,12 @@ stdenv.mkDerivation (finalAttrs: {
     # Upstream's NVENC patch expects the versions in subprojects/{ffmpeg,nv-codec-headers}.wrap
     nv-codec-headers = nv-codec-headers-13.overrideAttrs (
       final: _: {
-        version = "13.0.19.0";
+        version = "13.1.15.0";
         src = fetchFromGitHub {
           owner = "FFmpeg";
           repo = "nv-codec-headers";
           tag = "n${final.version}";
-          hash = "sha256-nDlRBedssEiQ7WGtswFxER531jAcAmd1YA6a+pZc5gY=";
+          hash = "sha256-Kr+V64F4cnfprTC9mUqClabGcH2iwWWT9wbqLbmKV4c=";
         };
       }
     );

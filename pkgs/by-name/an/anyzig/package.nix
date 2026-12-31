@@ -13,7 +13,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "any${anyzigExe}";
-  version = "2026_11_12";
+  version = "2026_12_29";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "marler8997";
     repo = "anyzig";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-THFys3LpRGtp4Al6nWj+JgIC19mMeQ1Ug9oJDJ0oKE4=";
+    hash = "sha256-EpsmGinRIMjq5qEItuCeyXaWnQRTrbap74XAjV3cZLA=";
   };
 
   nativeBuildInputs = [ zig ];
