@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "caido-cli";
-  version = "0.57.0";
+  version = "0.60.1";
 
   src = fetchurl (
     {
