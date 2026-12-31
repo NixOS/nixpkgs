@@ -10,22 +10,20 @@
 
 buildPythonPackage rec {
   pname = "aiormq";
-  version = "9.6.4";
+  version = "7.2.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mosquito";
     repo = "aiormq";
     tag = version;
-    hash = "sha256-GFeOwjSQ1+nxP9hgNoELoEInTmhhO0JnNeoe2qfWNcg=";
+    hash = "sha256-7vSCS6mnT61dgjDFIBVltynmj7oFNsRJeQMMPRyVf8Y=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace "uv_build>=0.10.4,<0.11.0" uv_build
+      --replace-fail "uv_build>=0.12.19,<0.13" uv_build
   '';
-
-  pythonRelaxDeps = [ "pamqp" ];
 
   build-system = [ uv-build ];
 
