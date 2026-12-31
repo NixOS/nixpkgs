@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "proto";
-  version = "0.64.0";
+  version = "0.65.3";
 
   src = fetchFromGitHub {
-    owner = "moonrepo";
+    owner = "titon";
     repo = "proto";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-XnydyEquTRxCMq8fCkddMwg3ZJrrqPOSFF/eU3iSAQQ=";
+    hash = "sha256-0LODDN2TUhJe376FcHBK7i18NR66gMAvlPq18tig2ZQ=";
   };
 
-  cargoHash = "sha256-oz2VEsq0ZMSVIFhlsI9v5sobptLJnVucNfqk+vRDmlU=";
+  cargoHash = "sha256-IIEQ/AS1lZTj2UpNHs3wXvfjFD4+LuDeS4xZUBE7+yg=";
 
   buildInputs = [
     aws-lc
@@ -55,8 +55,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     longDescription = ''
       proto is a pluggable next-generation version manager for multiple programming languages. A unified toolchain.
     '';
-    homepage = "https://moonrepo.dev/proto";
-    changelog = "https://github.com/moonrepo/proto/releases/tag/v${finalAttrs.version}";
+    homepage = "https://titon.dev/proto";
+    changelog = "https://github.com/titon/proto/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ nokazn ];
     mainProgram = "proto";
