@@ -4830,12 +4830,12 @@ final: prev: {
 
   debugprint-nvim = buildVimPlugin {
     pname = "debugprint.nvim";
-    version = "7.1.1";
+    version = "7.3.0";
     src = fetchFromGitHub {
       owner = "andrewferrier";
       repo = "debugprint.nvim";
-      tag = "v7.1.1";
-      hash = "sha256-IKIl4Hg/fCwBlm3kc9MC6M7uZYvbRkvRrtHRe5U5/9c=";
+      tag = "v7.3.0";
+      hash = "sha256-rE1Y1R7ygcMbOlTtuL7HtIAf0vA8EShanwmanD8Roqs=";
     };
     meta.homepage = "https://github.com/andrewferrier/debugprint.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
