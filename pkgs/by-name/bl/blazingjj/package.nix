@@ -4,25 +4,27 @@
   fetchFromGitHub,
   makeBinaryWrapper,
   jujutsu,
+  gitMinimal,
   versionCheckHook,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "blazingjj";
-  version = "0.8.0";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "blazingjj";
     repo = "blazingjj";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vefD93gzT6WEplpnYiENtzXLSeXBo+9K3/RYpSBafDs=";
+    hash = "sha256-dF+X83waJz8KqhPMwoocVqhBshd/tEgBvXmgxqySAVc=";
   };
 
-  cargoHash = "sha256-E/xddxdvCDWH1xPn/CPXFyJIHg1Dy6EG3VZMZouWHQY=";
+  cargoHash = "sha256-h0uiZZg0kj2HUqVa6wHeVhn6ZLxntroN3LDT1n31b38=";
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 
   nativeCheckInputs = [
     jujutsu
+    gitMinimal
   ];
 
   postInstall = ''
