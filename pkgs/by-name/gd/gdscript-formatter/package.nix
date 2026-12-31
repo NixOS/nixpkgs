@@ -30,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
+  patches = [ ./388.patch ];
   passthru.updateScript = nix-update-script { };
 
   meta = {

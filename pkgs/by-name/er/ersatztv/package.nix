@@ -12,13 +12,13 @@
 
 buildDotnetModule rec {
   pname = "ersatztv";
-  version = "26.15.0";
+  version = "26.17.0";
 
   src = fetchFromGitHub {
     owner = "ErsatzTV";
     repo = "legacy";
     rev = "v${version}";
-    sha256 = "sha256-BPa0nh6g9B3xPBrKqH9vPWyuXy/4x140TITVyF4DzCw=";
+    sha256 = "sha256-er+9fs7oUXYFhzmRqNxpvFvMp6GwLmSUE1s5BuQ4ad8=";
   };
   postPatch = ''
     # Remove config of development tools that don't end up in

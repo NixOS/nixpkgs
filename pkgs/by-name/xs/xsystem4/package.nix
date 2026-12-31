@@ -27,7 +27,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xsystem4";
-  version = "1.0.0-unstable-2026-12-17";
+  version = "1.0.0-unstable-2026-12-22";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -35,9 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "nunuhara";
     repo = "xsystem4";
-    rev = "65427de689f7df33538abe172b453dd1874a3851";
+    rev = "5d7336a6eee927b63833bbba4c40316360238f35";
     fetchSubmodules = true;
-    hash = "sha256-Ab3qxWjzu2H2/eZLqJTP2QW9HfLxA55iMwwyhKMOvfY=";
+    hash = "sha256-3ihpChAMRebhU1M72+/f6ryOkfkHGQPaOWnq7N97Anw=";
   };
 
   postPatch = ''
