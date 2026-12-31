@@ -16,6 +16,7 @@ buildGhidraExtension (finalAttrs: {
 
   meta = {
     description = "Ghidra utilities for analyzing PC firmware";
+    broken = true; # Remove once https://github.com/al3xtjames/ghidra-firmware-utils/pull/45 is merged.
     homepage = "https://github.com/al3xtjames/ghidra-firmware-utils";
     downloadPage = "https://github.com/al3xtjames/ghidra-firmware-utils/releases/tag/${finalAttrs.version}";
     license = lib.licenses.asl20;
