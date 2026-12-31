@@ -3,6 +3,7 @@
   buildNpmPackage,
   fetchFromGitHub,
   nodejs,
+  nixosTests,
 }:
 buildNpmPackage (finalAttrs: {
   pname = "nightscout";
@@ -46,6 +47,7 @@ buildNpmPackage (finalAttrs: {
 
   passthru = {
     updateScript = ./update.sh;
+    tests = { inherit (nixosTests) nightscout; };
   };
 
   meta = {
