@@ -46,7 +46,33 @@ buildPythonPackage rec {
       excludes = [ "uv.lock" ];
       hash = "sha256-azclSDYY/H8RcerNvI07njwLzr8fyIZ17nM18y/edVo=";
     })
-  ];
+    (fetchpatch {
+      pname = "CVE-2026-133421";
+      name = "CVE-2026-133421.patch";
+      url = "https://github.com/pydantic/pydantic/commit/b05799a1b13df8132af832f6d69d39ecfa16d7d0.patch";
+      relative = "pydantic";
+      extraPrefix = "pydantic/v1/";
+      hash = "sha256-ZPHOdYe8D0r71P1whUR3rS0gC3FSTk7FjldflnaCl6g=";
+    })
+    (fetchpatch {
+      pname = "CVE-2026-133276";
+      name = "CVE-2026-133276.patch";
+      url = "https://github.com/pydantic/pydantic/commit/8724553d50d506b25d17968df0eb384d5dee32cf.patch";
+      relative = "pydantic";
+      extraPrefix = "pydantic/v1/";
+      hash = "sha256-dZyNQwbMZuQeQwVVHkvNQJU9+Jw4TSPtrsTA3ICKyxA=";
+    })
+    (fetchpatch {
+      pname = "CVE-2026-133422";
+      name = "CVE-2026-133422.patch";
+      url = "https://github.com/pydantic/pydantic/commit/6470d0d38b1b8b300ce278dca28e3a8645959530.patch";
+      relative = "pydantic";
+      extraPrefix = "pydantic/v1/";
+      hash = "sha256-Ep3ka8HqnBDEaBVlbZzHjxmDeQs0op6SMBsWLgJRavM=";
+    })
+  ]
+  # Keep bundled core tests consistent with the patched dependency.
+  ++ pydantic-core.patches;
 
   postPatch = ''
     sed -i "/--benchmark/d" pyproject.toml
