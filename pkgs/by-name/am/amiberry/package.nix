@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "amiberry";
-  version = "8.6.0";
+  version = "8.6.1";
 
   src = fetchFromGitHub {
     owner = "BlitterStudio";
     repo = "amiberry";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ebprWHk21ixBtZYPpb9jQJyzNTUDjeNXCBxE1zwkwbU=";
+    hash = "sha256-hVxgmmpZnPXqMdx029k8z/cuigvmDBauTeH7rRlMVvw=";
   };
 
   nativeBuildInputs = [
