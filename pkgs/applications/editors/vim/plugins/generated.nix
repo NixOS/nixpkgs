@@ -14141,12 +14141,12 @@ final: prev: {
 
   nvim-tree-lua = buildVimPlugin {
     pname = "nvim-tree.lua";
-    version = "1.20.0";
+    version = "1.20.1";
     src = fetchFromGitHub {
       owner = "nvim-tree";
       repo = "nvim-tree.lua";
-      tag = "v1.20.0";
-      hash = "sha256-htMQXXNLDvU17DD4wFd0CgHiUIUaC6hCsehR+HIWgy4=";
+      tag = "v1.20.1";
+      hash = "sha256-pzpLTpVQUro4kn9AIZQJfRlMIdQkhcvypHOW/5qmAO4=";
     };
     meta.homepage = "https://github.com/nvim-tree/nvim-tree.lua/";
     meta.license = unfree;
