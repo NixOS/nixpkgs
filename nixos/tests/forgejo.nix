@@ -1,4 +1,5 @@
 {
+  pkgs,
   runTest,
   forgejoPackage,
 }:
@@ -21,6 +22,13 @@ let
 
   metricSecret = "fakesecret";
 
+  inherit (import ./ssh-keys.nix pkgs)
+    snakeOilEd25519PrivateKey
+    snakeOilEd25519PublicKey
+    snakeOilPrivateKey
+    snakeOilPublicKey
+    ;
+
   base =
     {
       lib,
@@ -33,11 +41,10 @@ let
       name = "forgejo-${forgejoPackage.version}-${type}";
       meta.maintainers = lib.teams.forgejo.members;
 
-      nodes = {
+      containers = {
         server =
           { config, pkgs, ... }:
           {
-            virtualisation.memorySize = 2047;
             services.forgejo = {
               enable = true;
               package = forgejoPackage;
@@ -52,54 +59,60 @@ let
               settings.metrics.ENABLED = true;
               secrets.metrics.TOKEN = pkgs.writeText "metrics_secret" metricSecret;
             };
+
             environment.systemPackages = [
               config.services.forgejo.package
               pkgs.gnupg
               pkgs.jq
               pkgs.file
             ];
-            services.openssh.enable = true;
 
-            specialisation.forgejo-runner = {
-              inheritParentConfig = true;
-              configuration = (
-                { config, ... }:
-
+            services.openssh = {
+              enable = true;
+              hostKeys = [
                 {
-                  services.forgejo-runner = {
-                    instances."test" = {
-                      enable = true;
-                      settings = {
-                        runner.labels = [
-                          # type ":host" does not depend on docker/podman/lxc
-                          "native:host"
-                        ];
-                        server.connections.default = {
-                          url = "http://localhost:3000";
-                          uuid = "@UUID@";
-                        };
-                      };
-                      secrets.server.connections.default.token_url = "/forgejo-runner_token";
-                    };
-                  };
-
-                  # FIXME: Remove once upstream supports uuid_url just like token_url
-                  systemd.services.forgejo-runner-test = {
-                    preStart = ''
-                      cp -v ${config.services.forgejo-runner.instances."test".configFile} ./config.yaml
-                      chmod u+w ./config.yaml
-                      ${lib.getExe pkgs.replace-secret} "@UUID@" "$CREDENTIALS_DIRECTORY/UUID" ./config.yaml
-                      chmod u-w ./config.yaml
-                    '';
-                    serviceConfig = {
-                      ExecStart = lib.mkForce "${lib.getExe config.services.forgejo-runner.package} daemon --config ./config.yaml";
-                      LoadCredential = [ "UUID:/forgejo-runner_uuid" ];
-                    };
-                  };
+                  type = "ed25519";
+                  path = snakeOilEd25519PrivateKey;
                 }
-              );
+              ];
+            };
+
+            # "sshd-session[555]: User forgejo not allowed because account is locked"
+            # because NixOS container tests run with services.openssh.settings.UsePAM = false.
+            users.users.forgejo.hashedPassword = "*";
+
+            services.forgejo-runner = {
+              instances."test" = {
+                enable = true;
+                settings = {
+                  runner.labels = [
+                    # type ":host" does not depend on docker/podman/lxc
+                    "native:host"
+                  ];
+                  server.connections.default = {
+                    url = "http://localhost:3000";
+                    uuid = "@UUID@";
+                  };
+                };
+                secrets.server.connections.default.token_url = "/forgejo-runner_token";
+              };
+            };
+
+            # FIXME: Remove once upstream supports uuid_url just like token_url
+            systemd.services.forgejo-runner-test = {
+              preStart = ''
+                cp -v ${config.services.forgejo-runner.instances."test".configFile} ./config.yaml
+                chmod u+w ./config.yaml
+                ${lib.getExe pkgs.replace-secret} "@UUID@" "$CREDENTIALS_DIRECTORY/UUID" ./config.yaml
+                chmod u-w ./config.yaml
+              '';
+              serviceConfig = {
+                ExecStart = lib.mkForce "${lib.getExe config.services.forgejo-runner.package} daemon --config ./config.yaml";
+                LoadCredential = [ "UUID:/forgejo-runner_uuid" ];
+              };
             };
           };
+
         client =
           { ... }:
           {
@@ -111,19 +124,23 @@ let
                 init.defaultBranch = "main";
               };
             };
-            programs.ssh.extraConfig = ''
-              Host *
-                StrictHostKeyChecking no
-                IdentityFile ~/.ssh/privk
-            '';
+
+            programs.ssh = {
+              hosts.server = {
+                order = 100;
+                IdentityFile = toString snakeOilPrivateKey;
+              };
+              knownHosts.server = {
+                publicKey = snakeOilEd25519PublicKey;
+              };
+              # Bad owner or permissions on /nix/store/[...]-systemd-262.2/lib/systemd/ssh_config.d/20-systemd-ssh-proxy.conf
+              systemd-ssh-proxy.enable = false;
+            };
           };
       };
 
       testScript =
-        { nodes, ... }:
         let
-          inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
-          serverSystem = nodes.server.system.build.toplevel;
           remoteUri = "forgejo@server:test/repo";
           remoteUriCheckoutAction = "forgejo@server:test/checkout";
 
@@ -148,11 +165,9 @@ let
         in
         ''
           import json
+          from datetime import timedelta
 
           start_all()
-
-          client.succeed("mkdir -p ~/.ssh")
-          client.succeed("(umask 0077; cat ${snakeOilPrivateKey} > ~/.ssh/privk)")
 
           client.succeed("mkdir /tmp/repo")
           client.succeed("git -C /tmp/repo init")
@@ -221,7 +236,7 @@ let
           server.wait_until_succeeds(
               'test "$(curl http://localhost:3000/api/v1/repos/test/repo/commits '
               + '-H "Accept: application/json" | jq length)" = "1"',
-              timeout=10
+              timeout=timedelta(seconds=10),
           )
 
           with subtest("Testing /metrics endpoint with token from cfg.secrets"):
@@ -269,12 +284,16 @@ let
               server.succeed(f"echo {runner_registration.get("token")} > /forgejo-runner_token")
               server.succeed(f"echo {runner_registration.get("uuid")} > /forgejo-runner_uuid")
 
-              server.succeed("${serverSystem}/specialisation/forgejo-runner/bin/switch-to-configuration test")
+              server.systemctl("reset-failed forgejo-runner-test.service")
+              server.systemctl("start forgejo-runner-test.service")
               server.wait_for_unit("forgejo-runner-test.service")
-              server.succeed("journalctl -o cat -u forgejo-runner-test.service | grep -q 'declared successfully'")
+              server.wait_until_succeeds(
+                "journalctl -I -u forgejo-runner-test.service --grep 'declared successfully'",
+                timeout=timedelta(seconds=30),
+              )
 
               with server.nested("Waiting for the workflow run to be successful"):
-                  retry(poll_workflow_action_status, 180)
+                  retry(poll_workflow_action_status, timeout=timedelta(seconds=180))
         '';
     };
 in
