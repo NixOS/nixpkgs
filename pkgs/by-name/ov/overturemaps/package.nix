@@ -6,12 +6,12 @@
 
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "overturemaps";
-  version = "2.2.0";
+  version = "2.2.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-xJDxpk2XYShhGVddR83OuEfw1nlNl9vVYfnNuH6kgmw=";
+    hash = "sha256-7MedwVfTEV3h/YkKx3gJfbCH3cPyFCWFT9BTxUF/nMQ=";
   };
 
   nativeBuildInputs = with python3Packages; [
@@ -42,10 +42,13 @@ python3Packages.buildPythonPackage (finalAttrs: {
       --replace-fail "testpaths = tests benchmarks" "testpaths = tests"
   '';
 
+  disabledTestMarks = [
+    # requires network
+    "integration"
+  ];
+
   disabledTestPaths = [
     # requires network
-    "tests/test_changelog.py"
-    "tests/test_gers.py"
     "tests/test_releases.py"
   ];
 
