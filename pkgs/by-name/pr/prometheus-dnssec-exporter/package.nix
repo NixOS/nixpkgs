@@ -16,7 +16,10 @@ buildGoModule (finalAttrs: {
     hash = "sha256-gAZYhkIQFUrYQ4O0TYaoaoOAX1nlAvBazFrzX4fJKZI=";
   };
 
-  ldflags = [ "-s" ];
+  ldflags = [
+    "-s"
+    "-X=main.version=${finalAttrs.version}"
+  ];
 
   vendorHash = "sha256-i5q8S29gkIdrf5EqGkZEYYEvG27hKAu2ydGbtwxUH7o=";
 
