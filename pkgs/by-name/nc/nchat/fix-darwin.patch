@@ -1,8 +1,8 @@
-diff --git c/CMakeLists.txt i/CMakeLists.txt
-index bc227885..143382b3 100644
---- c/CMakeLists.txt
-+++ i/CMakeLists.txt
-@@ -30,91 +30,6 @@ endif()
+diff --git i/CMakeLists.txt w/CMakeLists.txt
+index a66c5b65..f41d976f 100644
+--- i/CMakeLists.txt
++++ w/CMakeLists.txt
+@@ -82,91 +82,6 @@ message(STATUS "Build git branch: ${NCHAT_BUILD_GIT_BRANCH}")
  # Platform specifics
  if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
    add_definitions(-D_XOPEN_SOURCE_EXTENDED)
