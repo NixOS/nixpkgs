@@ -7,14 +7,14 @@
 
 buildPythonPackage rec {
   pname = "nc-dnsapi";
-  version = "0.1.6";
+  version = "1.0.0";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "nbuchwitz";
     repo = "nc_dnsapi";
     rev = "v${version}";
-    hash = "sha256-OE4+wJbJbUZ+YB5J5OyvytLFCcrnXCeZEqmphHKKprQ=";
+    hash = "sha256-j2B9zYXUtIhAhIX+Y6TLE3EQftQ5M8VJdh93iXkmm64=";
   };
 
   propagatedBuildInputs = [ requests ];
