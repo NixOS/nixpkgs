@@ -26418,12 +26418,12 @@ final: prev: {
 
   yazi-nvim = buildVimPlugin {
     pname = "yazi.nvim";
-    version = "14.0.2";
+    version = "14.0.3";
     src = fetchFromGitHub {
       owner = "mikavilpas";
       repo = "yazi.nvim";
-      tag = "v14.0.2";
-      hash = "sha256-f+ymPNSEBkloZzgnpn6Zq3jkmuhzH8jPrGZB8tfxs78=";
+      tag = "v14.0.3";
+      hash = "sha256-4udRES8WAEc9R9d5cnBqxQkZBLCDv9TzCJ4ybP313CI=";
       fetchSubmodules = true;
     };
     meta.homepage = "https://github.com/mikavilpas/yazi.nvim/";
