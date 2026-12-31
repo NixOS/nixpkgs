@@ -145,9 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = finalAttrs.src.meta.homepage;
     changelog = "${finalAttrs.src.meta.homepage}/releases/tag/${finalAttrs.version}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      ricarch97
-    ];
+    maintainers = [ ];
     platforms = lib.platforms.linux;
     mainProgram = "sway";
 
