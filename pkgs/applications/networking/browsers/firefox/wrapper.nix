@@ -206,11 +206,13 @@ let
       mozillaCfg = ''
         // First line must be a comment
 
-        // Disables addon signature checking
-        // to be able to install addons that do not have an extid
-        // Security is maintained because only user whitelisted addons
-        // with a checksum can be installed
-        ${lib.optionalString usesNixExtensions ''lockPref("xpinstall.signatures.required", false);''}
+        ${lib.optionalString usesNixExtensions ''
+          // Disables addon signature checking
+          // to be able to install addons that do not have an extid
+          // Security is maintained because only user whitelisted addons
+          // with a checksum can be installed
+          lockPref("xpinstall.signatures.required", false);
+        ''}
       '';
 
       #############################
