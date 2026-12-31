@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "recipe-scrapers";
-  version = "15.14.0";
+  version = "15.15.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "hhursev";
     repo = "recipe-scrapers";
     tag = finalAttrs.version;
-    hash = "sha256-vnV+zWHIUIVzOEj0dK6SZt0+9+kUngbjFFW9aiy5MqA=";
+    hash = "sha256-1F/nYpM132WVqUTkt5wa/3PKtHsH7AJaplNttd3AT1Q=";
   };
 
   build-system = [ setuptools ];
