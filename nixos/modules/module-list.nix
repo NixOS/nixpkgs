@@ -1744,6 +1744,7 @@
   ./services/web-apps/elk.nix
   ./services/web-apps/engelsystem.nix
   ./services/web-apps/ente.nix
+  ./services/web-apps/esel.nix
   ./services/web-apps/fediwall.nix
   ./services/web-apps/feishin.nix
   ./services/web-apps/fider.nix
