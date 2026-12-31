@@ -208,7 +208,12 @@ buildDotnetModule (finalAttrs: {
     mv * .renode-root $out/lib/renode
 
     makeWrapper "$out/lib/renode/renode-test" "$out/bin/renode-test" \
-      --prefix PATH : "$out/lib/renode:${lib.makeBinPath [ dotnet-runtime ]}" \
+      --prefix PATH : "$out/lib/renode:${
+        lib.makeBinPath [
+          dotnet-runtime
+          python313Packages.python
+        ]
+      }" \
       --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules" \
       --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3-x11 ]}" \
       --prefix PYTHONPATH : "${pythonLibs}" \
