@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  libsForQt5,
+  qt6Packages,
   addDriverRunpath,
   poppler-utils,
   xvfb-run,
@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "seamly2d";
-  version = "2025.8.4.217";
+  version = "2026.12.28.131";
 
   src = fetchFromGitHub {
     owner = "FashionFreedom";
     repo = "Seamly2D";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PaGYpGZJGXPXJdfkS0siXGKxhSSdGCzDxAYdGv/lPvA=";
+    hash = "sha256-cpnFzNr1idbuzEc/WqYjMqsqt5EaCE5pIgDqbDnRxAk=";
   };
 
   buildInputs = [
@@ -32,9 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
     addDriverRunpath
     xvfb-run
     fontconfig
-    libsForQt5.wrapQtAppsHook
-    libsForQt5.qmake
-    libsForQt5.qttools
+    qt6Packages.wrapQtAppsHook
+    qt6Packages.qmake
+    qt6Packages.qttools
   ];
 
   postPatch = ''
