@@ -126,7 +126,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   meta = {
-    description = "A high-performance ELF linker, rewritten in Rust";
+    description = "High-performance linker for ELF, Mach-O, and PE/COFF";
     longDescription = ''
       mold is a high-performance drop-in replacement for existing Unix linkers,
       designed to speed up builds.
