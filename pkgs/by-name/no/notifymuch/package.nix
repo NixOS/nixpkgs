@@ -5,30 +5,33 @@
   libnotify,
   wrapGAppsHook3,
   gtk3,
-  python3,
+  python3Packages,
 }:
 
-python3.pkgs.buildPythonApplication {
+python3Packages.buildPythonApplication {
   pname = "notifymuch";
   version = "0.1";
-  format = "setuptools";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kspi";
     repo = "notifymuch";
     # https://github.com/kspi/notifymuch/issues/11
     rev = "9d4aaf54599282ce80643b38195ff501120807f0";
-    sha256 = "1lssr7iv43mp5v6nzrfbqlfzx8jcc7m636wlfyhhnd8ydd39n6k4";
+    hash = "sha256-ZBqbRmseNQuhd5SbYephTKL+HcXL5W/NLrcOsuPJWtM=";
   };
+
+  build-system = with python3Packages; [ setuptools ];
 
   propagatedBuildInputs = [
     libnotify
     gtk3
-  ]
-  ++ (with python3.pkgs; [
+  ];
+
+  dependencies = with python3Packages; [
     notmuch
     pygobject3
-  ]);
+  ];
 
   nativeBuildInputs = [
     gobject-introspection
