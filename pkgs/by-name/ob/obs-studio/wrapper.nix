@@ -9,12 +9,17 @@
 
 {
   plugins ? [ ],
+  extraPythonPackages ? (_: [ ]),
 }:
 
 let
   # Some plugins needs extra environment, see obs-gstreamer for an example.
   pluginArguments = lib.concatMap (plugin: plugin.obsWrapperArguments or [ ]) plugins;
+  pythonPackages = extraPythonPackages obs-studio.python3.pkgs;
 in
+assert lib.assertMsg (
+  stdenv.hostPlatform.isDarwin -> pythonPackages == [ ]
+) "wrapOBS: extraPythonPackages is only supported on Linux, where OBS embeds its own Python";
 if stdenv.hostPlatform.isDarwin then
   # OBS.app, which starts OBS with the plugins' bundles
   # (lib/obs-plugins/*.plugin) in OBS_PLUGINS_PATH. OBS loads its own modules
@@ -89,6 +94,9 @@ else
           ''--set OBS_LEGACY_PLUGINS_PATH "${pluginsJoined}/lib/obs-plugins"''
           ''--set OBS_LEGACY_PLUGINS_DATA_PATH "${pluginsJoined}/share/obs/obs-plugins"''
         ]
+        ++ lib.optional (
+          pythonPackages != [ ]
+        ) ''--prefix PYTHONPATH : "${obs-studio.python3.pkgs.makePythonPath pythonPackages}"''
         ++ lib.unique pluginArguments;
       in
       # Plugins in the new layout install lib/obs-modules/plugins/<plugin>.so

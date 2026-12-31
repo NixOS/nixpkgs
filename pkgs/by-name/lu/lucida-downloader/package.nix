@@ -10,18 +10,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lucida-downloader";
-  version = "0.10.0";
+  version = "0.10.1";
 
   src = fetchFromGitHub {
     owner = "jelni";
     repo = "lucida-downloader";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OALy97PDLonwhk9SGSlrjfr1qSSQ6kxgfpWDWgJhl9Q=";
+    hash = "sha256-o+0RlhB52ucb4FJ+9Ys4SBtUM3xOV9AbCAgN2dIIpt8=";
   };
 
   passthru.updateScript = nix-update-script { };
 
-  cargoHash = "sha256-ndm66VMnGeIitDKslsIq8C5H3x6bgV6BuG1DYXHeVv8=";
+  cargoHash = "sha256-d+qcemalUNytMlj7ynbMccv7EcLyJicrcSa8gfC6DyI=";
 
   nativeBuildInputs = [
     installShellFiles

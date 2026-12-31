@@ -3304,8 +3304,8 @@ let
         mktplcRef = {
           name = "datawrangler";
           publisher = "ms-toolsai";
-          version = "1.24.2";
-          hash = "sha256-mQGb+usJpu0v9FjtiW9srhljYFVzSVsO8REy3WHjnTI=";
+          version = "1.24.3";
+          hash = "sha256-FSzyd98dVOurS5oUqEMbbptBzo6YSh2YJndKW89/qrI=";
         };
 
         meta = {
@@ -3986,8 +3986,8 @@ let
         mktplcRef = {
           name = "ansible";
           publisher = "redhat";
-          version = "26.11.0";
-          hash = "sha256-zd8j5Cz1fEQSVuR7L9XfBs6NNKzJVgGSqj2SLGnves4=";
+          version = "26.11.1";
+          hash = "sha256-6TX8zVv9qV1uxU8IkxyfllMZAMFAT66WZvXwPAEYPm4=";
         };
         meta = {
           description = "Ansible language support";

@@ -15,14 +15,14 @@
 
 buildPythonPackage rec {
   pname = "here-routing";
-  version = "1.2.0";
+  version = "1.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "eifinger";
     repo = "here_routing";
     tag = "v${version}";
-    hash = "sha256-h3y5hjaSHH6oIfSt5JTt1+pH7mFLOFiq1RuMZ1uYtTE=";
+    hash = "sha256-cCeihyTYnOtKjId82KarlFqTGNNiYYCNCM0u36CR8rY=";
   };
 
   nativeBuildInputs = [

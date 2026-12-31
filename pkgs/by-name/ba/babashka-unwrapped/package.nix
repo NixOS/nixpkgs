@@ -20,11 +20,11 @@ let
 in
 buildGraalvmNativeImage (finalAttrs: {
   pname = "babashka-unwrapped";
-  version = "1.13.229";
+  version = "1.13.232";
 
   src = fetchurl {
     url = "https://github.com/babashka/babashka/releases/download/v${finalAttrs.version}/babashka-${finalAttrs.version}-standalone.jar";
-    sha256 = "sha256-mhsgcFMA3OWFt4QVBFdshg85QuAcfxG7r8y68e/KtwM=";
+    sha256 = "sha256-O7uo2PU+UdTVyqhQkvauOdGdoo/hbOckTJUIDPVgRMA=";
   };
 
   nativeBuildInputs = [
@@ -101,10 +101,13 @@ buildGraalvmNativeImage (finalAttrs: {
       exit 0
     fi
 
-    clojure_tools_version=$(curl \
-      -fsL \
-      "https://github.com/babashka/babashka/releases/download/''${latest_version}/babashka-''${latest_version/v/}-standalone.jar" \
-      | bsdtar -qxOf - borkdude/deps.clj \
+    tmpJar="$(mktemp)"
+    trap 'rm -f "$tmpJar"' EXIT
+
+    curl -fsL -o "$tmpJar" \
+      "https://github.com/babashka/babashka/releases/download/''${latest_version}/babashka-''${latest_version/v/}-standalone.jar"
+
+    clojure_tools_version=$(bsdtar -xOf "$tmpJar" borkdude/deps.clj \
       | ${lib.getExe finalAttrs.finalPackage} -I -o -e "(or (some->> *input* (filter #(= '(def version) (take 2 %))) first last last last) (throw (ex-info \"Couldn't find expected '(def version ...)' form in 'borkdude/deps.clj'.\" {})))")
 
     update-source-version babashka.clojure-tools "$clojure_tools_version" \

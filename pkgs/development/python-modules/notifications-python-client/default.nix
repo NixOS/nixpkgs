@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "notifications-python-client";
-  version = "13.0.0";
+  version = "14.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "alphagov";
     repo = "notifications-python-client";
     tag = finalAttrs.version;
-    hash = "sha256-LsYMiiZ5KQfxxxO7bcQPKrP7sDebGnkjy5MgjfpmNxs=";
+    hash = "sha256-V7kSuSrkWIgcgzR5L7OtJ6joe4FJS66f+Gszw0QOamE=";
   };
 
   postPatch = ''

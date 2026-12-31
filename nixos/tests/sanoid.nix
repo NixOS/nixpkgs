@@ -34,6 +34,8 @@ in
         services.sanoid = {
           enable = true;
           templates.test = {
+            frequent_period = 15;
+            frequently = 2;
             hourly = 12;
             daily = 1;
             monthly = 1;

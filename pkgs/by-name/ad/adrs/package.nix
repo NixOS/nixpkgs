@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "adrs";
-  version = "0.15.0";
+  version = "0.15.1";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "joshrotenberg";
     repo = "adrs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sxNPee+u7flYqNRHEOd0JNV7+UsEeZqofXiQch0ohx8=";
+    hash = "sha256-i1RDEANXrF2i1Y7QfZedZDmXtYbAs7f+NrIAC7LiSWw=";
   };
 
-  cargoHash = "sha256-LaojQe+6hEidCuII7irhh8iiXn2dLGtz4p6PeMputyE=";
+  cargoHash = "sha256-6WufxEnSZxf5M6MM9lgq2J3IZxzeh96tNbZX573I+X4=";
 
   nativeBuildInputs = [ pkg-config ];
 
