@@ -6,6 +6,7 @@
   cloudflared,
   symlinkJoin,
   makeBinaryWrapper,
+  xdg-utils,
   enableAzureDevOps ? false,
   azure-cli,
   azure-cli-extensions,
@@ -51,7 +52,8 @@ let
     if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
 
   runtimePackages =
-    lib.optionals enableAzureDevOps [
+    lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ]
+    ++ lib.optionals enableAzureDevOps [
       (azure-cli.withExtensions [ azure-cli-extensions.azure-devops ])
     ]
     ++ lib.optionals enableBitbucket [ bitbucket-cli ]

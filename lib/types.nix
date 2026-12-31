@@ -1550,7 +1550,7 @@ rec {
 
     ```nix
     { lib, ... }:
-    let inherit (lib) type mkOption;
+    let inherit (lib) types mkOption;
     in {
       options.toyRouter.rules = mkOption {
         description = ''
