@@ -8,8 +8,8 @@
 
 buildGoModule (finalAttrs: {
   pname = "mautrix-telegram";
-  version = "26.09";
-  tag = "v0.2609.0";
+  version = "26.12";
+  tag = "v0.2612.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
     owner = "mautrix";
     repo = "telegram";
     inherit (finalAttrs) tag;
-    hash = "sha256-M8kQap14MRh3tlqOe7JxLkJlsNsJY/COztv0AqvdgF0=";
+    hash = "sha256-sFx20KfkkdqBo2zVXr0Mpv/7d/xTjUeAFcGHsdvdY9M=";
   };
 
-  vendorHash = "sha256-qW/v/QmhQRF2SAMUNXE2mfVGVEp+DU3gESWVRKHqfGM=";
+  vendorHash = "sha256-84NDhpbqWoMlXIZCUS/XXi5glP0odiiX+zJ8uBfXfxQ=";
 
   subPackages = [ "cmd/mautrix-telegram" ];
 
@@ -29,8 +29,6 @@ buildGoModule (finalAttrs: {
     "-X"
     "main.Tag=${finalAttrs.tag}"
   ];
-
-  tags = [ "goolm" ];
 
   doCheck = false;
 
