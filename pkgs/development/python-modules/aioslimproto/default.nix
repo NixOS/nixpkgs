@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioslimproto";
-  version = "3.7.0";
+  version = "3.7.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "music-assistant";
     repo = "aioslimproto";
     tag = finalAttrs.version;
-    hash = "sha256-YBUuIEJA8SqBQAQTCmlrfthuUCWqMORBaBjK1ttKmeE=";
+    hash = "sha256-sNAdbQM6okks7bOz5gP3FN9vJvhWNSGjCMXftvGEd2M=";
   };
 
   nativeBuildInputs = [
