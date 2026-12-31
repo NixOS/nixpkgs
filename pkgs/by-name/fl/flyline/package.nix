@@ -8,15 +8,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "flyline";
-  version = "1.11.0";
+  version = "1.12.0";
   src = fetchFromGitHub {
     owner = "HalFrgrd";
     repo = "flyline";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZK8qhsQ6FFCzGSQ/eaT/l3zSYe2UP/v/bmv8zPNwgTs=";
+    hash = "sha256-oJRL4IIWvTogqjmqbnCY2SY/LYWMIJtRWc4VaV9fbEs=";
   };
 
-  cargoHash = "sha256-HP03rAvGZDEQIWKGOtOdGISbU6LNJhI3eyE2GzYFcW8=";
+  cargoHash = "sha256-zuYcgyxPqEM8ZH3RaF1EvlsAd8ohqnD3keMb+eMCumU=";
 
   checkFlags = [
     # docker_integration_tests fails
