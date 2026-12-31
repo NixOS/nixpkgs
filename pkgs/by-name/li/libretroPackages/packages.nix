@@ -148,6 +148,8 @@ lib.makeScope newScope (self: {
 
   mesen-s = self.callPackage ./cores/mesen-s.nix { };
 
+  mesen2 = self.callPackage ./cores/mesen2.nix { };
+
   meteor = self.callPackage ./cores/meteor.nix { };
 
   mgba = self.callPackage ./cores/mgba.nix { };
