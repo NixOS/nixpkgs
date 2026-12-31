@@ -57,6 +57,17 @@ stdenv.mkDerivation (finalAttrs: {
     export CARGO_HOME=$PWD/.cargo
   '';
 
+  # Since Cargo 1.100, `cargo install` resolves against the `Cargo.lock` packaged
+  # inside the crate, and `--locked` no longer disables that. That lockfile pins
+  # dependency versions our vendor directory does not have, and a directory
+  # source offers exactly one version per crate, so it cannot be satisfied.
+  # Removing it makes Cargo resolve normally, against what we vendored. See:
+  # https://github.com/rust-lang/cargo/issues/17998
+  # https://github.com/NixOS/nixpkgs/issues/608140
+  postPatch = ''
+    rm "$cargoDepsCopy"/source-registry-0/cxxbridge-cmd-*/Cargo.lock
+  '';
+
   cargoRoot = "typstdriver/rust";
 
   nativeBuildInputs = [

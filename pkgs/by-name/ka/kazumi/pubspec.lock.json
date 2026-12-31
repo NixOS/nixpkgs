@@ -1217,7 +1217,7 @@
       "version": "0.12.20"
     },
     "material_color_utilities": {
-      "dependency": "direct main",
+      "dependency": "transitive",
       "description": {
         "name": "material_color_utilities",
         "sha256": "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b",
@@ -1250,8 +1250,8 @@
       "dependency": "direct main",
       "description": {
         "path": "media_kit",
-        "ref": "f8f6cd518b8ae96d1f322dc7a17b2b321b0c2779",
-        "resolved-ref": "f8f6cd518b8ae96d1f322dc7a17b2b321b0c2779",
+        "ref": "733f5d6b87fdec8773bd13b89225cbd54df2ccc3",
+        "resolved-ref": "733f5d6b87fdec8773bd13b89225cbd54df2ccc3",
         "url": "https://github.com/Predidit/media-kit.git"
       },
       "source": "git",
@@ -1261,8 +1261,8 @@
       "dependency": "direct main",
       "description": {
         "path": "media_kit_video",
-        "ref": "f8f6cd518b8ae96d1f322dc7a17b2b321b0c2779",
-        "resolved-ref": "f8f6cd518b8ae96d1f322dc7a17b2b321b0c2779",
+        "ref": "733f5d6b87fdec8773bd13b89225cbd54df2ccc3",
+        "resolved-ref": "733f5d6b87fdec8773bd13b89225cbd54df2ccc3",
         "url": "https://github.com/Predidit/media-kit.git"
       },
       "source": "git",
@@ -2328,11 +2328,11 @@
       "dependency": "direct main",
       "description": {
         "name": "webkit_webview",
-        "sha256": "b7308a640eaf6f761189bf689eb857b7e01fc8735704ff58b8ec7ef02559e71d",
+        "sha256": "fa3770813b55e984d3d68f6442a9b7356b2e621e9a00ea5c1d6128d1122c66e9",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "0.1.0"
+      "version": "0.1.2"
     },
     "webview_windows": {
       "dependency": "direct main",
@@ -2428,6 +2428,6 @@
   },
   "sdks": {
     "dart": ">=3.13.0-0 <4.0.0",
-    "flutter": ">=3.50.3"
+    "flutter": ">=3.50.4"
   }
 }

@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "letpot";
-  version = "0.7.0";
+  version = "0.7.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jpelgrom";
     repo = "python-letpot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w4WS0AyNd4dNtA/fBKieDW2YXwBFltRkJvaGemRjsv4=";
+    hash = "sha256-aHU97f61F3wkT6O4oJhMi5VajiSP2WO0hxrR8lgDRx8=";
   };
 
   nativeBuildInputs = [

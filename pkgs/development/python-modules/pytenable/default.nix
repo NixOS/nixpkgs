@@ -29,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pytenable";
-  version = "26.10.1";
+  version = "26.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tenable";
     repo = "pyTenable";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tomPmKljJiZ1Zop4HOXS1zCYBApGlNI6U4rdk6L/Plg=";
+    hash = "sha256-OG5urhsu7XqjMARYoYXDmYLQNc4OMvAD+yTBlxXK210=";
   };
 
   build-system = [ setuptools ];

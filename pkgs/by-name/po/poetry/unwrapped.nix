@@ -33,16 +33,16 @@
   responses,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "poetry";
-  version = "2.5.3";
+  version = "2.5.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "python-poetry";
     repo = "poetry";
-    tag = version;
-    hash = "sha256-1euysW3jNAUcok4O0+G20j9KMgv5Dc18C+CGUKAKCE4=";
+    tag = finalAttrs.version;
+    hash = "sha256-8Yx33lnp1nPNW66LEM4pSuh2H+QR0sFx/cXL3JJ9Ep8=";
   };
 
   build-system = [
@@ -153,7 +153,7 @@ buildPythonPackage rec {
   ];
 
   meta = {
-    changelog = "https://github.com/python-poetry/poetry/blob/${src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/python-poetry/poetry/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     homepage = "https://python-poetry.org/";
     description = "Python dependency management and packaging made easy";
     license = lib.licenses.mit;
@@ -163,4 +163,4 @@ buildPythonPackage rec {
     ];
     mainProgram = "poetry";
   };
-}
+})

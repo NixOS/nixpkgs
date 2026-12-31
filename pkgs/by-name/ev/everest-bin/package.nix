@@ -8,15 +8,15 @@
 
 let
   pname = "everest";
-  version = "6771";
+  version = "6823";
   phome = "$out/lib/Celeste";
 in
 stdenvNoCC.mkDerivation {
   inherit pname version;
   src = fetchzip {
-    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6771.0/main.zip";
+    url = "https://github.com/EverestAPI/Everest/releases/download/stable-1.6823.0/main.zip";
     extension = "zip";
-    hash = "sha256-eot4YBb7M3z92qDn0Jf6supxPqH0LrY758Iko18XX2U=";
+    hash = "sha256-Z426eEfdhMbKLup8OYOLpLaRh82iEUna5WrbDnCY5zs=";
   };
   buildInputs = [
     icu

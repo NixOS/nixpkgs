@@ -13,7 +13,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "innoextract";
-  version = "1.13.0";
+  version = "1.14.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "crazy-max";
     repo = "innoextract";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5o+91k4ltjN7aFhdn/JL/bwEg20PZZsgTJqqRK91oWE=";
+    hash = "sha256-4HJHZ+EkYx9qOH3RsLwv91zw+S2nJZRmqaVTTU3dCHQ=";
   };
 
   postPatch = ''

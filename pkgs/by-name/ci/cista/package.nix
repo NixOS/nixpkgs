@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cista";
-  version = "0.16";
+  version = "0.17";
 
   src = fetchFromGitHub {
     owner = "felixguendling";
     repo = "cista";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Q7IDQckFa/iMZ/f3Bim/yWyKCGqsNxJJ5C9PTToFZYI=";
+    hash = "sha256-WJZFEWYn76pevKA4L6XTf1oaX7R64nXoSC2803FNf38=";
   };
 
   nativeBuildInputs = [ cmake ];

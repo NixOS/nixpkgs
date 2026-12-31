@@ -3,9 +3,7 @@
   stdenv,
   pkg-config,
   fetchFromGitHub,
-  file,
   iniparser,
-  ffmpeg,
   libnotify,
   libmpdclient,
   discount,
@@ -15,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mpd-notification";
-  version = "0.9.4";
+  version = "0.10.0";
 
   src = fetchFromGitHub {
     owner = "eworm-de";
     repo = "mpd-notification";
     rev = finalAttrs.version;
-    hash = "sha256-MzQX4rR+aGUNkKCGE+NuFTOM1TnPvT1dgYqSXZOD+GA=";
+    hash = "sha256-/0vAHbyNhFk0Hw+TnhCixmdfZCyrMFeqrfsthW//ss8=";
   };
 
   nativeBuildInputs = [
@@ -32,8 +30,6 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     iniparser
     libnotify
-    file
-    ffmpeg
     libmpdclient
   ]
   ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform systemdLibs) [

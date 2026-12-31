@@ -13,16 +13,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "crush";
-  version = "1.0.0";
+  version = "1.2.1";
 
   src = fetchFromGitHub {
     owner = "charmbracelet";
     repo = "crush";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WKKrlJgNKlQKR2Z3tD1A3vF1s3Wx6YwywNa6pwGPzvc=";
+    hash = "sha256-ZJlETzt2vtiFf2j71K1qEpmDFp7YsDrykxA8D9os7m0=";
   };
 
-  vendorHash = "sha256-V/F6aH04Kgvp9r6cvKjy4ght6ocDhk2zsgpvUL176iM=";
+  vendorHash = "sha256-GxAC/bST//dly9bZw2KJm0fij6PClZrk2IP/hhM5z/E=";
 
   ldflags = [
     "-s"

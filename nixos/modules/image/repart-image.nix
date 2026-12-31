@@ -41,6 +41,7 @@
   sectorSize,
   mkfsEnv ? { },
   createEmpty ? true,
+  extraArgs ? [ ],
 }:
 
 let
@@ -184,7 +185,8 @@ stdenvNoCC.mkDerivation (
     ]
     ++ lib.optionals (sectorSize != null) [
       "--sector-size=${toString sectorSize}"
-    ];
+    ]
+    ++ extraArgs;
 
     dontUnpack = true;
     dontConfigure = true;
@@ -205,7 +207,7 @@ stdenvNoCC.mkDerivation (
 
       echo "Building image with systemd-repart..."
       unshare --map-root-user fakeroot systemd-repart \
-        ''${systemdRepartFlags[@]} \
+        "''${systemdRepartFlags[@]}" \
         ${baseName}.raw \
         | tee repart-output.json
 

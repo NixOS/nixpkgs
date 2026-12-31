@@ -26,7 +26,7 @@ buildGo127Module (
   in
   {
     pname = "dux-shell";
-    version = "2.2.0";
+    version = "2.2.2";
 
     __structuredAttrs = true;
 
@@ -35,12 +35,12 @@ buildGo127Module (
       repo = "dux-shell";
       tag = "v${finalAttrs.version}";
       fetchSubmodules = true;
-      hash = "sha256-BsjBcfCaOA/ZwMw+vqGbyQ5ejFAu2UbThTT0bn5bfw0=";
+      hash = "sha256-WhFMtFIjKNZ9qiZmr1ObLJITqMyO53xkNSNLIkfTi5I=";
     };
 
     sourceRoot = "${finalAttrs.src.name}/core";
 
-    vendorHash = "sha256-WM2wo9z7JiOncoXfR3oixndoRwc1Iu6DrjrIx1iymBY=";
+    vendorHash = "sha256-Pd4m4OBh3BQNHYSNIsp1S9Oy6jrOBYVFvpZRZEwPBXw=";
 
     tags = [ "withshell" ];
 

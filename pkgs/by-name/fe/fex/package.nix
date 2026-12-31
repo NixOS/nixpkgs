@@ -2,6 +2,7 @@
   lib,
   llvmPackages,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   ninja,
   pkg-config,
@@ -132,6 +133,15 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
         External/vixl/test
     '';
   };
+
+  patches = [
+    # Fix compatibility with -D_TIME_BITS=64.
+    # See: https://github.com/FEX-Emu/FEX/pull/6270
+    (fetchpatch {
+      url = "https://github.com/FEX-Emu/FEX/commit/d6e51956b4a89d79b63bd772347b02b7303034aa.patch";
+      hash = "sha256-2MHONuMZIF3zoIvpE/ui5gA3bq0ALAAFIGQAM1Ok8/I=";
+    })
+  ];
 
   postPatch = ''
     substituteInPlace FEXCore/include/git_version.h.in \

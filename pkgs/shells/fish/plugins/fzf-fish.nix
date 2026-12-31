@@ -16,13 +16,13 @@ let
 in
 buildFishPlugin (finalAttrs: {
   pname = "fzf.fish";
-  version = "11.0";
+  version = "11.1";
 
   src = fetchFromGitHub {
     owner = "PatrickF1";
     repo = "fzf.fish";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H7HgYT+okuVXo2SinrSs+hxAKCn4Q4su7oMbebKd/7s=";
+    hash = "sha256-LXum5P04r5m5fJwcsrKtvz11e226KWwtrK059Rb3OmE=";
   };
 
   nativeCheckInputs = [

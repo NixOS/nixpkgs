@@ -1,7 +1,11 @@
 {
   dolphin-emu,
-}:
+  ...
+}@args:
 
-dolphin-emu.override {
-  dolphinVariant = "primehack";
-}
+dolphin-emu.override (
+  {
+    dolphinVariant = "primehack";
+  }
+  // removeAttrs args [ "dolphin-emu" ]
+)

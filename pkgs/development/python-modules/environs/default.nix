@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "environs";
-  version = "15.3.0";
+  version = "15.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sloria";
     repo = "environs";
     tag = finalAttrs.version;
-    hash = "sha256-uh3UPzdxHjhXpw0frpQZ8RURu0t4xqoEfM59FIQUrcY=";
+    hash = "sha256-gEcuj+9dlwgjEQJTJ8Ygw/umg36O47g0wJPsnQTF+uU=";
   };
 
   build-system = [ flit-core_3 ];

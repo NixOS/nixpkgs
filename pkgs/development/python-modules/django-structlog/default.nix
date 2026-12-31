@@ -18,20 +18,21 @@
   factory-boy,
   pytest-asyncio,
   pytest-django,
+  pytest-env,
   pytest-mock,
   redisTestHook,
   pytestCheckHook,
 }:
 buildPythonPackage (finalAttrs: {
   pname = "django-structlog";
-  version = "10.1.0";
+  version = "11.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jrobichaud";
     repo = "django-structlog";
     tag = finalAttrs.version;
-    hash = "sha256-HQxvkArh0WPbVoIoiiSlb2YRk+cJvow/dE/O2JjMlIQ=";
+    hash = "sha256-8shICYmgl1u0dHNjK09QMxuwCJiS1zBKbcQtRB73gdw=";
   };
 
   build-system = [ setuptools ];
@@ -48,11 +49,12 @@ buildPythonPackage (finalAttrs: {
     commands = [ django-extensions ];
   };
 
+  # Same invocation as upstream's tox configuration; the demo project requires Django 6.0
   preCheck = ''
-    export DJANGO_SETTINGS_MODULE=config.settings.test_demo_app
+    export DJANGO_SETTINGS_MODULE=config.settings.test
   '';
 
-  enabledTestPaths = [ "django_structlog_demo_project" ];
+  enabledTestPaths = [ "test_app" ];
 
   pythonImportsCheck = [
     "django_structlog"
@@ -63,6 +65,7 @@ buildPythonPackage (finalAttrs: {
     factory-boy
     pytest-asyncio
     pytest-django
+    pytest-env
     pytest-mock
     pytestCheckHook
     django-allauth

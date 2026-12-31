@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mcstatus";
-  version = "15.0.1";
+  version = "15.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "py-mine";
     repo = "mcstatus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sqWWj47zBhu16W+iFLiLjW0CyzHeelS3le4iqZ3rrc4=";
+    hash = "sha256-8wHmXcpJFI2tdYgvHnW1CJBU3FV62M3rL5Uf/9cEtsA=";
   };
 
   build-system = [

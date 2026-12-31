@@ -10,17 +10,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "museum";
-  version = "1.3.72";
+  version = "1.3.73";
 
   src = fetchFromGitHub {
     owner = "ente";
     repo = "ente";
     sparseCheckout = [ "server" ];
     tag = "photos-v${finalAttrs.version}";
-    hash = "sha256-8rohjysWILXjZkaQDa136Y1qyPBGoJU2wJMxyJDrq7o=";
+    hash = "sha256-LvXmrDOmgOWOTzXtL5fjoarEe+kn3vJDAzDbwXF10Mk=";
   };
 
-  vendorHash = "sha256-FxQ+3q5YKObY1ttz1hsKTZD9Lm3VU1YZHlrvyLQV5C4=";
+  vendorHash = "sha256-NjM5gt0KuNQ+sUas/CJFeIaLwVAroOjvuglA969hIc8=";
 
   sourceRoot = "${finalAttrs.src.name}/server";
 

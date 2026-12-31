@@ -13,14 +13,14 @@
 }:
 buildPythonPackage rec {
   pname = "tidalapi";
-  version = "0.8.11";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "EbbLabs";
     repo = "python-tidal";
     tag = "v${version}";
-    hash = "sha256-5IGMSiDwEGCnMtTARmx8Z9nfc3BaCe6z32m5j2FFBAI=";
+    hash = "sha256-2QGpl56Ll0MAbpSNhT/eHNgAbjIG/b4bm29qEDN5fPw=";
   };
 
   build-system = [

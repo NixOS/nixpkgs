@@ -7,11 +7,11 @@
 
 let
   pname = "spinshare";
-  version = "3.35.1";
+  version = "3.47.0";
 
   src = fetchurl {
     url = "https://github.com/SpinShare/client-next/releases/download/v${version}/SpinShare-${version}-x64.AppImage";
-    hash = "sha256-INAWYTzMCbtldkaruQFZN2CqkULbrSA6xzmb9IfvvCg=";
+    hash = "sha256-U9S3/1G3KFf2rTFdHvbeFFmY6eyI+Eu+u81bvkflPPs=";
   };
 
   appimageContents = appimageTools.extract {

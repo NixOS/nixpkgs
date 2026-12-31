@@ -35,7 +35,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "qsv";
-  version = "28.0.0";
+  version = "30.0.0";
 
   inherit buildFeatures;
 
@@ -43,10 +43,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "dathere";
     repo = "qsv";
     rev = finalAttrs.version;
-    hash = "sha256-cEahgrsV04ZK17j8fIU3NgKcC2VFTG4xnVvFXseVIs4=";
+    hash = "sha256-bVJHKuyYV8bZurGHB2DubZ4h178hpodSP/NzehiLDJM=";
   };
 
-  cargoHash = "sha256-Pm4VilMxVcm/BiZ3dZw3YJnhSsdrcmu4oSz7y1WiijM=";
+  cargoHash = "sha256-Xhi+/5hrRCztpajU9e6HVXsqCCRfIfaJ+wWVQWxdoJ8=";
 
   buildInputs = [
     aws-lc

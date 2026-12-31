@@ -18,13 +18,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "smartgit";
-  version = "26.2.030";
+  version = "26.2.032";
 
   src = fetchurl {
     url = "https://download.smartgit.dev/smartgit/smartgit-${
       builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
     }-no-git-linux-amd64.tar.gz";
-    hash = "sha256-dEL4rzV1m7inzM7za1kmqQHlTtUsU0QMovl8nVCylvg=";
+    hash = "sha256-l7LPylFTYTKcUqmy0+Dg2Vq4UNdYhRkLbxmORxBI+1k=";
   };
 
   nativeBuildInputs = [

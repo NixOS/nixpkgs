@@ -5,18 +5,18 @@
         "lts": false
     },
     "6.1": {
-        "version": "6.1.196",
-        "hash": "sha256-s0SoCOvdCbX+M5XCHyaxHbdXnz1CTiaI5Jt12T0gLlw=",
+        "version": "6.1.197",
+        "hash": "sha256-vUR2m5FFZP8z3ORyuP0mW5P6MLiNTdvDnUp8knXLqyc=",
         "lts": true
     },
     "6.6": {
-        "version": "6.6.166",
-        "hash": "sha256-uHEWJ6tUtbuB9iElodgRuTVkCCIVG2+k6eJZgULpdOg=",
+        "version": "6.6.167",
+        "hash": "sha256-lKKIW747XXqnCTazaCvKC7jQASQm2IqTvFF6uctDHCk=",
         "lts": true
     },
     "6.12": {
-        "version": "6.12.123",
-        "hash": "sha256-OS5Pdv+ccO+r9NxtNe00CTS4uMWOHAL+jhnFPYQtN9U=",
+        "version": "6.12.124",
+        "hash": "sha256-k0DtWsZBL+kdc1xisJsgLNdLxuQwteq7/T/ZMfxwcXQ=",
         "lts": true
     },
     "6.18": {

@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioeagle";
-  version = "1.1.1";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "aioeagle";
     tag = finalAttrs.version;
-    hash = "sha256-MJTq8mWdn+QvLhagPwmdXVcGnDB8Y+2ivBFV6h9vnDU=";
+    hash = "sha256-2csLC9l6EIYSBVNGtFdkKLZVrgcmIwL3IfhPdtrEz4c=";
   };
 
   build-system = [ setuptools ];

@@ -517,15 +517,21 @@ stdenv.mkDerivation (
       + (
         if lib.versionAtLeast vscodeVersion "1.148.0" then
           ''
-            patchelf \
-              --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
-              $out/lib/vscode/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
+            copilot_sdk_runtime=$out/lib/${libraryName}/resources/app/node_modules.asar.unpacked/@microsoft/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
+            if [ -e "$copilot_sdk_runtime" ]; then
+              patchelf \
+                --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
+                "$copilot_sdk_runtime"
+            fi
           ''
         else if lib.versionAtLeast vscodeVersion "1.146.0" then
           ''
-            patchelf \
-              --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
-              $out/lib/vscode/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
+            copilot_sdk_runtime=$out/lib/${libraryName}/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-${targetSystem}/prebuilds/${targetSystem}/runtime.node
+            if [ -e "$copilot_sdk_runtime" ]; then
+              patchelf \
+                --add-needed ${lib.getLib openssl}/lib/libssl.so.3 \
+                "$copilot_sdk_runtime"
+            fi
           ''
         else
           ""

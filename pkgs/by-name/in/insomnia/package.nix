@@ -60,7 +60,7 @@ if stdenv.hostPlatform.isDarwin then
     '';
   }
 else
-  appimageTools.wrapType2 {
+  appimageTools.wrapType2 (finalAttrs: {
     inherit
       pname
       version
@@ -68,18 +68,12 @@ else
       meta
       ;
 
-    extraInstallCommands =
-      let
-        appimageContents = appimageTools.extract {
-          inherit pname version src;
-        };
-      in
-      ''
-        # Install XDG Desktop file and its icon
-        install -Dm444 ${appimageContents}/insomnia.desktop -t $out/share/applications
-        install -Dm444 ${appimageContents}/insomnia.png -t $out/share/icons/
-        # Replace wrong exec statement in XDG Desktop file
-        substituteInPlace $out/share/applications/insomnia.desktop \
-            --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=insomnia'
-      '';
-  }
+    extraInstallCommands = ''
+      # Install XDG Desktop file and its icon
+      install -Dm444 ${finalAttrs.contents}/insomnia.desktop -t $out/share/applications
+      install -Dm444 ${finalAttrs.contents}/insomnia.png -t $out/share/icons/
+      # Replace wrong exec statement in XDG Desktop file
+      substituteInPlace $out/share/applications/insomnia.desktop \
+          --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=insomnia'
+    '';
+  })

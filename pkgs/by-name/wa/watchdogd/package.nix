@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "watchdogd";
-  version = "4.1";
+  version = "4.2";
 
   src = fetchFromGitHub {
     owner = "troglobit";
     repo = "watchdogd";
     rev = finalAttrs.version;
-    hash = "sha256-Q3j16hxDwusZdmIjHm/CVi7VrwRziPGERAvJ3F/Bvdg=";
+    hash = "sha256-LQW2vIK5jOI7beIr4x0HuqR4Zh9GkvroU4KCRaQzOw0=";
   };
 
   nativeBuildInputs = [

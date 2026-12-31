@@ -6,17 +6,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "gitlab-pages";
-  version = "19.5.11";
+  version = "19.6.4";
 
   # nixpkgs-update: no auto update
   src = fetchFromGitLab {
     owner = "gitlab-org";
     repo = "gitlab-pages";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-afR9WLAn9ht/Kczz11e1ORNWjg2MDmykswwVNhOR840=";
+    hash = "sha256-pIcbfxuzumKRdGsPiFpk/bewgIENgIRBNoAmwfbUF6U=";
   };
 
-  vendorHash = "sha256-oOTts4+u+bGGldUtXofoSqUY1XjLb+TjrsIL5tDNeic=";
+  vendorHash = "sha256-+ydCipaVYwXTK99RMqxMBGGN6vBX1mlkOxkRoLr88NE=";
   subPackages = [ "." ];
 
   ldflags = [

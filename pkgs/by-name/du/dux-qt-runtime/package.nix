@@ -25,7 +25,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "dux-qt-runtime";
-  version = "0.4.86";
+  version = "0.4.93";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "duxlabs-dev";
     repo = "dux-qt-runtime";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-w2xhmaGgSvensKfn1RTLUoeaVEB30nbIJywbBdGs9JI=";
+    hash = "sha256-AEsh801KLoJNgz1kHNE1107Luw0hVWtvSa66/la6k1g=";
   };
 
   dontWrapQtApps = true;

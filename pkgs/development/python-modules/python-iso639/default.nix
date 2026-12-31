@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-iso639";
-  version = "2026.7.23";
+  version = "2026.11.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jacksonllee";
     repo = "iso639";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-6pJmSUbX1HTPYi7zww7gdXZAztRoWePNovvl3Se8SLI=";
+    tag = finalAttrs.version;
+    hash = "sha256-pG1UcD9A6/cruWX49Uu4fyd0YJHYe8REVvLVOljEDI0=";
   };
 
   build-system = [ setuptools ];

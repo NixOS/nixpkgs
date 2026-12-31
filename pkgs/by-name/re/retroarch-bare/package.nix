@@ -41,6 +41,7 @@
   # wrapper deps
   libretro,
   libretro-core-info,
+  libretro-database,
   retroarch-assets,
   retroarch-bare,
   retroarch-joypad-autoconfig,
@@ -174,6 +175,7 @@ stdenv.mkDerivation (finalAttrs: {
           ;
         settings = {
           assets_directory = "${retroarch-assets}/share/retroarch/assets";
+          content_database_path = "${libretro-database}/share/libretro/database/rdb";
           joypad_autoconfig_dir = "${retroarch-joypad-autoconfig}/share/libretro/autoconfig";
           libretro_info_path = "${libretro-core-info}/share/retroarch/cores";
         }

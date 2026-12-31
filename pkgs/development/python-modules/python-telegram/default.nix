@@ -4,43 +4,36 @@
   buildPythonPackage,
   fetchFromGitHub,
   pytestCheckHook,
-  setuptools-scm,
-  setuptools,
+  hatchling,
   tdlib,
   telegram-text,
 }:
 
 buildPythonPackage rec {
   pname = "python-telegram";
-  version = "0.19.0";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "alexander-akhmetov";
     repo = "python-telegram";
     tag = version;
-    hash = "sha256-JnU59DZXpnaZXIY/apXQ2gBgiwT12rJIeVqzaP0l7Zk=";
+    hash = "sha256-bufPl4gf8AGkIrJV+AsHLX7wTbq4+1akFok+OVvvYA4=";
   };
 
   postPatch = ''
-    # Remove bundled libtdjson
-    rm -fr telegram/lib
-
     substituteInPlace telegram/tdjson.py \
       --replace-fail "ctypes.util.find_library(\"tdjson\")" \
                 "\"${tdlib}/lib/libtdjson${stdenv.hostPlatform.extensions.sharedLibrary}\""
   '';
 
-  build-inputs = [ setuptools ];
+  build-system = [ hatchling ];
 
-  dependencies = [
-    setuptools-scm
-    telegram-text
-  ];
+  dependencies = [ telegram-text ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
-  disabledTests = [ "TestGetTdjsonTdlibPath" ];
+  disabledTests = [ "TestResolveTdjsonLibrary" ];
 
   pythonImportsCheck = [ "telegram.client" ];
 

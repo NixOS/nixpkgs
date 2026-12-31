@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "traitor";
-  version = "1.0.0";
+  version = "1.0.1";
 
   src = fetchFromGitHub {
     owner = "liamg";
     repo = "traitor";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-qL8dP+FFmO9sLGUHDhsZq3l3AI0TsWIyRCqEC7Ccz9k=";
+    sha256 = "sha256-h9KliSMFBg2Cx3hMAnyuSJLvFNUG0AGjEkfWFMgv5cw=";
   };
 
   vendorHash = null;

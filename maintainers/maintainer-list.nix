@@ -10538,6 +10538,11 @@
     githubId = 4065244;
     name = "Gary Guo";
   };
+  gaulent = {
+    github = "Gaulent";
+    githubId = 25830176;
+    name = "Gaulent";
+  };
   gaupee = {
     github = "ZeikoFr";
     githubId = 54892453;
@@ -33519,6 +33524,12 @@
     githubId = 59575696;
     name = "Alvaro Viejo";
     matrix = "@yoquec.com:matrix.org";
+  };
+  yordilorenzo = {
+    email = "yordilorenzo@gmail.com";
+    github = "YordiLorenzo";
+    githubId = 7012112;
+    name = "Yordi de Kleijn";
   };
   yorickvp = {
     email = "yorickvanpelt@gmail.com";
