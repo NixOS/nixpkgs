@@ -633,6 +633,7 @@ in
   ergo = runTest ./ergo.nix;
   ergochat = runTest ./ergochat.nix;
   ersatztv = runTest ./ersatztv.nix;
+  esel = runTest ./web-apps/esel.nix;
   espanso = import ./espanso.nix {
     inherit lib runTest;
   };

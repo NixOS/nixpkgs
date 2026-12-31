@@ -12,6 +12,7 @@
   pnpmConfigHook,
   makeWrapper,
   vips,
+  nixosTests,
 }:
 
 let
@@ -124,6 +125,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  passthru = {
+    tests.nixos = nixosTests.esel;
+  };
 
   meta = {
     description = "Bike-rental platform for esel.ac";
