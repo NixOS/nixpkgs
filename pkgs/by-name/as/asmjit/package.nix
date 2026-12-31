@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation {
   pname = "asmjit";
-  version = "0-unstable-2026-03-26";
+  version = "0-unstable-2026-12-30";
 
   src = fetchFromGitHub {
     owner = "asmjit";
     repo = "asmjit";
-    rev = "0bd5787b54b575ed94bf32ac452153b34385c514";
-    hash = "sha256-mBnpoTG2c6RrTjOYSIeIANQKE6Uvd3/dnBGDnw3AfSA=";
+    rev = "278dfe979a2facad7de271ff152af5868dd4d395";
+    hash = "sha256-B+dWNz2yRyGTXGsQrHkRCrPRstyEUIknuV+y4YDSrNI=";
   };
 
   nativeBuildInputs = [
