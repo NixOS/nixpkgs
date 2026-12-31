@@ -14,21 +14,25 @@
   pytest-asyncio,
   pytest-xdist,
   pytestCheckHook,
+  python-multipart,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "fastapi-sso";
-  version = "0.23.0";
+  version = "0.26.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tomasvotava";
     repo = "fastapi-sso";
     tag = finalAttrs.version;
-    hash = "sha256-9XAT9dL2zsnaB3QHORgcmxUSk3+QUbnu3I8z5Ry+X+g=";
+    hash = "sha256-cRHqn7OV/df2jVquBx4QT5Hhp8H82Qsxj1y9XydX640=";
   };
 
-  build-system = [ poetry-core ];
+  pythonRelaxBuildSystem = true;
+
+  build-system = [ uv-build ];
 
   dependencies = [
     fastapi
@@ -46,6 +50,7 @@ buildPythonPackage (finalAttrs: {
     pytest-cov-stub
     pytest-xdist
     pytestCheckHook
+    python-multipart
   ];
 
   pythonImportsCheck = [ "fastapi_sso" ];
