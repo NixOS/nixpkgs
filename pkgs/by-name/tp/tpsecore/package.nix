@@ -56,6 +56,6 @@ rustPlatform.buildRustPackage {
     homepage = "https://gitlab.com/UniQMG/tpsecore";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ huantian ];
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 }
