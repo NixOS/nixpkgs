@@ -282,6 +282,22 @@ following are specific to `buildPythonPackage`:
   created when the filenames end with `.py`.
 * `setupPyGlobalFlags ? []`: List of flags passed to `setup.py` command.
 * `setupPyBuildFlags ? []`: List of flags passed to `setup.py build_ext` command.
+* `pythonMetadataCheckName`: By default, the builder will check the Python package metadata gives the package the same name as the package's `pname` attribute.  If that's incorrect, the value to look for can be overridden.
+
+  ::: {.example #ex-pythonMetadataCheckName}
+
+  # Use `pythonMetadataCheckName` to override the package name check:
+
+  ```nix
+  buildPythonPackage (finalAttrs: {
+    pname = "quodlibet-full";
+
+    pythonMetadataCheckName = "quodlibet";
+
+    # ...
+  })
+  ```
+  :::
 
 ##### Writing override-compatible packages {#buildpythonpackage-fixed-point-arguments}
 
