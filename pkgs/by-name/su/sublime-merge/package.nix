@@ -1,11 +1,5 @@
 {
-  buildVersion,
   dev ? false,
-  aarch64sha256,
-  x64sha256,
-}:
-
-{
   fetchurl,
   lib,
   stdenv,
@@ -28,6 +22,26 @@
 }:
 
 let
+  inherit
+    (
+      if dev then
+        {
+          buildVersion = "2126";
+          aarch64sha256 = "sqrcGszq1Vi0DDbPds7ABsM7i1/6EEErTAC/Og3wwhc=";
+          x64sha256 = "2Jia6Ep6iVz8PI6G2L52CEMnYpOK+MPZiwC/YVn3O9I=";
+        }
+      else
+        {
+          buildVersion = "2132";
+          aarch64sha256 = "70KdQ9lqkhFSfWU9fkhuawJpEkj6bkeU+XlLJIGKK54=";
+          x64sha256 = "As7Nj3vrEE6JmN/oZ8e4EzhY+qLpPYja7/FJUjDRs9g=";
+        }
+    )
+    buildVersion
+    aarch64sha256
+    x64sha256
+    ;
+
   pnameBase = "sublime-merge";
   packageAttribute = "sublime-merge${lib.optionalString dev "-dev"}";
   binaries = [
@@ -45,7 +59,7 @@ let
   downloadUrl =
     arch: "https://download.sublimetext.com/sublime_merge_build_${buildVersion}_${arch}.tar.xz";
   versionUrl = "https://www.sublimemerge.com/${if dev then "dev" else "download"}";
-  versionFile = toString ./default.nix;
+  versionFile = toString ./package.nix;
 
   neededLibraries = [
     libx11
