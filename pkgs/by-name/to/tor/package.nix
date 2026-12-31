@@ -123,7 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
         tor = finalAttrs.finalPackage;
       };
     };
-    updateScript = callPackage ./update.nix { };
+    updateScript = lib.getExe (callPackage ./update.nix { });
     proxyHook = makeSetupHook {
       name = "tor-proxy-hook";
       substitutions = {

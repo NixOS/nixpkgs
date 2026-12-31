@@ -1,13 +1,10 @@
 {
   lib,
-  writeScript,
+  writeShellApplication,
   common-updater-scripts,
-  bash,
   coreutils,
   curl,
-  gnugrep,
   gnupg,
-  gnused,
   nix,
 }:
 
@@ -21,53 +18,39 @@ let
     "2133BC600AB133E1D826D173FE43009C4607B1FB" # Nick Mathewson
   ];
 in
+writeShellApplication {
+  name = "update-tor";
+  runtimeInputs = [
+    common-updater-scripts
+    coreutils
+    curl
+    gnupg
+    nix
+  ];
 
-writeScript "update-tor" ''
-  #! ${bash}/bin/bash
+  text = ''
+    set -eux
 
-  set -eu -o pipefail
+    HOME=$(mktemp -d)
+    GNUPGHOME=$(mktemp -d)
+    export GNUPGHOME
+    trap 'rm -rf "$HOME" "$GNUPGHOME"' EXIT
 
-  export PATH=${
-    lib.makeBinPath [
-      common-updater-scripts
-      coreutils
-      curl
-      gnugrep
-      gnupg
-      gnused
-      nix
-    ]
-  }
+    version=$(
+      list-directory-versions --pname tor --url "${downloadPageUrl}" --extra-regex '[0-9]+(\.[0-9]+)+' \
+      | sort --version-sort \
+      | tail -n1
+    )
+    baseUrl="${downloadPageUrl}/tor-$version.tar.gz"
 
-  srcBase=$(curl -L --list-only -- "${downloadPageUrl}" \
-    | grep -Eo 'tor-([[:digit:]]+\.?)+\.tar\.gz' \
-    | sort -Vu \
-    | tail -n1)
-  srcFile=$srcBase
-  srcUrl=${downloadPageUrl}/$srcBase
+    curl -fsS -o "$HOME/sha256sum" "$baseUrl.sha256sum"
+    curl -fsS -o "$HOME/sha256sum.asc" "$baseUrl.sha256sum.asc"
 
-  srcName=''${srcBase/.tar.gz/}
-  srcVers=(''${srcName//-/ })
-  version=''${srcVers[1]}
+    gpg --batch --recv-keys ${lib.concatStringsSep " " (map (x: "'${x}'") signingKeys)}
+    gpg --batch --verify "$HOME/sha256sum.asc" "$HOME/sha256sum"
 
-  checksumUrl=$srcUrl.sha256sum
-  checksumFile=''${checksumUrl##*/}
-
-  sigUrl=$checksumUrl.asc
-  sigFile=''${sigUrl##*/}
-
-  # upstream does not support byte ranges ...
-  [[ -e "$srcFile" ]] || curl -L -o "$srcFile" -- "$srcUrl"
-  [[ -e "$checksumFile" ]] || curl -L -o "$checksumFile" -- "$checksumUrl"
-  [[ -e "$sigFile" ]] || curl -L -o "$sigFile" -- "$sigUrl"
-
-  export GNUPGHOME=$PWD/gnupg
-  mkdir -m 700 -p "$GNUPGHOME"
-
-  gpg --batch --recv-keys ${lib.concatStringsSep " " (map (x: "'${x}'") signingKeys)}
-  gpg --batch --verify "$sigFile" "$checksumFile"
-
-  sha256sum -c "$checksumFile"
-
-  update-source-version tor "$version" "$(cut -d ' ' "$checksumFile")"
-''
+    hexHash=$(cut -d ' ' -f1 "$HOME/sha256sum")
+    sriHash=$(nix hash convert --hash-algo sha256 --from base16 --to sri "$hexHash")
+    update-source-version tor "$version" "$sriHash"
+  '';
+}
