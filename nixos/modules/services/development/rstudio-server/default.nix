@@ -52,6 +52,12 @@ in
       '';
     };
 
+    openFirewall = lib.mkOption {
+      description = "Open port in the firewall for RStudio server.";
+      default = false;
+      type = lib.types.bool;
+    };
+
     package = lib.mkPackageOption pkgs "rstudio-server" {
       example = "rstudioServerWrapper.override { packages = [ pkgs.rPackages.ggplot2 ]; }";
     };
@@ -112,5 +118,6 @@ in
       };
     };
 
+    networking.firewall.allowedTCPPorts = lib.optional cfg.openFirewall cfg.listenPort;
   };
 }
