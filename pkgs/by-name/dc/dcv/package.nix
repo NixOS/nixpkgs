@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "dcv";
-  version = "0.4.1";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "tokuhirom";
     repo = "dcv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-17tbN+eTjRCSp5qSpNasczjnJvgR7o7JxCMBzjXRxkY=";
+    hash = "sha256-d5m+/DgAP1uAq+iCe4swIMWFCV/YjsnwEjKHklfQIFw=";
   };
 
-  vendorHash = "sha256-15939rU4f0d+gdW+rZ2ren1S3EZxyB3YQf8iAJzEMI0=";
+  vendorHash = "sha256-ryQxLy3nOu3xXdBkyvR53kY6yeW1rHuG+aILyntf14c=";
 
   # Don't use the vendored dependencies as they are out of sync with go.mod
   # Instead, let Go download dependencies through the module proxy
