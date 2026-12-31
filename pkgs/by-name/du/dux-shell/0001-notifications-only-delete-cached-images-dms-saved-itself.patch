@@ -1,0 +1,126 @@
+From 8f3f91d98f4224885745f31ac837acd588d0a600 Mon Sep 17 00:00:00 2001
+From: Dayan <dayancorvo@gmail.com>
+Date: Tue, 8 Dec 2026 04:22:45 -0300
+Subject: [PATCH 1/4] notifications: only delete cached images dms saved itself
+
+---
+ quickshell/Common/NotificationImageCache.js   | 28 +++++++++++++++++
+ quickshell/Services/NotificationService.qml   | 16 +++-------
+ .../tests/notification-image-cache.test.mjs   | 31 +++++++++++++++++++
+ 3 files changed, 63 insertions(+), 12 deletions(-)
+ create mode 100644 quickshell/Common/NotificationImageCache.js
+ create mode 100644 quickshell/tests/notification-image-cache.test.mjs
+
+diff --git a/quickshell/Common/NotificationImageCache.js b/quickshell/Common/NotificationImageCache.js
+new file mode 100644
+index 0000000..2d6a652
+--- /dev/null
++++ b/quickshell/Common/NotificationImageCache.js
+@@ -0,0 +1,28 @@
++.pragma library
++
++// Matches the names NotificationService.getImageCachePath gives saved notification images.
++const cachedNamePattern = /^notif_\d+_\d+\.png$/;
++
++// Filesystem path of an image DMS saved into cacheDir, or "" for any other URL, so a
++// sender-supplied image path can never name a file outside the cache for deletion.
++function cachedImagePath(imageUrl, cacheDir) {
++    if (typeof imageUrl !== "string" || !cacheDir || !imageUrl.startsWith("file://"))
++        return "";
++    const path = imageUrl.slice("file://".length);
++    const prefix = cacheDir + "/";
++    if (!path.startsWith(prefix) || !cachedNamePattern.test(path.slice(prefix.length)))
++        return "";
++    return path;
++}
++
++// Image URL to keep in history. Only a copy DMS saved itself may point into the cache, so
++// removing a history entry never deletes a file the sender chose.
++function historyImage(persistedImagePath, imageUrl, cacheDir) {
++    if (persistedImagePath)
++        return cachedImagePath("file://" + persistedImagePath, cacheDir) ? "file://" + persistedImagePath : "";
++    if (!imageUrl || imageUrl.startsWith("image://qsimage/"))
++        return "";
++    if (imageUrl.startsWith("file://") && imageUrl.slice("file://".length).startsWith(cacheDir + "/"))
++        return "";
++    return imageUrl;
++}
+diff --git a/quickshell/Services/NotificationService.qml b/quickshell/Services/NotificationService.qml
+index b1bf2a4..71eaa9a 100644
+--- a/quickshell/Services/NotificationService.qml
++++ b/quickshell/Services/NotificationService.qml
+@@ -9,6 +9,7 @@ import qs.Common
+ import qs.Services
+ import "../Common/Format.js" as Format
+ import "../Common/markdown2html.js" as Markdown2Html
++import "../Common/NotificationImageCache.js" as NotificationImageCache
+ 
+ Singleton {
+     id: root
+@@ -137,13 +138,7 @@ Singleton {
+         if (!wrapper)
+             return;
+         const urg = typeof wrapper.urgency === "number" ? wrapper.urgency : 1;
+-        const imageUrl = wrapper.image || "";
+-        let persistableImage = "";
+-        if (wrapper.persistedImagePath) {
+-            persistableImage = "file://" + wrapper.persistedImagePath;
+-        } else if (imageUrl && !imageUrl.startsWith("image://qsimage/")) {
+-            persistableImage = imageUrl;
+-        }
++        const persistableImage = NotificationImageCache.historyImage(wrapper.persistedImagePath, wrapper.image || "", imageCacheDir);
+         const sourceNotificationId = wrapper.notification?.id?.toString() || "";
+         const timestamp = wrapper.time.getTime();
+         const data = {
+@@ -234,12 +229,9 @@ Singleton {
+     }
+ 
+     function _deleteCachedImage(imagePath) {
+-        if (!imagePath || !imagePath.startsWith("file://"))
+-            return;
+-        const filePath = imagePath.replace("file://", "");
+-        if (filePath.startsWith(imageCacheDir)) {
++        const filePath = NotificationImageCache.cachedImagePath(imagePath, imageCacheDir);
++        if (filePath)
+             Quickshell.execDetached(["rm", "-f", filePath]);
+-        }
+     }
+ 
+     function removeFromHistory(notificationId) {
+diff --git a/quickshell/tests/notification-image-cache.test.mjs b/quickshell/tests/notification-image-cache.test.mjs
+new file mode 100644
+index 0000000..a16d238
+--- /dev/null
++++ b/quickshell/tests/notification-image-cache.test.mjs
+@@ -0,0 +1,31 @@
++import assert from "node:assert/strict";
++import test from "node:test";
++import { loadScript } from "./qml-script.mjs";
++
++const cache = loadScript(new URL("../Common/NotificationImageCache.js", import.meta.url));
++const dir = "/home/u/.cache/DankMaterialShell/notification_images";
++
++test("only images DMS saved into the cache resolve to a deletable path", () => {
++    assert.equal(cache.cachedImagePath("file://" + dir + "/notif_1700000000000_42.png", dir), dir + "/notif_1700000000000_42.png");
++    for (const url of [
++        "file://" + dir + "/../../../.config/niri/config.kdl",
++        "file://" + dir + "/notif_1_2.png/../../x",
++        "file://" + dir + "/sub/notif_1_2.png",
++        "file://" + dir + "/notif_1_2.png.bak",
++        "file://" + dir + "x/notif_1_2.png",
++        "file://" + dir + "/",
++        "file://" + dir,
++        dir + "/notif_1_2.png",
++        "image://qsimage/1",
++        ""
++    ])
++        assert.equal(cache.cachedImagePath(url, dir), "", url);
++});
++
++test("history keeps a sender image only if it cannot be deleted later", () => {
++    assert.equal(cache.historyImage(dir + "/notif_1_2.png", "file:///tmp/a.png", dir), "file://" + dir + "/notif_1_2.png");
++    assert.equal(cache.historyImage("", "file:///usr/share/icons/a.png", dir), "file:///usr/share/icons/a.png");
++    assert.equal(cache.historyImage("", "file://" + dir + "/notif_1_2.png", dir), "");
++    assert.equal(cache.historyImage("", "file://" + dir + "/../../x", dir), "");
++    assert.equal(cache.historyImage("", "image://qsimage/3", dir), "");
++});
