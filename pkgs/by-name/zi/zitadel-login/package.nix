@@ -5,6 +5,7 @@
 
   lato,
   makeBinaryWrapper,
+  nixosTests,
   nodejs,
   pnpm_10,
   pnpmConfigHook,
@@ -97,6 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  passthru.tests = {
+    inherit (nixosTests) zitadel;
+  };
 
   meta = {
     description = "Login application (Login V2) of the ZITADEL identity and access management platform";

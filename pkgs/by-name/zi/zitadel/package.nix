@@ -8,6 +8,7 @@
   buf,
   cacert,
   grpc-gateway,
+  nixosTests,
   protoc-gen-connect-go,
   protoc-gen-es,
   protoc-gen-go,
@@ -183,6 +184,9 @@ buildGoModule rec {
   doInstallCheck = true;
 
   passthru = {
+    tests = {
+      inherit (nixosTests) zitadel;
+    };
     inherit protobufGeneratedEs;
     console = callPackage (import ./console.nix {
       inherit

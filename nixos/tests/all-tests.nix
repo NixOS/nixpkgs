@@ -2124,6 +2124,7 @@ in
   zfs = import ./zfs.nix { inherit system pkgs runTest; };
   zigbee2mqtt = runTest ./zigbee2mqtt.nix;
   zipline = runTest ./zipline.nix;
+  zitadel = runTest ./zitadel.nix;
   zoneminder = runTest ./zoneminder.nix;
   zookeeper = runTest ./zookeeper.nix;
   zoom-us = import ./zoom-us { inherit runTest; };
