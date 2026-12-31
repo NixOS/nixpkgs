@@ -745,6 +745,7 @@ with pkgs;
   mkShellNoCC = mkShell.override { stdenv = stdenvNoCC; };
 
   mkSignedPackages = callPackage ../misc/signed-packages { };
+  mkOpenfirePlugin = callPackage ../build-support/openfire/mk-plugin.nix { };
   testSignedPackages = recurseIntoAttrs (
     callPackage ../misc/signed-packages/test-signed-packages.nix { }
   );
