@@ -18,13 +18,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "magic-vlsi";
-  version = "8.3.715";
+  version = "8.3.722";
 
   src = fetchFromGitHub {
     owner = "RTimothyEdwards";
     repo = "magic";
     tag = finalAttrs.version;
-    hash = "sha256-Op8hwCuvsqzz5OtIJWTjqBsMmHGhWeCTeCcJjFjAAxo=";
+    hash = "sha256-Fxwuh7TJCtUjIcE3jv6aW5KjksgroltoyeuA3RfaH7c=";
   };
 
   hardeningDisable = [ "fortify" ];
