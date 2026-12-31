@@ -62,8 +62,9 @@ rustPlatform.buildRustPackage rec {
   buildAndTestSubdir = cargoRoot;
   cargoPatches = [
     ./remove-code-signing-darwin.patch
+    ./update-bluer.patch
   ];
-  cargoHash = "sha256-9LFMWr/TQZ0nolQykrsGR2aqrSWIXoPZRLYO4mjTmpg=";
+  cargoHash = "sha256-eUi86FgqONXwsx5A5qJlDcGtsJg80tSUjMJJ1FYONTg=";
 
   nativeBuildInputs = [
     cargo-tauri.hook
