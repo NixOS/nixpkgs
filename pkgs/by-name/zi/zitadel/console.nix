@@ -1,5 +1,6 @@
 {
   generateProtobufCode,
+  protobufGeneratedEs,
   version,
   zitadelRepo,
 }:
@@ -12,7 +13,6 @@
   nodejs,
 
   grpc-gateway,
-  protoc-gen-es,
   protoc-gen-grpc-web,
   protoc-gen-js,
 }:
@@ -33,21 +33,6 @@ let
     bufArgs = "../proto --include-imports --include-wkt";
     outputPath = "src/app/proto";
     hash = "sha256-7HMsziBYUisNI916qJkdk7W5QZKJoZusRQUffsYKB9g=";
-  };
-
-  # Generated code for the @zitadel/proto workspace package, used by the
-  # console through @zitadel/client.
-  protobufGeneratedEs = generateProtobufCode {
-    pname = "zitadel-proto-es";
-    inherit version;
-    nativeBuildInputs = [ protoc-gen-es ];
-    workDir = "packages/zitadel-proto";
-    bufArgs = "../../proto";
-    installPhase = ''
-      mkdir $out
-      cp -r cjs es types $out
-    '';
-    hash = "sha256-EsPCJUPti1tPFGvmN7v65JgjykanzGxscfTL34uuUIw=";
   };
 in
 stdenv.mkDerivation (finalAttrs: {

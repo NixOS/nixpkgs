@@ -9,6 +9,7 @@
   cacert,
   grpc-gateway,
   protoc-gen-connect-go,
+  protoc-gen-es,
   protoc-gen-go,
   protoc-gen-go-grpc,
   protoc-gen-validate,
@@ -105,6 +106,21 @@ let
     outputPath = ".artifacts";
     hash = "sha256-3/zXszpjZnrAT3A7fhsipg+NsjEsA9lwhMXVYt8ibvc=";
   };
+
+  # Generated code for the @zitadel/proto workspace package, used through
+  # @zitadel/client by the console and by zitadel-login.
+  protobufGeneratedEs = generateProtobufCode {
+    pname = "zitadel-proto-es";
+    inherit version;
+    nativeBuildInputs = [ protoc-gen-es ];
+    workDir = "packages/zitadel-proto";
+    bufArgs = "../../proto";
+    installPhase = ''
+      mkdir $out
+      cp -r cjs es types $out
+    '';
+    hash = "sha256-EsPCJUPti1tPFGvmN7v65JgjykanzGxscfTL34uuUIw=";
+  };
 in
 buildGoModule rec {
   pname = "zitadel";
@@ -167,8 +183,14 @@ buildGoModule rec {
   doInstallCheck = true;
 
   passthru = {
+    inherit protobufGeneratedEs;
     console = callPackage (import ./console.nix {
-      inherit generateProtobufCode version zitadelRepo;
+      inherit
+        generateProtobufCode
+        protobufGeneratedEs
+        version
+        zitadelRepo
+        ;
     }) { };
   };
 
