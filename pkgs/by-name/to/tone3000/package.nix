@@ -51,7 +51,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "tone3000";
-  version = "0.0.12";
+  version = "0.0.14";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -171,15 +171,15 @@ stdenv.mkDerivation (finalAttrs: {
     sources = {
       x86_64-linux = fetchurl {
         url = "https://github.com/tone-3000/tone3000-plugin/releases/download/v${finalAttrs.version}/TONE3000-v${finalAttrs.version}-linux-x64.tar.gz";
-        hash = "sha256-xF6l1k5u75kbFPGIOkJJ7RqIMlPbGp2fBgXgVAq6X8c=";
+        hash = "sha256-pJjGmfWtSVdMnt02VPkVQ9NzXN7kD/sFsgGwCrsK364=";
       };
       aarch64-linux = fetchurl {
         url = "https://github.com/tone-3000/tone3000-plugin/releases/download/v${finalAttrs.version}/TONE3000-v${finalAttrs.version}-linux-aarch64.tar.gz";
-        hash = "sha256-BpKfpy23VbUAYTbMTouv25lb+9pE1tAVUvxIU7lGlek=";
+        hash = "sha256-f4b9/Sp/3d2j0R3plvEnAmaZESlqStQdQR+1InCX3U0=";
       };
       aarch64-darwin = fetchurl {
         url = "https://github.com/tone-3000/tone3000-plugin/releases/download/v${finalAttrs.version}/TONE3000-v${finalAttrs.version}-macos-universal.pkg";
-        hash = "sha256-wfCUYVIgdjheQGDKqb9YOvtqbKlhVay1tSco2KImb6c=";
+        hash = "sha256-gDy/l9msoDpy5xCpoINmeDKKTQSMWs19BFhczx6iLPA=";
       };
     };
     updateScript = nix-update-script {

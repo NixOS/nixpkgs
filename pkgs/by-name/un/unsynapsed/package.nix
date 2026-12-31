@@ -39,7 +39,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "unsynapsed";
-  version = "0.6.0";
+  version = "0.7.1";
 
   __structuredAttrs = true;
 
@@ -47,10 +47,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "remesis";
     repo = "UnSynapsed";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DzYEbrujDv0W4H5/pRMA2TO5mQvXE7hGi8J1wbY6RaA=";
+    hash = "sha256-u/Oc2Hy1IzhqZbzWu9yJSZUUAEv/gpNKP9ejTAw1Dxo=";
   };
 
-  cargoHash = "sha256-IUqdlc8U7kDrCZ9TEjgtOjDOOX+cTAQdIM63wN7Oo9k=";
+  cargoHash = "sha256-SCFbUU8TQCidVTN/Y4aefiu4dUsQf+/RodNCu5FeEm0=";
 
   nativeBuildInputs = [
     pkg-config

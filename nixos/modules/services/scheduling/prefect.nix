@@ -239,6 +239,10 @@ in
               --type process \
               --install-policy ${poolCfg.installPolicy}
           '';
+          # The worker creates the pool on its first sync. Without this, that
+          # sync lands while the server is still migrating, then retries a
+          # whole heartbeat later.
+          ExecStartPre = "${lib.getExe cfg.package} server status --wait --timeout 60";
           Restart = "always";
         };
       };

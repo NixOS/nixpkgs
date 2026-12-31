@@ -27,13 +27,13 @@ let
 in
 buildDotnetModule (finalAttrs: {
   pname = "subtitleedit";
-  version = "5.4.0";
+  version = "5.5.0";
 
   src = fetchFromGitHub {
     owner = "SubtitleEdit";
     repo = "subtitleedit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jaufgTAWcjR3D0y1Z+47iJkYtdfibuWzngLKkRe1z/4=";
+    hash = "sha256-CqQGaq9bfb/B9gyD1NCk7/gMSd4V16/r3Y5zFqtMCjw=";
   };
 
   projectFile = "src/ui/UI.csproj";
