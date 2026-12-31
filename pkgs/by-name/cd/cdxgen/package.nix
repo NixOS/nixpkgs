@@ -16,7 +16,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cdxgen";
-  version = "13.7.0";
+  version = "13.12.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "cdxgen";
     repo = "cdxgen";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Eb16kAfv0V3qK53DzTZywhIsGm0WaaZq55Xbr0UnZ08=";
+    hash = "sha256-q5KA7YteSE4sYunQWcrjJujsptTpytDvBftIw8HZk4k=";
   };
 
   buildInputs = [ bashNonInteractive ];
@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-25R8YQ115BvNiC8nmDpfDyiExeTXkfIDLmnw+yoXPuQ=";
+    hash = "sha256-Mf2qJrlNaLcqdQ06xdUMNK0C4MEuCSaz7W+6di3R9qQ=";
   };
 
   installPhase = ''
@@ -74,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
     for name in audit convert evinse hbom repl sign tracebom validate verify; do
       makeWrapper ${nodejs}/bin/node "$out/bin/cdxgen-$name" --add-flags "$out/lib/bin/$name.js"
     done
+
+    ln -s "$out/bin/cdxgen-audit" "$out/bin/cdx-audit"
 
     runHook postInstall
   '';
