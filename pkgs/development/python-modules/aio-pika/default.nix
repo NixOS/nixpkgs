@@ -25,8 +25,6 @@ buildPythonPackage (finalAttrs: {
       --replace-fail "uv_build>=0.9.26,<0.12" uv_build
   '';
 
-  pythonRelaxDeps = [ "aiormq" ];
-
   build-system = [ uv-build ];
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
