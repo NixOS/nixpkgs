@@ -4,7 +4,7 @@
 }:
 
 let
-  version = "2.3.0";
+  version = "2.3.2";
 in
 {
   inherit version;
@@ -13,10 +13,10 @@ in
     owner = "lima-vm";
     repo = "lima";
     tag = "v${version}";
-    hash = "sha256-SZweWHyzBL1A0ouvNzGFyYYp465f1/4GT6lBNmIH9MM=";
+    hash = "sha256-FCNfKlZYmXJRaIKSLBW4Ts0Gyc3M6IpVcwqEkd9VWDQ=";
   };
 
-  vendorHash = "sha256-eDw0ouubM0EqKXq6977fx61kTT9P4zSmRBnmkpMQAXI=";
+  vendorHash = "sha256-jBjw8TXWft4xSbWvU37c51GP/x2cVpiMwR74G7R8rc0=";
 
   meta = {
     homepage = "https://github.com/lima-vm/lima";
