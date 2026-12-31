@@ -93,6 +93,10 @@ let
           # prevents log spam from SteamRT GTK trying to load host GIO modules
           unset GIO_EXTRA_MODULES
 
+          # prevents this variable from leaking from wrapper environments,
+          # which causes the system tray icon not to render properly
+          unset GDK_PIXBUF_MODULE_FILE
+
           # udev event notifications don't work reliably inside containers.
           # SDL2 already tries to automatically detect flatpak and pressure-vessel
           # and falls back to inotify-based discovery [1]. We make SDL2 do the
