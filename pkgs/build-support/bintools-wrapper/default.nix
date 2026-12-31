@@ -380,7 +380,7 @@ stdenvNoCC.mkDerivation {
       hardening_unsupported_flags+=" pic"
     ''
 
-    + optionalString (targetPlatform.isAvr || targetPlatform.isPE) ''
+    + optionalString (targetPlatform.isAvr || targetPlatform.isPE || targetPlatform.isDarwin) ''
       hardening_unsupported_flags+=" relro bindnow"
     ''
 
