@@ -1303,12 +1303,12 @@ final: prev: {
 
   atlas-nvim = buildVimPlugin {
     pname = "atlas.nvim";
-    version = "0.9.8";
+    version = "0.10.0";
     src = fetchFromGitHub {
       owner = "emrearmagan";
       repo = "atlas.nvim";
-      tag = "0.9.8";
-      hash = "sha256-Zgwyf/6raN/JJw+7gmMKB+zn5kNvNrfV/nA4ZclP1Jw=";
+      tag = "0.10.0";
+      hash = "sha256-LNxeUiZCEr+E2pPGxjsEqtQK4Izi8pGTfpJLMcizDeE=";
     };
     meta.homepage = "https://github.com/emrearmagan/atlas.nvim/";
     meta.license = getLicenseFromSpdxId "MIT";
