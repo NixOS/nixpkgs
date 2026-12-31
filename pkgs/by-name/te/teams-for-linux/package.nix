@@ -19,16 +19,16 @@ let
 in
 buildNpmPackage rec {
   pname = "teams-for-linux";
-  version = "2.35.1";
+  version = "2.38.0";
 
   src = fetchFromGitHub {
     owner = "IsmaelMartinez";
     repo = "teams-for-linux";
     tag = "v${version}";
-    hash = "sha256-7kF6Xpk8/W3HOPBvqozyNca10vmJzC5cc/N027kJU6U=";
+    hash = "sha256-BCydjxx/o70LfBfunytbzKeVjHRbYIdYUAtYxjMJcyk=";
   };
 
-  npmDepsHash = "sha256-eYQ24IBBrPQcKx7TAp7BnH7msBq15Mlk6UGhS6nagyw=";
+  npmDepsHash = "sha256-lrkWBiOOT/wfzgwZuYiDbG5r/zP3nPhqga/OCLwucsI=";
 
   nativeBuildInputs = [
     makeWrapper
