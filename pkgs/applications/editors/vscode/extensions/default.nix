@@ -1986,8 +1986,8 @@ let
         mktplcRef = {
           name = "github-vscode-theme";
           publisher = "github";
-          version = "6.3.5";
-          hash = "sha256-dOadoYBPcYrpzmqOpJwG+/nPwTfJtlsOFDU3FctdR0o=";
+          version = "6.5.0";
+          hash = "sha256-NWSfa6zWN2lysBAsgsMNCxT9ITTj6tI8TX1ysc7WXXs=";
         };
         meta = {
           description = "GitHub theme for VS Code";
@@ -5149,8 +5149,8 @@ let
         mktplcRef = {
           name = "vscode-svg-previewer";
           publisher = "vitaliymaz";
-          version = "0.7.0";
-          hash = "sha256-iX+Js2Pqz1gLDwrihuYtDwQG4ek7GiOhL3M0j3jHF/Y=";
+          version = "0.8.0";
+          hash = "sha256-1+K8k6gGBTUDzVIdIrjldeHzdoyUvSH30QMh4pabfNY=";
         };
         meta = {
           changelog = "https://marketplace.visualstudio.com/items/vitaliymaz.vscode-svg-previewer/changelog";

@@ -12,7 +12,6 @@
   python3,
   stdenv,
   swig,
-  systemd,
   # ImportError: cannot import name 'mlog' from 'mesonbuild'
   withDocs ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
 }:
@@ -49,7 +48,6 @@ stdenv.mkDerivation (finalAttrs: {
     keyutils
     json_c
     openssl
-    systemd
     python3
   ];
 

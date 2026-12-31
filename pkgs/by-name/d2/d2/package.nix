@@ -12,13 +12,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "d2";
-  version = "0.12.0";
+  version = "0.12.1";
 
   src = fetchFromGitHub {
     owner = "d2lang";
     repo = "d2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ct+8Qnwj9jgkpDDGYW+h/6G12vCaZdHWBfyCcSLebIo=";
+    hash = "sha256-U8d+wzybt0vFP8N8EEYM6pS4WbNQmlmWFsbuG7QfuRo=";
   };
 
   postPatch = ''
@@ -30,7 +30,7 @@ buildGo127Module (finalAttrs: {
   # `go list -mod=readonly -deps`, which bypasses the vendor directory and needs
   # a populated module cache.
   proxyVendor = true;
-  vendorHash = "sha256-H+VQhlGwjC/ZhL/dHxsegGTs1XEamLozEyO05ingmvg=";
+  vendorHash = "sha256-66BW57Snk8o73seU/UVITuWQBgNW+YLDe9zhwWfP08Y=";
 
   # Allow localhost binding in tests on Darwin sandbox (TestMCPImageAccess uses httptest).
   __darwinAllowLocalNetworking = true;

@@ -66,6 +66,11 @@ stdenv.mkDerivation (
 
     patches = lib.optional stdenv.hostPlatform.isLinux ./use-system-browser.patch;
 
+    postPatch = ''
+      # The public identifiers are baked into the web client at build time.
+      cp .env.example .env
+    '';
+
     nativeBuildInputs = [
       installShellFiles
       jq
