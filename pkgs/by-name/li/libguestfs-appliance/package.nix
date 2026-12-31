@@ -8,6 +8,9 @@ stdenvNoCC.mkDerivation rec {
   pname = "libguestfs-appliance";
   version = "1.61.7";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
     url = "https://download.libguestfs.org/binaries/appliance/appliance-${version}.tar.xz";
     hash = "sha256-VNkbmpqUoYZHf2dUNT0f8mJ5QVu+0kRDB5rNqutXyS8=";
