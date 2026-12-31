@@ -3,10 +3,9 @@
   python3Packages,
   fetchFromGitHub,
   makeWrapper,
-  mpv,
+  mpv-unwrapped,
   pulseaudio,
 }:
-
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "cplay-ng";
   version = "5.6.0";
@@ -27,7 +26,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     wrapProgram $out/bin/cplay-ng \
       --prefix PATH : ${
         lib.makeBinPath [
-          mpv
+          mpv-unwrapped
           pulseaudio
         ]
       }
