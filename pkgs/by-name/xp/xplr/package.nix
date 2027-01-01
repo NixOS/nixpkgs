@@ -44,7 +44,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       sayanarijit
       suryasr007
-      mimame
     ];
   };
 })

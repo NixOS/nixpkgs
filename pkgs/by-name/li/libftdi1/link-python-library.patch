@@ -1,0 +1,31 @@
+From: Yegor Yefremov <yegorslists@xxxxxxxxxxxxxx>
+
+LINK_PYTHON_LIBRARY=ON was a silent no-op. It linked ${PYTHON_LIBRARIES},
+a FindPythonLibs variable, but f7ed9dd ("rework Python development files
+detection") replaced find_package(PythonLibs) with find_package(Python3),
+which exports Python3_LIBRARIES instead. The variable has been empty ever
+since, so the option expanded to nothing.
+
+Link the imported target Python3::Python instead. That needs the Development
+component, which is already being requested.
+
+Assisted-by: Claude:claude-opus-5
+---
+ python/CMakeLists.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/python/CMakeLists.txt b/python/CMakeLists.txt
+index 75c930b..8220827 100644
+--- a/python/CMakeLists.txt
++++ b/python/CMakeLists.txt
+@@ -17,7 +17,7 @@ swig_add_library(pyftdi1 LANGUAGE python SOURCES ftdi1.i)
+ swig_link_libraries(pyftdi1 ftdi1)
+ 
+ if (LINK_PYTHON_LIBRARY)
+-    swig_link_libraries(pyftdi1 ${PYTHON_LIBRARIES})
++    swig_link_libraries(pyftdi1 Python3::Python)
+ elseif (APPLE)
+     set_target_properties(pyftdi1 PROPERTIES LINK_FLAGS "-undefined dynamic_lookup")
+ endif ()
+-- 
+2.34.1

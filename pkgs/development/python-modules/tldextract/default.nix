@@ -47,6 +47,9 @@ buildPythonPackage (finalAttrs: {
     syrupy
   ];
 
+  # tests upstream release automation, we don't want this
+  disabledTests = [ "test_happy_path" ];
+
   pythonImportsCheck = [ "tldextract" ];
 
   meta = {

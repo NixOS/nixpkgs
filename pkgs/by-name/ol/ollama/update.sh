@@ -19,3 +19,8 @@ update-source-version ollama "$llama_cpp_version" \
   --version-key=llamaCppVersion
 
 nix-update ollama --version=skip
+
+ollama_version=$(nix-instantiate --eval --raw -A ollama.version)
+update-source-version ollama "$ollama_version" \
+  --source-key=mlxPayload \
+  --ignore-same-version
