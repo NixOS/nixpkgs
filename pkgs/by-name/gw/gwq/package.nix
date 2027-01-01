@@ -13,16 +13,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gwq";
-  version = "0.1.2";
+  version = "0.2.0";
 
   src = fetchFromGitHub {
     owner = "d-kuro";
     repo = "gwq";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-X1qkQUEhBqhMvdStN2YMj7nmqHWpO//y6afrBdAmVUI=";
+    hash = "sha256-d6wr8FvUDfJDE0wsM6bM7AG0KAz9XO5u3dFZYZMFwQ8=";
   };
 
-  vendorHash = "sha256-4K01Xf1EXl/NVX1loQ76l1bW8QglBAQdvlZSo7J4NPI=";
+  vendorHash = "sha256-vohsfS3P15c6RpBPvQQ7y8ulHa5QfBkd9rK7jEtIOis=";
 
   subPackages = [ "cmd/gwq" ];
 

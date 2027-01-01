@@ -19,13 +19,13 @@ let
 in
 buildDotnetModule (finalAttrs: {
   pname = "yafc-ce";
-  version = "2.21.0";
+  version = "2.22.0";
 
   src = fetchFromGitHub {
     owner = "Yafc-CE";
     repo = "yafc-ce";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y9DlH5Pj8fM2EhZuYzQjCtonKQs74DmU0tiNSXiijmE=";
+    hash = "sha256-AUBjX7AOWpq651cdVdcVXiTzNNWWoGWeYnS7pEO7hH8=";
   };
 
   projectFile = [

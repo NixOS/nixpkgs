@@ -7,7 +7,7 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "whichllm";
-  version = "0.6.10";
+  version = "0.6.12";
   pyproject = true;
 
   __darwinAllowLocalNetworking = true;
@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     owner = "Andyyyy64";
     repo = "whichllm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Kw0tLvNx/KGJxqTCgnnCWVthfURqbSNlkuZIuR8acs4=";
+    hash = "sha256-H6EU3FBgr2d9Sa+zfzvT6AsbTAFSQYKy2D+gF/lzXBo=";
   };
 
   build-system = with python3Packages; [ hatchling ];

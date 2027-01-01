@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  testers,
   zlib,
   pkg-config,
   mpg123,
@@ -60,7 +61,14 @@ stdenv.mkDerivation (finalAttrs: {
     moveToOutput share/doc $dev
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru = {
+    tests.pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+      versionCheck = true;
+      version = "${finalAttrs.version}+release.autotools";
+    };
+    updateScript = ./update.sh;
+  };
 
   __structuredAttrs = true;
 
@@ -76,5 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ OPNA2608 ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "libopenmpt" ];
   };
 })

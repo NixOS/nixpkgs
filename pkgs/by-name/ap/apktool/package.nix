@@ -19,13 +19,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "apktool";
-  version = "3.0.3";
+  version = "3.1.0";
 
   src = fetchurl {
     urls = [
       "https://github.com/iBotPeaches/Apktool/releases/download/v${finalAttrs.version}/apktool_${finalAttrs.version}.jar"
     ];
-    hash = "sha256-2/kwsHbGub4I1XxEnKzvw73Wtx69WbMGb8Dh9bFPlCM=";
+    hash = "sha256-P4QrIEyfSmrOQ79vqmftt9Ky+Ba2LGQkIzLYdVSGRxM=";
   };
 
   dontUnpack = true;
