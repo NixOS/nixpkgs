@@ -4729,6 +4729,69 @@ runTests {
       expected = derivation;
     };
 
+  testTypeBoundsInts = {
+    expr = mapAttrs (_: type: type.bounds) {
+      inherit (types) port;
+      inherit (types.ints)
+        positive
+        s8
+        u8
+        unsigned
+        ;
+      between = types.ints.between (-21) 43;
+    };
+    expected = {
+      between = {
+        min = -21;
+        max = 43;
+      };
+      port = {
+        min = 0;
+        max = 65535;
+      };
+      positive.min = 1;
+      s8 = {
+        min = -128;
+        max = 127;
+      };
+      u8 = {
+        min = 0;
+        max = 255;
+      };
+      unsigned.min = 0;
+    };
+  };
+  testTypeBoundsNumbers = {
+    expr = mapAttrs (_: type: type.bounds) {
+      inherit (types.numbers) nonnegative positive;
+      between = types.numbers.between 0 1.5;
+    };
+    expected = {
+      between = {
+        min = 0;
+        max = 1.5;
+      };
+      nonnegative.min = 0;
+      positive.exclusiveMin = 0;
+    };
+  };
+  testTypeBoundsAddCheck = {
+    expr = (types.addCheck types.port (x: x != 22)).bounds;
+    expected = {
+      min = 0;
+      max = 65535;
+    };
+  };
+  # merged declarations get no range check
+  testTypeBoundsMerged = {
+    expr = (types.mergeTypes types.port types.port) ? bounds;
+    expected = false;
+  };
+  testTypeBoundsUnbounded = {
+    expr = types.int ? bounds || types.number ? bounds;
+    expected = false;
+  };
+
   testTypeDescriptionInt = {
     expr = (with types; int).description;
     expected = "signed integer";

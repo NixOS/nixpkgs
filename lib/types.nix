@@ -621,6 +621,10 @@ rec {
         // {
           name = "intBetween";
           description = "integer between ${betweenDesc lowest highest}";
+          bounds = {
+            min = lowest;
+            max = highest;
+          };
         };
       ign =
         lowest: highest: name: docStart:
@@ -645,11 +649,13 @@ rec {
         name = "unsignedInt";
         description = "unsigned integer, meaning >=0";
         descriptionClass = "nonRestrictiveClause";
+        bounds.min = 0;
       };
       positive = addCheck lib.types.int (x: x > 0) // {
         name = "positiveInt";
         description = "positive integer, meaning >0";
         descriptionClass = "nonRestrictiveClause";
+        bounds.min = 1;
       };
       u8 = unsign 8 256;
       u16 = unsign 16 65536;
@@ -718,17 +724,23 @@ rec {
         // {
           name = "numberBetween";
           description = "integer or floating point number between ${betweenDesc lowest highest}";
+          bounds = {
+            min = lowest;
+            max = highest;
+          };
         };
 
       nonnegative = addCheck number (x: x >= 0) // {
         name = "numberNonnegative";
         description = "nonnegative integer or floating point number, meaning >=0";
         descriptionClass = "nonRestrictiveClause";
+        bounds.min = 0;
       };
       positive = addCheck number (x: x > 0) // {
         name = "numberPositive";
         description = "positive integer or floating point number, meaning >0";
         descriptionClass = "nonRestrictiveClause";
+        bounds.exclusiveMin = 0;
       };
     };
 
