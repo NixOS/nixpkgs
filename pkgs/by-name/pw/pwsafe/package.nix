@@ -26,13 +26,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pwsafe";
-  version = "1.25.0"; # do NOT update to 3.x Windows releases
+  version = "1.27.0pre"; # do NOT update to 3.x Windows releases
 
   src = fetchFromGitHub {
     owner = "pwsafe";
     repo = "pwsafe";
     rev = finalAttrs.version;
-    hash = "sha256-ebwrGgZIzWux5lvYeRiBRutZtMqXwDpolsNNoE4jHrk=";
+    hash = "sha256-X6z6H4XqLUSq/zEqC+OHdjBQa5aQ8dfLXFTaOwDD3WM=";
   };
 
   strictDeps = true;
