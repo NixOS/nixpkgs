@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation rec {
   pname = "yquake2";
-  version = "8.80";
+  version = "8.81";
 
   src = fetchFromGitHub {
     owner = "yquake2";
     repo = "yquake2";
     rev = "QUAKE2_${builtins.replaceStrings [ "." ] [ "_" ] version}";
-    sha256 = "sha256-/00P7Y0PiOMOuH4XNJuBhtfwCvrWlWrflbn/EPxXKHs=";
+    sha256 = "sha256-oY6pO8K+USEAXVOF2faQxs7ux3vwv/lH1+2N6i0CEQw=";
   };
 
   postPatch = ''
