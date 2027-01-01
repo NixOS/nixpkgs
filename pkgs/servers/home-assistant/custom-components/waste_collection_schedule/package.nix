@@ -2,36 +2,46 @@
   lib,
   buildHomeAssistantComponent,
   fetchFromGitHub,
+  babel,
   beautifulsoup4,
   curl-cffi,
+  freezegun,
+  gitMinimal,
+  holidays,
   homeassistant,
   icalendar,
   icalevents,
-  jinja2,
   lxml,
   pdfminer-six,
   pycryptodome,
   pypdf,
+  pytest-asyncio,
   pytestCheckHook,
-  pyyaml,
-  requests,
 }:
 
 buildHomeAssistantComponent rec {
   owner = "mampfes";
   domain = "waste_collection_schedule";
-  version = "2.37.2";
+  version = "3.0.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "hacs_waste_collection_schedule";
     tag = "v${version}";
-    hash = "sha256-cYUmF19K0KiwFiGfru2TwAaLrhCSvad1PrZgntKvfJI=";
+    hash = "sha256-0y49UximepfXCCak29iLTbxH+mJ9OSQtO6yMyRALz9A=";
   };
 
+  postPatch = ''
+    # https://github.com/mampfes/hacs_waste_collection_schedule/pull/8898
+    substituteInPlace custom_components/waste_collection_schedule/waste_collection_schedule/tls.py \
+      --replace-fail 'encoding="ascii"' 'encoding="utf-8"'
+  '';
+
   dependencies = [
+    babel
     beautifulsoup4
     curl-cffi
+    holidays
     icalendar
     icalevents
     lxml
@@ -41,11 +51,11 @@ buildHomeAssistantComponent rec {
   ];
 
   nativeCheckInputs = [
+    freezegun
+    gitMinimal
     homeassistant
-    jinja2
+    pytest-asyncio
     pytestCheckHook
-    pyyaml
-    requests
   ];
 
   meta = {
