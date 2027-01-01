@@ -7606,6 +7606,11 @@ with pkgs;
 
   inherit (callPackage ../development/tools/devpod { }) devpod devpod-desktop;
 
+  discord = discord-electron;
+  discord-ptb = discord-electron-ptb;
+  discord-canary = discord-electron-canary;
+  discord-development = discord-electron-development;
+
   djview4 = djview;
 
   dmenu-rs-enable-plugins = dmenu-rs.override { enablePlugins = true; };

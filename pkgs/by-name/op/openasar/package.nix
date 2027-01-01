@@ -6,10 +6,10 @@
   nodejs,
   asar,
   unzip,
-  discord,
-  discord-ptb,
-  discord-canary,
-  discord-development,
+  discord-electron,
+  discord-electron-ptb,
+  discord-electron-canary,
+  discord-electron-development,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -67,9 +67,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       # Only has a "nightly" tag (untaged version 0.2 is latest) see https://github.com/GooseMod/OpenAsar/commit/8f79dcef9b1f7732421235a392f06e5bd7382659
       hardcodeZeroVersion = true;
     };
-    tests = lib.genAttrs' [ discord discord-ptb discord-canary discord-development ] (
-      p: lib.nameValuePair p.pname p.tests.withOpenASAR
-    );
+    tests = lib.genAttrs' [
+      discord-electron
+      discord-electron-ptb
+      discord-electron-canary
+      discord-electron-development
+    ] (p: lib.nameValuePair p.pname p.tests.withOpenASAR);
   };
 
   meta = {

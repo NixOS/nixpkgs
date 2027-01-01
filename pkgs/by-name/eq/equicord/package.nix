@@ -8,10 +8,10 @@
   pnpmConfigHook,
   stdenv,
   nix-update-script,
-  discord,
-  discord-ptb,
-  discord-canary,
-  discord-development,
+  discord-electron,
+  discord-electron-ptb,
+  discord-electron-canary,
+  discord-electron-development,
   buildWebExtension ? false,
 }:
 stdenv.mkDerivation (finalAttrs: {
@@ -72,9 +72,12 @@ stdenv.mkDerivation (finalAttrs: {
         "^(\\d{4}-\\d{2}-\\d{2})$"
       ];
     };
-    tests = lib.genAttrs' [ discord discord-ptb discord-canary discord-development ] (
-      p: lib.nameValuePair p.pname p.tests.withEquicord
-    );
+    tests = lib.genAttrs' [
+      discord-electron
+      discord-electron-ptb
+      discord-electron-canary
+      discord-electron-development
+    ] (p: lib.nameValuePair p.pname p.tests.withEquicord);
   };
 
   meta = {

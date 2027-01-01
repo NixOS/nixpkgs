@@ -1,5 +1,5 @@
 {
-  # Package metadata
+  # Keep the existing package names for unfree predicates and desktop IDs
   pname ? "discord",
   source ? (callPackage ./metadata.nix { }).${pname}.source,
   # Feature flags (cross-platform)
@@ -42,13 +42,7 @@ let
   inherit (stdenv.hostPlatform) isLinux;
 
   metadata = (callPackage ./metadata.nix { }).${pname};
-  inherit (metadata)
-    meta
-    binaryName
-    desktopName
-    self
-    branch
-    ;
+  inherit (metadata) meta binaryName self;
 
   pkgArgs = removeAttrs (args // metadata // { inherit source; }) [
     "branch"

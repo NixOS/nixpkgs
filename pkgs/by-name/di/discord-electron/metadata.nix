@@ -1,10 +1,10 @@
 {
   lib,
   stdenv,
-  discord,
-  discord-ptb,
-  discord-canary,
-  discord-development,
+  discord-electron,
+  discord-electron-ptb,
+  discord-electron-canary,
+  discord-electron-development,
 }:
 let
   variants = rec {
@@ -13,25 +13,25 @@ let
         branch = "stable";
         binaryName = desktopName;
         desktopName = "Discord";
-        self = discord;
+        self = discord-electron;
       };
       discord-ptb = {
         branch = "ptb";
         binaryName = "DiscordPTB";
         desktopName = "Discord PTB";
-        self = discord-ptb;
+        self = discord-electron-ptb;
       };
       discord-canary = {
         branch = "canary";
         binaryName = "DiscordCanary";
         desktopName = "Discord Canary";
-        self = discord-canary;
+        self = discord-electron-canary;
       };
       discord-development = {
         branch = "development";
         binaryName = "DiscordDevelopment";
         desktopName = "Discord Development";
-        self = discord-development;
+        self = discord-electron-development;
       };
     };
     aarch64-darwin = {
@@ -39,25 +39,25 @@ let
         branch = "stable";
         binaryName = desktopName;
         desktopName = "Discord";
-        self = discord;
+        self = discord-electron;
       };
       discord-ptb = rec {
         branch = "ptb";
         binaryName = desktopName;
         desktopName = "Discord PTB";
-        self = discord-ptb;
+        self = discord-electron-ptb;
       };
       discord-canary = rec {
         branch = "canary";
         binaryName = desktopName;
         desktopName = "Discord Canary";
-        self = discord-canary;
+        self = discord-electron-canary;
       };
       discord-development = rec {
         branch = "development";
         binaryName = desktopName;
         desktopName = "Discord Development";
-        self = discord-development;
+        self = discord-electron-development;
       };
     };
 

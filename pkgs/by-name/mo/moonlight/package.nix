@@ -7,10 +7,10 @@
   nodejs,
   fetchFromGitHub,
   nix-update-script,
-  discord,
-  discord-ptb,
-  discord-canary,
-  discord-development,
+  discord-electron,
+  discord-electron-ptb,
+  discord-electron-canary,
+  discord-electron-development,
 }:
 let
   pnpm = pnpm_10;
@@ -67,9 +67,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { };
-    tests = lib.genAttrs' [ discord discord-ptb discord-canary discord-development ] (
-      p: lib.nameValuePair p.pname p.tests.withMoonlight
-    );
+    tests = lib.genAttrs' [
+      discord-electron
+      discord-electron-ptb
+      discord-electron-canary
+      discord-electron-development
+    ] (p: lib.nameValuePair p.pname p.tests.withMoonlight);
   };
 
   meta = {

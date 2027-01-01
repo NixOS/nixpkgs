@@ -11,10 +11,10 @@
   pnpmConfigHook,
   stdenv,
   writeShellScript,
-  discord,
-  discord-ptb,
-  discord-canary,
-  discord-development,
+  discord-electron,
+  discord-electron-ptb,
+  discord-electron-canary,
+  discord-electron-development,
   buildWebExtension ? false,
 }:
 let
@@ -90,9 +90,12 @@ stdenv.mkDerivation (finalAttrs: {
       exec nix-update --version "$latestTag" "$@"
     '';
 
-    tests = lib.genAttrs' [ discord discord-ptb discord-canary discord-development ] (
-      p: lib.nameValuePair p.pname p.tests.withVencord
-    );
+    tests = lib.genAttrs' [
+      discord-electron
+      discord-electron-ptb
+      discord-electron-canary
+      discord-electron-development
+    ] (p: lib.nameValuePair p.pname p.tests.withVencord);
   };
 
   meta = {
