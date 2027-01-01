@@ -9,6 +9,7 @@
   apktool,
   asar,
   binutils-unwrapped-all-targets,
+  binwalk,
   bzip2,
   cbfstool,
   cdrkit,
@@ -112,12 +113,12 @@ in
 # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
 python.pkgs.buildPythonApplication rec {
   pname = "diffoscope";
-  version = "343";
+  version = "344";
   pyproject = true;
 
   src = fetchurl {
     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
-    hash = "sha256-j3SVhKVBQzIPdMEJx2LyIQnJa0rAR1IGggjzT2RG+8w=";
+    hash = "sha256-gnb+s9C/UXwYs0fSRm71PofqeqWRyhpvMpW4wwppdh0=";
   };
 
   outputs = [
@@ -161,6 +162,7 @@ python.pkgs.buildPythonApplication rec {
     [
       acl
       binutils-unwrapped-all-targets
+      binwalk
       bzip2
       cdrkit
       colordiff
