@@ -9,6 +9,9 @@ stdenvNoCC.mkDerivation {
   pname = "cardo";
   version = "1.04";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchzip {
     url = "https://scholarsfonts.net/cardo104.zip";
     stripRoot = false;
