@@ -9,13 +9,13 @@
 
 buildGoModule {
   pname = "echoip";
-  version = "0-unstable-2026-09-05";
+  version = "0-unstable-2026-12-29";
 
   src = fetchFromGitHub {
     owner = "mpolden";
     repo = "echoip";
-    rev = "27646b3c4c39041baf8734063e87e71d46f53362";
-    hash = "sha256-9bcQ3zF/XaYQwyCyqS15pW84stWCvaMf6HYiZDCAGZQ=";
+    rev = "5f5f7412faa59ebed4c7b42160175715187564e0";
+    hash = "sha256-q3NZGdtM3kRznEMkkccgi09GqgMGLWhIOoUxjo68cBY=";
   };
 
   vendorHash = "sha256-gNXu1yfvJnviPDeG0oNJ9MD5R93rjEV/n8hrADi8ZnM=";
