@@ -5,14 +5,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mcp-nixos";
-  version = "3.0.2";
+  version = "3.2.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "utensils";
     repo = "mcp-nixos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dugBcQqUWItvuO3VYFANm/istcVwGilwzZ33cfaSW3g=";
+    hash = "sha256-BG+TqGo3BOGtP4AaA4nQCFXP0zjVoTBaLzAl9cPu188=";
   };
 
   build-system = [ python3Packages.hatchling ];
@@ -22,6 +22,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     fastmcp
     requests
   ];
+
+  # tests/test_http.py binds localhost sockets
+  __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = with python3Packages; [
     pytestCheckHook
