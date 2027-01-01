@@ -34,7 +34,7 @@
   pytest-asyncio,
   pytest-timeout,
   pytest-xdist,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   python-dotenv,
   python-multipart,
   pyyaml,
@@ -134,7 +134,9 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio
     pytest-timeout
     pytest-xdist
-    pytestCheckHook
+    # pytest 9.2's __dict__ lookup breaks _CommandSurface monkeypatch teardown:
+    # https://github.com/pytest-dev/pytest/pull/14969
+    pytest9_1CheckHook
     quickjs
     ruamel-yaml
     testcontainers
