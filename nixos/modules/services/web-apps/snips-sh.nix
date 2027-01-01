@@ -101,7 +101,7 @@ in
   config = mkIf cfg.enable {
     systemd = {
       tmpfiles.settings."10-snips-sh" = {
-        "${cfg.stateDir}/data".D = {
+        "${cfg.stateDir}/data".d = {
           mode = "0755";
         };
       };
