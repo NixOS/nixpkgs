@@ -2,35 +2,28 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   cmake,
-  SDL2,
-  SDL2_mixer,
-  libpng,
   darwin,
+  dav1d,
   libicns,
   imagemagick,
+  sdl3,
+  sdl3-mixer,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "augustus";
-  version = "4.0.0";
+  version = "5.0.0";
 
   src = fetchFromGitHub {
     owner = "Keriew";
     repo = "augustus";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-UWJmxirRJJqvL4ZSjBvFepeKVvL77+WMp4YdZuFNEkg=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-kVGakf3pN+nmoKxD5AAerr3ZZNpC7rCCSzzz/W1YZZU=";
+    fetchSubmodules = true;
   };
 
-  patches = [
-    ./darwin-fixes.patch
-    # CMake 4.5 rejects the extra arguments to install(CODE)
-    (fetchpatch {
-      url = "https://github.com/Keriew/augustus/commit/55f3c2cdf53f75818e9dfdf38efb544e6584c59a.patch";
-      hash = "sha256-VboJnLIc/sgsPJNHbwu1zVB1fbqW2JFZ/VtIyjXHZno=";
-    })
-  ];
+  patches = [ ./darwin-fixes.patch ];
 
   nativeBuildInputs = [
     cmake
@@ -42,9 +35,15 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    SDL2
-    SDL2_mixer
-    libpng
+    dav1d
+    sdl3
+    sdl3-mixer
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeBool "AV1_VIDEO_SUPPORT" true)
+    (lib.cmakeBool "EASYAV1_USE_EXTERNAL_DAV1D_LIBRARY" true)
+    (lib.cmakeFeature "SDL_VERSION" "3")
   ];
 
   installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''

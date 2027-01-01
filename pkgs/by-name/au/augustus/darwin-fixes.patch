@@ -27,15 +27,3 @@ index 0342181e9..d6d850a30 100644
          COMMAND rm -R augustus.iconset
          WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}/res)
      set_source_files_properties(${PROJECT_SOURCE_DIR}/res/augustus.icns PROPERTIES
-diff --git a/cmake/FindSDL2_mixer.cmake b/cmake/FindSDL2_mixer.cmake
-index c3d0b84fe..3e9115dd5 100644
---- a/cmake/FindSDL2_mixer.cmake
-+++ b/cmake/FindSDL2_mixer.cmake
-@@ -75,7 +75,6 @@ ELSE()
-         PATH_SUFFIXES include include/SDL2
-         PATHS ${SDL2_SEARCH_PATHS}
-       )
--      set(SDL2_MIXER_INCLUDE_DIR "${SDL2_MIXER_INCLUDE_DIR}/Headers")
-     endif()
- 
-     if(NOT APPLE OR NOT EXISTS "${SDL2_MIXER_INCLUDE_DIR}/SDL_mixer.h")
