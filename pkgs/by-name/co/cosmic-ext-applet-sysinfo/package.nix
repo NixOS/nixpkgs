@@ -10,13 +10,13 @@
 }:
 rustPlatform.buildRustPackage {
   pname = "cosmic-ext-applet-sysinfo";
-  version = "0-unstable-2026-12-15";
+  version = "0-unstable-2026-12-26";
 
   src = fetchFromGitHub {
     owner = "cosmic-utils";
     repo = "cosmic-ext-applet-sysinfo";
-    rev = "0182fec1d57e8a45cd2a99339ba0f103ee51bad0";
-    hash = "sha256-eKhvo/qsmkxM9NCVn7aMSv3uojY+RuCnU0UuhBFArRU=";
+    rev = "45e18c90b29bdc3042f376759318d8c913cfa8aa";
+    hash = "sha256-t2dHxyemn6CT5JJG8+d+buzPrUyHp0vmUIy7+XiFaDE=";
   };
 
   cargoHash = "sha256-eA+qwL09F03IpRaY7JCcs2ozHR+Mm2UEdbfZFInpgzc=";
