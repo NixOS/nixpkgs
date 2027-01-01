@@ -1,0 +1,13 @@
+diff --git a/librosa/util/utils.py b/librosa/util/utils.py
+index 1587c47b..e2ccd255 100644
+--- a/librosa/util/utils.py
++++ b/librosa/util/utils.py
+@@ -1903,7 +1903,7 @@ def sync[ScalarT: np.number](
+     agg_shape = list(shape)
+     agg_shape[axis] = len(slices)
+ 
+-    data_agg = np.empty(agg_shape, order="F" if np.isfortran(data) else "C", dtype=data.dtype)
++    data_agg = np.empty(agg_shape, order="F" if data.flags.f_contiguous else "C", dtype=data.dtype)
+ 
+     idx_in = [slice(None)] * data.ndim
+     idx_agg = [slice(None)] * data_agg.ndim
