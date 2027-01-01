@@ -13,19 +13,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastecdsa";
-  version = "4.0.0";
+  version = "4.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AntonKueltz";
     repo = "fastecdsa";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LZVFcobDZAHobQChkCJGlkB3UcolIDAmFGpBG4El6nw=";
+    hash = "sha256-fd7BxgnuQgrMs+dX8CNdlcIQuS9xb6OWXM2sTWYB5lA=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-f0XeCUQnj+k+/NANeCs9cvuFKUiYY0mlMgAkWYpr87o=";
+    hash = "sha256-9bpvvBkWs2cSNzH20ZtiIGL6tsAHZ6Pud/e69OyJc4s=";
   };
 
   build-system = [
