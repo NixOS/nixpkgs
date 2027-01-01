@@ -651,27 +651,31 @@ in
           {
             settings = {
               paths = {
-                "/ws/" = {
-                  "proxy.preserve-host" = "ON";
-                  "proxy.tunnel" = "ON";
-                  "proxy.reverse.url" = "http://${cfg.settings.DAEMON_INTERFACE}:${toString cfg.port}/";
-                };
-                "/" = {
-                  "file.dir" = "${package}/share/php/movim/public";
-                  "file.index" = [
-                    "index.php"
-                    "index.html"
-                  ];
-                  redirect = {
-                    url = "/index.php/";
-                    internal = "YES";
-                    status = 307;
-                  };
-                  "header.set" = [
-                    "Content-Security-Policy: ${movimCSP}"
-                  ];
-                }
-                // lib.optionalAttrs (with cfg.precompressStaticFiles; brotli.enable || gzip.enable) {
+                "/ws/" = [
+                  {
+                    "proxy.preserve-host" = "ON";
+                    "proxy.tunnel" = "ON";
+                    "proxy.reverse.url" = "http://${cfg.settings.DAEMON_INTERFACE}:${toString cfg.port}/";
+                  }
+                ];
+                "/" = [
+                  {
+                    "file.dir" = "${package}/share/php/movim/public";
+                    "file.index" = [
+                      "index.php"
+                      "index.html"
+                    ];
+                    redirect = {
+                      url = "/index.php/";
+                      internal = "YES";
+                      status = 307;
+                    };
+                    "header.set" = [
+                      "Content-Security-Policy: ${movimCSP}"
+                    ];
+                  }
+                ]
+                ++ lib.optional (with cfg.precompressStaticFiles; brotli.enable || gzip.enable) {
                   "file.send-compressed" = "ON";
                 };
               };
