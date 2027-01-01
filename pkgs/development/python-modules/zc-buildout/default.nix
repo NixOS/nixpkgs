@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "zc-buildout";
-  version = "6.1.0";
+  version = "6.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "buildout";
     repo = "buildout";
     tag = version;
-    hash = "sha256-qZ+FNBQih6DBWH9gZehIVb/0VWsQlDhqD0LEijInEf4=";
+    hash = "sha256-933tN/EkN7l4xS4GzKGmt1cBSv0gCDKEoEHAKt8KBHo=";
   };
 
   build-system = [ setuptools ];
