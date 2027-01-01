@@ -42,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://sourceforge.net/projects/nedit";
     description = "Fast, compact Motif/X11 plain text editor";
     platforms = with lib.platforms; linux ++ darwin;
+    maintainers = with lib.maintainers; [ Holiu618 ];
     license = lib.licenses.gpl2;
   };
 })
