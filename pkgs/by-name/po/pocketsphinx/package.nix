@@ -24,6 +24,15 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-bB/k1KRrdP52MN5iZr2Q2MGWh0JOCsqJxccUyVu2Va0=";
   };
 
+  postPatch =
+    # Initialize counts before validating malformed models with no n-gram declarations.
+    ''
+      substituteInPlace src/lm/ngram_model_trie.c \
+        --replace-fail \
+          "uint32 counts[NGRAM_MAX_ORDER];" \
+          "uint32 counts[NGRAM_MAX_ORDER] = { 0 };"
+    '';
+
   nativeBuildInputs = [
     cmake
     doxygen
@@ -65,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Small speech recognizer";
     homepage = "https://github.com/cmusphinx/pocketsphinx";
-    changelog = "https://github.com/cmusphinx/pocketsphinx/blob/v${finalAttrs.version}/NEWS";
+    changelog = "https://github.com/cmusphinx/pocketsphinx/blob/${finalAttrs.src.rev}/NEWS";
     license =
       with lib.licenses;
       AND [
