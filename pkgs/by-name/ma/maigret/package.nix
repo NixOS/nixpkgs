@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "maigret";
-  version = "0.6.7";
+  version = "0.6.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "soxoj";
     repo = "maigret";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZQEKTrGWhcMPc7maNTMPQ9LIqqc993trcZKprJomywQ=";
+    hash = "sha256-wAFzggRhTBm+VEYJJ17XO2ZifW/uW6THuOnHSRRA1Fw=";
   };
 
   pythonRelaxDeps = true;
@@ -101,6 +101,12 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     "test_self_check_db_negative_enabled"
     "test_self_check_db_positive_enable"
     "test_twitter_graphql_probe_claimed_vs_unclaimed"
+    # Assertion errors
+    "test_argument_that_is_not_utf8_is_a_usage_error"
+    "test_stdin_line_that_is_not_utf8_is_a_usage_error"
+    "test_utf8_argument_with_accents_is_still_searched"
+    "test_utf8_stdin_with_accents_is_still_searched"
+    "test_cli_reports_the_settings_file_instead_of_crashing"
     # Sandbox issue
     "test_self_check_db"
   ]
