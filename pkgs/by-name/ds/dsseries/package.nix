@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
     cp -dr usr/lib64 $out/lib
   '';
 
-  preFixup = ''
+  postFixup = ''
     for f in `find $out/lib/sane/ -type f`; do
       # Make it possible to find libstdc++.so.6
       patchelf --set-rpath ${lib.getLib stdenv.cc.cc}/lib:$out/lib/sane $f
