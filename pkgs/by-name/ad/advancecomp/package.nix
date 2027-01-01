@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "advancecomp";
-  version = "2.6";
+  version = "3.0";
 
   src = fetchFromGitHub {
     owner = "amadvance";
     repo = "advancecomp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MwXdXT/ZEvTcYV4DjhCUFflrPKBFu0fk5PmaWt4MMOU=";
+    hash = "sha256-y6/bU6QEej7Rup/6/xgpsePlzA2euDPXhN7Y+ItxcY0=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
