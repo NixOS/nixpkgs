@@ -6215,7 +6215,9 @@ self: super: with self; {
 
   feedparser-sgmllib = callPackage ../development/python-modules/feedparser-sgmllib { };
 
-  fenics-basix = callPackage ../development/python-modules/fenics-basix { };
+  fenics-basix = callPackage ../development/python-modules/fenics-basix {
+    inherit (pkgs) fenics-basix;
+  };
 
   fenics-dolfinx = callPackage ../development/python-modules/fenics-dolfinx { };
 
