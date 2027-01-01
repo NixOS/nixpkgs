@@ -191,7 +191,7 @@ in
 
     cleanupInterval = lib.mkOption {
       type = lib.types.str;
-      default = "1d";
+      default = "1h";
       description = ''
         Cleanup interval.
 
