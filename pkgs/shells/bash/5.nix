@@ -196,11 +196,6 @@ lib.warnIf (withDocs != null)
           gnused
         ];
 
-        meta = attrs.meta // {
-          # Ignore Darwin for now, because the tests fail in many more ways than on Linux
-          broken = attrs.meta.broken or false || stdenv.buildPlatform.isDarwin;
-        };
-
         patches = attrs.patches or [ ] ++ [
           (fetchpatch {
             name = "report-test-failures.patch";
