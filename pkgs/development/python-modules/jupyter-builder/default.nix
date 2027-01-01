@@ -10,24 +10,26 @@
   # dependencies
   traitlets,
   jupyter-core,
-  tomli,
 
   # tests
   copier,
+  jsonschema,
+  nodejs,
   pytestCheckHook,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "jupyter-builder";
-  version = "1.2.3";
+  version = "1.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jupyterlab";
     repo = "jupyter-builder";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FUCK2tKzL4sj5kld+Z/b/82RSRbyZjGNAqlwST9XH1w=";
+    hash = "sha256-80s6CopYpvKkTquDw/zra82DeYRxBsBBhhhQE4P6F84=";
   };
 
   build-system = [
@@ -38,13 +40,15 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     traitlets
     jupyter-core
-    tomli
   ];
 
   nativeCheckInputs = [
     copier
+    jsonschema
+    nodejs
     pytestCheckHook
     versionCheckHook
+    writableTmpDirAsHomeHook
   ];
 
   disabledTestPaths = [
