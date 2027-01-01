@@ -30,16 +30,16 @@ let
 in
 buildNpmPackage (finalAttrs: {
   pname = "shogihome";
-  version = "1.30.0";
+  version = "1.31.0";
 
   src = fetchFromGitHub {
     owner = "sunfish-shogi";
     repo = "shogihome";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h9cXoSuzVgWEY8asbWuzs5TNSE+ApzPtgVgp0EKS9SQ=";
+    hash = "sha256-uQ5eqnYndnIWZ1bqFOdgY4IQSzSbwZhYAwnt23uapGs=";
   };
 
-  npmDepsHash = "sha256-uH+eXMbEcdpmzqHW6Vix5SfxAEdLRcDEzakmhsYsgio=";
+  npmDepsHash = "sha256-HGHfn98PS3Wf5ItKFmDQB7UPee1AeKyQcb0o74fHQvc=";
 
   postPatch = ''
     substituteInPlace package.json \
@@ -52,8 +52,12 @@ buildNpmPackage (finalAttrs: {
   ''
   # Workaround for https://github.com/electron/electron/issues/31121
   + lib.optionalString stdenv.hostPlatform.isLinux ''
-    substituteInPlace src/background/proc/env.ts \
+    substituteInPlace src/background/proc/{env,path}.ts \
       --replace-fail 'process.resourcesPath' "'$out/share/lib/shogihome/resources'"
+
+    # electron-builder renames this file, but the app runs with the Electron from nixpkgs
+    substituteInPlace src/background/proc/path.ts \
+      --replace-fail 'LICENSE.electron.txt' 'LICENSE'
   '';
 
   env = {
