@@ -10,7 +10,7 @@
   jansson,
   gd,
   whereami,
-  lua5_2_compat,
+  lua5_4,
   lz4,
   udevCheckHook,
   nix-update-script,
@@ -31,9 +31,6 @@
   hardwarePlatformExtras ? lib.optionalString withBlueshark "BTADDON",
   standalone ? "LF_SAMYRUN",
 }:
-let
-  lua = lua5_2_compat;
-in
 assert withBlueshark -> withBluez;
 assert withBluez -> stdenv.hostPlatform.isLinux;
 stdenv.mkDerivation (finalAttrs: {
@@ -73,7 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
     gd
     lz4
     whereami
-    lua
+    lua5_4
   ]
   ++ lib.optional withGui libsForQt5.qtbase
   ++ lib.optional withPython python3
@@ -86,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     "PLATFORM_EXTRAS=${hardwarePlatformExtras}"
     "STANDALONE=${standalone}"
     "USE_BREW=0"
+    "FORCELUASYSTEM=1"
   ]
   ++ lib.optional withSmall "PLATFORM_SIZE=256"
   ++ map (x: "SKIP_${x}=1") withoutFunctions;
