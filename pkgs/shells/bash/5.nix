@@ -11,6 +11,7 @@
   coreutils,
   libredirect,
   glibcLocales,
+  locale,
   gnused,
 
   interactive ? true,
@@ -191,7 +192,7 @@ lib.warnIf (withDocs != null)
         nativeCheckInputs = attrs.nativeCheckInputs or [ ] ++ [
           util-linuxMinimal
           libredirect.hook
-          glibcLocales
+          (if stdenv.buildPlatform.isDarwin then locale else glibcLocales)
           gnused
         ];
 
@@ -240,6 +241,9 @@ lib.warnIf (withDocs != null)
             mkdir "$HOME/etc"
             echo 'root:x:0:0:root:/root:/bin/sh' > "$HOME/etc/passwd"
             NIX_REDIRECTS+=":/etc=$HOME/etc"
+
+            # libredirect takes the first match, so this must precede /usr.
+            NIX_REDIRECTS="/usr/share/locale=$PATH_LOCALE:$NIX_REDIRECTS"
           ''}
 
           disabled_checks=(
