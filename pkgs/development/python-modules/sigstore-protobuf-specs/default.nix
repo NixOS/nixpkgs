@@ -7,20 +7,20 @@
   pydantic,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "sigstore-protobuf-specs";
   version = "0.5.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "sigstore_protobuf_specs";
-    inherit version;
+    inherit (finalAttrs) version;
     hash = "sha256-oJYdfjYe38YdCp+ylVcG0T2p3rkoWCpZ2q40sIR3XJM=";
   };
 
-  nativeBuildInputs = [ flit-core_3 ];
+  build-system = [ flit-core_3 ];
 
-  propagatedBuildInputs = [
+  dependencies = [
     betterproto
     pydantic
   ];
@@ -38,4 +38,4 @@ buildPythonPackage rec {
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ fab ];
   };
-}
+})
