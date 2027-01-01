@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "whoisdomain";
-  version = "2.20261218.2";
+  version = "2.20261222.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mboot-github";
     repo = "WhoisDomain";
     tag = finalAttrs.version;
-    hash = "sha256-7ZjkmAhqp84RSCeqXI1xby8IybYLQbTqAJQg8fgCx34=";
+    hash = "sha256-kOLZkaIb8X93NT5mohRJbvXILIczCt3iinZsFpvHnAg=";
   };
 
   build-system = [ hatchling ];
