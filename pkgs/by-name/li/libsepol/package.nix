@@ -7,7 +7,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libsepol";
-  version = "3.11";
+  version = "3.12.1";
   se_url = "https://github.com/SELinuxProject/selinux/releases/download";
 
   outputs = [
@@ -18,8 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   src = fetchurl {
-    url = "${finalAttrs.se_url}/${finalAttrs.version}/libsepol-${finalAttrs.version}.tar.gz";
-    hash = "sha256-efPSyI9Et+tc9U2XkuAyMil+F/l6F5Fj8nUAmaAPFk0=";
+    url = "${finalAttrs.se_url}/v${finalAttrs.version}/libsepol-${finalAttrs.version}.tar.gz";
+    hash = "sha256-y7v0hK5fH4x+zisES/ASLpUCaE60oGH1KoyitJ5ALmM=";
   };
 
   nativeBuildInputs = [ flex ];

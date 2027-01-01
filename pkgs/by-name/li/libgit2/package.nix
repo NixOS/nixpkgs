@@ -19,8 +19,8 @@
   withGssapi ? false,
   withExperimentalSha256 ? false,
   krb5,
-  version ? "1.9.7",
-  hash ? "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=",
+  version ? "1.9.8",
+  hash ? "sha256-pDXdd2raiwBAxtG78WiuYn5nYw9FVkzjRLvZE5RtJCw=",
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -103,6 +103,11 @@ stdenv.mkDerivation (finalAttrs: {
     # failed to set permissions on ...: Operation not permitted
     testArgs+=(-xrepo::init::extended_1)
     testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
+
+    ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+      # macOS 27 returns EINVAL where earlier versions returned ENOTEMPTY.
+      testArgs+=(-xcheckout::icase::overwrites_links_for_folders_when_forced)
+    ''}
 
     (
       set -x

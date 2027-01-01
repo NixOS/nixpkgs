@@ -231,8 +231,6 @@ in
             patches = (attrs.patches or [ ]) ++ [
               # Match common.nix patch to libidn2
               (replaceVars ./fix-libidn2-path-tests.patch { libidn2 = lib.getLib libidn2; })
-              # elf/Makefile is missing the LD_LIBRARY_PATH environment needed for tst-ptrguard-static-dlopen
-              ./fix-tst-ptrguard-static-dlopen.patch
             ];
 
             installCheckInputs = (attrs.installCheckInputs or [ ]) ++ lib.optionals (libgcc != null) [ libgcc ];

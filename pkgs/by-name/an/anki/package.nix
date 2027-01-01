@@ -57,6 +57,7 @@ let
       distro
       markdown
       orjson
+      meteorjson
       protobuf
       requests
       typing-extensions

@@ -37,13 +37,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "linux-pam";
-  version = "1.7.3";
+  version = "1.7.4";
 
   src = fetchFromGitHub {
     owner = "linux-pam";
     repo = "linux-pam";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-K/LgnUNQSInQRNOxkw46yOOXhjd7zIV2T6GB1KrYZso=";
+    hash = "sha256-CttInP+/NmG2tec7AS2MKcSDRAqsCfSVrB36yswDBpg=";
   };
 
   __structuredAttrs = true;
@@ -53,7 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # patching unix_chkpwd is required as the nix store entry does not have the necessary bits
+  # .tarball-version / .release-date is used in pkg-config and manpages, and would otherwise
+  # show as "${finalAttrs.version}.0.0", failing the pkg-config version check passthru
   postPatch = ''
+    echo '${finalAttrs.version}' > .tarball-version
+    echo 'nixpkgs' > .release-date
     substituteInPlace modules/module-meson.build \
       --replace-fail "sbindir / 'unix_chkpwd'" "'/run/wrappers/bin/unix_chkpwd'"
   '';

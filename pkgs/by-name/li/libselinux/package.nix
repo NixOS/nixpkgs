@@ -17,7 +17,7 @@ assert enablePython -> swig != null && python3 != null && !stdenv.hostPlatform.i
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libselinux";
-  version = "3.11";
+  version = "3.12.1";
   inherit (libsepol) se_url;
 
   outputs = [
@@ -29,8 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional enablePython "py";
 
   src = fetchurl {
-    url = "${finalAttrs.se_url}/${finalAttrs.version}/libselinux-${finalAttrs.version}.tar.gz";
-    hash = "sha256-c9QZxuIOh0rapAGTcsvQl+7PTSduE/J+xeZ9NcC9IDw=";
+    url = "${finalAttrs.se_url}/v${finalAttrs.version}/libselinux-${finalAttrs.version}.tar.gz";
+    hash = "sha256-pIagcee6yQNKDEBte1CUCy9/Uevqlah1++2KGKwcGtw=";
   };
 
   nativeBuildInputs = [
