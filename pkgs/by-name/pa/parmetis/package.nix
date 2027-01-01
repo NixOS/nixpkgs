@@ -30,8 +30,12 @@ stdenv.mkDerivation {
   enableParallelBuilding = true;
   buildInputs = [
     gklib
-    metis
     mpi
+  ];
+
+  # parmetis.h includes metis.h
+  propagatedBuildInputs = [
+    metis
   ];
 
   configurePhase = ''
