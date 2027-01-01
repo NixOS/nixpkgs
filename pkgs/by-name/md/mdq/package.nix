@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mdq";
-  version = "0.10.0";
+  version = "0.11.0";
 
   src = fetchFromGitHub {
     owner = "yshavit";
     repo = "mdq";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3WIw0n7fRJqOYpkdLh949JpbKKGUVcnnc+On2aWBXTE=";
+    hash = "sha256-75ZJf4tHxvIRAzlLdfsdgoQGtDBW/KkjgwPs9lHgrr8=";
   };
 
-  cargoHash = "sha256-3HXPN0E4HRMVtHZbmmUO+2bPd2C8rTjTVHGcFPM2OFY=";
+  cargoHash = "sha256-Hd9uKg/RtyaL6R6L/eUXSfrjmPITgcDDLMD/bDzFO7o=";
 
   passthru.updateScript = nix-update-script { };
 
