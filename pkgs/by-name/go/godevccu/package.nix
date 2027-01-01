@@ -7,17 +7,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "godevccu";
-  version = "0.15.0";
+  version = "0.18.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "SukramJ";
     repo = "godevccu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TlQ35eH+7lYmurHv/p1XlRMNkpOaDaIXX6/4M2lMVO8=";
+    hash = "sha256-yFxcbUz89Yqtl24UXlLpc36l74Uit/nQ4DqsJP3bxAc=";
   };
 
-  vendorHash = "sha256-xX+cl3EwBvAsJuZLR1Pv+gH2AsoICkKvKM9tco/QamA=";
+  vendorHash = "sha256-1yxgDtNidzx2YRXS/gdx64za+UW8/OgfhM9a2u+zyh4=";
 
   passthru.updateScript = nix-update-script { };
 
