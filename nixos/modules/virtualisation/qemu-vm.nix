@@ -33,6 +33,42 @@ let
     inherit qemu;
   };
 
+  runScriptSettings = {
+    sharedDirectories = lib.optionalAttrs needsVirtiofs (
+      lib.mapAttrsToList (tag: share: {
+        inherit tag;
+        inherit (share) source cache;
+        flag =
+          if !share.writable then
+            "readonly"
+          else if share.writeback then
+            "writeback"
+          else
+            "readwrite";
+      }) cfg.sharedDirectories
+    );
+    emptyDiskImages = lib.map ({ size, ... }: size) cfg.emptyDiskImages;
+    forceAccel = cfg.qemu.forceAccel;
+    qemuArgs = [
+      (qemu-common.qemuBinaryWith {
+        qemuPkg = qemu;
+        forceAccel = cfg.qemu.forceAccel;
+      })
+      "-name ${config.system.name}"
+      "-m ${toString config.virtualisation.memorySize}"
+      "-smp ${toString config.virtualisation.cores}"
+      "-device virtio-rng-pci"
+    ]
+    ++ config.virtualisation.qemu.networkingOptions
+    ++ (imap1 driveCmdline config.virtualisation.qemu.drives)
+    ++ config.virtualisation.qemu.options
+    ++ [
+      "$QEMU_OPTS"
+    ];
+  };
+
+  runScriptSettingsFile = pkgs.writeText "vm-settings.json" (builtins.toJSON runScriptSettings);
+
   driveOptions =
     { ... }:
     {
@@ -111,7 +147,11 @@ let
     in
     "-drive ${driveOpts} ${device}";
 
-  drivesCmdLine = drives: concatStringsSep "\\\n    " (imap1 driveCmdline drives);
+  alphaNumericChars = lowerChars ++ upperChars ++ (map toString (range 0 9));
+  # Replace all non-alphanumeric characters with underscores
+  sanitizeShellIdent =
+    s:
+    concatMapStrings (c: if builtins.elem c alphaNumericChars then c else "_") (stringToCharacters s);
 
   # Shell script to start the VM.
   startVM = ''
@@ -133,7 +173,7 @@ let
       rm "$temp"
     }
 
-    NIX_DISK_IMAGE=$(readlink -f "''${NIX_DISK_IMAGE:-${toString config.virtualisation.diskImage}}") || test -z "$NIX_DISK_IMAGE"
+    export NIX_DISK_IMAGE=$(readlink -f "''${NIX_DISK_IMAGE:-${toString config.virtualisation.diskImage}}") || test -z "$NIX_DISK_IMAGE"
 
     if test -n "$NIX_DISK_IMAGE" && ! test -e "$NIX_DISK_IMAGE"; then
         echo "Disk image does not exist, creating the virtualisation disk image..."
@@ -173,7 +213,7 @@ let
 
     # Create a directory for storing temporary data of the running VM.
     if [ -z "$TMPDIR" ] || [ -z "$USE_TMPDIR" ]; then
-        TMPDIR=$(mktemp -d nix-vm.XXXXXXXXXX --tmpdir)
+        export TMPDIR=$(mktemp -d nix-vm.XXXXXXXXXX --tmpdir)
     fi
 
     ${lib.optionalString (cfg.useNixStoreImage) ''
@@ -190,13 +230,15 @@ let
           }
         }/store-paths";
         label = nixStoreFilesystemLabel;
-        destination = ''"$TMPDIR"/store.img'';
+        destination = "$TMPDIR/store.img";
       }}
       echo "Created Nix store image."
     ''}
 
     # Create a directory for exchanging data with the VM.
     mkdir -p "$TMPDIR/xchg"
+
+    export SHARED_DIR=$(readlink -f "''${SHARED_DIR:-$TMPDIR/xchg}")
 
     ${lib.optionalString cfg.useHostCerts ''
       mkdir -p "$TMPDIR/certs"
@@ -213,7 +255,7 @@ let
       # no guard against `useBootLoader`.  Examples:
       # - testing PXE boot or other EFI applications
       # - directbooting LinuxBoot, which `kexec()s` into a UEFI environment that can boot e.g. Windows
-      NIX_EFI_VARS=$(readlink -f "''${NIX_EFI_VARS:-${config.system.name}-efi-vars.fd}")
+      export NIX_EFI_VARS=$(readlink -f "''${NIX_EFI_VARS:-${config.system.name}-efi-vars.fd}")
       # VM needs writable EFI vars
       if ! test -e "$NIX_EFI_VARS"; then
       ${
@@ -230,7 +272,7 @@ let
     ''}
 
     ${lib.optionalString cfg.tpm.enable ''
-      NIX_SWTPM_DIR=$(readlink -f "''${NIX_SWTPM_DIR:-${config.system.name}-swtpm}")
+      export NIX_SWTPM_DIR=$(readlink -f "''${NIX_SWTPM_DIR:-${config.system.name}-swtpm}")
       mkdir -p "$NIX_SWTPM_DIR"
       ${lib.getExe cfg.tpm.package} \
         socket \
@@ -289,50 +331,17 @@ let
       fdflags -s-cloexec ''${waitingswtpm[1]}
     ''}
 
+    # Before passing these to the run script, expand them.
+    export QEMU_OPTS=$($QEMU_OPTS)
+
+    ${lib.optionalString cfg.directBoot.enable ''
+      export QEMU_KERNEL=$(readlink -f "''${NIXPKGS_QEMU_KERNEL_${sanitizeShellIdent config.system.name}:-${config.system.build.toplevel}/kernel}")
+    ''}
+
     cd "$TMPDIR"
 
     # Start QEMU.
-    exec ${lib.getExe runScript} ${lib.optionalString cfg.qemu.forceAccel "--force-accel"} \
-      ${lib.optionalString needsVirtiofs ''
-        --virtiofs-paths ${
-          lib.concatStringsSep " " (
-            lib.mapAttrsToList (
-              tag: share:
-              "${tag}:${share.source}:${share.cache}:${
-                if !share.writable then
-                  "readonly"
-                else if share.writeback then
-                  "writeback"
-                else
-                  "readwrite"
-              }"
-            ) cfg.sharedDirectories
-          )
-        } \
-      ''} \
-      ${
-        lib.optionalString (cfg.emptyDiskImages != [ ]) ''
-          --empty-disk-images ${
-            lib.concatMapStringsSep " " ({ size, ... }: toString size) cfg.emptyDiskImages
-          } \
-        ''
-      } \
-      -- \
-      ${
-        qemu-common.qemuBinaryWith {
-          qemuPkg = qemu;
-          forceAccel = cfg.qemu.forceAccel;
-        }
-      } \
-        -name ${config.system.name} \
-        -m ${toString config.virtualisation.memorySize} \
-        -smp ${toString config.virtualisation.cores} \
-        -device virtio-rng-pci \
-        ${concatStringsSep " " config.virtualisation.qemu.networkingOptions} \
-        ${drivesCmdLine config.virtualisation.qemu.drives} \
-        ${concatStringsSep " \\\n    " config.virtualisation.qemu.options} \
-        $QEMU_OPTS \
-        "$@"
+    exec ${lib.getExe runScript} ${runScriptSettingsFile} "$@"
   '';
 
   inherit
@@ -1239,17 +1248,17 @@ in
         cache = mkIf useVirtiofs "always";
       };
       xchg = {
-        source = ''"$TMPDIR"/xchg'';
+        source = "$TMPDIR/xchg";
         target = "/tmp/xchg";
         writable = true;
       };
       shared = {
-        source = ''"''${SHARED_DIR:-$TMPDIR/xchg}"'';
+        source = "$SHARED_DIR";
         target = "/tmp/shared";
         writable = true;
       };
       certs = mkIf cfg.useHostCerts {
-        source = ''"$TMPDIR"/certs'';
+        source = "$TMPDIR/certs";
         target = "/etc/ssl/certs";
       };
     };
@@ -1312,20 +1321,11 @@ in
             ]
         ) cfg.sharedDirectories
       ))
-      (
-        let
-          alphaNumericChars = lowerChars ++ upperChars ++ (map toString (range 0 9));
-          # Replace all non-alphanumeric characters with underscores
-          sanitizeShellIdent =
-            s:
-            concatMapStrings (c: if builtins.elem c alphaNumericChars then c else "_") (stringToCharacters s);
-        in
-        mkIf cfg.directBoot.enable [
-          "-kernel \${NIXPKGS_QEMU_KERNEL_${sanitizeShellIdent config.system.name}:-${config.system.build.toplevel}/kernel}"
-          "-initrd ${cfg.directBoot.initrd}"
-          ''-append "$(cat ${config.system.build.toplevel}/kernel-params) init=${config.system.build.toplevel}/init${regInfoParam} ${consoles} $QEMU_KERNEL_PARAMS"''
-        ]
-      )
+      (mkIf cfg.directBoot.enable [
+        "-kernel $QEMU_KERNEL"
+        "-initrd ${cfg.directBoot.initrd}"
+        ''-append "${lib.concatStringsSep " " config.boot.kernelParams} init=${config.system.build.toplevel}/init${regInfoParam} ${consoles} $QEMU_KERNEL_PARAMS"''
+      ])
       (mkIf cfg.useEFIBoot [
         "-drive if=pflash,format=raw,unit=0,readonly=on,file=${cfg.efi.firmware}"
         "-drive if=pflash,format=raw,unit=1,readonly=off,file=$NIX_EFI_VARS"
@@ -1337,7 +1337,7 @@ in
         "-nographic"
       ])
       (mkIf (cfg.tpm.enable) [
-        "-chardev socket,id=chrtpm,path=\"$NIX_SWTPM_DIR\"/socket.ctrl"
+        "-chardev socket,id=chrtpm,path=$NIX_SWTPM_DIR/socket.ctrl"
         "-tpmdev emulator,id=tpm_dev_0,chardev=chrtpm"
         "-device ${cfg.tpm.deviceModel},tpmdev=tpm_dev_0"
       ])
@@ -1361,7 +1361,7 @@ in
       (mkIf (cfg.diskImage != null) [
         {
           name = "root";
-          file = ''"$NIX_DISK_IMAGE"'';
+          file = "$NIX_DISK_IMAGE";
           driveExtraOpts.cache = "writeback";
           driveExtraOpts.werror = "report";
           deviceExtraOpts.bootindex = "1";
@@ -1371,7 +1371,7 @@ in
       (mkIf cfg.useNixStoreImage [
         {
           name = "nix-store";
-          file = ''"$TMPDIR"/store.img'';
+          file = "$TMPDIR/store.img";
           deviceExtraOpts.bootindex = "2";
           driveExtraOpts.format = "raw";
         }
