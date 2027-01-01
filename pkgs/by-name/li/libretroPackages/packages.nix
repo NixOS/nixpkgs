@@ -156,6 +156,8 @@ lib.makeScope newScope (self: {
 
   mgba = self.callPackage ./cores/mgba.nix { };
 
+  mojozork = self.callPackage ./cores/mojozork.nix { };
+
   mrboom = self.callPackage ./cores/mrboom.nix { };
 
   mupen64plus = self.callPackage ./cores/mupen64plus.nix { };
