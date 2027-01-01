@@ -83,6 +83,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     cp ${lib.getExe finalAttrs.passthru.vibe-rs} vibe/_bin/vibe-rs
   '';
 
+  # Preserve the dlopen() dependencies that the outer fixup strips from vibe-rs
+  postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    patchelf --add-rpath "${lib.makeLibraryPath finalAttrs.passthru.vibe-rs.runtimeDependencies}" "$out/${python3Packages.python.sitePackages}/vibe/_bin/vibe-rs"
+  '';
+
   pythonRelaxDeps = true;
   pythonRemoveDeps = [
     # Not packaged in nixpkgs, and not imported by vibe
