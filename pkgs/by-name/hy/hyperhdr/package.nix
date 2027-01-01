@@ -9,7 +9,7 @@
   flatbuffers,
   libglvnd,
   libjpeg_turbo,
-  mbedtls,
+  openssl,
   mdns,
   pipewire,
   qt6Packages,
@@ -63,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
     "-DPLATFORM=linux"
     (cmakeBool "USE_SYSTEM_FLATBUFFERS_LIBS" true)
     (cmakeBool "USE_SYSTEM_LUNASVG_LIBS" true)
-    (cmakeBool "USE_SYSTEM_MBEDTLS_LIBS" true)
     (cmakeBool "USE_SYSTEM_MQTT_LIBS" true)
     (cmakeBool "USE_SYSTEM_NANOPB_LIBS" true)
     (cmakeBool "USE_SYSTEM_SDBUS_CPP_LIBS" true)
@@ -83,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg_turbo
     linalg
     lunasvg
-    mbedtls
+    openssl
     mdns
     nanopb
     pipewire

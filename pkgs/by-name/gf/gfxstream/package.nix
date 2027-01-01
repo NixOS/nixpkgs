@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitiles,
-  fetchpatch,
   meson,
   ninja,
   pkg-config,
@@ -30,10 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
     ./gfxstream-add-include-cstdint.patch
   ];
 
-  # Ensure that meson can find an Objective-C compiler on Darwin.
+  # Ensure that meson can find an Objective-C compiler on Darwin, and resolve pointer type errors
+  # on new, stricter, LLVM default flags
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace meson.build \
       --replace-fail "project('gfxstream_backend', 'cpp', 'c'" "project('gfxstream_backend', 'cpp', 'c', 'objc'"
+
+    substituteInPlace host/gl/glestranslator/EGL/MacNative.m \
+      --replace-fail 'IOSurfaceRef* surface = (IOSurfaceRef*)iosurface;' 'IOSurfaceRef surface = (IOSurfaceRef)iosurface;'
   '';
 
   nativeBuildInputs = [

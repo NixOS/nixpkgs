@@ -56,6 +56,8 @@ lib.makeScope newScope (self: {
 
   cap32 = self.callPackage ./cores/cap32.nix { };
 
+  cemu = self.callPackage ./cores/cemu.nix { };
+
   citra = self.callPackage ./cores/citra.nix { };
 
   desmume = self.callPackage ./cores/desmume.nix { };

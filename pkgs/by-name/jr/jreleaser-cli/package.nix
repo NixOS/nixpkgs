@@ -7,11 +7,11 @@
 }:
 stdenv.mkDerivation rec {
   pname = "jreleaser-cli";
-  version = "1.27.0";
+  version = "1.28.0";
 
   src = fetchurl {
     url = "https://github.com/jreleaser/jreleaser/releases/download/v${version}/jreleaser-tool-provider-${version}.jar";
-    hash = "sha256-7SyGWDzKb9u5uq6qLxNaEPenQJK2IA4NYEc4sixr1S8=";
+    hash = "sha256-cd+ZgC6NhMbze1jTD6gxZugyO/GNEAnvE3xpSKkyNeY=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
