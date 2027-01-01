@@ -2,9 +2,9 @@
 
 buildDotnetGlobalTool {
   pname = "fantomas";
-  version = "7.0.3";
+  version = "8.1.8";
 
-  nugetHash = "sha256-0XlfV7SxXPDnk/CjkUesJSaH0cxlNHJ+Jj86zNUhkNA=";
+  nugetHash = "sha256-vrtX7z2fPxj3f4cmi8WYnuoUGJLE6Q8g3JMmdS6MRH0=";
 
   meta = {
     description = "F# source code formatter";
