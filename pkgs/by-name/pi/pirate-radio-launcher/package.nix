@@ -16,11 +16,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pirate-radio-launcher";
-  version = "0.14.0";
+  version = "0.15.0";
 
   src = fetchurl {
     url = "https://github.com/KnockoutCity-Pirate-Radio/PirateRadio-Artifacts/releases/download/launcher-v${finalAttrs.version}/Pirate.Radio.Launcher_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-LVQEhQQtiuBvAfXI+PxktREXhIcY79ui7wCoBp+571s=";
+    hash = "sha256-8uVEbd2+v2+WNntlwLVEHw+e+dDDKxpcFmxx4bZZbwI=";
   };
 
   nativeBuildInputs = [
