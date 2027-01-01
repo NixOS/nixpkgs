@@ -9,16 +9,16 @@
 
 buildGo127Module rec {
   pname = "go-camo";
-  version = "2.7.7";
+  version = "3.4";
 
   src = fetchFromGitHub {
     owner = "cactus";
     repo = "go-camo";
     tag = "v${version}";
-    hash = "sha256-dDQ+xupAeug9OxftnwhYjcrgIU+knCM9+g38ytoiKF8=";
+    hash = "sha256-q625YovInAzf+wK9tujqdEI8+1kgpMEPCtjWm3n21wY=";
   };
 
-  vendorHash = "sha256-KaFVHE5uXnCmYqHt4wgLZKphzDhj+QHQx03jV6+EEwk=";
+  vendorHash = null;
 
   __darwinAllowLocalNetworking = true;
 
