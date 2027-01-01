@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lyngdorf";
-  version = "2.3.0";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fishloa";
     repo = "lyngdorf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-N9bKFHpZF9PR8W+WpWy+rza9lVA7bRdIr/7hK+VE9EM=";
+    hash = "sha256-wpAE6eWEZKlFd5tdBJwhd8LJqdhOuc44FRajzACqnF4=";
   };
 
   build-system = [ poetry-core ];
