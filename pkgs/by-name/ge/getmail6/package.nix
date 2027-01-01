@@ -32,7 +32,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     # getmail spends a lot of effort to build an absolute path for
     # documentation installation; too bad it is counterproductive now
     sed -e '/datadir or prefix,/d' -i setup.py
-    sed -e 's,/usr/bin/getmail,$(dirname $0)/getmail,' -i getmails
+    substituteInPlace getmails \
+      --replace-fail 'rcfiles="getmail"' "rcfiles=\"$out/bin/getmail\""
 
     substituteInPlace test/test_mock_servers.py \
       --replace-fail ' /usr/bin/true' ' ${lib.getExe' coreutils "true"}'
