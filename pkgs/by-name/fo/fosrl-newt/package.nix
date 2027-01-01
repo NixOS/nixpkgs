@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "newt";
-  version = "1.20.1";
+  version = "1.23.0";
 
   src = fetchFromGitHub {
     owner = "fosrl";
     repo = "newt";
     tag = finalAttrs.version;
-    hash = "sha256-S/ZQR0/1BFoqapk2kkzO9ahK09vSLT9C9YUblBnr08Y=";
+    hash = "sha256-wzcAi41PSf6XpLzJhC4J3YRR8oZ0r7noo6kb2IJa7lY=";
   };
 
-  vendorHash = "sha256-AYihZwCkuxRcHqMDnQJJEvbcSxPLLf3ws/vW+1qJBig=";
+  vendorHash = "sha256-6102OzGYL3esWPLTwh5ZRpJuskFxeeXqVxa1hLL7+oU=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

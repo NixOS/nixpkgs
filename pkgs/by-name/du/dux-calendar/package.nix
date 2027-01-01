@@ -11,7 +11,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "dux-calendar";
-  version = "2.2.1";
+  version = "2.2.2";
 
   __structuredAttrs = true;
 
@@ -20,12 +20,12 @@ buildGo127Module (finalAttrs: {
     repo = "dux-calendar";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-AEk8m1ohz6RUCKsi4ggbSIAE9oeX3u95lDczeKjLwhc=";
+    hash = "sha256-F+buZlmR6ajqagLafM4MB8eBD9SvzifUzC+V47kAmyc=";
   };
 
   modRoot = "core";
 
-  vendorHash = "sha256-N15SmKrJABfSvU4kfw9bhw7Jh9eQ9KafdHWxQ71wG6s=";
+  vendorHash = "sha256-wxK8zVF97MeVIcx7DeB4f/q7dkxiA7LrTeWaadUyGxM=";
 
   subPackages = [ "cmd/dcal" ];
 

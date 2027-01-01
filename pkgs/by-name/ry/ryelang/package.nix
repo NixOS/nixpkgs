@@ -7,17 +7,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "ryelang";
-  version = "0.2.87";
+  version = "0.2.88";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "refaktor";
     repo = "rye";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OvYtOLHCvW/zSkJDOkUs558jT1vfhCc3qBBQYk5KlPc=";
+    hash = "sha256-d8JUybRkSWyNrsq+nFwQMfjX8QUf3WKSrACYYA+YgIo=";
   };
 
-  vendorHash = "sha256-XExmExVxivQhjD8Ttvl4uB03+eqKm4Tj7PqWMKMaXSs=";
+  vendorHash = "sha256-57S2FQ9mUfrl6mbnzQ8W4dlpEnAa9ZNDQSXjcVM7hcI=";
 
   subPackages = [ "." ];
 

@@ -41,18 +41,18 @@ in
 buildDotnetModule (finalAttrs: {
   inherit pname dotnet-sdk dotnet-runtime;
 
-  vsVersion = "11.15.9-prerelease";
+  vsVersion = "11.17.17-prerelease";
   src = fetchFromGitHub {
     owner = "dotnet";
     repo = "roslyn";
     rev = "VSCode-CSharp-${finalAttrs.vsVersion}";
-    hash = "sha256-/4vJBIP8UMvvytKDb6s7ZKc3wGFfXY+MZMzwbxuSdOk=";
+    hash = "sha256-9DBBnGi+tWA1sl50nn3/19cdr3j/e4sWtE/hJDUeTIY=";
   };
 
   # versioned independently from vscode-csharp
   # "roslyn" in here:
   # https://github.com/dotnet/vscode-csharp/blob/main/package.json
-  version = "5.15.0-1.26609.1";
+  version = "5.15.0-1.26615.14";
   projectFile = map (project: "src/LanguageServer/${project}/${project}.csproj") projects;
   useDotnetFromEnv = true;
   nugetDeps = ./deps.json;

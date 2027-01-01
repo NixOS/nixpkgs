@@ -14,21 +14,21 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "primp";
-  version = "2.0.2";
+  version = "2.0.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "deedy5";
     repo = "primp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5vzI2BrYKHq6s/cG3KqLgZgBJuiCYDPNQyf3WM/+zaw=";
+    hash = "sha256-XkvEjKq6guah5ocqgYJU/D+eI4Cgr89BLnCjgH3hsHY=";
   };
 
   buildAndTestSubdir = "crates/primp-python";
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-Rfe7diYEUy2unWj0v/tVOr9uLMzVXIejEsK3CcXhLQQ=";
+    hash = "sha256-5IHCZ15iC8DNbkiRT/MgzI1HxqmosCsYp0d/ZPdXofo=";
   };
 
   nativeBuildInputs = [

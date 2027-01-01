@@ -15738,6 +15738,20 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  quickshell-completions-nvim = buildVimPlugin {
+    pname = "quickshell-completions.nvim";
+    version = "0-unstable-2026-04-11";
+    src = fetchFromGitHub {
+      owner = "cushycush";
+      repo = "quickshell-completions.nvim";
+      rev = "24d33e3e5ece794615708759f83fb2d612de6e05";
+      hash = "sha256-FjmXjRBLX/2+WiBMB7tYGppGFMjF8KCAdagdmW6FKlI=";
+    };
+    meta.homepage = "https://github.com/cushycush/quickshell-completions.nvim/";
+    meta.license = unfree;
+    meta.hydraPlatforms = [ ];
+  };
+
   rainbow = buildVimPlugin {
     pname = "rainbow";
     version = "3.3.1-unstable-2024-07-27";
@@ -24312,6 +24326,20 @@ final: prev: {
       hash = "sha256-Hysz5n9OafR58eK4MdPQf1x+nPi7a8Pe6vdwvWz28Ac=";
     };
     meta.homepage = "https://github.com/jpalardy/vim-slime/";
+    meta.license = getLicenseFromSpdxId "MIT";
+    meta.hydraPlatforms = [ ];
+  };
+
+  vim-slime-cells = buildVimPlugin {
+    pname = "vim-slime-cells";
+    version = "0-unstable-2022-11-17";
+    src = fetchFromGitHub {
+      owner = "Klafyvel";
+      repo = "vim-slime-cells";
+      rev = "2252bc83fc0174c8e67bcf9a519edf2d328b8bc9";
+      hash = "sha256-d3+uH+LuIbrBFNp5BCHca2m94RN2asGgzQojC2f6yoQ=";
+    };
+    meta.homepage = "https://github.com/Klafyvel/vim-slime-cells/";
     meta.license = getLicenseFromSpdxId "MIT";
     meta.hydraPlatforms = [ ];
   };

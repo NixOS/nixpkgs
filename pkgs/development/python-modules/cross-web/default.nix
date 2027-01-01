@@ -10,7 +10,6 @@
   hatchling,
   httpx,
   litestar,
-  pyprojectVersionPatchHook,
   pytest-asyncio,
   pytest-django,
   pytest9_1CheckHook,
@@ -26,19 +25,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "cross-web";
-  version = "0.7.0";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "usecross";
     repo = "cross-web";
-    rev = finalAttrs.version;
-    hash = "sha256-JxwzTU17jCQMFNCtmcZVAZQnwDZjHNxCGNdKhkCMoPs=";
+    tag = finalAttrs.version;
+    hash = "sha256-zINaeqiFHOqWpUA1saQnmF/rkxNGPexDq6i19OnRKmc=";
   };
-
-  nativeBuildInputs = [
-    pyprojectVersionPatchHook
-  ];
 
   build-system = [ hatchling ];
 
@@ -87,7 +82,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Universal web framework adapter for Python";
     homepage = "https://github.com/usecross/cross-web";
-    changelog = "https://github.com/usecross/cross-web/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+    changelog = "https://github.com/usecross/cross-web/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
     maintainers = [ ];
   };

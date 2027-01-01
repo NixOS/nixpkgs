@@ -56,6 +56,8 @@ lib.makeScope newScope (self: {
 
   cap32 = self.callPackage ./cores/cap32.nix { };
 
+  cemu = self.callPackage ./cores/cemu.nix { };
+
   citra = self.callPackage ./cores/citra.nix { };
 
   desmume = self.callPackage ./cores/desmume.nix { };
@@ -148,6 +150,8 @@ lib.makeScope newScope (self: {
 
   mesen-s = self.callPackage ./cores/mesen-s.nix { };
 
+  mesen2 = self.callPackage ./cores/mesen2.nix { };
+
   meteor = self.callPackage ./cores/meteor.nix { };
 
   mgba = self.callPackage ./cores/mgba.nix { };
@@ -208,6 +212,8 @@ lib.makeScope newScope (self: {
   quasi88 = self.callPackage ./cores/quasi88.nix { };
 
   quicknes = self.callPackage ./cores/quicknes.nix { };
+
+  retro8 = self.callPackage ./cores/retro8.nix { };
 
   same_cdi = self.callPackage ./cores/same_cdi.nix { }; # the name is not a typo
 
@@ -278,6 +284,8 @@ lib.makeScope newScope (self: {
   vice-xvic = self.callPackage ./cores/vice.nix { type = "xvic"; };
 
   virtualjaguar = self.callPackage ./cores/virtualjaguar.nix { };
+
+  vita3k = self.callPackage ./cores/vita3k.nix { };
 
   x1 = self.callPackage ./cores/x1.nix { };
 

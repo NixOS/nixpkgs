@@ -6,7 +6,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "reredirect";
-  version = "unstable-2026-02-15";
+  version = "0.4-unstable-2026-02-15";
 
   src = fetchFromGitHub {
     owner = "jerome-pouiller";

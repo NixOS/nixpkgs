@@ -39,6 +39,7 @@
   ollama,
   openai,
   opentelemetry-sdk,
+  orjson,
   pandas,
   polars,
   pyarrow,
@@ -107,6 +108,7 @@ buildPythonPackage (finalAttrs: {
     ollama
     openai
     opentelemetry-sdk
+    orjson
     pandas
     polars
     pyarrow

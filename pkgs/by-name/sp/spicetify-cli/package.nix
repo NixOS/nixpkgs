@@ -9,16 +9,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "spicetify-cli";
-  version = "2.46.7";
+  version = "2.47.0";
 
   src = fetchFromGitHub {
     owner = "spicetify";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TO6YD22EvBG9QgkgVlXHxxLYpN42jcPPDlVSmrSd9RU=";
+    hash = "sha256-AouMpVZh1Y89h8FQShxJtNNDDiM1N0eEkBlgO4I5USY=";
   };
 
-  vendorHash = "sha256-F16qjdsdHbPMhdeTK1gDboLLwz729PzmNt0D6VsmFfU=";
+  vendorHash = "sha256-eUJSN3cwQKIiBIZ05F28efHAfDW+Ie6bLZNre2hpkC8=";
 
   postPatch = ''
     substituteInPlace src/preprocess/preprocess.go \

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  aws-lc,
   fetchFromGitHub,
   pkg-config,
   rustPlatform,
@@ -10,22 +11,25 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "essh";
-  version = "0.4.1";
+  version = "0.4.2";
 
   src = fetchFromGitHub {
     owner = "matthart1983";
     repo = "essh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-amv4//HWf928oKHiZEdhJo4EzeFDCDXSz2fy7PT0CIs=";
+    hash = "sha256-HuHnjMhRFZ4Ef7ADaDVtO5hvjsPLAK6zU7ODA9+UrJ4=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-DWWzQ4T2FiOy8JzepAgsV0fr73RMSaNuoCDp55vaaJo=";
+  cargoHash = "sha256-qFlROzE3K55Sb0y1ceZQ6mpn1YnreN06pVoJCi4bi9w=";
 
   nativeBuildInputs = [ pkg-config ];
 
-  buildInputs = [ sqlite ];
+  buildInputs = [
+    aws-lc
+    sqlite
+  ];
 
   nativeCheckInputs = [ versionCheckHook ];
 

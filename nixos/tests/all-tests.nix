@@ -718,10 +718,12 @@ in
   fontconfig-default-fonts = runTest ./fontconfig-default-fonts.nix;
   forgejo = import ./forgejo.nix {
     inherit runTest;
+    pkgs = pkgsLinux;
     forgejoPackage = pkgsLinux.forgejo;
   };
   forgejo-lts = import ./forgejo.nix {
     inherit runTest;
+    pkgs = pkgsLinux;
     forgejoPackage = pkgsLinux.forgejo-lts;
   };
   freescout = import ./freescout {

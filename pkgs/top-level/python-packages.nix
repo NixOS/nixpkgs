@@ -4095,6 +4095,8 @@ self: super: with self; {
 
   cython = callPackage ../development/python-modules/cython { };
 
+  cython-cmake = callPackage ../development/python-modules/cython-cmake { };
+
   cython-test-exception-raiser =
     callPackage ../development/python-modules/cython-test-exception-raiser
       { };
@@ -11208,6 +11210,8 @@ self: super: with self; {
 
   minisbd = callPackage ../development/python-modules/minisbd { };
 
+  minitcl = callPackage ../development/python-modules/minitcl { };
+
   miniupnpc = callPackage ../development/python-modules/miniupnpc { };
 
   mintotp = callPackage ../development/python-modules/mintotp { };
@@ -16715,8 +16719,6 @@ self: super: with self; {
   pysimplesoap = callPackage ../development/python-modules/pysimplesoap { };
 
   pysindy = callPackage ../development/python-modules/pysindy { };
-
-  pysingleton = callPackage ../development/python-modules/pysingleton { };
 
   pyskyqhub = callPackage ../development/python-modules/pyskyqhub { };
 

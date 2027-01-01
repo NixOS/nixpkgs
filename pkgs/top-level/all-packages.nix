@@ -1360,6 +1360,8 @@ with pkgs;
       '';
     });
 
+  cement = with python3Packages; toPythonApplication cement;
+
   cleanit = with python3Packages; toPythonApplication cleanit;
 
   clickgen = with python3Packages; toPythonApplication clickgen;
@@ -5243,16 +5245,6 @@ with pkgs;
       x11Support = true;
     };
     gdktarget = "x11";
-  };
-
-  # On darwin gtk uses cocoa by default instead of x11.
-  gtk3-x11 = gtk3.override {
-    cairo = cairo.override { x11Support = true; };
-    pango = pango.override {
-      cairo = cairo.override { x11Support = true; };
-      x11Support = true;
-    };
-    x11Support = true;
   };
 
   gtk-mac-integration-gtk2 = gtk-mac-integration.override {
