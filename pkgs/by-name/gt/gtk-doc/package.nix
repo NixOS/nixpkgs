@@ -17,7 +17,7 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "gtk-doc";
-  version = "1.36.1";
+  version = "1.37.1";
 
   outputDevdoc = "out";
 
@@ -28,7 +28,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     owner = "GNOME";
     repo = "gtk-doc";
     tag = finalAttrs.version;
-    hash = "sha256-8hB43BCAtT1B7/ak2i0FAlYD3Kb4rNCWfsJ+wqGu3FA=";
+    hash = "sha256-SrW4DyaFicZO699nREPAjzDsR22UJtWwE80TuLWGR+k=";
   };
 
   postPatch = ''
