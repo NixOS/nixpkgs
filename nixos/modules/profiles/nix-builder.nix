@@ -145,10 +145,7 @@ in
         "auto-allocate-uids"
         "cgroups"
       ];
-      extra-system-features = [
-        "uid-range"
-        "devnet"
-      ];
+      extra-system-features = [ "devnet" ];
       extra-sandbox-paths = [ "/dev/net" ];
     };
 
