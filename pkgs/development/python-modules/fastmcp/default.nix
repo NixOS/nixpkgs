@@ -15,6 +15,7 @@
   fastmcp-tasks,
 
   # tests
+  addBinToPathHook,
   dirty-equals,
   fastapi,
   inline-snapshot,
@@ -87,6 +88,7 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "fastmcp" ];
 
   nativeCheckInputs = [
+    addBinToPathHook
     dirty-equals
     fastapi
     inline-snapshot
@@ -111,11 +113,6 @@ buildPythonPackage (finalAttrs: {
   ++ finalAttrs.passthru.optional-dependencies.openai
   ++ finalAttrs.passthru.optional-dependencies.tasks
   ++ inline-snapshot.optional-dependencies.dirty-equals;
-
-  # Some tests spawn the `fastmcp` CLI
-  preCheck = ''
-    export PATH="$out/bin:$PATH"
-  '';
 
   disabledTests = [
     # Requires internet access
