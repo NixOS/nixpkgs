@@ -2126,6 +2126,8 @@ with pkgs;
 
   importNpmLock = callPackages ../build-support/node/import-npm-lock { };
 
+  jellyfinPlugins = recurseIntoAttrs (callPackages ../by-name/je/jellyfin/plugins.nix { });
+
   ldapdomaindump = with python3Packages; toPythonApplication ldapdomaindump;
 
   leanblueprint = with python3Packages; toPythonApplication leanblueprint;
