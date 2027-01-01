@@ -13,8 +13,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     owner = "pwnfoo";
     repo = "NTLMRecon";
     tag = "v-${finalAttrs.version}";
-    sha256 = "0rrx49li2l9xlcax84qxjf60nbzp3fgq77c36yqmsp0pc9i89ah6";
+    hash = "sha256-BqqEYmIXXF2xN4Odg58b9y8LjJMdE9QVoz1REWkiPWc=";
   };
+
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "version='0.4b0'," "version='${finalAttrs.version}',"
+  '';
 
   build-system = with python3.pkgs; [ setuptools ];
 
@@ -28,16 +33,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   # Project has no tests
   doCheck = false;
 
-  pythonImportsCheck = [
-    "ntlmrecon"
-  ];
+  pythonImportsCheck = [ "ntlmrecon" ];
 
   meta = {
     description = "Information enumerator for NTLM authentication enabled web endpoints";
-    mainProgram = "ntlmrecon";
     homepage = "https://github.com/pwnfoo/NTLMRecon";
-    changelog = "https://github.com/pwnfoo/NTLMRecon/releases/tag/v-${finalAttrs.version}";
+    changelog = "https://github.com/pwnfoo/NTLMRecon/releases/tag/v-${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
+    mainProgram = "ntlmrecon";
   };
 })
