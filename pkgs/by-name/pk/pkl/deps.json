@@ -1,17 +1,6 @@
 {
  "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
  "!version": 1,
- "https://github.com": {
-  "madler/zlib/archive/refs/tags/v1.2.13": {
-   "tar.gz": "sha256-FSWVKgpWdYF5JhOpcjMz1/jMILh6gfkg+4vH4/IlFCg="
-  },
-  "openjdk/jdk25u/archive/refs/tags/jdk-25.0.4-ga": {
-   "tar.gz": "sha256-hZNPRev94AJKduPc6GIYI2w3Emh2ib8A8kxVmsHtDmo="
-  },
-  "oracle/graal/archive/refs/tags/vm-25.2.4": {
-   "tar.gz": "sha256-LyJqef3dEZdJ4VxC2uv96NumUwJAzcypp7n+k8TMpaU="
-  }
- },
  "https://plugins.gradle.org/m2": {
   "com/google/protobuf#com.google.protobuf.gradle.plugin/0.10.0": {
    "pom": "sha256-uOyRzrHqIMBUC7oI9lTRsOgqLL5X8PvyyA9qnf1TEmM="

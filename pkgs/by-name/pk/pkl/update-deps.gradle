@@ -3,10 +3,16 @@ import org.gradle.api.artifacts.VersionCatalogsExtension
 // Only used by Nix's dependency collector, not by the package build.
 gradle.projectsEvaluated {
     rootProject.allprojects {
-        // Neither artifact is used by the JVM CLI, and both are unavailable
-        // from the repositories configured by upstream.
+        // Native source bundles and Shadow's R8 shrinker are not needed
+        // to build the JVM CLI.
         configurations.matching {
-            it.name in ['muslSourcesTarball', 'shadowR8']
+            it.name in [
+                'openJdkSourcesTarball',
+                'graalSourcesTarball',
+                'muslSourcesTarball',
+                'zlibSourcesTarball',
+                'shadowR8',
+            ]
         }.configureEach {
             canBeResolved = false
         }
