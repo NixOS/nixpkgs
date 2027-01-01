@@ -16,6 +16,7 @@
   _experimental-update-script-combinators,
   writeShellApplication,
   curl,
+  gnugrep,
   common-updater-scripts,
   jq,
 }:
@@ -23,8 +24,9 @@
 let
   # electron-builder downloads this icon toolset (JavaScript and WebAssembly) to convert
   # the app icon for macOS
+  iconsToolsetVersion = "1.2.3";
   iconsToolset = fetchzip {
-    url = "https://github.com/electron-userland/electron-builder-binaries/releases/download/icons@1.2.3/icons-bundle.tar.gz";
+    url = "https://github.com/electron-userland/electron-builder-binaries/releases/download/icons@${iconsToolsetVersion}/icons-bundle.tar.gz";
     hash = "sha256-onqiTAO2NU+obW43RdqUOyR45PqqRFelOborKng0TCs=";
   };
 in
@@ -148,12 +150,15 @@ buildNpmPackage (finalAttrs: {
   ];
 
   passthru = {
+    inherit iconsToolset iconsToolsetVersion;
+
     updateScript = _experimental-update-script-combinators.sequence [
       (lib.getExe (writeShellApplication {
         name = "${finalAttrs.pname}-version-updater";
 
         runtimeInputs = [
           curl
+          gnugrep
           jq
           common-updater-scripts
         ];
@@ -163,6 +168,11 @@ buildNpmPackage (finalAttrs: {
         text = ''
           version="$(curl -s 'https://sunfish-shogi.github.io/shogihome/release.json' | jq -r '.latest.version')"
           update-source-version '${finalAttrs.pname}' "$version"
+
+          # Keep iconsToolset at the version that electron-builder expects
+          builder="$(curl -sf "https://raw.githubusercontent.com/sunfish-shogi/shogihome/v$version/package-lock.json" | jq -er '.packages."node_modules/electron-builder".version')"
+          icons="$(curl -sf "https://raw.githubusercontent.com/electron-userland/electron-builder/electron-builder@$builder/packages/app-builder-lib/src/toolsets/icons.ts" | grep -oP 'icons@\K[0-9.]+')"
+          update-source-version '${finalAttrs.pname}' "$icons" --source-key=iconsToolset --version-key=iconsToolsetVersion
         '';
       }))
       # Update src.hash and npmDepsHash
