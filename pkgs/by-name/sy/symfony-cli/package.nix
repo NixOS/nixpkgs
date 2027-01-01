@@ -2,6 +2,7 @@
   buildGoModule,
   fetchFromGitHub,
   lib,
+  stdenv,
   nix-update-script,
   testers,
   symfony-cli,
@@ -38,9 +39,10 @@ buildGoModule (finalAttrs: {
     ldflags+=("-X main.buildDate=$(cat SOURCE_DATE)")
   '';
 
-  buildInputs = [ makeBinaryWrapper ];
-
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    makeBinaryWrapper
+  ];
 
   postInstall = ''
     mkdir $out/libexec
@@ -48,7 +50,8 @@ buildGoModule (finalAttrs: {
 
     makeBinaryWrapper $out/libexec/symfony $out/bin/symfony \
       --prefix PATH : ${lib.makeBinPath [ nssTools ]}
-
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd symfony \
       --bash <($out/bin/symfony completion bash) \
       --fish <($out/bin/symfony completion fish) \
