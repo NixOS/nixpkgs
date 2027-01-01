@@ -12,6 +12,8 @@ buildGoModule (finalAttrs: {
   pname = "lazygit";
   version = "0.69.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "jesseduffield";
     repo = "lazygit";
@@ -52,7 +54,7 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "Simple terminal UI for git commands";
     homepage = "https://github.com/jesseduffield/lazygit";
-    changelog = "https://github.com/jesseduffield/lazygit/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/jesseduffield/lazygit/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       ddogfoodd
