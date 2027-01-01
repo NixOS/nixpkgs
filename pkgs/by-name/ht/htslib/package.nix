@@ -76,6 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://www.htslib.org/";
     changelog = "https://github.com/samtools/htslib/releases/tag/${finalAttrs.version}";
     platforms = lib.platforms.unix;
-    maintainers = [ lib.maintainers.mimame ];
+    maintainers = [ ];
   };
 })
