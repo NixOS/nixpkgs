@@ -37,6 +37,6 @@ stdenv.mkDerivation {
     # API removal: https://github.com/torvalds/linux/commit/77ab9d4d44cd235322d2f30b1c4026302c3ce8c6
     broken = kernel.kernelAtLeast "6.1";
     platforms = lib.platforms.linux;
-    maintainers = [ lib.maintainers.simonvandel ];
+    maintainers = [ ];
   };
 }
