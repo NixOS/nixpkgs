@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "edgepad";
-  version = "0.4.2";
+  version = "0.5.0";
 
   src = fetchFromGitHub {
     owner = "assembledev";
     repo = "edgepad";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yuwYSA036/H4U3W7uEeVBnep2JzmvJcp+B2d+cHBh4U=";
+    hash = "sha256-dboNBS7mrgXzc5Dvhfg3k0oPWzSnbQinQZBfrP1A31o=";
   };
 
-  cargoHash = "sha256-K365BIWI9I88vAF3+jQNfSVa2iK0+mAx4twimOCmk3E=";
+  cargoHash = "sha256-yMYpX9WEB3QgXhSre6W1Oi7IsIQPKtUp/z1D1Emep/s=";
 
   postInstall = ''
     install -Dm644 packaging/70-edgepad.rules "$out/lib/udev/rules.d/70-edgepad.rules"
