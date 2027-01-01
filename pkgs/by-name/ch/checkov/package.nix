@@ -7,14 +7,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "checkov";
-  version = "3.4.14";
+  version = "3.4.20";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bridgecrewio";
     repo = "checkov";
     tag = finalAttrs.version;
-    hash = "sha256-epOQaldx8l396GQkXPzuYY75aqxS8CrztS/hNMcMPEA=";
+    hash = "sha256-QySBV2R/q0HeYI1lPs9ArwyjFkl0QZvcJTEN0n5H2Zo=";
   };
 
   pythonRelaxDeps = [
