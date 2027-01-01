@@ -124,6 +124,8 @@ lib.makeScope newScope (self: {
 
   jollycv = self.callPackage ./cores/jollycv.nix { };
 
+  lowresnx = self.callPackage ./cores/lowresnx.nix { };
+
   lutro = self.callPackage ./cores/lutro.nix { };
 
   mame = self.callPackage ./cores/mame.nix { };
