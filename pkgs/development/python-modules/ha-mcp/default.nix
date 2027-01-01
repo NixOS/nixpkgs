@@ -12,6 +12,7 @@
   exceptiongroup,
   gitMinimal,
   griffelib,
+  home-assistant,
   httpx,
   httpx2,
   joserfc,
@@ -187,6 +188,14 @@ buildPythonPackage (finalAttrs: {
       "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
     ];
   };
+
+  passthru.tests.unit = home-assistant.python3Packages.ha-mcp.overridePythonAttrs (old: {
+    doCheck = true;
+    nativeCheckInputs = old.nativeCheckInputs ++ [
+      home-assistant.python3Packages.homeassistant
+      home-assistant.python3Packages.pytest-homeassistant
+    ];
+  });
 
   pythonImportsCheck = [ "ha_mcp" ];
 
