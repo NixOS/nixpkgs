@@ -7,7 +7,7 @@
 buildNpmPackage (finalAttrs: {
   pname = "freifunk-meshviewer";
 
-  version = "14.0.0";
+  version = "14.1.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -16,10 +16,10 @@ buildNpmPackage (finalAttrs: {
     owner = "freifunk";
     repo = "meshviewer";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-J1QvXF39H3oiJwmKYqQq/QoRq3ZUI9AlfaRkehmnxEU=";
+    sha256 = "sha256-X62kpe4swUkSMHGo+DcHpFu+2kkrXM0BQtVx/cI92DE=";
   };
 
-  npmDepsHash = "sha256-qlOWxAgcOMKhc4FcBdvtxmadMtaDwnjQgYRnnIwYM00=";
+  npmDepsHash = "sha256-tXs+YeJrpBwDEDtvQu8o/LMwyIWr+vbAeyiw4YIuotI=";
 
   installPhase = ''
     mkdir -p $out/share/freifunk-meshviewer/
