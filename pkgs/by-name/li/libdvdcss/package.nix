@@ -4,7 +4,8 @@
   fetchFromGitLab,
   meson,
   ninja,
-  testers,
+  pkgConfigCheckHook,
+  validatePkgConfig,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,12 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     meson
     ninja
+    validatePkgConfig
   ];
-
-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
   strictDeps = true;
   __structuredAttrs = true;
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ pkgConfigCheckHook ];
+  pkgConfigModules = [ "libdvdcss" ];
 
   meta = {
     description = "Library for decrypting DVDs";
@@ -41,6 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     maintainers = with lib.maintainers; [ iamanaws ];
     platforms = lib.platforms.unix;
-    pkgConfigModules = [ "libdvdcss" ];
+    inherit (finalAttrs) pkgConfigModules;
   };
 })
