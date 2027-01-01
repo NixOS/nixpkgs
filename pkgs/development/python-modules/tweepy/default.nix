@@ -4,7 +4,7 @@
   async-lru,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   oauthlib,
   pytestCheckHook,
   requests-oauthlib,
@@ -24,7 +24,9 @@ buildPythonPackage rec {
     hash = "sha256-Jr/62vXxBIiZGQeM5bbqnHDP9GCxrbJmCF2oiYglLbE=";
   };
 
-  build-system = [ flit-core ];
+  pythonRelaxDeps = [ "oauthlib" ];
+
+  build-system = [ flit-core_3 ];
 
   dependencies = [
     oauthlib
