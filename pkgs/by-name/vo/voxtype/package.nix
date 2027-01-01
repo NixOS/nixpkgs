@@ -59,7 +59,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "voxtype";
-  version = "1.1.1";
+  version = "2.0.0";
 
   __structuredAttrs = true;
 
@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "peteonrails";
     repo = "voxtype";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7Djbq7nUIqL3afCEYKnPWtRnx4jXBvhY4iA1m/4w8Ak=";
+    hash = "sha256-vcouq6Pn7h8YIc4PUkT3AI8Uj2WoRON2jiHPVuAgb50=";
   };
 
   # The lock file pins openvino-genai to a git fork whose openvino-sys crate
@@ -75,8 +75,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # copy. The fork only matters for the openvino-whisper feature, which is not
   # built here, so resolve it from crates.io instead.
   cargoPatches = [ ./openvino-genai-from-crates-io.patch ];
+  postPatch = ''
+    substituteInPlace Cargo.toml \
+      --replace-fail \
+        'openvino-genai = { git = "https://github.com/voxtype/openvino-rs", branch = "whisper-pipeline-with-properties" }' \
+        ""
+  '';
 
-  cargoHash = "sha256-/3EINM6XjftYdi8B2/WQ+62vhOC/wX4x156IjXLmNv8=";
+  cargoHash = "sha256-QWAW6EjcW8ZzVow+cVkDk/Lcw1VrcI7LMGhTYCuA+3Y=";
 
   buildFeatures =
     [ ]
