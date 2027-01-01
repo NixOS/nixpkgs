@@ -7,7 +7,7 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "sabnzbd_exporter";
-  version = "0.1.80";
+  version = "0.1.84";
 
   pyproject = false;
 
@@ -15,7 +15,7 @@ python3Packages.buildPythonApplication rec {
     owner = "msroest";
     repo = "sabnzbd_exporter";
     tag = version;
-    hash = "sha256-9oL9Zbzzbr0hZjOdkaH86Tho6gaR+/6uAMreLwYzB8o=";
+    hash = "sha256-ApqjQIyhXKjC49iKx7dCYOLO3/W0EsnjfLf9vvTLRVA=";
   };
 
   propagatedBuildInputs = with python3Packages; [
