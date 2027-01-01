@@ -4,20 +4,26 @@
   fetchPypi,
 }:
 
-python3Packages.buildPythonApplication rec {
-  version = "0.4.1";
-  format = "setuptools";
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "vimwiki-markdown";
+  version = "0.4.1";
+  pyproject = true;
 
   src = fetchPypi {
-    inherit version pname;
+    inherit (finalAttrs) version pname;
     hash = "sha256-hJl0OTE6kHucVGOxgOZBG0noYRfxma3yZSrUWEssLN4=";
   };
 
-  propagatedBuildInputs = with python3Packages; [
+  build-system = with python3Packages; [ setuptools ];
+
+  dependencies = with python3Packages; [
     markdown
     pygments
   ];
+
+  pythonImportsCheck = [ "vimwiki_markdown" ];
+
+  doCheck = false; # no tests
 
   meta = {
     description = "Vimwiki markdown plugin";
@@ -26,4 +32,4 @@ python3Packages.buildPythonApplication rec {
     maintainers = with lib.maintainers; [ seqizz ];
     mainProgram = "vimwiki_markdown";
   };
-}
+})
