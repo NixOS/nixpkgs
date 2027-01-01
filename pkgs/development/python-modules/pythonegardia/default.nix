@@ -17,6 +17,11 @@ buildPythonPackage rec {
     hash = "sha256-lQ/7tH74MllwFe2kF5OcYSb4rQd+yJU1W6ztG4Z6Y0U=";
   };
 
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail "version='1.0.51'," "version='${version}',"
+  '';
+
   propagatedBuildInputs = [ requests ];
 
   # Project has no tests, only two test file for manual interaction
