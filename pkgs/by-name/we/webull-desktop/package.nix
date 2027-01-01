@@ -20,6 +20,7 @@
   libpq,
   libthai,
   libxrandr,
+  nettle_3,
   nss,
   p11-kit,
   unixodbc,
@@ -58,6 +59,9 @@ stdenv.mkDerivation (finalAttrs: {
         ];
         hash = "sha256-5rFC8OhelUdZ034mo2J+IngTdZW+gOOoYMQ1PkM15aA=";
       };
+
+      # gnutls >=3.8.14 does not provide -lnettle which is required by curl 8.10.0
+      buildInputs = (previousAttrs.buildInputs or [ ]) ++ [ nettle_3 ];
 
       # Keep the "CURL_GNUTLS_3" symbol which is sought by libwbhttpsclient.so
       # "fix-wakeup-consumption.patch" that is applied to newer versions of curl
