@@ -3,6 +3,15 @@ diff --git a/build/toolchain/gcc_toolchain.gni b/build/toolchain/gcc_toolchain.g
 index b9b5b0d76..4004f306e 100644
 --- a/build/toolchain/gcc_toolchain.gni
 +++ b/build/toolchain/gcc_toolchain.gni
+@@ -409,8 +409,6 @@ template("single_gcc_toolchain") {
+         command = "cmd /s /c \"\"$python_path\" $tool_wrapper_path delete-file {{output}} && $command\""
+       } else {
+         command = "rm -f {{output}} && $command"
+-        inputs =
+-            [ get_path_info(rebase_path(ar, ".", root_out_dir), "abspath") ]
+       }
+ 
+       # Almost all targets build with //build/config/compiler:thin_archive which
 @@ -712,7 +712,6 @@ template("single_gcc_toolchain") {
              "$rustc_common_args {{rustdeps}} {{externs}} SOURCES {{sources}}"
          command = "$rustc_wrapper --depfile=$depfile --emit=dep-info=$depfile,link -o $libname -- -Clinker=\"${invoker.cxx}\" {{source}} LDFLAGS RUSTENV {{rustenv}}"
