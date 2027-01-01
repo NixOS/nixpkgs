@@ -13,15 +13,15 @@
   which,
 }:
 
-stdenvNoCC.mkDerivation rec {
+stdenvNoCC.mkDerivation {
   pname = "noto-fonts-color-emoji";
-  version = "2.051";
+  version = "2.051-unstable-2026-09-24";
 
   src = fetchFromGitHub {
     owner = "googlefonts";
     repo = "noto-emoji";
-    rev = "v${version}";
-    hash = "sha256-qngf8t5fLYAOtO2GMhbMv7I34RO/eYfNawW+Th/uaYQ=";
+    tag = "2026-09-24-unicode18_0";
+    hash = "sha256-Yxb2qLHTQl6ksk9DOvvvudAWlZ5pMfxOUeHGQoMnHHg=";
   };
 
   strictDeps = true;
