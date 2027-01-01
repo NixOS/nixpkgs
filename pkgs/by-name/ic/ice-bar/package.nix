@@ -35,7 +35,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cp -R Ice.app "$app"
 
     plutil -insert SUEnableAutomaticChecks -bool NO "$app/Contents/Info.plist"
-    rcodesign sign --shallow --code-signature-flags hard --code-signature-flags kill "$app"
+    rcodesign sign --shallow \
+      --code-signature-flags hard \
+      --code-signature-flags kill \
+      --code-signature-flags runtime \
+      "$app"
 
     runHook postInstall
   '';
