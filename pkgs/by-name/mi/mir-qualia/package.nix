@@ -16,7 +16,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   build-system = with python3Packages; [ setuptools ];
 
-  buildInputs = with python3Packages; [ pytest ];
+  pythonImportsCheck = [ "mir" ];
+
+  nativeCheckInputs = with python3Packages; [
+    pytest-cov-stub
+    pytestCheckHook
+  ];
 
   meta = {
     description = "Dynamically enable sections of config files";
