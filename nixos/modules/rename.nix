@@ -287,6 +287,9 @@ in
     (mkRemovedOptionModule [ "services" "hydron" ]
       "The `services.hydron` module has been removed as the project has been archived upstream since 2022 and is affected by a severe remote code execution vulnerability."
     )
+    (mkRemovedOptionModule [ "services" "hqplayerd" ]
+      "The `services.hqplayerd` module has been removed as the corresponding package was broken and removed from Nixpkgs."
+    )
     (mkRemovedOptionModule [
       "services"
       "ihatemoney"
