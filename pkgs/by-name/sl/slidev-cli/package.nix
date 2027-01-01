@@ -6,6 +6,7 @@
   pnpm_12,
   nodejs-slim,
   pnpmConfigHook,
+  versionCheckHook,
   nix-update-script,
 }:
 let
@@ -13,13 +14,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "slidev-cli";
-  version = "53.2.1";
+  version = "54.0.0";
 
   src = fetchFromGitHub {
     owner = "slidevjs";
     repo = "slidev";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iEw9zi1X2kWcIpwf0CkjAEhoQHGDuISYw+h6bEAqdw0=";
+    hash = "sha256-NdBDDtx/h1OLIyEFRM5NnCwHaUkNTLQ35rkmVXbvHN0=";
   };
 
   postPatch = ''
@@ -40,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-F3VTLmo0fQDWEcvaGdeRamuIUkHauGY/wW7RZ9OAkZE=";
+    hash = "sha256-wRYqO0yCUnwdtrAIIZAu4wxwie6CbbgC/3a4ERWAvEc=";
   };
 
   nativeBuildInputs = [
@@ -81,6 +82,11 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
 
   passthru.updateScript = nix-update-script { };
 
