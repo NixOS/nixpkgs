@@ -47,6 +47,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     maintainers = with lib.maintainers; [
       amadejkastelic
       jamesbrink
+      malix
     ];
     mainProgram = "mcp-nixos";
   };
