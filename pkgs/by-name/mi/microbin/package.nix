@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "microbin";
-  version = "2.1.4";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "szabodanika";
     repo = "microbin";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ipSMiUJgbZ0kijGs7Ok8bRTGdFzygIPEY6ZuJ/eRb9s=";
+    hash = "sha256-tfCSMDXncYtFrexC9nMkFV4/NOL3OoeAD5h8IzjeCAU=";
   };
 
-  cargoHash = "sha256-vvSQfXu67RNBXzfDIE2rcfUOcAfTACaVRvSBBITJ9gY=";
+  cargoHash = "sha256-0Lcl88KrxVJhwA5pfDIL3jkJcJJCvPK1jkM+bXHl/fg=";
 
   nativeBuildInputs = [ pkg-config ];
 
