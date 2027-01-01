@@ -61,7 +61,10 @@ python3Packages.buildPythonApplication rec {
     description = "CLI for Jinja2";
     homepage = "https://github.com/mattrobenolt/jinja2-cli";
     license = lib.licenses.bsd2;
-    maintainers = with lib.maintainers; [ jonasfranke ];
+    maintainers = with lib.maintainers; [
+      jonasfranke
+      mattrobenolt
+    ];
     mainProgram = "jinja2";
   };
 }
