@@ -2,6 +2,13 @@
   lib,
   stdenv,
   fetchurl,
+  coreutils,
+  diffutils,
+  findutils,
+  gawk,
+  gnugrep,
+  gnused,
+  inetutils,
   libcdio-paranoia,
   cddiscid,
   wget,
@@ -62,6 +69,13 @@ stdenv.mkDerivation (finalAttrs: {
           lib.makeBinPath [
             "$out"
             which
+            coreutils
+            diffutils
+            findutils
+            gawk
+            gnugrep
+            gnused
+            inetutils
             libcdio-paranoia
             cddiscid
             wget
