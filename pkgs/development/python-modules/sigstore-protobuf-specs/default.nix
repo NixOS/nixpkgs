@@ -1,6 +1,6 @@
 {
   lib,
-  flit-core,
+  flit-core_3,
   fetchPypi,
   buildPythonPackage,
   betterproto,
@@ -18,7 +18,7 @@ buildPythonPackage rec {
     hash = "sha256-oJYdfjYe38YdCp+ylVcG0T2p3rkoWCpZ2q40sIR3XJM=";
   };
 
-  nativeBuildInputs = [ flit-core ];
+  nativeBuildInputs = [ flit-core_3 ];
 
   propagatedBuildInputs = [
     betterproto
