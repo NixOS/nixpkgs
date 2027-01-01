@@ -6221,7 +6221,9 @@ self: super: with self; {
 
   fenics-dolfinx = callPackage ../development/python-modules/fenics-dolfinx { };
 
-  fenics-ffcx = callPackage ../development/python-modules/fenics-ffcx { };
+  fenics-ffcx = callPackage ../development/python-modules/fenics-ffcx {
+    inherit (pkgs) fenics-ffcx;
+  };
 
   fenics-ufl = callPackage ../development/python-modules/fenics-ufl { };
 

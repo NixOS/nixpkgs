@@ -1,7 +1,7 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fenics-ffcx,
   setuptools,
   numpy,
   cffi,
@@ -15,19 +15,8 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fenics-ffcx";
-  version = "0.11.0";
+  inherit (fenics-ffcx) version src;
   pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "fenics";
-    repo = "ffcx";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-pAnoCLf1ObJ2jDOdQ0cr3qu3z+rNeAVFPnvegp/KqeM=";
-  };
-
-  pythonRelaxDeps = [
-    "fenics-ufl"
-  ];
 
   build-system = [
     setuptools
