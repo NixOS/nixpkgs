@@ -21897,6 +21897,12 @@
     githubId = 70602908;
     github = "nikolaizombie1";
   };
+  nikoshell = {
+    name = "Nikos";
+    email = "nikoshell20@gmail.com";
+    github = "nikoshell";
+    githubId = 150354584;
+  };
   nikp123 = {
     name = "nikp123";
     email = "nikp123@e.email";
