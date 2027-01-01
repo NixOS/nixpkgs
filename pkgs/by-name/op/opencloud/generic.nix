@@ -1,6 +1,7 @@
 {
   version,
   production ? false,
+  patches ? [ ],
   hash,
   webVersion,
   webHash,
@@ -105,7 +106,7 @@ let
   idp-web = stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "opencloud-idp-web";
 
-    inherit src version;
+    inherit src version patches;
 
     pnpmRoot = "services/idp";
 
@@ -150,7 +151,7 @@ let
   });
 in
 buildGoModule (finalAttrs: {
-  inherit version src;
+  inherit version src patches;
   pname = "opencloud" + lib.optionalString production "-production";
 
   strictDeps = true;
