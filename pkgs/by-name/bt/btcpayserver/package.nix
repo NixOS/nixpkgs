@@ -8,13 +8,13 @@
 
 buildDotnetModule rec {
   pname = "btcpayserver";
-  version = "2.5.0";
+  version = "2.5.1";
 
   src = fetchFromGitHub {
     owner = "btcpayserver";
     repo = "btcpayserver";
     tag = "v${version}";
-    hash = "sha256-P9yAliCEhMzm4SXaE+Ob8ra8bs25sbOKolaEkneHgpk=";
+    hash = "sha256-0eARDp5idfZewDJf1MlZPSptF/p/XSxhAF8GhvQc1yo=";
   };
 
   projectFile = "BTCPayServer/BTCPayServer.csproj";
