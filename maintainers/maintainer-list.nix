@@ -11853,6 +11853,7 @@
   };
   herbetom = {
     email = "nixos@tomherbers.de";
+    matrix = "@tom:dragar.de";
     github = "herbetom";
     githubId = 15121114;
     name = "Tom Herbers";
