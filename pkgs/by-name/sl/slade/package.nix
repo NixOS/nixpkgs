@@ -31,13 +31,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "slade";
-  version = "3.3.2";
+  version = "3.3.3";
 
   src = fetchFromGitHub {
     owner = "sirjuddington";
     repo = "SLADE";
     tag = finalAttrs.version;
-    hash = "sha256-ZcMF4ISxYvQZyefDGw1/eB/ewoAy4Uq9M09yoApGpEc=";
+    hash = "sha256-z3Psq/S/e9GoCGmuXDDEUxBAu3R/FCuAb+zEZw75/FQ=";
   };
 
   patches = [ ./remove-fetchcontent.patch ];
