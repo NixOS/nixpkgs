@@ -91,6 +91,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     '';
     homepage = "http://mycli.net";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
   };
 })

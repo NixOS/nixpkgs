@@ -75,6 +75,6 @@ buildPythonPackage rec {
     description = "This library allows you to create a system tray icon";
     license = lib.licenses.lgpl3Plus;
     platforms = lib.platforms.all;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
   };
 }

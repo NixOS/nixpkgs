@@ -124,6 +124,6 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "dnsdist";
     homepage = "https://dnsdist.org";
     license = lib.licenses.gpl2Only;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
   };
 })

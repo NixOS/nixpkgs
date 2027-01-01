@@ -39,7 +39,6 @@ in
 
   base = runTest {
     name = "dnsdist-base";
-    meta.maintainers = with lib.maintainers; [ jojosch ];
 
     nodes.machine = baseConfig;
 

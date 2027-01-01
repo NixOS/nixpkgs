@@ -28,6 +28,6 @@ buildGoModule (finalAttrs: {
     mainProgram = "protoc-gen-twirp_php";
     homepage = "https://github.com/twirphp/twirp";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
   };
 })
