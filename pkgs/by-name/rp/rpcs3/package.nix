@@ -21,7 +21,7 @@
   python3,
   pugixml,
   protobuf_33,
-  llvm_22,
+  llvm,
   cubeb,
   opencv,
   enableDiscordRpc ? false,
@@ -136,7 +136,8 @@ stdenv.mkDerivation (finalAttrs: {
     pugixml
     sdl3
     protobuf_33
-    llvm_22
+    # Same version as Mesa's, mixing two versions crashes
+    llvm
     libsm
     opencv.cxxdev
     cubeb
