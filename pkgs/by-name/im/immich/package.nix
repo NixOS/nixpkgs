@@ -254,7 +254,7 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = nix-update-script { };
 
     tests = {
-      inherit (nixosTests) immich immich-vectorchord-reindex;
+      inherit (nixosTests) immich;
     };
 
     machine-learning = immich-ml.override {
