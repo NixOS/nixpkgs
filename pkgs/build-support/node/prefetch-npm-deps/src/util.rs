@@ -74,6 +74,15 @@ pub fn get_url(url: &Url) -> Result<Body, anyhow::Error> {
     Ok(res.into_body())
 }
 
+fn is_retryable(err: &anyhow::Error) -> bool {
+    err.downcast_ref::<isahc::Error>()
+        .or_else(|| {
+            // Body reads wrap the transport error in an io::Error.
+            err.downcast_ref::<io::Error>()?.get_ref()?.downcast_ref()
+        })
+        .is_some_and(|e| e.is_network() || e.is_timeout())
+}
+
 pub fn get_url_body_with_retry(url: &Url) -> Result<Vec<u8>, anyhow::Error> {
     retry(ExponentialBackoff::default(), || {
         get_url(url)
@@ -84,15 +93,12 @@ pub fn get_url_body_with_retry(url: &Url) -> Result<Vec<u8>, anyhow::Error> {
 
                 Ok(buf)
             })
-            .map_err(|err| match err.downcast_ref::<isahc::Error>() {
-                Some(isahc_err) => {
-                    if isahc_err.is_network() || isahc_err.is_timeout() {
-                        backoff::Error::transient(err)
-                    } else {
-                        backoff::Error::permanent(err)
-                    }
+            .map_err(|err| {
+                if is_retryable(&err) {
+                    backoff::Error::transient(err)
+                } else {
+                    backoff::Error::permanent(err)
                 }
-                None => backoff::Error::permanent(err),
             })
     })
     .map_err(|backoff_err| match backoff_err {
@@ -111,4 +117,14 @@ pub fn make_sri_hash(path: &Path) -> Result<String, NarError> {
     io::copy(&mut encoder, &mut hasher)?;
 
     Ok(format!("sha256-{}", BASE64.encode(&hasher.finalize())))
+}
+
+#[test]
+fn retry_body_errors_only_for_transient_isahc_failures() {
+    let network = isahc::Error::from(io::Error::from(io::ErrorKind::ConnectionReset));
+    let timeout = isahc::Error::from(io::Error::from(io::ErrorKind::TimedOut));
+
+    assert!(is_retryable(&io::Error::from(network).into()));
+    assert!(is_retryable(&io::Error::from(timeout).into()));
+    assert!(!is_retryable(&io::Error::other("unrelated").into()));
 }
