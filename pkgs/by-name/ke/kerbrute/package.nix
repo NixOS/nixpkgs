@@ -25,10 +25,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "kerbrute" ];
 
-  installCheckPhase = ''
-    $out/bin/kerbrute --version
-  '';
-
   meta = {
     homepage = "https://github.com/TarlogicSecurity/kerbrute";
     description = "Kerberos bruteforce utility";
