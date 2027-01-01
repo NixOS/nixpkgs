@@ -45,21 +45,21 @@ let
   sources = {
     x86_64-linux = {
       platform = "linux-x64";
-      hash = "sha256-+AeRJYS1Sz8HV8mybjBb0zjNPHHuKfNBReMkQa4LLN0=";
+      hash = "sha256-Ku1ZvFvoxQ32s7dQC6ebhz3M132AhgbofOVPGXHM5Eo=";
     };
     aarch64-linux = {
       platform = "linux-arm";
-      hash = "sha256-/B8nEBSfzh9Sw8amBBdVOdcSVLCIl20v+3CLhYktkrE=";
+      hash = "sha256-eKc2d2F0IJxHzAALUk4K32m/PrV3F4YwpYrc/BcL0xE=";
     };
     aarch64-darwin = {
       platform = "darwin-arm";
-      hash = "sha256-PSm+xxyy5/plhs4WUYf1HSE+DvYBE51P+mbLC6vwMko=";
+      hash = "sha256-GwtFKR9wz7gn5NJEfsiLRNScUqng4gr5UI6i7aMp52U=";
     };
   };
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "antigravity-hub";
-  version = "2.41.3";
+  version = "2.43.1";
 
   src =
     let
@@ -176,14 +176,14 @@ stdenv.mkDerivation (finalAttrs: {
   # wrapGAppsHook3 provides makeBinaryWrapper, which cannot expand the shell
   # variables in --add-flags, hence makeShellWrapper.
   postFixup = ''
-    makeShellWrapper $out/share/antigravity/antigravity $out/bin/antigravity \
+    makeShellWrapper $out/share/antigravity/antigravity-app $out/bin/antigravity \
       "''${gappsWrapperArgs[@]}" \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
   '';
 
   passthru = {
     # Download URLs embed a build ID next to the version, e.g. `2.12.2-6298742303883264`.
-    buildId = "4519145484713984";
+    buildId = "4643048328658944";
     updateScript = ./update.sh;
   };
 
