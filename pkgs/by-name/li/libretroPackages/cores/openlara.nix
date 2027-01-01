@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   fetchFromGitHub,
   libGL,
   libx11,
@@ -17,6 +16,11 @@ mkLibretroCore {
     hash = "sha256-rCzRNUhN3kvwfWO4tYcVsKXKeVYHyo68Jc7aXBy6yb8=";
   };
 
+  patches = [
+    # https://github.com/libretro/OpenLara/pull/48
+    ./openlara-fix-macos.patch
+  ];
+
   extraBuildInputs = [
     libGL
     libx11
@@ -32,7 +36,5 @@ mkLibretroCore {
       bsd2
       lgpl21Plus # minimp3
     ];
-    # The OpenGL headers of the engine conflict with those of glsym on macOS
-    broken = stdenv.hostPlatform.isDarwin;
   };
 }
