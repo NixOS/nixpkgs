@@ -5,7 +5,7 @@
 }:
 buildGo126Module (finalAttrs: {
   pname = "stuffbin";
-  version = "1.3.0";
+  version = "1.4.0";
 
   vendorHash = null;
 
@@ -13,7 +13,7 @@ buildGo126Module (finalAttrs: {
     owner = "knadh";
     repo = "stuffbin";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-dOlc/G2IiuMAN0LqiZtbpXLSYaOpe5cl1+cs3YhaAbg=";
+    sha256 = "sha256-ZxdvvzCaxlhBoC514/27dNk9Usb8va0mdDCO9CaX0nE=";
   };
 
   ldflags = [
