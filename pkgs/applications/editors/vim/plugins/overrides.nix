@@ -3202,6 +3202,15 @@ assertNoAdditions {
   };
 
   NotebookNavigator-nvim = super.NotebookNavigator-nvim.overrideAttrs (old: {
+    # `hint.border` was deprecated in nvimtools/hydra.nvim (packaged as
+    # `vimPlugins.hydra-nvim`) in favor of `hint.float_opts.border`, causing a
+    # deprecation warning on every startup when `activate_hydra_keys` is set.
+    # Upstream is inactive and has an open PR for this:
+    # https://github.com/GCBallesteros/NotebookNavigator.nvim/pull/63
+    postPatch = ''
+      substituteInPlace lua/notebook-navigator/init.lua \
+        --replace-fail 'hint = { border = "rounded" }' 'hint = { float_opts = { border = "rounded" } }'
+    '';
     meta = old.meta // {
       license = lib.licenses.mit;
     };
