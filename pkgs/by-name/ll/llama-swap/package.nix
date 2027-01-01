@@ -21,7 +21,7 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "llama-swap";
-  version = "280";
+  version = "288";
 
   outputs = [
     "out"
@@ -35,7 +35,7 @@ buildGo127Module (finalAttrs: {
     owner = "mostlygeek";
     repo = "llama-swap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6rN/iTjQvxPFrZxHGfgh82dJowmumlG+hASr/HCMrj0=";
+    hash = "sha256-vhYlomsSGxq4FZZfLeVxRciAVrOfFIGItSwn6PmG5TA=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -100,6 +100,9 @@ buildGo127Module (finalAttrs: {
     "docbot/gensource"
     # development tool run via `go generate ./docs`; not a user-facing binary
     "docs/gen"
+    # development tool run via `go run ./cmd/svg-generator` to regenerate the
+    # animated README tour; not a user-facing binary
+    "cmd/svg-generator"
   ]
   ++ lib.optionals finalAttrs.doCheck [
     # some tests expect to execute `simple-something`; if it can't be executed
