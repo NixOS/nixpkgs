@@ -29,6 +29,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "hipblas";
   version = "10.0";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   outputs = [
     "out"
   ]
@@ -60,21 +63,22 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    cmake
-    rocm-cmake
     clr
+    cmake
     gfortran
     pkg-config
+    python3
   ];
 
   propagatedBuildInputs = [ hipblas-common ];
 
   buildInputs = [
+    clr
     rocblas
     rocprim
     rocsparse
     rocsolver
-    python3
+    rocm-cmake
     openmp
   ]
   ++ lib.optionals buildTests [
@@ -86,31 +90,31 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   cmakeFlags = [
-    "-DCMAKE_CXX_COMPILER=${lib.getExe' clr "amdclang++"}"
+    (lib.cmakeFeature "CMAKE_CXX_COMPILER" (lib.getExe' clr "amdclang++"))
     # Manually define CMAKE_INSTALL_<DIR>
     # See: https://github.com/NixOS/nixpkgs/pull/197838
-    "-DCMAKE_INSTALL_BINDIR=bin"
-    "-DCMAKE_INSTALL_LIBDIR=lib"
-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-    "-DBUILD_WITH_SOLVER=ON"
-    "-DGPU_TARGETS=${rocblas.amdgpu_targets}"
+    (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
+    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
+    (lib.cmakeBool "BUILD_WITH_SOLVER" true)
+    (lib.cmakeFeature "GPU_TARGETS" rocblas.amdgpu_targets)
   ]
   ++ lib.optionals (buildTests || buildBenchmarks) [
-    "-DBLA_PREFER_PKGCONFIG=ON"
-    "-DBLA_PKGCONFIG_BLAS=openblas"
-    "-DBLA_PKGCONFIG_LAPACK=openblas"
+    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
+    (lib.cmakeFeature "BLA_PKGCONFIG_BLAS" "openblas")
+    (lib.cmakeFeature "BLA_PKGCONFIG_LAPACK" "openblas")
     # test cmake doesn't seem to propagate these flags
-    "-DCMAKE_C_FLAGS=-I${openblas.dev}/include"
-    "-DCMAKE_CXX_FLAGS=-I${openblas.dev}/include"
+    (lib.cmakeFeature "CMAKE_C_FLAGS" "-I${lib.getDev openblas}/include")
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-I${lib.getDev openblas}/include")
   ]
   ++ lib.optionals buildTests [
-    "-DBUILD_CLIENTS_TESTS=ON"
+    (lib.cmakeBool "BUILD_CLIENTS_TESTS" true)
   ]
   ++ lib.optionals buildBenchmarks [
-    "-DBUILD_CLIENTS_BENCHMARKS=ON"
+    (lib.cmakeBool "BUILD_CLIENTS_BENCHMARKS" true)
   ]
   ++ lib.optionals buildSamples [
-    "-DBUILD_CLIENTS_SAMPLES=ON"
+    (lib.cmakeBool "BUILD_CLIENTS_SAMPLES" true)
   ];
 
   postInstall =
