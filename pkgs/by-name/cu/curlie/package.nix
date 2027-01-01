@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "curlie";
-  version = "1.8.2";
+  version = "1.9.0";
 
   src = fetchFromGitHub {
     owner = "rs";
     repo = "curlie";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BlpIDik4hkU4c+KCyAmgUURIN362RDQID/qo6Ojp2Ek=";
+    hash = "sha256-758tkHgnmqlFJYOQFlUC4pdjuKnTsDsNQdsj4sD1VTk=";
   };
 
   vendorHash = "sha256-GBccl8V87u26dtrGpHR+rKqRBqX6lq1SBwfsPvj/+44=";
