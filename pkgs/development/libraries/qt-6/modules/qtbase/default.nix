@@ -11,7 +11,8 @@
   perl,
   pkg-config,
   copyPathToStore,
-  makeSetupHook,
+  replaceVars,
+  makeQtToolsHook,
   which,
   cmake,
   ninja,
@@ -93,6 +94,7 @@
 }:
 
 let
+  pname = "qtbase";
   isCrossBuild = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
   fix_qt_builtin_paths = copyPathToStore ../../hooks/fix-qt-builtin-paths.sh;
   fix_qt_module_paths = copyPathToStore ../../hooks/fix-qt-module-paths.sh;
@@ -100,7 +102,7 @@ let
   qtQmlPrefix = "lib/qt-6/qml";
 in
 stdenv.mkDerivation {
-  pname = "qtbase";
+  inherit pname;
 
   inherit src version;
 
@@ -337,13 +339,6 @@ stdenv.mkDerivation {
     # instead of "$out/${qtPluginPrefix}", breaking static plugin linking.
     qtPluginPrefix=${qtPluginPrefix} qtQmlPrefix=${qtQmlPrefix} \
       fixQtBuiltinPaths "$out" '*.pr?'
-
-    # @out@ would be automagically replaced inside makeSetupHook by the output of that derivation,
-    # but we need it to be the output of this derivation.
-    # Use a different placeholder and explicitly substitute this
-    # to keep compatibility with __structuredAttrs and avoid substituteAll.
-    substituteInPlace "''${!outputDev}/nix-support/setup-hook" \
-      --replace-fail "@qtbaseOut@" $out
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
     # FIXME: not sure why this isn't added automatically?
@@ -353,22 +348,29 @@ stdenv.mkDerivation {
 
   dontWrapQtApps = true;
 
-  setupHook =
-    let
-      hook = makeSetupHook {
-        name = "qtbase6-setup-hook";
-        substitutions = {
-          inherit
-            fix_qt_builtin_paths
-            fix_qt_module_paths
-            qtPluginPrefix
-            qtQmlPrefix
-            ;
-        };
-        meta.license = lib.licenses.mit;
-      } ../../hooks/qtbase-setup-hook.sh;
-    in
-    "${hook}/nix-support/setup-hook";
+  setupHooks = [
+    (replaceVars ../../hooks/qtbase-setup-hook.sh {
+      inherit
+        fix_qt_builtin_paths
+        fix_qt_module_paths
+        qtPluginPrefix
+        qtQmlPrefix
+        ;
+      # Left to the substituteAll that the fixupPhase runs on this file, which
+      # is what makes it this derivation's output rather than another's.
+      out = null;
+    })
+  ]
+  # Announces the one tool package qtbase installs that a cross build has not
+  # been able to find on its own.
+  ++ lib.optionals withWayland [
+    (makeQtToolsHook {
+      inherit pname;
+      cmakeFileNames = [
+        "Qt6WaylandScannerTools"
+      ];
+    })
+  ];
 
   passthru = {
     inherit qtPluginPrefix qtQmlPrefix;
