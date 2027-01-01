@@ -22,9 +22,12 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ptitSeb";
     repo = "box86";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-/xeyb4NK5ZzPevlAjjSnc6JAmsmqnx3slaMfPLL9dYI=";
   };
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   nativeBuildInputs = [
     cmake
@@ -86,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     homepage = "https://box86.org/";
     description = "Lets you run x86 Linux programs on non-x86 Linux systems";
-    changelog = "https://github.com/ptitSeb/box86/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/ptitSeb/box86/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       gador
