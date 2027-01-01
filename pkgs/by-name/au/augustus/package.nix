@@ -5,8 +5,9 @@
   cmake,
   darwin,
   dav1d,
-  libicns,
   imagemagick,
+  libicns,
+  nix-update-script,
   sdl3,
   sdl3-mixer,
 }:
@@ -14,6 +15,9 @@
 stdenv.mkDerivation (finalAttrs: {
   pname = "augustus";
   version = "5.0.0";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "Keriew";
@@ -53,15 +57,18 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Open source re-implementation of Caesar III. Fork of Julius incorporating gameplay changes";
-    mainProgram = "augustus";
     homepage = "https://github.com/Keriew/augustus";
+    changelog = "https://github.com/Keriew/augustus/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.agpl3Only;
-    platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [
       Thra11
       matteopacini
     ];
+    platforms = lib.platforms.unix;
+    mainProgram = "augustus";
   };
 })
