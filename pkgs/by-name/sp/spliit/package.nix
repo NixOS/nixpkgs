@@ -4,6 +4,7 @@
   fetchFromGitHub,
   makeWrapper,
   nix-update-script,
+  nixosTests,
   nodejs,
   npm-lockfile-fix,
   openssl,
@@ -95,6 +96,7 @@ buildNpmPackage (finalAttrs: {
   '';
 
   passthru = {
+    tests = { inherit (nixosTests) spliit; };
     updateScript = nix-update-script { };
   };
 
