@@ -1156,6 +1156,13 @@
     githubId = 58955;
     name = "Dmitry Vyal";
   };
+  akari202 = {
+    name = "Akari";
+    github = "Akari202";
+    githubId = 84194114;
+    email = "akari202@akada.dev";
+    keys = [ { fingerprint = "7682 D251 F2D7 499E 0F33  18C9 5CC5 B65B 33C5 5E24"; } ];
+  };
   akavel = {
     email = "czapkofan@gmail.com";
     github = "akavel";
@@ -17412,6 +17419,12 @@
     github = "litchipi";
     githubId = 61109829;
     name = "Litchi Pi";
+  };
+  liu-bits = {
+    email = "liu20150413@gmail.com";
+    github = "Liu-bits";
+    githubId = 305512939;
+    name = "Liu-bits";
   };
   livnev = {
     email = "lev@liv.nev.org.uk";

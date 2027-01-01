@@ -12,13 +12,13 @@
 buildHomeAssistantComponent (finalAttrs: {
   owner = "anker-charging";
   domain = "anker_solix_official";
-  version = "1.5.1";
+  version = "1.6.0";
 
   src = fetchFromGitHub {
     owner = "anker-charging";
     repo = "ha-anker-solix-official";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nhrf1BC3zOOQ91n5hwhQKX3dF08Aub28aAUIAsCZcR0=";
+    hash = "sha256-CqgjwWPPFbDFaUkgAd+q0d96lmsSGNbVg9EPkPY+OuY=";
   };
 
   dependencies = [
