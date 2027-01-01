@@ -17028,6 +17028,11 @@
     githubId = 58054077;
     name = "Leonard Pahlke";
   };
+  leonewt0n = {
+    github = "leonewt0n";
+    githubId = 1155115;
+    name = "Leo Newton";
+  };
   leonid = {
     email = "belyaev.l@northeastern.edu";
     github = "aeblyve";
