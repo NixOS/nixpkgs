@@ -97,6 +97,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
         "only_the_root_carries_its_licenses"
         "test_random_action_sequences_on_random_derivation_graphs_preserve_scheduler_invariants_and_finish_evaluation"
         "sums_rollup_rows_per_label_and_bucket_for_requested_metric_and_granularity_within_window"
+        # Tests can pass only with libgit2 behavior before 1.9.8. Remove in next release.
+        "a_symlink_copy_with_mode_lines_is_refused_and_without_mode_lines_yields_the_link_target_as_a_regular_file"
+        "a_symlink_edit_without_mode_lines_yields_only_the_literal_patch_text"
       ]
     })"
   ];
