@@ -6,7 +6,7 @@
   writers,
   python3Packages,
   cargo,
-  gitMinimal,
+  gitBootstrap,
   nix-prefetch-git,
   cacert,
 }:
@@ -15,7 +15,7 @@ let
   replaceWorkspaceValues = callPackage ./replace-workspace-values.nix { };
 
   nix-prefetch-git' = nix-prefetch-git.override {
-    git = gitMinimal;
+    git = gitBootstrap;
     # break loop of nix-prefetch-git -> git-lfs -> asciidoctor -> ruby (yjit) -> fetchCargoVendor -> nix-prefetch-git
     # Cargo does not currently handle git-lfs: https://github.com/rust-lang/cargo/issues/9692
     git-lfs = null;

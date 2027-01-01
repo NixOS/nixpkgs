@@ -1,0 +1,76 @@
+--- a/builtin/help.c
++++ b/builtin/help.c
+@@ -5,6 +5,7 @@
+ #define USE_THE_REPOSITORY_VARIABLE
+ 
+ #include "builtin.h"
++#include "abspath.h"
+ #include "config.h"
+ #include "environment.h"
+ #include "exec-cmd.h"
+@@ -538,6 +539,29 @@
+ 	die(_("no info viewer handled the request"));
+ }
+ 
++char *html_path_from_data_dirs(const char *page)
++{
++	const char *dirs = getenv("XDG_DATA_DIRS");
++	struct strbuf dir = STRBUF_INIT;
++	struct stat st;
++
++	while (dirs && *dirs) {
++		const char *end = strchrnul(dirs, ':');
++
++		if (end != dirs && is_absolute_path(dirs)) {
++			strbuf_reset(&dir);
++			strbuf_add(&dir, dirs, end - dirs);
++			strbuf_addstr(&dir, "/doc/git");
++			if (!stat(mkpath("%s/%s.html", dir.buf, page), &st) &&
++			    S_ISREG(st.st_mode))
++				return strbuf_detach(&dir, NULL);
++		}
++		dirs = *end ? end + 1 : end;
++	}
++	strbuf_release(&dir);
++	return NULL;
++}
++
+ static void get_html_page_path(struct strbuf *page_path, const char *page)
+ {
+ 	struct stat st;
+@@ -545,6 +569,8 @@
+ 	char *to_free = NULL;
+ 
+ 	if (!path)
++		path = to_free = html_path_from_data_dirs(page);
++	if (!path)
+ 		path = to_free = system_path(GIT_HTML_PATH);
+ 
+ 	/*
+--- a/builtin.h
++++ b/builtin.h
+@@ -197,6 +197,7 @@
+ int cmd_grep(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_hash_object(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_help(int argc, const char **argv, const char *prefix, struct repository *repo);
++char *html_path_from_data_dirs(const char *page);
+ int cmd_history(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_hook(int argc, const char **argv, const char *prefix, struct repository *repo);
+ int cmd_index_pack(int argc, const char **argv, const char *prefix, struct repository *repo);
+--- a/git.c
++++ b/git.c
+@@ -184,7 +184,13 @@
+ 				exit(0);
+ 			}
+ 		} else if (!strcmp(cmd, "--html-path")) {
+-			print_system_path(GIT_HTML_PATH);
++			char *path = html_path_from_data_dirs("git");
++
++			if (path)
++				puts(path);
++			else
++				print_system_path(GIT_HTML_PATH);
++			free(path);
+ 			trace2_cmd_name("_query_");
+ 			exit(0);
+ 		} else if (!strcmp(cmd, "--man-path")) {

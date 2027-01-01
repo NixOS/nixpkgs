@@ -1,5 +1,5 @@
 { git, stdenv, ... }@args:
-git.override (
+(git.override (
   {
     svnSupport = stdenv.buildPlatform == stdenv.hostPlatform;
     guiSupport = true;
@@ -8,4 +8,4 @@ git.override (
     withLibsecret = !stdenv.hostPlatform.isDarwin;
   }
   // removeAttrs args [ "git" ]
-)
+)).out

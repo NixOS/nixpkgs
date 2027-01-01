@@ -1,0 +1,33 @@
+--- a/exec-cmd.c
++++ b/exec-cmd.c
+@@ -309,6 +309,21 @@
+ 	setenv(EXEC_PATH_ENVIRONMENT, exec_path, 1);
+ }
+ 
++static char *exec_path_from_executable(void)
++{
++	struct strbuf buf = STRBUF_INIT;
++	struct stat st;
++
++	if (strbuf_realpath(&buf, "/proc/self/exe", 0) &&
++	    strbuf_strip_suffix(&buf, "/bin/git")) {
++		strbuf_addstr(&buf, "/libexec/git-core");
++		if (!stat(buf.buf, &st) && S_ISDIR(st.st_mode))
++			return strbuf_detach(&buf, NULL);
++	}
++	strbuf_release(&buf);
++	return NULL;
++}
++
+ /* Returns the highest-priority location to look for git programs. */
+ const char *git_exec_path(void)
+ {
+@@ -317,6 +332,8 @@
+ 		if (env && *env)
+ 			exec_path_value = xstrdup(env);
+ 		else
++			exec_path_value = exec_path_from_executable();
++		if (!exec_path_value)
+ 			exec_path_value = system_path(GIT_EXEC_PATH);
+ 	}
+ 	return exec_path_value;
