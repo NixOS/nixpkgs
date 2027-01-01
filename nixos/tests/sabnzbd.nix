@@ -1,7 +1,7 @@
-{ lib, ... }:
+{ pkgs, ... }:
 {
   name = "sabnzbd";
-  meta.maintainers = with lib.maintainers; [ jojosch ];
+  meta.maintainers = pkgs.sabnzbd.meta.maintainers;
 
   node.pkgsReadOnly = false;
   defaults.nixpkgs.config.allowUnfreePackages = [ "unrar" ];

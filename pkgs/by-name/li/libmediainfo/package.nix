@@ -14,11 +14,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libmediainfo";
-  version = "26.10";
+  version = "26.12";
 
   src = fetchurl {
     url = "https://mediaarea.net/download/source/libmediainfo/${finalAttrs.version}/libmediainfo_${finalAttrs.version}.tar.xz";
-    hash = "sha256-qAb9NlklSaA+gQSG9BWmhY1NjxQGa/vpezKkR81etZA=";
+    hash = "sha256-nSQMi1X6VYHquO90It+mDTgMVfJQPHk/tFO7ayqIQTo=";
   };
 
   nativeBuildInputs = [

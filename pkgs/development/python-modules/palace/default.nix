@@ -20,8 +20,12 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-kt0Wc3XRQrSug6k2gwH1WetUWWz8AmT+Nm+FTXwZFfw=";
   };
 
-  # Upstream is inactive since 2021 and only supports Cython 0.29
-  patches = [ ./cython-3.patch ];
+  patches = [
+    # Upstream is inactive since 2021 and only supports Cython 0.29
+    ./cython-3.patch
+    # Importing palace crashes when there is no playback or capture device
+    ./no-audio-devices.patch
+  ];
 
   # Nix uses Release CMake configuration instead of what is assumed by palace.
   postPatch = ''

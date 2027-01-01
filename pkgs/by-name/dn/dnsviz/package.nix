@@ -52,6 +52,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     '';
     homepage = "https://github.com/dnsviz/dnsviz";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
   };
 })

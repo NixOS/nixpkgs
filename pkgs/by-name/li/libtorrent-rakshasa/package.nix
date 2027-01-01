@@ -14,7 +14,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libtorrent-rakshasa";
-  version = "0.16.30";
+  version = "0.16.33";
 
   __structuredAttrs = true;
 
@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rakshasa";
     repo = "libtorrent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-K+4w7Q7JTWtgd2npyKSsmukRA47m7fGOpJLOY0l0T8Q=";
+    hash = "sha256-hWFm15FGKSnTDEDk2Ey+r/pPl3nMMZF/YudqPJlNIR8=";
   };
 
   strictDeps = true;

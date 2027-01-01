@@ -107,10 +107,7 @@ stdenv.mkDerivation rec {
     homepage = "https://sabnzbd.org";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [
-      booxter
-      jojosch
-    ];
+    maintainers = with lib.maintainers; [ booxter ];
     mainProgram = "sabnzbd";
   };
 }

@@ -132,7 +132,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [
       drafolin
       gepbird
-      jojosch
     ];
     platforms = [ "x86_64-linux" ];
   };
