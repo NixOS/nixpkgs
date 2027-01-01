@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Free open source music workstation built around the grid";
     homepage = "https://github.com/lolitemaultes/Gridline";
     license = lib.licenses.gpl3Only;
-    platforms = [ "x86_64-linux" ];
+    platforms = lib.platforms.linux;
     mainProgram = "gridline-app";
     maintainers = with lib.maintainers; [ aln730 ];
   };
