@@ -6,6 +6,7 @@
   nasm,
   openjdk,
   jna,
+  zlib,
   enableJava ? false, # whether to build the java wrapper
   enableJpeg7 ? false, # whether to build libjpeg with v7 compatibility
   enableJpeg8 ? false, # whether to build libjpeg with v8 compatibility
@@ -66,6 +67,8 @@ stdenv.mkDerivation (finalAttrs: {
     openjdk
   ];
 
+  buildInputs = [ zlib ];
+
   strictDeps = true;
 
   cmakeFlags = [
@@ -73,6 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_SHARED" enableShared)
     (lib.cmakeBool "WITH_JPEG7" enableJpeg7)
     (lib.cmakeBool "WITH_JPEG8" enableJpeg8)
+    (lib.cmakeBool "WITH_SYSTEM_ZLIB" true)
   ]
   ++ lib.optionals enableJava [
     (lib.cmakeFeature "WITH_JNA" "${jna}/share/java/jna.jar")
