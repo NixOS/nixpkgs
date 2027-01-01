@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hypseus-singe";
-  version = "3.0.2";
+  version = "3.0.3";
 
   src = fetchFromGitHub {
     owner = "DirtBagXon";
     repo = "hypseus-singe";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FSG7W/7E64+TpXMSeVtv5OdfcAiz1khH2wP5OyZNQVk=";
+    hash = "sha256-ryVTForkky2Ttr42rhB+R7OW1BsYO/3J8itvutM8KGg=";
   };
 
   patches = [ ./use-shared-mpeg2.patch ];
