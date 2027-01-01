@@ -216,6 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "PS3 emulator/debugger";
     homepage = "https://rpcs3.net/";
     maintainers = with lib.maintainers; [
+      iedame
       ilian
     ];
     license = [
