@@ -1,8 +1,9 @@
 {
   lib,
   buildPythonPackage,
+  fetchpatch,
   pythonAtLeast,
-  fastmcp,
+  fastmcp_3,
 
   # build-system
   hatchling,
@@ -12,18 +13,16 @@
   anthropic,
   authlib,
   azure-identity,
-  beartype,
   certifi,
   cyclopts,
   exceptiongroup,
   google-genai,
   griffelib,
-  httpx2,
+  httpx,
   joserfc,
   jsonref,
   jsonschema-path,
   mcp,
-  mcp-types,
   openai,
   openapi-pydantic,
   opentelemetry-api,
@@ -33,6 +32,7 @@
   pydantic,
   pydantic-monty,
   pydantic-settings,
+  pydocket,
   pyjwt,
   pyperclip,
   python-dotenv,
@@ -51,9 +51,20 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "fastmcp-slim";
-  inherit (fastmcp) version src;
+  inherit (fastmcp_3) version src;
   sourceRoot = "${finalAttrs.src.name}/fastmcp_slim";
   pyproject = true;
+
+  patches = [
+    # Fix python 3.14 compatibility (https://github.com/PrefectHQ/fastmcp/pull/4796)
+    # TODO: remove when updating to a release that includes this fix
+    (fetchpatch {
+      url = "https://github.com/PrefectHQ/fastmcp/commit/6be0ac8e15d35ff8f5121266855bc34c1158c9a1.patch";
+      includes = [ "fastmcp/tools/function_tool.py" ];
+      stripLen = 1;
+      hash = "sha256-zAWIPAH7q9pIOmqWIup5DIDpVk1hOEDxdqQt7QuU8oI=";
+    })
+  ];
 
   build-system = [
     hatchling
@@ -61,7 +72,6 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    mcp-types
     platformdirs
     pydantic
     pydantic-settings
@@ -91,21 +101,17 @@ buildPythonPackage (finalAttrs: {
     ++ finalAttrs.passthru.optional-dependencies.mcp
     ++ py-key-value-aio.optional-dependencies.filetree
     ++ py-key-value-aio.optional-dependencies.keyring
-    ++ py-key-value-aio.optional-dependencies.memory
-    ++ lib.optionals (pythonAtLeast "3.15") [ beartype ];
+    ++ py-key-value-aio.optional-dependencies.memory;
     code-mode = [ pydantic-monty ];
-    # not packaged
-    jev = [
-      # typesafe-sdk
-    ];
     gemini = [
       certifi
       google-genai
       jsonref
     ];
     mcp = [
+      certifi
       exceptiongroup
-      httpx2
+      httpx
       mcp
       opentelemetry-api
       starlette
@@ -135,14 +141,23 @@ buildPythonPackage (finalAttrs: {
     ++ finalAttrs.passthru.optional-dependencies.mcp
     ++ py-key-value-aio.optional-dependencies.filetree
     ++ py-key-value-aio.optional-dependencies.keyring
-    ++ py-key-value-aio.optional-dependencies.memory
-    ++ lib.optionals (pythonAtLeast "3.15") [ beartype ];
+    ++ py-key-value-aio.optional-dependencies.memory;
+    tasks = [
+      pydocket
+    ];
   };
+
+  # Without the `server` extra, this CLI only errors out. The working one is provided by `fastmcp_3`.
+  postInstall = ''
+    rm -r $out/bin
+  '';
 
   pythonImportsCheck = [ "fastmcp" ];
 
   nativeInstallCheckInputs = [
     anyio
+    griffelib
+    jsonref
     mcp
   ];
 
@@ -170,11 +185,12 @@ buildPythonPackage (finalAttrs: {
   '';
 
   # upstream tests are done in fastmcp package
-  doCheck = false;
+  doCheck = pythonAtLeast "3.14";
 
   meta = {
+    broken = lib.versionAtLeast mcp.version "2";
     description = "Dependency-slim FastMCP package";
-    changelog = "https://github.com/jlowin/fastmcp/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/PrefectHQ/fastmcp/releases/tag/${finalAttrs.src.tag}";
     homepage = "https://github.com/PrefectHQ/fastmcp/tree/main/fastmcp_slim";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ GaetanLepage ];

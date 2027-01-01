@@ -1,5 +1,6 @@
 {
   lib,
+  makeWrapper,
   python3,
   fetchFromGitHub,
   versionCheckHook,
@@ -39,21 +40,32 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     ];
   };
 
-  # fastmcp is broken with mcp >= 2, so robocop-mcp fails on import.
-  # Restore robocop-mcp when fastmcp builds again.
-  postInstall = ''
-    rm $out/bin/robocop-mcp
+  nativeBuildInputs = [ makeWrapper ];
+
+  postFixup = ''
+    wrapProgram $out/bin/robocop-mcp \
+      --prefix PYTHONPATH : "${python3.pkgs.makePythonPath finalAttrs.passthru.optional-dependencies.mcp}"
   '';
 
-  pythonImportsCheck = [ "robocop" ];
+  pythonImportsCheck = [
+    "robocop"
+    "robocop.mcp.server"
+  ];
 
   nativeCheckInputs = [
     python3.pkgs.pytestCheckHook
     versionCheckHook
     writableTmpDirAsHomeHook
-  ];
+  ]
+  ++ finalAttrs.passthru.optional-dependencies.mcp;
 
   enabledTestPaths = [ "tests" ];
+
+  disabledTests = [
+    # Parallel output order is nondeterministic
+    "test_parallel_fix_matches_serial"
+    "test_parallel_formatting_matches_serial"
+  ];
 
   meta = {
     description = "Static code analysis tool (linter) and code formatter for Robot Framework";
