@@ -34,11 +34,6 @@ in
       "--extra-version=Jellyfin"
     ];
 
-    patches = old.patches ++ [
-      # revert vulkan-headers change we already apply to all ffmpegs
-      ./revert-duplicate-change.patch
-    ];
-
     postPatch = ''
       for file in $(cat debian/patches/series); do
         echo "applying Jellyfin patch $file"
