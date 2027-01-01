@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "seqtk";
-  version = "1.5";
+  version = "1.7";
 
   src = fetchFromGitHub {
     owner = "lh3";
     repo = "seqtk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IQYBs3hUlV9fr8F2SL//houKKEq0nFViq9ulOppRMcM=";
+    hash = "sha256-KVtX/1S4b3g3GVplSuhnMv4L1WjEccZEKOGJSnl29wA=";
   };
 
   buildInputs = [
