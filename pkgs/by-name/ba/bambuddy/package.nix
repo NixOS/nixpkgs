@@ -56,13 +56,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "bambuddy";
-  version = "1.4.0";
+  version = "1.4.1";
 
   src = fetchFromGitHub {
     owner = "maziggy";
     repo = "bambuddy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sk46AlvpnQDAR7QAMXeERr5T16JIXblSPK4DsNRHPUs=";
+    hash = "sha256-TKWUUCWB9xyLIS4j0Ky0AeyyO8POScMmX+dIA9YM0x0=";
   };
 
   strictDeps = true;
@@ -75,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) version src;
 
     sourceRoot = "${finalAttrs.src.name}/frontend";
-    npmDepsHash = "sha256-+axLBxcAx1mNzk6yN60SFyGEJR+VdFyXI7qWLRImojw=";
+    npmDepsHash = "sha256-+8Vtk8erOPzmKPqyyC5zjx1HS4O6drvZsjwZ5OK+qIU=";
 
     preBuild = "chmod -R u+w ../static";
 
