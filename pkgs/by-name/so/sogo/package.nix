@@ -25,14 +25,14 @@
 
 clangStdenv.mkDerivation rec {
   pname = "sogo";
-  version = "5.12.14";
+  version = "5.12.15";
 
   # always update the sope package as well, when updating sogo
   src = fetchFromGitHub {
     owner = "Alinto";
     repo = "sogo";
     rev = "SOGo-${version}";
-    hash = "sha256-ArYaQRkFqUwDqyfrLXHYuk/Xakti4sKFcC7DSawNxBc=";
+    hash = "sha256-RTzZJRPN8G8pJj0VSjXX038efw6iazXt2XzPemi9L3c=";
   };
 
   nativeBuildInputs = [
