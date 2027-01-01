@@ -48,7 +48,6 @@ lib.extendMkDerivation {
       patches ? [ ],
       sourceRoot ? null,
       cargoRoot ? null,
-      logLevel ? "",
       buildInputs ? [ ],
       nativeBuildInputs ? [ ],
       cargoUpdateHook ? "",
@@ -77,6 +76,9 @@ lib.extendMkDerivation {
       ...
     }@args:
 
+    assert
+      !(args ? logLevel)
+      || throw "buildRustPackage: `logLevel` has been removed, set `env.RUST_LOG` instead";
     {
       env =
         let
@@ -84,7 +86,6 @@ lib.extendMkDerivation {
         in
         {
           PKG_CONFIG_ALLOW_CROSS = if stdenv.buildPlatform != stdenv.hostPlatform then 1 else 0;
-          ${if logLevel != "" then "RUST_LOG" else null} = logLevel;
           # Prevent shadowing *_RUSTFLAGS environment variables
           ${if args ? RUSTFLAGS || isDarwinDebug then "RUSTFLAGS" else null} =
             lib.optionalString isDarwinDebug "-C split-debuginfo=packed "
