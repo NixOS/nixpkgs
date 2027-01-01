@@ -10,14 +10,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "podman-tui";
-  version = "2.0.0";
+  version = "2.1.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "containers";
     repo = "podman-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-01W3iG7WOKNKVMEjP4o53TiDOVqge91IrUWCx0hEUsQ=";
+    hash = "sha256-QAPLVNuD/NGYNdYizBz/1+geDoKvFh+AXMAhnEL7df4=";
   };
 
   vendorHash = null;
