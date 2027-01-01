@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "muparser";
-  version = "2.3.5";
+  version = "2.4.0";
 
   src = fetchFromGitHub {
     owner = "beltoforion";
     repo = "muparser";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-CE3xgJr2RNsNMrj8Cf6xd/pD9M1OlHEclTW6xZV5X30=";
+    hash = "sha256-qOrhWJf9WyM5OxoqTSQDQIz8SpT02t1Q6vVxstHPsJ8=";
   };
 
   postPatch = ''
