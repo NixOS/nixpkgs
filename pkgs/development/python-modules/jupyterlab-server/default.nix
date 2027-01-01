@@ -30,20 +30,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "jupyterlab-server";
-  version = "2.28.0";
+  version = "2.29.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jupyterlab";
     repo = "jupyterlab_server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/h25HBKt6maaxuZRK+VMVA0AqTZhQkDnGVDgBisQcCw=";
+    hash = "sha256-YKNvS7WuN4oWSVJd/vRJ3p8++6eqfU81YjqrTSmLBuw=";
   };
-
-  patches = [
-    # oopenapi-core changed their API, which breaks jupyterlab-server
-    ./fix-openapi-core-compat.patch
-  ];
 
   build-system = [
     hatchling
@@ -81,12 +76,6 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # require optional language pack packages for tests
     "tests/test_translation_api.py"
-  ];
-
-  disabledTests = [
-    # Constructs an HTTPServerRequest without start_line, which emits a
-    # DeprecationWarning since tornado 6.6; the test suite turns warnings into errors
-    "test_themes_handler"
   ];
 
   __darwinAllowLocalNetworking = true;
