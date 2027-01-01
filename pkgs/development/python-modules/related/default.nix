@@ -7,6 +7,7 @@
   python-dateutil,
   pyyaml,
   setuptools,
+  six,
 }:
 
 buildPythonPackage rec {
@@ -49,6 +50,7 @@ buildPythonPackage rec {
     attrs
     python-dateutil
     pyyaml
+    six
   ];
 
   nativeCheckInputs = [ pytestCheckHook ];
