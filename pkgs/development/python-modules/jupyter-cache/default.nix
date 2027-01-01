@@ -38,6 +38,7 @@ buildPythonPackage rec {
   ];
 
   pythonImportsCheck = [ "jupyter_cache" ];
+  pythonRelaxBuildSystem = [ "flit-core" ];
 
   meta = {
     description = "Defined interface for working with a cache of jupyter notebooks";
