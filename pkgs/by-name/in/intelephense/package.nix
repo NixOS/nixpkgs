@@ -2,6 +2,7 @@
   lib,
   buildNpmPackage,
   fetchurl,
+  nix-update-script,
 }:
 let
   version = "1.18.5";
@@ -22,6 +23,10 @@ buildNpmPackage {
   npmDepsHash = "sha256-HIDovjG0VrHH5Lx3ED0h/ZDFfjyYq599gyTuYtFwb0Y=";
 
   dontNpmBuild = true;
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--generate-lockfile" ];
+  };
 
   meta = {
     description = "Professional PHP tooling for any Language Server Protocol capable editor";

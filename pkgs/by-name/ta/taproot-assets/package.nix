@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "taproot-assets";
-  version = "0.8.9";
+  version = "0.9.2";
 
   src = fetchFromGitHub {
     owner = "lightninglabs";
     repo = "taproot-assets";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-QvB8Rgtw65LpqXPemATaBWFVG7SVSKohLWFCwa3kOss=";
+    hash = "sha256-ZOsgjZV0l+0fPFef7PEUDQUICyKd4PePdiDwfgTxep8=";
   };
 
-  vendorHash = "sha256-9J17oPH0K1tmhYVDE3dUBje0A5/lz9vDwawW8WrLQK8=";
+  vendorHash = "sha256-TEnaL0yo3lgZcylr95E4HGoUjpK2mNh64B4OaAjDMG0=";
 
   subPackages = [
     "cmd/tapcli"

@@ -6,6 +6,8 @@
 lib.makeScope newScope (self: {
   mkLibretroCore = self.callPackage ./mkLibretroCore.nix { };
 
+  amiberry = self.callPackage ./cores/amiberry.nix { };
+
   applewin = self.callPackage ./cores/applewin.nix { };
 
   atari800 = self.callPackage ./cores/atari800.nix { };
@@ -59,6 +61,8 @@ lib.makeScope newScope (self: {
   cemu = self.callPackage ./cores/cemu.nix { };
 
   citra = self.callPackage ./cores/citra.nix { };
+
+  craft = self.callPackage ./cores/craft.nix { };
 
   desmume = self.callPackage ./cores/desmume.nix { };
 
@@ -124,6 +128,8 @@ lib.makeScope newScope (self: {
 
   jollycv = self.callPackage ./cores/jollycv.nix { };
 
+  lowresnx = self.callPackage ./cores/lowresnx.nix { };
+
   lutro = self.callPackage ./cores/lutro.nix { };
 
   mame = self.callPackage ./cores/mame.nix { };
@@ -155,6 +161,8 @@ lib.makeScope newScope (self: {
   meteor = self.callPackage ./cores/meteor.nix { };
 
   mgba = self.callPackage ./cores/mgba.nix { };
+
+  mojozork = self.callPackage ./cores/mojozork.nix { };
 
   mrboom = self.callPackage ./cores/mrboom.nix { };
 
@@ -254,6 +262,8 @@ lib.makeScope newScope (self: {
   tic80 = self.callPackage ./cores/tic80.nix { };
 
   twenty-fortyeight = self.callPackage ./cores/twenty-fortyeight.nix { };
+
+  uzdoom = self.callPackage ./cores/uzdoom.nix { };
 
   uzem = self.callPackage ./cores/uzem.nix { };
 

@@ -21,7 +21,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gophie";
-  version = "2.3.3";
+  version = "2.5.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "jankammerath";
     repo = "gophie";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h5L57lYWPIbY/Kwk//JBqZunMvU2ZsTopQhDB7Fytx0=";
+    hash = "sha256-vnv1vu09zHIJYSK1Tcs33fp14+KysLqDJsZOjg/4oew=";
   };
 
   cargoHash = "sha256-bGHXGjFWiGOYV/9VyTEv4bYgukW7VRIuKEZTTR6+PqY=";

@@ -42,13 +42,13 @@ let
     socksio
   ];
 
-  version = "1.8.0";
+  version = "1.9.1";
 
   src = fetchFromGitHub {
     owner = "calibrain";
     repo = "shelfmark";
     tag = "v${version}";
-    hash = "sha256-4rgWaW1XKYvFw/UGEZEmFHUbr4Pcin/G2i4hdCLBplU=";
+    hash = "sha256-igIsOlDLcJ5jlfgDFIYYGjg2z7xMJ0erxW9T3P+W1/M=";
   };
 
   frontend = buildNpmPackage (finalAttrs: {
@@ -57,7 +57,7 @@ let
 
     sourceRoot = "${finalAttrs.src.name}/src/frontend";
 
-    npmDepsHash = "sha256-ngaPaEANDi9gRKkadGkgwWkAhJMN537RD5XhXQkRl48=";
+    npmDepsHash = "sha256-fnb/mIhhlS5ZGMQC9etE6jiNEOSIIy5RPXiroLR+4dw=";
 
     installPhase = ''
       runHook preInstall
@@ -111,15 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
       inherit (nixosTests) shelfmark;
     };
 
-    updateScript = _experimental-update-script-combinators.sequence [
-      (nix-update-script { })
-      (nix-update-script {
-        extraArgs = [
-          "--subpackage=frontend"
-          "--version=skip"
-        ];
-      })
-    ];
+    updateScript = nix-update-script { extraArgs = [ "--subpackage=frontend" ]; };
   };
 
   meta = {

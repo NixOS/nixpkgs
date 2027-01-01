@@ -17,16 +17,16 @@
 }:
 
 let
-  version = "0.321.1";
+  version = "0.322.0";
 
   src = fetchFromGitHub {
     owner = "evcc-io";
     repo = "evcc";
     tag = version;
-    hash = "sha256-Pgb6x+j3yMR2MUtem30yhjtt3lXObMqcyrFpt0ezj7U=";
+    hash = "sha256-bfTfHSZ5moQ1X9qqyJsxNg7tRAFBin+VcmBSdt/EKVk=";
   };
 
-  vendorHash = "sha256-GvL+13/0TotffEDi+iD5o8An9VzKeNvjpcdLLlhaxTE=";
+  vendorHash = "sha256-zIMl0UX14xKqDSEPeLa1cdeErk3Yvofc3ftVEOCQaoE=";
 
   commonMeta = {
     license = lib.licenses.mit;
@@ -40,7 +40,7 @@ buildGo127Module rec {
 
   npmDeps = fetchNpmDeps {
     inherit src;
-    hash = "sha256-KyvXfTpaM3627ALhT0tHKuSR/pirXNK7HMB2zx3N9Xs=";
+    hash = "sha256-Yc5vO0aP/SEZCuqD48n+SlsAbjIoo7aArFwOkWx56rE=";
   };
 
   nativeBuildInputs = [

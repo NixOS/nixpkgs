@@ -8,14 +8,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "bbrew";
-  version = "2.3.2";
+  version = "2.4.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Valkyrie00";
     repo = "bold-brew";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-auHOKirhRtrYCaKqWeOgRVI+zzVIEGhkkuO290Zh3SA=";
+    hash = "sha256-8TX4WaVBVGxovH+xLg1LrIbSiIzWIc0UwSnJp3KpD34=";
   };
 
   vendorHash = "sha256-5gFyfyerRKfq0uGkyIJ1W4XLhyRR5qPyhc/f2Y2skrI=";

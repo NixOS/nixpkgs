@@ -66,7 +66,7 @@ rec {
 
     Example:
      getDataFolder luaPackages.stdlib
-     => stdlib-41.2.2-1-rocks/stdlib/41.2.2-1/doc
+     => stdlib-42-1-rocks/stdlib/42-1/doc
   */
   getDataFolder = drv: "${drv.pname}-${drv.version}-rocks/${drv.pname}/${drv.version}";
 

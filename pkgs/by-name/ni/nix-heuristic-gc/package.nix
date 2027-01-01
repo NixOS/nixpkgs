@@ -7,14 +7,15 @@
   pkg-config,
   python3Packages,
 }:
-python3Packages.buildPythonPackage rec {
+python3Packages.buildPythonPackage (finalAttrs: {
   pname = "nix-heuristic-gc";
   version = "0.7.5";
-  format = "setuptools";
+  pyproject = true;
+
   src = fetchFromGitHub {
     owner = "risicle";
     repo = "nix-heuristic-gc";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-4w3qQIc/sJYAInwisyYVUERJ5o84qPeGQS1XRG6XYhk=";
   };
 
@@ -26,15 +27,19 @@ python3Packages.buildPythonPackage rec {
     nixVersions.nixComponents_2_35.nix-store
     nixVersions.nixComponents_2_35.nix-main
     python3Packages.pybind11
-    python3Packages.setuptools
   ];
+
   nativeBuildInputs = [
     pkg-config
   ];
-  propagatedBuildInputs = [
+
+  build-system = [ python3Packages.setuptools ];
+
+  dependencies = [
     python3Packages.humanfriendly
     python3Packages.rustworkx
   ];
+
   checkInputs = [ python3Packages.pytestCheckHook ];
 
   preCheck = "mv nix_heuristic_gc .nix_heuristic_gc";
@@ -53,4 +58,4 @@ python3Packages.buildPythonPackage rec {
       me-and
     ];
   };
-}
+})
