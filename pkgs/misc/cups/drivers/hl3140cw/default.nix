@@ -25,7 +25,7 @@ let
     hash = "sha256-NAPXVZyqeI5vpg0MkWrq0mh6Za/eOTUxziartVcu6PI=";
   };
   lprdeb = fetchurl {
-    url = "https://support.brother.com/g/b/files/dlf/dlf007068/hl3140cwlpr-1.1.2-1.i386.deb";
+    url = "https://download.brother.com/welcome/dlf007068/hl3140cwlpr-1.1.2-1.i386.deb";
     hash = "sha256-YB85K1LtcID3G3gBgYI7uPar/QWRFGtFK6HyPiH5+GU=";
   };
 in
