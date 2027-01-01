@@ -13,13 +13,13 @@
 
 buildPythonPackage rec {
   pname = "google-cloud-compute";
-  version = "1.57.0";
+  version = "1.59.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "google_cloud_compute";
     inherit version;
-    hash = "sha256-dy0UV2Us9YJFg9eZapuIX9X1cmOUxVSQypnC63ig4Jw=";
+    hash = "sha256-wQQGDQntQuQ9fmqJMU1DPi16yGMoAyQze3NiGB6VmnU=";
   };
 
   build-system = [ setuptools ];
