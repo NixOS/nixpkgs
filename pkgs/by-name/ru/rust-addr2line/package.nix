@@ -26,6 +26,9 @@ rustPlatform.buildRustPackage rec {
 
   cargoHash = "sha256-aC69kyyMNwifIsjRPCgKxqguKtU7zSN8Mn9tChXykNo=";
 
+  # Tests read the debug info of the test binary.
+  env.CARGO_PROFILE_RELEASE_DEBUG = "true";
+
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 
