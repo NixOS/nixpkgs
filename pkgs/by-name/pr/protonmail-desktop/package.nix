@@ -10,9 +10,9 @@
 }:
 let
   mainProgram = "proton-mail";
-  version = "1.16.1";
-  linuxHash = "sha256-rM7M2dOMJoTwRXsIKJpKTbXO+GiODQw3G6d+YxI5wZ4=";
-  darwinHash = "sha256-nmkm1txsbKpUBPtLTpjZShK6MrIgGzPpOO9G+LtAvuk=";
+  version = "1.17.0";
+  linuxHash = "sha256-C2bo4l62bLzl1+iILG7rgpZ2BoGV3285Jd9eTOFSpgc=";
+  darwinHash = "sha256-QtL1Yf6J5aAoCtjCgBnXGPrErIWxk+mfloGrAug4d9o=";
 in
 stdenv.mkDerivation {
   pname = "protonmail-desktop";
@@ -48,7 +48,7 @@ stdenv.mkDerivation {
   preInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     asar extract usr/lib/proton-mail/resources/app.asar tmp
     rm usr/lib/proton-mail/resources/app.asar
-    substituteInPlace tmp/.webpack/main/index.js \
+    substituteInPlace tmp/.webpack/main/index.cjs \
       --replace-fail "process.resourcesPath" "'$out/share/proton-mail'"
     asar pack tmp/ usr/lib/proton-mail/resources/app.asar
     rm -fr tmp
