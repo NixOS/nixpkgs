@@ -73,11 +73,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "deepseek-harness-desktop";
-  version = "0.4.0-rc.1";
+  version = "0.4.0-rc.2";
 
   src = fetchurl {
     url = "https://download.deepseek.com/dsh-desk/bin/linux-x64/stable/deepseek-harness-${finalAttrs.version}-linux-x86_64.AppImage";
-    hash = "sha256-5BQ6lXbTMbATuGtxtWakrHP4+utwXkJebxBZOIIjJPY=";
+    hash = "sha256-Er1cYKOTscvg/KoqOc4Y5KwKgs4FJLM3SPtmLuBki0s=";
   };
 
   appimageContents = appimageTools.extract {
