@@ -132,7 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
       owner = "86Box";
       repo = "roms";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-AjFxyxW6Op4w637k5AXPtibqablVoPK03Axh2h2JWdI=";
+      hash = "sha256-yXo7Rjpzgdfe8p9yyw97YhDW+wkhjL3yPk0fUy8Vx6I=";
     };
     updateScript = ./update.sh;
   };
