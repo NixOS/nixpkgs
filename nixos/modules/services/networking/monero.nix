@@ -289,25 +289,6 @@ in
         '';
       };
 
-      randomxFullMem =
-        lib.mkEnableOption (
-          lib.mdEscape ''
-            the full `RandomX` dataset
-          ''
-        )
-        // {
-          description = ''
-            Allocate the ~2 GB `RandomX` dataset on top of the 256 MB cache, so that
-            verifying proof-of-work takes the fast path. This changes verification
-            only - mining allocates the dataset either way - which makes it worth
-            having on a node that is catching up or that serves other peers, at the
-            cost of keeping that dataset in memory for as long as it runs.
-
-            Without it monerod logs once: "RandomX dataset is not enabled by default.
-            Use MONERO_RANDOMX_FULL_MEM environment variable to enable it."
-          '';
-        };
-
     };
 
   };
@@ -329,8 +310,6 @@ in
     systemd.services.monero = {
       description = "monero daemon";
       after = [ "network.target" ];
-      wants = [ "network.target" ];
-      requires = [ "monero.socket" ];
       wantedBy = [ "multi-user.target" ];
 
       preStart = ''
@@ -354,7 +333,7 @@ in
         # systemd hands the pipe over as standard input. Reading a descriptor it was
         # given needs no socket of its own, so this does not widen
         # `RestrictAddressFamilies=`.
-        StandardInput = "socket";
+        StandardInput = "null";
         StandardOutput = "journal";
         StandardError = "journal";
         Sockets = [ "monero.socket" ];
@@ -428,25 +407,6 @@ in
         # writable first and executable afterwards; with that option the daemon fails
         # at startup. The two settings above still keep it from executing any file on
         # disk, and they need no executable mapping of their own.
-      };
-    };
-
-    systemd.sockets.monero = {
-      description = "Monero daemon command pipe";
-
-      socketConfig = {
-        SocketUser = config.systemd.services.monero.serviceConfig.User;
-        SocketGroup = config.systemd.services.monero.serviceConfig.Group;
-        ListenFIFO = "/run/monero/monero.sock";
-        RemoveOnStop = true;
-        DirectoryMode = "0750";
-        SocketMode = "0660";
-        # Workaround to: https://github.com/systemd/systemd/issues/4125
-        User = config.systemd.services.monero.serviceConfig.User;
-        Group = config.systemd.services.monero.serviceConfig.Group;
-        ExecStartPre = "/run/current-system/sw/bin/true";
-        RuntimeDirectory = "monero";
-        RuntimeDirectoryMode = "0750";
       };
     };
 
