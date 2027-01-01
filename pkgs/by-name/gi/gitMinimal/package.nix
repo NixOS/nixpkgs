@@ -13,7 +13,7 @@ git.override (
     pythonSupport = false;
     perlSupport = false;
     withpcre2 = false;
-    cargo = buildPackages.cargo.override { auditable = false; }; # Break `cargo-auditable` -> `fetch-cargo-vendor` -> `nix-prefetch-git` -> `gitMinimal` cycle`
+    cargo = buildPackages.cargo.override { auditable = false; gitMinimal = null; }; # Break various Cargo->Git chains
     curl = if stdenv.hostPlatform.isFreeBSD then curlMinimal else curl; # Needed for FreeBSD bootstrap
   }
   // removeAttrs args [

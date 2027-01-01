@@ -16,6 +16,7 @@
   makeWrapper,
   rustPlatform,
   rustc,
+  gitMinimal,
   auditable ? !cargo-auditable.meta.broken,
   cargo-auditable,
 }:
@@ -70,7 +71,7 @@ rustPlatform.buildRustPackage.override
     };
 
     postInstall = ''
-      wrapProgram "$out/bin/cargo" --suffix PATH : "${rustc}/bin"
+      wrapProgram "$out/bin/cargo" --suffix PATH : ${lib.escapeShellArg (lib.makeBinPath [ rustc gitMinimal ])}
 
       installManPage src/tools/cargo/src/etc/man/*
 
