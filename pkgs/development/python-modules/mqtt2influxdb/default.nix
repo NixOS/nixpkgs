@@ -18,14 +18,14 @@
 
 buildPythonPackage rec {
   pname = "mqtt2influxdb";
-  version = "2.0.6";
+  version = "2.3.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "hardwario";
     repo = "mqtt2influxdb";
     tag = "v${version}";
-    hash = "sha256-DS1k3JcTUK0yXRkJSFMeIZHSXpiIgSXJPZb3+72Wqko=";
+    hash = "sha256-9HV68QEQWxawqSuWq5aPRVBzvKC5981bog97Ra9Bp/8=";
   };
 
   build-system = [ hatchling ];
