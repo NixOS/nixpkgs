@@ -112,7 +112,8 @@ let
   prepareManualFromMD = ''
     cp -r --no-preserve=all $inputs/* .
 
-    cp -r ${../../../doc/release-notes} ./release-notes-nixpkgs
+    mkdir release-notes-nixpkgs
+    cp ${../../../doc/release-notes/rl-2505.section.md} ./release-notes-nixpkgs/rl-2505.section.md
 
     cp --no-preserve=all ${./nav.json} nav.json
 
