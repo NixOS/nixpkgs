@@ -8,14 +8,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "robotframework-robocop";
-  version = "9.6.0";
+  version = "9.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MarketSquare";
     repo = "robotframework-robocop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MIqGglb/S/FO+eSCfe6SUj+DFUlBchZCyAI2Q/qEerE=";
+    hash = "sha256-u5KXSThEHmgpAD8pxiiwhKLxNwBd+OoU6cYafKaYf5g=";
   };
 
   build-system = with python3.pkgs; [ hatchling ];
