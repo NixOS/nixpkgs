@@ -18713,6 +18713,11 @@
     githubId = 2495125;
     name = "Markus Zoppelt";
   };
+  markwellis = {
+    github = "markwellis";
+    githubId = 5102352;
+    name = "Mark Ellis";
+  };
   marmolak = {
     email = "hack.robin@gmail.com";
     github = "marmolak";
