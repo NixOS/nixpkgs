@@ -17,7 +17,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "obs-tuna";
-  version = "1.9.12";
+  version = "1.9.13";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "univrsal";
     repo = "tuna";
     tag = finalAttrs.version;
-    hash = "sha256-Y7jU3toJgDWf4vvqCmrDGm7q0VL43oTI7ZTlN64CRrM=";
+    hash = "sha256-at8fHJgatenAF5xe71UbQoOmVccz+h8CToLNmc5Q5ZE=";
   };
 
   cmakeFlags = [
