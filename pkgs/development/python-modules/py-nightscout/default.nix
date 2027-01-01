@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "py-nightscout";
-  version = "1.3.3";
+  version = "1.3.4";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "marciogranzotto";
     repo = "py-nightscout";
     rev = "v${version}";
-    hash = "sha256-s5gOyTJSx/0gUOtRrGQ1PfiNIsJVVmwPGBX2zEetVE8=";
+    hash = "sha256-byjGTQ6fTeTNTmat8YwMUljV2NPqHJgjMMwUQkxXMQs=";
   };
 
   propagatedBuildInputs = [
