@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation rec {
   pname = "lucene++";
-  version = "3.0.9-unstable-2026-01-25";
+  version = "3.0.10";
 
   src = fetchFromGitHub {
     owner = "luceneplusplus";
     repo = "LucenePlusPlus";
-    rev = "f11e0895cf1dd7d6a68a0a736f13414f1e37ef7a";
-    hash = "sha256-3q1iRWTbd+PHIBM5mCfJ1h5ssxBeyao/CkRhyvApND8=";
+    rev = "rel_${version}";
+    hash = "sha256-Y8C44PCXuPvQanMpH261pNB5iB+wI3JVF7WiiU4+8Q8=";
   };
 
   nativeBuildInputs = [ cmake ];
