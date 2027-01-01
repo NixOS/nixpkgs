@@ -51,7 +51,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       pyperclip
       questionary
       rich-click
-      sqlfmt
+      shandy-sqlfmt
       textual
       textual-fastdatatable
       textual-textarea
