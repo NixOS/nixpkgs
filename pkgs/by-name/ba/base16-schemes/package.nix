@@ -1,18 +1,23 @@
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchFromGitHub,
 }:
-stdenv.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation (finalAttrs: {
+  __structuredAttrs = true;
   pname = "base16-schemes";
-  version = "0-unstable-2026-01-15";
+  version = "0-unstable-2026-11-30";
 
   src = fetchFromGitHub {
     owner = "tinted-theming";
     repo = "schemes";
-    rev = "43dd14f6466a782bd57419fdfb5f398c74d6ac53";
-    hash = "sha256-AWTIYZ1tZab0YwAQwgt5yO4ucqZoc4iXX002Byy7pRY=";
+    rev = "6f92e2d42f1ecff784a7a7b2e1dc9da00a97b8b6";
+    hash = "sha256-aN2/dKjE+lLJN/2z+igmUU17+df9ayfnqeqQqQsw80E=";
   };
+
+  dontConfigure = true;
+  dontBuild = true;
+  dontFixup = true;
 
   installPhase = ''
     runHook preInstall

@@ -17,19 +17,19 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "pocket-id";
-  version = "3.5.0";
+  version = "3.6.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pocket-id";
     repo = "pocket-id";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lP2KVomZYkLdNTrDRU3xN5bz6UsL+KFmmjN9/pGz6lw=";
+    hash = "sha256-WBorqH0+x0Fd3uMkM7RD0or8lY/+3M8IOq4k22Mi4iE=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  vendorHash = "sha256-Y2LGBkVdcChKnMng1TaGL/OjVuK+FxQR/S40a8Ug/GE=";
+  vendorHash = "sha256-kgZpZp3X7Qf/zqcGXqx/BVzq84m0Rlte0QnBD0priwA=";
 
   subPackages = [ "cmd" ];
 
@@ -80,7 +80,7 @@ buildGoModule (finalAttrs: {
       inherit (finalAttrs) pname version src;
       inherit pnpm;
       fetcherVersion = 5;
-      hash = "sha256-apIcEmieWVUK64DyeubT+OrVf2J4rbnVO/uVqPoZUYE=";
+      hash = "sha256-mxjJwOjUAp3Y7rMFG2QD2YAVtoDzzBI0eoFLHBELS98=";
     };
 
     env.BUILD_OUTPUT_PATH = "dist";
