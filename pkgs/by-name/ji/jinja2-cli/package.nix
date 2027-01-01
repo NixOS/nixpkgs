@@ -14,25 +14,19 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "jinja2-cli";
-  version = "1.0.1";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mattrobenolt";
     repo = "jinja2-cli";
     rev = "v${version}";
-    hash = "sha256-VEAJ/HHAtWd2QqZLm32mIf0YwQ67weum1sI47sKz3Hs=";
+    hash = "sha256-hmOWWkMnaf5GF8tVB3qVv/GGG4CgNlOSB2Dy3NFdj8w=";
   };
 
   build-system = [
     python3Packages.uv-build
   ];
-
-  # Upstream pins uv_build version
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.9.0,<0.10.0" "uv_build"
-  '';
 
   nativeCheckInputs = [
     python3Packages.pytestCheckHook
