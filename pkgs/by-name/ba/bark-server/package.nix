@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
 
   preBuild = ''
     ldflags+=("-X \"main.buildDate=$(<SOURCE_DATE_EPOCH)\"")
-    ldflags+=("-X main.commitID==$(<COMMIT)")
+    ldflags+=("-X main.commitID=$(<COMMIT)")
   '';
 
   # All tests require network
