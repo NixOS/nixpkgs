@@ -30,7 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-ivZGnwu5yyrRI20HDOWEMPqD8VtHODt9CeIXLd69pbI=";
   };
 
-  patches = [ ./swig-4.5-compat.patch ];
+  patches = [
+    # http://developer.intra2net.com/mailarchive/html/libftdi/2026/msg00020.html
+    ./link-python-library.patch
+    ./swig-4.5-compat.patch
+  ];
 
   strictDeps = true;
 
