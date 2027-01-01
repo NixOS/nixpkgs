@@ -39,7 +39,13 @@ in
         type = lib.types.listOf lib.types.str;
         default = [ ];
         example = [ "ssh-dss AAAAB3NzaC1k... alice@example.org" ];
-        description = "A list of SSH public keys allowed to access the binary cache via SSH.";
+        description = "A list of verbatim OpenSSH public keys allowed to access the binary cache via SSH.";
+      };
+
+      keyFiles = lib.mkOption {
+        type = lib.types.listOf lib.types.path;
+        default = [ ];
+        description = "A list of files each containing one OpenSSH public key allowed to access the binary cache via SSH.";
       };
 
       protocol = lib.mkOption {
@@ -80,7 +86,8 @@ in
       Match All
     '';
 
-    users.users.nix-ssh.openssh.authorizedKeys.keys = cfg.keys;
-
+    users.users.nix-ssh.openssh.authorizedKeys = {
+      inherit (cfg) keys keyfiles;
+    };
   };
 }
