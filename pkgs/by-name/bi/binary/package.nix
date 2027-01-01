@@ -18,14 +18,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "binary";
-  version = "5.4";
+  version = "5.4-fix-notes";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "fizzyizzy05";
     repo = "binary";
     tag = finalAttrs.version;
-    hash = "sha256-Yz+DMTf89QY7W6WrInNvHz8sx3uCOch/zU/FssY90eA=";
+    hash = "sha256-S5s8/16FF58M8HpXiavYtn/6QZ0YdZUSqfxp/DlYBQc=";
   };
 
   nativeBuildInputs = [
