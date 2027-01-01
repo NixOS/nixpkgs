@@ -18,8 +18,10 @@ let
           hash = "sha256-NC4n21SmYW3RiS7QuzWXoifO4z3C2FVgQm3xf8qQcFg=";
         };
         patches = [ ];
+        postPatch = "";
         build-system = old.build-system or [ ] ++ (with python.pkgs; [ setuptools ]);
         doCheck = false;
+        meta.changelog = "";
       });
     };
   };
@@ -45,6 +47,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     "pathspec"
     "packaging"
     "PyYAML"
+    "python-dateutil"
     "six"
     "termcolor"
     "urllib3"
@@ -63,6 +66,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     requests
     semantic-version
     setuptools
+    six
     tabulate
     termcolor
     wcwidth

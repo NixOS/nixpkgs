@@ -20,6 +20,9 @@
   sdl2-compat,
   vulkan-headers,
   vulkan-loader,
+  # Whether to include brightmaps, widescreen graphics and fonts, which are
+  # based on copyrighted game content and must not be sold
+  enableUnfree ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -71,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   cmakeFlags = [
+    (lib.cmakeBool "BUILD_NONFREE" enableUnfree)
     (lib.cmakeBool "DYN_MPG123" false)
     (lib.cmakeBool "DYN_OPENAL" false)
     (lib.cmakeBool "DYN_SNDFILE" false)
@@ -121,7 +125,10 @@ stdenv.mkDerivation (finalAttrs: {
     '';
     homepage = "https://zdoom.org";
     changelog = "https://github.com/UZDoom/UZDoom/releases/tag/${finalAttrs.version}";
-    license = lib.licenses.gpl3Plus;
+    license = [
+      lib.licenses.gpl3Plus
+    ]
+    ++ lib.optional enableUnfree lib.licenses.unfreeRedistributable;
     maintainers = with lib.maintainers; [
       Gliczy
       keenanweaver
