@@ -31,12 +31,12 @@
   copyDesktopItems,
 }:
 let
-  version = "0.1.110";
+  version = "0.1.111";
   src = fetchFromGitHub {
     owner = "usezoes";
     repo = "zoes";
     tag = "v${version}";
-    hash = "sha256-BsnpiwfqinK6RPLPy+Q/klJAuhZM1ZAqB2v4l/l0QEY=";
+    hash = "sha256-EHbYLtUszEDJkOpvy8vMyI15rsFeNSdH6GdmdHJL9UY=";
   };
 
   linkGhostty = ''
@@ -51,7 +51,7 @@ let
     inherit version src;
     modRoot = "packages/pocketd";
     subPackages = [ "cmd/pocketd" ];
-    vendorHash = "sha256-e5pVqYJ7EABmo4xSxkS/ZRPXxA0fUgPSr0KRlctG1r4=";
+    vendorHash = "sha256-uydMb8TTA4UXdJIy3u8QuDxRGTjiiRBNxOFcFC/8g1Q=";
     ldflags = [
       "-s"
       "-w"
@@ -104,7 +104,7 @@ rustPlatform.buildRustPackage {
   inherit version src;
   cargoRoot = "packages/desktop";
   buildAndTestSubdir = "packages/desktop";
-  cargoHash = "sha256-NLsngX18GLuoxkKh5OeVVWs6BpjMza0+O31lPznNiK0=";
+  cargoHash = "sha256-wUV0zJKNyiRUamyBz08sgt2sxW+1E5paqV6HknCUsBU=";
   cargoBuildFlags = [
     "-p"
     "pocket"
