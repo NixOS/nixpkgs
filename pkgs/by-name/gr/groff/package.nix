@@ -19,6 +19,9 @@
   enableLibuchardet ? false,
   libuchardet, # for detecting input file encoding in preconv(1)
   enableUrwFonts ? false,
+  enableGraphTools ? false,
+  imagemagick,
+  graplang, # for eqn2graph, pic2graph and grap2graph
   buildPackages,
   autoreconfHook,
   pkg-config,
@@ -37,6 +40,11 @@ let
   nativeGroffBinPath = lib.makeBinPath [
     buildPackages.groff
     (lib.getOutput "perl" buildPackages.groff)
+  ];
+  graphToolsBinPath = lib.makeBinPath [
+    imagemagick
+    ghostscript
+    graplang
   ];
 in
 stdenv.mkDerivation (finalAttrs: {
@@ -185,6 +193,11 @@ stdenv.mkDerivation (finalAttrs: {
     moveToOutput lib/groff/grog $perl
 
     find $perl/ -type f -print0 | xargs --null sed -i 's|${buildPackages.perl}|${perl}|'
+  ''
+  + lib.optionalString enableGraphTools ''
+    # We can't use wrapProgram here, as the scripts derive their name from $0.
+    sed -i "2i export PATH=$out/bin:${graphToolsBinPath}:\$PATH" \
+      $out/bin/{eqn2graph,pic2graph,grap2graph}
   '';
 
   meta = {

@@ -9,6 +9,7 @@ groff.override (
     enableIconv = true;
     enableLibuchardet = true;
     enableUrwFonts = true;
+    enableGraphTools = true;
   }
   // removeAttrs args [ "groff" ]
 )
