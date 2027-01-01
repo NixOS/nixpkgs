@@ -86,7 +86,7 @@ buildDotnetModule (finalAttrs: {
     maintainers = with lib.maintainers; [
       evanjs
       gepbird
-      Plarpoon
+      plarpoon
     ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "ps3-disc-dumper";
