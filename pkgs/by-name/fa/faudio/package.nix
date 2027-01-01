@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "faudio";
-  version = "26.12";
+  version = "27.01";
 
   src = fetchFromGitHub {
     owner = "FNA-XNA";
     repo = "FAudio";
     tag = finalAttrs.version;
-    hash = "sha256-7BqKaTu9q/jQx6yCAbTbmu3L6ySoTt7vBjPAfutOBFU=";
+    hash = "sha256-4Q/aGcX9Rw6zh4/i2eRl1ZJUWPR/My/ZqAbHwsg/Fk8=";
   };
 
   nativeBuildInputs = [ cmake ];
