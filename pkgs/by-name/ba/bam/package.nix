@@ -2,7 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  lua5_3,
+  lua5_4,
+  pkg-config,
   python3,
 }:
 
@@ -18,11 +19,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
-    lua5_3
+    pkg-config
     python3
   ];
 
-  buildPhase = "${stdenv.shell} make_unix.sh";
+  buildInputs = [ lua5_4 ];
 
   checkPhase = "${python3.interpreter} scripts/test.py";
 
