@@ -163,6 +163,10 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals (stdenv.hostPlatform ? gcc.arch) [
     # remove if https://github.com/numpy/numpy/issues/27460 is resolved
     "test_validate_transcendentals"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.is32bit [
+    # tries to allocate too much memory
+    "test_gh_31308_deepcopy_and_scalar_object_large_offsets"
   ];
 
   passthru = {
