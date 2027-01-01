@@ -1,7 +1,9 @@
 {
   lib,
+  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchurl,
   fetchzip,
   replaceVars,
   cmake,
@@ -10,6 +12,7 @@
   catch2_3,
   cairo,
   eigen,
+  expat,
   python,
   rapidjson,
   maeparser,
@@ -30,10 +33,14 @@ let
       hash = "sha256-2MuFZgRIHXnkV7Nc1da4fa7wDx57VHUtwLthrmjk+5o=";
     };
     chemdraw = fetchFromGitHub {
-      owner = "Glysade";
-      repo = "chemdraw";
+      owner = "RevvitySignals";
+      repo = "rdkit-chemdraw-support";
       tag = "v1.0.14";
       hash = "sha256-u3MSQqXzA0rGBH7KF96LlxBgR5twerQwY3cM0Rhf530=";
+    };
+    dashTree = fetchurl {
+      url = "https://raw.githubusercontent.com/MTLehner/dash-trees/v1/initial_test.dash";
+      hash = "sha256-jJ419pv52Bzw+xmSIQXN3QRb9bTe9+GEYf7Hu4RaPhs=";
     };
     yaehmop = fetchFromGitHub {
       owner = "greglandrum";
@@ -75,9 +82,8 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "rdkit";
-  version = "2026.09.1";
+  version = "2026.09.4";
   pyproject = false;
-  __structuredAttrs = true;
 
   src =
     let
@@ -87,7 +93,7 @@ buildPythonPackage (finalAttrs: {
       owner = "rdkit";
       repo = "rdkit";
       tag = "Release_${versionTag}";
-      hash = "sha256-OH9g0qiOBT5f5sLf6944VjMt6obBzRoB3nUfhZd+gTk=";
+      hash = "sha256-yas3YmfGuiq9EjJBisotl2pqB3Y8Evkp1smrwxjoHVY=";
     };
 
   unpackPhase = ''
@@ -123,6 +129,10 @@ buildPythonPackage (finalAttrs: {
 
     ln -s ${rapidjson} External/rapidjson-1.1.0
     ln -s ${comic-neue}/share/fonts/truetype/ComicNeue-Regular.ttf Data/Fonts/
+
+    # Avoid downloading the default DASH tree during CMake configuration
+    mkdir -p Data/DASHTree
+    cp ${external.dashTree} Data/DASHTree/initial_test.dash
   '';
 
   patches = [
@@ -139,6 +149,7 @@ buildPythonPackage (finalAttrs: {
     catch2_3
     coordgenlibs
     eigen
+    expat
     maeparser
   ];
 
@@ -174,6 +185,11 @@ buildPythonPackage (finalAttrs: {
     (lib.cmakeFeature "FREESASA_SRC_DIR" "freesasa")
     (lib.cmakeFeature "maeparser_DIR" "${maeparser}/lib/cmake")
     (lib.cmakeFeature "coordgen_DIR" "${coordgenlibs}/lib/cmake")
+  ]
+  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # Avoid FMA-induced differences in distance-geometry embedding:
+    # https://github.com/rdkit/rdkit/issues/9406
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-ffp-contract=off")
   ];
 
   # The CMake build does not produce any .dist-info, which makes the runtime dependency check of
