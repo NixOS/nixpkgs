@@ -13,16 +13,16 @@
 buildGo127Module (finalAttrs: {
   pname = "agent-manager";
   __structuredAttrs = true;
-  version = "0.43.1";
+  version = "0.51.0";
 
   src = fetchFromGitHub {
     owner = "YoanWai";
     repo = "agent-manager";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-H1vciNZfNeF3WNln7GW6bNB7NMz3soHp9zo4d1GLxos=";
+    hash = "sha256-ZRmYd+HQNl44L1rHTkJyiileWUo+WawLBxCvwroczc8=";
   };
 
-  vendorHash = "sha256-iIYkIqpO2gjcC8z8jCc57akV0As2CjZQ75FguTmtKqA=";
+  vendorHash = "sha256-LEPWzcxgj1y1ZqHqBEU3867K3QB9JWL7CUqaHC2jW9E=";
 
   # only the root package is a program for users; the rest are repo tooling and examples
   excludedPackages = [
@@ -62,6 +62,10 @@ buildGo127Module (finalAttrs: {
         # the build sandbox
         "TestRunInPaneDeliversALongCommandToAShellWithoutLineEditing"
         "TestRunInPaneLeavesTheAgentInFrontAndNoScript"
+
+        # the test runs /bin/sh through a symlink with another name, which the
+        # busybox shell of the build sandbox does not support
+        "TestSessionOfProcessStopsAtClaudesDaemon"
       ];
     in
     [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
