@@ -259,6 +259,8 @@ lib.makeScope newScope (self: {
 
   twenty-fortyeight = self.callPackage ./cores/twenty-fortyeight.nix { };
 
+  tyrquake = self.callPackage ./cores/tyrquake.nix { };
+
   uzdoom = self.callPackage ./cores/uzdoom.nix { };
 
   uzem = self.callPackage ./cores/uzem.nix { };
