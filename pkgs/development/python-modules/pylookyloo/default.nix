@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pylookyloo";
-  version = "1.43.2";
+  version = "1.43.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Lookyloo";
     repo = "PyLookyloo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Nrdo9QW/ewigVtudhmud2XUgiHqsoz7VqTGU6jQ+AJQ=";
+    hash = "sha256-FbO0M5V2/DIcdNRV9Izj9Y9NBbyI8Mojix86h8B17zQ=";
   };
 
   build-system = [ poetry-core ];
