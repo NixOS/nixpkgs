@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xwallpaper";
-  version = "0.7.6";
+  version = "0.7.7";
 
   src = fetchFromGitHub {
     owner = "stoeckmann";
     repo = "xwallpaper";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-8VRQFH00yXplvhCqBuMGrwvOB7bJhfe50Ii6h8kvDMM=";
+    sha256 = "sha256-rTSLgJ2tu8p+POa3wsU+qnA2kBk2oGGkfZCtJArxLLw=";
   };
 
   nativeBuildInputs = [
