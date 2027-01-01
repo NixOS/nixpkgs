@@ -8,26 +8,26 @@
   fetchFromGitHub,
   filelock,
   ge25519,
+  hatchling,
   pygments,
   pytestCheckHook,
-  setuptools,
   termcolor,
   websockets,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "aiocoap";
-  version = "0.4.17";
+  version = "0.4.18";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "chrysn";
     repo = "aiocoap";
     tag = finalAttrs.version;
-    hash = "sha256-l9MChfvBTJn/ABTqrw4i+YUNGJnDZmOJS/kumImaa/s=";
+    hash = "sha256-mPUz+umZDkWrovPD+TFZeK4cpE7DNfsmA64ijTP5wNs=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ hatchling ];
 
   optional-dependencies = {
     oscore = [
