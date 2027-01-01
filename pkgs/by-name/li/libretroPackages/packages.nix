@@ -60,6 +60,8 @@ lib.makeScope newScope (self: {
 
   cemu = self.callPackage ./cores/cemu.nix { };
 
+  chailove = self.callPackage ./cores/chailove.nix { };
+
   citra = self.callPackage ./cores/citra.nix { };
 
   craft = self.callPackage ./cores/craft.nix { };
