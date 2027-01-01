@@ -24138,9 +24138,9 @@
     github = "plamper";
     githubId = 59016721;
   };
-  Plarpoon = {
+  plarpoon = {
     name = "Alessandro Suha";
-    github = "Plarpoon";
+    github = "plarpoon";
     githubId = 40299833;
   };
   PlasmaPower = {
