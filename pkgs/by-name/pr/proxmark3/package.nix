@@ -19,6 +19,10 @@
   withPython ? true,
   python3,
   withBlueshark ? false,
+  # Link the client against BlueZ: needed by the Blueshark add-on, and on its
+  # own for the native BLE transport (`pm3 -p ble:<MAC>`) to a Proxmark5 with
+  # its battery/wireless module (hardwarePlatform = "PM5").
+  withBluez ? withBlueshark,
   bluez5,
   withGeneric ? false,
   withSmall ? false,
@@ -30,7 +34,8 @@
 let
   lua = lua5_2_compat;
 in
-assert withBlueshark -> stdenv.hostPlatform.isLinux;
+assert withBlueshark -> withBluez;
+assert withBluez -> stdenv.hostPlatform.isLinux;
 stdenv.mkDerivation (finalAttrs: {
   pname = "proxmark3";
   version = "4.23346";
@@ -72,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optional withGui libsForQt5.qtbase
   ++ lib.optional withPython python3
-  ++ lib.optional withBlueshark bluez5;
+  ++ lib.optional withBluez bluez5;
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"
