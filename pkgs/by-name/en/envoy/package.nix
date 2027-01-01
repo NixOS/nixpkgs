@@ -7,6 +7,7 @@
   cmake,
   envoy,
   fetchFromGitHub,
+  fetchpatch,
   fetchurl,
   git,
   gnumake,
@@ -52,6 +53,12 @@ let
       "cc-compiler-k8";
   # Include jinja2 for V8's source build (wasmRuntime = "v8"), avoiding @v8_python_deps pip fetches.
   python3Env = python3.withPackages (ps: [ ps.jinja2 ]);
+
+  # Include <iterator> for std::back_inserter with libc++ 23.
+  ddTraceCppIteratorPatch = fetchpatch {
+    url = "https://github.com/DataDog/dd-trace-cpp/commit/b225425c14aef023f1a6597366069381666a7378.patch";
+    hash = "sha256-t5S56MKmVn+mUUPNaDh5vwNonnS+pY8PCyAmGeRSxX8=";
+  };
 
   cargoBazel = rustPlatform.buildRustPackage (finalAttrs: {
     pname = "cargo-bazel";
@@ -352,6 +359,7 @@ stdenv'.mkDerivation (finalAttrs: {
     substitute ${./rules_java_shebang.patch} bazel/nix/rules_java_shebang.patch \
       --subst-var-by bash "${stdenv'.shell}"
     cp ${./cel_cpp_antlr.patch} bazel/nix/cel_cpp_antlr.patch
+    cp ${ddTraceCppIteratorPatch} bazel/nix/dd_trace_cpp_iterator.patch
     cp ${./rules_buf_no_download.patch} bazel/nix/rules_buf_no_download.patch
     substitute ${./rules_rust_skip_repin.patch} bazel/nix/rules_rust_skip_repin.patch \
       --subst-var-by cargo "${cargo}/bin/cargo" \
