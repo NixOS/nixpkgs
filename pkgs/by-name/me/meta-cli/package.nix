@@ -14,6 +14,7 @@
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "meta-cli";
   version = "0.4.2";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "gitkb";
