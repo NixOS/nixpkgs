@@ -20,6 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-hzJA8hoOXf2Lswwz9t0StJ9JJP8ICWJlstzSsli4Yqs=";
   };
 
+  # libpisp takes a RUNPATH to mean that it is not installed, and then looks for its
+  # default config next to the library instead of in $out/share/libpisp.
+  postPatch = ''
+    substituteInPlace src/libpisp/backend/backend_default_config.cpp \
+      --replace-fail "return false;" "return true;"
+  '';
+
   nativeBuildInputs = [
     pkg-config
     meson
