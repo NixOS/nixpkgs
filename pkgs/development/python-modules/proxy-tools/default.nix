@@ -26,6 +26,6 @@ buildPythonPackage rec {
     homepage = "https://github.com/jtushman/proxy_tools";
     description = "Simple (hopefully useful) Proxy (as in the GoF design pattern) implementation for Python";
     license = lib.licenses.bsd2;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
   };
 }

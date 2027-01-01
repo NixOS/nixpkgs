@@ -1,125 +1,140 @@
 {
   lib,
-  SDL2,
-  SDL2_net,
-  alsa-lib,
+  stdenv,
   fetchFromGitHub,
+  SDL2,
+  SDL2_image,
+  alsa-lib,
+  asio,
+  cmake,
   fluidsynth,
-  gitUpdater,
-  glib,
   gtest,
   iir1,
   libGL,
-  libGLU,
-  libjack2,
   libmt32emu,
   libogg,
   libpng,
-  libpulseaudio,
   libslirp,
-  libsndfile,
-  makeWrapper,
-  meson,
-  ninja,
+  libtiff,
+  libwebp,
+  libx11,
+  libxi,
+  nix-update-script,
+  nuked-sc55-clap,
   opusfile,
   pkg-config,
   speexdsp,
-  stdenv,
-  testers,
+  versionCheckHook,
   zlib-ng,
+  withNukedSc55 ? lib.meta.availableOn stdenv.hostPlatform nuked-sc55-clap,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dosbox-staging";
-  version = "0.82.2";
-  shortRev = "f8c24f8";
+  version = "0.83.1";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "dosbox-staging";
     repo = "dosbox-staging";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-u9W6TfHF+BNeoExcx98kCVJu1BNwWnvjBEg84evMnBw=";
+    hash = "sha256-fTtNg6NSmsFTozmDKuvX0PnAT3b49DRMQh/XFJx6aFU=";
+    leaveDotGit = true;
+
+    postFetch = ''
+      git -C $out rev-parse --short=5 HEAD > $out/COMMIT
+      rm -rf $out/.git
+    '';
   };
-
-  nativeBuildInputs = [
-    gtest
-    makeWrapper
-    meson
-    ninja
-    pkg-config
-  ];
-
-  buildInputs = [
-    SDL2
-    SDL2_net
-    fluidsynth
-    glib
-    iir1
-    libGL
-    libGLU
-    libjack2
-    libmt32emu
-    libogg
-    libpng
-    libpulseaudio
-    libslirp
-    libsndfile
-    opusfile
-    speexdsp
-    zlib-ng
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib ];
 
   outputs = [
     "out"
     "man"
   ];
 
-  # replace instances of the get-version.sh script that uses git in meson.build with manual values
+  patches = [
+    # Fix building with system libraries, https://github.com/dosbox-staging/dosbox-staging/pull/5046
+    ./fix-system-libs.patch
+  ];
+
   postPatch = ''
-    substituteInPlace meson.build \
-      --replace-fail "meson.project_source_root() + '/scripts/get-version.sh'," "'printf'," \
-      --replace-fail "'version', check: true," "'${finalAttrs.version}', check: true," \
-      --replace-fail "'./scripts/get-version.sh', 'hash'," "'printf', '${
-        builtins.substring 0 5 finalAttrs.shortRev
-      }',"
+    substituteInPlace CMakeLists.txt \
+      --replace-fail 'set(BUILD_GIT_HASH "?")' "set(BUILD_GIT_HASH \"$(cat COMMIT)\")"
+
+    substituteInPlace cmake/add_install_rules.cmake \
+      --replace-fail 'if (DOSBOX_PLATFORM_LINUX)' 'if (DOSBOX_PLATFORM_LINUX OR DOSBOX_PLATFORM_MACOS)'
+
+    substituteInPlace src/network/ethernet_slirp.cpp \
+      --replace-fail '"libslirp.so.0"' '"${lib.getLib libslirp}/lib/libslirp.so.0"' \
+      --replace-fail '"libslirp.dylib"' '"${lib.getLib libslirp}/lib/libslirp.dylib"'
   '';
+
+  nativeBuildInputs = [
+    cmake
+    pkg-config
+  ];
+
+  buildInputs = [
+    SDL2
+    SDL2_image
+    asio
+    fluidsynth
+    iir1
+    libGL
+    libmt32emu
+    libogg
+    libpng
+    libtiff
+    libwebp
+    opusfile
+    speexdsp
+    zlib-ng
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    alsa-lib
+    libx11
+    libxi
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeBool "USE_SYSTEM_LIBS" true)
+    (lib.cmakeBool "OPT_TESTS" finalAttrs.finalPackage.doCheck)
+    (lib.cmakeBool "OPT_XINPUT" stdenv.hostPlatform.isLinux)
+  ];
+
+  doCheck = true;
+
+  checkInputs = [
+    gtest
+  ];
 
   postInstall = ''
-    install -Dm644 $src/contrib/linux/org.dosbox-staging.dosbox-staging.desktop $out/share/applications/
+    ln -s dosbox $out/bin/dosbox-staging
+    ln -s dosbox.1 $man/share/man/man1/dosbox-staging.1
+    substituteInPlace $out/share/applications/org.dosbox_staging.dosbox_staging.desktop \
+      --replace-fail "Exec=dosbox" "Exec=dosbox-staging"
+  ''
+  + lib.optionalString withNukedSc55 ''
+    mkdir -p $out/share/dosbox-staging/plugins
+    ln -s ${nuked-sc55-clap}/lib/clap/Nuked-SC55.clap $out/share/dosbox-staging/plugins/
   '';
 
-  # Rename binary, add a wrapper, and copy manual to avoid conflict with
-  # original dosbox. Doing it this way allows us to work with frontends and
-  # launchers that expect the binary to be named dosbox, but get out of the way
-  # of vanilla dosbox if the user desires to install that as well.
-  postFixup = ''
-    mv $out/bin/dosbox $out/bin/dosbox-staging
-    makeWrapper $out/bin/dosbox-staging $out/bin/dosbox
+  doInstallCheck = true;
 
-    substituteInPlace \
-        $out/share/applications/org.dosbox-staging.dosbox-staging.desktop \
-        --replace-fail $'\nExec=dosbox\n' $'\nExec=dosbox-staging\n'
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
 
-    pushd $man/share/man/man1/
-    ln -s dosbox.1.gz dosbox-staging.1.gz
-    popd
-  '';
-
-  passthru = {
-    tests = {
-      version = testers.testVersion {
-        package = finalAttrs.finalPackage;
-        command = "dosbox --version";
-      };
-    };
-    updateScript = gitUpdater {
-      rev-prefix = "v";
-    };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^v([0-9.]+)$"
+    ];
   };
 
   meta = {
-    homepage = "https://dosbox-staging.github.io/";
     description = "Modernized DOS emulator; DOSBox fork";
     longDescription = ''
       DOSBox Staging is an attempt to revitalize DOSBox's development
@@ -127,11 +142,15 @@ stdenv.mkDerivation (finalAttrs: {
       existing DOSBox codebase while leveraging modern development tools and
       practices.
     '';
+    homepage = "https://dosbox-staging.github.io/";
+    changelog = "https://github.com/dosbox-staging/dosbox-staging/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [
       Zaechus
+      keenanweaver
     ];
     platforms = lib.platforms.unix;
+    mainProgram = "dosbox-staging";
     priority = 101;
   };
 })

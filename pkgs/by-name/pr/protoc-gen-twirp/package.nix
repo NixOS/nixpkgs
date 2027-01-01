@@ -32,6 +32,6 @@ buildGoModule rec {
     mainProgram = "protoc-gen-twirp";
     homepage = "https://github.com/twitchtv/twirp";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
   };
 }

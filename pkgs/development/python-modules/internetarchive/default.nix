@@ -2,29 +2,33 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  hatchling,
+  hatch-vcs,
   pytestCheckHook,
   requests,
   jsonpatch,
   schema,
   responses,
-  setuptools,
   tqdm,
   urllib3,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "internetarchive";
-  version = "5.11.1";
+  version = "5.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jjjake";
     repo = "internetarchive";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-K7QTpC8DwRYLzGYu6LPNamleUCFv5os/WZ47WKHH4dA=";
+    hash = "sha256-/ztXHwr9ZwCtHG5tD8hVkS23oXfUKqHmulrGmPrqNJM=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [
+    hatchling
+    hatch-vcs
+  ];
 
   dependencies = [
     tqdm

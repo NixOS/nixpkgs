@@ -37,6 +37,6 @@ buildPythonPackage (finalAttrs: {
     '';
     homepage = "https://github.com/jlusiardi/tlv8_python";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
   };
 })

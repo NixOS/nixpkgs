@@ -25,9 +25,6 @@ buildGoModule {
     mainProgram = "protoc-gen-twirp_typescript";
     homepage = "https://github.com/larrymyers/protoc-gen-twirp_typescript";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      jojosch
-      dgollings
-    ];
+    maintainers = with lib.maintainers; [ dgollings ];
   };
 }
