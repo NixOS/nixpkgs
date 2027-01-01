@@ -12,7 +12,7 @@
   setuptools,
   setuptools-scm,
   sybil,
-  syrupy,
+  syrupy_5,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -44,7 +44,7 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     responses
     sybil
-    syrupy
+    syrupy_5
   ];
 
   # tests upstream release automation, we don't want this
