@@ -4,6 +4,8 @@
   unzip,
   fetchurl,
   nix-update-script,
+  rcodesign,
+  xcbuild,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -17,13 +19,23 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   sourceRoot = ".";
 
-  nativeBuildInputs = [ unzip ];
+  nativeBuildInputs = [
+    rcodesign
+    unzip
+    xcbuild
+  ];
+
+  dontFixup = true;
 
   installPhase = ''
     runHook preInstall
 
+    app="$out/Applications/Ice.app"
     mkdir -p "$out/Applications"
-    cp -r *.app "$out/Applications"
+    cp -R Ice.app "$app"
+
+    plutil -insert SUEnableAutomaticChecks -bool NO "$app/Contents/Info.plist"
+    rcodesign sign --shallow --code-signature-flags hard --code-signature-flags kill "$app"
 
     runHook postInstall
   '';
