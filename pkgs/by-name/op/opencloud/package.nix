@@ -10,4 +10,7 @@ import ./generic.nix {
     "--override-filename"
     "pkgs/by-name/op/opencloud/package.nix"
   ];
+  # Fix hardcoded expiry date in test
+  # Upstream PR: https://github.com/opencloud-eu/opencloud/pull/4510
+  patches = [ ./2027.patch ];
 }
