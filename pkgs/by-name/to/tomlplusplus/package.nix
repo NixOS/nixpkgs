@@ -9,6 +9,7 @@
   pkg-config,
   stdenv,
   testers,
+  buildExamples ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   mesonFlags = [
-    (lib.mesonBool "build_examples" true)
+    (lib.mesonBool "build_examples" buildExamples)
     (lib.mesonBool "build_lib" true) # build_tests and build_examples already imply build_lib
     (lib.mesonBool "build_tests" finalAttrs.finalPackage.doCheck)
   ];
