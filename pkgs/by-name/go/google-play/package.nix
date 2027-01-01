@@ -28,8 +28,7 @@ buildGoModule rec {
   meta = {
     description = "CLI app to download APK from Google Play or send API requests";
     maintainers = with lib.maintainers; [ ulysseszhan ];
-    # https://polyformproject.org/licenses/noncommercial/1.0.0
-    license = lib.licenses.unfree;
+    license = lib.licenses.polyformNoncommercial100;
     homepage = "https://github.com/UlyssesZh/google-play";
     mainProgram = "play";
     platforms = lib.platforms.unix;
