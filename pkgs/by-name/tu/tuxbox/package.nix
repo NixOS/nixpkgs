@@ -5,14 +5,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "tuxbox";
-  version = "3.9.1";
+  version = "3.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AndyCappDev";
     repo = "tuxbox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6qocxopN7TJhYVRXH4JPwbf3LJQuoPVz8Y+w0dIHYUM=";
+    hash = "sha256-qNmEh6t0fqSY1rCil+HYfnh5RdrcNhGWY9tG+nUJhWE=";
   };
 
   build-system = [ python3Packages.setuptools ];
