@@ -65,6 +65,11 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/libsndfile/libsndfile/commit/cdadf9a65fdc1f28da9d235eb443d5f5e57010d2.patch";
       hash = "sha256-GxyE9rYHFVT0RXjHYzHyrooqboa9SZKIR8kw1oEHffI=";
     })
+    (fetchpatch {
+      name = "CVE-2025-52194.patch";
+      url = "https://github.com/libsndfile/libsndfile/commit/7ff854d1e0bd9a751a9ff52ed980c62afced91fe.patch";
+      hash = "sha256-D3IgGI2swqu6LTpk8aGxiyZS08Dc09cUVs2pVErDogE=";
+    })
   ];
 
   nativeBuildInputs = [
