@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "winteriscoming";
     publisher = "johnpapa";
-    version = "1.5.0";
-    hash = "sha256-Q7FqtzCatqwpDqh9h3iMJmPMeebaBkIX8lDcF3Sgqa8=";
+    version = "1.5.1";
+    hash = "sha256-rXQ/XII1fi/oVj+ZjoiBADSnM2m97/AtD8/eBMzQt28=";
   };
   meta = {
     description = "Preferred dark/light themes by John Papa";
