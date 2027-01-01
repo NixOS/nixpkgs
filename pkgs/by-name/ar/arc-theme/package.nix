@@ -81,7 +81,6 @@ stdenv.mkDerivation {
     maintainers = with lib.maintainers; [
       kira-bruneau
       romildo
-      simonvandel
     ];
   };
 }

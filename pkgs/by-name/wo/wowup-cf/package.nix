@@ -37,7 +37,7 @@ appimageTools.wrapType2 {
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     maintainers = with lib.maintainers; [
       pbek
-      Plarpoon
+      plarpoon
     ];
     platforms = [ "x86_64-linux" ];
   };

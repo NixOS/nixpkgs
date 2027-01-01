@@ -11853,6 +11853,7 @@
   };
   herbetom = {
     email = "nixos@tomherbers.de";
+    matrix = "@tom:dragar.de";
     github = "herbetom";
     githubId = 15121114;
     name = "Tom Herbers";
@@ -12920,6 +12921,13 @@
     github = "tgys";
     githubId = 13622947;
     keys = [ { fingerprint = "1412 816B A9FA F62F D051 1975 D3E1 B013 B463 1293"; } ];
+  };
+  isomarcte = {
+    name = "David Strawn";
+    email = "isomarcte@isomarcte.io";
+    github = "isomarcte";
+    githubId = 6734045;
+    keys = [ { fingerprint = "1B71 490A D2B1 3426 19DF  5B6F 8AC6 325F 222B C9D8"; } ];
   };
   isotoxal = {
     name = "Abhinav Kuruvila Joseph";
@@ -14451,14 +14459,6 @@
     name = "Jonas Broeckmann";
     github = "Jojo4GH";
     githubId = 36777568;
-  };
-  jojosch = {
-    name = "Johannes Schleifenbaum";
-    email = "johannes@js-webcoding.de";
-    matrix = "@jojosch:jswc.de";
-    github = "jojosch";
-    githubId = 327488;
-    keys = [ { fingerprint = "7249 70E6 A661 D84E 8B47  678A 0590 93B1 A278 BCD0"; } ];
   };
   jokatzke = {
     email = "jokatzke@fastmail.com";
@@ -24146,9 +24146,9 @@
     github = "plamper";
     githubId = 59016721;
   };
-  Plarpoon = {
+  plarpoon = {
     name = "Alessandro Suha";
-    github = "Plarpoon";
+    github = "plarpoon";
     githubId = 40299833;
   };
   PlasmaPower = {
@@ -28133,12 +28133,6 @@
     github = "simonkampe";
     githubId = 254799;
     name = "Simon Kämpe";
-  };
-  simonvandel = {
-    email = "simon.vandel@gmail.com";
-    github = "simonvandel";
-    githubId = 2770647;
-    name = "Simon Vandel Sillesen";
   };
   sinanmohd = {
     name = "Sinan Mohd";

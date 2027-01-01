@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "greeclimate";
-  version = "4.3.6";
+  version = "4.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cmroche";
     repo = "greeclimate";
     tag = "v${version}";
-    hash = "sha256-FmMylYtfoKLyxPmCpHWomyz9U4OnP3qHHEsL95BoVTM=";
+    hash = "sha256-+zwgYLF5ytYhgFHTLnkwRHaOnHTrg1n6mEVblqlqPiA=";
   };
 
   pythonRelaxDeps = [ "pycryptodome" ];

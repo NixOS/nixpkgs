@@ -19,7 +19,7 @@ in
   ];
   options.services.handheld-daemon = {
     enable = mkEnableOption "Handheld Daemon";
-    package = mkPackageOption pkgs "handheld-daemon" { };
+    package = mkPackageOption pkgs "hhd" { };
 
     ui = {
       enable = mkEnableOption "Handheld Daemon UI";

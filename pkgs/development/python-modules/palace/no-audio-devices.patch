@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rafael Ieda <git@ieda.me>
+Date: Tue, 29 Dec 2026 01:36:08 -0300
+Subject: [PATCH] Fix import without audio devices
+
+---
+ src/palace.pyx | 25 ++++++++++++++++---------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/src/palace.pyx b/src/palace.pyx
+index c812ff6..a41f607 100644
+--- a/src/palace.pyx
++++ b/src/palace.pyx
+@@ -424,22 +424,29 @@ cdef class DeviceNames:
+     cdef readonly tuple capture
+ 
+     def __cinit__(self) -> None:
++        cdef str default_name
+         cdef list basic = devmgr.enumerate(alure.DeviceEnumeration.Basic)
+-        default: int = basic.index(devmgr.default_device_name(
+-            alure.DefaultDeviceType.Basic))
+-        basic[0], basic[default] = basic[default], basic[0]
++        default_name = devmgr.default_device_name(
++            alure.DefaultDeviceType.Basic)
++        if default_name in basic:
++            default: int = basic.index(default_name)
++            basic[0], basic[default] = basic[default], basic[0]
+         self.basic = tuple(basic)
+ 
+         cdef list full = devmgr.enumerate(alure.DeviceEnumeration.Full)
+-        default: int = full.index(devmgr.default_device_name(
+-            alure.DefaultDeviceType.Full))
+-        full[0], full[default] = full[default], full[0]
++        default_name = devmgr.default_device_name(
++            alure.DefaultDeviceType.Full)
++        if default_name in full:
++            default: int = full.index(default_name)
++            full[0], full[default] = full[default], full[0]
+         self.full = tuple(full)
+ 
+         cdef list capture = devmgr.enumerate(alure.DeviceEnumeration.Capture)
+-        default: int = capture.index(devmgr.default_device_name(
+-            alure.DefaultDeviceType.Capture))
+-        capture[0], capture[default] = capture[default], capture[0]
++        default_name = devmgr.default_device_name(
++            alure.DefaultDeviceType.Capture)
++        if default_name in capture:
++            default: int = capture.index(default_name)
++            capture[0], capture[default] = capture[default], capture[0]
+         self.capture = tuple(capture)
+ 
+     def __repr__(self) -> str:
