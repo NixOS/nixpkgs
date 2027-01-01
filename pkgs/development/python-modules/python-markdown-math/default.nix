@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "python-markdown-math";
-  version = "0.10";
+  version = "0.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mitya57";
     repo = "python-markdown-math";
     tag = finalAttrs.version;
-    hash = "sha256-mNea/gk6WHpdEbkt11QYRyrKFwgYlKbssCO4TDrNIy0=";
+    hash = "sha256-nlnNTTYiuZBWUZKCPYMBtkpPrhlyeCudjXqE9nzZWSg=";
   };
 
   build-system = [ setuptools ];
