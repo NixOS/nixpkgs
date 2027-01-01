@@ -143,7 +143,12 @@ stdenv.mkDerivation (finalAttrs: {
     "OPENBLAS_DYNAMIC_ARCH=1"
   ]
   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-    "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
+    (
+      if stdenv.hostPlatform.isDarwin then
+        "JULIA_CPU_TARGET=generic;apple-m1,clone_all"
+      else
+        "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
+    )
   ];
 
   postInstall = ''
