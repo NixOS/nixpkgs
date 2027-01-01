@@ -1,8 +1,8 @@
 { pkgs, ... }:
 {
   name = "merecat";
-  meta = with pkgs.lib.maintainers; {
-    maintainers = [ fgaz ];
+  meta = {
+    maintainers = [ ];
   };
 
   nodes.machine =
