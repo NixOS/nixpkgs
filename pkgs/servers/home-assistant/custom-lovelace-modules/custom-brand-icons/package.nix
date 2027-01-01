@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "custom-brand-icons";
-  version = "2026.12.2";
+  version = "2027.01.0";
 
   src = fetchFromGitHub {
     owner = "elax46";
     repo = "custom-brand-icons";
     tag = finalAttrs.version;
-    hash = "sha256-h2hF+hsgKYXB7YDm//p53sK0MYirYmtbtEnHvMY1Cuo=";
+    hash = "sha256-OhbAc7UpOjdeZU2zxPf875MgBVdnSDfZB3I8AAw/9ec=";
   };
 
-  npmDepsHash = "sha256-26rQxTc2hxYbmvd1dGjF52RqnKNEAn+JmbIA9XJCXQY=";
+  npmDepsHash = "sha256-gW+IIIEgZ505PT8+sU5P7yOYk5SZ2zOGHbuCmU+/Mks=";
 
   buildPhase = ''
     runHook preBuild
