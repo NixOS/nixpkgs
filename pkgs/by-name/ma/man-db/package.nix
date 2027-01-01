@@ -2,6 +2,7 @@
   buildPackages,
   gdbm,
   fetchFromGitLab,
+  fetchpatch,
   autoconf,
   automake,
   flex,
@@ -21,6 +22,7 @@
   pkg-config,
   stdenv,
   util-linuxMinimal,
+  zlib,
   zstd,
 }:
 
@@ -62,12 +64,21 @@ stdenv.mkDerivation (finalAttrs: {
     gdbm
     groff # (Yes, 'groff' is both native and build input)
     libiconv'
+    zlib
   ]
   ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libseccomp) [ libseccomp ];
   nativeCheckInputs = [ libiconv' ]; # for 'iconv' binary; make very sure it matches buildinput libiconv
 
   patches = [
     ./systemwide-man-db-conf.patch
+
+    # Preserve unterminated final lines in the zlib reader.
+    # https://gitlab.com/man-db/man-db/-/merge_requests/25
+    (fetchpatch {
+      name = "preserve-unterminated-final-lines.patch";
+      url = "https://gitlab.com/man-db/man-db/-/commit/81b381d0aff8fb3e033e4200ea52ac856d513351.patch";
+      hash = "sha256-GmB/juLLEq9Dox4nytnp4yuev1EPcX3v28vHI9qZsTk=";
+    })
   ];
 
   postPatch = ''
