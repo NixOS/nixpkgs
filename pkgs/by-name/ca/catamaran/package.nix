@@ -8,6 +8,9 @@ stdenvNoCC.mkDerivation {
   pname = "catamaran";
   version = "0-unstable-2024-03-02";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchzip {
     url = "https://www.1001fonts.com/download/catamaran.zip";
     stripRoot = false;
