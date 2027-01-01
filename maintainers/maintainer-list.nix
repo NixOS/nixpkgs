@@ -17413,6 +17413,12 @@
     githubId = 61109829;
     name = "Litchi Pi";
   };
+  liu-bits = {
+    email = "liu20150413@gmail.com";
+    github = "Liu-bits";
+    githubId = 305512939;
+    name = "Liu-bits";
+  };
   livnev = {
     email = "lev@liv.nev.org.uk";
     github = "livnev";
