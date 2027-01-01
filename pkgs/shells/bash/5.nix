@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  stdenvAdapters,
   buildPackages,
   fetchurl,
   updateAutotoolsGnuConfigScriptsHook,
@@ -150,7 +151,14 @@ lib.warnIf (withDocs != null)
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [ stdenv.cc.bintools ];
 
-    buildInputs = lib.optionals interactive [ readline ];
+    # Make sure getenv called by readline is bash's, not libSystem's.
+    # https://lists.gnu.org/archive/html/bug-bash/2027-01/msg00000.html
+    buildInputs = lib.optional interactive (
+      if stdenv.hostPlatform.isDarwin then
+        readline.override { stdenv = stdenvAdapters.makeStaticLibraries stdenv; }
+      else
+        readline
+    );
 
     enableParallelBuilding = true;
 
