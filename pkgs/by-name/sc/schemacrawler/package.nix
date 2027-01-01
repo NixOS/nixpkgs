@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "schemacrawler";
-  version = "18.0.3";
+  version = "18.2.0";
 
   src = fetchzip {
     url = "https://github.com/schemacrawler/SchemaCrawler/releases/download/v${finalAttrs.version}/schemacrawler-${finalAttrs.version}-bin.zip";
-    hash = "sha256-x0xFRaarOUQ1uSREnWwql0LMdXBVGAHZsT/QXf1Rfak=";
+    hash = "sha256-Tp57rtgA7vTmhCQ45QDoRqSPv4pDGHc27dTziJdXcm8=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
