@@ -74,7 +74,7 @@ in
     services.nitter = {
       enable = lib.mkEnableOption "Nitter, an alternative Twitter front-end";
 
-      package = lib.mkPackageOption pkgs "nitter" { };
+      package = lib.mkPackageOption pkgs "shitter" { };
 
       server = {
         address = lib.mkOption {
