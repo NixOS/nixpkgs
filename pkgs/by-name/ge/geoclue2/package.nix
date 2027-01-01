@@ -125,7 +125,6 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://gitlab.freedesktop.org/geoclue/geoclue/-/blob/${finalAttrs.version}/NEWS";
     maintainers = with lib.maintainers; [
       raskin
-      mimame
     ];
     platforms = with lib.platforms; linux ++ darwin;
     license = lib.licenses.lgpl2Plus;

@@ -45,7 +45,6 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/babarot/gomi";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
-      mimame
       ozkutuk
     ];
     mainProgram = "gomi";
