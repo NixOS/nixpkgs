@@ -7858,16 +7858,6 @@ with pkgs;
 
   sway-contrib = recurseIntoAttrs (callPackages ../applications/misc/sway-contrib { });
 
-  ikiwiki-full = ikiwiki.override {
-    bazaarSupport = false; # tests broken
-    cvsSupport = true;
-    docutilsSupport = true;
-    gitSupport = true;
-    mercurialSupport = true;
-    monotoneSupport = true;
-    subversionSupport = true;
-  };
-
   imagemagick_light = lowPrio (
     imagemagick.override {
       bzip2Support = false;
