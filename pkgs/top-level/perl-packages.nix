@@ -28548,6 +28548,19 @@ with self;
     };
   };
 
+  ImageMagickBig =
+    let
+      base = ImageMagick.overrideAttrs (old: {
+        inherit (pkgs.imagemagickBig) version src;
+        buildInputs = [ pkgs.imagemagickBig ];
+      });
+    in
+    base.overrideAttrs (old: {
+      buildInputs =
+        (old.buildInputs or [ ])
+        ++ lib.optional (!lib.any (drv: (drv.pname or "") == "perl") (old.buildInputs or [ ])) perl;
+    });
+
   PerlTidy = buildPerlPackage {
     pname = "Perl-Tidy";
     version = "20250711";

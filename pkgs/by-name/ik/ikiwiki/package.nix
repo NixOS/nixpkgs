@@ -6,7 +6,6 @@
   perlPackages,
   gettext,
   makeWrapper,
-  ImageMagick,
   which,
   highlight,
   gitSupport ? false,
@@ -57,7 +56,7 @@ stdenv.mkDerivation rec {
     LocaleGettext
     RpcXML
     XMLSimple
-    ImageMagick
+    ImageMagickBig
     YAML
     YAMLLibYAML
     HTMLTree
