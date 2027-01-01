@@ -7,13 +7,13 @@
 }:
 mkLibretroCore {
   core = "stella";
-  version = "0-unstable-2026-12-19";
+  version = "0-unstable-2026-12-31";
 
   src = fetchFromGitHub {
     owner = "stella-emu";
     repo = "stella";
-    rev = "64e84f89105bc86486ad4cab4039222b254e776d";
-    hash = "sha256-CgWC+rcOLcgqJ1ru0PkYoawyf+8/sJfmTEqSrRAWbSE=";
+    rev = "564f3344f47b258c16567201e007b9b7bf9764e0";
+    hash = "sha256-2E4hmGbdbgMclFpCW8kVWqqprsYa+0JfK0QsZ6SIovs=";
   };
 
   # Use the target of nixpkgs
