@@ -7,7 +7,9 @@
   python3,
   withDynarec ? stdenv.hostPlatform.isAarch32,
   runCommand,
-  hello-x86_32,
+  hello,
+  pkgsCross,
+  hello-x86_32 ? if stdenv.hostPlatform.isx86_32 then hello else pkgsCross.gnu32.hello,
 }:
 
 # Currently only supported on specific archs
