@@ -7,7 +7,7 @@
 buildGoModule {
   __structuredAttrs = true;
   pname = "prometheus-siebenmann-zfs-exporter";
-  version = "unstable-2022-08-17";
+  version = "0-unstable-2022-08-17";
 
   src = fetchFromGitHub {
     owner = "siebenmann";
