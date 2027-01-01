@@ -30,10 +30,16 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   meta = {
-    homepage = "http://www.videolan.org/developers/libdvdcss.html";
-    changelog = "https://code.videolan.org/videolan/libdvdcss/blob/${finalAttrs.src.tag}/NEWS";
     description = "Library for decrypting DVDs";
-    license = lib.licenses.gpl2;
+    homepage = "https://www.videolan.org/developers/libdvdcss.html";
+    changelog = "https://code.videolan.org/videolan/libdvdcss/-/blob/${finalAttrs.src.tag}/NEWS";
+    license =
+      with lib.licenses;
+      AND [
+        gpl2Plus
+        lgpl21Plus # dvdcss/version.h
+      ];
+    maintainers = with lib.maintainers; [ iamanaws ];
     platforms = lib.platforms.unix;
     pkgConfigModules = [ "libdvdcss" ];
   };
