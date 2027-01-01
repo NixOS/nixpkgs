@@ -3,6 +3,7 @@
   rustPlatform,
   stdenv,
   fetchFromGitHub,
+  fetchpatch2,
   atk,
   autoconf,
   automake,
@@ -62,17 +63,17 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gpclient";
-  version = "3.7.1";
+  version = "3.8.0";
 
   src = fetchFromGitHub {
     owner = "yuezk";
     repo = "GlobalProtect-openconnect";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iqKaXx7INfhlOEz5Boh45CJTsB5fxHkDR7rmpP8FOoI=";
+    hash = "sha256-3YzFXVT4DE2syBhqYeOLAsFvbq5U/xzIY7xXxEI9yeg=";
     fetchSubmodules = true;
   };
 
-  cargoHash = "sha256-y+3+O0kW+s9NQmUpIpIIzFXbJ3n6yCUicGwyOVd6Iok=";
+  cargoHash = "sha256-gs94jhHU7XJcxLyD5Xc2TABEHYH3d2XAS0MGo0/jMic=";
 
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--use-github-releases" ];
@@ -134,6 +135,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   patches = [
     (replaceVars ./diagnostics-runtime.patch {
       inherit runtimeShell runtimePath;
+    })
+    (fetchpatch2 {
+      url = "https://github.com/yuezk/GlobalProtect-openconnect/commit/4d9cfccd1a29091f475a331a655b12a0ccc927a6.patch?full_index=1";
+      hash = "sha256-bv8FzBRnDupnBhaJ8czLkRWW4uKmE7SWdStBlecanrE=";
     })
   ];
 
