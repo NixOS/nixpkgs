@@ -18,15 +18,15 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "qui";
-  version = "1.40.0";
+  version = "1.41.0";
   src = fetchFromGitHub {
     owner = "autobrr";
     repo = "qui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bybE2vD3jQovqzqtSsBGr1Mu4jaj/KfZh+3WS4APAzs=";
+    hash = "sha256-miVcC1QOrMwpH3N2fV8g7u3k1uWI830wuDs7wTSKiWg=";
   };
 
-  vendorHash = "sha256-K7JiV/R0RENiT7wcMLF5QiLUdGd1RxmYkfnOy9zcXJk=";
+  vendorHash = "sha256-0fVQiyNjoMp5C7fDATZTfae6m78cLykEyXNbgAypfwA=";
 
   preBuild = ''
     cp -rT ${finalAttrs.passthru.web} web/dist
@@ -52,10 +52,6 @@ buildGoModule (finalAttrs: {
         "TestCapabilityTableMatchesCaptures"
         "TestCategoryAndTagRulesMatchQBittorrent"
         "TestStatusRuleMatchesQBittorrent"
-      ]
-      # Creates a symlink differing only in case, which fails on case-insensitive filesystems
-      ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
-        "TestExecuteScan_KeepsFilesOfAPeerBehindASymlink/local,_peer_spells_the_scan_root_in_another_case"
       ];
     in
     [ "-skip=^${lib.join "$|^" skippedTests}$" ];
