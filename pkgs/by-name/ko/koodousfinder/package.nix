@@ -4,7 +4,7 @@
   fetchFromGitHub,
 }:
 
-python3.pkgs.buildPythonApplication {
+python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "koodousfinder";
   version = "0.3.0";
   pyproject = true;
@@ -12,10 +12,8 @@ python3.pkgs.buildPythonApplication {
   src = fetchFromGitHub {
     owner = "HuntDownProject";
     repo = "KoodousFinder";
-    # Not properly tagged, https://github.com/HuntDownProject/KoodousFinder/issues/7
-    #tag = "v${version}";
-    rev = "d9dab5572f44e5cd45c04e6fcda38956897855d1";
-    hash = "sha256-skCbt2lDKgSyZdHY3WImbr6CF0icrDPTIXNV1736gKk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-u7NHwscBs4eLxzTJI6sV5PLhV2p2hR6B/RTOKgPzGT8=";
   };
 
   pythonRelaxDeps = [ "keyring" ];
@@ -24,7 +22,9 @@ python3.pkgs.buildPythonApplication {
 
   dependencies = with python3.pkgs; [
     keyring
+    pydantic
     requests
+    stix2
   ];
 
   # Project has no tests, re-check with next release
@@ -33,9 +33,11 @@ python3.pkgs.buildPythonApplication {
   pythonImportsCheck = [ "koodousfinder" ];
 
   meta = {
-    description = "Tool to allows users to search for and analyze Android apps";
+    description = "Tool that allows users to search for and analyze Android apps";
     homepage = "https://github.com/HuntDownProject/KoodousFinder";
+    changelog = "https://github.com/HuntDownProject/KoodousFinder/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
+    mainProgram = "koodousfinder";
   };
-}
+})
