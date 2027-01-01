@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "logdy";
-  version = "0.20.2";
+  version = "0.24.0";
 
   src = fetchFromGitHub {
     owner = "logdyhq";
     repo = "logdy-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-g8FelHr3bDdDYKuLYRDpGsoEP/l1EGUsisZ0HXJWf1E=";
+    hash = "sha256-z0AUEm3uX4C5BSUTHKWzdmFdoLX1KmcbRNzn01Cs00M=";
   };
 
-  vendorHash = "sha256-S9YPUCQUzh/zffA5EySthMl1aATJl+IehWTlwJfUoRs=";
+  vendorHash = "sha256-/2DtcmYrAQl9sjsu33vtNlkFUmJrYjmrkXl2hzmcxK4=";
 
   ldflags = [
     "-X 'main.Version=${finalAttrs.version}'"
