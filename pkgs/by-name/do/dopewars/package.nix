@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dopewars";
-  version = "1.7.0";
+  version = "1.7.1";
 
   src = fetchFromGitHub {
     owner = "benmwebb";
     repo = "dopewars";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-SDrYkASLqr/wXyRmu449OeBCBsZSHZCrIO0MUnND+Ho=";
+    hash = "sha256-3VhpjnuS8kxjvBEOixU/Gk71W4KptYcJQyrFEv+sWic=";
   };
 
   nativeBuildInputs = [
