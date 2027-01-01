@@ -1068,23 +1068,6 @@ with pkgs;
     hello-x86_64 = if stdenv.hostPlatform.isx86_64 then hello else pkgsCross.gnu64.hello;
   };
 
-  box86 =
-    let
-      args = {
-        hello-x86_32 = if stdenv.hostPlatform.isx86_32 then hello else pkgsCross.gnu32.hello;
-      };
-    in
-    if stdenv.hostPlatform.is32bit then
-      callPackage ../applications/emulators/box86 args
-    else if stdenv.hostPlatform.isx86_64 then
-      pkgsCross.gnu32.callPackage ../applications/emulators/box86 args
-    else if stdenv.hostPlatform.isAarch64 then
-      pkgsCross.armv7l-hf-multiplatform.callPackage ../applications/emulators/box86 args
-    else if stdenv.hostPlatform.isRiscV64 then
-      pkgsCross.riscv32.callPackage ../applications/emulators/box86 args
-    else
-      throw "Don't know 32-bit platform for cross from: ${stdenv.hostPlatform.stdenv}";
-
   fceux-qt5 = fceux.override { ___qtVersion = "5"; };
   fceux-qt6 = fceux.override { ___qtVersion = "6"; };
 
