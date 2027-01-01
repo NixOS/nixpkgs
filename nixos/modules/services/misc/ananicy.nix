@@ -152,7 +152,7 @@ in
     systemd = {
       packages = [ cfg.package ];
       services.ananicy-cpp = {
-        wantedBy = [ "default.target" ];
+        wantedBy = [ "multi-user.target" ];
         serviceConfig.Delegate = "yes";
       };
     };
