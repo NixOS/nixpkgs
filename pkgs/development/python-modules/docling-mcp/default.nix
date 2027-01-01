@@ -30,14 +30,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "docling-mcp";
-  version = "3.3.0";
+  version = "3.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "docling-project";
     repo = "docling-mcp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3xSk9EvRPS508bOpxiyLNAsysp7+58AIFiMB64fzkqA=";
+    hash = "sha256-J88aUOvnHPVzoZctiuQR8zq/xwWrYefXrXL2vkRCNJQ=";
   };
 
   pythonRemoveDeps = [
