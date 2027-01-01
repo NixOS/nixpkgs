@@ -20,15 +20,14 @@
   ndindex,
   numexpr,
   numpy,
-  httpx,
   threadpoolctl,
-  pydantic,
   rich,
 
   # optional dependencies
   fsspec,
   h5py,
   hdf5plugin,
+  httpx,
   matplotlib,
   pillow,
   pyarrow,
@@ -56,7 +55,7 @@ let
 in
 buildPythonPackage rec {
   pname = "blosc2";
-  version = "4.17.0";
+  version = "4.18.0";
   pyproject = true;
 
   srcs = [
@@ -64,7 +63,7 @@ buildPythonPackage rec {
       owner = "Blosc";
       repo = "python-blosc2";
       tag = "v${version}";
-      hash = "sha256-j8LAKT2b/fsDH6Qt1T/nV33eXzFe12Knx5kbLuPnhIk=";
+      hash = "sha256-V/N5cSw9jUHoTzxhZZ0E/dRaceHkpRY0+2OKLuvyzYw=";
     })
     (fetchFromGitHub {
       name = "miniexpr";
@@ -157,11 +156,8 @@ buildPythonPackage rec {
     numexpr
     numpy
     threadpoolctl
-    pydantic
     rich
-    httpx
-  ]
-  ++ httpx.optional-dependencies.http2;
+  ];
 
   nativeCheckInputs = [
     aiohttp
@@ -175,6 +171,7 @@ buildPythonPackage rec {
     textual
     textual-plotext
   ]
+  ++ optional-dependencies.remote
   ++ lib.optionals runTorchTests [ torch ];
 
   disabledTestMarks = [
@@ -216,8 +213,8 @@ buildPythonPackage rec {
   optional-dependencies = rec {
     fsspec = [
       fsspec
-      fsspec.optional-dependencies.http
-    ];
+    ]
+    ++ fsspec.optional-dependencies.http;
     hdf5 = [
       h5py
       hdf5plugin
@@ -230,6 +227,10 @@ buildPythonPackage rec {
       matplotlib
     ];
     parquet = [ pyarrow ];
+    remote = [
+      httpx
+    ]
+    ++ httpx.optional-dependencies.http2;
     tui = [
       textual
       textual-plotext
