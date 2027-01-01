@@ -49,6 +49,7 @@ pkgs.stdenv.mkDerivation rec {
   desktopItem = pkgs.makeDesktopItem {
     name = "ida-pro";
     exec = "ida";
+    icon = pname;
     comment = meta.description;
     desktopName = "IDA Pro";
     genericName = "Interactive Disassembler";
@@ -152,6 +153,8 @@ pkgs.stdenv.mkDerivation rec {
     }
 
     ${patchScript}
+
+    install -Dm644 "$IDADIR/appico.png" "$out/share/icons/hicolor/128x128/apps/${pname}.png"
 
     # Link the exported libraries to the output.
     for lib in $IDADIR/*.so $IDADIR/*.so.6; do
