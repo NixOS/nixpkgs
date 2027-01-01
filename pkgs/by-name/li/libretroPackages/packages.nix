@@ -12,6 +12,8 @@ lib.makeScope newScope (self: {
 
   azahar = self.callPackage ./cores/azahar.nix { };
 
+  b2 = self.callPackage ./cores/b2.nix { };
+
   beetle-gba = self.callPackage ./cores/beetle-gba.nix { };
 
   beetle-lynx = self.callPackage ./cores/beetle-lynx.nix { };
