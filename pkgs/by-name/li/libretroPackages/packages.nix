@@ -259,6 +259,8 @@ lib.makeScope newScope (self: {
 
   twenty-fortyeight = self.callPackage ./cores/twenty-fortyeight.nix { };
 
+  uzdoom = self.callPackage ./cores/uzdoom.nix { };
+
   uzem = self.callPackage ./cores/uzem.nix { };
 
   vba-m = self.callPackage ./cores/vba-m.nix { };
