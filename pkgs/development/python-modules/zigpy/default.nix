@@ -24,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zigpy";
-  version = "2.5.2";
+  version = "2.5.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zigpy";
     repo = "zigpy";
     tag = finalAttrs.version;
-    hash = "sha256-CVxerMprGV81FjiqM8OVCXHao/R7b8fvXqmBGVQCtUU=";
+    hash = "sha256-Uwc824eYV8XVuI5vTULZkodb4pbGp8yn1ABdBPxAXMI=";
   };
 
   postPatch = ''
