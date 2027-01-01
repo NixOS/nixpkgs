@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "webdav";
-  version = "6.0.2";
+  version = "6.0.3";
 
   src = fetchFromGitHub {
     owner = "hacdias";
     repo = "webdav";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qR3H2LF9Y23bGXALcBj9J/elP+4HcMvVyjYIS8bQPdQ=";
+    hash = "sha256-vx/GhwZEso3J9iBuXVrh69/3No3uw+xC6zsgO0VkiY8=";
   };
 
   vendorHash = "sha256-ZWJFuTZSBvg5rHp2K/GyDU7vTuw1cCyJpsVs+VAnseY=";
