@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gumbo";
-  version = "0.14.1";
+  version = "0.14.2";
 
   src = fetchFromCodeberg {
     owner = "gumbo-parser";
     repo = "gumbo-parser";
     rev = finalAttrs.version;
-    hash = "sha256-ir63pDxENWAz1PNPBfjev2Sg46yaRNkE6cBjeuIudfY=";
+    hash = "sha256-55At4jOWZs0cRMA2HGOuo8kTEsjax5la0fP17+VD0lo=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
