@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "libretro-shaders-slang";
-  version = "0-unstable-2026-12-13";
+  version = "0-unstable-2026-12-30";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "slang-shaders";
-    rev = "3f4b8a3570d77de3f954effe053f62e855350885";
-    hash = "sha256-fU0GPjavlyaoTeRi7KBAGnjTMO51tpijH7XY3gFghvE=";
+    rev = "b928704cf8fc74e815509045270bcdbbfce24b29";
+    hash = "sha256-80CVhQkkkQ/fy+z+h8u/s1/kZP3sYC2SVwcLk491I8w=";
   };
 
   dontConfigure = true;
