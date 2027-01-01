@@ -2,23 +2,23 @@
   lib,
   stdenv,
   fetchurl,
-  fltk_1_3,
+  fltk_1_4,
   libjpeg,
   eudev,
   pkg-config,
 }:
 
 stdenv.mkDerivation rec {
-  version = "2.0.12";
+  version = "2.1.00";
   pname = "flrig";
 
   src = fetchurl {
     url = "mirror://sourceforge/fldigi/flrig-${version}.tar.gz";
-    hash = "sha256-wW3AB7aOe+Xas2M4EIXQvFyIQpBhFuzZ4W7nXJ1azL8=";
+    hash = "sha256-NCh1iNHL/wgVE6wdVKkRiYpr/eOlyjvYgfgGdwTxShI=";
   };
 
   buildInputs = [
-    fltk_1_3
+    fltk_1_4
     libjpeg
     eudev
   ];
@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
     pkg-config
   ];
 
-  env.FLTK_CONFIG = lib.getExe' (lib.getDev fltk_1_3) "fltk-config";
+  env.FLTK_CONFIG = lib.getExe' (lib.getDev fltk_1_4) "fltk-config";
 
   meta = {
     description = "Digital modem rig control program";
