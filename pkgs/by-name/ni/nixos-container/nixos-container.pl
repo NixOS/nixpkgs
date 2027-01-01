@@ -294,6 +294,7 @@ if ($action eq "create") {
     mkpath($profileDir, 0, 0700);
     $profileDir = "$profileDir/$containerName";
     mkpath($profileDir, 0, 0755);
+    my $gcRootsDir = "/nix/var/nix/gcroots/per-container/$containerName";
 
     # Build/set the initial configuration.
     if (defined $flake) {
@@ -303,7 +304,7 @@ if ($action eq "create") {
     if (defined $systemPath) {
         system("nix-env", "-p", "$profileDir/system", "--set", $systemPath) == 0
             or do {
-                clearContainerState($profileDir, "$profileDir/$containerName", $root, $confFile);
+                clearContainerState($profileDir, $gcRootsDir, $root, $confFile);
                 die "$0: failed to set initial container configuration\n";
             };
     } else {
@@ -317,7 +318,7 @@ if ($action eq "create") {
                "-I", "nixos-config=$nixosConfigFile", "-f", "$nixenvF",
                "--set", "-A", "system", @nixFlags) == 0
             or do {
-                clearContainerState($profileDir, "$profileDir/$containerName", $root, $confFile);
+                clearContainerState($profileDir, $gcRootsDir, $root, $confFile);
                 die "$0: failed to build initial container configuration\n"
             };
     }
