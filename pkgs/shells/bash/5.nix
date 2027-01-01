@@ -235,6 +235,13 @@ lib.warnIf (withDocs != null)
             }
           }
 
+          ${lib.optionalString stdenv.buildPlatform.isDarwin ''
+            # Login shells ignore a missing /etc/profile but report sandbox denials.
+            mkdir "$HOME/etc"
+            echo 'root:x:0:0:root:/root:/bin/sh' > "$HOME/etc/passwd"
+            NIX_REDIRECTS+=":/etc=$HOME/etc"
+          ''}
+
           disabled_checks=(
             # Unsets PATH and breaks, not clear
             run-execscript
