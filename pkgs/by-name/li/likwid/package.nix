@@ -6,6 +6,7 @@
   replaceVars,
   coreutils,
   gnugrep,
+  gnuplot,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -29,7 +30,13 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  postPatch = "patchShebangs bench/ perl/";
+  postPatch = ''
+    patchShebangs bench/ perl/
+
+    substituteInPlace perl/feedGnuplot \
+      --replace-fail "'gnuplot --version |'" "'${lib.getExe gnuplot} --version |'" \
+      --replace-fail '"|gnuplot ' '"|${lib.getExe gnuplot} '
+  '';
 
   makeFlags = [ "PREFIX=$(out)" ];
 
