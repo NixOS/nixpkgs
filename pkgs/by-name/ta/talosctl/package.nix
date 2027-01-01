@@ -12,16 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "talosctl";
-  version = "1.14.8";
+  version = "1.15.0";
 
   src = fetchFromGitHub {
     owner = "siderolabs";
     repo = "talos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yqBc9gJVZm8LSK3v3yM4EBCyrZftYV3IE2NA0bgWwKo=";
+    hash = "sha256-G9HIAmOdBcVM8lU8ip0MLQK/3NeYfnRmsn5N7FyTYk8=";
   };
 
-  vendorHash = "sha256-VvsVu9l/U4J9I1zgiEq/AN1tCWL+Ak9JCXTTtO3V+Po=";
+  vendorHash = "sha256-B/6ELxuxdogpn6hlQEjmUIRKToH08QDXV+X3dLGY1wY=";
 
   postPatch = lib.optionalString withQemu ''
     substituteInPlace pkg/provision/providers/qemu/arch.go \
