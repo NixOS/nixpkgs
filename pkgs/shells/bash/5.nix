@@ -3,6 +3,7 @@
   stdenv,
   stdenvAdapters,
   buildPackages,
+  fetchpatch,
   fetchurl,
   updateAutotoolsGnuConfigScriptsHook,
   bison,
@@ -200,10 +201,20 @@ lib.warnIf (withDocs != null)
         };
 
         patches = attrs.patches or [ ] ++ [
-          # See commit comment, also submitted upstream: https://lists.gnu.org/archive/html/bug-bash/2025-10/msg00054.html
-          ./fail-tests.patch
-          # See commit comment, also submitted upstream: https://lists.gnu.org/archive/html/bug-bash/2025-10/msg00055.html
-          ./failed-tests-output.patch
+          (fetchpatch {
+            name = "report-test-failures.patch";
+            url = "https://github.com/mirror/bash/commit/2a645237d3a0de3c758cd0df322973ce9446b94f.patch";
+            hash = "sha256-uMWNO22WR+8sN7b7qvZTLam/XHGleWDb8zzF/0enAWI=";
+            stripLen = 1;
+            includes = [ "run-all" ];
+          })
+          (fetchpatch {
+            name = "fix-test-exit-status.patch";
+            url = "https://github.com/mirror/bash/commit/c299f535be51179b1e0c989ad9ba4365e182ec28.patch";
+            hash = "sha256-b36kfH2gC8UHLUSzBSgZAg1biU7/cFdOzdiVhTWxoeI=";
+            stripLen = 1;
+            includes = [ "run-all" ];
+          })
           # The run-builtins test _almost_ succeeds, only has a bit of PATH trouble
           # and some odd terminal column mismatch
           ./fix-builtins-tests.patch
@@ -213,7 +224,7 @@ lib.warnIf (withDocs != null)
 
         preCheck = attrs.preCheck or "" + ''
           # Allows looking at actual outputs for failed tests
-          export BASH_TSTOUT_KEEPDIR=$(mktemp -d)
+          export BASH_TSTOUT_SAVEDIR=$(mktemp -d)
           export HOME=$(mktemp -d)
           export NIX_REDIRECTS=${
             lib.concatMapAttrsStringSep ":" (name: value: "${name}=${value}") {
