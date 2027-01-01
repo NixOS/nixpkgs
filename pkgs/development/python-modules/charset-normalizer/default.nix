@@ -7,6 +7,7 @@
   pytestCheckHook,
   requests,
   setuptools,
+  stdenv,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -31,6 +32,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   env.CHARSET_NORMALIZER_USE_CYTHON = "1";
+
+  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ stdenv.cc.cc.libllvm ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
