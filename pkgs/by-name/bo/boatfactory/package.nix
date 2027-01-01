@@ -30,6 +30,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "boatfactory";
   version = "12.4.0";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchurl {
     url = "https://github.com/zozo123/boat-factory/releases/download/v${finalAttrs.version}/boatfactory-${platform}";
     inherit hash;

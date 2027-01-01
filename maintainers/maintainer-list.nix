@@ -34124,15 +34124,15 @@
     githubId = 32224410;
     name = "Zoe Roux";
   };
-  zozo123 = {
-    github = "zozo123";
-    githubId = 553010;
-    name = "Yossi Eliaz";
-  };
   zowoq = {
     github = "zowoq";
     githubId = 59103226;
     name = "zowoq";
+  };
+  zozo123 = {
+    github = "zozo123";
+    githubId = 553010;
+    name = "Yossi Eliaz";
   };
   zraexy = {
     email = "zraexy@gmail.com";
