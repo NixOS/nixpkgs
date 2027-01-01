@@ -506,10 +506,16 @@ def list_generations(profile: Profile) -> list[GenerationJson]:
             logger.debug("could not get configuration revision: %s", ex)
             j = {}
 
+        try:
+            label = (generation_path / "nixos-version").read_text().strip()
+        except (OSError, UnicodeDecodeError) as ex:
+            logger.debug("could not read generation label: %s", ex)
+            label = j.get("nixosVersion", "Unknown")
+
         return GenerationJson(
             generation=generation.id,
             date=generation.timestamp,
-            nixosVersion=j.get("nixosVersion", "Unknown"),
+            nixosVersion=label,
             kernelVersion=j.get("kernelVersion", "Unknown"),
             configurationRevision=j.get("configurationRevision", "Unknown"),
             specialisations=j.get("specialisations", []),

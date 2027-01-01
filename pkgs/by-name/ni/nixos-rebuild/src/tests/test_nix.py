@@ -583,6 +583,11 @@ def test_list_generations(
     mock_get_generations: Mock,
     tmp_path: Path,
 ) -> None:
+    profile = m.Profile("system", tmp_path / "system")
+    generation = tmp_path / "system-2-link"
+    generation.mkdir()
+    (generation / "nixos-version").write_text("my-custom-label")
+
     # happy path
     mock_run.return_value = CompletedProcess(
         args=[],
@@ -596,14 +601,14 @@ def test_list_generations(
             }
         ),
     )
-    assert n.list_generations(m.Profile("system", tmp_path)) == [
+    assert n.list_generations(profile) == [
         {
             "configurationRevision": "3f0180ea99a4c8277961825ec5fca2b50a0eca75",
             "current": True,
             "date": "2024-11-07 23:54:17",
             "generation": 2,
             "kernelVersion": "7.2.8",
-            "nixosVersion": "26.11.20260925.e94cb15",
+            "nixosVersion": "my-custom-label",
             "specialisations": ["foo", "bar"],
         },
         {
@@ -619,14 +624,14 @@ def test_list_generations(
 
     # parsing invalid JSON
     mock_run.return_value = CompletedProcess(args=[], returncode=0, stdout="garbage")
-    assert n.list_generations(m.Profile("system", tmp_path)) == [
+    assert n.list_generations(profile) == [
         {
             "configurationRevision": "Unknown",
             "current": True,
             "date": "2024-11-07 23:54:17",
             "generation": 2,
             "kernelVersion": "Unknown",
-            "nixosVersion": "Unknown",
+            "nixosVersion": "my-custom-label",
             "specialisations": [],
         },
         {
@@ -642,14 +647,14 @@ def test_list_generations(
 
     # error calling nixos-version
     mock_run.side_effect = CalledProcessError(returncode=1, cmd=[])
-    assert n.list_generations(m.Profile("system", tmp_path)) == [
+    assert n.list_generations(profile) == [
         {
             "configurationRevision": "Unknown",
             "current": True,
             "date": "2024-11-07 23:54:17",
             "generation": 2,
             "kernelVersion": "Unknown",
-            "nixosVersion": "Unknown",
+            "nixosVersion": "my-custom-label",
             "specialisations": [],
         },
         {
