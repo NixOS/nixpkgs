@@ -1,3 +1,19 @@
+Bash truncates the source synopsis one character earlier in UTF-8.
+Run the first help listing in C and keep the second in en_US.UTF-8.
+Submitted upstream: https://lists.gnu.org/archive/html/bug-bash/2027-01/msg00001.html
+
+diff --git tests/builtins.tests tests/builtins.tests
+--- tests/builtins.tests
++++ tests/builtins.tests
+@@ -308,7 +308,7 @@
+ ${THIS_SH} ./builtins9.sub
+
+ # help tests
+-${THIS_SH} ./builtins10.sub
++LC_ALL=C ${THIS_SH} ./builtins10.sub
+
+ # ulimit tests
+ ${THIS_SH} ./builtins11.sub
 diff --git tests/builtins.right tests/builtins.right
 index d708c18..32b2cfd 100644
 --- tests/builtins.right
