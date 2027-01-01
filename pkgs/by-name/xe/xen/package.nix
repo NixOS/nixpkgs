@@ -187,6 +187,66 @@ stdenv.mkDerivation (finalAttrs: {
     (replaceVars ./0002-scripts-external-executable-calls.patch scriptDeps)
 
     (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa533.patch";
+      hash = "sha256-c/2fZk+64uQYK6QzdOB4bXycsdr8nY48KGy3Hl5Bi+Q=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa534-4.20.patch";
+      hash = "sha256-5pKRUnaiiDsV5N45ZfjqNLL2QnGacZJHfV8Yj96yoyA=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa536.patch";
+      hash = "sha256-h+C9KjvHAZi/NID0Bi9RwPsr6H8qISgCPZAcIEVXXVQ=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa537.patch";
+      hash = "sha256-IcKpeMV3+hJ87YywwOdASpAuZPNYaiAFnjEINCH6y3Y=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa538.patch";
+      hash = "sha256-kYLQTqJQudmLYi3bcOJv8vR7lD+t2DJtJzc5tYvoL2E=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa539.patch";
+      hash = "sha256-axESW5qTOWcJONs18iSDU63Od+VCsa6xCDdJ/DWCuoE=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa540-4.21.patch";
+      hash = "sha256-8JQtWMS7fGAaQ1H1Yu/Mj/2RdJ+tpePahctYMgqkP/Y=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa541.patch";
+      hash = "sha256-Q5Id12Ctdf+MWxUdCwpvz3DTnRH8k6reWs3XkcVlPVI=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa548.patch";
+      hash = "sha256-jXvra7isrkeIgyBLxOxw8CoDZuGzv90x8yfE5B88Cvk=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa549.patch";
+      hash = "sha256-v5/sc0YYkvzMNHq6V8BSGlWkZEsD3w8hJPuNlW4yMpI=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa550.patch";
+      hash = "sha256-r/MNk4RbQDs86pytTowJ0is0JgJztLz5E7g577WsPt4=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa551-4.20.patch";
+      hash = "sha256-PSRJDWNaifGX1xyFdLmdT4e9883uf9zQZCUIn925DEg=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.20-1.patch";
+      hash = "sha256-mO5oFL+67uHJcEXE3gId2+8nEUVGGk3uUE3dedKhQbY=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa552/xsa552-4.20-2.patch";
+      hash = "sha256-X8CSFz6bEFAl+GEYsVKT4FbcJnjvT14zdzUE/GWlw6M=";
+    })
+    (fetchpatch {
+      url = "https://xenbits.xenproject.org/xsa/xsa553.patch";
+      hash = "sha256-0qq0x0ETuRJq2jxibZQSLjxDPCYQt2M+tEt1SehBJbk=";
+    })
+    (fetchpatch {
       url = "https://xenbits.xenproject.org/xsa/xsa542-4.22.patch";
       hash = "sha256-Qmwer2CHMlKe1SSFiyC48dpgBlhM0ViFkfWgtNITX5g=";
     })
