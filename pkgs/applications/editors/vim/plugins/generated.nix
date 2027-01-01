@@ -15316,6 +15316,19 @@ final: prev: {
     meta.hydraPlatforms = [ ];
   };
 
+  plugman-nvim = buildVimPlugin {
+    pname = "plugman.nvim";
+    version = "0-unstable-2027-01-01";
+    src = fetchgit {
+      url = "https://codeberg.org/arduinohatesme/plugman.nvim";
+      rev = "ed1fea5c1622abc530e715e9e4c1d090d70e74c7";
+      hash = "sha256-MFK06RlUnaov7OJBQeHieYB4iAqnbtOGNuzdgMOkDxw=";
+    };
+    meta.homepage = "https://codeberg.org/arduinohatesme/plugman.nvim";
+    meta.license = unfree;
+    meta.hydraPlatforms = [ ];
+  };
+
   poimandres-nvim = buildVimPlugin {
     pname = "poimandres.nvim";
     version = "0.6.0-unstable-2024-10-19";
