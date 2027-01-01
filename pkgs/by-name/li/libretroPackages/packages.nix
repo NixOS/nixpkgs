@@ -10,6 +10,8 @@ lib.makeScope newScope (self: {
 
   applewin = self.callPackage ./cores/applewin.nix { };
 
+  armsx2 = self.callPackage ./cores/armsx2.nix { };
+
   atari800 = self.callPackage ./cores/atari800.nix { };
 
   azahar = self.callPackage ./cores/azahar.nix { };
