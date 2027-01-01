@@ -1,0 +1,16 @@
+{
+  "version": "1.0.1",
+  "commit": "fd6318a2a8b1aeb29f554dc25d55aaaa8febbdb0",
+  "terminfo": "sha256-VCmeFfEOY8LJh9G3AzRxGkobgU3ASRmhY3bSrDvjX3w=",
+  "hashes": {
+    "rex-darwin-arm64.zip": "66ffcdd147bd639cdf863b9cce2a3241091cba13080577c12000475673bb5d9f",
+    "rex-freebsd-amd64.tar.gz": "98a9d9982f3f9e25862bfe8572db25f315d4acaa4d167c3d7909953d19acdcd5",
+    "rex-freebsd-arm64.tar.gz": "29d0b7b383cf271a5c5f59206db1dbadbcc6db0b4c8a8b28aee243f47c4cba5e",
+    "rex-linux-amd64-musl.tar.gz": "44ea2a029634a49a3142dea7227083b9f811277df3987a1a367d9e1a85d84fb7",
+    "rex-linux-amd64.tar.gz": "5edbd023e837b88cc376b547ac0c8408091930ba61cb941e5b429da1e22a19ac",
+    "rex-linux-arm64-musl.tar.gz": "771ed5ca4d622cea9b92ad0d7e68a16f56248ad558dc9ec18f15a560b9537d49",
+    "rex-linux-arm64.tar.gz": "8668f9a895c444e18c6df83094e290cdb920c5ae7cbc92eb4d3e12fc10d05cea",
+    "rex-windows-amd64.zip": "2111c3e53295ca0877a0a840fbff7c165aa19194f2b17adf3e14bc9aa0869c22",
+    "rex-windows-arm64.zip": "c197f6d8fce08a86e5475a6162ee328bd646e763cfc0ead58d534464d98f087f"
+  }
+}
