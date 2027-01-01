@@ -12,11 +12,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "gprojector";
-  version = "3.4.8";
+  version = "3.4.9";
 
   src = fetchzip {
     url = "https://www.giss.nasa.gov/tools/gprojector/download/G.ProjectorJ-${finalAttrs.version}.tgz";
-    hash = "sha256-56CWuPp9Nu63yGn13AAZrvwE1xvKDZ7Idjbn2hbk0sI=";
+    hash = "sha256-F4sL5PFwCCUHJWPmO7/9yqMjcudxYOPMbqxE2pCNI8Q=";
   };
 
   desktopItems = [
