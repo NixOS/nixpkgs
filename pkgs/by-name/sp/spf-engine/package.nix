@@ -18,6 +18,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     python3Packages.flit-core
   ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   dependencies = with python3Packages; [
     pyspf
     dnspython
