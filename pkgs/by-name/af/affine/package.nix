@@ -65,6 +65,9 @@ stdenv.mkDerivation (finalAttrs: {
     '';
   };
 
+  # zip extraction fails on newer nodejs versions without this fix
+  patches = [ ./bump-yauzl.patch ];
+
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
     hash = "sha256-vZkKFUaNe9iIAkdUfXnnuD2lM6kuzwqj1Dyt5GAgXsM=";
@@ -73,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
   # keep yarnOfflineCache same output style with offlineCache = yarn-berry.fetchYarnBerryDeps { inherit (finalAttrs) src missingHashes; hash = "" };
   yarnOfflineCache = stdenvNoCC.mkDerivation {
     name = "yarn-offline-cache";
-    inherit (finalAttrs) src;
+    inherit (finalAttrs) src patches;
     nativeBuildInputs = [
       yarn-berry
       cacert
@@ -117,7 +120,7 @@ stdenv.mkDerivation (finalAttrs: {
       '';
     dontInstall = true;
     outputHashMode = "recursive";
-    outputHash = "sha256-gje8iTCiy3N/zYRuf/CGUVfGw0RSVXTPu4SjnE9+OY8=";
+    outputHash = "sha256-kHFh8rXKMFwoZs4la8uq0BGZ0o6XC6thcNFZfH+KCRw=";
   };
 
   buildInputs = lib.optionals hostPlatform.isDarwin [
