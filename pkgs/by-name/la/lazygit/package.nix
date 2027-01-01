@@ -5,6 +5,8 @@
   lazygit,
   testers,
   nix-update-script,
+  stdenv,
+  installShellFiles,
 }:
 buildGoModule (finalAttrs: {
   pname = "lazygit";
@@ -24,6 +26,17 @@ buildGoModule (finalAttrs: {
     "-X main.version=${finalAttrs.version}"
     "-X main.buildSource=nix"
   ];
+
+  nativeBuildInputs = [
+    installShellFiles
+  ];
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd lazygit \
+      --bash <($out/bin/lazygit completion bash) \
+      --fish <($out/bin/lazygit completion fish) \
+      --zsh <($out/bin/lazygit completion zsh)
+  '';
 
   passthru = {
     tests.version = testers.testVersion { package = lazygit; };
