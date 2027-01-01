@@ -223,9 +223,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ finalAttrs.buildFeatures;
 
   env = {
-    # Installed binaries are stripped during fixup, so delete.
-    CARGO_PROFILE_RELEASE_DEBUG = "false";
-
     ALLOW_MISSING_LICENSES = true;
     # Setting this environment variable allows to disable auto-updates
     # https://zed.dev/docs/development/linux#notes-for-packaging-zed
