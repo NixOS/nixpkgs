@@ -7,9 +7,8 @@
   pkg-config,
   aws-lc,
   cacert,
-  coreutils,
   gitMinimal,
-  nodejs_24,
+  nodejs,
   writableTmpDirAsHomeHook,
   versionCheckHook,
   nix-update-script,
@@ -17,17 +16,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "arbitre";
-  version = "3.2.0";
+  version = "3.3.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "arbitre";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ub8JLkw7vcxTZ/DPKiA+nrFB3g7PQeaGWOVy+tTbWcM=";
+    hash = "sha256-1GqxWjevc3SX1Dr7JAmS9GJEprCJk/mYVao+mcYlE2g=";
   };
 
-  cargoHash = "sha256-WcpYuNxxDaFYPwqP5mx+trG6RzlDjy7FBavs74shQiY=";
+  cargoHash = "sha256-WxCOQvV0anA8EO0cZtNrg3qqu1BMHtRa+z+ZKRJf0XI=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -38,12 +37,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
   ];
 
-  postPatch = ''
-    # Command::new("sleep").env_clear() clears PATH, so lookup fails outside FHS
-    substituteInPlace crates/arbitre-runner/tests/sandbox_escape/linux.rs \
-      --replace-fail 'Command::new("sleep")' 'Command::new("${lib.getExe' coreutils "sleep"}")'
-  '';
-
   cargoBuildFlags = [ "--package=arbitre" ];
 
   cargoTestFlags = [
@@ -51,11 +44,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--exclude=arbitre-wasm"
     "--exclude=xtask"
   ];
-
-  # containers tests assert plain-text output without ANSI color escapes
-  preCheck = ''
-    export NO_COLOR=1
-  '';
 
   checkFlags = [
     # Needs network access to fetch jdx/workflows
@@ -67,8 +55,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeCheckInputs = [
     cacert
     gitMinimal
-    # node_action_pre_post_state requires Node.js 24 (`using: node24`)
-    nodejs_24
+    nodejs
     writableTmpDirAsHomeHook
   ];
 
