@@ -25,14 +25,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "django-structlog";
-  version = "11.0.0";
+  version = "12.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jrobichaud";
     repo = "django-structlog";
     tag = finalAttrs.version;
-    hash = "sha256-8shICYmgl1u0dHNjK09QMxuwCJiS1zBKbcQtRB73gdw=";
+    hash = "sha256-4q3E1GTqh2e0j2x8QXxazjVRuYkQSY7Ud0H4h2UrI6E=";
   };
 
   build-system = [ setuptools ];
