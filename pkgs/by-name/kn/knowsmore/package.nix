@@ -16,6 +16,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     hash = "sha256-duNYODXWYAXAx6zjhtmiHNdImipJsGoalpfVpnuAzq4=";
   };
 
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail 'version=meta["__version__"],' 'version="${finalAttrs.version}",'
+  '';
+
   pythonRelaxDeps = [
     "neo4j"
     "urllib3"
