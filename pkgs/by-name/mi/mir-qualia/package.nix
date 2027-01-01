@@ -7,15 +7,16 @@
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mir.qualia";
   version = "2.0.0";
-  format = "setuptools";
-  doCheck = false; # 2.0.0-released pytests are broken
-
-  buildInputs = with python3Packages; [ pytest ];
+  pyproject = true;
 
   src = fetchurl {
     url = "mirror://pypi/m/mir.qualia/mir.qualia-${finalAttrs.version}.tar.gz";
-    sha256 = "1ybq6jb5clh9hw0sp3idp4hjv2gkm9yiaph48gcc208affflc8m9";
+    hash = "sha256-qSJGnXMKAcHYQwReFX2q84ktIbktjqsBhwlSVpY0ePk=";
   };
+
+  build-system = with python3Packages; [ setuptools ];
+
+  buildInputs = with python3Packages; [ pytest ];
 
   meta = {
     description = "Dynamically enable sections of config files";
