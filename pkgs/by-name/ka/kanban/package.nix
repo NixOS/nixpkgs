@@ -9,13 +9,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kanban";
-  version = "0.14.0";
+  version = "0.14.1";
 
   src = fetchFromGitHub {
     owner = "kanban-rs";
     repo = "kanban";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aWrhvmYulJN5+46RlQIMBLPjiwokv08Aa+WmVYoXXWA=";
+    hash = "sha256-3iMOQigJy/FIX5R5Um9pd+V8zRYEl7G0GqTJskRUVBQ=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.GIT_COMMIT_HASH = finalAttrs.src.rev;
 
-  cargoHash = "sha256-Uqv7LQo85DsF7sp79EGwSFFi8zwJ8IbFsPzPuxduezw=";
+  cargoHash = "sha256-84j22GjIsPJPu9rkb4FX4P+MRc4Y0fzjiCcBdj92xxk=";
   __darwinAllowLocalNetworking = true;
 
   passthru.updateScript = nix-update-script { };
