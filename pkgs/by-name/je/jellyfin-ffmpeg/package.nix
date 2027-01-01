@@ -34,6 +34,9 @@ in
       "--extra-version=Jellyfin"
     ];
 
+    # included in debian/patches/0107-backport-fixes-by-comparing-n8.1.4-and-release-8.1.patch
+    patches = lib.filter (p: p.name or "" != "vulkan-headers-1.4.370-compat.patch") old.patches;
+
     postPatch = ''
       for file in $(cat debian/patches/series); do
         echo "applying Jellyfin patch $file"
