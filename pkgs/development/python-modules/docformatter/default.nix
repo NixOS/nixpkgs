@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "docformatter";
-  version = "1.7.8";
+  version = "1.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PyCQA";
     repo = "docformatter";
     tag = "v${version}";
-    hash = "sha256-Z1ZW5ljWRDnS2mlAmbQyAcE97nU+PrpKaP1aox3VQtQ=";
+    hash = "sha256-z4DLGrxnKfMcwXP5/PwHwhgnpTrtreWSDQZRMRJ1OkE=";
   };
 
   patches = [ ./test-path.patch ];
