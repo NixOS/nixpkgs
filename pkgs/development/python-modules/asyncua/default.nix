@@ -21,14 +21,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "asyncua";
-  version = "2.2.0";
+  version = "3.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "FreeOpcUa";
     repo = "opcua-asyncio";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QEW/qiniI4anTBrDc9GT764+adfkvFsv18jfD4NU8iU=";
+    hash = "sha256-qWCc+E46+/S5S8HcM0XNmw1cSShmX6Y4xZAJcOGG/TI=";
     fetchSubmodules = true;
   };
 
