@@ -48,7 +48,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
       }
       ''
         cp -r ${finalAttrs.src}/example/* .
+        ${lib.optionalString stdenv.hostPlatform.isDarwin ''
+          # Electron needs a writable user data directory and cannot start
+          # its renderer sandbox under the Darwin build user.
+          export CFFIXED_USER_HOME="$TMPDIR"
+          export ELECTRON_DISABLE_SANDBOX=1
+        ''}
         pandoc -F pandoc-drawio example.md -T pdf -o $out
+        # Pandoc can substitute the alt text if the export failed.
+        test -s example.pdf
       '';
 
   meta = {
