@@ -13,7 +13,7 @@ let
 in
 stdenvNoCC.mkDerivation rec {
   pname = "cozette";
-  version = "1.30.0";
+  version = "3.0.0";
 
   outputs = [
     "out"
@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation rec {
     url = "https://github.com/the-moonwitch/Cozette/releases/download/v.${version}/CozetteFonts-v-${
       builtins.replaceStrings [ "." ] [ "-" ] version
     }.zip";
-    hash = "sha256-Njh6V5wTBKM/1QKmPwG1qiOYyAJSVQXLTBLN03V6DaE=";
+    hash = "sha256-uBeWZALjBJU+4yxDIlENDmQqmhLM9gbOa3h8P6eHsmA=";
   };
 
   nativeBuildInputs = [
