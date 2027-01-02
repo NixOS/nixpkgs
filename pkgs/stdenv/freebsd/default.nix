@@ -412,7 +412,14 @@ let
         extraNativeBuildInputs = [
           ./unpack-source.sh
           ./always-patchelf.sh
-        ];
+        ]
+        # Many tarballs come with obsolete config.guess and config.sub scripts,
+        # which run programs missing from the build sandbox, such as
+        # /usr/bin/uname.  The first stage goes without, as its previous stage
+        # holds only the bootstrap tools.
+        ++ lib.optional (
+          prevStage ? updateAutotoolsGnuConfigScriptsHook
+        ) prevStage.updateAutotoolsGnuConfigScriptsHook;
         cc = lib.makeOverridable (import ../../build-support/cc-wrapper) {
           inherit lib stdenvNoCC;
           name = "${name}-cc";
@@ -561,6 +568,11 @@ in
         ninja
         ;
       fetchurlReal = super.fetchurl;
+      # The final stdenv copies these scripts into source trees, and some
+      # packages, such as automake and libtool, install them with their
+      # #! line as it is.  Keep it #! /bin/sh, as in the bootstrap stages of
+      # the GNU/Linux and Darwin stdenvs, rather than the bootstrap shell.
+      gnu-config = super.gnu-config.overrideAttrs { dontPatchShebangs = true; };
       freebsd = super.freebsd.overrideScope (
         self': super': {
           locales = prevStage.freebsd.locales;
