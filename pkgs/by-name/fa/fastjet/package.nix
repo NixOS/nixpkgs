@@ -8,14 +8,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fastjet";
-  version = "3.5.3";
+  version = "3.6.0";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
     url = "https://fastjet.fr/repo/fastjet-${finalAttrs.version}.tar.gz";
-    hash = "sha256-J5zOOOa6AYEbLxkT5YLlDDhFrPaOl/kkE+1FrEu43pw=";
+    hash = "sha256-jbwAJzQl+TZORkez/Ab6140q9+FlZidmVxGn+hfDzJc=";
   };
 
   postPatch = ''
