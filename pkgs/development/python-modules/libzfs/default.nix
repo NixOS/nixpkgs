@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "libzfs";
-  version = "2.4.1-4";
+  version = "2.4.2-2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "45Drives";
     repo = "python3-libzfs";
     rev = "v${version}";
-    hash = "sha256-0VSjCwGuo2khGKs7eTRhqpZBiFWGSwyRRyLPew4jAt8=";
+    hash = "sha256-QDSdmeEcQbWmpXbq2y9gQE8puUPyqm6mcLmDHQaAhuA=";
   };
 
   # Remove some leftover uses of `long`, which does not exist in Python 3
