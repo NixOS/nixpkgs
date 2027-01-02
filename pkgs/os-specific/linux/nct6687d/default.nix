@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation {
   pname = "nct6687d";
-  version = "0-unstable-2026-08-15";
+  version = "0-unstable-2026-12-22";
 
   src = fetchFromGitHub {
     owner = "Fred78290";
     repo = "nct6687d";
-    rev = "4864fd681346119cf17417f82934a8ce05d88ff6";
-    hash = "sha256-NFoJTDAsSzamZVrx7Tqojb2OBCC73MNc5xugvkonR7w=";
+    rev = "de1cd51a66d31cf1030208aa62de6837121fe498";
+    hash = "sha256-M85BeRlaWx99uQ6P1TLUwPpKj+r25V/sTer8KeSQCX4=";
   };
 
   setSourceRoot = ''
