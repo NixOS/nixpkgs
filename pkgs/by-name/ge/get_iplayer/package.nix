@@ -13,13 +13,13 @@
 
 perlPackages.buildPerlPackage rec {
   pname = "get_iplayer";
-  version = "3.36";
+  version = "3.37";
 
   src = fetchFromGitHub {
     owner = "get-iplayer";
     repo = "get_iplayer";
-    rev = "v${version}";
-    hash = "sha256-O/mVtbudrYw0jKeSckZlgonFDiWxfeiVc8gdcy4iNBw=";
+    tag = "v${version}";
+    hash = "sha256-74BrTaS9VNlw/2D9AUyLxTiDzUab/IDtz2HtSylygRo=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
