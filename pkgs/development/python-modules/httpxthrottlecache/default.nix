@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "httpxthrottlecache";
-  version = "0.7.0";
+  version = "0.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "paultiq";
     repo = "httpxthrottlecache";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UTio/RU/r8pAhtogIKvOunC554BHmQ6UfhQ0OaELmqM=";
+    hash = "sha256-pt90x+myY2OTTr2z2niPdRbVQb/vC5gz+7321iU5yro=";
   };
 
   build-system = [
