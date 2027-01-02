@@ -7,7 +7,6 @@
   certifi,
   pytestCheckHook,
   trio,
-  trio-typing,
   trio-websocket,
   typing-extensions,
   websocket-client,
@@ -23,20 +22,22 @@
 
 buildPythonPackage rec {
   pname = "selenium";
-  version = "4.40.0";
+  version = "4.55.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SeleniumHQ";
     repo = "selenium";
     tag = "selenium-${version}" + lib.optionalString (lib.versions.patch version != "0") "-python";
-    hash = "sha256-Yfm2kpAmmEUP+m48PQf09UvFPeGBxd0ukqTtVah5h+E=";
+    hash = "sha256-YMkOLMkX6+1AnNRJx0BNNc6sLd7H1n1OdZZjeWWb2Rs=";
   };
 
   patches = [ ./dont-build-the-selenium-manager.patch ];
 
   preConfigure = ''
     cd py
+
+    echo '__version__ = "${version}"' > selenium/_version.py
   '';
 
   postInstall = ''
@@ -65,18 +66,12 @@ buildPythonPackage rec {
   dependencies = [
     certifi
     trio
-    trio-typing
     trio-websocket
     typing-extensions
     urllib3
     websocket-client
   ]
   ++ urllib3.optional-dependencies.socks;
-
-  pythonRemoveDeps = [
-    "types-certifi"
-    "types-urllib3"
-  ];
 
   nativeCheckInputs = [
     filetype
@@ -87,9 +82,6 @@ buildPythonPackage rec {
   ];
 
   disabledTestPaths = [
-    # ERROR without error context
-    "test/selenium/webdriver/common/bidi_webextension_tests.py"
-    "test/selenium/webdriver/firefox/ff_installs_addons_tests.py"
     # Fails to find browsers during test phase
     "test/selenium"
   ]
@@ -117,6 +109,7 @@ buildPythonPackage rec {
   };
 
   meta = {
+    changelog = "https://github.com/SeleniumHQ/selenium/blob/${src.tag}/py/CHANGES";
     description = "Bindings for Selenium WebDriver";
     homepage = "https://selenium.dev/";
     license = lib.licenses.asl20;
