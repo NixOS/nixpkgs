@@ -99,7 +99,7 @@ buildGoModule (finalAttrs: {
       doCheck = true;
       checkPhase = ''
         runHook preCheck
-        pnpm test
+        pnpm test --maxWorkers="$NIX_BUILD_CORES"
         runHook postCheck
       '';
     });
