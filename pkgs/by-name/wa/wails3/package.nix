@@ -10,7 +10,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "wails3";
-  version = "3.1.0";
+  version = "3.2.0";
 
   __structuredAttrs = true;
 
@@ -18,12 +18,12 @@ buildGoModule (finalAttrs: {
     owner = "wailsapp";
     repo = "wails";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Eqi2QEOdgjeJXYRtFJSYgqovDXn8PFoF5QExwhFg/+8=";
+    hash = "sha256-DA8xL6wm2kWY/cTBF7yXeHMz7nQHreiED0DrmyeZ4gc=";
   };
 
   sourceRoot = "source/v3";
 
-  vendorHash = "sha256-VmWjstXfAcbNf/3XpP6pUPbq5K3EApSCANFVzKsruVE=";
+  vendorHash = "sha256-63RLPoD8i6ojAYcUApaI84EIj9ExklrkoJd4j/9KAoM=";
 
   subPackages = [ "cmd/wails3" ];
 
