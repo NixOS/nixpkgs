@@ -4,6 +4,7 @@
   fetchFromGitHub,
   aws-lc,
   rust-jemalloc-sys,
+  cacert,
   installShellFiles,
   nix-update-script,
   pkg-config,
@@ -13,16 +14,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zizmor";
-  version = "1.33.1";
+  version = "1.34.0";
 
   src = fetchFromGitHub {
     owner = "zizmorcore";
     repo = "zizmor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3XRSwP+uuRTlJWmpf+LzpmtgxG9LlL20Q38k/uoYuv4=";
+    hash = "sha256-LLrG7A76EMjTodPDPyFZmcnnaKslMRTvJH9rPfQmdvA=";
   };
 
-  cargoHash = "sha256-/vECumn81Dw0R6Q7hpB44HLUHH70+MPaxb06wzMhThQ=";
+  cargoHash = "sha256-jlVoQAsoGNZNG8AJmxNZcSB1l/RSSJ4UvgBn4igGqDE=";
 
   buildInputs = [
     aws-lc
@@ -36,10 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
   ];
 
-  checkFlags = [
-    # insta snapshot appears to depend on checkout structure
-    "--skip=e2e::issue_1745"
-  ];
+  nativeCheckInputs = [ cacert ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd zizmor \
@@ -62,7 +60,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://docs.zizmor.sh/";
     changelog = "https://github.com/zizmorcore/zizmor/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ lesuisse ];
+    maintainers = with lib.maintainers; [
+      lesuisse
+      mdaniels5757
+    ];
     mainProgram = "zizmor";
   };
 })
