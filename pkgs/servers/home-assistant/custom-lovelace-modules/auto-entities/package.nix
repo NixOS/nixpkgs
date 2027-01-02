@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "auto-entities";
-  version = "2.9.1";
+  version = "2.10.0";
 
   src = fetchFromGitHub {
     owner = "Lint-Free-Technology";
     repo = "lovelace-auto-entities";
     tag = "v${version}";
-    hash = "sha256-0oObnstnmniTxFmRByRn142f8iFYxeKre7fyu/df34s=";
+    hash = "sha256-Pief1WPABzjHsZ6iJPwUwDkVyLH8Pb/7sn8xm9pQQs8=";
   };
 
-  npmDepsHash = "sha256-rwMq5Pov2W0ECbQT4Zp1JdhiQ3e120oagXYJ6+B/LGc=";
+  npmDepsHash = "sha256-iHn4GjjiYOkF7rVTQcKbKeJzeh7fEAgfEPqR0xPRZIM=";
 
   installPhase = ''
     runHook preInstall
