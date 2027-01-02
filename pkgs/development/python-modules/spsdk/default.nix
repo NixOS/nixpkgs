@@ -53,14 +53,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "spsdk";
-  version = "3.14.1";
+  version = "3.15.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nxp-mcuxpresso";
     repo = "spsdk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-remX0pbEDngLILPszXuknHMmBDSKALbY5cbU+DBTcLY=";
+    hash = "sha256-/9t2JaPnMhCfPLyA5N/N8ccSMFj+RY/CJZ7AXMvcFZU=";
   };
 
   postPatch = ''
