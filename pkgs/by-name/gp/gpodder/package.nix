@@ -50,6 +50,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     adwaita-icon-theme
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = with python3Packages; [
     minimock
     pytest

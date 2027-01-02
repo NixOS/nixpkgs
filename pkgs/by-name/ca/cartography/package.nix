@@ -98,6 +98,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   #   neo4j-rust = [ neo4j-rust-ext ];
   # };
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = with python3Packages; [
     moto
     pytest-asyncio
