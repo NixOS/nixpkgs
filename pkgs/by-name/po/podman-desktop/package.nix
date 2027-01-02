@@ -7,6 +7,8 @@
   nodejs-slim_26,
   pnpm_12,
   fetchPnpmDeps,
+  kind,
+  kubectl,
   pnpmConfigHook,
   darwin,
   nix-update-script,
@@ -15,7 +17,9 @@
   nix,
   jq,
   gnugrep,
+  which,
   podman,
+  podman-compose,
   krunkit,
   extraPackages ? [ ],
 }:
@@ -123,7 +127,13 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase =
     let
       prefixPackages = lib.makeBinPath (
-        [ podman ]
+        [
+          kind
+          kubectl
+          podman
+          podman-compose
+          which
+        ]
         ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform krunkit) krunkit
         ++ extraPackages
       );
