@@ -452,6 +452,7 @@ in
       "systemd-udevd-kernel.socket"
       "systemd-udevd-varlink.socket"
       "systemd-udevd.service"
+      "systemd-udev-load-credentials.service"
       "systemd-udev-trigger.service"
     ];
     boot.initrd.systemd.storePaths = [
