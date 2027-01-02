@@ -228,6 +228,7 @@ stdenv.mkDerivation rec {
   ++ lib.optional zfsSupport zfs;
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   # glibc 2.43 C23 const-preserving strchr/strstr macros
   env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
