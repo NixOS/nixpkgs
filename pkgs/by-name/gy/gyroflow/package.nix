@@ -13,6 +13,7 @@
   alsa-lib,
   bash,
   bzip2,
+  curl,
   ffmpeg_7,
   libicns,
   libxml2,
@@ -77,6 +78,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     bzip2
     libxml2
     zlib
+    curl
   ];
 
   postPatch = ''
@@ -150,6 +152,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";
+  versionCheckKeepEnvironment = lib.optionalString stdenv.hostPlatform.isDarwin "HOME";
+  # On Darwin, --version initializes settings and needs a home directory.
+  preVersionCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    export HOME="$TMPDIR"
+  '';
   doInstallCheck = true;
 
   postInstall =
@@ -236,6 +243,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   meta = {
     description = "Advanced gyro-based video stabilization tool";
     homepage = "https://gyroflow.xyz";
+    changelog = "https://github.com/gyroflow/gyroflow/releases/tag/v${finalAttrs.version}";
+    mainDarwinApp = "Gyroflow.app";
     mainProgram = "gyroflow";
     license = with lib.licenses; [
       gpl3Plus
