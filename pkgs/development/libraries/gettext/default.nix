@@ -37,6 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--disable-csharp"
   ]
+  # FreeBSD's libc.a exposes a private random_r.
+  ++ lib.optional (
+    stdenv.hostPlatform.isFreeBSD && stdenv.hostPlatform.isStatic
+  ) "ac_cv_func_random_r=no"
   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
     # On cross building, gettext supposes that the wchar.h from libc
     # does not fulfill gettext needs, so it tries to work with its

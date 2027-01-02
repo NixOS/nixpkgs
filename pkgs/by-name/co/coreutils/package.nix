@@ -176,6 +176,8 @@ stdenv.mkDerivation (finalAttrs: {
   )
   ++ optional withOpenssl "--with-openssl"
   ++ optional stdenv.hostPlatform.isSunOS "ac_cv_func_inotify_init=no"
+  # FreeBSD's libc.a exposes a private random_r.
+  ++ optional (stdenv.hostPlatform.isFreeBSD && stdenv.hostPlatform.isStatic) "ac_cv_func_random_r=no"
   ++ optional withPrefix "--program-prefix=g"
   # the shipped configure script doesn't enable nls, but using autoreconfHook
   # does so which breaks the build
