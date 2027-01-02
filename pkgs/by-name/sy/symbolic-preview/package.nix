@@ -24,6 +24,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-kx+70LCQzzWAw2Xd3fKGq941540IM3Y1+r4Em4MNWbw=";
   };
 
+  # Fix build with rust ≥1.100, fixed in ashpd 0.8.2
+  postPatch = ''
+    substituteInPlace vendor/ashpd/src/desktop/clipboard.rs \
+      --replace-fail 'self.0.call("SetSelection"' 'self.0.call::<()>("SetSelection"'
+    # Let cargo accept the changed file
+    sed -i 's/"files":{[^}]*}/"files":{}/' vendor/ashpd/.cargo-checksum.json
+  '';
+
   nativeBuildInputs = [
     cargo
     desktop-file-utils
