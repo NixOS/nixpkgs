@@ -42,6 +42,7 @@ let
       for file in "$manifest" "$package_file"; do
         if [[ "$(grep --extended-regexp --count "$version_line" "$file")" != 1 ]]; then
           echo "Expected exactly one line setting version $old_version in $file" >&2
+          echo "Hint: does $file include a literal "'`version = "..."`'"?" >&2
           exit 1
         fi
       done
