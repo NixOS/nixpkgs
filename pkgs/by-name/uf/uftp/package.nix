@@ -7,11 +7,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "uftp";
-  version = "5.0.4";
+  version = "5.0.5";
 
   src = fetchurl {
     url = "mirror://sourceforge/uftp-multicast/source-tar/uftp-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-UN8/Dlnr1Z7RubyK+ZGgGH3xTZKBiP9fYsPWWtzRE6s=";
+    sha256 = "sha256-DzzT1/EK0jC6MzXIoQQGvSW/GHq/xRlyCuzWyNVmYUQ=";
   };
 
   buildInputs = [ openssl ];
