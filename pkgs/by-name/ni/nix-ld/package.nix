@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   preCheck = ''
-    export NIX_LD=${stdenv.cc.bintools.dynamicLinker}
+    export NIX_LD=$(< ${stdenv.cc.bintools}/nix-support/dynamic-linker)
   '';
 
   postInstall = ''
@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     mkdir -p $out/nix-support
 
-    ldpath=/${stdenv.hostPlatform.libDir}/$(basename ${stdenv.cc.bintools.dynamicLinker})
+    ldpath=/${stdenv.hostPlatform.libDir}/$(basename "$(< ${stdenv.cc.bintools}/nix-support/dynamic-linker)")
     echo "$ldpath" > $out/nix-support/ldpath
     mkdir -p $out/lib/tmpfiles.d/
     cat > $out/lib/tmpfiles.d/nix-ld.conf <<EOF
