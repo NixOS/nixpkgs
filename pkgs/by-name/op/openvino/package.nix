@@ -27,6 +27,9 @@
   snappy,
   onetbb,
   cudaPackages,
+
+  # passthru
+  testers,
 }:
 
 let
@@ -165,6 +168,8 @@ stdenv.mkDerivation (finalAttrs: {
     cudaPackages.cuda_cudart
   ];
 
+  strictDeps = true;
+
   # OpenVINO's shared libraries dlopen Level Zero; preserve its lookup path.
   appendRunpaths = lib.optionals stdenv.hostPlatform.isLinux [ "${getLib level-zero}/lib" ];
 
@@ -185,6 +190,17 @@ stdenv.mkDerivation (finalAttrs: {
     stdenv.cc.cc
   ];
 
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+    cmake-config = testers.hasCmakeConfigModules {
+      package = finalAttrs.finalPackage;
+    };
+  };
+
+  __structuredAttrs = true;
+
   meta = {
     changelog = "https://github.com/openvinotoolkit/openvino/releases/tag/${finalAttrs.src.tag}";
     description = "Open-source toolkit for optimizing and deploying AI inference";
@@ -200,5 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ lib.maintainers.ryan4yin ];
     platforms = lib.platforms.all;
     broken = stdenv.hostPlatform.isDarwin; # Cannot find macos sdk
+    pkgConfigModules = [ "openvino" ];
+    cmakeConfigModules = [ "OpenVINO" ];
   };
 })
