@@ -2,6 +2,7 @@
   acl,
   bash,
   bashNonInteractive,
+  buildPackages,
   cockpit,
   coreutils,
   fetchFromGitHub,
@@ -42,8 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   missingHashes = ./missing-hashes.json;
 
-  # Use buildPackages for cross-compilation support
-  offlineCache = yarn-berry.fetchYarnBerryDeps {
+  offlineCache = buildPackages.yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
     hash = "sha256-nm3iHf9Rm5JFKzH0HAvglkQPFIV6Fl1e9WvNdqevTug=";
   };
@@ -56,7 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
     nodejs
     jq
     yarn-berry
-    yarn-berry.yarnBerryConfigHook
+    # Install native JS dependencies for the Node.js that runs the build.
+    buildPackages.yarn-berry.yarnBerryConfigHook
   ];
 
   # Shebangs of the zed.d scripts
