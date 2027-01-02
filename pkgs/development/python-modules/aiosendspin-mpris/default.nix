@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiosendspin-mpris";
-  version = "3.1.0";
+  version = "3.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "abmantis";
     repo = "aiosendspin-mpris";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fWhpTClyvbfRBijp2U7w/iKg2jU9hnSJWiLzUrQFs+0=";
+    hash = "sha256-bR7vlBYUZ7jrzlrEXaoV0h6T6Q4CmySuGSlCySvU9hA=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
