@@ -52,7 +52,7 @@ stdenv.mkDerivation {
       Is a continuation of the original Nanosaur storyline, only this time you get to fly a pterodactyl who’s loaded with hi-tech weaponry.
     '';
     homepage = "https://github.com/jorio/Nanosaur2";
-    license = lib.licenses.cc-by-sa-40;
+    license = lib.licenses.cc-by-nc-sa-40;
     mainProgram = "Nanosaur2";
     maintainers = with lib.maintainers; [
       iedame
