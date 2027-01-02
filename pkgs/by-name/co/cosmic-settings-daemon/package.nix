@@ -8,14 +8,12 @@
   adw-gtk3,
   aws-lc,
   pkg-config,
-  libpulseaudio,
   pipewire,
   libinput,
   udev,
   libxkbcommon,
-  wayland,
   zstd,
-  openssl,
+  wayland,
   nixosTests,
   nix-update-script,
 }:
@@ -52,12 +50,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     aws-lc
     libinput
-    libpulseaudio
-    openssl
     udev
     pipewire
     libxkbcommon
-    wayland
     zstd
   ];
 
@@ -77,8 +72,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wrapProgram $out/bin/cosmic-settings-daemon \
       --prefix LD_LIBRARY_PATH : ${
         lib.makeLibraryPath [
-          wayland
           libxkbcommon
+          wayland
         ]
       }
   '';

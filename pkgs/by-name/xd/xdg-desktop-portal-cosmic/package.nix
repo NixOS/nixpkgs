@@ -14,7 +14,6 @@
   gst_all_1,
   cosmic-wallpapers,
   nix-update-script,
-  xdg-desktop-portal,
   nixosTests,
   enableHardwareAcceleration ? false,
 }:
@@ -49,7 +48,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     glib
     libgbm
     pipewire
-    xdg-desktop-portal
     zstd
   ];
 

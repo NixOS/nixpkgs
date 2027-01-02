@@ -4,8 +4,6 @@
   fetchFromGitHub,
   rustPlatform,
   just,
-  pkg-config,
-  wayland,
   nix-update-script,
   nixosTests,
 }:
@@ -29,10 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     just
-    pkg-config
   ];
-
-  buildInputs = [ wayland ];
 
   dontUseJustBuild = true;
   dontUseJustCheck = true;

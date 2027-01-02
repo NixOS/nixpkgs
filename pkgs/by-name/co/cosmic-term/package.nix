@@ -6,9 +6,6 @@
   pkg-config,
   just,
   libcosmicAppHook,
-  fontconfig,
-  freetype,
-  libinput,
   zstd,
   nix-update-script,
   nixosTests,
@@ -40,9 +37,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    fontconfig
-    freetype
-    libinput
     zstd
   ];
 

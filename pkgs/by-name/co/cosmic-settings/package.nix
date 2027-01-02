@@ -3,17 +3,11 @@
   stdenv,
   fetchFromGitHub,
   rustPlatform,
-  cmake,
   just,
   libcosmicAppHook,
   pkg-config,
-  expat,
   libinput,
-  fontconfig,
-  freetype,
   isocodes,
-  pipewire,
-  pulseaudio,
   udev,
   dav1d,
   pciutils,
@@ -54,8 +48,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     libinput
-    pipewire
-    pulseaudio
     udev
     dav1d
     pciutils
