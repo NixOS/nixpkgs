@@ -58,6 +58,10 @@ in
         `vm.swappiness`).  The value of each
         parameter may be a string, integer, boolean, or null
         (signifying the option will not appear at all).
+
+        Dots inside a network interface name must be written as slashes.
+        For example, use `"net.ipv4.conf.eth0/100.forwarding"` for the
+        interface `eth0.100`. See {manpage}`sysctl.d(5)` for details.
       '';
 
     };
