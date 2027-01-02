@@ -69,7 +69,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/redsiege/EyeWitness";
     changelog = "https://github.com/redsiege/EyeWitness/blob/${finalAttrs.src.rev}/CHANGELOG";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     mainProgram = "eye-witness";
     platforms = lib.platforms.all;
   };

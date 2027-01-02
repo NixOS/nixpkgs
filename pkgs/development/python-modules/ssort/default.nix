@@ -46,7 +46,7 @@ buildPythonPackage rec {
     description = "Automatically sorting python statements within a module";
     homepage = "https://github.com/bwhmather/ssort";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     mainProgram = "ssort";
   };
 }

@@ -34,6 +34,6 @@ buildPythonPackage rec {
     description = "Free proxy scraper written in python";
     homepage = "https://github.com/jundymek/free-proxy";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
   };
 }

@@ -29,6 +29,6 @@ buildPythonPackage rec {
     homepage = "https://github.com/softvar/json2html";
     changelog = "https://github.com/softvar/json2html/releases/tag/v${version}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
   };
 }

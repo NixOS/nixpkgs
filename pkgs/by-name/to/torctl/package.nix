@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Script to redirect all traffic through tor network including dns queries for anonymizing entire system";
     homepage = "https://github.com/BlackArch/torctl";
     license = lib.licenses.gpl3Only;
-    maintainers = with lib.maintainers; [ tochiaha ];
+    maintainers = [ ];
     mainProgram = "torctl";
     platforms = lib.platforms.all;
   };
