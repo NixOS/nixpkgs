@@ -255,7 +255,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     makeWrapper ${lib.getExe electron} $out/bin/logseq \
       --set ELECTRON_RUN_AS_NODE 1 \
-      --add-flag "$out/share/logseq/resources/app.asar/logseq-cli.js"
+      --add-flag "$out/share/logseq/resources/app.asar/js/logseq-cli.js"
 
     remove-references-to -t ${nodejs-slim} "$out/share/logseq/resources/app.asar"
   ''
@@ -267,7 +267,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     makeWrapper "$out/Applications/Logseq.app/Contents/MacOS/Logseq" "$out/bin/logseq" \
       --set ELECTRON_RUN_AS_NODE 1 \
-      --add-flag "$out/Applications/Logseq.app/Contents/Resources/app.asar/logseq-cli.js"
+      --add-flag "$out/Applications/Logseq.app/Contents/Resources/app.asar/js/logseq-cli.js"
 
     remove-references-to -t ${nodejs-slim} "$out/Applications/Logseq.app/Contents/Resources/app.asar"
   ''
