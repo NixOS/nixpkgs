@@ -230,12 +230,27 @@ Example of an error which this fixes.
 
 `[Errno 8] Exec format error: './gdk3-scan'`
 
-#### Using `-static` outside a `isStatic` platform. {#cross-static-on-non-static-platform}
+#### How do I link a single executable statically? {#cross-static-on-non-static-platform}
 
-Add `stdenv.cc.libc.static` (static output of glibc) to `buildInputs` conditionally on if `hostPlatform` uses `glibc`.
+Use `stdenvAdapters.makeStaticBinaries` to link a single executable statically with the host platform's libc.
+For example, override `stdenv` when building GNU Hello on Linux.
 
+```nix
+{
+  hello,
+  stdenv,
+  stdenvAdapters,
+}:
+hello.override {
+  stdenv = stdenvAdapters.makeStaticBinaries stdenv;
+}
+```
 
-e.g.
+The adapter passes `-static` to the linker and includes glibc's static output when the host platform uses glibc.
+Other libraries must already be available as static archives.
+Use [`pkgsStatic`](#cross-qa-static-executables) to build dependencies for static linking too.
+
+If you pass `-static` yourself and the linker reports `cannot find -lm` or `cannot find -lc`, add glibc's static output to `buildInputs`.
 
 ```nix
 {
@@ -243,17 +258,23 @@ e.g.
 }
 ```
 
-Examples of errors which this fixes.
+#### How do I cross-compile a statically linked executable for Linux? {#cross-qa-static-executables}
 
-`cannot find -lm: No such file or directory`
+Select the host platform with `pkgsCross` before applying `pkgsStatic`.
+Reversing the order can produce a dynamically linked executable.
 
-`cannot find -lc: No such file or directory`
+For example, build a static version of GNU Hello for AArch64 Linux.
+Use `file` to check that the executable is statically linked.
 
-::: {.note}
-At the time of writing, it is assumed the issue only happens on `glibc` because it splits the static libraries into a different output.
+```ShellSession
+$ nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.pkgsStatic.hello
+$ file result/bin/hello
+result/bin/hello: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, not stripped
+```
 
-::: {.note}
-You may want to look in to using `stdenvAdapters.makeStatic` or `pkgsStatic` or a `isStatic = true` platform.
+Here `pkgsStatic` switches the AArch64 host platform from glibc to musl and sets `isStatic = true`.
+The build platform stays the same.
+To run the executable on another architecture, see [Testing cross-compilation using emulation](#cross-qa-emulation).
 
 ## Cross-building packages {#sec-cross-usage}
 
