@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "vcard";
-  version = "1.0.0";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "engmark";
     repo = "vcard";
     tag = "v${version}";
-    hash = "sha256-c6lj4sCXlQd5Bh5RLuZUIaTirVHtkRfYUAUtZI+1MeI=";
+    hash = "sha256-qTtbS+ZvQIwQyIrPzFS5BEjmFM/wj3h9zuhclFGfFnQ=";
   };
 
   build-system = [ setuptools ];
