@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "pyhanko-certvalidator";
-  version = "0.31.4";
+  version = "0.33.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MatthiasValvekens";
     repo = "pyhanko";
     tag = "pyhanko-certvalidator/v${version}";
-    hash = "sha256-PyCVebWLtDeYFDxAE2mZ8tGaVQF60czU8ZyVbSyVONo=";
+    hash = "sha256-LzC2lFbxTWoMBwHkXGG11sG1TW7w/tsyZfFWTEMGVjs=";
   };
 
   sourceRoot = "${src.name}/pkgs/pyhanko-certvalidator";
