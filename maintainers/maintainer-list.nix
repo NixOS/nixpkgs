@@ -7181,7 +7181,7 @@
   };
   defelo = {
     name = "Defelo";
-    matrix = "@defelo:matrix.defelo.de";
+    matrix = "@defelo:defelo.de";
     github = "Defelo";
     githubId = 41747605;
   };
