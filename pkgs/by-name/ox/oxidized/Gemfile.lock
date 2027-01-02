@@ -1,3 +1,12 @@
+GIT
+  remote: https://github.com/ytti/oxidized-script.git
+  revision: 8b5c1ef56528aa503d9024dc3d907d7013721108
+  ref: 8b5c1ef56528aa503d9024dc3d907d7013721108
+  specs:
+    oxidized-script (0.7.0)
+      oxidized (>= 1.0, < 2)
+      slop (~> 4.6)
+
 GEM
   remote: https://rubygems.org/
   specs:
@@ -28,7 +37,7 @@ GEM
     net-telnet (0.2.0)
     nio4r (2.7.5)
     openssl (4.0.2)
-    oxidized (0.38.0)
+    oxidized (1.0.0)
       asetus (~> 0.4)
       bcrypt_pbkdf (~> 1.0)
       net-ftp (~> 0.2)
@@ -41,9 +50,6 @@ GEM
       slop (~> 4.6)
       syslog (~> 0.3)
       syslog_protocol (~> 0.9)
-    oxidized-script (0.7.0)
-      oxidized (~> 0.29)
-      slop (~> 4.6)
     oxidized-web (0.19.0)
       charlock_holmes (~> 0.7)
       emk-sinatra-url-for (~> 0.2)
@@ -97,8 +103,8 @@ PLATFORMS
 
 DEPENDENCIES
   net-scp (~> 4.1)
-  oxidized (= 0.38.0)
-  oxidized-script (= 0.7.0)
+  oxidized (= 1.0.0)
+  oxidized-script!
   oxidized-web (= 0.19.0)
   psych (~> 5.0)
 
