@@ -297,6 +297,12 @@ stdenv.mkDerivation (finalAttrs: {
             "--set-default GDK_BACKEND x11"
             "--set-default EGL_PLATFORM x11"
           ]
+          ++ lib.optionals (program == "PrimaryAuthManager") [
+            # The web login dialog calls gdk_x11_window_get_xid and segfaults
+            # on GDK's Wayland backend.
+            # See https://github.com/NixOS/nixpkgs/issues/610528
+            "--set-default GDK_BACKEND x11"
+          ]
         );
 
       wrap = program: ''
