@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "dbt-protos";
-  version = "1.0.455";
+  version = "1.0.660";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dbt-labs";
     repo = "proto-python-public";
     tag = "v${version}";
-    hash = "sha256-o0H5sGXVxiZgc9Vdwgd5IUlzqHRqSuYbkwI/R9M8uY8=";
+    hash = "sha256-JQCk5/qt2v9474jsOfVCz61ScyKBYPM7vwE4T6PtSe8=";
   };
 
   build-system = [
