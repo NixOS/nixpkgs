@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pyenv";
-  version = "2.8.0";
+  version = "2.9.1";
 
   src = fetchFromGitHub {
     owner = "pyenv";
     repo = "pyenv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cQaVywDl4KHxabZhp5WY4GGC7SpTZrJ5G65vToFnTPs=";
+    hash = "sha256-6grcfurrpraJHbEdR4cgEI1h3W/kd/Zo3geblQYxwvM=";
   };
 
   nativeBuildInputs = [
@@ -34,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     cp -R bin "$out/bin"
     cp -R libexec "$out/libexec"
     cp -R plugins "$out/plugins"
+    rm -rf "$out"/plugins/*/test
 
     runHook postInstall
   '';
