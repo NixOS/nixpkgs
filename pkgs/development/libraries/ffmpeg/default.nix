@@ -15,11 +15,6 @@ let
       // (initArgs // { inherit ffmpegVariant; })
     );
 
-  v4 = {
-    version = "4.4.9";
-    hash = "sha256-wFd4T7ZShEen6qC+ncGDMXtb62XJV+GlTxriT8Y/nmQ=";
-  };
-
   v6 = {
     version = "6.1.7";
     hash = "sha256-eo9lmCC5B1wB6WPC6gw15yIAePJSBb2ru5hsabja+FU=";
@@ -42,13 +37,6 @@ let
 in
 
 rec {
-  # We keep FFmpeg 4 around for now mainly for a couple of binary
-  # packages (Spotify and REAPER). Please don’t add new source packages
-  # that depend on this version.
-  ffmpeg_4 = mkFFmpeg v4 "small";
-  ffmpeg_4-headless = mkFFmpeg v4 "headless";
-  ffmpeg_4-full = mkFFmpeg v4 "full";
-
   ffmpeg_6 = mkFFmpeg v6 "small";
   ffmpeg_6-headless = mkFFmpeg v6 "headless";
   ffmpeg_6-full = mkFFmpeg v6 "full";

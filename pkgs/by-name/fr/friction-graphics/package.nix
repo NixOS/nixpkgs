@@ -4,7 +4,8 @@
   cmake,
   expat,
   fetchFromGitHub,
-  ffmpeg_4,
+  fetchpatch,
+  ffmpeg_6,
   fontconfig,
   freetype,
   glib,
@@ -35,6 +36,15 @@ clangStdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  patches = [
+    # https://github.com/friction2d/friction/pull/837
+    (fetchpatch {
+      name = "ffmpeg-6.patch";
+      url = "https://github.com/friction2d/friction/commit/d3815dbaa0898cc52f3b9d692a5b89f093a51952.patch";
+      hash = "sha256-TK7BO/ncN0fHb3TiZLBPKrMd+cp/2pHixx2o7vZb+cM=";
+    })
+  ];
+
   strictDeps = true;
   __structuredAttrs = true;
 
@@ -48,7 +58,7 @@ clangStdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     expat
-    ffmpeg_4
+    ffmpeg_6
     fontconfig
     freetype
     glib
@@ -94,7 +104,10 @@ clangStdenv.mkDerivation (finalAttrs: {
     homepage = "https://friction.graphics/";
     license = lib.licenses.gpl3;
     platforms = lib.platforms.unix;
-    maintainers = with lib.maintainers; [ socksy ];
+    maintainers = with lib.maintainers; [
+      iedame
+      socksy
+    ];
     mainProgram = "friction";
   };
 })
