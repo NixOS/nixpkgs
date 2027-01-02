@@ -1,18 +1,18 @@
 {
-  "version": "2026.3.0.1",
-  "buildNumber": "263.7307.352",
+  "version": "2026.3.2",
+  "buildNumber": "263.9005.83",
   "urls": {
     "x86_64-linux": {
-      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.0.1.tar.gz",
-      "hash": "sha256-BSLsZ1h8KJFCwIxRMK9AQazmUkzD7YHDEz/4QBBxBUc="
+      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.2.tar.gz",
+      "hash": "sha256-1u9kbBP+2mKR+OENxP2RJpUcGmYQYxkbxmzxiRPPo+0="
     },
     "aarch64-linux": {
-      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.0.1-aarch64.tar.gz",
-      "hash": "sha256-bseP8K9e4FNQjjsq9Uc7+zl9Cf8BxKYA9hTZQiXMsU0="
+      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.2-aarch64.tar.gz",
+      "hash": "sha256-r2JCAdw6WbOOniQ7uHVcDV8tJw/ajfchlv8i3lkHM9s="
     },
     "aarch64-darwin": {
-      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.0.1-aarch64.dmg",
-      "hash": "sha256-q8jnkCgXSMCOX9iRm9zt0Mwndx2GJ0cFG4G8Ch5tsnk="
+      "url": "https://download.jetbrains.com/webide/PhpStorm-2026.3.2-aarch64.dmg",
+      "hash": "sha256-cGdoBouvLhPfx1p0QIoFSHNMUwWkAql44IdF37P2Ezw="
     }
   }
 }
