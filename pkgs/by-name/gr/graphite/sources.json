@@ -1,0 +1,23 @@
+{
+  "rev": "77734527d02c67c4b0c9d88f8a553ef12b1886d4",
+  "branding": [
+    {
+      "url": "https://github.com/Keavon/graphite-branded-assets/archive/778d818375e21232c360ef634a0bc14dd1f43559.tar.gz",
+      "hash": "sha256-wdlDrxcNFJt2fGDfLkuAEM7gDWgcBFPJRb4jYs6fz7M="
+    }
+  ],
+  "uiAssets": [
+    {
+      "url": "https://registry.npmjs.org/source-sans-pro/-/source-sans-pro-2.45.0.tgz",
+      "hash": "sha256-1ik5MAfBEYYclJn7/Mrut06CLF0dUnb0b2PfEeNMbvg="
+    },
+    {
+      "url": "https://registry.npmjs.org/source-code-pro/-/source-code-pro-2.42.0.tgz",
+      "hash": "sha256-UfiY4HEsXxs/WDtjyat9Udqqm64dTI3GPcKktqcteuQ="
+    },
+    {
+      "url": "https://registry.npmjs.org/@fontsource/stix-two-math/-/stix-two-math-5.3.0.tgz",
+      "hash": "sha256-lI3htUcPu9dF/tvmE1eXRU/oM9lP7sxvIHPNdx/i9f0="
+    }
+  ]
+}
