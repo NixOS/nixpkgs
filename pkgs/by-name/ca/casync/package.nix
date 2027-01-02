@@ -8,7 +8,7 @@
   python3,
   sphinx,
   acl,
-  curl,
+  curlFull,
   libselinux,
   udev,
   xz,
@@ -33,7 +33,7 @@ stdenv.mkDerivation {
 
   buildInputs = [
     acl
-    curl
+    curlFull
     xz
     zstd
   ]
