@@ -5,10 +5,14 @@
   lazygit,
   testers,
   nix-update-script,
+  stdenv,
+  installShellFiles,
 }:
 buildGoModule (finalAttrs: {
   pname = "lazygit";
   version = "0.69.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jesseduffield";
@@ -25,6 +29,17 @@ buildGoModule (finalAttrs: {
     "-X main.buildSource=nix"
   ];
 
+  nativeBuildInputs = [
+    installShellFiles
+  ];
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd lazygit \
+      --bash <($out/bin/lazygit completion bash) \
+      --fish <($out/bin/lazygit completion fish) \
+      --zsh <($out/bin/lazygit completion zsh)
+  '';
+
   passthru = {
     tests.version = testers.testVersion { package = lazygit; };
 
@@ -39,7 +54,7 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "Simple terminal UI for git commands";
     homepage = "https://github.com/jesseduffield/lazygit";
-    changelog = "https://github.com/jesseduffield/lazygit/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/jesseduffield/lazygit/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       ddogfoodd
