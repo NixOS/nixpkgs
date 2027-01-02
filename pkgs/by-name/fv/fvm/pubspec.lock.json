@@ -280,16 +280,6 @@
       "source": "hosted",
       "version": "3.0.6"
     },
-    "dart_code_metrics_presets": {
-      "dependency": "direct dev",
-      "description": {
-        "name": "dart_code_metrics_presets",
-        "sha256": "75bd627851fd3693bd19d846896fb7d04c0045bbb50911478c52ac1ec29c1359",
-        "url": "https://pub.dev"
-      },
-      "source": "hosted",
-      "version": "2.21.0"
-    },
     "dart_console": {
       "dependency": "direct main",
       "description": {
@@ -351,7 +341,7 @@
       "version": "2.0.7"
     },
     "ffi": {
-      "dependency": "transitive",
+      "dependency": "direct main",
       "description": {
         "name": "ffi",
         "sha256": "16ed7b077ef01ad6170a3d0c57caa4a112a38d7a2ed5602e0aca9ca6f3d98da6",
@@ -469,16 +459,6 @@
       },
       "source": "hosted",
       "version": "0.1.7"
-    },
-    "interact": {
-      "dependency": "direct main",
-      "description": {
-        "name": "interact",
-        "sha256": "b1abf79334bec42e58496a054cb7ee7ca74da6181f6a1fb6b134f1aa22bc4080",
-        "url": "https://pub.dev"
-      },
-      "source": "hosted",
-      "version": "2.2.0"
     },
     "intl": {
       "dependency": "transitive",
