@@ -9,7 +9,6 @@
   sqlite,
   mariadb,
   postgresql,
-  mbedtls,
   versionCheckHook,
   nix-update-script,
 }:
@@ -45,7 +44,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     sqlite
     mariadb
     postgresql
-    mbedtls
   ];
 
   nativeInstallCheckInputs = [
