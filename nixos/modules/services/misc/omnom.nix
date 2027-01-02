@@ -118,8 +118,12 @@ in
               };
             };
             smtp = {
-              tls = lib.mkEnableOption "Whether TLS encryption should be used.";
-              tls_allow_insecure = lib.mkEnableOption "Whether to allow insecure TLS.";
+              tls = lib.mkEnableOption "" // {
+                description = "Whether TLS encryption should be used.";
+              };
+              tls_allow_insecure = lib.mkEnableOption "" // {
+                description = "Whether to allow insecure TLS.";
+              };
               host = lib.mkOption {
                 type = lib.types.str;
                 default = "";

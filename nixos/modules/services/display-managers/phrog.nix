@@ -49,14 +49,13 @@ in
     };
 
     osk = {
-      enable =
-        lib.mkEnableOption ''
-          Start an on-screen keyboard next to the greeter. Without it there is
+      enable = lib.mkEnableOption "" // {
+        description = ''
+          Whether to start an on-screen keyboard next to the greeter. Without it there is
           no way to type a password on a device with no hardware keyboard.
-        ''
-        // {
-          default = true;
-        };
+        '';
+        default = true;
+      };
 
       package = lib.mkPackageOption pkgs "squeekboard" { } // {
         description = "Package providing the OSK binary.";
