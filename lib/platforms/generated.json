@@ -51,6 +51,7 @@
     "armv6l-linux",
     "armv7a-linux",
     "armv7l-linux",
+    "csky-linux",
     "i686-linux",
     "loongarch64-linux",
     "m68k-linux",
@@ -156,6 +157,9 @@
     "s390-none",
     "s390x-none"
   ],
+  "csky": [
+    "csky-linux"
+  ],
   "cygwin": [
     "i686-cygwin",
     "x86_64-cygwin"
@@ -201,6 +205,7 @@
     "x86_64-linux",
     "aarch64-linux",
     "arc-linux",
+    "csky-linux",
     "i686-linux",
     "loongarch64-linux",
     "m68k-linux",
@@ -247,6 +252,7 @@
     "armv6l-linux",
     "armv7a-linux",
     "armv7l-linux",
+    "csky-linux",
     "i686-linux",
     "loongarch64-linux",
     "m68k-linux",
@@ -284,6 +290,7 @@
     "armv6l-linux",
     "armv7a-linux",
     "armv7l-linux",
+    "csky-linux",
     "i686-linux",
     "loongarch64-linux",
     "sh4-linux",
@@ -437,6 +444,7 @@
     "armv6l-linux",
     "armv7a-linux",
     "armv7l-linux",
+    "csky-linux",
     "i686-linux",
     "loongarch64-linux",
     "m68k-linux",
