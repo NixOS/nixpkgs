@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ko";
-  version = "0.19.1";
+  version = "0.19.2";
 
   src = fetchFromGitHub {
     owner = "ko-build";
     repo = "ko";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HO2ByHyAVWM96JMegerysB13SqbZw/hE8uH5FHsHJao=";
+    hash = "sha256-J2diJvQIFKkPWwme3/Oy6kPVrqjBvyeNomEDzMeWFnE=";
   };
 
-  vendorHash = "sha256-f9eSrBhevZ+eS/ct28GoDfoGu1NT+hVLvZwi2euqBe0=";
+  vendorHash = "sha256-H7OL0QVFvekUFJvhV19gDkeF3Jn61qHdSpi+IAEI/AE=";
 
   nativeBuildInputs = [ installShellFiles ];
 
