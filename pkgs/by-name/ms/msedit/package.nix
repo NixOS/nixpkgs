@@ -11,23 +11,26 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "msedit";
-  version = "2.0.0";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "edit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9HoK5i0IimujfTQxDplBNJRO7qmD/S+SnLLnR95RHiQ=";
+    hash = "sha256-WcwAdK3gHDlAdNUM01/u+G1blb7R7+epZ5KmWukrEHU=";
   };
 
-  cargoHash = "sha256-r7AR6Mf13UUeooPV5/8gyp7HvmOeSaOJNotWWqU10SQ=";
+  cargoHash = "sha256-I4z2TCulXxteL/8s/fRHkPPlA/5fZAlEusBrC2t9K78=";
+
+  # The arena should_panic doctest requires the debug-only borrow checks.
+  checkType = "debug";
 
   # Requires nightly features
   env = {
     RUSTC_BOOTSTRAP = 1;
   }
   // lib.optionalAttrs stdenv.hostPlatform.isLinux {
-    # https://github.com/microsoft/edit/releases/tag/v2.0.0
+    # https://github.com/microsoft/edit/releases/tag/v2.1.0
     # see section 'Additional notes to Building & Packaging
     EDIT_CFG_ICUUC_SONAME = "${lib.getLib icu76}/lib/libicuuc.so.76";
     EDIT_CFG_ICUI18N_SONAME = "${lib.getLib icu76}/lib/libicui18n.so.76";
