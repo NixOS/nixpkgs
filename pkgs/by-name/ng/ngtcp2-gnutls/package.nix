@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ngtcp2";
-  version = "1.27.0";
+  version = "1.27.1";
 
   src = fetchFromGitHub {
     owner = "ngtcp2";
     repo = "ngtcp2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FlFLVTRIUZ4bSbR9pxvIPgiGX6vrcSPfYiFfpOvn55I=";
+    hash = "sha256-FWcZbOBsbovVl/DHpXVEKgF+GA06pdGFnN7N9m5CTyw=";
   };
 
   outputs = [
