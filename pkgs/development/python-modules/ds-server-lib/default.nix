@@ -20,12 +20,12 @@
   writableTmpDirAsHomeHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "ds-server-lib";
   inherit (dep-scan) version src;
   pyproject = true;
 
-  sourceRoot = "${src.name}/packages/server-lib";
+  sourceRoot = "${finalAttrs.src.name}/packages/server-lib";
 
   build-system = [
     setuptools
@@ -51,6 +51,9 @@ buildPythonPackage rec {
   disabledTests = [
     # AssertionError
     "test_validate_remote_url_accepts_plain_public_url"
+    # Requires dep-scan (circular dependency)
+    "test_go_scan_request_reaches_golem_without_a_cgo_opt_in"
+    "test_go_scan_request_runs_golem_with_cgo_disabled"
   ];
 
   meta = {
@@ -62,4 +65,4 @@ buildPythonPackage rec {
       teams
       ;
   };
-}
+})

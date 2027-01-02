@@ -5398,8 +5398,6 @@ self: super: with self; {
 
   ds-analysis-lib = callPackage ../development/python-modules/ds-analysis-lib { };
 
-  ds-reporting-lib = callPackage ../development/python-modules/ds-reporting-lib { };
-
   ds-server-lib = callPackage ../development/python-modules/ds-server-lib { };
 
   ds-store = callPackage ../development/python-modules/ds-store { };
