@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: nixpkgs contributor <nixpkgs@nixos.org>
+Date: Wed, 30 Dec 2026 12:30:00 +0100
+Subject: [PATCH] doc: remove docutils enum converter monkey-patch
+
+Docutils >= 0.22 wraps enum converters with int(), causing
+TypeError when the monkey-patch returns None.
+
+See https://github.com/python/cpython/issues/139257
+and https://github.com/python/cpython/pull/142056.
+---
+ Doc/tools/extensions/pyspecific.py | 7 -------
+ Doc/tools/extensions/glossary_search.py | 2 +-
+ 2 files changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/Doc/tools/extensions/pyspecific.py b/Doc/tools/extensions/pyspecific.py
+--- a/Doc/tools/extensions/pyspecific.py
++++ b/Doc/tools/extensions/pyspecific.py
+@@ -24,13 +24,6 @@
+ # Used in conf.py and updated here by python/release-tools/run_release.py
+ SOURCE_URI = 'https://github.com/python/cpython/tree/3.12/%s'
+ 
+-# monkey-patch reST parser to disable alphabetic and roman enumerated lists
+-from docutils.parsers.rst.states import Body
+-Body.enum.converters['loweralpha'] = \
+-    Body.enum.converters['upperalpha'] = \
+-    Body.enum.converters['lowerroman'] = \
+-    Body.enum.converters['upperroman'] = lambda x: None
+-
+ 
+ class PyAwaitableMixin(object):
+     def handle_signature(self, sig, signode):
+diff --git a/Doc/tools/extensions/glossary_search.py b/Doc/tools/extensions/glossary_search.py
+--- a/Doc/tools/extensions/glossary_search.py
++++ b/Doc/tools/extensions/glossary_search.py
+@@ -38,7 +38,7 @@
+             rendered = app.builder.render_partial(definition)
+             terms[term.lower()] = {
+                 'title': term,
+-                'body': rendered['html_body'],
++                'body': rendered.get('html_body', rendered['fragment']),
+             }
+ 
+ 
