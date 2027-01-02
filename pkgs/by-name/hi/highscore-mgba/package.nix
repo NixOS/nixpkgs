@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation {
   pname = "highscore-mgba";
-  version = "0-unstable-2026-12-02";
+  version = "0-unstable-2026-12-27";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "mgba";
-    rev = "fd43d9183f1c382feee4ce32ce8037a744163e05";
-    hash = "sha256-3z4zK2boY5uuBhCsDixV65lMt/nZ/IuZy71HJEuVrOo=";
+    rev = "9922db6600ffb97345311aae19875a49b7d39a08";
+    hash = "sha256-ewzYRf2AJtHIu9DNSgqZDL261ODs7fCmsCkM4y+941o=";
   };
 
   outputs = [
