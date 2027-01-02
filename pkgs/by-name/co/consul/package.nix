@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "consul";
-  version = "2.1.0";
+  version = "2.1.1";
 
   # Note: Currently only release tags are supported, because they have the Consul UI
   # vendored. See
@@ -23,7 +23,7 @@ buildGoModule (finalAttrs: {
     owner = "hashicorp";
     repo = "consul";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fXkp9/EyZ/SqyUnxXZw/zwf9MO0dmO0Mpbmrygnw3oQ=";
+    hash = "sha256-PRQLOMJoayju4qcBFoXQeSdZ2ll4P7FHBaEmisR5Wfc=";
   };
 
   # This corresponds to paths with package main - normally unneeded but consul
@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
     "connect/certgen"
   ];
 
-  vendorHash = "sha256-KPZzFrI9mhe152et9/VGamUCNMbpVlNF2c5VaPQWwz4=";
+  vendorHash = "sha256-vOqeucanPgA9/x+lspcpLV0g4ylhxZefMCKsNVRDB0w=";
 
   doCheck = false;
 
