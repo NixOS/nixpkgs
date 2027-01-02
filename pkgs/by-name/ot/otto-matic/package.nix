@@ -50,7 +50,7 @@ stdenv.mkDerivation {
   meta = {
     description = "Port of Otto Matic, a 2001 Macintosh game by Pangea Software, for modern operating systems";
     homepage = "https://github.com/jorio/OttoMatic";
-    license = lib.licenses.cc-by-sa-40;
+    license = lib.licenses.cc-by-nc-sa-40;
     maintainers = with lib.maintainers; [ lux ];
     platforms = lib.platforms.linux;
     mainProgram = "OttoMatic";
