@@ -10,12 +10,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "yarp";
-  version = "4.0.2";
+  version = "4.1.0";
   src = fetchFromGitHub {
     owner = "robotology";
     repo = "yarp";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-psXd+7BqK8/OvK459i3m2+0rwYgi0bu7bgaLXgL3xmo=";
+    hash = "sha256-c3LOy6jp8QuqiPrQMWX5Z+0Y/d68KydtFcOK0EbNCWU=";
   };
 
   nativeBuildInputs = [ cmake ];
