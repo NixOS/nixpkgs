@@ -40,7 +40,6 @@
   dbus,
   expat,
   ffmpeg_7-headless,
-  curlWithGnuTls,
   zlib,
   zenity,
   at-spi2-atk,
@@ -73,7 +72,6 @@ let
     atk
     cairo
     cups
-    curlWithGnuTls
     dbus
     expat
     ffmpeg_7-headless # Requires libavcodec < 62
