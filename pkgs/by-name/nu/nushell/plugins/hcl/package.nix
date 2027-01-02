@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nu_plugin_hcl";
-  version = "0.117.0";
+  version = "0.118.0";
 
   src = fetchFromGitHub {
     owner = "Yethal";
     repo = "nu_plugin_hcl";
     tag = finalAttrs.version;
-    hash = "sha256-GX/wb2myIncsMaxY4AukcIcSgBzz4AdsVRUEUe6sTsk=";
+    hash = "sha256-xg6r19vjRXlSkwVS7wg9Xuirrh/Ua5JDfpC8otVAU5s=";
   };
 
-  cargoHash = "sha256-rEBIwDFjUQgYM8atITb5Rf0ttXHpY4Yfqjj7DfKK27A=";
+  cargoHash = "sha256-G61rojE0ESEvEKwXFJtdELB5mEHt6G69RHpcwpdhWEo=";
 
   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.cc.isClang [ rustPlatform.bindgenHook ];
 
