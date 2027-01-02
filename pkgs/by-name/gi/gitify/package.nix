@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   nodejs_24,
@@ -15,7 +15,7 @@
   nix-update-script,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
   nodejs = nodejs_24;
   electron = electron_44;
 in

@@ -3,12 +3,12 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   stdenvNoCC,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "weather-forecast-card";

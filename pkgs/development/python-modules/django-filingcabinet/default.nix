@@ -31,13 +31,13 @@
   playwright-driver,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   nodejs,
   markdown,
   nh3,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 buildPythonPackage (finalAttrs: {
   pname = "django-filingcabinet";

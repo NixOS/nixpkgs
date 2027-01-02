@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchPnpmDeps,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   pnpmBuildHook,
   nodejs_24,
@@ -21,7 +21,7 @@
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 # Build with pnpm instead of buildRustPackage because the upstream npm CLI is the
 # JS-plugin-capable runtime. The standalone Rust `oxlint` binary intentionally

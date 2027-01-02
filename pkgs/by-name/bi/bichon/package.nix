@@ -3,7 +3,7 @@
   fetchFromGitHub,
   rustPlatform,
   fetchPnpmDeps,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   nodejs,
   aws-lc,
@@ -14,7 +14,7 @@
   nix-update-script,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bichon";

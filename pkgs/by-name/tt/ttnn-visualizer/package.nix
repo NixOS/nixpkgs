@@ -4,7 +4,7 @@
   fetchPnpmDeps,
   nodejs_24,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   python3,
   stdenvNoCC,
   writeShellScriptBin,
@@ -35,7 +35,7 @@ let
 
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) src pname version;
-      pnpm = pnpm_11;
+      pnpm = pnpm_11_latest;
       fetcherVersion = 4;
       hash = "sha256-lVFVvi/ORiCbYOzuAczUkLyrsUFyo6cfpv6tjaAWBMc=";
       postPatch = patchNodeEngine;
@@ -43,7 +43,7 @@ let
 
     nativeBuildInputs = [
       nodejs_24
-      pnpm_11
+      pnpm_11_latest
       pnpmConfigHook
     ];
 

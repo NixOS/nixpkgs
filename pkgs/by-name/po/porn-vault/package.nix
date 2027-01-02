@@ -2,7 +2,7 @@
   fetchFromGitLab,
   rustPlatform,
   lib,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   stdenv,
@@ -18,7 +18,7 @@
 let
   nodejs = nodejs_26;
   nodejs-slim = nodejs-slim_26;
-  pnpm' = pnpm_11.override { inherit nodejs-slim; };
+  pnpm' = pnpm_11_latest.override { inherit nodejs-slim; };
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "porn-vault";

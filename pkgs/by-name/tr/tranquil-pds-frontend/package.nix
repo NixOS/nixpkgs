@@ -3,12 +3,12 @@
   stdenvNoCC,
   fetchFromTangled,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   fetchPnpmDeps,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "tranquil-frontend";

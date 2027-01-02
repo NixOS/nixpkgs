@@ -6,7 +6,7 @@
   nodejs-slim,
   pnpmConfigHook,
   pnpmBuildHook,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   nixosTests,
   nix-update-script,
@@ -47,13 +47,13 @@ buildGoModule (finalAttrs: {
       nodejs-slim
       pnpmConfigHook
       pnpmBuildHook
-      pnpm_11
+      pnpm_11_latest
     ];
 
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
       sourceRoot = "${finalAttrs.src.name}/frontend";
-      pnpm = pnpm_11;
+      pnpm = pnpm_11_latest;
       fetcherVersion = 4;
       hash = "sha256-gRn1hLzNcC7lcWOj6IllBNzhkUS7IzOPzGFc568cb8w=";
     };

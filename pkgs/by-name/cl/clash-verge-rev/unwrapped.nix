@@ -14,7 +14,7 @@
   moreutils,
   nodejs,
   pkg-config,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
 
@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage {
       version
       src
       ;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 4;
     hash = pnpm-hash;
   };
@@ -94,7 +94,7 @@ rustPlatform.buildRustPackage {
     nodejs
     pkg-config
     pnpmConfigHook
-    pnpm_11
+    pnpm_11_latest
   ];
 
   buildInputs = [

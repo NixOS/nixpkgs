@@ -6,7 +6,7 @@
   stdenvNoCC,
   nix-update-script,
   nodejs-slim_24,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpmBuildHook,
@@ -14,7 +14,7 @@
   makeBinaryWrapper,
 }:
 let
-  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_24; };
+  pnpm = pnpm_11_latest.override { nodejs-slim = nodejs-slim_24; };
 in
 buildGo127Module (finalAttrs: {
   pname = "upbrr";

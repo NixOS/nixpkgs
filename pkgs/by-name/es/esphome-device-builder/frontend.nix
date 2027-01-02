@@ -4,13 +4,13 @@
   nodejs,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   pyprojectVersionPatchHook,
   setuptools,
   meta,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 buildPythonPackage (finalAttrs: {
   pname = "esphome-device-builder-frontend";

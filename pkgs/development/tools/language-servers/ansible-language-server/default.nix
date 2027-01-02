@@ -5,7 +5,7 @@
   fetchPnpmDeps,
   makeWrapper,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   python3,
 }:
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     makeWrapper
     nodejs
     pnpmConfigHook
-    pnpm_11
+    pnpm_11_latest
   ];
 
   pnpmWorkspaces = [ "@ansible/ansible-language-server" ];
@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
       version
       src
       ;
-    pnpm = pnpm_11;
+    pnpm = pnpm_11_latest;
     fetcherVersion = 4;
     hash = "sha256-BJkPE4dNDNIUL6+LeFXTTCWNf5njItHuM/rHMkmxLJk=";
   };

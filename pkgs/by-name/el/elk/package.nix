@@ -3,7 +3,7 @@
   nix-update-script,
   lib,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   stdenvNoCC,
@@ -12,7 +12,7 @@
   nixosTests,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "elk";

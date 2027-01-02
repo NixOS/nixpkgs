@@ -7,7 +7,7 @@
   lib,
   libredirect,
   nodejs,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   restic,
@@ -19,7 +19,7 @@
   _experimental-update-script-combinators,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 
   pname = "backrest";
   version = "1.15.1";

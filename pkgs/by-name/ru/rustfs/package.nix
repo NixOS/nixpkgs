@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchPnpmDeps,
-  pnpm_11,
+  pnpm_11_latest,
   pnpmConfigHook,
   nodejs,
   rustPlatform,
@@ -17,7 +17,7 @@
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 
   console = stdenv.mkDerivation (finalAttrs: {
     pname = "rustfs-console";

@@ -7,10 +7,10 @@
   lib,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 buildGo127Module (finalAttrs: {
   pname = "memos";

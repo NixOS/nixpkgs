@@ -6,14 +6,14 @@
   makeBinaryWrapper,
   nodejs,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   stdenv,
   versionCheckHook,
   yarn-berry,
   plugins ? [ ],
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 
   ## Blame NodeJS
   exportRelativePathOf =

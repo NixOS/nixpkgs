@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   nodejs-slim,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpmBuildHook,
@@ -12,7 +12,7 @@
   emmet-language-server,
 }:
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "emmet-language-server";

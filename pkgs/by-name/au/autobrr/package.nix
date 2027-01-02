@@ -8,13 +8,13 @@
   nodejs-slim_24,
   pnpmBuildHook,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   stdenvNoCC,
   versionCheckHook,
 }:
 let
   nodejs-slim = nodejs-slim_24;
-  pnpm = pnpm_11.override { inherit nodejs-slim; };
+  pnpm = pnpm_11_latest.override { inherit nodejs-slim; };
 in
 buildGoModule (finalAttrs: {
   pname = "autobrr";

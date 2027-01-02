@@ -17,12 +17,12 @@
   nodejs,
   openssl,
   pkg-config,
-  pnpm_11,
+  pnpm_11_latest,
   webkitgtk_4_1,
 }:
 
 let
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sone";

@@ -5,7 +5,7 @@
   fetchFromGitHub,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   nodejs-slim_24,
   makeWrapper,
   versionCheckHook,
@@ -14,7 +14,7 @@
   version ? "2026.10.5",
 }:
 let
-  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_24; };
+  pnpm = pnpm_11_latest.override { nodejs-slim = nodejs-slim_24; };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "openclaw";

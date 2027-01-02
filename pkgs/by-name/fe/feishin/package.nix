@@ -7,7 +7,7 @@
   mpv-unwrapped,
   fetchPnpmDeps,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   darwin,
   actool,
   copyDesktopItems,
@@ -19,7 +19,7 @@
 let
   electron = electron_43;
 
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
 in
 buildNpmPackage (finalAttrs: {
   pname = "feishin";

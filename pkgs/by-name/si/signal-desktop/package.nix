@@ -4,7 +4,7 @@
   lib,
   nodejs_24,
   pnpm_10,
-  pnpm_11,
+  pnpm_11_latest,
   node-gyp,
   fetchPnpmDeps,
   pnpmConfigHook,
@@ -33,7 +33,7 @@ assert lib.throwIf (commandLineArgs != "")
   true;
 let
   nodejs = nodejs_24;
-  pnpm = pnpm_11;
+  pnpm = pnpm_11_latest;
   electron = electron_45;
 
   libsignal-node = callPackage ./libsignal-node.nix { };

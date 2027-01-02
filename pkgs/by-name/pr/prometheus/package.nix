@@ -6,7 +6,7 @@
   buildGoModule,
   nodejs,
   pnpmConfigHook,
-  pnpm_11,
+  pnpm_11_latest,
   fetchPnpmDeps,
   fetchFromGitHub,
   nixosTests,
@@ -63,7 +63,7 @@ let
 
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAssetsAttrs) pname version src;
-      pnpm = pnpm_11;
+      pnpm = pnpm_11_latest;
       fetcherVersion = 4;
       hash = "sha256-39gQDCdBq4QtEEBpZvF4h9AyQduS4lq0tgKLYe+pNUc=";
     };
@@ -71,7 +71,7 @@ let
     nativeBuildInputs = [
       nodejs
       pnpmConfigHook
-      pnpm_11
+      pnpm_11_latest
     ];
 
     env.CI = true;
