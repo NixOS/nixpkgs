@@ -3620,7 +3620,6 @@ runTests {
         default = false;
         description = "Enable boot";
         examples = [ true ];
-        readOnly = false;
         type = "boolean";
         x-declarations = [ ];
         x-defaultText = {
@@ -3633,6 +3632,7 @@ runTests {
         };
         x-internal = false;
         x-nixType = "boolean";
+        x-readOnly = false;
         x-visible = true;
       };
       noDescHasDescription = false;
@@ -3647,11 +3647,11 @@ runTests {
         stripMeta =
           s:
           removeAttrs s [
-            "readOnly"
             "x-declarations"
             "x-defaultText"
             "x-internal"
             "x-nixType"
+            "x-readOnly"
             "x-visible"
           ];
         doc =
@@ -3985,12 +3985,12 @@ runTests {
     expected = {
       prefixedKeys = [
         "default"
-        "readOnly"
         "type"
         "x-declarations"
         "x-defaultText"
         "x-internal"
         "x-nixType"
+        "x-readOnly"
         "x-visible"
       ];
       bareKeys = [

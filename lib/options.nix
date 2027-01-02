@@ -970,16 +970,18 @@ rec {
                 { };
             extFields = {
               nixType = doc.type;
-              inherit (doc) declarations internal visible;
+              inherit (doc)
+                declarations
+                internal
+                readOnly
+                visible
+                ;
             }
             // optionalAttrs (doc ? default) { defaultText = doc.default; }
             // optionalAttrs (doc ? example) { inherit (doc) example; }
             // optionalAttrs (doc ? relatedPackages) { inherit (doc) relatedPackages; };
             schema =
               tRes.schema
-              // {
-                inherit (doc) readOnly;
-              }
               // optionalAttrs (doc.description != null) { inherit (doc) description; }
               // optionalAttrs (defaultVal ? default && isJsonValue defaultVal.default) defaultVal
               // optionalAttrs (opt ? example && isJsonValue opt.example) { examples = [ opt.example ]; }
