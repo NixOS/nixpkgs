@@ -1,6 +1,7 @@
 {
   rustPlatform,
   lib,
+  inTreeCargoUpdater,
 }:
 
 rustPlatform.buildRustPackage {
@@ -10,7 +11,10 @@ rustPlatform.buildRustPackage {
   src = ./make-initrd-ng;
   cargoLock.lockFile = ./make-initrd-ng/Cargo.lock;
 
-  passthru.updateScript = ./make-initrd-ng/update.sh;
+  passthru.updateScript = inTreeCargoUpdater {
+    crateDir = ./make-initrd-ng;
+    packageFile = ./make-initrd-ng-tool.nix;
+  };
 
   meta = {
     description = "Tool for copying binaries and their dependencies";

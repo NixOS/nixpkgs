@@ -4,6 +4,7 @@
   clippy,
   limine,
   nixosTests,
+  inTreeCargoUpdater,
 }:
 
 rustPlatform.buildRustPackage {
@@ -21,6 +22,11 @@ rustPlatform.buildRustPackage {
   preCheck = ''
     cargo clippy --all-targets -- -Dwarnings
   '';
+
+  passthru.updateScript = inTreeCargoUpdater {
+    crateDir = ./.;
+    packageFile = ./package.nix;
+  };
 
   passthru.tests = nixosTests.limine.ng;
 
