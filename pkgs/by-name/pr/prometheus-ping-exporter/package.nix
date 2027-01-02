@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ping-exporter";
-  version = "1.3.1";
+  version = "1.3.3";
 
   src = fetchFromGitHub {
     owner = "czerwonk";
     repo = "ping_exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/fjegXtPh1PuQZtCItYXY2/yUxSWfmfFZyO/pL5GxjU=";
+    hash = "sha256-iCFBPyi5qZa97kzCCmcruyybGWdvrzyn507WX80+juE=";
   };
 
-  vendorHash = "sha256-i6iYQ0X35y5eIunVJChP55U3V21b8f5atqRB/8HTXC0=";
+  vendorHash = "sha256-CEDEYmnSBbPAOEsGGXz4BV19+0xAS0wOwkgbaN0qVhY=";
 
   meta = {
     description = "Prometheus exporter for ICMP echo requests";
