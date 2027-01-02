@@ -6,16 +6,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "infrastructure-agent";
-  version = "2.1.3";
+  version = "2.3.1";
 
   src = fetchFromGitHub {
     owner = "newrelic";
     repo = "infrastructure-agent";
     rev = finalAttrs.version;
-    hash = "sha256-vtGpyWlBoWMQ0mHukzNMMjhQ0iEjaKu1w+dtxayPNJs=";
+    hash = "sha256-tLQq7oNZDrcxy7QJy+jM3ytEJIcyKAfDknJSAcCQ2d0=";
   };
 
-  vendorHash = "sha256-DeQiYKqsFG2IodmgZEKmJsCsxJzdKH1cDHz1nwX3sKo=";
+  vendorHash = "sha256-rW/xbDmUA+38E43UCgM/yPzx5S2JLsJiqB5Zn8izS1o=";
 
   ldflags = [
     "-s"
