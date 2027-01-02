@@ -5,6 +5,7 @@
   pkg-config,
   aws-lc,
   openssl,
+  callPackage,
   nix-update-script,
   nixosTests,
 }:
@@ -46,7 +47,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   passthru = {
-    updateScript = nix-update-script { };
+    ui = callPackage ./ui.nix { komodo = finalAttrs.finalPackage; };
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--subpackage"
+        "ui"
+        "--subpackage"
+        "ui.clientNpmDeps"
+      ];
+    };
     tests = {
       inherit (nixosTests) komodo-periphery;
     };
@@ -67,6 +76,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       * Keep a record of all the actions that are performed and by whom.
 
       Komodo is composed of a single core and any amount of connected servers running the periphery application.
+
+      Core serves the web UI from `KOMODO_UI_PATH`: set it to the `komodo.ui` package.
     '';
     homepage = "https://komo.do";
     changelog = "https://github.com/moghtech/komodo/releases/tag/v${finalAttrs.version}";
