@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchFromGitHub,
+  fetchzip,
   SDL2,
   SDL2_ttf,
   libpcap,
@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "simh";
-  version = "3.12-2";
+  version = "3.12-5";
 
-  src = fetchFromGitHub {
-    owner = "simh";
-    repo = "simh";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-s8Hx8DKu/wDS9efL/722LQHIJrKSqNs+G4EYegLDp+s=";
+  src = fetchzip {
+    url = "https://simh.trailing-edge.com/sources/simhv${
+      lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
+    }.zip";
+    hash = "sha256-Ack+Zj5H6Dc9OOqYtdk0pR449BiVuofrkD1B6ShHUnA=";
   };
 
   buildInputs = [
@@ -33,7 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
   # Workaround to build against upstream gcc-10 and clang-11.
   # Can be removed when next release contains
   #    https://github.com/simh/simh/issues/794
-  env.NIX_CFLAGS_COMPILE = toString [ "-fcommon" ];
+  env.NIX_CFLAGS_COMPILE = toString [
+    "-fcommon"
+    # PDP11/pdp11_ch.c passes uint8 ** where const uint8 ** is expected
+    "-Wno-error=incompatible-pointer-types"
+  ];
 
   env.NIX_LDFLAGS = toString [
     "-lm"
