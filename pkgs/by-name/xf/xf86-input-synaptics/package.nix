@@ -16,7 +16,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xf86-input-synaptics";
-  version = "1.10.0";
+  version = "1.10.1";
 
   outputs = [
     "out"
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "driver";
     repo = "xf86-input-synaptics";
     tag = "xf86-input-synaptics-${finalAttrs.version}";
-    hash = "sha256-IHkUxphSV6JOlTzIgXGl5hWb6OphJ9Lyzp/YS2phVQs=";
+    hash = "sha256-1fPfGINalMB1hZ5tNG1T3wi5E1VMYx5exViSCKTW+VU=";
   };
 
   strictDeps = true;
