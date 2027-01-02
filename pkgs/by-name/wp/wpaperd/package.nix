@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall =
     let
-      targetDir = "target/*/$cargoBuildType";
+      targetDir = "target/*/$cargoBuildType/build";
     in
     ''
       installShellCompletion ${targetDir}/completions/*.{bash,fish}

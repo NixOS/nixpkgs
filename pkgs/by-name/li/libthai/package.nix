@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchurl,
-  installShellFiles,
   pkg-config,
   libdatrie,
   testers,
@@ -25,16 +24,11 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   nativeBuildInputs = [
-    installShellFiles
     (lib.getBin libdatrie)
     pkg-config
   ];
 
   buildInputs = [ libdatrie ];
-
-  postInstall = ''
-    installManPage man/man3/*.3
-  '';
 
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 

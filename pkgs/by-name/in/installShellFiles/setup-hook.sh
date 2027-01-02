@@ -27,7 +27,7 @@
 #
 # installManPage --name foobar.1 <($out/bin/foobar --manpage)
 installManPage() {
-    local arg name='' continueParsing=1
+    local arg name='' continueParsing=1 installed=0
     while { arg=$1; shift; }; do
         if (( continueParsing )); then
             case "$arg" in
@@ -95,9 +95,16 @@ installManPage() {
           install -D --mode=644 --no-target-directory -- "$arg" "$outPath/$basename"
         fi
 
+        installed=1
+
         # Reset the name for the next page
         name=
     done
+
+    if (( ! installed )); then
+        nixErrorLog "${FUNCNAME[0]}: no paths given"
+        return 1
+    fi
 }
 
 # installShellCompletion [--cmd <name>] ([--bash|--fish|--nushell|--powershell|--zsh] [--name <name>] <path>)...
@@ -151,7 +158,7 @@ installManPage() {
 #
 # If any argument is `--` the remaining arguments will be treated as paths.
 installShellCompletion() {
-    local shell='' name='' cmdname='' retval=0 parseArgs=1 arg
+    local shell='' name='' cmdname='' retval=0 parseArgs=1 installed=0 arg
     while { arg=$1; shift; }; do
         # Parse arguments
         if (( parseArgs )); then
@@ -289,11 +296,16 @@ installShellCompletion() {
             nixErrorLog "${FUNCNAME[0]}: installed shell completion file \`$outPath' does not exist or has zero size"
             return 1
         fi
+        installed=1
         # Clear the per-path flags
         name=
     done
     if [[ -n "$name" ]]; then
         nixErrorLog "${FUNCNAME[0]}: --name flag given with no path" >&2
+        return 1
+    fi
+    if (( ! installed && ! retval )); then
+        nixErrorLog "${FUNCNAME[0]}: no paths given"
         return 1
     fi
     return $retval

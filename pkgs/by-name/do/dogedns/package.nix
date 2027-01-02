@@ -46,9 +46,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ openssl ];
 
+  postBuild = ''
+    pandoc --standalone -f markdown -t man man/doge.1.md > man/doge.1
+  '';
+
   postInstall = ''
     installShellCompletion completions/doge.{bash,fish,zsh}
-    installManPage ./target/man/*.1
+    installManPage man/doge.1
   '';
 
   meta = {

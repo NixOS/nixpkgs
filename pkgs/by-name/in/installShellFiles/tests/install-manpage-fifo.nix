@@ -10,8 +10,6 @@ runCommandLocal "install-shell-files--install-manpage-fifo"
     meta.platforms = lib.platforms.all;
   }
   ''
-    installManPage doc/*
-
     installManPage \
       --name foo.1 <(echo foo) \
       --name=bar.2 <(echo bar) \

@@ -30,8 +30,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     installShellCompletion \
-      $releaseDir/build/surface-*/out/surface.{bash,fish} \
-      --zsh $releaseDir/build/surface-*/out/_surface
+      $releaseDir/build/surface/*/out/surface.{bash,fish} \
+      --zsh $releaseDir/build/surface/*/out/_surface
   '';
 
   meta = {

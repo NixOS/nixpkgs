@@ -26,8 +26,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installManPage doc/hyperfine.1
 
     installShellCompletion \
-      $releaseDir/build/hyperfine-*/out/hyperfine.{bash,fish} \
-      --zsh $releaseDir/build/hyperfine-*/out/_hyperfine
+      $releaseDir/build/hyperfine/*/out/hyperfine.{bash,fish} \
+      --zsh $releaseDir/build/hyperfine/*/out/_hyperfine
   '';
 
   passthru.updateScript = nix-update-script { };
