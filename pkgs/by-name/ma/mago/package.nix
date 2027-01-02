@@ -3,33 +3,29 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  aws-lc,
   gitMinimal,
   installShellFiles,
   pkg-config,
-  openssl,
+  rust-jemalloc-sys,
   zstd,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mago";
-  version = "1.66.3";
+  version = "1.74.1";
   __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "carthage-software";
     repo = "mago";
     tag = finalAttrs.version;
-    hash = "sha256-1CFCmTsQ6Uu4vfvj7Vqf+y/RijhKHL+sYPLXT38Bijk=";
+    hash = "sha256-vX4dsIqq9FlH76J84ouMiD9Hx2QTsYiSvuDdLSso/lw=";
     forceFetchGit = true; # Does not download all files otherwise
   };
 
-  cargoHash = "sha256-isOc5BWgzcQFcQwOOwVjswTvQYilbRG8NxIs3f89eX4=";
-
-  env = {
-    # Get openssl-sys to use pkg-config
-    OPENSSL_NO_VENDOR = 1;
-  };
+  cargoHash = "sha256-YL/QrXevsz02/0v2B8Mwdz7IeeVM3KZ8NicXeCQ5gZQ=";
 
   nativeBuildInputs = [
     installShellFiles
@@ -37,8 +33,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    openssl
+    aws-lc
     zstd
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    rust-jemalloc-sys
   ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
