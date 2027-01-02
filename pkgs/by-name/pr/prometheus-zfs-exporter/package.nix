@@ -6,13 +6,13 @@
 
 buildGoModule rec {
   pname = "zfs_exporter";
-  version = "2.4.2";
+  version = "3.1.0";
 
   src = fetchFromGitHub {
     owner = "pdf";
     repo = "zfs_exporter";
     rev = "v" + version;
-    hash = "sha256-KG812Ta5FOsroMM4jHAnttHFY+7ifYCyTUWXKsaoMhY=";
+    hash = "sha256-x/QF5HsrouQvcrj+heaO5j75VxLo6XXp1ek2GtfSnBc=";
   };
 
   vendorHash = "sha256-yt1JdxycBuKU0JBpKW3lzjnkfXmEguunIZx+LjwBX58=";
@@ -36,6 +36,9 @@ buildGoModule rec {
     mainProgram = "zfs_exporter";
     homepage = "https://github.com/pdf/zfs_exporter";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ peterhoeg ];
+    maintainers = with lib.maintainers; [
+      peterhoeg
+      ma27
+    ];
   };
 }

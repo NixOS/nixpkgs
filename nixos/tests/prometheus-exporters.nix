@@ -2281,10 +2281,12 @@ let
         metricProvider = {
           boot.supportedFilesystems = [ "zfs" ];
           networking.hostId = "7327ded7";
+          virtualisation.emptyDiskImages = [ 4096 ];
         };
         exporterTest = ''
           wait_for_unit("prometheus-zfs-exporter.service")
           wait_for_unit("zfs.target")
+          succeed("zpool create morpheus /dev/vdb")
           wait_for_open_port(9134)
           wait_until_succeeds("curl -f localhost:9134/metrics | grep 'zfs_scrape_collector_success{.*} 1'")
         '';
