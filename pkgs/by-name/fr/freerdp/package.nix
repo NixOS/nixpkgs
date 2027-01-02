@@ -8,6 +8,7 @@
   libxslt,
   pkg-config,
   alsa-lib,
+  apple-sdk_15,
   faac,
   faad2,
   ffmpeg,
@@ -166,7 +167,9 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withUnfree [
     faac
-  ];
+  ]
+  # The shadow server uses NSPasteboard.accessBehavior, introduced in macOS 15.4.
+  ++ lib.optional stdenv.hostPlatform.isDarwin apple-sdk_15;
 
   # https://github.com/FreeRDP/FreeRDP/issues/8526#issuecomment-1357134746
   cmakeFlags = [
