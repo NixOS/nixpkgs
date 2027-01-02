@@ -1,0 +1,14 @@
+Subject: [PATCH] Use the store path for codesign_allocate by default
+
+diff --git a/commands.cpp b/commands.cpp
+--- a/commands.cpp
++++ b/commands.cpp
+@@ -459,7 +459,7 @@
+     char **spawnArgs = toSpawnArgs(arguments);
+     const char *codesign_allocate = getenv("CODESIGN_ALLOCATE");
+     if (!codesign_allocate) {
+-        codesign_allocate = "codesign_allocate";
++        codesign_allocate = "@codesignAllocate@";
+     }
+
+     int spawn_result;

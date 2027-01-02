@@ -30,11 +30,11 @@ Subject: [PATCH 1/6] replace-impure-paths
  Sources/SWBTestSupport/TestWorkspaces.swift          |  4 ++--
  Sources/SWBTestSupport/Xcode.swift                   |  2 +-
  .../Specs/BuiltInCompilers.xcspec                    |  2 +-
- Sources/SWBUniversalPlatform/Specs/CodeSign.xcspec   |  2 +-
+ Sources/SWBUniversalPlatform/Specs/CodeSign.xcspec   |  4 ++--
  Sources/SWBUtil/PbxCp.swift                          | 12 ++++++------
  Sources/SWBUtil/Signatures.swift                     |  2 +-
  .../CoreQualificationTester.swift                    |  4 ++--
- 30 files changed, 53 insertions(+), 51 deletions(-)
+ 30 files changed, 54 insertions(+), 52 deletions(-)
 
 diff --git a/Plugins/run-xcodebuild/run-xcodebuild.swift b/Plugins/run-xcodebuild/run-xcodebuild.swift
 index 710a84a2..c83982de 100644
@@ -489,6 +489,15 @@ index 02ec3dd5..51629c96 100644
          // codesign is currently not safe to interrupt, tracked by 20712615.
          IsUnsafeToInterrupt = YES;
          CommandOutputParser = (
+@@ -27,7 +27,7 @@
+             ("()()(Usage: .+)",  emit-notice),
+         );
+         EnvironmentVariables = {
+-            CODESIGN_ALLOCATE = "codesign_allocate";
++            CODESIGN_ALLOCATE = "@codesignAllocate@";
+         };
+         Options = (
+             {   Name = CODE_SIGN_IDENTITY;
 diff --git a/Sources/SWBUtil/PbxCp.swift b/Sources/SWBUtil/PbxCp.swift
 index 5b083519..8774b88d 100644
 --- a/Sources/SWBUtil/PbxCp.swift

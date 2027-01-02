@@ -4,8 +4,11 @@ Date: Sat, 13 Dec 2025 09:40:18 -0500
 Subject: [PATCH 3/6] find-bundles-in-store
 
 ---
- Sources/CMakeLists.txt | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ Sources/CMakeLists.txt                            | 11 +++++------
+ Sources/SWBBuildServiceBundle/CMakeLists.txt       |  2 +-
+ Sources/SwiftBuild/CMakeLists.txt                  |  4 +++-
+ Sources/SwiftBuild/SWBBuildServiceConnection.swift | 13 ++-----------
+ 4 files changed, 11 insertions(+), 19 deletions(-)
 
 diff --git a/Sources/CMakeLists.txt b/Sources/CMakeLists.txt
 index 7be9a7c4..ad641c54 100644
@@ -43,6 +46,56 @@ index 7be9a7c4..ad641c54 100644
  endfunction()
  
  add_subdirectory(SWBCSupport)
+diff --git a/Sources/SWBBuildServiceBundle/CMakeLists.txt b/Sources/SWBBuildServiceBundle/CMakeLists.txt
+--- a/Sources/SWBBuildServiceBundle/CMakeLists.txt
++++ b/Sources/SWBBuildServiceBundle/CMakeLists.txt
+@@ -19,6 +19,6 @@
+   SWBUtil
+   SWBCore)
+
+-install(TARGETS SWBBuildServiceBundle)
++install(TARGETS SWBBuildServiceBundle DESTINATION ${CMAKE_INSTALL_LIBEXECDIR})
+
+ set_property(GLOBAL APPEND PROPERTY SWIFTBUILD_EXPORTS SWBBuildServiceBundle)
+diff --git a/Sources/SwiftBuild/CMakeLists.txt b/Sources/SwiftBuild/CMakeLists.txt
+--- a/Sources/SwiftBuild/CMakeLists.txt
++++ b/Sources/SwiftBuild/CMakeLists.txt
+@@ -11,3 +11,5 @@
++configure_file(SWBBuildServiceConnection.swift SWBBuildServiceConnection.swift @ONLY)
++
+ add_library(SwiftBuild
+   CompatibilityShims.swift
+   ConsoleCommands/SWBServiceConsoleBuildCommand.swift
+@@ -38,7 +40,7 @@
+   SWBBuildRequest.swift
+   SWBBuildServer.swift
+   SWBBuildService.swift
+-  SWBBuildServiceConnection.swift
++  ${CMAKE_CURRENT_BINARY_DIR}/SWBBuildServiceConnection.swift
+   SWBBuildServiceConsole.swift
+   SWBBuildServiceSession.swift
+   SWBBuildTargetInfo.swift
+diff --git a/Sources/SwiftBuild/SWBBuildServiceConnection.swift b/Sources/SwiftBuild/SWBBuildServiceConnection.swift
+--- a/Sources/SwiftBuild/SWBBuildServiceConnection.swift
++++ b/Sources/SwiftBuild/SWBBuildServiceConnection.swift
+@@ -521,15 +521,6 @@
+         let executableName = hostOperatingSystem.imageFormat.executableName(basename: "SWBBuildServiceBundle")
+-
+-        // Look for the service next to the running image (Swift package builds)
+-        if let localURL = Bundle(for: SWBBuildServiceConnection.self).bundleURL.deletingLastPathComponent().appendingPathComponent(executableName) as URL?, let localURLPath = try? localURL.filePath, FileManager.default.isExecutableFile(atPath: localURLPath.str) {
+-            if useASanMode, let asanLocalURL = localURL.asanURLVariant {
+-                return BuildServiceLocation(executable: asanLocalURL)
+-            }
+-            return BuildServiceLocation(executable: localURL)
+-        }
+-
+-        // Look for the service next to the running executable
+-        if let localURL = Bundle.main.executableURL?.deletingLastPathComponent().appendingPathComponent(executableName), let localURLPath = try? localURL.filePath, FileManager.default.isExecutableFile(atPath: localURLPath.str) {
++        let localURL = URL(filePath: "@CMAKE_INSTALL_LIBEXECDIR@").appendingPathComponent(executableName)
++        if let localURLPath = try? localURL.filePath, FileManager.default.isExecutableFile(atPath: localURLPath.str) {
+             if useASanMode, let asanLocalURL = localURL.asanURLVariant {
+                 return BuildServiceLocation(executable: asanLocalURL)
+             }
 -- 
 2.54.0
 

@@ -4,9 +4,9 @@ Date: Fri, 25 Sep 2026 09:17:33 -0400
 Subject: [PATCH 4/6] Help Swift Build find things in the store
 
 ---
- Sources/SWBCore/Settings/Settings.swift |  5 ++++-
+ Sources/SWBCore/Settings/Settings.swift |  7 +++++--
  Sources/SWBCore/ToolchainRegistry.swift | 17 +++++++++++++----
- 2 files changed, 17 insertions(+), 5 deletions(-)
+ 2 files changed, 18 insertions(+), 6 deletions(-)
 
 diff --git a/Sources/SWBCore/Settings/Settings.swift b/Sources/SWBCore/Settings/Settings.swift
 index 5c531d00..d1deb913 100644
@@ -24,6 +24,13 @@ index 5c531d00..d1deb913 100644
                      // On Windows the Swift toolchain's "developer dir" is mapped to %APPDATA%\Local\Programs\Swift, which doesn't have these directories
                      paths.append(path.join("usr").join("bin"))
                      paths.append(path.join("usr").join("local").join("bin"))
+@@ -4771,5 +4774,5 @@
+             // a different toolchain itself. Use external plugin flags which
+             // reference plugins from the XcodeDefault toolchain.
+-            return ["-external-plugin-path", "\(toolchain.path.str)\(testingPluginsPath)#\(toolchain.path.str)/usr/bin/swift-plugin-server"]
++            return ["-external-plugin-path", "\(toolchain.path.str)\(testingPluginsPath)#@swift-plugin-server@"]
+         }
+     }
 diff --git a/Sources/SWBCore/ToolchainRegistry.swift b/Sources/SWBCore/ToolchainRegistry.swift
 index 24212280..27b6f5c2 100644
 --- a/Sources/SWBCore/ToolchainRegistry.swift
