@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "powerstat";
-  version = "0.04.06";
+  version = "0.04.07";
 
   src = fetchFromGitHub {
     owner = "ColinIanKing";
     repo = "powerstat";
     rev = "V${finalAttrs.version}";
-    hash = "sha256-naCaCwteDYwIGqvffRGc5AoYMOXHP2OlKMx4zaEztmE=";
+    hash = "sha256-y2XaSbVcb2eWlp9uF0enA6CqNo3vbC91BJLWd6t3xgE=";
   };
 
   installFlags = [
