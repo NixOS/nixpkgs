@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zziplib";
-  version = "0.13.80";
+  version = "0.13.81";
 
   src = fetchFromGitHub {
     owner = "gdraheim";
     repo = "zziplib";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vvPcQBRk1iIPNk5qI7N0Nv9JWndVfFH6oGxyr9ZIt0g=";
+    hash = "sha256-utTK6M+kjg6S53dNEVmWHyUKd9hvRZLT3H/9monHOOA=";
   };
 
   nativeBuildInputs = [
