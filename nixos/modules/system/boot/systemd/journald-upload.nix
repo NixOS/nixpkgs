@@ -99,6 +99,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = config.systemd.package.withRemote;
+        message = "`systemd` package is built without journal remote support. Consider setting `systemd.package = pkgs.systemd.override { withRemote = true; }`";
+      }
+    ];
+
     systemd.additionalUpstreamSystemUnits = [ "systemd-journal-upload.service" ];
 
     systemd.services."systemd-journal-upload" = {

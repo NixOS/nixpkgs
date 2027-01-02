@@ -15,6 +15,7 @@
   nodes.server =
     { lib, nodes, ... }:
     {
+      systemd.package = pkgs.systemd.override { withRemote = true; };
 
       services.journald.remote = {
         enable = true;
@@ -70,6 +71,7 @@
         "client.key.pem"
         "ca.cert.pem"
       ];
+      systemd.package = pkgs.systemd.override { withRemote = true; };
       services.journald.upload = {
         enable = true;
         settings.Upload = {

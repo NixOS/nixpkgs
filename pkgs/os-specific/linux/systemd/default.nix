@@ -149,7 +149,7 @@
   withPolkit ? true,
   withPortabled ? true,
   withQrencode ? true,
-  withRemote ? true,
+  withRemote ? false,
   withReport ? true,
   withResolved ? true,
   # Enable Rust components (currently systemd-keyring-setup). Upstream does not
@@ -745,6 +745,7 @@ stdenv.mkDerivation (finalAttrs: {
       withNsresourced
       withMountfsd
       withNspawn
+      withRemote
       withRepart
       withReport
       withRust
@@ -865,8 +866,6 @@ stdenv.mkDerivation (finalAttrs: {
           initrd-network-openvpn
           systemd-initrd-vlan
           systemd-journal
-          systemd-journal-gateway
-          systemd-journal-upload
           # systemd-machinectl # broken on master
           systemd-networkd
           systemd-networkd-bridge
