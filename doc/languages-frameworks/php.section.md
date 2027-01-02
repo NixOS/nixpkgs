@@ -228,18 +228,15 @@ enables the wrapper to handle the heavy lifting.
 
 Internally, the helper operates in three stages:
 
-1. It constructs a `composerRepository` attribute derivation by creating a
-   composer repository on the filesystem containing dependencies specified in
-   `composer.json`. This process uses the function
-   `php.mkComposerRepository` which in turn uses the
-   `php.composerHooks.composerRepositoryHook` hook. Internally this function uses
-   a custom
-   [Composer plugin](https://github.com/nix-community/composer-local-repo-plugin) to
-   generate the repository.
-2. The resulting `composerRepository` derivation is then used by the
-   `php.composerHooks.composerInstallHook` hook, which is responsible for
-   creating the final `vendor` directory.
-3. Any "binary" specified in the `composer.json` are linked and made accessible
+1. It constructs a `composerVendor` fixed-output derivation containing the
+   project's `vendor` directory (and any custom `installer-paths`) fetched by
+   Composer. This process uses the function `php.mkComposerVendor`, which in
+   turn uses the `php.composerHooks2.composerVendorHook` hook.
+2. The resulting `composerVendor` derivation is then used by the
+   `php.composerHooks2.composerInstallHook` hook, which restores the `vendor`
+   directory and runs Composer offline to generate the autoloader and verify
+   locked dependencies.
+3. Any "binary" specified in the `composer.json` is linked and made accessible
    in the derivation.
 
 As the autoloader optimization can be activated directly within the
@@ -314,11 +311,11 @@ stdenvNoCC.mkDerivation (
 
     nativeBuildInputs = [
       php.packages.composer
-      # This hook will use the attribute `composerRepository`
-      php.composerHooks.composerInstallHook
+      # This hook will use the attribute `composerVendor`
+      php.composerHooks2.composerInstallHook
     ];
 
-    composerRepository = php.mkComposerRepository {
+    composerVendor = php.mkComposerVendor {
       inherit (finalAttrs) pname version src;
       composerNoDev = true;
       composerNoPlugins = true;
