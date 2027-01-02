@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "droast";
-  version = "1.8.0";
+  version = "1.12.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "immanuwell";
     repo = "dockerfile-roast";
     tag = finalAttrs.version;
-    hash = "sha256-9vk3GM/mPt79+gytKIZczQC6LqhDYWwSAIHBGIrBv3g=";
+    hash = "sha256-DvvgrV6+IQwZe4ZOSWAeBLFkn6QxzjOvgJu0ilexRnI=";
   };
 
-  cargoHash = "sha256-tPLeZwban3tCw8XeBItpWjoavTA4vprY9vnaDjG25VA=";
+  cargoHash = "sha256-xBb2+PjsUTbIq9JgDrsQXIsLtclnrBGn/e7+nu9gv2Y=";
 
   # Some CLI tests require the source tree to be a Git checkout, which is not
   # available from the release archive used by fetchFromGitHub.
