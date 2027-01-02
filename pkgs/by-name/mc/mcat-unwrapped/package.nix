@@ -12,16 +12,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mcat-unwrapped";
-  version = "0.6.8";
+  version = "0.7.0";
 
   src = fetchFromGitHub {
     owner = "Skardyy";
     repo = "mcat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-l7b5b/ChXsj1pgEMNjGeqlmSF1NVo14uSDyogf+vO+A=";
+    hash = "sha256-euXV+yBhf5XW+594mCYv+92NkUqKx24dvuOebcNf8u0=";
   };
 
-  cargoHash = "sha256-2iGUe3Wm8wa/8uj1U3U0U4p6jGKUJ4V0M9JMFMvU1j4=";
+  cargoHash = "sha256-+bJAANHsugo9vnAhNOIZFRwIBP6+JgKE0mRixDqQSYI=";
 
   nativeBuildInputs = [
     installShellFiles
