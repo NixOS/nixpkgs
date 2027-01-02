@@ -10,7 +10,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "opcua-client-gui";
+  pname = "opcua-client";
   version = "1.0.2";
   pyproject = true;
 
