@@ -14,6 +14,7 @@
 
   # run-time
   boost188,
+  fftw,
   openblasCompat,
   suitesparse,
   tomlplusplus,
@@ -60,7 +61,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vacask";
-  version = "0.3.4";
+  version = "0.4";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -68,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "arpadbuermen";
     repo = "VACASK";
     tag = "_${finalAttrs.version}";
-    hash = "sha256-lJLJr6nk3po2T7zzrFmTI+9iEjSYpSSS8haVO+3QDGE=";
+    hash = "sha256-nYEU6xQX40uCFSFDv3O7WwBts3AV9HZjsVSxFOYRlpw=";
   };
 
   postPatch = ''
@@ -92,6 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     boost188
+    fftw
     openblasCompat
     suitesparse
     tomlplusplus
@@ -109,15 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
     ctestCheckHook
     openvaf
     pyEnv
-  ];
-
-  disabledTests = [
-    # needs unmerged OpenVAF features (idt fix and OSDI 0.5 absdelay)
-    "test_behavop.sim"
-    "test_delay.sim"
-    "test_delayvar.sim"
-    "test_delayhb.sim"
-    "test_delayhbac.sim"
   ];
 
   checkFlags = [
