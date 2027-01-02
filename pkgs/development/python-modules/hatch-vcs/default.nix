@@ -3,7 +3,7 @@
   buildPythonPackage,
   fetchPypi,
   pytestCheckHook,
-  gitBootstrap,
+  gitMinimal,
   hatchling,
   setuptools-scm,
 
@@ -32,7 +32,7 @@ buildPythonPackage rec {
   inherit doCheck;
 
   nativeCheckInputs = [
-    gitBootstrap
+    gitMinimal
     pytestCheckHook
   ];
 
