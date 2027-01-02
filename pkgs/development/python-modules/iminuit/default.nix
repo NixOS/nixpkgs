@@ -20,12 +20,12 @@
 
 buildPythonPackage rec {
   pname = "iminuit";
-  version = "2.32.0";
+  version = "2.34.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-oys00YZllZvnWta9sd2ARZu5RGbGK0VWMcAFaKzN99I=";
+    hash = "sha256-v9a1FkJE7YNsaXHohdrmNAfjGKU52/OZGEQ9RQowOpE=";
   };
 
   build-system = [
