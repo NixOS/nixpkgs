@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiohomeconnect";
-  version = "0.43.0";
+  version = "0.45.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "MartinHjelmare";
     repo = "aiohomeconnect";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bdvPYGHqi94BdHz8gwFkB6+Xw5PWMYAakOYEdXFZmMk=";
+    hash = "sha256-NYo7TSyG0B+18ygvWjXN68SHaCpYtxlUNCqssrzCYak=";
   };
 
   build-system = [ setuptools ];
