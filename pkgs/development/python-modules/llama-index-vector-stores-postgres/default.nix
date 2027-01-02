@@ -7,6 +7,7 @@
   pgvector,
   hatchling,
   psycopg2,
+  sqlalchemy,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -22,7 +23,10 @@ buildPythonPackage (finalAttrs: {
 
   pythonRemoveDeps = [ "psycopg2-binary" ];
 
-  pythonRelaxDeps = [ "pgvector" ];
+  pythonRelaxDeps = [
+    "pgvector"
+    "sqlalchemy"
+  ];
 
   build-system = [ hatchling ];
 
@@ -31,6 +35,7 @@ buildPythonPackage (finalAttrs: {
     llama-index-core
     pgvector
     psycopg2
+    sqlalchemy
   ];
 
   pythonImportsCheck = [ "llama_index.vector_stores.postgres" ];

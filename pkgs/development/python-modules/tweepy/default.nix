@@ -4,7 +4,7 @@
   async-lru,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   oauthlib,
   pytestCheckHook,
   requests-oauthlib,
@@ -12,7 +12,7 @@
   vcrpy,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "tweepy";
   version = "4.17.0";
   pyproject = true;
@@ -20,11 +20,13 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "tweepy";
     repo = "tweepy";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-Jr/62vXxBIiZGQeM5bbqnHDP9GCxrbJmCF2oiYglLbE=";
   };
 
-  build-system = [ flit-core ];
+  pythonRelaxDeps = [ "oauthlib" ];
+
+  build-system = [ flit-core_3 ];
 
   dependencies = [
     oauthlib
@@ -43,7 +45,7 @@ buildPythonPackage rec {
     pytestCheckHook
     vcrpy
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   pythonImportsCheck = [ "tweepy" ];
 
@@ -71,8 +73,8 @@ buildPythonPackage rec {
   meta = {
     description = "Twitter library for Python";
     homepage = "https://github.com/tweepy/tweepy";
-    changelog = "https://github.com/tweepy/tweepy/releases/tag/v${version}";
+    changelog = "https://github.com/tweepy/tweepy/releases/tag/v${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ marius851000 ];
   };
-}
+})
