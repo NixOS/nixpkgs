@@ -23,6 +23,7 @@ let
       doCheck ? true,
       doInstallCheck ? false,
       dontCheckForBrokenSymlinks ? true,
+      noAuditTmpdir ? true,
       ...
     }@args:
     assert args ? pname || throw "mkComposerVendor expects pname argument.";
@@ -38,6 +39,7 @@ let
         buildInputs
         strictDeps
         doCheck
+        noAuditTmpdir
         ;
 
       nativeBuildInputs = nativeBuildInputs ++ [
