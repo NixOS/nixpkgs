@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonPackage rec {
   pname = "garmin-grafana";
-  version = "0.5.0";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "arpanghosh8453";
     repo = "garmin-grafana";
     tag = "v${version}";
-    hash = "sha256-NrT4erpdWwqFBUumQdd5GqpmhIayszzkPd8fUgDRwXY=";
+    hash = "sha256-AKm40ruVSlRibxzGkIEvz2FQAQ8ealw4A85TJZgXJz0=";
   };
 
   build-system = with python3Packages; [ setuptools ];
@@ -25,6 +25,7 @@ python3Packages.buildPythonPackage rec {
     garminconnect
     influxdb
     influxdb3-python
+    psycopg
     python-dotenv
   ];
 
@@ -34,6 +35,17 @@ python3Packages.buildPythonPackage rec {
 
   postInstall = ''
     install -Dt $out/share/grafana-dashboards -m644 Grafana_Dashboard/Garmin-Grafana-Dashboard.json
+
+    mkdir -p "$out/bin"
+    rm -f "$out/bin/garmin-fetch"
+    cat > "$out/bin/garmin-fetch" << 'EOF'
+    #!/usr/bin/env python3
+    import runpy
+
+    if __name__ == "__main__":
+        runpy.run_module("garmin_grafana.garmin_fetch", run_name="__main__", alter_sys=True)
+    EOF
+    chmod +x "$out/bin/garmin-fetch"
   '';
 
   passthru.grafana-dashboard = "${placeholder "out"}/share/grafana-dashboards/Garmin-Grafana-Dashboard.json";
