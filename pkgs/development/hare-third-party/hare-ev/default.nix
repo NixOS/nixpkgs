@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hare-ev";
-  version = "0.26.0.0";
+  version = "0.26.3.0";
 
   src = fetchFromSourcehut {
     owner = "~sircmpwn";
     repo = "hare-ev";
     tag = finalAttrs.version;
-    hash = "sha256-Chetww+F46ZJ+cgVuoFXRVYOT9g13iBK5EembWXQhuc=";
+    hash = "sha256-WJ3d9qasdoV4/Oo5S4UNielE5xu7dW8PRNeqbPE8mLw=";
   };
 
   nativeCheckInputs = [ hareHook ];
