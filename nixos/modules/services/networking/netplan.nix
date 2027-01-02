@@ -56,6 +56,7 @@ in
     systemd = {
       packages = [ cfg.package ];
       services.netplan-configure.wantedBy = [ "sysinit.target" ];
+      network.wait-online.enable = lib.mkIf networkdEnabled (lib.mkDefault true);
     };
   };
 }

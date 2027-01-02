@@ -91,6 +91,8 @@ with lib;
         hostName = mkIf (!cfg.manageHostName) (mkForce "");
       };
 
+      systemd.network.wait-online.enable = mkIf (!cfg.manageNetwork) (mkDefault true);
+
       # unprivileged LXCs can't set net.ipv4.ping_group_range
       security.wrappers.ping = mkIf (!cfg.privileged) {
         owner = "root";
