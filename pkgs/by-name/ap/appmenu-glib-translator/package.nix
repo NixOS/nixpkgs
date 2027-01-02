@@ -11,13 +11,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "appmenu-glib-translator";
-  version = "25.04";
+  version = "26.11.1";
 
   src = fetchFromGitLab {
     owner = "vala-panel-project";
     repo = "vala-panel-appmenu";
     tag = finalAttrs.version;
-    hash = "sha256-v5J3nwViNiSKRPdJr+lhNUdKaPG82fShPDlnmix5tlY=";
+    hash = "sha256-MdWog0c+XeZPtFY9Y1jJ4/TDWLApj7RQ9yjYv5fNImU=";
   };
 
   sourceRoot = "source/subprojects/appmenu-glib-translator";
