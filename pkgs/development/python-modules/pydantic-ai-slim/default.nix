@@ -35,7 +35,7 @@
   huggingface-hub,
   hf-xet,
   httpx,
-  logfire,
+  logfire-sdk,
   markdownify,
   mistralai,
   openai,
@@ -125,10 +125,10 @@ buildPythonPackage (finalAttrs: {
       hf-xet
     ];
     logfire = [
-      logfire
+      logfire-sdk
       opentelemetry-instrumentation-httpx
     ]
-    ++ logfire.optional-dependencies.httpx;
+    ++ logfire-sdk.optional-dependencies.httpx;
     mcp = [ fastmcp-slim ] ++ fastmcp-slim.optional-dependencies.client;
     mcp-tasks = [
       fastmcp-slim
