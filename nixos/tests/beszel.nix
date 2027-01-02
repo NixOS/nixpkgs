@@ -24,6 +24,8 @@
           host = "10.0.0.1";
         };
 
+        specialisation.custom-data-dir.configuration.services.beszel.hub.dataDir = "/srv/monitoring/hub";
+
         networking.firewall.allowedTCPPorts = [
           config.services.beszel.hub.port
         ];
@@ -203,5 +205,11 @@
         skipped = agentHost.succeed("cat ${gpuUnit "gpu-skipped"}")
         assert "PrivateDevices=true" in skipped, skipped
         assert "intel-gpu-tools" not in skipped, skipped
+
+      with subtest("Hub stores data outside /var/lib"):
+        hubHost.succeed("/run/current-system/specialisation/custom-data-dir/bin/switch-to-configuration test")
+        hubHost.wait_for_unit("beszel-hub.service")
+        hubHost.wait_for_open_port(${toString hubCfg.port}, "${toString hubCfg.host}")
+        hubHost.succeed("test -s /srv/monitoring/hub/beszel_data/data.db", "test ! -e /var/lib/hub")
     '';
 }
