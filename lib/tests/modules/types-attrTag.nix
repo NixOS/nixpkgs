@@ -121,6 +121,9 @@ in
       assert config.merged.extensi-foo == { extensible = "foo"; };
       assert config.merged.extensi-bar == { extensible = "bar"; };
       assert config.docs."submodules.<name>.foo.bar".declarations == [ __curPos.file ];
+      assert
+        lib.catAttrs "file" config.docs."submodules.<name>.foo.bar".declarationPositions
+        == [ __curPos.file ];
       assert config.docs."submodules.<name>.foo.bar".type == "signed integer";
       assert
         lib.length

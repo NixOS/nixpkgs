@@ -580,6 +580,7 @@ rec {
           inherit name;
           description = opt.description or null;
           declarations = filter (x: x != unknownModule) opt.declarations;
+          declarationPositions = opt.declarationPositions or [ ];
           internal = opt.internal or false;
           visible = if isBool visible then visible else visible == "shallow";
           readOnly = opt.readOnly or false;
