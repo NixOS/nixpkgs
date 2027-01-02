@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchurl,
+  fetchFromCodeberg,
   pkg-config,
   intltool,
   meson,
@@ -27,17 +27,22 @@
   libsecret,
   gobject-introspection,
   glib-networking,
-  gitUpdater,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "liferea";
-  version = "2.0.4";
+  version = "2.0.6";
 
-  src = fetchurl {
-    url = "https://github.com/lwindolf/${pname}/releases/download/v${version}/${pname}-${version}.tar.xz";
-    hash = "sha256-2onsqFod4wcVgRGsK9n0gTXFDAf8NyuQSpqGYmYrN1U=";
+  src = fetchFromCodeberg {
+    owner = "lwindolf";
+    repo = "liferea";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-yIUVuEhQorEs/GyG2DV/oI5FAsK+J2PAMcluN1naF1E=";
   };
+
+  postPatch = ''
+    patchShebangs .
+  '';
 
   nativeBuildInputs = [
     desktop-file-utils
@@ -75,17 +80,10 @@ stdenv.mkDerivation rec {
     gst-plugins-bad
   ]);
 
-  enableParallelBuilding = true;
-
   postFixup = ''
     buildPythonPath ${python3Packages.requests}
     patchPythonScript $out/lib/liferea/plugins/download-manager.py
   '';
-
-  passthru.updateScript = gitUpdater {
-    url = "https://github.com/lwindolf/${pname}";
-    rev-prefix = "v";
-  };
 
   meta = {
     description = "GTK-based news feed aggregator";
@@ -104,4 +102,4 @@ stdenv.mkDerivation rec {
       browse through their items, and show their contents.
     '';
   };
-}
+})
