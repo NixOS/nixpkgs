@@ -9,7 +9,8 @@ let
 
   # The resulting value of this type shows where all values were defined
   sourceList = types.listOf types.raw // {
-    merge = loc: defs: lib.listToAttrs (lib.map ({ file, value }: lib.nameValuePair file value) defs);
+    merge =
+      loc: defs: builtins.listToAttrs (builtins.map ({ file, value }: { name = file; inherit value; }) defs);
   };
 in
 {
