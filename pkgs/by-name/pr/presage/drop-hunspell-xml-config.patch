@@ -1,0 +1,27 @@
+diff --git a/packaging/sailfish/presage.xml b/packaging/sailfish/presage.xml
+index 0b772ac..6ce828b 100644
+--- a/packaging/sailfish/presage.xml
++++ b/packaging/sailfish/presage.xml
+@@ -5,7 +5,7 @@
+         <!-- PREDICTORS
+ 	     Space separated list of predictors to use to generate predictions
+         -->
+-        <PREDICTORS>DefaultSmoothedNgramTriePredictor UserSmoothedNgramPredictor DefaultHunspellPredictor DefaultRecencyPredictor</PREDICTORS>
++        <PREDICTORS>DefaultSmoothedNgramTriePredictor UserSmoothedNgramPredictor DefaultRecencyPredictor</PREDICTORS>
+     </PredictorRegistry>
+     <ContextTracker>
+         <LOGGER>ERROR</LOGGER>
+@@ -127,13 +127,5 @@
+             <N_0>1</N_0>
+             <CUTOFF_THRESHOLD>20</CUTOFF_THRESHOLD>
+         </DefaultRecencyPredictor>
+-        <DefaultHunspellPredictor>
+-            <PREDICTOR>HunspellPredictor</PREDICTOR>
+-            <LOGGER>ERROR</LOGGER>
+-            <!-- basename of the dictionary and affix files. extensions .dic and .aff will be added, as appropriate -->
+-            <DICTIONARYBASE>/usr/share/hunspell/en_US</DICTIONARYBASE>
+-            <!-- the probability assigned to the first prediction -->
+-            <PROBABILITY>0.000001</PROBABILITY>
+-        </DefaultHunspellPredictor>
+     </Predictors>
+ </Presage>

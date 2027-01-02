@@ -225,7 +225,7 @@ in
       enable = true;
       extraPortals = [
         pkgs.xdg-desktop-portal-phosh
-        pkgs.xdg-desktop-portal-gnome
+        pkgs.xdg-desktop-portal-wlr
         pkgs.xdg-desktop-portal-gtk
       ];
       configPackages = lib.mkDefault [ pkgs.phosh ];

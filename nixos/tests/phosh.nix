@@ -1,6 +1,7 @@
 { pkgs, ... }:
 let
   pin = "1234";
+  user = "nixos";
 in
 {
   name = "phosh";
@@ -12,14 +13,14 @@ in
     phone =
       { config, pkgs, ... }:
       {
-        users.users.nixos = {
+        users.users.${user} = {
           isNormalUser = true;
           password = pin;
         };
 
         services.desktopManager.phosh = {
           enable = true;
-          user = "nixos";
+          inherit user;
           group = "users";
 
           phocConfig = {
@@ -83,5 +84,9 @@ in
        phone.send_chars("\n")
        phone.wait_for_text("Tweak advanced mobile settings");
        phone.screenshot("04settings")
+
+    with subtest("Check if XDG Desktop Portals start"):
+      phone.succeed("systemctl --machine=${user}@ --user is-active xdg-desktop-portal-phosh.service")
+      phone.succeed("systemctl --machine=${user}@ --user is-active xdg-desktop-portal-phrosh.service")
   '';
 }

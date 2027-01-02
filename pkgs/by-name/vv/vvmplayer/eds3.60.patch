@@ -1,0 +1,26 @@
+diff --git a/src/vvmplayer-contact-provider.c b/src/vvmplayer-contact-provider.c
+index 5896b291abed..610c7bd42d2b 100644
+--- a/src/vvmplayer-contact-provider.c
++++ b/src/vvmplayer-contact-provider.c
+@@ -111,13 +111,18 @@ vvm_eds_load_contact (VvmEds       *self,
+   g_assert (E_IS_CONTACT (contact));
+ 
+   /* Only container should be freed, attribute is freed in VvmContact */
++#if EDS_CHECK_VERSION(3, 59, 1)
++  attributes = e_vcard_get_attributes_by_name (E_VCARD (contact), e_contact_field_name (field_id));
++#else
+   attributes = e_contact_get_attributes (contact, field_id);
++#endif
+ 
+   for (GSList *l = (GSList *)attributes; l != NULL; l = l->next)
+     {
++      EVCardAttribute *attr = l->data;
+       g_autofree char *value = NULL;
+ 
+-      value = e_vcard_attribute_get_value (l->data);
++      value = e_vcard_attribute_get_value (attr);
+ 
+       if (value && *value)
+         g_ptr_array_add (self->contacts_array,
+
+

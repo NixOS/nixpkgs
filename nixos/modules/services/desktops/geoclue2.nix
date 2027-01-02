@@ -85,6 +85,7 @@ in
         default = [
           "gnome-shell"
           "io.elementary.desktop.agent-geoclue2"
+          "sm.puri.Phosh"
         ];
         description = ''
           Desktop IDs (without the .desktop extension) of whitelisted agents.

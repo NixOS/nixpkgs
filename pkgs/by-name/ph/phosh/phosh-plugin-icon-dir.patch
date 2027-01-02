@@ -1,0 +1,12 @@
+diff --git a/plugins/meson.build b/plugins/meson.build
+index afec5e99..f2800660 100644
+--- a/plugins/meson.build
++++ b/plugins/meson.build
+@@ -49,6 +49,7 @@ pkgconfig.generate(
+     'quick_setting_plugins_dir=@0@'.format(plugins_dir),
+     'quick_setting_prefs_dir=@0@'.format(plugin_prefs_dir),
+     'status_icons_plugins_dir=@0@'.format(plugins_dir),
++    'phosh_plugin_icon_dir=@0@'.format(phosh_plugin_icon_dir),
+   ],
+   subdirs: phosh_plugin_header_subdir,
+   version: meson.project_version(),

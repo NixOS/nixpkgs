@@ -91,6 +91,10 @@ stdenv.mkDerivation (finalAttrs: {
     gappsWrapperArgs+=(
       --suffix XDG_DATA_DIRS : "${gnome-shell}/share"
       --suffix XDG_CONFIG_DIRS : "${gnome-settings-daemon}/etc/xdg"
+      # xdp-desktop-portal.service doesn't seem to load the
+      # Phosh portal when `/run/current-system/sw/share` is at
+      # the end of $XDG_DATA_DIRS. (Bug?)
+      --prefix XDG_DATA_DIRS : "/run/current-system/sw/share"
     )
   '';
 
