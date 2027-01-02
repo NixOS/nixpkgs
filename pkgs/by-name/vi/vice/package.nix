@@ -25,6 +25,7 @@
   libevdev,
   pulseaudio,
   desktop-file-utils,
+  adwaita-icon-theme,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -52,30 +53,39 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    alsa-lib
     curl
     giflib
     glew
     gtk3
-    libevdev
     libGL
     libGLU
     libpng
-    pulseaudio
     readline
     SDL
     SDL_image
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    alsa-lib
+    libevdev
+    pulseaudio
   ];
 
   configureFlags = [
-    "--enable-sdl2ui"
     "--enable-gtk3ui"
-    "--enable-desktop-files"
     "--disable-pdf-docs"
     "--with-gif"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    "--enable-sdl2ui"
+    "--enable-desktop-files"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "--disable-arch"
   ];
 
-  env.LIBS = "-lGL";
+  env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
+    LIBS = "-lGL";
+  };
 
   preConfigure = ''
     patchShebangs .
@@ -98,11 +108,16 @@ stdenv.mkDerivation (finalAttrs: {
     done
   '';
 
+  # macOS has no system-wide GTK icon theme
+  preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${adwaita-icon-theme}/share")
+  '';
+
   meta = {
     description = "Emulators for a variety of 8-bit Commodore computers";
     homepage = "https://vice-emu.sourceforge.io/";
     license = lib.licenses.gpl2Plus;
     maintainers = [ lib.maintainers.nekowinston ];
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })
