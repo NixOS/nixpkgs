@@ -1815,10 +1815,10 @@ with self;
 
   ArchiveTar = buildPerlPackage {
     pname = "Archive-Tar";
-    version = "3.12";
+    version = "3.14";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/B/BI/BINGOS/Archive-Tar-3.12.tar.gz";
-      hash = "sha256-ARTvObZfSfiWgoOrR3Gdfoj5jXNg/jZJvjMcf1PVgyw=";
+      url = "mirror://cpan/authors/id/B/BI/BINGOS/Archive-Tar-3.14.tar.gz";
+      hash = "sha256-F3zgUGEkr74++Vg2dh+weZyUG4e3m6xIm93Gzahg2QQ=";
     };
     meta = {
       description = "Manipulates TAR archives";
@@ -1850,10 +1850,10 @@ with self;
 
   ArchiveZip = buildPerlPackage {
     pname = "Archive-Zip";
-    version = "1.68";
+    version = "1.70";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/P/PH/PHRED/Archive-Zip-1.68.tar.gz";
-      hash = "sha256-mE4YXXhbr2EpxudfjrREEXRawAv2Ei+xyOgio4YexlA=";
+      url = "mirror://cpan/authors/id/P/PH/PHRED/Archive-Zip-1.70.tar.gz";
+      hash = "sha256-ishmmD0FIF+D/0SQDWqsnKYnsj0Co8rtUZ95EeT5yFg=";
     };
     buildInputs = [ TestMockModule ];
     meta = {
@@ -3022,10 +3022,10 @@ with self;
 
   CacheCache = buildPerlPackage {
     pname = "Cache-Cache";
-    version = "1.08";
+    version = "2.00";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Cache-Cache-1.08.tar.gz";
-      hash = "sha256-0sf9Xbpd0BC32JI1FokLtsz2tfGIzLafNcsP1sAx0eg=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Cache-Cache-2.00.tar.gz";
+      hash = "sha256-5yyA0hlMoPTaQB9bX28uXePdhzjEIr224cPBQqK47gc=";
     };
     propagatedBuildInputs = [
       DigestSHA1
@@ -3044,10 +3044,10 @@ with self;
 
   CacheFastMmap = buildPerlPackage {
     pname = "Cache-FastMmap";
-    version = "1.60";
+    version = "1.67";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RO/ROBM/Cache-FastMmap-1.60.tar.gz";
-      hash = "sha256-my07Cu8JXSxZs1akSClQ0MOiLoTm5puXu5bcwe3GQv8=";
+      url = "mirror://cpan/authors/id/R/RO/ROBM/Cache-FastMmap-1.67.tar.gz";
+      hash = "sha256-cpVs6ysU0c0nMYlMuHWyxKI/hCgFTEfqsM1T6tCAW+o=";
     };
     buildInputs = [ TestDeep ];
     meta = {
@@ -4711,13 +4711,14 @@ with self;
     };
   };
 
-  CGIPSGI = buildPerlPackage {
+  CGIPSGI = buildPerlModule {
     pname = "CGI-PSGI";
-    version = "0.15";
+    version = "0.17";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/CGI-PSGI-0.15.tar.gz";
-      hash = "sha256-xQ3LEL+EhqmEO67QMq2J2Hn/L0HJkzQt6tYvlHpZjZE=";
+      url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/CGI-PSGI-0.17.tar.gz";
+      hash = "sha256-iGuyhz/Dzfu9E0h8/V9SujtkvhW5mj+z3z55NAgkMcM=";
     };
+    buildInputs = [ ModuleBuildTiny ];
     propagatedBuildInputs = [ CGI ];
     meta = {
       description = "Adapt CGI.pm to the PSGI protocol";
@@ -4781,16 +4782,13 @@ with self;
 
   CHI = buildPerlPackage {
     pname = "CHI";
-    version = "0.61";
+    version = "0.63";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/A/AS/ASB/CHI-0.61.tar.gz";
-      hash = "sha256-WDVFyeUxK7QZOrFt6fVf+PS0p97RKM7o3SywIdRni1s=";
+      url = "mirror://cpan/authors/id/A/AS/ASB/CHI-0.63.tar.gz";
+      hash = "sha256-BQs+eNcyX44Y+libtgXFlZ90kFb93hhy5rO+K4P8UKQ=";
     };
-    preConfigure = ''
-      # fix error 'Unescaped left brace in regex is illegal here in regex'
-      substituteInPlace lib/CHI/t/Driver/Subcache/l1_cache.pm --replace 'qr/CHI stats: {' 'qr/CHI stats: \{'
-    '';
     buildInputs = [
+      CacheCache
       TestClass
       TestDeep
       TestException
@@ -5701,10 +5699,10 @@ with self;
 
   Clone = buildPerlPackage {
     pname = "Clone";
-    version = "0.46";
+    version = "0.53";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/G/GA/GARU/Clone-0.46.tar.gz";
-      hash = "sha256-qt7tXkyL1rvfaMDdAGbLUT4Wq55bQ4LcSgqv1ViQaXs=";
+      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Clone-0.53.tar.gz";
+      hash = "sha256-LKkA1oBvpd8V06kM/kw1UTeMxnifsnLVGo5dUnyJ6iY=";
     };
     buildInputs = [ BCOW ];
     meta = {
@@ -5946,10 +5944,10 @@ with self;
 
   CompressRawBzip2 = buildPerlPackage {
     pname = "Compress-Raw-Bzip2";
-    version = "2.218";
+    version = "2.225";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.218.tar.gz";
-      hash = "sha256-iRU+ai69pSNJSTsHT6S3VJ/x+QU952E8GKXgXFtBX6g=";
+      url = "mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.225.tar.gz";
+      hash = "sha256-VUfdQQFBFjDjP6BOn0Pf2gb1XW88NCDWIH76rHvENjM=";
     };
 
     # Don't build a private copy of bzip2.
@@ -5992,11 +5990,11 @@ with self;
 
   CompressRawZlib = buildPerlPackage {
     pname = "Compress-Raw-Zlib";
-    version = "2.222";
+    version = "2.226";
 
     src = fetchurl {
-      url = "mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Zlib-2.222.tar.gz";
-      hash = "sha256-Hf19URplVifIGBXTDTurwo+luIRV/wP4sECZ3LUShrg=";
+      url = "mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Zlib-2.226.tar.gz";
+      hash = "sha256-gNwQSnM5duukDb6Scs0y6/GDGVIE4L3TDiFKN9KsQss=";
     };
 
     preConfigure = ''
@@ -6076,10 +6074,10 @@ with self;
 
   ConfigGeneral = buildPerlPackage {
     pname = "Config-General";
-    version = "2.65";
+    version = "2.69";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/T/TL/TLINDEN/Config-General-2.65.tar.gz";
-      hash = "sha256-TW1XVL46nzCQaDbwzBDlVMiDLhTnoTQe+xWwXXBvxY8=";
+      url = "mirror://cpan/authors/id/T/TL/TLINDEN/Config-General-2.69.tar.gz";
+      hash = "sha256-ZTikfmlQvKCwtqxMaael6RX8Us8GA0bZNfFlcP7IbUM=";
     };
     meta = {
       description = "Generic Config Module";
@@ -6747,10 +6745,10 @@ with self;
 
   CPAN = buildPerlPackage {
     pname = "CPAN";
-    version = "2.36";
+    version = "2.43";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/A/AN/ANDK/CPAN-2.36.tar.gz";
-      hash = "sha256-HXKl60DliOPBDx88hckC6HGxaDdH1ncjOvd3yCv8kJ4=";
+      url = "mirror://cpan/authors/id/A/AN/ANDK/CPAN-2.43.tar.gz";
+      hash = "sha256-YTK4GJbI10d0vay07cpsHt77GqlylWz5bgStQmx38gw=";
     };
     propagatedBuildInputs = [
       ArchiveZip
@@ -6836,10 +6834,10 @@ with self;
 
   CpanelJSONXS = buildPerlPackage {
     pname = "Cpanel-JSON-XS";
-    version = "4.80";
+    version = "4.86";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.80.tar.gz";
-      hash = "sha256-CAwSU3epKmCESuydRTKDbKFEcDmG4xmMyjgjrXkJqiU=";
+      url = "mirror://cpan/authors/id/R/RU/RURBAN/Cpanel-JSON-XS-4.86.tar.gz";
+      hash = "sha256-YCvATsSZcS4++rtSPMZVvbccaAEyWlZVXpH3TCapwVA=";
     };
     meta = {
       description = "CPanel fork of JSON::XS, fast and correct serializing";
@@ -8272,10 +8270,10 @@ with self;
 
   CryptX = buildPerlPackage {
     pname = "CryptX";
-    version = "0.089";
+    version = "0.093";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.089.tar.gz";
-      hash = "sha256-8Od8few5ZxqFnzjfJdK/8wARvPVfLZ0PIMJrekR8n7Q=";
+      url = "mirror://cpan/authors/id/M/MI/MIK/CryptX-0.093.tar.gz";
+      hash = "sha256-SS5IjoU2aFyiVByAxO3gPrAjiFRt8chbeJWuoT78vlY=";
     };
     meta = {
       description = "Cryptographic toolkit";
@@ -8386,10 +8384,10 @@ with self;
 
   DataDump = buildPerlPackage {
     pname = "Data-Dump";
-    version = "1.25";
+    version = "1.28";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/G/GA/GARU/Data-Dump-1.25.tar.gz";
-      hash = "sha256-pKpuDdvznVrUm93+D4nZ2oZOO8APYnEl0bxYBHL1P70=";
+      url = "mirror://cpan/authors/id/G/GA/GARU/Data-Dump-1.28.tar.gz";
+      hash = "sha256-LOczc4krm3AXBnhTDawZLsPf6RSLsG/se+y6U2/AQN8=";
     };
     meta = {
       description = "Pretty printing of data structures";
@@ -12114,10 +12112,10 @@ with self;
 
   EmailMIME = buildPerlPackage {
     pname = "Email-MIME";
-    version = "1.953";
+    version = "1.955";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-MIME-1.953.tar.gz";
-      hash = "sha256-mPsGeFBpmiJLq8NI8c7+MNdExg2okC56XOnYt+c99zU=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-MIME-1.955.tar.gz";
+      hash = "sha256-ywzqrI8DsPeP80sG9dVtycvBQuVsXZSqTGSStd0rMIE=";
     };
     propagatedBuildInputs = [
       EmailAddressXS
@@ -12163,10 +12161,10 @@ with self;
 
   EmailMIMEContentType = buildPerlPackage {
     pname = "Email-MIME-ContentType";
-    version = "1.028";
+    version = "1.029";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-MIME-ContentType-1.028.tar.gz";
-      hash = "sha256-55UCRkM/ftbD5P1N8iJ+DyNBE3w8qxmJAY/DcPWBRcQ=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-MIME-ContentType-1.029.tar.gz";
+      hash = "sha256-c+ycW8Swhi+Xa2ltCDaclarV3Udj5+73BxsYTC62NR8=";
     };
     propagatedBuildInputs = [ TextUnidecode ];
     meta = {
@@ -12252,10 +12250,10 @@ with self;
 
   EmailSender = buildPerlPackage {
     pname = "Email-Sender";
-    version = "2.603";
+    version = "2.604";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-2.603.tar.gz";
-      hash = "sha256-nW8qShs3TAKFNZmWZz+Rn5rslRnYjFUQBnn4i56+AHU=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Sender-2.604.tar.gz";
+      hash = "sha256-KMj0B/s4WDl6oBsZ03FqPAKQ2KHVurhondo1sUImNN0=";
     };
     buildInputs = [ CaptureTiny ];
     propagatedBuildInputs = [
@@ -12284,10 +12282,10 @@ with self;
 
   EmailSimple = buildPerlPackage {
     pname = "Email-Simple";
-    version = "2.218";
+    version = "2.220";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Simple-2.218.tar.gz";
-      hash = "sha256-Lc4daP3pnVPbnKQ+IRtpsWm6Lvrs+HpVyzOpM2BHyW0=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/Email-Simple-2.220.tar.gz";
+      hash = "sha256-p1p3rbISS8mwfc++5WYfcHPjUJXAFFEag4aCQ7VktwI=";
     };
     propagatedBuildInputs = [ EmailDateFormat ];
     meta = {
@@ -12634,10 +12632,10 @@ with self;
 
   Error = buildPerlModule {
     pname = "Error";
-    version = "0.17030";
+    version = "0.17032";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Error-0.17030.tar.gz";
-      hash = "sha256-NNOCJ2wPsNazg1W5TJajCxLYNNVmLrU/CI7iXj5xKSQ=";
+      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/Error-0.17032.tar.gz";
+      hash = "sha256-ZmdNzOpdHrWDZhEszvK8wkN7AhBhWWghXG9N5kxrWHE=";
     };
     meta = {
       description = "Error/exception handling in an OO-ish way";
@@ -13312,6 +13310,7 @@ with self;
       url = "mirror://cpan/authors/id/E/ET/ETHER/FCGI-0.82.tar.gz";
       hash = "sha256-TH1g4m2iwH8Fik40UCHpJQUnOzPJVCIVl34IRhHwns8=";
     };
+    makeMakerFlags = [ "--use-installed=${pkgs.fcgi}" ];
     buildInputs = [ FCGIClient ];
     postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
       sed -i '/use IO::File/d' Makefile.PL
@@ -14226,10 +14225,10 @@ with self;
 
   FilePath = buildPerlPackage {
     pname = "File-Path";
-    version = "2.18";
+    version = "2.24";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.18.tar.gz";
-      hash = "sha256-mA8KF+2zU99G6c17NX+fWSnN4PgMRf16Bs9+DovWrd0=";
+      url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.24.tar.gz";
+      hash = "sha256-YEydEkND3reLzTEa8JedyN2okeBK6wHPzQaQPV72rrc=";
     };
     meta = {
       description = "Create or remove directory trees";
@@ -16948,10 +16947,10 @@ with self;
 
   HTTPBody = buildPerlPackage {
     pname = "HTTP-Body";
-    version = "1.24_01";
+    version = "1.25";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.24_01.tar.gz";
-      hash = "sha256-lvoSm0qQMhz7N1QZcyPgEz3ekYUCkQt2R20HFn3FO2o=";
+      url = "mirror://cpan/authors/id/G/GE/GETTY/HTTP-Body-1.25.tar.gz";
+      hash = "sha256-FgRa6I0x6TVJsUSwmEikgnCNrWjSq0iB7xap4UEbVQU=";
     };
     buildInputs = [ TestDeep ];
     propagatedBuildInputs = [ HTTPMessage ];
@@ -17093,10 +17092,10 @@ with self;
 
   HTTPEntityParser = buildPerlModule {
     pname = "HTTP-Entity-Parser";
-    version = "0.25";
+    version = "0.26";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/K/KA/KAZEBURO/HTTP-Entity-Parser-0.25.tar.gz";
-      hash = "sha256-OozQ2Muj0XzYwE7oLXNB36okfb3ZSknrlLU/aeSD7Do=";
+      url = "mirror://cpan/authors/id/K/KA/KAZEBURO/HTTP-Entity-Parser-0.26.tar.gz";
+      hash = "sha256-m6DGVGhP3TVb1Arr0qVWcASux9LIPVvqAgpz1qtHcMw=";
     };
     propagatedBuildInputs = [
       HTTPMultiPartParser
@@ -17879,10 +17878,10 @@ with self;
 
   IOCompress = buildPerlPackage {
     pname = "IO-Compress";
-    version = "2.221";
+    version = "2.225";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.221.tar.gz";
-      hash = "sha256-r0LJyRBK3313LSVcDZpASjRi6kXnvELQbaCgtR3j0K4=";
+      url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.225.tar.gz";
+      hash = "sha256-UkQnm8WqKWN+THf0W15U2byMKeLwfSIYB4PMewbli18=";
     };
     propagatedBuildInputs = [
       CompressRawBzip2
@@ -18120,11 +18119,21 @@ with self;
 
   IOSocketSSL = buildPerlPackage {
     pname = "IO-Socket-SSL";
-    version = "2.083";
+    version = "2.099";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SU/SULLR/IO-Socket-SSL-2.083.tar.gz";
-      hash = "sha256-kE7yh2VECpfYqaDfWX+MPX88sKBT0bCCwQvtA7yAIGk=";
+      url = "mirror://cpan/authors/id/S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz";
+      hash = "sha256-oL6AD/SFKxVn7lUA53JBetejYKv/gMAbW4dcFdRL6DI=";
     };
+    patches = [
+      (fetchpatch {
+        url = "https://github.com/noxxi/p5-io-socket-ssl/commit/6e756466cd7005bcdb2e0e18eb140f33a2355c78.patch";
+        hash = "sha256-WGBsOJSa76HJs7ZYG1px1Nv31hVfPJVf7mhE24VY/oo=";
+      })
+      (fetchpatch {
+        url = "https://github.com/noxxi/p5-io-socket-ssl/commit/6182228f8fefc4edecd0caa9e60980ff42355a47.patch";
+        hash = "sha256-OPHKIZHTT6TVnF01yb4cE7fmFX6gnUvx/0nlQjjftFU=";
+      })
+    ];
     propagatedBuildInputs = [
       MozillaCA
       NetSSLeay
@@ -18134,7 +18143,7 @@ with self;
       substituteInPlace lib/IO/Socket/SSL.pm \
         --replace "\$openssldir/cert.pem" "/etc/ssl/certs/ca-certificates.crt"
     '';
-    doCheck = false; # tries to connect to facebook.com etc.
+    env.NO_NETWORK_TESTING = 1;
     meta = {
       description = "Nearly transparent SSL encapsulation for IO::Socket::INET";
       homepage = "https://github.com/noxxi/p5-io-socket-ssl";
@@ -18625,10 +18634,10 @@ with self;
 
   JSON = buildPerlPackage {
     pname = "JSON";
-    version = "4.10";
+    version = "4.12";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.10.tar.gz";
-      hash = "sha256-34tRQ9mn3pnEe1XxoXC9H2n3EZNcGGptwKtW3QV1jjU=";
+      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.12.tar.gz";
+      hash = "sha256-mpHBzgkgwUHJMr6g7R3H6SMOOkQ7DaHDFbgIbxswksw=";
     };
     # Force core provided JSON::PP backend when cross building since dynamic
     # loading attempts of other backends presumably fail
@@ -18709,10 +18718,10 @@ with self;
 
   JSONPP = buildPerlPackage {
     pname = "JSON-PP";
-    version = "4.16";
+    version = "4.19";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.16.tar.gz";
-      hash = "sha256-i8LxYrr8QmRcSJkFrXJUDw08KEs2DJYpkJUYPDDMl4k=";
+      url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.19.tar.gz";
+      hash = "sha256-1TQAaMP2Q5N5j7t3y3khRbjdvv2m/Tibtcx2Qr8hPv8=";
     };
     meta = {
       description = "JSON::XS compatible pure-Perl module";
@@ -19092,11 +19101,15 @@ with self;
 
   libnet = buildPerlPackage {
     pname = "libnet";
-    version = "3.16";
+    version = "3.19";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.16.tar.gz";
-      hash = "sha256-QUcrAEfLoCwgPT0CudTPcrQTRpl7JsebRZvmFZsMCHU=";
+      url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.19.tar.gz";
+      hash = "sha256-vhbqnlOygNzcxTkmDt8Dtj2vYpftKVzuYmXIBacUnOI=";
     };
+    # AI_ADDRCONFIG ignores the sandbox's loopback-only interfaces.
+    preCheck = ''
+      sed -i '/^use strict;/a use Socket (); BEGIN { undef &Socket::AI_ADDRCONFIG }' t/ftp_active_peer.t
+    '';
     meta = {
       description = "Collection of network protocol modules";
       license = with lib.licenses; [
@@ -20644,10 +20657,10 @@ with self;
 
   MailAuthenticationResults = buildPerlPackage {
     pname = "Mail-AuthenticationResults";
-    version = "2.20230112";
+    version = "2.20261029";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-AuthenticationResults-2.20230112.tar.gz";
-      hash = "sha256-wtFEyuAiX4vJ0PX60cPxOdJ89TT85+rHB2T79m/SI0E=";
+      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-AuthenticationResults-2.20261029.tar.gz";
+      hash = "sha256-q0GSOkQVQ1mgXVyejNmuwC02lXZOtNPBGO9s3xisdNs=";
     };
     buildInputs = [ TestException ];
     propagatedBuildInputs = [
@@ -20665,22 +20678,19 @@ with self;
 
   MailDMARC = buildPerlPackage {
     pname = "Mail-DMARC";
-    version = "1.20230215";
+    version = "2.20261227";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DMARC-1.20230215.tar.gz";
-      hash = "sha256-V9z1R1nLkkSOVukUE0D2E0QnTFjZ3WWqkKqczw5+uQM=";
+      url = "mirror://cpan/authors/id/M/MS/MSIMERSON/Mail-DMARC-2.20261227.tar.gz";
+      hash = "sha256-p7X5+sTpC9x/LOvq1S0bX0lbE41pc/bdGcIlqF1oqRM=";
     };
     buildInputs = [
       ExtUtilsMakeMaker
       FileShareDirInstall
     ];
-    doCheck = false; # uses actual DNS at runtime
     checkInputs = [
-      XMLSAX
-      XMLValidatorSchema
+      NetDNSResolverMock
       TestException
       TestFileShareDir
-      TestMore
       TestOutput
     ];
     propagatedBuildInputs = [
@@ -20689,6 +20699,7 @@ with self;
       DBIxSimple
       EmailMIME
       EmailSender
+      EmailSimple
       Encode
       FileShareDir
       GetoptLong
@@ -20807,10 +20818,10 @@ with self;
 
   MailDKIM = buildPerlPackage {
     pname = "Mail-DKIM";
-    version = "1.20230911";
+    version = "1.20261116";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DKIM-1.20230911.tar.gz";
-      hash = "sha256-kecxcoK3JM+9LJtuZjDvFDKISLb8UgPv1w3sL7hyaMo=";
+      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-DKIM-1.20261116.tar.gz";
+      hash = "sha256-7o+WxMck5MWhv+I726HZK5c398jyUR046DY59QVoS90=";
     };
     propagatedBuildInputs = [
       CryptOpenSSLRSA
@@ -20927,27 +20938,18 @@ with self;
 
   MailSPF = buildPerlPackage {
     pname = "Mail-SPF";
-    version = "2.9.0";
+    version = "3.20261105";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/J/JM/JMEHNLE/mail-spf/Mail-SPF-v2.9.0.tar.gz";
-      hash = "sha256-YctZFfHHrMepMf/Bv8EpG9+sVV4qRusjkbmV6p7LYWI=";
+      url = "mirror://cpan/authors/id/M/MB/MBRADSHAW/Mail-SPF-3.20261105.tar.gz";
+      hash = "sha256-X3vBHT+GbXVa+uXst5rHex7AvipKI1cXW+KpE13P5v0=";
     };
-    # remove this patch patches = [ ../development/perl-modules/Mail-SPF.patch ];
-
-    buildInputs = [
-      ModuleBuild
-      NetDNSResolverProgrammable
-    ];
+    buildInputs = [ NetDNSResolverProgrammable ];
     propagatedBuildInputs = [
       Error
       NetAddrIP
       NetDNS
       URI
     ];
-
-    buildPhase = "perl Build.PL --install_base=$out --install_path=\"sbin=$out/bin\" --install_path=\"lib=$out/${perl.libPrefix}\"; ./Build build ";
-
-    doCheck = false; # The main test performs network access
     meta = {
       description = "Object-oriented implementation of Sender Policy Framework";
       license = lib.licenses.bsd3;
@@ -21951,12 +21953,15 @@ with self;
 
   MIMELite = buildPerlPackage {
     pname = "MIME-Lite";
-    version = "3.033";
+    version = "3.039";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RJ/RJBS/MIME-Lite-3.033.tar.gz";
-      hash = "sha256-eKJ58dLiQlUcNH75ehP8Z1dmYCy4TCqAxWlAD082i6s=";
+      url = "mirror://cpan/authors/id/R/RJ/RJBS/MIME-Lite-3.039.tar.gz";
+      hash = "sha256-jsIWU+ivCcJDJTWrS7AvP/4eRr90UQPhte5TD+JDtd0=";
     };
-    propagatedBuildInputs = [ EmailDateFormat ];
+    propagatedBuildInputs = [
+      CryptSysRandom
+      EmailDateFormat
+    ];
     meta = {
       description = "Low-calorie MIME generator (DEPRECATED)";
       license = with lib.licenses; [
@@ -21989,10 +21994,10 @@ with self;
 
   MIMETools = buildPerlPackage {
     pname = "MIME-tools";
-    version = "5.522";
+    version = "5.524";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/D/DS/DSKOLL/MIME-tools-5.522.tar.gz";
-      hash = "sha256-zQe1PUgdGYaWwCxi8DS8EEaOqxV0QFFd4AJegLD0kz8=";
+      url = "mirror://cpan/authors/id/D/DS/DSKOLL/MIME-tools-5.524.tar.gz";
+      hash = "sha256-xvQOFoL6YA6KqNCpfYmwW9OoP8plPdm2PohXrYVIHrU=";
     };
     propagatedBuildInputs = [ MailTools ];
     buildInputs = [ TestDeep ];
@@ -22994,10 +22999,10 @@ with self;
 
   Mojolicious = buildPerlPackage {
     pname = "Mojolicious";
-    version = "9.53";
+    version = "9.57";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.53.tar.gz";
-      hash = "sha256-ehQX1hg5KeJ0iFyB4QnjozHAWcM84YJJKcHegdn+c78=";
+      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.57.tar.gz";
+      hash = "sha256-9LOxwMCDzBGqNuQDDGeFi0yulb/3YEXY9NfFID7yJkI=";
     };
     meta = {
       description = "Real-time web framework";
@@ -23907,20 +23912,21 @@ with self;
 
   MooXCmd = buildPerlPackage {
     pname = "MooX-Cmd";
-    version = "0.017";
+    version = "1.002";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RE/REHSACK/MooX-Cmd-0.017.tar.gz";
-      hash = "sha256-lD/yjaqAiXMnx8X+xacQDPqsktrw+fl8OOOnfQCucPU=";
+      url = "mirror://cpan/authors/id/G/GE/GETTY/MooX-Cmd-1.002.tar.gz";
+      hash = "sha256-PK2UHF1R73aS0YfyU1gLNYeknswAKke3Jj2oQ5cBrc4=";
     };
     propagatedBuildInputs = [
+      CaptureTiny
       ListMoreUtils
       ModulePluggable
+      ModuleRuntime
       Moo
       PackageStash
       ParamsUtil
       RegexpCommon
     ];
-    buildInputs = [ CaptureTiny ];
     meta = {
       description = "Giving an easy Moo style way to make command organized CLI apps";
       homepage = "https://metacpan.org/release/MooX-Cmd";
@@ -25827,10 +25833,10 @@ with self;
 
   NetDNS = buildPerlPackage {
     pname = "Net-DNS";
-    version = "1.57";
+    version = "1.58";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/N/NL/NLNETLABS/Net-DNS-1.57.tar.gz";
-      hash = "sha256-fJjeMpy11qmau7A6qtKGbLBBCS7Zk2pyRpCOFwAFsFg=";
+      url = "mirror://cpan/authors/id/N/NL/NLNETLABS/Net-DNS-1.58.tar.gz";
+      hash = "sha256-YzXp4lO8RXx/fiaq72c8YT9iveJquNHL3T3f60Aocac=";
     };
     propagatedBuildInputs = [ DigestHMAC ];
     makeMakerFlags = [ "--noonline-tests" ];
@@ -26207,10 +26213,10 @@ with self;
 
   NetNetmask = buildPerlPackage {
     pname = "Net-Netmask";
-    version = "2.0002";
+    version = "3.001";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/J/JM/JMASLAK/Net-Netmask-2.0002.tar.gz";
-      hash = "sha256-JKmy58a8wTAteXROukwCG/PeR/FJqvrM2U+bBC/dv5Q=";
+      url = "mirror://cpan/authors/id/J/JM/JMASLAK/Net-Netmask-3.001.tar.gz";
+      hash = "sha256-AyjQJNk6IMSdE9tFQ1jpbgZsJtuaI0//JGCekvDcCkI=";
     };
     buildInputs = [
       Test2Suite
@@ -26413,12 +26419,89 @@ with self;
 
   NetServer = buildPerlPackage {
     pname = "Net-Server";
-    version = "2.014";
+    version = "2.018";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/R/RH/RHANDOM/Net-Server-2.014.tar.gz";
-      hash = "sha256-NAa5ylpmKgB17tR/t43hMWtgHJT2Kg7jSlVE25uqNyA=";
+      url = "mirror://cpan/authors/id/B/BB/BBB/Net-Server-2.018.tar.gz";
+      hash = "sha256-TWvRrbDeYA1rRLmoYpuUP+hnALBVGGeR6jl7fPOkVrM=";
     };
-    doCheck = false; # seems to hang waiting for connections
+    patches = [
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124290-r1.patch";
+        hash = "sha256-1pSvH3zVRdNcVRhu9Q+nVD1aYhHtVHIkxttoDZ13hF0=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124291-r1.patch";
+        hash = "sha256-UEWPSXkFsMc/c9xGPd47fphrA9YqrB6TutNWd7nAVRI=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124292-r1.patch";
+        hash = "sha256-4u67votpU3E+ZREoCoQwV4O4VMrXzfRa0qZ2mlNywic=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124293-r1.patch";
+        hash = "sha256-pCO6XvTE/Bqr3KIfROW0AN2O1FjLOKw1nEP37Im6jl0=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124294-r1.patch";
+        hash = "sha256-jEUjkjnnUFoYRmvbuuNei2CeA/HPVncYmUVwlBMHxnY=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124295-r1.patch";
+        hash = "sha256-8B59PJuyo8qXrTO23GGRusE4/Pvr14V6yRTk3zSG0xg=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124296-r1.patch";
+        hash = "sha256-BJk4MKs6Ce7QprQE2c28ojVHSuM5rhmxroQhtI99gCY=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124297-r1.patch";
+        hash = "sha256-0jKhwYfw3L8rvm+PnuJG+45lAjgGxh3TtzJ5YAl8KUo=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124298-r1.patch";
+        hash = "sha256-rUEgOpszY4f3J5CoN/7IiHbxJM5TRcZRHQbRj9hkgqY=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124299-r1.patch";
+        hash = "sha256-gdF9NpgCdL8+Gn1AZy+S5drGMbWjj3ktj+aIilNzVjA=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124300-r1.patch";
+        hash = "sha256-oYO/LRC8c8Ee2uvIzS0bxs+v+wLA4D1eY1eLwfFBLoQ=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124301-r1.patch";
+        hash = "sha256-HaVZAPWL4i7UC6Y6Bi79nS8lHjfgn13VznQSaLnVToo=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124302-r1.patch";
+        hash = "sha256-5KbBX8iEw2YddHLGUQh9g02Zv1pSAJiRcZF9NTvkRzE=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124303-r1.patch";
+        hash = "sha256-aS86k+Xr3ghMSsrtHrrvA9B/yz8FSyJEHMlGHH/fMBo=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124304-r1.patch";
+        hash = "sha256-l5vRJCGHu/7mEJKDCIFGhksRgQkrtc1aaWo4CgpTtIo=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124305-r1.patch";
+        hash = "sha256-iLY6J3RSBMNuBYF7aolzfqoRPSfAjJConoT0nGV1Kkk=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124306-r1.patch";
+        hash = "sha256-8a4LXWz31JpeUw623q7dVyjd7/+7gN8T3CrxY2oS6rk=";
+      })
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-135843-r1.patch";
+        hash = "sha256-qzUxJv9Zg/B0KhPobJ8bEsABCX08XUUABRT5+U4jkdU=";
+      })
+    ];
+    # AI_ADDRCONFIG ignores the sandbox's loopback-only interfaces.
+    preCheck = ''
+      sed -i '/^use strict;/a use Socket (); BEGIN { undef &Socket::AI_ADDRCONFIG }' t/NetServerTest.pm
+    '';
     meta = {
       description = "Extensible Perl internet server";
       license = with lib.licenses; [
@@ -26669,20 +26752,20 @@ with self;
 
   NetSSLeay = buildPerlPackage {
     pname = "Net-SSLeay";
-    version = "1.97_01";
+    version = "2.00";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz";
-      hash = "sha256-G2Rj0KW3NuzaOTMQxeS9BVCDFJNxF7f0m0yQ7PGkbN4=";
+      url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-2.00.tar.gz";
+      hash = "sha256-YnaW91Zl2F9q0KG0a74eKuwNTmoZTZtxaMgfR334kj8=";
     };
     buildInputs = [
       pkgs.openssl
       pkgs.zlib
     ];
-    doCheck = false; # Test performs network access.
+    env.PERL_MM_USE_DEFAULT = 1; # Decline external tests.
     preConfigure = ''
       mkdir openssl
       ln -s ${lib.getLib pkgs.openssl}/lib openssl
-      ln -s ${pkgs.openssl.bin}/bin openssl
+      ln -s ${buildPackages.openssl.bin}/bin openssl
       ln -s ${pkgs.openssl.dev}/include openssl
       export OPENSSL_PREFIX=$(realpath openssl)
     '';
@@ -30877,10 +30960,10 @@ with self;
 
   SerealDecoder = buildPerlPackage {
     pname = "Sereal-Decoder";
-    version = "5.006";
+    version = "5.012";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Decoder-5.006.tar.gz";
-      hash = "sha256-eZGFXpGBo3nJsBIv6PwvaONEnJFhaow1eSbxFh9oR2g=";
+      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Decoder-5.012.tar.gz";
+      hash = "sha256-ZvKBOvCSqQ/PjFvwHbyLHwB8Gx+UPLTvANGEF6KWpxk=";
     };
     buildInputs = [
       TestDeep
@@ -30888,7 +30971,7 @@ with self;
       TestLongString
       TestWarn
     ];
-    preBuild = "ls";
+    makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
     meta = {
       description = "Fast, compact, powerful binary deserialization";
       homepage = "https://github.com/Sereal/Sereal";
@@ -30902,18 +30985,19 @@ with self;
 
   SerealEncoder = buildPerlPackage {
     pname = "Sereal-Encoder";
-    version = "5.006";
+    version = "5.012";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Encoder-5.006.tar.gz";
-      hash = "sha256-kLQsyHdZgq4MdJno9ZLOeu+ug0M1g+EKWtVxKBHRcK0=";
+      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-Encoder-5.012.tar.gz";
+      hash = "sha256-UEIui5SgCyCsVY6jrSWU/nn6doGUtf43EM5UHYNBr7k=";
     };
     buildInputs = [
-      SerealDecoder
       TestDeep
       TestDifferences
       TestLongString
       TestWarn
     ];
+    propagatedBuildInputs = [ SerealDecoder ];
+    makeFlags = [ "AR=${stdenv.cc.targetPrefix}ar" ];
     meta = {
       description = "Fast, compact, powerful binary serialization";
       homepage = "https://github.com/Sereal/Sereal";
@@ -30927,13 +31011,14 @@ with self;
 
   Sereal = buildPerlPackage {
     pname = "Sereal";
-    version = "5.006";
+    version = "5.012";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-5.006.tar.gz";
-      hash = "sha256-uwXnY+1ry+pEx5IX/vCy05GKwVRxlHIwOMbER+5vWd4=";
+      url = "mirror://cpan/authors/id/Y/YV/YVES/Sereal-5.012.tar.gz";
+      hash = "sha256-E7AS1oB7Y3llQFADcJb5/EmzES3x1fzg3ydHTh/0TVU=";
     };
     buildInputs = [
       TestDeep
+      TestDifferences
       TestLongString
       TestWarn
     ];
@@ -31469,10 +31554,10 @@ with self;
 
   SQLAbstract = buildPerlPackage {
     pname = "SQL-Abstract";
-    version = "2.000003";
+    version = "2.000004";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/G/GE/GETTY/SQL-Abstract-2.000003.tar.gz";
-      hash = "sha256-KXE8sZlJtCDBJmoRYwqZYVUs1QlD6q/wTIt6ykQklZI=";
+      url = "mirror://cpan/authors/id/G/GE/GETTY/SQL-Abstract-2.000004.tar.gz";
+      hash = "sha256-DZtsF6cYOU8oeIPwGvr+odmXyfBzRiFL5ZUv5qIj57I=";
     };
     buildInputs = [
       DataDumperConcise
@@ -31779,10 +31864,10 @@ with self;
 
   StatisticsCaseResampling = buildPerlPackage {
     pname = "Statistics-CaseResampling";
-    version = "0.17";
+    version = "1.11";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SM/SMUELLER/Statistics-CaseResampling-0.17.tar.gz";
-      hash = "sha256-buZtDu2BiC7E+kj//hY6BP2YxNVqwejNwUqfg70YObw=";
+      url = "mirror://cpan/authors/id/S/SM/SMUELLER/Statistics-CaseResampling-1.11.tar.gz";
+      hash = "sha256-YK07Y40eIgbWHsruvqRothW59iu0CnX2v67nQz7h/OY=";
     };
     meta = {
       description = "Efficient resampling and calculation of medians with confidence intervals";
@@ -33334,11 +33419,15 @@ with self;
 
   TemplateToolkit = buildPerlPackage {
     pname = "Template-Toolkit";
-    version = "3.106";
+    version = "3.107";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/T/TO/TODDR/Template-Toolkit-3.106.tar.gz";
-      hash = "sha256-x0dAUL6AIB8ftV8KVpucCrbBw/DOu9fmAb2ptARu7IU=";
+      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/Template-Toolkit-3.107.tar.gz";
+      hash = "sha256-v2/SHAE5Zfy9hV3+slNLB063XkTguxoX//ecezgndfA=";
     };
+    preConfigure = lib.optionalString stdenv.hostPlatform.isLinux ''
+      # The Linux sandbox forbids setting the setuid bit.
+      rm t/ttree_preserve_mode.t
+    '';
     doCheck = !stdenv.hostPlatform.isDarwin;
     propagatedBuildInputs = [ AppConfig ];
     buildInputs = [
@@ -36285,10 +36374,10 @@ with self;
 
   TextBalanced = buildPerlPackage {
     pname = "Text-Balanced";
-    version = "2.06";
+    version = "2.08";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.06.tar.gz";
-      hash = "sha256-dz4PDyHAyyz2ZM7muij/cCWbq8yJL5tlD5y9oAvgkq0=";
+      url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.08.tar.gz";
+      hash = "sha256-rbTolsADzSx8mhsIptlmD0TRKkBYwnRoFfIVMl2j7Lg=";
     };
     meta = {
       description = "Extract delimited text sequences from strings";
@@ -37511,10 +37600,10 @@ with self;
 
   TimeDate = buildPerlPackage {
     pname = "TimeDate";
-    version = "2.33";
+    version = "2.40";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/TimeDate-2.33.tar.gz";
-      hash = "sha256-wLacSwOd5vUBsNnxPsWMhrBAwffpsn7ySWUcFD1gXrI=";
+      url = "mirror://cpan/authors/id/A/AT/ATOOMIC/TimeDate-2.40.tar.gz";
+      hash = "sha256-yJbqXyAYNjNMtCbrHcwVwyhYKfkhrdbHZ5W4uEBeqx8=";
     };
     meta = {
       description = "Miscellaneous timezone manipulations routines";
@@ -38009,6 +38098,12 @@ with self;
       url = "mirror://cpan/authors/id/N/NE/NEZUMI/Unicode-LineBreak-2019.001.tar.gz";
       hash = "sha256-SGdi5MrN3Md7E5ifl5oCn4RjC4F15/7xeYnhV9S2MYo=";
     };
+    patches = [
+      (fetchpatch {
+        url = "https://security.metacpan.org/patches/U/Unicode-LineBreak/2019.001/CVE-2026-8594-r1.patch";
+        hash = "sha256-02FQ68oDtiP8E1Pg3FViK7f9eXTeGdGQqzGpmlWtwmM=";
+      })
+    ];
     propagatedBuildInputs = [ MIMECharset ];
     meta = {
       description = "UAX #14 Unicode Line Breaking Algorithm";
@@ -38090,10 +38185,10 @@ with self;
 
   URI = buildPerlPackage {
     pname = "URI";
-    version = "5.36";
+    version = "5.40";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/O/OA/OALDERS/URI-5.36.tar.gz";
-      hash = "sha256-MnGeV0E9tuGEkuEEcHuVwiEN9jdhTFEuc2jJ7DwveDs=";
+      url = "mirror://cpan/authors/id/O/OA/OALDERS/URI-5.40.tar.gz";
+      hash = "sha256-710u8Jmhokpug//lQ95zM3gF09OcALhPogXXJa0aG2M=";
     };
     propagatedBuildInputs = [ MIMEBase32 ];
     buildInputs = [
@@ -38266,10 +38361,10 @@ with self;
 
   URITemplate = buildPerlPackage {
     pname = "URI-Template";
-    version = "0.24";
+    version = "0.25";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/B/BR/BRICAS/URI-Template-0.24.tar.gz";
-      hash = "sha256-aK4tYbV+FNytD4Kvr/3F7AW1B6HpyN9aphOKqipbEd4=";
+      url = "mirror://cpan/authors/id/B/BR/BRICAS/URI-Template-0.25.tar.gz";
+      hash = "sha256-GPrPbfTeyBIFmCMjVAegBk2a2pgS1wwz0R/Ti/vzsDc=";
     };
     propagatedBuildInputs = [ URI ];
     meta = {
@@ -39263,24 +39358,27 @@ with self;
 
   XMLParser = buildPerlPackage {
     pname = "XML-Parser";
-    version = "2.46";
+    version = "2.61";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.46.tar.gz";
-      hash = "sha256-0zEzJJHFHMz7TLlP/ET5zXM3jmGEmNSjffngQ2YcUV0=";
+      url = "mirror://cpan/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz";
+      hash = "sha256-2f8U7JWxQ3wo6YdnpZmdKU9eN/B0R7csCTLTCrHnQxE=";
     };
-    patches = [ ../development/perl-modules/xml-parser-0001-HACK-Assumes-Expat-paths-are-good.patch ];
-    postPatch =
-      lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
-        substituteInPlace Expat/Makefile.PL --replace 'use English;' '#'
-      ''
-      + lib.optionalString stdenv.hostPlatform.isCygwin ''
-        sed -i -e "s@my \$compiler = File::Spec->catfile(\$path, \$cc\[0\]) \. \$Config{_exe};@my \$compiler = File::Spec->catfile(\$path, \$cc\[0\]) \. (\$^O eq 'cygwin' ? \"\" : \$Config{_exe});@" inc/Devel/CheckLib.pm
-      '';
+    nativeBuildInputs = [ FileShareDirInstall ];
+    postPatch = lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+      substituteInPlace Makefile.PL --replace-fail 'check_lib(' '1 || check_lib('
+      # miniperl cannot load IO::Dir for File::ShareDir::Install.
+      sed -i '/^use File::ShareDir::Install;/d; /^install_share /d; /^sub MY::postamble {/,/^}/d' Makefile.PL
+      mkdir -p blib/arch/auto/share/dist
+      cp -r share blib/arch/auto/share/dist/XML-Parser
+    '';
     makeMakerFlags = [
       "EXPATLIBPATH=${pkgs.expat.out}/lib"
       "EXPATINCPATH=${pkgs.expat.dev}/include"
     ];
-    propagatedBuildInputs = [ LWP ];
+    propagatedBuildInputs = [
+      FileShareDir
+      LWP
+    ];
     meta = {
       description = "Perl module for parsing XML documents";
       license = with lib.licenses; [
@@ -39760,10 +39858,10 @@ with self;
 
   YAMLTiny = buildPerlPackage {
     pname = "YAML-Tiny";
-    version = "1.74";
+    version = "1.78";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/E/ET/ETHER/YAML-Tiny-1.74.tar.gz";
-      hash = "sha256-ezjKn1084kIwpri9wfR/Wy2zSOf3+WZsJvWVVjbjPWw=";
+      url = "mirror://cpan/authors/id/E/ET/ETHER/YAML-Tiny-1.78.tar.gz";
+      hash = "sha256-tmdcKooHvA6C47JibOsXtV4TKfKYAt56UUndJqsYnu4=";
     };
     meta = {
       description = "Read/Write YAML files with as little code as possible";
@@ -39793,15 +39891,12 @@ with self;
 
   YAMLPP = buildPerlPackage {
     pname = "YAML-PP";
-    version = "0.38.0";
+    version = "0.43.0";
     src = fetchurl {
-      url = "mirror://cpan/authors/id/T/TI/TINITA/YAML-PP-v0.38.0.tar.gz";
-      hash = "sha256-qBlGXFL2o0EEmjlCdCwI4E8olLKmZILkOn9AfOELTqA=";
+      url = "mirror://cpan/authors/id/T/TI/TINITA/YAML-PP-v0.43.0.tar.gz";
+      hash = "sha256-9KKm0isyox5BjevL0EuEO6CZf53qD8wflrCLLy68suc=";
     };
-    buildInputs = [
-      TestDeep
-      TestWarn
-    ];
+    buildInputs = [ TestWarnings ];
     meta = {
       description = "YAML 1.2 Processor";
       license = with lib.licenses; [

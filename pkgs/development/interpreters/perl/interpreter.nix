@@ -84,7 +84,92 @@ let
 
   # Inject fixed CPAN releases for bundled dual-life distributions until the
   # next perl maintenance release includes them.
-  vendoredPerlDistributions = [ ];
+  vendoredPerlDistributions = [
+    {
+      path = "cpan/File-Path";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/J/JK/JKEENAN/File-Path-2.24.tar.gz";
+        hash = "sha256-YEydEkND3reLzTEa8JedyN2okeBK6wHPzQaQPV72rrc=";
+      };
+    }
+    {
+      path = "cpan/libnet";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/S/SH/SHAY/libnet-3.19.tar.gz";
+        hash = "sha256-vhbqnlOygNzcxTkmDt8Dtj2vYpftKVzuYmXIBacUnOI=";
+      };
+    }
+    {
+      path = "cpan/Module-Load";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/B/BI/BINGOS/Module-Load-0.40.tar.gz";
+        hash = "sha256-B6qNa4zurAmOgvZTdkbio5xM/OBRrkO0wOnKXVmKLUU=";
+      };
+    }
+    {
+      path = "cpan/podlators";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/R/RR/RRA/podlators-v6.1.1.tar.gz";
+        hash = "sha256-cJp9xKIlloPrL4nghexwz3Q3ENlQUQ5Insbdyj64DGg=";
+      };
+    }
+    {
+      path = "cpan/CPAN-Meta-YAML";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/E/ET/ETHER/CPAN-Meta-YAML-0.022.tar.gz";
+        hash = "sha256-yskTWtm5nRqy/B+oUOa7ImNGNSwlQMS+e8ClD5YgQhg=";
+      };
+    }
+    {
+      path = "cpan/Archive-Tar";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/B/BI/BINGOS/Archive-Tar-3.14.tar.gz";
+        hash = "sha256-F3zgUGEkr74++Vg2dh+weZyUG4e3m6xIm93Gzahg2QQ=";
+      };
+    }
+    {
+      path = "cpan/CPAN";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/A/AN/ANDK/CPAN-2.43.tar.gz";
+        hash = "sha256-YTK4GJbI10d0vay07cpsHt77GqlylWz5bgStQmx38gw=";
+      };
+    }
+    {
+      path = "cpan/JSON-PP";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-PP-4.19.tar.gz";
+        hash = "sha256-1TQAaMP2Q5N5j7t3y3khRbjdvv2m/Tibtcx2Qr8hPv8=";
+      };
+    }
+    {
+      path = "cpan/Text-Balanced";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/S/SH/SHAY/Text-Balanced-2.08.tar.gz";
+        hash = "sha256-rbTolsADzSx8mhsIptlmD0TRKkBYwnRoFfIVMl2j7Lg=";
+      };
+    }
+    {
+      path = "cpan/Compress-Raw-Bzip2";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Bzip2-2.225.tar.gz";
+        hash = "sha256-VUfdQQFBFjDjP6BOn0Pf2gb1XW88NCDWIH76rHvENjM=";
+      };
+    }
+    {
+      path = "cpan/Compress-Raw-Zlib";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/P/PM/PMQS/Compress-Raw-Zlib-2.226.tar.gz";
+        hash = "sha256-gNwQSnM5duukDb6Scs0y6/GDGVIE4L3TDiFKN9KsQss=";
+      };
+    }
+    {
+      path = "cpan/IO-Compress";
+      src = fetchurl {
+        url = "mirror://cpan/authors/id/P/PM/PMQS/IO-Compress-2.225.tar.gz";
+        hash = "sha256-UkQnm8WqKWN+THf0W15U2byMKeLwfSIYB4PMewbli18=";
+      };
+    }
+  ];
 
   replaceVendoredPerlDistributions = lib.concatMapStringsSep "\n" (d: ''
     rm -rf ${d.path}
@@ -135,6 +220,7 @@ stdenv.mkDerivation (
 
     outputChecks.out.disallowedReferences = [ stdenv.cc ];
 
+    prePatch = replaceVendoredPerlDistributions;
     patches = commonPatches;
 
     # This is not done for native builds because pwd may need to come from
@@ -153,8 +239,10 @@ stdenv.mkDerivation (
               --replace "/bin/pwd" "$(type -P pwd)"
           ''
       )
-      + replaceVendoredPerlDistributions
       + ''
+        # Perl core omits these standalone files. The Makefiles load POSIX and lib too early.
+        rm cpan/CPAN/{Makefile.PL,scripts/cpan-mirrors} cpan/JSON-PP/Makefile.PL
+
         # Perl's build system uses the src variable, and its value may end up in
         # the output in some cases (when cross-compiling).
         unset src
@@ -314,6 +402,10 @@ stdenv.mkDerivation (
 
         tests.withCheck = finalAttrs.finalPackage.overrideAttrs (_: {
           preCheck = ''
+            # Vendoring strips the executable bit from tml.
+            chmod +x cpan/CPAN-Meta-YAML/t/tml
+            # Regenerate metadata with the vendored YAML and JSON serializers.
+            make regen_meta
             # Weird test failure, can't even understand what it's about
             # Disable the test for now
             sed -i '/ext\/Pod-Html\/t\/htmldir3.*/d' MANIFEST
