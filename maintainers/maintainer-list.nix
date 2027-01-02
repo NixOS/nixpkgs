@@ -20435,6 +20435,12 @@
     githubId = 20619776;
     name = "Lythe Marvin L. Lacre";
   };
+  monkefacemode = {
+    name = "Wyatt Brubaker";
+    email = "wyattabrubaker@gmail.com";
+    github = "monkefacemode";
+    githubId = 347975876;
+  };
   monkieeboi = {
     name = "MonkieeBoi";
     github = "MonkieeBoi";
