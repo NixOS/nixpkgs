@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   # fix build w/ glibc-2.44
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=discarded-qualifiers";
 
   postPatch = ''
     substituteInPlace Makefile \
@@ -62,9 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Official emulator of CommanderX16 8-bit computer";
     changelog = "https://github.com/X16Community/x16-emulator/blob/${finalAttrs.src.rev}/RELEASES.md";
     license = lib.licenses.bsd2;
-    maintainers = with lib.maintainers; [ pluiedev ];
+    maintainers = with lib.maintainers; [
+      iedame
+      pluiedev
+    ];
     mainProgram = "x16emu";
     inherit (SDL2.meta) platforms;
-    broken = stdenv.hostPlatform.isAarch64; # ofborg fails to compile it
   };
 })
