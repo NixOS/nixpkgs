@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "gocover-cobertura";
-  version = "1.5.0";
+  version = "1.6.0";
 
   src = fetchFromGitHub {
     owner = "boumenot";
     repo = "gocover-cobertura";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-7NrdoAUwbN6S19elYkYEiDbxIFVOaAnT7CbYZej/cfs=";
+    sha256 = "sha256-3k0kRTRqAqDnQ0YM48dHv3fFGH0pFLY+NtK5HGPIjtM=";
   };
 
   deleteVendor = true;
