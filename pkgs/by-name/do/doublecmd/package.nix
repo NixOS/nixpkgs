@@ -11,6 +11,8 @@
   libsForQt5,
   lua5_5,
   libssh2,
+  systemdLibs,
+  udisks,
   replaceVars,
   writableTmpDirAsHomeHook,
 }:
@@ -64,6 +66,14 @@ stdenv.mkDerivation (finalAttrs: {
     patchShebangs build.sh install/${
       if stdenv.hostPlatform.isDarwin then "darwin" else "linux"
     }/install.sh
+  ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    # libudev and libudisks2 are dlopen()ed, so they are not in DT_NEEDED and
+    # patchelf --shrink-rpath drops them from the rpath. Use store paths, like for libssh2.
+    substituteInPlace src/platform/unix/linux/uudev.pas \
+      --replace-fail "'libudev.so.%d'" "'${lib.getLib systemdLibs}/lib/libudev.so.%d'"
+    substituteInPlace src/platform/unix/linux/uudisks2.pas \
+      --replace-fail "'libudisks2.so.0'" "'${lib.getLib udisks}/lib/libudisks2.so.0'"
   '';
 
   buildPhase = ''
