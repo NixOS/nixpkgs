@@ -13,7 +13,7 @@
   libgit2,
   sqlite,
   withDefaultFeatures ? true,
-  additionalFeatures ? (p: p),
+  additionalFeatures ? p: p,
   nix-update-script,
   curlMinimal,
   versionCheckHook,
@@ -26,27 +26,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # NOTE: when updating this to a new non-patch version, please also try to
   # update the plugins. Plugins only work if they are compiled for the same
   # major/minor version.
-  version = "0.116.1";
+  version = "0.118.0";
 
   src = fetchFromGitHub {
     owner = "nushell";
     repo = "nushell";
     tag = finalAttrs.version;
-    hash = "sha256-b62ICCP7Li88obcju4xBNVw7D+6TtRURrOUvzqcjHis=";
+    hash = "sha256-DdOtEMsPtjeKjaywPPIncMerh2obOda1AKGTJFK92Kc=";
   };
 
-  patches = [
-    # `version check` used ureq's default webpki-roots store instead of the system store.
-    ./version-check-system-roots.patch
-  ];
-
-  cargoPatches = [
-    # webpki-roots 1.0.10 removes emSign ECC Root CA - G3.
-    # rustls-webpki 0.103.16 blocks the revoked eMudhra intermediates.
-    ./bump-webpki.patch
-  ];
-
-  cargoHash = "sha256-FBBC70/tk9/maqUgIg7BSHY2UuxHYD6CRlwW/wRMijk=";
+  cargoHash = "sha256-1qEJoOjA+OjSn6dMWnyIjbCkl91citQjCDz7XL4jvfY=";
 
   nativeBuildInputs = [
     pkg-config
@@ -79,15 +68,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
         "repl::test_config_path::test_default_config_path"
         "repl::test_config_path::test_xdg_config_bad"
         "repl::test_config_path::test_xdg_config_empty"
-
-        # https://github.com/nushell/nushell/pull/18716 added `| table` to these cases;
-        # the Nix build sandbox has no PTY, so nu-table's width detection panics on 0x0 width.
-        # Known upstream issue: https://github.com/nushell/nushell/issues/15328
-        "eval::eval_rendered_matches::case_3_literal_range"
-        "eval::eval_rendered_matches::case_4_literal_list"
-        "eval::eval_rendered_matches::case_5_literal_record"
-        "eval::eval_rendered_matches::case_6_literal_table"
-        "eval::eval_rendered_matches::case_8_call_spread"
       ]
       ++ lib.optionals stdenv.hostPlatform.isDarwin [
         "plugins::config::some"
