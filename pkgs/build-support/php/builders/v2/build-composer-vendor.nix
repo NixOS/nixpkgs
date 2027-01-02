@@ -39,7 +39,10 @@ let
         buildInputs
         strictDeps
         doCheck
+        doInstallCheck
+        dontCheckForBrokenSymlinks
         noAuditTmpdir
+        composerStrictValidation
         ;
 
       nativeBuildInputs = nativeBuildInputs ++ [

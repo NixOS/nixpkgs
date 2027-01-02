@@ -40,6 +40,7 @@ let
         composerNoDev
         composerNoPlugins
         composerNoScripts
+        composerStrictValidation
         ;
 
       nativeBuildInputs = nativeBuildInputs ++ [
