@@ -11,7 +11,7 @@
   nix-update-script,
 }:
 let
-  version = "3.1.0";
+  version = "4.1.0";
 in
 buildDotnetModule {
   pname = "sockseek";
@@ -21,16 +21,19 @@ buildDotnetModule {
     owner = "fiso64";
     repo = "sockseek";
     rev = "v${version}";
-    hash = "sha256-zNT0jQOvSgTTUB651MA+MOHMy3AP0+07v/qkvk5IMyk=";
+    hash = "sha256-x21A5aIqIaoqkNe/39OE3B4kwh7tTqNXjkEN2CnOQq0=";
   };
+  postPatch = ''
+    substituteInPlace Directory.Build.props \
+      --replace-fail \
+        '<VersionPrefix>' \
+        '<RestoreForceEvaluate>true</RestoreForceEvaluate><VersionPrefix>'
+  '';
 
   strictDeps = true;
   __structuredAttrs = true;
 
-  projectFile = [
-    "Sockseek.HelpGenerator/Sockseek.HelpGenerator.csproj"
-    "Sockseek.Cli/Sockseek.Cli.csproj"
-  ];
+  projectFile = "Sockseek.Cli/Sockseek.Cli.csproj";
   nugetDeps = ./deps.json;
   runtimeDeps = [
     icu
@@ -40,10 +43,13 @@ buildDotnetModule {
     zlib
   ];
 
-  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
-  dotnetBuildFlags = [
-    "--property:OpenApiGenerateDocuments=false"
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_11_0;
+  dotnetFlags = [
+    "-p:OpenApiGenerateDocuments=false"
+    "-p:SkipNixSettingsGeneration=true"
+    "-p:DeterministicSourcePaths=false"
+    "-p:SkipWebUiBuild=true"
   ];
   executables = [ "sockseek" ];
 
