@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "pysnmp";
-  version = "7.1.27";
+  version = "7.1.38";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lextudio";
     repo = "pysnmp";
     tag = "v${version}";
-    hash = "sha256-BFdPdEa5aZAYa6i7714k33wM36Sq1ExJO/6dmsGLzVg=";
+    hash = "sha256-XLHj7TiDEbHYMkNUGE989BOnt8uvpKshK+mmRIE/5og=";
   };
 
   build-system = [ flit-core ];
@@ -81,6 +81,8 @@ buildPythonPackage rec {
   disabledTestPaths = [
     # MIB file "CISCO-ENHANCED-IPSEC-FLOW-MIB.py[co]" not found in search path
     "tests/smi/manager/test_mib-tree-inspection.py"
+    # Requires IF-MIB, which upstream CI downloads and compiles before testing
+    "tests/smi/test_if_mib_write.py"
   ];
 
   pythonImportsCheck = [ "pysnmp" ];
