@@ -198,6 +198,12 @@ let
   ++ optionals cfg.package.withNspawn [
     "systemd-nspawn@.service"
   ]
+  ++ optionals cfg.package.withStorage [
+    "systemd-storage-block@.service"
+    "systemd-storage-block.socket"
+    "systemd-storage-fs@.service"
+    "systemd-storage-fs.socket"
+  ]
   ++ optionals cfg.package.withVmspawn [
     "systemd-vmspawn@.service"
   ]
