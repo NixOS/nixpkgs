@@ -147,7 +147,7 @@ in
 {
   # EOL date not announced yet
   vinyl-cache_9 = generic {
-    version = "9.1.0";
-    hash = "sha256-OECgbdDNIS/R477riwhtvXw1yjHP4ZYv4lhjY6Y0EKo=";
+    version = "9.1.1";
+    hash = "sha256-aXz4DpPXvRB/Q7s+ntLxfg61bm6qP0rEtMUe7+oAgWA=";
   };
 }
