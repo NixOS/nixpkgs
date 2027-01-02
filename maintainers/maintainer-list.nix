@@ -7993,6 +7993,12 @@
     github = "dsluijk";
     githubId = 8537327;
   };
+  dstark = {
+    name = "J. David Stark";
+    email = "david@jdavidstark.com";
+    github = "dstark";
+    githubId = 205528;
+  };
   dstathis = {
     email = "dylan.stephano-shachter@canonical.com";
     github = "dstathis";
@@ -23814,9 +23820,9 @@
     github = "plamper";
     githubId = 59016721;
   };
-  Plarpoon = {
+  plarpoon = {
     name = "Alessandro Suha";
-    github = "Plarpoon";
+    github = "plarpoon";
     githubId = 40299833;
   };
   PlasmaPower = {
@@ -27733,12 +27739,6 @@
     github = "simonkampe";
     githubId = 254799;
     name = "Simon Kämpe";
-  };
-  simonvandel = {
-    email = "simon.vandel@gmail.com";
-    github = "simonvandel";
-    githubId = 2770647;
-    name = "Simon Vandel Sillesen";
   };
   sinanmohd = {
     name = "Sinan Mohd";
