@@ -204,23 +204,33 @@ Note that this will likely downgrade the performance compared to
 
 ## Proprietary NVIDIA drivers {#sec-x11-graphics-cards-nvidia}
 
-NVIDIA provides a proprietary driver for its graphics cards that has
-better 3D performance than the X.org drivers. It is not enabled by
-default because it's not free software. You can enable it as follows:
-
-```nix
-{ services.xserver.videoDrivers = [ "nvidia" ]; }
-```
-
-If you have an older card, you may have to use one of the legacy drivers:
+To use the NVIDIA driver, first [allow unfree packages](#sec-customising-packages).
+For driver versions 560 and later, you must set [](#opt-hardware.nvidia.open).
+On Turing and newer GPUs, use the open source kernel modules:
 
 ```nix
 {
-  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
-  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_390;
-  hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_340;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia.open = true;
 }
 ```
+
+For older GPUs, select a [legacy driver](https://nvidia.custhelp.com/app/answers/detail/a_id/3142)
+with [](#opt-hardware.nvidia.branch). For Maxwell, Pascal and Volta GPUs,
+use the 580 series with the proprietary kernel modules:
+
+```nix
+{
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia.branch = "legacy_580";
+  hardware.nvidia.open = false;
+}
+```
+
+For Kepler GPUs, use `legacy_470` instead.
+For Fermi GPUs, use `legacy_390`, which requires a Linux kernel older than 7.2.
+Both branches require explicit acceptance of the [NVIDIA software license](https://www.nvidia.com/content/DriverDownloads/licence.php?lang=us).
+If you accept its terms, set `nixpkgs.config.nvidia.acceptLicense = true;`.
 
 You may need to reboot after enabling this driver to prevent a clash
 with other kernel modules.
