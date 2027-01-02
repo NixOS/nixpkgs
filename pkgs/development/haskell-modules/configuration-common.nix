@@ -1146,6 +1146,20 @@ with haskellLib;
     ];
   }) super.stm-queue;
 
+  # Generating test values for the self-referential EventFilter model never terminates
+  agent-push-kit = overrideCabal (drv: {
+    testFlags = drv.testFlags or [ ] ++ [
+      "--skip"
+      "/JSON instances/EventFilter MimeJSON roundtrip (EQ)/"
+      "--skip"
+      "/JSON instances/FilterGroup MimeJSON roundtrip (EQ)/"
+      "--skip"
+      "/JSON instances/FilterNot MimeJSON roundtrip (EQ)/"
+      "--skip"
+      "/JSON instances/SearchEventsInput MimeJSON roundtrip (EQ)/"
+    ];
+  }) super.agent-push-kit;
+
   # Missing module.
   rematch = dontCheck super.rematch; # https://github.com/tcrayford/rematch/issues/5
 
