@@ -34,7 +34,11 @@ buildPythonPackage (finalAttrs: {
     gnupg
   ];
 
-  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+  disabledTests = [
+    # fails with latest git update
+    "test_sshsign"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # `gpg: agent_genkey failed: No agent running`
     "test_gpgsign"
   ];

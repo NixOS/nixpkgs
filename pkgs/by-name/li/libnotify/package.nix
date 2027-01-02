@@ -15,9 +15,10 @@
     lib.meta.availableOn stdenv.hostPlatform gobject-introspection
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
   gobject-introspection,
+  testers,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "libnotify";
   version = "0.8.9";
 
@@ -28,16 +29,16 @@ stdenv.mkDerivation rec {
   ];
 
   src = fetchurl {
-    url = "mirror://gnome/sources/libnotify/${lib.versions.majorMinor version}/libnotify-${version}.tar.xz";
+    url = "mirror://gnome/sources/libnotify/${lib.versions.majorMinor finalAttrs.version}/libnotify-${finalAttrs.version}.tar.xz";
     hash = "sha256-yQa7CEAn6lEvlKYPv8DMjU8X5LTVJb7TcNB6bYcUySM=";
   };
 
   mesonFlags = [
     # disable tests as we don't need to depend on GTK 4
-    "-Dtests=false"
-    "-Ddocbook_docs=disabled"
-    "-Dgtk_doc=false"
-    "-Dintrospection=${if withIntrospection then "enabled" else "disabled"}"
+    (lib.mesonBool "tests" false)
+    (lib.mesonEnable "docbook_docs" false)
+    (lib.mesonBool "gtk_doc" false)
+    (lib.mesonEnable "introspection" withIntrospection)
   ];
 
   strictDeps = true;
@@ -61,10 +62,15 @@ stdenv.mkDerivation rec {
 
   passthru = {
     updateScript = gnome.updateScript {
-      packageName = pname;
+      packageName = "libnotify";
       versionPolicy = "none";
     };
+    tests.pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+    };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Library that sends desktop notifications to a notification daemon";
@@ -73,5 +79,6 @@ stdenv.mkDerivation rec {
     teams = [ lib.teams.gnome ];
     mainProgram = "notify-send";
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "libnotify" ];
   };
-}
+})

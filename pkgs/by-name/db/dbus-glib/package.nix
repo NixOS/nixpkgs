@@ -9,6 +9,7 @@
   libiconv,
   dbus,
   glib,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-4/PUSH4og4AHcO1Yme0RG9xLpwVq80olXExGrYokhvM=";
+    hash = "sha256-4/PUSH4og4AHcO1Yme0RG9xLpwVq80olXExGrYokhvM=";
   };
 
   outputs = [
@@ -43,6 +44,8 @@ stdenv.mkDerivation (finalAttrs: {
     glib
   ];
 
+  strictDeps = true;
+
   configureFlags = [
     "--exec-prefix=${placeholder "dev"}"
   ]
@@ -52,7 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = false;
 
-  passthru = { inherit dbus glib; };
+  passthru = {
+    inherit dbus glib;
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+  };
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://gitlab.freedesktop.org/dbus/dbus-glib/-/blob/dbus-glib-${finalAttrs.version}/NEWS";
@@ -65,5 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "dbus-binding-tool";
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "dbus-glib-1" ];
   };
 })

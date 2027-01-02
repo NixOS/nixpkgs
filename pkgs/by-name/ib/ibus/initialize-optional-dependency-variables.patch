@@ -1,0 +1,35 @@
+From c289671609d114453a710a12621a7644b120a916 Mon Sep 17 00:00:00 2001
+From: Shogo Takata <shogo-takata@st.go.tuat.ac.jp>
+Date: Thu, 19 Nov 2026 00:31:31 +0900
+Subject: [PATCH] meson: Initialize optional dependency variables
+ unconditionally
+
+Initialize pyoverridesdir and introspection_args even when their optional dependencies are unavailable, since the configuration summary references both variables unconditionally.
+
+Assisted-By: pi (gpt-6.1-sol)
+---
+ meson.build | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/meson.build b/meson.build
+index afcb75444..a2d7a5674 100644
+--- a/meson.build
++++ b/meson.build
+@@ -220,6 +220,7 @@ endif
+ introspection_dep = dependency('gobject-introspection-1.0', version: '>= 0.6.8',
+                                required: get_option('introspection'))
+ enable_introspection = introspection_dep.found()
++introspection_args = []
+ if enable_introspection
+   introspection_args = [ '--warn-all', ]
+   if introspection_dep.version().version_compare('>=1.83.2')
+@@ -237,8 +238,8 @@ endif
+ pygobject_dep = dependency('pygobject-3.0', version: '>= 3.0.0',
+                            required: false)
+ enable_pygobject = pygobject_dep.found()
++pyoverridesdir = get_option('python-overrides-dir')
+ if enable_pygobject
+-  pyoverridesdir = get_option('python-overrides-dir')
+   if pyoverridesdir == ''
+     pyoverridesdir = run_command(python.full_path(), '-c',
+                                  'import gi; print(gi._overridesdir)',

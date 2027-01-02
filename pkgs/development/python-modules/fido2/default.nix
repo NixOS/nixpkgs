@@ -10,12 +10,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fido2";
-  version = "2.2.1";
+  version = "2.3.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-hXh0KKlMP46vcvD/MK+6mDtVmhsbeVyTMYyBtK1AYsQ=";
+    hash = "sha256-WeSd+B2PRxlmZI5pS+AvIafKLk6y+sOgPabbjFSqVtg=";
   };
 
   build-system = [ poetry-core ];

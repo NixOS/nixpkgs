@@ -36,9 +36,8 @@ buildGoModule (finalAttrs: {
       "-X ${module}/version.BuildDate=unknown"
     ];
 
-  nativeCheckInputs = [
-    versionCheckHook
-  ];
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {
     description = "Proxy kit for Linux/Windows/MacOS";

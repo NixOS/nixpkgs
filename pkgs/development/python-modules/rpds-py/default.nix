@@ -1,39 +1,32 @@
 {
-  stdenv,
   lib,
   buildPythonPackage,
-  cargo,
-  fetchPypi,
+  fetchFromGitHub,
   pytestCheckHook,
-  rustc,
   rustPlatform,
-  libiconv,
 }:
 
 buildPythonPackage rec {
   pname = "rpds-py";
-  version = "2026.9.1";
+  version = "2026.12.2";
   pyproject = true;
 
-  src = fetchPypi {
-    pname = "rpds_py";
-    inherit version;
-    hash = "sha256-R5Pvf3gmixJLc/qTNEDwHSWLuuAd6fpT6QgMmrBCWhI=";
+  src = fetchFromGitHub {
+    owner = "crate-py";
+    repo = "rpds";
+    tag = "v${version}";
+    hash = "sha256-YiBXvEEqIqctOCvXMRBlCy/BgqrXriA6H2D4WxmSLos=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-ffIVY9j7qLqvZ9V4xCQTtvjtlKUKegiyt8HbYorVE3s=";
+    hash = "sha256-RbbI1B+NIN6Uz6K74RVT8qZSgPLHMZlX8nA8aDUg8aI=";
   };
 
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
-    cargo
-    rustc
   ];
-
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 

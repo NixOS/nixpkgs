@@ -30,7 +30,7 @@ buildPythonPackage rec {
 
   # Depend on pyobjc-framework-Cocoa on macOS
   # https://github.com/jaraco/jaraco.path/pull/10
-  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+  patches = [
     ./darwin-pyobjc-framework-Cocoa.patch
   ];
 
@@ -38,13 +38,9 @@ buildPythonPackage rec {
 
   # test_is_hidden_Darwin assumes ~/Library exists and is hidden, which is not
   # true in the Nix build sandbox.
-  disabledTests =
-    if stdenv.hostPlatform.isDarwin then
-      [
-        "test_is_hidden_Darwin"
-      ]
-    else
-      null;
+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+    "test_is_hidden_Darwin"
+  ];
 
   meta = {
     changelog = "https://github.com/jaraco/jaraco.path/blob/${src.tag}/NEWS.rst";

@@ -20,8 +20,8 @@
   withGssapi ? false,
   withExperimentalSha256 ? false,
   krb5,
-  version ? "1.9.7",
-  hash ? "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=",
+  version ? "1.9.8",
+  hash ? "sha256-pDXdd2raiwBAxtG78WiuYn5nYw9FVkzjRLvZE5RtJCw=",
 }:
 
 stdenv.mkDerivation (finalAttrs: {

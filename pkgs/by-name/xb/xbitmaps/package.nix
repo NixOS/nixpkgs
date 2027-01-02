@@ -31,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     '';
   };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://gitlab.freedesktop.org/xorg/data/bitmaps";
     description = "X BitMap (XBM) format bitmaps commonly used in X.Org applications";

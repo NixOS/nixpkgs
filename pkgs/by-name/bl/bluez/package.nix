@@ -25,6 +25,7 @@
     && stdenv.hostPlatform.emulatorAvailable buildPackages,
   gitUpdater,
   udevCheckHook,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -61,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
     python3Packages.wrapPython
     udevCheckHook
   ];
+
+  strictDeps = true;
 
   outputs = [
     "out"
@@ -180,12 +183,18 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
-  passthru.updateScript = gitUpdater {
-    url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git";
+  passthru = {
+    updateScript = gitUpdater {
+      url = "https://git.kernel.org/pub/scm/bluetooth/bluez.git";
+    };
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     mainProgram = "btinfo";
+    pkgConfigModules = [ "bluez" ];
     inherit (bluez-headers.meta)
       changelog
       description

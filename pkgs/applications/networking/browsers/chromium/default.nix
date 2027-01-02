@@ -74,8 +74,6 @@ let
     ungoogled-chromium = pkgsBuildBuild.callPackage ./ungoogled.nix { };
   };
 
-  sandboxExecutableName = chromium.browser.passthru.sandboxExecutableName;
-
   # We want users to be able to enableWideVine without rebuilding all of
   # chromium, so we have a separate derivation here that copies chromium
   # and adds the unfree WidevineCdm.
@@ -117,11 +115,6 @@ stdenv.mkDerivation {
     libkrb5
   ];
 
-  outputs = [
-    "out"
-    "sandbox"
-  ];
-
   buildCommand =
     let
       browserBinary = "${chromiumWV}/libexec/chromium/chromium";
@@ -144,13 +137,6 @@ stdenv.mkDerivation {
 
       ed -v -s "$out/bin/chromium" << EOF
       2i
-
-      if [ -x "/run/wrappers/bin/${sandboxExecutableName}" ]
-      then
-        export CHROME_DEVEL_SANDBOX="/run/wrappers/bin/${sandboxExecutableName}"
-      else
-        export CHROME_DEVEL_SANDBOX="$sandbox/bin/${sandboxExecutableName}"
-      fi
 
       # Make generated desktop shortcuts have a valid executable name.
       export CHROME_WRAPPER='chromium'
@@ -179,8 +165,6 @@ stdenv.mkDerivation {
       w
       EOF
 
-      ln -sv "${chromium.browser.sandbox}" "$sandbox"
-
       ln -s "$out/bin/chromium" "$out/bin/chromium-browser"
 
       mkdir -p "$out/share"
@@ -194,7 +178,6 @@ stdenv.mkDerivation {
   passthru = {
     inherit (chromium) upstream-info browser;
     mkDerivation = chromium.mkChromiumDerivation;
-    inherit sandboxExecutableName;
     tests = {
       nixos = if ungoogled then nixosTests.ungoogled-chromium else nixosTests.chromium;
     };

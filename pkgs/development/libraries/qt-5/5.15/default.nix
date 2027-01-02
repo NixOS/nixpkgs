@@ -52,6 +52,15 @@ let
         url = "https://salsa.debian.org/qt-kde-team/qt/qtbase/-/raw/6910758e1141f8ea65a8f2359ac30163d65bf6e2/debian/patches/cross_build_mysql.diff";
         hash = "sha256-tzmmLmMXmeDwRVjdpWekDJvSkrIIlslC12HP7XPcm3E=";
       })
+      # Reject certificates issued for another name when connecting to an IPv6 address
+      # Not upstream yet, remove once the KDE patchset includes a fix
+      ./qtbase.patch.d/0013-qtbase-fix-ipv6-certificate-check.patch
+      # use appropriate accessors for types made opaque and preserve constness
+      (fetchpatch {
+        name = "openssl4-compat.patch";
+        url = "https://src.fedoraproject.org/rpms/qt5-qtbase/raw/5733a2aeafe2753113b4311536cf5a88f90df1ad/f/qtbase-openssl4-opaque-structs.patch";
+        hash = "sha256-o7DDoxYAS+wPcU4JeyGm976Llu49D+NEe2yiBwrPbhQ=";
+      })
     ];
     qtdeclarative = [
       ./qtdeclarative.patch

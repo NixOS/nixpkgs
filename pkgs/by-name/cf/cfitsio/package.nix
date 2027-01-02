@@ -2,32 +2,24 @@
   stdenv,
   lib,
   fetchFromGitHub,
-  fetchpatch,
   gitUpdater,
   cmake,
   bzip2,
   curl,
   zlib,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cfitsio";
-  version = "4.7.0";
+  version = "4.8.0";
 
   src = fetchFromGitHub {
     owner = "HEASARC";
     repo = "cfitsio";
     tag = "cfitsio-${finalAttrs.version}";
-    hash = "sha256-k05ylMYf+hsYur3BgNAweMeDc89rsBBtie+P7bd+7qg=";
+    hash = "sha256-hErxE8c1+GVEVS1CUVESGYw5sw5ctl/N2+DR8ZDDehU=";
   };
-
-  patches = [
-    # fix for CVE-2026-115504 can be removed with next release
-    (fetchpatch {
-      url = "https://github.com/heasarc/cfitsio/commit/113781d8aa442cf8d3c27295d9084674b8b039f2.patch";
-      hash = "sha256-Je+z9a0ySQ93vfgGSr/PuqtxY3qPsmuOwVwsTQ3nfyY=";
-    })
-  ];
 
   outputs = [
     "bin"
@@ -44,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     curl
     zlib
   ];
+
+  strictDeps = true;
 
   cmakeFlags = [
     "-DUSE_PTHREADS=ON"
@@ -79,7 +73,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     updateScript = gitUpdater { rev-prefix = "${finalAttrs.pname}-"; };
+    tests = {
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://heasarc.gsfc.nasa.gov/docs/software/fitsio/";
@@ -100,5 +104,7 @@ stdenv.mkDerivation (finalAttrs: {
       xbreak
     ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "cfitsio" ];
+    cmakeConfigModules = [ "cfitsio" ];
   };
 })

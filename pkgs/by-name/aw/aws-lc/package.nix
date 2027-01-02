@@ -38,6 +38,8 @@ let
         nativeBuildInputs = [ writableTmpDirAsHomeHook ];
         # read_symbols.go runs on the build platform
         depsBuildBuild = [ go ];
+        strictDeps = true;
+        __structuredAttrs = true;
       }
       ''
         cd "$src"
@@ -49,46 +51,24 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "aws-lc";
-  version = "5.16.0";
-
-  patches = [
-    ./fix-dynamic-loading-test.patch
-    ./fix-openssl-shim-symlinks.patch
-  ];
-
-  __structuredAttrs = true;
-  strictDeps = true;
+  version = "5.19.0";
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "aws-lc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RzaQpDHo4LGvOcV6DOmAJxuMZKyMA1FFHLT6QTSIHqU=";
+    hash = "sha256-MRnl1jTmsO6AUpYF1CnOC2vs5cjAF3QUxwWverCrH00=";
   };
-
-  outputs = [
-    "out"
-    "bin"
-    "dev"
-  ];
-
-  env.GOFLAGS = lib.optionalString stdenv.hostPlatform.isStatic "-ldflags=-linkmode=external";
-
-  depsBuildBuild = [ go ];
-  nativeBuildInputs = [
-    writableTmpDirAsHomeHook
-    cmake
-    ninja
-    perl
-  ]
-  ++ lib.optionals withRustBindings [
-    rust-bindgen
-  ];
 
   goDeps = fetchGoModules {
     inherit (finalAttrs) pname version src;
     hash = "sha256-495bUr3Cuo7kuhuNLMVhrVg9NXTAXyFmnXRmBrCHovA=";
   };
+
+  patches = [
+    ./fix-dynamic-loading-test.patch
+    ./fix-openssl-shim-symlinks.patch
+  ];
 
   # it seems that ENABLE_DIST_PKG rejects apple because of symbol versioning,
   # but we disable symbol versioning ourselves.
@@ -98,6 +78,22 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace CMakeLists.txt \
       --replace-fail "if(NOT UNIX OR APPLE)" "if(NOT UNIX)"
   '';
+
+  outputs = [
+    "out"
+    "bin"
+    "dev"
+  ];
+
+  strictDeps = true;
+  depsBuildBuild = [ go ];
+  nativeBuildInputs = [
+    writableTmpDirAsHomeHook
+    cmake
+    ninja
+    perl
+  ]
+  ++ lib.optionals withRustBindings [ rust-bindgen ];
 
   preConfigure = ''
     ln -s ${finalAttrs.goDeps} vendor
@@ -121,7 +117,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = enableTests;
   checkTarget = "run_tests";
-  preCheck = "export AWS_LC_NUM_TEST_WORKERS=$NIX_BUILD_CORES";
+  preCheck = ''
+    export AWS_LC_NUM_TEST_WORKERS=$NIX_BUILD_CORES
+  ''
+  # The static SSL test runner needs the system linker to resolve libc symbols.
+  + lib.optionalString stdenv.hostPlatform.isStatic ''
+    export GOFLAGS="-ldflags=-linkmode=external"
+  '';
 
   postInstall = ''
     moveToOutput lib/crypto/cmake "$dev"
@@ -136,6 +138,7 @@ stdenv.mkDerivation (finalAttrs: {
   versionCheckProgramArg = "version";
 
   __darwinAllowLocalNetworking = true;
+  __structuredAttrs = true;
 
   passthru = {
     tests = {
@@ -144,6 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
       firecracker-static = pkgsStatic.firecracker;
       static = pkgsStatic.aws-lc;
       cross = pkgsCross.aarch64-multiplatform.aws-lc;
+      cross-static = pkgsCross.aarch64-multiplatform.pkgsStatic.aws-lc;
     };
     updateScript = nix-update-script { };
   };
@@ -163,6 +167,7 @@ stdenv.mkDerivation (finalAttrs: {
       ];
     mainProgram = "aws-lc-bssl";
     maintainers = with lib.maintainers; [
+      RossSmyth
       whispersofthedawn
     ];
     pkgConfigModules = [

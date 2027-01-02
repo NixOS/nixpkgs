@@ -58,6 +58,9 @@ let
       # ... add other fonts here
     ];
 
+    strictDeps = true;
+    __structuredAttrs = true;
+
     installPhase = ''
       mkdir "$out"
       mv -v * "$out/"
@@ -132,6 +135,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxt
   ]
   ++ lib.optional cupsSupport cups;
+
+  strictDeps = true;
 
   preConfigure = ''
     # https://ghostscript.com/doc/current/Make.htm
@@ -230,6 +235,8 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit (python3.pkgs) matplotlib;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.ghostscript.com/";

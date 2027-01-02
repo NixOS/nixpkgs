@@ -96,6 +96,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "ocrmypdf"
     "python-dateutil"
     "rapidfuzz"
+    "zxing-cpp"
   ];
 
   dependencies =

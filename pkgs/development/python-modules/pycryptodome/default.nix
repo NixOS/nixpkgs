@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pycryptodome";
-  version = "4.6.0";
+  version = "4.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Legrandin";
     repo = "pycryptodome";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JZgNPikN4Wl4ky44zQt66zAVk1udA4B+HwPGbQKRdik=";
+    hash = "sha256-fEWlj9JTBjDeb6jY/n1nL8v7wewBRqmVMXV0EDznAu4=";
   };
 
   build-system = [ setuptools ];

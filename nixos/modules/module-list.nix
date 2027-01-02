@@ -425,7 +425,6 @@
   ./security/audit.nix
   ./security/auditd.nix
   ./security/ca.nix
-  ./security/chromium-suid-sandbox.nix
   ./security/default.nix
   ./security/doas.nix
   ./security/duosec.nix

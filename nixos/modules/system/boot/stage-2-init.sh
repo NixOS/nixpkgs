@@ -50,7 +50,10 @@ if [ ! -e /proc/1 ]; then
         install -m 0755 -d "$mountPoint"
         mount -n -t "$fsType" -o "$options" "$device" "$mountPoint"
     }
-    source @earlyMountScript@
+    specialMount proc /proc nosuid,noexec,nodev proc
+    specialMount sysfs /sys nosuid,noexec,nodev sysfs
+    specialMount devtmpfs /dev nosuid,strictatime,mode=755 devtmpfs
+    specialMount tmpfs /run nosuid,nodev,strictatime,mode=755 tmpfs
 fi
 
 

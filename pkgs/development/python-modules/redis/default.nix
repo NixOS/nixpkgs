@@ -42,14 +42,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "redis";
-  version = "8.2.0";
+  version = "8.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "redis";
     repo = "redis-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ewB5lI8Db6voz4AQmatsYRtUcdba4q27MBNU9uEFeXg=";
+    hash = "sha256-HbKw9KUdzarUxTt+YMYxNuYB2h6flz3Pa1jWhqmMi7w=";
   };
 
   build-system = [ hatchling ];
@@ -113,7 +113,11 @@ buildPythonPackage (finalAttrs: {
     "tests/test_credentials.py"
     # connect to the internet
     "tests/test_asyncio/test_scenario/test_maint_notifications.py"
+    "tests/test_asyncio/test_scenario/test_maint_notifications_cmd_execution.py"
+    "tests/test_asyncio/test_scenario/test_maint_operations_sch_off.py"
     "tests/test_scenario/test_maint_notifications.py"
+    "tests/test_scenario/test_maint_notifications_cmd_execution.py"
+    "tests/test_scenario/test_maint_operations_sch_off.py"
     "tests/test_scenario/test_pubsub.py"
   ];
 

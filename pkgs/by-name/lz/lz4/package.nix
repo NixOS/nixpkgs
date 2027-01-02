@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lz4";
-  version = "1.11.1";
+  version = "1.12.0";
 
   src = fetchFromGitHub {
     repo = "lz4";
     owner = "lz4";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZuizCK3zcF4BEn5g9s0XhHOUvzgEFA4h66BM+bfUDSA=";
+    hash = "sha256-Nv4lFnooLvpzUHgBQyIIqxRAcQMHzlVoOtjGDn+fP7Q=";
   };
 
   nativeBuildInputs = [

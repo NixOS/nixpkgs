@@ -52,12 +52,6 @@ buildPythonPackage (finalAttrs: {
     "test_move_to_naive_string_uses_real_local_timezone"
     "test_move_to_unsupported_destination_keeps_timezone"
     "test_naive_datetime_modes"
-  ]
-  ++ lib.optionals stdenv.hostPlatform.is32bit [
-    # FIXME(time32)
-    "distant_destination"
-    "far_future"
-    "test_fuzz"
   ];
 
   pythonImportsCheck = [ "time_machine" ];

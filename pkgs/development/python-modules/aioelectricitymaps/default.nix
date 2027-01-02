@@ -26,7 +26,7 @@ buildPythonPackage rec {
     hash = "sha256-eydmLW0wxU8y5QRSztbbfmkazSyRYVDSbm4VEa19mdE=";
   };
 
-  pythonRelaxBuildSystem = true;
+  pythonRelaxBuildSystem = [ "uv_build" ];
 
   build-system = [ uv-build ];
 
