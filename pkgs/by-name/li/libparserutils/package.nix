@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libparserutils";
-  version = "0.2.5";
+  version = "0.2.6";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/libparserutils-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-MX7VxxjxeSe1chl0uuXeMsP9bQVdsTGtMbQxKgMu0Tk=";
+    hash = "sha256-iIKok+2cMw6cUPyVBrCs15wmHN4woKBg8mZDxVBeg9o=";
   };
 
   buildInputs = [
