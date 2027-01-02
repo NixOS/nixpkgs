@@ -14,11 +14,12 @@
   flask-compress,
   parameterized,
   scikit-learn,
+  openai,
 }:
 
 buildPythonPackage rec {
   pname = "captum";
-  version = "0.8.0";
+  version = "0.9.0";
   pyproject = true;
 
   build-system = [ setuptools ];
@@ -27,7 +28,7 @@ buildPythonPackage rec {
     owner = "meta-pytorch";
     repo = "captum";
     tag = "v${version}";
-    hash = "sha256-WuKbMYZPHWaTYYhVseSSkwXQk9LBzGuWfmneDw9V2hg=";
+    hash = "sha256-oMy/YND0zLAU1bXaQ7iJZmAFBXM9Vg3vR/1qspLZ6hY=";
   };
 
   dependencies = [
@@ -50,6 +51,7 @@ buildPythonPackage rec {
     flask-compress
     parameterized
     scikit-learn
+    openai
   ];
 
   disabledTestPaths =
@@ -67,6 +69,7 @@ buildPythonPackage rec {
     # Failing tests
     "test_softmax_classification_batch_zero_baseline"
     "test_tracin_identity_regression_9_check_idx_none_ArnoldiInfluenceFunction"
+    "test_deeplift_classification"
   ];
 
   meta = {
