@@ -49,6 +49,11 @@ buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "tuir" ];
 
+  # the original tuir package is not maintained anymore
+  # but the fork that we use have a different python package name
+  # "tuir-continued" instead of "tuir": https://pypi.python.org/pypi/tuir-continued/
+  dontCheckPythonMetadata = true;
+
   meta = {
     description = "Browse Reddit from your Terminal (fork of rtv)";
     mainProgram = "tuir";
