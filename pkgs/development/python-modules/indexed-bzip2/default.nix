@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "indexed_bzip2";
-  version = "1.6.0";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-3HUiigZR91/nbOAMOuSHGcPtqkkEaj3VepyMhmKOHpI=";
+    hash = "sha256-vQC22lweicOjvo16iMbI8OS6ux05PtpWyz3BU3WBRg8=";
   };
 
   nativeBuildInputs = [
