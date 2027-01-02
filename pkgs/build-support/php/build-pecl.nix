@@ -28,7 +28,7 @@ lib.extendMkDerivation {
       makeFlags ? [ ],
       src ? fetchurl (
         {
-          url = "https://pecl.php.net/get/${pname}-${version}.tgz";
+          url = "https://pecl.php.net/get/${finalAttrs.pname}-${finalAttrs.version}.tgz";
         }
         // lib.filterAttrs (
           attrName: _:
@@ -42,8 +42,8 @@ lib.extendMkDerivation {
       ...
     }@args:
     {
-      name = "php-${pname}-${finalAttrs.version}";
-      extensionName = pname;
+      name = "php-${finalAttrs.pname}-${finalAttrs.version}";
+      extensionName = finalAttrs.pname;
 
       inherit src;
 

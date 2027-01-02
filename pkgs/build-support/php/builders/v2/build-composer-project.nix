@@ -94,16 +94,16 @@ let
             src
             vendorHash
             version
-            ;
-          inherit
-            php
-            composer
-            composerLock
             composerNoDev
             composerNoPlugins
             composerNoScripts
             composerStrictValidation
             dontCheckForBrokenSymlinks
+            ;
+          inherit
+            php
+            composer
+            composerLock
             ;
         });
 

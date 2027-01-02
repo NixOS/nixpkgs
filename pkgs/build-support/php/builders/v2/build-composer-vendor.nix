@@ -30,7 +30,7 @@ let
     assert args ? version || throw "mkComposerVendor expects version argument.";
     assert args ? src || throw "mkComposerVendor expects src argument.";
     {
-      name = "${args.pname}-composer-vendor-${args.version}";
+      name = "${finalAttrs.pname}-composer-vendor-${finalAttrs.version}";
 
       # See https://github.com/NixOS/nix/issues/6660
       inherit dontPatchShebangs;
@@ -42,7 +42,12 @@ let
         doInstallCheck
         dontCheckForBrokenSymlinks
         noAuditTmpdir
+        composerLock
+        composerNoDev
+        composerNoPlugins
+        composerNoScripts
         composerStrictValidation
+        vendorHash
         ;
 
       nativeBuildInputs = nativeBuildInputs ++ [
@@ -88,9 +93,8 @@ let
         '';
 
       outputHashMode = "recursive";
-      outputHashAlgo =
-        if (finalAttrs ? vendorHash && finalAttrs.vendorHash != "") then null else "sha256";
-      outputHash = vendorHash;
+      outputHashAlgo = if finalAttrs.vendorHash != "" then null else "sha256";
+      outputHash = finalAttrs.vendorHash;
     };
 in
 lib.extendMkDerivation {
