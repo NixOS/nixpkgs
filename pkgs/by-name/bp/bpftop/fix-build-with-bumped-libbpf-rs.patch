@@ -1,0 +1,160 @@
+diff --git a/src/app.rs b/src/app.rs
+index 56ab0a6..4410629 100755
+--- a/src/app.rs
++++ b/src/app.rs
+@@ -179,10 +179,7 @@ impl App {
+             for prog in iter {
+                 let instant = Instant::now();
+ 
+-                let prog_name = match prog.name.to_str() {
+-                    Ok(name) => name.to_string(),
+-                    Err(_) => continue,
+-                };
++                let prog_name = prog.name.to_string_lossy().to_string();
+ 
+                 if prog_name.is_empty() {
+                     continue;
+diff --git a/src/bpf_attachment.rs b/src/bpf_attachment.rs
+index f7779a5..e382113 100644
+--- a/src/bpf_attachment.rs
++++ b/src/bpf_attachment.rs
+@@ -47,11 +47,11 @@ fn render_bpf_link<'a>(link: LinkInfo) -> Line<'a> {
+     let link_type = link_type_as_str(&link.info);
+     let metadata = match link.info {
+         RawTracepoint(info) => {
+-            let RawTracepointLinkInfo { name } = info;
++            let RawTracepointLinkInfo { name, .. } = info;
+             format!(" {}", name)
+         }
+         Tracing(info) => {
+-            let TracingLinkInfo { attach_type } = info;
++            let TracingLinkInfo { attach_type, .. } = info;
+             let attach = attach_type_as_str(&attach_type);
+ 
+             format!(" {}", attach)
+@@ -60,26 +60,27 @@ fn render_bpf_link<'a>(link: LinkInfo) -> Line<'a> {
+             let CgroupLinkInfo {
+                 cgroup_id,
+                 attach_type,
++                ..
+             } = info;
+             let attach = attach_type_as_str(&attach_type);
+ 
+             format!(" {} CgroupId({})", attach, cgroup_id)
+         }
+-        Iter => "".into(),
++        Iter(_) => "".into(),
+         NetNs(info) => {
+-            let NetNsLinkInfo { ino, attach_type } = info;
++            let NetNsLinkInfo { ino, attach_type, .. } = info;
+             let attach = attach_type_as_str(&attach_type);
+ 
+             format!(" {} Inode({})", attach, ino)
+         }
+         Xdp(info) => {
+-            let XdpLinkInfo { ifindex } = info;
++            let XdpLinkInfo { ifindex, .. } = info;
+             let ifname_cstr = if_indextoname(ifindex).unwrap_or_default();
+ 
+             format!(" {}({})", ifname_cstr.to_string_lossy(), ifindex)
+         }
+         StructOps(info) => {
+-            let StructOpsLinkInfo { map_id } = info;
++            let StructOpsLinkInfo { map_id, .. } = info;
+             format!(" MapId({})", map_id)
+         }
+         Netfilter(info) => {
+@@ -88,6 +89,7 @@ fn render_bpf_link<'a>(link: LinkInfo) -> Line<'a> {
+                 hooknum,
+                 priority,
+                 flags,
++                ..
+             } = info;
+             let nf_proto = match protocol_family as i32 {
+                 libbpf_rs::NFPROTO_IPV4 => "IPv4",
+@@ -118,6 +120,7 @@ fn render_bpf_link<'a>(link: LinkInfo) -> Line<'a> {
+                 count,
+                 flags,
+                 missed,
++                ..
+             } = info;
+             let ret_probe = if flags & libbpf_sys::BPF_F_KPROBE_MULTI_RETURN != 0 {
+                 "Return"
+@@ -143,6 +146,7 @@ fn render_bpf_link<'a>(link: LinkInfo) -> Line<'a> {
+             let TcxLinkInfo {
+                 ifindex,
+                 attach_type,
++                ..
+             } = info;
+             let ifname_cstr = if_indextoname(ifindex).unwrap_or_default();
+             let attach = attach_type_as_str(&attach_type);
+@@ -153,6 +157,7 @@ fn render_bpf_link<'a>(link: LinkInfo) -> Line<'a> {
+             let NetkitLinkInfo {
+                 ifindex,
+                 attach_type,
++                ..
+             } = info;
+             let ifname_cstr = if_indextoname(ifindex).unwrap_or_default();
+             let attach = attach_type_as_str(&attach_type);
+@@ -163,12 +168,13 @@ fn render_bpf_link<'a>(link: LinkInfo) -> Line<'a> {
+             let SockMapLinkInfo {
+                 map_id,
+                 attach_type,
++                ..
+             } = info;
+             let attach = attach_type_as_str(&attach_type);
+ 
+             format!(" MapId({}) {}", map_id, attach)
+         }
+-        PerfEvent => "".into(),
++        PerfEvent(_) => "".into(),
+         Unknown => "".into(),
+     };
+ 
+diff --git a/src/helpers.rs b/src/helpers.rs
+index fbdda0e..2bed35a 100644
+--- a/src/helpers.rs
++++ b/src/helpers.rs
+@@ -85,7 +85,7 @@ pub(crate) fn link_type_as_str(link_type: &LinkTypeInfo) -> &'static str {
+         LinkTypeInfo::RawTracepoint(_) => "RawTracepoint",
+         LinkTypeInfo::Tracing(_) => "Tracing",
+         LinkTypeInfo::Cgroup(_) => "Cgroup",
+-        LinkTypeInfo::Iter => "Iter",
++        LinkTypeInfo::Iter(_) => "Iter",
+         LinkTypeInfo::NetNs(_) => "NetNs",
+         LinkTypeInfo::Xdp(_) => "Xdp",
+         LinkTypeInfo::StructOps(_) => "StructOps",
+@@ -95,7 +95,7 @@ pub(crate) fn link_type_as_str(link_type: &LinkTypeInfo) -> &'static str {
+         LinkTypeInfo::Tcx(_) => "Tcx",
+         LinkTypeInfo::Netkit(_) => "Netkit",
+         LinkTypeInfo::SockMap(_) => "SockMap",
+-        LinkTypeInfo::PerfEvent => "PerfEvent",
++        LinkTypeInfo::PerfEvent(_) => "PerfEvent",
+         _ => "Unknown",
+     }
+ }
+@@ -165,7 +165,10 @@ pub(crate) fn attach_type_as_str(attach_type: &ProgramAttachType) -> &'static st
+ 
+ #[cfg(test)]
+ mod tests {
+-    use super::*;
++
++use super::*;
++
++use libbpf_rs::query::{IterLinkInfo, IterType};
+ 
+     #[test]
+     fn test_round_to_first_non_zero() {
+@@ -182,7 +185,11 @@ mod tests {
+ 
+     #[test]
+     fn test_link_type_to_string() {
+-        let str = link_type_as_str(&LinkTypeInfo::Iter);
++        let str = link_type_as_str(&LinkTypeInfo::Iter(IterLinkInfo {
++            target_name: "".into(),
++            iter_type: IterType::Unknown,
++            _non_exhaustive: (),
++        }));
+         assert_eq!(str, "Iter");
+     }
+ 
