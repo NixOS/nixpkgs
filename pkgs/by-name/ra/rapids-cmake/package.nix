@@ -8,7 +8,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "rapids-cmake";
-  version = "26.08.00";
+  version = "26.12.00";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -17,7 +17,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "rapidsai";
     repo = "rapids-cmake";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-bkdeEr7nXL59WTv5x6EsHENuFft41mC4hD3Ke73NVjA=";
+    hash = "sha256-e6h/7iRiZsdkuD0/+fK5oivnGYqXRrNy1TwniRYA5R4=";
   };
 
   # rapids_cpm_cccl looks for exactly the CCCL release in versions.json (3.4.3 for 26.08), which CUDA 13.4 ships, so
