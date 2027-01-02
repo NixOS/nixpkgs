@@ -7,6 +7,7 @@
   dpkg,
   glibc,
   callPackage,
+  writeShellScript,
 }:
 
 let
@@ -96,4 +97,51 @@ in
         p.zlib
         p.icu72
       ]);
+
+  clang-gcc-installation =
+    let
+      checkMulti = stdenv.hostPlatform.system == "x86_64-linux";
+      gccVersion = stdenv.cc.cc.version;
+      dynamicLinker = "/lib/${baseNameOf stdenv.cc.bintools.dynamicLinker}";
+      fhsEnv = buildFHSEnv {
+        name = "clang-gcc-installation-FHS-env";
+        targetPkgs = p: [
+          p.llvmPackages.clang-unwrapped
+          p.binutils-unwrapped
+          p.glibc.dev
+        ];
+        multiPkgs = p: [ p.gcc ];
+        multiArch = checkMulti;
+        runScript = writeShellScript "check-clang-gcc-installation" ''
+          set -euo pipefail
+          cd "$(mktemp -d)"
+
+          clang -v 2>&1 | tee clang-v.log
+          grep -E "^Selected GCC installation: /usr/lib(64)?/gcc/${stdenv.hostPlatform.config}/${gccVersion}$" clang-v.log
+
+          printf 'int main(void) { return 0; }\n' > main.c
+          clang --rtlib=libgcc main.c -o main-c
+          ${dynamicLinker} ./main-c
+
+          printf '#include <string>\n#include <vector>\nint main() { std::vector<std::string> v{"a"}; return v.size() - 1; }\n' > main.cc
+          clang++ --rtlib=libgcc main.cc -o main-cc
+          ${dynamicLinker} ./main-cc
+
+          ${lib.optionalString checkMulti ''
+            clang --target=i686-unknown-linux-gnu -v 2>&1 | tee clang-v-32.log
+            grep -E "^Selected GCC installation: /usr/lib32/gcc/i686-unknown-linux-gnu/${gccVersion}$" clang-v-32.log
+            clang --target=i686-unknown-linux-gnu --rtlib=libgcc main.c -o main-c-32
+            /lib/ld-linux.so.2 ./main-c-32
+          ''}
+        '';
+      };
+    in
+    runCommand "FHS-clang-gcc-installation-test"
+      {
+        meta.platforms = lib.platforms.linux;
+      }
+      ''
+        ${fhsEnv}/bin/${fhsEnv.name}
+        touch $out
+      '';
 }
