@@ -111,17 +111,17 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "citrix-workspace";
-  version = "26.08.0.225";
+  version = "26.11.0.103";
 
   src = requireFile rec {
     name = "linuxx64-${finalAttrs.version}.tar.gz";
-    sha256 = "185sbj67b12iz2s49g0q1ixby79r8c2xflsvl2fghmh6ap1d8ca2";
+    sha256 = "0glkijmz9qivy11dx192g4g5zxy03wk7f6r9z29b149412mm7n73";
 
     message = ''
       In order to use Citrix Workspace, you need to comply with the Citrix EULA and download
       the 64-bit binaries, .tar.gz from:
 
-      https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html
+      https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-2611.html
 
       (if you do not find version ${finalAttrs.version} there, try at
       https://www.citrix.com/downloads/workspace-app/)
@@ -396,6 +396,11 @@ stdenv.mkDerivation (finalAttrs: {
       ln -s "$ICAInstDir/util/libgstflatstm1.0.so" \
         "$ICAInstDir/gst-plugins/libgstflatstm.so"
 
+      # Expose bundled OpenCV 5.0 libs under their .so.500 SONAMEs.
+      for lib in core flann geometry imgcodecs imgproc; do
+        ln -sf "third_party/libopencv_$lib.so.5.0.0" "$ICAInstDir/lib/libopencv_$lib.so.500"
+      done
+
       # `hinst` disables multimedia when it cannot link into FHS plugin
       # directories. In Nix we provide the plugin path via wrappers instead.
       sed -i 's/^MultiMedia=Off$/MultiMedia=On/' "$ICAInstDir/config/module.ini"
@@ -471,6 +476,6 @@ stdenv.mkDerivation (finalAttrs: {
       khaneliman
       flacks
     ];
-    homepage = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
+    homepage = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-2611.html";
   };
 })

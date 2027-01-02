@@ -11,13 +11,13 @@
 
 buildOctavePackage rec {
   pname = "statistics";
-  version = "2.1.4";
+  version = "2.1.5";
 
   src = fetchFromGitHub {
     owner = "gnu-octave";
     repo = "statistics";
     tag = "release-${version}";
-    hash = "sha256-+YaY24fCO0LrzWcZjmFfCESyCKu1JvwWoDmqlOjnnhA=";
+    hash = "sha256-z632tlrt/Z0orReh28wypOo2jwFS5/EVwgFN1j4gIuk=";
   };
 
   requiredOctavePackages = [

@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mtools";
-  version = "4.0.50";
+  version = "4.0.51";
 
   src = fetchurl {
     url = "mirror://gnu/mtools/mtools-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-86WObPwmNLA8JARCVI47ABA2kjV6/Cjh5xBHRN1keLU=";
+    hash = "sha256-V3Hh1AD/dU/Mttsx0saebCRu9IxCfxM4hEdH7IXqpbA=";
   };
 
   outputs = [

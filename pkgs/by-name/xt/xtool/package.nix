@@ -42,7 +42,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "xtool";
-  version = "1.24.0";
+  version = "1.27.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -51,14 +51,14 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "xtool-org";
     repo = "xtool";
     tag = finalAttrs.version;
-    hash = "sha256-M02JxXLd65daN+/CtpC5jaRw/Pv9VKVbCawHvHjFfxw=";
+    hash = "sha256-4jiNluljk6u5649jeTQ9Nu4ll9Q3uEgBo3qv/BSfrro=";
   };
 
   patches = [ ./sdk-version-overrides.patch ];
 
   swiftpmDeps = fetchSwiftPMDeps {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-8T66nOMEl+agG8dJ2gU7o83sKkyexTMg0qeMR/q9ZS0=";
+    hash = "sha256-yIjOcydSu+iAvGVBGZVTukR2jLhBVb+KDpcUrA0teew=";
   };
 
   nativeBuildInputs = [
@@ -162,7 +162,10 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://xtool.sh";
     changelog = "https://github.com/xtool-org/xtool/releases/tag/${finalAttrs.version}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ anish ];
+    maintainers = with lib.maintainers; [
+      anish
+      liu-bits
+    ];
     mainProgram = "xtool";
     platforms = [
       "x86_64-linux"

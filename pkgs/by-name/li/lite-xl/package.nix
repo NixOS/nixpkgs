@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "lite-xl";
-  version = "2.1.8";
+  version = "2.1.9";
 
   src = fetchFromGitHub {
     owner = "lite-xl";
     repo = "lite-xl";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-9JpD7f5vOGhLW8dBjjYUI5PSaz/XWW5sIOZCAbKhxtE=";
+    hash = "sha256-CLUYMvEmVPhfCMm/PJgGLhJwmTeCkhPBiW7VTb479M4=";
   };
 
   nativeBuildInputs = [

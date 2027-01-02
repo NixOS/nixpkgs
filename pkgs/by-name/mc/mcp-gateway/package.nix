@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Universal MCP Gateway - Single-port multiplexing with Meta-MCP for ~95% context token savings";
     homepage = "https://github.com/MikkoParkkola/mcp-gateway";
     changelog = "https://github.com/MikkoParkkola/mcp-gateway/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-    license = lib.licenses.mit;
+    license = lib.licenses.polyformNoncommercial100;
     maintainers = with lib.maintainers; [ drupol ];
     mainProgram = "mcp-gateway";
   };

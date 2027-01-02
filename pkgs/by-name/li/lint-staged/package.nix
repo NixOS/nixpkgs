@@ -8,16 +8,16 @@
 
 buildNpmPackage rec {
   pname = "lint-staged";
-  version = "17.7.0";
+  version = "17.7.1";
 
   src = fetchFromGitHub {
     owner = "lint-staged";
     repo = "lint-staged";
     rev = "v${version}";
-    hash = "sha256-tMuJHEeyu38CHgjtN+7Yg28bBGr3XEOllEhrYhc+rIw=";
+    hash = "sha256-N1MpzLPmMWxk1xjb8PU1YCe/F6sa8FCQVgs33j8sD7E=";
   };
 
-  npmDepsHash = "sha256-cnyEBHqOKeyUSK+OVAp3Bg68j4+eit62VLzk1PdrHIY=";
+  npmDepsHash = "sha256-+Z9H/9vXfru9ppo7YEt9G/tuWfhMoZz3yPrRs3YtrC0=";
 
   dontNpmBuild = true;
 

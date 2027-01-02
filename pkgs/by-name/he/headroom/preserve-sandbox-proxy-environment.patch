@@ -1,8 +1,7 @@
 diff --git a/tests/conftest.py b/tests/conftest.py
-index dcfa730c..288449fb 100644
 --- a/tests/conftest.py
 +++ b/tests/conftest.py
-@@ -149,9 +149,20 @@ def _ccr_store_path(tmp_path_factory):
+@@ -191,9 +191,20 @@ def _session_workspace_dir(tmp_path_factory):
  
  
  @pytest.fixture(autouse=True)

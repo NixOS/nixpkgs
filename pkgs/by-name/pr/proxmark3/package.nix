@@ -10,7 +10,7 @@
   jansson,
   gd,
   whereami,
-  lua5_2_compat,
+  lua5_4,
   lz4,
   udevCheckHook,
   nix-update-script,
@@ -19,6 +19,10 @@
   withPython ? true,
   python3,
   withBlueshark ? false,
+  # Link the client against BlueZ: needed by the Blueshark add-on, and on its
+  # own for the native BLE transport (`pm3 -p ble:<MAC>`) to a Proxmark5 with
+  # its battery/wireless module (hardwarePlatform = "PM5").
+  withBluez ? withBlueshark,
   bluez5,
   withGeneric ? false,
   withSmall ? false,
@@ -27,10 +31,8 @@
   hardwarePlatformExtras ? lib.optionalString withBlueshark "BTADDON",
   standalone ? "LF_SAMYRUN",
 }:
-let
-  lua = lua5_2_compat;
-in
-assert withBlueshark -> stdenv.hostPlatform.isLinux;
+assert withBlueshark -> withBluez;
+assert withBluez -> stdenv.hostPlatform.isLinux;
 stdenv.mkDerivation (finalAttrs: {
   pname = "proxmark3";
   version = "4.23346";
@@ -68,11 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
     gd
     lz4
     whereami
-    lua
+    lua5_4
   ]
   ++ lib.optional withGui libsForQt5.qtbase
   ++ lib.optional withPython python3
-  ++ lib.optional withBlueshark bluez5;
+  ++ lib.optional withBluez bluez5;
 
   makeFlags = [
     "PREFIX=${placeholder "out"}"
@@ -81,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
     "PLATFORM_EXTRAS=${hardwarePlatformExtras}"
     "STANDALONE=${standalone}"
     "USE_BREW=0"
+    "FORCELUASYSTEM=1"
   ]
   ++ lib.optional withSmall "PLATFORM_SIZE=256"
   ++ map (x: "SKIP_${x}=1") withoutFunctions;

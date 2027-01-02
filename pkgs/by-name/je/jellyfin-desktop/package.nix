@@ -96,7 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
       "aarch64-darwin"
     ];
     maintainers = with lib.maintainers; [
-      jojosch
       paumr
       irgolic
     ];

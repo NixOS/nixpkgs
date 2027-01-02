@@ -299,6 +299,7 @@ stdenv.mkDerivation (
         exec = "t3code-desktop %U";
         terminal = false;
         icon = "t3code";
+        startupNotify = true;
         startupWMClass = "com.t3tools.T3Code";
         categories = [ "Development" ];
         mimeTypes = [ "x-scheme-handler/t3code" ];

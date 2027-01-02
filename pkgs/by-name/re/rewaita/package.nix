@@ -17,7 +17,7 @@
   nix-update-script,
 }:
 let
-  version = "1.1.8";
+  version = "1.1.9";
 in
 python3Packages.buildPythonApplication {
   pname = "rewaita";
@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication {
     owner = "SwordPuffin";
     repo = "Rewaita";
     tag = "v${version}";
-    hash = "sha256-HrgNQbNsLPEXeRXCdczaTqNIP2Wy/JHmYzTaZFM9eTQ=";
+    hash = "sha256-ks4PK+4sLv1rsDHoEjwSbHcN+wRTm/zq6wIanzw3PJg=";
   };
 
   nativeBuildInputs = [

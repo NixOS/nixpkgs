@@ -80,7 +80,6 @@ buildDotnetModule (finalAttrs: {
       nyanloutre
       minijackson
       purcell
-      jojosch
     ];
     mainProgram = "jellyfin";
     platforms = finalAttrs.dotnet-runtime.meta.platforms;

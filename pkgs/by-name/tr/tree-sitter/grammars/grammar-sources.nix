@@ -3388,9 +3388,9 @@
   };
 
   vcl = rec {
-    version = "0.4.1";
+    version = "0.5.0";
     url = "github:ntsk/tree-sitter-vcl?ref=v${version}";
-    hash = "sha256-KnEB2iLjw8wIXAsDPVg+w+YEI/UzlgSftPUMpS6hQEQ=";
+    hash = "sha256-cJ44SX7vtjDVG02Itghp6CpMuTwR8a/JlkTLxrFnk4c=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [

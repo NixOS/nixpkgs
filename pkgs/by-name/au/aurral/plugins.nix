@@ -28,8 +28,13 @@ let
         runHook postInstall
       '';
 
-      passthru.pluginId = id;
-      passthru.updateScript = ./update-plugins.sh;
+      # The script refreshes every plugin, so only offer it on Lidarr.
+      passthru = {
+        pluginId = id;
+      }
+      // lib.optionalAttrs (id == "lidarr") {
+        updateScript = ./update-plugins.sh;
+      };
 
       meta = {
         description = "${plugin.name} plugin for Aurral";
