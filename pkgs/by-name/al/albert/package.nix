@@ -25,6 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  patches = [
+    # Fix build with Qt 6.12.1. See:
+    # - https://github.com/albertlauncher/albert/issues/1660
+    # - https://github.com/albertlauncher/albert/pull/1661
+    ./0001-fix-add-qfileinfo-header.patch
+  ];
+
   nativeBuildInputs = [
     cmake
     pkg-config
