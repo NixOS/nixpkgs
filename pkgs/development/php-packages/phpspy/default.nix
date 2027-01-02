@@ -8,7 +8,6 @@
   makeBinaryWrapper,
   php,
   testers,
-  phpPackages,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -58,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.tests.version = testers.testVersion {
     version = "v${finalAttrs.version}";
-    package = phpPackages.phpspy;
+    package = finalAttrs.finalPackage;
     command = "phpspy -v";
   };
 

@@ -5,10 +5,10 @@ let
   generic =
     {
       callPackage,
+      callPackages,
       lib,
       stdenv,
       nixosTests,
-      tests,
       fetchurl,
       makeBinaryWrapper,
       symlinkJoin,
@@ -172,7 +172,11 @@ let
                   nixos =
                     lib.recurseIntoAttrs
                       nixosTests."php${lib.strings.replaceStrings [ "." ] [ "" ] (lib.versions.majorMinor php.version)}";
-                  package = tests.php;
+                  package = lib.recurseIntoAttrs (
+                    callPackages ../../../test/php {
+                      php = mkBuildEnv prevArgs prevExtensionFunctions innerArgs;
+                    }
+                  );
                 };
                 inherit (php-packages)
                   extensions
