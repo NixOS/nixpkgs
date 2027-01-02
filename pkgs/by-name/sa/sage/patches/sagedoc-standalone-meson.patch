@@ -1,3 +1,23 @@
+diff --git a/src/doc/en/reference/references/meson.build b/src/doc/en/reference/references/meson.build
+index 19a37ffdda6..daafa15cb89 100644
+--- a/src/doc/en/reference/references/meson.build
++++ b/src/doc/en/reference/references/meson.build
+@@ -2,11 +2,12 @@
+ # template.
+ reference_db = custom_target(
+   'reference_db',
+-  input: [src / 'doc/reference-database.rst', 'index.rst.in'],
++  input: [src / 'reference-database.rst', 'index.rst.in'],
+   output: 'index.rst',
+   command: [
+-    py,
+-    src / 'sage_docbuild/generate-references.py',
++    'sage',
++    '-python',
++    src / 'generate-references.py',
+     '@INPUT@',
+     '@OUTPUT@',
+   ],
 diff --git a/src/doc/en/reference/repl/meson.build b/src/doc/en/reference/repl/meson.build
 index eb492404897..9b162becf3b 100644
 --- a/src/doc/en/reference/repl/meson.build
@@ -14,7 +34,7 @@ index eb492404897..9b162becf3b 100644
 -  capture: true,
 -)
 diff --git a/src/doc/meson.build b/src/doc/meson.build
-index 1f33822cf5f..5ba1ab0397b 100644
+index d8530626dc1..cf25dca4249 100644
 --- a/src/doc/meson.build
 +++ b/src/doc/meson.build
 @@ -1,11 +1,21 @@
@@ -45,7 +65,7 @@ index 1f33822cf5f..5ba1ab0397b 100644
  sphinx_check = py_module.find_installation(required: false, modules: ['sphinx'])
  if not sphinx_check.found()
    warning(
-@@ -35,21 +45,17 @@ doc_bootstrap = custom_target(
+@@ -35,11 +45,11 @@ doc_bootstrap = custom_target(
    'bootstrap',
    output: ['autogen'],
    command: [
@@ -57,10 +77,10 @@ index 1f33822cf5f..5ba1ab0397b 100644
      meson.current_build_dir(),
    ],
 -  env: {'SAGE_ROOT': root},
--  # doc_src is not really a dependency of the bootstrap, but we want to make sure
--  # that all the source files are present before running the actual doc build
--  # so let's collect all source-related targets here.
--  depends: doc_src,
+   # doc_src is not really a dependency of the bootstrap, but we want to make sure
+   # that all the source files are present before running the actual doc build
+   # so let's collect all source-related targets here.
+@@ -47,9 +57,9 @@ doc_bootstrap = custom_target(
  )
  
  references = run_command(
@@ -72,19 +92,17 @@ index 1f33822cf5f..5ba1ab0397b 100644
      '--no-prune-empty-dirs',
      '--all-documents',
      'reference',
-@@ -71,10 +77,7 @@ foreach type : ['inventory', 'html', 'pdf']
-       short_ref = ref
+@@ -72,9 +82,6 @@ foreach type : ['inventory', 'html', 'pdf']
      endif
      deps = []
--    deps += doc_bootstrap
+     deps += doc_bootstrap
 -    if short_ref == 'repl'
 -      deps += doc_src_repl
 -    endif
-+    deps += doc_bootstrap
      if type == 'html' or type == 'pdf'
        deps += reference_inventory
      endif
-@@ -93,8 +96,8 @@ foreach type : ['inventory', 'html', 'pdf']
+@@ -93,8 +100,8 @@ foreach type : ['inventory', 'html', 'pdf']
        'doc-' + type + '-reference-' + short_ref,
        output: [type + short_ref],
        command: [
@@ -95,7 +113,7 @@ index 1f33822cf5f..5ba1ab0397b 100644
          '--no-prune-empty-dirs',
          '--no-pdf-links',
          ref,
-@@ -120,9 +123,9 @@ foreach type : ['inventory', 'html', 'pdf']
+@@ -120,9 +127,9 @@ foreach type : ['inventory', 'html', 'pdf']
  endforeach
  
  other_documents = run_command(
@@ -107,7 +125,18 @@ index 1f33822cf5f..5ba1ab0397b 100644
      '--no-prune-empty-dirs',
      '--all-documents',
      'all',
-@@ -140,8 +143,8 @@ foreach type : ['html', 'pdf']
+@@ -139,8 +146,8 @@ foreach doc : other_documents.splitlines()
+       'doc-inventory-other-' + short_doc,
+       output: ['inventory' + short_doc],
+       command: [
+-        py,
+-        src / 'build-docs.py',
++        'sage',
++        '--docbuild',
+         '--no-prune-empty-dirs',
+         '--no-pdf-links',
+         doc,
+@@ -164,8 +171,8 @@ foreach type : ['html', 'pdf']
        'doc-' + type + '-other-' + short_doc,
        output: [type + short_doc],
        command: [
@@ -119,7 +148,7 @@ index 1f33822cf5f..5ba1ab0397b 100644
          '--no-pdf-links',
          doc,
 diff --git a/src/meson.build b/src/meson.build
-index 039cbbd1294..dfb82d980fb 100644
+index 7a3c66a287b..8e88ea747e0 100644
 --- a/src/meson.build
 +++ b/src/meson.build
 @@ -309,4 +309,3 @@ src = meson.current_source_dir()

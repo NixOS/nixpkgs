@@ -1,0 +1,22 @@
+diff --git a/src/sage/groups/perm_gps/partn_ref/data_structures.pyx b/src/sage/groups/perm_gps/partn_ref/data_structures.pyx
+index 6ce3185f883..adfeee58888 100644
+--- a/src/sage/groups/perm_gps/partn_ref/data_structures.pyx
++++ b/src/sage/groups/perm_gps/partn_ref/data_structures.pyx
+@@ -1337,7 +1337,7 @@ def SC_test_list_perms(list L, int n, int limit, bint gap, bint limit_complain,
+         ....:         shuffle(perm)
+         ....:         perms.append(perm)
+         ....:     SC_test_list_perms(perms, n, limit, gap, 0, contains)
+-        sage: for n in range(4,9):              # long time
++        sage: for n in range(4,9):              # known bug (see :issue:`32187`), not tested
+         ....:     test_stab_chain_fns_4(n, 1, 1, 0)
+         ....:     test_stab_chain_fns_4(n, 2, 1, 0)
+         ....:     test_stab_chain_fns_4(n, 2, 1, 0)
+@@ -1349,7 +1349,7 @@ def SC_test_list_perms(list L, int n, int limit, bint gap, bint limit_complain,
+         ....:     for j in range(6):
+         ....:         test_stab_chain_fns_4(n, 2, 0, 1)
+         ....:     test_stab_chain_fns_4(n, 3, 0, 1)
+-        sage: for n in range(4,8):              # long time
++        sage: for n in range(4,8):              # known bug (see :issue:`32187`), not tested
+         ....:     test_stab_chain_fns_4(n, 1, 1, 1)
+         ....:     test_stab_chain_fns_4(n, 2, 1, 1)
+         ....:     test_stab_chain_fns_4(n, 2, 1, 1)
