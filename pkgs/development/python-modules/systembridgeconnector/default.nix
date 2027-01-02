@@ -16,7 +16,7 @@
 
 buildPythonPackage rec {
   pname = "systembridgeconnector";
-  version = "5.33.0";
+  version = "5.34.1";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -25,7 +25,7 @@ buildPythonPackage rec {
     owner = "timmo001";
     repo = "system-bridge";
     tag = version;
-    hash = "sha256-oUHL2XjHVxy2RSnl0jN3OgzNFokVKfmUGHZh0vrbZUM=";
+    hash = "sha256-YxsHl+J4i3lzF9bicaxoKQWv0E1AIfrzpLRFc7LulKM=";
   };
 
   sourceRoot = "${src.name}/connector/python";
