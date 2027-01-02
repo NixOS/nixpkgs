@@ -109,7 +109,7 @@ composerInstallInstallHook() {
     -exec ln -sf @caBundle@ {} \;
 
   # Create symlinks for the binaries.
-  mapfile -t BINS < <(jq -r -c 'try (.bin[] | select(test("\\.bat$"; "i")? | not) )' composer.json)
+  mapfile -t BINS < <(jq -r -c 'try ([.bin // empty] | flatten[] | select(test("\\.bat$"; "i")? | not) )' composer.json)
   for bin in "${BINS[@]}"; do
     echo -e "\e[32mInstalling binary: ${bin}\e[0m"
     mkdir -p "$out/bin"
