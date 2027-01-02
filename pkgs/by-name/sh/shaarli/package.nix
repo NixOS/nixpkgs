@@ -7,11 +7,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "shaarli";
-  version = "0.16.7";
+  version = "0.17.0";
 
   src = fetchurl {
     url = "https://github.com/shaarli/Shaarli/releases/download/v${finalAttrs.version}/shaarli-v${finalAttrs.version}-full.zip";
-    sha256 = "sha256-ADnP/wcyDMUh9lsXeffNZCku27LyKjdCwdrJ8+K1zI4=";
+    sha256 = "sha256-tN/JlsOSDdmyg4OFL1p1rudXEoQHT5uf0+F0ZvSzpb8=";
   };
 
   outputs = [
