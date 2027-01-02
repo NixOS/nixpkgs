@@ -32,6 +32,17 @@ in
           enable = true;
           package = pkgs.angie;
 
+          # The module default skips, plus stale_dns_cache: gixy flags the
+          # hostname in `upstreams."backend-http"` as resolved at start-up
+          # only, and in this test it is resolved statically from extraHosts.
+          checkConfig.skips = [
+            "default_server_flag"
+            "try_files_is_evil_too"
+            "proxy_buffering_off"
+            "ssl_ecdh_curve"
+            "stale_dns_cache"
+          ];
+
           upstreams = {
             "backend-http" = {
               servers = {
