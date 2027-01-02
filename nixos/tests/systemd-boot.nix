@@ -14,11 +14,13 @@ let
       def check_generation(generation: int, tries_left=0, tries_failed=0, specialisation=None) -> list[str]:
           if specialisation:
               title = f"NixOS ({specialisation})"
+              version = f"{generation}~{specialisation}"
           else:
               title = "NixOS"
+              version = f"{generation}"
 
           conf_files = machine.succeed(
-              f"grep --line-regexp --fixed-strings --files-with-matches 'version {generation}' /boot/loader/entries/nixos-*.conf | xargs grep --fixed-strings --files-with-matches 'title {title} (Generation {generation} NixOS'"
+              f"grep --line-regexp --fixed-strings --files-with-matches 'version {version}' /boot/loader/entries/nixos-*.conf | xargs grep --fixed-strings --files-with-matches 'title {title} (Generation {generation} NixOS'"
           ).split("\n")
 
           suffix = ""
@@ -400,6 +402,8 @@ in
         { pkgs, lib, ... }:
         {
           imports = [ common ];
+          specialisation.alpha.configuration = { };
+          specialisation.beta.configuration = { };
           specialisation.something.configuration = {
             boot.loader.systemd-boot.sortKey = "something";
 
@@ -432,6 +436,15 @@ in
           machine.succeed(
               f"grep --fixed-strings --line-regexp 'sort-key something' {" ".join(conf_files)}"
           )
+
+          check_generation(1)
+          check_generation(1, specialisation="alpha")
+          check_generation(1, specialisation="beta")
+
+          import json
+          entries = json.loads(machine.succeed("bootctl --no-pager list --json=short"))
+          versions = [e.get("version") for e in entries if e.get("sortKey") == "nixos"]
+          assert versions == ["1", "1~beta", "1~alpha"], f"Unexpected nixos entry order: {versions}"
 
           ${lib.optionalString pkgs.stdenv.hostPlatform.isAarch64
             #python
