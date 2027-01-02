@@ -9,14 +9,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "janome";
-  version = "0.6.0";
+  version = "0.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mocobeta";
     repo = "janome";
     tag = finalAttrs.version;
-    hash = "sha256-DNYflFhlHEJy14xH4vKka0PUBJMyZ5nOJx8FOHb9G2c=";
+    hash = "sha256-c7+7OjNcMfhYjn9WAPPDKVL2BH/xV6EL2yXVWc/Sn5Q=";
   };
 
   build-system = [ hatchling ];
