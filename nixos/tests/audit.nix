@@ -20,11 +20,12 @@
         };
         security.auditd = {
           enable = true;
-          plugins.af_unix.active = true;
           plugins.syslog.active = true;
           # plugins.remote.active = true; # needs configuring a remote server for logging
           # plugins.filter.active = true; # needs configuring allowlist/denylist
         };
+
+        specialisation.enable-audit-socket.configuration.security.auditd.plugins.af_unix.active = true;
 
         environment.systemPackages = [ pkgs.hello ];
       };
@@ -39,8 +40,12 @@
       t.assertIn("enabled 1", audit_status)
       t.assertIn("backlog_limit 512", audit_status)
 
-    with subtest("unix socket plugin activated"):
-      machine.succeed("stat /run/audit/audispd_events")
+    with subtest("Plugin changes reload auditd without restarting it"):
+      main_pid = machine.succeed("systemctl show -p MainPID --value auditd.service")
+      machine.succeed("test ! -S /run/audit/audispd_events")
+      machine.succeed("/run/booted-system/specialisation/enable-audit-socket/bin/switch-to-configuration test")
+      machine.wait_until_succeeds("test -S /run/audit/audispd_events")
+      t.assertEqual(machine.succeed("systemctl show -p MainPID --value auditd.service"), main_pid)
 
     with subtest("Custom rule produces audit traces"):
       machine.succeed("hello")
