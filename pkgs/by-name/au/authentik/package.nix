@@ -13,13 +13,10 @@
   nodejs_24,
   python314,
   makeWrapper,
-  openapi-generator-cli,
   perl,
   rustPlatform,
   go,
   typescript_7,
-  makeSetupHook,
-  writeShellScript,
 }:
 
 let
@@ -52,74 +49,6 @@ let
       jvanbruegge
       risson
     ];
-  };
-
-  client-go = stdenvNoCC.mkDerivation {
-    pname = "authentik-client-go";
-    inherit version src meta;
-
-    sourceRoot = "${src.name}/packages/client-go";
-
-    nativeBuildInputs = [
-      openapi-generator-cli
-      go
-    ];
-
-    buildPhase = ''
-      runHook preBuild
-
-      openapi-generator-cli generate \
-        -i ${src}/schema.yml -o $out \
-        -g go \
-        -c ./config.yaml
-
-      gofmt -w $out
-
-      runHook postBuild
-    '';
-
-    installPhase = ''
-      runHook preInstall
-
-      cd $out
-      rm -rf test
-      rm -f go.mod go.sum
-      rm -f .travis.yml git_push.sh
-
-      runHook postInstall
-    '';
-  };
-
-  client-ts = stdenvNoCC.mkDerivation {
-    pname = "authentik-client-ts";
-    inherit version src meta;
-
-    postPatch = ''
-      substituteInPlace ./packages/client-ts/config.yaml \
-        --replace-fail '/local' "$(pwd)/packages/client-ts"
-    '';
-
-    nativeBuildInputs = [
-      nodejs
-      openapi-generator-cli
-      typescript_7
-    ];
-
-    buildPhase = ''
-      runHook preBuild
-
-      openapi-generator-cli generate \
-        -i ./schema.yml -o $out \
-        -g typescript-fetch \
-        -c ./packages/client-ts/config.yaml \
-        --additional-properties=npmVersion=${version} \
-        --git-repo-id authentik --git-user-id goauthentik
-
-      cd $out
-      npm run build
-
-      runHook postBuild
-    '';
   };
 
   website-deps = buildNpmPackage {
@@ -227,6 +156,7 @@ let
 
     nativeBuildInputs = [
       nodejs
+      typescript_7
     ];
 
     postPatch = ''
@@ -243,9 +173,8 @@ let
       find -type d -name node_modules -prune -print -exec cp -rT {} $buildRoot/{} \;
       popd
 
-      chmod -R +w node_modules/@goauthentik
-      rm -R node_modules/@goauthentik/api
-      ln -sn ${client-ts} node_modules/@goauthentik/api
+      chmod +w ../packages/client-ts
+      npm --prefix ../packages/client-ts run build
 
       pushd node_modules/.bin
       patchShebangs $(readlink rollup)
@@ -513,32 +442,6 @@ let
     doCheck = false;
   };
 
-  # Provide a setup-hook to configure the Go source tree with up-to-date API bindings.
-  # This is done to avoid the `vendorHash` depending on anything in the `client-go` build (e.g.
-  # openapi-generator-cli version updates changing the produced content) and invalidating the hash.
-  apiGoVendorHook =
-    makeSetupHook
-      {
-        name = "authentik-api-go-vendor-hook";
-      }
-      (
-        writeShellScript "authentik-api-go-vendor-hook" ''
-          authentikApiGoVendorHook() {
-            chmod -R +w packages/client-go
-            rm -rf packages/client-go
-            cp -r ${client-go} packages/client-go
-            chmod -R +w packages/client-go
-
-            echo "Finished authentikApiGoVendorHook"
-          }
-
-          # don't run for FOD, e.g. the `goModules` build
-          if [ -z ''${outputHash-} ]; then
-            postConfigureHooks+=(authentikApiGoVendorHook)
-          fi
-        ''
-      );
-
   proxy = buildGoModule {
     pname = "authentik-proxy";
     inherit version src meta;
@@ -551,8 +454,6 @@ let
       substituteInPlace internal/web/static.go \
         --replace-fail './web' "${authentik-django}/web"
     '';
-
-    nativeBuildInputs = [ apiGoVendorHook ];
 
     env.CGO_ENABLED = 0;
 
@@ -601,10 +502,9 @@ stdenvNoCC.mkDerivation {
   '';
 
   passthru = {
-    inherit proxy worker apiGoVendorHook;
+    inherit proxy worker;
     outposts = callPackages ./outposts.nix {
       inherit (proxy) vendorHash;
-      inherit apiGoVendorHook;
     };
   };
 
