@@ -7,7 +7,7 @@
 
 stdenv.mkDerivation {
   pname = "crimson-pro";
-  version = "0-unstable-2022-08-30";
+  version = "0-unstable-2026-10-08";
 
   outputs = [
     "out"
@@ -17,12 +17,13 @@ stdenv.mkDerivation {
   src = fetchFromGitHub {
     owner = "Fonthausen";
     repo = "CrimsonPro";
-    rev = "24e8f7bf59ec45d77c67879ad80d97e5f94c787b";
-    hash = "sha256-3zFB1AMcC7eNEVA2Mx1OE8rLN9zPzexZ3FtER9wH5ss=";
+    rev = "475ca6a0469ba2bd9c2a3bbf038957099392c04d";
+    hash = "sha256-sO5YQaaPqwpaNhuTQyWpH1rBpjHgvqMNkgv5mkGPImA=";
   };
 
   postPatch = ''
     rm Makefile
+    rm -fr old
   '';
 
   nativeBuildInputs = [ installFonts ];
