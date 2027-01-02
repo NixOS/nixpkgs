@@ -44,7 +44,7 @@ in
 
 stdenv.mkDerivation rec {
   pname = "bitfocus-companion";
-  version = "5.1.4";
+  version = "5.1.5";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
     owner = "bitfocus";
     repo = "companion";
     tag = "v${version}";
-    hash = "sha256-MOlSAO5A38UXSr9ZIUEBPhaZOBCGgs1PlAvi5S95eSs=";
+    hash = "sha256-4igr5IcOYx74iO59ylZHrvr0bs/KFTbZX2gT+e4cDPQ=";
   };
 
   passthru.updateScript = ./update.sh;
@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
 
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit src missingHashes;
-    hash = "sha256-XqplNcR/if+lsAJai9AGTMfcrvxH5AAAsAwbQP/Hqa8=";
+    hash = "sha256-3aj69kSZNyeV/tK7mrZioFNbWdsyQkyt2KmhBGbYTLc=";
   };
 
   env = {
