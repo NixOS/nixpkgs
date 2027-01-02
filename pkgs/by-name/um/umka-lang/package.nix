@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "umka-lang";
-  version = "1.5.7";
+  version = "2.0";
 
   src = fetchFromGitHub {
     owner = "vtereshkov";
     repo = "umka-lang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ahM38oz1a1HhyNblolXYvg0adAkk5ttBwuA/De4NCPY=";
+    hash = "sha256-jiXx5TR3MO6lStVEv3ReIaLSZhxLQQ+pxUDlovv/qxc=";
   };
 
   postPatch = ''
