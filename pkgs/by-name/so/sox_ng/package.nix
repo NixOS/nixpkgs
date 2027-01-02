@@ -49,13 +49,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sox";
-  version = "14.9.0.1";
+  version = "14.9.0.2";
 
   src = fetchFromCodeberg {
     owner = "sox_ng";
     repo = "sox_ng";
     tag = "sox_ng-${finalAttrs.version}";
-    hash = "sha256-E7OkpCMz8O8tTwXYhWG978qpeyPcr9oom/MZqGZDbFM=";
+    hash = "sha256-CtGjP+pu5+XtfwI6RO5Aq24zTy2z1poW+BMcrz5Mjbo=";
   };
 
   strictDeps = true;
