@@ -8,22 +8,22 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "psitransfer";
-  version = "2.4.6";
+  version = "2.4.8";
 
   src = fetchFromGitHub {
     owner = "psi-4ward";
     repo = "psitransfer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ezrDzMWKIP7SXHgSifwtGNjvaHAX6Yfk95vYjleT8+w=";
+    hash = "sha256-UR0vOYSjf9IwpfCysi7DtIF3eNyhQ7y4eJk1TVdPS4M=";
   };
 
-  npmDepsHash = "sha256-kxco70h2Gy3ldjUY93d6i7XpmJXulgjfmbt2lYhmvSo=";
+  npmDepsHash = "sha256-WXlJEzklgnOE4J5SXRJaTzDw2kBcswUM3CXqBZmlXUU=";
 
   app = buildNpmPackage {
     pname = "psitransfer-app";
     inherit (finalAttrs) version src;
 
-    npmDepsHash = "sha256-vbb7GGWiYt5ZqqFuEpJTO55oNJ+G5Lu0mXJQM1l7c/E=";
+    npmDepsHash = "sha256-PPP+Zdgshe5uRJQ2OaIzluOfhgoMV1P+uPrTSmU+cic=";
 
     postPatch = ''
       # https://github.com/psi-4ward/psitransfer/pull/284
