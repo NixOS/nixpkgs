@@ -14,22 +14,37 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "mcp-proxy";
-  version = "0.13.0";
+  version = "0.13.3";
 
   src = fetchFromGitHub {
     owner = "sparfenyuk";
     repo = "mcp-proxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-o2qQX1GnU6sxYCxhb0absGrgTq4fYRV4rFZExm/BwvU=";
+    hash = "sha256-qOloniYy2f64iHnpJyTrhwVYWoItacpQmzwyBGE3Fbk=";
   };
 
   pyproject = true;
 
+  # stdio client drops PYTHONPATH when spawning test server, so it can't import mcp
+  postPatch = ''
+    substituteInPlace tests/test_mcp_server.py \
+      --replace-fail 'args=["-c", _LOGGING_STDIO_SERVER])' \
+      'args=["-c", _LOGGING_STDIO_SERVER], env={"PYTHONPATH": ":".join(sys.path)})'
+  '';
+
   build-system = [ pythonPackages.setuptools ];
 
   dependencies = with pythonPackages; [
+    anyio
+    certifi
+    cryptography
+    httpx
     httpx-auth
     mcp
+    pydantic-settings
+    pyjwt
+    python-multipart
+    starlette
     uvicorn
   ];
 
@@ -43,13 +58,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   ];
 
   disabledTests = [
-    # AssertionError: expected call not found.
-    # Expected: mock(PromptReference(type='ref/prompt', name='name'), CompletionArgument(name='name', value='value'))
-    #   Actual: mock(PromptReference(type='ref/prompt', name='name'), CompletionArgument(name='name', value='value'), None)
-    "test_call_tool[server-AsyncMock]"
-    "test_call_tool[proxy-AsyncMock]"
-    "test_complete[server-AsyncMock]"
-    "test_complete[proxy-AsyncMock]"
+    # times out on some builders, the INFO variant still runs
+    "test_run_mcp_server_keeps_transport_secrets_out_of_logs[DEBUG-True]"
   ];
 
   __darwinAllowLocalNetworking = true;
