@@ -9,6 +9,18 @@
   ...
 }:
 let
+  rawBootKernel = cfg: cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile;
+
+  bootKernel =
+    cfg:
+    let
+      dtAuto = cfg.hardware.deviceTree;
+    in
+    if dtAuto.enable && dtAuto.autoSelect.enable && dtAuto.name == null then
+      cfg.system.build.deviceTreeAutoKernel + "/" + cfg.system.boot.loader.kernelFile
+    else
+      rawBootKernel cfg;
+
   # Builds a single menu entry
   menuBuilderGrub2 =
     {
@@ -45,7 +57,7 @@ let
           (lib.optionalString (cfg.isoImage.configurationName != null) (" " + cfg.isoImage.configurationName))
         ];
         params = "init=${cfg.system.build.toplevel}/init ${toString cfg.boot.kernelParams} ${toString params}";
-        image = "/boot/${cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile}";
+        image = "/boot/${bootKernel cfg}";
         initrd = "/boot/${cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile}";
         class = "installer";
       };
@@ -913,16 +925,22 @@ in
       let
         cfgFiles =
           cfg:
-          lib.optionals cfg.isoImage.showConfiguration [
-            {
-              source = cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile;
-              target = "/boot/" + cfg.boot.kernelPackages.kernel + "/" + cfg.system.boot.loader.kernelFile;
+          lib.optionals cfg.isoImage.showConfiguration (
+            [
+              {
+                source = bootKernel cfg;
+                target = "/boot/" + bootKernel cfg;
+              }
+              {
+                source = cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
+                target = "/boot/" + cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
+              }
+            ]
+            ++ lib.optional (cfg.isoImage.makeBiosBootable && bootKernel cfg != rawBootKernel cfg) {
+              source = rawBootKernel cfg;
+              target = "/boot/" + rawBootKernel cfg;
             }
-            {
-              source = cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
-              target = "/boot/" + cfg.system.build.initialRamdisk + "/" + cfg.system.boot.loader.initrdFile;
-            }
-          ]
+          )
           ++ lib.concatLists (
             lib.mapAttrsToList (_: { configuration, ... }: cfgFiles configuration) cfg.specialisation
           );

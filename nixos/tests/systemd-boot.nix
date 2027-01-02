@@ -437,7 +437,7 @@ in
             #python
             ''
               machine.succeed(
-                  fr"grep 'devicetree /EFI/nixos/[a-z0-9]\{32\}.*dummy' {" ".join(conf_files)}"
+                  fr"grep 'devicetree /EFI/nixos/[a-z0-9]\{{32\}}.*dummy' {" ".join(conf_files)}"
               )
             ''
           }

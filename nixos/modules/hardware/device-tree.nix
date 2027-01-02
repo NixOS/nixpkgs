@@ -81,6 +81,20 @@ let
 
   filteredDTBs = filterDTBs cfg.dtbSource;
 
+  autoEnabled = cfg.enable && cfg.autoSelect.enable && cfg.name == null;
+
+  selectedDTBPaths =
+    if cfg.autoSelect.dtbs != null then
+      pkgs.writeText "device-tree-auto-paths" (lib.concatMapStrings (dtb: "${dtb}\n") cfg.autoSelect.dtbs)
+    else if cfg.enable && cfg.package != null && cfg.autoSelect.hwidDatabase != null then
+      pkgs.runCommand "device-tree-auto-paths" { } ''
+        ${pkgs.buildPackages.stubble}/share/stubble/finddtbs.py ${cfg.package} ${cfg.autoSelect.hwidDatabase} \
+          | LC_ALL=C sort -u > $out
+        test -s $out
+      ''
+    else
+      pkgs.emptyFile;
+
   # Fill in `dtboFile` for each overlay if not set already.
   # Existence of one of these is guarded by assertion below
   withDTBOs =
@@ -186,6 +200,55 @@ in
         '';
       };
 
+      autoSelect = {
+        enable = lib.mkEnableOption ''
+          automatic device tree selection during UEFI boot.
+
+          This embeds candidate DTBs and hardware IDs in an EFI kernel image.
+          The EFI stub selects a candidate using the firmware device tree's
+          compatible string or SMBIOS hardware IDs before starting the kernel.
+          An explicit {option}`hardware.deviceTree.name` takes precedence over
+          automatic selection. If no candidate matches, the firmware-provided
+          hardware description remains in use.
+
+          Each additional candidate increases the size of the full
+          `system.build.uki` and the compatibility
+          `system.build.deviceTreeAutoKernel`. The latter is used by GRUB and
+          `systemd-boot` Type #1 entries and retains their external initrd and
+          kernel command line. Sign the final image within Nix so the DTBs and
+          mapping data are covered by its signature and TPM measurements.
+        '';
+
+        hwidDatabase = lib.mkOption {
+          type = lib.types.nullOr lib.types.path;
+          default = "${pkgs.buildPackages.stubble}/share/stubble/hwids";
+          defaultText = lib.literalExpression ''"''${pkgs.buildPackages.stubble}/share/stubble/hwids"'';
+          example = lib.literalExpression "./hwids";
+          description = ''
+            Directory containing ukify-compatible hardware ID JSON files.
+            Set to `null` to disable SMBIOS hardware ID matching and use only
+            firmware device tree compatible matching. Automatic DTB discovery
+            requires a database.
+          '';
+        };
+
+        dtbs = lib.mkOption {
+          type = lib.types.nullOr (lib.types.listOf lib.types.path);
+          default = null;
+          example = lib.literalExpression ''
+            [
+              "''${config.boot.kernelPackages.kernel}/dtbs/qcom/x1e78100-lenovo-thinkpad-t14s.dtb"
+            ]
+          '';
+          description = ''
+            Explicit DTB candidates to embed for automatic selection. When
+            `null`, candidates are discovered from
+            {option}`hardware.deviceTree.package` using `hwidDatabase`.
+            Explicit candidates preserve their order and bypass discovery.
+          '';
+        };
+      };
+
       filter = lib.mkOption {
         type = lib.types.nullOr lib.types.str;
         default = null;
@@ -229,25 +292,54 @@ in
     };
   };
 
-  config = lib.mkIf (cfg.enable) {
+  config = lib.mkMerge [
+    (lib.mkIf cfg.enable {
+      assertions =
+        let
+          invalidOverlay = o: (o.dtsFile == null) && (o.dtsText == null) && (o.dtboFile == null);
+        in
+        lib.singleton {
+          assertion = lib.all (o: !invalidOverlay o) cfg.overlays;
+          message = ''
+            deviceTree overlay needs one of dtsFile, dtsText or dtboFile set.
+            Offending overlay(s):
+            ${toString (map (o: o.name) (builtins.filter invalidOverlay cfg.overlays))}
+          '';
+        };
 
-    assertions =
-      let
-        invalidOverlay = o: (o.dtsFile == null) && (o.dtsText == null) && (o.dtboFile == null);
-      in
-      lib.singleton {
-        assertion = lib.all (o: !invalidOverlay o) cfg.overlays;
-        message = ''
-          deviceTree overlay needs one of dtsFile, dtsText or dtboFile set.
-          Offending overlay(s):
-          ${toString (map (o: o.name) (builtins.filter invalidOverlay cfg.overlays))}
-        '';
+      hardware.deviceTree.package =
+        if (cfg.overlays != [ ]) then
+          pkgs.deviceTree.applyOverlays filteredDTBs (withDTBOs cfg.overlays)
+        else
+          filteredDTBs;
+    })
+
+    (lib.mkIf (cfg.autoSelect.enable && cfg.name == null) {
+      assertions = [
+        {
+          assertion = cfg.enable && cfg.package != null;
+          message = "hardware.deviceTree.autoSelect requires hardware.deviceTree.enable and a DTB package";
+        }
+        {
+          assertion = cfg.autoSelect.hwidDatabase != null || cfg.autoSelect.dtbs != null;
+          message = "hardware.deviceTree.autoSelect requires hwidDatabase for DTB discovery or an explicit dtbs list";
+        }
+        {
+          assertion = cfg.autoSelect.dtbs == null || cfg.autoSelect.dtbs != [ ];
+          message = "hardware.deviceTree.autoSelect.dtbs must contain at least one candidate when set";
+        }
+        {
+          assertion = (config.boot.kernelPackages.kernel.features or { efiBootStub = true; }) ? efiBootStub;
+          message = "hardware.deviceTree.autoSelect requires a kernel with EFI boot stub support";
+        }
+      ];
+    })
+
+    (lib.mkIf autoEnabled {
+      system.build.deviceTreeAuto = {
+        inherit selectedDTBPaths;
+        inherit (cfg.autoSelect) hwidDatabase;
       };
-
-    hardware.deviceTree.package =
-      if (cfg.overlays != [ ]) then
-        pkgs.deviceTree.applyOverlays filteredDTBs (withDTBOs cfg.overlays)
-      else
-        filteredDTBs;
-  };
+    })
+  ];
 }

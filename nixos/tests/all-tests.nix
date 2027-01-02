@@ -554,6 +554,7 @@ in
   deluge = runTest ./deluge.nix;
   dendrite = runTest ./matrix/dendrite.nix;
   dependency-track = runTest ./dependency-track.nix;
+  device-tree-auto = import ./device-tree-auto.nix { inherit runTestOn lib; };
   devpi-server = runTest ./devpi-server.nix;
   dex-oidc = runTest ./dex-oidc.nix;
   dictd = runTest ./dictd.nix;
