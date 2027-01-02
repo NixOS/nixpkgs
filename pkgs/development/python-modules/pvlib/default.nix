@@ -20,12 +20,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pvlib";
-  version = "0.15.2";
+  version = "0.16.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-zt7GX2U2oh6mQ1HmUYluhJrJXLVCO1wZYmKVi0DPrBU=";
+    hash = "sha256-LV0UOTXp72H9PV3Jp+SZB5g9/cmXvRGyxldCVqYM4yw=";
   };
 
   build-system = [
