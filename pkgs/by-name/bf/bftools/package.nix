@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bftools";
-  version = "7.3.0";
+  version = "8.5.0";
 
   src = fetchzip {
     url = "http://downloads.openmicroscopy.org/bio-formats/${finalAttrs.version}/artifacts/bftools.zip";
-    hash = "sha256-EQ7P07d53e6Q/9Wt2Pa1h0TfuYblOZeByGW30oE3i6M=";
+    hash = "sha256-5nFAUp9DYauYLHmVVcJ11b1wK6NumA2G4qjVMxDJSw0=";
   };
 
   installPhase = ''
@@ -44,6 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2;
     platforms = lib.platforms.all;
     homepage = "https://www.openmicroscopy.org/bio-formats/";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ technics3 ];
   };
 })
