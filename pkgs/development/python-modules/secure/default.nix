@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "secure";
-  version = "1.0.1";
+  version = "2.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "typeerror";
     repo = "secure";
     tag = "v${version}";
-    hash = "sha256-lyosOejztFEINGKO0wAYv3PWBL7vpmAq+eQunwP9h5I=";
+    hash = "sha256-s5XU0r8xmv6IkltusCjJuEB3YTgy1RpdEPQHtA+gAR4=";
   };
 
   build-system = [ setuptools ];
