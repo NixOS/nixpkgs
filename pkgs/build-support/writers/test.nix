@@ -52,6 +52,8 @@ let
     writeRscript
     writeRscriptBin
     writeRuby
+    writeGo
+    writeGoBin
     writeRust
     writeRustBin
     writeText
@@ -129,6 +131,18 @@ recurseIntoAttrs {
     guile = expectSuccessBin (
       writeGuileBin "test-writers-guile-bin" { } ''
         (display "success\n")
+      ''
+    );
+
+    go = expectSuccessBin (
+      writeGoBin "test-writers-go-bin" { } ''
+        package main
+
+        import "fmt"
+
+        func main() {
+            fmt.Println("success")
+        }
       ''
     );
 
@@ -680,6 +694,31 @@ recurseIntoAttrs {
           local s = require("say")
           s:set("result", os.getenv("WRITER_RESULT"))
           print(s("result"))
+        ''
+    );
+
+    go = expectSuccess (
+      writeGo "test-writers-wrapping-go"
+        {
+          makeWrapperArgs = [
+            "--set"
+            "ThaigerSprint"
+            "Thailand"
+          ];
+        }
+        ''
+          package main
+
+          import (
+            "fmt"
+            "os"
+          )
+
+          func main() {
+            if os.Getenv("ThaigerSprint") == "Thailand" {
+              fmt.Println("success")
+            }
+          }
         ''
     );
 
