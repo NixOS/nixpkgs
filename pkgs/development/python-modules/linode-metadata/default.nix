@@ -11,12 +11,12 @@
 
 buildPythonPackage rec {
   pname = "linode-metadata";
-  version = "0.3.5";
+  version = "0.5.0";
 
   src = fetchPypi {
     pname = "linode_metadata";
     inherit version;
-    hash = "sha256-fYPhZ3FzzEyHAhJsfAzgnWeAF/0k/di4Ce+MNiu7gP4=";
+    hash = "sha256-pAyr3qLtwZPU0Nx+VrKmkvhTiedkdMALbQQRu7/OrCg=";
   };
 
   pyproject = true;
