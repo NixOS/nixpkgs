@@ -45,6 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
       hash = "sha256-aR5lW8t6ME2Os/NPXjFaUbNr3QuiUSQKsa2Zk292mrk=";
     })
     (fetchpatch {
+      name = "fix-cve-2026-58470-regression";
+      url = "https://gitlab.com/gnuwget/wget/-/commit/01ff771caac1958662ca8665eed2021ec386a7af.patch";
+      hash = "sha256-tu/C9WRC8jc0ytiJ1Z1kjgdCAZ6EN2I2A+E9MQnAKSY=";
+    })
+    (fetchpatch {
       name = "fix-cve-2026-58469";
       url = "https://gitlab.com/gnuwget/wget/-/commit/37a40fcb450153f69537c7cbc2a7a4fb0b6f7826.patch";
       hash = "sha256-lkHQufl8XFZ1Ig8EoRUw3JuCgDPQod9PKAIsTBWzvm4=";
