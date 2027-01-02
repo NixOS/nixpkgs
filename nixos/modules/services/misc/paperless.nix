@@ -740,6 +740,7 @@ in
             # Needs to serve web page
             PrivateNetwork = false;
           };
+          path = cfg.package.runtimeDeps;
           environment = env // {
             PYTHONPATH = lib.concatStringsSep ":" (
               lib.optional (env ? PYTHONPATH) env.PYTHONPATH

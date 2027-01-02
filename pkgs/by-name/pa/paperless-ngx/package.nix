@@ -34,7 +34,7 @@ let
     lib.composeManyExtensions [ defaultPythonPackageOverrides extraPythonPackageOverrides ] final prev
   );
 
-  path = lib.makeBinPath [
+  runtimeDeps = [
     ghostscript_headless
     (imagemagickBig.override { ghostscript = ghostscript_headless; })
     jbig2enc
@@ -44,6 +44,7 @@ let
     tesseract5
     poppler-utils
   ];
+  path = lib.makeBinPath runtimeDeps;
 
   # The paperless_ai want tiktoken's cl100k_base tokenizer. If not provided, they would try to download them and fail.
   # Seed tiktoken's on-disk cache instead so the tests can run and succeed offline; it keys cached files by sha1 of the download URL.
@@ -291,6 +292,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       meta = removeAttrs finalAttrs.meta [ "mainProgram" ];
     };
     inherit
+      runtimeDeps
       path
       tesseract5
       tiktokenCacheDir
