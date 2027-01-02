@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation {
   pname = "yap";
-  version = "8.0.2-unstable-2026-10-28";
+  version = "8.0.2-unstable-2026-12-20";
 
   src = fetchFromGitHub {
     owner = "vscosta";
     repo = "yap";
-    rev = "18cee3ed23055912414ec906d63971da919f8e28";
-    hash = "sha256-NSeQqtiGg0HCC48zjTa4ddsL2eLOXmdGRQ5FA/k7iL4=";
+    rev = "ad75b1a5044697b118cb418aba18f4ab70d549bc";
+    hash = "sha256-1A1m3z1IRz/8IDqWXexLjG75hHB6eEUJ6DbSrJkRCzo=";
   };
 
   nativeBuildInputs = [
