@@ -10,10 +10,13 @@
 
   nodes.machine = {
     imports = [
-      # sets up x11 with autologin
+      ./common/user-account.nix
       ./common/x11.nix
     ];
 
+    # Chromium's sandbox requires an unprivileged user.
+    test-support.displayManager.auto.user = "alice";
+    environment.variables.XAUTHORITY = "/home/alice/.Xauthority";
     environment.systemPackages = with pkgs; [ nyxt ];
 
     # not enough memory for the allocation
@@ -29,7 +32,7 @@
       machine.wait_for_x()
 
       with subtest("Wait until Nyxt has finished loading the Valgrind docs page"):
-        machine.execute("xterm -e 'nyxt file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html' >&2 &");
-        machine.wait_for_window("nyxt")
+        machine.execute("runuser -u alice -- xterm -e nyxt file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html >&2 &")
+        machine.wait_for_text("Valgrind Documentation")
     '';
 }
