@@ -1,0 +1,69 @@
+diff --git a/Makefile b/Makefile
+index 4b80079..9fee8ed 100644
+--- a/Makefile
++++ b/Makefile
+@@ -241,7 +241,7 @@ ext/DynaLoader/pm_to_blib: %/pm_to_blib: | %/Makefile
+ ext/DynaLoader/Makefile: config.h | dist/lib/pm_to_blib
+ 
+ $(static_modules): %/pm_to_blib: | %/Makefile $(nonxs_tgt)
+-	$(MAKE) -C $(dir $@) PERL_CORE=1 LIBPERL=$(LIBPERL) LINKTYPE=static static
++	$(MAKE) -C $(dir $@) PERL_CORE=1 LIBPERL=$(LIBPERL) LINKTYPE=static static pm_to_blib
+ 	@touch $@
+ 
+ $(dynamic_modules) $(disabled_dynamic): %/pm_to_blib: | %/Makefile
+@@ -261,9 +261,11 @@ dist/lib/Makefile: dist/lib/Makefile.PL cflags config.h $(CONFIGPM) | miniperl$X
+ 
+ preplibrary = miniperl$X lib/re.pm lib/lib.pm
+ 
++# ext/re needs LINKTYPE when choosing its compiler flags in Makefile.PL.
+ %/Makefile: %/Makefile.PL cflags config.h $(CONFIGPM) | $(XSUBPP) $(preplibrary)
+ 	$(eval top=$(shell echo $(dir $@) | sed -re 's![^/]+!..!g'))
+ 	cd $(dir $@) && $(top)miniperl_top -I$(top)lib Makefile.PL \
++	 $(if $(filter $*,$(fullpath_static_ext)),LINKTYPE=static) \
+ 	 INSTALLDIRS=perl INSTALLMAN1DIR=none INSTALLMAN3DIR=none \
+ 	 PERL_CORE=1 LIBPERL_A=$(LIBPERL) PERL="$(top)miniperl_top"
+ 
+diff --git a/Makefile.config.SH b/Makefile.config.SH
+index f0f0d17..e1de573 100755
+--- a/Makefile.config.SH
++++ b/Makefile.config.SH
+@@ -46,12 +46,6 @@ ifprefixed() {
+ 	fi
+ }
+ 
+-if [ "$usedl" = 'undef' ]; then
+-	dynaloader=''
+-else
+-	dynaloader="DynaLoader"
+-fi
+-
+ cflags="-DPERL_CORE $ccflags $optimize"
+ test "$useshrplib" = 'true' && cflags="$cflags $cccdlflags"
+ 
+@@ -122,7 +116,7 @@ cat >> Makefile.config <<END
+ package = $package
+ perlname = $perlname
+ version = $version
+-dynaloader = $dynaloader
++dynaloader = DynaLoader
+ useshrplib = $useshrplib
+ soname = $soname
+ patchset = $package-$version
+diff --git a/cnf/configure_misc.sh b/cnf/configure_misc.sh
+index ff10bce..afb620d 100644
+--- a/cnf/configure_misc.sh
++++ b/cnf/configure_misc.sh
+@@ -33,7 +33,12 @@ define usemmldlt 'define'
+ 
+ # Used by modules?
+ define dlext 'so'
+-define dlsrc 'dl_dlopen.xs'
++# Perl modules use DynaLoader::boot_DynaLoader to distinguish perl from miniperl.
++if [ "$usedl" = 'undef' ]; then
++	define dlsrc 'dl_none.xs'
++else
++	define dlsrc 'dl_dlopen.xs'
++fi
+ 
+ # Required by lib/Config.t, and configpm may use these.
+ # Empty values pass tests but essentially disable the code
