@@ -60,8 +60,8 @@
 let
   # Upstream reads these from git, which the release tarball does not ship.
   # They are purely informational: `llama-server --version`, `/props`, and the web UI.
-  buildNumber = "13368";
-  buildCommit = "7b923e6";
+  buildNumber = "13865";
+  buildCommit = "f1abd29";
 
   # ggml-vulkan builds shaderc from source, laid out like utils/git-sync-deps would.
   shadercSources = runCommand "llama-cpp-shaderc-sources" { } ''
@@ -115,7 +115,7 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "llama-cpp";
-  version = "1.2.0";
+  version = "1.3.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -129,7 +129,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     owner = "ggml-org";
     repo = "llama.cpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lXTHl74vx6vzPJnHvajH0CCKd9y0rUM7KJZzZm7UmmM=";
+    hash = "sha256-h7o+Qi2pXOkMe6YQvmqg9EGJySmdNjEYKx1j+r6+dcA=";
   };
 
   nativeBuildInputs = [
