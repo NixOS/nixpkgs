@@ -148,6 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
       instant messaging clients, remote login, and other applications based on
       the TCP protocol.
     '';
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "torproject" finalAttrs.version;
     license = with lib.licenses; [
       bsd3
       gpl3Only

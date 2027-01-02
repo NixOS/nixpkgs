@@ -349,6 +349,9 @@ stdenv.mkDerivation rec {
     homepage = "https://www.torproject.org/";
     donationPage = "https://donate.torproject.org/";
     changelog = "https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/maint-${lib.versions.majorMinor version}/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt";
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "torproject" version // {
+      product = "tor_browser";
+    };
     platforms = lib.attrNames sources;
     maintainers = with lib.maintainers; [
       c4patino
