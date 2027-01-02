@@ -34,7 +34,7 @@ rustPlatform.buildRustPackage (
 
         pnpm = pnpm_10;
         fetcherVersion = 3;
-        hash = "sha256-KDddB7WojUt9ECAqYoOjYBiPItRQZZ4u7utLD729AXk=";
+        hash = "sha256-4A/g8k/rSw1luT1Itz0GQCJOZzFZsX7wp38cfOSZ3hg=";
       };
 
       nativeBuildInputs = [
@@ -60,18 +60,18 @@ rustPlatform.buildRustPackage (
     __structuredAttrs = true;
 
     pname = "wealthfolio-server";
-    version = "3.13.1";
+    version = "3.14.1";
 
     src = fetchFromGitHub {
       owner = "wealthfolio";
       repo = "wealthfolio";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-GqtobbhoBJjvD4UNiY75QlkaLf3HNZzGQqtqsbacOuo=";
+      hash = "sha256-INPVJxQyPSxJOwSoksgbrv4NTLXHYwyFByaUIrNO39w=";
     };
 
     cargoRoot = ".";
     buildAndTestSubdir = "apps/server";
-    cargoHash = "sha256-7dX4ObWiFACy22+4N8kz6vgo/XyM3fyiV3trYLThv9E=";
+    cargoHash = "sha256-ZQQbYb4FfBBSaI5V+lT4IXZR53+OX2rucvw4/1p/5sM=";
 
     env = {
       OPENSSL_NO_VENDOR = 1;
