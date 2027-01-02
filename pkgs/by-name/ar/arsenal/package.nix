@@ -6,7 +6,7 @@
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
-  pname = "arsenal";
+  pname = "arsenal-cli";
   version = "1.2.7";
   pyproject = true;
 
