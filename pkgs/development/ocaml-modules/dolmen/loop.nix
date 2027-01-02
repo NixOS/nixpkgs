@@ -6,6 +6,7 @@
   dolmen_type,
   gen,
   pp_loc,
+  zarith,
   mdx,
 }:
 
@@ -29,6 +30,7 @@ buildDunePackage {
     dolmen_type
     gen
     pp_loc
+    zarith
   ];
 
   doCheck = true;

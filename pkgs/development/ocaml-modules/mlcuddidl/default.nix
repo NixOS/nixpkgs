@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  fetchFromGitHub,
   fetchFromGitLab,
   ocaml,
   findlib,
@@ -21,6 +22,10 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-2tyZ1O8XARsJwU/+R7nM18hIPMYPk5JgbqgIzM9Xzfg=";
   };
+
+  patches = lib.optionals (lib.versionAtLeast ocaml.version "5.0") [
+    ./ocaml5-support.patch
+  ];
 
   postPatch = ''
     substituteInPlace Makefile \
@@ -53,9 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://pop-art.inrialpes.fr/people/bjeannet/mlxxxidl-forge/mlcuddidl/index.html";
     license = with lib.licenses; [
       bsd3 # cudd
-      lgpl21Only # mlcuddidl
+      lgpl21Only # mlcuddidl (conflicting information, OPAM says LGPL 2.0 + linking exception)
     ];
     maintainers = with lib.maintainers; [ luc65r ];
-    broken = lib.versionAtLeast ocaml.version "5.0";
   };
 })

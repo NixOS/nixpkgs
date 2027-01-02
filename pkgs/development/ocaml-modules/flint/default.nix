@@ -1,23 +1,29 @@
 {
   lib,
   buildDunePackage,
-  fetchzip,
+  fetchFromGitHub,
 
   flint-c,
   zarith,
   ctypes,
   dune-configurator,
+  camlid,
+  dune-site,
 }:
 
 buildDunePackage (finalAttrs: {
   pname = "flint";
-  version = "0.4.2";
+  version = "0.5.0";
 
   __structuredAttrs = true;
 
-  src = fetchzip {
-    url = "https://github.com/bobot/ocaml-flint/releases/download/0.4.2/flint-0.4.2.tbz";
-    hash = "sha256-dZiznSROdHrQdqgxu8wXtBiQE0gCnHQjbQ+QDzCdygo=";
+  minimalOCamlVersion = "4.14";
+
+  src = fetchFromGitHub {
+    owner = "bobot";
+    repo = "ocaml-flint";
+    tag = finalAttrs.version;
+    hash = "sha256-YYVQop5AijTzG4Pf31FsUT/jvlzOhvjpLQOv7je6IB8=";
   };
 
   dontConfigure = true; # ./configure directory
@@ -27,7 +33,14 @@ buildDunePackage (finalAttrs: {
     zarith
     ctypes
     dune-configurator
+    camlid
   ];
+
+  checkInputs = [
+    dune-site
+  ];
+
+  doCheck = true;
 
   meta = {
     description = "OCaml stubs for Flint2, Arb, Antic, Calcium";

@@ -1,13 +1,9 @@
 {
   lib,
   fetchFromGitLab,
-  ocaml-ng,
+  ocamlPackages,
 }:
 
-let
-  ocamlPackages = ocaml-ng.ocamlPackages_4_14;
-
-in
 ocamlPackages.buildDunePackage (
   finalAttrs:
   let
@@ -18,7 +14,10 @@ ocamlPackages.buildDunePackage (
 
       propagatedBuildInputs = with ocamlPackages; [
         zarith
+        flint
       ];
+
+      doCheck = true;
 
       meta = finalAttrs.meta // {
         description = "A library of domains and propagators proved in Why3";
@@ -28,16 +27,18 @@ ocamlPackages.buildDunePackage (
   in
   {
     pname = "colibri2";
-    version = "0.6";
+    version = "0.7.1";
 
     __structuredAttrs = true;
+
+    minimalOCamlVersion = "4.14";
 
     src = fetchFromGitLab {
       owner = "pub";
       repo = "colibrics";
       domain = "git.frama-c.com";
       tag = finalAttrs.version;
-      hash = "sha256-xuPFXonA6O/G+14Y3eglBTAtauBPewyYX9OXfEIe/6g=";
+      hash = "sha256-VgpAxVhlTzl3r//sk3DN18Z3a/zTXTaomucCW4y/DZw=";
     };
 
     checkInputs = with ocamlPackages; [
@@ -45,9 +46,9 @@ ocamlPackages.buildDunePackage (
     ];
 
     propagatedBuildInputs = with ocamlPackages; [
-      colibrilib
       flint
       cmdliner
+      colibrilib
       containers
       dolmen
       dolmen_loop
@@ -71,6 +72,8 @@ ocamlPackages.buildDunePackage (
       zarith
       mlcuddidl
     ];
+
+    doCheck = true;
 
     meta = {
       description = "A CP solver for smtlib";
