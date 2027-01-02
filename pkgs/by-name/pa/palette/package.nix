@@ -2,6 +2,8 @@
   appstream,
   desktop-file-utils,
   fetchFromGitLab,
+  gettext,
+  gtk4,
   lib,
   libadwaita,
   meson,
@@ -25,9 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     appstream
     desktop-file-utils
+    gettext
+    gtk4 # gtk4-update-icon-cache
     meson
     ninja
     pkg-config
