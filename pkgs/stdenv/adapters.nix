@@ -124,7 +124,18 @@ rec {
                 configureFlags = (args.configureFlags or [ ]) ++ [
                   "--disable-shared" # brrr...
                 ];
-                cmakeFlags = (args.cmakeFlags or [ ]) ++ [ "-DCMAKE_SKIP_INSTALL_RPATH=On" ];
+                cmakeFlags =
+                  let
+                    # CMake resets CMAKE_FIND_LIBRARY_SUFFIXES during compiler detection.
+                    findStaticLibraries = builtins.toFile "find-static-libraries.cmake" ''
+                      set(CMAKE_FIND_LIBRARY_SUFFIXES "''${CMAKE_STATIC_LIBRARY_SUFFIX}")
+                    '';
+                  in
+                  lib.optional stdenv.hostPlatform.hasSharedLibraries (
+                    lib.cmakeFeature "CMAKE_PROJECT_INCLUDE" findStaticLibraries
+                  )
+                  ++ (args.cmakeFlags or [ ])
+                  ++ [ "-DCMAKE_SKIP_INSTALL_RPATH=On" ];
               }
             )
         );
