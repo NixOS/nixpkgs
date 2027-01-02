@@ -361,6 +361,7 @@
   ./programs/turbovnc.nix
   ./programs/udevil.nix
   ./programs/unifi-endpoint.nix
+  ./programs/unsynapsed.nix
   ./programs/upki.nix
   ./programs/usbtop.nix
   ./programs/vim.nix
