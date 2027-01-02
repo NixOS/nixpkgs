@@ -42,14 +42,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "diffusers";
-  version = "0.42.1";
+  version = "0.44.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "diffusers";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IVenXKmO+vOkYjkKnkHbm6LQ+4+ywqaCzzAAbdnmdyk=";
+    hash = "sha256-BxcK+C1oda2pILbz07gdaHKNJxSHX2YHZo3Ew2JUadk=";
   };
 
   build-system = [ setuptools ];
