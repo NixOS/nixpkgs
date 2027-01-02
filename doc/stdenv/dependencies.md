@@ -1,6 +1,6 @@
 # Specifying dependencies {#ssec-stdenv-dependencies}
 
-Build systems often require more dependencies than just what `stdenv` provides. This section describes attributes accepted by `stdenv.mkDerivation` that can be used to make these dependencies available to the build system.
+Build systems often require more dependencies than just what `stdenv` provides. `stdenv.mkDerivation` accepts attributes that make these dependencies available to the build system.
 
 ## Overview {#ssec-stdenv-dependencies-overview}
 
