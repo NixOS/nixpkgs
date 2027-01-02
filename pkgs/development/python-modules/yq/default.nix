@@ -11,16 +11,18 @@
   replaceVars,
   tomlkit,
   xmltodict,
+  hatchling,
+  hatch-vcs,
 }:
 
 buildPythonPackage rec {
   pname = "yq";
-  version = "3.4.3";
+  version = "4.4.5";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-ulhqGm8wz3BbL5IgZxLfIoHNMgKAIQ57e4Cty48lbjs=";
+    hash = "sha256-4XshqSfQSuM/YacoQ1G2mwpTm/tzuFKgSpB7ebzRXeI=";
   };
 
   patches = [
@@ -32,6 +34,8 @@ buildPythonPackage rec {
   build-system = [
     setuptools
     setuptools-scm
+    hatchling
+    hatch-vcs
   ];
 
   dependencies = [
@@ -44,6 +48,13 @@ buildPythonPackage rec {
   nativeCheckInputs = [ pytestCheckHook ];
 
   enabledTestPaths = [ "test/test.py" ];
+
+  disabledTests = [
+    # This failed test prevents building, upstream changed it after 4.4.5:
+    # https://github.com/kislyuk/yq/commit/899739ad93986fdf051e13190cd85afea59523c5.
+    # TODO: remove this omission at the next release update.
+    "test_yaml_merge_expansion_defense"
+  ];
 
   pythonImportsCheck = [ "yq" ];
 
