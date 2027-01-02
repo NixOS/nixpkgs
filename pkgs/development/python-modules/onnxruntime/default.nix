@@ -77,8 +77,8 @@ buildPythonPackage {
     ++ lib.optionals onnxruntime.passthru.ncclSupport [
       nccl # libnccl.so.XX
     ]
-    ++ lib.optionals stdenv.hostPlatform.isLinux [ openvino ]
-  );
+  )
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ openvino ];
 
   # dlopen'ed by libonnxruntime_providers_cuda.so since 1.31.0
   # (`runtimeDependencies` only applies to executables)
