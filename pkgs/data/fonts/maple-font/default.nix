@@ -19,7 +19,7 @@ let
     }:
     stdenv.mkDerivation rec {
       inherit pname;
-      version = "7.9";
+      version = "8.1";
       src = fetchurl {
         url = "https://github.com/subframe7536/Maple-font/releases/download/v${version}/${pname}.zip";
         inherit hash;
@@ -49,7 +49,7 @@ let
       };
     };
 
-  typeVariants = {
+  commonTypeVariants = {
     truetype = {
       suffix = "TTF";
       desc = "monospace TrueType";
@@ -61,7 +61,7 @@ let
     };
 
     variable = {
-      suffix = "Variable";
+      suffix = "VF";
       desc = "monospace variable";
     };
 
@@ -85,14 +85,41 @@ let
       desc = "Nerd Font unhinted";
     };
 
-    CN = {
-      suffix = "CN";
-      desc = "monospace CN";
+    NF-CN-unhinted = {
+      suffix = "NF-CN-unhinted";
+      desc = "Nerd Font CN unhinted";
     };
 
-    CN-unhinted = {
-      suffix = "CN-unhinted";
-      desc = "monospace CN unhinted";
+    NF-TC-unhinted = {
+      suffix = "NF-TC-unhinted";
+      desc = "Nerd Font TC unhinted";
+    };
+
+    NF-JP-unhinted = {
+      suffix = "NF-JP-unhinted";
+      desc = "Nerd Font JP unhinted";
+    };
+
+    NF-KR-unhinted = {
+      suffix = "NF-KR-unhinted";
+      desc = "Nerd Font KR unhinted";
+    };
+  };
+
+  extraTypeVariants = {
+    NF-VF = {
+      suffix = "NF-VF";
+      desc = "Nerd Font variable";
+    };
+
+    NFMono-unhinted = {
+      suffix = "NFMono-unhinted";
+      desc = "Nerd Font Mono unhinted";
+    };
+
+    NFPropo-unhinted = {
+      suffix = "NFPropo-unhinted";
+      desc = "Nerd Font Propo unhinted";
     };
 
     NF-CN = {
@@ -100,11 +127,43 @@ let
       desc = "Nerd Font CN";
     };
 
-    NF-CN-unhinted = {
-      suffix = "NF-CN-unhinted";
-      desc = "Nerd Font CN unhinted";
+    NF-CN-VF = {
+      suffix = "NF-CN-VF";
+      desc = "Nerd Font CN variable";
+    };
+
+    NF-TC = {
+      suffix = "NF-TC";
+      desc = "Nerd Font TC";
+    };
+
+    NF-TC-VF = {
+      suffix = "NF-TC-VF";
+      desc = "Nerd Font TC variable";
+    };
+
+    NF-JP = {
+      suffix = "NF-JP";
+      desc = "Nerd Font JP";
+    };
+
+    NF-JP-VF = {
+      suffix = "NF-JP-VF";
+      desc = "Nerd Font JP variable";
+    };
+
+    NF-KR = {
+      suffix = "NF-KR";
+      desc = "Nerd Font KR";
+    };
+
+    NF-KR-VF = {
+      suffix = "NF-KR-VF";
+      desc = "Nerd Font KR variable";
     };
   };
+
+  typeVariants = commonTypeVariants // extraTypeVariants;
 
   ligatureVariants = {
     No-Ligature = {
@@ -118,6 +177,17 @@ let
     Normal-No-Ligature = {
       suffix = "NormalNL";
       desc = "Normal No Ligature";
+    };
+  };
+
+  widthVariants = {
+    Narrow = {
+      suffix = "NR";
+      desc = "Narrow";
+    };
+    Slim = {
+      suffix = "SL";
+      desc = "Slim";
     };
   };
 
@@ -139,6 +209,40 @@ let
         }
       ) typeVariants
     ) ligatureVariants
+    // lib.concatMapAttrs (
+      widthName: widthVariant:
+      lib.concatMapAttrs (
+        typeName: typeVariant:
+        let
+          pname = "MapleMono${widthVariant.suffix}-${typeVariant.suffix}";
+        in
+        {
+          "${widthVariant.suffix}-${typeVariant.suffix}" = maple-font {
+            inherit pname;
+            desc = "${widthVariant.desc} ${typeVariant.desc}";
+            hash = hashes.${pname};
+            inherit (typeVariant) suffix;
+          };
+        }
+      ) commonTypeVariants
+      // lib.concatMapAttrs (
+        ligName: ligVariant:
+        lib.concatMapAttrs (
+          typeName: typeVariant:
+          let
+            pname = "MapleMono${ligVariant.suffix}${widthVariant.suffix}-${typeVariant.suffix}";
+          in
+          {
+            "${ligVariant.suffix}${widthVariant.suffix}-${typeVariant.suffix}" = maple-font {
+              inherit pname;
+              desc = "${ligVariant.desc} ${widthVariant.desc} ${typeVariant.desc}";
+              hash = hashes.${pname};
+              inherit (typeVariant) suffix;
+            };
+          }
+        ) commonTypeVariants
+      ) ligatureVariants
+    ) widthVariants
     // lib.mapAttrs (
       _: value:
       let
