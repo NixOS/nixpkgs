@@ -11,9 +11,8 @@
   docutils,
   gi-docgen,
   glib,
-  libtiff,
-  libjpeg,
-  libpng,
+  libglycin,
+  glycin-loaders,
   gnome,
   doCheck ? false,
   makeWrapper,
@@ -66,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
 
     # for man pages
     docutils
+    # Only need png loader for generating tests/resources.gresource.xml
+    (glycin-loaders.override { enabledLoaders = [ "image-rs" ]; })
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     fixDarwinDylibNames
@@ -75,22 +76,26 @@ stdenv.mkDerivation (finalAttrs: {
     gobject-introspection
   ];
 
+  buildInputs = [
+    libglycin
+  ];
+
   propagatedBuildInputs = [
     glib
-    libtiff
-    libjpeg
-    libpng
   ];
 
   mesonFlags = [
-    # https://gitlab.archlinux.org/archlinux/packaging/packages/gdk-pixbuf2/-/work_items/13
-    "-Dlegacy_xpm=enabled"
     "-Dgio_sniffing=false"
     "-Dandroid=disabled"
-    "-Dglycin=disabled"
+    "-Dglycin=enabled"
+    "-Dgif=disabled"
+    "-Djpeg=disabled"
+    "-Dtiff=disabled"
+    "-Dpng=disabled"
+    "-Dthumbnailer=disabled"
     (lib.mesonBool "documentation" withIntrospection)
     (lib.mesonEnable "introspection" withIntrospection)
-    (lib.mesonEnable "others" true)
+    (lib.mesonEnable "others" false)
   ]
   ++ lib.optionals stdenv.hostPlatform.isStatic [
     "-Dbuiltin_loaders=all"
