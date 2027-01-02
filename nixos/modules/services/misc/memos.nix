@@ -93,6 +93,8 @@ in
 
         ::: {.note}
         By default, generated from [](opt-${opt.settings}).
+        When using a custom file with {option}`services.memos.openFirewall`,
+        set `services.memos.settings.MEMOS_PORT` to the port in that file.
         :::
       '';
       example = "/var/lib/memos/memos.env";
@@ -116,9 +118,13 @@ in
       ${cfg.group} = { };
     };
 
-    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [
-      cfg.port
-    ];
+    networking.firewall.allowedTCPPorts =
+      let
+        port = toString (cfg.settings.MEMOS_PORT or "");
+      in
+      lib.mkIf cfg.openFirewall [
+        (if port == "" then 8081 else lib.toInt port)
+      ];
 
     systemd.tmpfiles.settings."10-memos" = {
       "${cfg.dataDir}" = {
