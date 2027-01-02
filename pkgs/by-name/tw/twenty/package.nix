@@ -16,7 +16,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "twenty";
-  version = "2.65.0";
+  version = "2.77.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "twentyhq";
     repo = "twenty";
     tag = "twenty/v${finalAttrs.version}";
-    hash = "sha256-6Dr63fqAmfUjP3XSfenDwtPkokUBc67GXnMBaL+XulU=";
+    hash = "sha256-C3S3+3K9UWErrvSrjSfacQ8OEOoAZqCcnrzbGmw32oA=";
   };
 
   postPatch = ''
@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-2DQcqcN0z7rqG7JhtXROd6EEDLOt1ukOBLkB350pDJc=";
+    hash = "sha256-cqRAC0SMNrUj5QfghtQNos7geps/oHMavwkGb2BKBsY=";
   };
 
   preBuild = ''
