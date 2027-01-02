@@ -61,6 +61,18 @@ buildPythonPackage (finalAttrs: {
     "test_capture_pane_end"
     # IndexError: list index out of range
     "test_new_window_with_environment"
+    # libtmux.exc.SocketPathTooLong: the socket under the build directory
+    # exceeds the 103-byte limit for unix socket paths on Darwin
+    "test_long_symlinked_tmpdir_is_measured_after_resolving"
+    "test_server_context_manager_spares_the_default_socket"
+    "test_server_sessions_missing_socket_returns_empty"
+    # /tmp resolves to /private/tmp
+    "test_unusable_tmux_tmpdir_falls_back_to_tmp"
+    # assert 0 == 1: the first run of a new script can exceed the 0.2 s timeout
+    # on Darwin, so the fake tmux is killed before it writes its PID file
+    "test_tmux_cmd_timeout_kills_and_reaps_hanging_binary"
+    "test_wedged_server_raises_command_timeout_instead_of_empty[raise_if_dead]"
+    "test_wedged_server_is_alive_returns_false_quietly"
   ];
 
   pythonImportsCheck = [ "libtmux" ];
