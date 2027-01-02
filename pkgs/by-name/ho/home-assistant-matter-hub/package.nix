@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
-  nodejs,
+  nodejs_24,
   pnpm_10,
   pnpmConfigHook,
   fetchPnpmDeps,
@@ -10,17 +10,18 @@
   nix-update-script,
 }:
 let
-  pnpm = pnpm_10;
+  pnpm = pnpm_10.override { nodejs-slim = nodejs; };
+  nodejs = nodejs_24;
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "home-assistant-matter-hub";
-  version = "2.1.1";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "RiDDiX";
     repo = "home-assistant-matter-hub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-l4ws0/55y/NN1tLrLHBW7wVMUE5zGBM1vObQjhvBIKw=";
+    hash = "sha256-TMXLw4dwgrPk6rMQYXXYYAmGTdbzmGF207N+RWGy+pM=";
   };
 
   # The bundled cli.js imports transitive dependencies (e.g. @noble/curves)
@@ -37,8 +38,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-NSe4jquqpkCs4hYPmgyqpKRO3oiBK69XN4TsdRKNRd4=";
+    fetcherVersion = 5;
+    hash = "sha256-NzGFWSk9UK74Me1nkuBeeYXTwSV3mvj2P3bEiHgu6sk=";
   };
 
   __structuredAttrs = true;
