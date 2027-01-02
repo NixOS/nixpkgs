@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  fetchpatch,
   perl,
   which,
   rdkafka,
@@ -22,6 +23,15 @@ stdenv.mkDerivation (finalAttrs: {
     rev = "v${finalAttrs.version}";
     hash = "sha256-zEBJD7DOhpxfkAPypCZhygA6uaXIdK4yXZtDiuGA5Yg=";
   };
+
+  patches = [
+    # https://github.com/confluentinc/libserdes/pull/69
+    (fetchpatch {
+      name = "libserdes-glibc-2.44.patch";
+      url = "https://github.com/confluentinc/libserdes/commit/fb54cd58bb617d3f36e028e4eda37cd0a0c54002.patch";
+      hash = "sha256-YAXXr0I73OYbCo3onI0E9/gZjr/1XG9a41rSI6zZti8=";
+    })
+  ];
 
   outputs = [
     "dev"
