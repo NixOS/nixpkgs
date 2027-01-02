@@ -923,7 +923,6 @@ in
         ++ lib.optional cfg.database.createLocally dbUnit
         ++ lib.optional (webServerService != null) webServerService;
         environment = {
-          PUBLIC_URL = "//${cfg.domain}";
           WS_PORT = toString cfg.port;
         };
 
