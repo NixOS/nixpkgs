@@ -78,6 +78,12 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-bZpGfe3XxddR7VRWVG2Nl+HAXawI4zInOhzrSF+gDhE=";
   };
 
+  patches = [
+    # ONNX 1.24 rejects FP4 tensors with IR 10; backport the pending upstream fix:
+    # https://github.com/NVIDIA/Model-Optimizer/pull/3619
+    ./onnx-ir-version.patch
+  ];
+
   # Don't apply upstream's per-test wall-clock timeouts: the ONNX tests that run a large Conv (test_conv_isinf_*)
   # exceed them on busy builders.
   postPatch = ''
@@ -204,6 +210,13 @@ buildPythonPackage (finalAttrs: {
     "tests/unit/torch/quantization"
     # Imports modelopt.torch without the hf extra's modules (and requests)
     "tests/unit/torch/test_import.py"
+  ];
+
+  disabledTests = [
+    # This test bypasses Model Opt's serializer and hits PyTorch 2.15's hard-coded IR 10,
+    # which ONNX 1.24 rejects for FLOAT4E2M1 (IR 11 required).
+    # https://github.com/NVIDIA/Model-Optimizer/issues/3616
+    "test_private_table_preserves_nvfp4_carrier_dtype"
   ];
 
   disabledTestPaths = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
