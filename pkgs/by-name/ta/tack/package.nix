@@ -56,12 +56,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     mainProgram = "tack";
     license = lib.licenses.eupl12;
     maintainers = with lib.maintainers; [
-      amaanq
-      atagen
-      faukah
-      max
-      NotAShelf
       qweered
     ];
+    teams = [ lib.teams.manic-systems ];
   };
 })

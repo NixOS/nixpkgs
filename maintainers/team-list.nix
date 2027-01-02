@@ -500,6 +500,18 @@ with lib.maintainers;
     enableFeatureFreezePing = true;
   };
 
+  manic-systems = {
+    members = [
+      amaanq
+      atagen
+      faukah
+      max
+      NotAShelf
+    ];
+    scope = "Maintain manic.systems software.";
+    shortName = "manic.systems";
+  };
+
   marketing = {
     github = "marketing-team";
     enableFeatureFreezePing = true;
