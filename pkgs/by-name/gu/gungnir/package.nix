@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gungnir";
-  version = "1.4.0";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "g0ldencybersec";
     repo = "gungnir";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-rmv/EmG8tsno8GVPY079zS9UZ8UE/uxbtO+D/Co/eWs=";
+    hash = "sha256-Mfi+9Ms6zCbeYd8lJTtp1WXEH225QD4TrbHk4s2Li/I=";
   };
 
-  vendorHash = "sha256-1JAGkrzW2RzGK47Y/YMbXclJqCkbGK8XJEimbg8ETL8=";
+  vendorHash = "sha256-mrNYLR/KUyyLTfU7Q8+hbTRgvVLiooBHlwax2Z5Kz+A=";
 
   ldflags = [
     "-s"
