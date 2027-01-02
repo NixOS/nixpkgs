@@ -182,7 +182,7 @@ in
     maintainers = with lib.maintainers; [ toastal ];
   };
 
-  nodes = {
+  containers = {
     server =
       { pkgs, ... }:
       {
