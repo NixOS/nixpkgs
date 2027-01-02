@@ -631,6 +631,9 @@ in
     (mkRemovedOptionModule [ "services" "sharkey" ] ''
       services.sharkey has been removed together with pkgs.sharkey.
     '')
+    (mkRemovedOptionModule [ "services" "cpuminer-cryptonight" ] ''
+      The corresponding package was removed from nixpkgs in 2022.
+    '')
     (mkRemovedOptionModule [ "boot" "loader" "refind" ] ''
       boot.loader.refind has been removed together with pkgs.refind because rEFInd was unmaintained.
     '')
