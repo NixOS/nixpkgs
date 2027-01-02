@@ -1,6 +1,5 @@
 {
   fetchFromGitHub,
-  fetchpatch,
   fetchYarnDeps,
   lib,
   nodejs,
@@ -16,12 +15,12 @@
 }:
 let
 
-  version = "1.7.6";
+  version = "1.8.0";
   src = fetchFromGitHub {
     owner = "inventree";
     repo = "inventree";
     tag = "${version}";
-    hash = "sha256-yTnsX+3HHfwi979uuYQsNvzCw8DZPwFIfYgsUa/ADEo=";
+    hash = "sha256-NX8LIga0UTEyMkTKsBNyNSPFbGebKZ4wvJMyoffN6C4=";
     postCheckout = ''
       git -C $out rev-parse HEAD > $out/commit_hash.txt
       git -C $out show -s --format=%cd --date=short HEAD > $out/commit_date.txt
@@ -41,7 +40,7 @@ let
 
       yarnOfflineCache = fetchYarnDeps {
         yarnLock = finalAttrs.src + "/yarn.lock";
-        hash = "sha256-4jNo6YxHXJhSNhsgTMbYNhMgnHFc0n7Pd7bXvTVpvEY=";
+        hash = "sha256-iAB6jOLOofWrICea+ptjFgh7nSgvw/qdzVtRHdviU0E=";
       };
 
       nativeBuildInputs = [
@@ -50,6 +49,9 @@ let
         yarnBuildHook
         yarnInstallHook
       ];
+
+      # The ora spinner of @lingui/cli 6 never terminates on the pty of the nix build log
+      env.CI = true;
 
       buildPhase = ''
         runHook preBuild
@@ -77,20 +79,6 @@ python3Packages.buildPythonApplication rec {
   pname = "inventree";
   pyproject = true;
   inherit version src;
-
-  patches = [
-    # Compatibility with django-allauth >= 65.21
-    # https://github.com/inventree/InvenTree/pull/13236
-    (fetchpatch {
-      name = "bump-allauth.patch";
-      url = "https://github.com/inventree/InvenTree/commit/6387ae95e13913fda595276974687b6d90cb728a.patch";
-      includes = [
-        "src/backend/InvenTree/InvenTree/middleware.py"
-        "src/backend/InvenTree/users/*"
-      ];
-      hash = "sha256-Qfxp1vfA9xBD4Cb6/Viroi+zwBOoxQh9xr+mtylOwOk=";
-    })
-  ];
 
   # django-fsm-2 4.3.0 dropped the `transition` argument from `State.get_state()`
   # https://github.com/django-commons/django-fsm-2/pull/136
@@ -321,7 +309,6 @@ python3Packages.buildPythonApplication rec {
 
     export INVENTREE_PLUGINS_ENABLED=true
     export INVENTREE_PLUGIN_TESTING=true
-    export INVENTREE_PLUGIN_TESTING_SETUP=true
 
     pushd src/backend/InvenTree &>/dev/null
     ${python3.interpreter} ./manage.py check
