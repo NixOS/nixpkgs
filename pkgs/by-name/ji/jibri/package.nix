@@ -25,10 +25,10 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "jibri";
-  version = "8.0-235-g87bcd3c";
+  version = "8.0-249-g77f6aa1";
   src = fetchurl {
     url = "https://download.jitsi.org/stable/jibri_${finalAttrs.version}-1_all.deb";
-    hash = "sha256-4OAe3Sfi7gXNqAY5GgyHDeA0BJeaTtYfOTiAeGnyhrU=";
+    hash = "sha256-9x/FLX7P91zrQVbanKYjkt8/1uldVxuspGccJ66xxn8=";
   };
 
   dontBuild = true;
