@@ -37,18 +37,14 @@ composerVendorConfigureHook() {
       update
 
     if [[ -f "composer.lock" ]]; then
-      install -Dm644 composer.lock -t "$out"/
-
       echo
       echo -e "\e[31mERROR: Missing 'composer.lock' file.\e[0m"
       echo
       echo -e "\e[31mA 'composer.lock' file is required to ensure reproducible builds, but it was not found in the source.\e[0m"
-      echo -e "\e[31mA temporary lock file has been generated for you at:\e[0m"
-      echo -e "\e[31m  $out/composer.lock\e[0m"
       echo
       echo -e "\e[31mTo fix this issue:\e[0m"
-      echo -e "\e[31m1. Copy the generated lock file to your project source:\e[0m"
-      echo -e "\e[31m     cp $out/composer.lock <path/to/project_root>/\e[0m"
+      echo -e "\e[31m1. Generate 'composer.lock' locally by running 'composer update --no-install' in the project source\e[0m"
+      echo -e "\e[31m   (or re-run this build with '--keep-failed' and copy 'composer.lock' from the failed build directory).\e[0m"
       echo -e "\e[31m2. Register the lock file in your Nix expression:\e[0m"
       echo -e "\e[31m     composerLock = ./composer.lock;\e[0m"
       echo
