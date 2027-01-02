@@ -17,10 +17,14 @@ buildPecl (finalAttrs: {
     hash = "sha256-P53g/o4i+QETWdErZaGA3AREvnr8kL9h0B1BMQlKdFA=";
   };
 
+  buildInputs = [ zlib ];
+
   configureFlags = [
     "--with-zlib-dir=${zlib.dev}"
     "--with-spx-assets-dir=${placeholder "out"}/share/misc/php-spx/assets/"
   ];
+
+  env.SPX_SHARED_LIBADD = "-lz";
 
   meta = {
     broken = lib.versionAtLeast php.version "8.6";
