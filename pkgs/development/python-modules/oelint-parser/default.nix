@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "oelint-parser";
-  version = "8.15.0";
+  version = "8.15.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "priv-kweihmann";
     repo = "oelint-parser";
     tag = finalAttrs.version;
-    hash = "sha256-5dh1mFkT3SY9O2z7d+UsG6HOFu4UuMB50SY+1PpyNYg=";
+    hash = "sha256-9dZhvFK478NpI1PsNuiOwchAEF9E8O/ayWW6BLcm9i8=";
   };
 
   pythonRelaxDeps = [
