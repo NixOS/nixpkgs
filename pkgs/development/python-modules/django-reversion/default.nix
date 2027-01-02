@@ -8,13 +8,13 @@
 
 buildPythonPackage rec {
   pname = "django-reversion";
-  version = "6.5.2";
+  version = "6.6.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "django_reversion";
     inherit version;
-    hash = "sha256-EA+nIum/nLaIZbZ4+Q5UFRZsN5jYOeEPj87WNr9jwJ0=";
+    hash = "sha256-uPQlIZz6RUKPlZs6kxMl1CkZ9jjaTwBdEf3ljNz4AlY=";
   };
 
   build-system = [ setuptools ];
