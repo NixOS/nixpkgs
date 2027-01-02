@@ -5,18 +5,19 @@
   fetchFromGitHub,
   rustPlatform,
   libiconv,
+  pythonAtLeast,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-flirt";
-  version = "0.9.10";
+  version = "0.11.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "williballenthin";
     repo = "lancelot";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-fZZTEBkpCE5L4efcNGzAuxCWgOSqc2r77F5U6kpMU6M=";
+    hash = "sha256-ximoFRfC7bmAG/nIar1goKKtXFzQAfutpUAfmgWJ9Gk=";
   };
 
   postPatch = ''
@@ -38,6 +39,11 @@ buildPythonPackage (finalAttrs: {
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 
   buildAndTestSubdir = "pyflirt";
+
+  # PyO3 0.27 supports Python through 3.14
+  env = lib.optionalAttrs (pythonAtLeast "3.15") {
+    PYO3_USE_ABI3_FORWARD_COMPATIBILITY = "1";
+  };
 
   pythonImportsCheck = [ "flirt" ];
 
