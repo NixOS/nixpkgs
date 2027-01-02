@@ -10,7 +10,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "bunny";
-  version = "0.25.0";
+  version = "0.25.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "BunnyWay";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RyiIm4s9qI4v3qxbHV705v24X9wunaoHbVZhh0L5Xls=";
+    hash = "sha256-48N9ltm0OlqQzLvWbsUuOeLi31WkS5Y8Zy1BrPFKTAY=";
   };
 
   node_modules = stdenv.mkDerivation {
