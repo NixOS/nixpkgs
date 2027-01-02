@@ -25,7 +25,7 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "codeql";
-  version = "2.27.4";
+  version = "2.27.7";
 
   dontConfigure = true;
   dontBuild = true;
@@ -35,8 +35,8 @@ stdenv.mkDerivation rec {
     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql-${platform}.zip";
     hash =
       {
-        x86_64-linux = "sha256-gDEusgeeuKGEYcJkgZOzQKJvlGohnhAY2loguWxOwrU=";
-        aarch64-linux = "sha256-skJmDV8dLXZiZUwp2aMfxnOel/BeuCRWYWnybuJqg5g=";
+        x86_64-linux = "sha256-Fo1ylnIzMPFziehHob8JlaMoinuiIT0CU0ig0PtC0IE=";
+        aarch64-linux = "sha256-0hPcW+69u+y4vyGJJ8hyp5YX1jrFCGH50bBsDGQQAec=";
       }
       .${stdenv.hostPlatform.system};
   };
