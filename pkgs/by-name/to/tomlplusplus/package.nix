@@ -9,11 +9,12 @@
   pkg-config,
   stdenv,
   testers,
+  buildExamples ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tomlplusplus";
-  version = "3.5.2";
+  version = "3.5.3";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -22,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "marzer";
     repo = "tomlplusplus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-O5eOGY/UlZHyWF4uhzRQIKcs7R9INmhxZ96hIfnnP1k=";
+    hash = "sha256-kGHGDiYEHq9CmekZv8XniIR91yOwiNUXk3Ag10VDSLk=";
   };
 
   nativeBuildInputs = [
@@ -37,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   mesonFlags = [
-    (lib.mesonBool "build_examples" true)
+    (lib.mesonBool "build_examples" buildExamples)
     (lib.mesonBool "build_lib" true) # build_tests and build_examples already imply build_lib
     (lib.mesonBool "build_tests" finalAttrs.finalPackage.doCheck)
   ];
