@@ -7,7 +7,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "moralerspace-jpdoc";
-  inherit (moralerspace) version meta;
+  inherit (moralerspace) version;
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -21,5 +21,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   passthru = {
     inherit (moralerspace) updateScript;
+  };
+
+  meta = {
+    description = "Composite font of Monaspace and IBM Plex Sans JP, with full-width symbols for Japanese documents";
+    inherit (moralerspace.meta)
+      homepage
+      changelog
+      license
+      maintainers
+      platforms
+      ;
   };
 })
