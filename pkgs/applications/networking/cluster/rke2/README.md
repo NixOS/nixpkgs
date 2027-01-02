@@ -115,7 +115,7 @@ respective package block.
 ```
 
 > [!NOTE]
-> Remember to add "Not-cherry-picked-because: <reason>" in the commit message for commits on stable
+> Remember to add "Not-cherry-picked-because: \<reason>" in the commit message for commits on stable
 > that are not cherry picked.
 
 #### Additional Resources
