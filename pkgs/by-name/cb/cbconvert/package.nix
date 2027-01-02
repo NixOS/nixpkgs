@@ -13,18 +13,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "cbconvert";
-  version = "1.2.0";
+  version = "1.3.0";
 
   src = fetchFromGitHub {
     owner = "gen2brain";
     repo = "cbconvert";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-fLAVX3AlHUp2jmb8AiFeqB4IhVcWxYk0tkjvwWiKwPc=";
+    hash = "sha256-8SoeWLhFDYDQb0oex52Q9f0gT8qGNPQ2gE292cMKI0E=";
   };
 
   env.GOWORK = "off";
 
-  vendorHash = "sha256-lR1ZbEDNjJ9+bl8ijdI5/ifC5uIB1rdbnXQh5D2T7NM=";
+  vendorHash = "sha256-9KNvhy1yoEUVm3EhV2PiMoionjyzOY9Iwqbgor/4DYQ=";
   modRoot = "cmd/cbconvert";
 
   # The extlib tag forces the github.com/gen2brain/go-unarr module to use external libraries instead of bundled ones.
