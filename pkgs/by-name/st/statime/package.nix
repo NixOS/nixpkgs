@@ -7,17 +7,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "statime";
-  version = "0.4.0";
+  version = "0.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pendulum-project";
     repo = "statime";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hevR2pGBG70bnGldSyWK6MGs6lA9R1Bj8sko2WwMTvs=";
+    hash = "sha256-2gQ3XeNLw/+l0dVh80ms7SqEkzdVrC8AVq9dL1bKESE=";
   };
 
-  cargoHash = "sha256-6/XUyOYmj5g6sO8RXEofHqsM08bUObFO3GoKgG1pyI0=";
+  cargoHash = "sha256-w0MAYkyBnVAAzCKdAWFINWdOIrBN+lUY3V43C4v4VDI=";
 
   passthru.updateScript = nix-update-script { };
 
