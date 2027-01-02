@@ -7,14 +7,14 @@
 
 buildPythonPackage rec {
   pname = "pyinstaller-hooks-contrib";
-  version = "2026.8";
+  version = "2026.11";
 
   pyproject = true;
 
   src = fetchPypi {
     pname = "pyinstaller_hooks_contrib";
     inherit version;
-    hash = "sha256-TYJXhq16m328xS1hJ0ijRWL+JzRhvP2I9NVJxZS7+Pk=";
+    hash = "sha256-9+lfb8zIpxIEZPs80ryq2OiQCWZSkM7bHnIjH8AxTeg=";
   };
 
   build-system = [ setuptools ];
