@@ -14,11 +14,11 @@
 
 stdenv.mkDerivation rec {
   pname = "hivex";
-  version = "1.3.24";
+  version = "1.3.26";
 
   src = fetchurl {
     url = "https://libguestfs.org/download/hivex/hivex-${version}.tar.gz";
-    hash = "sha256-pS+kXOzJp4rbLShgXWgmHk8f1FFKd4pUcwE9LMyKGTw=";
+    hash = "sha256-6d3G2sYxRritmqGa2AvVovcrKj8flavK//5tl8YgkV8=";
   };
 
   patches = [ ./hivex-syms.patch ];
