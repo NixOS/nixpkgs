@@ -9,7 +9,7 @@
   gettext,
   python3Packages,
   ghostscript_headless,
-  imagemagickBig,
+  imagemagick,
   jbig2enc,
   optipng,
   pngquant,
@@ -36,7 +36,10 @@ let
 
   path = lib.makeBinPath [
     ghostscript_headless
-    (imagemagickBig.override { ghostscript = ghostscript_headless; })
+    (imagemagick.override {
+      ghostscriptSupport = true;
+      ghostscript = ghostscript_headless;
+    })
     jbig2enc
     optipng
     pngquant
