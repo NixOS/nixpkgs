@@ -9,6 +9,8 @@ let
   cfg = config.services.tabbyapi;
   yamlFormat = pkgs.formats.yaml { };
   configFile = yamlFormat.generate "config.yml" cfg.settings;
+
+  dirType = lib.types.coercedTo lib.types.package toString lib.types.str;
 in
 {
   options.services.tabbyapi = {
@@ -20,6 +22,17 @@ in
       type = lib.types.bool;
       default = false;
       description = "Whether to open the firewall for the TabbyAPI port.";
+    };
+
+    apiTokensFile = lib.mkOption {
+      type = lib.types.nullOr lib.types.externalPath;
+      default = null;
+      example = "/run/secrets/tabbyapi-tokens.yml";
+      description = ''
+        Pre-define api tokens by specifying path to a "api_tokens.yml" file, have a look at:
+        https://github.com/theroyallab/tabbyAPI/wiki/03.-Usage#authentication
+        https://github.com/theroyallab/tabbyAPI/blob/main/api_tokens_sample.yml
+      '';
     };
 
     settings = lib.mkOption {
@@ -79,7 +92,7 @@ in
 
           model = {
             model_dir = lib.mkOption {
-              type = lib.types.str;
+              type = dirType;
               default = "models";
               description = ''
                 Directory to look for models.
@@ -93,6 +106,7 @@ in
                     fetchLFS = true;
                     hash = "sha256-n+9Mt7EZ3XHM0w8oGUZr4EBz91EFyp1VBpvl9Php/QM=";
                   };
+                })
               '';
             };
 
@@ -131,7 +145,7 @@ in
 
           draft_model = {
             draft_model_dir = lib.mkOption {
-              type = lib.types.str;
+              type = dirType;
               default = "models";
               description = ''
                 Directory to look for draft models
@@ -153,7 +167,7 @@ in
 
           lora = {
             lora_dir = lib.mkOption {
-              type = lib.types.str;
+              type = dirType;
               default = "loras";
               description = ''
                 Directory to look for LoRAs.
@@ -191,19 +205,23 @@ in
     ];
 
     systemd.services.tabbyapi = {
-      enable = true;
       wantedBy = [ "multi-user.target" ];
+      after = [ "network.target" ];
       description = "TabbyAPI - OAI compatible server for Exllama";
 
       # Triton & huggingface downloader need writable cache folders
       environment = {
         HOME = "/var/lib/tabbyapi";
         XDG_CACHE_HOME = "/var/lib/tabbyapi/.cache";
-        TRITON_CACHE_DIR = "/tmp/triton";
+        TRITON_CACHE_DIR = "/var/lib/tabbyapi/.cache/triton";
       };
 
       preStart = ''
         ln -sfn ${cfg.package}/share/tabbyapi/sampler_overrides sampler_overrides
+        ln -sfn ${cfg.package}/share/tabbyapi/templates templates
+      ''
+      + lib.optionalString (cfg.apiTokensFile != null) ''
+        ln -sfn "$CREDENTIALS_DIRECTORY/api_tokens.yml" api_tokens.yml
       '';
 
       serviceConfig = {
@@ -211,9 +229,12 @@ in
         Restart = "on-failure";
         StateDirectory = "tabbyapi";
         WorkingDirectory = "/var/lib/tabbyapi";
-        User = "tabbyapi";
-        Group = "tabbyapi";
         DynamicUser = true;
+        LoadCredential = lib.optional (cfg.apiTokensFile != null) "api_tokens.yml:${cfg.apiTokensFile}";
+        SupplementaryGroups = lib.optionals cfg.package.passthru.rocmSupport [
+          "render"
+          "video"
+        ];
 
         # Hardening
         ProtectSystem = "strict";
