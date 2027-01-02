@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sendme";
-  version = "0.37.2";
+  version = "0.37.3";
 
   src = fetchFromGitHub {
     owner = "n0-computer";
     repo = "sendme";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-SFZzEFBaVOpeS5s9Tx431zuUaXusTiYMsUWRjykaxzM=";
+    hash = "sha256-zY4kDPconK8/+RNVRegHTp0zkXnipCjShTNdMEil/3U=";
   };
 
-  cargoHash = "sha256-BLAZSDlhcANeadN3HakC7BhUSO8f4TLN8cnZJ5NPu3A=";
+  cargoHash = "sha256-P5CI1/KUAAcxIU8nbzr03+oM7VfSqfkdnEJsDMnzz3c=";
 
   # The tests require contacting external servers.
   doCheck = false;
