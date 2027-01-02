@@ -73,15 +73,15 @@ with haskellLib;
         )
       );
 
-  Cabal_3_18_1_0 = doDistribute (
-    super.Cabal_3_18_1_0.override {
-      Cabal-syntax = self.Cabal-syntax_3_18_1_0;
+  Cabal_3_18_2_0 = doDistribute (
+    super.Cabal_3_18_2_0.override {
+      Cabal-syntax = self.Cabal-syntax_3_18_2_0;
     }
   );
 
   # Needs matching version of Cabal
   Cabal-hooks = super.Cabal-hooks.override {
-    Cabal = self.Cabal_3_18_1_0;
+    Cabal = self.Cabal_3_18_2_0;
   };
 
   # Needs Cabal>=3.14
@@ -98,17 +98,6 @@ with haskellLib;
     )
   );
 
-  cabal-install_3_16_1_0 = lib.pipe super.cabal-install_3_16_1_0 [
-    unmarkBroken
-    doDistribute
-    (
-      pkg:
-      pkg.override {
-        cabal-install-solver = self.cabal-install-solver_3_16_1_0;
-      }
-    )
-  ];
-
   # cabal-install needs most recent versions of Cabal and Cabal-syntax,
   # so we need to put some extra work for non-latest GHCs
   inherit
@@ -117,8 +106,8 @@ with haskellLib;
         # TODO(@sternenseemann): make conditional once a GHC release ships Cabal 3.18
         # !!! Use cself/csuper inside for the actual overrides
         cabalInstallOverlay = cself: csuper: {
-          Cabal = cself.Cabal_3_18_1_0;
-          Cabal-syntax = cself.Cabal-syntax_3_18_1_0;
+          Cabal = cself.Cabal_3_18_2_0;
+          Cabal-syntax = cself.Cabal-syntax_3_18_2_0;
 
           # Forbids Cabal >= 3.18
           # https://github.com/sol/hpack/issues/653
@@ -235,19 +224,6 @@ with haskellLib;
     ];
   }) super.lsp-test;
 
-  haskell-debugger = lib.pipe super.haskell-debugger [
-    (warnAfterVersion "0.13.1.0")
-    (overrideSrc {
-      version = "0.14.0.0";
-      src = pkgs.fetchFromGitHub {
-        owner = "well-typed";
-        repo = "haskell-debugger";
-        rev = "v0.14.0.0";
-        hash = "sha256-2rnFKNogbFJzos3oKfMCI2IFEP3adCb5XFj2nw/BECc";
-      };
-    })
-  ];
-
   #######################################
   ### HASKELL-LANGUAGE-SERVER SECTION ###
   #######################################
@@ -282,6 +258,9 @@ with haskellLib;
               hash = "sha256-ANzuKy5WfWCGZ7HFVBpTtuyUqzFfef/xR/v1KiyJEX4=";
             })
           ] super.fourmolu;
+
+          # 2026-12-19: allow hie-bios 0.22
+          ghcide = doJailbreak super.ghcide;
 
           haskell-language-server = lib.pipe super.haskell-language-server [
             dontCheck
@@ -318,23 +297,6 @@ with haskellLib;
       hash = "sha256-iJjbEGTL+QcV05UZMSKpGjeEbC5w53Vq9Cuhw5QscO0=";
     })
   ] super.cabal-add;
-
-  # https://github.com/haskell/hie-bios/pull/527
-  hie-bios = appendPatches [
-    (pkgs.fetchpatch {
-      name = "support-9.14.2.patch";
-      url = "https://github.com/haskell/hie-bios/commit/9cc36d18045e967b661634e41e3b1e0ed809968d.patch";
-      hash = "sha256-WOhdMHPJqzsthPPmPAxXNQ7xP5xi4XjCrqkByY2rUBU";
-    })
-  ] super.hie-bios;
-
-  stylish-haskell = appendPatches [
-    (pkgs.fetchpatch {
-      name = "bump-optparse-applicative.patch";
-      url = "https://github.com/haskell/stylish-haskell/commit/d1bc9bb91a0f9b122f2d4348022ce0fa1566124f.patch";
-      hash = "sha256-kRP4mABb1rlrx4GBPTozOS9fPudSzb36JcTKA8VMhgw=";
-    })
-  ] super.stylish-haskell;
 
   ###########################################
   ### END HASKELL-LANGUAGE-SERVER SECTION ###
@@ -377,6 +339,15 @@ with haskellLib;
       hash = "sha256-TKbEPGr1Vpaz3RdLwq92dTlp7Y8nKPghukZGVcMXQ6Y=";
     })
   ] super.ghc-paths;
+
+  primitive-unlifted = appendPatches [
+    # https://github.com/haskell-primitive/primitive-unlifted/pull/48
+    (pkgs.fetchpatch {
+      name = "support-quickcheck-2.17";
+      url = "https://github.com/haskell-primitive/primitive-unlifted/commit/bb5ffc76f8e79dd225db9e14f3928edeb8ca6b2d.patch";
+      hash = "sha256-FqN4QDjPnYKmwcfjgEq6CYLtC09iXYky6YruxGjaTj0";
+    })
+  ] super.primitive-unlifted;
 
   # Test ldap server test/ldap.js is missing from sdist
   # https://github.com/supki/ldap-client/issues/18
@@ -427,6 +398,8 @@ with haskellLib;
         "!/taiClock/"
       ])
     ];
+    # Too strict upper bound on QuickCheck (<2.17)
+    jailbreak = true;
   }) super.time-compat;
 
   # 2023-06-28: Test error: https://hydra.nixos.org/build/225565149
@@ -471,6 +444,15 @@ with haskellLib;
     testFlags = drv.testFlags or [ ] ++ [ "-j1" ];
   }) super.socket-unix;
 
+  fast-xml = overrideCabal (drv: {
+    # Misses a test file on Hackage:
+    # https://github.com/lorenzo/fast-xml/issues/1
+    testFlags = drv.testFlags or [ ] ++ [
+      "-p"
+      "!/foldLazy and foldHandle/"
+    ];
+  }) super.fast-xml;
+
   # Expected failures are fixed as of GHC-9.10,
   # but the tests haven't been updated yet.
   # https://github.com/ocharles/weeder/issues/198
@@ -484,6 +466,10 @@ with haskellLib;
   # Test suite doesn't find necessary test files when compiling
   # https://github.com/yesodweb/shakespeare/issues/294
   shakespeare = dontCheck super.shakespeare;
+
+  # 2026-12-19: Newer warp changed its response for some of the requests in yesod-core's test-suite
+  # https://github.com/yesodweb/yesod/pull/1948
+  yesod-core = dontCheck super.yesod-core;
 
   # Switch yesod-static from memory to ram to match crypton >= 1.1,
   # waiting on https://github.com/yesodweb/yesod/pull/1916
@@ -753,11 +739,6 @@ with haskellLib;
     lib.pipe
       (super.git-annex.override {
         file-io = self.filepath-bytestring;
-        # git-annex does not support magic >= 2.0 and doesn't intend to, at least for now.
-        # patching in support is pretty involved and changes in recent versions of magic
-        # are hard to review since it appears to be heavily LLM generated, see git-annex
-        # commits 512f9d6bebd3, ca4bc8f22c417760967b6f.
-        magic = self.magic_1_1;
       })
       [
         (overrideCabal (drv: {
@@ -769,7 +750,7 @@ with haskellLib;
             name = "git-annex-${super.git-annex.version}-src";
             url = "git://git-annex.branchable.com/";
             tag = super.git-annex.version;
-            sha256 = "sha256-eMOsguPJSiBYLBPUM8Ck7uXDt6sLwjXJRjx/p9MtIdI=";
+            sha256 = "sha256-EKXLmqaHGslVU91VhsaAVJw6Pr7ZfIWvN3K4pDGDv3I=";
             # delete android and Android directories which cause issues on
             # darwin (case insensitive directory). Since we don't need them
             # during the build process, we can delete it to prevent a hash
@@ -784,17 +765,6 @@ with haskellLib;
             # TODO(@sternenseemann): submit upstreamable patch resolving this
             # (this should be possible by also taking PREFIX into account).
             ./patches/git-annex-no-usr-prefix.patch
-            (fetchpatch {
-              name = "support-bup-0.34.patch";
-              url = "http://source.git-annex.branchable.com/?p=source.git;a=patch;h=0b0bd012976b20b3857d532f00a1fc7a9bab12a3";
-              excludes = [
-                "CHANGELOG"
-                "doc/bugs/support_new_bup_version.mdwn"
-              ];
-              hash = "sha256-d/PII/daPkevjqqx73iPUFnN+FyeCtzk2+QaAZi4FLo=";
-            })
-            # Allow building with crypton >= 1.1 until upstream adds support
-            ./patches/git-annex-crypton-1.1.patch
           ];
 
           postPatch = ''
@@ -993,6 +963,27 @@ with haskellLib;
     doJailbreak
   ];
 
+  pandoc = appendPatches [
+    (pkgs.fetchpatch {
+      name = "use-dev-texmath";
+      url = "https://github.com/jgm/pandoc/commit/3d4b86b68f5d94139e398832798b14deacfb37bb.patch";
+      hash = "sha256-/hwB+Xtz7fsBcKkvIsW+XgEjiiDG4s/OOaIpy6mE4v4=";
+      excludes = [
+        "cabal.project"
+        "stack.yaml"
+      ];
+    })
+    (pkgs.fetchpatch {
+      name = "use-latest-dev-texmath";
+      url = "https://github.com/jgm/pandoc/commit/359c3c12be84496c948c564ab3947af45f09ae02.patch";
+      hash = "sha256-k8L14QyogrieSXSgNueQANhlcAV37O71nUWVX2FSjbQ=";
+      excludes = [
+        "cabal.project"
+        "stack.yaml"
+      ];
+    })
+  ] super.pandoc;
+
   # Too strict upper bound on data-default-class (< 0.2)
   # https://github.com/stackbuilders/dotenv-hs/issues/203
   dotenv = doJailbreak super.dotenv;
@@ -1015,25 +1006,18 @@ with haskellLib;
   # 2025-09-13: too strict bound on algebraic-graphs
   hnix-store-core = warnAfterVersion "0.6.1.0" (doJailbreak super.hnix-store-core);
 
-  # hnix doesn't support hnix-store-core >= 0.8: https://github.com/haskell-nix/hnix/pull/1112
+  # hnix doesn't support hnix-store-core >= 0.7: https://github.com/haskell-nix/hnix/pull/1112
   # Switch hnix-store-core from memory to ram to match crypton >= 1.1
-  hnix-store-core_0_8_0_0 = doDistribute (
-    appendPatches [
-      ./patches/hnix-store-core-crypton-1.1-and-ram.patch
-    ] (super.hnix-store-core_0_8_0_0.override { memory = self.ram; })
-  );
-  hnix-store-db = super.hnix-store-db.override { hnix-store-core = self.hnix-store-core_0_8_0_0; };
+  hnix-store-core_0_9_0_0 = doDistribute (super.hnix-store-core_0_9_0_0);
+  hnix-store-db = super.hnix-store-db.override { hnix-store-core = self.hnix-store-core_0_9_0_0; };
   hnix-store-json = super.hnix-store-json.override {
-    hnix-store-core = self.hnix-store-core_0_8_0_0;
+    hnix-store-core = self.hnix-store-core_0_9_0_0;
   };
   hnix-store-readonly = super.hnix-store-readonly.override {
-    hnix-store-core = self.hnix-store-core_0_8_0_0;
+    hnix-store-core = self.hnix-store-core_0_9_0_0;
   };
-  hnix-store-remote_0_7_0_0 = doDistribute (
-    super.hnix-store-remote_0_7_0_0.override { hnix-store-core = self.hnix-store-core_0_8_0_0; }
-  );
   hnix-store-tests = super.hnix-store-tests.override {
-    hnix-store-core = self.hnix-store-core_0_8_0_0;
+    hnix-store-core = self.hnix-store-core_0_9_0_0;
   };
 
   # Fails for non-obvious reasons while attempting to use doctest.
@@ -1054,6 +1038,8 @@ with haskellLib;
     # non-deterministic failure https://github.com/facebook/Haxl/issues/85
     # doesn't compile with text-2.1.2 in <2.5.1.2
     doCheck = false;
+    # Allow time 1.14
+    jailbreak = true;
   }) super.haxl;
 
   # Disable test suites to fix the build.
@@ -1132,29 +1118,6 @@ with haskellLib;
     ];
   }) super.grisette;
 
-  # Allow template-haskell 2.22
-  # https://github.com/well-typed/ixset-typed/pull/23
-  ixset-typed =
-    appendPatches
-      [
-        (fetchpatch {
-          name = "ixset-typed-template-haskell-2.21.patch";
-          url = "https://github.com/well-typed/ixset-typed/commit/085cccbaa845bff4255028ed5ff71402e98a953a.patch";
-          sha256 = "1cz30dmby3ff3zcnyz7d2xsqls7zxmzig7bgzy2gfa24s3sa32jg";
-        })
-        (fetchpatch {
-          name = "ixset-typed-template-haskell-2.22.patch";
-          url = "https://github.com/well-typed/ixset-typed/commit/0d699386eab5c4f6aa53e4de41defb460acbbd99.patch";
-          sha256 = "04lbfvaww05czhnld674c9hm952f94xpicf08hby8xpksfj7rs41";
-        })
-      ]
-      (
-        overrideCabal {
-          editedCabalFile = null;
-          revision = null;
-        } super.ixset-typed
-      );
-
   # https://github.com/bos/snappy/issues/1
   # https://github.com/bos/snappy/pull/10
   snappy = dontCheck super.snappy;
@@ -1162,6 +1125,15 @@ with haskellLib;
   # 2026-04-07: jailbreak for time 1.15
   # https://github.com/mchav/snappy-hs/issues/2
   snappy-hs = doJailbreak super.snappy-hs;
+
+  stm-containers = appendPatches [
+    # https://github.com/nikita-volkov/stm-containers/pull/37
+    (pkgs.fetchpatch {
+      name = "support-quickcheck-instances-0.4";
+      url = "https://github.com/nikita-volkov/stm-containers/commit/d6cd19a51f879b2a91a0dd6aa86e3c32db3cd795.patch";
+      hash = "sha256-G3me5v2CsYgu9uKzcvFzilh06M8nmDoZxW6T+XilBKw";
+    })
+  ] super.stm-containers;
 
   # https://github.com/joeyadams/haskell-stm-delay/issues/3
   stm-delay = dontCheck super.stm-delay;
@@ -1521,13 +1493,6 @@ with haskellLib;
 
   ] super.dhall-lsp-server;
 
-  # No hackage release yet for https://github.com/reflex-frp/patch/pull/66 krank:ignore-line
-  patch = appendPatch (fetchpatch {
-    name = "bump-bounds.patch";
-    url = "https://github.com/reflex-frp/patch/commit/695eb861d0bc75331066a3324885348f0dec6cea.patch";
-    sha256 = "sha256-KNYt1MO84enSOhO4gcw/9QCasFNGbr6m9m6t1gX5o4c";
-  }) super.patch;
-
   # Tests disabled and broken override needed because of missing lib chrome-test-utils: https://github.com/reflex-frp/reflex-dom/issues/392
   reflex-dom-core = lib.pipe super.reflex-dom-core [
     doDistribute
@@ -1607,16 +1572,6 @@ with haskellLib;
     doJailbreak
   ];
 
-  # Tests import containers internals which changed in containers-0.8
-  # https://github.com/Mikolaj/enummapset/issues/28
-  enummapset = appendPatches [
-    (pkgs.fetchpatch {
-      name = "enummapset-containers-0.8.patch";
-      url = "https://github.com/Mikolaj/enummapset/commit/601e862fbf93cf03ed297016920fa0c0110a5e4c.patch";
-      hash = "sha256-pxLW78lDB8ieoh0ZnR50NrZNUyTDkMaqzyy3V5PhlBo=";
-    })
-  ] super.enummapset;
-
   # 2024-03-19: Fix for mtl >= 2.3
   cheapskate = lib.pipe super.cheapskate [
     doJailbreak
@@ -1693,9 +1648,13 @@ with haskellLib;
   # Break infinite recursion via optparse-applicative (alternatively, dontCheck syb)
   prettyprinter-ansi-terminal = dontCheck super.prettyprinter-ansi-terminal;
 
-  # 2026-05-18: allow QuickCheck 2.16
-  # Already updated upstream, but not released on hackage, yet.
-  finite-typelits = warnAfterVersion "0.2.1.0" (doJailbreak super.finite-typelits);
+  finite-typelits = appendPatches [
+    (fetchpatch {
+      name = "support-quickcheck-2.17.patch";
+      url = "https://github.com/mniip/finite-typelits/commit/32a3db13378a93266eff1bbe4b8c2a348d715463.patch";
+      sha256 = "sha256-t0TtwW1e7ch7LoGBn/VkskwNUFETAJgx4JKDXsRViQA=";
+    })
+  ] super.finite-typelits;
 
   # 2026-05-17: allow QuickCheck 2.16
   # https://github.com/fizruk/http-api-data/issues/157
@@ -1717,10 +1676,6 @@ with haskellLib;
     sha256 = "sha256-IndGHlsbQ9673s0uawLR+FL/83QVLqSny4k9Sd0xT/U";
   }) super.strongweak;
 
-  # 2026-09-13: allow QuickCheck 2.16
-  # https://github.com/muesli4/table-layout/issues/62
-  table-layout = doJailbreak super.table-layout;
-
   # 2026-05-17: allow QuickCheck 2.16
   # https://github.com/haskell-hvr/uuid/issues/101
   uuid = doJailbreak super.uuid;
@@ -1728,10 +1683,6 @@ with haskellLib;
   # 2026-05-17: allow QuickCheck 2.16
   # https://github.com/haskell/fgl/issues/119
   fgl = doJailbreak super.fgl;
-
-  # 2026-06-28: allow QuickCheck 2.16
-  # https://codeberg.org/daniel-casanueva/graphviz/issues/7
-  graphviz = doJailbreak super.graphviz;
 
   # 2026-05-17: allow QuickCheck 2.16
   # https://github.com/haskell-hvr/lzma/issues/45
@@ -1748,11 +1699,28 @@ with haskellLib;
   # 2026-09-05: allow QuickCheck 2.16
   puresat = doJailbreak super.puresat;
 
-  # 2026-06-28: allow QuickCheck 2.16 (upstream currently bound to 2.18)
+  # 2026-06-28: allow QuickCheck 2.17 (upstream currently bound to 2.18)
   # https://github.com/haskell-servant/servant/pull/1875 # krank:ignore-line
   servant-auth-client = doJailbreak super.servant-auth-client;
   servant-auth-server = doJailbreak super.servant-auth-server;
+  servant-auth-swagger = doJailbreak super.servant-auth-swagger;
   servant-openapi3 = doJailbreak super.servant-openapi3;
+
+  # 2026-12-18: allow QuickCheck 2.17
+  # https://github.com/haskell-servant/servant/issues/1942
+  servant-client = doJailbreak super.servant-client;
+  servant-client-core = doJailbreak super.servant-client-core;
+
+  # Stale constraint on quickcheck-instances < 0.4
+  servant = warnAfterVersion "0.20.3.0" (doJailbreak super.servant);
+
+  # Allow quickcheck-instances >= 0.4
+  # https://github.com/nikita-volkov/text-builder/issues/6
+  text-builder = doJailbreak super.text-builder;
+
+  # Allow quickcheck-instances >= 0.4
+  # https://github.com/haskell-hvr/cassava/issues/252
+  cassava = doJailbreak super.cassava;
 
   # 2026-06-29: allow doctest 0.25
   # https://github.com/sellout/yaya/issues/91
@@ -1763,13 +1731,22 @@ with haskellLib;
   yaya-quickcheck = doJailbreak super.yaya-quickcheck;
   yaya-unsafe = doJailbreak super.yaya-unsafe;
 
-  # https://github.com/ghcjs/jsaddle/pull/165
-  jsaddle-warp = appendPatch (fetchpatch {
-    name = "add-threaded-flag";
-    url = "https://github.com/ghcjs/jsaddle/commit/71942e99e33cec69bff307e6289d2b0e714f8279.patch";
-    relative = "jsaddle-warp";
-    sha256 = "sha256-mDztKB2rktARDA2gMM+zGyavnAEAlF1Ik23Ji52tGSE";
-  }) super.jsaddle-warp;
+  # 2026-12-18: duplicate instance delcarations with QuickCheck 2.17
+  # https://github.com/byteverse/zigzag/issues/6
+  zigzag = dontCheck super.zigzag;
+
+  # 2026-12-18: allow QuickCheck 2.17
+  # https://github.com/wrengr/bytestring-trie/pull/92
+  bytestring-trie = doJailbreak super.bytestring-trie;
+
+  # 2026-12-18: allow QuickCheck 2.17
+  # Released in 1.4.8
+  diagrams-contrib = warnAfterVersion "1.4.6" (doJailbreak super.diagrams-contrib);
+
+  # 2026-12-18: allow QuickCheck 2.17
+  # Note: phadej won't relax the bounds on his projects for QuickCheck, so no upstream issue.
+  # Upstream supports both 2.15 *and* 2.18, though.
+  fin = doJailbreak super.fin;
 
   # https://github.com/fpco/http-reverse-proxy/pull/53/
   http-reverse-proxy = appendPatch (fetchpatch {
@@ -1788,6 +1765,10 @@ with haskellLib;
 
   # https://github.com/brendanhay/ede/pull/61
   ede = dontCheck super.ede;
+
+  # 2026-12-18: allow optparse-applicative 0.19
+  # https://github.com/standardsemiconductor/serialport/pull/28
+  serialport = doJailbreak super.serialport;
 
   update-nix-fetchgit =
     let
@@ -1831,6 +1812,33 @@ with haskellLib;
   # ghc-8.8:
   # https://github.com/adnelson/semver-range/issues/15
   semver-range = dontCheck super.semver-range;
+
+  ghc-debug-brick = appendPatches [
+    (fetchpatch {
+      name = "support-brick-3.0.patch";
+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/f70d6bd727770e69c379e0ef9d7c8c41216a1339.patch";
+      relative = "ghc-debug-brick";
+      sha256 = "sha256-vBbzOhzKeqYss6+1NeGss4b3AWEbhpe+G3/Cno9pWtM";
+    })
+    (fetchpatch {
+      name = "add-source-repository-stanzas.patch";
+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/1bc4d507704ff033eba803ce23ec931d180e78b4.patch";
+      relative = "ghc-debug-brick";
+      sha256 = "sha256-TdA2bZFPHWTL0m10LZ85QhDbshJCUh2E8DVoWCEynt8=";
+    })
+    (fetchpatch {
+      name = "format-cabal.patch";
+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/f69a20d955f75b0acdcec9632f7a6b73f89a7ee1.patch";
+      relative = "ghc-debug-brick";
+      sha256 = "sha256-/z8hc8+LJuPDgIOOC1ft4HHSKNzx9+p4Fmbd2kJm2g0=";
+    })
+    (fetchpatch {
+      name = "support-brick-3.1.patch";
+      url = "https://gitlab.haskell.org/ghc/ghc-debug/-/commit/94aa7fe1cd6b81666324f5af059dda5dff4e4562.patch";
+      relative = "ghc-debug-brick";
+      sha256 = "sha256-nfxRMCETA2AKvcxYrm1y1vAuwExhhLR0w6VLNxXPIgc=";
+    })
+  ] super.ghc-debug-brick;
 
   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
   reflex-ghci = warnAfterVersion "0.2.0.1" (doJailbreak super.reflex-ghci);
@@ -2028,13 +2036,6 @@ with haskellLib;
   # https://github.com/obsidiansystems/database-id/issues/1
   database-id-class = doJailbreak super.database-id-class;
 
-  # Too strict version bounds (<0.4) on network-run
-  # https://github.com/abhinav/pinch/pull/72
-  pinch = lib.pipe super.pinch [
-    (warnAfterVersion "0.5.2.0")
-    doJailbreak
-  ];
-
   # TODO: when (likely in 25.x) Stackage bumps random to 1.3, review
   dataframe-persistent = lib.pipe super.dataframe-persistent [
     doJailbreak # 2026-01-23: too strict bounds on dataframe >= 0.4
@@ -2148,20 +2149,6 @@ with haskellLib;
   # Too strict bound on hspec (<2.11)
   utf8-light = doJailbreak super.utf8-light;
 
-  calligraphy = appendPatches [
-    (fetchpatch {
-      name = "support-ghc-912.patch";
-      url = "https://github.com/jonascarpay/calligraphy/commit/c9460275cad58e98be590a4fe5d257722703ed7f.patch";
-      hash = "sha256-xxzOA6UlENKH000YYA1Hfkaov0Osc/lNb6Zw8IKd5U4=";
-    })
-    (fetchpatch {
-      name = "support-ghc-914.patch";
-      url = "https://github.com/jonascarpay/calligraphy/commit/546980f7eeeb2a3f34f56d6db0e2235aec09d683.patch";
-      includes = [ "src/*" ];
-      hash = "sha256-1WGvlxjimPTib9Ww9XRwkEERqUKQe9iFyIaHm6sjqfA=";
-    })
-  ] super.calligraphy;
-
   # BSON defaults to requiring network instead of network-bsd which is
   # required nowadays: https://github.com/mongodb-haskell/bson/issues/26
   bson = appendConfigureFlag "-f-_old_network" (
@@ -2254,6 +2241,17 @@ with haskellLib;
   # Overwrite the build cores
   raaz = disableParallelBuilding super.raaz;
 
+  # Allow quickcheck-instances >= 0.4
+  yarn-lock = appendPatches [
+    (pkgs.fetchpatch {
+      name = "yarn-lock-quickcheck-instances-0.4.patch";
+      url = "https://github.com/Profpatsch/yarn2nix/commit/20515b453828b9f5483979d38aa7160dae0dee7d.patch";
+      relative = "yarn-lock";
+      hash = "sha256-z/hTfEekTZZn7P0Fg4sW8TaIv+uXBeJAFbt1UtL8p/Y=";
+      excludes = [ "package.yaml" ];
+    })
+  ] super.yarn-lock;
+
   # Test suite uses SHA as a point of comparison which doesn't
   # succeeds its own test suite on 32bit:
   # https://github.com/GaloisInc/SHA/issues/16
@@ -2317,22 +2315,9 @@ with haskellLib;
 
   darcs = lib.pipe (super.darcs.override { fgl = null; }) [
     (appendPatches [
-      # Cabal 3.12 support in Setup.hs
-      # https://hub.darcs.net/darcs/darcs-reviewed/patch/50d9b0b402a896c83aa7929a50a0e0449838600f
-      ./patches/darcs-cabal-3.12.patch
-      # GHC 9.10 patch plus lifted constraints for hashable
-      # https://hub.darcs.net/darcs/darcs-reviewed/patch/32646b190e019de21a103e950c4eccdd66f7eadc
-      ./patches/darcs-stackage-lts-23.patch
-      # Support Cabal 3.14's Symbolic Path API
-      ./patches/darcs-cabal-3.14.patch
-      # Lift bounds for GHC 9.12 / Stackage Nightly 2026-06-16
-      ./patches/darcs-stackage-nightly-2026-06-16.patch
       # fgl isn’t used; removing it avoids cross-compilation failures.
       # https://hub.darcs.net/darcs/darcs-reviewed/patch/3a8e57ef9fed776f62a3538f8842b6593546e368
       ./patches/darcs-remove-fgl-dependency.patch
-      # Allow tls >= 2.2, http-client-tls >= 0.4
-      # https://hub.darcs.net/darcs/darcs-screened/patch/523d0a3a5480024ea35fd5d17b35a05e9d3334a0
-      ./patches/darcs-tls-2.2.patch
     ])
   ];
 
@@ -2537,13 +2522,6 @@ with haskellLib;
         } super.hookup
       );
 
-  basic-sop = appendPatch (fetchpatch {
-    # https://github.com/well-typed/basic-sop/pull/13
-    name = "increase-upper-bounds.patch";
-    url = "https://github.com/well-typed/basic-sop/commit/f1873487dd3e3955a82d6d9f37a6b164be36851f.patch";
-    sha256 = "sha256-uBH+LmiSO91diVe4uX75/DdWT2wuyqEL+XUlSHnJk5k=";
-  }) super.basic-sop;
-
   # Unmaintained
   records-sop = doJailbreak super.records-sop;
   failure = appendPatch (fetchpatch {
@@ -2564,8 +2542,6 @@ with haskellLib;
   #
   # has been resolved.
   lucid-htmx = doJailbreak super.lucid-htmx;
-
-  clash-prelude = dontCheck super.clash-prelude;
 
   # 2025-08-06: Upper bounds on containers <0.7 and hedgehog < 1.5 too strict.
   hermes-json = doJailbreak super.hermes-json;
@@ -2676,28 +2652,6 @@ with haskellLib;
     (dontCheckIf pkgs.stdenv.hostPlatform.isBigEndian)
   ];
 
-  cborg = appendPatches [
-    # This patch changes CPP macros form gating on the version of ghc-prim to base
-    # since that's where the definitions are imported from. The source commit
-    # also changes the cabal file metadata which we filter out since we are
-    # only interested in this change as a dependency of cborg-i686-support-upstream.patch.
-    (pkgs.fetchpatch {
-      name = "cborg-no-gate-on-ghc-prim-version.patch";
-      url = "https://github.com/well-typed/cborg/commit/a33f94f616f5047e45608a34ca16bfb1304ceaa1.patch";
-      hash = "sha256-30j4Dksh2nnLKAcUF5XJw3Z/UjfV3F+JFnHeXSUs9Rk=";
-      includes = [ "**/Codec/CBOR/**" ];
-      stripLen = 1;
-    })
-    # Fixes compilation on 32-bit platforms. Unreleased patch committed to the
-    # upstream master branch: https://github.com/well-typed/cborg/pull/351
-    (pkgs.fetchpatch {
-      name = "cborg-i686-support-upstream.patch";
-      url = "https://github.com/well-typed/cborg/commit/ecc1360dcf9e9ee27d08de5206b844e075c88ca4.patch";
-      hash = "sha256-9m2FlG6ziRxA1Dy22mErBaIjiZHa1dqtkbmFnMMFrTI=";
-      stripLen = 1;
-    })
-  ] super.cborg;
-
   # Doesn't compile with tasty-quickcheck == 0.11 (see issue above)
   serialise = dontCheck super.serialise;
   # 2025-02-06: Allow tasty-quickcheck == 0.11.*
@@ -2740,6 +2694,18 @@ with haskellLib;
   # calls ghc in tests
   # https://github.com/brandonchinn178/tasty-autocollect/issues/54
   tasty-autocollect = dontCheck super.tasty-autocollect;
+
+  # 2026-12-18: allow quickcheck-instances 0.4
+  # https://github.com/nikita-volkov/bytestring-strict-builder/issues/14
+  bytestring-strict-builder = doJailbreak super.bytestring-strict-builder;
+
+  # 2026-12-18: allow quickcheck-instances 0.4
+  # https://github.com/nikita-volkov/bytestring-tree-builder/issues/9
+  bytestring-tree-builder = doJailbreak super.bytestring-tree-builder;
+
+  # 2026-12-18: allow quickcheck-instances 0.4
+  # https://github.com/nikita-volkov/ptr/issues/8
+  ptr = doJailbreak super.ptr;
 
   postgrest =
     lib.pipe
@@ -2787,8 +2753,21 @@ with haskellLib;
         })
       ];
 
+  # 2026-12-18: allow megaparsec 9.8
+  # https://github.com/PostgREST/configurator-pg/pull/30
+  configurator-pg = doJailbreak super.configurator-pg;
+
   # Too strict bounds on hspec < 2.11
   fuzzyset_0_2_4 = doJailbreak super.fuzzyset_0_2_4;
+
+  easy-file = overrideCabal (drv: {
+    # Fails a test about `hasSubDirectories`, which returns wrong results depending on the filesystem:
+    # https://github.com/kazu-yamamoto/easy-file/blob/896247e61b25dc3fea348416faa53232db842e7c/System/EasyFile/Missing.hs#L41-L44
+    testFlags = drv.testFlags or [ ] ++ [
+      "-p"
+      "!/hasSubDirectories/"
+    ];
+  }) super.easy-file;
 
   # 2026-04-27 too strict bounds on thread-utils-context < 0.4
   # https://github.com/iand675/hs-opentelemetry/issues/218
@@ -2820,15 +2799,6 @@ with haskellLib;
     includes = [ "polysemy.cabal" ];
   }) super.polysemy;
 
-  # https://github.com/polysemy-research/polysemy/pull/495
-  polysemy-plugin = appendPatch (fetchpatch {
-    name = "support-doctest-0.25.patch";
-    url = "https://github.com/polysemy-research/polysemy/commit/c2c17a41f8284bb8fdf71b240a75f23af426e661.patch";
-    hash = "sha256-RSVfEUr6LyciT+T00ARff/3hND3neDhkGtYURHzRBzM";
-    includes = [ "polysemy-plugin.cabal" ];
-    relative = "polysemy-plugin";
-  }) super.polysemy-plugin;
-
   html-charset = dontCheck super.html-charset;
 
   # bytestring <0.11.0, optparse-applicative <0.13.0
@@ -2848,6 +2818,10 @@ with haskellLib;
       "-p"
       "!/parsec-ansi-wl-pprint/"
     ];
+    # 2026-12-18: allow QuickCheck 2.17
+    # Note: phadej won't relax the bounds on his projects for QuickCheck, so no upstream issue.
+    # Upstream supports both 2.16 *and* 2.18, though.
+    jailbreak = true;
   }) super.tree-diff;
 
   # Too strict bound on bytestring < 0.12
@@ -2970,6 +2944,15 @@ with haskellLib;
     sha256 = "sha256-0yN22zv8ndc8YJnv+/fiWnFJasrbPgmAPPOrRhfddDw";
   }) super.optparse-generic;
 
+  # Allow QuickCheck >= 2.17
+  # https://github.com/pcapriotti/optparse-applicative/issues/530
+  optparse-applicative = doJailbreak super.optparse-applicative;
+  # https://github.com/haskellari/strict/issues/52
+  strict = doJailbreak super.strict;
+  # Fails to compile with QC 2.17
+  # https://github.com/spl/dlist/issues/132
+  dlist = dontCheck super.dlist;
+
   # Tests require docker
   testcontainers = dontCheck super.testcontainers;
 
@@ -3046,6 +3029,8 @@ with haskellLib;
   blucontrol = doJailbreak super.blucontrol;
 
   HList = lib.pipe super.HList [
+    # Allow base 4.21 / GHC 9.12
+    doJailbreak
     # Fixes syntax error in tests
     (appendPatch (fetchpatch {
       url = "https://bitbucket.org/HList/hlist/commits/e688f11d7432c812c2b238464401a86f588f81e1/raw";
@@ -3083,8 +3068,6 @@ with haskellLib;
         # 2025-04-09: FIXME: template_tests still failing with:
         #   fd:9: hPutBuf: resource vanished (Broken pipe)
         dontCheck
-
-        doDistribute
       ]
     ) super)
     what4
@@ -3136,6 +3119,14 @@ with haskellLib;
 
   # 2025-04-13: jailbreak to allow hedgehog >= 1.5
   hw-bits = warnAfterVersion "0.7.2.2" (doJailbreak super.hw-bits);
+
+  # 2026-12-26: jailbreak to allow QuickCheck >= 2.17, base16 >= 1.1, crypton >= 1.2
+  hevm = appendPatch (fetchpatch {
+    name = "build-with-GHC-9.12.4-and-ram";
+    url = "https://github.com/argotorg/hevm/commit/27ddcba6297e0ead66c0e19792bfd17f6a5b5378.patch";
+    includes = [ "hevm.cabal" ];
+    sha256 = "sha256-g2zeX0VkGCNwnLeLuC11EsWPBdE73xFSskLbWKFnZB0=";
+  }) (doJailbreak super.hevm);
 
   # Test suite is brittle, dependent on the random number generator
   # implementation and architecture. See:
@@ -3315,409 +3306,6 @@ with haskellLib;
 }
 // import ./configuration-tensorflow.nix { inherit pkgs haskellLib; } self super
 
-# Amazonka Packages
-# 2025-01-24: use latest source files from github, as the hackage release is outdated, https://github.com/brendanhay/amazonka/issues/1001
-// (
-  let
-    amazonkaSrc = pkgs.fetchFromGitHub {
-      owner = "brendanhay";
-      repo = "amazonka";
-      rev = "b562aa3f24845e34b95748daae671860017426be";
-      sha256 = "sha256-zeA69byUJv59avBMfstNuHzeG8V09o87Fp9N98aioII=";
-    };
-    setAmazonkaSourceRoot =
-      dir: drv:
-      (overrideSrc {
-        version = "2.0-unstable-2026-06-10";
-        src = amazonkaSrc + "/${dir}";
-      })
-        drv;
-    # To get the list of amazonka services run:
-    # > nix eval --impure --expr 'builtins.attrNames (import ./. {}).haskellPackages' --json | jq '.[]' | grep '^"amazonka'
-    # NB: we exclude amazonka-test and amazonka-s3-streaming
-    amazonkaServices = [
-      "amazonka"
-      "amazonka-accessanalyzer"
-      "amazonka-account"
-      "amazonka-alexa-business"
-      "amazonka-amp"
-      "amazonka-amplify"
-      "amazonka-amplifybackend"
-      "amazonka-amplifyuibuilder"
-      "amazonka-apigateway"
-      "amazonka-apigatewaymanagementapi"
-      "amazonka-apigatewayv2"
-      "amazonka-appconfig"
-      "amazonka-appconfigdata"
-      "amazonka-appflow"
-      "amazonka-appintegrations"
-      "amazonka-application-autoscaling"
-      "amazonka-application-insights"
-      "amazonka-applicationcostprofiler"
-      "amazonka-appmesh"
-      "amazonka-apprunner"
-      "amazonka-appstream"
-      "amazonka-appsync"
-      "amazonka-arc-zonal-shift"
-      "amazonka-athena"
-      "amazonka-auditmanager"
-      "amazonka-autoscaling"
-      "amazonka-autoscaling-plans"
-      "amazonka-backup"
-      "amazonka-backup-gateway"
-      "amazonka-backupstorage"
-      "amazonka-batch"
-      "amazonka-billingconductor"
-      "amazonka-braket"
-      "amazonka-budgets"
-      "amazonka-certificatemanager"
-      "amazonka-certificatemanager-pca"
-      "amazonka-chime"
-      "amazonka-chime-sdk-identity"
-      "amazonka-chime-sdk-media-pipelines"
-      "amazonka-chime-sdk-meetings"
-      "amazonka-chime-sdk-messaging"
-      "amazonka-chime-sdk-voice"
-      "amazonka-cloud9"
-      "amazonka-cloudcontrol"
-      "amazonka-clouddirectory"
-      "amazonka-cloudformation"
-      "amazonka-cloudfront"
-      "amazonka-cloudhsm"
-      "amazonka-cloudhsmv2"
-      "amazonka-cloudsearch"
-      "amazonka-cloudsearch-domains"
-      "amazonka-cloudtrail"
-      "amazonka-cloudwatch"
-      "amazonka-cloudwatch-events"
-      "amazonka-cloudwatch-logs"
-      "amazonka-codeartifact"
-      "amazonka-codebuild"
-      "amazonka-codecommit"
-      "amazonka-codedeploy"
-      "amazonka-codeguru-reviewer"
-      "amazonka-codeguruprofiler"
-      "amazonka-codepipeline"
-      "amazonka-codestar"
-      "amazonka-codestar-connections"
-      "amazonka-codestar-notifications"
-      "amazonka-cognito-identity"
-      "amazonka-cognito-idp"
-      "amazonka-cognito-sync"
-      "amazonka-comprehend"
-      "amazonka-comprehendmedical"
-      "amazonka-compute-optimizer"
-      "amazonka-config"
-      "amazonka-connect"
-      "amazonka-connect-contact-lens"
-      "amazonka-connectcampaigns"
-      "amazonka-connectcases"
-      "amazonka-connectparticipant"
-      "amazonka-contrib-rds-utils"
-      "amazonka-controltower"
-      "amazonka-core"
-      "amazonka-cost-explorer"
-      "amazonka-cur"
-      "amazonka-customer-profiles"
-      "amazonka-databrew"
-      "amazonka-dataexchange"
-      "amazonka-datapipeline"
-      "amazonka-datasync"
-      "amazonka-detective"
-      "amazonka-devicefarm"
-      "amazonka-devops-guru"
-      "amazonka-directconnect"
-      "amazonka-discovery"
-      "amazonka-dlm"
-      "amazonka-dms"
-      "amazonka-docdb"
-      "amazonka-docdb-elastic"
-      "amazonka-drs"
-      "amazonka-ds"
-      "amazonka-dynamodb"
-      "amazonka-dynamodb-dax"
-      "amazonka-dynamodb-streams"
-      "amazonka-ebs"
-      "amazonka-ec2"
-      "amazonka-ec2-instance-connect"
-      "amazonka-ecr"
-      "amazonka-ecr-public"
-      "amazonka-ecs"
-      "amazonka-efs"
-      "amazonka-eks"
-      "amazonka-elastic-inference"
-      "amazonka-elasticache"
-      "amazonka-elasticbeanstalk"
-      "amazonka-elasticsearch"
-      "amazonka-elastictranscoder"
-      "amazonka-elb"
-      "amazonka-elbv2"
-      "amazonka-emr"
-      "amazonka-emr-containers"
-      "amazonka-emr-serverless"
-      "amazonka-evidently"
-      "amazonka-finspace"
-      "amazonka-finspace-data"
-      "amazonka-fis"
-      "amazonka-fms"
-      "amazonka-forecast"
-      "amazonka-forecastquery"
-      "amazonka-frauddetector"
-      "amazonka-fsx"
-      "amazonka-gamelift"
-      "amazonka-gamesparks"
-      "amazonka-glacier"
-      "amazonka-globalaccelerator"
-      "amazonka-glue"
-      "amazonka-grafana"
-      "amazonka-greengrass"
-      "amazonka-greengrassv2"
-      "amazonka-groundstation"
-      "amazonka-guardduty"
-      "amazonka-health"
-      "amazonka-healthlake"
-      "amazonka-honeycode"
-      "amazonka-iam"
-      "amazonka-iam-policy"
-      "amazonka-identitystore"
-      "amazonka-imagebuilder"
-      "amazonka-importexport"
-      "amazonka-inspector"
-      "amazonka-inspector2"
-      "amazonka-iot"
-      "amazonka-iot-analytics"
-      "amazonka-iot-dataplane"
-      "amazonka-iot-jobs-dataplane"
-      "amazonka-iot-roborunner"
-      "amazonka-iot1click-devices"
-      "amazonka-iot1click-projects"
-      "amazonka-iotdeviceadvisor"
-      "amazonka-iotevents"
-      "amazonka-iotevents-data"
-      "amazonka-iotfleethub"
-      "amazonka-iotfleetwise"
-      "amazonka-iotsecuretunneling"
-      "amazonka-iotsitewise"
-      "amazonka-iotthingsgraph"
-      "amazonka-iottwinmaker"
-      "amazonka-iotwireless"
-      "amazonka-ivs"
-      "amazonka-ivschat"
-      "amazonka-kafka"
-      "amazonka-kafkaconnect"
-      "amazonka-kendra"
-      "amazonka-keyspaces"
-      "amazonka-kinesis"
-      "amazonka-kinesis-analytics"
-      "amazonka-kinesis-firehose"
-      "amazonka-kinesis-video"
-      "amazonka-kinesis-video-archived-media"
-      "amazonka-kinesis-video-media"
-      "amazonka-kinesis-video-signaling"
-      "amazonka-kinesis-video-webrtc-storage"
-      "amazonka-kinesisanalyticsv2"
-      "amazonka-kms"
-      "amazonka-lakeformation"
-      "amazonka-lambda"
-      "amazonka-lex-models"
-      "amazonka-lex-runtime"
-      "amazonka-lexv2-models"
-      "amazonka-license-manager"
-      "amazonka-license-manager-linux-subscriptions"
-      "amazonka-license-manager-user-subscriptions"
-      "amazonka-lightsail"
-      "amazonka-location"
-      "amazonka-lookoutequipment"
-      "amazonka-lookoutmetrics"
-      "amazonka-lookoutvision"
-      "amazonka-m2"
-      "amazonka-macie"
-      "amazonka-maciev2"
-      "amazonka-managedblockchain"
-      "amazonka-marketplace-analytics"
-      "amazonka-marketplace-catalog"
-      "amazonka-marketplace-entitlement"
-      "amazonka-marketplace-metering"
-      "amazonka-mechanicalturk"
-      "amazonka-mediaconnect"
-      "amazonka-mediaconvert"
-      "amazonka-medialive"
-      "amazonka-mediapackage"
-      "amazonka-mediapackage-vod"
-      "amazonka-mediastore"
-      "amazonka-mediastore-dataplane"
-      "amazonka-mediatailor"
-      "amazonka-memorydb"
-      "amazonka-mgn"
-      "amazonka-migration-hub-refactor-spaces"
-      "amazonka-migrationhub"
-      "amazonka-migrationhub-config"
-      "amazonka-migrationhuborchestrator"
-      "amazonka-migrationhubstrategy"
-      "amazonka-ml"
-      "amazonka-mobile"
-      "amazonka-mq"
-      "amazonka-mtl"
-      "amazonka-mwaa"
-      "amazonka-neptune"
-      "amazonka-network-firewall"
-      "amazonka-networkmanager"
-      "amazonka-nimble"
-      "amazonka-oam"
-      "amazonka-omics"
-      "amazonka-opensearch"
-      "amazonka-opensearchserverless"
-      "amazonka-opsworks"
-      "amazonka-opsworks-cm"
-      "amazonka-organizations"
-      "amazonka-outposts"
-      "amazonka-panorama"
-      "amazonka-personalize"
-      "amazonka-personalize-events"
-      "amazonka-personalize-runtime"
-      "amazonka-pi"
-      "amazonka-pinpoint"
-      "amazonka-pinpoint-email"
-      "amazonka-pinpoint-sms-voice"
-      "amazonka-pinpoint-sms-voice-v2"
-      "amazonka-pipes"
-      "amazonka-polly"
-      "amazonka-pricing"
-      "amazonka-privatenetworks"
-      "amazonka-proton"
-      "amazonka-qldb"
-      "amazonka-qldb-session"
-      "amazonka-quicksight"
-      "amazonka-ram"
-      "amazonka-rbin"
-      "amazonka-rds"
-      "amazonka-rds-data"
-      "amazonka-redshift"
-      "amazonka-redshift-data"
-      "amazonka-redshift-serverless"
-      "amazonka-rekognition"
-      "amazonka-resiliencehub"
-      "amazonka-resource-explorer-v2"
-      "amazonka-resourcegroups"
-      "amazonka-resourcegroupstagging"
-      "amazonka-robomaker"
-      "amazonka-rolesanywhere"
-      "amazonka-route53"
-      "amazonka-route53-autonaming"
-      "amazonka-route53-domains"
-      "amazonka-route53-recovery-cluster"
-      "amazonka-route53-recovery-control-config"
-      "amazonka-route53-recovery-readiness"
-      "amazonka-route53resolver"
-      "amazonka-rum"
-      "amazonka-s3"
-      "amazonka-s3-encryption"
-      #"amazonka-s3-streaming"
-      "amazonka-s3outposts"
-      "amazonka-sagemaker"
-      "amazonka-sagemaker-a2i-runtime"
-      "amazonka-sagemaker-edge"
-      "amazonka-sagemaker-featurestore-runtime"
-      "amazonka-sagemaker-geospatial"
-      "amazonka-sagemaker-metrics"
-      "amazonka-sagemaker-runtime"
-      "amazonka-savingsplans"
-      "amazonka-scheduler"
-      "amazonka-schemas"
-      "amazonka-sdb"
-      "amazonka-secretsmanager"
-      "amazonka-securityhub"
-      "amazonka-securitylake"
-      "amazonka-serverlessrepo"
-      "amazonka-service-quotas"
-      "amazonka-servicecatalog"
-      "amazonka-servicecatalog-appregistry"
-      "amazonka-ses"
-      "amazonka-sesv2"
-      "amazonka-shield"
-      "amazonka-signer"
-      "amazonka-simspaceweaver"
-      "amazonka-sms"
-      "amazonka-sms-voice"
-      "amazonka-snow-device-management"
-      "amazonka-snowball"
-      "amazonka-sns"
-      "amazonka-sqs"
-      "amazonka-ssm"
-      "amazonka-ssm-contacts"
-      "amazonka-ssm-incidents"
-      "amazonka-ssm-sap"
-      "amazonka-sso"
-      "amazonka-sso-admin"
-      "amazonka-sso-oidc"
-      "amazonka-stepfunctions"
-      "amazonka-storagegateway"
-      "amazonka-sts"
-      "amazonka-support"
-      "amazonka-support-app"
-      "amazonka-swf"
-      "amazonka-synthetics"
-      #"amazonka-test"
-      "amazonka-textract"
-      "amazonka-timestream-query"
-      "amazonka-timestream-write"
-      "amazonka-transcribe"
-      "amazonka-transfer"
-      "amazonka-translate"
-      "amazonka-voice-id"
-      "amazonka-waf"
-      "amazonka-waf-regional"
-      "amazonka-wafv2"
-      "amazonka-wellarchitected"
-      "amazonka-wisdom"
-      "amazonka-workdocs"
-      "amazonka-worklink"
-      "amazonka-workmail"
-      "amazonka-workmailmessageflow"
-      "amazonka-workspaces"
-      "amazonka-workspaces-web"
-      "amazonka-xray"
-    ];
-    amazonkaServiceOverrides = (
-      lib.genAttrs amazonkaServices (
-        name:
-        lib.pipe super.${name} [
-          (setAmazonkaSourceRoot "lib/services/${name}")
-          (x: x)
-        ]
-      )
-    );
-  in
-  amazonkaServiceOverrides
-  // {
-    amazonka-core = lib.pipe (super.amazonka-core.override { memory = self.ram; }) [
-      (warnAfterVersion "2.0")
-      (setAmazonkaSourceRoot "lib/amazonka-core")
-      (addBuildDepends [
-        self.microlens
-        self.microlens-contra
-        self.microlens-pro
-      ])
-    ];
-    amazonka = lib.pipe super.amazonka [
-      (setAmazonkaSourceRoot "lib/amazonka")
-      (addBuildDepends [
-        self.tasty
-        self.tasty-hunit
-      ])
-      (warnAfterVersion "2.0")
-    ];
-    amazonka-s3-encryption = warnAfterVersion "2.0" (
-      setAmazonkaSourceRoot "lib/amazonka-s3-encryption" (
-        super.amazonka-s3-encryption.override { memory = self.ram; }
-      )
-    );
-    amazonka-test = warnAfterVersion "2.0" (
-      setAmazonkaSourceRoot "lib/amazonka-test" (doJailbreak super.amazonka-test)
-    );
-  }
-)
-
 # Cachix packages
 # Manually maintained
 // (
@@ -3756,7 +3344,7 @@ with haskellLib;
         drv:
         drv.override {
           nix = self.hercules-ci-cnix-store.nixPackage;
-          hnix-store-core = self.hnix-store-core_0_8_0_0;
+          hnix-store-core = self.hnix-store-core_0_9_0_0;
           hnix-store-nar = self.hnix-store-nar;
         }
       )
