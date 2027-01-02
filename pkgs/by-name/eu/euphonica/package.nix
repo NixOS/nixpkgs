@@ -27,6 +27,9 @@
   gnome,
   librsvg,
   webp-pixbuf-loader,
+  mpd,
+  # Provide mpd on PATH for the standalone player mode
+  withMpd ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -54,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   mesonBuildType = "release";
+
+  # Standalone mode spawns `mpd` from PATH; suffix so a user-provided mpd wins.
+  preFixup = lib.optionalString withMpd ''
+    gappsWrapperArgs+=(--suffix PATH : ${lib.makeBinPath [ mpd ]})
+  '';
 
   # Euphonica caches album art as WebP, and gdk-pixbuf's default loaders.cache
   # doesn't include a WebP loader, causing covers to fail to load repeatedly.
