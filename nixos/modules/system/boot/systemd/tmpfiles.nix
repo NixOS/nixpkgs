@@ -266,7 +266,7 @@ in
         "shutdown.target"
       ];
       conflicts = [ "shutdown.target" ];
-      restartTriggers = [ config.environment.etc."tmpfiles.d".source ];
+      partOf = [ "sysinit-reactivation.target" ];
 
       unitConfig.DefaultDependencies = false;
 
@@ -277,7 +277,7 @@ in
         SuccessExitStatus = "DATAERR CANTCREAT";
         ImportCredential = [
           "tmpfiles.*"
-          "loging.motd"
+          "login.motd"
           "login.issue"
           "network.hosts"
           "ssh.authorized_keys.root"

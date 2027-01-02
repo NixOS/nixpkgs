@@ -1,6 +1,7 @@
-# This runs to two scenarios but in one tests:
+# This runs three scenarios in one test:
 # - A post-sysinit service needs to be restarted AFTER tmpfiles was restarted.
 # - A service needs to be restarted BEFORE tmpfiles is restarted
+# - tmpfiles rules need to be reapplied even if they did not change
 
 { lib, ... }:
 
@@ -62,6 +63,10 @@ in
           "systemd-tmpfiles-setup.service"
           "systemd-tmpfiles-resetup.service"
         ];
+        before = [
+          "sysinit.target"
+          "sysinit-reactivation.target"
+        ];
         unitConfig.DefaultDependencies = false;
         serviceConfig.Type = "oneshot";
         serviceConfig.RemainAfterExit = true;
@@ -116,5 +121,10 @@ in
 
       switch("third")
       machine.succeed("test -e /run/third-created-by-post-sysinit")
+
+      with subtest("Unchanged tmpfiles rules are reapplied"):
+        machine.succeed("rm /run/third-needed-by-pre-sysinit-after-tmpfiles")
+        switch("third")
+        machine.succeed("test -e /run/third-needed-by-pre-sysinit-after-tmpfiles")
     '';
 }
