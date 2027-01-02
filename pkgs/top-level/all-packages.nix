@@ -3947,6 +3947,8 @@ with pkgs;
 
   jacinda = haskell.lib.compose.justStaticExecutables haskellPackages.jacinda;
 
+  janetPackages = recurseIntoAttrs (callPackage ../development/janet-modules { });
+
   lambda-lisp-blc = lambda-lisp;
 
   love = love_11;
