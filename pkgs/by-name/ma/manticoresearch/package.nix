@@ -39,16 +39,14 @@ let
   });
   cctz = stdenv.mkDerivation {
     pname = "manticore-cctz";
-    version = "0-unstable-2024-05-08";
+    version = "0-unstable-2026-01-09";
 
     src = fetchFromGitHub {
       owner = "manticoresoftware";
       repo = "cctz";
-      rev = "cf11f758e2532161c9e21c3ec2461b0fafb15853";
-      hash = "sha256-oXn6YowOg+9jaXXSX1fggkgE9o9xZ4hlmrpdpEHot68=";
+      rev = "8ca8e325cb3d8a0b768f7530d0e31a907982c6d4";
+      hash = "sha256-+haCZNKZBKRMCn3fyX29wRrtI/YecFGZ+6l/i8xNtOk=";
     };
-
-    patches = [ ./cctz-cmake-policy.patch ];
 
     nativeBuildInputs = [ cmake ];
     cmakeBuildDir = "build_dir"; # Avoid conflicts with the pre-existing `BUILD` file on case-insensitive FS
@@ -84,13 +82,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "manticoresearch";
-  version = "15.1.0";
+  version = "32.1.3";
 
   src = fetchFromGitHub {
     owner = "manticoresoftware";
     repo = "manticoresearch";
     tag = finalAttrs.version;
-    hash = "sha256-ESiM2D11o1QnctDzL7WQ+usad7nvs0YSPOpZzSfYv4Y=";
+    hash = "sha256-cjpQGJoFlAYehqTHGcja/Kd7eNGIFOghUKyj7I06Bgc=";
   };
 
   nativeBuildInputs = [
@@ -103,7 +101,6 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     boost
     cctz
-    columnar.dev
     croaring
     icu.dev
     libstemmer
@@ -115,6 +112,10 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   postPatch = ''
+    # Columnar is a git submodule upstream, which GitHub tarballs omit
+    cp -r ${columnar.src}/. mcl/
+    chmod -R u+w mcl
+
     sed -i 's/set ( Boost_USE_STATIC_LIBS ON )/set ( Boost_USE_STATIC_LIBS OFF )/' src/CMakeLists.txt
 
     # Skip jieba, it requires a bunch of additional dependencies
@@ -126,6 +127,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     "-DWITH_GALERA=0"
+    # Only use columnar's API headers from the `mcl` submodule; the runtime modules are built by columnar.nix
+    "-DMCL_LOCAL_RUNTIME=OFF"
     "-DWITH_ICU=1"
     # Supply our own packages rather than letting manticore download dependencies during build
     "-DWITH_ICU_FORCE_STATIC=OFF"
@@ -144,7 +147,6 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $out/lib/systemd/system
     cp ${finalAttrs.src}/dist/deb/manticore.service.in $out/lib/systemd/system/manticore.service
     substituteInPlace $out/lib/systemd/system/manticore.service \
-      --replace-fail "@CMAKE_INSTALL_FULL_RUNSTATEDIR@" "/var/lib/manticore" \
       --replace-fail "@CMAKE_INSTALL_FULL_BINDIR@" "$out/bin" \
       --replace-fail "@CMAKE_INSTALL_FULL_SYSCONFDIR@" "$out/etc"
 
