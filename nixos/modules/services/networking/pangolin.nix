@@ -11,6 +11,12 @@ let
   format = pkgs.formats.yaml { };
   finalSettings = lib.attrsets.recursiveUpdate options.services.pangolin.settings.default cfg.settings;
   cfgFile = format.generate "config.yml" finalSettings;
+  acmeSyncDir = "/run/pangolin-acme-sync";
+  acmeSyncPath = "${acmeSyncDir}/acme.json";
+  enableAcmeCertSync =
+    (finalSettings.flags.enable_acme_cert_sync or true)
+    && (finalSettings.acme.acme_http_endpoint or null) == null
+    && (finalSettings.acme.acme_json_path or null) == acmeSyncPath;
   # override the type to allow for optionality
   nullOrOpt = t: lib.types.nullOr t // { _optional = true; };
 
@@ -44,6 +50,7 @@ in
         inherit (format) type;
         default = {
           app.dashboard_url = "https://${cfg.dashboardDomain}";
+          acme.acme_json_path = acmeSyncPath;
           domains.domain1 = {
             base_domain = cfg.baseDomain;
             prefer_wildcard_cert = false;
@@ -66,6 +73,7 @@ in
         defaultText = lib.literalExpression ''
           {
             app.dashboard_url = "https://''${config.services.pangolin.dashboardDomain}";
+            acme.acme_json_path = "/run/pangolin-acme-sync/acme.json";
             domains.domain1 = {
               base_domain = cfg.baseDomain;
               prefer_wildcard_cert = false;
@@ -260,6 +268,28 @@ in
           group = "fossorial";
           mode = "0700";
         };
+      }
+      // lib.optionalAttrs enableAcmeCertSync {
+        "${acmeSyncDir}".d = {
+          user = "traefik";
+          group = "fossorial";
+          mode = "0750";
+        };
+        "${acmeSyncPath}".f = {
+          user = "traefik";
+          group = "fossorial";
+          mode = "0640";
+          argument = "{}";
+        };
+      };
+      paths = lib.mkIf enableAcmeCertSync {
+        pangolin-acme-sync = {
+          description = "Watch Traefik ACME storage for Pangolin certificate sync";
+          wantedBy = [ "multi-user.target" ];
+          pathConfig = {
+            PathChanged = "${cfg.dataDir}/config/letsencrypt/acme.json";
+          };
+        };
       };
       services = {
         pangolin = {
@@ -452,6 +482,48 @@ in
           after = [ "gerbil.service" ];
           requires = [ "gerbil.service" ];
           partOf = [ "gerbil.service" ];
+        };
+      }
+      // lib.optionalAttrs enableAcmeCertSync {
+        pangolin-acme-sync = {
+          description = "Sync Traefik ACME certificates for Pangolin";
+          wantedBy = [ "pangolin.service" ];
+          before = [ "pangolin.service" ];
+          after = [ "systemd-tmpfiles-setup.service" ];
+          startLimitIntervalSec = 0;
+          serviceConfig = {
+            Type = "oneshot";
+            User = "traefik";
+            Group = "fossorial";
+            UMask = "0027";
+            ProtectSystem = "strict";
+            ProtectHome = true;
+            PrivateTmp = true;
+            PrivateDevices = true;
+            PrivateNetwork = true;
+            NoNewPrivileges = true;
+            CapabilityBoundingSet = "";
+            ReadOnlyPaths = [ "-${cfg.dataDir}/config/letsencrypt" ];
+            ReadWritePaths = [ acmeSyncDir ];
+            ExecStart = lib.getExe (
+              pkgs.writeShellApplication {
+                name = "pangolin-acme-sync";
+                runtimeInputs = [ pkgs.coreutils ];
+                text = ''
+                  src=${lib.escapeShellArg "${cfg.dataDir}/config/letsencrypt/acme.json"}
+                  dst=${lib.escapeShellArg acmeSyncPath}
+                  tmp=${lib.escapeShellArg "${acmeSyncDir}/.acme.json.tmp"}
+                  if [ -s "$src" ]; then
+                    install -m 0640 "$src" "$tmp"
+                  else
+                    printf '{}' > "$tmp"
+                    chmod 0640 "$tmp"
+                  fi
+                  mv -f "$tmp" "$dst"
+                '';
+              }
+            );
+          };
         };
       };
     };
