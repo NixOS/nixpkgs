@@ -25,15 +25,29 @@ let
     lib.generators.toKeyValue { } environment
   );
 
-  healthchecksManageScript = pkgs.writeShellScriptBin "healthchecks-manage" ''
-    sudo=exec
-    if [[ "$USER" != "${cfg.user}" ]]; then
-      sudo='exec /run/wrappers/bin/sudo -u ${cfg.user} --preserve-env --preserve-env=PYTHONPATH'
-    fi
-    export $(cat ${environmentFile} | xargs)
-    ${lib.optionalString (cfg.settingsFile != null) "export $(cat ${cfg.settingsFile} | xargs)"}
-    $sudo ${pkg}/opt/healthchecks/manage.py "$@"
-  '';
+  healthchecksManageScript =
+    let
+      args = lib.escapeShellArgs (
+        [
+          "--uid=${cfg.user}"
+          "--gid=${cfg.group}"
+          "--property=EnvironmentFile=${environmentFile}"
+        ]
+        ++ lib.optional (cfg.settingsFile != null) "--property=EnvironmentFile=${cfg.settingsFile}"
+        ++ [
+          "--property=ReadWritePaths=${cfg.dataDir}"
+          "--pty"
+          "--wait"
+          "--collect"
+          "--service-type=exec"
+          "--"
+          "${lib.getBin pkg}/opt/healthchecks/manage.py"
+        ]
+      );
+    in
+    pkgs.writeShellScriptBin "healthchecks-manage" ''
+      exec ${lib.getExe' config.systemd.package "systemd-run"} ${args} "$@"
+    '';
 in
 {
   options.services.healthchecks = {
