@@ -4,40 +4,38 @@
   buildPythonPackage,
   fetchFromGitHub,
   setuptools,
-  asgiref,
+  aiohttp,
+  django,
   twisted,
-  pytest-benchmark,
   pytestCheckHook,
-  nix-update-script,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "prometheus-client";
-  version = "0.25.0";
+  version = "0.27.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "prometheus";
     repo = "client_python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vue/5ulOnKkYjiHYWgT6HZ5mhV2vqAstm44+zwm+po0=";
+    hash = "sha256-7DL2SPDEqISIrlxgzycxqoYzjOK2DNL1lecGJiQvOww=";
   };
 
   build-system = [ setuptools ];
 
-  dependencies = [ asgiref ];
-
-  optional-dependencies.twisted = [ twisted ];
+  optional-dependencies = {
+    aiohttp = [ aiohttp ];
+    django = [ django ];
+    twisted = [ twisted ];
+  };
 
   __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
-    pytest-benchmark
     pytestCheckHook
   ]
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-
-  pytestFlags = [ "--benchmark-disable" ];
 
   pythonImportsCheck = [ "prometheus_client" ];
 
@@ -46,13 +44,11 @@ buildPythonPackage (finalAttrs: {
     "test_instance_ip_grouping_key"
   ];
 
-  passthru.updateScript = nix-update-script { };
-
   meta = {
     description = "Prometheus instrumentation library for Python applications";
     homepage = "https://github.com/prometheus/client_python";
     changelog = "https://github.com/prometheus/client_python/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.dotlambda ];
   };
 })

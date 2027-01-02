@@ -3,6 +3,7 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch,
   hatchling,
   django,
   redis,
@@ -25,6 +26,14 @@ buildPythonPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-sd1qPPjr4MmS/74OIlmfNCVAJIVXLFC71cwn18n/wNk=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "prometheus-client-0.27.0-compat.patch";
+      url = "https://github.com/rq/django-rq/pull/848.patch";
+      hash = "sha256-ApN6SruTdiH5FjEZ0b6MYk2gFLrxvC/2q7hZtTy/HRw=";
+    })
+  ];
 
   build-system = [ hatchling ];
 
