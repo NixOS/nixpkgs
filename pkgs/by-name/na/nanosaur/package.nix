@@ -52,7 +52,7 @@ stdenv.mkDerivation {
       And you get to shoot at T-Rexes with nukes.
     '';
     homepage = "https://github.com/jorio/Nanosaur";
-    license = lib.licenses.cc-by-sa-40;
+    license = lib.licenses.cc-by-nc-sa-40;
     mainProgram = "Nanosaur";
     maintainers = with lib.maintainers; [
       iedame
