@@ -140,6 +140,7 @@ in
   compress-drv = callPackage ../build-support/compress-drv/test.nix { };
 
   fetchurl = recurseIntoAttrs (callPackages ../build-support/fetchurl/tests.nix { });
+  fetchipfs = recurseIntoAttrs (callPackages ../build-support/fetchipfs/tests.nix { });
   fetchtorrent = recurseIntoAttrs (callPackages ../build-support/fetchtorrent/tests.nix { });
   fetchpatch = recurseIntoAttrs (callPackages ../build-support/fetchpatch/tests.nix { });
   fetchpatch2 = recurseIntoAttrs (
