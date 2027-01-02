@@ -6,11 +6,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hyx";
-  version = "2026.01.11";
+  version = "2027.01.01";
 
   src = fetchurl {
     url = "https://yx7.cc/code/hyx/hyx-${lib.replaceStrings [ "-" ] [ "." ] finalAttrs.version}.tar.xz";
-    hash = "sha256-VQhjyeaiwOJhjBalYsjumV6IwdMOYqv99Oy4GbPE31Q=";
+    hash = "sha256-sMyTM+JmVoyM+8H4Pow0NRA7J4ze6nR6vnnz7og8Xpo=";
   };
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
