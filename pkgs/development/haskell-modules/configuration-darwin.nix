@@ -83,15 +83,6 @@ self: super:
         + (drv.postPatch or "");
       }
     ) super.x509-system;
-    crypton-x509-system = overrideCabal (
-      drv:
-      lib.optionalAttrs (!pkgs.stdenv.cc.nativeLibc) {
-        postPatch = ''
-          substituteInPlace System/X509/MacOS.hs --replace-fail security /usr/bin/security
-        ''
-        + (drv.postPatch or "");
-      }
-    ) super.crypton-x509-system;
     HsOpenSSL-x509-system = overrideCabal (
       drv:
       lib.optionalAttrs (!pkgs.stdenv.cc.nativeLibc) {
