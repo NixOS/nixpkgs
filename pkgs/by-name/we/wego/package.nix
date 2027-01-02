@@ -1,26 +1,37 @@
 {
   lib,
+  stdenv,
   buildGoModule,
   fetchFromGitHub,
+  installShellFiles,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "wego";
-  version = "2.4";
+  version = "3.1.1";
 
   src = fetchFromGitHub {
     owner = "schachmat";
     repo = "wego";
-    rev = finalAttrs.version;
-    sha256 = "sha256-RKVVOgM6eEWTHYb++AVTTjPLm/4R9SHFly4boRw9Ktw=";
+    tag = finalAttrs.version;
+    hash = "sha256-JUiVYHgXMhRVHgY3XPpyyYFq8+RN2agiqRyAQw0+pQU=";
   };
 
-  vendorHash = "sha256-PSl0bGzyG9XBZPi8+YzLNq3JEm7QtmfX0272xOgtbek=";
+  vendorHash = "sha256-65xkmL6eokQq36bh4tGsKxpV2B+Spojxc4B66f9FxGM=";
+
+  nativeBuildInputs = lib.optional (stdenv.buildPlatform.canExecute stdenv.hostPlatform) installShellFiles;
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    $out/bin/wego --man > wego.1
+    installManPage wego.1
+  '';
 
   meta = {
-    homepage = "https://github.com/schachmat/wego";
     description = "Weather app for the terminal";
+    homepage = "https://github.com/schachmat/wego";
+    changelog = "https://github.com/schachmat/wego/releases/tag/${finalAttrs.version}";
     license = lib.licenses.isc;
+    maintainers = with lib.maintainers; [ kordianbruck ];
     mainProgram = "wego";
   };
 })
