@@ -159,6 +159,17 @@ stdenv.mkDerivation (finalAttrs: {
         ]
       )
     }
+  ''
+  # Test execution defaults to 8 cores
+  + ''
+    export CHECK_J=1
+    if [ "''${enableParallelChecking-1}" ]; then
+      export CHECK_J=$NIX_BUILD_CORES
+    fi
+
+    checkFlags+=(
+      "CHECK_J=$CHECK_J"
+    )
   '';
 
   doCheck = true;
