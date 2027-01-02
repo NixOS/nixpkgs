@@ -16,9 +16,7 @@
 }:
 
 symlinkJoin {
-  pname = "codechecker";
-
-  inherit (codechecker-unwrapped) version meta;
+  inherit (codechecker-unwrapped) pname version meta;
 
   strictDeps = true;
   __structuredAttrs = true;

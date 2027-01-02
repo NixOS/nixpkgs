@@ -7,7 +7,7 @@
 # Starting the codechecker server currently breaks with Python 3.14
 # https://github.com/Ericsson/codechecker/issues/4773
 python313Packages.buildPythonApplication (finalAttrs: {
-  pname = "codechecker-unwrapped";
+  pname = "codechecker";
   version = "6.29.3";
   pyproject = true;
 
