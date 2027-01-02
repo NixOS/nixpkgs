@@ -6,16 +6,16 @@
 
 buildGoModule rec {
   pname = "helm-diff";
-  version = "3.15.14";
+  version = "3.15.16";
 
   src = fetchFromGitHub {
     owner = "databus23";
     repo = "helm-diff";
     rev = "v${version}";
-    hash = "sha256-48AepuUBNL5yVsH1pxiSsSsNczk/hLw/0wuaO5usbtQ=";
+    hash = "sha256-AUk3HeVJ90dRo7goVzVe9F0rLi7z/hbWEVHlrBMTy1w=";
   };
 
-  vendorHash = "sha256-RVwSHrzDV/FD8mXTElhflk1ghc+qrq3ikRt8QTz3Kgw=";
+  vendorHash = "sha256-SkpXsXfFtjuPNFWN3gso7CLXA3EKTDdt83hfFqRo8xU=";
 
   ldflags = [
     "-s"
