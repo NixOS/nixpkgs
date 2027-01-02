@@ -9,7 +9,7 @@
 }:
 
 let
-  version = "v2.1.0";
+  version = "2.2.0";
 
   mkFont =
     {
@@ -34,7 +34,7 @@ let
       inherit pname version;
 
       src = fetchzip {
-        url = "https://github.com/ahatem/IoskeleyMono/releases/download/${version}/${fileName}";
+        url = "https://github.com/ahatem/IoskeleyMono/releases/download/v${version}/${fileName}";
         stripRoot = false;
         inherit hash;
       };
@@ -57,38 +57,38 @@ in
 {
   # Standard
   standard = mkFont {
-    hash = "sha256-1WGAPwbfSG3fpssUTnHCTVI8eKNHSHWHdfdq4JUQ9ls=";
+    hash = "sha256-kZjfHO6jgTxvoO8IY1vbVOfwfyOK+G7yMvBHAbWQJTA=";
   };
 
   # Term
   term = mkFont {
     variant = "Term";
-    hash = "sha256-Ei6cRAMC9C62X8coHsTMvfPZfloiUp+A4HeT89df3pk=";
+    hash = "sha256-YBEV7pIOzc0zbmjnAEL0EXJ1/X0J/BOBsIyP3lP484A=";
   };
 
   # Term Nerd Font
   term-nf = mkFont {
     variant = "Term";
     isNF = true;
-    hash = "sha256-joAhNADErBErDqTrNelJ0ulGZCN/OUZ1SMYyU++7l6U=";
+    hash = "sha256-5rEQuzmTEW35FxGdPCnqtZGzdXltxQVdRp2F6LAMI74=";
   };
 
   # NL
   nl = mkFont {
     variant = "NL";
-    hash = "sha256-3zqO7W23Zcdz7L8cO0A8oAH0PQqYUNwKiKnAmN/Ja8s=";
+    hash = "sha256-hENSJWqYBRhISIxTs5+fff1mzMbBhCZcdkzn3hqOoC4=";
   };
 
   # NL Nerd Font
   nl-nf = mkFont {
     variant = "NL";
     isNF = true;
-    hash = "sha256-3eTVqMlLx/AF3aoTbQ68Qzhr5nQzWIKt4HWZZsH2yE0=";
+    hash = "sha256-liQriPHtNy0gPDNu6sw2cO3MrMy9aDAa5Qj7beNMuns=";
   };
 
   # Nerd Font Standard
   nf = mkFont {
     isNF = true;
-    hash = "sha256-b0mqhLeDT+uYPYiOKB+cxc5M1TtFkICKAmlcmW3IjDg=";
+    hash = "sha256-58wKG9DnaGKBdqjhue3hd9QEIHTBB6u4vExKCFKTt5g=";
   };
 }
