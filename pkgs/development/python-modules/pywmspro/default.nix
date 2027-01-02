@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pywmspro";
-  version = "0.4.2";
+  version = "0.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mback2k";
     repo = "pywmspro";
     tag = finalAttrs.version;
-    hash = "sha256-V23YvQ2J+Jj0FFhB0Z4h3vwl8Uz5TOX0/T6qox7pj+0=";
+    hash = "sha256-YWUuIBPWb0HE4W/2Y1AXjHjPMvk9+aMTlzfsdCrfMnM=";
   };
 
   build-system = [
