@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libhubbub";
-  version = "0.3.8";
+  version = "0.4.0";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/libhubbub-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-isHm9fPUjAUUHVk5FxlTQpDFnNAp78JJ60/brBAs1aU=";
+    hash = "sha256-G7IdCUGjT3UCYppQ1XzCc6Dy5+4qMrgynU76mA0l1Zg=";
   };
 
   nativeBuildInputs = [ pkg-config ];
