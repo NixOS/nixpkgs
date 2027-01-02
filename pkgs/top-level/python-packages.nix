@@ -1577,6 +1577,8 @@ self: super: with self; {
 
   atom = callPackage ../development/python-modules/atom { };
 
+  atom-tools = callPackage ../development/python-modules/atom-tools { };
+
   atomiclong = callPackage ../development/python-modules/atomiclong { };
 
   atomicwrites = callPackage ../development/python-modules/atomicwrites { };
@@ -5397,8 +5399,6 @@ self: super: with self; {
   dropmqttapi = callPackage ../development/python-modules/dropmqttapi { };
 
   ds-analysis-lib = callPackage ../development/python-modules/ds-analysis-lib { };
-
-  ds-reporting-lib = callPackage ../development/python-modules/ds-reporting-lib { };
 
   ds-server-lib = callPackage ../development/python-modules/ds-server-lib { };
 

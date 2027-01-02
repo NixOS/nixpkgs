@@ -12,22 +12,31 @@
   cvss,
   ds-xbom-lib,
   jsonschema,
+  packageurl-python,
+  pyyaml,
   referencing,
   rich,
   toml,
 
   # test
+  atom-tools,
   writableTmpDirAsHomeHook,
   pytestCheckHook,
   pytest-cov-stub,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "ds-analysis-lib";
   inherit (dep-scan) version src;
   pyproject = true;
 
-  sourceRoot = "${src.name}/packages/analysis-lib";
+  sourceRoot = "${finalAttrs.src.name}/packages/analysis-lib";
+
+  postPatch = ''
+    # Upstream omits nested atom and plugins schema subdirectories from package-data.
+    substituteInPlace pyproject.toml \
+      --replace-fail '"analysis_lib.evidence" = ["schemas/*.json"]' '"analysis_lib.evidence" = ["schemas/*.json", "schemas/*/*.json"]'
+  '';
 
   build-system = [
     setuptools
@@ -39,6 +48,8 @@ buildPythonPackage rec {
     cvss
     ds-xbom-lib
     jsonschema
+    packageurl-python
+    pyyaml
     referencing
     rich
     toml
@@ -47,6 +58,7 @@ buildPythonPackage rec {
   pythonImportsCheck = [ "analysis_lib" ];
 
   nativeCheckInputs = [
+    atom-tools
     writableTmpDirAsHomeHook
     pytestCheckHook
     pytest-cov-stub
@@ -61,4 +73,4 @@ buildPythonPackage rec {
       teams
       ;
   };
-}
+})
