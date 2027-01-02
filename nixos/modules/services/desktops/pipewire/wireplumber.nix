@@ -51,6 +51,29 @@ let
         relativePath
       ]) value
     ) scripts;
+
+  serviceHardeningOpts = {
+    # Upstream service sets `AmbientCapabilities=CAP_SYS_NICE`
+    CapabilityBoundingSet = [ "CAP_SYS_NICE" ];
+    PrivateTmp = true;
+    ProtectClock = true;
+    ProtectControlGroups = true;
+    ProtectHome = true;
+    ProtectHostname = true;
+    ProtectKernelLogs = true;
+    ProtectKernelModules = true;
+    ProtectKernelTunables = true;
+    ProtectSystem = "strict";
+    ReadWritePaths = [ "-/var/lib/pipewire" ];
+    RestrictAddressFamilies = [
+      "AF_BLUETOOTH"
+      "AF_NETLINK"
+      "AF_UNIX"
+    ];
+    RestrictNamespaces = true;
+    RestrictSUIDSGID = true;
+    UMask = "0007";
+  };
 in
 {
   meta.maintainers = [ maintainers.k900 ];
@@ -331,6 +354,7 @@ in
           DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/dbus/system_bus_socket";
         }
       );
+      systemd.services.wireplumber.serviceConfig = mkIf pwCfg.systemWide serviceHardeningOpts;
 
       systemd.user.services.wireplumber.environment = mkIf (!pwCfg.systemWide) pluginsEnv;
     };
