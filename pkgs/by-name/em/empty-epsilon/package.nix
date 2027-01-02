@@ -83,16 +83,21 @@ stdenv.mkDerivation {
     })
   ];
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    cmake
+    ninja
+    python3 # Script reference documentation
+  ];
   buildInputs = [
     serious-proton
     sfml
     glew
     libx11
-    python3
     glm_1_0_1
     SDL2
-    ninja
   ];
 
   cmakeFlags = [

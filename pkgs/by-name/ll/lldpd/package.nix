@@ -24,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-pie"
     "--with-snmp"
     "--with-systemdsystemunitdir=\${out}/lib/systemd/system"
+    "NETSNMP_CONFIG=${lib.getExe' (lib.getDev net-snmp) "net-snmp-config"}"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     "--with-launchddaemonsdir=no"
@@ -31,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-privsep-group=nogroup"
     "--with-privsep-user=nobody"
   ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config
@@ -42,11 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     net-snmp
     openssl
   ];
-
-  preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-    # Yes, this works and is required for cross :'/
-    export PATH=$PATH:${net-snmp.dev}/bin
-  '';
 
   enableParallelBuilding = true;
 
