@@ -109,7 +109,6 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-libmount-mount"
     "--with-pluginpath=${placeholder "lib"}/lib/libnfsidmap" # this installs libnfsidmap
     "--with-rpcgen=${buildPackages.rpcsvc-proto}/bin/rpcgen"
-    "--with-modprobedir=${placeholder "out"}/etc/modprobe.d"
     (
       if enableSystemd then
         "--with-systemd=${placeholder "out"}/etc/systemd/system"
