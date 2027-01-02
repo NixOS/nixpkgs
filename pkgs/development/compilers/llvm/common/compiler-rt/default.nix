@@ -184,6 +184,15 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "COMPILER_RT_DEFAULT_TARGET_ONLY" true)
     (lib.cmakeFeature "CMAKE_C_COMPILER_TARGET" stdenv.hostPlatform.config)
     (lib.cmakeFeature "CMAKE_ASM_COMPILER_TARGET" stdenv.hostPlatform.config)
+    # On 32-bit Arm the optimized FP assembly only assembles with clang's
+    # integrated assembler, not GNU as:
+    #
+    #   arm/divdf3.S:166: Error: syntax error --
+    #     `ldr r6,=(.L_reciptbl-0x80)-(.L_get_reciptbl+8)'
+    #
+    # Opting out is documented upstream in
+    # https://github.com/llvm/llvm-project/pull/161546
+    (lib.cmakeBool "COMPILER_RT_ARM_OPTIMIZED_FP" (!stdenv.hostPlatform.isAarch32 || stdenv.cc.isClang))
   ]
   ++ lib.optionals (useLLVM && haveLibc && stdenv.cc.libcxx == libcxx) [
     (lib.cmakeFeature "SANITIZER_CXX_ABI" "libcxxabi")
