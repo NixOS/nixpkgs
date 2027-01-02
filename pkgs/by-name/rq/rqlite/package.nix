@@ -1,11 +1,11 @@
 {
   lib,
-  buildGo127Module,
+  buildGoModule,
   fetchFromGitHub,
   stdenv,
 }:
 
-buildGo127Module (
+buildGoModule (
   finalAttrs:
   let
     cmdPackage = "github.com/rqlite/rqlite/v${lib.versions.major finalAttrs.version}/cmd";
@@ -14,16 +14,16 @@ buildGo127Module (
     __structuredAttrs = true;
 
     pname = "rqlite";
-    version = "10.9.1";
+    version = "10.11.2";
 
     src = fetchFromGitHub {
       owner = "rqlite";
       repo = "rqlite";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-74i8dbOdrSSU2OrHqYIr2p+ptN4Nqhfcl88agoN34R0=";
+      hash = "sha256-iBOLo+17nqocnGsTLRVmW6q2swi6EOeAFoFXKNSKodg=";
     };
 
-    vendorHash = "sha256-A4v0lzNRJSk5GX1Bti7fnDMATcvhNoVBFNfFPz0ACoQ=";
+    vendorHash = "sha256-auOR9gwVCw7SRT5MJ7rhEQtyQD/6vGxeTVbuljiES2c=";
 
     subPackages = [
       "cmd/rqlite"
@@ -41,15 +41,16 @@ buildGo127Module (
       "-X ${cmdPackage}.Buildtime=1970-01-01T00:00:00Z"
     ];
 
-    doCheck = true;
+    # The backup tests start a local HTTP server.
+    __darwinAllowLocalNetworking = finalAttrs.finalPackage.doCheck;
 
     meta = {
       description = "Lightweight, fault-tolerant, distributed relational database built on SQLite";
       homepage = "https://github.com/rqlite/rqlite";
       changelog = "https://github.com/rqlite/rqlite/blob/${finalAttrs.src.tag}/CHANGELOG.md";
       license = lib.licenses.mit;
-      mainProgram = "rqlite";
       maintainers = with lib.maintainers; [ iamanaws ];
+      mainProgram = "rqlite";
     };
   }
 )
