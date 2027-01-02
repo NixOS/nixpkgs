@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "p2pool";
-  version = "4.18.1";
+  version = "4.19";
 
   src = fetchFromGitHub {
     owner = "SChernykh";
     repo = "p2pool";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-4YMcQS+94seDI0abUGmNalhqA+08Gu5VYuxKYokbVuQ=";
+    hash = "sha256-naos+k1Lg1odApXk9jm8KuY7D567tR8+6zJSYW0URBc=";
     fetchSubmodules = true;
   };
 

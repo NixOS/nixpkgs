@@ -99,6 +99,17 @@ in
         '';
       };
 
+      subAddress = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+        description = ''
+          The Monero wallet's subaddress used for mining payouts. This address starts with an `8`.
+          It's recommended to store both your wallet and subaddress in an environment file to avoid it being saved in the nix store.
+          Requires {option}`services.p2pool.walletAddress` to be set.
+          See {option}`services.p2pool.environmentFile` for more details.
+        '';
+      };
+
       extraArgs = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [ ];
@@ -126,11 +137,13 @@ in
           ```
           # In environment file:
           WALLET_ADDRESS=888tNkZrPN6JsEgekjMnABU4TBzc2Dt29EPAvkRxbANsAnjyPbb3iQ1YBRk1UXcdRsiKc9dhwMVgN5S9cQUiyoogDavup3H
+          SUBADDRESS=8xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
           ```
 
           ```
           # Service config
           services.p2pool.walletAddress = "$WALLET_ADDRESS";
+          services.p2pool.subAddress = "$SUBADDRESS";
           ```
         '';
       };
@@ -138,14 +151,24 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    assertions = lib.singleton {
-      assertion = cfg.walletAddress != "";
-      message = ''
-        A wallet address must be specified.
-        It's recommended to set `services.p2pool.walletAddress` to an environment variable of your choosing and provide
-        a filepath to `services.p2pool.environmentFile` with the corresponding variable and value.
-      '';
-    };
+    assertions = [
+      {
+        assertion = cfg.subAddress == "" || cfg.walletAddress != "";
+        message = ''
+          In order to use a subaddress, a wallet address must be specified.
+          It's recommended to set `services.p2pool.subAddress` to an environment variable of your choosing and provide
+          a filepath to `services.p2pool.environmentFile` with the corresponding variable and value.
+        '';
+      }
+      {
+        assertion = cfg.walletAddress != "";
+        message = ''
+          A wallet address must be specified.
+          It's recommended to set `services.p2pool.walletAddress` to an environment variable of your choosing and provide
+          a filepath to `services.p2pool.environmentFile` with the corresponding variable and value.
+        '';
+      }
+    ];
 
     users.users.p2pool = {
       isSystemUser = true;
@@ -192,6 +215,9 @@ in
       + "${lib.optionalString (cfg.sidechain == "nano") " \\\n --nano"}"
       + "${lib.optionalString cfg.socks5.enable " \\\n--socks5 ${cfg.socks5.ip}:${toString cfg.socks5.port}"}"
       + "${lib.optionalString (cfg.walletAddress != "") " \\\n--wallet ${cfg.walletAddress}"}"
+      + "${lib.optionalString (
+        cfg.walletAddress != "" && cfg.subAddress != ""
+      ) " \\\n--subaddress ${cfg.subAddress}"}"
       + lib.optionalString (cfg.extraArgs != [ ]) (lib.strings.concatStringsSep " \\\n" cfg.extraArgs);
 
       serviceConfig = {
