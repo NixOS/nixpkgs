@@ -22,6 +22,7 @@ stdenv.mkDerivation (
   args
   // {
     inherit pname version src;
+    pos = args.pos or builtins.unsafeGetAttrPos "pname" args;
     patches = args.patches or patches.${pname} or [ ];
 
     buildInputs =
@@ -69,15 +70,7 @@ stdenv.mkDerivation (
     dontWrapQtApps = args.dontWrapQtApps or true;
 
     __structuredAttrs = true;
-  }
-)
-// {
-  meta =
-
-    let
-      pos = builtins.unsafeGetAttrPos "pname" args;
-    in
-    {
+    meta = {
       homepage = "https://www.qt.io/";
       description = "Cross-platform application framework for C++";
       license = with lib.licenses; [
@@ -90,7 +83,7 @@ stdenv.mkDerivation (
         nickcao
       ];
       platforms = lib.platforms.unix;
-      position = "${pos.file}:${toString pos.line}";
     }
     // (args.meta or { });
-}
+  }
+)

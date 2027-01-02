@@ -70,6 +70,7 @@ let
             meta = {
               license = lib.licenses.${license};
             }
+            // (args.meta or { })
             // (args.passthru or { });
           }
           // lib.optionalAttrs (type == "language") {
@@ -95,6 +96,7 @@ let
             "pname"
             "version"
             "passthru"
+            "meta"
           ]
         )
       ) { };
@@ -108,12 +110,14 @@ let
           pname,
           data,
           license,
+          meta ? { },
         }:
         mkWordpressDerivation {
           inherit type pname license;
           version = data.version;
 
           src = fetchWordpress type data;
+          inherit meta;
         }
       ) { };
 
