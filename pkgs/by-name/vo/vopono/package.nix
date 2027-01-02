@@ -1,6 +1,7 @@
 {
   lib,
   fetchCrate,
+  nftables,
   rustPlatform,
   pkg-config,
   aws-lc,
@@ -9,14 +10,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vopono";
-  version = "1.0.1";
+  version = "1.0.2";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-hYrA6A0pB8WW+/Q3gaBKBQ4pJp7kNvt+nRh66l14SRg=";
+    hash = "sha256-/zy5VKZO0dptLqM+4kVD3U9p/udgrxw/myjMSBYyDQU=";
   };
 
-  cargoHash = "sha256-vCHYYUXLhVZq09GPEBEtyumgJEMPqDTKuv7HIY65ToM=";
+  cargoHash = "sha256-KZEPvIO64pIqq9fDG+2IJSLyrF8RNgFmVrQM2dGSwno=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -24,6 +25,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     zstd
   ];
+
+  nativeCheckInputs = [ nftables ];
 
   meta = {
     description = "Run applications through VPN connections in network namespaces";
