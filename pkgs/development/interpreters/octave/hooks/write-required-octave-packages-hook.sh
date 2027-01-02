@@ -7,7 +7,7 @@ writeRequiredOctavePackagesPhase() {
     echo "Executing writeRequiredOctavePackagesPhase"
 
     mkdir -p $out/nix-support
-    echo ${requiredOctavePackages} > $out/nix-support/required-octave-packages
+    echo ${requiredOctavePackages[*]} > $out/nix-support/required-octave-packages
 }
 
 # Yes its a bit long...
