@@ -9,18 +9,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "pack";
-  version = "0.40.10";
+  version = "0.41.0";
 
   src = fetchFromGitHub {
     owner = "buildpacks";
     repo = "pack";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IRNtF09I9R6X1s5oRiUH31A+BIjZ3fSXq5yVSwXTceA=";
+    hash = "sha256-Yuv5eIszQ0qS5q1Fg6slAWQZ6ONVvVEHNLPMbp+OfAI=";
   };
 
   subPackages = [ "." ];
 
-  vendorHash = "sha256-mUfLk5teaJswky7ipTiPWfDeaAk6B7yq0E7mI19e6D4=";
+  vendorHash = "sha256-Qv8UyitEUopckTzpXjJ3deBeBGuOpUBJejRugaa1cR0=";
 
   ldflags = [
     "-s"
