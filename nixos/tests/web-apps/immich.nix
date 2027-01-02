@@ -82,5 +82,11 @@
     """ % token)
     assert sum(json.loads(res)["backupDatabase"]["jobCounts"].values()) >= 1
     machine.wait_until_succeeds("ls /var/lib/immich/backups/*.sql.gz")
+
+    with subtest("media location is not world-readable, also after a restart"):
+      machine.succeed("stat -c '%a' /var/lib/immich | grep -x 700")
+      machine.succeed("systemctl restart immich-server.service")
+      machine.wait_for_unit("immich-server.service")
+      machine.succeed("stat -c '%a' /var/lib/immich | grep -x 700")
   '';
 }
