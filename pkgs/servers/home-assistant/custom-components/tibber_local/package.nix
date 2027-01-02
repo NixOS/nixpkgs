@@ -8,13 +8,13 @@
 buildHomeAssistantComponent rec {
   owner = "marq24";
   domain = "tibber_local";
-  version = "2026.12.7";
+  version = "2027.1.0";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "ha-tibber-pulse-local";
     tag = version;
-    hash = "sha256-rEjM4p2wpmZCN1re3CyfHu2rPdvVCMON96dxUyLnsvY=";
+    hash = "sha256-xMneBZvkgK1zOosxP1xBncZ/hckdfsBBYs85WRwoqgU=";
   };
 
   dependencies = [
