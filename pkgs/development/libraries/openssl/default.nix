@@ -96,6 +96,7 @@ let
         "dev"
         "out"
         "man"
+        "devman"
         "doc"
       ]
       # Separate output for the runtime dependencies of the static build.
