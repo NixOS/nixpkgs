@@ -14,12 +14,12 @@
 let
   pygments = buildPythonPackage (finalAttrs: {
     pname = "pygments";
-    version = "2.21.0";
+    version = "2.21.1";
     pyproject = true;
 
     src = fetchPypi {
       inherit (finalAttrs) pname version;
-      hash = "sha256-YQynUcm8JJKzjrmjin+8k+27stcYLtrzTmauST3uXIw=";
+      hash = "sha256-U8b3TeAUGggqxDTiCLP0Z7RpiAS3W0Dl4VcPMxsEJD0=";
     };
 
     build-system = [ hatchling ];
