@@ -207,11 +207,17 @@ def populate_cache(initial: list[Path], recursive: bool =False) -> None:
                     raise
 
 
-def find_dependency(soname: str, soarch: str, soabi: str) -> Optional[Path]:
-    for lib, libabi in soname_cache[(soname, soarch)]:
-        if osabi_are_compatible(soabi, libabi):
-            return lib
-    return None
+def find_dependency(soname: str, soarch: str, soabi: str, binary: Path, rpaths: list[str]) -> Optional[Path]:
+    libs = [lib for lib, libabi in soname_cache[(soname, soarch)]
+            if osabi_are_compatible(soabi, libabi)]
+    if len(libs) > 1:
+        for rpath in rpaths:
+            if "$ORIGIN" not in rpath:
+                continue
+            for lib in libs:
+                if find_first_matching_rpath_with_origin(binary, lib, [rpath]):
+                    return lib
+    return libs[0] if libs else None
 
 
 def find_first_matching_rpath_with_origin(binary: Path, lib_dir: Path, rpaths: list[str]) -> Optional[Path]:
@@ -453,7 +459,7 @@ def auto_patchelf_file(
             elif is_libc and not keep_libc:
                 was_found = True
                 break
-            elif found_dependency := find_dependency(candidate.name, file_arch, file_osabi):
+            elif found_dependency := find_dependency(candidate.name, file_arch, file_osabi, path, existing_rpaths):
                 origin_rpath_entry = find_first_matching_rpath_with_origin(path, found_dependency, existing_rpaths) if preserve_origin else None
                 rpath.append(origin_rpath_entry or found_dependency)
                 dep = Dependency(file=path, name=candidate, found=True, location=found_dependency)
