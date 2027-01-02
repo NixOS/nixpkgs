@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sofar-modbus";
-  version = "0.34.0";
+  version = "0.35.2b1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "darkrain-nl";
     repo = "sofar-modbus";
     tag = finalAttrs.version;
-    hash = "sha256-8oe4Z/zvOQHpAQqMQ5PKMxaC5Zs+rFLsjzZjVX0pzlE=";
+    hash = "sha256-c0wFuz5z4EzsXM5CrAAZOL0EgRvYOs0PrjNIBAFWPxo=";
   };
 
   nativeBuildInputs = [
