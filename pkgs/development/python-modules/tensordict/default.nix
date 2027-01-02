@@ -15,7 +15,6 @@
   # dependencies
   cloudpickle,
   numpy,
-  pyvers,
   torch,
 
   # tests
@@ -25,14 +24,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tensordict";
-  version = "0.15.7";
+  version = "0.17.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pytorch";
     repo = "tensordict";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-btMoRcELxGwLCpYn1VFlSx1mitvQxUiOf5YFqlfsoyo=";
+    hash = "sha256-4OFPdxiFhmissu3pk/HjfJ9DQO618i3+P+0FYH3OKtg=";
   };
 
   build-system = [
@@ -49,7 +48,6 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     cloudpickle
     numpy
-    pyvers
     torch
   ];
 
@@ -65,10 +63,18 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
   ];
 
-  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-    # Hangs forever
-    "test/distributed/test_distributed.py"
-  ];
+  disabledTestPaths =
+    lib.optionals stdenv.hostPlatform.isDarwin [
+      # Hangs forever
+      "test/distributed/test_distributed.py"
+
+      # Requires loopback networking unavailable in the sandbox
+      "test/tensordict/test_packed.py::TestUnsupported::test_raises["
+    ]
+    ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+      # RuntimeError: Failed to initialize cpuinfo!
+      "test/tensordict/test_packed.py::TestStates::test_device"
+    ];
 
   disabledTests = [
     # Tests upstream's CI installer script (.github/scripts/install_ci_tool.sh), irrelevant here
@@ -79,12 +85,11 @@ buildPythonPackage (finalAttrs: {
 
     # hangs forever on some CPUs
     "test_map_iter_interrupt_early"
-
-    # AssertionError: assert 'a string!' == 'a metadata!'
-    "test_save_load_memmap"
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # RuntimeError: Failed to initialize cpuinfo!
+    "test_apply_keeps_lock[half"
+    "test_apply_locked_reads[half"
     "test_apply_none_buffer[half"
     "test_apply_none_buffer_and_nested_other[half"
     "test_apply_none_buffer_and_other[half"
@@ -94,7 +99,12 @@ buildPythonPackage (finalAttrs: {
     "test_cast_to"
     "test_casts"
     "test_dtype_shorthand_cast_filter"
+    "test_half_precision[torch.float16]"
+    "test_has_typed_tensordict_lazy_stack_stacks"
     "test_load_state_dict_not_a_leaf_order["
+    "test_method[float16-batch]"
+    "test_method[half-batch]"
+    "test_per_row_in_half_precision[torch.float16]"
     "test_td_params_cast"
     "test_to_dtype_cast_filter"
   ]
@@ -105,6 +115,10 @@ buildPythonPackage (finalAttrs: {
     "test_map_exception"
     "test_map"
     "test_multiprocessing"
+
+    # test_packed.py segfaults because MPS does not support pin_memory
+    # https://github.com/pytorch/pytorch/issues/86060
+    "test_method[pin_memory-"
   ];
 
   meta = {
