@@ -1288,6 +1288,7 @@ in
   nginx = import ./nginx { inherit lib runTest; };
   nifi = runTestOn [ "x86_64-linux" ] ./web-apps/nifi.nix;
   nightjar = runTest ./nightjar.nix;
+  nightscout = runTest ./nightscout.nix;
   nimdow = runTest ./nimdow.nix;
   nipap = runTest ./web-apps/nipap.nix;
   nitter = runTest ./nitter.nix;
