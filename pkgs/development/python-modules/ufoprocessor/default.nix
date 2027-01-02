@@ -14,12 +14,12 @@
 
 buildPythonPackage rec {
   pname = "ufoprocessor";
-  version = "1.14.1";
+  version = "1.14.6";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-/TjTzDWblBcbqNP9weTe/eIgas70+X11tIUDu4rAOwE=";
+    hash = "sha256-bN+407Bto7U/aZzsgtI38DdUFr/IOLQpisLgDApR+TA=";
   };
 
   build-system = [ setuptools-scm ];
