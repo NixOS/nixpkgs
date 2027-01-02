@@ -849,7 +849,6 @@ in
         type = types.enum [
           "virtio"
           "scsi"
-          "ide"
         ];
         default = "virtio";
         example = "scsi";
