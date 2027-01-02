@@ -9,16 +9,16 @@
 
 buildNpmPackage rec {
   pname = "semantic-release";
-  version = "25.0.9";
+  version = "26.0.3";
 
   src = fetchFromGitHub {
     owner = "semantic-release";
     repo = "semantic-release";
     rev = "v${version}";
-    hash = "sha256-ZDJ9yoZovMR+C9LJOqa4PhHG/TnUGfDv0stXmcm3wmc=";
+    hash = "sha256-Z0U4KnfruknR6+IKeANDo+yIK+eXd61m3IRGFZH/9TM=";
   };
 
-  npmDepsHash = "sha256-De5kBSqArFMczd6e/dgMQIRF8jAn3+2V5PQ6tS09TKI=";
+  npmDepsHash = "sha256-Q29gdEYUYu2InL2fYgFqWB8SEJXo37HsZCFsocvFY5Y=";
 
   dontNpmBuild = true;
 
