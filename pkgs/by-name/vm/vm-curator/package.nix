@@ -10,17 +10,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vm-curator";
-  version = "1.5.0";
+  version = "1.5.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "mroboff";
     repo = "vm-curator";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Yy2G8QKeqSy9BPuCK2mN9DvJhWXP2goEit+/d3ilMKM=";
+    hash = "sha256-URiDP+2o9U4E0O8DGrWSkgifxd9rq4mImjMyaNyLfqw=";
   };
 
-  cargoHash = "sha256-hTytwrh3QmDa/nZDMIggWElymJvYt75S893/buXlkfU=";
+  cargoHash = "sha256-6O7FPvxZg3CLtF4P8+cIZqBmBL+AGrnVvUKCX/cJGO8=";
 
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [ udev ];
