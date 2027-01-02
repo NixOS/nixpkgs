@@ -67,8 +67,8 @@ let
 in
 {
   tomcat9 = common {
-    version = "9.0.124";
-    hash = "sha256-8helujEzZ0LXPq+SiuAgIn5o2ndxA79AKhlR872Bfxo=";
+    version = "9.0.125";
+    hash = "sha256-zd6HWjEUyvETjdJMg8yX58SkXSPmlU1xtTj7RgfyEeA=";
   };
 
   tomcat10 = common {
