@@ -3,7 +3,9 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  common-updater-scripts,
   curl,
+  gawk,
   glslang,
   libevdev,
   libGL,
@@ -16,11 +18,14 @@
   libxinerama,
   libxrandr,
   mkLibretroCore,
+  nix,
   pkg-config,
   udev,
+  unstableGitUpdater,
+  writeShellApplication,
 }:
 let
-  # Keep in sync with GIT_TAG in Externals/mGBA/CMakeLists.txt
+  # Kept in sync with GIT_TAG in Externals/mGBA/CMakeLists.txt by the updateScript below
   mgba-src = fetchFromGitHub {
     owner = "mgba-emu";
     repo = "mgba";
@@ -84,6 +89,35 @@ mkLibretroCore {
     (cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
     (cmakeFeature "FETCHCONTENT_SOURCE_DIR_MGBA" "${mgba-src}")
   ];
+
+  passthru = {
+    inherit mgba-src; # For updateScript to use.
+
+    updateScript = lib.getExe (writeShellApplication {
+      name = "update-libretro-dolphin";
+      runtimeInputs = [
+        common-updater-scripts
+        gawk
+        nix
+      ];
+      text = ''
+        ${lib.escapeShellArgs (unstableGitUpdater {
+          hardcodeZeroVersion = true;
+        })}
+
+        src=$(nix-build --no-out-link -A "$UPDATE_NIX_ATTR_PATH.src")
+        rev=$(awk '$1 == "GIT_TAG" { print $2 }' "$src/Externals/mGBA/CMakeLists.txt")
+        if [[ ! "$rev" =~ ^[0-9a-f]{40}$ ]]; then
+          echo "error: expected one commit hash as GIT_TAG in Externals/mGBA/CMakeLists.txt, got '$rev'" >&2
+          exit 1
+        fi
+
+        if [[ "$rev" != "$(nix-instantiate --eval --raw -A "$UPDATE_NIX_ATTR_PATH.mgba-src.rev")" ]]; then
+          update-source-version "$UPDATE_NIX_ATTR_PATH" --ignore-same-version --source-key=mgba-src --rev="$rev"
+        fi
+      '';
+    });
+  };
 
   meta = {
     description = "Port of Dolphin to libretro";
