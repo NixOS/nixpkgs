@@ -66,6 +66,20 @@ let
         };
       }
 
+      Alternatively, instead of getting the credentials written to the store,
+      you can inject them into the `nix` daemon as environment variables loaded
+      from a file:
+
+        # /path/to/env/file
+        NIX_FACTORIO_USERNAME=my_factorio_username
+        NIX_FACTORIO_TOKEN=my_factorio_token
+
+        # configuration.nix
+        systemd.services = {
+          nix-daemon.serviceConfig.EnvironmentFile = "/path/to/env/file";
+          "nix-daemon@".serviceConfig.EnvironmentFile = "/path/to/env/file";
+        };
+
       Alternatively, instead of providing the username+token, you may manually
       download the release through https://factorio.com/download , then add it to
       the store using e.g.:
