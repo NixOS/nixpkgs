@@ -3,9 +3,8 @@
   stdenv,
   nixosTests,
   fetchFromGitHub,
-  fetchYarnDeps,
-  yarnConfigHook,
   rustPlatform,
+  yarn-berry_4,
   nodejs,
   pdfium,
   openssl,
@@ -24,47 +23,48 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stump";
-  version = "0.1.14";
+  version = "0.1.16";
 
   src = fetchFromGitHub {
     owner = "stumpapp";
     repo = "stump";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EkQId7cnqG0LGntwy8rEbrkPfqduGbD9VqlhGWsLuwk=";
+    hash = "sha256-kZE0Q/AUOQfgOAB0iWw0TLm+wAP3L6IVl+lSTFVa15k=";
   };
 
-  frontend = stdenv.mkDerivation {
+  frontend = stdenv.mkDerivation (finalAttrs': {
     pname = "stump-frontend";
     inherit (finalAttrs) src version;
 
-    yarnOfflineCache = fetchYarnDeps {
-      yarnLock = finalAttrs.src + "/yarn.lock";
-      hash = "sha256-a48gfef+LHb/KW1cV8qTKjMwva3v18Oz7fiRhzoq+QI=";
+    missingHashes = ./missing-hashes.json;
+    yarnOfflineCache = yarn-berry_4.fetchYarnBerryDeps {
+      inherit (finalAttrs') src missingHashes;
+      hash = "sha256-KlmAbXIRPu0rUbLvE6Zm0ZX9g2UMjnm3SF5g3LaBI4s=";
     };
 
     nativeBuildInputs = [
-      yarnConfigHook
+      yarn-berry_4
+      yarn-berry_4.yarnBerryConfigHook
       nodejs
     ];
 
+    # skip mobile workspace postinstall script
+    env.YARN_ENABLE_SCRIPTS = "false";
+
     buildPhase = ''
       runHook preBuild
-
-      pushd apps/web
-      node ./node_modules/.bin/vite build
-      popd
-
+      yarn workspace @stump/web build
       runHook postBuild
     '';
 
     installPhase = ''
       mv ./apps/web/dist $out
     '';
-  };
+  });
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-Ht7dueO7J7TAnMZnK0P36oDBlJYiTpKfJixq4ptCXJw=";
+  cargoHash = "sha256-qOex4LxlBuh8auit7Wx/CuO21HKNULgDeXIuYpZeyJI=";
 
   cargoBuildFlags = [
     "--package"
