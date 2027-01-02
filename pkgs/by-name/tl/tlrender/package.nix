@@ -52,13 +52,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tlrender";
-  version = "0.29.0";
+  version = "0.30.0";
 
   src = fetchFromGitHub {
     owner = "grizzlypeak3d";
     repo = "tlRender";
     tag = finalAttrs.version;
-    hash = "sha256-nnYTQZCoH4N/k7HCWZ3ilAg6p9xticVpm4iylgc+Wog=";
+    hash = "sha256-H59BdA0UpaM/MSGXdeWreeDYWFj0Pz+Dzh2x90IcDXs=";
   };
 
   nativeBuildInputs = [
