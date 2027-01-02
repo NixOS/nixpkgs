@@ -133,6 +133,7 @@
   ./hardware/video/webcam/ipu6.nix
   ./hardware/video/webcam/ipu7.nix
   ./hardware/wooting.nix
+  ./hardware/xencelabs.nix
   ./hardware/xone.nix
   ./hardware/xpadneo.nix
   ./i18n/input-method/default.nix
