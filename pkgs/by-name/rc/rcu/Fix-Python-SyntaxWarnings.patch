@@ -38,7 +38,7 @@ index 0c78adf..f4d9d2e 100644
                             name)
          return sanitized
 diff --git a/src/model/rcu.py b/src/model/rcu.py
-index aa3034f..fc5d479 100644
+index a5f9c63..4f29435 100644
 --- a/src/model/rcu.py
 +++ b/src/model/rcu.py
 @@ -309,7 +309,7 @@ class RCU:
@@ -118,7 +118,7 @@ index 75833a8..a6b5b51 100644
          # no empty ones
          for ri in ret:
 diff --git a/src/panes/notebooks/pane.py b/src/panes/notebooks/pane.py
-index 50d8eaa..6fb137f 100644
+index 91e95ab..1bf30c0 100644
 --- a/src/panes/notebooks/pane.py
 +++ b/src/panes/notebooks/pane.py
 @@ -82,11 +82,11 @@ class NotebooksPane(UIController):
@@ -129,17 +129,17 @@ index 50d8eaa..6fb137f 100644
 -        '^3\.[0-4]\.[0-9]+\.[0-9]+$',
 -        '^3\.[0-9]\.[0-9]\.[0-9]+$',
 -        '^3\.1[0-9]\.[0-9]\.[0-9]+$',
--        '^3\.2[0-7]\.[0-9]\.[0-9]+$'
+-        '^3\.2[0-9]\.[0-9]\.[0-9]+$'
 +        r'^[1-2]\.[0-9]+\.[0-9]+\.[0-9]+$',
 +        r'^3\.[0-4]\.[0-9]+\.[0-9]+$',
 +        r'^3\.[0-9]\.[0-9]\.[0-9]+$',
 +        r'^3\.1[0-9]\.[0-9]\.[0-9]+$',
-+        r'^3\.2[0-7]\.[0-9]\.[0-9]+$'
++        r'^3\.2[0-9]\.[0-9]\.[0-9]+$'
      ]
  
      cli_args = [('--list-documents', True, None, 'list documents by ID, Name, and Timestamp'),
 diff --git a/src/panes/splash/pane.py b/src/panes/splash/pane.py
-index b0fcc7f..f9e36f5 100644
+index 8f63af8..f413b20 100644
 --- a/src/panes/splash/pane.py
 +++ b/src/panes/splash/pane.py
 @@ -82,11 +82,11 @@ class SplashPane(UIController):
@@ -150,12 +150,12 @@ index b0fcc7f..f9e36f5 100644
 -        '^3\.[0-4]\.[0-9]+\.[0-9]+$',
 -        '^3\.[0-9]\.[0-9]\.[0-9]+$',
 -        '^3\.1[0-9]\.[0-9]\.[0-9]+$',
--        '^3\.2[0-7]\.[0-9]\.[0-9]+$'
+-        '^3\.2[0-9]\.[0-9]\.[0-9]+$'
 +        r'^[1-2]\.[0-9]+\.[0-9]+\.[0-9]+$',
 +        r'^3\.[0-4]\.[0-9]+\.[0-9]+$',
 +        r'^3\.[0-9]\.[0-9]\.[0-9]+$',
 +        r'^3\.1[0-9]\.[0-9]\.[0-9]+$',
-+        r'^3\.2[0-7]\.[0-9]\.[0-9]+$'
++        r'^3\.2[0-9]\.[0-9]\.[0-9]+$'
      ]
  
      @classmethod
@@ -182,7 +182,7 @@ index b0fcc7f..f9e36f5 100644
          out = out.strip().splitlines()
          if len(err):
 diff --git a/src/panes/templates/pane.py b/src/panes/templates/pane.py
-index 352595a..b0ccc9d 100644
+index 68f8391..2a01a31 100644
 --- a/src/panes/templates/pane.py
 +++ b/src/panes/templates/pane.py
 @@ -47,11 +47,11 @@ class TemplatesPane(UIController):
@@ -193,12 +193,12 @@ index 352595a..b0ccc9d 100644
 -        '^3\.[0-4]\.[0-9]+\.[0-9]+$',
 -        '^3\.[0-9]\.[0-9]\.[0-9]+$',
 -        '^3\.1[0-9]\.[0-9]\.[0-9]+$',
--        '^3\.2[0-7]\.[0-9]\.[0-9]+$'
+-        '^3\.2[0-9]\.[0-9]\.[0-9]+$'
 +        r'^[1-2]\.[0-9]+\.[0-9]+\.[0-9]+$',
 +        r'^3\.[0-4]\.[0-9]+\.[0-9]+$',
 +        r'^3\.[0-9]\.[0-9]\.[0-9]+$',
 +        r'^3\.1[0-9]\.[0-9]\.[0-9]+$',
-+        r'^3\.2[0-7]\.[0-9]\.[0-9]+$'
++        r'^3\.2[0-9]\.[0-9]\.[0-9]+$'
      ]
  
      @classmethod

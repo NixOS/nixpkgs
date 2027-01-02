@@ -19,7 +19,7 @@
 }:
 python3Packages.buildPythonApplication rec {
   pname = "rcu";
-  version = "5.1.1";
+  version = "5.1.3";
 
   pyproject = false;
 
@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication rec {
     let
       src-tarball = requireFile {
         name = "rcu-${version}-source.tar.gz";
-        hash = "sha256-6O2WULD4QAq20ax67gcr8DoNWehoIoFc1LGXFxROTLA=";
+        hash = "sha256-ew3Y3s9u6fyjp/2OmYjc6o3dQcbzRk1LE8qtjQCxWTo=";
         url = "https://www.davisr.me/projects/rcu/";
         meta = {
           # `requireFile` sets `lib.licenses.unfree` by default
@@ -46,10 +46,13 @@ python3Packages.buildPythonApplication rec {
   # These compatibility patches have been submitted upstream to the RCU developer via email.
   #
   # - Port-to-paramiko-5.x.patch: RCU vendors an old `transport.py` from paramiko.
-  #   This patch removes references to GSSAPI and SHA-1 Key Exchanges that were dropped in paramiko 5.0.0.
-  # - Fix-urllib-cafile.patch: Replaces the `cafile` kwarg in urllib (removed in Python 3.10) with an ssl context to fix the updater.
-  # - Fix-Python-SyntaxWarnings.patch: Converts regex strings with invalid escapes to raw strings to fix Python 3.12+ warnings.
-  #   Without this patch, these invalid escape sequences will become hard SyntaxErrors in Python 3.16.
+  #   This patch removes references to DSA keys (dropped in paramiko 4.0) and GSSAPI
+  #   / SHA-1 key exchanges (dropped in paramiko 5.0).
+  # - Fix-urllib-cafile.patch: Replaces the `cafile` kwarg in urllib (deprecated in
+  #   Python 3.6, removed in 3.13) with an ssl context to fix the updater.
+  # - Fix-Python-SyntaxWarnings.patch: Converts regex strings with invalid escapes to
+  #   raw strings to fix Python 3.12+ warnings. Without this patch, these invalid
+  #   escape sequences will eventually become hard SyntaxErrors.
   patches = [
     ./Port-to-paramiko-5.x.patch
     ./Fix-urllib-cafile.patch
