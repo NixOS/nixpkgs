@@ -21,12 +21,12 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.8.6";
+  version = "2.8.7";
   pname = "dar";
 
   src = fetchzip {
     url = "mirror://sourceforge/dar/dar-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-wO2W/iZwbaytduQE8DOGtgLXd92nm8CGafZaoygwRJY=";
+    sha256 = "sha256-5HhiFknTHwLqIqNvxmPaFrkcIaNbW9mGtmJBGBwkNdk=";
   };
 
   outputs = [
