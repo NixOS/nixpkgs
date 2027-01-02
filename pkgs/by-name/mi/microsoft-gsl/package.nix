@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "microsoft-gsl";
-  version = "4.2.2";
+  version = "5.0.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Microsoft";
     repo = "GSL";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nWPjUPDx6Wp2BkREkZV+Nr9AUeUzpKlQ5c1CPp2Ks+M=";
+    hash = "sha256-XpaDcqmjuYFgHSYqpp3b8VwmN29LloftU/81NNdYefU=";
   };
 
   nativeBuildInputs = [
@@ -32,7 +32,11 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # C++17 required by latest gtest
-  env.NIX_CFLAGS_COMPILE = "-std=c++17";
+  env.NIX_CFLAGS_COMPILE = toString (
+    [ "-std=c++17" ]
+    # upstream tests use -Weverything -Werror
+    ++ lib.optionals stdenv.cc.isClang [ "-Wno-error" ]
+  );
 
   doCheck = true;
 
