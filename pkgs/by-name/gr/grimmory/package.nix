@@ -12,8 +12,6 @@
   jdk25_headless,
   libarchive,
   libepubgen,
-  ffmpeg-headless,
-  kepubify,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "grimmory";
@@ -41,8 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    ffmpeg-headless
-    kepubify
     libarchive
     libepubgen
   ];
