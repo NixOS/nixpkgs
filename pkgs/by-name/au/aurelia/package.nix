@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   checkType = "debug";
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^v([0-9.]+)$" ]; };
 
   meta = {
     description = "Headless command-line Steam client";
