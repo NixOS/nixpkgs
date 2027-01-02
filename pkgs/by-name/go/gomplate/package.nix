@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gomplate";
-  version = "5.3.2";
+  version = "5.3.3";
 
   src = fetchFromGitHub {
     owner = "hairyhenderson";
     repo = "gomplate";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cCa+i56lveGiNRS/O+0T/8TR1k5BRM2j4qlGlwktTbU=";
+    hash = "sha256-MHh4yCp+b88xKn2rtA5kpFz6Zv6hAR4rxm85I4fdjls=";
   };
 
-  vendorHash = "sha256-XPuHKPvV7w/r/aIvXplTTFx7P0qHgoM4PtqGVhMR4lw=";
+  vendorHash = "sha256-NwluxTPoROUTaV3+E0mAX3+Fc/YdUAuBzv0Oow4fC+g=";
 
   ldflags = [
     "-s"
