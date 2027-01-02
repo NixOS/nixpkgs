@@ -1,0 +1,86 @@
+diff --git a/src/Helpers/AppUpdate.cs b/src/Helpers/AppUpdate.cs
+index 3a91f4b..f2b6a66 100644
+--- a/src/Helpers/AppUpdate.cs
++++ b/src/Helpers/AppUpdate.cs
+@@ -10,7 +10,7 @@ public static class AppUpdate
+     public readonly record struct Release(string Version, string DownloadUrl, string PageUrl);
+ 
+     /// <summary>Off by default. NixOS updates through nixos-rebuild, which installs the latest release.</summary>
+-    public static bool BetaChannel => AppConfig.Is("beta_channel") && !Platform.Linux.NixOS.IsNixOS;
++    public static bool BetaChannel => AppConfig.Is("beta_channel") && !Platform.Linux.NixOS.IsNixManaged;
+ 
+     /// <summary>The newest release of the channel, and if a build of version current gets it. getJson reads a GitHub API URL.</summary>
+     public static async Task<(Release Latest, bool IsNewer)> CheckAsync(
+diff --git a/src/UI/Views/ExtraWindow.axaml.cs b/src/UI/Views/ExtraWindow.axaml.cs
+index 6e56957..f631248 100644
+--- a/src/UI/Views/ExtraWindow.axaml.cs
++++ b/src/UI/Views/ExtraWindow.axaml.cs
+@@ -176,7 +176,7 @@ public partial class ExtraWindow : Window
+         InitNvidiaPowerdBattery();
+         InitRenderModeCombo();
+         // NixOS updates through nixos-rebuild, which installs the latest release.
+-        rowBetaChannel.IsVisible = !NixOS.IsNixOS;
++        rowBetaChannel.IsVisible = !NixOS.IsNixManaged;
+         checkHoverHelp.Content = HoverHelp.ToggleLabel;
+ 
+         // System Tray Icons
+diff --git a/src/UI/Views/UpdatesWindow.axaml.cs b/src/UI/Views/UpdatesWindow.axaml.cs
+index ad9ad57..ef64b9c 100644
+--- a/src/UI/Views/UpdatesWindow.axaml.cs
++++ b/src/UI/Views/UpdatesWindow.axaml.cs
+@@ -85,7 +85,8 @@ public partial class UpdatesWindow : Window
+         // NixOS: removal is declarative (services.ghelper.enable = false +
+         // rebuild, or install-local.sh --uninstall); the in-app uninstall
+         // can't remove module-managed files, so hide it.
+-        buttonSysFilesUninstall.IsVisible = !Platform.Linux.NixOS.IsNixOS;
++        buttonSysFilesFix.IsVisible = !Platform.Linux.NixOS.IsNixManaged;
++        buttonSysFilesUninstall.IsVisible = !Platform.Linux.NixOS.IsNixManaged;
+     }
+ 
+     private void ButtonRefresh_Click(object? sender, RoutedEventArgs e)
+@@ -569,10 +570,22 @@ public partial class UpdatesWindow : Window
+ 
+         // Check for G-Helper Linux self-update
+         panelSelfUpdate.Children.Clear();
+-        panelSelfUpdate.Children.Add(labelSelfUpdateStatus);
+-        labelSelfUpdateStatus.Text = Labels.Get("checking_updates");
+-        labelSelfUpdateStatus.Foreground = ColorDim;
+-        Task.Run(async () => await CheckSelfUpdateAsync());
++        if (Platform.Linux.NixOS.IsNixManaged)
++        {
++            panelSelfUpdate.Children.Add(new TextBlock
++            {
++                Text = $"v{Helpers.AppConfig.AppVersion} (managed by Nix)",
++                Foreground = ColorDim,
++                FontSize = 12,
++            });
++        }
++        else
++        {
++            panelSelfUpdate.Children.Add(labelSelfUpdateStatus);
++            labelSelfUpdateStatus.Text = Labels.Get("checking_updates");
++            labelSelfUpdateStatus.Foreground = ColorDim;
++            Task.Run(async () => await CheckSelfUpdateAsync());
++        }
+ 
+         if (isLenovo)
+         {
+@@ -714,6 +727,9 @@ public partial class UpdatesWindow : Window
+ 
+     internal static async Task DownloadAndInstallUpdate(string downloadUrl, Button btn)
+     {
++        if (Platform.Linux.NixOS.IsNixManaged)
++            return;
++
+         // NixOS: the binary is in the read-only /nix/store and can't be
+         // replaced in place; a generic binary wouldn't run anyway. Updating
+         // goes through nixos-rebuild instead - see RunNixOSUpdate.
+@@ -1421,7 +1437,7 @@ public partial class UpdatesWindow : Window
+ 
+     public static void CheckForUpdateAtStartup(Window owner)
+     {
+-        if (Helpers.AppConfig.Is("skip_update_prompt"))
++        if (Platform.Linux.NixOS.IsNixManaged || Helpers.AppConfig.Is("skip_update_prompt"))
+             return;
+ 
+         Task.Run(async () =>

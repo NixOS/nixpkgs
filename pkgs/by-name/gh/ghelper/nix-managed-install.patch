@@ -1,0 +1,283 @@
+diff --git a/src/App.axaml.cs b/src/App.axaml.cs
+index c9521a7..9d9d83d 100644
+--- a/src/App.axaml.cs
++++ b/src/App.axaml.cs
+@@ -245,7 +245,7 @@ public class App : Application
+             // Warn if udev rules are not installed (sysfs writes will fail).
+             // NixOS: the module provides udev rules via services.udev.packages.
+             if (!Platform.Linux.NixOS.SkipUdevWarning
+-                && !File.Exists("/etc/udev/rules.d/90-ghelper.rules"))
++                && Platform.Linux.NixOS.InstalledUdevRulePath() == null)
+             {
+                 Logger.WriteLine("WARNING: udev rules not installed - sysfs writes will fail. Run install.sh for full functionality.");
+                 System?.ShowNotification(Labels.Get("setup_required"),
+diff --git a/src/Helpers/Diagnostics.cs b/src/Helpers/Diagnostics.cs
+index 1dcaa64..06d5f03 100644
+--- a/src/Helpers/Diagnostics.cs
++++ b/src/Helpers/Diagnostics.cs
+@@ -1512,16 +1512,17 @@ public static class Diagnostics
+     {
+         sb.AppendLine("--- Install State ---");
+ 
+-        var udevExists = File.Exists("/etc/udev/rules.d/90-ghelper.rules");
++        var udevPath = Platform.Linux.NixOS.InstalledUdevRulePath();
++        var udevExists = udevPath != null;
+         sb.AppendLine($"  udev rules: {(udevExists ? "installed" : "NOT FOUND")}");
+ 
+-        if (udevExists)
++        if (udevPath != null)
+         {
+             var udevVersion = "unknown";
+             try
+             {
+                 // Read first 5 lines to find version comment
+-                foreach (var line in File.ReadLines("/etc/udev/rules.d/90-ghelper.rules").Take(5))
++                foreach (var line in File.ReadLines(udevPath).Take(5))
+                 {
+                     if (line.StartsWith("# Version:"))
+                     {
+diff --git a/src/Helpers/NativeLibExtractor.cs b/src/Helpers/NativeLibExtractor.cs
+index b077840..5985eb8 100644
+--- a/src/Helpers/NativeLibExtractor.cs
++++ b/src/Helpers/NativeLibExtractor.cs
+@@ -137,6 +137,13 @@ public static class NativeLibExtractor
+     /// </summary>
+     public static string? FindTool(string toolName)
+     {
++        if (Platform.Linux.NixOS.IsNixManaged)
++        {
++            var nixPath = FindToolOnPath(toolName);
++            if (nixPath != null)
++                return nixPath;
++        }
++
+         var extracted = ExtractFromResources(toolName);
+         if (extracted != null)
+             return extracted;
+@@ -148,6 +155,16 @@ public static class NativeLibExtractor
+             return cached;
+         }
+ 
++        var onPath = FindToolOnPath(toolName);
++        if (onPath != null)
++            return onPath;
++
++        Logger.WriteLine($"NativeLibExtractor: FindTool({toolName}) not found");
++        return null;
++    }
++
++    private static string? FindToolOnPath(string toolName)
++    {
+         try
+         {
+             var psi = new ProcessStartInfo
+@@ -175,7 +192,6 @@ public static class NativeLibExtractor
+             Logger.WriteLine($"NativeLibExtractor: FindTool({toolName}) PATH lookup failed: {ex.Message}");
+         }
+ 
+-        Logger.WriteLine($"NativeLibExtractor: FindTool({toolName}) not found");
+         return null;
+     }
+ 
+diff --git a/src/Install/Installer.cs b/src/Install/Installer.cs
+index 884eb40..79b151b 100644
+--- a/src/Install/Installer.cs
++++ b/src/Install/Installer.cs
+@@ -526,7 +526,7 @@ public static partial class Installer
+         // NixOS: files live at Nix-provided locations (PATH, system profile,
+         // declarative udev/sudoers/modules) instead of the FHS paths. Verify
+         // those instead of the hardcoded Dest so the panel reflects reality.
+-        if (Platform.Linux.NixOS.IsNixOS)
++        if (Platform.Linux.NixOS.IsNixManaged)
+             return ComputeStateNixOS(f);
+ 
+         // Capability-gated files (e.g. the GPU boot service on iGPU-only hardware)
+@@ -635,9 +635,8 @@ public static partial class Installer
+                     ? FileState.Ok : FileState.Missing;
+ 
+             case "udev_rules":
+-                // Module ships these via services.udev.packages (symlink into
+-                // /etc/udev/rules.d from the read-only store).
+-                return File.Exists(Platform.Linux.NixOS.UdevRulePath)
++                // Package ships 70-ghelper.rules (also accept legacy 90-ghelper.rules).
++                return Platform.Linux.NixOS.InstalledUdevRulePath() != null
+                     ? FileState.Ok : FileState.Missing;
+ 
+             case "sudoers":
+@@ -689,7 +688,7 @@ public static partial class Installer
+         "ryzenadj" => Platform.Linux.NixOS.ResolveRyzenadj() ?? f.Dest,
+         "desktop" => Platform.Linux.NixOS.DesktopFilePath() ?? f.Dest,
+         "icon" => Platform.Linux.NixOS.IconFilePath() ?? f.Dest,
+-        "udev_rules" => f.Dest,   // real (store symlink into /etc)
++        "udev_rules" => Platform.Linux.NixOS.InstalledUdevRulePath() ?? Platform.Linux.NixOS.UdevRulePath,
+         "autostart" => f.Dest,   // real (user dir)
+         "sudoers" => "security.sudo.extraRules (declarative)",
+         "kernel_modules" => "boot.kernelModules (uinput, i2c-dev)",
+@@ -771,7 +770,7 @@ public static partial class Installer
+         // NixOS: the sudoers rule references the nix store paths. The resolvers
+         // already return the store path (symlink followed), which is what the
+         // app invokes and what the NOPASSWD rule grants - match against those.
+-        if (Platform.Linux.NixOS.IsNixOS)
++        if (Platform.Linux.NixOS.IsNixManaged)
+         {
+             gpuHelperPath = Platform.Linux.NixOS.ResolveGpuHelper() ?? gpuHelperPath;
+             blockHelperPath = Platform.Linux.NixOS.ResolveGpuBlockHelper() ?? blockHelperPath;
+@@ -899,7 +898,8 @@ public static partial class Installer
+     /// whose state is "Not verified" (e.g. the unreadable sudoers rule) is
+     /// included so the per-row buttons collectively match the global fix.</summary>
+     private static bool IsRepairable(FileResult r)
+-        => IsProblem(r.State) || (r.State == FileState.Unknown && r.File.RootRequired);
++        => !(Platform.Linux.NixOS.IsNixManaged && r.File.RootRequired)
++           && (IsProblem(r.State) || (r.State == FileState.Unknown && r.File.RootRequired));
+ 
+     // Apply (user-side orchestration: one pkexec for everything root)
+     public static Task<(bool ok, int changed, bool cancelled)> ApplyAsync()
+@@ -914,7 +914,7 @@ public static partial class Installer
+     {
+         // A distro package cannot be installed from here; its row shows the command.
+         _manualLeft = todo.Any(f => f.External);
+-        todo = todo.Where(f => !f.External).ToList();
++        todo = todo.Where(f => !f.External && !(Platform.Linux.NixOS.IsNixManaged && f.RootRequired)).ToList();
+         if (todo.Count == 0)
+             return (true, 0, false);
+ 
+@@ -1925,7 +1925,7 @@ public static partial class Installer
+         if (showPath && note == null && command == null)
+             info.Children.Add(new TextBlock
+             {
+-                Text = Platform.Linux.NixOS.IsNixOS ? DisplayPathNixOS(r.File) : r.File.Dest,
++                Text = Platform.Linux.NixOS.IsNixManaged ? DisplayPathNixOS(r.File) : r.File.Dest,
+                 FontSize = 10,
+                 Foreground = new SolidColorBrush(Color.Parse("#888888")),
+                 FontFamily = new FontFamily("monospace"),
+@@ -2005,7 +2005,7 @@ public static partial class Installer
+         // are mutually exclusive (a row is either a problem or OK).
+         // NixOS: files are module-managed (declarative); per-file removal can't
+         // work (read-only /etc, or only deletes a non-existent FHS path), so hide.
+-        if (onRemove != null && r.State == FileState.Ok && !Platform.Linux.NixOS.IsNixOS && CanRemove(r.File))
++        if (onRemove != null && r.State == FileState.Ok && !Platform.Linux.NixOS.IsNixManaged && CanRemove(r.File))
+         {
+             var remove = new Button
+             {
+diff --git a/src/Platform/Linux/NixOS.cs b/src/Platform/Linux/NixOS.cs
+index 7022962..3578dc9 100644
+--- a/src/Platform/Linux/NixOS.cs
++++ b/src/Platform/Linux/NixOS.cs
+@@ -13,8 +13,21 @@ public static class NixOS
+     /// <summary>True when running on NixOS (/etc/NIXOS marker).</summary>
+     public static bool IsNixOS => _detected ??= File.Exists("/etc/NIXOS");
+ 
+-    /// <summary>The udev rules file the module ships (store symlink under /etc).</summary>
+-    public const string UdevRulePath = "/etc/udev/rules.d/90-ghelper.rules";
++    /// <summary>True when running from the immutable Nix store (on NixOS or any Linux distro).</summary>
++    public static bool IsNixManaged =>
++        IsNixOS || (Environment.ProcessPath ?? "").StartsWith("/nix/store/", StringComparison.Ordinal);
++
++    /// <summary>The udev rules file the package ships (store symlink under /etc).</summary>
++    public const string UdevRulePath = "/etc/udev/rules.d/70-ghelper.rules";
++
++    /// <summary>Legacy udev rules path for backwards compatibility with older installs.</summary>
++    public const string LegacyUdevRulePath = "/etc/udev/rules.d/90-ghelper.rules";
++
++    /// <summary>Returns the installed udev rules path (70-ghelper.rules or legacy 90-ghelper.rules), or null.</summary>
++    public static string? InstalledUdevRulePath() =>
++        File.Exists(UdevRulePath) ? UdevRulePath
++        : File.Exists(LegacyUdevRulePath) ? LegacyUdevRulePath
++        : null;
+ 
+     /// <summary>The .desktop entry the package installs into the system profile,
+     /// or null if absent.</summary>
+@@ -85,64 +98,62 @@ public static class NixOS
+     /// </summary>
+     public static string? ResolveGpuHelper()
+     {
+-        if (!IsNixOS)
++        if (!IsNixManaged)
+             return null;
+         return WhichCached("gpu-helper", ref _gpuHelper);
+     }
+ 
+     /// <summary>
+-    /// Resolve gpu-block-helper.sh path on NixOS. The nixos/ module
+-    /// puts it on PATH. Returns null if not found.
++    /// Resolve gpu-block-helper.sh path on Nix-managed installs. The package
++    /// wrapper puts it on PATH. Returns null if not found.
+     /// </summary>
+     public static string? ResolveGpuBlockHelper()
+     {
+-        if (!IsNixOS)
++        if (!IsNixManaged)
+             return null;
+         return WhichCached("gpu-block-helper.sh", ref _gpuBlockHelper);
+     }
+ 
+     /// <summary>
+-    /// Resolve ryzenadj path on NixOS. The nixos/ module adds the
++    /// Resolve ryzenadj path on Nix-managed installs. The package wrapper adds
+     /// nixpkgs ryzenadj to PATH. Returns null if not found.
+     /// </summary>
+     public static string? ResolveRyzenadj()
+     {
+-        if (!IsNixOS)
++        if (!IsNixManaged)
+             return null;
+         return WhichCached("ryzenadj", ref _ryzenadj);
+     }
+ 
+     /// <summary>
+-    /// Stable launcher exec for .desktop files on NixOS. Nix store
++    /// Stable launcher exec for .desktop files on Nix-managed installs. Nix store
+     /// paths change on every rebuild so autostart entries that embed
+-    /// them break. Return "ghelper" (on PATH via the module) instead.
++    /// them break. Return "ghelper" instead.
+     /// </summary>
+     public static string? StableLauncherExec()
+     {
+-        if (!IsNixOS)
++        if (!IsNixManaged)
+             return null;
+         return "ghelper";
+     }
+ 
+     /// <summary>
+-    /// True when the self-install prompt should be skipped. On NixOS
+-    /// the /etc paths are read-only store symlinks; system files are
+-    /// managed declaratively by the nixos/ module.
++    /// True when the self-install prompt should be skipped. On Nix-managed
++    /// installs the binary lives in the read-only /nix/store.
+     /// </summary>
+-    public static bool SkipSelfInstall => IsNixOS;
++    public static bool SkipSelfInstall => IsNixManaged;
+ 
+     /// <summary>
+     /// True when the udev-not-installed warning should be suppressed.
+-    /// The nixos/ module provides udev rules via services.udev.packages.
++    /// Nix-managed installs should not prompt users to run install.sh.
+     /// </summary>
+-    public static bool SkipUdevWarning => IsNixOS;
++    public static bool SkipUdevWarning => IsNixManaged;
+ 
+     /// <summary>
+-    /// True when the Installer integrity panel should report root-owned
+-    /// managed files as NotApplicable (managed by the nix module, not
+-    /// by the binary's self-install).
++    /// True when the Installer integrity panel should treat root-owned
++    /// managed files as externally managed rather than self-installed.
+     /// </summary>
+-    public static bool ManagedByModule => IsNixOS;
++    public static bool ManagedByModule => IsNixManaged;
+ 
+     /// <summary>
+     /// Resolve a command to its PATH location (symlink NOT followed - returns
+@@ -210,6 +221,11 @@ public static class NixOS
+         // The current system profile (where systemPackages land)
+         yield return "/run/current-system/sw";
+ 
++        // Package store root ($out/lib/ghelper/ghelper -> $out)
++        var exeDir = Path.GetDirectoryName(Environment.ProcessPath);
++        if (!string.IsNullOrEmpty(exeDir) && exeDir.StartsWith("/nix/store/", StringComparison.Ordinal))
++            yield return Path.GetFullPath(Path.Combine(exeDir, "..", ".."));
++
+         // XDG_DATA_DIRS entries minus the trailing /share (we append it)
+         var xdg = Environment.GetEnvironmentVariable("XDG_DATA_DIRS");
+         if (!string.IsNullOrEmpty(xdg))

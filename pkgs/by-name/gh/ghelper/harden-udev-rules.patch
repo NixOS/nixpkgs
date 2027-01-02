@@ -1,0 +1,91 @@
+diff --git a/install/90-ghelper.rules b/install/90-ghelper.rules
+index aa3c656..8800b45 100644
+--- a/install/90-ghelper.rules
++++ b/install/90-ghelper.rules
+@@ -98,12 +98,12 @@ SUBSYSTEM=="i2c-dev", TAG+="uaccess", GROUP="input", MODE="0660"
+ 
+ # The touchpad evdev node is opened read/write so the driver can grab it
+ # while the illuminated NumberPad is active.
+-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASUE* Touchpad", MODE="0666"
+-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASUP* Touchpad", MODE="0666"
+-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASUF* Touchpad", MODE="0666"
+-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASCF* Touchpad", MODE="0666"
+-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASCP* Touchpad", MODE="0666"
+-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ELAN* Touchpad", MODE="0666"
++SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASUE* Touchpad", TAG+="uaccess", GROUP="input", MODE="0660"
++SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASUP* Touchpad", TAG+="uaccess", GROUP="input", MODE="0660"
++SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASUF* Touchpad", TAG+="uaccess", GROUP="input", MODE="0660"
++SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASCF* Touchpad", TAG+="uaccess", GROUP="input", MODE="0660"
++SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ASCP* Touchpad", TAG+="uaccess", GROUP="input", MODE="0660"
++SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="ELAN* Touchpad", TAG+="uaccess", GROUP="input", MODE="0660"
+ 
+ #@section asus
+ 
+@@ -236,23 +236,19 @@ SUBSYSTEM=="hwmon", ATTR{name}=="asus_custom_fan_curve", \
+   RUN+="/bin/sh -c 'for f in /sys/class/hwmon/%k/pwm*_enable; do [ ! -f \"$$f\" ] || chmod 0666 \"$$f\"; done'"
+ 
+ # ── ASUS input devices (hotkeys) ──
+-# Grant read access to event devices so non-root can receive Fn-key events.
+-# MODE=0666 is used instead of TAG+="uaccess" because uaccess relies on
+-# systemd-logind seat detection which is unreliable on Fedora Atomic/Bazzite.
+-SUBSYSTEM=="input", ATTRS{name}=="Asus WMI hotkeys", MODE="0666"
++# Grant seated-user (uaccess) and input-group access to event devices.
++SUBSYSTEM=="input", ATTRS{name}=="Asus WMI hotkeys", TAG+="uaccess", GROUP="input", MODE="0660"
+ # USB ASUS HID input devices — covers "Asus Keyboard", "ITE Tech. Inc. ITE Device(8910)", etc.
+-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{id/vendor}=="0b05", MODE="0666"
++SUBSYSTEM=="input", KERNEL=="event*", ATTRS{id/vendor}=="0b05", TAG+="uaccess", GROUP="input", MODE="0660"
+ 
+ # ── ASUS HID devices (AURA RGB keyboard control) ──
+-# Grant read/write access to ASUS HID raw devices for non-root AURA control.
++# Grant seated-user (uaccess) and input-group access to ASUS HID raw devices.
+ # USB-HID: match via USB parent's idVendor attribute
+-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", MODE="0666"
+-SUBSYSTEM=="usb", ATTRS{idVendor}=="0b05", MODE="0666"
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", TAG+="uaccess", GROUP="input", MODE="0660"
++SUBSYSTEM=="usb", ATTRS{idVendor}=="0b05", TAG+="uaccess", MODE="0660"
+ # I2C-HID: ASUS keyboards connected via I2C (e.g., FA608PP: ITE51368:00 0B05:19B6)
+-# have no USB parent, so ATTRS{idVendor} won't match. Match via the HID device
+-# uevent which contains the vendor ID in HID_ID field.
+-SUBSYSTEM=="hidraw", ACTION=="add", \
+-  RUN+="/bin/sh -c '! grep -q 00000B05 /sys%p/device/uevent 2>/dev/null || chmod 0666 /dev/%k'"
++# have no USB parent, so match via the HID parent device's bus:vid:pid kernel name.
++SUBSYSTEM=="hidraw", SUBSYSTEMS=="hid", KERNELS=="*:0B05:*", TAG+="uaccess", GROUP="input", MODE="0660"
+ 
+ # ── ASUS firmware-attributes (asus-armoury, kernel 6.8+) ──
+ # On newer kernels, ASUS WMI attributes move to firmware-attributes.
+@@ -318,12 +314,12 @@ ACTION=="add|change", SUBSYSTEM=="module", KERNEL=="lenovo_wmi_other", \
+ 
+ # Lenovo 4-zone / Spectrum RGB keyboards: ITE USB HID (VID 0x048D).
+ # Same access pattern as the ASUS 0b05 rule above.
+-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", MODE="0666"
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", TAG+="uaccess", GROUP="input", MODE="0660"
+ 
+ # Lenovo extra-button input devices (Novo button, refresh-rate key, camera
+ # lens cover switch) - the app's evdev reader needs read access.
+-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Ideapad extra buttons", MODE="0666"
+-SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Lenovo WMI Camera Button", MODE="0666"
++SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Ideapad extra buttons", TAG+="uaccess", GROUP="input", MODE="0660"
++SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Lenovo WMI Camera Button", TAG+="uaccess", GROUP="input", MODE="0660"
+ 
+ # Lenovo status LEDs the app may drive (fnlock sync; micmute/mute via
+ # lenovo-wmi-hotkey-utilities, kernel 6.14+)
+@@ -334,17 +330,8 @@ SUBSYSTEM=="leds", KERNEL=="platform::fnlock|platform::micmute|platform::mute",
+ 
+ # ── Logitech HID++ peripherals (mice, receivers) ──
+ # USB-connected Logitech receivers and devices (VID 046d)
+-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", MODE="0666"
++SUBSYSTEM=="hidraw", ATTRS{idVendor}=="046d", TAG+="uaccess", GROUP="input", MODE="0660"
+ # Bluetooth-connected Logitech devices (bus type 0005 = BT, VID 046D).
+ # BT HID devices have no USB parent, so ATTRS{idVendor} won't match.
+ # Match via KERNELS which includes the HID_ID "bus:vid:pid" path component.
+-SUBSYSTEM=="hidraw", KERNELS=="0005:046D:*", MODE="0666"
+-
+-#@section compat0666
+-
+-# Compatibility: historical world-writable device nodes.
+-# Overrides the uaccess/0660 rules above (later rules win). Installed by
+-# plain-copy script installs, and by the app only when the config key
+-# "udev_0666_fallback" is set (distros where logind seat/uaccess is broken).
+-KERNEL=="uinput", OPTIONS+="static_node=uinput", MODE="0666"
+-SUBSYSTEM=="i2c-dev", MODE="0666"
++SUBSYSTEM=="hidraw", KERNELS=="0005:046D:*", TAG+="uaccess", GROUP="input", MODE="0660"
