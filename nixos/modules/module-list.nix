@@ -194,6 +194,7 @@
   ./programs/cfs-zen-tweaks.nix
   ./programs/chromium.nix
   ./programs/chrysalis.nix
+  ./programs/clamui.nix
   ./programs/cloudfoundry-cli.nix
   ./programs/cnping.nix
   ./programs/comma.nix
