@@ -3832,6 +3832,11 @@
     githubId = 410028;
     name = "Tobias Bergkvist";
   };
+  berker-z = {
+    github = "berker-z";
+    githubId = 140144600;
+    name = "berker-z";
+  };
   bernelius = {
     name = "Bob Hegdal";
     matrix = "@bernelius:matrix.org";
