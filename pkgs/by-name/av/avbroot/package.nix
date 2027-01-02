@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "avbroot";
-  version = "3.41.0";
+  version = "3.41.1";
 
   src = fetchFromGitHub {
     owner = "chenxiaolong";
     repo = "avbroot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RPNOztqMxs2g9D82+Xa3CoiMSnSCBpbU/HKDCGUXjXQ=";
+    hash = "sha256-8TcayAKmmHDreQHELibELA7aXL5Txb4ehQk3JUvkfQQ=";
   };
 
-  cargoHash = "sha256-+hH5gfYq/Sr6D2Gze2eo5m3I22xdLhXHH3N48wZam6I=";
+  cargoHash = "sha256-Mnm238uyo3I/nzPgUghO7Y3aovopjBnZ/jlPKJ/jhu8=";
 
   nativeBuildInputs = [
     pkg-config
