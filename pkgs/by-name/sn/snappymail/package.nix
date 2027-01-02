@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation rec {
   pname = "snappymail";
-  version = "3.2.1";
+  version = "3.3.3";
 
   src = fetchurl {
     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
-    sha256 = "sha256-P5UCeCJpeftyzAGETNmKJk5+xg9yyMiJaVM71gosdu4=";
+    sha256 = "sha256-/JRIAFDj2KTepJEVYURKCcqIHxekblJ/p1/4MCF6uI0=";
   };
 
   sourceRoot = "snappymail";
