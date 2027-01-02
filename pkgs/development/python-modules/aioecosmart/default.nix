@@ -13,7 +13,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioecosmart";
-  version = "0.1.0";
+  version = "0.2.0";
   pyproject = true;
 
   disabled = pythonOlder "3.13";
@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
     owner = "ecosmart-nz";
     repo = "aioecosmart";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i0n12WQslieCKBdPQxeRPctkSdLMjeJ63yIeRbshhQA=";
+    hash = "sha256-m5eTAchdGwSUpRay5ENbICH3+HHmZxvXXT+Xc/sVku0=";
   };
 
   build-system = [ hatchling ];
