@@ -131,7 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
     "--libexecdir=${placeholder "bin"}/libexec"
   ]
   ++ lib.optionals stdenv.hostPlatform.isBSD [
-    (lib.mesonOption "epoll-dir" epoll-shim)
+    (lib.mesonOption "epoll-dir" "${epoll-shim}")
   ];
 
   doCheck = testsSupport && stdenv.hostPlatform == stdenv.buildPlatform;
