@@ -1,0 +1,9 @@
+{
+  "name": "supersync-build",
+  "private": true,
+  "workspaces": [
+    "packages/sync-core",
+    "packages/shared-schema",
+    "packages/super-sync-server"
+  ]
+}
