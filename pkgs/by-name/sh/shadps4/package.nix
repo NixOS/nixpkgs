@@ -62,13 +62,13 @@
 
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "shadps4";
-  version = "0.22.0";
+  version = "0.22.5";
 
   src = fetchFromGitHub {
     owner = "shadps4-emu";
     repo = "shadPS4";
     tag = "v.${finalAttrs.version}";
-    hash = "sha256-sK8VFFEEaT4nEA2RzSC10pIths3IOUL3UW16t1D3Syc=";
+    hash = "sha256-L1M6DpUlEqhtaJ0B3phl9OY5M/jUIDZhp9QOzzYuo4g=";
 
     postCheckout = ''
       git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT
