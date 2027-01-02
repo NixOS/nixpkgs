@@ -98,12 +98,15 @@ let
 
   # Internal functor to help for migrating functor.wrapped to functor.payload.elemType
   # Note that individual attributes can be overridden if needed.
-  elemTypeFunctor =
-    name:
+  elemTypeFunctor = name: elemTypeFunctorWith name types.${name};
+
+  # Like elemTypeFunctor, for types that are not in lib.types.
+  # The default binOp only keeps elemType; override it if the payload has other parameters.
+  elemTypeFunctorWith =
+    name: type:
     { elemType, ... }@payload:
     {
-      inherit name payload;
-      type = types.${name};
+      inherit name type payload;
       binOp =
         a: b:
         let
@@ -178,6 +181,8 @@ rec {
       if mergedPayload == null then null else f.type mergedPayload
     else
       f.type;
+
+  inherit elemTypeFunctorWith;
 
   # Default type functor
   defaultFunctor = name: {

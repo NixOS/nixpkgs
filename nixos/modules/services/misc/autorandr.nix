@@ -32,14 +32,24 @@ let
         );
       getSubModules = elemType.getSubModules;
       substSubModules = mod: matrixOf n m (elemType.substSubModules mod);
-      functor = (
-        lib.types.elemTypeFunctor "attrsWith" {
-          inherit
-            elemType
-            name
-            ;
+      functor =
+        lib.types.elemTypeFunctorWith name (payload: matrixOf payload.n payload.m payload.elemType) {
+          inherit n m elemType;
         }
-      );
+        // {
+          binOp =
+            a: b:
+            let
+              merged = a.elemType.typeMerge b.elemType.functor;
+            in
+            if a.n != b.n || a.m != b.m || merged == null then
+              null
+            else
+              {
+                inherit (a) n m;
+                elemType = merged;
+              };
+        };
     };
 
   profileModule = lib.types.submodule {
