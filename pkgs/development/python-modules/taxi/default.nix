@@ -9,7 +9,7 @@
   freezegun,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "taxi";
   version = "6.3.3";
   pyproject = true;
@@ -17,11 +17,13 @@ buildPythonPackage rec {
   src = fetchFromGitHub {
     owner = "sephii";
     repo = "taxi";
-    rev = version;
+    tag = finalAttrs.version;
     hash = "sha256-FeAfat5/Dq0y/XHFbZnOEgFix2z+dP5GXvAANLTPFP8=";
   };
 
   build-system = [ flit-core ];
+
+  pythonRelaxBuildSystem = [ "flit-core" ];
 
   dependencies = [
     appdirs
@@ -42,4 +44,4 @@ buildPythonPackage rec {
     license = lib.licenses.wtfpl;
     maintainers = with lib.maintainers; [ jocelynthode ];
   };
-}
+})
