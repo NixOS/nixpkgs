@@ -10,18 +10,18 @@ buildGoModule (finalAttrs: {
   pname = "prometheus-snowflake-exporter";
   # No tagged release upstream (only a moving `latest` tag), so pin the commit and
   # use nixpkgs' unstable versioning. Bump the date + rev on update.
-  version = "0-unstable-2026-12-07";
+  version = "0-unstable-2026-12-28";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "snowflake-prometheus-exporter";
-    rev = "a19f1190785d4f0578cd2b5b60d10ce30076a2a0";
-    hash = "sha256-pbE5SRjIiXP+RXK/ijxbjcYdFfH0tCCgvhlwYngSmrA=";
+    rev = "373fb5f825cb9215d0e829cf453d7d90ad2e37fc";
+    hash = "sha256-NLLznvIGeNTiLBXjQbDsKZbltMqv/oCLnyKTCEJCnzo=";
   };
 
-  vendorHash = "sha256-EaXWtxxLIZw2D727WQV9IN/IUPmXP7zg9NSRsmNX8Ts=";
+  vendorHash = "sha256-vfocNnDREM4l/Gi7GUDFn3X/Uffrtyc/s7ybrsCTfa8=";
 
   ldflags = [
     "-s"
