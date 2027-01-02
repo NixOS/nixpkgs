@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ocelot";
-  version = "0.5.5";
+  version = "0.5.7";
 
   src = fetchFromGitHub {
     owner = "xrelkd";
     repo = "ocelot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CNfWN88HQrpSEZk4D3X+UXWIt6/4b0tm4i01q5b5E2c=";
+    hash = "sha256-4KXYJextj8Fcp+Mhcz5K4WNrtGOqVU7O2uDKMIhS614=";
   };
 
-  cargoHash = "sha256-nZtONsao5S8P0rCz4X3m48LmK1yRTmGf3TTPa9+ilnI=";
+  cargoHash = "sha256-oz50cf+N/7dP/wGqD0u+Y8nXgrAWNMLIx0qxLLYobXs=";
 
   nativeBuildInputs = [
     installShellFiles
