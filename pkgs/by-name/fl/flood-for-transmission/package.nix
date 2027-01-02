@@ -8,23 +8,25 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "flood-for-transmission";
-  version = "1.0.1";
+  version = "2.2.1";
 
   src = fetchFromGitHub {
     owner = "johman10";
     repo = "flood-for-transmission";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c1K7ldraw9lzVtABz39B9569jHEuo6N3Iy8aCCfBOXE=";
+    hash = "sha256-aECQUWptqX+usExBobjY68heAIhHUrFbGaKWnDOIEpI=";
   };
 
-  npmDepsHash = "sha256-yD9VwnAqE+k2/Z60YdJD6F1f4Cn3fcROCTopDq+DUWU=";
+  npmDepsHash = "sha256-pAA29TRPRZ5u49q7JqG7VuMIDAxRMVXmQCI2ChRFLxI=";
 
   strictDeps = true;
+
+  env.VERSION = finalAttrs.src.tag;
 
   installPhase = ''
     runHook preInstall
 
-    cp -r public $out
+    cp -r dist $out
 
     runHook postInstall
   '';
