@@ -14,13 +14,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "svelte-language-server";
-  version = "0.18.8";
+  version = "0.19.3";
 
   src = fetchFromGitHub {
     owner = "sveltejs";
     repo = "language-tools";
     tag = "svelte-language-server@${finalAttrs.version}";
-    hash = "sha256-acqwp1WZ//ydZnA8tIn3e0upLsd8pkiGM2bKREUobsI=";
+    hash = "sha256-DQ8vdf5EC0EEIkQ1cJIn4cNHfSeNjO7hez0K2yi5TDE=";
   };
 
   pnpmWorkspaces = [ "svelte-language-server..." ];
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 3;
-    hash = "sha256-/sEHGim4bSlg77qUeOFAPbTjH88gncTXuMcJBABLwdM=";
+    hash = "sha256-ihAm9a7rdldpJiCo3LXS4nfKM+8v+MkF90PhlUozdbs=";
   };
 
   nativeBuildInputs = [
@@ -55,8 +55,16 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
+    # TsApiService imports the TypeScript 7 client at runtime, but it is a devDependency.
+    cp -rL packages/language-server/node_modules/@typescript/native "$TMPDIR/native"
     rm -rf node_modules packages/*/node_modules
-    pnpm install --filter=svelte-language-server... --prod --frozen-lockfile --offline --force --ignore-scripts
+
+    pnpm install --filter=svelte-language-server... --prod --frozen-lockfile --offline \
+      --force --ignore-scripts --config.public-hoist-pattern=svelte
+
+    mkdir -p packages/language-server/node_modules/@typescript
+    mv "$TMPDIR/native" packages/language-server/node_modules/@typescript/
+
     mkdir -p $out/lib/node_modules/svelte-language-server/
     mkdir -p $out/bin
 
@@ -67,6 +75,18 @@ stdenv.mkDerivation (finalAttrs: {
       --set NODE_PATH "$out/lib/node_modules/svelte-language-server/packages/language-server/node_modules/"
 
     runHook postInstall
+  '';
+
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+
+    (
+      cd "$out/lib/node_modules/svelte-language-server/packages/language-server"
+      node -e "require('.'); require('@typescript/native/vscode')"
+    )
+
+    runHook postInstallCheck
   '';
 
   passthru.updateScript = nix-update-script {
