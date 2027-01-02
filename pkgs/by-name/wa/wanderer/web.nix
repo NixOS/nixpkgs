@@ -15,7 +15,7 @@ buildNpmPackage {
 
   sourceRoot = "${wanderer.src.name}/web";
 
-  npmDepsHash = "sha256-bF9Govuka//BaRMXYfyTfbyeaq6PPU2kI1KvO5SCxc0=";
+  npmDepsHash = "sha256-MReTY2hWB9aAqtvuHcv/N9LSTCk67PEqlaM9twIWXd4=";
   npmDepsFetcherVersion = 2;
 
   nativeBuildInputs = [ makeWrapper ];
