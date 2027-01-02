@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dtbloader";
-  version = "1.4.0";
+  version = "1.5.6";
 
   src = fetchFromGitHub {
     owner = "TravMurav";
     repo = "dtbloader";
     tag = finalAttrs.version;
-    hash = "sha256-qU7KB5oRd24rFN26kUhLYrG9VRakNuX8R0hWF0mVgvc=";
+    hash = "sha256-kueInunYSKDUI+oYHHMBg17ZJac7gndP3pQUJdfWlxI=";
     fetchSubmodules = true;
   };
 
