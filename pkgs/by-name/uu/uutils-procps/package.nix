@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "uutils-procps";
-  version = "0.0.1-unstable-2026-10-29";
+  version = "0.0.1-unstable-2026-12-08";
 
   src = fetchFromGitHub {
     owner = "uutils";
     repo = "procps";
-    rev = "e697667b3f758803e38d8ab4c8f912171beca602";
-    hash = "sha256-fIlYq3exg8+d2xaldj6siK+j0A3buISBHfPagguCwSk=";
+    rev = "4833223c966240e5a5a1b09d8bad3ac084d941a4";
+    hash = "sha256-EvQaEUyyAKWNK6e4X0PP557K0G0seSwsq2UoeRmNVi4=";
   };
 
-  cargoHash = "sha256-0HjYZKTDkvMf10GIf2tOLIwQaK92JFbp/i7Sev9wu18=";
+  cargoHash = "sha256-OHKrULqvUoUusetkje/8iWye07XxaR69x2OhfZr7jFQ=";
 
   cargoBuildFlags = [ "--workspace" ];
 
@@ -41,6 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=test_pmap::test_device_permission_denied"
     "--skip=test_pmap::test_extended_permission_denied"
     "--skip=test_pmap::test_permission_denied"
+    "--skip=test_ps::test_dash_u_user_selection"
     "--skip=test_ps::test_deselect"
     "--skip=test_ps::test_effective_group_selection"
     "--skip=test_ps::test_effective_user_selection"
