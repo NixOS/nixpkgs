@@ -49,9 +49,9 @@ in
   # PECL extensions used to lose their `internalDeps` and `peclDeps`, so
   # `withExtensions` didn't load the extensions they depend on.
   withExtensions-loads-extension-dependencies = runTest "php-test-withExtensions-loads-extension-dependencies" ''
-    phpWithRedis="${php.withExtensions ({ all, ... }: [ all.redis ])}"
-    checking "that redis extension is present when enabled without its session dependency"
-    $phpWithRedis/bin/php -r 'exit(extension_loaded("redis") ? 0 : 1);' && ok || nok
+    phpWithEvent="${php.withExtensions ({ all, ... }: [ all.event ])}"
+    checking "that event extension is present when enabled without its sockets dependency"
+    $phpWithEvent/bin/php -r 'exit(extension_loaded("event") ? 0 : 1);' && ok || nok
   '';
 
   overrideAttrs-preserves-enabled-extensions =
