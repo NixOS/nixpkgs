@@ -13,7 +13,7 @@
 
 buildPythonPackage {
   pname = "reinkpy";
-  version = "2.261020.0"; # The proper version would be 2.240918.1-unstable-2026-10-20 but then the package no longer compiles
+  version = "2.240918.1"; # The proper version would be 2.240918.1-unstable-2026-10-20 but then the package no longer compiles
   pyproject = true;
   disabled = pythonOlder "3.11";
 
