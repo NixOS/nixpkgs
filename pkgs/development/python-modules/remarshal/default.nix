@@ -22,14 +22,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "remarshal";
-  version = "2.1.4"; # test with `nix-build pkgs/pkgs-lib/tests -A formats`
+  version = "2.2.0"; # test with `nix-build pkgs/pkgs-lib/tests -A formats`
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "remarshal-project";
     repo = "remarshal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QMz8XNdoI0ZNox7ah7flr67K7573y3rjWdHgOba1Rhg=";
+    hash = "sha256-nZdNikNd242gVBzjs8IVnBgjHBx0xt9nhzrs8J8U6aA=";
   };
 
   build-system = [ poetry-core ];
