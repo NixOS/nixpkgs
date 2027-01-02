@@ -60,7 +60,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://docs.zizmor.sh/";
     changelog = "https://github.com/zizmorcore/zizmor/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ lesuisse ];
+    maintainers = with lib.maintainers; [
+      lesuisse
+      mdaniels5757
+    ];
     mainProgram = "zizmor";
   };
 })
