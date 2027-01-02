@@ -852,6 +852,10 @@ in
     inherit handleTestOn;
     package = pkgs.hadoop_3_3;
   };
+  hadoop_3_4 = import ./hadoop {
+    inherit handleTestOn;
+    package = pkgs.hadoop_3_4;
+  };
   haproxy = runTest ./haproxy.nix;
   hardinfo2 = runTest ./hardinfo2.nix;
   harmonia = runTest ./harmonia.nix;
