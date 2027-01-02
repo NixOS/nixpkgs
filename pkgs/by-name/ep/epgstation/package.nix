@@ -40,6 +40,8 @@ buildNpmPackage rec {
   npmBuildScript = "build-server";
   npmRootPath = "/lib/node_modules/epgstation";
 
+  __structuredAttrs = true;
+
   buildInputs = [ bash ];
   nativeBuildInputs = [
     installShellFiles
@@ -60,7 +62,9 @@ buildNpmPackage rec {
     npmRootPath = "";
 
     sourceRoot = "${src.name}/client";
-    NODE_OPTIONS = "--openssl-legacy-provider";
+    env.NODE_OPTIONS = "--openssl-legacy-provider";
+
+    __structuredAttrs = true;
   };
 
   postBuild = ''
@@ -72,11 +76,9 @@ buildNpmPackage rec {
   installPhase = ''
     runHook preInstall
 
-    npm prune --omit dev --no-save \
-      $npmInstallFlags \
-      "''${npmInstallFlagsArray[@]}" \
-      $npmFlags \
-      "''${npmFlagsArray[@]}"
+    local flagsArray=()
+    concatTo flagsArray npmPruneFlags npmPruneFlagsArray npmFlags npmFlagsArray
+    npm prune --omit dev --no-save "''${flagsArray[@]}"
 
     mkdir -p $out$npmRootPath
     cp -r . $out$npmRootPath
