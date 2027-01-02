@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dask-awkward";
-  version = "2026.2.1";
+  version = "2026.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dask-contrib";
     repo = "dask-awkward";
     tag = finalAttrs.version;
-    hash = "sha256-ICgJTV7DdESWD3QjxYw8pE20SeOmG5fU5b37Yojyylk=";
+    hash = "sha256-QaxHM7VmSN3xPzraAmnj0HvHL5oXVOdDbzceax13cU0=";
   };
 
   build-system = [
@@ -90,6 +90,6 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [ veprbl ];
     # dask-awkward is incompatible with recent dask versions.
     # See https://github.com/dask-contrib/dask-awkward/pull/582 for context.
-    broken = lib.versionAtLeast dask.version "2025.4.0";
+    # broken = lib.versionAtLeast dask.version "2025.4.0";
   };
 })
