@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   cmake,
+  icoutils,
   pkg-config,
   qt5,
   libsForQt5,
@@ -32,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
+    icoutils
     qt5.wrapQtAppsHook
     pkg-config
   ];
@@ -85,6 +87,13 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/JvanKatwijk/sdr-j-fm/issues/27
     wrapProgram $out/bin/fmreceiver \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath finalAttrs.finalPackage.passthru.runtimeDependencies}
+
+    install -Dm644 ../fmreceiver.desktop -t $out/share/applications
+    for size in 16 24 32 48 64 128; do
+      mkdir -p $out/share/icons/hicolor/''${size}x$size/apps
+      icotool --extract --width=$size \
+        --output=$out/share/icons/hicolor/''${size}x$size/apps/fmreceiver.png ../fm-icon.ico
+    done
   '';
 
   meta = {

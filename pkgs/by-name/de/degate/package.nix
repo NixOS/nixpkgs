@@ -71,6 +71,11 @@ stdenv.mkDerivation rec {
     runHook postCheck
   '';
 
+  postInstall = ''
+    install -Dm644 ../etc/degate.desktop -t $out/share/applications
+    install -Dm644 ../etc/degate.png -t $out/share/icons/hicolor/256x256/apps
+  '';
+
   meta = {
     description = "Modern and open-source cross-platform software for chips reverse engineering";
     mainProgram = "Degate";

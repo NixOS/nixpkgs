@@ -4,6 +4,7 @@
   SDL2_image,
   SDL2_mixer,
   cmake,
+  icoutils,
   fetchFromGitHub,
   pkg-config,
   stdenv,
@@ -22,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
+    icoutils
     pkg-config
   ];
 
@@ -32,6 +34,16 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   strictDeps = true;
+
+  postInstall = ''
+    install -Dm644 ../res/doomretro.desktop -t $out/share/applications
+    # `icotool` fails if a size filter skips the PNG-compressed 256x256 icon
+    icotool --extract ../res/doomretro.ico
+    for size in 16 32 48 256; do
+      install -Dm644 doomretro_*_''${size}x''${size}x32.png \
+        $out/share/icons/hicolor/''${size}x$size/apps/doomretro.png
+    done
+  '';
 
   meta = {
     homepage = "https://www.doomretro.com/";

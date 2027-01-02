@@ -35,6 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.wrapQtAppsHook
   ];
 
+  cmakeFlags = [
+    (lib.cmakeBool "CONFIG_SEER_INSTALL_ICONS" true)
+  ];
+
+  postInstall = ''
+    install -Dm644 ../resources/seergdb.desktop -t $out/share/applications
+  '';
+
   meta = {
     description = "Qt gui frontend for GDB";
     mainProgram = "seergdb";

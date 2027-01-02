@@ -70,6 +70,16 @@ stdenv.mkDerivation (finalAttrs: {
       runHook postInstall
     '';
 
+  postInstall = ''
+    install -Dm644 ../dist/linux/io.github.ezQuake.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/io.github.ezQuake.desktop \
+      --replace-fail "Exec=ezquake.sh" "Exec=ezquake"
+    for size in 48 64 128; do
+      install -Dm644 ../dist/linux/io.github.ezQuake.$size.png \
+        $out/share/icons/hicolor/''${size}x$size/apps/io.github.ezQuake.png
+    done
+  '';
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
