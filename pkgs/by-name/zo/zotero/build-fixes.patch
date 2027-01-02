@@ -1,8 +1,8 @@
 diff --git a/app/build.sh b/app/build.sh
-index de092bde16..2e58b687e7 100755
+index 5bdf360fe2..a41bfa4128 100755
 --- a/app/build.sh
 +++ b/app/build.sh
-@@ -241,7 +241,8 @@ if [ "$UPDATE_CHANNEL" == "beta" ] || [ "$UPDATE_CHANNEL" == "dev" ] || [ "$UPDA
+@@ -252,7 +252,8 @@ if [ "$UPDATE_CHANNEL" == "beta" ] || [ "$UPDATE_CHANNEL" == "dev" ] || [ "$UPDA
  	DEVTOOLS=1
  fi
  if [ -z "$UPDATE_CHANNEL" ]; then UPDATE_CHANNEL="default"; fi
@@ -12,8 +12,8 @@ index de092bde16..2e58b687e7 100755
  
  # Paths to Gecko runtimes
  MAC_RUNTIME_PATH="$CALLDIR/xulrunner/Firefox.app"
-@@ -644,11 +644,6 @@ if [ $BUILD_MAC == 1 ]; then
- 		cp "$MAC_RUNTIME_PATH/../MacOS/XUL" "$CONTENTSDIR/MacOS/"
+@@ -727,11 +728,6 @@ if [ $BUILD_MAC == 1 ]; then
+ 		cp -R "$MAC_RUNTIME_PATH/../MacOS/." "$CONTENTSDIR/MacOS/"
  	fi
  
 -	# Use our own updater, because Mozilla's requires updates signed by Mozilla
@@ -24,7 +24,7 @@ index de092bde16..2e58b687e7 100755
  	# Modify Info.plist
  	perl -pi -e "s/\{\{VERSION\}\}/$VERSION/" "$CONTENTSDIR/Info.plist"
  	perl -pi -e "s/\{\{VERSION_NUMERIC\}\}/$VERSION_NUMERIC/" "$CONTENTSDIR/Info.plist"
-@@ -1027,11 +1022,6 @@ if [ $BUILD_LINUX == 1 ]; then
+@@ -1176,11 +1172,6 @@ if [ $BUILD_LINUX == 1 ]; then
  		# Copy Ubuntu launcher files
  		cp "$CALLDIR/linux/zotero.desktop" "$APPDIR"
  		cp "$CALLDIR/linux/set_launcher_icon" "$APPDIR"
@@ -35,4 +35,4 @@ index de092bde16..2e58b687e7 100755
 -		chmod 755 "$APPDIR/updater"
  
  		# Copy app files
- 		rsync -a "$base_dir/" "$APPDIR/"
+ 		copy_dir "$base_dir" "$APPDIR"
