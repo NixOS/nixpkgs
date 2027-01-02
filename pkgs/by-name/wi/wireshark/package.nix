@@ -60,7 +60,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wireshark-${if withQt then "qt" else "cli"}";
-  version = "4.6.10";
+  version = "4.6.11";
 
   outputs = [
     "out"
@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
     repo = "wireshark";
     owner = "wireshark";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Vgv2U6YSXylF5lu6i5BHN5uY24ZQcGX0DZbv3G5UXoA=";
+    hash = "sha256-hmJSB6RfgUnFMClJ7oQBL/A/PHlifVm0orS+7Pi+//k=";
     # GitLab expands export-subst refs, which change over time
     # https://github.com/NixOS/nixpkgs/issues/84312
     postFetch = ''
