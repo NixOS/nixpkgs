@@ -34,14 +34,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "umap-learn";
-  version = "0.6.0";
+  version = "0.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lmcinnes";
     repo = "umap";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-aHAMXVCx6cqg9z43KHnAeAXMoVWMTv7uyScxDGVKois=";
+    hash = "sha256-PbVYldbarMI+FkyBhHDa+hZ/n2y2RAgz3MHSk9p8D3g=";
   };
 
   build-system = [ setuptools ];
