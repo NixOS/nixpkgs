@@ -34,6 +34,5 @@ buildPythonPackage rec {
     changelog = "https://github.com/MartinScharrer/crccheck/releases/tag/${src.tag}";
     license = lib.licenses.mit;
     maintainers = [ ];
-    platforms = lib.platforms.linux;
   };
 }
