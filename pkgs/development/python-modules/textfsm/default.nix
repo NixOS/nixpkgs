@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "textfsm";
-  version = "2.1.1";
+  version = "2.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "google";
     repo = "textfsm";
     tag = "v${version}";
-    hash = "sha256-24jQQ3Y6v2G+bQLMGgL5dSK9nYjHLYpCqiyUgze7NKc=";
+    hash = "sha256-+dJnzZHEe+1X4mPEurpshVnJ0kwu/wEbV1bN6O2bThE=";
   };
 
   build-system = [ setuptools ];
