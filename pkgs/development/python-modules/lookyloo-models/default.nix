@@ -1,25 +1,26 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
-  uv-build,
   dateparser,
+  fetchFromGitHub,
+  jiter,
   orjson,
-  pydantic,
   pydantic-extra-types,
+  pydantic,
   ua-parser,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "lookyloo-models";
-  version = "0.5.1";
+  version = "0.5.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Lookyloo";
     repo = "lookyloo-models";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-IIQSkLYTGxT5nIGHzN+O121UFmlQBIkEGnLnKWoAY/k=";
+    hash = "sha256-gTyRIfCHyGzGaZAHd04/KpB2SbbxA5fwO6TwKSoiA0Q=";
   };
 
   postPatch = ''
@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     dateparser
+    jiter
     orjson
     pydantic
     pydantic-extra-types
@@ -50,7 +52,7 @@ buildPythonPackage (finalAttrs: {
   meta = {
     description = "Set of models representing data passed around across the toolchain";
     homepage = "https://github.com/Lookyloo/lookyloo-models";
-    changelog = "https://github.com/Lookyloo/lookyloo-models/releases/tag/v${finalAttrs.src.tag}";
+    changelog = "https://github.com/Lookyloo/lookyloo-models/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ fab ];
   };
