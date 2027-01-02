@@ -172,6 +172,10 @@ lib.genAttrs home-assistant.supportedComponentsWithTests (
     pname = "homeassistant-test-${component}";
     pyproject = false;
 
+    patches =
+      old.patches
+      ++ lib.optional (component == "google_generative_ai_conversation") ./patches/google-genai-3.patch;
+
     dontBuild = true;
     dontInstall = true;
 

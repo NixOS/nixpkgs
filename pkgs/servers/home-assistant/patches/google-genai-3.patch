@@ -1,0 +1,11 @@
+--- a/tests/components/google_generative_ai_conversation/test_conversation.py
++++ b/tests/components/google_generative_ai_conversation/test_conversation.py
+@@ -302,4 +302,8 @@
+         "tool_response": None,
+         "video_metadata": None,
++        "audio_metadata": None,
++        "document_metadata": None,
++        "image_metadata": None,
++        "spreadsheet_metadata": None,
+         "audio_transcription": None,
+     }
