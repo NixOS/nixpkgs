@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fnotifystat";
-  version = "0.03.00";
+  version = "0.03.01";
 
   src = fetchFromGitHub {
     owner = "ColinIanKing";
     repo = "fnotifystat";
     rev = "V${finalAttrs.version}";
-    hash = "sha256-UGww0/m+JMftQyAguc8UpPrtIphjCq9TINabFaAKN0A=";
+    hash = "sha256-KudOR2uW8V/o4X1hlWxSjjgIiG8LEeuL/eVVYEqtvDc=";
   };
 
   installFlags = [
