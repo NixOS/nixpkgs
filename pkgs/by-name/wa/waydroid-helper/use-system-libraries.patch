@@ -1,0 +1,21 @@
+diff --git a/meson.build b/meson.build
+index 5307d74..fd1b18f 100644
+--- a/meson.build
++++ b/meson.build
+@@ -13,14 +13,12 @@ embedded = get_option('embedded_window').require(meson.version().version_compare
+ has_embedded_window = false
+ if (dependency('gtk4', version: '>=4.24', required: embedded).found() and
+     dependency('wlroots-0.20', required: embedded).found())
+-  has_embedded_window = subproject('casilda', required: embedded).found()
++  has_embedded_window = dependency('casilda-1.0', required: embedded).found()
+ endif
+ 
+ gamepad = get_option('gamepad').require(has_embedded_window,
+   error_message: 'Gamepad input requires the embedded window')
+-has_gamepad = subproject('libmanette', required: gamepad, default_options: [
+-  'demos=false', 'build-tests=false', 'vapi=false', 'introspection=true', 'gudev=enabled',
+-]).found()
++has_gamepad = dependency('manette-0.2', required: gamepad).found()
+ summary({'Embedded window': has_embedded_window, 'Gamepad': has_gamepad}, bool_yn: true)
+ 
+ subdir('data')
