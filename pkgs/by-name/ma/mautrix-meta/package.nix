@@ -1,57 +1,35 @@
 {
-  buildGoModule,
-  fetchFromGitHub,
-  nix-update-script,
   lib,
+  mkMautrixBridge,
   nixosTests,
-  testers,
-  mautrix-meta,
+  # Use goolm, the pure-Go implementation of the Olm protocol, for end-to-end
+  # encryption. goolm is the default upstream since December 2026; set this to
+  # false to use libolm instead.
+  withGoolm ? true,
 }:
 
-buildGoModule (finalAttrs: {
+mkMautrixBridge (finalAttrs: {
   pname = "mautrix-meta";
   version = "26.12";
   tag = "v0.2612.0";
+  hash = "sha256-r3kwDCEwifBGK6xSdthK3o7eTMS5OLgBqGpFvkCYWDQ=";
+  vendorHash = "sha256-sootqoQ0F6TjYnWYbXws2Nu6puCTA31oEtBN8F7lkQ8=";
+
+  inherit withGoolm;
 
   subPackages = [
     "cmd/mautrix-meta"
     "cmd/mautrix-instagram"
   ];
 
-  src = fetchFromGitHub {
-    owner = "mautrix";
-    repo = "meta";
-    inherit (finalAttrs) tag;
-    hash = "sha256-r3kwDCEwifBGK6xSdthK3o7eTMS5OLgBqGpFvkCYWDQ=";
-  };
-
-  vendorHash = "sha256-4pUN3cR837PAkehP1OKivibrnfGaD3q/MG9KGgM/mPU=";
-
-  ldflags = [
-    "-s"
-    "-w"
-    "-X"
-    "main.Tag=${finalAttrs.tag}"
-  ];
-
-  passthru = {
-    tests = {
-      inherit (nixosTests)
-        mautrix-meta-postgres
-        mautrix-meta-sqlite
-        ;
-
-      version = testers.testVersion {
-        package = mautrix-meta;
-        version = "v${finalAttrs.version}";
-      };
-    };
-
-    updateScript = nix-update-script { };
+  passthru.tests = {
+    inherit (nixosTests)
+      mautrix-meta-postgres
+      mautrix-meta-sqlite
+      ;
   };
 
   meta = {
-    homepage = "https://github.com/mautrix/meta";
     description = "Matrix-Meta puppeting bridge";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [
@@ -59,6 +37,5 @@ buildGoModule (finalAttrs: {
       sumnerevans
       logn
     ];
-    mainProgram = "mautrix-meta";
   };
 })
