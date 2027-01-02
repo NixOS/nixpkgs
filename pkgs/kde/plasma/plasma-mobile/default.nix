@@ -3,6 +3,7 @@
   pkg-config,
   qtsensors,
   qtwayland,
+  plasma-keyboard,
   plasma-workspace,
 }:
 mkKdeDerivation {
@@ -16,6 +17,13 @@ mkKdeDerivation {
 
   # FIXME: work around Qt 6.10 cmake API changes
   cmakeFlags = [ "-DQT_FIND_PRIVATE_MODULES=1" ];
+
+  postPatch = ''
+    # The mobile env manager writes this desktop file path into KWin's config.
+    substituteInPlace envmanager/config.h \
+      --replace-fail /usr/share/applications/org.kde.plasma.keyboard.desktop \
+        ${plasma-keyboard}/share/applications/org.kde.plasma.keyboard.desktop
+  '';
 
   postFixup = ''
     substituteInPlace "$out/share/wayland-sessions/plasma-mobile.desktop" \
