@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "ejson2env";
-  version = "2.0.10";
+  version = "2.1.1";
 
   src = fetchFromGitHub {
     owner = "Shopify";
     repo = "ejson2env";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-I6G8qeelFni2wzBRLXPdx2M5pNjzgRrDUoM1O1e4d5E=";
+    sha256 = "sha256-5lYFXS67IgSZXykEGrf0l0Rb3UxQEjPaCxn35gBmx4Y=";
   };
 
-  vendorHash = "sha256-D10uyFIN/gMOIri2Z0FjQiqoW9hBdEOTOzA1JxMCG6M=";
+  vendorHash = "sha256-7btFTubusvtR//L+JqSqswkEJ6LQm6QMWhyFXb3GurI=";
 
   ldflags = [
     "-s"
