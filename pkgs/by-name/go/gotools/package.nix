@@ -49,13 +49,6 @@ buildGoModule (finalAttrs: {
   # directory created for the actual package and fails.
   checkFlags = [ "-skip=^TestToolsCopyright$" ];
 
-  # Set GOTOOLDIR for derivations adding this to buildInputs
-  postInstall = ''
-    mkdir -p $out/nix-support
-    substitute ${./setup-hook.sh} $out/nix-support/setup-hook \
-      --subst-var-by bin $out
-  '';
-
   postFixup = ''
     wrapProgram $out/bin/goimports \
       --suffix PATH : ${lib.makeBinPath [ go ]}
