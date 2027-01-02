@@ -19,15 +19,24 @@
   pkg-config,
   udev,
 }:
+let
+  # Keep in sync with GIT_TAG in Externals/mGBA/CMakeLists.txt
+  mgba-src = fetchFromGitHub {
+    owner = "mgba-emu";
+    repo = "mgba";
+    rev = "0b40863f64d0940f333fa1c638e75f86f8a26a33";
+    hash = "sha256-ZyeLpAXFDGhuAd55hOZSEdaBEI3yuuJgUwgqVS7YkdA=";
+  };
+in
 mkLibretroCore {
   core = "dolphin";
-  version = "0-unstable-2026-12-13";
+  version = "0-unstable-2027-01-01";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "dolphin";
-    rev = "255dd775a7b32dd3f92fb6f82a82d2bcf93f8bc0";
-    hash = "sha256-wS3X13pXUuv9XKPa6CuF20FsbAEOJjkjdObMM2AOfaw=";
+    rev = "5340d34335548e43f7b72ba7e2ac4b0376333498";
+    hash = "sha256-1hzKnTwbP+f5pmpe8Ic0LJQA9kCu/vWjYMHe4bV17eY=";
     fetchSubmodules = true;
   };
 
@@ -73,6 +82,7 @@ mkLibretroCore {
     #
     # > Or, add -DCMAKE_POLICY_VERSION_MINIMUM=3.5 to try configuring anyway.
     (cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
+    (cmakeFeature "FETCHCONTENT_SOURCE_DIR_MGBA" "${mgba-src}")
   ];
 
   meta = {
