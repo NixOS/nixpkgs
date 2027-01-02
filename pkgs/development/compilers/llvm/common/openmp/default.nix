@@ -64,9 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
     "dev"
   ];
 
-  # TODO: delete on staging. patch is empty.
-  patches = [ (getVersionFile "openmp/run-lit-directly.patch") ];
-
   nativeBuildInputs = [
     cmake
     python3
