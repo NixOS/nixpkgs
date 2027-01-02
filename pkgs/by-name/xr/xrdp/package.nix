@@ -188,7 +188,7 @@ let
           (gitUpdater {
             rev-prefix = "v";
             attrPath = "xrdp.src";
-            ignoredVersions = [ "beta" ];
+            ignoredVersions = "beta|rc";
           })
           {
             command = [
