@@ -35,5 +35,16 @@ mkDerivation {
     statHook
   ];
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "System utility library for OpenBSD";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        bsdOriginal # check_expire.c
+        isc
+        tcpWrappers # login_fbtab.c and login_fbtab.3
+      ];
+  };
 }

@@ -42,5 +42,8 @@ mkDerivation {
   # Without a working preprocessor, rpcgen silently generates empty stubs.
   makeFlags = [ "RPCGEN_CPP=${buildPackages.stdenv.cc.cc}/bin/cpp" ];
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "Remote procedure call service library";
+    license = lib.licenses.bsd3;
+  };
 }

@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   reboot,
   wall,
@@ -14,4 +15,10 @@ mkDerivation {
       --replace-fail /sbin/reboot ${reboot}/bin/reboot \
       --replace-fail /usr/bin/wall ${wall}/bin/wall
   '';
+
+  meta = {
+    description = "Schedule a system halt or reboot";
+    license = lib.licenses.bsd3;
+    mainProgram = "shutdown";
+  };
 }

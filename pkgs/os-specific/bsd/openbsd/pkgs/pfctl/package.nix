@@ -1,4 +1,5 @@
 {
+  lib,
   mkDerivation,
   byacc,
 }:
@@ -12,5 +13,15 @@ mkDerivation {
     byacc
   ];
 
-  meta.mainProgram = "pfctl";
+  meta = {
+    description = "Control the OpenBSD packet filter";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        isc
+      ];
+    mainProgram = "pfctl";
+  };
 }

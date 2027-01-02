@@ -1,4 +1,5 @@
 {
+  lib,
   buildPackages,
   stdenvNoLibc,
   overrideCC,
@@ -71,4 +72,29 @@
     # stand is in a separate package
     env.SKIPDIR = "stand";
     env.NIX_CFLAGS_COMPILE = "-Wno-unused-command-line-argument -Wno-visibility";
+
+    meta = {
+      description = "OpenBSD kernel for amd64";
+      license =
+        with lib.licenses;
+        AND [
+          bsd2
+          bsd3
+          bsdOriginal
+          cmuMach
+          free # Additional driver and early SSLeay notices
+          genericXts
+          hpndSellVariant
+          isc
+          mit # DRM
+          publicDomain
+          unfreeRedistributableFirmware # Embedded QLogic firmware
+          zlib
+        ];
+      sourceProvenance = with lib.sourceTypes; [
+        fromSource
+        binaryFirmware
+      ];
+      platforms = [ "x86_64-openbsd" ];
+    };
   }

@@ -24,5 +24,17 @@ mkDerivation {
     #"sys"
   ];
 
-  meta.platforms = lib.platforms.openbsd;
+  meta = {
+    description = "POSIX threads library for OpenBSD";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        bsdOriginal # pthread manual pages
+        free # rthread_fork.c has a nonstandard BSD notice
+        isc
+        publicDomain
+      ];
+  };
 }
