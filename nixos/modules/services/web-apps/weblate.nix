@@ -143,7 +143,7 @@ let
 
   # Packages needed at runtime
   weblatePath = with pkgs; [
-    gitSVN.out
+    gitSVN
     subversion
     gettext
     fontconfig

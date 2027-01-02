@@ -27,7 +27,6 @@
   tcl,
   tk,
   makeWrapper,
-  removeReferencesTo,
   libiconv,
   libiconvReal,
   pkgsHostHost,
@@ -40,7 +39,7 @@
   guiSupport ? false,
   # Disable the manual since libxslt doesn't seem to parse the files correctly.
   withManual ? !stdenv.hostPlatform.useLLVM,
-  pythonSupport ? lib.meta.availableOn stdenv.hostPlatform python3 && !python3.meta.broken,
+  pythonSupport ? true,
   withpcre2 ? true,
   sendEmailSupport ? perlSupport,
   nixosTests,
@@ -117,15 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-8LC/iSZLm9LhxkA2PnUpZDmJ2nYoFgBHPFB0XNNKYH8=";
   };
 
-  # $bin is git without its perl and python commands; $out is all of git and
-  # links to $bin. bin comes first, so that "${git}" is the small one.
-  outputs = [
-    "bin"
-    "out"
-  ]
-  ++ lib.optional withManual "doc";
-  outputLib = "bin";
-  outputDoc = if withManual then "doc" else "bin";
+  outputs = [ "out" ] ++ lib.optional withManual "doc";
   separateDebugInfo = true;
   __structuredAttrs = true;
 
@@ -156,7 +147,6 @@ stdenv.mkDerivation (finalAttrs: {
     ./docbook2texi.patch
     # Do not search for sendmail in /usr, only in $PATH
     ./git-send-email-honor-PATH.patch
-    ./exec-path-from-executable.patch
     # The 'total N' header from ls -l is unstable on ZFS and similar
     # filesystems, causing spurious failures.
     # https://github.com/NixOS/nixpkgs/issues/498789
@@ -173,11 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   # Fix references to gettext.sh at runtime: hard-code it to
   # ${pkgs.gettext}/bin/gettext.sh instead of assuming gettext.sh is in $PATH
-  ++ lib.optional withGettext ./git-sh-i18n.patch
-  ++ lib.optionals withManual [
-    # Find the html manual in $XDG_DATA_DIRS, so that git does not refer to $doc
-    ./html-path-xdg-data-dirs.patch
-  ];
+  ++ lib.optional withGettext ./git-sh-i18n.patch;
 
   postPatch = ''
     substituteInPlace contrib/credential/libsecret/Makefile \
@@ -203,7 +189,6 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ]
   ++ lib.optionals withManual [
-    removeReferencesTo
     asciidoc
     texinfo
     xmlto
@@ -269,8 +254,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   makeFlags = [
-    "prefix=\${bin}"
-    "gitwebdir=\${out}/share/gitweb"
+    "prefix=\${out}"
     "ZLIB_NG=1"
   ]
   # Git does not allow setting a shell separately for building and run-time.
@@ -348,20 +332,22 @@ stdenv.mkDerivation (finalAttrs: {
 
   preInstall =
     lib.optionalString osxkeychainSupport ''
-      install -Dm755 -t $bin/libexec/git-core contrib/credential/osxkeychain/git-credential-osxkeychain
+      mkdir -p $out/libexec/git-core
+      ln -s $out/share/git/contrib/credential/osxkeychain/git-credential-osxkeychain $out/libexec/git-core/
 
       # ideally unneeded, but added for backwards compatibility
-      mkdir -p $bin/bin
-      ln -s $bin/libexec/git-core/git-credential-osxkeychain $bin/bin/
+      mkdir -p $out/bin
+      ln -s $out/libexec/git-core/git-credential-osxkeychain $out/bin/
 
       rm -f $PWD/contrib/credential/osxkeychain/git-credential-osxkeychain.o
     ''
     + lib.optionalString withLibsecret ''
-      install -Dm755 -t $bin/libexec/git-core contrib/credential/libsecret/git-credential-libsecret
+      mkdir -p $out/libexec/git-core
+      ln -s $out/share/git/contrib/credential/libsecret/git-credential-libsecret $out/libexec/git-core/
 
       # ideally unneeded, but added for backwards compatibility
-      mkdir -p $bin/bin
-      ln -s $bin/libexec/git-core/git-credential-libsecret $bin/bin/
+      mkdir -p $out/bin
+      ln -s $out/libexec/git-core/git-credential-libsecret $out/bin/
 
       rm -f $PWD/contrib/credential/libsecret/git-credential-libsecret.o
     '';
@@ -380,18 +366,11 @@ stdenv.mkDerivation (finalAttrs: {
     make -C contrib/subtree "''${flagsArray[@]}" install ${lib.optionalString withManual "install-doc"}
     rm -rf contrib/subtree
 
-    # Everything that needs perl or python goes to $out.
-    for prog in $(sed -n 's/^SCRIPT_\(PERL\|PYTHON\) += \(.*\)\.\(perl\|py\)$/\2/p' Makefile) git-instaweb; do
-      moveToOutput libexec/git-core/$prog "$out"
-    done
-    rm $bin/bin/git-cvsserver
-
     # Install contrib stuff.
-    mkdir -p $bin/share/git/contrib $out/share/git
+    mkdir -p $out/share/git
     cp -a contrib $out/share/git/
-    mv $out/share/git/contrib/completion $bin/share/git/contrib/
-    mkdir -p $bin/share/bash-completion/completions
-    ln -s $bin/share/git/contrib/completion/git-prompt.sh $bin/share/bash-completion/completions/
+    mkdir -p $out/share/bash-completion/completions
+    ln -s $out/share/git/contrib/completion/git-prompt.sh $out/share/bash-completion/completions/
 
     # Fix references to the perl, sed, awk and various coreutil binaries used by
     # shell scripts that git calls (e.g. filter-branch)
@@ -411,12 +390,12 @@ stdenv.mkDerivation (finalAttrs: {
     EOS
     )"
     perl -0777 -i -pe "$SCRIPT" \
-      $bin/libexec/git-core/git-{sh-setup,filter-branch,merge-octopus,mergetool,quiltimport,request-pull,submodule,subtree,web--browse}
+      $out/libexec/git-core/git-{sh-setup,filter-branch,merge-octopus,mergetool,quiltimport,request-pull,submodule,subtree,web--browse}
 
 
     # Also put git-http-backend into $PATH, so that we can use smart
     # HTTP(s) transports for pushing
-    ln -s $bin/libexec/git-core/git-http-backend${stdenv.hostPlatform.extensions.executable} $bin/bin/git-http-backend
+    ln -s $out/libexec/git-core/git-http-backend${stdenv.hostPlatform.extensions.executable} $out/bin/git-http-backend
   ''
   + lib.optionalString perlSupport ''
     makeWrapper $out/share/git/contrib/git-jump/git-jump $out/bin/git-jump \
@@ -425,6 +404,8 @@ stdenv.mkDerivation (finalAttrs: {
     # wrap perl commands
     makeWrapper "$out/share/git/contrib/credential/netrc/git-credential-netrc.perl" $out/libexec/git-core/git-credential-netrc \
                 --set PERL5LIB   "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
+    # ideally unneeded, but added for backwards compatibility
+    ln -s $out/libexec/git-core/git-credential-netrc $out/bin/
 
     wrapProgram $out/libexec/git-core/git-cvsimport \
                 --set GITPERLLIB "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
@@ -492,21 +473,21 @@ stdenv.mkDerivation (finalAttrs: {
         for prog in bin/gitk libexec/git-core/{git-gui,git-citool,git-gui--askpass}; do
           sed -i -e "s|exec 'wish'|exec '${tk}/bin/wish'|g" \
                  -e "s|exec wish|exec '${tk}/bin/wish'|g" \
-                 "$bin/$prog"
+                 "$out/$prog"
         done
-        ln -s $bin/share/git/contrib/completion/git-completion.bash $bin/share/bash-completion/completions/gitk
+        ln -s $out/share/git/contrib/completion/git-completion.bash $out/share/bash-completion/completions/gitk
       ''
     else
       ''
         for prog in bin/gitk libexec/git-core/git-gui; do
-          rm "$bin/$prog"
+          rm "$out/$prog"
         done
       ''
   )
   + lib.optionalString osxkeychainSupport ''
     # enable git-credential-osxkeychain on darwin if desired (default)
-    mkdir -p $bin/etc
-    cat > $bin/etc/gitconfig << EOF
+    mkdir -p $out/etc
+    cat > $out/etc/gitconfig << EOF
     [credential]
       helper = osxkeychain
     EOF
@@ -658,36 +639,6 @@ stdenv.mkDerivation (finalAttrs: {
     disable_test t7815-grep-binary
   '';
 
-  postFixup =
-    # sample hooks are inert until renamed, so they must not pull perl into $bin.
-    lib.optionalString perlSupport ''
-      hooks=$bin/share/git-core/templates/hooks
-      substituteInPlace $hooks/fsmonitor-watchman.sample \
-        --replace-fail "#!${perlPackages.perl}/bin/perl" "#!/usr/bin/env perl"
-      substituteInPlace $hooks/prepare-commit-msg.sample $hooks/pre-rebase.sample \
-        --replace-fail "${perlPackages.perl}/bin/perl" perl
-    ''
-    # git finds the commands of $out through $PATH, not through its exec path.
-    + ''
-      mkdir -p $out/bin
-      for prog in $out/libexec/git-core/*; do
-        ln -s ../libexec/git-core/''${prog##*/} $out/bin/
-      done
-      cp -rs $bin/* $out/
-    ''
-    + lib.optionalString withManual ''
-      grep -rlF $doc $bin | xargs remove-references-to -t $doc
-    ''
-    + ''
-      rm $out/bin/git
-      cp $bin/bin/git $out/bin/git
-    '';
-
-  outputChecks.bin.disallowedRequisites =
-    lib.optional perlSupport perlPackages.perl
-    ++ lib.optional pythonSupport python3
-    ++ lib.optional withManual "doc";
-
   stripDebugList = [
     "lib"
     "libexec"
@@ -745,7 +696,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     teams = [ lib.teams.security-review ];
     mainProgram = "git";
-    outputsToInstall = [ "out" ] ++ lib.optional withManual "doc";
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "git-scm" finalAttrs.version;
   };
 })

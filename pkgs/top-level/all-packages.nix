@@ -440,7 +440,7 @@ with pkgs;
 
   fetchgit =
     (callPackage ../build-support/fetchgit {
-      git = buildPackages.gitBootstrap;
+      git = buildPackages.gitMinimal;
       cacert = buildPackages.cacert;
       git-lfs = buildPackages.git-lfs;
     })
