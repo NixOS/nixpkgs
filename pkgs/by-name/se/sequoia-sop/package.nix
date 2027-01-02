@@ -1,7 +1,7 @@
 {
   lib,
   fetchFromGitLab,
-  nettle_3,
+  openssl,
   nix-update-script,
   installShellFiles,
   rustPlatform,
@@ -32,11 +32,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    nettle_3
+    openssl
     sqlite
   ];
 
-  buildFeatures = [ "cli" ];
+  # Disable Nettle in favor of OpenSSL's PQC support
+  buildNoDefaultFeatures = true;
+  buildFeatures = [
+    "cli"
+    "crypto-openssl"
+  ];
 
   env.ASSET_OUT_DIR = "target";
 

@@ -1,7 +1,6 @@
 {
   fetchFromGitLab,
   lib,
-  nettle_3,
   nix-update-script,
   rustPlatform,
   pkg-config,
@@ -40,7 +39,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     aws-lc
     openssl
     sqlite
-    nettle_3
+  ];
+
+  # Disable Nettle in favor of OpenSSL's PQC support
+  buildNoDefaultFeatures = true;
+  buildFeatures = [
+    "crypto-openssl"
+    "dane-client"
   ];
 
   # Needed for tests to be able to create a ~/.local/share/sequoia directory
