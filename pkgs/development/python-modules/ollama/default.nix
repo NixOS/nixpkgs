@@ -14,14 +14,14 @@
 
 buildPythonPackage rec {
   pname = "ollama";
-  version = "0.6.3";
+  version = "0.6.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ollama";
     repo = "ollama-python";
     tag = "v${version}";
-    hash = "sha256-aRpLVBgdEX8JDrKQJ63MklmEm+7H9iJsoT6okFL3gZU=";
+    hash = "sha256-RYxiQVgXVQNta7i+LhPrGbixkls+NU9gghcJ4QWJMrc=";
   };
 
   pythonRelaxDeps = [ "httpx" ];
