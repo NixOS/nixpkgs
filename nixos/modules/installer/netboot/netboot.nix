@@ -190,8 +190,7 @@ with lib;
         # in the Nix database in the tmpfs.
         ${lib.getExe' config.nix.package "nix-store"} --load-db < /nix/store/nix-path-registration
 
-        # nixos-rebuild also requires a "system" profile and an /etc/NIXOS tag.
-        touch /etc/NIXOS
+        # nixos-rebuild also requires a "system" profile
         ${lib.getExe' config.nix.package "nix-env"} -p /nix/var/nix/profiles/system --set /run/current-system
       '';
     };
