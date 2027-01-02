@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "enaml";
-  version = "0.19.0";
+  version = "0.20.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nucleic";
     repo = "enaml";
     tag = version;
-    hash = "sha256-gsNJSK9QcavsiRx2n/S2bbf9ZVsqJXxBiUyBWVIZzj8=";
+    hash = "sha256-Uh4u2MSscMFNuMcQjB8mA/fvjG+6aByXOG5oW2pCVD0=";
   };
 
   nativeBuildInputs = [
