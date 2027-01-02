@@ -12,6 +12,7 @@
   makeWrapper,
   libGL,
   libx11,
+  libxcb,
   libxcursor,
   libxi,
   libxrandr,
@@ -19,11 +20,7 @@
   wayland,
   withWayland ? true,
   withIndicator ? true,
-  dbus,
-  libdbusmenu,
   withXim ? true,
-  libxcb,
-  cairo,
   withGtk3 ? true,
   gtk3,
   withGtk4 ? true,
@@ -59,11 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
-  # Replace autostart path
   postPatch = ''
-    substituteInPlace res/kime.desktop res/kime-xdg-autostart \
-      --replace-warn "/usr/bin/kime" "kime"
-
+    substituteInPlace res/kime.desktop \
+      --replace-fail "/usr/bin/kime-xdg-autostart" "$out/bin/kime-xdg-autostart"
+    substituteInPlace res/kime-xdg-autostart \
+      --replace-fail "/usr/bin/kime" "$out/bin/kime"
   '';
 
   dontWrapQtApps = true;
@@ -102,13 +99,17 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postCheck
   '';
 
-  # The egui candidate window loads its display and OpenGL libraries at runtime.
   postFixup = ''
+    # The daemon looks up its modules by name.
+    wrapProgram "$out/bin/kime" --prefix PATH : "$out/bin"
+
+    # The candidate window and kime-wayland load their display libraries at runtime.
     wrapProgram "$out/bin/kime-candidate-window" \
       --prefix LD_LIBRARY_PATH : "${
         lib.makeLibraryPath [
           libGL
           libx11
+          libxcb
           libxcursor
           libxi
           libxrandr
@@ -116,6 +117,10 @@ stdenv.mkDerivation (finalAttrs: {
           wayland
         ]
       }"
+  ''
+  + lib.optionalString withWayland ''
+    wrapProgram "$out/bin/kime-wayland" \
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland ]}"
   '';
 
   doInstallCheck = true;
@@ -131,14 +136,6 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libxkbcommon
     wayland
-  ]
-  ++ lib.optionals withIndicator [
-    dbus
-    libdbusmenu
-  ]
-  ++ lib.optionals withXim [
-    libxcb
-    cairo
   ]
   ++ lib.optionals withGtk3 [ gtk3 ]
   ++ lib.optionals withGtk4 [ gtk4 ]
