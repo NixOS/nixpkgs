@@ -2,6 +2,7 @@
   buildGo127Module,
   fetchFromGitHub,
   fetchNpmDeps,
+  installShellFiles,
   lib,
   nodejs_24,
   npmHooks,
@@ -41,6 +42,7 @@ buildGo127Module (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    installShellFiles
     nodejs_24
     npmHooks.npmConfigHook
     pkg-config
@@ -85,6 +87,14 @@ buildGo127Module (finalAttrs: {
     "netgo"
     "sqlite_fts5"
   ];
+
+  preFixup = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd navidrome \
+      --bash <($out/bin/navidrome completion bash) \
+      --fish <($out/bin/navidrome completion fish) \
+      --powershell <($out/bin/navidrome completion powershell) \
+      --zsh <($out/bin/navidrome completion zsh)
+  '';
 
   # Required for navidrome without any plugins to launch
   postInstall = ''
