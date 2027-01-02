@@ -9,14 +9,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "ansible-doctor";
-  version = "8.4.5";
+  version = "8.4.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "thegeeklab";
     repo = "ansible-doctor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Z7dqBVPe/+zPCCudWXcp7+lPDy/Q+51u/f/jtBcZea4=";
+    hash = "sha256-FlFbOMVIHy18MI1uIiQIw8cHP80v4VW5OXgaSCT5uXM=";
   };
 
   build-system = with python3Packages; [
