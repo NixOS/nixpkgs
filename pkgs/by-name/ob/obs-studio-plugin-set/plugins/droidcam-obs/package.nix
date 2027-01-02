@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch,
   obs-studio,
   ffmpeg,
   libjpeg,
@@ -13,7 +14,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "droidcam-obs";
-  version = "2.5.1";
+  version = "2.5.2";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -22,8 +23,18 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "dev47apps";
     repo = "droidcam-obs-plugin";
     tag = finalAttrs.version;
-    hash = "sha256-T7CQrjQK5OV1bgqa2il9snsK7nScuVhV06NuX2SoIeI=";
+    hash = "sha256-1Ozr3JhwjAiwKA+VNzbbFIexBUV7eUgM7odHnb0coE4=";
   };
+
+  patches = [
+    # Fix build: "'TCP_NODELAY' was not declared in this scope"
+    # Remove when updating past 2.5.2
+    (fetchpatch {
+      name = "add-missing-netinet-tcp-include.patch";
+      url = "https://github.com/dev47apps/droidcam-obs-plugin/commit/ed7128ec27a620f927b06c60f540fcaf643fb10e.patch";
+      hash = "sha256-jJ5irOB/IccmDaCl6ggvRJTfilngwW73HHix897rVGY=";
+    })
+  ];
 
   preBuild = ''
     mkdir ./build
