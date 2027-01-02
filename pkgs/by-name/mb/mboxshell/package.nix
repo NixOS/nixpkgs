@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mboxshell";
-  version = "1.4.1";
+  version = "1.5.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "dcarrero";
     repo = "mboxshell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XXINn0XxEutliBucSnS+pUPX7mcdFwrvmcQocSxd5Fc=";
+    hash = "sha256-8T3QgRKkTFVRGcKuQYdfxetCCbOTTSIIOAjKqOILLnU=";
   };
 
-  cargoHash = "sha256-zeXEA4VL4zxhE6sVusmm3Wn50nGoaEpNS9g2nbs1WNk=";
+  cargoHash = "sha256-QeppJL0oorPRl1i4T0BW0RpBHnXIOGQFszDgh6AF47k=";
 
   nativeBuildInputs = [ installShellFiles ];
 
