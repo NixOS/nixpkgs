@@ -34,7 +34,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "scheduler-card.js";
+  passthru.entrypoints = [ "scheduler-card.js" ];
 
   meta = with lib; {
     description = "HA Lovelace card for control of scheduler entities";

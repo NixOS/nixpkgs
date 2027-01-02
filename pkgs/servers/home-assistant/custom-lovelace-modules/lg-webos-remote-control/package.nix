@@ -26,7 +26,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "lg-remote-control.js";
+  passthru.entrypoints = [ "lg-remote-control.js" ];
 
   meta = {
     description = "Remote Control for LG TV WebOS";

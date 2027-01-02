@@ -51,7 +51,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "custom-sidebar-yaml.js";
+  passthru.entrypoints = [ "custom-sidebar-yaml.js" ];
 
   meta = {
     description = "Custom plugin that allows you to personalise the Home Assistant's sidebar per user or device basis";

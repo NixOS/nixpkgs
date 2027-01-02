@@ -26,7 +26,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "material-you-utilities.min.js";
+  passthru.entrypoints = [ "material-you-utilities.min.js" ];
 
   meta = {
     description = "Material Design 3 color theme generation and Home Assistant component modification";

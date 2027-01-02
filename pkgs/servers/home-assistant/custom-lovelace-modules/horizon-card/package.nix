@@ -56,7 +56,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "lovelace-horizon-card.js";
+  passthru.entrypoints = [ "lovelace-horizon-card.js" ];
 
   meta = {
     description = "Sun Card successor: Visualize the position of the Sun over the horizon";

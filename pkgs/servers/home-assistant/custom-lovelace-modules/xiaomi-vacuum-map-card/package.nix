@@ -34,7 +34,7 @@ buildNpmPackage rec {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "xiaomi-vacuum-map-card.js";
+  passthru.entrypoints = [ "xiaomi-vacuum-map-card.js" ];
 
   meta = {
     description = "Interactive map card for map-based vacuums in Home Assistant";

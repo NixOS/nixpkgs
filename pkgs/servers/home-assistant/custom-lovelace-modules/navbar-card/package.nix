@@ -99,7 +99,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    entrypoint = "navbar-card.js";
+    entrypoints = [ "navbar-card.js" ];
     updateScript = nix-update-script {
       extraArgs = [
         "--subpackage"

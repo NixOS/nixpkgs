@@ -26,7 +26,7 @@ buildNpmPackage (finalAttrs: {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "light-entity-card.js";
+  passthru.entrypoints = [ "light-entity-card.js" ];
 
   meta = {
     description = "Control any light or switch entity";

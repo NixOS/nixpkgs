@@ -85,7 +85,7 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "plotly-graph-card.js";
+  passthru.entrypoints = [ "plotly-graph-card.js" ];
 
   meta = {
     description = "Highly customisable Lovelace card to plot interactive graphs. Brings scrolling, zooming, and much more";

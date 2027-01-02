@@ -20,5 +20,9 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  passthru.entrypoint = "flightradar24-card.js";
+  passthru.entrypoints = [
+    "flightradar24-card.js"
+    "flightradar24-most-tracked-card.js"
+    "flightradar24-tracking-card.js"
+  ];
 }
