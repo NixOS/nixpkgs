@@ -5,6 +5,17 @@ maturinBuildHook() {
 
     runHook preBuild
 
+    # Profile names can contain dashes, but Cargo expects underscores instead in
+    # environment variable names.
+    local profile="${maturinBuildProfile:-release}"
+    profile="${profile//-/_}"
+
+    # As in cargoBuildHook, do not generate debug info only to strip it.
+    if [ -z "${dontStrip-}" ]; then
+        local debugVarName="CARGO_PROFILE_${profile@U}_DEBUG"
+        export "$debugVarName"="${!debugVarName-false}"
+    fi
+
     # Put the wheel to dist/ so that regular Python tooling can find it.
     local dist="$PWD/dist"
 

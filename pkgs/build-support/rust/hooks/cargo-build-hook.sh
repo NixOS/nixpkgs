@@ -5,9 +5,21 @@ cargoBuildHook() {
 
     runHook preBuild
 
+    # Profile names can contain dashes, but Cargo expects underscores instead in
+    # environment variable names.
+    local profile="${cargoBuildType//-/_}"
+
     # Let stdenv handle stripping, for consistency and to not break
     # separateDebugInfo.
-    export "CARGO_PROFILE_${cargoBuildType@U}_STRIP"=false
+    export "CARGO_PROFILE_${profile@U}_STRIP"=false
+
+    # Do not generate debug info only to strip it in fixupPhase.
+    # This does not affect separateDebugInfo, which passes -g to rustc through
+    # NIX_RUSTFLAGS and so overrides the profile.
+    if [ -z "${dontStrip-}" ]; then
+        local debugVarName="CARGO_PROFILE_${profile@U}_DEBUG"
+        export "$debugVarName"="${!debugVarName-false}"
+    fi
 
     if [ -n "${buildAndTestSubdir-}" ]; then
         # ensure the output doesn't end up in the subdirectory
