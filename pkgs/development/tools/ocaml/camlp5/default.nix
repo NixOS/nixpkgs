@@ -67,8 +67,13 @@ stdenv.mkDerivation (
 
     prefixKey = "-prefix ";
 
+    configureFlags = [
+      "--strict"
+      "--libdir"
+      "${placeholder "out"}/lib/ocaml/${ocaml.version}/site-lib"
+    ];
+
     preConfigure = ''
-      configureFlagsArray=(--strict --libdir $out/lib/ocaml/${ocaml.version}/site-lib)
       patchShebangs ./config/find_stuffversion.pl etc/META.pl tools/ ocaml_src/tools/
     '';
 
@@ -82,6 +87,8 @@ stdenv.mkDerivation (
       done
     '';
     dontStrip = true;
+
+    __structuredAttrs = true;
 
     meta = {
       broken = lib.versionAtLeast ocaml.version "5.4" && !lib.versionAtLeast finalAttrs.version "8.04.00";

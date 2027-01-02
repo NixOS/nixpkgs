@@ -31,6 +31,8 @@ ocamlPackages.buildDunePackage (finalAttrs: {
     seq
   ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "High-performance theorem prover and SMT solver";
     homepage = "https://alt-ergo.ocamlpro.com/";

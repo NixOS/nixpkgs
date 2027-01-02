@@ -48,7 +48,7 @@ buildDunePackage (finalAttrs: {
   inherit (param) minimalOCamlVersion;
 
   src = fetchurl {
-    url = "https://github.com/ocaml-multicore/ocaml-uring/releases/download/v${finalAttrs.version}/uring-${version}.tbz";
+    url = "https://github.com/ocaml-multicore/ocaml-uring/releases/download/v${finalAttrs.version}/uring-${finalAttrs.version}.tbz";
     inherit (param) hash;
   };
 
@@ -79,6 +79,8 @@ buildDunePackage (finalAttrs: {
   doCheck = false;
 
   dontStrip = true;
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://github.com/ocaml-multicore/ocaml-uring";
