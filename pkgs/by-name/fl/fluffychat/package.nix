@@ -2,35 +2,39 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  flutter347,
+  flutter350,
   imagemagick,
   webkitgtk_4_1,
   copyDesktopItems,
   makeDesktopItem,
   callPackage,
-  vodozemac-wasm ? callPackage ./vodozemac-wasm.nix { flutter = flutter347; },
+  vodozemac-wasm ? callPackage ./vodozemac-wasm.nix { flutter = flutter350; },
   targetFlutterPlatform ? "linux",
 }:
 
 let
   pubspecLock = lib.importJSON ./pubspec.lock.json;
 in
-flutter347.buildFlutterApplication (
+flutter350.buildFlutterApplication (
   finalAttrs:
   rec {
     pname = "fluffychat-${targetFlutterPlatform}";
-    version = "2.11.5";
+    version = "2.12.0";
 
     src = fetchFromGitHub {
       owner = "krille-chan";
       repo = "fluffychat";
       tag = "v${version}";
-      hash = "sha256-hyLBN+qrBuJ/mQ3YeHYML3ZcIV4lYKzo6RlwlcU3+J0=";
+      hash = "sha256-QtFm/OfLcLPkBH9Tsiw6E6OAc9QPW0ROH94yvu7NAio=";
     };
 
     inherit pubspecLock;
 
     inherit targetFlutterPlatform;
+
+    gitHashes = {
+      flutter_callkit_incoming = "sha256-12y0IvRFetUS8/Q4kwASaMI21YM8gxAe/gvYTFQYyxw=";
+    };
 
     meta = {
       description = "Chat with your friends (matrix client)";

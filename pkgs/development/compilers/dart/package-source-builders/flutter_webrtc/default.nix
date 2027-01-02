@@ -42,7 +42,7 @@ let
           Package 'flutter_webrtc' is not supported on ${stdenvNoCC.hostPlatform} platforms.
         '');
 
-      url = "https://github.com/webrtc-sdk/libwebrtc/releases/download/${info.version}/libwebrtc-${arch}-release.zip";
+      url = "https://github.com/webrtc-sdk/webrtc-build/releases/download/${info.version}/libwebrtc-${arch}-release.zip";
       hash = info.hashes.${arch};
     in
     applyPatches {

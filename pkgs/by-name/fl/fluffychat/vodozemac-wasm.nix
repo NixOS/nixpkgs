@@ -11,7 +11,7 @@
   flutter_rust_bridge_codegen,
   which,
   wasm-pack,
-  wasm-bindgen-cli_0_2_100,
+  wasm-bindgen-cli_0_2_130,
   binaryen,
   writableTmpDirAsHomeHook,
   runCommand,
@@ -86,7 +86,7 @@ stdenv.mkDerivation {
     flutter_rust_bridge_codegen
     which
     wasm-pack
-    wasm-bindgen-cli_0_2_100
+    wasm-bindgen-cli_0_2_130
     binaryen
     writableTmpDirAsHomeHook
     removeReferencesTo
