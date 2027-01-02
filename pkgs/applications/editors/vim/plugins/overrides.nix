@@ -4333,6 +4333,10 @@ assertNoAdditions {
     }
   );
 
+  sshfs-nvim = super.sshfs-nvim.overrideAttrs {
+    runtimeDeps = [ sshfs-fuse ];
+  };
+
   starrynight = super.starrynight.overrideAttrs (old: {
     meta = old.meta // {
       license = lib.licenses.vim;
