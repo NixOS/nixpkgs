@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "glob";
-  version = "10.3.3";
+  version = "15.0.16";
 
   src = fetchFromGitHub {
     owner = "isaacs";
     repo = "node-glob";
     rev = "v${version}";
-    hash = "sha256-oLlNhQOnu/hlKjNWa5vjqslz1EarZJOpUEXUB+vGQvc=";
+    hash = "sha256-2rymRrSeaG9+CU3gfrThseFcQ1MCaW6vBhiOhNWSRj0=";
   };
 
-  npmDepsHash = "sha256-78oODw+CBCk5JRJbDqLqVmzTVImP7Z7o6jRIimDxZDQ=";
+  npmDepsHash = "sha256-GuO/IQtKQuZBGObEyTvaek2xe0fKYrjXlM2lFP1ee3k=";
 
   dontNpmBuild = true;
 
