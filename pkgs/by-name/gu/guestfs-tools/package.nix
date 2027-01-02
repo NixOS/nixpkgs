@@ -12,8 +12,8 @@
   glib,
   gnupg,
   hivex,
-  jansson,
-  libguestfs-with-appliance,
+  json_c,
+  libguestfs-with-appliance-fedora,
   libosinfo,
   libvirt,
   libxml2,
@@ -31,11 +31,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "guestfs-tools";
-  version = "1.52.3";
+  version = "1.56.1";
 
   src = fetchurl {
     url = "https://download.libguestfs.org/guestfs-tools/${lib.versions.majorMinor finalAttrs.version}-stable/guestfs-tools-${finalAttrs.version}.tar.gz";
-    hash = "sha256-0xLCwj6TXU5b+tUewhKE9X0E+FN0MpX6+V+WHFxmiEc=";
+    hash = "sha256-sQ03AmMLn7vrTtTVD6ouiyxXOEO3IlKmDzqZVxFBWQU=";
   };
 
   nativeBuildInputs = [
@@ -65,8 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
     bash-completion
     glib
     hivex
-    jansson
-    libguestfs-with-appliance
+    json_c
+    libguestfs-with-appliance-fedora
     libosinfo
     libvirt
     libxml2
@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   makeFlags = [
-    "LIBGUESTFS_PATH=${libguestfs-with-appliance}/lib/guestfs"
+    "LIBGUESTFS_PATH=${libguestfs-with-appliance-fedora}/lib/guestfs"
   ];
 
   installFlags = [
@@ -105,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
         lib.makeBinPath [
           curl
           gnupg
+          qemu
         ]
       }:$out/bin \
       --suffix VIRT_BUILDER_DIRS : /etc:$out/etc
@@ -114,9 +115,12 @@ stdenv.mkDerivation (finalAttrs: {
         makeFullPerlPath [
           hivex
           libintl-perl
-          libguestfs-with-appliance
+          libguestfs-with-appliance-fedora
         ]
       }
+
+    wrapProgram $out/bin/virt-sparsify \
+      --prefix PATH : ${lib.makeBinPath [ qemu ]}
   '';
 
   passthru.updateScript = gitUpdater {
