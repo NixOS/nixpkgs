@@ -10,6 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "dolibarr";
   version = "24.0.5";
 
+  __structuredAttrs = true;
+  strictDeps = true;
+
   src = fetchFromGitHub {
     owner = "Dolibarr";
     repo = "dolibarr";
@@ -42,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Enterprise resource planning (ERP) and customer relationship manager (CRM) server";
-    changelog = "https://github.com/Dolibarr/dolibarr/releases/tag/${finalAttrs.version}";
+    changelog = "https://github.com/Dolibarr/dolibarr/releases/tag/${finalAttrs.src.tag}";
     homepage = "https://dolibarr.org/";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ GaetanLepage ];
