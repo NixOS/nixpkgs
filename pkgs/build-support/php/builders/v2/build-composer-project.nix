@@ -20,6 +20,7 @@ let
       buildInputs ? [ ],
       nativeBuildInputs ? [ ],
       strictDeps ? true,
+      __structuredAttrs ? true,
       patches ? [ ],
       doCheck ? true,
       doInstallCheck ? true,
@@ -33,6 +34,7 @@ let
       inherit
         patches
         strictDeps
+        __structuredAttrs
         doCheck
         doInstallCheck
         dontCheckForBrokenSymlinks
@@ -88,24 +90,32 @@ let
         '';
 
       composerVendor =
-        args.composerVendor or (php.mkComposerVendor {
-          inherit (finalAttrs)
-            pname
-            src
-            vendorHash
-            version
-            ;
-          inherit
-            php
-            composer
-            composerLock
-            composerNoDev
-            composerNoPlugins
-            composerNoScripts
-            composerStrictValidation
-            dontCheckForBrokenSymlinks
-            ;
-        });
+        args.composerVendor or (php.mkComposerVendor (
+          {
+            inherit (finalAttrs)
+              pname
+              src
+              vendorHash
+              version
+              composerNoDev
+              composerNoPlugins
+              composerNoScripts
+              composerStrictValidation
+              dontCheckForBrokenSymlinks
+              ;
+            inherit
+              php
+              composer
+              composerLock
+              ;
+          }
+          // lib.optionalAttrs (finalAttrs ? composerFlags) {
+            inherit (finalAttrs) composerFlags;
+          }
+          // lib.optionalAttrs (finalAttrs ? sourceRoot) {
+            inherit (finalAttrs) sourceRoot;
+          }
+        ));
 
       # Projects providing a lockfile from upstream can be automatically updated.
       passthru = passthru // {

@@ -3,17 +3,6 @@
 declare -g out
 declare -g pname
 declare -g composerVendor
-declare -g -i composerStrictValidation="${composerStrictValidation:-0}"
-
-declare -g composerNoDev
-declare -g composerNoPlugins
-declare -g composerNoScripts
-
-declare -ga composerFlags=()
-
-[[ -n "${composerNoDev-1}" ]] && composerFlags+=(--no-dev)
-[[ -n "${composerNoPlugins-1}" ]] && composerFlags+=(--no-plugins)
-[[ -n "${composerNoScripts-1}" ]] && composerFlags+=(--no-scripts)
 
 preConfigureHooks+=(composerInstallConfigureHook)
 preBuildHooks+=(composerInstallBuildHook)
@@ -30,7 +19,7 @@ composerInstallConfigureHook() {
 
   setComposerRootVersion
 
-  if [[ ! -e "${composerVendor}" ]]; then
+  if [[ ! -e "${composerVendor-}" ]]; then
     echo -e "\e[31mERROR: The 'composerVendor' attribute is missing or invalid.\e[0m" >&2
     exit 1
   fi
@@ -45,8 +34,6 @@ composerInstallConfigureHook() {
     chmod +w composer.lock
   fi
 
-  chmod +w composer.json
-
   echo "Finished phase: composerInstallConfigureHook"
 }
 
@@ -56,24 +43,31 @@ composerInstallBuildHook() {
   setComposerEnvVariables
 
   echo -e "\e[32mRestoring Composer vendor directory to '${COMPOSER_VENDOR_DIR}'...\e[0m"
-  cp -r "${composerVendor}/${COMPOSER_VENDOR_DIR}" .
+  mkdir -p "${COMPOSER_VENDOR_DIR}"
+  cp -a "${composerVendor}/${COMPOSER_VENDOR_DIR}/." "${COMPOSER_VENDOR_DIR}/"
   chmod -R +w "${COMPOSER_VENDOR_DIR}"
+  find "${COMPOSER_VENDOR_DIR}" -name .git -prune -print -exec rm -rf {} ";" || true
 
   mapfile -t installer_paths < <(jq -r -c 'try((.extra."installer-paths") | keys[])' composer.json)
   for installer_path in "${installer_paths[@]}"; do
-    # Remove everything after {$name} placeholder
-    installer_path="${installer_path/\{\$name\}*/}"
-    if [[ -e "${composerVendor}/${installer_path}" ]]; then
+    # Remove everything from the first {$...} placeholder onwards
+    installer_path="${installer_path%%\{\$*}"
+    installer_path="${installer_path%/}"
+    if [[ -n "${installer_path}" && -d "${composerVendor}/${installer_path}" ]]; then
       echo -e "\e[32mRestoring custom installer path: ${installer_path}\e[0m"
-      mkdir -p "$(dirname "${installer_path}")"
-      cp -ar "${composerVendor}/${installer_path}" "${installer_path}"
-      # Strip out the git repositories
-      find "${installer_path}" -name .git -type d -prune -print -exec rm -rf {} ";" || true
+      mkdir -p "${installer_path}"
+      cp -a "${composerVendor}/${installer_path}/." "${installer_path}/"
       chmod -R +w "${installer_path}"
+      # Strip out git repositories/metadata
+      find "${installer_path}" -name .git -prune -print -exec rm -rf {} ";" || true
     fi
   done
 
-  # Run this only if composer.lock is available.
+  local -a flagsArray=()
+  appendComposerFlags flagsArray
+
+  # Run install when composer.lock is available; otherwise dump the autoloader
+  # since composerVendorBuildHook installs with --no-autoloader.
   # e.g., php-codesniffer doesn't need a composer.lock file.
   if [[ -f "composer.lock" ]]; then
     echo -e "\e[32mEnsuring Composer dependencies are locked to 'composer.lock'...\e[0m"
@@ -81,8 +75,15 @@ composerInstallBuildHook() {
       --no-cache \
       --no-interaction \
       --no-progress \
-      "${composerFlags[@]}" \
+      "${flagsArray[@]}" \
       install
+  else
+    echo -e "\e[32mNo 'composer.lock' found, dumping Composer autoloader...\e[0m"
+    COMPOSER_DISABLE_NETWORK=1 composer \
+      --no-cache \
+      --no-interaction \
+      "${flagsArray[@]}" \
+      dump-autoload
   fi
 
   echo "Finished phase: composerInstallBuildHook"
@@ -108,7 +109,7 @@ composerInstallInstallHook() {
     -exec ln -sf @caBundle@ {} \;
 
   # Create symlinks for the binaries.
-  mapfile -t BINS < <(jq -r -c 'try (.bin[] | select(test(".bat$")? | not) )' composer.json)
+  mapfile -t BINS < <(jq -r -c 'try ([.bin // empty] | flatten[] | select(test("\\.bat$"; "i")? | not) )' composer.json)
   for bin in "${BINS[@]}"; do
     echo -e "\e[32mInstalling binary: ${bin}\e[0m"
     mkdir -p "$out/bin"
