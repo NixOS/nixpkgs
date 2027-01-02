@@ -2,6 +2,7 @@
   stdenvNoCC,
   fetchFromGitLab,
   fetchpatch,
+  fetchurl,
   lib,
   python3,
   rdfind,
@@ -20,6 +21,15 @@ let
       exit 1
     fi
   '';
+
+  # amss.bin for WCN6855 version 3.6510.45 has a regression
+  # which prevents the chip initialization.
+  # once the regression is solved this fix can be removed.
+  # upstream revert: https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1485
+  wcn6855Amss = fetchurl {
+    url = "https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261124/ath11k/WCN6855/hw2.0/amss.bin";
+    hash = "sha256-4Ssj3cS40tKhCmUaXW/c0A9g/K6ITSz12tF2JyEfzf0=";
+  };
 in
 stdenvNoCC.mkDerivation rec {
   pname = "linux-firmware";
@@ -34,6 +44,11 @@ stdenvNoCC.mkDerivation rec {
 
   postUnpack = ''
     patchShebangs .
+  '';
+
+  postPatch = ''
+    cp ${wcn6855Amss} ath11k/WCN6855/hw2.0/amss.bin
+    substituteInPlace WHENCE --replace-fail "SILICONZ_LITE-3.6510.45" "SILICONZ_LITE-3.6510.41"
   '';
 
   nativeBuildInputs = [
