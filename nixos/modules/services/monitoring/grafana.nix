@@ -2089,6 +2089,7 @@ in
       ]
       ++ lib.optional usePostgresql "postgresql.target"
       ++ lib.optional useMysql "mysql.service";
+      requires = lib.optional usePostgresql "postgresql.target" ++ lib.optional useMysql "mysql.service";
       serviceConfig = {
         ExecStartPre = [
           "${lib.getExe' pkgs.coreutils "ln"} -fs ${cfg.package}/share/grafana/conf ${cfg.dataDir}"
