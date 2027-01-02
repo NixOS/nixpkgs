@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "enc";
-  version = "1.1.5";
+  version = "1.2.0";
 
   src = fetchFromGitHub {
     owner = "life4";
     repo = "enc";
     rev = finalAttrs.version;
-    hash = "sha256-VBtjULav6ks2BYMVnUmOn/bAvonGDPia0eO7pJ1P5+Q=";
+    hash = "sha256-lH+N2A9BYb0d4fMAEwt9NusC6e87VoHYGCgHsWDOAbg=";
   };
 
-  vendorHash = "sha256-u9PAYb51NZ4C1TqjwgzfSdcfAUrEcNfvwqjnZpyqB9I=";
+  vendorHash = "sha256-/6G04nHVfshIoQUZigx16BxDfhnZqWus1IoRg6YQC+g=";
 
   nativeBuildInputs = [ installShellFiles ];
 
