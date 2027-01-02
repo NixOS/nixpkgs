@@ -19,6 +19,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-KXabZtkjYX8SfbDXsFZhSdAf9IcFy/5x2BFQqzSxiu8=";
   };
 
+  patches = [
+    ./cve-2026-160591.patch
+  ];
+
   buildInputs = [
     ncurses
   ];
