@@ -10,7 +10,7 @@
 
 buildPythonPackage rec {
   pname = "pybalboa";
-  version = "1.1.3";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
