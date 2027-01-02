@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aiohue";
-  version = "4.9.5";
+  version = "4.9.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "aiohue";
     tag = finalAttrs.version;
-    hash = "sha256-GFxSCJNdRJcazkTpS2GtyckDMyRtXNGAXF27IK5mpS0=";
+    hash = "sha256-ELA4Tcf4bksoizg/wyVkQLLITTfR8lg+zHylqoZ9KUY=";
   };
 
   postPatch = ''
