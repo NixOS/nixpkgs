@@ -354,8 +354,6 @@ in
           requires = [ "pangolin.service" ];
           before = [ "traefik.service" ];
           requiredBy = [ "traefik.service" ];
-          # restarting gerbil restarts traefik
-          upholds = [ "traefik.service" ];
 
           # provide default to use correct port without envfile
           environment = {
@@ -444,7 +442,7 @@ in
             ];
             # will not work if the interface is renamed
             # https://github.com/fosrl/newt/issues/37#issuecomment-3193385911
-            ExecStartPost = lib.getExe gerbil-wg0-fix-script;
+            ExecStartPost = "+${lib.getExe gerbil-wg0-fix-script}";
           };
         };
         traefik = {
