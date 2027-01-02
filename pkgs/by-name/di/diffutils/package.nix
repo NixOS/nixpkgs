@@ -5,6 +5,7 @@
   updateAutotoolsGnuConfigScriptsHook,
   xz,
   coreutils ? null,
+  binlore,
 }:
 
 # Note: this package is used for bootstrapping fetchurl, and thus
@@ -85,6 +86,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   # Test failure on QEMU only (#300550)
   doCheck = !stdenv.buildPlatform.isRiscV64;
+
+  # I took a look at this page [1] from the manual for GNU Diffutils (version
+  # 3.12), and it doesn’t say anything about diff being able to execute its
+  # arguments.
+  #
+  # [1]: <https://www.gnu.org/software/diffutils/manual/html_node/diff-Options.html>
+  passthru.binlore.out = binlore.synthesize finalAttrs.finalPackage ''
+    execer cannot bin/diff
+  '';
 
   meta = {
     homepage = "https://www.gnu.org/software/diffutils/diffutils.html";
