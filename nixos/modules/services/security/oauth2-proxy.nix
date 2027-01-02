@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  utils,
   ...
 }:
 
@@ -39,6 +40,10 @@ let
 
   getProviderOptions = cfg: provider: providerSpecificOptions.${provider} or (_: { }) cfg;
 
+  # A path below the unit's credentials directory. systemd has to expand its `%d`, so it is the one
+  # value that must not be escaped.
+  credential = name: lib.setType "credential" { inherit name; };
+
   allConfig =
     with cfg;
     {
@@ -46,7 +51,7 @@ let
       approval-prompt = approvalPrompt;
       basic-auth-password = basicAuthPassword;
       client-id = clientID;
-      client-secret-file = if clientSecretFile != null then "%d/client-secret" else null;
+      client-secret-file = if clientSecretFile != null then credential "client-secret" else null;
       custom-templates-dir = customTemplatesDir;
       email-domain = email.domains;
       http-address = httpAddress;
@@ -74,7 +79,7 @@ let
           name
           refresh
           ;
-        secret-file = if cookie.secretFile != null then "%d/cookie-secret" else null;
+        secret-file = if cookie.secretFile != null then credential "cookie-secret" else null;
         httponly = cookie.httpOnly;
       };
       set-xauthrequest = setXauthrequest;
@@ -101,16 +106,16 @@ let
     lib.optionalString (attr != null && attr != [ ]) (
       if lib.isDerivation attr then
         mapConfig key (toString attr)
+      else if lib.isType "credential" attr then
+        "--${key}=%d/${attr.name}"
       else if (builtins.typeOf attr) == "set" then
         lib.concatStringsSep " " (lib.mapAttrsToList (name: value: mapConfig (key + "-" + name) value) attr)
       else if (builtins.typeOf attr) == "list" then
         lib.concatMapStringsSep " " (mapConfig key) attr
       else if (builtins.typeOf attr) == "bool" then
         "--${key}=${lib.boolToString attr}"
-      else if (builtins.typeOf attr) == "string" then
-        "--${key}='${attr}'"
       else
-        "--${key}=${toString attr}"
+        utils.escapeSystemdExecArg "--${key}=${toString attr}"
     );
 
   configString = lib.concatStringsSep " " (lib.mapAttrsToList mapConfig allConfig);
