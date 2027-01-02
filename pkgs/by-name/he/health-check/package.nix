@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "health-check";
-  version = "0.04.01";
+  version = "0.04.02";
 
   src = fetchFromGitHub {
     owner = "ColinIanKing";
     repo = "health-check";
     rev = "V${finalAttrs.version}";
-    hash = "sha256-sBhFH9BNRQ684ydqh8p4TtFwO+Aygu4Ke4+/nNMlZ/E=";
+    hash = "sha256-5T+TteQFgm24cGV36FCA3IvHK+8rh4AzdjRG9s5nD4Q=";
   };
 
   buildInputs = [
