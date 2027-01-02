@@ -8,22 +8,26 @@
   buf,
   cacert,
   grpc-gateway,
+  nixosTests,
+  protoc-gen-connect-go,
+  protoc-gen-es,
   protoc-gen-go,
   protoc-gen-go-grpc,
   protoc-gen-validate,
   sass,
   statik,
+  versionCheckHook,
 }:
 
 let
-  version = "2.71.7";
+  version = "4.23.2";
   zitadelRepo = fetchFromGitHub {
     owner = "zitadel";
     repo = "zitadel";
-    rev = "v${version}";
-    hash = "sha256-0ZOiwJ/ehDBkbd7iTTyVJzLj6Etph5/oxrDrck30ZL8=";
+    tag = "v${version}";
+    hash = "sha256-y849N/3wStjEOoKs2owdJInxfnf5fYjcsS7fQgyGiSA=";
   };
-  goModulesHash = "sha256-iZCjHSpQ7Gy41Dd4svRLbyEh1N8VE8U0uCOlN9rfJQU=";
+  goModulesHash = "sha256-53fKw49mEvJCXTUDsbu3qKvmzTARRKWwJVdz0Ca0nh8=";
 
   buildZitadelProtocGen =
     name:
@@ -59,7 +63,10 @@ let
       nativeBuildInputs ? [ ],
       bufArgs ? "",
       workDir ? ".",
-      outputPath,
+      outputPath ? null,
+      installPhase ? ''
+        cp -r ${outputPath} $out
+      '',
       hash,
     }:
     stdenv.mkDerivation {
@@ -67,7 +74,6 @@ let
       inherit version;
 
       src = zitadelRepo;
-      patches = [ ./console-use-local-protobuf-plugins.patch ];
 
       nativeBuildInputs = nativeBuildInputs ++ [
         buf
@@ -79,9 +85,7 @@ let
         HOME=$TMPDIR buf generate ${bufArgs}
       '';
 
-      installPhase = ''
-        cp -r ${outputPath} $out
-      '';
+      inherit installPhase;
 
       outputHashMode = "recursive";
       outputHashAlgo = "sha256";
@@ -94,13 +98,29 @@ let
     nativeBuildInputs = [
       grpc-gateway
       protoc-gen-authoption
+      protoc-gen-connect-go
       protoc-gen-go
       protoc-gen-go-grpc
       protoc-gen-validate
       protoc-gen-zitadel
     ];
     outputPath = ".artifacts";
-    hash = "sha256-rc5A2bQ2iWkybprQ7IWsQ/LLAQxPqhlxzVvPn8Ec56E=";
+    hash = "sha256-3/zXszpjZnrAT3A7fhsipg+NsjEsA9lwhMXVYt8ibvc=";
+  };
+
+  # Generated code for the @zitadel/proto workspace package, used through
+  # @zitadel/client by the console and by zitadel-login.
+  protobufGeneratedEs = generateProtobufCode {
+    pname = "zitadel-proto-es";
+    inherit version;
+    nativeBuildInputs = [ protoc-gen-es ];
+    workDir = "packages/zitadel-proto";
+    bufArgs = "../../proto";
+    installPhase = ''
+      mkdir $out
+      cp -r cjs es types $out
+    '';
+    hash = "sha256-EsPCJUPti1tPFGvmN7v65JgjykanzGxscfTL34uuUIw=";
   };
 in
 buildGoModule rec {
@@ -109,6 +129,16 @@ buildGoModule rec {
 
   src = zitadelRepo;
 
+  patches = [
+    # Fix setup of databases created by 2.71.x, which fails at step 64 with
+    # "type eventstore.command2[] does not exist". Upstream closed the pull
+    # request without merging it, because it supports upgrading to 4.x only
+    # by way of 3.4.x, which is not packaged here.
+    # https://github.com/zitadel/zitadel/issues/13039
+    # https://github.com/zitadel/zitadel/pull/13040
+    ./setup-create-command2-type.patch
+  ];
+
   nativeBuildInputs = [
     sass
     statik
@@ -116,10 +146,16 @@ buildGoModule rec {
 
   proxyVendor = true;
   vendorHash = goModulesHash;
+  subPackages = [ "." ];
   ldflags = [ "-X 'github.com/zitadel/zitadel/cmd/build.version=${version}'" ];
 
   # Adapted from Makefile in repo, with dependency fetching and protobuf codegen
   # bits removed
+  postPatch = ''
+    substituteInPlace internal/api/ui/login/static/resources/generate.go \
+      --replace-fail "go:generate pnpm sass" "go:generate sass"
+  '';
+
   preBuild = ''
     mkdir -p pkg/grpc
     cp -r ${protobufGenerated}/grpc/github.com/zitadel/zitadel/pkg/grpc/* pkg/grpc
@@ -131,8 +167,8 @@ buildGoModule rec {
     go generate internal/notification/statik/generate.go
     go generate internal/statik/generate.go
 
-    mkdir -p docs/apis/assets
-    go run internal/api/assets/generator/asset_generator.go -directory=internal/api/assets/generator/ -assets=docs/apis/assets/assets.md
+    mkdir -p apps/docs/content/apis/assets
+    go run internal/api/assets/generator/asset_generator.go -directory=internal/api/assets/generator/ -assets=apps/docs/content/apis/assets/assets.mdx
 
     cp -r ${passthru.console}/* internal/api/ui/console/static
   '';
@@ -144,9 +180,21 @@ buildGoModule rec {
     install -Dm755 $GOPATH/bin/zitadel $out/bin/
   '';
 
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
   passthru = {
+    tests = {
+      inherit (nixosTests) zitadel;
+    };
+    inherit protobufGeneratedEs;
     console = callPackage (import ./console.nix {
-      inherit generateProtobufCode version zitadelRepo;
+      inherit
+        generateProtobufCode
+        protobufGeneratedEs
+        version
+        zitadelRepo
+        ;
     }) { };
   };
 
@@ -155,24 +203,18 @@ buildGoModule rec {
     homepage = "https://zitadel.com/";
     downloadPage = "https://github.com/zitadel/zitadel/releases";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
-    license = lib.licenses.asl20;
-    sourceProvenance = [ lib.sourceTypes.fromSource ];
-    maintainers = [ lib.maintainers.nrabulinski ];
-    knownVulnerabilities = [
-      "CVE-2026-27840: truncated opaque tokens are still valid"
-      "CVE-2026-27945: potential SSRF via Actions"
-      "CVE-2026-27946: users can self-verify email/phone via UpdateHumanUser API"
-      "CVE-2026-33132: missing enforcement of organization scopes"
-      "CVE-2026-54693: users can self-verify email/phone via API"
-      "CVE-2026-55669: missing token audience (aud) validation in JWT IdP provider"
-      "CVE-2026-55670: cross-tenant user leakage via recycled identifiers"
-      "CVE-2026-55672: missing client_id binding in OIDC code exchange and refresh token flows"
-      "CVE-2026-56664: missing token lifecycle (exp and iat) validation in JWT IdP provider"
-      "CVE-2026-56666: email auto-linking does not check IdP-side email verification"
-      "CVE-2026-56668: unauthorized token privilege escalation in OAuth2 token exchange"
-      "CVE-2026-76081: improper role revocation on granted projects during multiple role deletions"
-      "CVE-2026-105214: SSRF via organization domain HTTP verification"
-      "CVE-2026-105215: account pre-hijacking via forged external IdP callback"
+    license = [
+      lib.licenses.agpl3Only
+      # apps/docs, proto
+      lib.licenses.asl20
+      # packages/zitadel-client, packages/zitadel-proto (bundled into the console)
+      lib.licenses.mit
     ];
+    sourceProvenance = [ lib.sourceTypes.fromSource ];
+    maintainers = with lib.maintainers; [
+      fraggerfox
+      nrabulinski
+    ];
+    mainProgram = "zitadel";
   };
 }
