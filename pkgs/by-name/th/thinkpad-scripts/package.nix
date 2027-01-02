@@ -28,6 +28,6 @@ python3Packages.buildPythonPackage rec {
     description = "Screen rotation, docking and other scripts for ThinkPad® X220 and X230 Tablet";
     homepage = "https://github.com/martin-ueding/thinkpad-scripts";
     license = lib.licenses.gpl2Plus;
-    maintainers = with lib.maintainers; [ dawidsowa ];
+    maintainers = [ ];
   };
 }
