@@ -115,10 +115,11 @@ composerVendorInstallHook() {
       mkdir -p "$out_installer_path"
       echo -e "\e[32mPreserving custom installer path: $installer_path\e[0m"
       cp -a "$installer_path/." "$out_installer_path/"
-      # Strip out the git repositories
-      find "$out_installer_path" -name .git -type d -prune -print -exec rm -rf {} ";"
     fi
   done
+
+  # Strip out git repositories/metadata for reproducible FOD outputs
+  find "$out" -name .git -prune -print -exec rm -rf {} ";"
 
   if [[ -f "composer.lock" ]]; then
     cp -ar composer.lock "$out"/

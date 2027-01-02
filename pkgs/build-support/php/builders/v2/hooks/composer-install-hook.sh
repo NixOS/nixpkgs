@@ -46,6 +46,7 @@ composerInstallBuildHook() {
   mkdir -p "${COMPOSER_VENDOR_DIR}"
   cp -a "${composerVendor}/${COMPOSER_VENDOR_DIR}/." "${COMPOSER_VENDOR_DIR}/"
   chmod -R +w "${COMPOSER_VENDOR_DIR}"
+  find "${COMPOSER_VENDOR_DIR}" -name .git -prune -print -exec rm -rf {} ";" || true
 
   mapfile -t installer_paths < <(jq -r -c 'try((.extra."installer-paths") | keys[])' composer.json)
   for installer_path in "${installer_paths[@]}"; do
@@ -57,8 +58,8 @@ composerInstallBuildHook() {
       mkdir -p "${installer_path}"
       cp -a "${composerVendor}/${installer_path}/." "${installer_path}/"
       chmod -R +w "${installer_path}"
-      # Strip out the git repositories
-      find "${installer_path}" -name .git -type d -prune -print -exec rm -rf {} ";" || true
+      # Strip out git repositories/metadata
+      find "${installer_path}" -name .git -prune -print -exec rm -rf {} ";" || true
     fi
   done
 
