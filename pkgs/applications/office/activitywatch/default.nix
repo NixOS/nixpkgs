@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   rustPlatform,
   makeWrapper,
@@ -15,6 +16,7 @@
   xdg-utils,
   nodejs_22,
   buildNpmPackage,
+  swift,
 }:
 
 let
@@ -70,14 +72,29 @@ rec {
     pyproject = true;
     build-system = [ python3Packages.poetry-core ];
 
-    dependencies = with python3Packages; [
-      aw-client
-      python-xlib
-    ];
+    nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ swift ];
+
+    dependencies =
+      with python3Packages;
+      [ aw-client ]
+      ++ lib.optionals stdenv.hostPlatform.isLinux [ python-xlib ]
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        pyobjc-framework-ApplicationServices
+        pyobjc-framework-CoreText
+      ];
 
     pythonRelaxDeps = [
       "python-xlib"
     ];
+
+    # OSAKit isn't packaged and only the jxa strategy uses it, not the
+    # default swift one
+    pythonRemoveDeps = lib.optionals stdenv.hostPlatform.isDarwin [ "pyobjc-framework-OSAKit" ];
+
+    preBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+      swiftc aw_watcher_window/macos.swift aw_watcher_window/macos_state.swift \
+        -o aw_watcher_window/aw-watcher-window-macos
+    '';
 
     pythonImportsCheck = [ "aw_watcher_window" ];
 
@@ -90,7 +107,6 @@ rec {
       maintainers = with lib.maintainers; [ huantian ];
       mainProgram = "aw-watcher-window";
       license = lib.licenses.mpl20;
-      badPlatforms = lib.platforms.darwin; # requires pyobjc-framework
     };
   };
 
