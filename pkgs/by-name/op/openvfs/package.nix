@@ -13,7 +13,7 @@
 #
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvfs";
-  version = "0-unstable-2026-11-09";
+  version = "0-unstable-2026-12-17";
 
   outputs = [
     "out"
@@ -24,8 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "opencloud-eu";
     repo = "openvfs";
-    rev = "e3ea395145da8cfa4d16609310300982a4aeba6b";
-    hash = "sha256-pGBpWcDqKeGT8W8g84RLdKXjYyFV9AAwH/645CrPCw0=";
+    rev = "74338e7da317144cf531ee5ae0479fdb059d714f";
+    hash = "sha256-0SiN/RoF0RTLOxP7wQaV4wgKXKJpZvWbl3TxqkRAShE=";
   };
 
   __structuredAttrs = true;
