@@ -3223,6 +3223,12 @@
     githubId = 29691296;
     name = "Ayush Thoren";
   };
+  ayzk = {
+    email = "zhaokaijia@gmail.com";
+    github = "ayzk";
+    githubId = 1593048;
+    name = "Kai Zhao";
+  };
   azahi = {
     name = "Azat Bahawi";
     email = "azat@bahawi.net";
