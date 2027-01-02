@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cedar";
-  version = "4.15.0";
+  version = "4.16.0";
 
   src = fetchFromGitHub {
     owner = "cedar-policy";
     repo = "cedar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-m0BOFDKmfjAV07AUsEWcHJmZuYnTg8UDPBX6aGWkSw8=";
+    hash = "sha256-CFXkwcLAPaGCp/oFpf6/BF/q2Z3Eb72hrfdb021g3Z0=";
   };
 
-  cargoHash = "sha256-AwIPsUYhEXWf/iS2cX44xoZ19LmPI0vfuRyFuTAklX4=";
+  cargoHash = "sha256-kiCJ2ouq2F0uhufFA0djWoYC21j55e/XuhIbFytFdnI=";
 
   cargoBuildFlags = [
     "--bin"
