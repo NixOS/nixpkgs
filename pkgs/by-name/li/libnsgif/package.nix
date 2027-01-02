@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libnsgif";
-  version = "1.0.0";
+  version = "1.0.1";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/libnsgif-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-YBTIQvYUVNL1oPgkPXqNe96bfaPM/cotNGx8CyxMBhs=";
+    hash = "sha256-emqEUeK0ihP84tEcB0ghgI919izRqZsPt81zlJZnJeM=";
   };
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
