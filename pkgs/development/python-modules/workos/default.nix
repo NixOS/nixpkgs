@@ -35,6 +35,8 @@ buildPythonPackage (finalAttrs: {
     typing-extensions
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     pytest-asyncio
     pytestCheckHook
