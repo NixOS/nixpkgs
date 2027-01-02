@@ -32,6 +32,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
+  # install example config file
+  # mtools(1) and mtools(5) reference the file so it should exist
+  postInstall = ''
+    install -Dm444 mtools.conf -t $out/etc/
+  '';
+
   passthru = {
     updateScript = ./update.sh;
   };
