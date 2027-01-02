@@ -14,6 +14,8 @@
   copyDesktopItems,
   ninja,
 
+  glib,
+  gsettings-desktop-schemas,
   qt6Packages,
 }:
 
@@ -82,7 +84,9 @@ stdenv.mkDerivation (finalAttrs: {
     install -Dm755 Throne -t "$out/share/throne/"
     install -Dm644 "$src/res/public/Throne.png" -t "$out/share/icons/hicolor/512x512/apps/"
 
-    makeQtWrapper "$out/share/throne/Throne" "$out/bin/Throne"
+    makeQtWrapper "$out/share/throne/Throne" "$out/bin/Throne" \
+      --prefix PATH : "${lib.makeBinPath [ glib ]}" \
+      --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath gsettings-desktop-schemas}"
 
     ln -s ${finalAttrs.passthru.core}/bin/ThroneCore "$out/share/throne/ThroneCore"
 
