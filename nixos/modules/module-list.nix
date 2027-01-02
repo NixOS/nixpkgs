@@ -1415,6 +1415,7 @@
   ./services/networking/ntp/openntpd.nix
   ./services/networking/nullidentdmod.nix
   ./services/networking/nylon.nix
+  ./services/networking/nym-vpn.nix
   ./services/networking/ocserv.nix
   ./services/networking/odhcpd.nix
   ./services/networking/ofono.nix
