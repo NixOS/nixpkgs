@@ -4,19 +4,20 @@
   stdenvNoCC,
   python3Packages,
   yq,
+  unstableGitUpdater,
 }:
 let
   inherit (python3Packages) mkdocs mkdocs-material pymdown-extensions;
 in
 stdenvNoCC.mkDerivation {
   pname = "payloadsallthethings";
-  version = "2025.1";
+  version = "4.2-unstable-2026-12-05";
 
   src = fetchFromGitHub {
     owner = "swisskyrepo";
     repo = "PayloadsAllTheThings";
-    tag = "4.2";
-    hash = "sha256-LBPlGfmIyzgRhUdAJmPxjDB7D8iRHcSA8Tf5teMnFzA=";
+    rev = "b3b51d7238064826a70892bbc25cd91b971b9765";
+    hash = "sha256-A4R0LJlTRtzUQF6EjlrEvJAz9u+LfXSTPqSTHvHVgYs=";
   };
 
   patches = [ ./mkdocs.patch ];
@@ -52,6 +53,8 @@ stdenvNoCC.mkDerivation {
     cp -r source/* $out/share/payloadsallthethings
     runHook postInstall
   '';
+
+  passthru.updateScript = unstableGitUpdater { };
 
   meta = {
     homepage = "https://github.com/swisskyrepo/PayloadsAllTheThings";
