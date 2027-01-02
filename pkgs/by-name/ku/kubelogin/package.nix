@@ -10,20 +10,20 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubelogin";
-  version = "0.2.22";
+  version = "0.2.23";
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "kubelogin";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-lXNKb6F9Q+FA+WlqBZe9/fbcg7HgfcgTdI8A8WBoGuA=";
+    hash = "sha256-G3GNadOMRVlYjo4OKBuKuEkeqOsRBCyzW5wg0EdBzpg=";
   };
 
   patches = [
     ./disable-nix-incompatible-test.patch
   ];
 
-  vendorHash = "sha256-S5seDNIrtjt+MOJ2C8tVCEWy7FpDP8qjb9MTFMrkEJ0=";
+  vendorHash = "sha256-VKbreMONHPFuWsbo7s7nqyY83jh3yOwtCbZGc88UD60=";
 
   # hack/changelog-generator is a separate Go module since 0.2.15
   subPackages = [ "." ];
