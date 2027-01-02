@@ -8,13 +8,13 @@
 
 buildDotnetModule rec {
   pname = "lubelogger";
-  version = "1.7.5";
+  version = "1.7.7";
 
   src = fetchFromGitHub {
     owner = "hargata";
     repo = "lubelog";
     rev = "v${version}";
-    hash = "sha256-oCaPyx4obn6M3+tbuaz4nwsguFRRK3cvZt1KbHpjFA4=";
+    hash = "sha256-YaReXC93PFw7ZJZymByOW5Wbc7cBI2LGk74UNKcZMNE=";
   };
 
   projectFile = "CarCareTracker.sln";
