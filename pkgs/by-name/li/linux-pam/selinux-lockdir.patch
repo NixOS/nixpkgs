@@ -4,7 +4,7 @@
      subdir_done()
    endif
    pam_module_deps += [libselinux]
--  sepermit_lockdir = localstatedir / 'run' / 'sepermit'
+-  sepermit_lockdir = runstatedir / 'sepermit'
 +  sepermit_lockdir = '/run/sepermit'
    pam_module_c_args += ['-DSEPERMIT_LOCKDIR="@0@"'.format(sepermit_lockdir)]
  endif
