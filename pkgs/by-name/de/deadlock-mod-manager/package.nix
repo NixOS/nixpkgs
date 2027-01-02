@@ -51,7 +51,7 @@ let
   tauriCefTag = "tauri-cef-v3.0.0-alpha.27";
 
   cargo-tauri-cef = cargo-tauri.overrideAttrs (
-    finalAttrs: _: {
+    finalAttrs: prevAttrs: {
       version = "2.11.4-cef";
       src = fetchFromGitHub {
         owner = "tauri-apps";
@@ -64,6 +64,12 @@ let
         hash = "sha256-FMC5A4ktEQN/2t8egdil/JuebdxJyDj2Sz5vxNGMngo=";
       };
       patches = [ ];
+      # Skip the ANGLE libraries CEF 152 and later no longer ship
+      postPatch = prevAttrs.postPatch + ''
+        substituteInPlace crates/tauri-bundler/src/bundle/linux/debian.rs \
+          --replace-fail '"libEGL.so",' "" \
+          --replace-fail '"libGLESv2.so",' ""
+      '';
       doCheck = false;
     }
   );
@@ -190,6 +196,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
       # Upstream's CEF Cargo.toml patching
       (cd apps/desktop && bun scripts/cef-patch.ts prepare)
+
+      # Allow a cef-binary newer than the cef-dll-sys bindings
+      substituteInPlace $cargoDepsCopy/*/cef-dll-sys-*/build.rs \
+        --replace-fail \
+          'download_cef::check_archive_json(&package_version, &path.to_string_lossy())?;' \
+          ""
     ''
     + ''
       substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
