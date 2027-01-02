@@ -4,26 +4,22 @@
   fetchurl,
   callPackage,
   autoPatchelfHook,
-  wrapGAppsHook4,
-  libusb1,
   libsoup_3,
   webkitgtk_4_1,
-  makeDesktopItem,
-  copyDesktopItems,
   undmg,
 }:
 let
   pname = "keymapp";
-  version = "1.3.7";
+  version = "2.2.3";
 
   sources = {
     aarch64-darwin = {
-      url = "https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-${version}.dmg";
-      hash = "sha256-H6xRau7pWuSF5Aa6lblwi/Lg5KxC+HM3rtUMjX+hEE8=";
+      url = "https://downloads.zsa.io/files/keymapp/${version}/Keymapp_${version}_universal.dmg";
+      hash = "sha256-OBmBhi3a5Yb0UB1j8hsmGzn4AaFGRx0ApY5OpgwGwIs=";
     };
     x86_64-linux = {
-      url = "https://oryx.nyc3.cdn.digitaloceanspaces.com/keymapp/keymapp-${version}.tar.gz";
-      hash = "sha256-qHvHCDzWRhuhDg2kuU8kmikQDXElQtVEmPAelHz4aPo=";
+      url = "https://downloads.zsa.io/files/keymapp/${version}/Keymapp_${version}_amd64.deb";
+      hash = "sha256-G4XYLSUU/UkQy6LEv00NkbwcFPM6tAGXd6sxE7OBP/g=";
     };
   };
   src = fetchurl {
@@ -61,12 +57,8 @@ else
       version
       src
       meta
-      libusb1
       libsoup_3
       webkitgtk_4_1
       autoPatchelfHook
-      wrapGAppsHook4
-      copyDesktopItems
-      makeDesktopItem
       ;
   }
