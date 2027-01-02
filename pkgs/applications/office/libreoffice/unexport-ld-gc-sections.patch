@@ -1,0 +1,11 @@
+--- a/config_host.mk.in
++++ b/config_host.mk.in
+@@ -405,7 +405,7 @@
+ export LCMS2_CFLAGS=$(gb_SPACE)@LCMS2_CFLAGS@
+ export LCMS2_LIBS=$(gb_SPACE)@LCMS2_LIBS@
+ export LD=@LD@
+-export LD_GC_SECTIONS=@LD_GC_SECTIONS@
++unexport LD_GC_SECTIONS=@LD_GC_SECTIONS@
+ export LD_PLUGIN=@LD_PLUGIN@
+ @x_LDFLAGS@ export LDFLAGS=@LDFLAGS@
+ export LFS_CFLAGS=@LFS_CFLAGS@
