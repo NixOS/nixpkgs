@@ -1,29 +1,25 @@
 diff --git a/tests/conftest.py b/tests/conftest.py
-index 762d246..7f86763 100644
+index cf2d65b..330b308 100644
 --- a/tests/conftest.py
 +++ b/tests/conftest.py
-@@ -101,21 +101,9 @@ def run_docformatter(arguments, temporary_file):
+@@ -105,19 +105,7 @@ def run_docformatter(arguments, temporary_file):
  
      Return subprocess object.
      """
--    if "DOCFORMATTER_COVERAGE" in os.environ and int(
--        os.environ["DOCFORMATTER_COVERAGE"]
--    ):
--        DOCFORMATTER_COMMAND = [
--            "coverage",
--            "run",
--            "--branch",
--            "--parallel",
--            "--omit=*/site-packages/*",
--            os.environ["VIRTUAL_ENV"] + "/bin/docformatter",
--        ]
--    else:
--        DOCFORMATTER_COMMAND = [
--            os.environ["VIRTUAL_ENV"] + "/bin/docformatter",
--        ]  # pragma: no cover
-+    DOCFORMATTER_COMMAND = [
-+        "@docformatter@"
-+    ]
+-    command = [sys.executable, "-m"]
+-    if int(os.environ.get("DOCFORMATTER_COVERAGE", "0")):
+-        command.extend(
+-            [
+-                "coverage",
+-                "run",
+-                "--branch",
+-                "--parallel",
+-                "--omit=*/site-packages/*",
+-                "-m",
+-            ]
+-        )
+-    command.append("docformatter")
++    command = ["@docformatter@"]
  
      if "-" not in arguments:
          arguments.append(temporary_file)
