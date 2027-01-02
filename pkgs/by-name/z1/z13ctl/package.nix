@@ -8,13 +8,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "z13ctl";
-  version = "1.4.2";
+  version = "1.4.5";
 
   src = fetchFromGitHub {
     owner = "dahui";
     repo = "z13ctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VXZJe7CydX5dIggAF2QAL0SVnoJ4xnD6BeAfi8gTLnU=";
+    hash = "sha256-NUydMxuJTqAeEGxLqaQ1Y2m9kR2+gbGyOzg8zNppGcg=";
   };
 
   # Upstream bumped github.com/dahui/z13ctl/api to v1.3.0 in go.mod without updating go.sum
@@ -25,7 +25,7 @@ buildGoModule (finalAttrs: {
     EOF
   '';
 
-  vendorHash = "sha256-Fik/Tks4fWNA9uhRj7WTYXQlLcluPXrJq1OATTjhMuo=";
+  vendorHash = "sha256-MmTbodDm6g8HFWOF4ziOUJkk7T0WIy3ZldYQFMX+ID0=";
 
   subPackages = [ "." ];
 
