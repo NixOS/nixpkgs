@@ -297,7 +297,20 @@ in
         description = "A modern client-server application for the Soulseek file sharing network";
         after = [ "network.target" ];
         wantedBy = [ "multi-user.target" ];
-        serviceConfig = {
+        serviceConfig = let
+          rwPaths =
+            (lib.optional (cfg.settings.directories.incomplete != null) cfg.settings.directories.incomplete)
+            ++ (lib.optional (cfg.settings.directories.downloads != null) cfg.settings.directories.downloads);
+          roPaths = builtins.filter
+            # remove the directories that are also in the ReadWritePaths, because ReadOnlyPaths takes precedence
+            (elt: !builtins.elem elt rwPaths)
+            (map
+              # remove the optional share name in square brackets at the start
+              # ie. '[Music]/home/john.doe/Music'
+              (d: builtins.head (builtins.match "[^/]*(/.+)" d))
+              cfg.settings.shares.directories
+            );
+        in {
           Type = "simple";
           User = cfg.user;
           Group = cfg.group;
@@ -306,12 +319,8 @@ in
           StateDirectory = "slskd"; # Creates /var/lib/slskd and manages permissions
           ExecStart = "${cfg.package}/bin/slskd --app-dir /var/lib/slskd --config ${configurationYaml}";
           Restart = "on-failure";
-          ReadOnlyPaths = map (
-            d: utils.escapeSystemdExecArg (builtins.head (builtins.match "[^/]*(/.+)" d))
-          ) cfg.settings.shares.directories;
-          ReadWritePaths =
-            (lib.optional (cfg.settings.directories.incomplete != null) cfg.settings.directories.incomplete)
-            ++ (lib.optional (cfg.settings.directories.downloads != null) cfg.settings.directories.downloads);
+          ReadOnlyPaths = map utils.escapeSystemdExecArg roPaths;
+          ReadWritePaths = map utils.escapeSystemdExecArg rwPaths;
           LockPersonality = true;
           NoNewPrivileges = true;
           PrivateDevices = true;
