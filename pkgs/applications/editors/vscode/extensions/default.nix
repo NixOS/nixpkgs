@@ -4984,6 +4984,21 @@ let
         };
       };
 
+      TypeScriptTeam.native-preview = buildVscodeMarketplaceExtension {
+        mktplcRef = {
+          name = "native-preview";
+          publisher = "TypeScriptTeam";
+          version = "1.0.2";
+          hash = "sha256-frJeuCme0y40nNdYKicanKRbs8WoQUtj4X8qMuPnPKc=";
+        };
+        meta = {
+          changelog = "https://github.com/grafana/vscode-alloy/releases";
+          description = "TypeScript and JavaScript language support powered by the native TypeScript language server.";
+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.native-preview&ssr=false";
+          license = lib.licenses.asl20;
+        };
+      };
+
       tyriar.sort-lines = buildVscodeMarketplaceExtension {
         mktplcRef = {
           name = "sort-lines";
