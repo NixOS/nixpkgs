@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  fetchDebianPatch,
   cmake,
   testers,
 }:
@@ -16,6 +17,37 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-WjgzokT9aHJ7dB40BtmhS7ur1slTuXmemgDimZHLVQM=";
   };
+
+  patches = [
+    (fetchDebianPatch {
+      pname = "cjson";
+      version = "1.7.19";
+      debianRevision = "4";
+      patch = "0002-CVE-2026-16554.patch";
+      hash = "sha256-xg6p7T5xnAzWhLq49iqs/9carRpHjl2S2sMMjfvr3g4=";
+    })
+    (fetchDebianPatch {
+      pname = "cjson";
+      version = "1.7.19";
+      debianRevision = "4";
+      patch = "0004-CVE-2026-67215.patch";
+      hash = "sha256-kik2gEw4xbmGZ9yc1PXT/5LeONFLKIfEAeMkM6/FEy4=";
+    })
+    (fetchDebianPatch {
+      pname = "cjson";
+      version = "1.7.19";
+      debianRevision = "4";
+      patch = "0005-CVE-2026-67216.patch";
+      hash = "sha256-RJv/TPogSfLX44yefT+dO/kZTRxnXJCI9836o4PgsGQ=";
+    })
+    (fetchDebianPatch {
+      pname = "cjson";
+      version = "1.7.19";
+      debianRevision = "4";
+      patch = "0006-CVE-2026-67217.patch";
+      hash = "sha256-AAPssemSiyblTwLg3FCEuut+IkqwV1SgKcz2yGTjBG4=";
+    })
+  ];
 
   nativeBuildInputs = [ cmake ];
 
