@@ -12,7 +12,7 @@ in
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "puddletag";
   version = "2.5.0";
-  format = "setuptools";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "puddletag";
@@ -48,6 +48,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   nativeBuildInputs = with qt; [
     wrapQtAppsHook
   ];
+
+  build-system = [ python3.pkgs.setuptools ];
 
   dependencies = with python3.pkgs; [
     configobj
