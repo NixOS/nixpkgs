@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "lark-cli";
-  version = "1.0.101";
+  version = "1.0.102";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
     owner = "larksuite";
     repo = "cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YsE+l4VKteNZMdx7pblW1itqqrY5M0cZJxvxXg4J0tg=";
+    hash = "sha256-jad6xw7am8Ouommn9sN35kpasl03ZyGYXRmnqJE4K8M=";
   };
 
-  vendorHash = "sha256-5ecTHuvSeSUVVC3hI/nzZsRFjl7ppgTY3NHuHB4pojA=";
+  vendorHash = "sha256-6VdUihUOhGH9zjLundtjj7TWVsKU4rvNVJZXL6R7YTU=";
 
   subPackages = [ "." ];
 
