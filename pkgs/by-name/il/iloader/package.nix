@@ -24,13 +24,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "iloader";
-  version = "2.4.5";
+  version = "2.4.9";
 
   src = fetchFromGitHub {
     owner = "nab138";
     repo = "iloader";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-SRm/9ruq25yREaurbCgB5MTkUfISLAGAONbSFdAwHeM=";
+    sha256 = "sha256-0ydSpQESOdyj2ukm40CQQ01U5ADXFQbRy9TkYDzdxsI=";
   };
 
   nodeModules = stdenv.mkDerivation {
@@ -51,6 +51,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --cpu="*" \
         --frozen-lockfile \
         --ignore-scripts \
+        --libc="*" \
         --no-progress \
         --os="*"
 
@@ -66,14 +67,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
       runHook postInstall
     '';
 
-    outputHash = "sha256-/RygNjOd+O1dZsyuU/1zabcXoeDzgI9Eka1X0jjDEAw=";
+    dontFixup = true;
+
+    outputHash = "sha256-C+AfqY7SfvwNIQ8esmfWtIOao/oldVRWXAFUct0SpJU=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = "src-tauri";
-  cargoHash = "sha256-6DfYuR102Bu/+Eyca8urd/65jIHytvlqZYwsTrf+4Pk=";
+  cargoHash = "sha256-3P2cr/+kKi0R983Owbdci5y8+HT85DlEqxOVD4yiRTc=";
 
   doCheck = false;
 
