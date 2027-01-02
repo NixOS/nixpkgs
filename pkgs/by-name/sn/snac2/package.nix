@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "snac2";
-  version = "2.97";
+  version = "2.98";
 
   src = fetchFromCodeberg {
     owner = "grunfink";
     repo = "snac2";
     tag = finalAttrs.version;
-    hash = "sha256-2MeVTXD8n2hKnp/WE4PFN/kxkV0zHAZunM25xge3fA8=";
+    hash = "sha256-11lXRconCg/BHKGvbIq4KeVVUSW408ryrdzLl/lQ6M0=";
   };
 
   buildInputs = [
