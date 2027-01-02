@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "feedparser-sgmllib";
-  version = "2.1.0";
+  version = "2.2.0";
   pyproject = true;
   src = fetchPypi {
     pname = "feedparser_sgmllib";
     inherit version;
-    hash = "sha256-YfrPKRjEOJtbAHFPdsXgNDH/zZTNH1HWV+3WzXw5ZXk=";
+    hash = "sha256-Uxqesq1NkeSnv+vRvfu6fUa3LuVKeH1VzENc3CxFlUU=";
   };
   build-system = [ poetry-core ];
   dependencies = [ ];
