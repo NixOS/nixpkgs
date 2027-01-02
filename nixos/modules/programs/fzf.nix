@@ -43,9 +43,13 @@ in
         ohMyZsh.plugins = lib.mkIf config.programs.zsh.ohMyZsh.enable [ "fzf" ];
       };
 
-      fish.interactiveShellInit = lib.optionalString cfg.keybindings ''
-        source ${pkgs.fzf}/share/fzf/key-bindings.fish && fzf_key_bindings
-      '';
+      fish.interactiveShellInit =
+        lib.optionalString cfg.keybindings ''
+          source ${pkgs.fzf}/share/fzf/key-bindings.fish
+        ''
+        + lib.optionalString cfg.fuzzyCompletion ''
+          source ${pkgs.fzf}/share/fzf/completion.fish
+        '';
 
       nushell.interactiveShellInit =
         lib.optionalString cfg.fuzzyCompletion ''
