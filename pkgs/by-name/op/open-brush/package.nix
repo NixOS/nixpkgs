@@ -32,12 +32,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "open-brush";
-  version = "2.34.0";
+  version = "2.35.0";
 
   # source build is not worth it for unity based projects
   src = fetchzip {
     url = "https://github.com/icosa-foundation/open-brush/releases/download/${finalAttrs.version}/OpenBrush_Linux_${finalAttrs.version}.zip";
-    hash = "sha256-CXKsOOaCZItDn1Q3TGTyvZZuFTCFXN0Bqpci1nN9JnY=";
+    hash = "sha256-kNLEVfhwadnAECZg1DMJJc+IPtCm2yiDJfMJ5mZntzw=";
   };
 
   strictDeps = true;
