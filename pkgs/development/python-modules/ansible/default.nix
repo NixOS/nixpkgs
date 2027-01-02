@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchPypi,
+  python,
   setuptools,
   jmespath,
   jsonschema,
@@ -83,6 +84,13 @@ buildPythonPackage {
       pynetbox
     ]
   );
+
+  postInstall = ''
+    # Modules are sent to managed hosts as source and are rarely imported on the controller, so
+    # their bytecode is mostly dead weight that takes up a large part of the closure.
+    find $out/${python.sitePackages}/ansible_collections \
+      -type d -path '*/plugins/modules/*' -name __pycache__ -prune -exec rm -r {} +
+  '';
 
   # don't try and fail to strip 48000+ non strippable files, it takes >5 minutes!
   dontStrip = true;
