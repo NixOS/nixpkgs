@@ -150,7 +150,7 @@ python3.pkgs.buildPythonApplication {
           --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ vulkan-loader ]}
           --set-default QSG_RHI_BACKEND vulkan
         ''}
-        ${lib.optionalString enableWideVine ''--add-flags "--qt-flag widevine-path=${widevine-cdm}/share/google/chrome/WidevineCdm/_platform_specific/linux_x64/libwidevinecdm.so"''}
+        ${lib.optionalString enableWideVine ''--add-flags "--qt-flag widevine-path=${widevine-cdm}/gmp-widevinecdm/system-installed/libwidevinecdm.so"''}
         --set QTWEBENGINE_RESOURCES_PATH "${resourcesPath}"
       )
     '';
@@ -161,7 +161,11 @@ python3.pkgs.buildPythonApplication {
     description = "Keyboard-focused browser with a minimal GUI";
     license = lib.licenses.gpl3Plus;
     mainProgram = "qutebrowser";
-    platforms = if enableWideVine then [ "x86_64-linux" ] else qt6Packages.qtwebengine.meta.platforms;
+    platforms =
+      if enableWideVine then
+        lib.intersectLists widevine-cdm.meta.platforms qt6Packages.qtwebengine.meta.platforms
+      else
+        qt6Packages.qtwebengine.meta.platforms;
     maintainers = with lib.maintainers; [
       rnhmjoj
       dotlambda
