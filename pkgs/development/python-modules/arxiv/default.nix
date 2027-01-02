@@ -17,14 +17,14 @@
 }:
 buildPythonPackage rec {
   pname = "arxiv";
-  version = "4.1.1";
+  version = "4.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lukasschwab";
     repo = "arxiv.py";
     tag = version;
-    hash = "sha256-7D3vxfFM++rXZjGdAzrsx5GrhzJnnsvCP+l/w5eC/VY=";
+    hash = "sha256-Rm0pfkEOyjTztG5+meamMVU0M2kLkHRqIiEjWsx3PDw=";
   };
 
   build-system = [
