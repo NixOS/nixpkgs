@@ -4,6 +4,7 @@
   buildPythonPackage,
   cbor2,
   fetchFromGitHub,
+  fetchpatch,
   hatchling,
   hatch-vcs,
   hypothesis,
@@ -34,6 +35,15 @@ buildPythonPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-MgG6Plq/IPIRpiQ6Uk1VqS0FV9++jBjiFeakQTeuMuA=";
   };
+
+  patches = [
+    (fetchpatch {
+      name = "fix-string-enum-serialization-with-tomlkit-0.15.3.patch";
+      url = "https://github.com/python-attrs/cattrs/pull/843.patch";
+      excludes = [ "HISTORY.md" ];
+      hash = "sha256-PLSun+CdM0Rvla6HyXyVEmdygO3yaE2tSR/FAadifSs=";
+    })
+  ];
 
   postPatch = ''
     sed -i "/--benchmark-/d" pyproject.toml
