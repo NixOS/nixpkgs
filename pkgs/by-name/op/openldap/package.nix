@@ -23,11 +23,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openldap";
-  version = "2.6.13";
+  version = "2.6.16";
 
   src = fetchurl {
     url = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-${finalAttrs.version}.tgz";
-    hash = "sha256-1pO0lRekLvuFoaNkoxCu0WpT1CjRtGwNMe8/unj8tlY=";
+    hash = "sha256-jYRSvD9Wqno5LGLdN3cz+D0TFO7WxS/kQChDmju03xg=";
   };
 
   patches = [
@@ -139,10 +139,6 @@ stdenv.mkDerivation (finalAttrs: {
     # can probably be re-added once https://github.com/cyrusimap/cyrus-sasl/pull/772
     # has made it to a release
     rm -f tests/scripts/test076-authid-rewrite
-  ''
-  # FIXME: revert after this gets unconditional above (on staging* branch)
-  + lib.optionalString stdenv.hostPlatform.isi686 ''
-    rm -f tests/scripts/test*-sync*
   '';
 
   doCheck = true;
