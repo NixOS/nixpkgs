@@ -3868,28 +3868,59 @@ runTests {
             };
           in
           self;
+        nodeList =
+          let
+            self = lib.mkOptionType {
+              name = "nodeList";
+              description = "node";
+              check = _: true;
+              nestedTypes.elemType = lib.types.listOf self;
+            };
+          in
+          self;
+        nodeAttrs =
+          let
+            self = lib.mkOptionType {
+              name = "nodeAttrs";
+              description = "node";
+              check = _: true;
+              nestedTypes.elemType = lib.types.attrsOf self;
+            };
+          in
+          self;
         doc =
           optionToDoc
             (evalModules {
               modules = [
                 {
                   options.json = lib.mkOption { type = lib.types.json; };
+                  options.jsonList = lib.mkOption { type = lib.types.listOf lib.types.json; };
                   options.slash = lib.mkOption { type = slashTree; };
+                  options.sameDesc = lib.mkOption { type = lib.types.either nodeList nodeAttrs; };
                 }
               ];
             }).options;
       in
       {
         jsonRef = doc.properties.json."$ref";
+        jsonListRef = doc.properties.jsonList.items."$ref";
         slashRef = doc.properties.slash."$ref";
+        sameDescRefs = map (s: s."$ref") doc.properties.sameDesc.anyOf;
         defsKeys = builtins.attrNames doc."$defs";
       };
     expected = {
-      jsonRef = "#/$defs/JSON%20value";
-      slashRef = "#/$defs/tree~1node";
+      jsonRef = "#/$defs/54b7944f-JSON%20value";
+      jsonListRef = "#/$defs/54b7944f-JSON%20value";
+      slashRef = "#/$defs/6d1e4f74-tree~1node";
+      sameDescRefs = [
+        "#/$defs/6d1e4f74-node"
+        "#/$defs/b5cf1aac-node"
+      ];
       defsKeys = [
-        "JSON value"
-        "tree/node"
+        "54b7944f-JSON value"
+        "6d1e4f74-node"
+        "6d1e4f74-tree/node"
+        "b5cf1aac-node"
       ];
     };
   };

@@ -45,12 +45,14 @@ let
     hasPrefix
     isStringLike
     replaceStrings
+    substring
     toLower
     ;
   inherit (lib.types)
     mkOptionType
     ;
   inherit (lib.lists)
+    findFirstIndex
     last
     remove
     toList
@@ -86,6 +88,15 @@ let
   flattenAnyOf = list: unique (concatMap (s: if s ? anyOf then flattenAnyOf s.anyOf else [ s ]) list);
 
   escapeJsonPointer = s: escapeURL (replaceStrings [ "~" "/" ] [ "~0" "~1" ] s);
+
+  rewriteRefs =
+    old: new: v:
+    if isAttrs v then
+      mapAttrs (k: x: if k == "$ref" && x == old then new else rewriteRefs old new x) v
+    else if isList v then
+      map (rewriteRefs old new) v
+    else
+      v;
 
   primitiveTypes = {
     str = "string";
@@ -135,11 +146,16 @@ let
           name = toLower (type.name or "");
           desc = type.description or (type.name or "");
           nested = type.nestedTypes or { };
+          seenIdx = findFirstIndex (t: t == type) null seen;
+          selfRef = "__ref__:${toString (length seen)}";
         in
-        if desc != "" && elem type seen then
-          (mkRef desc)
-          // {
-            referenced = [ desc ];
+        if desc != "" && seenIdx != null then
+          let
+            ref = "__ref__:${toString seenIdx}";
+          in
+          {
+            schema."$ref" = ref;
+            referenced = [ ref ];
             defs = { };
           }
         else
@@ -266,13 +282,23 @@ let
               else
                 subRes;
           in
-          if desc != "" && elem desc base.referenced then
-            (mkRef desc)
-            // {
-              referenced = remove desc base.referenced;
-              defs = base.defs // {
-                ${desc} = base.schema;
-              };
+          if desc != "" && elem selfRef base.referenced then
+            let
+              hash = substring 0 8 (
+                builtins.hashString "sha256" (builtins.toJSON (rewriteRefs selfRef "$self" base.schema))
+              );
+              key = "${hash}-${desc}";
+              ref = (mkRef key).schema."$ref";
+            in
+            {
+              schema."$ref" = ref;
+              referenced = remove selfRef base.referenced;
+              defs = rewriteRefs selfRef ref (
+                base.defs
+                // {
+                  ${key} = base.schema;
+                }
+              );
             }
           else
             base;
@@ -925,9 +951,10 @@ rec {
     `SHOULD`/`RECOMMENDED`). Non-JSON values, `literalExpression`, and `literalMD` remain
     in `x-defaultText`/`x-example`.
 
-    Recursive types are placed in `$defs` keyed by `type.description` so shared types like
-    `lib.types.json` share one entry; distinct recursive types with the same description
-    can collide.
+    Recursive types are placed in `$defs` as `<hash8>-<description>` (matching the
+    `/nix/store/` naming convention) using an 8-character SHA-256 prefix of the schema
+    shape with self-references replaced by a placeholder, so shared types like
+    `lib.types.json` deduplicate while distinct same-description types do not collide.
 
     Non-JSON Nix types (`lines`, `path`, `package`) map to `string` as a best-effort
     fallback (`functionTo` is left unconstrained `{}`).
