@@ -8,10 +8,10 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "simplenote";
-  version = "2.27.1";
+  version = "2.27.3";
   src = fetchurl {
     url = "https://github.com/Automattic/simplenote-electron/releases/download/v${finalAttrs.version}/Simplenote-linux-${finalAttrs.version}-x86_64.AppImage";
-    hash = "sha512-jf9mnmf+5Xcowxgx7uizWVmv88gPdYwojQ2f+xhbqnXaHD3dSbcW2YdxiV3qjmFsRzUgwZvBVOGpOMvnSHuQDA==";
+    hash = "sha256-eY8Z82XbPgUeUjcRK0t6Rmvx+8zyDQH73E+VPRiwnvc=";
   };
 
   extraInstallCommands = ''
