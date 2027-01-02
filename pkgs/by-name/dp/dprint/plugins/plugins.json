@@ -86,9 +86,9 @@
     "version": "0.6.4"
   },
   "dprint-plugin-mago": {
-    "cargoHash": "sha256-7ixDRZ+NCY+6F4qB+OmkmGvsVuGfDELKOMyow6XVImg=",
+    "cargoHash": "sha256-BKwlL3P82MvTs1AjEk+NeQ173B+Z9iDU11DECiRp2cE=",
     "description": "Mago (PHP) wrapper plugin",
-    "hash": "sha256-l0eP78Z4IyBVvej73QN+tj8IKyH0KmQLWR+IHEm5Fr4=",
+    "hash": "sha256-TWEJYL6X/O9qiFd/bVGyENk5IA95bIo9meynTRFoRE4=",
     "initConfig": {
       "configExcludes": [],
       "configKey": "mago",
@@ -98,9 +98,9 @@
     },
     "owner": "dprint",
     "repo": "dprint-plugin-mago",
-    "rev": "d80b789b15285e9f560b27f09c0cacbbdc5790b9",
+    "rev": "4c298274d0fdfcb4558620333e8a4687b2e4b276",
     "updateUrl": "https://plugins.dprint.dev/dprint/mago/latest.json",
-    "version": "0.47.0"
+    "version": "0.53.1"
   },
   "dprint-plugin-markdown": {
     "cargoHash": "sha256-r+Qn5PdfZsY7aS8AP6/KqmM4q9uQi8aFfvEPsGzyHlI=",
