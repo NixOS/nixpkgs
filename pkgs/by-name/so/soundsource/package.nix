@@ -5,11 +5,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "soundsource";
-  version = "6.2.0";
+  version = "6.3.1";
 
   src = fetchzip {
-    url = "https://web.archive.org/web/20261112000126/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
-    hash = "sha256-eHe1RFGpFS/6woXrxbGd+88j8fXY2hmdR/gjXj8MXrw=";
+    url = "https://web.archive.org/web/20261215220031/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
+    hash = "sha256-kgwKfp4BqHRznOoSxhf8v1oodn8Npmnc95V5fCD4wvY=";
   };
 
   dontUnpack = true;
