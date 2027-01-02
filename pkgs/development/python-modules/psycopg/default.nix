@@ -34,14 +34,14 @@
 
 let
   pname = "psycopg";
-  version = "3.3.8";
+  version = "3.3.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "psycopg";
     repo = "psycopg";
     tag = version;
-    hash = "sha256-Y1qSWMNXkvJBOVhRtRXBwHe+Jzyx/NiO1nnUKR0Hygw=";
+    hash = "sha256-BoRlA7rj9/7wY2H8lCwQ7ATUBAWn3BHB/P1VCi4ohDw=";
   };
 
   patches = [
