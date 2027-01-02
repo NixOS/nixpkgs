@@ -3,24 +3,23 @@
   buildGoModule,
   fetchFromGitHub,
   nix-update-script,
-  testers,
-  ipatool,
+  versionCheckHook,
   writableTmpDirAsHomeHook,
   installShellFiles,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "ipatool";
-  version = "2.8.1";
+  version = "2.8.3";
 
   src = fetchFromGitHub {
     owner = "majd";
     repo = "ipatool";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-CDDa2QnbXa9RAvjBVmaccKgpq46Ed3LC+ToRjZxhHmY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-1yG0mN9SY/pDzolPne3MuZA0IDnRcUdC3LiRb0VyLzc=";
   };
 
-  vendorHash = "sha256-Fb5Zufd/K8a0why62V8ShQR65P/FefRFfde5tYVB4JQ=";
+  vendorHash = "sha256-2gaIwZ592eu0qGIz1bRoiN6r5r9VqrJSrYkt7K+Swbk=";
 
   # Fixes "import lookup disabled by -mod=vendor" for onepassword-sdk-go on macOS
   proxyVendor = true;
@@ -51,14 +50,10 @@ buildGoModule (finalAttrs: {
       --zsh <($out/bin/ipatool completion zsh)
   '';
 
-  passthru = {
-    updateScript = nix-update-script { };
-    tests.version = testers.testVersion {
-      inherit (finalAttrs) version;
-      package = ipatool;
-      command = "ipatool --version";
-    };
-  };
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+
+  passthru.updateScript = nix-update-script { };
 
   __structuredAttrs = true;
 
@@ -67,7 +62,7 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/majd/ipatool";
     changelog = "https://github.com/majd/ipatool/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "ipatool";
   };
 })
