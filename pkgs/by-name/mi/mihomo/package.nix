@@ -8,7 +8,7 @@
 
 buildGoModule rec {
   pname = "mihomo";
-  version = "1.19.34";
+  version = "1.19.35";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ buildGoModule rec {
     owner = "MetaCubeX";
     repo = "mihomo";
     rev = "v${version}";
-    hash = "sha256-5sdl+Zodfvo/qaa5zLlj2PaaFoOf3xFScyRLw5a2Oqo=";
+    hash = "sha256-9qdvpoXf/dfU8UjiHXNicX+l5t5eArSjPpZQI7X7DW0=";
   };
 
-  vendorHash = "sha256-29dWXUPyrlzHIxhss8aYuVmb8Wx4rPyNxjT2mmUI/LI=";
+  vendorHash = "sha256-a1YA0QtLPLDMMoixidqeMQEAlWZjsYKkXxuBJm66tmU=";
 
   excludedPackages = [ "./test" ];
 
