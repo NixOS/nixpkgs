@@ -14,6 +14,8 @@
   texinfo,
   unzip,
   which,
+  gcc14,
+  zlib,
 }:
 
 let
@@ -24,9 +26,12 @@ assert lib.elem targetArchitecture [
   "i686"
 ];
 gcc14Stdenv.mkDerivation (finalAttrs: {
-  pname = "djgpp";
+  pname = "djgpp-i586";
   version = s.gccVersion;
   src = s.src;
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   patchPhase = ''
     runHook prePatch
@@ -46,21 +51,23 @@ gcc14Stdenv.mkDerivation (finalAttrs: {
     runHook postPatch
   '';
 
-  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
+  env = {
+    NIX_CFLAGS_COMPILE = "-std=gnu89 -I${lib.getDev zlib}/include";
+    NIX_LDFLAGS = "-L${lib.getLib zlib}/lib";
+  };
 
   nativeBuildInputs = [
-    makeWrapper
-  ];
-
-  buildInputs = [
     bison
     curl
     file
     flex
+    gcc14
+    makeWrapper
     perl
     texinfo
     unzip
     which
+    zlib
   ];
 
   hardeningDisable = [ "format" ];
