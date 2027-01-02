@@ -323,12 +323,6 @@ def test_execute_nix_build(mock_run: Mock, tmp_path: Path) -> None:
 
     assert mock_run.mock_calls == [
         call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
             [
                 "nix",
                 "--extra-experimental-features",
@@ -647,12 +641,6 @@ def test_execute_nix_build_image_flake(mock_run: Mock, tmp_path: Path) -> None:
 
     assert mock_run.mock_calls == [
         call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
             [
                 "nix",
                 "--extra-experimental-features",
@@ -734,12 +722,6 @@ def test_execute_nix_build_image_flake_and_specialisation(
     )
 
     assert mock_run.mock_calls == [
-        call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
         call(
             [
                 "nix",
@@ -824,12 +806,6 @@ def test_execute_nix_switch_flake(mock_run: Mock, tmp_path: Path) -> None:
     )
 
     assert mock_run.mock_calls == [
-        call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
         call(
             [
                 "nix",
@@ -1203,12 +1179,6 @@ def test_execute_nix_switch_flake_target_host(
 
     assert mock_run.mock_calls == [
         call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
             [
                 "nix",
                 "--extra-experimental-features",
@@ -1346,12 +1316,6 @@ def test_execute_nix_switch_flake_build_host(
     )
 
     assert mock_run.mock_calls == [
-        call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
         call(
             [
                 "nix",
@@ -1538,8 +1502,6 @@ def test_execute_build_dry_run_build_and_target_remote(
     config_path = tmp_path / "test"
     config_path.touch()
     mock_run.side_effect = [
-        # nix-instantiate --find-file nixos-system
-        CompletedProcess([], 1),
         CompletedProcess([], 0, str(config_path)),
         CompletedProcess([], 0),
         CompletedProcess([], 0, str(config_path)),
@@ -1559,12 +1521,6 @@ def test_execute_build_dry_run_build_and_target_remote(
     )
 
     assert mock_run.mock_calls == [
-        call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
-            capture_output=True,
-            check=False,
-            **DEFAULT_RUN_KWARGS,
-        ),
         call(
             [
                 "nix",
@@ -1629,12 +1585,6 @@ def test_execute_test_flake(mock_run: Mock, tmp_path: Path) -> None:
 
     assert mock_run.mock_calls == [
         call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
-            capture_output=True,
-            check=False,
-            **DEFAULT_RUN_KWARGS,
-        ),
-        call(
             [
                 "nix",
                 "--extra-experimental-features",
@@ -1695,12 +1645,6 @@ def test_execute_test_rollback(
     )
 
     assert mock_run.mock_calls == [
-        call(
-            ["nix-instantiate", "--find-file", "nixos-system"],
-            check=False,
-            capture_output=True,
-            **DEFAULT_RUN_KWARGS,
-        ),
         call(
             [
                 "nix-env",

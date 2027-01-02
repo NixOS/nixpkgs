@@ -257,7 +257,7 @@ def parse_args(
         print(f"{parser.prog}: warning: {msg}", file=sys.stderr)
 
     # verbose affects both nix commands and this script, debug only this script
-    if args.v or args.debug:
+    if args.v > 1 or args.debug:
         logger.setLevel(logging.DEBUG)
 
     if args.action == Action.DRY_RUN.value:
@@ -384,8 +384,8 @@ def execute(argv: list[str]) -> None:
         ask=args.ask_elevate_password,
         host_label=target_host.host if target_host else "localhost",
     )
-    build_attr = BuildAttr.from_arg(args.attr, args.file)
     flake = Flake.from_arg(args.flake, target_host)
+    build_attr = BuildAttr.from_arg(args.attr, args.file) if not flake else None
 
     if flake and (args.upgrade or args.upgrade_all):
         logger.warning("'--upgrade(-all)' flag has no effect for flake-based systems")
