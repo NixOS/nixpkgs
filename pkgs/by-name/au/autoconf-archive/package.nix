@@ -7,11 +7,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "autoconf-archive";
-  version = "2026.11.11";
+  version = "2026.12.26";
 
   src = fetchurl {
     url = "mirror://gnu/autoconf-archive/autoconf-archive-${finalAttrs.version}.tar.xz";
-    hash = "sha256-LBjxXis7t54JYisnOR3wfYYIzp8H+/x8EUP6aDiRqyY=";
+    hash = "sha256-ghlciXveQRQA0Vrdv3xt+MOSN+OuMkszbxvq87RzSak=";
   };
 
   strictDeps = true;
