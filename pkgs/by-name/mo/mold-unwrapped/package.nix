@@ -20,17 +20,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mold-unwrapped";
-  version = "3.0.0";
+  version = "3.1.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "rui314";
     repo = "mold";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XigEJb7wv46XuzT9s83pllLxCqN0Va3ZN7P/Ch9qXsY=";
+    hash = "sha256-t4XqrvX90e0/Axj/LZPpNIEVUl8sBUHk1HnZkzUMOSQ=";
   };
 
-  cargoHash = "sha256-DgCFmTz+qulwXu1Oax8gBnc/6HIT6TlY8+xzBRGFvu0=";
+  cargoHash = "sha256-YtWYaBy1HgkSVxwc/OTlhZI4WKwp9oA9BnemXka8C2Y=";
 
   strictDeps = true;
 
@@ -47,11 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     ln -s $out/bin/{,ld.}mold
-
-    ${lib.optionalString stdenv.hostPlatform.isLinux ''
-      mkdir -p $out/lib/mold
-      mv $out/lib/mold-wrapper.so $out/lib/mold
-    ''}
+    ln -s $out/bin/{,ld64.}mold
 
     installManPage docs/mold.1
     ln -s $out/share/man/man1/{,ld.}mold.1.gz
@@ -62,24 +58,32 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { };
-    tests = lib.optionalAttrs stdenv.hostPlatform.isLinux (
+    tests =
       let
+        inherit (stdenv.hostPlatform) isDarwin isLinux;
         emulator = stdenv.hostPlatform.emulator buildPackages;
         helloTest =
           name: helloMold:
           let
-            command = "$READELF -p .comment ${lib.getExe helloMold}";
+            exe = lib.getExe helloMold;
+            # mold records its name in .comment (ELF) or its tool ID in LC_BUILD_VERSION (Mach-O).
+            command =
+              if isDarwin then
+                "$OBJDUMP --macho --non-verbose --private-headers ${exe}"
+              else
+                "$READELF -p .comment ${exe}";
+            marker = if isDarwin then "tool 54321" else "mold";
           in
           runCommandCC "mold-${name}-test" { passthru = { inherit helloMold; }; } ''
             echo "Testing running the 'hello' binary which should be linked with 'mold'" >&2
-            ${emulator} ${lib.getExe helloMold}
+            ${emulator} ${exe}
 
-            echo "Checking for mold in the '.comment' section" >&2
+            echo "Checking for '${marker}' in the output of '${command}'" >&2
             if output=$(${command} 2>&1); then
-              if grep -Fw -- "mold" - <<< "$output"; then
+              if grep -Fw -- "${marker}" - <<< "$output"; then
                 touch $out
               else
-                echo "No mention of 'mold' detected in the '.comment' section" >&2
+                echo "No mention of '${marker}' detected" >&2
                 echo "The command was:" >&2
                 echo "${command}" >&2
                 echo "The output was:" >&2
@@ -111,27 +115,30 @@ rustPlatform.buildRustPackage (finalAttrs: {
             env.NIX_CFLAGS_LINK = toString (previousAttrs.NIX_CFLAGS_LINK or "") + " -fuse-ld=mold";
           })
         );
+      }
+      # `mold -run` is not supported on Darwin.
+      // lib.optionalAttrs isLinux {
         run = runCommand "mold-run-test" { } ''
           ${emulator} ${lib.getExe mold-unwrapped} -run true
-          if [[ "$?" == 0 ]]; then
-            touch $out
-          fi
+          touch $out
         '';
-      }
-    );
+      };
   };
 
   meta = {
-    description = "A high-performance ELF linker, rewritten in Rust";
+    description = "High-performance linker for ELF, Mach-O, and PE/COFF";
     longDescription = ''
       mold is a high-performance drop-in replacement for existing Unix linkers,
       designed to speed up builds.
     '';
     homepage = "https://github.com/rui314/mold";
-    changelog = "https://github.com/rui314/mold/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/rui314/mold/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     platforms = lib.platforms.unix;
     mainProgram = "mold";
-    maintainers = with lib.maintainers; [ azahi ];
+    maintainers = with lib.maintainers; [
+      azahi
+      anish
+    ];
   };
 })

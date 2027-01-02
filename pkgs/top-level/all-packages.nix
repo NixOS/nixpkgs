@@ -2835,13 +2835,13 @@ with pkgs;
     if stdenv.cc.isGNU then
       stdenv
     else
-      stdenv.override {
+      stdenv.override (old: {
         cc = buildPackages.gcc;
         allowedRequisites = null;
-        # Remove libcxx/libcxxabi, and add clang for AS if on darwin (it uses
-        # clang's internal assembler).
-        extraBuildInputs = lib.optional stdenv.hostPlatform.isDarwin clang.cc;
-      };
+        # Add clang for AS if on darwin (it uses clang's internal assembler).
+        extraBuildInputs =
+          (old.extraBuildInputs or [ ]) ++ lib.optional stdenv.hostPlatform.isDarwin clang.cc;
+      });
 
   gcc13Stdenv = overrideCC gccStdenv buildPackages.gcc13;
   gcc14Stdenv = overrideCC gccStdenv buildPackages.gcc14;
@@ -4621,10 +4621,20 @@ with pkgs;
 
   mold = wrapBintoolsWith {
     bintools = mold-unwrapped;
-    extraBuildCommands = ''
-      wrap ${targetPackages.stdenv.cc.bintools.targetPrefix}ld.mold ${../build-support/bintools-wrapper/ld-wrapper.sh} ${mold-unwrapped}/bin/ld.mold
-      wrap ${targetPackages.stdenv.cc.bintools.targetPrefix}mold ${../build-support/bintools-wrapper/ld-wrapper.sh} ${mold-unwrapped}/bin/mold
-    '';
+    extraBuildCommands =
+      let
+        inherit (targetPackages.stdenv.cc.bintools) targetPrefix;
+        ldWrapper = ../build-support/bintools-wrapper/ld-wrapper.sh;
+        # mold only links Mach-O when run as ld64.mold, but GCC looks for ld.mold.
+        linker = if stdenv.targetPlatform.isDarwin then "ld64.mold" else "ld.mold";
+      in
+      ''
+        wrap ${targetPrefix}ld.mold ${ldWrapper} ${mold-unwrapped}/bin/${linker}
+        wrap ${targetPrefix}mold ${ldWrapper} ${mold-unwrapped}/bin/mold
+      ''
+      + lib.optionalString stdenv.targetPlatform.isDarwin ''
+        wrap ${targetPrefix}ld64.mold ${ldWrapper} ${mold-unwrapped}/bin/ld64.mold
+      '';
   };
 
   mopsa = ocamlPackages.mopsa.bin;

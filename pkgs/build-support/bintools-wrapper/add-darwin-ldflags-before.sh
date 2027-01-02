@@ -20,6 +20,7 @@
 havePlatformVersionFlag=
 haveDarwinSDKVersion=
 haveDarwinPlatformVersion=
+minVersionIndex=
 
 # Roles will set by add-flags.sh, but add-flags.sh can be skipped when the
 # cc-wrapper has added the linker flags. Both the cc-wrapper and the binutils
@@ -40,6 +41,7 @@ while (( n < nParams )); do
         # the current platform
         -@darwinPlatform@_version_min)
             haveDarwinPlatformVersion=1
+            minVersionIndex=$n
             ;;
 
         # legacy aliases
@@ -71,6 +73,13 @@ if [ ! "$havePlatformVersionFlag" ]; then
     if [ ! "$haveDarwinSDKVersion" ] && [ ! "$haveDarwinPlatformVersion" ]; then
         # Nothing provided. Use the modern "-platform_version" to set both.
         extraBefore+=(-platform_version @darwinPlatform@ "${@darwinMinVersionVariable@_@suffixSalt@:-@darwinMinVersion@}" @darwinSdkVersion@)
+    elif [ ! "$haveDarwinSDKVersion" ] && [ "$minVersionIndex" ]; then
+        # Only the platform version was provided. Use "-platform_version" to set both.
+        params=(
+            "${params[@]:0:minVersionIndex}"
+            -platform_version @darwinPlatform@ "${params[minVersionIndex+1]-}" @darwinSdkVersion@
+            "${params[@]:minVersionIndex+2}"
+        )
     elif [ ! "$haveDarwinSDKVersion" ]; then
         # Add missing sdk version
         extraBefore+=(-sdk_version @darwinSdkVersion@)
