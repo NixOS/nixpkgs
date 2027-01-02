@@ -54,7 +54,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/rclone/rclone/fs.Version=${finalAttrs.src.tag}"
   ];
 

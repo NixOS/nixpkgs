@@ -40,7 +40,6 @@ buildGoModule (finalAttrs: {
     in
     [
       "-s"
-      "-w"
       "-X ${t}/cmd/crane/cmd.Version=v${finalAttrs.version}"
       "-X ${t}/pkg/v1/remote/transport.Version=${finalAttrs.version}"
     ];

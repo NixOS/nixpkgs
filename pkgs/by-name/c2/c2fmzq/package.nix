@@ -16,10 +16,7 @@ buildGoModule (finalAttrs: {
     hash = "sha256-7Jguv2T6x3zKRWcp7XGzmVakwXcsVz2BWcY6uADGPsg=";
   };
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   sourceRoot = "${finalAttrs.src.name}/c2FmZQ";
 

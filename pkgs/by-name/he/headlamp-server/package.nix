@@ -28,7 +28,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/kubernetes-sigs/headlamp/backend/pkg/kubeconfig.Version=${finalAttrs.version}"
     "-X github.com/kubernetes-sigs/headlamp/backend/pkg/kubeconfig.AppName=Headlamp"
   ];

@@ -20,10 +20,7 @@ buildGoModule (finalAttrs: {
 
   env.CGO_ENABLED = 0;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru.tests = {
     inherit (nixosTests) endlessh-go;

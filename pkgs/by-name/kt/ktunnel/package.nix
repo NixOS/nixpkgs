@@ -18,10 +18,7 @@ buildGoModule {
     sha256 = "sha256-IsAuA0xn3614PH5gJ4rAEKqlWw/oJemQCGqfS5o2MKc=";
   };
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   vendorHash = "sha256-oGHBHvf8pHlo8UVG44Z94zwWr6v2ZUrHc29AjSdP4mg=";
 

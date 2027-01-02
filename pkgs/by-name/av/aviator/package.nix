@@ -25,10 +25,7 @@ buildGoModule (finalAttrs: {
   deleteVendor = true;
   vendorHash = "sha256-rYOphvI1ZE8X5UExfgxHnWBn697SDkNnmxeY7ihIZ1s=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru.tests.version = testers.testVersion {
     package = finalAttrs.finalPackage;

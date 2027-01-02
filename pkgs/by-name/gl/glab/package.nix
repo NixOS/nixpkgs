@@ -28,7 +28,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.version=${finalAttrs.version}"
     "-X main.commit=${finalAttrs.src.rev}"
   ];

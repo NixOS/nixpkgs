@@ -26,10 +26,7 @@ buildGoModule rec {
 
   env.CGO_ENABLED = 0;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     install -Dm644 plugin.yaml $out/helm-cm-push/plugin.yaml

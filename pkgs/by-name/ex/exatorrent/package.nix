@@ -56,7 +56,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
   ]
   ++ lib.optionals stdenv.hostPlatform.isGnu [
     # upstream also tries to compile statically if possible

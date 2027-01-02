@@ -17,10 +17,7 @@ buildGoModule {
 
   vendorHash = "sha256-mK8eGo6oembs4nofvROn4g0+oO5E5/zQrmPKMe3xXik=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Simple, human-editable language for representing and emitting the Protobuf wire format";

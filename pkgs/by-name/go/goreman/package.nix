@@ -18,10 +18,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-KaqihJ5lu65EQQZGZ6Ym1Q/7jbN6zBdZ2AFovTpQ9S8=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru.tests.version = testers.testVersion {
     package = finalAttrs.finalPackage;

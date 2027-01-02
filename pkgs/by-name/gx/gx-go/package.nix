@@ -20,10 +20,7 @@ buildGoModule {
 
   vendorHash = "sha256-A3jZYu7+LGCukzlrxgIPmnkcxSoWm5YJZmFG3hliMm4=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

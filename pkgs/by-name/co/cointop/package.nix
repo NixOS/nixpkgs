@@ -17,10 +17,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = null;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Fastest and most interactive terminal based UI application for tracking cryptocurrencies";

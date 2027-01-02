@@ -29,10 +29,7 @@ buildGoModule (finalAttrs: {
   versionCheckProgramArg = "-version";
   versionCheckKeepEnvironment = [ "HOME" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "massDNS wrapper to bruteforce and resolve the subdomains with wildcard handling support";

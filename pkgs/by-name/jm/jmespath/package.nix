@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
     "./internal/testify"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Golang implementation of JMESPath";

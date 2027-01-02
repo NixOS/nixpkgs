@@ -19,10 +19,7 @@ buildGo127Module rec {
 
   vendorHash = "sha256-mHDl1/5n+I2xi9fVx4pPuGMMooU+OuH/hrI5eG0eLQs=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   env.GOWORK = "off";
 

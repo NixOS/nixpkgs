@@ -22,7 +22,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/openclaw/gogcli/internal/cmd.version=v${finalAttrs.version}"
     "-X github.com/openclaw/gogcli/internal/cmd.commit=${finalAttrs.src.rev}"
     "-X github.com/openclaw/gogcli/internal/cmd.date=1970-01-01T00:00:00Z"

@@ -20,10 +20,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-SLc0tBo1OJ7NPbUO/8ZT07i+eEPg+yW8CjNidxGnOJs=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # Enable for upstream KCP and QUIC tests which require UDP binding on localhost
   __darwinAllowLocalNetworking = true;

@@ -35,10 +35,7 @@ buildGoModule (finalAttrs: {
     })
   ];
   tags = [ "production" ];
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     homepage = "https://www.keybase.io/";

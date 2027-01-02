@@ -62,7 +62,6 @@ let
 
         ldflags = [
           "-s"
-          "-w"
           "-X github.com/cloudquery/cloudquery/plugins/${pluginType}/${pluginName}/resources/plugin.Version=${version}"
         ];
 
@@ -105,7 +104,6 @@ lib.makeOverridable (
 
     ldflags = [
       "-s"
-      "-w"
       "-X github.com/cloudquery/cloudquery/cli/v${lib.versions.major cliAttrs.version}/cmd.Version=${cliAttrs.version}"
     ];
 

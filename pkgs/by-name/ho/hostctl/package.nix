@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/guumaster/hostctl/cmd/hostctl/actions.version=${finalAttrs.version}"
   ];
 

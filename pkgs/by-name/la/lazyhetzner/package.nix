@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/grammeaway/lazyhetzner/cmd.version=v${finalAttrs.version}"
   ];
 

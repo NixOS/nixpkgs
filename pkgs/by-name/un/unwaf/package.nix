@@ -17,10 +17,7 @@ buildGoModule {
 
   vendorHash = "sha256-jCL0mEGuiUeruQq6u7wOczqNwT343xtMYkit6QKbZuk=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Tool designed to help identify WAF bypasses using passive techniques";

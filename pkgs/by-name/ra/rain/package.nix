@@ -21,10 +21,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/rain" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru.tests.version = testers.testVersion {
     package = rain;

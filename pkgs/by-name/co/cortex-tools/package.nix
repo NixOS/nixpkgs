@@ -35,7 +35,6 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-X github.com/cortexproject/cortex-tools/pkg/version.Version=${finalAttrs.src.tag}"
     "-s"
-    "-w"
   ];
 
   doCheck = true;

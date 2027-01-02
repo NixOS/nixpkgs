@@ -30,10 +30,7 @@ buildGoModule (finalAttrs: {
     makeWrapper
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   preBuild = ''
     echo ${finalAttrs.version} > VERSION

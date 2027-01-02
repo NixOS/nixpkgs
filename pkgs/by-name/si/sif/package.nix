@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     # upstream stamps the lowercase main.version, see cmd/sif/main.go
     "-X main.version=${finalAttrs.version}"
   ];

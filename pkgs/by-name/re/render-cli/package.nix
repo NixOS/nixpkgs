@@ -22,7 +22,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/render-oss/cli/pkg/cfg.Version=${version}"
   ];
 

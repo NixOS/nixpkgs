@@ -25,10 +25,7 @@ buildGoModule (finalAttrs: {
 
   doCheck = false;
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   subPackages = [ "." ];
 

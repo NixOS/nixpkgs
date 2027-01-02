@@ -20,10 +20,7 @@ buildGoModule (finalAttrs: {
   # The web UI is for `GOOS=js` only.
   excludedPackages = [ "web" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Go code coverage to SVG treemap";

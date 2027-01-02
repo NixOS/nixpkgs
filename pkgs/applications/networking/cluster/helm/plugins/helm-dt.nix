@@ -18,7 +18,6 @@ buildGoModule rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X 'main.BuildDate=1970-01-01 00:00:00 UTC'"
     "-X 'main.Commit=v${version}'"
   ];

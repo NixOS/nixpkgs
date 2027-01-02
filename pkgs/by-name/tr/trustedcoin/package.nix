@@ -26,10 +26,7 @@ buildGoModule (finalAttrs: {
 
   # Drop the Go symbol table and DWARF info (~0.7 MB smaller), which the
   # default strip -S in fixupPhase leaves in place.
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # main_test.go spawns ./trustedcoin and speaks the plugin JSON-RPC over stdio
   preCheck = ''

@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-X github.com/hasura/graphql-engine/cli/version.BuildVersion=${finalAttrs.version}"
     "-s"
-    "-w"
   ];
 
   postInstall = ''

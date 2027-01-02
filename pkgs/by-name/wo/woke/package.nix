@@ -23,7 +23,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/get-woke/woke/cmd.Version=${finalAttrs.version}"
     "-X=github.com/get-woke/woke/cmd.Commit=${finalAttrs.src.tag}"
     "-X=github.com/get-woke/woke/cmd.Date=1970-01-01T00:00:00Z"

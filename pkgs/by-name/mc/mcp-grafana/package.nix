@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/grafana/mcp-grafana/v2.version=${finalAttrs.version}"
   ];
 

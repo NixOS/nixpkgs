@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
     "-X main.GitTag=${finalAttrs.version}"
     "-X main.GitSha=${finalAttrs.version}"
     "-s"
-    "-w"
   ];
 
   vendorHash = "sha256-4dMZwkLHS14OGQVPq5VaT/aEpHEJ/4b2P6q3/WiDicM=";

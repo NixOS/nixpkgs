@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/eklairs/tlock/tlock-internal/constants.VERSION=v${finalAttrs.version}"
   ];
 

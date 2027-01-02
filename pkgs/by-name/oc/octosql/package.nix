@@ -19,7 +19,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/cube2222/octosql/cmd.VERSION=${finalAttrs.version}"
   ];
 

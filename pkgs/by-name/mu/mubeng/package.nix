@@ -20,7 +20,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/mubeng/mubeng/common.Version=${finalAttrs.version}"
   ];
 

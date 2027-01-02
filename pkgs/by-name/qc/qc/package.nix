@@ -21,7 +21,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/qownnotes/qc/cmd.version=${finalAttrs.version}"
   ];
 

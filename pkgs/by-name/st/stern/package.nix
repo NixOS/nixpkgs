@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/stern/stern/cmd.version=${finalAttrs.version}"
   ];
 

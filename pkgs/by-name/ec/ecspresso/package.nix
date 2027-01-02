@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.buildDate=none"
     "-X github.com/kayac/ecspresso/v2.Version=${finalAttrs.version}"
   ];

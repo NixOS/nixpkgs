@@ -26,7 +26,6 @@ buildGo127Module (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/ovh/ovhcloud-cli/internal/version.Version=${finalAttrs.version}"
   ];
 

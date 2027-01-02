@@ -18,10 +18,7 @@ buildGoModule rec {
 
   vendorHash = "sha256-QGN8Ke761fTi2GzwdicMPWUIJNgBrEje2ifdJ5FymF4=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru.tests = { inherit (nixosTests.prometheus-exporters) collectd; };
 

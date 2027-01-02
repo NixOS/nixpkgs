@@ -36,10 +36,7 @@ buildGoModule {
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # Mocking of docker and podman containers fails
   doCheck = false;

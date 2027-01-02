@@ -23,10 +23,7 @@ buildGoModule (finalAttrs: {
     cp manifest.json src/
   '';
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     mv $out/bin/src $out/bin/nvrh

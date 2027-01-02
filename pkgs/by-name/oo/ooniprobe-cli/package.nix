@@ -19,10 +19,7 @@ buildGoModule (finalAttrs: {
 
   subPackages = [ "cmd/ooniprobe" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     changelog = "https://github.com/ooni/probe-cli/releases/tag/${finalAttrs.src.tag}";

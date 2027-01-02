@@ -20,10 +20,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-tJq0ujAJT8/EJG5thyr5ascvG2qse5bD2u+vl52t7IU=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   nativeBuildInputs = [ installShellFiles ];
 

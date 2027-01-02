@@ -22,10 +22,7 @@ buildGoModule (finalAttrs: {
     "cmd/tapd"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Daemon for the Taproot Assets protocol specification";

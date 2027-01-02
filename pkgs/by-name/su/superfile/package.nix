@@ -22,10 +22,7 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-d2Yo8fWJ2fj7RJrnktljY6TkEPq6Tnbdh2BM4DIAr0E=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # TestLayout test does not support parallel testing
   enableParallelBuilding = false;

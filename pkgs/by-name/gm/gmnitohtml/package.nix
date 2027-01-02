@@ -18,10 +18,7 @@ buildGoModule (finalAttrs: {
   };
   vendorHash = "sha256-ppplXXqb2DM/AU+B+LefndrBiiTgCRNw6hEupfeWr+o=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # Build and install the man pages
   nativeBuildInputs = [

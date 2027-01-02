@@ -25,10 +25,7 @@ buildGoModule (finalAttrs: {
     export GOFLAGS="''${GOFLAGS//-mod=vendor/}"
   '';
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   passthru = {
     updateScript = nix-update-script { };

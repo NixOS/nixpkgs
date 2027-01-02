@@ -29,10 +29,7 @@ buildGoModule (finalAttrs: {
     "cmd/exp/pcr0tool"
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   checkFlags = [
     "./pkg/..."

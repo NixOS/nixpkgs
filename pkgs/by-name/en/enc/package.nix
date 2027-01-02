@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/life4/enc/version.GitCommit=${finalAttrs.version}"
   ];
 

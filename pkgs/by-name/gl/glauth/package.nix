@@ -25,10 +25,7 @@ buildGoModule (finalAttrs: {
     '';
   };
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   # Tests fail in the sandbox.
   doCheck = false;

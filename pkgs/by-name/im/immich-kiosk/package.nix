@@ -63,7 +63,6 @@ buildGo127Module rec {
 
   ldflags = [
     "-s"
-    "-w"
     "-X main.version=${version}"
   ];
 

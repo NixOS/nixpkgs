@@ -27,7 +27,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-extldflags=-static"
     "-X github.com/forestnode-io/oneshot/v2/pkg/version.Version=${finalAttrs.version}"
     "-X github.com/forestnode-io/oneshot/v2/pkg/version.APIVersion=v1.0.0"

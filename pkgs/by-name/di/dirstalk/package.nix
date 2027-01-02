@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
   subPackages = "cmd/dirstalk";
 
   ldflags = [
-    "-w"
     "-s"
     "-X github.com/stefanoj3/dirstalk/pkg/cmd.Version=${finalAttrs.version}"
   ];

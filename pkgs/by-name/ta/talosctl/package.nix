@@ -28,10 +28,7 @@ buildGoModule (finalAttrs: {
       --replace-fail '/opt/homebrew' '${lib.getLib qemu}'
   '';
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   overrideModAttrs = _: {
     buildPhase = ''

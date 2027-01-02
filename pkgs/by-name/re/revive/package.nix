@@ -31,7 +31,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/mgechev/revive/cli.version=${finalAttrs.version}"
     "-X github.com/mgechev/revive/cli.builtBy=nix"
   ];

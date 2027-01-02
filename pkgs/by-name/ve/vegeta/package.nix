@@ -28,7 +28,6 @@ buildGoModule rec {
     })
     ++ [
       "-s"
-      "-w"
       "-extldflags '-static'"
     ];
 

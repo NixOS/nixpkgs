@@ -29,7 +29,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/codecrafters-io/cli/internal/utils.Version=${finalAttrs.version}"
   ];
 

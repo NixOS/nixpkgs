@@ -26,7 +26,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/microsoft/ghqr/cmd/ghqr/commands.version=${finalAttrs.version}"
   ];
 

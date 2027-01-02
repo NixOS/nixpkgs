@@ -26,10 +26,7 @@ buildGo127Module (finalAttrs: {
 
   vendorHash = "sha256-f3vuVsGyHMjcUUAqoor6ue0axs4FkiMZcuPiwX3DpFI=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   excludedPackages = [ "./test" ];
 

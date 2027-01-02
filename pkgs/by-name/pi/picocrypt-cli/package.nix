@@ -18,10 +18,7 @@ buildGoModule (finalAttrs: {
   sourceRoot = "${finalAttrs.src.name}/picocrypt";
   vendorHash = "sha256-HscCZ6z/tGLNlm6AjYmAG156LS3VGeye12eyeqYVGtw=";
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   env.CGO_ENABLED = 1;
 

@@ -24,7 +24,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X=github.com/azu/dockerfile-pin/cmd.version=${finalAttrs.version}"
   ];
 

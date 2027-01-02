@@ -25,7 +25,6 @@ buildGoModule (finalAttrs: {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/securisec/cliam/cli/version.Version=${finalAttrs.version}"
   ];
 

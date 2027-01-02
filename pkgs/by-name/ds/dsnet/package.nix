@@ -28,7 +28,6 @@ buildGoModule (finalAttrs: {
   # git ref and the release version from github.
   # Ref <https://github.com/NixOS/nixpkgs/pull/87383#discussion_r432097657>
   ldflags = [
-    "-w"
     "-s"
     "-X github.com/naggie/dsnet.VERSION=${finalAttrs.src.tag}"
     "-X github.com/naggie/dsnet.GIT_COMMIT=${finalAttrs.src.tag}"

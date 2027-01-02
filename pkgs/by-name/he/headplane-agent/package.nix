@@ -12,10 +12,7 @@ buildGo127Module {
 
   subPackages = [ "cmd/hp_agent" ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
   env.CGO_ENABLED = 0;
 
   meta = {

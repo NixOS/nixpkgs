@@ -18,10 +18,7 @@ buildGoModule {
   vendorHash = "sha256-UHZNe6vlqdYaHzt2IZ5HTQxqR0sf8m9Lfo5tXvpiFlg=";
 
   # Strip symbol table and DWARF debug info to reduce binary size
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Comprehensive Network Measurement Tool for TCP, UDP & ICMP";

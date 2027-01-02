@@ -24,10 +24,7 @@ buildGoModule (finalAttrs: {
     writableTmpDirAsHomeHook
   ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   postInstall = ''
     installManPage man/j.1 man/jump.1

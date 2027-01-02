@@ -34,7 +34,6 @@ in
 
   ldflags = [
     "-s"
-    "-w"
     "-X go.woodpecker-ci.org/woodpecker/v3/version.Version=${version}"
   ];
 
