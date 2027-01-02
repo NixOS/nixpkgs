@@ -12492,6 +12492,12 @@
     githubId = 85039990;
     name = "Igor Melo";
   };
+  igotlinux = {
+    email = "omshingare120@gmail.com";
+    github = "igotlinux";
+    githubId = 109802903;
+    name = "Om Shingare";
+  };
   igsha = {
     email = "igor.sharonov@gmail.com";
     github = "igsha";
