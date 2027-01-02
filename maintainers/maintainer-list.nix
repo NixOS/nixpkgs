@@ -32996,6 +32996,11 @@
     githubId = 7688680;
     name = "Willem Vanhulle";
   };
+  wwinnett = {
+    name = "W. Winnett";
+    github = "wwinnett";
+    githubId = 60406893;
+  };
   wykurz = {
     email = "wykurz@gmail.com";
     github = "wykurz";
