@@ -230,12 +230,14 @@ stdenvNoCC.mkDerivation (
       inherit nugetDeps;
       overrideFetchAttrs =
         old:
-        lib.optionalAttrs ((args'.runtimeId or null) == null) rec {
-          dotnetRuntimeIds = map (system: dotnetCorePackages.systemToDotnetRid system) meta.platforms;
-          buildInputs =
-            old.buildInputs
-            ++ lib.concatLists (lib.attrValues (lib.getAttrs dotnetRuntimeIds dotnet-sdk.targetPackages));
-        };
+        lib.optionalAttrs ((args'.runtimeId or null) == null) (
+          lib.fix (self: {
+            dotnetRuntimeIds = map (system: dotnetCorePackages.systemToDotnetRid system) meta.platforms;
+            buildInputs =
+              old.buildInputs
+              ++ lib.concatLists (lib.attrValues (lib.getAttrs self.dotnetRuntimeIds dotnet-sdk.targetPackages));
+          })
+        );
     } args'' finalAttrs
   else
     args''
