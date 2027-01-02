@@ -34,11 +34,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
     udev
   ];
 
+  postPatch = ''
+    substituteInPlace cmd/passless/tests/cli_integration.rs \
+      --replace-fail 'let bin = passless_bin();' 'let bin = env!("CARGO_BIN_EXE_passless");'
+  '';
+
   postInstall = ''
     mkdir -p $out/etc/udev/rules.d
     install -Dm644 contrib/udev/* $out/etc/udev/rules.d
 
-    export COMPLETIONS="target/${stdenv.targetPlatform.config}/$cargoBuildType/build/passless-rs-*/out/completions"
+    export COMPLETIONS="target/${stdenv.targetPlatform.config}/$cargoBuildType/build/passless-rs/*/out/completions"
 
     installShellCompletion --cmd passless \
       --bash $COMPLETIONS/passless.bash \

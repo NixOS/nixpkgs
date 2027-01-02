@@ -191,7 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     install -Dm755 ${pathToDmd} $out/bin/dmd
 
-    installManPage dmd/docs/man/man*/*
+    installManPage dmd/compiler/docs/man/man*/*
 
     mkdir -p $out/include/dmd
     cp -r {dmd/druntime/import/*,phobos/{std,etc}} $out/include/dmd/

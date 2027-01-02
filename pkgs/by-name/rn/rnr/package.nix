@@ -21,9 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [ installShellFiles ];
 
   postInstall = ''
-    installManPage "$releaseDir"/build/rnr-*/out/rnr*.1
-    installShellCompletion "$releaseDir"/build/rnr-*/out/rnr.{bash,fish} \
-      --zsh "$releaseDir"/build/rnr-*/out/_rnr
+    installManPage "$releaseDir"/build/rnr/*/out/rnr*.1
+    installShellCompletion "$releaseDir"/build/rnr/*/out/rnr.{bash,fish} \
+      --zsh "$releaseDir"/build/rnr/*/out/_rnr
   '';
 
   meta = {

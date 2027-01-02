@@ -36,10 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     install -Dm444 60-mdevctl.rules -t $out/lib/udev/rules.d
 
-    installManPage $releaseDir/build/mdevctl-*/out/mdevctl.8
+    installManPage $releaseDir/build/mdevctl/*/out/mdevctl.8
     ln -s mdevctl.8 $out/share/man/man8/lsmdev.8
 
-    installShellCompletion $releaseDir/build/mdevctl-*/out/{lsmdev,mdevctl}.bash
+    installShellCompletion $releaseDir/build/mdevctl/*/out/{lsmdev,mdevctl}.bash
   '';
 
   meta = {

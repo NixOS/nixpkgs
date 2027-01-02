@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   postInstall = ''
-    installManPage $releaseDir/build/deadbranch-*/out/deadbranch.1
+    installManPage $releaseDir/build/deadbranch/*/out/deadbranch.1
     installShellCompletion --cmd deadbranch \
       --bash <($out/bin/deadbranch completions bash) \
       --fish <($out/bin/deadbranch completions fish) \

@@ -31,8 +31,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postInstall = ''
     installShellCompletion \
-      $releaseDir/build/to-html-*/out/to-html.{bash,fish} \
-      --zsh $releaseDir/build/to-html-*/out/_to-html
+      $releaseDir/build/to-html/*/out/to-html.{bash,fish} \
+      --zsh $releaseDir/build/to-html/*/out/_to-html
 
     wrapProgram $out/bin/to-html \
       --suffix PATH : ${
