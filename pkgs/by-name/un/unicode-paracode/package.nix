@@ -44,6 +44,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     runHook postCheck
   '';
 
+  dontCheckPythonMetadata = true; # Python package name is unicode
+
   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 
   meta = {
