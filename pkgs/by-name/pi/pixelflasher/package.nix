@@ -89,7 +89,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     homepage = "https://github.com/badabing2005/PixelFlasher";
     changelog = "https://github.com/badabing2005/PixelFlasher/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.agpl3Plus;
-    maintainers = with lib.maintainers; [ cything ];
+    maintainers = [ ];
     mainProgram = "pixelflasher";
     platforms = lib.platforms.linux;
   };
