@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "crcmod-plus";
-  version = "2.3.6";
+  version = "2.3.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ntamas";
     repo = "crcmod-plus";
     tag = finalAttrs.version;
-    hash = "sha256-FqdS3PWFZ0aQ9Ks7l+XIwJ9dzoztiKo3HXKqcbe9bVA=";
+    hash = "sha256-1zPQR0MTGlv7ZH3xibl0wFfe5FltNDNJvO3LMbnluBY=";
   };
 
   build-system = [
