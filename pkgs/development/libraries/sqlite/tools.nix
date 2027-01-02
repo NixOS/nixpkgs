@@ -8,7 +8,6 @@
 }:
 
 let
-  archiveVersion = import ./archive-version.nix lib;
   mkTool =
     {
       pname,
@@ -17,17 +16,9 @@ let
       homepage,
       mainProgram,
     }:
-    stdenv.mkDerivation rec {
+    stdenv.mkDerivation {
       inherit pname;
-      version = "3.54.1";
-
-      # nixpkgs-update: no auto update
-      src =
-        assert version == sqlite.version;
-        fetchurl {
-          url = "https://sqlite.org/2026/sqlite-src-${archiveVersion version}.zip";
-          hash = "sha256-OH5/bK1Hl7F4SMB9RT3GYGkXuzVqbP5aOrr9OMJAxxs=";
-        };
+      inherit (sqlite) version src;
 
       nativeBuildInputs = [ unzip ];
       buildInputs = [ tcl ];
