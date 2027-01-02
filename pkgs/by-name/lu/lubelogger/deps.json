@@ -11,38 +11,38 @@
   },
   {
     "pname": "MailKit",
-    "version": "5.0.0",
-    "hash": "sha256-GAfjWvOj6+JeKKJsZzA/uNOB2PyeLF6cPu9n20Xxz5k="
+    "version": "5.2.1",
+    "hash": "sha256-WumW6jgS7zAuEaNkTJ1mYiqWB694JEhalfe9HwKoLIc="
   },
   {
     "pname": "Microsoft.Bcl.Cryptography",
-    "version": "10.0.2",
-    "hash": "sha256-+OYtcWsd1qZcEXadYeA4t6+pyADg1APQCxpKUtP002M="
+    "version": "10.0.16",
+    "hash": "sha256-lAKHXw65+4xKMUsz9p5ARt1HH7FjpoaaWUjl+awR2Xs="
   },
   {
     "pname": "Microsoft.IdentityModel.Abstractions",
-    "version": "8.23.0",
-    "hash": "sha256-zifppQ3IMcUZvypp0B7LLAShjGSf2jUReA3jRnTPC7s="
+    "version": "8.26.0",
+    "hash": "sha256-UVyPO6GJHxAeCwL6a6VpwySknn8Bijf0v7HH/pHyelU="
   },
   {
     "pname": "Microsoft.IdentityModel.JsonWebTokens",
-    "version": "8.23.0",
-    "hash": "sha256-R+IgPejqaH61agVBHOEP2eiieVbyrM7wTvKqLA24XZo="
+    "version": "8.26.0",
+    "hash": "sha256-565pNDPrVw9HuRRlMbI6qijM9bVdhv+kNx56hImKcvY="
   },
   {
     "pname": "Microsoft.IdentityModel.Logging",
-    "version": "8.23.0",
-    "hash": "sha256-9Ho55VVVAsXmWuUQXKuGh83Gz6mO4uQR86Gnjb+SVSo="
+    "version": "8.26.0",
+    "hash": "sha256-aPBJIIsoIyc7GCB0nvvrGDm1m03wTjN0yPQ62AuLlaQ="
   },
   {
     "pname": "Microsoft.IdentityModel.Tokens",
-    "version": "8.23.0",
-    "hash": "sha256-Tkkc4HFS/Fw6Z6jqUKuI8TSLGYutTs+r1mAvXuJQ6fc="
+    "version": "8.26.0",
+    "hash": "sha256-KHe9xotERjKPJ5Sl2hFxHnBsv045odHJZKkcbJBlhrI="
   },
   {
     "pname": "MimeKit.Core",
-    "version": "5.0.0",
-    "hash": "sha256-zbbLjQez8I/CKRM+/zFZ1ISJqTIPryjQGrBcdSlM/Cg="
+    "version": "5.2.1",
+    "hash": "sha256-9JB5uTJghI0wBoF4HLiwQ6Ke4hXKS7p1+guLyHaY6GY="
   },
   {
     "pname": "Npgsql",
