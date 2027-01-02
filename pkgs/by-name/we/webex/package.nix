@@ -18,7 +18,6 @@
   gtk3,
   harfbuzz,
   libdrm,
-  libgcrypt,
   libglvnd,
   libkrb5,
   libpulseaudio,
@@ -92,7 +91,6 @@ stdenv.mkDerivation rec {
     zlib
     zstd
     libdrm
-    libgcrypt
     libglvnd
     libkrb5
     libpulseaudio
@@ -136,6 +134,10 @@ stdenv.mkDerivation rec {
   dontPatchELF = true;
 
   buildPhase = ''
+    patchelf \
+      --remove-needed libgcrypt.so.20 \
+      opt/Webex/lib/libtp.so
+
     patchelf \
       --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
       --set-rpath "${libPath}" \
