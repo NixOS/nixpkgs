@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  apple-sdk_15,
   cmake,
   ninja,
   secureBuild ? false,
@@ -34,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     ninja
   ];
+
+  # The 14.4 SDK marks the malloc_type_* functions that mimalloc interposes as unavailable.
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
 
   strictDeps = true;
 
