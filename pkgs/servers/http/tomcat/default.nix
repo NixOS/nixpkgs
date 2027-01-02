@@ -72,8 +72,8 @@ in
   };
 
   tomcat10 = common {
-    version = "10.1.62";
-    hash = "sha256-xZdXFdIskJ6+8JNGaWI8QEQU9m81pARc0Au2+Z5Fbs8=";
+    version = "10.1.63";
+    hash = "sha256-NnIpihOkrjLqBgjPkKVw4e4bcwE5WvCIF43FyROD1yo=";
   };
 
   tomcat11 = common {
