@@ -5,35 +5,42 @@
   lib,
   buildDotnetModule,
   fetchFromGitHub,
-  dotnet-sdk_8,
-  dotnet-aspnetcore_8,
+  dotnet-sdk_10,
+  dotnet-aspnetcore_10,
   nix-update-script,
 }:
 
 buildDotnetModule (finalAttrs: {
   pname = "luarenamer";
-  version = "5.10.1";
+  version = "6.4.4+abstr.6.0.1";
 
   src = fetchFromGitHub {
     owner = "Mik1ll";
     repo = "LuaRenamer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ZN7o9q3APgc7vL+IRpk6Phd0Btpzyqdp53aoGp6sA8o=";
+    hash = "sha256-F0m3lAy4hcyXwQipYgrPPdNU8KlkCZLKzKLahstiiTs=";
   };
 
-  patches = [
-    ./nozip.patch
-  ];
-
-  dotnet-sdk = dotnet-sdk_8;
-  dotnet-runtime = dotnet-aspnetcore_8;
+  dotnet-sdk = dotnet-sdk_10;
+  dotnet-runtime = dotnet-aspnetcore_10;
 
   nugetDeps = ./deps.json;
   projectFile = "LuaRenamer/LuaRenamer.csproj";
 
+  # The tag ends in the version of Shoko.Abstractions it was built for. Without
+  # this, Shoko reads that as part of the version and sees a development build.
+  preBuild = ''
+    versionForDotnet=${lib.head (lib.splitString "+" finalAttrs.version)}
+  '';
+
   executables = [ ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      ''v([0-9]+\.[0-9]+\.[0-9]+\+abstr\.[0-9]+\.[0-9]+\.[0-9]+)$''
+    ];
+  };
 
   meta = {
     homepage = "https://github.com/Mik1ll/LuaRenamer";
@@ -44,6 +51,6 @@ buildDotnetModule (finalAttrs: {
       lib.licenses.lgpl3
     ];
     maintainers = with lib.maintainers; [ nanoyaki ];
-    inherit (dotnet-sdk_8.meta) platforms;
+    inherit (dotnet-sdk_10.meta) platforms;
   };
 })
