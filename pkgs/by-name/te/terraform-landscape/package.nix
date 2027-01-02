@@ -13,6 +13,7 @@ bundlerApp {
   passthru.updateScript = bundlerUpdateScript "terraform-landscape";
 
   meta = {
+    mainProgram = "landscape";
     description = "Improve Terraform's plan output to be easier to read and understand";
     homepage = "https://github.com/coinbase/terraform-landscape";
     license = with lib.licenses; asl20;

@@ -305,6 +305,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [ fpletz ];
     platforms = lib.platforms.unix;
-    mainProgram = "mupdf";
+    mainProgram = if enableGL || enableX11 then "mupdf" else "mutool";
   };
 })

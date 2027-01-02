@@ -12,6 +12,7 @@ bundlerApp {
   passthru.updateScript = null;
 
   meta = {
+    mainProgram = "corundum-skel";
     description = "Tool and libraries for maintaining Ruby gems";
     homepage = "https://github.com/nyarly/corundum";
     license = lib.licenses.mit;

@@ -72,6 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/latchset/tang/releases/tag/v${finalAttrs.version}";
     maintainers = with lib.maintainers; [ fpletz ];
     license = lib.licenses.gpl3Plus;
-    mainProgram = "tangd";
+    mainProgram = "tang-show-keys";
   };
 })

@@ -29,6 +29,6 @@ buildGoModule rec {
     homepage = "https://github.com/redcode-labs/SNOWCRASH";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
-    mainProgram = "SNOWCRASH";
+    mainProgram = if stdenv.hostPlatform.isDarwin then "SNOWCRASH" else pname;
   };
 }

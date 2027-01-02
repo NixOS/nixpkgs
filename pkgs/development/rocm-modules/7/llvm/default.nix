@@ -554,6 +554,7 @@ overrideLlvmPackagesRocm (s: {
       libllvm = llvm;
       isClang = true;
       isGNU = false;
+      meta = clang-unwrapped.meta // llvmMeta;
     };
   compiler-rt-libc = s.prev.compiler-rt-libc.overrideAttrs (old: {
     patches = [

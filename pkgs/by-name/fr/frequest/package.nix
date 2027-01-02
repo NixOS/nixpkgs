@@ -70,6 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [ eliandoran ];
     platforms = lib.platforms.linux;
-    mainProgram = "frequest";
+    mainProgram = "FRequest";
   };
 })

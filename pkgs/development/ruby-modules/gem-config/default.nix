@@ -220,6 +220,7 @@ in
   };
 
   certified = attrs: {
+    meta.mainProgram = "certified-update";
     postInstall = ''
       installPath=$(cat $out/nix-support/gem-meta/install-path)
       rm $installPath/certs/ca-bundle.crt
@@ -244,6 +245,10 @@ in
   cld3 = attrs: {
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [ protobuf ];
+  };
+
+  cocoapods = attrs: {
+    meta.mainProgram = "pod";
   };
 
   cocoapods-acknowledgements = attrs: {
@@ -315,6 +320,10 @@ in
       installPath=$(cat $out/nix-support/gem-meta/install-path)
       sed -i $installPath/lib/dep-selector-libgecode.rb -e 's@VENDORED_GECODE_DIR =.*@VENDORED_GECODE_DIR = "${gecode_3}"@'
     '';
+  };
+
+  "diff-lcs" = attrs: {
+    meta.mainProgram = "ldiff";
   };
 
   digest-sha3 = attrs: {
@@ -788,6 +797,10 @@ in
     buildInputs = [ bashNonInteractive ];
   };
 
+  jmespath = attrs: {
+    meta.mainProgram = "jmespath.rb";
+  };
+
   execjs = attrs: {
     propagatedBuildInputs = [ nodejs-slim.libv8 ];
   };
@@ -1171,6 +1184,14 @@ in
     meta.mainProgram = "rspec";
   };
 
+  ruby2ruby = attrs: {
+    meta.mainProgram = "r2r_show";
+  };
+
+  ruby_parser = attrs: {
+    meta.mainProgram = "ruby_parse";
+  };
+
   ruby-libvirt = attrs: {
     nativeBuildInputs = [ pkg-config ];
     buildInputs = [ libvirt ];
@@ -1337,6 +1358,10 @@ in
 
   standard = attrs: {
     buildInputs = [ bashNonInteractive ];
+  };
+
+  syntax_tree = attrs: {
+    meta.mainProgram = "stree";
   };
 
   syntax_tree-rbs = attrs: {

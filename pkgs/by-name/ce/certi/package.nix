@@ -35,6 +35,6 @@ python3.pkgs.buildPythonApplication {
     homepage = "https://github.com/zer1t0/certi";
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ fab ];
-    mainProgram = "certi";
+    mainProgram = "certi.py";
   };
 }
