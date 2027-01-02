@@ -1556,6 +1556,7 @@ in
     pkgs = pkgsLinux;
   };
   postgrest = runTest ./postgrest.nix;
+  pounce = runTest ./pounce.nix;
   power-profiles-daemon = runTest ./power-profiles-daemon.nix;
   powerdns = runTest ./powerdns.nix;
   powerdns-admin = handleTest ./powerdns-admin.nix { };

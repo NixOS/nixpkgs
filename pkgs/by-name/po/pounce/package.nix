@@ -2,6 +2,7 @@
   lib,
   stdenv,
   libretls,
+  nixosTests,
   openssl,
   fetchzip,
   pkg-config,
@@ -25,17 +26,30 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ pkg-config ];
 
+  # instead of using pkg-config to discover openssl, we need to force it to use openssl.bin, and not openssl.lib
+  postPatch = ''
+    substituteInPlace configure \
+      --replace-fail \
+        "defvar OPENSSL_BIN openssl exec_prefix /bin/openssl" \
+        "defstr OPENSSL_BIN ${lib.getExe openssl}"
+  '';
+
   buildFlags = [ "all" ];
 
   makeFlags = [
     "PREFIX=$(out)"
   ];
 
+  passthru.tests = {
+    nixos = nixosTests.pounce;
+  };
+
   meta = {
     homepage = "https://code.causal.agency/june/pounce";
     description = "Simple multi-client TLS-only IRC bouncer";
     license = lib.licenses.gpl3;
     platforms = lib.platforms.linux;
+    mainProgram = "pounce";
     maintainers = with lib.maintainers; [ edef ];
   };
 })
