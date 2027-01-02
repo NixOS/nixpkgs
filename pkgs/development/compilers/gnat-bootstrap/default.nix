@@ -2,8 +2,6 @@
   stdenv,
   lib,
   autoPatchelfHook,
-  patchelf,
-  fetchurl,
   fetchzip,
   xz,
   ncurses5,
@@ -143,16 +141,6 @@ stdenv.mkDerivation (
       zlib
     ]
     ++ lib.optionals stdenv.buildPlatform.isLinux [
-      #FIXME: avoid pulling explicit patchelf after resolving https://github.com/NixOS/patchelf/pull/672
-      (patchelf.overrideAttrs (
-        finalAttrs: previousAttrs: {
-          version = "0.15.2";
-          src = fetchurl {
-            url = "https://github.com/NixOS/patchelf/releases/download/${finalAttrs.version}/patchelf-${finalAttrs.version}.tar.bz2";
-            hash = "sha256-F3RfVkFZyOIo/EEtplogSLhGxLa0Igt3y/IkFuAvLXw=";
-          };
-        }
-      ))
       autoPatchelfHook
       glibc
     ]
