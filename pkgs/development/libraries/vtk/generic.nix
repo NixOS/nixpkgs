@@ -11,6 +11,7 @@
   fetchFromGitHub,
   cmake,
   pkg-config,
+  fetchpatch,
 
   # common dependencies
   tk,
@@ -124,7 +125,18 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vtk";
-  inherit version patches;
+  inherit version;
+
+  patches =
+    patches
+    ++ lib.optionals (lib.versionAtLeast opencascade-occt.version "8") [
+      (fetchpatch {
+        name = "fix-occt-8.patch";
+        url = "https://github.com/Kitware/VTK/commit/19d075282e7612f2891c8b2b32a169cac0ef910b.patch";
+        includes = [ "IO/OCCT/vtkOCCTReader.cxx" ];
+        hash = "sha256-5PF4Uj94OYmDZhr5QGHSxT71oU0ILWejfuYmWO28usM=";
+      })
+    ];
 
   # The vendored pegtl module creates a `pegtl` CMake target, which clashes with the `pegtl` target
   # exported by openusd >= 26.05 when VTK::IOUSD calls find_package(pxr).
