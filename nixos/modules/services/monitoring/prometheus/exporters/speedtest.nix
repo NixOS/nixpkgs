@@ -12,12 +12,15 @@ let
     types
     concatStringsSep
     optionalString
+    mkPackageOption
+    getExe
     ;
 in
 {
   port = 9798;
 
   extraOpts = {
+    package = mkPackageOption pkgs "prometheus-speedtest-exporter" { };
     serverID = mkOption {
       type = types.int;
       default = -1;
@@ -39,7 +42,7 @@ in
   serviceOpts = {
     serviceConfig = {
       ExecStart = ''
-        ${pkgs.prometheus-speedtest-exporter}/bin/speedtest_exporter \
+        ${getExe cfg.package} \
           -listen-address ${cfg.listenAddress} \
           -port ${toString cfg.port} \
           -server_id ${toString cfg.serverID} \
