@@ -18,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-nC93NcA4VJbrqaLwyhjP10j/t6rQSYcAzKBxclpZVe0=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ gfortran ];
   buildInputs = [
     netcdf
@@ -31,6 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
     FFLAGS = toString [ "-std=legacy" ];
     FCFLAGS = toString [ "-std=legacy" ];
   };
+
+  # nf-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/nf-config
+  '';
 
   meta = {
     description = "Fortran API to manipulate netcdf files";
