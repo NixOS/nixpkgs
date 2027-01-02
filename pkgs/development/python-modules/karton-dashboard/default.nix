@@ -6,33 +6,39 @@
   karton-core,
   mistune,
   networkx,
+  packaging,
   prometheus-client,
+  setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "karton-dashboard";
   version = "1.7.0";
-  format = "setuptools";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CERT-Polska";
     repo = "karton-dashboard";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-DYfL//i1gJ0ci7jVPtrMKC8j+i5/L8rvmbs8zz6Eq2M=";
   };
 
   pythonRelaxDeps = [
     "Flask"
+    "karton-core"
     "mistune"
     "networkx"
-    "prometheus-client"
+    "prometheus_client"
   ];
 
-  propagatedBuildInputs = [
+  build-system = [ setuptools ];
+
+  dependencies = [
     flask
     karton-core
     mistune
     networkx
+    packaging
     prometheus-client
   ];
 
@@ -41,10 +47,10 @@ buildPythonPackage rec {
 
   meta = {
     description = "Web application that allows for Karton task and queue introspection";
-    mainProgram = "karton-dashboard";
     homepage = "https://github.com/CERT-Polska/karton-dashboard";
-    changelog = "https://github.com/CERT-Polska/karton-dashboard/releases/tag/v${version}";
+    changelog = "https://github.com/CERT-Polska/karton-dashboard/releases/tag/v${finalAttrs.src.tag}";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ fab ];
+    mainProgram = "karton-dashboard";
   };
-}
+})

@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sshfs";
-  version = "2026.11.0";
+  version = "2026.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fsspec";
     repo = "sshfs";
     tag = finalAttrs.version;
-    hash = "sha256-nefQnDCfIExbb6nhgqj+StuxNXnMWzgT5H6yxRx5Vos=";
+    hash = "sha256-0TPGOgUJe9jK8A/PjwGVLnRSineZvrvUruJoCFZJ93c=";
   };
 
   build-system = [

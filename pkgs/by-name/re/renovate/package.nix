@@ -23,7 +23,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "renovate";
-  version = "45.39.3";
+  version = "45.60.5";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "renovatebot";
     repo = "renovate";
     tag = finalAttrs.version;
-    hash = "sha256-c+H885gVKnRj34Lj5X8/SJQEE3fZTx+u4IigNXA5Vek=";
+    hash = "sha256-oaO36On1o642YYftx41aZCXBkMxhjapqharBtrjlD6M=";
   };
 
   postPatch = ''
@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-OPFBZau9827ys8GBZf2yjF9yupZiqvaou+75b6ewsRM=";
+    hash = "sha256-FEPWjdxFn0MxhSH9ha0xqlyGdINeXBTPHjQ3Eu2oDws=";
   };
 
   # pnpm install gets run with --ignore-scripts so we need to manually build native dependencies (e.g. re2)

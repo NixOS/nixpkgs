@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fastspec";
-  version = "0.2.17";
+  version = "0.2.21";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AnswerDotAI";
     repo = "fastspec";
     tag = finalAttrs.version;
-    hash = "sha256-zOOykCBVT04x8HnJe+OzjrOPzmTLpiRQ9kAOJd6YRFc=";
+    hash = "sha256-4IKeipfvOQwLASbaFjTdkURIpLfZPFWrNGE3qVwod6Y=";
   };
 
   build-system = [ setuptools ];

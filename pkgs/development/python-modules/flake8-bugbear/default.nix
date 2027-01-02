@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "flake8-bugbear";
-  version = "26.11.22";
+  version = "26.12.23";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PyCQA";
     repo = "flake8-bugbear";
     tag = version;
-    hash = "sha256-PdpgX/RHySM2Dwk4qMxl7OW6SN8P7Ak/V0c9MOZAmUk=";
+    hash = "sha256-I71+qR49YGB+CpZZr6xN1ysUUvsKxrjQuC1rKrZVIPY=";
   };
 
   build-system = [ setuptools ];

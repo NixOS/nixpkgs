@@ -10,14 +10,14 @@
 
 stdenv.mkDerivation {
   pname = "rtl88x2bu";
-  version = "0-unstable-2026-12-04";
+  version = "0-unstable-2026-12-31";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "RinCat";
     repo = "RTL88x2BU-Linux-Driver";
-    rev = "dbbd779cd59bcb65c2dd8e88182de810d27be1fd";
-    hash = "sha256-J8dOZbwuoR0SEYr0MY7SZhOoqSwD5pFdfuAdoF91ihs=";
+    rev = "3575fc412fdde42124169e00821f6bc1b1118eab";
+    hash = "sha256-cYhJd5ocZJvXDi7AxJKaXL+OGfe4o7LW1vtw90B7hvM=";
   };
 
   prePatch = ''

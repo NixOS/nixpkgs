@@ -24,13 +24,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pvz-portable-unwrapped";
-  version = "0.3.2";
+  version = "0.3.3";
 
   src = fetchFromGitHub {
     owner = "wszqkzqk";
     repo = "PvZ-Portable";
     tag = finalAttrs.version;
-    hash = "sha256-6GfZvxS1cSn61reISTQUDW7Tj5jqMOpHQbBQKmpSAWc=";
+    hash = "sha256-7HEEPFOPov8pKinDVoGNeKWjV1gwodhAw7JOmi6UB/k=";
   };
 
   nativeBuildInputs = [

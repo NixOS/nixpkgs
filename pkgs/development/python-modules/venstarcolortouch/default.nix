@@ -8,13 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "venstarcolortouch";
-  version = "0.22";
+  version = "0.23";
   pyproject = true;
 
   src = fetchPypi {
     pname = "venstarcolortouch";
     inherit (finalAttrs) version;
-    hash = "sha256-R9BJmZcseYlFLcoDUxfH3M0FO5GVsDtw7smK2dmLlNo=";
+    hash = "sha256-zh8dGMasUq/w4uUgrGeh2dbf/NW8N60McDLkpAk8/Ko=";
   };
 
   build-system = [ setuptools ];

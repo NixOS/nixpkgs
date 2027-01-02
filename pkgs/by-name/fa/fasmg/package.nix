@@ -17,11 +17,11 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "fasmg";
-  version = "l8vn";
+  version = "lexx";
 
   src = fetchzip {
     url = "https://flatassembler.net/fasmg.${finalAttrs.version}.zip";
-    sha256 = "sha256-/Izf7w7yofmPp1J85BgWbMLIGC4SGsCqXzhdecOo7CE=";
+    sha256 = "sha256-0V5PgE4YHznp7S8SzrvrHJhIUaHywsVIfaBZgln/fnY=";
     stripRoot = false;
   };
 

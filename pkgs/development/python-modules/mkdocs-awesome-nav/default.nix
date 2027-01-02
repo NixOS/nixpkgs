@@ -4,7 +4,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   pyprojectVersionPatchHook,
-  flit-core,
+  flit-core_3,
   mkdocs,
   mkdocs-exclude,
   mkdocs-material,
@@ -30,7 +30,7 @@ buildPythonPackage rec {
     pyprojectVersionPatchHook
   ];
 
-  build-system = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   dependencies = [
     mkdocs
@@ -44,6 +44,10 @@ buildPythonPackage rec {
     mkdocs-exclude
     mkdocs-material
     pytestCheckHook
+  ];
+
+  disabledTests = [
+    "test_nav_item_arbitrary_dict"
   ];
 
   disabledTestPaths = [

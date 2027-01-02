@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "rush-parallel";
-  version = "0.11.1";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "shenwei356";
     repo = "rush";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-B17eFbVpTx9aaSadtnLTzHHbQwSf/6glsm5mfYwiuso=";
+    hash = "sha256-ZKz0uIPFF0rpKIWQ734CAnuXFqqAxJpXT3JwkLijP+8=";
   };
 
-  vendorHash = "sha256-+WykyqJQ5S23GHxvUDZbymrews17Ol9t+Wl6Lq2qVUw=";
+  vendorHash = "sha256-3bjSbJmwXvSntx+OUI9ZtMmRwRpVJWxtiRO0nymf9l8=";
 
   ldflags = [
     "-s"

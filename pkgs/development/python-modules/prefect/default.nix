@@ -91,14 +91,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "prefect";
-  version = "3.9.9";
+  version = "3.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "PrefectHQ";
     repo = "prefect";
     tag = finalAttrs.version;
-    hash = "sha256-xEhFVQn3jyRC6vYQTrqOgIdt1KeFNjFgKNINW1NYg20=";
+    hash = "sha256-a1njuTyDo/IvSQdPecgBKS0H4vYLzKDnagoah5Hlk54=";
   };
 
   postPatch = ''

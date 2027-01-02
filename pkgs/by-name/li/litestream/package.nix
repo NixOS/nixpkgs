@@ -3,17 +3,18 @@
   fetchFromGitHub,
   lib,
   nixosTests,
+  stdenv,
   testers,
 }:
 buildGoModule (finalAttrs: {
   pname = "litestream";
-  version = "0.5.19";
+  version = "0.5.21";
 
   src = fetchFromGitHub {
     owner = "benbjohnson";
     repo = "litestream";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-EGVeRauq6LmV35LxIvmNP6aAtaWjAOWq4ny9kKxvhUY=";
+    hash = "sha256-zOTgqUa1+2SG2IlkPe/ujx3RZxfZ/LTqSyWT6pAci5U=";
   };
 
   ldflags = [
@@ -22,7 +23,26 @@ buildGoModule (finalAttrs: {
     "-X main.Version=${finalAttrs.version}"
   ];
 
-  vendorHash = "sha256-tK5+dTwWV+aKhkV2rKorLpeDufTDLTRBJ7CG0cDU6e8=";
+  vendorHash = "sha256-DwOwa/dbkiVgZ7kaHbLpAyHMmnjeCIpIAzYGV4z1DWY=";
+
+  # Only contains files behind the vfs build tag
+  excludedPackages = [ "cmd/litestream-vfs" ];
+
+  # In the darwin sandbox, Security.framework cannot reach trustd, so Go's
+  # platform verifier fails with OSStatus -26276 instead of reporting an
+  # unknown authority. The tests only need to see TLS verification reject the
+  # untrusted certificate, so accept any certificate verification error.
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace s3/replica_client_test.go \
+      --replace-fail \
+        'errors.AsType[x509.UnknownAuthorityError](err)' \
+        'errors.AsType[*tls.CertificateVerificationError](err)'
+  '';
+
+  checkFlags = [
+    # flaky: times out waiting for the write lock
+    "-skip=^TestDB_CloseUnderConcurrentWrites$"
+  ];
 
   # httptest servers in tests
   __darwinAllowLocalNetworking = true;

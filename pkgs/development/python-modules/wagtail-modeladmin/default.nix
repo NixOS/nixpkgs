@@ -20,16 +20,11 @@ buildPythonPackage rec {
     hash = "sha256-yrmG1Qyx2ULkKhKY/ltip3RE1TdzZqtC8nwdU+7wMxM=";
   };
 
-  # Fail with `AssertionError`
-  # AssertionError: <Warning: level=30,... > not found in [<Warning: ...>]
+  # TODO: remove once
+  # https://github.com/wagtail-nest/wagtail-modeladmin/pull/67 has been merged
   postPatch = ''
-    substituteInPlace wagtail_modeladmin/test/tests/test_simple_modeladmin.py \
-      --replace-fail \
-        "def test_model_with_single_tabbed_panel_only(" \
-        "def no_test_model_with_single_tabbed_panel_only(" \
-      --replace-fail \
-        "def test_model_with_two_tabbed_panels_only(" \
-        "def no_test_model_with_two_tabbed_panels_only("
+    substituteInPlace pyproject.toml \
+      --replace-fail 'flit_core >=3.2,<4' 'flit_core'
   '';
 
   build-system = [ flit-core ];
@@ -44,9 +39,6 @@ buildPythonPackage rec {
 
   checkPhase = ''
     runHook preCheck
-
-    # AssertionError: 3 != 1 : Found 3 instances of 'error-message' in response (expected 1)
-    rm wagtail_modeladmin/test/tests/test_simple_modeladmin.py
 
     ${python.interpreter} testmanage.py test
 

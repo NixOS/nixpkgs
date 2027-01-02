@@ -22,7 +22,7 @@ in
     };
     schedule = lib.mkOption {
       type = lib.types.str;
-      default = "12h";
+      default = "*-*-* 00/12:00:00";
       example = "Mon, 00:00:00";
       description = "How often to run goeland, in systemd time format.";
     };

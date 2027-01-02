@@ -385,6 +385,11 @@ in
         # Get the initial config
         expect_config(mutable, esr, '.AboutLink == "https://nixos.org" and .HelpLink == "https://search.nixos.org"')
 
+        # Reapplying tmpfiles rules should not delete files that Mattermost is using
+        mutable.succeed("touch /var/lib/mattermost/data/tmp/in-use")
+        mutable.succeed("systemctl restart systemd-tmpfiles-resetup.service")
+        mutable.succeed("test -e /var/lib/mattermost/data/tmp/in-use")
+
         # Edit the config and make a post
         set_config(
           mutable,

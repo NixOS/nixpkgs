@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "goshs";
-  version = "2.1.9";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "goshs-labs";
     repo = "goshs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-btfpsPPZyqzs+UkBDT5moOflvN+2eBFWWvpPVPYM0i4=";
+    hash = "sha256-ne55PGrSkmPaogcrwxnIOF6tY0Wst8vawwPR6uu8tTM=";
   };
 
-  vendorHash = "sha256-ygqRXxPD5gpaZU9xkQVo5bnLDOOIDw73kY0pCjxkhAM=";
+  vendorHash = "sha256-vQSkof1JqQWlNIyFQ6J9LuosVL60a9PlzihuBJ/lLXM=";
 
   patches = [
     # No upstream fix yet; remove when updating to a release that uses goldmark 1.7.17 or later.

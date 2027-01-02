@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "karton-core";
-  version = "6.1.2";
+  version = "6.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CERT-Polska";
     repo = "karton";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-misk1DzsyOCFi4So+eV2JIieaja2K0F4cSbiIFLTSII=";
+    hash = "sha256-CYTPLr470/gjrhoL1W5FekHagb9oeNFrXEWCq34l4lA=";
   };
 
   build-system = [ setuptools ];

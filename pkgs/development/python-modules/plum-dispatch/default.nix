@@ -16,19 +16,20 @@
   ipython,
   numpy,
   pytestCheckHook,
+  pytest-benchmark,
   sybil,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "plum-dispatch";
-  version = "2.9.0";
+  version = "2.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "beartype";
     repo = "plum";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oQTM2Op/ymNYu0yCOADI9Is2RutwF+AYmhMLAkMe87s=";
+    hash = "sha256-XN8GRObzm1NddpfiRSMfK05FJxN4tkIf/Iz5/S4jw/w=";
   };
 
   build-system = [
@@ -48,6 +49,7 @@ buildPythonPackage (finalAttrs: {
     ipython
     numpy
     pytestCheckHook
+    pytest-benchmark
     sybil
   ];
 

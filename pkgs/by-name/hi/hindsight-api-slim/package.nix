@@ -8,7 +8,9 @@
 let
   pythonPackages = python3Packages.overrideScope (
     final: prev: {
-      # Necessary until fastmcp works with mcp 2.x
+      # This version requires the FastMCP 3 / MCP 1 stack.
+      fastmcp = final.fastmcp_3;
+      fastmcp-slim = final.fastmcp-slim_3;
       mcp = final.mcp_1;
     }
   );
@@ -43,6 +45,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "opentelemetry-exporter-otlp-proto-http"
     "opentelemetry-semantic-conventions"
     "greenlet"
+    "sqlalchemy"
   ];
 
   dependencies =

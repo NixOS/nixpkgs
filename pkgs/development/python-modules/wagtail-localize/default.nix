@@ -87,6 +87,13 @@ buildPythonPackage rec {
     cp -r ${assets}/src/wagtail_localize/static src/wagtail_localize/
   '';
 
+  # TODO: Remove once https://github.com/wagtail/wagtail-localize/pull/985 has
+  # been merged
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'flit_core >=3.11,<4' 'flit_core'
+  '';
+
   checkPhase = ''
     runHook preCheck
 

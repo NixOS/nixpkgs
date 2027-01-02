@@ -18,16 +18,16 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "autobrr";
-  version = "1.94.0";
+  version = "1.95.0";
 
   src = fetchFromGitHub {
     owner = "autobrr";
     repo = "autobrr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OUoMdBavMZMFxb70llDF/7lV0kVeRrT6FgzX21Vpl+w=";
+    hash = "sha256-D0LJZs4xhbgV80AYNyWYLKsG6cuTPFw4A3+hOdLb+tY=";
   };
 
-  vendorHash = "sha256-3jN6i88qocG07Vh3kApmdxpy0lKtMEmdI2zxcHL4L5Q=";
+  vendorHash = "sha256-+f1nKvqoA713vRVcwcO2bMfQiYKlSDVKMCSz4+YgPmY=";
 
   excludedPackages = [
     "cmd/autobrr-desktop"
@@ -80,7 +80,7 @@ buildGoModule (finalAttrs: {
           ;
         inherit pnpm;
         fetcherVersion = 5;
-        hash = "sha256-nWeIqNChWgNOcqQx6kKKxTzivhBQKY8ic9fhfrnScFg=";
+        hash = "sha256-0EEZIO+xMkOJWJgGEiYQ0EBj0Gfv52q5GRkrelg6iu0=";
       };
 
       installPhase = ''

@@ -262,6 +262,7 @@ assertNoAdditions {
   };
 
   atlas-nvim = super.atlas-nvim.overrideAttrs {
+    buildInputs = [ neovim-unwrapped ];
     nvimSkipModules = [
       # Requires Diffview plugin initialization to populate DiffviewGlobal.
       "atlas.pulls.diff.diffview.keymaps"

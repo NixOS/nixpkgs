@@ -12,7 +12,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bark-wallet";
-  version = "0.9.0";
+  version = "0.9.3";
 
   __structuredAttrs = true;
 
@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "ark-bitcoin";
     repo = "bark";
     tag = "bark-${finalAttrs.version}";
-    hash = "sha256-o+FEOcCKVFS4dvHPPOro9i7Vg2g3ZLhJ3BRWXvLL3e0=";
+    hash = "sha256-eXNDMRUCjhAxBF9/fPqOAfY4fFKgg7lRvNTL7Gf5nt4=";
   };
 
-  cargoHash = "sha256-3xvM+piQl0WA3OdlB2qIHrNFCM+YXGE+1LhmJMUQi8U=";
+  cargoHash = "sha256-S6gKpZOiwbuQ6ySWvA99bp1B5OTXl1ETrdVPs7V1vmA=";
 
   cargoBuildFlags = [
     "--package=bark-cli"

@@ -1,18 +1,26 @@
 {
   lib,
   stdenv,
+  resholve,
   fetchurl,
+  bash,
+  coreutils,
+  diffutils,
   directoryListingUpdater,
-  gawk,
+  findutils,
+  git,
+  gnugrep,
+  gnused,
   groff,
   man,
-  pcre2,
   nixosTests,
+  pcre2,
+  xdg-utils,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "man-pages";
-  version = "6.21";
+  version = "6.21.1";
 
   # `man` is first: most people installing `man-pages` want man pages.
   # The binaries could be split to a separate package (as upstream suggests),
@@ -25,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://kernel/linux/docs/man-pages/man-pages-${finalAttrs.version}.tar.xz";
-    hash = "sha256-B0tAdgx8+a1cjCbpJhZDXUM4cKXXjLr2JpruoRuDOqY=";
+    hash = "sha256-VKJS9oWri292vtd0gQvowrLW8JC183HP7Ipz044na8I=";
   };
 
   # See https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man7/man.7,
@@ -35,11 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '.so man7/groff_man.7' '.so ${lib.getMan groff}/share/man/man7/groff_man.7'
   '';
 
-  nativeInstallCheckInputs = [
-    gawk
-    man
-    pcre2
-  ];
+  nativeInstallCheckInputs = [ man ];
 
   dontBuild = true;
   enableParallelInstalling = true;
@@ -63,6 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
     export DISTDATE="$(date --utc --date="@$SOURCE_DATE_EPOCH")"
   '';
 
+  preFixup = lib.concatStringsSep "\n" (
+    map (resholve.phraseSolution "man-pages-resholved") finalAttrs.passthru.solutions
+  );
+
   installCheckPhase = ''
     runHook preInstallCheck
 
@@ -79,6 +87,69 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = directoryListingUpdater {
       url = "https://www.kernel.org/pub/linux/docs/man-pages/";
     };
+    solutions = [
+      {
+        scripts = [
+          "bin/diffman-git"
+          "bin/git-bisect-rebase--callback"
+          "bin/git-bisect-rebase--continue"
+          "bin/git-bisect-rebase--iteration"
+          "bin/git-bisect-rebase"
+          "bin/lman"
+          "bin/mansect"
+          "bin/mansectf"
+          "bin/pdfman"
+          "bin/sortman"
+        ];
+        interpreter = lib.getExe bash;
+        inputs = [
+          "bin"
+          bash
+          coreutils
+          diffutils
+          findutils
+          findutils
+          git
+          gnugrep
+          gnused
+          groff
+          man
+          pcre2
+          xdg-utils
+        ];
+        execer = [
+          "cannot:${lib.getExe git}"
+          "cannot:${lib.getExe' diffutils "diff"}"
+          "cannot:${lib.getExe' pcre2 "pcre2grep"}"
+          "cannot:${lib.getExe' xdg-utils "xdg-open"}"
+          "cannot:bin/git-bisect-rebase--continue"
+          "cannot:bin/git-bisect-rebase--iteration"
+          "cannot:bin/lman"
+          "cannot:bin/mansect"
+          "cannot:bin/sortman"
+        ];
+      }
+
+      {
+        # grepc_c and grepc_mk aren't parsable by resholve/oil.
+        # Fortunately, they don't have any external dependencies.
+        scripts = [ "bin/grepc" ];
+        interpreter = lib.getExe bash;
+        inputs = [
+          bash
+          coreutils
+          findutils
+          gnugrep
+          pcre2
+        ];
+        keep = {
+          "$x" = true;
+        };
+        execer = [
+          "cannot:${lib.getExe' pcre2 "pcre2grep"}"
+        ];
+      }
+    ];
   };
 
   meta = {

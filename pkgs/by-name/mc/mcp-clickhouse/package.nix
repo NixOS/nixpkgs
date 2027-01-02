@@ -6,15 +6,7 @@
   nixosTests,
 }:
 
-let
-  pythonPackages = python3Packages.overrideScope (
-    final: prev: {
-      # Necessary until fastmcp works with mcp 2.x
-      mcp = final.mcp_1;
-    }
-  );
-in
-pythonPackages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mcp-clickhouse";
   version = "0.6.0";
   pyproject = true;
@@ -26,11 +18,11 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     hash = "sha256-IwtH6YWzMpLVKUt+62nwvOt91OklGlmi08VFIgi03X0=";
   };
 
-  build-system = with pythonPackages; [
+  build-system = with python3Packages; [
     hatchling
   ];
 
-  dependencies = with pythonPackages; [
+  dependencies = with python3Packages; [
     cachetools
     clickhouse-connect
     fastmcp
