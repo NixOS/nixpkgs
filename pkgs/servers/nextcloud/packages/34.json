@@ -259,6 +259,16 @@
       "agpl"
     ]
   },
+  "keenext": {
+    "hash": "sha256-LCYN1crCioTJ05RJ32l5gAry18DCtLagcymftCunl90=",
+    "url": "https://github.com/keenext/keenext/releases/download/v0.4.0/keenext.tar.gz",
+    "version": "0.4.0",
+    "description": "**Alpha software.** KeeNext is under active development and has not been independently audited. It is provided as is, without warranty and without liability. Keep your own backups of every database you open with it, and do not make it the only copy of your passwords.\n\nOpen and edit KeePass databases (.kdbx) directly in Nextcloud, compatible with KeePassXC, KeePass and KeePassDX.\n\n- Databases are decrypted only in your browser; the server never sees your master password or the contents.\n- Open `.kdbx` files from the Files app with a click, or from the app with the file picker and a list of recently opened databases.\n- Changes made elsewhere (KeePassXC through the desktop client, another browser) are merged instead of overwritten.\n- KDBX 3.1 and 4.x, Argon2d/Argon2id, AES-KDF, AES, ChaCha20 and Twofish, key files.\n- Groups, search with KeePassXC syntax, entry history, attachments, TOTP, password generator.\n- Share a database with a group or Team; changes several people make at once are merged.\n\n**Network requests.** Nothing about your databases is sent to third parties. Two features you start yourself contact other servers: the breach check in the health report sends the first 5 characters of each password's SHA-1 hash from your browser to api.pwnedpasswords.com, and downloading an entry's favicon makes your Nextcloud server request the icon from that entry's website. Admins can turn both off in the security settings.",
+    "homepage": "https://keenext.github.io/keenext/",
+    "licenses": [
+      "AGPL-3.0-or-later"
+    ]
+  },
   "mail": {
     "hash": "sha256-FrUw46GOq+/4/ovhAi7bkIBOF+/l5SwWwXYX6hb99F0=",
     "url": "https://github.com/nextcloud-releases/mail/releases/download/v5.13.6/mail-v5.13.6.tar.gz",
