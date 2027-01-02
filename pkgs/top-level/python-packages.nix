@@ -4689,6 +4689,8 @@ self: super: with self; {
 
   django-annoying = callPackage ../development/python-modules/django-annoying { };
 
+  django-amenities = callPackage ../development/python-modules/django-amenities { };
+
   django-anymail = callPackage ../development/python-modules/django-anymail { };
 
   django-app-helper = callPackage ../development/python-modules/django-app-helper { };
