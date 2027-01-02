@@ -53,8 +53,9 @@ while [ "$#" -gt 0 ]; do
     esac
 done
 
-if [[ ! -e $mountPoint/etc/NIXOS ]]; then
-    echo "$0: '$mountPoint' is not a NixOS installation" >&2
+# The profile's absolute symlink target only resolves inside the chroot.
+if [[ ! -L $mountPoint/nix/var/nix/profiles/system && ! -e $mountPoint/$system ]]; then
+    echo "$0: no NixOS system found in '$mountPoint', '$system' does not exist (is /nix mounted?)" >&2
     exit 126
 fi
 

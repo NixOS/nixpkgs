@@ -438,8 +438,7 @@ in
         script = ''
           ${lib.getExe' config.nix.package.out "nix-store"} --load-db < ${nixPathRegistrationFile}
 
-          # nixos-rebuild also requires a "system" profile and an /etc/NIXOS tag.
-          touch /etc/NIXOS
+          # nixos-rebuild also requires a "system" profile
           ${lib.getExe' config.nix.package.out "nix-env"} -p /nix/var/nix/profiles/system --set /run/current-system
 
           # Prevents this from running on later boots.
