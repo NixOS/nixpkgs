@@ -1779,8 +1779,8 @@ let
         mktplcRef = {
           name = "foam-vscode";
           publisher = "foam";
-          version = "0.47.1";
-          hash = "sha256-VMxiJ3ZR07kKl7xJu/XGRcYXnLGhQXnuC1WE77av+3Y=";
+          version = "0.51.0";
+          hash = "sha256-RBJWKz9mIGxWtz8eCy3xTd1QIHfsDATg/LcYN5ro4NI=";
         };
         meta = {
           changelog = "https://marketplace.visualstudio.com/items/foam.foam-vscode/changelog";
