@@ -15,11 +15,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "log4cxx";
-  version = "1.7.0";
+  version = "2.0.0";
 
   src = fetchurl {
     url = "mirror://apache/logging/log4cxx/${finalAttrs.version}/apache-log4cxx-${finalAttrs.version}.tar.gz";
-    hash = "sha256-uUP/FwOT5M44GrTEkUOWEnv01E+4vR8OXvhFPzxNNkw=";
+    hash = "sha256-Ur3DzXA5sOPKD+bOaqqxxpO0fVPSqrsuEeg9weCjVeA=";
   };
 
   postPatch = ''
