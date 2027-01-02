@@ -7,14 +7,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ct3";
-  version = "3.4.0.post5";
+  version = "3.5.0a2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CheetahTemplate3";
     repo = "cheetah3";
     tag = finalAttrs.version;
-    hash = "sha256-qWV6ncSe4JbGZD7sLc/kEXY1pUM1II24UgsS/zX872Y=";
+    hash = "sha256-3738GYIf9cEBfuXyQvvWdP5vLUm6JqmRtGo1Tekjno0=";
   };
 
   build-system = [ setuptools ];
