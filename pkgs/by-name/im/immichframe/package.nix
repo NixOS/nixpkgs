@@ -12,13 +12,13 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "immichframe";
-  version = "1.0.40.0";
+  version = "1.0.41.0";
 
   src = fetchFromGitHub {
     owner = "immichFrame";
     repo = "immichFrame";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vPMRAa0ZcxR4jOT0zCTJHB6+PDpFnS6ngpyX5jz5Ce0=";
+    hash = "sha256-i/M/SQ2s8VTFV84Q1TLANpNmolce7M9EG0JzvW0LyE0=";
   };
 
   projectFile = "ImmichFrame.WebApi/ImmichFrame.WebApi.csproj";
