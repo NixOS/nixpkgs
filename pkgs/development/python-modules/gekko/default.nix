@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "gekko";
-  version = "1.3.3";
+  version = "2.0.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-XX3Dgd/tRJssAewUZGA3roexL7LqFG2Cbi7iv4Snyk0=";
+    hash = "sha256-ckbbLRnOxQaWch2c4j7oObE7uXj1Ja5Sd9k2BLhls5s=";
   };
 
   build-system = [ setuptools ];
