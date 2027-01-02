@@ -11,16 +11,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "aks-mcp-server";
-  version = "0.0.20";
+  version = "0.0.24";
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "aks-mcp";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-K0BVDH0HT4kQBGMpVDtLihDCPlpcVpdGEF7f5DY8SvQ=";
+    hash = "sha256-Q7DvOzooryTZlEFQFUI1WJUBIb5ChYXq2AwZFlekewE=";
   };
 
-  vendorHash = "sha256-EdDiLibw3OXtTmAaD6PIi6xiW7+x8TUeAezdjpu8IjY=";
+  vendorHash = "sha256-Ta+h615GtZgwEl43+br8I0SreYfIVVevxasWaIP9xSQ=";
 
   subPackages = [ "cmd/aks-mcp" ];
 
