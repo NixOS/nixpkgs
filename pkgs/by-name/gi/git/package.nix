@@ -509,6 +509,9 @@ stdenv.mkDerivation (finalAttrs: {
     cat > $bin/etc/gitconfig << EOF
     [credential]
       helper = osxkeychain
+    # load a potential system wide git config
+    [include]
+      path = /etc/gitconfig
     EOF
   ''
   + ''
