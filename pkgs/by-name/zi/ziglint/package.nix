@@ -2,30 +2,37 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  zig_0_16,
+  zig_0_17,
   versionCheckHook,
 }:
 
 let
-  zig = zig_0_16;
+  zig = zig_0_17;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ziglint";
-  version = "0.9.0";
+  version = "0.11.1";
 
   src = fetchFromGitHub {
     owner = "baskingspot";
     repo = "ziglint";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-urHoWp+Nn1CBTlnfMGKMm9LAGYpmpUB3tIhB7qF9sdw=";
+    hash = "sha256-u0uTOUTCpZr4YkZ98tMIhEGA9Oc7y2Q1UWpn7euA/QM=";
   };
 
-  postPatch = ''
-    substituteInPlace build.zig \
-      --replace-fail "getVersion(b)" '"${finalAttrs.version}"'
+  zigDeps = zig.fetchDeps {
+    inherit (finalAttrs) pname version src;
+    fetchAll = true;
+    hash = "sha256-etfBzB+qTElS7HicVeTLUFoJ0dWnl8YHcY9F3bzMp/4=";
+  };
+
+  postConfigure = ''
+    ln -s ${finalAttrs.zigDeps} "$ZIG_GLOBAL_CACHE_DIR/p"
   '';
 
-  nativeBuildInputs = [ zig.hook ];
+  zigBuildFlags = [ "-Dversion=${finalAttrs.version}" ];
+
+  nativeBuildInputs = [ zig ];
 
   strictDeps = true;
 
