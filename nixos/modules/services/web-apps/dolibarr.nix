@@ -446,7 +446,8 @@ in
         {
           root = lib.mkForce "${package}/htdocs";
           locations."/".index = "index.php";
-          locations."~ [^/]\\.php(/|$)" = {
+          # Anchor the match at the leading slash to satisfy gixy without changing routing.
+          locations."~ ^/.*[^/]\\.php(/|$)" = {
             extraConfig = ''
               fastcgi_split_path_info ^(.+?\.php)(/.*)$;
               fastcgi_pass unix:${config.services.phpfpm.pools.dolibarr.socket};

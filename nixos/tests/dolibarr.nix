@@ -40,13 +40,13 @@
       from html.parser import HTMLParser
       start_all()
 
-      csrf_token = None
       class TokenParser(HTMLParser):
+        csrf_token = None
         def handle_starttag(self, tag, attrs):
           attrs = dict(attrs) # attrs is an assoc list originally
           if tag == 'input' and attrs.get('name') == 'token':
-              csrf_token = attrs.get('value')
-              print(f'[+] Caught CSRF token: {csrf_token}')
+              self.csrf_token = attrs.get('value')
+              print(f'[+] Caught CSRF token: {self.csrf_token}')
         def handle_endtag(self, tag): pass
         def handle_data(self, data): pass
 
@@ -76,8 +76,16 @@
         # We do not want any redirect now as we have installed the machine.
         machine.succeed('curl -f -X GET http://localhost')
         # Test authentication to the webservice.
+        cookie_jar = '/tmp/dolibarr-cookies.txt'
         parser = TokenParser()
-        parser.feed(machine.succeed('curl -f -X GET http://localhost/index.php?mainmenu=login&username=root'))
-        machine.succeed(f'curl -f -X POST http://localhost/index.php?mainmenu=login&token={csrf_token}&username=root&password=hunter2')
+        login_page = machine.succeed(f'curl -f -c {cookie_jar} -X GET http://localhost/index.php?mainmenu=login&username=root')
+        parser.feed(login_page)
+        assert parser.csrf_token is not None
+        login_response = machine.succeed(
+          f'curl -fL -b {cookie_jar} -c {cookie_jar} '
+          f'--data "token={parser.csrf_token}&actionlogin=login&loginfunction=loginfunction&username=root&password=hunter2" '
+          'http://localhost/index.php?mainmenu=login'
+        )
+        assert '/user/logout.php' in login_response
     '';
 }
