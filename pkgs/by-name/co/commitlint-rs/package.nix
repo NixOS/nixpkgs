@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "commitlint-rs";
-  version = "0.2.4";
+  version = "0.2.6";
 
   src = fetchFromGitHub {
     owner = "KeisukeYamashita";
     repo = "commitlint-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Z9DQfUXYjPWMfCv2jHsXwr3Fg2tEfkD5dU1t8+Kw7eA=";
+    hash = "sha256-YVpxgthxjHgDqL5U7kSL6SZvoGLjiNAYBCcQS3BnULY=";
   };
 
-  cargoHash = "sha256-s8prPnyiYCyaR+jMo1DXpBi9FgD/2ovF3dffZQuMNmo=";
+  cargoHash = "sha256-6EAN9iG6ubDeK7U0ZV7Q5Y/tlf7J1BVXCRmKugiQWoM=";
 
   passthru = {
     tests.version = testers.testVersion { package = commitlint-rs; };
