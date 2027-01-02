@@ -146,6 +146,7 @@ makeScopeWithSplicing' {
         xcode_27
         xcode_27_1
         xcode_27_2
+        xcode_27_3
         xcode
         requireXcode
         ;
