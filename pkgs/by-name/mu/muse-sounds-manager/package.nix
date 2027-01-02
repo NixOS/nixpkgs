@@ -13,17 +13,46 @@
   libice,
   libsm,
   openssl,
+  gnupg,
 }:
 
+let
+  publicKeys = {
+    "55E56E87253268905D61554226EF34113E338109" = fetchurl {
+      url = "https://web.archive.org/web/20261221103849if_/https://muse-cdn.com/muse-sounds-manager-signing-key.asc";
+      hash = "sha256-qevQ619xMJLkwFoJYitErQx3PImhVqUmA+VSWBHgpXQ=";
+    };
+  };
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "muse-sounds-manager";
-  version = "2.3.0.984";
+  version = "2.3.3.1011";
 
-  # Permalink from https://support.musehub.com/en/articles/15070607-changelog
-  src = fetchurl {
+  # Permalinks from https://support.musehub.com/en/articles/15070607-changelog
+  src = fetchurl (srcFinalAttrs: {
     url = "https://muse-cdn.com/muse-sounds-manager/Muse_Sounds_Manager_x64_${finalAttrs.version}.tar.gz";
-    hash = "sha256-oSHNt64RXqogzvwNrfgk/we8qCztnuVcBS8S2iWKUgQ=";
-  };
+    hash = "sha256-6O9FxUtNEpwm6xyEmCtwf2sHlvkcglqHUG9V9WHToYM=";
+
+    nativeBuildInputs = [ gnupg ];
+    downloadToTemp = true;
+
+    derivationArgs = {
+      signature = fetchurl {
+        url = "https://muse-cdn.com/muse-sounds-manager/Muse_Sounds_Manager_x64_${finalAttrs.version}.tar.gz.asc";
+        hash = "sha256-4keTohaVfQwn+S4UYWnyaXlT69qooSJnvGOEcw/1fOU=";
+      };
+    };
+
+    postFetch = ''
+      pushd $(mktemp -d)
+      export GNUPGHOME=./gnupg
+      mkdir -m 700 -p $GNUPGHOME
+      gpg --import ${publicKeys."55E56E87253268905D61554226EF34113E338109"}
+      gpg --batch --verify ${srcFinalAttrs.signature} $downloadedFile
+      popd
+      mv $downloadedFile $out
+    '';
+  });
 
   nativeBuildInputs = [
     autoPatchelfHook
