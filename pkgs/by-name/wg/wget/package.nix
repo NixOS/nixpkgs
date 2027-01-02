@@ -50,6 +50,16 @@ stdenv.mkDerivation (finalAttrs: {
       hash = "sha256-lkHQufl8XFZ1Ig8EoRUw3JuCgDPQod9PKAIsTBWzvm4=";
     })
     (fetchpatch {
+      name = "fix-cve-2026-58469-regression";
+      url = "https://gitlab.com/gnuwget/wget/-/commit/7b1cdecc49bc77bde220fc575c8a00386c3f3bcf.patch";
+      hash = "sha256-Y+1+MRFSVP3h07A/teDbq6FWWEEZ8X6yEBojvSZrE1k=";
+    })
+    (fetchpatch {
+      name = "fix-cve-2026-58469-missing-include";
+      url = "https://gitlab.com/gnuwget/wget/-/commit/82d945ff5dc9942b78b2bf736aac298c24fe00a1.patch";
+      hash = "sha256-p/evCkT/6c6AwJJo4I958F7P/X2HV+w/cZyjcAY6ePY=";
+    })
+    (fetchpatch {
       name = "fix-cve-2026-58472";
       url = "https://gitlab.com/gnuwget/wget/-/commit/dd692d9cea5335b181d877ae917fe6e75587a812.patch";
       hash = "sha256-FAlglKTZili9Y4ivSRLOEaOgektFmq4u6yyH+8WzQao=";
