@@ -103,7 +103,7 @@ stdenv.mkDerivation (
 
     # These tests fail in darwin sandbox.
     checkFlags = optionals (stdenv.hostPlatform.isDarwin && enableQt) [
-      "ARGS=-E '^QT[.](add-data|main-window|dbus-interop)$$'"
+      "ARGS=-E '^QT[.](add-data|filterbar|main-window|dbus-interop)$$'"
     ];
 
     patches = [
