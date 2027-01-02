@@ -29,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyicloud";
-  version = "2026.11.2";
+  version = "2026.12.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "timlaing";
     repo = "pyicloud";
     tag = finalAttrs.version;
-    hash = "sha256-zAyitxluJcpumGPNhpnFoMpkJet+yfq+609WboKMKF4=";
+    hash = "sha256-L6rld+aIKDjJxrtJtpF8GX4pocBkRi7ayemqbyR/tFg=";
   };
 
   postPatch = ''
