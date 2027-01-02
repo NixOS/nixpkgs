@@ -27,4 +27,10 @@ runCommand "make-binary-wrapper-test-cross"
       echo "expected $expectedArch, got $arch"
       exit 1
     fi
+    ${lib.optionalString stdenv.hostPlatform.isStatic ''
+      if $READELF --program-headers "$out" | grep -q INTERP; then
+        echo "expected a statically linked wrapper"
+        exit 1
+      fi
+    ''}
   ''
