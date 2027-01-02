@@ -6,6 +6,7 @@
 
   # build-system
   cython,
+  packaging,
   setuptools,
 
   # nativeBuildInputs
@@ -13,13 +14,16 @@
   writableTmpDirAsHomeHook,
 
   # dependencies
-  numpy,
+  cuda-bindings,
+  cuda-core,
   cuda-pathfinder,
+  numpy,
+  nvmath-python,
 }:
 
 buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
   pname = "cupy";
-  version = "14.2.0";
+  version = "14.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -27,7 +31,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     repo = "cupy";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-EYje+FnIVIsd+rVrCkwXXyLp6jnPTTFpuRRri88XK0k=";
+    hash = "sha256-ZzxP9XeThiiuJLuM7/TluKCig8l2Ofcfib5CqpX3Z6o=";
   };
 
   patches = [
@@ -37,15 +41,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
   ];
 
   postPatch =
-    # Relax cython constraint
-    ''
-      substituteInPlace pyproject.toml \
-        --replace-fail \
-          '"Cython>=3.2,<3.3",' \
-          '"Cython>=3.2",'
-    ''
     # Inject absolute path to nvcc instead of relying on runtime discovery heuristics
-    + ''
+    ''
       substituteInPlace cupy/_environment.py \
         --replace-fail \
           "nvcc_path = os.environ.get('NVCC', None)" \
@@ -55,8 +52,8 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
     + ''
       substituteInPlace cupy/_core/core.pyx \
         --replace-fail \
-          "_cuda_include_dir = find_nvidia_header_directory('cudart')" \
-          "_cuda_include_dir = '${lib.getInclude cudaPackages.cuda_cudart}/include'"
+          "find_nvidia_header_directory('cudart')" \
+          "'${lib.getInclude cudaPackages.cuda_cudart}/include'"
 
       substituteInPlace cupy/cuda/__init__.py \
         --replace-fail \
@@ -124,8 +121,13 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
 
   enableParallelBuilding = true;
 
+  pythonRelaxBuildSystem = [
+    "cython"
+  ];
+
   build-system = [
     cython
+    packaging
     setuptools
   ];
 
@@ -155,8 +157,11 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
   ];
 
   dependencies = [
+    cuda-bindings
+    cuda-core
     cuda-pathfinder
     numpy
+    nvmath-python
   ];
 
   pythonImportsCheck = [
