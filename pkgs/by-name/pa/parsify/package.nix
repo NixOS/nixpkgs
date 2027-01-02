@@ -6,11 +6,11 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "parsify";
-  version = "2.0.1";
+  version = "2.1.0";
 
   src = fetchurl {
     url = "https://github.com/parsify-dev/desktop/releases/download/v${finalAttrs.version}/Parsify-${finalAttrs.version}-linux-x86_64.AppImage";
-    hash = "sha256-ltWqRW+cBvuUJzhya62WsBY5zqIua9xhilxfd9gr24A=";
+    hash = "sha256-EzN8VDP649UL+KPAtSF+CNC1U9ha16hPTNxYna9GMns=";
   };
 
   extraInstallCommands = ''
