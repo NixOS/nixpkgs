@@ -153,11 +153,20 @@ in
         To include additional integrations the name of the derivation
         and a function to filter its dependencies from the Python
         package set must be provided.
+
+        Alternatively, provide an attribute set with the integration's
+        `version` and an optional `dependencies` function. Without a
+        version, the integration is built with the integrations-core
+        release version, which fails the Python metadata check when the
+        two differ.
       '';
 
       example = lib.literalExpression ''
         {
           ntp = pythonPackages: [ pythonPackages.ntplib ];
+          elastic = {
+            version = "9.0.1";
+          };
         }
       '';
     };

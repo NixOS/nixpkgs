@@ -22,6 +22,10 @@
 #     # integrations-core repository) to a function that receives the
 #     # Python package set and returns the required dependencies.g
 #     ntp = (ps: [ ps.ntplib ]);
+#
+#     # Alternatively, an attribute set with the integration's own
+#     # `version` (from its `__about__.py`) and optional `dependencies`.
+#     elastic = { version = "9.0.1"; };
 #   };
 #
 # in ddAgentWithNtp = datadog-agent.overrideAttrs(_ : {
@@ -141,12 +145,17 @@ let
   # All integrations (default + extra):
   integrations = defaultIntegrations // extraIntegrations;
   builtIntegrations = mapAttrs (
-    pname: fdeps:
+    pname: integration:
+    let
+      spec = if lib.isFunction integration then { dependencies = integration; } else integration;
+    in
     buildIntegration {
       pname = "datadog-${pname}";
-      version = defaultIntegrationVersions.${pname} or version;
+      version = spec.version or defaultIntegrationVersions.${pname} or version;
       sourceRoot = pname;
-      propagatedBuildInputs = (fdeps python3Packages) ++ [ datadog_checks_base ];
+      propagatedBuildInputs = (spec.dependencies or (_: [ ])) python3Packages ++ [
+        datadog_checks_base
+      ];
     }
   ) integrations;
 
