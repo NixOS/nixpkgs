@@ -18,24 +18,24 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bichon";
-  version = "2.4.6";
+  version = "2.5.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "rustmailer";
     repo = "bichon";
     tag = finalAttrs.version;
-    hash = "sha256-2PftskqFAKFktaVjsIf1/2otU9fABEZ4bKdw0DKJtVw=";
+    hash = "sha256-Y2L0OzUuvxqrfImGKaNtv3fSevwzKyrL/9egdnxVg1c=";
   };
 
-  cargoHash = "sha256-vdz6NcRXT9LdT80FrH8ZxkVPc4sx3qWmzNJzd6+QyKM=";
+  cargoHash = "sha256-OXhBiY+C+XhjJZRjsv6Nq3mXl5QwMAIGsq7Plfbj3s4=";
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     sourceRoot = "${finalAttrs.src.name}/web";
     fetcherVersion = 4;
-    hash = "sha256-gXl9w2jmK1eYgV8MjTCEKLbO4bGwJUBYzFSkfMMM99I=";
+    hash = "sha256-Ra259vFW79PiHCRwx+mdhLUSS3Np3rE7cq1Pzc3w0XE=";
   };
   pnpmRoot = "web";
 
@@ -53,6 +53,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   env.GIT_HASH = finalAttrs.src.rev;
+
+  # Remove jemalloc override from nixpkgs, since tikv-jemalloc-sys fails to build with it
+  postConfigure = ''
+    unset JEMALLOC_OVERRIDE
+  '';
 
   preBuild = ''
     # Build web frontend before rust build
