@@ -126,11 +126,11 @@ in
       description = "Tailscale Serve Configuration";
 
       after = [
-        "tailscaled.service"
+        "tailscale-online.target"
         "tailscaled-autoconnect.service"
         "tailscaled-set.service"
       ];
-      wants = [ "tailscaled.service" ];
+      requires = [ "tailscale-online.target" ];
       wantedBy = [ "multi-user.target" ];
 
       restartTriggers = [ configFile ];
