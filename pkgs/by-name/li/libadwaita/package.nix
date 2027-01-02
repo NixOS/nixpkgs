@@ -38,6 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-sb9WI5Jp0QGmORrUVTyRDv+cxhcLgDkWQFR372CmbIQ=";
   };
 
+  # Remove prebuilt style included in source tarball since 1.10.0
+  postPatch = ''
+    rm src/stylesheet/gtk.css
+  '';
+
   depsBuildBuild = [
     pkg-config
   ];
