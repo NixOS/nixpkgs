@@ -1165,7 +1165,7 @@ in
 
   tmux-sm = mkTmuxPlugin {
     pluginName = "tmux-sm";
-    version = "0-unstable-2026-06-06";
+    version = "1.2.2";
     src = fetchFromGitHub {
       owner = "vimlinuz";
       repo = "tmux-sm";
