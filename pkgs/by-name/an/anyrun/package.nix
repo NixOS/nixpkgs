@@ -18,16 +18,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "anyrun";
-  version = "26.10.0";
+  version = "26.12.0";
 
   src = fetchFromGitHub {
     owner = "anyrun-org";
     repo = "anyrun";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-D1keVdbuuX6qM/tH8XRDPGv610oEvPKo9OhaHFluCFQ=";
+    hash = "sha256-Pt/TFj0eJDoFpc8FxAHs9dLl2OeAgr5cCpxJMqR0ro4=";
   };
 
-  cargoHash = "sha256-O37p+CCba7b29QDdXvkUQD2Nt3dsv+sv3waZMHpPMYY=";
+  cargoHash = "sha256-VA+MM2UtmFHvZRxOG04kVBgU/GD/VHbpMs7DLsGBxe8=";
 
   enableParallelBuilding = true;
   doCheck = true;
