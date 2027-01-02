@@ -38,13 +38,13 @@ assert enableTools -> enableAudio && enableEmulation && enableLibplayer;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libvgm";
-  version = "0-unstable-2026-11-28";
+  version = "0-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "ValleyBell";
     repo = "libvgm";
-    rev = "b27cbcd54955513c4a4d88b5f5ebd9e853acca0d";
-    hash = "sha256-f6zjXY01CzZYYbyHTqObwDpVKtMxlY+G+F+BN4z1BDA=";
+    rev = "faa326bbf6818a435eddf328ca1f9e5cc34d1a42";
+    hash = "sha256-x+Sq/8ovVhNirPhR0jSu9fQMRzp1ksPXCglplLSIOEA=";
   };
 
   outputs = [
