@@ -6,9 +6,9 @@
 fetchurl (finalAttrs: {
   name = "${finalAttrs.pname}-${finalAttrs.version}.jar";
   pname = "bsh";
-  version = "2.1.1";
+  version = "3.0.0";
   url = "https://github.com/beanshell/beanshell/releases/download/${finalAttrs.version}/bsh-${finalAttrs.version}.jar";
-  hash = "sha256-cRksu+Seeiac/LoF3Fy5WcM7myba/NYmbKMoi0YfhqM=";
+  hash = "sha256-9vlJW/yM6SF9fnxDy2ae3E0W6YN8mh4NmZfWqodg8gI=";
   meta = {
     license = lib.licenses.asl20;
   };
