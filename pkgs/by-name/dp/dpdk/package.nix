@@ -10,6 +10,7 @@
   libbsd,
   numactl,
   libbpf,
+  xdp-tools,
   zlib,
   elfutils,
   intel-ipsec-mb,
@@ -57,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     jansson
     libbpf
+    xdp-tools
     elfutils
     libpcap
     numactl
