@@ -23915,6 +23915,12 @@
     githubId = 185956030;
     name = "phluxjr";
   };
+  phntxx = {
+    email = "hello@phntxx.com";
+    github = "phntxx";
+    githubId = 8216940;
+    name = "phntxx";
+  };
   pho = {
     email = "phofin@gmail.com";
     github = "pho";
