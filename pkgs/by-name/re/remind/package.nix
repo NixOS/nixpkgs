@@ -16,11 +16,11 @@
 
 tcl.mkTclDerivation (finalAttrs: {
   pname = "remind";
-  version = "06.03.09";
+  version = "06.03.10";
 
   src = fetchzip {
     url = "https://dianne.skoll.ca/projects/remind/download/remind-${finalAttrs.version}.tar.gz";
-    hash = "sha256-p/WyFjY1iv6aC3Az5CINBes/F7dwYRfVINqsWF2ktyE=";
+    hash = "sha256-8z0PTkpysN/N6pqu88kyT0V7++0kagm2ZmIhTUnDHz0=";
   };
 
   buildInputs = [
