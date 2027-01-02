@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://crates.io/crates/asahi-btsync";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ lukaslihotzki ];
+    teams = [ lib.teams.asahi ];
     mainProgram = "asahi-btsync";
     platforms = lib.platforms.linux;
   };

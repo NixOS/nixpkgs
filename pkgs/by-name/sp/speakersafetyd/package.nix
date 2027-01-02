@@ -61,6 +61,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       flokli
       yuka
     ];
+    teams = [ lib.teams.asahi ];
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.linux;
   };

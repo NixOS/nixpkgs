@@ -78,6 +78,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       flokli
       sempiternal-aurora
     ];
+    teams = [ lib.teams.asahi ];
     platforms = [ "aarch64-linux" ];
   };
 })

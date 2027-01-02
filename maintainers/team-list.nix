@@ -65,6 +65,17 @@ with lib.maintainers;
     ];
   };
 
+  asahi = {
+    scope = "Maintain packages related to running NixOS on Apple Silicon";
+    shortName = "Asahi";
+    members = [
+      dramforever
+      flokli
+      sempiternal-aurora
+      yuka
+    ];
+  };
+
   bazel = {
     members = [
       cbley

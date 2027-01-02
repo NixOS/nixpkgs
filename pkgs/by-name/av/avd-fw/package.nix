@@ -47,5 +47,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       sempiternal-aurora
       yuka
     ];
+    teams = [ lib.teams.asahi ];
   };
 })

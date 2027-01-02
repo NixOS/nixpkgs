@@ -40,4 +40,6 @@ in
     environment.etc."tiny-dfr/config.toml".source = cfgFile;
     systemd.services.tiny-dfr.restartTriggers = [ cfgFile ];
   };
+
+  meta.teams = [ lib.teams.asahi ];
 }
