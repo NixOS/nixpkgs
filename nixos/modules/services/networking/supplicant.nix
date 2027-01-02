@@ -43,6 +43,14 @@ let
         )
         ++ optional (suppl.bridge != "") (subsystemDevice suppl.bridge);
 
+      # Before a rebuild, a named interface may have belonged to WLAN or LAN.
+      catchAll = optionals (iface != "WLAN" && iface != "LAN" && iface != "DBUS") (
+        concatMap (i: [
+          "supplicant-wlan@${utils.escapeSystemdPath i}.service"
+          "supplicant-lan@${utils.escapeSystemdPath i}.service"
+        ]) (splitString " " iface)
+      );
+
       ifaceArg = concatStringsSep " -N " (map (i: "-i${i}") (splitString " " iface));
       driverArg = optionalString (suppl.driver != null) "-D${suppl.driver}";
       bridgeArg = optionalString (suppl.bridge != "") "-b${suppl.bridge}";
@@ -63,10 +71,12 @@ let
     in
     {
       description = "Supplicant ${iface}${optionalString (iface == "WLAN" || iface == "LAN") " %I"}";
-      wantedBy = [ "multi-user.target" ] ++ deps;
+      # WLAN and LAN instances are started by the udev rules below.
+      wantedBy = optionals (iface != "WLAN" && iface != "LAN") ([ "multi-user.target" ] ++ deps);
       wants = [ "network.target" ];
       bindsTo = deps;
-      after = deps;
+      conflicts = catchAll;
+      after = deps ++ catchAll;
       before = [ "network.target" ];
 
       path = [ pkgs.coreutils ];
@@ -271,7 +281,8 @@ in
             ACTION=="add", SUBSYSTEM=="net", ENV{DEVTYPE}=="wlan", TAG!="SUPPLICANT_ASSIGNED", TAG+="systemd", PROGRAM="/run/current-system/systemd/bin/systemd-escape -p %E{INTERFACE}", ENV{SYSTEMD_WANTS}+="supplicant-wlan@$result.service"
           ''}
           ${optionalString (hasAttr "LAN" cfg) ''
-            ACTION=="add", SUBSYSTEM=="net", ENV{DEVTYPE}=="lan", TAG!="SUPPLICANT_ASSIGNED", TAG+="systemd", PROGRAM="/run/current-system/systemd/bin/systemd-escape -p %E{INTERFACE}", ENV{SYSTEMD_WANTS}+="supplicant-lan@$result.service"
+            # Wired interfaces have no DEVTYPE; the device link excludes virtual ones.
+            ACTION=="add", SUBSYSTEM=="net", ATTR{type}=="1", ENV{DEVTYPE}=="", TEST=="device", TAG!="SUPPLICANT_ASSIGNED", TAG+="systemd", PROGRAM="/run/current-system/systemd/bin/systemd-escape -p %E{INTERFACE}", ENV{SYSTEMD_WANTS}+="supplicant-lan@$result.service"
           ''}
         '';
       })
