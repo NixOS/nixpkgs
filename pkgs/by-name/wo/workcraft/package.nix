@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "workcraft";
-  version = "3.5.5";
+  version = "3.5.6";
 
   src = fetchurl {
     url = "https://github.com/workcraft/workcraft/releases/download/v${finalAttrs.version}/workcraft-v${finalAttrs.version}-linux.tar.gz";
-    hash = "sha256-zpuwNwVu9iH7JSHsSyGt3gl6swOHa2b9uDC8Ck2Mtno=";
+    hash = "sha256-dZWF4V3/M168mzRnMaqOt6WAXttPhbibXC4sMi50WqU=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
