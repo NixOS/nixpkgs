@@ -29,14 +29,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "notebook";
-  version = "7.6.3";
+  version = "7.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jupyter";
     repo = "notebook";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-77OGrJWMpeM4M+rsJMmBcBDDIO1Xsk+/PHflfMQnkWM=";
+    hash = "sha256-mu/bU5hVRjVZfiuvsNiMOVr4ZICvrujOED1RBT5GzbE=";
   };
 
   postPatch = ''
@@ -55,7 +55,7 @@ buildPythonPackage (finalAttrs: {
   missingHashes = ./missing-hashes.json;
   offlineCache = yarn-berry_3.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-6Ujcy5g7f+tqe8skHG9RznvsA7+kXocVQccMgQB60Xg=";
+    hash = "sha256-BHcYC8NO8X02icGka+5taBAvKQmHM3GL4CivheduUkU=";
   };
 
   build-system = [
@@ -66,6 +66,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
+    jupyter-builder
     jupyter-server
     jupyterlab
     jupyterlab-server

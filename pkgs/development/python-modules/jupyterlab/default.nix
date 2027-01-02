@@ -14,7 +14,7 @@
 
   # dependencies
   async-lru,
-  httpx,
+  httpx2,
   ipykernel,
   jinja2,
   jupyter-core,
@@ -23,7 +23,6 @@
   jupyterlab-server,
   notebook-shim,
   packaging,
-  tomli,
   tornado,
   traitlets,
 
@@ -38,14 +37,14 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "jupyterlab";
-  version = "4.6.4";
+  version = "4.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jupyterlab";
     repo = "jupyterlab";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UEyqx8xibK2Ll1zqWJBoilAvvjypF6zuSR2ywXXseqE=";
+    hash = "sha256-uS8BeTn8qhp9dPKBnaT4iA1BPF56eKyIbAYzpEHIK6I=";
   };
 
   nativeBuildInputs = [
@@ -67,7 +66,7 @@ buildPythonPackage (finalAttrs: {
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
     sourceRoot = "${finalAttrs.src.name}/jupyterlab/staging";
-    hash = "sha256-aGQkcZmNYS1plaZReN9oLMVwbDO6/zyQX/NUSGFzg+4=";
+    hash = "sha256-MCCgKIesAG6H00yN7syb3ubvBIIz2b94aLnTQ5ksboA=";
   };
 
   preBuild = ''
@@ -76,7 +75,7 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     async-lru
-    httpx
+    httpx2
     ipykernel
     jinja2
     jupyter-builder
@@ -86,7 +85,6 @@ buildPythonPackage (finalAttrs: {
     jupyterlab-server
     notebook-shim
     packaging
-    tomli
     tornado
     traitlets
   ];
