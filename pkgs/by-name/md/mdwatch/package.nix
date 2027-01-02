@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mdwatch";
-  version = "0.2.9";
+  version = "0.2.10";
 
   src = fetchFromGitHub {
     owner = "vimlinuz";
     repo = "mdwatch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-khChL3VNFzbcl7Lw6PJnMESYAL2JWO6AAvq7t5SVDlg=";
+    hash = "sha256-8JsOy1grGuKfxsvr4+SIl8XZiGiGji1vseeJibn2NhU=";
   };
 
-  cargoHash = "sha256-OBknkfnzewil/jKZJEZKAar+QD8h3whw1E4ncAtR99U=";
+  cargoHash = "sha256-Rgha1Gxgnv4AryaFhU+EQ9AtkBUXFRlMcWU9M1hTYbs=";
 
   nativeBuildInputs = [ pkg-config ];
 
