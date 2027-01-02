@@ -69,13 +69,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "uclibc-ng";
-  version = "1.0.59";
+  version = "1.0.61";
 
   src = fetchFromGitHub {
     owner = "wbx-github";
     repo = "uclibc-ng";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-x5uQlzxkO+sRBYQCYX016iGT0VgjYu0U1vHlnS3it50=";
+    hash = "sha256-eZm+q7aHah0gZ8rGEsQDZcSSHYGmCkXkQSfmcxqpZRk=";
   };
 
   configurePhase = ''
