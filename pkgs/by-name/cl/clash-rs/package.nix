@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   version = "0.12.0";
 
   src = fetchFromGitHub {
-    owner = "Watfaq-legacy";
+    owner = "Watfaq";
     repo = "clash-rs";
     tag = "v${finalAttrs.version}";
     hash = "sha256-FH0Y8KzAEYX4pJs19ycxGfMS6pY/Ln0NbsxAvBxBCz0=";
@@ -88,7 +88,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Custom protocol, rule based network proxy software";
-    homepage = "https://github.com/Watfaq-legacy/clash-rs";
+    homepage = "https://github.com/Watfaq/clash-rs";
     mainProgram = "clash";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ aaronjheng ];

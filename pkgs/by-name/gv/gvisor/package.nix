@@ -14,12 +14,12 @@ buildGoModule {
   pname = "gvisor";
   version = "20261207.4";
 
-  # gvisor provides a synthetic go branch (https://github.com/google/gvisor/tree/go)
+  # gvisor provides a synthetic go branch (https://github.com/gvisor/gvisor/tree/go)
   # that can be used to build gvisor without bazel.
   # For updates, you should stick to the commits labeled "Merge release-** (automated)"
 
   src = fetchFromGitHub {
-    owner = "google";
+    owner = "gvisor";
     repo = "gvisor";
     rev = "dc9e2b7582b3cbebd6a7752c0adafb2d9cf0628d";
     hash = "sha256-xOvAGagncBAEXZxTuHin8Dh8pknT8Q54DHKy6E45daY=";
@@ -112,7 +112,7 @@ buildGoModule {
 
   meta = {
     description = "Application Kernel for Containers";
-    homepage = "https://github.com/google/gvisor";
+    homepage = "https://github.com/gvisor/gvisor";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ gpl ];
     platforms = [
