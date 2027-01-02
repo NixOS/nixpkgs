@@ -53,7 +53,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd composer \
-      --bash <($out/bin/composer completion bash)
+      --bash <($out/bin/composer completion bash | sed 's/composer\.phar/composer/g')
   '';
 
   meta = {
