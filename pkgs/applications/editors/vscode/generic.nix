@@ -403,7 +403,7 @@ stdenv.mkDerivation (
           ${
             # we cannot use runtimeDependencies otherwise libdbusmenu do not work on kde
             lib.optionalString stdenv.hostPlatform.isLinux
-              "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libdbusmenu ]}"
+              "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libdbusmenu (lib.getLib openssl) ]}"
           }
         --prefix PATH : ${
           lib.makeBinPath (
