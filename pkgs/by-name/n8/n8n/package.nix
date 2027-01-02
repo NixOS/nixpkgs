@@ -41,20 +41,20 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "n8n";
-  version = "2.50.20";
+  version = "3.6.8";
 
   src = fetchFromGitHub {
     owner = "n8n-io";
     repo = "n8n";
     tag = "n8n@${finalAttrs.version}";
-    hash = "sha256-6bxXZcvg17hi4WWIlIm0iI/rvHz0kkxx4SfuXKcVn8A=";
+    hash = "sha256-ksucgYrQRtiIPptofiHrQcxIdV97lhgePlxo0S+8r20=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 5;
-    hash = "sha256-gGRgGwYWcrKzbmXaXxbnr0O6U4+hSBDfstDqOHa5EgQ=";
+    hash = "sha256-0flYncbBhhSotn/EBM28Ys0TAIbAImN1rGYfTsyR5Xw=";
   };
 
   nativeBuildInputs = [
