@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "uv-build";
-  version = "0.13.9";
+  version = "0.14.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "astral-sh";
     repo = "uv";
     tag = finalAttrs.version;
-    hash = "sha256-D+NUKgwVCfsc8t4egZ7Tq8pjqHm0vYlJbqnH7D1I0ZU=";
+    hash = "sha256-P+BcCF7pDaXNIawZPcE2986TWFlI323bC2CHRq8uiaY=";
   };
 
   # Add the missing FIEMAP ioctl constants for loongarch64
@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-nmUByTBYI4dzj+ohszZ3x8jOb5yacMInAPnP5Fn2zOA=";
+    hash = "sha256-Ry4hIAvsCINTrHu0llbGjCGAH3cjcjdgZdsACH9bszw=";
   };
 
   buildAndTestSubdir = "crates/uv-build";
