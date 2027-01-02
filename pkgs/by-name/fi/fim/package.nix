@@ -4,7 +4,6 @@
   autoconf,
   automake,
   pkg-config,
-  replaceVars,
   lib,
   perl,
   flex,
@@ -32,25 +31,20 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fim";
-  version = "0.7";
+  version = "0.8.1";
 
   src = fetchurl {
-    url = "mirror://savannah/fbi-improved/fim-${finalAttrs.version}-trunk.tar.gz";
-    sha256 = "sha256-/p7bjeZM46DJOQ9sgtebhkNpBPj2RJYY3dMXhzHnNmg=";
+    url = "mirror://savannah/fbi-improved/fim-${finalAttrs.version}.tar.gz";
+    sha256 = "sha256-QwYGaUzCcQZbdWlff3YVrokZBS8U3+shpqI/IlKBDM4=";
   };
-
-  patches = [
-    # build tools with a build compiler
-    (replaceVars ./native-tools.patch {
-      cc_for_build = lib.getExe buildPackages.stdenv.cc;
-      # patch context
-      FIM_WANT_CUSTOM_HARDCODED_CONSOLEFONT_TRUE = null;
-      HAVE_RUNNABLE_TESTS_TRUE = null;
-    })
-  ];
 
   postPatch = ''
     patchShebangs --build doc/vim2html.pl
+
+    # build tools with a build compiler
+    substituteInPlace doc/Makefile.in src/Makefile.in \
+      --replace-fail '$(CC) $(CFLAGS) $(CPPFLAGS) $(LDFLAGS) -o $@ $<' \
+        '${lib.getExe buildPackages.stdenv.cc} -o $@ $<'
   '';
 
   nativeBuildInputs = [
