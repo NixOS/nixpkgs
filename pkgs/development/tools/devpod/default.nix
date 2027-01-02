@@ -47,6 +47,8 @@ let
     pname = "devpod";
     inherit version src meta;
 
+    __structuredAttrs = true;
+
     vendorHash = null;
 
     env.CGO_ENABLED = 0;
@@ -76,6 +78,8 @@ let
   devpod-desktop = rustPlatform.buildRustPackage {
     pname = "devpod-desktop";
     inherit version src;
+
+    __structuredAttrs = true;
 
     sourceRoot = "${src.name}/desktop";
 
