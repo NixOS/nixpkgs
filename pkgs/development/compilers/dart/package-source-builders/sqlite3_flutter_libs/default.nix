@@ -11,7 +11,7 @@ stdenv.mkDerivation {
   inherit (src) passthru;
 
   postPatch = lib.optionalString (lib.versionOlder version "0.6.0") ''
-    cp ${./CMakeLists.txt} linux/CMakeLists.txt
+    cp ${./CMakeLists.txt} ${lib.escapeShellArg (lib.removePrefix "./" "${src.packageRoot}/linux/CMakeLists.txt")}
   '';
 
   installPhase = ''

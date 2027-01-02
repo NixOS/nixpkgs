@@ -1,4 +1,5 @@
 {
+  lib,
   stdenv,
   xdg-user-dirs,
 }:
@@ -11,7 +12,7 @@ stdenv.mkDerivation {
   inherit (src) passthru;
 
   postPatch = ''
-    substituteInPlace ./lib/xdg_directories.dart \
+    substituteInPlace ${lib.escapeShellArg src.packageRoot}/lib/xdg_directories.dart \
       --replace-fail "'xdg-user-dir'," "'${xdg-user-dirs}/bin/xdg-user-dir',"
   '';
 
