@@ -17,20 +17,20 @@
   git,
   libusb-compat-0_1,
   cereal,
-  minizip,
+  minizip-ng-compat,
   versionCheckHook,
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "domoticz";
-  version = "2026.4";
+  version = "2027.1";
 
   src = fetchFromGitHub {
     owner = "domoticz";
     repo = "domoticz";
     tag = finalAttrs.version;
-    hash = "sha256-zuZI/2VD5nDg2nK8ivqMHXEDLQTcSONCVOI+KCN19B4=";
+    hash = "sha256-zkfrp4eyxdpm5BSzll29oWof6e5qT5YxaPrkxD2/kNo=";
     fetchSubmodules = true;
   };
 
@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
     git
     libusb-compat-0_1
     cereal
-    minizip
+    minizip-ng-compat
   ];
 
   nativeBuildInputs = [
