@@ -21,6 +21,11 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ hatchling ];
 
+  disabledTestPaths = [
+    # python added an extra space in repr of Interpolation.expression
+    "tests/test_compat.py::TestTString::test_debug_specifier"
+  ];
+
   nativeCheckInputs = [
     pytestCheckHook
     pytest-cov-stub
