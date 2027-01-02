@@ -6,25 +6,35 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "sftpgo-plugin-auth";
-  version = "1.0.19";
+  version = "1.0.20";
 
   src = fetchFromGitHub {
     owner = "sftpgo";
     repo = "sftpgo-plugin-auth";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hOtUBXVo58uOC7vSBU/xP+H63mz4wWAi3+TBnB2JPjA=";
+    hash = "sha256-NWlm1u13ItpAsqRep8S3sqB/b3iFcAC9N0SqdoFKIOE=";
   };
 
-  vendorHash = "sha256-HctQYOgP9h71f9Dcz8nXr+D5Idx9UjeSs3LEBw5zEnA=";
+  vendorHash = "sha256-bQ9SqAkHNN+3TrAj604PiUDqt2dgoOKLdOd2c1AiFfI=";
 
-  env.CGO_ENABLED = "0";
+  ldflags = [ "-s" ];
 
-  ldflags = [
-    "-s"
-    "-X github.com/sftpgo/sftpgo-plugin-auth/cmd.commitHash=${finalAttrs.src.rev}"
-  ];
-
-  subPackages = [ "." ];
+  checkFlags =
+    let
+      # Requires a running glauth server
+      skippedTests = [
+        "TestAuthFromCache"
+        "TestConnectFailover"
+        "TestLDAPAuthenticator"
+        "TestLDAPMonitor"
+        "TestLDAPS"
+        "TestMultiAuthenticators"
+        "TestMultiAuthenticatorsCache"
+        "TestPreserveUserChanges"
+        "TestStartTLS"
+      ];
+    in
+    [ "-skip=^${lib.join "$|^" skippedTests}$" ];
 
   passthru.updateScript = nix-update-script { };
 
@@ -35,6 +45,5 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ connor-grady ];
     mainProgram = "sftpgo-plugin-auth";
-    platforms = lib.platforms.unix;
   };
 })
