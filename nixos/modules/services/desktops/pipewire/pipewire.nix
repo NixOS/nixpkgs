@@ -53,8 +53,6 @@ let
     ln -s "${cfg.package.jack}/lib" "$out/lib/pipewire"
   '';
 
-  configPackages = cfg.configPackages;
-
   extraConfigPkg = pkgs.linkFarm "pipewire-extra-config" (
     concatMapAttrs
       (
@@ -75,12 +73,14 @@ let
       }
   );
 
+  configPackages =
+    cfg.configPackages
+    ++ [ extraConfigPkg ]
+    ++ optionals cfg.wireplumber.enable cfg.wireplumber.configPackages;
+
   configs = pkgs.buildEnv {
     name = "pipewire-configs";
-    paths =
-      configPackages
-      ++ [ extraConfigPkg ]
-      ++ optionals cfg.wireplumber.enable cfg.wireplumber.configPackages;
+    paths = configPackages;
     pathsToLink = [ "/share/pipewire" ];
   };
 
