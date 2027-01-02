@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,6 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     hash = "sha256-Bp5ssRSvd0RNpXHlAAvgYT111cJSeb21Kxm5KiRk3S4=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of bin/mo
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;

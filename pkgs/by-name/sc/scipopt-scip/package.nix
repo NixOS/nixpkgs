@@ -29,7 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-dR2H18xLbLko3AQMiEwAL5mzLYcUD9U9g3AjWDT5Kz8=";
   };
 
-  nativeBuildInputs = [ cmake ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    cmake
+    gfortran
+  ];
 
   buildInputs = [
     scipopt-soplex
@@ -40,7 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     onetbb
     boost
-    gfortran
     criterion
   ]
   ++ lib.optional enableZimpl scipopt-zimpl;
