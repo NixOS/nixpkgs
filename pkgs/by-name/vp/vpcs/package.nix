@@ -7,7 +7,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vpcs";
-  version = "0.8.5";
+  version = "0.8.6";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "GNS3";
     repo = "vpcs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8urJy4eKHF3CSQtZ4bksNHnRx9KNVb1OYYjDNMTf0ZI=";
+    hash = "sha256-gjMmpvr1BdIVudVtX62tVK9aML/5cH6iOTWrCtyvoO0=";
   };
 
   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc $(CCOPT)" ];
