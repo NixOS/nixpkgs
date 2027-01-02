@@ -15,7 +15,7 @@
   xmlto,
   # runtime deps
   resholve,
-  bash,
+  bashNonInteractive,
   coreutils,
   dbus,
   file,
@@ -93,7 +93,9 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # explicitly provide a runtime shell so patchShebangs is consistent across build platforms
-  buildInputs = [ bash ];
+  buildInputs = [ bashNonInteractive ];
+
+  strictDeps = true;
 
   preFixup = lib.concatStringsSep "\n" (
     map (resholve.phraseSolution "xdg-utils-resholved") finalAttrs.passthru.solutions
@@ -137,7 +139,7 @@ stdenv.mkDerivation (finalAttrs: {
     solutions = [
       {
         scripts = [ "bin/xdg-desktop-icon" ];
-        interpreter = "${bash}/bin/bash";
+        interpreter = "${lib.getExe bashNonInteractive}";
         inputs = commonDeps ++ [ xdg-user-dirs ];
         execer = [
           "cannot:${xdg-user-dirs}/bin/xdg-user-dir"
@@ -153,7 +155,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       {
         scripts = [ "bin/xdg-desktop-menu" ];
-        interpreter = "${bash}/bin/bash";
+        interpreter = "${lib.getExe bashNonInteractive}";
         inputs = commonDeps ++ [ gawk ];
         fake.external = commonFakes;
         keep."$KDE_SESSION_VERSION" = true;
@@ -162,7 +164,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       {
         scripts = [ "bin/xdg-email" ];
-        interpreter = "${bash}/bin/bash";
+        interpreter = "${lib.getExe bashNonInteractive}";
         inputs = commonDeps ++ [
           gawk
           glib.bin
@@ -194,7 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       {
         scripts = [ "bin/xdg-icon-resource" ];
-        interpreter = "${bash}/bin/bash";
+        interpreter = "${lib.getExe bashNonInteractive}";
         inputs = commonDeps;
         fake.external = commonFakes;
         keep."$KDE_SESSION_VERSION" = true;
@@ -203,7 +205,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       {
         scripts = [ "bin/xdg-mime" ];
-        interpreter = "${bash}/bin/bash";
+        interpreter = "${lib.getExe bashNonInteractive}";
         inputs = commonDeps ++ [
           file
           gawk
@@ -242,7 +244,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       {
         scripts = [ "bin/xdg-open" ];
-        interpreter = "${bash}/bin/bash";
+        interpreter = "${lib.getExe bashNonInteractive}";
         inputs = commonDeps ++ [
           hostname
           glib.bin
@@ -282,7 +284,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       {
         scripts = [ "bin/xdg-screensaver" ];
-        interpreter = "${bash}/bin/bash";
+        interpreter = "${lib.getExe bashNonInteractive}";
         inputs = commonDeps ++ [
           hostname
           perl
@@ -322,7 +324,7 @@ stdenv.mkDerivation (finalAttrs: {
 
       {
         scripts = [ "bin/xdg-settings" ];
-        interpreter = "${bash}/bin/bash";
+        interpreter = "${lib.getExe bashNonInteractive}";
         inputs = commonDeps ++ [
           jq
           "${placeholder "out"}/bin"
@@ -352,9 +354,9 @@ stdenv.mkDerivation (finalAttrs: {
 
       {
         scripts = [ "bin/xdg-terminal" ];
-        interpreter = "${bash}/bin/bash";
+        interpreter = "${lib.getExe bashNonInteractive}";
         inputs = commonDeps ++ [
-          bash
+          bashNonInteractive
           glib.bin
           which
         ];
@@ -374,6 +376,8 @@ stdenv.mkDerivation (finalAttrs: {
       }
     ];
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://www.freedesktop.org/wiki/Software/xdg-utils/";
