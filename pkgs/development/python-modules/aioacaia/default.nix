@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "aioacaia";
-  version = "0.2.3";
+  version = "0.2.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zweckj";
     repo = "aioacaia";
     tag = "v${version}";
-    hash = "sha256-asD/ZmlKVn0wwElpNS8EsfHDR80waf8+2FaIxf2WWbI=";
+    hash = "sha256-eZ3TSGCM883z0hZ748NmiN+VToGaFyW5qSPYRUE1gdc=";
   };
 
   build-system = [ setuptools ];
