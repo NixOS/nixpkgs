@@ -929,9 +929,20 @@ rec {
 
     `xExtensions` (optional, default `true`)
 
-    : When `true`, Nix-specific annotations are prefixed with `x-` (`x-nixType`, `x-defaultText`,
-      `x-declarations`, etc.) following OpenAPI extension conventions.
-      When `false`, bare attribute names are used.
+    : When `true`, Nix-specific annotations are prefixed with `x-` following OpenAPI
+      extension conventions. When `false`, bare attribute names are used.
+
+      Emitted annotations (matching `optionAttrSetToDocList`):
+      - `nixType`: original Nix type description (docs, search, IDEs).
+      - `declarations`: source files declaring the option (docs, jump-to-definition).
+      - `internal`: whether the option is internal (filtering in docs/forms).
+      - `visible`: option visibility (`false` for `false`/`"transparent"`, `true` otherwise;
+        note that all options are still emitted in `properties`/`required`, and only
+        sub-option traversal is skipped when `visible` is `false` or `"shallow"`).
+      - `readOnly`: Nix set-once constraint (not JSON Schema's non-editable `readOnly`).
+      - `defaultText` / `example`: rendered Nix value or `literalExpression`/`literalMD`
+        attrset (docs, highlighting, Markdown rendering).
+      - `relatedPackages`: package metadata when set (docs, search).
 
     `options`
 
