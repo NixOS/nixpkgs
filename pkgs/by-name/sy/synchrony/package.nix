@@ -21,11 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-D+XibmfMd3jZUEnHqStOuvcrEhDvodey0GXQ57RvJ38=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     nodejs
     pnpmConfigHook
     pnpm_11
   ];
+
+  # Shebang of cli.js
+  buildInputs = [ nodejs ];
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;

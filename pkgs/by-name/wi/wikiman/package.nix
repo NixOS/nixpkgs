@@ -4,6 +4,7 @@
   fetchFromGitHub,
   makeWrapper,
 
+  bashNonInteractive,
   fzf,
   ripgrep,
   gawk,
@@ -26,7 +27,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   patches = [ ./fix-paths.patch ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  # Shebangs of the wrapped wikiman, the sources scripts and widget.bash
+  buildInputs = [ bashNonInteractive ];
 
   makeFlags = [ "prefix=${placeholder "out"}" ];
 
