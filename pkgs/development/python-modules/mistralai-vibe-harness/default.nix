@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mistralai-vibe-harness";
-  version = "0.1.55";
+  version = "0.1.56";
   pyproject = true;
 
   # The source lives in a private monorepo, only the sdist is published
   src = fetchPypi {
     pname = "mistralai_vibe_harness";
     inherit (finalAttrs) version;
-    hash = "sha256-5xJJIj4TPx/i/FtgFX9ThqZ7N2uhMi/Em6nmdlN9rwg=";
+    hash = "sha256-TCZyS9hPnAKAGXB38AHNgj8JUW5Byz4yZktnyI9vA2U=";
   };
 
   cargoRoot = "harness/core";
