@@ -82,6 +82,9 @@ in
           proxy_set_header Original-URI $request_uri;
           proxy_set_header X-Scheme                $scheme;
           proxy_set_header X-Auth-Request-Redirect $scheme://$host$request_uri;
+          ${lib.optionalString (
+            cfg.expectedTailnet != null && cfg.expectedTailnet != ""
+          ) ''proxy_set_header Expected-Tailnet "${cfg.expectedTailnet}";''}
         '';
       };
       locations."/".extraConfig = ''
@@ -97,10 +100,6 @@ in
         proxy_set_header X-Webauth-Login "$auth_login";
         proxy_set_header X-Webauth-Tailnet "$auth_tailnet";
         proxy_set_header X-Webauth-Profile-Picture "$auth_profile_picture";
-
-        ${lib.optionalString (
-          cfg.expectedTailnet != ""
-        ) ''proxy_set_header Expected-Tailnet "${cfg.expectedTailnet}";''}
       '';
     });
   };
