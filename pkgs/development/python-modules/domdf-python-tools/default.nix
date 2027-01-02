@@ -8,13 +8,13 @@
 }:
 buildPythonPackage rec {
   pname = "domdf-python-tools";
-  version = "3.10.0";
+  version = "3.11.1";
   pyproject = true;
 
   src = fetchPypi {
     inherit version;
     pname = "domdf_python_tools";
-    hash = "sha256-KuMI0vTx6RRfX0ulf4QPv9HCmD7ibkgkNHeJZJ064pg=";
+    hash = "sha256-XAEfvYkcxv3EdEX9x86lagsL0sk79o2NDmMXvBVC5Sk=";
   };
 
   build-system = [ hatch-requirements-txt ];
