@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kube-state-metrics";
-  version = "2.20.0";
+  version = "2.21.0";
 
   src = fetchFromGitHub {
     owner = "kubernetes";
     repo = "kube-state-metrics";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-tgPbb7N/ZrIJqJF50kpJ5VOADSHnJ7dprxvL+J81Tjk=";
+    hash = "sha256-FvgxcRN9MHc4TX3blEZ2+tyrIc1U0kiIfxt5Qt3QsNw=";
   };
 
-  vendorHash = "sha256-RuX/E/kfVLP+8hk0ixhAZQQuj2+ZXNpquyNNduB8CAA=";
+  vendorHash = "sha256-RR7r9wwoJTBjGaICpvKatWGSXyAQK/P7PfBiZRlWyyQ=";
 
   excludedPackages = [
     "./tests/e2e"
