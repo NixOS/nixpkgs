@@ -1,0 +1,194 @@
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+set $term wezterm
+set $menu wmenu-run
+
+# Schrift (größer/lesbarer für Tabs & Titelleisten)
+font pango:JetBrainsMono Nerd Font, Font Awesome 7 Free Solid 11
+
+# Hintergrund (optional anpassen oder weglassen, falls kein Bild vorhanden)
+output eDP-1 bg #1e1e2e solid_color
+
+# Background Wallpaper
+output DP-1 bg ~/Pictures/faehrtenleser.png fill
+output eDP-1 bg ~/Pictures/Calypso.jpg fill
+output eDP-1 allow_tearing yes
+
+# Idle & Lock (mit installierten Paketen swayidle + swaylock)
+#exec swayidle -w \
+#         timeout 300 'swaylock -f -c 000000' \
+#         timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#         before-sleep 'swaylock -f -c 000000'
+
+# Eingabegeräte
+input type:touchpad {
+    dwt enabled
+    tap enabled
+    natural_scroll enabled
+    middle_emulation enabled
+}
+
+input type:keyboard {
+    xkb_layout "eu"
+    repeat_delay 300
+    repeat_rate 30
+}
+
+input type:touch {
+    map_to_output eDP-1
+}
+
+input "10248:4117:FTS3528:00_2808:1015" {
+    map_to_output eDP-1
+}
+
+
+# Start the on-screen keyboard hidden; the touch watcher shows it on TOUCH_DOWN.
+exec_always sh -c 'pkill -x wvkbd-mobintl 2>/dev/null; exec wvkbd-mobintl --hidden -L 300'
+exec_always sh -c 'pkill -x libinput 2>/dev/null; exec wvkbd-touch'
+# Move each new window to the next empty workspace (one app per workspace).
+exec_always next-empty-workspace
+# Manual toggle (useful for non-touch input).
+bindsym --no-repeat $mod+F12 exec pkill -SIGRTMIN -x wvkbd-mobintl
+
+# Basis-Shortcuts
+bindsym $mod+Return exec $term
+bindsym $mod+Shift+q kill
+bindsym $mod+d exec $menu
+floating_modifier $mod normal
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway?' -B 'Yes, exit sway' 'swaymsg exit'
+
+# ============================================================
+# Steam Deck: Jump back to Gamescope-Session (Gaming Mode)
+# ============================================================
+# Manual switch (Steam button). Starts gamescope on TTY1; the systemd
+# conflict stops sway-tty.service (and thus this Sway session) automatically.
+# NOTE: On Steam Deck lizard mode the Steam button emits Super_L (same keysym
+# as Mod4). Binding it alone conflicts with $mod combos; --release mitigates
+# but may still trigger after mod shortcuts. Use `wev` to confirm the keysym.
+bindsym F13 exec systemctl start --no-block gamescope-tty.service
+
+# Auto-prompt when a Steam game window appears (XWayland / Proton).
+for_window [class="^steam_app_.*"] exec swaynag -t warning \
+    -m 'Steam-Spiel erkannt – zur Gamescope-Session wechseln?' \
+    -B 'Ja, wechseln' 'systemctl start --no-block gamescope-tty.service'
+
+for_window [app_id="org.wezfurlong.wezterm"] border none
+
+# Fokus & Verschieben
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# Workspaces
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# Layout
+bindsym $mod+b splith
+bindsym $mod+v splitv
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+f fullscreen
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+
+# Resize
+mode "resize" {
+    bindsym $left resize shrink width 10px
+    bindsym $down resize grow height 10px
+    bindsym $up resize shrink height 10px
+    bindsym $right resize grow width 10px
+    bindsym Left resize shrink width 10px
+    bindsym Down resize grow height 10px
+    bindsym Up resize shrink height 10px
+    bindsym Right resize grow width 10px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# Audio, Helligkeit, Screenshot
+bindsym --locked XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym --locked XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym --locked XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym --locked XF86AudioMicMute exec wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+
+bindsym --locked XF86AudioPlay exec playerctl play-pause
+bindsym --locked XF86AudioPause exec playerctl play-pause
+bindsym --locked XF86AudioPrev exec playerctl previous
+bindsym --locked XF86AudioNext exec playerctl next
+bindsym --locked XF86AudioStop exec playerctl stop
+
+bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
+bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
+
+bindsym Print exec grim ~/Pictures/grim-$(date +%Y%m%d-%H%M%S).png
+
+# Fenster & Tabs (größere, schönere Titelleisten)
+default_border pixel 2
+default_floating_border pixel 2
+smart_borders on
+smart_gaps on
+gaps inner 6
+gaps outer 2
+titlebar_padding 10 6
+title_align center
+
+# Farben (Catppuccin Mocha-ish, passend zum Hintergrund)
+# class                 border  bground text    indicator child_border
+client.focused #89b4fa #313244 #cdd6f4 #89b4fa #89b4fa
+client.focused_inactive #45475a #1e1e2e #bac2de #45475a #45475a
+client.unfocused #313244 #1e1e2e #6c7086 #313244 #313244
+client.urgent #f38ba8 #f38ba8 #1e1e2e #f38ba8 #f38ba8
+client.placeholder #1e1e2e #1e1e2e #cdd6f4 #1e1e2e #313244
+
+# Statusleiste
+bar {
+    position top
+    height 28
+    status_command sway-status
+    separator_symbol " "
+    font pango:JetBrainsMono Nerd Font, Font Awesome 7 Free Solid 10
+    colors {
+        statusline #cdd6f4
+        background #1e1e2ee6
+        separator #585b70
+        focused_workspace #89b4fa #89b4fa #1e1e2e
+        active_workspace #45475a #45475a #cdd6f4
+        inactive_workspace #1e1e2e #1e1e2e #a6adc8
+        urgent_workspace #f38ba8 #f38ba8 #1e1e2e
+        binding_mode #f9e2af #f9e2af #1e1e2e
+    }
+}
