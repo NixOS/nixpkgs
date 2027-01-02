@@ -12,7 +12,7 @@ buildNpmPackage {
 
   sourceRoot = "${headlamp-server.src.name}/frontend";
 
-  npmDepsHash = "sha256-v8aMlOk2JD2DzcUMWTK+2QP44n1Nl0LQPcIry7W51vg=";
+  npmDepsHash = "sha256-GSr4dga0I8WMzgqi/1L4z+X/jZcq2X5fcvw1b1vgGCY=";
 
   postPatch = ''
     chmod -R u+w ../app
