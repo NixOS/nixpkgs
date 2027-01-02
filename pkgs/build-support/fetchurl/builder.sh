@@ -72,6 +72,40 @@ tryDownload() {
     done
 }
 
+getHash() {
+  local target="$1"
+  local hash_type hasher hash
+
+  if [[ "$outputHashMode" != "flat" || -n "$postFetch" || -n "${outputHashAlgo:-}" ]]; then
+    # postFetch can screw with it so we cannot check,
+    # and we are not recreating a nar file within here for recursive hash.
+    # we will only support retries with an sri hash
+    echo ""
+    return 0
+  fi
+
+  # Get the sri hash type
+  hash_type="${outputHash%%-*}"
+
+  case "$hash_type" in
+    sha256)
+      hasher=sha256sum
+      ;;
+    sha512)
+      hasher=sha512sum
+      ;;
+    *)
+      echo ""
+      return 0
+      ;;
+  esac
+
+  # We'll just only support sri hashes rather than
+  # make it more complicated
+  hash="$("$hasher" < "$target" | cut -d' ' -f1 | basenc --base16 -d | basenc --base64 -w0 || true)"
+
+  echo "$hash_type-$hash"
+}
 
 finish() {
     local skipPostFetch="$1"
@@ -195,8 +229,10 @@ fi
 # URL list may contain ?. No glob expansion for that, please
 set -o noglob
 
-success=
+last_success="$(mktemp -u)"
 for url in "${resolvedUrls[@]}"; do
+    success=
+
     if [ -z "$postFetch" ]; then
        case "$url" in
            https://github.com/*/archive/*)
@@ -210,8 +246,58 @@ for url in "${resolvedUrls[@]}"; do
        esac
     fi
     tryDownload "$url" "$downloadedFile"
-    if test -n "$success"; then finish; fi
+
+    if [[ -n "$success" ]]; then
+      # If `hash` is an empty string, it means
+      # we cannot calculate the hash ourselves.
+      hash="$(getHash "$downloadedFile" || true)"
+    else
+      # If curl fails, we should always go to the next url
+      # (or finish). This is required for mirror:// urls.
+      #
+      # We need to delete or else curl gets confused by trying
+      # to resume the download. This will always lead to a hash
+      # mismatch if it tries to resume on the next download.
+      rm -f -- "$downloadedFile"
+      continue
+    fi
+
+    if [[ -z "$hash" || "$hash" == "$outputHash" ]]; then
+      # Either:
+      # - Unsupported hash, recusive or unsupported SRI, and we cannot do anything further
+      # - The hashes match
+      #
+      # So we should break to the end as there is nothing left to do.
+      break
+    else
+      # This occurs when all are true:
+      # 1. Curl reported a successful download (guarded after tryDownload)
+      # 2. Flat hashing (guarded with `-z $hash`)
+      # 3. The hash does not match (guarded with check in above case)
+      #
+      # Thus we should cache the download, and continue to the next attempt. The cache
+      # is for when `hash = ""` and `hash = lib.fakeHash`, so we must provide the successfully downloaded
+      # data for the trust-on-first-use case.
+      #
+      # We cannot leave the download location with what curl put in it, as the contents get
+      # messed up by curl attempting to resume the download.
+      mv -fT -- "$downloadedFile" "$last_success" || true
+      continue
+    fi
 done
+
+if [[ ! -f "$downloadedFile" && -f "$last_success" ]]; then
+  # This occurs when:
+  # 1. Flat hashing (last_success will not exist if not)
+  # 2. There has been at least one successful download (last_success will not exist without a success)
+  # 3. None of the hashes have matched (if one matches downloadedFile will exist as we do not move it on success)
+  # 4. The final download succeeded (? test)
+  # So pull the cached download out and put it in place for TOFU.
+  mv -fT -- "$last_success" "$downloadedFile"
+  success=1
+fi
+
+if test -n "$success"; then finish; fi
 
 # Restore globbing settings
 set +o noglob

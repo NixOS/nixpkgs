@@ -106,14 +106,14 @@ in
       headerValue = "Test '\" <- These are some quotes";
     in
     testers.invalidateFetcherByDrvHash fetchurl {
-      url = "https://httpbin.org/headers";
+      url = "https://httpbin.dev/headers";
       sha256 = builtins.hashString "sha256" (headerValue + "\n");
       curlOptsList = [
         "-H"
         "Hello: ${headerValue}"
       ];
       postFetch = ''
-        ${jq}/bin/jq -r '.headers.Hello' $out | ${moreutils}/bin/sponge $out
+        ${jq}/bin/jq -r '.headers.Hello.[0]' $out | ${moreutils}/bin/sponge $out
       '';
     };
 
@@ -271,4 +271,33 @@ in
     '';
   });
 
+  retry = testers.invalidateFetcherByDrvHash fetchurl {
+    name = "retry-test";
+    # Other things to test that cannot be added since they result in hash invalidations:
+    # 1. Set the hash to lib.fakeHash and run it. Make sure it returns the correct hash
+    # 2. Set the final URL to an invalid URL that doesn't go anywhere + fakeHash. Make sure it returns the right hash.
+    # 3. fakeHash + final url that disconnects. Make sure it returns the correct hash.
+    urls = [
+      "google.com"
+      "https://github.com/BurntSushi/ripgrep/archive/refs/tags/15.2.0.tar.gz"
+    ];
+    hash = "sha256-dgUknT6w1fFw40FEmOM0Tiax56FHrsUYtXCQuAA2pWI=";
+  };
+
+  retry-512 = testers.invalidateFetcherByDrvHash fetchurl {
+    name = "retry-512";
+    urls = [
+      "google.com"
+      "https://github.com/BurntSushi/ripgrep/archive/refs/tags/15.2.0.tar.gz"
+    ];
+    hash = "sha512-/n48NsjM/cKS19Gsjalcq0Jktj/IkgnnoZVX7ynRxhiZK8XCQb5TQXqnhdyDSiOfEO7GxY2l+UOPD0qGDBhX1A==";
+  };
+
+  recursive-hash = testers.invalidateFetcherByDrvHash fetchurl {
+    # This hashes the NAR of the file rather than the file itself.
+    name = "recursive-test";
+    recursiveHash = true;
+    url = "https://github.com/BurntSushi/ripgrep/archive/refs/tags/15.2.0.tar.gz";
+    hash = "sha256-GA2Covm/Vlb3yyWS5Eh3jKWU/yDqlk+S83qcxp+hsik=";
+  };
 }
