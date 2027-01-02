@@ -134,6 +134,8 @@ stdenv.mkDerivation (
 
     pname = prevName + pnameSuffix;
 
+    outputs = [ "out" "tools" ];
+
     # Fixes "Compiler cannot create executables" building wineWow with mingwSupport
     strictDeps = true;
 
@@ -333,7 +335,11 @@ stdenv.mkDerivation (
       let
         links = prefix: pkg: "ln -s ${pkg} $out/${prefix}/${pkg.name}";
       in
-      lib.optionalString embedInstallers ''
+      ''
+        mkdir -p "$tools"
+        cp -avT tools "$tools/tools" # not a typo; grep `/configure` for `$wine_cv_toolsdir`
+      ''
+      + lib.optionalString embedInstallers ''
         mkdir -p $out/share/wine/gecko $out/share/wine/mono/
         ${lib.strings.concatStringsSep "\n" (
           (map (links "share/wine/gecko") geckos) ++ (map (links "share/wine/mono") monos)
