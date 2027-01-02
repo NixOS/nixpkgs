@@ -145,6 +145,32 @@ lib.runTests (
         expected = null;
       }
     );
+    test_nim_cpu = rec {
+      expr = lib.mapAttrs (config: _: (lib.systems.elaborate { inherit config; }).nim.cpu) expected;
+      expected = {
+        aarch64-linux-gnu = "arm64";
+        aarch64_be-none-elf = null;
+        loongarch64-linux-gnu = "loongarch64";
+        m68k-linux-gnu = "m68k";
+        mips-linux-gnu = "mips";
+        mipsel-linux-gnu = "mipsel";
+        mips64-linux-gnuabin32 = "mips";
+        mips64el-linux-gnuabin32 = "mipsel";
+        mips64-linux-gnuabi64 = "mips64";
+        mips64el-linux-gnuabi64 = "mips64el";
+        powerpc-linux-gnu = "powerpc";
+        powerpcle-none-eabi = null;
+        powerpc64-linux-gnuabielfv2 = "powerpc64";
+        powerpc64le-linux-gnu = "powerpc64el";
+        riscv32-linux-gnu = "riscv32";
+        riscv64-linux-gnu = "riscv64";
+        s390x-linux-gnu = "s390x";
+        sparc-linux-gnu = "sparc";
+        sparc64-linux-gnu = "sparc64";
+        wasm32-none-elf = "wasm32";
+        wasm64-none-elf = "wasm64";
+      };
+    };
     test_elaborate_config_over_system = {
       expr =
         (lib.systems.elaborate {
