@@ -29,7 +29,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vicinae";
-  version = "0.31.2";
+  version = "0.31.3";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "vicinaehq";
     repo = "vicinae";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UXRHfW7u8B0guKSHSnLh1k+veXP5jfmI0mKd8jGmSsg=";
+    hash = "sha256-ZjK7Fde4rCV82Fr5yZdCB4JzyuDIJG/0XP4Yl9AWEOA=";
   };
 
   apiDeps = fetchNpmDeps {
