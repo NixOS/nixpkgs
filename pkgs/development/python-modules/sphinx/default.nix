@@ -1,6 +1,7 @@
 {
   lib,
   buildPythonPackage,
+  cacert,
   pythonAtLeast,
   pythonOlder,
   fetchFromGitHub,
@@ -139,6 +140,7 @@ buildPythonPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   nativeCheckInputs = [
+    cacert
     defusedxml
     pytestCheckHook
     pytest-xdist
