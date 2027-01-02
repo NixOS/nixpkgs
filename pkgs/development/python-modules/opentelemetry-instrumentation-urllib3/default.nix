@@ -17,6 +17,7 @@
   # tests
   httpretty,
   mocket,
+  pytest-benchmark,
   opentelemetry-test-utils,
   pytestCheckHook,
   respx,
@@ -35,14 +36,12 @@ buildPythonPackage {
     opentelemetry-api
     opentelemetry-instrumentation
     opentelemetry-semantic-conventions
-    wrapt
     opentelemetry-util-http
+    wrapt
   ];
 
   optional-dependencies = {
-    instruments = [
-      urllib3
-    ];
+    instruments = [ urllib3 ];
   };
 
   pythonImportsCheck = [ "opentelemetry.instrumentation.urllib3" ];
@@ -51,6 +50,7 @@ buildPythonPackage {
     httpretty
     mocket
     opentelemetry-test-utils
+    pytest-benchmark
     pytestCheckHook
     respx
     urllib3

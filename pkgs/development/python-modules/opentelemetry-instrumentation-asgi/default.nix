@@ -8,6 +8,7 @@
   opentelemetry-test-utils,
   opentelemetry-util-http,
   pytestCheckHook,
+  wrapt,
 }:
 
 buildPythonPackage {
@@ -21,11 +22,16 @@ buildPythonPackage {
 
   dependencies = [
     asgiref
-    opentelemetry-instrumentation
     opentelemetry-api
+    opentelemetry-instrumentation
     opentelemetry-semantic-conventions
     opentelemetry-util-http
+    wrapt
   ];
+
+  optional-dependencies = {
+    instruments = [ asgiref ];
+  };
 
   nativeCheckInputs = [
     opentelemetry-test-utils

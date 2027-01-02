@@ -1,4 +1,5 @@
 {
+  lib,
   buildPythonPackage,
   django,
   hatchling,
@@ -12,7 +13,7 @@
   pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   inherit (opentelemetry-instrumentation) version src;
   pname = "opentelemetry-instrumentation-django";
   pyproject = true;
@@ -22,7 +23,6 @@ buildPythonPackage rec {
   build-system = [ hatchling ];
 
   dependencies = [
-    django
     opentelemetry-api
     opentelemetry-instrumentation
     opentelemetry-instrumentation-wsgi
@@ -32,13 +32,14 @@ buildPythonPackage rec {
 
   optional-dependencies = {
     asgi = [ opentelemetry-instrumentation-asgi ];
+    instruments = [ django ];
   };
 
   nativeCheckInputs = [
     opentelemetry-test-utils
     pytestCheckHook
   ]
-  ++ optional-dependencies.asgi;
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   pythonImportsCheck = [ "opentelemetry.instrumentation.django" ];
 
@@ -46,4 +47,4 @@ buildPythonPackage rec {
     homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-django";
     description = "OpenTelemetry Instrumentation for Django";
   };
-}
+})

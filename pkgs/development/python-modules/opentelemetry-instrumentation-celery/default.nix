@@ -1,5 +1,4 @@
 {
-  lib,
   buildPythonPackage,
   hatchling,
   opentelemetry-api,
@@ -11,7 +10,7 @@
   pytestCheckHook,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   inherit (opentelemetry-instrumentation) version src;
   pname = "opentelemetry-instrumentation-celery";
   pyproject = true;
@@ -22,7 +21,6 @@ buildPythonPackage {
 
   dependencies = [
     billiard
-    celery
     opentelemetry-api
     opentelemetry-instrumentation
     opentelemetry-semantic-conventions
@@ -35,7 +33,8 @@ buildPythonPackage {
   nativeCheckInputs = [
     opentelemetry-test-utils
     pytestCheckHook
-  ];
+  ]
+  ++ finalAttrs.passthru.optional-dependencies.instruments;
 
   pythonImportsCheck = [ "opentelemetry.instrumentation.celery" ];
 
@@ -43,4 +42,4 @@ buildPythonPackage {
     homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-celery";
     description = "Celery instrumentation for OpenTelemetry";
   };
-}
+})

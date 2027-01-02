@@ -13,7 +13,7 @@
   requests,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   inherit (opentelemetry-instrumentation) version src;
   pname = "opentelemetry-instrumentation-fastapi";
   pyproject = true;
@@ -23,7 +23,6 @@ buildPythonPackage {
   build-system = [ hatchling ];
 
   dependencies = [
-    fastapi
     opentelemetry-api
     opentelemetry-instrumentation
     opentelemetry-instrumentation-asgi
@@ -31,12 +30,17 @@ buildPythonPackage {
     opentelemetry-util-http
   ];
 
+  optional-dependencies = {
+    instruments = [ fastapi ];
+  };
+
   nativeCheckInputs = [
     httpx
     opentelemetry-test-utils
     pytestCheckHook
     requests
-  ];
+  ]
+  ++ finalAttrs.passthru.optional-dependencies.instruments;
 
   # FastAPI 0.162 emits native OpenTelemetry spans, breaking these span-count assertions.
   disabledTestPaths = [
@@ -55,4 +59,4 @@ buildPythonPackage {
     description = "OpenTelemetry Instrumentation for fastapi";
     homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-fastapi";
   };
-}
+})

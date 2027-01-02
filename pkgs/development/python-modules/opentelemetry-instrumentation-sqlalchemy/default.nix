@@ -13,40 +13,38 @@
   wrapt,
 
   # tests
+  aiosqlite,
   opentelemetry-test-utils,
   pytestCheckHook,
 }:
 
-buildPythonPackage {
+buildPythonPackage (finalAttrs: {
   inherit (opentelemetry-instrumentation) version src;
   pname = "opentelemetry-instrumentation-sqlalchemy";
   pyproject = true;
 
   sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-sqlalchemy";
 
-  postPatch = ''
-    sed -i -E 's/sqlalchemy >= 1\.0\.0, < [0-9.]+/sqlalchemy >= 1.0.0/' src/opentelemetry/instrumentation/sqlalchemy/package.py
-  '';
-
   build-system = [ hatchling ];
-
-  pythonRelaxDeps = [
-    "sqlalchemy"
-  ];
 
   dependencies = [
     opentelemetry-api
     opentelemetry-instrumentation
     opentelemetry-semantic-conventions
     packaging
-    sqlalchemy
     wrapt
   ];
 
+  optional-dependencies = {
+    instruments = [ sqlalchemy ];
+  };
+
   nativeCheckInputs = [
+    aiosqlite
     opentelemetry-test-utils
     pytestCheckHook
-  ];
+  ]
+  ++ finalAttrs.passthru.optional-dependencies.instruments;
 
   pythonImportsCheck = [ "opentelemetry.instrumentation.sqlalchemy" ];
 
@@ -54,4 +52,4 @@ buildPythonPackage {
     homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-sqlalchemy";
     description = "SQLAlchemy instrumentation for OpenTelemetry";
   };
-}
+})

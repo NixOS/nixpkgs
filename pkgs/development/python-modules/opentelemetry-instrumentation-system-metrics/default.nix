@@ -5,6 +5,7 @@
   hatchling,
   opentelemetry-instrumentation,
   opentelemetry-api,
+  opentelemetry-semantic-conventions,
   opentelemetry-test-utils,
   psutil,
   pytestCheckHook,
@@ -21,9 +22,14 @@ buildPythonPackage {
 
   dependencies = [
     opentelemetry-instrumentation
+    opentelemetry-semantic-conventions
     opentelemetry-api
     psutil
   ];
+
+  optional-dependencies = {
+    instruments = [ psutil ];
+  };
 
   nativeCheckInputs = [
     opentelemetry-test-utils
