@@ -110,6 +110,9 @@ let
           // lib.optionalAttrs (finalAttrs ? composerFlags) {
             inherit (finalAttrs) composerFlags;
           }
+          // lib.optionalAttrs (finalAttrs ? sourceRoot) {
+            inherit (finalAttrs) sourceRoot;
+          }
         ));
 
       # Projects providing a lockfile from upstream can be automatically updated.

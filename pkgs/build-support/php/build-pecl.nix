@@ -14,6 +14,8 @@ lib.extendMkDerivation {
     "internalDeps"
     "peclDeps"
     "postPhpize"
+    "sha256"
+    "hash"
   ];
   extendDrvArgs =
     finalAttrs:
