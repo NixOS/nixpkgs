@@ -47,7 +47,7 @@
 }:
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "quodlibet${tag}";
-  version = "4.7.1";
+  version = "4.8.0";
   pyproject = true;
 
   outputs = [
@@ -59,7 +59,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     owner = "quodlibet";
     repo = "quodlibet";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-xr3c1e4tjw2YHuKbvNeUPBIFdHEcpztqXjHVDSSxYlo=";
+    hash = "sha256-TdF7oc4+S7jL71WGpJNOTjk16ofu7xI10eIAj+Zw7k0=";
   };
 
   # Fix "E   ModuleNotFoundError: No module named 'distutils'" in Python 3.12 or newer
