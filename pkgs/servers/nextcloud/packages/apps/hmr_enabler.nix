@@ -7,18 +7,18 @@
 php.buildComposerProject2 (finalAttrs: {
   pname = "hmr_enabler";
   # composer doesn't support our unstable version format
-  # version = "0-unstable-2024-08-24";
+  # version = "1.5.0-dev.0-unstable-2026-08-26";
   version = "0";
 
   src = fetchFromGitHub {
     owner = "nextcloud";
     repo = "hmr_enabler";
-    rev = "d5d9d330d405ac4aa0de1a87d1133784560462ed";
-    hash = "sha256-uLCpwvMVQ20z9vlO5q/GVPnaaQZ7ZjE8+V/zuqaB9Yo=";
+    rev = "fe035a3c57936adb4b14d6c20ac3b42bfae303a8";
+    hash = "sha256-J43/ZWO++3oQt7o4CIgvUGtsi1823Ml7ZmwloWQifNA=";
   };
 
   composerNoDev = false;
-  vendorHash = "sha256-js9O89jIRxX2DKI+LYjL3d9RsLdzUB4iUNUgngTryz8=";
+  vendorHash = "sha256-Mr8YtYx/+hYVfjfVWPgdB4ymfDlGyRG6b8iJiSAeoI4=";
 
   postInstall = ''
     chmod -R u+w $out/share
