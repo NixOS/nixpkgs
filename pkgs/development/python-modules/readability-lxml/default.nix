@@ -13,14 +13,14 @@
 
 buildPythonPackage rec {
   pname = "readability-lxml";
-  version = "0.9";
+  version = "0.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "buriy";
     repo = "python-readability";
     tag = "${version}";
-    hash = "sha256-N7f4PYwuTP5MSRw3xXm3lopZfKe6UHkSOJbUMeL5VBU=";
+    hash = "sha256-GkQxw96e13zJmFFP5sGwNxgf/mMkY/TK6TzZl4buPQk=";
   };
 
   pythonRelaxDeps = [
