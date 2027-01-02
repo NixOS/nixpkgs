@@ -1,0 +1,22 @@
+Write logs to writable application state instead of the executable directory.
+
+--- a/src/QUMainWindow.cpp
++++ b/src/QUMainWindow.cpp
+@@ -16,6 +16,7 @@
+ #include <QHeaderView>
+ #include <QDateTime>
+ #include <QSettings>
++#include <QStandardPaths>
+ #include <QMessageBox>
+ #include <QKeySequence>
+ 
+@@ -953,7 +954,8 @@
+ 	if(log->count() == 0)
+ 		return;
+ 
+-	QDir logDir = QDir(QCoreApplication::applicationDirPath()); logDir.mkdir("logs"); logDir.cd("logs");
++	QDir logDir(QStandardPaths::writableLocation(QStandardPaths::StateLocation) + "/logs");
++	QDir().mkpath(logDir.absolutePath());
+ 	QString filePath = QFileInfo(logDir, QString("%1.txt").arg(QDateTime::currentDateTime().toString("yyyy-MM-dd_hhmmss"))).filePath();
+ 	QFile file(filePath);
+ 

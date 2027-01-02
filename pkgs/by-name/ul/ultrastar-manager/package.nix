@@ -2,152 +2,101 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  replaceVars,
+  nix-update-script,
   pkg-config,
-  qt5,
-  symlinkJoin,
-  diffPlugins,
+  qt6,
+  cld2,
   taglib,
   libmediainfo,
   libzen,
-  libbass,
+  libebur128,
 }:
 
-let
-  version = "2019-04-23";
-  rev = "ef4524e2239ddbb60f26e05bfba1f4f28cb7b54f";
-  sha256 = "0dl2qp686vbs160b3i9qypb7sv37phy2wn21kgzljbk3wnci3yv4";
-  buildInputs = [
-    qt5.qtbase
-    qt5.qtmultimedia
-    taglib
-    libmediainfo
-    libzen
-    libbass
-  ];
+stdenv.mkDerivation (finalAttrs: {
+  pname = "ultrastar-manager";
+  version = "2.4.0";
 
-  plugins = [
-    "albumartex"
-    "amazon"
-    "audiotag"
-    "cleanup"
-    "freecovers"
-    "lyric"
-    "preparatory"
-    "rename"
-  ];
-
-  patchedSrc =
-    let
-      src = fetchFromGitHub {
-        owner = "UltraStar-Deluxe";
-        repo = "UltraStar-Manager";
-        inherit rev sha256;
-      };
-    in
-    stdenv.mkDerivation {
-      name = "${src.name}-patched";
-      inherit src;
-
-      nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-
-      dontInstall = true;
-
-      patchPhase = ''
-        # we don’t want prebuild binaries checked into version control!
-        rm -rf lib include
-
-        # fix up main project file
-        sed -e 's|-L.*unix.*lbass.*$|-lbass|' \
-            -e "/QMAKE_POST_LINK/d" \
-            -e "s|../include/bass|${lib.getLib libbass}/include|g" \
-            -e "s|../include/taglib|${lib.getLib taglib}/include|g" \
-            -e "s|../include/mediainfo|${lib.getLib libmediainfo}/include|g" \
-            -i src/UltraStar-Manager.pro
-
-        # if more plugins start depending on ../../../include,
-        # it should be abstracted out for all .pro files
-        sed -e "s|../../../include/taglib|${lib.getLib taglib}/include/taglib|g" \
-            -i src/plugins/audiotag/audiotag.pro
-
-        mkdir $out
-        mv * $out
-      '';
-    };
-
-  patchApplicationPath = file: path: ''
-    sed -e "s|QCore.*applicationDirPath()|QString(\"${path}\")|" -i "${file}"
-  '';
-
-  buildPlugin =
-    name:
-    stdenv.mkDerivation {
-      name = "ultrastar-manager-${name}-plugin-${version}";
-      src = patchedSrc;
-
-      nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-
-      buildInputs = [ qt5.qmake ] ++ buildInputs;
-
-      postPatch = ''
-        sed -e "s|DESTDIR = .*$|DESTDIR = $out|" \
-            -i src/plugins/${name}/${name}.pro
-
-        # plugins use the application’s binary folder (wtf)
-        for f in $(grep -lr "QCoreApplication::applicationDirPath" src/plugins); do
-          ${patchApplicationPath "$f" "\$out"}
-        done
-
-      '';
-      preConfigure = ''
-        cd src/plugins/${name}
-      '';
-    };
-
-  builtPlugins = symlinkJoin {
-    name = "ultrastar-manager-plugins-${version}";
-    paths = map buildPlugin plugins;
+  src = fetchFromGitHub {
+    owner = "UltraStar-Deluxe";
+    repo = "UltraStar-Manager";
+    tag = finalAttrs.version;
+    hash = "sha256-cxQhTXNrMtrrIQ5rX4vzxxgS52X+QRsYAZlcT1ijz7Y=";
   };
 
-in
-stdenv.mkDerivation {
-  pname = "ultrastar-manager";
-  inherit version;
-  src = patchedSrc;
-
-  postPatch = ''
-    sed -e "s|DESTDIR =.*$|DESTDIR = $out/bin|" \
-        -i src/UltraStar-Manager.pro
-    # patch plugin manager to point to the collected plugin folder
-    ${patchApplicationPath "src/plugins/QUPluginManager.cpp" builtPlugins}
-  '';
-
-  buildPhase = ''
-    find -path './src/plugins/*' -prune -type d -print0 \
-      | xargs -0 -i'{}' basename '{}' \
-      | sed -e '/shared/d' \
-      > found_plugins
-    ${diffPlugins plugins "found_plugins"}
-
-    cd src && qmake && make
-  '';
-
-  # is not installPhase so that qt post hooks can run
-  preInstall = ''
-    make install
-  '';
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     pkg-config
-    qt5.wrapQtAppsHook
+    qt6.qmake
+    qt6.wrapQtAppsHook
   ];
 
-  inherit buildInputs;
+  buildInputs = [
+    cld2
+    taglib
+    libmediainfo
+    libzen
+    libebur128
+    qt6.qtbase
+    qt6.qtmultimedia
+  ];
+
+  patches = [
+    (replaceVars ./fix-build.patch {
+      cld2 = lib.getDev cld2;
+      taglib = lib.getDev taglib;
+      inherit (finalAttrs) version;
+    })
+    ./writable-logs.patch
+  ];
+
+  postPatch = ''
+    # Use packaged dependencies instead of the bundled headers and binaries.
+    rm -rf lib include
+
+    # Plugins and report styles live outside the executable's directory.
+    sed -i "s|QCoreApplication::applicationDirPath()|QString(\"$out/lib/ultrastar-manager\")|g" \
+      src/plugins/*.cpp src/plugins/*/*.cpp src/report/QUReportDialog.cpp
+  '';
+
+  qmakeFlags = [ "CONFIG+=release" ];
+
+  preConfigure = ''
+    # With strictDeps, qmake does not discover target Qt modules automatically.
+    export QMAKEPATH="$QMAKEPATH:${lib.getDev qt6.qtmultimedia}"
+  '';
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p "$out/bin" "$out/lib/ultrastar-manager"
+    cp -r bin/release/plugins src/styles "$out/lib/ultrastar-manager/"
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mkdir -p "$out/Applications"
+    cp -r bin/release/UltraStar-Manager.app "$out/Applications/"
+    ln -s "$out/Applications/UltraStar-Manager.app/Contents/MacOS/UltraStar-Manager" "$out/bin/UltraStar-Manager"
+  ''
+  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+    install -m755 bin/release/UltraStar-Manager "$out/bin/"
+    install -Dm644 setup/unix/UltraStar-Manager.desktop "$out/share/applications/UltraStar-Manager.desktop"
+    install -Dm644 setup/unix/UltraStar-Manager.png "$out/share/icons/hicolor/128x128/apps/UltraStar-Manager.png"
+  ''
+  + ''
+    runHook postInstall
+  '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Ultrastar karaoke song manager";
     mainProgram = "UltraStar-Manager";
     homepage = "https://github.com/UltraStar-Deluxe/UltraStar-Manager";
+    changelog = "https://github.com/UltraStar-Deluxe/UltraStar-Manager/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl2Only;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ ulysseszhan ];
+    platforms = lib.platforms.unix;
   };
-}
+})
