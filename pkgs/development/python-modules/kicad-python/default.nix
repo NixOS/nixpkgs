@@ -5,6 +5,7 @@
   poetry-core,
   protoletariat,
   mypy-protobuf_3_6,
+  jsonschema,
   pkgs,
   protobuf,
   pynng,
@@ -12,17 +13,18 @@
   gitMinimal,
   pythonOlder,
   typing-extensions,
+  zstandard,
 }:
 buildPythonPackage (finalAttrs: {
   pname = "kicad-python";
-  version = "0.5.0";
+  version = "0.9.3";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "kicad/code";
     repo = "kicad-python";
     tag = finalAttrs.version;
-    hash = "sha256-FIWTYBUauq4yUdnijjPgxaXynh/U03ppnLU8YVkKYHw=";
+    hash = "sha256-CwC2zXa5bx7lp+LAo7gDoj9xJWQ7mOC7bqelf9pU91k=";
     fetchSubmodules = true;
   };
 
@@ -32,8 +34,10 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
+    jsonschema
     protobuf
     pynng
+    zstandard
   ]
   ++ (lib.optional (pythonOlder "3.13") typing-extensions);
 
