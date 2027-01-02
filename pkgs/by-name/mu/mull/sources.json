@@ -1,0 +1,101 @@
+{
+  "version": "0.39.2",
+  "platforms": {
+    "x86_64-linux": {
+      "base": {
+        "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-0.39.2-ubuntu-amd64-26.04.deb",
+        "hash": "sha256-KxUNnMpeyQlMjSPNhVg9VT0Ju3Z6LrIfaNBzGVQBrSs="
+      },
+      "llvm": {
+        "19.1.7": {
+          "frontend": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-19-0.39.2-LLVM-19.1.7-ubuntu-amd64-26.04.deb",
+            "hash": "sha256-0pl8MJayxkQTsFBEHjQwnBdr0jnqin5EHke2iwhIOCo="
+          },
+          "extras": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-Extras-19-0.39.2-LLVM-19.1.7-ubuntu-amd64-26.04.deb",
+            "hash": "sha256-CwivU0v/VSVxQqW53LZxXONc9askUuWvlxg3gZXIAmo="
+          }
+        },
+        "20.1.8": {
+          "frontend": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-20-0.39.2-LLVM-20.1.8-ubuntu-amd64-26.04.deb",
+            "hash": "sha256-QDFhM50W3QwxxqouPtGo9rmOoGYF1BTVjhsFovIBRxI="
+          },
+          "extras": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-Extras-20-0.39.2-LLVM-20.1.8-ubuntu-amd64-26.04.deb",
+            "hash": "sha256-xC4xBF7J5M5wxW8ibt8rss4hWzSp/NCR1olIGiwCvVI="
+          }
+        },
+        "21.1.8": {
+          "frontend": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-21-0.39.2-LLVM-21.1.8-ubuntu-amd64-26.04.deb",
+            "hash": "sha256-ENvp3YF4bE+tIAPzwixKpM0XntokRpgxfLZv4zKPJBo="
+          },
+          "extras": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-Extras-21-0.39.2-LLVM-21.1.8-ubuntu-amd64-26.04.deb",
+            "hash": "sha256-3KMD2bNBL1NcBTT7vMOo3b55oHKZ1p2JG4lRtcts4Pw="
+          }
+        },
+        "22.1.8": {
+          "frontend": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-22-0.39.2-LLVM-22.1.8-debian-amd64-13.deb",
+            "hash": "sha256-IHOkVmro/Db4BcuNqrdcksQEXPWimrhpJNw0UyP+T/c="
+          },
+          "extras": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-Extras-22-0.39.2-LLVM-22.1.8-debian-amd64-13.deb",
+            "hash": "sha256-bv9UrLjeSP17b03kaSLFQDuZoDhcjbu8PblHPn+j54Q="
+          }
+        }
+      }
+    },
+    "aarch64-linux": {
+      "base": {
+        "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-0.39.2-ubuntu-aarch64-26.04.deb",
+        "hash": "sha256-Qd0x9fAHDZ5qz/EXQIZfDI790Bn1XRumQhxI72VXuBM="
+      },
+      "llvm": {
+        "19.1.7": {
+          "frontend": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-19-0.39.2-LLVM-19.1.7-ubuntu-aarch64-26.04.deb",
+            "hash": "sha256-ySWU2FwP7Xa82bVax1qO5KtdoDhimorldTSTCF+vY5w="
+          },
+          "extras": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-Extras-19-0.39.2-LLVM-19.1.7-ubuntu-aarch64-26.04.deb",
+            "hash": "sha256-wFnaJUQpMgPcScLUC8l+8pOqcH+zIrn3m4T7ifpdENc="
+          }
+        },
+        "20.1.8": {
+          "frontend": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-20-0.39.2-LLVM-20.1.8-ubuntu-aarch64-26.04.deb",
+            "hash": "sha256-Ebo33ouQg07o5Cb92zDOU4VbPC/HfzQzBcubLp7p5FE="
+          },
+          "extras": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-Extras-20-0.39.2-LLVM-20.1.8-ubuntu-aarch64-26.04.deb",
+            "hash": "sha256-yXtZS13K1YldFlohto6A58SdSB6vlOKmjzmIe0Sc07s="
+          }
+        },
+        "21.1.8": {
+          "frontend": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-21-0.39.2-LLVM-21.1.8-ubuntu-aarch64-26.04.deb",
+            "hash": "sha256-eBto3dGYIuz3N+sG8lQdts06QC7oiS16qJD2ff0hmi0="
+          },
+          "extras": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-Extras-21-0.39.2-LLVM-21.1.8-ubuntu-aarch64-26.04.deb",
+            "hash": "sha256-GTAD5oXJDFZFgdiZULZyc85vqu/clYVd7Q6JVDojoRc="
+          }
+        },
+        "22.1.8": {
+          "frontend": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-22-0.39.2-LLVM-22.1.8-debian-aarch64-13.deb",
+            "hash": "sha256-B4CFUASKu9Qmxhh8vczpAMY2EG6dRJ8PZX13Evp9hMM="
+          },
+          "extras": {
+            "url": "https://github.com/mull-project/mull/releases/download/0.39.2/Mull-Extras-22-0.39.2-LLVM-22.1.8-debian-aarch64-13.deb",
+            "hash": "sha256-rJU4sWLOYlHCEodEfgQ2fRocT4lYa7fy1vIdm8TRCL4="
+          }
+        }
+      }
+    }
+  }
+}
