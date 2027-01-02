@@ -1,0 +1,251 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -33,6 +33,9 @@
+ set(QT_DEFAULT_MAJOR_VERSION 6)
+ find_package(Qt6 6.9 REQUIRED COMPONENTS Core)
+ 
++# Use system libraries: their imported targets are consumed across directories.
++set(CMAKE_FIND_PACKAGE_TARGETS_GLOBAL ON)
++
+ # Windows packages install FLAT: the release ZIP's single top-level directory IS
+ # the install root, with vnote.exe and every DLL directly beneath it. An extra
+ # "bin/" level would break that layout -- the packaging scripts, the published
+--- a/libs/vxcore/third_party/CMakeLists.txt
++++ b/libs/vxcore/third_party/CMakeLists.txt
+@@ -90,163 +90,18 @@
+   target_compile_options(libgit2package PRIVATE -w)
+ endif()
+ 
+-# Function scope keeps sodium's options from changing other dependencies.
+-function(vxcore_add_sodium)
+-  include(FetchContent)
+-  set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
+-  set(BUILD_SHARED_LIBS OFF)
+-  set(SODIUM_DISABLE_TESTS ON)
+-  set(SODIUM_MINIMAL ON)
+-  FetchContent_Declare(vxcore_sodium
+-    GIT_REPOSITORY https://github.com/robinlinden/libsodium-cmake.git
+-    GIT_TAG 9b2848dfc1b917a9410f0de9d81059b26cbfaa8d
+-    # This adapter pins official libsodium at 93a7d0d41fe2e32409b5d00386946f491750b7de.
+-    GIT_SUBMODULES_RECURSE TRUE
+-  )
+-  FetchContent_MakeAvailable(vxcore_sodium)
+-  set_target_properties(sodium PROPERTIES
+-    MSVC_RUNTIME_LIBRARY "${CMAKE_MSVC_RUNTIME_LIBRARY}"
+-  )
+-endfunction()
++# Use system libsodium, libcurl and pugixml.
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(VXCORE_SODIUM REQUIRED IMPORTED_TARGET GLOBAL libsodium)
++add_library(sodium INTERFACE)
++target_link_libraries(sodium INTERFACE PkgConfig::VXCORE_SODIUM)
++
++find_package(CURL REQUIRED)
++add_library(vxcore_webdav_curl INTERFACE)
++target_link_libraries(vxcore_webdav_curl INTERFACE CURL::libcurl)
++# The system libcurl uses the OpenSSL backend, which the replacing certificate verifier needs.
++find_package(OpenSSL REQUIRED COMPONENTS SSL Crypto)
++target_compile_definitions(vxcore_webdav_curl INTERFACE VXCORE_SYNC_TLS_OPENSSL=1)
++target_link_libraries(vxcore_webdav_curl INTERFACE OpenSSL::SSL OpenSSL::Crypto)
+ 
+-vxcore_add_sodium()
+-
+-
+-# Keep WebDAV dependency options local, just like the sodium adapter above.
+-function(vxcore_add_webdav_dependencies)
+-  include(FetchContent)
+-  set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
+-  # Preserve normal variables when dependencies declare cache STRING options.
+-  set(CMAKE_POLICY_DEFAULT_CMP0126 NEW)
+-  if(POLICY CMP0135)
+-    cmake_policy(SET CMP0135 NEW)
+-  endif()
+-  set(BUILD_SHARED_LIBS OFF)
+-  set(BUILD_TESTING OFF)
+-  set(BUILD_EXAMPLES OFF)
+-
+-  add_library(vxcore_webdav_curl INTERFACE)
+-  if(APPLE AND NOT CMAKE_SYSTEM_NAME STREQUAL "iOS")
+-    if(IS_DIRECTORY "${CMAKE_OSX_SYSROOT}")
+-      set(_dav_sdk "${CMAKE_OSX_SYSROOT}")
+-    else()
+-      set(_dav_sdk_name "${CMAKE_OSX_SYSROOT}")
+-      if(NOT _dav_sdk_name)
+-        set(_dav_sdk_name macosx)
+-      endif()
+-      execute_process(COMMAND xcrun --sdk "${_dav_sdk_name}" --show-sdk-path
+-        OUTPUT_VARIABLE _dav_sdk OUTPUT_STRIP_TRAILING_WHITESPACE
+-        RESULT_VARIABLE _dav_sdk_result)
+-      if(NOT _dav_sdk_result EQUAL 0)
+-        message(FATAL_ERROR "WebDAV requires the active Apple SDK and its system libcurl headers")
+-      endif()
+-    endif()
+-    find_path(_dav_curl_include curl/curl.h PATHS "${_dav_sdk}/usr/include" NO_DEFAULT_PATH REQUIRED)
+-    find_library(_dav_curl_library NAMES curl PATHS "${_dav_sdk}/usr/lib" NO_DEFAULT_PATH REQUIRED)
+-    file(STRINGS "${_dav_curl_include}/curl/curlver.h" _dav_version_line
+-      REGEX "^#define LIBCURL_VERSION_NUM ")
+-    string(REGEX MATCH "0x[0-9a-fA-F]+" _dav_version "${_dav_version_line}")
+-    if(NOT _dav_version OR _dav_version LESS 0x074000)
+-      message(FATAL_ERROR "WebDAV requires Apple SDK libcurl 7.64 or newer")
+-    endif()
+-    target_include_directories(vxcore_webdav_curl INTERFACE "${_dav_curl_include}")
+-    target_link_libraries(vxcore_webdav_curl INTERFACE "${_dav_curl_library}")
+-  else()
+-    set(BUILD_STATIC_LIBS ON)
+-    set(BUILD_CURL_EXE OFF)
+-    set(BUILD_LIBCURL_DOCS OFF)
+-    set(BUILD_MISC_DOCS OFF)
+-    set(ENABLE_CURL_MANUAL OFF)
+-    set(CURL_DISABLE_INSTALL ON)
+-    set(CURL_ENABLE_EXPORT_TARGET OFF)
+-    set(CURL_BUILD_EVERYTHING OFF)
+-    set(ENABLE_DEBUG OFF)
+-    set(ENABLE_ARES OFF)
+-    set(ENABLE_THREADED_RESOLVER ON)
+-    set(HTTP_ONLY ON)
+-    set(CURL_ZLIB OFF)
+-    set(CURL_BROTLI OFF)
+-    set(CURL_ZSTD OFF)
+-    set(USE_NGHTTP2 OFF)
+-    set(USE_NGTCP2 OFF)
+-    set(USE_QUICHE OFF)
+-    set(CURL_USE_LIBPSL OFF)
+-    set(CURL_USE_LIBSSH2 OFF)
+-    set(CURL_USE_LIBSSH OFF)
+-    set(CURL_USE_GSSAPI OFF)
+-    set(CURL_USE_GSASL OFF)
+-    set(CURL_DISABLE_BASIC_AUTH OFF)
+-    set(CURL_DISABLE_DIGEST_AUTH OFF)
+-    set(CURL_DISABLE_KERBEROS_AUTH ON)
+-    set(CURL_DISABLE_NEGOTIATE_AUTH ON)
+-    set(CURL_DISABLE_BEARER_AUTH ON)
+-    set(CURL_DISABLE_AWS ON)
+-    set(CURL_DISABLE_COOKIES ON)
+-    set(CURL_DISABLE_NETRC ON)
+-    set(CURL_DISABLE_DOH ON)
+-    set(CURL_ENABLE_NTLM OFF)
+-    set(CURL_ENABLE_SMB OFF)
+-    set(CURL_STATIC_CRT OFF)
+-    if(WIN32)
+-      set(CURL_USE_SCHANNEL ON)
+-      set(CURL_USE_OPENSSL OFF)
+-      set(CURL_TARGET_WINDOWS_VERSION "0x0601")
+-    else()
+-      set(CURL_USE_OPENSSL ON)
+-    endif()
+-    # CMake 3.20 predates CMP0126; restore temporary cache overrides afterward.
+-    if(CMAKE_VERSION VERSION_LESS 3.21)
+-      set(_dav_string_options CURL_ZLIB CURL_BROTLI CURL_ZSTD)
+-      if(WIN32)
+-        list(APPEND _dav_string_options CURL_TARGET_WINDOWS_VERSION)
+-      endif()
+-      foreach(_option IN LISTS _dav_string_options)
+-        get_property(_dav_had_${_option} CACHE ${_option} PROPERTY TYPE SET)
+-        if(_dav_had_${_option})
+-          get_property(_dav_value_${_option} CACHE ${_option} PROPERTY VALUE)
+-          get_property(_dav_type_${_option} CACHE ${_option} PROPERTY TYPE)
+-          get_property(_dav_help_${_option} CACHE ${_option} PROPERTY HELPSTRING)
+-        endif()
+-        set(${_option} "${${_option}}" CACHE STRING "WebDAV dependency option" FORCE)
+-      endforeach()
+-    endif()
+-    FetchContent_Declare(vxcore_curl
+-      URL https://github.com/curl/curl/releases/download/curl-8_22_0/curl-8.22.0.tar.gz
+-      URL_HASH SHA256=d54dd598bf05927a726deb38df31c6a255ba83ff1de57c5d1464dac3ed8f44a1
+-    )
+-    FetchContent_MakeAvailable(vxcore_curl)
+-    if(CMAKE_VERSION VERSION_LESS 3.21)
+-      foreach(_option IN LISTS _dav_string_options)
+-        if(_dav_had_${_option})
+-          set(${_option} "${_dav_value_${_option}}" CACHE "${_dav_type_${_option}}"
+-            "${_dav_help_${_option}}" FORCE)
+-        else()
+-          unset(${_option} CACHE)
+-        endif()
+-      endforeach()
+-    endif()
+-    set_target_properties(libcurl_static PROPERTIES
+-      MSVC_RUNTIME_LIBRARY "${CMAKE_MSVC_RUNTIME_LIBRARY}")
+-    target_link_libraries(vxcore_webdav_curl INTERFACE CURL::libcurl_static)
+-    if(CURL_USE_OPENSSL)
+-      # Only the bundled OpenSSL backend exposes the replacing certificate verifier.
+-      # System Apple curl and Windows Schannel keep their existing platform defaults.
+-      find_package(OpenSSL REQUIRED COMPONENTS SSL Crypto)
+-      target_compile_definitions(vxcore_webdav_curl INTERFACE VXCORE_SYNC_TLS_OPENSSL=1)
+-      target_link_libraries(vxcore_webdav_curl INTERFACE OpenSSL::SSL OpenSSL::Crypto)
+-    endif()
+-    set_property(TARGET vxcore_webdav_curl PROPERTY VXCORE_LICENSE_FILE "${vxcore_curl_SOURCE_DIR}/COPYING")
+-  endif()
+-
+-  set(PUGIXML_BUILD_TESTS OFF)
+-  set(PUGIXML_BUILD_SHARED_AND_STATIC_LIBS OFF)
+-  set(PUGIXML_INSTALL OFF)
+-  FetchContent_Declare(vxcore_pugixml
+-    URL https://github.com/zeux/pugixml/releases/download/v1.16/pugixml-1.16.tar.gz
+-    URL_HASH SHA256=4cee1ca4aad395170f4c7a07824f3bdd41f28316c6e1e1090a1425b278ec0b4b
+-  )
+-  FetchContent_MakeAvailable(vxcore_pugixml)
+-  set_property(TARGET pugixml PROPERTY VXCORE_LICENSE_FILE "${vxcore_pugixml_SOURCE_DIR}/LICENSE.md")
+-endfunction()
+-
+-vxcore_add_webdav_dependencies()
++find_package(pugixml REQUIRED)
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -323,12 +323,6 @@
+         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+     )
+     install(FILES ${VX_EXTRA_RESOURCE_FILES_RCC} DESTINATION ${CMAKE_INSTALL_DATADIR})
+-    install(FILES "${VX_SODIUM_SOURCE_DIR}/libsodium/LICENSE"
+-        DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.libsodium)
+-    install(FILES "${VX_SODIUM_SOURCE_DIR}/LICENSE"
+-        DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.libsodium-cmake)
+-    install(FILES "${VX_PUGIXML_LICENSE}" DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.pugixml)
+-    install(FILES "${VX_CURL_LICENSE}" DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.curl)
+     install(FILES "${PROJECT_SOURCE_DIR}/libs/m3/LICENSE"
+         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.m3)
+     install(FILES "${PROJECT_SOURCE_DIR}/libs/m3/third_party/nlohmann/LICENSE.MIT"
+@@ -337,8 +331,6 @@
+         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.m3-lucide)
+     install(FILES "${PROJECT_SOURCE_DIR}/libs/m3/third_party/unicode/LICENSE"
+         DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote RENAME LICENSE.m3-unicode)
+-    install(FILES "${VX_HTTP_LICENSE}" DESTINATION ${CMAKE_INSTALL_DATADIR}/licenses/vnote
+-        RENAME LICENSE.cpp-httplib)
+     install(FILES ${VX_QM_FILES} DESTINATION "${CMAKE_INSTALL_DATADIR}/translations" OPTIONAL)
+ 
+     set(desktop.path applications)
+--- a/src/http/CMakeLists.txt
++++ b/src/http/CMakeLists.txt
+@@ -1,15 +1,7 @@
+-include(FetchContent)
+ find_package(Threads REQUIRED)
+ 
+-# Fetch only: do not run upstream's CMake (which probes/enables optional TLS and
+-# compression libraries). Keep all dependency settings private to this target.
+-FetchContent_Declare(vnote_cpp_httplib
+-  GIT_REPOSITORY https://github.com/yhirose/cpp-httplib.git
+-  GIT_TAG 24e58ce5b25d55045af4cd6f463e83a8082fbe6b # v0.64.0, MIT
+-  GIT_SHALLOW FALSE
+-  SOURCE_SUBDIR vnote-fetch-only
+-)
+-FetchContent_MakeAvailable(vnote_cpp_httplib)
++# Use the system cpp-httplib header only; its CMake target would enable TLS support.
++find_path(VNOTE_HTTPLIB_INCLUDE_DIR httplib.h REQUIRED)
+ 
+ add_library(vnote_http STATIC httpserver.cpp httpserver.h httptypes.h)
+ target_compile_features(vnote_http PUBLIC cxx_std_17)
+@@ -19,7 +11,7 @@
+ endif()
+ target_include_directories(vnote_http
+   PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/..
+-  PRIVATE ${vnote_cpp_httplib_SOURCE_DIR}
++  PRIVATE ${VNOTE_HTTPLIB_INCLUDE_DIR}
+ )
+ target_compile_definitions(vnote_http PRIVATE
+   CPPHTTPLIB_REQUEST_URI_MAX_LENGTH=4096
+@@ -29,5 +21,4 @@
+ )
+ set_target_properties(vnote_http PROPERTIES
+   AUTOMOC OFF
+-  VNOTE_HTTP_LICENSE_FILE "${vnote_cpp_httplib_SOURCE_DIR}/LICENSE"
+ )
