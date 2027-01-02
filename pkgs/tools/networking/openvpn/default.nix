@@ -29,7 +29,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "openvpn";
-  version = "2.6.23";
+  version = "2.6.24";
 
   env = optionalAttrs useSystemd {
     SYSTEMD_ASK_PASSWORD = "${systemd}/bin/systemd-ask-password";
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://swupdate.openvpn.net/community/releases/openvpn-${finalAttrs.version}.tar.gz";
-    hash = "sha256-QEHHCRYr7BMlq/WqjPJ6JVzEd8Y0sV7jEEEccB/ECpY=";
+    hash = "sha256-FZvUArrB37pKr7Ahv3iL5qGLIjjRIU1g/cZxOnLPHzI=";
   };
 
   nativeBuildInputs = [
