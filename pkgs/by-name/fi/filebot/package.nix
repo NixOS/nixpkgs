@@ -9,7 +9,7 @@
   zlib,
   libzen,
   libmediainfo,
-  curlWithGnuTls,
+  curl,
   libmms,
   glib,
   genericUpdater,
@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
     libzen
     libmediainfo
-    curlWithGnuTls
+    curl
     libmms
     glib
   ];

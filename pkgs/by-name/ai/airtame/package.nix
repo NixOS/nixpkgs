@@ -22,7 +22,7 @@
   pulseaudio,
   libGL,
   vulkan-loader,
-  curlWithGnuTls,
+  curl,
   libxrandr,
   libxfixes,
   libxext,
@@ -62,7 +62,7 @@ let
     pulseaudio
     libGL
     vulkan-loader
-    curlWithGnuTls
+    curl
   ]
   ++ xorgDeps;
 

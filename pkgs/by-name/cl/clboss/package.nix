@@ -5,7 +5,7 @@
   autoconf-archive,
   autoreconfHook,
   pkg-config,
-  curlWithGnuTls,
+  curl,
   libev,
   libunwind,
   sqlite,
@@ -33,12 +33,12 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     libev
     libunwind
-    curlWithGnuTls
+    curl
     sqlite
   ];
 
   configureFlags = [
-    "CURL_CONFIG=${lib.getExe' (lib.getDev curlWithGnuTls) "curl-config"}"
+    "CURL_CONFIG=${lib.getExe' (lib.getDev curl) "curl-config"}"
   ];
 
   enableParallelBuilding = true;

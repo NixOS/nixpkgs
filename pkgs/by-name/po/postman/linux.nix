@@ -9,7 +9,7 @@
   atk,
   cairo,
   cups,
-  curlWithGnuTls,
+  curl,
   dbus,
   expat,
   fontconfig,
@@ -112,7 +112,7 @@ stdenv.mkDerivation {
           at-spi2-core
           cairo
           cups
-          curlWithGnuTls
+          curl
           dbus
           expat
           fontconfig

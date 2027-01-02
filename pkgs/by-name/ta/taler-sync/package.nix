@@ -5,7 +5,7 @@
   autoreconfHook,
   libgcrypt,
   pkg-config,
-  curlWithGnuTls,
+  curl,
   gnunet,
   jansson,
   libmicrohttpd,
@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    curlWithGnuTls
+    curl
     gnunet
     jansson
     libgcrypt
