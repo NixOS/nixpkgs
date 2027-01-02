@@ -1,8 +1,8 @@
 {
-  lib,
   stdenvNoCC,
   fetchzip,
   moralerspace,
+  installFonts,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -14,13 +14,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     hash = "sha256-FDiWiqIAFoiA1SFCv7ff5kCfPcKTbSxxGBWHOljQYVg=";
   };
 
-  installPhase = ''
-    runHook preInstall
-
-    install -Dm644 *.ttf -t $out/share/fonts/moralerspace-jpdoc
-
-    runHook postInstall
-  '';
+  nativeBuildInputs = [ installFonts ];
 
   passthru = {
     inherit (moralerspace) updateScript;
