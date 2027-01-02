@@ -5,6 +5,7 @@
   virtiofsd,
   ruff,
   setuptools,
+  pydantic,
   ty,
   makeBinaryWrapper,
   darwin,
@@ -29,6 +30,8 @@ buildPythonApplication {
     ruff
     ty
   ];
+
+  dependencies = [ pydantic ];
 
   checkPhase = ''
     echo -e "\x1b[32m## run ty\x1b[0m"
