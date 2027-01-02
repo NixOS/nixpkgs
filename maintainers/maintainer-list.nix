@@ -16991,6 +16991,11 @@
     githubId = 31388299;
     name = "Leonardo Eugênio";
   };
+  lemonilemon = {
+    name = "lemonilemon";
+    github = "lemonilemon";
+    githubId = 87176609;
+  };
   lenianiva = {
     name = "Leni Aniva";
     email = "aniva@stanford.edu";
