@@ -70,37 +70,33 @@ buildNpmPackage (finalAttrs: {
 
   dontNpmPrune = true;
 
+  # Reinstall only what the coding-agent needs at runtime. `npm prune`, even with
+  # --workspace, keeps the dependencies of all the other workspaces.
   preInstall = ''
-    npm prune --omit=dev --no-save
+    npm ci --omit=dev --ignore-scripts --workspace="$npmWorkspace"
   '';
 
-  # npm workspace symlinks in the output point into packages/ and apps/ which
-  # don't exist there. Replace runtime deps with built content and
-  # delete the rest.
+  # npm links workspace packages into packages/, which doesn't exist in the
+  # output. Replace those links with the files upstream publishes.
   postInstall = ''
-    local nm="$out/lib/node_modules/pi-monorepo/node_modules"
+    local scope="$out/lib/node_modules/pi-monorepo/node_modules/@earendil-works"
 
-    # Replace workspace deps needed at runtime with real copies
-    for ws in @earendil-works/chord:packages/chord \
-              @earendil-works/pi-ai:packages/ai \
-              @earendil-works/pi-agent-core:packages/agent \
-              @earendil-works/pi-codemode:packages/codemode \
-              @earendil-works/pi-durable:packages/durable \
-              @earendil-works/pi-env:packages/env \
-              @earendil-works/pi-mcp:packages/mcp \
-              @earendil-works/pi-schema:packages/schema \
-              @earendil-works/pi-telemetry:packages/telemetry \
-              @earendil-works/pi-tui:packages/tui; do
-      IFS=: read -r pkg src <<< "$ws"
-      rm "$nm/$pkg"
-      cp -r "$src" "$nm/$pkg"
+    # The coding-agent itself is already installed
+    rm "$scope/pi-coding-agent" "$scope/../.bin/pi"
+
+    for link in $(find "$scope" -type l); do
+      src=$(readlink -f "node_modules/@earendil-works/$(basename "$link")")
+      rm "$link"
+      mkdir "$link"
+      # `npm pack` writes to the cache, which is read-only
+      npm_config_cache="$HOME/.npm" npm pack "$src" --ignore-scripts --pack-destination "$link"
+      tar -xzf "$link"/*.tgz -C "$link" --strip-components=1
+      rm "$link"/*.tgz
+      # Dependencies whose version conflicts with the hoisted one
+      if [ -d "$src/node_modules" ]; then
+        cp -r "$src/node_modules" "$link"
+      fi
     done
-
-    # Delete remaining workspace symlinks
-    find "$nm" -type l \( -lname '*/packages/*' -o -lname '*/apps/*' \) -delete
-
-    # Clean up now-dangling .bin symlinks
-    find "$nm/.bin" -xtype l -delete
   '';
 
   postFixup = ''
