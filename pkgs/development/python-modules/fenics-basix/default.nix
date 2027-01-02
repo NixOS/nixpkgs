@@ -1,14 +1,12 @@
 {
   lib,
   buildPythonPackage,
-  fetchFromGitHub,
+  fenics-basix,
   scikit-build-core,
   nanobind,
   cmake,
   ninja,
   pkg-config,
-  blas,
-  lapack,
   numpy,
   sympy,
   scipy,
@@ -20,15 +18,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "fenics-basix";
-  version = "0.11.0";
+  inherit (fenics-basix) version src;
   pyproject = true;
 
-  src = fetchFromGitHub {
-    owner = "fenics";
-    repo = "basix";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-MBrK7O3iQ0XFONebbAFXBom9i985EyTAXrOlSMiIpk8=";
-  };
+  preConfigure = ''
+    cd python
+  '';
 
   dontUseCmakeConfigure = true;
 
@@ -43,20 +38,17 @@ buildPythonPackage (finalAttrs: {
     pkg-config
   ];
 
+  buildInputs = [
+    fenics-basix
+  ];
+
   dependencies = [
     numpy
   ];
 
-  buildInputs = [
-    blas
-    lapack
-  ];
-
-  cmakeFlags = [
-    # Prefer finding BLAS and LAPACK via pkg-config.
-    # Avoid using the Accelerate.framework from the Darwin SDK.
-    # Also, avoid mistaking BLAS for LAPACK.
-    (lib.cmakeBool "BLA_PREFER_PKGCONFIG" true)
+  # The extension links libbasix; keep the C++ library available to dependents.
+  propagatedBuildInputs = [
+    fenics-basix
   ];
 
   pythonImportsCheck = [
@@ -72,10 +64,14 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
   ];
 
+  preCheck = ''
+    cd ../test
+  '';
+
   meta = {
     homepage = "https://fenicsproject.org";
     downloadPage = "https://github.com/fenics/basix";
-    description = "Finite element definition and tabulation runtime library";
+    description = "Basix Python interface";
     changelog = "https://github.com/fenics/basix/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ qbisi ];
