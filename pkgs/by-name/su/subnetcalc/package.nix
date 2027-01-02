@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "subnetcalc";
-  version = "2.7.5";
+  version = "3.0.2";
 
   src = fetchFromGitHub {
     owner = "dreibh";
     repo = "subnetcalc";
     tag = "subnetcalc-${finalAttrs.version}";
-    hash = "sha256-xMWEd8F6tQuKVL4aybdwsidBbmPItuNd6iCZUfzjVLA=";
+    hash = "sha256-oQCMH6sGpWVkZsoMrJ3mX5wASO7y9HP4v1DkrBNILaM=";
   };
 
   nativeBuildInputs = [
