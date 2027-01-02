@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation {
   pname = "memtest86-efi";
-  version = "9.3.1000";
+  version = "11.7.2000";
 
   src = fetchzip {
     # We're using the Internet Archive Wayback Machine because the company developing MemTest86 has stopped providing a versioned download link for the latest version:
     # https://forums.passmark.com/memtest86/44494-version-8-1-distribution-file-is-not-versioned
-    url = "https://web.archive.org/web/20211111004725/https://www.memtest86.com/downloads/memtest86-usb.zip";
-    sha256 = "sha256-GJdZCUFw1uX4HcaaAy5QqDGNqHTFtrqla13wF7xCAaM=";
+    url = "https://web.archive.org/web/20261208203633/https://www.memtest86.com/downloads/memtest86-usb.zip";
+    hash = "sha256-oaJQyeVyZJmEmipxBNO6b/BCaRXzaAKz295vHAIJn6k=";
     stripRoot = false;
   };
 
