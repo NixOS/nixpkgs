@@ -13,6 +13,8 @@
   bash,
   testers,
   nixosTests,
+  writeShellScript,
+  nix-update,
 }:
 let
   gradle = gradle_9;
@@ -117,6 +119,11 @@ stdenv.mkDerivation (finalAttrs: {
       } \
       --set JAVA_HOME ${openjdk.home} \
       --run 'export NXF_OPTS="-Duser.name=''$USER''${NXF_OPTS:+ ''$NXF_OPTS}"'
+  '';
+
+  passthru.updateScript = writeShellScript "update-nextflow" ''
+    ${lib.getExe nix-update} nextflow --version-regex '^v(\d+\.\d+\.\d+)$'
+    $(nix-build -A nextflow.mitmCache.updateScript --no-out-link)
   '';
 
   passthru.tests.default = nixosTests.nextflow;
