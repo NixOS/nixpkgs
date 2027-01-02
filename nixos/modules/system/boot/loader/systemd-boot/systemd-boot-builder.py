@@ -410,7 +410,9 @@ def boot_file(
     boot_entry = (
         [
             f"title {title}",
-            f"version {generation}",
+            f"version {generation}~{specialisation}"
+            if specialisation
+            else f"version {generation}",
             f"linux /{str(kernel.path)}",
             f"initrd /{str(initrd.path)}",
         ]
