@@ -14,6 +14,7 @@
   platformdirs,
 
   # tests
+  cacert,
   pytest-mock,
   pytestCheckHook,
   vermin,
@@ -45,6 +46,7 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "python_discovery" ];
 
   nativeCheckInputs = [
+    cacert
     pytest-mock
     pytestCheckHook
     vermin
