@@ -16390,6 +16390,12 @@
     email = "dev@michaelpetersen.io";
     githubId = 72793125;
   };
+  kryoseu = {
+    email = "me@kryoseu.com";
+    github = "kryoseu";
+    githubId = 200557503;
+    name = "Kulana Kryoseu";
+  };
   krzaczek = {
     name = "Pawel Krzaczkowski";
     email = "pawel@printu.pl";
@@ -31393,6 +31399,13 @@
     githubId = 1733846;
     matrix = "@ty:tjll.net";
     name = "Tyler Langlois";
+  };
+  tylerstyle = {
+    email = "tylerstyle@tergelius.de";
+    github = "tylerstyle";
+    githubId = 57803;
+    matrix = "@tylerstyle:tergelius.de";
+    name = "Ronny Terhuerne";
   };
   tylervick = {
     email = "nix@tylervick.com";
