@@ -21,14 +21,17 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-RPuJAukcfVjZHZQ+a/bxADhY3BJKmSe3S/6eHUG3kYQ=";
   };
 
+  patches = [
+    # https://github.com/pytest-dev/pytest-forked/pull/112
+    ./fix-pytest-9.2.patch
+  ];
+
   build-system = [
     setuptools
     setuptools-scm
   ];
 
   buildInputs = [ pytest ];
-
-  doCheck = false; # tests lack compat with recent pytest versions
 
   nativeCheckInputs = [
     pytestCheckHook
