@@ -17,22 +17,22 @@ let
     filter
     foldl'
     functionArgs
-    getAttrFromPath
-    genericClosure
+    genAttrs
     genList
+    genericClosure
+    getAttrFromPath
     head
     id
     init
     isAttrs
     isFunction
-    oldestSupportedReleaseIsAtLeast
     isList
     isString
     last
     length
     mapAttrs
     mapAttrsToList
-    min
+    oldestSupportedReleaseIsAtLeast
     optional
     optionalAttrs
     optionalString
@@ -40,10 +40,10 @@ let
     recursiveUpdate
     remove
     reverseList
-    sort
-    sortOn
     seq
     setAttrByPath
+    sort
+    sortOn
     substring
     take
     trace
@@ -429,10 +429,10 @@ let
       loadModule =
         m:
         if isFunction m then
-          fallbackKey: unifyModuleSyntax' (applyModuleArgs' fallbackKey m) fallbackKey
+          fallbackKey: unifyModuleSyntax (applyModuleArgs' fallbackKey m) fallbackKey
         else if isAttrs m then
           if m._type or "module" == "module" then
-            unifyModuleSyntax' m
+            unifyModuleSyntax m
           else if m._type == "if" || m._type == "override" then
             loadModule { config = m; }
           else
@@ -463,7 +463,7 @@ let
             contents = import m;
             path = (toString m);
           in
-          unifyModuleSyntax' (
+          unifyModuleSyntax (
             if isFunction contents then applyModuleArgs' path contents else contents
           ) path path;
 
@@ -666,11 +666,9 @@ let
     Massage a module into canonical form, that is, a set consisting
     of ‘options’, ‘config’ and ‘imports’ attributes.
 
-    In the future, this will no longer be accessible outside of Nixpkgs.
-
     # Inputs
 
-    `file`
+    `m`
 
     : 1\. Function argument
 
@@ -678,37 +676,11 @@ let
 
     : 2\. Function argument
 
-    `m`
+    `file`
 
     : 3\. Function argument
   */
   unifyModuleSyntax =
-    file: key: m:
-    # Internal representation uses
-    unifyModuleSyntax' m key file;
-
-  /**
-    Massage a module into canonical form, that is, a set consisting
-    of ‘options’, ‘config’ and ‘imports’ attributes.
-
-    This is the same as `unifyModuleSyntax`, just with the order of the
-    parameters changed for better partial application.
-
-    # Inputs
-
-    `m`
-
-    : 1\. Function argument
-
-    `key`
-
-    : 2\. Function argument
-
-    `file`
-
-    : 3\. Function argument
-  */
-  unifyModuleSyntax' =
     let
       attrsToRemove = [
         "_class"
@@ -790,10 +762,6 @@ let
           else
             removeAttrs m shorthandAttrsToRemove;
       };
-
-  # TODO: remove, now unused
-  applyModuleArgsIfFunction =
-    key: f: args@{ config, ... }: if isFunction f then applyModuleArgs args key f else f;
 
   # Module arguments are resolved in a strict manner when attribute set
   # deconstruction is used.  As the arguments are now defined with the
@@ -917,8 +885,34 @@ let
           (
             name: decls:
             # We're descending into attribute ‘name’.
-            # Fast path for the overwhelmingly common case: a single option declaration.
+            #
+            # This chain of conditions may look like duplicate computations are
+            # performed, but testing with a minimal NixOS config (defined below)
+            # that makes 75,000 calls to this function, we have:
+            #
+            # 1. A single option decl in 88% of calls
+            # 2. No option decls in 11% of calls.
+            # 3. Multiple option decls (either some or all) in 14 calls
+            #
+            # We only have to loop again for case 3, so duplication
+            # in 14 cases is fine.
+            #
+            # The minimal config was defined with this expression:
+            #
+            # let nixos = import ./nixos/lib/eval-config.nix {
+            #   modules = [
+            #     ./nixos/modules/profiles/minimal.nix
+            #     {
+            #       fileSystems."/" = {
+            #         device = "/dev/sda1";
+            #         fsType = "ext4";
+            #       };
+            #       boot.loader.grub.devices = [ "/dev/sda" ];
+            #     }
+            #   ];
+            # }; in nixos.config.system.build.toplevel
             if length decls == 1 && (head decls).options._type or null == "option" then
+              # Fast path for the overwhelmingly common case: a single option declaration.
               {
                 matchedOptions = evalSingleOptionDecl (prefix ++ [ name ]) (head decls) (
                   rawDefinitionsByName.${name} or [ ]
@@ -932,65 +926,7 @@ let
                   m.options ? _type
                   && (m.options._type == "option" || throwDeclarationTypeError loc m.options._type m._file);
               in
-              if all isOptionDecl decls then
-                {
-                  matchedOptions = evalOptionValue loc (mergeOptionDecls loc decls) (
-                    rawDefinitionsByName.${name} or [ ]
-                  );
-                }
-              # This may look like duplicate computations are performed,
-              # but testing with a minimal NixOS config (defined below):
-              #
-              # 1. In 87% of cases, the fast path above applies
-              # 2. In 12% of cases, there's only one decl and we short-circuit
-              # 3. In another 1% of cases, we loop again and short-circuit when
-              #    any isOptionDecl decls` fails
-              # 4. In the final case, we pass the `any` and have to refilter.
-              #    This only triggers in 2 of the 50000 calls to this function.
-              #
-              # The minimal config was defined with this expression:
-              #
-              # let nixos = import ./nixos/lib/eval-config.nix {
-              #   modules = [
-              #     ./nixos/modules/profiles/minimal.nix
-              #     {
-              #       fileSystems."/" = {
-              #         device = "/dev/sda1";
-              #         fsType = "ext4";
-              #       };
-              #       boot.loader.grub.devices = [ "/dev/sda" ];
-              #     }
-              #   ];
-              # }; in nixos.config.system.build.toplevel
-              else if length decls != 1 && any isOptionDecl decls then
-                let
-                  optionDecls = filter isOptionDecl decls;
-                in
-                if
-                  all (x: x.options.type.name or null == "submodule") optionDecls
-                # Raw options can only be merged into submodules. Merging into
-                # attrsets might be nice, but ambiguous. Suppose we have
-                # attrset as a `attrsOf submodule`. User declares option
-                # attrset.foo.bar, this could mean:
-                #  a. option `bar` is only available in `attrset.foo`
-                #  b. option `foo.bar` is available in all `attrset.*`
-                #  c. reject and require "<name>" as a reminder that it behaves like (b).
-                #  d. magically combine (a) and (c).
-                # All of the above are merely syntax sugar though.
-                then
-                  {
-                    matchedOptions = evalOptionValue loc (mergeOptionDecls loc (map optionTreeToOption decls)) (
-                      rawDefinitionsByName.${name} or [ ]
-                    );
-                  }
-                else
-                  let
-                    nonOptions = filter (m: m.options._type or null != "option") decls;
-                  in
-                  throw "The option `${showOption loc}' in module `${(head optionDecls)._file}' would be a parent of the following options, but its type `${
-                    (head optionDecls).options.type.description or "<no description>"
-                  }' does not support nested options.\n${showRawDecls loc nonOptions}"
-              else
+              if !any isOptionDecl decls then
                 let
                   # The definitions of 'name' with properties pushed down one level.
                   nested = mergeModules' loc decls (
@@ -1007,6 +943,38 @@ let
                     else
                       map (def: def // { prefix = [ name ] ++ def.prefix; }) nested.unmatchedDefns;
                 }
+              else
+                let
+                  optionDecls = filter isOptionDecl decls;
+                in
+                if length optionDecls == length decls then
+                  {
+                    matchedOptions = evalOptionValue loc (mergeOptionDecls loc decls) (
+                      rawDefinitionsByName.${name} or [ ]
+                    );
+                  }
+                else if all (x: x.options.type.name or null == "submodule") optionDecls then
+                  # Raw options can only be merged into submodules. Merging into
+                  # attrsets might be nice, but ambiguous. Suppose we have
+                  # attrset as a `attrsOf submodule`. User declares option
+                  # attrset.foo.bar, this could mean:
+                  #  a. option `bar` is only available in `attrset.foo`
+                  #  b. option `foo.bar` is available in all `attrset.*`
+                  #  c. reject and require "<name>" as a reminder that it behaves like (b).
+                  #  d. magically combine (a) and (c).
+                  # All of the above are merely syntax sugar though.
+                  {
+                    matchedOptions = evalOptionValue loc (mergeOptionDecls loc (map optionTreeToOption decls)) (
+                      rawDefinitionsByName.${name} or [ ]
+                    );
+                  }
+                else
+                  let
+                    nonOptions = filter (m: m.options._type or null != "option") decls;
+                  in
+                  throw "The option `${showOption loc}' in module `${(head optionDecls)._file}' would be a parent of the following options, but its type `${
+                    (head optionDecls).options.type.description or "<no description>"
+                  }' does not support nested options.\n${showRawDecls loc nonOptions}"
           )
           (
             map (
@@ -1223,7 +1191,13 @@ let
           [
             {
               file = _file;
-              value = mkOptionDefault options.default;
+              # Inlined `mkOptionDefault options.default`, since this is an
+              # extremely hot function
+              value = {
+                _type = "override";
+                priority = mkOptionDefaultPrio;
+                content = options.default;
+              };
             }
           ]
           ++ defs
@@ -1295,7 +1269,13 @@ let
           [
             {
               file = head opt.declarations;
-              value = mkOptionDefault opt.default;
+              # Inlined `mkOptionDefault opt.default`, since this is an
+              # extremely hot function
+              value = {
+                _type = "override";
+                priority = mkOptionDefaultPrio;
+                content = opt.default;
+              };
             }
           ]
           ++ defs
@@ -1368,131 +1348,132 @@ let
     '';
 
   # Merge definitions of a value of a given type.
-  mergeDefinitions = loc: type: defs: rec {
-    defsFinal' =
-      # Fast path: the overwhelming majority of options have exactly one
-      # definition whose value carries no property wrapper
-      # (mkIf/mkMerge/mkOverride/mkOrder/definition). In that case the
-      # discharge/filter/sort pipeline below is a no-op but still allocates
-      # several intermediate lists and closures. Detect it up front and hand the
-      # original singleton straight to the type merge.
-      if
-        length defs == 1
-        && addErrorContext "while evaluating definitions from `${(head defs).file}':" (
-          !(head defs).value ? _type
-        )
-      then
-        {
-          values = defs;
-          highestPrio = defaultOverridePriority;
-        }
-      else
-        let
-          # Process mkMerge and mkIf properties.
-          defsNormalized = concatMap (
-            { file, value, ... }@def:
-            addErrorContext "while evaluating definitions from `${file}':" (
-              if value ? _type then
-                map (
-                  v:
-                  if v._type or null == "definition" then
-                    v
-                  else
-                    {
-                      inherit file;
-                      value = v;
-                    }
-                ) (dischargeProperties value)
+  mergeDefinitions =
+    let
+      normalizeDefs = concatMap (
+        { file, value, ... }@def:
+        addErrorContext "while evaluating definitions from `${file}':" (
+          if value ? _type then
+            map (
+              v:
+              if v._type or null == "definition" then
+                v
               else
-                [
-                  def
-                ]
-            )
-          ) defs;
-
-          # Process mkOverride properties.
-          defsFiltered = filterOverrides' defsNormalized;
-        in
-        {
-          values =
-            # Sort mkOrder properties.
-            if any (def: def.value._type or "" == "order") defsFiltered.values then
-              sortProperties defsFiltered.values
-            else
-              defsFiltered.values;
-          highestPrio = defsFiltered.highestPrio;
-        };
-    defsFinal = defsFinal'.values;
-
-    # Type-check the remaining definitions, and merge them. Or throw if no definitions.
-    mergedValue =
-      if isDefined then
-        if type.merge ? v2 then
-          # check and merge share the same closure
-          # .headError is either not-present, null, or a string describing the error
-          if checkedAndMerged.headError or null != null then
-            throw "A definition for option `${showOption loc}' is not of type `${type.description}'. TypeError: ${checkedAndMerged.headError.message}"
+                {
+                  inherit file;
+                  value = v;
+                }
+            ) (dischargeProperties value)
           else
-            checkedAndMerged.value
-        else if all (def: type.check def.value) defsFinal then
-          type.merge loc defsFinal
+            [
+              def
+            ]
+        )
+      );
+    in
+    loc: type: defs: rec {
+      defsFinal' =
+        # Fast path: the overwhelming majority of options have exactly one
+        # definition whose value carries no property wrapper
+        # (mkIf/mkMerge/mkOverride/mkOrder/definition). In that case the
+        # discharge/filter/sort pipeline below is a no-op but still allocates
+        # several intermediate lists and closures. Detect it up front and hand the
+        # original singleton straight to the type merge.
+        if
+          length defs == 1
+          && addErrorContext "while evaluating definitions from `${(head defs).file}':" (
+            !(head defs).value ? _type
+          )
+        then
+          {
+            values = defs;
+            highestPrio = defaultOverridePriority;
+          }
         else
           let
-            allInvalid = filter (def: !type.check def.value) defsFinal;
+            # Process mkOverride properties.
+            defsFiltered = filterOverrides' (normalizeDefs defs);
           in
-          throw "A definition for option `${showOption loc}' is not of type `${type.description}'. Definition values:${showDefs allInvalid}"
-      else if type.emptyValue ? value then
-        type.emptyValue.value
-      else
-        # (nixos-option detects this specific error message and gives it special
-        # handling.  If changed here, please change it there too.)
-        throw
-          "The option `${showOption loc}' was accessed but has no value defined. Try setting the option.";
+          {
+            values =
+              # Sort mkOrder properties.
+              if any (def: def.value._type or "" == "order") defsFiltered.values then
+                sortProperties defsFiltered.values
+              else
+                defsFiltered.values;
+            highestPrio = defsFiltered.highestPrio;
+          };
+      defsFinal = defsFinal'.values;
 
-    checkedAndMerged =
-      (
-        # This function (which is immediately applied) checks that type.merge
-        # returns the proper attrset.
-        # Once use of the merge.v2 feature has propagated, consider removing this
-        # for an estimated one thousandth performance improvement (NixOS by nr.thunks).
-        {
-          headError,
-          value,
-          valueMeta,
-        }@args:
-        args
-      )
-        (
+      # Type-check the remaining definitions, and merge them. Or throw if no definitions.
+      mergedValue =
+        if isDefined then
           if type.merge ? v2 then
-            if type.check.isV2MergeCoherent or false then
-              let
-                r = type.merge.v2 {
-                  inherit loc;
-                  defs = defsFinal;
-                };
-              in
-              r
-              // {
-                valueMeta = r.valueMeta // {
-                  _internal = {
-                    inherit type;
-                  };
-                };
-              }
+            # check and merge share the same closure
+            # .headError is either not-present, null, or a string describing the error
+            if checkedAndMerged.headError or null != null then
+              throw "A definition for option `${showOption loc}' is not of type `${type.description}'. TypeError: ${checkedAndMerged.headError.message}"
             else
-              throwNoV2MergeCoherence loc type
+              checkedAndMerged.value
+          else if all (def: type.check def.value) defsFinal then
+            type.merge loc defsFinal
           else
-            {
-              headError = null;
-              value = mergedValue;
-              valueMeta = { };
-            }
-        );
+            let
+              allInvalid = filter (def: !type.check def.value) defsFinal;
+            in
+            throw "A definition for option `${showOption loc}' is not of type `${type.description}'. Definition values:${showDefs allInvalid}"
+        else if type.emptyValue ? value then
+          type.emptyValue.value
+        else
+          # (nixos-option detects this specific error message and gives it special
+          # handling.  If changed here, please change it there too.)
+          throw
+            "The option `${showOption loc}' was accessed but has no value defined. Try setting the option.";
 
-    isDefined = defsFinal != [ ];
+      checkedAndMerged =
+        (
+          # This function (which is immediately applied) checks that type.merge
+          # returns the proper attrset.
+          # Once use of the merge.v2 feature has propagated, consider removing this
+          # for an estimated one thousandth performance improvement (NixOS by nr.thunks).
+          {
+            headError,
+            value,
+            valueMeta,
+          }@args:
+          args
+        )
+          (
+            if type.merge ? v2 then
+              if type.check.isV2MergeCoherent or false then
+                let
+                  r = type.merge.v2 {
+                    inherit loc;
+                    defs = defsFinal;
+                  };
+                in
+                r
+                // {
+                  valueMeta = r.valueMeta // {
+                    _internal = {
+                      inherit type;
+                    };
+                  };
+                }
+              else
+                throwNoV2MergeCoherence loc type
+            else
+              {
+                headError = null;
+                value = mergedValue;
+                valueMeta = { };
+              }
+          );
 
-    optionalValue = if isDefined then { value = mergedValue; } else { };
-  };
+      isDefined = defsFinal != [ ];
+
+      optionalValue = if isDefined then { value = mergedValue; } else { };
+    };
 
   /**
     Given a config set, expand mkMerge properties, and push down the
@@ -1509,6 +1490,11 @@ let
     This transform is the critical step that allows mkIf conditions
     to refer to the full configuration without creating an infinite
     recursion.
+
+    This function only works if `cfg` needs discharging. Callers should check
+    first:
+
+      if cfg ? _type then pushDownProperties cfg else [ cfg ]
 
     # Inputs
 
@@ -1540,16 +1526,18 @@ let
           [ content ];
     in
     cfg:
-    if cfg ? _type then
-      if cfg._type == "if" then
-        pushDownContent (_: mkIf cfg.condition) cfg.content
-      else if cfg._type == "merge" then
-        concatMap pushDownProperties cfg.contents
-      else if cfg._type == "override" then
-        pushDownContent (_: mkOverride cfg.priority) cfg.content
-      # FIXME: handle mkOrder?
-      else
-        [ cfg ]
+    if cfg._type == "if" then
+      # Inlined `mkIf cfg.condition`, since this is a very hot function
+      pushDownContent (_: content: {
+        _type = "if";
+        condition = cfg.condition;
+        inherit content;
+      }) cfg.content
+    else if cfg._type == "merge" then
+      concatMap (cfg: if cfg ? _type then pushDownProperties cfg else [ cfg ]) cfg.contents
+    else if cfg._type == "override" then
+      pushDownContent (_: mkOverride cfg.priority) cfg.content
+    # FIXME: handle mkOrder?
     else
       [ cfg ];
 
@@ -1564,6 +1552,11 @@ let
 
     yields ‘[ 1 2 ]’.
 
+    This function only works if the def needs discharging. Callers should check
+    first:
+
+      if def ? _type then dischargeProperties def else [ def ]
+
     # Inputs
 
     `def`
@@ -1572,18 +1565,15 @@ let
   */
   dischargeProperties =
     def:
-    if def ? _type then
-      if def._type == "if" then
-        if def.condition == true then
-          dischargeProperties def.content
-        else if def.condition == false then
-          [ ]
-        else
-          throw "‘mkIf’ called with a non-Boolean condition"
-      else if def._type == "merge" then
-        concatMap dischargeProperties def.contents
+    if def._type == "if" then
+      if def.condition == true then
+        if def.content ? _type then dischargeProperties def.content else [ def.content ]
+      else if def.condition == false then
+        [ ]
       else
-        [ def ]
+        throw "‘mkIf’ called with a non-Boolean condition"
+    else if def._type == "merge" then
+      concatMap (def: if def ? _type then dischargeProperties def else [ def ]) def.contents
     else
       [ def ];
 
@@ -1618,9 +1608,26 @@ let
   filterOverrides' =
     let
       getPrio =
-        def: if def.value._type or "" == "override" then def.value.priority else defaultOverridePriority;
+        { value, ... }:
+        if value._type or null == "override" then value.priority else defaultOverridePriority;
+
       strip =
-        def: if def.value._type or "" == "override" then def // { value = def.value.content; } else def;
+        { value, file, ... }@def:
+        if value._type or null == "override" then
+          {
+            inherit file;
+            value = value.content;
+          }
+        else
+          def;
+
+      getMinPrio = foldl' (
+        prev: def:
+        let
+          prio = getPrio def;
+        in
+        if prio < prev then prio else prev
+      ) 9999;
     in
     defs:
     # Optimize for the singleton case, equivalent to the `else` clause.
@@ -1631,7 +1638,7 @@ let
       }
     else
       let
-        highestPrio = foldl' (prio: def: min (getPrio def) prio) 9999 defs;
+        highestPrio = getMinPrio defs;
       in
       {
         values = concatMap (def: if getPrio def == highestPrio then [ (strip def) ] else [ ]) defs;
@@ -1713,7 +1720,7 @@ let
                 inherit value;
               };
             }
-          )) (pushDownProperties value)
+          )) (if value ? _type then pushDownProperties value else [ value ])
         ) opt.definitionsWithLocations
       );
     in
@@ -1808,7 +1815,8 @@ let
   /**
     Labels a definition with the priority of option declaration defaults.
   */
-  mkOptionDefault = mkOverride 1500;
+  mkOptionDefault = mkOverride mkOptionDefaultPrio;
+  mkOptionDefaultPrio = 1500;
 
   /**
     Labels a definition with the priority used in config sections of non-user modules to set a default.
@@ -2478,22 +2486,20 @@ let
   };
 
   private =
-    mapAttrs
+    genAttrs
+      [
+        "dischargeProperties"
+        "mergeModules"
+        "mergeModules'"
+        "pushDownProperties"
+        "unifyModuleSyntax"
+        "applyModuleArgsIfFunction"
+        "collectModules"
+      ]
       (
         k:
-        warn "External use of `lib.modules.${k}` is deprecated. If your use case isn't covered by non-deprecated functions, we'd like to know more and perhaps support your use case well, instead of providing access to these low level functions. In this case please open an issue in https://github.com/nixos/nixpkgs/issues/."
-      )
-      {
-        inherit
-          applyModuleArgsIfFunction
-          dischargeProperties
-          mergeModules
-          mergeModules'
-          pushDownProperties
-          unifyModuleSyntax
-          ;
-        collectModules = collectModules null;
-      };
+        throw "External use of `lib.modules.${k}` is deprecated. If your use case isn't covered by non-deprecated functions, we'd like to know more and perhaps support your use case well, instead of providing access to these low level functions. In this case please open an issue in https://github.com/nixos/nixpkgs/issues/."
+      );
 
   /**
     Error messages produced by the module system.
