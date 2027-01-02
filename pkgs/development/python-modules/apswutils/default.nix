@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "apswutils";
-  version = "0.1.2";
+  version = "0.1.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AnswerDotAI";
     repo = "apswutils";
     tag = finalAttrs.version;
-    hash = "sha256-lqtgjQ4nhmcf52mFeXdFxvd8WNsDDR9PEeWAncBX46g=";
+    hash = "sha256-/2sIE3P9tdxir08nGIWcb5J2usvfcifzkOavwkg51KY=";
   };
 
   build-system = [
