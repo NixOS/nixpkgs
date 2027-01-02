@@ -28,6 +28,8 @@ let
     warn
     all
     groupBy
+    escape
+    stringToCharacters
     ;
 
   inherit (lib.lists)
@@ -74,6 +76,9 @@ let
   # If we're in hydra, we can dispense with the more verbose error
   # messages and make problems easier to spot.
   inHydra = config.inHydra or false;
+
+  # For CPEs. Note: `-`, `_`, and `.` don't need escaping, `:` is the delimiter, and `*` is a frequently used wildcard.
+  escapeFormattedString = escape (stringToCharacters "`~!@#$%^&()+=[]{}'\",<>?/\\;|");
 
   allowUnfree = config.allowUnfree || getEnv "NIXPKGS_ALLOW_UNFREE" == "1";
 
@@ -437,7 +442,7 @@ let
       target_hw,
       other,
     }:
-    "cpe:2.3:${part}:${vendor}:${product}:${version}:${update}:${edition}:${language}:${sw_edition}:${target_sw}:${target_hw}:${other}";
+    escapeFormattedString "cpe:2.3:${part}:${vendor}:${product}:${version}:${update}:${edition}:${language}:${sw_edition}:${target_sw}:${target_hw}:${other}";
   possibleCPEPartsFuns = [
     (vendor: version: {
       success = true;
