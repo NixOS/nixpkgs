@@ -12,19 +12,20 @@
 
   # tests
   pytestCheckHook,
+  pytest-benchmark,
   scipy,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "uncertainties";
-  version = "3.2.4";
+  version = "3.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "lmfit";
     repo = "uncertainties";
-    tag = version;
-    hash = "sha256-XfEiE27azEBNCZ6sIBncJI1cYocoXwgxEkclVgR5O34=";
+    tag = finalAttrs.version;
+    hash = "sha256-eLR+32KHPFeJEIyVcPQysihsMxh1xjvan01IMhR5t0w=";
   };
 
   build-system = [
@@ -36,9 +37,10 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     pytestCheckHook
+    pytest-benchmark
     scipy
   ]
-  ++ optional-dependencies.arrays;
+  ++ finalAttrs.passthru.optional-dependencies.arrays;
 
   disabledTests = [
     # Flaky tests, see: https://github.com/lmfit/uncertainties/issues/343
@@ -56,4 +58,4 @@ buildPythonPackage rec {
     ];
     license = lib.licenses.bsd3;
   };
-}
+})
