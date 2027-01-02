@@ -9,13 +9,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cgtcalc";
-  version = "0.1.0-unstable-2026-12-03";
+  version = "0.1.0-unstable-2026-12-27";
 
   src = fetchFromGitHub {
     owner = "mattjgalloway";
     repo = "cgtcalc";
-    rev = "67799a9b666d4050d47a0e3338578579c5c465c1";
-    hash = "sha256-uCCd3xFbeabNMZjglJDobNtvcVZ+BFczzPEuVhwLQps=";
+    rev = "a350bffc54124e36655a0aa1d3770317a44d24fe";
+    hash = "sha256-EF+xyf93Ywkc99pM067Imch6oLzd5ZR/kN+6MxNCaso=";
   };
   nativeBuildInputs = [
     swift
@@ -26,6 +26,11 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) src;
     hash = "sha256-FBoYVbVMdSZ2q89h7Mcn6vlPNScTJqzoSJKS6wgUGwY=";
   };
+
+  postPatch = ''
+    substituteInPlace Tests/cgtcalcTests/CLITests.swift \
+      --replace-fail '"/bin/sleep"' "\"$(type -P sleep)\""
+  '';
 
   installPhase = ''
     runHook preInstall
