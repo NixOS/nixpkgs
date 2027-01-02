@@ -522,12 +522,12 @@ in
   minimal-tmux-status = mkTmuxPlugin {
     pluginName = "minimal-tmux-status";
     rtpFilePath = "minimal.tmux";
-    version = "0-unstable-2026-09-07";
+    version = "0-unstable-2026-10-30";
     src = fetchFromGitHub {
       owner = "semi710";
       repo = "minimal-tmux-status";
-      rev = "4e6fa277e6e3aa0bd7849012ecd6b70258627920";
-      hash = "sha256-4JE+08Ppb/OcIWKWeH0mjp7bO2SCosVHWTJ/fEwt1QU=";
+      rev = "55476bf82e57002d4790754321fe8c87cd6829f0";
+      hash = "sha256-M21OnqXAFQ+L6kdnsf8Eu/ELvJk0blXpZfNsJw2P3VE=";
     };
     meta = {
       description = "Minimal tmux status line plugin with prefix key indicator";
