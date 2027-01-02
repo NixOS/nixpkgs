@@ -32,13 +32,13 @@ assert enableViewer -> wrapGAppsHook3 != null;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "aravis";
-  version = "0.8.36";
+  version = "0.8.37";
 
   src = fetchFromGitHub {
     owner = "AravisProject";
     repo = "aravis";
     tag = finalAttrs.version;
-    hash = "sha256-4t3uGTE+Y8kPOmpl13B0ZixllRzNh9w1Bg7DfAqCg+Y=";
+    hash = "sha256-JVSiORBL3KVbfexXE6yDzwlfVATcfuQLRP/Pnjj7i7A=";
   };
 
   outputs = [
