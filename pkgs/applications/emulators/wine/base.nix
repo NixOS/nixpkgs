@@ -1,5 +1,6 @@
 {
   stdenv,
+  pkgsBuildHost,
   lib,
   buildPackages,
   pkgArches,
@@ -133,6 +134,8 @@ stdenv.mkDerivation (
     inherit version src;
 
     pname = prevName + pnameSuffix;
+
+    outputs = [ "out" "tools" ];
 
     # Fixes "Compiler cannot create executables" building wineWow with mingwSupport
     strictDeps = true;
@@ -283,6 +286,8 @@ stdenv.mkDerivation (
 
     configureFlags =
       prevConfigFlags
+      ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--with-wine-tools=${lib.getOutput "tools" pkgsBuildHost.wine64Packages.minimal}"
+      ++ lib.optional stdenv.hostPlatform.isStatic "--without-freetype" # no idea why, but it was failing with "checking for -lfreetype... <...>-musl-1.2.6-bin/bin/ldd: conftest: Not a valid dynamic program"
       ++ lib.optionals waylandSupport [ "--with-wayland" ]
       ++ lib.optionals vulkanSupport [ "--with-vulkan" ]
       ++ lib.optionals ((stdenv.hostPlatform.isDarwin && !xineramaSupport) || !x11Support) [
@@ -333,7 +338,11 @@ stdenv.mkDerivation (
       let
         links = prefix: pkg: "ln -s ${pkg} $out/${prefix}/${pkg.name}";
       in
-      lib.optionalString embedInstallers ''
+      ''
+        mkdir -p "$tools"
+        cp -avT tools "$tools/tools" # not a typo; grep `/configure` for `$wine_cv_toolsdir`
+      ''
+      + lib.optionalString embedInstallers ''
         mkdir -p $out/share/wine/gecko $out/share/wine/mono/
         ${lib.strings.concatStringsSep "\n" (
           (map (links "share/wine/gecko") geckos) ++ (map (links "share/wine/mono") monos)
