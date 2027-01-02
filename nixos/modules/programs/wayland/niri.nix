@@ -57,6 +57,10 @@ in
           # clobbering the PATH that niri-session imported into the user
           # manager and breaking spawn actions that rely on it.
           enableDefaultPath = false;
+          # Similarly, keep /etc/zoneinfo from niri-session, rather than
+          # overwriting it with the store path, breaking child processes
+          # that rely on the /etc/localtime symlink.
+          environment.TZDIR = null;
         };
 
         xdg.portal = {
