@@ -79,6 +79,8 @@ in
       openjdk11-bootstrap = temurin-bin.jdk-11;
       openjdk17-bootstrap = temurin-bin.jdk-17;
 
+      openjdk-source-bootstrap = callPackage ../development/compilers/openjdk/bootstrap/bootstrap.nix { };
+
       temurin-bin = lib.recurseIntoAttrs (
         let
           temurinLinux = import ../development/compilers/temurin-bin/jdk-linux.nix {
