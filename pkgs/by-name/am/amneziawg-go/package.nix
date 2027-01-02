@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "amneziawg-go";
-  version = "3.1.20261116";
+  version = "3.1.20261221";
 
   src = fetchFromGitHub {
     owner = "amnezia-vpn";
     repo = "amneziawg-go";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/FHxgB8mFm1qVhRMDS7GSGIiRLoPFCjm233eFH24FRY=";
+    hash = "sha256-9G0zlPnBAge70nWrMWQy/ECluht+q6/ZLb5D1KOpJu0=";
   };
 
   postPatch = ''
