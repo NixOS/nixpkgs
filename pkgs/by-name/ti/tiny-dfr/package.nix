@@ -69,6 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ];
     mainProgram = "tiny-dfr";
     maintainers = [ lib.maintainers.qyliss ];
+    teams = [ lib.teams.asahi ];
     platforms = lib.platforms.linux;
   };
 })

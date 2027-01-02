@@ -19595,6 +19595,8 @@ self: super: with self; {
 
   shamir-mnemonic = callPackage ../development/python-modules/shamir-mnemonic { };
 
+  shandy-sqlfmt = callPackage ../development/python-modules/shandy-sqlfmt { };
+
   shap = callPackage ../development/python-modules/shap { };
 
   shapely = callPackage ../development/python-modules/shapely { };
@@ -20493,8 +20495,6 @@ self: super: with self; {
   sqlcipher3-binary = callPackage ../development/python-modules/sqlcipher3-binary { };
 
   sqlcipher3-wheels = callPackage ../development/python-modules/sqlcipher3-wheels { };
-
-  sqlfmt = callPackage ../development/python-modules/sqlfmt { };
 
   sqlframe = callPackage ../development/python-modules/sqlframe { };
 

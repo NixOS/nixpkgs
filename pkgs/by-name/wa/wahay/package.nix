@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildGoModule,
   fetchFromGitHub,
   gnumake,
@@ -46,8 +45,8 @@ buildGoModule (finalAttrs: {
     writableTmpDirAsHomeHook
   ];
 
+  # Avoid Git invocation: Remove assignments starting with ‘$(shell git’
   postPatch = ''
-    # Avoid Git invocation: Remove assignments starting with ‘$(shell git’
     sed -E -i \
       -e '/^\w+\s*[+:]?=\s*\$\(shell\s+git\>/d' \
       Makefile
@@ -59,6 +58,20 @@ buildGoModule (finalAttrs: {
          BUILD_TIMESTAMP="$(date -u -d "@$SOURCE_DATE_EPOCH" '+%Y-%m-%d %H:%M:%S')" \
          build
     runHook postBuild
+  '';
+
+  preCheck = ''
+    substituteInPlace hosting/{certificate,servers,service}_test.go \
+      --replace-fail \
+        /tmp/wahay \
+        "$TMPDIR/wahay"
+  ''
+  # Matches upstream regex: `^mkdir [/\\]tmp[/\\]wahay[/\\]...`
+  + ''
+    substituteInPlace hosting/service_test.go \
+      --replace-fail \
+        '[/\\]tmp[/\\]wahay' \
+        "$TMPDIR/wahay"
   '';
 
   checkPhase = ''
@@ -87,10 +100,11 @@ buildGoModule (finalAttrs: {
     )
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Decentralized encrypted conference call application";
     homepage = "https://wahay.org/";
     license = lib.licenses.gpl3Plus;

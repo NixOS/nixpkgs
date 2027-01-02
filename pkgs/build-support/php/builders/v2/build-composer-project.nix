@@ -24,6 +24,7 @@ let
       doCheck ? true,
       doInstallCheck ? true,
       dontCheckForBrokenSymlinks ? true,
+      dontPatchELF ? true,
       passthru ? { },
       meta ? { },
       ...
@@ -35,9 +36,11 @@ let
         doCheck
         doInstallCheck
         dontCheckForBrokenSymlinks
+        dontPatchELF
         composerNoDev
         composerNoPlugins
         composerNoScripts
+        composerStrictValidation
         ;
 
       nativeBuildInputs = nativeBuildInputs ++ [

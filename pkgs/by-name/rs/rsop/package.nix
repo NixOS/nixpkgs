@@ -12,16 +12,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rsop";
-  version = "0.14.0";
+  version = "0.15.1";
 
   src = fetchFromCodeberg {
     owner = "heiko";
     repo = "rsop";
     rev = "rsop/v${finalAttrs.version}";
-    hash = "sha256-WkUZFjIH+Z6m51M717L7r+xzF04Yj+Rykxef3rpW3VU=";
+    hash = "sha256-eQA6O7fiuPgV2YR52AhuEqC75y8h3whfPqjhV5BEmZI=";
   };
 
-  cargoHash = "sha256-iqAMcDVWDKhyHqQyKd48BbA28X2QqzcejcmZmR3KAh8=";
+  cargoHash = "sha256-q8AlOTQTzZbYgxAwxZT6cgad5BFTM1M6qySLDhs+AAM=";
 
   nativeBuildInputs = [ pkg-config ];
 

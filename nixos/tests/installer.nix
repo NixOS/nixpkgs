@@ -228,7 +228,16 @@ let
       with subtest("Do it again to make sure it's idempotent"):
           installer.succeed("nixos-install < /dev/null >&2")
 
-      with subtest("Check that we can build things in nixos-enter"):
+      with subtest("nixos-enter rejects a root without a system"):
+          installer.succeed("mkdir /tmp/empty-root")
+          output = installer.fail("nixos-enter --root /tmp/empty-root -- true 2>&1")
+          assert "no NixOS system found" in output, output
+
+      with subtest("nixos-enter accepts a system path that traverses the profile"):
+          installer.succeed("nixos-enter --system /nix/var/nix/profiles/system/ -- true")
+
+      with subtest("Check that we can build things in nixos-enter without /etc/NIXOS"):
+          installer.succeed("rm --force /mnt/etc/NIXOS")
           installer.succeed(
               """
               nixos-enter -- nix-build --option substitute false -E 'derivation {

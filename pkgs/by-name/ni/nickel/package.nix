@@ -1,6 +1,5 @@
 {
   lib,
-  boost,
   rustPlatform,
   fetchFromGitHub,
   python3,
@@ -44,8 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     oniguruma
   ]
   ++ lib.optionals enableNixImport [
-    nixVersions.nix_2_34
-    boost
+    nixVersions.nix_2_35
   ];
 
   buildFeatures = lib.optionals enableNixImport [ "nix-experimental" ];

@@ -29,6 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   checkFlags = [
     # ofborg sometimes fails with "Resource temporarily unavailable"
     "--skip=cache::test::return_none_if_different_transform_was_used"
+    # Nix sandbox returns ENOTSUP for xattrs
+    "--skip=reflink::test::test_reflink_command_fills_file_with_content_anyos"
+    "--skip=reflink::test::test_reflink_command_fills_file_with_content_not_ioctl_linux"
+    "--skip=reflink::test::test_reflink_command_works_with_files_too_large_anyos"
   ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''

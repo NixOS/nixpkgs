@@ -1,9 +1,11 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   callPackage,
   php,
   makeBinaryWrapper,
+  installShellFiles,
   _7zz,
   curl,
   gitMinimal,
@@ -24,6 +26,7 @@ php.buildComposerProject2 (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    installShellFiles
     makeBinaryWrapper
   ];
 
@@ -47,6 +50,10 @@ php.buildComposerProject2 (finalAttrs: {
           xz
         ]
       }
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd composer \
+      --bash <(php $out/share/php/composer/bin/composer completion bash)
   '';
 
   doInstallCheck = true;

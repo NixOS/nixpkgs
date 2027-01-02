@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "bosch-alarm-mode2";
-  version = "0.4.13";
+  version = "0.4.14";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mag1024";
     repo = "bosch-alarm-mode2";
     tag = "v${version}";
-    hash = "sha256-uo0P/0yjtPbVvUI+v0MKaKJFyimCacDMW/gvc/XfL4w=";
+    hash = "sha256-Tbdtb83l12Pobl8Pa8Cclr89ug5WZjk0ksWa/a/Ntf4=";
   };
 
   build-system = [

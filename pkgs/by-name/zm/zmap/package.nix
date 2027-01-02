@@ -55,6 +55,5 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Fast single packet network scanner designed for Internet-wide network surveys";
     maintainers = with lib.maintainers; [ ma27 ];
     platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

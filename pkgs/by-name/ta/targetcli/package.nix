@@ -8,7 +8,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "targetcli-fb";
+  pname = "targetcli";
   version = "3.0.2";
   pyproject = true;
 

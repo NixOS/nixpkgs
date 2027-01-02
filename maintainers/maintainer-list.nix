@@ -27505,6 +27505,7 @@
     github = "sempiternal-aurora";
     githubId = 78790545;
     name = "Myria Sarvay";
+    matrix = "@sempiternal-aurora:matrix.org";
   };
   semtexerror = {
     email = "github@spampert.com";
@@ -33177,6 +33178,12 @@
     github = "xiorcale";
     githubId = 17534323;
     name = "Quentin Vaucher";
+  };
+  xitonight = {
+    email = "xitonight@gmail.com";
+    github = "Xitonight";
+    githubId = 94203067;
+    name = "Xitonight";
   };
   xlambein = {
     email = "xlambein@gmail.com";

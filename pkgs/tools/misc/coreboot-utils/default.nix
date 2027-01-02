@@ -17,7 +17,7 @@
 }:
 
 let
-  version = "26.09";
+  version = "26.12";
 
   commonMeta = {
     description = "Various coreboot-related tools";
@@ -47,7 +47,7 @@ let
         src = fetchgit {
           url = "https://review.coreboot.org/coreboot";
           rev = finalAttrs.version;
-          hash = "sha256-Uf+XrL7dU+lsXaKtnWQUfQdJjayNiU2q86jW8QVyacE=";
+          hash = "sha256-cLQ22CXeKZctqTHtyQpSEhhf9GJE+i5snsvXZQ4y0ys=";
         };
 
         enableParallelBuilding = true;

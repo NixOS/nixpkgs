@@ -10,24 +10,26 @@
   openjpeg,
   onetbb,
   blend2d,
+  clipper2,
   nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pdf4qt";
-  version = "1.5.2.0";
+  version = "1.7.2.0";
 
   src = fetchFromGitHub {
     owner = "JakubMelka";
     repo = "PDF4QT";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pY1PM3H9vANxogRzQvuIohIi9d8TL093kMAl49trTho=";
+    hash = "sha256-w1g5vBgccqZWNGMdrRyhwUbCLeNRznkJzBFUg20/9u8=";
   };
 
-  patches = [
-    # https://github.com/JakubMelka/PDF4QT/pull/322
-    ./migrated_to_blend2d_0.21.x.patch
-  ];
+  postPatch = ''
+    # Fix build with Qt >= 6.12 where QFileInfo is only forward-declared in qmimedatabase.h
+    substituteInPlace Pdf4QtLibWidgets/sources/pdfitemmodels.cpp \
+      --replace-fail '#include <QMimeDatabase>' $'#include <QMimeDatabase>\n#include <QFileInfo>'
+  '';
 
   nativeBuildInputs = [
     cmake
@@ -47,13 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
     openjpeg
     onetbb
     blend2d
+    clipper2
   ];
-
-  # `blend2d.h` moved to `blend2d/blend2d.h` in blend2d >= 0.21.2
-  env.NIX_CFLAGS_COMPILE = "-I${blend2d.dev}/include/blend2d";
 
   cmakeFlags = [
     (lib.cmakeBool "PDF4QT_INSTALL_TO_USR" false)
+    (lib.cmakeBool "PDF4QT_ENABLE_OCR" false)
   ];
 
   dontWrapGApps = true;
@@ -74,10 +75,13 @@ stdenv.mkDerivation (finalAttrs: {
       functionality based on PDF Reference 2.0.
     '';
     homepage = "https://jakubmelka.github.io";
-    changelog = "https://github.com/JakubMelka/PDF4QT/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/JakubMelka/PDF4QT/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     mainProgram = "Pdf4QtViewer";
-    maintainers = with lib.maintainers; [ aleksana ];
+    maintainers = with lib.maintainers; [
+      aleksana
+      irgendeinwer
+    ];
     platforms = lib.platforms.linux;
   };
 })

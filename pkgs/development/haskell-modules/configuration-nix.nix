@@ -568,6 +568,18 @@ builtins.intersectAttrs super {
     '';
   }) super.shelly;
 
+  typed-process-effectful = overrideCabal (drv: {
+    postPatch =
+      drv.postPatch or ""
+      + "\n"
+      + ''
+        # /usr/bin/env is unavailable in the sandbox
+        substituteInPlace test/Main.hs \
+          --replace-fail 'proc "/usr/bin/env" ["true"]' 'proc "true" []' \
+          --replace-fail 'proc "/usr/bin/env" ["false"]' 'proc "false" []'
+      '';
+  }) super.typed-process-effectful;
+
   # Add necessary reference to gtk3 package
   gi-dbusmenugtk3 = addPkgconfigDepend pkgs.gtk3 super.gi-dbusmenugtk3;
 
@@ -1901,7 +1913,7 @@ builtins.intersectAttrs super {
     overrideCabal
       (old: {
         passthru = old.passthru or { } // {
-          nixPackage = pkgs.nixVersions.nix_2_34;
+          nixPackage = pkgs.nixVersions.nix_2_35;
         };
       })
       (

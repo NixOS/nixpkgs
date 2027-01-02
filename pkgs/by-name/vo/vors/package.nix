@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildGoModule,
   fetchurl,
 
@@ -81,7 +80,6 @@ buildGoModule (finalAttrs: {
   };
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Very simple and usable multi-user VoIP solution";
     downloadPage = "http://www.vors.stargrave.org/INSTALL.html";
     homepage = "http://www.vors.stargrave.org/";

@@ -26,6 +26,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://crates.io/crates/asahi-bless";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ lukaslihotzki ];
+    teams = [ lib.teams.asahi ];
     mainProgram = "asahi-bless";
     platforms = lib.platforms.linux;
   };

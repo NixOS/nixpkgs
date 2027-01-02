@@ -5,6 +5,7 @@
   php,
   versionCheckHook,
   makeBinaryWrapper,
+  installShellFiles,
   nix-update-script,
   withTurbo ? true,
 }:
@@ -21,6 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    installShellFiles
     makeBinaryWrapper
   ];
 
@@ -33,6 +35,10 @@ stdenv.mkDerivation (finalAttrs: {
           finalAttrs.passthru.php
         ]
       }
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd phpstan \
+      --bash <($out/bin/phpstan completion bash | sed 's/phpstan\.phar/phpstan/g')
   '';
 
   doInstallCheck = true;

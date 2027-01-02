@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "simplepush";
-  version = "3.9.0";
+  version = "3.9.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "simplepush";
     repo = "simplepush-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xRYFvbrfhsd0qOLAH79sXKBVDdWxTq+cNGQni4783HA=";
+    hash = "sha256-C7cOL4VPfMCfPfbKgqrGKo2mAZzLT+nB55i77J4k1LI=";
   };
 
   build-system = [ hatchling ];

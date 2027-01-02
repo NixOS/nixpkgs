@@ -1,6 +1,5 @@
 {
   skawarePackages,
-  stdenv,
   skalibs,
 }:
 
@@ -44,6 +43,4 @@ skawarePackages.buildPackage {
     mv doc $doc/share/doc/tipidee/html
     mv examples $doc/share/doc/tipidee/examples
   '';
-
-  meta.broken = stdenv.hostPlatform.isDarwin;
 }

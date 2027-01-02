@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "google-nest-sdm";
-  version = "9.2.3";
+  version = "9.2.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "allenporter";
     repo = "python-google-nest-sdm";
     tag = finalAttrs.version;
-    hash = "sha256-AQ8E2HS/QWI8kp1paXlwX96uYKiswcRpujqendekd1w=";
+    hash = "sha256-AXSZmjDULIkx3lhZ5/VTi3MQFxczc5FhDEuBB3F3utY=";
   };
 
   build-system = [ setuptools ];

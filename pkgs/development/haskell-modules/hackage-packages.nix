@@ -730642,8 +730642,6 @@ self: {
       ];
       description = "A binding of the typed-process library for the effectful effect system";
       license = lib.meta.getLicenseFromSpdxId "BSD-3-Clause";
-      hydraPlatforms = lib.platforms.none;
-      broken = true;
     }
   ) { };
 

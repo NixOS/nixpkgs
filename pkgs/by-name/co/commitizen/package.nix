@@ -28,6 +28,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   nativeBuildInputs = [ installShellFiles ];
 
+  pythonRelaxDeps = [
+    # upstream requires <2, nixpkgs has 3.x
+    "deprecated"
+  ];
+
   dependencies = with python3Packages; [
     argcomplete
     charset-normalizer
@@ -71,8 +76,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     git init .
   '';
 
-  # NB: These tests require complex GnuPG setup
   disabledTests = [
+    # NB: These tests require complex GnuPG setup
     "test_bump_minor_increment_signed"
     "test_bump_minor_increment_signed_config_file"
     "test_bump_on_git_with_hooks_no_verify_enabled"
@@ -80,6 +85,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_bump_pre_commit_changelog"
     "test_bump_pre_commit_changelog_fails_always"
     "test_get_commits_with_signature"
+    # expected snapshot files are missing from the source
+    "test_breaking_change_content_v1_beta"
   ];
 
   postInstall =
