@@ -1,0 +1,12 @@
+Plasma Login runs its Wayland greeter as plasmalogin. Use the same
+classification as SDDM in both the service and the login-screen check.
+
+--- a/libs/base/src/platform/linux.rs
++++ b/libs/base/src/platform/linux.rs
+@@ -75,5 +75,5 @@
+ #[inline]
+ pub fn is_gdm_user(username: &str) -> bool {
+-    username == "gdm" || username == "sddm"
++    username == "gdm" || username == "sddm" || username == "plasmalogin"
+     // || username == "lightgdm"
+ }

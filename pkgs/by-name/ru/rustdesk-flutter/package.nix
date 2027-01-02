@@ -1,13 +1,22 @@
 {
   lib,
+  applyPatches,
   clangStdenv,
   cargo,
   copyDesktopItems,
+  coreutils,
   fetchFromGitHub,
+  findutils,
   flutter329,
   ffmpeg_7,
+  gawk,
+  getent,
+  gnugrep,
+  gnused,
   gst_all_1,
   fuse3,
+  libdrmtap,
+  libglvnd,
   libxtst,
   libaom,
   libopus,
@@ -21,12 +30,21 @@
   pam,
   makeDesktopItem,
   nix-update-script,
+  procps,
+  python3,
+  runCommand,
   rustPlatform,
   libayatana-appindicator,
   rustc,
   rustfmt,
+  stdenv,
+  systemd,
+  testers,
+  util-linux,
+  which,
   xdotool,
   xdg-user-dirs,
+  xdg-utils,
   pipewire,
   cargo-expand,
   yq,
@@ -67,6 +85,7 @@ let
   };
 
   sharedLibraryExt = rustc.stdenv.hostPlatform.extensions.sharedLibrary;
+  drmtapLibrary = "${lib.getLib libdrmtap}/lib/libdrmtap.so.0";
 
 in
 flutter329.buildFlutterApplication (finalAttrs: {
@@ -116,6 +135,8 @@ flutter329.buildFlutterApplication (finalAttrs: {
     "flutter"
     "hwcodec"
     "linux-pkg-config"
+    "drm"
+    "drm-wake"
   ];
 
   nativeBuildInputs = [
@@ -166,6 +187,8 @@ flutter329.buildFlutterApplication (finalAttrs: {
 
   patches = [
     ./make-build-reproducible.patch
+    ./reenter-wrapper.patch
+    ./plasmalogin.patch
   ];
 
   prepareBuildRunner = ''
@@ -177,6 +200,15 @@ flutter329.buildFlutterApplication (finalAttrs: {
   '';
 
   postPatch = ''
+    # The root service loads the capture library by absolute path.
+    substituteInPlace libs/scrap/src/common/drmtap_dl.rs \
+      --replace-fail '/usr/lib/rustdesk/libdrmtap.so.0' '${drmtapLibrary}'
+    substituteInPlace src/platform/linux.rs \
+      --replace-fail '@rustdesk-wrapper@' '${placeholder "out"}/bin/rustdesk'
+    # Match the extended_text version in pubspec.lock.json.
+    substituteInPlace flutter/pubspec.yaml \
+      --replace-fail 'extended_text: 14.0.0' 'extended_text: 15.0.2'
+
     cd flutter
     if [ $cargoDepsCopy ]; then # That will be inherited to buildDartPackage and it doesn't have cargoDepsCopy
       substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
@@ -224,12 +256,45 @@ flutter329.buildFlutterApplication (finalAttrs: {
     "--prefix"
     "LD_LIBRARY_PATH"
     ":"
-    "${addDriverRunpath.driverLink}/lib"
+    "${lib.makeLibraryPath [ libglvnd ]}:${addDriverRunpath.driverLink}/lib"
+    # Use the host's setuid wrappers for sudo/su on NixOS.
     "--prefix"
     "PATH"
     ":"
-    (lib.makeBinPath [ xdg-user-dirs ])
+    "/run/wrappers/bin:${
+      lib.makeBinPath [
+        systemd
+        procps
+        coreutils
+        findutils
+        util-linux
+        getent
+        gawk
+        gnugrep
+        gnused
+        which
+        xdg-utils
+        xdg-user-dirs
+      ]
+    }"
   ];
+
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+
+    rustLibrary="$out/app/$pname/lib/librustdesk.so"
+    test -x "$out/bin/rustdesk"
+    grep -aFq '${drmtapLibrary}' "$rustLibrary"
+    grep -aFq 'enable-drm-display-wake' "$rustLibrary"
+    grep -aFq "$out/bin/rustdesk" "$rustLibrary"
+    if grep -aFq '/usr/lib/rustdesk/libdrmtap.so.0' "$rustLibrary"; then
+      echo 'Unpatched DRM loader path in RustDesk' >&2
+      exit 1
+    fi
+
+    runHook postInstallCheck
+  '';
 
   desktopItems = [
     (makeDesktopItem {
@@ -267,7 +332,33 @@ flutter329.buildFlutterApplication (finalAttrs: {
     })
   ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+
+    tests = {
+      version = testers.testVersion {
+        package = finalAttrs.finalPackage;
+      };
+      greeter =
+        let
+          source = applyPatches {
+            inherit (finalAttrs) src patches;
+          };
+        in
+        runCommand "rustdesk-wayland-greeter-test"
+          {
+            nativeBuildInputs = [
+              python3
+              rustc
+              stdenv.cc
+            ];
+          }
+          ''
+            python3 ${./greeter_test.py} ${source}
+            touch "$out"
+          '';
+    };
+  };
 
   meta = {
     description = "Virtual / remote desktop infrastructure for everyone! Open source TeamViewer / Citrix alternative";
