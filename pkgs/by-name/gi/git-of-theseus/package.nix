@@ -5,7 +5,7 @@
 }:
 python3Packages.buildPythonApplication {
   pname = "git-of-theseus";
-  version = "0.2.0";
+  version = "0.3.4";
   pyproject = true;
 
   src = fetchFromGitHub {
