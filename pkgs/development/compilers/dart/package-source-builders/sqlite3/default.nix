@@ -24,6 +24,8 @@ let
         }.so";
         sha256 =
           {
+            _3_9_3-aarch64-linux = "sha256-LAr16MY6dUj2RywYO4kA/UU+a1HyeQZWcWpehviv5ts=";
+            _3_9_3-x86_64-linux = "sha256-Y4n6W5ehWN5BhsfK/u4SslZDbpKfCpM+dL1tucEAzAw=";
             _3_9_2-aarch64-linux = "sha256-J0qIEIBmr+Q/+XNKuiAl8KVZWnvI2sGiwXJZTiO/bQQ=";
             _3_9_2-x86_64-linux = "sha256-nqFuWMFINfKJNuBPI51NolZuZ7fS8T+2y36K2rZiyYw=";
             _3_9_1-aarch64-linux = "sha256-scnT0Lcjjc1YKwLNTbyh3x7FtN2HhpJaTauHQOZevVk=";
