@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "dasel";
-  version = "3.12.0";
+  version = "3.12.1";
 
   src = fetchFromGitHub {
     owner = "TomWright";
     repo = "dasel";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-KivooQ5FsYKV8EVGLkpA4lstXnthB8i5SarsiPfyfa0=";
+    hash = "sha256-Y94OcRyEZTcyedc3ZElCcgXgxkMjsIv9siV85NinxMU=";
   };
 
-  vendorHash = "sha256-yLolnDsmTK4rhSyuivSh4A3aCPpN7E5RgP8zP+6ip5w=";
+  vendorHash = "sha256-zPoYESzWLkhjqzGFQQHcdmtOQBVfJ6YFSWVAQZntM2w=";
 
   ldflags = [
     "-s"
