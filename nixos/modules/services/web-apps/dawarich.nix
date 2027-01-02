@@ -14,46 +14,6 @@ let
 
   isRedisUnixSocket = lib.hasPrefix "/" cfg.redis.host;
 
-  redisEnv =
-    if isRedisUnixSocket then
-      {
-        REDIS_URL = "unix://${config.services.redis.servers.dawarich.unixSocket}";
-      }
-    else
-      {
-        # Does not support passwords, but upstream does not provide an adequate env variable
-        # Perhaps patch or make a PR upstream in the future
-        REDIS_URL = "redis://${cfg.redis.host}:${toString cfg.redis.port}";
-      };
-
-  env = {
-    RAILS_ENV = "production";
-    NODE_ENV = "production";
-    BUNDLE_USER_HOME = "/tmp/bundle"; # will use private tmp inside systemd unit
-
-    SELF_HOSTED = "true";
-    STORE_GEODATA = "true";
-    APPLICATION_PROTOCOL = "http";
-    TIME_ZONE = config.time.timeZone; # otherwise upstream forces it to Europe/London
-    DOMAIN = cfg.localDomain;
-    APPLICATION_HOSTS = "127.0.0.1,::1,${cfg.localDomain}";
-
-    BOOTSNAP_CACHE_DIR = "/var/cache/dawarich/precompile";
-    LD_PRELOAD = "${lib.getLib pkgs.jemalloc}/lib/libjemalloc.so";
-
-    DATABASE_USER = cfg.database.user;
-    DATABASE_HOST = cfg.database.host;
-    DATABASE_NAME = cfg.database.name;
-    DATABASE_PORT = toString cfg.database.port;
-
-    SMTP_SERVER = cfg.smtp.host;
-    SMTP_PORT = toString cfg.smtp.port;
-    SMTP_FROM = cfg.smtp.fromAddress;
-    SMTP_USERNAME = cfg.smtp.user;
-  }
-  // redisEnv
-  // cfg.environment;
-
   systemCallFilter =
     let
       allowedSystemCalls = [
@@ -131,16 +91,7 @@ let
   defaultSecretKeyBaseFile = "${dataDir}/secrets/secret-key-base";
   defaultArchiveEncryptionKeyFile = "${dataDir}/secrets/archive-encryption-key";
   needsGenCredentialsUnit = cfg.secretKeyBaseFile == null || cfg.archiveEncryptionKeyFile == null;
-  credentials = {
-    SECRET_KEY_BASE = lib.defaultTo defaultSecretKeyBaseFile cfg.secretKeyBaseFile;
-    ARCHIVE_ENCRYPTION_KEY = lib.defaultTo defaultArchiveEncryptionKeyFile cfg.archiveEncryptionKeyFile;
-  }
-  // lib.optionalAttrs (cfg.database.passwordFile != null) {
-    DATABASE_PASSWORD = cfg.database.passwordFile;
-  }
-  // lib.optionalAttrs (cfg.smtp.passwordFile != null) {
-    SMTP_PASSWORD = cfg.smtp.passwordFile;
-  };
+  credentials = cfg.environmentSecrets;
   loadCredentialsIntoEnv = lib.concatMapAttrsStringSep "\n" (
     name: _: ''export ${name}="$(systemd-creds cat ${name})"''
   ) credentials;
@@ -151,14 +102,12 @@ let
 
     text =
       let
-        sourceExtraEnv = lib.concatMapStrings (p: "source ${p}\n") cfg.extraEnvFiles;
         command = pkgs.writeShellScript "dawarich-rails-unwrapped" ''
-          ${sourceExtraEnv}
           ${loadCredentialsIntoEnv}
           export RAILS_ROOT="${cfg.package}"
           exec ${lib.getExe' cfg.package "rails"} "$@"
         '';
-        env' = lib.filterAttrs (_: value: value != null) env;
+        env' = lib.filterAttrs (_: value: value != null) cfg.environment;
         supplementaryGroups = lib.optionalString (cfg.redis.createLocally && isRedisUnixSocket) (
           lib.escapeShellArg "--property=SupplementaryGroups=${config.services.redis.servers.dawarich.group}"
         );
@@ -168,6 +117,7 @@ let
           ${
             lib.escapeShellArgs (map (credential: "--property=LoadCredential=${credential}") loadCredentials)
           } \
+          ${lib.escapeShellArgs (map (file: "--property=EnvironmentFile=${file}") cfg.extraEnvFiles)} \
           ${
             lib.escapeShellArgs (lib.mapAttrsToList (name: value: "--setenv=${name}=${toString value}") env')
           } \
@@ -208,7 +158,7 @@ let
         requires = lib.optional needsGenCredentialsUnit "dawarich-init-credentials.service" ++ commonUnits;
         description = "Dawarich sidekiq${jobClassLabel}";
         wantedBy = [ "dawarich.target" ];
-        environment = env // {
+        environment = cfg.environment // {
           RAILS_MAX_THREADS = threads;
         };
         script = ''
@@ -541,6 +491,17 @@ in
         '';
       };
 
+      environmentSecrets = lib.mkOption {
+        type = with lib.types; attrsOf path;
+        default = { };
+        description = ''
+          Extra environment variables to pass to all dawarich services, loaded from the given file via systemd credentials.
+        '';
+        example = {
+          OIDC_CLIENT_SECRET = "/run/keys/dawarich-oidc-client-secret";
+        };
+      };
+
       extraEnvFiles = lib.mkOption {
         type = with lib.types; listOf path;
         default = [ ];
@@ -577,6 +538,53 @@ in
             '';
           }
         ];
+
+        services.dawarich = {
+          environment = {
+            RAILS_ENV = "production";
+            NODE_ENV = "production";
+            BUNDLE_USER_HOME = "/tmp/bundle"; # will use private tmp inside systemd unit
+
+            SELF_HOSTED = "true";
+            STORE_GEODATA = "true";
+            APPLICATION_PROTOCOL = "http";
+            TIME_ZONE = config.time.timeZone; # otherwise upstream forces it to Europe/London
+            DOMAIN = cfg.localDomain;
+            APPLICATION_HOSTS = "127.0.0.1,::1,${cfg.localDomain}";
+
+            BOOTSNAP_CACHE_DIR = "/var/cache/dawarich/precompile";
+            LD_PRELOAD = "${lib.getLib pkgs.jemalloc}/lib/libjemalloc.so";
+
+            DATABASE_USER = cfg.database.user;
+            DATABASE_HOST = cfg.database.host;
+            DATABASE_NAME = cfg.database.name;
+            DATABASE_PORT = toString cfg.database.port;
+
+            SMTP_SERVER = cfg.smtp.host;
+            SMTP_PORT = toString cfg.smtp.port;
+            SMTP_FROM = cfg.smtp.fromAddress;
+            SMTP_USERNAME = cfg.smtp.user;
+
+            REDIS_URL =
+              if isRedisUnixSocket then
+                "unix://${config.services.redis.servers.dawarich.unixSocket}"
+              else
+                # Does not support passwords, but upstream does not provide an adequate env variable
+                # Perhaps patch or make a PR upstream in the future
+                "redis://${cfg.redis.host}:${toString cfg.redis.port}";
+          };
+
+          environmentSecrets = {
+            SECRET_KEY_BASE = lib.defaultTo defaultSecretKeyBaseFile cfg.secretKeyBaseFile;
+            ARCHIVE_ENCRYPTION_KEY = lib.defaultTo defaultArchiveEncryptionKeyFile cfg.archiveEncryptionKeyFile;
+          }
+          // lib.optionalAttrs (cfg.database.passwordFile != null) {
+            DATABASE_PASSWORD = cfg.database.passwordFile;
+          }
+          // lib.optionalAttrs (cfg.smtp.passwordFile != null) {
+            SMTP_PASSWORD = cfg.smtp.passwordFile;
+          };
+        };
 
         environment.systemPackages = [
           dawarichConsole
@@ -615,7 +623,7 @@ in
             fi
           '';
 
-          environment = env;
+          environment = cfg.environment;
           serviceConfig = {
             Type = "oneshot";
             SyslogIdentifier = "dawarich-init-dirs";
@@ -649,7 +657,7 @@ in
             rails db:seed
           '';
           path = [ cfg.package ];
-          environment = env;
+          environment = cfg.environment;
           serviceConfig = {
             Type = "oneshot";
             LoadCredential = loadCredentials;
@@ -707,7 +715,7 @@ in
             })
           ];
           description = "Dawarich web";
-          environment = env // {
+          environment = cfg.environment // {
             # Unlike `rails server`, puma does not create tmp/pids
             PIDFILE = "/run/dawarich-web/server.pid";
           };
