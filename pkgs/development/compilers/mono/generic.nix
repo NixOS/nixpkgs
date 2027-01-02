@@ -20,7 +20,6 @@
   automake,
   cmake,
   which,
-  gnumake42,
   enableParallelBuilding ? true,
   extraPatches ? [ ],
   env ? { },
@@ -41,7 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     python3
     which
-    gnumake42
     gettext
   ];
   buildInputs = [
