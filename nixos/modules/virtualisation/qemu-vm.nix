@@ -106,6 +106,8 @@ let
       device =
         if cfg.qemu.diskInterface == "scsi" then
           "-device lsi53c895a -device scsi-hd,${deviceOpts}"
+        else if cfg.qemu.diskInterface == "ahci" then
+          "-device ich9-ahci -device ide-hd,${deviceOpts}"
         else
           "-device virtio-blk-pci,${deviceOpts}";
     in
@@ -850,6 +852,7 @@ in
           "virtio"
           "scsi"
           "ide"
+          "ahci"
         ];
         default = "virtio";
         example = "scsi";
@@ -1226,7 +1229,12 @@ in
     };
 
     boot.initrd.availableKernelModules =
-      optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx" ++ optional (cfg.tpm.enable) "tpm_tis";
+      optional (cfg.qemu.diskInterface == "scsi") "sym53c8xx"
+      ++ optionals (cfg.qemu.diskInterface == "ahci") [
+        "ahci"
+        "sd_mod"
+      ]
+      ++ optional (cfg.tpm.enable) "tpm_tis";
 
     virtualisation.additionalPaths = [ config.system.build.toplevel ];
 
