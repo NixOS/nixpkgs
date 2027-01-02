@@ -9,20 +9,20 @@
 
 buildGoModule (finalAttrs: {
   pname = "docker-credential-gcr";
-  version = "2.2.3";
+  version = "2.2.4";
 
   src = fetchFromGitHub {
     owner = "GoogleCloudPlatform";
     repo = "docker-credential-gcr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ffr0Isxqgb2LcRJys8lFBzewKJ7z/ABTfucYitj0H/8=";
+    hash = "sha256-Ack1g6KYmr3AKyyh7Pi0piRW8wyotiN2m1A3/pHkGlA=";
   };
 
   postPatch = ''
     rm -rf ./test
   '';
 
-  vendorHash = "sha256-CGSVmyne/yIiRqEky5UjiA6hq+fn96wvnLcEu7u14rs=";
+  vendorHash = "sha256-Gxz+LeT1YmGgjjz6IivL2n2EekTu/t085yWxGwjp6p0=";
 
   env.CGO_ENABLED = 0;
 
