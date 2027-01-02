@@ -645,6 +645,7 @@
   ./services/desktops/wlock.nix
   ./services/desktops/zeitgeist.nix
   ./services/development/athens.nix
+  ./services/development/bazel-remote.nix
   ./services/development/blackfire.nix
   ./services/development/bloop.nix
   ./services/development/corteza.nix
