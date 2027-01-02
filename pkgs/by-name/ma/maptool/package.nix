@@ -12,11 +12,11 @@
 }:
 let
   pname = "maptool";
-  version = "1.18.9";
+  version = "1.18.10";
   repoBase = "https://github.com/RPTools/maptool";
   src = fetchurl {
     url = "${repoBase}/releases/download/${version}/maptool-${version}-x86_64.pkg.tar.zst";
-    hash = "sha256-k7M2m1y+8zPzf3mrong8JCBv4S8B7PRz1lE5bu/ebk8=";
+    hash = "sha256-och4kl3zOv6hcMZho9jYtyLZrkkIgPO8ApTCa+oZtk0=";
   };
 
   meta = {
