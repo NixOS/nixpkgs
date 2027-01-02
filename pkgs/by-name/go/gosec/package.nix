@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gosec";
-  version = "2.30.0";
+  version = "2.31.0";
 
   src = fetchFromGitHub {
     owner = "securego";
     repo = "gosec";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-QoO+BdNFK3gPI4yES8hSGFwxAXLLj4QfBIAWxcR6HsE=";
+    hash = "sha256-cxyupFg8ro21AAtNHf95thehfPPXqZb2evKv3DIkGyY=";
   };
 
-  vendorHash = "sha256-OI84VCRAkKsVB9AMmf1n20toBDhSL64By0pxssXqwwI=";
+  vendorHash = "sha256-yE4RRuu7MFZWL0fRG8+TsOW65m+hF/R/3rG7v06jM70=";
 
   subPackages = [
     "cmd/gosec"
