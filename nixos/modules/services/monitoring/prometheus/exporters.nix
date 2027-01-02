@@ -135,7 +135,6 @@ let
         "unbound"
         "unpoller"
         "v2ray"
-        "varnish"
         "wireguard"
         "xray"
         "yace"
@@ -411,6 +410,9 @@ in
         (lib.mkRemovedOptionModule [ "tor" ] ''
           The Tor exporter has been removed, as it was broken and unmaintained.
         '')
+        (lib.mkRemovedOptionModule [ "varnish" ] ''
+          The varnish exporter has been removed has been removed from Nixpkgs, as it is unmaintained and depends on the EOL 'varnish' package.
+        '')
         (lib.mkRemovedOptionModule [ "rspamd" ] ''
           The Rspamd exporter has been removed. You can use the Rspamd /metrics endpoint directly instead:
           https://docs.rspamd.com/developers/protocol#controller-http-endpoints
@@ -425,7 +427,7 @@ in
           enable = true;
           enabledCollectors = [ "systemd" ];
         };
-        varnish.enable = true;
+        nginx.enable = true;
       }
     '';
   };
