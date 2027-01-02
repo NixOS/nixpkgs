@@ -1,0 +1,17 @@
+Fill the guard limbs around the scratch area before the test reads them, as
+GMP 6.3.0's test does.  GMP 6.1.2's test reads them uninitialised, and clang
+optimises the comparisons of those reads so that the test fails.
+
+--- a/tests/mpn/t-sqrlo.c
++++ b/tests/mpn/t-sqrlo.c
+@@ -93,10 +93,8 @@
+       p_after = pp[n];
+ 
+       itch = mpn_sqrlo_itch (n);
+-#if 0
+       ASSERT_ALWAYS (itch <= mpn_sqrlo_itch (MAX_N));
+       mpn_random2 (scratch-1, itch+2);
+-#endif
+       s_before = scratch[-1];
+       s_after = scratch[itch];
+ 

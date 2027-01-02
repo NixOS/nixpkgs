@@ -1,0 +1,28 @@
+Run the C compiler as cc, its traditional name, which every stdenv has,
+rather than gcc, which the FreeBSD stdenv does not have.  Stage 1 to 5
+compilers run it as their C compiler and preprocessor (cGCC in
+main/Config.hs), and base-order.py runs it to find the imports of
+libraries/base.
+
+--- a/ghc622/gen/config-hs.mk
++++ b/ghc622/gen/config-hs.mk
+@@ -20,7 +20,7 @@
+ HaveLibGmp          = YES
+ GHC_PERL            = perl
+ GHC_CP              = cp
+-WhatGccIsCalled     = gcc
++WhatGccIsCalled     = cc
+ RAWCPP_FLAGS        = -undef -traditional
+ CONTEXT_DIFF        = diff -U 1
+ DEFAULT_TMPDIR      = /tmp
+--- a/ghc622/tools/base-order.py
++++ b/ghc622/tools/base-order.py
+@@ -13,7 +13,7 @@
+ incdir = sys.argv[2]   # ghc/includes (MachDeps.h, config.h)
+ # Run cpp the way the driver does (-undef -traditional, the GHC defines), so
+ # #ifdef __HUGS__ / __NHC__ import blocks do not create false edges.
+-CPP = ["gcc", "-E", "-undef", "-traditional", "-x", "c", "-P",
++CPP = ["cc", "-E", "-undef", "-traditional", "-x", "c", "-P",
+        "-D__HASKELL1__=5", "-D__GLASGOW_HASKELL__=602", "-D__HASKELL98__",
+        "-D__CONCURRENT_HASKELL__", "-I" + os.path.join(root, "include"), "-I" + incdir, "-"]
+ dirs = ["", "Control", "Control/Concurrent", "Control/Monad", "Control/Monad/ST",

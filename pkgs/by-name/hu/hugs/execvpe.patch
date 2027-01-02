@@ -1,0 +1,58 @@
+Rename base's own execvpe, which clashes with the execvpe that FreeBSD's
+unistd.h declares since 14.1 and glibc's declares with _GNU_SOURCE.  The
+libraries keep using their own implementation on every platform, under the
+__hscore_ prefix of HsBase.h's other helpers.
+
+--- a/packages/base/cbits/execvpe.c
++++ b/packages/base/cbits/execvpe.c
+@@ -54,7 +54,7 @@
+  */
+ 
+ int
+-execvpe(char *name, char *const argv[], char **envp)
++__hscore_execvpe(char *name, char *const argv[], char **envp)
+ {
+     register int lp, ln;
+     register char *p;
+--- a/packages/base/cbits/runProcess.c
++++ b/packages/base/cbits/runProcess.c
+@@ -70,7 +70,7 @@
+ 	dup2 (fdStdError,  STDERR_FILENO);
+ 	
+ 	if (environment) {
+-	    execvpe(args[0], args, environment);
++	    __hscore_execvpe(args[0], args, environment);
+ 	} else {
+ 	    execvp(args[0], args);
+ 	}
+@@ -135,7 +135,7 @@
+ 	
+ 	/* the child */
+ 	if (environment) {
+-	    execvpe(args[0], args, environment);
++	    __hscore_execvpe(args[0], args, environment);
+ 	} else {
+ 	    execvp(args[0], args);
+ 	}
+--- a/packages/base/include/HsBase.h
++++ b/packages/base/include/HsBase.h
+@@ -151,7 +151,7 @@
+ 
+ #if !defined(_MSC_VER) && !defined(__MINGW32__) && !defined(_WIN32)
+ /* in execvpe.c */
+-extern int execvpe(char *name, char *const argv[], char **envp);
++extern int __hscore_execvpe(char *name, char *const argv[], char **envp);
+ extern void pPrPr_disableITimers (void);
+ #endif
+ 
+--- a/packages/base/System/Process/Internals.hs
++++ b/packages/base/System/Process/Internals.hs
+@@ -154,7 +154,7 @@
+ foreign import ccall unsafe "pPrPr_disableITimers"
+   pPrPr_disableITimers :: IO ()
+ 
+-foreign import ccall unsafe "execvpe"
++foreign import ccall unsafe "__hscore_execvpe"
+   c_execvpe :: CString -> Ptr CString -> Ptr CString -> IO CInt
+ 
+ #endif

@@ -11,6 +11,7 @@
   pkgsBuildBuild,
   callPackage,
   fetchFromGitHub,
+  fetchpatch2,
   microhs-boot,
   stdenv,
   versionCheckHook,
@@ -30,6 +31,11 @@ let
     patches = [
       ./patches/hugs.patch
       ./patches/hugs-viewpatterns.patch
+      (fetchpatch2 {
+        name = "freebsd-executable-path.patch";
+        url = "https://github.com/augustss/MicroHs/commit/7fdb9aae442345ba80a7371d04289852a5f7b9e2.patch?full_index=1";
+        hash = "sha256-wImJBSk3BRyoU1Do2nI9bLubAxNBO3Hjnj63fHT9aT4=";
+      })
     ];
 
     # The source contains pre-compiled files

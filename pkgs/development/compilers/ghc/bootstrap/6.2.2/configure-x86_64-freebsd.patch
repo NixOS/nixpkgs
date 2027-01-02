@@ -1,0 +1,41 @@
+An x86-64 FreeBSD entry in configure's platform table, which knows FreeBSD
+only on Alpha and i386 and otherwise stops with "Unrecognised platform".  It
+is the x86_64-*-linux* entry with the OS changed.  configure is patched after
+configure.ac, so that make does not try to regenerate it.
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -233,6 +233,15 @@
+         HostVendor_CPP='unknown'
+         HostOS_CPP='linux'
+ 	;;
++x86_64-*-freebsd*)
++        HostPlatform=x86_64-unknown-freebsd
++        TargetPlatform=x86_64-unknown-freebsd
++        BuildPlatform=x86_64-unknown-freebsd
++        HostPlatform_CPP='x86_64_unknown_freebsd'
++        HostArch_CPP='x86_64'
++        HostVendor_CPP='unknown'
++        HostOS_CPP='freebsd'
++        ;;
+ m68k-*-linux*)
+         HostPlatform=m68k-unknown-linux # hack again
+         TargetPlatform=m68k-unknown-linux                    
+--- a/configure
++++ b/configure
+@@ -1634,6 +1634,15 @@
+         HostVendor_CPP='unknown'
+         HostOS_CPP='linux'
+ 	;;
++x86_64-*-freebsd*)
++        HostPlatform=x86_64-unknown-freebsd
++        TargetPlatform=x86_64-unknown-freebsd
++        BuildPlatform=x86_64-unknown-freebsd
++        HostPlatform_CPP='x86_64_unknown_freebsd'
++        HostArch_CPP='x86_64'
++        HostVendor_CPP='unknown'
++        HostOS_CPP='freebsd'
++        ;;
+ m68k-*-linux*)
+         HostPlatform=m68k-unknown-linux # hack again
+         TargetPlatform=m68k-unknown-linux

@@ -16,6 +16,8 @@ stdenv.mkDerivation {
     hash = "sha256-g6/4kmdWKGDIu5PXVfP8O6Fl3v4bstXWAVkoxZiS6qo=";
   };
 
+  patches = [ ./execvpe.patch ];
+
   nativeBuildInputs = [ bison ];
 
   env.NIX_CFLAGS_COMPILE = toString [
