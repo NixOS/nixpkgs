@@ -16,14 +16,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "sshuttle";
-  version = "2.0.0";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sshuttle";
     repo = "sshuttle";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0hrk1te20OcCvAFRkkBPTpv2A5w9EpF5ETIcheofG8o=";
+    hash = "sha256-m3pkd4nwJWnNV1FrdIeM74AcuM3PCFd//oHivR0KiYM=";
   };
 
   build-system = [ python3Packages.hatchling ];
