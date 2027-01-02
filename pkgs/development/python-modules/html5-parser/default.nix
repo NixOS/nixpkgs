@@ -8,25 +8,28 @@
   pkg-config,
   pkgs,
   pytestCheckHook,
+  setuptools,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "html5-parser";
-  version = "0.5.0";
-  format = "setuptools";
+  version = "0.5.1";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kovidgoyal";
     repo = "html5-parser";
-    tag = "v${version}";
-    hash = "sha256-ZwgSCE7ukx+nheQJWX5Rzb8i7kmQ0TMmDx181c/60rg=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-x3IuzQiIJL7dh/YBlmlm4taWnnaBkjC++NoUEvSmK9w=";
   };
+
+  build-system = [ setuptools ];
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ pkgs.libxml2 ];
 
-  propagatedBuildInputs = [
+  dependencies = [
     chardet
     lxml
   ];
@@ -46,4 +49,4 @@ buildPythonPackage rec {
     license = lib.licenses.asl20;
     maintainers = [ ];
   };
-}
+})
