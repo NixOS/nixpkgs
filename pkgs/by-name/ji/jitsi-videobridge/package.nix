@@ -12,10 +12,10 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "jitsi-videobridge2";
-  version = "2.3-358-gf8efaa72c";
+  version = "2.3-388-g12f06af94";
   src = fetchurl {
     url = "https://download.jitsi.org/stable/jitsi-videobridge2_${finalAttrs.version}-1_all.deb";
-    hash = "sha256-y2noofWCKE+dV5UcwPM24OKrGgtPOWtu2LNXa+pBw4w=";
+    hash = "sha256-IW4Fhp00JDORrG2VjQRlZ8LxvJuJ+3/SgkpvbEUv7Mo=";
   };
 
   dontBuild = true;
