@@ -16,7 +16,7 @@ let
   lua = lua5_2_compat;
   self = stdenv.mkDerivation (finalAttrs: {
     pname = "highlight";
-    version = "4.22";
+    version = "4.23";
 
     strictDeps = true;
     __structuredAttrs = true;
@@ -25,7 +25,7 @@ let
       owner = "saalen";
       repo = "highlight";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-tfWCQVebU54dZsnfiU92oBHgwS0l2npY6+EyuIiINAM=";
+      hash = "sha256-+YJcSuP7SOckpajD/m8XZE2+QlmgU+MgL9MhU1s7mUI=";
     };
 
     enableParallelBuilding = true;
