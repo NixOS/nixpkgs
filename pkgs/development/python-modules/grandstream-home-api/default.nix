@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "grandstream-home-api";
-  version = "0.1.10";
+  version = "0.1.14";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "wtxu-gs";
     repo = "grandstream_home_api";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-owPg1YeebDwYtWorXm6HTUdO6FLsr/ea9o1uIKYT5mw=";
+    hash = "sha256-6bBxMvbV6B4zP5liQAB8v1hSO/2RX1ypt5X58VcVhRA=";
   };
 
   build-system = [ hatchling ];
