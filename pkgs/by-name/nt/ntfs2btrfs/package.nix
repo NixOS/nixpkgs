@@ -2,9 +2,11 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch2,
   nix-update-script,
 
   cmake,
+  ninja,
   pkg-config,
 
   fmt,
@@ -15,17 +17,25 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ntfs2btrfs";
-  version = "20250616";
+  version = "20260810";
 
   src = fetchFromGitHub {
     owner = "maharmstone";
     repo = "ntfs2btrfs";
     tag = finalAttrs.version;
-    hash = "sha256-hRPidvpBVm42Rg+acwHQ6b8WHGMPbE6SHwlrQrB+fD8=";
+    hash = "sha256-A+SEfiUsuaOXciBXpDxla7JRf3SU7ywDrPMHPLZrEC4=";
   };
+  patches = [
+    (fetchpatch2 {
+      name = "fix-ntfs-timestamps-order.patch";
+      url = "https://github.com/maharmstone/ntfs2btrfs/commit/ec9a40a2b6c3c7498c74c2435e8c6780d9588f99.patch?full_index=1";
+      hash = "sha256-+nGX6YBCVEQfFK5Kic5hwcyqIjR8isijw7ylYmdB2Wk=";
+    })
+  ];
 
   nativeBuildInputs = [
     cmake
+    ninja
     pkg-config
   ];
 
