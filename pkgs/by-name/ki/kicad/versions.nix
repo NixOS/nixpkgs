@@ -25,14 +25,14 @@
   };
   "kicad-testing" = {
     kicadVersion = {
-      version = "10.0-2026-12-15";
+      version = "10.0-2026-12-22";
       src = {
-        rev = "04bc6739bee6beb625473a42311294076838bcb3";
-        sha256 = "0mn8g7y6pggbynbhkghs5wrg6mpzp0d13jzq7hg3aq2v1n02k24y";
+        rev = "b9775b21bb0d47c5a59ef225b533082404bf038f";
+        sha256 = "1shq6kxk2kr54pafw4r8crjlxa7hsphngb8d3ymkmjr2mvk25gvm";
       };
     };
     libVersion = {
-      version = "10.0-2026-12-15";
+      version = "10.0-2026-12-22";
       libSources = {
         symbols.rev = "9cadaba5b0e1e2cb930d345b04ff95c14cea961d";
         symbols.sha256 = "1w41y51znq0dqvvl6hknvc1bmr1whf0q3lhyih97zm49nmvz410v";
