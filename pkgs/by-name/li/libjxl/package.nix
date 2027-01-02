@@ -128,6 +128,10 @@ stdenv.mkDerivation (finalAttrs: {
     # * the `gdk-pixbuf` one, which allows applications like `eog` to load jpeg-xl files
     "-DJPEGXL_ENABLE_PLUGINS=ON"
   ]
+  ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+    "-DJPEGXL_ENABLE_HWY_AVX3=ON"
+    "-DJPEGXL_ENABLE_HWY_AVX3_ZEN4=ON"
+  ]
   ++ lib.optionals stdenv.hostPlatform.isStatic [
     "-DJPEGXL_STATIC=ON"
   ]
