@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "explorer";
     publisher = "vitest";
-    version = "1.52.2";
-    hash = "sha256-/K5BpvWEt7Cxm4TlIjUIL4rxKs/oWJkwaHFhczAD0zE=";
+    version = "1.54.0";
+    hash = "sha256-ydMZUisg6MRfDro+ieDp8O9SiQ/eyNL911yJH4UC2Kg=";
   };
   meta = {
     changelog = "https://github.com/vitest-dev/vscode/releases";
