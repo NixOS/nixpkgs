@@ -17,12 +17,12 @@
 }:
 
 let
-  version = "5.0.1";
+  version = "5.2";
   prebuilt_server = fetchurl {
     name = "scrcpy-server";
     inherit version;
     url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
-    hash = "sha256-dk6295gR1SEf6d80ESCIK6mZTHphuJfXvz+2YuU7xTY=";
+    hash = "sha256-JMB3y2dbcq36dZ6dRqVhWFIBqZn7oXLhlt6FxxquflY=";
   };
 in
 stdenv.mkDerivation {
@@ -33,7 +33,7 @@ stdenv.mkDerivation {
     owner = "Genymobile";
     repo = "scrcpy";
     tag = "v${version}";
-    hash = "sha256-zms3jDqo8CgIyaAglw13dAF0OP7mCP18Z2nIWyq0Thg=";
+    hash = "sha256-pXD3ZsEIGZboGK8YOh2qa3yBQVZ/DLbLpfzjjQNPxEY=";
   };
 
   nativeBuildInputs = [
