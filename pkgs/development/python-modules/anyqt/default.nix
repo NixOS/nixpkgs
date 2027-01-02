@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "anyqt";
-  version = "0.2.2";
+  version = "0.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ales-erjavec";
     repo = "anyqt";
     tag = finalAttrs.version;
-    hash = "sha256-Fi6Rkhs3Ddxgavfiln2JUeCVjIl8Iycd3ZXeg2jicL8=";
+    hash = "sha256-cRufZXy7mc3Yave8gCMhZnlcmNv1hpj0YOAgIcYJRJg=";
   };
 
   build-system = [ setuptools ];
