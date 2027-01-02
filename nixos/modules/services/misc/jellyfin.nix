@@ -259,7 +259,7 @@ in
           type = codecListToType "hardware decoding" [
             "h264"
             "hevc"
-            "mpeg2"
+            "mpeg2video"
             "vc1"
             "vp8"
             "vp9"
@@ -270,6 +270,7 @@ in
           ];
           default = { };
           example = {
+            mpeg2video = true;
             vp9 = true;
             h264 = true;
           };
