@@ -284279,8 +284279,10 @@ self: {
       libraryToolDepends = [ c2hs ];
       description = "Bindings for libgnome-keyring";
       license = lib.licenses.gpl3Only;
+      hydraPlatforms = lib.platforms.none;
+      broken = true;
     }
-  ) { inherit (pkgs) libgnome-keyring; };
+  ) { libgnome-keyring = null; };
 
   gnomevfs =
     callPackage
@@ -589331,7 +589333,7 @@ self: {
       )
       {
         raptor2 = null;
-        inherit (pkgs) redland;
+        redland = null;
       };
 
   redo = callPackage (
@@ -656008,7 +656010,7 @@ self: {
       license = lib.licenses.bsd3;
       maintainers = [ lib.maintainers.thielema ];
     }
-  ) { sox = pkgs.sox_ng; };
+  ) { sox = null; };
 
   soyuz = callPackage (
     {
