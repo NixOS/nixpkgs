@@ -19,23 +19,17 @@
   pytestCheckHook,
 }:
 
-buildHomeAssistantComponent rec {
+buildHomeAssistantComponent (finalAttrs: {
   owner = "mampfes";
   domain = "waste_collection_schedule";
-  version = "3.0.0";
+  version = "3.0.1";
 
   src = fetchFromGitHub {
-    inherit owner;
+    inherit (finalAttrs) owner;
     repo = "hacs_waste_collection_schedule";
-    tag = "v${version}";
-    hash = "sha256-0y49UximepfXCCak29iLTbxH+mJ9OSQtO6yMyRALz9A=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-06UfJRos4/fZ98EfnXXhtFdd+fUX6YY16xIV6lB+AXo=";
   };
-
-  postPatch = ''
-    # https://github.com/mampfes/hacs_waste_collection_schedule/pull/8898
-    substituteInPlace custom_components/waste_collection_schedule/waste_collection_schedule/tls.py \
-      --replace-fail 'encoding="ascii"' 'encoding="utf-8"'
-  '';
 
   dependencies = [
     babel
@@ -59,10 +53,10 @@ buildHomeAssistantComponent rec {
   ];
 
   meta = {
-    changelog = "https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/${src.tag}";
+    changelog = "https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/${finalAttrs.src.tag}";
     description = "Home Assistant integration framework for (garbage collection) schedules";
     homepage = "https://github.com/mampfes/hacs_waste_collection_schedule";
     maintainers = with lib.maintainers; [ jamiemagee ];
     license = lib.licenses.mit;
   };
-}
+})
