@@ -12,13 +12,13 @@
 }:
 stdenv.mkDerivation {
   pname = "bat-extras";
-  version = "2024.08.24-unstable-2025-02-22";
+  version = "2027.01.02";
 
   src = fetchFromGitHub {
     owner = "eth-p";
     repo = "bat-extras";
-    rev = "3860f0f1481f1d0e117392030f55ef19cc018ee4";
-    hash = "sha256-9TEq/LzE1Pty1Z3WFWR/TaNNKPp2LGBr0jzGBkOEGQo=";
+    tag = "v2027.01.02";
+    hash = "sha256-/FgaJWZl3I0ZiVCraTbaFHxUAU8/mKX6p3hZU/lkJtE=";
     fetchSubmodules = true;
   };
 
@@ -72,7 +72,7 @@ stdenv.mkDerivation {
   # The per-script derivations will go ahead and patch the files they actually install.
   dontPatchShebangs = true;
 
-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Bash scripts that integrate bat with various command line tools";
