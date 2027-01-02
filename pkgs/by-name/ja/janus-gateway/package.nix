@@ -9,7 +9,7 @@
   libconfig,
   libnice,
   jansson,
-  boringssl,
+  openssl,
   zlib,
   srtp,
   libuv,
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     libconfig
     libnice
     jansson
-    boringssl
+    openssl
     zlib
     srtp
     libuv
@@ -71,19 +71,11 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   configureFlags = [
-    "--enable-boringssl=${lib.getDev boringssl}"
     "--enable-libsrtp2"
     "--enable-turn-rest-api"
     "--enable-json-logger"
     "--enable-gelf-event-handler"
     "--enable-post-processing"
-  ];
-
-  makeFlags = [
-    "BORINGSSL_LIBS=-L${lib.getLib boringssl}/lib"
-    # Linking with CXX because boringssl static libraries depend on C++ stdlib.
-    # Upstream issue: https://www.github.com/meetecho/janus-gateway/issues/3456
-    "CCLD=${stdenv.cc.targetPrefix}c++"
   ];
 
   outputs = [
