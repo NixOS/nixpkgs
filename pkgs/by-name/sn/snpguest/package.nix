@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "snpguest";
-  version = "0.11.0";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "virtee";
     repo = "snpguest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CHRriFuQEdLFWt01olylc4rakws9i4o42vvaLoQLaCQ=";
+    hash = "sha256-BLd/oO0j0U60jIPjWAl5PbAE6g3PmevZldyAavPcSGY=";
   };
 
-  cargoHash = "sha256-2PYyR66q4cdeM6bQ5wcX7dYMseumW/Z+5DyJNNuDxFA=";
+  cargoHash = "sha256-9X0ff6U8nUJIcR6nY5Wm5YYuOWSd5deY2z4YnmUq9J4=";
 
   nativeBuildInputs = [ pkg-config ];
 
