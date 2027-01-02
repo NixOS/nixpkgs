@@ -4,7 +4,7 @@ set -euo pipefail
 
 nix() { command nix --extra-experimental-features nix-command "$@"; }
 
-new_version="$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/umousoft/umoupen-releases/releases/latest" | jq -r '.tag_name[1:]')"
+new_version="$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/umousoft/umoupen-releases/releases" | jq -r '.[1].tag_name[1:]')"
 old_version="$(nix eval --raw -f . umoupen.version)"
 
 if [[ "$new_version" == "$old_version" ]]; then
