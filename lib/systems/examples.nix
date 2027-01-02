@@ -183,7 +183,7 @@ rec {
   };
 
   # https://github.com/loongson/la-softdev-convention/blob/master/la-softdev-convention.adoc#10-operating-system-package-build-requirements
-  loongarch64-linux = lib.recursiveUpdate platforms.loongarch64-multiplatform {
+  loongarch64-linux = platforms.loongarch64-multiplatform // {
     config = "loongarch64-unknown-linux-gnu";
   };
   loongarch64-linux-embedded = lib.recursiveUpdate platforms.loongarch64-multiplatform {
