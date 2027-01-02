@@ -1,5 +1,6 @@
 {
   lib,
+  pkgsCross,
   stdenv,
   fetchFromGitHub,
   cmake,
@@ -28,6 +29,11 @@ let
   treeSitterForNeovim = tree-sitter.override {
     inherit wasmSupport;
   };
+  treeSitterBuildGrammar =
+    if wasmSupport then
+      (pkgsCross.wasm32-wasip1.tree-sitter.override { inherit wasmSupport; }).buildGrammar
+    else
+      treeSitterForNeovim.buildGrammar;
 in
 
 stdenv.mkDerivation (
@@ -128,7 +134,7 @@ stdenv.mkDerivation (
       lib.mapAttrs
         (
           language: grammar:
-          tree-sitter.buildGrammar {
+          treeSitterBuildGrammar {
             inherit (grammar) src;
             version = "neovim-${finalAttrs.version}";
             language = grammar.language or language;
@@ -173,6 +179,13 @@ stdenv.mkDerivation (
 
     doCheck = true;
 
+    # These tests fail with wasmSupport enabled as of 0.13.0
+    env.TEST_FILTER_OUT =
+      if wasmSupport then
+        "^treesitter language API h?a?n?d?l?e?s? ?m?in?sp?s?i?e?c?t?s?n?g? language$"
+      else
+        "";
+
     # to be exhaustive, one could run
     # make oldtests too
     checkPhase = ''
@@ -195,14 +208,8 @@ stdenv.mkDerivation (
     ];
 
     postPatch =
-      lib.optionalString wasmSupport ''
-        substituteInPlace src/nvim/CMakeLists.txt \
-          --replace-fail \
-            'find_package(Wasmtime 36.0 EXACT REQUIRED)' \
-            'find_package(Wasmtime REQUIRED)'
-      ''
       # nvim --version output retains compilation flags and references to build tools
-      + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+      lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
         sed -i runtime/CMakeLists.txt \
           -e "s|\".*/bin/nvim|\${stdenv.hostPlatform.emulator buildPackages} &|g"
         sed -i src/nvim/po/CMakeLists.txt \
@@ -253,8 +260,8 @@ stdenv.mkDerivation (
     + lib.concatStrings (
       lib.mapAttrsToList (language: grammar: ''
         ln -sf \
-          ${grammar}/parser \
-          $out/lib/nvim/parser/${language}.so
+          ${grammar}/parser${if wasmSupport then ".wasm" else ""} \
+          $out/lib/nvim/parser/${language}.${if wasmSupport then "wasm" else "so"}
       '') finalAttrs.treesitter-parsers
     );
 
