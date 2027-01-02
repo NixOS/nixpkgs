@@ -2249,6 +2249,27 @@ runTests {
     ];
     expected = false;
   };
+  testAllUnique_strings_true = {
+    expr = allUnique [
+      ""
+      "a"
+      "b"
+      "c"
+    ];
+    expected = true;
+  };
+  testAllUnique_strings_false = {
+    expr = allUnique [
+      ""
+      "a"
+      ""
+    ];
+    expected = false;
+  };
+  testAllUnique_empty = {
+    expr = allUnique [ ];
+    expected = true;
+  };
 
   testUniqueStrings_empty = {
     expr = uniqueStrings [ ];
