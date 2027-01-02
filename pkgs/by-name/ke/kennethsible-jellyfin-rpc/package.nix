@@ -14,7 +14,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pyproject = true;
 
   structuredAttrs = true;
-  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "kennethsible";
