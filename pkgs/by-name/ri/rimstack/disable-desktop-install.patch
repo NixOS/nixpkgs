@@ -2,7 +2,7 @@ Use the packaged desktop entry. The entry written at runtime would point
 directly to the executable inside the Nix wrapper.
 
 diff --git a/crates/app/src/main.rs b/crates/app/src/main.rs
-index a2d80e1..20ca530 100644
+index 742560c..90a4974 100644
 --- a/crates/app/src/main.rs
 +++ b/crates/app/src/main.rs
 @@ -5,38 +5,6 @@ use rimstack_core::said;
@@ -44,8 +44,8 @@ index a2d80e1..20ca530 100644
  /// `rimstack --steamworks=subscribe:1,2`; exits 0 when Steam took the requests.
  fn steamworks(app: &App, request: &str) -> std::process::ExitCode {
      use rimstack_core::base::error::Error;
-@@ -90,10 +58,6 @@ fn main() -> std::process::ExitCode {
-             early.library();
+@@ -98,10 +66,6 @@ fn main() -> std::process::ExitCode {
+             }
          });
      }
 -    #[cfg(target_os = "linux")]
