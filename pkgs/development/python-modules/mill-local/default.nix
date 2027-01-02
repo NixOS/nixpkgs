@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mill-local";
-  version = "0.7.0";
+  version = "0.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Danielhiversen";
     repo = "pyMillLocal";
     tag = finalAttrs.version;
-    hash = "sha256-KlytsnjzeWJGF2k+vBhj75AMNxTfCiboF/xV7ROzSRs=";
+    hash = "sha256-i9EnVbNT0fj6WQk3IjXNnbpZ+YXY6Hn8W/A3xyJQ7HY=";
   };
 
   buildInputs = [ setuptools_80 ];
