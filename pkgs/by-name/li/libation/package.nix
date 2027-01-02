@@ -16,7 +16,7 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "libation";
-  version = "14.3.7";
+  version = "14.6.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -25,22 +25,18 @@ buildDotnetModule (finalAttrs: {
     owner = "LibationOrg";
     repo = "Libation";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lO7TkX9c2Qj7f324PmZ70VI/dcKeuznMUJldEsGbj3I=";
+    hash = "sha256-EPrdUJNco8Wk8sHA7Zl01o0LYLrm3jCIbeovXIwMZI0=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/Source";
 
-  dotnet-sdk = dotnetCorePackages.sdk_10_0_1xx;
+  dotnet-sdk = dotnetCorePackages.sdk_11_0;
 
-  dotnet-runtime = dotnetCorePackages.runtime_10_0;
+  dotnet-runtime = dotnetCorePackages.runtime_11_0;
 
   nugetDeps = ./deps.json;
 
-  dotnetFlags = [
-    "-p:PublishReadyToRun=false"
-    # for some reason this is set to win-x64 in the project files
-    "-p:RuntimeIdentifier="
-  ];
+  dotnetFlags = [ "-p:PublishReadyToRun=false" ];
 
   projectFile = [
     "LibationAvalonia/LibationAvalonia.csproj"
