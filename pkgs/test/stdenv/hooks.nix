@@ -174,4 +174,22 @@
     '';
   };
   # TODO: add strip
+
+  # Platform-specific hooks
+  openbsd-library-links = stdenv.mkDerivation {
+    name = "test-openbsd-library-links";
+    nativeBuildInputs = [ ../../build-support/setup-hooks/openbsd-library-links.sh ];
+    buildCommand = ''
+      mkdir -p "$out/lib"
+      cd "$out/lib"
+      touch libfoo.so.{1.20,2.9,2.10} libbar.so.{1.0,2.0} libbaz.so.1.2.3
+      ln -s libbar.so.1.0 libbar.so
+
+      prefix="$out" runHook fixupOutput
+
+      [[ $(readlink libfoo.so) == libfoo.so.2.10 ]]
+      [[ $(readlink libbar.so) == libbar.so.1.0 ]]
+      [[ ! -e libbaz.so ]]
+    '';
+  };
 }
