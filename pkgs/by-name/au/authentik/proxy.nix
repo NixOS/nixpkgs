@@ -1,24 +1,40 @@
 {
-  buildGoModule,
+  rustPlatform,
   authentik,
-  apiGoVendorHook,
-  vendorHash,
+  pkg-config,
+  aws-lc,
+  cacert,
+  zstd,
+  cargoHash,
 }:
 
-buildGoModule {
+rustPlatform.buildRustPackage {
   pname = "authentik-proxy-outpost";
   inherit (authentik) version src;
-  inherit vendorHash;
+  inherit (authentik.worker) env nativeBuildInputs;
 
-  nativeBuildInputs = [ apiGoVendorHook ];
+  postPatch = authentik.worker.disableFips;
+  inherit cargoHash;
 
-  env.CGO_ENABLED = 0;
+  buildInputs = [
+    aws-lc
+    zstd
+  ];
 
-  subPackages = [ "cmd/proxy" ];
+  nativeCheckInputs = [
+    cacert
+  ];
+
+  buildNoDefaultFeatures = true;
+  buildFeatures = [ "proxy" ];
+  cargoBuildFlags = [
+    "--package"
+    "authentik"
+  ];
 
   meta = authentik.meta // {
     description = "Authentik proxy outpost which is used for HTTP reverse proxy authentication";
     homepage = "https://goauthentik.io/docs/providers/proxy/";
-    mainProgram = "proxy";
+    mainProgram = "authentik";
   };
 }
