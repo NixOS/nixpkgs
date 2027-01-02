@@ -948,7 +948,7 @@ in
         in
         {
           description = "Expand specified ZFS pools";
-          wantedBy = [ "default.target" ];
+          wantedBy = [ "multi-user.target" ];
           after = [ "zfs.target" ];
 
           serviceConfig = {
