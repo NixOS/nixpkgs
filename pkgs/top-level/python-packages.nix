@@ -13619,6 +13619,8 @@ self: super: with self; {
 
   parse-crontab = callPackage ../development/python-modules/parse-crontab { };
 
+  parse-torrent-title = callPackage ../development/python-modules/parse-torrent-title { };
+
   parse-type = callPackage ../development/python-modules/parse-type { };
 
   parsedatetime = callPackage ../development/python-modules/parsedatetime { };
