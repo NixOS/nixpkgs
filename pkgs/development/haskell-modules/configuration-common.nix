@@ -1657,10 +1657,6 @@ with haskellLib;
   ] super.finite-typelits;
 
   # 2026-05-17: allow QuickCheck 2.16
-  # https://github.com/fizruk/http-api-data/issues/157
-  http-api-data = doJailbreak super.http-api-data;
-
-  # 2026-05-17: allow QuickCheck 2.16
   # https://github.com/Gabriella439/Haskell-Nix-Derivation-Library/issues/30
   nix-derivation = doJailbreak super.nix-derivation;
 
