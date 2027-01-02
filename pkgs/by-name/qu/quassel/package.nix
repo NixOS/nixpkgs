@@ -36,13 +36,13 @@ let
 in
 stdenv.mkDerivation {
   pname = "quassel${tag}";
-  version = "0.14.0-unstable-2026-08-09";
+  version = "0.14.0-unstable-2026-12-29";
 
   src = fetchFromGitHub {
     owner = "quassel";
     repo = "quassel";
-    rev = "15e764d9bb836f13283be80c8135936f6a1cac72"; # https://github.com/quassel/quassel/pull/631
-    sha256 = "sha256-Ogf2zv6SKnn+UwQ2meDYTk7axYkWTdnKqUhbJVMUBbo=";
+    rev = "40a9337a59e7787f84d2b87e6cd3ea71dab16869";
+    sha256 = "sha256-fY4dGAA0kIfD1W53rcbqY7sTNWAEqSIse6TAU/X3ChM=";
     # i18n repo
     fetchSubmodules = true;
   };
