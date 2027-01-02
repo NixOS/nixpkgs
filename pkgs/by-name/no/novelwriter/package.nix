@@ -8,7 +8,7 @@
   nix-update-script,
 }:
 let
-  version = "26.2.3";
+  version = "26.3";
 in
 python3.pkgs.buildPythonApplication {
   pname = "novelwriter";
@@ -19,7 +19,7 @@ python3.pkgs.buildPythonApplication {
     owner = "saga-soft";
     repo = "novelWriter";
     tag = "v${version}";
-    hash = "sha256-cAhqOTlwdhZpBHDxguKzdgvDjLKVIxIGGb1BOymWW5g=";
+    hash = "sha256-v/ibi7Uo9Duu3fjafwmabXuhlwRelNdt8iAq70eWhho=";
   };
 
   nativeBuildInputs = [
