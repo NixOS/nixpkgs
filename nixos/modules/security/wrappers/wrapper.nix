@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  unsecvars,
+  unsecvars_header,
   linuxHeaders,
   sourceProg,
   debug ? false,
@@ -43,7 +43,7 @@ stdenv.mkDerivation {
     ''
     + ''
       mkdir -p $out/bin
-      $CC $CFLAGS ${./wrapper.c} -I${unsecvars} -o $out/bin/security-wrapper
+      $CC $CFLAGS ${./wrapper.c} -I${unsecvars_header} -o $out/bin/security-wrapper
     ''
     # PAM, sudo and friends execve these wrappers by path, so a wrapper with a
     # PT_INTERP that does not exist on NixOS fails with ENOENT and takes all
