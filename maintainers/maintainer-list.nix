@@ -33178,6 +33178,12 @@
     githubId = 17534323;
     name = "Quentin Vaucher";
   };
+  xitonight = {
+    email = "xitonight@gmail.com";
+    github = "Xitonight";
+    githubId = 94203067;
+    name = "Xitonight";
+  };
   xlambein = {
     email = "xlambein@gmail.com";
     github = "xlambein";
