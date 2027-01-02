@@ -12692,6 +12692,8 @@ self: super: with self; {
     callPackage ../development/python-modules/nvidia-cutlass-dsl-libs-base
       { };
 
+  nvidia-cutlass-dsl-tools = callPackage ../development/python-modules/nvidia-cutlass-dsl-tools { };
+
   nvidia-cutlass-operators = callPackage ../development/python-modules/nvidia-cutlass-operators { };
 
   nvidia-dali = callPackage ../development/python-modules/nvidia-dali { };

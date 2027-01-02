@@ -6,6 +6,9 @@
 
   # dependencies
   nvidia-cutlass-dsl-libs-base,
+
+  # optional-dependencies
+  nvidia-cutlass-dsl-tools,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -21,7 +24,7 @@ buildPythonPackage (finalAttrs: {
     format = "wheel";
     python = "py3";
     dist = "py3";
-    hash = "sha256-Q+1Gsh0VGqZDxnZUV8cxCCe5OMHPRdUQmgFS3k7wYic=";
+    hash = "sha256-4Ut7Wd2N1D8B5zo7gtiKUQIK9aN/IJ/yV3dZG6sm6eQ=";
   };
 
   pythonRemoveDeps = [
@@ -32,6 +35,10 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     nvidia-cutlass-dsl-libs-base
   ];
+
+  optional-dependencies = {
+    tools = [ nvidia-cutlass-dsl-tools ];
+  };
 
   # Fix `ModuleNotFoundError: No module named 'nvidia_cutlass_dsl'` when
   # importing. It is not needed in Nixpkgs since nvidia-cutlass-dsl-libs-base
