@@ -929,6 +929,9 @@ rec {
     `lib.types.json` share one entry; distinct recursive types with the same description
     can collide.
 
+    Non-JSON Nix types (`lines`, `path`, `package`) map to `string` as a best-effort
+    fallback (`functionTo` is left unconstrained `{}`).
+
     # Inputs
 
     `mode` (optional, default `"input"`)
