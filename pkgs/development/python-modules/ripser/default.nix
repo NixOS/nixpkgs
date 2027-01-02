@@ -20,14 +20,14 @@
 
 buildPythonPackage rec {
   pname = "ripser";
-  version = "0.6.15";
+  version = "0.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scikit-tda";
     repo = "ripser.py";
     tag = "v${version}";
-    hash = "sha256-zzqyTVhoL8l/fN0nnkzmyxNG4t1s9z0ZueKkc/NO5FA=";
+    hash = "sha256-HraDNxUJbPE6bRObKZFDgfKol0fcG4hNDv0nh5j3LqY=";
   };
 
   build-system = [
