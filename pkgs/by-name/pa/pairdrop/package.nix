@@ -8,16 +8,16 @@
 
 buildNpmPackage rec {
   pname = "pairdrop";
-  version = "1.11.3";
+  version = "1.11.5";
 
   src = fetchFromGitHub {
     owner = "schlagmichdoch";
     repo = "PairDrop";
     rev = "v${version}";
-    hash = "sha256-U8Bc1rTw7sBZvnvfUhDr60ZmfdBiDQhhzrTTZo6XLqU=";
+    hash = "sha256-fOqzeIVqzViia15n3FGNg7kanAl2RhsJfPJmSHPbbIU=";
   };
 
-  npmDepsHash = "sha256-3tjTU0MqxC0wMHoavbOckoF432LSvMhQI92oXszfu0Y=";
+  npmDepsHash = "sha256-UlWvHFnBc8z3Xft2GzWZ5XBb/Eo32WB2IYf8UW0BehI=";
 
   dontNpmBuild = true;
 
