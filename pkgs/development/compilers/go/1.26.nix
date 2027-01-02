@@ -2,6 +2,7 @@
   buildGo126Module,
   callPackage,
   fetchurl,
+  buildPackages,
 }:
 
 let
@@ -37,4 +38,5 @@ mkGoDerivation (finalAttrs: {
       "arm64"
     ];
   };
+  bootstrap = buildPackages.callPackage ./bootstrap124.nix { };
 })
