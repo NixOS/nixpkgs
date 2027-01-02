@@ -46,6 +46,8 @@ let
   ];
 in
 rustPlatform.buildRustPackage (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "marcel-rs";
   version = "0-unstable-2027-01-02";
 
