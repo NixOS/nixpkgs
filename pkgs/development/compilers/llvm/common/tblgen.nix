@@ -79,6 +79,11 @@ let
 
     __structuredAttrs = true;
 
+    allowBinaryBlobPaths = [
+      "test/*/Inputs"
+      "unittests/*/Inputs"
+    ];
+
     postPatch = ''
       (
         cd ../clang
