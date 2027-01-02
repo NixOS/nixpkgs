@@ -1,11 +1,13 @@
 {
   lib,
   rustPlatform,
+  buildPackages,
   fetchFromGitHub,
   fetchpatch2,
   makeWrapper,
   pkg-config,
   zstd,
+  zlib,
   stdenv,
   alsa-lib,
   libxkbcommon,
@@ -39,6 +41,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-2I9s1zH94GRqXGBxZYyXOQwNeYrpV1UhUSKGCs9Ce9Q=";
 
+  # Keeps libz-sys in the build script from building its bundled zlib
+  depsBuildBuild = [
+    buildPackages.stdenv.cc # its setup hook lets the build compiler link zlib
+    pkg-config
+    zlib
+  ];
+
+  # The pkg-config crate uses this for build-platform crates
+  env.HOST_PKG_CONFIG = "pkg-config";
+
   nativeBuildInputs = [
     makeWrapper
     pkg-config
@@ -67,9 +79,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "jumpy"
   ];
 
-  env = {
-    ZSTD_SYS_USE_PKG_CONFIG = true;
-  };
+  # libgit2-sys 0.16 needs libgit2 1.7, nixpkgs has 1.9: use the bundled copy
+  preBuild = ''
+    export LIBGIT2_NO_VENDOR=0
+  '';
 
   # jumpy only loads assets from the current directory
   # https://github.com/fishfolk/bones/blob/f84d07c2f2847d9acd5c07098fe1575abc496400/framework_crates/bones_asset/src/io.rs#L50
@@ -99,6 +112,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
         # Assets
         cc-by-nc-40
       ];
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ ilkecan ];
   };
 })
