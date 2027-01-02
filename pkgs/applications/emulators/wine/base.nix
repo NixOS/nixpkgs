@@ -287,6 +287,7 @@ stdenv.mkDerivation (
     configureFlags =
       prevConfigFlags
       ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--with-wine-tools=${lib.getOutput "tools" pkgsBuildHost.wine64Packages.minimal}"
+      ++ lib.optional stdenv.hostPlatform.isStatic "--without-freetype" # no idea why, but it was failing with "checking for -lfreetype... <...>-musl-1.2.6-bin/bin/ldd: conftest: Not a valid dynamic program"
       ++ lib.optionals waylandSupport [ "--with-wayland" ]
       ++ lib.optionals vulkanSupport [ "--with-vulkan" ]
       ++ lib.optionals ((stdenv.hostPlatform.isDarwin && !xineramaSupport) || !x11Support) [
