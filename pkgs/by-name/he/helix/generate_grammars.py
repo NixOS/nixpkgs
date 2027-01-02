@@ -59,7 +59,7 @@ def parse_languages_toml(toml_path: Path) -> list[Grammar]:
 
         grammars.append(
             Grammar(
-                name=grammar["name"].replace("_", "-"),
+                name=grammar["name"],
                 git_url=source["git"],
                 rev=source["rev"],
                 subpath=source.get("subpath"),
@@ -84,9 +84,11 @@ async def fetch_all_grammars(
         tasks.append((grammar, task))
 
     for grammar, task in tasks:
+        key = grammar.name.replace("_", "-")
         try:
             result = await task
-            results[grammar.name] = {
+            results[key] = {
+                "name": grammar.name,
                 "nurl": result,
                 "subpath": grammar.subpath,
             }
@@ -95,7 +97,7 @@ async def fetch_all_grammars(
         except Exception as e:
             completed += 1
             print(f"[{completed}/{total}] ✗ {grammar.name}: {e}", file=sys.stderr)
-            results[grammar.name] = {"error": str(e)}
+            results[key] = {"error": str(e)}
 
     return results
 
@@ -124,6 +126,13 @@ async def main():
         help=f"number of parallel nurl instances (default: {os.cpu_count()})",
     )
 
+    parser.add_argument(
+        "--exclude",
+        action="append",
+        default=[],
+        help="grammar to leave out, can be repeated",
+    )
+
     args = parser.parse_args()
 
     if not args.languages_toml.exists():
@@ -131,7 +140,11 @@ async def main():
         sys.exit(1)
 
     print(f"Parsing {args.languages_toml}...", file=sys.stderr)
-    grammars = parse_languages_toml(args.languages_toml)
+    grammars = [
+        g
+        for g in parse_languages_toml(args.languages_toml)
+        if g.name not in args.exclude
+    ]
     print(f"Found {len(grammars)} grammars", file=sys.stderr)
 
     print(f"Fetching grammar information ({args.jobs} parallel jobs)...", file=sys.stderr)
