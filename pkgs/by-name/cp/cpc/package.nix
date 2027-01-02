@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cpc";
-  version = "5.0.0";
+  version = "5.1.0";
 
   src = fetchFromGitHub {
     owner = "kasper9n";
     repo = "cpc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-reaKxnWGg3lIUFjCRwaX4HMb+f8371OFKffpBWR48w0=";
+    hash = "sha256-468bRdyFtysq4y0TtXkoqNi+B6eMtgS7sVQGdH6r02o=";
   };
 
-  cargoHash = "sha256-DlxJolTdEqeoczIY0utECw1Xjn0LlyMBo6vLwCYhTjA=";
+  cargoHash = "sha256-jiskOOwicCI21ONOfeCRhbc1MEiWy56qJc0m22Yse1g=";
 
   nativeBuildInputs = [ pkg-config ];
 
