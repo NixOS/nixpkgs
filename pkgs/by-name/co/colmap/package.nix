@@ -43,11 +43,13 @@ assert lib.assertMsg (casparSupport -> cudaSupport) "colmap: casparSupport requi
 
 let
   stdenv' = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+  ceres =
+    if cudaSupport then ceres-solver.override { inherit cudaSupport cudaPackages; } else ceres-solver;
 
   depsAlsoForPycolmap = [
     boost
     eigen
-    ceres-solver
+    ceres
     openimageio
     glog
     libGLU
@@ -146,7 +148,7 @@ stdenv'.mkDerivation (finalAttrs: {
 
   buildInputs = [
     boost
-    ceres-solver
+    ceres
     eigen
     openimageio
     glog
