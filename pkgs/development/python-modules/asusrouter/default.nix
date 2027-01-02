@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "asusrouter";
-  version = "1.21.4";
+  version = "2.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Vaskivskyi";
     repo = "asusrouter";
     tag = version;
-    hash = "sha256-FEyIbPNHS56KxUhgvSO6FjB+5i/xmak84QaUXeHVDjk=";
+    hash = "sha256-W5+Aafi4k7U+8Pi7Fk6ZmpJ2u9QeFFC5fazWsILFGUw=";
   };
 
   postPatch = ''
