@@ -4,20 +4,24 @@
   fetchFromGitHub,
   lib,
   nix-update-script,
-  nodejs,
+  nodejs_24,
+  npm-lockfile-fix,
   pkg-config,
   vips,
 }:
 
 buildNpmPackage rec {
   pname = "netlify-cli";
-  version = "23.15.0";
+  version = "27.33.0";
 
   src = fetchFromGitHub {
     owner = "netlify";
     repo = "cli";
     tag = "v${version}";
-    hash = "sha256-y81VmYt5NDXNcipPY4DIWDICF3a0eETJVQRFRATi1Dk=";
+    hash = "sha256-QC71tsak8G1znj0jsKFRYNTFf3SJJZt8B9a2yvhC+DA=";
+    postFetch = ''
+      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+    '';
   };
 
   # Prevent postinstall script from running before package is built
@@ -27,9 +31,9 @@ buildNpmPackage rec {
     touch .git
   '';
 
-  npmDepsHash = "sha256-yKDLaNIofYLsoWvxaZUfY+LyVd/s4NGD+LEmd9Y7CAA=";
+  npmDepsHash = "sha256-BXLA02k1B3T9K9dRk+r5KourHYrJT7grv8ACsKp+hq0=";
 
-  inherit nodejs;
+  nodejs = nodejs_24;
 
   buildInputs = [ vips ];
   nativeBuildInputs = [ pkg-config ];
