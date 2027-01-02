@@ -16,7 +16,7 @@ let
     with cfg;
     pkgs.writeText "monero.conf" ''
       log-file=/dev/stdout
-      data-dir=${dataDir}
+      data-dir=/var/lib/monero
 
       ${lib.optionalString mining.enable ''
         start-mining=${mining.address}
@@ -59,19 +59,19 @@ in
 
   ###### interface
 
+  imports = [
+    (lib.mkRemovedOptionModule [
+      "services"
+      "monero"
+      "dataDir"
+    ] "This option has been removed. Create a (bind) mount to /var/lib/monero instead.")
+  ];
+
   options = {
 
     services.monero = {
 
       enable = lib.mkEnableOption "Monero node daemon";
-
-      dataDir = lib.mkOption {
-        type = lib.types.str;
-        default = "/var/lib/monero";
-        description = ''
-          The directory where Monero stores its data files.
-        '';
-      };
 
       banlist = lib.mkOption {
         type = lib.types.nullOr lib.types.path;
@@ -279,8 +279,8 @@ in
       isSystemUser = true;
       group = "monero";
       description = "Monero daemon user";
-      home = cfg.dataDir;
-      createHome = !(lib.strings.hasPrefix "/var/lib/" cfg.dataDir);
+      home = "/var/lib/monero";
+      createHome = false;
     };
 
     users.groups.monero = { };
@@ -294,33 +294,55 @@ in
         umask 077
         ${pkgs.envsubst}/bin/envsubst \
           -i ${configFile} \
-          -o ${cfg.dataDir}/monerod.conf
+          -o /var/lib/monero/monerod.conf
       '';
 
       serviceConfig = {
         User = "monero";
         Group = "monero";
         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
-        ExecStart = "${lib.getExe' pkgs.monero-cli "monerod"} --config-file=${cfg.dataDir}/monerod.conf --non-interactive";
+
+        # Read by monerod's RandomX glue, where the presence of the variable is what
+        # counts: it asks for the full dataset instead of only the cache.
+        Environment = lib.optional cfg.randomxFullMem "MONERO_RANDOMX_FULL_MEM=1";
+
+        ExecStart = "${lib.getExe' pkgs.monero-cli "monerod"} --config-file=/var/lib/monero/monerod.conf";
+
+        # systemd hands the pipe over as standard input. Reading a descriptor it was
+        # given needs no socket of its own, so this does not widen
+        # `RestrictAddressFamilies=`.
+        StandardInput = "null";
+        StandardOutput = "journal";
+        StandardError = "journal";
+        Sockets = [ "monero.socket" ];
         Restart = "always";
         SuccessExitStatus = [
           0
           1
         ];
-        StateDirectory = lib.mkIf (lib.strings.hasPrefix "/var/lib/" cfg.dataDir) (
-          lib.strings.removePrefix "/var/lib/" cfg.dataDir
-        );
-        ReadWritePaths = lib.mkIf (!(lib.strings.hasPrefix "/var/lib/" cfg.dataDir)) [ cfg.dataDir ];
-        WorkingDirectory = "${cfg.dataDir}";
+        StateDirectory = "monero";
+        ReadWritePaths = [ "/var/lib/monero" ];
+        WorkingDirectory = "/var/lib/monero";
+
+        # An empty assignment *clears* the bounding set; leaving the setting out
+        # would instead inherit it unchanged from the service manager. Nothing here
+        # needs a capability: every port is above 1024, the private /dev has urandom,
+        # and monerod never changes credentials or namespaces at runtime.
+        CapabilityBoundingSet = lib.mkDefault "";
         LockPersonality = lib.mkDefault true;
         NoNewPrivileges = lib.mkDefault true;
         PrivateDevices = lib.mkDefault true;
         PrivateMounts = lib.mkDefault true;
+        # Left off on purpose: this is a public node, so it has to reach its seed
+        # nodes and be reachable from the arbitrary addresses its peers come from.
+        # Same reason `IPAddressDeny=` stays unset.
         PrivateNetwork = lib.mkDefault false;
         PrivateTmp = lib.mkDefault true;
         PrivateUsers = lib.mkDefault true;
         ProcSubset = lib.mkDefault "pid";
         ProtectClock = lib.mkDefault true;
+        # Not simply `true`: that hides /home, /root and /run/user, and a data
+        # directory below one of those would take the chain with it.
         ProtectHome = lib.mkDefault true;
         ProtectHostname = lib.mkDefault true;
         ProtectSystem = lib.mkDefault "strict";
@@ -329,18 +351,40 @@ in
         ProtectKernelModules = lib.mkDefault true;
         ProtectKernelTunables = lib.mkDefault true;
         ProtectProc = lib.mkDefault "invisible";
-        CapabilityBoundingSet = lib.mkDefault "";
         RemoveIPC = lib.mkDefault true;
         RestrictNamespaces = lib.mkDefault true;
         RestrictRealtime = lib.mkDefault true;
         RestrictSUIDSGID = lib.mkDefault true;
+        SystemCallArchitectures = lib.mkDefault "native";
         SystemCallFilter = "@system-service";
         UMask = "0077";
+
+        # Every socket monerod opens is an Internet socket: its p2p and RPC listeners,
+        # the ZMQ publisher and the SOCKS proxies of the anonymity networks. It also
+        # asks `getifaddrs()`, which talks to the kernel over netlink, for the address
+        # to announce to peers. Local sockets are not needed: name resolution goes
+        # through the `dns` NSS module, which queries the servers named in
+        # /etc/resolv.conf itself, and logging writes to a stdout descriptor that
+        # systemd hands over already connected.
         RestrictAddressFamilies = [
           "AF_INET"
           "AF_INET6"
           "AF_NETLINK"
         ];
+
+        # Nothing outside the store may be executed, so a file that somehow reached
+        # the writable data directory cannot be run from there. Shared objects count
+        # as executable content too - a `noexec` mount also refuses an executable
+        # mapping - which is why the store is exempted: the daemon, its libraries and
+        # the dynamic loader all live in it.
+        NoExecPaths = lib.mkDefault [ "/" ];
+        ExecPaths = lib.mkDefault [ builtins.storeDir ];
+
+        # Deliberately *not* set: `MemoryDenyWriteExecute=`. Monerod verifies
+        # proof-of-work with RandomX, which JIT-compiles and so needs memory that is
+        # writable first and executable afterwards; with that option the daemon fails
+        # at startup. The two settings above still keep it from executing any file on
+        # disk, and they need no executable mapping of their own.
       };
     };
 
