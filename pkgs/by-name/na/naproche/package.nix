@@ -6,10 +6,9 @@
   eprover,
 }:
 
-with haskellPackages;
-mkDerivation {
+haskellPackages.mkDerivation {
   pname = "Naproche-SAD";
-  version = "unstable-2024-05-19";
+  version = "0-unstable-2024-05-19";
 
   src = fetchFromGitHub {
     owner = "naproche";
@@ -21,10 +20,10 @@ mkDerivation {
   isExecutable = true;
 
   buildTools = [
-    hpack
+    haskellPackages.hpack
     makeWrapper
   ];
-  executableHaskellDepends = [
+  executableHaskellDepends = with haskellPackages; [
     base
     array
     bytestring
