@@ -24,6 +24,8 @@ buildGoModule (finalAttrs: {
     "cmd/updatetree"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     homepage = "https://github.com/google/trillian";
     description = "Transparent, highly scalable and cryptographically verifiable data store";

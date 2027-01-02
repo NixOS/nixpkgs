@@ -23,6 +23,8 @@ buildGoModule (finalAttrs: {
     ln -s $out/bin/phrase-cli $out/bin/phrase
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     homepage = "http://docs.phraseapp.com";
     description = "PhraseApp API v2 Command Line Client";

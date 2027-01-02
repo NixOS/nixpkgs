@@ -20,6 +20,8 @@ buildGoModule (finalAttrs: {
 
   passthru.updateScript = nix-update-script { };
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Enriches SBOMs with data from third party services";
     homepage = "https://github.com/snyk/parlay";

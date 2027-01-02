@@ -17,6 +17,8 @@ buildGoModule (finalAttrs: {
 
   vendorHash = null;
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "BOSH template merge tool";
     mainProgram = "spruce";
