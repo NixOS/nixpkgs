@@ -13,6 +13,7 @@ fetchLFS=
 builder=
 fetchTags=
 branchName=$NIX_PREFETCH_GIT_BRANCH_NAME
+unset objectFormat
 
 # ENV params
 out=${out:-}
@@ -46,10 +47,11 @@ usage(){
 Options:
       --out path      Path where the output would be stored.
       --url url       Any url understood by 'git clone'.
-      --rev ref       Any sha1 or references (such as refs/heads/master)
+      --rev ref       Any commit hash or reference (such as refs/heads/master)
       --hash h        Expected hash.
       --name n        Symbolic store path name to use for the result (default: based on URL)
       --branch-name   Branch name to check out into
+      --object-format format  Object format (hash algorithm) of the repository, 'sha1' or 'sha256' (default: detect from the revision or the remote).
       --sparse-checkout Only fetch and checkout part of the repository.
       --non-cone-mode Use non-cone mode for sparse checkouts.
       --deepClone     Clone the entire repository.
@@ -82,6 +84,7 @@ for arg; do
             --hash) argfun=set_hashType;;
             --name) argfun=set_symbolicName;;
             --branch-name) argfun=set_branchName;;
+            --object-format) argfun=set_objectFormat;;
             --deepClone) deepClone=true;;
             --sparse-checkout) argfun=set_sparseCheckout;;
             --non-cone-mode) nonConeMode=true;;
@@ -116,24 +119,108 @@ for arg; do
     fi
 done
 
-if test -z "$url"; then
+if test -z "$url" || test -n "$argfun"; then
     usage
 fi
 
+if [[ -v objectFormat ]]; then
+    case "$objectFormat" in
+        sha1|sha256) ;;
+        *)
+            echo "nix-prefetch-git: unsupported object format '$objectFormat' (expected 'sha1' or 'sha256')" >&2
+            exit 1
+            ;;
+    esac
+fi
+
+# Print the object format (hash algorithm) of the remote repository.
+#
+# Git can only fetch into a repository with the same object format as the
+# remote, and the format `git init` uses by default depends on the Git version
+# (and GIT_DEFAULT_HASH).
+detect_object_format(){
+    local url=$1
+    local hash=$2
+    local ref=$3
+
+    # A full-length object name gives the object format without querying the remote.
+    case ${#hash} in
+        40) echo sha1; return;;
+        64) echo sha256; return;;
+    esac
+
+    # Otherwise, inspect the length of an object ID advertised by the remote.
+    # Address the remote as `origin` via `-c remote.origin.url=...` so any
+    # `remote.origin.*` settings (e.g. proxy, uploadpack) in GIT_CONFIG_GLOBAL
+    # apply during detection just as they do during `git fetch`.
+    # Block upward repository discovery via GIT_CEILING_DIRECTORIES so an
+    # enclosing Git checkout (e.g. when TMPDIR or --out lies inside one) cannot
+    # supply a different `remote.origin.url` ahead of `-c`.
+    # Narrow the query to the requested ref namespace and pattern when known to
+    # limit advertised refs on large remotes.
+    local ceilingDir
+    ceilingDir=$(dirname "$(pwd -P)")
+    local -a lsRemoteCmd=(git -c "remote.origin.url=$url" ls-remote)
+    local -a lsRemoteArgs=()
+    case "$ref" in
+        refs/tags/*) lsRemoteArgs=(--tags -- origin "$ref");;
+        refs/heads/*) lsRemoteArgs=(--branches -- origin "$ref");;
+        ?*) lsRemoteArgs=(-- origin "$ref");;
+    esac
+
+    # Read only the first line via process substitution rather than piping to
+    # `head -n1` or `sed ... q`, which kills `git ls-remote` with SIGPIPE and
+    # fails the script under `set -e -o pipefail`.
+    local oid=
+    local rc=0
+    if [[ ${#lsRemoteArgs[@]} -gt 0 ]]; then
+        read -r oid _ < <(GIT_CEILING_DIRECTORIES="$ceilingDir" "${lsRemoteCmd[@]}" "${lsRemoteArgs[@]}") || true
+        if [[ -z "$oid" ]]; then
+            # Only retry unfiltered if the remote answered cleanly with no matching ref.
+            wait "$!" || rc=$?
+            if [[ "$rc" -eq 0 ]]; then
+                read -r oid _ < <(GIT_CEILING_DIRECTORIES="$ceilingDir" "${lsRemoteCmd[@]}" -- origin) || true
+            fi
+        fi
+    else
+        read -r oid _ < <(GIT_CEILING_DIRECTORIES="$ceilingDir" "${lsRemoteCmd[@]}" -- origin) || true
+    fi
+
+    if [[ "$oid" =~ ^[0-9a-f]{40}$ ]]; then
+        echo sha1
+    elif [[ "$oid" =~ ^[0-9a-f]{64}$ ]]; then
+        echo sha256
+    else
+        echo "Unable to determine the object format of $url." >&2
+        return 1
+    fi
+}
+
 init_remote(){
     local url=$1
-    clean_git init --initial-branch=master
-    clean_git remote add origin "$url"
-    if [ -n "$sparseCheckout" ]; then
-        git config remote.origin.partialclonefilter "blob:none"
-        echo "$sparseCheckout" | git sparse-checkout set --stdin ${nonConeMode:+--no-cone}
-    fi
+    local hash=$2
+    local ref=$3
+    # Configure proxies first so detect_object_format honors them.
     ( [ -n "$http_proxy" ] && clean_git config --global http.proxy "$http_proxy" ) || true
     local proxy_pairs i
     read -a proxy_pairs <<< "${FETCHGIT_HTTP_PROXIES:-}"
     for ((i = 1; i < ${#proxy_pairs[@]}; i += 2)); do
         clean_git config --global "http.${proxy_pairs[$i - 1]}.proxy" "${proxy_pairs[$i]}"
     done
+    local repoObjectFormat
+    if [[ -v objectFormat ]]; then
+        repoObjectFormat=$objectFormat
+    else
+        repoObjectFormat=$(detect_object_format "$url" "$hash" "$ref")
+    fi
+    # Always pass --object-format explicitly: the default differs between Git
+    # versions and can be overridden by GIT_DEFAULT_HASH.
+    clean_git init --initial-branch=master --object-format="$repoObjectFormat"
+    clean_git remote add origin "$url"
+    if [ -n "$sparseCheckout" ]; then
+        git config remote.origin.partialclonefilter "blob:none"
+        echo "$sparseCheckout" | git sparse-checkout set --stdin ${nonConeMode:+--no-cone}
+    fi
 }
 
 # Return the reference of an hash if it exists on the remote repository.
@@ -171,7 +258,7 @@ url_to_name(){
     fi
 }
 
-# Fetch and checkout the right sha1
+# Fetch and checkout the right commit
 checkout_hash(){
     local hash="$1"
     local ref="$2"
@@ -292,7 +379,7 @@ clone(){
     cd "$dir"
 
     # Initialize the repository.
-    init_remote "$url"
+    init_remote "$url" "$hash" "$ref"
 
     # Download data from the repository.
     checkout_ref "$hash" "$ref" ||
@@ -334,6 +421,19 @@ make_deterministic_repo(){
     # run in sub-shell to not touch current working directory
     (
     cd "$repo"
+
+    # Detect and fail if the repo doesn't use SHA-1 object names: removing
+    # `.git/config` below drops `extensions.objectformat`, leaving the
+    # repository unreadable. Check this before the reftable guard so Git v3
+    # SHA-256+reftable repos immediately report the unrecoverable format issue
+    # instead of suggesting `GIT_DEFAULT_REF_FORMAT=files`.
+    local object_format
+    object_format=$(git rev-parse --show-object-format)
+    if [[ "$object_format" != sha1 ]]; then
+        echo "cannot make a $object_format-based Git repository deterministic" >&2
+        echo 'instruct `fetchgit` (`leaveDotGit = false`) or `nix-prefetch-git` not to preserve .git' >&2
+        exit 65 # EX_DATAERR
+    fi
 
     # Detect and fail if the repo uses reftables, as this function doesn't
     # (yet) make those deterministic.

@@ -24,6 +24,7 @@ $SHELL $fetcher --builder --url "$url" --out "$out" --rev "$rev" --name "$name" 
   ${sparseCheckoutText:+--sparse-checkout "$sparseCheckoutText"} \
   ${nonConeMode:+--non-cone-mode} \
   ${branchName:+--branch-name "$branchName"} \
+  ${objectFormat:+--object-format "$objectFormat"} \
   ${rootDir:+--root-dir "$rootDir"}
 
 runHook postFetch
