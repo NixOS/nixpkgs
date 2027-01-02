@@ -175,9 +175,18 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
       TORCHAUDIO_TEST_ALLOW_SKIP_IF_NO_CUDA = 0;
     };
 
-    disabledTests = old.disabledTests or [ ] ++ [
+    disabledTests = (old.disabledTests or [ ]) ++ [
       # RuntimeError: probability tensor contains either `inf`, `nan` or element < 0
       "TestWaveRNN and test_torchscript_infer"
+    ];
+
+    disabledTestPaths = (old.disabledTestPaths or [ ]) ++ [
+      # OOMs (VRAM) on a RTX 4000 Ada (20GB total VRAM)
+      # torch.OutOfMemoryError: CUDA out of memory.
+      # Tried to allocate 556.00 MiB. GPU 0 has a total capacity of 19.60 GiB of which 461.12 MiB is free.
+      "test/torchaudio_unittest/functional/autograd_cuda_test.py::TestAutogradLfilterCUDA::test_apply_beamforming"
+      "test/torchaudio_unittest/functional/functional_cuda_test.py::TestLFilterFloat64::test_pitch_shift_shape_2"
+      "test/torchaudio_unittest/functional/functional_cuda_test.py::TestLFilterFloat64::test_pitch_shift_shape__4"
     ];
   });
 
