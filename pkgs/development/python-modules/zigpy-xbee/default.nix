@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "zigpy-xbee";
-  version = "0.22.0";
+  version = "0.23.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zigpy";
     repo = "zigpy-xbee";
     tag = version;
-    hash = "sha256-ni+YY8MGPik8/qxAKlY1loAbRBFcdOch1qT4xvN1Kyc=";
+    hash = "sha256-zGybTidumlGIsZomqp3WK0vP5JtkdyaI6YSYsCe1kbw=";
   };
 
   postPatch = ''
