@@ -5,15 +5,15 @@
   versionCheckHook,
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "freehand";
-  version = "0.2.1";
+  pname = "freehand-ai";
+  version = "0.2.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "FreeHand";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-n+oRhY0WNkGKYyriPGnq0i6Kh4jJxECVYbnAVgxsaRc=";
+    hash = "sha256-7qa6W7CegWMFiliP3INjkhsJs/b82/qxABkuMDUsu6Q=";
   };
 
   build-system = with python3Packages; [ setuptools ];
