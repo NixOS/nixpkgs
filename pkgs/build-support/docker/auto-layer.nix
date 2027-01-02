@@ -17,6 +17,7 @@
 runCommand "layers.json"
   {
     __structuredAttrs = true;
+    strictDeps = true;
     exportReferencesGraph.graph = closureRoots;
     inherit fromImage maxLayers;
     nativeBuildInputs = [

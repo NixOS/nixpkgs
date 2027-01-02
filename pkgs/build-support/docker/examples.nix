@@ -926,15 +926,14 @@ rec {
     '';
   };
 
-  nix-shell-pass-as-file = streamNixShellImage {
-    name = "nix-shell-pass-as-file";
+  nix-shell-pass-string = streamNixShellImage {
+    name = "nix-shell-pass-string";
     tag = "latest";
     drv = pkgs.mkShell {
       str = "this is a string";
-      passAsFile = [ "str" ];
     };
     command = ''
-      cat "$strPath"
+      printf "%s" "$str"
     '';
   };
 
