@@ -1816,6 +1816,7 @@ in
   };
   swraid-stage2 = runTest ./swraid-stage2.nix;
   sx = runTest ./sx.nix;
+  sxbar = runTest ./sxbar.nix;
   sympa = runTest ./sympa.nix;
   syncthing = runTest ./syncthing/main.nix;
   syncthing-defaults = runTest ./syncthing/defaults.nix;
