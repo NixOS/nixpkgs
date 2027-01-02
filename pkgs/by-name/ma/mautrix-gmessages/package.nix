@@ -2,7 +2,6 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
-  nix-update-script,
   testers,
   mautrix-gmessages,
 }:
@@ -10,7 +9,13 @@
 buildGoModule (finalAttrs: {
   pname = "mautrix-gmessages";
   version = "26.12";
-  tag = "v0.2612.0";
+  tag =
+    let
+      parts = lib.splitString "." finalAttrs.version;
+    in
+    "v0.${builtins.elemAt parts 0}${builtins.elemAt parts 1}.${
+      if builtins.length parts == 2 then "0" else builtins.elemAt parts 2
+    }";
 
   src = fetchFromGitHub {
     owner = "mautrix";
@@ -31,7 +36,7 @@ buildGoModule (finalAttrs: {
   doCheck = true;
 
   passthru = {
-    updateScript = nix-update-script { };
+    updateScript = ./update.sh;
     tests.version = testers.testVersion {
       package = mautrix-gmessages;
       version = "v${finalAttrs.version}";

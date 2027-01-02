@@ -1,6 +1,5 @@
 {
   lib,
-  nix-update-script,
   buildGoModule,
   fetchFromGitHub,
   testers,
@@ -10,7 +9,13 @@
 buildGoModule (finalAttrs: {
   pname = "mautrix-whatsapp";
   version = "26.12";
-  tag = "v0.2612.0";
+  tag =
+    let
+      parts = lib.splitString "." finalAttrs.version;
+    in
+    "v0.${builtins.elemAt parts 0}${builtins.elemAt parts 1}.${
+      if builtins.length parts == 2 then "0" else builtins.elemAt parts 2
+    }";
 
   src = fetchFromGitHub {
     owner = "mautrix";
@@ -29,7 +34,7 @@ buildGoModule (finalAttrs: {
   ];
 
   passthru = {
-    updateScript = nix-update-script { };
+    updateScript = ./update.sh;
     tests.version = testers.testVersion {
       package = mautrix-whatsapp;
       version = "v${finalAttrs.version}";
