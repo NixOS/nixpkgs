@@ -79,6 +79,8 @@ stdenv.mkDerivation rec {
   ];
 
   doCheck = true;
+  # runs very expensive tests serially, taking obscenely long to run
+  mesonCheckFlags = [ "--no-suite=performance" ];
 
   __structuredAttrs = true;
 
