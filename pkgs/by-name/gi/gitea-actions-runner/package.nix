@@ -10,17 +10,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "gitea-actions-runner";
-  version = "6.2.0";
+  version = "6.2.1";
 
   src = fetchFromGitea {
     domain = "gitea.com";
     owner = "gitea";
     repo = "runner";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-O6Fv2el7PFmxbJFpnstNMW1OrsF3lHH1vbTH+iKFzQ4=";
+    hash = "sha256-uUSr1cBFbY42ft7OpVz+lNUnwQumQYXBNHeBjMG8hD0=";
   };
 
-  vendorHash = "sha256-9UKHgTb11+UhJ2KzQWRIXaeEuJJGv5SY+fBcIcUMSkc=";
+  vendorHash = "sha256-CkWlFct1XpXqIOpA+Ccla1DshF6EvRcxLsqJDhTdsZg=";
 
   # Tests require network access (artifactcache tests try to determine outbound IP)
   doCheck = false;
