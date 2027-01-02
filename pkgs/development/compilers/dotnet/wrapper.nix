@@ -2,7 +2,7 @@
   stdenv,
   stdenvNoCC,
   lib,
-  writeText,
+  makeWrapper,
   testers,
   runCommand,
   runCommandWith,
@@ -47,13 +47,21 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     replaceVars ./dotnet-sdk-setup-hook.sh {
       inherit lndir xmlstarlet;
     }
+  )
+  ++ lib.optional (unwrapped.passthru ? workloadPackRoot) (
+    replaceVars ./dotnet-workload-hook.sh {
+      inherit (unwrapped.passthru) workloadPackRoot;
+    }
   );
 
   propagatedSandboxProfile = toString unwrapped.__propagatedSandboxProfile;
 
   propagatedBuildInputs = lib.optional (type == "sdk") nugetPackageHook;
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+  ]
+  ++ lib.optional (unwrapped.passthru ? workloadPackRoot) makeWrapper;
 
   outputs = [ "out" ] ++ lib.optional (unwrapped ? man) "man";
 
@@ -66,37 +74,44 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   '';
 
   # completions are SDK-only
-  postInstall = lib.optionalString (type == "sdk") (
-    # `dotnet completions script <shell>` was added in .NET 10
-    if
-      lib.versionAtLeast unwrapped.version "10"
-      && stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform
-    then
-      let
-        completions = "$out/bin/dotnet completions script";
-        # Nushell output was only fixed in .NET 11: https://github.com/dotnet/sdk/pull/54743
-        withNu = lib.versionAtLeast unwrapped.version "11";
-      in
-      ''
-        (
-          source ${./dotnet-setup-hook.sh}
+  postInstall =
+    lib.optionalString (type == "sdk") (
+      # `dotnet completions script <shell>` was added in .NET 10
+      if
+        lib.versionAtLeast unwrapped.version "10"
+        && stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform
+      then
+        let
+          completions = "$out/bin/dotnet completions script";
+          # Nushell output was only fixed in .NET 11: https://github.com/dotnet/sdk/pull/54743
+          withNu = lib.versionAtLeast unwrapped.version "11";
+        in
+        ''
+          (
+            source ${./dotnet-setup-hook.sh}
+            installShellCompletion --cmd dotnet \
+              --powershell <(${completions} pwsh) \
+              --bash <(${completions} bash) \
+              --zsh <(${completions} zsh) \
+              --fish <(${completions} fish) \
+              ${lib.optionalString withNu "--nushell <(${completions} nushell)"}
+          )
+        ''
+      else
+        ''
+          # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete#dynamic-completion-scripts-all-versions
           installShellCompletion --cmd dotnet \
-            --powershell <(${completions} pwsh) \
-            --bash <(${completions} bash) \
-            --zsh <(${completions} zsh) \
-            --fish <(${completions} fish) \
-            ${lib.optionalString withNu "--nushell <(${completions} nushell)"}
-        )
-      ''
-    else
-      ''
-        # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete#dynamic-completion-scripts-all-versions
-        installShellCompletion --cmd dotnet \
-          --bash ${./completions/dotnet.bash} \
-          --zsh ${./completions/dotnet.zsh} \
-          --fish ${./completions/dotnet.fish}
-      ''
-  );
+            --bash ${./completions/dotnet.bash} \
+            --zsh ${./completions/dotnet.zsh} \
+            --fish ${./completions/dotnet.fish}
+        ''
+    )
+    + lib.optionalString (unwrapped.passthru ? workloadPackRoot) ''
+      wrapProgram "$out"/bin/dotnet \
+        --set DOTNET_ROOT "${unwrapped}/share/dotnet" \
+        --set DOTNET_HOST_PATH "${unwrapped}/share/dotnet/dotnet" \
+        --prefix DOTNETSDK_WORKLOAD_PACK_ROOTS : "${unwrapped.passthru.workloadPackRoot}/share/dotnet"
+    '';
 
   doInstallCheck = true;
 
@@ -120,6 +135,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     }
     // {
       inherit unwrapped;
+      withWorkloads =
+        workloadIds: callPackage (import ./with-workloads.nix finalAttrs.finalPackage workloadIds) { };
       tests =
         let
           mkDotnetTest =
@@ -338,6 +355,42 @@ stdenvNoCC.mkDerivation (finalAttrs: {
             cs = mkWebTest "C#" "cs";
             fs = mkWebTest "F#" "fs";
           };
-        };
+        }
+        //
+          lib.optionalAttrs
+            (
+              type == "sdk"
+              && !(unwrapped.passthru ? workloadIds)
+              && lib.elem (lib.versions.major unwrapped.version) [
+                "10"
+                "11"
+              ]
+              && lib.elem stdenv.hostPlatform.system [
+                "x86_64-linux"
+                "aarch64-linux"
+                "aarch64-darwin"
+              ]
+            )
+            {
+              workloads = lib.recurseIntoAttrs (callPackage ./tests { sdk = finalAttrs.finalPackage; });
+            }
+        //
+          lib.optionalAttrs
+            (type == "sdk" && builtins.elem "wasm-tools" (unwrapped.passthru.workloadIds or [ ]))
+            {
+              wasm = mkDotnetTest {
+                name = "wasm-build";
+                template = "web";
+                usePackageSource = true;
+                build = ''
+                  cp ${./tests/wasm}/* .
+                  chmod u+w test.csproj
+                  substituteInPlace test.csproj \
+                    --replace-fail "@targetFramework@" "${lib.versions.majorMinor unwrapped.version}"
+                  dotnet build -o $out
+                  test -f "$out/test.dll"
+                '';
+              };
+            };
     };
 })
