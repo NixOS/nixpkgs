@@ -5,6 +5,7 @@
   appstream-glib,
   cmake,
   fetchFromGitHub,
+  kdePackages,
   qt6,
   udisks,
   xz,
@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
     qt6.wrapQtAppsHook
   ];
+
+  buildInputs = [ kdePackages.kirigami ];
 
   propagatedBuildInputs = [
     adwaita-qt6
