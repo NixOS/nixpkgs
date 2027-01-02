@@ -6,20 +6,22 @@
   git,
   pkg-config,
   python3Packages,
+  versionCheckHook,
+  writableTmpDirAsHomeHook,
   xcbuild,
   zlib,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "conan";
-  version = "2.32.0";
+  version = "2.36.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "conan-io";
     repo = "conan";
     tag = finalAttrs.version;
-    hash = "sha256-UTwJ5UdniDWt0oX6Wy2NeNnAZ08XUd4qMSTm4/ZMXPM=";
+    hash = "sha256-mPtsq4kemEbno7+rk426Jm5uhS1HICB9Q6uGWbc8swg=";
   };
 
   pythonRelaxDeps = [
@@ -47,6 +49,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       pyyaml
       requests
       tqdm
+      truststore
       urllib3
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -76,6 +79,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "conan" ];
 
+  nativeInstallCheckInputs = [
+    versionCheckHook
+    writableTmpDirAsHomeHook
+  ];
+  doInstallCheck = true;
+  versionCheckProgramArg = "version";
+  # Without HOME, conan writes to /var/empty/.conan2 on Darwin.
+  versionCheckKeepEnvironment = [ "HOME" ];
+
   disabledTests = [
     # Tests require network access
     "TestFTP"
@@ -101,6 +113,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "test_xcrun_in_tool_requires"
     # Requires gcc to run
     "test_qbsprofile_rcflags"
+    # Requires cmake executable on PATH
+    "test_fix_shared_install_name_prefix"
   ];
 
   disabledTestPaths = [
