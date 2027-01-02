@@ -8,14 +8,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "tftui";
-  version = "0.13.5";
+  version = "0.14.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "idoavrah";
     repo = "terraform-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xOlPuPVwfVT7jfBJPqZ5FbOs80HE0k2ZqcA+Jcxh9p4=";
+    hash = "sha256-Up+PYu7NTOc7F+Ynu7fQL0c9p5mTRbIeYWS/YU66esQ=";
   };
 
   pythonRelaxDeps = [
@@ -27,7 +27,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     makeWrapper
   ];
 
-  build-system = [ python3Packages.poetry-core ];
+  build-system = [ python3Packages.hatchling ];
 
   dependencies = with python3Packages; [
     posthog
