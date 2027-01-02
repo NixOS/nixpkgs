@@ -3,12 +3,11 @@
   stdenv,
   fetchurl,
   appimageTools,
-  imagemagick,
 }:
 
 let
   pname = "mqttx";
-  version = "1.12.1";
+  version = "1.14.1";
 
   suffixedUrl =
     suffix:
@@ -16,11 +15,11 @@ let
   sources = {
     "aarch64-linux" = fetchurl {
       url = suffixedUrl "-arm64";
-      hash = "sha256-IfxPrr4VjSGFOWjrpiwwq9OKQ33J1YIJKK0ILF9nTXw=";
+      hash = "sha256-7TtrW7zqhxoY7m3T2OB4TRxc6cYN90nRONWFgEVQZqA=";
     };
     "x86_64-linux" = fetchurl {
       url = suffixedUrl "";
-      hash = "sha256-TUtW2heIjTB+mb8U8v90Saz98alha3aFjqHotWW4tgw=";
+      hash = "sha256-hvlcbVscjHNQn8Qjf/A7DKH5P69OaCBHB8jxaI8F8fc=";
     };
   };
 
@@ -39,10 +38,7 @@ appimageTools.wrapType2 {
 
   extraInstallCommands = ''
     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
-    install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/1024x1024/apps/${pname}.png
-
-    ${imagemagick}/bin/convert ${appimageContents}/mqttx.png -resize 512x512 ${pname}_512.png
-    install -m 444 -D ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+    install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/512x512/apps/${pname}.png
 
     substituteInPlace $out/share/applications/${pname}.desktop \
       --replace-fail 'Exec=AppRun' 'Exec=${pname}'
