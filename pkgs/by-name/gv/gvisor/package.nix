@@ -12,7 +12,7 @@
 
 buildGoModule {
   pname = "gvisor";
-  version = "20261207.4";
+  version = "20261223.0";
 
   # gvisor provides a synthetic go branch (https://github.com/google/gvisor/tree/go)
   # that can be used to build gvisor without bazel.
@@ -21,8 +21,8 @@ buildGoModule {
   src = fetchFromGitHub {
     owner = "google";
     repo = "gvisor";
-    rev = "dc9e2b7582b3cbebd6a7752c0adafb2d9cf0628d";
-    hash = "sha256-xOvAGagncBAEXZxTuHin8Dh8pknT8Q54DHKy6E45daY=";
+    rev = "7886481bdc2ad94ce8474c73dacf8bdac48a2c7e";
+    hash = "sha256-If+NhBFyeusebjfC5bjOCeUrWzqC+kisgeI9c0qlh9w=";
   };
 
   # Replace the placeholder with the actual path to ldconfig
