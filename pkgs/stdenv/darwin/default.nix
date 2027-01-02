@@ -267,6 +267,7 @@ let
     inherit (prevStage)
       libedit
       libffi
+      zstd
       ;
   };
 
@@ -1058,6 +1059,7 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
               xz.out
               zlib.dev
               zlib.out
+              zstd.out
             ]
             ++ apple-sdk.propagatedBuildInputs
           )
