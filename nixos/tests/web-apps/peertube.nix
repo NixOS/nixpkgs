@@ -86,13 +86,17 @@ import ../make-test-python.nix (
             extraHosts = ''
               192.168.2.11 ${domain}
             '';
-            firewall.allowedTCPPorts = [ port ];
+            firewall.allowedTCPPorts = [
+              80
+              port
+            ];
           };
 
           services.peertube = {
             enable = true;
             localDomain = domain;
             enableWebHttps = false;
+            configureNginx = true;
 
             serviceEnvironmentFile = "/etc/peertube/password-init-root";
 
@@ -179,6 +183,35 @@ import ../make-test-python.nix (
 
       # Check if PeerTube is running
       client.succeed("curl --fail ${url}/api/v1/config/about | jq -r '.instance.name' | grep 'PeerTube Test Server'")
+
+
+      # nginx
+
+      server.wait_for_unit("nginx.service")
+      server.wait_for_open_port(80)
+      client.succeed("curl --fail http://${domain}/api/v1/config/about | jq -r '.instance.name' | grep 'PeerTube Test Server'")
+
+      for path, directory in [
+        ("redundancy", "redundancy"),
+        ("streaming-playlists", "streaming-playlists"),
+        ("web-videos", "web-videos"),
+        ("webseed", "web-videos"),
+      ]:
+        server.succeed(f"sudo -u peertube sh -c 'echo {path} > /var/lib/peertube/storage/{directory}/test'")
+        static_url = f"http://${domain}/static/{path}"
+
+        response = client.succeed(f"curl --fail --silent --include {static_url}/test")
+        t.assertIn("Access-Control-Allow-Origin: *", response)
+        t.assertIn(path, response.splitlines()[-1])
+
+        response = client.succeed(f"curl --fail --silent --include --request OPTIONS {static_url}/test")
+        t.assertIn("204 No Content", response)
+        t.assertIn("Access-Control-Allow-Origin: *", response)
+        t.assertIn("Access-Control-Max-Age: 1728000", response)
+
+        # Files missing on disk are requested from PeerTube
+        response = client.succeed(f"curl --silent --include {static_url}/missing")
+        t.assertIn("x-powered-by: peertube", response.lower())
 
 
       # PeerTube CLI

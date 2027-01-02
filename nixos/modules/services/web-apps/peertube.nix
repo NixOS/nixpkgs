@@ -101,6 +101,7 @@ let
     add_header Access-Control-Allow-Origin '*';
     add_header Access-Control-Allow-Methods 'GET, OPTIONS';
     add_header Access-Control-Allow-Headers 'Range,DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type';
+    add_header Access-Control-Max-Age 1728000;
   '';
 
 in
@@ -803,16 +804,7 @@ in
             set $peertube_limit_rate 5M;
 
             if ($request_method = 'OPTIONS') {
-              ${nginxCommonHeaders}
-              ${nginxCommonHeadersExtra}
-              add_header Access-Control-Max-Age 1728000;
-              add_header Content-Type 'text/plain charset=UTF-8';
-              add_header Content-Length 0;
               return 204;
-            }
-            if ($request_method = 'GET') {
-              ${nginxCommonHeaders}
-              ${nginxCommonHeadersExtra}
             }
 
             aio threads;
@@ -821,7 +813,9 @@ in
 
             limit_rate $peertube_limit_rate;
             limit_rate_after 5M;
-          '';
+          ''
+          + nginxCommonHeaders
+          + nginxCommonHeadersExtra;
         };
 
         locations."^~ /static/streaming-playlists/" = {
@@ -832,16 +826,7 @@ in
             set $peertube_limit_rate 5M;
 
             if ($request_method = 'OPTIONS') {
-              ${nginxCommonHeaders}
-              ${nginxCommonHeadersExtra}
-              add_header Access-Control-Max-Age 1728000;
-              add_header Content-Type 'text/plain charset=UTF-8';
-              add_header Content-Length 0;
               return 204;
-            }
-            if ($request_method = 'GET') {
-              ${nginxCommonHeaders}
-              ${nginxCommonHeadersExtra}
             }
 
             aio threads;
@@ -850,7 +835,9 @@ in
 
             limit_rate $peertube_limit_rate;
             limit_rate_after 5M;
-          '';
+          ''
+          + nginxCommonHeaders
+          + nginxCommonHeadersExtra;
         };
 
         locations."^~ /static/web-videos/" = {
@@ -861,16 +848,7 @@ in
             set $peertube_limit_rate 5M;
 
             if ($request_method = 'OPTIONS') {
-              ${nginxCommonHeaders}
-              ${nginxCommonHeadersExtra}
-              add_header Access-Control-Max-Age 1728000;
-              add_header Content-Type 'text/plain charset=UTF-8';
-              add_header Content-Length 0;
               return 204;
-            }
-            if ($request_method = 'GET') {
-              ${nginxCommonHeaders}
-              ${nginxCommonHeadersExtra}
             }
 
             aio threads;
@@ -879,7 +857,9 @@ in
 
             limit_rate $peertube_limit_rate;
             limit_rate_after 5M;
-          '';
+          ''
+          + nginxCommonHeaders
+          + nginxCommonHeadersExtra;
         };
 
         locations."^~ /static/webseed/" = {
@@ -890,16 +870,7 @@ in
             set $peertube_limit_rate 5M;
 
             if ($request_method = 'OPTIONS') {
-              ${nginxCommonHeaders}
-              ${nginxCommonHeadersExtra}
-              add_header Access-Control-Max-Age 1728000;
-              add_header Content-Type 'text/plain charset=UTF-8';
-              add_header Content-Length 0;
               return 204;
-            }
-            if ($request_method = 'GET') {
-              ${nginxCommonHeaders}
-              ${nginxCommonHeadersExtra}
             }
 
             aio threads;
@@ -908,7 +879,9 @@ in
 
             limit_rate $peertube_limit_rate;
             limit_rate_after 5M;
-          '';
+          ''
+          + nginxCommonHeaders
+          + nginxCommonHeadersExtra;
         };
       };
     };
