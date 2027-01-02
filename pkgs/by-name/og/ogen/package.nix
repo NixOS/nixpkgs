@@ -29,7 +29,10 @@ buildGoModule (finalAttrs: {
     homepage = "https://github.com/ogen-go/ogen";
     changelog = "https://github.com/ogen-go/ogen/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ seanrmurphy ];
+    maintainers = with lib.maintainers; [
+      danninx
+      seanrmurphy
+    ];
     mainProgram = "ogen";
   };
 })
