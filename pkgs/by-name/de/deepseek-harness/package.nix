@@ -5,8 +5,12 @@
   curl,
   fetchFromGitHub,
   fetchPnpmDeps,
+  libx11,
+  libxi,
+  libxkbcommon,
   makeBinaryWrapper,
   nodejs_24,
+  patchelf,
   pnpm_11,
   pnpmBuildHook,
   pnpmConfigHook,
@@ -19,6 +23,14 @@ let
   runtimePath = lib.makeBinPath (
     [ pnpm_11 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ]
   );
+  # Cua Driver's prebuilt native SDK (used by the experimental
+  # cua-driver-native computer-use provider) links libX11, libXi and
+  # libxkbcommon at runtime but ships no RUNPATH.
+  cuaRuntimeLibs = lib.makeLibraryPath [
+    libx11
+    libxi
+    libxkbcommon
+  ];
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "deepseek-harness";
@@ -63,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     pnpmBuildHook
     pnpm_11
     makeBinaryWrapper
+    patchelf
   ];
 
   preBuild = ''
@@ -83,6 +96,19 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Drop dangling symlinks from optional cross-platform packages.
     find $out/libexec/dsh/node_modules/.pnpm -type l ! -exec test -e {} \; -delete
+
+    # Point the Cua Driver native SDK at the Nix-store runtime libraries so
+    # the Host can dlopen it without LD_LIBRARY_PATH. Node already loads libc
+    # and libgcc_s; only libX11, libXi and libxkbcommon are missing.
+    cua_sdk_found=0
+    for so in $(find $out/libexec/dsh/node_modules -type f -name libcua_driver_sdk.so); do
+      patchelf --set-rpath "${cuaRuntimeLibs}" "$so"
+      cua_sdk_found=1
+    done
+    if [ "$cua_sdk_found" -eq 0 ]; then
+      echo "error: libcua_driver_sdk.so not found in deepseek-harness node_modules" >&2
+      exit 1
+    fi
 
     # Mirror workspace packages to the root node_modules so the loader's bare import() resolves.
     shopt -s nullglob
