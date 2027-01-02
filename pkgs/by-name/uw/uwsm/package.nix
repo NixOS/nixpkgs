@@ -9,6 +9,7 @@
   pkg-config,
   fetchpatch,
   nix-update-script,
+  nixosTests,
   bash,
   dmenu,
   libnotify,
@@ -91,6 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru = {
     updateScript = nix-update-script { };
+    tests.nixos = nixosTests.uwsm;
   };
 
   meta = {
