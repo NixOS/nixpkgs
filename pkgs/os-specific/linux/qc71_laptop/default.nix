@@ -21,6 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-sRvxcdocYKnwMH/qYkKj66uClI1bSmMSxXHrHsc7uco=";
   };
 
+  # https://github.com/pobrn/qc71_laptop/pull/27
+  postPatch = lib.optionalString (kernel.kernelOlder "6.2") ''
+    substituteInPlace battery.c \
+      --replace-fail 'KERNEL_VERSION(6, 2, 0)' 'KERNEL_VERSION(6, 1, 191)'
+  '';
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   makeFlags = kernelModuleMakeFlags ++ [
@@ -51,6 +57,5 @@ stdenv.mkDerivation (finalAttrs: {
       lucasfa
     ];
     platforms = [ "x86_64-linux" ];
-    broken = kernel.kernelOlder "6.6";
   };
 })
