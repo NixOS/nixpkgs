@@ -213,7 +213,7 @@ in
         return get_token_from("hs_token", file)
 
     config_yaml = "/var/lib/mautrix-meta-facebook/config.yaml"
-    registration_yaml = "/var/lib/mautrix-meta-facebook/meta-registration.yaml"
+    registration_yaml = "/var/lib/mautrix-registrations/mautrix-meta-facebook/registration.yaml"
 
     start_all()
 
