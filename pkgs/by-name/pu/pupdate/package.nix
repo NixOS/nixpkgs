@@ -9,7 +9,7 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "pupdate";
-  version = "5.12.1";
+  version = "5.13.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -18,7 +18,7 @@ buildDotnetModule (finalAttrs: {
     owner = "mattpannella";
     repo = "pupdate";
     tag = finalAttrs.version;
-    hash = "sha256-LDfZ+9T/azuV9kG64oOqPpNCiVVpVxUeWYjz+zUrOQE=";
+    hash = "sha256-yXStZWjUU0mh3kwGk1dVVshhY/UztmHQdd9ODcBGBf8=";
   };
 
   projectFile = "pupdate.csproj";
