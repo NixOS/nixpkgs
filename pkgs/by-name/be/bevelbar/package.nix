@@ -11,11 +11,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bevelbar";
-  version = "25.08";
+  version = "26.12";
 
   src = fetchurl {
     url = "https://www.uninformativ.de/git/bevelbar/archives/bevelbar-v${finalAttrs.version}.tar.gz";
-    hash = "sha256-XGnvpPNonMVCaMgSqJIiklBMLam/k4XLHUrgnhxoxNI=";
+    hash = "sha256-l5Oq3DK/iYfB4shgsC14swwWUPfHOSdrd6lTWLpt3tY=";
   };
 
   nativeBuildInputs = [ pkg-config ];
