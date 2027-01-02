@@ -1,0 +1,86 @@
+diff --git a/settings/defaults.go b/settings/defaults.go
+index 9c73c97..a68d33b 100644
+--- a/settings/defaults.go
++++ b/settings/defaults.go
+@@ -1,11 +1,21 @@
+ package settings
+ 
+ import (
++	"os"
+ 	"path/filepath"
+ 	"os/user"
+ 	"github.com/adrg/xdg"
+ )
+ 
++// envOr returns the value of an environment variable, or a fallback if it is
++// not set
++func envOr(key, fallback string) string {
++	if v := os.Getenv(key); v != "" {
++		return v
++	}
++	return fallback
++}
++
+ func defaultSettings() Settings {
+ 	usr, _ := user.Current()
+ 	return Settings{
+@@ -62,9 +72,9 @@ func defaultSettings() Settings {
+ 			"Sony - PlayStation":                             playstationCore,
+ 		},
+ 		FileDirectory:        usr.HomeDir,
+-		CoresDirectory:       "./cores",
+-		AssetsDirectory:      "./assets",
+-		DatabaseDirectory:    "./database",
++		CoresDirectory:       envOr("LUDO_CORES_DIR", "./cores"),
++		AssetsDirectory:      envOr("LUDO_ASSETS_DIR", "./assets"),
++		DatabaseDirectory:    envOr("LUDO_DATABASE_DIR", "./database"),
+ 		SavestatesDirectory:  filepath.Join(xdg.DataHome, "ludo", "savestates"),
+ 		SavefilesDirectory:   filepath.Join(xdg.DataHome, "ludo", "savefiles"),
+ 		ScreenshotsDirectory: filepath.Join(xdg.DataHome, "ludo", "screenshots"),
+diff --git a/settings/settings.go b/settings/settings.go
+index c0bb260..f251d11 100644
+--- a/settings/settings.go
++++ b/settings/settings.go
+@@ -37,9 +37,9 @@ type Settings struct {
+ 	CoreForPlaylist map[string]string `hide:"always" toml:"core_for_playlist"`
+ 
+ 	FileDirectory        string `hide:"ludos" toml:"files_dir" label:"Files Directory" fmt:"%s" widget:"dir"`
+-	CoresDirectory       string `hide:"ludos" toml:"cores_dir" label:"Cores Directory" fmt:"%s" widget:"dir"`
+-	AssetsDirectory      string `hide:"ludos" toml:"assets_dir" label:"Assets Directory" fmt:"%s" widget:"dir"`
+-	DatabaseDirectory    string `hide:"ludos" toml:"database_dir" label:"Database Directory" fmt:"%s" widget:"dir"`
++	CoresDirectory       string `hide:"ludos" toml:"cores_dir,omitempty" label:"Cores Directory" fmt:"%s" widget:"dir"`
++	AssetsDirectory      string `hide:"ludos" toml:"assets_dir,omitempty" label:"Assets Directory" fmt:"%s" widget:"dir"`
++	DatabaseDirectory    string `hide:"ludos" toml:"database_dir,omitempty" label:"Database Directory" fmt:"%s" widget:"dir"`
+ 	SavestatesDirectory  string `hide:"ludos" toml:"savestates_dir" label:"Savestates Directory" fmt:"%s" widget:"dir"`
+ 	SavefilesDirectory   string `hide:"ludos" toml:"savefiles_dir" label:"Savefiles Directory" fmt:"%s" widget:"dir"`
+ 	ScreenshotsDirectory string `hide:"ludos" toml:"screenshots_dir" label:"Screenshots Directory" fmt:"%s" widget:"dir"`
+@@ -79,6 +79,7 @@ func Load() error {
+ 		if err != nil {
+ 			return err
+ 		}
++		Defaults = Current
+ 	}
+ 
+ 	b, err := os.ReadFile(filepath.Join(xdg.ConfigHome, "ludo", "settings.toml"))
+@@ -104,7 +105,20 @@ func Save() error {
+ 		return err
+ 	}
+ 
+-	b, err := toml.Marshal(Current)
++	// Don't save the location of the files installed with Ludo unless the user
++	// changed it, as it can be different after an update
++	saved := Current
++	if saved.CoresDirectory == Defaults.CoresDirectory {
++		saved.CoresDirectory = ""
++	}
++	if saved.AssetsDirectory == Defaults.AssetsDirectory {
++		saved.AssetsDirectory = ""
++	}
++	if saved.DatabaseDirectory == Defaults.DatabaseDirectory {
++		saved.DatabaseDirectory = ""
++	}
++
++	b, err := toml.Marshal(saved)
+ 	if err != nil {
+ 		return err
+ 	}

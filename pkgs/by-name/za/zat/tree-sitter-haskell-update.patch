@@ -1,0 +1,72 @@
+From 38b32082301eb7dffcedcd641c9a102512055064 Mon Sep 17 00:00:00 2001
+From: Hiroaki Tagawa <tagawa0525@gmail.com>
+Date: Thu, 1 Oct 2026 01:10:55 +0900
+Subject: [PATCH] build(deps): bump tree-sitter-haskell to 0.24.1
+
+tree-sitter-haskell 0.23.1 bundles an old tree_sitter/array.h whose
+array_push() updates `contents` through a cast to a different struct type
+and then reads it back through the original type. With gcc 16 this is
+miscompiled under strict aliasing: the write after realloc() goes to the
+freed block, and `cargo test --release` aborts in test_haskell with
+"corrupted size vs. prev_size" (valgrind: invalid write in advance(),
+scanner.c). tree-sitter-haskell 0.24.0 ships the fixed array.h.
+
+0.24 also fixes the node name typo type_synomym -> type_synonym, so update
+queries/haskell.scm accordingly.
+---
+ Cargo.lock          | 6 +++---
+ Cargo.toml          | 2 +-
+ queries/haskell.scm | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/Cargo.lock b/Cargo.lock
+index 532d76f..c680700 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -246,9 +246,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "tree-sitter-haskell"
+-version = "0.23.1"
++version = "0.24.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "977c51e504548cba13fc27cb5a2edab2124cf6716a1934915d07ab99523b05a4"
++checksum = "781de30e0d1ec8e6db4ed799d36ce1cedaf4684374dada45ebe2a8ea44c3f814"
+ dependencies = [
+  "cc",
+  "tree-sitter-language",
+@@ -364,7 +364,7 @@ checksum = "cfe53a6657fd280eaa890a3bc59152892ffa3e30101319d168b781ed6529b049"
+ 
+ [[package]]
+ name = "zat"
+-version = "0.5.3"
++version = "0.5.4"
+ dependencies = [
+  "pretty_assertions",
+  "streaming-iterator",
+diff --git a/Cargo.toml b/Cargo.toml
+index e59fccb..38c3415 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -14,7 +14,7 @@ tree-sitter-javascript = "0.25.0"
+ tree-sitter-python = "0.25.0"
+ tree-sitter-rust = "0.24.1"
+ tree-sitter-typescript = "0.23.2"
+-tree-sitter-haskell = "0.23.1"
++tree-sitter-haskell = "0.24.1"
+ tree-sitter-swift = "0.7.1"
+ tree-sitter-kotlin-ng = "1.1.0"
+ tree-sitter-c-sharp = "0.23.1"
+diff --git a/queries/haskell.scm b/queries/haskell.scm
+index 6c9c6aa..98de40d 100644
+--- a/queries/haskell.scm
++++ b/queries/haskell.scm
+@@ -13,7 +13,7 @@
+ (newtype) @show
+ 
+ ; type synonym
+-(type_synomym) @show
++(type_synonym) @show
+ 
+ ; class declaration (hide method bodies, show header)
+ (class

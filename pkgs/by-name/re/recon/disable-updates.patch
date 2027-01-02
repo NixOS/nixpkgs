@@ -1,0 +1,13 @@
+diff --git a/lib/main.dart b/lib/main.dart
+index aa1f122..55862a4 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -101,7 +101,7 @@ class _ReConState extends State<ReCon> {
+   late AuthenticationData _authData = widget.cachedAuthentication;
+   ApiClient? _apiClient;
+   late NotificationClient _notificationClient;
+-  bool _checkedForUpdate = false;
++  bool _checkedForUpdate = true;
+
+   void showUpdateDialogOnFirstBuild(BuildContext context) {
+     final navigator = Navigator.of(context);

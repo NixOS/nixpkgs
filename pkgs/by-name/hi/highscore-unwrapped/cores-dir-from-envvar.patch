@@ -1,0 +1,25 @@
+diff --git a/src/config.vapi b/src/config.vapi
+index 1b0d8d7..e25bfbc 100644
+--- a/src/config.vapi
++++ b/src/config.vapi
+@@ -9,7 +9,6 @@ namespace Config {
+     public const string VERSION_SUFFIX;
+     public const string VCS_TAG;
+     public const string PROFILE;
+-    public const string CORES_DIR;
+     public const string DATA_DIR;
+     public const string RUNNER_PATH;
+ }
+diff --git a/src/core-registry.vala b/src/core-registry.vala
+index bd8a2ab..28f29c8 100644
+--- a/src/core-registry.vala
++++ b/src/core-registry.vala
+@@ -16,7 +16,7 @@ public class Highscore.CoreRegistry : Object {
+         suggested_cores = new HashTable<Hs.Platform, SuggestedCore?> (direct_hash, direct_equal);
+ 
+         try {
+-            scan_directory (File.new_for_path (Config.CORES_DIR));
++            scan_directory (File.new_for_path (Environment.get_variable ("HIGHSCORE_CORES_DIR")));
+         } catch (Error e) {
+             critical ("Failed to scan cores: %s", e.message);
+         }

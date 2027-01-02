@@ -1,0 +1,40 @@
+From f89b814ab7755e4b100d776cb8b790e908bd3cc8 Mon Sep 17 00:00:00 2001
+From: Todd Greco <88927+mrballistic@users.noreply.github.com>
+Date: Thu, 5 Nov 2026 09:55:29 -0800
+Subject: [PATCH] [SDL] Fix building on macOS with Homebrew
+
+- Include <wchar.h> in sdl/console.cpp for wcschr(). glibc pulls it in
+  through other headers, but macOS does not.
+- Add sdl2-config's prefix include directory to CFLAGS. The sources
+  include <SDL2/SDL.h>, but sdl2-config --cflags points at .../include/SDL2,
+  which only works where .../include is already a default search path.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ GNUmakefile     | 2 ++
+ sdl/console.cpp | 1 +
+ 2 files changed, 3 insertions(+)
+
+diff --git a/GNUmakefile b/GNUmakefile
+index 1bc7b5f6dc9c66d9654df0a5f38c71d3cf4df506..26e75258a3d145c15d8233522f3e9289371dc3f1 100644
+--- a/GNUmakefile
++++ b/GNUmakefile
+@@ -1,5 +1,7 @@
+ SOURCES=$(addsuffix .cpp, Snipes $(addprefix sdl/, console keyboard sound timer))
+ CFLAGS=-std=c++11 $(shell sdl2-config --cflags)
++# Sources use <SDL2/...> includes, so also add the parent include dir (needed for Homebrew)
++CFLAGS+=-I$(shell sdl2-config --prefix)/include
+ CFLAGS+=$(if $(MAINT),-Werror -Wall -Wextra,)
+ CFLAGS2=-O3 -fstack-protector
+ #CFLAGS2=-Og -g -fsanitize=address -fsanitize=undefined
+diff --git a/sdl/console.cpp b/sdl/console.cpp
+index 7b05b7388d10bca854d48aa8441da17c5e4ef4c4..17b9d9590b81e93ba3e181042ce83e507b7242db 100644
+--- a/sdl/console.cpp
++++ b/sdl/console.cpp
+@@ -1,5 +1,6 @@
+ ﻿#include <stdio.h>
+ #include <string.h>
++#include <wchar.h>
+ #include <SDL2/SDL.h>
+ #include <SDL2/SDL_ttf.h>
+ #include "../config.h"

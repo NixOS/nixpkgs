@@ -1,0 +1,14 @@
+{
+  "aarch64-darwin": {
+    "version": "3.18.13",
+    "vscodeVersion": "1.149.1",
+    "url": "https://windsurf-stable.codeiumdata.com/darwin-arm64/stable/ff4183aacc5a3ecc18c8e9f9a1e94136878b822a-960dfbb97cdd712c2dc19fc0635548f3/Devin-darwin-arm64-3.18.13.zip",
+    "sha256": "dc6729c3248df9ac6f9f61bb671132e9b24437f18067ee7da5368ddfa60a7cbe"
+  },
+  "x86_64-linux": {
+    "version": "3.18.13",
+    "vscodeVersion": "1.149.1",
+    "url": "https://windsurf-stable.codeiumdata.com/linux-x64/stable/ff4183aacc5a3ecc18c8e9f9a1e94136878b822a-960dfbb97cdd712c2dc19fc0635548f3/Devin-linux-x64-3.18.13.tar.gz",
+    "sha256": "8a15acfd0e92d156363262cac0df7b34354f573604e533612acd67f59a46ecb9"
+  }
+}

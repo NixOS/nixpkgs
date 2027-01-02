@@ -1,0 +1,66 @@
+From ead7a3b988a47a3896ea8a3ff01556e073115f16 Mon Sep 17 00:00:00 2001
+From: Sofi <sofi+git@mailbox.org>
+Date: Thu, 27 Jul 2023 17:23:31 +0200
+Subject: [PATCH] No launch4j
+
+Rebased onto ns-usbloader 7.4 (profile-based pom.xml).
+---
+diff --git a/pom.xml b/pom.xml
+--- a/pom.xml
++++ b/pom.xml
+@@ -307,55 +307,6 @@
+                     <scope>compile</scope>
+                 </dependency>
+             </dependencies>
+-            <build>
+-                <plugins>
+-                    <!-- Windows .exe launcher -->
+-                    <plugin>
+-                        <groupId>com.akathist.maven.plugins.launch4j</groupId>
+-                        <version>2.7.0</version>
+-                        <artifactId>launch4j-maven-plugin</artifactId>
+-                        <executions>
+-                            <execution>
+-                                <id>l4j-ns-usbloader</id>
+-                                <phase>package</phase>
+-                                <goals>
+-                                    <goal>launch4j</goal>
+-                                </goals>
+-                                <configuration>
+-                                    <headerType>gui</headerType>
+-                                    <icon>appicon.ico</icon>
+-                                    <outfile>target/${project.name}.exe</outfile>
+-                                    <jar>target/${project.artifactId}-${project.version}${finalNameSuffix}.jar</jar>
+-
+-                                    <errTitle>Launching error</errTitle>
+-                                    <jre>
+-                                        <path>%PWD%/jdk</path>
+-                                        <minVersion>23.0.0</minVersion>
+-                                    </jre>
+-                                    <versionInfo>
+-                                        <fileVersion>${project.version}.0.0</fileVersion>
+-                                        <txtFileVersion>${project.version}</txtFileVersion>
+-                                        <fileDescription>NS multi-tool</fileDescription>
+-                                        <copyright>GNU General Public License v3, ${project.inceptionYear} ${project.organization.name}, Russia.</copyright>
+-                                        <productVersion>${project.version}.0.0</productVersion>
+-                                        <txtProductVersion>${project.version}</txtProductVersion>
+-                                        <companyName>${project.organization.name}</companyName>
+-                                        <productName>${project.name}</productName>
+-                                        <internalName>${project.name}</internalName>
+-                                        <originalFilename>${project.name}.exe</originalFilename>
+-                                    </versionInfo>
+-                                    <messages>
+-                                        <startupErr>Startup error</startupErr>
+-                                        <jreNotFoundErr>JDK not found</jreNotFoundErr>
+-                                        <jreVersionErr>JDK Version mismatch</jreVersionErr>
+-                                        <launcherErr>Launcher Error</launcherErr>
+-                                    </messages>
+-                                </configuration>
+-                            </execution>
+-                        </executions>
+-                    </plugin>
+-                </plugins>
+-            </build>
+         </profile>
+ 
+         <!-- Legacy build: usb4java 1.2.0 with its bundled libusb4java 1.2.0 (no exclusion),

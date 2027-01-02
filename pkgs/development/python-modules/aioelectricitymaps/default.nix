@@ -1,0 +1,61 @@
+{
+  lib,
+  aiohttp,
+  aiointercept,
+  buildPythonPackage,
+  fetchFromGitHub,
+  mashumaro,
+  orjson,
+  pyprojectVersionPatchHook,
+  pytest-asyncio,
+  pytest-cov-stub,
+  pytestCheckHook,
+  syrupy,
+  uv-build,
+}:
+
+buildPythonPackage rec {
+  pname = "aioelectricitymaps";
+  version = "1.2.2";
+  pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "jpbede";
+    repo = "aioelectricitymaps";
+    tag = "v${version}";
+    hash = "sha256-eydmLW0wxU8y5QRSztbbfmkazSyRYVDSbm4VEa19mdE=";
+  };
+
+  pythonRelaxBuildSystem = true;
+
+  build-system = [ uv-build ];
+
+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
+
+  dependencies = [
+    aiohttp
+    mashumaro
+    orjson
+  ];
+
+  nativeCheckInputs = [
+    aiointercept
+    pytest-asyncio
+    pytest-cov-stub
+    pytestCheckHook
+    syrupy
+  ];
+
+  pythonImportsCheck = [ "aioelectricitymaps" ];
+
+  # https://github.com/jpbede/aioelectricitymaps/pull/415
+  pytestFlags = [ "--snapshot-update" ];
+
+  meta = {
+    description = "Module for interacting with Electricity maps";
+    homepage = "https://github.com/jpbede/aioelectricitymaps";
+    changelog = "https://github.com/jpbede/aioelectricitymaps/releases/tag/v${version}";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ fab ];
+  };
+}

@@ -1,0 +1,13 @@
+diff --git a/src/core/util.c b/src/core/util.c
+index d8f05aa92..f424cc81c 100644
+--- a/src/core/util.c
++++ b/src/core/util.c
+@@ -628,7 +628,7 @@ meta_show_dialog (const char *type,
+ 
+   args = g_ptr_array_new ();
+ 
+-  append_argument (args, "xenity");
++  append_argument (args, "@xenity@/bin/xenity");
+   append_argument (args, type);
+ 
+   if (display)

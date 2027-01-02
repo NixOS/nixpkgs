@@ -1,0 +1,11 @@
+{
+  "version": "9.4",
+  "full": {
+    "filename": "racket-9.4-src.tgz",
+    "sha256": "3573c14e96185bd83f6f02fcaca832a29ba6cf28284670966beb6124f51a501f"
+  },
+  "minimal": {
+    "filename": "racket-minimal-9.4-src.tgz",
+    "sha256": "2e6d2297a300c960a63001999dfb6a88300d8fc6f75e4a31e469c35a706a3cf3"
+  }
+}

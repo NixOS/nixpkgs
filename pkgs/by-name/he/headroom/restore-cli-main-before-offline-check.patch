@@ -1,0 +1,25 @@
+diff --git a/tests/conftest.py b/tests/conftest.py
+--- a/tests/conftest.py
++++ b/tests/conftest.py
+@@ -65,6 +65,21 @@ def gemini_request():
+     )
+ 
+ 
++@pytest.fixture(autouse=True)
++def _restore_cli_main_command() -> None:
++    """Keep the package export aligned with the real CLI command.
++
++    A CLI test replaces ``headroom.cli.main`` in ``sys.modules`` and restores
++    it afterwards.  Python 3.14 can leave the package attribute pointing at
++    that module, so later ``from headroom.cli import main`` imports a module
++    rather than Click's command object.
++    """
++    import headroom.cli as cli
++    from headroom.cli.main import main
++
++    cli.main = main
++
++
+ @pytest.fixture(autouse=True)
+ def _fresh_upstream_resolver(monkeypatch):
+     """Give each test its own upstream-name memory and an unbound client.

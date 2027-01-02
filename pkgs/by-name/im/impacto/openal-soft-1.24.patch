@@ -1,0 +1,54 @@
+diff --git a/src/audio/openal/audiobackend.cpp b/src/audio/openal/audiobackend.cpp
+index 4fe38f06..8cbf4aaf 100644
+--- a/src/audio/openal/audiobackend.cpp
++++ b/src/audio/openal/audiobackend.cpp
+@@ -9,11 +9,11 @@ namespace OpenAL {
+ static ALCdevice* AlcDevice = 0;
+ static ALCcontext* AlcContext = 0;
+ static bool IsReopenSupported = false;
+-#if ALC_SOFT_system_events
++#ifdef ALC_SOFT_system_events
+ static LPALCEVENTCALLBACKSOFT EventCallBackFunc = 0;
+ static LPALCEVENTCONTROLSOFT EventControlFunc = 0;
+ #endif
+-#if ALC_SOFT_reopen_device
++#ifdef ALC_SOFT_reopen_device
+ static LPALCREOPENDEVICESOFT ReopenSoftFunc = 0;
+ #endif
+ void AL_APIENTRY DefaultDeviceChangedEventCallback(
+@@ -46,7 +46,7 @@ bool AudioBackend::Init() {
+ 
+ bool AudioBackend::Reinit() {
+   DeviceChanged = false;
+-#if ALC_SOFT_reopen_device
++#ifdef ALC_SOFT_reopen_device
+   if (IsReopenSupported) {
+     if (ReopenSoftFunc) {
+       return ReopenSoftFunc(AlcDevice, NULL, NULL);
+@@ -82,7 +82,7 @@ void AudioBackend::Shutdown() {
+ bool AudioBackend::DidDeviceChanged() { return DeviceChanged; }
+ 
+ bool AudioBackend::ReopenSupported() {
+-#if ALC_SOFT_reopen_device
++#ifdef ALC_SOFT_reopen_device
+   return IsReopenSupported && ReopenSoftFunc && EventControlFunc &&
+          EventCallBackFunc;
+ #else
+@@ -91,7 +91,7 @@ bool AudioBackend::ReopenSupported() {
+ }
+ 
+ void AudioBackend::InitAlextFunctions() {
+-#if ALC_SOFT_system_events
++#ifdef ALC_SOFT_system_events
+   if (alcIsExtensionPresent(AlcDevice, "ALC_SOFT_system_events") == AL_TRUE) {
+     EventControlFunc = (LPALCEVENTCONTROLSOFT)alcGetProcAddress(
+         AlcDevice, "alcEventControlSOFT");
+@@ -106,7 +106,7 @@ void AudioBackend::InitAlextFunctions() {
+       EventCallBackFunc((ALCEVENTPROCTYPESOFT)DefaultDeviceChangedEventCallback,
+                         &DeviceChanged);
+     }
+-#if ALC_SOFT_reopen_device
++#ifdef ALC_SOFT_reopen_device
+     if (alcIsExtensionPresent(AlcDevice, "ALC_SOFT_reopen_device") ==
+         AL_FALSE) {
+       ImpLog(LogLevel::Error, LogChannel::Audio,

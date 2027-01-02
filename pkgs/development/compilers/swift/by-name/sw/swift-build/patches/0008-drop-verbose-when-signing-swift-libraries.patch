@@ -1,0 +1,11 @@
+--- a/Sources/SWBTaskExecution/TaskActions/EmbedSwiftStdLibTaskAction.swift
++++ b/Sources/SWBTaskExecution/TaskActions/EmbedSwiftStdLibTaskAction.swift
+@@ -649,7 +649,7 @@
+             logV("Codesigning \(dst.str)")
+
+             // Build the codesign invocation.
+-            var arguments = ["--force", "--sign", codeSignIdentity!, "--verbose"]
++            var arguments = ["--force", "--sign", codeSignIdentity!]
+
+             if let k = keychain {
+                 arguments.append(contentsOf: ["--keychain", k])

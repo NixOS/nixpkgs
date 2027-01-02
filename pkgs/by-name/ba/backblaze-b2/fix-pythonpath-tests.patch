@@ -1,0 +1,29 @@
+--- a/test/unit/test_known_defect.py	2026-12-19 23:35:30.480554447 -0800
++++ b/test/unit/test_known_defect.py	2026-12-19 23:35:30.507876721 -0800
+@@ -92,7 +92,11 @@
+     module = tmp_path / 'test_case.py'
+     module.write_text(source)
+     env = {key: value for key, value in os.environ.items() if not key.startswith('B2_')}
+-    env.update(PYTHONPATH=str(ROOT), PYTEST_DISABLE_PLUGIN_AUTOLOAD='1', PYTEST_ADDOPTS='')
++    env.update(
++        PYTHONPATH=os.pathsep.join(filter(None, (str(ROOT), env.get('PYTHONPATH')))),
++        PYTEST_DISABLE_PLUGIN_AUTOLOAD='1',
++        PYTEST_ADDOPTS='',
++    )
+     result = subprocess.run(
+         [
+             sys.executable,
+--- a/test/unit/_cli/test_autocomplete_cache_per_version.py	2026-12-19 23:35:30.482088905 -0800
++++ b/test/unit/_cli/test_autocomplete_cache_per_version.py	2026-12-19 23:35:30.507939595 -0800
+@@ -92,7 +92,10 @@
+     other_cache = tmp_path / 'other-cache'
+     isolated_cache = tmp_path / 'isolated-cache'
+     isolated_cache.mkdir()
+-    monkeypatch.setenv('PYTHONPATH', str(fake_site))
++    monkeypatch.setenv(
++        'PYTHONPATH',
++        os.pathsep.join(filter(None, (str(fake_site), os.environ.get('PYTHONPATH')))),
++    )
+     monkeypatch.setenv('TEST_OTHER_CACHE', str(other_cache))
+ 
+     assert complete('b2v5', isolated_cache).strip() == ''

@@ -1,0 +1,41 @@
+{
+  "tag": "2026-12-13",
+  "hash": "sha256-2tpyqTwKv1HHP90LDJc+Bhpvmtp4kxsGpCRkBWVDeIo=",
+  "plugins": {
+    "deezer": {
+      "name": "Deezer playlists",
+      "version": "0.1.0",
+      "description": "Import public Deezer playlists and keep them in sync."
+    },
+    "lidarr": {
+      "name": "Lidarr",
+      "version": "0.4.1",
+      "description": "Downloads albums through Lidarr. Lidarr grabs and files each album in its own folder, and Aurral plays it from there."
+    },
+    "metadata": {
+      "name": "Metadata",
+      "version": "0.2.1",
+      "description": "Finishes the tags on new downloads and on albums you choose: embeds the cover, saves lyrics, adds release details from MusicBrainz, cleans out junk tags, and adds ReplayGain."
+    },
+    "news": {
+      "name": "Artist news",
+      "version": "0.1.0",
+      "description": "Find recent stories about a Library artist from music publications or your own RSS and Atom feeds."
+    },
+    "organizer": {
+      "name": "Organizer",
+      "version": "0.1.0",
+      "description": "Moves finished downloads out of the Library folder into a folder of your own, named the way you name your music."
+    },
+    "road-trip": {
+      "name": "Road Trip",
+      "version": "0.2.1",
+      "description": "Turns Google Maps directions into a playlist as long as the drive, with songs named after the towns you pass and artists from those towns, in the order you reach them."
+    },
+    "setlists": {
+      "name": "Setlists",
+      "version": "0.1.0",
+      "description": "Imports setlist.fm links as playlists: one show in order, or an artist's current tour with every song played on it so far."
+    }
+  }
+}

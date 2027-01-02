@@ -1,0 +1,22 @@
+--- a/chromadb/test/conftest.py
++++ b/chromadb/test/conftest.py
+@@ -1033,19 +1033,6 @@
+ test_with_multi_region = multi_region_test
+ 
+ 
+-def pytest_itemcollected(item: pytest.Item) -> None:
+-    """Modify test names to show database type"""
+-    if hasattr(item, "iter_markers"):
+-        for marker in item.iter_markers():
+-            if marker.name == "test_with_multi_region":
+-                # Add multi-region suffix to test node ID
+-                suffix = "[multi-region]" if MULTI_REGION_ENABLED else "[single-region]"
+-                item._nodeid = f"{item._nodeid}{suffix}"
+-                break
+-        else:
+-            # No multi-region marker, show single-region
+-            item._nodeid = f"{item._nodeid}[single-region]"
+-
+ 
+ @pytest.fixture(scope="function")
+ def http_client(

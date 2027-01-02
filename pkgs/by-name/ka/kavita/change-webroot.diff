@@ -1,0 +1,79 @@
+diff --git a/Kavita.Server/Controllers/FallbackController.cs b/Kavita.Server/Controllers/FallbackController.cs
+index e91a370..b477e4f 100644
+--- a/Kavita.Server/Controllers/FallbackController.cs
++++ b/Kavita.Server/Controllers/FallbackController.cs
+@@ -19,7 +19,7 @@ public class FallbackController : Controller
+         }
+ 
+         Response.Headers.CacheControl = "no-cache";
+-        return PhysicalFile(Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "index.html"), "text/HTML");
++        return PhysicalFile(Path.Combine("@webroot@", "index.html"), "text/HTML");
+     }
+ }
+ 
+diff --git a/Kavita.Server/Startup.cs b/Kavita.Server/Startup.cs
+index 439f68c..5680989 100644
+--- a/Kavita.Server/Startup.cs
++++ b/Kavita.Server/Startup.cs
+@@ -37,6 +37,7 @@ using Microsoft.AspNetCore.StaticFiles;
+ using Microsoft.Extensions.Caching.Hybrid;
+ using Microsoft.Extensions.Configuration;
+ using Microsoft.Extensions.DependencyInjection;
++using Microsoft.Extensions.FileProviders;
+ using Microsoft.Extensions.Hosting;
+ using Microsoft.Extensions.Logging;
+ using Microsoft.Net.Http.Headers;
+@@ -262,8 +263,6 @@ public class Startup
+         app.UsePathBase(basePath);
+         if (!env.IsDevelopment())
+         {
+-            // We don't update the index.html in local as we don't serve from there
+-            UpdateBaseUrlInIndex(basePath);
+ 
+             // Update DB with what's in config
+             var dataContext = serviceProvider.GetRequiredService<DataContext>();
+@@ -303,6 +302,7 @@ public class Startup
+         // Ensure static files is before our custom middleware stack
+         app.UseStaticFiles(new StaticFileOptions
+         {
++            FileProvider = new PhysicalFileProvider("@webroot@"),
+             // bcmap files needed for PDF reader localizations (https://github.com/Kareadita/Kavita/issues/2970)
+             // ftl files are needed for PDF zoom options (https://github.com/Kareadita/Kavita/issues/3995)
+             ContentTypeProvider = new FileExtensionContentTypeProvider
+@@ -416,7 +416,7 @@ public class Startup
+         try
+         {
+             var htmlDoc = new HtmlDocument();
+-            var indexHtmlPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "index.html");
++            var indexHtmlPath = Path.Combine("@webroot@", "index.html");
+             htmlDoc.Load(indexHtmlPath);
+ 
+             var baseNode = htmlDoc.DocumentNode.SelectSingleNode("/html/head/base");
+diff --git a/Kavita.Services/DirectoryService.cs b/Kavita.Services/DirectoryService.cs
+index 6ad7a7d..ac04e91 100644
+--- a/Kavita.Services/DirectoryService.cs
++++ b/Kavita.Services/DirectoryService.cs
+@@ -76,7 +76,7 @@ public class DirectoryService : IDirectoryService
+         ExistOrCreate(SiteThemeDirectory);
+         FaviconDirectory = FileSystem.Path.Join(FileSystem.Directory.GetCurrentDirectory(), "config", "favicons");
+         ExistOrCreate(FaviconDirectory);
+-        LocalizationDirectory = FileSystem.Path.Join(FileSystem.Directory.GetCurrentDirectory(), "I18N");
++        LocalizationDirectory = FileSystem.Path.Join("@out@/lib/kavita-backend", "I18N");
+         CustomizedTemplateDirectory = FileSystem.Path.Join(FileSystem.Directory.GetCurrentDirectory(), "config", "templates");
+         ExistOrCreate(CustomizedTemplateDirectory);
+         TemplateDirectory = FileSystem.Path.Join(FileSystem.Directory.GetCurrentDirectory(), "EmailTemplates");
+diff --git a/Kavita.Services/LocalizationService.cs b/Kavita.Services/LocalizationService.cs
+index d0dd303..08cd6d1 100644
+--- a/Kavita.Services/LocalizationService.cs
++++ b/Kavita.Services/LocalizationService.cs
+@@ -57,9 +57,7 @@ public partial class LocalizationService : ILocalizationService
+         }
+         else
+         {
+-            _localizationDirectoryUi = directoryService.FileSystem.Path.Join(
+-                directoryService.FileSystem.Directory.GetCurrentDirectory(),
+-                "wwwroot", "assets/langs");
++            _localizationDirectoryUi = directoryService.FileSystem.Path.Join("@webroot@", "assets/langs");
+         }
+ 
+         _cacheOptions = new MemoryCacheEntryOptions()

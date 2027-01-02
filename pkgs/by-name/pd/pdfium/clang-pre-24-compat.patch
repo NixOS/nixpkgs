@@ -1,0 +1,18 @@
+--- a/build/config/compiler/BUILD.gn
++++ b/build/config/compiler/BUILD.gn
+@@ -676,15 +676,6 @@
+     if (is_linux && use_lld && current_cpu != "arm" && current_cpu != "s390x") {
+       cflags += [ "-Wa,--crel,--allow-experimental-crel" ]
+     }
+-
+-    # TODO(crbug.com/587906184): Remove once issues are resolved.
+-    if (!is_wasm) {
+-      if (is_win) {
+-        cflags += [ "/clang:-fno-module-local-hints" ]
+-      } else {
+-        cflags += [ "-fno-module-local-hints" ]
+-      }
+-    }
+   }
+
+   # C23/C++ compiler flags setup.

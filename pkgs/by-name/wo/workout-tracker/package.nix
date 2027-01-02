@@ -1,0 +1,75 @@
+{
+  lib,
+  buildGoModule,
+  buildNpmPackage,
+  fetchFromGitHub,
+  nix-update-script,
+  nixosTests,
+}:
+let
+  pname = "workout-tracker";
+  version = "3.1.1";
+
+  src = fetchFromGitHub {
+    owner = "jovandeginste";
+    repo = "workout-tracker";
+    tag = "v${version}";
+    hash = "sha256-W9oCBECUYYxYnmqGRnL8S6hxrc+t38bltIo3Pk6XaVI=";
+  };
+
+  assets = buildNpmPackage {
+    pname = "${pname}-assets";
+    inherit version src;
+    npmDepsHash = "sha256-PllV19TPHFM2Vo5H7C+ASQMClStOFCM6NOv2paDezww=";
+    makeCacheWritable = true;
+    postPatch = ''
+      cd frontend
+    '';
+    installPhase = ''
+      runHook preInstall
+      cp -r ../assets "$out"
+      runHook postInstall
+    '';
+  };
+in
+buildGoModule {
+  inherit pname version src;
+
+  vendorHash = "sha256-AyBe4sKV2oABp3ruHys8s1g/oLY6cvBgM3jNBUaektg=";
+
+  postPatch = ''
+    rm -r assets
+    ln -s ${assets} ./assets
+  '';
+
+  ldflags = [
+    "-s"
+    "-w"
+    "-X main.buildTime=1970-01-01T00:00:00Z"
+    "-X main.gitCommit=v${version}"
+    "-X main.gitRef=v${version}"
+    "-X main.gitRefName=v${version}"
+  ];
+
+  __darwinAllowLocalNetworking = true;
+
+  passthru = {
+    inherit assets;
+    updateScript = nix-update-script { extraArgs = [ "--subpackage=assets" ]; };
+  };
+
+  passthru.tests = {
+    inherit (nixosTests) workout-tracker;
+  };
+
+  meta = {
+    changelog = "https://github.com/jovandeginste/workout-tracker/releases/tag/v${version}";
+    description = "Workout tracking web application for personal use";
+    homepage = "https://github.com/jovandeginste/workout-tracker";
+    license = lib.licenses.mit;
+    mainProgram = "workout-tracker";
+    maintainers = with lib.maintainers; [
+      sikmir
+    ];
+  };
+}

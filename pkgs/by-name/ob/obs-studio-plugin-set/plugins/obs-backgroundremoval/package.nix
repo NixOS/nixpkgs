@@ -1,0 +1,73 @@
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  cmake,
+  ninja,
+  obs-studio,
+  qt6,
+  nix-update-script,
+}:
+
+stdenv.mkDerivation (finalAttrs: {
+  pname = "obs-backgroundremoval";
+  version = "2.1.0";
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  src = fetchFromGitHub {
+    owner = "royshil";
+    repo = "obs-backgroundremoval";
+    tag = finalAttrs.version;
+    hash = "sha256-Otx9vd++2n2wl0kjnPIGUAOGnzs7DWtkRG3MwWzpmiY=";
+  };
+
+  # On macOS, use our obs-studio and Qt instead of vendored and downloaded ones.
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace-fail "if(WIN32 OR APPLE)" "if(WIN32)"
+  '';
+
+  nativeBuildInputs = [
+    cmake
+    ninja
+  ];
+
+  buildInputs = [
+    obs-studio
+    qt6.qtbase
+  ];
+
+  dontWrapQtApps = true;
+
+  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    # clang-scan-deps does not find libc++'s headers.
+    (lib.cmakeBool "CMAKE_CXX_SCAN_FOR_MODULES" false)
+  ];
+
+  # On macOS, the plugin installs itself as in a home directory.
+  postInstall =
+    if stdenv.hostPlatform.isDarwin then
+      ''
+        mkdir -p $out/lib/obs-plugins
+        mv "$out/Library/Application Support/obs-studio/plugins/obs-backgroundremoval.plugin" $out/lib/obs-plugins/
+        rm -r $out/Library
+      ''
+    else
+      null;
+
+  passthru.updateScript = nix-update-script { };
+
+  meta = {
+    description = "OBS plugin to replace the background in portrait images and video";
+    homepage = "https://github.com/royshil/obs-backgroundremoval";
+    maintainers = with lib.maintainers; [
+      randomizedcoder
+      zahrun
+      mistyttm
+    ];
+    license = lib.licenses.gpl3Plus;
+    inherit (obs-studio.meta) platforms;
+  };
+})

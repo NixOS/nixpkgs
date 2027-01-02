@@ -1,0 +1,20 @@
+Wrap the controls in narrow comparison panes.
+
+diff --git a/crates/app/src/ui/mods/compare.rs b/crates/app/src/ui/mods/compare.rs
+index 4f73ed7..e2ff711 100644
+--- a/crates/app/src/ui/mods/compare.rs
++++ b/crates/app/src/ui/mods/compare.rs
+@@ -471,9 +471,12 @@ impl Render for CompareView {
+                     .child(
+                         div()
+                             .flex()
++                            .flex_wrap()
++                            .flex_none()
+                             .items_center()
+                             .gap(theme::GAP)
+-                            .h(theme.header())
++                            .min_h(theme.header())
++                            .py(theme::GAP_SMALL)
+                             .pl(theme::GAP_CARD)
+                             .pr(theme::GAP_LARGE)
+                             .child(
