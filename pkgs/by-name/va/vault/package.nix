@@ -12,16 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "vault";
-  version = "2.0.3";
+  version = "2.2.3";
 
   src = fetchFromGitHub {
     owner = "hashicorp";
     repo = "vault";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-s6Muogxe+jvre1qZYRiSGTDgMf0+BVsSOwyxF6+Aa2o=";
+    hash = "sha256-RDgawrc30T9C4wcg8l2rTiSo56cgrgcDTJdZDb3XOIc=";
   };
 
-  vendorHash = "sha256-utF/CgWNtJNin5NIq7ZGjNc7YbjAuN5nm/G57uQal94=";
+  vendorHash = "sha256-nhP/xkaxzEtWms72JwYs84poeHupGdJyR2Q/j7t9pNA=";
 
   proxyVendor = true;
 
