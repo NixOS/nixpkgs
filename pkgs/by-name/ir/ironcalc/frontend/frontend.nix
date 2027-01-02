@@ -20,7 +20,7 @@ buildNpmPackage {
     chmod -R u+w ../../IronCalc
   '';
 
-  npmDepsHash = "sha256-MntYuLaw4svpAU+0JQE0GnKjLFfZnrdreUGbMdT2o+Y=";
+  npmDepsHash = "sha256-t8DK+J6QaejeKYH5frAsSZOmJR8l6Y2skhDzswacvoU=";
 
   preBuild = ''
     # wasm resolution fix
