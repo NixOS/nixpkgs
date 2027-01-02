@@ -6,12 +6,26 @@
 }:
 let
   cfg = config.services.prometheus.exporters.dnssec;
+
+  checkConfig =
+    pkgs.runCommand "checked-dnssec-exporter.conf"
+      {
+        preferLocalBuild = true;
+        inherit configFile;
+      }
+      ''
+        ${lib.getExe cfg.package} -check -config $configFile
+        cat <$configFile >$out
+      '';
+
   configFormat = pkgs.formats.toml { };
   configFile = configFormat.generate "dnssec-checks.toml" cfg.configuration;
 in
 {
   port = 9204;
   extraOpts = {
+    package = lib.mkPackageOption pkgs "prometheus-dnssec-exporter" { };
+
     configuration = lib.mkOption {
       type = lib.types.nullOr lib.types.attrs;
       default = null;
@@ -39,22 +53,16 @@ in
       '';
     };
 
-    listenAddress = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
-      default = null;
-      description = ''
-        Listen address as host IP and port definition.
-      '';
-      example = ":9204";
-    };
-
     resolvers = lib.mkOption {
       type = lib.types.listOf lib.types.str;
       default = [ ];
       description = ''
         DNSSEC capable resolver to be used for the check.
       '';
-      example = [ "0.0.0.0:53" ];
+      example = [
+        "0.0.0.0:53"
+        "8.8.8.8"
+      ];
     };
 
     timeout = lib.mkOption {
@@ -66,11 +74,12 @@ in
       example = "10s";
     };
 
-    extraFlags = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [ ];
+    enableConfigCheck = lib.mkOption {
+      type = lib.types.bool;
+      default = true;
       description = ''
-        Extra commandline options when launching Prometheus.
+        Whether to run a correctness check for the configuration file. This depends
+        on the configuration file residing in the nix-store.
       '';
     };
   };
@@ -78,13 +87,13 @@ in
   serviceOpts = {
     serviceConfig =
       let
-        startScript = pkgs.writeShellScriptBin "prometheus-dnssec-exporter-start" "${lib.concatStringsSep
-          " "
-          (
-            [ "${pkgs.prometheus-dnssec-exporter}/bin/prometheus-dnssec-exporter" ]
-            ++ lib.optionals (cfg.configuration != null) [ "-config ${configFile}" ]
+        checkedConfig = if cfg.enableConfigCheck then toString checkConfig else configFile;
+        startScript = pkgs.writeShellScriptBin "prometheus-dnssec-exporter-start" "exec ${
+          lib.concatStringsSep " " (
+            [ "${lib.getExe cfg.package}" ]
+            ++ lib.optionals (cfg.configuration != null) [ "-config ${checkedConfig}" ]
             ++ lib.optionals (cfg.listenAddress != null) [
-              "-listen-address ${lib.escapeShellArg cfg.listenAddress}"
+              "-listen-address ${lib.escapeShellArg cfg.listenAddress}:${toString cfg.port}"
             ]
             ++ lib.optionals (cfg.resolvers != [ ]) [
               "-resolvers ${lib.escapeShellArg (lib.concatStringsSep "," cfg.resolvers)}"
