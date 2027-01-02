@@ -1,0 +1,15 @@
+mk/config.mk sets AR to "ar q".  stdenv already exports AR, so make exports
+its own value to the commands it runs, and libffi's libtool then runs
+"ar q cru".  libffi's configure gets a plain ar.
+
+--- a/libffi/Makefile
++++ b/libffi/Makefile
+@@ -84,7 +84,7 @@
+ 	    PATH=`pwd`:$$PATH; \
+ 	    export PATH; \
+ 	    cd build && \
+-	    CC=$(WhatGccIsCalled) $(SHELL) configure \
++	    CC=$(WhatGccIsCalled) AR=ar RANLIB=ranlib $(SHELL) configure \
+ 		  --enable-static=yes \
+ 	          --enable-shared=$(EnableShared) \
+ 		  --host=$(PLATFORM) --build=$(PLATFORM)
