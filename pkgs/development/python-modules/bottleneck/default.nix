@@ -1,22 +1,23 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
   setuptools,
   versioneer,
   numpy,
   pytestCheckHook,
-  python,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "bottleneck";
-  version = "1.6.0";
+  version = "1.6.1";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit (finalAttrs) pname version;
-    hash = "sha256-Ao1G7ksCWtmrTXmSQROBb4JfYrF7h8nh0NjOFEpKDjE=";
+  src = fetchFromGitHub {
+    owner = "pydata";
+    repo = "bottleneck";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-vHZd1mzHfCC8UOgcU4VCPwQ3dIwDrvUMbfypo509JDE=";
   };
 
   build-system = [
