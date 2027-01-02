@@ -1,5 +1,6 @@
 { callPackage }:
 {
+  "ai-usagebar@akitaonrails.github.io" = callPackage ./ai-usagebar { };
   "arcmenu@arcmenu.com" = callPackage ./arcmenu { };
   "argos@pew.worldwidemann.com" = callPackage ./argos { };
   "EasyScreenCast@iacopodeenosee.gmail.com" = callPackage ./EasyScreenCast { };
