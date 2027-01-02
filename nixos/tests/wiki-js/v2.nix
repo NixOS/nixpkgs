@@ -4,7 +4,7 @@
 
   imports = [ ./common.nix ];
 
-  nodes.machine.services.wiki-js.package = pkgs.wiki-js;
+  nodes.machine.services.wiki-js.package = pkgs.wiki-js_2;
 
   testScript =
     let
