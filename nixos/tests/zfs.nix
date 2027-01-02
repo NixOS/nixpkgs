@@ -7,6 +7,12 @@
 let
   inherit (pkgs) lib;
 
+  serialDevice =
+    (import ../lib/qemu-common.nix {
+      inherit lib;
+      inherit (pkgs) stdenv;
+    }).qemuSerialDevice;
+
   makeZfsTest =
     {
       kernelPackages,
@@ -334,5 +340,386 @@ in
           "systemctl is-active tmp-foo.mount",
       )
     '';
+  };
+
+  initrd-extra-pool = runTest {
+    name = "zfs-initrd-extra-pool";
+
+    nodes = {
+      server =
+        { config, pkgs, ... }:
+        let
+          eth1Addrs = config.networking.interfaces.eth1.ipv4.addresses;
+        in
+        {
+          virtualisation = {
+            emptyDiskImages = [ 4096 ];
+            useBootLoader = true;
+            useEFIBoot = true;
+          };
+          boot.loader.systemd-boot.enable = true;
+          boot.loader.timeout = 0;
+          boot.loader.efi.canTouchEfiVariables = true;
+          networking.hostId = "deadbeef";
+          boot.supportedFilesystems = [ "zfs" ];
+          boot.zfs.devNodes = "/dev/disk/by-uuid";
+          boot.zfs.forceImportRoot = false;
+          environment.systemPackages = [ pkgs.parted ];
+          environment.etc."initrd_ssh_host_ed25519_key" = {
+            source = ./initrd-network-ssh/ssh_host_ed25519_key;
+            mode = "0600";
+          };
+
+          specialisation.initrdExtraPool.configuration = {
+            boot.zfs.pools.extra.importInInitrd = true;
+            boot.zfs.pools.broken.importInInitrd = true;
+            virtualisation.fileSystems."/mnt/extra-legacy" = {
+              device = "extra/legacy";
+              fsType = "zfs";
+            };
+            boot.initrd.network = {
+              enable = true;
+              flushBeforeStage2 = true;
+              ssh = {
+                enable = true;
+                port = 22;
+                authorizedKeys = [
+                  ''command="systemctl default" ${lib.readFile ./initrd-network-ssh/id_ed25519.pub}''
+                ];
+                hostKeys = [ "/etc/initrd_ssh_host_ed25519_key" ];
+              };
+            };
+            boot.initrd.systemd.network.networks."10-test-eth1" = {
+              matchConfig.Name = "eth1";
+              address = map (a: "${a.address}/${toString a.prefixLength}") eth1Addrs;
+            };
+          };
+        };
+
+      client =
+        { nodes, ... }:
+        {
+          environment.etc = {
+            knownHosts.text = "server,${nodes.server.networking.primaryIPAddress} ${lib.readFile ./initrd-network-ssh/ssh_host_ed25519_key.pub}";
+            sshKey = {
+              source = ./initrd-network-ssh/id_ed25519;
+              mode = "0600";
+            };
+          };
+        };
+    };
+
+    testScript =
+      { nodes, ... }:
+      let
+        initrdExtraPool = nodes.server.specialisation.initrdExtraPool.configuration.system.build.toplevel;
+        unlockScript = pkgs.writeText "unlock-initrd-ssh.py" ''
+          import os, pty, select, subprocess, time
+
+          master, slave = pty.openpty()
+          p = subprocess.Popen(
+              [
+                  "ssh",
+                  "-tt",
+                  "-i", "/etc/sshKey",
+                  "-o", "UserKnownHostsFile=/etc/knownHosts",
+                  "root@server",
+              ],
+              stdin=slave,
+              stdout=slave,
+              stderr=slave,
+              close_fds=True,
+          )
+          os.close(slave)
+          buf = b""
+          sent = False
+          deadline = time.time() + 300
+          while time.time() < deadline:
+              r, _, _ = select.select([master], [], [], 0.5)
+              if r:
+                  try:
+                      chunk = os.read(master, 4096)
+                  except OSError:
+                      break
+                  if not chunk:
+                      break
+                  buf += chunk
+                  if not sent and b"Enter key for extra:" in buf:
+                      os.write(master, b"extrapass\n")
+                      sent = True
+                      deadline = min(deadline, time.time() + 10)
+              elif p.poll() is not None:
+                  break
+          if p.poll() is None:
+              p.terminate()
+              try:
+                  p.wait(timeout=5)
+              except subprocess.TimeoutExpired:
+                  p.kill()
+                  p.wait()
+          os.close(master)
+          assert sent, f"never saw prompt: {buf!r}"
+        '';
+      in
+      # python
+      ''
+        client.start()
+        server.start()
+        server.wait_for_unit("multi-user.target")
+        client.wait_for_unit("network.target")
+
+        server.succeed(
+            "parted --script /dev/vdb mklabel msdos",
+            "parted --script /dev/vdb -- mkpart primary 1024M 2048M",
+            "parted --script /dev/vdb -- mkpart primary 2048M -1s",
+            "echo extrapass | zpool create -O encryption=aes-256-gcm -O keyformat=passphrase extra /dev/vdb1",
+            "echo ok > /extra/hello",
+            "zfs create -o mountpoint=legacy extra/legacy",
+            "mkdir -p /mnt/extra-legacy",
+            "mount -t zfs extra/legacy /mnt/extra-legacy",
+            "echo legacy > /mnt/extra-legacy/hello",
+            "umount /mnt/extra-legacy",
+            "echo brokenpass > /tmp/broken.key",
+            "zpool create -O mountpoint=none -O encryption=aes-256-gcm -O keyformat=passphrase -O keylocation=file:///tmp/broken.key broken /dev/vdb2",
+            "rm /tmp/broken.key",
+            "${initrdExtraPool}/bin/switch-to-configuration boot",
+            "sync",
+            "zpool export extra",
+            "zpool export broken",
+        )
+
+        server.crash()
+        server.start()
+
+        # Confirm the failing sibling pool finishes failing before unlocking extra,
+        # proving wantedBy = [ "zfs-import.target" ] keeps stage-1 unlock alive.
+        server.wait_for_console_text('Failed to start Import ZFS pool "broken"')
+        client.wait_for_open_port(22, "server")
+
+        # Unlock the non-root pool over initrd SSH via command="systemctl default".
+        client.succeed("${pkgs.python3}/bin/python3 ${unlockScript}")
+
+        server.wait_for_unit("multi-user.target")
+        server.succeed(
+            "zfs get -Ho value keystatus extra | grep -Fx available",
+            "zfs get -Ho value keystatus broken | grep -Fx unavailable",
+            "grep -Fx ok /extra/hello",
+            "grep -Fx legacy /mnt/extra-legacy/hello",
+        )
+        server.fail("systemctl cat zfs-import-extra.service")
+        server.fail("systemctl cat zfs-import-broken.service")
+        server.fail("journalctl -b | grep -i 'ordering cycle'")
+      '';
+  };
+
+  keyring-credentials = runTest {
+    name = "zfs-keyring-credentials";
+
+    nodes.machine =
+      { config, pkgs, ... }:
+      {
+        virtualisation = {
+          emptyDiskImages = [
+            4096
+            4096
+          ];
+          useBootLoader = true;
+          useEFIBoot = true;
+        };
+        boot.loader.systemd-boot.enable = true;
+        boot.loader.timeout = 0;
+        boot.loader.efi.canTouchEfiVariables = true;
+        networking.hostId = "deadbeef";
+        # Only enable ZFS directly on the parent node (for pool setup) so that
+        # stage1ToStage2 and stage1PerDataset exercise importInInitrd auto-enabling it.
+        boot.supportedFilesystems.zfs = lib.mkIf (!config.isSpecialisation) true;
+        boot.zfs.devNodes = "/dev/disk/by-uuid";
+        boot.zfs.forceImportRoot = false;
+        environment.systemPackages = [
+          pkgs.parted
+          pkgs.keyutils
+        ];
+
+        specialisation.stage1Shared.configuration = {
+          boot.zfs.keyringKeyName = "zfs";
+          boot.zfs.pools.pool1.importInInitrd = true;
+          boot.zfs.pools.pool2.importInInitrd = true;
+          virtualisation.fileSystems."/mnt/pool1-noauto" = {
+            device = "pool1/noauto";
+            fsType = "zfs";
+            options = [ "noauto" ];
+          };
+        };
+
+        specialisation.stage1ToStage2.configuration = {
+          boot.zfs.keyringKeyName = "zfs";
+          boot.zfs.pools.pool1.importInInitrd = true;
+          boot.zfs.extraPools = [ "pool2" ];
+        };
+
+        specialisation.stage1PerDataset.configuration = {
+          boot.zfs.useKeyringForCredentials = true;
+          boot.zfs.clearKeyringAfterInitrd = true;
+          boot.zfs.pools.pool1.importInInitrd = true;
+          boot.zfs.pools.pool2.importInInitrd = true;
+        };
+
+        specialisation.stage1ClearShared.configuration = {
+          boot.zfs.keyringKeyName = "zfs";
+          boot.zfs.clearKeyringAfterInitrd = true;
+          boot.zfs.pools.pool1.importInInitrd = true;
+          boot.zfs.pools.pool2.importInInitrd = true;
+        };
+      };
+
+    testScript =
+      { nodes, ... }:
+      let
+        stage1Shared = nodes.machine.specialisation.stage1Shared.configuration.system.build.toplevel;
+        stage1ToStage2 = nodes.machine.specialisation.stage1ToStage2.configuration.system.build.toplevel;
+        stage1PerDataset =
+          nodes.machine.specialisation.stage1PerDataset.configuration.system.build.toplevel;
+        stage1ClearShared =
+          nodes.machine.specialisation.stage1ClearShared.configuration.system.build.toplevel;
+      in
+      # python
+      ''
+        machine.wait_for_unit("multi-user.target")
+        machine.succeed(
+            "parted --script /dev/vdb mklabel msdos",
+            "parted --script /dev/vdb -- mkpart primary 1024M -1s",
+            "parted --script /dev/vdc mklabel msdos",
+            "parted --script /dev/vdc -- mkpart primary 1024M -1s",
+        )
+
+        with subtest("two stage-1 pools share cached passphrase with retry and fallback"):
+            machine.succeed(
+                "echo sharedpass | zpool create -O encryption=aes-256-gcm -O keyformat=passphrase pool1 /dev/vdb1",
+                "zfs create -o mountpoint=legacy pool1/noauto",
+                "echo sharedpass | zpool create -O encryption=aes-256-gcm -O keyformat=passphrase pool2 /dev/vdc1",
+                "echo otherpass | zfs create -o encryption=aes-256-gcm -o keyformat=passphrase pool2/other",
+                "${stage1Shared}/bin/switch-to-configuration boot",
+                "sync",
+                "zpool export pool1",
+                "zpool export pool2",
+            )
+            machine.crash()
+            machine.start()
+            # Submit an empty line, then mistype once, then enter the shared passphrase.
+            # The second pool must unlock without another prompt via --accept-cached --multiple.
+            # Wait only on the prompt line to avoid reordering races with journald stderr.
+            machine.wait_for_console_text("Starting password query on /dev/${serialDevice}.")
+            machine.send_console("\n")
+            machine.wait_for_console_text("Starting password query on /dev/${serialDevice}.")
+            machine.send_console("wrongpass\n")
+            machine.wait_for_console_text("Starting password query on /dev/${serialDevice}.")
+            machine.send_console("sharedpass\n")
+            # pool2/other uses a different passphrase, so it must fall back to a prompt.
+            machine.wait_for_console_text("Starting password query on /dev/${serialDevice}.")
+            machine.send_console("otherpass\n")
+            machine.wait_for_unit("multi-user.target")
+            console_log = machine.get_console_log()
+            assert console_log.count("Starting password query on /dev/${serialDevice}.") == 4
+            assert "Enter key for pool2/other:" in console_log
+            # Empty Enter, wrongpass, and the pool2/other fallback must each print
+            # "Incorrect key" once; earlier failed cached keys must stay quiet.
+            assert console_log.count("Incorrect key") == 3
+            assert console_log.count("Incorrect key provided for 'pool2/other'") == 1
+            machine.succeed(
+                "zfs get -Ho value keystatus pool1 | grep -Fx available",
+                "zfs get -Ho value keystatus pool2 | grep -Fx available",
+                "zfs get -Ho value keystatus pool2/other | grep -Fx available",
+                "mountpoint -q /pool1",
+                "mountpoint -q /pool2",
+                "mountpoint -q /pool2/other",
+                "test \"$(stat -c %a /run/zfs-load-key.lock)\" = 600",
+            )
+            machine.fail("mountpoint -q /mnt/pool1-noauto")
+            machine.succeed(
+                "mkdir -p /mnt/pool1-noauto",
+                "mount /mnt/pool1-noauto",
+                "mountpoint -q /mnt/pool1-noauto",
+                "systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs",
+            )
+            machine.fail("journalctl -b | grep -i 'ordering cycle'")
+
+        with subtest("stage-1 cached passphrase unlocks stage-2 extraPool"):
+            machine.succeed(
+                "zfs destroy pool2/other",
+                "${stage1ToStage2}/bin/switch-to-configuration boot",
+                "sync",
+                "zpool export pool1",
+                "zpool export pool2",
+            )
+            machine.crash()
+            machine.start()
+            # Enter the passphrase only once in stage 1; pool2 unlocks in stage 2.
+            machine.wait_for_console_text("Starting password query on /dev/${serialDevice}.")
+            machine.send_console("sharedpass\n")
+            machine.wait_for_unit("multi-user.target")
+            assert machine.get_console_log().count("Starting password query on /dev/${serialDevice}.") == 1
+            machine.succeed(
+                "systemctl is-active zfs-import-pool2.service",
+                "zfs get -Ho value keystatus pool1 | grep -Fx available",
+                "zfs get -Ho value keystatus pool2 | grep -Fx available",
+                "mountpoint -q /pool1",
+                "mountpoint -q /pool2",
+            )
+            machine.fail("journalctl -b | grep -i 'ordering cycle'")
+
+        with subtest("per-dataset keyring mode prompts separately per dataset"):
+            machine.succeed(
+                "echo sharedpass | zfs create -o encryption=aes-256-gcm -o keyformat=passphrase pool2/same",
+                "${stage1PerDataset}/bin/switch-to-configuration boot",
+                "sync",
+                "zpool export pool1",
+                "zpool export pool2",
+            )
+            machine.crash()
+            machine.start()
+            for _ in range(3):
+                machine.wait_for_console_text("Starting password query on /dev/${serialDevice}.")
+                machine.send_console("sharedpass\n")
+            machine.wait_for_unit("multi-user.target")
+            assert machine.get_console_log().count("Starting password query on /dev/${serialDevice}.") == 3
+            machine.fail("systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs-pool1")
+            machine.fail("systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs-pool2")
+            machine.fail("systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs-pool2/same")
+            machine.succeed(
+                "zfs get -Ho value keystatus pool1 | grep -Fx available",
+                "zfs get -Ho value keystatus pool2 | grep -Fx available",
+                "zfs get -Ho value keystatus pool2/same | grep -Fx available",
+                "mountpoint -q /pool1",
+                "mountpoint -q /pool2",
+                "mountpoint -q /pool2/same",
+            )
+            machine.fail("journalctl -b | grep -i 'ordering cycle'")
+
+        with subtest("clearKeyringAfterInitrd revokes shared cached passphrase before stage 2"):
+            machine.succeed(
+                "zfs destroy pool2/same",
+                "${stage1ClearShared}/bin/switch-to-configuration boot",
+                "sync",
+                "zpool export pool1",
+                "zpool export pool2",
+            )
+            machine.crash()
+            machine.start()
+            # Enter the passphrase once; both stage-1 pools unlock before clearing @u.
+            machine.wait_for_console_text("Starting password query on /dev/${serialDevice}.")
+            machine.send_console("sharedpass\n")
+            machine.wait_for_unit("multi-user.target")
+            assert machine.get_console_log().count("Starting password query on /dev/${serialDevice}.") == 1
+            machine.fail("systemd-run --wait -p KeyringMode=shared keyctl search @u user zfs")
+            machine.succeed(
+                "zfs get -Ho value keystatus pool1 | grep -Fx available",
+                "zfs get -Ho value keystatus pool2 | grep -Fx available",
+                "mountpoint -q /pool1",
+                "mountpoint -q /pool2",
+                "zfs create pool2/after-clear",
+                "mountpoint -q /pool2/after-clear",
+            )
+            machine.fail("journalctl -b | grep -i 'ordering cycle'")
+      '';
   };
 }

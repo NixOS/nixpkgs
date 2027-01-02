@@ -44,11 +44,15 @@ let
 
   zfsFilesystems = lib.filter (x: x.fsType == "zfs") config.system.build.fileSystems;
 
-  allPools = lib.unique ((map fsToPool zfsFilesystems) ++ cfgZfs.extraPools);
+  initrdExtraPools = lib.attrNames (lib.filterAttrs (_: p: p.importInInitrd) cfgZfs.pools);
+
+  allPools = lib.unique ((map fsToPool zfsFilesystems) ++ cfgZfs.extraPools ++ initrdExtraPools);
 
   rootPools = lib.unique (map fsToPool (lib.filter utils.fsNeededForBoot zfsFilesystems));
 
-  dataPools = lib.unique (lib.filter (pool: !(lib.elem pool rootPools)) allPools);
+  initrdPools = lib.unique (rootPools ++ initrdExtraPools);
+
+  dataPools = lib.unique (lib.filter (pool: !(lib.elem pool initrdPools)) allPools);
 
   snapshotNames = [
     "frequent"
@@ -122,7 +126,7 @@ let
   getPoolMounts =
     prefix: pool:
     let
-      poolFSes = getPoolFilesystems pool;
+      poolFSes = lib.filter (fs: prefix == "" || utils.fsNeededForBoot fs) (getPoolFilesystems pool);
 
       # Remove the "/" suffix because even though most mountpoints
       # won't have it, the "/" mountpoint will, and we can't have the
@@ -164,12 +168,16 @@ let
         "systemd-ask-password-console.service"
       ]
       ++ lib.optional (config.boot.initrd.clevis.useTang) "network-online.target";
-      requiredBy =
+      requiredBy = getPoolMounts prefix pool;
+      wantedBy =
         let
           poolFilesystems = getPoolFilesystems pool;
-          noauto = poolFilesystems != [ ] && lib.all (fs: lib.elem "noauto" fs.options) poolFilesystems;
+          noauto =
+            !(lib.elem pool initrdExtraPools)
+            && poolFilesystems != [ ]
+            && lib.all (fs: lib.elem "noauto" fs.options) poolFilesystems;
         in
-        getPoolMounts prefix pool ++ lib.optional (!noauto) "zfs-import.target";
+        lib.optional (!noauto) "zfs-import.target";
       before = getPoolMounts prefix pool ++ [
         "shutdown.target"
         "zfs-import.target"
@@ -181,6 +189,9 @@ let
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
+      }
+      // lib.optionalAttrs cfgZfs.useKeyringForCredentials {
+        KeyringMode = "shared";
       };
       environment.ZFS_FORCE = lib.optionalString force "-f";
       script =
@@ -221,14 +232,69 @@ let
                   none )
                     ;;
                   prompt )
-                    tries=3
-                    success=false
-                    while [[ $success != true ]] && [[ $tries -gt 0 ]]; do
-                      ${systemd}/bin/systemd-ask-password ${lib.optionalString cfgZfs.useKeyringForCredentials "--keyname=zfs-$ds"} --timeout=${toString cfgZfs.passwordTimeout} "Enter key for $ds:" | ${cfgZfs.package}/sbin/zfs load-key "$ds" \
-                        && success=true \
-                        || tries=$((tries - 1))
-                    done
-                    [[ $success = true ]]
+                    ${
+                      if cfgZfs.useKeyringForCredentials then
+                        let
+                          keyNameExpr =
+                            if cfgZfs.keyringKeyName != null then lib.escapeShellArg cfgZfs.keyringKeyName else ''"zfs-$ds"'';
+                        in
+                        ''
+                          (
+                            old_umask=$(umask)
+                            umask 077
+                            exec 9>>/run/zfs-load-key.lock
+                            umask "$old_umask"
+                            ${systemd.util-linux}/bin/flock 9
+                            # Keep 3 interactive retries after the initial --accept-cached pass so a
+                            # non-matching cached passphrase does not consume a retry. When the keyring
+                            # is empty, a first mistyped entry yields 4 total prompts because
+                            # systemd-ask-password does not distinguish a cache hit from an interactive
+                            # prompt; printing last_err preserves ZFS feedback in that case.
+                            tries=3
+                            success=false
+                            keyname=${keyNameExpr}
+                            if pws=$(${systemd}/bin/systemd-ask-password --keyname="$keyname" --accept-cached --multiple --timeout=${toString cfgZfs.passwordTimeout} "Enter key for $ds:" 9>&-); then
+                              last_err=""
+                              tried=false
+                              while IFS= read -r pw; do
+                                [[ -n "$pw" ]] || continue
+                                tried=true
+                                if last_err=$(printf '%s\n' "$pw" | ${cfgZfs.package}/sbin/zfs load-key "$ds" 9>&- 2>&1); then
+                                  success=true
+                                  break
+                                fi
+                              done <<< "$pws"
+                              if [[ $tried != true ]]; then
+                                last_err=$(printf '\n' | ${cfgZfs.package}/sbin/zfs load-key "$ds" 9>&- 2>&1) || true
+                              fi
+                              if [[ $success != true ]] && [[ -n "$last_err" ]]; then
+                                printf '%s\n' "$last_err" >&2
+                              fi
+                            else
+                              tries=$((tries - 1))
+                            fi
+                            while [[ $success != true ]] && [[ $tries -gt 0 ]]; do
+                              if ${systemd}/bin/systemd-ask-password --keyname="$keyname" --timeout=${toString cfgZfs.passwordTimeout} "Enter key for $ds:" 9>&- | ${cfgZfs.package}/sbin/zfs load-key "$ds" 9>&-; then
+                                success=true
+                              else
+                                tries=$((tries - 1))
+                              fi
+                            done
+                            [[ $success = true ]]
+                          )
+                        ''
+                      else
+                        ''
+                          tries=3
+                          success=false
+                          while [[ $success != true ]] && [[ $tries -gt 0 ]]; do
+                            ${systemd}/bin/systemd-ask-password --timeout=${toString cfgZfs.passwordTimeout} "Enter key for $ds:" | ${cfgZfs.package}/sbin/zfs load-key "$ds" \
+                              && success=true \
+                              || tries=$((tries - 1))
+                          done
+                          [[ $success = true ]]
+                        ''
+                    }
                     ;;
                   * )
                     ${cfgZfs.package}/sbin/zfs load-key "$ds"
@@ -408,7 +474,74 @@ in
         '';
       };
 
-      useKeyringForCredentials = lib.mkEnableOption "Uses the kernel keyring for encryption credentials with keyname=zfs-<poolname>";
+      useKeyringForCredentials = lib.mkOption {
+        type = lib.types.bool;
+        default = cfgZfs.keyringKeyName != null;
+        defaultText = lib.literalExpression "config.boot.zfs.keyringKeyName != null";
+        example = true;
+        description = ''
+          Whether to cache and reuse ZFS encryption passphrases in the root
+          user's Linux kernel keyring through `systemd-ask-password`.
+
+          `systemd-ask-password` keeps entered passphrases (including mistyped
+          attempts) in the root user's kernel keyring (`@u`) for 2.5 minutes, so
+          they remain readable by host root processes in stage 2 until expiry.
+
+          When enabled without {option}`boot.zfs.keyringKeyName`, each dataset
+          uses the per-dataset key name `zfs-<dataset>`. Set
+          {option}`boot.zfs.keyringKeyName` to share a single passphrase across
+          multiple pools or datasets, or with `systemd-cryptsetup`.
+        '';
+      };
+
+      keyringKeyName = lib.mkOption {
+        type = lib.types.nullOr (
+          lib.types.addCheck lib.types.nonEmptyStr (
+            s: builtins.match "[^\n\r]+" s != null && builtins.stringLength s < 4096
+          )
+          // {
+            description = "non-empty single-line string shorter than 4096 bytes";
+          }
+        );
+        default = null;
+        example = "zfs";
+        description = ''
+          Shared key name in the kernel keyring to pass to
+          `systemd-ask-password --keyname` for prompted encrypted ZFS datasets.
+
+          Setting this option enables {option}`boot.zfs.useKeyringForCredentials`
+          by default, so that multiple pools or datasets with the same passphrase
+          can unlock after a single prompt (including across stage 1 and stage 2).
+          Set this to `"cryptsetup"` to share a passphrase with LUKS volumes that
+          `systemd-cryptsetup` unlocks. When unlocking both LUKS volumes and ZFS
+          pools during stage 1, `systemd-cryptsetup` and `zfs-import-<pool>` run
+          in parallel and can both prompt before either caches the passphrase
+          unless you order `zfs-import-<pool>` after `cryptsetup.target` (or
+          import the ZFS pool in stage 2).
+        '';
+      };
+
+      clearKeyringAfterInitrd = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        example = true;
+        description = ''
+          Whether to revoke and unlink ZFS passphrases cached by
+          `systemd-ask-password` from the root user's Linux kernel keyring (`@u`)
+          after stage-1 ZFS pool imports finish and before switching to stage 2.
+
+          Enabling this option closes the 2.5-minute window during which host root
+          processes in stage 2 could read the plaintext passphrase from `@u`, while
+          keeping loaded ZFS encryption keys intact inside the ZFS kernel module.
+          It has no effect unless {option}`boot.zfs.useKeyringForCredentials` is
+          enabled.
+
+          Do not enable this option if stage-2 services need passphrases cached
+          during stage 1 (for example, stage-2 pools in {option}`boot.zfs.extraPools`,
+          or stage-2 LUKS volumes when {option}`boot.zfs.keyringKeyName` is set to
+          `"cryptsetup"`).
+        '';
+      };
 
       passwordTimeout = lib.mkOption {
         type = lib.types.int;
@@ -429,6 +562,33 @@ in
                 default = cfgZfs.devNodes;
                 defaultText = "config.boot.zfs.devNodes";
                 description = options.boot.zfs.devNodes.description;
+              };
+
+              importInInitrd = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+                example = true;
+                description = ''
+                  Whether to import this pool during stage 1 (initrd) instead of stage 2.
+
+                  Enable this for encrypted non-root pools so that you can unlock them over
+                  initrd SSH alongside the root pool, before stage 2 starts. This applies,
+                  for example, to pools in {option}`boot.zfs.extraPools` or pools mounted
+                  through {option}`fileSystems` without `neededForBoot = true`.
+
+                  Setting this option imports the pool in stage 1 without listing it in
+                  {option}`boot.zfs.extraPools`, even when all of its {option}`fileSystems`
+                  entries have the `noauto` option. Pools that back filesystems needed for
+                  boot are already imported in stage 1 regardless of this setting. Datasets
+                  with `keylocation=file://` must have their key files available inside the
+                  initrd (for example, through {option}`boot.initrd.secrets`).
+
+                  If importing or unlocking a non-root pool fails in stage 1 (for example,
+                  after wrong passphrases, a timeout, or a missing disk), boot continues
+                  into stage 2 without a stage-2 `zfs-import-<pool>` unit to retry. Add
+                  `nofail` to any stage-2 {option}`fileSystems` entries on that pool if you
+                  do not want a failed stage-1 import to drop stage 2 into emergency mode.
+                '';
               };
             };
           }
@@ -675,6 +835,20 @@ in
   ###### implementation
 
   config = lib.mkMerge [
+    (lib.mkIf (initrdExtraPools != [ ]) {
+      boot.supportedFilesystems.zfs = true;
+      boot.initrd.supportedFilesystems.zfs = true;
+    })
+
+    {
+      assertions = [
+        {
+          assertion = initrdExtraPools != [ ] -> config.boot.initrd.enable && inInitrd;
+          message = "boot.zfs.pools.<name>.importInInitrd requires an initrd with ZFS support enabled.";
+        }
+      ];
+    }
+
     (lib.mkIf cfgZfs.enabled {
       assertions = [
         {
@@ -738,19 +912,72 @@ in
 
         systemd = {
           packages = [ cfgZfs.package ];
-          services = lib.listToAttrs (
-            map (
-              pool:
-              lib.nameValuePair "zfs-import-${pool}" (createImportService {
-                inherit pool;
-                systemd = config.boot.initrd.systemd.package;
-                force = cfgZfs.forceImportRoot;
-                prefix = "/sysroot";
-              })
-            ) rootPools
-          );
-          targets.zfs-import.wantedBy = [ "zfs.target" ];
-          targets.zfs.wantedBy = [ "initrd.target" ];
+          services =
+            lib.listToAttrs (
+              map (
+                pool:
+                lib.nameValuePair "zfs-import-${pool}" (createImportService {
+                  inherit pool;
+                  systemd = config.boot.initrd.systemd.package;
+                  force = if lib.elem pool rootPools then cfgZfs.forceImportRoot else cfgZfs.forceImportAll;
+                  prefix = "/sysroot";
+                })
+              ) initrdPools
+            )
+            //
+              lib.optionalAttrs
+                (cfgZfs.useKeyringForCredentials && cfgZfs.clearKeyringAfterInitrd && initrdPools != [ ])
+                {
+                  zfs-clear-keyring = {
+                    description = "Clear cached ZFS passphrases from kernel keyring";
+                    after = [
+                      "zfs-import.target"
+                    ]
+                    ++ map (pool: "zfs-import-${pool}.service") initrdPools
+                    ++ lib.optional (cfgZfs.keyringKeyName == "cryptsetup") "cryptsetup.target";
+                    before = [
+                      "zfs.target"
+                      "shutdown.target"
+                    ];
+                    wantedBy = [ "zfs.target" ];
+                    conflicts = [ "shutdown.target" ];
+                    unitConfig = {
+                      DefaultDependencies = "no";
+                    };
+                    serviceConfig = {
+                      Type = "oneshot";
+                      RemainAfterExit = true;
+                      KeyringMode = "shared";
+                    };
+                    script = ''
+                      clear_key() {
+                        local keyname="$1" id
+                        if id=$(${pkgs.keyutils}/bin/keyctl search @u user "$keyname" 2>/dev/null); then
+                          ${pkgs.keyutils}/bin/keyctl revoke "$id" || true
+                          ${pkgs.keyutils}/bin/keyctl unlink "$id" @u || true
+                        fi
+                      }
+                      ${
+                        if cfgZfs.keyringKeyName != null then
+                          "clear_key ${lib.escapeShellArg cfgZfs.keyringKeyName}"
+                        else
+                          lib.concatMapStringsSep "\n" (pool: ''
+                            ${cfgZfs.package}/sbin/zfs list -rHo name -t volume,filesystem ${lib.escapeShellArg pool} 2>/dev/null | while IFS= read -r ds; do
+                              clear_key "zfs-$ds"
+                            done || true
+                          '') initrdPools
+                      }
+                    '';
+                  };
+                };
+          targets.zfs-import = {
+            wantedBy = [ "zfs.target" ];
+            before = [ "zfs.target" ];
+          };
+          targets.zfs = {
+            wantedBy = [ "initrd.target" ];
+            before = [ "initrd.target" ];
+          };
           extraBin = {
             zpool = "${cfgZfs.package}/sbin/zpool";
             zfs = "${cfgZfs.package}/sbin/zfs";
@@ -760,7 +987,11 @@ in
           storePaths = [
             "${cfgZfs.package}/lib/udev/vdev_id"
             "${cfgZfs.package}/lib/udev/zvol_id"
-          ];
+          ]
+          ++ lib.optional cfgZfs.useKeyringForCredentials "${config.boot.initrd.systemd.package.util-linux}/bin/flock"
+          ++ lib.optional (
+            cfgZfs.useKeyringForCredentials && cfgZfs.clearKeyringAfterInitrd && initrdPools != [ ]
+          ) "${pkgs.keyutils}/bin/keyctl";
         };
         services.udev.packages = [ cfgZfs.package ]; # to hook zvol naming, in stage 1
       };
