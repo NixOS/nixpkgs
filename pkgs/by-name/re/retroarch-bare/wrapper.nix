@@ -3,6 +3,7 @@
   libretro,
   makeBinaryWrapper,
   retroarch-bare,
+  stdenv,
   symlinkJoin,
   writeText,
   cores ? [ ],
@@ -10,9 +11,6 @@
 }:
 
 let
-  # The core launchers are of no use here, and they would make the cores
-  # rebuild with every retroarch-bare update
-  coresWithoutLauncher = map (c: c.overrideAttrs { includeRetroArch = false; }) cores;
   # All cores should be located in the same path after symlinkJoin,
   # but let's be safe here
   coresPath = lib.lists.unique (map (c: c.libretroCore) cores);
@@ -33,7 +31,7 @@ symlinkJoin {
   pname = "retroarch-with-cores";
   version = lib.getVersion retroarch-bare;
 
-  paths = [ retroarch-bare ] ++ coresWithoutLauncher;
+  paths = [ retroarch-bare ] ++ cores;
 
   nativeBuildInputs = [ makeBinaryWrapper ];
 
@@ -50,6 +48,11 @@ symlinkJoin {
     substitute ${settingsPath} $out/share/retroarch/declarative-retroarch.cfg \
       --subst-var-by retroarch "$out"
     wrapProgram $out/bin/retroarch \
+      --add-flags "--appendconfig=$out/share/retroarch/declarative-retroarch.cfg"
+  ''
+  # Finder and Spotlight run the app directly
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+    wrapProgram $out/Applications/RetroArch.app/Contents/MacOS/RetroArch \
       --add-flags "--appendconfig=$out/share/retroarch/declarative-retroarch.cfg"
   '';
 

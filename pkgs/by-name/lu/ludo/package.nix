@@ -42,12 +42,7 @@ stdenvNoCC.mkDerivation {
     inherit cores;
     unwrapped = ludo-unwrapped;
     # Example: ludo.withCores (cores: [ cores.mgba cores.snes9x ])
-    # The cores' RetroArch launchers are of no use here
-    withCores =
-      selectCores:
-      ludo.override {
-        cores = map (core: core.overrideAttrs { includeRetroArch = false; }) (selectCores libretro);
-      };
+    withCores = selectCores: ludo.override { cores = selectCores libretro; };
   };
 
   meta = {

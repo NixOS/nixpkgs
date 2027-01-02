@@ -14,9 +14,9 @@ let
     nohup sh -c "sleep 10 && ${exec} '$@' -f;pkill -SIGCONT kodi"
   '';
   scriptSh = exec: pkgs.writeScript ("kodi-" + exec.name) (script exec.path);
-  execs = map (core: rec {
+  execs = map (core: {
     name = core.core;
-    path = core + "/bin/retroarch-" + name;
+    path = lib.getExe core.standalone;
   }) cores;
 in
 
