@@ -3,11 +3,15 @@
   stdenvNoCC,
   fetchurl,
   unzip,
+  installFonts,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "intel-one-mono";
   version = "1.4.0";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   srcs = [
     (fetchurl {
@@ -22,14 +26,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   sourceRoot = ".";
 
-  nativeBuildInputs = [ unzip ];
-
-  installPhase = ''
-    runHook preInstall
-    install -Dm644 -t $out/share/fonts/truetype/ ttf/*.ttf
-    install -Dm644 -t $out/share/fonts/opentype/ otf/*.otf
-    runHook postInstall
-  '';
+  nativeBuildInputs = [
+    unzip
+    installFonts
+  ];
 
   meta = {
     description = "Intel One Mono, an expressive monospaced font family that’s built with clarity, legibility, and the needs of developers in mind";
