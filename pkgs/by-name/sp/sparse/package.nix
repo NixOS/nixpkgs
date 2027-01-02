@@ -16,17 +16,18 @@ let
 in
 stdenv.mkDerivation {
   pname = "sparse";
-  version = "0.6.5-rc1-unstable-2025-12-18";
+  version = "0.6.5-rc1-unstable-2026-12-29";
 
   src = fetchgit {
     url = "https://git.kernel.org/pub/scm/devel/sparse/sparse.git";
-    rev = "37156835e3d725b6d750f000be33ba3814bb2310";
-    hash = "sha256-662n1ENn8ZsiBtSBx6Vr1MrRAwzvob0Y1ifnBVtfB5k=";
+    rev = "28d5bf99a88e136534bd5f38ab87ddd85121feca";
+    hash = "sha256-2TXwvOExVnnwZ0p/4Z764TtCHDCbxzEFDwJqTet2V/8=";
   };
 
   preConfigure = ''
     sed -i 's|"/usr/include"|"${stdenv.cc.libc.dev}/include"|' pre-process.c
     sed -i 's|qx(\$ccom -print-file-name=)|"${GCC_BASE}"|' cgcc
+    patchShebangs .
   '';
 
   makeFlags = [
