@@ -15,7 +15,8 @@
   fribidi,
   gtk4,
   evolution-data-server-gtk4,
-  libical,
+  # https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/763
+  libical_3,
   libsoup_3,
   glib,
   glib-networking,
@@ -45,8 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     fribidi
     gtk4
-    evolution-data-server-gtk4
-    libical
+    (evolution-data-server-gtk4.override { libical = libical_3; })
+    libical_3
     libsoup_3
     glib
     glib-networking

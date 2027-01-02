@@ -1,6 +1,7 @@
 {
   stdenv,
   lib,
+  fetchpatch,
   fetchurl,
   autoreconfHook,
   dconf,
@@ -43,6 +44,14 @@ stdenv.mkDerivation (finalAttrs: {
     # instead of gnome-panel’s libdir so that the NixOS module can make gnome-panel
     # load modules from other packages as well.
     ./modulesdir-env-var.patch
+
+    # Fix build against libical >= 4.0.0
+    # https://gitlab.gnome.org/GNOME/gnome-panel/-/merge_requests/85
+    (fetchpatch {
+      name = "libcal-4.0.0-compat";
+      url = "https://gitlab.gnome.org/GNOME/gnome-panel/-/commit/d2839e19ea481ae085996f0ed9358f065a1a9459.patch";
+      hash = "sha256-PLssmlmQDnA6U3tDv1y2FthcjMQtMtPCDS8yNlFnvsc=";
+    })
   ];
 
   preFixup = ''

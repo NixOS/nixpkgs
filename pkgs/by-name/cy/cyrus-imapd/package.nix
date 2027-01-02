@@ -25,7 +25,8 @@
   libbsd,
   libcap,
   libchardet,
-  libical,
+  # https://github.com/cyrusimap/cyrus-imapd/issues/6738
+  libical_3,
   libmysqlclient,
   libpq,
   libsrs2,
@@ -100,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isLinux [ libcap ]
   ++ lib.optionals (enableHttp || enableCalalarmd || enableJMAP) [
     brotli.dev
-    libical.dev
+    libical_3.dev
     libxml2.dev
     nghttp2.dev
     shapelib
