@@ -16,14 +16,14 @@
 
 buildPythonPackage rec {
   pname = "pypdfium2";
-  version = "5.15.2";
+  version = "5.16.1";
   pyproject = true;
 
   # Use pypi source distribution because it includes their ctypegen fork,
   # which saves us some hassle keeping multiple checkouts aligned.
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-AYUZO73wzDnwvzGVTCXxLtuBBIvLYo6k/D3M+NLOKu8=";
+    hash = "sha256-0PuCvFdG//0ZlDsrcaDZgvc9gzkmpSpgelu7g8gbIAo=";
   };
 
   build-system = [
