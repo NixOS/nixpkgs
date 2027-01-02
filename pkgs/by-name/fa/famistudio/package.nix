@@ -184,9 +184,7 @@ buildDotnetModule (finalAttrs: {
       or Famicom. It is targeted at both chiptune artists and NES homebrewers.
     '';
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      OPNA2608
-    ];
+    teams = [ lib.teams.gaming ];
     platforms = lib.platforms.unix;
     mainProgram = "FamiStudio";
   };
