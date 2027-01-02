@@ -13,37 +13,37 @@
   gawk,
   versionCheckHook,
   bashInteractive,
+  nix-update-script,
 }:
+
 let
-  version = "2026.3";
-  src = fetchFromGitHub {
-    owner = "smlnj";
-    repo = "smlnj";
-    tag = "v${version}";
-    fetchSubmodules = true;
-    hash = "sha256-DnKvuo+35P8npuc9hwN+eBWsOBVfTxL4mk4mzcYwBtk=";
-  };
-
-  llvm = callPackage ./llvm.nix { inherit src version; };
-
   bootFile =
+    version:
     if stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isx86_64 then
       fetchurl {
         url = "https://smlnj.cs.uchicago.edu/dist/working/${version}/boot.amd64-unix.tgz";
-        hash = "sha256-TaW+EBUPZJx5fI/rZD/RD251bS2mWd++r24SwAARopQ=";
+        hash = "sha256-OxHaKLCvsnYT/RFKNxJ4V7i1bL+6I4/etUxEin0YYMU=";
       }
     else if stdenv.hostPlatform.isUnix && stdenv.hostPlatform.isAarch64 then
       fetchurl {
         url = "https://smlnj.cs.uchicago.edu/dist/working/${version}/boot.arm64-unix.tgz";
-        hash = "sha256-54JTOkRyD3qojwH5L1hxiC/ECmzVA9OHAvb6ABZjW7o=";
+        hash = "sha256-xt6KLzdf4o0XfBkdgRYJbuJYbyBJFrP5fkQmXKwYllY=";
       }
     else
       throw "Unsupported host platform: ${stdenv.hostPlatform.config}";
-
 in
-stdenv.mkDerivation {
+
+stdenv.mkDerivation (finalAttrs: {
   pname = "smlnj";
-  inherit src version;
+  version = "2026.4";
+
+  src = fetchFromGitHub {
+    owner = "smlnj";
+    repo = "smlnj";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-PAX5o4bdj5RqEQK2Dt9YE0T8paJpYvUlXCtkuBs5HzY=";
+    fetchSubmodules = true;
+  };
 
   nativeBuildInputs = [
     autoconf
@@ -64,16 +64,16 @@ stdenv.mkDerivation {
   buildPhase = ''
     runHook preBuild
 
-    unpackFile ${bootFile}
+    unpackFile ${bootFile finalAttrs.version}
     mkdir -pv $out/bin $out/lib bin lib
-    ln -s ${llvm}/bin/llvm-config     bin/llvm-config
-    ln -s ${llvm}/bin/llvm-config     $out/bin/llvm-config
-    ln -s ${llvm}/lib/libCFGCodeGen.a lib/libCFGCodeGen.a
-    ln -s ${llvm}/lib/libCFGCodeGen.a $out/lib/libCFGCodeGen.a
+    ln -s ${finalAttrs.passthru.llvm}/bin/llvm-config     bin/llvm-config
+    ln -s ${finalAttrs.passthru.llvm}/bin/llvm-config     $out/bin/llvm-config
+    ln -s ${finalAttrs.passthru.llvm}/lib/libCFGCodeGen.a lib/libCFGCodeGen.a
+    ln -s ${finalAttrs.passthru.llvm}/lib/libCFGCodeGen.a $out/lib/libCFGCodeGen.a
 
     ./build.sh -install $out
 
-    rm $out/bin/llvm-config $out/lib/libCFGCodeGen.a $out/bin/heap2exec
+    rm $out/bin/llvm-config $out/lib/libCFGCodeGen.a
 
     runHook postBuild
   '';
@@ -96,19 +96,26 @@ stdenv.mkDerivation {
   versionCheckProgramArg = "@SMLversion";
   doInstallCheck = true;
 
-  passthru.llvm = llvm;
+  passthru = {
+    updateScript = nix-update-script { };
+
+    llvm = callPackage ./llvm.nix { inherit (finalAttrs) src version; };
+  };
 
   meta = {
     description = "Standard ML of New Jersey, a Standard ML compiler";
     homepage = "https://smlnj.org";
-    downloadPage = "https://smlnj.org/dist/working/${version}/install.html";
-    changelog = "https://smlnj.org/dist/working/${version}/README.html";
+    downloadPage = "https://smlnj.org/dist/working/${finalAttrs.version}/install.html";
+    changelog = "https://smlnj.org/dist/working/${finalAttrs.version}/README.html";
     license = lib.licenses.bsd3;
     sourceProvenance = with lib.sourceTypes; [
       fromSource
       binaryNativeCode
     ];
-    maintainers = [ lib.maintainers.skyesoss ];
+    maintainers = with lib.maintainers; [
+      skyesoss
+      poz
+    ];
     mainProgram = "sml";
     platforms = [
       "x86_64-linux"
@@ -117,4 +124,4 @@ stdenv.mkDerivation {
     ];
     broken = !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
   };
-}
+})
