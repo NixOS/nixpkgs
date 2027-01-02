@@ -1,0 +1,66 @@
+--- a/main.lua
++++ b/main.lua
+@@ -1,3 +1,10 @@
++-- The launcher supplies this LÖVE option; keep it out of the game's raw arguments.
++for i = #arg, 1, -1 do
++	if arg[i] == "--fused" then
++		table.remove(arg, i)
++	end
++end
++
+ if arg[2] == "cli" then
+ 	table.remove(arg, 1)
+ 	table.remove(arg, 1)
+@@ -66,32 +73,6 @@
+ else
+ 	print("starting from current directory")
+ 	root = source
+-end
+-
+-if jit.os == "Windows" then
+-	local winapi = require("winapi")
+-	winapi.putenv("PATH", ("%s;%s"):format(winapi.getenv("PATH"), root .. "/bin/win64"))
+-	winapi.chdir(root)
+-elseif jit.os == "Linux" then
+-	local ldlp = os.getenv("LD_LIBRARY_PATH")
+-	if not ldlp or not ldlp:find("bin/linux64") then
+-		ffi.cdef("int setenv(const char *name, const char *value, int overwrite);")
+-		ffi.C.setenv("LD_LIBRARY_PATH", (ldlp or "") .. ":" .. root .. "/bin/linux64", true)
+-		os.execute(("%q %q &"):format(arg[-2], arg[1]))
+-		return os.exit()
+-	end
+-	ffi.cdef("int chdir(const char *path);")
+-	ffi.C.chdir(root)
+-elseif jit.os == "OSX" then
+-	local ldlp = os.getenv("DYLD_FALLBACK_LIBRARY_PATH")
+-	if not ldlp or not ldlp:find("bin/mac64") then
+-		ffi.cdef("int setenv(const char *name, const char *value, int overwrite);")
+-		ffi.C.setenv("DYLD_FALLBACK_LIBRARY_PATH", root .. "/bin/mac64", true)
+-		--os.execute(("%q %q &"):format(arg[-2], arg[1]))
+-		--return os.exit()
+-	end
+-	ffi.cdef("int chdir(const char *path);")
+-	ffi.C.chdir(root)
+ end
+ 
+ love.errorhandler = require("errhand")
+--- a/aqua/pkg.lua
++++ b/aqua/pkg.lua
+@@ -105,13 +105,13 @@
+ end
+ 
+ function pkg.export_lua()
+-	package.path = pkg.compile_path()
+-	package.cpath = pkg.compile_cpath()
++	package.path = pkg.compile_path() .. ";" .. package.path
++	package.cpath = pkg.compile_cpath() .. ";" .. package.cpath
+ end
+ 
+ function pkg.export_love()
+-	love.filesystem.setRequirePath(pkg.compile_path())
+-	love.filesystem.setCRequirePath(pkg.compile_cpath())
++	love.filesystem.setRequirePath(pkg.compile_path() .. ";" .. love.filesystem.getRequirePath())
++	love.filesystem.setCRequirePath(pkg.compile_cpath() .. ";" .. love.filesystem.getCRequirePath())
+ end
+ 
+ ---@param package_path string
