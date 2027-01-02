@@ -5,11 +5,11 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "softnet";
-  version = "0.21.1";
+  version = "0.26.0";
 
   src = fetchurl {
     url = "https://github.com/openai/softnet/releases/download/${finalAttrs.version}/softnet.tar.gz";
-    hash = "sha256-vhxz1Hxbn/26Ie++Zbi2QLnUYlCt5YisSVDbziQRq6Y=";
+    hash = "sha256-hGl1n5zfqrpSoVC2KYd5hRKTCEYXArwHTDrXcng324I=";
   };
   sourceRoot = ".";
 
