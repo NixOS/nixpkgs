@@ -496,6 +496,7 @@ in
   containers-unified-hierarchy = runTest ./containers-unified-hierarchy.nix;
   convos = runTest ./convos.nix;
   coolercontrol = runTest ./coolercontrol.nix;
+  coreboot = runTestOn [ "x86_64-linux" "i686-linux" ] ./coreboot.nix;
   coredns = runTest ./coredns.nix;
   corerad = runTest ./corerad.nix;
   corteza = runTest ./corteza.nix;

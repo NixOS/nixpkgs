@@ -7256,6 +7256,14 @@ with pkgs;
     bareboxTools
     ;
 
+  # Coreboot builder
+  inherit (callPackage ../misc/coreboot { })
+    buildCoreboot
+    corebootCbfsAdd
+    corebootGrub2Elf
+    corebootNixosTestROM
+    ;
+
   usbrelay = callPackage ../os-specific/linux/usbrelay { };
   util-linuxMinimal = util-linux.override {
     fetchurl = stdenv.fetchurlBoot;
