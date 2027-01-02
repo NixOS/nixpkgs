@@ -8278,11 +8278,6 @@ with pkgs;
     sublime4-dev
     ;
 
-  inherit (callPackage ../applications/version-management/sublime-merge { })
-    sublime-merge
-    sublime-merge-dev
-    ;
-
   inherit
     (callPackages ../applications/version-management/subversion {
       sasl = cyrus_sasl;
