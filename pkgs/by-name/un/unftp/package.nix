@@ -10,16 +10,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "unftp";
-  version = "0.17.0";
+  version = "0.18.0";
 
   src = fetchFromGitHub {
     owner = "Cloudinvoke";
     repo = "unftp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rlgpHPhBrHQW4fo+QLxG/0Z50KSHQmYAEGpCcqJ1mGk=";
+    hash = "sha256-R0gX6OxZQAcp6m1w3JcGozyXWLgqXCbjGWq++rPmut0=";
   };
 
-  cargoHash = "sha256-54vz348nuyufocDIh+HlkYTub1Wq0ICF+iE1+YnULCI=";
+  cargoHash = "sha256-fbef3q1Q5AnqlXXJCGMyAxzuhh+KubuWqqhuCIIkgkg=";
 
   nativeBuildInputs = [ pkg-config ];
 
