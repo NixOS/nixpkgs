@@ -12,14 +12,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libxisf";
-  version = "0.2.17";
+  version = "0.2.18";
 
   src = fetchFromGitea {
     domain = "gitea.nouspiro.space";
     owner = "nou";
     repo = "libXISF";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-EewSaLiutiuZklOXzGlIWM05LGVZiei/ouUMjRgS9EY=";
+    hash = "sha256-bPYZ14h5fTOEoVViqIGrYrhk2Ff4kWVxgLNkJUL0yik=";
   };
 
   patches = [
