@@ -6,7 +6,6 @@
   pkgsCross,
   callPackage,
   replaceVars,
-  moltenvk,
   src,
   pnameSuffix ? "",
   useStaging ? false,
@@ -88,6 +87,7 @@ in
         else
           [ "--enable-win64" ];
       platforms = [
+        "aarch64-darwin"
         "x86_64-linux"
         "aarch64-linux"
       ];
@@ -145,6 +145,7 @@ in
         else
           [ "--enable-archs=x86_64,i386" ];
       platforms = [
+        "aarch64-darwin"
         "x86_64-linux"
         "aarch64-linux"
       ];
