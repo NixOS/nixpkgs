@@ -7,18 +7,18 @@
 
 buildPythonPackage rec {
   pname = "empty-files";
-  version = "0.0.9";
+  version = "0.0.10";
   format = "setuptools";
 
   src = fetchFromGitHub {
     owner = "approvals";
     repo = "EmptyFiles.Python";
     tag = "v${version}";
-    hash = "sha256-P/woyAN9cYdxryX1iM36C53c9dL6lo4eoTzBWT2cd3A=";
+    hash = "sha256-1cM88WSeEyMuKlQITphuInqlU7jr+P5guaQo+h8EStg=";
   };
 
   postPatch = ''
-    echo 'version_number = "v0.0.9"' > empty_files/version.py
+    echo 'version_number = "v0.0.10"' > empty_files/version.py
   '';
 
   propagatedBuildInputs = [ requests ];
