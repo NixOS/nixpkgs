@@ -9,13 +9,13 @@
 
 buildPythonPackage rec {
   pname = "allure-python-commons-test";
-  version = "2.16.2";
+  version = "2.17.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "allure_python_commons_test";
     inherit version;
-    hash = "sha256-2W2kmIWF6vgPRKKDwK+/jhnQk8LZoe710U0iqmQnKaE=";
+    hash = "sha256-mXG0KsLEcvSn5Gzhh4z4VHqgOg2h+BCG5+QwYRZIjSk=";
   };
 
   postPatch = ''
