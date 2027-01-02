@@ -2178,37 +2178,6 @@ let
         '';
       };
 
-    varnish =
-      { ... }:
-      {
-        exporterConfig = {
-          enable = true;
-          instance = "/var/run/varnishd";
-          group = "varnish";
-        };
-        metricProvider = {
-          systemd.services.prometheus-varnish-exporter.after = [
-            "varnish.service"
-          ];
-          services.varnish = {
-            enable = true;
-            config = ''
-              vcl 4.0;
-              backend default {
-                .host = "127.0.0.1";
-                .port = "80";
-              }
-            '';
-          };
-        };
-        exporterTest = ''
-          wait_for_unit("prometheus-varnish-exporter.service")
-          wait_for_open_port(6081)
-          wait_for_open_port(9131)
-          succeed("curl -sSf http://localhost:9131/metrics | grep 'varnish_up 1'")
-        '';
-      };
-
     wireguard =
       { pkgs, lib, ... }:
       let
