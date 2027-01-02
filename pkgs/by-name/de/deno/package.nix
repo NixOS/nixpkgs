@@ -39,7 +39,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "deno";
-  version = "2.9.8";
+  version = "2.9.10";
 
   __structuredAttrs = true;
 
@@ -54,10 +54,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     repo = "deno";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true; # required for tests
-    hash = "sha256-piJetMgFpg8xzEveqRQEq4kJINaLRDOrHp7Nd0z8wok=";
+    hash = "sha256-F392u4Ijv3pQxXYYc2jFufMOeV7gubERjzc+MrzkIHU=";
   };
 
-  cargoHash = "sha256-LNYXzS0oespQMeT/1fGcOvaDy5ErVeY7jUPL19OgeZ4=";
+  cargoHash = "sha256-qJtK4HYh7w/ffhKnz4feRPunKWG+5psotPBM9v8u7/4=";
 
   patches = [
     ./patches/0002-tests-replace-hardcoded-paths.patch
@@ -120,6 +120,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   env.ZSTD_SYS_USE_PKG_CONFIG = true;
   # de-vendor lcms2
   env.LCMS2_LIB_DIR = lib.makeLibraryPath [ lcms2 ];
+
+  # The tests locate `test_server` and `deno` relative to the test binary, which
+  # doesn't work with the new build directory layout of Cargo >= 1.100.
+  env.__CARGO_TEMPORARY_BUILD_DIR_NEW_LAYOUT_OPT_OUT = "1";
 
   # Don't run checks on hydra as they've been observed to be flakey for us and
   # other distros CI: https://gitlab.alpinelinux.org/alpine/aports/-/blob/bec8b026686323b496365b825ad14fdf4473adf2/community/deno/APKBUILD#L79
@@ -217,6 +221,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     # Causes SIGTRAP
     "--skip=external::tests::test_external_deref_after_take"
+
+    # Breaks on rustc version mismatch
+    "--skip=compile_tests::op2"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Expects specific shared libraries from macOS to be linked
