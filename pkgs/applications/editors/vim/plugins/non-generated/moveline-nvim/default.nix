@@ -25,6 +25,14 @@ let
 
     postPatch = ''
       ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
+    ''
+    # Fix never type fallback with recent Rust compilers:
+    # https://github.com/mlua-rs/mlua/commit/884a025b521e4b110a6bd733c65a658c5a9e43d2
+    + ''
+      substituteInPlace "$cargoDepsCopy/mlua-0.8.10/src/chunk.rs" \
+        --replace-fail \
+          "self.call(())?;" \
+          "self.call::<_, ()>(())?;"
     '';
 
     env.RUSTFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-C link-arg=-undefined -C link-arg=dynamic_lookup";
