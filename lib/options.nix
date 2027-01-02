@@ -920,6 +920,15 @@ rec {
     Generate a JSON Schema (Draft 2020-12) attribute set from evaluated module options
     using static option declarations (`getSubOptions`).
 
+    `default` and `examples` only include JSON-serializable values so consumers can rely
+    on them matching the declared `type` (taking the stricter reading of Draft 2020-12's
+    `SHOULD`/`RECOMMENDED`). Non-JSON values, `literalExpression`, and `literalMD` remain
+    in `x-defaultText`/`x-example`.
+
+    Recursive types are placed in `$defs` keyed by `type.description` so shared types like
+    `lib.types.json` share one entry; distinct recursive types with the same description
+    can collide.
+
     # Inputs
 
     `mode` (optional, default `"input"`)
