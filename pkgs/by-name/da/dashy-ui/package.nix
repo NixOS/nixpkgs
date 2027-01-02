@@ -17,16 +17,16 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "dashy-ui";
-  version = "4.10.4";
+  version = "4.10.8";
   src = fetchFromGitHub {
     owner = "lissy93";
     repo = "dashy";
     tag = finalAttrs.version;
-    hash = "sha256-5GVdWyyotjAOckBXRPQW+OGkYDMiamXuIGijejCpqDA=";
+    hash = "sha256-w/CjYoHkhcUnHEhtsE0OczKE9XTiscz+jH8hbAFj2Qo=";
   };
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = finalAttrs.src + "/yarn.lock";
-    hash = "sha256-Gp/j6uTP13lyPQ4izGxliuPJnzRtUSHKfhLA6x/vrCY=";
+    hash = "sha256-IgPuegn3qI8pePDGqu4qKFCMCVx77R+V10HpMdQEKmo=";
   };
 
   passthru = {
