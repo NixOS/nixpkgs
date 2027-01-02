@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   installShellFiles,
   php,
@@ -20,9 +21,11 @@ php.buildComposerProject2 (finalAttrs: {
 
   nativeBuildInputs = [ installShellFiles ];
 
-  postInstall = ''
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd phpactor \
-    --bash <(php $out/bin/phpactor completion bash)
+      --bash <(php $out/bin/phpactor completion bash) \
+      --fish <(php $out/bin/phpactor completion fish) \
+      --zsh <(php $out/bin/phpactor completion zsh)
   '';
 
   doInstallCheck = true;
