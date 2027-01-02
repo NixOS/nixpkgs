@@ -121,7 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     license = lib.licenses.gpl3Plus;
 
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.aleksi ];
 
     platforms = lib.platforms.unix ++ lib.platforms.windows;
     branch = "8.3";
