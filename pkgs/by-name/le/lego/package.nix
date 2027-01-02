@@ -7,20 +7,20 @@
 
 buildGoModule (finalAttrs: {
   pname = "lego";
-  version = "5.10.2";
+  version = "5.10.3";
 
   src = fetchFromGitHub {
     owner = "go-acme";
     repo = "lego";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KL0eTYnDIbdA+z97mSt3Lo+EUbVDsn66yWQDXHuYYgk=";
+    hash = "sha256-d5CDcDhod6bsLQ6y1uJieofykIW80Vw4C4HQTLuDwuM=";
   };
 
   postPatch = ''
     patchShebangs cmd/internal/hook/testdata/*.sh
   '';
 
-  vendorHash = "sha256-UdFPKwRd5nBJ8TS3EnDdPA6YGhHdAFznUyAcxgc5NUc=";
+  vendorHash = "sha256-evPAUP/xSxXF7lQjCI6JboYGyA+bNVqcARdnrkwUX1g=";
 
   subPackages = [ "." ];
 
