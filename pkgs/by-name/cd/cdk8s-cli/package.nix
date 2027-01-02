@@ -12,18 +12,18 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cdk8s-cli";
-  version = "2.207.81";
+  version = "2.207.104";
 
   src = fetchFromGitHub {
     owner = "cdk8s-team";
     repo = "cdk8s-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Zk0h9EK+NTrMCA1wdY3ilX4oEYMGouHPGopefpAof/8=";
+    hash = "sha256-LmEP2FI0rtqXhm2tQFrYiz4NhatLXWC8cQx31Qf3Bzc=";
   };
 
   yarnOfflineCache = fetchYarnDeps {
     inherit (finalAttrs) src;
-    hash = "sha256-q0q1Ob7bjpdDzTiFDkGqC+UZycsD4ZqEobC3smgS68c=";
+    hash = "sha256-4lGRUEL1KecK7PDVl64SyBsYXPrh8CxOfUvW7iET97s=";
   };
 
   nativeBuildInputs = [
