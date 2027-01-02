@@ -28,6 +28,7 @@
           deleteSegments = true;
           h264Crf = 23;
           h265Crf = 26;
+          encodingPreset = "veryfast";
           throttleTranscoding = false;
           enableIntelLowPowerEncoding = true;
           hardwareDecodingCodecs = {
@@ -176,6 +177,7 @@
           # Transcoding settings verification
           assert config.get("H264Crf") == 23, f"H264 CRF: expected 23, got '{config.get('H264Crf')}'"
           assert config.get("H265Crf") == 26, f"H265 CRF: expected 26, got '{config.get('H265Crf')}'"
+          assert config.get("EncoderPreset") == "veryfast", f"Encoder preset: expected 'veryfast', got '{config.get('EncoderPreset')}'"
           assert config.get("EnableTonemapping") == False, f"Tone mapping: expected False, got '{config.get('EnableTonemapping')}'"
           assert config.get("EnableThrottling") == False, f"Throttling: expected False, got '{config.get('EnableThrottling')}'"
           assert config.get("EnableSubtitleExtraction") == False, f"Subtitle extraction: expected False, got '{config.get('EnableSubtitleExtraction')}'"
