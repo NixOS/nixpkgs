@@ -5069,6 +5069,11 @@
     githubId = 495429;
     name = "Claas Augner";
   };
+  caulagi = {
+    email = "caulagi@gmail.com";
+    github = "caulagi";
+    githubId = 222507;
+    name = "Pradip Caulagi";
   caverav = {
     email = "nixpkgs@caverav.cl";
     github = "caverav";
