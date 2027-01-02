@@ -34,13 +34,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vesktop";
-  version = "1.7.2";
+  version = "1.7.3";
 
   src = fetchFromGitHub {
     owner = "Vencord";
     repo = "Vesktop";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-BvUcoCNUj+O5Qs3V2V4hvZJI6RwcxfmwmPFNYNQXX4U=";
+    hash = "sha256-8TvMUCv4qdqd4mGCbBNwnlY4TlJEBwkcfJWhlZoOBHg=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-sPc/crZsQM2CNmCiwnxWKLDNMk/Vnsaao97NrUnwdow=";
+    hash = "sha256-pzRa7KNcW5Neh0ojh0jRI6GFk8eSSyS1cAjLJnj8jJE=";
   };
 
   nativeBuildInputs = [
