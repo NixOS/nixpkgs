@@ -6,16 +6,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "battery-state-card";
-  version = "4.4.0";
+  version = "4.5.0";
 
   src = fetchFromGitHub {
     owner = "maxwroc";
     repo = "battery-state-card";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KxGrPM3gEBAZ998exM0FU8/P/UDGwsglFqtemu1/iRQ=";
+    hash = "sha256-dgYpiLKLLd/eLJU1WImmYNS/jfEZ0Jv4feT8Bs7dREQ=";
   };
 
-  npmDepsHash = "sha256-kPY1kPI3NjfqLiaLjZo+YdDRJ4APkZEE4c2APMj57Wo=";
+  npmDepsHash = "sha256-LSpP34E9I4gGTxeupk9Jh0OBwH1P6ioXVnQeAKAGS50=";
 
   env = {
     ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
