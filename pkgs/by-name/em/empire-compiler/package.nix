@@ -9,13 +9,13 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "empire-compiler";
-  version = "2.0.2";
+  version = "2.0.4";
 
   src = fetchFromGitHub {
     owner = "bc-security";
     repo = "empire-compiler";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-k0y7pk79Az4lyXAcFP260T8WgCJSfxfaAtgsytC3wBw=";
+    hash = "sha256-g4F169vW0hFVZ7i2XZRJZYHfnzcHyylk4lLlywWY0qM=";
   };
 
   dotnet-sdk = dotnetCorePackages.sdk_10_0;
