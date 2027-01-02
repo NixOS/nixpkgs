@@ -112,6 +112,13 @@ buildPythonPackage (finalAttrs: {
   # copies the binary but doesn't retain the executable bit
   env.SEMGREP_SKIP_BIN = true;
 
+  # prevent incompatible packages in the user's PYTHONPATH from
+  # shadowing semgrep's own dependencies
+  makeWrapperArgs = [
+    "--unset"
+    "PYTHONPATH"
+  ];
+
   pythonRelaxDeps = [
     "boltons"
     "click"
