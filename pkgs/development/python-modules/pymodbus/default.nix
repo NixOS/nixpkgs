@@ -17,14 +17,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pymodbus";
-  version = "3.16.3";
+  version = "3.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pymodbus-dev";
     repo = "pymodbus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0SP9Dm2Kedm6ozjlqydHGNi1O/DwIOTXk6WQUQcLtzo=";
+    hash = "sha256-nkX8EtQ0WeU/X72FElqm2/ZdPrwt247PBu3Z6SbU/xw=";
   };
 
   __darwinAllowLocalNetworking = true;
