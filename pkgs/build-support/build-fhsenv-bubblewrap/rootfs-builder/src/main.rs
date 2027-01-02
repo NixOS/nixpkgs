@@ -245,10 +245,10 @@ fn build_plan(
     let mut final_plan: HashMap<PathBuf, PathBuf> = HashMap::new();
     for (path, candidates) in all_candidates {
         let best = candidates
-            .into_iter()
-            .min_by_key(|&CandidatePath { priority, .. }| priority)
+            .iter()
+            .min_by_key(|c| (c.priority, &c.root, &c.relative))
             .ok_or(anyhow!("candidate list empty"))?;
-        final_plan.insert(path, best.root.join(best.relative));
+        final_plan.insert(path, best.root.join(&best.relative));
     }
 
     Ok(final_plan)
