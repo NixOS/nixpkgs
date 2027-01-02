@@ -14,7 +14,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sphinxcontrib-mscgen";
-  version = "0.6-unstable-2025-03-08";
+  version = "0.6";
   pyproject = true;
 
   src = fetchPypi {
