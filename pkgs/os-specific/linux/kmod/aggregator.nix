@@ -45,8 +45,13 @@ buildEnv {
         # Merge the single‐module certificates for external modules.
         cp --no-preserve=mode,ownership --remove-destination \
           -- "$(readlink -f modules.cer)" modules.cer
-        sed "1,$(wc -l < modules.order)d; s/\.ko.*/.ko.cer/" modules.dep \
-            | xargs -d'\n' cat >> modules.cer
+        # depmod omits shadowed in-tree modules. Counting lines in modules.order
+        # would skip certificates for some of their replacements.
+        awk '
+          FILENAME == "modules.order" { inTree[$0] = 1; next }
+          { sub(/\.ko.*/, ".ko") }
+          !($0 in inTree) { print $0 ".cer" }
+        ' modules.order modules.dep | xargs -r -d'\n' cat >> modules.cer
     fi
   '';
 }
