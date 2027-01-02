@@ -19,9 +19,9 @@ in
       if cfg.checkReversePath == false then
         0
       else if cfg.checkReversePath == "loose" then
-        1
+        2
       else
-        2;
+        1;
 
     services.firewalld = {
       settings = {
@@ -34,16 +34,15 @@ in
         IPv6_rpfilter =
           if cfg.checkReversePath == false then
             "no"
+          else if cfg.checkReversePath == true then
+            "strict"
           else
-            let
-              mode = if cfg.checkReversePath == true then "strict" else cfg.checkReversePath;
-              suffix = if cfg.filterForward then "" else "-forward";
-            in
-            "${mode}${suffix}";
+            cfg.checkReversePath;
       };
       zones = {
         nixos-fw-default = {
           target = if cfg.rejectPackets then "%%REJECT%%" else "DROP";
+          services = lib.optional config.networking.enableIPv6 "dhcpv6-client";
           icmpBlockInversion = true;
           icmpBlocks = lib.mkIf cfg.allowPing [ "echo-request" ];
           ports =
