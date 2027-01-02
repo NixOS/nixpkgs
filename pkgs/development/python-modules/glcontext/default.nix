@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "glcontext";
-  version = "3.1.0";
+  version = "3.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "moderngl";
     repo = "glcontext";
     tag = version;
-    hash = "sha256-9Tib0srQDm40ERDRGYFuaSEA9+sdUECWILtBWmZccOQ=";
+    hash = "sha256-rtQ4eAylxD1an0mnUJwx69J2mVdXlNAWWvt/B/aePLo=";
   };
 
   build-system = [ setuptools ];
