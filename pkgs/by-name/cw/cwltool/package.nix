@@ -7,14 +7,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "cwltool";
-  version = "3.3.20261106131234";
+  version = "3.3.20261216133330";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "common-workflow-language";
     repo = "cwltool";
     tag = finalAttrs.version;
-    hash = "sha256-oN64oZjivhlRdJtt+MSnwL+2eo159WbXQZvXycdryjA=";
+    hash = "sha256-b5qf1Piwi1iULqMd4xyhdqeuOOJrSHCnas+Csm+lFDg=";
   };
 
   postPatch = ''
