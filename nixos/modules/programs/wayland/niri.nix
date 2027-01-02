@@ -43,7 +43,16 @@ in
 
           # Recommended by upstream
           # https://github.com/YaLTeR/niri/wiki/Important-Software#portals
-          gnome.gnome-keyring.enable = lib.mkDefault true;
+          #
+          # Only one Secret Service provider should run at a time, so defer to
+          # gnome-keyring if something else enables it.
+          oo7.enable = lib.mkIf (!config.services.gnome.gnome-keyring.enable) (lib.mkDefault true);
+
+          # Otherwise only enabled by default together with gnome-keyring.
+          # Conflicts with the other SSH agents.
+          gnome.gcr-ssh-agent.enable = lib.mkIf (
+            !config.programs.ssh.startAgent && !config.services.yubikey-agent.enable
+          ) (lib.mkDefault true);
         };
 
         systemd.packages = [ cfg.package ];
@@ -71,7 +80,10 @@ in
             "org.freedesktop.impl.portal.Access" = "gtk";
             "org.freedesktop.impl.portal.FileChooser" = lib.mkIf (!cfg.useNautilus) "gtk";
             "org.freedesktop.impl.portal.Notification" = "gtk";
-            "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
+            "org.freedesktop.impl.portal.Secret" = [
+              "oo7-portal"
+              "gnome-keyring"
+            ];
           };
 
           # Recommended by upstream, required for screencast support
