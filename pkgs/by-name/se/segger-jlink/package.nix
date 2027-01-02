@@ -56,6 +56,7 @@ let
       inherit url;
       inherit (platform) hash;
       curlOpts = "--data accept_license_agreement=accepted";
+      resumable = false;
     };
 
   qt4-bundled = callPackage ./qt4-bundled.nix { inherit src version; };
