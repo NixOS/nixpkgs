@@ -96,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "apache";
     repo = "arrow";
-    rev = "apache-arrow-${version}";
+    tag = "apache-arrow-${version}";
     hash = "sha256-qTdkzZegANNvtO7nbqXVC8hc7BexvmeFF/0l5VzRb8g=";
   };
 
@@ -194,7 +194,6 @@ stdenv.mkDerivation (finalAttrs: {
     flatbuffers
     gflags
     glog
-    gtest
     libbacktrace
     lz4
     nlohmann_json # alternative JSON parser to rapidjson
@@ -228,6 +227,12 @@ stdenv.mkDerivation (finalAttrs: {
     azure-sdk-for-cpp.storage-blobs
     azure-sdk-for-cpp.storage-files-datalake
   ];
+
+  propagatedBuildInputs = [
+    gtest
+  ];
+
+  strictDeps = true;
 
   # fails tests on glibc with this enabled
   hardeningDisable = [ "glibcxxassertions" ];
@@ -373,6 +378,19 @@ stdenv.mkDerivation (finalAttrs: {
       "arrow-testing"
       "parquet"
     ];
+    cmakeConfigModules = [
+      "Arrow"
+      "arrow"
+      "ArrowAcero"
+      "ArrowCompute"
+      "ArrowDataset"
+      "ArrowFlight"
+      "ArrowFlightSql"
+      "ArrowFlightTesting"
+      "ArrowSubstrait"
+      "ArrowTesting"
+      "Parquet"
+    ];
   };
   passthru = {
     inherit
@@ -381,6 +399,13 @@ stdenv.mkDerivation (finalAttrs: {
       enableS3
       enableGcs
       ;
-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+    tests = {
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
   };
 })
