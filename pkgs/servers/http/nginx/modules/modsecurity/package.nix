@@ -12,13 +12,13 @@
 
 mkNginxPlugin (finalAttrs: {
   pname = "modsecurity";
-  version = "1.0.4";
+  version = "1.0.6";
 
   src = fetchFromGitHub {
     owner = "owasp-modsecurity";
     repo = "ModSecurity-nginx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pOHn4lHISqRspbRxtB4XpbEydeKVlXpvEVHzSbuLp/s=";
+    hash = "sha256-JARMO2CdWa2r0YstkwW/0N27diO3igDEfazl4VFOxXo=";
   };
 
   buildInputs = [
