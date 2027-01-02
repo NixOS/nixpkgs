@@ -41,7 +41,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "appstream";
-  version = "1.2.3";
+  version = "1.2.4";
 
   outputs = [
     "out"
@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "ximion";
     repo = "appstream";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SNVM2luS/bgxg0JfxuSQNel3SaKTu9ZTbJ14vV8V1jo=";
+    hash = "sha256-DSgcS9GyVMMt5DRg1xi+MLU3WT8tXvZe57BGe1taeTs=";
   };
 
   patches = [
