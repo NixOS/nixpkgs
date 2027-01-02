@@ -25,7 +25,7 @@
 }:
 
 buildPythonPackage (finalAttrs: {
-  pname = "sqlfmt";
+  pname = "shandy-sqlfmt";
   version = "0.32.0";
   pyproject = true;
 
@@ -60,9 +60,6 @@ buildPythonPackage (finalAttrs: {
     writableTmpDirAsHomeHook
   ]
   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-
-  # importlib.metadata.PackageNotFoundError: No package metadata was found for sqlfmt
-  dontCheckPythonMetadata = true;
 
   meta = {
     description = "Formatter for dbt SQL files";
