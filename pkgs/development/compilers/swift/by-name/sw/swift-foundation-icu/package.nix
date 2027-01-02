@@ -11,6 +11,9 @@ stdenvNoCC.mkDerivation {
   pname = "swift-foundation-icu";
   version = lib.getVersion darwin.ICU;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "swiftlang";
     repo = "swift-foundation-icu";
