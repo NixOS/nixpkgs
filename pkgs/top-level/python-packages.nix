@@ -22622,6 +22622,8 @@ self: super: with self; {
 
   ultralytics = callPackage ../development/python-modules/ultralytics { };
 
+  ultralytics-platform = callPackage ../development/python-modules/ultralytics-platform { };
+
   ultralytics-thop = callPackage ../development/python-modules/ultralytics-thop { };
 
   umalqurra = callPackage ../development/python-modules/umalqurra { };
