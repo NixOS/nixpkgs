@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pietrasanta-traceroute";
-  version = "0.0.5-unstable-2024-09-06";
+  version = "0.1.36-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "catchpoint";
     repo = "Pietrasanta-traceroute";
-    rev = "e4a5cf94dccd646e03b9b75a762e9b014e3a3128";
-    hash = "sha256-5FbuITewgSh6UFUU1vttkokk8uZ2IrzkDwsCuWJPKlM=";
+    rev = "466adb11913a638e4567ad15d92acf549a834e68";
+    hash = "sha256-oxaYzqPYhNrpV/1vD9uv5T5UFJdn/7KOEwGkWo4871A=";
   };
   passthru.updateScript = unstableGitUpdater { };
 
