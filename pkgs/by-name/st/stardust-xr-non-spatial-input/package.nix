@@ -19,16 +19,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "stardust-xr-non-spatial-input";
-  version = "0.52.0";
+  version = "0.53.0";
 
   src = fetchFromGitHub {
     owner = "stardustxr";
     repo = "non-spatial-input";
     tag = finalAttrs.version;
-    hash = "sha256-VOaZzz3XIpyOSzBqI5+TUe1vJtKxGXUFomU7wTyBxnE=";
+    hash = "sha256-H8ZPuGQdKe3KBemGzyUY9TlviSrNbOXjM+vV8jhGNOw=";
   };
 
-  cargoHash = "sha256-jXtFBKli3R8IA+nyQIsik/V+WcevV+ReB/6X6XeuETg=";
+  cargoHash = "sha256-9fGo7D+LqPQyYWr0maFzBL8QNaZvEikO1B2WQ8fE+Iw=";
 
   __structuredAttrs = true;
   nativeBuildInputs = [
