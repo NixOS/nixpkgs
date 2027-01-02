@@ -40,7 +40,7 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zapfast";
-  version = "0.22.1";
+  version = "0.23.0";
 
   __structuredAttrs = true;
 
@@ -48,10 +48,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "crmne";
     repo = "zapfast";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GA9QSy29+A/u3WLThqxdho9PXUhh98iuIBEv6TYP+KE=";
+    hash = "sha256-oUB3L4yrrJ993sN0a3VMqZ0oYh3xzbSAb6cisDtLH00=";
   };
 
-  cargoHash = "sha256-EzY1wE6pRH1Q18vw0F4s/UGsnZ7m6qHSEsWxtMhZZKg=";
+  cargoHash = "sha256-gHyB9t8kIpOZhspygapiU6zXVmTkeXEEpaZHrc2EFCg=";
 
   nativeBuildInputs = [
     pkg-config
@@ -85,6 +85,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--bin"
     "zapfast"
     # skips "--test" "macos_menu", AppKit menus test fails in build sandbox
+  ];
+
+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
+    # The sandbox prevents spawning /usr/bin/xattr.
+    "--skip=downloaded::tests::a_marked_picture_carries_the_mark_and_still_opens"
   ];
 
   postFixup =
