@@ -6101,6 +6101,11 @@
     githubId = 32609395;
     name = "B YI";
   };
+  cookiemonster = {
+    name = "Victor Gevers";
+    github = "cookiemonster";
+    githubId = 322518;
+  };
   coolcuber = {
     email = "rpgeorg@clemson.edu";
     github = "coolcuber";
