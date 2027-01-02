@@ -11,8 +11,7 @@ version="$(curl https://josm.openstreetmap.de/apt/pool/universe/j/josm/ |
   sort -n |
   tail -n1)"
 
-pkgHash="$(nurl -f fetchsvn -H https://josm.openstreetmap.de/svn/trunk/native/linux/tested "$version")"
+pkgHash="$(nurl -f fetchsvn -H https://josm.openstreetmap.de/svn/trunk "$version")"
 
-update-source-version josm "$version" --source-key=srcs.jar
-update-source-version josm "$version" --ignore-same-version --source-key=srcs.macosx
-update-source-version josm "$version" "$pkgHash" --ignore-same-version --source-key=srcs.pkg
+update-source-version josm "$version" "$pkgHash" --ignore-same-version --source-key=src
+update-source-version josm "$version" --ignore-same-version --source-key=rdeps
