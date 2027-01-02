@@ -40,7 +40,7 @@ buildGoModule (finalAttrs: {
   subPackages = [ "." ];
 
   preBuild = ''
-    CC= GOOS= GOARCH= go generate ./commands
+    CGO_ENABLED=0 CC= GOOS= GOARCH= GOFLAGS=-ldflags=-linkmode=internal go generate ./commands
   '';
 
   postBuild = ''
