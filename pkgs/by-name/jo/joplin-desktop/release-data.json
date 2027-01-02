@@ -1,6 +1,6 @@
 {
-  "version": "3.7.24",
-  "hash": "sha256-diVTuV+E9c2vAQgeeqBcjAqOKe318WtJYdDqJ9m6Pj4=",
+  "version": "3.7.27",
+  "hash": "sha256-wFXhIZKNlRJ2BCPardLRNohTSwLZtxiE/5t1mk8lEk0=",
   "plugins": {
     "io.github.jackgruber.backup": {
       "name": "joplin-plugin-backup",
