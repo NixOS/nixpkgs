@@ -86,6 +86,11 @@ stdenv.mkDerivation {
     "-DNGSCOPECLIENT_PACKAGE_VERSION_LONG=v${version}-0"
   ];
 
+  env = lib.optionalAttrs stdenv.cc.isClang {
+    # vendored imgui reads g_FunctionsLoaded only in asserts, which release builds compile out
+    NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-global";
+  };
+
   patches = [
     ./remove-required-lsb-release.patch
   ]
