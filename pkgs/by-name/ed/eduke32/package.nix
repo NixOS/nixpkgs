@@ -27,20 +27,18 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "eduke32";
-  version = "0-unstable-2026-08-07";
+  version = "0-unstable-2026-12-12";
 
   src = fetchFromGitLab {
     domain = "voidpoint.io";
     owner = "terminx";
     repo = "eduke32";
-    rev = "ec5824db81817866f70da326d3811bb0f52b3517";
-    hash = "sha256-My0U18snVk18JdV4X9ADebpq0t70k7BaHq5q9Cj4XkE=";
+    rev = "1ca05156a456ee0a60a6a0cb1c73c814369bea8c";
+    hash = "sha256-GBpewScV3yxEqWdpqqELKAiTUvIxWWCkR9f5XYSyFns=";
     deepClone = true;
-    leaveDotGit = true;
-    postFetch = ''
-      cd $out
-      git rev-list --count HEAD > VC_REV
-      rm -rf .git
+    leaveDotGit = false;
+    postCheckout = ''
+      git -C "$out" rev-list --count HEAD > "$out/VC_REV"
     '';
   };
 

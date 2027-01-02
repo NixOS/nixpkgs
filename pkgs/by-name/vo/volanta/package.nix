@@ -9,11 +9,15 @@
 }:
 let
   pname = "volanta";
-  version = "1.18.1";
-  build = "1dffdcab";
+  version = "1.20.0";
+  build = "4255b6dd";
   src = fetchurl {
     url = "https://cdn.volanta.app/software/volanta-app/${version}-${build}/volanta-${version}.AppImage";
-    hash = "sha256-sNrTus5AstRy9eHJhiXADotGpcjpARczpKX3DuYqSco=";
+    hash = "sha256-+UE1V8gOeyyLN+XoLm69Q1CCSvYy2RrQUT6byIqfiCw=";
+    curlOptsList = [
+      "--user-agent"
+      "Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/160.0"
+    ];
   };
   appImageContents = appimageTools.extract { inherit pname version src; };
 in
@@ -36,7 +40,7 @@ appimageTools.wrapType2 {
   passthru = {
     inherit src build;
     updateScript = writeShellScript "update-volanta" ''
-      LATEST_YML=$(curl --fail --silent https://api.volanta.app/api/v1/ClientUpdate/latest-linux.yml)
+      LATEST_YML=$(curl --fail --silent --user-agent "Mozilla/5.0 (X11; Linux x86_64) Gecko/20100101 Firefox/160.0" https://api.volanta.app/api/v1/ClientUpdate/latest-linux.yml)
       VERSION=$(echo "$LATEST_YML" | grep -E '^version:' | awk '{print $2}')
       BUILD=$(echo "$LATEST_YML" | grep -E 'url: .*/volanta-app/' | sed -E 's/.*volanta-app\/[0-9.]+-([0-9a-f]+)\/.*/\1/' | head -n1)
       ${lib.getExe' common-updater-scripts "update-source-version"} volanta $BUILD --version-key=build || true

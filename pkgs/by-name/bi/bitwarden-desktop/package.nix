@@ -5,7 +5,7 @@
   copyDesktopItems,
   dart-sass,
   darwin,
-  electron_43,
+  electron_45,
   fetchFromGitHub,
   gnome-keyring,
   jq,
@@ -17,22 +17,23 @@
   rustc,
   rustPlatform,
   stdenv,
+  sqlite,
   xcbuild,
 }:
 
 let
   icon = "bitwarden";
-  electron = electron_43;
+  electron = electron_45;
 in
 buildNpmPackage (finalAttrs: {
   pname = "bitwarden-desktop";
-  version = "2026.10.0";
+  version = "2026.11.2";
 
   src = fetchFromGitHub {
     owner = "bitwarden";
     repo = "clients";
     tag = "desktop-v${finalAttrs.version}";
-    hash = "sha256-VCOX7j9XHxfYeKoIpRA9NCifm+PKfsnZzSpaA4F9bh4=";
+    hash = "sha256-UhvvQUx7Pmbze9xtD91/2dKx5IP4tWuXfwEGb9q3j1I=";
   };
 
   patches = [
@@ -73,7 +74,7 @@ buildNpmPackage (finalAttrs: {
 
   npmWorkspace = "apps/desktop";
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-Ygom2n78W7voqar+i+l7dOjDIfrWMvR++oC8SiGOAS8=";
+  npmDepsHash = "sha256-8+VwivOeGyvzhRbU+1jcUFdTvUQ2o31BPGs2zYY5XE0=";
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs)
@@ -83,7 +84,7 @@ buildNpmPackage (finalAttrs: {
       cargoRoot
       patches
       ;
-    hash = "sha256-IYDZOIt0hT+8+CTfnq09PSpETmAUsiqlj7mMamcr5DY=";
+    hash = "sha256-tTURS+Aol7+oCOy1KlhodjvDeKUjgl55Ju7E+XJsioE=";
   };
   cargoRoot = "apps/desktop/desktop_native";
 
@@ -105,6 +106,10 @@ buildNpmPackage (finalAttrs: {
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     xcbuild
     darwin.autoSignDarwinBinariesHook
+  ];
+
+  buildInputs = [
+    sqlite
   ];
 
   preBuild = ''
@@ -148,12 +153,12 @@ buildNpmPackage (finalAttrs: {
   doCheck = !stdenv.hostPlatform.isDarwin;
 
   nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [
-    (gnome-keyring.override { useWrappedDaemon = false; })
+    gnome-keyring
   ];
 
   checkFlags = [
     # fails in zbus
-    "--skip=password::password::tests::test"
+    "--skip=password::os::tests::test"
     # requires some debug feature to be enabled
     "--skip=storage::serialization::tests::test_keydata_from_corrupted_bytes"
     "--skip=storage::serialization::tests::test_keydata_from_empty_bytes"

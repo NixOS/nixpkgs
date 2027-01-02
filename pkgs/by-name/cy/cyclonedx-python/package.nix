@@ -5,15 +5,15 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "cyclonedx-python";
-  version = "7.5.0";
+  pname = "cyclonedx-bom";
+  version = "9.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CycloneDX";
     repo = "cyclonedx-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-OF3ALdzTIjha+TmU92BRpKclJ4Iaeg1A3lAUD4Ss8fg=";
+    hash = "sha256-xBzYiRQtlZNBEU3OrV1HXhgHHlgIerQC/7NWtpL6KFQ=";
   };
 
   build-system = with python3Packages; [ poetry-core ];

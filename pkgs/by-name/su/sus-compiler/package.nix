@@ -9,13 +9,13 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sus-compiler";
-  version = "0.5.0";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "pc2";
     repo = "sus-compiler";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Nt7g5vj7TUMd3ugCm/LR8zT0pytyQHxJevD/6S0/6HQ=";
+    hash = "sha256-mg+JiIcMBKACmER7M1ksZtHNfNWyZ7cot0Lzn2TyoEY=";
     fetchSubmodules = true;
     leaveDotGit = true;
 
@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   '';
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   # Do the install version check only on stable versions of this compiler, when the build platform

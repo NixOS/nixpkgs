@@ -11,7 +11,7 @@
   haskellPackages,
   lib,
   libedit,
-  libz,
+  zlib,
   pcre2,
   scikit-build,
   setuptools,
@@ -60,7 +60,7 @@ buildPythonPackage rec {
     bzip2
     editline
     libedit
-    libz
+    zlib
     pcre2
     readline
     requests

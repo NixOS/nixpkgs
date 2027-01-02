@@ -46,13 +46,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5";
-  version = "5.1.23";
+  version = "5.1.25";
 
   src = fetchFromGitHub {
     owner = "fcitx";
     repo = finalAttrs.pname;
     tag = finalAttrs.version;
-    hash = "sha256-5RDLAUqIOQiDt8CsMFXof8Y7F79Reyhpv7tcW57uw+Y=";
+    hash = "sha256-1/sJErKz/fiLDzJcRs6YinVYQZ90M6fsxal/40bdeLQ=";
     fetchSubmodules = true;
   };
 
@@ -106,7 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
 
   passthru = {
-    updateScript = ./update.py;
     tests = {
       inherit (nixosTests) fcitx5;
     };

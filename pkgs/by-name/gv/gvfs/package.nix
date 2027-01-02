@@ -16,13 +16,12 @@
   polkit,
   libgphoto2,
   avahi,
-  libarchive,
   fuse3,
   libcdio,
   libxml2,
   libsoup_3,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_42,
   samba,
   libmtp,
@@ -45,11 +44,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gvfs";
-  version = "1.60.3";
+  version = "1.62.0";
 
   src = fetchurl {
     url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
-    hash = "sha256-TLIdURwuKVEamfOhk96qkUqLt9njciKGc8awha/2P0s=";
+    hash = "sha256-3Y5sJV/TvtXusZC1kCfIizjmPBvgky3c6c/rSPPEPQ8=";
   };
 
   patches = [
@@ -70,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
     wrapGAppsHook3
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_42
   ];
 
@@ -79,7 +78,6 @@ stdenv.mkDerivation (finalAttrs: {
     dbus
     libgphoto2
     avahi
-    libarchive
     libimobiledevice
     libbluray
     libnfs
@@ -152,6 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
     description =
       "Virtual Filesystem support library" + lib.optionalString gnomeSupport " (full GNOME support)";
     license = lib.licenses.lgpl2Plus;
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version;
     platforms = lib.platforms.linux;
     teams = [ lib.teams.gnome ];
   };

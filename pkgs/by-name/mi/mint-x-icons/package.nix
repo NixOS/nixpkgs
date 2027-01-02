@@ -10,13 +10,13 @@
 
 stdenvNoCC.mkDerivation rec {
   pname = "mint-x-icons";
-  version = "1.8.1";
+  version = "1.8.2";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "mint-x-icons";
     rev = version;
-    hash = "sha256-hEj0Zipy7OmhEXNOhFsCIGy6hL7IQYlytxbdpQnsD7Q=";
+    hash = "sha256-e5OJ4QusqNjArMAVvnqAICi7a7A1j3PotiraJMOIJIs=";
   };
 
   propagatedBuildInputs = [

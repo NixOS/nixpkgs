@@ -38,7 +38,7 @@ for platform in "${!platforms[@]}"; do
 
     echo "Prefetching $url for $platform..."
     hash=$(nix-prefetch-url "$url" --type sha256)
-    sri_hash=$(nix hash convert --hash-algo sha256 --to sri "$hash")
+    sri_hash=$(nix-hash --to-sri --type sha256 "$hash")
 
     # Replace the hash for the specific platform
     # We look for the platform key, then the next hash line

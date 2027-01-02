@@ -15,6 +15,7 @@
   which,
   python3,
   perl,
+  xxd,
   armTrustedFirmwareAllwinner,
   armTrustedFirmwareAllwinnerH6,
   armTrustedFirmwareAllwinnerH616,
@@ -108,6 +109,7 @@ let
           swig
           which # for scripts/dtc-version.sh
           perl # for oid build (secureboot)
+          xxd # for building defaultenv
         ]
         ++ lib.optionals (!crossTools) toolsDeps
         ++ lib.optionals stdenv.buildPlatform.isDarwin [ darwin.DarwinTools ]; # sw_vers command is needed on darwin
@@ -848,6 +850,8 @@ in
 
   ubootRock64 = buildUBoot {
     defconfig = "rock64-rk3328_defconfig";
+    # Leave room for large NixOS kernels below the initrd load address.
+    extraPatches = [ ./rock64-load-addresses.patch ];
     extraMeta.platforms = [ "aarch64-linux" ];
     env.BL31 = "${armTrustedFirmwareRK3328}/bl31.elf";
     filesToInstall = [
@@ -858,6 +862,7 @@ in
   };
 
   ubootRock64v2 = buildUBoot {
+    extraPatches = [ ./rock64-load-addresses.patch ];
     extraMeta.longDescription = ''
       Boot loader for the Pine64 Rock64 V2.
 

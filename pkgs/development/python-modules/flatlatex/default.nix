@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchPypi,
-  pythonAtLeast,
   setuptools,
   pytestCheckHook,
   regex,
@@ -18,7 +17,11 @@ buildPythonPackage rec {
     hash = "sha256-UXDhvNT8y1K9vf8wCxS2hzBIO8RvaiqJ964rsCTk0Tk=";
   };
 
-  disabled = pythonAtLeast "3.14";
+  # Python 3.14 support: https://github.com/jb-leger/flatlatex/pull/5
+  postPatch = ''
+    substituteInPlace flatlatex/tests/test_data_consistancy.py \
+      --replace-fail "return x.s" "return x.value"
+  '';
 
   build-system = [
     setuptools

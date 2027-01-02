@@ -4,22 +4,29 @@
   fetchFromGitHub,
   installShellFiles,
   stdenv,
+  pkg-config,
+  libgit2,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "joshuto";
-  version = "0.9.9";
+  version = "0.9.9-unstable-2026-10-26";
 
   src = fetchFromGitHub {
     owner = "kamiyaa";
     repo = "joshuto";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-hfu3Verbrq0to3I5/gX6ZhVr7ewjHNamzvaUcmcUIRU=";
+    rev = "7de543e4dfb84dbdeccd7b66bd563022f87d3f39";
+    hash = "sha256-Ff+P2yWGEL82oRdj0npol7wvHUpxtSs42LUUHR9Xa9I=";
   };
 
-  cargoHash = "sha256-K/++/NdOLSvhxQ8LBS+jnthCRJxScoOjWSp7pmfHVaQ=";
+  cargoHash = "sha256-TBFx2l/MliQYsntyaMwA/C0eyQwCqOJqw90hK5J8j+4=";
 
-  nativeBuildInputs = [ installShellFiles ];
+  buildInputs = [ libgit2 ];
+
+  nativeBuildInputs = [
+    installShellFiles
+    pkg-config
+  ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd joshuto \

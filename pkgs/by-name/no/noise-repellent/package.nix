@@ -18,7 +18,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "noise-repellent";
-  version = "0.3.2";
+  version = "0.5.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "lucianodato";
     repo = "noise-repellent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DDURrWUcFaJxOEg8+51caYnYPXZZJhSqTJd9HGvzZ3g=";
+    hash = "sha256-KZ4MZE/1CjBIMRDh0THz11yhXSr2KA8eJTmYo068Tog=";
   };
 
   nativeBuildInputs = [
@@ -69,6 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
 
     runHook postInstall
   '';
+
+  passthru.updateScript = ./update.sh;
 
   meta = {
     description = "Audio plugin for broadband noise reduction (LV2, VST3)";

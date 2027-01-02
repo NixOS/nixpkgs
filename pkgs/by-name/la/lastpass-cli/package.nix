@@ -4,7 +4,7 @@
   fetchFromGitHub,
   asciidoc,
   cmake,
-  docbook_xsl,
+  docbook-xsl-nons,
   pkg-config,
   bash-completion,
   openssl,
@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
   nativeBuildInputs = [
     asciidoc
     cmake
-    docbook_xsl
+    docbook-xsl-nons
     pkg-config
   ];
 
@@ -65,5 +65,6 @@ stdenv.mkDerivation rec {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ vinylen ];
+    mainProgram = "lpass";
   };
 }

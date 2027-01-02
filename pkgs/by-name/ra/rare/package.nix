@@ -9,18 +9,15 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "rare";
-  version = "1.12.0.237";
+  version = "1.12.0.247";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "RareDevs";
     repo = "Rare";
     tag = finalAttrs.version;
-    hash = "sha256-APca/YE3/tDZPxw+sV0CG2s8/zjCMgglBoHQm4YNxK8=";
+    hash = "sha256-rBysktoCJ2CIxTsi9Yn+pOMIn3IbGXNH4XcOG9R44ws=";
   };
-
-  strictDeps = true;
-  __structuredAttrs = true;
 
   nativeBuildInputs = [
     qt6.wrapQtAppsHook
@@ -67,6 +64,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
   meta = {
     description = "GUI for Legendary, an Epic Games Launcher open source alternative";
     homepage = "https://github.com/RareDevs/Rare";
+    changelog = "https://github.com/RareDevs/Rare/releases/${finalAttrs.version}";
     maintainers = with lib.maintainers; [ VlaDexa ];
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.linux;

@@ -27,6 +27,8 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = true;
   nativeCheckInputs = [ which ];
 
+  strictDeps = true;
+
   passthru = {
     tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
@@ -40,6 +42,8 @@ stdenv.mkDerivation (finalAttrs: {
   postFixup = ''
     moveToOutput bin "''${!outputBin}"
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Yet Another JSON Library";

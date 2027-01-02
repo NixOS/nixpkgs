@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "developer-disk-image";
-  version = "0.3.0";
+  version = "0.3.1";
   pyproject = true;
 
   # GitHub archive is way too large
   src = fetchPypi {
     pname = "developer_disk_image";
     inherit (finalAttrs) version;
-    hash = "sha256-H7mEHcxc+B5pe24KnBSQnAWcGJPWdbODmKkcCMt7qLw=";
+    hash = "sha256-+tBWCdJ/qRiVBzK0laPVTEmjw/0UhdDzaGWPKXVIZ7M=";
   };
 
   build-system = [
@@ -38,8 +38,7 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/doronz88/DeveloperDiskImage/releases/tag/v${finalAttrs.version}";
     description = "Download DeveloperDiskImage ans Personalized images from GitHub";
     homepage = "https://github.com/doronz88/DeveloperDiskImage";
-    license = lib.licenses.gpl3Plus;
-    mainProgram = "developer_disk_image";
+    license = lib.licenses.mit;
     maintainers = [ lib.maintainers.dotlambda ];
   };
 })

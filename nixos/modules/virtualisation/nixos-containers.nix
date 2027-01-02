@@ -970,7 +970,7 @@ in
             { config =
                 { config, pkgs, ... }:
                 { services.postgresql.enable = true;
-                  services.postgresql.package = pkgs.postgresql_14;
+                  services.postgresql.package = pkgs.postgresql_18;
 
                   system.stateVersion = "${lib.trivial.release}";
                 };
@@ -1074,6 +1074,12 @@ in
         };
       in
       {
+        assertions = [
+          {
+            assertion = config.systemd.package.withNspawn && config.systemd.package.withMachined;
+            message = "boot.enableContainers requires systemd.package to be built with withNspawn and withMachined.";
+          }
+        ];
         warnings = (
           optional
             (config.virtualisation.containers.enable && versionOlder config.system.stateVersion "22.05")

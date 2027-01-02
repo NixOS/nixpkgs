@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation {
   pname = "sunxi-tools";
-  version = "0-unstable-2025-03-29";
+  version = "0-unstable-2026-11-24";
 
   src = fetchFromGitHub {
     owner = "linux-sunxi";
     repo = "sunxi-tools";
-    rev = "7540cb235691be94ac5ef0181a73dd929949fc4e";
-    sha256 = "sha256-bPH63+I+YN6Gvm3Q/zd4RGHEbR4cF1QXJ6v1zwzl89w=";
+    rev = "0237931bb3d66de17c441a3c94d0e4b39e1308d1";
+    sha256 = "sha256-RDjdoJD5qkYK0DAURiwGcUQL0jKheAJfUwTKkpO9fgM=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -45,7 +45,7 @@ stdenv.mkDerivation {
     description = "Tools for Allwinner SoC devices";
     homepage = "http://linux-sunxi.org/";
     license = lib.licenses.gpl2Plus;
-    platforms = lib.platforms.linux;
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
     maintainers = [ ];
   };
 }

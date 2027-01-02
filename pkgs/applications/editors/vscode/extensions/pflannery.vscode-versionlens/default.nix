@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "vscode-versionlens";
     publisher = "pflannery";
-    version = "1.28.0";
-    hash = "sha256-IZjTHE51hdrQpDndsz5bBCKre0zmWkCAJa/v8k4iLy0=";
+    version = "1.30.0";
+    hash = "sha256-nk2Ri9D0C2HEfwSfbuur/YiDS7F7tzBV5moE96F+uao=";
   };
 
   meta = {

@@ -104,6 +104,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   doCheck = true;
+  # Tests share writable HDF5 datasets and a saved index file.
+  enableParallelChecking = false;
 
   # 'tests' target builds test, 'test' target runs them
   postBuild = lib.optionalString finalAttrs.finalPackage.doCheck ''
@@ -129,7 +131,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     pkgConfigModules = [ "flann" ];
     description = "Fast approximate nearest neighbor searches in high dimensional spaces";
-    maintainers = with lib.maintainers; [ tmarkus ];
+    maintainers = with lib.maintainers; [ AAAAAASomeThingsFailToEvaluate ];
     platforms = with lib.platforms; linux ++ darwin;
   };
 })

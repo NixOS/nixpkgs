@@ -26,8 +26,8 @@ let
     benchmark = fetchFromGitHub {
       owner = "google";
       repo = "benchmark";
-      rev = "a6b4a9f00b36c19af9997d68a1cf6e0b5b3d032c";
-      hash = "sha256-yJzrkJxJUtCXmBJK474mu4MHJTT6ZnNnBRNwuCkRHEo=";
+      rev = "9fe0854e991597a9c772e1302f76a0a3fda5e434";
+      hash = "sha256-et/WC9Ncff6L3VFMuOAYqOGPgaVB+n7pSviW5Dli6tU=";
     };
     ccd = fetchFromGitHub {
       owner = "danfis";
@@ -38,8 +38,8 @@ let
     eigen3 = fetchFromGitLab {
       owner = "libeigen";
       repo = "eigen";
-      rev = "b1f8b0c3b8db9c3711349144acf951226700ddb4";
-      hash = "sha256-R8VxOEjJvkBCcQRWpTi9oWI3Mhxp31wrOcQ2IQN3GIw=";
+      rev = "48f0b66cb2c41a392f88be7485205f71b97b1a16";
+      hash = "sha256-S41bKTjJ9oCzpuAnyPkqfgKMpXb4H4APiVU0xhcuBZk=";
     };
     googletest = fetchFromGitHub {
       owner = "google";
@@ -82,15 +82,15 @@ let
     lodepng = fetchFromGitHub {
       owner = "lvandeve";
       repo = "lodepng";
-      rev = "22561883dd63fd1850f18e1f6adac321e4f609b0";
-      hash = "sha256-JscUapUNVs2n0Ky08dksFCigBv83DcbxWHcaktqYP7Y=";
+      rev = "7b2893e35891c0c85bee5595caafaf3c2044b409";
+      hash = "sha256-b0qPOVEwQmPh+hkRWBgKkfIREMEl1oxllfb1umGs/Aw=";
     };
   };
 
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mujoco";
-  version = "3.17.0";
+  version = "4.2.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "google-deepmind";
     repo = "mujoco";
     tag = finalAttrs.version;
-    hash = "sha256-sa8mqUk28IMwjXZSc1xGBWxutnf/q/Yf12TwpqBJyE4=";
+    hash = "sha256-UKqk+WVGHWKd3xPfvlNmcCwrlrvq5n4ipP5xPAFr3VU=";
   };
 
   patches = [
@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Install plugins to expose them in python to fix mujoco-warp tests
   # ref. https://github.com/google-deepmind/mujoco/pull/3602
   postPatch = ''
-    for plugin in actuator elasticity sensor; do
+    for plugin in actuator sensor; do
       echo "install(TARGETS $plugin)" >> plugin/$plugin/CMakeLists.txt
     done
 
@@ -144,6 +144,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "MUJOCO_SIMULATE_USE_SYSTEM_GLFW" true)
     (lib.cmakeBool "MUJOCO_SAMPLES_USE_SYSTEM_GLFW" true)
   ];
+
+  # MuJoCo enables LTO. The strip hook re-indexes static libraries with a
+  # ranlib that doesn't understand slim LTO objects, which makes
+  # libsimulate.a unusable. Fat objects also contain regular symbols.
+  env.NIX_CFLAGS_COMPILE = "-ffat-lto-objects";
 
   # Move things into place so that cmake doesn't try downloading dependencies.
   preConfigure = ''
@@ -191,6 +196,7 @@ stdenv.mkDerivation (finalAttrs: {
     };
     tests = {
       pythonMujoco = python3Packages.mujoco;
+      pythonMujocoCore = python3Packages.mujoco-core;
       pythonMujocoMjx = python3Packages.mujoco-mjx;
     };
   };

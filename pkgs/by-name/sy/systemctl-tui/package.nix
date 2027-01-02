@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "systemctl-tui";
-  version = "0.8.0";
+  version = "0.9.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "rgwood";
     repo = "systemctl-tui";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vsllvCDHQy9EH0X1RRp5N3DISTrWFi6rywUp3wL42ks=";
+    hash = "sha256-Xo7AMuKEq9ytwX8+taJ7ciwNK2MYI2ypNQCpnGpOJ9w=";
   };
 
-  cargoHash = "sha256-kb56IKlwPW5VMdFMz+6tgfqBTeqJbDECO2LXNAQleuI=";
+  cargoHash = "sha256-1TYTXa04ePiuv5yTJXTy1SlVDWuuoh46tCRncBzfIz4=";
 
   nativeInstallCheckInputs = [
     versionCheckHook

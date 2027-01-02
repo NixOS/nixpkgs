@@ -319,6 +319,8 @@ in
                 # Needed by git upload-pack which calls alarm() and setitimer() when providing a rad clone
                 "@timer"
               ];
+              # required by openssh version check
+              BindReadOnlyPaths = [ "/etc/passwd" ];
             };
             confinement.packages = [ cfg.package ];
           }

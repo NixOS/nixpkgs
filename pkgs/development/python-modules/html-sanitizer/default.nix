@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "html-sanitizer";
-  version = "2.7";
+  version = "2.8";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "matthiask";
     repo = "html-sanitizer";
     tag = finalAttrs.version;
-    hash = "sha256-F+af1cyHAKc7FhTBHxc+LHhE46rE0rm23ONIqFIZolo=";
+    hash = "sha256-FMkFYqSTMly1iNA6an3ILcKRJRU8l04pB2ksUoSNg9Q=";
   };
 
   build-system = [ hatchling ];

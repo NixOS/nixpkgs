@@ -1,8 +1,11 @@
 {
   lib,
+  stdenv,
   buildGoModule,
+  buildPackages,
   versionCheckHook,
   fetchFromGitHub,
+  installShellFiles,
 }:
 
 let
@@ -27,30 +30,48 @@ let
     "TestGetVideoWithoutManifestURL"
     "TestClient_httpGetBodyBytes"
     "TestDownload_FirstStream"
+    "TestDownload_AgeRestrictionKeepsClient"
   ];
 in
 buildGoModule (finalAttrs: {
   pname = "youtubedr";
-  version = "2.10.6";
+  version = "2.10.8";
 
   src = fetchFromGitHub {
     owner = "kkdai";
     repo = "youtube";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Qqsib2VyiWywzSXdmvBmEUDJQkc5JuAIseItekwcYcI";
+    hash = "sha256-CPB+rNpqYoaopgAOhMsS8jVgPgEa1KnHFequnQcNjts=";
   };
 
   __structuredAttrs = true;
 
-  vendorHash = "sha256-DIdDDS8U4UR3ZPmwqrhsOfejUJ4UHmwcr4JCpjkwOzs=";
+  vendorHash = "sha256-9KJ1lVYDXxIZEbIrH8Sg6A0RT1i4yHwoCaQB30ZNle8=";
+
+  nativeBuildInputs = [
+    installShellFiles
+  ];
 
   ldflags = [
+    "-s"
     "-X main.version=${finalAttrs.version}"
   ];
 
   checkFlags = [
     "-skip=${lib.concatStringsSep "|" disabledTests}"
   ];
+
+  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
+    let
+      emulator = stdenv.hostPlatform.emulator buildPackages;
+    in
+    ''
+      installShellCompletion --cmd ${finalAttrs.meta.mainProgram} \
+        --bash <(${emulator} $out/bin/${finalAttrs.meta.mainProgram} completion bash) \
+        --fish <(${emulator} $out/bin/${finalAttrs.meta.mainProgram} completion fish) \
+        --zsh <(${emulator} $out/bin/${finalAttrs.meta.mainProgram} completion zsh)
+    ''
+  );
 
   nativeInstallCheckInputs = [
     versionCheckHook

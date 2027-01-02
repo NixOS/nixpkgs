@@ -9,8 +9,14 @@ let
   cfg = config.services.paperless;
   opt = options.services.paperless;
   pythonPkgs = cfg.package.python.pkgs;
-  defaultUser = "paperless";
+  defaultUsername = "paperless";
   defaultFont = "${pkgs.liberation_ttf}/share/fonts/truetype/LiberationSerif-Regular.ttf";
+
+  # In case any aliases are configured, forward them to the django settings, so that they work as expected.
+  nginxAliases =
+    lib.optionals cfg.configureNginx
+      config.services.nginx.virtualHosts.${cfg.domain}.serverAliases;
+  nginxAliasOrigins = lib.concatMapStringsSep "," (d: "https://${d}") nginxAliases;
 
   # Don't start a redis instance if the user sets a custom redis connection
   enableRedis = !(cfg.settings ? PAPERLESS_REDIS);
@@ -58,26 +64,39 @@ let
       toString s
   ) cfg.settings);
 
-  manage = pkgs.writeShellScriptBin "paperless-manage" ''
+  loadEnv = pkgs.writeShellScriptBin "paperless-manage-load-env" ''
     set -o allexport # Export the following env vars
     ${lib.toShellVars env}
     ${lib.optionalString (cfg.environmentFile != null) "source ${cfg.environmentFile}"}
     if [[ -z "''${PAPERLESS_SECRET_KEY:-}" && -e '${secretKeyFile}' ]]; then
       source '${secretKeyFile}'
     fi
-
+    set +o allexport
     cd '${cfg.dataDir}'
-    sudo=exec
-    if [[ "$USER" != ${cfg.user} ]]; then
-      ${
-        if config.security.sudo.enable then
-          "sudo='exec ${config.security.wrapperDir}/sudo -u ${cfg.user} -E'"
-        else
-          ">&2 echo 'Aborting, paperless-manage must be run as user `${cfg.user}`!'; exit 2"
-      }
-    fi
-    $sudo ${lib.getExe cfg.package} "$@"
+    ${lib.getExe cfg.package} "$@"
   '';
+  paperlessManageScript = (
+    pkgs.writeShellScriptBin "paperless-manage" ''
+      # Switch user and run script
+      case "$(whoami)" in
+        "root")
+          ${lib.getExe' pkgs.util-linux "runuser"} ${
+            lib.cli.toCommandLineShellGNU { } {
+              preserve-environment = true;
+              user = cfg.user;
+              group = cfg.group;
+              supp-group = if enableRedis then redisServer.group else null;
+            }
+          } -- ${lib.getExe loadEnv} "$@";;
+        "${cfg.user}")
+          ${lib.getExe loadEnv} "$@"  ;;
+        *)
+          echo "Aborting, paperless-manage must be run as 'root' or user '${cfg.user}'!" >&2
+          echo "You may wish to rerun this with 'sudo'  " >&2
+          exit 2
+      esac
+    ''
+  );
 
   defaultServiceConfig = {
     Slice = "system-paperless.slice";
@@ -122,6 +141,10 @@ let
     RestrictNamespaces = true;
     RestrictRealtime = true;
     RestrictSUIDSGID = true;
+    User = cfg.user;
+    Group = cfg.group;
+    # Fallback for when `cfg.user != defaultUsername`
+    SupplementaryGroups = lib.optional enableRedis redisServer.group;
     SystemCallArchitectures = "native";
     SystemCallFilter = [
       "@system-service"
@@ -269,7 +292,7 @@ in
 
     user = lib.mkOption {
       type = lib.types.str;
-      default = defaultUser;
+      default = defaultUsername;
       description = ''
         User under which Paperless runs
 
@@ -283,7 +306,7 @@ in
 
     group = lib.mkOption {
       type = lib.types.str;
-      default = defaultUser;
+      default = defaultUsername;
       description = ''
         Primary group under which Paperless runs
 
@@ -468,8 +491,8 @@ in
           }
         ];
 
-        services.paperless.manage = manage;
-        environment.systemPackages = [ manage ];
+        services.paperless.manage = paperlessManageScript;
+        environment.systemPackages = [ paperlessManageScript ];
 
         services.nginx = lib.mkIf cfg.configureNginx {
           enable = true;
@@ -477,7 +500,10 @@ in
           virtualHosts.${cfg.domain} = {
             forceSSL = lib.mkDefault true;
             locations = {
-              "/".proxyPass = "http://paperless";
+              "/" = {
+                proxyPass = "http://paperless";
+                recommendedProxySettings = lib.mkDefault true;
+              };
               "/static/" = {
                 root = config.services.paperless.package;
                 extraConfig = ''
@@ -487,6 +513,7 @@ in
               "/ws/status" = {
                 proxyPass = "http://paperless";
                 proxyWebsockets = true;
+                recommendedProxySettings = lib.mkDefault true;
               };
             };
           };
@@ -508,6 +535,11 @@ in
         services.paperless.settings = lib.mkMerge [
           (lib.mkIf (cfg.domain != null) {
             PAPERLESS_URL = "https://${cfg.domain}";
+          })
+          (lib.mkIf (nginxAliases != [ ]) {
+            PAPERLESS_ALLOWED_HOSTS = lib.mkDefault (lib.concatStringsSep "," nginxAliases);
+            PAPERLESS_CSRF_TRUSTED_ORIGINS = lib.mkDefault nginxAliasOrigins;
+            PAPERLESS_CORS_ALLOWED_HOSTS = lib.mkDefault nginxAliasOrigins;
           })
           (lib.mkIf cfg.database.createLocally {
             PAPERLESS_DBENGINE = "postgresql";
@@ -531,8 +563,7 @@ in
         systemd.tmpfiles.settings."10-paperless" =
           let
             defaultRule = {
-              inherit (cfg) user;
-              inherit (config.users.users.${cfg.user}) group;
+              inherit (cfg) user group;
             };
           in
           {
@@ -566,7 +597,7 @@ in
             Type = "oneshot";
             RemainAfterExit = true;
             User = cfg.user;
-            Group = config.users.users.${cfg.user}.group;
+            Group = cfg.group;
             UMask = "0077";
             Slice = "system-paperless.slice";
             EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
@@ -600,7 +631,6 @@ in
             "paperless-task-queue.service"
           ];
           serviceConfig = defaultServiceConfig // {
-            User = cfg.user;
             ExecStart = "${cfg.package}/bin/celery --app paperless beat --loglevel INFO";
             Restart = "on-failure";
             LoadCredential = lib.optionalString (
@@ -659,7 +689,6 @@ in
           ]
           ++ lib.optional cfg.database.createLocally "postgresql.target";
           serviceConfig = defaultServiceConfig // {
-            User = cfg.user;
             ExecStart = "${cfg.package}/bin/celery --app paperless worker --loglevel INFO";
             Restart = "on-failure";
             # The `mbind` syscall is needed for running the classifier.
@@ -681,7 +710,6 @@ in
           ]
           ++ lib.optional cfg.database.createLocally "postgresql.target";
           serviceConfig = defaultServiceConfig // {
-            User = cfg.user;
             ExecStart = "${lib.getExe cfg.package} document_consumer";
             Restart = "on-failure";
             PrivateNetwork = cfg.database.createLocally; # defaultServiceConfig enables this by default, needs to be disabled for remote DBs
@@ -703,8 +731,7 @@ in
           ]
           ++ lib.optional cfg.database.createLocally "postgresql.target";
           serviceConfig = defaultServiceConfig // {
-            User = cfg.user;
-            ExecStart = "${lib.getExe pythonPkgs.granian} --interface asginl --ws paperless.asgi:application";
+            ExecStart = "${lib.getExe cfg.package.python.pkgs.granian} --interface asginl --ws paperless.asgi:application";
             Restart = "on-failure";
 
             LimitNOFILE = 65536;
@@ -726,16 +753,18 @@ in
           unitConfig.JoinsNamespaceOf = "paperless-task-queue.service";
         };
 
-        users = lib.optionalAttrs (cfg.user == defaultUser) {
-          users.${defaultUser} = {
-            extraGroups = [ config.services.redis.servers.paperless.group ];
-            group = defaultUser;
+        users = lib.optionalAttrs (cfg.user == defaultUsername) {
+          users.${cfg.user} = {
+            extraGroups = lib.optional enableRedis redisServer.group;
+            group = cfg.group;
             home = cfg.dataDir;
             uid = config.ids.uids.paperless;
           };
 
-          groups.${defaultUser} = {
-            gid = config.ids.gids.paperless;
+          groups = lib.optionalAttrs (cfg.group == defaultUsername) {
+            ${cfg.group} = {
+              gid = config.ids.gids.paperless;
+            };
           };
         };
 
@@ -754,7 +783,7 @@ in
 
       (lib.mkIf cfg.exporter.enable {
         systemd.tmpfiles.rules = [
-          "d '${cfg.exporter.directory}' - ${cfg.user} ${config.users.users.${cfg.user}.group} - -"
+          "d '${cfg.exporter.directory}' - ${cfg.user} ${cfg.group} - -"
         ];
 
         services.paperless.exporter.settings = lib.mapAttrs (
@@ -765,6 +794,7 @@ in
           startAt = lib.defaultTo [ ] cfg.exporter.onCalendar;
           serviceConfig = {
             User = cfg.user;
+            Group = cfg.group;
             WorkingDirectory = cfg.dataDir;
           };
           unitConfig =
@@ -785,7 +815,7 @@ in
               OnSuccess = services;
             };
           enableStrictShellChecks = true;
-          path = [ manage ];
+          path = [ paperlessManageScript ];
           script = ''
             paperless-manage document_exporter ${cfg.exporter.directory} ${
               lib.cli.toCommandLineShellGNU { } cfg.exporter.settings

@@ -6,12 +6,12 @@
 
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "overturemaps";
-  version = "1.0.2";
+  version = "2.2.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-6SNV3MKWHaDOlauYN6WfLRW8w1e+UdDEFc6rPYEvyX0=";
+    hash = "sha256-xJDxpk2XYShhGVddR83OuEfw1nlNl9vVYfnNuH6kgmw=";
   };
 
   nativeBuildInputs = with python3Packages; [
@@ -21,14 +21,19 @@ python3Packages.buildPythonPackage (finalAttrs: {
   dependencies = with python3Packages; [
     click
     colorama
-    geopandas
+    msgspec
     numpy
-    orjson
     pyarrow
     pyfiglet
     shapely
     tqdm
   ];
+
+  optional-dependencies = with python3Packages; {
+    geopandas = [
+      geopandas
+    ];
+  };
 
   pythonImportsCheck = [ "overturemaps" ];
 
@@ -44,9 +49,13 @@ python3Packages.buildPythonPackage (finalAttrs: {
     "tests/test_releases.py"
   ];
 
-  nativeCheckInputs = with python3Packages; [
-    pytestCheckHook
-  ];
+  nativeCheckInputs =
+    with python3Packages;
+    [
+      pytest-mock
+      pytestCheckHook
+    ]
+    ++ finalAttrs.passthru.optional-dependencies.geopandas;
 
   meta = {
     description = "Official command-line tool of the Overture Maps Foundation";

@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "can-utils";
-  version = "2025.01";
+  version = "2026.12";
 
   src = fetchFromGitHub {
     owner = "linux-can";
     repo = "can-utils";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-wum0hqPj3rCHHubNsOnj89tvrRQxoXrGQvZFcMKAGME=";
+    hash = "sha256-qjyJhOr7h11W/2I7BJqqfyM5XwZ1g45p+s3TZHvtkQo=";
   };
 
   makeFlags = [ "PREFIX=$(out)" ];

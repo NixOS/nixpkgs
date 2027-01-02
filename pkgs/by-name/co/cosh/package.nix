@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cosh";
-  version = "0.4.1";
+  version = "0.4.3";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "tomhrr";
     repo = "cosh";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Yx+6tuaASCUrUcnq++JvkufH1DZB1gwnVtS2YVfEOuM=";
+    hash = "sha256-SzHCs7u/SJeydM3v7wimR+FN9e3JUedpsgpG+GiGiO0=";
   };
 
-  cargoHash = "sha256-UeqgD7gQXllkIUXKTVtXi/NTBhRNNkHSesFECR+vbrs=";
+  cargoHash = "sha256-iKMqLkGTkn2Lfrr0jph1m36Wxn+C2impGU6MQh7LIFs=";
 
   nativeBuildInputs = [
     rustPlatform.bindgenHook

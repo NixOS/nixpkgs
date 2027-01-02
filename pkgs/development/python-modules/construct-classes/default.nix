@@ -21,6 +21,8 @@ buildPythonPackage rec {
 
   build-system = [ flit-core ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   dependencies = [ construct ];
 
   nativeCheckInputs = [ pytestCheckHook ];

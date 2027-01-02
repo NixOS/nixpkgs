@@ -27,7 +27,10 @@ buildPythonPackage (finalAttrs: {
     hatch-fancy-pypi-readme
   ];
 
-  pythonRelaxDeps = [ "tenacity" ];
+  pythonRelaxDeps = [
+    "python-dateutil"
+    "tenacity"
+  ];
 
   dependencies = [
     python-dateutil

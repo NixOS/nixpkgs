@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "carapace";
-  version = "1.8.1";
+  version = "1.8.6";
 
   src = fetchFromGitHub {
     owner = "carapace-sh";
     repo = "carapace-bin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-s/mPabd8JXrGjkeEDK/KU6/DyeLUnze5rPXT9By/HE0=";
+    hash = "sha256-1rPN0+gCKU7aPFiOb+CfgNEi+SUCBPDoIUWanw1WnFQ=";
   };
 
-  vendorHash = "sha256-DcVTWwwQdQr89drvvPGBzWfZ5gV5FIe2xP+mpgWtzJY=";
+  vendorHash = "sha256-WT4KrMtav232mb9yBNbrizlNwK6/gGStPz27QmmN6i4=";
 
   proxyVendor = true;
 
@@ -42,7 +42,8 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "Multi-shell multi-command argument completer";
     homepage = "https://carapace.sh/";
-    maintainers = with lib.maintainers; [ mimame ];
+    changelog = "https://github.com/carapace-sh/carapace-bin/releases/tag/v${finalAttrs.version}";
+    maintainers = [ ];
     license = lib.licenses.mit;
     mainProgram = "carapace";
   };

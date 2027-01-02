@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rpiboot";
-  version = "20261002-115811";
+  version = "20261202-080006";
 
   src = fetchFromGitHub {
     owner = "raspberrypi";
     repo = "usbboot";
     tag = finalAttrs.version;
-    hash = "sha256-+AaJAbBqDpYT4YQdSxyNo4zqWM3/spF8uDVV1HiI1Lw=";
+    hash = "sha256-oEgXxxHpa7ujLsQH3Q3dGuEMh2V6ShLo30ltI3wBx1M=";
     fetchSubmodules = true;
   };
 
@@ -40,12 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
       flokli
       stv0g
     ];
-    platforms = [
-      "aarch64-linux"
-      "aarch64-darwin"
-      "armv7l-linux"
-      "armv6l-linux"
-      "x86_64-linux"
-    ];
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
 })

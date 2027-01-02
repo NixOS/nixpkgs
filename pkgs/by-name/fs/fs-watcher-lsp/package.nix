@@ -8,17 +8,17 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fs-watcher-lsp";
-  version = "0.1.0";
+  version = "0.2.0";
 
   __structuredAttrs = true;
 
   src = fetchCrate {
     version = finalAttrs.version;
     crateName = "fs_watcher_lsp";
-    hash = "sha256-zahbi8RK8aDHcVOzIk5fCIh57+SjMGAVtUvtKhpMvF0=";
+    hash = "sha256-wk9rvrPJeZoyVcVpnSBiChWuHKMw/KjC84pqPvqGIdQ=";
   };
 
-  cargoHash = "sha256-w1i19IV/tjyl+W0NIjjbB0R9UpGrAUuK/yWbOZUKPUA=";
+  cargoHash = "sha256-7V+rJGi/N++teA/mN31NsayWXeEIZxW+ccgJ0OYdoRQ=";
 
   nativeBuildInputs = [
     pkg-config

@@ -53,7 +53,6 @@
   vulkan-memory-allocator,
   xbyak,
   xxhash,
-  zarchive,
   zstd,
   zlib,
   nix-update-script,
@@ -63,13 +62,13 @@
 
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "shadps4";
-  version = "0.20.0";
+  version = "0.22.0";
 
   src = fetchFromGitHub {
     owner = "shadps4-emu";
     repo = "shadPS4";
     tag = "v.${finalAttrs.version}";
-    hash = "sha256-xf8m8mVP1YyfocLLsH4YhBzVpkOQQQTtq2SDkyuI5EU=";
+    hash = "sha256-sK8VFFEEaT4nEA2RzSC10pIths3IOUL3UW16t1D3Syc=";
 
     postCheckout = ''
       git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT
@@ -91,7 +90,8 @@ clangStdenv.mkDerivation (finalAttrs: {
         spdlog \
         libressl \
         ImGuiFileDialog \
-        protobuf
+        protobuf \
+        zarchive
     '';
   };
 
@@ -110,10 +110,28 @@ clangStdenv.mkDerivation (finalAttrs: {
 
     sed -i '3i #include <cstring>' src/video_core/amdgpu/regs.cpp
     sed -i '/#pragma once/a #include <cstring>' src/video_core/amdgpu/resource.h
+
+    substituteInPlace src/core/libraries/np/np_handler/np_handler_profile.cpp \
+      --replace-fail \
+        "{{\"Authorization\", \"Bearer \" + token}}" \
+        "httplib::Headers{{\"Authorization\", \"Bearer \" + token}}"
+  ''
+  # The magic_enum range of Opcode stops at GroupAny, but Memtime comes after it.
+  # magic-enum >= 0.10.0 rejects named values outside the reflected range.
+  + ''
+    substituteInPlace src/shader_recompiler/ir/opcodes.h \
+      --replace-fail \
+        "static_cast<int>(Shader::IR::Opcode::GroupAny)" \
+        "static_cast<int>(Shader::IR::Opcode::Memtime)"
   '';
 
   env = {
-    NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
+    NIX_CFLAGS_COMPILE = toString [
+      "-Wno-deprecated-declarations"
+      # magic-enum >= 0.10.0 auto-detects enums with operator| and operator& as flags,
+      # which breaks on multi-bit named values (e.g. MemoryProt::CpuReadWrite)
+      "-DMAGIC_ENUM_NO_AUTO_IS_FLAGS"
+    ];
 
     # System Zstd is not linked by default
     NIX_LDFLAGS = "-lzstd";
@@ -172,7 +190,6 @@ clangStdenv.mkDerivation (finalAttrs: {
     vulkan-memory-allocator
     xbyak
     xxhash
-    zarchive
     zstd
     zlib
   ];

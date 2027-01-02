@@ -7,7 +7,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "lstk";
-  version = "1.4.2";
+  version = "2.1.5";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ buildGoModule (finalAttrs: {
     owner = "localstack";
     repo = "lstk";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-pl/Dozx79EUQIfw1MPUE7ICTSs2upOhmmcjUguPrCZ8=";
+    sha256 = "sha256-zR61k72A4jnwz5JGw6UhRABke3QzA/kTvvXHeqZSpmQ=";
   };
 
-  vendorHash = "sha256-saylUiV19DHHIV11kHuYJkwhh0Dc3NEno6X1YXhqBxI=";
+  vendorHash = "sha256-Iv2XIsglLF1TX1bKddI+oJ/x1I0q2AuPkii+HIUS+M0=";
 
   excludedPackages = "test/integration";
 

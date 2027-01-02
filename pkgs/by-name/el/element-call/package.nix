@@ -16,20 +16,20 @@ let
   # Keep this in sync with upstream locked version (likely a stable release, but not always latest)
   matrix-js-sdk = stdenv.mkDerivation (finalAttrs: {
     pname = "matrix-js-sdk";
-    version = "43.0.0-unstable-2026-10-01";
+    version = "45.4.0";
 
     src = fetchFromGitHub {
       owner = "matrix-org";
       repo = "matrix-js-sdk";
-      rev = "fa4772a4ddd335a5a8bfbf8bb21df49b70f7a999";
-      hash = "sha256-ldquetRKrjgI+YN2zp6mXzqEqSpBFqKCwJw8UEoD+gY=";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-jShiMWL6qih6XjqtmACkkFU78QSsPTQmxAglNDDw+kY=";
     };
 
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
       inherit pnpm;
-      fetcherVersion = 4;
-      hash = "sha256-TPr/z7D9FkvToUE1gQEZwXMMllx5U224s8+O9yNT2BM=";
+      fetcherVersion = 5;
+      hash = "sha256-WUgjTods+RDFyV1yW/bMXCHKcXbirFlGREWJW3r6HqQ=";
     };
 
     nativeBuildInputs = [
@@ -58,20 +58,20 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "element-call";
-  version = "0.28.0";
+  version = "0.30.2";
 
   src = fetchFromGitHub {
     owner = "element-hq";
     repo = "element-call";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c/Q1xUGYU0odkDsRcEnPJPIo3pWbx/dMcpPBhGF07OQ=";
+    hash = "sha256-hjfX6RTNar2gBJaPmPj3eWJ0c1fiVslnW9X58M14WWI=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
-    fetcherVersion = 4;
-    hash = "sha256-0PLGOvevYMXvRWmC3ic0+oABuNU3jMGGn2ABHftsnOM=";
+    fetcherVersion = 5;
+    hash = "sha256-tvNnX+IlVWYsSMEQ9v+hetaQ0BtyjgP2fPT4bp3BJsA=";
   };
 
   inherit matrix-js-sdk;

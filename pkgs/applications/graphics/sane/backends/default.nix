@@ -4,6 +4,7 @@
   fetchFromGitLab,
   fetchpatch,
   buildPackages,
+  bashNonInteractive,
   gettext,
   pkg-config,
   python3,
@@ -76,6 +77,14 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://gitlab.com/sane-project/backends/-/commit/ebd4d82bd7a6b8c57870dbfb492e4c186cf584d8.patch";
       hash = "sha256-vHtv+OMA0f9JR1ReshTg8IOgcZf7cnV7chitRBBCAg4=";
     })
+    # fix cross. Remove on next release
+    (fetchpatch {
+      url = "https://gitlab.com/sane-project/backends/-/commit/9e8313bbd07694723e3bbd732801e2c34258a846.patch";
+      hash = "sha256-6dN8HoXQ6LqhWegaImtQZUMmee8RjffvXVyQ/NDdxPg=";
+    })
+
+    # search /run/current-system for backends and /etc/sane.d for config
+    ./paths.patch
   ];
 
   postPatch = ''
@@ -90,13 +99,6 @@ stdenv.mkDerivation (finalAttrs: {
     printf "%s\n" "$version" > .version
 
     autoreconf -fiv
-
-    # Fixes for cross compilation
-    # https://github.com/NixOS/nixpkgs/issues/308283
-
-    # sane-desc will be used in postInstall so compile it for build
-    # https://github.com/void-linux/void-packages/blob/master/srcpkgs/sane/patches/sane-desc-cross.patch
-    patch -p1 -i ${./sane-desc-cross.patch}
   '';
 
   outputs = [
@@ -106,6 +108,8 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
+
+  strictDeps = true;
 
   nativeBuildInputs = [
     autoconf
@@ -119,6 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     avahi
+    bashNonInteractive # Shebang of sane-config
     libgphoto2
     libjpeg
     libpng

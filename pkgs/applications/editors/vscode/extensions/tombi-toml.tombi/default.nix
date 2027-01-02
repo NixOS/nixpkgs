@@ -7,15 +7,15 @@
 let
   supported = {
     x86_64-linux = {
-      hash = "sha256-pIecZPe2514vlaliUkPL6dzbZmSzApJqkUjRvDVGplc=";
+      hash = "sha256-5gtDbK601/GYEFAC+V7mq/4nc5AqzVLIR8RvNoJExxo=";
       arch = "linux-x64";
     };
     aarch64-linux = {
-      hash = "sha256-dqF+KY6Nzr4SUfp3ToYN6uNFpA1xXhJAnv0jIgOFnjs=";
+      hash = "sha256-XXCwYFzSt0aBSdUA+gNpPVdD1f/rNY0SNivabYTOYLM=";
       arch = "linux-arm64";
     };
     aarch64-darwin = {
-      hash = "sha256-PH4PEjhFS9wzvF2iq1E9OrslYrtag5x6NrBMdALhA4c=";
+      hash = "sha256-kNUl7aOceoo/bxBz9xsoAYPYQaKUx7Ft9sJOZopG9LE=";
       arch = "darwin-arm64";
     };
   };
@@ -30,7 +30,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = base // {
     name = "tombi";
     publisher = "tombi-toml";
-    version = "1.8.9";
+    version = "1.12.10";
   };
   meta = {
     description = "TOML Language Server";

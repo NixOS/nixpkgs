@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "cargo-feature-combinations";
-  version = "0.8.0";
+  version = "0.11.0";
 
   src = fetchFromGitHub {
     owner = "romnn";
     repo = "cargo-feature-combinations";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wAkwdOJACk+Hebsl1gYbnkLfdGkvFmIZ6hgrwjDRMZ0=";
+    hash = "sha256-VHJlFIZqM7ASij1rtzvrfUYnTiciJwt0z5SAR0w+jFc=";
   };
 
-  cargoHash = "sha256-q+Nv4+1J2f2ClAxrpn6DKGDUfWf0fR4G4ibZktwoc9Q=";
+  cargoHash = "sha256-lsXAnS71uMmaemDD42TB6Kvd2DiFu7KPC6Q7EgySmFk=";
 
   passthru.updateScript = nix-update-script { };
 

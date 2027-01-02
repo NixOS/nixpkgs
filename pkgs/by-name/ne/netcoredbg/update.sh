@@ -17,8 +17,7 @@ setVar() {
 }
 
 prefetchSri() {
-  nix hash convert --hash-algo sha256 --to sri \
-    "$(nix-prefetch-url --unpack --type sha256 "$1" 2>/dev/null)"
+  nix-hash --to-sri --type sha256 "$(nix-prefetch-url --unpack --type sha256 "$1" 2>/dev/null)"
 }
 
 # latestTag <owner/repo> <ref glob> <regex>

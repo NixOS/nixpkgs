@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "sense-energy";
-  version = "0.14.3";
+  version = "0.15.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scottbonline";
     repo = "sense";
     tag = finalAttrs.version;
-    hash = "sha256-Ug58qKlFBe4DpAKMWNup7A2QTslGaaY2OMPyJtnfWfM=";
+    hash = "sha256-rjsc2CvYRHe482LyGNfbywWEBdzo/75crQvHd9pQEe0=";
   };
 
   postPatch = ''

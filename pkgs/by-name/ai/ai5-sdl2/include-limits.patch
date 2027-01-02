@@ -1,0 +1,21 @@
+From 932c653b1b9b35298b9b437bfc0b3447331955eb Mon Sep 17 00:00:00 2001
+From: Rafael Ieda <git@ieda.me>
+Date: Sun, 20 Dec 2026 05:15:50 -0300
+Subject: [PATCH] Fix build on macOS
+
+---
+ src/main.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/main.c b/src/main.c
+index 7bcf3efd01f397815319d90d240eb58431efa311..5dbd6f785cc39cb988c5c1325c66936d478e69bd 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -17,6 +17,7 @@
+ #include <stdlib.h>
+ #include <string.h>
+ #include <errno.h>
++#include <limits.h>
+ #include <time.h>
+ #include <sys/stat.h>
+ #include <unistd.h>

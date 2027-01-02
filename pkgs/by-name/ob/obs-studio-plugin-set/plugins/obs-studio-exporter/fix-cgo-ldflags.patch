@@ -1,0 +1,26 @@
+diff --git a/callbacks.go b/callbacks.go
+index fac3ab9..426b233 100644
+--- a/callbacks.go
++++ b/callbacks.go
+@@ -17,7 +17,7 @@ package main
+ /*
+ #cgo CFLAGS: -I. -Ithird_party/obs-studio/libobs -Ithird_party/obs-studio/libobs/util
+ #cgo darwin LDFLAGS: -F. -framework libobs
+-#cgo linux LDFLAGS: -L. -L/usr/lib/x86_64-linux-gnu -l:libobs.so.0
++#cgo linux LDFLAGS: -L. -lobs
+ #cgo windows LDFLAGS: -L. -lobs
+ #include <obs-module.h>
+ #include <obs.h>
+diff --git a/main.go b/main.go
+index 4a099d6..0d1eadb 100644
+--- a/main.go
++++ b/main.go
+@@ -18,7 +18,7 @@ package main
+ /*
+ #cgo CFLAGS: -I. -Ithird_party/obs-studio/libobs
+ #cgo darwin LDFLAGS: -F. -framework libobs
+-#cgo linux LDFLAGS: -L. -L/usr/lib/x86_64-linux-gnu -l:libobs.so.0
++#cgo linux LDFLAGS: -L. -lobs
+ #cgo windows LDFLAGS: -L. -lobs
+ #include <obs-module.h>
+ #include <obs.h>

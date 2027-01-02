@@ -8,19 +8,19 @@
 }:
 let
   pname = "workout-tracker";
-  version = "2.10.1";
+  version = "3.1.1";
 
   src = fetchFromGitHub {
     owner = "jovandeginste";
     repo = "workout-tracker";
     tag = "v${version}";
-    hash = "sha256-sISgUNrs3mRGyAG9i/BFV6DAUM3v+07FDWTLVxmTDnU=";
+    hash = "sha256-W9oCBECUYYxYnmqGRnL8S6hxrc+t38bltIo3Pk6XaVI=";
   };
 
   assets = buildNpmPackage {
     pname = "${pname}-assets";
     inherit version src;
-    npmDepsHash = "sha256-gY5xkP/MxVLiUz1O69uOw1VpqnKUKXonecgjadKHsxQ=";
+    npmDepsHash = "sha256-PllV19TPHFM2Vo5H7C+ASQMClStOFCM6NOv2paDezww=";
     makeCacheWritable = true;
     postPatch = ''
       cd frontend
@@ -35,7 +35,7 @@ in
 buildGoModule {
   inherit pname version src;
 
-  vendorHash = "sha256-Val73lO3Ris3ufJUh3XYLo0p8gWHsHdDSlJyHRVHJ/4=";
+  vendorHash = "sha256-AyBe4sKV2oABp3ruHys8s1g/oLY6cvBgM3jNBUaektg=";
 
   postPatch = ''
     rm -r assets
@@ -69,7 +69,6 @@ buildGoModule {
     license = lib.licenses.mit;
     mainProgram = "workout-tracker";
     maintainers = with lib.maintainers; [
-      bhankas
       sikmir
     ];
   };

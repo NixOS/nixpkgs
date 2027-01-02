@@ -34,7 +34,7 @@ let
     cargoLock.lockFile = ./Cargo.lock;
 
     postPatch = ''
-      cp ${./Cargo.lock} Cargo.lock
+      cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
     '';
 
     cargoBuildFlags = [
@@ -47,6 +47,8 @@ let
 in
 
 stdenv.mkDerivation (finalAttrs: {
+  __structuredAttrs = true;
+
   pname = "stellar-core";
   version = "30.0.0";
 

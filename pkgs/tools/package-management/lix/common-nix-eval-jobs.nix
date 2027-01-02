@@ -24,13 +24,11 @@ stdenv.mkDerivation {
   pname = "nix-eval-jobs";
   version = "${version}${suffix}";
   inherit src patches;
-  sourceRoot = if lib.versionAtLeast version "2.93" then "source/subprojects/nix-eval-jobs" else null;
+  sourceRoot = "source/subprojects/nix-eval-jobs";
   buildInputs = [
     nlohmann_json
     lix
     boost
-  ]
-  ++ lib.optionals (lib.versionAtLeast version "2.93") [
     capnproto
   ];
   nativeBuildInputs = [
@@ -56,15 +54,9 @@ stdenv.mkDerivation {
   meta = {
     description = "Hydra's builtin `hydra-eval-jobs` as a standalone tool";
     mainProgram = "nix-eval-jobs";
-    homepage =
-      # Starting with 2.93, `nix-eval-jobs` lives in the `lix` repository.
-      if lib.versionAtLeast version "2.93" then
-        "https://git.lix.systems/lix-project/lix/src/branch/main/subprojects/nix-eval-jobs"
-      else
-        "https://git.lix.systems/lix-project/nix-eval-jobs";
+    homepage = "https://git.lix.systems/lix-project/lix/src/branch/main/subprojects/nix-eval-jobs";
     license = lib.licenses.gpl3;
     teams = [ lib.teams.lix ];
     platforms = lib.platforms.unix;
-    broken = lib.versionOlder version "2.94" && stdenv.hostPlatform.isStatic;
   };
 }

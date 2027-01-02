@@ -11,16 +11,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "croc";
-  version = "11.5.5";
+  version = "11.7.5";
 
   src = fetchFromGitHub {
     owner = "schollz";
     repo = "croc";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Y3WgLiMZL4caokULWOV+daNWkXNvzm7MDA3Vu6hUIHo=";
+    hash = "sha256-IMt8qjvrwxpj7SUP4W5SavWVSO4qiYnOtBtSlWO3NCM=";
   };
 
-  vendorHash = "sha256-s1G2FjKoLp0ork79PVBVas9dUED7pkmZuSVhwEmb0tc=";
+  vendorHash = "sha256-Hbq9vJJp5jFlYMQdDiDvh64+szNiuwJ7qHlGh/YqtHU=";
 
   subPackages = [ "." ];
 

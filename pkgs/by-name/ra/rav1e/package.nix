@@ -15,6 +15,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rav1e";
   version = "0.8.1";
 
+  __structuredAttrs = true;
+
   src = fetchCrate {
     inherit (finalAttrs) pname version;
     hash = "sha256-GCfh2v3w5C8h4GuPKkTMUAhPspT1W0drrRpELCJWeTI=";
@@ -24,20 +26,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     cargo-c
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isx86 [
     nasm
   ];
 
   postPatch = ''
     # remove feature that requires libgit2 and is only used to print a version string
     substituteInPlace Cargo.toml --replace-fail '"git_version",' ""
-  ''
-  + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
-    # Darwin uses `llvm-strip`, which results in link errors when using `-x` to strip the asm library
-    # and linking it with cctools ld64.
-    substituteInPlace build.rs --replace-fail '.arg("-x")' '.arg("-S")'
-
-    # Thin LTO doesn’t appear to work with Rust 1.79. rav1e fail to build when building fern.
-    substituteInPlace Cargo.toml --replace-fail 'lto = "thin"' 'lto = "fat"'
   '';
 
   checkType = "debug";

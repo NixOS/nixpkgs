@@ -19,6 +19,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   pythonRelaxDeps = [
     "chardet"
     "impacket"
+    "pycryptodomex"
   ];
 
   build-system = with python3.pkgs; [ poetry-core ];

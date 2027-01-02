@@ -20,7 +20,7 @@
   poetry-core,
   pytest-aiohttp,
   pytest-cov-stub,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   responses,
   requests,
   starlette,
@@ -34,7 +34,7 @@ buildPythonPackage rec {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "p1c2u";
+    owner = "python-openapi";
     repo = "openapi-core";
     tag = version;
     hash = "sha256-wGaRx+IEqsvs7ygCDgh1H4di662SQhjmpB9LMP/YGKM=";
@@ -79,7 +79,7 @@ buildPythonPackage rec {
     httpx
     pytest-aiohttp
     pytest-cov-stub
-    pytestCheckHook
+    pytest9_1CheckHook
     responses
     webob
   ]

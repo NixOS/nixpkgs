@@ -1,23 +1,18 @@
 {
   "ameba" = {
     url = "https://github.com/crystal-ameba/ameba.git";
-    rev = "v1.7.0";
-    sha256 = "0blfyizcajyrgbfxhiwnvf1xmz3wfx6kpf9jf8x7daxihany4r9z";
+    rev = "v1.7.1";
+    sha256 = "0bh19akb7civajzf715150c2117xp63c30ihfh06pypqsql3ffp0";
   };
   "larimar" = {
     url = "https://github.com/nobodywasishere/larimar.git";
-    rev = "84872f191466e41eb986a905e1559ffb8f160684";
-    sha256 = "0w5l4kx7895hshk3gydn9lrhdvykm8k2whc7j05yqfqk0yx80j6i";
+    rev = "897f385c7b809cd0d1ab1402c220bc47ed3523f3";
+    sha256 = "0qczkpy7iwxq9k9vppqsgq4pgsvj4bqjzcdv6x2b8vfx8p7nzpj1";
   };
   "lsprotocol" = {
     url = "https://github.com/nobodywasishere/lsprotocol-crystal.git";
     rev = "28986890c7657af4aefea8355ca3f3c7fc2bc9dd";
     sha256 = "0pccgq5g87mnvrhpgw3j22p3wgch8kp1svxcrbz2dha7zvgn65kj";
-  };
-  "rwlock" = {
-    url = "https://github.com/spider-gazelle/readers-writer.git";
-    rev = "v1.0.7";
-    sha256 = "1cs4ang50cza7sb5zh94rl1ppwcn9z1l8jjcsshhy4w72wkbqyny";
   };
   "tree_sitter" = {
     url = "https://github.com/crystal-lang-tools/crystal-tree-sitter.git";

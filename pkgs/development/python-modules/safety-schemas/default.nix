@@ -12,19 +12,16 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "safety-schemas";
-  version = "0.0.21";
+  version = "0.0.22";
   pyproject = true;
 
   src = fetchPypi {
     pname = "safety_schemas";
     inherit (finalAttrs) version;
-    hash = "sha256-BrbSiUZK0VHDrbnoMe6jH5oigNC5vNN1A9uw0D00JfI=";
+    hash = "sha256-TdTAFrwOTG6z6R4LuHkEy6wC+KVKgqG+OPzOIU3S31M=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace hatchling==1.26.3 hatchling
-  '';
+  pythonRelaxBuildSystem = [ "hatchling" ];
 
   build-system = [ hatchling ];
 

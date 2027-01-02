@@ -3,43 +3,57 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+
+  # nativeBuildInputs
+  cmake,
   makeWrapper,
   pkg-config,
-  cmake,
+
+  # buildInputs
   libiconv,
+
+  # binPath
   cargo,
   gcc,
-  mold-unwrapped,
   rustc,
-  nix-update-script,
 
   # On non-darwin, `mold` is the default linker, but it's broken on Darwin.
+  mold-unwrapped,
   withMold ? with stdenv.hostPlatform; isUnix && !isDarwin,
-}:
 
+  #passthru
+  nix-update-script,
+  python3Packages,
+  runCommand,
+}:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "evcxr";
-  version = "0.22.0";
+  version = "0.23.0";
 
   src = fetchFromGitHub {
     owner = "evcxr";
     repo = "evcxr";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-lRkDrwq2cfSesQMKiYZiterLvO/4st2AfCzRUNR8Hac=";
+    tag = "v${finalAttrs.version}";
+    sha256 = "sha256-46ViRBLN+dkrMwxvKKfyW03e/DcFz3chyY/Qng2go+A=";
   };
 
-  cargoHash = "sha256-aZDoYB0qbXyASGT6uj48DAxJRHkZg66hD/Qy3UjcjJo=";
+  cargoHash = "sha256-48ro+KhIvjoQFggPZZ6lTzWY1Nh2x7hELjcDuD5PHAY=";
 
   env.RUST_SRC_PATH = "${rustPlatform.rustLibSrc}";
 
   nativeBuildInputs = [
-    pkg-config
-    makeWrapper
     cmake
+    makeWrapper
+    pkg-config
   ];
+
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
     libiconv
   ];
+
+  __structuredAttrs = true;
+
+  strictDeps = true;
 
   checkFlags = [
     # outdated rust-analyzer (disabled, upstream)
@@ -86,15 +100,49 @@ rustPlatform.buildRustPackage (finalAttrs: {
       ${wrap "evcxr_jupyter"}
       rm $out/bin/testing_runtime
       rm $out/bin/print_performance_info
+
+      mkdir -p $out/share/jupyter/kernels/rust
+      cp ${./kernel.json} $out/share/jupyter/kernels/rust/kernel.json
     '';
 
-  passthru.updateScript = nix-update-script { };
+  doInstallCheck = true;
+
+  installCheckPhase = ''
+    runHook preInstallCheck
+    test -x "$out/bin/evcxr_jupyter"
+    runHook postInstallCheck
+  '';
+
+  passthru = {
+    tests.notebook =
+      runCommand "evcxr-jupyter-notebook-test"
+        {
+          nativeBuildInputs = with python3Packages; [
+            jupyter-client
+            nbclient
+            nbformat
+          ];
+        }
+        ''
+          export HOME=$TMPDIR
+
+          JUPYTER_PATH=${finalAttrs.finalPackage}/share/jupyter python3 ${./test.py}
+          touch $out
+        '';
+
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Evaluation context for Rust";
     homepage = "https://github.com/evcxr/evcxr";
-    license = lib.licenses.asl20;
+    changelog = "https://github.com/evcxr/evcxr/releases/tag/${finalAttrs.src.tag}";
+    license = with lib.licenses; [
+      asl20
+      mit
+    ];
     maintainers = with lib.maintainers; [
+      guelakais
       protoben
       ma27
     ];

@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "asyncmy";
-  version = "0.2.17";
+  version = "0.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "long2ice";
     repo = "asyncmy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-we9whcUf3Dtx7TSX8BP6cYLukBLp79QfhfYZDuGE7u0=";
+    hash = "sha256-Dlly3MjAkE/j/ssbuql7ytsoHR4FYfYSblFT4NQPvb4=";
   };
 
   build-system = [

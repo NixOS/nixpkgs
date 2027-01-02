@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  fetchpatch,
   buildPythonPackage,
   stdenv,
 
@@ -33,7 +34,6 @@ buildPythonPackage (finalAttrs: {
   pname = "tables";
   version = "3.11.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "PyTables";
@@ -42,6 +42,23 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-ImzfUc+B5odozROkwhnDUY2a9XDXn8Il2wKuLzOvKAg=";
     fetchSubmodules = true;
   };
+
+  patches = [
+    # included in next release
+    (fetchpatch {
+      name = "c-blosc2-3.x-compat.patch";
+      url = "https://github.com/PyTables/PyTables/commit/5270dc217aae8bfe30d27da1fd1ed635df00f1a9.patch";
+      includes = [ "hdf5-blosc2/src/blosc2_filter.c" ];
+      hash = "sha256-TgUWNuTHZucI2skqPZY/JMumT4m3fePWyGP7oLn2ukI=";
+    })
+    # included in next release
+    (fetchpatch {
+      name = "blosc2-filter-buffer-size.patch";
+      url = "https://github.com/PyTables/PyTables/commit/ff91a0d31b3906f3b9001dfb822c33eca7d575b0.patch";
+      includes = [ "hdf5-blosc2/src/blosc2_filter.c" ];
+      hash = "sha256-Ks5lBVo3rKMiU5yAfVG2e4yXfH7XJpk1dKJ1zDXykdg=";
+    })
+  ];
 
   build-system = [
     cython

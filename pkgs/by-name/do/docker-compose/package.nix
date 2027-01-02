@@ -7,17 +7,17 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "docker-compose";
-  version = "5.6.0";
+  version = "5.8.1";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "docker";
     repo = "compose";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yhaJA7dxNMLt0Bo7Hv6lo/FXpOoOcgs8hNLU+pM1C1w=";
+    hash = "sha256-hleIeo97e1dQpiaJtuiZWt67kr8iK3QlosalOhT/mHk=";
   };
 
-  vendorHash = "sha256-ErD+4a2U+Zl+egI1O3sjXetfKGCw9xbZ+w8MRyttK3o=";
+  vendorHash = "sha256-d4xqs/Yr+zX1seKrMcL7yRvpb98KeipCEctLhPteRkU=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

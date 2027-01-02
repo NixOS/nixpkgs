@@ -1,15 +1,17 @@
 {
   lib,
   buildGo127Module,
+  dux-qt-runtime,
   fetchFromGitHub,
   installShellFiles,
+  makeWrapper,
   nix-update-script,
   stdenv,
 }:
 
 buildGo127Module (finalAttrs: {
   pname = "dux-calendar";
-  version = "2.0.0";
+  version = "2.2.2";
 
   __structuredAttrs = true;
 
@@ -18,21 +20,21 @@ buildGo127Module (finalAttrs: {
     repo = "dux-calendar";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-a+9wcGGdyTfffUXO/bHfxll8uQfTQ97LeNZuz9kXFNk=";
+    hash = "sha256-F+buZlmR6ajqagLafM4MB8eBD9SvzifUzC+V47kAmyc=";
   };
 
   modRoot = "core";
 
-  vendorHash = "sha256-fsrxRMdOG+XfAHBnnhtOsP/8tRl7vyHhT9mPUiozqQ8=";
+  vendorHash = "sha256-wxK8zVF97MeVIcx7DeB4f/q7dkxiA7LrTeWaadUyGxM=";
 
   subPackages = [ "cmd/dcal" ];
 
-  # Embeds the quickshell UI into the binary, as upstream's Makefile does for
+  # Embeds the QML UI into the binary, as upstream's Makefile does for
   # releases. Untagged builds carry no UI and require an external shell dir.
   tags = [ "withshell" ];
 
   postPatch = ''
-    make -C core sync-shell
+    make -C core QTRUNTIME=0 sync-shell
   '';
 
   ldflags = [
@@ -41,9 +43,14 @@ buildGo127Module (finalAttrs: {
     "-X main.Version=${finalAttrs.version}"
   ];
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    makeWrapper
+  ];
 
   postInstall = ''
+    ${dux-qt-runtime.wrapDuxApp { program = "dcal"; }}
+
     install -Dm644 $src/assets/dev.duxlabs.calendar.desktop \
       $out/share/applications/dev.duxlabs.calendar.desktop
     install -Dm644 $src/assets/dev.duxlabs.calendar.svg \

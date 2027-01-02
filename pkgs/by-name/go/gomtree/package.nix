@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "gomtree";
-  version = "0.7.0";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "vbatts";
     repo = "go-mtree";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-MLZybHyYxRxxRy0/pd1n8apcfzrNVu2joP2S2P4KRHU=";
+    hash = "sha256-oYyxpPSeafhhiDgFaEx933cnh4NccZCiVJ8+NnA+EhE=";
   };
 
   vendorHash = null;

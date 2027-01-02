@@ -12,7 +12,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "3beans";
-  version = "0-unstable-2026-08-05";
+  version = "0-unstable-2026-12-27";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "Hydr8gon";
     repo = "3Beans";
-    rev = "c5ce9ee29635ba229ba40a534842cf6675533bb1";
-    hash = "sha256-d+vAfNAPOqV0/9RAca25TIRjHWUYH3gM99AgAPLmpo0=";
+    rev = "d4771f68c839d8875334498940379ab0a97ce32f";
+    hash = "sha256-pAzwImX09PF6mhPwQzkGJQD86Tt3LST8Zb4oFNYshVg=";
   };
 
   nativeBuildInputs = [

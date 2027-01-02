@@ -7,6 +7,7 @@
   wrapBintoolsWith,
   wrapCCWith,
   autoPatchelfHook,
+  clangVersion,
   llvmPackages,
   buildAndroidndk,
   androidndk,
@@ -77,7 +78,6 @@ let
       stdenv.targetPlatform.androidSdkVersion
     else
       (throw "`androidSdkVersion` is not set during the importing of nixpkgs");
-  suffixSalt = lib.replaceStrings [ "-" "." ] [ "_" "_" ] stdenv.targetPlatform.config;
 
   # targetInfo.triple is what Google thinks the toolchain should be, this is a little
   # different from what we use. We make it four parts to conform with the existing
@@ -88,8 +88,8 @@ let
 in
 
 if !config.allowAliases && (ndkBuildInfoFun null == null || ndkTargetInfoFun null == null) then
-  # Don't throw without aliases to not break CI.
-  null
+  # Cross compilation splices the NDK package sets from each build stage.
+  { }
 else
   lib.recurseIntoAttrs rec {
     # Misc tools
@@ -169,19 +169,17 @@ else
 
     clang = wrapCCWith {
       cc = binaries // {
+        # cc-wrapper selects flags based on the bundled Clang version.
+        version = clangVersion;
+
         # for packages expecting libcompiler-rt, etc. to come from here (stdenv.cc.cc.lib)
         lib = targetAndroidndkPkgs.libraries;
       };
       bintools = binutils;
       libc = targetAndroidndkPkgs.libraries;
       extraBuildCommands = ''
-        echo "-D__ANDROID_API__=${stdenv.targetPlatform.androidSdkVersion}" >> $out/nix-support/cc-cflags
-        # Android needs executables linked with -pie since version 5.0
-        # Use -fPIC for compilation, and link with -pie if no -shared flag used in ldflags
-        echo "-target ${targetInfo.triple} -fPIC" >> $out/nix-support/cc-cflags
+        echo "-target ${targetInfo.triple}${androidSdkVersion} -fPIC" >> $out/nix-support/cc-cflags
         echo "-z,noexecstack -z,relro -z,now -z,muldefs" >> $out/nix-support/cc-ldflags
-        echo 'expandResponseParams "$@"' >> $out/nix-support/add-flags.sh
-        echo 'if [[ ! (" ''${params[@]} " =~ " -shared ") && ! (" ''${params[@]} " =~ " -no-pie ") ]]; then NIX_LDFLAGS_${suffixSalt}+=" -pie"; fi' >> $out/nix-support/add-flags.sh
         echo "-Xclang -mnoexecstack" >> $out/nix-support/cc-cxxflags
         if [ ${targetInfo.triple} == arm-linux-androideabi ]; then
           # https://android.googlesource.com/platform/external/android-cmake/+/refs/heads/cmake-master-dev/android.toolchain.cmake

@@ -11,6 +11,9 @@
     version = "0.9.0";
     url = "github:briot/tree-sitter-ada/0a4c27dc1308a9d2742de22e5fcfc0c137b3d3f3";
     hash = "sha256-K5JJjDQwHuHZ6oQaLwJHYJxmFpR+4ENEeiZO2Q0gsk4=";
+    meta = {
+      license = lib.licenses.mit;
+    };
   };
 
   adl = {
@@ -202,6 +205,9 @@
     version = "0.24.2";
     url = "github:tree-sitter/tree-sitter-c";
     hash = "sha256-Juuf57GQI7OAP6O03KtSzyKJAoXtGKjyYJ+sTM1A4mU=";
+    meta = {
+      license = lib.licenses.mit;
+    };
   };
 
   c-sharp = {
@@ -318,9 +324,9 @@
   };
 
   cmake = {
-    version = "0.7.5";
+    version = "0.7.6";
     url = "github:uyha/tree-sitter-cmake";
-    hash = "sha256-3WAADzMe4Rfd35M1CZd7wc/hE9ydD+vTKaxtcMsjSWM=";
+    hash = "sha256-bhxVq5Kc5aK9pQjx+zGlnBlXyJqASUrljOJjvEP3u20=";
     meta = {
       license = lib.licenses.mit;
     };
@@ -416,9 +422,9 @@
   };
 
   cue = {
-    version = "0.1.0";
+    version = "0.2.0";
     url = "github:eonpatapon/tree-sitter-cue";
-    hash = "sha256-ujSBOwOnjsKuFhHtt4zvj90VcQsak8mEcWYJ0e5/mKc=";
+    hash = "sha256-pi4q9j5DLp3Fi+jW10UKK667waoIU60FEZKfgJWtumI=";
     meta = {
       license = lib.licenses.mit;
     };
@@ -588,11 +594,10 @@
     };
   };
 
-  dune = {
-    version = "0-unstable-2026-05-21";
-    url = "github:tmcgilchrist/tree-sitter-dune";
-    rev = "dd00f0d232e5f081b583966a414994338614b35b";
-    hash = "sha256-yJYuK1uPgN2DH8SIq67prQ1eEazPeBQNlPgGdkEjjHg=";
+  dune = rec {
+    version = "0.1.1";
+    url = "github:ocaml-dune/tree-sitter-dune?ref=${version}";
+    hash = "sha256-8mQLq+vu7ypfkXZ9Lx1FYlh5m/Z4f/7CyYnB4Ve/D+A=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
@@ -1243,9 +1248,9 @@
   };
 
   hcl = {
-    version = "1.2.0";
+    version = "2.0.0";
     url = "github:tree-sitter-grammars/tree-sitter-hcl";
-    hash = "sha256-Kq0KtkF6xtZcN2s8KzYGyguJH2iOTlA2WRytZ+KGTUE=";
+    hash = "sha256-MsV1A83ZlLYmTMTSu7gu3/K3qMuVBJHnagRvPLyu2PE=";
     meta = {
       license = lib.licenses.asl20;
     };
@@ -1362,9 +1367,9 @@
   };
 
   hurl = {
-    version = "1.7.0";
+    version = "1.8.0";
     url = "github:pfeiferj/tree-sitter-hurl";
-    hash = "sha256-sQjjx3DGfi0l8/XNOIoyFYAcDpaQOkD4Ics3g6vkgjM=";
+    hash = "sha256-3CUxaokNyayxxZ8u2LVXBmaiVuzCJL5UarE/cKlYVZw=";
     meta = {
       license = lib.licenses.asl20;
       maintainers = with lib.maintainers; [
@@ -1423,7 +1428,7 @@
 
   inko = {
     version = "0.9.0";
-    url = "github:inko-lang/tree-sitter-inko";
+    url = "codeberg:inko-lang/tree-sitter-inko";
     hash = "sha256-thSOSJLxRztyp3krxS2yGUTCof42JotCcFmK08/Lb4M=";
     meta = {
       license = lib.licenses.mpl20;
@@ -1844,9 +1849,9 @@
   };
 
   markdown = {
-    version = "0.5.3";
+    version = "0.5.4";
     url = "github:tree-sitter-grammars/tree-sitter-markdown";
-    hash = "sha256-WUVN7+lzDI+VC5PuJjhHiS4JpVr1x0Ic30i2tVrI6W8=";
+    hash = "sha256-8T5EiN8t6nMaKndAxff1hl2DIAhTQY/58oavD9ZrJ5c=";
     location = "tree-sitter-markdown";
     meta = {
       license = lib.licenses.mit;
@@ -1855,9 +1860,9 @@
 
   markdown-inline = {
     language = "markdown_inline";
-    version = "0.5.3";
+    version = "0.5.4";
     url = "github:tree-sitter-grammars/tree-sitter-markdown";
-    hash = "sha256-WUVN7+lzDI+VC5PuJjhHiS4JpVr1x0Ic30i2tVrI6W8=";
+    hash = "sha256-8T5EiN8t6nMaKndAxff1hl2DIAhTQY/58oavD9ZrJ5c=";
     location = "tree-sitter-markdown-inline";
     meta = {
       license = lib.licenses.mit;
@@ -1922,6 +1927,7 @@
     rev = "640ee15e4a7b0d09a4bc95dcc71336c28d97999b";
     hash = "sha256-rLIyJZEjMRo8am+ivKCwAESvv6jFtTPYJuuebN3T5Es=";
     meta = {
+      license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
         aciceri
       ];
@@ -1975,9 +1981,9 @@
   };
 
   nickel = {
-    version = "0.5.0";
+    version = "0.6.0";
     url = "github:nickel-lang/tree-sitter-nickel";
-    hash = "sha256-2la/9XxL2dN+rzTotgDXQFz9ktDXQ3Og9svX5Din2zo=";
+    hash = "sha256-dZRoGorgqohPI3QMd6q6zK3Yn8Q2MruxLUJlRSoV4SA=";
     meta = {
       license = lib.licenses.mit;
     };
@@ -2021,6 +2027,9 @@
     version = "0.1.0";
     url = "github:nvim-neorg/tree-sitter-norg-meta";
     hash = "sha256-8qSdwHlfnjFuQF4zNdLtU2/tzDRhDZbo9K54Xxgn5+8=";
+    meta = {
+      license = lib.licenses.mit;
+    };
   };
 
   nu = {
@@ -2090,9 +2099,9 @@
   };
 
   odoc = rec {
-    version = "0.2.0";
+    version = "0.2.1";
     url = "github:tmcgilchrist/tree-sitter-odoc?ref=${version}";
-    hash = "sha256-hLx5spgka2fW7L2yjdDvNxRcEwcZsGGQ9Xd5bFITg8A=";
+    hash = "sha256-wUCXPzr00HuQdT4YEHZaTewqQo5IrL0+fCq3/tjjlkw=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
@@ -2497,6 +2506,9 @@
     version = "0.23.1";
     url = "github:tree-sitter/tree-sitter-ql-dbscheme";
     hash = "sha256-lXHm+I3zzCUOR/HjnhQM3Ga+yZr2F2WN28SmpT9Q6nE=";
+    meta = {
+      license = lib.licenses.mit;
+    };
   };
 
   qmljs = rec {
@@ -2600,10 +2612,10 @@
   };
 
   rescript = {
-    version = "6.0.0-unstable-2026-09-25";
+    version = "6.0.0-unstable-2026-11-04";
     url = "github:rescript-lang/tree-sitter-rescript";
-    rev = "90643a6302057b969c51e1bf235b8ecf1da49232";
-    hash = "sha256-k510+GOLhputcgoo3l8JyoaI9IAtDw+aEKoPjMjRyWI=";
+    rev = "cc6a15ee6297d493089134cb661a54fc7a13e376";
+    hash = "sha256-4ncL7Wogzd542A0o6ll67R334pCn1rhAjM7fjKR9BGc=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
@@ -2923,9 +2935,9 @@
   };
 
   sshclientconfig = rec {
-    version = "2026.10.15";
+    version = "2026.10.29";
     url = "github:metio/tree-sitter-ssh-client-config?ref=${version}";
-    hash = "sha256-UZL/JxyxCLCez8A5PPcbA0wNzRENMR4sB1HIxDeO0FY=";
+    hash = "sha256-FfVUU9S6R54tAt4r8P5sC87Kjr5c6ybOshZhquKMYXs=";
     meta = {
       license = lib.licenses.cc0;
       maintainers = with lib.maintainers; [
@@ -3042,6 +3054,7 @@
     url = "github:xasc/tree-sitter-t32";
     hash = "sha256-tM0xN+boHCJzK16jRZKQYk/KkwEBut7KGZxj8KDHMMg=";
     meta = {
+      license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
         aciceri
       ];
@@ -3134,9 +3147,9 @@
   };
 
   tera = {
-    version = "0.1.0";
+    version = "0.1.3";
     url = "github:uncenter/tree-sitter-tera";
-    hash = "sha256-1Gb947YJnEFrCVKAuz06kwJdKD9PMab/alFJtyYjBso=";
+    hash = "sha256-uBSVxsn36GZAaHDS5z35cScdhOPMFHpCBPtdl20SiAw=";
     meta = {
       license = lib.licenses.mit;
     };
@@ -3225,9 +3238,9 @@
   };
 
   tql = {
-    version = "1.2.0";
+    version = "1.2.1";
     url = "github:tenzir/tree-sitter-tql";
-    hash = "sha256-lfrEKZSHFA4JYjDQ98bVTORPlgSV2veGcGwYbspaYaA=";
+    hash = "sha256-88P6PVKh011Nf1ht9L29cSPRCanlXwHP9r4JE+///Ck=";
     meta.license = lib.licenses.mit;
   };
 
@@ -3375,9 +3388,9 @@
   };
 
   vcl = rec {
-    version = "0.4.1";
+    version = "0.5.0";
     url = "github:ntsk/tree-sitter-vcl?ref=v${version}";
-    hash = "sha256-KnEB2iLjw8wIXAsDPVg+w+YEI/UzlgSftPUMpS6hQEQ=";
+    hash = "sha256-cJ44SX7vtjDVG02Itghp6CpMuTwR8a/JlkTLxrFnk4c=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
@@ -3409,10 +3422,10 @@
   };
 
   vhdl = {
-    version = "2.0.3-unstable-2026-09-14";
+    version = "2.0.3-unstable-2026-10-24";
     url = "github:jpt13653903/tree-sitter-vhdl";
-    rev = "9be8e45c3ae7e7a4373a943a5c81ff92ce3656f8";
-    hash = "sha256-TU1dnMty8+OD24993bb7PB2M0RuzvKElWk4IkTCwGeg=";
+    rev = "0d5d60b269c7f9861c2bada7cef58fe62e6e7879";
+    hash = "sha256-wBmJlUFjK1E2nDdz3S+lm3QzVIStRfV2/LIXPiqsGFY=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
@@ -3612,9 +3625,9 @@
   };
 
   yaml = {
-    version = "0.7.2";
+    version = "0.8.0";
     url = "github:tree-sitter-grammars/tree-sitter-yaml";
-    hash = "sha256-BX6TOfAZLW+0h2TNsgsLC9K2lfirraCWlBN2vCKiXQ4=";
+    hash = "sha256-4/ZuAhn4YOHCGWfT3q8WIv4pAFUzoJqi1sErCkIPa40=";
     meta = {
       license = lib.licenses.mit;
     };

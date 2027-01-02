@@ -1,5 +1,6 @@
 {
   lib,
+  alibabacloud-gateway-pop,
   alibabacloud-endpoint-util,
   alibabacloud-openapi-util,
   alibabacloud-tea-openapi,
@@ -11,20 +12,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "alibabacloud-rds20140815";
-  version = "16.1.0";
+  version = "16.4.4";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchPypi {
     pname = "alibabacloud_rds20140815";
     inherit (finalAttrs) version;
-    hash = "sha256-yjtYg7UWFTSNEDOQlkcIMVGFXrJQqh3dOQT/8ARzKN8=";
+    hash = "sha256-uoqLkiDeqIfT8i26KZ35pHGCDHCBM0kVmyTOfQj8Pjw=";
   };
 
   build-system = [ setuptools ];
 
   dependencies = [
+    alibabacloud-gateway-pop
     alibabacloud-endpoint-util
     alibabacloud-openapi-util
     alibabacloud-tea-openapi

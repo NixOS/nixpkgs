@@ -11,11 +11,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "plus42";
-  version = "1.4";
+  version = "1.5.7";
 
   src = fetchurl {
     url = "https://thomasokken.com/plus42/upstream/plus42-upstream-${finalAttrs.version}.tgz";
-    hash = "sha256-U45Gf8boqbJ+MMUbKaaosFBhETAxZR6bQCyvKuAri60=";
+    hash = "sha256-+FDBhMpE4qTedlR3Fs7kFjl/OXpvXKhty3R/2qiaho8=";
   };
 
   nativeBuildInputs = [

@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "chroma";
-  version = "2.27.0";
+  version = "3.1.1";
 
   src = fetchFromGitHub {
     owner = "alecthomas";
     repo = "chroma";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iIu0FFAavXbma/LiKEDltvrGMYYd4uxSfHpNTrmN6aI=";
+    hash = "sha256-63ZiAI8u2YTePXKZP5yj07H8w6yhbnGUYdzLUT/xV0o=";
   };
 
-  vendorHash = "sha256-B2TvCIBqgdTpQApmQkO2COIarqmgF9mhZ0HG5aFgVhY=";
+  vendorHash = "sha256-f6kkmr6Wr08yIFXCDr24rQdviZN0PmghoTImiigdSCI=";
 
   modRoot = "./cmd/chroma";
 

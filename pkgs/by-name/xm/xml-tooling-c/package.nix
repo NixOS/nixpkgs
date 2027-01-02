@@ -10,18 +10,18 @@
   log4shib,
   xercesc,
   xml-security-c,
-  unstableGitUpdater,
+  gitUpdater,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xml-tooling-c";
-  version = "3.3.0";
+  version = "3.3.1";
 
   src = fetchFromCodeberg {
     owner = "Shibboleth";
     repo = "cpp-xmltooling";
     tag = finalAttrs.version;
-    hash = "sha256-czmBu7ThDwq+x7FahgZDMHqid8jeUNnTuKMI/Fj4IIw=";
+    hash = "sha256-5aQTWY7OybcVVkQmiJ8dv3haJiEFf5MAmHksVvKmypg=";
   };
 
   buildInputs = [
@@ -42,11 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
     "--with-boost=${boost.dev}"
   ];
 
-  env.NIX_CFLAGS_COMPILE = lib.optionalString (!stdenv.hostPlatform.isDarwin) "-std=c++14";
+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { CXXFLAGS = "-std=c++14"; };
 
   enableParallelBuilding = true;
 
-  passthru.updateScript = unstableGitUpdater { };
+  passthru.updateScript = gitUpdater { };
 
   meta = {
     description = "Low-level library that provides a high level interface to XML processing for OpenSAML 2";

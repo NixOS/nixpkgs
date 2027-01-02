@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "miniflux";
-  version = "2.3.4";
+  version = "2.3.7";
 
   src = fetchFromGitHub {
     owner = "miniflux";
     repo = "v2";
     tag = finalAttrs.version;
-    hash = "sha256-IUgl9SlzFus6mdmkzRk8I/teZlv1pZAOENCMLeAZdKY=";
+    hash = "sha256-7ef7AH203X4I8xB0pT20PXU0uxKYvc9BNshK8zwZDxQ=";
   };
 
-  vendorHash = "sha256-u/BWeI0kby5yIPKJnYP/E1xC/ILhd50Pr+jriOFq2qU=";
+  vendorHash = "sha256-iTgz/5qrfiXUuJ45iRAEnD/Cnii5D+1uGT4fJqham4w=";
 
   nativeBuildInputs = [ installShellFiles ];
 

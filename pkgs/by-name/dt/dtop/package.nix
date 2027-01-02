@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "dtop";
-  version = "0.10.4";
+  version = "0.11.5";
 
   src = fetchFromGitHub {
     owner = "amir20";
     repo = "dtop";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+z1dq2NguCm4DZuLMWWaHDxVibVBzYUxMjNSbaLn+wc=";
+    hash = "sha256-PHnM/Bugd1C0IUkWSrUpxVf2qnCi3JfzIFI0S7ZYVUk=";
   };
 
-  cargoHash = "sha256-/4Udl6NHyL9ces24bA/2qpGzdAKUuy1GKKIO5ePDyqs=";
+  cargoHash = "sha256-VKmNgUIXby0nggGz341m0k8Oq9G3Y+HPXu6yXVDMnbI=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "--version";

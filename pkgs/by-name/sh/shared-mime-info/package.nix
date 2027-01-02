@@ -67,12 +67,14 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dbuild-spec=false"
   ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Database of common MIME types";
     homepage = "http://freedesktop.org/wiki/Software/shared-mime-info";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix;
-    maintainers = [ lib.maintainers.mimame ];
+    maintainers = [ ];
     teams = [ lib.teams.freedesktop ];
     mainProgram = "update-mime-database";
   };

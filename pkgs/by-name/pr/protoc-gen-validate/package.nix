@@ -19,6 +19,8 @@ buildGoModule (finalAttrs: {
 
   excludedPackages = [ "tests" ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Protobuf plugin for generating polyglot message validators";
     homepage = "https://github.com/envoyproxy/protoc-gen-validate";

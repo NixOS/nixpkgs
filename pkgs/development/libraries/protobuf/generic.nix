@@ -69,6 +69,16 @@ stdenv.mkDerivation (finalAttrs: {
         hash = "sha256-SmwaUjOjjZulg/wgNmR/F5b8rhYA2wkKAjHIOxjcQdQ=";
       })
     ]
+    ++ lib.optionals ((lib.versionAtLeast version "25") && (lib.versionOlder version "33")) [
+      # remove a test using the HasBits<> empty initializer list ctor, which
+      # dereferences a null pointer (UB); rejected in constant evaluation by
+      # clang 22+ (CWG 2823), fixed upstream in 33.0
+      # https://github.com/protocolbuffers/protobuf/commit/5acc4899205ca70eea650c9b40f0bbbeaa901596
+      (fetchpatch {
+        url = "https://github.com/protocolbuffers/protobuf/commit/5acc4899205ca70eea650c9b40f0bbbeaa901596.patch";
+        hash = "sha256-K7EjEVaVFIR7TQjaFoeNmdo6qn8RB4GF8aupdxrunp0=";
+      })
+    ]
     ++ lib.optionals (lib.versions.major version == "29") [
       # fix temporary directory handling to avoid test failures on darwin
       # https://github.com/NixOS/nixpkgs/issues/464439

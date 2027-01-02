@@ -10,13 +10,13 @@
 
 buildOctavePackage rec {
   pname = "datatypes";
-  version = "1.6.0";
+  version = "1.6.3";
 
   src = fetchFromGitHub {
     owner = "pr0m1th3as";
     repo = "datatypes";
     tag = "release-${version}";
-    hash = "sha256-TqGn8fOS/n3/MyusX6N7zU3R9GkPocf3IJs7yzCjFok=";
+    hash = "sha256-Qp7byJKnJBJ7ThoYsEDREJgDgLe+iZ53ilk7mB9gxAs=";
   };
 
   nativeOctavePkgTestInputs = [

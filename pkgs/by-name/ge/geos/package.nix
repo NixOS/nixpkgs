@@ -21,17 +21,27 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [ cmake ];
 
-  # https://github.com/libgeos/geos/issues/930
-  cmakeFlags = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-    "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;unit-geom-Envelope"
-  ];
+  strictDeps = true;
 
   doCheck = true;
+
+  checkFlags =
+    # Floating point exceptions (FE_INVALID) on MacOS
+    # https://github.com/libgeos/geos/issues/1492
+    if stdenv.hostPlatform.isDarwin then
+      [
+        "ARGS=-E unit-geom-Envelope"
+      ]
+    else
+      # avoid rebuild on non-Darwin platforms
+      null;
 
   passthru.tests = {
     pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
     geos = callPackage ./tests.nix { geos = finalAttrs.finalPackage; };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "C/C++ library for computational geometry with a focus on algorithms used in geographic information systems (GIS) software";

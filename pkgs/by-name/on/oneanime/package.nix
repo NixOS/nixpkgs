@@ -50,6 +50,8 @@ let
       runHook postInstall
     '';
 
+    __structuredAttrs = true;
+
     meta = {
       homepage = "https://github.com/Predidit/open_chinese_convert_bridge";
       license = lib.licenses.gpl3Plus;

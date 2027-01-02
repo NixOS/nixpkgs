@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "vba-next";
-  version = "0-unstable-2026-08-31";
+  version = "0-unstable-2026-12-26";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "vba-next";
-    rev = "788192f215ad0a1413f1625b40ebba3423fa0ade";
-    hash = "sha256-pxVno0flMRpdZiNeqOYZjjA7hzy6nmlwW0IbuLY6bFQ=";
+    rev = "0f27650e0fbd89384053528a53a20bb39691c75d";
+    hash = "sha256-lBsN7fYpFnzLyTKjYqdTMVMnETlddSzcWj2JPs0Of24=";
   };
 
   meta = {

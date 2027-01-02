@@ -20,18 +20,18 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "eyedropper";
-  version = "2.2.1";
+  version = "2.2.2";
 
   src = fetchFromGitHub {
     owner = "FineFindus";
     repo = "eyedropper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-008VFC2jjLWW6t6e7C8ZEoD+hFFqJVSmlgovO2RHGjw=";
+    hash = "sha256-iDQGR0AJfCsDVHPV6/3bxTP8p9fxvpentxA8eO81xmo=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname src version;
-    hash = "sha256-P5Ligi6yfSHPHjO5Gsxsf7ZbXh3GOK/q8k4GqNnsQck=";
+    hash = "sha256-fWw7RW9lnekvtkoX5zOcneOLqQRDLBkzS1Q0+1bf7NQ=";
   };
 
   nativeBuildInputs = [

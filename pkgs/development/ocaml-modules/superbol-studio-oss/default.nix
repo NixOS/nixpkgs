@@ -37,11 +37,12 @@
   bison,
   buildPackages,
   versionCheckHook,
+  runCommand,
 }:
 
 buildDunePackage (finalAttrs: {
   pname = "superbol-studio-oss";
-  version = "1.0.0";
+  version = "1.1.0";
 
   minimalOCamlVersion = "5.3";
   __structuredAttrs = true;
@@ -50,13 +51,17 @@ buildDunePackage (finalAttrs: {
     owner = "OCamlPro";
     repo = "superbol-studio-oss";
     tag = finalAttrs.version;
-    hash = "sha256-/MO229R61r+Wix0rmSw/VEWmTOeq48/RvqaS3Xa1kmI=";
+    hash = "sha256-JlQ7Xmle6kkmw/hfGt8ZIz31TTXRik5BkQdjX9Rg4aQ=";
     fetchSubmodules = true;
   };
 
   patches = [
     ./update-dependencies.patch
   ];
+
+  postPatch = ''
+    rm -rf vendor/*
+  '';
 
   nativeBuildInputs = [
     menhir
@@ -123,6 +128,7 @@ buildDunePackage (finalAttrs: {
     "cobol_data"
     "cobol_ptree"
     "cobol_unit"
+    "cobol_ir"
     "pretty"
     "ppx_cobcflags"
     "ebcdic_lib"
@@ -131,6 +137,9 @@ buildDunePackage (finalAttrs: {
   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
     # Requires a pre-release version of gnucobol that macos cannot build
     "ezlibcob"
+    "cobol_interp"
+    "tramabol_lib"
+    "tramabol"
   ];
 
   preBuild = ''
@@ -149,37 +158,51 @@ buildDunePackage (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgram = "${placeholder "out"}/bin/superbol-free";
 
-  passthru.gnucobol = gnucobol.overrideAttrs (old: {
-    version = "3.2-unstable-2025-12-04";
-    src = fetchFromGitHub {
-      owner = "OCamlPro";
-      repo = "gnucobol";
-      rev = "4b8c07b3dfd125f4379599cf45756c076f7699c7";
-      hash = "sha256-QNWiDHILDCGh+rFbacSXi8cwPAwaHoG8nNb3KBlvCPc=";
-    };
+  passthru = {
+    tests.hello-world =
+      runCommand "tramabol-hello-world"
+        {
+          nativeBuildInputs = [
+            finalAttrs.finalPackage
+          ];
+          meta.broken = stdenv.hostPlatform.isDarwin;
+        }
+        ''
+          cp ${./hello.cbl} ./hello.cbl
+          tramabol hello.cbl | tee $out
+        '';
+    gnucobol = gnucobol.overrideAttrs (old: {
+      version = "3.2-unstable-2025-12-04";
+      src = fetchFromGitHub {
+        owner = "OCamlPro";
+        repo = "gnucobol";
+        rev = "4b8c07b3dfd125f4379599cf45756c076f7699c7";
+        hash = "sha256-QNWiDHILDCGh+rFbacSXi8cwPAwaHoG8nNb3KBlvCPc=";
+      };
 
-    nativeBuildInputs = old.nativeBuildInputs ++ [
-      bison
-      buildPackages.flex
-    ];
+      nativeBuildInputs = old.nativeBuildInputs ++ [
+        bison
+        buildPackages.flex
+      ];
 
-    postPatch = ''
-      # upstream reports the following tests as known failures
-      sed -i '/AT_SETUP(\[runtime check: write to internal storage (1)\])/a \
-               AT_SKIP_IF(\[true\])' tests/testsuite.src/run_misc.at
-      sed -i '/AT_SETUP(\[OPEN OUTPUT COMMIT \/ ROLLBACK\])/a \
-               AT_SKIP_IF(\[true\])' tests/testsuite.src/run_file.at
-    '';
-    installFlags = [ "localedir=$out/share/locale" ];
+      postPatch = ''
+        # upstream reports the following tests as known failures
+        sed -i '/AT_SETUP(\[runtime check: write to internal storage (1)\])/a \
+                 AT_SKIP_IF(\[true\])' tests/testsuite.src/run_misc.at
+        sed -i '/AT_SETUP(\[OPEN OUTPUT COMMIT \/ ROLLBACK\])/a \
+                 AT_SKIP_IF(\[true\])' tests/testsuite.src/run_file.at
+      '';
+      installFlags = [ "localedir=$out/share/locale" ];
 
-    dontVersionCheck = true;
+      dontVersionCheck = true;
 
-    # Requires a full autoreconf run, but this doesn't work on macos
-    # Somehow causes segmentation faults when running the tests
-    meta = old.meta // {
-      broken = stdenv.hostPlatform.isDarwin;
-    };
-  });
+      # Requires a full autoreconf run, but this doesn't work on macos
+      # Somehow causes segmentation faults when running the tests
+      meta = old.meta // {
+        broken = stdenv.hostPlatform.isDarwin;
+      };
+    });
+  };
 
   meta = {
     description = "Open-Source part of SuperBOL Studio, including the Visual Studio Code extension and its LSP server";

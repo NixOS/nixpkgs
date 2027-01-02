@@ -12,13 +12,13 @@
 }:
 
 let
-  version = "2.98.2";
+  version = "2.104.13";
 
   src = fetchFromGitHub {
     owner = "ttlequals0";
     repo = "MinusPod";
     tag = "v${version}";
-    hash = "sha256-VhKEUoFTgaH9LrQbU9gmzhCajbz7gSr0OPIZr8eYEmg=";
+    hash = "sha256-Tuwua2ceyTGPIy4WQUI+Gtvmj3CAFh0hHPxq7fwN9+k=";
   };
 
   frontend = callPackage ./frontend.nix {
@@ -70,8 +70,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   inherit version src;
   format = "other";
 
-  __structuredAttrs = true;
-
   dontConfigure = true;
   dontBuild = true;
 
@@ -113,10 +111,14 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   # Upstream tests require network access and LLM API keys.
   doCheck = false;
 
+  dontCheckPythonMetadata = true;
+
   passthru = {
     inherit frontend;
     tests.basic = nixosTests.minuspod;
-    updateScript = nix-update-script { };
+    updateScript = nix-update-script {
+      extraArgs = [ "--subpackage=frontend" ];
+    };
   };
 
   meta = {

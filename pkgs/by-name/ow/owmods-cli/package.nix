@@ -11,9 +11,8 @@
   makeWrapper,
   mono,
   wrapWithMono ? true,
-  openssl,
+  aws-lc,
 }:
-
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "owmods-cli";
   version = "0.16.0";
@@ -21,7 +20,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ow-mods";
     repo = "ow-mod-man";
-    rev = "cli_v${finalAttrs.version}";
+    tag = "cli_v${finalAttrs.version}";
     hash = "sha256-pl9osDYgCRZGMIp6crIDV1FhzaKO9zFCIGdgZ/O3Ue0=";
   };
 
@@ -35,10 +34,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     zstd
+    aws-lc
     libsoup_3
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
-    openssl
   ];
 
   env = {
@@ -57,7 +54,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wrapProgram $out/bin/${finalAttrs.meta.mainProgram} --prefix PATH : '${mono}/bin'
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version-regex"
+      "^cli_v(.*)$"
+    ];
+  };
 
   meta = {
     description = "CLI version of the mod manager for Outer Wilds Mod Loader";

@@ -17,6 +17,8 @@
         services.pcscd = {
           enable = true;
         };
+        # A reader declared in /etc/reader.conf.d (services.pcscd.readerConfigs).
+        services.vsmartcard-vpcd.enable = true;
       };
   };
 
@@ -25,5 +27,8 @@
 
     with subtest("client can connect"):
         machine.succeed("pcsc_scan -r")
+
+    with subtest("readers from readerConfigs are loaded"):
+        machine.wait_until_succeeds("pcsc_scan -r | grep 'Virtual PCD'", timeout=30)
   '';
 }

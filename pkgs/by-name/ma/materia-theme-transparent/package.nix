@@ -7,7 +7,7 @@
 }:
 materia-theme.overrideAttrs (old: {
   pname = "materia-theme-transparent";
-  version = "20210322-unstable-2021-05-10";
+  version = "0-unstable-2021-05-10";
 
   src = fetchFromGitHub {
     owner = "ckissane";

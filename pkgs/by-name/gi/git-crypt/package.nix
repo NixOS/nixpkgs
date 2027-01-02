@@ -7,7 +7,7 @@
   lib,
   stdenv,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [
     "PREFIX=${placeholder "out"}"
     "ENABLE_MAN=yes"
-    "DOCBOOK_XSL=${docbook_xsl}/share/xml/docbook-xsl-nons/manpages/docbook.xsl"
+    "DOCBOOK_XSL=${docbook-xsl-nons}/share/xml/docbook-xsl-nons/manpages/docbook.xsl"
   ];
 
   # https://github.com/AGWA/git-crypt/issues/232

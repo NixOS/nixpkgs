@@ -7,16 +7,16 @@
   pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "rubicon-objc";
-  version = "0.5.3";
+  version = "0.6.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "beeware";
     repo = "rubicon-objc";
-    tag = "v${version}";
-    hash = "sha256-h2KMfV6vduhO0AsMNiZ+nFJubhrrt4rNXpdngelDMpU=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-73OOVBw/7DYIlCGvpCpjfm6KeDOsOTGMGPjqeXrR5bI=";
   };
 
   postPatch = ''
@@ -30,10 +30,15 @@ buildPythonPackage rec {
   ];
 
   preCheck = ''
-    make -C tests/objc
+    make darwin
   '';
 
   nativeCheckInputs = [ pytestCheckHook ];
+
+  disabledTests = [
+    # Fatal Python error: Aborted (NSApplication cannot run in the sandbox)
+    "test_cocoa_lifecycle"
+  ];
 
   pythonImportsCheck = [ "rubicon.objc" ];
 
@@ -42,9 +47,9 @@ buildPythonPackage rec {
   meta = {
     description = "Bridge interface between Python and Objective-C";
     homepage = "https://github.com/beeware/rubicon-objc/";
-    changelog = "https://github.com/beeware/rubicon-objc/releases/tag/${src.tag}";
+    changelog = "https://github.com/beeware/rubicon-objc/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ natsukium ];
     platforms = lib.platforms.darwin;
   };
-}
+})

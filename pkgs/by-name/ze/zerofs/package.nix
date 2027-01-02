@@ -3,6 +3,10 @@
   lib,
   cmake,
   fetchFromGitHub,
+  aws-lc,
+  rust-jemalloc-sys,
+  zstd,
+  pkg-config,
   nix-update-script,
   rustPlatform,
   versionCheckHook,
@@ -10,20 +14,29 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zerofs";
-  version = "2.3.5";
+  version = "2.3.7";
 
   src = fetchFromGitHub {
     owner = "Barre";
     repo = "ZeroFS";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uAXfq5LLnSv62IDX9H7j+XqAtOnyofzhkj2F3AY/lws=";
+    hash = "sha256-mkuDthJRZNkxzqDRuYF8AmDfkbqQ1HmKaVS829c85H8=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/zerofs";
 
-  cargoHash = "sha256-djeu78G0T44mULNieHlC4Dx/Zdrwcyf9DXG1Ia9dTao=";
+  cargoHash = "sha256-R5xZFAPjYSRlDA5xTN3+hhBYZ/5tb+9yNvnvC71oaLY=";
 
-  nativeBuildInputs = [ cmake ];
+  nativeBuildInputs = [
+    cmake
+    pkg-config
+  ];
+
+  buildInputs = [
+    aws-lc
+    rust-jemalloc-sys
+    zstd
+  ];
 
   env = {
     RUSTFLAGS = "--cfg tokio_unstable";

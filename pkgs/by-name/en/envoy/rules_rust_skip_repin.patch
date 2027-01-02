@@ -1,0 +1,33 @@
+diff --git a/crate_universe/private/generate_utils.bzl b/crate_universe/private/generate_utils.bzl
+--- a/crate_universe/private/generate_utils.bzl
++++ b/crate_universe/private/generate_utils.bzl
+@@ -399,6 +399,8 @@ def determine_repin(
+     if not lockfile_path:
+         return True
+ 
++    return False
++
+     # Run the binary to check if a repin is needed
+     result = cargo_bazel_fn(
+         args = [
+diff --git a/crate_universe/extensions.bzl b/crate_universe/extensions.bzl
+--- a/crate_universe/extensions.bzl
++++ b/crate_universe/extensions.bzl
+@@ -824,6 +824,8 @@ def _get_generator(module_ctx, host_triple):
+         tuple(path, dict) The path to a 'cargo-bazel' binary. The pairing (dict)
+             may be `None` if there is not need to update the attribute
+     """
++    return module_ctx.path("@cargo_bazel@")
++
+     use_environ = False
+     for var in GENERATOR_ENV_VARS:
+         if var in module_ctx.os.environ:
+@@ -873,6 +875,8 @@ def _get_host_cargo_rustc(module_ctx, host_triple, host_tools_repo):
+     Returns:
+         tuple[Path, Path]: A tuple of path to cargo, path to rustc.
+     """
++    return module_ctx.path("@cargo@"), module_ctx.path("@rustc@")
++
+     binary_ext = system_to_binary_ext(host_triple.system)
+     root = module_ctx.path(host_tools_repo)
+ 

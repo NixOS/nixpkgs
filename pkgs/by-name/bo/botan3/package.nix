@@ -60,7 +60,7 @@ let
       '';
 in
 stdenv.mkDerivation (finalAttrs: {
-  version = "3.13.0";
+  version = "3.14.1";
   pname = "botan";
 
   __structuredAttrs = true;
@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "randombit";
     repo = "botan";
     tag = finalAttrs.version;
-    hash = "sha256-q4NqsonQw9/lZM27je/CkdxhX9VD8/Iij22aREIMD1A=";
+    hash = "sha256-A9OBDsBB1DGQiNaMZXs76XlSo2wEV/XzxjwkaDsmYlM=";
   };
 
   nativeBuildInputs = [
@@ -178,6 +178,11 @@ stdenv.mkDerivation (finalAttrs: {
       cd "$out"/lib/pkgconfig
       ln -s botan-*.pc botan.pc || true
     '';
+
+  postFixup = ''
+    substituteInPlace $dev/lib/cmake/Botan-*/botan-config.cmake \
+      --replace-fail "\''${_Botan_LIB_PREFIX}/" "$out/lib/"
+  '';
 
   doCheck = true;
 

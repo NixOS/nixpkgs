@@ -6,20 +6,20 @@
   cacert,
   curl,
   openssl,
-  undmg,
+  _7zz,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "raycast";
-  version = "2.7.3.0";
+  version = "2.18.1.0";
 
   __structuredAttrs = true;
   strictDeps = true;
 
   src = fetchurl {
     name = "Raycast.dmg";
-    url = "https://x-r2.raycast-releases.com/Raycast_2.7.3.0_758e1a8dbb_arm64.dmg";
-    hash = "sha256-7b20Mc93W48NTOm/68d+YwXQLTPFJfBdEfrKFztihuw=";
+    url = "https://x-r2.raycast-releases.com/Raycast_2.18.1.0_cb8091f1e1_arm64.dmg";
+    hash = "sha256-jG2LjgPTtmufHK2b2ctKueFoRuw+F92xJVdiwrqTNp0=";
   };
 
   dontPatch = true;
@@ -27,7 +27,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   dontBuild = true;
   dontFixup = true;
 
-  nativeBuildInputs = [ undmg ];
+  # dmg is APFS formatted, which is unsupported by undmg.
+  nativeBuildInputs = [ _7zz ];
 
   sourceRoot = "Raycast.app";
 

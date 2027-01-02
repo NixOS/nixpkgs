@@ -4,7 +4,7 @@
   autoreconfHook,
   cyrus_sasl,
   docbook_xml_dtd_43,
-  docbook_xsl,
+  docbook-xsl-nons,
   fetchFromGitLab,
   libkrb5,
   libxslt,
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     autoreconfHook
-    docbook_xsl
+    docbook-xsl-nons
     libxslt # xsltproc
     pkg-config
     util-linux
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     substituteInPlace doc/Makefile.am \
       --replace-fail 'http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl' \
-                     '${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl'
+                     '${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl'
 
     function patch_docbook() {
       substituteInPlace $1 \

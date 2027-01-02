@@ -4,13 +4,14 @@
   fetchFromCodeberg,
   pkg-config,
   udev,
+  sqlite,
   versionCheckHook,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "leviculum";
-  version = "0.9.0";
+  version = "0.9.1";
   __structuredAttrs = true;
 
   src = fetchFromCodeberg {
@@ -18,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     repo = "leviculum";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = false;
-    hash = "sha256-mkYhTvareotglj03jRkcIaj0SN2IBFyioDxQN3Wuu+I=";
+    hash = "sha256-cQOEUgBEfWPc14Y1XKLR9JUBuTR2xyuOsvRhKrVf1Us=";
   };
 
-  cargoHash = "sha256-0LuzJK7I4+WofgSDJZM5ggo5z5TAk7kPJsEjkO7QIHg=";
+  cargoHash = "sha256-pNAT0dgXhZzAbz8wRXeJt1JARIlrbT/Buq4ZJVsx/Os=";
 
   nativeBuildInputs = [
     pkg-config
@@ -29,6 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [
     udev
+    sqlite
   ];
 
   # Most of the tests are failing, I couldn't figure out how to fix them, so I disable them for now.
@@ -45,6 +47,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://codeberg.org/Lew_Palm/leviculum";
     changelog = "https://codeberg.org/Lew_Palm/leviculum/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.agpl3Only;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
   };
 })

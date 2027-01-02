@@ -26,8 +26,7 @@ buildPythonPackage (finalAttrs: {
     owner = "Yelp";
     repo = "detect-secrets";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pNLAZUJhjZ3b01XaltJUJ9O7Blv6/pHQrRvURe7MJ5A=";
-    leaveDotGit = true;
+    hash = "sha256-VSq9x77OAVadPTqTAhxfx5+HKqXQ+ZTENHdoCuYSFdk=";
   };
 
   build-system = [ setuptools ];
@@ -52,6 +51,10 @@ buildPythonPackage (finalAttrs: {
     pkgs.gitMinimal
     writableTmpDirAsHomeHook
   ];
+
+  preInstallCheck = ''
+    git init
+  '';
 
   disabledTests = [
     # Tests are failing for various reasons. Needs to be adjusted with the next update

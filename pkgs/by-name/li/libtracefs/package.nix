@@ -7,8 +7,8 @@
   asciidoc,
   xmlto,
   docbook_xml_dtd_45,
-  docbook_xsl,
-  sourceHighlight,
+  docbook-xsl-nons,
+  source-highlight,
   meson,
   flex,
   bison,
@@ -43,8 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
     asciidoc
     xmlto
     docbook_xml_dtd_45
-    docbook_xsl
-    sourceHighlight
+    docbook-xsl-nons
+    source-highlight
     flex
     bison
   ];

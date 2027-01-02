@@ -55,6 +55,14 @@
         services.userborn.importLegacyState = false;
         users.users.intruder.enable = true;
       };
+
+      # userborn bind-mounts the password files read-only.
+      userborn-immutable.configuration = {
+        services.userborn.enable = lib.mkForce true;
+        users.mutableUsers = lib.mkForce false;
+        users.allowNoPasswordLogin = true;
+        users.users.intruder.enable = true;
+      };
     };
   };
 
@@ -95,10 +103,10 @@
           )
 
       with subtest("userborn: legacy state is imported"):
-          # The import only runs while userborn's state directory is absent.
-          machine.fail("test -e /var/lib/userborn")
+          # The import only runs while the previous config is absent.
+          machine.fail("test -e /etc/previous-userborn.json")
           switch("userborn")
-          machine.succeed("test -d /var/lib/userborn")
+          machine.succeed("test -e /etc/previous-userborn.json")
 
           # ghost must be a locked stub with its original uid.
           ghost_passwd = machine.succeed("getent passwd ghost").strip()
@@ -155,8 +163,41 @@
           ).strip()
           t.assertEqual(result, "ConditionResult=no")
 
+      with subtest("import is skipped if an older userborn module already ran"):
+          machine.succeed("mkdir /var/lib/userborn", "rm /etc/previous-userborn.json")
+          machine.succeed("systemctl restart userborn-import-legacy.service")
+          result = machine.succeed(
+              "systemctl show -p ConditionResult userborn-import-legacy.service"
+          ).strip()
+          t.assertEqual(result, "ConditionResult=no")
+          machine.succeed("rmdir /var/lib/userborn")
+
+      with subtest("import does not seed subid ranges that are in use"):
+          start = survivor_subuid.split(":")[1]
+          machine.succeed(
+              f"sed -i 's/^{{/{{\"removed\":{start},/' /var/lib/nixos/auto-subuid-map"
+          )
+          machine.succeed("rm /etc/previous-userborn.json")
+          machine.succeed("systemctl restart userborn-import-legacy.service userborn.service")
+          machine.fail("grep '^removed:' /etc/subuid /etc/subgid")
+          t.assertEqual(
+              machine.succeed("grep '^survivor:' /etc/subuid").strip(), survivor_subuid
+          )
+
       with subtest("legacy import service can be excluded"):
           switch("userborn-without-import")
           machine.fail("systemctl cat userborn-import-legacy.service")
+
+      with subtest("legacy import reruns over read-only password files"):
+          switch("userborn-immutable")
+          machine.succeed("findmnt --noheadings --options ro /etc/group")
+          machine.succeed(
+              "sed -i 's/^{/{\"phantom\":4242,/' /var/lib/nixos/gid-map",
+              "rm /etc/previous-userborn.json",
+          )
+          machine.succeed("systemctl restart userborn-import-legacy.service")
+          machine.wait_for_unit("userborn.service")
+          t.assertEqual(machine.succeed("getent group phantom").strip(), "phantom:x:4242:")
+          machine.succeed("findmnt --noheadings --options ro /etc/group")
     '';
 }

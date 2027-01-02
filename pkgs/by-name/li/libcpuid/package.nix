@@ -3,25 +3,32 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcpuid";
-  version = "0.8.1";
+  version = "0.8.2";
 
   src = fetchFromGitHub {
     owner = "anrieff";
     repo = "libcpuid";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-+/TTlGk1ePPTHrSTSZmPHT2h3gKs9ouCF4ElvLWHF/g=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-RURoeuiElYT+abMsSjV8Wpn923CvSJW5/BSoUBPEHGA=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
+
+  strictDeps = true;
 
   outputs = [
     "out"
     "dev"
   ];
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://libcpuid.sourceforge.net/";
@@ -32,5 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [
     ];
     platforms = lib.platforms.x86 ++ lib.platforms.arm ++ lib.platforms.aarch64;
+    pkgConfigModules = [ "libcpuid" ];
   };
 })

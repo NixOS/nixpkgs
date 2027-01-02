@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromCodeberg,
+  appstream,
   blueprint-compiler,
   desktop-file-utils,
   gettext,
@@ -15,27 +16,28 @@
   librsvg,
   meson,
   ninja,
+  nix-update-script,
   pkg-config,
   python3,
   webkitgtk_6_0,
   webp-pixbuf-loader,
   wrapGAppsHook4,
-  nix-update-script,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "komikku";
-  version = "51.1.0";
+  version = "51.7.0";
   pyproject = false;
 
   src = fetchFromCodeberg {
     owner = "valos";
     repo = "Komikku";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I5qu1P6X4A8w3EfdlTPlSqvon+uqNfUx4KICWXoMaQk=";
+    hash = "sha256-UwmMx0bFtvWR5b5QoVLlBFErbmCpKAah00H7cjKmS80=";
   };
 
   nativeBuildInputs = [
+    appstream
     blueprint-compiler
     desktop-file-utils
     gettext
@@ -60,6 +62,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   dependencies = with python3.pkgs; [
     beautifulsoup4
     brotli
+    colorlog
     colorthief
     curl-cffi
     dateparser

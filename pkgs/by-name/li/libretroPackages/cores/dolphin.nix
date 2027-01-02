@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   cmake,
   curl,
@@ -20,13 +21,13 @@
 }:
 mkLibretroCore {
   core = "dolphin";
-  version = "0-unstable-2026-10-23";
+  version = "0-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "dolphin";
-    rev = "eb68258ab5559a5c6dc8011bf9a746a0d1bab48e";
-    hash = "sha256-uJ3e3fybVVrMbNYYz1oOGMCM7+q48r2bqLWQDH9O9Fs=";
+    rev = "255dd775a7b32dd3f92fb6f82a82d2bcf93f8bc0";
+    hash = "sha256-wS3X13pXUuv9XKPa6CuF20FsbAEOJjkjdObMM2AOfaw=";
     fetchSubmodules = true;
   };
 
@@ -38,6 +39,8 @@ mkLibretroCore {
 
   extraBuildInputs = [
     glslang
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     libGL
     libGLU
     libevdev

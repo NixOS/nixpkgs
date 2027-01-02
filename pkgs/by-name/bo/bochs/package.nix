@@ -3,7 +3,7 @@
   SDL2,
   curl,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   fetchurl,
   gtk3,
   libGL,
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     libtool
     pkg-config
   ];

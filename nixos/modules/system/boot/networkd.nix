@@ -1171,6 +1171,7 @@ let
           "IPv4ProxyARP"
           "IPv4ProxyARPPrivateVLAN"
           "IPv6ProxyNDP"
+          "ProxyNeighbor"
           "IPv6ProxyNDPAddress"
           "IPv6SendRA"
           "DHCPPrefixDelegation"
@@ -4235,7 +4236,8 @@ let
 
         systemd.services.systemd-networkd =
           let
-            isReloadableUnitFileName = unitFileName: strings.hasSuffix ".network" unitFileName;
+            isReloadableUnitFileName =
+              unitFileName: strings.hasSuffix ".network" unitFileName || strings.hasSuffix ".netdev" unitFileName;
             reloadableUnitFiles = attrsets.filterAttrs (k: v: isReloadableUnitFileName k) unitFiles;
             nonReloadableUnitFiles = attrsets.filterAttrs (k: v: !isReloadableUnitFileName k) unitFiles;
             unitFileSources = unitFiles: map (x: x.source) (attrValues unitFiles);
@@ -4356,6 +4358,20 @@ in
   };
 
   config = mkMerge [
+    {
+      assertions = [
+        {
+          assertion = config.systemd.network.enable -> config.systemd.package.withNetworkd;
+          message = "systemd.network.enable requires systemd.package to be built with withNetworkd.";
+        }
+        {
+          assertion =
+            config.boot.initrd.enable && config.boot.initrd.systemd.network.enable
+            -> config.boot.initrd.systemd.package.withNetworkd;
+          message = "boot.initrd.systemd.network.enable requires config.boot.initrd.systemd.package to be built with withNetworkd.";
+        }
+      ];
+    }
     stage2Config
     (mkIf config.boot.initrd.enable {
       boot.initrd = stage1Config;

@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "sankey-chart";
-  version = "6.4.4";
+  version = "6.5.0";
 
   src = fetchFromGitHub {
     owner = "MindFreeze";
     repo = "ha-sankey-chart";
     rev = "v${version}";
-    hash = "sha256-1/3b/61teT8L8SGkFFiqSGmm0cq2fL9vMvOzPVMKz6E=";
+    hash = "sha256-lA7FRzfyaIcVDKDAWU1X3Hts4P8Zgoh0WjC53axAnak=";
   };
 
-  npmDepsHash = "sha256-xoG3bm6dNe4BGTxQYs9LyVzdYpzAtR5qKLcZ1v5NLLo=";
+  npmDepsHash = "sha256-z5R5WsdpcA1Bc9XSJHXGNIAjitN1X5nOg6Ak2JRHxdM=";
 
   installPhase = ''
     runHook preInstall

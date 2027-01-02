@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
       substituteInPlace "$SRC_NVTOP_DIR/nvtop.json" \
         --replace-fail "nvtop-${nvtop.rev}" "nvtop-src"
 
-      DEST_NVTOP_DIR=$SRC_DIR/build/subprojects/magpie/src/debug/build/native/nvtop-src
+      DEST_NVTOP_DIR=$SRC_DIR/build/subprojects/magpie/src/debug/build/magpie-platform-linux/native/nvtop-src
 
       mkdir -p "$DEST_NVTOP_DIR"
       cp -r --no-preserve=mode,ownership "${nvtop}"/* "$DEST_NVTOP_DIR"

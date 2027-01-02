@@ -13,7 +13,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hunspell";
-  version = "1.7.3";
+  version = "1.7.6";
 
   outputs = [
     "bin"
@@ -26,10 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "hunspell";
     repo = "hunspell";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-NoLlH+4Hb6w+HYl2fSBzroav1Pb3GojFSTJGBxlteBM=";
+    hash = "sha256-eDe1ID/PKN3UJOHj+27RJgbnGQnCZ5KKz5NaHVYrffw=";
   };
-
-  patches = [ ./0001-Make-hunspell-look-in-XDG_DATA_DIRS-for-dictionaries.patch ];
 
   postPatch = ''
     patchShebangs tests
@@ -103,6 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     mainProgram = "hunspell";
     platforms = lib.platforms.all;
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "hunspell_project" finalAttrs.version;
     pkgConfigModules = [ "hunspell" ];
   };
 })

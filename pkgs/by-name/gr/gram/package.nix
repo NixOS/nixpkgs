@@ -30,7 +30,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gram";
-  version = "3.4.1";
+  version = "3.8.2";
 
   outputs = [
     "out"
@@ -46,10 +46,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "GramEditor";
     repo = "gram";
     tag = finalAttrs.version;
-    hash = "sha256-+arejkex6DnnIVivt4ACuGUUNfePIXC0Y5WRGIBB9Hw=";
+    hash = "sha256-RqsH4oCJ3OORNL9aAPpzJWgXV+9wrK9mmKIDmnHUh0o=";
   };
 
-  cargoHash = "sha256-0sTtUSCtjvdJPkpzNgd4Rk0g7Fn3w8uttfuEtl53kbQ=";
+  cargoHash = "sha256-e4D/iJTksXGD0HBOAUO1pl9qcRjx3kviST05Mw1aPzQ=";
 
   __structuredAttrs = true;
 
@@ -196,6 +196,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [
       niklaskorz
+      backspace-phill
     ];
     mainProgram = "gram";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;

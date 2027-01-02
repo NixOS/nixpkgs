@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "django-simple-history";
-  version = "3.11.0";
+  version = "3.13.0";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "jazzband";
+    owner = "django-commons";
     repo = "django-simple-history";
     tag = version;
-    hash = "sha256-pTWorV++YSr/oIdcShrJTBUFfn5ekJ29rNn6ltDhN5Q=";
+    hash = "sha256-5hYpA2ZRJVCbl47QCZY9TMB6QAFC4k7m/Y81Z2VWsf4=";
   };
 
   build-system = [
@@ -39,8 +39,8 @@ buildPythonPackage rec {
 
   meta = {
     description = "Module to store Django model state on every create/update/delete";
-    homepage = "https://github.com/jazzband/django-simple-history/";
-    changelog = "https://github.com/jazzband/django-simple-history/releases/tag/${src.tag}";
+    homepage = "https://github.com/django-commons/django-simple-history/";
+    changelog = "https://github.com/django-commons/django-simple-history/releases/tag/${src.tag}";
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ derdennisop ];
   };

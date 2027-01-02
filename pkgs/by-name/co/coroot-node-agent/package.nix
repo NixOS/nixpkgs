@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "coroot-node-agent";
-  version = "1.36.1";
+  version = "1.38.6";
 
   src = fetchFromGitHub {
     owner = "coroot";
     repo = "coroot-node-agent";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-tFNzgelcA94tFNA7IAV66w8atIn7h0ABCsCOf6ISbfo=";
+    hash = "sha256-cWwc9S+24AiUZHNG7ud+b+tsGkzMUpkcRdVxyBS3XA8=";
   };
 
-  vendorHash = "sha256-qnmKY7pYkvVj0WOa3xm3Uxg7zZ3Y41USzf5Gdf+gHTM=";
+  vendorHash = "sha256-0/ZCE+EWiIElFl4wOlSuTVmhCMRwyvdEuVzbkQOoq8E=";
 
   buildInputs = [ systemdLibs ];
 

@@ -7,7 +7,7 @@
   IOSocketSSL,
   TermReadKey,
   go,
-  buildGoModule,
+  fetchGoModules,
   git,
 }:
 
@@ -24,13 +24,11 @@ let
     leaveDotGit = true;
   };
 
-  goDeps =
-    (buildGoModule {
-      pname = "Percona-Toolkit go-bindings";
-      inherit src version;
-
-      vendorHash = "sha256-LdUWZdoKVsYcL6DO0U18pHMmF4D+5PwMdlJf416H4hA=";
-    }).goModules;
+  goDeps = fetchGoModules {
+    pname = "Percona-Toolkit go-bindings";
+    inherit src version;
+    hash = "sha256-LdUWZdoKVsYcL6DO0U18pHMmF4D+5PwMdlJf416H4hA=";
+  };
 in
 buildPerlPackage {
   pname = "Percona-Toolkit";
@@ -51,8 +49,6 @@ buildPerlPackage {
     TermReadKey
   ];
 
-  strictDeps = true;
-
   postPatch = ''
     cp -r --reflink=auto ${goDeps} vendor
     chmod -R u+rw vendor
@@ -63,8 +59,6 @@ buildPerlPackage {
   preBuild = ''
     export HOME=$TMPDIR
   '';
-
-  __structuredAttrs = true;
 
   meta = {
     description = "Collection of advanced command-line tools to perform a variety of MySQL and system tasks";

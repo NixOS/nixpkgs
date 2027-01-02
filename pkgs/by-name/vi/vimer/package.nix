@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -14,6 +15,12 @@ stdenv.mkDerivation (finalAttrs: {
     rev = finalAttrs.version;
     sha256 = "01qhr3i7wasbaxvms39c81infpry2vk0nzh7r5m5b9p713p0phsi";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebang of bin/vimer
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     mkdir $out/bin/ -p

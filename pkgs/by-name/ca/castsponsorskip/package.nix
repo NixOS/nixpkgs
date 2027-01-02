@@ -6,7 +6,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "castsponsorskip";
-  version = "0.8.3";
+  version = "0.9.0";
 
   __structuredAttrs = true;
 
@@ -14,10 +14,10 @@ buildGoModule (finalAttrs: {
     owner = "gabe565";
     repo = "CastSponsorSkip";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qPn753aSKlMdSEEN1QYuS3hDYtjL4Pm07mEKY1kI5Ak=";
+    hash = "sha256-0HhRDqYc+9mNDlIWHWX+WgDvUFag0fUyXgPoNJaNztE=";
   };
 
-  vendorHash = "sha256-ph6rwr4FxuNpFF5DedsrMEnm28xR11bC7EcaNQJcyug=";
+  vendorHash = "sha256-ujrs1DNrM5pdgSy+J9kGZhYF4PWgQE/B+rLmLE3PEDQ=";
 
   checkFlags =
     let

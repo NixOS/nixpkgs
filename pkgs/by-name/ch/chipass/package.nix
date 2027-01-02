@@ -35,13 +35,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "chipass";
-  version = "2026.09.0";
+  version = "2026.11.2";
 
   src = fetchFromCodeberg {
     owner = "ChiPass";
     repo = "ChiPass";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6nA7NziEgiQolhx5cGdyZZTJ5JcKWz9WQOiJ3JiZ6UQ=";
+    hash = "sha256-eyUoYz/DCCNoCkOAzitgcJMndb/06/jsl0Gu0SOlrnQ=";
   };
 
   strictDeps = true;
@@ -54,13 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
       "-D__BIG_ENDIAN__=${if stdenv.hostPlatform.isBigEndian then "1" else "0"}"
     ];
   };
-
-  # Fixes removal of 'QTEST_DISABLE_KEYPAD_NAVIGATION' in Qt 6.12.
-  # Fixed upstream in https://codeberg.org/ChiPass/ChiPass/pulls/247
-  # Remove on next version bump.
-  patches = [
-    ./0001-fix_qt6_keypad_removal.patch
-  ];
 
   # Upstream develops against a build of PCSC from Xcode.
   # The types are incompatible with nixpkgs pcsclite.

@@ -11,18 +11,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "diskwatch";
-  version = "0.7.0";
+  version = "0.7.3";
 
   src = fetchFromGitHub {
     owner = "matthart1983";
     repo = "diskwatch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-crwyOaCeL54OCkMFUU+gyaDdNnuJg+ctaurlVSDxFLk=";
+    hash = "sha256-X5/LMMHxlgATpzNwpn8Ss37RnMyqvbnDwQFQIWBzRTg=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-5GyClcoHnMJB6Vn6gEOsZ90MrVchkm39pUdvDm/9cds=";
+  cargoHash = "sha256-ini9bO7co5kt1Dd62iVk08VB0gG/t1AWwddugsyIKyA=";
 
   nativeCheckInputs = [ versionCheckHook ];
 

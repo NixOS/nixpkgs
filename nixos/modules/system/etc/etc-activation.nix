@@ -14,7 +14,6 @@
       system.activationScripts.etc = lib.stringAfter [
         "users"
         "groups"
-        "specialfs"
       ] config.system.build.etcActivationCommands;
     }
 
@@ -136,7 +135,10 @@
               unitConfig = {
                 DefaultDependencies = false;
                 RequiresMountsFor = [
-                  "/sysroot"
+                  # /.rw-etc may be configured as a separate mount.
+                  # Without the following line, you end up with a race condition between
+                  # binding to the mountpoint or to the directory in /sysroot.
+                  "/sysroot/.rw-etc"
                   # Needed so we can clear stale opaque markers from the
                   # upperdir based on the contents of the new metadata layer
                   # before the overlay is mounted.
@@ -182,10 +184,7 @@
       # on top, and ConditionFirstBoot will be false (the file will never
       # change, so this makes sense). See machine-id(5) "First Boot
       # Semantics". It also serves as a target to bind mount an actually
-      # persistent machine-id onto. A symlink doesn't work here since
-      # systemd-machine-id-commit checks /etc/machine-id itself for being a
-      # mountpoint without following symlinks, so it would never commit
-      # through a symlink.
+      # persistent machine-id onto.
       environment.etc.machine-id = lib.mkDefault {
         text = "";
         mode = "0444";

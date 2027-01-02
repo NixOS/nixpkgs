@@ -8,16 +8,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "gtree";
-  version = "1.14.9";
+  version = "1.14.10";
 
   src = fetchFromGitHub {
     owner = "ddddddO";
     repo = "gtree";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MD9FYigqmYwprrj5dezB3vOrV1uGOrWHI7TuptP4tjo=";
+    hash = "sha256-QYAXF8zPMEA6iVQBIUl6gEnJZ37eckdsOfOK1xj/rYs=";
   };
 
-  vendorHash = "sha256-Vd5VKKl79Qu5R7jOYS1CTtQuAis9vWUbpBWnEI7sgpk=";
+  vendorHash = "sha256-xk/V+bRGRQkFZ491OkQhrC9XMB5e9P6g4sRKPDTL00A=";
 
   subPackages = [
     "cmd/gtree"

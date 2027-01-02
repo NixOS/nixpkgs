@@ -58,11 +58,12 @@ if [[ ! -e $mountPoint/etc/NIXOS ]]; then
     exit 126
 fi
 
-mkdir -p "$mountPoint/dev" "$mountPoint/sys" "$mountPoint/proc"
-chmod 0755 "$mountPoint/dev" "$mountPoint/sys" "$mountPoint/proc"
+mkdir -p "$mountPoint/dev" "$mountPoint/sys" "$mountPoint/proc" "$mountPoint/run"
+chmod 0755 "$mountPoint/dev" "$mountPoint/sys" "$mountPoint/proc" "$mountPoint/run"
 mount --rbind /dev "$mountPoint/dev"
 mount --rbind /sys "$mountPoint/sys"
 mount --rbind /proc "$mountPoint/proc"
+mount -t tmpfs -o nosuid,nodev,mode=755 tmpfs "$mountPoint/run"
 
 # modified from https://github.com/archlinux/arch-install-scripts/blob/bb04ab435a5a89cd5e5ee821783477bc80db797f/arch-chroot.in#L26-L52
 chroot_add_resolv_conf() {
@@ -108,6 +109,8 @@ chroot_add_resolv_conf "$mountPoint" || echo "$0: failed to set up resolv.conf" 
     chroot "$mountPoint" "$system/sw/bin/systemd-tmpfiles" --create --remove -E 2> /dev/null || true
 )
 
-unset TMPDIR
+# HOSTNAME is unset to not accidentally build a nixos configuration named like the ISO.
+# NIX_REMOTE is unset to not use the ISOs nix daemon by accident.
+unset HOSTNAME NIX_REMOTE TMPDIR
 
 exec chroot "$mountPoint" "${command[@]}"

@@ -1,50 +1,71 @@
 {
   lib,
-  telegram-desktop,
-  fetchFromGitHub,
-  fetchpatch2,
+  stdenv,
+  pname ? "materialgram",
+  unwrapped ? kdePackages.callPackage ./unwrapped.nix { inherit stdenv; },
+  kdePackages,
+  wrapGAppsHook3,
+  geoclue2,
+  glib-networking,
+  webkitgtk_4_1,
   withWebkit ? true,
 }:
+stdenv.mkDerivation (finalAttrs: {
+  inherit pname;
+  inherit (finalAttrs.unwrapped) version meta passthru;
 
-telegram-desktop.override {
-  pname = "materialgram";
-  inherit withWebkit;
-  unwrapped = telegram-desktop.unwrapped.overrideAttrs (
-    finalAttrs: previousAttrs: {
-      pname = "materialgram-unwrapped";
-      version = "7.3.1.1";
+  inherit unwrapped;
 
-      src = fetchFromGitHub {
-        owner = "kukuruzka165";
-        repo = "materialgram";
-        hash = "sha256-7ov8GtHTS8nUADwah8KEg9j88ksZ8Eb6SlZc3z83UaM=";
-        tag = "v${finalAttrs.version}";
-        fetchSubmodules = true;
-      };
+  nativeBuildInputs = [
+    kdePackages.wrapQtAppsHook
+  ]
+  ++ lib.optionals withWebkit [
+    wrapGAppsHook3
+  ];
 
-      patches = [
-        # Fixed nixpkgs swift build missing runtime library paths
-        (fetchpatch2 {
-          url = "https://github.com/telegramdesktop/tdesktop/commit/e8a7ff26b34bc180c36a1a02b34a6c1d5878c3f5.patch?full_index=1";
-          hash = "sha256-3XPbKeSGqsRZcCNzxRt0weMPtycOQdiZ8yRhIU8lgA0=";
-        })
-      ];
+  buildInputs = [
+    kdePackages.qtbase
+    kdePackages.qtimageformats
+    kdePackages.qtsvg
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    kdePackages.kimageformats
+    kdePackages.qtwayland
+  ]
+  ++ lib.optionals withWebkit [
+    glib-networking
+  ];
 
-      meta = previousAttrs.meta // {
-        description = "Telegram Desktop fork with material icons and some improvements";
-        longDescription = ''
-          Telegram Desktop fork with Material Design and other improvements,
-          which is based on the Telegram API and the MTProto secure protocol.
-        '';
-        homepage = "https://kukuruzka165.github.io/materialgram/";
-        changelog = "https://github.com/kukuruzka165/materialgram/releases/tag/v${finalAttrs.version}";
-        maintainers = with lib.maintainers; [
-          oluceps
-          aleksana
-          stellessia
-        ];
-        mainProgram = "materialgram";
-      };
-    }
-  );
-}
+  qtWrapperArgs = lib.optionals (stdenv.hostPlatform.isLinux && withWebkit) [
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    (lib.makeLibraryPath [
+      geoclue2
+      webkitgtk_4_1
+    ])
+  ];
+
+  dontUnpack = true;
+  dontWrapGApps = true;
+  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
+
+  installPhase = ''
+    runHook preInstall
+    cp -r "$unwrapped" "$out"
+    runHook postInstall
+  '';
+
+  preFixup = lib.optionalString (stdenv.hostPlatform.isLinux && withWebkit) ''
+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+  '';
+
+  postFixup =
+    lib.optionalString stdenv.hostPlatform.isDarwin ''
+      wrapQtApp "$out/Applications/${finalAttrs.meta.mainProgram}.app/Contents/MacOS/${finalAttrs.meta.mainProgram}"
+    ''
+    + lib.optionalString stdenv.hostPlatform.isLinux ''
+      substituteInPlace $out/share/dbus-1/services/* \
+        --replace-fail "$unwrapped" "$out"
+    '';
+})

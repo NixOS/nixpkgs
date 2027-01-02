@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  fetchpatch,
   buildPythonPackage,
   setuptools,
   deprecated,
@@ -13,17 +14,20 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "oelint-parser";
-  version = "8.13.2";
+  version = "8.15.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "priv-kweihmann";
     repo = "oelint-parser";
     tag = finalAttrs.version;
-    hash = "sha256-+r6ksbIdLxflCFCmiCTQEuUY5J9TeRFaLVjPQ3O35gE=";
+    hash = "sha256-5dh1mFkT3SY9O2z7d+UsG6HOFu4UuMB50SY+1PpyNYg=";
   };
 
-  pythonRelaxDeps = [ "regex" ];
+  pythonRelaxDeps = [
+    "deprecated"
+    "regex"
+  ];
 
   build-system = [ setuptools ];
 
@@ -34,7 +38,15 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     pytest-cov-stub
-    pytest-forked
+    (pytest-forked.overridePythonAttrs (old: {
+      patches = old.patches or [ ] ++ [
+        # https://github.com/pytest-dev/pytest-forked/pull/112
+        (fetchpatch {
+          url = "https://github.com/pytest-dev/pytest-forked/commit/011c39af6f9adc26ef2881d97b2df7bc77f3ab7d.patch";
+          hash = "sha256-gqGctTRRjLfivVpU4jJ4TessvHAXb6Mw58TeFLe+y24=";
+        })
+      ];
+    }))
     pytest-random-order
     pytestCheckHook
   ];

@@ -41,13 +41,13 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "peergos";
-  version = "1.41.0";
+  version = "1.50.0";
 
   src = fetchFromGitHub {
     owner = "Peergos";
     repo = "web-ui";
     rev = "v${version}";
-    hash = "sha256-Gh3M7zhEBve61nAgAQ+3pVIGG5tkJGC1V6lDP7suV+o=";
+    hash = "sha256-DCigW7dQS/4Ok8HCF6K/RmMR8h2YVqXqjOo2g88teYM=";
     fetchSubmodules = true;
   };
 
@@ -83,7 +83,13 @@ stdenv.mkDerivation rec {
     runHook postInstall
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script {
+    # Upstream tags pre-releases as well; only follow final releases
+    extraArgs = [
+      "--use-github-releases"
+      "--version-regex=^v([0-9]+\\.[0-9]+\\.[0-9]+)$"
+    ];
+  };
 
   meta = {
     changelog = "https://github.com/Peergos/web-ui/releases/tag/v${version}";
@@ -98,6 +104,7 @@ stdenv.mkDerivation rec {
     maintainers = with lib.maintainers; [
       raspher
       christoph-heiss
+      jdannenberg
     ];
     platforms = lib.platforms.all;
   };

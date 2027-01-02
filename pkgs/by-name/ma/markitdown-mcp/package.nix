@@ -7,17 +7,25 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "markitdown-mcp";
-  version = "0.1.8";
+  version = "0.1.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "markitdown";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nOzhvIqyq5iV2pKeHqStKELFLRnTRF7+pbxHaV0XZ4s=";
+    hash = "sha256-I+9fj//PIqXYRJhSyu0nmeV4K8N2nQl1idgtUDmFXvY=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/packages/markitdown-mcp";
+
+  # MCP versions independently; track the monorepo release used by this package.
+  postPatch = ''
+    substituteInPlace src/markitdown_mcp/__about__.py \
+      --replace-fail \
+        '__version__ = "0.0.1a9"' \
+        '__version__ = "${finalAttrs.version}"'
+  '';
 
   build-system = [
     python3Packages.hatchling
@@ -34,6 +42,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [
     "markitdown_mcp"
+  ];
+
+  nativeCheckInputs = [
+    python3Packages.pytestCheckHook
   ];
 
   passthru.updateScript = gitUpdater { };

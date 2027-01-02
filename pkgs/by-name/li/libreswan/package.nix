@@ -30,7 +30,7 @@
   ldns,
   xmlto,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   findXMLCatalogs,
   dns-root-data,
 }:
@@ -51,11 +51,11 @@ in
 
 stdenv.mkDerivation rec {
   pname = "libreswan";
-  version = "5.4.1";
+  version = "5.4.2";
 
   src = fetchurl {
     url = "https://download.libreswan.org/libreswan-${version}.tar.gz";
-    hash = "sha256-ew+Qyag7OtlrQw2FSVB062JlmQJMlzeJwbC2z/Ay7hA=";
+    hash = "sha256-hmCMFhl0bfrdt1RXNy5r2c/XEzRZJhPu/BQKvuV5oZ0=";
   };
 
   strictDeps = true;
@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
     pkg-config
     xmlto
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     findXMLCatalogs
   ];
 

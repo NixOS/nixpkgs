@@ -18,6 +18,7 @@
   # check phase tooling
   gitMinimal,
   openssh,
+  util-linux,
   # check phase tooling - darwin
   unixtools,
 
@@ -27,7 +28,7 @@
 
 buildGo127Module (finalAttrs: {
   pname = "tailscale";
-  version = "1.104.4";
+  version = "1.106.7";
 
   outputs = [
     "out"
@@ -38,10 +39,10 @@ buildGo127Module (finalAttrs: {
     owner = "tailscale";
     repo = "tailscale";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sJh3oXFarS1s+flMfm4ZAE+0ZSwp8F3Rib76+qBFVIw=";
+    hash = "sha256-0fFPkP7hytkOu9AYaIQ+3AgLQ5Bxn+7mk3fOWh9bnlQ=";
   };
 
-  vendorHash = "sha256-RvaouD88naVNOPJBVcqMaAn+ovjXI4g83ShCdRiR5/Q=";
+  vendorHash = "sha256-PDsbDN69ydj47TglvkmNDVDIqYGZP3FRLUtTd4ou+kk=";
 
   nativeBuildInputs = [
     makeWrapper
@@ -114,24 +115,8 @@ buildGo127Module (finalAttrs: {
         # Requires `go` to be installed with the `go tool` system which we don't use
         "TestGoVersion"
 
-        # Run children with an environment that lacks PATH, so the commands
-        # they spawn (`cat`, `printenv`, `nohup`) are not found in the sandbox.
-        "TestMonitorExecEnvFD" # ssh/tailssh
-        "TestSpawnRPCChildEnvIsExplicit" # ssh/tailssh
-        "TestSessionMonitorTeardownKillsSamePgidStraggler" # ssh/tailssh
-
         # Agent forwarding dirs are only removed from a root-owned /tmp.
         "TestAgentForwardDirCleanup" # ssh/tailssh
-
-        # The incubator needs the session user's supplementary groups, but the
-        # build user has none: an empty --groups= does not parse, and as
-        # non-root setgroups(2) with any other list fails with EPERM.
-        "TestFwdChildHoldsOnlyDeclaredFds" # ssh/tailssh
-        "TestSessionChildDeclaredFdsIncludeOnlyEnvFD" # ssh/tailssh
-        "TestSessionMonitorExitStatusOrder" # ssh/tailssh
-        "TestSessionMonitorPTY" # ssh/tailssh
-        "TestSessionPTYMasterNotInheritedByLaterSessions" # ssh/tailssh
-        "TestSessionPtyTermWiring" # ssh/tailssh
       ]
       ++ lib.optionals stdenv.hostPlatform.isDarwin [
         # syscall default route interface en0 differs from netstat
@@ -190,7 +175,8 @@ buildGo127Module (finalAttrs: {
     installShellCompletion --cmd tailscale \
       --bash <($out/bin/tailscale completion bash) \
       --fish <($out/bin/tailscale completion fish) \
-      --zsh <($out/bin/tailscale completion zsh)
+      --zsh <($out/bin/tailscale completion zsh) \
+      --powershell <($out/bin/tailscale completion powershell)
   '';
 
   passthru.tests =
@@ -223,8 +209,10 @@ buildGo127Module (finalAttrs: {
         kube = { };
         net = { };
         ssh = old: {
-          # TestSSH and TestExitCodePassthrough drive the server with an ssh client.
-          nativeCheckInputs = old.nativeCheckInputs ++ [ openssh ];
+          # TestSSH and TestExitCodePassthrough drive the server with an ssh client;
+          # TestShutdownWithLingeringDescendant runs `setsid`.
+          nativeCheckInputs =
+            old.nativeCheckInputs ++ [ openssh ] ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linux ];
           env = old.env // {
             # Skip the TestSSH subtests that upstream skips in its own CI;
             # TestSSH/env expects sessions to start in $HOME, which tailssh
@@ -236,11 +224,18 @@ buildGo127Module (finalAttrs: {
           preCheck = ''
             export TAILSCALE_SSH_DEFAULT_PATH="$PATH"
 
-            # The session monitor tests run children by absolute FHS paths.
-            substituteInPlace ssh/tailssh/monitor_test.go ssh/tailssh/monitor_lifecycle_test.go \
+            # The session monitor tests run children by absolute FHS paths, and
+            # with an empty environment, so give their shell the build's PATH.
+            # Once `ls` is found, the shell execs it in place unless it is not
+            # the last command, and lists the fd `ls` opens on /proc/$$/fd.
+            makeWrapper /bin/sh "$TMPDIR/sh" --set PATH "$PATH"
+            substituteInPlace ssh/tailssh/{fdleak,monitor,monitor_rpc,monitor_teardown_linux,monitor_termination,sessmonitor,tailssh_exitcodes,tailssh_frameorder}_test.go \
+              --replace-fail '"/bin/sh"' "\"$TMPDIR/sh\""
+            substituteInPlace ssh/tailssh/{monitor,monitor_lifecycle,monitor_teardown_linux,session_termination,sessmonitor}_test.go \
               --replace-fail '"/bin/sleep"' "\"$(type -P sleep)\""
             substituteInPlace ssh/tailssh/monitor_test.go \
-              --replace-fail '"/usr/bin/id"' "\"$(type -P id)\""
+              --replace-fail '"/usr/bin/id"' "\"$(type -P id)\"" \
+              --replace-fail 'ls -1 /proc/$$/fd"' 'ls -1 /proc/$$/fd; :"'
           '';
         };
         tsnet = { };
@@ -263,6 +258,7 @@ buildGo127Module (finalAttrs: {
           old:
           {
             pname = "${old.pname}-go-tests-${name}";
+            inherit (finalAttrs) goModules;
             outputs = [ "out" ];
             dontBuild = true;
             doCheck = true;

@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "imapclient";
-  version = "4.1.0";
+  version = "5.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mjs";
     repo = "imapclient";
     tag = finalAttrs.version;
-    hash = "sha256-ISlu27FRFHNvPaMyvtCY3izwYDx9Vd5BXTWjklZ5+ZE=";
+    hash = "sha256-J/VXN1A5yZj4WFjWVqlI9tfqdcsBkqvQkUsp5Kq9xXw=";
   };
 
   build-system = [ setuptools ];

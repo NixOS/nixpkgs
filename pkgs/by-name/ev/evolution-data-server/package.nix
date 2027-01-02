@@ -46,11 +46,12 @@
   protobuf,
   libiconv,
   makeHardcodeGsettingsPatch,
+  evolution,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "evolution-data-server";
-  version = "3.60.2";
+  version = "3.62.2";
 
   outputs = [
     "out"
@@ -59,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor finalAttrs.version}/evolution-data-server-${finalAttrs.version}.tar.xz";
-    hash = "sha256-IITb2sOWNxs2XVBMH/RYZrqNyi8SUuXaHT2cM6vcEoY=";
+    hash = "sha256-eHL8IGtoLo/YiZuyUa2HkHBPe4Tzut5IcABRMzVzJT0=";
   };
 
   patches = [
@@ -181,6 +182,9 @@ stdenv.mkDerivation (finalAttrs: {
       };
       inherit (finalAttrs) src patches;
     };
+    tests = {
+      inherit evolution;
+    };
     updateScript =
       let
         updateSource = gnome.updateScript {
@@ -200,6 +204,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://gitlab.gnome.org/GNOME/evolution-data-server";
     changelog = "https://gitlab.gnome.org/GNOME/evolution-data-server/-/blob/${finalAttrs.version}/NEWS?ref_type=tags";
     license = lib.licenses.lgpl2Plus;
+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnome" finalAttrs.version;
     teams = [ lib.teams.gnome ];
     platforms = lib.platforms.linux; # requires libuuid
   };

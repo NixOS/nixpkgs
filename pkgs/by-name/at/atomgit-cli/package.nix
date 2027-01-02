@@ -17,18 +17,19 @@ buildGoModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "atomgit-cli";
-  version = "0.7.4";
+  version = "0.7.5";
 
   src = fetchgit {
     url = "https://atomgit.com/hust-open-atom-club/atomgit-cli.git";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-8Q/LvACc3qsPwhCCYrq0LU+ji39KhjZ90qkhGM/v6AQ=";
+    hash = "sha256-StG1smozkl7hLypXoMtaONtzkkPk+0y5D7ZwLzyr0B8=";
   };
 
   vendorHash = "sha256-2YBsLa+pX6+ZAf+kLh2I0FJdbggdC8TBUAOOcoJuhaQ=";
 
   subPackages = [ "cmd/ag-cli" ];
 
+  __darwinAllowLocalNetworking = finalAttrs.finalPackage.doCheck;
   preCheck = ''
     # Test all packages, not only cmd/ag-cli.
     unset subPackages

@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   dotnetCorePackages,
   buildDotnetModule,
@@ -23,6 +24,11 @@ buildDotnetModule rec {
     "UndertaleModLibTests"
     "Underanalyzer/UnderanalyzerTest"
   ];
+  # Some tests format doubles with the current culture, which on darwin comes
+  # from the builder's system locale when LANG is unset
+  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { LC_ALL = "en_US.UTF-8"; };
+  # vstest talks to its test host over a loopback socket
+  __darwinAllowLocalNetworking = true;
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

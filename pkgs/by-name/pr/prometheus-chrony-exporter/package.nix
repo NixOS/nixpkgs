@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "prometheus-chrony-exporter";
-  version = "0.15.0";
+  version = "0.16.0";
 
   src = fetchFromGitHub {
     owner = "superq";
     repo = "chrony_exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yHmizXHSoC3DfIfN6Rd5Adk5RkzERB7E+jSm0yebzZ4=";
+    hash = "sha256-0hM2N3YrTWrWrBfWPSe66eGl0sis+ONcqq4NzNE7D+4=";
     leaveDotGit = true;
     postFetch = ''
       cd "$out"
@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
 
   # do not use real BuildDate, but fixed imaginary (commit date) for binary reproducibility
   preBuild = ''
-    ldflags+=" -X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)"
+    ldflags+=("-X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)")
   '';
 
   ldflags = [
@@ -36,7 +36,7 @@ buildGoModule (finalAttrs: {
     "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
   ];
 
-  vendorHash = "sha256-Vgsl1CefHlyivJGH2Mo4r3vqVkmmRM1swKZ+nv7RST8=";
+  vendorHash = "sha256-flN1FJsrBqGqjB0dPxiDkUFtKD8B2qmEJcp/OkXfqoE=";
 
   passthru.updateScript = nix-update-script { };
 
@@ -44,6 +44,8 @@ buildGoModule (finalAttrs: {
 
   doInstallCheck = true;
   versionCheckProgram = "${placeholder "out"}/bin/chrony_exporter";
+
+  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/superq/chrony_exporter/releases/tag/v${finalAttrs.version}";

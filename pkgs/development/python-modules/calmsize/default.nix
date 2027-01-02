@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "calmsize";
-  version = "0.1.3";
+  version = "0.1.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Stonesjtu";
     repo = "calmsize";
     tag = version;
-    hash = "sha256-D4UMzgYq++w6+Od0t9mDP4S+3Tc/ME5++NOlozXXALQ=";
+    hash = "sha256-Vqopu6Ogc+YFDG6UoaEJ7M5DJWq9ZyGvOnURv7XJCEY=";
   };
 
   build-system = [ setuptools ];

@@ -17,7 +17,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zsh";
-  version = "5.9.2";
+  version = "5.9.3";
   outputs = [
     "out"
     "doc"
@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://sourceforge/zsh/zsh-${finalAttrs.version}.tar.xz";
-    sha256 = "sha256-NvpzQ3S0R4NYLOwJvNZ4IuL5ksd57BYkq1WW3weNL4E=";
+    hash = "sha256-RgoHWRCXqrGW2ovvrWlB6Ulb2EEtFHDi/D+sa3TUDCY=";
   };
 
   patches = [
@@ -58,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--enable-maildir-support"
     "--enable-multibyte"
-    "--with-tcsetpgrp"
     "--enable-pcre"
     "--enable-zshenv=${placeholder "out"}/etc/zshenv"
     "--disable-site-fndir"
@@ -129,6 +128,8 @@ stdenv.mkDerivation (finalAttrs: {
   postFixup = ''
     HOST_PATH=$out/bin:$HOST_PATH patchShebangs --host $out/share/zsh/*/functions
   '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Z shell";

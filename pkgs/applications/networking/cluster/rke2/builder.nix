@@ -33,7 +33,6 @@ lib:
   ethtool,
   socat,
   iptables,
-  bridge-utils,
   iproute2,
   kmod,
   lvm2,
@@ -42,6 +41,8 @@ lib:
   systemd,
   gnugrep,
   gnused,
+  nftables,
+  gawk,
 
   # Testing dependencies
   nixosTests,
@@ -89,7 +90,6 @@ buildGoModule (finalAttrs: {
     ethtool # ethtool
     socat # socat
     iptables # iptables iptables-restore iptables-save
-    bridge-utils # brctl
     iproute2 # ip tc
     kmod # modprobe
     lvm2 # dmsetup
@@ -149,6 +149,8 @@ buildGoModule (finalAttrs: {
           systemd
           gnugrep
           gnused
+          nftables
+          gawk
         ]
       } \
       --prefix PATH : ${lib.makeBinPath finalAttrs.buildInputs}

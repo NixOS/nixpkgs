@@ -18,7 +18,7 @@ buildGoModule (
     ui = buildNpmPackage {
       inherit (finalAttrs) src version;
       pname = "ntfy-sh-ui";
-      npmDepsHash = "sha256-qX3q7zPTcfyPfXCLILGGghbVp/CU7/eVYWvRYCewVGs=";
+      npmDepsHash = "sha256-qxTU4mJdRKCR/FGuKZfScjygYKybwKsPfnclkEaEJDQ=";
 
       prePatch = ''
         cd web/
@@ -38,16 +38,16 @@ buildGoModule (
   in
   {
     pname = "ntfy-sh";
-    version = "2.34.0";
+    version = "2.39.0";
 
     src = fetchFromGitHub {
       owner = "binwiederhier";
       repo = "ntfy";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-vmeZA9kTUYJ0yarxpKHfJWkXUvaH69/PJhKFmiQmnOo=";
+      hash = "sha256-o0w5PyozjHTXaG2n1BQEy4UIYXuJm2HFcSPkAGdH8oA=";
     };
 
-    vendorHash = "sha256-5aY4uI6rVaOqJyOUqFTkOJKHpxoHKeI0VOy1fB1xwXY=";
+    vendorHash = "sha256-hXgXw/db3tMne5qKbu7EHy6r1yMkxY059F1pUbYvvew=";
 
     doCheck = false;
 

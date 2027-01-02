@@ -18,6 +18,7 @@
   pydantic,
   pydantic-settings,
   pyyaml,
+  requests,
   semchunk,
   tabulate,
   transformers,
@@ -30,22 +31,19 @@
   jsondiff,
   opencv-python-headless,
   pytestCheckHook,
-  requests,
-  saxonche,
   universal-pathlib,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "docling-core";
-  version = "2.90.0";
+  version = "2.110.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "docling-project";
     repo = "docling-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-giPdZKVwR+Gvo4hpn/hUhACMuZwCEqhZwqph+wOrqgk=";
+    hash = "sha256-xJntt8uAztNJ2c2y3xNe1QRENv7kVVqV9D74mFGot3Q=";
   };
 
   build-system = [
@@ -55,6 +53,9 @@ buildPythonPackage (finalAttrs: {
 
   pythonRelaxDeps = [
     "defusedxml"
+    # Upstream has not declared compatibility with doclang 0.12 yet:
+    # https://github.com/docling-project/docling-core/blob/v2.110.0/pyproject.toml#L55
+    "doclang"
     "pillow"
     "pydantic-settings"
     "typer"
@@ -70,6 +71,7 @@ buildPythonPackage (finalAttrs: {
     pydantic
     pydantic-settings
     pyyaml
+    requests
     semchunk
     tabulate
     transformers
@@ -87,22 +89,28 @@ buildPythonPackage (finalAttrs: {
     # reference files are generated with it: https://github.com/docling-project/docling-core/pull/562
     opencv-python-headless
     pytestCheckHook
-    requests
-    saxonche
     universal-pathlib
   ];
 
   disabledTestPaths = [
     # attempts to download models
-    "test/test_chunk_expander.py"
-    "test/test_code_chunker.py"
-    "test/test_code_chunking_strategy.py"
-    "test/test_hybrid_chunker.py"
-    "test/test_line_chunker.py"
+    "tests/test_chunk_expander.py"
+    "tests/test_code_chunker.py"
+    "tests/test_code_chunking_strategy.py"
+    "tests/test_hybrid_chunker.py"
+    "tests/test_line_chunker.py"
 
     # Requires unpackaged dclq
     "packages/dclq/tests/test_cli.py"
   ];
+
+  disabledTests = [
+    # current pytest.approx() does not support nested data structures (list of tuples)
+    "test_instants_get_a_duration"
+  ];
+
+  # test_connect_time_validation_connects_to_validated_address binds a local socket
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     description = "Python library to define and validate data types in Docling";

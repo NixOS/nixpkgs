@@ -4,30 +4,37 @@
   fetchFromGitHub,
   pkg-config,
   dbus,
-  openssl,
+  aws-lc,
   stdenv,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "music-discord-rpc";
-  version = "0.7.0";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "patryk-ku";
     repo = "music-discord-rpc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-X2PIXP5W42ihT50BLApfULQxeUOAqDaNzn9tdxFir3A=";
+    hash = "sha256-gwNAMpzEwOWnBK+k6YS2sKEqbmcrWeGvxabD7s1aGhE=";
   };
 
-  cargoHash = "sha256-ROzRR1wQQNpweFcPzRnOMKjb6HTmViVbFR/zWugSYrU=";
+  cargoHash = "sha256-1E0oF8V24jxHm4AWaQXXFb0/gtyGvE2HG4P50vWFw4o=";
 
   nativeBuildInputs = [
     pkg-config
   ];
 
   buildInputs = [
+    aws-lc
     dbus
-    openssl
+  ];
+
+  checkFlags = [
+    # require network access
+    "--skip=covers::tests::test_deezer_cover_lookup"
+    "--skip=covers::tests::test_itunes_cover_lookup"
+    "--skip=covers::tests::test_musicbrainz_cover_lookup"
   ];
 
   postInstall = ''
@@ -41,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/patryk-ku/music-discord-rpc";
     changelog = "https://github.com/patryk-ku/music-discord-rpc/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.kamadorueda ];
     mainProgram = "music-discord-rpc";
   };
 })

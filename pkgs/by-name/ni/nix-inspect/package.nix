@@ -2,8 +2,6 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
-  boost,
-  nlohmann_json,
   nixVersions,
   pkg-config,
   meson,
@@ -39,8 +37,6 @@ let
     ];
 
     buildInputs = [
-      boost
-      nlohmann_json
       nixComponents.nix-main
       nixComponents.nix-store
       nixComponents.nix-expr

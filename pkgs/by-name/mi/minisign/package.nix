@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "minisign";
-  version = "0.12";
+  version = "2.0.1";
 
   src = fetchFromGitHub {
     repo = "minisign";
     owner = "jedisct1";
     tag = finalAttrs.version;
-    hash = "sha256-qhAzhht9p4bsa2ntJwhcNurm8QgYYiKi3dA3ifpT8aw=";
+    hash = "sha256-0QenZ45LXv8Y1Bct9tTgAblsFHpohS8855Y7Ose45lU=";
   };
 
   nativeBuildInputs = [

@@ -2,7 +2,8 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core,
+  nix-update-script,
+  flit-core_3,
 }:
 
 buildPythonPackage {
@@ -17,7 +18,7 @@ buildPythonPackage {
     hash = "sha256-TzhiZ4LCFZX75h3YRrEFO5kRVc5VwTOJd+1VFW3LsaQ=";
   };
 
-  build-system = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   doCheck = false; # no tests
 
@@ -26,6 +27,8 @@ buildPythonPackage {
     "ljdata.ds"
     "ljdata.jpg"
   ];
+
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {
     description = "JPEG and DICOM data used for testing pylibjpeg";

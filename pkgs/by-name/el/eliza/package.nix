@@ -7,12 +7,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "eliza";
-  version = "0-unstable-2026-09-19";
+  version = "0-unstable-2026-11-30";
   src = fetchFromGitHub {
     owner = "anthay";
     repo = "ELIZA";
-    rev = "4ac38e6694526f2a5c849014d3312a20cdddf842";
-    hash = "sha256-uXCO6fpf8x94fLwydB7qXTAVum1Y/IvBsxPqIQe+ELw=";
+    rev = "8c8a4e96cf7d6159fef66d4ab37ded6a1755d778";
+    hash = "sha256-1i1uAMSolQSSzq0hwy/PJXaEkBOwFmXSPqpfvHi1S6g=";
   };
 
   doCheck = true;

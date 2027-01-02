@@ -1,14 +1,20 @@
 {
+  cacert,
   cargo-nextest,
   cargo-tauri,
   fetchFromGitHub,
   fetchPnpmDeps,
+  git,
   glib,
   gtk3,
+  iproute2,
   jq,
   lib,
   libayatana-appindicator,
   libsoup_3,
+  aws-lc,
+  libgit2,
+  sqlite,
   nodejs,
   openssl,
   perl,
@@ -26,7 +32,11 @@ in
 stdenv.mkDerivation (
   finalAttrs:
   let
-    cargoHash = finalAttrs.cargoDeps.hash or "sha256-NGGeUQUN8+2IZD6F5//G6E2XKG/zeqADr5ek75r7Puk=";
+    patchCommon = lib.optionalString stdenv.hostPlatform.isLinux ''
+      substituteInPlace crates/kftray-helper/src/network.rs \
+        --replace-fail '"/sbin/ip"' '"${lib.getExe' iproute2 "ip"}"'
+    '';
+    cargoHash = finalAttrs.cargoDeps.hash or "sha256-sbj9HQDhayKZiDKhbfZjxlytqpJ+i5WGpQNRj9XShBs=";
     kftrayBinaries = rustPlatform.buildRustPackage {
       pname = "kftray-binaries";
       cargoBuildFlags = [
@@ -37,12 +47,16 @@ stdenv.mkDerivation (
       ];
       inherit (finalAttrs) src version;
       cargoHash = cargoHash;
+      postPatch = patchCommon;
       buildInputs = [
         openssl
         glib
         gtk3
         libayatana-appindicator
         webkitgtk_4_1
+        aws-lc
+        libgit2
+        sqlite
       ];
 
       nativeBuildInputs = [
@@ -55,13 +69,13 @@ stdenv.mkDerivation (
   in
   {
     pname = "kftray";
-    version = "0.29.1";
+    version = "0.37.0";
 
     src = fetchFromGitHub {
       owner = "hcavarsan";
       repo = "kftray";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-s8FRd6JiJXfIYy2PpHOFO6t1CTHFHGI4sLmq2loXxpo=";
+      hash = "sha256-Q1GEdRxVKmkpcSqd99Epxor3fxWZ7ocm9Zink1at52A=";
     };
 
     cargoRoot = "./";
@@ -79,7 +93,7 @@ stdenv.mkDerivation (
       inherit (finalAttrs) pname version src;
       inherit pnpm;
       fetcherVersion = 4;
-      hash = "sha256-efs6j56aIb5ze/CbuwFumklwK1FeQ2Y1qmmdC55BnM4=";
+      hash = "sha256-E8WOJEDNY7a2jb1OAWUTzc7OvRNelCVAti9MXxZlcb0=";
     };
 
     buildInputs = [
@@ -89,6 +103,9 @@ stdenv.mkDerivation (
       libsoup_3
       webkitgtk_4_1
       libayatana-appindicator
+      aws-lc
+      libgit2
+      sqlite
     ];
 
     nativeBuildInputs = [
@@ -102,7 +119,7 @@ stdenv.mkDerivation (
       nodejs
     ];
 
-    postPatch = ''
+    postPatch = patchCommon + ''
       # kftray is using the updater plugin. We override the key pair since we
       # want to update with nix. The following is an random generated key pair
       # that holds no significance. Should we able to be simplified once
@@ -133,7 +150,9 @@ stdenv.mkDerivation (
     '';
 
     nativeCheckInputs = [
+      cacert
       cargo-nextest
+      git
     ];
 
     # The below is equivalent to running the mise test:back task. The mise

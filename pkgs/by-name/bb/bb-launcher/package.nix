@@ -14,7 +14,6 @@
   sdl3,
   toml11,
   vulkan-headers,
-  vulkan-loader,
   vulkan-volk,
   zarchive,
   zstd,
@@ -24,7 +23,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bb-launcher";
-  version = "16.12";
+  version = "16.13";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -33,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "rainmakerv3";
     repo = "BB_Launcher";
     tag = "Release${finalAttrs.version}";
-    hash = "sha256-W6La/VGcssN1vLKSGYGydaUXkYJjzqj+CKqWituO4GU=";
+    hash = "sha256-E0hEhkvE6+VbjimW6JkpI9uBcQwTBrdPozuaIbB4E18=";
 
     # qmicroz is the only external left after unbundle-externals.patch, and
     # qtstatic is a big prebuilt Qt for Windows only, so free some disk space.
@@ -95,14 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeBool "USE_WEBENGINE" true)
-  ];
-
-  # volk dlopens the loader at runtime
-  qtWrapperArgs = [
-    "--prefix"
-    "LD_LIBRARY_PATH"
-    ":"
-    (lib.makeLibraryPath [ vulkan-loader ])
   ];
 
   passthru.updateScript = nix-update-script {

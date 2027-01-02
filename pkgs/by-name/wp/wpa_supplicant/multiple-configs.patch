@@ -63,6 +63,14 @@ index 4874bcf11..418a7c29b 100644
  			break;
  		case 'K':
  			params.wpa_debug_show_keys++;
+@@ -335,6 +344,7 @@ int main(int argc, char *argv[])
+ 			break;
+ #endif /* CONFIG_MATCH_IFACE */
+ 		case 'N':
++			conf_count = 0;
+ 			iface_count++;
+ 			iface = os_realloc_array(ifaces, iface_count,
+ 						 sizeof(struct wpa_interface));
 diff --git a/wpa_supplicant/wpa_supplicant.c b/wpa_supplicant/wpa_supplicant.c
 index d872c1e31..dc2a998be 100644
 --- a/wpa_supplicant/wpa_supplicant.c

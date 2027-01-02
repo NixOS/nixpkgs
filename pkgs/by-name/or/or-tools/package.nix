@@ -59,6 +59,7 @@ let
   };
   pybind11-protobuf' = callPackage ./pybind11-protobuf.nix {
     inherit (python3.pkgs) buildPythonPackage;
+    protobuf = protobuf';
     pybind11 = pybind11';
   };
   # re2 must also use the same abseil version, else these two versions will conflict during linking
@@ -121,6 +122,11 @@ stdenv.mkDerivation (finalAttrs: {
     find . -iname \*CMakeLists.txt -exec sed -i -e 's/pybind11_native_proto_caster/pybind11_protobuf::pybind11_native_proto_caster/' '{}' \;
     sed -i -e 's/TARGET pybind11_native_proto_caster/TARGET pybind11_protobuf::pybind11_native_proto_caster/' cmake/check_deps.cmake
     sed -i -e "/protobuf/ { s/.*,/'protobuf >= 5.26',/ }" ortools/python/setup.py.in
+  ''
+  # swig 4.5 dropped the Python 2 PyInt_* aliases
+  + ''
+    grep -rlE 'PyInt_(Check|AsLong|FromLong)\b' ortools \
+      | xargs sed -i -E 's/\bPyInt_(Check|AsLong|FromLong)\b/PyLong_\1/g'
   '';
 
   cmakeFlags = [
@@ -145,6 +151,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "CMAKE_INSTALL_NAME_DIR" "${placeholder "out"}/lib")
     (lib.cmakeBool "CMAKE_BUILD_WITH_INSTALL_NAME_DIR" true)
   ];
+
+  # Without git history, the build falls back to 9999 as the patch version.
+  env.OR_TOOLS_PATCH = "0";
 
   strictDeps = true;
 

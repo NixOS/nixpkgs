@@ -4,7 +4,7 @@
   clucene-core_2,
   cmake,
   docbook_xml_dtd_45,
-  docbook_xsl_ns,
+  docbook-xsl-ns,
   fetchFromGitHub,
   gettext,
   libxslt,
@@ -31,6 +31,10 @@ stdenv.mkDerivation (finalAttrs: {
     (fetchpatch {
       url = "http://github.com/bibletime/bibletime/commit/378c83d1fec533a04976b055cf11f2707384f269.patch";
       hash = "sha256-BPqPZqcJSRdCFf/vkqNjD7QvHgtIAeGdtZ+mQtIn71Y=";
+    })
+    (fetchpatch {
+      url = "https://github.com/bibletime/bibletime/commit/237910463609a08b6b5795b74d9217c7acb63d9b.patch";
+      hash = "sha256-TT8Ue3u3LKHiYuKt8cfFDeRSZtOnl7xtv1vScQLh300=";
     })
   ];
 
@@ -62,8 +66,8 @@ stdenv.mkDerivation (finalAttrs: {
   cmakeFlags = [
     (lib.cmakeBool "BUILD_HOWTO_PDF" false)
     (lib.cmakeBool "BUILD_HANDBOOK_PDF" false)
-    (lib.cmakeFeature "BT_DOCBOOK_XSL_HTML_CHUNK_XSL" "${docbook_xsl_ns}/share/xml/docbook-xsl-ns/html/chunk.xsl")
-    (lib.cmakeFeature "BT_DOCBOOK_XSL_PDF_DOCBOOK_XSL" "${docbook_xsl_ns}/share/xml/docbook-xsl-ns/html/chunk.xsl")
+    (lib.cmakeFeature "BT_DOCBOOK_XSL_HTML_CHUNK_XSL" "${docbook-xsl-ns}/share/xml/docbook-xsl-ns/html/chunk.xsl")
+    (lib.cmakeFeature "BT_DOCBOOK_XSL_PDF_DOCBOOK_XSL" "${docbook-xsl-ns}/share/xml/docbook-xsl-ns/html/chunk.xsl")
   ];
 
   strictDeps = true;

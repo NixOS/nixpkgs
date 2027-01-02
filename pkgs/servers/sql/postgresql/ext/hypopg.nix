@@ -8,13 +8,13 @@
 
 postgresqlBuildExtension (finalAttrs: {
   pname = "hypopg";
-  version = "1.4.4";
+  version = "1.4.6";
 
   src = fetchFromGitHub {
     owner = "HypoPG";
     repo = "hypopg";
     tag = finalAttrs.version;
-    hash = "sha256-aU66asgrzRy76yvI17owbGyFO7HEaTmpUCPCsxyvDag=";
+    hash = "sha256-9iCPT2RBq0QSSQ4GLQRlctjPD+QTQ7OCWhAk2tcNyik=";
   };
 
   passthru = {

@@ -9,16 +9,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mpv-handler";
-  version = "0.4.2";
+  version = "0.4.3";
 
   src = fetchFromGitHub {
     owner = "akiirui";
     repo = "mpv-handler";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QoctjneJA7CdXqGm0ylAh9w6611vv2PD1fzS0exag5A=";
+    hash = "sha256-XlrHMAvckSO1Zh7Q3gJt+XK5C9IgAbc/Wksbwxj3Amg=";
   };
 
-  cargoHash = "sha256-gKDkDLTLzC53obDd7pORsqP6DhORTbx6tvQ4jq61znQ=";
+  cargoHash = "sha256-PAMMjX6MTcM4kIKWc6W3R1XCBB82lZQRfjvLwYb/mKg=";
 
   passthru.updateScript = nix-update-script { };
 

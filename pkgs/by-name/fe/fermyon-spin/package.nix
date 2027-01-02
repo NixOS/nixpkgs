@@ -10,20 +10,23 @@
   installShellFiles,
   testers,
   buildPackages,
+  zstd,
+  oniguruma,
+  sqlite,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fermyon-spin";
-  version = "4.2.3";
+  version = "4.4.0";
 
   src = fetchFromGitHub {
     owner = "spinframework";
     repo = "spin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qYpmbAVN5DQqsD8sk3aSwzgM2zHWgCgR6qUN3Nv6XU0=";
+    hash = "sha256-9TXY0pb97R+/gyHPDHUr087kRROYpWwH3fHDFMyWr1Q=";
   };
 
-  cargoHash = "sha256-6oHdFhTma4Uf+QkWCGptWpGbkPBybWHJ1alrGXble7g=";
+  cargoHash = "sha256-20LpqI4DzlW2bzfIcYneLNTT61O29q5hx4K5dicZEbc=";
 
   nativeBuildInputs = [
     pkg-config
@@ -32,8 +35,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    oniguruma
     openssl
+    sqlite
     zlib
+    zstd
   ];
 
   env = {
@@ -42,9 +48,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     # The update bot handles this automatically. For doing it manually:
     # curl -s https://api.github.com/repos/spinframework/spin/commits/v${finalAttrs.version} | jq '{ sha: .sha[0:8], date: .commit.committer.date[0:10], ts: .commit.committer.date }'
-    VERGEN_GIT_SHA = "6f89ab75";
-    VERGEN_GIT_COMMIT_DATE = "2026-10-15";
-    VERGEN_GIT_COMMIT_TIMESTAMP = "2026-10-15T12:02:49Z";
+    VERGEN_GIT_SHA = "87e239c5";
+    VERGEN_GIT_COMMIT_DATE = "2026-12-16";
+    VERGEN_GIT_COMMIT_TIMESTAMP = "2026-12-16T19:30:56Z";
     VERGEN_GIT_BRANCH = "main";
   }
   // lib.optionalAttrs (stdenv.hostPlatform.isMusl && stdenv.buildPlatform.isLinux) {

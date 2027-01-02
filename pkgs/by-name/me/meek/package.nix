@@ -32,6 +32,8 @@ buildGoModule (finalAttrs: {
     installManPage doc/meek-server.1
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Blocking-resistant pluggable transport for Tor";
     longDescription = ''

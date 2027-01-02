@@ -5,6 +5,7 @@
   autoreconfHook,
   wxwidgets_3_2,
   chmlib,
+  libintl,
   desktopToDarwinBundle,
 }:
 
@@ -19,6 +20,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-83u13OINHH1poImsyi75mjRZTWu7nvhxKbnF29Cjk0c=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
   ]
@@ -29,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     wxwidgets_3_2
     chmlib
+    libintl # NLS where libc has no gettext
   ];
 
   configureFlags = [ "--with-wx-prefix=${wxwidgets_3_2}" ];

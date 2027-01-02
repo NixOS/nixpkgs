@@ -10,7 +10,7 @@
   orjson,
   pyprojectVersionPatchHook,
   pytest-cov-stub,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   syrupy,
   tenacity,
   yarl,
@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyportainer";
-  version = "1.0.50";
+  version = "1.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "erwindouna";
     repo = "pyportainer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+nilVMVp8A8uGvF4C4Hn+kC3CbuGjLYQZeyZOkloLPI=";
+    hash = "sha256-H4zSSgfkwyNXA6RLaIAXyDBxNPMPcuGaxtkr+VWtKSY=";
   };
 
   nativeBuildInputs = [ pyprojectVersionPatchHook ];
@@ -46,7 +46,7 @@ buildPythonPackage (finalAttrs: {
     aresponses
     freezegun
     pytest-cov-stub
-    pytestCheckHook
+    pytest9_1CheckHook
     syrupy
   ];
 

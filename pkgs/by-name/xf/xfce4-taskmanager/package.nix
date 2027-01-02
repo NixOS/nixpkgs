@@ -20,14 +20,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfce4-taskmanager";
-  version = "1.6.0";
+  version = "1.6.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "apps";
     repo = "xfce4-taskmanager";
     tag = "xfce4-taskmanager-${finalAttrs.version}";
-    hash = "sha256-HQsZ7SmOX8Z5yuQUe+AvQFx+HVWNRRHEO7dE5DnfT/8=";
+    hash = "sha256-baOmeFQebVBHxFxvYWc+nWyz7epvLWA/H9EGyLMjw4k=";
   };
 
   strictDeps = true;

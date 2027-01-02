@@ -8,14 +8,14 @@
 
 buildGoModule (finalAttrs: {
   pname = "ku";
-  version = "0.12.0";
+  version = "0.14.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bjarneo";
     repo = "ku";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pdwfNP9RnD4LQKYJ315wrhiRdQN9i/KZ/13jMNlKzvw=";
+    hash = "sha256-BQf+G0njcRlzvAJiyVfbuyTXAYgmbDlH7+3/lnP/eMA=";
   };
 
   vendorHash = "sha256-x7O2/uKnIIFDr8WK0ej3FJiIGxN5Fq5Czqrv4OJ5A44=";

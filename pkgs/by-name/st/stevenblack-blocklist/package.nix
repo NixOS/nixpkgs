@@ -6,13 +6,13 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "stevenblack-blocklist";
-  version = "3.16.121";
+  version = "3.16.138";
 
   src = fetchFromGitHub {
     owner = "StevenBlack";
     repo = "hosts";
     tag = finalAttrs.version;
-    hash = "sha256-Y02CG5QgSMN8fHLc48LjnsKT1V8c281pEQpNeKd2n70=";
+    hash = "sha256-+h+T783UC/MJBDZMxtF2ygIL1IArY5HGQUsrwwyWEPM=";
   };
 
   outputs = [

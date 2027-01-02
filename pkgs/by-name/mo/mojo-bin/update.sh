@@ -20,7 +20,7 @@ wheel() {
     '.urls[] | select(.filename == $filename) | .url' <<<"$metadata")
   digest=$(jq --exit-status --raw-output --arg filename "$filename" \
     '.urls[] | select(.filename == $filename) | .digests.sha256' <<<"$metadata")
-  hash=$(nix hash convert --hash-algo sha256 --to sri "$digest")
+  hash=$(nix-hash --to-sri --type sha256 "$digest")
 
   jq --null-input --compact-output --arg url "$url" --arg hash "$hash" \
     '{ $url, $hash }'

@@ -4,9 +4,12 @@
   fetchzip,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "vault-bin";
-  version = "2.2.1";
+  version = "2.2.3";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src =
     let
@@ -19,14 +22,14 @@ stdenv.mkDerivation rec {
         aarch64-darwin = "darwin_arm64";
       };
       hash = selectSystem {
-        x86_64-linux = "sha256-vICxPLlpwTeI2JuaYuOLCqJRZzAXiK5l5hPZp6leZd4=";
-        aarch64-linux = "sha256-v/+0NnBqog38znsky6zri/IzFa3rn2VKL/2e88xPZeY=";
-        i686-linux = "sha256-p+9yhTij4dvyjMht3675ayqh1P0Opx1jK3u3pAWGl2I=";
-        aarch64-darwin = "sha256-BVyfRgkvdNMmpqQC9Kxys4ld90fqlRTpi1rRunmMKYc=";
+        x86_64-linux = "sha256-MmkZx9UctAgVJTzYx9JewP9BzSx6HzJScV6mdKXUvGQ=";
+        aarch64-linux = "sha256-porHUMDUlzG5eojf+ab63JEyxN1H2du9IKnK2X//RAg=";
+        i686-linux = "sha256-H15d68dg4Ifr2Rdx2w4+9qhj5Kthed8ehmjB/yTDrbY=";
+        aarch64-darwin = "sha256-KpfnHBkkxIaSq62itrqAVbn7jj5JG9hDEHEfGMV1OgQ=";
       };
     in
     fetchzip {
-      url = "https://releases.hashicorp.com/vault/${version}/vault_${version}_${suffix}.zip";
+      url = "https://releases.hashicorp.com/vault/${finalAttrs.version}/vault_${finalAttrs.version}_${suffix}.zip";
       stripRoot = false;
       inherit hash;
     };
@@ -72,4 +75,4 @@ stdenv.mkDerivation rec {
       "aarch64-linux"
     ];
   };
-}
+})

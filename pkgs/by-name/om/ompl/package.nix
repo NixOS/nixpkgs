@@ -1,0 +1,64 @@
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+
+  # nativeBuildInputs
+  cmake,
+  doxygen,
+
+  # buildInputs
+  boost,
+  eigen_5,
+  flann,
+  yaml-cpp,
+
+  # passthru
+  nix-update-script,
+}:
+stdenv.mkDerivation (finalAttrs: {
+  pname = "ompl";
+  version = "2.0.3";
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  src = fetchFromGitHub {
+    owner = "ompl";
+    repo = "ompl";
+    tag = finalAttrs.version;
+    hash = "sha256-nTG3rFQeJxbkE1uJsCJHDLdQf7b1CDQXZJW0bANhoP0=";
+  };
+
+  nativeBuildInputs = [
+    cmake
+    doxygen
+  ];
+
+  buildInputs = [
+    boost
+    flann
+    yaml-cpp
+  ];
+
+  propagatedBuildInputs = [
+    eigen_5
+  ];
+
+  cmakeFlags = [
+    (lib.cmakeBool "OMPL_BUILD_DEMOS" false)
+  ];
+
+  passthru = {
+    updateScript = nix-update-script { };
+  };
+
+  meta = {
+    description = "Library of sampling-based motion algorithms for robotics";
+    homepage = "https://ompl.kavrakilab.org/";
+    changelog = "https://github.com/ompl/ompl/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+    license = lib.licenses.bsd3;
+    maintainers = [ lib.maintainers.evanwporter ];
+    platforms = lib.platforms.all;
+  };
+})

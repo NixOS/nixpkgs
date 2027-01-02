@@ -22,7 +22,7 @@
 
 buildPythonPackage rec {
   pname = "osmium";
-  version = "4.3.2";
+  version = "4.4.0";
   pyproject = true;
 
   disabled = isPyPy;
@@ -31,7 +31,7 @@ buildPythonPackage rec {
     owner = "osmcode";
     repo = "pyosmium";
     tag = "v${version}";
-    hash = "sha256-Bwk/PKxzT2sP3HZihG4hXOPAnChr7BJwx6Z2d2+Y/20=";
+    hash = "sha256-vUiU9xGAC3yofjXAwdGM2waSpZu0IT2m/8FrrxiI24Q=";
   };
 
   build-system = [

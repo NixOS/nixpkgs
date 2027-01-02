@@ -7,16 +7,19 @@
 
 buildGoModule (finalAttrs: {
   pname = "pebble";
-  version = "2.6.0";
+  version = "2.10.3";
 
   src = fetchFromGitHub {
     owner = "letsencrypt";
     repo = "pebble";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-YPU/bl7h6rOWg+5ut0Thn2UupeKpJ7u4KXc2svIeZEM=";
+    hash = "sha256-h2ZHs17GemiDhcsMavCfUds4YHPSF/UObHC31Bw8T4o=";
   };
 
   vendorHash = null;
+
+  # Tests bind UDP listeners on localhost
+  __darwinAllowLocalNetworking = true;
 
   ldflags = [
     "-s"

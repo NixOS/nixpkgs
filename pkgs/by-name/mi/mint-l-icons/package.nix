@@ -10,14 +10,14 @@
 
 stdenvNoCC.mkDerivation {
   pname = "mint-l-icons";
-  version = "1.8.6";
+  version = "1.8.7";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "mint-l-icons";
     # They don't really do tags, this is just a named commit.
-    rev = "9d3ea71d980fc9744c85c5e5b2dcb10bedbe0fc3";
-    hash = "sha256-6XbuDv/wp6JuL0eVpSbLWCtrVQWQlc137tO4wsP570M=";
+    rev = "c06125642fcd2286fa3c08c8576e9c12a045a4cf";
+    hash = "sha256-B8a2on5KdKJDa83Olo9co1JddglziYaEDF3T2HcVCJw=";
   };
 
   propagatedBuildInputs = [

@@ -163,7 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   # Calling syslinux on a FAT image isn't going to work on Aarch64.
   postPatch = optionalString isAarch64 ''
-    substituteInPlace src/util/genfsimg --replace-fail "	syslinux " "	true "
+    substituteInPlace src/util/genfsimg --replace-fail "  syslinux " "  true "
   '';
 
   configurePhase = ''
@@ -201,6 +201,8 @@ stdenv.mkDerivation (finalAttrs: {
     firmware = "${finalAttrs.finalPackage}/${firmwareBinary}";
     updateScript = nix-update-script { };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Network boot firmware";

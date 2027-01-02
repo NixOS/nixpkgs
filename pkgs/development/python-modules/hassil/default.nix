@@ -16,7 +16,7 @@
 
 let
   pname = "hassil";
-  version = "3.12.1";
+  version = "3.13.1";
 in
 buildPythonPackage rec {
   inherit pname version;
@@ -26,7 +26,7 @@ buildPythonPackage rec {
     owner = "OHF-Voice";
     repo = "hassil";
     tag = "v${version}";
-    hash = "sha256-jbodtdsEBDL4nB8kBkPjxFsMOMvsGPDpfMokMRF4xIA=";
+    hash = "sha256-WRyd89PQEAit2H169jcXBwi9WBIyZyODpRkoL+HLVf8=";
   };
 
   build-system = [ setuptools ];

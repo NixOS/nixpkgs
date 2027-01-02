@@ -8,17 +8,20 @@
   npmHooks,
   fetchNpmDeps,
   pkg-config,
+  aws-lc,
   webkitgtk_4_1,
   libayatana-appindicator,
   libxscrnsaver,
   cacert,
   wrapGAppsHook3,
   autoPatchelfHook,
+  nix-update-script,
+  swift,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fluux-messenger";
-  version = "0.17.4";
+  version = "0.19.3";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
@@ -26,17 +29,27 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "processone";
     repo = "fluux-messenger";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HHXdWdKXf0qLKNJQEA1oPPpv4kxpfNuPH2uXEMo3DHg=";
+    hash = "sha256-canZ72RnZl2+kRHQANH/roG97j88cfn4ySjnelcp+1o=";
   };
 
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-Gy1zXHsclHo0FNfZh8v0GLfSKel4boSAKBKIYxGfSW0=";
+    hash = "sha256-tAatj3kAuHq+QknT+LUmMxiTLRLUdEtnyIL6i7yhsjM=";
   };
 
   cargoRoot = "apps/fluux/src-tauri";
-  cargoHash = "sha256-/Gx4fu9fBL8IEZqMP+ePpv5hvTwLrl2Nywf76g0d/Fw=";
+
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace ${finalAttrs.cargoRoot}/tauri.macos.conf.json \
+      --replace-fail 'node scripts/tauri-macos-share.mjs' 'node apps/fluux/scripts/tauri-macos-share.mjs' \
+      --replace-fail 'node scripts/tauri-macos-widgets.mjs' 'node apps/fluux/scripts/tauri-macos-widgets.mjs'
+    substituteInPlace apps/fluux/scripts/tauri-macos-share.mjs \
+      --replace-fail "run('/usr/bin/xcrun', ['swiftc'," "run('swiftc', [" \
+      --replace-fail "run('/usr/bin/xcrun', ['lipo'," "run('lipo', ["
+  '';
+
+  cargoHash = "sha256-kwYQmpFfGz0qAIEwHuGWcodLL0mFRiY1aFP3k9ET29c=";
 
   nativeBuildInputs = [
     cargo-tauri.hook
@@ -44,13 +57,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     npmHooks.npmConfigHook
     pkg-config
   ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ swift ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
-    (wrapGAppsHook3.override { isGraphical = true; })
+    wrapGAppsHook3
     autoPatchelfHook
   ];
 
   buildInputs = [
-    cacert
+    aws-lc
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     webkitgtk_4_1
@@ -63,11 +77,29 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   tauriBuildFlags = [ "--no-sign" ];
 
+  nativeCheckInputs = [ cacert ];
+
   # setting buildAndTestSubdir from the beginning interferes with buildPhase
   preCheck = "export buildAndTestSubdir=${finalAttrs.cargoRoot}";
+
+  checkFlags = [
+    # developer only use tests that invoke git
+    "--skip=refreshes_the_commit"
+  ];
+
   # tauriInstallHook only works when we are in cargoRoot
   preInstall = "pushd $buildAndTestSubdir";
-  postInstall = "popd";
+  postInstall = ''
+    popd
+  ''
+  + lib.optionalString stdenv.hostPlatform.isLinux ''
+    install -Dm644 packaging/flatpak/net.process_one.fluux.metainfo.xml -t $out/share/metainfo
+  '';
+
+  # Stripping the Share Extension executable invalidates its bundle signature.
+  stripExclude = lib.optionals stdenv.hostPlatform.isDarwin [ "FluuxShare" ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "XMPP client for communities and organizations";

@@ -12,17 +12,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "prek";
-  version = "0.5.7";
+  version = "0.6.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "j178";
     repo = "prek";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BCTJeJ8Z1QSs+nL1zUG+Xz4ql5hBEIkD91JuKnrXJxI=";
+    hash = "sha256-gPv9mjVWp/Um4j/lmTmHA2Fi7TyBO7VxmueSeftRWT0=";
   };
 
-  cargoHash = "sha256-R28+gp9JcFo/oP3pdg225OwVfXBR+uRyJU0EXU/A/R4=";
+  cargoHash = "sha256-XzuSZ3xZnq+t6YfmQIl23vM0NN3xfvrEJ4YCiE00vFI=";
 
   nativeBuildInputs = [
     installShellFiles

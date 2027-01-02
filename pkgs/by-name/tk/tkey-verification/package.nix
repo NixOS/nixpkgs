@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "tkey-verification";
-  version = "1.0.0";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "tillitis";
     repo = "tkey-verification";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WoV0AsMWMupRW+rJpsD28zGdASzeqQmIu9OGvFNcSW4=";
+    hash = "sha256-1j3LoINe3g0DcSvSUXGjlBlYgJZLM6JMntS5ldI/d2k=";
   };
 
   vendorHash = "sha256-ikCn68wh+46KCEAHjlt7ATrIcPyIpL/WwR0b0rfdWfY=";

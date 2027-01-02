@@ -1,6 +1,7 @@
 {
   lib,
   buildGoModule,
+  fetchurl,
   fetchFromGitHub,
   buildEnv,
   makeBinaryWrapper,
@@ -37,6 +38,8 @@
   config,
   # one of `[ null false "rocm" "cuda" "vulkan" ]`
   acceleration ? null,
+  # Include prebuilt MLX Metal runtime from upstream (see `mlxPayload`'s comment)
+  enableMlx ? stdenv.hostPlatform.isDarwin,
 }:
 
 assert builtins.elem acceleration [
@@ -82,6 +85,7 @@ let
     cudaPackages.cuda_cudart
     cudaPackages.libcublas
     cudaPackages.cccl
+    cudaPackages.cuda_nvml_dev # nvml.h
   ];
 
   vulkanLibs = [
@@ -111,12 +115,12 @@ let
   # vendored in-tree. Pre-stage the pin (tracks upstream's
   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
   # instead of trying to clone over the network in the sandbox.
-  llamaCppVersion = "b11845";
+  llamaCppVersion = "b13665";
   llamaCppSrc = fetchFromGitHub {
     owner = "ggml-org";
     repo = "llama.cpp";
     tag = llamaCppVersion;
-    hash = "sha256-YPAncEPG5acFVPrKHOzw0kxoyPiWbVG56iQINxFroq8=";
+    hash = "sha256-Sk2P6lTXqy+fKyFFCrHHA1FAWRqqLQ6npXsgsohopm4=";
   };
 
   wrapperOptions = [
@@ -152,16 +156,18 @@ let
 in
 goBuild (finalAttrs: {
   pname = "ollama";
-  version = "0.40.11";
+  version = "0.40.26";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ollama";
     repo = "ollama";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-d6Ob7iWxpzJIp+LTpUitNbzW2LpBwxl8i6lmjgGPofw=";
+    hash = "sha256-U00MvCO7sHbWi5V2oaHwRmPgMTBoW35XYhaLeMNduog=";
   };
 
-  vendorHash = "sha256-1mzJrZUHH2ouP6I+LVojHbft7No5AumqKZVq0I/Ubsg=";
+  vendorHash = "sha256-Le4a+EH3Uf7eUMUeeogfnrx/QxBFbMNTmVb7wcY0xWQ=";
   proxyVendor = true;
 
   env =
@@ -306,7 +312,7 @@ goBuild (finalAttrs: {
         -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON \
         -DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP="$TMPDIR/llama-cpp-src" \
         -DOLLAMA_MLX_BACKENDS="" \
-        $cmakeFlags \
+        "''${cmakeFlags[@]}" \
         ${cmakeFlagsCudaArchitectures} \
         ${cmakeFlagsRocmTargets} \
         ${cmakeFlagsBackend}
@@ -331,7 +337,13 @@ goBuild (finalAttrs: {
   postInstall = ''
     mkdir -p $out/lib
     cp -r build/lib/ollama $out/lib/
+  ''
+  + lib.optionalString enableMlx ''
+    tar -xzf ${finalAttrs.passthru.mlxPayload} -C $out/lib/ollama \
+      --exclude='._*' --wildcards 'mlx_metal_v*' 'MLX*_LICENSE'
   '';
+
+  stripExclude = lib.optionals enableMlx [ "lib/ollama/mlx_metal_v*" ];
 
   postFixup =
     # expose runtime libraries necessary to use the gpu
@@ -373,6 +385,13 @@ goBuild (finalAttrs: {
 
   passthru = {
     inherit llamaCppSrc llamaCppVersion;
+    # Nix doesn't have access to Apple's proprietary Metal compiler in the sandbox, but Ollama's
+    # builds have compiled artifacts from it and they use them in their CI, so MLX support
+    # can be similarly enabled for Nix here
+    mlxPayload = fetchurl {
+      url = "https://github.com/ollama/ollama/releases/download/v${finalAttrs.version}/ollama-darwin.tgz";
+      hash = "sha256-k5gpTGdZWcvg4BqodoLcAe/TajjTB+qnzhukuuBAqzx=";
+    };
     tests = {
       inherit ollama;
     }
@@ -396,7 +415,11 @@ goBuild (finalAttrs: {
       + lib.optionalString vulkanRequested ", using Vulkan for generic GPU acceleration";
     homepage = "https://github.com/ollama/ollama";
     changelog = "https://github.com/ollama/ollama/releases/tag/v${finalAttrs.version}";
-    license = licenses.mit;
+    license = [ licenses.mit ] ++ lib.optional enableMlx licenses.asl20; # xgrammar
+    sourceProvenance = [
+      lib.sourceTypes.fromSource
+    ]
+    ++ lib.optional enableMlx lib.sourceTypes.binaryNativeCode;
     platforms =
       if (rocmRequested || cudaRequested || vulkanRequested) then platforms.linux else platforms.unix;
     mainProgram = "ollama";

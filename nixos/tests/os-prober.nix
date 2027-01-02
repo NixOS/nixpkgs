@@ -98,7 +98,7 @@ import ./make-test-python.nix (
             brotli.lib
             desktop-file-utils
             docbook5
-            docbook_xsl_ns
+            docbook-xsl-ns
             hello
             kbd.dev
             kmod.dev
@@ -107,7 +107,7 @@ import ./make-test-python.nix (
             libxml2.bin
             libxslt.bin
             nixos-artwork.wallpapers.simple-dark-gray-bottom
-            nixos-rebuild-ng
+            nixos-rebuild
             ntp
             perlPackages.ConfigIniFiles
             perlPackages.FileSlurp

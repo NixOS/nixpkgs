@@ -1,7 +1,7 @@
 {
   fetchFromGitLab,
   lib,
-  nettle,
+  nettle_3,
   nix-update-script,
   rustPlatform,
   pkg-config,
@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     sqlite
     pcsclite
-    nettle
+    nettle_3 # nettle-sys crate via sequoia-openpgp
   ];
 
   # Most tests rely on gnupg being able to write to /run/user

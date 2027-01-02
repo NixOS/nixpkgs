@@ -11,14 +11,17 @@
   pkg-config,
   jq,
   moreutils,
+  autoPatchelfHook,
   glib-networking,
   openssl,
   webkitgtk_4_1,
   libayatana-appindicator,
+  sqlite,
   actool,
   wrapGAppsHook4,
   desktop-file-utils,
   xdg-utils,
+  cacert,
   nix-update-script,
 }:
 let
@@ -26,16 +29,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rayburst";
-  version = "4.0.1";
+  version = "4.1.4";
 
   src = fetchFromGitHub {
     owner = "AnInsomniacy";
     repo = "rayburst";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ViMwZA3HsouYH7bV5BWPuNrOxT1ySfOruBRIyPrasgw=";
+    hash = "sha256-TfGCkAsvYO7ifgJopWwlVMZEy7/OWmju0J8dN5oEl2A=";
   };
 
-  cargoHash = "sha256-5OkOO9jnI9/CSGN7Bsmbe7S5MGfAPWBGYz1PPYzHWm0=";
+  cargoHash = "sha256-3dQPaBmnNoT90u7e2vRblsiujrOL70zryl1EEE2vFcM=";
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs)
@@ -44,7 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       src
       ;
     inherit pnpm;
-    hash = "sha256-zFV87FMMtJQXcus3p0OQDUQ1yVgJ0RgN2EangBw6Y1s=";
+    hash = "sha256-azHfgUByBqAecTGd9TJYUcUwKP2FF/sgUhmwaeK5EA0=";
     fetcherVersion = 4;
   };
 
@@ -59,18 +62,30 @@ rustPlatform.buildRustPackage (finalAttrs: {
     jq
     moreutils
   ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    autoPatchelfHook
+    wrapGAppsHook4
+  ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ actool ];
 
   # we don't want to wrap aria2c
   dontWrapGApps = true;
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+  buildInputs = [
+    sqlite
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     glib-networking
     openssl
     webkitgtk_4_1
     libayatana-appindicator
+    # the bundled aria2-next binary links libstdc++/libgcc_s dynamically
+    stdenv.cc.cc.lib
   ];
+
+  # `libappindicator-sys` dlopen()s the tray library from the executable, but
+  # it has no DT_NEEDED entry, so autoPatchelfHook cannot discover it.
+  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [ libayatana-appindicator ];
 
   __structuredAttrs = true;
 
@@ -95,11 +110,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
     gappsWrapperArgs+=(
-      --prefix LD_LIBRARY_PATH : ${
-        lib.makeLibraryPath [
-          libayatana-appindicator
-        ]
-      }
       --suffix PATH : ${
         lib.makeBinPath [
           desktop-file-utils
@@ -107,9 +117,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
         ]
       }
       # Tricky way to make the protocol handler desktop file point to the wrapper
-      --set-default APPIMAGE rayburst
+      --set APPIMAGE "$out/bin/rayburst"
     )
     wrapGApp $out/bin/rayburst
+
+    wrapProgram $out/bin/aria2-next \
+      --set-default SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt
   '';
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };

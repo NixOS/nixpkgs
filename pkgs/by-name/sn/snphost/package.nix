@@ -15,16 +15,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "snphost";
-  version = "0.8.0";
+  version = "0.10.0";
 
   src = fetchFromGitHub {
     owner = "virtee";
     repo = "snphost";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DDAAfQOKPsbCfNoen3VZDGCDz23plnRZZLKGSNSynNg=";
+    hash = "sha256-5f7+3pRooplb8/ppIekVjLfdHi2uEc2rfRcD7Hj8XcI=";
   };
 
-  cargoHash = "sha256-zK1gLueNIo9KcABdn/nxMf5vjFHfaqRAG2MfTkYSVI4=";
+  cargoHash = "sha256-GpH0DI7yl8R0IX2JYm+tgBbMCcaW8X/EgEhovr3O3QY=";
 
   nativeBuildInputs = [
     asciidoctor

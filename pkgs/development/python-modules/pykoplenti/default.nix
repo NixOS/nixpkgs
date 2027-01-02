@@ -22,7 +22,10 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-ykTM87YP5M839x4XmpcktLtuCRMo0dQzL2TK5OXDDzk=";
   };
 
-  pythonRelaxDeps = [ "pydantic" ];
+  pythonRelaxDeps = [
+    "pycryptodome"
+    "pydantic"
+  ];
 
   build-system = [ hatchling ];
 

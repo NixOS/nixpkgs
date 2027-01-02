@@ -1,8 +1,4 @@
-{
-  stdenv,
-  lib,
-  callPackage,
-}:
+{ lib, callPackage }:
 let
   common =
     arch:
@@ -11,9 +7,8 @@ let
         bison,
         callPackage,
         curl,
-        fetchgit,
+        fetchzip,
         flex,
-        getopt,
         git,
         gnat14,
         gcc14,
@@ -28,16 +23,9 @@ let
         pname = "coreboot-toolchain-${arch}";
         version = "26.09";
 
-        src = fetchgit {
-          url = "https://review.coreboot.org/coreboot";
-          rev = finalAttrs.version;
-          hash = "sha256-4NA1T7o/pWobo08B89VyuITaYkMVq5e+bTBys07BnrE=";
-          fetchSubmodules = false;
-          leaveDotGit = true;
-          postFetch = ''
-            PATH=${lib.makeBinPath [ getopt ]}:$PATH ${stdenv.shell} $out/util/crossgcc/buildgcc -W > $out/.crossgcc_version
-            rm -rf $out/.git
-          '';
+        src = fetchzip {
+          url = "https://coreboot.org/releases/coreboot-${finalAttrs.version}.tar.xz";
+          hash = "sha256-QnX9Ur0J9vxQQ3BdQDcqqEO3+5gyLgfCaGnWki6JXLM=";
         };
 
         archives = ./stable.nix;
@@ -71,7 +59,7 @@ let
         '';
 
         buildPhase = ''
-          export CROSSGCC_VERSION=$(cat .crossgcc_version)
+          export CROSSGCC_VERSION=$(cat .crossgcc-version)
           make crossgcc-${arch} CPUS=$NIX_BUILD_CORES DEST=$out
         '';
 

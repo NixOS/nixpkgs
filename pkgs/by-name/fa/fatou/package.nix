@@ -9,7 +9,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fatou";
-  version = "0.24.0";
+  version = "1.0.2";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "jolars";
     repo = "fatou";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HoVoWLoakN1oAVPAwd1JPhs9jLn0OP8FEIU+OfurNRA=";
+    hash = "sha256-6gWwAY6h/aoWj4+WakGOayDjfgS0rK32+8bOXOn8OoY=";
   };
 
-  cargoHash = "sha256-Oal6RHJ+aGzvv2vXpij1kOt/r216LFaIXhGLRdtaAfs=";
+  cargoHash = "sha256-IdRy+bxhjjDdc9K+gB05e6teerLPudHSBS3L2px86t0=";
 
   nativeBuildInputs = [
     installShellFiles

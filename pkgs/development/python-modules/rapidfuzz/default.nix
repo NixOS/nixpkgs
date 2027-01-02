@@ -6,6 +6,7 @@
   clang-tools,
   cmake,
   cython,
+  hatch-fancy-pypi-readme,
   ninja,
   scikit-build-core,
   numpy,
@@ -18,28 +19,25 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rapidfuzz";
-  version = "3.14.6";
+  version = "4.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "maxbachmann";
+    owner = "rapidfuzz";
     repo = "RapidFuzz";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yE0YH7WVjULPoxAp5keYIy5/kzdDxpWyHFSMObtCiXA=";
+    hash = "sha256-ZofIos5Zy6STKgcLNpb5DQGFxTYG1SKF5xWwkGgEZM8=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
-      --replace-fail "Cython >=3.1.6, <3.3.0" "Cython >=3.1.6"
-
-    # https://github.com/rapidfuzz/RapidFuzz/commit/377d0c0ace35bbb4683180ebf110414dfff11abb
-    substituteInPlace tests/distance/test_init.py \
-      --replace-fail 'str_len = 2**32' 'str_len = 2**32 - 1'
+      --replace-fail "Cython >=3.1.6, <3.4.0" "Cython >=3.1.6"
   '';
 
   build-system = [
     cmake
     cython
+    hatch-fancy-pypi-readme
     ninja
     scikit-build-core
   ]
@@ -55,10 +53,6 @@ buildPythonPackage (finalAttrs: {
   ];
 
   env.RAPIDFUZZ_BUILD_EXTENSION = 1;
-
-  preBuild = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
-    export CMAKE_ARGS="-DCMAKE_CXX_COMPILER_AR=$AR -DCMAKE_CXX_COMPILER_RANLIB=$RANLIB"
-  '';
 
   optional-dependencies = {
     all = [ numpy ];
@@ -83,8 +77,8 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Rapid fuzzy string matching";
-    homepage = "https://github.com/maxbachmann/RapidFuzz";
-    changelog = "https://github.com/maxbachmann/RapidFuzz/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+    homepage = "https://github.com/rapidfuzz/RapidFuzz";
+    changelog = "https://github.com/rapidfuzz/RapidFuzz/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ dotlambda ];
   };

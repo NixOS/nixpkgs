@@ -15,8 +15,6 @@ buildPythonPackage (finalAttrs: {
   version = "0.4.7";
   pyproject = true;
 
-  __structuredAttrs = true;
-
   src = fetchFromGitHub {
     owner = "nirsimetri";
     repo = "onvif-python";
@@ -24,10 +22,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-srLi8RzEqbV2Qre78d2QvGXXaqzuirhBOAT0wJkPzZE=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "wheel>=0.48.0,<1.0.0" "wheel"
-  '';
+  pythonRemoveBuildSystem = [ "wheel" ];
 
   build-system = [ setuptools ];
 

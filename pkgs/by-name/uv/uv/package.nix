@@ -5,11 +5,14 @@
   fetchFromGitHub,
 
   # buildInputs
+  aws-lc,
   rust-jemalloc-sys,
+  zstd,
 
   # nativeBuildInputs
   installShellFiles,
   makeBinaryWrapper,
+  pkg-config,
 
   buildPackages,
   versionCheckHook,
@@ -19,25 +22,28 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "uv";
-  version = "0.13.5";
+  version = "0.14.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "astral-sh";
     repo = "uv";
     tag = finalAttrs.version;
-    hash = "sha256-SXTusm2EJ49tk03c3vSHcZp3AtAuj9SGOzsMwpnjXDw=";
+    hash = "sha256-P+BcCF7pDaXNIawZPcE2986TWFlI323bC2CHRq8uiaY=";
   };
 
-  cargoHash = "sha256-spQmSFAjNs6pWnw2nd/d3ZysIMK9j+BjDjrwcnUCmWw=";
+  cargoHash = "sha256-Ry4hIAvsCINTrHu0llbGjCGAH3cjcjdgZdsACH9bszw=";
 
   buildInputs = [
+    aws-lc
     rust-jemalloc-sys
+    zstd
   ];
 
   nativeBuildInputs = [
     installShellFiles
     makeBinaryWrapper
+    pkg-config
   ];
 
   cargoBuildFlags = [
@@ -57,12 +63,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
         installShellCompletion --cmd uv \
           --bash <(${emulator} $out/bin/uv generate-shell-completion bash) \
           --fish <(${emulator} $out/bin/uv generate-shell-completion fish) \
+          --nushell <(${emulator} $out/bin/uv generate-shell-completion nushell) \
           --zsh <(${emulator} $out/bin/uv generate-shell-completion zsh)
       ''
     )
     # uvx runs the uv next to it, so the wrapper also covers uvx.
     + ''
-      wrapProgram $out/bin/uv --set-default UV_SYSTEM_CERTS 1
+      wrapProgram $out/bin/uv --set-default UV_TLS_CA_STORE system
     '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];

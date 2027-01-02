@@ -1,24 +1,34 @@
 {
   lib,
+  aws-lc,
   rustPlatform,
   fetchFromGitHub,
   versionCheckHook,
   nix-update-script,
+  pkg-config,
+  zstd,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "datafusion-cli";
-  version = "55.2.0";
+  version = "56.1.0";
 
   src = fetchFromGitHub {
     name = "datafusion-cli-source";
     owner = "apache";
     repo = "datafusion";
     tag = finalAttrs.version;
-    hash = "sha256-YjiGxFBtb3v2yhK2qntU0qp98FKifbI/KIR1JeS+Ipk=";
+    hash = "sha256-ONglL/TWHNT2k267l4AN1pFEOLuS5/5zCyy3GidMbps=";
   };
 
-  cargoHash = "sha256-uMZcNlO2aMdCkGNTlZ6G1adcaC8xBsgmRtees2z6Nj4=";
+  cargoHash = "sha256-H2FuQXLOT7AdYth03ILjphpaMooUCpK0u66f1El2QZ4=";
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [
+    aws-lc
+    zstd
+  ];
 
   buildAndTestSubdir = "datafusion-cli";
 

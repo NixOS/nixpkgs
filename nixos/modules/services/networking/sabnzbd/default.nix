@@ -59,6 +59,8 @@ let
 in
 
 {
+  meta.maintainers = pkgs.sabnzbd.meta.maintainers;
+
   options = {
     services.sabnzbd = {
       enable = mkEnableOption "the sabnzbd server";
@@ -252,14 +254,6 @@ in
                 '';
                 default = "";
                 example = "500M";
-              };
-              html_login = mkOption {
-                type = types.bool;
-                description = ''
-                  Prompt for login with an html login mask if enabled,
-                  otherwise prompt for basic auth (useful for SSO)
-                '';
-                default = true;
               };
               inet_exposure = mkOption {
                 type = enumFromAttrs {
@@ -469,6 +463,18 @@ in
   };
 
   config = mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = !(cfg.settings.misc ? html_login);
+        message = ''
+          SABnzbd 5.2 removed HTTP Basic authentication for the web interface.
+          Remove `services.sabnzbd.settings.misc.html_login` from your configuration.
+          If it was false, review your reverse proxy and `inet_exposure` settings.
+          With `inet_exposure = 5`, local clients can access the web interface without logging in.
+        '';
+      }
+    ];
+
     warnings = lib.optional (cfg.configFile != null) ''
       `sabnzbd.configFile` is deprecated, consider using `sabnzbd.settings` instead.
       If you have values set in `sabnzbd.settings` set, they will be ignored.

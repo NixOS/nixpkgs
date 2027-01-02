@@ -72,7 +72,6 @@
   kbruch = callPackage ./kbruch { };
   kcachegrind = callPackage ./kcachegrind { };
   kcalc = callPackage ./kcalc { };
-  kcalutils = callPackage ./kcalutils { };
   kcharselect = callPackage ./kcharselect { };
   kclock = callPackage ./kclock { };
   kcolorchooser = callPackage ./kcolorchooser { };

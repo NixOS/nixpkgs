@@ -14,19 +14,20 @@
   docbook-xsl-ns,
   libxslt,
   nixosTests,
+  nix-update-script,
 }:
 let
   selinuxSupport = lib.meta.availableOn stdenv.hostPlatform libselinux;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "account-utils";
-  version = "1.4.0";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "thkukuk";
     repo = "account-utils";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-F0jM7qEpUjDjf0FTMfTNbD3WDoBShE0SyhDKzgI2K0k=";
+    hash = "sha256-BcJGzJGsY77q4N23c4AWgdlDRfn0w7uqVvfaUEEZl7k=";
   };
 
   __structuredAttrs = true;
@@ -56,14 +57,17 @@ stdenv.mkDerivation (finalAttrs: {
 
   doCheck = true;
 
-  passthru.tests = {
-    inherit (nixosTests) login-nosuid;
+  passthru = {
+    updateScript = nix-update-script { };
+    tests = {
+      inherit (nixosTests) login-nosuid;
+    };
   };
 
   meta = {
     description = "Services, utilities and PAM modules, which allow authentication and account management on systems with the NoNewPrivs flag set (no setuid/setgid binaries)";
     homepage = "https://github.com/thkukuk/account-utils";
-    changelog = "https://github.com/thkukuk/account-utils/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/thkukuk/account-utils/blob/${finalAttrs.src.tag}/NEWS";
     license =
       with lib.licenses;
       AND [

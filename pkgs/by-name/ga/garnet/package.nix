@@ -8,13 +8,13 @@
 
 buildDotnetModule rec {
   pname = "garnet";
-  version = "2.1.8";
+  version = "2.2.15";
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "garnet";
     tag = "v${version}";
-    hash = "sha256-GomncmLVYQamSOMScJVaT0dlwf59cXBJ/0z1Zil11ig=";
+    hash = "sha256-+9TDGBZ3EHQlv33+og9pVeuYG5UlfXfyWXmExsKLzm0=";
   };
 
   projectFile = "main/GarnetServer/GarnetServer.csproj";

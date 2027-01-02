@@ -3,7 +3,7 @@
   boto3,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   pylibmc,
   pymongo,
   pytest-xprocess,
@@ -19,13 +19,13 @@ buildPythonPackage (finalAttrs: {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "pallets";
+    owner = "pallets-eco";
     repo = "cachelib";
     tag = finalAttrs.version;
     hash = "sha256-egAg0X4xpbvtiAXU6Cu/IIs8/GJAy5i73gLIkdnvOmc=";
   };
 
-  build-system = [ flit-core ];
+  build-system = [ flit-core_3 ];
 
   optional-dependencies = {
     dynamodb = [ boto3 ];
@@ -56,7 +56,7 @@ buildPythonPackage (finalAttrs: {
 
   meta = {
     description = "Collection of cache libraries in the same API interface";
-    homepage = "https://github.com/pallets/cachelib";
+    homepage = "https://github.com/pallets-eco/cachelib";
     changelog = "https://github.com/pallets-eco/cachelib/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.bsd3;
     maintainers = [ ];

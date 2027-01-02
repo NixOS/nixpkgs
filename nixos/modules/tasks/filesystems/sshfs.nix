@@ -12,6 +12,6 @@
       {
         programs.fuse.enable = true;
 
-        system.fsPackages = [ pkgs.sshfs ];
+        system.fsPackages = [ pkgs.sshfs-fuse ];
       };
 }

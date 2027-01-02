@@ -6,11 +6,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pdfcrack";
-  version = "0.21";
+  version = "0.22";
 
   src = fetchurl {
     url = "mirror://sourceforge/pdfcrack/pdfcrack/pdfcrack-${finalAttrs.version}.tar.gz";
-    hash = "sha256-JvANSvy3C1g5BHvG9i5CUwc6xDe9tSbwHowEsiDpd2I=";
+    hash = "sha256-Ts+nUxgciKXqMW0gTfxQbpIKnWENteQn//N4NjlcOmc=";
   };
 
   installPhase = ''

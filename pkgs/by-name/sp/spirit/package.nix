@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "spirit";
-  version = "0.18.0";
+  version = "0.21.0";
 
   src = fetchFromGitHub {
     owner = "block";
     repo = "spirit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-QU1CWDXryWDwoUwPNFfm2BJtXyzleV5iBAb0GSAl7Jo=";
+    hash = "sha256-HqyOFWZUfsGDDPEArqb2rZhCIfwuBjhD6Go04xuz/e0=";
   };
 
-  vendorHash = "sha256-TNrHUAHE1+J1mvi5jpXEAG62a9wSukl7c1T9rxcGFEY=";
+  vendorHash = "sha256-LQmTf6ifFdFIF5HX8ii53wTkW+z5pTML5Ert0UA2zeU=";
 
   subPackages = [ "cmd/spirit" ];
 

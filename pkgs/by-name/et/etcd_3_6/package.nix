@@ -1,6 +1,7 @@
 {
   buildGoModule,
   fetchFromGitHub,
+  fetchpatch,
   installShellFiles,
   lib,
   nixosTests,
@@ -9,11 +10,11 @@
 }:
 
 let
-  version = "3.6.15";
-  etcdSrcHash = "sha256-rnipUdLe5cZNouEuk86Wl8GDav3pk3stuGYj1ZTjy90=";
-  etcdCtlVendorHash = "sha256-2rWlwRaZ00iZqE2IHQtICmVVN6DvRNPYtnmqSS8fU0E=";
-  etcdUtlVendorHash = "sha256-bhnYxDB8xB7As938IVlvHAViqxlLKIDjye17VD5tPiQ=";
-  etcdServerVendorHash = "sha256-p0ka3KRlfaQmK3UPwjNICdtqjixgvs1oTQWxY0pOrq8=";
+  version = "3.6.18";
+  etcdSrcHash = "sha256-mbhVPc59LxJzLvhRdzhYTyGopOKdZnZ9C32t/KKgyoA=";
+  etcdCtlVendorHash = "sha256-ddrFuPqyOYEkWzR22tiGy26/OqPqjKwLp7PJomik1xQ=";
+  etcdUtlVendorHash = "sha256-lnFPXhCpzs9OKQ+e/BAZGB+tbHJ/iWSey1RNhmiSp+I=";
+  etcdServerVendorHash = "sha256-LVrS1Y8xcPVueG4iOb4r2noWSU9K8VvZqAXScPuUlnE=";
 
   src = fetchFromGitHub {
     owner = "etcd-io";
@@ -50,6 +51,17 @@ let
     __darwinAllowLocalNetworking = true;
 
     modRoot = "./server";
+
+    patches = [
+      (fetchpatch {
+        name = "go_1_27.patch";
+        url = "https://github.com/etcd-io/etcd/commit/b5b40fba5e69f6662fff673d1ffe5c2ce2e3b863.patch";
+        includes = [
+          "server/embed/config_test.go"
+        ];
+        hash = "sha256-mNboTMWuK9Y6/7bBXflOcxGIPnBjTqIctBKNXgKzSCU=";
+      })
+    ];
 
     preInstall = ''
       mv $GOPATH/bin/{server,etcd}

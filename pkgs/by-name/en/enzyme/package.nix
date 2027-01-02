@@ -7,13 +7,13 @@
 }:
 llvmPackages.stdenv.mkDerivation rec {
   pname = "enzyme";
-  version = "0.0.303";
+  version = "0.0.318";
 
   src = fetchFromGitHub {
     owner = "EnzymeAD";
     repo = "Enzyme";
     rev = "v${version}";
-    hash = "sha256-L/Ais8bWWlst2r0qRrPyK5Rr3FqmmlKK0lpnDZPsPDM=";
+    hash = "sha256-+1P+hRAkoR4ORcKI06GiysKNvlv6ur7sFClKYWTsTSo=";
   };
 
   postPatch = ''

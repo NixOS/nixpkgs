@@ -7,12 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ip2location";
-  version = "8.11.0";
+  version = "8.12.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-REFJp0H2V113Ec9UFM+4HwxE+DDi6Uq5aNdGZfi6qjE=";
+    hash = "sha256-PhFM3nurdDKDK4jL52ps7oNbNIdCGXh4XJa4eJXmULg=";
   };
 
   build-system = [ setuptools ];

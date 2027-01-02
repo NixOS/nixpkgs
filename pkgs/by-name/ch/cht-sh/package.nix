@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   unstableGitUpdater,
+  bashNonInteractive,
   makeWrapper,
   curl,
   ncurses,
@@ -14,7 +15,14 @@ stdenv.mkDerivation {
   pname = "cht.sh";
   version = "0-unstable-2026-09-22";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of cht.sh
+  ];
 
   src = fetchFromGitHub {
     owner = "chubin";

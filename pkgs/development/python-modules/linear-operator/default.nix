@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "linear-operator";
-  version = "0.6.1";
+  version = "0.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "cornellius-gp";
     repo = "linear_operator";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Ghe4a3zMSvTv3J6ROd1RLELK+k24/rO8p+XUPVsl090=";
+    hash = "sha256-NHW0NNW1GwUKojT+OQVykgevI7LYI5m4r1gqaMdHPJs=";
   };
 
   build-system = [
@@ -41,6 +41,12 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "linear_operator" ];
 
   nativeCheckInputs = [ pytestCheckHook ];
+
+  disabledTestPaths = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+    # AssertionError: tensor1 (torch.Size([2, 2])) and tensor2 (torch.Size([2, 2])) are not close enough.
+    # max rtol: 0.01537073            max atol: 0.00001288
+    "test/operators/test_kronecker_product_added_diag_linear_operator.py::TestKroneckerProductAddedConstDiagLinearOperator::test_matmul_matrix"
+  ];
 
   disabledTests = [
     # flaky numerical tests

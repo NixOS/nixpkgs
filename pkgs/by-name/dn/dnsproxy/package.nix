@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "dnsproxy";
-  version = "0.86.0";
+  version = "0.87.2";
 
   src = fetchFromGitHub {
     owner = "AdguardTeam";
     repo = "dnsproxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c3sc1x/uagGkky9PSCx2jZJoJFJu5cCYgQsUi9Xi5Jc=";
+    hash = "sha256-hiU/tjP+mHJnsNlRLHwmrs4NriXBJm5ExIo898lOf74=";
   };
 
-  vendorHash = "sha256-ARWclLxJPv48IjKpwG0g0i4cRQJYWomlI6nwDziVwi0=";
+  vendorHash = "sha256-vy3tV6wa8npWnYOhjNYi6gp00N65A1OXd27TycE0LOE=";
 
   ldflags = [
     "-s"

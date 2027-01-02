@@ -43,9 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "Viskores_INSTALL_SHARE_DIR" "share/viskores")
   ];
 
-  passthru.tests.cmake-config = testers.hasCmakeConfigModules {
-    moduleNames = [ "Viskores" ];
-    package = finalAttrs.finalPackage;
+  passthru.tests = {
+    pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
+    cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
   };
 
   meta = {
@@ -55,5 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ qbisi ];
+    pkgConfigModules = [ "viskores" ];
+    cmakeConfigModules = [ "Viskores" ];
   };
 })

@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fast-float";
-  version = "8.3.2";
+  version = "9.0.2";
 
   src = fetchFromGitHub {
     owner = "fastfloat";
     repo = "fast_float";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-HnxLKPATEMGZoUvsbtEv/inmQr4AzwWfChP3UDDeUJA=";
+    hash = "sha256-s4ReDfHGEoxGAR+le3apeWB+hXPWlUODeNM4XhHrVX0=";
   };
 
   nativeBuildInputs = [ cmake ];

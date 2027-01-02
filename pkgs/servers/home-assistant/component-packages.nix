@@ -2,7 +2,7 @@
 # Do not edit!
 
 {
-  version = "2026.10.4";
+  version = "2026.12.4";
   components = {
     "3_day_blinds" =
       ps: with ps; [
@@ -10,6 +10,35 @@
     "abode" =
       ps: with ps; [
         jaraco-abode
+      ];
+    "abrp" =
+      ps: with ps; [
+        aioabrp
+        aiohasupervisor
+        aiousbwatcher
+        bleak
+        bleak-retry-connector
+        bluetooth-adapters
+        bluetooth-auto-recovery
+        bluetooth-data-tools
+        cronsim
+        dbus-fast
+        gazetteer-matcher
+        ha-ffmpeg
+        habluetooth
+        hass-nabucasa
+        hassil
+        home-assistant-intents
+        ifaddr
+        matter-ble-proxy
+        matter-python-client
+        mutagen
+        openai
+        pymicro-vad
+        pyspeex-noise
+        pyturbojpeg
+        securetar
+        serialx
       ];
     "acaia" =
       ps: with ps; [
@@ -76,6 +105,9 @@
       ps: with ps; [
         advantage-air
       ];
+    "aeg" =
+      ps: with ps; [
+      ];
     "aemet" =
       ps: with ps; [
         aemet-opendata
@@ -86,6 +118,20 @@
     "aep_texas" =
       ps: with ps; [
       ];
+    "aerosmart" =
+      ps:
+      with ps;
+      [
+        aerosmart-modbus
+        aiohasupervisor
+        aiousbwatcher
+        ifaddr
+        modbus-connection
+        pymodbus
+        serialx
+        tmodbus
+      ]
+      ++ modbus-connection.optional-dependencies.tmodbus;
     "aftership" =
       ps: with ps; [
         pyaftership
@@ -189,6 +235,9 @@
     "airzone" =
       ps: with ps; [
         aioairzone
+        aiohasupervisor
+        ifaddr
+        paho-mqtt
       ];
     "airzone_cloud" =
       ps: with ps; [
@@ -216,6 +265,10 @@
       ps: with ps; [
         aioamazondevices
       ];
+    "alpha_bidet_infrared" =
+      ps: with ps; [
+        infrared-protocols
+      ];
     "alpha_vantage" =
       ps: with ps; [
         alpha-vantage
@@ -226,7 +279,7 @@
       ];
     "amazon_polly" =
       ps: with ps; [
-        boto3
+        aiobotocore
       ];
     "amberelectric" =
       ps: with ps; [
@@ -252,6 +305,7 @@
       ps: with ps; [
         aiohasupervisor
         fnv-hash-fast
+        ifaddr
         psutil-home-assistant
         sqlalchemy
       ];
@@ -297,17 +351,23 @@
       ];
     "anthropic" =
       ps: with ps; [
+        aiohasupervisor
         anthropic
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         pymicro-vad
         pyspeex-noise
       ];
     "anwb_energie" =
       ps: with ps; [
+      ];
+    "any_list" =
+      ps: with ps; [
+        aioanylist
       ];
     "aosmith" =
       ps: with ps; [
@@ -364,6 +424,9 @@
     "aqualogic" =
       ps: with ps; [
         aqualogic
+      ];
+    "aquarite_neopool" =
+      ps: with ps; [
       ];
     "aquostv" =
       ps: with ps; [
@@ -432,6 +495,7 @@
       ps: with ps; [
         aiohasupervisor
         arwn-client
+        ifaddr
         paho-mqtt
       ];
     "aseko_pool_live" =
@@ -440,20 +504,24 @@
       ];
     "assist_pipeline" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         pymicro-vad
         pyspeex-noise
       ];
     "assist_satellite" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         pymicro-vad
         pyspeex-noise
@@ -491,6 +559,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -515,6 +584,7 @@
         aiohasupervisor
         aiousbwatcher
         aurorapy
+        ifaddr
         serialx
       ];
     "aussie_broadband" =
@@ -584,12 +654,14 @@
         aiobotocore
         aiohasupervisor
         cronsim
+        ifaddr
         securetar
       ];
     "axis" =
       ps: with ps; [
         aiohasupervisor
         axis
+        ifaddr
         paho-mqtt
       ];
     "axle_energy" =
@@ -628,6 +700,7 @@
       ps: with ps; [
         aiohasupervisor
         cronsim
+        ifaddr
         securetar
       ];
     "baf" =
@@ -658,9 +731,16 @@
     "bayesian" =
       ps: with ps; [
       ];
+    "bayrol_neopool" =
+      ps: with ps; [
+      ];
     "bbox" =
       ps: with ps; [
         pybbox
+      ];
+    "benq_projector_infrared" =
+      ps: with ps; [
+        infrared-protocols
       ];
     "besen" =
       ps: with ps; [
@@ -789,6 +869,7 @@
         bluetooth-data-tools
         dbus-fast
         habluetooth
+        ifaddr
         serialx
       ];
     "bluetooth_adapters" =
@@ -849,6 +930,16 @@
         serialx
         zeroconf
       ];
+    "bluetti_modbus" =
+      ps:
+      with ps;
+      [
+        bluetti-modbus
+        modbus-connection
+        pymodbus
+        tmodbus
+      ]
+      ++ modbus-connection.optional-dependencies.tmodbus;
     "bmw_connected_drive" =
       ps: with ps; [
       ];
@@ -866,6 +957,10 @@
         ifaddr
         zeroconf
       ];
+    "bosch_smart_camera" =
+      ps: with ps; [
+        bosch-shc-camera-client
+      ];
     "brands" =
       ps: with ps; [
       ];
@@ -881,13 +976,17 @@
     "brel_home" =
       ps: with ps; [
       ];
+    "brilix_neopool" =
+      ps: with ps; [
+      ];
     "bring" =
       ps: with ps; [
         bring-api
       ];
     "broadlink" =
       ps: with ps; [
-      ]; # missing inputs: broadlink-async
+        broadlink-async
+      ];
     "brother" =
       ps: with ps; [
         brother
@@ -969,6 +1068,13 @@
     "burbank_water_and_power" =
       ps: with ps; [
       ];
+    "busybar" =
+      ps:
+      with ps;
+      [
+        busylib
+      ]
+      ++ busylib.optional-dependencies.aiohttp;
     "button" =
       ps: with ps; [
       ];
@@ -998,6 +1104,9 @@
         py-canary
       ];
     "carrier" =
+      ps: with ps; [
+      ];
+    "casatelli" =
       ps: with ps; [
       ];
     "casper_glow" =
@@ -1074,6 +1183,9 @@
     "cert_expiry" =
       ps: with ps; [
       ];
+    "certikin_neopool" =
+      ps: with ps; [
+      ];
     "chacon_dio" =
       ps: with ps; [
         dio-chacon-wifi-api
@@ -1116,6 +1228,15 @@
       ps: with ps; [
         chess-com-api
       ];
+    "chirpstack" =
+      ps:
+      with ps;
+      [
+        chirpstack-api
+        lorawan-connection
+        lorawan-connection
+      ]
+      ++ lorawan-connection.optional-dependencies.chirpstack;
     "cielo_home" =
       ps: with ps; [
         cielo-connect-api
@@ -1165,6 +1286,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -1294,14 +1416,12 @@
     "cribl" =
       ps: with ps; [
       ];
+    "croma_infrared" =
+      ps: with ps; [
+        infrared-protocols
+      ];
     "crownstone" =
       ps: with ps; [
-        aiohasupervisor
-        aiousbwatcher
-        crownstone-cloud
-        crownstone-sse
-        crownstone-uart
-        serialx
       ];
     "currencylayer" =
       ps: with ps; [
@@ -1313,9 +1433,16 @@
     "dacia" =
       ps: with ps; [
       ];
+    "dagen_neopool" =
+      ps: with ps; [
+      ];
     "daikin" =
       ps: with ps; [
         pydaikin
+      ];
+    "daikin_infrared" =
+      ps: with ps; [
+        infrared-protocols
       ];
     "danfoss_air" =
       ps: with ps; [
@@ -1341,8 +1468,11 @@
     "deako" =
       ps: with ps; [
         ifaddr
-        pydeako
+        pydeako-community
         zeroconf
+      ];
+    "debug_console" =
+      ps: with ps; [
       ];
     "debugpy" =
       ps: with ps; [
@@ -1427,6 +1557,7 @@
         aiohasupervisor
         aiousbwatcher
         denon-rs232
+        ifaddr
         serialx
       ];
     "denonavr" =
@@ -1497,7 +1628,7 @@
       ];
     "discogs" =
       ps: with ps; [
-        discogs-client
+        python3-discogs-client
       ];
     "discord" =
       ps: with ps; [
@@ -1585,12 +1716,14 @@
       ps: with ps; [
         aiohasupervisor
         dropmqttapi
+        ifaddr
         paho-mqtt
       ];
     "dropbox" =
       ps: with ps; [
         aiohasupervisor
         cronsim
+        ifaddr
         python-dropbox-api
         securetar
       ];
@@ -1603,11 +1736,13 @@
         aiohasupervisor
         aiousbwatcher
         dsmr-parser
+        ifaddr
         serialx
       ];
     "dsmr_reader" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
       ];
     "duckdns" =
@@ -1642,6 +1777,17 @@
       ps: with ps; [
         infrared-protocols
       ];
+    "e3dc" =
+      ps:
+      with ps;
+      [
+        e3dc-ess-modbus
+        ifaddr
+        modbus-connection
+        pymodbus
+        tmodbus
+      ]
+      ++ modbus-connection.optional-dependencies.tmodbus;
     "eafm" =
       ps: with ps; [
         aioeafm
@@ -1681,6 +1827,10 @@
       ps: with ps; [
         pyeconet
       ];
+    "ecosmart" =
+      ps: with ps; [
+        aioecosmart
+      ];
     "ecospar" =
       ps: with ps; [
       ];
@@ -1705,6 +1855,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         pysml
         serialx
       ];
@@ -1738,6 +1889,10 @@
     "electric_kiwi" =
       ps: with ps; [
         electrickiwi-api
+      ];
+    "electrolux" =
+      ps: with ps; [
+        electrolux-group-developer-sdk
       ];
     "elevenlabs" =
       ps: with ps; [
@@ -1822,6 +1977,10 @@
       ps: with ps; [
         energyzero
       ];
+    "engie_be" =
+      ps: with ps; [
+        aioengiebelgium
+      ];
     "enigma2" =
       ps: with ps; [
         openwebifpy
@@ -1831,6 +1990,7 @@
         aiohasupervisor
         aiousbwatcher
         enocean-async
+        ifaddr
         serialx
       ];
     "enphase_envoy" =
@@ -1981,6 +2141,7 @@
         dbus-fast
         eurotronic-cometblue-ha
         habluetooth
+        ifaddr
         serialx
       ];
     "event" =
@@ -1993,6 +2154,9 @@
       ps: with ps; [
         pyeverlights
       ];
+    "everything_smart_home" =
+      ps: with ps; [
+      ];
     "evil_genius_labs" =
       ps: with ps; [
         pyevilgenius
@@ -2001,6 +2165,39 @@
       ps: with ps; [
         evohome-async
       ];
+    "exicom_spin_ble" =
+      ps:
+      with ps;
+      [
+        aioesphomeapi
+        aiohasupervisor
+        aioruuvigateway
+        aioshelly
+        aiousbwatcher
+        bleak
+        bleak-esphome
+        bleak-retry-connector
+        bleak-smlight
+        bluetooth-adapters
+        bluetooth-auto-recovery
+        bluetooth-data-tools
+        dbus-fast
+        esphome-dashboard-api
+        gazetteer-matcher
+        ha-ffmpeg
+        habluetooth
+        hassil
+        home-assistant-intents
+        ifaddr
+        mutagen
+        pymicro-vad
+        pysmlight
+        pyspeex-noise
+        serialx
+        spinev-ble
+        zeroconf
+      ]
+      ++ spinev-ble.optional-dependencies.bleak;
     "ezviz" =
       ps: with ps; [
         ha-ffmpeg
@@ -2096,8 +2293,6 @@
       ];
     "fitbit" =
       ps: with ps; [
-        fitbit
-        fitbit-web-api
       ];
     "fivem" =
       ps: with ps; [
@@ -2148,6 +2343,7 @@
         aiohasupervisor
         aiousbwatcher
         flexit-modbus
+        ifaddr
         modbus-connection
         pymodbus
         serialx
@@ -2165,9 +2361,38 @@
       ps: with ps; [
         pyflic
       ];
+    "flic_button" =
+      ps: with ps; [
+        aioesphomeapi
+        aiohasupervisor
+        aioruuvigateway
+        aioshelly
+        aiousbwatcher
+        bleak
+        bleak-esphome
+        bleak-retry-connector
+        bleak-smlight
+        bluetooth-adapters
+        bluetooth-auto-recovery
+        bluetooth-data-tools
+        dbus-fast
+        esphome-dashboard-api
+        gazetteer-matcher
+        ha-ffmpeg
+        habluetooth
+        hassil
+        home-assistant-intents
+        ifaddr
+        mutagen
+        pyflic-ble
+        pymicro-vad
+        pysmlight
+        pyspeex-noise
+        serialx
+        zeroconf
+      ];
     "flipr" =
       ps: with ps; [
-        flipr-api
       ];
     "flo" =
       ps: with ps; [
@@ -2205,9 +2430,16 @@
       ps: with ps; [
         watchdog
       ];
+    "fonte_flamme" =
+      ps: with ps; [
+      ];
     "foobot" =
       ps: with ps; [
         foobot-async
+      ];
+    "foreca" =
+      ps: with ps; [
+        pyforeca
       ];
     "forecast_solar" =
       ps: with ps; [
@@ -2257,6 +2489,9 @@
       ps: with ps; [
         fressnapftracker
       ];
+    "frigidaire" =
+      ps: with ps; [
+      ];
     "fritz" =
       ps:
       with ps;
@@ -2282,8 +2517,8 @@
       with ps;
       [
         fronius-modbus
+        fronius-solarapi
         modbus-connection
-        pyfronius
         pymodbus
         tmodbus
       ]
@@ -2307,9 +2542,14 @@
       ps: with ps; [
         ayla-iot-unofficial
       ];
+    "fujitsu_infrared" =
+      ps: with ps; [
+        infrared-protocols
+      ];
     "fully_kiosk" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
         python-fullykiosk
       ];
@@ -2472,6 +2712,9 @@
       ps: with ps; [
         goalzero
       ];
+    "godin" =
+      ps: with ps; [
+      ];
     "gogogate2" =
       ps: with ps; [
         ismartgate
@@ -2501,6 +2744,7 @@
         bluetooth-data-tools
         dbus-fast
         habluetooth
+        ifaddr
         matter-ble-proxy
         matter-python-client
         pyturbojpeg
@@ -2509,26 +2753,33 @@
     "google_assistant_sdk" =
       ps: with ps; [
         gassist-text
+        gazetteer-matcher
+        hassil
+        home-assistant-intents
       ];
     "google_cloud" =
       ps: with ps; [
         google-cloud-speech
         google-cloud-texttospeech
+        sentence-stream
       ];
     "google_drive" =
       ps: with ps; [
         aiohasupervisor
         cronsim
+        ifaddr
         python-google-drive-api
         securetar
       ];
     "google_generative_ai_conversation" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         google-genai
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         pymicro-vad
         pyspeex-noise
@@ -2567,7 +2818,7 @@
       ];
     "google_travel_time" =
       ps: with ps; [
-        google-maps-routing
+        python-google-maps-routing-api
       ];
     "google_weather" =
       ps: with ps; [
@@ -2575,6 +2826,7 @@
       ];
     "google_wifi" =
       ps: with ps; [
+        googlewifiapi
       ];
     "govee_ble" =
       ps: with ps; [
@@ -2618,6 +2870,10 @@
     "gpslogger" =
       ps: with ps; [
       ];
+    "grandstream_home" =
+      ps: with ps; [
+        grandstream-home-api
+      ];
     "graphite" =
       ps: with ps; [
       ];
@@ -2638,6 +2894,7 @@
       ps: with ps; [
         aiohasupervisor
         greencell-client
+        ifaddr
         paho-mqtt
       ];
     "greeneye_monitor" =
@@ -2681,6 +2938,7 @@
     "hardkernel" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         psutil-home-assistant
       ];
     "hardware" =
@@ -2702,14 +2960,26 @@
     "harvey" =
       ps: with ps; [
       ];
+    "hase_iq" =
+      ps: with ps; [
+        pyhaseiq
+      ];
     "hassio" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
       ];
     "havana_shade" =
       ps: with ps; [
       ];
     "haveibeenpwned" =
+      ps: with ps; [
+      ];
+    "haven_iaq" =
+      ps: with ps; [
+        haveniaq
+      ];
+    "hayward_neopool" =
       ps: with ps; [
       ];
     "hddtemp" =
@@ -2740,6 +3010,10 @@
     "helty" =
       ps: with ps; [
         pyhelty
+      ];
+    "helty_cloud" =
+      ps: with ps; [
+        pyheltycloud
       ];
     "heos" =
       ps: with ps; [
@@ -2816,13 +3090,16 @@
     "homeassistant_alerts" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
       ];
     "homeassistant_connect_zbt2" =
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
         ha-silabs-firmware-client
+        ifaddr
         psutil-home-assistant
+        pygbl
         serialx
         universal-silabs-flasher
       ];
@@ -2831,7 +3108,9 @@
         aiohasupervisor
         aiousbwatcher
         ha-silabs-firmware-client
+        ifaddr
         psutil-home-assistant
+        pygbl
         serialx
         universal-silabs-flasher
       ];
@@ -2840,6 +3119,8 @@
         aiohasupervisor
         aiousbwatcher
         ha-silabs-firmware-client
+        ifaddr
+        pygbl
         serialx
         universal-silabs-flasher
       ];
@@ -2848,7 +3129,9 @@
         aiohasupervisor
         aiousbwatcher
         ha-silabs-firmware-client
+        ifaddr
         psutil-home-assistant
+        pygbl
         serialx
         universal-silabs-flasher
       ];
@@ -2857,7 +3140,9 @@
         aiohasupervisor
         aiousbwatcher
         ha-silabs-firmware-client
+        ifaddr
         psutil-home-assistant
+        pygbl
         serialx
         universal-silabs-flasher
       ];
@@ -2953,10 +3238,22 @@
       ps: with ps; [
         python-hpilo
       ];
-    "hr_energy_qube" =
+    "hp_printer" =
       ps: with ps; [
-        python-qube-heatpump
+        aiohpprinter
       ];
+    "hr_energy_qube" =
+      ps:
+      with ps;
+      [
+        ifaddr
+        modbus-connection
+        pymodbus
+        python-qube-heatpump
+        tmodbus
+        zeroconf
+      ]
+      ++ modbus-connection.optional-dependencies.tmodbus;
     "html5" =
       ps: with ps; [
         py-vapid
@@ -3068,6 +3365,10 @@
       ps: with ps; [
         pydrawise
       ];
+    "hydroquebec_peak" =
+      ps: with ps; [
+        hydropeak-opendata
+      ];
     "hyperion" =
       ps: with ps; [
         hyperion-py
@@ -3078,7 +3379,7 @@
       ];
     "ialarm" =
       ps: with ps; [
-        pyialarm
+        pyasyncialarm
       ];
     "iammeter" =
       ps: with ps; [
@@ -3266,6 +3567,7 @@
       ps: with ps; [
         aiohasupervisor
         elkoep-aio-mqtt
+        ifaddr
         paho-mqtt
       ];
     "influxdb" =
@@ -3333,6 +3635,7 @@
         aiohasupervisor
         aiousbwatcher
         home-assistant-frontend
+        ifaddr
         insteon-frontend-home-assistant
         pyinsteon
         serialx
@@ -3354,11 +3657,28 @@
     "intent_script" =
       ps: with ps; [
       ];
+    "intesis_modbus" =
+      ps:
+      with ps;
+      [
+        aiohasupervisor
+        aiousbwatcher
+        ifaddr
+        intesis-gw-modbus
+        modbus-connection
+        pymodbus
+        serialx
+        tmodbus
+      ]
+      ++ modbus-connection.optional-dependencies.tmodbus;
     "intesishome" =
       ps: with ps; [
         pyintesishome
       ];
     "inventor" =
+      ps: with ps; [
+      ];
+    "invicta" =
       ps: with ps; [
       ];
     "iometer" =
@@ -3530,6 +3850,9 @@
       ps: with ps; [
         python-join-api
       ];
+    "jotul" =
+      ps: with ps; [
+      ];
     "juicenet" =
       ps: with ps; [
       ];
@@ -3551,6 +3874,14 @@
         tmodbus
       ]
       ++ modbus-connection.optional-dependencies.tmodbus;
+    "kaco_rs485" =
+      ps: with ps; [
+        aiohasupervisor
+        aiousbwatcher
+        ifaddr
+        kaco-serial
+        serialx
+      ];
     "kaiser_nienhaus" =
       ps: with ps; [
       ];
@@ -3711,6 +4042,9 @@
         krakenex
         pykrakenapi
       ];
+    "kripsol_neopool" =
+      ps: with ps; [
+      ];
     "krispol" =
       ps: with ps; [
       ];
@@ -3797,6 +4131,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         serialx
         ultraheat-api
       ];
@@ -3953,6 +4288,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         lg-rs232-tv
         serialx
       ];
@@ -3963,6 +4299,10 @@
     "librenms" =
       ps: with ps; [
         aiolibrenms
+      ];
+    "libresync" =
+      ps: with ps; [
+        aiolibresync
       ];
     "lichess" =
       ps: with ps; [
@@ -4024,10 +4364,12 @@
       ];
     "litellm" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         openai
         pymicro-vad
@@ -4046,10 +4388,12 @@
       ];
     "llama_cpp" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         openai
         pymicro-vad
@@ -4098,6 +4442,7 @@
       ];
     "london_air" =
       ps: with ps; [
+        pylondonair
       ];
     "london_underground" =
       ps: with ps; [
@@ -4124,6 +4469,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         loqedapi
         matter-ble-proxy
         matter-python-client
@@ -4134,6 +4480,10 @@
         pyturbojpeg
         securetar
         serialx
+      ];
+    "lorawan" =
+      ps: with ps; [
+        lorawan-connection
       ];
     "lovelace" =
       ps: with ps; [
@@ -4196,6 +4546,7 @@
     "manual_mqtt" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
       ];
     "map_tiles" =
@@ -4207,6 +4558,19 @@
     "marantz_infrared" =
       ps: with ps; [
         infrared-protocols
+      ];
+    "marantz_rs232" =
+      ps: with ps; [
+        aiohasupervisor
+        aiousbwatcher
+        ifaddr
+        marantz-rs232
+        serialx
+      ];
+    "marketplace" =
+      ps: with ps; [
+        aiogithubapi
+        home-assistant-frontend
       ];
     "martec" =
       ps: with ps; [
@@ -4236,6 +4600,7 @@
         bluetooth-data-tools
         dbus-fast
         habluetooth
+        ifaddr
         matter-ble-proxy
         matter-python-client
         serialx
@@ -4362,6 +4727,7 @@
       ];
     "meraki" =
       ps: with ps; [
+        meraki
       ];
     "message_bird" =
       ps: with ps; [
@@ -4385,7 +4751,7 @@
       ];
     "meteoalarm" =
       ps: with ps; [
-        meteoalertapi
+        meteoalarmapi
       ];
     "meteoclimatic" =
       ps: with ps; [
@@ -4414,6 +4780,10 @@
     "miele" =
       ps: with ps; [
         pymiele
+      ];
+    "mijn_farmad_apotheek" =
+      ps: with ps; [
+        aiofarmad
       ];
     "mijndomein_energie" =
       ps: with ps; [
@@ -4499,6 +4869,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -4528,6 +4899,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         phone-modem
         serialx
       ];
@@ -4556,6 +4928,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         pymonoprice
         serialx
       ];
@@ -4576,6 +4949,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         monzopy
@@ -4673,26 +5047,31 @@
     "mqtt" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
       ];
     "mqtt_eventstream" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
       ];
     "mqtt_json" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
       ];
     "mqtt_room" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
       ];
     "mqtt_statestream" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
       ];
     "msteams" =
@@ -4708,7 +5087,9 @@
       ];
     "music_assistant" =
       ps: with ps; [
+        aiohasupervisor
         ha-ffmpeg
+        ifaddr
         music-assistant-client
         mutagen
       ];
@@ -4738,6 +5119,7 @@
     "mysensors" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
         pymysensors
       ];
@@ -4757,6 +5139,10 @@
       ps: with ps; [
         nad-receiver
       ];
+    "nad_infrared" =
+      ps: with ps; [
+        infrared-protocols
+      ];
     "nam" =
       ps: with ps; [
         nettigo-air-monitor
@@ -4771,6 +5157,10 @@
     "nasweb" =
       ps: with ps; [
         webio-api
+      ];
+    "nature_remo" =
+      ps: with ps; [
+        aionatureremo
       ];
     "neato" =
       ps: with ps; [
@@ -4787,9 +5177,19 @@
       ps: with ps; [
       ];
     "neopool" =
-      ps: with ps; [
+      ps:
+      with ps;
+      [
+        aiohasupervisor
+        aiousbwatcher
+        ifaddr
+        modbus-connection
         neopool-modbus
-      ];
+        pymodbus
+        serialx
+        tmodbus
+      ]
+      ++ modbus-connection.optional-dependencies.tmodbus;
     "ness_alarm" =
       ps: with ps; [
         nessclient
@@ -4816,6 +5216,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -5045,6 +5446,9 @@
     "ogeneral" =
       ps: with ps; [
       ];
+    "ogeneral_infrared" =
+      ps: with ps; [
+      ];
     "ohmconnect" =
       ps: with ps; [
         defusedxml
@@ -5053,15 +5457,47 @@
       ps: with ps; [
         ohme
       ];
+    "okok_scale" =
+      ps: with ps; [
+        aioesphomeapi
+        aiohasupervisor
+        aioruuvigateway
+        aioshelly
+        aiousbwatcher
+        bleak
+        bleak-esphome
+        bleak-retry-connector
+        bleak-smlight
+        bluetooth-adapters
+        bluetooth-auto-recovery
+        bluetooth-data-tools
+        dbus-fast
+        esphome-dashboard-api
+        gazetteer-matcher
+        ha-ffmpeg
+        habluetooth
+        hassil
+        home-assistant-intents
+        ifaddr
+        mutagen
+        okokscale
+        pymicro-vad
+        pysmlight
+        pyspeex-noise
+        serialx
+        zeroconf
+      ];
     "olimpia_splendid" =
       ps: with ps; [
       ];
     "ollama" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         ollama
         pymicro-vad
@@ -5106,6 +5542,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -5134,6 +5571,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -5170,10 +5608,12 @@
       ];
     "open_router" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         openai
         pymicro-vad
@@ -5182,10 +5622,12 @@
       ];
     "openai_conversation" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         openai
         pymicro-vad
@@ -5344,6 +5786,7 @@
         ha-silabs-firmware-client
         ifaddr
         psutil-home-assistant
+        pygbl
         pyroute2
         python-otbr-api
         serialx
@@ -5388,6 +5831,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -5401,10 +5845,12 @@
       ];
     "ovhcloud_ai_endpoints" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         openai
         pymicro-vad
@@ -5431,6 +5877,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -5516,8 +5963,13 @@
     "pglab" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
         pypglab
+      ];
+    "philips_infrared" =
+      ps: with ps; [
+        infrared-protocols
       ];
     "philips_js" =
       ps: with ps; [
@@ -5533,6 +5985,7 @@
       ];
     "picotts" =
       ps: with ps; [
+        py-nanotts
       ];
     "pinecil" =
       ps: with ps; [
@@ -5571,6 +6024,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -5606,6 +6060,9 @@
     "plum_lightpad" =
       ps: with ps; [
       ];
+    "plus_home" =
+      ps: with ps; [
+      ];
     "pocketcasts" =
       ps: with ps; [
         pycketcasts
@@ -5622,6 +6079,12 @@
       ps: with ps; [
         poolsense
       ];
+    "poolstar_neopool" =
+      ps: with ps; [
+      ];
+    "poolwatch_neopool" =
+      ps: with ps; [
+      ];
     "portainer" =
       ps: with ps; [
         pyportainer
@@ -5636,6 +6099,12 @@
     "powerfox_local" =
       ps: with ps; [
         powerfox
+      ];
+    "powersensor_au" =
+      ps: with ps; [
+        ifaddr
+        powersensor-local
+        zeroconf
       ];
     "powerwall" =
       ps: with ps; [
@@ -5741,7 +6210,7 @@
       ];
     "proxmoxve" =
       ps: with ps; [
-        proxmoxer
+        aioproxmox
       ];
     "proxy" =
       ps: with ps; [
@@ -5818,6 +6287,7 @@
     "qbus" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
         qbusmqttapi
       ];
@@ -5906,6 +6376,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -5923,7 +6394,6 @@
       ];
     "radio_browser" =
       ps: with ps; [
-        pycountry
         radios
       ];
     "radio_frequency" =
@@ -5938,6 +6408,10 @@
       ps: with ps; [
         pyrainbird
       ];
+    "rainbowminer" =
+      ps: with ps; [
+        rainbowminer-api-client
+      ];
     "rainforest_eagle" =
       ps: with ps; [
         aioeagle
@@ -5948,6 +6422,7 @@
         aiohasupervisor
         aioraven
         aiousbwatcher
+        ifaddr
         serialx
       ];
     "rainmachine" =
@@ -5992,7 +6467,9 @@
         aiohasupervisor
         aiousbwatcher
         ha-silabs-firmware-client
+        ifaddr
         psutil-home-assistant
+        pygbl
         serialx
         universal-silabs-flasher
       ];
@@ -6070,6 +6547,7 @@
       ];
     "reolink" =
       ps: with ps; [
+        ha-ffmpeg
         reolink-aio
       ];
     "repairs" =
@@ -6098,6 +6576,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         pyrfxtrx
         serialx
       ];
@@ -6123,7 +6602,7 @@
       ];
     "rituals_perfume_genie" =
       ps: with ps; [
-        pyrituals
+        ritualsgenie
       ];
     "rmvtransport" =
       ps: with ps; [
@@ -6165,12 +6644,16 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         momonga
         serialx
       ];
     "rova" =
       ps: with ps; [
         rova
+      ];
+    "royal1915" =
+      ps: with ps; [
       ];
     "rpi_power" =
       ps: with ps; [
@@ -6191,6 +6674,7 @@
         aiohasupervisor
         aiorussound
         aiousbwatcher
+        ifaddr
         serialx
       ];
     "russound_rnet" =
@@ -6209,6 +6693,7 @@
         bluetooth-data-tools
         dbus-fast
         habluetooth
+        ifaddr
         serialx
       ];
     "ruuvitag_ble" =
@@ -6251,7 +6736,7 @@
       ];
     "saj" =
       ps: with ps; [
-        pysaj
+        aiosaj
       ];
     "samsam" =
       ps: with ps; [
@@ -6260,6 +6745,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         samsung-exlink
         serialx
       ];
@@ -6272,12 +6758,9 @@
       with ps;
       [
         async-upnp-client
-        getmac
         ifaddr
-        samsungctl
         samsungtvws
       ]
-      ++ samsungctl.optional-dependencies.websocket
       ++ samsungtvws.optional-dependencies.async
       ++ samsungtvws.optional-dependencies.encrypted;
     "sanix" =
@@ -6330,6 +6813,10 @@
     "script" =
       ps: with ps; [
       ];
+    "seafile" =
+      ps: with ps; [
+        aioseafile
+      ];
     "search" =
       ps: with ps; [
       ];
@@ -6347,6 +6834,11 @@
     "sense" =
       ps: with ps; [
         sense-energy
+      ];
+    "sensecap_lorawan" =
+      ps: with ps; [
+        lorawan-connection
+        sensecap-lorawan
       ];
     "sensibo" =
       ps: with ps; [
@@ -6497,6 +6989,7 @@
         aiohasupervisor
         asyncssh
         cronsim
+        ifaddr
         securetar
       ];
     "sharkiq" =
@@ -6547,8 +7040,13 @@
     "silla_prism" =
       ps: with ps; [
         aiohasupervisor
+        ifaddr
         paho-mqtt
         pysillaprism
+      ];
+    "silvercrest_infrared" =
+      ps: with ps; [
+        infrared-protocols
       ];
     "simplefin" =
       ps: with ps; [
@@ -6581,6 +7079,10 @@
     "sisyphus" =
       ps: with ps; [
         sisyphus-control
+      ];
+    "skoda" =
+      ps: with ps; [
+        skoda-public-api
       ];
     "sky_hub" =
       ps: with ps; [
@@ -6666,6 +7168,10 @@
       ps: with ps; [
         pysmarty2
       ];
+    "smartyplants" =
+      ps: with ps; [
+        pysmartyplants
+      ];
     "smhi" =
       ps: with ps; [
         pysmhi
@@ -6682,6 +7188,7 @@
         bluetooth-data-tools
         dbus-fast
         habluetooth
+        ifaddr
         pysmlight
         serialx
       ];
@@ -6738,8 +7245,12 @@
       ps:
       with ps;
       [
+        aiohasupervisor
+        aiousbwatcher
+        ifaddr
         modbus-connection
         pymodbus
+        serialx
         sofar-modbus
         tmodbus
       ]
@@ -6758,6 +7269,7 @@
       [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         modbus-connection
         pymodbus
         serialx
@@ -6776,6 +7288,10 @@
     "solax" =
       ps: with ps; [
         solax
+      ];
+    "solyx_energy_cloud" =
+      ps: with ps; [
+        solyx-energy-api-client
       ];
     "soma" =
       ps: with ps; [
@@ -6808,6 +7324,10 @@
         sonos-websocket
         spotifyaio
         zeroconf
+      ];
+    "sony_infrared" =
+      ps: with ps; [
+        infrared-protocols
       ];
     "sony_projector" =
       ps: with ps; [
@@ -6931,6 +7451,36 @@
         discovery30303
         ifaddr
       ];
+    "steamvr_base_station" =
+      ps: with ps; [
+        aioesphomeapi
+        aiohasupervisor
+        aioruuvigateway
+        aioshelly
+        aiousbwatcher
+        bleak
+        bleak-esphome
+        bleak-retry-connector
+        bleak-smlight
+        bluetooth-adapters
+        bluetooth-auto-recovery
+        bluetooth-data-tools
+        dbus-fast
+        esphome-dashboard-api
+        gazetteer-matcher
+        ha-ffmpeg
+        habluetooth
+        hassil
+        home-assistant-intents
+        ifaddr
+        lighthouse-ble
+        mutagen
+        pymicro-vad
+        pysmlight
+        pyspeex-noise
+        serialx
+        zeroconf
+      ];
     "steinway_lyngdorf" =
       ps: with ps; [
       ];
@@ -6971,6 +7521,9 @@
         psutil-home-assistant
         pysuezv2
         sqlalchemy
+      ];
+    "sugar_valley" =
+      ps: with ps; [
       ];
     "sun" =
       ps: with ps; [
@@ -7069,6 +7622,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -7154,6 +7708,10 @@
       ps: with ps; [
         tami4edgeapi
       ];
+    "tank_utility" =
+      ps: with ps; [
+        tank-utility
+      ];
     "tankerkoenig" =
       ps: with ps; [
         aiotankerkoenig
@@ -7166,6 +7724,7 @@
       ps: with ps; [
         aiohasupervisor
         hatasmota
+        ifaddr
         paho-mqtt
       ];
     "tautulli" =
@@ -7188,12 +7747,8 @@
         aiotedee
       ];
     "telegram" =
-      ps:
-      with ps;
-      [
-        python-telegram-bot
-      ]
-      ++ python-telegram-bot.optional-dependencies.socks;
+      ps: with ps; [
+      ];
     "telegram_bot" =
       ps:
       with ps;
@@ -7205,6 +7760,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         pyteleinfo
         serialx
       ];
@@ -7246,7 +7802,6 @@
       ps: with ps; [
         aioesphomeapi
         aiohasupervisor
-        aiopowerwall
         aioruuvigateway
         aioshelly
         aiousbwatcher
@@ -7356,6 +7911,14 @@
       ps: with ps; [
         ttn-client
       ];
+    "thethingsnetwork_lorawan" =
+      ps:
+      with ps;
+      [
+        lorawan-connection
+        lorawan-connection
+      ]
+      ++ lorawan-connection.optional-dependencies.tts;
     "thingspeak" =
       ps: with ps; [
         thingspeak
@@ -7391,6 +7954,36 @@
     "tile" =
       ps: with ps; [
         pytile
+      ];
+    "tile_ble" =
+      ps: with ps; [
+        aioesphomeapi
+        aiohasupervisor
+        aioruuvigateway
+        aioshelly
+        aiousbwatcher
+        bleak
+        bleak-esphome
+        bleak-retry-connector
+        bleak-smlight
+        bluetooth-adapters
+        bluetooth-auto-recovery
+        bluetooth-data-tools
+        dbus-fast
+        esphome-dashboard-api
+        gazetteer-matcher
+        ha-ffmpeg
+        habluetooth
+        hassil
+        home-assistant-intents
+        ifaddr
+        mutagen
+        pymicro-vad
+        pysmlight
+        pyspeex-noise
+        serialx
+        tile-ble
+        zeroconf
       ];
     "tilt_ble" =
       ps: with ps; [
@@ -7435,6 +8028,9 @@
     "timer" =
       ps: with ps; [
       ];
+    "timer_list" =
+      ps: with ps; [
+      ];
     "tmb" =
       ps: with ps; [
         tmb
@@ -7460,6 +8056,7 @@
         bluetooth-data-tools
         dbus-fast
         habluetooth
+        ifaddr
         serialx
         togrill-bluetooth
       ];
@@ -7478,6 +8075,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         serialx
         tonewinner-rs232
       ];
@@ -7498,6 +8096,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -7610,6 +8209,10 @@
       ps: with ps; [
         triggercmd
       ];
+    "trimlight" =
+      ps: with ps; [
+        aiotrimlight
+      ];
     "trmnl" =
       ps: with ps; [
         trmnl
@@ -7618,6 +8221,9 @@
       ps: with ps; [
         ha-ffmpeg
         mutagen
+      ];
+    "turbofonte" =
+      ps: with ps; [
       ];
     "tuya" =
       ps: with ps; [
@@ -7707,6 +8313,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         serialx
         upb-lib
       ];
@@ -7751,6 +8358,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         serialx
       ];
     "usgs_earthquakes_feed" =
@@ -7797,6 +8405,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         serialx
         velbus-aio
       ];
@@ -7908,11 +8517,17 @@
       ps: with ps; [
         aiovodafone
       ];
+    "voice_support" =
+      ps: with ps; [
+        aiohasupervisor
+        ifaddr
+      ];
     "voicerss" =
       ps: with ps; [
       ];
     "voip" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
@@ -7988,6 +8603,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -8043,6 +8659,8 @@
     "webostv" =
       ps: with ps; [
         aiowebostv
+        async-upnp-client
+        ifaddr
       ];
     "websocket_api" =
       ps: with ps; [
@@ -8075,6 +8693,9 @@
         async-upnp-client
         ifaddr
         wiim
+      ];
+    "wij_vergelijken_energie" =
+      ps: with ps; [
       ];
     "wilight" =
       ps: with ps; [
@@ -8109,6 +8730,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -8149,6 +8771,9 @@
     "worxlandroid" =
       ps: with ps; [
       ];
+    "wpalacontrol" =
+      ps: with ps; [
+      ];
     "ws66i" =
       ps: with ps; [
         pyws66i
@@ -8159,10 +8784,12 @@
       ];
     "wyoming" =
       ps: with ps; [
+        aiohasupervisor
         gazetteer-matcher
         ha-ffmpeg
         hassil
         home-assistant-intents
+        ifaddr
         mutagen
         pymicro-vad
         pyspeex-noise
@@ -8227,6 +8854,10 @@
       ps: with ps; [
         pymitv
       ];
+    "xiaomi_weather" =
+      ps: with ps; [
+        xiaomi-weather
+      ];
     "xmpp" =
       ps: with ps; [
         emoji
@@ -8257,6 +8888,7 @@
         hass-nabucasa
         hassil
         home-assistant-intents
+        ifaddr
         matter-ble-proxy
         matter-python-client
         mutagen
@@ -8387,6 +9019,8 @@
         aiohasupervisor
         aiousbwatcher
         ha-silabs-firmware-client
+        ifaddr
+        pygbl
         serialx
         universal-silabs-flasher
         zha
@@ -8429,6 +9063,7 @@
       ps: with ps; [
         aiohasupervisor
         aiousbwatcher
+        ifaddr
         serialx
         zwave-js-server-python
       ];
@@ -8443,14 +9078,17 @@
   # components listed in tests/components for which all dependencies are packaged
   supportedComponentsWithTests = [
     "abode"
+    "abrp"
     "acaia"
     "accuweather"
     "acmeda"
     "actron_air"
     "adax"
     "adguard"
+    "ads"
     "advantage_air"
     "aemet"
+    "aerosmart"
     "aftership"
     "agent_dvr"
     "ai_task"
@@ -8477,7 +9115,9 @@
     "alert"
     "alexa"
     "alexa_devices"
+    "alpha_bidet_infrared"
     "altruist"
+    "amazon_polly"
     "amberelectric"
     "ambient_network"
     "ambient_station"
@@ -8490,6 +9130,7 @@
     "anova"
     "anthemav"
     "anthropic"
+    "any_list"
     "aosmith"
     "apache_kafka"
     "apcupsd"
@@ -8537,8 +9178,10 @@
     "bang_olufsen"
     "battery"
     "bayesian"
+    "benq_projector_infrared"
     "besen"
     "binary_sensor"
+    "bitcoin"
     "bitvis"
     "blackbird"
     "blebox"
@@ -8550,13 +9193,16 @@
     "bluetooth"
     "bluetooth_adapters"
     "bluetooth_le_tracker"
+    "bluetti_modbus"
     "bmw_connected_drive"
     "bond"
     "bosch_alarm"
     "bosch_shc"
+    "bosch_smart_camera"
     "brands"
     "braviatv"
     "bring"
+    "broadlink"
     "brother"
     "brottsplatskartan"
     "brunt"
@@ -8564,6 +9210,7 @@
     "bsblan"
     "bthome"
     "buienradar"
+    "busybar"
     "button"
     "caldav"
     "calendar"
@@ -8578,6 +9225,7 @@
     "chacon_dio"
     "chef_iq"
     "chess_com"
+    "chirpstack"
     "cielo_home"
     "citybikes"
     "clicksend_tts"
@@ -8604,14 +9252,18 @@
     "counter"
     "cover"
     "cpuspeed"
+    "croma_infrared"
     "crownstone"
     "cync"
     "daikin"
+    "daikin_infrared"
+    "danfoss_air"
     "data_grand_lyon"
     "datadog"
     "date"
     "datetime"
     "deako"
+    "debug_console"
     "debugpy"
     "deconz"
     "decora_wifi"
@@ -8657,12 +9309,14 @@
     "dwd_weather_warnings"
     "dynalite"
     "dyson_infrared"
+    "e3dc"
     "eafm"
     "earn_e_p1"
     "easyenergy"
     "ecobee"
     "ecoforest"
     "econet"
+    "ecosmart"
     "ecovacs"
     "ecowitt"
     "edifier_infrared"
@@ -8674,11 +9328,13 @@
     "ekeybionyx"
     "electrasmart"
     "electric_kiwi"
+    "electrolux"
     "elevenlabs"
     "elgato"
     "elkm1"
     "elmax"
     "elvia"
+    "emby"
     "emoncms"
     "emoncms_history"
     "emonitor"
@@ -8690,12 +9346,14 @@
     "energy"
     "energyid"
     "energyzero"
+    "engie_be"
     "enigma2"
     "enocean"
     "enphase_envoy"
     "envertech_evt800"
     "environment_canada"
     "envisalink"
+    "ephember"
     "epic_games_store"
     "epion"
     "epson"
@@ -8709,6 +9367,7 @@
     "everlights"
     "evil_genius_labs"
     "evohome"
+    "exicom_spin_ble"
     "ezviz"
     "faa_delays"
     "facebook"
@@ -8735,6 +9394,7 @@
     "flexit"
     "flexit_bacnet"
     "flic"
+    "flic_button"
     "flipr"
     "flo"
     "flow_it"
@@ -8745,6 +9405,7 @@
     "folder"
     "folder_watcher"
     "foobot"
+    "foreca"
     "forecast_solar"
     "forked_daapd"
     "foscam"
@@ -8761,6 +9422,7 @@
     "frontier_silicon"
     "fuelprices_dk"
     "fujitsu_fglair"
+    "fujitsu_infrared"
     "fully_kiosk"
     "fumis"
     "fyta"
@@ -8812,6 +9474,7 @@
     "govee_light_local"
     "gpsd"
     "gpslogger"
+    "grandstream_home"
     "graphite"
     "gree"
     "gree_infrared"
@@ -8820,6 +9483,7 @@
     "greeneye_monitor"
     "group"
     "growatt_server"
+    "gtfs"
     "guardian"
     "guntamatic"
     "habitica"
@@ -8829,12 +9493,15 @@
     "hardware"
     "harman_luxury"
     "harmony"
+    "hase_iq"
     "hassio"
+    "haven_iaq"
     "hddtemp"
     "hdfury"
     "hdmi_cec"
     "hegel"
     "helty"
+    "helty_cloud"
     "heos"
     "here_travel_time"
     "hikvision"
@@ -8865,6 +9532,7 @@
     "honeywell_string_lights"
     "hortimax"
     "hotspring"
+    "hp_printer"
     "hr_energy_qube"
     "html5"
     "http"
@@ -8880,6 +9548,7 @@
     "huum"
     "hvv_departures"
     "hydrawise"
+    "hydroquebec_peak"
     "hyperion"
     "hypontech"
     "ialarm"
@@ -8920,6 +9589,7 @@
     "intellifire"
     "intent"
     "intent_script"
+    "intesis_modbus"
     "intesishome"
     "iometer"
     "ios"
@@ -8947,10 +9617,13 @@
     "justnimbus"
     "jvc_projector"
     "kaco_modbus"
+    "kaco_rs485"
     "kaleidescape"
     "karakeep"
+    "keba"
     "keenetic_ndms2"
     "kegtron"
+    "keyboard_remote"
     "keymitt_ble"
     "kiosker"
     "kira"
@@ -8987,6 +9660,7 @@
     "lg_tv_rs232"
     "libre_hardware_monitor"
     "librenms"
+    "libresync"
     "lichess"
     "lidarr"
     "liebherr"
@@ -9014,6 +9688,7 @@
     "london_underground"
     "lookin"
     "loqed"
+    "lorawan"
     "lovelace"
     "luci"
     "luftdaten"
@@ -9029,6 +9704,8 @@
     "manual_mqtt"
     "map_tiles"
     "marantz_infrared"
+    "marantz_rs232"
+    "marketplace"
     "marytts"
     "mastodon"
     "matrix"
@@ -9052,6 +9729,7 @@
     "met_eireann"
     "meteo_france"
     "meteo_lt"
+    "meteoalarm"
     "meteoclimatic"
     "metoffice"
     "mfi"
@@ -9059,6 +9737,7 @@
     "microsoft"
     "midea"
     "miele"
+    "mijn_farmad_apotheek"
     "mikrotik"
     "mill"
     "min_max"
@@ -9103,10 +9782,13 @@
     "mystrom"
     "mythicbeastsdns"
     "myuplink"
+    "nad"
+    "nad_infrared"
     "nam"
     "namecheapdns"
     "nanoleaf"
     "nasweb"
+    "nature_remo"
     "neato"
     "nederlandse_spoorwegen"
     "neopool"
@@ -9132,6 +9814,7 @@
     "nmap_tracker"
     "nmbs"
     "no_ip"
+    "noaa_tides"
     "nobo_hub"
     "nordpool"
     "notify"
@@ -9155,6 +9838,7 @@
     "occupancy"
     "octoprint"
     "ohme"
+    "okok_scale"
     "ollama"
     "omie"
     "omnilogic"
@@ -9212,6 +9896,7 @@
     "persistent_notification"
     "person"
     "pglab"
+    "philips_infrared"
     "philips_js"
     "pi_hole"
     "picnic"
@@ -9231,6 +9916,7 @@
     "power"
     "powerfox"
     "powerfox_local"
+    "powersensor_au"
     "powerwall"
     "prana"
     "private_ble_device"
@@ -9272,6 +9958,7 @@
     "radio_frequency"
     "radiotherm"
     "rainbird"
+    "rainbowminer"
     "rainforest_eagle"
     "rainforest_raven"
     "rainmachine"
@@ -9333,10 +10020,12 @@
     "scrape"
     "screenlogic"
     "script"
+    "seafile"
     "search"
     "season"
     "select"
     "sense"
+    "sensecap_lorawan"
     "sensibo"
     "sensirion_ble"
     "sensor"
@@ -9357,10 +10046,13 @@
     "sighthound"
     "signal_messenger"
     "silla_prism"
+    "silvercrest_infrared"
     "simplefin"
     "simplepush"
     "simplisafe"
     "siren"
+    "skoda"
+    "sky_hub"
     "sky_remote"
     "skybell"
     "slack"
@@ -9375,6 +10067,7 @@
     "smartthings"
     "smarttub"
     "smarty"
+    "smartyplants"
     "smhi"
     "smlight"
     "smtp"
@@ -9388,11 +10081,13 @@
     "solarlog"
     "solarman"
     "solax"
+    "solyx_energy_cloud"
     "soma"
     "somfy_mylink"
     "sonarr"
     "songpal"
     "sonos"
+    "sony_infrared"
     "soundtouch"
     "spaceapi"
     "spc"
@@ -9412,6 +10107,7 @@
     "statsd"
     "steam_online"
     "steamist"
+    "steamvr_base_station"
     "stiebel_eltron"
     "stookwijzer"
     "stream"
@@ -9436,6 +10132,7 @@
     "syncthing"
     "syncthru"
     "synology_dsm"
+    "syslog"
     "system_bridge"
     "system_health"
     "system_log"
@@ -9446,6 +10143,7 @@
     "tailscale"
     "tailwind"
     "tami4"
+    "tank_utility"
     "tankerkoenig"
     "tasmota"
     "tautulli"
@@ -9469,16 +10167,19 @@
     "thermobeacon"
     "thermopro"
     "thethingsnetwork"
+    "thethingsnetwork_lorawan"
     "thread"
     "threema"
     "threshold"
     "tibber"
     "tile"
+    "tile_ble"
     "tilt_ble"
     "tilt_pi"
     "time"
     "time_date"
     "timer"
+    "timer_list"
     "tod"
     "todo"
     "todoist"
@@ -9508,13 +10209,16 @@
     "transport_nsw"
     "trend"
     "triggercmd"
+    "trimlight"
     "trmnl"
     "tts"
     "tuya"
     "twentemilieu"
     "twilio"
+    "twilio_call"
     "twinkly"
     "twitch"
+    "ubus"
     "uhoo"
     "uk_transport"
     "ukraine_alarm"
@@ -9560,6 +10264,7 @@
     "vizio"
     "vlc_telnet"
     "vodafone_station"
+    "voice_support"
     "voicerss"
     "voip"
     "volkszaehler"
@@ -9612,6 +10317,7 @@
     "xiaomi_aqara"
     "xiaomi_ble"
     "xiaomi_miio"
+    "xiaomi_weather"
     "xthings_cloud"
     "yale"
     "yale_smart_alarm"

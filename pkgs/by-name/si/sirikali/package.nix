@@ -10,7 +10,7 @@
   kdePackages,
   fscrypt,
   gocryptfs,
-  sshfs,
+  sshfs-fuse,
   libgcrypt,
   libsecret,
   withKWallet ? true,
@@ -44,13 +44,14 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   qtWrapperArgs = [
-    "--prefix PATH : ${
-      lib.makeBinPath [
-        fscrypt
-        gocryptfs
-        sshfs
-      ]
-    }"
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [
+      fscrypt
+      gocryptfs
+      sshfs-fuse
+    ])
   ];
 
   doCheck = true;

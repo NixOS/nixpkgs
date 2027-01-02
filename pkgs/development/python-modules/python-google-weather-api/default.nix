@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "python-google-weather-api";
-  version = "0.0.9";
+  version = "0.0.11";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tronikos";
     repo = "python-google-weather-api";
     tag = "v${version}";
-    hash = "sha256-3svxsg4xt+/G7WZcFMQl3ROLGzCdppFOhuSxZFDCBMM=";
+    hash = "sha256-jHM+t+pJSNERgByH1sA1ZMTD7GZVBCQYugyjl69kGvA=";
   };
 
   build-system = [ setuptools ];

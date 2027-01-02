@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   mkLibretroCore,
   libxext,
@@ -26,7 +27,7 @@ mkLibretroCore {
     "-C"
     "bsnes"
     "target=libretro"
-    "platform=linux"
+    "platform=${if stdenv.hostPlatform.isDarwin then "macos" else "linux"}"
   ];
 
   postBuild = "cd bsnes/out";

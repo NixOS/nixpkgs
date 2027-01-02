@@ -7,7 +7,7 @@
   libxml2,
   gtk3,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_42,
   desktop-file-utils,
   wrapGAppsHook3,
@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     desktop-file-utils
     docbook_xml_dtd_42
-    docbook_xsl
+    docbook-xsl-nons
     libxslt
     pkg-config
     wrapGAppsHook3

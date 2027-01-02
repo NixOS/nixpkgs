@@ -24,7 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   src = fetchFromGitHub {
     owner = "SableClient";
-    repo = "Sable";
+    repo = "Sable-Legacy";
     tag = "v${finalAttrs.version}";
     hash = "sha256-RwYKaJ4k2lqXjVSPN/o0Qw8GIGnXfb6acCpva36qQoM=";
   };
@@ -69,12 +69,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   meta = {
     description = "An almost stable Matrix client";
-    homepage = "https://github.com/SableClient/Sable";
-    changelog = "https://github.com/SableClient/Sable/releases/tag/v${finalAttrs.version}";
+    homepage = "https://github.com/SableClient/Sable-Legacy";
+    changelog = "https://github.com/SableClient/Sable-Legacy/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.agpl3Only;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [
       fugi
     ];
+    problems.removal = {
+      message = "Sable 1 is no longer maintained upstream and has been succeeded by Sable 2, packaged as sable-next. Sable 2 does not import Sable 1 sessions, so you will need to sign in again after switching.";
+      urls = [ "https://github.com/SableClient/Sable-Legacy#readme" ];
+    };
   };
 })

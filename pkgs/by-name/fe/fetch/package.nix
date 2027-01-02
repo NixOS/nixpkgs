@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fetch";
-  version = "2.3.0";
+  version = "3.0.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "areofyl";
     repo = "fetch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YEHvV07d02SzYO+lGT0Q+NkVoQNqxapBZfh44NOf/cw=";
+    hash = "sha256-C++blAWwUyGgNe32jXySATX4I/bbkFTXwuBNkWAgZUw=";
   };
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];

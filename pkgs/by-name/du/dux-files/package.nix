@@ -1,6 +1,7 @@
 {
   lib,
-  buildGoLatestModule,
+  buildGo127Module,
+  dux-qt-runtime,
   fetchFromGitHub,
   installShellFiles,
   makeWrapper,
@@ -9,13 +10,13 @@
   bubblewrap,
   ffmpegthumbnailer,
   poppler-utils,
-  quickshell,
+  qt6,
+  withPdfPreview ? lib.meta.availableOn stdenv.hostPlatform qt6.qtwebengine,
 }:
 
-# Upstream requires Go 1.27, while the default buildGoModule still uses Go 1.26.
-buildGoLatestModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "dux-files";
-  version = "2.0.0";
+  version = "2.2.1";
 
   __structuredAttrs = true;
 
@@ -24,17 +25,17 @@ buildGoLatestModule (finalAttrs: {
     repo = "dux-files";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-RH7H1mdX8Iswh69kcXOlfKw05MvBvqNC0UHaTr9VVso=";
+    hash = "sha256-i6M2LOhgk+LsdatM59lsLtDefkV/7pbEXrsuE/mWew8=";
   };
 
   modRoot = "core";
-  vendorHash = "sha256-FiRXQZtakQYiPn0ZqK+k+rG5ZcoaDm16T5t6Ankq/h8=";
+  vendorHash = "sha256-ivhVk8/BTbi+47Z+gkTqqVgClNecGBzAwpvMSxinlvM=";
 
   subPackages = [ "cmd/dfiles" ];
   tags = [ "withshell" ];
 
   postPatch = ''
-    make -C core sync-shell
+    make -C core QTRUNTIME=0 sync-shell
   '';
 
   ldflags = [
@@ -74,19 +75,24 @@ buildGoLatestModule (finalAttrs: {
       $out/lib/systemd/user/dfiles.service \
       --replace-fail /usr/bin/dfiles $out/bin/dfiles
 
-    wrapProgram $out/bin/dfiles \
-      --prefix PATH : ${
-        lib.makeBinPath [
-          quickshell
-          bubblewrap
-          ffmpegthumbnailer
-          poppler-utils
-        ]
-      }
+    ${dux-qt-runtime.wrapDuxApp {
+      program = "dfiles";
+      # QtQuick.Pdf is shipped with Qt WebEngine.
+      extraQtPackages = lib.optional withPdfPreview qt6.qtwebengine;
+      extraArgs = ''
+        --prefix PATH : ${
+          lib.makeBinPath [
+            bubblewrap
+            ffmpegthumbnailer
+            poppler-utils
+          ]
+        }
+      '';
+    }}
 
     # pkexec authorizes the executable behind the wrapper.
     substituteInPlace $out/share/polkit-1/actions/dev.duxlabs.files.policy \
-      --replace-fail /usr/bin/dfiles $out/bin/.dfiles-wrapped
+      --replace-fail /usr/bin/dfiles $out/libexec/dfiles
   ''
   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd dfiles \
@@ -98,7 +104,7 @@ buildGoLatestModule (finalAttrs: {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "File manager for Wayland built with Quickshell and Go";
+    description = "File manager for Wayland built with Qt Quick and Go";
     homepage = "https://github.com/duxlabs-dev/dux-files";
     changelog = "https://github.com/duxlabs-dev/dux-files/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;

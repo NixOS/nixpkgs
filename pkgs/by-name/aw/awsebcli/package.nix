@@ -18,8 +18,10 @@ let
           hash = "sha256-NC4n21SmYW3RiS7QuzWXoifO4z3C2FVgQm3xf8qQcFg=";
         };
         patches = [ ];
+        postPatch = "";
         build-system = old.build-system or [ ] ++ (with python.pkgs; [ setuptools ]);
         doCheck = false;
+        meta.changelog = "";
       });
     };
   };
@@ -27,7 +29,7 @@ in
 
 python.pkgs.buildPythonApplication (finalAttrs: {
   pname = "awsebcli";
-  version = "3.27.3";
+  version = "3.27.8";
   pyproject = true;
   doInstallCheck = true;
 
@@ -35,7 +37,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     owner = "aws";
     repo = "aws-elastic-beanstalk-cli";
     tag = finalAttrs.version;
-    hash = "sha256-p7W9HoFND28jcqrMp7cFOzmarxvcA3wFhrOCHyvoj5E=";
+    hash = "sha256-N3vR6UswoEKdYDq2CKarYk+rze3THR1QPPnykS0QztQ=";
   };
 
   pythonRelaxDeps = [
@@ -45,6 +47,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     "pathspec"
     "packaging"
     "PyYAML"
+    "python-dateutil"
     "six"
     "termcolor"
     "urllib3"
@@ -63,6 +66,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     requests
     semantic-version
     setuptools
+    six
     tabulate
     termcolor
     wcwidth

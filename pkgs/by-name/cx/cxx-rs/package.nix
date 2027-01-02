@@ -10,6 +10,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cxx-rs";
   version = "1.0.194";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "dtolnay";
     repo = "cxx";
@@ -20,7 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoLock.lockFile = ./Cargo.lock;
 
   postPatch = ''
-    cp ${./Cargo.lock} Cargo.lock
+    cp ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   cargoBuildFlags = [

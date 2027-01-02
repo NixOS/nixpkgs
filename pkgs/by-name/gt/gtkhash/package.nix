@@ -10,9 +10,7 @@
   gtk3,
   glib,
   openssl,
-  nettle,
   libb2,
-  libgcrypt,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -38,9 +36,12 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     glib
     openssl
-    nettle
     libb2
-    libgcrypt
+  ];
+
+  mesonFlags = [
+    (lib.mesonBool "libcrypto" true)
+    (lib.mesonBool "gcrypt" false)
   ];
 
   strictDeps = true;

@@ -14,6 +14,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-vGse/J/H52JPrR2DUtcuknvg+6IWC7Jbtri9bGNwv0M=";
   };
 
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail 'allegro-config' '${lib.getExe' allegro "allegro-config"}'
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [ allegro ];
 
   makeFlags = [

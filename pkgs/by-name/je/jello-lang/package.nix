@@ -44,6 +44,9 @@ python3Packages.buildPythonApplication {
     (lib.makeBinPath [ jellyfish ])
   ];
 
+  # package name does not match to avoid colliding with the existing jello package
+  dontCheckPythonMetadata = true;
+
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 
   meta = {

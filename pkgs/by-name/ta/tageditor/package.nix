@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tageditor";
-  version = "3.9.11";
+  version = "3.9.12";
 
   src = fetchFromGitHub {
     owner = "martchus";
     repo = "tageditor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5hOflEaBABu2vjrl0bPFhWHK65+yvoXzQAlb8Ealq+o=";
+    hash = "sha256-CI0/cWZ06oYEZRVrZYoevMAHRmgyBw+wUMsTjBYicrs=";
   };
 
   nativeBuildInputs = [

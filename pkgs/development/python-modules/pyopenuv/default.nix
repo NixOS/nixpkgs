@@ -9,7 +9,7 @@
   poetry-core,
   pytest-aiohttp,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
 }:
 
 buildPythonPackage rec {
@@ -38,7 +38,7 @@ buildPythonPackage rec {
     aresponses
     pytest-asyncio
     pytest-aiohttp
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   disabledTestPaths = [

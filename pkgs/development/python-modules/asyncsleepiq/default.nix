@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "asyncsleepiq";
-  version = "1.7.2";
+  version = "1.9.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-m0Is5X46pOGTu7TBBBY/sgC3GNxULYkONe5H1rCAnb0=";
+    hash = "sha256-rVe9DaJRddmcOVjhCdq0ugPerDiroxDyveCXB5lLnww=";
   };
 
   nativeBuildInputs = [ setuptools ];

@@ -1,74 +1,74 @@
 {
-  "version": "1.0.0",
-  "mblackVersion": "26.5.0",
-  "maxVersion": "26.5.0",
+  "version": "1.3.0",
+  "mblackVersion": "26.8.0",
+  "maxVersion": "26.8.0",
   "common": {
     "maxMojoLibs": {
-      "url": "https://files.pythonhosted.org/packages/57/ea/e942472029ecd8058a790663ddaaab3ec4f06c4438da52031dd59fdd18d4/max_mojo_libs-26.5.0-py3-none-any.whl",
-      "hash": "sha256-Vo9cFsQodq59/hkSB5UwDp1NVhgBuI1AOb0NCaQGbnQ="
+      "url": "https://files.pythonhosted.org/packages/ec/50/38dd59f1a69857b232b924f033b4c96370889bcddf25eecf503a4915366d/max_mojo_libs-26.8.0-py3-none-any.whl",
+      "hash": "sha256-dIsDtBjwHc7aBfz2gbpjUdbdG9yQNlmXzVsudUEZqHs="
     },
     "mojoCompilerMojoLibs": {
-      "url": "https://files.pythonhosted.org/packages/54/99/ea401ff1db56a4af8607283b95627e01b986fc67f510715b07f100118105/mojo_compiler_mojo_libs-1.0.0-py3-none-any.whl",
-      "hash": "sha256-IKkuN+y9GeLbsaUlYSqN5MnyZvVTbe9VxeKweGMg6LM="
+      "url": "https://files.pythonhosted.org/packages/4e/6b/67d6df28fb28e47c6578166feae326815cfb70b766c49ec6388396b6f726/mojo_compiler_mojo_libs-1.3.0-py3-none-any.whl",
+      "hash": "sha256-KtCTol+D9CNNf4fKA2yJiej4uoX5I0i/BQifcloGMoc="
     },
     "mblack": {
-      "url": "https://files.pythonhosted.org/packages/f0/36/8147d0627cde9043557f7906eabe64ff6295ec910dade5251e5703f0f6d9/mblack-26.5.0-py3-none-any.whl",
-      "hash": "sha256-ByswRkbCd5eeah0ZsIbvImu3OBgQkC6XXPHDiG0deIM="
+      "url": "https://files.pythonhosted.org/packages/8e/9a/078fafb67cfd05576d02d20a0fa71222de10905fd51533878da494407c5b/mblack-26.8.0-py3-none-any.whl",
+      "hash": "sha256-GN9PkdibEjtXGX+iqWjGUnxOY3SNpPIQ7q7xKOcODv0="
     }
   },
   "systems": {
     "x86_64-linux": {
       "maxCore": {
-        "url": "https://files.pythonhosted.org/packages/6b/10/c6d6e504cf5a89861691f0efd4e7f281291d90fd16ac767cd4a0ae1148bf/max_core-26.5.0-py3-none-manylinux_2_34_x86_64.whl",
-        "hash": "sha256-z6r/f13ZWPrC3oG7TES/sBaEKL3UtA+J5ArPalR0tEg="
+        "url": "https://files.pythonhosted.org/packages/24/55/d0cf31ecad24e89841420ce431e0387aa847e87ec272985a93cd3da06803/max_core-26.8.0-py3-none-manylinux_2_34_x86_64.whl",
+        "hash": "sha256-FposnDHeJewKtuhFNNAn75upQFZ9VsgswlyoySX/B3w="
       },
       "mojo": {
-        "url": "https://files.pythonhosted.org/packages/c4/89/326637e71282288e7d3a8ef2990dbf9fbfb07c1b3d21b836ffe2ee3111a9/mojo-1.0.0-py3-none-manylinux_2_34_x86_64.whl",
-        "hash": "sha256-cl1rfymlozNOPCJfNfK3Cf1GFRoKMaLCJzixk338g9k="
+        "url": "https://files.pythonhosted.org/packages/c0/5e/d60b1f8974428747167560ccefcc5b396df3c9e75231fe41568d9ace8301/mojo-1.3.0-py3-none-manylinux_2_34_x86_64.whl",
+        "hash": "sha256-rrYYhZYCUaj699lWbgs+EgE5KJV/dMdEo58p8pqpXD0="
       },
       "mojoCompiler": {
-        "url": "https://files.pythonhosted.org/packages/f0/5f/f38fefe327d1c81e28def69c4a52ae4f75e389cb6e613a2c04ca8d68d582/mojo_compiler-1.0.0-py3-none-manylinux_2_34_x86_64.whl",
-        "hash": "sha256-6eYPljjmnKD0vnKSRoUj/JihQ/WNv5Ak9g7Wi4dKhn4="
+        "url": "https://files.pythonhosted.org/packages/ed/41/b58cfd8b30d5a51fe2ea60ae94c3302e6e2a975684857d36b46546e40374/mojo_compiler-1.3.0-py3-none-manylinux_2_34_x86_64.whl",
+        "hash": "sha256-GFmnx6Xx5Cj4fwZwZzB5AWaOSkdoL5UR0+coTQ6cBTU="
       },
       "mojoLldbLibs": {
-        "url": "https://files.pythonhosted.org/packages/12/a0/8280a1869d017102d50e0dcf1962e0bc59834f8fe07b435e1a575bb5c923/mojo_lldb_libs-1.0.0-py3-none-manylinux_2_34_x86_64.whl",
-        "hash": "sha256-3hUch/P7TRhKhec16uBb9D+anetMuPKwfPa1nLdp2T8="
+        "url": "https://files.pythonhosted.org/packages/a4/0b/fb4e84297cdcde64ebf29c648064ab55b2dab080ba787339aad7a4569eac/mojo_lldb_libs-1.3.0-py3-none-manylinux_2_34_x86_64.whl",
+        "hash": "sha256-PcyFLIu2R1u2Tq+4AuP8AXRxQ1wrezaQzdXJBTsIWKw="
       }
     },
     "aarch64-linux": {
       "maxCore": {
-        "url": "https://files.pythonhosted.org/packages/5a/53/51e6ff16f19c9d7181e5ef338ed3ae76f13ae102c62fbe573d6866c7227f/max_core-26.5.0-py3-none-manylinux_2_34_aarch64.whl",
-        "hash": "sha256-JDimNC0OpwQG4kg07tkzXq48AVTUD9t+FKrm8ZCRXhY="
+        "url": "https://files.pythonhosted.org/packages/c2/2a/92e46a746d091899786db61f6b9d4baac9c79b9f9cfaccfff55a2ec2731a/max_core-26.8.0-py3-none-manylinux_2_34_aarch64.whl",
+        "hash": "sha256-ZcT6vVcLochJvb2dHueLFEGwrgKUK8RcXk7Od9euPfg="
       },
       "mojo": {
-        "url": "https://files.pythonhosted.org/packages/31/e3/d429fb53aa018e592dc378def8a92c67d0978078c8c30d089019195a285f/mojo-1.0.0-py3-none-manylinux_2_34_aarch64.whl",
-        "hash": "sha256-ptsYsoRuxId8XNQ6Lc4VVkAFINwNRFDci0cD2rVp6aI="
+        "url": "https://files.pythonhosted.org/packages/47/23/c485399eddbe3ca52e84cb9ed1c333494504a5f14aa1fdb0b1af80000569/mojo-1.3.0-py3-none-manylinux_2_34_aarch64.whl",
+        "hash": "sha256-xSbYxV/wA6zQWdBtvxACZI+STqMzrtb+W+cse4Uxht8="
       },
       "mojoCompiler": {
-        "url": "https://files.pythonhosted.org/packages/a5/f9/cbfe2bf947d0926ad57599513d898f1e02ee0c60af1253b779ecaa810235/mojo_compiler-1.0.0-py3-none-manylinux_2_34_aarch64.whl",
-        "hash": "sha256-OuPrDFiolW9ULjJPc2hm3wri+fh16KJ5y+6pYexOnug="
+        "url": "https://files.pythonhosted.org/packages/31/23/477b8c2d7e1c60f621f21896f7af4b2917de3cbe2636097a85de10d86ee3/mojo_compiler-1.3.0-py3-none-manylinux_2_34_aarch64.whl",
+        "hash": "sha256-xRo52D0q6tFZ4L3GDR9ILlDXNWNqgHNOFaPd4O7wKlg="
       },
       "mojoLldbLibs": {
-        "url": "https://files.pythonhosted.org/packages/38/e1/a7c6c73c875f5692587beda9ca68773bae069d60b1c79d9fffd8a2840f4d/mojo_lldb_libs-1.0.0-py3-none-manylinux_2_34_aarch64.whl",
-        "hash": "sha256-frHyBIKfAx/ajMnuTn9GHxyj3fHI+1Cavy628Cyd5PU="
+        "url": "https://files.pythonhosted.org/packages/0b/37/b5019af358cb891040a627ce0d94d92436d713f8c09b6b26b815a6b50126/mojo_lldb_libs-1.3.0-py3-none-manylinux_2_34_aarch64.whl",
+        "hash": "sha256-8ULBozmrST0HCGJXLkY9BtrntGYLKJCtKAq877Y1H0g="
       }
     },
     "aarch64-darwin": {
       "maxCore": {
-        "url": "https://files.pythonhosted.org/packages/bc/dd/cc7598a6fe1c8ac924f65c4346619a06fe883a7052df69b752b414208ce2/max_core-26.5.0-py3-none-macosx_13_0_arm64.whl",
-        "hash": "sha256-v1ucV6wBu4rbRri2O5jHV3yho6hwsmdoahqiFCMElsk="
+        "url": "https://files.pythonhosted.org/packages/27/0d/32557174bb19b2f52d753dccb9284a7cef7a6b50203c2897dbf200abed76/max_core-26.8.0-py3-none-macosx_13_0_arm64.whl",
+        "hash": "sha256-5i2QPsJJBtP8wV+gtSUpKYxc/Zmce3PzqGBjVnZlBlo="
       },
       "mojo": {
-        "url": "https://files.pythonhosted.org/packages/e1/f0/80f6d88e19c038b2ef251b137379663a61227d6918602d8d3f702121b7cf/mojo-1.0.0-py3-none-macosx_13_0_arm64.whl",
-        "hash": "sha256-aUE/7pbf1DxJVazlbkuw+JQBCY2vYVOKVjyCVxvJ2YQ="
+        "url": "https://files.pythonhosted.org/packages/03/28/7a9e7da9043fec4813f6ade3e6e836b0fc11f81245a628345b2185076657/mojo-1.3.0-py3-none-macosx_13_0_arm64.whl",
+        "hash": "sha256-DZIaEGMDNvYgX7pP3+NX28F7R0e7mJB39znZuc7hsPI="
       },
       "mojoCompiler": {
-        "url": "https://files.pythonhosted.org/packages/60/59/c11cf3129d4bc77b1604ac3a84bee51ee1a7cd8a3a8fa25c14528f4bd51e/mojo_compiler-1.0.0-py3-none-macosx_13_0_arm64.whl",
-        "hash": "sha256-UHfuJ8Dfu98TihHsEoOLDT8QFIqHTPlQQMnKIzKuJiI="
+        "url": "https://files.pythonhosted.org/packages/2b/ef/a29c29fa2d0e2ade8134cedd41ba1ac0a3f3d91d7eaa46f4c5126c59d493/mojo_compiler-1.3.0-py3-none-macosx_13_0_arm64.whl",
+        "hash": "sha256-R7tZqdtJm7/bGNUkqEii/e6o07sgg+Y8pVqC20BI7/g="
       },
       "mojoLldbLibs": {
-        "url": "https://files.pythonhosted.org/packages/ee/2c/b862539eb138fdbb934321f11fe13d67ceb0d8bebcc8351bc88b0ca4f8c2/mojo_lldb_libs-1.0.0-py3-none-macosx_13_0_arm64.whl",
-        "hash": "sha256-uPQXw8LGQFjBwRRnCGwuZEZKvNkdupOMZZtJ2UzHXFs="
+        "url": "https://files.pythonhosted.org/packages/0e/f9/518b5266f4210246388d650f538f551094fc0ae4802d6c8160cf314c3060/mojo_lldb_libs-1.3.0-py3-none-macosx_13_0_arm64.whl",
+        "hash": "sha256-vL9IcJiBigZYczz4wytY/dCoVBos/cY+dwH+x8L85Ts="
       }
     }
   }

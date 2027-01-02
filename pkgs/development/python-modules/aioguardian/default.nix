@@ -27,10 +27,7 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-55jMGJ4pRMjvSAYsXIclzzMcz+PqS/334Fd7hoY8YTk=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail poetry-core==2.0.1 poetry-core
-  '';
+  pythonRelaxBuildSystem = [ "poetry-core" ];
 
   pythonRelaxDeps = [
     "asyncio_dgram"

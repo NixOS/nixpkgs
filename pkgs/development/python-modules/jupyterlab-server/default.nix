@@ -83,6 +83,12 @@ buildPythonPackage (finalAttrs: {
     "tests/test_translation_api.py"
   ];
 
+  disabledTests = [
+    # Constructs an HTTPServerRequest without start_line, which emits a
+    # DeprecationWarning since tornado 6.6; the test suite turns warnings into errors
+    "test_themes_handler"
+  ];
+
   __darwinAllowLocalNetworking = true;
 
   meta = {

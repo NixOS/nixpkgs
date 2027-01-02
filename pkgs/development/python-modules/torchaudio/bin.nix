@@ -9,7 +9,7 @@
   # buildInputs
   cudaPackages,
   ffmpeg_6,
-  sox,
+  sox_ng,
 
   # nativeBuildInputs
   addDriverRunpath,
@@ -21,15 +21,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "torchaudio";
-  version = "2.11.0";
+  version = "2.11.1";
   format = "wheel";
 
   src =
     let
-      pyVerNoDot = lib.replaceStrings [ "." ] [ "" ] python.pythonVersion;
       unsupported = throw "Unsupported system";
-      srcs =
-        (import ./binary-hashes.nix finalAttrs.version)."${stdenv.system}-${pyVerNoDot}" or unsupported;
+      srcs = (import ./binary-hashes.nix finalAttrs.version).${stdenv.system} or unsupported;
     in
     fetchurl srcs;
 
@@ -38,7 +36,7 @@ buildPythonPackage (finalAttrs: {
   buildInputs = [
     # We need to patch lib/torio/_torio_ffmpeg6
     ffmpeg_6.dev
-    sox
+    sox_ng
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux (
     with cudaPackages;

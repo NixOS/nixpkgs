@@ -16,14 +16,14 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "firefly-iii-data-importer";
-  version = "2.3.5";
+  version = "2.3.12";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "firefly-iii";
     repo = "data-importer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lXPuVuYxIIoDM1gcfdRcCvwUmD3+uArgan3wY4q1cMw=";
+    hash = "sha256-VGF925HTGfwqmENTd0XOV1yOj95AggLr+yLpfxndRrM=";
   };
 
   buildInputs = [ php ];
@@ -43,12 +43,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   composerStrictValidation = true;
   strictDeps = true;
 
-  vendorHash = "sha256-X440UAEKEGQUeywMr4zE1bW1Sdx9DAECyvUXDjJeljs=";
+  vendorHash = "sha256-kBRH1Wlyz0z04iuDD59hnDI4leBtbWBvL0HSFNDllgo=";
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
     name = "${finalAttrs.pname}-npm-deps";
-    hash = "sha256-45SItCuL1RO8kIZtYI/vt0wQyfQRBcb7nY5ECYEeybQ=";
+    hash = "sha256-ry6o5IEUZqx7FTwUSRYX50vmHjy4NJvjYGp+pCCmssY=";
   };
 
   composerRepository = php.mkComposerRepository {

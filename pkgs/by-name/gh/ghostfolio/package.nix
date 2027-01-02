@@ -8,17 +8,18 @@
   prisma_7,
   prisma-engines_7,
   runtimeShell,
+  nixosTests,
 }:
 
 buildNpmPackage (finalAttrs: {
   pname = "ghostfolio";
-  version = "3.93.0";
+  version = "3.108.0";
 
   src = fetchFromGitHub {
     owner = "ghostfolio";
     repo = "ghostfolio";
     tag = finalAttrs.version;
-    hash = "sha256-5ViGGHn8l/LNKrs4Lc7OckWBqj/rWl1HkSPdN2ncrLQ=";
+    hash = "sha256-0T15YZUIYXB2NJxpfebsg+b4/9bQySkywGjMdOatNXo=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -28,7 +29,7 @@ buildNpmPackage (finalAttrs: {
     '';
   };
 
-  npmDepsHash = "sha256-KzRn768ygEE5KOF758lqy4E9wrkH9i3wNLxJLPa7r2w=";
+  npmDepsHash = "sha256-NF0obnFgNvV0pVujHLKtdK/ZwaaoW6Fm27TVX61vhPc=";
 
   postPatch = ''
     substituteInPlace replace.build.mjs \
@@ -86,6 +87,7 @@ buildNpmPackage (finalAttrs: {
           PRISMA_QUERY_ENGINE_LIBRARY = "${prisma-engines_7}/lib/libquery_engine.node";
           PRISMA_INTROSPECTION_ENGINE_BINARY = lib.getExe' prisma-engines_7 "introspection-engine";
           PRISMA_FMT_BINARY = lib.getExe' prisma-engines_7 "prisma-fmt";
+          APP_VERSION = finalAttrs.version;
         }
       )}
 
@@ -118,6 +120,10 @@ buildNpmPackage (finalAttrs: {
       "$apiModules"/typescript \
       "$apiModules"/.{bin,cache} \
   '';
+
+  passthru.tests = {
+    inherit (nixosTests) ghostfolio;
+  };
 
   meta = {
     description = "Open Source Wealth Management Software";

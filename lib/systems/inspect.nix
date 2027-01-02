@@ -146,6 +146,11 @@ rec {
         bits = 64;
       };
     };
+    isEC = {
+      cpu = {
+        name = "arm64ec";
+      };
+    };
     isAarch = {
       cpu = {
         family = "arm";

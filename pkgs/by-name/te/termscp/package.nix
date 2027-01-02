@@ -1,6 +1,6 @@
 {
   lib,
-  stdenvNoCC,
+  aws-lc,
   dbus,
   fetchFromGitHub,
   openssl,
@@ -13,27 +13,25 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "termscp";
-  version = "1.2.0";
+  version = "1.2.3";
 
   src = fetchFromGitHub {
     owner = "veeso";
     repo = "termscp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Rrb8ae+wpyHrRr4UHrUc7N+ytvI2OKmXmCWcnJOebJU=";
+    hash = "sha256-6lSoQbq++X1EQhgD1OEWasDzvBU3DFGOsmXvmihrCAo=";
   };
 
-  cargoHash = "sha256-Var5ZnwX9OyCh+G6/5JF1K/IJR7nQ5508+B1akfsito=";
+  cargoHash = "sha256-6jEMEuEHpMA0kFXRWj/8g6rOiHIg9jSCRZAa7GFMwqA=";
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
+    aws-lc
     dbus
     openssl
     samba
   ];
-
-  # Needed to get openssl-sys to use pkg-config.
-  env.OPENSSL_NO_VENDOR = 1;
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 

@@ -185,12 +185,13 @@ let
   ];
 
   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-    inherit pname meta;
-    version = "156.0.4314.50";
+    inherit pname;
+    meta = meta // mkCpeParts finalAttrs.version;
+    version = "159.0.4402.72";
 
     src = fetchurl {
       url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
-      hash = "sha256-DQvGMDqLk1Qk4gr6cRbGHdfnzLyiScPPSYA640Pqz40=";
+      hash = "sha256-HLb/Q9a7nLOINTobyQWgTHWLyyKoKq5ufxzvXtjhWeo=";
     };
 
     # With strictDeps on, some shebangs were not being patched correctly
@@ -295,13 +296,14 @@ let
   });
 
   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-    inherit pname meta;
-    version = "156.0.4314.50";
-    uuid = "334669ab-f520-4e6d-bee8-3b5353699b27";
+    inherit pname;
+    meta = meta // mkCpeParts finalAttrs.version;
+    version = "159.0.4402.72";
+    uuid = "4a9e0f88-49ce-4355-8c11-c6c0d56cc807";
 
     src = fetchurl {
       url = "https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/${finalAttrs.uuid}/MicrosoftEdge-${finalAttrs.version}.dmg";
-      hash = "sha256-KB8XWBDPbQv1CGPI7GGbmmLphhaTxOlOpfBsi8LuQ2I=";
+      hash = "sha256-k9CuhYb0b1CkOUAwOk0/WjNagkjjVcTXcaMLFskvFJw=";
     };
 
     dontPatch = true;
@@ -350,7 +352,6 @@ let
       cholli
       ulrikstrid
       maeve-oake
-      leleuvilela
       jonhermansen
       iedame
     ];
@@ -361,6 +362,14 @@ let
     mainProgram = "microsoft-edge-stable";
   };
 
+  mkCpeParts = version: {
+    identifiers.cpeParts = {
+      vendor = "microsoft";
+      product = "edge_chromium";
+      inherit version;
+      update = "*";
+    };
+  };
 in
 if stdenvNoCC.hostPlatform.isDarwin then
   darwin

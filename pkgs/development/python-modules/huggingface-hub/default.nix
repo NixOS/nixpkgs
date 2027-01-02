@@ -11,7 +11,7 @@
   filelock,
   fsspec,
   hf-xet,
-  httpx,
+  httpx2,
   packaging,
   pyyaml,
   tqdm,
@@ -22,7 +22,6 @@
   torch,
   safetensors,
   # fastai
-  toml,
   fastai,
   fastcore,
   # gradio
@@ -35,6 +34,9 @@
   # mcp
   mcp,
 
+  # passthru
+  nix-update-script,
+
   # tests
   versionCheckHook,
   writableTmpDirAsHomeHook,
@@ -42,28 +44,24 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "huggingface-hub";
-  version = "1.30.0";
+  version = "2.8.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "huggingface_hub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-43yZ9wOmCaGw8wcuD0j91kKYwzgf9xqSTabYJaA+tDg=";
+    hash = "sha256-0R5/OD0hDtmRUy16yMIpBXhSaldtuo3avbqAmn4wfaI=";
   };
 
   build-system = [ setuptools ];
 
-  pythonRelaxDeps = [
-    "click"
-  ];
   dependencies = [
     click
     filelock
     fsspec
     hf-xet
-    httpx
+    httpx2
     packaging
     pyyaml
     tqdm
@@ -74,7 +72,6 @@ buildPythonPackage (finalAttrs: {
     all = [
     ];
     fastai = [
-      toml
       fastai
       fastcore
     ];
@@ -91,7 +88,6 @@ buildPythonPackage (finalAttrs: {
     oauth = [
       authlib
       fastapi
-      httpx
       itsdangerous
     ];
     torch = [
@@ -113,6 +109,9 @@ buildPythonPackage (finalAttrs: {
   passthru = {
     # bulk updater uses wrong tag
     skipBulkUpdate = true;
+    updateScript = nix-update-script {
+      extraArgs = [ "--version-regex=^v([0-9]+(?:\\.[0-9]+)+)$" ];
+    };
   };
 
   meta = {

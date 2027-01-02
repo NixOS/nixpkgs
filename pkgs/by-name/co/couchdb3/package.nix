@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchurl,
-  beamMinimalPackages,
+  beamMinimal28Packages,
   icu,
   openssl,
   python3,
@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
   '';
 
   nativeBuildInputs = [
-    beamMinimalPackages.erlang
+    beamMinimal28Packages.erlang
   ];
 
   buildInputs = [

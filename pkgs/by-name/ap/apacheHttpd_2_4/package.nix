@@ -41,11 +41,11 @@ in
 
 stdenv.mkDerivation rec {
   pname = "apache-httpd";
-  version = "2.4.69";
+  version = "2.4.72";
 
   src = fetchurl {
     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
-    hash = "sha256-xebrxm40m4fX/GkWrnzCqAjtNIAD3hNM+enYnT4sxz0=";
+    hash = "sha256-2h9q++gqj0QloLGZDH+vH43AQy4S7VQGgMbZBU7DcFE=";
   };
 
   patches = [

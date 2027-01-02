@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "starkbank-ecdsa";
-  version = "2.3.1";
+  version = "3.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "starkbank";
     repo = "ecdsa-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5yF2tVCgHJX++NncWiYfLE0P98Sxy91VN3qgc8PSLOI=";
+    hash = "sha256-UStxlqwGvzawBCtPGoJfuAd9s8gEBfNqRd8vfDfik10=";
   };
 
   build-system = [ setuptools ];

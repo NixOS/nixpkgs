@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   installShellFiles,
   makeWrapper,
   coreutils,
@@ -31,9 +32,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-HB1E7rP/U58dyL3j6YnhF5AOGAcHqmA/ZZ5JNBDibco=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
+  ];
+
+  buildInputs = [
+    bashNonInteractive # Shebang of bin/woeusb
   ];
 
   postPatch = ''

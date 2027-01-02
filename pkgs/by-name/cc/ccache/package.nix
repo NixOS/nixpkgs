@@ -24,7 +24,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ccache";
-  version = "4.14.2";
+  version = "4.14.4";
 
   src = fetchFromGitHub {
     owner = "ccache";
@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
         exit 1
       fi
     '';
-    hash = "sha256-DGanom9sfn/UoBJAlvyViusZyc+7c9v0UKwIr8IvYrk=";
+    hash = "sha256-tfBGCdEFnwT91JgCVpetyXMEZDXkYhEXfequEu+tPC0=";
   };
 
   outputs = [
@@ -93,10 +93,10 @@ stdenv.mkDerivation (finalAttrs: {
     # bashInteractive, but not bash.
     bashInteractive
     ctestCheckHook
-    elfutils # eu-elfcmp
     versionCheckHook
     writableTmpDirAsHomeHook
   ]
+  ++ lib.optional stdenv.hostPlatform.isLinux elfutils # eu-elfcmp
   ++ lib.optional stdenv.hostPlatform.isDarwin xcodebuild;
 
   checkInputs = [
@@ -108,7 +108,13 @@ stdenv.mkDerivation (finalAttrs: {
   # reproducibility
   preCheck = ''
     export NIX_ENFORCE_NO_NATIVE=0
-  '';
+  ''
+  +
+    # Darwin wrapper flags trigger warnings, which the test suite
+    # treats as errors. Silence these warnings.
+    lib.optionalString stdenv.hostPlatform.isDarwin ''
+      export NIX_CFLAGS_COMPILE="''${NIX_CFLAGS_COMPILE:-} -Wno-unused-command-line-argument"
+    '';
 
   disabledTests = [
     "test.fileclone" # flaky on hydra, also seems to fail on zfs

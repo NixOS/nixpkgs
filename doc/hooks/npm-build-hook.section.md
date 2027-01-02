@@ -81,13 +81,14 @@ Required to be set, usually to `build`, but can vary between packages.
 
 Controls the arguments to the {command}`npm run $npmBuildScript` command.
 
+#### `npmFlags` {#npm-build-hook-global-flags}
+
+Flags to pass to all npm commands.
+
 #### `dontNpmBuild` {#npm-build-hook-dont}
 
 Disables `npmBuildHook` when enabled
 
-### Honored Variables {#npm-build-hook-honored-variables}
+#### `npmWorkspace` {#npm-build-hook-workspace}
 
-The following variables are honored by the `npmBuildHook`.
-
-- [`npmWorkspace`](#javascript-buildNpmPackage-npmWorkspace)
-- [`npmFlags`](#javascript-buildNpmPackage-npmFlags)
+The workspace directory within the project to build.

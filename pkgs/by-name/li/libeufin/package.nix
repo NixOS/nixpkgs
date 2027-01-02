@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = false;
 
   meta = {
-    homepage = "https://git-www.taler.net/libeufin.git";
+    homepage = "https://git.taler.net/taler/libeufin";
     description = "Integration and sandbox testing for FinTech APIs and data formats";
     license = lib.licenses.agpl3Plus;
     maintainers = with lib.maintainers; [ atemu ];

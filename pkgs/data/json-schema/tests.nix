@@ -1,11 +1,11 @@
 {
   json-schema,
-  lib,
+  recurseIntoAttrsWith,
   json-schema-catalog-rs,
   runCommand,
 }:
 
-lib.recurseIntoAttrs {
+recurseIntoAttrsWith { search = false; } {
   test-with-json-schema-catalog-rs =
     runCommand "json-schema-catalogs-integration-test"
       {

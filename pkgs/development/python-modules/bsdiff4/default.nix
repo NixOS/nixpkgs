@@ -7,14 +7,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bsdiff4";
-  version = "1.2.6";
+  version = "1.4.4";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-KrV9AaeLOeKeWszJz+rUEwmC3tncy8QmG9DpxR1rdR0=";
+    hash = "sha256-j8zIO0IjhcwCJ6ywrSw9hvjTJmjHx1dSv/W1ZwCq8o8=";
   };
 
   build-system = [ setuptools ];

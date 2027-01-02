@@ -7,6 +7,7 @@
   pdfium,
   stdenv,
   abseil-cpp,
+  brotli,
   fast-float,
   fetchurl,
   fetchzip,
@@ -21,9 +22,9 @@
   lcms2,
   libhwy,
   libjpeg,
-  libpng,
   libtiff,
   libyuv,
+  linkFarm,
   llvmPackages,
   ninja,
   openjpeg,
@@ -70,6 +71,14 @@ let
       args = {
         url = "https://chromium.googlesource.com/external/github.com/jk-jeon/dragonbox";
         inherit (sources.dragonbox) rev hash;
+      };
+    };
+
+    "src/third_party/rust" = {
+      fetcher = "fetchFromGitiles";
+      args = {
+        url = "https://chromium.googlesource.com/chromium/src/third_party/rust";
+        inherit (sources.rust) rev hash;
       };
     };
 
@@ -132,6 +141,11 @@ let
   buildToolStdenv = buildPackages.stdenv;
   clangMajor = builtins.head (lib.splitVersion (lib.getVersion stdenv.cc.cc));
 
+  # -fuse-ld=lld looks for ld.lld even when the linker has a target prefix.
+  lldPath = linkFarm "pdfium-lld" {
+    "ld.lld" = lib.getExe' buildPackages.llvmPackages.bintools "${stdenv.cc.targetPrefix}ld.lld";
+  };
+
   chromiumClang = symlinkJoin {
     name = "chromium-clang-${lib.getVersion stdenv.cc.cc}";
     paths = [
@@ -193,8 +207,6 @@ stdenv.mkDerivation (finalAttrs: {
   doCheck = canRunTests;
 
   patches = [
-    # Drop Clang flags that older nixpkgs Clang does not support.
-    ./clang-pre-23-compat.patch
     # Apply PDFium's floating-point contraction setting to GCC too.
     ./ffp-contract-off-with-gcc.patch
     # Let the wrapped nixpkgs Clang provide its compiler runtime.
@@ -205,8 +217,6 @@ stdenv.mkDerivation (finalAttrs: {
     ./use-system-libjpeg-headers.patch
     # Avoid compiling bundled Little CMS when using the system library.
     ./use-system-lcms2.patch
-    # Keep thin archives linkable when Linux Clang builds use the system linker.
-    ./thin-archive-no-lld.patch
     # Fix Chromium's Linux unbundle cross toolchain on nixpkgs.
     ./cross-compile.patch
     # Use the full GNU target triple expected by nixpkgs' cross Clang wrapper.
@@ -218,7 +228,11 @@ stdenv.mkDerivation (finalAttrs: {
     # Accept the same 1-channel Apple rendering tolerance as PDFium's fuzzy
     # helper for Mac expectation-suffix embedder tests.
     ./darwin-embedder-test-pixel-tolerance.patch
-  ];
+    # Let rustc bundle the PNG codec's standard library.
+    ./png-codec-staticlib.patch
+  ]
+  ++ lib.optional (stdenv.cc.isClang && lib.versionOlder clangMajor "23") ./clang-pre-23-compat.patch
+  ++ lib.optional (stdenv.cc.isClang && lib.versionOlder clangMajor "24") ./clang-pre-24-compat.patch;
 
   nativeBuildInputs = [
     gclient2nix.gclientUnpackHook
@@ -238,6 +252,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     abseil-cpp
+    brotli
     fast-float
     freetype
     glib
@@ -246,7 +261,6 @@ stdenv.mkDerivation (finalAttrs: {
     lcms2
     libhwy
     libjpeg
-    libpng
     libtiff
     libyuv
     openjpeg
@@ -254,7 +268,11 @@ stdenv.mkDerivation (finalAttrs: {
     zlib
   ];
 
-  env = lib.optionalAttrs (stdenv.hostPlatform.isLinux && canRunTests) {
+  env = {
+    # Chromium's GN rules pass unstable -Z flags to rustc.
+    RUSTC_BOOTSTRAP = 1;
+  }
+  // lib.optionalAttrs (stdenv.hostPlatform.isLinux && canRunTests) {
     # Locale-sensitive tests expect glibc locales to be available.
     LOCALE_ARCHIVE = "${glibcLocales}/lib/locale/locale-archive";
   };
@@ -275,6 +293,10 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p third_party/abseil-cpp
     cp ${./system-abseil-cpp.gn} third_party/abseil-cpp/BUILD.gn
     ln -s ${lib.getDev abseil-cpp}/include/absl third_party/abseil-cpp/absl
+
+    mkdir -p third_party/brotli
+    substitute build/linux/unbundle/brotli.gn third_party/brotli/BUILD.gn \
+      --replace-fail 'root_path = "include"' 'root_path = "src/c/include"'
 
     mkdir -p third_party/fast_float/src
     ln -s ${lib.getDev fast-float}/include third_party/fast_float/src/include
@@ -350,6 +372,11 @@ stdenv.mkDerivation (finalAttrs: {
     "use_custom_libcxx=false"
     "use_custom_libcxx_for_host=false"
 
+    # PDFium requires Rust at configure time, even without tests.
+    "enable_rust=true"
+    "rust_sysroot_absolute=\"${pkgsBuildBuild.rustc}\""
+    "rustc_version=\"${pkgsBuildBuild.rustc.version}\""
+
     # Nixpkgs GCC and Clang emit diagnostics that Chromium's own toolchain does
     # not, so do not promote warnings to errors.
     "treat_warnings_as_errors=false"
@@ -365,7 +392,6 @@ stdenv.mkDerivation (finalAttrs: {
     "use_system_libjpeg=true"
     "use_system_lcms2=true"
     "use_system_libopenjpeg2=true"
-    "use_system_libpng=true"
     "use_system_libtiff=true"
     "use_system_zlib=true"
     "use_system_harfbuzz=true"
@@ -390,9 +416,9 @@ stdenv.mkDerivation (finalAttrs: {
     # Keep the Apple toolchain on the system linker for now.
     "use_lld=false"
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.cc.isClang) [
-    # Wrapped nixpkgs Clang rejects Chromium's -fuse-ld=lld path.
-    "use_lld=false"
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    "use_lld=true"
+    "lld_path=\"${lldPath}\""
   ]
   ++ lib.optionals stdenv.cc.isClang [
     # Chromium's raw-ptr/find-bad-constructs/unsafe-buffers plugins are built

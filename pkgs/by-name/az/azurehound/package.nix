@@ -8,16 +8,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "azurehound";
-  version = "3.1.3";
+  version = "3.1.6";
 
   src = fetchFromGitHub {
     owner = "SpecterOps";
     repo = "AzureHound";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ny+yShWpL2OvZ5m1uehQADwj1oKPAt+/fefsztiaNVs=";
+    hash = "sha256-vl/NtF8kp1XSLLKogy9Q8AmPEAB21y0Xc9FrL7n4ueA=";
   };
 
-  vendorHash = "sha256-buRaFYHQwaqVRig+94rLJ0rCSDV2ohb9HNUPxyIIq1g=";
+  vendorHash = "sha256-aHnAypZztuVsNeph/22ozPNWuvgajjgNZtGBX3FlhFs=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
@@ -35,6 +35,8 @@ buildGo127Module (finalAttrs: {
 
   doInstallCheck = false;
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Azure Data Exporter for BloodHound";
     homepage = "https://github.com/SpecterOps/AzureHound";
@@ -42,6 +44,5 @@ buildGo127Module (finalAttrs: {
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ fab ];
     mainProgram = "azurehound";
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

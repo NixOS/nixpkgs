@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "regal";
-  version = "0.43.0";
+  version = "0.45.0";
 
   src = fetchFromGitHub {
     owner = "open-policy-agent";
     repo = "regal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-m2KA+TZqFN0h+eUj5Pj36aGjiJegxbeKlAvudt2giiE=";
+    hash = "sha256-4NeyfhWj55U2t5f8ClkPgpjIfuAjSG1F379aOjyfL0s=";
   };
 
-  vendorHash = "sha256-SvJVf6Q7d8Or7iBL2yU1uZ5nY4HNV1fH8x0R0sN/g0o=";
+  vendorHash = "sha256-+xLreFdaIt5VjZdMc9bfruYNak6cw1gPtsEgLIhtA4Q=";
 
   # Only build the main binary, exclude build/lsp/main.go
   subPackages = [ "." ];

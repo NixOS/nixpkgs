@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchsvn,
+  cacert,
   cmake,
   pkg-config,
   makeWrapper,
@@ -25,6 +26,8 @@
   libsamplerate,
   libsquish,
   shaderc,
+  moltenvk,
+  vulkan-headers,
   nix-update-script,
   serverOnly ? false,
   nameSuffix ? "",
@@ -55,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # Allow building with system-installed wiiuse on Darwin
     substituteInPlace CMakeLists.txt \
-      --replace 'NOT (APPLE OR HAIKU)) AND USE_SYSTEM_WIIUSE' 'NOT (HAIKU)) AND USE_SYSTEM_WIIUSE'
+      --replace-fail 'NOT (APPLE OR HAIKU)) AND USE_SYSTEM_WIIUSE' 'NOT (HAIKU)) AND USE_SYSTEM_WIIUSE'
   '';
 
   nativeBuildInputs = [
@@ -88,7 +91,13 @@ stdenv.mkDerivation (finalAttrs: {
     ++ lib.optional (stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isLinux) libopenglrecorder
     ++ lib.optional stdenv.hostPlatform.isLinux openal
     ++ lib.optional stdenv.hostPlatform.isDarwin libsamplerate
-  );
+  )
+  # DLOPEN_MOLTENVK is off in server-only builds on Apple, so the graphics
+  # engine headers include vulkan/vulkan.h and MoltenVK/mvk_private_api.h
+  ++ lib.optionals (serverOnly && stdenv.hostPlatform.isDarwin) [
+    moltenvk
+    vulkan-headers
+  ];
 
   cmakeFlags = [
     "-DSERVER_ONLY=${if serverOnly then "ON" else "OFF"}"
@@ -108,7 +117,11 @@ stdenv.mkDerivation (finalAttrs: {
     "-include stdexcept"
   ];
 
-  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+  postInstall = ''
+    rm $out/share/supertuxkart/data/cacert.pem
+    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/supertuxkart/data/cacert.pem
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
     app=$out/Applications/SuperTuxKart.app
 
     mkdir -p "$out"/{bin,Applications}
@@ -191,14 +204,12 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://supertuxkart.net/";
     license = lib.licenses.gpl3Plus;
     maintainers = with lib.maintainers; [
+      iedame
       peterhoeg
       philocalyst
       SchweGELBin
     ];
     platforms = lib.platforms.all;
     changelog = "https://github.com/supertuxkart/stk-code/blob/${finalAttrs.version}/CHANGELOG.md";
-    # supertuxkart-server never built on darwin since first introduction in nixpkgs
-    # see https://hydra.nixos.org/build/345422087
-    broken = stdenv.hostPlatform.isDarwin && serverOnly;
   };
 })

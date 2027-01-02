@@ -15,13 +15,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "unifont";
-  version = "18.0.01";
+  version = "18.0.02";
 
   strictDeps = true;
 
   src = fetchurl {
     url = "mirror://gnu/unifont/unifont-${finalAttrs.version}/unifont-${finalAttrs.version}.tar.gz";
-    hash = "sha256-6rYIR6rDTIdodlzsx4Ifr1DeJjYYe0Urm1+lChKwC8M=";
+    hash = "sha256-o28ADW9GWICihcC5qkW8vtZvuaIX6dWT78gei3Bm+Mc=";
   };
 
   postPatch = ''

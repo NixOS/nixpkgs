@@ -8,18 +8,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "mtail";
-  version = "3.4.18";
+  version = "3.5.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "jaqx0r";
     repo = "mtail";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-25jab//X0WbDatUQIvGbF4ZQhl+v4JFkFx18L87Axys=";
+    hash = "sha256-bxTY+j9yHEYUjOxA7DUcWtYSvdOzpNOrvWr4e+KkAgo=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-rvjdklkTlKIOW4qrwkAZ/wXAWRPE+zQEGBpW4ZTGM+k=";
+  vendorHash = "sha256-TsRA4n5cbLfki7MNAdvLFw/voH4YMuAN5Qj8ERYd4oY=";
 
   nativeBuildInputs = [
     gotools # goyacc

@@ -1,8 +1,10 @@
 {
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchzip,
   makeWrapper,
+  makeDesktopItem,
+  copyDesktopItems,
   unzip,
   jre,
   libGL,
@@ -20,23 +22,38 @@
   yad,
   which,
 }:
-stdenv.mkDerivation (finalAttrs: {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mixing-station";
-  version = "3.1.3";
+  version = "3.3.1";
 
   src = fetchzip {
     url = "https://mixingstation.app/backend/api/web/download/archive/mixing-station-pc/update/${finalAttrs.version}";
-    name = "mixing-station-${finalAttrs.version}.zip";
+    name = "mixing-station-pc-${finalAttrs.version}.zip";
     extension = "zip";
-    hash = "sha256-5fdN3gv16KFZeBcSA15cnYZP9JhVSvyedkPJ03dqLg0=";
+    hash = "sha256-ltx5JgMBmdBCBzNTrrBwMBQTTtlOKruA4/kU6g+PRQI=";
     stripRoot = false;
   };
 
   nativeBuildInputs = [
+    copyDesktopItems
     makeWrapper
+    unzip
   ];
 
-  dontBuild = true;
+  desktopItems = [
+    (makeDesktopItem {
+      name = "mixing-station";
+      desktopName = "Mixing Station";
+      comment = "Remote control app for digital audio mixers";
+      exec = "mixing-station";
+      icon = "mixing-station";
+      categories = [
+        "AudioVideo"
+        "Audio"
+        "Mixer"
+      ];
+    })
+  ];
 
   installPhase =
     let
@@ -69,6 +86,8 @@ stdenv.mkDerivation (finalAttrs: {
             --prefix LD_LIBRARY_PATH : "${runtimeLibs}" \
             --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib" \
             --suffix PATH : "${lib.makeBinPath dialogTools}"
+      unzip -p mixing-station-desktop.jar html/favicon.png > mixing-station.png
+      install -Dm644 mixing-station.png "$out/share/pixmaps/mixing-station.png"
       runHook postInstall
     '';
 

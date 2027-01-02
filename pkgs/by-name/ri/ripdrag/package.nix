@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ripdrag";
-  version = "0.4.13";
+  version = "0.4.14";
 
   src = fetchFromGitHub {
     owner = "nik012003";
     repo = "ripdrag";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zpfT/nMy+sndDg3RWjbJ3ZxyBWoCst+cA+GKUBCTd1g=";
+    hash = "sha256-I3vDXp1zKZiazbCMEUnWwvYEq2B1wm+VgcyMpVcalOY=";
   };
 
-  cargoHash = "sha256-JitYn3SDCG/1UG2FZyGbhvXqTUJ/g977IBK84pgDcNw=";
+  cargoHash = "sha256-qoGeDaSO9EtTgjT0vqbBX5mPJjDGryin/3HnkBUYvbI=";
 
   nativeBuildInputs = [
     pkg-config

@@ -24,23 +24,23 @@
   versionCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pyannote-metrics";
-  version = "4.1";
+  version = "4.3.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyannote";
     repo = "pyannote-metrics";
-    tag = version;
-    hash = "sha256-j0rNzHX9xIP9LB2Rk5D0EsD5BOWR4Kp5CEuKi8l8QgY=";
+    tag = finalAttrs.version;
+    hash = "sha256-XmD78mV+K+eRXnKXhsqDv/Xr+/6r6ZGHyXCgHd7mb6A=";
   };
 
   postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail "hatchling==1.32.0" hatchling
     substituteInPlace src/pyannote/metrics/cli.py \
-      --replace-fail \
-        'version="Evaluation"' \
-        'version="${version}"'
+      --replace-fail 'version="Evaluation"' 'version="${finalAttrs.version}"'
   '';
 
   build-system = [
@@ -77,4 +77,4 @@ buildPythonPackage rec {
     maintainers = [ ];
     mainProgram = "pyannote-metrics";
   };
-}
+})

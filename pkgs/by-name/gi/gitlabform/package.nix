@@ -8,21 +8,17 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "gitlabform";
-  version = "6.3.1";
+  version = "6.4.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "gitlabform";
     repo = "gitlabform";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ctVtCcoNLTqw0GIl+mA7ER2H6lhWb9cXWPcFyonYKbs=";
+    hash = "sha256-VOy2iDUOAzmiHMrMRDQGcgbBeBx4VdoCey8JgmhvIaE=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail 'requires = ["hatchling==1.32.4"]' 'requires = ["hatchling"]'
-  '';
+  pythonRelaxBuildSystem = [ "hatchling" ];
 
   build-system = [
     python3Packages.hatchling

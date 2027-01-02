@@ -11,7 +11,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "viceroy";
-  version = "0.22.0";
+  version = "0.23.0";
 
   __structuredAttrs = true;
 
@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "fastly";
     repo = "viceroy";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-OhYC0otFIuntokCfDjRlOKsiN5QUL/MdW/0thjDOWIQ=";
+    hash = "sha256-hAcYeyEKLt49cUGLKc+FlKSiGe0B1NG1IyQrSsmKX6U=";
   };
 
   # build.rs compiles component adapter for wasm32-unknown-unknown from wasm_abi/adapter
@@ -29,13 +29,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     paths = [
       (rustPlatform.fetchCargoVendor {
         inherit (finalAttrs) pname version src;
-        hash = "sha256-/vaaIdIHby1QGEAyTRJ2a8s06lXrq7YdJO9rNhH5mco=";
+        hash = "sha256-ji5auCI8y3Iy5HWc2IlJmu6DH0AyjaBjhfLmOXjZLd4=";
       })
       (rustPlatform.fetchCargoVendor {
         pname = "${finalAttrs.pname}-adapter";
         inherit (finalAttrs) version src;
         sourceRoot = "${finalAttrs.src.name}/wasm_abi/adapter";
-        hash = "sha256-aUSdL/dGaWu/kCKdE+6VdzEE10bxRZhzINuPi13COS4=";
+        hash = "sha256-XQkQ2W1md+Ne9YZeWSIQo/k3ewDl3xwsVHXEo6GuOvg=";
       })
     ];
   };

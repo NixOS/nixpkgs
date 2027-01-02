@@ -8,14 +8,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-tqdm";
-  version = "4.70.0.20260906";
+  version = "4.70.0.20261217";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchPypi {
     pname = "types_tqdm";
     inherit (finalAttrs) version;
-    hash = "sha256-ZYHcmWFSqH1Rzi6haRaRh//AqW2s24rb3vKcvujB5jE=";
+    hash = "sha256-4OXXr+wzwGeTl6a7ZxmIOvZOtvOZFtHGj3rrB57PRy0=";
   };
 
   build-system = [ setuptools ];

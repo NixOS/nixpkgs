@@ -78,14 +78,15 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       --replace-fail "${python3}" ""
   '';
 
+  # doesn't produce .dist-info/METADATA
+  dontCheckPythonMetadata = true;
+
   passthru = {
     updateScript = gnome.updateScript {
       packageName = "gtk-doc";
       versionPolicy = "none";
     };
   };
-
-  __structuredAttrs = true;
 
   meta = {
     changelog = "https://gitlab.gnome.org/GNOME/gtk-doc/-/blob/${finalAttrs.src.tag}/NEWS";

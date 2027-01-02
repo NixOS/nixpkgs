@@ -9,7 +9,7 @@
   coreutils,
   dbus,
   docbook_xml_dtd_43,
-  docbook_xsl,
+  docbook-xsl-nons,
   findutils,
   gettext,
   git,
@@ -47,13 +47,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cockpit";
-  version = "369";
+  version = "375";
 
   src = fetchFromGitHub {
     owner = "cockpit-project";
     repo = "cockpit";
     tag = finalAttrs.version;
-    hash = "sha256-r0nDLUJzGwf8oObCHfC9xGlYwq0mbKuPlPtCTWDP+LE=";
+    hash = "sha256-oJP8EkueJeyAsrQj1/iMAcoBNuKcQPueVxHOC1g3hFo=";
     fetchSubmodules = true;
   };
 
@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     makeWrapper
     docbook_xml_dtd_43
-    docbook_xsl
+    docbook-xsl-nons
     findutils
     gettext
     git

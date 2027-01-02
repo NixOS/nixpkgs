@@ -189,7 +189,7 @@ in
       nushell.interactiveShellInit = optionalString config.programs.nushell.enable ''
         source ${
           pkgs.runCommand "pay-respects-nushell-config.nu" { } ''
-            ${getExe finalPackage} nushell --alias ${cfg.alias} > "$out"
+            ${getExe finalPackage} nu --alias ${cfg.alias} > "$out"
           ''
         }
       '';

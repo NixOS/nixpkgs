@@ -17,11 +17,11 @@ assert enableCapabilities -> stdenv.hostPlatform.isLinux;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libgcrypt";
-  version = "1.12.4";
+  version = "1.12.5";
 
   src = fetchurl {
     url = "mirror://gnupg/libgcrypt/libgcrypt-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-139o9Ih5UQ55ovZZd8zGiYF4HqCSPlvf+sKhk+o9Zg4=";
+    hash = "sha256-5E8wcb1mtrBreYKvQr7ygAGYT36iQPn6dLV1ICaGy90=";
   };
 
   outputs = [
@@ -55,9 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [
     "--with-libgpg-error-prefix=${libgpg-error.dev}"
   ]
-  ++ lib.optional (
-    stdenv.hostPlatform.isMusl || (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)
-  ) "--disable-asm" # for darwin see https://dev.gnupg.org/T5157
+  ++ lib.optional (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.isDarwin) "--disable-asm" # for darwin see https://dev.gnupg.org/T5157
   # Fix undefined reference errors with version script under LLVM.
   ++ lib.optional (
     stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17"

@@ -10,7 +10,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydivsufsort";
-  version = "0.0.20";
+  version = "0.0.23";
 
   pyproject = true;
 
@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
   # https://github.com/louisabraham/pydivsufsort/issues/52
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-aFpXkfrl4gDOi3pOXVFbYVP/3nF1MxvQ34GkIRCK1N8=";
+    hash = "sha256-cIf1hgRdj5Bn7ZykSrh8ZthSrTyWdDF9LDs8ac4+pe0=";
   };
 
   patches = [

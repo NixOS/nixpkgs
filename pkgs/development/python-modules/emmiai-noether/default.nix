@@ -36,7 +36,6 @@ buildPythonPackage (finalAttrs: {
   pname = "emmiai-noether";
   version = "2026.4.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Emmi-AI";
@@ -100,6 +99,12 @@ buildPythonPackage (finalAttrs: {
     "test_total_cpu_count_linux"
     "test_total_cpu_count_mac"
     "test_total_cpu_count_windows"
+
+    # pytest 9.2.0 tries to iterate over 0-d tensors in pytest.approx
+    "test_get_model_state_dict"
+
+    # pydantic 2.14 preserves OrderedDict, so yaml.dump emits tags that yaml.safe_load cannot parse
+    "test_save_resolved"
 
     # Numerical precision assertion errors since torch was updated to 2.12.0
     # AssertionError: Output is not as expected

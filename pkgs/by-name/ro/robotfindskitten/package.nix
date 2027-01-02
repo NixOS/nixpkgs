@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "robotfindskitten";
-  version = "2.8284271.702";
+  version = "3.0000000.726";
 
   src = fetchFromGitHub {
     owner = "robotfindskitten";
     repo = "robotfindskitten";
     rev = finalAttrs.version;
-    hash = "sha256-z6//Yfp3BtJAtUdY05m1eKVrTdH19MvK7LZOwX5S1CM=";
+    hash = "sha256-N5mdO9RNVI+d7OCZzzGcPLVpWVqL43R8g82Hu9QnApU=";
   };
 
   outputs = [

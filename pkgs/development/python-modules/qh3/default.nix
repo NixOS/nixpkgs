@@ -1,42 +1,49 @@
 {
+  aws-lc,
   buildPythonPackage,
   cmake,
   cryptography,
   dnspython,
   fetchFromGitHub,
   lib,
+  pkg-config,
   pytest-asyncio,
   pytest-mock,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   rustPlatform,
   stdenv,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "qh3";
-  version = "2.1.0";
+  version = "2.1.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "qh3";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AG5DlbkwqgSlVFGC2DXFNnCSZiinzjWepeA3ZGRYmq4=";
+    hash = "sha256-gUg7xDQJfri9HGG52RzYCN6kX91wLcg3kBDqYaTAnu0=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-yAcT5ZuAi9JeSImVZXDOgSptHQ5KXYMRC26mYOT7edk=";
+    hash = "sha256-LYRqZr//zBtO8ZXw85kfkpB8zxjXW7Du9eww5/AaO44=";
   };
 
   nativeBuildInputs = [
     cmake
+    pkg-config
     rustPlatform.bindgenHook
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];
 
   dontUseCmakeConfigure = true;
+
+  buildInputs = [
+    aws-lc
+  ];
 
   env.NIX_CFLAGS_COMPILE = toString (
     lib.optionals stdenv.cc.isGNU [
@@ -51,7 +58,7 @@ buildPythonPackage (finalAttrs: {
     dnspython
     pytest-asyncio
     pytest-mock
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   __darwinAllowLocalNetworking = true;

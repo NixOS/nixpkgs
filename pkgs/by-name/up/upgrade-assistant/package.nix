@@ -1,7 +1,15 @@
-{ lib, buildDotnetGlobalTool }:
+{
+  lib,
+  buildDotnetGlobalTool,
+  dotnetCorePackages,
+}:
+
 buildDotnetGlobalTool {
   pname = "upgrade-assistant";
   version = "1.0.518";
+
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.sdk_10_0;
 
   nugetHash = "sha256-VpesxikW1it/j/Wh4xj5Qj7mdfsgLljTuTJd2IzCHTk=";
 

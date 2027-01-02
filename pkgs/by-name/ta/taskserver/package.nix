@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   cmake,
+  bashNonInteractive,
   libuuid,
   gnutls,
   makeWrapper,
@@ -42,7 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "cmake_policy(SET CMP0037 OLD)" ""
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of taskdctl and the pki scripts
     libuuid
     gnutls
   ];

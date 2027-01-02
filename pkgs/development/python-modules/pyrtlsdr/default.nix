@@ -8,12 +8,12 @@
 
 buildPythonPackage rec {
   pname = "pyrtlsdr";
-  version = "0.5.1";
+  version = "0.5.2";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-9fXB19nl+YCVwD8UMfLzm+RfVMweFwLMCJGr4Hsy5Ls=";
+    hash = "sha256-PUhiHj0XVIq43jRL/kBVYL12J38TR1XoqIzvjqOeK8Q=";
   };
 
   build-system = [ setuptools ];

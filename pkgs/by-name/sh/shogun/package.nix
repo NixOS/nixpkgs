@@ -189,6 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
       (lib.cmakeBool "INTERFACE_PYTHON" pythonSupport)
       (lib.cmakeBool "OpenCV" opencvSupport)
       (lib.cmakeBool "USE_SVMLIGHT" withSvmLight)
+      (lib.cmakeBool "ENABLE_LDGOLD" false)
     ];
 
   env.CXXFLAGS = "-faligned-new";

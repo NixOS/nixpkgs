@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "resend";
-  version = "2.50.1";
+  version = "2.61.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "resend";
     repo = "resend-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BrrEvc9rXnzIzqEWA/IM4R/zwQE8CvVvGmArb9dqoHA=";
+    hash = "sha256-Zofm5Gb7PijssUUFNKzwv2/4GyyjeZUF9Yoo07VL1LY=";
   };
 
   build-system = [ setuptools ];

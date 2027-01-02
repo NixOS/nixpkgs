@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  gitMinimal,
   python3,
   m4,
   cairo,
@@ -19,21 +18,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "magic-vlsi";
-  version = "8.3.685";
+  version = "8.3.722";
 
   src = fetchFromGitHub {
     owner = "RTimothyEdwards";
     repo = "magic";
     tag = finalAttrs.version;
-    hash = "sha256-iDgeDfKdkHVwLmGe1fsHz1O7QbtoCVQRCjfLIF5qLGg=";
-    leaveDotGit = true;
+    hash = "sha256-Fxwuh7TJCtUjIcE3jv6aW5KjksgroltoyeuA3RfaH7c=";
   };
 
   hardeningDisable = [ "fortify" ];
 
   nativeBuildInputs = [
     python3
-    gitMinimal
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     fixDarwinDylibNames

@@ -37,7 +37,14 @@ buildPythonApplication (finalAttrs: {
   };
 
   nativeBuildInputs = [
+    # 5.1.1 has version in dist-info as 5.1
+    pyprojectVersionPatchHook
     setuptools
+  ];
+
+  disabledTests = [
+    # As of 5.1.1 this test is incompatible with flask-admin >=2.1
+    "test_create_redirect"
   ];
 
   nativeCheckInputs = [

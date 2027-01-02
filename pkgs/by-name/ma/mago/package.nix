@@ -3,25 +3,28 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  gitMinimal,
   installShellFiles,
   pkg-config,
   openssl,
+  zstd,
   versionCheckHook,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mago";
-  version = "1.57.0";
+  version = "1.66.3";
+  __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "carthage-software";
     repo = "mago";
     tag = finalAttrs.version;
-    hash = "sha256-UCBM3c3/c0JrooHoHoQ4ZmA9Gpiaj/aPbph/gE77KHI=";
+    hash = "sha256-1CFCmTsQ6Uu4vfvj7Vqf+y/RijhKHL+sYPLXT38Bijk=";
     forceFetchGit = true; # Does not download all files otherwise
   };
 
-  cargoHash = "sha256-/MWFZjjyvNbtbxaOj6eKfOQpdfdS+0Ywb7gEM9KXNY8=";
+  cargoHash = "sha256-isOc5BWgzcQFcQwOOwVjswTvQYilbRG8NxIs3f89eX4=";
 
   env = {
     # Get openssl-sys to use pkg-config
@@ -33,7 +36,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
   ];
 
-  buildInputs = [ openssl ];
+  buildInputs = [
+    openssl
+    zstd
+  ];
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd mago \
@@ -41,6 +47,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --zsh <("$out/bin/mago" generate-completions zsh) \
       --fish <("$out/bin/mago" generate-completions fish)
   '';
+
+  nativeCheckInputs = [ gitMinimal ];
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];

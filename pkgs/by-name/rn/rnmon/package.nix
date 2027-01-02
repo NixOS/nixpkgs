@@ -9,7 +9,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   pname = "rnmon";
   version = "0.4.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "lbatalha";
@@ -41,7 +40,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     description = "RNS Monitoring Agent";
     homepage = "https://github.com/lbatalha/rnmon";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
     mainProgram = "rnmon";
   };
 })

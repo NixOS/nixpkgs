@@ -17,6 +17,12 @@ let
 
   cfg = config.programs.gnupg;
 
+  supervisedFlag =
+    if lib.versionAtLeast cfg.package.version "2.5.3" then
+      "--deprecated-supervised"
+    else
+      "--supervised";
+
   agentSettingsFormat = pkgs.formats.keyValue {
     mkKeyValue = lib.generators.mkKeyValueDefault { } " ";
   };
@@ -119,7 +125,7 @@ in
         Requires = [ "sockets.target" ];
       };
       serviceConfig = {
-        ExecStart = "${cfg.package}/bin/gpg-agent --supervised";
+        ExecStart = "${cfg.package}/bin/gpg-agent ${supervisedFlag}";
         ExecReload = "${cfg.package}/bin/gpgconf --reload gpg-agent";
       };
     };
@@ -190,7 +196,7 @@ in
         Requires = "dirmngr.socket";
       };
       serviceConfig = {
-        ExecStart = "${cfg.package}/bin/dirmngr --supervised";
+        ExecStart = "${cfg.package}/bin/dirmngr ${supervisedFlag}";
         ExecReload = "${cfg.package}/bin/gpgconf --reload dirmngr";
       };
     };

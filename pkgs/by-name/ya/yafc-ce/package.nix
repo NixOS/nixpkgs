@@ -19,13 +19,13 @@ let
 in
 buildDotnetModule (finalAttrs: {
   pname = "yafc-ce";
-  version = "2.20.0";
+  version = "2.22.0";
 
   src = fetchFromGitHub {
     owner = "Yafc-CE";
     repo = "yafc-ce";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-J0oDrmSt/VnFT82Uql38alHQDAOgzm1lapQPCObicdA=";
+    hash = "sha256-AUBjX7AOWpq651cdVdcVXiTzNNWWoGWeYnS7pEO7hH8=";
   };
 
   projectFile = [
@@ -46,7 +46,8 @@ buildDotnetModule (finalAttrs: {
     SDL2_image
   ];
 
-  passthru.updateScript = nix-update-script { };
+  # upstream has stray tags like v.2.21.0
+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
 
   meta = {
     description = "Powerful Factorio calculator/analyser that works with mods, Community Edition";

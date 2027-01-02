@@ -2,7 +2,6 @@
 
 {
   name = "limesurvey";
-  meta.maintainers = [ lib.maintainers.aanderse ];
 
   nodes.machine = {
     services.limesurvey = {

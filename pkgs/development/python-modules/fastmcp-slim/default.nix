@@ -1,7 +1,6 @@
 {
   lib,
   buildPythonPackage,
-  fetchpatch,
   pythonAtLeast,
   fastmcp,
 
@@ -13,14 +12,19 @@
   anthropic,
   authlib,
   azure-identity,
+  beartype,
+  certifi,
   cyclopts,
   exceptiongroup,
   google-genai,
   griffelib,
-  httpx,
+  httpx2,
+  joserfc,
   jsonref,
+  jsonschema,
   jsonschema-path,
   mcp,
+  mcp-types,
   openai,
   openapi-pydantic,
   opentelemetry-api,
@@ -28,15 +32,15 @@
   platformdirs,
   py-key-value-aio,
   pydantic,
-  pydantic-monty,
+  pydantic-monty_1,
   pydantic-settings,
-  pydocket,
   pyjwt,
   pyperclip,
   python-dotenv,
   python-multipart,
   pyyaml,
   rich,
+  starlette,
   typing-extensions,
   uncalled-for,
   uvicorn,
@@ -46,23 +50,11 @@
   # tests
   anyio,
 }:
-
 buildPythonPackage (finalAttrs: {
   pname = "fastmcp-slim";
   inherit (fastmcp) version src;
   sourceRoot = "${finalAttrs.src.name}/fastmcp_slim";
   pyproject = true;
-
-  patches = [
-    # Fix python 3.14 compatibility (https://github.com/PrefectHQ/fastmcp/pull/4796)
-    # TODO: remove when updating to the next release
-    (fetchpatch {
-      url = "https://github.com/PrefectHQ/fastmcp/commit/6be0ac8e15d35ff8f5121266855bc34c1158c9a1.patch";
-      includes = [ "fastmcp/tools/function_tool.py" ];
-      stripLen = 1;
-      hash = "sha256-zAWIPAH7q9pIOmqWIup5DIDpVk1hOEDxdqQt7QuU8oI=";
-    })
-  ];
 
   build-system = [
     hatchling
@@ -70,6 +62,7 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
+    mcp-types
     platformdirs
     pydantic
     pydantic-settings
@@ -80,38 +73,55 @@ buildPythonPackage (finalAttrs: {
   ++ pydantic.optional-dependencies.email;
 
   optional-dependencies = {
-    anthropic = [ anthropic ];
+    anthropic = [
+      anthropic
+      certifi
+    ];
     apps = [
       # unpackaged prefab-ui
     ];
     azure = [
       azure-identity
+      certifi
       pyjwt
     ];
     client = [
       authlib
+      py-key-value-aio
     ]
     ++ finalAttrs.passthru.optional-dependencies.mcp
     ++ py-key-value-aio.optional-dependencies.filetree
-    ++ py-key-value-aio.optional-dependencies.keyring
-    ++ py-key-value-aio.optional-dependencies.memory;
-    code-mode = [ pydantic-monty ];
+    ++ py-key-value-aio.optional-dependencies.memory
+    ++ lib.optionals (pythonAtLeast "3.15") [ beartype ];
+    code-mode = [ pydantic-monty_1 ];
+    # not packaged
+    jev = [
+      # typesafe-sdk
+    ];
     gemini = [
+      certifi
       google-genai
       jsonref
     ];
     mcp = [
       exceptiongroup
-      httpx
+      httpx2
       mcp
       opentelemetry-api
+      starlette
     ];
-    openai = [ openai ];
+    openai = [
+      certifi
+      openai
+    ];
     server = [
       authlib
+      certifi
       cyclopts
       griffelib
+      joserfc
       jsonref
+      jsonschema
       jsonschema-path
       openapi-pydantic
       packaging
@@ -126,12 +136,14 @@ buildPythonPackage (finalAttrs: {
     ]
     ++ finalAttrs.passthru.optional-dependencies.mcp
     ++ py-key-value-aio.optional-dependencies.filetree
-    ++ py-key-value-aio.optional-dependencies.keyring
-    ++ py-key-value-aio.optional-dependencies.memory;
-    tasks = [
-      pydocket
-    ];
+    ++ py-key-value-aio.optional-dependencies.memory
+    ++ lib.optionals (pythonAtLeast "3.15") [ beartype ];
   };
+
+  # Without the `server` extra, this CLI only errors out. The working one is provided by `fastmcp`.
+  postInstall = ''
+    rm -r $out/bin
+  '';
 
   pythonImportsCheck = [ "fastmcp" ];
 
@@ -151,14 +163,11 @@ buildPythonPackage (finalAttrs: {
 
     from fastmcp.tools.function_tool import _resolve_param_hints
 
-
     class Item:
         pass
 
-
     async def base(prefix: str, items: list[Item]) -> str:
         return prefix
-
 
     hints = _resolve_param_hints(partial(base, "bound"))
     assert hints["items"] == list[Item]
@@ -172,9 +181,8 @@ buildPythonPackage (finalAttrs: {
   doCheck = pythonAtLeast "3.14";
 
   meta = {
-    broken = lib.versionAtLeast mcp.version "2";
     description = "Dependency-slim FastMCP package";
-    changelog = "https://github.com/jlowin/fastmcp/releases/tag/${finalAttrs.src.tag}";
+    changelog = "https://github.com/PrefectHQ/fastmcp/releases/tag/${finalAttrs.src.tag}";
     homepage = "https://github.com/PrefectHQ/fastmcp/tree/main/fastmcp_slim";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ GaetanLepage ];

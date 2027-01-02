@@ -3,8 +3,8 @@ index 0570517e74..b5c1b310a2 100644
 --- a/requirements/cpu.txt
 +++ b/requirements/cpu.txt
 @@ -18,12 +18,5 @@ torchvision; platform_machine != "riscv64"
- # required for the torchcodec video decoding backend
- torchcodec >= 0.14; platform_machine != "riscv64" and platform_machine != "ppc64le"
+ # required for the torchcodec video and image decoding backends
+ torchcodec >= 0.16; platform_machine != "riscv64" and platform_machine != "ppc64le"
  
 -# Intel Extension for PyTorch, only for x86_64 CPUs
 -intel-openmp==2024.2.1; platform_machine == "x86_64"

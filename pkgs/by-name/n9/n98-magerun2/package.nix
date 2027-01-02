@@ -8,16 +8,16 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "n98-magerun2";
-  version = "10.1.0";
+  version = "10.3.0";
 
   src = fetchFromGitHub {
     owner = "netz98";
     repo = "n98-magerun2";
     tag = finalAttrs.version;
-    hash = "sha256-EbUcHK6CGOoaLRyqo2SYUW2aqb/5C/itfh3/VpVe/Qo=";
+    hash = "sha256-uDg7JIJCCoT1vm6Wgjrim12vY/CVq2yTxJAJ29ue8aY=";
   };
 
-  vendorHash = "sha256-QxsfjbneO7AwqkHx+qqbJvhV344r8TZreWhUeKxBTOE=";
+  vendorHash = "sha256-ljUXctbxuX6Eqw+4QUPxXgeazAsODTZq8H+jgkte1uA=";
 
   postInstall = ''
     rm $out/share/php/n98-magerun2/vendor/rmccue/requests/certificates/cacert.pem

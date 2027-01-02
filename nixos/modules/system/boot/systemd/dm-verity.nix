@@ -18,6 +18,12 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = config.boot.initrd.systemd.package.withCryptsetup;
+        message = "boot.initrd.systemd.dmVerity.enable requires boot.initrd.systemd.package to be built with withCryptsetup.";
+      }
+    ];
     boot.initrd = {
       availableKernelModules = [
         "dm_mod"
@@ -34,6 +40,7 @@ in
           "veritysetup-pre.target"
           "veritysetup.target"
           "remote-veritysetup.target"
+          "system-systemd\\x2dveritysetup.slice"
         ];
 
         storePaths = [
@@ -42,6 +49,10 @@ in
         ];
       };
     };
+
+    systemd.additionalUpstreamSystemUnits = [
+      "system-systemd\\x2dveritysetup.slice"
+    ];
   };
 
   meta.maintainers = with lib.maintainers; [

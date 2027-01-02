@@ -5,16 +5,25 @@
 }:
 mkLibretroCore {
   core = "mednafen-pce";
-  version = "0-unstable-2026-09-26";
+  version = "0-unstable-2026-12-27";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "beetle-pce-libretro";
-    rev = "b96c11e095b6a40a412d2da02766ae1c3f4fd539";
-    hash = "sha256-yT1hWeqOcV1O20sn5r9bV6XL9TDePyokt23jymsQ6T0=";
+    rev = "9d29fc8ba166da895ea883bf70eba8cfc9b759d1";
+    hash = "sha256-llDwFGOSAZ1AmZF/r6RMZuwaTLhf7aeamQNpNUXApkM=";
   };
 
+  # Use the deployment target of nixpkgs
+  postPatch = ''
+    substituteInPlace Makefile \
+      --replace-fail '-mmacosx-version-min=10.7' ""
+  '';
+
   makefile = "Makefile";
+
+  # The bundled zlib defines fdopen to NULL on darwin
+  env.NIX_CFLAGS_COMPILE = "-Dfdopen=fdopen";
 
   meta = {
     description = "Port of Mednafen's PC Engine core to libretro";

@@ -18,6 +18,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     setuptools
   ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = with python3Packages; [
     six
     requests

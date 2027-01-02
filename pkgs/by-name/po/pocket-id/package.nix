@@ -1,10 +1,10 @@
 {
   lib,
   fetchFromGitHub,
-  buildGo127Module,
+  buildGoModule,
   stdenvNoCC,
   nodejs,
-  pnpm_10,
+  pnpm_12,
   fetchPnpmDeps,
   pnpmConfigHook,
   pnpmBuildHook,
@@ -12,29 +12,39 @@
   nix-update-script,
   versionCheckHook,
 }:
-buildGo127Module (finalAttrs: {
+let
+  pnpm = pnpm_12;
+in
+buildGoModule (finalAttrs: {
   pname = "pocket-id";
-  version = "2.19.1";
+  version = "3.6.0";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pocket-id";
     repo = "pocket-id";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-v+lPLUeEe8/FO7J/yz8rcb0OdocYoTiAEi24woY19CY=";
+    hash = "sha256-WBorqH0+x0Fd3uMkM7RD0or8lY/+3M8IOq4k22Mi4iE=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/backend";
 
-  vendorHash = "sha256-H7UCkkX71VXsfkYsacxSPRONvw+lqZOhQUg/2b5DxRI=";
+  vendorHash = "sha256-kgZpZp3X7Qf/zqcGXqx/BVzq84m0Rlte0QnBD0priwA=";
+
+  subPackages = [ "cmd" ];
 
   env.CGO_ENABLED = 0;
   ldflags = [
-    "-X github.com/pocket-id/pocket-id/backend/internal/common.Version=${finalAttrs.version}"
+    "-X github.com/pocket-id/pocket-id/backend/internal/version.Current=${finalAttrs.version}"
     "-buildid=${finalAttrs.version}"
   ];
 
   preBuild = ''
     cp -r ${finalAttrs.frontend}/lib/pocket-id-frontend/dist frontend/dist
+  '';
+
+  preCheck = ''
+    unset subPackages
   '';
 
   checkFlags = [
@@ -64,13 +74,13 @@ buildGo127Module (finalAttrs: {
       nodejs
       pnpmConfigHook
       pnpmBuildHook
-      pnpm_10
+      pnpm
     ];
     pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
-      pnpm = pnpm_10;
-      fetcherVersion = 4;
-      hash = "sha256-0RUOUMI7jllUAYF0v1Vuk5aiI7vStzOZp+KFwuv68D4=";
+      inherit pnpm;
+      fetcherVersion = 5;
+      hash = "sha256-mxjJwOjUAp3Y7rMFG2QD2YAVtoDzzBI0eoFLHBELS98=";
     };
 
     env.BUILD_OUTPUT_PATH = "dist";
@@ -108,7 +118,7 @@ buildGo127Module (finalAttrs: {
     maintainers = with lib.maintainers; [
       gepbird
       marcusramberg
-      tmarkus
+      AAAAAASomeThingsFailToEvaluate
       ymstnt
       esch
     ];

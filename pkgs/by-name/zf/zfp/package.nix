@@ -14,7 +14,7 @@
   enableCuda ? config.cudaSupport,
   enableFortran ? builtins.elem stdenv.hostPlatform.system gfortran.meta.platforms,
   enableOpenMP ? true,
-  enablePython ? true,
+  enablePython ? stdenv.buildPlatform == stdenv.hostPlatform,
   enableUtilities ? true,
   versionCheckHook,
 }@inputs:
@@ -89,10 +89,12 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
-  passthru.tests = {
-    cmake-config = testers.hasCmakeConfigModules {
-      moduleNames = [ "zfp" ];
-      package = finalAttrs.finalPackage;
+  passthru = {
+    inherit bitStreamWordSize;
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
     };
   };
 
@@ -104,5 +106,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     # 64-bit only
     platforms = [ lib.systems.inspect.patterns.is64bit ];
     mainProgram = "zfp";
+    cmakeConfigModules = [ "zfp" ];
   };
 })

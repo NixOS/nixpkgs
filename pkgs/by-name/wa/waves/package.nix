@@ -10,16 +10,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "waves";
-  version = "0.1.49";
+  version = "0.1.52";
 
   src = fetchFromGitHub {
     owner = "llehouerou";
     repo = "waves";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AtZNCmP/SBkAcrLWTXMqJLBQyRVtP3msFrFwClfjWQQ=";
+    hash = "sha256-h+Xnob4/oT/sPcEsQu28Y4y2z7yQn6ri3Z9BmrfQD/g=";
   };
 
-  vendorHash = "sha256-BaV+vxePa3x089DSTrncFfVe/asgetB6URgGDjQRsuA=";
+  vendorHash = "sha256-tfHsLvRJ/Wvtvo4Zx3K1Be2VirUOaBO7eYJQHGy6tIg=";
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
 
@@ -28,7 +28,7 @@ buildGoModule (finalAttrs: {
   ldflags = [
     "-s"
     "-w"
-    "-X main.version=${finalAttrs.version}"
+    "-X github.com/llehouerou/waves/internal/version.Version=${finalAttrs.version}"
   ];
 
   doCheck = !stdenv.hostPlatform.isDarwin;

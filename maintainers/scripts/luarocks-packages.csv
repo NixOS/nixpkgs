@@ -101,6 +101,7 @@ luaposix,,,,,,lblasc
 luaprompt,,,,,,Freed-Wu
 luarepl,,,,,,
 luarocks,,,,,,mrcjkb teto
+luarocks-build-luke,,,,,,
 luarocks-build-rust-mlua,,,,,,mrcjkb
 luarocks-build-tree-sitter-cli,,,,,,
 luarocks-build-treesitter-parser,,,,,,mrcjkb
@@ -126,6 +127,7 @@ lzextras,,,,,,birdee
 lzn-auto-require,,,,,,mrcjkb
 magick,,,,,5.1,donovanglover
 markdown,,,,,,
+markdown-plus.nvim,,,,,,
 md5,,,,,,
 mediator_lua,,,,,,
 mega.cmdparse,,,,,,
@@ -146,11 +148,13 @@ nvim-cmp,https://raw.githubusercontent.com/hrsh7th/nvim-cmp/main/nvim-cmp-scm-1.
 nvim-nio,,,,,5.1,mrcjkb
 nvim-web-devicons,,,,,5.1,
 oil.nvim,,,,,5.1,
+optparse,,,,,,
 orgmode,,,,,5.1,
 papis.nvim,,,,,5.1,GaetanLepage
 pathlib.nvim,,,,,5.1,
 penlight,,,,,,alerque
 plenary.nvim,https://raw.githubusercontent.com/nvim-lua/plenary.nvim/master/plenary.nvim-scm-1.rockspec,,,,5.1,
+presenterm.nvim,,,,,,
 psl,,,,0.3,,
 rapidjson,,,,,,
 rest.nvim,,,,,5.1,teto
@@ -166,8 +170,10 @@ serpent,,,,,,lockejan
 sofa,,,,,,f4z3r
 sqlite,,,,,,
 std._debug,,,,,,
+std.functional,,,,,,
 std.normalize,,,,,,
-stdlib,,,,41.2.2,,
+std.prototype,,,,,,
+stdlib,,,,,,
 teal-language-server,,,,,,
 telescope-manix,,,,,,
 telescope.nvim,,,,,5.1,

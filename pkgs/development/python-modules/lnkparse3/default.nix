@@ -9,15 +9,14 @@
 
 buildPythonPackage rec {
   pname = "lnkparse3";
-  version = "1.6.0";
+  version = "1.7.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Matmaus";
     repo = "LnkParse3";
     tag = "v${version}";
-    hash = "sha256-nTU6FMHM0hRwHBgszixZLArbhKKJmtwUXZC8ZW1KOvk=";
+    hash = "sha256-+2EUJg2HKypD2v4YQAICp/5/L5fMOIRYQzcingP2ve4=";
   };
 
   build-system = [ setuptools ];

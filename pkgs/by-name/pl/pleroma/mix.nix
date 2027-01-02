@@ -46,12 +46,12 @@ let
 
       bandit = buildMix rec {
         name = "bandit";
-        version = "1.13.1";
+        version = "1.14.1";
 
         src = fetchHex {
           pkg = "bandit";
           version = "${version}";
-          sha256 = "39028f0b5a21404661410a6c19275060a9822c9dcca70b7c3e4e4fa50b11da58";
+          sha256 = "87c7ee5e08fb5f22d4e072e681e1101266a21432889b08ef8d0cb0c1450f8bba";
         };
 
         beamDeps = [
@@ -694,14 +694,27 @@ let
         ];
       };
 
+      exif_stripper = buildMix rec {
+        name = "exif_stripper";
+        version = "0.1.3";
+
+        src = fetchHex {
+          pkg = "exif_stripper";
+          version = "${version}";
+          sha256 = "e1ab26d766205ae54be57c19ec70d408b020f3c31855b49d53a55460de81c6e1";
+        };
+
+        beamDeps = [ ];
+      };
+
       exile = buildMix rec {
         name = "exile";
-        version = "0.10.0";
+        version = "0.15.0";
 
         src = fetchHex {
           pkg = "exile";
           version = "${version}";
-          sha256 = "c62ee8fee565b5ac4a898d0dcd58d2b04fb5eec1655af1ddcc9eb582c6732c33";
+          sha256 = "eb520ea43e26793abff619d3bc3fda358b6bed5ea8ed4d3715f66b4b27ca438b";
         };
 
         beamDeps = [ elixir_make ];
@@ -815,15 +828,15 @@ let
 
       gen_smtp = buildRebar3 rec {
         name = "gen_smtp";
-        version = "0.15.0";
+        version = "1.3.0";
 
         src = fetchHex {
           pkg = "gen_smtp";
           version = "${version}";
-          sha256 = "29bd14a88030980849c7ed2447b8db6d6c9278a28b11a44cafe41b791205440f";
+          sha256 = "0b73fbf069864ecbce02fe653b16d3f35fd889d0fdd4e14527675565c39d84e6";
         };
 
-        beamDeps = [ ];
+        beamDeps = [ ranch ];
       };
 
       gettext = buildMix rec {
@@ -854,12 +867,12 @@ let
 
       h2 = buildRebar3 rec {
         name = "h2";
-        version = "0.11.0";
+        version = "0.12.5";
 
         src = fetchHex {
           pkg = "h2";
           version = "${version}";
-          sha256 = "c61f24361d0dc76375eaf35c2bf0e01235d81b7685538df571db036467fac358";
+          sha256 = "a4524bf80cafb86e599710c1d5c9f63aca0284607cb4d99fb53ae63fd55aa03f";
         };
 
         beamDeps = [ ];
@@ -867,12 +880,12 @@ let
 
       hackney = buildRebar3 rec {
         name = "hackney";
-        version = "4.7.3";
+        version = "4.9.1";
 
         src = fetchHex {
           pkg = "hackney";
           version = "${version}";
-          sha256 = "3f460e01d5a1abba39c32d06e9a733bb76e35d1ab87a83868b6bb29d646fe25f";
+          sha256 = "093e1830e523c2b1972d570dcee83d000d41f7b39e7eb3c6b5240cf0f64a1973";
         };
 
         beamDeps = [
@@ -881,6 +894,7 @@ let
           idna
           mimerl
           parse_trans
+          quic
           ssl_verify_fun
           webtransport
         ];
@@ -992,12 +1006,12 @@ let
 
       jose = buildMix rec {
         name = "jose";
-        version = "1.11.10";
+        version = "1.11.13";
 
         src = fetchHex {
           pkg = "jose";
           version = "${version}";
-          sha256 = "0d6cd36ff8ba174db29148fc112b5842186b68a90ce9fc2b3ec3afe76593e614";
+          sha256 = "15d8bd0f01ab29d1771e8da1f60f9c98725b23a17f7312cdd40e8e2757bd98c7";
         };
 
         beamDeps = [ ];
@@ -1511,12 +1525,12 @@ let
 
       phoenix_html = buildMix rec {
         name = "phoenix_html";
-        version = "3.3.4";
+        version = "3.3.5";
 
         src = fetchHex {
           pkg = "phoenix_html";
           version = "${version}";
-          sha256 = "0249d3abec3714aff3415e7ee3d9786cb325be3151e6c4b3021502c585bf53fb";
+          sha256 = "9966451c70e3080124b5a6b9b30f8a7927983528d890fd457f9eee4074dfa167";
         };
 
         beamDeps = [ plug ];
@@ -1857,12 +1871,12 @@ let
 
       quic = buildRebar3 rec {
         name = "quic";
-        version = "1.8.0";
+        version = "2.1.3";
 
         src = fetchHex {
           pkg = "quic";
           version = "${version}";
-          sha256 = "6b1f8f08a45412ac503bc6771efb8edc696bb14079bc48d2ca960b92933da8a4";
+          sha256 = "1520df50fc63093c0a4d209cb97056e132d06f0b8fd54c5cf933ddc0c0ea6fe2";
         };
 
         beamDeps = [ ];
@@ -1925,12 +1939,12 @@ let
 
       ssl_verify_fun = buildRebar3 rec {
         name = "ssl_verify_fun";
-        version = "1.1.7";
+        version = "1.1.9";
 
         src = fetchHex {
           pkg = "ssl_verify_fun";
           version = "${version}";
-          sha256 = "fe4c190e8f37401d30167c8c405eda19469f34577987c76dde613e838bbc67f8";
+          sha256 = "19f24ad715ef6255d530b2f0db8b2d2191ae435b6527234e943f523e84ed0895";
         };
 
         beamDeps = [ ];
@@ -2256,12 +2270,12 @@ let
 
       webtransport = buildRebar3 rec {
         name = "webtransport";
-        version = "0.4.4";
+        version = "0.4.8";
 
         src = fetchHex {
           pkg = "webtransport";
           version = "${version}";
-          sha256 = "80a6641e0f6628938ceee4c9d7a4f6d48a6089890da1ae3288ca8dab13a6005e";
+          sha256 = "08477a2195ccbf944da0b78f85dc4e6ee4498790e3dd7fe84ee7a245938e1b26";
         };
 
         beamDeps = [

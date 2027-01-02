@@ -8,14 +8,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "troubadix";
-  version = "26.10.0";
+  version = "26.12.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "greenbone";
     repo = "troubadix";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2Slv2Op84Si70Gdnxkpm/HNFR46VPA8ZSvF0yVh5h5Q=";
+    hash = "sha256-TYk0q9IzM2P31LJV+aYbQMuaBPg3K2C5UkqlUXQHwzo=";
   };
 
   pythonRelaxDeps = [

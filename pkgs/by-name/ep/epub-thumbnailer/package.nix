@@ -7,21 +7,21 @@
 
 python3.pkgs.buildPythonApplication {
   pname = "epub-thumbnailer";
-  version = "0-unstable-2024-03-26";
+  version = "0.0.1-unstable-2026-12-20";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "marianosimone";
     repo = "epub-thumbnailer";
-    rev = "de4b5bf0fcd1817d560f180231f7bd22d330f1be";
-    hash = "sha256-r0t2enybUEminXOHjx6uH6LvQtmzTRPZm/gY3Vi2c64=";
+    rev = "e14dd08ec9ded3b899b24e6973350c86adc603c2";
+    hash = "sha256-6Oj3JhrUfeU5hnSac3mSbXAk4AnT2fo3lFFzyEetoo4=";
   };
 
-  nativeBuildInputs = with python3.pkgs; [
+  build-system = with python3.pkgs; [
     setuptools
   ];
 
-  propagatedBuildInputs = with python3.pkgs; [
+  dependencies = with python3.pkgs; [
     pillow
   ];
 

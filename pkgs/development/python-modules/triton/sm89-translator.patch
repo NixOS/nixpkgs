@@ -1,0 +1,20 @@
+--- a/python/triton/tools/triton_to_gluon_translator/target.py
++++ b/python/triton/tools/triton_to_gluon_translator/target.py
+@@ -14,4 +14,5 @@
+     GENERIC = "generic"
+     SM80 = "sm80"
++    SM89 = "sm89"
+     SM90 = "sm90"
+     SM100 = "sm100"
+@@ -45,4 +46,5 @@
+         return self in (
+             TranslatorTarget.SM80,
++            TranslatorTarget.SM89,
+             TranslatorTarget.SM90,
+             TranslatorTarget.SM100,
+@@ -68,4 +70,4 @@
+             if self in (TranslatorTarget.SM90):
+                 return f"{base}.hopper_helpers"
+-            if self in (TranslatorTarget.SM80):
++            if self in (TranslatorTarget.SM80, TranslatorTarget.SM89):
+                 return f"{base}.nvidia_helpers"

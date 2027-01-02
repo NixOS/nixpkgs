@@ -2,13 +2,15 @@
   lib,
   stdenvNoCC,
   buildGo127Module,
+  dux-qt-runtime,
   fetchFromGitHub,
   installShellFiles,
+  makeWrapper,
   nix-update-script,
 }:
 buildGo127Module (finalAttrs: {
   pname = "dux-greeter";
-  version = "2.0.0";
+  version = "2.2.2";
 
   __structuredAttrs = true;
 
@@ -16,20 +18,20 @@ buildGo127Module (finalAttrs: {
     owner = "duxlabs-dev";
     repo = "dux-greeter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-iUEGxdMLPMrS9sHP0LEWRc5DzyUGZquP+Ds0Eyc1Ibc=";
+    hash = "sha256-o3S+3Av0MBvf6g1IGv64QZvFyFRRB55vqmLsSqzbgU4=";
     fetchSubmodules = true;
   };
 
-  vendorHash = "sha256-gtzhwzCoIwIeRFO4k6EKSThkLrzG0LECkQVuMVQNn88=";
+  vendorHash = "sha256-woqG5FkLqVUeZt1dmdCAtrSf616WAaYAIsLX3meGjzc=";
 
   modRoot = "core";
   subPackages = [ "cmd/dms-greeter" ];
 
   tags = [ "withshell" ];
 
-  # Bakes the quickshell UI into the binary
+  # Bakes the QML UI into the binary
   preBuild = ''
-    make sync-shell
+    make QTRUNTIME=0 sync-shell
   '';
 
   ldflags = [
@@ -40,9 +42,13 @@ buildGo127Module (finalAttrs: {
 
   nativeBuildInputs = [
     installShellFiles
+    makeWrapper
   ];
 
-  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
+  postInstall = ''
+    ${dux-qt-runtime.wrapDuxApp { program = "dms-greeter"; }}
+  ''
+  + lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
     installShellCompletion --cmd dms-greeter \
       --bash <($out/bin/dms-greeter completion bash) \
       --fish <($out/bin/dms-greeter completion fish) \

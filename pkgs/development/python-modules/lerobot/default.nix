@@ -11,6 +11,8 @@
   # dependencies
   draccus,
   einops,
+  filelock,
+  fsspec,
   gymnasium,
   huggingface-hub,
   numpy,
@@ -34,15 +36,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lerobot";
-  version = "0.6.1";
+  version = "0.7.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "huggingface";
     repo = "lerobot";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ajgEEV0RUp4sxlCz17lrdWNQ08kFmPEnk0VzSKEZ2uk=";
+    hash = "sha256-C2PFbB+doULt56ZqXSMYoy+cQjEvpCwSGMtpLsXSU18=";
   };
 
   patches = [
@@ -51,33 +52,18 @@ buildPythonPackage (finalAttrs: {
     ./pyav-0-18-compat.patch
   ];
 
-  postPatch =
-    # PyAV>=19 returns AVRational (no __int__) instead of Fraction
-    ''
-      substituteInPlace src/lerobot/datasets/video_utils.py \
-        --replace-fail \
-          "int(video_stream.base_rate)" \
-          "int(float(video_stream.base_rate))"
-    '';
-
   build-system = [
     cmake
     setuptools
   ];
   dontUseCmakeConfigure = true;
 
-  pythonRelaxDeps = [
-    "cmake"
-    "numpy"
-    "packaging"
-    "setuptools"
-    "torch"
-    "torchvision"
-  ];
   dependencies = [
     cmake
     draccus
     einops
+    filelock
+    fsspec
     gymnasium
     huggingface-hub
     numpy
@@ -114,7 +100,12 @@ buildPythonPackage (finalAttrs: {
     "test_make_env_from_hub_with_trust"
     "test_policy_defaults"
     "test_save_and_load_pretrained"
-    "test_save_pretrained_with_state_dict"
+    "test_save_pretrained_sharded_artifact"
+    "test_save_pretrained_single_file_artifact"
+    "test_sharded_load_gives_the_policy_hook_the_whole_checkpoint_once"
+    "test_sharded_load_keeps_the_hook_strictness_for_shape_mismatches"
+    "test_sharded_load_satisfies_a_hook_that_checks_completeness"
+    "test_sharded_load_without_a_hook_streams_the_shards"
 
     # Hang indefinitely
     "test_aggregate_datasets"
@@ -134,6 +125,10 @@ buildPythonPackage (finalAttrs: {
     "test_reencode_video"
     "test_reencode_video_trim_window"
     "test_returns_all_stream_fields"
+    # PyAV cannot open the generated .ffconcat manifest for the encoded_videos
+    # fixtures: [Errno 1094995529] Invalid data found when processing input
+    "test_special_characters_in_paths"
+    "test_stream_copy_declines_open_gop_keyframes"
     "test_stream_derived_keys_take_precedence_over_config"
     "test_three_clips_frame_count"
     "test_two_clips_frame_count"
@@ -151,10 +146,16 @@ buildPythonPackage (finalAttrs: {
     "test_numeric_string_out_of_range_raises"
     "test_validate_is_rerunnable"
 
+    # RuntimeError: --docker=true builds simulator images from a LeRobot source checkout
+    "test_docker_launch_builds_a_local_envhub_directory"
+    "test_docker_launch_builds_the_repository_image_first"
+    "test_docker_launch_selects_backend_from_overridden_config"
+    "test_docker_launch_serves_an_envhub_repository"
+
     # RuntimeError: OpenCVCamera(/build/source/tests/artifacts/cameras/image_480x270.png) read failed
     "test_async_read"
     "test_color_mode_conversion"
-    "test_fourcc_with_camer"
+    "test_fourcc_with_camera"
     "test_read"
     "test_rotation"
   ]

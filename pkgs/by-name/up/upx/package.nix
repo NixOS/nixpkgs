@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "upx";
-  version = "5.2.1";
+  version = "5.3.1";
   src = fetchFromGitHub {
     owner = "upx";
     repo = "upx";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-Fy+BqntQcHLo5FGhWTP6gqe5OIGC6w7SMc+tlV+VqCM=";
+    hash = "sha256-UcqARrjGPdMjmZOqeqw0zoyxReCwyGL/lEQPvfI2YJs=";
   };
 
   nativeBuildInputs = [ cmake ];
@@ -32,5 +32,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix;
     mainProgram = "upx";
+    maintainers = [ lib.maintainers.ameer ];
   };
 })

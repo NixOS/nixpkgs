@@ -13,14 +13,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gigolo";
-  version = "0.6.0";
+  version = "0.6.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "apps";
     repo = "gigolo";
     tag = "gigolo-${finalAttrs.version}";
-    hash = "sha256-tyFjVvtDE25y6rnmlESdl8s/GdyHGqbn2Dn/ymIIgWs=";
+    hash = "sha256-yCJAMkeJb/NO7zAqMvNlmYpYxkMB67clFk+vj6OYn6g=";
   };
 
   strictDeps = true;

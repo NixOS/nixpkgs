@@ -2,13 +2,14 @@
   lib,
   buildGoModule,
   fetchFromGitHub,
+  nix-update-script,
   versionCheckHook,
   writableTmpDirAsHomeHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "kool";
-  version = "3.6.0";
+  version = "3.13.0";
 
   __structuredAttrs = true;
 
@@ -16,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "kool-dev";
     repo = "kool";
     tag = finalAttrs.version;
-    hash = "sha256-81UhlEAk8ZNC/G6tV2g8+VZVVrLJVV6Dji2pjmWIYb8=";
+    hash = "sha256-cWpPzlweswzLMaDVCs60dBDfEkUtClYh5GtqT3IPeGM=";
   };
 
-  vendorHash = "sha256-IqUkIf0uk4iUTedTO5xRzjmJwHS+p6apo4E0WEEU6cc=";
+  vendorHash = "sha256-5Djmldcz+AC6kKGfDbq81C+Fm7a8QBaZMzBZtHK5J+s=";
 
   ldflags = [
     "-s"
@@ -33,12 +34,14 @@ buildGoModule (finalAttrs: {
   versionCheckKeepEnvironment = [ "HOME" ];
   doInstallCheck = true;
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "From local development to the cloud: development workflow made easy";
     mainProgram = "kool";
     homepage = "https://kool.dev";
-    changelog = "https://github.com/kool-dev/kool/releases/tag/${finalAttrs.src.rev}";
+    changelog = "https://github.com/kool-dev/kool/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ kamadorueda ];
   };
 })

@@ -6,7 +6,7 @@
   lame,
   mp3val,
   python3Packages,
-  sox,
+  sox_ng,
 }:
 let
   runtimeDeps = [
@@ -14,19 +14,19 @@ let
     flac
     lame
     mp3val
-    sox
+    sox_ng
   ];
 in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "smoked-salmon";
-  version = "0.20.0";
+  version = "0.23.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "smokin-salmon";
     repo = "smoked-salmon";
     tag = finalAttrs.version;
-    hash = "sha256-Qe9h15FHAp8h6HBvTg5YZKtANsdL/be+Gt2BXiVyGmc=";
+    hash = "sha256-9kOidZ2Q2ruWlxmzw29FIyo1/cGvUhn+UPvCTVp543Q=";
   };
 
   # Upstream tends to use very narrow version constraints

@@ -1,7 +1,7 @@
 {
   stdenv,
   lib,
-  buildGo127Module,
+  buildGoModule,
   fetchFromGitHub,
   makeWrapper,
   runCommand,
@@ -14,18 +14,18 @@
 }:
 
 let
-  package = buildGo127Module rec {
+  package = buildGoModule (finalAttrs: {
     pname = "opentofu";
-    version = "1.13.2";
+    version = "1.13.14";
 
     src = fetchFromGitHub {
       owner = "opentofu";
       repo = "opentofu";
-      tag = "v${version}";
-      hash = "sha256-tJxiCfhVxjM2r1v28GeJ2UHRC7KiWgBlhZSbkcDXkzk=";
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-HJQ76TM2+H0O4hDpYF4JsyFrWSKNV1f83ZfgyI6/jA0=";
     };
 
-    vendorHash = "sha256-NwHu+t6GFPCGMLt9PHdz+PMAzcrUBGXwmi5vvl2NsEw=";
+    vendorHash = "sha256-N9ZaS/6VvIdPPm5U6K+sTqh3PpRvV8KmKJo7dxL56hI=";
     ldflags = [
       "-s"
       "-w"
@@ -35,6 +35,10 @@ let
 
     nativeBuildInputs = [ installShellFiles ];
     patches = [ ./provider-path-1_12.patch ];
+
+    postPatch = ''
+      substituteInPlace go.mod --replace-fail "go 1.27.5" "go 1.27"
+    '';
 
     passthru = {
       inherit plugins;
@@ -67,7 +71,7 @@ let
     meta = {
       description = "Tool for building, changing, and versioning infrastructure";
       homepage = "https://opentofu.org/";
-      changelog = "https://github.com/opentofu/opentofu/blob/v${version}/CHANGELOG.md";
+      changelog = "https://github.com/opentofu/opentofu/blob/v${finalAttrs.version}/CHANGELOG.md";
       license = lib.licenses.mpl20;
       maintainers = with lib.maintainers; [
         nickcao
@@ -75,7 +79,7 @@ let
       ];
       mainProgram = "tofu";
     };
-  };
+  });
 
   opentofu_plugins_test =
     let

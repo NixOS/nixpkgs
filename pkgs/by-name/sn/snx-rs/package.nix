@@ -15,13 +15,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "snx-rs";
-  version = "6.5.3";
+  version = "6.6.0";
 
   src = fetchFromGitHub {
     owner = "ancwrd1";
     repo = "snx-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-raEGV/3qK3feAta8YjXxo2LLH3wb2k7FZQSsEX9QbNE=";
+    hash = "sha256-E67SjpuwOPfjn9splQmAzjqdFzYoqEtyPasJP8IBi6c=";
   };
 
   passthru.updateScript = nix-update-script { };
@@ -45,11 +45,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=platform::linux::tests::test_xfrm_check"
   ];
 
+  postInstall = ''
+    install -Dm644 package/snx-rs-gui.desktop -t $out/share/applications
+    substituteInPlace $out/share/applications/snx-rs-gui.desktop \
+      --replace-fail "/usr/bin/snx-rs-gui" "snx-rs-gui"
+  '';
+
   nativeInstallCheckInputs = [
     versionCheckHook
   ];
 
-  cargoHash = "sha256-7Nb3gflXCu86H8ZF2Qh9KbbWhhFg2iMwdK55UtaP5pM=";
+  cargoHash = "sha256-Y7w5P2gePA1iy0AOpYOFPz70YBZYjy7sHEac+e9v+Ek=";
 
   doInstallCheck = true;
   versionCheckProgram = "${placeholder "out"}/bin/snx-rs";

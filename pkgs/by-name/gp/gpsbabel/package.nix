@@ -11,7 +11,7 @@
   withGUI ? false,
   withDoc ? false,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   expat,
   fop,
   libxml2,
@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals withDoc [
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     expat
     fop
     libxml2

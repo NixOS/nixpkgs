@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "regex";
-  version = "2026.8.12";
+  version = "2026.11.19";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mrabarnett";
     repo = "mrab-regex";
     tag = finalAttrs.version;
-    hash = "sha256-TOaJBk9W/ZEA+l2i0kzrr6RxlkdFzTIxj+Bu25JBNws=";
+    hash = "sha256-1ac/P+CS3P96+3Fsw0urhbkHFVlDh1mu/jGMuy2jdzU=";
   };
 
   build-system = [ setuptools ];
@@ -35,6 +35,7 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "regex" ];
 
   meta = {
+    changelog = "https://github.com/mrabarnett/mrab-regex/blob/${finalAttrs.src.tag}/changelog.txt";
     description = "Alternative regular expression module, to replace re";
     homepage = "https://github.com/mrabarnett/mrab-regex";
     license = [

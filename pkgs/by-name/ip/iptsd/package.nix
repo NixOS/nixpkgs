@@ -20,13 +20,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "iptsd";
-  version = "3.1.1";
+  version = "3.1.2";
 
   src = fetchFromGitHub {
     owner = "linux-surface";
     repo = "iptsd";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NoqHESTMXyIC9K2ZLzau8ZTdGxPW6Jsh0Y/9bQzcqtI=";
+    hash = "sha256-Rfl72QoJgZefuWgY5qnJicKLqQbHYAhk+G23Er+fSRY=";
   };
 
   nativeBuildInputs = [

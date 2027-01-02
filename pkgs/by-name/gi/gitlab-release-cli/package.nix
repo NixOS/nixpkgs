@@ -20,8 +20,10 @@ buildGoModule (finalAttrs: {
 
   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     # Skip failing test
-    "-skip TestHTTPSCustomCA"
+    "-skip=TestHTTPSCustomCA"
   ];
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Toolset to create, retrieve and update releases on GitLab";

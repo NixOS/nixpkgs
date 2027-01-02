@@ -13,8 +13,7 @@
   # buildInputs
   alsa-lib,
   alsa-plugins,
-  # MuseScore Studio v4.7.x does not support FFmpeg v9. Support for it is coming in v5.
-  ffmpeg_8,
+  ffmpeg,
   flac,
   freetype,
   qt6,
@@ -38,13 +37,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "musescore";
-  version = "4.7.5";
+  version = "4.7.7";
 
   src = fetchFromGitHub {
     owner = "musescore";
     repo = "MuseScore";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WzVsItF4cyhd99Ax0BWkiX3JoxPY9+xpag7fu8yORD0=";
+    hash = "sha256-kOKTkloBBW1sbR8JKM87KsSvCRGabOuKQwtbeq9JErI=";
   };
 
   patches = [
@@ -70,6 +69,11 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT" false)
     # Don't build unit tests unless we are going to run them.
     (lib.cmakeBool "MUSE_ENABLE_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
+    # Also enables QT_ADD_WEBSOCKET in SetupConfigure.cmake. Upstream's release
+    # CI sets this for their binaries, and MuseScore only builds the plugin
+    # WebSocket API (`MuseApi.Websocket`) with it; plugins that talk to external
+    # tools over WebSocket need that API.
+    (lib.cmakeBool "MUSE_MODULE_NETWORK_WEBSOCKET" true)
     # Upstream defaults this to OFF outside their CI builds
     (lib.cmakeBool "MUSE_MODULE_AUDIO_PIPEWIRE" stdenv.hostPlatform.isLinux)
   ]
@@ -133,6 +137,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtnetworkauth
     qt6.qtscxml
     qt6.qtsvg
+    qt6.qtwebsockets
     lame
     libogg
     libopus
@@ -157,8 +162,8 @@ stdenv.mkDerivation (finalAttrs: {
   # the /usr/lib/x86_64-linux-gnu location for any Linux (e.g aarch64 too).
   preConfigure = ''
     substituteInPlace src/framework/media/internal/ffmpegutils.cpp \
-      --replace-fail "/usr/lib/x86_64-linux-gnu" "${lib.getLib ffmpeg_8}/lib" \
-      --replace-fail "/opt/homebrew/lib" "${lib.getLib ffmpeg_8}/lib" \
+      --replace-fail "/usr/lib/x86_64-linux-gnu" "${lib.getLib ffmpeg}/lib" \
+      --replace-fail "/opt/homebrew/lib" "${lib.getLib ffmpeg}/lib" \
   '';
 
   strictDeps = true;

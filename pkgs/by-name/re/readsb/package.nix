@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "readsb";
-  version = "3.16.18";
+  version = "3.16.23";
 
   src = fetchFromGitHub {
     owner = "wiedehopf";
     repo = "readsb";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rRSvFvsa9ik6HWl5LIiVWfZkv5+yTwDxCFWDh2c3t0Q=";
+    hash = "sha256-EYvbASqbWEyeQX7vQHWXPbbciRjrLJVyuZXN0NGUU5g=";
   };
 
   strictDeps = true;

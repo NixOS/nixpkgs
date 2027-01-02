@@ -10,12 +10,12 @@
 (buildMozillaMach rec {
   pname = "firefox-devedition";
   binaryName = "firefox-devedition";
-  version = "160.0b1";
+  version = "163.0b7";
   applicationName = "Firefox Developer Edition";
   branding = "browser/branding/aurora";
   src = fetchurl {
     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
-    sha512 = "3d156efc2a76543f11e7fd554bc2cd50916faaa705181f936347ee5a18b09013186002b002dba623d0fc03e2853069a956eaf000363bc5d32eca69b08bf67b27";
+    sha512 = "2ca821c9cf311948ee3590ec8a55d6a9c1b03338e166fd460d00d69fd48fecf24a3e1636716f1430168d089b9ea309d3659eb16e0b08068dd969ca7d4d3becb6";
   };
 
   # buildMozillaMach sets MOZ_APP_REMOTINGNAME during configuration, but

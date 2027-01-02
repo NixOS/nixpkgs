@@ -14,7 +14,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "airos";
-  version = "0.6.13";
+  version = "0.6.15";
   pyproject = true;
 
   disabled = pythonOlder "3.13";
@@ -23,7 +23,7 @@ buildPythonPackage (finalAttrs: {
     owner = "CoMPaTech";
     repo = "python-airos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GiAtW6wQvOuDT0+ZMeMcpnZDey7bkFzbh1Eo0b5Pth4=";
+    hash = "sha256-mgZPsxJFivZj01wftZB51taXBrlCnKz+TXaRUlx5lFg=";
   };
 
   build-system = [ setuptools_80 ];

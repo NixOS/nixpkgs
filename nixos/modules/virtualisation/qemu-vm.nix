@@ -25,8 +25,13 @@ let
   hostPkgs = cfg.host.pkgs;
 
   useVirtiofs = hostPkgs.stdenv.hostPlatform.isLinux;
+  needsVirtiofs = useVirtiofs && cfg.sharedDirectories != { };
 
   consoles = lib.concatMapStringsSep " " (c: "console=${c}") cfg.qemu.consoles;
+
+  runScript = hostPkgs.callPackage ./run-qemu {
+    inherit qemu;
+  };
 
   driveOptions =
     { ... }:
@@ -286,73 +291,39 @@ let
 
     cd "$TMPDIR"
 
-    ${lib.pipe cfg.emptyDiskImages [
-      (lib.imap0 (
-        idx:
-        { size, ... }:
-        ''
-          test -e "empty${toString idx}.qcow2" || ${qemu}/bin/qemu-img create -f qcow2 "empty${toString idx}.qcow2" "${toString size}M"
-        ''
-      ))
-      (builtins.concatStringsSep "")
-    ]}
-
-    ${lib.optionalString cfg.qemu.forceAccel (
-      if hostPkgs.stdenv.hostPlatform.isLinux then
-        ''
-          # Check for hardware-accelerated virtualisation support (KVM)
-          if [ ! -e /dev/kvm ]; then
-            echo "forceAccel is enabled but /dev/kvm does not exist." >&2
-            echo "Hardware-accelerated virtualisation (KVM) is not available on this system." >&2
-            exit 1
-          elif [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
-            echo "forceAccel is enabled but /dev/kvm is not accessible (permission denied)." >&2
-            echo "Check that the nix build user is in the 'kvm' group or that /dev/kvm has the correct permissions." >&2
-            exit 1
-          fi
-        ''
-      else if hostPkgs.stdenv.hostPlatform.isDarwin then
-        ''
-          # Check for hardware-accelerated virtualisation support (HVF)
-          if ! sysctl -n kern.hv_support 2>/dev/null | grep -q 1; then
-            echo "forceAccel is enabled but Hypervisor.framework is not available on this system." >&2
-            exit 1
-          fi
-        ''
-      else
-        ''
-          echo "forceAccel is enabled but no known accelerator is available for this platform." >&2
-          exit 1
-        ''
-    )}
-
-    ${lib.optionalString useVirtiofs ''
-      echo "Starting virtiofs daemons..."
-      NIX_VIRTIOFS_DIR=$(mktemp -d)
-      ${lib.concatLines (
-        lib.mapAttrsToList (tag: share: ''
-          ${lib.getExe hostPkgs.virtiofsd} \
-            --socket-path="$NIX_VIRTIOFS_DIR"/"${tag}" \
-            --shared-dir="$(readlink -f "${share.source}")" \
-            ${if share.writable then "--writeback" else "--readonly"} \
-            --sandbox=none \
-            --seccomp=none \
-            --cache=${share.cache} \
-            --no-announce-submounts \
-            --translate-uid=host:65534:0:1 \
-            --translate-gid=host:65534:0:1 \
-            &
-        '') cfg.sharedDirectories
-      )}
-    ''}
-
     # Start QEMU.
-    exec ${
-      qemu-common.qemuBinaryWith {
-        qemuPkg = qemu;
-        forceAccel = cfg.qemu.forceAccel;
-      }
-    } \
+    exec ${lib.getExe runScript} ${lib.optionalString cfg.qemu.forceAccel "--force-accel"} \
+      ${lib.optionalString needsVirtiofs ''
+        --virtiofs-paths ${
+          lib.concatStringsSep " " (
+            lib.mapAttrsToList (
+              tag: share:
+              "${tag}:${share.source}:${share.cache}:${
+                if !share.writable then
+                  "readonly"
+                else if share.writeback then
+                  "writeback"
+                else
+                  "readwrite"
+              }"
+            ) cfg.sharedDirectories
+          )
+        } \
+      ''} \
+      ${
+        lib.optionalString (cfg.emptyDiskImages != [ ]) ''
+          --empty-disk-images ${
+            lib.concatMapStringsSep " " ({ size, ... }: toString size) cfg.emptyDiskImages
+          } \
+        ''
+      } \
+      -- \
+      ${
+        qemu-common.qemuBinaryWith {
+          qemuPkg = qemu;
+          forceAccel = cfg.qemu.forceAccel;
+        }
+      } \
         -name ${config.system.name} \
         -m ${toString config.virtualisation.memorySize} \
         -smp ${toString config.virtualisation.cores} \
@@ -595,6 +566,17 @@ in
           options.writable = lib.mkEnableOption "" // {
             description = "Whether the directory is writable on the host and guest.";
           };
+          options.writeback = lib.mkEnableOption "" // {
+            description = ''
+              Whether to enable writeback caching for a writable directory.
+
+              This speeds up writes from the guest, but makes the guest trust its own cached file size and modification time over the host's.
+              Changes made on the host may then appear truncated or stale in the guest, and appends from the guest may overwrite them.
+              Only enable it if the guest is the only one writing to the directory.
+
+              Effective on Linux hosts only.
+            '';
+          };
           options.cache = mkOption {
             type = types.enum [
               "auto"
@@ -609,7 +591,6 @@ in
               For details refer to the [virtiofsd documentation](https://virtio-fs.gitlab.io/virtiofsd/doc/virtiofsd/passthrough/enum.CachePolicy.html).
 
               Effective on Linux hosts only.
-              Ignored when using VirtFS (9P) (the default on non-Linux hosts).
             '';
           };
         }
@@ -1320,7 +1301,7 @@ in
           tag: share:
           if useVirtiofs then
             [
-              "-chardev socket,id=${tag},path=$NIX_VIRTIOFS_DIR/${tag}"
+              "-chardev socket,id=${tag},path=virtiofsd/${tag}"
               "-device vhost-user-fs-pci,chardev=${tag},tag=${tag}"
             ]
           else

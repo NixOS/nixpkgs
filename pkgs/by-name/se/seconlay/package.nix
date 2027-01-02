@@ -12,14 +12,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "seconlay";
-  version = "0-unstable-2026-10-22";
+  version = "0-unstable-2026-12-09";
 
   src = fetchFromGitLab {
     group = "alasca.cloud";
     owner = "scl";
     repo = "scl-management";
-    rev = "f4307a2b0614088a6aad73a1444615524be0f847";
-    hash = "sha256-6UOLUwiDtwwAZTdVF8m3rgskN1Hk/SH8tWQsz14y2XE=";
+    rev = "3875c791cd2c7c583b2d563fae7629008f03a010";
+    hash = "sha256-NoaXuI+3rV0y8Sr16JaXs3Ug6gCrP+jX8wlKbeqbGU4=";
   };
 
   cargoHash = "sha256-njFKZScbr+owYMsqvDwdDnwd4hzxHcPqPoElF0U1u7c=";

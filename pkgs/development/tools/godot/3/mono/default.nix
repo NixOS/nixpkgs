@@ -51,6 +51,7 @@
       installedGodotShortcutDisplayName = "Godot Engine (Mono) 3";
 
       passthru = {
+        inherit (base.passthru) updateScript;
         make-deps = callPackage ./make-deps.nix { };
       };
     }

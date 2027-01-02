@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libuninameslist";
-  version = "20260918";
+  version = "20261216";
 
   src = fetchFromGitHub {
     owner = "fontforge";
     repo = "libuninameslist";
     rev = finalAttrs.version;
-    hash = "sha256-QTrC+j12rf3S7boKrsKUc5qRavXbOoP8K93/+K8Wvag=";
+    hash = "sha256-FqVQfMwGkkmJOjABy8k0dGWHMTEjOp+NtIk4u+pKfy4=";
   };
 
   nativeBuildInputs = [

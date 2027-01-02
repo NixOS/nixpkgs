@@ -8,7 +8,6 @@
   fetchpatch,
 
   # build time
-  apple-sdk_14,
   apple-sdk_15,
   buildPackages,
   cargo,
@@ -23,7 +22,6 @@
   zip,
 
   # runtime
-  icu75,
   icu77,
   nspr,
   readline,
@@ -32,7 +30,7 @@
 }:
 
 let
-  apple-sdk = (if (lib.versionAtLeast version "140") then apple-sdk_15 else apple-sdk_14);
+  apple-sdk = apple-sdk_15;
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "spidermonkey";
@@ -52,20 +50,22 @@ stdenv.mkDerivation (finalAttrs: {
     # use pkg-config for all systems
     ./always-check-for-pkg-config-128.patch
     ./allow-system-s-nspr-and-icu-on-bootstrapped-sysroot-128.patch
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.system == "i686-linux") [
-    # Fixes i686 build, https://bugzilla.mozilla.org/show_bug.cgi?id=1729459
-    ./fix-float-i686.patch
-  ]
-  ++ lib.optionals (lib.versionAtLeast version "140") [
     # mozjs-140.pc does not contain -DXP_UNIX on Linux
     # https://bugzilla.mozilla.org/show_bug.cgi?id=1973994
     (fetchpatch {
       url = "https://src.fedoraproject.org/rpms/mozjs140/raw/49492baa47bc1d7b7d5bc738c4c81b4661302f27/f/9aa8b4b051dd539e0fbd5e08040870b3c712a846.patch";
       hash = "sha256-SsyO5g7wlrxE7y2+VTHfmUDamofeZVqge8fv2y0ZhuU=";
     })
+
+    # fixes GCC -> rustc translation of ppc64 triplets that specify ELF ABI version
+    # https://bugzilla.mozilla.org/show_bug.cgi?id=2093443
+    ./ppc64-explicit-elf-abi-support.patch
   ]
-  ++ lib.optionals (lib.versionAtLeast version "140" && stdenv.hostPlatform.is32bit) [
+  ++ lib.optionals (stdenv.hostPlatform.system == "i686-linux") [
+    # Fixes i686 build, https://bugzilla.mozilla.org/show_bug.cgi?id=1729459
+    ./fix-float-i686.patch
+  ]
+  ++ lib.optionals stdenv.hostPlatform.is32bit [
     ./fix-32bit-build.patch
   ];
 
@@ -84,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
-    (if (lib.versionAtLeast version "140") then icu77 else icu75)
+    icu77
     nspr
     readline
     zlib
@@ -113,8 +113,6 @@ stdenv.mkDerivation (finalAttrs: {
     "--enable-release"
     "--enable-shared-js"
     "--disable-debug"
-  ]
-  ++ lib.optionals (lib.versionAtLeast version "140") [
     # For pkgconfig file.
     # https://bugzilla.mozilla.org/show_bug.cgi?id=1907030
     # https://bugzilla.mozilla.org/show_bug.cgi?id=1957023
@@ -162,10 +160,8 @@ stdenv.mkDerivation (finalAttrs: {
       configureScript=../js/src/configure
     '';
 
-  env = lib.optionalAttrs (lib.versionAtLeast version "140") {
-    # '-Wformat-security' ignored without '-Wformat'
-    NIX_CFLAGS_COMPILE = "-Wformat";
-  };
+  # '-Wformat-security' ignored without '-Wformat'
+  env.NIX_CFLAGS_COMPILE = "-Wformat";
 
   # Remove unnecessary static lib
   preFixup = ''

@@ -7,14 +7,14 @@
   libuv,
   makeWrapper,
   nix-update-script,
-  nodejs_22,
+  nodejs_26,
   python3,
   stdenv,
 }:
 
 buildNpmPackage (finalAttrs: {
   pname = "paseo";
-  version = "0.14.0";
+  version = "0.23.2";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -23,12 +23,13 @@ buildNpmPackage (finalAttrs: {
     owner = "getpaseo";
     repo = "paseo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gtmTf6gbCczT18jk4ZYrNhcW3b6it1yVCnvZqa6gOsA=";
+    hash = "sha256-zWVibxqoNFmB2qrE+LRzcb/JHlO5qkfyBDjbjTF4AQw=";
   };
 
-  nodejs = nodejs_22;
+  nodejs = nodejs_26;
 
-  npmDepsHash = "sha256-6C4Rjh0mRVrC9akBVGK0NZaCaLJhwKObT7HrgPmcvyw=";
+  npmDepsFetcherVersion = 2;
+  npmDepsHash = "sha256-PpmmLe2yIOEi50VavueDGnPzsPeJVquwjs4N9UT2KwE=";
 
   npmRebuildFlags = [ "--ignore-scripts" ];
 
@@ -52,8 +53,14 @@ buildNpmPackage (finalAttrs: {
 
     npm run postinstall
 
-    npm_config_build_from_source=true npm_config_nodedir=${finalAttrs.nodejs} \
-      npm rebuild node-pty --workspace @getpaseo/server
+    # Bypass npm's install-script policy and prevent fallback to a bundled binary.
+    (
+      nodePty=$(node -p 'require("node:path").dirname(require.resolve("node-pty/package.json", { paths: ["./packages/server"] }))')
+      cd "$nodePty"
+      rm -rf prebuilds
+      node "$npm_config_node_gyp" rebuild
+      node scripts/post-install.js
+    )
 
     npm run build:server
     npm run build:daemon-web-ui
@@ -64,7 +71,7 @@ buildNpmPackage (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    # Compute the daemon's runtime closure by static module-graph tracing
+    # The trace also includes node-pty's selected native addon and helper files.
     mkdir -p $out/lib/paseo
     node scripts/trace-daemon.mjs > daemon-files.txt
 
@@ -77,10 +84,6 @@ buildNpmPackage (finalAttrs: {
     # The CLI resolves this export to locate the supervisor without loading it.
     cp packages/server/dist/server/server/exports.js \
       $out/lib/paseo/packages/server/dist/server/server/
-
-    nodePty=packages/server/node_modules/node-pty
-    mkdir -p "$out/lib/paseo/$nodePty/build"
-    cp -a "$nodePty/build/Release" "$out/lib/paseo/$nodePty/build/"
 
     # Root package.json lets node resolve the workspace layout when the
     # CLI/server bin starts from $out.
@@ -107,6 +110,7 @@ buildNpmPackage (finalAttrs: {
         meta
         nodejs
         npmDeps
+        npmDepsFetcherVersion
         src
         version
         ;

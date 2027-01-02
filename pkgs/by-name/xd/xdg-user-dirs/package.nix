@@ -5,7 +5,7 @@
   ninja,
   fetchurl,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_43,
   gettext,
   makeBinaryWrapper,
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     makeBinaryWrapper
     libxslt
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_43
     gettext
   ];
@@ -56,6 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace "$out/etc/xdg/autostart/xdg-user-dirs.desktop" \
       --replace-fail "X-systemd-skip=true" "X-systemd-skip=false"
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://freedesktop.org/wiki/Software/xdg-user-dirs";

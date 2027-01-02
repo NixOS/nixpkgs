@@ -22,10 +22,15 @@ stdenv.mkDerivation {
     hash = "sha256-OiFdog34kjmgF2DCnA8LjlZseZPQ8iCYQD4HZKNnCVU=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
     python3
+    glib # AM_PATH_GLIB_2_0
+    sqlite # sqlite3 creates android.db
   ];
 
   buildInputs = [

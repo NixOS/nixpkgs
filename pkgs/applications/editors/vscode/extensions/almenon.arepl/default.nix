@@ -6,8 +6,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
   mktplcRef = {
     name = "arepl";
     publisher = "almenon";
-    version = "3.0.0";
-    hash = "sha256-NadsB/6kUQ7/d9o3rUc7889jO+4MdvBhtyI4UUGpzqk=";
+    version = "3.0.1";
+    hash = "sha256-+Gvd57GLEL5syCJGGRc5rWZdzzpqYC51uN/KALMlFiI=";
   };
 
   meta = {

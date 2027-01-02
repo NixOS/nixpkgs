@@ -4,6 +4,8 @@
   fetchFromGitLab,
   pkg-config,
   stdenv,
+  zstd,
+  sqlite,
 
   # Linux-only
   vulkan-loader,
@@ -17,6 +19,7 @@
   libxcursor,
   libxrandr,
   wayland,
+  mold,
 
   # Both platforms
   shaderc,
@@ -49,6 +52,11 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-1qLE1UeP2i0xaOGLniZzdjIkBbme6rctGfcO9Kfoh5E=";
 
+  patches = [
+    # Fix build with rust ≥1.100: https://gitlab.com/veloren/veloren/-/merge_requests/5492
+    ./box-patterns.patch
+  ];
+
   postPatch = ''
     # Fix hashbrown on rust ≥1.95
     # (https://github.com/rust-lang/hashbrown/pull/662)
@@ -67,13 +75,11 @@ rustPlatform.buildRustPackage {
 
     # Fix assets path
     substituteAllInPlace common/assets/src/lib.rs
-
-    # Do not use mold, it produces broken binaries
-    substituteInPlace .cargo/config.toml --replace-fail mold gold
   '';
 
   nativeBuildInputs = [
     pkg-config
+    mold
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     autoPatchelfHook
@@ -84,6 +90,8 @@ rustPlatform.buildRustPackage {
 
   buildInputs = [
     shaderc
+    zstd
+    sqlite
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib

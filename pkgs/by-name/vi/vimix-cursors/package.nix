@@ -8,7 +8,7 @@
 }:
 stdenvNoCC.mkDerivation {
   pname = "vimix-cursors";
-  version = "2020-02-24-unstable-2021-09-18";
+  version = "0-unstable-2021-09-18";
 
   src = fetchFromGitHub {
     owner = "vinceliuice";

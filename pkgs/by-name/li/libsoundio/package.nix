@@ -9,14 +9,16 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "2.0.0";
+  version = "2.0.1-7";
   pname = "libsoundio";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "andrewrk";
     repo = "libsoundio";
     rev = finalAttrs.version;
-    sha256 = "12l4rvaypv87vigdrmjz48d4d6sq4gfxf5asvnc4adyabxb73i4x";
+    sha256 = "sha256-JQ6TH6zf1wNb4al0v5MgcR12KQL6CKSVXbf1KKJevwA=";
   };
 
   # cmake 4 compatibility
@@ -33,12 +35,6 @@ stdenv.mkDerivation (finalAttrs: {
     libpulseaudio
     alsa-lib
   ];
-
-  cmakeFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-    "-DBUILD_TESTS=OFF"
-  ];
-
-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-strict-prototypes";
 
   meta = {
     description = "Cross platform audio input and output";

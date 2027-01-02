@@ -9,16 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "serie";
-  version = "0.10.1";
+  version = "0.11.3";
 
   src = fetchFromGitHub {
     owner = "lusingander";
     repo = "serie";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-OrCkF7l5hMPC0fyKvoRZZP8otKAFaQdUGQqjV//nx6c=";
+    hash = "sha256-8xdDLh7K+Td17oPx9rg0nVz/d1JII2CJitZDy0rQSgo=";
   };
 
-  cargoHash = "sha256-xDz2eZ3WAEEkzA2lim42oYIMtgAR3HuN9RdKHJ4s+HU=";
+  cargoHash = "sha256-QqSX+tbc0TF6iLDGV8JEx7J3UrMLbR0Ow7dHQDZPvGA=";
 
   nativeCheckInputs = [ gitMinimal ];
 

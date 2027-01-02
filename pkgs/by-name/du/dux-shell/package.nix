@@ -1,6 +1,7 @@
 {
   lib,
   buildGo127Module,
+  dux-qt-runtime,
   fetchFromGitHub,
   installShellFiles,
   makeWrapper,
@@ -10,7 +11,6 @@
   kdePackages,
   pam,
   pam_u2f,
-  qt6,
 }:
 
 buildGo127Module (
@@ -23,13 +23,10 @@ buildGo127Module (
       qtimageformats
       kimageformats
     ];
-
-    qmlImportPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtQmlPrefix}") qmlPkgs);
-    qtPluginPath = lib.concatStringsSep ":" (map (o: "${o}/${qt6.qtbase.qtPluginPrefix}") qmlPkgs);
   in
   {
     pname = "dux-shell";
-    version = "2.0.0";
+    version = "2.2.2";
 
     __structuredAttrs = true;
 
@@ -38,12 +35,12 @@ buildGo127Module (
       repo = "dux-shell";
       tag = "v${finalAttrs.version}";
       fetchSubmodules = true;
-      hash = "sha256-TLb0rbQlxBJOFTVzp7PMEZiKytWn4UnJE2Gfpa+wrbk=";
+      hash = "sha256-WhFMtFIjKNZ9qiZmr1ObLJITqMyO53xkNSNLIkfTi5I=";
     };
 
     sourceRoot = "${finalAttrs.src.name}/core";
 
-    vendorHash = "sha256-fN7v7DuWaqhtD28cTr0FZUIyW7nUqhQoVuatsL2fuo4=";
+    vendorHash = "sha256-Pd4m4OBh3BQNHYSNIsp1S9Oy6jrOBYVFvpZRZEwPBXw=";
 
     tags = [ "withshell" ];
 
@@ -76,7 +73,7 @@ buildGo127Module (
       substituteInPlace ../quickshell/assets/pam/other \
         --replace-fail pam_deny.so ${pam}/lib/security/pam_deny.so
 
-      make sync-shell
+      make QTRUNTIME=0 sync-shell
     '';
 
     postInstall = ''
@@ -88,14 +85,16 @@ buildGo127Module (
         $out/share/applications/dev.duxlabs.shell.notepad.desktop
       install -D ${finalAttrs.src}/assets/dev.duxlabs.shell.svg \
         $out/share/icons/hicolor/scalable/apps/dev.duxlabs.shell.svg
-      install -D ${finalAttrs.src}/core/assets/danklogo.svg \
-        $out/share/icons/hicolor/scalable/apps/danklogo.svg
 
-      wrapProgram $out/bin/dms \
-        --run 'export DMS_ORIG_NIXPKGS_QT6_QML_IMPORT_PATH="''${NIXPKGS_QT6_QML_IMPORT_PATH:-}"' \
-        --run 'export DMS_ORIG_QT_PLUGIN_PATH="''${QT_PLUGIN_PATH:-}"' \
-        --prefix "NIXPKGS_QT6_QML_IMPORT_PATH" ":" "${qmlImportPath}" \
-        --prefix "QT_PLUGIN_PATH" ":" "${qtPluginPath}"
+      # Restore the original Qt paths when DMS launches other applications.
+      ${dux-qt-runtime.wrapDuxApp {
+        program = "dms";
+        extraQtPackages = qmlPkgs;
+        extraArgs = ''
+          --run 'export DMS_ORIG_NIXPKGS_QT6_QML_IMPORT_PATH="''${NIXPKGS_QT6_QML_IMPORT_PATH:-}"' \
+          --run 'export DMS_ORIG_QT_PLUGIN_PATH="''${QT_PLUGIN_PATH:-}"'
+        '';
+      }}
 
       install -Dm644 ${finalAttrs.src}/assets/systemd/dms.service \
         $out/lib/systemd/user/dms.service
@@ -115,7 +114,7 @@ buildGo127Module (
     };
 
     meta = {
-      description = "Desktop shell for Wayland compositors built with Quickshell and Go";
+      description = "Desktop shell for Wayland compositors built with Qt Quick and Go";
       homepage = "https://duxlabs.dev";
       changelog = "https://github.com/duxlabs-dev/dux-shell/releases/tag/v${finalAttrs.version}";
       license = lib.licenses.mit;

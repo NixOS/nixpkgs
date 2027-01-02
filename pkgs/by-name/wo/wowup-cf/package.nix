@@ -5,12 +5,12 @@
 }:
 
 let
-  version = "2.24.1";
+  version = "2.26.0";
   pname = "wowup-cf";
 
   src = fetchurl {
     url = "https://github.com/WowUp/WowUp.CF/releases/download/v${version}/WowUp-CF-${version}.AppImage";
-    hash = "sha256-dK3fKTnS2jFAa3P0gI4WNjz8vbHaM7lOy+fBaD9vqxs=";
+    hash = "sha256-rJkYrVLZxqo06dvYH4MDQjiMmi0egqdpStIiHe3eDU4=";
   };
 
   appimageContents = appimageTools.extract { inherit pname version src; };
@@ -35,7 +35,10 @@ appimageTools.wrapType2 {
     downloadPage = "https://github.com/WowUp/WowUp.CF/releases";
     license = lib.licenses.unfree;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-    maintainers = with lib.maintainers; [ pbek ];
+    maintainers = with lib.maintainers; [
+      pbek
+      plarpoon
+    ];
     platforms = [ "x86_64-linux" ];
   };
 }

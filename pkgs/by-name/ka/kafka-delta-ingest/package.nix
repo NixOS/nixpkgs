@@ -7,13 +7,14 @@
   openssl,
   perl,
   rdkafka,
+  zstd,
   # these are features in the cargo, where one may be disabled to reduce the final size
   enableS3 ? true,
   enableAzure ? true,
 }:
 
 assert lib.assertMsg (enableS3 || enableAzure) "Either S3 or azure support needs to be enabled";
-rustPlatform.buildRustPackage {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kafka-delta-ingest";
   version = "0-unstable-2025-05-05";
 
@@ -38,6 +39,7 @@ rustPlatform.buildRustPackage {
   buildInputs = [
     openssl
     rdkafka
+    zstd
   ];
 
   # #![deny(warnings)] breaks the build when newer rustc emits new lints.
@@ -48,7 +50,7 @@ rustPlatform.buildRustPackage {
   };
 
   postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
+    ln -s ${finalAttrs.cargoDeps.lockFile} Cargo.lock
   '';
 
   # many tests seem to require a running kafka instance
@@ -62,4 +64,4 @@ rustPlatform.buildRustPackage {
     license = lib.licenses.asl20;
     maintainers = [ ];
   };
-}
+})

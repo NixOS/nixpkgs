@@ -8,7 +8,6 @@ mpd.override {
   features = [
     "webdav"
     "curl"
-    "mms"
     "bzip2"
     "zzip"
     "nfs"

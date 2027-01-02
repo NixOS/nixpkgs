@@ -1,25 +1,28 @@
 {
   lib,
-  fetchFromGitHub,
+  stdenv,
+  fetchFromCodeberg,
   mkLibretroCore,
 }:
 mkLibretroCore {
   core = "dosbox-pure";
-  version = "0-unstable-2026-09-15";
+  version = "0-unstable-2026-12-18";
 
-  src = fetchFromGitHub {
-    owner = "schellingb";
+  src = fetchFromCodeberg {
+    owner = "schelling";
     repo = "dosbox-pure";
-    rev = "73e03aa145e0549ed4d5a20f8e65532714da33f5";
-    hash = "sha256-0X15trbBZWxguG8ZfeSRtEx0cYYUkiNeDWOFad4KlQw=";
+    rev = "9f829672c0260b2cf0171a2fd2a297ae85a7dc51";
+    hash = "sha256-T4L9zVlcFfteSLBrYQm2rvI+j0knmRLGCKKUNHUIsjo=";
   };
 
   hardeningDisable = [ "format" ];
   makefile = "Makefile";
+  # Detected by looking for /Applications, which the sandbox hides
+  makeFlags = lib.optionals stdenv.hostPlatform.isDarwin [ "ISMAC=1" ];
 
   meta = {
     description = "Port of DOSBox to libretro aiming for simplicity and ease of use";
-    homepage = "https://github.com/schellingb/dosbox-pure";
-    license = lib.licenses.gpl2Only;
+    homepage = "https://codeberg.org/schelling/dosbox-pure";
+    license = lib.licenses.gpl2Plus;
   };
 }

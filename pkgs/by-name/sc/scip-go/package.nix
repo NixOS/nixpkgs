@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "scip-go";
-  version = "0.2.8";
+  version = "0.2.10";
 
   src = fetchFromGitHub {
     owner = "scip-code";
     repo = "scip-go";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-xmC0CW7c0OLeUbTrPmV5OLeNI1FLQlRrDOrc8WiMTIs=";
+    hash = "sha256-/Njx+rYPIZiK0tHMJjZuG02o/1vvukDriytuD7kOawI=";
   };
 
-  vendorHash = "sha256-5pQSrYS1SU2cwaWiGcYlVHm2pQIY68Is+F8611wNNXI=";
+  vendorHash = "sha256-zz0fvED5QBNcexP63J5UF9Yy4xefkHUyLcOIRrpN4IA=";
 
   ldflags = [
     "-s"

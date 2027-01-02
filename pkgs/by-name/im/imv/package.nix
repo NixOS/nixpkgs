@@ -4,7 +4,7 @@
   fetchFromSourcehut,
   asciidoc,
   cmocka,
-  docbook_xsl,
+  docbook-xsl-nons,
   libxslt,
   meson,
   ninja,
@@ -114,7 +114,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     asciidoc
-    docbook_xsl
+    docbook-xsl-nons
     libxslt
     meson
     ninja

@@ -5,7 +5,7 @@
   writableTmpDirAsHomeHook,
 }:
 let
-  version = "2.0.2";
+  version = "2.6.0";
 in
 buildGoModule {
   pname = "ktunnel";
@@ -15,7 +15,7 @@ buildGoModule {
     owner = "omrikiei";
     repo = "ktunnel";
     rev = "v${version}";
-    sha256 = "sha256-SJ6WCLJLKVODVsvPQUngV0oz60dpFT1mRDLNaeJ6P7M=";
+    sha256 = "sha256-IsAuA0xn3614PH5gJ4rAEKqlWw/oJemQCGqfS5o2MKc=";
   };
 
   ldflags = [
@@ -23,7 +23,7 @@ buildGoModule {
     "-w"
   ];
 
-  vendorHash = "sha256-9RT5NtsuhFGXHYoP9YFrNfQQlbeu1DB7gDkKgTn5z7g=";
+  vendorHash = "sha256-oGHBHvf8pHlo8UVG44Z94zwWr6v2ZUrHc29AjSdP4mg=";
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 
@@ -40,7 +40,7 @@ buildGoModule {
     description = "Cli that exposes your local resources to kubernetes";
     mainProgram = "ktunnel";
     homepage = "https://github.com/omrikiei/ktunnel";
-    license = lib.licenses.asl20;
+    license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ happysalada ];
   };
 }

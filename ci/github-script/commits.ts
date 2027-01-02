@@ -400,7 +400,16 @@ export default async ({
         `\n\n_Hint: The full diffs are also available in the [runner logs](${job_url}) with slightly better highlighting._`,
       )
 
-    const body = core.summary.stringify()
+    let body = core.summary.stringify()
+    // Malicious diffs could contain a "nixpkgs review key" comment,
+    // which would allow an attacker to dismiss the review.
+    if (body.includes('nixpkgs review key: ')) {
+      body = body.replaceAll(
+        'nixpkgs review key: ',
+        '[redacted, see https://github.com/NixOS/nixpkgs/pull/598803]',
+      )
+    }
+
     core.summary.write()
 
     // Posting a review could fail for very long comments. This can only happen with

@@ -10,6 +10,7 @@ let
   luarocksPackageNames = [
     # # keep-sorted start case=no
     "canola-nvim"
+    "coop-nvim"
     "fidget-nvim"
     "fzf-lua"
     "gitsigns-nvim"
@@ -25,6 +26,7 @@ let
     "lze"
     "lzextras"
     "lzn-auto-require"
+    "markdown-plus-nvim"
     "mega-cmdparse"
     "mega-logging"
     "middleclass"
@@ -41,6 +43,7 @@ let
     "orgmode"
     "papis-nvim"
     "plenary-nvim"
+    "presenterm-nvim"
     "rest-nvim"
     "rocks-config-nvim"
     "rocks-dev-nvim"

@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   tclPackages,
   fetchurl,
 }:
@@ -18,7 +19,11 @@ stdenv.mkDerivation {
     substituteInPlace ./build --replace-fail cc ${lib.getExe stdenv.cc}
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [
+    bashNonInteractive # Shebangs of awd and win
     tclPackages.tk
   ];
 

@@ -3,25 +3,33 @@
   buildGoModule,
   fetchFromGitHub,
   installShellFiles,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "logdy";
-  version = "0.17.1";
+  version = "0.24.0";
 
   src = fetchFromGitHub {
     owner = "logdyhq";
     repo = "logdy-core";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NV1vgHUeIH1k1E5hdO3fXrXl1+B30AUM2aexlxz5g8o=";
+    hash = "sha256-z0AUEm3uX4C5BSUTHKWzdmFdoLX1KmcbRNzn01Cs00M=";
   };
 
-  vendorHash = "sha256-kFhcbBMymzlJ+2zw7l09LJfCdps26Id+VzOehqrLDWU=";
+  vendorHash = "sha256-/2DtcmYrAQl9sjsu33vtNlkFUmJrYjmrkXl2hzmcxK4=";
 
   ldflags = [
+    "-X 'main.Version=${finalAttrs.version}'"
     "-s"
-    "-w"
   ];
+
+  # We want both version correct and disabling updates.
+  # As the update message propose curl | sh / brew instruction
+  postPatch = ''
+    substituteInPlace main.go \
+      --replace-fail 'Version != "0.0.0"' 'false'
+  '';
 
   nativeBuildInputs = [ installShellFiles ];
 
@@ -43,12 +51,16 @@ buildGoModule (finalAttrs: {
       skippedTests = [
         "TestClientLoad" # index out of range
         "TestLogdyE2E_(No|Stdin)Command" # hang forever
+        "TestStartWebServerWarnsAboutAnalyticsAndChecksUpdates" # wwe have disabled it
       ];
     in
     [
       "-timeout=60s" # assume the test is hanging
       "-skip=^${lib.concatStringsSep "|" skippedTests}$"
     ];
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   __darwinAllowLocalNetworking = true;
 

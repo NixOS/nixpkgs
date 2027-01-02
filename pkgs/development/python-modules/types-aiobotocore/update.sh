@@ -134,8 +134,8 @@ packages=(
   types-aiobotocore-es
   types-aiobotocore-events
   # types-aiobotocore-evidently
-  types-aiobotocore-finspace
-  types-aiobotocore-finspace-data
+  # types-aiobotocore-finspace
+  # types-aiobotocore-finspace-data
   types-aiobotocore-firehose
   types-aiobotocore-fis
   types-aiobotocore-fms
@@ -336,7 +336,7 @@ packages=(
   types-aiobotocore-textract
   types-aiobotocore-timestream-query
   types-aiobotocore-timestream-write
-  types-aiobotocore-tnb
+  # types-aiobotocore-tnb
   types-aiobotocore-transcribe
   types-aiobotocore-transfer
   types-aiobotocore-translate
@@ -364,7 +364,7 @@ for package in "${packages[@]}"; do
 
   url="https://pypi.io/packages/source/t/${package}/${package//-/_}-${version}.tar.gz"
   hash=$(nix-prefetch-url --type sha256 $url)
-  sri_hash="$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $hash)"
+  sri_hash="$(nix-hash --to-sri --type sha256 $hash)"
   package_short="${package#types-aiobotocore-}"
 
   awk -i inplace -v pkg="$package" -v pkg_short="$package_short" -v ver="$version" -v hash="$sri_hash" '

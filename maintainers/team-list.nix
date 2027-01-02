@@ -37,7 +37,6 @@ with lib.maintainers;
   # keep-sorted start case=no numeric=no block=yes newline_separated=yes
   acme = {
     members = [
-      aanderse
       arianvp
       emily
       m1cr0man
@@ -228,6 +227,7 @@ with lib.maintainers;
     members = [
       luckshiba
       marcusramberg
+      MishowHD
     ];
     scope = "Maintain Dux Shell and related packages and modules from Dux Labs.";
     shortName = "Dux Labs";
@@ -379,7 +379,6 @@ with lib.maintainers;
 
   jetbrains = {
     members = [
-      leona
       theCapypara
       jamesward
     ];
@@ -432,7 +431,7 @@ with lib.maintainers;
 
   libretro = {
     members = [
-      aanderse
+      iedame
       igorcafe
       thiagokokada
     ];
@@ -600,10 +599,12 @@ with lib.maintainers;
   };
 
   node = {
-    members = [ winter ];
-    scope = "Maintain Node.js runtimes and build tooling.";
-    shortName = "Node.js";
+    github = "node";
     enableFeatureFreezePing = true;
+  };
+
+  obs = {
+    github = "obs";
   };
 
   ocaml = {
@@ -808,6 +809,10 @@ with lib.maintainers;
     scope = "Maintain Xfce desktop environment and related packages.";
     shortName = "Xfce";
     enableFeatureFreezePing = true;
+  };
+
+  xr = {
+    github = "xr";
   };
 
   zig = {

@@ -6,7 +6,7 @@
   fetchFromGitLab,
   pkg-config,
   glib,
-  docbook_xsl,
+  docbook-xsl-nons,
   sane-backends,
   gobject-introspection,
   vala,
@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
     ninja
     doxygen
     gtk-doc
-    docbook_xsl
+    docbook-xsl-nons
     gobject-introspection
     vala
   ];

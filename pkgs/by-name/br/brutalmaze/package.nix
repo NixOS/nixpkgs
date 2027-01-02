@@ -1,10 +1,14 @@
 {
   lib,
+  stdenv,
   fetchFromSourcehut,
-  python312Packages,
+  python3Packages,
+  copyDesktopItems,
+  desktopToDarwinBundle,
+  makeDesktopItem,
 }:
 
-python312Packages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "brutalmaze";
   version = "1.1.1";
   pyproject = true;
@@ -21,11 +25,16 @@ python312Packages.buildPythonApplication (finalAttrs: {
       --replace-fail "pygame" "pygame-ce"
   '';
 
-  nativeBuildInputs = with python312Packages; [
-    flit-core
+  build-system = with python3Packages; [
+    flit-core_3
   ];
 
-  propagatedBuildInputs = with python312Packages; [
+  nativeBuildInputs = [
+    copyDesktopItems
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
+
+  dependencies = with python3Packages; [
     loca
     palace
     pygame-ce
@@ -33,11 +42,32 @@ python312Packages.buildPythonApplication (finalAttrs: {
 
   doCheck = false; # there's no test
 
+  desktopItems = [
+    (makeDesktopItem {
+      name = "brutalmaze";
+      desktopName = "Brutal Maze";
+      comment = "Minimalist thrilling shoot 'em up game";
+      exec = "brutalmaze";
+      icon = "brutalmaze";
+      categories = [
+        "Game"
+        "ArcadeGame"
+      ];
+    })
+  ];
+
+  postInstall = ''
+    install -Dm644 docs/source/icon.svg $out/share/icons/hicolor/scalable/apps/brutalmaze.svg
+  '';
+
   meta = {
     description = "Minimalist thrilling shoot 'em up game";
     mainProgram = "brutalmaze";
     homepage = "https://brutalmaze.readthedocs.io";
     license = lib.licenses.agpl3Plus;
-    maintainers = [ lib.maintainers.McSinyx ];
+    maintainers = with lib.maintainers; [
+      iedame
+      McSinyx
+    ];
   };
 })

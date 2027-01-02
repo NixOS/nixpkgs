@@ -10,7 +10,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "yashiki";
-  version = "0.15.2";
+  version = "0.16.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "typester";
     repo = "yashiki";
     tag = "yashiki-v${finalAttrs.version}";
-    hash = "sha256-nsmUuhi0yy6x6POC4qLbMib4fxS3QRjlK6QgCiVEnyQ=";
+    hash = "sha256-Xa1sQvkJ7tWliLDVzFcAbebxGN+uL9DnkDlEK2EJrWY=";
   };
 
-  cargoHash = "sha256-3JxtsSipMbMxQO58ZLJbQVrOFFC7FoVguNpqdoL+ziQ=";
+  cargoHash = "sha256-3HU+iR0x1wTFfSj6jLFZAA1vP8gPFL5dw2lEKss6hFI=";
 
   nativeBuildInputs = [
     installShellFiles

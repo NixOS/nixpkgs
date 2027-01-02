@@ -1,10 +1,12 @@
 {
   lib,
+  aws-lc,
   buildPythonPackage,
   django,
   fetchFromGitLab,
   hatchling,
   ormsgpack,
+  pkg-config,
   pythonOlder,
   pyzstd,
   rustPlatform,
@@ -12,19 +14,19 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "django-vcache";
-  version = "3.2.0";
+  version = "3.4.0";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "glitchtip";
     repo = "django-vcache";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-KLA6Jel/+XTAECd22+TComo51RFZLvPqbOeVn/1VTO4=";
+    hash = "sha256-zrxzW2kAcnq7WhQg7TLkWHtsVXrJgJ+xNjOuMJtpAYE=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-YgOLIwqdjERf7krNx49gP5L8M07+oqtor2yT/AQ0y34=";
+    hash = "sha256-qaBKNg7l2tYhNo2e/1UNR3YnlRsumXwUf3LEtTUz3Jk=";
   };
 
   build-system = [ hatchling ];
@@ -36,9 +38,12 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optional (pythonOlder "3.14") pyzstd;
 
   nativeBuildInputs = [
+    pkg-config
     rustPlatform.cargoSetupHook
     rustPlatform.maturinBuildHook
   ];
+
+  buildInputs = [ aws-lc ];
 
   pythonImportsCheck = [ "django_vcache" ];
 
@@ -53,7 +58,6 @@ buildPythonPackage (finalAttrs: {
     }";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
-      defelo
       felbinger
     ];
   };

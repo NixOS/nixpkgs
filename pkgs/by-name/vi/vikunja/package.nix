@@ -27,13 +27,15 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "vikunja";
-  version = "2.7.1";
+  version = "2.9.1";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "go-vikunja";
     repo = "vikunja";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-2al0tCOrqHrbAO+sEXFq3F/Z9OxWhsMhI0/pRjUSE/o=";
+    hash = "sha256-UHPzIWt6jVRmFvmKylc9VlPBaMZKz/t2LqirC1CJwOw=";
   };
 
   nativeBuildInputs =
@@ -54,7 +56,7 @@ buildGoModule (finalAttrs: {
       writableTmpDirAsHomeHook
     ];
 
-  vendorHash = "sha256-KNULERGXkog/W3kGck+B/kwN4+CZxqavvI0RKYIj/V4=";
+  vendorHash = "sha256-a9iG6Ge1vhq3lvc9JdA0Bg/uHo4wnVtStctALlV83mg=";
 
   frontend = callPackage ./frontend.nix {
     inherit (finalAttrs) src version;

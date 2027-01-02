@@ -16,13 +16,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "ly";
-  version = "1.5.0";
+  version = "1.5.1";
 
   src = fetchFromCodeberg {
     owner = "fairyglade";
     repo = "ly";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-inrfs8c9ga1IJM1xm6KVxWpp2iubHSGpEM5s5hyJdcE=";
+    hash = "sha256-14pEoLRmJ7VkvAN3kKytMO6f94cRSTqdJeGJ6yZLQ4c=";
   };
 
   nativeBuildInputs = [
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   zigDeps = zig.fetchDeps {
     inherit (finalAttrs) src pname version;
     fetchAll = true;
-    hash = "sha256-ZaWJuJkQyx5eQlwOVmdz3BCrYddDNmKnP7QVYARSFp8=";
+    hash = "sha256-c/SG2ant3x7kwE/t5FOd6NZpIY1sp/nXf1ASqfcAo0o=";
   };
 
   postConfigure = ''
@@ -72,7 +72,9 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "ly";
     maintainers = with lib.maintainers; [
       zacharyarnaise
+      evanwporter
     ];
-    platforms = lib.platforms.unix;
+    platforms =
+      lib.platforms.linux ++ lib.platforms.freebsd ++ lib.platforms.netbsd ++ lib.platforms.openbsd;
   };
 })

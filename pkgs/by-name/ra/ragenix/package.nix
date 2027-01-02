@@ -7,16 +7,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ragenix";
-  version = "2025.03.09";
+  version = "2026.12.03";
 
   src = fetchFromGitHub {
     owner = "yaxitech";
     repo = "ragenix";
     tag = finalAttrs.version;
-    hash = "sha256-iQf1WdNxaApOFHIx4RLMRZ4f8g+8Xp0Z1/E/Mz2rLxY=";
+    hash = "sha256-NaRpoXujMm4is3ixIBKMg7uBmQj/qXHeZt4jXAO8+Uo=";
   };
 
-  cargoHash = "sha256-aM7kjyJJ8h4Yd1k2FTE8Vk/ezAXcCbfdAPxuNewptNQ=";
+  cargoHash = "sha256-W7y8uACqOjRQXYFikFImk3eQNJNvhOlyMA1COVU5Uyk=";
 
   env.RAGENIX_NIX_BIN_PATH = lib.getExe nix;
 

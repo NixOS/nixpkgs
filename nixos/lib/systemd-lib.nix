@@ -403,7 +403,7 @@ rec {
         mkdir -p $out
 
         # Copy the upstream systemd units we're interested in.
-        for i in ${toString upstreamUnits}; do
+        for i in ${lib.escapeShellArgs upstreamUnits}; do
           fn=${package}/example/systemd/${typeDir}/$i
           if ! [ -e $fn ]; then echo "missing $fn"; false; fi
           if [ -L $fn ]; then
@@ -420,7 +420,7 @@ rec {
 
         # Copy .wants links, but only those that point to units that
         # we're interested in.
-        for i in ${toString upstreamWants}; do
+        for i in ${lib.escapeShellArgs upstreamWants}; do
           fn=${package}/example/systemd/${typeDir}/$i
           if ! [ -e $fn ]; then echo "missing $fn"; false; fi
           x=$out/$(basename $fn)

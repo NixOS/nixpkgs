@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "qucsator-rf";
-  version = "1.0.7";
+  version = "1.0.8";
 
   src = fetchFromGitHub {
     owner = "ra3xdh";
     repo = "qucsator_rf";
     rev = finalAttrs.version;
-    hash = "sha256-ZH26+FOiBaf20Od9HVHMG8ey0z6XKBnmzUyCjAKB0eM=";
+    hash = "sha256-ebgCoIHp4SzpEzF2dKxB66wbA6XDNdQArAsps2zxHS0=";
   };
 
   # Upstream forces NO_DEFAULT_PATH on APPLE

@@ -4,7 +4,7 @@
   fetchurl,
   desktopToDarwinBundle,
   docbook_xml_dtd_45,
-  docbook_xsl,
+  docbook-xsl-nons,
   intltool,
   itstool,
   libxslt,
@@ -30,7 +30,7 @@
   withMBTiles ? true,
   sqlite,
   withMd5Hash ? true,
-  nettle,
+  nettle_3,
   withOAuth ? true,
   liboauth,
   withRealtimeGPSTracking ? (!stdenv.hostPlatform.isDarwin),
@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook_xml_dtd_45
-    docbook_xsl
+    docbook-xsl-nons
     intltool
     itstool
     libxslt
@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optional withMagic file
   ++ lib.optional withMapnik mapnik
   ++ lib.optional withMBTiles sqlite
-  ++ lib.optional withMd5Hash nettle
+  ++ lib.optional withMd5Hash nettle_3
   ++ lib.optional withOAuth liboauth
   ++ lib.optional withRealtimeGPSTracking gpsd;
 

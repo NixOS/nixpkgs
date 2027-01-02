@@ -1,7 +1,7 @@
 {
   bison,
   cacert,
-  fetchFromGitHub,
+  fetchgit,
   flex,
   php,
   lib,
@@ -9,6 +9,7 @@
   installShellFiles,
   which,
   python3,
+  bashNonInteractive,
 }:
 
 # Make a custom wrapper. If `wrapProgram` is used, arcanist thinks .arc-wrapped is being
@@ -26,17 +27,14 @@ let
   '';
 
 in
-stdenv.mkDerivation {
+stdenv.mkDerivation (finalAttrs: {
   pname = "arcanist";
-  version = "0-unstable-2026-07-19";
+  version = "2026.27";
 
-  # The phorgeit fork is the maintained continuation of the upstream
-  # (archived) phacility/arcanist.
-  src = fetchFromGitHub {
-    owner = "phorgeit";
-    repo = "arcanist";
-    rev = "b084cd508f587aaa2ed6fef5e2cee163b4bdd259";
-    hash = "sha256-8QxRCYF4gnuuOBO2lZm9bbfj0ApeqUobPy/MXfhH8zE=";
+  src = fetchgit {
+    url = "https://we.phorge.it/source/arcanist.git";
+    tag = finalAttrs.version;
+    hash = "sha256-6W6JXvWP8r75tLkD2zY/0CqGxoPyVciT5SuGh78BQg8=";
   };
 
   patches = [
@@ -48,7 +46,11 @@ stdenv.mkDerivation {
 
   # python3 stays in buildInputs so patchShebangs resolves the
   # arcanoid.py shebang; php also runs at build time (xhpast codegen).
-  buildInputs = [ python3 ];
+  buildInputs = [
+    python3
+    php
+    bashNonInteractive
+  ];
 
   nativeBuildInputs = [
     bison
@@ -57,23 +59,25 @@ stdenv.mkDerivation {
     php
   ];
 
-  postPatch = lib.optionalString stdenv.hostPlatform.isAarch64 ''
-    substituteInPlace support/xhpast/Makefile \
-      --replace "-minline-all-stringops" ""
+  makeFlags = [
+    "-C"
+    "support/xhpast"
+  ];
+
+  buildFlags = [
+    "xhpast"
+  ];
+
+  preBuild = ''
+    make "''${makeFlags[@]}" -j $NIX_BUILD_CORES cleanall
   '';
 
-  buildPhase = ''
-    runHook preBuild
-    make cleanall -C support/xhpast $makeFlags "''${makeFlagsArray[@]}" -j $NIX_BUILD_CORES
-    make xhpast   -C support/xhpast $makeFlags "''${makeFlagsArray[@]}" -j $NIX_BUILD_CORES
-    runHook postBuild
+  preInstall = ''
+    mkdir -p "$out/bin" "$out/libexec"
   '';
 
-  installPhase = ''
-    runHook preInstall
-    mkdir -p $out/bin $out/libexec
-    make install  -C support/xhpast $makeFlags "''${makeFlagsArray[@]}" -j $NIX_BUILD_CORES
-    make cleanall -C support/xhpast $makeFlags "''${makeFlagsArray[@]}" -j $NIX_BUILD_CORES
+  postInstall = ''
+    make "''${makeFlags[@]}" -j $NIX_BUILD_CORES cleanall
     cp -R . $out/libexec/arcanist
     ln -sf ${cacert}/etc/ssl/certs/ca-bundle.crt $out/libexec/arcanist/resources/ssl/default.pem
 
@@ -83,7 +87,6 @@ stdenv.mkDerivation {
     $out/bin/arc shell-complete --generate --
     installShellCompletion --cmd arc --bash $out/libexec/arcanist/support/shell/rules/bash-rules.sh
     installShellCompletion --cmd phage --bash $out/libexec/arcanist/support/shell/rules/bash-rules.sh
-    runHook postInstall
   '';
 
   doInstallCheck = true;
@@ -94,9 +97,10 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Command line interface to Phorge and Phabricator";
-    homepage = "https://we.phorge.it/";
+    homepage = "https://phorge.it/";
     license = lib.licenses.asl20;
+    maintainers = with lib.maintainers; [ fgaz ];
     platforms = lib.platforms.unix;
     mainProgram = "arc";
   };
-}
+})

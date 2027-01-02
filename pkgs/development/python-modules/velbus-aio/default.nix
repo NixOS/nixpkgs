@@ -1,8 +1,8 @@
 {
   lib,
   aiofile,
+  aiohttp,
   anyio,
-  backoff,
   beautifulsoup4,
   buildPythonPackage,
   fetchFromGitHub,
@@ -16,14 +16,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "velbus-aio";
-  version = "2026.9.0";
+  version = "2026.12.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Cereal2nd";
     repo = "velbus-aio";
     tag = finalAttrs.version;
-    hash = "sha256-QHVaPOCFFeqQYTHwbi59eY88rw0hRpIpWyXjHI5rXgs=";
+    hash = "sha256-FfvO9Eqf50cj52wKsV0+eCiUD01eRa7qCdJ3s/rBsrY=";
     fetchSubmodules = true;
   };
 
@@ -31,8 +31,8 @@ buildPythonPackage (finalAttrs: {
 
   dependencies = [
     aiofile
+    aiohttp
     anyio
-    backoff
     beautifulsoup4
     lxml
     serialx

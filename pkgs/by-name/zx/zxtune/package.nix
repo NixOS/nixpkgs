@@ -2,7 +2,7 @@
   lib,
   stdenv,
   config,
-  fetchFromBitbucket,
+  fetchFromGitHub,
   dos2unix,
   gitUpdater,
   boost,
@@ -55,10 +55,10 @@ stdenv.mkDerivation rec {
 
   outputs = [ "out" ];
 
-  src = fetchFromBitbucket {
-    owner = "zxtune";
+  src = fetchFromGitHub {
+    owner = "vitamin-caig";
     repo = "zxtune";
-    rev = "r${version}";
+    tag = "r${version}";
     hash = "sha256-903dvy7XegZzoP/+0ZTWQDg3nWib6k1g+05vGRfcenI=";
   };
 
@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
 
   prePatch = ''
     # update-vgm.patch : Hunk #1 FAILED at 18 (different line endings)
-    find 3rdparty/vgm/ -type f -exec ${dos2unix}/bin/dos2unix {} \;
+    find 3rdparty/vgm/ -type f -exec ${lib.getExe dos2unix} {} \;
   '';
   patches = [
     # fix https://hydra.nixos.org/build/317966891
@@ -187,7 +187,7 @@ stdenv.mkDerivation rec {
       Nintendo DS, Sega Master System, and more. Powered by vgmstream, OpenMPT,
       sidplay, and many other libraries.
     '';
-    homepage = "https://zxtune.bitbucket.io/";
+    homepage = "https://github.com/vitamin-caig/zxtune";
     license = lib.licenses.gpl3;
     # zxtune supports mac and windows, but more work will be needed to
     # integrate with the custom make system (see platformName above)

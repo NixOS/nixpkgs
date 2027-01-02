@@ -15,6 +15,6 @@ nix-update beekeeper-studio --version "$latestVersion" || true
 
 systems=$(nix eval --json -f . beekeeper-studio.meta.platforms | jq --raw-output '.[]')
 for system in $systems; do
-    hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 $(nix-prefetch-url $(nix eval --raw -f . beekeeper-studio.src.url --system "$system")))
+    hash=$(nix-hash --to-sri --type sha256 $(nix-prefetch-url $(nix eval --raw -f . beekeeper-studio.src.url --system "$system")))
     update-source-version beekeeper-studio $latestVersion $hash --system=$system --ignore-same-version --ignore-same-hash
 done

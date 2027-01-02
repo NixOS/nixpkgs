@@ -290,7 +290,7 @@ in
       };
     };
 
-    services.systembus-notify.enable = lib.mkDefault ns.enable;
+    services.systembus-notify.enable = lib.mkIf ns.enable (lib.mkDefault true);
 
   };
 

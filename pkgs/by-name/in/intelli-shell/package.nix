@@ -7,20 +7,21 @@
   openssl,
   sqlite,
   zlib,
+  aws-lc,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "intelli-shell";
-  version = "3.4.7";
+  version = "3.5.0";
 
   src = fetchFromGitHub {
     owner = "lasantosr";
     repo = "intelli-shell";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-nHGCz1Qww17H03NjFUxavTwE177/5PU8j0x5Ul7JsMw=";
+    hash = "sha256-rn97yA6iIktwupBXN5MezR05VidOGISXQZndFmgsb54=";
   };
 
-  cargoHash = "sha256-4pCujsNA5kSQcT9yZB7D0wWaeCgx4Yh1ckC2GrLOxG8=";
+  cargoHash = "sha256-3yZUaXwX9iqVwI7mwLRbtIuglvMCs9vYs34QXQs/BVQ=";
 
   nativeBuildInputs = [
     pkg-config
@@ -36,6 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     openssl
     sqlite
     zlib
+    aws-lc
   ];
 
   env = {

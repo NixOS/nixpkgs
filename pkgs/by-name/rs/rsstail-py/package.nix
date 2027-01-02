@@ -8,6 +8,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   version = "0.6.0";
   pyproject = true;
 
+  # Python project is called rsstail
+  dontCheckPythonMetadata = true;
+
   src = fetchPypi {
     pname = "rsstail";
     inherit (finalAttrs) version;

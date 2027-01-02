@@ -21,14 +21,14 @@ let
 in
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "textext";
-  version = "1.13.0";
-  format = "setuptools";
+  version = "1.13.1";
+  pyproject = false;
 
   src = fetchFromGitHub {
     owner = "textext";
     repo = "textext";
     tag = finalAttrs.version;
-    sha256 = "sha256-fEPSpI9uO+r3d5p+gV1XcorYvUPw0sLgG9nHUPeTtYs=";
+    sha256 = "sha256-3sHu0hhQDnvDoHPJjli79VRYIFHDyuIOpDOZA2QJ+B4=";
   };
 
   patches = [
@@ -65,9 +65,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   # strictDeps do not play nicely with introspection setup hooks.
   # https://github.com/NixOS/nixpkgs/issues/56943
   strictDeps = false;
-
-  # TexText doesn’t have a 'bdist_wheel' target.
-  dontUseSetuptoolsBuild = true;
 
   # TexText doesn’t have a 'test' target.
   doCheck = false;

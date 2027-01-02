@@ -8,13 +8,13 @@
 }:
 mkLibretroCore {
   core = "mednafen-psx" + lib.optionalString withHw "-hw";
-  version = "0-unstable-2026-10-28";
+  version = "0-unstable-2026-12-23";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "beetle-psx-libretro";
-    rev = "53246dc2d00f3c00cc56baa1061902da7a6651e4";
-    hash = "sha256-LEfJJBuPRw3oIbNehGKOUtg2qkSsyAmH/XMpfb4EWf8=";
+    rev = "66c6c1ad246ff449590515eca3c64343f7febd01";
+    hash = "sha256-fkunCTe/U39VWElYSpCif22hK2Au688XqUgTUIf9pWw=";
   };
 
   extraBuildInputs = lib.optionals withHw [

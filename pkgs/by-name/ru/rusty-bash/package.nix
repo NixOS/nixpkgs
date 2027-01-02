@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   postPatch = ''
-    cp ${./Cargo.lock} ./Cargo.lock
+    cp ${finalAttrs.cargoDeps.lockFile} ./Cargo.lock
   '';
 
   cargoLock.lockFile = ./Cargo.lock;

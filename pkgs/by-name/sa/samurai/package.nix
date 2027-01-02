@@ -19,6 +19,9 @@ stdenv.mkDerivation (finalAttrs: {
   makeFlags = [
     "DESTDIR="
     "PREFIX=${placeholder "out"}"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "LDLIBS="
   ];
 
   passthru.updateScript = nix-update-script { };
@@ -43,8 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
       mit
       asl20
     ]; # see LICENSE
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ evanwporter ];
     mainProgram = "samu";
-    platforms = lib.platforms.all;
+    platforms = lib.platforms.unix;
   };
 })

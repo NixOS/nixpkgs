@@ -178,12 +178,17 @@ in
 
   go = recurseIntoAttrs (callPackage ../build-support/go/tests.nix { });
 
+  zig = recurseIntoAttrs {
+    fetchDeps = callPackage ../development/compilers/zig/tests/fetcher.nix { };
+  };
+
   lake = callPackage ../build-support/lake/test { };
 
   pkg-config = recurseIntoAttrs (callPackage ../top-level/pkg-config/tests.nix { });
 
   buildRustCrate = recurseIntoAttrs (callPackage ../build-support/rust/build-rust-crate/test { });
   importCargoLock = recurseIntoAttrs (callPackage ../build-support/rust/test/import-cargo-lock { });
+  fetchCargoVendor = recurseIntoAttrs (callPackage ../build-support/rust/test/fetch-cargo-vendor { });
 
   vim = callPackage ./vim { };
 
@@ -227,12 +232,10 @@ in
     makeBinaryWrapper = pkgs.makeBinaryWrapper.override {
       # Enable sanitizers in the tests only, to avoid the performance cost in regular usage.
       # The sanitizers cause errors on aarch64-darwin, see https://github.com/NixOS/nixpkgs/pull/150079#issuecomment-994132734
-      sanitizers =
-        optionals (!(pkgs.stdenv.hostPlatform.isDarwin && pkgs.stdenv.hostPlatform.isAarch64))
-          [
-            "undefined"
-            "address"
-          ];
+      sanitizers = optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
+        "undefined"
+        "address"
+      ];
     };
   };
 

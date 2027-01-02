@@ -7,7 +7,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kubernix";
-  version = "0.4.3";
+  version = "1.1.0";
 
   __structuredAttrs = true;
 
@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "saschagrunert";
     repo = "kubernix";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dFGxtilivR/131dmbbjsXcnQ9Yw/mXws+JC0jSHKI6M=";
+    hash = "sha256-bA1cxeI68NTnEaiaEu1QfyEBf4mDxJoeaI4uMmNRdn0=";
   };
 
-  cargoHash = "sha256-WPJ7EvaAbZ6hFXWnkFs8x5nzzcYTkinWRPYB4Fo5gbw=";
+  cargoHash = "sha256-VqZho8cboaKQ7CQqnl0NZuKa0BOkpCJbUoMn8U0F/AI=";
 
   # Tests require network access
   doCheck = false;

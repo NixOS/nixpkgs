@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
     homepage = "https://gitlab.gnome.org/GNOME/network-manager-applet/";
     description = "NetworkManager control applet for GNOME";
     license = lib.licenses.gpl2Plus;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ polyfloyd ];
     mainProgram = "nm-applet";
     platforms = lib.platforms.linux;
   };

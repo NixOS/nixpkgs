@@ -7,7 +7,7 @@
   freezegun,
   psutil,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   urllib3,
   setuptools,
   tenacity,
@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pydaikin";
-  version = "2.22.0";
+  version = "2.26.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fredrike";
     repo = "pydaikin";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-NMntDvAZlDg8F6TiSQd65mkBkz1CAHbBGdOvtJovdqA=";
+    hash = "sha256-k9fWirbhcTRuX9ZsdeiRxOa1gaY9MaUqOirWYwt6uec=";
   };
 
   __darwinAllowLocalNetworking = true;
@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
     aresponses
     freezegun
     pytest-asyncio
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   disabledTests = [

@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "weatherflow4py";
-  version = "1.5.12";
+  version = "1.5.16";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jeeftor";
     repo = "weatherflow4py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-lMGJu2rkguwKFIkCDyiTzJscor5A3okFUwzN/T+uTcs=";
+    hash = "sha256-bwxZ4g1gOnYi2QbNPQGtdJwL1jBlCilLdEvCsTzN6NY=";
   };
 
   build-system = [ hatchling ];

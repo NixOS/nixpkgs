@@ -1,7 +1,9 @@
 {
   lib,
   fetchFromGitHub,
+  pkg-config,
   installShellFiles,
+  oniguruma,
   nix-update-script,
   rustPlatform,
   versionCheckHook,
@@ -9,20 +11,27 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "leaf-markdown-viewer";
-  version = "1.28.3";
+  version = "1.29.4";
 
   src = fetchFromGitHub {
     owner = "RivoLink";
     repo = "leaf";
     tag = finalAttrs.version;
-    hash = "sha256-C37w35/PvokDEMaIwgSJ9GtAKkYRi1vNP7BfdTwTFCo=";
+    hash = "sha256-u9QtowcbomXkMC0+Pem6RIh/xTrz7KhHK6Yi7tTkpH4=";
   };
 
   __structuredAttrs = true;
 
-  cargoHash = "sha256-OaG6LXKG2kda/Q1/jEBtetUGaX7YC8KwgI+MAd3Q9yg=";
+  cargoHash = "sha256-DhbpkVMH0hx93M+CYQG41oD3XeiBsNGLxKsPXAmveT0=";
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    pkg-config
+    installShellFiles
+  ];
+
+  buildInputs = [
+    oniguruma
+  ];
 
   # The config tests mutate the process-global LEAF_TAB_TITLE_LENGTH env var,
   # so they race against each other when cargo runs tests in parallel threads.

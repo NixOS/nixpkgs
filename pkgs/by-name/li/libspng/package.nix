@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Simple, modern libpng alternative";
     homepage = "https://libspng.org/";
     license = lib.licenses.bsd2;
-    maintainers = with lib.maintainers; [ humancalico ];
+    maintainers = with lib.maintainers; [ akshatagarwl ];
     platforms = lib.platforms.all;
   };
 })

@@ -25,15 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tensordict";
-  version = "0.15.3";
+  version = "0.15.7";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pytorch";
     repo = "tensordict";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CCTStWJub3RDYQHQH0zFJcqCvEWRNpTtdVTvRC/uOz8=";
+    hash = "sha256-btMoRcELxGwLCpYn1VFlSx1mitvQxUiOf5YFqlfsoyo=";
   };
 
   build-system = [
@@ -72,6 +71,9 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTests = [
+    # Tests upstream's CI installer script (.github/scripts/install_ci_tool.sh), irrelevant here
+    "test_ci_installer_checks_before_execution"
+
     # TypeError: not all arguments converted during string formatting
     "test_dtensor"
 
@@ -83,11 +85,16 @@ buildPythonPackage (finalAttrs: {
   ]
   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
     # RuntimeError: Failed to initialize cpuinfo!
+    "test_apply_none_buffer[half"
+    "test_apply_none_buffer_and_nested_other[half"
+    "test_apply_none_buffer_and_other[half"
+    "test_apply_none_parameter[half"
     "test_cast_filter_class_default"
     "test_cast_filter_inheritance"
     "test_cast_to"
     "test_casts"
     "test_dtype_shorthand_cast_filter"
+    "test_load_state_dict_not_a_leaf_order["
     "test_td_params_cast"
     "test_to_dtype_cast_filter"
   ]

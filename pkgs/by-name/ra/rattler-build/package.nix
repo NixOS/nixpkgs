@@ -4,7 +4,9 @@
   fetchFromGitHub,
   rustPlatform,
 
+  aws-lc,
   openssl,
+  zstd,
   pkg-config,
   installShellFiles,
   buildPackages,
@@ -14,21 +16,25 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rattler-build";
-  version = "0.77.0";
+  version = "0.82.0";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "prefix-dev";
     repo = "rattler-build";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hMK5WO1wuwGdTVPxl/XuX+xTI/hHC82oK54dFhGZP4I=";
+    hash = "sha256-iUXYNMWp9x6hwu6aNX31C72bgrpHyzUCtX5kXaJcDF0=";
   };
 
-  cargoHash = "sha256-AXwEo27kpKrr/baFjH7dczRngTL9EBWMh2SBnqLQBGk=";
+  cargoHash = "sha256-xbjY1jRSAQJZhJIBxQmvb4bXqWExqv71/mj04bKJ7wM=";
 
   doCheck = false; # test requires network access
 
   buildInputs = [
+    aws-lc
     openssl
+    zstd
   ];
 
   nativeBuildInputs = [
@@ -36,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellFiles
   ];
 
-  cargoBuildFlags = [ "--bin rattler-build" ]; # other bin like `generate-cli-docs` shouldn't be distributed.
+  cargoBuildFlags = [ "--bin=rattler-build" ]; # other bin like `generate-cli-docs` shouldn't be distributed.
 
   postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
     let
@@ -46,6 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion --cmd rattler-build \
         --bash <(${emulator} $out/bin/rattler-build completion --shell bash) \
         --fish <(${emulator} $out/bin/rattler-build completion --shell fish) \
+        --nushell <(${emulator} $out/bin/rattler-build completion --shell nushell) \
         --zsh <(${emulator} $out/bin/rattler-build completion --shell zsh)
     ''
   );

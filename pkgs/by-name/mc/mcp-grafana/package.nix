@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "mcp-grafana";
-  version = "2.1.1";
+  version = "2.8.0";
 
   src = fetchFromGitHub {
     owner = "grafana";
     repo = "mcp-grafana";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tONckClFMZxq84h+brFiznN3V3yf4EJW7ry4XZxJSqI=";
+    hash = "sha256-vv3cWHE9OdN0Fg/fEXto581ENvAcJF5OtgleRQ4MITk=";
   };
 
-  vendorHash = "sha256-vmXj/ocSBi3BzCvYt1hjMAnObZtDPkkiKZ6LW0MqDfI=";
+  vendorHash = "sha256-PMHiKyWWhh+woeLFIGACBZ0VvKkaxkwqtqWf3mC/CkQ=";
 
   subPackages = [ "cmd/mcp-grafana" ];
 

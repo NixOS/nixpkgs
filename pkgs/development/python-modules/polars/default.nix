@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  aws-lc,
   build,
   buildPythonPackage,
   cargo,
@@ -20,8 +21,7 @@
   mimalloc,
   jemalloc,
   rust-jemalloc-sys,
-  # Another alternative is to try `mimalloc`
-  polarsMemoryAllocator ? mimalloc, # polarsJemalloc,
+  polarsMemoryAllocator ? polarsJemalloc, # mimalloc (see meta.problems),
   polarsJemalloc ?
     let
       jemalloc' = rust-jemalloc-sys.override {
@@ -48,19 +48,19 @@ in
 
 buildPythonPackage (finalAttrs: {
   pname = "polars";
-  version = "1.42.1";
+  version = "1.44.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pola-rs";
     repo = "polars";
     tag = "py-${finalAttrs.version}";
-    hash = "sha256-xHO+3mgwKvRRQZiAnThwkKFDvfe3ehkifBPINi101Ws=";
+    hash = "sha256-MBHY4eeF/IdnJL6ydX0uyjDBqjuJH95WuD7fZKV1WJA=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-EHtQ5BzG6EFJD7e8NMajqNEXlAU/QyyIFLil1irfaqo=";
+    hash = "sha256-RkoqR68xfBSWrhgLHAW+XI91AQ1EN066k0v/MehL9oY=";
   };
 
   requiredSystemFeatures = [ "big-parallel" ];
@@ -82,6 +82,10 @@ buildPythonPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
+    # The mimalloc work-around doesn't seem to work.
+    # runtime paths do not list mimalloc, and jemalloc is
+    # compiled & used regardless.
     polarsMemoryAllocator
     (pkgs.__splicedPackages.zstd or pkgs.zstd)
   ];
@@ -194,7 +198,6 @@ buildPythonPackage (finalAttrs: {
         ps.hypothesis
         ps.jax
         ps.jaxlib
-        (ps.kuzu or null)
         ps.matplotlib
         ps.moto
         ps.nest-asyncio
@@ -226,7 +229,7 @@ buildPythonPackage (finalAttrs: {
       "--dist=loadgroup"
     ];
     disabledTests = [
-      "test_read_kuzu_graph_database" # kuzu
+      "test_read_kuzu_graph_database" # kuzu was dropped from nixpkgs
       "test_read_database_cx_credentials" # connectorx
 
       # adbc_driver_.*
@@ -297,5 +300,8 @@ buildPythonPackage (finalAttrs: {
     ];
     mainProgram = "polars";
     platforms = lib.platforms.all;
+  }
+  // lib.optionalAttrs (polarsMemoryAllocator.pname == "mimalloc") {
+    problems.brokenMimalloc = "mimalloc polarsMemoryAllocator does not actually link mimalloc.";
   };
 })

@@ -23,8 +23,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     hash = "sha256-FkvRbExAGyt2XuTwF7z6gUGULd82KWHEy6GXXYyyikg=";
   };
 
-  __structuredAttrs = true;
-
   build-system = with python3Packages; [
     setuptools
   ];
@@ -78,7 +76,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
       - ... and many more!
     '';
     license = lib.licenses.gpl2Plus;
-    maintainers = [ lib.maintainers.RossSmyth ];
+    maintainers = with lib.maintainers; [
+      RossSmyth
+      mrdev023
+      telometto
+    ];
     mainProgram = "qmk";
   };
 })

@@ -92,6 +92,8 @@ in
           "${pkgs.tpm2-tools}/bin/tpm2_createprimary"
           "${pkgs.tpm2-tools}/bin/tpm2_flushcontext"
           "${pkgs.tpm2-tools}/bin/tpm2_load"
+          "${pkgs.tpm2-tools}/bin/tpm2_policypcr"
+          "${pkgs.tpm2-tools}/bin/tpm2_startauthsession"
           "${pkgs.tpm2-tools}/bin/tpm2_unseal"
         ];
       };

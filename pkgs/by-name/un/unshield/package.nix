@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "unshield";
-  version = "1.6.2";
+  version = "1.7.0";
 
   src = fetchFromGitHub {
     owner = "twogood";
     repo = "unshield";
     rev = finalAttrs.version;
-    sha256 = "sha256-CYlrPwNPneJIwvQCnzyfi6MZiXoflMDfUDCRL79+yBk=";
+    sha256 = "sha256-DaYAHWUiHvIBJToe5lrkHLnX3XPq6c472LZ31Wck6o0=";
   };
 
   nativeBuildInputs = [ cmake ];

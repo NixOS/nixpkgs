@@ -19,16 +19,16 @@
 
 buildGoModule rec {
   pname = "go2tv" + lib.optionalString (!withGui) "-lite";
-  version = "2.6.1";
+  version = "3.0.0";
 
   src = fetchFromGitHub {
     owner = "alexballas";
     repo = "go2tv";
     tag = "v${version}";
-    hash = "sha256-om2oqjlk/Jg1q7HTdGv41PYRXViDtQkhYa6rqe3uCfI=";
+    hash = "sha256-eddTa8Y5vRkN6cuFOWtu3YWNIsgQ8gDINgdSN1q5C7A=";
   };
 
-  vendorHash = "sha256-tabupT5OF1BzMWuSNPEe7G6DF/PJWZ7WeRLNHefYvP0=";
+  vendorHash = "sha256-G2mG0Cx2a71/2LR7gwU/q0GAVVMOtJ9IBIUqMmejsZ8=";
 
   nativeBuildInputs = [ pkg-config ];
 

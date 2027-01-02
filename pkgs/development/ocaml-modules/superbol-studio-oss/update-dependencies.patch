@@ -218,64 +218,6 @@
          let items = List.map (fun hh ->
              int_of_string ( "0x" ^ hh )
            ) items in
---- a/src/lsp/grammarware/recover/gen_recover.ml
-+++ b/src/lsp/grammarware/recover/gen_recover.ml
-@@ -52,12 +52,11 @@ let () =
-               (st' :> int)
-           ) (Lr1.transitions st);
-         fprintf ppf "Reductions:\n";
--        List.iter (fun (t,ps) ->
--            let p : production = List.hd ps in
-+        List.iter (fun (t,p) ->
-             fprintf ppf " - on %a, reduce %d:\n  %a\n"
-               Print.terminal t
--              (p :> int) Print.production p
--          ) (Lr1.reductions st);
-+              (Production.to_int p) Print.production p
-+          ) (Lr1.get_reductions st);
-       );
-     Production.iter (fun (p : production) ->
-         fprintf ppf "\n# Production p%d\n%a"
---- a/src/lsp/grammarware/recover/synthesis.ml
-+++ b/src/lsp/grammarware/recover/synthesis.ml
-@@ -129,13 +129,11 @@ struct
-             ) [] (Lr1.transitions st)
-         in
-         let cost = List.fold_left
--            (fun acc (_, prods) ->
--               List.fold_left (fun acc prod ->
--                   if Production.rhs prod = [||] && Production.lhs prod = n then
--                     min_float (cost_of_prod prod) acc
--                   else acc
--                 ) acc prods
--            ) infinity (Lr1.reductions st)
-+            (fun acc (_, prod) ->
-+               if Production.rhs prod = [||] && Production.lhs prod = n then
-+                 min_float (cost_of_prod prod) acc
-+               else acc
-+            ) infinity (Lr1.get_reductions st)
-         in
-         if cost < infinity || acc <> [] then
-           (fun v -> List.fold_left (fun cost f -> min_float cost (f v)) cost acc)
-@@ -210,13 +208,11 @@ struct
-             ) acc (Lr1.transitions st)
-         in
-         let acc = List.fold_left
--            (fun acc (_, prods) ->
--               List.fold_left (fun acc prod ->
--                   if Production.rhs prod = [||] && Production.lhs prod = n then
--                     select (Reduce prod) acc
--                   else acc
--                 ) acc prods
--            ) acc (Lr1.reductions st)
-+            (fun acc (_, prod) ->
-+               if Production.rhs prod = [||] && Production.lhs prod = n then
-+                 select (Reduce prod) acc
-+               else acc
-+            ) acc (Lr1.get_reductions st)
-         in
-         [acc]
- 
 --- a/src/lsp/ppx_cobcflags/flag.ml
 +++ b/src/lsp/ppx_cobcflags/flag.ml
 @@ -57,6 +57,7 @@ let extension_flag =
@@ -385,17 +327,6 @@
        Printf.eprintf "Error: %s\n%!" s;
        exit 2
      ) fmt
---- a/src/vendor/ez_toml/internal_printer.ml
-+++ b/src/vendor/ez_toml/internal_printer.ml
-@@ -58,7 +58,7 @@ let bprint_key_path b key_path =
-       else
-       if String.contains key '"' then
-         if String.contains key '\'' then
--          Printf.kprintf failwith
-+          Printf.ksprintf failwith
-             "Key %S cannot contain both simple and double quotes" key
-         else
-           Printf.bprintf b "'%s'" key
 --- a/src/vscode/vscode-json/ezjsonm.ml
 +++ b/src/vscode/vscode-json/ezjsonm.ml
 @@ -165,7 +165,7 @@ let to_channel ?minify oc json = value_to_channel ?minify oc (json :> value)
@@ -429,14 +360,3 @@
        iter path'
    in
    iter curdir
---- a/vendors/ANSITerminal/src/ANSITerminal_win.ml
-+++ b/vendors/ANSITerminal/src/ANSITerminal_win.ml
-@@ -121,7 +121,7 @@ let print ch styles txt =
- let print_string = print stdout
- let prerr_string = print stderr
- 
--let printf style = kprintf (print_string style)
-+let printf style = ksprintf (print_string style)
- 
- let eprintf style = ksprintf (prerr_string style)
- 

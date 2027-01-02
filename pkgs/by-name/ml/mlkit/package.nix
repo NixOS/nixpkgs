@@ -8,13 +8,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mlkit";
-  version = "4.7.23";
+  version = "4.7.27";
 
   src = fetchFromGitHub {
     owner = "melsman";
     repo = "mlkit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8jixqrDWlO56ec/atLzOwXJeGPJDgXCARiIwsfVpKRo=";
+    hash = "sha256-d2i/3rReFMbruN4Bt9O5JzX1Lb9ca4IPWskzunzwCuk=";
   };
 
   nativeBuildInputs = [
@@ -42,12 +42,13 @@ stdenv.mkDerivation (finalAttrs: {
   # Since the test suite is available in `$out/share/mlkit/test`, we must disable this check.
   dontCheckForBrokenSymlinks = true;
 
+  # Override hardcoded SHELL=/bin/bash in testing Makefile.
   checkPhase = ''
     runHook preCheck
     echo ==== Running MLKit test suite: test ====
-    make -C test_dev test
+    make -C test_dev test SHELL=${stdenv.shell}
     echo ==== Running MLKit test suite: test_prof ====
-    make -C test_dev test_prof
+    make -C test_dev test_prof SHELL=${stdenv.shell}
     echo ==== Running Barry test suite ====
     make -C test/barry
     runHook postCheck

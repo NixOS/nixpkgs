@@ -15,7 +15,6 @@
   databricks-sdk,
   fastapi,
   gitpython,
-  importlib-metadata,
   opentelemetry-api,
   opentelemetry-proto,
   opentelemetry-sdk,
@@ -23,6 +22,7 @@
   protobuf,
   pydantic,
   python-dotenv,
+  python-multipart,
   pyyaml,
   requests,
   sqlparse,
@@ -35,13 +35,12 @@ buildPythonPackage (finalAttrs: {
   pname = "mlflow-skinny";
   inherit (mlflow) version;
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "mlflow";
     repo = "mlflow";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-myWmiBc6TuoVuS10TLqWZoCmPJdzynDJS7ImwkHP5Lk=";
+    hash = "sha256-3umCoBm5fkcC//YfmqlFNdrNWlBqbEMEQ504r7KY3NY=";
   };
 
   postPatch = ''
@@ -63,7 +62,6 @@ buildPythonPackage (finalAttrs: {
     databricks-sdk
     fastapi
     gitpython
-    importlib-metadata
     opentelemetry-api
     opentelemetry-proto
     opentelemetry-sdk
@@ -71,6 +69,7 @@ buildPythonPackage (finalAttrs: {
     protobuf
     pydantic
     python-dotenv
+    python-multipart
     pyyaml
     requests
     sqlparse

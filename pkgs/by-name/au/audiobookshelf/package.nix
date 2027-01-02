@@ -6,28 +6,27 @@
   callPackage,
   nodejs_24,
   nodejs-slim_24,
-  ffmpeg_8-headless,
+  ffmpeg_9-headless,
   nunicode,
   sqlite,
   typescript_5,
   jq,
   nixosTests,
-  nix-update-script,
   routerBasePath ? "/audiobookshelf",
 }:
 
 buildNpmPackage (finalAttrs: {
   pname = "audiobookshelf";
-  version = "2.37.2";
+  version = "3.0.1";
 
   src = fetchFromGitHub {
     owner = "advplyr";
     repo = "audiobookshelf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GnXWG+8tb/clX6rpw4x1c5Usl28jKLEhuMFiAG+fCec=";
+    hash = "sha256-3xp0IRxbfTFfgxSN80zLD76Gu0MbNZ/moykCObF/MFc=";
   };
 
-  npmDepsHash = "sha256-wF3PMYN+nymE6VktHtKcdLhSkeE4e04nGcRQJhYHG4c=";
+  npmDepsHash = "sha256-ClxMU1tTC78GZbY/85oW4LkHDtkSD0i3r2jIlOhNolg=";
 
   nodejs = nodejs_24;
 
@@ -53,10 +52,13 @@ buildNpmPackage (finalAttrs: {
   makeWrapperArgs = [
     "--set"
     "FFMPEG_PATH"
-    (lib.getExe ffmpeg_8-headless)
+    (lib.getExe ffmpeg_9-headless)
     "--set"
     "FFPROBE_PATH"
-    (lib.getExe' ffmpeg_8-headless "ffprobe")
+    (lib.getExe' ffmpeg_9-headless "ffprobe")
+    "--set"
+    "NEXT_TELEMETRY_DISABLED"
+    "1"
     "--set"
     "NODE_ENV"
     "production"
@@ -72,6 +74,9 @@ buildNpmPackage (finalAttrs: {
     "--set"
     "SOURCE"
     "nixpkgs"
+    "--set"
+    "REACT_CLIENT_PATH"
+    "${finalAttrs.passthru.client}"
   ];
 
   preInstall = ''
@@ -93,10 +98,9 @@ buildNpmPackage (finalAttrs: {
 
     packageOut="$out/lib/node_modules/$(jq --raw-output '.name' package.json)"
 
-    mkdir -p "$packageOut"/{client,dist-server}
+    mkdir -p "$packageOut"/dist-server
     cp -r dist-server/{index.js,package.json,server} "$packageOut"/dist-server/
     cp -r node_modules package.json "$packageOut"/
-    cp -r ${finalAttrs.passthru.client} "$packageOut"/client/dist
 
     nodejsInstallExecutables
 
@@ -107,11 +111,11 @@ buildNpmPackage (finalAttrs: {
 
   passthru = {
     client = callPackage ./client.nix {
-      inherit (finalAttrs) src version nodejs;
+      inherit (finalAttrs) nodejs;
       inherit routerBasePath;
     };
     tests.basic = nixosTests.audiobookshelf;
-    updateScript = nix-update-script { extraArgs = [ "--subpackage=client" ]; };
+    updateScript = ./update.sh;
   };
 
   meta = {

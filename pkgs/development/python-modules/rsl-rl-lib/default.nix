@@ -25,15 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rsl-rl-lib";
-  version = "5.5.1";
+  version = "6.1.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "leggedrobotics";
     repo = "rsl_rl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-JfWw1JQmJ4ioW9APBtquVh3rKaEiusx8TQQn+l7sa3s=";
+    hash = "sha256-R/XcSvzjr2SrL2nzNXmB6LBxXTHz2IheOcqWl1FNeMs=";
   };
 
   build-system = [

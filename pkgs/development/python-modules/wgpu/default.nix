@@ -39,14 +39,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "wgpu";
-  version = "0.32.0";
+  version = "0.33.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pygfx";
     repo = "wgpu-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YkzZ0ZTq+zJfCctRn9WtoBI6l36uPnMlc/wc+OSJ8jQ=";
+    hash = "sha256-IP4PBv1r+oIydZUuW+Nkhka8eq+NVhk7xyECZM5FpZE=";
   };
 
   postPatch =
@@ -55,9 +55,15 @@ buildPythonPackage (finalAttrs: {
     # remove an extra dependency.
     ''
       substituteInPlace pyproject.toml \
-        --replace-fail 'requires = ["requests", "hatchling"]' 'requires = ["hatchling"]' \
-        --replace-fail '[tool.hatch.build.targets.wheel.hooks.custom]' "" \
-        --replace-fail 'path = "tools/hatch_build.py"' ""
+        --replace-fail \
+          'requires = ["requests", "hatchling"]' \
+          'requires = ["hatchling"]' \
+        --replace-fail \
+          '[tool.hatch.build.targets.wheel.hooks.custom]' \
+          "" \
+        --replace-fail \
+          'path = "tools/hatch_build.py"' \
+          ""
     ''
     # Skip the compute_textures example during testing, as it uses `imageio` to
     # retrieve an image of an astronaut, which touches the network.
@@ -65,7 +71,9 @@ buildPythonPackage (finalAttrs: {
     # as they depend on imgui_bundle which has not been packaged for nixpkgs.
     + ''
       substituteInPlace examples/{compute_textures.py,imgui_backend_sea.py,imgui_basic_example.py} \
-        --replace-fail 'import wgpu' 'import wgpu # run_example = false'
+        --replace-fail \
+          'import wgpu' \
+          'import wgpu # run_example = false'
     '';
 
   # wgpu-py expects to have an appropriately named wgpu-native library in wgpu/resources
@@ -76,6 +84,9 @@ buildPythonPackage (finalAttrs: {
 
   build-system = [ hatchling ];
 
+  pythonRemoveDeps = [
+    "requests"
+  ];
   dependencies =
     # Runtime dependencies
     [
@@ -100,8 +111,6 @@ buildPythonPackage (finalAttrs: {
     ];
   };
 
-  pythonRemoveDeps = [ "requests" ];
-
   pythonImportsCheck = [ "wgpu" ];
 
   nativeCheckInputs = [
@@ -117,22 +126,22 @@ buildPythonPackage (finalAttrs: {
     trio
   ];
 
-  # Tests break in Linux CI due to wgpu being unable to find any adapters.
-  # Ordinarily, this would be fixed in an approach similar to `pkgs/by-name/wg/wgpu-native/examples.nix`'s
-  # usage of `runtimeInputs` and `makeWrapperArgs`.
-  # Unfortunately, as this is a Python module without a `mainProgram`, `makeWrapperArgs` will not apply here,
-  # as there is no "script" to wrap.
-  doCheck = stdenv.hostPlatform.isDarwin;
+  doCheck = true;
 
-  installCheckPhase = ''
-    runHook preInstallCheck
+  installCheckPhase =
+    # The remaining tests and examples require a graphics adapter, unavailable on CI builders.
+    ''
+      runHook preInstallCheck
 
-    pytest tests -k "not test_render_timestamps_inside_encoder"
-    pytest examples
-    pytest tests_mem
+      pytest \
+        tests/test_api.py \
+        tests/test_async.py \
+        tests/test_diagnostics.py \
+        tests/test_util_core.py \
+        tests/test_wgpu_native_poller.py
 
-    runHook postInstallCheck
-  '';
+      runHook postInstallCheck
+    '';
 
   passthru.tests.version = testers.testVersion {
     package = wgpu;

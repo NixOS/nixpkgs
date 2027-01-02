@@ -1,6 +1,9 @@
 {
   asciidoctor,
   fetchFromRadicle,
+  pkg-config,
+  libgit2_2,
+  zstd,
   git,
   installShellFiles,
   lib,
@@ -11,17 +14,19 @@
   xdg-utils,
   versionCheckHook,
   nixosTests,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "radicle-httpd";
-  version = "0.30.0";
+  version = "0.32.0";
 
-  env.RADICLE_VERSION = finalAttrs.version;
+  __structuredAttrs = true;
+
+  env.RADICLE_HTTPD_VERSION = finalAttrs.version;
 
   src = fetchFromRadicle {
-    # seed.radicle.dev currently doesn't update its canonical release tags correctly
-    seed = "oak.radicle.garden";
+    seed = "seed.radicle.dev";
     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
     tag = "releases/httpd/${finalAttrs.version}";
     nonConeMode = true;
@@ -31,19 +36,28 @@ rustPlatform.buildRustPackage (finalAttrs: {
       "/explorer/Cargo.lock"
     ];
     rootDir = "explorer";
-    hash = "sha256-V0sTvJ1KLjmOQsmp3QdWX+e4O7t3BlEOi+J71rDrbBw=";
+    hash = "sha256-Z/U7W6cpjjR/ajlGrUaf0zraO2Ed78o11A8M5uC0LoM=";
   };
 
-  cargoHash = "sha256-l2k6q7RtDChk9LDZngS+hh0srqNa6Z/KT2aOynmc9qs=";
+  cargoHash = "sha256-3qwEvMM6afREqZTe4/YISTIw0V9zpnp7GYiU4Mzacco=";
 
   nativeBuildInputs = [
     asciidoctor
     installShellFiles
     makeWrapper
+    pkg-config
   ];
+
+  buildInputs = [
+    libgit2_2
+    zstd
+  ];
+
   nativeCheckInputs = [ git ];
 
   doCheck = stdenv.hostPlatform.isLinux;
+
+  checkFlags = [ "--skip=children::tests::test_child_in_own_process_group" ];
 
   postInstall = ''
     for page in $(find -name '*.adoc'); do
@@ -72,7 +86,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   passthru = {
     tests = { inherit (nixosTests) radicle; };
-    updateScript = ./update.sh;
+    updateScript = nix-update-script { };
   };
 
   meta = {

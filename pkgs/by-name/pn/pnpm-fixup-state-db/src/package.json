@@ -7,13 +7,19 @@
   "type": "module",
   "main": "index.js",
   "dependencies": {
-    "@pnpm/store.index": "^1100.0.0"
+    "@pnpm/store.index": "^1100.0.0",
+    "semver": "^7.8.6"
   },
   "devDependencies": {
     "@types/node": "^25.6.0",
+    "@types/semver": "^7.8.0",
     "typescript": "^6.0.3"
   },
   "scripts": {
     "build": "tsc"
-  }
+  },
+  "files": [
+    "index.js",
+    "workarounds.js"
+  ]
 }

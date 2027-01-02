@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildPythonPackage,
   fetchFromGitHub,
   matplotlib,
@@ -44,6 +43,9 @@ buildPythonPackage rec {
   ]
   ++ lib.concatAttrValues optional-dependencies;
 
+  # Avoid probing GUI backends in headless sandbox
+  env.MPLBACKEND = "Agg";
+
   pythonImportsCheck = [ "simpful" ];
 
   meta = {
@@ -52,6 +54,5 @@ buildPythonPackage rec {
     changelog = "https://github.com/aresio/simpful/releases/tag/${version}";
     license = lib.licenses.lgpl3Only;
     maintainers = with lib.maintainers; [ fab ];
-    broken = stdenv.hostPlatform.isDarwin;
   };
 }

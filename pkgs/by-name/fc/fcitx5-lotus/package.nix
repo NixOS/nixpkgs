@@ -3,6 +3,7 @@
   stdenv,
   acl,
   cmake,
+  dbus,
   fcitx5,
   fetchFromGitHub,
   gettext,
@@ -11,31 +12,24 @@
   libevdev,
   libinput,
   libnotify,
+  libxcb,
   nix-update-script,
   pkg-config,
-  python3,
   qt6,
   udev,
+  wayland-scanner,
+  xvfb-run,
 }:
 
-let
-  pythonEnv = python3.withPackages (
-    ps: with ps; [
-      dbus-python
-      pyqt6
-      qtpy
-    ]
-  );
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcitx5-lotus";
-  version = "6.0.0";
+  version = "7.1.1";
 
   src = fetchFromGitHub {
     owner = "LotusInputMethod";
     repo = "fcitx5-lotus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zWOnjTaifwhzIk9QLksf/g3EF/SOg1vJmM4IQ5P1+H8=";
+    hash = "sha256-ZcYekuV8+PjO7vKRSN0RSg3/zc4bFsC2x1+1rnqrc3k=";
   };
 
   passthru = {
@@ -49,17 +43,25 @@ stdenv.mkDerivation (finalAttrs: {
     kdePackages.extra-cmake-modules
     pkg-config
     qt6.wrapQtAppsHook
+    wayland-scanner
+  ];
+
+  nativeCheckInputs = [
+    dbus
+    xvfb-run
   ];
 
   buildInputs = [
     acl
+    dbus
     fcitx5
     kdePackages.extra-cmake-modules
     libevdev
     libinput
     libnotify
-    pythonEnv
+    libxcb
     qt6.qtbase
+    qt6.qtdeclarative
     qt6.qtsvg
     udev
   ];
@@ -70,13 +72,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   dontWrapQtApps = true;
 
+  doCheck = true;
+
+  preCheck = ''
+    export NIXPKGS_QT6_QML_IMPORT_PATH=${qt6.qtdeclarative}/${qt6.qtbase.qtQmlPrefix}
+  '';
+
   cmakeFlags = [
     "-DLOTUS_ALT_EXECUTABLE_PREFIX=/nix/store/"
     "-DLOTUS_SETFACL_EXECUTABLE=${acl}/bin/setfacl"
+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
   ];
 
   postFixup = ''
-    patchShebangs $out/share/fcitx5-lotus/settings-gui
     wrapQtApp $out/bin/fcitx5-lotus-settings \
       --prefix XDG_DATA_DIRS : "${hicolor-icon-theme}/share"
   '';

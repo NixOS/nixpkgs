@@ -1,8 +1,10 @@
 {
   rustPlatform,
   lib,
-  fetchFromGitHub,
+  gpclient,
   glib-networking,
+  gnutls,
+  makeBinaryWrapper,
   openssl,
   pkg-config,
   perl,
@@ -10,26 +12,23 @@
   wrapGAppsHook3,
   stdenv,
   nixosTests,
-  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gpauth";
-  version = "2.6.5";
 
-  src = fetchFromGitHub {
-    owner = "yuezk";
-    repo = "GlobalProtect-openconnect";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-WCCSd20qkDtJ88ru+ufFZrNQZSKkCzYo5fZpbB7Sn7o=";
-    fetchSubmodules = true;
-  };
+  # Anchor automatic updates on gpclient so the bot builds both packages.
+  # nixpkgs-update: no auto update
+  inherit (gpclient)
+    cargoHash
+    src
+    version
+    ;
 
   buildAndTestSubdir = "apps/gpauth";
 
-  cargoHash = "sha256-6+x5SRQHIchtkdYZAZl+b28hMCaiQHrp9i3tMsN3DhE=";
-
   nativeBuildInputs = [
+    makeBinaryWrapper
     perl
     pkg-config
   ]
@@ -37,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     wrapGAppsHook3
   ];
   buildInputs = [
+    gnutls
     openssl
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
@@ -50,8 +50,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--skip=cli::tests::client_version_arg_sets_profile_client_version"
   ];
 
+  dontWrapGApps = true;
+
+  postFixup = ''
+    wrapProgram "$out/bin/gpauth" \
+      "''${gappsWrapperArgs[@]}" \
+      --prefix PATH : "${lib.makeBinPath [ openssl ]}"
+  '';
+
   passthru = {
-    updateScript = nix-update-script { };
     tests.runtime-tls = nixosTests.gpauth-tls;
   };
 

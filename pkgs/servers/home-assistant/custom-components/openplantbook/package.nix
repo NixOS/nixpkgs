@@ -3,27 +3,24 @@
   buildHomeAssistantComponent,
   fetchFromGitHub,
   json-timeseries,
+  home-assistant,
   openplantbook-sdk,
-  pytest-homeassistant-custom-component,
+  pytest-freezer,
+  pytest-homeassistant,
   pytestCheckHook,
 }:
 
 buildHomeAssistantComponent rec {
   owner = "olen";
   domain = "openplantbook";
-  version = "1.6.0";
+  version = "2026.12.1";
 
   src = fetchFromGitHub {
     inherit owner;
     repo = "home-assistant-openplantbook";
     tag = "v${version}";
-    hash = "sha256-Lk+dyrBwTqRil64fVm28bhN+q57bA5U9FpX2wFf/g8I=";
+    hash = "sha256-BZcXLtnz/cbeUFu0H3J0/JTP0sAzToiaOybtVGlm5xY=";
   };
-
-  ignoreVersionRequirement = [
-    "json-timeseries"
-    "openplantbook-sdk"
-  ];
 
   dependencies = [
     json-timeseries
@@ -31,7 +28,9 @@ buildHomeAssistantComponent rec {
   ];
 
   nativeCheckInputs = [
-    pytest-homeassistant-custom-component
+    home-assistant
+    pytest-freezer
+    pytest-homeassistant
     pytestCheckHook
   ];
 

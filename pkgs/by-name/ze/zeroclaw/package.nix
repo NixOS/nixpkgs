@@ -7,10 +7,14 @@
   nodejs,
   pkg-config,
   protobuf,
+  aws-lc,
   sqlite,
   writableTmpDirAsHomeHook,
   gitMinimal,
   jq,
+  python3,
+  expect,
+  curl,
   versionCheckHook,
   makeBinaryWrapper,
   which,
@@ -19,34 +23,34 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zeroclaw";
-  version = "0.8.4";
+  version = "0.9.0";
 
   src = fetchFromGitHub {
     owner = "zeroclaw-labs";
     repo = "zeroclaw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6WAF826aftGuZjSHM/upWYmmVVjMS+vS+Kg4NetvjJc=";
+    hash = "sha256-h5x5+ubEHLS6//Fge30wp2b+MBXSasXC/YNS3uk05bM=";
   };
 
-  cargoHash = "sha256-Pycl0MMyxWtfcssoFhvDT4UQJuVVBDNzN536eBFlND4=";
+  cargoHash = "sha256-w0g8THP4Dg59dMPMVeK3hTQciZ2+1ldRZ8bBmFAIr9I=";
 
   # zerocode is a separate workspace member and expects the daemon beside it.
   cargoBuildFlags = [
     "--package"
-    "zeroclawlabs"
+    "zeroclaw"
     "--package"
     "zerocode"
   ]
   ++ lib.optionals withMatrix [
     "--features"
-    "zeroclawlabs/channel-matrix"
+    "zeroclaw/channel-matrix"
   ];
   cargoTestFlags = finalAttrs.cargoBuildFlags;
 
   npmDeps = fetchNpmDeps {
     inherit (finalAttrs) src;
     sourceRoot = "${finalAttrs.src.name}/web";
-    hash = "sha256-0CsPPy5a/jTr8nImwvTwStTgHm9wZbFBwCZVHKPZCvE=";
+    hash = "sha256-xwp8rzQeZf51W4c/F//HlpYHi18Z61TeGuKD3DjUltk=";
   };
   npmRoot = "web";
 
@@ -70,6 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     sqlite
   ];
 
@@ -80,11 +85,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
     popd
   '';
 
+  preCheck = ''
+    unset RUST_LOG
+  '';
+
   # the release-workflow architecture tests shell out to scripts/release/*.sh
   nativeCheckInputs = [
     writableTmpDirAsHomeHook
     gitMinimal
     jq
+    python3
+    expect
+    curl
     which
   ];
 
@@ -118,10 +130,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/zeroclaw-labs/zeroclaw";
     changelog = "https://github.com/zeroclaw-labs/zeroclaw/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      drupol
-      nixosclaw
-    ];
+    maintainers = with lib.maintainers; [ nixosclaw ];
     mainProgram = "zeroclaw";
   };
 })

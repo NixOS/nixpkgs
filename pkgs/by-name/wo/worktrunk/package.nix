@@ -4,6 +4,7 @@
   fetchFromGitHub,
   rustPlatform,
   gitMinimal,
+  python3,
   installShellFiles,
   installAgentSkills,
   versionCheckHook,
@@ -13,22 +14,27 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "worktrunk";
-  version = "0.80.0";
+  version = "0.86.0";
 
   src = fetchFromGitHub {
     owner = "max-sixty";
     repo = "worktrunk";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wT9V9A6ty4yCp/wJ9F92AC5SrsQzemEb8/d2NSjH/SY=";
+    hash = "sha256-na/C5hbU79DGa8apJF6xsZo5aDo/b1f1m1Ygp96ThX4=";
   };
 
-  cargoHash = "sha256-CVk7tSdt0eh7MtbbMruU1f4664tlnQPjQ2ovXfRcbIA=";
+  cargoHash = "sha256-o94TEMU9LhjGWnlWabUUtkgQhooduz0V20Ba4gbfETM=";
 
   cargoBuildFlags = [ "--package=worktrunk" ];
 
   # vergen-gitcl calls `git describe` at build time; VERGEN_IDEMPOTENT makes it
   # fall back gracefully when no git history is available (Nix sandbox).
   env.VERGEN_IDEMPOTENT = "1";
+
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    substituteInPlace src/shell_exec.rs \
+      --replace-fail '/usr/bin/python3' 'python3'
+  '';
 
   nativeBuildInputs = [
     installShellFiles
@@ -51,7 +57,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --zsh <($out/bin/wt config shell completions zsh)
   '';
 
-  nativeCheckInputs = [ gitMinimal ];
+  # URL status tests bind to loopback addresses.
+  __darwinAllowLocalNetworking = true;
+
+  nativeCheckInputs = [
+    gitMinimal
+    # shell_exec and signal_forwarder tests run python3 as a child process
+    python3
+  ];
 
   checkFlags = [
     # Integration tests use insta snapshots with environment-specific paths

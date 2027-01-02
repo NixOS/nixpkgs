@@ -6,6 +6,7 @@
     maintainers = [
       yorickvp
       ryan4yin
+      zowoq
     ];
   };
 

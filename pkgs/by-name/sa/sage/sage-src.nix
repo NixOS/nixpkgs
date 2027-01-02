@@ -183,6 +183,13 @@ stdenv.mkDerivation (finalAttrs: {
     # work around https://github.com/scipy/scipy/issues/25471, which is
     # fixed as part of SciPy 1.18.1.
     ./patches/scipy-1_18-workaround.patch
+
+    # https://github.com/sagemath/sage/pull/42835, landed in 11.0.beta0
+    (fetchpatch2 {
+      name = "networkx-3.7-update.patch";
+      url = "https://github.com/sagemath/sage/commit/64641e6336635af61bc3216c747c70506817436a.patch?full_index=1";
+      hash = "sha256-qJoNqUKFWGjP6OkMlySjUIo2I3xEsT2n8B4mz7XkFqY=";
+    })
   ];
 
   patches = finalAttrs.nixPatches ++ finalAttrs.bugfixPatches ++ finalAttrs.packageUpgradePatches;

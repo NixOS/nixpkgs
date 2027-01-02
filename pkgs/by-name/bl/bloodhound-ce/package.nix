@@ -1,45 +1,55 @@
 {
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   fetchurl,
   lib,
   makeWrapper,
-  nodejs_22,
+  nodejs,
   p7zip,
   python3,
   stdenv,
-  yarn-berry_3,
+  replaceVars,
+  versionCheckHook,
+  yarn-berry_4,
 }:
 let
-  inherit (lib) concatLines pipe;
+  inherit (lib)
+    concatLines
+    mapAttrs'
+    mapAttrsToList
+    pipe
+    ;
   inherit (lib.versions) major minor patch;
 
   # reference: https://github.com/SpecterOps/BloodHound/blob/main/dockerfiles/bloodhound.Dockerfile
 
   pname = "bloodhound-ce";
-  version = "8.3.1";
+  version = "9.11.2";
 
   src = fetchFromGitHub {
     owner = "SpecterOps";
     repo = "BloodHound";
     tag = "v${version}";
-    hash = "sha256-mIoQkxUxv2BktFGSLKo5RVEF/7JByiyCWC2o9GWS9w4=";
+    hash = "sha256-76O/eokeDGz9TwDXdFmscYbR9xOLQOOxAOL+BLuKQdQ=";
+
+    postFetch = ''
+      cd $out
+      patch -p1 < ${
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry_4.lockfileVersion;
+        })
+      }
+    '';
   };
 
-  yarn-berry = yarn-berry_3;
+  yarn-berry = yarn-berry_4;
 
   frontend = stdenv.mkDerivation (finalAttrs: {
     pname = "bloodhound-ce-frontend";
-    inherit version src;
-
-    patches = [
-      # cmd/ui/package.json includes "git@github.com:BloodHoundAD/dagre.git"
-      # which requires a valid SSH credential to fetch
-      ./fetch-dagrejs-via-https.patch
-    ];
+    inherit src version;
 
     nativeBuildInputs = [
-      nodejs_22
+      nodejs
       yarn-berry
       yarn-berry.yarnBerryConfigHook
 
@@ -54,9 +64,13 @@ let
     missingHashes = ./missing-hashes.json;
 
     offlineCache = yarn-berry.fetchYarnBerryDeps {
-      inherit (finalAttrs) src patches missingHashes;
-      hash = "sha256-0OXOZ9QVpOxqE4r1Gj0dOlEijY+JAqOvanntp5D5t1M=";
+      inherit (finalAttrs) missingHashes src;
+      hash = "sha256-W2Nwvcg6VIo0MQyyEnUdYGbHdITnAsd2FJl262L17Mg=";
     };
+
+    prePatch = ''
+      sed -i '/npmMinimalAgeGate/d' .yarnrc.yml
+    '';
 
     preConfigure = ''
       export JOBS=$NIX_BUILD_CORES
@@ -75,84 +89,58 @@ let
     '';
   });
 
-  collectors =
-    let
-      azver = "v2.8.1";
-      shver = "v2.8.0";
+  azurehoundVersion = "3.1.6";
+  sharphoundVersion = "2.18.0";
 
-      sharphound = fetchurl {
-        url = "https://github.com/SpecterOps/SharpHound/releases/download/${shver}/sharphound_${shver}_windows_x86.zip";
-        hash = "sha256-BjBOxjhQYpqD/qUy9EsuXplK8JAuPU/LE2O0Ooxr+r4=";
-      };
-    in
-    pipe
-      [
-        {
-          os = "darwin";
-          arch = "amd64";
-          hash = "sha256-HD5vMc6vt71wj5ST6On417iY3DJZQXdG8Il73H22m9Q=";
-        }
-        {
-          os = "darwin";
-          arch = "arm64";
-          hash = "sha256-57i+/9gV17pqQqqnEianJdJ6Jtg4DsExMkfAEqaeNns=";
-        }
-        {
-          os = "linux";
-          arch = "amd64";
-          hash = "sha256-8wrEef0+ik5WAsIV7tInyUlNnsUBw6Ux9LE7gVS3Fhs=";
-        }
-        {
-          os = "linux";
-          arch = "arm64";
-          hash = "sha256-23lokcbd2Yp9pWibsb5SNW/YE/eHpHCFZv2PbBlw0Xo=";
-        }
-        {
-          os = "windows";
-          arch = "amd64";
-          hash = "sha256-IkEfEh2VFNTnuUAez6/vMY7sMv4rtDR3Paerev/xoqs=";
-        }
-        {
-          os = "windows";
-          arch = "arm64";
-          hash = "sha256-qEgmO7oNy/pUXH7lbOoJxNznl2mPofj2R5RGBZdOoUI=";
-        }
-      ]
-      [
-        (map (
-          x:
-          "cp ${
-            fetchurl {
-              url = "https://github.com/SpecterOps/AzureHound/releases/download/${azver}/azurehound_${azver}_${x.os}_${x.arch}.zip";
-              inherit (x) hash;
-            }
-          } azurehound_${azver}_${x.os}_${x.arch}.zip"
-        ))
-        concatLines
-        (
-          copyAzurehoundZips:
-          stdenv.mkDerivation {
-            pname = "bloodhound-ce-collectors";
-            inherit version src;
+  azurehoundHashes = {
+    darwin_amd64 = "sha256-ZYX8ENX/lmHscMRMmnKv2b6FevzE4fbrjQu3ShNeBck=";
+    darwin_arm64 = "sha256-bV888hcr7/Q4nimQA0///5oMka3D3lyljz9Ma0ZqGbE=";
+    linux_amd64 = "sha256-QqN0WHlHqu7oJ1Ole4lAu6NCiGu7GCu5MMWzP4lgoDc=";
+    linux_arm64 = "sha256-nA2aYw/0cAJl11opErLKz7Q4MFs9K/Lv1wfO2VUbFn0=";
+    windows_amd64 = "sha256-F/Gp10LHscUDglnyN8FuIZocfuBJxKjMdO7zXgjyHTk=";
+    windows_arm64 = "sha256-/lpXSlgL+TPaRGiaU1n0Jri/v/HFAfNJewKSeZKtLXU=";
+  };
 
-            nativeBuildInputs = [ p7zip ];
+  azurehoundSources = mapAttrs' (name: hash: {
+    name = "azurehound_${name}";
+    value = fetchurl {
+      url = "https://github.com/SpecterOps/AzureHound/releases/download/v${azurehoundVersion}/azurehound_v${azurehoundVersion}_${name}.zip";
+      inherit hash;
+    };
+  }) azurehoundHashes;
 
-            installPhase = ''
-              mkdir -p $out/{azurehound,sharphound}
+  sharphoundSource = fetchurl {
+    url = "https://github.com/SpecterOps/SharpHound/releases/download/v${sharphoundVersion}/sharphound_v${sharphoundVersion}_windows_x86.zip";
+    hash = "sha256-4jOHCe6dSxHBeull3+wSGpeSfEUQsKMvekjlsKCCwWk=";
+  };
 
-              ${copyAzurehoundZips}
-              7z x 'azurehound_*.zip' '-oartifacts/*'
-              (cd artifacts; 7z a -tzip -mx9 $out/azurehound/azurehound-${azver}.zip *)
+  collectors = pipe azurehoundSources [
+    (mapAttrsToList (_: x: "cp ${x} ${baseNameOf x.url}"))
+    concatLines
+    (
+      copyAzurehoundZips:
+      stdenv.mkDerivation {
+        pname = "bloodhound-ce-collectors";
+        inherit src version;
 
-              cp ${sharphound} $out/sharphound/sharphound-${shver}.zip
-              for i in $out/*/*.zip; do sha256sum "$i" > "$i.sha256"; done
-            '';
-          }
-        )
-      ];
+        nativeBuildInputs = [ p7zip ];
+
+        installPhase = ''
+          mkdir -p $out/{azure,sharp}hound
+
+          ${copyAzurehoundZips}
+          7z x 'azurehound_*.zip' '-oartifacts/*'
+          (cd artifacts; 7z a -tzip -mx9 $out/azurehound/azurehound-${azurehoundVersion}.zip *)
+
+          cp ${sharphoundSource} $out/sharphound/sharphound-${sharphoundVersion}.zip
+          for i in $out/*/*.zip; do sha256sum "$i" > "$i.sha256"; done
+        '';
+      }
+    )
+  ];
 in
-buildGoModule {
-  inherit pname version src;
+buildGo127Module {
+  inherit pname src version;
 
   nativeBuildInputs = [
     makeWrapper
@@ -160,7 +148,6 @@ buildGoModule {
 
   ldflags = [
     "-s"
-    "-w"
     "-X github.com/specterops/bloodhound/cmd/api/src/version.majorVersion=${major version}"
     "-X github.com/specterops/bloodhound/cmd/api/src/version.minorVersion=${minor version}"
     "-X github.com/specterops/bloodhound/cmd/api/src/version.patchVersion=${patch version}"
@@ -170,7 +157,11 @@ buildGoModule {
     "cmd/api/src/cmd/bhapi"
   ];
 
-  vendorHash = "sha256-Lm6g0pxGVIuns6mUwnkbnBQQQp1V0TvEakX5fAo8qMo=";
+  vendorHash = "sha256-jqOngFWdUXCwnLd4wGTx4qjh6Thd1L6Kg3DEiROK/OY=";
+
+  overrideModAttrs = {
+    preBuild = ""; # go modules shouldn't depend on frontend
+  };
 
   preBuild = ''
     rm -rf            cmd/api/src/api/static/assets
@@ -184,8 +175,19 @@ buildGoModule {
       --set BHE_COLLECTORS_BASE_PATH ${collectors}
   '';
 
-  passthru = {
-    inherit frontend collectors;
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
+
+  passthru = azurehoundSources // {
+    inherit
+      azurehoundVersion
+      sharphoundVersion
+      sharphoundSource
+      collectors
+      frontend
+      ;
+
+    updateScript = ./update.sh;
   };
 
   meta = {

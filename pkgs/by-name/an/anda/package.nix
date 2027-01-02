@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "anda";
-  version = "0.8.13";
+  version = "0.8.19";
 
   src = fetchFromGitHub {
     owner = "FyraLabs";
     repo = "anda";
     tag = finalAttrs.version;
-    hash = "sha256-cfGYUlDxrTDtu8zgMgSTsCP/7HWp03cinRqGnniP9GE=";
+    hash = "sha256-j5Aryxes7fctbMhhO178BuRpc2Tf4SUmPQ8ufW/g2JI=";
   };
 
-  cargoHash = "sha256-jy0/PApr54SgLZkPMOENK4oCZNakYFXzXes9dLFKY3k=";
+  cargoHash = "sha256-IDE8T7ZqJVeiiBCzbf72D1TNsco1gaPePIqp8tYgqSQ=";
 
   __structuredAttrs = true;
 

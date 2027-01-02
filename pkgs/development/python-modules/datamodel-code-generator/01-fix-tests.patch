@@ -1,0 +1,152 @@
+diff --git a/tests/api_generation/scenarios/client_protocol_contracts.py b/tests/api_generation/scenarios/client_protocol_contracts.py
+index d28ba8a..52ee381 100644
+--- a/tests/api_generation/scenarios/client_protocol_contracts.py
++++ b/tests/api_generation/scenarios/client_protocol_contracts.py
+@@ -152,7 +152,7 @@ def _imports(package: ModuleType, lines: list[str]) -> None:
+     root = Path(location).parent.parent
+     for probe in (_IMPORT_PROBE, _CLIENT_PROBE):
+         completed = subprocess.run(
+-            [sys.executable, "-I", "-c", probe, str(root), package.__name__],
++            [sys.executable, "-sP", "-c", probe, str(root), package.__name__],
+             check=True,
+             capture_output=True,
+             text=True,
+diff --git a/tests/api_generation/scenarios/client_retry_options.py b/tests/api_generation/scenarios/client_retry_options.py
+index 1ea99fd..7772b86 100644
+--- a/tests/api_generation/scenarios/client_retry_options.py
++++ b/tests/api_generation/scenarios/client_retry_options.py
+@@ -178,7 +178,7 @@ for name in ("RetryOptions", "RequestOptions", "ServerSelection"):
+ print("  optional-free public options=" + str(not any(name in sys.modules for name in blocked)))
+ """
+     result = subprocess.run(
+-        [sys.executable, "-I", "-c", script, str(Path(package.__file__).parent.parent), package.__name__],
++        [sys.executable, "-sP", "-c", script, str(Path(package.__file__).parent.parent), package.__name__],
+         check=True,
+         capture_output=True,
+         text=True,
+diff --git a/tests/api_generation/scenarios/client_sockets.py b/tests/api_generation/scenarios/client_sockets.py
+index 4f03300..d81e2c8 100644
+--- a/tests/api_generation/scenarios/client_sockets.py
++++ b/tests/api_generation/scenarios/client_sockets.py
+@@ -677,7 +677,7 @@ def _imports(package: ModuleType, lines: list[str]) -> None:
+     """Import a WebSocket package, its plans, and a client's helpers in a fresh process that never loads websockets."""
+     location = Path(str(package.__file__)).parent.parent
+     completed = subprocess.run(
+-        [sys.executable, "-I", "-c", _IMPORT_PROBE, str(location), package.__name__],
++        [sys.executable, "-sP", "-c", _IMPORT_PROBE, str(location), package.__name__],
+         check=True,
+         capture_output=True,
+         text=True,
+diff --git a/tests/api_generation/scenarios/client_webhook_adapters.py b/tests/api_generation/scenarios/client_webhook_adapters.py
+index fda2a16..0f9beba 100644
+--- a/tests/api_generation/scenarios/client_webhook_adapters.py
++++ b/tests/api_generation/scenarios/client_webhook_adapters.py
+@@ -368,7 +368,7 @@ def imports(package: ModuleType, lines: list[str], modules: tuple[str, ...]) ->
+     models_file = f"{package.__name__}_models.py"
+     models = next(parent for parent in (source, *source.parents) if (parent / models_file).is_file())
+     completed = subprocess.run(
+-        [sys.executable, "-I", "-c", _IMPORT_PROBE, str(models), str(source), package.__name__, *modules],
++        [sys.executable, "-sP", "-c", _IMPORT_PROBE, str(models), str(source), package.__name__, *modules],
+         check=True,
+         capture_output=True,
+         text=True,
+diff --git a/tests/api_generation/scenarios/client_webhook_contracts.py b/tests/api_generation/scenarios/client_webhook_contracts.py
+index e278c6a..e66070d 100644
+--- a/tests/api_generation/scenarios/client_webhook_contracts.py
++++ b/tests/api_generation/scenarios/client_webhook_contracts.py
+@@ -48,7 +48,7 @@ def _imports(package: ModuleType, lines: list[str]) -> None:
+         raise RuntimeError(msg)
+     root = Path(location).parent.parent
+     completed = subprocess.run(
+-        [sys.executable, "-I", "-c", _IMPORT_PROBE, str(root), package.__name__],
++        [sys.executable, "-sP", "-c", _IMPORT_PROBE, str(root), package.__name__],
+         check=True,
+         capture_output=True,
+         text=True,
+diff --git a/tests/api_generation/scenarios/client_webhooks.py b/tests/api_generation/scenarios/client_webhooks.py
+index 4f99350..9f39e5d 100644
+--- a/tests/api_generation/scenarios/client_webhooks.py
++++ b/tests/api_generation/scenarios/client_webhooks.py
+@@ -357,7 +357,7 @@ def imports(package: ModuleType, lines: list[str], helper: str, modules: tuple[s
+     models_file = f"{package.__name__}_models.py"
+     models = next(parent for parent in (source, *source.parents) if (parent / models_file).is_file())
+     completed = subprocess.run(
+-        [sys.executable, "-I", "-c", _IMPORT_PROBE, str(models), str(source), package.__name__, helper, *modules],
++        [sys.executable, "-sP", "-c", _IMPORT_PROBE, str(models), str(source), package.__name__, helper, *modules],
+         check=True,
+         capture_output=True,
+         text=True,
+diff --git a/tests/main/jsonschema/test_main_jsonschema.py b/tests/main/jsonschema/test_main_jsonschema.py
+index 7cc1895..ad142f6 100644
+--- a/tests/main/jsonschema/test_main_jsonschema.py
++++ b/tests/main/jsonschema/test_main_jsonschema.py
+@@ -28942,7 +28942,7 @@ def test_main_nesting_within_recursion_limit(
+         check=True,
+         capture_output=True,
+         cwd=tmp_path,
+-        env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[3] / "src")},
++        env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).resolve().parents[3] / 'src')}"},
+         text=True,
+         timeout=120,
+     )
+@@ -28978,7 +28978,7 @@ def test_main_name_allof_union_members_after_branches_of_a_root_in_a_fresh_proce
+         check=True,
+         capture_output=True,
+         cwd=tmp_path,
+-        env={**os.environ, "PYTHONPATH": str(Path(__file__).resolve().parents[3] / "src")},
++        env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).resolve().parents[3] / 'src')}"},
+         text=True,
+         timeout=120,
+     )
+diff --git a/tests/main/test_error_messages.py b/tests/main/test_error_messages.py
+index c7c8686..55bd166 100644
+--- a/tests/main/test_error_messages.py
++++ b/tests/main/test_error_messages.py
+@@ -2117,7 +2117,7 @@ def test_dangling_local_ref_warning_is_filtered_as_the_package(tmp_path: Path) -
+         capture_output=True,
+         check=False,
+         cwd=tmp_path,
+-        env={**os.environ, "PYTHONPATH": str(package.parent), "PYTHONWARNINGS": "error:::datamodel_code_generator"},
++        env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(package.parent)}", "PYTHONWARNINGS": "error:::datamodel_code_generator"},
+         text=True,
+         timeout=120,
+     )
+diff --git a/tests/main/test_main_watch.py b/tests/main/test_main_watch.py
+index 5825f6f..5fa591e 100644
+--- a/tests/main/test_main_watch.py
++++ b/tests/main/test_main_watch.py
+@@ -2914,7 +2914,7 @@ def test_regular_generation_does_not_load_watch_dependency_collector(tmp_path: P
+         WATCH_DATA_PATH.parent / "python/custom_formatters/reloadable_watch.py",
+         formatter_directory / "normal_formatter.py",
+     )
+-    environment = {**os.environ, "PYTHONPATH": f"{formatter_directory}{os.pathsep}{PROJECT_ROOT}"}
++    environment = {**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{formatter_directory}{os.pathsep}{PROJECT_ROOT}"}
+     formatter_script = """\
+ import sys
+ from datamodel_code_generator.format import CodeFormatter, Formatter, PythonVersionMin
+diff --git a/tests/main/test_migration_warnings.py b/tests/main/test_migration_warnings.py
+index 5fb5cac..e6d88d7 100644
+--- a/tests/main/test_migration_warnings.py
++++ b/tests/main/test_migration_warnings.py
+@@ -272,7 +272,7 @@ def test_cli_notices_name_the_package(tmp_path: Path) -> None:
+     notice = next(item for item in recorded if "--use-annotated is recommended" in str(item.message))
+     env = {
+         **{key: value for key, value in os.environ.items() if key != "PYTHONWARNINGS"},
+-        "PYTHONPATH": str(package.parent),
++        "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(package.parent)}",
+     }
+     entry_points = {
+         "console script": ["-c", "import sys; from datamodel_code_generator.__main__ import main; sys.exit(main())"],
+diff --git a/tests/test_resolver.py b/tests/test_resolver.py
+index b8e92b5..2f25785 100644
+--- a/tests/test_resolver.py
++++ b/tests/test_resolver.py
+@@ -312,7 +312,7 @@ def test_model_resolver_pickles_are_compatible_across_the_resolver_state_rename(
+             [sys.executable, str(MODEL_RESOLVER_PICKLE_HELPER), direction, str(pickle_path)],
+             check=True,
+             capture_output=True,
+-            env={**os.environ, "PYTHONPATH": str(Path(__file__).parent.parent)},
++            env={**os.environ, "PYTHONPATH": f"{os.environ.get('PYTHONPATH', '')}:{str(Path(__file__).parent.parent)}"},
+             text=True,
+         )
+         outputs.append(result.stdout)

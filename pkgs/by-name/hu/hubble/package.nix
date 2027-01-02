@@ -9,13 +9,13 @@
 
 buildGoModule rec {
   pname = "hubble";
-  version = "1.20.2";
+  version = "1.20.6";
 
   src = fetchFromGitHub {
     owner = "cilium";
     repo = "hubble";
     tag = "v${version}";
-    hash = "sha256-k6UvjNvWcLz9AaHik+np6b04A2tht4RXpgp6iY0VMYc=";
+    hash = "sha256-wA0AenB6JKLWOmdM7a5O/XwOqazdwbYsD944xfeMdQ4=";
   };
 
   nativeBuildInputs = [
@@ -51,7 +51,7 @@ buildGoModule rec {
     changelog = "https://github.com/cilium/hubble/blob/${src.tag}/CHANGELOG.md";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
-      humancalico
+      akshatagarwl
       FKouhai
     ];
     mainProgram = "hubble";

@@ -15,7 +15,7 @@
   wavpack,
   vorbisgain,
   monkeys-audio,
-  sox,
+  sox_ng,
   gtk3,
   qt6,
   ttaenc,
@@ -56,14 +56,21 @@ stdenv.mkDerivation (finalAttrs: {
       wavpack
       monkeys-audio
       vorbisgain
-      sox
+      sox_ng
     ]
     ++ lib.optional withFaac faac
   );
 
   qtWrapperArgs = [
-    "--suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}"
-    "--prefix PATH : ${finalAttrs.bin_path}"
+    "--suffix"
+    "XDG_DATA_DIRS"
+    ":"
+    "${gtk3}/share/gsettings-schemas/${gtk3.name}"
+
+    "--prefix"
+    "PATH"
+    ":"
+    finalAttrs.bin_path
   ];
 
   meta = {

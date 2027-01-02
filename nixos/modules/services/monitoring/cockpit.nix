@@ -85,7 +85,7 @@ in
         description = ''
           Settings for cockpit that will be saved in /etc/cockpit/cockpit.conf.
 
-          See the [documentation](https://cockpit-project.org/guide/latest/cockpit.conf.5.html), that is also available with `man cockpit.conf.5` for details.
+          See the [documentation](https://docs.cockpit-project.org/cockpit-guide/latest/man/cockpit.conf.5.html), that is also available with `man cockpit.conf.5` for details.
         '';
       };
 

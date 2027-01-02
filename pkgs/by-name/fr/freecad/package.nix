@@ -6,7 +6,6 @@
   doxygen,
   eigen,
   fetchFromGitHub,
-  fetchpatch,
   fmt,
   graphviz,
   gts,
@@ -40,6 +39,7 @@
 let
   pythonDeps = with python3Packages; [
     boost
+    defusedxml # for addon manager
     gitpython # for addon manager
     ifcopenshell
     matplotlib
@@ -62,13 +62,13 @@ in
 freecad-utils.makeCustomizable (
   stdenv.mkDerivation (finalAttrs: {
     pname = "freecad";
-    version = "1.1.4";
+    version = "26.3";
 
     src = fetchFromGitHub {
       owner = "FreeCAD";
       repo = "FreeCAD";
       tag = finalAttrs.version;
-      hash = "sha256-VB2jxacRtpLeVaCMuHqGDzNZKx5wqOJXYlbJEpDXB70=";
+      hash = "sha256-1k41ieCuHppbJJ1obbg0FowaMXXGGFhwaO1qUvRQgQo=";
       fetchSubmodules = true;
     };
 
@@ -108,12 +108,6 @@ freecad-utils.makeCustomizable (
 
     patches = [
       ./0001-NIXOS-don-t-ignore-PYTHONPATH.patch
-      (fetchpatch {
-        # PythonWrapper.cpp: add missing include for PySide 6.12
-        # https://github.com/FreeCAD/FreeCAD/pull/33408
-        url = "https://github.com/FreeCAD/FreeCAD/commit/636365fd4a30e017c76ef6a44cf045e77ec5e632.patch";
-        hash = "sha256-+7zdFhxtACzoBZoXVnHBJ+1bax4dd+HHiVKNsoO+jzw=";
-      })
     ];
 
     postPatch = ''
@@ -125,9 +119,11 @@ freecad-utils.makeCustomizable (
       "-Wno-dev" # turns off warnings which otherwise makes it hard to see what is going on
       (lib.cmakeBool "BUILD_DRAWING" true)
       (lib.cmakeBool "BUILD_FLAT_MESH" true)
+      (lib.cmakeBool "ENABLE_DEVELOPER_TESTS" false)
       (lib.cmakeBool "INSTALL_TO_SITEPACKAGES" false)
       (lib.cmakeBool "FREECAD_USE_PYBIND11" true)
       (lib.cmakeBool "BUILD_QT5" false)
+      (lib.cmakeBool "FREECAD_USE_EXTERNAL_COIN_PIVY" true)
       (lib.cmakeBool "BUILD_QT6" true)
     ];
 
@@ -140,10 +136,24 @@ freecad-utils.makeCustomizable (
         ];
       in
       [
-        "--set COIN_GL_NO_CURRENT_CONTEXT_CHECK 1"
-        "--prefix PATH : ${binPath}"
-        "--prefix PYTHONPATH : ${python3Packages.makePythonPath pythonDeps}"
-        "--prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}"
+        "--set"
+        "COIN_GL_NO_CURRENT_CONTEXT_CHECK"
+        "1"
+
+        "--prefix"
+        "PATH"
+        ":"
+        binPath
+
+        "--prefix"
+        "PYTHONPATH"
+        ":"
+        (python3Packages.makePythonPath pythonDeps)
+
+        "--prefix"
+        "XDG_DATA_DIRS"
+        ":"
+        "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:${gtk3}/share/gsettings-schemas/${gtk3.name}"
       ];
 
     postFixup = ''
@@ -207,7 +217,7 @@ freecad-utils.makeCustomizable (
         programmer, an experienced CAD user, a student or a teacher, you will feel
         right at home with FreeCAD.
       '';
-      license = lib.licenses.lgpl2Plus;
+      license = lib.licenses.lgpl21Plus;
       maintainers = with lib.maintainers; [
         srounce
         grimmauld

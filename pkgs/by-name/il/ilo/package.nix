@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ilo";
-  version = "2.0.2";
+  version = "2.0.3";
 
   src = fetchFromGitHub {
     owner = "Fraunhofer-IIS";
     repo = "ilo";
     tag = "r${finalAttrs.version}";
-    hash = "sha256-az7fnZG8js+vGVtECcwcHu2JuvME1vJoQlKbkAwgO9w=";
+    hash = "sha256-nHf+wgcj0kmELY+6yayCdmDacvq6zfW7YnDMP0eplhM=";
   };
 
   __structuredAttrs = true;
@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Collection of helpful datatypes and algorithms for MPEG-H software";
     homepage = "https://github.com/Fraunhofer-IIS/ilo";
-    license = lib.licenses.fraunhofer-fdk;
+    license = lib.licenses.fraunhofer-fdk-mpeg-h;
     maintainers = [ lib.maintainers.jopejoe1 ];
     pkgConfigModules = [ "ilo" ];
   };

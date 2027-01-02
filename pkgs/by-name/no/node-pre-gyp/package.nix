@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "node-pre-gyp";
-  version = "2.0.1";
+  version = "3.0.0";
 
   src = fetchFromGitHub {
     owner = "mapbox";
     repo = "node-pre-gyp";
     tag = "v${version}";
-    hash = "sha256-9MADe6oY28MBAdQsu/ddVveZYwD4xeVNKUffhcvK+Q0=";
+    hash = "sha256-fVyN/itrAYbXSNVz1ZPR62+L9EFa1eQTtVWn+PQoMAk=";
   };
 
-  npmDepsHash = "sha256-yNu66HlkOVsYv60saTf7M4QuN9B2euYFu5WB7UAwhUw=";
+  npmDepsHash = "sha256-qPCXdt13OwC32oJdwX3136JmUYPWFAgNGYuyQm7+S1Y=";
 
   dontNpmBuild = true;
 

@@ -1,6 +1,7 @@
 {
   buildPythonPackage,
   lib,
+  stdenv,
   git,
   fetchFromGitHub,
   pythonAtLeast,
@@ -13,6 +14,7 @@
   datalad,
   pytestCheckHook,
   pytest-qt,
+  writableTmpDirAsHomeHook,
 }:
 
 buildPythonPackage {
@@ -31,6 +33,9 @@ buildPythonPackage {
   patches = [
     # https://github.com/datalad/datalad-gooey/pull/441
     ./setuptools.patch
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    ./darwin-locale.patch
   ];
 
   build-system = [ setuptools ];
@@ -45,8 +50,11 @@ buildPythonPackage {
 
   pythonRemoveDeps = [ "applescript" ];
 
+  # Tests use ports on localhost
+  __darwinAllowLocalNetworking = true;
+
   preCheck = ''
-    export HOME=$TMPDIR
+    export PYTHON_KEYRING_BACKEND=keyrings.alt.file.PlaintextKeyring
   '';
 
   nativeCheckInputs = [
@@ -54,6 +62,7 @@ buildPythonPackage {
     pytest-qt
     git
     git-annex
+    writableTmpDirAsHomeHook
   ];
 
   disabledTests = lib.optionals (pythonAtLeast "3.14") [

@@ -5,32 +5,33 @@
   feedbackd,
   librsvg,
   glycin-loaders,
+  gst_all_1,
   highscore-unwrapped,
-  highscore-blastem,
   highscore-bsnes,
-  highscore-desmume,
-  highscore-gearsystem,
+  highscore-genesis-plus-gx,
   highscore-mednafen,
   highscore-mgba,
   highscore-mupen64plus,
   highscore-nestopia,
+  highscore-picodrive,
   highscore-prosystem,
   highscore-sameboy,
   highscore-stella,
+  highscore-melonds,
 
   # Allow users to override
   cores ? builtins.filter (p: p.meta.available) [
-    highscore-blastem
     highscore-bsnes
-    highscore-desmume
-    highscore-gearsystem
+    highscore-genesis-plus-gx
     highscore-mednafen
     highscore-mgba
     highscore-mupen64plus
     highscore-nestopia
+    highscore-picodrive
     highscore-prosystem
     highscore-sameboy
     highscore-stella
+    highscore-melonds
   ],
 }:
 
@@ -51,6 +52,10 @@ symlinkJoin {
     feedbackd
     # For GDK_PIXBUF_MODULE_FILE
     librsvg
+    # For GST_PLUGIN_SYSTEM_PATH_1_0, used to play sound
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
   ];
 
   dontWrapGApps = true;

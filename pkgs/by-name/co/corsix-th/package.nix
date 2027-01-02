@@ -23,13 +23,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "corsix-th";
-  version = "0.70.1";
+  version = "0.70.3";
 
   src = fetchFromGitHub {
     owner = "CorsixTH";
     repo = "CorsixTH";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-yS1SsmCyKOhYyCQxGcMImmYCe8Dv62FFMwAU/jQd2hI=";
+    hash = "sha256-Uo1kLbsSlV86Hws7r8PCDgcDI7cjUq6nDG9LscGUKtM=";
   };
 
   patches = [

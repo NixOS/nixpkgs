@@ -5,7 +5,7 @@
   fetchurl,
   undmg,
   makeWrapper,
-  openjdk21,
+  openjdk25,
   gnused,
   autoPatchelfHook,
   darwin,
@@ -19,7 +19,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "dbeaver-bin";
-  version = "26.2.3";
+  version = "26.3.1";
 
   src =
     let
@@ -31,9 +31,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         aarch64-darwin = "macos-aarch64.dmg";
       };
       hash = selectSystem {
-        x86_64-linux = "sha256-kyK5ssyyinCE7E3/6ZEFHAs+WOZKc4ysWx3gLdH1ZkE=";
-        aarch64-linux = "sha256-6ELv71mSeYb8c/KWTv6dRzxOLA+tViABTsM5NiFL8Rs=";
-        aarch64-darwin = "sha256-HlEtsUnzvW2H+/xHSQdB+RBLs5FVa9Eo6bwaV9KDeA4=";
+        x86_64-linux = "sha256-Peak0muEeAlwG6LHi/+yaRcWtK5z6LWdmtQBRi5GWJk=";
+        aarch64-linux = "sha256-JFY0IT1ieNSs0vOaRrcTqCFx1COTy7w1vJpuvFL2Eso=";
+        aarch64-darwin = "sha256-4FqMVHiTkZl27fOw2xZ9fZd777+a+aNSzbJLpHIeVVI=";
       };
     in
     fetchurl {
@@ -88,8 +88,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         mkdir -p $out/opt/dbeaver $out/bin
         cp -r * $out/opt/dbeaver
         makeWrapper $out/opt/dbeaver/dbeaver $out/bin/dbeaver \
-          --prefix PATH : "${openjdk21}/bin" \
-          --set JAVA_HOME "${openjdk21.home}" \
+          --prefix PATH : "${openjdk25}/bin" \
+          --set JAVA_HOME "${openjdk25.home}" \
           --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
           --prefix LD_LIBRARY_PATH : "$out/lib:${
             lib.makeLibraryPath [
@@ -121,8 +121,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         mkdir -p $out/{Applications/dbeaver.app,bin}
         cp -R . $out/Applications/dbeaver.app
         wrapProgram $out/Applications/dbeaver.app/Contents/MacOS/dbeaver \
-          --prefix PATH : "${openjdk21}/bin" \
-          --set JAVA_HOME "${openjdk21.home}"
+          --prefix PATH : "${openjdk25}/bin" \
+          --set JAVA_HOME "${openjdk25.home}"
         makeWrapper $out/{Applications/dbeaver.app/Contents/MacOS/dbeaver,bin/dbeaver}
 
         runHook postInstall

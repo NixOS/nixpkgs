@@ -8,13 +8,13 @@
 
 buildGoModule rec {
   pname = "scalingo";
-  version = "1.51.0";
+  version = "1.55.0";
 
   src = fetchFromGitHub {
     owner = "scalingo";
     repo = "cli";
     rev = version;
-    hash = "sha256-5E8ktzM2Bds+FHU6HNGcczC/Aefp7asPNBtxYQCiEIg=";
+    hash = "sha256-s1PJrx9P59+bOczRfOuYvcYHyCwCIdZNdBN8sVe4qt4=";
   };
 
   vendorHash = null;

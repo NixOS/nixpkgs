@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "tldx";
-  version = "1.6.0";
+  version = "1.7.0";
 
   src = fetchFromGitHub {
     owner = "brandonyoungdev";
     repo = "tldx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vQgEfbUsWM+UN7jEMfAy/ufjq9lA9xRiLdeZSWGmF6c=";
+    hash = "sha256-tD8WmAcMwVv1487BiBrEZF4MvBxDaICCpnZpiO1Z2vQ=";
   };
 
-  vendorHash = "sha256-HLajM4Ary2GT+R9Pv7LVGwXKl4mxWvyPdCE4exzg+a4=";
+  vendorHash = "sha256-gWIyr7ewpXxrZT3b8c0D8zHWF7ZEuyiFQGiyipEXVdQ=";
 
   ldflags = [
     "-s"

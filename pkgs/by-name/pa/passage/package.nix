@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Since we reuse the pass wrapper the extension will also live in its directory not the passage specific one
     substituteInPlace Makefile \
       --replace-fail 's:^SYSTEM_EXTENSION_DIR=.*:SYSTEM_EXTENSION_DIR="$(LIBDIR)/passage/extensions":' "" \
-      --replace-fail '"$(DESTDIR)$(LIBDIR)/passage' '"$(DESTDIR)$(LIBDIR)/password-store'
+      --replace-fail '$(LIBDIR)/passage' '$(LIBDIR)/password-store'
     substituteInPlace src/password-store.sh \
       --replace-fail 'SYSTEM_EXTENSION_DIR=""' 'SYSTEM_EXTENSION_DIR="''${SYSTEM_EXTENSION_DIR:-${placeholder "out"}/lib/password-store/extensions}"'
   '';
@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Using $0 is bad, it causes --help to mention ".passage-wrapped".
   postInstall = ''
     substituteInPlace $out/bin/passage \
-              --replace-fail 'AGE="''${PASSAGE_AGE:-age}"' 'AGE=${lib.getExe age}' \
+              --replace-fail 'AGE="''${PASSAGE_AGE:-age}"' 'AGE=''${PASSAGE_AGE:-${lib.getExe age}}' \
               --replace-fail 'PROGRAM="''${0##*/}"' 'PROGRAM=passage'
     wrapProgram $out/bin/passage --prefix PATH : $extraPath --argv0 $pname
   '';

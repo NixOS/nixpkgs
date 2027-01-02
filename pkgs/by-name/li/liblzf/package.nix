@@ -81,12 +81,11 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru.tests = {
-    cmakeConfigTest = testers.hasCmakeConfigModules {
+    cmake-config = testers.hasCmakeConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [ "liblzf" ];
     };
 
-    pkgConfigTest = testers.hasPkgConfigModules {
+    pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
       versionCheck = true;
     };
@@ -157,5 +156,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     platforms = lib.platforms.unix;
     pkgConfigModules = [ "liblzf" ];
+    cmakeConfigModules = [ "liblzf" ];
   };
 })

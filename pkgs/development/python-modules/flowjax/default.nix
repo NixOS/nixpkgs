@@ -10,6 +10,7 @@
   equinox,
   jax,
   jaxtyping,
+  lineax,
   optax,
   paramax,
   tqdm,
@@ -18,19 +19,19 @@
   beartype,
   numpyro,
   pytest-xdist,
-  pytestCheckHook,
+  pytest9_1CheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "flowjax";
-  version = "18.0.0";
+  version = "19.2.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "danielward27";
     repo = "flowjax";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c7KuU5SQe3NIkcYCRHJXk2dkAWUXp6l37nci5qX1s38=";
+    hash = "sha256-9i6MTDi2Iu1RIsFJWnR8xptXWKWn4cPiDh9FUfrY3uA=";
   };
 
   build-system = [
@@ -41,6 +42,7 @@ buildPythonPackage (finalAttrs: {
     equinox
     jax
     jaxtyping
+    lineax
     optax
     paramax
     tqdm
@@ -52,7 +54,9 @@ buildPythonPackage (finalAttrs: {
     beartype
     numpyro
     pytest-xdist
-    pytestCheckHook
+    # pytest 9.2 breaks pytest.approx with JAX arrays
+    # https://github.com/pytest-dev/pytest/issues/15284
+    pytest9_1CheckHook
   ];
 
   meta = {

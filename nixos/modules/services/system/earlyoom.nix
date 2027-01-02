@@ -164,7 +164,7 @@ in
   ];
 
   config = mkIf cfg.enable {
-    services.systembus-notify.enable = mkDefault cfg.enableNotifications;
+    services.systembus-notify.enable = mkIf cfg.enableNotifications (mkDefault true);
 
     systemd.packages = [ cfg.package ];
 

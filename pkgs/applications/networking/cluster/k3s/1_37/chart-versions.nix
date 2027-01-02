@@ -1,10 +1,10 @@
 {
   traefik-crd = {
-    url = "https://k3s.io/k3s-charts/assets/traefik-crd/traefik-crd-41.4.2+up41.4.0.tgz";
-    sha256 = "0dfvh65gilw4z3cyia8gq0hqgcp09cbdihq6g6n93af9lbpwysnf";
+    url = "https://k3s.io/k3s-charts/assets/traefik-crd/traefik-crd-41.6.101+up42.4.1.tgz";
+    sha256 = "0hymjcxcrgpb493r0yd21is9c9k44r1qvnbqfpqf7zwv2jq6g4m4";
   };
   traefik = {
-    url = "https://k3s.io/k3s-charts/assets/traefik/traefik-41.4.2+up41.4.0.tgz";
-    sha256 = "1379f54pci4y41szpnw016wr6kkawyyr6sfzijdsz3f8fryhp3xp";
+    url = "https://k3s.io/k3s-charts/assets/traefik/traefik-42.4.101+up42.4.1.tgz";
+    sha256 = "1wjqz465s7hi1hcm4kyz102cjxh9xns8wz6nnzacqs3lijxj006h";
   };
 }

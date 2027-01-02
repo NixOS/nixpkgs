@@ -139,6 +139,12 @@ stdenv.mkDerivation rec {
       ./fix-bash-completion.patch
       ./add-hidden-menu-entries.patch
       ./bootstrap-po-downloads.patch
+
+      (fetchpatch {
+        name = "CVE-2026-92728.patch";
+        url = grubPatch "9ed762f4d7d9b184dca478f7a16fc0c0eed501d0";
+        hash = "sha256-Afoc5ZILLnpvzWGR0SnprhP/ShfKL2hC25mWrcShaWc=";
+      })
     ];
 
   postPatch = ''

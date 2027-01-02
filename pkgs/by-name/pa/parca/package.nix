@@ -10,13 +10,13 @@
   stdenv,
 }:
 let
-  version = "0.28.0";
+  version = "0.30.0";
 
   parca-src = fetchFromGitHub {
     owner = "parca-dev";
     repo = "parca";
     tag = "v${version}";
-    hash = "sha256-7ndRiOYa7HiOwwHRXqeCr3A+5EAVvbo4I4vkoqSya+E=";
+    hash = "sha256-LSG8gHaN7wWPHzvbtK05xdDFjntGU5H4GaeRI99H+zI=";
   };
 
   ui = stdenv.mkDerivation (finalAttrs: {
@@ -28,7 +28,7 @@ let
       inherit (finalAttrs) pname src version;
       pnpm = pnpm_10;
       fetcherVersion = 4;
-      hash = "sha256-cd9sA01DTXsrKm4enFeS3zmn3w4A5N7QXhtZ0wcpNss=";
+      hash = "sha256-1w1kY6anebmXs8Xg4nIx3OeYwWWWF3rfqgdTdMaRSPg=";
     };
 
     nativeBuildInputs = [
@@ -61,7 +61,7 @@ buildGoModule rec {
   pname = "parca";
   src = parca-src;
 
-  vendorHash = "sha256-eZPAgxOi1jgTHmisFG/Sz2y3vhxUu/L3Iodb5mrKnVs=";
+  vendorHash = "sha256-j7xQ+9yUDSMdCuBcMtjITUBd09FhlMODvVA4k5SeDgk=";
 
   ldflags = [
     "-X=main.version=${version}"

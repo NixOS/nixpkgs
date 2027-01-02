@@ -4,7 +4,7 @@
   python,
   callPackage,
   fetchFromGitHub,
-  substitute,
+  replaceVars,
   hatchling,
   hatch-vcs,
   pytestCheckHook,
@@ -30,27 +30,22 @@
 
 buildPythonPackage rec {
   pname = "locust";
-  version = "2.46.3";
+  version = "2.47.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "locustio";
     repo = "locust";
     tag = version;
-    hash = "sha256-IFKphE/RuGXsCmddXNppnHzayTSETaFLrOm26+6tyBI=";
+    hash = "sha256-lK2roAp5nfYtK4r7PuBialpekzf2vp5qMa+25Lh7L50=";
 
     # Remove after upstream updates to Yarn 4.15
     # https://github.com/locustio/locust/blob/master/locust/webui/package.json#L89
     postFetch = ''
       cd $out/locust/webui
       patch -p1 < ${
-        (substitute {
-          src = ./yarn-fix.patch;
-          substitutions = [
-            "--replace-fail"
-            "YARN_LOCKFILE_VERSION_PLACEHOLDER"
-            yarn-berry.lockfileVersion
-          ];
+        (replaceVars ./yarn-fix.patch {
+          YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
         })
       }
     '';

@@ -12,6 +12,7 @@
   cudaPackages,
 
   # build-system
+  nanobind,
   setuptools,
 
   # nativeBuildInputs
@@ -19,6 +20,7 @@
   ninja,
   lit,
   llvm,
+  makeBinaryWrapper,
   writableTmpDirAsHomeHook,
 
   # buildInputs
@@ -26,13 +28,13 @@
   libxml2,
   ncurses,
   nlohmann_json,
-  pybind11,
   zlib,
 
   # dependencies
   filelock,
 
   # passthru
+  callPackage,
   python,
   pytestCheckHook,
   torchWithRocm,
@@ -45,19 +47,23 @@
 
 let
   effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+  libCudaDir =
+    if (cudaPackages.cuda_compat.meta.available or false) then
+      "${cudaPackages.cuda_compat}/compat"
+    else
+      "${addDriverRunpath.driverLink}/lib";
 in
 buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
   pname = "triton";
-  version = "3.8.0";
+  version = "3.9.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   # Remember to bump triton-llvm as well!
   src = fetchFromGitHub {
     owner = "triton-lang";
     repo = "triton";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ynBRAtCxAkEmV470rxZ7h6I1MBMEDd5OImH4ZhBAj3Y=";
+    hash = "sha256-ZjOGVWGef4PcHPWOXO88jrT8Pstn+eXGB3BmDcoDlcE=";
   };
 
   patches = [
@@ -73,29 +79,23 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
     ./inject-nix-cmakeFlags.patch
   ]
   ++ lib.optionals cudaSupport [
+    ./sm89-translator.patch
     (replaceVars ./0003-nvidia-cudart-a-systempath.patch {
       cudaToolkitIncludeDirs = "${lib.getInclude cudaPackages.cuda_cudart}/include";
-    })
-    (replaceVars ./0004-nvidia-allow-static-ptxas-path.patch {
-      nixpkgsExtraBinaryPaths = lib.escapeShellArgs [ (lib.getExe' cudaPackages.cuda_nvcc "ptxas") ];
     })
   ];
 
   postPatch =
-    # Allow CMake 4
-    # Upstream issue: https://github.com/triton-lang/triton/issues/8245
-    ''
-      substituteInPlace pyproject.toml \
-        --replace-fail "cmake>=3.20,<4.0" "cmake>=3.20"
-    ''
     # Avoid downloading dependencies remove any downloads
-    + ''
+    ''
       substituteInPlace setup.py \
-        --replace-fail 'yield ("triton.profiler", "third_party/proton/proton")' 'pass'
+        --replace-fail \
+          'yield ("triton.profiler", "third_party/proton/proton")' \
+          'pass'
     ''
     # `is_git_repo` shells out to `git`, which is absent from the sandbox, and only
     # handles `CalledProcessError`. Upstream already tolerates a missing `git` at the
-    # call site: https://github.com/triton-lang/triton/blob/v3.8.0/setup.py#L84
+    # call site: https://github.com/triton-lang/triton/blob/v3.9.0/setup.py#L82
     + ''
       substituteInPlace setup.py \
         --replace-fail \
@@ -103,6 +103,14 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
               return False' \
           'except (subprocess.CalledProcessError, FileNotFoundError):
               return False'
+    ''
+    # DAGBuilder.cpp uses `llvm::MIRParser`, which is only resolved transitively with a static LLVM:
+    # `undefined reference to symbol '_ZN4llvm9MIRParser13parseIRModule...'`
+    + ''
+      substituteInPlace third_party/amd/lib/Target/MIRDAG/CMakeLists.txt \
+        --replace-fail \
+          "LLVMCodeGen" \
+          "LLVMCodeGen LLVMMIRParser"
     ''
     # Don't fetch googletest
     + ''
@@ -120,20 +128,43 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
           'cc = os.environ.get("CC", "${lib.getExe' effectiveStdenv.cc "cc"}")'
     ''
 
+    # AMDGPU code generation is dlopened from a standalone library, built separately.
+    # It can still be overridden at runtime with `TRITON_AMD_CODEGEN_PATH`.
+    + lib.optionalString (!cudaSupport) ''
+      substituteInPlace third_party/amd/backend/compiler.py \
+        --replace-fail \
+          'return str(Path(__file__).parent / "lib" / library)' \
+          'return "${finalAttrs.passthru.amd-codegen}/lib/libtriton_amd_codegen.so"'
+    ''
+
     # triton will try dlopening libcublas.so at runtime
     + lib.optionalString cudaSupport ''
+      substituteInPlace third_party/nvidia/backend/driver.py \
+        --replace-fail \
+          'candidates = ["libcuda.so.1"]' \
+          'candidates = ["libcuda.so.1", os.path.join(knobs.nvidia.libcuda_path or "${libCudaDir}", "libcuda.so.1")]'
       substituteInPlace third_party/nvidia/include/cublas_instance.h \
         --replace-fail \
           '"libcublas.so"' \
           '"${lib.getLib cudaPackages.libcublas}/lib/libcublas.so"'
     '';
 
-  build-system = [ setuptools ];
+  pythonRelaxBuildSystem = [
+    # Allow CMake 4
+    # Upstream issue: https://github.com/triton-lang/triton/issues/8245
+    "cmake"
+
+    # Upstream pins nanobind to an exact version
+    "nanobind"
+  ];
+  build-system = [
+    cmake
+    nanobind
+    ninja
+    setuptools
+  ];
 
   nativeBuildInputs = [
-    cmake
-    ninja
-
     # Note for future:
     # These *probably* should go in depsTargetTarget
     # ...but we cannot test cross right now anyway
@@ -143,6 +174,9 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
 
     # Upstream's setup.py tries to write cache somewhere in ~/
     writableTmpDirAsHomeHook
+  ]
+  ++ lib.optionals cudaSupport [
+    makeBinaryWrapper
   ];
 
   cmakeFlags = [
@@ -159,7 +193,6 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
     gtest
     libxml2.dev
     ncurses
-    pybind11
     zlib
   ];
 
@@ -182,11 +215,23 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
   # fails the fixup phase.
   postInstall = ''
     rm -rf "$out/${python.sitePackages}/triton/plugins"
+  ''
+  + lib.optionalString cudaSupport ''
+    backends="$out/${python.sitePackages}/triton/backends"
+    ln -s "${finalAttrs.env.TRITON_AMD_CODEGEN_PATH}" "$backends/amd/lib/libtriton_amd_codegen.so"
+    mkdir -p "$backends/nvidia/bin"
+    ln -s "${finalAttrs.env.TRITON_PTXAS_PATH}" "$backends/nvidia/bin/ptxas"
+    ln -s "${finalAttrs.env.TRITON_PTXAS_PATH}" "$backends/nvidia/bin/ptxas-blackwell"
+    makeBinaryWrapper "${finalAttrs.env.TRITON_CUOBJDUMP_PATH}" "$backends/nvidia/bin/cuobjdump" \
+      --set-default NVDISASM_PATH "${builtins.dirOf finalAttrs.env.TRITON_NVDISASM_PATH}"
+    ln -s "${finalAttrs.env.TRITON_NVDISASM_PATH}" "$backends/nvidia/bin/nvdisasm"
   '';
 
   env = {
     TRITON_BUILD_PROTON = "OFF";
     TRITON_OFFLINE_BUILD = true;
+    # Skip fetching the prebuilt AMDGPU codegen library
+    TRITON_AMD_CODEGEN_PATH = "${finalAttrs.passthru.amd-codegen}/lib/libtriton_amd_codegen.so";
   }
   // lib.optionalAttrs cudaSupport {
     NIX_CFLAGS_COMPILE = toString [
@@ -195,7 +240,6 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
       "-Wno-stringop-overread"
     ];
 
-    # TODO: Unused because of how TRITON_OFFLINE_BUILD currently works (subject to change)
     TRITON_PTXAS_PATH = lib.getExe' cudaPackages.cuda_nvcc "ptxas"; # Make sure cudaPackages is the right version each update (See python/setup.py)
     TRITON_CUOBJDUMP_PATH = lib.getExe' cudaPackages.cuda_cuobjdump "cuobjdump";
     TRITON_NVDISASM_PATH = lib.getExe' cudaPackages.cuda_nvdisasm "nvdisasm";
@@ -229,6 +273,12 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
 
   passthru = {
     inherit cudaPackages;
+
+    amd-codegen = callPackage ./amd-codegen.nix {
+      tritonSrc = finalAttrs.src;
+      tritonVersion = finalAttrs.version;
+    };
+
     gpuCheck = effectiveStdenv.mkDerivation {
       pname = "triton-pytest";
       inherit (triton) version src;
@@ -237,6 +287,7 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
 
       nativeBuildInputs = [
         (python.withPackages (ps: [
+          ps.cloudpickle
           ps.expecttest
           ps.scipy
           ps.torchWithCuda
@@ -265,12 +316,6 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
         # Expected line "pid (0, 0, 0) idx ( 0,   0) x: 1" 1 time(s), but saw 0 time(s)
         # ...
         "test_print"
-
-        # This test ensures that the ptxas binary is available under .../site-packages/triton/backends/nvidia/bin/ptxas
-        # Usually, this is where the install script downloads and copies ptxas to.
-        # However, this is not the case here, as triton is built with TRITON_OFFLINE_BUILD=1
-        # and TRITON_PTXAS_PATH=<path_to_nix_store_ptxas>
-        "test_nvidia_tool"
 
         # Assertion `ctaLayout.getNumOutDims() == rank' failed in
         # TritonGPUAccelerateMatmul on Blackwell (compute capability 12.0).
@@ -303,15 +348,8 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
         # torch.AcceleratorError: CUDA error: device-side assert triggered
         "python/test/unit/test_debug.py"
 
-        # ptxas fatal   : Unexpected non-ASCII character encountered on line 1
-        # ptxas fatal   : Ptx assembly aborted due to errors
-        "python/test/unit/language/test_line_info.py"
-
         # Triton Error [CUDA]: \n
         "python/test/unit/tools/test_aot.py"
-
-        # ptxas fatal   : Unknown option 'sass'
-        "python/test/unit/tools/test_disasm.py"
 
         # assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ptx
         # AssertionError: assert 'mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32' in ...
@@ -321,10 +359,25 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
         "python/test/unit/language/test_core.py::test_scaled_dot[64-128-128-True-False-True-e4m3-fp16-4-16-1]"
       ];
 
+      # https://github.com/triton-lang/triton/pull/11666
+      postPatch = ''
+        substituteInPlace python/test/unit/runtime/test_no_torch_dispatch.py \
+          --replace-fail \
+            'if not is_cuda() and torch.cuda.get_device_capability()[0] >= 9:' \
+            'if not is_cuda() or torch.cuda.get_device_capability()[0] < 9:'
+      '';
+
+      # import path conflict
+      preCheck = ''
+        rm -r python/triton
+      '';
+
       enabledTestPaths = [
         "python/test/unit"
       ];
 
+      # Avoid running pytest again from the hook's preDistPhases.
+      dontUsePytestCheck = true;
       checkPhase = "pytestCheckPhase";
 
       installPhase = "touch $out";

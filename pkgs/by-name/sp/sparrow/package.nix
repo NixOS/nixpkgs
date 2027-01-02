@@ -24,7 +24,7 @@
 }:
 
 let
-  version = "2.5.5";
+  version = "2.5.7";
 
   openjdk = zulu25.override { enableJavaFX = true; };
 
@@ -53,8 +53,8 @@ let
     url = "https://github.com/sparrowwallet/sparrow/releases/download/${version}/sparrowwallet-${version}-${sparrowArch}.tar.gz";
     hash =
       {
-        x86_64-linux = "sha256-fopZv35yk72SRRjdqOp3R2lmNCl95Uh4wcX1zbUoVZ0=";
-        aarch64-linux = "sha256-E9DOz3juTDxDkO5dwfNUq4pI9a1B28BsQZfGpyTqCb4=";
+        x86_64-linux = "sha256-iipIIBAOFVP20d9F2sGjt/81OQORgFfQeWN076Yhc4s=";
+        aarch64-linux = "sha256-0f0/tOhneHPLFCEd9phWxo8sbb+iiMfrHebWBJXvvug=";
       }
       ."${stdenvNoCC.hostPlatform.system}";
 
@@ -85,12 +85,12 @@ let
 
   manifest = fetchurl {
     url = "https://github.com/sparrowwallet/sparrow/releases/download/${version}/sparrow-${version}-manifest.txt";
-    hash = "sha256-/beBl+4nD9CZLQn0OsiZxWKaJTmyHaQi/devyImEJI8=";
+    hash = "sha256-h00flawPpX3fizaZejUGKAo/O6OsMWP+k7P/uwgsQBA=";
   };
 
   manifestSignature = fetchurl {
     url = "https://github.com/sparrowwallet/sparrow/releases/download/${version}/sparrow-${version}-manifest.txt.asc";
-    hash = "sha256-kk4rC68Ij/mUeSgX1bw7x4unUeriFsmcruBky1pbYro=";
+    hash = "sha256-s/c9xkOKN7FadK9Bf1r0CkTA5gtFoB5dUkDHeQ42MvQ=";
   };
 
   publicKey = ./publickey.asc;

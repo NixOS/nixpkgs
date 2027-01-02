@@ -20,13 +20,11 @@ buildPythonPackage (finalAttrs: {
   version = "6.168.1";
   pyproject = true;
 
-  __structuredAttrs = true;
-
   src = fetchFromGitHub {
     owner = "HypothesisWorks";
     repo = "hypothesis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cTwSfuEDzUJIZgBCrnq3kHpi1IFBJpHl9uoMq+5pUxI=";
+    hash = "sha256-5WtGDBRpOZsi4PUW1ZGGruDklKYYET12ka5L8TbcjzQ=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/hypothesis";

@@ -19,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openthread-border-router";
-  version = "2026.10.0";
+  version = "2026.11.0";
 
   src = fetchFromGitHub {
     owner = "openthread";
     repo = "ot-br-posix";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-saTJ6lt9kNOdyNVvZ1RRg16KsgooSrT5+Y6zrj9Ifb4=";
+    hash = "sha256-Bjzfi2w3atDCWMJwZ71nDx2SCDrkNZsujOmtsLMjaEA=";
     fetchSubmodules = true;
   };
 
@@ -96,6 +96,12 @@ stdenv.mkDerivation (finalAttrs: {
     # of otbr-agent. Matches OpenThread's own POSIX build (script/cmake-build) and the Home
     # Assistant OTBR add-on.
     (lib.cmakeFeature "OT_RCP_RESTORATION_MAX_COUNT" "2")
+
+    # OpenThread logs go to syslog, which timestamps them and carries the level as the priority.
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" (toString [
+      "-DOPENTHREAD_CONFIG_LOG_PREPEND_UPTIME=0"
+      "-DOPENTHREAD_CONFIG_LOG_PREPEND_LEVEL=0"
+    ]))
 
     # Required by protobuf
     (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17")

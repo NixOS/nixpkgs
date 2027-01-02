@@ -52,7 +52,16 @@ let
     inherit buildQueries;
   };
 
-  inherit (generated) parsers queries;
+  inherit (generated) queries;
+
+  parsers =
+    generated.parsers
+    // lib.genAttrs [ "commonlisp" "hjson" "objc" ] (
+      lang:
+      generated.parsers.${lang}.overrideAttrs {
+        preBuild = "tree-sitter generate src/grammar.json";
+      }
+    );
 
   queriesWithDeps = lib.mapAttrs (
     lang: query:

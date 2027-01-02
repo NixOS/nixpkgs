@@ -18,14 +18,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "xfmpc";
-  version = "0.4.0";
+  version = "0.4.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "apps";
     repo = "xfmpc";
     tag = "xfmpc-${finalAttrs.version}";
-    hash = "sha256-fYK8JbWFnkzFpgfmSHa6usnlke4G7pxmdSm7kEQsL5M=";
+    hash = "sha256-Tu3t4wswRiQL7GWgpvdjexFCdaM+SowActBBV2bsn4Y=";
   };
 
   strictDeps = true;

@@ -14,6 +14,9 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "13l39f6k6gff30hsgh0wa2z422g9pyl91rh8a8zz6f34k2sxaxii";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = [ libusb-compat-0_1 ];
 
   propagatedBuildInputs = [ libusb-compat-0_1 ];
@@ -37,6 +40,11 @@ stdenv.mkDerivation (finalAttrs: {
         patchelf --shrink-rpath --allowed-rpath-prefixes "$NIX_STORE" "$f"
       fi
     done
+  '';
+
+  # libftdi-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/libftdi-config
   '';
 
   meta = {

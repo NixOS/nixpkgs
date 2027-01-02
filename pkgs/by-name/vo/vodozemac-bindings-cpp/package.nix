@@ -9,17 +9,17 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vodozemac-bindings-cpp";
-  version = "0.2.1";
+  version = "1.0.0";
 
   src = fetchgit {
     url = "https://iron.lily-is.land/diffusion/VB/vodozemac-bindings.git";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j6s+O3s6xSIZ+6aWI3itVwL4OU4qhoXos1R2NMBrJdo=";
+    hash = "sha256-UZgao4FZ8CAKYwtS5bMRakj4HQTrTXLmpLDhqfM695I=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-RyZGR6VxWH98ujydPFbuzKZil+1pxk4qD6EuaCnN1Y8=";
+    hash = "sha256-ljT/3OGmppX15OPpDhMlNNLJ9HkKyzY9Zmmd7qDC04E=";
   };
 
   makeFlags = [

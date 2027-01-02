@@ -11,6 +11,7 @@
   sphinx,
   sphinxygen,
   writeScript,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
     sphinxygen
   ];
 
+  strictDeps = true;
+
   postPatch = ''
     patchShebangs .
   '';
@@ -51,13 +54,16 @@ stdenv.mkDerivation (finalAttrs: {
 
       set -eu -o pipefail
 
-      # Expect the text in format of 'download.drobilla.net/serd-0.30.16.tar.xz">'
-      new_version="$(curl -s https://drobilla.net/category/serd/ |
-          pcre2grep -o1 'download.drobilla.net/serd-([0-9.]+).tar.xz' |
-          head -n1)"
+      # Expect links in format of 'serd-0.30.16.tar.xz"' in the download directory
+      new_version="$(curl -s https://download.drobilla.net/ |
+          pcre2grep -o1 'serd-([0-9.]+)\.tar\.xz' |
+          sort -V | tail -n1)"
       update-source-version ${finalAttrs.pname} "$new_version"
     '';
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Lightweight C library for RDF syntax which supports reading and writing Turtle and NTriples";
@@ -66,5 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ samueltardieu ];
     mainProgram = "serdi";
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "serd-0" ];
   };
 })

@@ -5,6 +5,7 @@
   pkg-config,
   cmake,
   flex,
+  mold,
   cadical,
   cadical' ? cadical.override { version = "2.1.3"; },
   symfpu,
@@ -20,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cvc5";
-  version = "1.4.0";
+  version = "1.4.2";
 
   src = fetchFromGitHub {
     owner = "cvc5";
     repo = "cvc5";
     tag = "cvc5-${finalAttrs.version}";
-    hash = "sha256-QBDOGWGPoVEaf0j4Ug4jdqntUKpHCObLxKGX7KZR9VI=";
+    hash = "sha256-GhqYYTbn0mh/EjoXy9ovKWRtFXYoeuHGp0KuYvfwH7w=";
   };
 
   __structuredAttrs = true;
@@ -36,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     cmake
     flex
+    mold
     (python3.withPackages (
       ps: with ps; [
         pyparsing

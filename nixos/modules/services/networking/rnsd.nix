@@ -64,7 +64,7 @@ in
         type = lib.types.bool;
         default = false;
         description = ''
-          Whether to open the UDP ports (27916, 42671) used for multicast peer discovery when the AutoInterface is enabled.
+          Whether to open the UDP ports (29716, 42671) used for multicast peer discovery when the AutoInterface is enabled.
         '';
       };
 
@@ -155,11 +155,11 @@ in
 
     networking.firewall = lib.mkIf cfg.openMulticastPorts {
       extraCommands = lib.optionalString (!config.networking.nftables.enable) ''
-        ip46tables -A nixos-fw -p udp -m pkttype --pkt-type multicast -m multiport --dports 27916,42671 -j nixos-fw-accept
+        ip46tables -A nixos-fw -p udp -m pkttype --pkt-type multicast -m multiport --dports 29716,42671 -j nixos-fw-accept
       '';
 
       extraInputRules = lib.optionalString config.networking.nftables.enable ''
-        meta l4proto udp pkttype multicast udp dport { 27916, 42671 } accept
+        meta l4proto udp pkttype multicast udp dport { 29716, 42671 } accept
       '';
     };
   };

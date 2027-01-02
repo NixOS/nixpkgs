@@ -10,8 +10,8 @@
   perlPackages,
   asciidoc,
   xmlto,
-  sourceHighlight,
-  docbook_xsl,
+  source-highlight,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
 }:
 
@@ -31,8 +31,8 @@ stdenv.mkDerivation {
     asciidoc
     perlPackages.PodPerldoc
     xmlto
-    sourceHighlight
-    docbook_xsl
+    source-highlight
+    docbook-xsl-nons
     docbook_xml_dtd_45
   ];
 

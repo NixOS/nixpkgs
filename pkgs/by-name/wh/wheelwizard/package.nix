@@ -5,22 +5,18 @@
   dotnetCorePackages,
   fetchFromGitHub,
   makeWrapper,
-  # Runtime dependencies
-  libglvnd,
-  libxkbcommon,
-  wayland,
   # passthru
   nix-update-script,
 }:
 buildDotnetModule (finalAttrs: {
   pname = "wheelwizard";
-  version = "2.6.2";
+  version = "2.6.16";
 
   src = fetchFromGitHub {
     owner = "TeamWheelWizard";
     repo = "WheelWizard";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zFIboYTsK/dLf7zOL8mqOMWgQiuf5dwTZVtX/TYfcnM=";
+    hash = "sha256-cih999OHR02jw12z1NmKxP9tvWpFT1H8fjuu6vowkdw=";
   };
   postPatch = ''
     rm .config/dotnet-tools.json
@@ -35,12 +31,6 @@ buildDotnetModule (finalAttrs: {
   nativeBuildInputs = [
     makeWrapper
     desktop-file-utils
-  ];
-
-  runtimeDeps = [
-    libglvnd
-    libxkbcommon
-    wayland
   ];
 
   installPhase = ''

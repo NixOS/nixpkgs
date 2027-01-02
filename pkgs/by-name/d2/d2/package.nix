@@ -3,6 +3,8 @@
   buildGo127Module,
   fetchFromGitHub,
   installShellFiles,
+  installAgentSkills,
+  coreutils,
   git,
   testers,
   d2,
@@ -10,20 +12,28 @@
 
 buildGo127Module (finalAttrs: {
   pname = "d2";
-  version = "0.9.0";
+  version = "0.12.1";
 
   src = fetchFromGitHub {
     owner = "d2lang";
     repo = "d2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HhCktLU43Y/uje038axwO7tNqO353mV/JID223sBtd8=";
+    hash = "sha256-U8d+wzybt0vFP8N8EEYM6pS4WbNQmlmWFsbuG7QfuRo=";
   };
+
+  postPatch = ''
+    substituteInPlace internal/d2cli/video_encoder_test.go \
+      --replace-fail 'exec /bin/sleep ' 'exec ${lib.getExe' coreutils "sleep"} '
+  '';
 
   # d2renderers/d2raster's TestRasterPackageHasNoIOCapabilities shells out to
   # `go list -mod=readonly -deps`, which bypasses the vendor directory and needs
   # a populated module cache.
   proxyVendor = true;
-  vendorHash = "sha256-6rrFjboeJ2Qln5TxbsJKmyTclIh1gz1X91g5IFjbMKo=";
+  vendorHash = "sha256-66BW57Snk8o73seU/UVITuWQBgNW+YLDe9zhwWfP08Y=";
+
+  # Allow localhost binding in tests on Darwin sandbox (TestMCPImageAccess uses httptest).
+  __darwinAllowLocalNetworking = true;
 
   excludedPackages = [
     "./ci"
@@ -37,7 +47,10 @@ buildGo127Module (finalAttrs: {
     "-X github.com/d2lang/d2/lib/version.Version=v${finalAttrs.version}"
   ];
 
-  nativeBuildInputs = [ installShellFiles ];
+  nativeBuildInputs = [
+    installShellFiles
+    installAgentSkills
+  ];
 
   nativeCheckInputs = [ git ];
 
@@ -63,6 +76,7 @@ buildGo127Module (finalAttrs: {
     license = lib.licenses.mpl20;
     maintainers = with lib.maintainers; [
       kashw2
+      terlar
     ];
   };
 })

@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "agru";
-  version = "0.1.19";
+  version = "0.4.1";
 
   src = fetchFromGitHub {
     owner = "etkecc";
     repo = "agru";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-K48f4wDGH7SYy69CYsTjM0WnwUxzWctV1NFR8IB/bYY=";
+    hash = "sha256-WIEw4d1WnH8XNfNhSktEJsZ8DcQoK9yhzTwEoXK6qPI=";
   };
 
   vendorHash = null;

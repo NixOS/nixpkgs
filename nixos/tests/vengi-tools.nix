@@ -2,7 +2,10 @@
 {
   name = "vengi-tools";
   meta = with pkgs.lib.maintainers; {
-    maintainers = [ fgaz ];
+    maintainers = [
+      fgaz
+      iedame
+    ];
   };
 
   nodes.machine =
@@ -13,6 +16,8 @@
       ];
 
       services.xserver.enable = true;
+      # voxedit runs out of memory with the default 1 GiB
+      virtualisation.memorySize = 2048;
       environment.systemPackages = [ pkgs.vengi-tools ];
     };
 

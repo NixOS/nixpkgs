@@ -14,11 +14,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "monit";
-  version = "5.35.2";
+  version = "6.1.0";
 
   src = fetchurl {
     url = "https://mmonit.com/monit/dist/monit-${finalAttrs.version}.tar.gz";
-    hash = "sha256-Tf71QynmPZdyqeHDasmbxBFzt5lj3A2CNfLDL0ueB48=";
+    hash = "sha256-woQG3JIuZFYAlew+yZ/rjt3T+W57bu0iMJpYZdHqsiY=";
   };
 
   nativeBuildInputs = [

@@ -32,11 +32,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "publii";
-  version = "0.48.1";
+  version = "0.48.2";
 
   src = fetchurl {
     url = "https://getpublii.com/download/Publii-${finalAttrs.version}.deb";
-    hash = "sha256-PUE0ZgazNwanmLmr3qd6t2eRJFQF9SwSMGQbuahu6oI=";
+    hash = "sha256-WRC6arcO8cipJzRMWiHjdXDERS/HggWcjhDNsP8PJT8=";
   };
 
   dontConfigure = true;
@@ -134,5 +134,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ amz-x ];
     platforms = [ "x86_64-linux" ];
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
   };
 })

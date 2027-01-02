@@ -7,7 +7,7 @@
   pkg-config,
   gettext,
   libxslt,
-  docbook_xsl_ns,
+  docbook-xsl-ns,
   libcap,
   libidn2,
   iproute2,
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     gettext
     libxslt.bin
-    docbook_xsl_ns
+    docbook-xsl-ns
   ];
   buildInputs = [ libcap ] ++ lib.optional (!stdenv.hostPlatform.isMusl) libidn2;
   nativeCheckInputs = [ iproute2 ];

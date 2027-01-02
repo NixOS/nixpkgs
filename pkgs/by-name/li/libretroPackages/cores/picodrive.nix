@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "picodrive";
-  version = "0-unstable-2026-09-26";
+  version = "0-unstable-2026-12-16";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "picodrive";
-    rev = "1890c2932234c9d30f4cd3851d02228baae8f09e";
-    hash = "sha256-WJfg7a+FeOsqk0Hynf3qBbR0JSzYKj1J+ee8fFzY/zE=";
+    rev = "dbdec263599e9aed2a845899ee7e2c32ee74ef0c";
+    hash = "sha256-YbNkayHcVShroSgTb/iU0iwNf2TYCIjZ1giWmUIhlSY=";
     fetchSubmodules = true;
   };
 

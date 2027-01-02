@@ -35,13 +35,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "morph-browser";
-  version = "1.99.6";
+  version = "1.99.7";
 
   src = fetchFromGitLab {
     owner = "ubports";
     repo = "development/core/morph-browser";
     tag = finalAttrs.version;
-    hash = "sha256-VvkIVODMV9iQiYlMxgUS/Q3xhQ5TMwU5GkuiI09xG+Y=";
+    hash = "sha256-YgUuxeqi7UQ9Ho9KPCQiUhKIhKu0iqUVVPob8NJSySo=";
   };
 
   outputs = [

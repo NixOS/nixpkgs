@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "packer";
-  version = "1.16.1";
+  version = "1.16.3";
 
   src = fetchFromGitHub {
     owner = "hashicorp";
     repo = "packer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2XtuVP4CDJjpylLsSClukDdSaosn45hw46SceqoNESg=";
+    hash = "sha256-Bv3qQxTIdyqSai/xUEXVKLJWVdqbLAtLkGl+ovy09js=";
   };
 
-  vendorHash = "sha256-S42vmdO5rHz+DNxp6cXE/vJ4FMNx5lnCV2tnn4agkrk=";
+  vendorHash = "sha256-DAhfRUHED5pb+g/MCv/J37xWhnmiQVR1PwoxH/EE1k0=";
 
   subPackages = [ "." ];
 

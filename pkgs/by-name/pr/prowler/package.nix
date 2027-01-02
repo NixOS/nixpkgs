@@ -8,21 +8,23 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "prowler";
-  version = "5.47.0";
+  version = "5.55.0";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "prowler-cloud";
     repo = "prowler";
     tag = finalAttrs.version;
-    hash = "sha256-vY/ZwWP1UVF2MdnfwQdu6SVhHh9ehOdYvak0FYv8jrI=";
+    hash = "sha256-+SAmLHKMvid0tkR7ktYusTrsx48pjOsYTGbOHwxXv3M=";
   };
 
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail "hatchling==1.32.0" "hatchling"
+    substituteInPlace prowler/providers/azure/azure_provider.py \
+      --replace-fail \
+        "from azure.mgmt.resource import ResourceManagementClient" \
+        "from azure.mgmt.resource.resources import ResourceManagementClient"
   '';
 
   pythonRelaxDeps = true;
@@ -116,6 +118,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     pygithub
     python-dateutil
     pytz
+    regex
     scaleway
     schema
     shodan

@@ -5,6 +5,10 @@
   pkg-config,
   protobuf,
   rust-jemalloc-sys,
+  zstd,
+  aws-lc,
+  xz,
+  sqlite,
   withOtel ? false,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -12,7 +16,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   inherit (hydra) version src;
   __structuredAttrs = true;
 
-  cargoHash = "sha256-kKQTbnivtC/YzvIHj408b2lZlj4eEUKdMBcdocnXsS0=";
+  inherit (hydra) cargoDeps;
 
   cargoBuildFlags = [
     "--package"
@@ -20,6 +24,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildFeatures = lib.optional withOtel "otel";
+
+  # The sqlx-macros proc macro links against sqlite on the build platform.
+  depsBuildBuild = [
+    pkg-config
+    sqlite
+  ];
+
+  # The pkg-config crate uses HOST_PKG_CONFIG for build scripts of crates
+  # compiled for the build platform (proc macros and their dependencies),
+  # instead of PKG_CONFIG, which points to the host pkg-config.
+  env.HOST_PKG_CONFIG = "pkg-config";
 
   nativeBuildInputs = [
     pkg-config
@@ -29,6 +44,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     protobuf
     rust-jemalloc-sys
+    zstd
+    aws-lc
+    xz
+    sqlite
   ];
 
   # The unit tests spin up a PostgreSQL instance, which is not available in the

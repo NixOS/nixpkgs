@@ -4,10 +4,12 @@
   archinfo,
   buildPythonPackage,
   cachetools,
+  callPackage,
   capstone,
   cargo,
   cffi,
   cle,
+  cmake,
   cxxheaderparser,
   fastmcp,
   fetchFromGitHub,
@@ -18,7 +20,9 @@
   mcp,
   msgspec,
   mulpyplexer,
+  nanobind_3,
   networkx,
+  ninja,
   opentelemetry-api,
   platformdirs,
   protobuf,
@@ -29,11 +33,11 @@
   pypcode,
   pyvex,
   python,
-  pythonOlder,
   rich,
   runCommandCC,
   rustc,
   rustPlatform,
+  scikit-build-core,
   setuptools,
   setuptools-rust,
   sortedcontainers,
@@ -47,27 +51,25 @@
 buildPythonPackage (finalAttrs: {
   pname = "angr";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
-  # nixpkgs-update: no auto update
-  version = "10.0.4";
+  version = "10.0.10";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "angr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7XPOH5kGpSychDk17jBz7jK7nv9zRsy+dPWaCYCNx50=";
+    hash = "sha256-7cAD0b06S/QtKEJDAdNaADjDhTRxdrRMDqq1dIbILLo=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src pname version;
-    hash = "sha256-kVDd3sXTyGZPPXg5rFZZqfC3UNqq6AxxHoZdhzMBKyo=";
+    hash = "sha256-yv4pGGIh8HimaD2hHU5/u6GNtJPIVd7X228EL5uvy9Y=";
   };
 
   pythonRelaxDeps = [
     "cxxheaderparser"
     "lmdb"
+    "pypcode"
     "z3-solver"
   ];
 
@@ -81,10 +83,14 @@ buildPythonPackage (finalAttrs: {
         'getattr(cxxheaderparser.types, "MemberPointer", cxxheaderparser.types.Pointer)'
   '';
 
+  dontUseCmakeConfigure = true;
+
   build-system = [
     grpcio-tools
+    nanobind_3
     protobuf
     pyvex
+    scikit-build-core
     setuptools
     setuptools-rust
     z3-solver
@@ -93,6 +99,8 @@ buildPythonPackage (finalAttrs: {
   nativeBuildInputs = [
     rustPlatform.cargoSetupHook
     cargo
+    cmake
+    ninja
     rustc
   ];
 
@@ -148,10 +156,14 @@ buildPythonPackage (finalAttrs: {
     "pyvex"
   ];
 
+  passthru.updateScript = {
+    command = [ (lib.getExe (callPackage ./update.nix { })) ];
+    supportedFeatures = [ "commit" ];
+  };
+
   passthru.tests.smoke =
     runCommandCC "angr-smoke-test"
       {
-        __structuredAttrs = true;
         nativeBuildInputs = [
           (python.withPackages (_: [
             finalAttrs.finalPackage
@@ -173,6 +185,7 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       connornelson
       fab
+      MishowHD
     ];
   };
 })

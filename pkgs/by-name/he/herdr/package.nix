@@ -6,10 +6,14 @@
   zig_0_16,
   installAgentSkills,
   installShellFiles,
+  libnotify,
+  makeBinaryWrapper,
+  python3Minimal,
   cctools,
   xcbuild,
   versionCheckHook,
   nix-update-script,
+  withPython ? true,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "herdr";
@@ -38,6 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installAgentSkills
     installShellFiles
   ]
+  ++ lib.optional withPython makeBinaryWrapper
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     cctools
     xcbuild
@@ -45,6 +50,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postPatch =
     lib.optionalString stdenv.hostPlatform.isLinux ''
+      # `ui.toast.delivery = "system"` silently no-ops when notify-send is not on PATH.
+      substituteInPlace src/platform/linux.rs \
+        --replace-fail 'let mut cmd = command("notify-send");' \
+          'let mut cmd = command("${lib.getExe' libnotify "notify-send"}");'
+
       substituteInPlace vendor/libghostty-vt/src/build/GhosttyLibVt.zig \
         --replace-fail 'lib.bundle_compiler_rt = true;' 'lib.bundle_compiler_rt = false;' \
         --replace-fail 'lib.bundle_ubsan_rt = true;' 'lib.bundle_ubsan_rt = false;'
@@ -89,6 +99,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
       install -d "$out/share/herdr"
       cp -r src/integration/assets "$out/share/herdr/integrations"
       find "$out/share/herdr/integrations" -name '*.test.ts' -delete
+    ''
+    # The agent integration hooks silently exit when python3 is not on PATH.
+    # They are written into $HOME by `herdr integration install`, so a store
+    # path substituted into them would dangle after an update and GC; wrap instead.
+    # https://github.com/herdrdev/herdr/issues/5348
+    + lib.optionalString withPython ''
+      wrapProgram "$out/bin/herdr" --suffix PATH : ${lib.makeBinPath [ python3Minimal ]}
     '';
 
   nativeInstallCheckInputs = [ versionCheckHook ];

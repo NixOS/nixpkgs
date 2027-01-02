@@ -5,6 +5,10 @@
   kernelModuleMakeFlags,
   lib,
 }:
+
+let
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "hpuefi-mod";
   version = "3.05";
@@ -20,8 +24,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = kernelModuleMakeFlags ++ [
     "KVERS=${kernel.modDirVersion}"
-    "KSRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "KSRC=${KDIR}/build"
+    "INSTALL_MOD_DIR=kernel/drivers/hpuefi"
     "DESTDIR=$(out)"
+    "INSTALL_MOD_PATH=$(out)"
   ];
 
   unpackPhase = ''
@@ -37,6 +43,18 @@ stdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     substituteInPlace hpuefi.h \
       --replace-fail '&((p)->flags)' '(unsigned long *)&((p)->flags)'
+  '';
+
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KDIR}/build"
+    "M=$(PWD)"
+  ];
+
+  postInstall = ''
+    install -Dm555 $(pwd)/mkdevhpuefi $out//lib/modules/${kernel.modDirVersion}/kernel/drivers/hpuefi
   '';
 
   meta = {

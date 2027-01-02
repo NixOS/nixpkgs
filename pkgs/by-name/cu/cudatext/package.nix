@@ -43,13 +43,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "cudatext";
-  version = "1.237.3.0";
+  version = "1.242.1.5";
 
   src = fetchFromGitHub {
     owner = "Alexey-T";
     repo = "CudaText";
     tag = finalAttrs.version;
-    hash = "sha256-17cWvMXpJC4fZ4KEBMBF0DzeLczeA8cxeMCnI6MgyN8=";
+    hash = "sha256-kkCC3iT7rxzomsNi50yX49LtcTJ1sFi9EbonfiQtVd0=";
   };
 
   patches = [

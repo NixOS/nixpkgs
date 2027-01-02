@@ -36,6 +36,7 @@
   portaudio,
   portmidi,
   protobuf,
+  python3,
   rubberband,
   serd,
   sord,
@@ -51,13 +52,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mixxx";
-  version = "2.5.6";
+  version = "2.6.1";
 
   src = fetchFromGitHub {
     owner = "mixxxdj";
     repo = "mixxx";
     rev = finalAttrs.version;
-    hash = "sha256-G4jRr6MyXov6j6rtF9Lulk1HmyMXdmPq9JsoY6dyVXU=";
+    hash = "sha256-nlXIxia5FEpL7dgrv+uovbqxe04Z0kyxtLhXv4rI1S4=";
   };
 
   # Should be removed when bumping to 2.6.x
@@ -105,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
     portaudio
     portmidi
     protobuf
+    python3
     kdePackages.qt5compat
     kdePackages.qtbase
     kdePackages.qtdeclarative
@@ -122,7 +124,11 @@ stdenv.mkDerivation (finalAttrs: {
     wavpack
   ];
 
-  qtWrapperArgs = [ "--set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive" ];
+  qtWrapperArgs = [
+    "--set"
+    "LOCALE_ARCHIVE"
+    "${glibcLocales}/lib/locale/locale-archive"
+  ];
 
   # mixxx installs udev rules to DATADIR instead of SYSCONFDIR
   # let's disable this and install udev rules manually via postInstall

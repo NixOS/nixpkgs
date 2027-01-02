@@ -7,13 +7,13 @@
 
 buildGoModule {
   pname = "txtpbfmt";
-  version = "0-unstable-2026-10-13";
+  version = "0-unstable-2026-12-04";
 
   src = fetchFromGitHub {
     owner = "protocolbuffers";
     repo = "txtpbfmt";
-    rev = "7c8a61a7a736d9960cbc1142c7c0f6f4495dd323";
-    hash = "sha256-zisMN/RcMkv/GUkG4TLlC+5v9PLcnu/Wd6W3ZdlDXQw=";
+    rev = "c14cacc311d3414a9d8549b2cc894afbbe55a6e9";
+    hash = "sha256-Y5pFF9LwNxweAN0JVm/SJe2H6INgH4yM+1Z0Qtgpryc=";
   };
 
   vendorHash = "sha256-aeYa7a/oKH2dxXHRkkqyh7f04citRDGQxAaKQTJst4o=";

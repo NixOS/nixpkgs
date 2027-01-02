@@ -3,14 +3,17 @@
   stdenv,
   rustPlatform,
   fetchFromGitHub,
+  cacert,
   pkg-config,
   cmake,
-  perl,
   makeWrapper,
   icnsify,
   nix-update-script,
   rcodesign,
+  openssl,
+  sqlcipher,
   alsa-lib,
+  pipewire,
   libGL,
   libx11,
   libxkbcommon,
@@ -18,6 +21,7 @@
   libxcursor,
   libxi,
   libxrandr,
+  dbus,
   liberation_ttf,
   apple-sdk_15,
 }:
@@ -31,27 +35,28 @@ let
     libxcursor
     libxi
     libxrandr
+    dbus
   ];
 in
-rustPlatform.buildRustPackage rec {
+rustPlatform.buildRustPackage (finalAttrs: {
   pname = "zapfast";
-  version = "0.19.0";
+  version = "0.22.1";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "crmne";
     repo = "zapfast";
-    tag = "v${version}";
-    hash = "sha256-FDB9iAkDL2uaHKpSam1ehc8yGbrYbZy2A5NqE2oXs8Q=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-GA9QSy29+A/u3WLThqxdho9PXUhh98iuIBEv6TYP+KE=";
   };
 
-  cargoHash = "sha256-VOpJLNyR8yl2NbEg17rCw/Uzci9d65pdwChlyj7o0H0=";
+  cargoHash = "sha256-EzY1wE6pRH1Q18vw0F4s/UGsnZ7m6qHSEsWxtMhZZKg=";
 
   nativeBuildInputs = [
     pkg-config
     cmake
-    perl
+    rustPlatform.bindgenHook
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ makeWrapper ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -59,15 +64,21 @@ rustPlatform.buildRustPackage rec {
     icnsify
   ];
 
-  buildInputs =
-    lib.optionals stdenv.hostPlatform.isLinux [
-      alsa-lib
-      libGL
-      libx11
-    ]
-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+  buildInputs = [
+    openssl
+    sqlcipher
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    alsa-lib
+    pipewire
+    libGL
+    libx11
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
 
   env.ZAPFAST_TEST_RTL_FONT = "${liberation_ttf}/share/fonts/truetype/LiberationSans-Regular.ttf";
+
+  nativeCheckInputs = [ cacert ];
 
   cargoTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     "--lib"
@@ -92,6 +103,9 @@ rustPlatform.buildRustPackage rec {
 
       install -Dm644 packaging/icons/zapfast.svg \
         $out/share/icons/hicolor/scalable/apps/zapfast.svg
+
+      install -Dm644 packaging/flatpak/rocks.zapfast.ZapFast.metainfo.xml \
+        $out/share/metainfo/rocks.zapfast.ZapFast.metainfo.xml
     ''
     + lib.optionalString stdenv.hostPlatform.isDarwin ''
       app="$out/Applications/ZapFast.app/Contents"
@@ -99,7 +113,7 @@ rustPlatform.buildRustPackage rec {
       cp "$out/bin/zapfast" "$app/MacOS/zapfast"
       icnsify packaging/macos/icon-1024.png -o "$app/Resources/zapfast.icns"
       substitute packaging/macos/Info.plist "$app/Info.plist" \
-        --replace-fail __VERSION__ "${version}"
+        --replace-fail __VERSION__ "${finalAttrs.version}"
     '';
 
   passthru.updateScript = nix-update-script { };
@@ -109,10 +123,10 @@ rustPlatform.buildRustPackage rec {
   meta = {
     description = "Fast native WhatsApp client";
     homepage = "https://zapfast.rocks";
-    changelog = "https://github.com/crmne/zapfast/releases/tag/v${version}";
+    changelog = "https://github.com/crmne/zapfast/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ iedame ];
     mainProgram = "zapfast";
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
   };
-}
+})

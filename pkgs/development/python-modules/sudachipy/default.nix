@@ -2,12 +2,9 @@
   lib,
   stdenv,
   buildPythonPackage,
-  cargo,
   libiconv,
   rustPlatform,
-  rustc,
   sudachi-rs,
-  setuptools-rust,
   pytestCheckHook,
   sudachidict-core,
   tokenizers,
@@ -15,27 +12,21 @@
 }:
 
 buildPythonPackage rec {
-  format = "setuptools";
   pname = "sudachipy";
   inherit (sudachi-rs) src version;
+  pyproject = true;
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit pname version src;
-    hash = "sha256-qWuFY97qPoKVxWp29ywaMEr2fTc0Y4wDR9LK+40r6QI";
+    hash = "sha256-qWRIYl/wv4aHfSlSSfef/6FA5lZbQY/whA4q+MQjx1c=";
   };
 
   nativeBuildInputs = [
-    cargo
     rustPlatform.cargoSetupHook
-    rustc
-    setuptools-rust
+    rustPlatform.maturinBuildHook
   ];
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
-
-  preBuild = ''
-    cd python
-  '';
 
   # avoid infinite recursion due to sudachidict
   doCheck = false;

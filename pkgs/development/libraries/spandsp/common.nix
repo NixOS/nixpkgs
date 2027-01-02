@@ -13,7 +13,7 @@
   libtool,
   libxml2,
   netpbm,
-  sox,
+  sox_ng,
   util-linux,
   which,
 }:
@@ -40,9 +40,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     # https://github.com/freeswitch/spandsp/pull/111
     ./Fix-tests-pcap_parse-build-on-musl.patch
-
-    # https://github.com/freeswitch/spandsp/pull/116
-    ./fix-bit-operations-ub.patch
   ]
   ++ patches;
 
@@ -87,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeCheckInputs = [
     libtiff
     netpbm
-    sox
+    sox_ng
   ];
 
   checkInputs = [

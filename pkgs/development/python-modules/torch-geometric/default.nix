@@ -5,7 +5,7 @@
   fetchFromGitHub,
 
   # build-system
-  flit-core,
+  flit-core_3,
 
   # dependencies
   aiohttp,
@@ -81,7 +81,6 @@ buildPythonPackage (finalAttrs: {
   pname = "torch-geometric";
   version = "2.8.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pyg-team";
@@ -98,7 +97,7 @@ buildPythonPackage (finalAttrs: {
   '';
 
   build-system = [
-    flit-core
+    flit-core_3
   ];
 
   dependencies = [

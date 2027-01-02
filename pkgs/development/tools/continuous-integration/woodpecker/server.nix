@@ -17,6 +17,8 @@ buildGo127Module (finalAttrs: {
 
   subPackages = "cmd/server";
 
+  tags = [ "sqlite" ];
+
   env.CGO_ENABLED = 1;
 
   postPatch = ''

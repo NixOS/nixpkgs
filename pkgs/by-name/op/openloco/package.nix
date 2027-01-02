@@ -8,7 +8,7 @@
   libpng,
   libx11,
   libzip,
-  llvmPackages,
+  llvmPackages_22,
   makeBinaryWrapper,
   openal,
   pkg-config,
@@ -19,7 +19,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openloco";
-  version = "26.09";
+  version = "26.12";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -28,8 +28,13 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "OpenLoco";
     repo = "OpenLoco";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qAppsd/aznLs2HMfbGg+mKx6RwFeJCrYL7qxXc+UdWc=";
+    hash = "sha256-efC2r79NFAwSnw7IRB2KsPBY99Yc07vs5mP5LIddsfY=";
   };
+
+  patches = [
+    # make --version work without the game files: https://github.com/OpenLoco/OpenLoco/pull/4160
+    ./version-without-game.patch
+  ];
 
   postPatch = ''
     # the upstream build process determines the version tag, branch
@@ -91,10 +96,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   # upstream builds with -fexperimental-library on darwin for std::execution::par.
   # The SDK's libc++ headers select the libdispatch PSTL backend, whose out-of-line
-  # parts live in libc++experimental.a, which nixpkgs does not ship for darwin
+  # parts live in libc++experimental.a, which nixpkgs does not ship for darwin.
+  # Keep the LLVM version in sync with darwin.libcxx, which provides the headers.
   preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
     $CXX -std=c++20 -fexperimental-library -O2 -c \
-      ${llvmPackages.libcxx.src}/libcxx/src/pstl/libdispatch.cpp -o "$NIX_BUILD_TOP/libdispatch.o"
+      ${llvmPackages_22.libcxx.src}/libcxx/src/pstl/libdispatch.cpp -o "$NIX_BUILD_TOP/libdispatch.o"
     $AR rcs "$NIX_BUILD_TOP/libc++experimental.a" "$NIX_BUILD_TOP/libdispatch.o"
     export NIX_LDFLAGS+=" -L$NIX_BUILD_TOP"
   '';
@@ -115,13 +121,13 @@ stdenv.mkDerivation (finalAttrs: {
   versionCheckKeepEnvironment = lib.optionals stdenv.hostPlatform.isDarwin [ "CFFIXED_USER_HOME" ];
 
   passthru = {
-    commit = "ec72a7d";
-    objects-version = "0.1.12";
+    commit = "9850301";
+    objects-version = "0.1.13";
     sfl-version = "2.2.0";
 
     objects = fetchurl {
       url = "https://github.com/OpenLoco/OpenGraphics/releases/download/v${finalAttrs.passthru.objects-version}/objects.zip";
-      hash = "sha256-nmWWqqUrIpbPx3m746qwHQ+zfvYfyyPNDl/00rnoRso=";
+      hash = "sha256-WvPb9mDtDiC59CWkb7vWGKUqSP6W+jpN/qH98TiVCwo=";
     };
     sfl = fetchFromGitHub {
       owner = "slavenf";

@@ -16,13 +16,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "skyscraper";
-  version = "3.20.4";
+  version = "3.21.2";
 
   src = fetchFromGitHub {
     owner = "Gemba";
     repo = "skyscraper";
     tag = finalAttrs.version;
-    hash = "sha256-oTFsRgZ9+iRP9IA6YFD9ZJCh0+UhAaQLbSYkH7Z/GrU=";
+    hash = "sha256-2YMKsPLIus+pCUqDzU1TTSwbt5Ukx6tgmmq6BTt2UE0=";
   };
 
   strictDeps = true;

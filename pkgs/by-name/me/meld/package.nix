@@ -81,7 +81,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
     maintainers = with lib.maintainers; [
       jtojnar
-      mimame
     ];
     mainProgram = "meld";
   };

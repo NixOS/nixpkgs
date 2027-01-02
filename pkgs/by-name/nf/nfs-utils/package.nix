@@ -5,6 +5,7 @@
   lib,
   pkg-config,
   util-linux,
+  bashNonInteractive,
   libcap,
   libtirpc,
   libevent,
@@ -26,6 +27,7 @@
   libxml2,
   readline,
   udevCheckHook,
+  testers,
   enablePython ? true,
   enableLdap ? true,
   enableSystemd ? true,
@@ -45,11 +47,11 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nfs-utils";
-  version = "3.1.1";
+  version = "3.2.1";
 
   src = fetchurl {
     url = "mirror://kernel/linux/utils/nfs-utils/${finalAttrs.version}/nfs-utils-${finalAttrs.version}.tar.xz";
-    hash = "sha256-fbwF64sygosyKHK3WaYss5ectBGPNE3YYWgT0TkOhOA=";
+    hash = "sha256-pUFj2N1Yn8hwSMYCkBG9oQGlgMJ3cKN3VYviQiqXavs=";
   };
 
   # libnfsidmap is built together with nfs-utils from the same source,
@@ -69,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive
     libtirpc
     libcap
     libevent
@@ -87,12 +90,14 @@ stdenv.mkDerivation (finalAttrs: {
     cyrus_sasl
   ];
 
+  strictDeps = true;
+
   enableParallelBuilding = true;
 
   preConfigure = ''
     substituteInPlace configure \
-      --replace '$dir/include/gssapi' ${lib.getDev libkrb5}/include/gssapi \
-      --replace '$dir/bin/krb5-config' ${lib.getDev libkrb5}/bin/krb5-config
+      --replace-fail '$dir/include/gssapi' ${lib.getDev libkrb5}/include/gssapi \
+      --replace-fail '$dir/bin/krb5-config' ${lib.getDev libkrb5}/bin/krb5-config
   '';
 
   configureFlags = [
@@ -136,10 +141,10 @@ stdenv.mkDerivation (finalAttrs: {
     sed -i "s,^PATH=.*,PATH=$out/bin:${statdPath}," utils/statd/start-statd
 
     substituteInPlace systemd/nfs-utils.service \
-      --replace "/bin/true" "${coreutils}/bin/true"
+      --replace-fail "/bin/true" "${coreutils}/bin/true"
 
     substituteInPlace tools/nfsrahead/Makefile.in systemd/Makefile.in \
-      --replace "/usr/lib/udev/rules.d/" "$out/lib/udev/rules.d/"
+      --replace-fail "/usr/lib/udev/rules.d/" "$out/lib/udev/rules.d/"
 
     substituteInPlace utils/mount/Makefile.in \
       --replace-fail "chmod 4711" "chmod 0711"
@@ -194,9 +199,12 @@ stdenv.mkDerivation (finalAttrs: {
     nfs3-simple = nixosTests.nfs3.simple;
     nfs4-simple = nixosTests.nfs4.simple;
     nfs4-kerberos = nixosTests.nfs4.kerberos;
+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   passthru.updateScript = ./update.sh;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Linux user-space NFS utilities";
@@ -212,5 +220,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.linux;
     maintainers = [ lib.maintainers.dotlambda ];
+    pkgConfigModules = [ "libnfsidmap" ];
   };
 })

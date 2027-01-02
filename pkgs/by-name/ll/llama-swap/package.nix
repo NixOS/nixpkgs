@@ -21,7 +21,7 @@ let
 in
 buildGo127Module (finalAttrs: {
   pname = "llama-swap";
-  version = "262";
+  version = "288";
 
   outputs = [
     "out"
@@ -35,7 +35,7 @@ buildGo127Module (finalAttrs: {
     owner = "mostlygeek";
     repo = "llama-swap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-DAYaR+N7alGbdLsGlaiDlsHiqxOMg65069i/vHOkLKk=";
+    hash = "sha256-vhYlomsSGxq4FZZfLeVxRciAVrOfFIGItSwn6PmG5TA=";
     # populate values that require us to use git. By doing this in postFetch we
     # can delete .git afterwards and maintain better reproducibility of the src.
     leaveDotGit = true;
@@ -48,7 +48,7 @@ buildGo127Module (finalAttrs: {
     '';
   };
 
-  vendorHash = "sha256-yelob7FlaGymASUP0DAUkALQm5vnXZnN5ThbnSkH2Ak=";
+  vendorHash = "sha256-ESaG4DYGGlK+tPM9qHMcDSI0TLkg+DdMC6E8ik0jxIw=";
 
   # Upstream only embeds the UI when this build tag is set.
   tags = lib.optionals withUI [ "embed_ui" ];
@@ -77,8 +77,8 @@ buildGo127Module (finalAttrs: {
 
   preBuild = ''
     # ldflags based on metadata from git and source
-    ldflags+=" -X main.commit=$(cat COMMIT)"
-    ldflags+=" -X main.date=$(cat SOURCE_DATE_EPOCH)"
+    ldflags+=("-X main.commit=$(cat COMMIT)")
+    ldflags+=("-X main.date=$(cat SOURCE_DATE_EPOCH)")
 
     ${lib.optionalString withUI ''
       # copy for go:embed in internal/server/ui_embed.go
@@ -93,6 +93,16 @@ buildGo127Module (finalAttrs: {
     "misc/benchmark-chatcompletion"
     # testing tool for the performance monitoring code
     "cmd/monitor-test"
+    # debugging/testing tool that runs the performance monitors standalone
+    "cmd/perftool"
+    # development tool that archives source for docbot's code__* tools
+    # (run via `go tool gensource`); not a user-facing binary
+    "docbot/gensource"
+    # development tool run via `go generate ./docs`; not a user-facing binary
+    "docs/gen"
+    # development tool run via `go run ./cmd/svg-generator` to regenerate the
+    # animated README tour; not a user-facing binary
+    "cmd/svg-generator"
   ]
   ++ lib.optionals finalAttrs.doCheck [
     # some tests expect to execute `simple-something`; if it can't be executed

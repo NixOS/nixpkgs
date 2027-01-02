@@ -69,16 +69,21 @@ let
       "13.2" = import ./13_2.nix args;
       "13.3" = import ./13_3.nix args;
       "13.4" = import ./13_4.nix args;
+      "13.5" = import ./13_5.nix args;
     }
     .${cudaVersion} or (throw "Unsupported cuda-bindings version: ${cudaVersion}");
 
   inherit (cudaPackages) cudaOlder cudaAtLeast;
+
+  # Since 12.9.11 (CUDA 12) and 13.4 (CUDA 13), bindings are pre-generated (headers are no longer
+  # parsed at build time), libcuda is loaded from driver_linux.pyx and the project is licensed under
+  # Apache-2.0
+  hasPregeneratedBindings = cudaVersion == "12.9" || cudaAtLeast "13.4";
 in
 buildPythonPackage (finalAttrs: {
   pname = "cuda-bindings";
   inherit (versionSpecificAttrs) version;
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
@@ -104,11 +109,11 @@ buildPythonPackage (finalAttrs: {
     versionSpecificAttrs.nvidiaLibsPatch
   ];
 
-  sourceRoot = "${finalAttrs.src.name}/cuda_bindings";
+  sourceRoot = "${finalAttrs.src.name}/${versionSpecificAttrs.sourceDir or "cuda_bindings"}";
 
   postPatch =
-    # Since 13.4, libcuda is loaded from driver_linux.pyx, handled by nvidiaLibsPatch
-    lib.optionalString (cudaOlder "13.4") ''
+    # With pre-generated bindings, libcuda is loaded from driver_linux.pyx, handled by nvidiaLibsPatch
+    lib.optionalString (!hasPregeneratedBindings) ''
       substituteInPlace cuda/bindings/_internal/nvjitlink_linux.pyx \
         --replace-fail \
           "handle = dlopen('libcuda.so.1'" \
@@ -134,8 +139,7 @@ buildPythonPackage (finalAttrs: {
   ++ lib.optionals (cudaAtLeast "13.3") [
     cuda-pathfinder
   ]
-  # Since 13.4, bindings are pre-generated and headers are no longer parsed at build time
-  ++ lib.optionals (cudaOlder "13.4") [
+  ++ lib.optionals (!hasPregeneratedBindings) [
     pyclibrary
   ];
 
@@ -212,12 +216,14 @@ buildPythonPackage (finalAttrs: {
     "tests/"
   ];
 
-  disabledTestPaths = lib.optionals (cudaOlder "13.0") [
-    # The current driver shipped in NixOS (590.48.01) advertises CUDA 13.1, causing the following
-    # error:
-    # cuda.bindings._internal.utils.NotSupportedError: only CUDA 12 driver is supported
-    "tests/test_nvjitlink.py"
-  ];
+  disabledTestPaths =
+    lib.optionals (cudaOlder "13.0") [
+      # The current driver shipped in NixOS (590.48.01) advertises CUDA 13.1, causing the following
+      # error:
+      # cuda.bindings._internal.utils.NotSupportedError: only CUDA 12 driver is supported
+      "tests/test_nvjitlink.py"
+    ]
+    ++ (versionSpecificAttrs.disabledTestPaths or [ ]);
 
   disabledTests = versionSpecificAttrs.disabledTests or [ ];
 
@@ -237,8 +243,8 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/NVIDIA/cuda-python/tree/main/cuda_bindings";
     changelog = "https://nvidia.github.io/cuda-python/cuda-bindings/latest/release/${finalAttrs.version}-notes.html";
     license =
-      # Relicensed from the NVIDIA Software License to Apache-2.0 in 13.4
-      if cudaAtLeast "13.4" then lib.licenses.asl20 else lib.licenses.nvidiaCudaPython;
+      # Relicensed from the NVIDIA Software License to Apache-2.0 in 12.9.11 and 13.4
+      if hasPregeneratedBindings then lib.licenses.asl20 else lib.licenses.nvidiaCudaPython;
     maintainers = with lib.maintainers; [ GaetanLepage ];
   };
 })

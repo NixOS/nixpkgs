@@ -16,36 +16,36 @@
 }:
 
 let
-  version = "0.40.0";
+  version = "0.63.0";
   hashes = {
     "aarch64-darwin" = {
       platform = "darwin-arm64";
       hash = {
-        "8.1" = "sha256-pwqus2P17DirEGqwbe5CqlIZ+InPrIHbUUbcgLli8rc=";
-        "8.2" = "sha256-IeoOYVnp0sWD+Ww/d8DwDemqXv/6neEWE3g2txHEuEg=";
-        "8.3" = "OQAErtNtCIpNmz2YbfhLJ9ueH7mhZa6j1YtcuH00Ob8=";
-        "8.4" = "sha256-WP283JJfXQTnfbnyLfs0j8IIcdDGflCFtV0WxBV/JLU=";
-        "8.5" = "0zH1RD2Uq5uG4TnUsYzsYgUdUshsKNU0kzbdNG77sd8=";
+        "8.1" = "sha256-RVp30SWsws9QusIuFtaAe/JciPow6gdfdboAn96UPrc=";
+        "8.2" = "sha256-X6QEUdcZ/iouBl0qphTZSiL2no+E5LWctNLN6ad1xis=";
+        "8.3" = "jVkZjjF5HGuGHkyTAgZN1jZ4jiLE+zT/56MzJsAxjnk=";
+        "8.4" = "sha256-zqnQlz45soAaskLNG/Lf8SHN4Sx7xqQX4C/ubMhRUA0=";
+        "8.5" = "nPgQ+J9/udL78GRe1aUX5WP8otlfgsdH6THh8Fd0inQ=";
       };
     };
     "aarch64-linux" = {
       platform = "debian-aarch64+libssl3";
       hash = {
-        "8.1" = "sha256-r6rV05ZLsi2SvFqONtYk2IIrkdbTZqsClruTMpcOOas=";
-        "8.2" = "sha256-SsHqRS3Bq4N10c06zEoVZXTv5+bfkcDgCRdntcoyD/k=";
-        "8.3" = "sha256-yQunez9xOyhGYqFKHKWtdK8BiGPz3JIyDnsfqGthIYs=";
-        "8.4" = "bC/67qQxe/Zy027r8c7tWr6S6Seeh+lbjYEl+cE7HNw=";
-        "8.5" = "3KWlZxbO8u5hpN/PsKzgCbNUhWHb56SqgNwTL8iHtSs=";
+        "8.1" = "sha256-w5BL8W6jH4vYR7QZt4jkT2DHJ02+fdQoHWKHCgiEyYw=";
+        "8.2" = "sha256-r60G6laAnFg0Bs9iOpNAIRK9nh7BEAJj2vnjOg82Zh0=";
+        "8.3" = "sha256-zdEe9RgIcljBI9CyGIilTErIHvg50Kd8ievhhw16nag=";
+        "8.4" = "wSVVYYI+n+HUw4Jth1Evn1by+r9vTxRD5bCd0V/gyho=";
+        "8.5" = "MeMZ8QcLOyXlv47/uvJGnmjiimICYrNauYApjEo80Yo=";
       };
     };
     "x86_64-linux" = {
       platform = "debian-x86-64+libssl3";
       hash = {
-        "8.1" = "sha256-KgyAPCLLtmeMa5X3Akuf0nR51aSQS6+RpNYO3U4Zdp0=";
-        "8.2" = "sha256-zSl141iQ3Vfb5JmeRacFZhBcfEKQuW9rld9O2c8HRvU=";
-        "8.3" = "sha256-kdd4k6xdbbNuIk/DBTufxqH8j+4Z2xgzG4Z/c7PfKFs=";
-        "8.4" = "jteJPpdxFSBljS81Jn9x6cLLn3iLVpqeGb3qecWFw4c=";
-        "8.5" = "uFZj/cDsd6LhIeaj3IdB3Kl9btnkS/eEVfLdYhh4Mus=";
+        "8.1" = "sha256-pxrwh9OOTOts1kJtAXjXC9QhnfYdpcwgHFQCDmLWBP0=";
+        "8.2" = "sha256-fOmqua7OGFYPo2Nuii9c7bsjG4OoXjUkCEXYZWnoJXw=";
+        "8.3" = "sha256-j3JyBYr+B1uW7pr/tHwXcdHdc6xGeycnXg5FJ6ilXOU=";
+        "8.4" = "UIn7GEVjxDKUmTU+UJexJvbZwjzzhg9m2i+8yLMtEP8=";
+        "8.5" = "0KBsF8bHzXv/wkM4LU60zW6exWLmcJmyf2aCA2nWHzw=";
       };
     };
   };

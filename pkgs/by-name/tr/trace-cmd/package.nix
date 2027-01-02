@@ -5,13 +5,13 @@
   pkg-config,
   asciidoc,
   xmlto,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   libxslt,
   libtraceevent,
   libtracefs,
   zstd,
-  sourceHighlight,
+  source-highlight,
   gitUpdater,
 }:
 stdenv.mkDerivation (finalAttrs: {
@@ -35,9 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
     libxslt
     pkg-config
     xmlto
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
-    sourceHighlight
+    source-highlight
   ];
 
   buildInputs = [
@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
     "devman"
   ];
 
-  env.MANPAGE_DOCBOOK_XSL = "${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl";
+  env.MANPAGE_DOCBOOK_XSL = "${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl";
 
   dontConfigure = true;
 

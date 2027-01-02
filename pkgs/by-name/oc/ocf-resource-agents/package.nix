@@ -68,6 +68,8 @@ let
       ]
     );
 
+    __structuredAttrs = true;
+
     meta = {
       homepage = "https://github.com/ClusterLabs/resource-agents";
       description = "Combined repository of OCF agents from the RHCS and Linux-HA projects";
@@ -95,6 +97,9 @@ runCommand "ocf-resource-agents"
     passthru.inputs = {
       inherit resource-agentsForOCF drbdForOCF pacemakerForOCF;
     };
+
+    strictDeps = true;
+    __structuredAttrs = true;
   }
   ''
     mkdir -p $out/usr/lib/ocf

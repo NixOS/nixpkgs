@@ -1,0 +1,18 @@
+--- a/datalad/cli/completers.py
++++ b/datalad/cli/completers.py
+@@ -152,7 +152,14 @@
+     try:
+         with os.scandir(os.path.join(
+                 _get_pwd(parsed_args), os.path.expanduser(dirname))) as it:
+-            names = [e.name for e in it if e.is_dir()]
++            names = []
++            for entry in it:
++                try:
++                    if entry.is_dir():
++                        names.append(entry.name)
++                except OSError:
++                    # Skip entries whose metadata cannot be read
++                    continue
+     except OSError as e:
+         lgr.debug("No directories to complete: %s", CapturedException(e))
+         return []

@@ -1,6 +1,6 @@
 {
   lib,
-  aioquic_1_2,
+  aioquic,
   argon2-cffi,
   asgiref,
   backports-zstd,
@@ -40,14 +40,14 @@
 
 buildPythonPackage rec {
   pname = "mitmproxy";
-  version = "12.3.0";
+  version = "12.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mitmproxy";
     repo = "mitmproxy";
     tag = "v${version}";
-    hash = "sha256-jaXvXM87H3p4OIxAX5DlQzMjNmL8Jd/hpqOhQFp/4Hk=";
+    hash = "sha256-yIWc6kWdWVb5aXQRMUdhj54jHR6TICN9Qj3LD60e3MM=";
   };
 
   # pins many dependencies way to strict
@@ -60,7 +60,7 @@ buildPythonPackage rec {
   build-system = [ setuptools ];
 
   dependencies = [
-    aioquic_1_2
+    aioquic
     argon2-cffi
     asgiref
     brotli
@@ -133,6 +133,9 @@ buildPythonPackage rec {
     # fails in pytest asyncio internals
     "test_decorator"
     "test_exception_handler"
+    # RuntimeError: Event loop is closed
+    # relies on cleanup from tests deselected by test_errorcheck and test_order above
+    "test_emudhra_revocation_block"
   ];
 
   disabledTestPaths = [

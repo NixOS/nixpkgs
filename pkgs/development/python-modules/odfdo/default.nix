@@ -10,14 +10,14 @@
 }:
 buildPythonPackage (finalAttrs: {
   pname = "odfdo";
-  version = "3.27.1";
+  version = "3.28.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jdum";
     repo = "odfdo";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vlIYTLMmRMusdgo10qM/fEJL/3lm5fqwjArIhSQOzQ4=";
+    hash = "sha256-2C9xpm96SRHnBDPm41JBeB381pZ0vSmtJxwkgYEz2og=";
   };
 
   build-system = [ uv-build ];

@@ -9,14 +9,14 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "cppman";
-  version = "0.5.9";
+  version = "0.6.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aitjcize";
     repo = "cppman";
-    tag = finalAttrs.version;
-    hash = "sha256-iPJR4XAjNrBhFHZVOATPi3WwTC1/Y6HK3qmKLqbaK98=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-nFAZdy6X5hu783NrIgq5rAWjKmAWcYaPAmr/2GEYBBc=";
   };
 
   build-system = with python3Packages; [

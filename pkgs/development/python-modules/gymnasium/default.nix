@@ -25,7 +25,7 @@
   mujoco,
   opencv4,
   packaging,
-  pybox2d,
+  box2d,
   pygame-ce,
   seaborn,
   torch,
@@ -40,7 +40,6 @@ buildPythonPackage (finalAttrs: {
   pname = "gymnasium";
   version = "1.4.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Farama-Foundation";
@@ -61,7 +60,7 @@ buildPythonPackage (finalAttrs: {
   optional-dependencies = {
     atari = [ ale-py ];
     box2d = [
-      pybox2d
+      box2d
       pygame-ce
     ];
     classic-control = [ pygame-ce ];

@@ -2,8 +2,9 @@
   lib,
   stdenvNoCC,
   runCommand,
+  callPackage,
   writers,
-  python3,
+  python3Packages,
   cargo,
   gitMinimal,
   nix-prefetch-git,
@@ -11,24 +12,7 @@
 }:
 
 let
-  python3Packages = python3.pkgs // {
-    # Break the requests -> charset-normalizer -> mypy -> ast-serialize ->
-    # fetchCargoVendor bootstrap cycle without overriding the whole Python scope.
-    requests = python3.pkgs.requests.override {
-      charset-normalizer = python3.pkgs.charset-normalizer.override { withMypyc = false; };
-    };
-  };
-
-  replaceWorkspaceValues = writers.writePython3Bin "replace-workspace-values" {
-    libraries = with python3Packages; [
-      tomli
-      tomli-w
-    ];
-    flakeIgnore = [
-      "E501"
-      "W503"
-    ];
-  } (builtins.readFile ./replace-workspace-values.py);
+  replaceWorkspaceValues = callPackage ./replace-workspace-values.nix { };
 
   nix-prefetch-git' = nix-prefetch-git.override {
     git = gitMinimal;

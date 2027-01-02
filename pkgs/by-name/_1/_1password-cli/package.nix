@@ -24,13 +24,13 @@ let
     if extension == "zip" then fetchzip args else fetchurl args;
 
   pname = "1password-cli";
-  version = "2.41.1";
+  version = "2.44.0";
   sources = {
-    aarch64-linux = fetch "linux_arm64" "sha256-jN6yWqbeNDs70Bu5dTUtZzx81Dghe1QP2HDDTrQ7URA=" "zip";
-    i686-linux = fetch "linux_386" "sha256-IzVxEagIoiJrbXCAcvwJhh5rjCLBgsGOdvHd6/hM/70=" "zip";
-    x86_64-linux = fetch "linux_amd64" "sha256-8vzb3VEV3LUbY+W5nrDnk/ZqEP5sZ27BC29IAWpISsc=" "zip";
+    aarch64-linux = fetch "linux_arm64" "sha256-OfOC3xGT99UGzXrN1yP4Qk46Wp6a1fp9YlMlglUcV+I=" "zip";
+    i686-linux = fetch "linux_386" "sha256-SYL4eo7eg3DRuGzhlo1T3Uht2bX0ArF5i6hykoPgdaQ=" "zip";
+    x86_64-linux = fetch "linux_amd64" "sha256-D8G8+2TH785JZ0GXLrr+QqO0r/X3Qgt1PKv1kEQl6Es=" "zip";
     aarch64-darwin =
-      fetch "apple_universal" "sha256-8UfSuRG7QvHjdEINMYbmUTzjkhna2KzB2ZzAAffcqoI="
+      fetch "apple_universal" "sha256-O+0PmcDcK6fZlc8JfdiImz9WCe/vsbERMAvouDYBp1w="
         "pkg";
   };
   platforms = builtins.attrNames sources;

@@ -8,27 +8,22 @@
 
 buildGoModule (finalAttrs: {
   pname = "rdpgw";
-  version = "2.2.0";
+  version = "3.2.1";
 
   src = fetchFromGitHub {
     owner = "bolkedebruin";
     repo = "rdpgw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-V0TmRo0MBYrpyn7kmazU93prMOvkkI5/x15P7gV88lA=";
+    hash = "sha256-iFm289amiEXOUdsZUWoXeUzqJ/tKItLNDYPBprtI/MI=";
   };
 
-  patches = [ ./go-sum.patch ];
-
-  vendorHash = "sha256-KH3c8IAFkXCDLleRTiTnXx+q6LpLl6oTswwmLZPUUSI=";
+  vendorHash = "sha256-VxAdNtLNB0YE2fgFgTwiiv1JEXv6WBLrAAG0Olq31yI=";
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [ pam ];
 
-  ldflags = [
-    "-s"
-    "-w"
-  ];
+  ldflags = [ "-s" ];
 
   meta = {
     description = "Remote Desktop Gateway";

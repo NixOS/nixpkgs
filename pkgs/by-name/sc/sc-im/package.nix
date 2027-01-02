@@ -2,6 +2,8 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
+  coreutils,
   makeWrapper,
   pkg-config,
   which,
@@ -17,25 +19,31 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sc-im";
-  version = "0.8.5";
+  version = "0.8.6";
 
   src = fetchFromGitHub {
     owner = "andmarti1424";
     repo = "sc-im";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-V2XwzZwn+plMxQuTCYxbeTaqdud69z77oMDDDi+7Jw0=";
+    sha256 = "sha256-mFJV5iUGM+6FJQ3YS8mpOEb7r5w6lNQ+zUH+J45Tc3s=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     makeWrapper
     pkg-config
     which
     bison
+    gnuplot # Makefile enables plotting only if gnuplot is in PATH
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of scopen
+    coreutils # env in shebang of scopen
     gnuplot
     libxml2
     libzip

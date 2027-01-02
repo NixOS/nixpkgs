@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "naabu";
-  version = "2.6.1";
+  version = "2.8.0";
 
   __structuredAttrs = true;
 
@@ -17,10 +17,10 @@ buildGoModule (finalAttrs: {
     owner = "projectdiscovery";
     repo = "naabu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rjGTicUzdFRpJ3VGl/eXLKGdrbuwM3jQbOd0pmknabg=";
+    hash = "sha256-BAfO77rb6ZfQToROFUXJhswr8Dc3IGoNEKhn8Guviw4=";
   };
 
-  vendorHash = "sha256-Qay0jAWRnK5oRfOmYLrfWFR5eOT5glcsQ9BgSr2LiS8=";
+  vendorHash = "sha256-6+sc50iJ+ym0b5otiAXPvAORrD5RPztmY13+7dsq7uU=";
 
   buildInputs = [ libpcap ];
 

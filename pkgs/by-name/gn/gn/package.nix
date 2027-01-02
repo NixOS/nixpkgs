@@ -25,14 +25,20 @@ stdenv.mkDerivation {
   src = fetchgit {
     url = "https://gn.googlesource.com/gn";
     inherit rev hash;
-    leaveDotGit = true;
+    leaveDotGit = false;
     deepClone = true;
-    postFetch = ''
-      cd "$out"
+    postCheckout = ''
+      pushd "$out"
       mkdir .nix-files
       git rev-parse --short=12 HEAD > .nix-files/REV_SHORT
-      git describe --match initial-commit | cut -d- -f3 > .nix-files/REV_NUM
-      find "$out" -name .git -print0 | xargs -0 rm -rf
+      # Resemble the upstream-provided `git describe` command:
+      #   git describe --match initial-commit | cut -d- -f3
+      # by counting revisions to avoid the non-reproducible `fetchTags = true`.
+      # Subtract by one to exclude initial-commit.
+      # See the function `GenerateLastCommitPosition()` in the source file `build/gen.py`.
+      revCount=$(git rev-list --count HEAD)
+      echo "$((revCount-1))" > .nix-files/REV_NUM
+      popd
     '';
   };
 
@@ -51,6 +57,14 @@ stdenv.mkDerivation {
   # Relax hardening as otherwise gn unstable 2024-06-06 and later fail with:
   # cc1plus: error: '-Wformat-security' ignored without '-Wformat' [-Werror=format-security]
   hardeningDisable = [ "format" ];
+
+  # build/gen.py picks wrong linker from $LD (binutils wrapper)
+  # instead of $CXX (gcc) since https://gn-review.googlesource.com/c/gn/+/27780:
+  # /nix/store/[...]-binutils-2.46/bin/ld.bfd: unrecognized option '-Wl,--gc-sections'
+  postPatch = lib.optionalDrvAttr (lib.versionAtLeast version "0-unstable-2026-11-05") ''
+    substituteInPlace build/gen.py \
+      --replace-fail "ld = os.environ.get('LD', cxx)" "ld = cxx"
+  '';
 
   configurePhase = ''
     runHook preConfigure

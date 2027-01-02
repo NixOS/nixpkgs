@@ -19,13 +19,13 @@ assert !lapack.isILP64;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mpb";
-  version = "1.12.0";
+  version = "1.12.1";
 
   src = fetchFromGitHub {
     owner = "NanoComp";
     repo = "mpb";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-naxVKD7pxefb/ht5Pa4e/T9eDzlZ0raNYPSvKNaZUn8=";
+    hash = "sha256-aNNFCBJzBgC50DJDlHFipNejRIeJCFo2Or4icWCUZyk=";
   };
 
   nativeBuildInputs = [

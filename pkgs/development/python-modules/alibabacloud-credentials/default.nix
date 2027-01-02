@@ -11,13 +11,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "alibabacloud-credentials";
-  version = "1.0.12";
+  version = "1.0.13";
   pyproject = true;
 
   src = fetchPypi {
     pname = "alibabacloud_credentials";
     inherit (finalAttrs) version;
-    hash = "sha256-h9pB6j/7FGtE2ZnGLBYMK5awwwJ1rjUgW83+eboMQRk=";
+    hash = "sha256-Cco7KQLOE5qu56yVuRNJDLZK7Tm2OehvXwILzp3pJpo=";
   };
 
   pythonRelaxDeps = [ "aiofiles" ];

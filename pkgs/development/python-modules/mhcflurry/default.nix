@@ -8,12 +8,13 @@
   setuptools,
 
   # dependencies
-  ahocorasick-rs,
-  appdirs,
+  argcomplete,
+  datacache,
   matplotlib,
   mhcgnomes,
   numpy,
   pandas,
+  platformdirs,
   pyyaml,
   scikit-learn,
   threadpoolctl,
@@ -22,6 +23,7 @@
 
   # tests
   addBinToPathHook,
+  ahocorasick-rs,
   gitMinimal,
   pytestCheckHook,
   versionCheckHook,
@@ -29,15 +31,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mhcflurry";
-  version = "2.3.16";
+  version = "2.5.50";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "openvax";
     repo = "mhcflurry";
     tag = finalAttrs.version;
-    hash = "sha256-VPVNynEc4/moNf9WXP2LS7RIIEGfjYynxXgpzJ+R/4s=";
+    hash = "sha256-gxseiuAHbN9FIaOeYgiC0NDMRIx2rzRJ11vDnThTifU=";
   };
 
   build-system = [
@@ -45,12 +46,13 @@ buildPythonPackage (finalAttrs: {
   ];
 
   dependencies = [
-    ahocorasick-rs
-    appdirs
+    argcomplete
+    datacache
     matplotlib
     mhcgnomes
     numpy
     pandas
+    platformdirs
     pyyaml
     scikit-learn
     threadpoolctl
@@ -60,6 +62,7 @@ buildPythonPackage (finalAttrs: {
 
   nativeCheckInputs = [
     addBinToPathHook # Some tests invoke the `mhcflurry` executable
+    ahocorasick-rs
     gitMinimal
     pytestCheckHook
     versionCheckHook
@@ -69,6 +72,24 @@ buildPythonPackage (finalAttrs: {
     # The default `macosx` matplotlib backend aborts (SIGABRT) in the darwin sandbox
     MPLBACKEND = "Agg";
   };
+
+  # Test subprocesses override PYTHONPATH, hiding dependencies: extend it instead
+  postPatch = ''
+    substituteInPlace test/test_cli_completion.py \
+      --replace-fail \
+        'env["PYTHONPATH"] = str(REPO_DIR)' \
+        'env["PYTHONPATH"] = str(REPO_DIR) + os.pathsep + os.environ["PYTHONPATH"]'
+    substituteInPlace test/test_cli_startup.py \
+      --replace-fail \
+        "env['PYTHONPATH'] = root" \
+        "env['PYTHONPATH'] = root + os.pathsep + os.environ['PYTHONPATH']" \
+      --replace-fail \
+        "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1])" \
+        "env['PYTHONPATH'] = str(Path(__file__).resolve().parents[1]) + os.pathsep + os.environ['PYTHONPATH']" \
+      --replace-fail \
+        "env = dict(os.environ, PYTHONPATH=root)" \
+        "env = dict(os.environ, PYTHONPATH=root + os.pathsep + os.environ['PYTHONPATH'])"
+  '';
 
   disabledTests = [
     # RuntimeError: Missing MHCflurry downloadable file: /homeless-shelter/.local...
@@ -101,18 +122,16 @@ buildPythonPackage (finalAttrs: {
     "test_run_cluster_parallelism"
     "test_run_parallel"
     "test_run_serial"
+    "test_saved_presentation_prediction_does_not_import_sklearn"
     "test_selected_peptides_mhcflurry_matches_csv"
     "test_selected_peptides_netmhcpan_affinity_close"
     "test_speed_allele_specific"
     "test_speed_pan_allele"
     "test_stdout_contains_only_parseable_csv"
+    "test_stream_preserves_members_and_releases_networks"
+    "test_stream_survives_serialization"
     "test_training_is_reproducible_from_seed"
     "test_training_retains_noncanonical_allele_names"
-
-    # Subprocess overrides PYTHONPATH, hiding dependencies
-    # ModuleNotFoundError: No module named 'tqdm'
-    "test_catalogue_discovery_with_unknown_environment_release"
-    "test_discovery_does_not_import_numerical_stack"
 
     # FileNotFoundError: [Errno 2] No such file or directory: '/build/pytest-.../fake_mhctools.py'
     # (`#!/usr/bin/env python3` shebang)
@@ -123,10 +142,13 @@ buildPythonPackage (finalAttrs: {
     "test_interrupted_dual_format_calibration_loads_the_newer_file"
 
     # Release tooling: requires the source tree to be a git checkout
+    "test_attached_slurm_and_gcp_produce_consumable_local_run_dir"
     "test_brev_postprocess_archive_includes_release_holdout"
     "test_deploy_creates_draft_noninteractively_with_release_notes"
     "test_deploy_packages_only_requested_processing_variants"
     "test_deploy_rejects_artifacts_from_a_different_commit"
+    "test_deploy_trained_models_presentation_only_packages_single_tarball"
+    "test_detached_modal_submission_with_confirm_provision_exits_after_submit"
     "test_release_workflow_brev_prepare_uses_remote_postprocess"
     "test_release_workflow_ssh_preflight_is_dry_run_visible"
     "test_release_workflow_validates_selected_runplz_interpreter"

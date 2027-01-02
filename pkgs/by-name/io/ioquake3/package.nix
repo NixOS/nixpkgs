@@ -24,7 +24,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ioquake3";
-  version = "0-unstable-2026-07-19";
+  version = "0-unstable-2026-12-26";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -32,8 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "ioquake";
     repo = "ioq3";
-    rev = "588393618dbc82e7207c21c6ddecca229944a03a";
-    hash = "sha256-BiyBg+Jy8V2v119NqcX/YUwDb8zZdq7+FfjWNenaEA4=";
+    rev = "d145e39361b1463814d27476c319438b9e65877e";
+    hash = "sha256-y0DGGgr7R6zOhGQNZxnphqygOSfVKtlmvM4J0ErS4AE=";
   };
 
   nativeBuildInputs = [

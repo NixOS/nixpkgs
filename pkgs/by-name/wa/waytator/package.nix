@@ -6,7 +6,7 @@
   meson,
   ninja,
   pkg-config,
-  makeWrapper,
+  wrapGAppsHook4,
   wayland-scanner,
 
   gtk4,
@@ -28,7 +28,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "waytator";
-  version = "1.5.1";
+  version = "1.6.0";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "faetalize";
     repo = "waytator";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yzHS4Xy6FgVEqx4zDkr1OXQRz6xht7ILkjKUnsaXm/E=";
+    hash = "sha256-u4YP5zX1pMw5Efa6b/pmcLhXNB5UbCj1gNyCDialTTU=";
   };
 
   depsBuildBuild = [ pkg-config ];
@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     pkg-config
-    makeWrapper
+    wrapGAppsHook4
     wayland-scanner
   ];
 
@@ -63,8 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
     libGL
   ];
 
-  postFixup = ''
-    wrapProgram $out/bin/waytator \
+  preFixup = ''
+    gappsWrapperArgs+=(
       --prefix PATH : ${
         lib.makeBinPath (
           [
@@ -74,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
           ++ lib.optional enableOcr tesseract
         )
       }
+    )
   '';
 
   mesonBuildType = "release";

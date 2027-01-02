@@ -7,7 +7,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   habluetooth,
-  orjson,
+  meteorjson,
   pyprojectVersionPatchHook,
   pytest-asyncio,
   pytestCheckHook,
@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "aioshelly";
-  version = "13.35.0";
+  version = "14.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "aioshelly";
     tag = finalAttrs.version;
-    hash = "sha256-MBoRglq1Osz9you7pfeHNbYP1MLO6D2luiShc5dQhsI=";
+    hash = "sha256-nVhgcQOk69SHiavJuevUp/DUGbyQhZBgPX74lzgp1iI=";
   };
 
   build-system = [ setuptools ];
@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
     bleak-retry-connector
     bluetooth-data-tools
     habluetooth
-    orjson
+    meteorjson
     yarl
     zeroconf
   ];

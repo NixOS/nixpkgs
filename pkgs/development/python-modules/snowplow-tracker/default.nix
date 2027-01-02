@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "snowplow-tracker";
-  version = "1.1.0";
+  version = "1.1.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "snowplow";
     repo = "snowplow-python-tracker";
     tag = finalAttrs.version;
-    hash = "sha256-GfKMoMUUOxiUcUVdDc6YGgO+CVRvFjDtqQU/FrTO41U=";
+    hash = "sha256-uLVX5dTGWGjeDciOsYeDwJuMMpaJ0nyTIWqJNb6E5II=";
   };
 
   build-system = [ setuptools ];

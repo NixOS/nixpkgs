@@ -19,6 +19,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   build-system = with python3.pkgs; [ hatchling ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = with python3.pkgs; [
     colorama
     cloudcheck

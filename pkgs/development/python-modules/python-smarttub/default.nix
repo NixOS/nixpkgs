@@ -9,20 +9,20 @@
   inflection,
   pyjwt,
   pytest-asyncio,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   python-dateutil,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-smarttub";
-  version = "0.0.48";
+  version = "0.0.51";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mdz";
     repo = "python-smarttub";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+iaRZO4jPpVnE8Tj8SwjMUXS3xB7vd/ztRYNE2B48Ro=";
+    hash = "sha256-/g6uiVd6HgJuJQhBchEFY61Ymcg+MqLxTlTTUIonV4E=";
   };
 
   build-system = [
@@ -40,7 +40,7 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     aresponses
     pytest-asyncio
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   pythonImportsCheck = [ "smarttub" ];

@@ -210,7 +210,10 @@ stdenv.mkDerivation rec {
     description = "Git client from the makers of Sublime Text";
     homepage = "https://www.sublimemerge.com";
     mainProgram = "sublime_merge";
-    maintainers = with lib.maintainers; [ zookatron ];
+    maintainers = with lib.maintainers; [
+      zookatron
+      fuchsrot
+    ];
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     license = lib.licenses.unfree;
     platforms = [

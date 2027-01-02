@@ -2,45 +2,49 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
-  cmake,
   makeWrapper,
   iptables,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "udp2raw";
-  version = "20230206.0";
+  version = "20261129.0";
 
   src = fetchFromGitHub {
     owner = "wangyu-";
     repo = "udp2raw";
     rev = finalAttrs.version;
-    hash = "sha256-mchSaqw6sOJ7+dydCM8juP7QMOVUrPL4MFA79Rvyjdo=";
+    hash = "sha256-VscSXKD5vLl43LCfef77jHlyv9FZEo9KeiTVGhboSVg=";
   };
 
-  patches = [
-    # Add install target to CMakeLists.txt
-    # https://github.com/wangyu-/udp2raw/pull/469
-    (fetchpatch {
-      url = "https://github.com/wangyu-/udp2raw/commit/4559e6d47bb69fda0fbd3fb4b7d04ddb1cf5e2ae.patch";
-      hash = "sha256-2csZdXmMW89tjXhN5QIK0rnMSXlFjLvwGnmieeKRX90=";
-    })
+  nativeBuildInputs = [
+    makeWrapper
+  ];
+
+  buildInputs = [
+    iptables
   ];
 
   postPatch = ''
     echo 'const char *gitversion = "${finalAttrs.version}";' > git_version.h
-    # Adress sanitization crashes the application, reported upstream at https://github.com/wangyu-/udp2raw/issues/474
-    substituteInPlace CMakeLists.txt --replace "sanitize=address," "sanitize="
+    substituteInPlace makefile --replace-fail "-static" ""
   '';
 
-  nativeBuildInputs = [
-    cmake
-    makeWrapper
+  dontConfigure = true;
+
+  makeFlags = [
+    "-o"
+    "git_version"
+    "cc_local=${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++"
   ];
 
-  postInstall = ''
+  installPhase = ''
+    runHook preInstall
+
+    install -Dm755 udp2raw "$out/bin/udp2raw"
     wrapProgram "$out/bin/udp2raw" --prefix PATH : "${lib.makeBinPath [ iptables ]}"
+
+    runHook postInstall
   '';
 
   meta = {

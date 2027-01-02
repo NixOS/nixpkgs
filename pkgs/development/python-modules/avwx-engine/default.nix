@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "avwx-engine";
-  version = "1.9.10";
+  version = "1.9.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "avwx-rest";
     repo = "avwx-engine";
     tag = finalAttrs.version;
-    hash = "sha256-NkyZZVsw3hrsAkbHDYryCNYv+3Vg+1UanYymzUY/k+M=";
+    hash = "sha256-cK9yro9nnmPg/jGqYh4mKHgDjXXDdEhB3d7TIiJlPsk=";
   };
 
   build-system = [ hatchling ];

@@ -84,6 +84,13 @@ let
               "192.168.1.${nodeId}/24"
               "fe80::${nodeId}/64"
             ];
+            networkConfig = {
+              ProxyNeighbor = [
+                "192.168.1.100"
+                "2001:db8::100"
+              ];
+              IPv6ProxyNDPAddress = "2001:db8::200"; # should still work
+            };
             routingPolicyRules = [
               {
                 Table = 10;
@@ -174,6 +181,14 @@ in
     # ================================
     node1.succeed("grep RouteTable=custom:23 /etc/systemd/networkd.conf")
     node1.succeed("sudo ip route show table custom | grep '10.0.0.0/24 via 10.0.0.1 dev wg0 proto static'")
+
+    with subtest("Neighbor proxies"):
+        for node in (node1, node2):
+            node.succeed(
+                "ip -4 neighbour show proxy dev eth1 | grep -Fw 192.168.1.100",
+                "ip -6 neighbour show proxy dev eth1 | grep -Fw 2001:db8::100",
+                "ip -6 neighbour show proxy dev eth1 | grep -Fw 2001:db8::200",
+            )
 
     # ================================
     # Wireguard

@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "httrack";
-  version = "3.50.5";
+  version = "3.52.0";
 
   src = fetchurl {
     url = "https://github.com/xroche/httrack/releases/download/${finalAttrs.version}/httrack-${finalAttrs.version}.tar.gz";
-    hash = "sha256-SgF+gxEDXsAu4pR+FAIqXxKRyGx+Z+mO52LJSG8Ns50=";
+    hash = "sha256-uIsoDFbeUg/w3E7e4sZ4vBrTp/2FOAIXVNeLlGnMtsI=";
   };
 
   buildInputs = [

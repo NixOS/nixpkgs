@@ -4,7 +4,7 @@
   fetchgit,
   buildPackages,
   docbook_xml_dtd_44,
-  docbook_xsl,
+  docbook-xsl-nons,
   withFuzzing ? stdenv.hostPlatform.isLinux,
   withLibcap ? stdenv.hostPlatform.isLinux,
   withSeccomp ? stdenv.hostPlatform.isLinux,
@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
   depsBuildBuild = [ buildPackages.stdenv.cc ];
   nativeBuildInputs = [
     docbook_xml_dtd_44
-    docbook_xsl
+    docbook-xsl-nons
     meson
     ninja
     pkg-config

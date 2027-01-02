@@ -34,17 +34,20 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "jr3LdLYH6Ggza6moFGze+Pl7zlNcKwyzv2UMWPce7iE=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     pkg-config
     gettext
+    dbus-glib # dbus-binding-tool
+    itstool
     libtool
+    libxml2 # xmllint
     wrapGAppsHook3
   ];
 
   buildInputs = [
     glib
-    itstool
-    libxml2
     libcanberra-gtk3
     gtk3
     libsecret
@@ -70,7 +73,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-power-manager";
+    url = "https://github.com/mate-desktop/mate-power-manager";
     odd-unstable = true;
     rev-prefix = "v";
   };

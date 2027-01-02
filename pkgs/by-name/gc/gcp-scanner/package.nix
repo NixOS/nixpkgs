@@ -18,12 +18,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   pythonRelaxDeps = true;
 
-  nativeBuildInputs = with python3.pkgs; [
+  build-system = with python3.pkgs; [
     setuptools
     setuptools-git-versioning
   ];
 
-  propagatedBuildInputs = with python3.pkgs; [
+  nativeBuildInputs = with python3.pkgs; [ pyprojectVersionPatchHook ];
+
+  dependencies = with python3.pkgs; [
     google-api-python-client
     google-cloud-container
     google-cloud-iam
@@ -32,9 +34,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     requests
   ];
 
-  nativeCheckInputs = with python3.pkgs; [
-    pytestCheckHook
-  ];
+  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
 
   pythonImportsCheck = [
     "gcp_scanner"

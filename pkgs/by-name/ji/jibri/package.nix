@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   dpkg,
   jdk17_headless,
   makeWrapper,
@@ -31,10 +32,15 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   dontBuild = true;
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     dpkg
     makeWrapper
   ];
+
+  # Shebangs of the scripts in opt/jitsi/jibri
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

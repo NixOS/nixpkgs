@@ -24,23 +24,24 @@
   darwin,
   versionCheckHook,
   zlib,
+
+  withDefaultFeatures ? true,
+  features ? [ ],
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vector";
-  version = "0.60.0";
+  version = "0.64.0";
 
   src = fetchFromGitHub {
     owner = "vectordotdev";
     repo = "vector";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cV1BXvdMiHvm7igf0qSvECPtPvOzTQNadOGMkpcHYS8=";
+    hash = "sha256-y98i6tmhWrKO1/TVaVRu+aGW/WSsSbaAuvGDa0Aox/A=";
   };
 
   cargoPatches = [
     # Make the postgres and doris sinks (sqlx) use the system CA store
-    # instead of webpki-roots, and bump webpki-roots >= 1.0.10 and
-    # rustls-webpki >= 0.103.16 for the remaining compiled-in copies.
     # https://github.com/NixOS/nixpkgs/issues/576544
     ./sqlx-native-roots-and-bump-webpki.patch
   ];
@@ -51,7 +52,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./mongodb-metrics-system-ca.patch
   ];
 
-  cargoHash = "sha256-aFDO02KB5jqZsDJHrdeLLDDUZxRGEVWwjGo6LUIywiU=";
+  cargoHash = "sha256-uPTYbq9wrao44nG1cLisllDxfyPoy6MkS4RP9UdNMMw=";
+
+  # cargo-auditable passes Vector's aws-config feature to vdev, which has no such feature.
+  auditable = false;
 
   nativeBuildInputs = [
     pkg-config
@@ -78,6 +82,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     coreutils
     zlib
   ];
+
+  buildNoDefaultFeatures = !withDefaultFeatures;
+  buildFeatures = features;
 
   env = {
     # Fix build with gcc 15

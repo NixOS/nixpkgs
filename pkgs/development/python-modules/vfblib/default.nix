@@ -15,20 +15,15 @@
 
 buildPythonPackage rec {
   pname = "vfblib";
-  version = "0.11.7";
+  version = "0.12.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "LucasFonts";
     repo = "vfbLib";
     tag = "v${version}";
-    hash = "sha256-q+k0C6bc81otH3PipbY3a54uZND9wuL5YBxbir3QszQ=";
+    hash = "sha256-NgOYdq2aSGNbH1Rm0cpUSuDW3eCMPlTCtR3UA1osAHo=";
   };
-
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "uv_build>=0.12.1,<0.13" "uv_build"
-  '';
 
   build-system = [
     uv-build
@@ -43,8 +38,11 @@ buildPythonPackage rec {
     defcon
   ];
 
+  pythonRelaxBuildSystem = [ "uv-build" ];
+
   pythonRelaxDeps = [
     "ufonormalizer"
+    "fonttools"
   ];
 
   nativeCheckInputs = [ pytestCheckHook ];

@@ -17,17 +17,18 @@
   udev,
   unstableGitUpdater,
   wrapGAppsHook3,
+  writeShellScript,
 }:
 
 stdenv.mkDerivation {
   pname = "bsnes-hd";
-  version = "10.6-unstable-2024-10-21";
+  version = "10.6-unstable-2025-12-05";
 
   src = fetchFromGitHub {
     owner = "DerKoun";
     repo = "bsnes-hd";
-    rev = "0bb7b8645e22ea2476cabd58f32e987b14686601";
-    hash = "sha256-YzWSZMn6v5hWIHnp6KmmpevCsf35Vi2BCcmFMnrFPH0=";
+    rev = "fc26b25ea236f0f877f0265d2a2c37dfd93dfde9";
+    hash = "sha256-Bim8N3rkGNnHQhaA+wVALSM3ZBBTk0Zt9xct5qVnXzM=";
   };
 
   patches = [
@@ -43,6 +44,12 @@ stdenv.mkDerivation {
     # to $out, so this will result in the .app ending up in the Applications
     # directory in the current nix profile.
     ./patches/0001-macos-copy-app-to-prefix.patch
+
+    # hiro's Cocoa label and viewport fill their dirty rect, which on macOS 14+
+    # can be the whole window, painting over the video. Fill only their own
+    # bounds, as in
+    # https://github.com/ares-emulator/ares/commit/693447d0e038188035d81e3d0d54c404e494efb1
+    ./patches/0002-macos-hiro-draw-in-bounds.patch
   ];
 
   nativeBuildInputs = [
@@ -91,7 +98,11 @@ stdenv.mkDerivation {
   '';
 
   passthru = {
-    updateScript = unstableGitUpdater { };
+    updateScript = unstableGitUpdater {
+      tagConverter = writeShellScript "bsnes-hd-tag-converter.sh" ''
+        sed -e 's/^beta_//g' -e 's/_/./g'
+      '';
+    };
   };
 
   meta = {

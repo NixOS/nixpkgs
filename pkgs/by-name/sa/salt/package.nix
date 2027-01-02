@@ -12,12 +12,12 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "salt";
-  version = "3008.3";
+  version = "3008.7";
   format = "setuptools";
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-S/qZXs3hSRkWvJ/Qq+vzjTnqyiTB6Z4pxQRrl7h1TzA=";
+    hash = "sha256-yPXcCsXZS2k3CxwO4aSvE8xzu59fQnmdZ9+315VmtWY=";
   };
 
   patches = [

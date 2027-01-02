@@ -1,23 +1,23 @@
 {
-  buildGo127Module,
+  buildGoModule,
   fetchFromGitHub,
   lib,
   nix-update-script,
 }:
 
-buildGo127Module (finalAttrs: {
+buildGoModule (finalAttrs: {
   pname = "godevccu";
-  version = "0.10.1";
+  version = "0.17.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "SukramJ";
     repo = "godevccu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-S+hcvHnXoDRDUyLveSKbH/qaLs/+P7SradDextLcHZE=";
+    hash = "sha256-1DVvGyKvpdVI2zI4vuwCZFWJ6sL2qwITiR/8rGhqrC0=";
   };
 
-  vendorHash = null;
+  vendorHash = "sha256-SNl9gB/x++LS4qChvmwz7+35x4n7IWXezMt3veNH1K8=";
 
   passthru.updateScript = nix-update-script { };
 

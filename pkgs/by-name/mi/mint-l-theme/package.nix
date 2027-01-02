@@ -8,13 +8,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "mint-l-theme";
-  version = "2.0.10";
+  version = "2.0.13";
 
   src = fetchFromGitHub {
     owner = "linuxmint";
     repo = "mint-l-theme";
     tag = finalAttrs.version;
-    hash = "sha256-Es69RjHMTGJ3NGaRY/mmF6RI5JAofzJisx4EolvhFlA=";
+    hash = "sha256-mT0dgxSRzL1kfTYNEIKVsI5XbYwAgh0/CtwSDTqgdbk=";
   };
 
   nativeBuildInputs = [

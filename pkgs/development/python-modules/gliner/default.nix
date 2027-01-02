@@ -18,15 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "gliner";
-  version = "0.2.29";
+  version = "0.2.31";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "urchade";
     repo = "GLiNER";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y/oj8iP9IOyWxDYX61fSVUReiOXL8jDxKrXF9n9700I=";
+    hash = "sha256-dFALgvJiHHp2rOWretlu+aWb3QTKmMFkHt2qCXbc8EY=";
   };
 
   build-system = [

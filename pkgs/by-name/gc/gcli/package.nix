@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gcli";
-  version = "2.13.0";
+  version = "2.14.1";
 
   src = fetchFromSourcehut {
     owner = "~herrhotzenplotz";
     repo = "gcli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Ow899ehIln+2E5j/MNA7XCRSBNCeaJ16ePR/u0qXvos=";
+    hash = "sha256-DxS04ZYviZT5XsXzF1/6XN+4p2Ekfoe0HyxlYAGVVY4=";
   };
 
   nativeBuildInputs = [

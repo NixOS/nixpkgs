@@ -161,7 +161,6 @@ in
             "~@privileged"
             "~@resources"
             "@chown"
-            "@chmod"
           ];
 
           RestrictAddressFamilies = [

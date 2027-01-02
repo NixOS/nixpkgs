@@ -1,29 +1,37 @@
 {
   lib,
+  aws-lc,
+  cacert,
   rustPlatform,
   fetchFromGitHub,
   installShellFiles,
+  pkg-config,
   versionCheckHook,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ttl";
-  version = "0.24.1";
+  version = "0.27.2";
 
   src = fetchFromGitHub {
     owner = "lance0";
     repo = "ttl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8gvr0qQ14gjbOfBhgio1P0Xr6kW2rgDzik3Jv8iHAHs=";
+    hash = "sha256-aIpR8bcorYQUOGSDu51rzxO+6nyniDKOe1g3KLGo2aA=";
   };
 
-  cargoHash = "sha256-Pu+BV+CfhH6LjuxYesdzyA+ttoFAdM0QkF/nyIHlLVw=";
+  cargoHash = "sha256-k0OA0W2KseQt6rztE9Sbx8XImNuVcjGgTUFOaKZ9l98=";
 
   nativeBuildInputs = [
     installShellFiles
+    pkg-config
     versionCheckHook
   ];
+
+  buildInputs = [ aws-lc ];
+
+  checkInputs = [ cacert ];
 
   doInstallCheck = true;
 

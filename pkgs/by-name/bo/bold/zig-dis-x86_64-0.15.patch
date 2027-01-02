@@ -1,0 +1,9 @@
+--- a/src/Encoding.zig
++++ b/src/Encoding.zig
+@@ -758,3 +758,3 @@
+-    var cwriter = std.io.countingWriter(std.io.null_writer);
+-    inst.encode(cwriter.writer(), .{ .allow_frame_loc = true }) catch unreachable; // Not allowed to fail here unless OOM.
+-    return @as(usize, @intCast(cwriter.bytes_written));
++    var stream: std.Io.Writer.Discarding = .init(&.{});
++    inst.encode(&stream.writer, .{ .allow_frame_loc = true }) catch unreachable; // Not allowed to fail here unless OOM.
++    return @intCast(stream.fullCount());

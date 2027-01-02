@@ -1,19 +1,20 @@
 {
   lib,
   python3Packages,
+  writableTmpDirAsHomeHook,
   fetchFromGitHub,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "claude-monitor";
-  version = "4.0.0";
+  version = "4.0.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Maciek-roboblog";
     repo = "Claude-Code-Usage-Monitor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-f/g8OygQYYfZqboTNePwCW3OxcH/wlvsHvL8Cv+iyCU=";
+    hash = "sha256-lRd760fHWFwyV3bugE60ead1VR5uI6tkwW8Sb4iJeLw=";
   };
 
   build-system = with python3Packages; [ setuptools ];
@@ -28,8 +29,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
     wcwidth
   ];
 
-  # Tests require Claude API access and local data files
-  doCheck = false;
+  nativeCheckInputs = [
+    writableTmpDirAsHomeHook
+    python3Packages.pytestCheckHook
+    python3Packages.pytest-cov-stub
+  ];
+
+  pythonImportsCheck = [ "claude_monitor" ];
 
   meta = {
     description = "Real-time Claude Code usage monitor";

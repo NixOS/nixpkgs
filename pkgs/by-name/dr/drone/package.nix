@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "drone.io${lib.optionalString (!enableUnfree) "-oss"}";
-  version = "2.28.2";
+  version = "2.28.4";
 
   src = fetchFromGitHub {
     owner = "harness";
     repo = "harness";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jKM+jET6dsMe5+QRDKIHA40OOHb/nZmli3owaDB7IvU=";
+    hash = "sha256-VZm1Xn5OSTLELscUW/+ClLYrW2ajHF9hFyBjDnkOXwY=";
   };
 
-  vendorHash = "sha256-BHfuQ4bloqvdqHK4HSlzHVd9r0yhGkWqLY0XZazwiZQ=";
+  vendorHash = "sha256-OscugHyC2SMtA4lZodmASheCpmwCToQh6GuNo0us9go=";
 
   tags = lib.optionals (!enableUnfree) [
     "oss"

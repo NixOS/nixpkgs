@@ -111,17 +111,17 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "citrix-workspace";
-  version = "26.08.0.153";
+  version = "26.11.0.103";
 
   src = requireFile rec {
     name = "linuxx64-${finalAttrs.version}.tar.gz";
-    sha256 = "17f0nlg18bz2b6qq86i04igm551b54nym41zi13m81906fzgi4h7";
+    sha256 = "0glkijmz9qivy11dx192g4g5zxy03wk7f6r9z29b149412mm7n73";
 
     message = ''
       In order to use Citrix Workspace, you need to comply with the Citrix EULA and download
       the 64-bit binaries, .tar.gz from:
 
-      https://www.citrix.com/downloads/workspace-app/betas-and-tech-previews/workspace-app-tp-for-linux.html
+      https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-2611.html
 
       (if you do not find version ${finalAttrs.version} there, try at
       https://www.citrix.com/downloads/workspace-app/)
@@ -396,6 +396,11 @@ stdenv.mkDerivation (finalAttrs: {
       ln -s "$ICAInstDir/util/libgstflatstm1.0.so" \
         "$ICAInstDir/gst-plugins/libgstflatstm.so"
 
+      # Expose bundled OpenCV 5.0 libs under their .so.500 SONAMEs.
+      for lib in core flann geometry imgcodecs imgproc; do
+        ln -sf "third_party/libopencv_$lib.so.5.0.0" "$ICAInstDir/lib/libopencv_$lib.so.500"
+      done
+
       # `hinst` disables multimedia when it cannot link into FHS plugin
       # directories. In Nix we provide the plugin path via wrappers instead.
       sed -i 's/^MultiMedia=Off$/MultiMedia=On/' "$ICAInstDir/config/module.ini"
@@ -446,6 +451,9 @@ stdenv.mkDerivation (finalAttrs: {
       install -Dm444 "$ICAInstDir/icons/000_Receiver_64.png" \
         $out/share/icons/hicolor/64x64/apps/Citrix-Receiver.png
 
+      # Keep the manually downloaded tarball available for rebuilds after garbage collection.
+      echo "$src" > "$out/share/workspace_dependencies.pin"
+
       runHook postInstall
     '';
 
@@ -468,6 +476,6 @@ stdenv.mkDerivation (finalAttrs: {
       khaneliman
       flacks
     ];
-    homepage = "https://www.citrix.com/downloads/workspace-app/betas-and-tech-previews/workspace-app-tp-for-linux.html";
+    homepage = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-2611.html";
   };
 })

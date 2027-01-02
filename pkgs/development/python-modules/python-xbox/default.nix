@@ -5,26 +5,26 @@
   freezegun,
   hatch-regex-commit,
   hatchling,
-  httpx,
+  httpx2,
   lib,
   ms-cv,
   platformdirs,
   pydantic,
   pytest-asyncio,
   pytestCheckHook,
-  respx,
+  respx2,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "python-xbox";
-  version = "0.4.0";
+  version = "0.4.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tr4nt0r";
     repo = "python-xbox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y2dwurzhqHg6MewY65YwX7axc8tLrfkFLQGlAJFLUIo=";
+    hash = "sha256-WC0ESxdi5HiEhiCgU2m9fWcNIVewBw7cZ/lJkAKdk4E=";
   };
 
   build-system = [
@@ -32,13 +32,9 @@ buildPythonPackage (finalAttrs: {
     hatchling
   ];
 
-  pythonRelaxDeps = [
-    "pydantic"
-  ];
-
   dependencies = [
     cryptography
-    httpx
+    httpx2
     ms-cv
     pydantic
   ];
@@ -55,7 +51,7 @@ buildPythonPackage (finalAttrs: {
     freezegun
     pytest-asyncio
     pytestCheckHook
-    respx
+    respx2
   ];
 
   meta = {

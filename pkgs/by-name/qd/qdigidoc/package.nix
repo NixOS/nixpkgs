@@ -12,19 +12,23 @@
   openssl,
   pcsclite,
   qt6,
+  wrapGAppsHook3,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "qdigidoc";
-  version = "4.9.1";
+  version = "4.11.2";
 
   src = fetchFromGitHub {
     owner = "open-eid";
     repo = "DigiDoc4-Client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sp+qlWtsMZHyoG0OVKbhalgak5KIx7C7Rpp0PbKVxK8=";
+    hash = "sha256-T/AjKYxh7vQbLTH9uLWbf1iUMSRcnDEROgp4RGlgQBQ=";
     fetchSubmodules = true;
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
@@ -32,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     qt6.qttools
     qt6.wrapQtAppsHook
+    # workaround for https://github.com/NixOS/nixpkgs/issues/149812
+    wrapGAppsHook3
   ];
 
   buildInputs = [
@@ -47,15 +53,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   # qdigidoc needs a (somewhat recent) config, as well as a TSL list for signing to work.
   # To refresh, re-fetch and update what's in the vendor/ directory.
-  cmakeFlags = [
-    # If not provided before the build, qdigidoc tries to download a TSL list during the build.
-    # We pass it in via TSL_URL, fetched from https://ec.europa.eu/tools/lotl/eu-lotl.xml.
-    "-DTSL_URL=file://${./vendor/eu-lotl.xml}"
-    # `config.{json,pub,rsa}`, from https://id.eesti.ee/config.{json,pub,rsa}.
-    # The build system also looks for `config.{pub,rsa}` in the same directory,
-    # all three files need to be present.
-    "-DCONFIG_URL=file://${./vendor}/config.json"
-  ];
+  # Otherwise it tries to download it during the build, which won't work.
+  # Also see https://github.com/open-eid/DigiDoc4-Client/wiki/DeveloperTips
+  #
+  # Sources (and vendored as they change over time):
+  #  - https://ec.europa.eu/tools/lotl/eu-lotl.xml
+  #  - https://sr.riik.ee/tsl/estonian-tsl.xml
+  #  - https://id.eesti.ee/config.{json,ecc.ecpub}
+  postUnpack = ''
+    cp ${./vendor/eu-lotl.xml} source/client/eu-lotl.xml
+    cp ${./vendor/estonian-tsl.xml} source/client/EE.xml
+    cp ${./vendor/config.json} source/common/config.json
+    cp ${./vendor/config.ecc} source/common/config.ecc
+    cp ${./vendor/config.ecpub} source/common/config.ecpub
+  '';
 
   # qdigidoc4's `QPKCS11::reload()` dlopen()s "opensc-pkcs11.so" in QLibrary,
   # i.e. OpenSC's module is searched for in libQt5Core's DT_RUNPATH and fixing
@@ -64,7 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
   # LD_LIBRARY_PATH takes precedence for all calling objects, see dlopen(3).
   # https://github.com/open-eid/cmake/pull/35 might be an alternative.
   qtWrapperArgs = [
-    "--prefix LD_LIBRARY_PATH : ${opensc}/lib/pkcs11/"
+    "--prefix"
+    "LD_LIBRARY_PATH"
+    ":"
+    "${opensc}/lib/pkcs11/"
   ];
 
   meta = {

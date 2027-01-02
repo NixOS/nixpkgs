@@ -9,12 +9,12 @@
 
 buildPythonPackage rec {
   pname = "xlsx2csv";
-  version = "0.8.6";
+  version = "0.8.8";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-YY/FAmEoYN6KuOPWGV6Z7zMv/8aDN/a4nllpCq0NILU=";
+    hash = "sha256-43kx/GzbRLtV/P6or/0ytLwA60yO7q2O4Y6OvaHsl9E=";
   };
 
   nativeBuildInputs = [

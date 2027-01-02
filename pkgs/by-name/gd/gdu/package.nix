@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gdu";
-  version = "5.38.0";
+  version = "6.0.0";
 
   src = fetchFromGitHub {
     owner = "dundee";
     repo = "gdu";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yH0pcbw03yZXft7i93w8Rx+iR20xLJjjO7EfKoAnkao=";
+    hash = "sha256-xwufYmJ1qNyGBABF8eByd3h8HpKHQnFkBkQsBRjfH+4=";
   };
 
-  vendorHash = "sha256-zdWtDT+0Q0+6knzLrgfge+s3Np3sU+q2WG7lxEERCtQ=";
+  vendorHash = "sha256-3pUuP5hID3ifmaxj6ooFLMhJuRZq46c8p4dKActqVy0=";
 
   nativeBuildInputs = [
     installShellFiles

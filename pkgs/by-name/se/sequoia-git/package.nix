@@ -1,9 +1,10 @@
 {
   lib,
+  libgit2,
   rustPlatform,
   fetchFromGitLab,
   openssl,
-  nettle,
+  nettle_3,
   sqlite,
   pkg-config,
   installShellFiles,
@@ -26,8 +27,9 @@ rustPlatform.buildRustPackage (final: {
   cargoHash = "sha256-/9/nTqCRi74TMToWQjtnnzQ8en+nqKT8gUipNcHTxvs=";
 
   buildInputs = [
+    libgit2
     openssl.dev
-    nettle.dev
+    nettle_3.dev
     sqlite.dev
   ];
 

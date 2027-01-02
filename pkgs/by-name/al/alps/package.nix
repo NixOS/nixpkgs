@@ -1,22 +1,25 @@
 {
   lib,
+  stdenv,
   buildGoModule,
   buildNpmPackage,
   fetchFromGitHub,
   nixosTests,
   util-linux,
   versionCheckHook,
+  nix-update-script,
 }:
 buildGoModule (finalAttrs: {
   pname = "alps";
-  version = "1";
+  version = "1.5.5";
   __structuredAttrs = true;
+  __darwinAllowLocalNetworking = true;
 
   src = fetchFromGitHub {
     owner = "migadu";
     repo = "alps";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uzr0N50qKpIoOr7YFfuhnJ/CTaMvcP7TZujM5YpklMs=";
+    hash = "sha256-5GsSy89+dpFdqhPPC739llVZoypliPCsYOkXk58wRrk=";
   };
 
   postPatch = ''
@@ -28,7 +31,7 @@ buildGoModule (finalAttrs: {
     cp -r ${finalAttrs.passthru.frontend} frontend/dist
   '';
 
-  vendorHash = "sha256-Nm9TC0j/PSraO1AtxUJmFQWdhdLzeLP0CXY0FZZ6pV8=";
+  vendorHash = "sha256-5YXbKhJ4JZXAdh4/RgRG+XO+iHHXQB2FWMYKZRiBlp4=";
 
   subPackages = [ "cmd/alps" ];
 
@@ -36,6 +39,22 @@ buildGoModule (finalAttrs: {
     "-s"
     "-X main.version=${finalAttrs.version}"
   ];
+
+  checkFlags =
+    let
+      skippedDarwinTests = [
+        # pledgePaths stats /etc, which fails with EPERM in the Darwin sandbox
+        "TestPledgeKeepsTheLogVisibleFromTheFirstUnveil"
+        "TestPledgeLogPathUsesRealNames"
+        "TestPledgeNeedsATempDirectoryBelowRoot"
+        "TestPledgeZoneSourcesAreReadOnly"
+        "TestPledgeOnlyReadsAssetsOfLoadedPlugins"
+        "TestPledgeChecksLinksEvenWhenAssetsAreMissing"
+      ];
+    in
+    lib.optionals stdenv.hostPlatform.isDarwin [
+      "-skip=^${lib.concatStringsSep "$|^" skippedDarwinTests}$"
+    ];
 
   postInstall = ''
     install -Dm644 -t "$out/lib/systemd/system/" dist/alps.service
@@ -51,7 +70,7 @@ buildGoModule (finalAttrs: {
       inherit (finalAttrs) version src;
       sourceRoot = "${finalAttrs'.src.name}/frontend";
 
-      npmDepsHash = "sha256-gR9leLQSPo/qBNf6Yy1b2klawwuhKIvofCSPYkHOJKk=";
+      npmDepsHash = "sha256-7SoaHOqs1dh6Dd4OEH2XA2qPytfY8czFJX152EljW0I=";
 
       postPatch = ''
         rm -r dist
@@ -67,6 +86,7 @@ buildGoModule (finalAttrs: {
       '';
     });
     tests = { inherit (nixosTests) alps; };
+    updateScript = nix-update-script { extraArgs = [ "--subpackage=frontend" ]; };
   };
 
   meta = {

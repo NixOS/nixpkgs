@@ -19,6 +19,12 @@ mkLibretroCore {
     hash = "sha256-hewHELQM+snFUDEwhzOapZbhcv0oHv1s0QHjn/FpNWg=";
   };
 
+  # Use the deployment target of nixpkgs
+  postPatch = ''
+    substituteInPlace desmume/src/frontend/libretro/Makefile.libretro \
+      --replace-fail '-mmacosx-version-min=10.7' ""
+  '';
+
   extraBuildInputs = [
     libpcap
     libGLU

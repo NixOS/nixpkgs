@@ -69,7 +69,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   postPatch = ''
     touch zen/warn_static.h
+    substituteInPlace FreeFileSync/Source/Makefile FreeFileSync/Source/RealTimeSync/Makefile \
+      --replace-fail "wx-config" "${lib.getExe' (lib.getDev wxwidgets_3_3_4) "wx-config"}"
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     copyDesktopItems

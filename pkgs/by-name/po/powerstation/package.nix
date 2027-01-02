@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "powerstation";
-  version = "0.8.4";
+  version = "0.10.3";
 
   src = fetchFromGitHub {
     owner = "ShadowBlip";
     repo = "PowerStation";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BrldZ2adw+tQKjm83E7PTFDMVwp7In0ggwOu+dAR+Hs=";
+    hash = "sha256-qNYZHvYrXIzLHlbaLp/LdFodf2/6wj/1qsc0lcl0xRQ=";
   };
 
-  cargoHash = "sha256-DFYgJMgpD9Y8f6FFxtugZC9pHyUIspHXGkr/WZ/R05k=";
+  cargoHash = "sha256-RnjjVshq0QKSx/FuL5X6qMCPEwqMKlflSSN3p0Nh4TI=";
 
   nativeBuildInputs = [
     cmake

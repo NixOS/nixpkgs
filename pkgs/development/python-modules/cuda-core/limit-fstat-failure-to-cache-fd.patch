@@ -1,0 +1,15 @@
+--- a/tests/test_program_cache.py
++++ b/tests/test_program_cache.py
+@@ -2163,9 +2163,11 @@
+             closed_fds.append(fd)
+             return real_close(fd)
+
+-        # os.fstat runs only in the atime bump here; the wrapper forces and confirms the swallowed failure.
+         fstat_calls = []
++        real_fstat = _os.fstat
+
+         def _failing_fstat(fd):
++            if fd not in opened_fds or fd in closed_fds:
++                return real_fstat(fd)
+             fstat_calls.append(fd)
+             raise OSError("fstat refused")

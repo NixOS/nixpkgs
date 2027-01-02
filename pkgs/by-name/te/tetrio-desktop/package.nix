@@ -2,7 +2,6 @@
   stdenv,
   lib,
   fetchzip,
-  fetchurl,
   dpkg,
   makeWrapper,
   addDriverRunpath,
@@ -15,17 +14,23 @@
 let
   inherit (stdenv.hostPlatform) isDarwin system;
 
-  version = "10";
+  version = "11";
 
   srcs = {
     x86_64-linux = fetchzip {
       url = "https://tetr.io/about/desktop/builds/${version}/TETR.IO%20Setup.deb";
-      hash = "sha256-2FtFCajNEj7O8DGangDecs2yeKbufYLx1aZb3ShnYvw=";
+      hash = "sha256-/PYQXtzcIdAdJGycrrRDSsNPmPHehOGdFY2YdVv02Lc=";
       nativeBuildInputs = [ dpkg ];
     };
-    aarch64-darwin = fetchurl {
+    aarch64-darwin = fetchzip {
       url = "https://tetr.io/about/desktop/builds/${version}/TETR.IO%20Setup%20arm64.dmg";
-      hash = "sha256-PbK9XEynpii35p6DQYiPbaRM4guPazWd5N4Dr2O4H24=";
+      hash = "sha256-KDWE+cizUwH6nZeu4gUYrqZnqwu1AaddKFjObHF+yus=";
+      nativeBuildInputs = [ _7zz ];
+      stripRoot = false;
+      # remove symlink into build directory
+      postFetch = ''
+        rm "$out/Applications"
+      '';
     };
   };
 in
@@ -35,21 +40,15 @@ stdenv.mkDerivation {
 
   src = srcs.${system} or (throw "Unsupported system: ${system}");
 
-  nativeBuildInputs = lib.optionals (!isDarwin) [ makeWrapper ] ++ lib.optionals isDarwin [ _7zz ];
-
-  sourceRoot = lib.optionalString isDarwin "TETR.IO.app";
-
-  unpackPhase = lib.optionalString isDarwin ''
-    7zz x $src
-  '';
+  nativeBuildInputs = lib.optionals (!isDarwin) [ makeWrapper ];
 
   installPhase =
     if isDarwin then
       ''
         runHook preInstall
 
-        mkdir -p "$out/Applications/TETR.IO.app"
-        cp -R . "$out/Applications/TETR.IO.app"
+        mkdir -p "$out/Applications"
+        cp -R TETR.IO.app "$out/Applications"
 
         ${lib.optionalString withTetrioPlus ''
           cp ${tetrio-plus} "$out/Applications/TETR.IO.app/Contents/Resources/app.asar"
@@ -95,11 +94,16 @@ stdenv.mkDerivation {
       Play multiplayer games against friends and foes all over the world, or claim a spot on the leaderboards - the stacker future is yours!
     '';
     mainProgram = "tetrio";
+    mainDarwinApp = "TETR.IO.app";
     maintainers = with lib.maintainers; [
       huantian
       anish
+      rozodru
     ];
-    platforms = [ "x86_64-linux" ] ++ lib.platforms.darwin;
+    platforms = [
+      "x86_64-linux"
+      "aarch64-darwin"
+    ];
     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
   };
 }

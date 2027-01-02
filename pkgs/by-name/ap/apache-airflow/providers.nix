@@ -1024,7 +1024,7 @@
       "asyncssh"
       "paramiko"
       "pysftp"
-      "sshfs"
+      "sshfs-fuse"
     ];
     imports = [
       "airflow.providers.sftp"

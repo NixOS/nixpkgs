@@ -23,11 +23,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "libaom";
-  version = "3.15.1";
+  version = "3.15.3";
 
   src = fetchzip {
     url = "https://aomedia.googlesource.com/aom/+archive/v${finalAttrs.version}.tar.gz";
-    hash = "sha256-TlAgiu+vv2DkxVYvnPyX4UqYFyewkSuNB73gZCifCYM=";
+    hash = "sha256-W5QP/ZalLyiSOlu1KuQSLas3Xf3/3KF2mxvP+W0+xHI=";
     stripRoot = false;
   };
 

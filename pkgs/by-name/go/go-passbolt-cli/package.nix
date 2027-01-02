@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-passbolt-cli";
-  version = "0.5.2";
+  version = "0.5.4";
 
   src = fetchFromGitHub {
     owner = "passbolt";
     repo = "go-passbolt-cli";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-lfqULGYIr8b/UCvoOITg7Zrp8ZvftzO6NaHz74eWbA8=";
+    hash = "sha256-34Z76k/ootk8e4gmfzAiUJ4E3KtnU3efEUNIiGZxcf4=";
   };
 
-  vendorHash = "sha256-GzbClXk4GklUwKCgweKxtUEp3MBGPCWw56mRT9IRdh0=";
+  vendorHash = "sha256-kpzu4+bSsf1nKPu/XBqjvKuPXBjoimxJuu42OmC9Q94=";
 
   ldflags = [
     "-X=main.version=${finalAttrs.version}"

@@ -1,12 +1,14 @@
 {
   lib,
   fetchFromGitHub,
+  fetchpatch2,
   stdenv,
   # for passthru.plugins
   pkgs,
   # nativeBuildInputs
   cmake,
   pkg-config,
+  wrapGAppsHook3,
   # Qt
   qt6,
   # buildInputs
@@ -28,12 +30,24 @@ let
       fetchSubmodules = true;
     };
 
+    patches = [
+      # Fix uic rejecting AddressableItemList<> with Qt 6.12
+      # https://github.com/rizinorg/cutter/pull/3670
+      (fetchpatch2 {
+        url = "https://github.com/rizinorg/cutter/commit/bfb65782c0b3e4df4e2f0e4f5284c51848bb8358.patch?full_index=1";
+        hash = "sha256-JiJdsleg+tJrRMMQA6EEGM354HCb+dQDeImfr/MYUpc=";
+      })
+    ];
+
     nativeBuildInputs = [
       cmake
       pkg-config
       python3
       python3.pkgs.shiboken6-generator
       qt6.wrapQtAppsHook
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      wrapGAppsHook3
     ];
 
     propagatedBuildInputs = [
@@ -64,6 +78,11 @@ let
 
     preBuild = ''
       qtWrapperArgs+=(--prefix PYTHONPATH : "$PYTHONPATH")
+    '';
+
+    dontWrapGApps = true;
+    preFixup = ''
+      qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
     '';
 
     passthru = rec {

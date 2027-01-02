@@ -7,17 +7,17 @@
 
 php.buildComposerProject2 (finalAttrs: {
   pname = "davis";
-  version = "5.5.0";
+  version = "5.6.4";
 
   src = fetchFromGitHub {
     owner = "tchapi";
     repo = "davis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WCAh4oa8pf37U+GNyxkkYDhg3e9qrFaEdvMjootH5es=";
+    hash = "sha256-sPOSqNh0iDXEg99gaUE6acGX1x6CeiWmX4Gm/44D1Z0=";
   };
 
   composerNoPlugins = false;
-  vendorHash = "sha256-bGptcLN1z0tWbCKh6G5vh67FHAowz3AmEHnZ6WY1EQc=";
+  vendorHash = "sha256-KNe7i5aIlMLbvDjRtukW359LLiYPP+o1IOEuFP81sLg=";
 
   postInstall = ''
     chmod -R u+w $out/share

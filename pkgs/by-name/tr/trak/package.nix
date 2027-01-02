@@ -5,7 +5,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "trak";
+  pname = "trakcli";
   version = "0.0.5";
   pyproject = true;
 
@@ -17,6 +17,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   };
 
   sourceRoot = "${finalAttrs.src.name}/cli";
+
+  nativeBuildInputs = [ python3Packages.pyprojectVersionPatchHook ];
 
   dependencies = with python3Packages; [
     questionary

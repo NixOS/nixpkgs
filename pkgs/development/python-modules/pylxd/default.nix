@@ -4,30 +4,27 @@
   cryptography,
   ddt,
   fetchFromGitHub,
-  mock-services,
   pytestCheckHook,
   python-dateutil,
   requests,
   urllib3,
+  requests-mock,
   requests-toolbelt,
-  requests-unixsocket,
   setuptools,
   ws4py,
 }:
 
 buildPythonPackage rec {
   pname = "pylxd";
-  version = "2.4.0";
+  version = "2.4.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "canonical";
     repo = "pylxd";
     tag = version;
-    hash = "sha256-s3BdHZFNkXRT1MoLQCQ4+XPPFanZNZVgOSmYhJkx7JE=";
+    hash = "sha256-q5/hYmfmXTWDNMIHF26ri/qtzMC0xRIz3CoHfGqQVXc=";
   };
-
-  pythonRelaxDeps = [ "urllib3" ];
 
   build-system = [ setuptools ];
 
@@ -36,21 +33,17 @@ buildPythonPackage rec {
     python-dateutil
     requests
     requests-toolbelt
-    requests-unixsocket
     urllib3
     ws4py
   ];
 
   nativeCheckInputs = [
     ddt
-    mock-services
     pytestCheckHook
+    requests-mock
   ];
 
-  disabledTestPaths = [
-    "integration"
-    "migration"
-  ];
+  disabledTestPaths = [ "integration" ];
 
   pythonImportsCheck = [ "pylxd" ];
 

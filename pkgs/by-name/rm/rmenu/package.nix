@@ -42,6 +42,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-FIlFy3/Hih40My5fTykYjvaQEmnB3ZC5vX3lfKdW9Gk=";
 
+  # Fix build with rust ≥1.100, fixed in ashpd 0.8.2
+  postPatch = ''
+    substituteInPlace $cargoDepsCopy/*/ashpd-*/src/desktop/clipboard.rs \
+      --replace-fail 'self.0.call("SetSelection"' 'self.0.call::<()>("SetSelection"'
+  '';
+
   postInstall = ''
     # copy themes and plugins
     mkdir -p $out/themes $out/plugins/css

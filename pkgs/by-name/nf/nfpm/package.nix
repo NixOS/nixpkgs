@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "nfpm";
-  version = "2.48.0";
+  version = "2.49.2";
 
   src = fetchFromGitHub {
     owner = "goreleaser";
     repo = "nfpm";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-LzDXS/FezVb8VAmoQbqVXkZCXOc+mV8i7PPN3+D7LPg=";
+    hash = "sha256-ORRg2adMzLwM+MDu9B25x+dbJNlgo69Ecw+peB8mwWk=";
   };
 
-  vendorHash = "sha256-QkmKBFTb94VJYVwdf4GMLDoR5Q76YEJM2DuxsueockQ=";
+  vendorHash = "sha256-Joyrjhg+sldQTl2TkTn5gxaHB8D5pkYnaK9NE5N3pT0=";
 
   ldflags = [
     "-s"
@@ -40,6 +40,8 @@ buildGoModule (finalAttrs: {
         --fish <(${emulator} $out/bin/nfpm completion fish) \
         --zsh  <(${emulator} $out/bin/nfpm completion zsh)
     '';
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Simple deb and rpm packager written in Go";

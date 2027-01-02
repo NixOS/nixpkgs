@@ -22,14 +22,15 @@ Defaults to `true`.
 Flags to pass to the {command}`npm prune` call for the `node_modules` of the package.
 Defaults to `--omit=dev --no-save` which cannot be modified.
 
+#### `npmFlags` {#npm-install-hook-global-flags}
+
+Flags to pass to all npm commands.
+
 #### `dontNpmInstall` {#npm-install-hook-dont}
 
 Controls whether `npmInstallHook` is enabled or not.
 Defaults to `true`, so the hook will run.
 
-### Honored Variables {#npm-install-hook-honored-variables}
+#### `npmWorkspace` {#npm-install-hook-workspace}
 
-The following variables are honored by the `npmInstallHook`.
-
-- [`npmWorkspace`](#javascript-buildNpmPackage-npmWorkspace)
-- [`npmFlags`](#javascript-buildNpmPackage-npmFlags)
+The workspace directory within the project to install.

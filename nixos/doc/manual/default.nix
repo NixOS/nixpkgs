@@ -12,7 +12,7 @@
 }:
 
 let
-  inherit (pkgs) buildPackages runCommand docbook_xsl_ns;
+  inherit (pkgs) buildPackages runCommand docbook-xsl-ns;
 
   inherit (pkgs.lib)
     evalModules
@@ -24,6 +24,8 @@ let
     types
     mkOption
     escapeShellArg
+    escapeShellArgs
+    optional
     concatMapStringsSep
     sortOn
     sourceFilesBySuffices
@@ -179,6 +181,25 @@ let
       };
   };
 
+  renderArgs = [
+    "--manpage-urls=${manpageUrls}"
+  ]
+  ++ optional checkRedirects "--redirects=${./redirects.json}"
+  ++ [
+    "--revision=${revision}"
+    "--generator=nixos-render-docs ${pkgs.lib.version}"
+    "--stylesheet=style.css"
+    "--stylesheet=highlightjs/mono-blue.css"
+    "--script=./highlightjs/highlight.pack.js"
+    "--script=./highlightjs/loader.js"
+    "--script=./anchor.min.js"
+    "--script=./anchor-use.js"
+    "--sidebar-depth=4"
+    "--header=${./header.html}"
+    "--no-navheader"
+    "--experimental-config=nav.json"
+  ];
+
 in
 rec {
   inherit (optionsDoc) optionsJSON optionsNix optionsDocBook;
@@ -206,20 +227,7 @@ rec {
         ${prepareManualFromMD}
 
         nixos-render-docs -j $NIX_BUILD_CORES manual html \
-          --manpage-urls ${manpageUrls} \
-          ${if checkRedirects then "--redirects ${./redirects.json}" else ""} \
-          --revision ${escapeShellArg revision} \
-          --generator "nixos-render-docs ${pkgs.lib.version}" \
-          --stylesheet style.css \
-          --stylesheet highlightjs/mono-blue.css \
-          --script ./highlightjs/highlight.pack.js \
-          --script ./highlightjs/loader.js \
-          --script ./anchor.min.js \
-          --script ./anchor-use.js \
-          --sidebar-depth 4 \
-          --header ${./header.html}\
-          --no-navheader \
-          --experimental-config nav.json \
+          ${escapeShellArgs renderArgs} \
           ./manual.md \
           $dst/${common.indexPath}
 
@@ -229,6 +237,22 @@ rec {
         echo "nix-build out $out" >> $out/nix-support/hydra-build-products
         echo "doc manual $dst" >> $out/nix-support/hydra-build-products
       ''; # */
+
+  manualLocations =
+    runCommand "nixos-manual-locations"
+      {
+        nativeBuildInputs = [ buildPackages.nixos-render-docs ];
+        inputs = sourceFilesBySuffices ./. [ ".md" ];
+      }
+      ''
+        ${prepareManualFromMD}
+
+        nixos-render-docs -j $NIX_BUILD_CORES manual html \
+          ${escapeShellArgs renderArgs} \
+          --dump-locations \
+          ./manual.md \
+          ${common.indexPath} > $out
+      '';
 
   # Alias for backward compatibility. TODO(@oxij): remove eventually.
   manual = manualHTML;
@@ -276,7 +300,7 @@ rec {
         printf "%s" "$doc" | xsltproc \
           --param chapter.autolabel 0 \
           --nonet --xinclude --output $dst/epub/ \
-          ${docbook_xsl_ns}/xml/xsl/docbook/epub/docbook.xsl \
+          ${docbook-xsl-ns}/xml/xsl/docbook/epub/docbook.xsl \
           -
 
         echo "application/epub+zip" > mimetype

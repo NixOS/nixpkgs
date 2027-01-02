@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mo";
-  version = "3.0.5";
+  version = "4.1.1";
 
   src = fetchFromGitHub {
     owner = "tests-always-included";
     repo = "mo";
     rev = finalAttrs.version;
-    hash = "sha256-CFAvTpziKzSkdomvCf8PPXYbYcJxjB4EValz2RdD2b0=";
+    hash = "sha256-Bp5ssRSvd0RNpXHlAAvgYT111cJSeb21Kxm5KiRk3S4=";
   };
 
   dontConfigure = true;

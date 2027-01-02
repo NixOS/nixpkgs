@@ -67,6 +67,7 @@ let
     "systemd-udevd-kernel.socket"
     "systemd-udevd-varlink.socket"
     "systemd-udevd.service"
+    "systemd-udev-load-credentials.service"
   ]
   ++ (optional (!config.boot.isContainer) "systemd-udev-trigger.service")
   ++ [
@@ -78,10 +79,13 @@ let
     "bluetooth.target"
     "printer.target"
     "smartcard.target"
-
+  ]
+  ++ optionals cfg.package.withKmod [
     # Kernel module loading.
     "systemd-modules-load.service"
     "kmod-static-nodes.service"
+  ]
+  ++ [
     "modprobe@.service"
 
     # Filesystems.
@@ -89,8 +93,10 @@ let
     "systemd-fsck-root.service"
     "systemd-growfs@.service"
     "systemd-growfs-root.service"
+    "systemd-loop@.service"
     "systemd-remount-fs.service"
     "systemd-pstore.service"
+    "systemd-validatefs@.service"
     "local-fs.target"
     "local-fs-pre.target"
     "remote-fs.target"
@@ -192,6 +198,9 @@ let
   ++ optionals cfg.package.withNspawn [
     "systemd-nspawn@.service"
   ]
+  ++ optionals cfg.package.withVmspawn [
+    "systemd-vmspawn@.service"
+  ]
   ++ [
     # Misc.
     "systemd-sysctl.service"
@@ -259,23 +268,7 @@ in
 
   options.systemd = {
 
-    package = mkPackageOption pkgs "systemd" { } // {
-      # HORRIBLE HACK
-      # Put back the patch that completely broke most networkd setups.
-      # This needs to be reverted and either reinstated in the package
-      # proper, or fixed within the networkd NixOS module, but right now
-      # we just need things to stop being on fire. -K900
-      #
-      # DO NOT remove this without verifying at least
-      # nixosTests.predictable-interface-names.predictableNetworkdSystemdStage1
-      apply =
-        pkg:
-        pkg.overrideAttrs (prevAttrs: {
-          patches = prevAttrs.patches or [ ] ++ [
-            ./systemd-search-path.patch
-          ];
-        });
-    };
+    package = mkPackageOption pkgs "systemd" { };
 
     enableStrictShellChecks = mkEnableOption "" // {
       description = ''
@@ -625,7 +618,7 @@ in
     system.nssDatabases = {
       hosts = (
         mkMerge [
-          (mkOrder 400 [ "mymachines" ]) # 400 to ensure it comes before resolve (which is 501)
+          (mkIf cfg.package.withMachined (mkOrder 400 [ "mymachines" ])) # 400 to ensure it comes before resolve (which is 501)
           (mkOrder 999 [ "myhostname" ]) # after files (which is 998), but before regular nss modules
         ]
       );
@@ -640,6 +633,11 @@ in
         ]
       );
       shadow = (
+        mkMerge [
+          (mkAfter [ "systemd" ])
+        ]
+      );
+      gshadow = (
         mkMerge [
           (mkAfter [ "systemd" ])
         ]
@@ -804,27 +802,6 @@ in
       PATH = lib.makeBinPath cfg.generatorPath;
     };
 
-    system.requiredKernelConfig = map config.lib.kernelConfig.isEnabled [
-      "DEVTMPFS"
-      "CGROUPS"
-      "INOTIFY_USER"
-      "SIGNALFD"
-      "TIMERFD"
-      "EPOLL"
-      "NET"
-      "SYSFS"
-      "PROC_FS"
-      "FHANDLE"
-      "CRYPTO_USER_API_HASH"
-      "CRYPTO_HMAC"
-      "CRYPTO_SHA256"
-      "DMIID"
-      "AUTOFS_FS"
-      "TMPFS_POSIX_ACL"
-      "TMPFS_XATTR"
-      "SECCOMP"
-    ];
-
     # Generate timer units for all services that have a ‘startAt’ value.
     systemd.timers = mapAttrs (name: service: {
       wantedBy = [ "timers.target" ];
@@ -940,7 +917,10 @@ in
     # https://github.com/systemd/systemd/blob/v259.3/src/vmspawn/vmspawn.c#L2662
     # this service is used, for example, when NixOS is started via systemd-vmspawn
     systemd.services."sshd-vsock@" = mkIf config.services.openssh.enable {
-      serviceConfig.ExecSearchPath = "${config.services.openssh.package}/bin";
+      serviceConfig.ExecSearchPath = lib.makeBinPath [
+        config.services.openssh.package
+        cfg.package
+      ];
       overrideStrategy = "asDropin";
     };
 

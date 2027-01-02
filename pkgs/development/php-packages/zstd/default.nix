@@ -6,18 +6,15 @@
   fetchFromGitHub,
 }:
 
-let
-  version = "0.18.0";
-in
-buildPecl {
-  inherit version;
+buildPecl (finalAttrs: {
   pname = "zstd";
+  version = "0.19.1";
 
   src = fetchFromGitHub {
     owner = "kjdev";
     repo = "php-ext-zstd";
-    tag = version;
-    hash = "sha256-3uTuAfHSeLKMbaRkUMUo3WWA4oGT7nXqXWlB1DUfzao=";
+    tag = finalAttrs.version;
+    hash = "sha256-Sez7Kj8MTLkv3dCMmnzcsrMAxNIOdBtVw/hX1plVafU=";
   };
 
   nativeBuildInputs = [ pkg-config ];
@@ -32,4 +29,4 @@ buildPecl {
     homepage = "https://github.com/kjdev/php-ext-zstd";
     maintainers = [ ];
   };
-}
+})

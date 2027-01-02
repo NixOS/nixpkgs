@@ -5,8 +5,8 @@ let
 in
 {
   mir = common {
-    version = "2.30.0";
-    hash = "sha256-CnOvTmQQlICd6Jn+NfXCjuYS0CouXuJggDnSt0by6kI=";
+    version = "2.32.0";
+    hash = "sha256-gIv45bw1UmrmNTMHZCf13skZT2ucp/fyyzSyEKFIGgo=";
     cargoHash = "sha256-w4KLBUJBfdNn0zN9bPBM/rCIsK+ofzlCR/C/uYfZU3E=";
   };
 

@@ -29,16 +29,22 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bambi";
-  version = "0.21.0";
+  version = "0.22.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bambinos";
     repo = "bambi";
     tag = finalAttrs.version;
-    hash = "sha256-1+NtsjGjVJLVqKD84IqpOoS2btON3hpHM2YI/pqmEN8=";
+    hash = "sha256-nCgJZNCvmIqBoRrZdZYMXp8NsUN8QPuVVSl8cWdU0rg=";
   };
+
+  patches = [
+    # PyMC 6.5.1 removed `drop_first` from `pm.gp.HSGP`.
+    # Apply it in Bambi instead to preserve model building and prediction behavior.
+    # https://github.com/pymc-devs/pymc/commit/2cc0afecbe6e3bb32ca363e3b9fa6c66fa357579
+    ./hsgp-drop-first.patch
+  ];
 
   build-system = [
     setuptools
@@ -133,7 +139,7 @@ buildPythonPackage (finalAttrs: {
     "test_with_groups"
     "test_with_user_values"
   ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Python crash (in matplotlib)
     # Fatal Python error: Aborted
     "test_categorical_response"

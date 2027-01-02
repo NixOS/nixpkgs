@@ -43,6 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail "support/genver.sh" "echo ${finalAttrs.version}"
     substituteInPlace man/Makefile.am \
       --replace-fail "docbook2man" "docbook2man --sgml"
+
+    # fixes a segfault when using the short form -C option,
+    # from https://github.com/NetworkBlockDevice/nbd/pull/204
+    substituteInPlace args.c \
+      --replace-fail \
+      'static const char *short_opts = "-B:b:c:d:gH:hlnN:PpRSst:uVxy:T:C"' \
+      'static const char *short_opts = "-B:b:c:d:gH:hlnN:PpRSst:uVxy:T:C:"'
   '';
 
   nativeBuildInputs = [
@@ -67,6 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
     which
   ];
 
+  strictDeps = true;
+
   configureFlags = [
     "--sysconfdir=/etc"
   ];
@@ -81,6 +90,8 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     test = nixosTests.nbd;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://nbd.sourceforge.io/";

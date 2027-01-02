@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "cameradar";
-  version = "6.2.1";
+  version = "6.2.2";
 
   src = fetchFromGitHub {
     owner = "Ullaakut";
     repo = "cameradar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-t6xB5llBouAJqhrRDXlvyeplsq3wUKnOBbNj/TSbP0I=";
+    hash = "sha256-8nd8Q9eiY0o6/UKqXq0eDC/7L3fA4f0n+mJ26Mpldg0=";
   };
 
-  vendorHash = "sha256-f5N0Vu0cy9Eoxhp487unP8sVwuFRGEi5GFTQmkdoDxI=";
+  vendorHash = "sha256-csqjg1N8Yedj7oHlTlxAMUd1LCIUDeaShV2Cl+vAgKo=";
 
   nativeBuildInputs = [ pkg-config ];
 

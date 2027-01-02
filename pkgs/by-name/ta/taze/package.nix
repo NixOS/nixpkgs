@@ -12,20 +12,20 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "taze";
-  version = "21.2.0";
+  version = "21.4.0";
 
   src = fetchFromGitHub {
-    owner = "antfu-collective";
+    owner = "made-in-common";
     repo = "taze";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-raAtOH9fVaN8BuQASXailJLMWKUKi0zhZ+/rECcgAQo=";
+    hash = "sha256-IYKlYlKIzVT2WtNa7ZSjTF1lS5sw9VbvO25tRCmvjS8=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-aML7uHmW3JWYkCaZnQV1OnVWiueQZ3ilT9KH6l6vGJA=";
+    hash = "sha256-rTafFPiY8aG5x4vdxxwzf/dW1gHEm1DGR53enIuMrRM=";
   };
 
   nativeBuildInputs = [
@@ -63,8 +63,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Modern cli tool that keeps your deps fresh";
-    homepage = "https://github.com/antfu-collective/taze";
-    changelog = "https://github.com/antfu-collective/taze/releases/tag/v${finalAttrs.version}";
+    homepage = "https://github.com/made-in-common/taze";
+    changelog = "https://github.com/made-in-common/taze/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ xiaoxiangmoe ];
     mainProgram = "taze";

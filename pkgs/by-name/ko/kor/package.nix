@@ -8,16 +8,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kor";
-  version = "0.6.9";
+  version = "0.8.0";
 
   src = fetchFromGitHub {
     owner = "yonahd";
     repo = "kor";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-z+ZZ97sHoHhpfKMzNn5oAJtuvRaDAN2cFT8IoZvggr4=";
+    hash = "sha256-Cj2O0cHNaFW8LFwC7FCGg7Y6gkV7QVPuB1LyIPOATgg=";
   };
 
-  vendorHash = "sha256-ff2MF/2kPczKLpvbfi9WsCMi1zSzZbtrMysaF1t2b38=";
+  vendorHash = "sha256-KaKIp8x1M37pHtvXd79QMkTcj6xJulUcn6Sxk/y/GKM=";
 
   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
 

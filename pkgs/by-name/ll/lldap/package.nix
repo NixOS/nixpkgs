@@ -3,6 +3,10 @@
   fetchFromGitHub,
   lib,
   makeWrapper,
+  pkg-config,
+  aws-lc,
+  sqlite,
+  zstd,
   nixosTests,
   rustPlatform,
   rustc,
@@ -16,16 +20,16 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lldap";
-  version = "0.6.3";
+  version = "0.6.4";
 
   src = fetchFromGitHub {
     owner = "lldap";
     repo = "lldap";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-EafYBCorK5t8ZLoXTjqLg+Q6GDRZjalpRqSoVySdpOk=";
+    hash = "sha256-xRJ8hMuM7kBKzAEUg44iWiCAEghtHshsTEORrd3sba0=";
   };
 
-  cargoHash = "sha256-GhSoPDMsWRuW6SYS/QTPgsA7fBFup5C5+DBqnlFqwlQ=";
+  cargoHash = "sha256-fj4l9Feb7OITvfyJWsZcMn96w5LgzBCdpR5tQiKcWEU=";
   ## workaround for overrideAttrs on buildRustPackage
   ## see https://discourse.nixos.org/t/is-it-possible-to-override-cargosha256-in-buildrustpackage/4393/3
   cargoDeps = rustPlatform.fetchCargoVendor {
@@ -43,7 +47,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "lldap_set_password"
   ];
 
-  nativeBuildInputs = [ makeWrapper ];
+  nativeBuildInputs = [
+    makeWrapper
+    pkg-config
+  ];
+
+  buildInputs = [
+    aws-lc
+    sqlite
+    zstd
+  ];
+
   postInstall = ''
     wrapProgram $out/bin/lldap \
       --set LLDAP_ASSETS_PATH ${finalAttrs.finalPackage.frontend}

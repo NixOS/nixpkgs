@@ -12,7 +12,7 @@
 
 crystal.buildCrystalPackage rec {
   pname = "ameba-ls";
-  version = "0.2.0";
+  version = "0.2.1";
 
   __structuredAttrs = true;
 
@@ -20,7 +20,7 @@ crystal.buildCrystalPackage rec {
     owner = "crystal-ameba";
     repo = "ameba-ls";
     tag = "v${version}";
-    hash = "sha256-0HIs+KpsiIDDh9pqg1bDLAcvCV2M7S5TJGtLycNxndI=";
+    hash = "sha256-kRJIm5gPuPpV7U9DMtrrbqkEGhN/gRcu40AgKEYjECM=";
   };
 
   shardsFile = ./shards.nix;

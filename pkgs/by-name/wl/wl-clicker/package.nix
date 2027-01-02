@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "wl-clicker";
-  version = "0.5.2";
+  version = "0.5.3";
 
   nativeBuildInputs = [ wayland-scanner ];
   buildInputs = [
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "phoneticalb";
     repo = "wl-clicker";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Hiy85WSOWo1WviMeAt2UcYdwReI8Gio3hYY5qxt+720=";
+    hash = "sha256-OLwstkFyrucaxwRcLjKP4rFrioVyER3W2E4cwC3BZY4=";
   };
 
   makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];

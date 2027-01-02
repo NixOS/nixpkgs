@@ -1,19 +1,20 @@
 {
   lib,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   nix-update-script,
   versionCheckHook,
 }:
-buildGoModule (finalAttrs: {
+# https://github.com/crazy-max/diun/blob/ea870be0b9838e6388e4662855dad6bf28ca07f1/Dockerfile#L3
+buildGo127Module (finalAttrs: {
   pname = "diun";
-  version = "4.33.1";
+  version = "4.34.0";
 
   src = fetchFromGitHub {
     owner = "crazy-max";
     repo = "diun";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jEA5zPrnDwkY3QWt/0BTmMExFsACXgaRBiSjLyZBf9M=";
+    hash = "sha256-5mQ5yP3UihgswGaqvbuxmNYI76puIpMfnIB5VRby+4w=";
   };
   vendorHash = null;
 
@@ -28,22 +29,11 @@ buildGoModule (finalAttrs: {
     "main.version=${finalAttrs.version}"
   ];
 
-  checkFlags =
-    let
-      # these tests require a network connection
-      skippedTests = [
-        "TestTags"
-        "TestTagsWithDigest"
-        "TestCompareDigest"
-        "TestManifest"
-        "TestManifestMultiUpdatedPlatform"
-        "TestManifestMultiNotUpdatedPlatform"
-        "TestManifestVariant"
-        "TestManifestTaggedDigest"
-        "TestManifestTaggedDigestUnknownTag"
-      ];
-    in
-    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+  __darwinAllowLocalNetworking = true;
+
+  # these tests require the integration build tag and external services
+  excludedPackages = [ "test/integration" ];
+
   nativeInstallCheckInputs = [
     versionCheckHook
   ];

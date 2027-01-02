@@ -41,14 +41,14 @@
 
 buildPythonPackage rec {
   pname = "django-allauth";
-  version = "65.20.0";
+  version = "65.22.1";
   pyproject = true;
 
   src = fetchFromCodeberg {
     owner = "allauth";
     repo = "django-allauth";
     tag = version;
-    hash = "sha256-cAxrgKuIl9wlAU3luje8w2YdDlcPlGamw/qEhBphzhA=";
+    hash = "sha256-nr7eryORqf5/ILW9blmI3BcGgpUuGiG4yPlS5TI3mY8=";
   };
 
   nativeBuildInputs = [ gettext ];
@@ -111,6 +111,8 @@ buildPythonPackage rec {
     # Tests require network access
     "test_login"
   ];
+
+  pytestFlags = [ "-vvv" ];
 
   passthru.tests = { inherit dj-rest-auth; };
 

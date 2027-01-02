@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "kn";
-  version = "1.24.0";
+  version = "1.24.1";
 
   src = fetchFromGitHub {
     owner = "knative";
     repo = "client";
     tag = "knative-v${finalAttrs.version}";
-    hash = "sha256-QvoXpheVxrPsANT1Ygb+YMknU9CkI56N+ij7g827vL4=";
+    hash = "sha256-NWNEGMDnClAXPy1uGtIVyrQ7mkbR1BHkWDFEUSXbEpM=";
   };
 
-  vendorHash = "sha256-S5qavNcoitV5diz7s8Mv3bL/UVYEmy8uaTjPJqumI/o=";
+  vendorHash = "sha256-FPWlGVXCQmVoA/cn0ueDGsqpv2I4M3P32Fktva13PJs=";
 
   env.GOWORK = "off";
 

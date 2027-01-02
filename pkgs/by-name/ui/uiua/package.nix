@@ -35,7 +35,14 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "uiua";
-  inherit (versionInfo) version cargoHash patches;
+  inherit (versionInfo)
+    version
+    cargoHash
+    patches
+    postPatch
+    ;
+
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "uiua-lang";
@@ -77,6 +84,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
+
+  env = {
+    # required by tests to use the `locale` function
+    LANG = "en_US.UTF-8";
+  };
 
   passthru.updateScript = versionInfo.updateScript;
   passthru.tests.run =

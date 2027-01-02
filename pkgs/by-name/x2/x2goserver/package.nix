@@ -30,7 +30,7 @@
   lsof,
   pwgen,
   openssh,
-  sshfs,
+  sshfs-fuse,
   bash,
 }:
 
@@ -105,7 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
           lsof
           pwgen
           openssh
-          sshfs
+          sshfs-fuse
           xauth
           xinit
           xrandr

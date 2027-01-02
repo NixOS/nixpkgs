@@ -8,13 +8,13 @@
 }:
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "qbit-manage";
-  version = "4.14.0";
+  version = "5.0.0";
 
   src = fetchFromGitHub {
     owner = "StuffAnThings";
     repo = "qbit_manage";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-1wiNvmGtt1tP+x5blzsPabAlLOOImy+HIsRGmUq0QoM=";
+    hash = "sha256-uMMuZkvvvJkQoJQRTI1ofhPRagiTpaFqLqhWjirLGxI=";
   };
 
   pyproject = true;
@@ -26,11 +26,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   dependencies = with python3Packages; [
     argon2-cffi
+    authlib
     bencode-py
     croniter
     fastapi
+    filelock
     gitpython
+    httpx2
     humanize
+    itsdangerous
     pytimeparse2
     qbittorrent-api
     requests
@@ -38,6 +42,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
     ruamel-yaml
     slowapi
     uvicorn
+  ];
+
+  pythonRelaxDeps = [
+    "authlib"
+    "fastapi"
+    "filelock"
+    "httpx2"
+    "uvicorn"
   ];
 
   passthru = {

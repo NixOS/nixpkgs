@@ -60,6 +60,7 @@
   scipy,
   # serve
   fastapi,
+  grpcio-reflection,
   jinja2,
   mmh3,
   starlette,
@@ -78,9 +79,8 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "ray";
-  version = "2.59.0";
+  version = "2.61.0";
   format = "wheel";
-  __structuredAttrs = true;
 
   disabled = pythonAtLeast "3.15";
 
@@ -96,22 +96,22 @@ buildPythonPackage (finalAttrs: {
       # Results are in ./ray-hashes.nix
       hashes = {
         x86_64-linux = {
-          cp311 = "sha256-ZF9Gdu9v8sqBVOg+3ws4WD0iW2xvuDtgUMoWgdw6hog=";
-          cp312 = "sha256-QFWnpgKT/+5BAFq5s+2ZM+D5tdhFCyFPPAp7HeVQPw4=";
-          cp313 = "sha256-cP3FvsR8wzpPTg2bCB9mUF4Rmr2Ki8bLLF1JJkJ/zm0=";
-          cp314 = "sha256-BQeBCZzmQbfYmJbnsNecgggTUp2obJtcZey3yJQD5mc=";
+          cp311 = "sha256-IOH7Qy+4z1KPVO2IY/4pbCu2HpRw2YCcK6juEsttt38=";
+          cp312 = "sha256-Pn7zml55rai/y0JqP92X6DpjoOTi8Dg+Xe/CIKM7h3g=";
+          cp313 = "sha256-JsZjZO+u8ysgMbdpw2qWhpaJs1BO2iwYVs5qxygaD80=";
+          cp314 = "sha256-rdz85ApG8k7jEKL7vB1cvbkwwJb/I/kLNxz8XfvH0Ss=";
         };
         aarch64-linux = {
-          cp311 = "sha256-5Zu+7Z/TrinjJrz3Om3GuVcCkAQjDp8eh0ZwxOOQsUc=";
-          cp312 = "sha256-CeLdi6Nn8H8YKfwuNfQenD+p9uwLq6zhPXDr4U6M9mI=";
-          cp313 = "sha256-WD8m4fGgSu/SMLkIYh3D8+HKXg0gHuCdXwQMpLgk6AA=";
-          cp314 = "sha256-bWD5t6lPwTisR6B1ZBgnaf1rbO+uBxSqdJmlU73aKUk=";
+          cp311 = "sha256-lip8kCPBliHEQ10V/mcQvvXH+SBoP78rh7skucOMo5Y=";
+          cp312 = "sha256-a7uN71Hrn7RKcVax+tLaDx6jA2t8kjAvxXlNIHN/jVI=";
+          cp313 = "sha256-CHZ27qz1WCS+9WFKiUWB7k2UJ8Z/qDGsl5ycflKLiJU=";
+          cp314 = "sha256-wHx0fIcIujq6NsciHbhKxcQw1/rrJiF+21IP+ZCCs/g=";
         };
         aarch64-darwin = {
-          cp311 = "sha256-ztzmr4ZdB40xi8P2keQVJzMdUy3KABf7gkGRyITlmiI=";
-          cp312 = "sha256-aiQLOTgZwMjAOUDRb6+VIiMAOrHZc21TKMxaX3HJXhw=";
-          cp313 = "sha256-hDv0j0JyLgwUPrpoRrWBlxa7fl4ES55HebHTrFkzBAs=";
-          cp314 = "sha256-rzEVjuj+rUEZxuS3s+DLNBRBZZnfHaLkyZ58U/pcX7M=";
+          cp311 = "sha256-jJqwM9aMOmMNgK+8Wq9Vum+oQORbXzol2/eMN6EPzc4=";
+          cp312 = "sha256-8Yhlnr3eNjTkbv5/3oy4q7q+GnXkCxR0bqlyzP7kMu0=";
+          cp313 = "sha256-lu5s7IMSJmr73E2FYrYO9I+F0Ozj3oGJbdqJMfpcj64=";
+          cp314 = "sha256-9lJZ4czOeO172OC9uTx/ag6j0jEr9iEmHJxV2B6RHgI=";
         };
       };
     in
@@ -220,8 +220,10 @@ buildPythonPackage (finalAttrs: {
     serve = lib.unique (
       [
         fastapi
+        grpcio-reflection
         jinja2
         mmh3
+        numpy
         requests
         starlette
         uvicorn

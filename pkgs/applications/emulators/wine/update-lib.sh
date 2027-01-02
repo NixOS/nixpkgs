@@ -28,7 +28,7 @@ get_latest_lib_version() {
 }
 
 to_sri() {
-    nix --extra-experimental-features nix-command hash to-sri --type sha256 "$1"
+    nix-hash --to-sri --type sha256 "$1"
 }
 
 autobump() {

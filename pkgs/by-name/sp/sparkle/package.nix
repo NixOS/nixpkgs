@@ -28,6 +28,8 @@ let
     pname = "sparkle-service";
     version = "0-unstable-2026-08-02";
 
+    __structuredAttrs = true;
+
     src = fetchFromGitHub {
       owner = "xishang0128";
       repo = "sparkle-service";
@@ -49,7 +51,7 @@ in
 
 buildNpmPackage (finalAttrs: {
   pname = "sparkle";
-  version = "1.26.9";
+  version = "1.26.11";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -58,7 +60,7 @@ buildNpmPackage (finalAttrs: {
     owner = "xishang0128";
     repo = "sparkle";
     tag = finalAttrs.version;
-    hash = "sha256-NhRe7PHdOiw4W5JH+T2dJiACQXknwGUv00Wq7zBERlU=";
+    hash = "sha256-8l2KHisX1fOi6YuciaaTgqYJaAz9V+9yovm0MZRoBIU=";
   };
 
   npmDeps = null;
@@ -66,7 +68,7 @@ buildNpmPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-MrVdpeNhx9NzyTK4srREy8miku/0OHJjr3jeACuXLE0=";
+    hash = "sha256-hbtfoIrFMa5xwjilv9JSpMEV777Lw/fptnn6Hm46Xr8=";
   };
 
   nativeBuildInputs = [

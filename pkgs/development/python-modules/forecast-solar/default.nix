@@ -2,39 +2,37 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  aiodns,
   aiohttp,
   aresponses,
-  poetry-core,
   pyprojectVersionPatchHook,
   pytest-asyncio,
   pytest-cov-stub,
   pytest-freezer,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   syrupy,
+  uv-build,
   yarl,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "forecast-solar";
-  version = "5.0.1";
+  version = "6.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "home-assistant-libs";
     repo = "forecast_solar";
-    tag = "v${version}";
-    hash = "sha256-fvmi5kwVAScVlGpxutjH8nl0lJx/VnQEVoj9a1UY7r4=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-vRISC/LoP3Lv9/DcB+Unfsy6nxSoBrFjR1ZI4AqcKzc=";
   };
 
-  build-system = [ poetry-core ];
+  build-system = [ uv-build ];
 
   nativeBuildInputs = [
     pyprojectVersionPatchHook
   ];
 
   dependencies = [
-    aiodns
     aiohttp
     yarl
   ];
@@ -46,7 +44,7 @@ buildPythonPackage rec {
     pytest-asyncio
     pytest-cov-stub
     pytest-freezer
-    pytestCheckHook
+    pytest9_1CheckHook
     syrupy
   ];
 
@@ -64,10 +62,10 @@ buildPythonPackage rec {
   ];
 
   meta = {
-    changelog = "https://github.com/home-assistant-libs/forecast_solar/releases/tag/v${version}";
+    changelog = "https://github.com/home-assistant-libs/forecast_solar/releases/tag/${finalAttrs.src.tag}";
     description = "Asynchronous Python client for getting forecast solar information";
     homepage = "https://github.com/home-assistant-libs/forecast_solar";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ dotlambda ];
   };
-}
+})

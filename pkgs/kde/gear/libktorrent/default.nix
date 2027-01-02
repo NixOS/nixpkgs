@@ -4,7 +4,7 @@
   qt5compat,
   boost,
   gmp,
-  libgcrypt,
+  openssl,
 }:
 mkKdeDerivation {
   pname = "libktorrent";
@@ -14,6 +14,6 @@ mkKdeDerivation {
   extraPropagatedBuildInputs = [
     boost
     gmp
-    libgcrypt
+    openssl
   ];
 }

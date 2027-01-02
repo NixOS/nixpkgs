@@ -30,13 +30,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "librime";
-  version = "1.17.0";
+  version = "1.19.0";
 
   src = fetchFromGitHub {
     owner = "rime";
     repo = "librime";
     rev = finalAttrs.version;
-    sha256 = "sha256-HhmLA5W4+8BVGTozKCWCNhrXOIlRlLN/FiOBHKvUGcM=";
+    hash = "sha256-eAnllEihZVmikpXMb3R9UEKEiRCV/XWCxwKxeJAOrJs=";
+    fetchSubmodules = true;
   };
 
   nativeBuildInputs = [

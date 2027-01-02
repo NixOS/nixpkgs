@@ -15,6 +15,8 @@
   pytest-codspeed,
   pytest-mock,
   pytestCheckHook,
+  python-sbom,
+  python-sbom-backend,
   tenacity,
   tinycss2,
 }:
@@ -29,14 +31,14 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "turbohtml";
-  version = "1.15.4";
+  version = "1.19.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "turbohtml";
     tag = finalAttrs.version;
-    hash = "sha256-A8fo1gLxVFkbejn6zP5w8+2JG3+9zkHC0gk8Lp3/FdE=";
+    hash = "sha256-6CHy9n2PLH8IMcIZsSQcV3bqOCbLBBneylmTYSysISQ=";
   };
 
   postPatch = ''
@@ -44,20 +46,22 @@ buildPythonPackage (finalAttrs: {
     ln -s ${html5lib-tests} tests/html5lib-tests
 
     patchShebangs tools
-
-    substituteInPlace pyproject.toml \
-      --replace-fail "\"patchelf>=0.11; sys_platform=='linux'\"," "" \
-      --replace-fail 'meson-python>=0.22.1' meson-python
   '';
 
   nativeBuildInputs = [
     pyprojectVersionPatchHook
   ];
 
+  pythonRemoveBuildSystem = [
+    "patchelf"
+  ];
+
   build-system = [
     meson
     meson-python
     ninja
+    python-sbom
+    python-sbom-backend
   ];
 
   pythonImportsCheck = [ "turbohtml" ];
@@ -79,13 +83,21 @@ buildPythonPackage (finalAttrs: {
   disabledTestPaths = [
     # tests modify $PYTHONPATH
     "tests/test_fuzz_release_diff.py"
-    # requires building with `pypaBuildFlags = [ "-Csetup-args=-Dfuzzing=true" ]`
-    "tests/test_fuzz_self_test.py"
     # we cannot generate the version from git
     "tests/build/test_generate_version.py"
     # tests depend on submodules
+    "tests/_html/url/test_idna.py"
     "tests/conformance"
     "tests/url/test_idna.py"
+  ];
+
+  disabledTests = [
+    # tests expect turbohtml to be imported from src
+    "test_reachability_cli"
+    "test_reachability_matches_path_suffix_only"
+    "test_reachability_target_functions_follow_registry"
+    "test_reachability_unreached_names_zero_coverage"
+    "test_reachability_uses_public_function_source"
   ];
 
   meta = {

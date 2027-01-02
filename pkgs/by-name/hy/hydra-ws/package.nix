@@ -5,18 +5,24 @@
   pkg-config,
   protobuf,
   rust-jemalloc-sys,
+  aws-lc,
   nixosTests,
+  withOtel ? false,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "hydra-ws";
   inherit (hydra) version src;
   __structuredAttrs = true;
 
-  cargoHash = "sha256-kKQTbnivtC/YzvIHj408b2lZlj4eEUKdMBcdocnXsS0=";
+  inherit (hydra) cargoDeps;
 
   cargoBuildFlags = [
     "--package"
     "hydra-ws"
+  ];
+
+  buildFeatures = lib.optionals withOtel [
+    "otel"
   ];
 
   nativeBuildInputs = [
@@ -27,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     protobuf
     rust-jemalloc-sys
+    aws-lc
   ];
 
   # The unit tests spin up a PostgreSQL instance, which is not available in the

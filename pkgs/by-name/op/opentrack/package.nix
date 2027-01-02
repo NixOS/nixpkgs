@@ -29,13 +29,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "opentrack";
-  version = "2026.1.0-unstable-2026-09-21";
+  version = "2026.1.0-unstable-2026-12-19";
 
   src = fetchFromGitHub {
     owner = "opentrack";
     repo = "opentrack";
-    rev = "043bfc1be415962151217709a101422404ea36a6";
-    hash = "sha256-VS6Kt5EA+TNoQ/NzVFHMoBhOoopDZafZ3MqaJQyI3MU=";
+    rev = "232a44dc113f811f8cb73190a9b757ccb53d2321";
+    hash = "sha256-gieZzfn3LWw0qzvCwvbAnbKGCTN2arzhwXm9/3GlYtg=";
+    fetchSubmodules = true;
   };
 
   aruco = callPackage ./aruco.nix { };
@@ -139,10 +140,15 @@ stdenv.mkDerivation (finalAttrs: {
   dontWrapQtApps = true;
   qtWrapperArgs =
     lib.optionals isLinux [
-      "--prefix PATH : ${lib.makeBinPath [ v4l-utils ]}"
+      "--prefix"
+      "PATH"
+      ":"
+      (lib.makeBinPath [ v4l-utils ])
     ]
     ++ lib.optionals isDarwin [
-      "--set DYLD_LIBRARY_PATH ${placeholder "out"}/Library"
+      "--set"
+      "DYLD_LIBRARY_PATH"
+      "${placeholder "out"}/Library"
     ];
   preFixup =
     lib.optionalString isLinux ''

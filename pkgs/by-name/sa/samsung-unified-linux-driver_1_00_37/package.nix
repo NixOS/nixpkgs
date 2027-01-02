@@ -94,6 +94,8 @@ stdenv.mkDerivation (finalAttrs: {
   # we did this in prefixup already
   dontPatchELF = true;
 
+  passthru.saneBackendNames = [ "smfp" ];
+
   meta = {
     description = "Unified Linux Driver for Samsung printers and scanners";
     homepage = "http://www.bchemnet.com/suldr";

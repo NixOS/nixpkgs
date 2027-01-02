@@ -3,7 +3,10 @@
   name = "postgres-websockets";
 
   meta = {
-    maintainers = with lib.maintainers; [ wolfgangwalther ];
+    maintainers = with lib.maintainers; [
+      DutchGerman
+      friedow
+    ];
   };
 
   nodes.machine =

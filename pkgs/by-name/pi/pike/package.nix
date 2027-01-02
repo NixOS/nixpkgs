@@ -11,7 +11,7 @@
   flex,
   gmp,
   pcre2,
-  nettle,
+  nettle_3,
   libjpeg,
   libpng,
   libtiff,
@@ -65,7 +65,7 @@ let
       zlib
       ncurses
       libxcrypt-legacy # for libcrypt.so.1
-      nettle # for libnettle and libhogweed
+      nettle_3 # for libnettle and libhogweed
       libnsl # for libnsl.so
     ];
 
@@ -105,13 +105,13 @@ let
         powerful built-in data types allowing simple and really fast data manipulation.
       '';
       homepage = "https://pike.lysator.liu.se/";
-      license = with lib.licenses; [
-        gpl2Only
-        # or
-        lgpl2Plus
-        # or
-        mpl20
-      ];
+      license =
+        with lib.licenses;
+        OR [
+          gpl2Only
+          lgpl2Plus
+          mpl20
+        ];
       maintainers = with lib.maintainers; [ siraben ];
       platforms = [ "x86_64-linux" ];
       mainProgram = "pike";
@@ -142,7 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     gmp
     pcre2
-    nettle
+    nettle_3
     libjpeg
     libpng
     libtiff
@@ -200,13 +200,13 @@ stdenv.mkDerivation (finalAttrs: {
       powerful built-in data types allowing simple and really fast data manipulation.
     '';
     homepage = "https://pike.lysator.liu.se/";
-    license = with lib.licenses; [
-      gpl2Only
-      # or
-      lgpl2Plus
-      # or
-      mpl20
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        gpl2Only
+        lgpl2Plus
+        mpl20
+      ];
     maintainers = with lib.maintainers; [ siraben ];
     # Bootstrap binary is only available for x86_64-linux
     platforms = [ "x86_64-linux" ];

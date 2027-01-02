@@ -14,23 +14,23 @@
 }:
 let
   pname = "beeper";
-  version = "4.3.209";
+  version = "4.3.462";
 
   inherit (stdenv.hostPlatform) system;
 
   sources = {
     x86_64-linux = fetchurl {
       url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-x86_64.AppImage";
-      hash = "sha256-QdoJguVXOHs8xtSL0wEqPv9zKFub66be5DNaFU6KMMc=";
+      hash = "sha256-dBEilamrg6lW78VhPMUulDGl3RGsOtIp9/wmcyrh4S4=";
     };
     aarch64-linux = fetchurl {
       url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-arm64.AppImage";
-      hash = "sha256-2jRxSHK8cE4s8U72po9gIMrhm7IiJL5VPp2vidKLYe0=";
+      hash = "sha256-WMwj+lOzHe74MH3y5lbQtRSghObJPbnLC6wMCDmkxfo=";
     };
     aarch64-darwin = fetchurl {
       # Zip unpacks cleanly with unzip; the download API redirects to a .dmg.
       url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}-arm64-mac.zip";
-      hash = "sha256-bDXhMdzhtbcD1mEFXhycIG4PX8ep1s1nW7moaEUUXIw=";
+      hash = "sha256-KIYIGxqAl3mC3czgBwngPkxIIg0Eq2MiTnCHaWPAn84=";
     };
   };
 
@@ -98,7 +98,7 @@ let
           echo "export function registerLinuxConfig() {}" > $linuxConfigFilename
 
           # Disable (no-op) updater setup and checks without removing the methods
-          updateEntryFilename=$appRoot/build/main/main-entry-*.mjs
+          updateEntryFilename=$appRoot/build/main/AutoUpdater-*.mjs
           for method in 'async checkForUpdates' 'async runCheck' scheduleNextAutomaticCheck; do
             signature="$method\([^)]*\)\{"
             [ "$(grep -oE "$signature" $updateEntryFilename | wc -l)" -eq 1 ] \
@@ -106,7 +106,7 @@ let
             sed -i -E "s/$signature/&return;/" $updateEntryFilename
           done
 
-          signature='(register\([^)]*\)\{)([^{}]*\.on\("error",this\.onError\))'
+          signature='(register\([^)]*\)\{)([^{}]*\.on\(`error`,this\.onError\))'
           [ "$(grep -oE "$signature" $updateEntryFilename | wc -l)" -eq 1 ] \
             || (echo "Expected one updater register method" >&2; exit 1)
           sed -i -E "s/$signature/\1return;\2/" $updateEntryFilename

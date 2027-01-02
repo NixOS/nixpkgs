@@ -14,16 +14,16 @@ buildGoLatestModule (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "matcha";
-  version = "1.1.0";
+  version = "1.9.0";
 
   src = fetchFromGitHub {
     owner = "floatpane";
     repo = "matcha";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-r3KbZzpVkDrKVa/nHQ2MVL/pEpE+UIETGK0R2qGs8lU=";
+    hash = "sha256-ITm4DSd9VUcc4kgRSOuxJcocWzT09HKvFovXhcy23Wg=";
   };
 
-  vendorHash = "sha256-trWZuACD295R6RytL02nb5DKVqLZoeWXAwih1cqfMyc=";
+  vendorHash = "sha256-He/+lBUgeyouTIvf9JDBnyD1CIzcF/mzC/gpyA40j8U=";
   proxyVendor = true;
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [

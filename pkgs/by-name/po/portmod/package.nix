@@ -1,129 +1,166 @@
 {
   lib,
+  stdenv,
+  fetchFromGitLab,
+  _experimental-update-script-combinators,
   bubblewrap,
   cacert,
-  fetchFromGitLab,
+  cargo,
+  cctools,
   git,
+  gitUpdater,
   imagemagick,
+  installShellFiles,
+  nix-update-script,
   openmw,
+  pkg-config,
   python3Packages,
   rustPlatform,
+  rustc,
   tes3cmd,
   tr-patcher,
+  versionCheckHook,
+  writableTmpDirAsHomeHook,
+  zstd,
 }:
 
-let
-  version = "2.9.2";
+python3Packages.buildPythonApplication (finalAttrs: {
+  pname = "portmod";
+  version = "2.9.3";
+  pyproject = true;
 
   src = fetchFromGitLab {
     owner = "portmod";
-    repo = "Portmod";
-    rev = "aa454a8ed943758a2f73efa82766d5f627bb3ccd"; # Release 2.9.2 has no upstream tag
-    hash = "sha256-bnCyjHy3I5ETnfvkTGPEwVD5LtrvavU9AisFvQ942l8=";
+    repo = "portmod";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-H5Y+oSGiPFLOUORVsI6xW7P4REA6oGYKNqxBp5BLgGQ=";
   };
 
-  portmod-rust = rustPlatform.buildRustPackage {
-    inherit src version;
-    pname = "portmod-rust";
+  # let sandboxed pybuilds read the Nix store, where python and its libraries live
+  postPatch = ''
+    substituteInPlace portmod/execute.py \
+      --replace-fail '"/opt",' '"/opt", "/nix/store",'
 
-    cargoHash = "sha256-KVs1LqwsfWaQb91mhlyKMAh0uDEDDAJHsUSLMIfJq18=";
-
-    nativeBuildInputs = [
-      python3Packages.python
-    ];
-
-    doCheck = false;
-  };
-
-  bin-programs = [
-    bubblewrap
-    git
-    python3Packages.virtualenv
-    tr-patcher
-    tes3cmd
-    imagemagick
-    openmw
-  ];
-
-in
-python3Packages.buildPythonApplication {
-  inherit src version;
-
-  pname = "portmod";
-  pyproject = true;
-
-  # build the rust library independently
-  prePatch = ''
-    substituteInPlace setup.py \
-      --replace "from setuptools_rust import Binding, RustExtension, Strip" "" \
-      --replace "RustExtension(\"portmodlib.portmod\", binding=Binding.PyO3, strip=Strip.Debug)" ""
-
-    substituteInPlace pyproject.toml \
-      --replace '"setuptools-rust"' ""
+    substituteInPlace doc/conf.py \
+      --replace-fail 'man_make_section_directory = True' 'man_make_section_directory = False'
   '';
 
-  nativeBuildInputs = with python3Packages; [
-    setuptools
-    wheel
+  nativeBuildInputs = [
+    cargo
+    installShellFiles
+    pkg-config
+    rustPlatform.cargoSetupHook
+    rustc
+  ]
+  ++ (with python3Packages; [
+    argcomplete
+    autodocsumm
+    sphinx-argparse
+    sphinx-autodoc-typehints
+    sphinxHook
+    sphinxcontrib-apidoc
+  ]);
+
+  buildInputs = [ zstd ];
+
+  # The tests run portmod's sandbox (sandbox-exec on darwin), which cannot run inside the Nix build sandbox there
+  doCheck = !stdenv.hostPlatform.isDarwin;
+
+  nativeCheckInputs = [
+    bubblewrap
+    git
+    python3Packages.pytestCheckHook
+    versionCheckHook
+    writableTmpDirAsHomeHook
   ];
 
-  propagatedBuildInputs = with python3Packages; [
-    setuptools-scm
+  postInstall = ''
+    rm $out/bin/portmod-gui
+    cp $out/${python3Packages.python.sitePackages}/portmodlib/portmod*.so portmodlib/
+
+    installShellCompletion --cmd portmod \
+      --bash <(register-python-argcomplete portmod --shell bash) \
+      --fish <(register-python-argcomplete portmod --shell fish) \
+      --zsh <(register-python-argcomplete portmod --shell zsh)
+  '';
+
+  build-system = with python3Packages; [
     setuptools
-    requests
+    setuptools-rust
+    setuptools-scm
+  ];
+
+  cargoDeps = rustPlatform.fetchCargoVendor {
+    inherit (finalAttrs) pname version src;
+    hash = "sha256-WT1jn0j47SgCorrR5Rak16nkqF56YuYpLYW2/xZkNfk=";
+  };
+
+  dependencies = with python3Packages; [
+    argcomplete
     chardet
     colorama
-    deprecated
-    restrictedpython
-    appdirs
+    fasteners
     gitpython
+    packaging
+    patool
     progressbar2
     python-sat
     redbaron
-    patool
-    packaging
-    fasteners
+    requests
+    restrictedpython
   ];
 
-  nativeCheckInputs =
-    with python3Packages;
-    [
-      pytestCheckHook
-    ]
-    ++ bin-programs;
-
-  preCheck = ''
-    cp ${portmod-rust}/lib/libportmod.so portmodlib/portmod.so
-    export HOME=$(mktemp -d)
-  '';
-
-  # some test require network access
-  disabledTests = [
-    "test_masters_esp"
-    "test_logging"
-    "test_execute_network_permissions"
-    "test_execute_permissions_bleed"
-    "test_git"
-    "test_sync"
-    "test_manifest"
-    "test_add_repo"
-    "test_init_prefix_interactive"
-    "test_scan_sources"
-    "test_unpack"
+  makeWrapperArgs = [
+    "--set-default"
+    "GIT_SSL_CAINFO"
+    "${cacert}/etc/ssl/certs/ca-bundle.crt"
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath (
+      [
+        git
+        imagemagick
+        openmw
+        tes3cmd
+        tr-patcher
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ]
+      # portmod runs otool to find the libraries the sandbox must allow
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [ cctools ]
+    ))
+  ]
+  # openmw-mods only looks for /Applications/OpenMW.app on darwin
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    "--set-default"
+    "OPENMW_VERSION_FILE"
+    "${openmw}/Applications/OpenMW.app/Contents/Resources/resources/version"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    "--set-default"
+    "OPENMW_VERSION_FILE"
+    "${openmw}/share/openmw/resources/version"
   ];
 
-  # for some reason, installPhase doesn't copy the compiled binary
-  postInstall = ''
-    cp ${portmod-rust}/lib/libportmod.so $out/${python3Packages.python.sitePackages}/portmodlib/portmod.so
+  pythonImportsCheck = [
+    "portmod"
+    "portmodlib.portmod"
+  ];
 
-    makeWrapperArgs+=("--prefix" "GIT_SSL_CAINFO" ":" "${cacert}/etc/ssl/certs/ca-bundle.crt" \
-      "--prefix" "PATH" ":" "${lib.makeBinPath bin-programs}")
-  '';
+  sphinxBuilders = [ "man" ];
+
+  passthru.updateScript = _experimental-update-script-combinators.sequence [
+    (gitUpdater { rev-prefix = "v"; }).command
+    (nix-update-script { extraArgs = [ "--version=skip" ]; })
+  ];
 
   meta = {
     description = "Mod manager for openMW based on portage";
     homepage = "https://gitlab.com/portmod/portmod";
+    changelog = "https://gitlab.com/portmod/portmod/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.gpl3Only;
     maintainers = with lib.maintainers; [ marius851000 ];
+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+    mainProgram = "portmod";
   };
-}
+})

@@ -4,7 +4,7 @@
   fetchFromGitHub,
 
   # build-system
-  flit-core,
+  flit-core_3,
 
   # dependencies
   absl-py,
@@ -24,7 +24,6 @@ buildPythonPackage (finalAttrs: {
   pname = "chex";
   version = "0.1.92";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "google-deepmind";
@@ -34,7 +33,7 @@ buildPythonPackage (finalAttrs: {
   };
 
   build-system = [
-    flit-core
+    flit-core_3
   ];
 
   dependencies = [

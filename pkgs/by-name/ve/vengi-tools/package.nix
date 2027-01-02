@@ -10,6 +10,7 @@
   makeWrapper,
 
   backward-cpp,
+  brotli,
   curl,
   enet,
   freetype,
@@ -22,10 +23,10 @@
   libuv,
   libx11,
   lua5_4,
+  lz4,
   lzfse,
   opencl-headers,
-  SDL2,
-  SDL2_mixer,
+  sdl3,
   wayland-protocols,
 
   callPackage,
@@ -34,18 +35,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "vengi-tools";
-  version = "0.4.0";
+  version = "0.7.1";
 
   src = fetchFromGitHub {
     owner = "vengi-voxel";
     repo = "vengi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2ZiRN+59oJL0Bgd0D78w8FLoBCwzVTlo0SgsMJY8Jxk=";
+    hash = "sha256-+RXlyrM11UUsmYePdqTgsDK/Kb3G6DdjzQCueoj78ag=";
   };
 
   prePatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     # Disable code signing on macOS
     substituteInPlace cmake/macros.cmake --replace-fail "codesign" "true"
+    substituteInPlace src/tools/thumbnailer/CMakeLists.txt --replace-fail "COMMAND codesign" "COMMAND true"
     substituteInPlace cmake/system/apple.cmake --replace-fail "if(APPLE)" "if(false)"
 
     # calls otool -L on /usr/lib/libSystem.B.dylib and fails because it doesn't exist
@@ -64,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
     libbfd
     libdwarf
     backward-cpp
+    brotli
     curl
     enet
     freetype
@@ -72,13 +75,18 @@ stdenv.mkDerivation (finalAttrs: {
     libuuid
     libuv
     lua5_4
+    lz4
     lzfse
-    SDL2
+    sdl3
     libx11
-    SDL2_mixer
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux wayland-protocols
   ++ lib.optional (!stdenv.hostPlatform.isDarwin) opencl-headers;
+
+  cmakeFlags = [
+    # with LTO, linking vengi-shadertool fails with undefined references
+    (lib.cmakeBool "USE_LINK_TIME_OPTIMIZATION" false)
+  ];
 
   # error: "The plain signature for target_link_libraries has already been used"
   doCheck = false;
@@ -130,9 +138,10 @@ stdenv.mkDerivation (finalAttrs: {
       lib.licenses.mit
       lib.licenses.cc-by-sa-30
     ];
-    maintainers = with lib.maintainers; [ fgaz ];
+    maintainers = with lib.maintainers; [
+      fgaz
+      iedame
+    ];
     platforms = lib.platforms.all;
-    # Segfaults when building shaders
-    broken = stdenv.hostPlatform.isLinux;
   };
 })

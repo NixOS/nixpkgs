@@ -26,7 +26,6 @@ buildPythonPackage (finalAttrs: {
   pname = "rlax";
   version = "0.1.9";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "google-deepmind";
@@ -35,6 +34,9 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-CDHoRY6QcgedudojID4Cxw7RWb/LCT5FvZ1dOVDWGMA=";
   };
 
+  pythonRelaxBuildSystem = [
+    "flit-core"
+  ];
   build-system = [
     flit-core
   ];

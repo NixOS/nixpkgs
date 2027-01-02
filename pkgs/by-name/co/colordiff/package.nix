@@ -3,7 +3,7 @@
   stdenv,
   fetchFromGitHub,
   docbook_xml_dtd_412,
-  docbook_xsl,
+  docbook-xsl-nons,
   perl,
   w3m-batch,
   xmlto,
@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     docbook_xml_dtd_412
-    docbook_xsl
+    docbook-xsl-nons
     perl
     w3m-batch
     xmlto

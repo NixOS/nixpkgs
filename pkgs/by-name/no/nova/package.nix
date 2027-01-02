@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "nova";
-  version = "3.12.0";
+  version = "3.13.1";
 
   src = fetchFromGitHub {
     owner = "FairwindsOps";
     repo = "nova";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-eIsysSJw090BdGNG/5rPqwCE7Ci2HiKWEw+Gx9UXHYQ=";
+    hash = "sha256-HRrxWa0mwhu7WKPPUTHwZ0Z1RveHC0Sd0nV3FQygegk=";
   };
 
-  vendorHash = "sha256-nXzJkcUbIGVxnuyx51NeXOI9Y/D/Fg/TkmrH7MLYzfQ=";
+  vendorHash = "sha256-6Uwpb/rmhohDFbweVOaFOshVkjLa2+UpivKwTbnZJyM=";
 
   ldflags = [
     "-X main.version=${finalAttrs.version}"

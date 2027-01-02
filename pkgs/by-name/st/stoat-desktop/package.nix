@@ -23,14 +23,14 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "stoat-desktop";
-  version = "1.5.4";
+  version = "1.7.0";
 
   src = fetchFromGitHub {
     owner = "stoatchat";
     repo = "for-desktop";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-ouC+90Ulra+qbZbW4TeDS4IZraFULo+U/wKRYBwWR04=";
+    hash = "sha256-/eFVTvAvU0cfaTUgbPTQFCCD6dXZoauHf66n45OTweU=";
   };
 
   postPatch = ''
@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     fetcherVersion = 4;
     pnpm = pnpm_11;
-    hash = "sha256-ETP0S3H0MSzu7+5WvqnYGup2Nt4OJxQBMPUf7so92OU=";
+    hash = "sha256-JbPPQ6flo6v3HNuSwB13OsHhyv8XNTt+kOVec90xjzE=";
   };
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";

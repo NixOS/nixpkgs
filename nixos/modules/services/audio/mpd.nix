@@ -35,7 +35,7 @@ let
       decoder = (pureBlockSettings.decoder or [ ]) ++ [
         {
           plugin = "fluidsynth";
-          soundfont = "${pkgs.soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2";
+          soundfont = "${pkgs.soundfont-fluid}/share/soundfonts/FluidR3_GM.sf2";
         }
       ];
     };

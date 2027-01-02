@@ -114,7 +114,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nwjs";
-  version = "0.119.0";
+  version = "0.123.0";
 
   src =
     let
@@ -183,19 +183,19 @@ stdenv.mkDerivation (finalAttrs: {
       {
         normal-arm64 = fetchurl {
           url = mkUrl "normal" "arm64";
-          hash = "sha256-h/fvo2OcptCLcC3uQOZqW9N7EtVqQ/90HvVlHsFDBpA=";
+          hash = "sha256-BQSwEY7HiCZbz6FKJBXCRvL+UwCaI26S9Ksm/m8dOsw=";
         };
         normal-x64 = fetchurl {
           url = mkUrl "normal" "x64";
-          hash = "sha256-WXL8p2jEYDyL406iebK/LckkgcwGkwtBVf0R5oXqafo=";
+          hash = "sha256-aeBwrTzlYRa++EFGM2tCRA0HWPgzcNMIZjTBjWKNLjs=";
         };
         sdk-arm64 = fetchurl {
           url = mkUrl "sdk" "arm64";
-          hash = "sha256-4dUEGO5scBB1V9WU4fWCZbT4pAStQcFJdKE0kkEKkCM=";
+          hash = "sha256-Aup2iT64F2bPO5wUQighWrNnNUiq3QAf5p0Ds0LrrR4=";
         };
         sdk-x64 = fetchurl {
           url = mkUrl "sdk" "x64";
-          hash = "sha256-/CnSNfg3XqGIiVoRbxIuNAFXAejPkbaB9kjq1NTGXFI=";
+          hash = "sha256-cdrgA9UF1RHjgiLPsBhJmqfTtBwg1Dap9HYr5hBa724=";
         };
       };
 

@@ -64,13 +64,13 @@ backendStdenv.mkDerivation (finalAttrs: {
   # NOTE: Depends on the CUDA package set, so use cudaNamePrefix.
   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
   pname = "libnvshmem";
-  version = "3.8.0-0";
+  version = "3.9.1-0";
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "nvshmem";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Md2MGj0MB8O3o5KjDhYQzeeu6XH6R7JowaCQA6gF3rk=";
+    hash = "sha256-zrfqQW+3hVvFcZHO+/ubheObachz5HtkfDc2gABUEAk=";
   };
 
   # The examples and perftest binaries are most of the install, so they get outputs of their own.
@@ -235,8 +235,7 @@ backendStdenv.mkDerivation (finalAttrs: {
     # diagnostic banner that nvshmem-info and init.cu only print. Nix still counts the store paths, so
     # build-only inputs become runtime dependencies -- and the banner is substituted into an installed
     # header, so consumers inherit them too. Only the dev outputs and nvcc are stripped: gdrcopy and
-    # mpi appear in the same string but are genuine runtime dependencies. No disallowedRequisites
-    # guard here, unlike nccl and gdrcopy, because ucx and openmpi pull nvcc in on their own.
+    # mpi appear in the same string but are genuine runtime dependencies.
     + ''
       nixLog "removing build-time references baked into NVSHMEM_BUILD_VARS"
       remove-references-to ${
@@ -253,6 +252,9 @@ backendStdenv.mkDerivation (finalAttrs: {
         "$out"/include/non_abi/nvshmem_version.h \
         "$out"/share/src/*/include/non_abi/nvshmem_version.h
     '';
+
+  # C.f. remove-references-to above, and cuda_nvcc's nvlink wrapper for the device code.
+  disallowedRequisites = [ (getBin cuda_nvcc) ];
 
   doCheck = false;
 

@@ -4,6 +4,8 @@
   rustPlatform,
   installShellFiles,
   pandoc,
+  pkg-config,
+  libgit2,
   testers,
   lsd,
   git,
@@ -25,16 +27,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     installShellFiles
     pandoc
+    pkg-config
   ];
+
+  buildInputs = [
+    libgit2
+  ];
+
+  env.SHELL_COMPLETIONS_DIR = "completions";
 
   postInstall = ''
     pandoc --standalone --to man doc/lsd.md -o lsd.1
     installManPage lsd.1
 
     installShellCompletion --cmd lsd \
-      --bash $releaseDir/build/lsd-*/out/lsd.bash \
-      --fish $releaseDir/build/lsd-*/out/lsd.fish \
-      --zsh $releaseDir/build/lsd-*/out/_lsd
+      --bash $SHELL_COMPLETIONS_DIR/lsd.bash \
+      --fish $SHELL_COMPLETIONS_DIR/lsd.fish \
+      --zsh $SHELL_COMPLETIONS_DIR/_lsd
   '';
 
   nativeCheckInputs = [ git ];

@@ -30,18 +30,18 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "stratisd";
-  version = "3.9.3";
+  version = "3.9.5";
 
   src = fetchFromGitHub {
     owner = "stratis-storage";
     repo = "stratisd";
     tag = "stratisd-v${finalAttrs.version}";
-    hash = "sha256-8PZiJgecssQYTSBnCj2mumUqdTZPouRRB0sW4pVrQAU=";
+    hash = "sha256-wbbGsv++FRqRoBamIMWAKrCzPrmsL6S/Kvh9XSNyEPg=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-tkHxokc289mgczrJWlKIQVdkNeqhGV2d68t9uJZG2oI=";
+    hash = "sha256-oIxRS7YsopqgZKXDfgHtwllbyY9ZMYjHokIZkgPXTHc=";
   };
 
   postPatch = ''

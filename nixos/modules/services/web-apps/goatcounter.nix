@@ -59,6 +59,7 @@ in
           [
             (lib.getExe cfg.package)
             "serve"
+            "-automigrate"
             "-listen"
             "${cfg.address}:${toString cfg.port}"
           ]
@@ -76,5 +77,5 @@ in
     };
   };
 
-  meta.maintainers = with lib.maintainers; [ bhankas ];
+  meta.maintainers = [ ];
 }

@@ -8,13 +8,15 @@
   coreutils,
   writableTmpDirAsHomeHook,
   air-formatter,
+  pkg-config,
+  sqlite,
   versionCheckHook,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "arf";
-  version = "0.6.0";
+  version = "0.7.4";
 
   __structuredAttrs = true;
 
@@ -22,18 +24,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "eitsupi";
     repo = "arf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eMmuk4g7+vVFa2VuvbsEuRAGpPzh/hv016hz3rHBnmc=";
+    hash = "sha256-W7QJCLX3sR2/V2UdvOK7X39PXNaSMzuV5mweKY9LaoA=";
   };
 
-  cargoHash = "sha256-aVb3SwPKpgQXPRQJpSQxlor0AFVoPtXfH7bndkwHnfk=";
+  cargoHash = "sha256-Cs5n9WjAnTKS/7T1ssOe6D01fJdwdv/VbYHzJUdZtqU=";
 
   # Some tests spawn `/usr/bin/env` to relaunch arf with modified environment,
   # which does not exist inside the build sandbox.
   postPatch = ''
     substituteInPlace \
-      crates/arf-console/tests/tui/support.rs \
+      crates/arf-console/tests/tui_tests/support/builder.rs \
       --replace-fail '/usr/bin/env' '${lib.getExe' coreutils "env"}'
   '';
+
+  nativeBuildInputs = [ pkg-config ];
 
   # The tests spawn R and the R packages `dplyr`/`askpass` (plus their
   # transitive dependencies). `R` in `buildInputs` is needed so that R's setup
@@ -43,6 +47,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     R
     rPackages.askpass
     rPackages.dplyr
+    sqlite
   ];
 
   nativeCheckInputs = [

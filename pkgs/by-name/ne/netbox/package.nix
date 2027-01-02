@@ -7,6 +7,7 @@
   nix-update-script,
   runCommand,
   writers,
+  zensical,
 }:
 let
   py = python3.override {
@@ -17,17 +18,15 @@ let
   extraBuildInputs = plugins py.pkgs;
 in
 py.pkgs.buildPythonApplication (finalAttrs: {
-  __structuredAttrs = true;
-
   pname = "netbox";
-  version = "4.7.3";
+  version = "4.7.6";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "netbox-community";
     repo = "netbox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-t/Ch4BNLrO3YhZo7BCY2xy3ArHrHh3qsH5d0o3SvRBc=";
+    hash = "sha256-xF+msh9hiHNw0wgWd523nJrUbUZSdfn/4HfJFhpwe+M=";
   };
 
   patches = [
@@ -48,6 +47,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
         django-pgware
         django-prometheus
         django-redis
+        django-rich
         django-rq
         django-storages
         django-tables2
@@ -85,7 +85,6 @@ py.pkgs.buildPythonApplication (finalAttrs: {
       ]
       ++ psycopg.optional-dependencies.c
       ++ psycopg.optional-dependencies.pool
-      ++ social-auth-core.optional-dependencies.openidconnect
     )
     ++ extraBuildInputs;
 
@@ -94,6 +93,7 @@ py.pkgs.buildPythonApplication (finalAttrs: {
     mkdocs-material-extensions
     mkdocstrings
     mkdocstrings-python
+    zensical
   ];
 
   postBuild = ''

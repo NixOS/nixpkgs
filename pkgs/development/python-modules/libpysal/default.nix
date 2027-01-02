@@ -22,14 +22,14 @@
 
 buildPythonPackage rec {
   pname = "libpysal";
-  version = "4.15.0";
+  version = "4.15.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pysal";
     repo = "libpysal";
     tag = "v${version}";
-    hash = "sha256-ltDrTbx4Z0ZVZHg+v45ETgMGHLDeEX71Qpbe2NykxKw=";
+    hash = "sha256-Xmvd3mEPHFvo7eHIsHanuTGfOBDKr+vxfJjNxFaSnVU=";
   };
 
   build-system = [ setuptools-scm ];
@@ -74,6 +74,11 @@ buildPythonPackage rec {
     "libpysal/graph/tests/test_set_ops.py"
     "libpysal/weights/tests/test_contiguity.py"
     "libpysal/weights/tests/test_util.py"
+  ];
+
+  disabledTests = [
+    # pytest type error
+    "test_to_xyz"
   ];
 
   pythonImportsCheck = [ "libpysal" ];

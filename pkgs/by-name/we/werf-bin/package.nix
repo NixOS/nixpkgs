@@ -7,7 +7,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "werf-bin";
-  version = "3.12.1";
+  version = "3.15.0";
   __structuredAttrs = true;
 
   src =
@@ -18,15 +18,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     {
       aarch64-darwin = fetchurl {
         url = mkUrl "darwin-arm64";
-        hash = "sha256-mOccviRNa7qXIyD7PtYVLeNlzuWARh7cTEyGaHdGDVY=";
+        hash = "sha256-EmfwhN/FGe/JK8aRM7gWN+ipjKbtKjahD9vQSDCLWRc=";
       };
       aarch64-linux = fetchurl {
         url = mkUrl "linux-arm64";
-        hash = "sha256-52jN0fAlFkgGTF7K7JKxM89ZCny9R8Ibc6S2kuYCuaA=";
+        hash = "sha256-wNXW6VZLBLmtJHRo4UK+23ourfcYrzrylRTvD7+XI9U=";
       };
       x86_64-linux = fetchurl {
         url = mkUrl "linux-amd64";
-        hash = "sha256-yIvN9jIOc4iH/K++/gYO3C09tPtWYsdmilHTg47Wtvc=";
+        hash = "sha256-UsnLS8NZBaTgnVaYspW+HFexrw8HIwcbryHsDxEKuqU=";
       };
     }
     .${system} or (throw "Unsupported system: ${system}");

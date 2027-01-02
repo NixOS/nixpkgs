@@ -33,16 +33,27 @@ index 6758561e42..f1aaecaf14 100644
  
  	return fmt.Sprintf(`command="%s",%s %s`, command, SSHOptions, k.Value)
  }
-diff --git a/support/gitlab_config.rb b/support/gitlab_config.rb
-index 52ac5eecdb..d96baa3d1b 100644
---- a/support/gitlab_config.rb
-+++ b/support/gitlab_config.rb
-@@ -7,7 +7,7 @@
-   attr_reader :config
+diff --git a/support/make_necessary_dirs/main.go b/support/make_necessary_dirs/main.go
+--- a/support/make_necessary_dirs/main.go
++++ b/support/make_necessary_dirs/main.go
+@@ -17,7 +17,7 @@ import (
  
-   def initialize
--    @config = YAML.load_file(File.join(ROOT_PATH, 'config.yml'))
-+    @config = YAML.load_file('/run/gitlab/shell-config.yml')
-   end
+ const (
+ 	programName    = "support/make_necessary_dirs"
+-	configFileName = "config.yml"
++	configFileName = "shell-config.yml"
+ )
  
-   def auth_file
+ var chmod = os.Chmod
+@@ -113,10 +113,7 @@ func keyDirectory(authFile string) string {
+ }
+ 
+ func rootDir() (string, error) {
+-	if root := os.Getenv("GITLAB_SHELL_DIR"); root != "" {
+-		return root, nil
+-	}
+-	return os.Getwd()
++	return "/run/gitlab", nil
+ }
+ 
+ func readAuthFile(path string) (string, error) {

@@ -1,7 +1,7 @@
 {
   lib,
   buildDunePackage,
-  fetchFromGitHub,
+  fetchurl,
   hevea,
   zarith,
   dune-configurator,
@@ -12,26 +12,27 @@
   cppo,
   gcc,
   perl,
+  makeWrapper,
+  versionCheckHook,
 }:
 
 buildDunePackage (finalAttrs: {
   pname = "goblint-cil";
-  version = "2.1.1";
+  version = "2.2.1";
 
   minimalOCamlVersion = "4.12";
   __structuredAttrs = true;
 
-  src = fetchFromGitHub {
-    owner = "goblint";
-    repo = "cil";
-    tag = finalAttrs.version;
-    hash = "sha256-nfu8LqTNyx/pkTlAHSay8q3KSYQ+asNAnnZjPUhkNwg=";
+  src = fetchurl {
+    url = "https://github.com/goblint/cil/releases/download/${finalAttrs.version}/goblint-cil-${finalAttrs.version}.tbz";
+    hash = "sha256-wfq1wg7tc7LwIMBYta6IL8MUZdEztaBtxjuBFNik+ZE=";
   };
 
   nativeBuildInputs = [
     hevea
     cppo
     gcc
+    makeWrapper
   ];
 
   propagatedBuildInputs = [
@@ -45,12 +46,34 @@ buildDunePackage (finalAttrs: {
   ];
 
   # Currently broken, doesn't properly pass all tests, fails with many compile errors
+  # Need to properly investigate, may be how it calls the wrapped gcc/whether
+  # cilly.native needs to be wrapped like a compiler itself
   doCheck = false;
+
+  postInstall = ''
+    substituteInPlace $out/bin/cilly --replace-fail \
+      '$FindBin::RealBin/../lib/perl5' \
+      "''${OCAMLFIND_DESTDIR}perl5"
+    substituteInPlace $OCAMLFIND_DESTDIR/perl5/App/Cilly/CilConfig.pm \
+      --replace-fail "gcc" "${lib.getExe gcc}"
+  '';
+
+  propagatedBuildOutputs = [ ];
+
+  postFixup = ''
+    wrapProgram $out/bin/cilly.native \
+      --prefix OCAMLPATH : $OCAMLPATH \
+      --prefix OCAMLPATH : $OCAMLFIND_DESTDIR
+  '';
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
   meta = {
     description = "Front-end for the C programming language that facilitates program analysis and transformation";
     homepage = "https://goblint.github.io/cil/";
     license = lib.licenses.bsd3;
     maintainers = [ lib.maintainers.sempiternal-aurora ];
+    mainProgram = "cilly";
   };
 })

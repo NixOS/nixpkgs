@@ -20,6 +20,7 @@
   odbcSupport ? false,
   parallelBuild ? true,
 
+  coreutils,
   fetchFromGitHub,
   gawk,
   gnum4,
@@ -32,12 +33,13 @@
   makeWrapper,
   ncurses,
   nix-update-script,
+  nixosTests,
   openjdk11,
   openssl,
   perl,
   runtimeShell,
   stdenv,
-  systemd,
+  systemdLibs,
   unixodbc,
   wrapGAppsHook3,
   wxwidgets_3_2,
@@ -67,11 +69,12 @@ let
 
   enableSystemd =
     if (systemdSupport == null) then
-      lib.meta.availableOn stdenv.hostPlatform systemd
+      lib.meta.availableOn stdenv.hostPlatform systemdLibs
     else
       systemdSupport;
 
   runtimePath = lib.makeBinPath [
+    coreutils
     gawk
     gnused
   ];
@@ -79,6 +82,11 @@ in
 stdenv.mkDerivation {
   pname = "erlang" + optionalString javacSupport "_javac" + optionalString odbcSupport "_odbc";
   inherit version;
+
+  outputs = [
+    "out"
+    "epmd"
+  ];
 
   src = fetchFromGitHub {
     owner = "erlang";
@@ -109,7 +117,7 @@ stdenv.mkDerivation {
   ++ optionals wxSupport wxPackages2
   ++ optionals odbcSupport [ unixodbc ]
   ++ optionals javacSupport [ openjdk11 ]
-  ++ optionals enableSystemd [ systemd ];
+  ++ optionals enableSystemd [ systemdLibs ];
 
   # disksup requires a shell
   postPatch = ''
@@ -133,9 +141,7 @@ stdenv.mkDerivation {
   ++ optional odbcSupport "--with-odbc=${unixodbc}"
   ++ optional wxSupport "--enable-wx"
   ++ optional enableSystemd "--enable-systemd"
-  ++ optional stdenv.hostPlatform.isDarwin "--enable-darwin-64bit"
-  # make[3]: *** [yecc.beam] Segmentation fault: 11
-  ++ optional (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) "--disable-jit";
+  ++ optional stdenv.hostPlatform.isDarwin "--enable-darwin-64bit";
 
   installTargets = [
     "install"
@@ -147,9 +153,13 @@ stdenv.mkDerivation {
 
     wrapProgram $out/lib/erlang/bin/erl --prefix PATH ":" "${runtimePath}"
     wrapProgram $out/lib/erlang/bin/start_erl --prefix PATH ":" "${runtimePath}"
+
+    mkdir -p $epmd/bin
+    cp $out/bin/epmd $epmd/bin/
   '';
 
   passthru = {
+    tests = { inherit (nixosTests) epmd; };
     updateScript = nix-update-script {
       extraArgs = [
         "--version-regex"

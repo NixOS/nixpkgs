@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "meshcore-cli";
-  version = "1.6.6";
+  version = "1.6.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "meshcore-dev";
     repo = "meshcore-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fyk1YAHRLGzxBHVmsqlX6KkW0RIfUtzSspTeHETTPlQ=";
+    hash = "sha256-/ve9nrQ1xuQdwsrAFZC57CwbunHNfze4pBleEZt7G6Y=";
   };
 
   build-system = [ hatchling ];
@@ -39,8 +39,6 @@ buildPythonPackage (finalAttrs: {
   ];
 
   doCheck = false; # no tests
-
-  __structuredAttrs = true;
 
   meta = {
     changelog = "https://github.com/meshcore-dev/meshcore-cli/releases/tag/${finalAttrs.src.tag}";

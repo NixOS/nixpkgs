@@ -1,23 +1,19 @@
 {
   buildPecl,
   lib,
-  php,
   rabbitmq-c,
   fetchFromGitHub,
 }:
 
-let
-  version = "2.2.0";
-in
-buildPecl {
-  inherit version;
+buildPecl (finalAttrs: {
   pname = "amqp";
+  version = "2.3.0";
 
   src = fetchFromGitHub {
     owner = "php-amqp";
     repo = "php-amqp";
-    tag = "v${version}";
-    hash = "sha256-HgwuQWxJFno24yo26qM30Qb8s3L9mYVntvMxC2MYxTk=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-domsiwS5teMayeNqYfLNaAH84RtesQZzvgG90aRt4jE=";
   };
 
   buildInputs = [ rabbitmq-c ];
@@ -25,11 +21,10 @@ buildPecl {
   env.AMQP_DIR = rabbitmq-c;
 
   meta = {
-    broken = lib.versionAtLeast php.version "8.6";
-    changelog = "https://github.com/php-amqp/php-amqp/releases/tag/v${version}";
+    changelog = "https://github.com/php-amqp/php-amqp/releases/tag/v${finalAttrs.version}";
     description = "PHP extension to communicate with any AMQP compliant server";
     license = lib.licenses.php301;
     homepage = "https://github.com/php-amqp/php-amqp";
     teams = [ lib.teams.php ];
   };
-}
+})

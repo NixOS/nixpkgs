@@ -1,12 +1,11 @@
 {
   lib,
   fetchFromGitHub,
-  makeWrapper,
   python3,
 }:
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
-  pname = "sherlock";
+  pname = "sherlock-project";
   version = "0.16.2";
   pyproject = true;
 
@@ -29,8 +28,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
       --replace-fail "__version__     = get_version()" "__version__ = \"${finalAttrs.version}\""
   '';
 
-  nativeBuildInputs = [ makeWrapper ];
-
   dependencies = with python3.pkgs; [
     certifi
     colorama
@@ -51,22 +48,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   pythonRelaxDeps = [
     "pandas"
   ];
-
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/bin $out/share
-    cp -R ./sherlock_project $out/share
-
-    runHook postInstall
-  '';
-
-  postFixup = ''
-    makeWrapper ${python3.interpreter} $out/bin/sherlock \
-      --add-flags "-m" \
-      --add-flags "sherlock_project" \
-      --prefix PYTHONPATH : "$PYTHONPATH:$out/share"
-  '';
 
   nativeCheckInputs = with python3.pkgs; [
     rstr

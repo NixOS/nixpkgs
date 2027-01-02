@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation {
   pname = "ananicy-rules-cachyos";
-  version = "0-unstable-2026-09-08";
+  version = "0-unstable-2026-12-25";
 
   src = fetchFromGitHub {
     owner = "CachyOS";
     repo = "ananicy-rules";
-    rev = "03ef03fbf7e834385377432ccecaedd32e3414bb";
-    hash = "sha256-7aM+IsRctA/XIYVkqpljf4kHttoUtG9t/FO+Ium1XaM=";
+    rev = "fc705596091ce1eef82a68943951f0e649e0bb3e";
+    hash = "sha256-eaJV/REI/X8mrYuCrbCQuuseHMUpVQKJwrl1AGpQVnw=";
   };
 
   dontConfigure = true;

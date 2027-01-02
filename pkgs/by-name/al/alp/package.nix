@@ -8,15 +8,15 @@
 
 buildGoModule (finalAttrs: {
   pname = "alp";
-  version = "1.2.0";
+  version = "2.0.0";
 
   src = fetchFromGitHub {
     owner = "gernotfeichter";
     repo = "alp";
     tag = finalAttrs.version;
-    hash = "sha256-ITrvSKjRCNwUuFYrK0+D4bmSqEG7/7NPMLMaitxZgKM=";
+    hash = "sha256-FoGsa8z3XIbAME0AGCAYLTpSPMHYySdNJPcBaqgQ7CE=";
   };
-  vendorHash = "sha256-JTm40N0x5ucLbmS6fEsrGUNJy5rqjPUSOU+CXzAcGEw=";
+  vendorHash = "sha256-vhFXh0VaWwS/MQ40n+y6J6Iuljf+yTSP3w6l/tGHfKY=";
 
   sourceRoot = "${finalAttrs.src.name}/linux";
 

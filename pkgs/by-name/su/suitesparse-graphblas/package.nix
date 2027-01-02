@@ -5,11 +5,12 @@
   cmake,
   gnum4,
   writableTmpDirAsHomeHook,
+  removeReferencesTo,
+  useJit ? !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64),
 }:
-
 stdenv.mkDerivation (finalAttrs: {
   pname = "suitesparse-graphblas";
-  version = "10.5.2";
+  version = "10.5.3";
 
   outputs = [
     "out"
@@ -20,19 +21,23 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "DrTimothyAldenDavis";
     repo = "GraphBLAS";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-DHXIFD2q0jB2CZhSn2aN1gtCAbZ665Ar9ZcXn3EMwM0=";
+    hash = "sha256-s59DgzCCCfuBpiyW1MuHYdjLvdEj8AQfPrdz6LxeCKc=";
   };
 
   nativeBuildInputs = [
     cmake
     gnum4
     writableTmpDirAsHomeHook
-  ];
+  ]
+  ++ lib.optional (!useJit) removeReferencesTo;
 
+  postFixup = lib.optionalString (!useJit) ''
+    remove-references-to -t ${stdenv.cc} $out/lib/libgraphblas${stdenv.hostPlatform.extensions.sharedLibrary}.${finalAttrs.version}
+  '';
+
+  disallowedReferences = lib.optional (!useJit) stdenv.cc;
   cmakeFlags = [
-    (lib.cmakeBool "GRAPHBLAS_USE_JIT" (
-      !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)
-    ))
+    (lib.cmakeBool "GRAPHBLAS_USE_JIT" useJit)
   ];
 
   meta = {

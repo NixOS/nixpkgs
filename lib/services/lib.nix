@@ -6,8 +6,13 @@ let
     showOption
     types
     ;
-in
-rec {
+  inherit (types) submoduleWith;
+
+  /**
+    Module system types specific to services.
+  */
+  serviceTypes = import ./types.nix { inherit lib; };
+
   flattenMapServicesConfigToList =
     f: loc: config:
     f loc config
@@ -61,7 +66,7 @@ rec {
     in
     {
       options.services = lib.mkOption {
-        type = lib.types.attrsOf modularServiceConfiguration.serviceSubmodule;
+        type = attrsOf modularServiceConfiguration.serviceSubmodule;
         default = { };
       };
 
@@ -118,7 +123,7 @@ rec {
       extraRootSpecialArgs ? { },
     }:
     let
-      serviceSubmodule = types.submoduleWith {
+      serviceSubmodule = submoduleWith {
         class = "service";
         modules = baseModules ++ extraRootModules;
         specialArgs = extraRootSpecialArgs;
@@ -127,4 +132,7 @@ rec {
     {
       inherit serviceSubmodule;
     };
+in
+{
+  inherit getWarnings getAssertions configure;
 }

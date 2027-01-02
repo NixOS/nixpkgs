@@ -18,7 +18,7 @@
 buildDunePackage (finalAttrs: {
   pname = "aeneas";
   # Keep aeneas and charon in sync
-  version = "${charon.version}-daa85d7";
+  version = "${charon.version}-6aaefc2";
   __structuredAttrs = true;
 
   minimalOCamlVersion = "5.1";
@@ -27,7 +27,7 @@ buildDunePackage (finalAttrs: {
     owner = "AeneasVerif";
     repo = "aeneas";
     tag = "nightly-${finalAttrs.version}";
-    hash = "sha256-NuJi6a99GzS/SLvM4wGUTBN4Td2XqD4Ei61eCR8zHWs=";
+    hash = "sha256-v3roeH+omGf+Yzi41lNzQkeHorOb6y/yF/72n3eHNQk=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src";
@@ -54,7 +54,10 @@ buildDunePackage (finalAttrs: {
     description = "Verification toolchain for Rust programs";
     homepage = "https://github.com/AeneasVerif/aeneas";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ GaetanLepage ];
+    maintainers = with lib.maintainers; [
+      GaetanLepage
+      evanwporter
+    ];
     mainProgram = "aeneas";
     platforms = lib.platforms.all;
   };

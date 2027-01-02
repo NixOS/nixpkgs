@@ -7,29 +7,27 @@
   ninja,
   pkg-config,
   vala,
-  wrapGAppsHook3,
-  clutter-gtk,
+  wrapGAppsHook4,
   evolution-data-server,
-  granite,
   geoclue2,
   geocode-glib_2,
-  gtk3,
-  libchamplain_libsoup3,
-  libgee,
-  libhandy,
+  granite7,
+  gtk4,
+  libadwaita,
   libical,
-  libportal-gtk3,
+  libportal-gtk4,
+  libshumate,
 }:
 
 stdenv.mkDerivation rec {
   pname = "elementary-tasks";
-  version = "6.3.3";
+  version = "8.0.0";
 
   src = fetchFromGitHub {
     owner = "elementary";
     repo = "tasks";
     rev = version;
-    hash = "sha256-xOMS4Zwfl7TLHvm8Zn6wQ4ZoMg+Yuci+cTpUVG+liss=";
+    hash = "sha256-rQEDd2yPvpX5W1FiaaDKVrqqWtXUvTubJQvNlsO4gH4=";
   };
 
   nativeBuildInputs = [
@@ -37,21 +35,19 @@ stdenv.mkDerivation rec {
     ninja
     pkg-config
     vala
-    wrapGAppsHook3
+    wrapGAppsHook4
   ];
 
   buildInputs = [
-    clutter-gtk
     evolution-data-server
-    granite
     geoclue2
     geocode-glib_2
-    gtk3
-    libchamplain_libsoup3
-    libgee
-    libhandy
+    granite7
+    gtk4
+    libadwaita
     libical
-    libportal-gtk3
+    libportal-gtk4
+    libshumate
   ];
 
   passthru = {

@@ -8,13 +8,13 @@
 
 buildPythonPackage rec {
   pname = "types-html5lib";
-  version = "1.1.11.20260518";
+  version = "1.1.11.20261226";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_html5lib";
     inherit version;
-    hash = "sha256-TzPAh8sRGdZcTIDspDI8K1Afnq+K+WFri3Mu1Njq6Po=";
+    hash = "sha256-nCI+uTyGjk6K5rkStOk4DEDeQG0ZGB7yOMc/HYoNUTw=";
   };
 
   build-system = [ setuptools ];

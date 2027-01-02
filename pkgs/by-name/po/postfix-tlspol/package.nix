@@ -7,13 +7,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "postfix-tlspol";
-  version = "1.14.4";
+  version = "1.17.1";
 
   src = fetchFromGitHub {
     owner = "Zuplu";
     repo = "postfix-tlspol";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+z5dkhM/UTKadY81dozVkPTcE6gzrN+ygXNWnag5ANw=";
+    hash = "sha256-ml8RXXsgw01aXC+ZlAfNVvbj9ZMBphgBZbO84lsxjhw=";
   };
 
   vendorHash = null;

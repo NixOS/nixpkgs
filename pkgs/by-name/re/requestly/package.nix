@@ -6,10 +6,10 @@
 
 appimageTools.wrapType2 (finalAttrs: {
   pname = "requestly";
-  version = "26.6.29";
+  version = "26.12.16";
   src = fetchurl {
     url = "https://github.com/requestly/requestly-desktop-app/releases/download/v${finalAttrs.version}/Requestly-${finalAttrs.version}.AppImage";
-    hash = "sha256-TnHEt5CCGNb75KtDEzuDbkqba6V5Kqkl1JkPfHT6dPI=";
+    hash = "sha256-FkytIHHKTqE1A+24e7q8McEEd0b9t38QdmzksGc4b9Y=";
   };
 
   extraInstallCommands = ''

@@ -66,7 +66,6 @@ buildNpmPackage (finalAttrs: {
       nyanloutre
       minijackson
       purcell
-      jojosch
     ];
   };
 })

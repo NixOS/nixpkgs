@@ -66,7 +66,6 @@ buildPythonPackage (finalAttrs: {
   pname = "tensorflow-datasets";
   version = "4.9.10";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "tensorflow";
@@ -74,6 +73,12 @@ buildPythonPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-nq0c5hBTVwkxCRvWxtnfI+AHD+URY+nNfZAurEGaLXk=";
   };
+
+  patches = [
+    # Pillow 13 rejects `Image.fromarray(arr, mode=...)` when `mode` doesn't match the dtype
+    # ValueError: Invalid mode for data type
+    ./pillow-13-compat.patch
+  ];
 
   postPatch =
     # The git checkout ships the development `version.py`, which appends a `+nightly` suffix.
@@ -220,5 +225,9 @@ buildPythonPackage (finalAttrs: {
     changelog = "https://github.com/tensorflow/datasets/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ ndl ];
+    badPlatforms = [
+      # Importing tensorflow segfaults (in `preload_check`) once other native extensions are loaded
+      lib.systems.inspect.patterns.isDarwin
+    ];
   };
 })

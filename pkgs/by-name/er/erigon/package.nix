@@ -8,17 +8,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "erigon";
-  version = "3.8.1";
+  version = "3.8.3";
 
   src = fetchFromGitHub {
     owner = "erigontech";
     repo = "erigon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-cA2pNeHgcdezweJRKK7zJEWg/IkJrGi+3NarDajFZFw=";
+    hash = "sha256-HL0fciBC6vBoSTA63Ej9iJsSwCLwuq8LWMyxdawzb6U=";
     fetchSubmodules = true;
   };
 
-  vendorHash = "sha256-nZnUz7uP83XZ9d2yTQ2TTC9XEbpSZC9UBucUMHBVnPk=";
+  vendorHash = "sha256-FH35bE5qFeSHj+xsqKVXWSDsheMROwuTsVZFWiqiJA0=";
   proxyVendor = true;
 
   subPackages = [

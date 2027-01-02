@@ -1,0 +1,35 @@
+diff --git a/source/jsonconversion/encoder.py b/source/jsonconversion/encoder.py
+index d7caf52..3abf2e7 100644
+--- a/source/jsonconversion/encoder.py
++++ b/source/jsonconversion/encoder.py
+@@ -10,6 +10,7 @@
+ 
+ import sys
+ from inspect import isclass
++from types import FunctionType
+ from json.encoder import JSONEncoder, _make_iterencode, encode_basestring, encode_basestring_ascii, INFINITY
+ try:
+     # Python < 3.6 json
+@@ -83,10 +84,20 @@ class JSONExtendedEncoder(JSONEncoder):
+ 
+             return text
+ 
+-        _iterencode = _make_iterencode(
++        make_iterencode = _make_iterencode
++        isinstance_kwarg = {"isinstance": self.isinstance}
++        if sys.version_info >= (3, 15):
++            # CPython 3.15 removed the private isinstance argument from
++            # _make_iterencode. Inject it through the function globals instead.
++            make_iterencode = FunctionType(
++                _make_iterencode.__code__,
++                {**_make_iterencode.__globals__, "isinstance": self.isinstance},
++            )
++            isinstance_kwarg = {}
++        _iterencode = make_iterencode(
+             markers, self.default, _encoder, self.indent, floatstr,
+             self.key_separator, self.item_separator, self.sort_keys,
+-            self.skipkeys, _one_shot, isinstance=self.isinstance)
++            self.skipkeys, _one_shot, **isinstance_kwarg)
+         return _iterencode(o, 0)
+ 
+ 

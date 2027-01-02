@@ -8,16 +8,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "markdownlint-cli2";
-  version = "0.24.0";
+  version = "0.25.0";
 
   src = fetchFromGitHub {
     owner = "DavidAnson";
     repo = "markdownlint-cli2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-v/zwOUO+ORVQ6AA8xNSJ2vVWHCflLjCTrMtXBM/3DXA=";
+    hash = "sha256-6JxCcv3CswlfREauodeT43jGnzqSyvHB53fG8VM/6Pk=";
   };
 
-  npmDepsHash = "sha256-esRcEf5axWj8HjBr98vJ0sWn6ahD8No3bmdpLTs2a30=";
+  npmDepsHash = "sha256-ISZNhTA67W8Q6RoRw9YinAsRH/7w/d1S3bzP5rTjXSs=";
 
   postPatch = ''
     rm -f .npmrc

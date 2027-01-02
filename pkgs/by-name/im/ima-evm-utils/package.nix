@@ -9,7 +9,7 @@
   keyutils,
   asciidoc,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     tpm2-tss
   ];
 
-  env.MANPAGE_DOCBOOK_XSL = "${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl";
+  env.MANPAGE_DOCBOOK_XSL = "${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl";
 
   meta = {
     description = "Utility to manage digital signatures of the Linux kernel integrity subsystem (IMA/EVM)";

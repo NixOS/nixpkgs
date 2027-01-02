@@ -48,15 +48,15 @@ let
 in
 maven.buildMavenPackage rec {
   pname = "tinyMediaManager";
-  version = "5.3.4";
+  version = "5.3.6";
 
-  mvnHash = "sha256-XqRDPSL/6C2cAvi796kSjoQtfmUNLdMONVzw5a1kiuE=";
+  mvnHash = "sha256-cVtZ5qMJ/9eaaIHWYNokwhhHBItzPwqhTdb5GhoSqqg=";
 
   src = fetchFromGitLab {
     owner = "tinyMediaManager";
     repo = "tinyMediaManager";
     tag = "tinyMediaManager-${version}";
-    hash = "sha256-zGR8iHs6zQNV0uwWD3/fFdplwwVrz828kg+w5Un2qVA=";
+    hash = "sha256-yGvcf9mfbAnCCbB+/U7y8fYj8MJXMx1QtGTFhv1qjO4=";
   };
 
   # remove other builds from pom.xml to speed up build

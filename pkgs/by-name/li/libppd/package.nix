@@ -5,11 +5,11 @@
   ghostscript,
   lib,
   libcupsfilters,
-  libz,
   mupdf,
   pkg-config,
   poppler-utils,
   stdenv,
+  zlib,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     ghostscript
     libcupsfilters
     mupdf
-    libz
+    zlib
   ];
   configureFlags = [
     "--with-mutool-path=${mupdf}/bin/mutool"

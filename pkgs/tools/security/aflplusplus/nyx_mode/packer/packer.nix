@@ -1,8 +1,6 @@
 {
   stdenv,
   lib,
-  callPackage,
-  fetchFromGitHub,
   cpio,
   gzip,
   glibc,
@@ -23,14 +21,11 @@ let
     ps.jinja2
   ]);
 in
-stdenv.mkDerivation {
-  version = builtins.readFile (aflplusplus.src + "/nyx_mode/PACKER_VERSION");
-  pname = "nyx-packer";
+stdenv.mkDerivation (finalAttrs: {
+  pname = "aflplusplus-nyx-packer";
+  inherit (aflplusplus) version src;
 
-  src = aflplusplus.src;
-  postUnpack = ''
-    sourceRoot="$sourceRoot/nyx_mode/packer"
-  '';
+  sourceRoot = "${finalAttrs.src.name}/nyx_mode/packer";
 
   patches = [
     # this patch does following things:
@@ -148,9 +143,9 @@ stdenv.mkDerivation {
 
   meta = {
     homepage = "https://github.com/nyx-fuzz/packer";
-    description = "image packer for Nyx VMs";
+    description = "Image packer for Nyx VMs";
     license = lib.licenses.gpl2Only;
     platforms = lib.platforms.x86_64;
     maintainers = with lib.maintainers; [ ekzyis ];
   };
-}
+})

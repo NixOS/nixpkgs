@@ -5,7 +5,7 @@
 
   # build time
   bison,
-  docbook_xsl,
+  docbook-xsl-nons,
   docutils,
   flex,
   gtk-doc,
@@ -21,6 +21,7 @@
   elfutils,
   glib,
   gsl,
+  jansson,
   json_c,
   kmod,
   libdrm,
@@ -33,6 +34,7 @@
   libxv,
   openssl,
   peg,
+  pciutils,
   procps,
   python3,
   udev,
@@ -43,19 +45,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "intel-gpu-tools";
-  version = "2.3";
+  version = "2.7";
 
   src = fetchFromGitLab {
     domain = "gitlab.freedesktop.org";
     owner = "drm";
     repo = "igt-gpu-tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-CkVBImPPM93Q2SVpKzRAREd7cK+SmUgySiuq3LfO2O8=";
+    hash = "sha256-+pFBLDaP5mLTA6TOj6Qry5O/0J3qIMlWsFt+11HtfNU=";
   };
 
   nativeBuildInputs = [
     bison
-    docbook_xsl
+    docbook-xsl-nons
     docutils
     flex
     gtk-doc
@@ -72,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     elfutils
     glib
     gsl
+    jansson
     json_c
     kmod
     libdrm
@@ -84,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxv
     openssl
     peg
+    pciutils
     procps
     python3
     udev
@@ -93,7 +97,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   preConfigure = ''
-    patchShebangs lib man scripts tests
+    patchShebangs docs lib man scripts tests
   '';
 
   hardeningDisable = [ "bindnow" ];

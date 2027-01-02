@@ -45,7 +45,7 @@ latest_version=
 while read -r platform; do
   read -r version url checksum < <(get_download_info "$platform")
 
-  hash="$(nix hash convert --hash-algo sha256 --to sri "$checksum")"
+  hash="$(nix-hash --to-sri --type sha256 "$checksum")"
 
   if [[ -z "$latest_version" ]]; then
     latest_version="$version"

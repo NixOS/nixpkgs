@@ -1,8 +1,9 @@
 {
   lib,
   buildPythonPackage,
+  coreutils,
   fetchFromGitHub,
-  poetry-core,
+  hatchling,
   inkex,
   lxml,
   pygobject3,
@@ -11,7 +12,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "svg2tikz";
-  version = "3.3.6";
+  version = "3.4.0";
 
   pyproject = true;
 
@@ -19,11 +20,16 @@ buildPythonPackage (finalAttrs: {
     owner = "xyz2tex";
     repo = "svg2tikz";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0Bp+nr/jlu9eJqMQOlBwsmr468qUgxJqgLK2VDNT9yY=";
+    hash = "sha256-JU0UYI/CbDCmpjc+FGqNHI7acePIig92Iu2vQmT8T9E=";
   };
 
+  postPatch = ''
+    substituteInPlace tests/test_clipboard.py \
+      --replace-fail /bin/cat '${lib.getExe' coreutils "cat"}'
+  '';
+
   build-system = [
-    poetry-core
+    hatchling
   ];
 
   dependencies = [

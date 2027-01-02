@@ -5,16 +5,16 @@
 }:
 buildGoModule rec {
   pname = "protolint";
-  version = "0.58.0";
+  version = "0.60.0";
 
   src = fetchFromGitHub {
     owner = "yoheimuta";
     repo = "protolint";
     rev = "v${version}";
-    hash = "sha256-4GqI9jDoNTLZCz6fZEm31jrhtehAKurj3ILyjKS9bjs=";
+    hash = "sha256-m4twqJI7NyqHl8UywMaLxwt8n5MrcHk9R37d0wwFhdY=";
   };
 
-  vendorHash = "sha256-uJwr2NXnAui+SZkpHdJxQkGK8uyTTcNdtzNx8BY717o=";
+  vendorHash = "sha256-ooTRKZ5o+kNVMFNAEnQ3E0EaGmE/KwZpmHNOkZ2vdY0=";
 
   # Something about the way we run tests causes issues. It doesn't happen
   # when using "go test" directly:

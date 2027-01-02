@@ -5,7 +5,7 @@
   nix-update-script,
 }:
 let
-  version = "1.46";
+  version = "1.48";
 in
 python3.pkgs.buildPythonApplication {
   pname = "dput-ng";
@@ -17,7 +17,7 @@ python3.pkgs.buildPythonApplication {
     owner = "debian";
     repo = "dput-ng";
     tag = "debian/${version}";
-    hash = "sha256-7A9crJpdQKj8TlSfIQ41PxtR6hcIdGo2sIaQnXGiXvg=";
+    hash = "sha256-YQPTtvUClw4bKsWrhzuaBQUz+pPVCmfgd/Ax0AMlAww=";
   };
 
   postPatch = ''
@@ -52,6 +52,8 @@ python3.pkgs.buildPythonApplication {
 
   # Requires running dpkg
   disabledTestPaths = [ "tests/test_upload.py" ];
+
+  dontCheckPythonMetadata = true; # Python package name is dput
 
   passthru.updateScript = nix-update-script {
     # Debian's tagging scheme is the bane of my existence.

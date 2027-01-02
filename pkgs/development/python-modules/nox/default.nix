@@ -2,6 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
+  fetchpatch2,
 
   # build-system
   hatchling,
@@ -37,6 +38,13 @@ buildPythonPackage (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-c845eFRmSLvkQet6sUM9fsRUdr+LoGkMj25LFAWeIuw=";
   };
+
+  patches = [
+    (fetchpatch2 {
+      url = "https://github.com/wntrblm/nox/commit/a83055e377388ea27cf18f571a6ebbeeaf46ffb3.patch?full_index=1";
+      hash = "sha256-h0uHnoHLhIHeu3SaaJDW2MiZ32uxDiqrfDt8eX2HR+Y=";
+    })
+  ];
 
   build-system = [ hatchling ];
 

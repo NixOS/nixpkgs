@@ -32,10 +32,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-P21e6ikimEvm0k98RCeEuvC/ZVtWbosXzioOB18tUbI=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     pkg-config
     autoreconfHook
     perl
+    texinfo
   ];
   buildInputs = [
     libx11
@@ -47,7 +51,6 @@ stdenv.mkDerivation (finalAttrs: {
     libxmu
     libxext
     gnuchess
-    texinfo
     libxpm
     librsvg
     cairo

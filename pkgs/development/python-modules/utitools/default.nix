@@ -23,6 +23,9 @@ buildPythonPackage (finalAttrs: {
   };
 
   build-system = [ flit-core ];
+
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   dependencies = lib.optionals stdenv.hostPlatform.isDarwin [
     pyobjc-core
     pyobjc-framework-Cocoa

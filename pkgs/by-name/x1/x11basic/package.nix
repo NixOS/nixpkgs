@@ -57,6 +57,11 @@ stdenv.mkDerivation (finalAttrs: {
     cp -r ../examples $out/share/.
   '';
 
+  # heavily assumes that unspecified arguments in prototypes allow arbitrary
+  # parameters, which is broken by c23. cannot be set via CFLAGS, as aspects of
+  # the install do not respect this.
+  env.NIX_CFLAGS_COMPILE = "-std=gnu17";
+
   meta = {
     homepage = "https://x11-basic.codeberg.page";
     description = "Basic interpreter and compiler with graphics capabilities";

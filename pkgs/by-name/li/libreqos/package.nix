@@ -7,7 +7,7 @@
   nix-update-script,
   nixosTests,
   # bpf
-  llvmPackages,
+  llvmPackages_21,
   bpftools,
   libbpf,
   elfutils,
@@ -30,6 +30,9 @@
 }:
 
 let
+  # clang >= 22 BPF codegen hits the 1M-insn verifier limit (-E2BIG) on lqos_kern,
+  # and bindgen 0.71.1 fails with libclang >= 22 (generates 1-byte opaque structs)
+  llvmPackages = llvmPackages_21;
   pythonEnv = python3.withPackages (
     ps: with ps; [
       apscheduler
@@ -96,6 +99,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-quiet 'Command::new("tc")' 'Command::new("${lib.getExe' iproute2 "tc"}")' \
       --replace-quiet 'Command::new("dot")' 'Command::new("${lib.getExe' graphviz "dot"}")'
     shopt -u globstar
+
+    # link system libbpf
+    substituteInPlace lqos_sys/Cargo.toml \
+      --replace-fail 'libbpf-sys = "1"' 'libbpf-sys = { version = "1", default-features = false }'
+
+    substituteInPlace lqos_sys/src/bpf/lqos_kern.c \
+      --replace-fail '#ifndef __TARGET_ARCH_x86' '#if !defined(__TARGET_ARCH_x86) && !defined(__TARGET_ARCH_arm64)'
+
+    substituteInPlace lqos_sys/build.rs \
+      --replace-fail '"-target",' '"-D__TARGET_ARCH_${
+        if stdenv.hostPlatform.isAarch64 then "arm64" else "x86"
+      }", "-target",'
   '';
 
   # upstream pins an exact esbuild version and download on mismatch
@@ -123,7 +138,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeBinaryWrapper
     pkg-config
     python3
-    rustPlatform.bindgenHook
+    (rustPlatform.bindgenHook.override { clang = llvmPackages.clang; })
   ];
 
   buildInputs = [
@@ -180,6 +195,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     maintainers = [ lib.maintainers.stepbrobd ];
     teams = [ lib.teams.ngi ];
     mainProgram = "lqosd";
-    platforms = lib.platforms.linux;
+    platforms = [
+      "aarch64-linux"
+      "x86_64-linux"
+    ];
   };
 })

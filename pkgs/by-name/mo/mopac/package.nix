@@ -13,13 +13,13 @@ assert blas.isILP64 == lapack.isILP64;
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mopac";
-  version = "23.2.5";
+  version = "23.3.0";
 
   src = fetchFromGitHub {
     owner = "openmopac";
     repo = "mopac";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-/A/JmXdTlnQjTCfuph0jth6p9TA28KQmHwmd/P2L/ao=";
+    hash = "sha256-bmJvnWdmBR8VCAHHYbUDiwADSYD1LXA3ib+5iMyZ0Co=";
   };
 
   nativeBuildInputs = [

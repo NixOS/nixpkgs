@@ -33,15 +33,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "langchain-openai";
-  version = "1.6.2";
+  version = "1.8.11";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "langchain-ai";
     repo = "langchain";
     tag = "langchain-openai==${finalAttrs.version}";
-    hash = "sha256-VCob54ZCetohK8ZvgAHPdExr2UPgD4vxGCXM0pKW3hQ=";
+    hash = "sha256-YgSBE/0GSeI7fCEbKIpj4mLNYfFstBVfgCleV2YTh9o=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/libs/partners/openai";
@@ -49,7 +48,10 @@ buildPythonPackage (finalAttrs: {
   build-system = [ hatchling ];
 
   # The python3Packages.openai update has to go through staging, so be open to newer versions
-  pythonRelaxDeps = [ "openai" ];
+  pythonRelaxDeps = [
+    "langchain-core"
+    "openai"
+  ];
 
   dependencies = [
     langchain-core
@@ -92,6 +94,10 @@ buildPythonPackage (finalAttrs: {
     "test_loads_openai_chat"
     "test_load_openai_chat"
     "test_format_message_content"
+
+    # Triggers a timeout and expects a specific httpx type in return. We have httpx2.
+    # TypeError: Invalid timeout: expected a number, `None`, a tuple or `httpx2.T...
+    "test_openai_client_caching"
   ];
 
   pythonImportsCheck = [ "langchain_openai" ];
@@ -104,6 +110,9 @@ buildPythonPackage (finalAttrs: {
       ignoredVersions = "a|b|dev|rc";
     };
   };
+
+  # required to build in the darwin sandbox
+  __darwinAllowLocalNetworking = true;
 
   meta = {
     changelog = "https://github.com/langchain-ai/langchain/releases/tag/${finalAttrs.src.tag}";

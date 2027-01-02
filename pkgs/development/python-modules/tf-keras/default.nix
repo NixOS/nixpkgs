@@ -18,13 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "tf-keras";
-  inherit (tensorflow) version;
+  # inherit (tensorflow) version;
+  version = "2.22.0"; # TODO: no tags yet for 2.22.1
   pyproject = true;
 
   src = fetchPypi {
     pname = "tf_keras";
     inherit (finalAttrs) version;
-    hash = "sha256-+a8PJUbNVTLeD656SB80ocoiU3N9TNEAD2txPccz93A=";
+    hash = "sha256-b3/dtkNY3dfN0PaM399/CILEP8iYVxabLkIgya4vi+I=";
   };
 
   build-system = [

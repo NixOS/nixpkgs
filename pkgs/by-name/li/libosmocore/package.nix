@@ -2,6 +2,7 @@
   lib,
   stdenv,
   autoreconfHook,
+  bashNonInteractive,
   fetchFromGitHub,
   gnutls,
   libmnl,
@@ -34,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
     libmnl
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     pkg-config
@@ -41,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of osmo-release.sh
     gnutls
     liburing
     libusb1

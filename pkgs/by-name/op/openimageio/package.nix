@@ -16,6 +16,7 @@
   libwebp,
   opencolorio,
   openexr,
+  openjpeg,
   openjph,
   ptex,
   python3Packages,
@@ -42,10 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
     "doc"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     unzip
-  ];
+  ]
+  ++ lib.optional enablePython python3Packages.python;
 
   buildInputs = [
     boost
@@ -60,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
     libultrahdr
     opencolorio
     openexr
+    openjpeg
     openjph
     ptex
     robin-map

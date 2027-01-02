@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  testers,
   zlib,
   pkg-config,
   mpg123,
@@ -16,7 +17,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libopenmpt";
-  version = "0.8.9";
+  version = "0.8.10";
 
   outputs = [
     "out"
@@ -26,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${finalAttrs.version}+release.autotools.tar.gz";
-    hash = "sha256-186E/QXWhsS89mr0Dq6Fevo3FELbYO7aP4dL1s9vwxg=";
+    hash = "sha256-l20lkojEDNKFdx930J7/PQJRRRHVZ37Pz7U75QEzF+I=";
   };
 
   enableParallelBuilding = true;
@@ -48,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
     libpulseaudio
   ];
 
+  strictDeps = true;
+
   configureFlags = [
     (lib.strings.withFeature usePulseAudio "pulseaudio")
   ];
@@ -58,7 +61,16 @@ stdenv.mkDerivation (finalAttrs: {
     moveToOutput share/doc $dev
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru = {
+    tests.pkg-config = testers.hasPkgConfigModules {
+      package = finalAttrs.finalPackage;
+      versionCheck = true;
+      version = "${finalAttrs.version}+release.autotools";
+    };
+    updateScript = ./update.sh;
+  };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Cross-platform C++ and C library to decode tracked music files into a raw PCM audio stream";
@@ -72,5 +84,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ OPNA2608 ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "libopenmpt" ];
   };
 })

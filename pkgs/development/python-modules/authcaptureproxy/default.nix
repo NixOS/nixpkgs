@@ -21,19 +21,24 @@
 
 buildPythonPackage rec {
   pname = "authcaptureproxy";
-  version = "1.3.7";
+  version = "1.3.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "alandtse";
     repo = "auth_capture_proxy";
     tag = "v${version}";
-    hash = "sha256-3osyh4Er0bZ8dvOtDV1w66zOWuzECIWeL8M90gqi+D8=";
+    hash = "sha256-8R2CEj0Iqnr8tAEjV+N3J4rY2poWdayBjEhbTbpAwYg=";
   };
 
-  nativeBuildInputs = [ poetry-core ];
+  patches = [
+    # fix tests for aiohttp 3.14
+    ./aiohttp-comp.diff
+  ];
 
-  propagatedBuildInputs = [
+  build-system = [ poetry-core ];
+
+  dependencies = [
     aiohttp
     beautifulsoup4
     httpx
@@ -41,6 +46,8 @@ buildPythonPackage rec {
     typer
     yarl
   ];
+
+  pythonRelaxDeps = [ "multidict" ];
 
   nativeCheckInputs = [
     pytest-asyncio

@@ -12,11 +12,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "screen";
-  version = "5.0.2";
+  version = "5.0.4";
 
   src = fetchurl {
     url = "mirror://gnu/screen/screen-${finalAttrs.version}.tar.gz";
-    hash = "sha256-yposfiQJGbx6wSEkWTrkUpu0619zSdiFeCm34/CzszI=";
+    hash = "sha256-ir1GXyDn9eDrUGVXv9uPnepBFmejRAOq0gtjkccYqiE=";
   };
 
   configureFlags = [
@@ -75,6 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     platforms = lib.platforms.unix;
     mainProgram = "screen";
-    maintainers = [ ];
+    maintainers = [ lib.maintainers.mattpolzin ];
   };
 })

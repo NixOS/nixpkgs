@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation {
   pname = "libfive";
-  version = "0-unstable-2026-10-16";
+  version = "0-unstable-2026-12-17";
 
   src = fetchFromGitHub {
     owner = "libfive";
     repo = "libfive";
-    rev = "918387a9220dbac2f7ab32fb35e274c6794439cf";
-    hash = "sha256-3dQSbY/tvQpaJXCtC7cAGBP0nxW0RrVqDH75ZSEsvTY=";
+    rev = "ea5096faaa12a2953b4480ec94b1c8151e641212";
+    hash = "sha256-Zjx0cwWgtcsU3fesSRk32ubOJ0mPocd6tadY6ageX+w=";
   };
 
   nativeBuildInputs = [

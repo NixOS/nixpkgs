@@ -12,26 +12,21 @@
   pytest-asyncio_0,
   pytest-cov-stub,
   pytest-mock,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   transitions,
 }:
 
 buildPythonPackage rec {
   pname = "pysnooz";
-  version = "0.10.0";
+  version = "0.11.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "AustinBrunkhorst";
     repo = "pysnooz";
     tag = "v${version}";
-    hash = "sha256-jOXmaJprU35sdNRrBBx/YUyiDyyaE1qodWksXkTSEe0=";
+    hash = "sha256-es8yUsRZQMRFNX+DDtZqPtis4veYKeRA5w4BcgzHBK0=";
   };
-
-  patches = [
-    # https://github.com/AustinBrunkhorst/pysnooz/pull/20
-    ./bleak-compat.patch
-  ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \
@@ -55,7 +50,7 @@ buildPythonPackage rec {
     pytest-asyncio_0
     pytest-cov-stub
     pytest-mock
-    pytestCheckHook
+    pytest9_1CheckHook
   ];
 
   pythonImportsCheck = [ "pysnooz" ];

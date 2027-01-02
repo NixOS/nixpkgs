@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hwdata";
-  version = "0.412";
+  version = "0.414";
 
   src = fetchFromGitHub {
     owner = "vcrhonek";
     repo = "hwdata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kEFxNMFLg6UEEp3l7LP60y6uJbqbti/Ustu4crvMZMU=";
+    hash = "sha256-6C9F/+JU2n7dbF54mcOCw0b13tcbRvHKIPa2B7/4j20=";
   };
 
   strictDeps = true;

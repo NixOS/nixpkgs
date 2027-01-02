@@ -23,7 +23,6 @@
 }:
 
 buildPythonPackage (finalAttrs: {
-  __structuredAttrs = true;
 
   pname = "plover";
   version = "4.0.2";
@@ -100,7 +99,6 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://www.openstenoproject.org/plover/";
     mainProgram = "plover";
     maintainers = with lib.maintainers; [
-      twey
       kovirobi
       pandapip1
       ShamrockLee

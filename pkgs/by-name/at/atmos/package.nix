@@ -7,16 +7,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "atmos";
-  version = "1.233.0";
+  version = "1.236.0";
 
   src = fetchFromGitHub {
     owner = "cloudposse";
     repo = "atmos";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-73kTW7DrrXHaRto25pG3r4i9jWIyIpHOvoInFKhLifk=";
+    hash = "sha256-cmy/tnZiMJpgTX0nv9S9aQxMUchuh2PDuVrlvRnu3d4=";
   };
 
-  vendorHash = "sha256-MI/Vik+xfTb2lO9mxfw9NOF0u2i/MypBBznRLo1azAs=";
+  vendorHash = "sha256-WEvV+D65X6tBIOhKWGBze4zFrglw9YiZzhXOD/1HmlU=";
 
   proxyVendor = true;
 

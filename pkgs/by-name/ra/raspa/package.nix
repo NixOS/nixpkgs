@@ -13,13 +13,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "raspa";
-  version = "2.0.47";
+  version = "2.1.0";
 
   src = fetchFromGitHub {
     owner = "iRASPA";
     repo = "RASPA2";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-i8Y+pejiOuyPNJto+/0CmRoAnMljCrnDFx8qDh4I/68=";
+    hash = "sha256-a8z4y1OhU+BxOvvlGBqE+vDjQ6mmqAj3Zp775HX88BY=";
   };
 
   nativeBuildInputs = [

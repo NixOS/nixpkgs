@@ -26,7 +26,7 @@
   libuuid,
   libivykis,
   libxslt,
-  docbook_xsl,
+  docbook-xsl-nons,
   pcre2,
   mongoc,
   rabbitmq-c,
@@ -66,13 +66,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "syslog-ng";
-  version = "4.12.0";
+  version = "4.13.1";
 
   src = fetchFromGitHub {
     owner = "syslog-ng";
     repo = "syslog-ng";
     tag = "syslog-ng-${finalAttrs.version}";
-    hash = "sha256-89v0Ape6FZVYePb+wjy0RO+NOyzluQNJliexM04li3Y=";
+    hash = "sha256-BvW2NcFOcVSkPJLmCZKm3Eo4BtkfokaDRMBD31A0vJI=";
     fetchSubmodules = true;
   };
   nativeBuildInputs = [
@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--enable-manpages"
-    "--with-docbook=${docbook_xsl}/xml/xsl/docbook/manpages/docbook.xsl"
+    "--with-docbook=${docbook-xsl-nons}/xml/xsl/docbook/manpages/docbook.xsl"
     "--enable-dynamic-linking"
     "--enable-systemd"
     "--enable-smtp"

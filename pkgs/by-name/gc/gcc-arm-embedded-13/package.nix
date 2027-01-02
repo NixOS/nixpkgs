@@ -2,12 +2,9 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   ncurses5,
   libxcrypt-legacy,
-  xz,
-  zstd,
-  makeBinaryWrapper,
-  darwin,
 }:
 
 let
@@ -41,10 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
     ./info-fix.patch
   ];
 
-  nativeBuildInputs = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-    makeBinaryWrapper
-    darwin.sigtool
-  ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  # Shebangs of arm-none-eabi-gdb-add-index and the install-tools scripts
+  buildInputs = [ bashNonInteractive ];
 
   dontConfigure = true;
   dontBuild = true;
@@ -60,32 +58,20 @@ stdenv.mkDerivation (finalAttrs: {
 
   # Set RPATH before the interpreter to work around a patchelf bug:
   # https://github.com/NixOS/patchelf/issues/674
-  preFixup =
-    lib.optionalString stdenv.hostPlatform.isLinux ''
-      find $out -type f | while read f; do
-        patchelf "$f" > /dev/null 2>&1 || continue
-        patchelf --set-rpath ${
-          lib.makeLibraryPath [
-            "$out"
-            stdenv.cc.cc
-            ncurses5
-            libxcrypt-legacy
-          ]
-        } "$f" || true
-        patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) "$f" || true
-      done
-    ''
-    + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
-      find "$out" -executable -type f | while read executable; do
-        ( \
-          install_name_tool \
-            -change "/usr/local/opt/zstd/lib/libzstd.1.dylib" "${lib.getLib zstd}/lib/libzstd.1.dylib" \
-            -change "/usr/local/opt/xz/lib/liblzma.5.dylib" "${lib.getLib xz}/lib/liblzma.5.dylib" \
-            "$executable" \
-          && codesign -f -s - "$executable" \
-        ) || true
-      done
-    '';
+  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    find $out -type f | while read f; do
+      patchelf "$f" > /dev/null 2>&1 || continue
+      patchelf --set-rpath ${
+        lib.makeLibraryPath [
+          "$out"
+          stdenv.cc.cc
+          ncurses5
+          libxcrypt-legacy
+        ]
+      } "$f" || true
+      patchelf --set-interpreter $(cat ${stdenv.cc}/nix-support/dynamic-linker) "$f" || true
+    done
+  '';
 
   meta = {
     description = "Pre-built GNU toolchain from ARM Cortex-M & Cortex-R processors";

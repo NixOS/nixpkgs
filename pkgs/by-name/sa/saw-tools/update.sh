@@ -13,8 +13,8 @@ x86_64_linux_url="https://github.com/GaloisInc/saw-script/releases/download/v${v
 aarch64_darwin_hash=$(nix-prefetch-url "$aarch64_darwin_url")
 x86_64_linux_hash=$(nix-prefetch-url "$x86_64_linux_url")
 
-aarch64_darwin_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$aarch64_darwin_hash")
-x86_64_linux_hash=$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$x86_64_linux_hash")
+aarch64_darwin_hash=$(nix-hash --to-sri --type sha256 "$aarch64_darwin_hash")
+x86_64_linux_hash=$(nix-hash --to-sri --type sha256 "$x86_64_linux_hash")
 
 sed -i "s/version = \".*\"/version = \"${version}\"/" package.nix
 

@@ -278,6 +278,8 @@ let
             (lib.makeBinPath finalAttrs.runtimeDeps)
           ];
 
+        initLua = writeText "init.lua" finalAttrs.luaRcContent;
+
         providerLuaRc =
           let
             hostPython3 =
@@ -324,7 +326,7 @@ let
         ++ lib.optionals finalAttrs.wrapRc [
           "--set-default"
           "VIMINIT"
-          "lua dofile('${writeText "init.lua" finalAttrs.luaRcContent}')"
+          "lua dofile('${initLua}')"
         ]
         ++ finalAttrs.generatedWrapperArgs;
 
@@ -375,8 +377,8 @@ let
         # extra actions upon
         postBuild =
           lib.optionalString stdenv.hostPlatform.isLinux ''
-            rm $out/share/applications/nvim.desktop
-            substitute ${neovim-unwrapped}/share/applications/nvim.desktop $out/share/applications/nvim.desktop \
+            rm $out/share/applications/org.neovim.nvim.desktop
+            substitute ${neovim-unwrapped}/share/applications/org.neovim.nvim.desktop $out/share/applications/org.neovim.nvim.desktop \
               --replace-warn 'Name=Neovim' 'Name=Neovim wrapper'
           ''
           + lib.optionalString finalAttrs.vimAlias ''
@@ -453,7 +455,8 @@ let
         checkPhase = ''
           runHook preCheck
 
-          $out/bin/nvim -i NONE -e +quitall!
+          # -es exits non-zero on errors, but only loads the config passed with -u
+          $out/bin/nvim -i NONE -es -V1 ${lib.optionalString finalAttrs.wrapRc "-u ${initLua}"} +quitall!
           runHook postCheck
         '';
 

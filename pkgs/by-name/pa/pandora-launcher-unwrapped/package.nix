@@ -9,6 +9,7 @@
   pkg-config,
 
   alsa-lib,
+  aws-lc,
   dbus,
   fontconfig,
   libGL,
@@ -16,9 +17,11 @@
   libxcb,
   libxkbcommon,
   openssl,
+  sqlite,
   udev,
   vulkan-loader,
   wayland,
+  zstd,
 
   copyDesktopItems,
   makeDesktopItem,
@@ -59,8 +62,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    aws-lc
     fontconfig
     openssl
+    sqlite
+    zstd
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     alsa-lib
@@ -98,6 +104,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
       magick -background none package/windows.svg -resize "$geometry" \
         "$out/share/icons/hicolor/$geometry/apps/pandora_launcher.png"
     done
+
+    install -Dm644 package/flatpak/com.moulberry.PandoraLauncher.metainfo.xml -t $out/share/metainfo
   '';
 
   doInstallCheck = true;

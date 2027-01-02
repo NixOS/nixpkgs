@@ -6,16 +6,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "librespeed-cli";
-  version = "1.0.14";
+  version = "1.0.16";
 
   src = fetchFromGitHub {
     owner = "librespeed";
     repo = "speedtest-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5UFF2DCFHjt+PR2neir8tR+cRe5Clx1UkB0w+dW7IKs=";
+    hash = "sha256-6qXjmvFuRuoj44x1vbp8zYflOLk9OZ7VBS0ckY4cVjs=";
   };
 
-  vendorHash = "sha256-c7t6cYWB4eifhAKH5cNbzB5eA9pcdzBiJyHmNp3MCr4=";
+  vendorHash = "sha256-DLDaQx2tpoeAMdh5CyPOj5WL9sItHnzHAcDM74zhpWc=";
 
   # Tests have additional requirements
   doCheck = false;

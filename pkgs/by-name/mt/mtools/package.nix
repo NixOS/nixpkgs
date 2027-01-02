@@ -2,22 +2,18 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   libiconv,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mtools";
-  version = "4.0.49";
+  version = "4.0.51";
 
   src = fetchurl {
     url = "mirror://gnu/mtools/mtools-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-b+UZNYPW58Wdp15j1yNPdsCwfK8zsQOJT0b2aocf/J8=";
+    hash = "sha256-V3Hh1AD/dU/Mttsx0saebCRu9IxCfxM4hEdH7IXqpbA=";
   };
-
-  patches = lib.optional stdenv.hostPlatform.isDarwin ./UNUSED-darwin.patch;
-
-  # fails to find X on darwin
-  configureFlags = lib.optional stdenv.hostPlatform.isDarwin "--without-x";
 
   outputs = [
     "out"
@@ -25,7 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
     "man"
   ];
 
-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
+  strictDeps = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the installed scripts
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin libiconv;
 
   enableParallelBuilding = true;
 
@@ -35,10 +36,19 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = ./update.sh;
   };
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://www.gnu.org/software/mtools/";
     description = "Utilities to access MS-DOS disks";
     platforms = lib.platforms.unix;
-    license = lib.licenses.gpl3;
+    license = lib.licenses.AND [
+      lib.licenses.gpl3Plus
+      lib.licenses.fdl13Plus
+    ];
+    maintainers = with lib.maintainers; [
+      quantenzitrone
+      kamadorueda
+    ];
   };
 })

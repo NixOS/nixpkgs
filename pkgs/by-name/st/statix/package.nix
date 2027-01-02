@@ -2,25 +2,25 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
-  withJson ? true,
+  gitMinimal,
   nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "statix";
-  version = "0.5.8-unstable-2026-07-17";
+  version = "0.6.0-unstable-2026-12-22";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "molybdenumsoftware";
     repo = "statix";
-    rev = "52530001bdbc8e94aae0d406a929c7ad7f09d9d1";
-    hash = "sha256-5GBxiBDnhGJUCWc4Fc6YgODcJkUepV8dP/tY+lSrC5I=";
+    rev = "76ab2af3b8d8a0a3d75f08935c8e6aaa88f7f1c8";
+    hash = "sha256-UH8JPeHWJGfwxMr+XnBQUqQKU3/wpczsSBNVSViWLqo=";
   };
 
-  cargoHash = "sha256-E3/G8kVHFexNebkDXtDR5rucGRfmpUw6/At1/DDgBdQ=";
+  cargoHash = "sha256-Ct2seWHe9lbAqXDKGFQQuutryH4tRhQUxsuIzzN3j3E=";
 
-  buildFeatures = lib.optional withJson "json";
+  nativeCheckInputs = [ gitMinimal ];
 
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--version=branch" ];

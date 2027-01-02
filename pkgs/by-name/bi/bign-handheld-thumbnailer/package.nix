@@ -1,69 +1,60 @@
 {
   lib,
-  bign-handheld-thumbnailer,
-  cargo,
+  stdenv,
   fetchFromGitHub,
-  glib,
+  cargo,
   meson,
   ninja,
   nix-update-script,
-  pkg-config,
   rustPlatform,
   rustc,
-  stdenv,
-  testers,
+  versionCheckHook,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "bign-handheld-thumbnailer";
-  version = "1.2.1";
+  version = "2.0.0";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "MateusRodCosta";
     repo = "bign-handheld-thumbnailer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RlqwAd1L5r3IQEQe1jY4oFKy615w5N1nB74V6DFTbxw=";
+    hash = "sha256-dt4DBGpwGcpfOl6X1BrUhe+mQ/XKICNoIXuvlM9yWuc=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-VPsmZeZfWOTt2O2E0h7UA4rVRCt4nCD8+7N0G2UrxgI=";
+    hash = "sha256-w4JUXxSb6EGEUy/N7r6ae4l7uYEnKfJnNQFXQcIJUe4=";
   };
-
-  strictDeps = true;
 
   nativeBuildInputs = [
     cargo
     meson
     ninja
-    pkg-config
     rustPlatform.cargoSetupHook
     rustc
   ];
 
-  buildInputs = [ glib ];
-
   mesonFlags = [
-    "-Dupdate_mime_database=false"
+    (lib.mesonBool "generate_metainfo" true)
+    (lib.mesonBool "update_mime_database" false)
   ];
 
-  passthru = {
-    tests.version = testers.testVersion {
-      package = bign-handheld-thumbnailer;
-      version = "v${finalAttrs.version}";
-    };
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [ versionCheckHook ];
 
-    updateScript = nix-update-script { };
-  };
+  passthru.updateScript = nix-update-script { };
 
   meta = {
-    description = "Thumbnailer for Nintendo handheld systems (Nintendo DS and 3DS) roms and files";
+    description = "Thumbnailer for Nintendo handheld game consoles (DS and 3DS) roms and homebrew";
     homepage = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer";
-    changelog = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [ getchoo ];
+    platforms = lib.platforms.unix;
     mainProgram = "bign-handheld-thumbnailer";
-    # This is based on GIO
-    inherit (glib.meta) platforms;
   };
 })

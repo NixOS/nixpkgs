@@ -20,6 +20,9 @@
         services.xserver.enable = true;
         test-support.displayManager.auto.user = "alice";
 
+        # reduce closure size for this test
+        services.speechd.enable = false;
+
         environment.systemPackages = with pkgs; [
           xdotool
           repath-studio

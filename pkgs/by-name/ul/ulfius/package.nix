@@ -40,8 +40,15 @@ stdenv.mkDerivation (finalAttrs: {
     cmake
   ];
 
-  # Fix build w/ glibc-2.44
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
+  env.NIX_CFLAGS_COMPILE = builtins.toString (
+    lib.optionals stdenv.cc.isGNU [
+      "-Wno-error=discarded-qualifiers"
+    ]
+    ++ lib.optionals stdenv.cc.isClang [
+      "-Wno-error=incompatible-pointer-types-discards-qualifiers"
+      "-Wno-error=attribute-warning"
+    ]
+  );
 
   propagatedBuildInputs = [
     libmicrohttpd
@@ -68,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/babelouest/ulfius";
     changelog = "https://github.com/babelouest/ulfius/blob/${finalAttrs.src.tag}/CHANGELOG.md";
     license = lib.licenses.lgpl21Only;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
     platforms = lib.platforms.all;
   }
   // lib.optionalAttrs (withUwsc && withWebsockets) { mainProgram = "uwsc"; };

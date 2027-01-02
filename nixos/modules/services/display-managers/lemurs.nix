@@ -2,11 +2,23 @@
   config,
   lib,
   pkgs,
+  utils,
   ...
 }:
 let
   cfg = config.services.displayManager.lemurs;
   settingsFormat = pkgs.formats.toml { };
+
+  inheritRules =
+    rules:
+    lib.mapAttrs (
+      _: rule:
+      # `name` and `args` are internal and read only (recomputed from `settings` by the submodule)
+      removeAttrs rule [
+        "name"
+        "args"
+      ]
+    ) rules;
 in
 {
   imports = [
@@ -57,11 +69,35 @@ in
     ];
 
     security.pam.services.lemurs = {
-      unixAuth = true;
-      startSession = true;
-      # See https://github.com/coastalwhite/lemurs/issues/166
-      setLoginUid = false;
-      enableGnomeKeyring = lib.mkDefault config.services.gnome.gnome-keyring.enable;
+      useDefaultRules = false;
+      rules = {
+        auth = utils.pam.autoOrderRules [
+          {
+            name = "login";
+            control = "substack";
+            modulePath = "login";
+          }
+        ];
+        account = utils.pam.autoOrderRules [
+          {
+            name = "login";
+            control = "include";
+            modulePath = "login";
+          }
+        ];
+        password = utils.pam.autoOrderRules [
+          {
+            name = "login";
+            control = "substack";
+            modulePath = "login";
+          }
+        ];
+        # Inherit login's session stack minus pam_loginuid
+        # See https://github.com/coastalwhite/lemurs/issues/166
+        session = inheritRules (
+          lib.filterAttrs (name: _: name != "loginuid") config.security.pam.services.login.rules.session
+        );
+      };
     };
 
     environment.systemPackages = [ cfg.package ];

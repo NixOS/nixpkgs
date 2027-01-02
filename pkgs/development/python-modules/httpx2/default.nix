@@ -18,6 +18,7 @@
   idna,
 
   # optional dependencies
+  backports-zstd,
   brotli,
   brotlicffi,
   click,
@@ -26,7 +27,6 @@
   rich,
   socksio,
   wsproto,
-  zstandard,
 
   # tests
   chardet,
@@ -43,14 +43,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "httpx2";
-  version = "2.13.1";
+  version = "2.18.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pydantic";
     repo = "httpx2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XgjFiSwc4xCyPJcTB/Exh838fUOKsT0JRrha7s70C50=";
+    hash = "sha256-ydotOA0Sh+Me/9RHhA3xgFWVvwG1+P+h7T8lLf2ggYs=";
   };
 
   postPatch = ''
@@ -80,7 +80,7 @@ buildPythonPackage (finalAttrs: {
     http2 = [ h2 ];
     socks = [ socksio ];
     ws = [ wsproto ];
-    zstd = lib.optionals (pythonOlder "3.14") [ zstandard ];
+    zstd = lib.optionals (pythonOlder "3.14") [ backports-zstd ];
   };
 
   pythonImportsCheck = [
@@ -127,7 +127,6 @@ buildPythonPackage (finalAttrs: {
   };
 
   __darwinAllowLocalNetworking = true;
-  __structuredAttrs = true;
 
   meta = {
     description = "A next generation HTTP client for Python";

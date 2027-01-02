@@ -21,14 +21,14 @@
 
 buildPythonPackage rec {
   pname = "async-upnp-client";
-  version = "0.49.0";
+  version = "0.49.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "StevenLooman";
     repo = "async_upnp_client";
     tag = version;
-    hash = "sha256-JwGLw5xsUjcHL0tgJ2HezgkE0jIIjxwMo1L4Qp0MUgk=";
+    hash = "sha256-nPuzZM5dCYFft4KHMYTPzQHn95YaJOef1jHOMdT+Qdo=";
   };
 
   build-system = [ setuptools ];
@@ -56,6 +56,8 @@ buildPythonPackage rec {
   disabledTestPaths = [
     # Tries to bind to multicast socket and fails to find proper interface
     "tests/test_ssdp_listener.py"
+    # no point in testing upstreams release workflow
+    "tests/test_release.py"
   ];
 
   pythonImportsCheck = [ "async_upnp_client" ];

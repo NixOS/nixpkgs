@@ -25,14 +25,14 @@
 
 buildPythonPackage rec {
   pname = "oic";
-  version = "1.7.0";
+  version = "1.8.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CZ-NIC";
     repo = "pyoidc";
     tag = version;
-    hash = "sha256-7qEK1HWLEGCKu+gDAfbyT1a+sM9fVOfjtkqZ33GWv6U=";
+    hash = "sha256-H+/g3bys1bpdVkKAhCpC1us/IuxHQm9V3BqPRPF3hRU=";
   };
 
   build-system = [

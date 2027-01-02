@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "asak";
-  version = "0.4.0";
+  version = "0.5.1";
 
   src = fetchFromGitHub {
     owner = "chaosprint";
     repo = "asak";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MLc4OYsArdOWmoAqh2XTi3yQjI1uE7VwvTQ5D0Z1rfI=";
+    hash = "sha256-YPAoo/GmMlrdmO52TjNk1yamh8T4VcEDaLXDmm3leuw=";
   };
 
-  cargoHash = "sha256-sWyMJLyRFYPjnnaKWidVRwgNFlJbhcTBkciwF53e758=";
+  cargoHash = "sha256-BKP/hfPZhtYyfLTnWs7T3vdKANz61h9lyP3pNXAvUho=";
 
   nativeBuildInputs = [
     pkg-config

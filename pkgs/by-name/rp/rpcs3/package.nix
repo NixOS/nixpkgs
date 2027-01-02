@@ -4,6 +4,9 @@
   fetchFromGitHub,
   nix-update-script,
   cmake,
+  darwinMinVersionHook,
+  makeWrapper,
+  moltenvk,
   pkg-config,
   git,
   qt6Packages,
@@ -28,7 +31,7 @@
   faudioSupport ? true,
   faudio,
   sdl3,
-  waylandSupport ? true,
+  waylandSupport ? stdenv.hostPlatform.isLinux,
   wayland,
   wrapGAppsHook3,
   miniupnpc,
@@ -49,19 +52,19 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "rpcs3";
-  version = "0.0.43-unstable-2026-10-23";
+  version = "0.0.44-unstable-2026-12-17";
 
   src = fetchFromGitHub {
     owner = "RPCS3";
     repo = "rpcs3";
-    rev = "1f2e2eb953eb87c548f317b16c68850ab9e4b9e1";
+    rev = "253dc1f6cf3abf9269ea14320e115e5a4e3a852f";
     postCheckout = ''
       cd $out/3rdparty
       git submodule update --init \
         fusion/fusion asmjit/asmjit yaml-cpp/yaml-cpp SoundTouch/soundtouch stblib/stb \
         feralinteractive/feralinteractive wolfssl/wolfssl
     '';
-    hash = "sha256-aHLAap3HPQcuUyKB/AyFEOtjW8r1gEKEjsJlNQ+XUIU=";
+    hash = "sha256-JfeWwUCAOy7bwca3BWiI4b2W4+/CHPO0lmWHwlro8VI=";
   };
 
   passthru.updateScript = nix-update-script {
@@ -70,6 +73,23 @@ stdenv.mkDerivation (finalAttrs: {
       "--use-github-releases"
     ];
   };
+
+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    # Use our hidapi
+    substituteInPlace 3rdparty/hidapi/CMakeLists.txt \
+      --replace-fail "hidapi-hidraw" "hidapi"
+    substituteInPlace rpcs3/Input/hid_instance.cpp \
+      --replace-fail '"3rdparty/hidapi/hidapi/mac/hidapi_darwin.h"' "<hidapi_darwin.h>"
+
+    # Disable the updater like on Linux, it replaces the app. Only the updater
+    # needs 7zip
+    substituteInPlace 3rdparty/7zip/CMakeLists.txt \
+      --replace-fail "WIN32 OR APPLE" "WIN32"
+    substituteInPlace rpcs3/rpcs3qt/update_manager.cpp \
+      --replace-fail "defined(_WIN32) || defined(__APPLE__)" "defined(_WIN32)" \
+      --replace-fail "#ifdef __linux__" "#ifndef _WIN32" \
+      --replace-fail $'#elif defined(__APPLE__)\n\t// Execute' $'#elif 0\n\t// Execute'
+  '';
 
   preConfigure = ''
     cat > ./rpcs3/git-version.h <<EOF
@@ -106,7 +126,21 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "USE_NATIVE_INSTRUCTIONS" false)
     (lib.cmakeBool "USE_DISCORD_RPC" enableDiscordRpc)
     (lib.cmakeBool "USE_FAUDIO" faudioSupport)
+    (lib.cmakeBool "BUNDLE_UDEV_RULES" true)
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    (lib.cmakeBool "USE_LTO" false)
+    (lib.cmakeBool "USE_SYSTEM_MVK" true)
+    # Use our OpenAL instead of Apple's framework
+    (lib.cmakeFeature "OPENAL_INCLUDE_DIR" "${openal}/include/AL")
+    (lib.cmakeFeature "OPENAL_LIBRARY" "${openal}/lib/libopenal.dylib")
+    # macdeployqt would copy Qt into the bundle
+    (lib.cmakeFeature "MACDEPLOYQT_EXECUTABLE" "true")
   ];
+
+  # Crashes with the firmware installed, PPUAnalyser.cpp makes a std::span
+  # that ends before its start
+  hardeningDisable = [ "libcxxhardeningfast" ];
 
   dontWrapGApps = true;
 
@@ -115,19 +149,22 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     git
     wrapQtAppsHook
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
     wrapGAppsHook3
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    makeWrapper
   ];
 
   buildInputs = [
     qtbase
     qtmultimedia
     openal
-    glew
     vulkan-headers
     vulkan-loader
     libpng
     ffmpeg
-    libevdev
     zlib
     libusb1
     curl
@@ -135,8 +172,8 @@ stdenv.mkDerivation (finalAttrs: {
     pugixml
     sdl3
     protobuf_33
+    # Same version as Mesa's, mixing two versions crashes
     llvm
-    libsm
     opencv.cxxdev
     cubeb
     miniupnpc
@@ -147,6 +184,16 @@ stdenv.mkDerivation (finalAttrs: {
     vulkan-memory-allocator
   ]
   ++ lib.optional faudioSupport faudio
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    glew
+    libevdev
+    libsm
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # os_sync_wait_on_address
+    (darwinMinVersionHook "14.4")
+    moltenvk
+  ]
   ++ lib.optionals waylandSupport [
     wayland
     qtwayland
@@ -154,21 +201,22 @@ stdenv.mkDerivation (finalAttrs: {
 
   doInstallCheck = true;
 
-  preFixup = ''
-    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+  # upstream's CMake only installs on Linux
+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    mkdir -p $out/Applications
+    cp -r bin/rpcs3.app $out/Applications/RPCS3.app
+    makeWrapper $out/Applications/RPCS3.app/Contents/MacOS/rpcs3 $out/bin/rpcs3
   '';
 
-  postInstall = ''
-    # Taken from https://wiki.rpcs3.net/index.php?title=Help:Controller_Configuration
-    install -D ${./99-ds3-controllers.rules} $out/etc/udev/rules.d/99-ds3-controllers.rules
-    install -D ${./99-ds4-controllers.rules} $out/etc/udev/rules.d/99-ds4-controllers.rules
-    install -D ${./99-dualsense-controllers.rules} $out/etc/udev/rules.d/99-dualsense-controllers.rules
+  preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
   meta = {
     description = "PS3 emulator/debugger";
     homepage = "https://rpcs3.net/";
     maintainers = with lib.maintainers; [
+      iedame
       ilian
     ];
     license = [
@@ -193,6 +241,7 @@ stdenv.mkDerivation (finalAttrs: {
     platforms = [
       "x86_64-linux"
       "aarch64-linux"
+      "aarch64-darwin"
     ];
     mainProgram = "rpcs3";
   };

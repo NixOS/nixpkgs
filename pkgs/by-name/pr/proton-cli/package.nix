@@ -10,7 +10,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "proton-cli";
-  version = "3.4.0";
+  version = "5.10.1";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
     owner = "roman-16";
     repo = "proton-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qTT5f7udkrH+zEQ70bjWj1RbKNX5sKxEnuCS8usTlw4=";
+    hash = "sha256-L719QfC8TDSBukFqeRuVlHvYFvp2n3wncRQdGxB5vqQ=";
   };
 
-  vendorHash = "sha256-/bUSjdXg+bb+HdBmWrE2M5PDDhivVdh5FfaRp/Nkcvw=";
+  vendorHash = "sha256-OykpedqPIYIdr9nInYlpxFQLdsgqTUX5urGCHW1iJNs=";
 
   subPackages = [ "cmd/proton" ];
 

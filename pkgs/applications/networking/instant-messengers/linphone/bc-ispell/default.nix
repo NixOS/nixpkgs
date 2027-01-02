@@ -44,9 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.tests = {
     cmake-config = testers.hasCmakeConfigModules {
       package = finalAttrs.finalPackage;
-      moduleNames = [
-        "ISpell"
-      ];
     };
   };
 
@@ -66,6 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.free;
     maintainers = with lib.maintainers; [
       naxdy
+    ];
+    cmakeConfigModules = [
+      "ISpell"
     ];
   };
 })

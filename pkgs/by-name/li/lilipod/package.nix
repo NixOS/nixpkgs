@@ -45,6 +45,8 @@ buildGoModule rec {
     runHook postInstall
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Very simple (as in few features) container and image manager";
     longDescription = ''

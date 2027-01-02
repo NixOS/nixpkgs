@@ -5,17 +5,22 @@
   pam,
   coreutils,
 }:
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "pam_xdg";
   version = "0.8.5";
 
   src = fetchurl {
-    url = "https://ftp.sdaoden.eu/pam_xdg-${version}.tar.gz";
+    url = "https://ftp.sdaoden.eu/pam_xdg-${finalAttrs.version}.tar.gz";
     sha256 = "sha256-o4Fol6LouBQVLiGMAszEB+zBkBj8C1xMp057AvH3nl4=";
   };
 
   buildInputs = [
     pam
+  ];
+
+  patches = [
+    ./fix-aarch64.patch
+    ./fix-man-directory.patch
   ];
 
   postPatch = ''
@@ -34,4 +39,4 @@ stdenv.mkDerivation rec {
     platforms = lib.platforms.unix;
     maintainers = with lib; [ maintainers.aanderse ];
   };
-}
+})

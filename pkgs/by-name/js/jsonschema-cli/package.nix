@@ -11,16 +11,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jsonschema-cli";
-  version = "0.60.1";
+  version = "0.67.0";
   __structuredAttrs = true;
 
   src = fetchCrate {
     pname = "jsonschema-cli";
     inherit (finalAttrs) version;
-    hash = "sha256-vEoShzy7njIE96JPPtn3P2gMqUOwcwbAYGbgK/clEKM=";
+    hash = "sha256-loJVPFtICqWgAe4wsOTxwR4yQ7xI759h+byLoMNXfY0=";
   };
 
-  cargoHash = "sha256-gm91KHXJFAjlBTgFfbxMymBvu+SQpVa7azS3jaGHmaE=";
+  cargoHash = "sha256-e1l7ACtiOZ9cuUHyvcf01rkiRWKMz1qTQuvLpFfKMLQ=";
 
   nativeBuildInputs = [
     pkg-config

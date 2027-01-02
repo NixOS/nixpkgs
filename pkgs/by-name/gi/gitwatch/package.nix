@@ -10,18 +10,24 @@
   gnused,
   openssh,
   inotify-tools,
+
+  nixosTests,
 }:
 runCommand "gitwatch"
   rec {
     pname = "gitwatch";
-    version = "0.6";
+    version = "0.7";
     src = fetchFromGitHub {
       owner = "gitwatch";
       repo = "gitwatch";
       rev = "v${version}";
-      hash = "sha256-O8Qk2fGBAT7NGJYd+PIGOaiDQAnexsDm1y+KFHabQEM=";
+      hash = "sha256-Cx4kbXaRMMnYQHbto6o3UqMI6p+CIuix9eiD47N+/R0=";
     };
     nativeBuildInputs = [ makeWrapper ];
+
+    passthru.tests = {
+      inherit (nixosTests) gitwatch;
+    };
 
     meta = {
       description = "Watch a filesystem and automatically stage changes to a git";

@@ -20,7 +20,7 @@ function retrieve_hash {
     curl -s --location $1 --output "$download_dir/tigerbeetle.zip"
     unzip -q "$download_dir/tigerbeetle.zip" -d "$download_dir"
     rm "$download_dir/tigerbeetle.zip"
-    retrieved_hash=$(nix --extra-experimental-features nix-command hash path "$download_dir")
+    retrieved_hash=$(nix-hash --sri --type sha256 "$download_dir")
     rm -rf "$download_dir"
 }
 

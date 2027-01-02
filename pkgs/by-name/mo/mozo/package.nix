@@ -44,7 +44,7 @@ python3.pkgs.buildPythonApplication rec {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mozo";
+    url = "https://github.com/mate-desktop/mozo";
     odd-unstable = true;
     rev-prefix = "v";
   };

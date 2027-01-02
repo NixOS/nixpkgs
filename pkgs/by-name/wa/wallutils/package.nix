@@ -14,13 +14,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "wallutils";
-  version = "5.14.4";
+  version = "5.14.6";
 
   src = fetchFromGitHub {
     owner = "xyproto";
     repo = "wallutils";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LkS/rFoD3eb3UhOzJTO2hnuB2WFZNhQxExNnBObTMko=";
+    hash = "sha256-EP4JjIZgm3jzqULXg4NViN5IoHlNiHc5G/6Tw3H44B8=";
   };
 
   vendorHash = null;

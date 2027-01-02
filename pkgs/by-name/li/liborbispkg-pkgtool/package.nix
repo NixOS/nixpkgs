@@ -2,6 +2,7 @@
   lib,
   buildDotnetModule,
   fetchFromGitHub,
+  dotnet-sdk_10,
 }:
 buildDotnetModule {
   pname = "liborbispkg-pkgtool";
@@ -13,6 +14,13 @@ buildDotnetModule {
     rev = "c1caa3ba25097fe602c0d842a0357bf7037b0838";
     hash = "sha256-bCnaWooLHmUK5Say4fQINUuzTAmXr8qULmkD8bVVUjU=";
   };
+
+  postPatch = ''
+    substituteInPlace Directory.Build.props \
+      --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
+  '';
+
+  dotnet-sdk = dotnet-sdk_10;
 
   projectFile = "PkgTool.Core/PkgTool.Core.csproj";
 

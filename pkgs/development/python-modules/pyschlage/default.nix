@@ -1,9 +1,11 @@
 {
   lib,
+  aiohttp,
   buildPythonPackage,
   fetchFromGitHub,
   pycognito,
   pytestCheckHook,
+  pytest-asyncio,
   pytest-timeout,
   requests,
   setuptools,
@@ -12,14 +14,14 @@
 
 buildPythonPackage rec {
   pname = "pyschlage";
-  version = "2026.9.0";
+  version = "2026.11.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dknowles2";
     repo = "pyschlage";
     tag = version;
-    hash = "sha256-P5YH3v03vWHRkVeOkrfMU/Xy5hPG2sk116/fVZVmsqU=";
+    hash = "sha256-rJjd4ea6RbGElFgCfTXF7SOPJzpHxPp2hYHds9Ec/h0=";
   };
 
   build-system = [
@@ -28,13 +30,20 @@ buildPythonPackage rec {
   ];
 
   dependencies = [
+    aiohttp
     pycognito
     requests
   ];
 
   nativeCheckInputs = [
     pytestCheckHook
+    pytest-asyncio
     pytest-timeout
+  ];
+
+  disabledTests = [
+    # relies on a bug in pycognito that has since been fixed
+    "test_check_token_dst_fallback"
   ];
 
   pythonImportsCheck = [ "pyschlage" ];

@@ -38,9 +38,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "pZZxQVJ9xbFy0yKmADwjruwlMWD2ULs2QwoG3a76fi4=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     gettext
     itstool
+    libxml2 # xmllint
     pkg-config
     wrapGAppsHook3
   ];
@@ -73,7 +76,7 @@ stdenv.mkDerivation (finalAttrs: {
   enableParallelBuilding = true;
 
   passthru.updateScript = gitUpdater {
-    url = "https://git.mate-desktop.org/mate-applets";
+    url = "https://github.com/mate-desktop/mate-applets";
     odd-unstable = true;
     rev-prefix = "v";
   };

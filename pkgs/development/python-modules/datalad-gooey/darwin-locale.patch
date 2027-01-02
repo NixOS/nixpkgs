@@ -1,0 +1,8 @@
+--- a/datalad_gooey/conftest.py
++++ b/datalad_gooey/conftest.py
+@@ -4,0 +5 @@
++from PySide6.QtCore import QLocale
+@@ -7,0 +9,3 @@
++
++# Avoid a CoreFoundation crash when Qt queries the system locale in the Darwin sandbox.
++QLocale.setDefault(QLocale(QLocale.English, QLocale.UnitedStates))

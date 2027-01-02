@@ -7,17 +7,15 @@
   python,
 }:
 buildPythonPackage (finalAttrs: {
-  __structuredAttrs = true;
-
   pname = "netbox-custom-objects";
-  version = "0.7.0";
+  version = "1.0.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "netboxlabs";
     repo = "netbox-custom-objects";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-9x2pn55JNHvbFqi/xW9op2fcvyrjbqAvPeIo8AmbM88=";
+    hash = "sha256-E828qackxfPh4eEHMbODYhhyr8UdeOI2WaWpUEjiKIc=";
   };
 
   build-system = [ setuptools ];

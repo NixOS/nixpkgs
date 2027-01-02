@@ -2,15 +2,15 @@
 
 alephone.makeWrapper {
   pname = "rubicon-x";
-  version = "20150620";
+  version = "20240421";
   desktopName = "Marathon-Rubicon-X";
 
   zip = fetchurl {
     url = "http://files5.bungie.org/marathon/marathonRubiconX.zip";
-    hash = "sha256-9UZii2VLDlAi0qJKq8LiMEPZDscfpLnnvuZcxROKuiQ=";
+    hash = "sha256-THghz0kLAjayCTXaHRouV9NKvugY8LvwHndxmjrHPXA=";
   };
 
-  sourceRoot = "Rubicon X ƒ";
+  sourceRoot = "Rubicon X";
 
   meta = {
     description = "Unofficial forth chapter of the Marathon series";

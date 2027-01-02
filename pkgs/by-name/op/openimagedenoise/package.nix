@@ -9,6 +9,7 @@
   python3,
   stdenv,
   onetbb,
+  testers,
   xcodebuild,
 }:
 
@@ -23,6 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   patches = lib.optionals cudaSupport [
     ./cuda.patch
@@ -57,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeFeature "TBB_ROOT" "${onetbb}")
   ];
 
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+
   meta = {
     homepage = "https://www.openimagedenoise.org";
     description = "High-Performance Denoising Library for Ray Tracing";
@@ -64,5 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = [ lib.maintainers.leshainc ];
     platforms = lib.platforms.unix;
     changelog = "https://github.com/RenderKit/oidn/blob/v${finalAttrs.version}/CHANGELOG.md";
+    cmakeConfigModules = [ "OpenImageDenoise" ];
   };
 })

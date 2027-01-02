@@ -33,7 +33,7 @@ in
       example = {
         "application/pdf" = "firefox.desktop";
         "text/*" = [
-          "nvim.desktop"
+          "org.neovim.nvim.desktop"
           "codium.desktop"
         ];
       };

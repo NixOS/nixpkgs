@@ -5,7 +5,7 @@
   ncurses,
   asciidoc,
   xmlto,
-  docbook_xsl,
+  docbook-xsl-nons,
   docbook_xml_dtd_45,
   readline,
   makeWrapper,
@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     autoreconfHook
     asciidoc
     xmlto
-    docbook_xsl
+    docbook-xsl-nons
     docbook_xml_dtd_45
     findXMLCatalogs
     pkg-config

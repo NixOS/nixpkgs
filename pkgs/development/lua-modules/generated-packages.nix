@@ -552,8 +552,8 @@ final: prev: {
       src = fetchFromGitHub {
         owner = "gregorias";
         repo = "coop.nvim";
-        rev = "26df3be54846ed44b5a9d7749f7780049931b8a8";
-        hash = "sha256-Kntwgxjr1skuxE7rOEeLip4OzOAs+YNx6DcPNkTMUwI=";
+        rev = "8a7fcb4b76886fa82b8d36a017bd332b94da6b32";
+        hash = "sha256-Inzc+JuV1Gt5RLSJUxGVKO99yn2sXSd+qWMeNT8y9Cw=";
       };
 
       disabled = luaOlder "5.1";
@@ -936,7 +936,7 @@ final: prev: {
       src = fetchFromGitHub {
         owner = "NTBBloodbath";
         repo = "fallo";
-        rev = "8bbbcd6b3db8c10ed68f51c2c6d79af99e5feed7";
+        tag = "v2.3.0";
         hash = "sha256-KW3vzjAd68Q13v2OZoQIzNUj9/qhYh1Ve5dBIG+yuV0=";
       };
 
@@ -1140,15 +1140,15 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "fzf-lua";
-      version = "0.0.2756-1";
+      version = "0.0.2792-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/fzf-lua-0.0.2756-1.rockspec";
-          sha256 = "1n9h8hyq6hbsw8f2lynkakpk4ycxjq3sdsh9f6hg3k5qjpzvggp1";
+          url = "mirror://luarocks/fzf-lua-0.0.2792-1.rockspec";
+          sha256 = "1id27a2l35rilqdf6wm60xsbz1i23s2rlj1vhy15990j89zkh587";
         }).outPath;
       src = fetchzip {
-        url = "https://github.com/ibhagwan/fzf-lua/archive/5dca84ef44f37b960a128a43d044ee348ff86fb4.zip";
-        sha256 = "1824l20b68hh55hbiq64y9ld1c6xi3imhpnaj2a8mniplyqz01p5";
+        url = "https://github.com/ibhagwan/fzf-lua/archive/eabc3960f3b6748f4d799ab7d5774538b5150f4c.zip";
+        sha256 = "1fzx43989j7r3avy2llhl695x21p3pd2j42d8is3ac3mqhk5lpdg";
       };
 
       disabled = luaOlder "5.1";
@@ -1455,7 +1455,7 @@ final: prev: {
       knownRockspec =
         (fetchurl {
           url = "mirror://luarocks/ldbus-scm-0.rockspec";
-          sha256 = "1c0h6fx7avzh89hl17v6simy1p4mjg8bimlsbjybks0zxznd8rbm";
+          sha256 = "1h2w58g9zznw6hs5cal5k5qwabcpzrb5ir3kaxxmmidb3kv65vsg";
         }).outPath;
       src = fetchFromGitHub {
         owner = "daurnimator";
@@ -1464,7 +1464,7 @@ final: prev: {
         hash = "sha256-K7sijzogLsPJUV6n5gmr1aFwEHTScwVWLVEZ6ejy6zo=";
       };
 
-      disabled = luaOlder "5.1" || luaAtLeast "5.5";
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
 
       meta = {
         homepage = "https://github.com/daurnimator/ldbus";
@@ -2436,17 +2436,17 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "lua-protobuf";
-      version = "0.5.3-1";
+      version = "0.6.0-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lua-protobuf-0.5.3-1.rockspec";
-          sha256 = "0jz3yxdf9n1zfnkywqjghn6nlfvkkv9li003kkzh7z0wzidqaljh";
+          url = "mirror://luarocks/lua-protobuf-0.6.0-1.rockspec";
+          sha256 = "1avg2zbgbs2h3qd6nvb0blfsz40bqqicyxbszmz15ccv1j2zsrca";
         }).outPath;
       src = fetchFromGitHub {
         owner = "starwing";
         repo = "lua-protobuf";
-        tag = "0.5.3";
-        hash = "sha256-9vAv/Rhf9xrQnbd0nkaxGrcTRKkUSlpYRAJe2zpdIiY=";
+        tag = "0.6.0";
+        hash = "sha256-x1a4dtiF8oXHiUIZre6UZ/dsWEcoXiCQCldh90wZqLk=";
       };
 
       disabled = luaOlder "5.1";
@@ -2547,17 +2547,17 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "lua-resty-openidc";
-      version = "1.9.2-1";
+      version = "1.9.5-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lua-resty-openidc-1.9.2-1.rockspec";
-          sha256 = "09dx5p00s9snin4w5q9zz1bp0ixn8pig4f45mr8s98jlgi6i2xvj";
+          url = "mirror://luarocks/lua-resty-openidc-1.9.5-1.rockspec";
+          sha256 = "1pas9p0xr5nz9m9zbqidaqc3ms4vv8any5r9c5x9avihql7jxqzm";
         }).outPath;
       src = fetchFromGitHub {
         owner = "zmartzone";
         repo = "lua-resty-openidc";
-        tag = "v1.9.2";
-        hash = "sha256-Cjo/CuAk1/moMspwY81kzWh8dnYMGG1nqqtZPTWYjXo=";
+        tag = "v1.9.5";
+        hash = "sha256-DERaV7WFmOBoUptxIMiGVmDcOg4BDMwRGoIq66hBpn0=";
       };
 
       disabled = luaOlder "5.1";
@@ -2595,17 +2595,17 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "lua-resty-openssl";
-      version = "1.9.0-1";
+      version = "1.10.1-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lua-resty-openssl-1.9.0-1.rockspec";
-          sha256 = "0sjxc1h1ys148h6al6jrh40yj0si68a8hka1y7616i5ljm9kbwya";
+          url = "mirror://luarocks/lua-resty-openssl-1.10.1-1.rockspec";
+          sha256 = "0r1hxvrsznbm3jppy4bgdrfv0p7k5cinbxmq227f0vp60pbx1xi5";
         }).outPath;
       src = fetchFromGitHub {
         owner = "fffonion";
         repo = "lua-resty-openssl";
-        tag = "1.9.0";
-        hash = "sha256-zMJw0lHbiPaTRh4zMw6Hwo5EMEwznQtTWEUfCaNy+lk=";
+        tag = "1.10.1";
+        hash = "sha256-5URa5s6M03Qi9V10GpbsgPM/Aduds/qHcSv5f23uZqY=";
       };
 
       meta = {
@@ -2623,27 +2623,29 @@ final: prev: {
       fetchFromGitHub,
       fetchurl,
       lua-ffi-zlib,
+      lua-resty-lrucache,
       lua-resty-openssl,
       luaOlder,
     }:
     buildLuarocksPackage {
       pname = "lua-resty-session";
-      version = "4.2.0-1";
+      version = "4.5.1-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lua-resty-session-4.2.0-1.rockspec";
-          sha256 = "1xps6j9ddz4xqminhl56s3gvx2nbbnc9k3bzhjpkz4x6f39ciabf";
+          url = "mirror://luarocks/lua-resty-session-4.5.1-1.rockspec";
+          sha256 = "1c2m63rpmph76wisfg0mfkwmzicr4iklh88dxrrwv9k6xjmijh70";
         }).outPath;
       src = fetchFromGitHub {
         owner = "bungle";
         repo = "lua-resty-session";
-        tag = "v4.2.0";
-        hash = "sha256-wRAd6AGcSkhZcA4Cm9cGetEUt1TfABtYpU2avrK1Hdw=";
+        tag = "v4.5.1";
+        hash = "sha256-/Y/66gy1BhyQCxwsPBTLjwEN4mDXcVxNpFVH3gnYYUk=";
       };
 
       disabled = luaOlder "5.1";
       propagatedBuildInputs = [
         lua-ffi-zlib
+        lua-resty-lrucache
         lua-resty-openssl
       ];
 
@@ -3576,17 +3578,17 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "lualogging";
-      version = "1.8.2-1";
+      version = "1.8.3-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lualogging-1.8.2-1.rockspec";
-          sha256 = "164c4xgwkv2ya8fbb22wm48ywc4gx939b574r6bgl8zqayffdqmx";
+          url = "mirror://luarocks/lualogging-1.8.3-1.rockspec";
+          sha256 = "1sl67qdm885wygcsan0vaymzx475mlyndv5dpgl10rg47ja2c6g3";
         }).outPath;
       src = fetchFromGitHub {
         owner = "lunarmodules";
         repo = "lualogging";
-        tag = "v1.8.2";
-        hash = "sha256-RIblf2C9H6Iajzc9aqnvrK4xq8FAHq9InTO6m3aM5dc=";
+        tag = "v1.8.3";
+        hash = "sha256-4n6mhx6QXEegjovEhQPoWF0D8NwrkpHBHA8yWzfzWqY=";
       };
 
       propagatedBuildInputs = [ luasocket ];
@@ -3644,24 +3646,28 @@ final: prev: {
       fetchzip,
       luaAtLeast,
       luaOlder,
+      luarocks-build-luke,
+      std-normalize,
     }:
     buildLuarocksPackage {
       pname = "luaposix";
-      version = "37.0-1";
+      version = "39-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/luaposix-37.0-1.rockspec";
-          sha256 = "0g3f5dh811hk35wm257wcfcbzpmgankpw578vf461kpa0jg84xph";
+          url = "mirror://luarocks/luaposix-39-1.rockspec";
+          sha256 = "13xpccs6dmix58ij52d9pr2yqbq28hwn8n0kw018xwxdi6fsfjv7";
         }).outPath;
       src = fetchzip {
-        url = "http://github.com/luaposix/luaposix/archive/v37.0.zip";
-        sha256 = "0kr2r9mmpfpzmps4n5fb8acd7nr615mbs7f9b3fg7z6igfx4jllv";
+        url = "https://github.com/luaposix/luaposix/archive/v39.zip";
+        sha256 = "1czbv6np1f819wv9kg0nz6l21zmx2hbwsjay81n07ivi3yazysai";
       };
 
       disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+      propagatedBuildInputs = [ std-normalize ];
 
       meta = {
-        homepage = "http://github.com/luaposix/luaposix/";
+        homepage = "https://github.com/luaposix/luaposix/";
         maintainers = with lib.maintainers; [ lblasc ];
         license = lib.licenses.AND [
           lib.licenses.mit
@@ -3815,6 +3821,42 @@ final: prev: {
                 installed as well, and at run time, so that when a module is
                 required, the correct version is loaded. LuaRocks supports both
                 local and remote repositories, and multiple local rocks trees.
+        '';
+      };
+    }
+  ) { };
+
+  luarocks-build-luke = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+    }:
+    buildLuarocksPackage {
+      pname = "luarocks-build-luke";
+      version = "0.3.2-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/luarocks-build-luke-0.3.2-1.rockspec";
+          sha256 = "1lhppg1q8qlzx215mys8lyiizipf6mrri357g5ava05rvmd4xcn8";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/gvvaughan/luke/archive/luarocks-build-luke-v0.3.2.zip";
+        sha256 = "120zhxgimr85x63ihcja7c0f4jg92k5pngrc25l3lf4z1dzjbjrc";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+
+      meta = {
+        homepage = "https://github.com/gvvaughan/luke";
+        license = lib.licenses.mit;
+        description = "LuaRocks build backend for luke";
+        longDescription = ''
+          Build a rock from the recipe in the `build` table of its rockspec,
+                with `build.type = 'luke'`.  The backend is one file that needs
+                nothing else installed.
         '';
       };
     }
@@ -4299,15 +4341,15 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "luautf8";
-      version = "0.2.1-1";
+      version = "0.3.0-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/luautf8-0.2.1-1.rockspec";
-          sha256 = "0g4xkcikxd2n9scrlbjbdk9a1bbli6s5yw9l4n4b0ss49wgnmc2y";
+          url = "mirror://luarocks/luautf8-0.3.0-1.rockspec";
+          sha256 = "1lpbf9kj5a4cplm3186bgc9krds7bix5dpnd41kir2vrkwb2yx98";
         }).outPath;
       src = fetchurl {
-        url = "https://github.com/starwing/luautf8/archive/refs/tags/0.2.1.tar.gz";
-        sha256 = "15455lyvjh5f6fgx41458nk7gak6q76k3aqjfp1xibk0v5f0flpa";
+        url = "https://github.com/starwing/luautf8/archive/refs/tags/0.3.0.tar.gz";
+        sha256 = "1hx1m4qlq4hizl4jcggpagyfs6vmn12bgpkfndkq35sil17xkpwh";
       };
 
       disabled = luaOlder "5.1";
@@ -4516,15 +4558,15 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "lz.n";
-      version = "3.1.1-1";
+      version = "3.2.1-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lz.n-3.1.1-1.rockspec";
-          sha256 = "0wl3g8rf7wi22cbz0knpwsw71nqqp8x09p187843m0mdfygdmrs4";
+          url = "mirror://luarocks/lz.n-3.2.1-1.rockspec";
+          sha256 = "0gvfdi9q05g8jra3izd64c4bnqjijmg37s8hm51pxzgais90xbl1";
         }).outPath;
       src = fetchzip {
-        url = "https://github.com/lumen-oss/lz.n/archive/v3.1.1.zip";
-        sha256 = "0wz6darkc668i8kivi1c5r9rgix5sddsbxppnk830cwvdvyc857g";
+        url = "https://github.com/lumen-oss/lz.n/archive/v3.2.1.zip";
+        sha256 = "0a7bsy7fk101anbh0m2rrmpxd1g23hylb466s1bz7r0kfma522ar";
       };
 
       disabled = lua.luaversion != "5.1";
@@ -4551,15 +4593,15 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "lze";
-      version = "0.13.0-1";
+      version = "0.13.1-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/lze-0.13.0-1.rockspec";
-          sha256 = "03l1855f97xm7hwjqrwwy85zyfjk9rgpmbm9v2lx7npbi118xmgp";
+          url = "mirror://luarocks/lze-0.13.1-1.rockspec";
+          sha256 = "1llk34hf3n8wvppdncbbrkw0hj0j0h22wv2v8abghmhyi7s81xpr";
         }).outPath;
       src = fetchzip {
-        url = "https://github.com/BirdeeHub/lze/archive/v0.13.0.zip";
-        sha256 = "012ay0kcbwz3wyh9nqhnb2rnadnz7bxkbi47zbzvfnshz6m7z3z6";
+        url = "https://github.com/BirdeeHub/lze/archive/v0.13.1.zip";
+        sha256 = "0q6g6f9nprm0q2n7zyq19nvc5r31avxi0hw5gvb11cldy20qj9wf";
       };
 
       disabled = luaOlder "5.1";
@@ -4680,34 +4722,76 @@ final: prev: {
       buildLuarocksPackage,
       fetchFromGitHub,
       fetchurl,
-      luaAtLeast,
       luaOlder,
     }:
     buildLuarocksPackage {
       pname = "markdown";
-      version = "0.33-1";
+      version = "0.34-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/markdown-0.33-1.rockspec";
-          sha256 = "02sixijfi6av8h59kx3ngrhygjn2sx1c85c0qfy20gxiz72wi1pl";
+          url = "mirror://luarocks/markdown-0.34-1.rockspec";
+          sha256 = "15pyy4akcxb2nij5n06cpl5syvr3ficajdhyl3clilhrcqhn635a";
         }).outPath;
       src = fetchFromGitHub {
-        owner = "mpeterv";
+        owner = "lunarmodules";
         repo = "markdown";
-        tag = "0.33";
-        hash = "sha256-PgRGiSwDODSyNSgeN7kNOCZwjLbGf1Qts/jrfLGYKwU=";
+        tag = "0.34";
+        hash = "sha256-WqasJsFVdMppIgF7deHsHjppAJgCcNMF5dD/7WMj/ls=";
       };
 
-      disabled = luaOlder "5.1" || luaAtLeast "5.4";
+      disabled = luaOlder "5.1";
 
       meta = {
-        homepage = "https://github.com/mpeterv/markdown";
+        homepage = "https://github.com/lunarmodules/markdown";
         license = lib.licenses.AND [
           lib.licenses.mit
           lib.licenses.x11
         ];
         description = "Markdown text-to-html markup system.";
         longDescription = "A pure-lua implementation of the Markdown text-to-html markup system.";
+      };
+    }
+  ) { };
+
+  markdown-plus-nvim = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaOlder,
+    }:
+    buildLuarocksPackage {
+      pname = "markdown-plus.nvim";
+      version = "2.3.0-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/markdown-plus.nvim-2.3.0-1.rockspec";
+          sha256 = "0fj97kkm0vvdmsma5sbb6x5adnky40cn7sky3hkxldzr69jy2m26";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/YousefHadder/markdown-plus.nvim/archive/v2.3.0.zip";
+        sha256 = "1b3badyj4kikv3j8ivvvn9bfq63fqclrq80259rykjkcs70nhnq0";
+      };
+
+      disabled = luaOlder "5.1";
+
+      meta = {
+        homepage = "https://github.com/YousefHadder/markdown-plus.nvim";
+        license = lib.licenses.mit;
+        description = "Modern Markdown editing for Neovim";
+        longDescription = ''
+          A comprehensive Neovim plugin that provides modern markdown editing
+          capabilities, implementing features found in popular editors like Typora,
+          Mark Text, and Obsidian.
+          Features:
+          - Smart list management with auto-continuation and renumbering
+          - Text formatting (bold, italic, strikethrough, inline code)
+          - Header navigation and promotion/demotion
+          - Table of contents generation with GitHub-compatible slugs
+          - Link management and reference-style conversion
+          - Full <Plug> mapping support for customization
+          - vim.g configuration support for Vimscript compatibility
+          - Works with any filetype, not just markdown'';
       };
     }
   ) { };
@@ -4954,8 +5038,8 @@ final: prev: {
       src = fetchFromGitHub {
         owner = "leafo";
         repo = "moonscript";
-        rev = "abc95ab98f87dba1e875397edf32e246582ae353";
-        hash = "sha256-/YXSp2G/uZloA+lIa9rDPHaC54Qc5kNQAflahcXhD7w=";
+        rev = "dc34a657b77783af42ee4d231c18358b7443c6e4";
+        hash = "sha256-Cl6vR3bgg9ohES9Oc8Wc+Jntt5n1SeKwVrV6t1CGunY=";
       };
 
       disabled = luaOlder "5.1";
@@ -5260,8 +5344,8 @@ final: prev: {
       src = fetchFromGitHub {
         owner = "hrsh7th";
         repo = "nvim-cmp";
-        rev = "2ffe79f1f021def8dd1fcd81deb16f1bb0d989f3";
-        hash = "sha256-YN8KAXVv1AFc3DajWVIl+EppOx/s3vdxiKMlb/lj5qc=";
+        rev = "fe29aba4117227a6df637bc41e4b4fb4e98864a0";
+        hash = "sha256-9ZZLUdeAQDz5BiZF1F97QNBVXX/SXey5OByJ8wvSZQ0=";
       };
 
       disabled = luaOlder "5.1" || luaAtLeast "5.4";
@@ -5368,6 +5452,46 @@ final: prev: {
         homepage = "https://github.com/stevearc/oil.nvim";
         license = lib.licenses.mit;
         description = "Neovim file explorer: edit your filesystem like a buffer";
+      };
+    }
+  ) { };
+
+  optparse = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+      luarocks-build-luke,
+    }:
+    buildLuarocksPackage {
+      pname = "optparse";
+      version = "3-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/optparse-3-1.rockspec";
+          sha256 = "1fnhbklp7mmxnj4c851qcbbyf9j5jxng407ybf10hap0cjn46r7r";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/gvvaughan/optparse/archive/v3.zip";
+        sha256 = "0ndkwfc5la516b6wgrdxvwhjjmv14zgq4i1qry47iqg5y0dbcgx9";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+
+      meta = {
+        homepage = "https://gvvaughan.github.io/optparse";
+        license = lib.licenses.AND [
+          lib.licenses.mit
+          lib.licenses.x11
+        ];
+        description = "Parse and process command-line options";
+        longDescription = ''
+          Automatically generate a custom command-line option parser from
+                just the long-form help text for your program.
+        '';
       };
     }
   ) { };
@@ -5553,6 +5677,36 @@ final: prev: {
         longDescription = ''
           plenary: full; complete; entire; absolute; unqualified. All the lua functions I don't want to write twice.
         '';
+      };
+    }
+  ) { };
+
+  presenterm-nvim = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaOlder,
+    }:
+    buildLuarocksPackage {
+      pname = "presenterm.nvim";
+      version = "1.5.0-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/presenterm.nvim-1.5.0-1.rockspec";
+          sha256 = "13m479s7xabp12883bl4jcx2395glcpsj7xl20v3597jvpcidhp4";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/Piotr1215/presenterm.nvim/archive/v1.5.0.zip";
+        sha256 = "0s8xpl6j47x3z799wp3aw88zm2lahyjxg8p06bjwl9cza31qn3hz";
+      };
+
+      disabled = luaOlder "5.1";
+
+      meta = {
+        homepage = "https://github.com/Piotr1215/presenterm.nvim";
+        license = lib.licenses.mit;
+        description = "neovim plugin for presenterm";
       };
     }
   ) { };
@@ -5850,15 +6004,15 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "rocks.nvim";
-      version = "2.49.1-1";
+      version = "2.50.0-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/rocks.nvim-2.49.1-1.rockspec";
-          sha256 = "06vg9ginivdiryk79xn9n2d5b13dlral9snqf4hhn3jk4yvgw2j9";
+          url = "mirror://luarocks/rocks.nvim-2.50.0-1.rockspec";
+          sha256 = "0mywckzyd8hn0yzzhzw0zdarhp5l4w1d1yvg95fgk2f64xs9vyz6";
         }).outPath;
       src = fetchzip {
-        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.49.1.zip";
-        sha256 = "1d7v32jvmn5jrf63m9wlcy2qwvd0yykllr0yiw5j75srr7ij40wl";
+        url = "https://github.com/lumen-oss/rocks.nvim/archive/v2.50.0.zip";
+        sha256 = "115nk4f72y54rd984w90rd5dbbf0bqnanzfymv91jq20gb2zz6k6";
       };
 
       disabled = lua.luaversion != "5.1";
@@ -5934,21 +6088,21 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "rustaceanvim";
-      version = "9.2.1-2";
+      version = "9.2.4-2";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/rustaceanvim-9.2.1-2.rockspec";
-          sha256 = "10icfi38z1qx9ma7ixj3j3cbkfsfhnbw3zhwjab6p0cv0287yv7p";
+          url = "mirror://luarocks/rustaceanvim-9.2.4-2.rockspec";
+          sha256 = "1wx9ar5w322cb4m6l4374iiba5wdgkl5dy3yrh43gzqis9z2h4hs";
         }).outPath;
       src = fetchzip {
-        url = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.1.zip";
-        sha256 = "182z9nqjd5ycbq0fij2xdwbq2b5xr51wckcks50aiwim31cr52br";
+        url = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.4.zip";
+        sha256 = "155cpb8qxvx8qj3f6psrgsfbb7kwrv095r65hwjczar33jf81psc";
       };
 
       disabled = lua.luaversion != "5.1";
 
       meta = {
-        homepage = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.1.zip";
+        homepage = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.4.zip";
         maintainers = with lib.maintainers; [ mrcjkb ];
         license = lib.licenses.gpl2Only;
         description = "🦀 Supercharge your Rust experience in Neovim! A heavily modified fork of rust-tools.nvim";
@@ -6143,6 +6297,48 @@ final: prev: {
     }
   ) { };
 
+  std-functional = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+      luarocks-build-luke,
+      std-normalize,
+    }:
+    buildLuarocksPackage {
+      pname = "std.functional";
+      version = "2.1-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/std.functional-2.1-1.rockspec";
+          sha256 = "08a697lqn1jp4vm4z2pkwxvrh96q83gmsaam4vgrri5vvx7va8a2";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/lua-stdlib/functional/archive/v2.1.zip";
+        sha256 = "1nvmczfwi47wx599mr6nwh44vw6pwz9497f6nmcrdn2s1yhwr4d4";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+      propagatedBuildInputs = [ std-normalize ];
+
+      meta = {
+        homepage = "https://lua-stdlib.github.io/functional";
+        license = lib.licenses.AND [
+          lib.licenses.mit
+          lib.licenses.x11
+        ];
+        description = "Functional Programming with Lua";
+        longDescription = ''
+          An immutable tuple object, and many higher-order functions to help
+                program in a functional style using tuples and Lua tables.
+        '';
+      };
+    }
+  ) { };
+
   std-normalize = callPackage (
     {
       buildLuarocksPackage,
@@ -6150,21 +6346,23 @@ final: prev: {
       fetchzip,
       luaAtLeast,
       luaOlder,
+      luarocks-build-luke,
     }:
     buildLuarocksPackage {
       pname = "std.normalize";
-      version = "3-1";
+      version = "5.1-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/std.normalize-3-1.rockspec";
-          sha256 = "0b1f570ccidj85c2xp1zzkr5s808ff68absp2f95az25bzzaignc";
+          url = "mirror://luarocks/std.normalize-5.1-1.rockspec";
+          sha256 = "0ddg05bwvwqq4srmpwrb0qm97i2yzxzhyfsm1ygfy8yvl8k47ig7";
         }).outPath;
       src = fetchzip {
-        url = "https://github.com/lua-stdlib/normalize/archive/v3.zip";
-        sha256 = "0iqmbkk5180pdn6d4j3lnv6iljlfv2ddkiwv7549n7pbmfx8ixs4";
+        url = "https://github.com/lua-stdlib/normalize/archive/v5.1.zip";
+        sha256 = "194n8y9r1m6rzg2cs48jx31qcjgz2b2wjy57yywp4fn5brcazmlv";
       };
 
       disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
 
       meta = {
         homepage = "https://lua-stdlib.github.io/normalize";
@@ -6185,6 +6383,48 @@ final: prev: {
     }
   ) { };
 
+  std-prototype = callPackage (
+    {
+      buildLuarocksPackage,
+      fetchurl,
+      fetchzip,
+      luaAtLeast,
+      luaOlder,
+      luarocks-build-luke,
+      std-normalize,
+    }:
+    buildLuarocksPackage {
+      pname = "std.prototype";
+      version = "2.1-1";
+      knownRockspec =
+        (fetchurl {
+          url = "mirror://luarocks/std.prototype-2.1-1.rockspec";
+          sha256 = "16c5s3md3ddch747q18msy0gpx9plbsnsrs2ppjp271mw2diq494";
+        }).outPath;
+      src = fetchzip {
+        url = "https://github.com/lua-stdlib/prototype/archive/v2.1.zip";
+        sha256 = "16sisa5w05k6fij9zy9mhqiimvnh7d6jk0kdij26l746h5g43462";
+      };
+
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      nativeBuildInputs = [ luarocks-build-luke ];
+      propagatedBuildInputs = [ std-normalize ];
+
+      meta = {
+        homepage = "https://lua-stdlib.github.io/prototype";
+        license = lib.licenses.AND [
+          lib.licenses.mit
+          lib.licenses.x11
+        ];
+        description = "Prototype Oriented Programming with Lua";
+        longDescription = ''
+          A straight forward prototype-based object system, and a selection of
+               useful objects build on it.
+        '';
+      };
+    }
+  ) { };
+
   stdlib = callPackage (
     {
       buildLuarocksPackage,
@@ -6192,30 +6432,45 @@ final: prev: {
       fetchzip,
       luaAtLeast,
       luaOlder,
+      optparse,
+      std-_debug,
+      std-functional,
+      std-normalize,
+      std-prototype,
     }:
     buildLuarocksPackage {
       pname = "stdlib";
-      version = "41.2.2-1";
+      version = "42-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/stdlib-41.2.2-1.rockspec";
-          sha256 = "0rscb4cm8s8bb8fk8rknc269y7bjqpslspsaxgs91i8bvabja6f6";
+          url = "mirror://luarocks/stdlib-42-1.rockspec";
+          sha256 = "15sjq294dhxgmfkjvp6xdadbggmx5wh4hfbwn5x9gz976qwj4rr8";
         }).outPath;
       src = fetchzip {
-        url = "http://github.com/lua-stdlib/lua-stdlib/archive/release-v41.2.2.zip";
-        sha256 = "0ry6k0wh4vyar1z68s0qmqzkdkfn9lcznsl8av7x78qz6l16wfw4";
+        url = "https://github.com/lua-stdlib/lua-stdlib/archive/v42.zip";
+        sha256 = "042r8406c6lxpl4jzfmjz3xcy6y5w6hf97sm8kqxjx4a1zwdgdr4";
       };
 
-      disabled = luaOlder "5.1" || luaAtLeast "5.5";
+      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+      propagatedBuildInputs = [
+        optparse
+        std-_debug
+        std-functional
+        std-normalize
+        std-prototype
+      ];
 
       meta = {
-        homepage = "http://lua-stdlib.github.io/lua-stdlib";
+        homepage = "https://lua-stdlib.github.io/lua-stdlib";
         license = lib.licenses.AND [
           lib.licenses.mit
           lib.licenses.x11
         ];
         description = "General Lua Libraries";
-        longDescription = "stdlib is a library of modules for common programming tasks, including list, table and functional operations, objects, pickling, pretty-printing and command-line option parsing.";
+        longDescription = ''
+          stdlib is a library of modules for common programming tasks,
+                including list and table operations, and pretty-printing.
+        '';
       };
     }
   ) { };
@@ -6228,31 +6483,29 @@ final: prev: {
       fetchurl,
       ltreesitter,
       lua-cjson,
-      luafilesystem,
       lusc_luv,
       luv,
       tl,
     }:
     buildLuarocksPackage {
       pname = "teal-language-server";
-      version = "0.2.1-1";
+      version = "0.3.0-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/teal-language-server-0.2.1-1.rockspec";
-          sha256 = "0dfqalvzsmvspmxp54pp9z4icx6k7ah6xz99lrnkhx01f798kf8z";
+          url = "mirror://luarocks/teal-language-server-0.3.0-1.rockspec";
+          sha256 = "04grndx65d0r07m290basw56vn0z98lfb0qkrr77ld0nwb9ph20a";
         }).outPath;
       src = fetchFromGitHub {
         owner = "teal-language";
         repo = "teal-language-server";
-        tag = "0.2.1";
-        hash = "sha256-nrgop5L9RARx64ZbyIWzW3/8n9Vm4YSugLHgOnznVSs=";
+        tag = "0.3.0";
+        hash = "sha256-xv15ljjXQuopZxuLItIQ1g5jVrcu+4lrxbmn9aa3qJk=";
       };
 
       propagatedBuildInputs = [
         argparse
         ltreesitter
         lua-cjson
-        luafilesystem
         lusc_luv
         luv
         tl
@@ -6321,8 +6574,8 @@ final: prev: {
       src = fetchFromGitHub {
         owner = "nvim-telescope";
         repo = "telescope.nvim";
-        rev = "40aedd8a68c78a656a10a8d62d80c54af59420fb";
-        hash = "sha256-Ci7D8aTUhh9DwwHvEV8Pndma8b/iwylUcoDKrIKVYN4=";
+        rev = "1e1bab730218eaf97fce743be3f56e51075928ac";
+        hash = "sha256-BuUst7wheKSL9dJztoB2zU1EFc90Q3YwdBCCNuNjF9c=";
       };
 
       disabled = lua.luaversion != "5.1";
@@ -6496,17 +6749,17 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "tree-sitter-cli";
-      version = "0.26.8-1";
+      version = "0.27.2-1";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/tree-sitter-cli-0.26.8-1.rockspec";
-          sha256 = "01gkqv1nlp8sjlljb7hkj2rq41dc9dfdbamzsg80n6855ynhj8nx";
+          url = "mirror://luarocks/tree-sitter-cli-0.27.2-1.rockspec";
+          sha256 = "05ksp791bnw5payqylbrr4jzi90km6zw4q4i82chb595ishmgbq8";
         }).outPath;
       src = fetchFromGitHub {
         owner = "FourierTransformer";
         repo = "tree-sitter-cli";
-        rev = "20947767690a1e81141c8ae4618cee80280861de";
-        hash = "sha256-Dqhf7qfDyddaxuenPDpZsAuY3e5X9eXNISUslI5KDs4=";
+        rev = "7ad5c8ec901530414e70315fed399e1b716daac7";
+        hash = "sha256-hrzsrr4Dd/m1fan92kmpfZNN4tqkjlhNsn0IcH7g/Zc=";
       };
 
       nativeBuildInputs = [ luarocks-build-tree-sitter-cli ];
@@ -6880,17 +7133,17 @@ final: prev: {
     }:
     buildLuarocksPackage {
       pname = "xml2lua";
-      version = "1.6-2";
+      version = "1.7-0";
       knownRockspec =
         (fetchurl {
-          url = "mirror://luarocks/xml2lua-1.6-2.rockspec";
-          sha256 = "1fh57kv95a18q4869hmr4fbzbnlmq5z83mkkixvwzg3szf9kvfcn";
+          url = "mirror://luarocks/xml2lua-1.7-0.rockspec";
+          sha256 = "0nas5qcay84459n6krn2b2sg4pvbzb5gx8h2r02kr6d4l3idwhf3";
         }).outPath;
       src = fetchFromGitHub {
         owner = "manoelcampos";
         repo = "xml2lua";
-        tag = "v1.6-2";
-        hash = "sha256-4il5mmRLtuyCJ2Nm1tKv2hXk7rmiq7Fppx9LMbjkne0=";
+        tag = "v1.7-0";
+        hash = "sha256-X3W0SjrAraz0jgVGGt9qRDt97xcM7t11Z2m4vdMG0fg=";
       };
 
       disabled = luaOlder "5.1";

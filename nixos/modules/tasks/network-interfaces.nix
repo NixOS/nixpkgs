@@ -348,7 +348,29 @@ let
           type = types.nullOr types.str;
           description = ''
             In case of a virtual device, the user who owns it.
-            `null` will not set owner, allowing access to any user.
+            `null` will not set owner. If neither an owner nor a group is
+            set, Linux >= 7.3.3 only allows processes with `CAP_NET_ADMIN`
+            to attach to the device, older kernels allow any user.
+          '';
+        };
+
+        virtualGroup = mkOption {
+          default = null;
+          type = types.nullOr types.str;
+          description = ''
+            In case of a virtual device, the group that owns it.
+            `null` will not set a group. See
+            [](#opt-networking.interfaces._name_.virtualOwner).
+          '';
+        };
+
+        virtualMultiQueue = mkOption {
+          default = false;
+          type = types.bool;
+          description = ''
+            In case of a virtual device, whether to create it with multi-queue
+            support. This must match the mode in which the program that
+            attaches to the device opens it.
           '';
         };
 
@@ -1788,9 +1810,11 @@ in
       # networkmanager falls back to "/proc/sys/net/ipv6/conf/default/use_tempaddr"
       "net.ipv6.conf.default.use_tempaddr" = tempaddrValues.${cfg.tempAddresses}.sysctl;
     }
+    # At boot, systemd-sysctl usually runs before the interface exists. The "-"
+    # prefix keeps the expected write failures from being logged as warnings.
     // listToAttrs (
       forEach interfaces (
-        i: nameValuePair "net.ipv4.conf.${replaceStrings [ "." ] [ "/" ] i.name}.proxy_arp" i.proxyARP
+        i: nameValuePair "-net.ipv4.conf.${replaceStrings [ "." ] [ "/" ] i.name}.proxy_arp" i.proxyARP
       )
     )
     // listToAttrs (
@@ -1800,7 +1824,7 @@ in
           opt = i.tempAddress;
           val = tempaddrValues.${opt}.sysctl;
         in
-        nameValuePair "net.ipv6.conf.${replaceStrings [ "." ] [ "/" ] i.name}.use_tempaddr" val
+        nameValuePair "-net.ipv6.conf.${replaceStrings [ "." ] [ "/" ] i.name}.use_tempaddr" val
       )
     );
 

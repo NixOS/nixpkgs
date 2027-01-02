@@ -26,13 +26,10 @@
   dmenu ? null,
   x11Support ? !stdenv.hostPlatform.isDarwin,
   dmenuSupport ? (x11Support || waylandSupport),
-  waylandSupport ? false,
+  waylandSupport ? lib.meta.availableOn stdenv.hostPlatform wl-clipboard,
   wl-clipboard ? null,
   ydotool ? null,
   dmenu-wayland ? null,
-
-  # For backwards-compatibility
-  tombPluginSupport ? false,
 }:
 
 assert x11Support -> xclip != null;
@@ -64,8 +61,7 @@ let
           else
             extensionDerivation
         ) passExtensions
-      )
-      ++ lib.optional tombPluginSupport passExtensions.tomb;
+      );
     in
     buildEnv {
       name = "${pass.meta.mainProgram}-env";

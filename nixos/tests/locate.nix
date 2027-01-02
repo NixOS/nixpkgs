@@ -8,7 +8,7 @@ in
 
   nodes = {
     a = {
-      environment.systemPackages = with pkgs; [ sshfs ];
+      environment.systemPackages = with pkgs; [ sshfs-fuse ];
       virtualisation.fileSystems = {
         "/ssh" = {
           device = "alice@b:/";

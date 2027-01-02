@@ -43,7 +43,7 @@ for remote_url in $MODULES; do
     echo "  Pinned to $final_url" >&2
 
     hash=$(nix-prefetch-url "$final_url")
-    sri=$(nix hash convert --hash-algo sha256 --to sri "$hash")
+    sri=$(nix-hash --to-sri --type sha256 "$hash")
 
     # Add to JSON object using jq
     PLUGINS_JSON=$(echo "$PLUGINS_JSON" | jq --arg remote "$remote_url" --arg url "$final_url" --arg hash "$sri" \

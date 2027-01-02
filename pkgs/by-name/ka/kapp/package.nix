@@ -9,13 +9,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "kapp";
-  version = "0.66.0";
+  version = "0.66.3";
 
   src = fetchFromGitHub {
     owner = "carvel-dev";
     repo = "kapp";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-Fs15mvxg3MxQpis1f9eOGOE516THazTIKs0ZiqV15Xk=";
+    hash = "sha256-XXZaEWlMt1W8bWlbdhfOy7nh5sTpj2loCxDFn+6qpWc=";
   };
 
   vendorHash = null;

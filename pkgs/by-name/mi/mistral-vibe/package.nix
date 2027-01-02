@@ -13,31 +13,27 @@
   writableTmpDirAsHomeHook,
 }:
 
-let
-  pythonPackages = python3Packages.overrideScope (
-    final: prev: {
-      # Upstream pins mcp==1.28.1; v2's OAuthClientProvider subclasses httpx2.Auth,
-      # which httpx rejects as the auth of the MCP OAuth flow
-      mcp = final.mcp_1;
-    }
-  );
-in
-pythonPackages.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mistral-vibe";
-  version = "3.0.2";
+  version = "3.2.10";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "mistralai";
     repo = "mistral-vibe";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LY9YJbJO8Id1AFGpJvyDSGB8vJtUPdQteLiYE1IWrwU=";
+    hash = "sha256-LywRbrxjLfwGMMlkB4DF3PfGydkE70CRMIvLgx7l6JA=";
   };
 
   patches = [
     # os.nice() fails with EPERM in the sandbox
     ./tolerate-unavailable-nice.patch
+
+    # OTLP exporters before 1.45 have no `_transport` parameter
+    ./support-legacy-otlp-exporter.patch
+
+    # ACP 1.2: token usage notifications, explicit nulls, and quota/status
+    ./support-acp-1.2.patch
   ];
 
   postPatch =
@@ -47,6 +43,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
         --replace-fail \
           'Path(sys.executable).with_name(' \
           "Path('$out/bin/vibe').with_name("
+    ''
+    # The MCP client sanitizes the server environment, dropping the Nix test dependencies.
+    + ''
+      substituteInPlace tests/tools/test_mcp.py \
+        --replace-fail \
+          'build_stdio_params([sys.executable, str(script)])' \
+          'build_stdio_params([sys.executable, str(script)], env={"PYTHONPATH": ":".join(sys.path)})'
     '';
 
   # The Unified Harness native extension (`mistralai_vibe_local_harness._native`)
@@ -54,7 +57,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
-    hash = "sha256-JkmZ65pnioLfTLg9Nmtsjs4m6lB72c6iTKvnwz48Gqo=";
+    hash = "sha256-PTvVfzxqYphQGE1dR0BhM/D0MvM3oSL1u5s+Q1fxmAE=";
   };
 
   nativeBuildInputs = [
@@ -81,14 +84,20 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   '';
 
   pythonRelaxDeps = true;
+  pythonRemoveDeps = [
+    # Not packaged in nixpkgs, and not imported by vibe
+    "opentelemetry-exporter-otlp-common"
+  ];
   dependencies =
-    with pythonPackages;
+    with python3Packages;
     [
       agent-client-protocol
       annotated-types
       anyio
       attrs
+      authlib
       beautifulsoup4
+      brotli
       cachetools
       certifi
       cffi
@@ -97,6 +106,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       croniter
       cryptography
       eval-type-backport
+      filelock
       gitdb
       gitpython
       giturlparse
@@ -104,30 +114,31 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       googleapis-common-protos
       h11
       httpcore
+      httpcore2
       httpx
-      httpx-sse
+      httpx2
       humanize
       idna
-      importlib-metadata
       jaraco-classes
       jaraco-context
       jaraco-functools
+      joserfc
       jsonpatch
       jsonpath-python
       jsonpointer
       jsonschema
       jsonschema-specifications
       keyring
-      linkify-it-py
-      markdown-it-py
       markdownify
       mcp
-      mdit-py-plugins
-      mdurl
+      mcp-types
       miniaudio
       mistralai
+      mistralai-otel-observability
+      mistralai-vibe-harness
       more-itertools
       opentelemetry-api
+      opentelemetry-exporter-http-transport
       opentelemetry-exporter-otlp-proto-common
       opentelemetry-exporter-otlp-proto-http
       opentelemetry-proto
@@ -135,7 +146,6 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       opentelemetry-semantic-conventions
       packaging
       pexpect
-      platformdirs
       protobuf
       ptyprocess
       pyasn1
@@ -144,9 +154,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       pydantic
       pydantic-core
       pydantic-settings
-      pygments
       pyjwt
-      pyperclip
       python-dateutil
       python-dotenv
       python-multipart
@@ -154,30 +162,28 @@ pythonPackages.buildPythonApplication (finalAttrs: {
       referencing
       requests
       rfc8785
-      rich
       rpds-py
       sentry-sdk
       setproctitle
       six
       smmap
+      socksio
       soupsieve
       sse-starlette
       starlette
-      textual
-      textual-speedups
-      tomli-w
+      structlog
+      tenacity
+      tomlkit
       tree-sitter
       tree-sitter-bash
       truststore
       typing-extensions
       typing-inspection
-      uc-micro-py
       urllib3
+      uuid-utils
       uvicorn
       watchfiles
       websockets
-      zipp
-      zstandard
     ]
     ++ lib.optionals stdenv.hostPlatform.isLinux [
       jeepney
@@ -189,13 +195,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   nativeCheckInputs = [
     # vibe.core.agent_loop.TeleportError: Teleport requires git to be installed.
     gitMinimal
-    pythonPackages.pyte
-    pythonPackages.pytest-asyncio
-    pythonPackages.pytest-textual-snapshot
-    pythonPackages.pytest-xdist
-    pythonPackages.pytestCheckHook
-    pythonPackages.respx
-    pythonPackages.tomlkit
+    python3Packages.pyte
+    python3Packages.pytest-asyncio
+    python3Packages.pytest-xdist
+    python3Packages.pytestCheckHook
+    python3Packages.respx
+    python3Packages.rich
+    python3Packages.tomli-w
     uv
     versionCheckHook
     writableTmpDirAsHomeHook
@@ -205,60 +211,41 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   # Make sure that the installed runtime, which ships the native extension, is imported
   preCheck = ''
     rm -rf mistralai_vibe_local_harness
+  ''
+  # Vibe logs an extra "Loaded custom SSL certificates" warning that the OIDC tests do not expect
+  + ''
+    unset SSL_CERT_FILE
   '';
 
   disabledTests = [
-    # AssertionError: assert <MCPSourceStatus.UNAVAILABLE: 'unavailable'> is <MCPSourceStatus.ENABLED: 'enabled'>
-    "test_mcp_catalog_read_refresh_toggle_remove_and_compatibility_aliases"
+    # Both Sentry's asyncio integration and the ACP handler capture the same exception.
+    "test_acp_session_counts_a_failed_request"
 
-    # vibe.core.llm.exceptions.BackendError: LLM backend error [mock-provider]
-    # reason: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Authority Key Identifier (_ssl.c:1032)
-    "test_generic_backend_streaming_uses_ssl_cert_file"
+    # Python 3.14's Path.resolve() no longer raises on symlink loops
+    "test_file_effect_inside_a_symlink_loop_has_no_location"
+
+    # Directory permission checks are ineffective in the Nix sandbox
+    "test_has_keyring_backend_handles_real_unreadable_and_malformed_keyringrc"
 
     # TypeError: cannot pickle 'itertools.count' object (Python 3.14 compatibility)
     "test_orchestrator_deepcopies_and_stays_functional"
-
-    # The sandbox helper runs `python3 -I`, which cannot import the harness runtime
-    # assert 3 == 1
-    "test_a_sandbox_without_skills_of_its_own_needs_no_upload"
-
-    # An extra notification is emitted because connectors fail to load (no network)
-    "test_opening_a_unified_session_notifies_invalid_managed_config"
-
-    # Flaky: TimeoutError
-    "test_unified_host_reads_the_live_public_event_cursor"
-
-    # Flaky: session references are not yet garbage-collected
-    "test_closed_sessions_release_their_servers_and_background_tasks"
-
-    # Both writes land in the same coarse filesystem timestamp tick, so the
-    # (device, inode, mtime, size) fingerprint does not change
-    "test_changes_when_file_changes"
-
-    # Upstream pins mistralai==2.6.0, whose `create_or_update_user_credentials_async`
-    # was replaced by `create_credentials_async` in later versions
-    "test_connect_http_failure_reads_as_a_sentence_without_the_body"
-    "test_connect_turns_a_no_auth_connector_into_a_connected_one"
-    "test_connect_without_credentials_creates_the_default_user_connection"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # AssertionError: assert 'alive' == 'gone'
-    "test_background_processes_answer_the_model_alike_on_the_host_and_in_a_sandbox"
+    # The killed shell's stdout does not close in time (TimeoutError)
+    "test_killing_a_shell_right_after_its_first_output_kills_its_next_command"
 
-    # RuntimeError: Session lease file watcher did not start
-    "test_unified_lease_subscription_ends_with_its_connection"
-    "test_unified_lease_subscription_reports_held_sessions_then_changes"
-
-    # The skill file watcher never reports changes in the sandbox (TimeoutError)
-    "test_a_configured_skill_path_created_later_is_picked_up"
-    "test_a_new_skill_file_yields_one_change"
-    "test_a_skill_written_after_the_session_opened_is_picked_up_without_reload"
-    "test_a_watch_with_nothing_to_watch_waits_for_a_folder"
+    # The macOS trust store rejects the tests' self-signed CAs in the sandbox
+    # ssl.SSLCertVerificationError: ('OSStatus -26276',)
+    "test_a_trusted_intermediate_anchors_the_server_chain"
+    "test_handshakes_verify_with_cached_anchors"
+    "test_oidc_full_flow_routes_through_https_proxy_with_custom_ca"
+    "test_the_configured_client_certificate_passes_a_server_that_requires_one"
   ];
 
   disabledTestPaths = [
-    # All snapshot tests use syrupy 4.8.0, which is not packaged here.
-    "tests/snapshots/"
+    # The app-server suite makes up ~96% of the test time, and many of its tests hang
+    # retrying model calls to the (unreachable) Mistral API in the sandbox
+    "tests/app_server"
 
     # These tests invoke uv run and fail to import the packaged pydantic extension.
     "tests/e2e/agent_loop_characterization/test_resume.py"
@@ -270,24 +257,31 @@ pythonPackages.buildPythonApplication (finalAttrs: {
     "tests/e2e/test_cli_tui_onboarding.py"
     "tests/e2e/test_cli_tui_session_exit.py"
     "tests/e2e/test_cli_tui_streaming.py"
+    "tests/e2e/test_cli_tui_target_bash_interrupt.py"
     "tests/e2e/test_cli_tui_tool_approval.py"
 
-    # ACP tests require network access
+    # Network-dependent tests
     "tests/acp/test_acp_entrypoint_smoke.py"
+    "tests/e2e/test_programmatic_resume_released_session.py"
 
     # The installer is run with a PATH restricted to /usr/bin:/bin, where the
     # sandbox provides no `bash`
     "tests/test_install_script.py"
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-    # RuntimeError: Session lease file watcher did not start
-    "tests/app_server/test_session_lease_watch.py"
+
+    # Perf tooling: needs `ps` and the unpackaged mistralai-vibe-harness
+    "tests/scripts/perf"
+
+    # Release and build tooling, irrelevant for us
+    # ModuleNotFoundError: No module named 'maturin'
+    "tests/test_maturin_backend.py"
+    "tests/test_release_wheel_tags.py"
+    "tests/test_setup_linux_pyinstaller_build.py"
   ];
 
   __darwinAllowLocalNetworking = true;
 
   passthru = {
-    librusty_v8 = callPackage ./librusty_v8.nix { };
+    inherit (python3Packages.mistralai-vibe-harness) librusty_v8;
     vibe-rs = callPackage ./vibe-rs.nix {
       inherit (finalAttrs) version src meta;
     };
@@ -296,7 +290,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
   meta = {
     description = "Minimal CLI coding agent by Mistral";
     homepage = "https://github.com/mistralai/mistral-vibe";
-    changelog = "https://github.com/mistralai/mistral-vibe/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+    changelog = "https://github.com/mistralai/mistral-vibe/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [
       GaetanLepage

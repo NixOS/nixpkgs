@@ -7,13 +7,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "buildkit";
-  version = "0.34.0";
+  version = "0.35.2";
 
   src = fetchFromGitHub {
     owner = "moby";
     repo = "buildkit";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-yoZhov85nr9TcpYWPN22PHqr4KGCMjMEa9JRLC5NWAQ=";
+    hash = "sha256-6rfD8B7YigySUaxOcePm6lEROHwT0RbfHVmTIRsj55E=";
   };
 
   vendorHash = null;

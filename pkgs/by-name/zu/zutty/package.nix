@@ -13,12 +13,12 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "zutty";
-  version = "0.16-unstable-2024-08-18";
+  version = "0.20";
 
   src = fetchgit {
     url = "https://git.hq.sig7.se/zutty.git";
-    rev = "04b2ca3b3aaa070c41583247f8112c31b6003886"; # 20240818
-    hash = "sha256-izUbn2B3RqIIOW9tuL7DFLqJdektCftxnpQssJMYxC8=";
+    rev = "fcd49a4cdc3782c46e8b7adda4bfc8480352fca5";
+    hash = "sha256-TLRAZyWBB7Vf1ipwYvatRGGlAXCKOqy6GHL0aGpDyHY=";
   };
 
   postPatch =
@@ -57,6 +57,5 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     maintainers = [ lib.maintainers.rolfschr ];
     platforms = lib.platforms.linux;
-    broken = true; # Added 2026-09-19, fails with latest glibc
   };
 })

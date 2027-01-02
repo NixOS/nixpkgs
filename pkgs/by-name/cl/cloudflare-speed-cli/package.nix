@@ -8,17 +8,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cloudflare-speed-cli";
-  version = "1.0.11";
+  version = "1.0.13";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "kavehtehrani";
     repo = "cloudflare-speed-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WQKEQEzdoZaxpxDrLQ9lCppUNQNL6EI1q5pr12AYW4o=";
+    hash = "sha256-STsZ2Ewm0zHDue2Lp7SGpoR1zWOvB4zUaK1m9U+LEjY=";
   };
 
-  cargoHash = "sha256-7gI5kmYVDSCl2SKSwrJRWF1N5Og1JpV9eUkqXkDogCw=";
+  cargoHash = "sha256-NJOuIBeAjQw66hEFIaYTuKTmWmEDbimpB/glueatc9I=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

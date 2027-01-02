@@ -4,8 +4,6 @@
   fetchurl,
   makeWrapper,
   makeDesktopItem,
-  writeShellScript,
-  jq,
   atk,
   cairo,
   gdk-pixbuf,
@@ -13,7 +11,7 @@
   gtk3,
   dbus,
   harfbuzz,
-  libz,
+  zlib,
   libGLU,
   libGL,
   pango,
@@ -77,7 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     gtk3
     dbus
     harfbuzz
-    libz
+    zlib
     stdenv.cc.cc
     pango
     libGLU
@@ -163,9 +161,7 @@ stdenv.mkDerivation (finalAttrs: {
       --set GTK_THEME Adwaita
   '';
 
-  passthru = {
-    updateScript = ./update.sh;
-  };
+  passthru.updateScript = ./update.sh;
 
   meta = {
     inherit description;

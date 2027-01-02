@@ -10,14 +10,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pysigma-backend-sqlite";
-  version = "1.2.4";
+  version = "2.4.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SigmaHQ";
     repo = "pySigma-backend-sqlite";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-EB2artjgZs236pqSvxefjWpU/DyP3OgRnqTLgF23eHE=";
+    hash = "sha256-Gr/VcxY6hm8cNinaBh9NfwWKvyPOraZvv4UYO4eIB5g=";
   };
 
   pythonRelaxDeps = [ "pysigma" ];

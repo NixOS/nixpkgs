@@ -19,6 +19,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     setuptools
   ];
 
+  pythonRelaxDeps = [ "python-dateutil" ];
+
   dependencies = with python3.pkgs; [
     python-dateutil
     requests

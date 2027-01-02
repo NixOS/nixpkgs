@@ -27,7 +27,7 @@ echo "Getting new asset versions ..."
 objects_decl=$(gh_curl "$raw/CMakeLists.txt" | rg -A1 'OpenGraphics/releases/download')
 objects_version=$(echo "$objects_decl" | rg -oP '(?<=/download/v)[^/]+')
 objects_hex=$(echo "$objects_decl" | rg -oP 'URL_HASH\s+SHA256=\K[0-9a-f]+')
-objects_sri=$(nix hash convert --hash-algo sha256 --from base16 --to sri "$objects_hex")
+objects_sri=$(nix-hash --to-sri --type sha256 --from)
 echo "objects version: $objects_version | sri: $objects_sri"
 
 sfl_version=$(gh_curl "$raw/thirdparty/CMakeLists.txt" | rg -A2 'slavenf/sfl-library' | rg -oP 'GIT_TAG\s+\K\S+')
@@ -49,7 +49,7 @@ sed -i \
 
 if [[ "$sfl_version" != "$current_sfl_version" ]]; then
   sfl_nix32=$(nix-prefetch-url --unpack "https://github.com/slavenf/sfl-library/archive/refs/tags/${sfl_version}.tar.gz")
-  sfl_sri=$(nix hash convert --hash-algo sha256 --to sri "$sfl_nix32")
+  sfl_sri=$(nix-hash --to-sri --type sha256 "$sfl_nix32")
   current_sfl_sri="$(rg -A4 'sfl-library' "$package_file" | rg -oP 'sha256-[^"]+')"
   echo "sfl sri: $sfl_sri"
   sed -i \

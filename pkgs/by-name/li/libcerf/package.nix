@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libcerf";
-  version = "3.9";
+  version = "3.10";
 
   src = fetchFromGitLab {
     domain = "jugit.fz-juelich.de";
@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "lib";
     repo = "cerf";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-MAndsyAZNmSXCJyL6gk/lI/iXxh9bSdpiBVbjA+39K8=";
+    hash = "sha256-ayD8fstuxO04QtqJ57/P3IDn6SQUbaC1Om/4I/RuKrs=";
   };
 
   nativeBuildInputs = [

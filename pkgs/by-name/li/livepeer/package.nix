@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "livepeer";
-  version = "0.8.10";
+  version = "0.10.0";
 
   proxyVendor = true;
-  vendorHash = "sha256-Cn7GHNrFjGgzKPjSVGnoRE9Q2gd3Ji/ZrdVGB9v+0A8=";
+  vendorHash = "sha256-5D7EEXtWORNAmGn5p23n6IZ4uIf84OlOzWUNShHkZxM=";
 
   src = fetchFromGitHub {
     owner = "livepeer";
     repo = "go-livepeer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jz8lgZItPDzAGKJrAFLiEUJ5nyTdw6kGneP6LtmWDYw=";
+    hash = "sha256-aGZA7Vf+PgGD+aT34rYZz/HiHDzvBZWMZjG6MZw7T6k=";
   };
 
   nativeBuildInputs = [

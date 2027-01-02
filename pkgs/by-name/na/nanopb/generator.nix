@@ -1,4 +1,5 @@
 {
+  lib,
   python3,
   stdenvNoCC,
   protobuf,
@@ -18,11 +19,26 @@ stdenvNoCC.mkDerivation {
     python3.pkgs.nanopb-proto
   ];
 
+  pythonPath = [ python3.pkgs.nanopb-proto ];
+
+  makeWrapperArgs = [
+    "--prefix"
+    "PATH"
+    ":"
+    (lib.makeBinPath [ protobuf ])
+  ];
+
   installPhase = ''
     mkdir -p $out/bin
-    cp ${generator-out}/bin/protoc-gen-nanopb $out/bin/
-    cp ${generator-out}/bin/nanopb_generator $out/bin/
+    cp ${generator-out}/bin/{protoc-gen-nanopb,nanopb_generator,nanopb_generator.py} $out/bin/
+    chmod +w $out/bin/*
+
+    # These shims import the sibling nanopb_generator.py, which becomes a bash
+    # wrapper once wrapped; import the installed python module instead.
+    substituteInPlace $out/bin/protoc-gen-nanopb $out/bin/nanopb_generator \
+      --replace-fail "from nanopb_generator import *" \
+                     "from nanopb.generator.nanopb_generator import *"
+
     wrapPythonPrograms
-    cp ${generator-out}/bin/nanopb_generator.py $out/bin/
   '';
 }

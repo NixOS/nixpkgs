@@ -6,13 +6,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "bitrise";
-  version = "3.2.1";
+  version = "3.6.0";
 
   src = fetchFromGitHub {
     owner = "bitrise-io";
     repo = "bitrise";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-48bM+uGOMj3+oxWhI0AZ5Hd8MtPcXaIvoEXzTCFJUkY=";
+    hash = "sha256-8GC3xZaVHNviz1IvBdqxKQUWcM4QMzHqdrvH0sicE4Y=";
   };
 
   # many tests rely on writable $HOME/.bitrise and require network access

@@ -9,16 +9,16 @@
   pytestCheckHook,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "pylibsrtp";
-  version = "1.0.0";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "aiortc";
     repo = "pylibsrtp";
-    tag = version;
-    hash = "sha256-Q8EyGAJKkq14sqSEMWLB8arKvj/wuALK/XwOZ27F1nQ=";
+    tag = finalAttrs.version;
+    hash = "sha256-Q3JAiQnEyxS7+5rlEhHYIgo19msWxhB2LNeGlTuLt/Y=";
   };
 
   build-system = [
@@ -27,12 +27,15 @@ buildPythonPackage rec {
 
   dependencies = [
     cffi
+  ];
+
+  buildInputs = [
     srtp
     openssl
   ];
 
   nativeCheckInputs = [ pytestCheckHook ];
-  doCheck = true;
+
   pythonImportsCheck = [
     "pylibsrtp"
   ];
@@ -43,4 +46,4 @@ buildPythonPackage rec {
     license = lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ gesperon ];
   };
-}
+})

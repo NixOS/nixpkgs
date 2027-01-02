@@ -6,14 +6,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mutmut";
-  version = "3.8.0";
+  version = "3.10.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     repo = "mutmut";
     owner = "boxed";
     tag = finalAttrs.version;
-    hash = "sha256-uPNPnGbCwPIlKjdvNUbClhkdKVoi2gSNBoP4xcb1AeI=";
+    hash = "sha256-D+0lsjtao9Sq/LbXykfvOxs0ppscyJczPaIYlcMRQBI=";
   };
 
   postPatch = ''

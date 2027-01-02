@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyhomee";
-  version = "1.4.7";
+  version = "1.4.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Taraman17";
     repo = "pyHomee";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/qLs/ZmGc0N3Fs78Jbd0SbeMMf/gzMrXmrbeBFc7O6k=";
+    hash = "sha256-auzDqyzYFON89WKBBJ841YvfwiDaLJLzRd+u8Qqdiw4=";
   };
 
   build-system = [ setuptools ];

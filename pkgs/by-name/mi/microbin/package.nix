@@ -6,26 +6,30 @@
   pkg-config,
   rustPlatform,
   nix-update-script,
+  sqlite,
+  zstd,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "microbin";
-  version = "2.1.4";
+  version = "2.2.0";
 
   src = fetchFromGitHub {
     owner = "szabodanika";
     repo = "microbin";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-ipSMiUJgbZ0kijGs7Ok8bRTGdFzygIPEY6ZuJ/eRb9s=";
+    hash = "sha256-tfCSMDXncYtFrexC9nMkFV4/NOL3OoeAD5h8IzjeCAU=";
   };
 
-  cargoHash = "sha256-vvSQfXu67RNBXzfDIE2rcfUOcAfTACaVRvSBBITJ9gY=";
+  cargoHash = "sha256-0Lcl88KrxVJhwA5pfDIL3jkJcJJCvPK1jkM+bXHl/fg=";
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
     oniguruma
     openssl
+    sqlite
+    zstd
   ];
 
   env = {
@@ -40,8 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://github.com/szabodanika/microbin";
     changelog = "https://github.com/szabodanika/microbin/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.bsd3;
-    maintainers = [
-    ];
+    maintainers = with lib.maintainers; [ novalkun ];
     mainProgram = "microbin";
   };
 })

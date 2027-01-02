@@ -2,6 +2,7 @@
   autoreconfHook,
   doxygen,
   fetchFromGitHub,
+  fetchpatch,
   gnutls,
   lib,
   libdrm,
@@ -24,6 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-nvgBsUiSF6+voMzo5XRWHig2Iq8DD2hVV5hWodGxgQo=";
   };
+
+  patches = [
+    (fetchpatch {
+      # nettle 4 compat
+      url = "https://github.com/bplaum/gavl/commit/0d2fb32914be97da389be4b693de036fd0da5b1b.patch";
+      hash = "sha256-ILs/CX8UdOyJeFJKx9LFQFFnrtXliU7bGHQHq3kU/2E=";
+    })
+  ];
 
   strictDeps = true;
   __structuredAttrs = true;

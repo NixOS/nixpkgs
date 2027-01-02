@@ -5,6 +5,7 @@
   nix-update-script,
 
   # build-system
+  flit-core_3,
   flit-gettext,
   flit-scm,
 
@@ -30,6 +31,7 @@ buildPythonPackage rec {
   };
 
   build-system = [
+    flit-core_3
     flit-gettext
     flit-scm
   ];

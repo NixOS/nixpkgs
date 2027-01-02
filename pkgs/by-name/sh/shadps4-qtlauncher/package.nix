@@ -17,13 +17,13 @@
 }:
 clangStdenv.mkDerivation (finalAttrs: {
   pname = "shadps4-qtlauncher";
-  version = "0-unstable-2026-10-14";
+  version = "0-unstable-2026-12-12";
 
   src = fetchFromGitHub {
     owner = "shadps4-emu";
     repo = "shadps4-qtlauncher";
-    rev = "d585d56cdef7e376aa8526d52616398cbdd6f91e";
-    hash = "sha256-WXDGUdBtCHKx8mRetpGl3dfqGhoMgsQ41WRgPJ3VzMY=";
+    rev = "77f474e451028bb06db0e8e27f8a570e2ee58b4c";
+    hash = "sha256-+Fzi55NHk9WHfhR9KTg43pFwJ25M+32Tewii93c61nE=";
 
     postCheckout = ''
       git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT

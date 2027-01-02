@@ -9,17 +9,22 @@
   nixosTests,
   nodejs_24,
   python3Packages,
-  unar,
+  unrar,
+  unrar-free,
+  enableUnfree ? false,
 }:
+let
+  unrar' = if enableUnfree then unrar else unrar-free;
+in
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "bazarr";
-  version = "1.6.2";
+  version = "1.6.3";
 
   src = fetchFromGitHub {
     owner = "morpheus65535";
     repo = "bazarr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5bhNbLfuL1wzraO3UypRRstC1+ULTaFVNJC++Qov6AE=";
+    hash = "sha256-faD+Ps6FD+LrC2UkPwrnKhv3Puo9SA6vZ3pApre8ieM=";
   };
 
   dependencies = with python3Packages; [
@@ -31,7 +36,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     webrtcvad
   ];
 
-  __structuredAttrs = true;
   dontBuild = true;
   dontWrapPythonPrograms = true;
   pyproject = false;
@@ -59,7 +63,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --prefix PATH : ${
         lib.makeBinPath [
           ffmpeg
-          unar
+          unrar'
         ]
       } \
       --prefix PYTHONPATH : ${python3Packages.makePythonPath finalAttrs.passthru.dependencies} \
@@ -82,7 +86,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
       nodejs = nodejs_24;
 
-      npmDepsHash = "sha256-uvUXk5+/WOfFRuBnC/SQOkau+0uIkJ4OTofMXckmwzw=";
+      npmDepsHash = "sha256-4ilueICseCNoGqJMKhIv6PN827DddiN+Ct4BLxFY+MQ=";
 
       nativeBuildInputs = [ dart-sass ];
 
@@ -105,7 +109,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
     tests.smoke-test = nixosTests.bazarr;
 
     updateScript = nix-update-script {
-      extraArgs = lib.cli.toCommandLineGNU { } { subpackage = "frontend"; };
+      extraArgs = lib.cli.toCommandLineGNU { } {
+        subpackage = "frontend";
+        use-github-releases = true;
+      };
     };
   };
 
@@ -118,6 +125,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     maintainers = with lib.maintainers; [
       connor-grady
       diogotcorreia
+      staticdev
     ];
     mainProgram = "bazarr";
     platforms = lib.platforms.unix;

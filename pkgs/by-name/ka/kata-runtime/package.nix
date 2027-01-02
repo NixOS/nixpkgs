@@ -89,6 +89,8 @@ buildGoModule rec {
     };
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Lightweight Virtual Machines like containers that provide the workload isolation and security of VMs";
     homepage = "https://github.com/kata-containers/kata-containers";

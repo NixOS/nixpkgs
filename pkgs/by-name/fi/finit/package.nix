@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "finit";
-  version = "5.0-rc1";
+  version = "5.0-unstable-2026-11-23";
 
   src = fetchFromGitHub {
     owner = "finit-project";
     repo = "finit";
-    tag = finalAttrs.version;
-    hash = "sha256-RN1ec0SNsajmcKGFWkot550wXDCub71MDto0KsLovcY=";
+    rev = "8fc4cf8b4bac636633cceb5980ad3946ea96bc8c";
+    hash = "sha256-5fLpFAjqgTt0eRaTjGp0tsXjayDj4B8I2Du4MSH7Cuo=";
   };
 
   postPatch = ''

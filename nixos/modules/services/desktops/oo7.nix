@@ -16,7 +16,6 @@ in
 
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ pkgs.oo7 ];
-    services.dbus.packages = [ pkgs.oo7-server ];
 
     systemd = {
       packages = [ pkgs.oo7-server ];
@@ -24,7 +23,10 @@ in
     };
 
     security = {
-      pam.services.login.oo7.enable = true;
+      pam.services = {
+        login.oo7.enable = true;
+        passwd.oo7.enable = true;
+      };
 
       wrappers.oo7-daemon = {
         owner = "root";

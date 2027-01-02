@@ -12,13 +12,13 @@
 
 buildPerlPackage rec {
   pname = "Image-ExifTool";
-  version = "13.59";
+  version = "13.69";
 
   src = fetchFromGitHub {
     owner = "exiftool";
     repo = "exiftool";
     tag = version;
-    hash = "sha256-GA2chp9xyPgjYNW6RQWjK83xmJvHlAvBhpA06uP3XRY=";
+    hash = "sha256-uWULTv8/co6YDLeTAyWQa7yZk3+zBI0RZxXYLnbmcm4=";
   };
 
   postPatch = ''

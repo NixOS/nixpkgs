@@ -104,11 +104,11 @@ stdenv'.mkDerivation (finalAttrs: {
 
   doCheck = (stdenv.hostPlatform == stdenv.buildPlatform) && stdenv.hostPlatform.libc != "musl";
   preCheck =
-    lib.optional stdenv.hostPlatform.isDarwin ''
+    lib.optionalString stdenv.hostPlatform.isDarwin ''
       export DYLD_LIBRARY_PATH="$PWD/.libs:$DYLD_LIBRARY_PATH"
     ''
     # cyg prefix doesn't work for python modules
-    ++ lib.optional (stdenv.hostPlatform.isCygwin && pythonSupport) ''
+    + lib.optionalString (stdenv.hostPlatform.isCygwin && pythonSupport) ''
       ln -s cygxml2mod.dll python/.libs/libxml2mod.dll
     '';
 
@@ -151,7 +151,6 @@ stdenv'.mkDerivation (finalAttrs: {
         package = finalAttrs.finalPackage;
       };
       cmake-config = testers.hasCmakeConfigModules {
-        moduleNames = [ "LibXml2" ];
         package = finalAttrs.finalPackage;
       };
     };
@@ -165,6 +164,7 @@ stdenv'.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     platforms = lib.platforms.all;
     pkgConfigModules = [ "libxml-2.0" ];
+    cmakeConfigModules = [ "LibXml2" ];
     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "xmlsoft" finalAttrs.version;
     # Python limits cross-compilation to an allowlist of host OSes.
     # https://github.com/python/cpython/blob/dfad678d7024ab86d265d84ed45999e031a03691/configure.ac#L534-L562

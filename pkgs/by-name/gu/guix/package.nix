@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  fetchgit,
+  fetchFromCodeberg,
   graphviz,
   gettext,
   autoreconfHook,
@@ -42,8 +42,9 @@ stdenv.mkDerivation (finalAttrs: {
   pname = "guix";
   version = "1.5.0-unstable-2026-08-23";
 
-  src = fetchgit {
-    url = "https://codeberg.org/guix/guix.git";
+  src = fetchFromCodeberg {
+    owner = "guix";
+    repo = "guix";
     rev = "bf8a5bce1bdbddc2a0097e153ef06210d637e398";
     hash = "sha256-Emd26l9buF1P7Dj14ulT6W6lrNC3PSTY4steU1I7T84=";
   };

@@ -15,13 +15,13 @@
 
 let
   pname = "gitlab-ci-local";
-  version = "4.76.1";
+  version = "4.79.1";
 
   src = fetchFromGitHub {
     owner = "firecow";
     repo = "gitlab-ci-local";
     rev = version;
-    hash = "sha256-GnNmpiNhrGrHSnk9hYdL23ONalRFIEaJtbCIiphebak=";
+    hash = "sha256-KGrCCQ1PluybQ1GyhEMGGzGH05BMdp+w3EN6M1FacCU=";
   };
 
   node_modules = stdenv.mkDerivation {
@@ -43,7 +43,7 @@ let
       runHook preBuild
 
       export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
-      bun install --frozen-lockfile --ignore-scripts --no-progress --cpu="*" --os="*"
+      bun install --frozen-lockfile --ignore-scripts --no-progress --cpu="*" --os="*" --libc="*"
 
       runHook postBuild
     '';
@@ -57,7 +57,7 @@ let
       runHook postInstall
     '';
 
-    outputHash = "sha256-yx1ev37/78bjaNcA1/tSxKEn2cHx0CexZByL16AAUvw=";
+    outputHash = "sha256-axxfjo3xCmb06F4TDz1QUt6iyI+Srr24jQMdR4UfZzk=";
 
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";

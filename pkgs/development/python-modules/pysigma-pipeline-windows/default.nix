@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pysigma-pipeline-windows";
-  version = "2.0.1";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "SigmaHQ";
     repo = "pySigma-pipeline-windows";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Hd4Gk8b5IAHaOdBVNLNYGXhuuT8oXVC/r/VyuH8vD2U=";
+    hash = "sha256-3XLWGRWcwLyhWuhJ5B8xS/hYkXQhh00BQy20nVtMwK0=";
   };
 
   build-system = [ poetry-core ];

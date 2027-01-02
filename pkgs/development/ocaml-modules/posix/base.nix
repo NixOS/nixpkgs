@@ -8,13 +8,13 @@
 
 buildDunePackage (finalAttrs: {
   pname = "posix-base";
-  version = "4.0.2";
+  version = "4.1.0";
 
   src = fetchFromGitHub {
     owner = "savonet";
     repo = "ocaml-posix";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nBSIuz4WEnESlECdKujEcSxFOcSBFxW1zo7J/lT/lCY=";
+    hash = "sha256-07j7qTTxhWQQ7UxNmvG4ugtu+U3UQChAE/yM1sGqyAw=";
   };
 
   propagatedBuildInputs = [

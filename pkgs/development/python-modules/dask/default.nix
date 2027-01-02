@@ -38,7 +38,7 @@
   pytest-rerunfailures,
   pytest-timeout,
   pytest-xdist,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   versionCheckHook,
 }:
 
@@ -46,7 +46,6 @@ buildPythonPackage (finalAttrs: {
   pname = "dask";
   version = "2026.8.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "dask";
@@ -110,7 +109,7 @@ buildPythonPackage (finalAttrs: {
     pytest-rerunfailures
     pytest-timeout
     pytest-xdist
-    pytestCheckHook
+    pytest9_1CheckHook
     versionCheckHook
   ]
   ++ finalAttrs.passthru.optional-dependencies.array

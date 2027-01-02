@@ -6,9 +6,9 @@
 //! locked stub for every recorded name without a live entry, so the id is
 //! neither reassigned nor lost if the name is later re-added.
 //!
-//! Runs once: the unit is skipped when `/var/lib/userborn` already exists,
-//! which userborn creates on its first run. Will be removed once the perl
-//! implementation is gone.
+//! Runs once: on success it writes `previous-userborn.json` into the target
+//! directory, also with immutable users, and the unit is skipped while that
+//! file exists. Will be removed once the perl implementation is gone.
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fs::{self, File, OpenOptions};
@@ -20,8 +20,8 @@ use std::process::ExitCode;
 use anyhow::{Context, Result, bail};
 
 const LEGACY: &str = "/var/lib/nixos";
-const USERBORN_STATE: &str = "/var/lib/userborn";
 const PREVIOUS_NAME: &str = "previous-userborn.json";
+const AUTO_SUBID_COUNT: u64 = 65536;
 
 fn main() -> ExitCode {
     match run() {
@@ -87,11 +87,9 @@ fn run() -> Result<()> {
     import_ids(&args)?;
     import_subids(&args)?;
 
-    // Creating userborn's state directory marks the import as done. Only
-    // create it after a successful import so failed runs are retried on
-    // the next boot.
-    create_dir_recursive(Path::new(USERBORN_STATE), 0o755)?;
-    synthesise_previous_config()?;
+    // The previous config marks the import as done. Only write it after a
+    // successful import so failed runs are retried on the next boot.
+    synthesise_previous_config(&args.directory)?;
     Ok(())
 }
 
@@ -290,35 +288,89 @@ fn import_subids(args: &Args) -> Result<()> {
         return Ok(());
     }
 
-    for fname in ["subuid", "subgid"] {
-        seed_subid_file(&args.directory.join(fname), &auto_map)?;
-    }
-
-    Ok(())
+    let paths = ["subuid", "subgid"].map(|fname| args.directory.join(fname));
+    seed_subid_files(&paths, &auto_map)
 }
 
 /// Append an auto-style range for every name in `auto_map` that has no
-/// entry in `path` yet.
-fn seed_subid_file(path: &Path, auto_map: &BTreeMap<String, u32>) -> Result<()> {
-    touch(path, 0o644)?;
+/// entry yet, unless another owner uses the range in either file. userborn
+/// copies auto ranges between the files and fails if ranges of different
+/// owners overlap.
+fn seed_subid_files(paths: &[PathBuf; 2], auto_map: &BTreeMap<String, u32>) -> Result<()> {
+    let mut entries = Vec::new();
+    for path in paths {
+        touch(path, 0o644)?;
+        entries.push(load_subid_db(path)?);
+    }
 
-    let text = fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?;
-    let seen: HashSet<&str> = text
-        .lines()
-        .filter_map(|line| line.split(':').next())
-        .filter(|name| !name.is_empty())
-        .collect();
-
-    let mut new_lines = Vec::new();
+    let mut free = BTreeMap::new();
     for (name, &start) in auto_map {
-        if seen.contains(name.as_str()) {
+        if entries.iter().all(|db| db.iter().any(|e| e.name == *name)) {
             continue;
         }
-        let line = format!("{name}:{start}:65536");
-        info(&format!("seeding {}: {line}", path.display()));
-        new_lines.push(line);
+        let candidate = SubidEntry {
+            name: name.clone(),
+            start: start.into(),
+            count: AUTO_SUBID_COUNT,
+        };
+        let conflict = entries
+            .iter()
+            .flatten()
+            .chain(free.values())
+            .find(|other| candidate.conflicts_with(other));
+        if let Some(other) = conflict {
+            warn(&format!(
+                "subordinate id range {start} from auto-subuid-map for {name:?} is already used by {:?}; skipping",
+                other.name
+            ));
+            continue;
+        }
+        free.insert(name, candidate);
     }
-    append_lines(path, &new_lines)
+
+    for (path, existing) in paths.iter().zip(&entries) {
+        let seen: HashSet<&str> = existing.iter().map(|entry| entry.name.as_str()).collect();
+        let mut new_lines = Vec::new();
+        for entry in free.values() {
+            if seen.contains(entry.name.as_str()) {
+                continue;
+            }
+            let line = format!("{}:{}:{}", entry.name, entry.start, entry.count);
+            info(&format!("seeding {}: {line}", path.display()));
+            new_lines.push(line);
+        }
+        append_lines(path, &new_lines)?;
+    }
+    Ok(())
+}
+
+struct SubidEntry {
+    name: String,
+    start: u64,
+    count: u64,
+}
+
+impl SubidEntry {
+    fn conflicts_with(&self, other: &Self) -> bool {
+        self.name != other.name
+            && self.start < other.start.saturating_add(other.count)
+            && other.start < self.start.saturating_add(self.count)
+    }
+}
+
+fn load_subid_db(path: &Path) -> Result<Vec<SubidEntry>> {
+    let text = fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?;
+    Ok(text
+        .lines()
+        .filter_map(|line| {
+            let mut fields = line.trim().split(':');
+            Some(SubidEntry {
+                name: fields.next()?.to_owned(),
+                start: fields.next()?.parse().ok()?,
+                count: fields.next()?.parse().ok()?,
+            })
+        })
+        .collect())
 }
 
 /// Populate `previous-userborn.json` from `declarative-{users,groups}`.
@@ -329,8 +381,8 @@ fn seed_subid_file(path: &Path, auto_map: &BTreeMap<String, u32>) -> Result<()> 
 /// dropped in the same switch would be treated as imperative and left
 /// enabled. Translate the perl script's declarative-{users,groups} into
 /// the minimal JSON userborn expects so its first run behaves correctly.
-fn synthesise_previous_config() -> Result<()> {
-    let previous = Path::new(USERBORN_STATE).join(PREVIOUS_NAME);
+fn synthesise_previous_config(directory: &Path) -> Result<()> {
+    let previous = directory.join(PREVIOUS_NAME);
     if previous.exists() {
         // Unreachable via the unit's ConditionPathExists, but never clobber
         // a real previous config.
@@ -418,15 +470,55 @@ mod tests {
 
     #[test]
     fn seed_subid_skips_existing_names() {
-        let dir = tempdir();
-        let p = dir.join("subuid");
-        fs::write(&p, "carol:100000:65536\n").unwrap();
         let map = BTreeMap::from([("carol".into(), 424242), ("dave".into(), 165536)]);
-        seed_subid_file(&p, &map).unwrap();
+        let expected = "carol:100000:65536\ndave:165536:65536\n";
         assert_eq!(
-            fs::read_to_string(&p).unwrap(),
-            "carol:100000:65536\ndave:165536:65536\n"
+            seeded("carol:100000:65536\n", "carol:100000:65536\n", &map),
+            [expected, expected]
         );
+    }
+
+    #[test]
+    fn seed_subid_skips_overlapping_ranges() {
+        let map = BTreeMap::from([
+            ("same".into(), 100000),
+            ("partial".into(), 165535),
+            ("adjacent".into(), 165536),
+        ]);
+        let expected = "carol:100000:65536\nadjacent:165536:65536\n";
+        assert_eq!(
+            seeded("carol:100000:65536\n", "carol:100000:65536\n", &map),
+            [expected, expected]
+        );
+    }
+
+    #[test]
+    fn seed_subid_checks_both_files_for_overlaps() {
+        let map = BTreeMap::from([("dave".into(), 100000)]);
+        assert_eq!(
+            seeded("carol:100000:65536\n", "", &map),
+            ["carol:100000:65536\n", ""]
+        );
+        assert_eq!(
+            seeded("", "carol:100000:65536\n", &map),
+            ["", "carol:100000:65536\n"]
+        );
+    }
+
+    #[test]
+    fn seed_subid_restores_own_range_missing_from_one_file() {
+        let map = BTreeMap::from([("carol".into(), 100000)]);
+        let expected = "carol:100000:65536\n";
+        assert_eq!(seeded(expected, "", &map), [expected, expected]);
+    }
+
+    fn seeded(subuid: &str, subgid: &str, map: &BTreeMap<String, u32>) -> [String; 2] {
+        let dir = tempdir();
+        let paths = [dir.join("subuid"), dir.join("subgid")];
+        fs::write(&paths[0], subuid).unwrap();
+        fs::write(&paths[1], subgid).unwrap();
+        seed_subid_files(&paths, map).unwrap();
+        paths.map(|p| fs::read_to_string(p).unwrap())
     }
 
     #[test]

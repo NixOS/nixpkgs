@@ -33,6 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-obzBZAknN3N7+Bvtd0+JHuXcemVb7wRv+Pt4VjS6Bck=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   buildInputs = lib.optionals withGd [
     gdk-pixbuf
     gd
@@ -59,6 +62,11 @@ stdenv.mkDerivation (finalAttrs: {
     "-Djpeg=disabled"
     "-Dpng=disabled"
   ];
+
+  # libsixel-config runs on the build platform
+  postFixup = ''
+    patchShebangs --build $out/bin/libsixel-config
+  '';
 
   meta = {
     description = "SIXEL library for console graphics, and converter programs";

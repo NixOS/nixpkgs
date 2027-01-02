@@ -2,7 +2,7 @@
   lib,
   cargo-tauri,
   dbus,
-  fetchgit,
+  fetchFromCodeberg,
   fetchYarnDeps,
   freetype,
   gsettings-desktop-schemas,
@@ -19,20 +19,21 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "treedome";
-  version = "0.6.1";
+  version = "0.7.0";
 
-  src = fetchgit {
-    url = "https://codeberg.org/solver-orgz/treedome";
+  src = fetchFromCodeberg {
+    owner = "solver-orgz";
+    repo = "treedome";
     rev = finalAttrs.version;
-    hash = "sha256-qa87pgNHGRhP1G4TEFHYrkiJ9AHWG7PUdgxEF4X9EM8=";
+    hash = "sha256-IIx9O//bFmREre8TXWVdA/dCxPcG+1j0/BPyleQf3ik=";
     fetchLFS = true;
   };
 
-  cargoHash = "sha256-Rg65BiHQF7bBBCtc5F+gY31yhcuI0+IDfxr3pFmxT+w=";
+  cargoHash = "sha256-cwGMS5A1JemhmDM8KWntqu6eS+ot058hxTndzZ1xV9k=";
 
   offlineCache = fetchYarnDeps {
     yarnLock = "${finalAttrs.src}/yarn.lock";
-    hash = "sha256-Q0xsi1xymQne6qN0oxm4YkaDLnGL17iuj70CTdQlxzM=";
+    hash = "sha256-gWTb1jXPWx3JZ0g8qAVPRygxz+/sRkk7dczbG1zZ/V8=";
   };
 
   postPatch = ''

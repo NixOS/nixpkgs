@@ -49,6 +49,8 @@
   pkg-config,
   readline,
   ripgrep,
+  rust-analyzer,
+  rustc,
   rustPlatform,
   sqlite,
   tree-sitter,
@@ -57,6 +59,7 @@
   util-linux,
   versionCheckHook,
   vimPlugins,
+  vscode-extensions,
   yajl,
   zip,
   zlib,
@@ -199,6 +202,12 @@ in
       final.moonscript
     ];
   };
+
+  fennel = prev.fennel.overrideAttrs (old: {
+    meta = (old.meta or { }) // {
+      mainProgram = "fennel";
+    };
+  });
 
   fzf-lua = prev.fzf-lua.overrideAttrs {
     # FIXME: https://github.com/NixOS/nixpkgs/issues/431458
@@ -542,11 +551,25 @@ in
     '';
   };
 
+  lua-resty-http = prev.lua-resty-http.overrideAttrs (old: {
+    # https://github.com/ledgetech/lua-resty-http/issues/352
+    propagatedBuildInputs = old.propagatedBuildInputs ++ [
+      final.lua-resty-string
+    ];
+  });
+
   lua-resty-jwt = prev.lua-resty-jwt.overrideAttrs (old: {
     src = old.src.override {
       fetchSubmodules = true;
       hash = "sha256-71Y88ZvmvysgTmY19eogLO1xNaY0WMjhZ//r18dFPdw=";
     };
+  });
+
+  lua-resty-session = prev.lua-resty-session.overrideAttrs (old: {
+    postConfigure = (old.postConfigure or "") + ''
+      substituteInPlace "$rockspecFilename" \
+        --replace-fail '"lua-resty-lrucache >= 0.09",' ""
+    '';
   });
 
   lua-rtoml = prev.lua-rtoml.overrideAttrs (old: {
@@ -1175,7 +1198,14 @@ in
       final.nlua
       final.bustedCheckHook
       writableTmpDirAsHomeHook
+      rust-analyzer
+      cargo
+      rustc
+      vscode-extensions.vadimcn.vscode-lldb.adapter
     ];
+    preCheck = ''
+      LUA_PATH="${vimPlugins.nvim-dap}/lua/?.lua;${vimPlugins.nvim-dap}/lua/?/init.lua;$LUA_PATH"
+    '';
   };
 
   sofa = prev.sofa.overrideAttrs (old: {

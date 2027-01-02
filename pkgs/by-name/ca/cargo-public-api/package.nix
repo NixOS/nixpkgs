@@ -9,14 +9,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "cargo-public-api";
-  version = "0.52.0";
+  version = "0.53.0";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Z0r3lcuteU3DcXarBInYzkMaJSwfStdGi6ng2uRMXn8=";
+    hash = "sha256-iB5frHE/e+5d49C4CP/M+aL0PIWfqB9bgrjw/uTwfOw=";
   };
 
-  cargoHash = "sha256-k846yNUwytLTDjrEwQU5eMj2jIuAI6B1RtttZluijDY=";
+  cargoHash = "sha256-2fB7iQsoQCRb7e35GX79KLSSxEubBAT2lpz9ZeCNmOw=";
 
   nativeBuildInputs = [ pkg-config ];
 

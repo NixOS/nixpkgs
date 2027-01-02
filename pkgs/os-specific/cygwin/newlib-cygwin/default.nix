@@ -118,6 +118,9 @@
 
             CXXFLAGS_FOR_TARGET = toString [
               "-Wno-error=register"
+              # Cygwin 3.6 doesn't build with GCC 16's default C++20.
+              "-std=gnu++17"
+              "-Wno-error=unused-but-set-variable"
               libflag
             ];
           };

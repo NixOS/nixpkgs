@@ -4,7 +4,7 @@
   fetchFromGitLab,
 
   libzip,
-  openssl,
+  aws-lc,
   pkg-config,
 
   berryVersion,
@@ -13,17 +13,19 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "yarn-berry-${toString berryVersion}-fetcher";
-  version = "1.3.1";
+  version = "1.3.3";
+
+  __structuredAttrs = true;
 
   src = fetchFromGitLab {
     domain = "cyberchaos.dev";
     owner = "yuka";
     repo = "yarn-berry-fetcher";
     tag = finalAttrs.version;
-    hash = "sha256-4dT01SgTPwo9Vw7WIKtdRVP5+dd45YsTPOuf3V6SJg8=";
+    hash = "sha256-JZ9FxWWfWIQsbTd62y6HZ33YCQwXtt4q7ZlFYekgM2Q=";
   };
 
-  cargoHash = "sha256-l8zTzr2y8i2ENb8iadIBz59YLmNwfDZcrbUqIUibFqg=";
+  cargoHash = "sha256-5g1s6h6HovmPx1aXL3xMXdi2jLeFRfGS4AjEeqv83A0=";
 
   env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
   env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
@@ -36,7 +38,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
   buildInputs = [
     libzip
-    openssl
+    aws-lc
   ];
 
   meta = {

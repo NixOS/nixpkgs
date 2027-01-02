@@ -18,7 +18,10 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
 
-  makeFlags = [ "prefix=$(out)" ];
+  makeFlags = [
+    "prefix=$(out)"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ "LDFLAGS=-liconv" ];
 
   meta = {
     description = "Portable command-line mass tagger";

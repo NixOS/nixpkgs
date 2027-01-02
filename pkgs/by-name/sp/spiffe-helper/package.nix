@@ -7,16 +7,16 @@
 
 buildGo127Module (finalAttrs: {
   pname = "spiffe-helper";
-  version = "0.12.3";
+  version = "0.12.4";
 
   src = fetchFromGitHub {
     owner = "spiffe";
     repo = "spiffe-helper";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Wg9Ijtf9iwua/CPKd/iCw638qL30RlAGAbE1FLSiTfY=";
+    hash = "sha256-iglwZAc90r9VJ3BoYAsK0fmvikCJrj4301vJt/jaqzQ=";
   };
 
-  vendorHash = "sha256-m0leI9dGckceaiFPG7l+oNg3cxRbhk0ZpdD9M3EvxSI=";
+  vendorHash = "sha256-ZCCh+eE8SqT/0kKlUeLQOXXGU/pfESpTpnHuQEu2cZI=";
 
   ldflags = [
     "-s"

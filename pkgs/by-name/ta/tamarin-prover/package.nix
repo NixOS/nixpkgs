@@ -1,8 +1,9 @@
 {
-  haskell,
+  haskellPackages,
   fetchFromGitHub,
   lib,
   stdenv,
+  fetchpatch,
   # the following are non-haskell dependencies
   makeWrapper,
   which,
@@ -13,10 +14,6 @@
 }:
 
 let
-  # 2025-03-07: dependency fclabels doesn't compile with GHC >= 9.8
-  # https://github.com/sebastiaanvisser/fclabels/issues/46
-  haskellPackages = haskell.packages.ghc96;
-
   inherit (haskellPackages) mkDerivation;
 
   version = "1.12.0";
@@ -35,7 +32,7 @@ let
     license = lib.licenses.gpl3;
     homepage = "https://tamarin-prover.github.io";
     description = "Security protocol verification in the symbolic model";
-    maintainers = [ lib.maintainers.thoughtpolice ];
+    maintainers = [ ];
     hydraPlatforms = lib.platforms.linux; # maude is broken on darwin
   };
 
@@ -163,6 +160,14 @@ in
 mkDerivation (
   common "tamarin-prover" src
   // {
+    patches = [
+      (fetchpatch {
+        name = "fix-build-with-ghc-9.8+";
+        url = "https://github.com/tamarin-prover/tamarin-prover/commit/601373756286a55a2b206b903d4f9829e4e254fd.patch";
+        hash = "sha256-sv7KZa9+s2ZlLcV3xl1E1ihJ/Ybj4crG9m7gfrpvW+Q=";
+      })
+    ];
+
     isLibrary = false;
     isExecutable = true;
 

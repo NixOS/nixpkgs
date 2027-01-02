@@ -9,18 +9,18 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "userborn";
-  version = "1.0.1";
+  version = "1.1.0";
 
   src = fetchFromGitHub {
     owner = "nikstur";
     repo = "userborn";
     tag = finalAttrs.version;
-    hash = "sha256-YUJY5Ss29joSkBztf6r7DwSci/hTBYgmN1qkJRfhHAo=";
+    hash = "sha256-dVjwgR2AKUreZTHzCc5plbS2OwhGEjL6kcRxg77ovu0=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/rust/userborn";
 
-  cargoHash = "sha256-U9RZQ9MabWJEWzMrsmEoIoEUUkFVT7igUBPalXnFeRU=";
+  cargoHash = "sha256-IhOravVoNSmUjRRBMZODzx48eZVg7ReAqQjEqxaNCn0=";
 
   nativeBuildInputs = [ rustPlatform.bindgenHook ];
 

@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
   preConfigure = ''
     mkdir res/fonts
     ln -s ${openlilylib-fonts.bravura}/share/lilypond/*/fonts/otf/Bravura.otf res/fonts/Bravura.otf
-    ln -s ${soundfont-fluid}/share/soundfonts/FluidR3_GM2-2.sf2 res/sounds/FluidR3_GM.sf2
+    ln -s ${soundfont-fluid}/share/soundfonts/FluidR3_GM.sf2 res/sounds/FluidR3_GM.sf2
   '';
 
   cmakeFlags = [

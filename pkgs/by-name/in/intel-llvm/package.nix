@@ -6,6 +6,8 @@
   overrideCC,
   lib,
   fetchFromGitHub,
+  fetchpatch,
+  applyPatches,
   writeShellApplication,
   nix,
   nix-update,
@@ -49,26 +51,36 @@ let
 
     llvmMajorVersion = "23";
 
-    version = "7.2.0";
+    version = "7.2.1";
 
     src = fetchFromGitHub {
       owner = "intel";
       repo = "llvm";
       tag = "v${self.version}";
-      hash = "sha256-3xhZL+iu68B/kUQ0I0EdVCaqcLlqYK3P0CrJz8X8d8A=";
+      hash = "sha256-CYjBGZm5HjMU4sAuZIo9EdkgJtcvJ2yH/5WpFYOylB8=";
     };
 
     # The commit date of the release tag above, kept in sync by `updateScript`.
     # If you override src, you'll probably also want to override this,
     # as some packages check for this date to decide what features the compiler supports.
-    commitDate = "20261014";
+    commitDate = "20261215";
 
-    vc-intrinsics-src = fetchFromGitHub {
-      owner = "intel";
-      repo = "vc-intrinsics";
-      # See LLVMGenXIntrinsics_GIT_TAG in llvm/lib/SYCLLowerIR/CMakeLists.txt
-      rev = "4fc83e12979096db72c129bd432238d5ca397e4d";
-      hash = "sha256-2vPGb2phD351DNADFA/oRdnylxc0DBEq2YLk6cszu10=";
+    vc-intrinsics-src = applyPatches {
+      src = fetchFromGitHub {
+        owner = "intel";
+        repo = "vc-intrinsics";
+        # See LLVMGenXIntrinsics_GIT_TAG in llvm/lib/SYCLLowerIR/CMakeLists.txt
+        rev = "4fc83e12979096db72c129bd432238d5ca397e4d";
+        hash = "sha256-2vPGb2phD351DNADFA/oRdnylxc0DBEq2YLk6cszu10=";
+      };
+      patches = [
+        # Breaks a CMake dependency cycle with LLVM_LINK_LLVM_DYLIB.
+        # Remove once intel-llvm pins vc-intrinsics 0c3296b or later.
+        (fetchpatch {
+          url = "https://github.com/intel/vc-intrinsics/commit/0c3296b5fe7ab5a8392197478d0bbd35649dc924.patch";
+          hash = "sha256-DUrpV+rnyn2RoonGcVryzvhqVm7Mp35CpcjTwQpgaGo=";
+        })
+      ];
     };
 
     # ===============================

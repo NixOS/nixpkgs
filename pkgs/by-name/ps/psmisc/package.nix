@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitLab {
     owner = "psmisc";
     repo = "psmisc";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-49YpdIh0DxLHfxos4sw1HUkV0XQBqmm4M9b0T4eN2xI=";
   };
 
@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
     gettext
   ];
   buildInputs = [ ncurses ];
+
+  strictDeps = true;
 
   preConfigure =
     lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
@@ -36,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
       echo $version > .tarball-version
       ./autogen.sh
     '';
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://gitlab.com/psmisc/psmisc";

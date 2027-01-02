@@ -8,6 +8,7 @@
   librdf_raptor2,
   doCheck ? config.doCheckByDefault or false,
   ladspaPlugins,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,11 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "swh";
     repo = "LRDF";
-    rev = "v${finalAttrs.version}";
-    sha256 = "00wzkfb8y0aqd519ypz067cq099dpc89w69zw8ln39vl6f9x2pd4";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-pF3RkzN0p2Ep4j8ZnhC7LSWA2THgX59CaVgBj5abnwM=";
   };
 
-  postPatch = lib.optionalString doCheck ''
+  postPatch = ''
+    substituteInPlace configure.ac \
+      --replace-fail 'AM_INIT_AUTOMAKE(liblrdf, 0.5.0)' 'AM_INIT_AUTOMAKE(liblrdf, ${finalAttrs.version})'
+  ''
+  + lib.optionalString finalAttrs.finalPackage.doCheck ''
     sed -i -e 's:usr/local:${ladspaPlugins}:' examples/{instances,remove}_test.c
   '';
 
@@ -32,9 +37,15 @@ stdenv.mkDerivation (finalAttrs: {
 
   propagatedBuildInputs = [ librdf_raptor2 ];
 
+  strictDeps = true;
+
   inherit doCheck;
 
   enableParallelBuilding = true;
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Lightweight RDF library with special support for LADSPA plugins";
@@ -42,5 +53,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl2;
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "lrdf" ];
   };
 })

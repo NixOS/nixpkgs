@@ -8,17 +8,17 @@
 (php.withExtensions ({ enabled, all }: enabled ++ [ all.pcov ])).buildComposerProject2
   (finalAttrs: {
     pname = "paratest";
-    version = "7.27.2";
+    version = "7.31.0";
 
     src = fetchFromGitHub {
       owner = "paratestphp";
       repo = "paratest";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-I5V6Fhqf6zJsFCh7yrfYR/LXttEdoCl1AsDOlcJgGmU=";
+      hash = "sha256-GU3G8PXogTZzqC3HiDB+qHp28ezJt8RMCTxGMJWgXQo=";
     };
 
     composerLock = ./composer.lock;
-    vendorHash = "sha256-XBVrcebnGtc1wJtLTvBHitj/JR6LqP7a9kzGluZeEGk=";
+    vendorHash = "sha256-+Cw4hXsAHRt6c6LVBLUtqzOhcwEHKLuajOGEPOqglFY=";
 
     passthru.updateScript = ./update.sh;
 

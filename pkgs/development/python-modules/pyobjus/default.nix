@@ -18,7 +18,6 @@ buildPythonPackage (finalAttrs: {
   pname = "pyobjus";
   version = "1.2.4";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "kivy";
@@ -64,9 +63,7 @@ buildPythonPackage (finalAttrs: {
     description = "Access Objective-C classes from Python";
     homepage = "https://github.com/kivy/pyobjus";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [
-      drupol
-    ];
+    maintainers = [ ];
     platforms = lib.platforms.darwin;
   };
 })

@@ -9,13 +9,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "botocore-stubs";
-  version = "1.43.122";
+  version = "1.43.126";
   pyproject = true;
 
   src = fetchPypi {
     pname = "botocore_stubs";
     inherit (finalAttrs) version;
-    hash = "sha256-PamUtLceVfk5yMVz+O7f4vggow6cCRj9gpzmeMkM2kA=";
+    hash = "sha256-FbFLqQZvbuxQpYYUB/7eFRtDlemGA2yNVk9LkIg1+CA=";
   };
 
   build-system = [ setuptools ];

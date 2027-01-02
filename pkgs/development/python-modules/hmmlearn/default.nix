@@ -10,7 +10,6 @@
   setuptools-scm,
   cython,
   pytestCheckHook,
-  stdenv, # for meta.broken
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -50,6 +49,8 @@ buildPythonPackage (finalAttrs: {
   pytestFlags = [
     "--pyargs"
     "hmmlearn"
+    # DeprecationWarning: Setting the shape on a NumPy array has been deprecated
+    "-Wignore::DeprecationWarning"
   ];
 
   meta = {
@@ -57,7 +58,5 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/hmmlearn/hmmlearn";
     license = lib.licenses.bsd3;
     maintainers = [ ];
-    # last successful hydra build on darwin was in 2025
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })

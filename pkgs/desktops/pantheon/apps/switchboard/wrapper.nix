@@ -44,6 +44,9 @@ stdenv.mkDerivation {
   dontConfigure = true;
   dontBuild = true;
 
+  # $output/lib/systemd/user is already a symlink
+  dontMoveSystemdUserUnits = true;
+
   preferLocalBuild = true;
   allowSubstitutes = false;
   strictDeps = true;

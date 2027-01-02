@@ -63,10 +63,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
     "doc"
     "man"
   ];
-
-  # TODO: revert to [ "html" "man" ] once #573479 is on unstable
   sphinxBuilders = [
-    "html man"
+    "html"
+    "man"
   ];
 
   postInstall = ''
@@ -97,5 +96,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     changelog = "https://github.com/pimutils/khal/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ antonmosich ];
+    mainProgram = "khal";
   };
 })

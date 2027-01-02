@@ -10,32 +10,34 @@
   buildPackages,
   nix-update-script,
   versionCheckHook,
-  mkdocs,
-  python3,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "jujutsu";
-  version = "0.46.0";
+  version = "0.48.0";
   outputs = [
     "out"
     "doc"
   ];
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "jj-vcs";
     repo = "jj";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5A443Cjlbu3+46F1Ynfu8FSOOy1yjZSgFnCbg6dMzzk=";
+    hash = "sha256-87Q+cDsedihfSwLeRjPeAdVTvgU74BmBrgiZ73NjAKs=";
   };
 
-  cargoHash = "sha256-ugqvdijwIUrvq0gEQSzAxqSnF6Ui3qBmMvk1L2TXWEE=";
+  cargoHash = "sha256-jjxp+fV/UfpZ/m8cJQPA4dH+sB8BQDjJJbjmUIq5w6U=";
 
   nativeBuildInputs = [
     installShellFiles
-    mkdocs
+    buildPackages.mkdocs
   ]
-  ++ (with python3.pkgs; [
+  # Via buildPackages: nested python3.pkgs.* access is not spliced, so these
+  # would otherwise be built for the host platform, breaking pkgsStatic.
+  ++ (with buildPackages.python3.pkgs; [
     mdx-breakless-lists
     mdx-truly-sane-lists
     mike
@@ -70,13 +72,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "!test(test_build_truncated_evolution_graph)"
   ];
 
-  env = {
-    # Disable vendored libraries.
-    ZSTD_SYS_USE_PKG_CONFIG = "1";
-    LIBGIT2_NO_VENDOR = "1";
-    LIBSSH2_SYS_USE_PKG_CONFIG = "1";
-  };
-
   preBuild = ''
     mkdocs build -d $name
   '';
@@ -102,7 +97,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
-  versionCheckProgram = "${placeholder "out"}/bin/jj";
 
   passthru = {
     updateScript = nix-update-script { };

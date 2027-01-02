@@ -1,5 +1,7 @@
 # Neovim {#neovim}
 
+*This section documents on packaging Neovim plugins and the lower-level neovim derivation. For info on how to set up and configure Neovim for regular use, see the [Neovim section of the NixOS manual](https://nixos.org/manual/nixos/unstable/#sec-neovim)*
+
 Install `neovim-unwrapped` to get a bare-bones Neovim to configure imperatively.
 This is the closest to what you encounter on other distributions.
 
@@ -351,25 +353,6 @@ To add grammars as a plugin dependency, add an [override](https://github.com/Nix
   };
 }
 ```
-
-If a plugin actually does depend on the `nvim-treesitter` legacy module API, you can add
-`nvim-treesitter-legacy` as a dependency:
-
-```nix
-{
-  foo-legacy-nvim = super.foo-legacy-nvim.overrideAttrs {
-    dependencies = with self; [
-      nvim-treesitter-legacy
-      nvim-treesitter-parsers.nix
-    ];
-  };
-}
-```
-
-::: {.caution}
-`nvim-treesitter-legacy` exists for the purpose of easing transition and will be removed in 26.11.
-If a Neovim configuration contains both `nvim-treesitter` and `nvim-treesitter-legacy`, it will fail to evaluate.
-:::
 
 ## Testing Neovim plugins {#testing-neovim-plugins}
 

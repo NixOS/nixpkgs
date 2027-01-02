@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mdbook-d2";
-  version = "0.3.9";
+  version = "0.3.11";
 
   src = fetchFromGitHub {
     owner = "danieleades";
     repo = "mdbook-d2";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-TGNH89LeFsBTeL92ZFesHLxFzdAweSg3j0SXwvUzqig=";
+    hash = "sha256-8XmPQ/+HjlvYFYvZ0XeNp7UW9SCDolo2ij0mMrc0C+4=";
   };
 
-  cargoHash = "sha256-A+viDBoK/L5yKnEfO0Vrh223AI1KJbuQIdRatpmz1dw=";
+  cargoHash = "sha256-S+fU5otT0UYQaGO3V2Pw3G0DLmUcj/xz/zSfk2VvL60=";
   doCheck = false;
 
   meta = {

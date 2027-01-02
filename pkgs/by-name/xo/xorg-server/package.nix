@@ -11,6 +11,7 @@
   # deps
   dbus,
   dri-pkgconfig-stub,
+  fetchpatch,
   font-util,
   libdrm,
   libepoxy,
@@ -32,7 +33,6 @@
   libxdmcp,
   libxext,
   libxfixes,
-  libxfont_1,
   libxfont_2,
   libxkbfile,
   libxshmfence,
@@ -60,7 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
   # `xvfb` inherits `version` and `src` from here, leading to many rebuilds. If
   # necessary, these can be moved out of lockstep in order to merge updates
   # quickly.
-  version = "21.1.24";
+  version = "21.1.25";
 
   outputs = [
     "out"
@@ -69,10 +69,27 @@ stdenv.mkDerivation (finalAttrs: {
 
   src = fetchurl {
     url = "mirror://xorg/individual/xserver/xorg-server-${finalAttrs.version}.tar.xz";
-    hash = "sha256-Gk6zbKZcw7G5NlZtZ3qXhuE8Ec1YBulRrFXz9c45hK8=";
+    hash = "sha256-atTjx7WaMJsyyS5cFc4SZxEPnhPxrHjaYjYaYo2hoOs=";
   };
 
-  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+  patches = [
+    # Revert "damage: Unlink a damage from the list it was actually inserted on"
+    # Upstream broke AMD drivers see issue below.
+    # https://gitlab.freedesktop.org/xorg/xserver/-/issues/1930
+    (fetchpatch {
+      name = "revert-damage-unlink-abi-break.patch";
+      url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/a10192e7c3237a707e9bb712a566e2f14415dddd.patch";
+      hash = "sha256-vtloUZrdtQ9L56KhNy7m3praW9KmeMmwVGM+rX5EmUw=";
+    })
+    # Avoid resetting the server when its first client fails authorization.
+    # https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/2381
+    (fetchpatch {
+      name = "avoid-reset-after-rejecting-first-client.patch";
+      url = "https://gitlab.freedesktop.org/xorg/xserver/-/commit/635a1ab6ebab6afe45c38dd89de87f36c7cc7f6b.patch";
+      hash = "sha256-sQDwd0ZVOCl51bacfnoEMxCClkc7iQtE//Rp6jk2/7E=";
+    })
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     ./darwin/bundle_main.patch
     ./darwin/find-cpp.patch
     ./darwin/stub.patch
@@ -129,7 +146,6 @@ stdenv.mkDerivation (finalAttrs: {
     libGLU
     libunwind
     libxext
-    libxfont_1
     libxfont_2
     libxshmfence
     pixman

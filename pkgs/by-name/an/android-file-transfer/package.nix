@@ -20,16 +20,22 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-Ogq8aTOZvZTfceJuQ1vSjl5Lm5Ww/8jTUZwcXkDDaxI=";
   };
 
+  patches = [ ./darwin-dont-vendor-dependencies.patch ];
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
-    readline
     pkg-config
     qt6.wrapQtAppsHook
   ];
+
   buildInputs = [
     fuse3
     qt6.qtbase
     qt6.qttools
+    readline
   ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -41,7 +47,10 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Reliable MTP client with minimalistic UI";
     homepage = "https://whoozle.github.io/android-file-transfer-linux/";
     license = lib.licenses.lgpl21Plus;
-    maintainers = [ lib.maintainers.xaverdh ];
+    maintainers = with lib.maintainers; [
+      azuwis
+      xaverdh
+    ];
     platforms = lib.platforms.unix;
   };
 })

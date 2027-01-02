@@ -6,7 +6,7 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "kotofetch";
-  version = "0.2.23";
+  version = "0.2.24";
 
   __structuredAttrs = true;
 
@@ -14,10 +14,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "hxpe-dev";
     repo = "kotofetch";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-mW0oMrmDUn8qsCCu870z6zS3szGVyCU4wnSytH6DkUE=";
+    hash = "sha256-hPiNb4T0D1wJymgIvqqbFCmTnvy5V062e96bLTO0/qg=";
   };
 
-  cargoHash = "sha256-g5SLS6PpcRNm1zcHkX8pvqk7s2yQ+zUAjp4CSCq/U/o=";
+  cargoHash = "sha256-D+xZD0xZnwFOCcTkw4T+ZKsYGwaQHzUkhNncrvPyytM=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;

@@ -5,6 +5,7 @@
   pkg-config,
   installShellFiles,
   openssl,
+  oniguruma,
   cachix,
   versionCheckHook,
   nix-update-script,
@@ -28,6 +29,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
+    oniguruma
     openssl
   ];
 
@@ -107,6 +109,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installShellCompletion --cmd om \
       --bash <($out/bin/om completion bash) \
       --fish <($out/bin/om completion fish) \
+      --nushell <($out/bin/om completion nushell) \
       --zsh <($out/bin/om completion zsh)
   '';
 

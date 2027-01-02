@@ -8,7 +8,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "sharefinder";
-  version = "1.4.0";
+  version = "1.5.2";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
     owner = "vflame6";
     repo = "sharefinder";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-82hQPz05Xzvq5ggUht3GFaJ+3yEjES94mfZjQd5a+rA=";
+    hash = "sha256-ReXreetcS8p58S+wOau+YNu1sCCDplTdBQdHGp7qhXM=";
   };
 
-  vendorHash = "sha256-ABPq6WKYIjyCX5K8iU++6dszUW7s9Ld1Queb2hGdGzs=";
+  vendorHash = "sha256-iyNZzAJGH8Nc3oUuIzQuZVOFbanAz05C9IRs8zobJl4=";
 
   ldflags = [
     "-s"

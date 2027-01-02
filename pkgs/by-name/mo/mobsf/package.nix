@@ -25,9 +25,8 @@ let
     shelljob
     asn1crypto
     distro
-    pdfkit
     google-play-scraper
-    frida-python
+    frida
     tldextract
     openstep-parser
     svgutils
@@ -56,7 +55,6 @@ buildPythonApplication (finalAttrs: {
   pname = "mobsf";
   version = "4.5.3";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "MobSF";
@@ -99,9 +97,8 @@ buildPythonApplication (finalAttrs: {
     shelljob
     asn1crypto
     distro
-    pdfkit
     google-play-scraper
-    frida-python
+    frida
     tldextract
     openstep-parser
     svgutils

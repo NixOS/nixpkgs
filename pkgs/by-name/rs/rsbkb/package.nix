@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   rustPlatform,
   enableAppletSymlinks ? true,
@@ -20,6 +21,11 @@ rustPlatform.buildRustPackage {
   };
 
   cargoHash = "sha256-loHsF4fCefT6I0WAbUuP2wmFAdXHNuZokoBQG65ZyoA=";
+
+  # assert_cmd can't find the binary with Cargo's new build-dir layout
+  preCheck = ''
+    export CARGO_BIN_EXE_rsbkb="$PWD/target/${stdenv.hostPlatform.rust.cargoShortTarget}/$cargoBuildType/rsbkb"
+  '';
 
   # Setup symlinks for all the utilities,
   # busybox style

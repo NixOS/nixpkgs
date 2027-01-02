@@ -20,6 +20,14 @@ stdenv.mkDerivation (finalAttrs: {
     ./wxgtk-3.2.patch
   ];
 
+  postPatch = ''
+    substituteInPlace Makefile src/Makefile \
+      --replace-fail '`wx-config' '`${lib.getExe' (lib.getDev wxwidgets_3_2) "wx-config"}'
+  '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     hexdump
   ];

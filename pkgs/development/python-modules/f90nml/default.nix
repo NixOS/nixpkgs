@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "f90nml";
-  version = "1.5";
+  version = "1.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "marshallward";
     repo = "f90nml";
     rev = "v" + version;
-    hash = "sha256-AtFyHCbt74246uFBhDjw144CfxVq8r7fsgDC36plz+I=";
+    hash = "sha256-hpem3s1ZtREdKirs0w3wENReqs26ZH0sA4owPUjEsxo=";
   };
 
   build-system = [ setuptools-scm ];

@@ -8,22 +8,16 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libre-graph-api-cpp-qt-client";
-  version = "1.0.4";
+  version = "1.0.8";
 
   src = fetchFromGitHub {
-    owner = "owncloud";
+    owner = "opencloud-eu";
     repo = "libre-graph-api-cpp-qt-client";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wbdamPi2XSLWeprrYZtBUDH1A2gdp6/5geFZv+ZqSWk=";
+    hash = "sha256-Lskgu+fkHwv7U3Pd3BIefpDWml32gXtBzMhKy4v6+zg=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/client";
-
-  # cmake 4 compatibility
-  postPatch = ''
-    substituteInPlace CMakeLists.txt \
-      --replace-fail "cmake_minimum_required(VERSION 3.4)" "cmake_minimum_required(VERSION 3.10)"
-  '';
 
   nativeBuildInputs = [ cmake ];
   buildInputs = [ qt6.qtbase ];

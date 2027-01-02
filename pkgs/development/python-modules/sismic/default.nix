@@ -2,7 +2,7 @@
   lib,
   fetchFromGitHub,
   buildPythonPackage,
-  setuptools,
+  uv-build,
   behave,
   ruamel-yaml,
   schema,
@@ -11,23 +11,21 @@
 }:
 
 let
-  version = "1.6.11";
+  version = "1.7.0";
 in
 buildPythonPackage rec {
   pname = "sismic";
   inherit version;
   pyproject = true;
 
-  build-system = [ setuptools ];
+  build-system = [ uv-build ];
 
   src = fetchFromGitHub {
     owner = "AlexandreDecan";
     repo = "sismic";
     tag = version;
-    hash = "sha256-MD8SN3xPY1YtonogVasZZoHLADm1GU5AARSFY7ZwVPU=";
+    hash = "sha256-eMwlYJgby+tVYbxiutHNmBc4mA5ddiAvn/X0JtQV7YI=";
   };
-
-  pythonRelaxDeps = [ "behave" ];
 
   dependencies = [
     behave

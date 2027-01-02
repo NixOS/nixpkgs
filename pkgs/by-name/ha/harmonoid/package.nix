@@ -8,7 +8,7 @@
   cairo,
   gdk-pixbuf,
   gtk3,
-  libz,
+  zlib,
   pango,
   harfbuzz,
   atkmm,
@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
     cairo
     gdk-pixbuf
     gtk3
-    libz
+    zlib
     pango
     harfbuzz
     atkmm

@@ -28,11 +28,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "lbdb";
-  version = "0.57";
+  version = "0.58";
 
   src = fetchurl {
     url = "https://www.spinnaker.de/lbdb/download/lbdb-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-IS/i5A317T5Ulrxegh5LBoOmyVI7iIXn6HtjS8+SOog=";
+    sha256 = "sha256-zc25eQxql6aI1UwHCFf4lmye0MkE9FgDx4pgyF2LIVA=";
   };
 
   buildInputs = [

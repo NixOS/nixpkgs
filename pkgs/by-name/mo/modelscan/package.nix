@@ -26,6 +26,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     poetry-dynamic-versioning
   ];
 
+  nativeBuildInputs = with python3.pkgs; [ pyprojectVersionPatchHook ];
+
   dependencies = with python3.pkgs; [
     click
     numpy

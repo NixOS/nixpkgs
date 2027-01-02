@@ -24,13 +24,13 @@ assert lib.elem lineEditingLibrary [
 ];
 stdenv.mkDerivation (finalAttrs: {
   pname = "trealla";
-  version = "3.13.13";
+  version = "4.2.10";
 
   src = fetchFromGitHub {
     owner = "trealla-prolog";
-    repo = "trealla";
+    repo = "trealla-prolog";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-/Jxz4vDidfctu5c+GWFZUcWDiKfG5iYsOaZ1djOpp4c=";
+    hash = "sha256-pzT2BA7Rgt3blCWA2SdYIr7frE5qHY+jFSD/hQLO+CU=";
   };
 
   postPatch = ''
@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
       (where it doesn't seem to mean anything) and also a reference to the
       Trealla region of Western Australia.
     '';
-    changelog = "https://github.com/trealla-prolog/trealla/releases/tag/v${finalAttrs.version}";
+    changelog = "https://github.com/trealla-prolog/trealla-prolog/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       siraben

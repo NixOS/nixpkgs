@@ -18,9 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-myXqGGFfL+CuaOwwNuSZC4+fgqcQNRzhWN0jrY3k5r8=";
   };
 
+  strictDeps = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
+  ];
+
+  buildInputs = [
     utf8cpp
   ];
 

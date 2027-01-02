@@ -50,6 +50,11 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/snes9xgit/snes9x/commit/96b366100172723f6314c40e237b370f4f7b59f4.patch";
       hash = "sha256-oYj0vqAeChlXNnuQOAmrg7x9SU0qH18r7+1wLe981oc=";
     })
+    (fetchpatch {
+      name = "CVE-2026-134856.patch";
+      url = "https://github.com/snes9xgit/snes9x/commit/9a7ccd07e162f724ad36fff54b3dc44b23f3fc8b.patch";
+      hash = "sha256-jVcJRGE4bWLmUAf/7LP0UdypgJ6kcSxfjc4PTeYJ0nw=";
+    })
   ];
 
   nativeBuildInputs = [
@@ -155,7 +160,6 @@ stdenv.mkDerivation (finalAttrs: {
       maintainers = with lib.maintainers; [
         qknight
         thiagokokada
-        sugar700
       ];
       platforms = lib.platforms.unix;
       broken = (withGtk && stdenv.hostPlatform.isDarwin);

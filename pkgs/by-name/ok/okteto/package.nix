@@ -10,16 +10,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "okteto";
-  version = "3.24.1";
+  version = "3.26.0";
 
   src = fetchFromGitHub {
     owner = "okteto";
     repo = "okteto";
     tag = finalAttrs.version;
-    hash = "sha256-X8l6t5gJ5iKMXJv3Ve6fz2oRxZ+gHMH1rTyfAGqvjH4=";
+    hash = "sha256-UghXNUZO6UPKM/fiLwFVZYWGTuiHDw5dx6dGoedma9k=";
   };
 
-  vendorHash = "sha256-2OlA6KGLsWGpaSkCUjrdyo67sGGAoIF3aLcSjkZvXdU=";
+  vendorHash = "sha256-wyio/31qaJew0AYgGMaeI2kPc68oDruRl0TX1HqrSFU=";
+
+  __darwinAllowLocalNetworking = true;
 
   postPatch = ''
     # Disable some tests that need file system & network access.
@@ -62,6 +64,11 @@ buildGoModule (finalAttrs: {
         "Test_translateJobWithVolumes"
         "Test_translateService"
         "TestProtobufTranslator_Translate_Success"
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        # Go on darwin reports x509 errors as `OSStatus -26276` instead of the
+        # Linux `certificate signed by unknown authority` string asserted here
+        "TestInternalAPIHTTPClientDoesNotTrustTheCertificateWithoutIt"
       ];
     in
     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];

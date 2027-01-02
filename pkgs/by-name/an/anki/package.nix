@@ -9,8 +9,13 @@
   lame,
   mpv-unwrapped,
   ninja,
+  pkg-config,
+  sqlite,
+  zstd,
   callPackage,
   nixosTests,
+  nix-update-script,
+  _experimental-update-script-combinators,
   nodejs,
   jq,
   protobuf_31,
@@ -23,7 +28,7 @@
   yarn,
   yarn-berry_4,
   runCommand,
-  substitute,
+  replaceVars,
 
   wrapGAppsHook3,
 
@@ -38,12 +43,12 @@ let
   python = python3;
 
   pname = "anki";
-  version = "26.09.3";
-  rev = "29bb700b951e3f0c0cb69b77c0180fc1fe33e6ba";
+  version = "26.11";
+  rev = "3bd448040c3dd432134fa2e0284dd9a703b0b726";
 
-  srcHash = "sha256-N55F8dDDRrCmA8GYP2QtfNs6QQrKhY7D2+yJO+4pqss=";
-  cargoHash = "sha256-2atsCtbtS+0T1h+KqUXI3aGHJFQbQsIaCXSi5KFUz5E=";
-  yarnHash = "sha256-jjTN/jd9UgNefkFtIZ9RT9oGyxNlAO3WlMNHzjnlOCM=";
+  srcHash = "sha256-/nrmg2OnK1s8mfgACNya6gLstO3uzvS0N54bX2abcJQ=";
+  cargoHash = "sha256-EHBHyXHg9dFbXGvjHr3MWTRFtrG4m+S0f2tW8Itd7kg=";
+  yarnHash = "sha256-M+Jb1S1UcmJKJ6Df296ghTconMbetLIQ9yfgKs5HAqE=";
   pythonDeps =
     with python.pkgs;
     [
@@ -52,6 +57,7 @@ let
       distro
       markdown
       orjson
+      meteorjson
       protobuf
       requests
       typing-extensions
@@ -93,6 +99,7 @@ let
       referencing
       rpds-py
       soupsieve
+      tomlkit
       urllib3
       werkzeug
     ]
@@ -158,13 +165,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
 
     # Remove after upstream updates to Yarn 4.15
     # https://github.com/ankitects/anki/blob/main/package.json#L103
-    (substitute {
-      src = ./patches/yarn-fix.patch;
-      substitutions = [
-        "--replace-fail"
-        "YARN_LOCKFILE_VERSION_PLACEHOLDER"
-        yarn-berry.lockfileVersion
-      ];
+    (replaceVars ./patches/yarn-fix.patch {
+      YARN_LOCKFILE_VERSION_PLACEHOLDER = yarn-berry.lockfileVersion;
     })
   ];
 
@@ -182,6 +184,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     installShellFiles
     jq
     ninja
+    pkg-config
     nodejs
     python.pkgs.mypy-protobuf
     qt6.wrapQtAppsHook
@@ -196,6 +199,8 @@ python.pkgs.buildPythonApplication (finalAttrs: {
   ++ lib.optional stdenv.hostPlatform.isLinux wrapGAppsHook3;
 
   buildInputs = [
+    sqlite
+    zstd
     qt6.qtbase
     qt6.qtmultimedia
     qt6.qtsvg
@@ -310,7 +315,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
       export PYTHONPATH=$PYTHONPATH:$PWD/out/pyenv/${python.sitePackages}
       ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib \
         pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString}
-      ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib:$PWD/pylib:$PWD/out/qt \
+      ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib:$PWD/qt:$PWD/out/qt \
         pytest -p no:cacheprovider qt/tests -k ${disabledTestsString} --ignore qt/tests/test_installer.py
       runHook postCheck
     '';
@@ -353,6 +358,10 @@ python.pkgs.buildPythonApplication (finalAttrs: {
     inherit python;
     withAddons = ankiAddons: callPackage ./with-addons.nix { inherit ankiAddons; };
     tests.anki-sync-server = nixosTests.anki-sync-server;
+    updateScript = _experimental-update-script-combinators.sequence [
+      (nix-update-script { })
+      python.pkgs.anki-mac-helper.updateScript
+    ];
   };
 
   meta = {

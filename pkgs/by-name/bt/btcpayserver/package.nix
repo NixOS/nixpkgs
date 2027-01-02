@@ -8,13 +8,13 @@
 
 buildDotnetModule rec {
   pname = "btcpayserver";
-  version = "2.4.6";
+  version = "2.5.1";
 
   src = fetchFromGitHub {
     owner = "btcpayserver";
     repo = "btcpayserver";
     tag = "v${version}";
-    hash = "sha256-bH6VPue4P+XUGFaaBBChdc8lSHFjsGBIfNw4fznE72A=";
+    hash = "sha256-0eARDp5idfZewDJf1MlZPSptF/p/XSxhAF8GhvQc1yo=";
   };
 
   projectFile = "BTCPayServer/BTCPayServer.csproj";
@@ -41,5 +41,6 @@ buildDotnetModule rec {
     ];
     license = lib.licenses.mit;
     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+    mainProgram = "btcpayserver";
   };
 }

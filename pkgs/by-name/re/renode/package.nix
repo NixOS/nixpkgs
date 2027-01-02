@@ -75,13 +75,13 @@ let
 in
 buildDotnetModule (finalAttrs: {
   pname = "renode";
-  version = "1.17.0";
+  version = "1.17.1";
 
   src = fetchFromGitHub {
     owner = "renode";
     repo = "renode";
-    rev = "ab721d88e135a1bcb8ed2ecc5a38f51cbe61fdd2";
-    hash = "sha256-vVd1ZTz5+iuKjZh7gxgVvX496+FrTxVSV+3neWUy9/Y=";
+    rev = "e91f8232b77f0b73d8f0804da6d2b231be4af046";
+    hash = "sha256-QjzeRsg4U7edm/gZ5QNjDK0zPuKkKXuv24G9Q20FuWE=";
     fetchSubmodules = true;
   };
 
@@ -208,7 +208,12 @@ buildDotnetModule (finalAttrs: {
     mv * .renode-root $out/lib/renode
 
     makeWrapper "$out/lib/renode/renode-test" "$out/bin/renode-test" \
-      --prefix PATH : "$out/lib/renode:${lib.makeBinPath [ dotnet-runtime ]}" \
+      --prefix PATH : "$out/lib/renode:${
+        lib.makeBinPath [
+          dotnet-runtime
+          python313Packages.python
+        ]
+      }" \
       --prefix GIO_EXTRA_MODULES : "${lib.getLib dconf}/lib/gio/modules" \
       --suffix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ gtk3-x11 ]}" \
       --prefix PYTHONPATH : "${pythonLibs}" \

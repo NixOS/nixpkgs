@@ -2,6 +2,8 @@
   version,
   hash,
   patches ? [ ],
+  knownVulnerabilities ? [ ],
+  extraMeta ? { },
 }:
 
 {
@@ -103,11 +105,15 @@ stdenv.mkDerivation rec {
   postPatch = ''
     patchShebangs .
   ''
-  + lib.optionalString (lib.versionAtLeast version "1.11") ''
-    substituteInPlace deps/curl.mk \
-      --replace-fail 'jxf $(notdir $<)' \
-                     'jxf $(notdir $<) && sed -i "s|/usr/bin/env perl|${lib.getExe buildPackages.perl}|" curl-$(CURL_VER)/scripts/cd2nroff'
-  ''
+  +
+    # curl's cd2nroff script is invoked with a `#!/usr/bin/env perl` shebang after
+    # its source is extracted, so `patchShebangs` can't reach it; fix it up during
+    # the extraction step itself.
+    ''
+      substituteInPlace deps/curl.mk \
+        --replace-fail 'jxf $(notdir $<)' \
+                       'jxf $(notdir $<) && sed -i "s|/usr/bin/env perl|${lib.getExe buildPackages.perl}|" curl-$(CURL_VER)/scripts/cd2nroff'
+    ''
   + lib.optionalString (lib.versionOlder version "1.12") ''
     substituteInPlace deps/tools/common.mk \
       --replace-fail "CMAKE_COMMON := " "CMAKE_COMMON := ${lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10"} "
@@ -138,6 +144,11 @@ stdenv.mkDerivation rec {
   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
     "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
   ];
+
+  postInstall = ''
+    rm $out/share/julia/cert.pem
+    ln -s ${cacert}/etc/ssl/certs/ca-bundle.crt $out/share/julia/cert.pem
+  '';
 
   # remove forbidden reference to $TMPDIR
   preFixup = lib.optionalString stdenv.hostPlatform.isElf ''
@@ -189,6 +200,7 @@ stdenv.mkDerivation rec {
   };
 
   meta = {
+    inherit knownVulnerabilities;
     description = "High-level performance-oriented dynamical language for technical computing";
     mainProgram = "julia";
     homepage = "https://julialang.org/";
@@ -204,5 +216,6 @@ stdenv.mkDerivation rec {
       "aarch64-linux"
       "aarch64-darwin"
     ];
-  };
+  }
+  // extraMeta;
 }

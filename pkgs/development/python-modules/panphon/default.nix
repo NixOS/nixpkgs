@@ -3,8 +3,6 @@
   buildPythonPackage,
   fetchPypi,
 
-  unittestCheckHook,
-
   setuptools,
 
   unicodecsv,
@@ -17,13 +15,14 @@
   levenshtein,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "panphon";
   version = "0.22.2";
   pyproject = true;
 
   src = fetchPypi {
-    inherit pname version;
+    pname = "panphon";
+    inherit (finalAttrs) version;
     hash = "sha256-OD1HfVh/66HKWoKHjiT+d8FkXW++ngHJ6X1JjYopujU=";
   };
 
@@ -40,12 +39,8 @@ buildPythonPackage rec {
     levenshtein # need for align_wordlists.py script
   ];
 
-  nativeCheckInputs = [ unittestCheckHook ];
-
-  unittestFlagsArray = [
-    "-s"
-    "test"
-  ];
+  # Tests are not included in the PyPI source distribution.
+  doCheck = false;
 
   pythonImportsCheck = [
     "panphon"
@@ -59,4 +54,4 @@ buildPythonPackage rec {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ vizid ];
   };
-}
+})

@@ -7,12 +7,12 @@
 let
   pname = "lmstudio";
 
-  version_aarch64-linux = "0.4.26-4";
-  hash_aarch64-linux = "sha256-jeIizZ0zJJZJTij5hjzdyVCYAq0hPEHnQi8VufY0Ftg=";
-  version_aarch64-darwin = "0.4.26-4";
-  hash_aarch64-darwin = "sha256-BfdXAzZwIteXXmQx51bglycDcGO7iBjVizZpYGkliok=";
-  version_x86_64-linux = "0.4.26-4";
-  hash_x86_64-linux = "sha256-LGKjipOtA8pdqu8ogEiAvhZ1Zng/+vwXPOLhyxC3VS4=";
+  version_aarch64-linux = "0.4.32-3";
+  hash_aarch64-linux = "sha256-eHi/uFd7BV+51Lg0Q/CY+AZebHVATpNps7hY7B3dEC8=";
+  version_aarch64-darwin = "0.4.32-3";
+  hash_aarch64-darwin = "sha256-Ww7KV4U5USv+iBWbGcIcqAjUT4xv6HKVRWr+7/Gc76I=";
+  version_x86_64-linux = "0.4.32-3";
+  hash_x86_64-linux = "sha256-ljcWLzNsWe2NJCwe7ka80iaVucglQMTU7v056bF+BKU=";
 
   meta = {
     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";

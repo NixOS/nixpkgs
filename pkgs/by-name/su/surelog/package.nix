@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "surelog";
-  version = "1.87";
+  version = "2.3";
 
   src = fetchFromGitHub {
     owner = "chipsalliance";
     repo = "surelog";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GnaLth2lnH6pCYZYbwsVpREgoGU0SVeDVltqnqBrwkw=";
+    hash = "sha256-qHy5NxiILKYXDlqqIAXj4JgjheOOihEco8HbTgymXsw=";
     fetchSubmodules = false; # we use all dependencies from nix
   };
 
@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   meta = {
-    description = "SystemVerilog 2017 Pre-processor, Parser, Elaborator, UHDM Compiler";
+    description = "Mixed HDL (SV-2023 and VHDL-2019) Pre-processor, Parser, Elaborator, UHDM Compiler";
     homepage = "https://github.com/chipsalliance/Surelog";
     license = lib.licenses.asl20;
     mainProgram = "surelog";

@@ -4,6 +4,7 @@
   enableMultilib,
   targetConfig,
   hostIsTarget,
+  dejagnu,
 }:
 
 let
@@ -21,6 +22,42 @@ originalAttrs:
   // {
     passthru = (originalAttrs.passthru or { }) // {
       inherit forceLibgccToBuildCrtStuff;
+
+      tests.withCheck = finalAttrs.finalPackage.overrideAttrs {
+        doCheck = true;
+
+        nativeCheckInputs = [
+          dejagnu
+        ];
+
+        checkPhase = ''
+          runHook preCheck
+
+          glibcLib=${lib.getLib stdenv.cc.libc}/lib
+
+          mkdir -p boards
+          cat > boards/unix.exp <<EOF
+              load_generic_config "unix"
+              set_board_info cflags  "-B$glibcLib"
+              set_board_info ldflags "-Wl,-rpath,$glibcLib"
+          EOF
+
+          export DEJAGNU="$PWD/site.exp"
+          cat > site.exp <<EOF
+              lappend boards_dir "$PWD/boards"
+          EOF
+
+          make -j$NIX_BUILD_CORES check-gcc \
+              RUNTESTFLAGS="compile.exp execute.exp dg.exp old-deja.exp --target_board=unix -v"
+
+          # make is not returning a non-zero exit code when tests fail, so we have to check the output ourselves
+          if grep -E '^(FAIL|XPASS|UNRESOLVED|ERROR):' gcc/testsuite/*/*.sum; then
+              exit 1
+          fi
+
+          runHook postCheck
+        '';
+      };
     };
     preUnpack = ''
       oldOpts="$(shopt -po nounset)" || true
@@ -57,7 +94,10 @@ originalAttrs:
               if [[ -e "''${!curBintools}/nix-support/orig-libc" ]]; then
                   # Figure out what extra flags when linking to pass to the gcc
                   # compilers being generated to make sure that they use our libc.
-                  extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags") $(< "''${!curBintools}/nix-support/libc-ldflags-before" || true))
+                  extraLDFlags=($(< "''${!curBintools}/nix-support/libc-ldflags"))
+                  if [[ -e "''${!curBintools}/nix-support/libc-ldflags-before" ]]; then
+                      extraLDFlags+=($(< "''${!curBintools}/nix-support/libc-ldflags-before"))
+                  fi
                   if [ -e ''${!curBintools}/nix-support/ld-set-dynamic-linker ]; then
                       extraLDFlags=-dynamic-linker=$(< ''${!curBintools}/nix-support/dynamic-linker)
                   fi

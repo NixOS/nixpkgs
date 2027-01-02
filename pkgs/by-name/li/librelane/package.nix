@@ -23,15 +23,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "librelane";
-  version = "3.0.14";
+  version = "3.1.1";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "librelane";
     repo = "librelane";
     tag = finalAttrs.version;
-    hash = "sha256-/ZzATYRi9JH6YyFWnI4lLkQ2/e2B0xa7WEI65a/ArJI=";
+    hash = "sha256-2PEFyfqBLEfMWR4Q6tTUUnrqAMmUTbzgAI9WxZyIF84=";
   };
 
   build-system = [
@@ -43,19 +42,23 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   pythonRelaxDeps = [
-    "click"
-    # librelane pins ciel<3; only Family.by_name/get_ciel_home/fetch()
-    # (unchanged in ciel 3.0.0) are used, so the pin is safe to relax.
-    "ciel"
+    # librelane pins cloup<4; every name it imports from cloup still exists in
+    # cloup 4.0.0.
+    "cloup"
+    # rapidfuzz 4 keeps the fuzz and process calls librelane uses.
+    "rapidfuzz"
+    # librelane pins deprecated<2; deprecated.sphinx.deprecated is unchanged.
+    "deprecated"
   ];
 
   dependencies = with python3Packages; [
     click
     cloup
     deprecated
-    httpx
-    libparse-python
+    httpx2
+    lln-libparse
     lxml
+    minitcl
     numpy
     pandas
     pdk-ciel
@@ -65,7 +68,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
     rapidfuzz
     rich
     semver
-    tkinter
     yamlcore
   ];
 

@@ -17,16 +17,16 @@
 }:
 
 let
-  version = "0.318.1";
+  version = "0.322.0";
 
   src = fetchFromGitHub {
     owner = "evcc-io";
     repo = "evcc";
     tag = version;
-    hash = "sha256-UAmpv4gTY4Ohy+QC8A1iaQ2nenpQKs4ryyzlJeqIpEk=";
+    hash = "sha256-bfTfHSZ5moQ1X9qqyJsxNg7tRAFBin+VcmBSdt/EKVk=";
   };
 
-  vendorHash = "sha256-8738Fg/IBk+pD/4x/xWZbz3eSdAtFxGnFztyHI94VbI=";
+  vendorHash = "sha256-zIMl0UX14xKqDSEPeLa1cdeErk3Yvofc3ftVEOCQaoE=";
 
   commonMeta = {
     license = lib.licenses.mit;
@@ -40,7 +40,7 @@ buildGo127Module rec {
 
   npmDeps = fetchNpmDeps {
     inherit src;
-    hash = "sha256-fg4lk4O1PfZw0iK38FK0TSRTnVj6S/S2DATVtiJ6imE=";
+    hash = "sha256-Yc5vO0aP/SEZCuqD48n+SlsAbjIoo7aArFwOkWx56rE=";
   };
 
   nativeBuildInputs = [
@@ -92,6 +92,9 @@ buildGo127Module rec {
         # network access: mdns fails to start Avahi provider
         "TestControlBoxGridGuardHeartbeat"
         "TestEEBus"
+        "TestGridConnectionPoint"
+        "TestHems_ConnectedKeepsConnection"
+        "TestHems_NeverConnectedKeepsTrust"
         "TestShipPairing"
       ];
     in

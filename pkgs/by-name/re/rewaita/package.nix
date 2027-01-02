@@ -17,7 +17,7 @@
   nix-update-script,
 }:
 let
-  version = "1.1.1";
+  version = "1.1.9";
 in
 python3Packages.buildPythonApplication {
   pname = "rewaita";
@@ -28,13 +28,8 @@ python3Packages.buildPythonApplication {
     owner = "SwordPuffin";
     repo = "Rewaita";
     tag = "v${version}";
-    hash = "sha256-T9GQuhMkCEUFX2BpTTQ+zKhDpSxtVKuncITtm7nqzyY=";
+    hash = "sha256-ks4PK+4sLv1rsDHoEjwSbHcN+wRTm/zq6wIanzw3PJg=";
   };
-
-  postPatch = ''
-    substituteInPlace src/window.py \
-      --replace-fail 'shutil.copy(' 'shutil.copyfile('
-  '';
 
   nativeBuildInputs = [
     meson

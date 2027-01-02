@@ -28,6 +28,8 @@ buildGoModule {
     runHook postInstall
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Rclone as a C library";
     homepage = "https://github.com/rclone/rclone/tree/master/librclone";

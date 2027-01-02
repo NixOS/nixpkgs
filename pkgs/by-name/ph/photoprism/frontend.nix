@@ -10,7 +10,9 @@ buildNpmPackage {
   inherit src version;
   pname = "photoprism-frontend";
 
-  npmDepsHash = "sha256-iU81WODu0RCoCZg8Ds/R5j0Dxa9YFzBtKCvnow+bcyE=";
+  __structuredAttrs = true;
+
+  npmDepsHash = "sha256-jZOmd+57sLhh+vUdzI/tM1qbdpU2eMkzYqQEvYXRBxw=";
 
   npmWorkspace = "frontend";
 
@@ -36,6 +38,7 @@ buildNpmPackage {
     homepage = "https://photoprism.app";
     description = "Photoprism's frontend";
     license = lib.licenses.agpl3Only;
+    platforms = lib.platforms.linux;
     maintainers = with lib.maintainers; [
       ipetkov
     ];

@@ -34,6 +34,6 @@ buildGoModule {
     homepage = "https://github.com/getAlby/ldk-node-go";
     license = lib.licenses.asl20;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ bleetube ];
+    maintainers = [ ];
   };
 }

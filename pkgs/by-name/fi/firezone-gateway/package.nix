@@ -6,15 +6,15 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "firezone-gateway";
-  version = "1.6.3";
+  version = "1.6.5";
   src = fetchFromGitHub {
     owner = "firezone";
     repo = "firezone";
     tag = "gateway-${finalAttrs.version}";
-    hash = "sha256-mkDpoaws/ow8zNWxNPmHHG/J1ye8VPz4eXX+ok2YV/8=";
+    hash = "sha256-J63L+Rj9w6ao8ilhcU/5kYHmpILQFcVdNknZrBstepM=";
   };
 
-  cargoHash = "sha256-hn+PqP1LWUWdSJcSCSz5wCH/hdLJWQkC6Aa6UnRSh1U=";
+  cargoHash = "sha256-b7zHI9dMvg+ZcVeGRuV3aVXUb+bhQhZmdg96ggQUwV4=";
   sourceRoot = "${finalAttrs.src.name}/rust";
   buildAndTestSubdir = "gateway";
   env.RUSTFLAGS = "--cfg system_certs";

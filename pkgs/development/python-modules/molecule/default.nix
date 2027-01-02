@@ -3,13 +3,16 @@
   ansible-compat,
   ansible-core,
   buildPythonPackage,
-  click-help-colors,
+  click,
   enrich,
-  fetchPypi,
+  fetchFromGitHub,
+  jinja2,
   jsonschema,
   molecule,
+  molecule-plugins,
   packaging,
   pluggy,
+  pyyaml,
   rich,
   setuptools,
   setuptools-scm,
@@ -17,35 +20,36 @@
   wcmatch,
   withPlugins ? true,
   writableTmpDirAsHomeHook,
-  molecule-plugins,
-  yamllint,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "molecule";
-  version = "26.8.0";
+  version = "26.12.0";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-UGoKBBZoP05ASkLOjFapgM2Tt8gCJYIiwalzaw9Ow3w=";
+  src = fetchFromGitHub {
+    owner = "ansible";
+    repo = "molecule";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-bpX8CJbFDzPw+20ctW8xL7JZ2Q+Fxd3sQi9FOZXaSLc=";
   };
 
-  nativeBuildInputs = [
+  build-system = [
     setuptools
     setuptools-scm
   ];
 
-  propagatedBuildInputs = [
+  dependencies = [
     ansible-compat
     ansible-core
-    click-help-colors
+    click
     enrich
+    jinja2
     jsonschema
     packaging
     pluggy
+    pyyaml
     rich
-    yamllint
     wcmatch
   ]
   ++ lib.optional withPlugins molecule-plugins;
@@ -58,7 +62,7 @@ buildPythonPackage rec {
   passthru.tests.version =
     (testers.testVersion {
       package = molecule;
-      command = "PY_COLORS=0 ${pname} --version";
+      command = "PY_COLORS=0 ${finalAttrs.pname} --version";
     }).overrideAttrs
       (old: {
         # workaround the error: Permission denied: '/homeless-shelter'
@@ -67,10 +71,10 @@ buildPythonPackage rec {
 
   meta = {
     description = "Aids in the development and testing of Ansible roles";
-    homepage = "https://github.com/ansible-community/molecule";
-    changelog = "https://github.com/ansible/molecule/releases/tag/v${version}";
+    homepage = "https://github.com/ansible/molecule";
+    changelog = "https://github.com/ansible/molecule/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
     maintainers = [ ];
     mainProgram = "molecule";
   };
-}
+})

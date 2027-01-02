@@ -3,6 +3,7 @@
   stdenv,
   python3Packages,
   fetchFromGitHub,
+  fetchpatch,
 
   gettext,
   qt6,
@@ -17,16 +18,20 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "picard";
-  version = "3.0.3";
+  version = "3.0.6";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "metabrainz";
     repo = "picard";
     tag = "release-${finalAttrs.version}";
-    hash = "sha256-4WNkUQ/lz5iYGIW3i57vZm2/111lExtUeo4SIxSwHqs=";
+    hash = "sha256-vm4YUEF9CekhbHImKx9sYvVSQsEm0Iuq+MyV2uRdUJE=";
   };
+  patches = [
+    # A manual backport of:
+    # https://github.com/metabrainz/picard/pull/3634
+    ./pyobjc-13.patch
+  ];
 
   nativeBuildInputs = [
     gettext

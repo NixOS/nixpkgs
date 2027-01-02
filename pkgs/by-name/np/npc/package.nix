@@ -2,13 +2,15 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  pkg-config,
+  aws-lc,
   git,
   nix,
   nix-update-script,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "npc";
-  version = "1.0.1";
+  version = "1.0.3";
 
   __structuredAttrs = true;
 
@@ -16,10 +18,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "samestep";
     repo = "npc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zimu94nLhfOa7kKBqpkOlGYvKN6NOIq4dr3qHQXHMG8=";
+    hash = "sha256-VNIgY/amE1oaGX4I2uxDs/pOQHxoeTAQoly1WaH3kVc=";
   };
 
-  cargoHash = "sha256-HqQu/Gt5S9iBgHCFPLFlCOGzPM121Ai4HKhh/h49rZA=";
+  cargoHash = "sha256-ruMSnrpt3yZ7wk8cZ1kPrtIEtwKJjPsf899/x+SUic0=";
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [ aws-lc ];
 
   env = {
     GIT_BIN = lib.getExe git;

@@ -22,7 +22,9 @@ in
 self: super:
 {
 
-  changelog-d = self.callPackage ../misc/haskell/changelog-d { };
+  changelog-d = haskellLib.overrideCabal (oldAttrs: {
+    maintainers = (oldAttrs.maintainers or [ ]) ++ [ lib.maintainers.roberth ];
+  }) (self.callPackage ../misc/haskell/changelog-d { });
 
   dconf2nix = self.callPackage ../tools/haskell/dconf2nix/dconf2nix.nix { };
 

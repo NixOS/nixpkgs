@@ -27,11 +27,11 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "liquibase";
-  version = "5.0.4";
+  version = "5.0.5";
 
   src = fetchurl {
     url = "https://github.com/liquibase/liquibase/releases/download/v${finalAttrs.version}/liquibase-${finalAttrs.version}.tar.gz";
-    hash = "sha256-uwhjjXDd3Wr4zKbgMxSFdvghS1mWgxsfiGTrNSj0z84=";
+    hash = "sha256-IVy0DRPX2hwDJB79t/u5MdBO3b7rTALFOBdc/hlgemA=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

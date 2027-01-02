@@ -556,20 +556,24 @@ in
         ];
       };
 
-      systemd.network.networks = mkIf config.networking.useNetworkd (
-        toClientAttrs (
-          client:
-          nameValuePair "50-netbird-${client.interface}" {
-            matchConfig = {
-              Name = client.interface;
-            };
-            linkConfig = {
-              Unmanaged = true;
-              ActivationPolicy = "manual";
-            };
-          }
-        )
+      systemd.network.networks = toClientAttrs (
+        client:
+        nameValuePair "50-netbird-${client.interface}" {
+          matchConfig = {
+            Name = client.interface;
+          };
+          linkConfig = {
+            Unmanaged = true;
+            ActivationPolicy = "manual";
+          };
+        }
       );
+
+      # Prevent networkd from clearing NetBird's routes and routing policy rules, as `netbird service install` does.
+      systemd.network.config.networkConfig = mkIf (cfg.clients != { }) {
+        ManageForeignRoutes = mkDefault false;
+        ManageForeignRoutingPolicyRules = mkDefault false;
+      };
 
       environment.etc = toClientAttrs (
         client:
@@ -729,6 +733,8 @@ in
             "org.freedesktop.resolve1.set-dns-servers",
             "org.freedesktop.resolve1.set-domains",
             "org.freedesktop.resolve1.set-dnssec",
+            "org.freedesktop.resolve1.set-dns-over-tls",
+            "org.freedesktop.resolve1.flush-caches",
           ];
           var users = ${builtins.toJSON (toHardenedClientList (client: client.user.name))};
 

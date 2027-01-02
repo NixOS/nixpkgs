@@ -18,13 +18,17 @@ stdenv.mkDerivation (finalAttrs: {
     fetchSubmodules = true;
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = with kdePackages; [
     cmake
-    extra-cmake-modules
     wrapQtAppsHook
   ];
 
   buildInputs = with kdePackages; [
+    # find_package(ECM) only searches host inputs under strictDeps
+    extra-cmake-modules
     qtbase
     qttools
     polkit-qt-1

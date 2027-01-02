@@ -27,6 +27,7 @@ Each interpreter has the following attributes:
 - `withPackages`. Simpler interface to `buildEnv`. See [](#python.withpackages-function) for usage and documentation.
 - `sitePackages`. Alias for `lib/${libPrefix}/site-packages`.
 - `executable`. Name of the interpreter executable, e.g. `python3.10`.
+- `isFreeThreaded`. Whether the interpreter is a free-threaded build (`enableGIL = false`), e.g. `python314FreeThreading`.
 - `pkgs`. Set of Python packages for that specific interpreter. The package set can be modified by overriding the interpreter and passing `packageOverrides`.
 
 ### Building packages and applications {#building-packages-and-applications}
@@ -60,7 +61,7 @@ sets are
 
 and the aliases
 
-* `pkgs.python3Packages` pointing to `pkgs.python313Packages`
+* `pkgs.python3Packages` pointing to `pkgs.python314Packages`
 * `pkgs.pypy2Packages` pointing to `pkgs.pypy27Packages`
 * `pkgs.pypy3Packages` pointing to `pkgs.pypy310Packages`
 * `pkgs.pypyPackages` pointing to `pkgs.pypy2Packages`
@@ -651,6 +652,8 @@ are used in [`buildPythonPackage`](#buildpythonpackage-function).
 - `pytestCheckHook` to run tests with `pytest`. See [example usage](#using-pytestcheckhook).
 - `pythonCatchConflictsHook` to fail if the package depends on two different versions of the same dependency.
 - `pythonImportsCheckHook` to check whether importing the listed modules works.
+- `pythonRelaxBuildSystemHook` will relax Python build dependency restrictions for the package.
+  See [example usage](#using-pythonrelaxbuildsystemhook).
 - `pythonRelaxDepsHook` will relax Python dependencies restrictions for the package.
   See [example usage](#using-pythonrelaxdepshook).
 - `pythonRemoveBinBytecode` to remove bytecode from the `/bin` folder.
@@ -1541,6 +1544,54 @@ However, this is done in its own phase, and not dependent on whether [`doCheck =
 This can also be useful in verifying that the package doesn't assume commonly
 present packages (e.g. `setuptools`).
 
+#### Using pythonRelaxBuildSystemHook {#using-pythonrelaxbuildsystemhook}
+
+Upstream projects often specify version ranges for build system dependencies
+in their `pyproject.toml` under `[build-system].requires`. When the version
+of a build tool provided by Nixpkgs is outside the declared range, the build
+fails. `pythonRelaxBuildSystemHook` resolves this by modifying `pyproject.toml`
+before the build to strip or remove those version constraints.
+
+For example, given the following `pyproject.toml`:
+
+```toml
+[build-system]
+requires = ["setuptools>=81,<84", "wheel>=0.48"]
+build-backend = "setuptools.build_meta"
+```
+
+we can do:
+
+```nix
+{
+  pythonRelaxBuildSystem = [ "setuptools" ];
+}
+```
+
+which would result in:
+
+```toml
+[build-system]
+requires = ["setuptools", "wheel>=0.48"]
+build-backend = "setuptools.build_meta"
+```
+
+To relax all build requirements at once, pass `true`:
+
+```nix
+{ pythonRelaxBuildSystem = true; }
+```
+
+To remove a build requirement entirely, use `pythonRemoveBuildSystem`:
+
+```nix
+{ pythonRemoveBuildSystem = [ "wheel" ]; }
+```
+
+Both `buildPythonPackage` and `buildPythonApplication` will automatically add
+`pythonRelaxBuildSystemsHook` when either `pythonRelaxBuildSystem` or
+`pythonRemoveBuildSystem` is specified. This hook only affects `pyproject.toml`.
+
 #### Using pythonRelaxDepsHook {#using-pythonrelaxdepshook}
 
 It is common for upstream to specify a range of versions for its package
@@ -1605,11 +1656,6 @@ instead of a dev dependency).
 Keep in mind that while the examples above are done with `requirements.txt`,
 `pythonRelaxDepsHook` works by modifying the resulting wheel file, so it should
 work with any of the [existing hooks](#setup-hooks).
-
-The `pythonRelaxDepsHook` has no effect on build time dependencies, such as
-those specified in `build-system`. If a package requires incompatible build
-time dependencies, they should be removed in `postPatch` through
-`substituteInPlace` or similar.
 
 For ease of use, both `buildPythonPackage` and `buildPythonApplication` will
 automatically add `pythonRelaxDepsHook` if either `pythonRelaxDeps` or
@@ -2241,9 +2287,12 @@ The following rules are desired to be respected:
 * Make sure libraries build for all Python interpreters.
   If it fails to build on some Python versions, consider disabling them by setting `disable = pythonAtLeast "3.x"` along with a comment.
 * The two parameters, `pyproject` and `build-system` are set to avoid the legacy setuptools/distutils build.
-* Only unversioned attributes (e.g. `pydantic`, but not `pypdantic_1`) can be included in `dependencies`,
+* Only unversioned attributes (e.g. `pydantic`, but not `pydantic_1`) can be included in `dependencies`,
   since due to `PYTHONPATH` limitations we can only ever support a single version for libraries
   without running into duplicate module name conflicts.
+  Python applications may instead use `python3Packages.overrideScope`
+  to [override Python packages](#overriding-python-packages) and their versions for the whole Python package set.
+* The version restrictions of `build-system` can be relaxed by [`pythonRelaxBuildSystemHook`](#using-pythonrelaxbuildsystemhook).
 * The version restrictions of `dependencies` can be relaxed by [`pythonRelaxDepsHook`](#using-pythonrelaxdepshook).
 * Make sure the tests are enabled using for example [`pytestCheckHook`](#using-pytestcheckhook) and, in the case of
   libraries, are passing for all interpreters. If certain tests fail they can be
@@ -2253,7 +2302,6 @@ The following rules are desired to be respected:
 * `pythonImportsCheck` is set. This is still a good smoke test even if `pytestCheckHook` is set.
 * `meta.platforms` takes the default value in many cases.
   It does not need to be set explicitly unless the package requires a specific platform.
-* The file is formatted correctly (e.g., `nix-shell --run treefmt`).
 * Commit names of Python libraries must reflect that they are Python
   libraries (e.g. `python3Packages.numpy: 1.11 -> 1.12` rather than `numpy: 1.11 -> 1.12`).
   See also [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).
@@ -2269,8 +2317,6 @@ The following rules are desired to be respected:
   should not use a name that is already used on PyPI. When possible, they should
   use the package repository name prefixed with the owner (e.g. organization) name
   and using a `-` as delimiter.
-* Attribute names in `python-packages.nix` should be sorted alphanumerically to
-  avoid merge conflicts and ease locating attributes.
 * Non-python runtime dependencies should be added via explicit wrapping or
   patching (using e.g. `substituteInPlace`), rather than through propagation via
   `dependencies`/`propagatedBuildInputs`, to reduce clutter in `$PATH`.

@@ -7,27 +7,29 @@
   vimUtils,
 }:
 let
-  version = "2.2.7";
+  version = "2.3.30";
   src = fetchFromGitHub {
     owner = "vyfor";
     repo = "cord.nvim";
     tag = "v${version}";
-    hash = "sha256-SONErPOIaRltx51+GCsGtR0FDSWp/36x3lDbYLSMxXM=";
+    hash = "sha256-tfD6CBn/0DrKnrbdKNtxLIUBkXkijQLRWVnmLHS1XNg=";
   };
   cord-server = rustPlatform.buildRustPackage {
     pname = "cord";
     inherit src version;
 
+    __structuredAttrs = true;
+
     # The version in .github/server-version.txt differs from the one in Cargo.toml
     postPatch = ''
       substituteInPlace .github/server-version.txt \
-        --replace-fail "2.2.6" "${version}"
+        --replace-fail "2.3.13" "${version}"
     '';
 
-    cargoHash = "sha256-14u3rhpDYNKZ4YLoGp6OPeeXDo3EzGYO3yhE9BkDSC0=";
+    cargoHash = "sha256-MXKCHaRU3BYQE9+TJOiwQY+oN27Hz78ot5xr/KpcOsw=";
 
     # cord depends on nightly features
-    RUSTC_BOOTSTRAP = 1;
+    env.RUSTC_BOOTSTRAP = 1;
 
     nativeInstallCheckInputs = [
       versionCheckHook
@@ -60,10 +62,18 @@ vimUtils.buildVimPlugin {
     inherit cord-server;
   };
 
+  # The lua file `lua/cord/api/log/file.lua` requires
+  # the ENV `CORD_LOG_FILE` to be set,
+  # without the ENV requiring the file fails.
+  nvimSkipModule = [ "cord.api.log.file" ];
+
   meta = {
     homepage = "https://github.com/vyfor/cord.nvim";
     license = lib.licenses.asl20;
     changelog = "https://github.com/vyfor/cord.nvim/releases/tag/v${version}";
-    maintainers = with lib.maintainers; [ GaetanLepage ];
+    maintainers = with lib.maintainers; [
+      GaetanLepage
+      qacow37
+    ];
   };
 }

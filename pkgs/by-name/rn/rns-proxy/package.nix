@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "SOCKS5 tunnels over the Reticulum Network Stack";
     homepage = "https://github.com/mytecor/rns-proxy";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
     mainProgram = "rns-proxy";
   };
 })

@@ -13,17 +13,16 @@
   libice,
   libsm,
   openssl,
-  xdg-utils,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "muse-sounds-manager";
-  version = "2.2.1.953";
+  version = "2.3.0.984";
 
   # Permalink from https://support.musehub.com/en/articles/15070607-changelog
   src = fetchurl {
     url = "https://muse-cdn.com/muse-sounds-manager/Muse_Sounds_Manager_x64_${finalAttrs.version}.tar.gz";
-    hash = "sha256-y7fKHh2pG8uT4p0vq20rsW8bSAp1mepkd2sW/06N3EI=";
+    hash = "sha256-oSHNt64RXqogzvwNrfgk/we8qCztnuVcBS8S2iWKUgQ=";
   };
 
   nativeBuildInputs = [
@@ -57,10 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
     cp -p -R res/icons $out/share
 
     runHook postInstall
-  '';
-
-  postInstall = ''
-    ln -s ${xdg-utils}/bin/xdg-open $out/bin/open
   '';
 
   dontStrip = true;

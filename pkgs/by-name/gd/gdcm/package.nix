@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch2,
   cmake,
   enableVTK ? true,
   vtk,
@@ -15,6 +16,7 @@
   zlib,
   pkg-config,
   ctestCheckHook,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -27,6 +29,16 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-cRMou+b+kA++ZFEKK1aX6ihfs9HH6iHU0NPbaDzrZoo=";
   };
+
+  # Only the Python wrapping uses these files; keeping the patch conditional avoids rebuilding C++ gdcm
+  patches = lib.optionals enablePython [
+    # Fix Python bindings with SWIG >= 4.5, which dropped the Python 2 compat macros
+    # https://github.com/malaterre/GDCM/pull/232
+    (fetchpatch2 {
+      url = "https://github.com/malaterre/GDCM/commit/5ebde0b55256142fbfe1b86f010109144ed35251.patch";
+      hash = "sha256-cnAaYMLYOWWkwcGro/XHksR1ynI3U3z+EoboP5zTJ+c=";
+    })
+  ];
 
   cmakeFlags = [
     "-DGDCM_BUILD_APPLICATIONS=ON"
@@ -104,6 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
   # note that when the test data is available to the build via `fetchSubmodules = true`,
   # a number of additional but much slower tests are enabled
 
+  passthru.tests.cmake-config = testers.hasCmakeConfigModules { package = finalAttrs.finalPackage; };
+
   meta = {
     description = "Grassroots cross-platform DICOM implementation";
     longDescription = ''
@@ -117,5 +131,6 @@ stdenv.mkDerivation (finalAttrs: {
     ];
     maintainers = with lib.maintainers; [ bcdarwin ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "GDCM" ];
   };
 })

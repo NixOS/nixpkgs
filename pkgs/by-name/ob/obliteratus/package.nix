@@ -6,12 +6,18 @@
   python3Packages,
 }:
 
-python3Packages.buildPythonApplication (finalAttrs: {
+let
+  pythonPackages = python3Packages.overrideScope (
+    final: prev: {
+      # Necessary until gradio works with mcp 2.x
+      mcp = final.mcp_1;
+    }
+  );
+in
+pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "obliteratus";
   version = "0.1.3";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "elder-plinius";
@@ -26,9 +32,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
       --replace-fail "wheel==0.45.1" "wheel"
   '';
 
-  build-system = with python3Packages; [ setuptools ];
+  build-system = with pythonPackages; [ setuptools ];
 
-  dependencies = with python3Packages; [
+  dependencies = with pythonPackages; [
     accelerate
     bitsandbytes
     datasets
@@ -45,13 +51,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
     transformers
   ];
 
-  optional-dependencies = with python3Packages; {
+  optional-dependencies = with pythonPackages; {
     spaces = [ gradio ];
   };
 
   pythonImportsCheck = [ "obliteratus" ];
 
-  nativeCheckInputs = with python3Packages; [
+  nativeCheckInputs = with pythonPackages; [
     gradio
     hypothesis
     pytest-cov-stub
@@ -91,6 +97,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
     # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
     # RuntimeError: Failed to initialize cpuinfo!
     "test_output_dtype_preserved"
+  ]
+  ++ lib.optionals pythonPackages.torch.rocmSupport [
+    # The ROCm runtime warns on stderr that /sys/class/kfd does not exist in the sandbox,
+    # and this test asserts that the UI subprocess writes nothing to stderr
+    "test_gradio_application_constructs_without_public_listener"
   ];
 
   passthru.updateScript = nix-update-script {

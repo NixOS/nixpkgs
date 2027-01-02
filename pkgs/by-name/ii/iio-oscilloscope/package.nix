@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  fetchpatch2,
   cmake,
   pkg-config,
   wrapGAppsHook3,
@@ -15,6 +16,7 @@
   libxml2,
   curl,
   jansson,
+  bashNonInteractive,
   enable9361 ? true,
   libad9361,
   # enable9166 ? true,
@@ -32,6 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-lAP8rI1YnBMmwWBDxfQOV5W8NYscQbb7lh/ZhG893p0=";
   };
 
+  patches = [
+    # Fix -Wdiscarded-qualifiers errors with glibc 2.44's const-preserving strchr
+    (fetchpatch2 {
+      url = "https://github.com/analogdevicesinc/iio-oscilloscope/commit/1e2b49ac934c352d3698d874e00c1d35cf36a2a8.patch?full_index=1";
+      hash = "sha256-KzIPYNJXBIssdBQ4obD4QwfBSfgiQ2AcBc6GWhAOwIM=";
+    })
+  ];
+
   postPatch = ''
     # error: 'idx' may be used uninitialized
     substituteInPlace plugins/lidar.c --replace-fail "int i, j, idx;" "int i, j, idx = 0;"
@@ -43,6 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '${"\${CMAKE_SYSTEM_NAME} MATCHES \"Linux\""}' 'TRUE'
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     pkg-config
@@ -53,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the osc-wrapper script
     libiio
     glib
     gtk3

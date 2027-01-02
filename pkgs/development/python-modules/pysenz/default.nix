@@ -2,28 +2,33 @@
   authlib,
   buildPythonPackage,
   fetchFromGitHub,
-  httpx,
+  httpx2,
   lib,
   setuptools,
 }:
 
 buildPythonPackage rec {
   pname = "pysenz";
-  version = "1.1.2";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "nordicopen";
     repo = "pysenz";
     tag = "v${version}";
-    hash = "sha256-jUOIapzoDjfX6nVX4Dcc356uRnQNEu2OQIcm4D3ceh8=";
+    hash = "sha256-EToES7VlKWy2i2uzWjkHP6JwxH8FYBKheBUf8Y8Oc0I=";
   };
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'setuptools>=84.2.1' setuptools
+  '';
 
   build-system = [ setuptools ];
 
   dependencies = [
     authlib
-    httpx
+    httpx2
   ];
 
   pythonRelaxDeps = [ "authlib" ];

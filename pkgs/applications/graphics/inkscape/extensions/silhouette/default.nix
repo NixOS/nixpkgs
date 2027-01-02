@@ -64,6 +64,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
 
   doCheck = true;
   doInstallCheck = true;
+  dontCheckPythonMetadata = true; # The Makefile doesn't install python package metadata.
 
   installPhase = ''
     runHook preInstall

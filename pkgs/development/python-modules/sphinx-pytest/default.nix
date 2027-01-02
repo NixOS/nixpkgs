@@ -2,7 +2,7 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  flit-core,
+  flit-core_3,
   pytest,
   sphinx,
   defusedxml,
@@ -15,13 +15,13 @@ buildPythonPackage rec {
   pyproject = true;
 
   src = fetchFromGitHub {
-    owner = "chrisjsewell";
+    owner = "sphinx-extensions2";
     repo = "sphinx-pytest";
     tag = "v${version}";
     hash = "sha256-z71IrUr3e2oAPeZMjUBwMwy2SkoAA3oxtK4+iR9vLEc=";
   };
 
-  nativeBuildInputs = [ flit-core ];
+  nativeBuildInputs = [ flit-core_3 ];
 
   propagatedBuildInputs = [ sphinx ];
 
@@ -42,7 +42,7 @@ buildPythonPackage rec {
   meta = {
     changelog = "https://github.com/sphinx-extensions2/sphinx-pytest/releases/tag/${src.tag}";
     description = "Helpful pytest fixtures for Sphinx extensions";
-    homepage = "https://github.com/chrisjsewell/sphinx-pytest";
+    homepage = "https://github.com/sphinx-extensions2/sphinx-pytest";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ loicreynier ];
   };

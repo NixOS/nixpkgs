@@ -26,22 +26,22 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "sone";
-  version = "0.22.1";
+  version = "0.25.1";
 
   src = fetchFromGitHub {
     owner = "lullabyX";
     repo = "sone";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SIymtYbmu+aW5JRQR3HHfJk/I8feWVDOXJSeLDK93Hs=";
+    hash = "sha256-jLRXmuOlkIgEO7JfgbMZgqemXVohyEhY9+J34WPjUkU=";
   };
 
-  cargoHash = "sha256-Qeyg22j8JKFzzBxdvOeCFFn970DlANSOt9MAWlen4+I=";
+  cargoHash = "sha256-gXI1JzhK/JNEgYGGJmLrl82OfutV/08lMqacS+Fhhts=";
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-Yu1FBJv3jeHFBHX4StEe4UWGqPID7zTuvOpHjAye6hY=";
+    hash = "sha256-VgmYTz8dZp80D0YAgk+rrN9qHcj+fVeZl3uUVmWPvuY=";
   };
 
   nativeBuildInputs = [
@@ -71,6 +71,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
+
+  postInstall = ''
+    install -Dm644 data/io.github.lullabyX.sone.metainfo.xml -t $out/share/metainfo
+  '';
 
   passthru.updateScript = nix-update-script { };
 

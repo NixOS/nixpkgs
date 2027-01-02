@@ -10,17 +10,16 @@
   pytestCheckHook,
   requests,
   setuptools,
-  six,
 }:
 
 buildPythonPackage rec {
   pname = "pywebpush";
-  version = "2.4.0";
+  version = "2.5.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-USWUzFeaKoeO1VjnVYb6OxX1IYEfDDsdRnGpptj0FHI=";
+    hash = "sha256-gmD45C1w7ZWjvQBSf/y0O1s9+Jg6SkiwWf4psG3D2Sw=";
   };
 
   build-system = [ setuptools ];
@@ -31,7 +30,6 @@ buildPythonPackage rec {
     http-ece
     py-vapid
     requests
-    six
   ];
 
   nativeCheckInputs = [

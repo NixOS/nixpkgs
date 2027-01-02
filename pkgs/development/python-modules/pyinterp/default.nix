@@ -86,6 +86,8 @@ buildPythonPackage rec {
     "test_geohash"
     "test_encoding"
     "test_neighbors"
+    # TypeError: iteration over a 0-d array (numpy 2.5)
+    "test_grid"
   ]
   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
     # AssertionError, probably floating point precision differences

@@ -32,6 +32,9 @@ buildPythonApplication rec {
 
     substituteInPlace pwgen_secure/rpg.py \
       --replace-fail "os.path.join(path, 'words.txt')" "os.path.join('$shareDir', 'words.txt')"
+
+    substituteInPlace setup.py \
+      --replace-fail 'version="0.9.0"' 'version="${version}"'
   '';
 
   build-system = with python3Packages; [ setuptools ];

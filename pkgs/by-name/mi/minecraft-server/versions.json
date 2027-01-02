@@ -1,4 +1,10 @@
 {
+  "26.4": {
+    "sha1": "20079a472e74225dc17f924ae69eb7710b372f58",
+    "url": "https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar",
+    "version": "26.4.1",
+    "javaVersion": 25
+  },
   "26.3": {
     "sha1": "33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c",
     "url": "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar",

@@ -3,7 +3,7 @@
   stdenv,
   copyDesktopItems,
   dart-sass,
-  electron,
+  electron_44,
   fetchFromGitHub,
   fetchPnpmDeps,
   makeDesktopItem,
@@ -19,13 +19,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "r2modman";
-  version = "3.2.20";
+  version = "3.2.21";
 
   src = fetchFromGitHub {
     owner = "ebkr";
     repo = "r2modmanPlus";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7zigBXnHiUYL9matqT6da5c+cXwQH8CdqpSrsrOURYE=";
+    hash = "sha256-uWr/t8+Fo0fMIwbUUeZPmY7L1psqTjuf5bk2vnKxSs8=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
       done
     )
 
-    makeWrapper '${lib.getExe electron}' "$out/bin/r2modman" \
+    makeWrapper '${lib.getExe electron_44}' "$out/bin/r2modman" \
       --inherit-argv0 \
       --add-flags "$out/share/r2modman" \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
@@ -129,6 +129,6 @@ stdenv.mkDerivation (finalAttrs: {
       huantian
       hythera
     ];
-    inherit (electron.meta) platforms;
+    inherit (electron_44.meta) platforms;
   };
 })

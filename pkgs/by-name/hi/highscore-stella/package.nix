@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "highscore-stella";
-  version = "0-unstable-2026-06-01";
+  version = "0-unstable-2026-10-10";
 
   src = fetchFromGitHub {
     owner = "highscore-emu";
     repo = "stella";
-    rev = "f1572c44150d1e772e4d1f4e6ff4284ac8609905";
-    hash = "sha256-ly5jkz6LewoZXon2z77EdPnnGqnp4cbTQQuJsRffuxg=";
+    rev = "c22c18be95998137338822b8c964d37e305d268f";
+    hash = "sha256-zMbkuHKZHHwiQGdHem0LcD0VqJI8UEvspYRGvkAhips=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/src/os/highscore";
@@ -40,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   passthru.updateScript = unstableGitUpdater {
     hardcodeZeroVersion = true;
+    branch = "highscore-stable"; # Used by upstream's Flatpak
   };
 
   meta = {

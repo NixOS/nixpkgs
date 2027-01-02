@@ -8,11 +8,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "ratpoints";
-  version = "2.2.2";
+  version = "3.2.0";
 
   src = fetchurl {
     url = "https://www.mathe2.uni-bayreuth.de/stoll/programs/ratpoints-${finalAttrs.version}.tar.gz";
-    hash = "sha256-2A4VIhkKHhIvey3i78Je+qyQf1XzdjXY2t3Q0Yqv/ZM=";
+    hash = "sha256-tnnTWhhG2RfkTpom9WCzdM62vdGlYceeHYAQ9B5vn4A=";
   };
 
   enableParallelBuilding = true;

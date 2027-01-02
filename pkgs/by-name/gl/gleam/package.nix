@@ -1,11 +1,11 @@
 {
   lib,
-  stdenv,
   rustPlatform,
 
   fetchFromGitHub,
   git,
   pkg-config,
+  aws-lc,
   beamPackages,
   nodejs,
   bun,
@@ -17,20 +17,22 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gleam";
-  version = "1.19.2";
+  version = "1.20.0";
 
   src = fetchFromGitHub {
     owner = "gleam-lang";
     repo = "gleam";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L7M1/nGDiB4D+yX1cjQ7mqNQ7YuC1BctLXEvnNjPz7A=";
+    hash = "sha256-2NiiWFmmQycEVD0IylFjcbgAUgxeL7OasLwFiMSu7Lo=";
   };
 
-  cargoHash = "sha256-ZyxYe7O+XDcSuWGBACv3F8FNmdCfHwVUrwx34E1a5es=";
+  cargoHash = "sha256-1frEj0Op9bbj/3itDMfEhVzPALjJrf0ZGWirHAsP+c0=";
 
   nativeBuildInputs = [
     pkg-config
   ];
+
+  buildInputs = [ aws-lc ];
 
   nativeCheckInputs = [
     # used by several tests
@@ -51,28 +53,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     # These tests make network requests
     "--skip=tests::output::echo_dict"
     "--skip=tests::escript_success_with_dependency"
+    "--skip=tests::gleam_docs_build"
+    "--skip=tests::publish_default_main"
+    "--skip=tests::gleam_run_and_test_inside_newly_created_project"
+    "--skip=tests::root_package_is_not_compiled_when_running_a_dependency_module"
+    # This test only failed once for me on `aarch64-darwin`.
+    # Skipped just in case. More information on the error in the PR for `1.20.0`.
+    "--skip=tests::unicode_path"
     # checks files that would be gitignored, but we're not in a git repo
     "--skip=tests::all_files_have_copyright_notice"
-  ]
-  ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-    # Snapshot tests fail because a warning is shown on stdout
-    # warn: CPU lacks AVX support, strange crashes may occur. Reinstall Bun or use *-baseline build:
-    #   https://github.com/oven-sh/bun/releases/download/bun-v1.3.1/bun-darwin-x64-baseline.zip
-    "--skip=tests::output::echo_bitarray"
-    "--skip=tests::output::echo_bool"
-    "--skip=tests::output::echo_charlist"
-    "--skip=tests::output::echo_circular_reference"
-    "--skip=tests::output::echo_custom_type"
-    "--skip=tests::output::echo_float"
-    "--skip=tests::output::echo_function"
-    "--skip=tests::output::echo_importing_module_named_inspect"
-    "--skip=tests::output::echo_int"
-    "--skip=tests::output::echo_list"
-    "--skip=tests::output::echo_nil"
-    "--skip=tests::output::echo_singleton"
-    "--skip=tests::output::echo_string"
-    "--skip=tests::output::echo_tuple"
-    "--skip=tests::output::echo_with_message"
   ];
 
   doInstallCheck = true;

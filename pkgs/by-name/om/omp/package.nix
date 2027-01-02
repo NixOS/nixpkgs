@@ -15,24 +15,25 @@
   libopus,
   alsa-lib,
   libpulseaudio,
+  oniguruma,
   pipewire,
   darwin,
   versionCheckHook,
   writableTmpDirAsHomeHook,
+  zstd,
   nix-update-script,
   pipewireSupport ? stdenv.hostPlatform.isLinux,
+  python3,
+  pythonSupport ? true,
 }:
 let
-  addonName =
-    let
-      inherit (stdenv.hostPlatform) node isx86_64;
-      arch = if isx86_64 then "x64-baseline" else node.arch;
-    in
-    "pi_natives.${node.platform}-${arch}.node";
+  inherit (stdenv.hostPlatform) node;
+
+  addonName = "pi_natives.${node.platform}-${node.arch}.node";
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "18.13.3";
+  version = "19.9.2";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -41,17 +42,51 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eznAcRki+lfN0LPMclr8woZHin4/7DtXzgUzYjHQ93s=";
+    hash = "sha256-BRBVxNTbClks+Zh5Thhxm+RanTPb3lwHPrQ5pNojdzw=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-aX5X8156Sh5hUqtitUjyVidB/FLACLWQWDlDeIax8LE=";
+    hash = "sha256-iHKfEVuqh2+KHv+fux26nRdVG8SzCC54jRWAczqPkcY=";
+
+    # Older Cargo cannot read Tern's workspace manifest during vendoring.
+    # not conditional on rust version because affects hash
+    postBuild = ''
+      for manifest in "$out"/git/*/lib/cfg/Cargo.toml; do
+        tern="''${manifest%/lib/cfg/Cargo.toml}"
+        substituteInPlace "$tern/Cargo.toml" "$tern/.cargo/config.toml" \
+          --replace-fail 'trim-paths = "all"' ""
+      done
+    '';
   };
 
   postPatch = ''
     substituteInPlace packages/coding-agent/src/cli.ts \
       --replace-fail 'if (Bun.semver.order(Bun.version, MIN_BUN_VERSION) < 0)' 'if (false)'
+  ''
+  # Cargo 1.102 stabilizes profile.trim-paths.
+  + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.102") ''
+    substituteInPlace .cargo/config.toml \
+      --replace-fail 'embed-metadata = false' "" \
+      --replace-fail 'checksum-freshness = true' "" \
+      --replace-fail 'fingerprint = "content"' "" \
+      --replace-fail 'trim-paths = "all"' ""
+
+    substituteInPlace "$cargoDepsCopy"/source-git-*/etude-*/Cargo.toml \
+      --replace-fail 'rust-version = "1.102"' 'rust-version = "1.100"'
+  ''
+  + lib.optionalString (lib.versionOlder rustPlatform.rust.rustc.version "1.101") ''
+    substituteInPlace Cargo.toml \
+      --replace-fail 'rust-version = "1.101"' 'rust-version = "1.99"'
+
+    substituteInPlace crates/shell/src/bash/vm/proc.rs \
+      --replace-fail 'pub const fn has_work(&self)' 'pub fn has_work(&self)' \
+      --replace-fail 'pub const fn has_code(&self)' 'pub fn has_code(&self)'
+
+    substituteInPlace crates/natives/src/desktop/macos/session.rs \
+      --replace-fail \
+        'displays_asleep(selector, &online_displays(), CGDisplayIsAsleep)' \
+        'displays_asleep(selector, &online_displays(), |id| CGDisplayIsAsleep(id))'
   '';
 
   # required until https://github.com/NixOS/nixpkgs/issues/255890 & https://github.com/NixOS/nixpkgs/issues/335534 are fixed
@@ -69,12 +104,14 @@ stdenv.mkDerivation (finalAttrs: {
     buildPhase = ''
       runHook preBuild
 
+      # ensure node_modules is system agnostic
       bun install \
         --cpu="*" \
+        --libc="*" \
+        --os="*" \
         --frozen-lockfile \
         --ignore-scripts \
-        --no-progress \
-        --os="*"
+        --no-progress
 
       runHook postBuild
     '';
@@ -91,7 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
     # Prevents breaking symlinks in node_modules
     dontFixup = true;
 
-    outputHash = "sha256-t5eagYY2sg+Yf2fBadrd72+lkrF06aaoTRfvzkZHGjM=";
+    outputHash = "sha256-vXWsWv1jxshzwQTfaBVHVC2ex9PMtfdWGisI68rpcv4=";
     outputHashMode = "recursive";
   };
 
@@ -113,9 +150,18 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     libopus
+    oniguruma
+    zstd
   ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ]
-  ++ lib.optionals pipewireSupport [ pipewire ];
+  ++ lib.optionals stdenv.hostPlatform.isLinux [ stdenv.cc.cc.lib ];
+
+  appendRunpaths = lib.optionals stdenv.hostPlatform.isLinux (
+    [
+      "${lib.getLib libpulseaudio}/lib"
+      "${lib.getLib alsa-lib}/lib"
+    ]
+    ++ lib.optionals pipewireSupport [ "${lib.getLib pipewire}/lib" ]
+  );
 
   dontStrip = true;
 
@@ -135,20 +181,17 @@ stdenv.mkDerivation (finalAttrs: {
   buildPhase = ''
     runHook preBuild
 
-    echo "Building pi-natives"
-    cargo build --release -p pi-natives ${lib.optionalString pipewireSupport "--features wayland-pipewire"}
+    echo "Building omp-natives"
+    cargo build --release -p omp-natives
     install -Dm755 "target/release/libpi_natives${stdenv.hostPlatform.extensions.sharedLibrary}" \
       "packages/natives/native/${addonName}"
+    bun scripts/stamp-native-version.ts \
+      "packages/natives/native/${addonName}" \
+      --version "${finalAttrs.version}" \
+      --no-sign
 
     ${lib.optionalString stdenv.hostPlatform.isLinux ''
       autoPatchelf -- "packages/natives/native/${addonName}"
-      patchelf --add-rpath "${
-        lib.makeLibraryPath [
-          libpulseaudio
-          alsa-lib
-        ]
-      }" \
-        "packages/natives/native/${addonName}"
     ''}
     ${lib.optionalString stdenv.hostPlatform.isDarwin ''
       signIfRequired "packages/natives/native/${addonName}"
@@ -164,7 +207,7 @@ stdenv.mkDerivation (finalAttrs: {
     runHook preInstall
 
     mkdir -p $out/lib/omp
-    cp -R packages python node_modules $out/lib/omp/
+    cp -R packages node_modules $out/lib/omp/
     chmod -R u+w $out/lib/omp
 
     # Prune foreign binaries to eliminate dead code and prevent autoPatchelf issues
@@ -194,7 +237,9 @@ stdenv.mkDerivation (finalAttrs: {
     } \) -exec rm -rf {} +
     find $out/lib/omp/node_modules -type f -name '*.exe' -delete
 
-    makeWrapper "${lib.getExe bun}" "$out/bin/omp" --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js"
+    makeWrapper "${lib.getExe bun}" "$out/bin/omp" \
+      --add-flags "$out/lib/omp/packages/coding-agent/dist/cli.js" \
+      ${lib.optionalString pythonSupport "--suffix PATH : ${lib.makeBinPath [ python3 ]}"}
 
     runHook postInstall
   '';
@@ -229,7 +274,6 @@ stdenv.mkDerivation (finalAttrs: {
     mainProgram = "omp";
     maintainers = with lib.maintainers; [
       malix
-      naxdy
       adamcstephens
     ];
     platforms = [

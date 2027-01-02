@@ -5,6 +5,7 @@
   alsa-lib,
   bash,
   buildPackages,
+  curl,
   docutils,
   fetchFromGitHub,
   ffmpeg,
@@ -67,6 +68,7 @@
   cacaSupport ? true,
   cddaSupport ? false,
   cmsSupport ? true,
+  curlSupport ? true,
   drmSupport ? stdenv.hostPlatform.isLinux,
   dvbinSupport ? stdenv.hostPlatform.isLinux,
   dvdnavSupport ? true,
@@ -94,7 +96,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mpv";
-  version = "0.41.0";
+  version = "0.42.0";
 
   outputs = [
     "out"
@@ -107,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "mpv-player";
     repo = "mpv";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gJWqfvPE6xOKlgj2MzZgXiyOKxksJlY/tL6T/BeG19c=";
+    hash = "sha256-kOVHFAuwGpV+Zz04FnzvjPq2tmEpvSDkHWUXoinEeSQ=";
   };
 
   postPatch = lib.concatStringsSep "\n" [
@@ -115,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
     # between out and dev
     ''
       substituteInPlace meson.build \
-        --replace-fail "conf_data.set_quoted('CONFIGURATION', meson.build_options())" \
+        --replace-fail "conf_data.set_quoted('CONFIGURATION', meson.build_options().strip().replace('\\\\', '\\\\\\\\'))" \
                        "conf_data.set_quoted('CONFIGURATION', '<omitted>')"
     ''
     # A trick to patchShebang everything except mpv_identify.sh
@@ -132,6 +134,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonOption "default_library" "shared")
     (lib.mesonOption "sysconfdir" "/etc")
     (lib.mesonBool "libmpv" true)
+    (lib.mesonEnable "libcurl" curlSupport)
     (lib.mesonEnable "manpage-build" true)
     (lib.mesonEnable "cdda" cddaSupport)
     (lib.mesonEnable "dvbin" dvbinSupport)
@@ -141,6 +144,15 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonEnable "sdl2-gamepad" sdl2Support)
     (lib.mesonEnable "sdl2-video" sdl2Support)
   ];
+
+  # Without `-target`, `swiftc` targets the build machine's version of macOS instead of the deployment target
+  preConfigure =
+    if stdenv.hostPlatform.isDarwin then
+      ''
+        mesonFlagsArray+=("-Dswift-flags=-target ${stdenv.hostPlatform.swift.triple}")
+      ''
+    else
+      null;
 
   mesonAutoFeatures = "auto";
 
@@ -178,6 +190,7 @@ stdenv.mkDerivation (finalAttrs: {
     libcdio-paranoia
   ]
   ++ lib.optionals cmsSupport [ lcms2 ]
+  ++ lib.optionals curlSupport [ curl ]
   ++ lib.optionals drmSupport [
     libdrm
     libdisplay-info
@@ -289,7 +302,6 @@ stdenv.mkDerivation (finalAttrs: {
 
       pkg-config = testers.hasPkgConfigModules {
         package = finalAttrs.finalPackage;
-        moduleNames = [ "mpv" ];
       };
     };
   };
@@ -313,5 +325,6 @@ stdenv.mkDerivation (finalAttrs: {
       SchweGELBin
     ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "mpv" ];
   };
 })

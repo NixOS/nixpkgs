@@ -157,7 +157,6 @@ let
         license = lib.licenses.gpl2Only;
         mainProgram = "asterisk";
         maintainers = with lib.maintainers; [
-          auntie
           DerTim1
           yorickvp
         ];

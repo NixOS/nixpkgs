@@ -13,22 +13,32 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "clboss";
-  version = "0.17.2";
+  version = "0.17.4";
 
   # The release tarball includes the pre-generated file `commit_hash.h` that is required for building
   src = fetchzip {
     url = "https://github.com/ksedgwic/clboss/releases/download/v${finalAttrs.version}/clboss-v${finalAttrs.version}.tar.gz";
-    hash = "sha256-o9JZKyrMk9hT9qpnpvTDgmYofL3tEp1bfx1kgxjR6nM=";
+    hash = "sha256-T27Klmb2ngqItRQmPSjT1KqCjO5EdYuD3KP+8nf8hX8=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     autoconf-archive
     autoreconfHook
     pkg-config
+  ];
+
+  buildInputs = [
     libev
     libunwind
     curlWithGnuTls
     sqlite
+  ];
+
+  configureFlags = [
+    "CURL_CONFIG=${lib.getExe' (lib.getDev curlWithGnuTls) "curl-config"}"
   ];
 
   enableParallelBuilding = true;

@@ -25,12 +25,19 @@
   magma-cuda-static,
   # Use the system NCCL as long as we're targeting CUDA on a supported platform.
   useSystemNccl ? (cudaSupport && cudaPackages.nccl.meta.available || rocmSupport),
+  # Link libnccl.so dynamically by default (like the PyPI and NGC builds), so that extensions
+  # linking NCCL themselves (e.g. DeepEP) share the same NCCL instance as torch.
+  useStaticNccl ? false,
   withNvshmem ? (cudaSupport && cudaPackages.libnvshmem.meta.available),
   withCusparselt ? (cudaSupport && cudaPackages.libcusparse_lt.meta.available),
   withCufile ? (cudaSupport && cudaPackages.libcufile.meta.available),
   withTensorboard ? false,
   MPISupport ? false,
   mpi,
+  # c10d's UCC process group (ProcessGroupUCC)
+  uccSupport ? false,
+  ucc,
+  ucx,
   buildDocs ? false,
   targetPackages,
 
@@ -55,6 +62,7 @@
   rdma-core,
 
   # buildInputs
+  apple-sdk_26,
   openssl,
   numactl,
   llvmPackages,
@@ -88,11 +96,13 @@
 
   # Disable MKLDNN on aarch64-darwin, it negatively impacts performance,
   # this is also what official pytorch build does
-  mklDnnSupport ? !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64),
+  mklDnnSupport ? !stdenv.hostPlatform.isDarwin,
 
   # virtual pkg that consistently instantiates blas across nixpkgs
   # See https://github.com/NixOS/nixpkgs/pull/83888
   blas,
+  # Use the NVIDIA Performance Libraries for BLAS and LAPACK instead of `blas`.
+  nvplSupport ? false,
 
   # dependencies for torch.utils.tensorboard
   pillow,
@@ -122,6 +132,12 @@ let
   triton = throw "python3Packages.torch: use _tritonEffective instead of triton to avoid divergence";
 
   setBool = v: if v then "1" else "0";
+
+  blasProvider = if nvplSupport then cudaPackages.nvpl_blas else blas.provider;
+
+  # Compiler and build tool used at runtime by torch.compile and torch.utils.cpp_extension
+  cxx = lib.getExe' targetPackages.stdenv.cc "${targetPackages.stdenv.cc.targetPrefix}c++";
+  ninjaExe = lib.getExe targetPackages.ninja;
 
   # https://github.com/pytorch/pytorch/blob/v2.11.0/torch/utils/cpp_extension.py#L2569-L2572
   supportedTorchCudaCapabilities =
@@ -250,6 +266,10 @@ let
   brokenConditions = attrsets.filterAttrs (_: cond: cond) {
     "CUDA and ROCm are mutually exclusive" = cudaSupport && rocmSupport;
     "CUDA is not targeting Linux" = cudaSupport && !stdenv.hostPlatform.isLinux;
+    "UCC is not available on the host platform" =
+      uccSupport && !lib.meta.availableOn stdenv.hostPlatform ucc;
+    "NVPL is not available on the host platform" =
+      nvplSupport && !lib.meta.availableOn stdenv.hostPlatform cudaPackages.nvpl_blas;
     "Unsupported CUDA version" =
       cudaSupport
       && !(builtins.elem cudaPackages.cudaMajorVersion [
@@ -292,9 +312,8 @@ in
 buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
   pname = "torch";
   # Don't forget to update torch-bin to the same version.
-  version = "2.14.1";
+  version = "2.15.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   outputs = [
     "out" # output standard python package
@@ -335,7 +354,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
       hash = "sha256-PFj8RihqeKTAogoCt59ikTbQ8wwpPJvUXGFlpBs8gE0=";
     })
   ]
-  ++ lib.optionals (lib.getName blas.provider == "mkl") [
+  ++ lib.optionals (lib.getName blasProvider == "mkl") [
     # The CMake install tries to add some hardcoded rpaths, incompatible
     # with the Nix store, which fails. Simply remove this step to get
     # rpaths that point to the Nix store.
@@ -352,7 +371,9 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
     # InductorError: FileNotFoundError: [Errno 2] No such file or directory: 'openssl'
     ''
       substituteInPlace torch/_inductor/codecache.py \
-        --replace-fail '"openssl"' '"${lib.getExe openssl}"'
+        --replace-fail \
+          '"openssl"' \
+          '"${lib.getExe openssl}"'
     ''
     + ''
       substituteInPlace cmake/public/cuda.cmake \
@@ -363,13 +384,17 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
           "set(CUDAToolkit_ROOT" \
           "# Upstream: set(CUDAToolkit_ROOT"
       substituteInPlace third_party/gloo/cmake/Cuda.cmake \
-        --replace-warn "find_package(CUDAToolkit 7.0" "find_package(CUDAToolkit"
+        --replace-warn \
+          "find_package(CUDAToolkit 7.0" \
+          "find_package(CUDAToolkit"
     ''
     # annotations (3.7), print_function (3.0), with_statement (2.6) are all supported
     + ''
       sed -i -e "/from __future__ import/d" **.py
       substituteInPlace third_party/NNPACK/CMakeLists.txt \
-        --replace-fail "PYTHONPATH=" 'PYTHONPATH=$ENV{PYTHONPATH}:'
+        --replace-fail \
+          "PYTHONPATH=" \
+          'PYTHONPATH=$ENV{PYTHONPATH}:'
     ''
     # flag from cmakeFlags doesn't work, not clear why
     # setting it at the top of NNPACK's own CMakeLists does
@@ -386,25 +411,55 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
     # Ensure that torch profiler unwind uses addr2line from nix
     + ''
       substituteInPlace torch/csrc/profiler/unwind/unwind.cpp \
-        --replace-fail 'addr2line_binary_ = "addr2line"' 'addr2line_binary_ = "${lib.getExe' binutils "addr2line"}"'
+        --replace-fail \
+          'addr2line_binary_ = "addr2line"' \
+          'addr2line_binary_ = "${lib.getExe' binutils "addr2line"}"'
     ''
     # Ensures torch compile can find and use compilers from nix.
     + ''
       substituteInPlace torch/_inductor/config.py \
-        --replace-fail '"clang++" if sys.platform == "darwin" else "g++"' \
-        '"${lib.getExe' targetPackages.stdenv.cc "${targetPackages.stdenv.cc.targetPrefix}c++"}"'
+        --replace-fail \
+          '"clang++" if sys.platform == "darwin" else "g++"' \
+          '"${cxx}"'
+    ''
+    # cpp_extension: find the compiler and ninja without relying on PATH.
+    # Also add pybind11's headers, which upstream wheels vendor under torch/include.
+    + ''
+      substituteInPlace torch/utils/cpp_extension.py \
+        --replace-fail \
+          "compiler = os.environ.get('CXX', 'c++')" \
+          "compiler = os.environ.get('CXX', '${cxx}')" \
+        --replace-fail \
+          "['ninja', '--version']" \
+          "['${ninjaExe}', '--version']" \
+        --replace-fail \
+          "['ninja', '-v']" \
+          "['${ninjaExe}', '-v']" \
+        --replace-fail \
+          "os.path.join(lib_include, 'torch', 'csrc', 'api', 'include')," \
+          "os.path.join(lib_include, 'torch', 'csrc', 'api', 'include'), '${lib.getInclude pybind11}/include'," \
+        --replace-fail \
+          '"-I {}".format(sysconfig.get_path("include")),' \
+          '"-I {}".format(sysconfig.get_path("include")), "-I ${lib.getInclude pybind11}/include",'
     ''
     # Doesn't pick up the environment variable?
     + lib.optionalString rocmSupport ''
       substituteInPlace third_party/kineto/libkineto/CMakeLists.txt \
-        --replace-fail "\''$ENV{ROCM_SOURCE_DIR}" "${rocmtoolkit_joined}"
+        --replace-fail \
+          "\''$ENV{ROCM_SOURCE_DIR}" \
+          "${rocmtoolkit_joined}"
+
       patchShebangs aten/src/ATen/native/transformers/hip/flash_attn/ck/add_make_kernel_pt.sh
     ''
     # When possible, composable kernel as dependency, rather than built-in third-party
     + lib.optionalString (rocmSupport && !vendorComposableKernel) ''
       substituteInPlace aten/src/ATen/CMakeLists.txt \
-        --replace-fail "list(APPEND ATen_HIP_INCLUDE \''${CMAKE_CURRENT_SOURCE_DIR}/../../../third_party/composable_kernel/include)" "" \
-        --replace-fail "list(APPEND ATen_HIP_INCLUDE \''${CMAKE_CURRENT_SOURCE_DIR}/../../../third_party/composable_kernel/library/include)" ""
+        --replace-fail \
+          "list(APPEND ATen_HIP_INCLUDE \''${CMAKE_CURRENT_SOURCE_DIR}/../../../third_party/composable_kernel/include)" \
+          "" \
+        --replace-fail \
+          "list(APPEND ATen_HIP_INCLUDE \''${CMAKE_CURRENT_SOURCE_DIR}/../../../third_party/composable_kernel/library/include)" \
+          ""
     ''
     # Remove PyTorch's FindCUDAToolkit.cmake and use CMake's default.
     # NOTE: Parts of pytorch rely on unmaintained FindCUDA.cmake with custom patches to support e.g.
@@ -412,6 +467,19 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
     # until https://github.com/pytorch/pytorch/issues/76082 is addressed
     + lib.optionalString cudaSupport ''
       rm cmake/Modules/FindCUDAToolkit.cmake
+    ''
+    # NVSHMEM 3.9 moved host/nvshmem{,x}_api.h to c_api/.
+    # Use nvshmem_host.h instead, which exists since NVSHMEM 3.3.9.
+    + lib.optionalString withNvshmem ''
+      for f in torch/csrc/distributed/c10d/symm_mem/{NVSHMEMSymmetricMemory.cpp,nvshmem_team_manager.hpp}; do
+        substituteInPlace "$f" \
+          --replace-fail \
+            "#include <host/nvshmem_api.h>" \
+            "#include <nvshmem_host.h>" \
+          --replace-fail \
+            "#include <host/nvshmemx_api.h>" \
+            ""
+      done
     ''
     # Otherwise, torch compile will fail at runtime if openmp is not available
     #   torch._inductor.exc.InductorError: CppCompileError: C++ compile error
@@ -492,7 +560,8 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
     # Use NCCL when cudaSupport is enabled and nccl is available.
     USE_NCCL = setBool useSystemNccl;
     USE_SYSTEM_NCCL = finalAttrs.env.USE_NCCL;
-    USE_STATIC_NCCL = finalAttrs.env.USE_NCCL;
+    # Only read by FindNCCL.cmake (CUDA). ROCm finds RCCL through External/rccl.cmake.
+    USE_STATIC_NCCL = setBool (useSystemNccl && cudaSupport && useStaticNccl);
 
     USE_NVSHMEM = setBool withNvshmem;
 
@@ -527,13 +596,20 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
   // lib.optionalAttrs vulkanSupport {
     VULKAN_SDK = shaderc.bin;
   }
+  // lib.optionalAttrs uccSupport {
+    # cmake/External/ucc.cmake only supports a system UCC.
+    USE_UCC = setBool true;
+    USE_SYSTEM_UCC = setBool true;
+  }
+  // lib.optionalAttrs nvplSupport {
+    # cmake/Dependencies.cmake links nvpl::blas_lp64_omp from find_package(NVPL_BLAS);
+    # cmake/Modules/FindLAPACK.cmake then uses nvpl::lapack_lp64_omp from find_package(NVPL_LAPACK).
+    BLAS = "NVPL";
+  }
   // lib.optionalAttrs rocmSupport {
     AOTRITON_INSTALLED_PREFIX = "${rocmPackages.aotriton}";
     # Don't copy AOTriton to output, load from AOTriton package
     BUILD_AOTRITON_INTO_WHEEL = false;
-    # Broken HIP flag setup, fails to compile due to not finding rocthrust
-    # Only supports gfx942 so let's turn it off for now
-    USE_FBGEMM_GENAI = setBool false;
   };
 
   cmakeFlags = [
@@ -554,6 +630,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
 
   preBuild = ''
     export MAX_JOBS=$NIX_BUILD_CORES
+    export TERM=dumb
   '';
 
   preFixup = ''
@@ -601,8 +678,8 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
   ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
 
   buildInputs = [
-    blas
-    blas.provider
+    (if nvplSupport then cudaPackages.nvpl_blas else blas)
+    (if nvplSupport then cudaPackages.nvpl_lapack else blas.provider)
   ]
   # Including openmp leads to two copies being used on ARM, which segfaults.
   # https://github.com/pytorch/pytorch/issues/149201#issuecomment-2776842320
@@ -627,7 +704,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
     ++ lists.optionals useSystemNccl [
       # Some platforms do not support NCCL (i.e., Jetson)
       (lib.getDev nccl) # Provides nccl.h
-      (lib.getOutput "static" nccl) # Provides static library
+      (if useStaticNccl then lib.getOutput "static" nccl else lib.getLib nccl)
     ]
     ++ lists.optionals withNvshmem [
       cudaPackages.libnvshmem
@@ -641,8 +718,14 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
   ++ lib.optionals rocmSupport [ rocmPackages.llvm.openmp ]
   ++ lib.optionals (cudaSupport || rocmSupport) [ effectiveMagma ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [ numactl ]
+  # MPS code uses MTLLanguageVersion3_2/4_0, only declared in the macOS 26 SDK
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_26 ]
   ++ lib.optionals tritonSupport [ _tritonEffective ]
   ++ lib.optionals MPISupport [ mpi ]
+  ++ lib.optionals uccSupport [
+    ucc
+    ucx
+  ]
   ++ lib.optionals rocmSupport [
     rocmtoolkit_joined
     rocmPackages.clr # Added separately so setup hook applies
@@ -673,7 +756,13 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
   ];
 
   propagatedCxxBuildInputs =
-    [ ] ++ lib.optionals MPISupport [ mpi ] ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
+    [ ]
+    ++ lib.optionals MPISupport [ mpi ]
+    ++ lib.optionals uccSupport [
+      ucc
+      ucx
+    ]
+    ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
 
   # Tests take a long time and may be flaky, so just sanity-check imports
   doCheck = false;
@@ -800,7 +889,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
       ;
     cudaCapabilities = if cudaSupport then supportedCudaCapabilities else [ ];
     # At least for 1.10.2 `torch.fft` is unavailable unless BLAS provider is MKL. This attribute allows for easy detection of its availability.
-    blasProvider = blas.provider;
+    inherit blasProvider;
     triton = _tritonEffective;
     # To help debug when a package is broken due to CUDA support
     inherit brokenConditions;

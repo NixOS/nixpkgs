@@ -19,7 +19,6 @@ buildPythonPackage (finalAttrs: {
   pname = "ffpyplayer";
   version = "4.5.3";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "matham";
@@ -70,6 +69,6 @@ buildPythonPackage (finalAttrs: {
     description = "A cython implementation of an ffmpeg based player";
     homepage = "https://github.com/matham/ffpyplayer";
     license = lib.licenses.lgpl3Only;
-    maintainers = with lib.maintainers; [ drupol ];
+    maintainers = [ ];
   };
 })

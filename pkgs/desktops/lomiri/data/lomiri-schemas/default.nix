@@ -14,13 +14,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "lomiri-schemas";
-  version = "0.1.13";
+  version = "0.1.14";
 
   src = fetchFromGitLab {
     owner = "ubports";
     repo = "development/core/lomiri-schemas";
     tag = finalAttrs.version;
-    hash = "sha256-Mc58ZXLFbJ+52hZkKpymnWFgjuDYSU2K2Xlgi+B69Rw=";
+    hash = "sha256-GUFiaRNmo4HyzoFzPJkHIYjDefa9AVBO8OHXtinbD/0=";
   };
 
   strictDeps = true;

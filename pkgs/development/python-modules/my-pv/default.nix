@@ -12,7 +12,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "my-pv";
-  version = "0.0.13";
+  version = "0.0.18";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -21,8 +21,14 @@ buildPythonPackage (finalAttrs: {
     owner = "my-PV";
     repo = "py-mypv";
     tag = finalAttrs.version;
-    hash = "sha256-qzVm5L9C5dlaZA45kbrEGxWGDqFmM5HljU3b+YDk7C0=";
+    hash = "sha256-gnEnF5escpUfeCPEAA3P76oJoMNunmIshFZER01KU2M=";
   };
+
+  pythonRelaxBuildSystem = [ "hatchling" ];
+
+  pythonRelaxDeps = [
+    "aiohttp"
+  ];
 
   build-system = [
     hatch-vcs

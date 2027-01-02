@@ -9,15 +9,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "linecast";
-  version = "2.9.2";
+  version = "2.16.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ashuttl";
     repo = "linecast";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/+LPNmfpLvAPC6xxQRXx/rOrcpZixyCJ/VCvKW9hI18=";
+    hash = "sha256-DE9vfsDDRcYdOEoUxYP0axjFhi/iE6HYSdO0AKZ/Uqk=";
   };
 
   build-system = [
@@ -44,9 +43,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   meta = {
     mainProgram = "linecast";
-    description = "Weather, tides, the sun, the moon, and maps, in your terminal. The Old Farmer's Almanac meets Minitel";
+    description = "Weather, tides, the sun, the moon, maps, and a planetarium, in your terminal. The Old Farmer's Almanac meets Minitel";
     longDescription = ''
-      linecast turns free public data into six live, mouse-friendly terminal apps.
+      linecast turns free public data into seven live, mouse-friendly terminal apps.
       It is pure Python, has no dependencies on macOS or Linux (and just two on Windows),
       tries to match your terminal theme (on macOS and Linux), and needs no account or API key.
     '';

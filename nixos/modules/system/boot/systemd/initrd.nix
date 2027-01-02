@@ -71,6 +71,7 @@ let
     "initrd-root-fs.target"
     "initrd-switch-root.service"
     "initrd-switch-root.target"
+    "initrd-usr-fs.target"
     "initrd.target"
     "kexec.target"
     "kmod-static-nodes.service"
@@ -97,6 +98,7 @@ let
     "systemd-factory-reset-complete.service"
     "factory-reset-now.target"
     "systemd-fsck@.service"
+    "systemd-loop@.service"
     "systemd-halt.service"
     "systemd-hibernate-resume.service"
     "systemd-journald-audit.socket"
@@ -108,6 +110,7 @@ let
     "systemd-poweroff.service"
     "systemd-reboot.service"
     "systemd-sysctl.service"
+    "systemd-validatefs@.service"
     "timers.target"
     "umount.target"
     "systemd-bsod.service"
@@ -168,6 +171,14 @@ let
   initialRamdisk = pkgs.makeInitrdNG {
     name = "initrd-${kernel-name}";
     inherit (config.boot.initrd) compressor compressorArgs prepend;
+
+    # Merged /usr layout, otherwise systemd taints the initrd with
+    # unmerged-usr and unmerged-bin.
+    symlinks = {
+      "/bin" = "usr/bin";
+      "/sbin" = "usr/bin";
+      "/usr/sbin" = "bin";
+    };
 
     contents = lib.filter (
       { source, enable, ... }: (!lib.elem source cfg.suppressedStorePaths) && enable
@@ -543,10 +554,12 @@ in
         pkgs.bashInteractive
       ];
       extraBin = {
-        less = "${pkgs.less}/bin/less";
         mount = "${cfg.package.util-linux}/bin/mount";
         umount = "${cfg.package.util-linux}/bin/umount";
         fsck = "${cfg.package.util-linux}/bin/fsck";
+      }
+      // lib.optionalAttrs (cfg.shell.enable && config.programs.less.enable) {
+        less = lib.getExe config.programs.less.package;
       };
 
       managerEnvironment.PATH = "/bin:/sbin";
@@ -572,10 +585,7 @@ in
           in
           "root:${if access then passwd else "*"}:::::::";
 
-        "/bin".source = "${initrdBinEnv}/bin";
-        "/sbin".source = "${initrdBinEnv}/sbin";
         "/usr/bin".source = "${initrdBinEnv}/bin";
-        "/usr/sbin".source = "${initrdBinEnv}/sbin";
 
         "/etc/os-release".source = config.boot.initrd.osRelease;
         "/etc/initrd-release".source = config.boot.initrd.osRelease;
@@ -610,9 +620,11 @@ in
         "${cfg.package}/lib/systemd/systemd-shutdown"
         "${cfg.package}/lib/systemd/systemd-sulogin-shell"
         "${cfg.package}/lib/systemd/systemd-sysctl"
+        "${cfg.package}/lib/systemd/systemd-validatefs"
         "${cfg.package}/lib/systemd/systemd-bsod"
         "${cfg.package}/lib/systemd/systemd-sysroot-fstab-check"
         "${cfg.package}/lib/systemd/systemd-factory-reset"
+        "${cfg.package}/bin/systemd-dissect"
 
         # generators
         "${cfg.package}/lib/systemd/system-generators/systemd-debug-generator"
@@ -642,7 +654,11 @@ in
         "${pkgs.bashNonInteractive}/bin"
       ]
       ++ jobScripts
-      ++ [ unitEnv ]
+      ++ [
+        unitEnv
+        # initrdBin packages may be referenced by store path
+        initrdBinEnv
+      ]
       ++ map (c: removeAttrs c [ "text" ]) (builtins.attrValues cfg.contents)
       ++ lib.optional (pkgs.stdenv.hostPlatform.libc == "glibc") "${pkgs.glibc}/lib/libnss_files.so.2";
 
@@ -797,11 +813,6 @@ in
       services.initrd-switch-root =
         if config.system.nixos-init.enable then
           {
-            path = [
-              cfg.package
-              cfg.package.util-linux
-              config.system.nixos-init.package
-            ];
             serviceConfig = {
               ExecStart = [
                 ""

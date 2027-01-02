@@ -8,13 +8,13 @@
 
 mkTclDerivation (finalAttrs: {
   pname = "pgtcl";
-  version = "3.3.1";
+  version = "3.3.2";
 
   src = fetchFromGitHub {
     owner = "flightaware";
     repo = "Pgtcl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+1qwU5ukbaeTHoOIIj1xU9XR7AvtkHnssIcNLLFDLjY=";
+    hash = "sha256-IN1qKDEjzNJG0J0ZygCSLD4sxhFCUvZUhfxC8+SqtHY=";
   };
 
   nativeBuildInputs = [

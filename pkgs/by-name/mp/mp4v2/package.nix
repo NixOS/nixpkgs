@@ -1,38 +1,88 @@
 {
-  stdenv,
-  lib,
+  autoreconfHook,
+  dejagnu,
   fetchFromGitHub,
+  help2man,
+  lib,
+  nix-update-script,
+  pkg-config,
+  pkgConfigCheckHook,
+  stdenv,
+  versionCheckHook,
 }:
-
+let
+  inherit (lib.lists) optional;
+  canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "mp4v2";
-  version = "5.0.1";
+  version = "2.1.4";
 
   src = fetchFromGitHub {
-    # 2020-06-20: THE current upstream, maintained and used in distros fork.
-    owner = "TechSmith";
+    owner = "enzo1982";
     repo = "mp4v2";
-    rev = "Release-ThirdParty-MP4v2-${finalAttrs.version}";
-    sha256 = "sha256-OP+oVTH9pqYfHtYL1Kjrs1qey/J40ijLi5Gu8GJnvSY=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-7MNKAsIc0ngCLkt7AZNIHQIL8PZFRpP/pSn62IsdCcQ=";
   };
 
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=narrowing";
+  outputs = [
+    "out"
+    "dev"
+    "lib"
+  ]
+  ++ optional canExecute "man";
 
-  # `faac' expects `mp4.h'.
-  postInstall = "ln -s mp4v2/mp4v2.h $out/include/mp4.h";
+  __structuredAttrs = true;
+  strictDeps = true;
+
+  nativeBuildInputs = [
+    autoreconfHook
+    pkg-config
+  ]
+  ++ optional canExecute help2man;
+
+  makeFlags = optional (!canExecute) "man1_MANS=";
 
   enableParallelBuilding = true;
 
+  doCheck = true;
+  nativeCheckInputs = [ dejagnu ];
+
+  doInstallCheck = true;
+  nativeInstallCheckInputs = [
+    pkgConfigCheckHook
+    versionCheckHook
+  ];
+  pkgConfigModules = [ "mp4v2" ];
+  versionCheckProgram = "${placeholder "out"}/bin/mp4file";
+
+  passthru.updateScript = nix-update-script { };
+
   meta = {
-    description = "Provides functions to read, create, and modify mp4 files";
+    inherit (finalAttrs) pkgConfigModules;
+    changelog = "https://github.com/enzo1982/mp4v2/releases/tag/${finalAttrs.src.tag}";
+    description = "Library and tools to read, create, and modify MP4 files";
     longDescription = ''
-      MP4v2 library provides an API to work with mp4 files
-      as defined by ISO-IEC:14496-1:2001 MPEG-4 Systems.
-      This container format is derived from Apple's QuickTime format.
+      The MP4v2 library provides an API to create and modify MP4 files as
+      defined by ISO-IEC:14496-1:2001 MPEG-4 Systems. This file format is
+      derived from Apple's QuickTime file format that has been used as a
+      multimedia file format in a variety of platforms and applications. It
+      is a very powerful and extensible format that can accommodate
+      practically any type of media.
     '';
-    homepage = "https://github.com/TechSmith/mp4v2";
-    maintainers = [ lib.maintainers.Anton-Latukha ];
+    homepage = "https://mp4v2.org";
+    license =
+      with lib.licenses;
+      AND [
+        bsd2
+        bsd3
+        isc
+        mpl11
+      ];
+    maintainers = with lib.maintainers; [
+      Anton-Latukha
+      connor-grady
+    ];
     platforms = lib.platforms.unix;
-    license = lib.licenses.mpl11;
   };
 })

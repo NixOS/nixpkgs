@@ -6,8 +6,9 @@
   ninja,
   openssl,
   fetchFromGitHub,
+  versionCheckHook,
+  testers,
 }:
-
 stdenv.mkDerivation (finalAttrs: {
   pname = "open-isns";
   version = "0.103";
@@ -15,8 +16,8 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "open-iscsi";
     repo = "open-isns";
-    rev = "v${finalAttrs.version}";
-    sha256 = "sha256-buqQMsoxRCbWiBDq0XAg93J7bjbdxeIernV8sDVxCAA=";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-buqQMsoxRCbWiBDq0XAg93J7bjbdxeIernV8sDVxCAA=";
   };
 
   # The location of /var/lib is not made configurable in the meson.build file
@@ -31,6 +32,9 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
   ];
   propagatedBuildInputs = [ openssl ];
+
+  strictDeps = true;
+
   outputs = [
     "out"
     "lib"
@@ -41,9 +45,17 @@ stdenv.mkDerivation (finalAttrs: {
   configureFlags = [ "--enable-shared" ];
 
   mesonFlags = [
-    "-Dslp=disabled" # openslp is not maintained and labeled unsafe
-    "-Dsystemddir=${placeholder "out"}/lib/systemd"
+    (lib.mesonEnable "slp" false) # openslp is not maintained and labeled unsafe
+    (lib.mesonOption "systemddir" "${placeholder "out"}/lib/systemd")
   ];
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
+  versionCheckProgram = "${placeholder "out"}/bin/isnsadm";
+
+  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "iSNS server and client for Linux";
@@ -51,5 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
     homepage = "https://github.com/open-iscsi/open-isns";
     platforms = lib.platforms.linux;
     maintainers = [ lib.maintainers.markuskowa ];
+    pkgConfigModules = [ "libisns" ];
   };
 })

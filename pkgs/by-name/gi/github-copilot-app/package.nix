@@ -5,6 +5,7 @@
   dpkg,
   undmg,
   autoPatchelfHook,
+  patchelfUnstable,
   wrapGAppsHook3,
   alsa-lib,
   gtk3,
@@ -19,6 +20,7 @@
   libsoup_3,
   openssl_3_5,
   libayatana-appindicator,
+  libpulseaudio,
 }:
 
 let
@@ -51,6 +53,7 @@ stdenv.mkDerivation {
     lib.optionals stdenv.hostPlatform.isLinux [
       dpkg
       autoPatchelfHook
+      patchelfUnstable
       wrapGAppsHook3
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [
@@ -71,11 +74,19 @@ stdenv.mkDerivation {
     libsoup_3
     openssl_3_5
     libayatana-appindicator
+    libpulseaudio
     stdenv.cc.cc.lib
   ];
 
   runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
     libayatana-appindicator
+  ];
+
+  # Microsoft.AI.Foundry.Local.Core.so dlopen()s libssl; its RUNPATH is only $ORIGIN,
+  # and autoPatchelf replaces it, so re-add $ORIGIN for the bundled libonnxruntime.so.
+  appendRunpaths = lib.optionals stdenv.hostPlatform.isLinux [
+    "$ORIGIN"
+    "${lib.getLib openssl_3_5}/lib"
   ];
 
   dontStrip = true;
@@ -109,8 +120,11 @@ stdenv.mkDerivation {
         mv usr/bin/github $out/bin/github-copilot-app
         cp usr/bin/git-credential-copilot $out/bin/
 
+        # Rename desktop file to match the executable/app_id for Wayland icon lookup
+        mv "$out/share/applications/GitHub Copilot.desktop" "$out/share/applications/github-copilot-app.desktop"
+
         # Update desktop file to use the new executable name
-        substituteInPlace $out/share/applications/*.desktop \
+        substituteInPlace "$out/share/applications/github-copilot-app.desktop" \
           --replace-fail "Exec=github" "Exec=github-copilot-app" \
           --replace-fail "StartupWMClass=github" "StartupWMClass=github-copilot-app"
       ''

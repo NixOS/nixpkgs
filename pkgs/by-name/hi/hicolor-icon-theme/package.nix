@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     domain = "gitlab.freedesktop.org";
     owner = "xdg";
     repo = "default-icon-theme";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-uoB7u/ok7vMxKDl8pINdnV9VsvmsntBcZuz3Q4zGz7M=";
   };
 
@@ -33,12 +33,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   setupHook = ./setup-hook.sh;
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 
   meta = {
     description = "Default fallback theme used by implementations of the icon theme specification";
     homepage = "https://www.freedesktop.org/wiki/Software/icon-theme/";
-    changelog = "https://gitlab.freedesktop.org/xdg/default-icon-theme/-/blob/${finalAttrs.src.rev}/NEWS";
+    changelog = "https://gitlab.freedesktop.org/xdg/default-icon-theme/-/blob/${finalAttrs.src.tag}/NEWS";
     platforms = lib.platforms.unix;
     license = lib.licenses.gpl2Only;
     pkgConfigModules = [ "default-icon-theme" ];

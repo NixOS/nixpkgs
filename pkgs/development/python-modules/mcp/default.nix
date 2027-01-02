@@ -36,11 +36,10 @@
   griffelib,
   inline-snapshot,
   logfire,
-  opentelemetry-sdk,
   pytest-asyncio,
   pytest-examples,
   pytest-xdist,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pyyaml,
   trio,
   zensical,
@@ -50,7 +49,6 @@ buildPythonPackage (finalAttrs: {
   pname = "mcp";
   version = "2.3.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "modelcontextprotocol";
@@ -100,11 +98,10 @@ buildPythonPackage (finalAttrs: {
     griffelib
     inline-snapshot
     logfire
-    opentelemetry-sdk
     pytest-asyncio
-    pytest-examples
     pytest-xdist
-    pytestCheckHook
+    pytest9_1CheckHook
+    pytest-examples
     pyyaml
     trio
     zensical

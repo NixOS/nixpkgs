@@ -2,22 +2,25 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  buildGoModule,
+  fetchGoModules,
   cmake,
   go,
   icu,
   mpv-unwrapped,
   nix-update-script,
   qt6,
+  qxmpp,
+  tzdata,
   versionCheckHook,
   wrapGAppsHook4,
   writableTmpDirAsHomeHook,
   zlib,
+  withXmpp ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "rssguard";
-  version = "5.2.5";
+  version = "5.3.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -26,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "martinrotter";
     repo = "rssguard";
     tag = finalAttrs.version;
-    hash = "sha256-Q1TRIBvFWrc2+TdlmsRCWkMM916VGbkXIWnQ6QREn/o=";
+    hash = "sha256-3gdDiq/OkTL0wxTwwiP6jMrB8fis4b8Mo0/LCitaS38=";
     fetchSubmodules = true;
   };
 
@@ -55,15 +58,21 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals stdenv.hostPlatform.isLinux [
     mpv-unwrapped
+  ]
+  ++ lib.optionals withXmpp [
+    qxmpp
   ];
 
   cmakeFlags = [
     (lib.cmakeBool "IS_DEVBUILD" false)
+    (lib.cmakeBool "NO_UPDATE_CHECK" true)
     (lib.cmakeBool "ENABLE_ICU" true)
     (lib.cmakeBool "ENABLE_COMPRESSED_SITEMAP" true)
     (lib.cmakeBool "ENABLE_MEDIAPLAYER_LIBMPV" stdenv.hostPlatform.isLinux)
     (lib.cmakeBool "ENABLE_MEDIAPLAYER_QTMULTIMEDIA" stdenv.hostPlatform.isDarwin)
-    (lib.cmakeBool "ENABLE_TESTING" true)
+    (lib.cmakeBool "BUILD_XMPP_PLUGIN" withXmpp)
+    (lib.cmakeBool "USE_SYSTEM_QXMPP" true)
+    (lib.cmakeBool "ENABLE_TESTING" finalAttrs.doCheck)
   ]
   ++
     # Plugins are looked up in <bindir>/../${CMAKE_INSTALL_LIBDIR}/rssguard, so it must be relative
@@ -93,7 +102,12 @@ stdenv.mkDerivation (finalAttrs: {
     ln -s $out/Applications/rssguard.app/Contents/MacOS/{rssguard,rssguard-article-extractor} $out/bin/
   '';
 
-  doCheck = true;
+  # App-level tests segfault on darwin
+  doCheck = !stdenv.hostPlatform.isDarwin;
+  # calendar tests need time zone data
+  preCheck = ''
+    export TZDIR=${tzdata}/share/zoneinfo
+  '';
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckKeepEnvironment = "HOME QT_QPA_PLATFORM";
@@ -102,13 +116,12 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    goModules =
-      (buildGoModule {
-        pname = "rssguard-article-extractor";
-        inherit (finalAttrs) version src;
-        modRoot = "resources/scripts/standalone/article-extractor";
-        vendorHash = "sha256-SUwNdHh9XAgX/2Jm0LK8kNjNZNu/1kRuk7/ew2WI3rg=";
-      }).goModules;
+    goModules = fetchGoModules {
+      pname = "rssguard-article-extractor";
+      inherit (finalAttrs) version src;
+      modRoot = "resources/scripts/standalone/article-extractor";
+      hash = "sha256-mPDbd7OCzFo9yugpzpkT4yMDekieOoyOiTV+leHWqfw=";
+    };
     updateScript = nix-update-script { };
   };
 

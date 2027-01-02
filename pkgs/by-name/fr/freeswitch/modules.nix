@@ -99,7 +99,6 @@ in
     bv = mk "codecs/mod_bv" [ ];
     clearmode = mk "codecs/mod_clearmode" [ ];
     codec2 = mk "codecs/mod_codec2" [ ];
-    com_g729 = mk "codecs/mod_com_g729" [ ];
     dahdi_codec = mk "codecs/mod_dahdi_codec" [ ];
     g723_1 = mk "codecs/mod_g723_1" [ ];
     g729 = mk "codecs/mod_g729" [ ];

@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    make PREFIX=$out $makeFlags install.{bin,doc}
+    make PREFIX=$out "''${makeFlags[@]}" install.{bin,doc}
 
     runHook postInstall
   '';

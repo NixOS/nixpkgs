@@ -44,7 +44,7 @@ getcmakehash() {
     local var="$1" text="$2"
     local hex
     hex="$(getcmakevar "$var" "$text" | sed -e 's/^SHA256=//')"
-    nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$hex"
+    nix-hash --to-sri --type sha256 "$hex"
 }
 
 attr="${UPDATE_NIX_ATTR_PATH:-curl-impersonate}"

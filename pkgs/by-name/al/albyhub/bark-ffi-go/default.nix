@@ -42,6 +42,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     homepage = "https://gitlab.com/ark-bitcoin/bark-ffi-bindings";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
-    maintainers = with lib.maintainers; [ bleetube ];
+    maintainers = [ ];
   };
 })

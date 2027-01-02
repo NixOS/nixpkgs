@@ -115,10 +115,6 @@ The primary benefit of this is to remove a dependency on perl.
 
 ## Manage users and groups with `userborn` {#sec-userborn}
 
-::: {.note}
-This is experimental.
-:::
-
 Like systemd-sysusers, Userborn doesn't depend on Perl but offers some more
 advantages over systemd-sysusers:
 

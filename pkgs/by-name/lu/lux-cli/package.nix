@@ -6,6 +6,7 @@
   gpgme,
   installShellFiles,
   lib,
+  libgit2_2,
   libgpg-error,
   lua5_5,
   makeWrapper,
@@ -15,22 +16,23 @@
   pkg-config,
   rustPlatform,
   versionCheckHook,
+  zstd,
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "lux-cli";
 
-  version = "0.48.0";
+  version = "0.55.13";
 
   src = fetchFromGitHub {
     owner = "lumen-oss";
     repo = "lux";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-b/US+JEBlL1pmKXa1eKDhHbk0UCnmGN168QiXHVAOrg=";
+    hash = "sha256-1gkkezcyNS7UCmcjn7kGtych4HWXw4JJuqDtwwElhB4=";
   };
 
   buildAndTestSubdir = "lux-cli";
 
-  cargoHash = "sha256-YzMScZoiqDyQTc3kF4YxdAkqIdhlqQnyYMYop6yZ1zg=";
+  cargoHash = "sha256-nIaswWvw6zb7bsrdqVZ4YzH10APEngwMYof5f//G5jQ=";
 
   nativeInstallCheckInputs = [
     versionCheckHook
@@ -48,8 +50,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     gnupg
     gpgme
+    libgit2_2
     libgpg-error
     openssl
+    zstd
   ];
 
   env = {
@@ -91,10 +95,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
       installShellCompletion target/dist/lx.{bash,fish} --zsh target/dist/_lx
   '';
 
+  # unit tests bind localhost
+  __darwinAllowLocalNetworking = true;
+
   meta = {
-    description = "Luxurious package manager for Lua";
+    description = "Luxurious package manager for Lua and Luau";
     longDescription = ''
-      A modern package manager for Lua.
+      A modern package manager for Lua and Luau.
       compatible with luarocks.org and the Rockspec specification,
       with first-class support for Nix and Neovim.
     '';

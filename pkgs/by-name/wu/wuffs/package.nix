@@ -20,6 +20,8 @@ buildGoModule (finalAttrs: {
   pname = "wuffs";
   version = "0.3.6";
 
+  __structuredAttrs = true;
+
   outputs = [
     "out"
     "dev"
@@ -75,10 +77,12 @@ buildGoModule (finalAttrs: {
     description = "memory-safe programming language and standard library for wrangling untrusted data";
     mainProgram = "wuffs";
     pkgConfigModules = [ "wuffs" ];
-    license = with lib.licenses; [
-      mit
-      asl20
-    ];
+    license =
+      with lib.licenses;
+      OR [
+        mit
+        asl20
+      ];
     maintainers = with lib.maintainers; [ schembriaiden ];
   };
 })

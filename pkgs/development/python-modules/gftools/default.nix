@@ -28,7 +28,7 @@
   networkx,
   ninja,
   opentype-feature-freezer,
-  ots-python,
+  opentype-sanitizer,
   packaging,
   paintcompiler,
   pillow,
@@ -60,16 +60,14 @@ let
 in
 buildPythonPackage rec {
   pname = "gftools";
-  version = "0.10.4";
+  version = "0.10.11";
   pyproject = true;
-
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "googlefonts";
     repo = "gftools";
     tag = "v${version}";
-    hash = "sha256-vy7OToJcTsTbCqOuaPxxoz0yL8CIMMFJSXLzeKD3ZY8=";
+    hash = "sha256-U04YhhphXypfilOHTgyv4XMUHxE+P/ocaHm+gH6JBnw=";
   };
 
   postPatch = ''
@@ -146,7 +144,7 @@ buildPythonPackage rec {
     nanoemoji
     networkx
     ninja
-    ots-python
+    opentype-sanitizer
     packaging
     pillow
     protobuf

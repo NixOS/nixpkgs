@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pngtools";
-  version = "1.3";
+  version = "1.4";
 
   src = fetchFromGitHub {
     owner = "mikalstill";
     repo = "pngtools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2V4er/33z3rII8HdnVgaggG0aZjWlFgsRuBWzhvL8cE=";
+    hash = "sha256-RhaDoVXq9k4yuDi0XmdgLTLLmnvrebe2Xgck3yeIaJc=";
   };
 
   # we have docbook dtd 4.5 packaged, but not 4.4. 4.5 seems to work good enough.

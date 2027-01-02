@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libiec61850";
-  version = "1.6.2.1";
+  version = "1.6.3";
 
   src = fetchFromGitHub {
     owner = "mz-automation";
     repo = "libiec61850";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-jahJ08qOfw3V57gxRSK5fX5MszgKXQVjtDvBPGf776E=";
+    hash = "sha256-2P+u9++XzwZ/U9pndFcc7MPDdOXSAwXOYIBBw3pmEB8=";
   };
 
   separateDebugInfo = true;

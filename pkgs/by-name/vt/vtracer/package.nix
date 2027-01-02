@@ -6,22 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "vtracer";
-  version = "0.6.15";
+  version = "1.0.0";
 
   src = fetchFromGitHub {
     owner = "visioncortex";
     repo = "vtracer";
     tag = finalAttrs.version;
-    hash = "sha256-A575QnbituecxIX0mm7bOMC+V8jeWB4j3A2iWgDKBts=";
+    hash = "sha256-qvckgy6lk6X9CrTQDQDrZjhlcW6rvvxMdejCgg7K88s=";
   };
 
-  cargoLock = {
-    lockFile = ./Cargo.lock;
-  };
-
-  postPatch = ''
-    ln -s ${./Cargo.lock} Cargo.lock
-  '';
+  cargoHash = "sha256-JAe3F3gqwMvywczJVeeUYR1M54acbml0z+l+2g0gX/o=";
 
   meta = {
     description = "Raster to Vector Graphics Converter";

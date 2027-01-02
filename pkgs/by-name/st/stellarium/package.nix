@@ -2,7 +2,6 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  fetchpatch,
   cmake,
   perl,
   wrapGAppsHook3,
@@ -13,8 +12,8 @@
   libnova,
   exiv2,
   nlopt,
-  testers,
-  xvfb-run,
+  versionCheckHook,
+  writableTmpDirAsHomeHook,
   gitUpdater,
   md4c,
   withQtWebEngine ? lib.meta.availableOn stdenv.hostPlatform qt6.qtwebengine,
@@ -22,21 +21,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "stellarium";
-  version = "26.3";
+  version = "26.4";
 
   src = fetchFromGitHub {
     owner = "Stellarium";
     repo = "stellarium";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-eEq5ubQLF2VaukpLG0pHSbIudChZwEIUdRteeY7VbpI=";
+    hash = "sha256-r+UEgrlOEUatHafN6fjZDbztp9A9mxCjKny3RYBUjIY=";
   };
-
-  patches = [
-    (fetchpatch {
-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/stellarium/-/raw/ab559b6e9349569278f83c2dfc83990e971a8cb2/qt-6.10.patch";
-      hash = "sha256-a7zC9IQOj93VnPy8Bj/fLe4oJux7I4Edgj5OaKI4TZU=";
-    })
-  ];
 
   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace CMakeLists.txt \
@@ -45,6 +37,9 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace src/CMakeLists.txt \
       --replace-fail "\''${_qt_bin_dir}/../" "${qt6.qtmultimedia}/lib/qt-6/"
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     cmake
@@ -60,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtpositioning
     qt6.qtmultimedia
     qt6.qtserialport
+    qt6.qtspeech
     calcmysky
     qt6Packages.qxlsx
     indilib
@@ -75,15 +71,16 @@ stdenv.mkDerivation (finalAttrs: {
     qt6.qtwebengine
   ];
 
-  preConfigure = ''
-    export SOURCE_DATE_EPOCH=$(date -d 20${lib.versions.major finalAttrs.version}0101 +%s)
-  ''
-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
     export LC_ALL=en_US.UTF-8
   '';
 
   # fatal error: 'QtSerialPort/QSerialPortInfo' file not found
   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-F${qt6.qtserialport}/lib";
+
+  cmakeFlags = [ (lib.cmakeBool "ENABLE_TESTING" true) ];
+
+  doCheck = true;
 
   dontWrapGApps = true;
 
@@ -95,25 +92,22 @@ stdenv.mkDerivation (finalAttrs: {
     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
   '';
 
-  passthru = {
-    tests.version = testers.testVersion {
-      package = finalAttrs.finalPackage;
-      command = ''
-        # Create a temporary home directory because stellarium aborts with an
-        # error if it can't write some configuration files.
-        tmpdir=$(mktemp -d)
+  nativeInstallCheckInputs = [
+    versionCheckHook
+    writableTmpDirAsHomeHook
+  ];
+  doInstallCheck = true;
+  # The unit tests and `stellarium --version` need a Qt platform, but the sandbox has no display.
+  env.QT_QPA_PLATFORM = "offscreen";
+  versionCheckKeepEnvironment = "HOME QT_QPA_PLATFORM";
 
-        # stellarium can't be run in headless mode, therefore we need xvfb-run.
-        HOME="$tmpdir" ${lib.getExe xvfb-run} stellarium --version
-      '';
-    };
-    updateScript = gitUpdater { rev-prefix = "v"; };
-  };
+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 
   meta = {
     description = "Free open-source planetarium";
     mainProgram = "stellarium";
     homepage = "https://stellarium.org/";
+    changelog = "https://github.com/Stellarium/stellarium/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.gpl2Plus;
     platforms = lib.platforms.unix;
     maintainers = with lib.maintainers; [ kilianar ];

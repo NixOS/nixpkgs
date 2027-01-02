@@ -6,6 +6,7 @@
   glib,
   gtk4,
   libadwaita,
+  libgit2,
   libx11,
   libxtst,
   pkg-config,
@@ -14,13 +15,13 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "lan-mouse";
-  version = "0.11.0";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "feschber";
     repo = "lan-mouse";
     rev = "v${version}";
-    hash = "sha256-6EqA9WfiukOymUT4FkNdMvzmFKByW0LLoI/9sv4TzBU=";
+    hash = "sha256-MOi5SXB1dWGXVWRPhxq9sqQ31eSXhJ4/wAJBvnPonpM=";
   };
 
   nativeBuildInputs = [
@@ -32,11 +33,12 @@ rustPlatform.buildRustPackage rec {
     glib
     gtk4
     libadwaita
+    libgit2
     libx11
     libxtst
   ];
 
-  cargoHash = "sha256-Lxs0qWvNAv4KCeJ+cDBYBzwlbJfQJshcxPRdg9w0szc=";
+  cargoHash = "sha256-Zz1jmLpA9MZex4Thzp3WFkEJIkf7MFC0szmxoTt380M=";
 
   postInstall = ''
     install -Dm444 de.feschber.LanMouse.desktop -t $out/share/applications

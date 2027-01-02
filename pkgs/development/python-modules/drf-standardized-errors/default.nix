@@ -16,7 +16,6 @@ buildPythonPackage (finalAttrs: {
   pname = "drf-standardized-errors";
   version = "0.16.0";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "ghazi-git";
@@ -24,6 +23,8 @@ buildPythonPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-M1wJIsrs4cimtG3bJloIycHnogEPFpvDRD+3u7Th9uQ=";
   };
+
+  pythonRelaxBuildSystem = [ "flit-core" ];
 
   build-system = [ flit-core ];
 

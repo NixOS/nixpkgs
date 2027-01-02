@@ -20,11 +20,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "foxglove-studio";
-  version = "3.4.0";
+  version = "3.8.0";
 
   src = fetchurl {
     url = "https://get.foxglove.dev/desktop/v${finalAttrs.version}/foxglove-studio-${finalAttrs.version}-linux-amd64.deb";
-    hash = "sha256-cGCsitbM9oIgtdOjV7n1zEEj486PCkt+jihCaYpZkqo=";
+    hash = "sha256-ZZ7Q+5zCT95MqJL2l9OTRUfx0GXDOULPPHokeISBVPU=";
   };
 
   nativeBuildInputs = [

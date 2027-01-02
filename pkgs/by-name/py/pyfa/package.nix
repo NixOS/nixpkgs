@@ -11,7 +11,7 @@
   copyDesktopItems,
 }:
 let
-  version = "2.69.3";
+  version = "2.71.0";
 in
 python3Packages.buildPythonApplication rec {
   inherit version;
@@ -22,10 +22,15 @@ python3Packages.buildPythonApplication rec {
     owner = "pyfa-org";
     repo = "Pyfa";
     tag = "v${version}";
-    hash = "sha256-HwxTAZd3R8SdnruE6Qq/dAzE7pQw6/Y0vXcFcVsJq7A=";
+    hash = "sha256-Aty2zvxhNQGX1qmC/fB76uY7XBn35XKtqzJaEyoMeBc=";
   };
 
-  patches = [ ./dark-theme-wxpython-4.2-compat.patch ];
+  patches = [
+    ./dark-theme-wxpython-4.2-compat.patch
+    # python-jose is marked insecure (CVE-2026-120459) and has no fixed release
+    # https://github.com/pyfa-org/Pyfa/pull/2835
+    ./use-pyjwt.patch
+  ];
 
   desktopItems = [
     (makeDesktopItem {
@@ -53,7 +58,7 @@ python3Packages.buildPythonApplication rec {
     pyaml
     roman
     numpy
-    python-jose
+    pyjwt
     requests-cache
     pygobject3
   ];

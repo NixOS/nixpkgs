@@ -7,16 +7,17 @@
   makeWrapper,
   dart-sass,
   git,
+  coreutils,
 }:
 
 buildGo127Module (finalAttrs: {
   pname = "shopware-cli";
-  version = "0.19.5";
+  version = "0.23.0";
   src = fetchFromGitHub {
     repo = "shopware-cli";
     owner = "shopware";
     tag = finalAttrs.version;
-    hash = "sha256-fvvGojs+NZdtz56LnIadtvQiUo8meQ72o7jytS/bnJ4=";
+    hash = "sha256-I+s1v6/DCkvJlPpQIMgzdgS0a5jUxlWSjgRXvA0G7Rg=";
   };
 
   nativeBuildInputs = [
@@ -26,9 +27,10 @@ buildGo127Module (finalAttrs: {
   nativeCheckInputs = [
     git
     dart-sass
+    coreutils
   ];
 
-  vendorHash = "sha256-quTZYiVyFtK0esZ2GryF9XbOXTUJ0xRXUyTM3EtFehw=";
+  vendorHash = "sha256-3Q31MzI01Nw5/ZXUdpICAfdINNJzMK6j02oVobH+SKc=";
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     installShellCompletion --cmd shopware-cli \

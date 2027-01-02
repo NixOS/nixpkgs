@@ -10,7 +10,8 @@
   python3 ? null,
   python3Packages ? null,
   fts,
-  nix-update-script,
+  gitUpdater,
+  testers,
 }:
 
 assert enablePython -> swig != null && python3 != null && !stdenv.hostPlatform.isStatic;
@@ -38,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3
   ]
   ++ lib.optionals enablePython [
+    python3Packages.build
     python3Packages.pip
     python3Packages.setuptools
     python3Packages.wheel
@@ -49,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
     fts
   ]
   ++ lib.optionals enablePython [ python3 ];
+
+  strictDeps = true;
 
   # drop fortify here since package uses it by default, leading to compile error:
   # command-line>:0:0: error: "_FORTIFY_SOURCE" redefined [-Werror]
@@ -117,14 +121,19 @@ stdenv.mkDerivation (finalAttrs: {
     popd
   '';
 
-  passthru.updateScript = nix-update-script {
-    extraArgs = [
-      "--version-regex"
-      "^([0-9\\.]+)$"
-    ];
+  __structuredAttrs = true;
+
+  passthru = {
+    updateScript = gitUpdater {
+      url = "https://github.com/SELinuxProject/selinux";
+      # Skips release candidates and the date tags of old releases
+      allowedVersions = "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$";
+    };
+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
   };
 
   meta = removeAttrs libsepol.meta [ "outputsToInstall" ] // {
     description = "SELinux core library";
+    pkgConfigModules = [ "libselinux" ];
   };
 })

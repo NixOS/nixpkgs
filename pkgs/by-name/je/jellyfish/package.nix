@@ -17,6 +17,11 @@ python3Packages.buildPythonApplication {
     hash = "sha256-IwqXR7oeQjFV4MGadqg1Y6a5tUYb3MdT2L6kDs5JvTo=";
   };
 
+  postPatch = ''
+    substituteInPlace setup.py \
+      --replace-fail 'name = "jellylanguage",' 'name = "jellyfish",'
+  '';
+
   build-system = [ python3Packages.setuptools ];
 
   dependencies = [ python3Packages.sympy ];

@@ -5,30 +5,40 @@
   fetchFromGitHub,
   curl,
   jq,
+  nix-update-script,
   unzip,
 }:
 
 buildDotnetModule (finalAttrs: {
   pname = "steam-lancache-prefill";
-  version = "3.6.1";
+  version = "3.7.3";
 
   src = fetchFromGitHub {
     owner = "tpill90";
     repo = "steam-lancache-prefill";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2U0DIjdihlaqaIuzt0cUk0cc3CWL7ccvWoIdHWN5ilY=";
+    hash = "sha256-OK54ouMB4Q4qXWG6HvU0N4ZU5Ipuo8H8AvYL7SJPXls=";
     fetchSubmodules = true;
   };
 
   projectFile = "SteamPrefill/SteamPrefill.csproj";
   nugetDeps = ./deps.json;
 
-  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-  dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
+  dotnet-runtime = dotnetCorePackages.aspnetcore_10_0;
 
   executables = [ "SteamPrefill" ];
 
   patches = [ ./current-dir-config.patch ];
+
+  postPatch = ''
+    substituteInPlace \
+      LancachePrefill.Common/dotnet/LancachePrefill.Common.csproj \
+      SteamPrefill/SteamPrefill.csproj \
+      --replace-fail '<TargetFramework>net8.0</' '<TargetFramework>net10.0</'
+    substituteInPlace global.json \
+      --replace-fail '"8.0.100"' '"10.0.100"'
+  '';
 
   nativeBuildInputs = [
     curl
@@ -39,6 +49,8 @@ buildDotnetModule (finalAttrs: {
   postInstall = ''
     rm -rf $out/lib/steam-lancache-prefill/update.sh
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Automatically fills a Lancache with games from Steam";

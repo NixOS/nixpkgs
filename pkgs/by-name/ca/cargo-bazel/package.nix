@@ -3,7 +3,7 @@
   stdenv,
   fetchCrate,
   rustPlatform,
-  libz,
+  zlib,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -15,7 +15,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-KWcxZxzDbiBfBpr37M6HoqHMCYXq6sTVxU9KR3PIiJc=";
   };
 
-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin libz;
+  buildInputs = lib.optional stdenv.hostPlatform.isDarwin zlib;
 
   cargoHash = "sha256-wNsGggyKL6CyldPsNADwGKm3HGfxQwjCCOdgzWcAx4g=";
 

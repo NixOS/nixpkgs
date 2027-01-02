@@ -15,14 +15,14 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "pmbootstrap";
-  version = "3.12.1";
+  version = "3.13.1";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "nura";
     repo = "pmbootstrap";
     tag = version;
-    hash = "sha256-1esDcRY9CbdvgvAyy/X4HI2F4GG0P/ddbhuNtC3etcM=";
+    hash = "sha256-yCP+X1j0U6hI+eoTII5QQXWR8B7KLmBMMB/W35ajfh4=";
     domain = "gitlab.nura.eco";
   };
 

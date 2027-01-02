@@ -41,7 +41,7 @@ stdenv.mkDerivation {
     homepage = "https://github.com/keenerd/jshon";
     description = "JSON parser designed for maximum convenience within the shell";
     mainProgram = "jshon";
-    license = lib.licenses.free;
+    license = lib.licenses.mit;
     platforms = lib.platforms.all;
     maintainers = with lib.maintainers; [ rushmorem ];
   };

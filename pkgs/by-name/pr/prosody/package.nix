@@ -38,11 +38,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "prosody";
-  version = "13.0.7"; # also update communityModules
+  version = "13.0.9"; # also update communityModules
 
   src = fetchurl {
     url = "https://prosody.im/downloads/source/prosody-${finalAttrs.version}.tar.gz";
-    hash = "sha256-9nHfPHU1xyaa/IlXnqJvwT0QBrQO9d9My3GlYBl/FRs=";
+    hash = "sha256-Pde6b1EcqtgH7hRnQXvoNTVvXAg1mgsoNfclzNV4ZMA=";
   };
 
   # A note to all those merging automated updates: Please also update this
@@ -50,8 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
   # version.
   communityModules = fetchhg {
     url = "https://hg.prosody.im/prosody-modules";
-    rev = "e80e68d68faa";
-    hash = "sha256-WYMWIlWsOywQ02gg5ywrz7G1DqnLLWLQynXHcfl2us0=";
+    rev = "ab902813457c";
+    hash = "sha256-6mzr4XSC7UeRQ/jtyTKcK9kmaY2nxHLBhM6Tpb2Tl6o=";
   };
 
   nativeBuildInputs = [ makeWrapper ];

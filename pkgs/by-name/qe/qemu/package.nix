@@ -130,6 +130,8 @@ assert lib.assertMsg (
 
 let
   hexagonSupport = hostCpuTargets == null || lib.elem "hexagon" hostCpuTargets;
+  # gnutls is required for crypto support (luks) in qemu-img and system emulators
+  gnutlsSupport = !userOnly || enableTools;
 in
 
 stdenv.mkDerivation (finalAttrs: {
@@ -182,10 +184,8 @@ stdenv.mkDerivation (finalAttrs: {
   ]
   ++ lib.optionals (!userOnly) [ dtc ];
 
-  # gnutls is required for crypto support (luks) in qemu-img
   buildInputs = [
     glib
-    gnutls
     zlib
   ]
   ++ lib.optionals (!minimal) [
@@ -249,6 +249,7 @@ stdenv.mkDerivation (finalAttrs: {
   ++ lib.optionals capstoneSupport [ capstone ]
   ++ lib.optionals valgrindSupport [ valgrind-light ]
   ++ lib.optionals brlttySupport [ brltty ]
+  ++ lib.optionals gnutlsSupport [ gnutls ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
 
   # QEMU uses Meson and Ninja but still wants Make to be the entrypoint.
@@ -314,7 +315,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   configureFlags = [
     "--disable-strip" # We'll strip ourselves after separating debug info.
-    "--enable-gnutls" # auto detection only works when building with --enable-system
+    (lib.enableFeature gnutlsSupport "gnutls") # auto detection only works when building with --enable-system
     (lib.enableFeature enableDocs "docs")
     (lib.enableFeature enableTools "tools")
     "--localstatedir=/var"

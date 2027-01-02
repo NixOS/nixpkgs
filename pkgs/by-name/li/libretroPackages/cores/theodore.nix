@@ -5,13 +5,14 @@
 }:
 mkLibretroCore {
   core = "theodore";
-  version = "0-unstable-2026-04-03";
+  version = "0-unstable-2026-12-29";
 
   src = fetchFromGitHub {
     owner = "Zlika";
     repo = "theodore";
-    rev = "121ae2513d3ee29f0aaf765a64dc086d57e7a4c7";
-    hash = "sha256-dEBjoxtX59J4pHMbLLlcJTh/R0458B9XkfvYHSGX89Q=";
+    rev = "68206f580cf64ae22c271f0aed76b79d009b6473";
+    hash = "sha256-3UXNOtXz9dQO1McdaIGJJd9xdPVXJ+2Il9NEdx5FwRc=";
+    fetchSubmodules = true;
   };
 
   makefile = "Makefile";

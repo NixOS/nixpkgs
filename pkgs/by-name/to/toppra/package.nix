@@ -16,17 +16,20 @@
 
   # checkInputs
   gtest,
+
+  nix-update-script,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "toppra";
-  version = "0.6.9";
+  version = "0.6.11";
 
   src = fetchFromGitHub {
     owner = "hungpham2511";
     repo = "toppra";
     tag = finalAttrs.version;
-    hash = "sha256-MD3m8vLLW3AUXXp5z5i8svEkvXMtDZH5kRDHhgHd4po=";
+    hash = "sha256-/dlfdaX6jXctNj9Ax5hX/thN4ecraCMDZVIpvao0bpM=";
   };
 
   sourceRoot = "source/cpp";
@@ -47,11 +50,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     python3Packages.boost
-    eigen
     glpk
     msgpack-cxx
-    pinocchio
     qpoases
+  ];
+
+  propagatedBuildInputs = [
+    eigen
+    pinocchio
   ];
 
   checkInputs = [
@@ -75,6 +81,15 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
   __structuredAttrs = true;
 
+  passthru = {
+    updateScript = nix-update-script { };
+    tests = {
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
+  };
+
   meta = {
     description = "Robotic motion planning library";
     homepage = "https://github.com/hungpham2511/toppra";
@@ -82,5 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ nim65s ];
     platforms = lib.platforms.all;
+    cmakeConfigModules = [ "toppra" ];
   };
 })

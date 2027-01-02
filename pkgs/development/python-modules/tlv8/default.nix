@@ -11,8 +11,6 @@ buildPythonPackage (finalAttrs: {
   version = "0.10.0";
   pyproject = true;
 
-  __structuredAttrs = true;
-
   # pypi does not contain test files
   src = fetchFromGitHub {
     owner = "jlusiardi";
@@ -39,6 +37,6 @@ buildPythonPackage (finalAttrs: {
     '';
     homepage = "https://github.com/jlusiardi/tlv8_python";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ jojosch ];
+    maintainers = [ ];
   };
 })

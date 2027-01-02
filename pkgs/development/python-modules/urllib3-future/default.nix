@@ -12,7 +12,7 @@
   pytest-asyncio,
   pytest-rerunfailures,
   pytest-timeout,
-  pytestCheckHook,
+  pytest9_1CheckHook,
   python-socks,
   pythonOlder,
   qh3,
@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "urllib3-future";
-  version = "2.25.904";
+  version = "2.26.900";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "urllib3.future";
     tag = finalAttrs.version;
-    hash = "sha256-ihNH2C6dd0t4UMOczFUAXfL8/4lPD+eiKBdUltIX5Co=";
+    hash = "sha256-eVxI3s27wBMzivzphmUa2J7iAvZ1lEUUkSnI61XS0Ko=";
   };
 
   postPatch = ''
@@ -81,17 +81,14 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio
     pytest-rerunfailures
     pytest-timeout
-    pytestCheckHook
+    pytest9_1CheckHook
     tornado
     trustme
   ]
   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
 
-  pytestFlags = [
-    "-Wignore::pytest.PytestRemovedIn10Warning"
-  ];
-
   disabledTestPaths = [
+    "test/contrib/test_masque.py::test_invalid_proxy"
     # test connects to the internet
     "test/contrib/test_resolver.py::test_url_resolver"
     # https://github.com/jawah/urllib3.future/issues/437

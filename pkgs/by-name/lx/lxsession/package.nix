@@ -4,7 +4,7 @@
   fetchFromGitHub,
   autoreconfHook,
   docbook_xml_dtd_412,
-  docbook_xsl,
+  docbook-xsl-nons,
   intltool,
   libxml2,
   libxslt,
@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     wrapGAppsHook3
     docbook_xml_dtd_412
-    docbook_xsl
+    docbook-xsl-nons
   ];
 
   buildInputs = [

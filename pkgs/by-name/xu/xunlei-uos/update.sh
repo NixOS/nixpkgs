@@ -44,7 +44,7 @@ do
     }
     ')
     url+=("https://archive2.kylinos.cn/DEB/KYLIN_DEB/pool/all/com.xunlei.download_"$version"_"$i".deb")
-    hash+=("$(nix --extra-experimental-features nix-command hash convert --to sri --hash-algo sha256 "$(nix-prefetch-url "${url[-1]}")")")
+    hash+=("$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "${url[-1]}")")")
 done
 
 cat >sources.nix <<EOF

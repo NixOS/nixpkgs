@@ -7,11 +7,12 @@
   protobuf,
   openssl,
   sqlite,
+  zstd,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "bark-wallet";
-  version = "0.7.1";
+  version = "0.9.3";
 
   __structuredAttrs = true;
 
@@ -19,15 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "ark-bitcoin";
     repo = "bark";
     tag = "bark-${finalAttrs.version}";
-    hash = "sha256-nHoMhOqAVPjMePqKrJLuZxBIjHstA+AHLc0b/T/pnfQ=";
+    hash = "sha256-eXNDMRUCjhAxBF9/fPqOAfY4fFKgg7lRvNTL7Gf5nt4=";
   };
 
-  cargoHash = "sha256-Wsr4QIjY6HWvIW5y4H4p0rGllP9cQF0kHlw12kPLstM=";
-
-  # Disable barkd's default Swagger UI feature, whose build script downloads
-  # web assets. Re-enable native TLS roots, the other bark-cli default feature.
-  buildNoDefaultFeatures = true;
-  buildFeatures = [ "bark-cli/tls-native-roots" ];
+  cargoHash = "sha256-S6gKpZOiwbuQ6ySWvA99bp1B5OTXl1ETrdVPs7V1vmA=";
 
   cargoBuildFlags = [
     "--package=bark-cli"
@@ -56,6 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     openssl
     sqlite
+    zstd
   ];
 
   env = {

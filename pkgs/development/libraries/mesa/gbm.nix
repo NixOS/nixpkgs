@@ -15,19 +15,19 @@
 let
   common = import ./common.nix { inherit lib fetchFromGitLab; };
 in
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "mesa-libgbm";
 
   # We don't use the versions from common.nix, because libgbm is a world rebuild,
   # so the updates need to happen separately on staging.
-  version = "26.1.3";
+  version = "26.3.1";
 
   src = fetchFromGitLab {
     domain = "gitlab.freedesktop.org";
     owner = "mesa";
     repo = "mesa";
-    rev = "mesa-${version}";
-    hash = "sha256-W2Ud9wmiIuDYMnFj8sK2SGAI1WayMCtdj7/7od/1Ql4=";
+    tag = "mesa-${finalAttrs.version}";
+    hash = "sha256-wOftyyAhQT/gtCZrmVPnqkSPvUKJlSExTe0++5MZj44=";
   };
 
   mesonAutoFeatures = "disabled";
@@ -64,5 +64,7 @@ stdenv.mkDerivation rec {
     python3Packages.pyyaml
   ];
 
+  __structuredAttrs = true;
+
   inherit (common) meta;
-}
+})

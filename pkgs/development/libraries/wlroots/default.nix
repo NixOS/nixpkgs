@@ -109,6 +109,8 @@ let
 
       mesonFlags = [
         (lib.mesonEnable "xwayland" finalAttrs.enableXWayland)
+        # https://gitlab.freedesktop.org/wlroots/wlroots/-/wikis/Packaging-recommendations
+        (lib.mesonBool "werror" false)
       ]
       # The other allocator, udmabuf, is a linux-specific API
       ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
@@ -168,7 +170,7 @@ in
   };
 
   wlroots_0_20 = generic {
-    version = "0.20.2";
-    hash = "sha256-VdYymvzYp6/R255AK20j4xTd+JbCZgNiRfgeRJD+UZY=";
+    version = "0.20.3";
+    hash = "sha256-MVrcintehUP69AwgO+5kX2foA2fxFcCEFyMVXETCawU=";
   };
 }

@@ -4,21 +4,22 @@
   fetchFromGitHub,
   rapidfuzz,
   # Test dependencies
-  pytestCheckHook,
+  pytest9_1CheckHook,
   pytest-asyncio,
   pyyaml,
+  voluptuous,
 }:
 
 buildHomeAssistantComponent (finalAttrs: {
   owner = "charludo";
   domain = "closest_intent";
-  version = "0.2.1";
+  version = "0.5.0";
 
   src = fetchFromGitHub {
     inherit (finalAttrs) owner;
     repo = "hass-closest-intent";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rfmQso2UJsyyCA5F+0B/7gszxy6+RUpTJtil0CxdtyY=";
+    hash = "sha256-EqaUktFuEYCp8B7BW9Zd3lChp9QF/x/uRE2CIbN5eqw=";
   };
 
   dependencies = [
@@ -26,9 +27,10 @@ buildHomeAssistantComponent (finalAttrs: {
   ];
 
   nativeCheckInputs = [
-    pytestCheckHook
+    pytest9_1CheckHook
     pytest-asyncio
     pyyaml
+    voluptuous
   ];
 
   meta = {

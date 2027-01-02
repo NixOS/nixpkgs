@@ -11,25 +11,26 @@
   nix-update-script,
   nixosTests,
   openssl,
+  zstd,
   pkg-config,
   stdenv,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "firefoxpwa-unwrapped";
-  version = "2.20.1";
+  version = "2.21.0";
 
   src = fetchFromGitHub {
     owner = "filips123";
     repo = "PWAsForFirefox";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kOtdGRW2DN0qQLrtvbsywBdGlM/1cboQGu2NM7cO8E8=";
+    hash = "sha256-y8nmriRWd2flopxuuq87Zr+mpBR/ZfIONuVayuQ2gE8=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/native";
   buildFeatures = [ "immutable-runtime" ];
 
-  cargoHash = "sha256-Uxi/ujhtRK8TbRZTj7cQB9P7hD5Qao7K2rqeNXWLhXQ=";
+  cargoHash = "sha256-WxkFYKB/uPIhUOobKHr7mO3dydEUjEYAETgtcBn9jJs=";
 
   preConfigure = ''
     sed -i 's;version = "0.0.0";version = "${finalAttrs.version}";' Cargo.toml
@@ -42,7 +43,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
     makeWrapper
     pkg-config
   ];
-  buildInputs = [ openssl ];
+
+  buildInputs = [
+    openssl
+    zstd
+  ];
 
   env = {
     FFPWA_EXECUTABLES = ""; # .desktop entries generated without any store path references

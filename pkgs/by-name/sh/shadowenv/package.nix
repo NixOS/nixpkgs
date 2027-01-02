@@ -7,16 +7,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "shadowenv";
-  version = "3.5.2";
+  version = "4.0.0";
 
   src = fetchFromGitHub {
     owner = "Shopify";
     repo = "shadowenv";
     rev = finalAttrs.version;
-    hash = "sha256-I0Bd/c4EUBlfz6zyaoc2IPRS4oDijw5SAt81o/fb9WY=";
+    hash = "sha256-FJgrzTVGQrQgdPVnmneNj1peuCYfih/+FjyFIYS9fLg=";
   };
 
-  cargoHash = "sha256-oV8Tkp6PxzrBK4LB2II4GzjrpSN1Z4ku1nt/IzRvS08=";
+  cargoHash = "sha256-PdMTgK7A1emWuBCPfogwxmUdyanWUgGD7RtgPIljcDg=";
 
   nativeBuildInputs = [ installShellFiles ];
 

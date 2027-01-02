@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "textile";
-  version = "4.0.4";
+  version = "4.0.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "textile";
     repo = "python-textile";
     tag = finalAttrs.version;
-    hash = "sha256-fHji+TOIFVljkvlOaRp/8EnZ6KYgMu/DLpg6PmOSEbk=";
+    hash = "sha256-aCHySLtrX7pmoCqs4dH+51JhCb1647+AkGaRNu65/Gc=";
   };
 
   build-system = [

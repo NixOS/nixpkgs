@@ -11,17 +11,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "go-c8y-cli";
-  version = "2.56.1";
+  version = "2.60.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "reubenmiller";
     repo = "go-c8y-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dmR+1wTRTzrgrl1vAwDIQvcbTbKuYqL9klnjhSMES+w=";
+    hash = "sha256-a4OuPZu8SQE98R9kR7aJz/3fCGubnrGylDNBS8cu0yY=";
   };
 
-  vendorHash = "sha256-k9TWPmrt7dFLjuOtUMXXzEMztQo5kLjgd2RdjPPlmKM=";
+  vendorHash = "sha256-ZmVrEaCj0AphqThXSoTrPYoOPGJZ4EhXe6HLu3fOR7Y=";
 
   # subPackage cmd/gen-docs is only built here to generate man pages in
   # postInstall and is removed again in postInstall.

@@ -5,7 +5,7 @@
   fetchFromGitHub,
 
   # build-system
-  flit-core,
+  flit-core_3,
 
   # dependencies
   lazy-loader,
@@ -27,17 +27,16 @@ buildPythonPackage (finalAttrs: {
   pname = "arviz-base";
   inherit (arviz) version;
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "arviz-devs";
     repo = "arviz-base";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-viGjQrAeelzC7DBqMA4kltBllDAXJvymWdntOMYapEA=";
+    hash = "sha256-4uw4l80GjqYYx+UYevGBridFCj45wsQ+r8UDs6KcHsY=";
   };
 
   build-system = [
-    flit-core
+    flit-core_3
   ];
 
   dependencies = [

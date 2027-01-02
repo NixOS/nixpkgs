@@ -6,8 +6,6 @@
   fetchFromGitHub,
   pkg-config,
   patchelf,
-  copyDesktopItems,
-  makeDesktopItem,
   versionCheckHook,
   vulkan-loader,
   libxkbcommon,
@@ -18,6 +16,10 @@
   libxrandr,
   wayland,
   dbus,
+  aws-lc,
+  craft-fonts,
+  craft-i18n,
+
   nix-update-script,
 }:
 
@@ -34,25 +36,59 @@ let
     vulkan-loader
     dbus
   ];
+
+  # harfbuzz-subset-sys compiles HarfBuzz from `../../src` (the repo root, two
+  # levels above the crate), but cargo vendor only copies the crate directory.
+  # Keep this in sync with the harfbuzz rev in Cargo.lock.
+  harfbuzzSrc = fetchFromGitHub {
+    owner = "storytold";
+    repo = "harfbuzz";
+    rev = "f32ed1e548eaa8852bff47e49a90629a013a2faa";
+    hash = "sha256-PlEbAy24wV10hgRVj5hNVA+x9f6nR6ltWKOPC2LTDZw=";
+  };
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "wordcraft";
-  version = "0.6.1";
+  version = "0.22.0";
 
   __structuredAttrs = true;
   strictDeps = true;
+
+  env = {
+    CRAFT_FONTS_DIR = craft-fonts;
+    CRAFT_FONTS_REQUIRED = "1";
+    CRAFT_I18N_DIR = craft-i18n;
+    CRAFT_I18N_REQUIRED = "1";
+  };
 
   src = fetchFromGitHub {
     owner = "storytold";
     repo = "wordcraft";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-10djkguZ4kJBvZTH5Oni5D0XZrfe1gayy7WhsBlpd+0=";
+    hash = "sha256-HDwSACnbaGn5u6m+X6RrKP3XDKxQILS/DZaKz+P7qNY=";
   };
 
-  cargoHash = "sha256-L9NqKB/K/giJ4PmyevB389BHG2jEATHjWnGa15BVyUM=";
+  cargoHash = "sha256-dvm8vSzK6OOTZnbhQKbJ/k3VybYAo/L91xcxPJgd8iQ=";
+
+  postPatch = ''
+    # [[patch.unused]] entries in Cargo.toml (egui forks, hayro) break cargo --offline in the sandbox.
+    sed -i -E '/^(egui_demo_lib|egui_inspection|egui_system_font_provider|hayro) = /d' Cargo.toml
+
+    # The vendored harfbuzz-subset-sys compiles HarfBuzz from `../../src`; give it
+    # the source tree that cargo vendor does not copy.
+    cp -R ${harfbuzzSrc}/src "$cargoDepsCopy/src"
+
+    # No upstream opt-out yet: https://github.com/storytold/craft-libs/issues/492
+    substituteInPlace apps/wordcraft/src/main.rs \
+      --replace-fail 'app.set_startup_update_check(true);' 'app.set_startup_update_check(false);'
+  '';
 
   cargoBuildFlags = [
     "--package=wordcraft"
+    "--package=wordcraft-cli"
+  ];
+
+  cargoTestFlags = [
     "--package=wordcraft-cli"
   ];
 
@@ -62,50 +98,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
   nativeBuildInputs = [
     pkg-config
     patchelf
-    copyDesktopItems
   ];
 
-  desktopItems = [
-    (makeDesktopItem {
-      name = "ai.storyteller.wordcraft";
-      desktopName = "WordCraft";
-      genericName = "Word Processor";
-      comment = "Write and design documents; open and save Word files";
-      exec = "wordcraft %F";
-      tryExec = "wordcraft";
-      icon = "ai.storyteller.wordcraft";
-      terminal = false;
-      startupNotify = true;
-      startupWMClass = "ai.storyteller.wordcraft";
-      categories = [
-        "Office"
-        "WordProcessor"
-      ];
-      keywords = [
-        "word"
-        "processor"
-        "document"
-        "docx"
-        "writer"
-        "text"
-        "letter"
-        "report"
-      ];
-      mimeTypes = [
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        "application/vnd.oasis.opendocument.text"
-        "application/rtf"
-        "text/markdown"
-        "text/x-tex"
-        "text/html"
-        "text/plain"
-      ];
-    })
-  ];
+  buildInputs = [ aws-lc ];
 
   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
     mkdir -p $out/share/icons
     cp -R assets/app-icon/hicolor $out/share/icons/
+    install -Dm644 packaging/linux/ai.storyteller.wordcraft.desktop \
+      $out/share/applications/ai.storyteller.wordcraft.desktop
+    install -Dm644 packaging/linux/ai.storyteller.wordcraft.mime.xml \
+      $out/share/mime/packages/ai.storyteller.wordcraft.xml
   '';
 
   postFixup = lib.optionalString stdenv.hostPlatform.isLinux ''

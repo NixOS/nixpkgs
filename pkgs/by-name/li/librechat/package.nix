@@ -11,13 +11,13 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "librechat";
-  version = "0.8.8";
+  version = "0.8.9";
 
   src = fetchFromGitHub {
-    owner = "danny-avila";
+    owner = "LibreChat-AI";
     repo = "LibreChat";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-y3qxc7RgxLWBodK8KXSMh4ZI0qjkbj/b+8xutsbuEjs=";
+    hash = "sha256-39Q7q5cUwM991aF7ZAiydlYkbhH5x6pJxsPo9Be3Qwk=";
   };
 
   patches = [
@@ -34,7 +34,7 @@ buildNpmPackage (finalAttrs: {
   ];
 
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-OZFR/tYVxIw9LrHnBNTakB5LLS9oTm1/wzEXSHTs5ls=";
+  npmDepsHash = "sha256-Xc/XLe5H0LGjKCNVviJsPcylPZpyj4a2kMyBCgQFXCI=";
 
   nativeBuildInputs = [
     pkg-config
@@ -92,7 +92,7 @@ buildNpmPackage (finalAttrs: {
 
   meta = {
     description = "Open-source app for all your AI conversations, fully customizable and compatible with any AI provider";
-    homepage = "https://github.com/danny-avila/LibreChat";
+    homepage = "https://github.com/LibreChat-AI/LibreChat";
     changelog = "https://www.librechat.ai/changelog/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [

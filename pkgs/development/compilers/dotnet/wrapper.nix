@@ -65,13 +65,38 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  postInstall = ''
-    # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete
-    installShellCompletion --cmd dotnet \
-      --bash ${./completions/dotnet.bash} \
-      --zsh ${./completions/dotnet.zsh} \
-      --fish ${./completions/dotnet.fish}
-  '';
+  # completions are SDK-only
+  postInstall = lib.optionalString (type == "sdk") (
+    # `dotnet completions script <shell>` was added in .NET 10
+    if
+      lib.versionAtLeast unwrapped.version "10"
+      && stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform
+    then
+      let
+        completions = "$out/bin/dotnet completions script";
+        # Nushell output was only fixed in .NET 11: https://github.com/dotnet/sdk/pull/54743
+        withNu = lib.versionAtLeast unwrapped.version "11";
+      in
+      ''
+        (
+          source ${./dotnet-setup-hook.sh}
+          installShellCompletion --cmd dotnet \
+            --powershell <(${completions} pwsh) \
+            --bash <(${completions} bash) \
+            --zsh <(${completions} zsh) \
+            --fish <(${completions} fish) \
+            ${lib.optionalString withNu "--nushell <(${completions} nushell)"}
+        )
+      ''
+    else
+      ''
+        # completions snippets taken from https://learn.microsoft.com/en-us/dotnet/core/tools/enable-tab-autocomplete#dynamic-completion-scripts-all-versions
+        installShellCompletion --cmd dotnet \
+          --bash ${./completions/dotnet.bash} \
+          --zsh ${./completions/dotnet.zsh} \
+          --fish ${./completions/dotnet.fish}
+      ''
+  );
 
   doInstallCheck = true;
 

@@ -14,7 +14,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "buteo-syncfw";
-  version = "0.11.12";
+  version = "0.11.14";
 
   outputs = [
     "out"
@@ -26,13 +26,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "sailfishos";
     repo = "buteo-syncfw";
     tag = finalAttrs.version;
-    hash = "sha256-oalOk4AdW1TEWD6sCiSvYvqsJ1q8fSNM6FlWGlP8H84=";
+    hash = "sha256-xsrSu1P0KP77z/sBmZZBIwrB6MVhW9RDbBLK+JVbMYs=";
   };
 
   postPatch = ''
     # Wildcard breaks file installation (tries to run ~ "install source/* target/*")
     substituteInPlace doc/doc.pro \
-      --replace-fail 'htmldocs.files = $${PWD}/html/*' 'htmldocs.files = $${PWD}/html' \
       --replace-fail '/usr/share/doc' "$doc/share/doc"
 
     substituteInPlace declarative/declarative.pro \
@@ -110,6 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
     tests.pkg-config = testers.hasPkgConfigModules {
       package = finalAttrs.finalPackage;
       # Version is hardcoded to 1.0.0
+      versionCheck = false;
     };
   };
 

@@ -16,7 +16,7 @@
 
       services.immich = {
         enable = true;
-        environment.IMMICH_LOG_LEVEL = "verbose";
+        environment.IMMICH_CONFIG_LOGGING_LEVEL = "verbose";
         host = ""; # all interfaces (example from module option)
         settings = {
           backup.database = {

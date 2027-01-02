@@ -7,7 +7,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "grav";
-  version = "2.2.6";
+  version = "2.2.48";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     in
     fetchzip {
       url = "https://github.com/getgrav/grav/releases/download/${v}/grav-admin-v${v}.zip";
-      hash = "sha256-LeEEuGvgvWS9x0VSXuN5xnR+NQrFcmibSfJRwZ9qqDs=";
+      hash = "sha256-BUmn8X4zy7JQjRwdPxJhyoljRNuUnXQHIwl2ggEt2Ow=";
     };
 
   patches = [
@@ -40,7 +40,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   meta = {
     description = "Fast, simple, and flexible, file-based web platform";
-    homepage = "https://getgrav.com";
+    homepage = "https://getgrav.org";
     maintainers = with lib.maintainers; [ rycee ];
     license = lib.licenses.mit;
   };

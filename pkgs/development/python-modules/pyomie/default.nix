@@ -1,52 +1,60 @@
 {
   lib,
   aiohttp,
-  aioresponses,
+  aiointercept,
   buildPythonPackage,
   click,
   deepdiff,
   fetchFromGitHub,
-  poetry-core,
   pytest-asyncio,
   pytest-cov-stub,
   pytestCheckHook,
   rich,
   typer,
+  tzdata,
+  uv-build,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "pyomie";
-  version = "1.1.3";
+  version = "1.2.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "luuuis";
     repo = "pyomie";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gsCPqKBzQ0nA47WT30PesGuJ4/jicYsFXl04KQ8H/KQ=";
+    hash = "sha256-ca3ha7MpqheJt6Ei1mI7D0oIc8t+4G5ixdNkuK6LfFM=";
   };
 
-  build-system = [ poetry-core ];
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'uv_build>=0.13.13,<0.14' uv_build
+  '';
 
-  pythonRelaxDeps = [
-    "click"
-    "typer"
-  ];
+  build-system = [ uv-build ];
 
   dependencies = [
     aiohttp
-    click
-    rich
-    typer
+    tzdata
   ];
 
+  optional-dependencies = {
+    cli = [
+      click
+      rich
+      typer
+    ];
+  };
+
   nativeCheckInputs = [
-    aioresponses
+    aiointercept
     deepdiff
     pytest-asyncio
     pytest-cov-stub
     pytestCheckHook
-  ];
+  ]
+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
 
   pythonImportsCheck = [ "pyomie" ];
 

@@ -26,7 +26,6 @@ let
       cosmic-files
       config.services.displayManager.cosmic-greeter.package
       cosmic-idle
-      cosmic-initial-setup
       cosmic-launcher
       cosmic-notifications
       cosmic-osd
@@ -78,6 +77,7 @@ in
       "/share/cosmic"
       "/share/cosmic-layouts"
       "/share/cosmic-themes"
+      "/share/icons"
     ];
     environment.systemPackages = utils.removePackagesByName (
       corePkgs
@@ -88,12 +88,14 @@ in
           alsa-utils
           cosmic-edit
           cosmic-icons
+          cosmic-initial-setup
           cosmic-monitor
           cosmic-player
           cosmic-randr
           cosmic-reader
           cosmic-screenshot
           cosmic-term
+          cosmic-theme-bundles
           cosmic-viewer
           cosmic-wallpapers
           cosmic-sound-theme

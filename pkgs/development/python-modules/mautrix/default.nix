@@ -25,14 +25,14 @@
 
 buildPythonPackage rec {
   pname = "mautrix";
-  version = "0.21.1";
+  version = "0.21.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mautrix";
     repo = "python";
     tag = "v${version}";
-    hash = "sha256-7N6WiIvBWWSK+cNLtKOryUiJG3aILFy3RqfmkbKbY70=";
+    hash = "sha256-pFOuM8N9+GW+9u0rFA8ubDs+x8M2BkYx/ib3Z2WzWkU=";
   };
 
   build-system = [ setuptools ];

@@ -13,13 +13,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "opencl-cts";
-  version = "2025-08-21-00";
+  version = "2026-10-21-00";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "OpenCL-CTS";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-/VVT7Q45OvVivbZvULInXf78//Tb3EeV8zqbcDR2Pf4=";
+    hash = "sha256-wFsmS+PxQJMZxqKGUUU0ZatLH6WAv/h0zeovMUiTjtM=";
   };
 
   nativeBuildInputs = [

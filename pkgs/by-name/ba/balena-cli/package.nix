@@ -6,6 +6,7 @@
   fetchFromGitHub,
   versionCheckHook,
   node-gyp,
+  nodejs_24,
   python3,
   udev,
   xcbuild,
@@ -13,16 +14,18 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "balena-cli";
-  version = "25.2.7";
+  version = "26.3.7";
+
+  nodejs = nodejs_24;
 
   src = fetchFromGitHub {
     owner = "balena-io";
     repo = "balena-cli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-XjJJE1FcfMy2N7T8iEPvqJjc0fdxyl3sizGB6r+UUPw=";
+    hash = "sha256-iXBU5Cs8OSE/Y0hzx9Ki1Ayhowov+kuB2ROeahi8uOg=";
   };
 
-  npmDepsHash = "sha256-08fU3HX2GFlVDbNuq0cb47Yp3ilmMe8V8nqq3kcIqo0=";
+  npmDepsHash = "sha256-3qnjN1lAAGaWRpZgRW28D6mv1U1dcQCF6I/rgh8r3zU=";
 
   makeCacheWritable = true;
 

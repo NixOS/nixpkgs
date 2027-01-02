@@ -32,11 +32,16 @@ let
     postPatch = ''
       substituteInPlace Makefile.vsix-rules \
         --replace-fail '--target=es6' '--target=es2020'
+      cp ${./package-lock.json} package-lock.json
     '';
 
     npmDeps = fetchNpmDeps {
       name = "${finalAttrs.pname}-npm-deps";
       inherit (finalAttrs) src;
+      # TODO: Remove in update to 1.1.1, as they track the package-lock again.
+      postPatch = ''
+        cp ${./package-lock.json} package-lock.json
+      '';
       hash = "sha256-7wu+iPsVUz9qVFZonF7pGrrwSPyGdFWOonUttWe53lM=";
     };
 

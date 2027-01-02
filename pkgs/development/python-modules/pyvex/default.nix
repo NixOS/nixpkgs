@@ -1,15 +1,15 @@
 {
   lib,
   stdenv,
-  bitstring,
-  buildPythonPackage,
+  bitstring_4,
   buildPackages,
-  cffi,
+  buildPythonPackage,
   cmake,
   fetchFromGitHub,
+  nanobind_3,
   ninja,
+  python,
   pytestCheckHook,
-  pythonOlder,
   scikit-build-core,
 }:
 
@@ -17,27 +17,25 @@ buildPythonPackage (finalAttrs: {
   pname = "pyvex";
   # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
   # nixpkgs-update: no auto update
-  version = "10.0.4";
+  version = "10.0.10";
   pyproject = true;
-
-  disabled = pythonOlder "3.12";
 
   src = fetchFromGitHub {
     owner = "angr";
     repo = "pyvex";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3w7A9xYSYHh/o1JXpUllR4aUrW2MdUVdDR1ua7/gpCU=";
+    hash = "sha256-eLtOB729MWpQtpMQptuV2FKWmotmrxG7X+9qvkeMOow=";
     fetchSubmodules = true;
   };
 
   build-system = [
-    cffi
+    nanobind_3
     scikit-build-core
   ];
 
   dependencies = [
-    bitstring
-    cffi
+    # pyvex requires bitstring<5 (uses the removed ConstBitStream API)
+    bitstring_4
   ];
 
   depsBuildBuild = [ buildPackages.stdenv.cc ];
@@ -49,7 +47,15 @@ buildPythonPackage (finalAttrs: {
 
   dontUseCmakeConfigure = true;
 
-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+  cmakeFlags = [
+    (lib.cmakeFeature "nanobind_DIR" "${nanobind_3}/${python.sitePackages}/nanobind/cmake")
+  ];
+
+  postPatch = ''
+    substituteInPlace pyproject.toml \
+      --replace-fail 'scikit-build-core ~= 1.0.2' scikit-build-core
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
     substituteInPlace vex/Makefile-gcc \
       --replace-fail '/usr/bin/ar' 'ar'
   '';
@@ -59,6 +65,11 @@ buildPythonPackage (finalAttrs: {
   '';
 
   nativeCheckInputs = [ pytestCheckHook ];
+
+  # Force resolving the package from $out so the compiled extension is importable.
+  preCheck = ''
+    rm -rf pyvex
+  '';
 
   pythonImportsCheck = [ "pyvex" ];
 
@@ -73,6 +84,7 @@ buildPythonPackage (finalAttrs: {
     maintainers = with lib.maintainers; [
       connornelson
       fab
+      MishowHD
     ];
   };
 })

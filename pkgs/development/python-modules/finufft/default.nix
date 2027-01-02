@@ -18,7 +18,6 @@ buildPythonPackage (finalAttrs: {
   inherit (finufft) version src;
   format = "other";
   dontBuild = true;
-  __structuredAttrs = true;
 
   dependencies = [
     numpy
@@ -44,6 +43,9 @@ buildPythonPackage (finalAttrs: {
     '';
 
   pythonImportsCheck = [ "finufft" ];
+
+  # Pure ctypes wrapper installed without .dist-info metadata
+  dontCheckPythonMetadata = true;
 
   nativeCheckInputs = [
     pytestCheckHook

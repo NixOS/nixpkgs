@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pycfmodel";
-  version = "2.1.4";
+  version = "2.1.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Skyscanner";
     repo = "pycfmodel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zp1btMvxl+CY9CywWfYULjppgH12gYBq5sxN70dDAXw=";
+    hash = "sha256-xkf0BB0GFOmphS8BqLRX1JU4K4nqUdYAu48aEHZzJu4=";
   };
 
   pythonRelaxDeps = [ "pydantic" ];

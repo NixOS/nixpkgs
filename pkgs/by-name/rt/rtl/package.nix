@@ -5,8 +5,8 @@
   jq,
   makeWrapper,
   nix-update-script,
-  nodejs_22,
-  nodejs-slim_22,
+  nodejs_24,
+  nodejs-slim_24,
   npm-lockfile-fix,
 }:
 
@@ -14,13 +14,13 @@ buildNpmPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "rtl";
-  version = "0.15.15";
+  version = "0.15.19";
 
   src = fetchFromGitHub {
     owner = "Ride-The-Lightning";
     repo = "RTL";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Se93VGIkrSvkSOyFsp4K9dJslXsT8Tm5jXyKNnex7Y8=";
+    hash = "sha256-9XooMaRwl4jrdpZxG6Cba6u0qUmatZcAn8q/WUB8sVg=";
 
     # Upstream's lockfile omits resolved URLs and integrity hashes for most dependencies.
     postFetch = ''
@@ -29,9 +29,10 @@ buildNpmPackage (finalAttrs: {
   };
 
   # Match upstream's Docker image and its supported Node.js versions.
-  nodejs = nodejs_22;
+  nodejs = nodejs_24;
 
-  npmDepsHash = "sha256-l+/1YNGfg1xKzBpA6+MnCjNssNyfofcrWBzam4xb83Q=";
+  npmDepsHash = "sha256-r/EvaYf5mWMTJ5/MEBX2FmaNlt2pYLHyXPO1df0P2YE=";
+  # Some dependencies require Angular 21, while upstream still uses Angular 20.
   npmFlags = [ "--legacy-peer-deps" ];
   npmBuildScript = "buildfrontend";
 
@@ -39,6 +40,8 @@ buildNpmPackage (finalAttrs: {
     jq
     makeWrapper
   ];
+
+  buildInputs = [ nodejs-slim_24 ];
 
   env.CI = true;
 
@@ -75,13 +78,24 @@ buildNpmPackage (finalAttrs: {
   '';
 
   postInstall = ''
+    # Replace the build-time Node.js shebangs with the slim runtime.
+    patchShebangs --host --update "$out/lib/node_modules/rtl/node_modules"
+
     # Keep the default configuration directory outside the Nix store.
-    makeWrapper ${lib.getExe nodejs-slim_22} $out/bin/rtl \
+    makeWrapper ${lib.getExe nodejs-slim_24} $out/bin/rtl \
       --set-default RTL_CONFIG_PATH . \
       --add-flags "$out/lib/node_modules/rtl/rtl.js"
 
     install -Dm644 Sample-RTL-Config.json $out/share/doc/rtl/Sample-RTL-Config.json
   '';
+
+  outputChecks.out.disallowedRequisites = [
+    nodejs_24
+    nodejs-slim_24.npm
+    nodejs-slim_24.corepack
+    nodejs-slim_24.python
+    finalAttrs.npmDeps
+  ];
 
   passthru.updateScript = nix-update-script { };
 

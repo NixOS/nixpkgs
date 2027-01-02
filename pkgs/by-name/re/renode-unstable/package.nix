@@ -12,13 +12,14 @@ in
 renode.overrideAttrs (
   finalAttrs: old: {
     pname = "renode-unstable";
-    version = "1.17.0-unstable-2026-10-12";
+    version = "1.17.1-unstable-2026-12-30";
+    pos = __curPos;
 
     src = fetchFromGitHub {
       owner = "renode";
       repo = "renode";
-      rev = "59f8f5d0b1efdbacf1800dbef55fc1959c9a4cc8";
-      hash = "sha256-XllgBdr2Aqq+SU5mYf6LhELNpHVM1JrkeWL6kQy0x0g=";
+      rev = "a6cc48f347f50293420d59c5b594096e0afca485";
+      hash = "sha256-7CkE3uAWN0XdnNF4ZfpqqIV3LWd9mW0wMQIz2wqGg+g=";
       fetchSubmodules = true;
     };
 

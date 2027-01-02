@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "countryguess";
-  version = "0.4.9";
+  version = "0.4.10";
   pyproject = true;
 
   src = fetchFromCodeberg {
     owner = "plotski";
     repo = "countryguess";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RlOOao6aU3MylghDyOeg3poYQw+0UhljN79/ZBLjq24=";
+    hash = "sha256-GuGhSwdUhHsrhZFxqAHTq88TQU0IiO3lDXjMToMGnXw=";
   };
 
   build-system = [

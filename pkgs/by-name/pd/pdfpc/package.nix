@@ -32,13 +32,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pdfpc";
-  version = "4.7.0";
+  version = "4.8.0";
 
   src = fetchFromGitHub {
     repo = "pdfpc";
     owner = "pdfpc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fPhCrn1ELC03/II+e021BUNJr1OKCBIcFCM7z+2Oo+s=";
+    hash = "sha256-j++QbBDzS/wkRCrw7vgbfzGHbD+TTL2cnW5mWlnyr4s=";
   };
 
   nativeBuildInputs = [

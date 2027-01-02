@@ -2,8 +2,12 @@
   lib,
   a2a-sdk,
   aiohttp,
+  alembic,
   anthropic,
+  anyio,
   apscheduler,
+  audioop-lts,
+  aws-lc,
   azure-ai-contentsafety,
   azure-identity,
   azure-keyvault-secrets,
@@ -35,20 +39,26 @@
   inquirerpy,
   jinja2,
   jsonschema,
+  keyring,
   langfuse,
+  ldap3,
   litellm-proxy-extras,
   llm-sandbox,
   mcp,
+  oniguruma,
   openai,
   opentelemetry-api,
   opentelemetry-exporter-otlp,
+  opentelemetry-instrumentation-fastapi,
   opentelemetry-sdk,
   orjson,
   packaging,
+  pkg-config,
   polars,
   prisma,
   prometheus-client,
   psycopg,
+  pycasbin,
   pydantic,
   pydantic-settings,
   pyjwt,
@@ -56,19 +66,24 @@
   pypdf,
   python-dotenv,
   python-multipart,
+  pythonAtLeast,
   pyyaml,
   redisvl,
+  requests,
   resend,
   restrictedpython,
   rich,
   rq,
   rustPlatform,
+  semver,
   sentry-sdk,
   soundfile,
+  sqlalchemy,
   tiktoken,
   tokenizers,
   tomlkit,
   typing-extensions,
+  tzdata,
   uvicorn,
   uvloop,
   websockets,
@@ -78,22 +93,29 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "litellm";
-  version = "1.106.4";
+  version = "1.113.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "BerriAI";
     repo = "litellm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-i/f/GLAfKjpsmKdzghA5DGpGd87BJkbKqCS4CZuCtx0=";
+    hash = "sha256-rowg4U3Si1Z5mTiuEhYn5w3us7yE0kT5t42rB2Kv+Hs=";
   };
 
   nativeBuildInputs = with rustPlatform; [
     cargoSetupHook
     maturinBuildHook
+    pkg-config
   ];
 
-  cargoRoot = "litellm-rust";
+  buildInputs = [
+    aws-lc
+    oniguruma
+  ];
+
+  # upstream moved the pyo3 bridge (pyproject [tool.maturin] manifest-path)
+  cargoRoot = "litellm/rust";
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs)
@@ -102,20 +124,22 @@ buildPythonPackage (finalAttrs: {
       src
       cargoRoot
       ;
-    hash = "sha256-Qf6LV9p6Acy1wewcqrSvJf7CMyus94CNqWtq2CMALso=";
+    hash = "sha256-OslTc/HFWWtlmZCUoWpzCtVuC157OKtCpaiuUVgktUE=";
   };
-
-  patches = [
-    # fix import race when offline
-    ./model-cost-map-retry-wait-for-import.patch
-  ];
 
   postPatch = ''
     substituteInPlace pyproject.toml \
       --replace-fail "maturin==1.15.0" "maturin>=1.0,<2.0"
   '';
 
+  # The Maturin hook bypasses upstream's PEP 517 backend. Apply the same
+  # wheel mapping so the entry points and Uvicorn workers find litellm_cli.
+  postBuild = ''
+    python3 .github/packaging/cli_package.py dist/*.whl
+  '';
+
   dependencies = [
+    anyio
     aiohttp
     boto3
     certifi
@@ -140,11 +164,22 @@ buildPythonPackage (finalAttrs: {
   ++ httpx.optional-dependencies.http2;
 
   optional-dependencies = {
+    cli = [
+      inquirerpy
+      keyring
+      pyyaml
+      requests
+      rich
+      tomlkit
+    ];
+
     proxy = [
+      alembic
       apscheduler
       azure-identity
       azure-storage-blob
       backoff
+      pycasbin
       cryptography
       expression
       fastapi
@@ -152,11 +187,17 @@ buildPythonPackage (finalAttrs: {
       gunicorn
       httpx2
       inquirerpy
+      ldap3
       # FIXME package litellm-enterprise
       litellm-proxy-extras
       mcp
+      opentelemetry-api
+      opentelemetry-exporter-otlp
+      opentelemetry-instrumentation-fastapi
+      opentelemetry-sdk
       orjson
       polars
+      psycopg
       pyjwt
       pynacl
       python-multipart
@@ -164,12 +205,16 @@ buildPythonPackage (finalAttrs: {
       restrictedpython
       rich
       rq
+      semver
       soundfile
+      sqlalchemy
       tomlkit
+      tzdata
       uvloop
       uvicorn
       websockets
-    ];
+    ]
+    ++ lib.optional (pythonAtLeast "3.13") audioop-lts;
 
     extra_proxy = [
       a2a-sdk
@@ -207,13 +252,18 @@ buildPythonPackage (finalAttrs: {
     ++ llm-sandbox.optional-dependencies.docker;
   };
 
-  pythonImportsCheck = [ "litellm" ];
+  pythonImportsCheck = [
+    "litellm"
+    "litellm_cli.main"
+  ];
 
   pythonRelaxDeps = [
     "aiohttp"
     "boto3"
     "certifi"
     "click"
+    "filelock"
+    "huggingface-hub"
     "importlib-metadata"
     "jsonschema"
     "openai"

@@ -6,11 +6,12 @@
   pytestCheckHook,
   numpy,
   scipy,
+  stdenv,
 }:
 
 buildPythonPackage rec {
   pname = "threadpoolctl";
-  version = "3.6.0";
+  version = "3.8.0";
 
   pyproject = true;
 
@@ -18,7 +19,7 @@ buildPythonPackage rec {
     owner = "joblib";
     repo = "threadpoolctl";
     tag = version;
-    hash = "sha256-yICErKIHc9XKiWg9C9EH0il9zhbbkGntw6mlYDibr9g=";
+    hash = "sha256-JXOUNdHM9IwZWnSu7UppYHSXW3sLTDQiLX+qaD15OZQ=";
   };
 
   nativeBuildInputs = [ flit-core ];
@@ -42,6 +43,10 @@ buildPythonPackage rec {
     "test_threadpool_limits_by_prefix"
     "test_threadpool_limits_function_with_side_effect"
     "test_threadpool_limits_manual_restore"
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    # numpy only subprocess doesn't load BLAS as expected
+    "test_get_cached_controller"
   ];
 
   pythonImportsCheck = [ "threadpoolctl" ];

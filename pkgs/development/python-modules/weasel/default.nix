@@ -10,7 +10,7 @@
   click,
   cloudpathlib,
   confection,
-  httpx,
+  httpx2,
   pydantic,
   smart-open,
   srsly,
@@ -26,14 +26,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "weasel";
-  version = "1.0.1";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "explosion";
     repo = "weasel";
     tag = "release-v${finalAttrs.version}";
-    hash = "sha256-QDGPYu/6+Hdc45F9jH95taQsomzef1COXCGgeJBPx5M=";
+    hash = "sha256-TDlcl45vvS519UJCbwvOkTv4AV4wttt6lkLMw7aCWwE=";
   };
 
   build-system = [ setuptools ];
@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
     click
     cloudpathlib
     confection
-    httpx
+    httpx2
     pydantic
     smart-open
     srsly
@@ -67,6 +67,8 @@ buildPythonPackage (finalAttrs: {
     # Raw value: '[{"name": "x", "script": ["hello ${vars.a} ${vars.b.e}"]}]'
     "test_project_config_interpolation"
   ];
+
+  __darwinAllowLocalNetworking = true;
 
   passthru = {
     updateScript = nix-update-script {

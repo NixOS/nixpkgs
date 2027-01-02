@@ -34,6 +34,8 @@ buildGoModule (finalAttrs: {
     version = "v${finalAttrs.version}";
   };
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Developer-focused CLI for OpenShift and Kubernetes";
     mainProgram = "odo";

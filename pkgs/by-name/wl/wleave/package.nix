@@ -58,6 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     install -Dm644 -t "$out/etc/wleave" {"style.css","layout.json"}
     install -Dm644 -t "$out/share/wleave/icons" icons/*
+    install -Dm644 -t "$out/share/applications" sh.natty.Wleave.desktop
 
     # Man pages are currently broken due to upstream scdoc syntax errors.
     # Disable generation until upstream fixes them.

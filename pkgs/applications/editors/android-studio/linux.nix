@@ -235,6 +235,8 @@ let
     inherit version;
     multiPkgs = pkgs: [
       ncurses5
+      # Needed when we are using IDE managed JDKs
+      zlib
 
       # Flutter can only search for certs Fedora-way.
       (runCommand "fedoracert" { } ''

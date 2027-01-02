@@ -1,14 +1,14 @@
 {
   lib,
-  buildGoModule,
+  buildGo127Module,
   fetchFromGitHub,
   installShellFiles,
   versionCheckHook,
 }:
 
-buildGoModule (finalAttrs: {
+buildGo127Module (finalAttrs: {
   pname = "reproxy";
-  version = "1.7.2";
+  version = "1.7.8";
 
   __structuredAttrs = true;
 
@@ -16,7 +16,7 @@ buildGoModule (finalAttrs: {
     owner = "umputun";
     repo = "reproxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GIvOiszOrdUCOWT6QZT7Dak5x0B84gaJtf9K/7CwxIo=";
+    hash = "sha256-0abkBeMJ267OnmvVym1QhvrQONF+vC1oHAz5Xzobhw8=";
   };
 
   vendorHash = null;
@@ -46,7 +46,7 @@ buildGoModule (finalAttrs: {
   meta = {
     description = "Simple edge server / reverse proxy";
     homepage = "https://reproxy.io/";
-    changelog = "https://github.com/umputun/reproxy/releases/tag/${finalAttrs.src.rev}";
+    changelog = "https://github.com/umputun/reproxy/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ sikmir ];
     mainProgram = "reproxy";

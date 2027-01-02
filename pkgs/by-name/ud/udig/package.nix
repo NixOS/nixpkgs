@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchurl,
+  bashNonInteractive,
   unzip,
   makeWrapper,
   jre8,
@@ -42,10 +43,16 @@ let
       meta
       ;
 
+    strictDeps = true;
+    __structuredAttrs = true;
+
     nativeBuildInputs = [
       unzip
       makeWrapper
     ];
+
+    # Shebangs of udig.sh, udig-clean.sh and udig-debug.sh
+    buildInputs = [ bashNonInteractive ];
 
     installPhase = ''
       install -dm755 $out/bin $out/opt/udig

@@ -1,10 +1,13 @@
 {
   lib,
+  config,
   callPackage,
   stdenvNoCC,
   writeShellScript,
 }:
 let
+  inherit (lib) extends;
+
   root = ./.;
   updateScript = ./update.py;
 
@@ -12,7 +15,7 @@ let
     constructDrv = stdenvNoCC.mkDerivation;
 
     extendDrvArgs =
-      finalAttrs:
+      _finalAttrs:
       {
         pname,
         src,
@@ -72,12 +75,22 @@ let
   };
 
   call = name: callPackage (root + "/${name}") { inherit mkYaziPlugin; };
+
+  initialPackages = _self: { };
+
+  aliases = final: prev: lib.optionalAttrs config.allowAliases (import ./aliases.nix lib final prev);
+
+  plugins =
+    _final: _prev:
+    lib.pipe root [
+      builtins.readDir
+      (lib.filterAttrs (_: type: type == "directory"))
+      (builtins.mapAttrs (name: _: call name))
+    ];
 in
-lib.pipe root [
-  builtins.readDir
-  (lib.filterAttrs (_: type: type == "directory"))
-  (builtins.mapAttrs (name: _: call name))
+lib.pipe initialPackages [
+  (extends plugins)
+  (extends aliases)
+  (extends (_: _: { inherit mkYaziPlugin; }))
+  lib.makeExtensible
 ]
-// {
-  inherit mkYaziPlugin;
-}

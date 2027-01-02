@@ -50,8 +50,8 @@ stdenvNoCC.mkDerivation {
 
   outputHash =
     {
-      x86_64-linux = "sha256-TKFL47b+Xh8ChlSyXdhRY+zmPAnkHJss2vNblBvOSmw=";
-      aarch64-linux = "sha256-S5JNtQvDLFrOT+XCSMqFltrTlcRAzWcbXbRZk4CEkrA=";
+      x86_64-linux = "sha256-M6q5NJQHkwcWcHzRR/aCZzC1C2UaRw4NiWtAeLVQ/r0=";
+      aarch64-linux = "sha256-JOhPu+tPnhzvS3rpdf2e9Sg/7R5JBkB7L3flP8D+tw4=";
     }
     .${stdenvNoCC.hostPlatform.system}
       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");

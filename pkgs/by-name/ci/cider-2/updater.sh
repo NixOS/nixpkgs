@@ -32,8 +32,8 @@ cd ../../../..
 if [[ "${1-default}" != "--deps-only" ]]; then
   X64_SHA="$(nix-prefetch-url --quiet --type sha256 $X64_DEB_URL)"
   ARM64_SHA="$(nix-prefetch-url --quiet --type sha256 $ARM64_DEB_URL)"
-  X64_SRI=$(nix --experimental-features nix-command hash convert --hash-algo sha256 --to sri "$X64_SHA")
-  ARM64_SRI=$(nix --experimental-features nix-command hash convert --hash-algo sha256 --to sri "$ARM64_SHA")
+  X64_SRI=$(nix-hash --to-sri --type sha256 "$X64_SHA")
+  ARM64_SRI=$(nix-hash --to-sri --type sha256 "$ARM64_SHA")
   update-source-version cider-2 "$NEW_VERSION" "$X64_SRI"  --system=x86_64-linux
   update-source-version cider-2 "$NEW_VERSION" "$ARM64_SRI" --system=aarch64-linux --ignore-same-version
 fi

@@ -6,6 +6,7 @@
   ctestCheckHook,
   fetchFromGitHub,
   installShellFiles,
+  runCommand,
   stdenv,
 
   config,
@@ -46,18 +47,29 @@
   vulkanSupport ? false,
   rpcSupport ? false,
   openssl,
+  glslang,
   shaderc,
+  spirv-headers,
+  spirv-tools,
   vulkan-headers,
   vulkan-loader,
-  spirv-headers,
   ninja,
+  nixosTests,
 }:
 
 let
   # Upstream reads these from git, which the release tarball does not ship.
   # They are purely informational: `llama-server --version`, `/props`, and the web UI.
-  buildNumber = "11960";
-  buildCommit = "8642541";
+  buildNumber = "13368";
+  buildCommit = "7b923e6";
+
+  # ggml-vulkan builds shaderc from source, laid out like utils/git-sync-deps would.
+  shadercSources = runCommand "llama-cpp-shaderc-sources" { } ''
+    cp -r --no-preserve=mode ${shaderc.src} $out
+    ln -s ${glslang.src} $out/third_party/glslang
+    ln -s ${spirv-tools.src} $out/third_party/spirv-tools
+    ln -s ${spirv-headers.src} $out/third_party/spirv-headers
+  '';
 
   # It's necessary to consistently use backendStdenv when building with CUDA support,
   # otherwise we get libstdc++ errors downstream.
@@ -79,6 +91,7 @@ let
 
   cudaBuildInputs = with cudaPackages; [
     cccl # <nv/target>
+    cuda_nvml_dev # nvml.h
 
     # A temporary hack for reducing the closure size, remove once cudaPackages
     # have stopped using lndir: https://github.com/NixOS/nixpkgs/issues/271792
@@ -102,7 +115,7 @@ let
 in
 effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "llama-cpp";
-  version = "0.8.0";
+  version = "1.2.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -116,7 +129,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     owner = "ggml-org";
     repo = "llama.cpp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-WQAtD8Hos6fEtgPQId7nZiLGyP4asAMKJYEXZid1nqc=";
+    hash = "sha256-lXTHl74vx6vzPJnHvajH0CCKd9y0rUM7KJZzZm7UmmM=";
   };
 
   nativeBuildInputs = [
@@ -131,9 +144,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     cudaPackages.cuda_nvcc
     autoAddDriverRunpath
   ]
-  # `glslc` is used at build time to compile the shaders
   ++ optionals vulkanSupport [
-    shaderc
+    # shaderc and its dependencies generate sources at build time
+    python3
   ];
 
   depsBuildBuild = optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
@@ -160,8 +173,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     "fortify3"
   ];
 
-  npmRoot = "tools/ui";
-  npmDepsHash = "sha256-XLtEZsSFdk+2SyfXzBp8HQ2e27PQPpDCn1YjePU1/9w=";
+  npmRoot = "ui/apps/chat";
+  npmDepsHash = "sha256-DTRhawes52okfj8z8F5fhrU7KeAOUoxyAcb1xaaRyiw=";
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
@@ -223,6 +236,9 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     (cmakeFeature "CMAKE_C_FLAGS" "-D__ARM_FEATURE_DOTPROD=1")
     (cmakeBool "LLAMA_METAL_EMBED_LIBRARY" true)
   ]
+  ++ optionals vulkanSupport [
+    (cmakeFeature "GGML_VULKAN_SHADERC_SOURCE_DIR" shadercSources.outPath)
+  ]
   ++ optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
     (cmakeFeature "HOST_CXX_COMPILER" (lib.getExe' buildCc "${buildCc.targetPrefix}c++"))
   ];
@@ -259,6 +275,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     "test-arg-parser"
     "test-thread-safety"
     "test-llama-context-model"
+    # Tests convert_hf_to_gguf, which is not installed, and needs torch.
+    "test-conversion-fp8"
+    "test-kv-cache-scales"
+    # fails for sycl enabled builds because it needs access to compatible hardware
+    "test-mtmd-impl"
   ]
   # icpx DAZ/FTZ makes nlohmann treat 5e-324 as 0 and pass 0.0 to Python.
   ++ optionals syclSupport [
@@ -266,6 +287,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   ];
 
   passthru.updateScript = ./update.sh;
+  passthru.tests.nixos = nixosTests.llama-cpp;
 
   meta = {
     description =

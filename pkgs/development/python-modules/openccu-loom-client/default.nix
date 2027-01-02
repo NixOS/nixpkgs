@@ -15,15 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "openccu-loom-client";
-  version = "2026.10.9";
+  version = "2026.12.21";
   pyproject = true;
-  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "SukramJ";
     repo = "openccu-loom-client";
     tag = finalAttrs.version;
-    hash = "sha256-Y1zqO1ELIcyZaIhdiELBKUsbLEop4a8t/r87+U9F69E=";
+    hash = "sha256-NTTRlSAw30OrhnwvdCjx08QLDJkG93n7X2Q3TU3i9wk=";
   };
 
   build-system = [ setuptools ];

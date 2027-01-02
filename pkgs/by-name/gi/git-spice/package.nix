@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "git-spice";
-  version = "0.31.2";
+  version = "0.33.0";
 
   src = fetchFromGitHub {
     owner = "abhinav";
     repo = "git-spice";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-0f7n27oSz6a3piaXA4jj7UWgS6Vl4WzRkHh5VAF3tGo=";
+    hash = "sha256-68kVli8C/OQ90rOVkF61Q2D8+l/Ca8AMNfxNnWwcN8A=";
   };
 
-  vendorHash = "sha256-xcU0B+ju1f/JfNVKpXkIy5SO9rd3O9Nl0FizW3kVgI0=";
+  vendorHash = "sha256-6Tb5uJkkco4B3Ri6ngL1Uc3G55SbzQc4rZlmIUr5Slg=";
 
   subPackages = [ "." ];
 
@@ -36,17 +36,16 @@ buildGoModule (finalAttrs: {
 
   __darwinAllowLocalNetworking = true;
 
-  preCheck = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
-    # timeout
-    rm testdata/script/branch_submit_remote_prompt.txt
-    rm testdata/script/branch_submit_multiple_pr_templates.txt
-  '';
-
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd gs \
-      --bash <($out/bin/gs shell completion bash) \
-      --zsh <($out/bin/gs shell completion zsh) \
-      --fish <($out/bin/gs shell completion fish)
+  postInstall = ''
+    # Import path ends in "gs", so we get a "gs" binary,
+    # but the binary is intended to be called "git-spice".
+    mv "$out/bin/gs" "$out/bin/git-spice"
+  ''
+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    installShellCompletion --cmd git-spice \
+      --bash <($out/bin/git-spice shell completion bash) \
+      --zsh <($out/bin/git-spice shell completion zsh) \
+      --fish <($out/bin/git-spice shell completion fish)
   '';
 
   passthru.updateScript = nix-update-script { };
@@ -57,6 +56,6 @@ buildGoModule (finalAttrs: {
     changelog = "https://github.com/abhinav/git-spice/blob/${finalAttrs.src.rev}/CHANGELOG.md";
     license = lib.licenses.gpl3Only;
     maintainers = [ lib.maintainers.vinnymeller ];
-    mainProgram = "gs";
+    mainProgram = "git-spice";
   };
 })

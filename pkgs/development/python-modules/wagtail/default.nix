@@ -25,7 +25,7 @@
   laces,
   modelsearch,
   openpyxl,
-  permissionedforms,
+  django-permissionedforms,
   pillow,
   requests,
   telepath,
@@ -90,7 +90,7 @@ buildPythonPackage (finalAttrs: {
     laces
     modelsearch
     openpyxl
-    permissionedforms
+    django-permissionedforms
     pillow
     requests
     telepath

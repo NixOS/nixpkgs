@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "just-lsp";
-  version = "0.10.0";
+  version = "0.13.1";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "terror";
     repo = "just-lsp";
     tag = finalAttrs.version;
-    hash = "sha256-gNtaQarclLT4VFESlfkt+5pgX+OPCDCgEeJq+OCEaC8=";
+    hash = "sha256-1z59ATkXxASLir2NgMSqu8QD0oWKekBl7G5rDuXL31Q=";
   };
 
-  cargoHash = "sha256-iV0YD/5rJivgOXNEaieiwXrDIwwpMf87HXxCCKNXJDA=";
+  cargoHash = "sha256-benQp2YxU4S3wPH5QAkb+D82Zwi1Z7Twef63/StFg/w=";
+
+  # The release profile disables the debug_assert! that
+  # tree_walker::tests::find_unknown_kind expects to panic.
+  # Use Cargo's default test profile, as upstream CI does.
+  checkType = "debug";
 
   nativeInstallCheckInputs = [
     versionCheckHook

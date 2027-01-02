@@ -3,20 +3,27 @@
   fetchFromGitHub,
   rustPlatform,
   coreutils,
+  libgit2,
+  pkg-config,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "heatseeker";
-  version = "1.10.1";
+  version = "1.11.1";
 
   src = fetchFromGitHub {
     owner = "rschmitt";
     repo = "heatseeker";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yIFMwC7W/vn7HOAJ1+HGFzPq4k+KF7mqua0XZteDBRg=";
+    hash = "sha256-m+g7izEirJXzkcFp8ECQfoU9BDaMZ+94h+v9P7ITf3s=";
   };
 
-  cargoHash = "sha256-qBTHNArPgf/qrce6hP3GJ1f9NcJ5OmSokCs5IVtyJQQ=";
+  cargoHash = "sha256-vrwCtZmMuKEXXQMDA7uCJrtVv2K4mUZDLdBkAWcTILk=";
+
+  nativeBuildInputs = [ pkg-config ];
+
+  buildInputs = [ libgit2 ];
 
   # https://github.com/rschmitt/heatseeker/issues/42
   # I've suggested using `/usr/bin/env stty`, but doing that isn't quite as simple
@@ -31,11 +38,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "screen::unix::tests::winsize_test"
   ];
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "General-purpose fuzzy selector";
     homepage = "https://github.com/rschmitt/heatseeker";
     license = lib.licenses.mit;
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ novalkun ];
     mainProgram = "hs";
     platforms = lib.platforms.unix;
   };

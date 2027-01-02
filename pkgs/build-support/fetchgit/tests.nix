@@ -45,6 +45,107 @@
     '';
   };
 
+  describe-tag-from-rev = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "describe-tag-from-rev-nix-source";
+    url = "https://github.com/NixOS/nix";
+    rev = "23568ee4493aca1beac0c61dd83536d0a53f3012";
+    fetchTags = true;
+    leaveDotGit = false;
+    hash = "sha256-y7l+46lVP2pzJwGON5qEV0EoxWofRoWAym5q9VXvpc8="; # Should be identical to describe-tag
+    postCheckout = ''
+      { git -C "$out" describe || echo "git describe failed"; } | tee "$out"/describe-output.txt
+    '';
+  };
+
+  simple-deep = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "simple-deep-nix-source";
+    url = "https://github.com/NixOS/nix";
+    rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
+    deepClone = true;
+    hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+    postFetch = ''
+      rm -r $out/.git
+    '';
+  };
+
+  simple-deep-nogit = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "simple-deep-nogit-nix-source";
+    url = "https://github.com/NixOS/nix";
+    rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
+    deepClone = true;
+    leaveDotGit = false;
+    hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+  };
+
+  parent-rev = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "parent-rev-nix-source";
+    url = "https://github.com/NixOS/nix";
+    rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
+    deepClone = true;
+    postFetch = ''
+      { git -C "$out" rev-parse HEAD~1 || echo "git rev-parse HEAD~1 failed"; } | tee "$out"/parent_commit.txt
+      rm -r $out/.git
+    '';
+    hash = "sha256-HG33g/bst24lBkm2VPtO0y3OloCU/4N60Ufi5DISjD4=";
+  };
+
+  parent-rev-nogit = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "parent-rev-nogit-nix-source";
+    url = "https://github.com/NixOS/nix";
+    rev = "9d9dbe6ed05854e03811c361a3380e09183f4f4a";
+    deepClone = true;
+    leaveDotGit = false;
+    postCheckout = ''
+      { git -C "$out" rev-parse HEAD~1 || echo "git rev-parse HEAD~1 failed"; } | tee "$out"/parent_commit.txt
+    '';
+    hash = "sha256-HG33g/bst24lBkm2VPtO0y3OloCU/4N60Ufi5DISjD4=";
+  };
+
+  simple-deep-tag = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "simple-tag-nix-source";
+    url = "https://github.com/NixOS/nix";
+    tag = "2.3.15";
+    deepClone = true;
+    postFetch = ''
+      rm -r "$out"/.git
+    '';
+    hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+  };
+
+  simple-deep-tag-nogit = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "simple-tag-nix-source";
+    url = "https://github.com/NixOS/nix";
+    tag = "2.3.15";
+    deepClone = true;
+    leaveDotGit = false;
+    hash = "sha256-7DszvbCNTjpzGRmpIVAWXk20P0/XTrWZ79KSOGLrUWY=";
+  };
+
+  deep-describe-tag = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "describe-tag-nix-source";
+    url = "https://github.com/NixOS/nix";
+    tag = "2.3.15";
+    deepClone = true;
+    leaveDotGit = false;
+    postCheckout = ''
+      { git -C "$out" describe || echo "git describe failed"; } | tee "$out"/describe-output.txt
+    '';
+    hash = "sha256-y7l+46lVP2pzJwGON5qEV0EoxWofRoWAym5q9VXvpc8=";
+  };
+
+  describe-tag-and-parent-rev = testers.invalidateFetcherByDrvHash fetchgit {
+    name = "describe-tag-and-parent-rev-nix-source";
+    url = "https://github.com/NixOS/nix";
+    tag = "2.3.15";
+    deepClone = true;
+    leaveDotGit = false;
+    postCheckout = ''
+      { git -C "$out" describe || echo "git describe failed"; } | tee "$out"/describe-output.txt
+      { git -C "$out" rev-parse HEAD~1 || echo "git rev-parse HEAD~1 failed"; } | tee "$out"/parent_commit.txt
+    '';
+    hash = "sha256-tPxc4mPweoS4PjBKj6PAGFsAAnQ52KXVSrnQl5cC7k0=";
+  };
+
   sparseCheckout = testers.invalidateFetcherByDrvHash fetchgit {
     name = "sparse-checkout-nix-source";
     url = "https://github.com/NixOS/nix";
@@ -129,10 +230,32 @@
     fetchSubmodules = true;
   };
 
+  # 26 November 2026: GitHub only supports the "smart" Git HTTP protocol, so
+  # isn't a suitable target for this test[0].  Further, I (@me-and) haven't
+  # been able to find any server that *only* supports the "dumb" protocol,
+  # which means testing the "dumb" protocol still works requires setting
+  # environment variables to prevent the "smart" protocol being used.  That
+  # means we're still testing that the "dumb" protocol works, but we're not
+  # testing automatic fallback to the "dumb" protocol for servers that don't
+  # support the "smart" protocol.
+  #
+  # [0]: https://github.blog/news-insights/the-library/git-dumb-http-transport-to-be-turned-off-in-90-days/
+  #
+  # To test automatic fallback, I believe we'd need to do one of the following:
+  #
+  # - Find a server that's both sufficiently reliable to be used for Nixpkgs
+  #   tests, and that doesn't support the "smart" protocol at all.  In this
+  #   circumstance, I expect we'd also want to add a check that the server
+  #   doesn't get updated to add "smart" support in future, so we make sure the
+  #   test doesn't silently switch to using the "smart" protocol after all.
+  # - Swap this test for one that spins up a pair of VMs or containers.  One
+  #   would run a Git server that is configured to only support the "dumb"
+  #   protocol, and the other would perform the fetchgit operation.
   dumb-http-signed-tag = testers.invalidateFetcherByDrvHash fetchgit {
     name = "dumb-http-signed-tag-source";
     url = "https://git.scottworley.com/pub/git/pinch";
     rev = "v3.0.14";
+    preFetch = "export GIT_SMART_HTTP=0";
     sha256 = "sha256-bd0Lx75Gd1pcBJtwz5WGki7XoYSpqhinCT3a77wpY2c=";
   };
 
