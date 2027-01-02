@@ -15,11 +15,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "groovy";
-  version = "6.0.0";
+  version = "6.0.2";
 
   src = fetchurl {
     url = "mirror://apache/groovy/${finalAttrs.version}/distribution/apache-groovy-binary-${finalAttrs.version}.zip";
-    hash = "sha256-VKsah38B2i7RbtQ8Hteo1sNrEicUxpWXEnAOiebv3nw=";
+    hash = "sha256-uFVqvN0rmzl7CuZspgqdbvT/gAK2Lc5NYIOWTykAWtI=";
   };
 
   nativeBuildInputs = [
