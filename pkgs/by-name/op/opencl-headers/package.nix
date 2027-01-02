@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "opencl-headers";
-  version = "2026.05.29";
+  version = "2026.12.21";
 
   src = fetchFromGitHub {
     owner = "KhronosGroup";
     repo = "OpenCL-Headers";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qL8lFtjj+rYTsNz9RALx3pIlugAkcwclbGW7VIiijXk=";
+    hash = "sha256-tcN4xo/Es69uVBuGh0mDslPHJ/RpTzQBubK5cY87/og=";
   };
 
   nativeBuildInputs = [ cmake ];
