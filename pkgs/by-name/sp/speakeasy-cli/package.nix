@@ -11,7 +11,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "speakeasy-cli";
-  version = "1.814.2";
+  version = "1.814.7";
 
   sourceRoot = ".";
   src =
@@ -33,15 +33,15 @@ stdenv.mkDerivation (finalAttrs: {
     sources = {
       "x86_64-linux" = fetchurl {
         url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_linux_amd64.zip";
-        hash = "sha256-tgkt/mD8GfpJE1A+VNkOkGq63CYDKNI+R+Xy5nO92XY=";
+        hash = "sha256-etcOHWnGft4MMdJI/8/hTu2+kmF+z8inNEhM0Y93asw=";
       };
       "aarch64-darwin" = fetchurl {
         url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_darwin_arm64.zip";
-        hash = "sha256-zcwpvVWF/NhBTEMMX+R+x3aXCNPR/dXQZyRph1r/Eto=";
+        hash = "sha256-ecLoZgfemc1YzFpTqGGTh+PPzxOzsFnEbmt/YlyN4Co=";
       };
       "aarch64-linux" = fetchurl {
         url = "https://github.com/speakeasy-api/speakeasy/releases/download/v${finalAttrs.version}/speakeasy_linux_arm64.zip";
-        hash = "sha256-Ms3HTK4ALiBKEBbMs33XLiDVGJZb9uV8QrFKLY1d9f4=";
+        hash = "sha256-h2/f8DKMBjjZxKlo2iMvLjpAwebO7wQOC0amPLbhoUY=";
       };
     };
     updateScript = writeShellScript "update-speakeasy" ''
