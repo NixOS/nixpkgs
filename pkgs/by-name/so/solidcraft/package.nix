@@ -61,13 +61,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   ];
 
   buildInputs = [
-    wayland
     libxkbcommon
     libglvnd
-    vulkan-loader
-    dbus
     stdenv.cc.cc.lib
-    libx11
     libxcursor
     libxi
     libxrandr
@@ -75,6 +71,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     libxext
     libxcb
     zstd
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    wayland
+    vulkan-loader
+    dbus
+    libx11
   ];
 
   appendRunpaths = [ (lib.makeLibraryPath finalAttrs.buildInputs) ];
