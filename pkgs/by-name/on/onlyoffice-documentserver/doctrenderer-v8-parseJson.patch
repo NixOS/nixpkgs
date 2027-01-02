@@ -1,0 +1,48 @@
+diff --git a/DesktopEditor/doctrenderer/js_internal/v8/inspector/inspector.cpp b/DesktopEditor/doctrenderer/js_internal/v8/inspector/inspector.cpp
+index 9b50dfccba..05acbb42e7 100644
+--- a/DesktopEditor/doctrenderer/js_internal/v8/inspector/inspector.cpp
++++ b/DesktopEditor/doctrenderer/js_internal/v8/inspector/inspector.cpp
+@@ -28,7 +28,7 @@ namespace NSJSBase
+ 
+ 	void CInspector::onMessage(std::string& sMessage)
+ 	{
+-		v8::Local<v8::Object> oJsonObject = parseJson(m_pIsolate->GetCurrentContext(), sMessage);
++		v8::Local<v8::Object> oJsonObject = parseJson(m_pIsolate, sMessage);
+ 
+ 		if (!oJsonObject.IsEmpty())
+ 		{
+diff --git a/DesktopEditor/doctrenderer/js_internal/v8/inspector/utils.cpp b/DesktopEditor/doctrenderer/js_internal/v8/inspector/utils.cpp
+index 6979a078f7..77025a4f66 100644
+--- a/DesktopEditor/doctrenderer/js_internal/v8/inspector/utils.cpp
++++ b/DesktopEditor/doctrenderer/js_internal/v8/inspector/utils.cpp
+@@ -24,14 +24,14 @@ namespace NSJSBase
+ 		return { pStringView, str.length() };
+ 	}
+ 
+-	v8::Local<v8::Object> parseJson(const v8::Local<v8::Context>& context, const std::string& sJson)
++	v8::Local<v8::Object> parseJson(v8::Isolate* pIsolate, const std::string& sJson)
+ 	{
+-		v8::MaybeLocal<v8::Value> jsonValue = v8::JSON::Parse(context, CreateV8String(context->GetIsolate(), sJson));
++		v8::MaybeLocal<v8::Value> jsonValue = v8::JSON::Parse(pIsolate->GetCurrentContext(), CreateV8String(pIsolate, sJson));
+ 		if (jsonValue.IsEmpty())
+ 		{
+ 			return v8::Local<v8::Object>();
+ 		}
+-		return jsonValue.ToLocalChecked()->ToObject(context).ToLocalChecked();
++		return jsonValue.ToLocalChecked()->ToObject(pIsolate->GetCurrentContext()).ToLocalChecked();
+ 	}
+ 
+ 	std::string getPropertyFromJson(v8::Isolate* pIsolate, const v8::Local<v8::Object>& jsonObject, const std::string& sPropertyName)
+diff --git a/DesktopEditor/doctrenderer/js_internal/v8/inspector/utils.h b/DesktopEditor/doctrenderer/js_internal/v8/inspector/utils.h
+index a4142872f7..51635f3d0e 100644
+--- a/DesktopEditor/doctrenderer/js_internal/v8/inspector/utils.h
++++ b/DesktopEditor/doctrenderer/js_internal/v8/inspector/utils.h
+@@ -13,7 +13,7 @@ namespace NSJSBase
+ 	// convert std::string to v8_inspector::StringView
+ 	v8_inspector::StringView convertToStringView(const std::string& str);
+ 	// get JSON object from JSON-string
+-	v8::Local<v8::Object> parseJson(const v8::Local<v8::Context>& context, const std::string& sJson);
++	v8::Local<v8::Object> parseJson(v8::Isolate* pIsolate, const std::string& sJson);
+ 	// get specified property value from JSON object
+ 	std::string getPropertyFromJson(v8::Isolate* pIsolate, const v8::Local<v8::Object>& jsonObject, const std::string& sPropertyName);
+ 
