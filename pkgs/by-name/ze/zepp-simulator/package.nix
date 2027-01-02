@@ -35,7 +35,7 @@
   capstone_4,
   libjpeg8,
   libgbm,
-  curlWithGnuTls,
+  curl,
 }:
 
 let
@@ -96,7 +96,7 @@ stdenv.mkDerivation {
     dtc
     capstone_4
     libgbm
-    curlWithGnuTls
+    curl
   ];
 
   dontBuild = true;

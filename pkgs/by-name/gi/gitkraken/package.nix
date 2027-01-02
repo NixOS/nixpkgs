@@ -14,7 +14,7 @@
   cacert,
   cairo,
   cups,
-  curlWithGnuTls,
+  curl,
   dbus,
   e2fsprogs,
   expat,
@@ -107,7 +107,7 @@ let
 
     libPath = lib.makeLibraryPath [
       stdenv.cc.cc
-      curlWithGnuTls
+      curl
       udev
       libx11
       libxext

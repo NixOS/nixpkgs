@@ -36,7 +36,7 @@
   fontconfig,
   dbus,
   expat,
-  curlWithGnuTls,
+  curl,
   zlib,
   at-spi2-atk,
   at-spi2-core,
@@ -63,7 +63,7 @@ let
     atk
     cairo
     cups
-    curlWithGnuTls
+    curl
     dbus
     expat
     fontconfig

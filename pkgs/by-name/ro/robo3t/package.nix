@@ -2,7 +2,7 @@
   lib,
   stdenv,
   fetchurl,
-  curlWithGnuTls,
+  curl,
   zlib,
   glib,
   libxrender,
@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
     fontconfig
     freetype
     libGL
-    curlWithGnuTls
+    curl
   ];
 
   installPhase = ''
