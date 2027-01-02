@@ -10,7 +10,7 @@ let
   ghidraPlatformName =
     {
       x86_64-linux = "linux_x86_64";
-      aarch64-linux = "linux_x86_64";
+      aarch64-linux = "linux_arm_64";
       aarch64-darwin = "mac_arm_64";
     }
     .${stdenv.hostPlatform.system}
@@ -45,6 +45,7 @@ let
       ln -s ${lib.getOutput "java" z3_lib}/share/java/com.microsoft.z3.jar build/cmake/z3/java-bindings
       mkdir -p os/${ghidraPlatformName}
       cp ${lib.getOutput "java" z3_lib}/lib/* os/${ghidraPlatformName}
+      cp ${lib.getLib z3_lib}/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} os/${ghidraPlatformName}
     '';
 
     gradleFlags = [ "-PKAIJU_SKIP_Z3_BUILD=true" ];
