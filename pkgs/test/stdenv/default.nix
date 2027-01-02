@@ -674,3 +674,34 @@ in
       };
   };
 }
+// lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.hasSharedLibraries) {
+  make-static-binaries-meson = (pkgs.stdenvAdapters.makeStaticBinaries stdenv).mkDerivation {
+    name = "make-static-binaries-meson";
+    __structuredAttrs = true;
+    strictDeps = true;
+    dontUnpack = true;
+
+    nativeBuildInputs = with pkgs; [
+      meson
+      ninja
+      pkg-config
+    ];
+    buildInputs = [
+      pkgs.zlib
+      pkgs.zlib.static
+    ];
+
+    preConfigure = ''
+      cat > meson.build <<'EOF'
+      project('probe', 'c')
+      executable('probe', 'main.c', dependencies: dependency('zlib'), install: true)
+      EOF
+      cat > main.c <<'EOF'
+      #include <zlib.h>
+      int main(void) { return zlibVersion()[0] == 0; }
+      EOF
+    '';
+
+    disallowedReferences = [ (lib.getLib pkgs.zlib) ];
+  };
+}
