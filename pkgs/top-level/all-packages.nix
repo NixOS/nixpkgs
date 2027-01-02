@@ -1085,22 +1085,6 @@ with pkgs;
 
   retroarch = wrapRetroArch { };
 
-  # includes only cores for platform with free licenses
-  retroarch-free = retroarch.withCores (
-    cores:
-    lib.filter (
-      c: (c ? libretroCore) && (lib.meta.availableOn stdenv.hostPlatform c) && (!c.meta.unfree)
-    ) (lib.attrValues cores)
-  );
-
-  # includes all cores for platform (including ones with non-free licenses)
-  retroarch-full = retroarch.withCores (
-    cores:
-    lib.filter (c: (c ? libretroCore) && (lib.meta.availableOn stdenv.hostPlatform c)) (
-      lib.attrValues cores
-    )
-  );
-
   tw = ocamlPackages.tw;
 
   wrapRetroArch = retroarch-bare.wrapper;
