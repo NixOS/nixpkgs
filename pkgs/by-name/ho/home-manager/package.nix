@@ -43,7 +43,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     install -D -m755 lib/bash/home-manager.sh $out/share/bash/home-manager.sh
 
     installShellCompletion --cmd home-manager \
-      --bash home-manager/completion.bash \
+      --bash --name home-manager home-manager/completion.bash \
       --fish home-manager/completion.fish \
       --zsh home-manager/completion.zsh
 
