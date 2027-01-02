@@ -36,11 +36,11 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "omada-software-controller";
-  version = "6.3.0.112";
+  version = "6.4.0.57";
 
   src = fetchurl {
-    url = "https://static.tp-link.com/upload/software/2026/202611/20261125/Omada_Network_Application_v6.3.0.112_linux_x64_20261111091118.tar.gz";
-    hash = "sha256-OdaZL4Rq7zrV9oQrocrEXQcvsmErAOHoItoNi+YGpWw=";
+    url = "https://static.tp-link.com/upload/software/2026/202612/20261230/Omada_Network_Application_v6.4.0.57_linux_x64_20261228224225.tar.gz";
+    hash = "sha256-XcvTxFyuh05J7s3baJMX2fL6IQOoK0CT/MfQ0so3+GY=";
   };
 
   __structuredAttrs = true;
