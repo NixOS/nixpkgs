@@ -308,10 +308,9 @@ in
           export BW_CLIENTSECRET="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_secret})"
           ${lib.getExe cfg.package} login
 
-          jq '.authenticatedAccounts[0] as $account
-            | .[$account].directoryConfigurations.ldap |= $ldap_data
-            | .[$account].directorySettings.organizationId |= $orgID
-            | .[$account].directorySettings.sync |= $sync_data' \
+          jq '.directoryLdap |= $ldap_data
+            | .organizationId |= $orgID
+            | .sync |= $sync_data' \
             --argjson ldap_data ${escapeShellArg cfg.ldap.finalJSON} \
             --arg orgID "''${BW_CLIENTID//organization.}" \
             --argjson sync_data ${escapeShellArg cfg.sync.finalJSON} \
