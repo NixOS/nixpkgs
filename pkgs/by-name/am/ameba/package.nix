@@ -9,13 +9,13 @@ let
 in
 crystal.buildCrystalPackage rec {
   pname = "ameba";
-  version = "1.7.0";
+  version = "1.7.1";
 
   src = fetchFromGitHub {
     owner = "crystal-ameba";
     repo = "ameba";
     tag = "v${version}";
-    hash = "sha256-P2XirYKxq3Y6cjK5O013fPzag9uWR9jdetlLxX70ji4=";
+    hash = "sha256-4Do3KNb4+msAdDCCwYa5/YQgGCihhOO+VDuys6ZKAS4=";
   };
 
   format = "make";
