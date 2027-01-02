@@ -7,14 +7,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "a52dec";
-  version = "0.8.0";
+  version = "0.8.1";
 
   src = fetchFromGitLab {
     domain = "git.adelielinux.org";
     owner = "community";
     repo = "a52dec";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Z4riiwetJkhQYa+AD8qOiwB1+cuLbOyN/g7D8HM8Pkw=";
+    hash = "sha256-jhfv3PGCrMEFfDXlICublsmKhvdOJwFqbG17ElohsZE=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "ATSC A/52 stream decoder";
     homepage = "https://liba52.sourceforge.io/";
-    changelog = "https://git.adelielinux.org/community/a52dec/-/blob/v${finalAttrs.version}/ChangeLog?ref_type=tags";
+    changelog = "https://git.adelielinux.org/community/a52dec/-/blob/v${finalAttrs.version}/NEWS?ref_type=tags";
     license = lib.licenses.gpl2Plus;
     maintainers = with lib.maintainers; [ wegank ];
     mainProgram = "a52dec";
