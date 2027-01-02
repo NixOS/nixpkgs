@@ -6,16 +6,16 @@
 
 buildNpmPackage rec {
   pname = "rtlcss";
-  version = "4.1.0";
+  version = "4.7.0";
 
   src = fetchFromGitHub {
     owner = "MohammadYounes";
     repo = "rtlcss";
     rev = "v${version}";
-    hash = "sha256-KdAf7jzt8o/YEzT/bLCXj546HX0oC90kr44u3p3qv/k=";
+    hash = "sha256-nzvwsl/7FXPJNtvGwVpzD3ghmbkjF1bOsNzqfsDd+Xk=";
   };
 
-  npmDepsHash = "sha256-ghVgvw55w7T9WxokYtlFSgCfGvcOxFzm2wQIFi+6uBY=";
+  npmDepsHash = "sha256-3E2jskrFBM9+m/wmk4lt0wvuj0f+fncST5vt2BN3Ths=";
 
   dontNpmBuild = true;
 
