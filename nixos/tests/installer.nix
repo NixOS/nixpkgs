@@ -43,16 +43,19 @@ let
         system.extraDependencies = with pkgs; [ stdenvNoCC hello ];
 
         ${optionalString (bootLoader == "grub") ''
-          boot.loader.grub.extraConfig = "serial; terminal_output serial";
+          # "serial" is x86-only; EFI exposes SerialIO as "serial_efi0", and
+          # "dumb" avoids escape sequences.
           ${
             if grubUseEfi then
               ''
+                boot.loader.grub.extraConfig = "terminal_output serial_efi0; terminfo serial_efi0 dumb";
                 boot.loader.grub.device = "nodev";
                 boot.loader.grub.efiSupport = true;
                 boot.loader.grub.efiInstallAsRemovable = true; # XXX: needed for OVMF?
               ''
             else
               ''
+                boot.loader.grub.extraConfig = "serial; terminal_output serial; terminfo serial dumb";
                 boot.loader.grub.device = "${grubDevice}";
                 boot.loader.grub.fsIdentifier = "${grubIdentifier}";
               ''
