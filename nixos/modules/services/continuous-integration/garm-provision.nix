@@ -78,7 +78,8 @@ in
       type = lib.types.bool;
       default = false;
       description = ''
-        Whether to delete resources that don't match the configuration. Pools and scale sets are
+        Whether to delete what is not declared in
+        {option}`services.garm.provision.settings`. Pools and scale sets are
         deleted once the jobs on their runners finished.
       '';
     };
@@ -132,11 +133,13 @@ in
         }
       '';
       description = ''
-        The desired state of GARM: its admin user, the URLs of the controller,
-        and the endpoints, credentials, templates, repositories,
-        organizations and enterprises with their pools and scale sets. See
-        <https://github.com/katexochen/garm-reconcile> for the available
-        settings. The state is checked when the system is built.
+        The desired state of GARM, in the format that garm-reconcile reads.
+        See <https://github.com/katexochen/garm-reconcile> for what can be
+        declared. Settings that are not declared are reset to the defaults of
+        GARM. A new release of garm-reconcile may manage more settings, so
+        check its [release
+        notes](https://github.com/katexochen/garm-reconcile/releases) when
+        updating. The state is checked when the system is built.
 
         Any string can be given as `{ _secret = "/path/to/file"; }`, and is
         then read from that file when the state is applied. The files are

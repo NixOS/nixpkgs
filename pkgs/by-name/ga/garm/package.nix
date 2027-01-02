@@ -8,18 +8,19 @@
   npm-lockfile-fix,
   stdenv,
   nixosTests,
+  versionCheckHook,
 }:
 
 buildGoModule (finalAttrs: {
   pname = "garm";
-  version = "0.2.1";
+  version = "0.2.2";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "cloudbase";
     repo = "garm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UAyS01NrvmTHWo603ICbsyxHpqWyLqPf8kppVrtwQPI=";
+    hash = "sha256-vkYwkrOTcaUSqyjzKtTaTGAqKRuiud4ddDiAmewd3UU=";
     # Add missing hashes to the lockfile, required by fetchNpmDeps.
     postFetch = ''
       ${lib.getExe npm-lockfile-fix} $out/webapp/package-lock.json
@@ -46,18 +47,23 @@ buildGoModule (finalAttrs: {
 
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
     export HOME=$(mktemp -d)
-    for shell in bash fish zsh; do
-      $out/bin/garm-cli completion $shell > "garm-cli.$shell"
+    for cmd in garm garm-cli; do
+      for shell in bash fish zsh; do
+        $out/bin/$cmd completion $shell > "$cmd.$shell"
+      done
+      installShellCompletion --cmd $cmd $cmd.{bash,fish,zsh}
     done
-    installShellCompletion --cmd garm-cli garm-cli.{bash,fish,zsh}
   '';
+
+  nativeInstallCheckInputs = [ versionCheckHook ];
+  doInstallCheck = true;
 
   passthru = {
     webapp = buildNpmPackage {
       pname = "garm-webapp";
       inherit (finalAttrs) version;
       src = "${finalAttrs.src}/webapp";
-      npmDepsHash = "sha256-tWMkfK4k+kOv0OEyxNkxNln08fXEyQdNmpetKm55wFE=";
+      npmDepsHash = "sha256-6gB1pPiwv6X/95OxKUbQcfvsC6tqBYKSwXYHvnrL+bo=";
       installPhase = ''
         runHook preInstall
         cp -r build $out
