@@ -75,6 +75,8 @@ stdenv.mkDerivation (finalAttrs: {
           [
             "amdgpu-experimental"
             "asahi"
+            "i915-experimental"
+            "panfrost-experimental"
           ]
           # "MSM renderer doesn't support 32bit ARM target"
           # https://gitlab.freedesktop.org/virgl/virglrenderer/-/blob/ea7db39433c40e9799f2dfdbf63e0b4754a0dd3d/meson.build#L338-340
