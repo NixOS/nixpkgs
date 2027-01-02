@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "asciidoctorj";
-  version = "3.0.1";
+  version = "3.1.0";
 
   src = fetchzip {
     url = "mirror://maven/org/asciidoctor/asciidoctorj/${finalAttrs.version}/asciidoctorj-${finalAttrs.version}-bin.zip";
-    hash = "sha256-LzmROgzHnUZaK6uKxMUoM9/3q1wmBDlU0THfOOdUgcY=";
+    hash = "sha256-fT5pb/VgTlA+8SwR1jpzbZYlbXecfuu6DUhMdD8etoU=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
