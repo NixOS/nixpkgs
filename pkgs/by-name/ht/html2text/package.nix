@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "html2text";
-  version = "2.4.0";
+  version = "2.5.1";
 
   src = fetchFromGitLab {
     owner = "grobian";
     repo = "html2text";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-C229ogU2YStXWizb51whQXc6oSkVnclnOeJYlIMvHWM=";
+    hash = "sha256-60wqWXmYKRuAtpLzJJY9MojN1h1t7V9YPfXfvBN1Gsc=";
   };
 
   nativeBuildInputs = [
