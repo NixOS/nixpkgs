@@ -6033,6 +6033,8 @@ self: super: with self; {
 
   faicons = callPackage ../development/python-modules/faicons { };
 
+  fair-async-rlock = callPackage ../development/python-modules/fair-async-rlock { };
+
   fairscale = callPackage ../development/python-modules/fairscale { };
 
   fairseq = callPackage ../development/python-modules/fairseq { };
@@ -7742,6 +7744,12 @@ self: super: with self; {
   hass-nabucasa = callPackage ../development/python-modules/hass-nabucasa { };
 
   hass-splunk = callPackage ../development/python-modules/hass-splunk { };
+
+  hassette = callPackage ../development/python-modules/hassette { };
+
+  hassette-client = callPackage ../development/python-modules/hassette-client { };
+
+  hassette-wire = callPackage ../development/python-modules/hassette-wire { };
 
   hassil = callPackage ../development/python-modules/hassil { };
 
