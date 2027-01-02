@@ -6,26 +6,12 @@
   libjpeg,
   libpng,
   libwebp,
-  libressl,
-  mbedtls,
   openssl,
   pkg-config,
   stdenv,
   which,
   nix-update-script,
-  # Configurable options
-  tlsLibrary ? "libressl",
 }:
-
-let
-  ssl =
-    {
-      "libressl" = libressl;
-      "mbedtls" = mbedtls;
-      "openssl" = openssl;
-    }
-    .${tlsLibrary} or (throw "Unrecognized tlsLibrary option: ${tlsLibrary}");
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "dillo";
   version = "3.3.0";
@@ -48,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
     libjpeg
     libpng
     libwebp
-    ssl
+    openssl
     fltk_1_3
   ];
 
