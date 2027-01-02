@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sipsak";
-  version = "0.9.8.1-unstable-2023-06-02";
+  version = "0.9.7-unstable-2026-12-22";
 
   src = fetchFromGitHub {
     owner = "nils-ohlmeier";
     repo = "sipsak";
-    rev = "ed6a911f07012c9fdf7f5a27970bb5fc0ee541fb";
-    hash = "sha256-YoiBg6hvuUbo7VnnP4JJJCkmSjxBhtlNpWq/5XzYK7E=";
+    rev = "b11fc121a2e61a4c717edc39439f9137ee792574";
+    hash = "sha256-47LSxWxSOse5qweX8zW95oqAEhQ98Rx0T6NiOFgEKfw=";
   };
 
   nativeBuildInputs = [
