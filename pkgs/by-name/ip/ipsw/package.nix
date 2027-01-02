@@ -6,21 +6,21 @@
 }:
 
 buildGoModule (finalAttrs: {
-  version = "3.1.758";
+  version = "3.1.763";
   pname = "ipsw";
 
   src = fetchFromGitHub {
     owner = "blacktop";
     repo = "ipsw";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-z6dHuv7BgQeGDgV4YBhLfS/0ARMBmSCvxj2y90wSqiI=";
+    hash = "sha256-1nW4jkbOC2AVlaOGzMNXUMNPXmJjenIPvOp+41wMW5w=";
   };
 
   # Files behind the `sandbox` build tag import the closed-source pkg/sandbox,
   # which is not in the repository. `go mod vendor` resolves the imports of
   # every build tag and fails; `go mod download` does not.
   proxyVendor = true;
-  vendorHash = "sha256-vPOqMnaavcpvJ7Qg5OYa63jXRsrrJQYg26V7MaTAvl0=";
+  vendorHash = "sha256-2UMe20Kc0nss+SR1EHWwWN+4O4TpT8vljxo7EATdjCs=";
 
   ldflags = [
     "-s"
