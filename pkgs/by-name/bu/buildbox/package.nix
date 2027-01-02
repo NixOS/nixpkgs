@@ -23,13 +23,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "buildbox";
-  version = "1.4.37";
+  version = "1.4.38";
 
   src = fetchFromGitLab {
     owner = "BuildGrid";
     repo = "buildbox/buildbox";
     tag = finalAttrs.version;
-    hash = "sha256-5mTzcTycQz+YVRDphEMaeXTcv7qY/lseNUjgbHOYp9E=";
+    hash = "sha256-nBsCRmU6CODzQenK8fRtBCoOjJRc+hpVaiD5RWazcbc=";
   };
 
   nativeBuildInputs = [
