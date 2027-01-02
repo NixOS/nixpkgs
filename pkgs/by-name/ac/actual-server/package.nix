@@ -15,13 +15,13 @@
 let
   nodejs = nodejs_24;
   yarn-berry = yarn-berry_4.override { inherit nodejs; };
-  version = "26.12.0";
+  version = "27.1.0";
   src = fetchFromGitHub {
     name = "actualbudget-actual-source";
     owner = "actualbudget";
     repo = "actual";
     tag = "v${version}";
-    hash = "sha256-XOeHC5bw/Whwr8+l+GvbmjG++vnw0bsju1fmoGVhBUg=";
+    hash = "sha256-z684RTdB41z0EwQ93RTrO+kVfX1FZSbSGbp+56nlhr8=";
   };
   translations = fetchFromGitHub {
     name = "actualbudget-translations-source";
@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
   missingHashes = ./missing-hashes.json;
   offlineCache = yarn-berry.fetchYarnBerryDeps {
     inherit (finalAttrs) src missingHashes;
-    hash = "sha256-97qsKL3YIPN5x1+ncNAjPjk46MbK6OC6SS6wF3k804M=";
+    hash = "sha256-L333DlQ9/zwjESjCiHw44CyNuRAzoF59AiOYT8DvRfg=";
   };
 
   pname = "actual-server";
