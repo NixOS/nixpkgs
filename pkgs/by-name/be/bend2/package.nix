@@ -29,13 +29,13 @@ in
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "bend2";
-  version = "2.0.37";
+  version = "2.0.41";
 
   src = fetchFromGitHub {
     owner = "bendlang";
     repo = "bend";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BtOznD2a757sWIqHU57fRJdjEGDOcYnwHO3dp9YxBIY=";
+    hash = "sha256-ZFGTX6JuE9t1wfaVKigfjjGJbIK28KmPza4SKNWH7og=";
   };
 
   __structuredAttrs = true;
