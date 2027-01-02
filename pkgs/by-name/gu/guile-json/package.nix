@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "guile-json";
-  version = "4.7.3";
+  version = "4.8.0";
 
   src = fetchurl {
     url = "mirror://savannah/guile-json/guile-json-${finalAttrs.version}.tar.gz";
-    hash = "sha256-OLoEjtKdEvBbMsWy+3pReVxEi0HkA6Kxty/wA1gX84g=";
+    hash = "sha256-nJGWiK/u0Mxl8WFE/Zrnur2CDq/lEMiQJZYALYT9GE0=";
   };
 
   __structuredAttrs = true;
