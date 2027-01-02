@@ -17,6 +17,7 @@ python3Packages.buildPythonApplication rec {
     inherit version;
     hash = "sha256-Y5gUrHI470vsORETxkpf3WH5YXgdIeTZvSb3v/UgD24=";
   };
+  patches = [ ./0001-pypdf7.patch ];
 
   pythonImportsCheck = [
     "pdfposter"

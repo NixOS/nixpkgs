@@ -1,0 +1,19 @@
+ pdfposter/__init__.py | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pdfposter/__init__.py b/pdfposter/__init__.py
+index b4cccc9..6c1ae69 100644
+--- a/pdfposter/__init__.py
++++ b/pdfposter/__init__.py
+@@ -260,6 +260,11 @@ def posterize(outpdf, page, mediabox, posterbox, scale, use_ArtBox=False):
+                    inbox['width'], inbox['height'])
+     ncols, nrows, scale, rotate = decide_num_pages(inbox, mediabox,
+                                                    posterbox, scale)
++    # attach the page to a Writer as required by pypdf >= 7.0.0
++    writer = PdfWriter()
++    writer.add_page(page)
++    page = writer.pages[0]
++    
+     mediabox = mediabox.copy()
+     page.scale_by(scale)
+     if rotate:
