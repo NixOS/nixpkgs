@@ -58,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
     changelog = "https://github.com/MCJack123/sanjuuni/releases/tag/${finalAttrs.version}";
     maintainers = [ lib.maintainers.tomodachi94 ];
     license = lib.licenses.gpl2Plus;
-    broken = stdenv.hostPlatform.isDarwin;
     mainProgram = "sanjuuni";
   };
 })
