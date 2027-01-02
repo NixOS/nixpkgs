@@ -1,0 +1,28 @@
+diff --git a/random/src/main/java/com/uprfvx/random/gui/RandomizerGUI.java b/random/src/main/java/com/uprfvx/random/gui/RandomizerGUI.java
+index 75368ab2..d98d7f19 100644
+--- a/random/src/main/java/com/uprfvx/random/gui/RandomizerGUI.java
++++ b/random/src/main/java/com/uprfvx/random/gui/RandomizerGUI.java
+@@ -4011,7 +4011,7 @@ public class RandomizerGUI {
+         // Things that should be true by default should be manually set here
+         unloadGameOnSuccess = true;
+         batchRandomizationSettings = new BatchRandomizationSettings();
+-        File fh = new File(RootPath.path + "config.ini");
++        File fh = new File(RootPath.path + ".config/upr-fvx/config.ini");
+         if (!fh.exists() || !fh.canRead()) {
+             return;
+         }
+@@ -4109,12 +4109,13 @@ public class RandomizerGUI {
+     }
+ 
+     private boolean attemptWriteConfig() {
+-        File fh = new File(RootPath.path + "config.ini");
++        File fh = new File(RootPath.path + ".config/upr-fvx/config.ini");
+         if (fh.exists() && !fh.canWrite()) {
+             return false;
+         }
+ 
+         try {
++            Files.createDirectories(fh.toPath().getParent());
+             PrintStream ps = new PrintStream(Files.newOutputStream(fh.toPath()), true, StandardCharsets.UTF_8);
+             ps.println("theme=" + theme);
+             ps.println("checkedcustomnamesfvx=" + haveCheckedCustomNames);
