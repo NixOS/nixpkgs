@@ -91,6 +91,11 @@ buildHomeAssistantComponent (finalAttrs: {
     "zwave_js"
   ];
 
+  disabledTests = [
+    # tests check the exact library version
+    "_is_the_one_home_assistant_runs"
+  ];
+
   disabledTestPaths = [
     # trying to write broken filename
     "tests/icons/test_local_icons.py::test_a_name_that_is_not_utf8_can_be_stored"
