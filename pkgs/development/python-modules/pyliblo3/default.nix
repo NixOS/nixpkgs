@@ -39,6 +39,9 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "pyliblo3" ];
 
+  # The unit tests bind UDP and TCP sockets.
+  __darwinAllowLocalNetworking = true;
+
   checkPhase = ''
     runHook preCheck
     ${python.interpreter} ./test/unit.py
