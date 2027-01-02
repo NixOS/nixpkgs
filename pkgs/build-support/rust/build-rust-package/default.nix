@@ -118,7 +118,7 @@ lib.extendMkDerivation {
             ] finalAttrs
             // {
               ${if cargoDepsName != null then "name" else null} = cargoDepsName;
-              patches = cargoPatches;
+              patches = finalAttrs.cargoPatches or [ ];
               hash = finalAttrs.cargoHash;
             }
             // depsExtraArgs
@@ -158,7 +158,7 @@ lib.extendMkDerivation {
 
       buildInputs = buildInputs ++ lib.optionals stdenv.hostPlatform.isMinGW [ windows.pthreads ];
 
-      patches = cargoPatches ++ patches;
+      patches = (finalAttrs.cargoPatches or [ ]) ++ patches;
 
       configurePhase =
         args.configurePhase or ''
