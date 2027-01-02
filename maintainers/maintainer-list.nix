@@ -15613,6 +15613,11 @@
     githubId = 1234915;
     name = "Kevin Stone";
   };
+  kevinchannon = {
+    github = "kevinchannon";
+    githubId = 994062;
+    name = "Kevin Channon";
+  };
   kevincox = {
     email = "kevincox@kevincox.ca";
     matrix = "@kevincox:kevincox.ca";
