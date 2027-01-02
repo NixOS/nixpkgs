@@ -48,114 +48,6 @@ let
       ) [ ] cfg.podConfig
     );
 
-  package =
-    let
-      p = cfg.package.override (
-        {
-          inherit phpCfg;
-          inherit (cfg) minifyStaticFiles;
-        }
-        // lib.optionalAttrs (cfg.database.type == "postgresql") {
-          withPostgreSQL = true;
-        }
-        // lib.optionalAttrs (cfg.database.type == "mariadb") {
-          withMySQL = true;
-        }
-      );
-    in
-    p.overrideAttrs (
-      finalAttrs: prevAttrs:
-      let
-        appDir = "$out/share/php/${finalAttrs.pname}";
-
-        stateDirectories = # sh
-          ''
-            # Symlinking in our state directories
-            rm -rf $out/{.env,cache} ${appDir}/{log,public/cache,public/images}
-            ln -s ${cfg.dataDir}/.env ${appDir}/.env
-            ln -s ${cfg.dataDir}/public/cache ${appDir}/public/cache
-            ln -s ${cfg.dataDir}/public/images ${appDir}/public/images
-            ln -s ${cfg.logDir} ${appDir}/log
-            ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
-          '';
-
-        exposeComposer = # sh
-          ''
-            # Expose PHP Composer for scripts
-            mkdir -p $out/bin
-            echo "#!${lib.getExe pkgs.dash}" > $out/bin/movim-composer
-            echo "${finalAttrs.php.packages.composer}/bin/composer --working-dir="${appDir}" \"\$@\"" >> $out/bin/movim-composer
-            chmod +x $out/bin/movim-composer
-          '';
-
-        podConfigInputDisableReplace = lib.optionalString (podConfigFlags != "") (
-          lib.concatStringsSep "\n" (
-            lib.attrsets.foldlAttrs (
-              acc: k: v:
-              acc
-              ++
-                lib.optional (v != null)
-                  # Disable all Admin panel options that were set in the
-                  # `cfg.podConfig` to prevent confusing situtions where the
-                  # values are rewritten on server reboot
-                  # sh
-                  ''
-                    substituteInPlace ${appDir}/app/Widgets/AdminMain/adminmain.tpl \
-                      --replace-warn 'name="${k}"' 'name="${k}" readonly'
-                  ''
-            ) [ ] cfg.podConfig
-          )
-        );
-
-        precompressStaticFilesJobs =
-          let
-            inherit (cfg.precompressStaticFiles) brotli gzip;
-
-            findTextFileNames = lib.concatStringsSep " -o " (
-              map (n: ''-iname "*.${n}"'') [
-                "css"
-                "ini"
-                "js"
-                "json"
-                "manifest"
-                "mjs"
-                "svg"
-                "webmanifest"
-              ]
-            );
-          in
-          lib.concatStringsSep "\n" [
-            (lib.optionalString brotli.enable # sh
-              ''
-                echo -n "Precompressing static files with Brotli …"
-                find ${appDir}/public -type f ${findTextFileNames} -print0 \
-                  | xargs -0 -P$NIX_BUILD_CORES -n1 -I{} \
-                      ${lib.getExe brotli.package} --keep --quality=${toString brotli.compressionLevel} --output={}.br {}
-                echo " done."
-              ''
-            )
-            (lib.optionalString gzip.enable # sh
-              ''
-                echo -n "Precompressing static files with Gzip …"
-                find ${appDir}/public -type f ${findTextFileNames} -print0 \
-                  | xargs -0 -P$NIX_BUILD_CORES -n1 -I{} \
-                      ${lib.getExe gzip.package} -c -${toString gzip.compressionLevel} {} > {}.gz
-                echo " done."
-              ''
-            )
-          ];
-      in
-      {
-        postInstall = lib.concatStringsSep "\n\n" [
-          prevAttrs.postInstall
-          stateDirectories
-          exposeComposer
-          podConfigInputDisableReplace
-          precompressStaticFilesJobs
-        ];
-      }
-    );
-
   configFile = pipe cfg.settings [
     (filterAttrsRecursive (_: v: v != null))
     (generators.toKeyValue { })
@@ -211,6 +103,16 @@ in
       package = mkPackageOption pkgs "movim" { };
       phpPackage = mkPackageOption pkgs "php" { };
 
+      finalPackage = lib.mkOption {
+        type = lib.types.package;
+        readOnly = true;
+        description = ''
+          The final Movim package which is being used in the service, including
+          database plugins, front-end optimization, precompression, disabling
+          fields set in NixOS config.
+        '';
+      };
+
       phpCfg = mkOption {
         type =
           with types;
@@ -257,6 +159,25 @@ in
       domain = mkOption {
         type = types.nonEmptyStr;
         description = "Fully-qualified domain name (FQDN) for the Movim instance.";
+      };
+
+      canonicalScheme = mkOption {
+        type =
+          with types;
+          nullOr (enum [
+            "http"
+            "https"
+          ]);
+        default = null;
+        example = "https";
+        description = ''
+          While the daemon can/will be hosted schemeless for compatibility with
+          both plain + TLS-encrypted traffic, public posts require *1* scheme to
+          satisify Atom’s spec + Movim’s URL validator (& Movim’s code does not
+          handle being able to post publically without Atom nor is there an
+          obvious error about the problem). If you don’t need or care about
+          public posts this can option can be ignored.
+        '';
       };
 
       port = mkOption {
@@ -568,6 +489,14 @@ in
   };
 
   config = mkIf cfg.enable {
+    warnings =
+      lib.optional (
+        cfg.verbose && cfg.debug
+      ) "Both verbose & debug options are on for the Movim service. Debug will take priority."
+      ++
+        lib.optional (cfg.canonicalScheme == null)
+          "services.movim.canonicalScheme is null. Everything except *public* posting should work, but a value of “http” or “https” will enable all features.";
+
     assertions = [
       (
         let
@@ -587,7 +516,7 @@ in
       )
     ];
 
-    environment.systemPackages = [ package ];
+    environment.systemPackages = [ cfg.finalPackage ];
 
     users = {
       users = {
@@ -609,9 +538,116 @@ in
 
     services = {
       movim = {
+        finalPackage =
+          let
+            appDir = "$out/share/php/movim";
+
+            findTextFileNames = lib.concatMapStringsSep " -o " (n: ''-iname "*.${n}"'') [
+              "css"
+              "ini"
+              "js"
+              "json"
+              "manifest"
+              "mjs"
+              "svg"
+              "webmanifest"
+            ];
+          in
+          (cfg.package.override (
+            {
+              inherit phpCfg;
+              inherit (cfg) minifyStaticFiles;
+            }
+            // lib.optionalAttrs (cfg.database.type == "postgresql") {
+              withPostgreSQL = true;
+            }
+            // lib.optionalAttrs (cfg.database.type == "mariadb") {
+              withMySQL = true;
+            }
+          )).overrideAttrs
+            (
+              finalAttrs: prevAttrs: {
+                postInstall =
+                  (prevAttrs.postInstall or "")
+                  + /* bash */ ''
+                    # Symlinking in our state directories
+                    rm -rf $out/{.env,cache} ${appDir}/{log,public/cache,public/images}
+                    ln -s ${cfg.dataDir}/.env ${appDir}/.env
+                    ln -s ${cfg.dataDir}/public/cache ${appDir}/public/cache
+                    ln -s ${cfg.dataDir}/public/images ${appDir}/public/images
+                    ln -s ${cfg.logDir} ${appDir}/log
+                    ln -s ${cfg.runtimeDir}/cache ${appDir}/cache
+                    # Expose PHP Composer for scripts
+                    makeBinaryWrapper "${lib.getBin finalAttrs.php.packages.composer}/bin/composer" "$out/bin/movim-composer" \
+                      --add-flags "--working-dir=${appDir}"
+                  ''
+                  # Schemeless URLs do not pass the validator for Atom, so
+                  # prepend the canonical scheme if needed. Then, use set href
+                  # for the validator instead of rechecking $enc.
+                  + lib.optionalString (cfg.canonicalScheme != null) /* bash */ ''
+                    substituteInPlace "${appDir}/app/Post.php" \
+                      --replace-fail \
+                        "\$att->href = \$enc['href'];" \
+                        "\$att->href = str_starts_with(\$enc['href'], '//') ? '${cfg.canonicalScheme}:' . \$enc['href'] : \$enc['href'];" \
+                      --replace-fail \
+                        "if (Validator::url()->isValid(\$enc['href'])) {" \
+                        "if (Validator::url()->isValid(\$att->href)) {"
+                  ''
+                  + lib.optionalString (podConfigFlags != "") (
+                    lib.concatStringsSep "\n" (
+                      lib.attrsets.foldlAttrs (
+                        acc: k: v:
+                        acc
+                        ++
+                          lib.optional (v != null)
+                            # Disable all Admin panel options that were set in the
+                            # `cfg.podConfig` to prevent confusing situtions where
+                            # the values are rewritten on server reboot
+                            /* bash */ ''
+                              substituteInPlace ${appDir}/app/Widgets/AdminMain/adminmain.tpl \
+                                --replace-warn 'name="${k}"' 'name="${k}" readonly'
+                            ''
+                      ) [ ] cfg.podConfig
+                    )
+                  )
+                  + (
+                    let
+                      inherit (cfg.precompressStaticFiles.brotli)
+                        enable
+                        package
+                        compressionLevel
+                        ;
+                    in
+                    lib.optionalString enable /* bash */ ''
+                      echo -n "Precompressing static files with Brotli …"
+                      find ${appDir}/public -type f ${findTextFileNames} -print0 \
+                        | xargs -0 -P$NIX_BUILD_CORES -I{} \
+                            ${lib.getExe package} --keep --quality=${toString compressionLevel} --output={}.br {}
+                      echo " done."
+                    ''
+                  )
+                  + (
+                    let
+                      inherit (cfg.precompressStaticFiles.gzip)
+                        enable
+                        package
+                        compressionLevel
+                        ;
+                    in
+                    lib.optionalString enable /* bash */ ''
+                      echo -n "Precompressing static files with Gzip …"
+                      find ${appDir}/public -type f ${findTextFileNames} -print0 \
+                        | xargs -0 -P$NIX_BUILD_CORES -I{} \
+                            ${lib.getExe package} -c -${toString compressionLevel} {} >{}.gz
+                      echo " done."
+                    ''
+                  );
+              }
+            );
+
         settings = mkMerge [
           {
-            DAEMON_URL = "//${cfg.domain}";
+            DAEMON_URL = mkDefault "//${cfg.domain}";
             DAEMON_PORT = cfg.port;
             DAEMON_INTERFACE = "127.0.0.1";
             DAEMON_DEBUG = cfg.debug;
@@ -651,33 +687,37 @@ in
           {
             settings = {
               paths = {
-                "/ws/" = {
-                  "proxy.preserve-host" = "ON";
-                  "proxy.tunnel" = "ON";
-                  "proxy.reverse.url" = "http://${cfg.settings.DAEMON_INTERFACE}:${toString cfg.port}/";
-                };
-                "/" = {
-                  "file.dir" = "${package}/share/php/movim/public";
-                  "file.index" = [
-                    "index.php"
-                    "index.html"
-                  ];
-                  redirect = {
-                    url = "/index.php/";
-                    internal = "YES";
-                    status = 307;
-                  };
-                  "header.set" = [
-                    "Content-Security-Policy: ${movimCSP}"
-                  ];
-                }
-                // lib.optionalAttrs (with cfg.precompressStaticFiles; brotli.enable || gzip.enable) {
+                "/ws/" = [
+                  {
+                    "proxy.preserve-host" = "ON";
+                    "proxy.tunnel" = "ON";
+                    "proxy.reverse.url" = "http://${cfg.settings.DAEMON_INTERFACE}:${toString cfg.port}/";
+                  }
+                ];
+                "/" = [
+                  {
+                    "file.dir" = "${cfg.finalPackage}/share/php/movim/public";
+                    "file.index" = [
+                      "index.php"
+                      "index.html"
+                    ];
+                    redirect = {
+                      url = "/index.php/";
+                      internal = "YES";
+                      status = 307;
+                    };
+                    "header.set" = [
+                      "Content-Security-Policy: ${movimCSP}"
+                    ];
+                  }
+                ]
+                ++ lib.optional (with cfg.precompressStaticFiles; brotli.enable || gzip.enable) {
                   "file.send-compressed" = "ON";
                 };
               };
               "file.custom-handler" = {
                 extension = [ ".php" ];
-                "fastcgi.document_root" = package;
+                "fastcgi.document_root" = cfg.finalPackage;
                 "fastcgi.connect" = {
                   port = fpm.socket;
                   type = "unix";
@@ -703,7 +743,7 @@ in
           virtualHosts."${cfg.domain}" = mkMerge [
             cfg.nginx
             {
-              root = lib.mkForce "${package}/share/php/movim/public";
+              root = lib.mkForce "${cfg.finalPackage}/share/php/movim/public";
               locations = {
                 "/favicon.ico" = {
                   priority = 100;
@@ -817,7 +857,7 @@ in
       };
 
       phpfpm.pools.${pool} = {
-        phpPackage = package.php;
+        phpPackage = cfg.finalPackage.php;
         user = cfg.user;
         group = cfg.group;
 
@@ -844,13 +884,19 @@ in
         before = [ "${phpExecutionUnit}.service" ];
         wants = [ "local-fs.target" ];
         requires = lib.optional cfg.database.createLocally dbUnit;
-        after = lib.optional cfg.database.createLocally dbUnit;
+        after = [ "local-fs.target" ] ++ lib.optional cfg.database.createLocally dbUnit;
 
         serviceConfig = {
           Type = "oneshot";
           User = cfg.user;
           Group = cfg.group;
           UMask = "077";
+          RequiresMountsFor = [
+            cfg.dataDir
+            cfg.logDir
+            cfg.runtimeDir
+          ];
+          RemainAfterExit = true;
         }
         // lib.optionalAttrs (cfg.secretFile != null) {
           LoadCredential = "env-secrets:${cfg.secretFile}";
@@ -859,13 +905,13 @@ in
         script = # sh
         ''
           # Env vars
-          rm -f ${cfg.dataDir}/.env
-          cp --no-preserve=all ${configFile} ${cfg.dataDir}/.env
-          echo -e '\n' >> ${cfg.dataDir}/.env
+          cp --no-preserve=all ${configFile} ${cfg.dataDir}/.env.tmp
+          echo -e '\n' >> ${cfg.dataDir}/.env.tmp
           if [[ -f "$CREDENTIALS_DIRECTORY/env-secrets"  ]]; then
-            cat "$CREDENTIALS_DIRECTORY/env-secrets" >> ${cfg.dataDir}/.env
-            echo -e '\n' >> ${cfg.dataDir}/.env
+            cat "$CREDENTIALS_DIRECTORY/env-secrets" >> ${cfg.dataDir}/.env.tmp
+            echo -e '\n' >> ${cfg.dataDir}/.env.tmp
           fi
+          mv ${cfg.dataDir}/.env.tmp ${cfg.dataDir}/.env
 
           # Caches, logs
           mkdir -p ${cfg.dataDir}/public/{cache,images} ${cfg.logDir} ${cfg.runtimeDir}/cache
@@ -875,21 +921,21 @@ in
           chmod -R ug+rwx ${cfg.runtimeDir}/cache
 
           # Migrations
-          MOVIM_VERSION="${package.version}"
+          MOVIM_VERSION="${cfg.finalPackage.version}"
           if [[ ! -f "${cfg.dataDir}/.migration-version" ]] || [[ "$MOVIM_VERSION" != "$(<${cfg.dataDir}/.migration-version)" ]]; then
-            ${package}/bin/movim-composer movim:migrate && echo $MOVIM_VERSION > ${cfg.dataDir}/.migration-version
+            ${cfg.finalPackage}/bin/movim-composer movim:migrate && echo $MOVIM_VERSION > ${cfg.dataDir}/.migration-version
           fi
         ''
         + lib.optionalString (podConfigFlags != "") (
           let
-            flags = lib.concatStringsSep " " (
+            flags = lib.escapeShellArgs (
               [ "--no-interaction" ]
               ++ lib.optional cfg.debug "-vvv"
               ++ lib.optional (!cfg.debug && cfg.verbose) "-v"
             );
           in
-          ''
-            ${lib.getExe package} config ${podConfigFlags}
+          /* bash */ ''
+            ${lib.getExe cfg.finalPackage} ${flags} config ${podConfigFlags}
           ''
         );
       };
@@ -900,12 +946,17 @@ in
         before = [ "movim.service" ] ++ lib.optional (webServerService != null) webServerService;
         wants = [ "network.target" ];
         requires = [ "movim-data-setup.service" ] ++ lib.optional cfg.database.createLocally dbUnit;
-        after = [ "movim-data-setup.service" ] ++ lib.optional cfg.database.createLocally dbUnit;
+        after = [
+          "network.target"
+          "movim-data-setup.service"
+        ]
+        ++ lib.optional cfg.database.createLocally dbUnit;
       };
 
       services.movim = {
         description = "Movim daemon";
-        wantedBy = [ "multi-user.target" ];
+        wantedBy = [ "multi-user.target" ] ++ lib.optional (webServerService != null) webServerService;
+        before = lib.optional (webServerService != null) webServerService;
         wants = [
           "network.target"
           "local-fs.target"
@@ -914,24 +965,25 @@ in
           "movim-data-setup.service"
           "${phpExecutionUnit}.service"
         ]
-        ++ lib.optional cfg.database.createLocally dbUnit
-        ++ lib.optional (webServerService != null) webServerService;
+        ++ lib.optional cfg.database.createLocally dbUnit;
         after = [
+          "network.target"
+          "local-fs.target"
           "movim-data-setup.service"
           "${phpExecutionUnit}.service"
         ]
-        ++ lib.optional cfg.database.createLocally dbUnit
-        ++ lib.optional (webServerService != null) webServerService;
+        ++ lib.optional cfg.database.createLocally dbUnit;
         environment = {
-          PUBLIC_URL = "//${cfg.domain}";
           WS_PORT = toString cfg.port;
         };
 
         serviceConfig = {
           User = cfg.user;
           Group = cfg.group;
-          WorkingDirectory = "${package}/share/php/movim";
-          ExecStart = "${lib.getExe package} start";
+          WorkingDirectory = "${cfg.finalPackage}/share/php/movim";
+          Restart = "on-failure";
+          RestartSec = 5;
+          ExecStart = "${lib.getExe cfg.finalPackage} start";
         };
       };
 
