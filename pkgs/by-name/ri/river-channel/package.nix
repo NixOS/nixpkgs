@@ -17,7 +17,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "river-channel";
-  version = "0.5.3";
+  version = "0.6.0";
   __structuredAttrs = true;
   strictDeps = true;
 
@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "Sivecano";
     repo = "channel";
     tag = finalAttrs.version;
-    hash = "sha256-DlfzMGysfn+5tkA9Cj3UqkAYbkeV5/oL7MgAo4kcYsk=";
+    hash = "sha256-OC9nW54bCIBM2v71+za3L+h/s5y4MIlJkLf5eAut4AM=";
   };
 
   nativeBuildInputs = [
@@ -44,7 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   zigDeps = zig.fetchDeps {
     inherit (finalAttrs) src pname version;
-    hash = "sha256-RCnXEJnnHgMf4GH6L+1DCBW8c/KBNuAnosgvkkhkSHk=";
+    hash = "sha256-bjqZHirqRVHoYNq9T2seEw+UEInZdbnr/Tb+K6rnhR4=";
   };
 
   postConfigure = ''
