@@ -29,7 +29,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   disabledTestPaths = [
-    # AssertionError: roundtrip of a large macrocycle fails (since rdkit 2026.09)
+    # AssertionError: roundtrip of large macrocycles fails (since rdkit 2026.09)
+    "tests/test_on_datasets.py::test_roundtrip_translation[test_path4]"
     "tests/test_on_datasets.py::test_roundtrip_translation[test_path8]"
   ];
 
