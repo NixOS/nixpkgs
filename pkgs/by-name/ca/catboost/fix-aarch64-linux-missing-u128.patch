@@ -1,0 +1,15 @@
+diff --git a/contrib/libs/linux-headers/linux/types.h b/contrib/libs/linux-headers/linux/types.h
+index fc3a551699..251874108e 100644
+--- a/contrib/libs/linux-headers/linux/types.h
++++ b/contrib/libs/linux-headers/linux/types.h
+@@ -9,8 +9,8 @@
+ #include <linux/posix_types.h>
+ 
+ #ifdef __SIZEOF_INT128__
+-// typedef __signed__ __int128 __s128 __attribute__((aligned(16)));
+-// typedef unsigned __int128 __u128 __attribute__((aligned(16)));
++typedef __signed__ __int128 __s128 __attribute__((aligned(16)));
++typedef unsigned __int128 __u128 __attribute__((aligned(16)));
+ #endif
+ 
+ /*
