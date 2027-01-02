@@ -11,13 +11,13 @@
 
 perlPackages.buildPerlPackage rec {
   pname = "pgbadger";
-  version = "13.2";
+  version = "13.4";
 
   src = fetchFromGitHub {
     owner = "darold";
     repo = "pgbadger";
     tag = "v${version}";
-    hash = "sha256-i2EamGk+urwTQNaiphJw0QIjLq/OpRdQzsR6ytaZc7k=";
+    hash = "sha256-QYAGP/lUXtHGCirIJHUyrRP1ZADL52rfM4QYZvG5EH8=";
   };
 
   postPatch = ''
@@ -53,6 +53,7 @@ perlPackages.buildPerlPackage rec {
     description = "Fast PostgreSQL Log Analyzer";
     changelog = "https://github.com/darold/pgbadger/raw/v${version}/ChangeLog";
     license = lib.licenses.postgresql;
+    maintainers = with lib.maintainers; [ kamadorueda ];
     mainProgram = "pgbadger";
   };
 }
