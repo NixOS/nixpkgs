@@ -1,0 +1,4098 @@
+{
+  "_2d": {
+    "checksum": "03b588ebe3d80831e0cfc0b44ca06a33b62a27b6",
+    "dependencies": [
+      "2d-lib",
+      "2d-doc"
+    ],
+    "description": "2d syntax",
+    "name": "2d",
+    "source": {
+      "args": {
+        "sha256": "0wd9n601wcj8585yhm8cfawlwklvj418jx69l85gpm0fdkcifvl2",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/2d.zip"
+      },
+      "method": "url"
+    }
+  },
+  "_2d-doc": {
+    "checksum": "242bb9c3cf879aa8f29748a0f8462fe4386613a0",
+    "dependencies": [
+      "2d-lib",
+      "scribble-lib",
+      "racket-doc",
+      "syntax-color-doc",
+      "syntax-color-lib"
+    ],
+    "description": "Documentation for \"2d\"",
+    "name": "2d-doc",
+    "source": {
+      "args": {
+        "sha256": "156cmw58hh34vqqspwd1wfbnixwgjj8idxvzcbgw3vqak66n7b7k",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/2d-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "_2d-lib": {
+    "checksum": "0cd66c32dea198c820f80420ecbeb54e23072a24",
+    "dependencies": [
+      "scribble-lib",
+      "syntax-color-lib"
+    ],
+    "description": "Implementation (no documentation) for \"2d\"",
+    "name": "2d-lib",
+    "source": {
+      "args": {
+        "sha256": "0wq5ngknhs5y2m8gaxii9xal8vgyp5m7msl0fgz4sacv1cidnv8y",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/2d-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "algol60": {
+    "checksum": "a77ecffe68a66d4cdf5d60aff6b49de0733a10a3",
+    "dependencies": [
+      "compatibility-lib",
+      "drracket-plugin-lib",
+      "errortrace-lib",
+      "gui-lib",
+      "parser-tools-lib",
+      "string-constants-lib",
+      "at-exp-lib",
+      "rackunit-lib",
+      "racket-doc",
+      "scribble-doc",
+      "scribble-lib",
+      "drracket-tool-lib",
+      "drracket-plugin-lib"
+    ],
+    "description": "An implementation of the Algol60 language",
+    "name": "algol60",
+    "source": {
+      "args": {
+        "sha256": "0qzmr62vyz4di70qiy9nk6n7q8sjb3x487k7ah50dnb0fx43kadq",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/algol60.zip"
+      },
+      "method": "url"
+    }
+  },
+  "at-exp-lib": {
+    "checksum": "4a89ff3522fcc6ba58ac2e3f8f0959607e0d736b",
+    "description": "Libraries for @-expressions",
+    "name": "at-exp-lib",
+    "source": {
+      "args": {
+        "sha256": "0mm56x7rcdwkfnjfqhq37js9b10r1i0zzn7cm738lbfpp2w71i3x",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/at-exp-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "cext-lib": {
+    "checksum": "1bf9bdb91058582c1dd844653d3078147370e9da",
+    "dependencies": [
+      "compiler-lib",
+      "dynext-lib",
+      "scheme-lib"
+    ],
+    "description": "Tools for managing C extensions, such as `raco ctool`",
+    "name": "cext-lib",
+    "source": {
+      "args": {
+        "sha256": "05c9gj6mnijnpkh604sshclpc3lls0yd6ccnl69m7b1irnqfzxrz",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/cext-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "class-iop-lib": {
+    "checksum": "efca5da889d4332c522e4f320cba4de05d4596a0",
+    "description": "Implementation (no documentation) for \"class-iop\"",
+    "name": "class-iop-lib",
+    "source": {
+      "args": {
+        "sha256": "18cx184zg1l9yzs3mzs84kd4qw4ds74adr5lnis9bkx2bxn758zf",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/class-iop-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "compatibility": {
+    "checksum": "55e124bee9a29d9d369df5f8a525c016affa581c",
+    "dependencies": [
+      "compatibility-lib",
+      "compatibility-doc"
+    ],
+    "description": "Libraries that implement legacy interfaces",
+    "name": "compatibility",
+    "source": {
+      "args": {
+        "sha256": "13wq68qpal5ravz71v6wcahb9vkmb5hjfyvgl96nzxj3jifbpv7x",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/compatibility.zip"
+      },
+      "method": "url"
+    }
+  },
+  "compatibility-doc": {
+    "checksum": "6f676ca35b8c1de8e8a572314755c8297833862b",
+    "dependencies": [
+      "scribble-lib",
+      "compatibility-lib",
+      "pconvert-lib",
+      "sandbox-lib",
+      "compiler-lib",
+      "gui-lib",
+      "racket-doc",
+      "pconvert-doc",
+      "data-doc",
+      "mzscheme-doc",
+      "scheme-lib",
+      "scheme-doc"
+    ],
+    "description": "documentation part of \"compatibility\"",
+    "name": "compatibility-doc",
+    "source": {
+      "args": {
+        "sha256": "19vbnqqyg5pd5f40yf524d2yv0rq4q81na4ma01c70x2f4rjyzrw",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/compatibility-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "compatibility-lib": {
+    "checksum": "40f83a43ba4447ab61f06a861123a36d6292bd0e",
+    "dependencies": [
+      "scheme-lib",
+      "net-lib",
+      "sandbox-lib"
+    ],
+    "description": "implementation (no documentation) part of \"compatibility\"",
+    "name": "compatibility-lib",
+    "source": {
+      "args": {
+        "sha256": "0s9vfqkxh44ph7rx6r4mf6n76l3b62bbfp4dnl9s1mpacd89jw7d",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/compatibility-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "compiler": {
+    "checksum": "b522b48db4d146c0f5af0d4974ab10d7f3d9d4b0",
+    "dependencies": [
+      "compiler-lib"
+    ],
+    "description": "Racket compilation tools, such as `raco exe'",
+    "name": "compiler",
+    "source": {
+      "args": {
+        "sha256": "1nw5zl7a5lh9v86hsw1vcpnnlxfxhw19vlnc2w0wvq3ljrx410nz",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/compiler.zip"
+      },
+      "method": "url"
+    }
+  },
+  "compiler-lib": {
+    "checksum": "13a6737bf86a78b85044db964f2a243eea5ff1dc",
+    "dependencies": [
+      "scheme-lib",
+      "zo-lib"
+    ],
+    "description": "implementation (no documentation) part of \"compiler\"",
+    "name": "compiler-lib",
+    "source": {
+      "args": {
+        "sha256": "08lbnjd8i92x53pvsfm35mq3p1x100vx8g33q4qy54yqhaihbxl9",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/compiler-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "contract-profile": {
+    "checksum": "fd3487fd0a3d898f737a393a1e62b29389064066",
+    "dependencies": [
+      "math-lib",
+      "profile-lib",
+      "racket-doc",
+      "scribble-lib",
+      "rackunit-lib"
+    ],
+    "description": "Profiling tool for contracts",
+    "name": "contract-profile",
+    "source": {
+      "args": {
+        "sha256": "017x84cswz75mzq80i1lg8v2xqawwcpa7xxk55zf9jf2dy25xk66",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/contract-profile.zip"
+      },
+      "method": "url"
+    }
+  },
+  "data": {
+    "checksum": "941a0c5d13d92ccc86015d84ef0e44f7678585ce",
+    "dependencies": [
+      "data-lib",
+      "data-enumerate-lib",
+      "data-doc"
+    ],
+    "description": "Data strucutures",
+    "name": "data",
+    "source": {
+      "args": {
+        "sha256": "0yd1vqdvbh410v0b109aq8cdyc2d5fvd7shfxzgj58agmvzfgpbx",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/data.zip"
+      },
+      "method": "url"
+    }
+  },
+  "data-doc": {
+    "checksum": "26466f351c37cc3ac68a14300f2b97a4f974003c",
+    "dependencies": [
+      "data-lib",
+      "data-enumerate-lib",
+      "racket-doc",
+      "scribble-lib",
+      "plot-lib",
+      "math-doc",
+      "math-lib",
+      "pict-doc",
+      "pict-lib"
+    ],
+    "description": "documentation part of \"data\"",
+    "name": "data-doc",
+    "source": {
+      "args": {
+        "sha256": "0cmnwk6a5pcrzr45kvdlfswza27iyxxs23hfdp9pnwmnp7y4xxdh",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/data-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "data-enumerate-lib": {
+    "checksum": "6c42d198642cba0f2ad701a7286d36a75117898f",
+    "dependencies": [
+      "data-lib",
+      "math-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) of \"data/enumerate\"",
+    "name": "data-enumerate-lib",
+    "source": {
+      "args": {
+        "sha256": "0gqxr8vilygw12qcdz176cfkyz7z9dp46gxkynk2rzri1l9p12ib",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/data-enumerate-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "data-lib": {
+    "checksum": "be946e28cc54725ee5c42401c2a8d5d0166656cc",
+    "dependencies": [
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"data\"",
+    "name": "data-lib",
+    "source": {
+      "args": {
+        "sha256": "1b9g729ax30pkrqclvby28k09xwj6hql019wjwab0fn52na3jirx",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/data-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "datalog": {
+    "checksum": "4a7913006b344eb57bcc0b1bdbc07b9a94e8eff4",
+    "dependencies": [
+      "parser-tools-lib",
+      "syntax-color-lib",
+      "racket-doc",
+      "scribble-lib",
+      "rackunit-lib"
+    ],
+    "description": "An implementation of the Datalog language",
+    "name": "datalog",
+    "source": {
+      "args": {
+        "sha256": "0z5nagkzwwbzxn91n9dpxbzrrjpcphz48qkwaiyvdn16l65p9fn9",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/datalog.zip"
+      },
+      "method": "url"
+    }
+  },
+  "db": {
+    "checksum": "92e4070bc368ab1b926d3b1b3381aab4bf1c4e93",
+    "dependencies": [
+      "db-lib",
+      "db-doc"
+    ],
+    "description": "Database connectivity",
+    "name": "db",
+    "source": {
+      "args": {
+        "sha256": "1h1phz1i11jp130jlhv8xxxv1sk7xzq6wxqclmbq7zkwi9fh9vk2",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/db.zip"
+      },
+      "method": "url"
+    }
+  },
+  "db-doc": {
+    "checksum": "0d2daf6b13aabbc435bc4c65a855fcf4d95f3935",
+    "dependencies": [
+      "srfi-lite-lib",
+      "web-server-doc",
+      "scribble-lib",
+      "sandbox-lib",
+      "web-server-lib",
+      "db-lib",
+      "data-doc",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"db\"",
+    "name": "db-doc",
+    "source": {
+      "args": {
+        "sha256": "0mxqlj5glpm5nq9zf5gj32d7cnwypknz4wv0bxpnrcal3qmngas4",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/db-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "db-lib": {
+    "checksum": "6284260d52d97f257e7f08d68ce6fe7ef2f51887",
+    "dependencies": [
+      "srfi-lite-lib",
+      "unix-socket-lib",
+      "sasl-lib"
+    ],
+    "description": "implementation (no documentation) part of \"db\"",
+    "name": "db-lib",
+    "source": {
+      "args": {
+        "sha256": "0zjiyvjh71qzsn5450lk1nxvkx32yq63p95wfwamy1773yfd35i7",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/db-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "deinprogramm": {
+    "checksum": "07e29c1041156f1ec8a2f7eff65b4c1df5cd9df1",
+    "dependencies": [
+      "deinprogramm-lib",
+      "deinprogramm-doc",
+      "deinprogramm-tool"
+    ],
+    "description": "Teaching languages for _Die Macht der Abstraktion_",
+    "name": "deinprogramm",
+    "source": {
+      "args": {
+        "sha256": "0dngjm4rmalwp00gjj2qrf4v442aif29zml1nlzyn5m46amnh3ch",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/deinprogramm.zip"
+      },
+      "method": "url"
+    }
+  },
+  "deinprogramm-doc": {
+    "checksum": "c1dfb6fd6ac83df850e8dd426d7a1552db783bf7",
+    "dependencies": [
+      "compatibility-lib",
+      "deinprogramm-signature",
+      "errortrace-lib",
+      "htdp-lib",
+      "pconvert-lib",
+      "scheme-lib",
+      "simple-tree-text-markup-lib",
+      "string-constants-lib",
+      "trace",
+      "wxme-lib",
+      "snip-lib",
+      "draw-lib",
+      "deinprogramm-lib",
+      "at-exp-lib",
+      "htdp-doc",
+      "racket-doc",
+      "racket-index",
+      "scribble-lib",
+      "gui-lib"
+    ],
+    "description": "documentation part of \"deinprogramm\"",
+    "name": "deinprogramm-doc",
+    "source": {
+      "args": {
+        "sha256": "0ymz0lpjdbklawnkhw61vqbflihi930571wliabsn2ld5f2ly8az",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/deinprogramm-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "deinprogramm-lib": {
+    "checksum": "f1603e116fcfbaa7d78b2da234a7b0f7c61dd4ac",
+    "dependencies": [
+      "compatibility-lib",
+      "deinprogramm-signature",
+      "errortrace-lib",
+      "htdp-lib",
+      "pconvert-lib",
+      "scheme-lib",
+      "simple-tree-text-markup-lib",
+      "string-constants-lib",
+      "trace",
+      "gui-lib",
+      "wxme-lib",
+      "snip-lib",
+      "draw-lib",
+      "at-exp-lib",
+      "racket-index",
+      "rackunit-lib"
+    ],
+    "description": "implementation part of \"deinprogramm\"",
+    "name": "deinprogramm-lib",
+    "source": {
+      "args": {
+        "sha256": "0lzwabgig4rsrylfm6jspxlbpqp5bayzmyn23mzlqzvmylax96am",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/deinprogramm-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "deinprogramm-signature": {
+    "checksum": "827d714fe56de9e090e7e921074f7d6facfd0d7e",
+    "dependencies": [
+      "compatibility-lib",
+      "drracket-plugin-lib",
+      "gui-lib",
+      "htdp-lib",
+      "scheme-lib",
+      "srfi-lib",
+      "string-constants-lib"
+    ],
+    "description": "Signature support for teaching languages for _Die Macht der Abstraktion_",
+    "name": "deinprogramm-signature",
+    "source": {
+      "args": {
+        "sha256": "08pf6p35a9g8fkp6shv6rzhchr4mrprg6g72920drhqcmkxpr3mq",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/deinprogramm-signature.zip"
+      },
+      "method": "url"
+    }
+  },
+  "deinprogramm-tool": {
+    "checksum": "c77ddd8ac26baa300817d3a9235f2b2481a847b6",
+    "dependencies": [
+      "scribble-lib",
+      "deinprogramm-lib",
+      "drracket-plugin-lib",
+      "scheme-lib",
+      "string-constants-lib",
+      "gui-lib",
+      "compatibility-lib",
+      "htdp-lib",
+      "pconvert-lib",
+      "errortrace-lib",
+      "trace",
+      "wxme-lib",
+      "at-exp-lib"
+    ],
+    "description": "Tool for menu-based DeinProgramm teaching languages",
+    "name": "deinprogramm-tool",
+    "source": {
+      "args": {
+        "sha256": "06xzkapnp73h6jfflj66cfvsrfxj3wzwjddm8jg8ry54mi9nknbj",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/deinprogramm-tool.zip"
+      },
+      "method": "url"
+    }
+  },
+  "distributed-places": {
+    "checksum": "0f8c28aff77b0a6b84e00b95368cf2ecdc36c39c",
+    "dependencies": [
+      "distributed-places-lib",
+      "distributed-places-doc"
+    ],
+    "description": "Libraries for distributed computations",
+    "name": "distributed-places",
+    "source": {
+      "args": {
+        "sha256": "0568cnfnags0gq1b9w4mr6849xli0m5bydzs684w8wyg2bvyg9dr",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/distributed-places.zip"
+      },
+      "method": "url"
+    }
+  },
+  "distributed-places-doc": {
+    "checksum": "5e9d376582463eb304043b4bee1ab5e05b3d9329",
+    "dependencies": [
+      "distributed-places-lib",
+      "racket-doc",
+      "sandbox-lib",
+      "scribble-lib"
+    ],
+    "description": "documentation part of \"distributed-places\"",
+    "name": "distributed-places-doc",
+    "source": {
+      "args": {
+        "sha256": "1d40lpmpr3cm5ab9brffy0m7bn0wwiadil70b688yknhyrfzrx6p",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/distributed-places-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "distributed-places-lib": {
+    "checksum": "004d0441edc7ae4c196c447d097933e2cacd395e",
+    "description": "implementation (no documentation) part of \"distributed-places\"",
+    "name": "distributed-places-lib",
+    "source": {
+      "args": {
+        "sha256": "1b2mc6lchc5ppygihw4svyry9vxx0bfq8q0zwskrr10kj1qzdzsc",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/distributed-places-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "draw": {
+    "checksum": "70eec698521a05fdad9605717104bb55ef9de78f",
+    "dependencies": [
+      "draw-lib",
+      "draw-doc"
+    ],
+    "description": "Drawing libraries",
+    "name": "draw",
+    "source": {
+      "args": {
+        "sha256": "07hipmp5f0slhcrm8lkb8mmhzvg6a61w7x8kp8432dprwz1kzjqx",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/draw.zip"
+      },
+      "method": "url"
+    }
+  },
+  "draw-doc": {
+    "checksum": "da14a7de73015346aa53674be74d70284704b801",
+    "dependencies": [
+      "gui-doc",
+      "pict-doc",
+      "at-exp-lib",
+      "gui-lib",
+      "pict-lib",
+      "scribble-lib",
+      "draw-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"draw\"",
+    "name": "draw-doc",
+    "source": {
+      "args": {
+        "sha256": "027pb151l0f0glb6xfyq5i9d67h4v94p9l2y4948rfanwhiignbl",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/draw-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "draw-lib": {
+    "checksum": "dae77e1e384ef093b6e7965e1fe0d22e81db6b2d",
+    "description": "implementation (no documentation) part of \"draw\"",
+    "name": "draw-lib",
+    "source": {
+      "args": {
+        "sha256": "1z9vizanfjnqbzs3n2xxl4qqq4n8p8f2517c26yp7chhkwhh4c2f",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/draw-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "drracket": {
+    "checksum": "5f9e627d8408acd43ceb580650537180c64bb573",
+    "dependencies": [
+      "compatibility-lib",
+      "draw-lib",
+      "drracket-core",
+      "drracket-core-lib",
+      "drracket-plugin-lib",
+      "drracket-tool-lib",
+      "drracket-tool-doc",
+      "gui-lib",
+      "html-lib",
+      "icons",
+      "images-lib",
+      "macro-debugger",
+      "macro-debugger-text-lib",
+      "net-lib",
+      "pict-lib",
+      "planet-lib",
+      "quickscript",
+      "racket-doc",
+      "scheme-lib",
+      "snip-lib",
+      "string-constants-lib",
+      "scribble-lib",
+      "tex-table",
+      "gui-doc",
+      "net-doc",
+      "racket-index"
+    ],
+    "description": "The DrRacket programming environment",
+    "name": "drracket",
+    "source": {
+      "args": {
+        "sha256": "1hvbb5w8jnvs1cpl9zy89fl2z170q0745d998fsshcyxhgk6vch7",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/drracket.zip"
+      },
+      "method": "url"
+    }
+  },
+  "drracket-core": {
+    "checksum": "c3940eafc3d2905aa486794c8d41361ec0c170a0",
+    "dependencies": [
+      "drracket-core-lib",
+      "at-exp-lib",
+      "draw-doc",
+      "drracket-plugin-lib",
+      "drracket-tool-text-lib",
+      "errortrace-doc",
+      "errortrace-lib",
+      "gui-doc",
+      "gui-lib",
+      "net-doc",
+      "pconvert-doc",
+      "pconvert-lib",
+      "pict-doc",
+      "pict-lib",
+      "planet-doc",
+      "profile-doc",
+      "racket-doc",
+      "scheme-lib",
+      "scribble-lib",
+      "snip-lib",
+      "string-constants-lib",
+      "string-constants-doc",
+      "syntax-color-doc",
+      "syntax-color-lib",
+      "tex-table"
+    ],
+    "description": "The core of the DrRacket programming environment",
+    "name": "drracket-core",
+    "source": {
+      "args": {
+        "sha256": "1bi48v3fl0xn5dcwj62y8b5vp0nd7wzi9mhcrvr491nhgsazc1gx",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/drracket-core.zip"
+      },
+      "method": "url"
+    }
+  },
+  "drracket-core-lib": {
+    "checksum": "dfd163e8e147bbbfbd2462b3be63e1168dc34489",
+    "dependencies": [
+      "data-lib",
+      "compiler-lib",
+      "draw-lib",
+      "drracket-plugin-lib",
+      "drracket-tool-lib",
+      "drracket-tool-text-lib",
+      "errortrace-lib",
+      "gui-lib",
+      "gui-pkg-manager-lib",
+      "icons",
+      "images-lib",
+      "option-contract-lib",
+      "pconvert-lib",
+      "profile-lib",
+      "parser-tools-lib",
+      "pict-lib",
+      "pict-snip-lib",
+      "snip-lib",
+      "trace-lib",
+      "net-lib",
+      "option-contract-lib",
+      "racket-index",
+      "sandbox-lib",
+      "scribble-lib",
+      "string-constants-lib",
+      "syntax-color-lib",
+      "simple-tree-text-markup-lib",
+      "typed-racket-lib",
+      "typed-racket-more",
+      "wxme-lib",
+      "at-exp-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \\\"drracket-core\\\"",
+    "name": "drracket-core-lib",
+    "source": {
+      "args": {
+        "sha256": "04fbxngqb9859ynr6rd04fdh1nwihbmikcfbsg0dj612r2ih3cf3",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/drracket-core-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "drracket-plugin-lib": {
+    "checksum": "53f9fab908af98a799d69610100981df4bb54225",
+    "dependencies": [
+      "compatibility-lib"
+    ],
+    "description": "DrRacket's plugin API",
+    "name": "drracket-plugin-lib",
+    "source": {
+      "args": {
+        "sha256": "0p6763jcr6w0il60nww2ry0fvlqldd2l17bxq72gr3rgwg1gqsbx",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/drracket-plugin-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "drracket-tool": {
+    "checksum": "fee9914972260de83eba06bcdee7b3a946be3d5f",
+    "dependencies": [
+      "drracket-tool-lib",
+      "drracket-tool-doc"
+    ],
+    "description": "Programmatic interface to some IDE tools that DrRacket supports",
+    "name": "drracket-tool",
+    "source": {
+      "args": {
+        "sha256": "15g9pvzxbrs174xi6b0jg5hw1vhl1zp1s2arvbwhdabzf0ifvzv4",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/drracket-tool.zip"
+      },
+      "method": "url"
+    }
+  },
+  "drracket-tool-doc": {
+    "checksum": "a2146aab526744d014d079bc8109c79109c6bcf6",
+    "dependencies": [
+      "scribble-lib",
+      "drracket-tool-lib",
+      "racket-doc",
+      "gui-doc",
+      "gui-lib",
+      "drracket"
+    ],
+    "description": "Docs for the programmatic interface to some IDE tools that DrRacket supports",
+    "name": "drracket-tool-doc",
+    "source": {
+      "args": {
+        "sha256": "0hmk7i4jibdfp2jn25kf62ympa4yvqjdb8milndc5y6ghynvlab9",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/drracket-tool-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "drracket-tool-lib": {
+    "checksum": "036f4a78576f850d2c4ddb841f9b1723e39630c7",
+    "dependencies": [
+      "drracket-tool-text-lib",
+      "scribble-lib",
+      "string-constants-lib",
+      "scribble-lib",
+      "racket-index",
+      "gui-lib",
+      "at-exp-lib",
+      "rackunit-lib"
+    ],
+    "description": "Code implementing programmatic interfaces to some IDE tools that DrRacket supports",
+    "name": "drracket-tool-lib",
+    "source": {
+      "args": {
+        "sha256": "1xbbhrbcrr0qfgs1sbngrf4s4pgd4wh9ixx6ng0j92dm0dv7zx2r",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/drracket-tool-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "drracket-tool-text-lib": {
+    "checksum": "8d73c14f726ec8105791b859e98cadb780c73d01",
+    "dependencies": [
+      "scribble-lib",
+      "string-constants-lib",
+      "racket-index",
+      "at-exp-lib",
+      "rackunit-lib"
+    ],
+    "description": "Code implementing non-GUI programmatic interfaces to some IDE tools that DrRacket supports",
+    "name": "drracket-tool-text-lib",
+    "source": {
+      "args": {
+        "sha256": "08d9fcazrm06xw683l89ly4lwjakkaif2br6xjm29ny8n6hxgv8i",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/drracket-tool-text-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "ds-store": {
+    "checksum": "548110b4e6b3a13ce453dc616c632332cc3874ae",
+    "dependencies": [
+      "ds-store-lib",
+      "ds-store-doc"
+    ],
+    "description": "Libraries for manipulating \".DS_Store\" files",
+    "name": "ds-store",
+    "source": {
+      "args": {
+        "sha256": "05r45mq60smnjj63c45dg0i43iprkrhcf9cy2msrqlf4vz4vgi55",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/ds-store.zip"
+      },
+      "method": "url"
+    }
+  },
+  "ds-store-doc": {
+    "checksum": "aa25141a7923579a1a95582ab9bd0248b6d014e8",
+    "dependencies": [
+      "scribble-lib",
+      "racket-doc",
+      "ds-store-lib"
+    ],
+    "description": "documentation part of \"ds-store\"",
+    "name": "ds-store-doc",
+    "source": {
+      "args": {
+        "sha256": "1l4amjip8p8wxg49940npifcpbssnw3kq1pqa51xmq4lk1a0zjsk",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/ds-store-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "ds-store-lib": {
+    "checksum": "01ca3b0fbf6e973c63c0c71f2959d421b3fb51ff",
+    "description": "implementation (no documentation) part of \"ds-store\"",
+    "name": "ds-store-lib",
+    "source": {
+      "args": {
+        "sha256": "0835p50i1wp4l19hnbhkyflvbmnzg8q58wdc9wzjkjfl3jrqgqng",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/ds-store-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "dynext-lib": {
+    "checksum": "94295efc45a29bfb872c5f70f5a1a236cb768e06",
+    "description": "Library for running a C compiler/linker",
+    "name": "dynext-lib",
+    "source": {
+      "args": {
+        "sha256": "10894vsnywx5b24h7i9pwl10j35xv5a3p6bslha56jq1jvzj0y0n",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/dynext-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "eli-tester": {
+    "checksum": "219fd0bbca7ea2a363fe76d8f7f229a815132e7f",
+    "dependencies": [
+      "rackunit-lib"
+    ],
+    "description": "Testing framework",
+    "name": "eli-tester",
+    "source": {
+      "args": {
+        "sha256": "1mrn5nm07nryj414lv0a9qmc88rkw4k8gn4d5symv6ns5kppql08",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/eli-tester.zip"
+      },
+      "method": "url"
+    }
+  },
+  "eopl": {
+    "checksum": "fb676e8feabd33c03e2e7aeb154550a8dd6e143e",
+    "dependencies": [
+      "compatibility-lib",
+      "rackunit-lib",
+      "racket-doc",
+      "scribble-lib",
+      "scheme-doc"
+    ],
+    "description": "Teaching language for _Essentials of Programming Languages_",
+    "name": "eopl",
+    "source": {
+      "args": {
+        "sha256": "1482mwazid3mgnk451fhbkcfwks0q7kfrpxafmfdrb5svclvs62g",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/eopl.zip"
+      },
+      "method": "url"
+    }
+  },
+  "errortrace": {
+    "checksum": "2d68b16e3e772037f90c2d84feebd08b1cd72ea1",
+    "dependencies": [
+      "errortrace-lib",
+      "errortrace-doc"
+    ],
+    "description": "library",
+    "name": "errortrace",
+    "source": {
+      "args": {
+        "sha256": "16fdkzbh5hccizjri3bql8v41nk6zw9xbrhh1hwjhkx8yvam44y7",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/errortrace.zip"
+      },
+      "method": "url"
+    }
+  },
+  "errortrace-doc": {
+    "checksum": "4ca2ac12ace685f9b913a3bc5fea96ae5ad83d60",
+    "dependencies": [
+      "racket-doc",
+      "errortrace-lib",
+      "scribble-lib"
+    ],
+    "description": "documentation part of \"errortrace\"",
+    "name": "errortrace-doc",
+    "source": {
+      "args": {
+        "sha256": "1ylkpcn1z1h0sc6x91zif0ig7nva1qjwksz8b9dgcd6azri73h4x",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/errortrace-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "errortrace-lib": {
+    "checksum": "44533676ba829ef3eed5d25e1b2c14bb22cfc456",
+    "dependencies": [
+      "source-syntax"
+    ],
+    "description": "implementation (no documentation) part of \"errortrace\"",
+    "name": "errortrace-lib",
+    "source": {
+      "args": {
+        "sha256": "0gyxdyw9n65gfhkah2n1drvdx7kxjv0075337240im32b2q2abvp",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/errortrace-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "expeditor": {
+    "checksum": "9b89711cfd524154b0ec0141e954aa93714d50ed",
+    "dependencies": [
+      "expeditor-lib",
+      "expeditor-doc"
+    ],
+    "description": "Terminal expression editor",
+    "name": "expeditor",
+    "source": {
+      "args": {
+        "sha256": "041pxkzw3rv2k85b40cjs62nvyy9rr97lpjynl0hxm29wqyz8qzx",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/expeditor.zip"
+      },
+      "method": "url"
+    }
+  },
+  "expeditor-doc": {
+    "checksum": "d7b08fe5ee05211cd7a639d8e4af3eba0150a06b",
+    "dependencies": [
+      "scribble-lib",
+      "expeditor-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"expeditor\"",
+    "name": "expeditor-doc",
+    "source": {
+      "args": {
+        "sha256": "0c6p2svh1yj3xhadalm51lrhbb1wni9s73kyvvfs9bfim4hp7fwj",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/expeditor-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "expeditor-lib": {
+    "checksum": "3ff31b4781842874e14577690e29316f784af54b",
+    "dependencies": [
+      "syntax-color-lib"
+    ],
+    "description": "implementation (no documentation) part of \"expeditor\"",
+    "name": "expeditor-lib",
+    "source": {
+      "args": {
+        "sha256": "03j26r9hjjq0138insa99vb2pmg3170hicpjawncar5vmhg1sh5q",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/expeditor-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "frtime": {
+    "checksum": "1de78ada88aad120c2b89d24df0c938e386a6432",
+    "dependencies": [
+      "srfi-lite-lib",
+      "compatibility-lib",
+      "drracket",
+      "gui-lib",
+      "pict-lib",
+      "string-constants-lib",
+      "draw-doc",
+      "gui-doc",
+      "racket-doc",
+      "scribble-lib",
+      "rackunit"
+    ],
+    "description": "The implementation of the FrTime language",
+    "name": "frtime",
+    "source": {
+      "args": {
+        "sha256": "0gc5zfz7xv0p79wqxima45krz22zsfgavdysv3z3phsv6r28hvyp",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/frtime.zip"
+      },
+      "method": "url"
+    }
+  },
+  "future-visualizer": {
+    "checksum": "a18dfbbf969075746a9df03b87f113316f54cbc2",
+    "dependencies": [
+      "data-lib",
+      "draw-lib",
+      "pict-lib",
+      "gui-lib",
+      "future-visualizer-pict",
+      "scheme-lib",
+      "scribble-lib",
+      "racket-doc",
+      "rackunit-lib"
+    ],
+    "description": "Graphical performance tools for using futures",
+    "name": "future-visualizer",
+    "source": {
+      "args": {
+        "sha256": "0767gb6zcw8ns40yic9f6dk542ia2p4c6wk872pw4h5z4gdshlpr",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/future-visualizer.zip"
+      },
+      "method": "url"
+    }
+  },
+  "future-visualizer-pict": {
+    "checksum": "cf9797e56ae28ffb1e206839d2d06859cc14a3d0",
+    "dependencies": [
+      "data-lib",
+      "draw-lib",
+      "pict-lib"
+    ],
+    "description": "The drawing and data representation portions of the future visualizer",
+    "name": "future-visualizer-pict",
+    "source": {
+      "args": {
+        "sha256": "0sli79q8d6mszaqr4h4kvbwdbf3ns5k7rf1rxmgby6yw1qd74rvn",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/future-visualizer-pict.zip"
+      },
+      "method": "url"
+    }
+  },
+  "future-visualizer-typed": {
+    "checksum": "cc6573a482f683b12f6dfdd18478989d62be5dbe",
+    "dependencies": [
+      "future-visualizer",
+      "typed-racket-lib"
+    ],
+    "description": "type declarations for \"future-visualizer\"",
+    "name": "future-visualizer-typed",
+    "source": {
+      "args": {
+        "sha256": "176m387r4naj4lmq60alwfhykgh8g90932kka8qvra8n9qa3lcp3",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/future-visualizer-typed.zip"
+      },
+      "method": "url"
+    }
+  },
+  "games": {
+    "checksum": "c40c329b495ec7d2c68ba0408b073a5d8f06952c",
+    "dependencies": [
+      "draw-lib",
+      "drracket",
+      "gui-lib",
+      "net-lib",
+      "htdp-lib",
+      "math-lib",
+      "scribble-lib",
+      "racket-index",
+      "sgl",
+      "srfi-lib",
+      "string-constants-lib",
+      "data-enumerate-lib",
+      "typed-racket-lib",
+      "typed-racket-more",
+      "draw-doc",
+      "gui-doc",
+      "racket-doc",
+      "pict-lib",
+      "rackunit-lib",
+      "htdp-doc"
+    ],
+    "description": "Games",
+    "name": "games",
+    "source": {
+      "args": {
+        "sha256": "0x5vhjbf384r3mwk2zabbsvg9jim6ll51v6sw575jc2bjyrzyvpz",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/games.zip"
+      },
+      "method": "url"
+    }
+  },
+  "gui": {
+    "checksum": "f1e25b19939ccaaf00749719972ac600c3cf6ab0",
+    "dependencies": [
+      "gui-lib",
+      "gui-doc"
+    ],
+    "description": "Graphical user interface toolkit",
+    "name": "gui",
+    "source": {
+      "args": {
+        "sha256": "1v5g57vv79bjx50m0sqvvchaysrcnq7ap8qnqyrk95jrfyx3igfy",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/gui.zip"
+      },
+      "method": "url"
+    }
+  },
+  "gui-doc": {
+    "checksum": "6168ca487a39fcaad578aba747c1ddeec02b2542",
+    "dependencies": [
+      "scheme-lib",
+      "syntax-color-doc",
+      "at-exp-lib",
+      "draw-doc",
+      "draw-lib",
+      "scribble-lib",
+      "snip-lib",
+      "string-constants-lib",
+      "syntax-color-lib",
+      "wxme-lib",
+      "gui-lib",
+      "pict-lib",
+      "racket-doc",
+      "string-constants-doc",
+      "simple-tree-text-markup-doc"
+    ],
+    "description": "documentation part of \"gui\"",
+    "name": "gui-doc",
+    "source": {
+      "args": {
+        "sha256": "1g7npalq9x60pghwrfy9vjcs7nw2jm7z2fh9yh40arcrrg8w0nh1",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/gui-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "gui-lib": {
+    "checksum": "9e680455ae7c1e20786c8b7fc7de1faed83f40ac",
+    "dependencies": [
+      "srfi-lite-lib",
+      "data-lib",
+      "icons",
+      "syntax-color-lib",
+      "draw-lib",
+      "snip-lib",
+      "wxme-lib",
+      "pict-lib",
+      "scheme-lib",
+      "scribble-lib",
+      "string-constants-lib",
+      "option-contract-lib",
+      "2d-lib",
+      "compatibility-lib",
+      "tex-table",
+      "simple-tree-text-markup-lib",
+      "at-exp-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"gui\"",
+    "name": "gui-lib",
+    "source": {
+      "args": {
+        "sha256": "1vbapalzgkgk0spcgkxllkhxpr3k1ghp7iqax1pkswh1880y88id",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/gui-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "gui-pkg-manager-lib": {
+    "checksum": "b8d5de03472c1c21b89ede37ca5098d7772ee561",
+    "dependencies": [
+      "gui-lib",
+      "string-constants-lib"
+    ],
+    "description": "implementation (no documentation) part of \"gui-pkg-manager\"",
+    "name": "gui-pkg-manager-lib",
+    "source": {
+      "args": {
+        "sha256": "1hj7di1ak4yrjlcd0xgiifkg35fhv2a33k2b5k2xmki22c29igil",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/gui-pkg-manager-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "htdp": {
+    "checksum": "b1631c00858497e84e9ad0bf86c97e8cd4d15093",
+    "dependencies": [
+      "htdp-lib",
+      "htdp-doc"
+    ],
+    "description": "Teaching languages for _How to Design Programs_",
+    "name": "htdp",
+    "source": {
+      "args": {
+        "sha256": "19yg663y2f288dqwhdnbj3963s6s8v8qfmcqnjjcsssrmmsp13r7",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/htdp.zip"
+      },
+      "method": "url"
+    }
+  },
+  "htdp-doc": {
+    "checksum": "9e9bf5647d63e1dbb1bafe2b9c04a0ecb2407707",
+    "dependencies": [
+      "scribble-lib",
+      "at-exp-lib",
+      "draw-lib",
+      "gui-lib",
+      "htdp-lib",
+      "plai",
+      "sandbox-lib",
+      "pict-lib",
+      "mzscheme-doc",
+      "scheme-lib",
+      "compatibility-doc",
+      "draw-doc",
+      "drracket",
+      "gui-doc",
+      "pict-doc",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"htdp\"",
+    "name": "htdp-doc",
+    "source": {
+      "args": {
+        "sha256": "0xd9pnidy9lfg9rdl3q7j36khbdyypl51fa8jbnrhblrsgvrmqbn",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/htdp-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "htdp-lib": {
+    "checksum": "26931cb173e729a6c08d2c4af94b42201455ca50",
+    "dependencies": [
+      "compatibility-lib",
+      "draw-lib",
+      "drracket-plugin-lib",
+      "errortrace-lib",
+      "html-lib",
+      "images-gui-lib",
+      "images-lib",
+      "net-lib",
+      "pconvert-lib",
+      "plai-lib",
+      "r5rs-lib",
+      "sandbox-lib",
+      "scheme-lib",
+      "scribble-lib",
+      "simple-tree-text-markup-lib",
+      "slideshow-lib",
+      "snip-lib",
+      "srfi-lite-lib",
+      "string-constants-lib",
+      "typed-racket-lib",
+      "typed-racket-more",
+      "web-server-lib",
+      "wxme-lib",
+      "gui-lib",
+      "deinprogramm-signature",
+      "pict-lib",
+      "racket-index",
+      "at-exp-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"htdp\"",
+    "name": "htdp-lib",
+    "source": {
+      "args": {
+        "sha256": "0fakp2j98460xckms2dby3di39vvamcwm8p3314a2fpaxi3mwal9",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/htdp-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "html": {
+    "checksum": "76293b561d083771c2fb1b8fa2a8db61c698b687",
+    "dependencies": [
+      "html-lib",
+      "html-doc"
+    ],
+    "description": "HTML parsing and generation",
+    "name": "html",
+    "source": {
+      "args": {
+        "sha256": "1nvzfkklnhwi27d9421a9n4r90mqm6yj08dv71gcvp72kj9f6sd4",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/html.zip"
+      },
+      "method": "url"
+    }
+  },
+  "html-doc": {
+    "checksum": "f109374e97951486cafbacaee58f376cb3b933d1",
+    "dependencies": [
+      "scribble-lib",
+      "html-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"html\"",
+    "name": "html-doc",
+    "source": {
+      "args": {
+        "sha256": "16p9i7fkfz7r2mqx54aly1rw10zkli6mpyvl3j50hzvyb0x3bjb5",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/html-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "html-lib": {
+    "checksum": "670d5ef9ab3f21b6475c5735d5e1ff49e817ff63",
+    "description": "implementation (no documentation) part of \"html\"",
+    "name": "html-lib",
+    "source": {
+      "args": {
+        "sha256": "0g1w661gas3wmwhrda9zz8v4pdrasjv05a6hpyh0rr27ak1kb798",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/html-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "icons": {
+    "checksum": "4783c89103220d2873735b47449d4792de927c88",
+    "description": "An assortment of images",
+    "name": "icons",
+    "source": {
+      "args": {
+        "sha256": "19y6izagncsrcdycmq57w7x5vi1iy3yhqn5jb4h53jw6lqck5qvi",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/icons.zip"
+      },
+      "method": "url"
+    }
+  },
+  "images": {
+    "checksum": "8c1148a066cb2ab32bbde098244c6e419995dd24",
+    "dependencies": [
+      "images-lib",
+      "images-gui-lib",
+      "images-doc"
+    ],
+    "description": "Functions (and docs and tests) for constructing icons and logos",
+    "name": "images",
+    "source": {
+      "args": {
+        "sha256": "150vabfzc2l3zxf9w1jw68hcz8hackj6rzp3xq5pqq6ccbxgbpqm",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/images.zip"
+      },
+      "method": "url"
+    }
+  },
+  "images-doc": {
+    "checksum": "a8d057a669750f18de7272f9c457dfab3c34cd7c",
+    "dependencies": [
+      "images-lib",
+      "draw-doc",
+      "gui-doc",
+      "pict-doc",
+      "slideshow-doc",
+      "typed-racket-doc",
+      "draw-lib",
+      "gui-lib",
+      "pict-lib",
+      "racket-doc",
+      "scribble-lib",
+      "slideshow-lib",
+      "typed-racket-lib"
+    ],
+    "description": "Documentation for images-lib",
+    "name": "images-doc",
+    "source": {
+      "args": {
+        "sha256": "15c5rz5wi0xiw7k4wxy7vclz8j4gfs3bc73a5j7fjb790c72kbjp",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/images-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "images-gui-lib": {
+    "checksum": "9bb84813ec4f1cf2ddee320414dc2bde65329f40",
+    "dependencies": [
+      "draw-lib",
+      "gui-lib",
+      "string-constants-lib"
+    ],
+    "description": "Functions for constructing icons and logos",
+    "name": "images-gui-lib",
+    "source": {
+      "args": {
+        "sha256": "0pr25lbjdyqsmmsp8i62mjd67x0ns77w7mqgnzkxpr4dyy5qd2zj",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/images-gui-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "images-lib": {
+    "checksum": "a33ef76316281f122e0c99a278741c3984949b59",
+    "dependencies": [
+      "draw-lib",
+      "typed-racket-lib",
+      "scribble-lib"
+    ],
+    "description": "Functions for constructing icons and logos",
+    "name": "images-lib",
+    "source": {
+      "args": {
+        "sha256": "0v9zflv30sfc0zgny3n8rfxvg077s92nfqx26pd4ig7jrdjm2h69",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/images-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "lazy": {
+    "checksum": "a8d91d1ff68dfc0dae9c6f2c3ba70b1bf28cf9cc",
+    "dependencies": [
+      "drracket-plugin-lib",
+      "htdp-lib",
+      "string-constants-lib",
+      "compatibility-lib",
+      "mzscheme-doc",
+      "scheme-lib",
+      "eli-tester",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "The implementation of the Lazy Racket language",
+    "name": "lazy",
+    "source": {
+      "args": {
+        "sha256": "1f02ws85ai6myd077m9106nviwkxzs7c4fjds3cs9zsk2mpk3jwj",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/lazy.zip"
+      },
+      "method": "url"
+    }
+  },
+  "macro-debugger": {
+    "checksum": "669036bdc50763d46b05eacc6cbceed228349e57",
+    "dependencies": [
+      "class-iop-lib",
+      "compatibility-lib",
+      "data-lib",
+      "gui-lib",
+      "images-lib",
+      "images-gui-lib",
+      "parser-tools-lib",
+      "macro-debugger-text-lib",
+      "snip-lib",
+      "wxme-lib",
+      "draw-lib",
+      "racket-index",
+      "rackunit-lib",
+      "scribble-lib",
+      "racket-doc"
+    ],
+    "description": "The macro debugger tool",
+    "name": "macro-debugger",
+    "source": {
+      "args": {
+        "sha256": "1yxa91n2cwmjzyj22azkrisnp7v2aqbmxp2rb4c56f93y0rppkid",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/macro-debugger.zip"
+      },
+      "method": "url"
+    }
+  },
+  "macro-debugger-text-lib": {
+    "checksum": "ffbb154215c8b55888ef42392624b30c13e2a859",
+    "dependencies": [
+      "db-lib",
+      "class-iop-lib",
+      "parser-tools-lib"
+    ],
+    "description": "The macro debugger tool with a console interface",
+    "name": "macro-debugger-text-lib",
+    "source": {
+      "args": {
+        "sha256": "02d622ly666iyr4rzjfspihbm3fxl686mrpswr40h6wz3jhn8hc2",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/macro-debugger-text-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "main-distribution": {
+    "checksum": "834a854e9d5984ff28e60c3380122e37628d8d2a",
+    "dependencies": [
+      "2d",
+      "algol60",
+      "at-exp-lib",
+      "compatibility",
+      "contract-profile",
+      "compiler",
+      "data",
+      "datalog",
+      "db",
+      "deinprogramm",
+      "draw",
+      "draw-doc",
+      "draw-lib",
+      "drracket",
+      "drracket-tool",
+      "eopl",
+      "expeditor",
+      "errortrace",
+      "future-visualizer",
+      "future-visualizer-typed",
+      "frtime",
+      "games",
+      "gui",
+      "htdp",
+      "html",
+      "icons",
+      "images",
+      "lazy",
+      "macro-debugger",
+      "macro-debugger-text-lib",
+      "make",
+      "math",
+      "mysterx",
+      "mzcom",
+      "mzscheme",
+      "net",
+      "net-cookies",
+      "optimization-coach",
+      "option-contract",
+      "parser-tools",
+      "pconvert-lib",
+      "pict",
+      "pict-snip",
+      "picturing-programs",
+      "plai",
+      "planet",
+      "plot",
+      "preprocessor",
+      "profile",
+      "r5rs",
+      "r6rs",
+      "racket-doc",
+      "distributed-places",
+      "racket-cheat",
+      "racket-index",
+      "racket-index-exe",
+      "racklog",
+      "rackunit",
+      "rackunit-typed",
+      "readline",
+      "realm",
+      "redex",
+      "sandbox-lib",
+      "sasl",
+      "schemeunit",
+      "scribble",
+      "serialize-cstruct-lib",
+      "sgl",
+      "shell-completion",
+      "simple-tree-text-markup",
+      "slatex",
+      "slideshow",
+      "snip",
+      "srfi",
+      "string-constants",
+      "swindle",
+      "syntax-color",
+      "trace",
+      "typed-racket",
+      "typed-racket-more",
+      "unix-socket",
+      "web-server",
+      "wxme",
+      "xrepl",
+      "ds-store"
+    ],
+    "description": "A package that combines all of the packages in the main Racket distribution",
+    "name": "main-distribution",
+    "source": {
+      "args": {
+        "sha256": "0w8n8vly4h04j4a5vfzb87vwk0irlc5fvkr3glblbaxn13yz1rfd",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/main-distribution.zip"
+      },
+      "method": "url"
+    }
+  },
+  "make": {
+    "checksum": "9a3b335ff9c754f67e9943be9f766c446a91f7c3",
+    "dependencies": [
+      "scheme-lib",
+      "cext-lib",
+      "compiler-lib",
+      "compatibility-lib",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "Simple timestamp- and dependency-triggered actions",
+    "name": "make",
+    "source": {
+      "args": {
+        "sha256": "0pxalbw3c1fdd47hlfmy1i2axvyq1k6889nw2bb00r6ha46nly95",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/make.zip"
+      },
+      "method": "url"
+    }
+  },
+  "math": {
+    "checksum": "d918bdca18b2e41256683a1ca94240a188ad4e99",
+    "dependencies": [
+      "math-lib",
+      "math-doc"
+    ],
+    "description": "Functions and data structures useful for working with numbers and collections of numbers, along with docs and tests",
+    "name": "math",
+    "source": {
+      "args": {
+        "sha256": "1dlivkhyb2l9sa23nyah56p01rg1iybdhnj57md6a8v71rmjv503",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/math.zip"
+      },
+      "method": "url"
+    }
+  },
+  "math-doc": {
+    "checksum": "bf452b75a8588a454a8c86fc023a0d88b0ba35fa",
+    "dependencies": [
+      "at-exp-lib",
+      "math-lib",
+      "plot-doc",
+      "plot-gui-lib",
+      "racket-doc",
+      "sandbox-lib",
+      "scribble-lib",
+      "typed-racket-doc",
+      "typed-racket-lib",
+      "2d-lib"
+    ],
+    "description": "Math library documentation",
+    "name": "math-doc",
+    "source": {
+      "args": {
+        "sha256": "014pr3y6a3bjcq80nfdg5kli9n7gk58hvwssa05d271w5a4x7rxw",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/math-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "math-lib": {
+    "checksum": "050fdc079641d3c1692c18c48438e3e240201a6d",
+    "dependencies": [
+      "typed-racket-lib"
+    ],
+    "description": "Math library",
+    "name": "math-lib",
+    "source": {
+      "args": {
+        "sha256": "1lckhsp1jf9cm13867aa1rn5vfj60jnw7mbas75lzwyy2dxw86hk",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/math-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "mysterx": {
+    "checksum": "ccca5bae97af3479c8ab695125e84e82c8451f9f",
+    "dependencies": [
+      "scheme-lib",
+      "racket-doc",
+      "at-exp-lib",
+      "scribble-lib"
+    ],
+    "description": "Legacy library for working with COM on Windows",
+    "name": "mysterx",
+    "source": {
+      "args": {
+        "sha256": "0as0d5myi4bz0zz8q357fq47d4a7p11zyxcqcc9dqsnv0n64pbw6",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/mysterx.zip"
+      },
+      "method": "url"
+    }
+  },
+  "mzcom": {
+    "checksum": "6eaf6c5f938dee85f9de371fca93d40c178c2a5b",
+    "dependencies": [
+      "compatibility-lib",
+      "scheme-lib",
+      "racket-doc",
+      "mysterx",
+      "scribble-lib"
+    ],
+    "description": "COM control to instantate a Racket instance",
+    "name": "mzcom",
+    "source": {
+      "args": {
+        "sha256": "1j34x9139d7xd3sh824vqzk3ikgc0zlgbnzpidnfj8m7ilm96jr5",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/mzcom.zip"
+      },
+      "method": "url"
+    }
+  },
+  "mzscheme": {
+    "checksum": "2bb0fb5b959fef8f7950c9811a0ebc9b86b324b0",
+    "dependencies": [
+      "mzscheme-lib",
+      "mzscheme-doc"
+    ],
+    "description": "The legacy MzScheme language",
+    "name": "mzscheme",
+    "source": {
+      "args": {
+        "sha256": "0i23dag804dy9snda3v655c2s0xpz2i8s844aahq68gvvrd0v7gy",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/mzscheme.zip"
+      },
+      "method": "url"
+    }
+  },
+  "mzscheme-doc": {
+    "checksum": "15a0630ddbaebbc69ba6eb684579ae11badf4fe2",
+    "dependencies": [
+      "compatibility-lib",
+      "r5rs-doc",
+      "r5rs-lib",
+      "racket-doc",
+      "scheme-lib",
+      "scheme-doc",
+      "scribble-lib"
+    ],
+    "description": "documentation part of \"mzscheme\"",
+    "name": "mzscheme-doc",
+    "source": {
+      "args": {
+        "sha256": "0hihs4x66f8jmh3f65dzb632jvysv5nmwnbycf9lgh85h9h1zvin",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/mzscheme-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "mzscheme-lib": {
+    "checksum": "a98914d1262185c4c71fe53c945fbbe67573e2d4",
+    "dependencies": [
+      "scheme-lib"
+    ],
+    "description": "implementation (no documentation) part of \"mzscheme\"",
+    "name": "mzscheme-lib",
+    "source": {
+      "args": {
+        "sha256": "01ffhiskw8w3vxkgmh1z26jl5gcv2qdfjw7dmmy4gskw0chrs9wn",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/mzscheme-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "net": {
+    "checksum": "30da10efae8546eeaccc4df7fd4d8328a8aba989",
+    "dependencies": [
+      "net-lib",
+      "net-doc"
+    ],
+    "description": "Networking libraries",
+    "name": "net",
+    "source": {
+      "args": {
+        "sha256": "1g1adhgvs89xdzw8hbl123cizir9hxwj0z7f9hl1n4v58sxshf2h",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/net.zip"
+      },
+      "method": "url"
+    }
+  },
+  "net-cookies": {
+    "checksum": "c028d57b9be345a64de98f3235290aaade94b876",
+    "dependencies": [
+      "net-cookies-lib",
+      "net-cookies-doc"
+    ],
+    "description": "RFC6265-compliant cookie handling for client and server",
+    "name": "net-cookies",
+    "source": {
+      "args": {
+        "sha256": "01x4swc5d20k4iiwlk5sfpbrwr4vclpl9f95a0qfxawzq87wwvii",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/net-cookies.zip"
+      },
+      "method": "url"
+    }
+  },
+  "net-cookies-doc": {
+    "checksum": "5063161a966011c5f0a2305922efde1fa621d109",
+    "dependencies": [
+      "net-cookies-lib",
+      "racket-doc",
+      "web-server-lib",
+      "web-server-doc",
+      "net-doc",
+      "scribble-lib"
+    ],
+    "description": "RFC6265-compliant cookie handling for client and server (doc)",
+    "name": "net-cookies-doc",
+    "source": {
+      "args": {
+        "sha256": "0s9khqipnfhqy1k7s9cvnf57bvvx0f8jz6j8b8nw8gsm44sab0jc",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/net-cookies-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "net-cookies-lib": {
+    "checksum": "25f798de204f6218791bb61a372b38a28f65b470",
+    "description": "RFC6265-compliant cookie handling for client and server (lib)",
+    "name": "net-cookies-lib",
+    "source": {
+      "args": {
+        "sha256": "1ybws8g4196drl3jhqqqxk9mbrngdd7c9a3nsmphh52a22zd43b3",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/net-cookies-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "net-doc": {
+    "checksum": "7a9b2f00a917b67265188b49b4f3f644a50d0831",
+    "dependencies": [
+      "compatibility-lib",
+      "net-lib",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "documentation part of \"net\"",
+    "name": "net-doc",
+    "source": {
+      "args": {
+        "sha256": "0ihgl0vh46hllm2j4778ldwwhi845pab0b3vc0281d275bg2rr11",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/net-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "net-lib": {
+    "checksum": "1c7af402b3b506926a9c4ebdfc62437856b7fdea",
+    "dependencies": [
+      "srfi-lite-lib"
+    ],
+    "description": "implementation (no documentation) part of \"net\"",
+    "name": "net-lib",
+    "source": {
+      "args": {
+        "sha256": "0dllg7ddqqzfml3wgazizfz3p2lk05r85yhaf9is138fpq023388",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/net-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "optimization-coach": {
+    "checksum": "6420db9583aa03501c9522e23d2019047dc4f8a0",
+    "dependencies": [
+      "drracket",
+      "typed-racket-lib",
+      "profile-lib",
+      "rackunit-lib",
+      "gui-lib",
+      "data-lib",
+      "source-syntax",
+      "images-lib",
+      "sandbox-lib",
+      "string-constants-lib",
+      "scribble-lib"
+    ],
+    "description": "Optimization Coach Plug-In for DrRacket",
+    "name": "optimization-coach",
+    "source": {
+      "args": {
+        "sha256": "1c3pnavqpjxdc0ffb6j4c5k6iwz5vvfpwb38ys7lbpc9ddp81r23",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/optimization-coach.zip"
+      },
+      "method": "url"
+    }
+  },
+  "option-contract": {
+    "checksum": "fffd33e90baf492a176e5e32190647b82f3a141c",
+    "dependencies": [
+      "option-contract-lib",
+      "option-contract-doc"
+    ],
+    "description": "Experimental libraries for option contracts",
+    "name": "option-contract",
+    "source": {
+      "args": {
+        "sha256": "0ph1230h70akyjbpbs1vkpfybsxyqzj97sq0zci6i5d3xy4q104s",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/option-contract.zip"
+      },
+      "method": "url"
+    }
+  },
+  "option-contract-doc": {
+    "checksum": "d416f2721936d0e057bf6d463ee0140a44863b54",
+    "dependencies": [
+      "option-contract-lib",
+      "scribble-lib",
+      "racket-doc"
+    ],
+    "description": "Documentation for \"option-contract\"",
+    "name": "option-contract-doc",
+    "source": {
+      "args": {
+        "sha256": "1zfx71grvmkgb82nylvln5n9jm3c0sa5x12cm885ff7sdrcn83w3",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/option-contract-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "option-contract-lib": {
+    "checksum": "0a5809302657d05bb9fef74a0731f434792eba35",
+    "description": "Implementation (no documentation) for \"option-contract\"",
+    "name": "option-contract-lib",
+    "source": {
+      "args": {
+        "sha256": "1vy3528lfvl184sgajlfl3bk3gv60s2lyj7w9vcz3c215fln959n",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/option-contract-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "parser-tools": {
+    "checksum": "ba9d7b19d9c6c66ab1b42ef7a38166a91785c4c5",
+    "dependencies": [
+      "parser-tools-lib",
+      "parser-tools-doc"
+    ],
+    "description": "Lex- and Yacc-style parsing tools",
+    "name": "parser-tools",
+    "source": {
+      "args": {
+        "sha256": "18a8kqk8w7vb2nydhms0ldw467az8d3d183rk6j8422qqkk80qbm",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/parser-tools.zip"
+      },
+      "method": "url"
+    }
+  },
+  "parser-tools-doc": {
+    "checksum": "db81ed7ca7ca98e02d82a8ea294087d39bdff5aa",
+    "dependencies": [
+      "scheme-lib",
+      "racket-doc",
+      "syntax-color-doc",
+      "parser-tools-lib",
+      "scribble-lib"
+    ],
+    "description": "documentation part of \"parser-tools\"",
+    "name": "parser-tools-doc",
+    "source": {
+      "args": {
+        "sha256": "1zk393wyb50sks36m8wnswp82320b45k5ridd1yvwdzg2m93zdnv",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/parser-tools-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "parser-tools-lib": {
+    "checksum": "fdb7d0a46ddd938bac6165c121521e7d319062c8",
+    "dependencies": [
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"parser-tools\"",
+    "name": "parser-tools-lib",
+    "source": {
+      "args": {
+        "sha256": "085qmx8ah2w6c71qj760wa9bxb28n3jakym78yzhbqbxmv6jgdnh",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/parser-tools-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "pconvert-doc": {
+    "checksum": "514f3a5690d497f084c0892c7af28ef52faef5e6",
+    "dependencies": [
+      "pconvert-lib",
+      "pconvert-lib",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "documentation for the \"pconvert-lib\" package",
+    "name": "pconvert-doc",
+    "source": {
+      "args": {
+        "sha256": "1xh738rln6q6smszz5x71ij0169a80mlkvl2xl1knwq6dr44ak93",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/pconvert-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "pconvert-lib": {
+    "checksum": "0ba46527fb673c2518b76a7ea9b107440f163715",
+    "dependencies": [
+      "compatibility-lib"
+    ],
+    "description": "Legacy library for printing Racket values",
+    "name": "pconvert-lib",
+    "source": {
+      "args": {
+        "sha256": "151ir40mhhmfbz9drp53h9qa0jr9fa09xbplbdlbr8qjlx02x9x3",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/pconvert-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "pict": {
+    "checksum": "458c83792092e19208eb6bf2782f5778a264d9ad",
+    "dependencies": [
+      "pict-lib",
+      "pict-doc"
+    ],
+    "description": "Building pictures with functional combinators",
+    "name": "pict",
+    "source": {
+      "args": {
+        "sha256": "0yii7phmhpph4nkqb192wxygbdx79kzqwhpvpz93pqyb8lbg0svw",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/pict.zip"
+      },
+      "method": "url"
+    }
+  },
+  "pict-doc": {
+    "checksum": "454fef8c5f91e943a2f427fb00276f0380770138",
+    "dependencies": [
+      "draw-doc",
+      "gui-doc",
+      "slideshow-doc",
+      "draw-lib",
+      "gui-lib",
+      "scribble-lib",
+      "slideshow-lib",
+      "pict-lib",
+      "racket-doc",
+      "scribble-doc"
+    ],
+    "description": "documentation part of \"pict\"",
+    "name": "pict-doc",
+    "source": {
+      "args": {
+        "sha256": "0pr4fhk1nzx0mp3mpc57r0inf1l98f1fw2gsnvmpb3r8451iz8xc",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/pict-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "pict-lib": {
+    "checksum": "bb3e92cb17f74bc87cb942897e0a9488a7b7ab16",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib",
+      "draw-lib",
+      "syntax-color-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"pict\"",
+    "name": "pict-lib",
+    "source": {
+      "args": {
+        "sha256": "0zjwcqgkcaan5z6q944mgjr2xbcza7xy21918lyx3g6r33pmglqj",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/pict-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "pict-snip": {
+    "checksum": "16a8800d6e3c21566f8bdeef6fed9c5bc42a4580",
+    "dependencies": [
+      "pict-snip-lib",
+      "pict-snip-doc"
+    ],
+    "description": "Build snips out of picts",
+    "name": "pict-snip",
+    "source": {
+      "args": {
+        "sha256": "0kmlpc8xwv8vx12hxpk3cq8vd0xrwgxf56ikmcbxl2q54jcyzd8a",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/pict-snip.zip"
+      },
+      "method": "url"
+    }
+  },
+  "pict-snip-doc": {
+    "checksum": "94c00a945cf7d66f20410734a7125cea01774484",
+    "dependencies": [
+      "pict-snip-lib",
+      "gui-doc",
+      "pict-doc",
+      "pict-lib",
+      "racket-doc",
+      "scribble-lib",
+      "snip-lib"
+    ],
+    "description": "documentation part of \"pict\"",
+    "name": "pict-snip-doc",
+    "source": {
+      "args": {
+        "sha256": "04viinhymfpbpkqj8dg2f8v1k2sfsndw1xvszql9b0685x5sym57",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/pict-snip-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "pict-snip-lib": {
+    "checksum": "a6388c05d08dbab71507f52e16de4d527dbeecf8",
+    "dependencies": [
+      "draw-lib",
+      "snip-lib",
+      "pict-lib",
+      "wxme-lib",
+      "rackunit-lib",
+      "gui-lib"
+    ],
+    "description": "implementation (no documentation) part of \"pict-snip\"",
+    "name": "pict-snip-lib",
+    "source": {
+      "args": {
+        "sha256": "047gr81gakxwxsg5l4zrxgi5l959x93n82i9a1f57hh62sssa51b",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/pict-snip-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "picturing-programs": {
+    "checksum": "ffc55bbb19ec16cab63c0fa252f5dd790212c770",
+    "dependencies": [
+      "draw-lib",
+      "gui-lib",
+      "snip-lib",
+      "htdp-lib",
+      "racket-doc",
+      "htdp-doc",
+      "scribble-lib"
+    ],
+    "description": "Teaching libraries for _Picturing Programs_",
+    "name": "picturing-programs",
+    "source": {
+      "args": {
+        "sha256": "0nwn37qk4hl32p7k22dmcxhgayb5ijdl175h7h9wpda1rhq8sw9c",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/picturing-programs.zip"
+      },
+      "method": "url"
+    }
+  },
+  "plai": {
+    "checksum": "4abbd16bccb891d5f05346cecc306871a6675267",
+    "dependencies": [
+      "plai-doc",
+      "plai-lib"
+    ],
+    "description": "Teaching languages for _Programming Languages: Application and Interpretation_",
+    "name": "plai",
+    "source": {
+      "args": {
+        "sha256": "1anmjw6y6808m5a4x7jmbnpx7a4xhklbq2fh5gdk009dacljmxgg",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/plai.zip"
+      },
+      "method": "url"
+    }
+  },
+  "plai-doc": {
+    "checksum": "3e509550381594d6932a46fdb7dbcf410b265d61",
+    "dependencies": [
+      "scheme-lib",
+      "srfi-lite-lib",
+      "gui-lib",
+      "sandbox-lib",
+      "web-server-lib",
+      "plai-lib",
+      "at-exp-lib",
+      "scheme-doc",
+      "eli-tester",
+      "pconvert-lib",
+      "rackunit-lib",
+      "racket-doc",
+      "web-server-doc",
+      "scribble-lib",
+      "drracket-tool-lib"
+    ],
+    "description": "Documentation for teaching languages for _Programming Languages: Application and Interpretation_",
+    "name": "plai-doc",
+    "source": {
+      "args": {
+        "sha256": "12afdig74g50ry8qg6jxsprskpr1x7gg8gdwgn15w67m69xspgzw",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/plai-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "plai-lib": {
+    "checksum": "53683bbcbfeacff893685973bc63d8e9f0f493a1",
+    "dependencies": [
+      "scheme-lib",
+      "srfi-lite-lib",
+      "gui-lib",
+      "draw-lib",
+      "sandbox-lib",
+      "web-server-lib",
+      "at-exp-lib",
+      "eli-tester",
+      "pconvert-lib",
+      "rackunit-lib",
+      "drracket-tool-lib"
+    ],
+    "description": "Implementation (no documentation) for teaching languages for _Programming Languages: Application and Interpretation_",
+    "name": "plai-lib",
+    "source": {
+      "args": {
+        "sha256": "10z5b7s8a5z261ly02mkp5bsbb3wdbjqyk3sfsdkwk0qkn301cjn",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/plai-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "planet": {
+    "checksum": "aeb7e05f89d47d567d2b68dcb29c8a2fffd606b4",
+    "dependencies": [
+      "planet-lib",
+      "planet-doc"
+    ],
+    "description": "Legacy support for automatic package distribution",
+    "name": "planet",
+    "source": {
+      "args": {
+        "sha256": "0gx4czswq6m16zkaqgj1h86rrmdlnv2hi7h18vxnh6p2hbfa2dx6",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/planet.zip"
+      },
+      "method": "url"
+    }
+  },
+  "planet-doc": {
+    "checksum": "69ba73f964b20b45637ab74867b4ed899b7d755f",
+    "dependencies": [
+      "planet-lib",
+      "scribble-lib",
+      "racket-doc",
+      "scribble-doc"
+    ],
+    "description": "documentation part of \"planet\"",
+    "name": "planet-doc",
+    "source": {
+      "args": {
+        "sha256": "114vph82jwg2ynkn3bg6n9xgdgp14vgwnv4hix9wzas1s5yh9s0p",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/planet-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "planet-lib": {
+    "checksum": "26ca9c9b3c5b9afca513d1904e644d29e49c65f6",
+    "dependencies": [
+      "srfi-lite-lib"
+    ],
+    "description": "implementation (no documentation) part of \"planet\"",
+    "name": "planet-lib",
+    "source": {
+      "args": {
+        "sha256": "19y38r4bd0zwqzd8i143xvv0gy58m9xpdvrxwrv4brb74r60h740",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/planet-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "plot": {
+    "checksum": "3dd8658e9701b23db5e203634a65f4a8c5e1d51b",
+    "dependencies": [
+      "plot-lib",
+      "plot-gui-lib",
+      "plot-doc"
+    ],
+    "description": "Functions (and docs and tests) for plotting",
+    "name": "plot",
+    "source": {
+      "args": {
+        "sha256": "0nrmc7lfacw5dl74g2662whkhdwbbxkwr2jff8qsyyf1jjzldk1d",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/plot.zip"
+      },
+      "method": "url"
+    }
+  },
+  "plot-compat": {
+    "checksum": "1084e20366609a1788ce871f54e157f7aa04c614",
+    "dependencies": [
+      "plot-gui-lib",
+      "draw-lib",
+      "plot-lib",
+      "snip-lib"
+    ],
+    "description": "Compatibility library for Plot 5.1.3 and earlier",
+    "name": "plot-compat",
+    "source": {
+      "args": {
+        "sha256": "1g85spi77q97a5ii9fhy936623xr280n4ycibny9x9yww2d3jizz",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/plot-compat.zip"
+      },
+      "method": "url"
+    }
+  },
+  "plot-doc": {
+    "checksum": "b3335ba1a2947d1349c3aa905b1a18911d7c2539",
+    "dependencies": [
+      "plot-lib",
+      "plot-gui-lib",
+      "db-doc",
+      "db-lib",
+      "draw-doc",
+      "draw-lib",
+      "gui-doc",
+      "gui-lib",
+      "pict-doc",
+      "pict-lib",
+      "plot-compat",
+      "racket-doc",
+      "scribble-lib",
+      "slideshow-doc",
+      "slideshow-lib",
+      "srfi-doc",
+      "math-lib",
+      "math-doc"
+    ],
+    "description": "Documentation for plot",
+    "name": "plot-doc",
+    "source": {
+      "args": {
+        "sha256": "0zczdcwsn63nmbknvki48dcks003gybg4xybnm4m797lb4dmdx2r",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/plot-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "plot-gui-lib": {
+    "checksum": "5d6bdca1d6b153e809296ea733a51b18905047af",
+    "dependencies": [
+      "plot-lib",
+      "math-lib",
+      "gui-lib",
+      "snip-lib",
+      "typed-racket-lib",
+      "typed-racket-more"
+    ],
+    "description": "Plot GUI interface",
+    "name": "plot-gui-lib",
+    "source": {
+      "args": {
+        "sha256": "01sq0hvd41yl75jis59hvdw5crk04hicnjfpn3yhmhvf7sx8gy6y",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/plot-gui-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "plot-lib": {
+    "checksum": "0d667d043b37fe817abf51192a0e035b6f28b64a",
+    "dependencies": [
+      "draw-lib",
+      "pict-lib",
+      "db-lib",
+      "srfi-lite-lib",
+      "typed-racket-lib",
+      "typed-racket-more",
+      "compatibility-lib",
+      "math-lib"
+    ],
+    "description": "Plot non-GUI interface",
+    "name": "plot-lib",
+    "source": {
+      "args": {
+        "sha256": "1lklb1crx29q2if76c1zb22410dkvbr14zpsz09bvrlaq3ph5241",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/plot-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "preprocessor": {
+    "checksum": "bd489ca045c8578db69f7222ceae0dac79c1d362",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "Preprocessors for text with embedded Racket code (mostly replaced by scribble/text)",
+    "name": "preprocessor",
+    "source": {
+      "args": {
+        "sha256": "0mrdgmg852a71hcfy8pxjsaq7490y2mhxm8l87vwmknhjgsf9k8q",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/preprocessor.zip"
+      },
+      "method": "url"
+    }
+  },
+  "profile": {
+    "checksum": "f0d790720db6e1584b1fd03352b652e1bcf6382d",
+    "dependencies": [
+      "profile-lib",
+      "profile-doc"
+    ],
+    "description": "Libraries for statistical performance profiling",
+    "name": "profile",
+    "source": {
+      "args": {
+        "sha256": "1g5h8vr7lh8lxnq112m9gbb8n0rbr7s0lxzy17gixrq3mg7ygq72",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/profile.zip"
+      },
+      "method": "url"
+    }
+  },
+  "profile-doc": {
+    "checksum": "75cea8fbb2d99ae62d520f668508fce6e7a931a0",
+    "dependencies": [
+      "scribble-lib",
+      "profile-lib",
+      "errortrace-doc",
+      "errortrace-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"profile\"",
+    "name": "profile-doc",
+    "source": {
+      "args": {
+        "sha256": "0hdhk8dcin00xd8w5ly27gw6i3wyj73yf2qknc5ydyg1ib32zbl5",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/profile-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "profile-lib": {
+    "checksum": "53ae032714d4cd8cce7cbcc73e20f800bcb18227",
+    "dependencies": [
+      "errortrace-lib",
+      "at-exp-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"profile\"",
+    "name": "profile-lib",
+    "source": {
+      "args": {
+        "sha256": "1s8s75gsl7fal7g5vmd8p388g69vdkl59nps1m3l3fp8xz1imqmp",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/profile-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "quickscript": {
+    "checksum": "b93d68217918f78f297c30d378f35e88c3f88f34",
+    "dependencies": [
+      "drracket-plugin-lib",
+      "drracket",
+      "gui-lib",
+      "net-lib",
+      "scribble-lib",
+      "string-constants-lib",
+      "at-exp-lib",
+      "drracket",
+      "gui-doc",
+      "racket-doc",
+      "draw-doc",
+      "rackunit-lib"
+    ],
+    "description": "Scripting engine for DrRacket.\r\nExtends DrRacket with scripting capabilities and menu items. The package quickscript-extra contains additional sample scripts.",
+    "name": "quickscript",
+    "source": {
+      "args": {
+        "sha256": "074x00paxs709ihpr0z1rxxwnyf3xaaqsiwk5s5q6kkppqzlqwc8",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/quickscript.zip"
+      },
+      "method": "url"
+    }
+  },
+  "r5rs": {
+    "checksum": "2aca2f1af0f04756fb17b170039431f0a7c9eaee",
+    "dependencies": [
+      "r5rs-lib",
+      "r5rs-doc"
+    ],
+    "description": "Legacy R5RS (Scheme) language",
+    "name": "r5rs",
+    "source": {
+      "args": {
+        "sha256": "18j0fi8jz5c3a1iw9qq7r5fdvns01xxz107ybb1nkzm1sr36fhqr",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/r5rs.zip"
+      },
+      "method": "url"
+    }
+  },
+  "r5rs-doc": {
+    "checksum": "f2a5007d7c71a6e4108dd9df8fe58401e2e24383",
+    "dependencies": [
+      "mzscheme-doc",
+      "scheme-lib",
+      "scribble-lib",
+      "r5rs-lib",
+      "compatibility-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"r5rs\"",
+    "name": "r5rs-doc",
+    "source": {
+      "args": {
+        "sha256": "0c27nhs6dhbdlyflgwrqc3ajq91zcy23awjkasi9hmpf6q8g056j",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/r5rs-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "r5rs-lib": {
+    "checksum": "8494b4dcec2089271830dfc88a2fab1f4e1b0a25",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib"
+    ],
+    "description": "implementation (no documentation) part of \"r5rs\"",
+    "name": "r5rs-lib",
+    "source": {
+      "args": {
+        "sha256": "03n5fa3pmvk6hh6gcgisg8y1mswiqyyxififl65l8bldvdy2wn4y",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/r5rs-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "r6rs": {
+    "checksum": "a209efa99d8e928fd09744e6faa96c5965a94b86",
+    "dependencies": [
+      "r6rs-lib",
+      "r6rs-doc"
+    ],
+    "description": "Legacy R6RS (Scheme) language",
+    "name": "r6rs",
+    "source": {
+      "args": {
+        "sha256": "0wyaphdcibz2g6pg484xvfqyqixqgcrmb2lyjqm1lmmv5mqpilr9",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/r6rs.zip"
+      },
+      "method": "url"
+    }
+  },
+  "r6rs-doc": {
+    "checksum": "65485a1d273e2342dffe9bb1963e65585de94fde",
+    "dependencies": [
+      "racket-index",
+      "r5rs-doc",
+      "scribble-lib",
+      "r6rs-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"r6rs\"",
+    "name": "r6rs-doc",
+    "source": {
+      "args": {
+        "sha256": "05k49f4i4jffyarqlpm82gijjkc5r88qr2mya1appm365w3rx5xz",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/r6rs-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "r6rs-lib": {
+    "checksum": "85009e2077898faa043e9e9b616da365be1260ff",
+    "dependencies": [
+      "scheme-lib",
+      "r5rs-lib",
+      "compatibility-lib"
+    ],
+    "description": "implementation (no documentation) part of \"r6rs\"",
+    "name": "r6rs-lib",
+    "source": {
+      "args": {
+        "sha256": "1i7z479hghwibs5dyp602p1fzhlawx12ka57hkiq3dgi48s9d01k",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/r6rs-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "racket-cheat": {
+    "checksum": "43955a41e4dd6fc1aaea9d27c52e1af33e3e3a75",
+    "dependencies": [
+      "scribble-lib",
+      "db-doc",
+      "db-lib",
+      "drracket",
+      "net-doc",
+      "net-lib",
+      "parser-tools-doc",
+      "parser-tools-lib",
+      "pict-doc",
+      "pict-lib",
+      "racket-doc",
+      "sandbox-lib",
+      "slideshow-doc",
+      "slideshow-lib"
+    ],
+    "description": "a user-friendly index into the Racket documentation",
+    "name": "racket-cheat",
+    "source": {
+      "args": {
+        "sha256": "0gbdpkrdhvhd5x8s5s43rsw4jil5f99yr54jprxbqy70nvs3jbr7",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/racket-cheat.zip"
+      },
+      "method": "url"
+    }
+  },
+  "racket-doc": {
+    "checksum": "0326e8fd199b67b34e0efe4624b35e61458214ef",
+    "dependencies": [
+      "scheme-lib",
+      "net-lib",
+      "sandbox-lib",
+      "scribble-lib",
+      "racket-index",
+      "rackunit-doc",
+      "errortrace-doc",
+      "at-exp-lib",
+      "rackunit-lib",
+      "gui-doc",
+      "gui-lib",
+      "draw-doc",
+      "draw-lib",
+      "pict-lib",
+      "readline-lib",
+      "readline-doc",
+      "sequence-tools-lib",
+      "syntax-color-doc",
+      "syntax-color-lib",
+      "scribble-doc",
+      "future-visualizer",
+      "distributed-places-doc",
+      "distributed-places-lib",
+      "serialize-cstruct-lib",
+      "cext-lib",
+      "net-doc",
+      "planet-doc",
+      "compiler-lib",
+      "compatibility-lib",
+      "xrepl-lib",
+      "xrepl-doc"
+    ],
+    "description": "Base Racket documentation",
+    "name": "racket-doc",
+    "source": {
+      "args": {
+        "sha256": "0g77nkqyjfrk53dg9ppl8rv0w5qwkxhz5cs14qyq477bzw484x2y",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/racket-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "racket-index": {
+    "checksum": "fd427311bb1c0124a829e48b673c5b341c9fb47f",
+    "dependencies": [
+      "scribble-lib",
+      "net-lib",
+      "scheme-lib",
+      "at-exp-lib"
+    ],
+    "description": "Racket Documentation driver",
+    "name": "racket-index",
+    "source": {
+      "args": {
+        "sha256": "0xzywkna47vgp0sjqr83sqmhi79mvkdb6sk7fai3fwkfd6r5z3vi",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/racket-index.zip"
+      },
+      "method": "url"
+    }
+  },
+  "racket-index-exe": {
+    "checksum": "75573788a69039932faa28b26c22fe5afb0b1685",
+    "dependencies": [
+      "scribble-lib",
+      "racket-index",
+      "scheme-lib"
+    ],
+    "description": "Racket Documentation executables",
+    "name": "racket-index-exe",
+    "source": {
+      "args": {
+        "sha256": "1b6xgwz6zd9vyfx958fq9wxd723k0r5ihv2k99m89phvrbby5i88",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/racket-index-exe.zip"
+      },
+      "method": "url"
+    }
+  },
+  "racklog": {
+    "checksum": "e84ff344b2e26b728aa53b876d78e5e3df2573a9",
+    "dependencies": [
+      "datalog",
+      "eli-tester",
+      "rackunit-lib",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "The implementation of the Racklog (embedded Prolog) language",
+    "name": "racklog",
+    "source": {
+      "args": {
+        "sha256": "0v59gzk4xkmw17crpdw753amqnkxlxx4lqamn4s13s12pbcsz4y2",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/racklog.zip"
+      },
+      "method": "url"
+    }
+  },
+  "rackunit": {
+    "checksum": "371ec57ac4a199cba45c053f76388b815b82ee4e",
+    "dependencies": [
+      "rackunit-lib",
+      "rackunit-doc",
+      "rackunit-gui",
+      "rackunit-plugin-lib"
+    ],
+    "description": "RackUnit testing framework",
+    "name": "rackunit",
+    "source": {
+      "args": {
+        "sha256": "0hdgqj89lylz55n65h29pz2kcyli74sc457chgy9ss3ldhngih1b",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/rackunit.zip"
+      },
+      "method": "url"
+    }
+  },
+  "rackunit-doc": {
+    "checksum": "33d582519e1d6b94c13bfcf6f9b0cf89880025a9",
+    "dependencies": [
+      "compiler-lib",
+      "racket-index",
+      "racket-doc",
+      "rackunit-gui",
+      "rackunit-lib",
+      "scribble-lib"
+    ],
+    "description": "RackUnit documentation",
+    "name": "rackunit-doc",
+    "source": {
+      "args": {
+        "sha256": "0skz9gc9wmsrd2z4whdhrr30abv03kxc0yb472l5yf15mvy2w2sf",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/rackunit-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "rackunit-gui": {
+    "checksum": "65752c72d4e02cc6be68f856a88e56d2ff22c6ab",
+    "dependencies": [
+      "rackunit-lib",
+      "class-iop-lib",
+      "data-lib",
+      "gui-lib"
+    ],
+    "description": "RackUnit test runner GUI",
+    "name": "rackunit-gui",
+    "source": {
+      "args": {
+        "sha256": "05m26r0l2sinfarxr6i0hw6b1r7xmf4anqwvmz7la1k5q7s6pvxx",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/rackunit-gui.zip"
+      },
+      "method": "url"
+    }
+  },
+  "rackunit-lib": {
+    "checksum": "6ab0f7c8be35d91b062a0b4aa5ebe98ad49344e3",
+    "dependencies": [
+      "testing-util-lib"
+    ],
+    "description": "RackUnit testing framework",
+    "name": "rackunit-lib",
+    "source": {
+      "args": {
+        "sha256": "07dbw178419skpsxpvw8wpw6kcvkql5d4vmd7a7d6j8iz4z0h3v7",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/rackunit-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "rackunit-plugin-lib": {
+    "checksum": "b33d78abbbe5d6e902372c6193ea6cd5a20ece0b",
+    "dependencies": [
+      "rackunit-lib",
+      "rackunit-gui",
+      "gui-lib",
+      "drracket-plugin-lib"
+    ],
+    "description": "RackUnit testing framework DrRacket plugin",
+    "name": "rackunit-plugin-lib",
+    "source": {
+      "args": {
+        "sha256": "112l6x5181l8zj1c61myi27wi83773brxcxjsh7h6fdi0z3kxpcd",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/rackunit-plugin-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "rackunit-typed": {
+    "checksum": "286632a734c59f7c0365f0a7445e7f21404f544b",
+    "dependencies": [
+      "racket-index",
+      "rackunit-gui",
+      "rackunit-lib",
+      "typed-racket-lib",
+      "testing-util-lib"
+    ],
+    "description": "Typed Racket interface to the RackUnit testing framework",
+    "name": "rackunit-typed",
+    "source": {
+      "args": {
+        "sha256": "0hqi5vixgvdklhk6vihsbhih5rzqw555mr60wlq694m9fc8g1k3h",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/rackunit-typed.zip"
+      },
+      "method": "url"
+    }
+  },
+  "readline": {
+    "checksum": "77faf612035981e5ee9fb55d62384067fe918320",
+    "dependencies": [
+      "readline-lib",
+      "readline-doc"
+    ],
+    "description": "GNU Readline access from Racket",
+    "name": "readline",
+    "source": {
+      "args": {
+        "sha256": "1fmwncv0ykpzfm9vbqiszsm6ydz2c08l1a01jm93adhjn7halkz3",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/readline.zip"
+      },
+      "method": "url"
+    }
+  },
+  "readline-doc": {
+    "checksum": "819e395a70949a28e05755ab2b3031ca83c15aec",
+    "dependencies": [
+      "scribble-lib",
+      "readline-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"readline\"",
+    "name": "readline-doc",
+    "source": {
+      "args": {
+        "sha256": "0q7ccmh6kylf71n84qc1x2ng3zbp7aybxi2li1385bsmmc3fn1vk",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/readline-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "readline-lib": {
+    "checksum": "02562570eb4533c8426d3f15145dc422eb08c804",
+    "description": "implementation (no documentation) part of \"readline\"",
+    "name": "readline-lib",
+    "source": {
+      "args": {
+        "sha256": "0di6kyank3dzqlwjdqqllcms17kzx949hr1660aycfa9sv3zr6ks",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/readline-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "realm": {
+    "checksum": "30a16565b78cbf72f511e1481845536451a1a000",
+    "dependencies": [
+      "htdp-lib",
+      "rackunit-lib"
+    ],
+    "description": "Sample code for _Realm of Racket_",
+    "name": "realm",
+    "source": {
+      "args": {
+        "sha256": "00wzvcqvidn583a4bskmhhh94mvj2ib60dhwkv3jj86imx21l17w",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/realm.zip"
+      },
+      "method": "url"
+    }
+  },
+  "redex": {
+    "checksum": "265c5a5775f560c4a811abb7deb984de88fc8dfb",
+    "dependencies": [
+      "redex-doc",
+      "redex-examples",
+      "redex-lib",
+      "redex-gui-lib"
+    ],
+    "description": "PLT Redex libraries for practical semantics engineering",
+    "name": "redex",
+    "source": {
+      "args": {
+        "sha256": "1rczxrigb6dshiryaqsnm1jn6nkm47zlz4q4lmylj8722pzgp7c4",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/redex.zip"
+      },
+      "method": "url"
+    }
+  },
+  "redex-benchmark": {
+    "checksum": "932e471beae885c29283c2cd8f390bc95d85cd49",
+    "dependencies": [
+      "compiler-lib",
+      "rackunit-lib",
+      "redex-lib",
+      "redex-examples",
+      "math-lib",
+      "plot-lib"
+    ],
+    "description": "PLT Redex Benchmark",
+    "name": "redex-benchmark",
+    "source": {
+      "args": {
+        "sha256": "0klmpl81hg1hvndvzm8bgvq4agqvammcb0zxrsv3p1j29z2yzfna",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/redex-benchmark.zip"
+      },
+      "method": "url"
+    }
+  },
+  "redex-doc": {
+    "checksum": "688e1c414d8bb64cfc8547e6f0d660b6e5359cf9",
+    "dependencies": [
+      "racket-doc",
+      "draw-doc",
+      "gui-doc",
+      "htdp-doc",
+      "pict-doc",
+      "at-exp-lib",
+      "data-doc",
+      "data-enumerate-lib",
+      "scribble-lib",
+      "gui-lib",
+      "htdp-lib",
+      "pict-lib",
+      "redex-gui-lib",
+      "redex-benchmark",
+      "rackunit-lib",
+      "sandbox-lib"
+    ],
+    "description": "documentation part of \"redex\"",
+    "name": "redex-doc",
+    "source": {
+      "args": {
+        "sha256": "0hdlnj2cc8qxzclar0ww23cvblyknw6j9586hbyk0wvchpdlcxcx",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/redex-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "redex-examples": {
+    "checksum": "21349013d4fa92a15e53c60fbdf9c567404519ff",
+    "dependencies": [
+      "compiler-lib",
+      "rackunit-lib",
+      "redex-gui-lib",
+      "slideshow-lib",
+      "math-lib",
+      "plot-lib"
+    ],
+    "description": "PLT Redex examples",
+    "name": "redex-examples",
+    "source": {
+      "args": {
+        "sha256": "1j3ia7hssp7ra3h3drbkjp3sfwq2g5ajw9inf8a466hxcyal6agg",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/redex-examples.zip"
+      },
+      "method": "url"
+    }
+  },
+  "redex-gui-lib": {
+    "checksum": "fa8a30d66386e0cb670507319b4830c7d54f4da9",
+    "dependencies": [
+      "scheme-lib",
+      "draw-lib",
+      "gui-lib",
+      "data-lib",
+      "profile-lib",
+      "redex-lib",
+      "redex-pict-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"redex\" gui",
+    "name": "redex-gui-lib",
+    "source": {
+      "args": {
+        "sha256": "1ppwl63xfn56499263ii4hrm79lyj0jh2hz8s3i1pp95v2hdh6sk",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/redex-gui-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "redex-lib": {
+    "checksum": "0aecb3f863d51dc7ca968f93e5e9cd725e00ab0a",
+    "dependencies": [
+      "data-enumerate-lib",
+      "scheme-lib",
+      "data-lib",
+      "math-lib",
+      "tex-table",
+      "profile-lib",
+      "typed-racket-lib",
+      "testing-util-lib",
+      "2d-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"redex\"",
+    "name": "redex-lib",
+    "source": {
+      "args": {
+        "sha256": "1m2db23jx5q19i63a6xpjp4ymhffxmjd89xm1b8n5v4d8rvr80pq",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/redex-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "redex-pict-lib": {
+    "checksum": "93c33ca1c2ccdbdf98151838f8737c615d05a752",
+    "dependencies": [
+      "scheme-lib",
+      "draw-lib",
+      "data-lib",
+      "profile-lib",
+      "redex-lib",
+      "pict-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"redex\" using picts",
+    "name": "redex-pict-lib",
+    "source": {
+      "args": {
+        "sha256": "0wymw94vfy9s3snzc8s6f64bn1zjl7cyf9c4csmcg11k2f9kg9s1",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/redex-pict-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "sandbox-lib": {
+    "checksum": "88ac2b11f596376084471838652b1efa3aafb15b",
+    "dependencies": [
+      "scheme-lib",
+      "errortrace-lib"
+    ],
+    "description": "Library for sandboxing Racket programs",
+    "name": "sandbox-lib",
+    "source": {
+      "args": {
+        "sha256": "08if6f7rh886iqjzdz69bhk9i5k2dgbjzynmd0kmi2ffh9h1y0fl",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/sandbox-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "sasl": {
+    "checksum": "f7c7c517bdc66d6d8c9de058a381980ded650306",
+    "dependencies": [
+      "sasl-lib",
+      "sasl-doc"
+    ],
+    "description": "SASL authentication client support",
+    "name": "sasl",
+    "source": {
+      "args": {
+        "sha256": "0xr9zn2ck2w9hlw0mx7wwdl4y4k7icza0j59acqbjb8drxby2cl5",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/sasl.zip"
+      },
+      "method": "url"
+    }
+  },
+  "sasl-doc": {
+    "checksum": "0f8c1be1dff21db35d204d71ba02a71f087f9226",
+    "dependencies": [
+      "scribble-lib",
+      "sasl-lib",
+      "racket-doc"
+    ],
+    "description": "SASL authentication client support",
+    "name": "sasl-doc",
+    "source": {
+      "args": {
+        "sha256": "1zcfmq0wfw138rax81a1vv8f9nnrwvly7kfbsil12kwcfays68i7",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/sasl-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "sasl-lib": {
+    "checksum": "abffdd71324d1bc449fc0e2d824b469f6867b49e",
+    "description": "SASL authentication client support",
+    "name": "sasl-lib",
+    "source": {
+      "args": {
+        "sha256": "1aj91akyzs4cm58vgpk8pw3zkaxzgzqx6g54p4yyr5lz9w43jrb2",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/sasl-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "scheme-doc": {
+    "checksum": "735b60870190a1d3d9c2161c1d00ce7ddad60cb0",
+    "dependencies": [
+      "scheme-lib",
+      "net-lib",
+      "sandbox-lib",
+      "scribble-lib",
+      "racket-index",
+      "racket-doc",
+      "gui-lib",
+      "gui-doc",
+      "compatibility-doc"
+    ],
+    "description": "Documentation for `scheme` languages and libraries",
+    "name": "scheme-doc",
+    "source": {
+      "args": {
+        "sha256": "0ymhmhzqmln2bjhq2xhv4mvzky9v687lvrcw1vms1p791gjvxmrv",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/scheme-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "scheme-lib": {
+    "checksum": "00a0a121183dcc2cca13c59c4d54802dc25900f2",
+    "description": "Legacy (Scheme) libraries",
+    "name": "scheme-lib",
+    "source": {
+      "args": {
+        "sha256": "0jjwrr6a28klr52xdcp6149la9gbg0x7g19gq0lni0207v7dskh3",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/scheme-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "schemeunit": {
+    "checksum": "e1c14b2545948763df1f13eafa4b1fe0725c67bc",
+    "dependencies": [
+      "rackunit-lib",
+      "rackunit-gui"
+    ],
+    "description": "Legacy SchemeUnit testing framework",
+    "name": "schemeunit",
+    "source": {
+      "args": {
+        "sha256": "0ynfkbdj86rc7gibc4d7nlrznrsg2lzsdgh9vjflscaldfz7j793",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/schemeunit.zip"
+      },
+      "method": "url"
+    }
+  },
+  "scribble": {
+    "checksum": "252d3c9149642d2c8125bdfe502d05bc27a40ce6",
+    "dependencies": [
+      "scribble-lib",
+      "scribble-doc"
+    ],
+    "description": "Racket documentatation and typesetting tool",
+    "name": "scribble",
+    "source": {
+      "args": {
+        "sha256": "0kllvkn0nx8x8a3vyl61rsdrb94hvwyanc0ng1vnb978j9djq35f",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/scribble.zip"
+      },
+      "method": "url"
+    }
+  },
+  "scribble-doc": {
+    "checksum": "dc5f37b65c19420bc53999b25cb2e5b99f74158c",
+    "dependencies": [
+      "racket-index",
+      "net-doc",
+      "scheme-lib",
+      "draw-doc",
+      "at-exp-lib",
+      "compatibility-lib",
+      "draw-lib",
+      "pict-lib",
+      "pict-doc",
+      "sandbox-lib",
+      "scribble-lib",
+      "scribble-text-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"scribble\"",
+    "name": "scribble-doc",
+    "source": {
+      "args": {
+        "sha256": "0gy2y6qb93fiq06px5fvhc2w4wsyh8mmwwqalk2aq1amv8dhb3r8",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/scribble-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "scribble-html-lib": {
+    "checksum": "56387b2af9b3636d37398dfd3d242b1abbb4c009",
+    "dependencies": [
+      "scheme-lib",
+      "at-exp-lib",
+      "scribble-text-lib"
+    ],
+    "description": "Language for HTML with embedded Racket code",
+    "name": "scribble-html-lib",
+    "source": {
+      "args": {
+        "sha256": "1v1hmpgfk9jfj0y465cc4mamgsp9zx75z8rgb6ncp1z124snpzjg",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/scribble-html-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "scribble-lib": {
+    "checksum": "08d6b50a5bdcfcafa3a70896e23d463c20bc5ff9",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib",
+      "scribble-text-lib",
+      "scribble-html-lib",
+      "planet-lib",
+      "net-lib",
+      "at-exp-lib",
+      "draw-lib",
+      "syntax-color-lib",
+      "sandbox-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"scribble\"",
+    "name": "scribble-lib",
+    "source": {
+      "args": {
+        "sha256": "0jvi08bdr85cgad0b9fkb0f8by9rk8dm7yi4qsyw03cc634f9v1l",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/scribble-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "scribble-text-lib": {
+    "checksum": "b44b12e302b5ae028cd6347255e6744a9a6383a0",
+    "dependencies": [
+      "at-exp-lib"
+    ],
+    "description": "Language for text with embedded Racket code",
+    "name": "scribble-text-lib",
+    "source": {
+      "args": {
+        "sha256": "0wjjn90gfdgcxa7m4szcv8pk2zrzkndb5rxf6ryg5n79zklc6r30",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/scribble-text-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "sequence-tools-lib": {
+    "checksum": "2fd5bb286dd618bd7e27c6f99067a5eccf8fab71",
+    "dependencies": [
+      "rackunit-lib"
+    ],
+    "description": "Extends the standard racket sequence libraries (list, stream, etc) to include more algorithms",
+    "name": "sequence-tools-lib",
+    "source": {
+      "args": {
+        "sha256": "1m6hay94rxnjl5v9227s26kdi4nzvv70l6xksxl61b3z1i2mfy98",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/sequence-tools-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "serialize-cstruct-lib": {
+    "checksum": "1e9990196a7b93a77dfebf1e294bcc8715057608",
+    "description": "serialization support for C structs",
+    "name": "serialize-cstruct-lib",
+    "source": {
+      "args": {
+        "sha256": "18b8ngxxfnw7l4y9rfzqm01lbf9xjkiymb6q0n9dd2ll38hqgbib",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/serialize-cstruct-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "sgl": {
+    "checksum": "bd4856e79142136f26213e323a19f105644032d9",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib",
+      "gui-lib",
+      "draw-doc",
+      "gui-doc",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "Legacy OpenGL library",
+    "name": "sgl",
+    "source": {
+      "args": {
+        "sha256": "10iyxva4mfn4p0vslx1makjhh46qzk01hlp5j9ii4fnl6h038x3m",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/sgl.zip"
+      },
+      "method": "url"
+    }
+  },
+  "shell-completion": {
+    "checksum": "1ff73a63c2cbeae89187cd4ba1d8a849d3232740",
+    "description": "Completion scribpts for bash and zsh",
+    "name": "shell-completion",
+    "source": {
+      "args": {
+        "sha256": "1bmgzwxjslsvfb1av5ix7npjm255jgzhw4n2gmz1crjqni8dxnf4",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/shell-completion.zip"
+      },
+      "method": "url"
+    }
+  },
+  "simple-tree-text-markup": {
+    "checksum": "c93605691634e57ae7f5cf6513e9fcea20e464e2",
+    "dependencies": [
+      "simple-tree-text-markup-lib",
+      "simple-tree-text-markup-doc"
+    ],
+    "description": "This is a tree-based combinator library for simple markup, mainly for\r\ndisplaying messages in a REPL.\r\n\r\nThis is a meta-package, containing simple-tree-text-markup-lib and simple-tree-text-markup-doc.",
+    "name": "simple-tree-text-markup",
+    "source": {
+      "args": {
+        "sha256": "05n4z47kw6bggdigi6np2l209xspw2250m777nsndwpr4m48c8pf",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/simple-tree-text-markup.zip"
+      },
+      "method": "url"
+    }
+  },
+  "simple-tree-text-markup-doc": {
+    "checksum": "8ef89e91df09ed1637f7d417f368605ba77ee7ea",
+    "dependencies": [
+      "scheme-lib",
+      "at-exp-lib",
+      "scribble-lib",
+      "racket-doc",
+      "simple-tree-text-markup-lib",
+      "draw-doc",
+      "draw-lib",
+      "gui-doc",
+      "snip-lib"
+    ],
+    "description": "This is a tree-based combinator library for simple markup, mainly for\r\ndisplaying messages in a REPL.\r\n\r\nThis package contains the documentation.",
+    "name": "simple-tree-text-markup-doc",
+    "source": {
+      "args": {
+        "sha256": "1d1blv6s1vnixkii057wp4jnbprlx9b917qbidpd05cx6l38f82y",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/simple-tree-text-markup-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "simple-tree-text-markup-lib": {
+    "checksum": "ecab10f1b5d56f23f94dcaf40c84eeec46d24421",
+    "description": "This is a tree-based combinator library for simple markup, mainly for\r\ndisplaying messages in a REPL.\r\n\r\nThis package contains the actual implementation.",
+    "name": "simple-tree-text-markup-lib",
+    "source": {
+      "args": {
+        "sha256": "0wvvrmyk1fvjxd9kipmrryxg4cv7z9dy252pj8rmn7qir59g2ngj",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/simple-tree-text-markup-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "slatex": {
+    "checksum": "f9b5cca72a12099a9378ce983fa5503c770cf25e",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib",
+      "racket-index",
+      "eli-tester",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "SLaTeX (Scheme in LaTeX)",
+    "name": "slatex",
+    "source": {
+      "args": {
+        "sha256": "03fmjdsmbw36sshl71jg8pgcwza08ys4wj362cjbdw56v5vb724b",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/slatex.zip"
+      },
+      "method": "url"
+    }
+  },
+  "slideshow": {
+    "checksum": "edbe5895c56802e04c595727e735b71f0e354320",
+    "dependencies": [
+      "slideshow-lib",
+      "slideshow-exe",
+      "slideshow-plugin",
+      "slideshow-doc"
+    ],
+    "description": "Slide-presentation tool",
+    "name": "slideshow",
+    "source": {
+      "args": {
+        "sha256": "1gn3pcp55mr72z6cpcxd3m7pvd9qgaqf57qywl4p21bxgdjvpw0f",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/slideshow.zip"
+      },
+      "method": "url"
+    }
+  },
+  "slideshow-doc": {
+    "checksum": "c906932ea6d907f00bf53b7d1aa026e427037251",
+    "dependencies": [
+      "scheme-lib",
+      "draw-doc",
+      "gui-doc",
+      "pict-doc",
+      "scribble-doc",
+      "gui-lib",
+      "pict-lib",
+      "scribble-lib",
+      "slideshow-lib",
+      "racket-doc",
+      "at-exp-lib"
+    ],
+    "description": "documentation part of \"slideshow\"",
+    "name": "slideshow-doc",
+    "source": {
+      "args": {
+        "sha256": "1lg4nnzq6p9jiwi9dx1cy3yv34zqd7fqv6kcglkpa4v62sdywqil",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/slideshow-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "slideshow-exe": {
+    "checksum": "209d8bde6387844585c4c2e1591db1b891ca5a63",
+    "dependencies": [
+      "compatibility-lib",
+      "gui-lib",
+      "pict-lib",
+      "slideshow-lib"
+    ],
+    "description": "executables for \"slideshow\"",
+    "name": "slideshow-exe",
+    "source": {
+      "args": {
+        "sha256": "0khq72p0k3i4glbz33k7xckgbi3rvayyp028hhs3f863w0m1cr9l",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/slideshow-exe.zip"
+      },
+      "method": "url"
+    }
+  },
+  "slideshow-lib": {
+    "checksum": "2a694341cd79a84db1afc32f4265a5896c356294",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib",
+      "draw-lib",
+      "pict-lib",
+      "gui-lib"
+    ],
+    "description": "implementation (no documentation) part of \"slideshow\"",
+    "name": "slideshow-lib",
+    "source": {
+      "args": {
+        "sha256": "0sz9svxdkxqdqgwxhg4skhnn1nin8n079g7kjj3lqw2nb442c5wl",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/slideshow-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "slideshow-plugin": {
+    "checksum": "e0f97874356280627ce4129d3269777783bb1f5f",
+    "dependencies": [
+      "slideshow-lib",
+      "pict-lib",
+      "string-constants-lib",
+      "compatibility-lib",
+      "drracket-plugin-lib",
+      "gui-lib"
+    ],
+    "description": "Slideshow's DrRacket plugin",
+    "name": "slideshow-plugin",
+    "source": {
+      "args": {
+        "sha256": "08r8hadsrldsr6qf51dl5zj9r2yl2dg91w6f2h57gc3fzvm9sy1p",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/slideshow-plugin.zip"
+      },
+      "method": "url"
+    }
+  },
+  "snip": {
+    "checksum": "dacd9c572ef99894d7391310666b8c2d5ff8dba4",
+    "dependencies": [
+      "snip-lib",
+      "gui-doc"
+    ],
+    "description": "Text and graphics editor extension protocol",
+    "name": "snip",
+    "source": {
+      "args": {
+        "sha256": "0i88jn447x6dcxjyap9nhcm4hwfwmx6amjwnfa9rksdw2fbb09bv",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/snip.zip"
+      },
+      "method": "url"
+    }
+  },
+  "snip-lib": {
+    "checksum": "e7b0373797eacd483127144e5b2b9bd170338f1d",
+    "dependencies": [
+      "draw-lib"
+    ],
+    "description": "implementation (no documentation) part of \"snip\"",
+    "name": "snip-lib",
+    "source": {
+      "args": {
+        "sha256": "0rv3gn9mnl0xln46brwn9ff1a2993dcqmxrf7fq6mfmys01q6gqj",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/snip-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "source-syntax": {
+    "checksum": "60b543a5953ed48b6071d595d34177fc87aeb2d9",
+    "description": "find mappings from expanded to source syntax",
+    "name": "source-syntax",
+    "source": {
+      "args": {
+        "sha256": "0lm3734fr1hwkk50qqa23rgkkjm6yrb9ly4p3h9fzjxa074hrnmf",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/source-syntax.zip"
+      },
+      "method": "url"
+    }
+  },
+  "srfi": {
+    "checksum": "879495e2d25d051518f72740538f67a2fe47540b",
+    "dependencies": [
+      "srfi-lib",
+      "srfi-doc"
+    ],
+    "description": "Legacy SRFI (Scheme) libraries",
+    "name": "srfi",
+    "source": {
+      "args": {
+        "sha256": "0mwapzl92aimb75akl391mgxr386j4h1fayxpyh85ddsd3bvzy4x",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/srfi.zip"
+      },
+      "method": "url"
+    }
+  },
+  "srfi-doc": {
+    "checksum": "3b837d889c6da421a7b7dd6ff0559c07d7c3282f",
+    "dependencies": [
+      "mzscheme-doc",
+      "scheme-doc",
+      "scheme-lib",
+      "scribble-lib",
+      "srfi-lib",
+      "racket-doc",
+      "racket-index",
+      "compatibility-lib"
+    ],
+    "description": "documentation part of \"srfi\"",
+    "name": "srfi-doc",
+    "source": {
+      "args": {
+        "sha256": "0jd33ylh2a7lbyn7a64frs548znr1sz09kk5g38cqqbqhsm6h9pg",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/srfi-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "srfi-lib": {
+    "checksum": "e9467838a0c6bcb5294a059bc0382eb5e3bc7efd",
+    "dependencies": [
+      "scheme-lib",
+      "srfi-lite-lib",
+      "r6rs-lib",
+      "compatibility-lib"
+    ],
+    "description": "implementation (no documentation) part of \"srfi\"",
+    "name": "srfi-lib",
+    "source": {
+      "args": {
+        "sha256": "1qgzp5i3c3fr05jnnf60rp0sqfhs1n3v6f767j2w4zapq6dkcz7h",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/srfi-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "srfi-lite-lib": {
+    "checksum": "435fad035e04a5a4ced9ae7a2f567ce47c4ebcad",
+    "description": "implementation of the most widely used \"srfi\" libraries",
+    "name": "srfi-lite-lib",
+    "source": {
+      "args": {
+        "sha256": "0cbg2ff1bdms2mhdwxfv1zqvf8l4sbcc79rbby4f87xv0h3szb2r",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/srfi-lite-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "string-constants": {
+    "checksum": "c94049935fd408781c7eca0a5d60716ee1de63d9",
+    "dependencies": [
+      "string-constants-lib",
+      "string-constants-doc"
+    ],
+    "description": "String constants to support internationalization, especially in DrRacket",
+    "name": "string-constants",
+    "source": {
+      "args": {
+        "sha256": "18n1y2kgw2z5rwd3zva9kg35c9fhw9hd65jwk439r3mkwp7rcr5x",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/string-constants.zip"
+      },
+      "method": "url"
+    }
+  },
+  "string-constants-doc": {
+    "checksum": "6faa589bb9c04caba96113372e5ae0cdc61879f9",
+    "dependencies": [
+      "string-constants-lib",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "String constants documentation",
+    "name": "string-constants-doc",
+    "source": {
+      "args": {
+        "sha256": "16vn804avviyvxn99j6xd6326ylb4b5qdqcdv9fbnnjjyw6p1xlw",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/string-constants-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "string-constants-lib": {
+    "checksum": "1b36727544431b598a61e699697ad1bfbd97b4a6",
+    "description": "String constants to support internationalization, especially in DrRacket",
+    "name": "string-constants-lib",
+    "source": {
+      "args": {
+        "sha256": "08vhkwxg2r0r2z45l5djpndg4lsvvzb8bl15qni9f8ybkjj1v733",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/string-constants-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "swindle": {
+    "checksum": "53c9e40d420547b1fc89bd5e50e18b243a4f4228",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib",
+      "drracket-plugin-lib",
+      "gui-lib",
+      "net-lib",
+      "string-constants-lib",
+      "compatibility-doc",
+      "racket-doc",
+      "scribble-lib"
+    ],
+    "description": "The implementation of the Swindle language",
+    "name": "swindle",
+    "source": {
+      "args": {
+        "sha256": "0jqs86zrqzydyr31qlwpn8swzrx93rr4yxi0amid3d0pzbrqxcqj",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/swindle.zip"
+      },
+      "method": "url"
+    }
+  },
+  "syntax-color": {
+    "checksum": "676b2492292d2df4de385ba07da3024d300c284a",
+    "dependencies": [
+      "syntax-color-lib",
+      "syntax-color-doc"
+    ],
+    "description": "Program syntax coloring for editors and typesetting",
+    "name": "syntax-color",
+    "source": {
+      "args": {
+        "sha256": "16m6z0ld1a3wd5vlp6bzww3dx4ynr5ld4dfgy9ad3kz9p6v1yq0l",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/syntax-color.zip"
+      },
+      "method": "url"
+    }
+  },
+  "syntax-color-doc": {
+    "checksum": "d05d16a5b62d6c2529f40d477c8f1848686a2c0a",
+    "dependencies": [
+      "gui-doc",
+      "scribble-doc",
+      "gui-lib",
+      "scribble-lib",
+      "racket-doc",
+      "syntax-color-lib"
+    ],
+    "description": "documentation part of \"syntax-color\"",
+    "name": "syntax-color-doc",
+    "source": {
+      "args": {
+        "sha256": "1vb51lfy5abs4ffk5z75ljqwi9k1y3alzif842dcwisfc5pi9bfa",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/syntax-color-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "syntax-color-lib": {
+    "checksum": "0b85cee35f6730a5689cbf551014c81bf793e279",
+    "dependencies": [
+      "parser-tools-lib",
+      "option-contract-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"syntax-color\"",
+    "name": "syntax-color-lib",
+    "source": {
+      "args": {
+        "sha256": "1vllswc4gs2qlwm7k0gwmbz83pjxahym8jj48r3q4z4cx1zv4w1l",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/syntax-color-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "testing-util-lib": {
+    "checksum": "fa6170c9f964115f5c4f65da87694f1f971bd1aa",
+    "dependencies": [
+      "compiler-lib"
+    ],
+    "description": "For tracking test results and displaying a summary message (used by RackUnit)",
+    "name": "testing-util-lib",
+    "source": {
+      "args": {
+        "sha256": "12sv5wyh751h0hdd1jkw3jagrhacxb5bc1jnz72sfq2md0hqcsql",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/testing-util-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "tex-table": {
+    "checksum": "4ab497e223e3153718d2f8f59e68ff92548851f3",
+    "description": "Table of TeX-style abbreviations",
+    "name": "tex-table",
+    "source": {
+      "args": {
+        "sha256": "051jw43m2vmj006swqair6ywbdhbrx883jab0xj2xyljk74hpjvc",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/tex-table.zip"
+      },
+      "method": "url"
+    }
+  },
+  "trace": {
+    "checksum": "9d454bd7176577b72a939fbe5b78c137792b918a",
+    "dependencies": [
+      "trace-lib",
+      "scribble-lib",
+      "racket-doc",
+      "scheme-lib"
+    ],
+    "description": "Instrumentation to show function calls",
+    "name": "trace",
+    "source": {
+      "args": {
+        "sha256": "08xamvjbznhqc62vmr1ys6insxh4r1gi6gkagavvbf9b1z086ipi",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/trace.zip"
+      },
+      "method": "url"
+    }
+  },
+  "trace-lib": {
+    "checksum": "b70efca007b883c9fb9729c9cc7a94de3c232a25",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib"
+    ],
+    "description": "implementation (no documentation) part of \"trace\"",
+    "name": "trace-lib",
+    "source": {
+      "args": {
+        "sha256": "0q6diy351h6x1mg7q5g6ab2ln63lq1qj9k5lj9any1gwl5vf01xc",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/trace-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "typed-racket": {
+    "checksum": "a2dd59cf2146fef3aff4f411535a7b5c783465cc",
+    "dependencies": [
+      "typed-racket-lib",
+      "typed-racket-doc"
+    ],
+    "description": "The implementation of the Typed Racket language",
+    "name": "typed-racket",
+    "source": {
+      "args": {
+        "sha256": "1bp5g1kjh3amngz0v51iisbly55kipbiv6jc906sh70zhlzv4i53",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/typed-racket.zip"
+      },
+      "method": "url"
+    }
+  },
+  "typed-racket-compatibility": {
+    "checksum": "de9dde7a4bb8eb539510abc2c5ca71d0033a89fc",
+    "dependencies": [
+      "scheme-lib",
+      "typed-racket-lib"
+    ],
+    "description": "compatibility library for older Typed Racket-based languages",
+    "name": "typed-racket-compatibility",
+    "source": {
+      "args": {
+        "sha256": "13avnvfqya3iki6miaz31jb8y293x7cn41q8id1m3bxdmvzj0zb5",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/typed-racket-compatibility.zip"
+      },
+      "method": "url"
+    }
+  },
+  "typed-racket-doc": {
+    "checksum": "530d0cb5c1e1eeda902b65422204308a076c9b5a",
+    "dependencies": [
+      "net-doc",
+      "net-cookies-doc",
+      "scheme-lib",
+      "srfi-lite-lib",
+      "r6rs-doc",
+      "srfi-doc",
+      "r6rs-lib",
+      "sandbox-lib",
+      "at-exp-lib",
+      "scribble-lib",
+      "pict-lib",
+      "typed-racket-lib",
+      "typed-racket-compatibility",
+      "typed-racket-more",
+      "racket-doc",
+      "draw-lib",
+      "web-server-doc",
+      "scheme-doc"
+    ],
+    "description": "documentation part of \"typed-racket\"",
+    "name": "typed-racket-doc",
+    "source": {
+      "args": {
+        "sha256": "1l56gfbnp40vfxcpgwkhpvs0wv70jyi6pv8ikc1y6d3pg69hp6mn",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/typed-racket-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "typed-racket-lib": {
+    "checksum": "ca63badbe7f484e4b68771913528228a1b8fb0fd",
+    "dependencies": [
+      "source-syntax",
+      "pconvert-lib",
+      "compatibility-lib",
+      "string-constants-lib"
+    ],
+    "description": "implementation (no documentation) part of \"typed-racket\"",
+    "name": "typed-racket-lib",
+    "source": {
+      "args": {
+        "sha256": "1q4591nczzyymfsw6xqfdf58flwrdnrhssipdxbvvbfr9d5f26nq",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/typed-racket-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "typed-racket-more": {
+    "checksum": "3b9c60b10d914c88efd358e149afe305eed1aca9",
+    "dependencies": [
+      "srfi-lite-lib",
+      "net-lib",
+      "net-cookies-lib",
+      "web-server-lib",
+      "db-lib",
+      "draw-lib",
+      "rackunit-lib",
+      "rackunit-gui",
+      "rackunit-typed",
+      "snip-lib",
+      "typed-racket-lib",
+      "gui-lib",
+      "pict-lib",
+      "images-lib",
+      "racket-index",
+      "sandbox-lib",
+      "pconvert-lib"
+    ],
+    "description": "Types for various libraries",
+    "name": "typed-racket-more",
+    "source": {
+      "args": {
+        "sha256": "1x95rwykj345jvjmi8i953a0b6ya8jxwm72rb966mg209yxmvyxr",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/typed-racket-more.zip"
+      },
+      "method": "url"
+    }
+  },
+  "unix-socket": {
+    "checksum": "d46229af0d5013057c7f0bfcff056b57998572d2",
+    "dependencies": [
+      "unix-socket-lib",
+      "unix-socket-doc"
+    ],
+    "description": "Unix Domain Sockets",
+    "name": "unix-socket",
+    "source": {
+      "args": {
+        "sha256": "1bw1ggjx4pnbwdf5i2rk7nkrn8nxpdmn5h504ijsx1i977n8308p",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/unix-socket.zip"
+      },
+      "method": "url"
+    }
+  },
+  "unix-socket-doc": {
+    "checksum": "5980d1ec13f431e7de7803cc1be6b12ca9fec348",
+    "dependencies": [
+      "net-lib",
+      "unix-socket-lib",
+      "web-server-lib",
+      "scribble-lib",
+      "net-doc",
+      "racket-doc",
+      "web-server-doc"
+    ],
+    "description": "Documentation for \"unix-socket\"",
+    "name": "unix-socket-doc",
+    "source": {
+      "args": {
+        "sha256": "079zxxlq885xik8d5r21l61q40v7dvf9q5gff4xkv6qn2iinvxsi",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/unix-socket-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "unix-socket-lib": {
+    "checksum": "8f5c0c88d75b9505d683daedee2b09982a83a49a",
+    "dependencies": [
+      "net-lib"
+    ],
+    "description": "Implementation (no documentation) for \"unix-socket\"",
+    "name": "unix-socket-lib",
+    "source": {
+      "args": {
+        "sha256": "0ydcl2v5sqgslv3zx3w6s0saki4d30xf2z35wcvlar2caq1xgjd2",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/unix-socket-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "web-server": {
+    "checksum": "7e99f969a8be1c649ee305f0c3bd7150e50c1280",
+    "dependencies": [
+      "web-server-lib",
+      "web-server-doc"
+    ],
+    "description": "An HTTP server",
+    "name": "web-server",
+    "source": {
+      "args": {
+        "sha256": "01imcb86gi00pqcydahxp1dbwb7aq70y0mm35ibiplkw5332g0rk",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/web-server.zip"
+      },
+      "method": "url"
+    }
+  },
+  "web-server-doc": {
+    "checksum": "96448e42da2dfd5fe27407f2cae3acf1e63fe9fd",
+    "dependencies": [
+      "net-doc",
+      "net-cookies-doc",
+      "rackunit-doc",
+      "db-doc",
+      "scribble-doc",
+      "db-lib",
+      "net-lib",
+      "net-cookies-lib",
+      "rackunit-lib",
+      "sandbox-lib",
+      "scribble-lib",
+      "web-server-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"web-server\"",
+    "name": "web-server-doc",
+    "source": {
+      "args": {
+        "sha256": "1vhl62wc6s6n3d2s2lgj389cwc20bipsh4k9xd9gwn34rglw1k21",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/web-server-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "web-server-lib": {
+    "checksum": "b682b8c07cb473b99cd8ce684f97b27e6825d32c",
+    "dependencies": [
+      "srfi-lite-lib",
+      "net-lib",
+      "net-cookies-lib",
+      "scribble-text-lib",
+      "parser-tools-lib",
+      "rackunit-lib"
+    ],
+    "description": "implementation (no documentation) part of \"web-server\"",
+    "name": "web-server-lib",
+    "source": {
+      "args": {
+        "sha256": "1bhaap7fzkldcxmk06s9fs0wjmzkd3vrzmb00i00ngfwmdwxw2mv",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/web-server-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "wxme": {
+    "checksum": "ce28ec940c81a05c48a6fccf65ab025b3ba275c0",
+    "dependencies": [
+      "wxme-lib",
+      "gui-doc"
+    ],
+    "description": "Decoding the WXME graphical file format in a text-only environment",
+    "name": "wxme",
+    "source": {
+      "args": {
+        "sha256": "190ypxmvbc6sx57li0h8aamh0b8qdw6h5b59byfd0d8wq617pabn",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/wxme.zip"
+      },
+      "method": "url"
+    }
+  },
+  "wxme-lib": {
+    "checksum": "332be4bff6101b57662fb421d827a2cd91f13535",
+    "dependencies": [
+      "scheme-lib",
+      "compatibility-lib",
+      "snip-lib"
+    ],
+    "description": "implementation (no documentation) part of \"wxme\"",
+    "name": "wxme-lib",
+    "source": {
+      "args": {
+        "sha256": "0v2gfsgdy358bvsyv518ygy4iq1jdcjnjd4winywy4g53xmn65j2",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/wxme-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "xrepl": {
+    "checksum": "37f9618d35665e319b271b1c3464082b0ebea366",
+    "dependencies": [
+      "xrepl-lib",
+      "xrepl-doc"
+    ],
+    "description": "Console-oriented extended REPL for Racket",
+    "name": "xrepl",
+    "source": {
+      "args": {
+        "sha256": "0h0bw48r440rvj1pk5wradcif0sva65lmx0kqm9cs8a45r9pgkvi",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/xrepl.zip"
+      },
+      "method": "url"
+    }
+  },
+  "xrepl-doc": {
+    "checksum": "a8faa6f89ba3d66a126f76ac3d11e156bd7434c4",
+    "dependencies": [
+      "sandbox-lib",
+      "scribble-lib",
+      "errortrace-doc",
+      "profile-doc",
+      "readline-doc",
+      "profile-lib",
+      "readline-lib",
+      "xrepl-lib",
+      "racket-doc"
+    ],
+    "description": "documentation part of \"xrepl\"",
+    "name": "xrepl-doc",
+    "source": {
+      "args": {
+        "sha256": "1cm4k0g17mxqa054ymvjgz9xabpxnyfn1p7gcyvwjizp7rgahwr2",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/xrepl-doc.zip"
+      },
+      "method": "url"
+    }
+  },
+  "xrepl-lib": {
+    "checksum": "82f2ae296e4cc437ed23e94fa60b59d3a48be044",
+    "dependencies": [
+      "readline-lib",
+      "scribble-text-lib"
+    ],
+    "description": "implementation (no documentation) part of \"xrepl\"",
+    "name": "xrepl-lib",
+    "source": {
+      "args": {
+        "sha256": "1cpj78pzs59a267jbfkgral3hq921dcbn39m7lg4nmxk0y1vqlxa",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/xrepl-lib.zip"
+      },
+      "method": "url"
+    }
+  },
+  "zo-lib": {
+    "checksum": "55d344f254a76f25ba54ce880da2f7836394558a",
+    "description": "Libraries for handling zo files",
+    "name": "zo-lib",
+    "source": {
+      "args": {
+        "sha256": "0cbw6nplasca4clramq8hsf0h8f4wwj464qmybrligwac42vzhyj",
+        "url": "https://download.racket-lang.org/releases/9.4/pkgs/zo-lib.zip"
+      },
+      "method": "url"
+    }
+  }
+}
