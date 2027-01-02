@@ -9,11 +9,11 @@
 }:
 let
   pname = "lycheeslicer";
-  version = "7.6.6";
+  version = "8.0.8";
 
   src = fetchurl {
-    url = "https://mango-lychee.nyc3.cdn.digitaloceanspaces.com/LycheeSlicer-${version}.AppImage";
-    hash = "sha256-eDMhA8fCD++BYK58t4/2XUlzrhcwtbAuOzRsThQAiVs=";
+    url = "https://mango-lychee.nyc3.cdn.digitaloceanspaces.com/LycheeSlicer-${version}-linux-x86_64.AppImage";
+    hash = "sha256-TkKWMQ6OMfdjTHOXEohitqMun3jAo9pYHVpzyPhSV6k=";
   };
 
   desktopItem = makeDesktopItem {
@@ -21,6 +21,7 @@ let
     genericName = "Resin Slicer";
     comment = "All-in-one 3D slicer for Resin and Filament";
     desktopName = "LycheeSlicer";
+    icon = "LycheeSlicer";
     noDisplay = false;
     exec = "lycheeslicer %U";
     terminal = false;
@@ -35,14 +36,20 @@ let
       "Printing"
     ];
   };
-
 in
-appimageTools.wrapType2 {
+appimageTools.wrapType2 (finalAttrs: {
   inherit pname version src;
 
   extraInstallCommands = ''
     install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
+    install -Dm444 ${finalAttrs.contents}/usr/share/icons/hicolor/scalable/apps/LycheeSlicer.svg \
+      $out/share/icons/hicolor/scalable/apps/LycheeSlicer.svg
   '';
+
+  extraBwrapArgs = [
+    "--tmpfs /var/lib"
+    "--ro-bind /etc/machine-id /var/lib/dbus/machine-id"
+  ];
 
   extraPkgs = _: [
     libxshmfence
@@ -57,8 +64,9 @@ appimageTools.wrapType2 {
     maintainers = with lib.maintainers; [
       tarinaky
       ZachDavies
+      racci
     ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "lycheeslicer";
   };
-}
+})
