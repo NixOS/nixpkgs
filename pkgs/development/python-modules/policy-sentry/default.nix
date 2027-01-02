@@ -5,7 +5,7 @@
   click,
   fetchFromGitHub,
   hatchling,
-  orjson,
+  meteorjson,
   pyprojectVersionPatchHook,
   pytestCheckHook,
   pyyaml,
@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "policy-sentry";
-  version = "0.16.0";
+  version = "0.17.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "salesforce";
     repo = "policy_sentry";
     tag = finalAttrs.version;
-    hash = "sha256-oR8/hrntE4XzZHdbde+NoKWdsLs9jJ3RLIv8YsoDFt4=";
+    hash = "sha256-Jr5kTePbXFYMWswiOjHIwDzh6KExAXnIJZHTm6AsuHE=";
   };
 
   pythonRelaxDeps = [ "beautifulsoup4" ];
@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
   dependencies = [
     beautifulsoup4
     click
-    orjson
+    meteorjson
     pyyaml
     requests
     schema
