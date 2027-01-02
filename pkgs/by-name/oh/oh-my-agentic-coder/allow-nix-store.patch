@@ -1,0 +1,16 @@
+diff --git a/internal/cli/session_reader.go b/internal/cli/session_reader.go
+index 12abdd96..a8253d0f 100644
+--- a/internal/cli/session_reader.go
++++ b/internal/cli/session_reader.go
+@@ -172,9 +172,9 @@ func strictlyInside(root, path string) bool {
+ // libraries from.
+ func readerLibraryPaths() []string {
+ 	if runtime.GOOS == "darwin" {
+-		return []string{"/usr/lib", "/System"}
++		return []string{"/usr/lib", "/System", "/nix/store"}
+ 	}
+-	return []string{"/usr", "/lib", "/lib64"}
++	return []string{"/usr", "/lib", "/lib64", "/nix/store"}
+ }
+ 
+ // runOpenCodeReader is the confined side of readOpenCode: it prints the
