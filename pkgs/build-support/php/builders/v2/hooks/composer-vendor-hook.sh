@@ -108,18 +108,21 @@ composerVendorInstallHook() {
   mkdir -p "$out"
 
   echo -e "\e[32mPreserving Composer vendor directory from '${COMPOSER_VENDOR_DIR}'...\e[0m"
-  cp -ar composer.json "${COMPOSER_VENDOR_DIR}" "$out"/
+  cp -ar composer.json "$out"/
+  mkdir -p "$out/${COMPOSER_VENDOR_DIR}"
+  cp -a "${COMPOSER_VENDOR_DIR}/." "$out/${COMPOSER_VENDOR_DIR}/"
   mapfile -t installer_paths < <(jq -r -c 'try((.extra."installer-paths") | keys[])' composer.json)
 
   for installer_path in "${installer_paths[@]}"; do
-    # Remove everything after {$name} placeholder
-    installer_path="${installer_path/\{\$name\}*/}"
-    out_installer_path="$out/${installer_path/\{\$name\}*/}"
-    # Copy the installer path if it exists
-    if [[ -d "$installer_path" ]]; then
-      mkdir -p "$(dirname "$out_installer_path")"
+    # Remove everything from the first {$...} placeholder onwards
+    installer_path="${installer_path%%\{\$*}"
+    installer_path="${installer_path%/}"
+    # Copy the installer path if it is non-empty and exists
+    if [[ -n "$installer_path" && -d "$installer_path" ]]; then
+      out_installer_path="$out/$installer_path"
+      mkdir -p "$out_installer_path"
       echo -e "\e[32mPreserving custom installer path: $installer_path\e[0m"
-      cp -ar "$installer_path" "$out_installer_path"
+      cp -a "$installer_path/." "$out_installer_path/"
       # Strip out the git repositories
       find "$out_installer_path" -name .git -type d -prune -print -exec rm -rf {} ";"
     fi

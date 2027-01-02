@@ -56,20 +56,22 @@ composerInstallBuildHook() {
   setComposerEnvVariables
 
   echo -e "\e[32mRestoring Composer vendor directory to '${COMPOSER_VENDOR_DIR}'...\e[0m"
-  cp -r "${composerVendor}/${COMPOSER_VENDOR_DIR}" .
+  mkdir -p "${COMPOSER_VENDOR_DIR}"
+  cp -a "${composerVendor}/${COMPOSER_VENDOR_DIR}/." "${COMPOSER_VENDOR_DIR}/"
   chmod -R +w "${COMPOSER_VENDOR_DIR}"
 
   mapfile -t installer_paths < <(jq -r -c 'try((.extra."installer-paths") | keys[])' composer.json)
   for installer_path in "${installer_paths[@]}"; do
-    # Remove everything after {$name} placeholder
-    installer_path="${installer_path/\{\$name\}*/}"
-    if [[ -e "${composerVendor}/${installer_path}" ]]; then
+    # Remove everything from the first {$...} placeholder onwards
+    installer_path="${installer_path%%\{\$*}"
+    installer_path="${installer_path%/}"
+    if [[ -n "${installer_path}" && -d "${composerVendor}/${installer_path}" ]]; then
       echo -e "\e[32mRestoring custom installer path: ${installer_path}\e[0m"
-      mkdir -p "$(dirname "${installer_path}")"
-      cp -ar "${composerVendor}/${installer_path}" "${installer_path}"
+      mkdir -p "${installer_path}"
+      cp -a "${composerVendor}/${installer_path}/." "${installer_path}/"
+      chmod -R +w "${installer_path}"
       # Strip out the git repositories
       find "${installer_path}" -name .git -type d -prune -print -exec rm -rf {} ";" || true
-      chmod -R +w "${installer_path}"
     fi
   done
 
