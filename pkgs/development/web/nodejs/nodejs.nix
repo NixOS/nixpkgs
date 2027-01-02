@@ -234,7 +234,9 @@ let
 
       allSharedLibDeps = sharedLibDeps // lib.optionalAttrs self.doCheck sharedCheckLibDeps;
       pkgConfigSystemLibInputs =
-        finalAttrs.buildInputs ++ lib.optionals self.doCheck finalAttrs.checkInputs;
+        finalAttrs.buildInputs
+        ++ (finalAttrs.propagatedBuildInputs or [ ])
+        ++ lib.optionals self.doCheck finalAttrs.checkInputs;
     in
     {
       inherit pname version;
@@ -302,7 +304,8 @@ let
         "npm"
       ]
       ++ lib.optional bundlesCorepack "corepack"
-      ++ lib.optionals (stdenv.hostPlatform == stdenv.buildPlatform) [ "dev" ];
+      # Keep the inputs propagated by pkgsStatic out of the runtime closure.
+      ++ lib.optional (stdenv.hostPlatform == stdenv.buildPlatform || stdenv.hostPlatform.isStatic) "dev";
       setOutputFlags = false;
       moveToDev = false;
 
@@ -326,6 +329,10 @@ let
         "--emulator=${emulator}"
       ]
       ++ lib.optional useSharedTemporal "--v8-enable-temporal-support"
+      ++ lib.optionals stdenv.hostPlatform.isStatic [
+        "--fully-static"
+        "--shared-brotli-libname=brotlidec,brotlienc,brotlicommon"
+      ]
       ++ lib.optionals (stdenv.hostPlatform.isRiscV64 && lib.versionAtLeast version "26") [
         # V8's Maglev riscv64 backend references an undefined
         # MacroAssembler::FloatMinMaxHelper<double>, breaking mksnapshot linking.
@@ -338,6 +345,8 @@ let
       configurePlatforms = [ ];
 
       dontDisableStatic = true;
+      # GYP treats --disable-shared as a filename.
+      ${if stdenv.hostPlatform.isStatic then "dontAddStaticConfigureFlags" else null} = true;
 
       configureScript = "${python3.pythonOnBuildForHost.interpreter} configure.py";
 
@@ -391,9 +400,12 @@ let
       # test-addons, jstest and others) target are not included in the tarball.
       # Run test targets that do not require network access.
       checkTarget = lib.concatStringsSep " " (
-        [
+        # Native add-ons are shared objects.
+        lib.optionals (!stdenv.hostPlatform.isStatic) [
           "build-js-native-api-tests"
           "build-node-api-tests"
+        ]
+        ++ [
           "tooltest"
           "cctest"
         ]
@@ -456,6 +468,12 @@ let
             ++ lib.optionals stdenv.hostPlatform.isMusl [
               # Doesn't work in sandbox on x86_64.
               "test-dns-set-default-order"
+            ]
+            # Static musl's dlopen error omits the module filename.
+            ++ lib.optionals (stdenv.hostPlatform.isStatic && stdenv.hostPlatform.isMusl) [
+              "test-module-loading-error.js"
+              "test-module-loading.js"
+              "test-process-dlopen-error-message-crash.js"
             ]
             # These network/fetch/inspector tests fail on riscv64
             ++ lib.optionals (majorVersion == "24" && stdenv.hostPlatform.isRiscV64) [
