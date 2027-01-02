@@ -1806,6 +1806,8 @@ with pkgs;
 
   fabric = with python3Packages; toPythonApplication fabric;
 
+  fastapi-vue-setup = with python3Packages; toPythonApplication fastapi-vue-setup;
+
   bsd-fingerd = bsd-finger.override {
     buildProduct = "daemon";
   };
