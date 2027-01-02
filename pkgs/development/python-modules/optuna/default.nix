@@ -3,7 +3,6 @@
   stdenv,
   buildPythonPackage,
   fetchFromGitHub,
-  fetchpatch,
 
   # build-system
   setuptools,
@@ -44,23 +43,15 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "optuna";
-  version = "4.9.0";
+  version = "5.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "optuna";
     repo = "optuna";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-BoRy5LSzMl9w5KS9BW1uHUTcEj1ZyYp4nWykPgq6ckI=";
+    hash = "sha256-8ERLgSj9oQvkW+dRkpmQbh9arBZYyK5zF7Bbv00f8nE=";
   };
-
-  patches = [
-    # Fix test for pytest logger behavior changes
-    (fetchpatch {
-      url = "https://github.com/optuna/optuna/commit/ba57cff4a1990f3943cf250edc32d34e6ddd436d.patch";
-      hash = "sha256-SGsZcl+F62JN7LEAfmyanswl/tUZfZv4doh3lS5JSkQ=";
-    })
-  ];
 
   build-system = [
     setuptools
