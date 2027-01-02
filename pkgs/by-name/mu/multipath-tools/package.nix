@@ -70,6 +70,13 @@ stdenv.mkDerivation (finalAttrs: {
   '';
   checkInputs = [ cmocka ];
 
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+    moduleVersions = {
+      libdmmp = "0.2.0";
+    };
+  };
+
   doInstallCheck = true;
 
   passthru.tests.pkg-config = testers.hasPkgConfigModules {
