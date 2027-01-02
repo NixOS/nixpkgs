@@ -15,14 +15,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "marklas";
-  version = "0.8.6";
+  version = "0.8.7";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "byExist";
     repo = "marklas";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vzjU1a/uWho9SpPO7RC3fgs3iXnh8BD3uCLTnZge2Po=";
+    hash = "sha256-wcN1l4L1vsVCaswKUePYx4P3nG1hgn/C6dy7cLhxNIE=";
   };
 
   postPatch = ''
