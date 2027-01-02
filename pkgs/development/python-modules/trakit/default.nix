@@ -18,14 +18,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "trakit";
-  version = "0.5.0";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ratoaq2";
     repo = "trakit";
     tag = finalAttrs.version;
-    hash = "sha256-SNnsUJdqHy5YiOxzAFEfvGbVAfwGikw3XQT9v/j6uYw=";
+    hash = "sha256-CVFdqsT2cxdTAqEi7hqKwz20FXG1nnWl2o53Ywrkdx0=";
   };
 
   build-system = [ hatchling ];
