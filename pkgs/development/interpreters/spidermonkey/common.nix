@@ -27,6 +27,9 @@
   readline,
   zlib,
   libiconv,
+
+  # tests
+  testers,
 }:
 
 let
@@ -42,7 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   src = fetchurl {
-    url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
+    url = "mirror://mozilla/firefox/releases/${finalAttrs.version}esr/source/firefox-${finalAttrs.version}esr.source.tar.xz";
     inherit hash;
   };
 
@@ -97,6 +100,8 @@ stdenv.mkDerivation (finalAttrs: {
   depsBuildBuild = [
     buildPackages.stdenv.cc
   ];
+
+  strictDeps = true;
 
   setOutputFlags = false; # Configure script only understands --includedir
 
@@ -165,20 +170,29 @@ stdenv.mkDerivation (finalAttrs: {
 
   # Remove unnecessary static lib
   preFixup = ''
-    moveToOutput bin/js${lib.versions.major version}-config "$dev"
+    moveToOutput bin/js${lib.versions.major finalAttrs.version}-config "$dev"
     rm $out/lib/libjs_static.ajs
-    ln -s $out/bin/js${lib.versions.major version} $out/bin/js
+    ln -s $out/bin/js${lib.versions.major finalAttrs.version} $out/bin/js
   '';
 
   passthru = {
-    tests.run = callPackage ./test.nix {
-      spidermonkey = finalAttrs.finalPackage;
+    tests = {
+      run = callPackage ./test.nix {
+        spidermonkey = finalAttrs.finalPackage;
+      };
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
     };
-    updateScript = lib.getExe (callPackage ./update.nix { version = lib.versions.major version; });
+    updateScript = lib.getExe (
+      callPackage ./update.nix { version = lib.versions.major finalAttrs.version; }
+    );
   };
 
+  __structuredAttrs = true;
+
   meta = {
-    changelog = "https://www.firefox.com/en-US/firefox/${version}/releasenotes/";
+    changelog = "https://www.firefox.com/en-US/firefox/${finalAttrs.version}/releasenotes/";
     description = "Mozilla's JavaScript engine written in C/C++";
     homepage = "https://spidermonkey.dev/";
     license = lib.licenses.mpl20;
@@ -186,5 +200,8 @@ stdenv.mkDerivation (finalAttrs: {
       bobby285271
     ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [
+      "mozjs-${lib.versions.major finalAttrs.version}"
+    ];
   };
 })
