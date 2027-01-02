@@ -11,12 +11,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lmdb";
-  version = "2.3.0";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-Jg9ENkDuLaPP0FmoQlhlkxn/OcqRLBa/l0jDJAdrnQk=";
+    hash = "sha256-qEXFliRoOhOZt+eCJJjhE1Ckv2rCjItiezwiJc5vLqI=";
   };
 
   build-system = [ setuptools ];
