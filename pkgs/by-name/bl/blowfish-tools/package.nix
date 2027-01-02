@@ -7,18 +7,18 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "blowfish-tools";
-  version = "3.12.0";
+  version = "3.16.0";
 
   src = fetchFromGitHub {
     owner = "nunocoracao";
     repo = "blowfish-tools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-X5efEDgd1pcsak3WP6ivdE+TbGMsDYLTMUZSJP8kgEQ=";
+    hash = "sha256-q14ADE9iLI4ZjzVrS84o9Jm3odeabLiRnKWzIOAzeFs=";
   };
 
   dontNpmBuild = true;
 
-  npmDepsHash = "sha256-7n5/egOLV5hSNkNjvSnPsENYywXZIzKNSHoCvNevB+k=";
+  npmDepsHash = "sha256-jEke/wcyYkmTdFgjjL92c9NI+nXmRgBsg8hJ6+AILfc=";
 
   postFixup = ''
     wrapProgram $out/bin/blowfish-tools \
