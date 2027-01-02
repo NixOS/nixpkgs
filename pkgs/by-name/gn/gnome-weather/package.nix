@@ -17,7 +17,7 @@
   geoclue2,
   python3,
   gsettings-desktop-schemas,
-  typescript_5,
+  typescript_7,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -29,6 +29,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-V951eGBfkfmrQAVRznc423UFvIj0KjPHDOenAWf9tRM=";
   };
 
+  patches = [
+    (fetchurl {
+      name = "hotfix-typescript6.patch";
+      url = "https://github.com/rxrbln/t2sde/raw/a647cfe05c5affe5067539a50e905b47e886abc9/package/gnome/gnome-weather/hotfix-typescript6.patch";
+      hash = "sha256-WKiSTWpPrgq2HwjODYXVMiZmi/e/wHYdKszH59O6XXs=";
+    })
+  ];
+
   nativeBuildInputs = [
     desktop-file-utils
     pkg-config
@@ -38,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
     python3
     gobject-introspection
     gjs
-    typescript_5
+    typescript_7
   ];
 
   buildInputs = [
