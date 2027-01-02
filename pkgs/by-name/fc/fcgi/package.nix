@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fcgi";
-  version = "2.4.7";
+  version = "2.4.11";
 
   src = fetchFromGitHub {
     owner = "FastCGI-Archives";
     repo = "fcgi2";
     rev = finalAttrs.version;
-    hash = "sha256-uMYuVb68zHJgMUdgM/R9QIRCxrQdtVHWA/9IZOdktGc=";
+    hash = "sha256-aRsLyVOxbFp2LmQ7VyEBbnOaisG4Nob+R9dusOIxv8o=";
   };
 
   nativeBuildInputs = [ autoreconfHook ];
