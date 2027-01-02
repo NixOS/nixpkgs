@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   meson,
   ninja,
   pkg-config,
@@ -34,7 +35,11 @@ stdenv.mkDerivation rec {
     hash = "sha256-tB34dx9g47lqGXOuVm10JcU6gznxjlTjEjAhh4HaL6k=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
+    efl # eldbus-codegen
     gettext
     meson
     ninja
@@ -42,6 +47,7 @@ stdenv.mkDerivation rec {
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of enlightenment_remote
     alsa-lib
     acpid # for systems with ACPI for lid events, AC/Battery plug in/out etc
     bc # for the Everything module calculator mode
@@ -73,7 +79,7 @@ stdenv.mkDerivation rec {
   '';
 
   mesonFlags = [
-    "-D systemdunitdir=lib/systemd/user"
+    "-Dsystemdunitdir=lib/systemd/user"
   ]
   ++ lib.optional waylandSupport "-Dwl=true";
 
