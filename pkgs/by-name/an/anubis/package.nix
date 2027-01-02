@@ -19,26 +19,26 @@
 
 buildGo127Module (finalAttrs: {
   pname = "anubis";
-  version = "1.28.2";
+  version = "1.29.0";
 
   src = fetchFromGitHub {
     owner = "TecharoHQ";
     repo = "anubis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gDbAbOsOPEaMhYFUnMmfKn1ZbiCzVfcUxTJhwd4le6k=";
+    hash = "sha256-3a9KoaYOHsZvj+j5AsHt81g+3oz2UabJnyCzHWdHgNc=";
   };
 
-  vendorHash = "sha256-Jr+VUUU7FF0IksS8xPYzLgpFSj4BW0TVYEFiY5Fr1WI=";
+  vendorHash = "sha256-6zQRU3/xIRVzMGBeisQ035NzVPWQBFK+jW09t6KOfTY=";
 
   npmDeps = fetchNpmDeps {
     name = "anubis-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-3PV9tbqbOJCCOUa5YC74Dv418ViUvigAKPa6NkBhKZc=";
+    hash = "sha256-N0R2wLcAiWKDiShS6yeRG2F/TrgPROnq4CxarwqFDWM=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) pname version src;
-    hash = "sha256-T0lZQyAJLFKrR2kQ2i/WHN15APlEwQ3jBP1w/GUYmuA=";
+    hash = "sha256-UkIOcsGIZgvBc9Idt3C+ysKXNBQztlNo9vEao6EvJGY=";
   };
 
   nativeBuildInputs = [
