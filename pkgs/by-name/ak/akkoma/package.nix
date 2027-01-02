@@ -20,14 +20,14 @@ let
 in
 beamPackages.mixRelease (finalAttrs: {
   pname = "akkoma";
-  version = "3.20.1";
+  version = "3.20.3";
 
   src = fetchFromGitea {
     domain = "akkoma.dev";
     owner = "AkkomaGang";
     repo = "akkoma";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wdmEIhP4CzJQYH4UwUiQTEK4B8gPpkxYNMgCsKRGeZo=";
+    hash = "sha256-KhtmyX1RYUYIZYVuMMTwfjZx+7JneS0xXRmTNZijH+g=";
 
     # upstream repository archive fetching is broken
     forceFetchGit = true;
