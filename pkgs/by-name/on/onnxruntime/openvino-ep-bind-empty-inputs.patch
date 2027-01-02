@@ -1,0 +1,13 @@
+--- a/onnxruntime/core/providers/openvino/ov_interface.h
++++ b/onnxruntime/core/providers/openvino/ov_interface.h
+@@ -123,7 +123,9 @@
+         !cached_binding.tensor_ptr ||
+         cached_binding.tensor_ptr->get_shape() != shape) {
+       cached_binding.tensor_ptr.reset();
+-      auto ov_tensor = std::make_shared<ov::Tensor>(type, shape, const_cast<void*>(ort_ptr));
++      auto ov_tensor = (!ort_ptr && ov::shape_size(shape) == 0)
++                           ? std::make_shared<ov::Tensor>(type, shape)
++                           : std::make_shared<ov::Tensor>(type, shape, const_cast<void*>(ort_ptr));
+       ovInfReq.set_tensor(name, *ov_tensor);
+       cached_binding = {std::move(ov_tensor), ort_ptr};
+     }
