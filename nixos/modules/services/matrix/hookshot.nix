@@ -110,7 +110,7 @@ in
 
       preStart = ''
         if [ ! -f '${cfg.settings.passFile}' ]; then
-          mkdir -p $(dirname '${cfg.settings.passFile}')
+          mkdir -p "$(dirname '${cfg.settings.passFile}')"
           ${pkgs.openssl}/bin/openssl genpkey -out '${cfg.settings.passFile}' -outform PEM -algorithm RSA -pkeyopt rsa_keygen_bits:4096
         fi
       '';
