@@ -33337,6 +33337,11 @@
     github = "yanganto";
     githubId = 10803111;
   };
+  yankedi = {
+    name = "yankedi";
+    github = "yankedi";
+    githubId = 85004029;
+  };
   yanmaani = {
     github = "yanmaani";
     githubId = 68476452;
