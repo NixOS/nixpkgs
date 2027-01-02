@@ -10,11 +10,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libnslog";
-  version = "0.1.3";
+  version = "0.1.4";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/libnslog-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-/JjcqdfvpnCWRwpdlsAjFG4lv97AjA23RmHHtNsEU9A=";
+    hash = "sha256-X48JCRBD2yiOjCyn6joXhTlqY0lwVK/aLqlfRUEOKnw=";
   };
 
   nativeBuildInputs = [
