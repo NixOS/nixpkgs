@@ -18,15 +18,15 @@ let
   ];
 in
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "smoked-salmon";
-  version = "0.23.0";
+  pname = "salmon";
+  version = "0.26.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "smokin-salmon";
     repo = "smoked-salmon";
     tag = finalAttrs.version;
-    hash = "sha256-9kOidZ2Q2ruWlxmzw29FIyo1/cGvUhn+UPvCTVp543Q=";
+    hash = "sha256-gSxPoRHGjqwgJV/LGom4LmnBItla9Jamx5HnYYv5lUE=";
   };
 
   # Upstream tends to use very narrow version constraints
@@ -45,19 +45,19 @@ python3Packages.buildPythonApplication (finalAttrs: {
       aiohttp
       aiohttp-jinja2
       aiohttp-socks
-      aiolimiter
       anyio
       asyncclick
       av
       beautifulsoup4
+      curl-cffi
       deluge-client
       humanfriendly
       jinja2
       msgspec
-      musicbrainzngs
       mutagen
       numpy
       openai
+      packaging
       pillow
       platformdirs
       pycambia
@@ -67,6 +67,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       requests
       send2trash
       tenacity
+      tomlkit
       torf
       tqdm
       transmission-rpc
