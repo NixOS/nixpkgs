@@ -28,15 +28,15 @@ let
 in
 pythonPackages.buildPythonApplication (finalAttrs: {
   pname = "fdroidserver";
-  version = "2.4.5-unstable-2026-06-11";
+  version = "2.4.6-unstable-2026-12-01";
 
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "fdroid";
     repo = "fdroidserver";
-    rev = "00932d0a715b43b3ecf8da44826abf2ba65dd8b4";
-    hash = "sha256-ye+Zv8WreTXS+1dZZ6b56zPiRmcBrM2ea2nFcotrduQ=";
+    rev = "526c674c53f010878d3837adfe515866b475feef";
+    hash = "sha256-7B04VISGd4idXI/7gVLCgzqF3ChaF2SykB4PwgRtvm4=";
   };
 
   pythonRemoveDeps = [
