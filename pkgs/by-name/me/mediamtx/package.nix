@@ -17,16 +17,16 @@ in
 buildGoModule (finalAttrs: {
   pname = "mediamtx";
   # check for hls.js version updates in internal/servers/hls/hlsjsdownloader/VERSION
-  version = "1.21.1";
+  version = "1.22.1";
 
   src = fetchFromGitHub {
     owner = "bluenviron";
     repo = "mediamtx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uunpfHEiBpcmzxAeV4GZnIy5sz06dye8glH8DK8DCic=";
+    hash = "sha256-0icmMg6DZWuSYh5ABRs4es+wvLfb05xi9UzKg8czbMI=";
   };
 
-  vendorHash = "sha256-Y07FF3VLPTn1ORI/9XTsm5nVVzRea6L6gjaHUP6GvFI=";
+  vendorHash = "sha256-93yUwLCzTZGDdFTNKAKT9azkigQq1hHKiuGxf6RyEEE=";
 
   postPatch = ''
     cp ${hlsJs} internal/servers/hls/hls.min.js
