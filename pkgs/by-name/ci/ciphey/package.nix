@@ -14,14 +14,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ciphey";
-  version = "0.12.1";
+  version = "0.16.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "bee-san";
     repo = "Ciphey";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jaI++uyAHXbx/o0qqbrDtVQbYjffecfKXAb4NCSXIRU=";
+    hash = "sha256-tZxMxwxhe/WnCjC7pdSYmHkoqpieRPJ05ueZhvDi9DI=";
   };
 
   # cargo-nextest is only used as the upstream test runner. It is not needed
@@ -32,7 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --replace-fail 'cargo-nextest = "0.9.117"' ""
   '';
 
-  cargoHash = "sha256-Kn2lHsw4SGV8kE6AxjryL+To9OMq5loUE7GCndVbyWI=";
+  cargoHash = "sha256-0qjDhTGAa5MFGiOfVmUuIzVr7KbSJMGX6vElEaPKlok=";
 
   nativeBuildInputs = [ pkg-config ];
 
