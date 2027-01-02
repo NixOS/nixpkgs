@@ -10,16 +10,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "pscale";
-  version = "0.353.0";
+  version = "0.367.0";
 
   src = fetchFromGitHub {
     owner = "planetscale";
     repo = "cli";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-l+C2OXfGABlMt0yVe02rFFNYNIVTQ+dmexNP/zWFMao=";
+    sha256 = "sha256-nQ/xMLDe7GCZSBVte8wbpo5onRb4GL5f3tm9+5RAtNk=";
   };
 
-  vendorHash = "sha256-w8gg1rZJ7sl/1kLA7App0h3bBKq+Ey4zgWTv2U7tzNs=";
+  vendorHash = "sha256-q/sllI0yxKVJF4CFEAmu5Ai5GhiZV8Mc9sNV5TvSBwk=";
 
   ldflags = [
     "-s"
