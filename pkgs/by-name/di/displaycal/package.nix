@@ -16,13 +16,13 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "displaycal";
-  version = "3.10.1";
+  version = "3.10.2";
   pyproject = true;
 
   src = fetchPypi {
     pname = "displaycal";
     inherit (finalAttrs) version;
-    hash = "sha256-6Q/5ZUjssd6Qh9OxbCEhJQDGA1srQPAVM05047uE0KI=";
+    hash = "sha256-BiXTZ9VL2zdmXBf8HRKtanFjI04SuuvSUVjrFY8mgv8=";
   };
 
   nativeBuildInputs = [
