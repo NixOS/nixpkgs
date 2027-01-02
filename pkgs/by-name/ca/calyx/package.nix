@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  nix-update-script,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -28,8 +29,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   env.CALYX_PRIMITIVES_DIR = "${placeholder "out"}/share/calyx";
 
+  passthru.updateScript = nix-update-script {
+    extraArgs = [
+      "--version=branch"
+      # Ignore tags such as "push" and "list".
+      "--version-regex=v([0-9.]+-unstable-.*)"
+    ];
+  };
+
   meta = {
-    description = "Compiler for generating hardware accelerators from the Calyx intermediate language";
+    description = "Intermediate Language (IL) for Hardware Accelerator Generators";
     homepage = "https://calyxir.org";
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ rcoeurjoly ];
