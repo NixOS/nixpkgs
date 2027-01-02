@@ -18,7 +18,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "live555";
-  version = "2026.12.04";
+  version = "2026.12.22";
 
   src = fetchurl {
     urls = [
@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
       "https://download.videolan.org/contrib/live555/live.${finalAttrs.version}.tar.gz"
       "mirror://sourceforge/slackbuildsdirectlinks/live.${finalAttrs.version}.tar.gz"
     ];
-    hash = "sha256-3jgtEnAHajtcvyeVTZkGCbVJheiH9Bd/cXIGSvqkaIg=";
+    hash = "sha256-ocHzX4lTQMpIi+ivjLhkia2FoXXsJDvdgpX4Bp6F7AA=";
   };
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
