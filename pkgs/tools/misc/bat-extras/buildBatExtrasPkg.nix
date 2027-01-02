@@ -69,12 +69,11 @@ lib.extendMkDerivation {
         runHook preInstall
         mkdir -p $out/bin
         cp -p bin/${name} $out/bin/${name}
-      ''
-      + lib.optionalString (dependencies != [ ]) ''
+
         wrapProgram $out/bin/${name} \
-          --prefix PATH : ${lib.makeBinPath dependencies}
-      ''
-      + ''
+          ${lib.optionalString (dependencies != [ ]) "--prefix PATH : ${lib.makeBinPath dependencies}"} \
+          --suffix PATH : ${lib.makeBinPath [ bat ]}
+
         runHook postInstall
       '';
 
