@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "emborg";
-  version = "1.43";
+  version = "1.44";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "KenKundert";
     repo = "emborg";
     tag = "v${version}";
-    hash = "sha256-b/nzAkWFOGPqr/cMX38WIQaOz7n+9d6gtMIgtFAd+yY=";
+    hash = "sha256-CyPS1eyCuMBfnytcxE67gOML2q6QRtCDIR6p6HWQSes=";
   };
 
   nativeBuildInputs = [ flit-core ];
