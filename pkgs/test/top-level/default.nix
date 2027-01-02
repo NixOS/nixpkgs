@@ -116,6 +116,18 @@ lib.recurseIntoAttrs {
     assert crossPkgs.stdenv.buildPlatform != crossPkgs.stdenv.hostPlatform;
     pkgs.emptyFile;
 
+  pkgsStaticPreservesMinGW =
+    let
+      crossSystem = lib.systems.examples.mingw-ucrt-x86_64-llvm;
+      cross = nixpkgsFun {
+        localSystem.system = "x86_64-linux";
+        inherit crossSystem;
+      };
+      expected = cross.lib.systems.elaborate (crossSystem // { isStatic = true; });
+    in
+    assert lib.systems.equals cross.pkgsStatic.stdenv.hostPlatform expected;
+    pkgs.emptyFile;
+
   massRebuildVariantComposition =
     let
       variants = [
