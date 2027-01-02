@@ -1,0 +1,15 @@
+diff --git a/Kernel/tOntologyPrinterLISP.h b/Kernel/tOntologyPrinterLISP.h2
+index 6a113b1..d71dc3b 100644
+--- a/Kernel/tOntologyPrinterLISP.h
++++ b/Kernel/tOntologyPrinterLISP.h2
+@@ -68,8 +68,8 @@ public:		// visitor interface
+ 			return;
+ 		const TDLExpression* decl = axiom.getDeclaration();
+ 		// print only declarations for non-constant entities, ignore datatypes
+-		if (const TDLConceptName* concept = dynamic_cast<const TDLConceptName*>(decl))
+-			o << "(defprimconcept " << concept->getName() << ")\n";
++		if (const TDLConceptName* concept_name = dynamic_cast<const TDLConceptName*>(decl))
++			o << "(defprimconcept " << concept_name->getName() << ")\n";
+ 		else if (const TDLIndividualName* individual = dynamic_cast<const TDLIndividualName*>(decl))
+ 			o << "(defindividual " << individual->getName() << ")\n";
+ 		else if (const TDLObjectRoleName* objectRole = dynamic_cast<const TDLObjectRoleName*>(decl))
