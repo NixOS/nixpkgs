@@ -21,16 +21,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "easytier";
-  version = "2.7.1";
+  version = "2.7.2";
 
   src = fetchFromGitHub {
     owner = "EasyTier";
     repo = "EasyTier";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-dJzOUiun3Gg+lnMMmkEZkYRfwr5N0K2Y6r9aazVngWI=";
+    hash = "sha256-PvOnRJRxBgx+E/YNpZuTKv2khbG1x6Xy0ggqJX/HyRM=";
   };
 
-  cargoHash = "sha256-1GRH5lZjYtdLKJh1Re2ym7F1JJDI9rILYD/djX6p9DY=";
+  cargoHash = "sha256-1gwkoBcSaMkf3DmefQLhg+OnPyVeH99Wb/wdmBIae2I=";
 
   nativeBuildInputs = [
     protobuf
