@@ -142,5 +142,6 @@ stdenv.mkDerivation (finalAttrs: {
     maintainers = with lib.maintainers; [ iv-nn ];
     mainProgram = "bookorbit";
     platforms = lib.platforms.all;
+    knownVulnerabilities = [ "CVE-2026-160865" ];
   };
 })
