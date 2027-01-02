@@ -8,16 +8,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "macmon";
-  version = "0.12.0";
+  version = "0.13.0";
 
   src = fetchFromGitHub {
     owner = "vladkens";
     repo = "macmon";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5Mzt4Lmo5VW4K7q/C1+XX7gueq8kN1V11tHmgF18jCk=";
+    hash = "sha256-c5p26gcK+AaZcnseU02h9Kynz4xPlvNt+fyPH1bMEDg=";
   };
 
-  cargoHash = "sha256-SlSMymT5c4OaXXcYMEfOnxn3GelEOznnFTi6ihTLqC4=";
+  cargoHash = "sha256-OL47LMVw1tSY5nbUF600pgiDNk+zqy9RUlfgVxX+pbY=";
 
   checkFlags = [
     # Read launchd through /bin/ps, which is unavailable in the sandbox
