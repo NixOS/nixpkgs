@@ -1,7 +1,9 @@
 {
   lib,
   stdenv,
+  stdenvAdapters,
   buildPackages,
+  fetchpatch,
   fetchurl,
   updateAutotoolsGnuConfigScriptsHook,
   bison,
@@ -9,6 +11,7 @@
   coreutils,
   libredirect,
   glibcLocales,
+  locale,
   gnused,
 
   interactive ? true,
@@ -166,7 +169,14 @@ lib.warnIf (withDocs != null)
     ]
     ++ lib.optionals stdenv.hostPlatform.isDarwin [ stdenv.cc.bintools ];
 
-    buildInputs = lib.optionals interactive [ readline ];
+    # Make sure getenv called by readline is bash's, not libSystem's.
+    # https://lists.gnu.org/archive/html/bug-bash/2027-01/msg00000.html
+    buildInputs = lib.optional interactive (
+      if stdenv.hostPlatform.isDarwin then
+        readline.override { stdenv = stdenvAdapters.makeStaticLibraries stdenv; }
+      else
+        readline
+    );
 
     enableParallelBuilding = true;
 
@@ -198,20 +208,25 @@ lib.warnIf (withDocs != null)
         nativeCheckInputs = attrs.nativeCheckInputs or [ ] ++ [
           util-linuxMinimal
           libredirect.hook
-          glibcLocales
+          (if stdenv.buildPlatform.isDarwin then locale else glibcLocales)
           gnused
         ];
 
-        meta = attrs.meta // {
-          # Ignore Darwin for now, because the tests fail in many more ways than on Linux
-          broken = attrs.meta.broken or false || stdenv.buildPlatform.isDarwin;
-        };
-
         patches = attrs.patches or [ ] ++ [
-          # See commit comment, also submitted upstream: https://lists.gnu.org/archive/html/bug-bash/2025-10/msg00054.html
-          ./fail-tests.patch
-          # See commit comment, also submitted upstream: https://lists.gnu.org/archive/html/bug-bash/2025-10/msg00055.html
-          ./failed-tests-output.patch
+          (fetchpatch {
+            name = "report-test-failures.patch";
+            url = "https://github.com/mirror/bash/commit/2a645237d3a0de3c758cd0df322973ce9446b94f.patch";
+            hash = "sha256-uMWNO22WR+8sN7b7qvZTLam/XHGleWDb8zzF/0enAWI=";
+            stripLen = 1;
+            includes = [ "run-all" ];
+          })
+          (fetchpatch {
+            name = "fix-test-exit-status.patch";
+            url = "https://github.com/mirror/bash/commit/c299f535be51179b1e0c989ad9ba4365e182ec28.patch";
+            hash = "sha256-b36kfH2gC8UHLUSzBSgZAg1biU7/cFdOzdiVhTWxoeI=";
+            stripLen = 1;
+            includes = [ "run-all" ];
+          })
           # The run-builtins test _almost_ succeeds, only has a bit of PATH trouble
           # and some odd terminal column mismatch
           ./fix-builtins-tests.patch
@@ -221,7 +236,7 @@ lib.warnIf (withDocs != null)
 
         preCheck = attrs.preCheck or "" + ''
           # Allows looking at actual outputs for failed tests
-          export BASH_TSTOUT_KEEPDIR=$(mktemp -d)
+          export BASH_TSTOUT_SAVEDIR=$(mktemp -d)
           export HOME=$(mktemp -d)
           export NIX_REDIRECTS=${
             lib.concatMapAttrsStringSep ":" (name: value: "${name}=${value}") {
@@ -231,6 +246,16 @@ lib.warnIf (withDocs != null)
               "/usr" = "$(mktemp -d)";
             }
           }
+
+          ${lib.optionalString stdenv.buildPlatform.isDarwin ''
+            # Login shells ignore a missing /etc/profile but report sandbox denials.
+            mkdir "$HOME/etc"
+            echo 'root:x:0:0:root:/root:/bin/sh' > "$HOME/etc/passwd"
+            NIX_REDIRECTS+=":/etc=$HOME/etc"
+
+            # libredirect takes the first match, so this must precede /usr.
+            NIX_REDIRECTS="/usr/share/locale=$PATH_LOCALE:$NIX_REDIRECTS"
+          ''}
 
           disabled_checks=(
             # Unsets PATH and breaks, not clear
