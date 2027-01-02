@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyvista-validation";
-  version = "0.2.2";
+  version = "0.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyvista";
     repo = "pyvista-validation";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LuY3AYWmsETjItFdgKcK6nRm5GYlqWbrznxYO+EaUYY=";
+    hash = "sha256-HAjg+zQaUwxUnQHs3L/OhqCt2zm/Ruwo4qC2D0thl2E=";
   };
 
   build-system = [
