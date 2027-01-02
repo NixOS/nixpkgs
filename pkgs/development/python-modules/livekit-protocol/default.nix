@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "livekit-protocol";
-  version = "1.1.17";
+  version = "2.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "livekit";
     repo = "python-sdks";
     tag = "protocol-v${version}";
-    hash = "sha256-XTBQi1ckwHw7bpd2jQWqwhDXO0iHQRirc2GjfDtYILA=";
+    hash = "sha256-2V3egk5RzoFhr/PJRiGs+IRiA7/Xji4RDHisaLLog/E=";
   };
 
   pypaBuildFlags = [ "livekit-protocol" ];
