@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "lark-oapi";
-  version = "1.9.0";
+  version = "1.12.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "larksuite";
     repo = "oapi-sdk-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FX4ECfBS7DIABKxmDliC+0KHhcU3QI6rpklDWVEGX20=";
+    hash = "sha256-w4PD2HoE9+rswKnBNn17z+PQOuw7gRBG7p5QlLxMp1U=";
   };
 
   build-system = [ setuptools ];
@@ -41,6 +41,10 @@ buildPythonPackage (finalAttrs: {
     pytest-asyncio
     pytestCheckHook
   ];
+
+  # test/test_sse.py starts a local HTTP server on 127.0.0.1;
+  # the Darwin sandbox denies local networking without this flag.
+  __darwinAllowLocalNetworking = true;
 
   # stop() doesn't cancel the in-flight bot identity fetch,
   # so start() can block for up to 10s while the test only waits 2s.
