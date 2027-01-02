@@ -3437,6 +3437,8 @@ self: super: with self; {
 
   co2signal = callPackage ../development/python-modules/co2signal { };
 
+  coacd = callPackage ../development/python-modules/coacd { };
+
   coal = callPackage ../development/python-modules/coal { inherit (pkgs) coal; };
 
   coapthon3 = callPackage ../development/python-modules/coapthon3 { };
@@ -5338,6 +5340,8 @@ self: super: with self; {
 
   draccus = callPackage ../development/python-modules/draccus { };
 
+  dracopy = callPackage ../development/python-modules/dracopy { };
+
   drafthorse = callPackage ../development/python-modules/drafthorse { };
 
   draftjs-exporter = callPackage ../development/python-modules/draftjs-exporter { };
@@ -6923,6 +6927,8 @@ self: super: with self; {
   general-sam = callPackage ../development/python-modules/general-sam { };
 
   generic = callPackage ../development/python-modules/generic { };
+
+  genesis-world = callPackage ../development/python-modules/genesis-world { };
 
   genie-partner-sdk = callPackage ../development/python-modules/genie-partner-sdk { };
 
@@ -9924,6 +9930,8 @@ self: super: with self; {
   libfive = toPythonModule (pkgs.libfive.override { python3 = python; });
 
   libgravatar = callPackage ../development/python-modules/libgravatar { };
+
+  libigl = callPackage ../development/python-modules/libigl { };
 
   libiio =
     (toPythonModule (
@@ -15602,6 +15610,8 @@ self: super: with self; {
 
   pygdbmi = callPackage ../development/python-modules/pygdbmi { };
 
+  pygel3d = callPackage ../development/python-modules/pygel3d { };
+
   pygelf = callPackage ../development/python-modules/pygelf { };
 
   pygeocodio = callPackage ../development/python-modules/pygeocodio { };
@@ -16912,6 +16922,8 @@ self: super: with self; {
   pyspiflash = callPackage ../development/python-modules/pyspiflash { };
 
   pyspinel = callPackage ../development/python-modules/pyspinel { };
+
+  pysplashsurf = callPackage ../development/python-modules/pysplashsurf { };
 
   pyspnego = callPackage ../development/python-modules/pyspnego { };
 
@@ -18352,6 +18364,8 @@ self: super: with self; {
   quack-kernels = callPackage ../development/python-modules/quack-kernels { };
 
   quadprog = callPackage ../development/python-modules/quadprog { };
+
+  quadrants = callPackage ../development/python-modules/quadrants { };
 
   qualysclient = callPackage ../development/python-modules/qualysclient { };
 
@@ -21263,6 +21277,8 @@ self: super: with self; {
 
   testtools = callPackage ../development/python-modules/testtools { };
 
+  tetgen = callPackage ../development/python-modules/tetgen { };
+
   texsoup = callPackage ../development/python-modules/texsoup { };
 
   text-unidecode = callPackage ../development/python-modules/text-unidecode { };
@@ -23457,6 +23473,8 @@ self: super: with self; {
   x3dh = callPackage ../development/python-modules/x3dh { };
 
   x690 = callPackage ../development/python-modules/x690 { };
+
+  xacro = callPackage ../development/python-modules/xacro { };
 
   xapian = callPackage ../development/python-modules/xapian { inherit (pkgs) xapian; };
 
