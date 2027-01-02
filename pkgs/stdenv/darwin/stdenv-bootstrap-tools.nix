@@ -61,7 +61,6 @@ stdenv.mkDerivation (finalAttrs: {
       curl_ = curlMinimal.override (prevArgs: {
         gssSupport = false;
         http2Support = false;
-        scpSupport = false;
       });
 
       unpackScript = writeText "bootstrap-tools-unpack.sh" ''

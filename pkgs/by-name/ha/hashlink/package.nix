@@ -10,7 +10,7 @@
   libjpeg_turbo,
   libuv,
   libvorbis,
-  mbedtls,
+  mbedtls_4,
   openal,
   SDL2,
   sqlite,
@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
     libpng
     libuv
     libvorbis
-    mbedtls
+    mbedtls_4
     openal
     SDL2
     sqlite
