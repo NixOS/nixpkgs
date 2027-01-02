@@ -566,6 +566,7 @@ in
     imports = [ ./discourse.nix ];
     _module.args.package = pkgs.discourseAllPlugins;
   };
+  display-manager-wayland-sessions = runTest ./display-manager-wayland-sessions.nix;
   distccd = runTest ./distccd.nix;
   dnscache = runTest ./dnscache.nix;
   dnscrypt-proxy = runTestOn [ "x86_64-linux" ] ./dnscrypt-proxy.nix;

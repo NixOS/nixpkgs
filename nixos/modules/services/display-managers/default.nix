@@ -40,6 +40,23 @@ let
           fi
         '') cfg.sessionPackages}
       '';
+
+  mkSessionPackage =
+    id: session:
+    pkgs.writeTextFile {
+      name = "${id}-session";
+      destination = "/share/wayland-sessions/${id}.desktop";
+      text = lib.generators.toINI { } {
+        "Desktop Entry" = lib.mapAttrs (
+          _: value: if lib.isList value then lib.concatStringsSep ";" value else value
+        ) (lib.filterAttrs (_: value: value != [ ]) session);
+      };
+      passthru.providedSessions = [ id ];
+    };
+
+  duplicateSessions = lib.filter (id: lib.count (name: name == id) cfg.sessionData.sessionNames > 1) (
+    lib.attrNames cfg.waylandSessions
+  );
 in
 {
   options = {
@@ -117,6 +134,81 @@ in
         '';
       };
 
+      waylandSessions = lib.mkOption {
+        type = lib.types.attrsOf (
+          lib.types.submodule (
+            { name, ... }:
+            {
+              freeformType =
+                with lib.types;
+                attrsOf (oneOf [
+                  bool
+                  number
+                  singleLineStr
+                  (listOf singleLineStr)
+                ]);
+
+              options = {
+                Name = lib.mkOption {
+                  type = lib.types.singleLineStr;
+                  default = name;
+                  defaultText = lib.literalMD "the attribute name";
+                  example = "Firefox kiosk";
+                  description = "Name of the session shown by the display manager.";
+                };
+
+                Exec = lib.mkOption {
+                  type = lib.types.singleLineStr;
+                  example = "cage -- firefox --kiosk";
+                  description = ''
+                    Command that starts the session.
+
+                    Some display managers run the command in a shell, while others only split it into arguments.
+                    To use shell syntax, set this option to the path of a script.
+                  '';
+                };
+
+                DesktopNames = lib.mkOption {
+                  type = lib.types.listOf lib.types.singleLineStr;
+                  default = [ ];
+                  example = [
+                    "GNOME-Flashback"
+                    "GNOME"
+                  ];
+                  description = ''
+                    Names that identify the desktop environment.
+                    Most display managers set {env}`XDG_CURRENT_DESKTOP` from this list.
+                    Programs such as `xdg-desktop-portal` use the variable to select their configuration.
+
+                    Some compositors, such as Hyprland, set the variable themselves if it is unset.
+                  '';
+                };
+              };
+
+              config = {
+                Type = lib.mkDefault "Application";
+              };
+            }
+          )
+        );
+        default = { };
+        example = {
+          kiosk = {
+            Name = "Firefox kiosk";
+            Exec = "cage -- firefox --kiosk";
+          };
+        };
+        description = ''
+          Wayland sessions to offer in the display manager.
+          The attribute name identifies the session in options such as {option}`${opts.defaultSession}`.
+
+          Each session accepts any key of the [Desktop Entry Specification](https://specifications.freedesktop.org/desktop-entry/latest/recognized-keys.html), as well as custom keys such as `X-GDM-SessionRegisters`.
+
+          To add a session file that a package already provides, use {option}`${opts.sessionPackages}`.
+          To add an X11 session, use {option}`services.xserver.displayManager.session`.
+        '';
+      };
+
       sessionData = lib.mkOption {
         description = "Data exported for display managers’ convenience";
         internal = true;
@@ -184,41 +276,54 @@ in
     )
   ];
 
-  config = lib.mkIf cfg.enable {
-    assertions = [
-      {
-        assertion = cfg.autoLogin.enable -> cfg.autoLogin.user != null;
-        message = ''
-          `${opts.autoLogin}.enable` requires `${opts.autoLogin}.user` to be set
-        '';
-      }
-      {
-        assertion = cfg.defaultSession == null || lib.elem cfg.defaultSession cfg.sessionData.sessionNames;
-        message = ''
-          Default graphical session, ${toPretty cfg.defaultSession}, not found. Definitions:${lib.options.showDefs opts.defaultSession.definitionsWithLocations}.
-          Valid names for `${opts.defaultSession}` are:
-              ${lib.concatMapStringsSep "\n    " toPretty cfg.sessionData.sessionNames}
-        '';
-      }
-    ];
+  config = lib.mkMerge [
+    {
+      services.displayManager.sessionPackages = lib.mapAttrsToList mkSessionPackage cfg.waylandSessions;
+    }
+    (lib.mkIf cfg.enable {
+      assertions = [
+        {
+          assertion = cfg.autoLogin.enable -> cfg.autoLogin.user != null;
+          message = ''
+            `${opts.autoLogin}.enable` requires `${opts.autoLogin}.user` to be set
+          '';
+        }
+        {
+          assertion = duplicateSessions == [ ];
+          message = ''
+            `${opts.waylandSessions}` defines sessions that `${opts.sessionPackages}` already provides:
+                ${lib.concatMapStringsSep "\n    " toPretty duplicateSessions}
+            Use different attribute names for them.
+          '';
+        }
+        {
+          assertion = cfg.defaultSession == null || lib.elem cfg.defaultSession cfg.sessionData.sessionNames;
+          message = ''
+            Default graphical session, ${toPretty cfg.defaultSession}, not found. Definitions:${lib.options.showDefs opts.defaultSession.definitionsWithLocations}.
+            Valid names for `${opts.defaultSession}` are:
+                ${lib.concatMapStringsSep "\n    " toPretty cfg.sessionData.sessionNames}
+          '';
+        }
+      ];
 
-    # Make xsessions and wayland sessions available in XDG_DATA_DIRS
-    # as some programs have behavior that depends on them being present
-    environment.sessionVariables.XDG_DATA_DIRS = lib.mkIf (cfg.sessionPackages != [ ]) [
-      "${cfg.sessionData.desktops}/share"
-    ];
+      # Make xsessions and wayland sessions available in XDG_DATA_DIRS
+      # as some programs have behavior that depends on them being present
+      environment.sessionVariables.XDG_DATA_DIRS = lib.mkIf (cfg.sessionPackages != [ ]) [
+        "${cfg.sessionData.desktops}/share"
+      ];
 
-    services.displayManager.sessionData = {
-      desktops = installedSessions;
-      sessionNames = lib.concatMap (p: p.providedSessions) cfg.sessionPackages;
-      # We do not want to force users to set defaultSession when they have only single DE.
-      autologinSession =
-        if cfg.defaultSession != null then
-          cfg.defaultSession
-        else if cfg.sessionData.sessionNames != [ ] then
-          lib.head cfg.sessionData.sessionNames
-        else
-          null;
-    };
-  };
+      services.displayManager.sessionData = {
+        desktops = installedSessions;
+        sessionNames = lib.concatMap (p: p.providedSessions) cfg.sessionPackages;
+        # We do not want to force users to set defaultSession when they have only single DE.
+        autologinSession =
+          if cfg.defaultSession != null then
+            cfg.defaultSession
+          else if cfg.sessionData.sessionNames != [ ] then
+            lib.head cfg.sessionData.sessionNames
+          else
+            null;
+      };
+    })
+  ];
 }
