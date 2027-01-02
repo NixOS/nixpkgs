@@ -1,5 +1,6 @@
 {
   stdenv,
+  pkgsBuildHost,
   lib,
   buildPackages,
   pkgArches,
@@ -285,6 +286,7 @@ stdenv.mkDerivation (
 
     configureFlags =
       prevConfigFlags
+      ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) "--with-wine-tools=${lib.getOutput "tools" pkgsBuildHost.wine64Packages.minimal}"
       ++ lib.optionals waylandSupport [ "--with-wayland" ]
       ++ lib.optionals vulkanSupport [ "--with-vulkan" ]
       ++ lib.optionals ((stdenv.hostPlatform.isDarwin && !xineramaSupport) || !x11Support) [
