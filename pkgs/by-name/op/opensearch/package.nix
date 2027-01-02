@@ -12,11 +12,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "opensearch";
-  version = "3.5.0";
+  version = "3.10.1";
 
   src = fetchurl {
     url = "https://artifacts.opensearch.org/releases/bundle/opensearch/${finalAttrs.version}/opensearch-${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-0d6TQU1LTE983CsYbaK4fNuC86VAx23XD2xR6y2NuHw=";
+    hash = "sha256-f01Pp2RmG5CVs5r68AJJz33ntOT6vjj5hOlL6Tr3g0g=";
   };
 
   nativeBuildInputs = [
