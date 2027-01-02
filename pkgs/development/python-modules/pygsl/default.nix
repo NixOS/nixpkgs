@@ -3,6 +3,7 @@
   buildPythonPackage,
   fetchFromGitHub,
   fetchpatch2,
+  fetchurl,
   pkg-config,
   gsl,
   swig,
@@ -10,7 +11,25 @@
   numpy,
   pytestCheckHook,
 }:
+let
+  gsl_2_8 = gsl.overrideAttrs (
+    prevAttrs: finalAttrs: {
+      version = "2.8";
+      src = fetchurl {
+        inherit (finalAttrs.src) url;
+        hash = "sha256-apnu7RVjLGNUiVsd1ULtWoVcDxXZrRMmxv4rLJ5CMZA=";
+      };
 
+      patches = [
+        (fetchpatch2 {
+          url = "https://github.com/macports/macports-ports/raw/90be777d2ce451d3c23783cb2be0efab9732e4d0/math/gsl/files/patch-fix-linking.diff";
+          extraPrefix = "";
+          hash = "sha256-lweYndIxcM5+4ckIUubkD9XbJbqkfdK+y9c3aRzmq0M=";
+        })
+      ];
+    }
+  );
+in
 buildPythonPackage rec {
   pname = "pygsl";
   version = "2.6.7";
@@ -28,7 +47,7 @@ buildPythonPackage rec {
     swig
   ];
   buildInputs = [
-    gsl
+    gsl_2_8
   ];
 
   build-system = [
