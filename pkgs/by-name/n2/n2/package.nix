@@ -18,6 +18,10 @@ rustPlatform.buildRustPackage {
 
   cargoHash = "sha256-LTgAaTQXW0XEbe+WS47pqSb+eU7FqjdTSO2++C3J5aM=";
 
+  patches = [
+    ./cargo-build-dir-layout-v2.patch
+  ];
+
   buildInputs = [ rust-jemalloc-sys ];
 
   meta = {

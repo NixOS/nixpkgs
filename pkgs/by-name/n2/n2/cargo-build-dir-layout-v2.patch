@@ -1,0 +1,17 @@
+diff --git a/tests/e2e/mod.rs b/tests/e2e/mod.rs
+index 7457577..48ba6ca 100644
+--- a/tests/e2e/mod.rs
++++ b/tests/e2e/mod.rs
+@@ -16,6 +16,12 @@ pub fn n2_binary() -> std::path::PathBuf {
+         .parent()
+         .expect("test binary directory")
+         .parent()
++        .expect("fingerprint directory")
++        .parent()
++        .expect("crate directory")
++        .parent()
++        .expect("build directory")
++        .parent()
+         .expect("binary directory")
+         .join("n2")
+ }
