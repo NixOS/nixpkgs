@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "forkstat";
-  version = "0.04.00";
+  version = "0.04.01";
 
   src = fetchFromGitHub {
     owner = "ColinIanKing";
     repo = "forkstat";
     rev = "V${finalAttrs.version}";
-    hash = "sha256-HHyGjhu8yaBvDncloW8ST2L4iUU2ik2ydW1z9pFhfrw=";
+    hash = "sha256-uFgMUfSojANxG7CmTRvXq/V6MlYSEBDjbs0EJVTAa9w=";
   };
 
   installFlags = [
