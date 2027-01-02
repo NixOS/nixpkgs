@@ -9,16 +9,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "argo-workflows";
-  version = "4.1.6";
+  version = "4.1.8";
 
   src = fetchFromGitHub {
     owner = "argoproj";
     repo = "argo-workflows";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-HBWtjVJ3aPvus1luNRProRz7lWcDNg0nOsRH31COAJE=";
+    hash = "sha256-WxBgGad3MENU6UTmW/TurbVxXxjCxTDwh9z+DbPZdWM=";
   };
 
-  vendorHash = "sha256-omXobtLJIQWolpt8KwkBg3F0jqP2ntLOht6MaTdgC3Y=";
+  vendorHash = "sha256-x5BI8tJ7IJMvsdasUdlEGepE8rjlucyXc7xOKgi4a5c=";
 
   doCheck = false;
 
