@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sigil";
-  version = "2.8.1";
+  version = "2.8.7";
 
   src = fetchFromGitHub {
     repo = "Sigil";
     owner = "Sigil-Ebook";
     tag = finalAttrs.version;
-    hash = "sha256-x1/BwWBLb0up7VSTtwJu71+EdHOgEbrZO/W6Pi1lGLo=";
+    hash = "sha256-NmGIozX9YOj6SZXI2k6cjZXc8Wa8ZtKF3raWCyrmEt8=";
   };
 
   pythonPath = with python3Packages; [
