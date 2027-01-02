@@ -186,6 +186,8 @@ lib.makeScope newScope (self: {
 
   openlara = self.callPackage ./cores/openlara.nix { };
 
+  openmsx = self.callPackage ./cores/openmsx.nix { };
+
   opera = self.callPackage ./cores/opera.nix { };
 
   panda3ds = self.callPackage ./cores/panda3ds.nix { };
