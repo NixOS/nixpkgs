@@ -10,7 +10,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "kubeshark";
-  version = "53.6.0";
+  version = "53.7.0";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
     owner = "kubeshark";
     repo = "kubeshark";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2JF4tL4dyC0AcImhsF4ave9ZvI7YVM7g7wCVh5BI06g=";
+    hash = "sha256-hMqv2fxyFayqGwNyPZpQN4axRqDfY/OZQrG3LFvEB8g=";
   };
 
-  vendorHash = "sha256-mJfjiVyKVGB410ned2E13i35mAN0XrPNERUa+MAzF58=";
+  vendorHash = "sha256-Q0LFX8ofKcXj9R+DiZXi7YXZJlo8RWAwokz72xW4lCw=";
 
   ldflags =
     let
