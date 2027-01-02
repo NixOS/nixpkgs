@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "bitstruct";
-  version = "8.22.1";
+  version = "8.24.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "eerimoq";
     repo = "bitstruct";
     tag = version;
-    hash = "sha256-Egiac+1x3HaaGV6ThjChfjKbT0WvQDb1EMuyOxLY7Kg=";
+    hash = "sha256-hyt38lLWyJPJOOZdztykP45Tf0BPwxD45igovpIvKFg=";
   };
 
   build-system = [
