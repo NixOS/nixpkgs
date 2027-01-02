@@ -5,17 +5,21 @@
   SDL2,
   SDL2_ttf,
   ffmpeg,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "video-compare";
-  version = "20261004";
+  version = "20261224";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "pixop";
     repo = "video-compare";
     tag = finalAttrs.version;
-    hash = "sha256-WeZDRVNEaa6A+TulOiHa7dQak2WTTNPT8TQPiG+fxQw=";
+    hash = "sha256-Hw9aXxjQ/8ksk5eGQCu3btr8oH7nfFUMjWiAgIsOtPA=";
   };
 
   postPatch = ''
@@ -42,10 +46,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   enableParallelBuilding = true;
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     homepage = "https://github.com/pixop/video-compare";
     description = "Split screen video comparison tool";
-    maintainers = [ ];
+    maintainers = with lib.maintainers; [ Gliczy ];
     license = lib.licenses.gpl2Only;
     mainProgram = "video-compare";
     platforms = lib.platforms.unix;
