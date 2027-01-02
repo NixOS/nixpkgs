@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "hightime";
-  version = "1.0.0";
+  version = "1.1.0.dev0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ni";
     repo = "hightime";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-5WEr2tOxQap+otV8DCdIi3MkfHol4TU4qZXf4u2EQhY=";
+    hash = "sha256-2qW/UY86OrIDEMHz+brjMwNH2imblAn6lPSetf0t9qI=";
   };
 
   build-system = [
