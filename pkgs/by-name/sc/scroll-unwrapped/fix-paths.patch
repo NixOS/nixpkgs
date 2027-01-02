@@ -1,0 +1,12 @@
+--- a/sway/config.c
++++ b/sway/config.c
+@@ -403,7 +403,7 @@ static void config_defaults(struct sway_config *config) {
+ 
+ 	if (!(config->active_bar_modifiers = create_list())) goto cleanup;
+ 
+-	if (!(config->swaybg_command = strdup("swaybg"))) goto cleanup;
++	if (!(config->swaybg_command = strdup("@swaybg@/bin/swaybg"))) goto cleanup;
+ 
+ 	if (!(config->config_chain = create_list())) goto cleanup;
+ 	config->current_config_path = NULL;
+
