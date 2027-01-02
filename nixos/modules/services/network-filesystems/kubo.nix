@@ -436,7 +436,7 @@ in
       // lib.optionalAttrs (cfg.serviceFdlimit != null) { LimitNOFILE = cfg.serviceFdlimit; };
     }
     // lib.optionalAttrs (!cfg.startWhenNeeded) {
-      wantedBy = [ "default.target" ];
+      wantedBy = [ "multi-user.target" ];
     };
 
     systemd.sockets.ipfs-gateway = {
