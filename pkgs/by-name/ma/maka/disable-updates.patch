@@ -1,0 +1,12 @@
+diff --git a/apps/desktop/src/main/runtime-host-boot.ts b/apps/desktop/src/main/runtime-host-boot.ts
+--- a/apps/desktop/src/main/runtime-host-boot.ts
++++ b/apps/desktop/src/main/runtime-host-boot.ts
+@@ -959,7 +959,7 @@
+   : "release";
+ const updateService = createAppUpdateService({
+   currentVersion: app.getVersion(),
+-  isPackaged: app.isPackaged,
++  isPackaged: false,
+   nativeUpdater: nativeAutoUpdater,
+   updateChannel: desktopUpdateChannel,
+   testFeedUrl: updateTestFeed,
