@@ -9,6 +9,8 @@ buildGoModule (finalAttrs: {
   pname = "dasel";
   version = "3.12.0";
 
+  __structuredAttrs = true;
+
   src = fetchFromGitHub {
     owner = "TomWright";
     repo = "dasel";
