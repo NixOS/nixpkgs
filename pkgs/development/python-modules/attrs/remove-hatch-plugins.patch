@@ -6,8 +6,8 @@ index 0b59809..8811148 100644
  # SPDX-License-Identifier: MIT
  
  [build-system]
--requires = ["hatchling", "hatch-vcs", "hatch-fancy-pypi-readme>=23.2.0"]
-+requires = ["hatchling"]
+-requires = ["hatchling>=1.27.0", "hatch-vcs", "hatch-fancy-pypi-readme>=23.2.0"]
++requires = ["hatchling>=1.27.0"]
  build-backend = "hatchling.build"
  
  

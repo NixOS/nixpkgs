@@ -9,12 +9,12 @@
 
 buildPythonPackage rec {
   pname = "attrs";
-  version = "26.1.0";
+  version = "26.2.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-0DzricsyKo/XBtT7kZQHN7ZkKqNpmP4TCpvJbJhe/zI=";
+    hash = "sha256-bhmHbs4di9UCDQtmR4tBQuHiS6M6mOVhJPP+wQS1/LI=";
   };
 
   patches = [
@@ -24,7 +24,7 @@ buildPythonPackage rec {
     })
   ];
 
-  nativeBuildInputs = [ hatchling ];
+  build-system = [ hatchling ];
 
   outputs = [
     "out"
