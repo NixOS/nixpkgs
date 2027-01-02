@@ -17,15 +17,15 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "clink";
-  version = "2024.12.07-unstable-2026-10-18";
+  version = "2024.12.07-unstable-2026-12-26";
   strictDeps = true;
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "Smattr";
     repo = "clink";
-    rev = "97ca7d205e4c470bf6676ac2ab464536ab022fd6";
-    hash = "sha256-OAbCD1g4xbeaf+EOisz+BVp8kwLEiGl/3egeRKtJBNo=";
+    rev = "5ac28569813d0c3270908d95ec4a3f92f905a3d3";
+    hash = "sha256-6A1kyYFZa75QpTPBV/+TsZeA5o0T43omXxfqI772mfI=";
     fetchSubmodules = true;
   };
 
