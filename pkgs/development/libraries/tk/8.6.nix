@@ -11,7 +11,7 @@ callPackage ./generic.nix (
 
     src = fetchurl {
       url = "mirror://sourceforge/tcl/tk${tcl.version}-src.tar.gz";
-      hash = "sha256-vp+U01ddSzCZ2EvDwQ3omU3y16pAUggXPHCcxASn5f4=";
+      hash = "sha256-gZ5LYP8P83WVZz1phIqQN3UDNmcooxDsnHrw70630BM=";
     };
 
     patches = [
