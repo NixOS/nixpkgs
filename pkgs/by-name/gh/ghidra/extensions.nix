@@ -19,7 +19,9 @@ lib.makeScope newScope (self: {
     inherit ghidra;
   };
 
-  ghidra-firmware-utils = self.callPackage ./extensions/ghidra-firmware-utils { };
+  ghidra-firmware-utils = self.callPackage ./extensions/ghidra-firmware-utils {
+    inherit ghidra;
+  };
 
   ghidra-golanganalyzerextension = self.callPackage ./extensions/ghidra-golanganalyzerextension { };
 

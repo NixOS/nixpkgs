@@ -1,6 +1,8 @@
 {
   buildGhidraExtension,
+  callPackage,
   fetchFromGitHub,
+  ghidra,
   lib,
 }:
 buildGhidraExtension (finalAttrs: {
@@ -15,6 +17,11 @@ buildGhidraExtension (finalAttrs: {
   };
 
   patches = [ ./ghidra-12.2.patch ];
+
+  passthru.tests.extract-images = callPackage ./test.nix {
+    inherit ghidra;
+    ghidra-firmware-utils = finalAttrs.finalPackage;
+  };
 
   meta = {
     description = "Ghidra utilities for analyzing PC firmware";
