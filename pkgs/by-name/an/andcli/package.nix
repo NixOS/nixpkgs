@@ -9,7 +9,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "andcli";
-  version = "2.9.1";
+  version = "2.9.2";
 
   __structuredAttrs = true;
 
@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
     owner = "tjblackheart";
     repo = "andcli";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-N/CKAtHLhUhAi6eSyS/tgADYGLeCPcw5BGLJKmqyWyc=";
+    hash = "sha256-GMvQxb5ZFrI4zlOaKdf6X7ZkOGF+JLGxW7JFMKYxkAw=";
   };
 
-  vendorHash = "sha256-+qz2vIh4GTkdmhjGvYqJYZ9ZMI9f+yXObmyGHk/5Cyg=";
+  vendorHash = "sha256-h4TGolSRGUYHb26BIxE18uizOD3d8eDQZp7ILzxuJJk=";
 
   ldflags = [
     "-s"
