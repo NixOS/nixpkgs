@@ -9,14 +9,14 @@ buildNpmPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "9router";
-  version = "0.5.119";
+  version = "0.5.128";
 
   src = fetchzip {
     url = "https://registry.npmjs.org/9router/-/9router-${finalAttrs.version}.tgz";
-    hash = "sha256-V/nnrQhf+2Dd453b0yFBksSbnf0Q3A+mqAzrSZ8h2UE=";
+    hash = "sha256-lQ16/RufDFSICxWQm58l4bv+RBDLEqob0ON7zsxmFcM=";
   };
 
-  npmDepsHash = "sha256-R3RFTB7Trm75fbVsCtFo+wb/jRTrIG4ZC5kKDQdQHKo=";
+  npmDepsHash = "sha256-JoSk4+ofgrnr0e+isZNAV1LWfDBAuzEgZupVMLl8iQc=";
 
   postPatch = ''
     # devDependencies only drive the upstream bundling step, which the tarball
@@ -46,7 +46,10 @@ buildNpmPackage (finalAttrs: {
     downloadPage = "https://www.npmjs.com/package/9router";
     changelog = "https://github.com/decolua/9router/releases/tag/v${finalAttrs.version}";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ imcvampire ];
+    maintainers = with lib.maintainers; [
+      imcvampire
+      fatngatirbilek
+    ];
     mainProgram = "9router";
     sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
   };
