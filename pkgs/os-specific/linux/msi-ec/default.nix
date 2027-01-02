@@ -9,20 +9,19 @@
 }:
 stdenv.mkDerivation {
   pname = "msi-ec-kmods";
-  version = "0-unstable-2026-08-02";
+  version = "0-unstable-2026-12-15";
 
   src = fetchFromGitHub {
-    owner = "BeardOverflow";
+    owner = "MControlSuite";
     repo = "msi-ec";
-    rev = "050d4394a6747ebd106ae2f8ddb3a4eebe7c700f";
-    hash = "sha256-b7wwZstjeLPEsxIjmZentDwkQTxdBYbpJfdOR24Ofww=";
+    rev = "92102fc149707bc918cd9935eb80aca65c8310d6";
+    hash = "sha256-RpuO0pPLUc1cpP58PSEP1wOl8+b9QJG5mRIxOloUxzE=";
   };
 
   dontMakeSourcesWritable = false;
 
   patches = [
     ./patches/makefile.patch
-    ./patches/kernel-string-choices.patch
   ];
 
   hardeningDisable = [ "pic" ];
@@ -40,7 +39,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Kernel modules for MSI Embedded controller";
-    homepage = "https://github.com/BeardOverflow/msi-ec";
+    homepage = "https://github.com/MControlSuite/msi-ec";
     license = lib.licenses.gpl2Plus;
     maintainers = [ lib.maintainers.m1dugh ];
     platforms = [
