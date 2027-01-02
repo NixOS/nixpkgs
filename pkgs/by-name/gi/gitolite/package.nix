@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "gitolite";
-  version = "3.6.15";
+  version = "3.6.16";
 
   src = fetchFromCodeberg {
     owner = "sitaramc";
     repo = "gitolite";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-TgpSP7s1iFbI2F9bZ0fEwYvl+qXggC9NjDUXejV+uJ0=";
+    hash = "sha256-opn0eEMTmmLkYBmvRZZZkkd+oq+/N1bGwVfJ314X/Hw=";
   };
 
   buildInputs = [
