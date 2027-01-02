@@ -43,6 +43,11 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-qfOdVyz06+5ferQc+9gvDLUOQ4tdYKyWHGd9mOjFT6Q=";
   };
 
+  patches = [
+    # fix numpy 2.6 deprecation that breaks a test assumption
+    ./numpy-2.6-compat.patch
+  ];
+
   build-system = [ setuptools ];
 
   pythonRelaxDeps = [

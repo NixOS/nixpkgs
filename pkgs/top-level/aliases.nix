@@ -2208,6 +2208,8 @@ mapAliases {
   openmpCheckPhaseHook = warnAlias "'openmpCheckPhaseHook' has been renamed to 'checkPhaseThreadLimitHook' to reflect its handling of all known thread-limiting mechanisms during check phase" checkPhaseThreadLimitHook; # Added 2026-07-09
   openmw-tes3mp = throw "'openmw-tes3mp' has been removed due to lack of maintenance upstream"; # Added 2025-08-30
   openslp = throw "'openslp' has been removed because upstream has not released since 2013 and the package has an unfixable UDP reflection vulnerability (CVE-2023-29552)."; # Added 2026-09-02
+  openssh_hpn = throw "'openssh_hpn' has been removed because its patch is no longer maintained. Use 'openssh' instead."; # Added 2026-12-29
+  openssh_hpnWithKerberos = throw "'openssh_hpnWithKerberos' has been removed because its patch is no longer maintained. Use 'opensshWithKerberos' instead."; # Added 2026-12-29
   openssl_1_1 = throw "'openssl_1_1' has been removed, because it was end of life'"; # Added 2026-07-24
   openssl_3 = throw "'openssl_3' has been removed, because it was end of life"; # Added 2026-09-17
   openssl_3_0 = throw "'openssl_3_0' has been removed, because it was end of life"; # Converted to throw 2025-10-27

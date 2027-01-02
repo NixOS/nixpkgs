@@ -7,24 +7,24 @@
   pytestCheckHook,
   requests,
   setuptools,
+  stdenv,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "charset-normalizer";
-  version = "3.5.2";
+  version = "3.5.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jawah";
     repo = "charset_normalizer";
     tag = finalAttrs.version;
-    hash = "sha256-eBZnTT15sAc36IxF8C0/iCVBvQGC1V9gd4PD2OP6uBI=";
+    hash = "sha256-yRz/j6uAazRuVDIEE9PXCM/Nar4kSuGl2DR0OB313e0=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "setuptools>=68,<84.1" setuptools
-  '';
+  pythonRelaxBuildSystem = [
+    "setuptools"
+  ];
 
   build-system = [
     cython
@@ -32,6 +32,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   env.CHARSET_NORMALIZER_USE_CYTHON = "1";
+
+  nativeBuildInputs = lib.optionals stdenv.cc.isClang [ stdenv.cc.cc.libllvm ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 

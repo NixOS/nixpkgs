@@ -18,7 +18,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ruff";
-  version = "0.17.6";
+  version = "0.17.8";
 
   __structuredAttrs = true;
 
@@ -26,12 +26,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "astral-sh";
     repo = "ruff";
     tag = finalAttrs.version;
-    hash = "sha256-tvpUTdMRRWNxuAxCU0rWIU4Lt67+aazmmacKgnB6xKo=";
+    hash = "sha256-Po3jauepPt1uU2tkqU6f9JPrQ8KyM8pzBCMwGGSBT6k=";
   };
 
   cargoBuildFlags = [ "--package=ruff" ];
 
-  cargoHash = "sha256-3Is1vACExGKqqiINJqS324WJNz1NI36G3k9zgV1RrKg=";
+  cargoHash = "sha256-wvNjilVOeF3k1Kvhouqdy1suILZj9p4yLEDbrE1OLD8=";
 
   nativeBuildInputs = [
     installShellFiles

@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchFromGitHub,
+  fetchpatch,
   ncurses,
   texinfo,
   writeScript,
@@ -37,6 +38,16 @@ stdenv.mkDerivation rec {
     url = "mirror://gnu/nano/nano-${version}.tar.xz";
     hash = "sha256-87aI9Q10WM1s/OoSAKja10Bf6S2nA2IA637PQkgMmb4=";
   };
+
+  patches = [
+    # gnulib: fix missing declaration of close() when the open() replacement
+    # is used, which happens when cross-compiling
+    (fetchpatch {
+      url = "https://github.com/coreutils/gnulib/commit/c73ea2687f88759a7f68f6f8a881b458b85520bd.patch";
+      includes = [ "lib/open.c" ];
+      hash = "sha256-Ncrg7cMrudB7D2OsGuKuQZ15PN3FgO6UVPU9CXHgqAY=";
+    })
+  ];
 
   nativeBuildInputs = [ texinfo ] ++ lib.optional enableNls gettext;
   buildInputs = [ ncurses ] ++ lib.optional (!enableTiny) file;

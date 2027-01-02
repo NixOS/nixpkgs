@@ -122,7 +122,6 @@ stdenv.mkDerivation (finalAttrs: {
     # If you are curious about the number 78, it has been cargo-culted from
     # Debian: https://salsa.debian.org/debian/autogen/-/blob/master/debian/rules#L21
     "--enable-timeout=78"
-    "CFLAGS=-D_FILE_OFFSET_BITS=64"
   ]
   ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
     # the configure check for regcomp wants to run a host program

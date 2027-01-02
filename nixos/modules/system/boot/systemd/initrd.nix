@@ -71,6 +71,7 @@ let
     "initrd-root-fs.target"
     "initrd-switch-root.service"
     "initrd-switch-root.target"
+    "initrd-usr-fs.target"
     "initrd.target"
     "kexec.target"
     "kmod-static-nodes.service"
@@ -109,6 +110,7 @@ let
     "systemd-poweroff.service"
     "systemd-reboot.service"
     "systemd-sysctl.service"
+    "systemd-validatefs@.service"
     "timers.target"
     "umount.target"
     "systemd-bsod.service"
@@ -618,6 +620,7 @@ in
         "${cfg.package}/lib/systemd/systemd-shutdown"
         "${cfg.package}/lib/systemd/systemd-sulogin-shell"
         "${cfg.package}/lib/systemd/systemd-sysctl"
+        "${cfg.package}/lib/systemd/systemd-validatefs"
         "${cfg.package}/lib/systemd/systemd-bsod"
         "${cfg.package}/lib/systemd/systemd-sysroot-fstab-check"
         "${cfg.package}/lib/systemd/systemd-factory-reset"
@@ -687,6 +690,10 @@ in
         );
 
       services."modprobe@" = lib.mkIf withKmod {
+        serviceConfig.ExecSearchPath = lib.makeBinPath [ cfg.package.kmod ];
+      };
+
+      services."kmod-static-nodes" = lib.mkIf withKmod {
         serviceConfig.ExecSearchPath = lib.makeBinPath [ cfg.package.kmod ];
       };
 

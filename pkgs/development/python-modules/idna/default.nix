@@ -9,14 +9,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "idna";
-  version = "3.21";
+  version = "3.22";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kjd";
     repo = "idna";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gv9O1tdyY9u0+bLqdMPdeMJhO2iw+4vwZbaQAk9EBxI=";
+    hash = "sha256-89kACx1pfA1cGf0ZhuvLPfwyhMwr1Dtdw0xcL1kLh8s=";
   };
 
   build-system = [ flit-core ];

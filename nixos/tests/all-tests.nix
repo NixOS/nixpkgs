@@ -548,6 +548,8 @@ in
   dashy = runTest ./web-apps/dashy.nix;
   davis = runTest ./davis.nix;
   dawarich = runTest ./web-apps/dawarich.nix;
+  dbus-activation = runTest ./dbus-activation.nix;
+  dbus-config = pkgsLinux.callPackage ./dbus-config.nix { inherit evalSystem; };
   dconf = runTest ./dconf.nix;
   ddns-updater = runTest ./ddns-updater.nix;
   deconz = runTest ./deconz.nix;
@@ -1428,7 +1430,20 @@ in
   opensmtpd = handleTest ./opensmtpd.nix { };
   opensmtpd-rspamd = handleTest ./opensmtpd-rspamd.nix { };
   opensnitch = runTest ./opensnitch.nix;
-  openssh = runTest ./openssh.nix;
+  openssh = runTest {
+    imports = [ ./openssh.nix ];
+    _module.args.testName = "openssh";
+  };
+  openssh-jemalloc = runTest {
+    imports = [ ./openssh.nix ];
+    _module.args.testName = "openssh-jemalloc";
+    defaults.environment.memoryAllocator.provider = "jemalloc";
+  };
+  openssh-mimalloc = runTest {
+    imports = [ ./openssh.nix ];
+    _module.args.testName = "openssh-mimalloc";
+    defaults.environment.memoryAllocator.provider = "mimalloc";
+  };
   openstack-image-metadata =
     (handleTestOn [ "x86_64-linux" ] ./openstack-image.nix { }).metadata or { };
   openstack-image-userdata =
@@ -1909,6 +1924,7 @@ in
   systemd-user-settings = runTest ./systemd-user-settings.nix;
   systemd-user-tmpfiles-rules = runTest ./systemd-user-tmpfiles-rules.nix;
   systemd-userdbd = runTest ./systemd-userdbd.nix;
+  systemd-validatefs = runTest ./systemd-validatefs.nix;
   systemd-varlink = runTest ./systemd-varlink.nix;
   systemtap = handleTest ./systemtap.nix { };
   szurubooru = handleTest ./szurubooru.nix { };

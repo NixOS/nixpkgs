@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin { CPP = "clang -E -"; };
 
+  enableParallelBuilding = true;
+
   postInstall = ''
     # Remove useless DocBook XML files.
     rm -r $out/share/doc

@@ -14,29 +14,23 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "filelock";
-  version = "4.3.3";
+  version = "4.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "tox-dev";
     repo = "filelock";
     tag = finalAttrs.version;
-    hash = "sha256-AI4N1G4CMdUnpzlvcCUCzqQmzK/TsdBl9c/Y3GHKHm4=";
+    hash = "sha256-cA1++e9E/qOjG3TJDrOnOEJc/Bv2rQqx5vcvQ7X2ZAI=";
   };
 
-  postPatch = ''
+  postPatch =
     # adding python-sbom to build-system would cause infinite recursion
-    substituteInPlace pyproject.toml \
-      --replace-fail '"python-sbom[hatch]>=0.1.2",' "" \
-      --replace-fail 'build.hooks.python-sbom = {}' ""
-  ''
-  # 100-thread contention tests exceed their hard-coded 60 s timeout
-  + lib.optionalString stdenv.hostPlatform.isRiscV64 ''
-    substituteInPlace tests/core/test_threading.py \
-      --replace-fail \
-        "@pytest.mark.timeout(60)" \
-        "@pytest.mark.timeout(600)"
-  '';
+    ''
+      substituteInPlace pyproject.toml \
+        --replace-fail '"python-sbom-backend>=0.1",' "" \
+        --replace-fail 'build-backend = "python_sbom_backend:hatchling"' 'build-backend = "hatchling.build"'
+    '';
 
   build-system = [
     hatch-fancy-pypi-readme

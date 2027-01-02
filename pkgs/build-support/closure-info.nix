@@ -55,6 +55,8 @@ stdenvNoCC.mkDerivation {
     jq
   ];
 
+  strictDeps = true;
+
   empty = rootPaths == [ ];
 
   buildCommand = ''

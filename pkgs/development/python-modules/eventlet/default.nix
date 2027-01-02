@@ -12,7 +12,6 @@
   dnspython,
   greenlet,
   isPyPy,
-  six,
 
   # tests
   iana-etc,
@@ -22,14 +21,14 @@
 
 buildPythonPackage rec {
   pname = "eventlet";
-  version = "0.41.3";
+  version = "0.41.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "eventlet";
     repo = "eventlet";
     tag = version;
-    hash = "sha256-XzTaHaDnh6h0RFMnCBJ+sp2EN/l8Tgz8rUVHUkQR8rI=";
+    hash = "sha256-IcEm6iz7nDRw+6fUNKHuyMKmqITxa0L/umlVnqAUAZ4=";
   };
 
   pythonRelaxDeps = lib.optionals isPyPy [ "greenlet" ];
@@ -42,7 +41,6 @@ buildPythonPackage rec {
   dependencies = [
     dnspython
     greenlet
-    six
   ];
 
   nativeCheckInputs = [
@@ -62,19 +60,9 @@ buildPythonPackage rec {
   '';
 
   disabledTests = [
-    # AssertionError: Expected single line "pass" in stdout
-    "test_fork_after_monkey_patch"
     # Tests requires network access
     "test_getaddrinfo"
     "test_hosts_no_network"
-    # flaky test, depends on builder performance
-    "test_server_connection_timeout_exception"
-    # broken with openssl 3.4
-    "test_ssl_close"
-    # flaky test
-    "test_send_timeout"
-    # greenlet 3.5.1 compat issue
-    "test_patcher_existing_logging_module_lock"
   ];
 
   pythonImportsCheck = [ "eventlet" ];

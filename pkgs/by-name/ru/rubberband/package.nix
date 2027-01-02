@@ -79,6 +79,11 @@ stdenv.mkDerivation (finalAttrs: {
 
   __structuredAttrs = true;
 
+  outputs = [
+    "out"
+    "dev"
+  ];
+
   meta = {
     description = "High quality software library for audio time-stretching and pitch-shifting";
     homepage = "https://breakfastquay.com/rubberband/";

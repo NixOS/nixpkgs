@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "chameleon";
-  version = "4.6.0";
+  version = "4.6.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "malthe";
     repo = "chameleon";
     tag = version;
-    hash = "sha256-zCEM5yl8Y11FbexD7veS9bFJgm30L6fsTde59m2t1ec=";
+    hash = "sha256-6DiVMfpMBlD81wVo8WR7rraX3IouaR/84eop0WWhexk=";
   };
 
   build-system = [ setuptools ];

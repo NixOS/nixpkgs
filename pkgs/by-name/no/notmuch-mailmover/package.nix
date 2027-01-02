@@ -21,8 +21,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoHash = "sha256-E3t7aWatRIc7pjLX6T8L8sNloz5H0qsTBOpKPvXbwEo=";
 
-  env.RUST_LOG = "info"; # needed for integration tests
-
   nativeBuildInputs = [
     installShellFiles
     pkg-config

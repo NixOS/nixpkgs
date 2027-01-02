@@ -7,6 +7,7 @@
   pybreaker,
   pytestCheckHook,
   redis,
+  stdenv,
   tornado,
 }:
 
@@ -30,6 +31,11 @@ buildPythonPackage rec {
     fakeredis
     pytestCheckHook
     tornado
+  ];
+
+  disabledTests = lib.optionals stdenv.hostPlatform.isRiscV64 [
+    # Racy with fakeredis, the docstring itself allows overshooting fail_max
+    "CircuitBreakerRedisConcurrencyTestCase and test_fail_max_thread_safety"
   ];
 
   meta = {

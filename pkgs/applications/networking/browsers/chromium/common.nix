@@ -102,7 +102,6 @@
   ungoogled ? false,
   ungoogled-chromium,
   # Optional dependencies:
-  libgcrypt ? null, # cupsSupport
   systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs,
   systemdLibs,
 }:
@@ -576,10 +575,7 @@ let
       libevdev
     ]
     ++ lib.optional systemdSupport systemdLibs
-    ++ lib.optionals cupsSupport [
-      libgcrypt
-      cups
-    ]
+    ++ lib.optional cupsSupport cups
     ++ [
       libpulseaudio
     ];
@@ -638,10 +634,7 @@ let
       libevdev
     ]
     ++ lib.optional systemdSupport systemdLibs
-    ++ lib.optionals cupsSupport [
-      libgcrypt
-      cups
-    ]
+    ++ lib.optional cupsSupport cups
     ++ [
       libpulseaudio
     ];
@@ -1053,12 +1046,6 @@ let
         if [ -e third_party/dawn/third_party/webgpu-cts/tools/run_deno ]; then
           chmod -x third_party/dawn/third_party/webgpu-cts/tools/run_deno
         fi
-
-        # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
-        substituteInPlace sandbox/linux/suid/client/setuid_sandbox_host.cc \
-          --replace \
-            'return sandbox_binary;' \
-            'return base::FilePath(GetDevelSandboxPath());'
 
         substituteInPlace services/audio/audio_sandbox_hook_linux.cc \
           --replace \

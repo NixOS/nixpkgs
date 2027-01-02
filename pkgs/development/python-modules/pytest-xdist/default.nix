@@ -2,7 +2,6 @@
   lib,
   buildPythonPackage,
   fetchFromGitHub,
-  fetchpatch,
   setuptools,
   setuptools-scm,
   pytestCheckHook,
@@ -15,35 +14,15 @@
 
 buildPythonPackage rec {
   pname = "pytest-xdist";
-  version = "3.8.0";
+  version = "3.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pytest-dev";
     repo = "pytest-xdist";
     tag = "v${version}";
-    hash = "sha256-2x3znm92wo8DCshf5sYK0stnESg0oVXbxsWRAaTj6oQ=";
+    hash = "sha256-sEQnesdZDzaCx7R92uP3Er4maTZYNFQF4bqTz6wz2c8=";
   };
-
-  patches = [
-    (fetchpatch {
-      name = "pytest9-compat-1.patch";
-      url = "https://github.com/pytest-dev/pytest-xdist/commit/44f4bea2652e06e7cd5d4a063aa2673b5ef701ee.patch";
-      hash = "sha256-BQfcr5f4S+e8xZP2UQwr65hp+iVzmbXYAzO/7iE9lmw=";
-    })
-    (fetchpatch {
-      name = "pytest9-compat-2.patch";
-      url = "https://github.com/pytest-dev/pytest-xdist/commit/0c984478f39d7a01aa24c061f2581bdfd071cb6a.patch";
-      hash = "sha256-zxdKy7Z0m5UB4qwmdrolSYeBUTgMe2bQkkeX+M0RRHs=";
-    })
-    (fetchpatch {
-      name = "pytest9.2-compat.patch";
-      url = "https://github.com/pytest-dev/pytest-xdist/commit/4616feb8dac8f7bc1df7567ed75010928a140a2f.patch";
-      hash = "sha256-QAiEwGUnGO+egNAZw1e3XYs0w68M5Fk6r5157XUEY3o=";
-    })
-    # https://github.com/pytest-dev/pytest-xdist/pull/1402
-    ./pytest-9.2-compat.patch
-  ];
 
   build-system = [
     setuptools

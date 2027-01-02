@@ -184,13 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
   # We use static linking, as it leads to smaller runtime closure in a simple way.
   # GnuTLS only pulls a small part of leancrypto functionality and only temporarily:
   # https://gitlab.com/gnutls/gnutls/-/merge_requests/1925
-  disallowedReferences = lib.optional (withLeancrypto && !stdenv.hostPlatform.isStatic) leancrypto;
-
-  # TODO: remove static conditional on staging
-  outputChecks = lib.optionalAttrs (withLeancrypto && stdenv.hostPlatform.isStatic) {
-    out.disallowedReferences = [ leancrypto ];
-    dev.disallowedReferences = lib.optional (!stdenv.hostPlatform.isStatic) leancrypto;
-  };
+  outputChecks.out.disallowedReferences = lib.optional withLeancrypto leancrypto;
 
   strictDeps = true;
 
@@ -199,7 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Also empty files won't work, and we want to avoid potentially impure /etc/
   preCheck = "NIX_SSL_CERT_FILE=${./dummy.crt}";
 
-  # Fixup broken libtool and pkg-config files
+  # Fixup broken pkg-config files
   preFixup =
     lib.optionalString (!isDarwin) ''
       sed ${lib.optionalString tpmSupport "-e 's,-ltspi,-L${trousers}/lib -ltspi,'"} \
@@ -208,13 +202,8 @@ stdenv.mkDerivation (finalAttrs: {
           -e 's,-lgmp,-L${gmp.out}/lib -lgmp,' \
           -i $out/lib/*.la "$dev/lib/pkgconfig/gnutls.pc"
     ''
+    # libgnutls.la would reference leancrypto in static builds
     + ''
-      # It seems only useful for static linking but basically noone does that.
-      substituteInPlace "$out/lib/libgnutls.la" \
-        --replace "-lunistring" ""
-    ''
-    # TODO: make unconditional on staging
-    + lib.optionalString stdenv.hostPlatform.isStatic ''
       rm $out/lib/libgnutls.la
     '';
 

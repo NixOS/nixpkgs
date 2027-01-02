@@ -12,11 +12,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "strace";
-  version = "7.3";
+  version = "7.4";
 
   src = fetchurl {
     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
-    hash = "sha256-UpY0xAkQiVqaHzxcHmXaLKntcvsVjfxLzInv3wXjm3I=";
+    hash = "sha256-DyX3YQCd3x2jQlcO4w682kgwajCojDaJqpn37o9OwrQ=";
   };
 
   separateDebugInfo = true;

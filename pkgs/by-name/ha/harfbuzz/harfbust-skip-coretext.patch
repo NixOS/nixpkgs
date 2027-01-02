@@ -1,0 +1,12 @@
+diff --git a/test/shape/data/in-house/tests/harfbust.tests b/test/shape/data/in-house/tests/harfbust.tests
+index ecccd452e..89c12d81a 100644
+--- a/test/shape/data/in-house/tests/harfbust.tests
++++ b/test/shape/data/in-house/tests/harfbust.tests
+@@ -1,6 +1,6 @@
+ ../fonts/HarfBust.ttf;;U+0048,U+0061,U+0072,U+0066,U+0042,U+0075,U+007A,U+007A;[H=0+1022|a=1+990|r=2+710|f=3+574|B=4+980|u=5+1022|z=6+790|z=7+790]
+ ../fonts/HarfBust.ttf;;U+0048,U+0061,U+0072,U+0066,U+0052,U+0075,U+0073,U+0074;[H=0+1022|a=1+990|r=2+710|f=3+574|R=4+976|u=5+1022|s=6+972|t=7+625]
+-@shapers=ot,coretext
++@shapers=ot
+ ../fonts/HarfBust.ttf;;U+0048,U+0061,U+0072,U+0066,U+0042,U+0075,U+0073,U+0074;[H=0+1022|a=1+990|r=2+710|f=3+574|B=4+980|u=5+1022|s=6+972|t=7+625]
+ @shapers=harfrust,uniscribe,directwrite
+ ../fonts/HarfBust.ttf;;U+0048,U+0061,U+0072,U+0066,U+0042,U+0075,U+0073,U+0074;[harfbuzz=0+1671]

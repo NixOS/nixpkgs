@@ -9,13 +9,13 @@
 
 buildPythonPackage rec {
   pname = "email-validator";
-  version = "2.3.0";
+  version = "2.4.0";
   format = "setuptools";
 
   src = fetchPypi {
     pname = "email_validator";
     inherit version;
-    hash = "sha256-n8BcN/L2z0Of9BT4/EbZF5KZdKgiRMIOsQIxumDFRCY=";
+    hash = "sha256-vkh7xQvDvYMqmFFaVaFWSdm+wG2VT6F4ZjGQcUtsTuE=";
   };
 
   dependencies = [

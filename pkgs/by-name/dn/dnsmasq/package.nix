@@ -41,16 +41,13 @@ stdenv.mkDerivation (finalAttrs: {
     sed '1i#include <linux/sockios.h>' -i src/dhcp.c
   '';
 
-  preBuild = ''
-    makeFlagsArray=("COPTS=${copts}")
-  '';
-
   makeFlags = [
     "DESTDIR="
     "BINDIR=$(out)/bin"
     "MANDIR=$(out)/man"
     "LOCALEDIR=$(out)/share/locale"
     "PKG_CONFIG=${buildPackages.pkg-config}/bin/${buildPackages.pkg-config.targetPrefix}pkg-config"
+    "COPTS=${copts}"
   ];
 
   enableParallelBuilding = true;
@@ -99,6 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
     nftables
   ];
 
+  strictDeps = true;
+
   passthru.tests = {
     prometheus-exporter = nixosTests.prometheus-exporters.dnsmasq;
 
@@ -108,6 +107,8 @@ stdenv.mkDerivation (finalAttrs: {
     kubernetes-dns-multi = nixosTests.kubernetes.dns-multi-node;
     pihole-ftl-dnsmasq = nixosTests.pihole-ftl.dnsmasq;
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Integrated DNS, DHCP and TFTP server for small networks";

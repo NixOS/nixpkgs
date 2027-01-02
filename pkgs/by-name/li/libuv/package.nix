@@ -2,6 +2,7 @@
   stdenv,
   lib,
   fetchFromGitHub,
+  fetchpatch,
   autoconf,
   automake,
   darwin,
@@ -33,6 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-AC1LS6PfieP8IjGhoIwm0WcLNIsUgULyP7V4HuvSqbg=";
   };
+
+  patches = [
+    # fix tests on i686
+    (fetchpatch {
+      url = "https://github.com/ptlomholt/libuv/commit/ae6475b807818a35d88ff09ad0a949489415d222.diff";
+      hash = "sha256-GepQjdILmTE42htyxCqbwutvgvTLSEGm7DNve4ENh9I=";
+    })
+  ];
 
   outputs = [
     "out"
@@ -66,6 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
         "tcp_bind_error_addrinuse_listen"
         # https://github.com/libuv/libuv/pull/4075#issuecomment-1935572237
         "thread_priority"
+
+        # Fails with larger values of net.core.{r,w}mem
+        # https://github.com/libuv/libuv/pull/5395
+        "pipe_write_cancel_ipc"
       ]
       ++ lib.optionals stdenv.hostPlatform.isDarwin [
         # Sometimes: timeout (no output), failed uv_listen. Someone
@@ -133,13 +146,11 @@ stdenv.mkDerivation (finalAttrs: {
         # Aborts (SIGABRT, exit 134)
         "poll_nested_epoll"
       ]
-      ++ lib.optionals (stdenv.hostPlatform.isMusl || stdenv.hostPlatform.is32bit) [
+      ++ lib.optionals stdenv.hostPlatform.isMusl [
         # The expected struct sizes for Linux are recorded against glibc.
         # uv_getnameinfo_t embeds char host[NI_MAXHOST], which is 1025 on
         # glibc but 255 on musl, and musl's pthread types differ in size
         # from glibc's on some architectures (e.g. aarch64).
-        # On 32-bit we also still use 32-bit time/offset.
-        # FIXME(time32)
         "sizeof"
       ]
       ++ lib.optionals stdenv.hostPlatform.isFreeBSD [

@@ -24,9 +24,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   checkInputs = [ bashNonInteractive ];
 
-  # Some test require the output of tracing which for some reason hides info if RUST_LOG is set to "" which it is by default
-  logLevel = "info";
-
   preCheck = ''
     patchShebangs ./tests/dummy_shell.sh
   '';

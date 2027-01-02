@@ -20,7 +20,7 @@ let
     lib.concatStringsSep "\n\n" extraCertificateStrings
   );
 
-  version = "3.131.1";
+  version = "3.135";
   meta = {
     homepage = "https://firefox-source-docs.mozilla.org/security/nss/runbooks/rootstore.html#root-store-consumers";
     description = "Bundle of X.509 certificates of public Certificate Authorities (CA)";
@@ -52,7 +52,7 @@ stdenv.mkDerivation {
         "https://hg-edge.mozilla.org/projects/nss/raw-file/${tag}/${file}"
         "https://raw.githubusercontent.com/nss-dev/nss/refs/tags/${tag}/${file}"
       ];
-    hash = "sha256-PsK00kDcEsdH6vRQBh24SvdXxIO72jAvninOtdcL5RA=";
+    hash = "sha256-bRd+M6tUszjt/uJNw4aFhYM2NnFqMgpyUTerShWScpI=";
   };
 
   unpackPhase = ''
@@ -88,16 +88,16 @@ stdenv.mkDerivation {
   '';
 
   installPhase = ''
-    install -D -t "$out/etc/ssl/certs" ca-bundle.crt
+    install -m a=r -D -t "$out/etc/ssl/certs" ca-bundle.crt
 
     # install standard PEM compatible bundle
-    install -D -t "$out/etc/ssl/certs" ca-no-trust-rules-bundle.crt
+    install -m a=r -D -t "$out/etc/ssl/certs" ca-no-trust-rules-bundle.crt
 
     # install p11-kit specific output to p11kit output
-    install -D -t "$p11kit/etc/ssl/trust-source" ca-bundle.trust.p11-kit
+    install -m a=r -D -t "$p11kit/etc/ssl/trust-source" ca-bundle.trust.p11-kit
 
     # install individual certs in unbundled output
-    install -D -t "$unbundled/etc/ssl/certs" unbundled/*.crt
+    install -m a=r -D -t "$unbundled/etc/ssl/certs" unbundled/*.crt
 
     # install hashed certs in hashed output
     # use cp as install doesn't copy symlinks

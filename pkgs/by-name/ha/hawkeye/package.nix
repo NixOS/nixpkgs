@@ -22,8 +22,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
   cargoBuildFlags = [ "--package=hawkeye" ];
   cargoTestFlags = finalAttrs.cargoBuildFlags;
 
-  logLevel = "warn";
-
   nativeCheckInputs = [
     gitMinimal
   ];

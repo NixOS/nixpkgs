@@ -46,12 +46,10 @@ buildPythonPackage (finalAttrs: {
 
   pythonImportsCheck = [ "probatio" ];
 
-  disabledTests = [
-    # AssertionError: emitted schema narrows
-    "test_emitted_openapi_never_narrows"
+  disabledTestPaths = [
+    # broken by https://github.com/NixOS/nixpkgs/pull/608223
+    "tests/test_fuzz_engine.py::test_matches_voluptuous"
   ];
-
-  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Data validation library for Python";

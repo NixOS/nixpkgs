@@ -9,6 +9,7 @@
   libx11,
   ncurses,
   pkg-config,
+  testers,
   zlib,
   x11Support ? !stdenv.hostPlatform.isDarwin,
 }:
@@ -20,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "cacalabs";
     repo = "libcaca";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-N0Lfi0d4kjxirEbIjdeearYWvStkKMyV6lgeyNKXcVw=";
   };
 
@@ -47,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
     libxext
   ];
 
+  strictDeps = true;
+
   outputs = [
     "bin"
     "dev"
@@ -55,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   configureFlags = [
-    (if x11Support then "--enable-x11" else "--disable-x11")
+    (lib.enableFeature x11Support "x11")
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Suppresses a build failure building Cocoa support due to accessing private ivar `_running`,
@@ -69,6 +72,12 @@ stdenv.mkDerivation (finalAttrs: {
     mkdir -p $dev/bin
     mv $bin/bin/caca-config $dev/bin/caca-config
   '';
+
+  passthru.tests.pkg-config = testers.hasPkgConfigModules {
+    package = finalAttrs.finalPackage;
+  };
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "http://caca.zoy.org/wiki/libcaca";
@@ -92,5 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.wtfpl;
     maintainers = [ ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [
+      "caca"
+      "caca++"
+    ];
   };
 })

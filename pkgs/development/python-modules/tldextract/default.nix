@@ -12,7 +12,6 @@
   setuptools,
   setuptools-scm,
   sybil,
-  syrupy,
 }:
 
 buildPythonPackage (finalAttrs: {
@@ -44,8 +43,10 @@ buildPythonPackage (finalAttrs: {
     pytestCheckHook
     responses
     sybil
-    syrupy
   ];
+
+  # tests upstream release automation, we don't want this
+  disabledTestPaths = [ "tests/test_release.py" ];
 
   pythonImportsCheck = [ "tldextract" ];
 

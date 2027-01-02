@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "paramiko";
-  version = "5.0.0";
+  version = "5.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "paramiko";
     repo = "paramiko";
     tag = finalAttrs.version;
-    hash = "sha256-zzbM2oGaZ5jkIN7LyDGuMAKSpSmUwpBbup6MBVdTaXA=";
+    hash = "sha256-iJJcgO3GA5eepgmh/zyY8R8SDjqcsMBryazAzb+/A8w=";
   };
 
   build-system = [ setuptools ];

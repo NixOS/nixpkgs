@@ -8,6 +8,7 @@
   gtest,
   unstableGitUpdater,
   valgrind,
+  testers,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -34,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
     # disable tests which don't build on clang-19
     # https://github.com/Tencent/rapidjson/issues/2318
     ./char_traits-clang-19-errors.diff
+
+    # Upstream PR 2432 at 1e180061197dbeb8030104e5fbe8ef86664f99ce.
+    ./CVE-2026-151564.patch
   ];
 
   postPatch = ''
@@ -86,7 +90,17 @@ stdenv.mkDerivation (finalAttrs: {
     updateScript = unstableGitUpdater {
       tagPrefix = "v";
     };
+    tests = {
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+    };
   };
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Fast JSON parser/generator for C++ with both SAX/DOM style API";
@@ -97,5 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
       lib.maintainers.dotlambda
       lib.maintainers.tobim
     ];
+    pkgConfigModules = [ "RapidJSON" ];
+    cmakeConfigModules = [ "RapidJSON" ];
   };
 })

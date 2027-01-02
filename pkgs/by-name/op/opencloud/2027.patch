@@ -1,0 +1,13 @@
+diff --git a/services/auth-guest/pkg/service/authguest/service_test.go b/services/auth-guest/pkg/service/authguest/service_test.go
+index adcf7514f1..5e281d84ef 100644
+--- a/services/auth-guest/pkg/service/authguest/service_test.go
++++ b/services/auth-guest/pkg/service/authguest/service_test.go
+@@ -129,7 +129,7 @@ func newToken(t *testing.T) (string, storage.Record) {
+ 		ShareID:     testShareID,
+ 		ShareIDHash: tok.ShareIDHash,
+ 		SecretHash:  tok.SecretHash(),
+-		Expiry:      time.Date(2026, 12, 31, 23, 59, 59, 0, time.UTC),
++		Expiry:      time.Date(2099, 12, 31, 23, 59, 59, 0, time.UTC),
+ 	}
+ 
+ 	return tok.String(), rec
