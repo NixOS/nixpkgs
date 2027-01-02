@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  fetchpatch,
   which,
   autoconf,
   automake,
@@ -25,6 +26,15 @@ stdenv.mkDerivation {
   pname = "openafs";
   version = "${version}-${kernel.modDirVersion}";
   inherit src;
+
+  patches = [
+    # linux: Use const struct mnt_idmap for inode_ops
+    (fetchpatch {
+      url = "https://gerrit.openafs.org/changes/17320/revisions/b8f9432457b74501689bad5f9f41b68ad7372ac2/patch";
+      decode = "base64 -d";
+      hash = "sha256-5qlJoFmqwS497Fk5/2PJbL+BVrjAOBHsn9jlKPEV4OI=";
+    })
+  ];
 
   __structuredAttrs = true;
   strictDeps = true;
