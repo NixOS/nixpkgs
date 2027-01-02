@@ -7,20 +7,19 @@
   which,
   libcap,
   makeWrapper,
-  nix-update-script,
   perl,
   libmnl,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openonload";
-  version = "9.0.2";
+  version = "9.2.2";
 
   src = fetchFromGitHub {
     owner = "Xilinx-CNS";
     repo = "onload";
-    rev = "v${finalAttrs.version}";
-    hash = "sha256-wyvTtOjD6fwuT2OGGhr10F0Q7hXE97mGREhq7Ns14hw=";
+    rev = "f4283aa7258cbaaf1f0c9946a67176b1b4997003";
+    hash = "sha256-kutAuqvgJ7s3bW7oHGozT9aE4jx2E7yyi6593+FMoeU=";
   };
 
   nativeBuildInputs = [
@@ -32,6 +31,8 @@ stdenv.mkDerivation (finalAttrs: {
     libcap
     libpcap
   ];
+
+  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-but-set-variable";
 
   configurePhase = ''
     runHook preConfigure
@@ -144,8 +145,6 @@ stdenv.mkDerivation (finalAttrs: {
     # is also available from other RPATH entries.
     rm -v build/gnu_x86_64/lib/cplane/*.so*
   '';
-
-  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "OpenOnLoad high performance network stack from Solarflare";

@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tcpdirect";
-  version = "9.0.2.45";
+  version = "9.2.1.5";
 
   src = fetchFromGitHub {
     owner = "Xilinx-CNS";
     repo = "tcpdirect";
     rev = "tcpdirect-${finalAttrs.version}";
-    hash = "sha256-7VQwep078hXdXE4pqGUe2CLqnPdDuWupcyuC+NCM5Ms=";
+    hash = "sha256-/sZxpi1/gh0PD70Cai1opyvCJxSzQTqllLf5KCr7Ht8=";
   };
 
   nativeBuildInputs = [
