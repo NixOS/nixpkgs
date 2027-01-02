@@ -9,12 +9,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "dwdwfsapi";
-  version = "1.2.1";
+  version = "1.3.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-NuXpSZS8a9kte5b32Nf1hkr2Q4pRputVOdlXICQ7r+I=";
+    hash = "sha256-f9msq50oVjnH7nmYFlWsWrTACj/EdZsN0uKYBpArzNA=";
   };
 
   build-system = [ hatchling ];
