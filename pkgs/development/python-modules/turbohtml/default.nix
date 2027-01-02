@@ -3,7 +3,6 @@
   coverage,
   docutils,
   fetchFromGitHub,
-  html5lib,
   httpx2,
   jinja2,
   lib,
@@ -69,7 +68,6 @@ buildPythonPackage (finalAttrs: {
   nativeCheckInputs = [
     coverage # imported in tests/test_fuzz_round_trip_cli.py
     docutils
-    html5lib
     httpx2
     jinja2
     pyperf
@@ -89,6 +87,16 @@ buildPythonPackage (finalAttrs: {
     "tests/_html/url/test_idna.py"
     "tests/conformance"
     "tests/url/test_idna.py"
+    # tests depend on insecure html5lib
+    "tests/query/test_xslt.py"
+    "tests/test_fuzz_html5lib_reference.py"
+    "tests/test_fuzz_html5lib_templates.py"
+    "tests/test_fuzz_js_names_reader.py"
+    "tests/test_fuzz_round_trip_checks.py"
+    "tests/test_fuzz_round_trip_cli.py"
+    "tests/test_fuzz_sanitize_oracles.py"
+    "tests/test_fuzz_sanitize_oracles_cli.py"
+    "tests/test_fuzz_target_edges.py"
   ];
 
   disabledTests = [

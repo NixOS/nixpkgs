@@ -54,6 +54,10 @@ buildPythonPackage {
       conform to the WHATWG HTML specification, as is implemented by all
       major web browsers.
     '';
+    knownVulnerabilities = [
+      # affects bleach because they vendor html5lib
+      "GHSA-gj48-438w-jh9v"
+    ];
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [
       prikhi

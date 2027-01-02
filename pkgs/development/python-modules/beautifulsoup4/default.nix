@@ -68,7 +68,9 @@ buildPythonPackage rec {
   nativeCheckInputs = [
     pytestCheckHook
   ]
-  ++ lib.concatAttrValues optional-dependencies;
+  ++ lib.filter (p: p.meta.knownVulnerabilities or [ ] == [ ]) (
+    lib.concatAttrValues optional-dependencies
+  );
 
   disabledTests = [
     # fail with latest libxml, by not actually rejecting
