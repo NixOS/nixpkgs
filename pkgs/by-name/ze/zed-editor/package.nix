@@ -2,6 +2,7 @@
   lib,
   rustPlatform,
   fetchFromGitHub,
+  fetchpatch,
   cmake,
   pkg-config,
   protobuf,
@@ -116,6 +117,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
     tag = "v${finalAttrs.version}";
     hash = "sha256-/bZjcpmOZG18KfIeGY0tcJ1RBvnbWj3vofp3HKMAEQA=";
   };
+
+  patches = [
+    # Remove a config option that cargo-about 0.9.1 and later reject
+    # https://github.com/zed-industries/zed/pull/68694
+    (fetchpatch {
+      url = "https://github.com/zed-industries/zed/commit/f13b3028e5f033c3c250544f161428400252b7bf.patch?full_index=1";
+      hash = "sha256-86+Wg9SIsTLZiijsXCTVdo/7lU9+eeQ+IwAnuX9sSOs=";
+    })
+  ];
 
   postPatch =
     # Disable upstream's rustflags overrides to avoid linker issues
