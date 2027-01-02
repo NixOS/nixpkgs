@@ -2,6 +2,7 @@
   fetchurl,
   lib,
   stdenv,
+  bashNonInteractive,
   autoconf,
   automake,
   libtool,
@@ -18,13 +19,19 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-RCXDf0meLfGnvjM0roUg/XYhRzPZ2f6XsvunHRxM9js=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoconf
     automake
     libtool
   ];
 
-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+  buildInputs = [
+    bashNonInteractive # Shebangs of bigloo.sh and the other scripts
+  ]
+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
     libunistring
   ];
 
