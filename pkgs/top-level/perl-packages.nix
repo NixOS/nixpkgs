@@ -19,6 +19,7 @@
   fetchDebianPatch,
   fetchFromGitHub,
   fetchFromGitLab,
+  replaceVars,
   perl,
   nixosTests,
 }:
@@ -26674,18 +26675,18 @@ with self;
       url = "mirror://cpan/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz";
       hash = "sha256-G2Rj0KW3NuzaOTMQxeS9BVCDFJNxF7f0m0yQ7PGkbN4=";
     };
+    patches = [
+      (replaceVars ../development/perl-modules/Net-SSLeay-paths.patch {
+        bin = lib.getBin buildPackages.openssl;
+        lib = lib.getLib pkgs.openssl;
+        include = lib.getInclude pkgs.openssl;
+      })
+    ];
     buildInputs = [
       pkgs.openssl
       pkgs.zlib
     ];
     doCheck = false; # Test performs network access.
-    preConfigure = ''
-      mkdir openssl
-      ln -s ${lib.getLib pkgs.openssl}/lib openssl
-      ln -s ${pkgs.openssl.bin}/bin openssl
-      ln -s ${pkgs.openssl.dev}/include openssl
-      export OPENSSL_PREFIX=$(realpath openssl)
-    '';
     meta = {
       description = "Perl bindings for OpenSSL and LibreSSL";
       license = lib.licenses.artistic2;
