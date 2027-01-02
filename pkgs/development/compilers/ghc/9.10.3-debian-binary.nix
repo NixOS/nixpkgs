@@ -20,9 +20,15 @@
 assert stdenv.targetPlatform == stdenv.hostPlatform;
 
 let
-  version = "9.6.6";
+  version = "9.10.3";
 
   useLLVM = !(import ./common-have-ncg.nix { inherit lib stdenv version; });
+
+  # Debian's binaries use 16 KiB page size, while PatchELF defaults to 64 KiB. Not sure why...
+  patchelfFlags = lib.optionals stdenv.hostPlatform.isLoongArch64 [
+    "--page-size"
+    "16384"
+  ];
 
   # GHC upstream doesn't release bindist tarballs for some platforms.
   # We're using Debian's binary package, and patching it into a usable-in-Nixpkgs state.
@@ -31,10 +37,10 @@ let
       toolPrefix = "loongarch64-linux-gnu-";
       src = {
         urls = [
-          "http://ftp.ports.debian.org/debian-ports/pool-loong64/main/g/ghc/ghc_9.6.6-4+b1_loong64.deb"
-          "https://snapshot.debian.org/archive/debian-ports/20250222T020536Z/pool-loong64/main/g/ghc/ghc_9.6.6-4+b1_loong64.deb"
+          "https://deb.debian.org/debian/pool/main/g/ghc/ghc_9.10.3-4_loong64.deb"
+          "https://snapshot.debian.org/archive/debian/20261225T123334Z/pool/main/g/ghc/ghc_9.10.3-4_loong64.deb"
         ];
-        sha256 = "f14b5e3c8e6bd233b5be8e72c369fea0644f2a804d7636f930c05b4abf77d57f";
+        sha256 = "sha256-ClzH/xxcjT1CfzZ2LRicWf/C5gBWadHOtnoMwhQcbr0=";
       };
       exePathForLibraryCheck = null;
       archSpecificLibraries = [
@@ -60,10 +66,10 @@ let
       toolPrefix = "powerpc64-linux-gnu-";
       src = {
         urls = [
-          "http://ftp.ports.debian.org/debian-ports/pool-ppc64/main/g/ghc/ghc_9.6.6-4_ppc64.deb"
-          "https://snapshot.debian.org/archive/debian-ports/20250917T193713Z/pool-ppc64/main/g/ghc/ghc_9.6.6-4_ppc64.deb"
+          "http://ftp.ports.debian.org/debian-ports/pool-ppc64/main/g/ghc/ghc_9.10.3-4_ppc64.deb"
+          "https://snapshot.debian.org/archive/debian-ports/20261225T123334Z/pool-ppc64/main/g/ghc/ghc_9.10.3-4_ppc64.deb"
         ];
-        sha256 = "722cc301b6ba70b342e5e3d9d0671440bcd749cd2f13dcccbd23c3f6a6060171";
+        sha256 = "sha256-megrH0Uvdasu+qbxgfk26bfY5HGd0D+frhRuuX5ipRA=";
       };
       exePathForLibraryCheck = null;
       archSpecificLibraries = [
@@ -89,12 +95,12 @@ let
       toolPrefix = "riscv64-linux-gnu-";
       src = {
         urls = [
-          "https://deb.debian.org/debian/pool/main/g/ghc/ghc_9.6.6-4_riscv64.deb"
-          "https://snapshot.debian.org/archive/debian/20250218T211057Z/pool/main/g/ghc/ghc_9.6.6-4_riscv64.deb"
+          "https://deb.debian.org/debian/pool/main/g/ghc/ghc_9.10.3-4_riscv64.deb"
+          "https://snapshot.debian.org/archive/debian/20261225T123334Z/pool/main/g/ghc/ghc_9.10.3-4_riscv64.deb"
         ];
-        sha256 = "01ff1fdec9e7581b05998b216399b316c41bdbbc813e3379c7f7a38223550ad0";
+        sha256 = "sha256-MxZOWdSvX2E9rCmmWrvVXxLevhlhuwA0Fhc0BwD/UZA=";
       };
-      exePathForLibraryCheck = "ghc-debian-binary-9.6.6/usr/lib/ghc/bin/ghc-9.6.6";
+      exePathForLibraryCheck = "ghc-debian-binary-9.10.3/usr/lib/ghc/bin/ghc-9.10.3";
       archSpecificLibraries = [
         {
           nixPackage = gmp;
@@ -130,7 +136,6 @@ let
     targetPackages.stdenv.cc.bintools
     coreutils # for cat
   ]
-  # GHC 9.6 has no NCG for riscv64, it uses LLVM.
   ++ lib.optionals useLLVM [
     (replaceVarsWith {
       name = "subopt";
@@ -223,7 +228,7 @@ stdenv.mkDerivation (finalAttrs: {
     +
       # Rename needed libraries and binaries, fix interpreter
       lib.optionalString stdenv.hostPlatform.isLinux ''
-        find . -type f -executable -exec patchelf \
+        find . -type f -executable -exec patchelf ${lib.escapeShellArgs patchelfFlags} \
             --interpreter ${stdenv.cc.bintools.dynamicLinker} {} \;
       '';
 
@@ -273,11 +278,21 @@ stdenv.mkDerivation (finalAttrs: {
       substituteInPlace $out/lib/ghc/lib/settings \
         --replace-fail ${debUsed.toolPrefix}gcc gcc \
         --replace-fail ${debUsed.toolPrefix}g++ g++ \
-        --replace-fail ${debUsed.toolPrefix}ld ld \
+        --replace-warn /usr/bin/${debUsed.toolPrefix}ld ld \
         --replace-fail ${debUsed.toolPrefix}ar ar \
         --replace-fail ${debUsed.toolPrefix}ranlib ranlib \
-        --replace-fail llc-18 llc \
-        --replace-fail opt-18 opt
+        --replace-fail llc-21 llc \
+        --replace-fail opt-21 opt
+    ''
+    # Debian switched to LLVM's assembler and linker on loongarch64-linux since 9.10.3-4.
+    # We patch the settings to use GCC's equivalents instead.
+    + lib.optionalString stdenv.hostPlatform.isLoongArch64 ''
+      substituteInPlace "$out/lib/ghc/lib/settings" \
+        --replace-fail "clang-21" "gcc" \
+        --replace-fail "/usr/bin/ld.lld" "ld"
+
+      substituteInPlace "$out/lib/ghc/lib/settings" "$out/bin/hsc2hs-ghc-${version}" \
+        --replace-fail "-fuse-ld=lld " ""
     '';
 
   # On Linux, use patchelf to modify the executables so that they can
@@ -298,7 +313,7 @@ stdenv.mkDerivation (finalAttrs: {
         for p in $(find "$out/lib" -type f -executable); do
           if isELF "$p"; then
             echo "Patchelfing $p"
-            patchelf --set-rpath "\$ORIGIN:\$ORIGIN/../.." $p
+            patchelf ${lib.escapeShellArgs patchelfFlags} --set-rpath "\$ORIGIN:\$ORIGIN/../.." $p
           fi
         done
       ''
