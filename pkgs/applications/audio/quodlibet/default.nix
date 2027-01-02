@@ -50,6 +50,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   version = "4.7.1";
   pyproject = true;
 
+  # the Python distribution is called quodlibet, only the derivation pname carries the variant suffix
+  dontCheckPythonMetadata = tag != "";
+
   outputs = [
     "out"
     "doc"
