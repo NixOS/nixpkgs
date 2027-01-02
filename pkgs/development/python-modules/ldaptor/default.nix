@@ -11,12 +11,12 @@
 
 buildPythonPackage rec {
   pname = "ldaptor";
-  version = "21.2.0";
+  version = "26.0.0";
   format = "setuptools";
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-jEnrGTddSqs+W4NYYGFODLF+VrtaIOGHSAj6W+xno1g=";
+    hash = "sha256-jNV1tGjYe3dbHGxrDX+axLeUEHrIP/wEZn0DqSvr47w=";
   };
 
   propagatedBuildInputs = [
@@ -42,6 +42,7 @@ buildPythonPackage rec {
   meta = {
     description = "Pure-Python Twisted library for LDAP";
     homepage = "https://github.com/twisted/ldaptor";
+    changelog = "https://github.com/twisted/ldaptor/releases/tag/v${version}";
     license = lib.licenses.mit;
     maintainers = [ ];
   };
