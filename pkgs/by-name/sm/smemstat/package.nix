@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "smemstat";
-  version = "0.02.13";
+  version = "0.02.14";
 
   src = fetchFromGitHub {
     owner = "ColinIanKing";
     repo = "smemstat";
     rev = "V${finalAttrs.version}";
-    hash = "sha256-wxgw5tPdZAhhISbay8BwoL5zxZJV4WstDpOtv9umf54=";
+    hash = "sha256-z5sydtOThNm2b7XpsbdmS8o6VEw1w0kGeLtIYfXTrSo=";
   };
 
   buildInputs = [ ncurses ];
