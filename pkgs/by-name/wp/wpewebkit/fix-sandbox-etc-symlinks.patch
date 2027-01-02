@@ -1,0 +1,34 @@
+--- a/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
++++ b/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
+@@ -202,6 +202,21 @@
+     }
+ }
+ 
++// A file in /etc that is a symbolic link out of it, to a folder the sandbox does not have
++// (/etc/fonts -> /.host-etc/fonts, in a container with the host's /etc mounted elsewhere),
++// dangles there: /etc and the store are all it binds. Its first target gets what it
++// resolves to.
++static void bindEtcSymlinkTarget(Vector<CString>& args, const char* path)
++{
++    GUniquePtr<char> target(g_file_read_link(path, nullptr));
++    if (!target || !g_path_is_absolute(target.get()) || g_str_has_prefix(target.get(), "/etc/"))
++        return;
++    auto realPath = FileSystem::realPath(String::fromUTF8(path));
++    if (realPath.isEmpty() || realPath == String::fromUTF8(target.get()) || !g_file_test(realPath.utf8().data(), G_FILE_TEST_EXISTS))
++        return;
++    args.appendList<CString>({ "--ro-bind-try", realPath.utf8(), target.get() });
++}
++
+ static void bindIfExists(Vector<CString>& args, const CStringView& path, BindFlags bindFlags = BindFlags::ReadOnly)
+ {
+     const ASCIILiteral bindType = [&] () {
+@@ -906,6 +921,9 @@
+ 
+     bindSymlinksRealPath(sandboxArgs, "/etc/resolv.conf"_s);
+     bindSymlinksRealPath(sandboxArgs, "/etc/localtime"_s);
++    bindEtcSymlinkTarget(sandboxArgs, "/etc/resolv.conf");
++    bindEtcSymlinkTarget(sandboxArgs, "/etc/localtime");
++    bindEtcSymlinkTarget(sandboxArgs, "/etc/fonts");
+ 
+     // xdg-desktop-portal defaults to assuming you are host application with
+     // full permissions unless it can identify you as a snap or flatpak.
