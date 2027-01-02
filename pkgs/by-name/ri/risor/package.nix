@@ -8,17 +8,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "risor";
-  version = "2.1.0";
+  version = "2.3.0";
 
   src = fetchFromGitHub {
     owner = "deepnoodle-ai";
     repo = "risor";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-SXUaSJmtWul4LYRdoxv4lXBB4HHp62xrWbEchI691YY=";
+    hash = "sha256-KYqaDV0x0jvFOzMMxqzIRAli1tU+40Oyp1SNyPretEg=";
   };
 
   proxyVendor = true;
-  vendorHash = "sha256-WUvCzdDSsCan4K568k53oveYIzFQCxFi2B9gQEaeFEM=";
+  vendorHash = "sha256-4V6MwqZu7gMiC6Ro+l3tH2xX6p+0kChBHf6dVm62NYQ=";
 
   subPackages = [
     "cmd/risor"
