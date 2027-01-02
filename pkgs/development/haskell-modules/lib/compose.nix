@@ -445,13 +445,7 @@ rec {
       '';
     });
 
-  /*
-    Use the gold linker. Deprecated: gold is deprecated in GNU binutils and
-    will be removed from Nixpkgs. GHC uses ld.bfd by default.
-  */
-  linkWithGold = lib.warn "haskell.lib.linkWithGold is deprecated, since the gold linker is deprecated in GNU binutils and will be removed from Nixpkgs. Drop the call to use GHC's default linker." (
-    appendConfigureFlag "--ghc-option=-optl-fuse-ld=gold --ld-option=-fuse-ld=gold --with-ld=ld.gold"
-  );
+  linkWithGold = throw "haskell.lib.linkWithGold has been removed, since the gold linker has been removed from GNU binutils in Nixpkgs. Drop the call to use GHC's default linker."; # Added 2026-12-03
 
   /*
     link executables statically against haskell libs to reduce
