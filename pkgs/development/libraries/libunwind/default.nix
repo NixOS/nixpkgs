@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libunwind";
-  version = "1.8.3";
+  version = "1.10.0";
 
   src = fetchFromGitHub {
     owner = "libunwind";
     repo = "libunwind";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ed+FUPApDxNHxznXMhiTeNr8yRxRDSCyJJdIhouGNho=";
+    hash = "sha256-b9S6agHTIqb+6VnoQJPJTfJbSN0DJLInjPKwPLYp3oo=";
   };
 
   postPatch =

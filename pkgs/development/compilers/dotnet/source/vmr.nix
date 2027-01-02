@@ -1,7 +1,6 @@
 {
   llvmPackages_20,
   lib,
-  fetchFromGitHub,
   fetchurl,
   dotnetCorePackages,
   jq,
@@ -67,27 +66,6 @@ let
 
   _icu = if isDarwin then darwin.ICU else icu;
 
-  _libunwind =
-    if isDarwin then
-      libunwind
-    else
-      libunwind.overrideAttrs (
-        old:
-        if (lib.versionAtLeast old.version "1.10") then
-          lib.warn "dotnet/source/vmr: using original libunwind. override can be removed" { }
-        else
-          rec {
-            version = "1.10.0-rc2";
-
-            src = fetchFromGitHub {
-              owner = "libunwind";
-              repo = "libunwind";
-              tag = "v${version}";
-              hash = "sha256-v1gWgy3IZfWGdhyOHKvSYlBrohN2DNtUgOJNVxdxOak=";
-            };
-          }
-      );
-
   version = release;
 
   runtimeDeps =
@@ -106,7 +84,7 @@ let
       krb5
     ]
     ++ lib.optionals (lib.versionAtLeast version "10") [
-      _libunwind
+      libunwind
       rapidjson
     ]
     ++ lib.optionals (lib.versionAtLeast version "11") [
