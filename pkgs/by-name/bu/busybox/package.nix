@@ -133,7 +133,8 @@ stdenv'.mkDerivation (finalAttrs: {
       hash = "sha256-BNAF25DpkxjJpu2nA0chOwPuadPzVUcaoAJMLRQCUik=";
     })
   ]
-  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch;
+  ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) ./clang-cross.patch
+  ++ lib.optional stdenv.hostPlatform.isElbrus ./remove-x86-hwaccel.patch;
 
   separateDebugInfo = true;
 
