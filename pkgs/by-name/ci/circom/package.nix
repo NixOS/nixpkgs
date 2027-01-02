@@ -6,16 +6,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "circom";
-  version = "2.2.3";
+  version = "2.3.0";
 
   src = fetchFromGitHub {
     owner = "iden3";
     repo = "circom";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-om9rLaQAimbBQx3kl+OlRpewqYcEEu0MiudaFfSDI2A=";
+    hash = "sha256-ANYz4hmFvW56O6ZxKAU7GQ2Bsm1jRlikupj0MDYgvsM=";
   };
 
-  cargoHash = "sha256-h7jdcSXQ0qcsWcG7d0nb2iQCsQmXFj9hO5NAptwVe28=";
+  cargoHash = "sha256-NbSrz+NL1HriEAXFy7D7GiB2tqvd11rMpGeijcD1SHI=";
   doCheck = false;
 
   meta = {
