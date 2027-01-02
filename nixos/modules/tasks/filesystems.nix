@@ -23,7 +23,6 @@ let
     mkMerge
     mkOption
     optional
-    optionalAttrs
     optionalString
     toposort
     types
@@ -243,15 +242,62 @@ let
 
     };
 
-  # Makes sequence of `specialMount device mountPoint options fsType` commands.
-  # `systemMount` should be defined in the sourcing script.
-  makeSpecialMounts =
-    mounts:
-    pkgs.writeText "mounts.sh" (
-      concatMapStringsSep "\n" (mount: ''
-        specialMount "${mount.device}" "${mount.mountPoint}" "${concatStringsSep "," mount.options}" "${mount.fsType}"
-      '') mounts
-    );
+  # Sync mount options with systemd's src/shared/mount-setup.c: mount_table.
+  # Only mount points where we differ from systemd's defaults are listed.
+  # systemd-remount-fs applies them to the API file systems.
+  runtimeFileSystems =
+    lib.mapAttrsToList
+      (
+        mountPoint: fs:
+        fs
+        // {
+          inherit mountPoint;
+          device = fs.fsType;
+          noCheck = true;
+        }
+      )
+      (
+        removeAttrs {
+          "/dev" = {
+            fsType = "devtmpfs";
+            options = [
+              "nosuid"
+              "strictatime"
+              "mode=755"
+              "size=${config.boot.devSize}"
+            ];
+          };
+          "/dev/shm" = {
+            fsType = "tmpfs";
+            options = [
+              "nosuid"
+              "nodev"
+              "strictatime"
+              "mode=1777"
+              "size=${config.boot.devShmSize}"
+            ];
+          };
+          "/run" = {
+            fsType = "tmpfs";
+            options = [
+              "nosuid"
+              "nodev"
+              "strictatime"
+              "mode=755"
+              "size=${config.boot.runSize}"
+            ];
+          };
+          # To hold secrets that shouldn't be written to disk
+          "/run/keys" = {
+            fsType = "ramfs";
+            options = [
+              "nosuid"
+              "nodev"
+              "mode=750"
+            ];
+          };
+        } (map (fs: fs.mountPoint) fileSystems)
+      );
 
   makeFstabEntries =
     let
@@ -325,6 +371,12 @@ in
 
 {
 
+  imports = [
+    (lib.mkRemovedOptionModule [ "boot" "specialFileSystems" ] ''
+      systemd mounts the API file systems. To change their mount options, define them in `fileSystems`, for example `fileSystems."/dev/shm"`.
+    '')
+  ];
+
   ###### interface
 
   options = {
@@ -385,16 +437,6 @@ in
         and their state. The set form may be used together with `lib.mkForce` to
         explicitly disable support for specific filesystems, e.g. to disable ZFS
         with an unsupported kernel.
-      '';
-    };
-
-    boot.specialFileSystems = mkOption {
-      default = { };
-      type = types.attrsOf (types.submodule coreFileSystemOpts);
-      apply = lib.filterAttrs (_: fs: fs.enable);
-      internal = true;
-      description = ''
-        Special filesystems that are mounted very early during boot.
       '';
     };
 
@@ -482,9 +524,6 @@ in
 
     # Export for use in other modules
     system.build.fileSystems = fileSystems;
-    system.build.earlyMountScript = makeSpecialMounts (toposort fsBefore (
-      attrValues config.boot.specialFileSystems
-    )).result;
 
     boot.supportedFilesystems = map (fs: fs.fsType) fileSystems;
 
@@ -515,6 +554,7 @@ in
 
         # Filesystems.
         ${makeFstabEntries fileSystems { }}
+        ${makeFstabEntries runtimeFileSystems { }}
 
         ${optionalString (config.swapDevices != [ ]) "# Swap devices."}
         ${flip concatMapStrings config.swapDevices (sw: "${sw.realDevice} none swap ${swapOptions sw}\n")}
@@ -537,81 +577,6 @@ in
       "d /run/keys 0750 root ${toString config.ids.gids.keys}"
       "z /run/keys 0750 root ${toString config.ids.gids.keys}"
     ];
-
-    # Sync mount options with systemd's src/core/mount-setup.c: mount_table.
-    boot.specialFileSystems = {
-      # To hold secrets that shouldn't be written to disk
-      "/run/keys" = {
-        fsType = "ramfs";
-        options = [
-          "nosuid"
-          "nodev"
-          "mode=750"
-        ];
-      };
-    }
-    // optionalAttrs (!config.boot.isContainer) {
-      # systemd-nspawn populates /sys by itself, and remounting it causes all
-      # kinds of weird issues (most noticeably, waiting for host disk device
-      # nodes).
-      "/sys" = {
-        fsType = "sysfs";
-        options = [
-          "nosuid"
-          "noexec"
-          "nodev"
-        ];
-      };
-    }
-    // optionalAttrs (!config.boot.isNspawnContainer) {
-      "/proc" = {
-        fsType = "proc";
-        options = [
-          "nosuid"
-          "noexec"
-          "nodev"
-        ];
-      };
-      "/run" = {
-        fsType = "tmpfs";
-        options = [
-          "nosuid"
-          "nodev"
-          "strictatime"
-          "mode=755"
-          "size=${config.boot.runSize}"
-        ];
-      };
-      "/dev" = {
-        fsType = "devtmpfs";
-        options = [
-          "nosuid"
-          "strictatime"
-          "mode=755"
-          "size=${config.boot.devSize}"
-        ];
-      };
-      "/dev/shm" = {
-        fsType = "tmpfs";
-        options = [
-          "nosuid"
-          "nodev"
-          "strictatime"
-          "mode=1777"
-          "size=${config.boot.devShmSize}"
-        ];
-      };
-      "/dev/pts" = {
-        fsType = "devpts";
-        options = [
-          "nosuid"
-          "noexec"
-          "mode=620"
-          "ptmxmode=0666"
-          "gid=${toString config.ids.gids.tty}"
-        ];
-      };
-    };
 
   };
 

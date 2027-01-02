@@ -20,25 +20,7 @@ let
     sourceProg:
     pkgs.pkgsStatic.callPackage ./wrapper.nix {
       inherit sourceProg;
-
-      # glibc definitions of insecure environment variables
-      #
-      # We extract the single header file we need into its own derivation,
-      # so that we don't have to pull full glibc sources to build wrappers.
-      #
-      # They're taken from pkgs.glibc so that we don't have to keep as close
-      # an eye on glibc changes. Not every relevant variable is in this header,
-      # so we maintain a slightly stricter list in wrapper.c itself as well.
-      unsecvars = lib.overrideDerivation (pkgs.srcOnly pkgs.glibc) (
-        { name, ... }:
-        {
-          name = "${name}-unsecvars";
-          installPhase = ''
-            mkdir $out
-            cp sysdeps/generic/unsecvars.h $out
-          '';
-        }
-      );
+      inherit (pkgs.glibc) unsecvars_header; # need to inherit from pkgs instead of pkgsStatic, glibc on musl breaks for some reason
     };
 
   fileModeType =
@@ -181,6 +163,8 @@ in
     (lib.mkRemovedOptionModule [ "security" "setuidPrograms" ] "Use security.wrappers instead")
   ];
 
+  meta.maintainers = with lib.maintainers; [ grimmauld ];
+
   ###### interface
 
   options = {
@@ -289,6 +273,9 @@ in
         umount = mkSetuidRoot "${lib.getBin pkgs.util-linux}/bin/umount";
       };
 
+    # Expose them so it'd be easier to inspect them without building the full system
+    system.build.securityWrappers = lib.mapAttrs (_: wrap: securityWrapper wrap.source) wrappers;
+
     # Make sure our wrapperDir exports to the PATH env variable when
     # initializing the shell
     environment.extraInit = ''
@@ -348,7 +335,7 @@ in
 
         if [ -L ${wrapperDir} ]; then
           # Atomically replace the symlink
-          # See https://axialcorps.com/2013/07/03/atomically-replacing-files-and-directories/
+          # See https://axialcorps.wordpress.com/2013/07/03/atomically-replacing-files-and-directories/
           old=$(readlink -f ${wrapperDir})
           if [ -e "${wrapperDir}-tmp" ]; then
             rm --force --recursive "${wrapperDir}-tmp"
