@@ -13,12 +13,12 @@
 
 buildPythonPackage rec {
   pname = "svglib";
-  version = "2.2.0";
+  version = "2.6.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-veXF+bDgkfHiELiq/doHpJvY6/IcDpDWc4OmZcg1l6w=";
+    hash = "sha256-W4y1zN50sZ61h52v4m4ARqcb72RXH0ZlYYAJ/fN1eik=";
   };
 
   build-system = [ hatchling ];
