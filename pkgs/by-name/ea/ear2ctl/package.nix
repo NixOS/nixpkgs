@@ -4,6 +4,7 @@
   fetchFromGitLab,
   pkg-config,
   dbus,
+  testers,
   nix-update-script,
 }:
 
@@ -24,7 +25,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   buildInputs = [ dbus ];
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests.version = testers.testVersion {
+      package = finalAttrs.finalPackage;
+      version = "${finalAttrs.meta.mainProgram} ${finalAttrs.version}";
+    };
+  };
 
   meta = {
     description = "Linux controller for the Nothing Ear (2)";
