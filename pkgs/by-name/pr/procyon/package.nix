@@ -63,6 +63,8 @@ stdenv.mkDerivation rec {
       --add-flags "-jar $out/share/procyon/procyon-decompiler.jar"
   '';
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "Suite of Java metaprogramming tools including a Java decompiler";
     homepage = "https://github.com/mstrobel/procyon/";

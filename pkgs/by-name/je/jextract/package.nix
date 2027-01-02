@@ -33,6 +33,8 @@ stdenv.mkDerivation {
     ./copy_lib_clang.patch
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   doCheck = true;
 
   gradleCheckTask = "verify";

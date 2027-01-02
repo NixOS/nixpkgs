@@ -37,6 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   gradleBuildTask = "assemble";
 
+  __darwinAllowLocalNetworking = true;
+
   doCheck = true;
 
   installPhase = ''
