@@ -4,8 +4,7 @@
   fetchFromGitHub,
   cmake,
   ninja,
-  mbedtlsSupport ? true,
-  mbedtls,
+  openssl_4_1,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -22,18 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [
     cmake
     ninja
-  ]
-  ++ lib.optionals mbedtlsSupport [ mbedtls ];
+    openssl_4_1
+  ];
 
-  buildInputs = lib.optionals mbedtlsSupport [ mbedtls ];
+  buildInputs = [ openssl_4_1 ];
 
   cmakeFlags = [
     "-G Ninja"
     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-  ]
-  ++ lib.optionals mbedtlsSupport [
-    "-DMBEDTLS_ROOT_DIR=${mbedtls}"
     "-DNNG_ENABLE_TLS=ON"
+    "-DNNG_TLS_ENGINE=openssl"
   ];
 
   meta = {
