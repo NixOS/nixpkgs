@@ -1,7 +1,7 @@
 {
   lib,
   stdenv,
-  libretls,
+  libressl,
   openssl,
   fetchzip,
   pkg-config,
@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   buildInputs = [
-    libretls
+    libressl
     openssl
     libxcrypt
   ];
