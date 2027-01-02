@@ -1,8 +1,8 @@
 {
     "26.4.1": {
-        "hash": "sha256-T7Q1DxsPGaqzsPBGe38MJgey0U9LKSC4YF7vNbLCjiA=",
-        "version": "26.4.1-81",
-        "url": "https://fill-data.papermc.io/v1/objects/4fb4350f1b0f19aab3b0f0467b7f0c2607b2d14f4b2920b8605eef35b2c28e20/paper-26.4.1-81.jar",
+        "hash": "sha256-4uMfRp9/cqe0RvcTQOvcNhtEB4z0B+fcAQcox9HxK0s=",
+        "version": "26.4.1-110",
+        "url": "https://fill-data.papermc.io/v1/objects/e2e31f469f7f72a7b446f71340ebdc361b44078cf407e7dc010728c7d1f12b4b/paper-26.4.1-110.jar",
         "javaVersion": 25
     },
     "26.4": {
@@ -12,9 +12,9 @@
         "javaVersion": 25
     },
     "26.3": {
-        "hash": "sha256-ex7eB+zQet6jtvofZDik4Fya14hDBvn5FSnnAr5mxCU=",
-        "version": "26.3-277",
-        "url": "https://fill-data.papermc.io/v1/objects/7b1ede07ecd07adea3b6fa1f6438a4e05c9ad7884306f9f91529e702be66c425/paper-26.3-277.jar",
+        "hash": "sha256-HaL02stlgUTh9XQ74aXz2mcMCjGmeGfc/Y0ZyvtGfCc=",
+        "version": "26.3-280",
+        "url": "https://fill-data.papermc.io/v1/objects/1da2f4dacb658144e1f5743be1a5f3da670c0a31a67867dcfd8d19cafb467c27/paper-26.3-280.jar",
         "javaVersion": 25
     },
     "26.2": {
