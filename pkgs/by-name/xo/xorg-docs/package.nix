@@ -7,11 +7,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xorg-docs";
-  version = "1.7.3";
+  version = "1.7.4";
 
   src = fetchurl {
     url = "mirror://xorg/individual/doc/xorg-docs-${finalAttrs.version}.tar.xz";
-    hash = "sha256-KKLy7rXZ/1i4WWH/Pte6qvH/oTLiqB+LK7l8tJm83e8=";
+    hash = "sha256-werEw+JrCnhK8tn+L+UrT4OT9QAC9tGQvEwybH6JfoE=";
   };
 
   strictDeps = true;
