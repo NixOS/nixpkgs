@@ -246,6 +246,7 @@ in
     services.udev.packages = [ cfg.package ];
 
     systemd.packages = [ cfg.package ];
+    systemd.services.upower.restartTriggers = [ config.environment.etc."UPower/UPower.conf".source ];
 
     environment.etc."UPower/UPower.conf".text = lib.generators.toINI { } {
       UPower = {
