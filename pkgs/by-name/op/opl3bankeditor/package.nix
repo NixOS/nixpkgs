@@ -12,14 +12,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "opl3bankeditor";
-  version = "1.5.1-unstable-2026-09-28";
+  version = "1.5.1-unstable-2026-12-24";
 
   src = fetchFromGitHub {
     owner = "Wohlstand";
     repo = "opl3bankeditor";
-    rev = "5c4f5d1770f1d67a6af54fc3a5ea4e9adc9c1996";
+    rev = "db399a954aacea2a36c6f76dad301d6e9fb6634a";
     fetchSubmodules = true;
-    hash = "sha256-BEFZzf+dtaRsAsUk0r5Fxg1oENE+wU4z4cj2L6UR2AE=";
+    hash = "sha256-ZjpkfBIMGDauFFYbPzgAFeLD6eRvaPV7RC4xWWpkwDI=";
   };
 
   nativeBuildInputs = [
