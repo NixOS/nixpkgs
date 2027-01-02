@@ -19,16 +19,15 @@ vscode-utils.buildVscodeMarketplaceExtension {
   ];
 
   postPatch = ''
-    # Patch 'packages.json' so that the expected '__metadata' field exists.
-    # This works around observed extension load failure on vscode's attempt
-    # to rewrite 'packages.json' with this new information.
+    # Prepopulate extension identity metadata for the read-only package.
+    # An installedTimestamp without a size triggers VS Code's size migration,
+    # which follows the temp symlink and tries to rewrite package.json.
     print_jq_query() {
         cat <<"EOF"
     .__metadata = {
       "id": "6c2f1801-1e7f-45b2-9b5c-7782f1e076e8",
       "publisherId": "ac8eb7c9-3e59-4b39-8040-f0484d8170ce",
-      "publisherDisplayName": "Microsoft",
-      "installedTimestamp": 0
+      "publisherDisplayName": "Microsoft"
     }
     EOF
     }
