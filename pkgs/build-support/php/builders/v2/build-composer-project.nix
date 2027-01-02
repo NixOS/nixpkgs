@@ -88,24 +88,29 @@ let
         '';
 
       composerVendor =
-        args.composerVendor or (php.mkComposerVendor {
-          inherit (finalAttrs)
-            pname
-            src
-            vendorHash
-            version
-            composerNoDev
-            composerNoPlugins
-            composerNoScripts
-            composerStrictValidation
-            dontCheckForBrokenSymlinks
-            ;
-          inherit
-            php
-            composer
-            composerLock
-            ;
-        });
+        args.composerVendor or (php.mkComposerVendor (
+          {
+            inherit (finalAttrs)
+              pname
+              src
+              vendorHash
+              version
+              composerNoDev
+              composerNoPlugins
+              composerNoScripts
+              composerStrictValidation
+              dontCheckForBrokenSymlinks
+              ;
+            inherit
+              php
+              composer
+              composerLock
+              ;
+          }
+          // lib.optionalAttrs (finalAttrs ? composerFlags) {
+            inherit (finalAttrs) composerFlags;
+          }
+        ));
 
       # Projects providing a lockfile from upstream can be automatically updated.
       passthru = passthru // {

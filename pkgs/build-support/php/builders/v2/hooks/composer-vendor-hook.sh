@@ -5,15 +5,6 @@ source @phpScriptUtils@
 
 declare -g out
 declare -g composerLock
-declare -g composerNoDev
-declare -g composerNoPlugins
-declare -g composerNoScripts
-
-declare -ga composerFlags=()
-
-[[ -n "${composerNoDev-1}" ]] && composerFlags+=(--no-dev)
-[[ -n "${composerNoPlugins-1}" ]] && composerFlags+=(--no-plugins)
-[[ -n "${composerNoScripts-1}" ]] && composerFlags+=(--no-scripts)
 
 preConfigureHooks+=(composerVendorConfigureHook)
 preBuildHooks+=(composerVendorBuildHook)
@@ -33,13 +24,16 @@ composerVendorConfigureHook() {
   fi
 
   if [[ ! -f "composer.lock" ]]; then
+    local -a flagsArray=()
+    appendComposerFlags flagsArray
+
     echo "No 'composer.lock' found. Updating dependencies to generate one..."
     composer \
       --no-cache \
       --no-install \
       --no-interaction \
       --no-progress \
-      "${composerFlags[@]}" \
+      "${flagsArray[@]}" \
       update
 
     if [[ -f "composer.lock" ]]; then
@@ -77,13 +71,16 @@ composerVendorBuildHook() {
 
   setComposerEnvVariables
 
+  local -a flagsArray=()
+  appendComposerFlags flagsArray
+
   echo -e "\e[32mInstalling Composer dependencies to '${COMPOSER_VENDOR_DIR}'...\e[0m"
   composer \
     --no-cache \
     --no-interaction \
     --no-progress \
     --no-autoloader \
-    "${composerFlags[@]}" \
+    "${flagsArray[@]}" \
     install
 
   # Clarified: We remove it because we only want the 'vendor' folder here, not the bins yet.

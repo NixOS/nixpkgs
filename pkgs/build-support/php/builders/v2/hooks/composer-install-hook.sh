@@ -4,16 +4,6 @@ declare -g out
 declare -g pname
 declare -g composerVendor
 
-declare -g composerNoDev
-declare -g composerNoPlugins
-declare -g composerNoScripts
-
-declare -ga composerFlags=()
-
-[[ -n "${composerNoDev-1}" ]] && composerFlags+=(--no-dev)
-[[ -n "${composerNoPlugins-1}" ]] && composerFlags+=(--no-plugins)
-[[ -n "${composerNoScripts-1}" ]] && composerFlags+=(--no-scripts)
-
 preConfigureHooks+=(composerInstallConfigureHook)
 preBuildHooks+=(composerInstallBuildHook)
 preCheckHooks+=(composerInstallCheckHook)
@@ -72,6 +62,9 @@ composerInstallBuildHook() {
     fi
   done
 
+  local -a flagsArray=()
+  appendComposerFlags flagsArray
+
   # Run install when composer.lock is available; otherwise dump the autoloader
   # since composerVendorBuildHook installs with --no-autoloader.
   # e.g., php-codesniffer doesn't need a composer.lock file.
@@ -81,14 +74,14 @@ composerInstallBuildHook() {
       --no-cache \
       --no-interaction \
       --no-progress \
-      "${composerFlags[@]}" \
+      "${flagsArray[@]}" \
       install
   else
     echo -e "\e[32mNo 'composer.lock' found, dumping Composer autoloader...\e[0m"
     COMPOSER_DISABLE_NETWORK=1 composer \
       --no-cache \
       --no-interaction \
-      "${composerFlags[@]}" \
+      "${flagsArray[@]}" \
       dump-autoload
   fi
 

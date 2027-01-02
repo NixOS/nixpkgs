@@ -1,7 +1,18 @@
 # shellcheck shell=bash
 
 declare -g version
+declare -g composerNoDev
+declare -g composerNoPlugins
+declare -g composerNoScripts
 declare -g -i composerStrictValidation="${composerStrictValidation:-0}"
+
+appendComposerFlags() {
+  local -n _composerFlagsTarget="$1"
+  [[ -n "${composerNoDev-1}" ]] && _composerFlagsTarget+=(--no-dev)
+  [[ -n "${composerNoPlugins-1}" ]] && _composerFlagsTarget+=(--no-plugins)
+  [[ -n "${composerNoScripts-1}" ]] && _composerFlagsTarget+=(--no-scripts)
+  concatTo "$1" composerFlags
+}
 
 setComposerRootVersion() {
   if [[ -n "${version-}" ]]; then
