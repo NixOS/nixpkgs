@@ -1,43 +1,41 @@
 {
+  installFonts,
   lib,
-  stdenv,
+  stdenvNoCC,
   fetchurl,
   dpkg,
 }:
 
-let
-  version = "20030809";
-in
-stdenv.mkDerivation {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "kochi-substitute";
-  inherit version;
+  version = "20030809";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchurl {
-    url = "mirror://debian/pool/main/t/ttf-kochi/ttf-kochi-gothic_${version}-15_all.deb";
-    sha256 = "6e2311cd8e880a9328e4d3eef34a1c1f024fc87fba0dce177a0e1584a7360fea";
+    url = "mirror://debian/pool/main/t/ttf-kochi/ttf-kochi-gothic_${finalAttrs.version}-15_all.deb";
+    hash = "sha256-biMRzY6ICpMo5NPu80ocHwJPyH+6Dc4Xeg4VhKc2D+o=";
   };
 
   src2 = fetchurl {
-    url = "mirror://debian/pool/main/t/ttf-kochi/ttf-kochi-mincho_${version}-15_all.deb";
-    sha256 = "91ce6c993a3a0f77ed85db76f62ce18632b4c0cbd8f864676359a17ae5e6fa3c";
+    url = "mirror://debian/pool/main/t/ttf-kochi/ttf-kochi-mincho_${finalAttrs.version}-15_all.deb";
+    sha256 = "sha256-kc5smTo6D3fthdt29izhhjK0wMvY+GRnY1mheuXm+jw=";
   };
 
-  nativeBuildInputs = [ dpkg ];
+  nativeBuildInputs = [
+    installFonts
+    dpkg
+  ];
 
   unpackCmd = ''
     dpkg-deb --fsys-tarfile $src | tar xf - ./usr/share/fonts/truetype/kochi/kochi-gothic-subst.ttf
     dpkg-deb --fsys-tarfile $src2 | tar xf - ./usr/share/fonts/truetype/kochi/kochi-mincho-subst.ttf
   '';
 
-  installPhase = ''
-    mkdir -p $out/share/fonts/truetype
-    cp ./share/fonts/truetype/kochi/kochi-gothic-subst.ttf $out/share/fonts/truetype/
-    cp ./share/fonts/truetype/kochi/kochi-mincho-subst.ttf $out/share/fonts/truetype/
-  '';
-
   outputHashAlgo = "sha256";
   outputHashMode = "recursive";
-  outputHash = "10hcrf51npc1w2jsz5aiw07dgw96vs4wmsz4ai9zyaswipvf8ddy";
+  outputHash = "sha256-vjXk9o1cK/9TVOTryoneJvHXDuBRla+l4IFdG4rLDII=";
 
   meta = {
     description = "Japanese font, a free replacement for MS Gothic and MS Mincho";
@@ -50,4 +48,4 @@ stdenv.mkDerivation {
     license = lib.licenses.wadalab;
     maintainers = [ ];
   };
-}
+})
