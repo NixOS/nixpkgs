@@ -4,6 +4,7 @@
   fetchFromGitHub,
   go-swag,
   versionCheckHook,
+  unzip,
   dbip-country-lite,
   formats,
   nix-update-script,
@@ -49,13 +50,13 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "nezha";
-  version = "2.12.1";
+  version = "2.15.1";
 
   src = fetchFromGitHub {
     owner = "nezhahq";
     repo = "nezha";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nSIdEF+1LJ7qJ8zyR1OeHX1rVkzlb0YiKhRSnr0UAAA=";
+    hash = "sha256-/TZvVbGVMjTwkcDHfpat15Vjyu93QvHimFYoW+i7wC0=";
   };
 
   proxyVendor = true;
@@ -95,7 +96,7 @@ buildGoModule (finalAttrs: {
     GOROOT=''${GOROOT-$(go env GOROOT)} swag init --pd -d cmd/dashboard -g main.go -o cmd/dashboard/docs
   '';
 
-  vendorHash = "sha256-eZshu/Q9kyqlPrwA+y0ixaWerBl3JbgqQPmEbsSErZM=";
+  vendorHash = "sha256-A5lfk6xNi2jeZrFjwQ2oF4D7QmsB9WcMxwogPm+Dwow=";
 
   ldflags = [
     "-s"
@@ -103,7 +104,11 @@ buildGoModule (finalAttrs: {
   ];
 
   __darwinAllowLocalNetworking = true; # TestOptionalAuth_PATWithoutScopeIsDenied
-  checkFlags = "-skip=^TestSplitDomainSOA$";
+  nativeCheckInputs = [ unzip ];
+  checkFlags = [
+    # TestBuiltInFrontendTemplatesPinArchiveSHA256 expects dist.zip sha256s, whereas nixpkgs embeds Nix-built themes
+    "-skip=^TestSplitDomainSOA$|^TestBuiltInFrontendTemplatesPinArchiveSHA256$"
+  ];
 
   postInstall = ''
     mv $out/bin/dashboard $out/bin/nezha
