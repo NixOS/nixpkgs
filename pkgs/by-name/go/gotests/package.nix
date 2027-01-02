@@ -6,13 +6,13 @@
 
 buildGoModule (finalAttrs: {
   pname = "gotests";
-  version = "1.10.0";
+  version = "1.10.1";
 
   src = fetchFromGitHub {
     owner = "cweill";
     repo = "gotests";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-S7/m+D2jpKQHh07Xdq/0itccGHGNZQr2O1aWpaXCw/Y=";
+    sha256 = "sha256-v7EKDc5j2YxXjpgc7GbO3DCwzPKSKiydxR7XEA69e+c=";
   };
 
   vendorHash = "sha256-eflitwlIWcyR6vBna3YjHpeNjGMbFJJjXpk9NXuR2+I=";
