@@ -58,6 +58,7 @@ let
     writeRustBin
     writeText
     writeTOML
+    writeXML
     writeYAML
     ;
 
@@ -579,6 +580,14 @@ recurseIntoAttrs {
         %YAML 1.1
         ---
         hello: world
+      '';
+    };
+
+    xml = expectDataEqual {
+      file = writeXML "data.xml" { hello = "world"; };
+      expected = ''
+        <?xml version="1.0" encoding="utf-8"?>
+        <hello>world</hello>
       '';
     };
   };

@@ -1364,6 +1364,8 @@ rec {
       fsi = writeBash "fsi" ''
         set -euo pipefail
         export HOME=$NIX_BUILD_TOP/.home
+        mkdir -p "$HOME"
+        export DOTNET_CLI_HOME="$HOME"
         export DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
         export DOTNET_CLI_TELEMETRY_OPTOUT=1
         export DOTNET_NOLOGO=1
