@@ -1,0 +1,23 @@
+There is no fundamental reason to compile crt stuff with -no-pie.
+On at least NetBSD this can cause build failures for monolithic GCC
+during configure along the lines of:
+
+  ld.bfd: /build/build/./gcc/crtbegin.o: relocation R_X86_64_32 against hidden
+  symbol `__TMC_END__' can not be used when making a PIE object
+  ld.bfd: failed to set dynamic section sizes: bad value
+
+--- a/libgcc/Makefile.in
++++ b/libgcc/Makefile.in
+@@ -298,11 +298,9 @@ override CFLAGS := $(filter-out -fprofile-generate -fprofile-use,$(CFLAGS))
+ INTERNAL_CFLAGS = $(CFLAGS) $(LIBGCC2_CFLAGS) $(HOST_LIBGCC2_CFLAGS) \
+ 		  $(INCLUDES) @set_have_cc_tls@ @set_use_emutls@
+ 
+-NO_PIE_CFLAGS = @NO_PIE_CFLAGS@
+-
+ # Options to use when compiling crtbegin/end.
+ CRTSTUFF_CFLAGS = -O2 $(GCC_CFLAGS) $(INCLUDES) $(MULTILIB_CFLAGS) -g0 \
+-  $(NO_PIE_CFLAGS) -finhibit-size-directive -fno-inline -fno-exceptions \
++  -finhibit-size-directive -fno-inline -fno-exceptions \
+   -fno-zero-initialized-in-bss -fno-toplevel-reorder -fno-tree-vectorize \
+   -fbuilding-libgcc -fno-stack-protector $(FORCE_EXPLICIT_EH_REGISTRY) \
+   $(INHIBIT_LIBC_CFLAGS) $(USE_TM_CLONE_REGISTRY)
