@@ -28,14 +28,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "ppsspp";
-  version = "2.0.1";
+  version = "2.0.2";
 
   src = fetchFromGitHub {
     owner = "hrydgard";
     repo = "ppsspp";
     tag = "v${finalAttrs.version}";
     fetchSubmodules = true;
-    hash = "sha256-zX4kR2D/qOr5VlIUFkCU7YgpLBu4TOiSktLWB6YbApY=";
+    hash = "sha256-e0814yszZbAKc0nQAyvzpaPZQvnlwEAl34eI22NkR28=";
   };
 
   nativeBuildInputs = [

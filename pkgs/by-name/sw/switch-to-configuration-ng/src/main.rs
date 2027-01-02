@@ -230,6 +230,15 @@ fn parse_os_release() -> Result<HashMap<String, String>> {
     }))
 }
 
+/// Whether os-release describes NixOS or a derivative of it.
+fn is_nixos(os_release: &HashMap<String, String>) -> bool {
+    ["ID", "ID_LIKE"]
+        .iter()
+        .filter_map(|key| os_release.get(*key))
+        .flat_map(|value| value.trim_matches(['"', '\'']).split_whitespace())
+        .any(|id| id == "nixos")
+}
+
 fn do_pre_switch_check(command: &str, toplevel: &Path, action: &Action) -> Result<()> {
     let mut cmd_split = command.split_whitespace();
     let Some(argv0) = cmd_split.next() else {
@@ -1818,7 +1827,6 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
     let old_toplevel = Path::new("/run/current-system")
         .canonicalize()
         .unwrap_or_else(|_| PathBuf::from("/run/current-system"));
-    let distro_id = required_env("DISTRO_ID")?;
     let pre_switch_check = required_env("PRE_SWITCH_CHECK")?;
     let install_bootloader = required_env("INSTALL_BOOTLOADER")?;
     let new_systemd = PathBuf::from(required_env("SYSTEMD")?);
@@ -1837,16 +1845,7 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
 
     let os_release = parse_os_release().context("Failed to parse os-release")?;
 
-    let distro_id_re = Regex::new(format!("^\"?{distro_id}\"?$").as_str())
-        .context("Invalid regex for distro ID")?;
-
-    // This is a NixOS installation if it has /etc/NIXOS or a proper /etc/os-release.
-    if !Path::new("/etc/NIXOS").is_file()
-        && !os_release
-            .get("ID")
-            .map(|id| distro_id_re.is_match(id))
-            .unwrap_or_default()
-    {
+    if !is_nixos(&os_release) {
         eprintln!("This is not a NixOS installation!");
         die();
     }
@@ -2805,6 +2804,30 @@ mod tests {
 
     fn loaded_from_user_dir(fragment: &Path, toplevel: &Path) -> bool {
         super::loaded_from(fragment.to_str().unwrap(), super::UnitScope::User, toplevel)
+    }
+
+    #[test]
+    fn is_nixos() {
+        for (id, id_like, expected) in [
+            (Some("nixos"), None, true),
+            (Some("\"nixos\""), None, true),
+            (Some("\"my-distro\""), Some("nixos"), true),
+            (Some("foo"), Some("\"bar nixos\""), true),
+            (Some("debian"), None, false),
+            (Some("ubuntu"), Some("debian"), false),
+            (Some("foo"), Some("notnixos"), false),
+            (None, None, false),
+        ] {
+            let os_release = [("ID", id), ("ID_LIKE", id_like)]
+                .into_iter()
+                .filter_map(|(key, value)| Some((key.to_string(), value?.to_string())))
+                .collect();
+            assert_eq!(
+                super::is_nixos(&os_release),
+                expected,
+                "ID={id:?} ID_LIKE={id_like:?}"
+            );
+        }
     }
 
     #[test]

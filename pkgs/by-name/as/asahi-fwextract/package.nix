@@ -41,6 +41,7 @@ python3.pkgs.buildPythonApplication rec {
     homepage = "https://github.com/AsahiLinux/asahi-installer";
     license = lib.licenses.mit;
     maintainers = [ ];
+    teams = [ lib.teams.asahi ];
     mainProgram = "asahi-fwextract";
     platforms = [ "aarch64-linux" ];
   };

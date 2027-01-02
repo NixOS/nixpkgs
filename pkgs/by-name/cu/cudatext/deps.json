@@ -16,8 +16,8 @@
   },
   "ATSynEdit": {
     "owner": "Alexey-T",
-    "rev": "2026.12.16.1",
-    "hash": "sha256-Vo+usmxnrItDhlZRH5ylD07VGC5wPyuXURYN7Lt3dhs="
+    "rev": "2026.12.27",
+    "hash": "sha256-6SzsRHmdcV9AqTIAYhTW8hTDWGhkCi9lScv3549bENo="
   },
   "ATSynEdit_Cmp": {
     "owner": "Alexey-T",
@@ -26,13 +26,13 @@
   },
   "EControl": {
     "owner": "Alexey-T",
-    "rev": "2026.12.15.2",
-    "hash": "sha256-T/3aJihuJfXZb6momlj5VDuGMJ7fg1d17H64auibQ28="
+    "rev": "2026.12.27",
+    "hash": "sha256-RaVmyILO6/gvhbs/xbhvw11V9FGkv+hzSbZBY99UtIU="
   },
   "ATSynEdit_Ex": {
     "owner": "Alexey-T",
-    "rev": "2026.12.16.1",
-    "hash": "sha256-wTTTarVqgG8m1reiOWioLe1UZJDf7OZGX7AW+W7bp7I="
+    "rev": "2026.12.27",
+    "hash": "sha256-VkwAwXuvlNUJlYREQBokMCfeId5hAbRpQycLUP9tRmE="
   },
   "Python-for-Lazarus": {
     "owner": "Alexey-T",

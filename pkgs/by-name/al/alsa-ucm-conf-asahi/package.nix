@@ -36,6 +36,7 @@ let
       changelog = "https://github.com/AsahiLinux/alsa-ucm-conf-asahi/releases/tag/${finalAttrs.src.tag}";
       license = lib.licenses.bsd3;
       maintainers = [ ];
+      teams = [ lib.teams.asahi ];
       platforms = [ "aarch64-linux" ];
     };
   });

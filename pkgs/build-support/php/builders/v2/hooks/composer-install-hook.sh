@@ -20,6 +20,8 @@ preBuildHooks+=(composerInstallBuildHook)
 preCheckHooks+=(composerInstallCheckHook)
 preInstallHooks+=(composerInstallInstallHook)
 
+fixupOutputHooks+=('if [[ -n "${dontPatchELF-}" ]] && declare -F patchELF > /dev/null; then patchELF "$prefix/bin"; fi')
+
 # shellcheck source=/dev/null
 source @phpScriptUtils@
 
@@ -75,7 +77,7 @@ composerInstallBuildHook() {
   # e.g., php-codesniffer doesn't need a composer.lock file.
   if [[ -f "composer.lock" ]]; then
     echo -e "\e[32mEnsuring Composer dependencies are locked to 'composer.lock'...\e[0m"
-    composer \
+    COMPOSER_DISABLE_NETWORK=1 composer \
       --no-cache \
       --no-interaction \
       --no-progress \

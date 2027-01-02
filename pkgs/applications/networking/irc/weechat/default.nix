@@ -106,11 +106,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
 
 stdenv.mkDerivation rec {
   pname = "weechat";
-  version = "4.10.6";
+  version = "4.10.7";
 
   src = fetchurl {
     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
-    hash = "sha256-kUJjeS5mklLgwL4PTWcaGCk078K+SrcVduWtdTy8Sgk=";
+    hash = "sha256-d3RizUb+DPIu6a9gqUOhnsmFWy83wk5dbaZ3aSJRA7Y=";
   };
 
   patches = [

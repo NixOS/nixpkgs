@@ -1,29 +1,29 @@
 {
   lib,
-  python3,
+  python3Packages,
   fetchPypi,
 }:
 
-python3.pkgs.buildPythonApplication (finalAttrs: {
+python3Packages.buildPythonApplication (finalAttrs: {
   pname = "kerbrute";
   version = "0.0.2";
-  format = "setuptools";
+  pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
     hash = "sha256-ok/yttRSkCaEdV4aM2670qERjgDBll6Oi3L5TV5YEEA=";
   };
 
-  # This package does not have any tests
-  doCheck = false;
+  build-system = with python3Packages; [ setuptools ];
 
-  propagatedBuildInputs = with python3.pkgs; [
+  dependencies = with python3Packages; [
     impacket
   ];
 
-  installCheckPhase = ''
-    $out/bin/kerbrute --version
-  '';
+  # This package does not have any tests
+  doCheck = false;
+
+  pythonImportsCheck = [ "kerbrute" ];
 
   meta = {
     homepage = "https://github.com/TarlogicSecurity/kerbrute";

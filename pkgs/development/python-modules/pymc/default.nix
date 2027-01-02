@@ -12,7 +12,6 @@
   better-optimize,
   cachetools,
   cloudpickle,
-  matplotlib,
   numpy,
   pandas,
   pytensor,
@@ -24,14 +23,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pymc";
-  version = "6.5.1";
+  version = "6.5.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pymc-devs";
     repo = "pymc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-jL+3Pq6//WjaaQBVdOCERH75SmbSugHBBvXFDDTrszk=";
+    hash = "sha256-iHSdAVCuAG/XLzk8PpCG0R8AjXGZ8m6ExJUkrRCnZFw=";
   };
 
   build-system = [
@@ -39,17 +38,11 @@ buildPythonPackage (finalAttrs: {
     versioneer
   ];
 
-  pythonRelaxDeps = [
-    "cachetools"
-  ];
   dependencies = [
     arviz
     better-optimize
     cachetools
     cloudpickle
-    # `matplotlib` is an undeclared runtime dependency: the default (`progressbar = True`) sampling
-    # path imports it in `pymc/progress_bar/rich_progress.py`.
-    matplotlib
     numpy
     pandas
     pytensor

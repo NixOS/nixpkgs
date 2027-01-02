@@ -18,7 +18,7 @@ let
   # Only the attic-client crate builds against the Nix C++ libs
   # This derivation is also used to build the server
   needNixInclude = lib.elem "attic-client" crates;
-  nix = nixVersions.nix_2_34;
+  nix = nixVersions.nix_2_35;
 in
 
 rustPlatform.buildRustPackage {
@@ -39,14 +39,12 @@ rustPlatform.buildRustPackage {
     installShellFiles
   ];
 
-  buildInputs = [
-    boost
-  ]
-  ++ lib.optionals needNixInclude [ nix ]
-  ++ lib.optionals (lib.elem "attic-server" crates) [
-    sqlite
-    zstd
-  ];
+  buildInputs =
+    lib.optionals needNixInclude [ nix ]
+    ++ lib.optionals (lib.elem "attic-server" crates) [
+      sqlite
+      zstd
+    ];
 
   cargoBuildFlags = map (c: "--package=${c}") crates;
   cargoHash = "sha256-UGgM78QEWJ2QgbQhxEI+yLYXH6T4ey+1oenPTMlJ3GU=";

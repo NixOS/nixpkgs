@@ -2,10 +2,14 @@
   stdenvNoCC,
   lib,
   fetchzip,
+  installFonts,
 }:
 stdenvNoCC.mkDerivation {
   pname = "catamaran";
   version = "0-unstable-2024-03-02";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchzip {
     url = "https://www.1001fonts.com/download/catamaran.zip";
@@ -15,14 +19,7 @@ stdenvNoCC.mkDerivation {
 
   stripRoot = false;
 
-  installPhase = ''
-    runHook preInstall
-
-    mkdir -p $out/share/fonts/truetype
-    mv *.ttf $out/share/fonts/truetype/
-
-    runHook postInstall
-  '';
+  nativeBuildInputs = [ installFonts ];
 
   meta = {
     homepage = "https://fonts.google.com/specimen/Catamaran";

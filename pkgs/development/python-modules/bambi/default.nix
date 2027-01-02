@@ -89,10 +89,6 @@ buildPythonPackage (finalAttrs: {
     # ValueError: dtype attribute is not a valid dtype instance
     "test_vonmises_regression"
 
-    # AssertionError: assert (<xarray.DataArray 'yield' ()> Size: 1B\narray(False) & <xarray.DataArray 'yield' ()> Size: 1B\narray(False))
-    # https://github.com/bambinos/bambi/issues/888
-    "test_beta_regression"
-
     # Failing since blackjax was updated to 1.4
     # ValueError: cannot select an axis to squeeze out which has size not equal to one,
     # got shape=(4, 2) and dimensions=(0,)

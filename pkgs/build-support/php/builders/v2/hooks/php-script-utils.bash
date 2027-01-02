@@ -20,7 +20,7 @@ setComposerEnvVariables() {
 }
 
 checkComposerValidate() {
-  command="composer validate --strict --quiet --no-interaction --no-check-all --no-check-lock"
+  command="composer validate --strict --no-ansi --no-interaction --no-check-all --no-check-lock"
   if ! $command; then
     echo
     echo -e "\e[31mERROR: composer files validation failed\e[0m"
@@ -45,7 +45,7 @@ checkComposerValidate() {
     fi
   fi
 
-  command="composer validate --strict --no-ansi --no-interaction --quiet --no-check-all --check-lock"
+  command="composer validate --strict --no-ansi --no-interaction --no-check-all --check-lock"
   if ! $command; then
     echo
     echo -e "\e[31mERROR: composer files validation failed\e[0m"

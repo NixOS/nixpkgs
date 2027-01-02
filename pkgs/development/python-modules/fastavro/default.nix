@@ -17,14 +17,14 @@
 
 buildPythonPackage rec {
   pname = "fastavro";
-  version = "1.12.2";
+  version = "1.16.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fastavro";
     repo = "fastavro";
     tag = version;
-    hash = "sha256-UeOfYM03Htqrh+lpBKWiAPgZTv63jpO/FZZRMSgW5Ug=";
+    hash = "sha256-LmprFuyr1uK28O78auZr79YIjy22uU/UnLXDj49HDsw=";
   };
 
   preBuild = ''

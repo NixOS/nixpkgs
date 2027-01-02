@@ -6879,7 +6879,6 @@ broken-packages:
   - typed-encoding # failure in job https://hydra.nixos.org/build/233208093 at 2023-09-02
   - typed-fsm # failure in Running phase: configurePhase in job https://hydra.nixos.org/build/357015851 at 2026-12-23
   - typed-gui # failure in job https://hydra.nixos.org/build/309817848 at 2025-10-15
-  - typed-process-effectful # failure in job https://hydra.nixos.org/build/236684332 at 2023-10-04
   - typed-protocols-doc # failure in job https://hydra.nixos.org/build/311460024 at 2025-11-02
   - typed-session # failure in job https://hydra.nixos.org/build/270089993 at 2024-08-31
   - typed-session-state-algorithm # failure in job https://hydra.nixos.org/build/273462641 at 2024-10-01

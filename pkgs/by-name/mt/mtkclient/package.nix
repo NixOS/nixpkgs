@@ -39,6 +39,9 @@ python3Packages.buildPythonApplication rec {
 
     # Dependencies for stage1 kamakiri payloads
     gcc-arm-embedded
+
+    # mtkclient is occasionally sloppy with version numbers
+    python3Packages.pyprojectVersionPatchHook
   ];
 
   pythonImportsCheck = [ "mtkclient" ];

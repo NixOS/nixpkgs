@@ -56,14 +56,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   checkType = "debug";
 
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=^v([0-9.]+)$" ]; };
 
   meta = {
     description = "Headless command-line Steam client";
     homepage = "https://github.com/Drackrath/Aurelia";
     changelog = "https://github.com/Drackrath/Aurelia/releases/tag/${finalAttrs.src.tag}";
     license = lib.licenses.gpl3Plus;
-    maintainers = with lib.maintainers; [ keenanweaver ];
+    maintainers = with lib.maintainers; [
+      keenanweaver
+      iedame
+    ];
     platforms = lib.platforms.unix;
     mainProgram = "aurelia";
   };

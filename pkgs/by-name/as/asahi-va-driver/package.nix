@@ -52,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
       flokli
       sempiternal-aurora
     ];
+    teams = [ lib.teams.asahi ];
     platforms = lib.platforms.linux;
   };
 })

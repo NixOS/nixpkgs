@@ -22,14 +22,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "thunar-vcs-plugin";
-  version = "0.4.0";
+  version = "0.5.0";
 
   src = fetchFromGitLab {
     domain = "gitlab.xfce.org";
     owner = "thunar-plugins";
     repo = "thunar-vcs-plugin";
     tag = "thunar-vcs-plugin-${finalAttrs.version}";
-    hash = "sha256-VuTTao46/3JNzCHv7phCC8DCy9rjlEcMuGmGiIOSsMM=";
+    hash = "sha256-O4+Ik2I5VWCBUqFIu/lprueSE+P6vj55EacWQ+1JSNI=";
   };
 
   strictDeps = true;
