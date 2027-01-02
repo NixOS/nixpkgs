@@ -62,6 +62,7 @@ in
             "-automigrate"
             "-listen"
             "${cfg.address}:${toString cfg.port}"
+            "-automigrate"
           ]
           ++ lib.optionals cfg.proxy [
             "-tls"
