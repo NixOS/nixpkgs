@@ -167,7 +167,13 @@ builtins.attrValues pkgs.tree-sitter-grammars.derivations
 
 ## Building WebAssembly Parsers
 
-`buildGrammar` builds a native `$out/parser`.
+`buildGrammar` builds a native `$out/parser` shared object.
+On static package sets it installs a `$out/lib/libtree-sitter-<language>.a` archive instead, since shared objects cannot be built there:
+
+```nix
+pkgsStatic.tree-sitter.builtGrammars.tree-sitter-c
+```
+
 To build grammars as WebAssembly instead, use the `wasm32-wasip1` cross package set, which installs `$out/parser.wasm`:
 
 ```nix
