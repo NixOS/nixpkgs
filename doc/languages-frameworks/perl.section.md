@@ -154,3 +154,18 @@ The output can be pasted into `pkgs/top-level/perl-packages.nix` or wherever els
 ### Cross-compiling modules {#ssec-perl-cross-compilation}
 
 Nixpkgs has experimental support for cross-compiling Perl modules. In many cases, it will just work out of the box, even for modules with native extensions. Sometimes, however, the Makefile.PL for a module may (indirectly) import a native module. In that case, you will need to make a stub for that module that will satisfy the Makefile.PL and install it into `lib/perl5/site_perl/cross_perl/${perl.version}`. See the `postInstall` for `DBI` for an example.
+
+### Shifted line numbers in tests {#ssec-perl-shifted-line-numbers}
+
+`buildPerlPackage` packages modules with a line inserted after any shebang to insert the path of dependencies. Some Perl modules perform unit tests that rely on exact line numbering which will be broken by this extra line.
+
+When encountering such a situation, the best course of action is to simply remove the offending test in the `preCheck` hook like so:
+
+```nix
+{
+  preCheck = ''
+    # Remove tests with hardcoded line numbers.
+    rm t/test-exact-line-numbers.t
+  '';
+}
+```

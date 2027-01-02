@@ -1001,6 +1001,9 @@
   "ssec-cosmic-settings-fallback": [
     "index.html#ssec-cosmic-settings-fallback"
   ],
+  "ssec-perl-shifted-line-numbers": [
+    "index.html#ssec-perl-shifted-line-numbers"
+  ],
   "ssec-stdenv-dependencies": [
     "index.html#ssec-stdenv-dependencies"
   ],
