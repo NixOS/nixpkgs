@@ -16,6 +16,7 @@
 
   # optional-dependencies
   cvxopt,
+  slycot,
 
   # tests
   numpydoc,
@@ -60,9 +61,8 @@ buildPythonPackage (finalAttrs: {
   ];
 
   optional-dependencies = {
-    # slycot is not in nixpkgs
-    # slycot = [ slycot ];
     cvxopt = [ cvxopt ];
+    slycot = [ slycot ];
   };
 
   nativeCheckInputs = [
