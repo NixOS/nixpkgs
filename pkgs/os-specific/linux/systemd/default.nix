@@ -540,6 +540,9 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.mesonOption "system-gid-max" "999")
     (lib.mesonOption "tty-gid" "3") # tty in NixOS has gid 3
 
+    # Set /dev/kvm udev mode to a more secure default
+    (lib.mesonOption "dev-kvm-mode" "0660")
+
     # DNS/DNSSEC
     (lib.mesonOption "ntp-servers" "0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org")
 
