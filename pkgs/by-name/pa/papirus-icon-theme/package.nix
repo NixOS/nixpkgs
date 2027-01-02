@@ -27,12 +27,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   ];
 
   propagatedBuildInputs = [
-    kdePackages.breeze-icons
+    kdePackages.breeze-icons.out
     hicolor-icon-theme
   ];
-
-  # breeze-icons propagates qtbase
-  dontWrapQtApps = true;
 
   dontDropIconThemeCache = true;
 
