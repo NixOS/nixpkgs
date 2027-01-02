@@ -4,6 +4,7 @@
   fetchFromGitHub,
   fetchpatch2,
   autoAddDriverRunpath,
+  bashInteractive,
   cmake,
   ninja,
   pkg-config,
@@ -12,7 +13,6 @@
   python3,
   shaderc,
   nixosTests,
-  rustPlatform,
   spirv-headers,
   vulkan-headers,
   vulkan-loader,
@@ -40,15 +40,16 @@ assert lib.assertMsg (
   ] <= 1
 ) "skippy-native-runtime: at most one GPU backend may be enabled";
 let
-  # The MeshLLM release; mesh-llm's update script refreshes these hashes.
+  # The Skippy release mesh-llm pins; mesh-llm's update script refreshes these hashes.
   release = {
-    version = "0.80.0";
-    hash = "sha256-XvLNOr29Vew9lIU245htmTmvMxBtFgZc6H4acdeHg9E=";
+    version = "0.80.13";
+    hash = "sha256-fjLiQ3Mnzxx3HggT2ZSpPdaflYZ5XmeEZ1B/lyvWgNo=";
     # The bNNNNN tag of the llama.cpp commit this release pins.
-    llamaCppHash = "sha256-E+sPENtKV7VerB1TOOeDIsMbEdUQ2k+5AgLsM93TJjw=";
-    llamaCppBuild = "12340";
-    # Cargo vendor hash of the release's lockfile (shared with mesh-llm).
-    cargoHash = "sha256-IrwiVrsNmA395R3YqKTLkT0RBYGnx2gb0gaCW8Xvyfo=";
+    llamaCppHash = "sha256-hc4/BYzHJoWlbvrwUUKCQKZIP7dcDVtw0CPzEg/oloU=";
+    llamaCppBuild = "12843";
+    # The whisper.cpp commit this release pins, built into libllama for speech recognition.
+    whisperCppRev = "231638a0717b7822784297e5980965ffcec05810";
+    whisperCppHash = "sha256-9d0VAIgRkBkcinBQGSDdfK3ShBiFbziZrgEYYhtnRGs=";
   };
 
   inherit (lib) cmakeBool cmakeFeature optionals;
@@ -84,7 +85,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   __structuredAttrs = true;
   strictDeps = true;
 
-  # Upstream llama.cpp at the release MeshLLM pins, plus its patch queue.
+  # Upstream llama.cpp at the release Skippy pins, plus its patch queue.
   src = fetchFromGitHub {
     owner = "ggml-org";
     repo = "llama.cpp";
@@ -156,7 +157,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   postPatch = ''
     # Apply the patch queue as upstream's scripts/prepare-llama.sh does
     # (core, model_support, generated; `git am --3way`).
-    llamaDir=${finalAttrs.passthru.meshLlmSrc}/skippy/llama_cpp
+    llamaDir=${finalAttrs.passthru.skippySrc}/llama_cpp
     patchDir=$llamaDir/patches
     queue=("$patchDir"/*.patch)
     for set in model_support generated; do
@@ -198,6 +199,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
     (cmakeBool "GGML_CPU_ALL_VARIANTS" true)
     (cmakeBool "GGML_BACKEND_DL" true)
     (cmakeFeature "GGML_BACKEND_DIR" "${placeholder "out"}/lib/ggml-backends")
+    # Speech recognition, on by default in upstream's builds (build-llama.sh).
+    (cmakeFeature "SKIPPY_WHISPER_SOURCE_DIR" "${finalAttrs.passthru.whisperCppSrc}")
   ]
   ++ optionals cudaSupport [
     (cmakeFeature "CMAKE_CUDA_ARCHITECTURES" cudaPackages.flags.cmakeCudaArchitecturesString)
@@ -219,11 +222,10 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   # last, after the postFixupHooks that patch runpaths, because mesh-llm checksums
   # every bundled file. --keep-runpath keeps the store paths after $ORIGIN;
   # --no-model-package-tool skips skippy-package-builder, an offline publishing tool
-  # mesh-llm doesn't call. The script also writes a release archive of the bundle,
-  # which the package doesn't need: it installs the unpacked bundle.
+  # mesh-llm doesn't call.
   preFixup = ''
     packageNativeRuntime() {
-      cp -r ${finalAttrs.passthru.meshLlmSrc} mesh-llm && chmod -R u+w mesh-llm
+      cp -r ${finalAttrs.passthru.skippySrc} skippy && chmod -R u+w skippy
       ${lib.optionalString (gpuBackendLib != null) ''
         # The GPU benchmark tool links with the runpath of the backend it measures
         # (driver libraries included); --keep-runpath keeps it after $ORIGIN.
@@ -232,7 +234,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
       ${lib.optionalString cudaSupport ''
         # Upstream's CUDA bundles carry libcudart and its license for that tool.
         export CUDA_LIBRARY_PATH=${cudaPackages.cuda_cudart}/lib
-        export MESH_LLM_CUDA_LICENSE_FILE=${cudaPackages.cuda_cudart}/LICENSE
+        export SKIPPY_CUDA_LICENSE_FILE=${cudaPackages.cuda_cudart}/LICENSE
         # The tool's GPU architectures, as the backend's.
         export LLAMA_STAGE_CUDA_ARCHITECTURES="${cudaPackages.flags.cmakeCudaArchitecturesString}"
       ''}
@@ -241,55 +243,43 @@ effectiveStdenv.mkDerivation (finalAttrs: {
         export HIPCC=${rocmPackages.clr}/bin/hipcc
         export LLAMA_STAGE_AMDGPU_TARGETS="${lib.concatStringsSep ";" rocmGpuTargets}"
       ''}
-      # The script runs upstream's automation (manifest, versions, runtime deps).
-      export MESH_LLM_AUTOMATION_BIN=${lib.getExe finalAttrs.passthru.automation}
       # The top rank: mesh-llm prefers this bundle over upstream's downloads.
-      export MESH_LLM_NATIVE_RUNTIME_RANK=1000
+      export SKIPPY_NATIVE_RUNTIME_RANK=1000
+      # Only the unpacked bundle, without upstream's release archive.
+      export SKIPPY_NATIVE_RUNTIME_ARCHIVE=0
       mkdir core && cp -P $out/lib/lib*${effectiveStdenv.hostPlatform.extensions.sharedLibrary}* core/
-      LLAMA_STAGE_BUILD_DIR=$PWD/core \
-        bash mesh-llm/skippy/scripts/package-native-runtime.sh --backend ${backend} \
+      patchShebangs skippy/scripts
+      # The bundle carries llama.cpp's license, read from the llama.cpp checkout.
+      # The script uses compgen, which the non-interactive bash lacks.
+      LLAMA_STAGE_BUILD_DIR=$PWD/core LLAMA_WORKDIR=${finalAttrs.src} \
+        ${lib.getExe bashInteractive} skippy/scripts/package-native-runtime.sh --backend ${backend} \
           --keep-runpath --no-model-package-tool --out $out/share/mesh-llm/runtimes \
           --id-suffix nixpkgs
-      rm $out/share/mesh-llm/runtimes/*.tar.gz*
     }
     postFixupHooks+=(packageNativeRuntime)
   '';
 
   passthru = {
     inherit backend;
-    # Upstream's automation tool (xtask), which package-native-runtime.sh calls.
-    automation = rustPlatform.buildRustPackage {
-      pname = "mesh-llm-automation";
-      inherit (finalAttrs) version;
-      src = finalAttrs.passthru.meshLlmSrc;
-      inherit (release) cargoHash;
-      cargoBuildFlags = [
-        "--package"
-        "xtask"
-        "--bin"
-        "xtask"
-      ];
-      # Upstream's cargo config routes builds through sccache and its own linker drivers.
-      postPatch = "rm .cargo/config.toml";
-      # The tests are for upstream's release and CI tooling: they need git, curl,
-      # Swift and network access, and compile xtask again for over an hour
-      # (https://github.com/Mesh-LLM/mesh-llm/issues/2740).
-      doCheck = false;
-      meta.mainProgram = "xtask";
-    };
     # Environment for the programs that load this bundle.
     hostEnvironment = lib.optionalAttrs cudaSupport {
       # mesh-llm accepts a CUDA bundle only when it detects a CUDA toolkit on the
       # host (ldconfig, LD_LIBRARY_PATH, /usr/local/cuda); this bundle finds CUDA
       # through its runpath instead. The variable is upstream's documented
-      # override (skippy/crates/skippy-native-runtime/README.md).
-      MESH_LLM_CUDA_TOOLKIT_MAJOR = cudaPackages.cudaMajorVersion;
+      # override (crates/skippy-native-runtime/README.md in Skippy).
+      SKIPPY_CUDA_TOOLKIT_MAJOR = cudaPackages.cudaMajorVersion;
     };
-    meshLlmSrc = fetchFromGitHub {
+    skippySrc = fetchFromGitHub {
       owner = "Mesh-LLM";
-      repo = "mesh-llm";
+      repo = "skippy";
       tag = "v${finalAttrs.version}";
       inherit (release) hash;
+    };
+    whisperCppSrc = fetchFromGitHub {
+      owner = "ggml-org";
+      repo = "whisper.cpp";
+      rev = release.whisperCppRev;
+      hash = release.whisperCppHash;
     };
     # llama.cpp release number of src (its bNNNNN tag), reported by the library.
     inherit (release) llamaCppBuild;
@@ -303,14 +293,14 @@ effectiveStdenv.mkDerivation (finalAttrs: {
   meta = {
     description = "Patched llama.cpp libraries that Skippy and MeshLLM load for inference (${backend} backend)";
     longDescription = ''
-      The inference engine of mesh-llm, which bundles it; install mesh-llm
-      instead. The backend is chosen with `cudaSupport`, `rocmSupport`,
+      The inference engine of skippy and mesh-llm, which bundle it; install
+      those instead. The backend is chosen with `cudaSupport`, `rocmSupport`,
       `vulkanSupport` and `metalSupport` (the default on macOS), otherwise
       it is CPU only.
     '';
-    homepage = "https://github.com/Mesh-LLM/mesh-llm/tree/main/skippy";
-    changelog = "https://github.com/Mesh-LLM/mesh-llm/releases/tag/v${finalAttrs.version}";
-    # llama.cpp is MIT; MeshLLM's patches are MIT or Apache-2.0. CUDA bundles also
+    homepage = "https://github.com/Mesh-LLM/skippy";
+    changelog = "https://github.com/Mesh-LLM/skippy/releases/tag/v${finalAttrs.version}";
+    # llama.cpp and whisper.cpp are MIT; Skippy's patches are MIT or Apache-2.0. CUDA bundles also
     # carry a copy of NVIDIA's libcudart.
     license =
       with lib.licenses;
