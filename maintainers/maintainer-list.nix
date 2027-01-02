@@ -18084,6 +18084,12 @@
     githubId = 55056797;
     name = "Romain Delhommais";
   };
+  luvionis = {
+    email = "baver000@proton.me";
+    github = "luvionis";
+    githubId = 252053414;
+    name = "Baver Inci";
+  };
   lux = {
     email = "lux@lux.name";
     github = "luxzeitlos";
