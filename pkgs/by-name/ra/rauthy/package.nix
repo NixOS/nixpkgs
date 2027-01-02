@@ -19,13 +19,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "rauthy";
-  version = "0.38.3";
+  version = "0.38.4";
 
   src = fetchFromGitHub {
     owner = "sebadob";
     repo = "rauthy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-xjFe4P1YY2s87a65d44AQCTcLSBSjVeOxtgon8TCFuk=";
+    hash = "sha256-CgBmIIOvvd8ZU6MfTjGvGWkfU1W8NM0g9Qy3I7/jx50=";
   };
 
   nativeBuildInputs = [
@@ -49,10 +49,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   npmDeps = fetchNpmDeps {
     src = "${finalAttrs.src}/frontend";
-    hash = "sha256-IjYGvzo1XEQMxmxXPi8mzrDZw/oedNMgn+S19yiMPww=";
+    hash = "sha256-h6L+BXmGyaeQrUvcZLHo0ovDhFGI8qkmhmgVrX1xHmI=";
   };
 
-  cargoHash = "sha256-IlBdiLy8D4Y61Q4SHP6NwnaP21EP2msQ3m1unHUz3qI=";
+  cargoHash = "sha256-oxW7nID5zglCJqqur2oBnQ63uLciM9MHClf5x6zAOig=";
+  cargoBuildFlags = [ "--package=rauthy" ];
 
   # Fetch the FIDO MDS blob from archive.org as it's otherwise unversioned and heavily ratelimited.
   fidoMdsBlob = fetchurl {
@@ -61,6 +62,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   preBuild = ''
+    # Generate the translation bundles before building the frontend and server.
+    cargo run --offline --locked -p rauthy-i18n-prep --features rauthy-i18n/__i18n-prep
+
     pushd src/wasm-modules
     wasm-pack build -d ../../frontend/src/wasm/spow --no-pack --out-name spow --features spow
     wasm-pack build -d ../../frontend/src/wasm/md --no-pack --out-name md --features md
