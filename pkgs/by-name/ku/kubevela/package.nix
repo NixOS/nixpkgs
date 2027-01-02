@@ -14,16 +14,16 @@ let
 in
 buildGoModule (finalAttrs: {
   pname = "kubevela";
-  version = "1.11.1";
+  version = "1.12.0";
 
   src = fetchFromGitHub {
     owner = "kubevela";
     repo = "kubevela";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-L9hrNVgK8n/Ctqan6UeQLlQ/xmhI407WK6b1qeoVX/g=";
+    hash = "sha256-yo8RJNhFb1i2Pofnf8aLqKgylw/9YhIxrlQThmLCFlQ=";
   };
 
-  vendorHash = "sha256-SLi/sLYzdzWoEyqgwEneEQ2i7c9BbWKH7lU5Ha/OQB4=";
+  vendorHash = "sha256-KhGW4ET8ddLTZZPDc5/aNSqKpV2PSVjGcNLdsHkWG8A=";
 
   ldflags = [
     "-s"
