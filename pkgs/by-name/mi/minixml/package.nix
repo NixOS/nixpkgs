@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "mxml";
-  version = "3.3.1";
+  version = "4.0.7";
 
   src = fetchFromGitHub {
     owner = "michaelrsweet";
     repo = "mxml";
     rev = "v${finalAttrs.version}";
-    sha256 = "sha256-l7GUA+vlSECi/72eU3Y9COpGtLTRh3vYcHUi+uRkCn8=";
+    sha256 = "sha256-sCPuNguH0IFq63JKyFqzAzMo1ZHE2HPQ+tlKY5/KnJk=";
   };
 
   # remove the -arch flags which are set by default in the build
