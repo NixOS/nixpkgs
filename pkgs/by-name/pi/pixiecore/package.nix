@@ -58,6 +58,8 @@ buildGoModule rec {
 
   subPackages = [ "cmd/pixiecore" ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Tool to manage network booting of machines";
     homepage = "https://github.com/danderson/netboot/tree/master/pixiecore";
