@@ -13,13 +13,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "postcss";
-  version = "8.5.33";
+  version = "8.5.35";
 
   src = fetchFromGitHub {
     owner = "postcss";
     repo = "postcss";
     tag = finalAttrs.version;
-    hash = "sha256-wqXyDGBMSPPuMnkilhAFQ4kkdOZ22mpqD2ErH45HT2E=";
+    hash = "sha256-HGGSe0J6jz3kf64CElEXIOiGXayzUULJ85LOwVFnJAc=";
   };
 
   nativeBuildInputs = [
@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 3;
-    hash = "sha256-R9IQwrAt2p2vv5rT8bzmmi5LB5jtcqtsxmqxpYJDLPU=";
+    hash = "sha256-BJxWJkIv18IqHOpVAQrF0cUuRsmGAYH8kxFMqt/S6X8=";
   };
 
   dontBuild = true;
