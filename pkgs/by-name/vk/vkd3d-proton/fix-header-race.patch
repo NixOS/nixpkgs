@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Rafael Ieda <git@ieda.me>
+Date: Mon, 28 Dec 2026 23:57:58 -0300
+Subject: [PATCH] meson: Fix race between copying headers and compiling d3d12.
+
+Signed-off-by: Rafael Ieda <git@ieda.me>
+---
+ libs/vkd3d-common/meson.build | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/libs/vkd3d-common/meson.build b/libs/vkd3d-common/meson.build
+index c3c22abf..6939498d 100644
+--- a/libs/vkd3d-common/meson.build
++++ b/libs/vkd3d-common/meson.build
+@@ -13,5 +13,6 @@ vkd3d_common_lib = static_library('vkd3d_common', vkd3d_common_src, vkd3d_header
+   dependencies        : vkd3d_extra_libs)
+ 
+ vkd3d_common_dep = declare_dependency(
++  sources             : vkd3d_header_files,
+   link_with           : vkd3d_common_lib,
+   include_directories : [ vkd3d_public_includes, vkd3d_common_lib.private_dir_include() ])

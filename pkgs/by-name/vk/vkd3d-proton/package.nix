@@ -40,6 +40,9 @@ let
 
       mesonBuildType = "release";
 
+      # Fix header race in build, https://github.com/HansKristian-Work/vkd3d-proton/pull/3605
+      patches = [ ./fix-header-race.patch ];
+
       postPatch = ''
         substituteInPlace meson.build \
           --replace-fail "vkd3d_build = vcs_tag(" \
