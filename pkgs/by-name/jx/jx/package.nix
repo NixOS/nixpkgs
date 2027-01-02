@@ -10,16 +10,16 @@
 # https://github.com/kubernetes/kube-openapi/pull/616
 buildGo126Module rec {
   pname = "jx";
-  version = "3.17.80";
+  version = "3.17.155";
 
   src = fetchFromGitHub {
     owner = "jenkins-x";
     repo = "jx";
     rev = "v${version}";
-    sha256 = "sha256-rRaJEqPk07obKfXvRAmluZYh+foj2FYMJxFbQPzOU2w=";
+    sha256 = "sha256-wlsRtAkQpw+8b0Qyx8Y7m1azHlYYg7ezF8l00nWG4UE=";
   };
 
-  vendorHash = "sha256-Rupnzj1kw0den6O0RZ5Fg5pZWRsfLuor3ntAiQjfIn8=";
+  vendorHash = "sha256-Vxz9WpWt/WVNUYuxkz2I0cn9rGplGAIZKz2GmgDzd5I=";
 
   subPackages = [ "cmd" ];
 
