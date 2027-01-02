@@ -19,15 +19,15 @@
   pytestCheckHook,
 }:
 
-buildHomeAssistantComponent rec {
+buildHomeAssistantComponent (finalAttrs: {
   owner = "mampfes";
   domain = "waste_collection_schedule";
   version = "3.0.1";
 
   src = fetchFromGitHub {
-    inherit owner;
+    inherit (finalAttrs) owner;
     repo = "hacs_waste_collection_schedule";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-06UfJRos4/fZ98EfnXXhtFdd+fUX6YY16xIV6lB+AXo=";
   };
 
@@ -53,10 +53,10 @@ buildHomeAssistantComponent rec {
   ];
 
   meta = {
-    changelog = "https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/${src.tag}";
+    changelog = "https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/${finalAttrs.src.tag}";
     description = "Home Assistant integration framework for (garbage collection) schedules";
     homepage = "https://github.com/mampfes/hacs_waste_collection_schedule";
     maintainers = with lib.maintainers; [ jamiemagee ];
     license = lib.licenses.mit;
   };
-}
+})
