@@ -11,14 +11,14 @@
 
 buildPythonPackage rec {
   pname = "sphinxcontrib-spelling";
-  version = "8.0.3";
+  version = "9.3.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sphinx-contrib";
     repo = "spelling";
     tag = version;
-    hash = "sha256-JCDocpEbkkAhlhTZ/GverzDWyFXru4Yj2hZPUyy2dzc=";
+    hash = "sha256-onJe+wadyNnZR7HPrlfipRKB4jTK+/J2Y1iLpXUyc9U=";
   };
 
   nativeBuildInputs = [
