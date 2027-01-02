@@ -1,0 +1,12 @@
+diff --git a/cozy/ui/widgets/album_element.py b/cozy/ui/widgets/album_element.py
+index 11a84a1..4ce2bab 100644
+--- a/cozy/ui/widgets/album_element.py
++++ b/cozy/ui/widgets/album_element.py
+@@ -37,6 +37,7 @@ class AlbumElement(Gtk.Box):
+ 
+         if paintable:
+             self.album_art_image.set_from_paintable(paintable)
++            self.album_art_image.set_pixel_size(ALBUM_ART_SIZE)
+             self.album_art_image.set_size_request(ALBUM_ART_SIZE, ALBUM_ART_SIZE)
+         else:
+             self.album_art_image.set_from_icon_name("book-open-variant-symbolic")
