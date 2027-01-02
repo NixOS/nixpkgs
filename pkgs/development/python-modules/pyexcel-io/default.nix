@@ -8,14 +8,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyexcel-io";
-  version = "0.6.8";
+  version = "0.6.14";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pyexcel";
     repo = "pyexcel-io";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UPUMj9x6Vbecht6K/TfkM3/BZeTSnIoS2k74YYVSVWI=";
+    hash = "sha256-mQPJs6XrPxJZD8WszKWAThjpTOuQbMPnw+DD4MLRDWM=";
   };
 
   build-system = [ setuptools ];
