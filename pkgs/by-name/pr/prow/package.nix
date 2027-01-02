@@ -8,8 +8,8 @@
 
 buildGoModule rec {
   pname = "prow";
-  version = "0-unstable-2026-08-08";
-  rev = "d06078952878afaf40df8696be3199ecc85e4837";
+  version = "0-unstable-2026-12-23";
+  rev = "6bd4a074dfe4dedbd4d4e2339abb69ef08e1d730";
 
   __structuredAttrs = true;
 
@@ -18,10 +18,10 @@ buildGoModule rec {
 
     owner = "kubernetes-sigs";
     repo = "prow";
-    hash = "sha256-9RKtVIOrx08ZZWPZDH6sB7/KeLIr2kcpuBxZcBdCgSg=";
+    hash = "sha256-Y3qMCE9J18Nuq/GTBqPL4OLCDhMvc2ocuKruOoeRM1s=";
   };
 
-  vendorHash = "sha256-T0j9jkxussq1JzsiRjvBSrho+pmn+8KlsImI2hZWlyM=";
+  vendorHash = "sha256-W2gKJeiQFL+ws9wB0HsMzy+azcts8df2UUv1oo6tRww=";
 
   # doCheck = false;
 
