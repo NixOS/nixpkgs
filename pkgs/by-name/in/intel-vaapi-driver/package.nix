@@ -22,13 +22,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "intel-vaapi-driver";
-  version = "2.4.5";
+  version = "2.4.6";
 
   src = fetchFromGitHub {
     owner = "irql-notlessorequal";
     repo = "intel-vaapi-driver";
     tag = finalAttrs.version;
-    hash = "sha256-exQBA42jCmwybE7WIfF83cjmzBdtluDzUtOdqt49HSg=";
+    hash = "sha256-4XzS6p/aUIdkhmQEvr7MQXun254YntUVGk3sXdLuCGU=";
   };
 
   # Set the correct install path:
