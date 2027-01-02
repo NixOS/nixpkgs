@@ -170,6 +170,13 @@
     githubId = 67933444;
     keys = [ { fingerprint = "B39E B98E 8860 DAFB 0567  0073 A614 B7D2 5134 987A"; } ];
   };
+  _0xf4z = {
+    email = "0xf4z@protonmail.com";
+    name = "Faijur Rahman";
+    github = "0xf4z";
+    githubId = 156658264;
+    matrix = "@0xf4z:unredacted.org";
+  };
   _0xferrous = {
     email = "0xferrous@proton.me";
     github = "0xferrous";
