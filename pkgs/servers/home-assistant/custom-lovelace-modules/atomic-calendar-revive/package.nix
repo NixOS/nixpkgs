@@ -15,20 +15,20 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "atomic-calendar-revive";
-  version = "10.3.1";
+  version = "11.0.0";
 
   src = fetchFromGitHub {
     owner = "totaldebug";
     repo = "atomic-calendar-revive";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-qqEQrbLQU5zhMcDDtg5f9Py4raOSYKCy4uv2omK6eO8=";
+    hash = "sha256-6Nd0/60fN9fVPTeHS3h7i7/A+N2seVXNdBxAvrwPZcQ=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-RR+QxRJvxd8YXE4Siw4CmUGUC4mrPfstSIkHqoHvldE=";
+    hash = "sha256-WCiPLr/8L04pbvd160n8u8ZVyDIkgQ8YHIcgrsslwPw=";
   };
 
   nativeBuildInputs = [
