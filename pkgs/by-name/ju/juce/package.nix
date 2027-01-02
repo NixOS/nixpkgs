@@ -58,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
     # for Juce 8.0.4.
     ./juce-8.0.4-cmake_install.patch
     ./cmake_extras_projucer_only.patch
+    # JUCE's manual XML parser for /etc/fonts/fonts.conf does not follow
+    # <include> directives, missing NixOS font directories in /etc/fonts/conf.d.
+    # Query Fontconfig directly when JUCE_USE_FONTCONFIG is enabled.
+    ./fontconfig-font-dirs.patch
   ];
 
   nativeBuildInputs = [

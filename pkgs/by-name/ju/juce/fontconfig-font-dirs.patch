@@ -1,0 +1,29 @@
+--- a/modules/juce_graphics/native/juce_Fonts_linux.cpp
++++ b/modules/juce_graphics/native/juce_Fonts_linux.cpp
+@@ -56,6 +56,26 @@
+     fontDirs.addTokens (String (CharPointer_UTF8 (getenv ("JUCE_FONT_PATH"))), ";,", "");
+     fontDirs.removeEmptyStrings (true);
+ 
++   #if JUCE_USE_FONTCONFIG
++    if (fontDirs.isEmpty())
++    {
++        using FcStrListPtr = std::unique_ptr<FcStrList, FunctionPointerDestructor<FcStrListDone>>;
++
++        if (const auto fcConfig = FcConfigPtr { FcInitLoadConfig() })
++        {
++            if (const auto dirs = FcStrListPtr { FcConfigGetFontDirs (fcConfig.get()) })
++            {
++                FcStrListFirst (dirs.get());
++
++                while (const auto* dir = FcStrListNext (dirs.get()))
++                    fontDirs.add (String { CharPointer_UTF8 { unalignedPointerCast<const char*> (dir) } });
++            }
++        }
++
++        fontDirs.removeEmptyStrings (true);
++    }
++   #endif
++
+     if (fontDirs.isEmpty())
+     {
+         if (auto fontsInfo = findFontsConfFile())
