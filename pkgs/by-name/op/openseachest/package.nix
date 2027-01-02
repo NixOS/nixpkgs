@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openseachest";
-  version = "26.03.2";
+  version = "26.12.0";
 
   src = fetchFromGitHub {
     owner = "Seagate";
     repo = "openSeaChest";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-wCuHiYlmZodJdyFJSTANL1TfUhENrSSQ72hMGo7VQrc=";
+    hash = "sha256-Ef3jSufnPW/iS/Xe6KPgzvBlcf3mF6/JOG4P3excthU=";
     fetchSubmodules = true;
   };
 
