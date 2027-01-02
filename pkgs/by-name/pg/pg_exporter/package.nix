@@ -7,17 +7,17 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "pg_exporter";
-  version = "1.6.1";
+  version = "1.8.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "pgsty";
     repo = "pg_exporter";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-yd0KYKGzp0A+KKMKK6k8O3wIIhgyyVjGzX9CZE31P+w=";
+    hash = "sha256-gECQCzEe89XNMVZ/xWjdgjVtX8NyTXz1uAYNp4W98dg=";
   };
 
-  vendorHash = "sha256-FM9B5Dq98TmDbt7UbWWK55DphLdw+hcMIb1QFPGN5kg=";
+  vendorHash = "sha256-Ixg+JOu2MEtG2mdSq/iyZ0QJSyQCRtFk9ssgGLw2Pww=";
 
   env.CGO_ENABLED = 0;
 
