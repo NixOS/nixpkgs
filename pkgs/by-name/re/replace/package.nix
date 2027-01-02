@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  coreutils,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -13,23 +14,24 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "18hkwhaz25s6209n5mpx9hmkyznlzygqj488p2l7nvp9zrlxb9sf";
   };
 
-  outputs = [
-    "out"
-    "man"
-  ];
-
   makeFlags = [
-    "TREE=\$(out)"
-    "MANTREE=\$(TREE)/share/man"
-    "CC=${stdenv.cc.targetPrefix}cc"
+    "TREE=$(out)"
+    "MANTREE=$(TREE)/share/man"
   ];
 
   preBuild = ''
-    sed -e "s@/bin/mv@$(type -P mv)@" -i replace.h
+    substituteInPlace replace.h \
+        --replace-fail '/bin/mv' ${lib.getExe' coreutils "mv"}
   '';
 
-  preInstall = "mkdir -p \$out/share/man";
-  postInstall = "mv \$out/bin/replace \$out/bin/replace-literal";
+  preInstall = "mkdir -p $out/share/man";
+  postInstall = ''
+    mv $out/bin/replace $out/bin/replace-literal
+
+    # Required for license compliance
+    mkdir -p $out/share/doc/replace
+    cp README $out/share/doc/replace/README
+  '';
 
   patches = [ ./malloc.patch ];
 
@@ -37,7 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
     description = "Tool to replace verbatim strings";
     homepage = "https://replace.richardlloyd.org.uk/";
     mainProgram = "replace-literal";
+    maintainers = [ lib.maintainers.me-and ];
     platforms = lib.platforms.unix;
-    license = lib.licenses.unfree;
+    # From HPUX.Install in the source package:
+    #
+    #     This software is freely modifiable and re-distributable, providing
+    #     the original unmodified text of the README is supplied with any
+    #     re-distribution.
+    license = lib.licenses.free;
   };
 })
