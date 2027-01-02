@@ -15,13 +15,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "tsx";
-  version = "4.23.16";
+  version = "4.23.18";
 
   src = fetchFromGitHub {
     owner = "privatenumber";
     repo = "tsx";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fPGwsKIg0t6QdeHL9nUHluN5Lxln0vL003XhU6Z6pEY=";
+    hash = "sha256-zY/TBVnd9tDu31R2IAkTviXYmz68zlTwY5cp5AxUMyI=";
   };
 
   pnpmDeps = fetchPnpmDeps {
