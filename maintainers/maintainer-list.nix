@@ -32905,6 +32905,11 @@
     github = "WoutSwinkels";
     githubId = 113464111;
   };
+  WowYouCanReallyDance = {
+    github = "WowYouCanReallyDance";
+    githubId = 58836792;
+    name = "WowYouCanReallyDance";
+  };
   wozeparrot = {
     email = "wozeparrot@gmail.com";
     github = "wozeparrot";
