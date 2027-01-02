@@ -101,15 +101,15 @@ let
     };
   };
   latestVersion = {
-    version = "2026.3.2.1"; # "Android Studio Stingray 2 | 2026.3.2 Canary 1"
+    version = "2026.3.2.3"; # "Android Studio Stingray 2 | 2026.3.2 Canary 3"
     sources = {
       x86_64-linux = {
-        sha256Hash = "sha256-iRaJsWKr0+IAEs64SP5EcRxJZNr88/zygsJDiJtkXgs=";
-        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.3.2.1/android-studio-stingray2-canary1-linux.tar.gz";
+        sha256Hash = "sha256-VvBY3D+oFkNAA1HHAaRnCZmByJ4mQYz6mA1zrpcQwDM=";
+        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.3.2.3/android-studio-stingray2-canary3-linux.tar.gz";
       };
       aarch64-darwin = {
-        sha256Hash = "sha256-nGnkmY6Mb5gJWamOheDSmuM0FdPLO2HOaVBhhsIc+U4=";
-        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.3.2.1/android-studio-stingray2-canary1-mac_arm.dmg";
+        sha256Hash = "sha256-/Cq36rXmPAsR2mOkPLI4WTrkvAyA/gvNOpezPYfgJEs=";
+        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.3.2.3/android-studio-stingray2-canary3-mac_arm.dmg";
       };
     };
   };
