@@ -3,22 +3,30 @@
   stdenvNoCC,
   dockerTools,
   makeBinaryWrapper,
-  jdk21_headless,
+  # youtrack requires jdk, not jdk-headless for some features like generating excel reports.
+  # If you don't need those features, you can override it with jdk = jdk_headless instead.
+  jdk21,
   gawk,
-  statePath ? "/var/lib/youtrack",
 }:
 
+let
+  path = lib.makeBinPath [
+    gawk
+    jdk21
+  ];
+
+in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "youtrack";
-  version = "2026.2.19656";
+  version = "2026.3.21046";
 
   src = dockerTools.exportImage {
     diskSize = 8192;
     fromImage = dockerTools.pullImage {
       imageName = "jetbrains/youtrack";
       arch = "amd64";
-      imageDigest = "sha256:0cf928db7fc51b096a9757a369b0cd0b01b90920bed833cd67cab1865eac9b2f";
-      hash = "sha256-28vQVUiDpL5SOapXz3ajhAEzcK9RP7m0JUUKXZ7X31c=";
+      imageDigest = "sha256:ef7438d08d59e1a7db6ce8cff62a7ae7e6eb42bc0ee50331bda0d42bfee29a5f";
+      hash = "sha256-Mdp8dl+/D5/sTrOiRqVAY5eB7GbCB071cbKnMvBGkuE=";
     };
   };
   unpackPhase = ''
@@ -36,21 +44,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook preInstall
     mkdir -p $out
     cp -r opt/youtrack/* $out
-    makeWrapper $out/bin/youtrack.sh $out/bin/youtrack \
-      --prefix PATH : "${lib.makeBinPath [ gawk ]}" \
-      --set JRE_HOME ${jdk21_headless}
+    chmod -R u+w $out/bin
+    substituteInPlace $out/bin/entrypoint --replace-fail \
+      install=/opt/youtrack \
+      install=$out
+    substituteInPlace $out/bin/entrypoint --replace-fail \
+      '[ -f "$conf/internal/bundle.properties" ]' \
+      '[ -f "$conf/internal/bundle.properties" -a -z "$YOUTRACK_SKIP_RING_MIGRATOR" ]'
+    wrapProgram $out/bin/entrypoint \
+      --prefix PATH : "${path}" \
+      --set JAVA_HOME ${jdk21}
+    wrapProgram $out/bin/youtrack \
+      --prefix PATH : "${path}" \
+      --set JAVA_HOME ${jdk21}
     rm -rf $out/internal/java
-    mv $out/conf $out/conf.orig
-    rmdir $out/{backups,data,logs,temp}
-    ln -s ${statePath}/backups $out/backups
-    ln -s ${statePath}/conf $out/conf
-    ln -s ${statePath}/data $out/data
-    ln -s ${statePath}/logs $out/logs
-    ln -s ${statePath}/temp $out/temp
     runHook postInstall
   '';
 
-  passthru.updateScript = ./update.sh;
+  passthru.java = jdk21;
 
   meta = {
     description = "Issue tracking and project management tool for developers";
