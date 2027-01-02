@@ -20,34 +20,30 @@ setComposerEnvVariables() {
 }
 
 checkComposerValidate() {
-  if ! composer validate --strict --no-ansi --no-interaction --no-check-all --no-check-lock; then
-    echo
-    echo -e "\e[31mERROR: composer files validation failed\e[0m"
-    echo
+  local -a validateFlags=(--strict --no-ansi --no-interaction --no-check-all)
+
+  if [[ -f "composer.lock" ]]; then
+    validateFlags+=(--check-lock)
+  else
+    validateFlags+=(--no-check-lock)
+  fi
+
+  if composer validate "${validateFlags[@]}"; then
+    return 0
+  fi
+
+  echo
+  echo -e "\e[31mERROR: composer files validation failed\e[0m"
+  echo
+
+  if [[ ! -f "composer.lock" ]] || ! composer validate --strict --no-ansi --no-interaction --no-check-all --no-check-lock >/dev/null 2>&1; then
     echo -e '\e[31mThe validation of the composer.json failed.\e[0m'
     echo -e '\e[31mMake sure that the file composer.json is valid.\e[0m'
     echo
     echo -e '\e[31mTo address the issue efficiently, follow one of these steps:\e[0m'
     echo -e '\e[31m  1. File an issue in the project'\''s issue tracker with detailed information, and apply any available remote patches as a temporary solution '\('with fetchpatch'\)'.\e[0m'
     echo -e '\e[31m  2. If an immediate fix is needed or if reporting upstream isn'\''t suitable, develop a temporary local patch.\e[0m'
-    echo
-
-    if [[ "${composerStrictValidation}" == "1" ]]; then
-      echo
-      echo -e '\e[33mThis check is blocking, set the attribute composerStrictValidation to false to make it not blocking.\e[0m'
-      echo
-      exit 1
-    else
-      echo
-      echo -e '\e[33mThis check is not blocking, but it is recommended to fix the issue.\e[0m'
-      echo
-    fi
-  fi
-
-  if ! composer validate --strict --no-ansi --no-interaction --no-check-all --check-lock; then
-    echo
-    echo -e "\e[31mERROR: composer files validation failed\e[0m"
-    echo
+  else
     echo -e '\e[31mThe validation of the composer.json and composer.lock failed.\e[0m'
     echo -e '\e[31mMake sure that the file composer.lock is consistent with composer.json.\e[0m'
     echo
@@ -56,17 +52,15 @@ checkComposerValidate() {
     echo -e '\e[31mTo address the issue efficiently, follow one of these steps:\e[0m'
     echo -e '\e[31m  1. File an issue in the project'\''s issue tracker with detailed information '\('run '\''composer update --lock --no-install'\'' to fix the issue'\)', and apply any available remote patches as a temporary solution '\('with fetchpatch'\)'.\e[0m'
     echo -e '\e[31m  2. If an immediate fix is needed or if reporting upstream isn'\''t suitable, develop a temporary local patch.\e[0m'
-    echo
+  fi
 
-    if [[ "${composerStrictValidation}" == "1" ]]; then
-      echo
-      echo -e '\e[33mThis check is blocking, set the attribute composerStrictValidation to false to make it not blocking.\e[0m'
-      echo
-      exit 1
-    else
-      echo
-      echo -e '\e[33mThis check is not blocking, but it is recommended to fix the issue.\e[0m'
-      echo
-    fi
+  echo
+  if [[ "${composerStrictValidation}" == "1" ]]; then
+    echo -e '\e[33mThis check is blocking, set the attribute composerStrictValidation to false to make it not blocking.\e[0m'
+    echo
+    exit 1
+  else
+    echo -e '\e[33mThis check is not blocking, but it is recommended to fix the issue.\e[0m'
+    echo
   fi
 }
