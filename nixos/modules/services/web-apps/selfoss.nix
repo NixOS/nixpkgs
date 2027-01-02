@@ -96,6 +96,13 @@ in
         '';
       };
 
+      passwordFile = mkOption {
+        type = types.nullOr types.path;
+        description = ''
+          A path containing a hash of the password (_c.f._ https://selfoss.aditu.de/docs/administration/configuring/) to use to authenticate the user of the web application.
+        '';
+      };
+
       settings = lib.mkOption {
         type = lib.types.submodule {
           # Only single level of config supported
@@ -192,6 +199,15 @@ in
   };
 
   config = mkIf cfg.enable {
+    assertions = [
+      {
+        assertion =
+          cfg.settings.username != null
+          -> lib.xor (builtins.hasAttr "password" cfg.settings) (cfg.passwordFile != null);
+        message = "You should set a password (with only one method) for the user of the application";
+      }
+    ];
+
     services.phpfpm.pools = mkIf (cfg.pool == "${poolName}") {
       ${poolName} = {
         user = mkDefault config.services.nginx.user;
@@ -227,7 +243,12 @@ in
           "${pkgs.selfoss}/.nginx.conf" \
           "${pkgs.selfoss}/"* \
           "${dataDir}"
-        ln -sf "${selfoss-config}" "${dataDir}/config.ini"
+
+        cp "${selfoss-config}" "${dataDir}/config.ini"
+        ${lib.optionalString (cfg.passwordFile != null) ''
+          echo "password=$(cat ${cfg.passwordFile})" >> "${dataDir}/config.ini"
+        ''}
+
         chown -R "${cfg.user}" "${dataDir}"
         chmod -R 755 "${dataDir}"
       '';
