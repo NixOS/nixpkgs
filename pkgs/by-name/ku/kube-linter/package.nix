@@ -11,6 +11,7 @@
 buildGoModule (finalAttrs: {
   pname = "kube-linter";
   version = "0.8.3";
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "stackrox";
@@ -56,5 +57,6 @@ buildGoModule (finalAttrs: {
       Intuinewin
     ];
     platforms = lib.platforms.all;
+    mainProgram = "kube-linter";
   };
 })
