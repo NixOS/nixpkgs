@@ -21,13 +21,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "fwup";
-  version = "1.17.2";
+  version = "1.18.0";
 
   src = fetchFromGitHub {
     owner = "fwup-home";
     repo = "fwup";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ezNLeDsHW9fCuRJlw7h2W/SSHsY3xmy5ppy2dBQ/cjQ=";
+    hash = "sha256-G3cQgULzo6q4h06IvLfienU8eHhb/apxORkE0y4dkVE=";
   };
 
   nativeBuildInputs = [
