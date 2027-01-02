@@ -16,6 +16,7 @@ let
     "ghc902Binary"
     "ghc966DebianBinary"
     "ghc984Binary"
+    "ghc9103Binary"
   ];
 
   haskellLibUncomposable = import ../development/haskell-modules/lib {
@@ -72,6 +73,8 @@ let
     microhs_0_16 = sets.microhs_0_16_8_0;
     microhs = sets.microhs_0_16;
   };
+
+  inherit (pkgs.lib.meta) availableOn;
 in
 {
   lib = haskellLibUncomposable;
@@ -104,6 +107,8 @@ in
       };
 
       ghc984Binary = callPackage ../development/compilers/ghc/9.8.4-binary.nix { };
+
+      ghc9103Binary = callPackage ../development/compilers/ghc/9.10.3-binary.nix { };
 
       ghc948 = callPackage ../development/compilers/ghc/9.4.8.nix {
         bootPkgs =
@@ -156,45 +161,40 @@ in
       };
       ghc9103 = callPackage ../development/compilers/ghc/9.10.3.nix {
         bootPkgs =
-          if
-            stdenv.buildPlatform.isPower64
-            && stdenv.buildPlatform.isBigEndian
-            && pkgs.stdenv.hostPlatform.isAbiElfv1
-          then
-            # No bindist, "borrowing" the GHC from Debian
-            bb.packages.ghc966DebianBinary
-          else if stdenv.buildPlatform.isRiscV64 then
-            bb.packages.ghc966DebianBinary
-          else if stdenv.buildPlatform.isLoongArch64 then
-            bb.packages.ghc966DebianBinary
-          else if stdenv.buildPlatform.isi686 then
-            bb.packages.ghc967
+          if availableOn stdenv.hostPlatform bb.packages.ghc9103Binary then
+            bb.packages.ghc9103Binary
           else
-            bb.packages.ghc984Binary;
+            bb.packages.ghc966DebianBinary;
         inherit (buildPackages.python3Packages) sphinx;
         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
         inherit buildTargetLlvmPackages llvmPackages;
       };
       ghc9125 = callPackage ../development/compilers/ghc/9.12.5.nix {
         bootPkgs =
-          # No suitable bindist packaged yet
-          bb.packages.ghc9103;
+          if availableOn stdenv.hostPlatform bb.packages.ghc9103Binary then
+            bb.packages.ghc9103Binary
+          else
+            bb.packages.ghc9103;
         inherit (buildPackages.python3Packages) sphinx;
         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
         inherit buildTargetLlvmPackages llvmPackages;
       };
       ghc9142 = callPackage ../development/compilers/ghc/9.14.2.nix {
         bootPkgs =
-          # No suitable bindist packaged yet
-          bb.packages.ghc9103;
+          if availableOn stdenv.hostPlatform bb.packages.ghc9103Binary then
+            bb.packages.ghc9103Binary
+          else
+            bb.packages.ghc9103;
         inherit (buildPackages.python3Packages) sphinx;
         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
         inherit buildTargetLlvmPackages llvmPackages;
       };
       ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
         bootPkgs =
-          # No suitable bindist packaged yet
-          bb.packages.ghc910;
+          if availableOn stdenv.hostPlatform bb.packages.ghc9103Binary then
+            bb.packages.ghc9103Binary
+          else
+            bb.packages.ghc9103;
         inherit (buildPackages.python3Packages) sphinx;
         inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
         inherit buildTargetLlvmPackages llvmPackages;
@@ -258,6 +258,12 @@ in
         buildHaskellPackages = bh.packages.ghc984Binary;
         ghc = bh.compiler.ghc984Binary;
         compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.8.x.nix { };
+        packageSetConfig = bootstrapPackageSet;
+      };
+      ghc9103Binary = callPackage ../development/haskell-modules {
+        buildHaskellPackages = bh.packages.ghc9103Binary;
+        ghc = bh.compiler.ghc9103Binary;
+        compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.10.x.nix { };
         packageSetConfig = bootstrapPackageSet;
       };
       ghc948 = callPackage ../development/haskell-modules {
