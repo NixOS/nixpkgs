@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   fetchFromGitHub,
   rustPlatform,
   makeWrapper,
@@ -37,11 +38,14 @@ rec {
     pyproject = true;
     build-system = [ python3Packages.poetry-core ];
 
-    dependencies = with python3Packages; [
-      aw-client
-      python-xlib
-      pynput
-    ];
+    dependencies =
+      with python3Packages;
+      [
+        aw-client
+        pynput
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isLinux [ python-xlib ]
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [ pyobjc-framework-Quartz ];
 
     pythonRelaxDeps = [
       "python-xlib"
