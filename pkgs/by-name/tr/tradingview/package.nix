@@ -26,12 +26,12 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tradingview";
-  version = "3.5.0";
-  revision = "75";
+  version = "4.0.0";
+  revision = "77";
 
   src = fetchurl {
     url = "https://api.snapcraft.io/api/v1/snaps/download/nJdITJ6ZJxdvfu8Ch7n5kH5P99ClzBYV_${finalAttrs.revision}.snap";
-    hash = "sha512-7mxxam+Fqbyi9VY3MHqY3bllYkMm8OF5+ifOqVLp/F/uSfSJ6XURTtmnqKIR8flXclRPi9yci6BCmk5NXWMglw==";
+    hash = "sha512-pkttWojXVUnQ+N2jKR79+JWDGI41+8YoiG2hb4zo9v7u+vh0Nonze6+285FVRid9wwokpcUUIcCcOi0rAsqAKA==";
   };
 
   nativeBuildInputs = [
