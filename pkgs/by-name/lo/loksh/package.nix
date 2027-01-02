@@ -10,14 +10,14 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "loksh";
-  version = "7.9";
+  version = "8.0";
 
   src = fetchFromGitHub {
     owner = "dimkr";
     repo = "loksh";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-S3oIiCgdh8lYqDuXnLHmdQZxK+OMIPTc9W5ozHrTmls=";
+    hash = "sha256-NzY1lLmGhGE9qAoUUJyhxi37rAVquXzvYk9ozKpiAMg=";
   };
 
   outputs = [
