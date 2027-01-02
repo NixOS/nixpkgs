@@ -120,7 +120,10 @@ in
 
     networking.firewall = lib.mkIf cfg.openFirewall {
       allowedTCPPorts =
-        lib.optional cfg.enable 8097 # Music Assistant stream port
+        lib.optionals cfg.enable [
+          8095 # Music Assistant Web UI port
+          8097 # Music Assistant stream port
+        ]
         # https://github.com/music-assistant/server/blob/dev/music_assistant/providers/airplay/pairing.py#L191
         ++ lib.optionals (lib.elem "airplay" cfg.providers) [
           5000 # AirPlay 1/RAOP
