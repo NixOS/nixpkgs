@@ -9,7 +9,7 @@
   webkitgtk_4_1,
   libayatana-appindicator,
   jdk,
-  mpv,
+  mpv-unwrapped,
 }:
 
 let
@@ -65,7 +65,7 @@ flutter347.buildFlutterApplication (finalAttrs: {
     webkitgtk_4_1
     libayatana-appindicator
     jdk
-    mpv
+    mpv-unwrapped
   ];
 
   # distributed in release tarballs under `data/flutter_assets/.env`, necessary for build and runtime
