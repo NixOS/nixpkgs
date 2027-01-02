@@ -20,6 +20,7 @@
   numpy,
   onetbb,
   pkg-config,
+  pkgs,
   pycairo,
   pygobject3,
   python,
@@ -32,10 +33,6 @@
 }:
 
 let
-  boost' = boost.override {
-    enablePython = true;
-    inherit python;
-  };
   nauty' = nauty.override { enableThreadsafe = true; };
 in
 buildPythonPackage (finalAttrs: {
@@ -58,7 +55,12 @@ buildPythonPackage (finalAttrs: {
 
   configureFlags =
     lib.mapAttrsToList (lib.withFeatureAs true) {
-      boost-libdir = "${lib.getLib boost'}/lib";
+      boost-context = "boost_context";
+      boost-coroutine = "boost_coroutine";
+      boost-graph = "boost_graph";
+      boost-iostreams = "boost_iostreams";
+      boost-json = "boost_json";
+      boost-regex = "boost_regex";
       cgal = lib.getDev cgal;
       python-module-path = "${placeholder "out"}/${python.sitePackages}";
     }
@@ -91,7 +93,8 @@ buildPythonPackage (finalAttrs: {
   # https://graph-tool.skewed.de/installation.html#manual-compilation
   buildInputs = [
     bliss
-    boost'
+    pkgs.boost
+    boost
     cairomm_1_16
     cgal
     eigen_5
