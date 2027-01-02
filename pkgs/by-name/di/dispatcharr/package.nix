@@ -35,14 +35,14 @@ let
 in
 python.pkgs.buildPythonApplication (finalAttrs: {
   pname = "dispatcharr";
-  version = "0.34.1";
+  version = "0.35.1";
   pyproject = false;
 
   src = fetchFromGitHub {
     owner = "Dispatcharr";
     repo = "Dispatcharr";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-hOAzNLMFHAI2HSRZ5q2ogoc+FkAK4s1kYKjuV1NUd+0=";
+    hash = "sha256-1abRp2w9qGV0GTZHvgxe0d9GNhBjZYWi4ams3hDaNh4=";
   };
 
   postPatch = ''
