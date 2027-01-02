@@ -42,14 +42,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pygame-ce";
-  version = "2.5.8";
+  version = "2.5.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pygame-community";
     repo = "pygame-ce";
     tag = finalAttrs.version;
-    hash = "sha256-1aUrnTllhaMjsCd/vVQ6aPDgcUdjBTPTeLzfrI6YLCI=";
+    hash = "sha256-5tTDm2sbhqKwgSUnDaUEIlGfw8rCbm5mcsIa6486qUA=";
     # Unicode files cause different checksums on HFS+ vs. other filesystems
     postFetch = "rm -rf $out/docs/reST";
   };
@@ -77,10 +77,10 @@ buildPythonPackage (finalAttrs: {
     # cython was pinned to fix windows build hangs (pygame-community/pygame-ce/pull/3015)
     ''
       substituteInPlace pyproject.toml \
-        --replace-fail "meson-python<=0.20.0" "meson-python" \
-        --replace-fail "meson<=1.11.2" "meson" \
-        --replace-fail "ninja<=1.13.0" "ninja" \
-        --replace-fail "cython<=3.2.9" "cython" \
+        --replace-fail "meson-python<=0.22.1" "meson-python" \
+        --replace-fail "meson<=1.12.1" "meson" \
+        --replace-fail "ninja<=1.13.2" "ninja" \
+        --replace-fail "cython<=3.3.0" "cython" \
         --replace-fail "sphinx<=8.2.3" "sphinx" \
         --replace-fail "astroid<4.0.0" "astroid" \
         --replace-fail "sphinx-autoapi<=3.6.0" "sphinx-autoapi" \
