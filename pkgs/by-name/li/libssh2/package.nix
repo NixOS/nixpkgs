@@ -27,6 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
     # https://github.com/libssh2/libssh2/commit/256d04b60d80bf1190e96b0ad1e91b2174d744b1
     ./CVE-2026-7598.patch
 
+    # https://github.com/libssh2/libssh2/commit/18c3a345520be0ec00194cd1401815574dbcb559
+    ./CVE-2026-35100.patch
+
     # backport of https://github.com/libssh2/libssh2/commit/2dae3024897e1898d389835151f4e9606227721d
     (fetchurl {
       name = "CVE-2025-15661.patch";
