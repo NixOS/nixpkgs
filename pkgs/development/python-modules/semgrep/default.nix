@@ -21,7 +21,7 @@
   exceptiongroup,
   glom,
   jsonschema,
-  mcp,
+  mcp_1,
   opentelemetry-api,
   opentelemetry-exporter-otlp-proto-http,
   opentelemetry-instrumentation-logging,
@@ -58,6 +58,7 @@
 
 let
   common = import ./common.nix { inherit lib; };
+  mcp = mcp_1;
 in
 buildPythonPackage (finalAttrs: {
   pname = "semgrep";
