@@ -15,14 +15,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "kcc";
-  version = "9.6.2";
+  version = "13.0.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "ciromattia";
     repo = "kcc";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Yix0uqSHeWcNw9r0SOhYqTw8A/fTUh3HAOnbgNaQndY=";
+    hash = "sha256-gkEsfOLWMdxItBNS7tEXCwb2jYzShMsJArS7Pdk0ybo=";
   };
 
   nativeBuildInputs = [
@@ -51,6 +51,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     distro
     numpy
   ];
+
+  pythonRelaxDeps = [
+    "pymupdf" # Fixes an error about pymupdf-light
+  ];
+
+  # Python project is called KindleComicConverter but people would expect kcc
+  dontCheckPythonMetadata = true;
 
   # Note: python scripts wouldn't get wrapped anyway, but let's be explicit about it
   dontWrapQtApps = true;
