@@ -27,6 +27,13 @@ lib.recurseIntoAttrs {
             system = "x86_64-linux";
           };
         }
+        # Extra platform attributes must not force cross-compilation.
+        {
+          localSystem = {
+            system = "x86_64-linux";
+            extraMetadata = true;
+          };
+        }
         # Vendor and ABI inferred from system double.
         {
           localSystem = {
@@ -63,6 +70,46 @@ lib.recurseIntoAttrs {
     in
     assert lib.all (p: p.stdenv.buildPlatform == p.stdenv.hostPlatform) pkgsLocal;
     assert lib.all (p: p.stdenv.buildPlatform != p.stdenv.hostPlatform) pkgsCross;
+    assert lib.all (
+      p:
+      p.pkgsMusl.stdenv.hostPlatform.isMusl
+      && p.pkgsMusl.stdenv.hostPlatform == p.pkgsMusl.stdenv.buildPlatform
+    ) pkgsLocal;
+    pkgs.emptyFile;
+
+  muslPreservesToolchain =
+    let
+      local = nixpkgsFun {
+        localSystem = {
+          system = "x86_64-linux";
+          useLLVM = true;
+        };
+      };
+      toolchain = {
+        useLLVM = true;
+        linker = "bfd";
+      };
+      cross = nixpkgsFun {
+        localSystem.system = "x86_64-linux";
+        crossSystem = toolchain // {
+          system = "aarch64-linux";
+        };
+      };
+      expected =
+        isStatic:
+        cross.lib.systems.elaborate (
+          toolchain
+          // {
+            config = "aarch64-unknown-linux-musl";
+            inherit isStatic;
+          }
+        );
+    in
+    assert local.pkgsMusl.stdenv.cc.isClang;
+    assert cross.pkgsMusl.stdenv.cc.isClang;
+    assert cross.pkgsStatic.stdenv.cc.isClang;
+    assert lib.systems.equals cross.pkgsMusl.stdenv.hostPlatform (expected false);
+    assert lib.systems.equals cross.pkgsStatic.stdenv.hostPlatform (expected true);
     pkgs.emptyFile;
 
   # appendOverlays must preserve splicing so that cross-compilation
