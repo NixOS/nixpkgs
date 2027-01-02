@@ -78,6 +78,8 @@ buildPythonPackage (finalAttrs: {
     "tests/visual/test_text_rendering.py::TestTextVisualRegression::test_text_size"
     "tests/visual/test_text_rendering.py::TestTextVisualRegression::test_text_sizes"
     "tests/visual/test_transform_rendering.py::TestTransformVisualRegression::test_rotated_text"
+    # PNG image output mismatch due to mismatching qrcode version
+    "tests/visual/test_qrcode_rendering.py::TestQRCodeVisualRegression::test_qrcode_text"
   ];
 
   pythonImportsCheck = [
