@@ -2,7 +2,6 @@
   lib,
   stdenv,
   callPackage,
-  chromium,
   cloudflared,
   symlinkJoin,
   makeBinaryWrapper,
@@ -10,16 +9,7 @@
   enableAzureDevOps ? false,
   azure-cli,
   azure-cli-extensions,
-  browser ?
-    if
-      lib.elem stdenv.hostPlatform.system [
-        "x86_64-linux"
-        "aarch64-linux"
-      ]
-    then
-      chromium
-    else
-      null,
+  browser ? callPackage ./browser.nix { inherit stdenv; },
   enableBitbucket ? false,
   bitbucket-cli,
   enableClaude ? false,
@@ -49,7 +39,10 @@
 let
   withBrowser = browser != null;
   browserAppArmorPath =
-    if browser ? browser then "${browser.browser}/libexec/chromium/chromium" else lib.getExe browser;
+    if browser ? browser then
+      "${browser.browser}/libexec/chromium/chromium"
+    else
+      browser.appArmorPath or (lib.getExe browser);
 
   runtimePackages =
     lib.optionals stdenv.hostPlatform.isLinux [ xdg-utils ]
@@ -102,7 +95,7 @@ let
 
 in
 symlinkJoin (finalAttrs: {
-  pname = "t3code";
+  pname = "t3code-cli";
   inherit (t3code-unwrapped) version;
   __structuredAttrs = true;
   strictDeps = true;
@@ -113,11 +106,11 @@ symlinkJoin (finalAttrs: {
 
   postBuild = ''
     wrapProgram "$out/bin/t3" ${lib.escapeShellArgs wrapperArgs}
-    wrapProgram "$out/bin/t3code-desktop" ${lib.escapeShellArgs wrapperArgs} \
-      --set-default T3CODE_DESKTOP_LAUNCHER_PATH "$out/bin/t3code-desktop"
   '';
 
   passthru = {
+    inherit runtimePackages wrapperArgs;
+    inherit (t3code-unwrapped) updateScript;
     unwrapped = t3code-unwrapped;
     resourceMonitor = t3code-resource-monitor;
   }
@@ -127,8 +120,7 @@ symlinkJoin (finalAttrs: {
       inherit browser;
       t3code = finalAttrs.finalPackage;
     };
-  }
-  // t3code-unwrapped.passthru;
+  };
 
   meta = {
     # Manually inherit so that pos works
@@ -141,7 +133,6 @@ symlinkJoin (finalAttrs: {
       sourceProvenance
       maintainers
       mainProgram
-      mainDarwinApp
       platforms
       ;
   };

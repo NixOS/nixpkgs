@@ -42,7 +42,7 @@ testers.runNixOSTest {
     with subtest("the browser renders with its sandbox enabled"):
         output = machine.succeed(
             "runuser -u browser -- timeout 30s ${lib.getExe browser} "
-            "--headless=new --disable-gpu --screenshot=/tmp/browser.png --dump-dom "
+            "--headless --disable-gpu --screenshot=/tmp/browser.png --dump-dom "
             "'data:text/html,<h1>t3code-browser-ok</h1>'"
         )
         assert "t3code-browser-ok" in output
