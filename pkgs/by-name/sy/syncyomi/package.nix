@@ -14,16 +14,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "syncyomi";
-  version = "1.9.1";
+  version = "1.9.2";
 
   src = fetchFromGitHub {
     owner = "syncyomi";
     repo = "syncyomi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-O0C420esuCqA9cLIEOtD/5YMIi34eWTTVtyfB7HxRxE=";
+    hash = "sha256-I3rLJ9u0IAy1H8VzHtVwCit/FkluJa2kR3DkZB/62ys=";
   };
 
-  vendorHash = "sha256-fk7/fx4C2WC2QQtOxtEs6o7E9z1ADshY9fB8rwG2DR8=";
+  vendorHash = "sha256-jvtatr8EYJF0iiR52jrfj/0BqcDiIxB+vUuAG6+gMlw=";
 
   excludedPackages = [
     "./e2e"
@@ -69,7 +69,7 @@ buildGoModule (finalAttrs: {
           ;
         pnpm = pnpm_11;
         fetcherVersion = 5;
-        hash = "sha256-872qV5y3kz9RQo3xKkYLnryNNZ3T2Mrw44YuXnI1GIw=";
+        hash = "sha256-lVpNvqKcm4sYMDj7c8wROrIrhY9nu/kpgNjb2z8Ag9A=";
       };
 
       nativeBuildInputs = [
