@@ -1854,6 +1854,12 @@
     githubId = 5149377;
     name = "Amine Chikhaoui";
   };
+  amnez3a = {
+    email = "amnez0a@tutamail.com";
+    github = "Amnez3a";
+    githubId = 233802445;
+    name = "Amnesia";
+  };
   amozeo = {
     email = "wroclaw223@outlook.com";
     github = "amozeo";
@@ -19278,6 +19284,12 @@
     github = "mbinns";
     githubId = 14008591;
     name = "Mack Binns";
+  };
+  mbkchel = {
+    email = "mbkchelofficialdev@gmail.com";
+    github = "MBKCHEL";
+    githubId = 133325441;
+    name = "Ivan Tverdokhleb";
   };
   mBornand = {
     email = "dev.mbornand@systemb.ch";
