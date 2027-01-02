@@ -18,15 +18,15 @@
 
 perlPackages.buildPerlPackage rec {
   pname = "foomatic-db-engine";
-  version = "0-unstable-2026-04-13";
+  version = "0-unstable-2027-01-01";
 
   src = fetchFromGitHub {
     # there is also a daily snapshot at the `downloadPage`,
     # but it gets deleted quickly and would provoke 404 errors
     owner = "OpenPrinting";
     repo = "foomatic-db-engine";
-    rev = "e4e7b9cd28ba160428f82bc5234559d1f50e5c42";
-    hash = "sha256-wpGFGr2H2adN4AVrYBNc+f4nE9x7OtzAxF5PkzmieXc=";
+    rev = "259528ec631a97c09ad270b1ff44aeb56178ec0d";
+    hash = "sha256-lb2YRlQ7siG80klUbav5P00dNZdbFrU3G/3hNiXLF18=";
   };
 
   outputs = [ "out" ];
