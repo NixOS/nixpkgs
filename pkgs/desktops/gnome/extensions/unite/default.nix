@@ -9,13 +9,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "gnome-shell-extension-unite";
-  version = "85";
+  version = "86";
 
   src = fetchFromGitHub {
     owner = "hardpixel";
     repo = "unite-shell";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SN5DYyyZux3jeGgrOc/fd9QcjPRReb2rVZk987saXmQ=";
+    hash = "sha256-CTMqS0hBXLbzWFWjomFDXa8M0uH1TIbYivzce3rHjTM=";
   };
 
   passthru = {
