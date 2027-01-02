@@ -8,16 +8,16 @@
 
 buildNpmPackage rec {
   pname = "web-ext";
-  version = "10.9.0";
+  version = "10.10.0";
 
   src = fetchFromGitHub {
     owner = "mozilla";
     repo = "web-ext";
     rev = version;
-    hash = "sha256-b/KmejL08ZgppvDr5K/AMABCoQn6MUW9RZDSA48/CPg=";
+    hash = "sha256-Iu2V2/RQdffAGZOLJ1UTxZJCXrWR6PR11A82UzVsI8k=";
   };
 
-  npmDepsHash = "sha256-6Ru+jVIpHlCM0CIdgVqx3uZ7HuFDJxtpd5zne89phAo=";
+  npmDepsHash = "sha256-svN0vOmkJVbY0dAhrBeIlghTv5NhNJrgLVSRQ6bAvmY=";
 
   npmBuildFlags = [ "--production" ];
 
