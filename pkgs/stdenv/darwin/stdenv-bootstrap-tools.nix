@@ -37,6 +37,7 @@
   xarMinimal,
   xz,
   zlib,
+  zstd,
 }:
 stdenv.mkDerivation (finalAttrs: {
   name = "stdenv-bootstrap-tools";
@@ -171,6 +172,7 @@ stdenv.mkDerivation (finalAttrs: {
       cp -d ${getLib llvmPackages.llvm}/lib/libLLVM*.dylib $out/lib
       cp -d ${getLib libedit}/lib/libedit*.dylib $out/lib
       cp -d ${getLib libffi}/lib/libffi*.dylib $out/lib
+      cp -d ${getLib zstd}/lib/libzstd*.dylib $out/lib
 
       cp -rd ${getDev llvmPackages.libcxx}/include/c++ $out/include
 
