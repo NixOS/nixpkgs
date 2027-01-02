@@ -31,5 +31,5 @@
   };
 }).overrideAttrs
   (oldAttrs: {
-    sourceRoot = "${oldAttrs.src.name}/Metalib";
+    sourceRoot = "${oldAttrs.src.name or "BROKEN"}/Metalib";
   })
