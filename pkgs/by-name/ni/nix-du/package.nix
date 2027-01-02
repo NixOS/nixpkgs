@@ -2,8 +2,7 @@
   lib,
   fetchFromGitHub,
   rustPlatform,
-  nixVersions,
-  nix ? nixVersions.nix_2_34,
+  nix,
   graphviz,
   pkg-config,
 }:

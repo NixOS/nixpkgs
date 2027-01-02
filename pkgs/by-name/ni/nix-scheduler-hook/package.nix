@@ -29,7 +29,7 @@ let
       slurm.dev
     ];
   };
-  nix = nixVersions.nix_2_34;
+  nix = nixVersions.nix_2_35;
 in
 clangStdenv.mkDerivation rec {
   pname = "nix-scheduler-hook";
@@ -91,5 +91,6 @@ clangStdenv.mkDerivation rec {
     mainProgram = "nsh";
     maintainers = with lib.maintainers; [ lisanna-dettwyler ];
     inherit (nix.meta) platforms;
+    broken = true; # FIXME: No compat with nix versions in-tree.
   };
 }
