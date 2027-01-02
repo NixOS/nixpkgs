@@ -5,13 +5,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "pulumi-java";
-  version = "1.40.7";
+  version = "1.42.0";
 
   src = fetchFromGitHub {
     owner = "pulumi";
     repo = "pulumi-java";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5J5oT5EMcDbJMFXxO3XzpLZUiQXt0dT846X2AmniMT4=";
+    hash = "sha256-kIw4pn2F0kZV7dbCocA66UDSmNm9kX70h1UPK2rvp4E=";
     fetchSubmodules = true;
   };
 
@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
   ];
 
   sourceRoot = "source";
-  vendorHash = "sha256-FZscg4+PsrAUNTpRkghVHXsrRJv394B0TRyxVSxRvcA=";
+  vendorHash = "sha256-tN+HaDMeV38hb1s5CdOkYm8B88Jd5Kjv0Gl7pfarry8=";
 
   subPackages = [ "pkg/cmd/pulumi-language-java" ];
 
