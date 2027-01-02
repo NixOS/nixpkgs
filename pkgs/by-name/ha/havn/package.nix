@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "havn";
-  version = "0.3.11";
+  version = "0.3.12";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "mrjackwills";
     repo = "havn";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LOt1PsvzfD7nGIy/Ol+jr2zS2tOUzVJCd/UpvfX6esc=";
+    hash = "sha256-XFkWSwGMi+9PyCCoblkW80+lq7x0rP+4LrDK/fZ/keA=";
   };
 
-  cargoHash = "sha256-TmrL47Z4KYvq63FWGXNOspiKtmn2b3EwsBHsbeX3uqc=";
+  cargoHash = "sha256-FfiPK5rhLahWlcx66OuhhygdowiltOx1FZ7V/3+V2dw=";
 
   nativeInstallCheckInputs = [ versionCheckHook ];
 
