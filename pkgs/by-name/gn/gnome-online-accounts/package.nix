@@ -56,6 +56,9 @@ stdenv.mkDerivation (finalAttrs: {
     "-Dwebdav=true"
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     docbook-xsl-nons # for goa-daemon.xml
     gettext

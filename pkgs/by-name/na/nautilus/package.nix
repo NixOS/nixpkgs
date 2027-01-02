@@ -63,6 +63,9 @@ stdenv.mkDerivation (finalAttrs: {
     ./extension_dir.patch
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     blueprint-compiler
     desktop-file-utils
