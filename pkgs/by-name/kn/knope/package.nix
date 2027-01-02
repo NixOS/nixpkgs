@@ -3,7 +3,7 @@
   fetchFromGitHub,
   git,
   lib,
-  libgit2,
+  libgit2_2,
   nix-update-script,
   pkg-config,
   rustPlatform,
@@ -12,22 +12,22 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "knope";
-  version = "0.24.0";
+  version = "0.24.1";
 
   src = fetchFromGitHub {
     owner = "knope-dev";
     repo = "knope";
     tag = "knope/v${finalAttrs.version}";
-    hash = "sha256-ja3B6hYPbliFEqP1k/BCZ3SO6RgptINR4zVwgW4mja8=";
+    hash = "sha256-g13tyOJ4esUsKh6kmzMPcHAB8VpEEHUhOON9LraAQpk=";
   };
 
-  cargoHash = "sha256-q7390YKsEQ5TgOTpiq45czFtpCDyh+H3y8kfOTnKEFI=";
+  cargoHash = "sha256-Mwu/jUZu9W9t8P93DsJDnUI6y3BTe7yDRWubTLTJnQo=";
 
   nativeBuildInputs = [ pkg-config ];
 
   buildInputs = [
     aws-lc
-    libgit2
+    libgit2_2
   ];
 
   nativeCheckInputs = [ git ];
