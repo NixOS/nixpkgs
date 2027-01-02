@@ -27,13 +27,13 @@
 
 stdenv.mkDerivation {
   pname = "john";
-  version = "1.9.0-Jumbo-1-unstable-2026-12-02";
+  version = "1.9.0-Jumbo-1-unstable-2026-12-24";
 
   src = fetchFromGitHub {
     owner = "openwall";
     repo = "john";
-    rev = "a83fc6f5a6a47293cb0eeb9d2ed15f66beafc5a3";
-    hash = "sha256-dCjI/lQaZKw7hybzCAJVKX6ZNlJkm8kQG8BJ8d6J6jU=";
+    rev = "e69301870493b823780c545ea41502a64eab11bf";
+    hash = "sha256-WFx/V7ARqBwnqYrd+Onx3d1u8+K61ADkMhEQ/x/KcpA=";
   };
 
   patches = lib.optionals withOpenCL [
