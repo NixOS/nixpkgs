@@ -255,6 +255,16 @@ in
         default = [ ];
         description = "Any extra command-line flags to pass to the Gotenberg service.";
       };
+
+      restrictNetwork = mkOption {
+        type = types.bool;
+        default = false;
+        description = ''
+          Restrict the service to loopback network access only.
+
+          This prevents potentially malicious documents from accessing the network.
+        '';
+      };
     };
   };
 
@@ -332,6 +342,10 @@ in
         SystemCallArchitectures = "native";
 
         UMask = "0077";
+      }
+      // optionalAttrs cfg.restrictNetwork {
+        IPAddressAllow = "localhost";
+        IPAddressDeny = "any";
       }
       // optionalAttrs (cfg.environmentFile != null) { EnvironmentFile = cfg.environmentFile; };
     };
