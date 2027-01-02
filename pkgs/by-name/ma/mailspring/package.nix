@@ -8,24 +8,25 @@
 
   actool,
   makeBinaryWrapper,
+  node-gyp,
   pkg-config,
   wrapGAppsHook3,
   zip,
 
-  electron_44,
+  electron_45,
   html-tidy,
 
   # Command line arguments which are always set e.g "--password-store=kwallet6"
   commandLineArgs ? "",
 }:
 let
-  version = "1.26.2";
+  version = "2.0.2";
 
   src = fetchFromGitHub {
     owner = "Foundry376";
     repo = "Mailspring";
     tag = version;
-    hash = "sha256-juSvarPaDtFU8CElFzFvgqck64CB1l/W+IC41bU3AtY=";
+    hash = "sha256-/bl8JZoC9n0pcaM7JrYgZgg3W5c33gOk8Ju50F9RO7c=";
     fetchSubmodules = true;
   };
 
@@ -33,7 +34,7 @@ let
     ./remove-rpm-deb-and-macos-package-generation.patch
   ];
 
-  electron = electron_44;
+  electron = electron_45;
 
   mailspring-sync = callPackage ./mailsync.nix { inherit src version; };
 
@@ -41,7 +42,7 @@ let
     pname = "mailspring-app";
     inherit version src patches;
     postPatch = "cd app"; # we don't use sourceRoot so that we don't have to make the patch relative to it
-    npmDepsHash = "sha256-HxV91J+m5i47OhaqLbvQ/5YAGTCLcLIxTR4Zv0hyAks=";
+    npmDepsHash = "sha256-CJw/O+LHB6cZ8nw4iiJ1DvhRtaWJzZAZLcKKQUKtqo4=";
     dontNpmBuild = true;
     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
@@ -67,10 +68,11 @@ buildNpmPackage (finalAttrs: {
   pname = "mailspring";
   inherit version src patches;
 
-  npmDepsHash = "sha256-XRyhz1hdiohotxHDDXtmLmUgGpdKqE8JQ1drZRKrtrQ=";
+  npmDepsHash = "sha256-KOWntZJqv2cLrCN8l6y1+DpfaqbL54BVIV52bsWK3KM=";
 
   nativeBuildInputs = [
     makeBinaryWrapper
+    node-gyp
     pkg-config
     wrapGAppsHook3
     zip
@@ -94,6 +96,9 @@ buildNpmPackage (finalAttrs: {
     chmod -R u+w app/node_modules
 
     cp ${mailspring-sync}/bin/mailsync app/mailsync
+
+    # Since we removed scripts/postinstall.js, we need to patch better-sqlite3 like patchBetterSqliteRowFactory.
+    patch -p1 < ${./better-sqlite3-csp-eval.patch}
 
     # Remove nix sandbox violating steps from the build script
     substituteInPlace app/build/build.js \
@@ -122,6 +127,15 @@ buildNpmPackage (finalAttrs: {
 
     pushd app
     npm rebuild
+    popd
+
+    # Since better-sqlite3 ships with gypfile set to false, npm rebuild skips it.
+    # We need to build it from source against the electron headers so it finds libstdc++.
+    pushd app/node_modules/better-sqlite3
+    node-gyp rebuild --release --force_build=1 \
+      --nodedir="${electron.headers}" \
+      --target="${electron.version}"
+    rm -rf prebuilds
     popd
   '';
 
