@@ -12,14 +12,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pythonfinder";
-  version = "3.0.4";
+  version = "3.0.5";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sarugaku";
     repo = "pythonfinder";
     tag = finalAttrs.version;
-    hash = "sha256-MX5o8KIMpZjUj93QwL54CDp6OjAnhw8TtuEGT8wkKtw=";
+    hash = "sha256-rqE7SktTazp7I+Ff8uVxvjO1SKaAgBs9mbAFv2eaNZk=";
   };
 
   build-system = [ setuptools ];
