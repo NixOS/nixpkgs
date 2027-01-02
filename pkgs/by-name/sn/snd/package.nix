@@ -15,12 +15,19 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "snd";
-  version = "26.6";
+  version = "26.8";
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   src = fetchurl {
     url = "mirror://sourceforge/snd/snd-${finalAttrs.version}.tar.gz";
-    hash = "sha256-KTc3QGcrWWNlKmy4HSfiWq6wiu082xpyABITPeu3iEc=";
+    hash = "sha256-aOk4Dam1im2kikjmu5PWQ36qEp79PiE4Fvh6IxOohkc=";
   };
+
+  patches = [
+    ./gsl-update-fix.patch
+  ];
 
   nativeBuildInputs = [
     pkg-config
