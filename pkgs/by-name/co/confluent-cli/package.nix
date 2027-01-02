@@ -9,7 +9,7 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "confluent-cli";
-  version = "4.83.0";
+  version = "4.85.0";
   strictDeps = true;
   __structuredAttrs = true;
 
@@ -30,9 +30,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     fetchurl {
       url = "https://s3-us-west-2.amazonaws.com/confluent.cloud/confluent-cli/archives/${finalAttrs.version}/confluent_${finalAttrs.version}_${system}.tar.gz";
       hash = selectSystem {
-        x86_64-linux = "sha256-u8MccMt0fn9NeL81GFSFY8U1dTXzWo0dLpuMOOrujEQ=";
-        aarch64-linux = "sha256-4+vLk3AtNcpxNAQT4wgkZNlNeOd+SmxoROGwfT+VRgc=";
-        aarch64-darwin = "sha256-Xjrq8tauWP/hag1ijUOOusnOPn8uOeRg+qCarmfJgg4=";
+        x86_64-linux = "sha256-2RzXEg0GR8Tf4ZNxFyGyzXR6on1+bGXQOXIIm5GY58E=";
+        aarch64-linux = "sha256-w0tQ4QQ0dtghkQ9skvAFdmWzir7qzspRKvERvH7DPz4=";
+        aarch64-darwin = "sha256-TP5rFJlklS2f4B6fu9vozpOScbQrY7EjMXhkMrI9g+0=";
       };
     };
 
