@@ -6,6 +6,7 @@
   nasm,
   openjdk,
   jna,
+  zlib,
   enableJava ? false, # whether to build the java wrapper
   enableJpeg7 ? false, # whether to build libjpeg with v7 compatibility
   enableJpeg8 ? false, # whether to build libjpeg with v8 compatibility
@@ -33,20 +34,18 @@ assert !(enableJpeg7 && enableJpeg8); # pick only one or none, not both
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libjpeg-turbo";
-  version = "3.2.1";
+  version = "3.2.2";
 
   src = fetchFromGitHub {
     owner = "libjpeg-turbo";
     repo = "libjpeg-turbo";
     tag = finalAttrs.version;
-    hash = "sha256-CJFKco3RfZK9QS4Ft16TsFmAxte0j53RgmkWprwIdRE=";
+    hash = "sha256-/SNCLFh9YsEfT5cVEIMbk2M8quj2AtWT3xDDtYfKi+c=";
   };
 
-  patches =
-    [ ]
-    ++ lib.optionals stdenv.hostPlatform.isMinGW [
-      ./mingw-boolean.patch
-    ];
+  patches = lib.optionals stdenv.hostPlatform.isMinGW [
+    ./mingw-boolean.patch
+  ];
 
   outputs = [
     "bin"
@@ -66,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
     openjdk
   ];
 
+  buildInputs = [ zlib ];
+
   strictDeps = true;
 
   cmakeFlags = [
@@ -73,6 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "ENABLE_SHARED" enableShared)
     (lib.cmakeBool "WITH_JPEG7" enableJpeg7)
     (lib.cmakeBool "WITH_JPEG8" enableJpeg8)
+    (lib.cmakeBool "WITH_SYSTEM_ZLIB" true)
   ]
   ++ lib.optionals enableJava [
     (lib.cmakeFeature "WITH_JNA" "${jna}/share/java/jna.jar")
