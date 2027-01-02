@@ -27614,6 +27614,12 @@
     githubId = 56278796;
     name = "Sergio Ribera";
   };
+  sesav = {
+    email = "hello@8am.dev";
+    github = "sesav";
+    githubId = 1636488;
+    name = "Sergey Silaev";
+  };
   sestrella = {
     email = "sestrella.me@gmail.com";
     github = "sestrella";
