@@ -29,14 +29,14 @@
 
 buildPythonPackage rec {
   pname = "python-socketio";
-  version = "5.19.0";
+  version = "5.20.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "miguelgrinberg";
     repo = "python-socketio";
     tag = "v${version}";
-    hash = "sha256-OBa+keXX1L5dvt0jxid1yw9P5tUA21ZLntZNroxXgkI=";
+    hash = "sha256-vnFlQE5YX73vTMF/s18wGJCxpwLPfsAniJY86jPadEY=";
   };
 
   build-system = [ setuptools ];
