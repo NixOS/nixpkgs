@@ -9,14 +9,14 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "diffedit3";
-  version = "0.6.1";
+  version = "0.6.2";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-tlrP97XMAAnk5H5wTHPsP1DMSmDqV9wJp1n+22jUtnM=";
+    hash = "sha256-WhwnZ0ZQW/ipyR4d8Gnwgbk7OnVWprsWABjH2Bc2His=";
   };
 
-  cargoHash = "sha256-Hv3T0pxNUwp7No5tmFopMGjNdxfje4gRODj3B7sDVcg=";
+  cargoHash = "sha256-geiBmVIQdEdIaC7eIJgf3KiDHD4OgsV6I3yQnR3PrbY=";
 
   passthru = {
     updateScript = nix-update-script { };
