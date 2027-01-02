@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mammoth";
-  version = "1.13.0";
+  version = "1.13.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mwilliamson";
     repo = "python-mammoth";
     tag = finalAttrs.version;
-    hash = "sha256-F8lgtxlvM44qvHTv5wK6CKGepV6Jh+SWUoWEzdnLkEI=";
+    hash = "sha256-a0L8ZOYoriqdmXDbTTTioLKMJMxOxBKFcqy9g5iJ6RM=";
   };
 
   postPatch = ''
