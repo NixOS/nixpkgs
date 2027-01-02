@@ -1,31 +1,44 @@
 {
   lib,
   buildPythonPackage,
-  fetchPypi,
+  fetchFromGitHub,
   setuptools,
+  setuptools-scm,
   pytestCheckHook,
+  h2,
+  mitmproxy,
 }:
 
-buildPythonPackage rec {
+buildPythonPackage (finalAttrs: {
   pname = "hyperframe";
-  version = "6.1.0";
+  version = "6.2.1";
   pyproject = true;
 
-  src = fetchPypi {
-    inherit pname version;
-    hash = "sha256-9jCQigCFSnreq9Y4K0OSOkxM1Lgh/LUn5queFTgqOwg=";
+  src = fetchFromGitHub {
+    owner = "python-hyper";
+    repo = "hyperframe";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-x39wvHpoGGhHt7uzB8Z4IlxBSQzGDhlCnYnZCgtFDpw=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [
+    setuptools
+    setuptools-scm
+  ];
 
   nativeCheckInputs = [ pytestCheckHook ];
 
   pythonImportsCheck = [ "hyperframe" ];
 
+  passthru.tests = {
+    inherit h2 mitmproxy;
+  };
+
   meta = {
+    changelog = "https://github.com/python-hyper/hyperframe/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
     description = "HTTP/2 framing layer for Python";
     homepage = "https://github.com/python-hyper/hyperframe/";
     license = lib.licenses.mit;
     maintainers = [ ];
   };
-}
+})
