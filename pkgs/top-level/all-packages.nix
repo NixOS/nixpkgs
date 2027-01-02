@@ -8987,8 +8987,6 @@ with pkgs;
 
   ### SCIENCE/CHEMISTY
 
-  pdb2pqr = with python3Packages; toPythonApplication pdb2pqr;
-
   siesta-mpi = callPackage ../by-name/si/siesta/package.nix { useMpi = true; };
 
   ### SCIENCE/BIOLOGY
