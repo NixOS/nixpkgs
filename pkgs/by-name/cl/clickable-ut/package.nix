@@ -10,7 +10,7 @@
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
-  pname = "clickable";
+  pname = "clickable-ut";
   version = "8.10.0";
   pyproject = true;
 
