@@ -7735,7 +7735,7 @@ with pkgs;
     pname = "firefox-bin";
   };
 
-  firefoxpwa = wrapFirefox firefoxpwa-unwrapped { };
+  firefoxpwa = wrapFirefox firefoxpwa-unwrapped { dontCopyDesktopItems = true; };
 
   librewolf = wrapFirefox librewolf-unwrapped {
     inherit (librewolf-unwrapped) extraPrefsFiles extraPoliciesFiles;

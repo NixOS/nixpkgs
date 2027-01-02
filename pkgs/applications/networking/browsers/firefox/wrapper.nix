@@ -62,6 +62,7 @@ let
       withGlvnd ? (!isDarwin),
       cfg ? config.${applicationName} or { },
       appDataDir ? null,
+      dontCopyDesktopItems ? false,
 
       ## Following options are needed for extra prefs & policies
       # For more information about anti tracking (german website)
@@ -538,6 +539,8 @@ let
               done
           fi
 
+        ''
+        + lib.optionalString (!dontCopyDesktopItems) ''
           install -m 644 -D -t $out/share/applications $desktopItem/share/applications/*
 
         ''
