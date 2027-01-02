@@ -16168,6 +16168,12 @@
     githubId = 36413794;
     name = "Arek Kalandyk";
   };
+  kordianbruck = {
+    email = "k@bruck.io";
+    github = "kordianbruck";
+    githubId = 298860;
+    name = "Kordian Bruck";
+  };
   korken89 = {
     email = "emil.fresk@gmail.com";
     github = "korken89";
