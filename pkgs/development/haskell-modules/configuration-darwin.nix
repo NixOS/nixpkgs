@@ -24,6 +24,14 @@ self: super:
 
     double-conversion = addExtraLibrary pkgs.libcxx super.double-conversion;
 
+    # Darwin rejects TCP connections to INADDR_NONE (the broadcast address)
+    # with EAFNOSUPPORT. Keep the failed-connect assertion and both suites.
+    # https://github.com/lpeterse/haskell-socket/pull/72
+    socket = appendPatch (pkgs.fetchpatch {
+      url = "https://github.com/lpeterse/haskell-socket/commit/2afc6c5751cf7f4c002a6817819d33bfe2418962.patch";
+      hash = "sha256-AXauNac1UJnKbjl5GnzvfP+I+S/FOGLnUiwPxl9GjuM=";
+    }) super.socket;
+
     # darwin doesn't have sub-second resolution
     # https://github.com/hspec/mockery/issues/11
     mockery = overrideCabal (drv: {
