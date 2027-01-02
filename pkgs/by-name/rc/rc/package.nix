@@ -33,13 +33,13 @@ assert (lineEditingLibrary == "readline") -> readlineSupport;
 assert (lineEditingLibrary == "editline") -> editlineSupport;
 stdenv.mkDerivation (finalAttrs: {
   pname = "rc";
-  version = "1.7.4-unstable-2025-10-01";
+  version = "1.7.4-unstable-2026-04-25";
 
   src = fetchFromGitHub {
     owner = "rakitzis";
     repo = "rc";
-    rev = "2bab312ea11cb77d2654a731357842971c0b5d18";
-    hash = "sha256-ViyO3i7P2RU5HZvbenANOT1WTF7JCLexeqeHPUT8PCQ=";
+    rev = "418fa950edc3584d7be01c8cb982c39c933bee93";
+    hash = "sha256-1O3OxapXlAmfOX266U2RyjqvRvHU8Sn0JJvKy8wZVDU=";
   };
 
   outputs = [
