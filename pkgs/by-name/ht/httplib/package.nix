@@ -9,13 +9,13 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "httplib";
-  version = "0.66.0";
+  version = "0.73.0";
 
   src = fetchFromGitHub {
     owner = "yhirose";
     repo = "cpp-httplib";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-bEO91gji14uiRmCGbxiUy0fv4WVxqhSR0Ql1rAp83ro=";
+    hash = "sha256-/zbJtxDsxNJrsMEL7Tjrw/F4Oi9MSRqQSuFl+Okz07Q=";
   };
 
   nativeBuildInputs = [
