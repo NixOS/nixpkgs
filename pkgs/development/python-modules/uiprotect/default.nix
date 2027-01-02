@@ -34,14 +34,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "uiprotect";
-  version = "25.8.1";
+  version = "25.9.12";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "uilibs";
     repo = "uiprotect";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-aaAjHkUHXpS5Rg1d1BDnh3ZJ99jZuFks5brv8kMRf+k=";
+    hash = "sha256-VUeNxuq774nGP5MTT3j2x12zfrnYcalyHriV6z8dEd4=";
   };
 
   build-system = [ poetry-core ];
