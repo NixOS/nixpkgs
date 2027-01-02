@@ -8,7 +8,7 @@
 }:
 let
   pname = "sqlcipher3";
-  version = "0.6.5";
+  version = "0.7.0";
 in
 buildPythonPackage {
   inherit pname version;
@@ -16,7 +16,7 @@ buildPythonPackage {
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-Nop38byPaluIp7B3S89oHcgSdRGUhyejWSI2Ke/Z1jQ=";
+    hash = "sha256-cV3KJRYjfNBRGwuh4U7CCRyzK/fwtZiLBBFbT5CNS2Y=";
   };
 
   postPatch = ''
