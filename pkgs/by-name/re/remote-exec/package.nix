@@ -58,6 +58,12 @@ python3Packages.buildPythonApplication rec {
     "test/test_file_changes.py"
   ];
 
+  # fix pythonMetadataCheckHook failure
+  # https://github.com/remote-cli/remote/issues/56
+  # https://pypi.org/project/remote-exec/
+  # https://pypi.org/project/remote-exec-api/
+  dontCheckPythonMetadata = true;
+
   meta = {
     description = "Work with remote hosts seamlessly via rsync and ssh";
     homepage = "https://github.com/remote-cli/remote";
