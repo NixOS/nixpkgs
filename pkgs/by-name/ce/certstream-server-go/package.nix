@@ -6,16 +6,16 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "certstream-server-go";
-  version = "1.10.1";
+  version = "1.10.2";
 
   src = fetchFromGitHub {
     owner = "d-Rickyy-b";
     repo = "certstream-server-go";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Mia5z/OwjTLsYbZ+IEV6vX2Q6Zu/vJIwGKpyOxZLmPM=";
+    hash = "sha256-t0i4SiYGXW/N2EvJulJHDFyYoDJyE6O7Gausqs8Zdxk=";
   };
 
-  vendorHash = "sha256-OHy5WRmq+Hv2p6KkgxuRtC1NJvpPgO+gS4ghF4MDEIE=";
+  vendorHash = "sha256-gU1ZYzBYHoC4+P/H9aT04WbItIYNOW1eXcaY3ZiG0HQ=";
 
   ldflags = [
     "-s"
