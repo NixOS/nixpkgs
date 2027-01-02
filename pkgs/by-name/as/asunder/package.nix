@@ -8,6 +8,7 @@
   libcddb,
   intltool,
   pkg-config,
+  wrapGAppsHook3,
   cdparanoia,
   mp3Support ? false,
   lame,
@@ -52,6 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     intltool
     makeWrapper
     pkg-config
+    wrapGAppsHook3
   ];
   buildInputs = [
     gtk3
