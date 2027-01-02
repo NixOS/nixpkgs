@@ -25,14 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "memray";
-  version = "1.20.0";
+  version = "1.21.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bloomberg";
     repo = "memray";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-vllaJazm4sdQaJKd3FxiLl5JO8yWKvQnW2Lajhld37c=";
+    hash = "sha256-vRr+jdGKLLG1pIjTQ5IhqJ8eLb/V7x1xSXbo8lYv86Q=";
   };
 
   patches = [
