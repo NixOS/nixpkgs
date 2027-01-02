@@ -2,7 +2,7 @@
   _7zz,
   curl,
   fetchurl,
-  git,
+  gitMinimal,
   lib,
   makeBinaryWrapper,
   php,
@@ -12,7 +12,6 @@
   version,
   pharHash,
   installShellFiles,
-  stdenv,
 }:
 
 stdenvNoCC.mkDerivation (finalAttrs: {
@@ -25,6 +24,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   };
 
   dontUnpack = true;
+  strictDeps = true;
 
   nativeBuildInputs = [
     makeBinaryWrapper
@@ -42,7 +42,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         lib.makeBinPath [
           _7zz
           curl
-          git
+          gitMinimal
           unzip
           xz
         ]
@@ -51,7 +51,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
     installShellCompletion --cmd composer \
       --bash <($out/bin/composer completion bash | sed 's/composer\.phar/composer/g')
   '';
