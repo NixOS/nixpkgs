@@ -17,14 +17,14 @@
 
 buildPythonPackage rec {
   pname = "quart-cors";
-  version = "0.8.0";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "pgjones";
     repo = "quart-cors";
     tag = version;
-    hash = "sha256-f+l+j0bjzi5FTwJzdXNyCgh3uT4zldpg22ZOgW1Wub4=";
+    hash = "sha256-g5daZGztk5DtuQ8GANSCuolL8GVXlZ2y18rbJeA0jrY=";
   };
 
   build-system = [ pdm-backend ];
