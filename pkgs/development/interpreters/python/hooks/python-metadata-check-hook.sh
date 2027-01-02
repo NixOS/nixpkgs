@@ -13,7 +13,7 @@ pythonMetadataCheckPhase() {
     pythonMetadataCheckOutput=$python
   fi
   # shellcheck disable=SC2154
-  local derivationPname="$pname"
+  local derivationPname="${pythonMetadataCheckName:-"$pname"}"
   # shellcheck disable=SC2154
   local derivationVersion="$version"
   # `python -P` avoids picking up egg-info dirs in $PWD
