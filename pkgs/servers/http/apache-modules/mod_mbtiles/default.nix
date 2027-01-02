@@ -17,10 +17,14 @@ stdenv.mkDerivation {
     hash = "sha256-wOoLSNLgh0YXHUFn7WfUkQXpyWsgCrVZlMg55rvi9q4=";
   };
 
+  # apxs runs at build time, the module compiles against the httpd headers
+  nativeBuildInputs = [ apacheHttpd ];
   buildInputs = [
     apacheHttpd
     sqlite
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
 
   buildPhase = ''
     apxs -lsqlite3 -ca mod_mbtiles.c

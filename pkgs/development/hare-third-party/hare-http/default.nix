@@ -17,7 +17,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-REpU2vqec758lRAXslY36xBmNdrvlvXIRv/n44G7Pn4=";
   };
 
-  nativeBuildInputs = [ hareHook ];
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  nativeBuildInputs = [
+    hareHook
+    # hareHook finds libraries for HAREPATH only in nativeBuildInputs
+    hareThirdParty.hare-ev
+  ];
   propagatedBuildInputs = [ hareThirdParty.hare-ev ];
 
   makeFlags = [ "PREFIX=${placeholder "out"}" ];
