@@ -5,15 +5,15 @@
 }:
 buildNpmPackage (finalAttrs: {
   pname = "sillytavern";
-  version = "1.19.1";
+  version = "1.20.2";
 
   src = fetchFromGitHub {
     owner = "SillyTavern";
     repo = "SillyTavern";
     tag = finalAttrs.version;
-    hash = "sha256-igzzV64pqD7d5nyFMuAbagTTuKY8m/BC3FKKjpi90IU=";
+    hash = "sha256-OGFKjT7v+7y2nmbqMtdfNsGiD5pzT4bJbQtPETEduOw=";
   };
-  npmDepsHash = "sha256-DL+4AP7EVHdeKzuuxiTJQJJleXihkiow98OojTf1Uqs=";
+  npmDepsHash = "sha256-o9EdmwTYdGPbVYq55UwJxL0HwsZKr05mC1QCERvmNFo=";
 
   dontNpmBuild = true;
 
