@@ -104,6 +104,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
       RossComputerGuy
       nrabulinski
     ];
+    teams = [ lib.teams.asahi ];
     inherit (libkrun.meta) platforms;
     mainProgram = "muvm";
   };
