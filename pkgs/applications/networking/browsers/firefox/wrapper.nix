@@ -417,7 +417,7 @@ let
           find . -type f \( -not -name "${applicationName}" \) -exec ln -sT "${browser}"/{} "$out"/{} \;
 
           find . -type f \( -name "${applicationName}" -o -name "${applicationName}-bin" \) -print0 | while read -d $'\0' f; do
-            cp -P --no-preserve=mode,ownership --remove-destination "${browser}/$f" "$out/$f"
+            cp -P --remove-destination "${browser}/$f" "$out/$f"
             chmod a+rwx "$out/$f"
           done
 
