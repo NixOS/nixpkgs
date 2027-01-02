@@ -21,7 +21,7 @@
 
 buildPythonPackage rec {
   pname = "coinmetrics-api-client";
-  version = "2026.9.2.14";
+  version = "2026.12.4.15";
   pyproject = true;
 
   __darwinAllowLocalNetworking = true;
@@ -29,7 +29,7 @@ buildPythonPackage rec {
   src = fetchPypi {
     inherit version;
     pname = "coinmetrics_api_client";
-    hash = "sha256-01qVVuV+Cc17ooGe51+367gFOTSxYhWDm9xnOKkMeho=";
+    hash = "sha256-H6jWuUsyi+yBhmCPW635V60sRSNVtw0Emz1GonEgZsc=";
   };
 
   pythonRelaxDeps = [
