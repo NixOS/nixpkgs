@@ -4057,6 +4057,21 @@ let
         };
       };
 
+      reylo.reylo = buildVscodeMarketplaceExtension {
+        mktplcRef = {
+          name = "reylo";
+          publisher = "reylo";
+          version = "0.0.1";
+          hash = "sha256-qLHmvRMAtzoyppvfFKFfJgg0wvB1e0qQgbn48GPT+9U=";
+        };
+        meta = {
+          description = "SQL errors, inferred types, completion and go-to-definition from your database";
+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=reylo.reylo";
+          homepage = "https://github.com/reylosql/reylo";
+          license = lib.licenses.mit;
+        };
+      };
+
       rioj7.commandonallfiles = buildVscodeMarketplaceExtension {
         mktplcRef = {
           name = "commandOnAllFiles";
