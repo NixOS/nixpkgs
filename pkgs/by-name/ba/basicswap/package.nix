@@ -19,15 +19,14 @@ let
       rev = "e3b48368345594ab0417cac614ec2e8ef4c12a9f";
       hash = "sha256-RvEUMgqQTWYwrSKptT5n1JwIIS1MekKDimAVNgIGn4U=";
     };
-    configureFlags = old.configureFlags ++ [
-      "--enable-build-tests=no"
-      "--enable-build-exhaustive-tests=no"
-      "--enable-experimental"
-      "--enable-module-ed25519"
-      "--enable-module-generator"
-      "--enable-module-dleag"
-      "--enable-module-ecdsaotves"
+    cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+      (lib.cmakeBool "SECP256K1_EXPERIMENTAL" true)
+      (lib.cmakeBool "SECP256K1_ENABLE_MODULE_ED25519" true)
+      (lib.cmakeBool "SECP256K1_ENABLE_MODULE_GENERATOR" true)
+      (lib.cmakeBool "SECP256K1_ENABLE_MODULE_DLEAG" true)
+      (lib.cmakeBool "SECP256K1_ENABLE_MODULE_ECDSAOTVES" true)
     ];
+    doCheck = false;
   });
   coincurve-basicswap =
     (python3Packages.coincurve.override {
