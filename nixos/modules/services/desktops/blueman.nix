@@ -13,16 +13,20 @@ in
   options = {
     services.blueman = {
       enable = lib.mkEnableOption "blueman, a bluetooth manager";
+
+      package = lib.mkPackageOption pkgs "blueman" { };
     };
   };
 
   ###### implementation
   config = lib.mkIf cfg.enable {
 
-    environment.systemPackages = [ pkgs.blueman ];
+    environment.systemPackages = [ cfg.package ];
 
-    services.dbus.packages = [ pkgs.blueman ];
+    services.dbus.packages = [ cfg.package ];
 
-    systemd.packages = [ pkgs.blueman ];
+    systemd.packages = [ cfg.package ];
+
+    security.polkit.enable = lib.mkDefault true;
   };
 }
