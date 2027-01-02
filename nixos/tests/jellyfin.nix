@@ -12,6 +12,16 @@
       virtualisation.diskSize = 3 * 1024;
     };
 
+    machineWithPlugins = {
+      services.jellyfin = {
+        enable = true;
+        plugins = [
+          pkgs.jellyfinPlugins.webhook
+        ];
+      };
+      virtualisation.diskSize = 3 * 1024;
+    };
+
     machineWithTranscoding = {
       services.jellyfin = {
         enable = true;
@@ -223,6 +233,35 @@
 
           assert qsv_config.get("HardwareAccelerationType") == "qsv", f"Hardware acceleration type: expected 'qsv', got '{qsv_config.get('HardwareAccelerationType')}'"
           assert qsv_config.get("QsvDevice") == "/dev/dri/renderD128", f"QSV device: expected '/dev/dri/renderD128', got '{qsv_config.get('QsvDevice')}'"
+
+      with subtest("Plugins are loaded"):
+        wait_for_jellyfin(machineWithPlugins)
+
+        machineWithPlugins.wait_until_succeeds(api_get("/Startup/Configuration"))
+        machineWithPlugins.succeed(api_get("/Startup/FirstUser"))
+        machineWithPlugins.succeed(api_post("/Startup/Complete"))
+
+        auth_result = json.loads(machineWithPlugins.succeed(
+          api_post("/Users/AuthenticateByName", "${payloads.auth}")
+        ))
+        token = auth_result["AccessToken"]
+
+        def api_get_with_token(path):
+          return f"curl --fail 'http://localhost:8096{path}' -H 'Authorization:MediaBrowser Client=\"Test\", DeviceId=\"test\", Token={token}'"
+
+        plugins = json.loads(
+          machineWithPlugins.succeed(api_get_with_token("/Plugins"))
+        )
+
+        print(f"Loaded plugins: {json.dumps(plugins, indent=2)}")
+
+        assert any(
+          plugin["Name"] == "jellyfin-plugin-webhook"
+          and plugin["Status"] == "Active"
+          for plugin in plugins
+        ), f"SSO plugin not active: {plugins}"
+
+        machineWithPlugins.shutdown()
 
 
       with machine.nested("Wizard completes"):

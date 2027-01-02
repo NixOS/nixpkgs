@@ -26,7 +26,9 @@ let
     bool
     enum
     ints
+    listOf
     nullOr
+    package
     path
     str
     submodule
@@ -94,6 +96,13 @@ in
       enable = mkEnableOption "Jellyfin Media Server";
 
       package = mkPackageOption pkgs "jellyfin" { };
+
+      plugins = mkOption {
+        type = listOf package;
+        default = [ ];
+        example = literalExpression "[ pkgs.jellyfinPlugins.webhook ]";
+        description = "Plugins to install.";
+      };
 
       user = mkOption {
         type = str;
@@ -370,6 +379,10 @@ in
           mode = "700";
           inherit (cfg) user group;
         };
+        "${cfg.dataDir}/plugins"."d" = {
+          mode = "700";
+          inherit (cfg) user group;
+        };
         "${cfg.configDir}"."d" = {
           mode = "700";
           inherit (cfg) user group;
@@ -382,6 +395,58 @@ in
           mode = "700";
           inherit (cfg) user group;
         };
+      };
+      services.jellyfin-plugins = {
+        description = "Prepare Jellyfin plugins";
+        before = [ "jellyfin.service" ];
+        requiredBy = [ "jellyfin.service" ];
+
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          User = cfg.user;
+          Group = cfg.group;
+          UMask = "0077";
+        };
+
+        script = ''
+          mkdir -p "${cfg.dataDir}/plugins"
+
+          ${lib.concatMapStringsSep "\n" (plugin: ''
+            pluginDir="${cfg.dataDir}/plugins/${plugin.pname}"
+            mkdir -p "$pluginDir"
+
+            touch "$pluginDir/.nix-managed"
+            find "$pluginDir" -maxdepth 1 -type l -delete
+
+            for f in "${plugin}/lib/${plugin.pname}"/*; do
+              ln -sfn "$f" "$pluginDir/$(basename "$f")"
+            done
+          '') cfg.plugins}
+
+          desired=( ${lib.concatMapStringsSep " " (p: ''"${p.pname}"'') cfg.plugins} )
+
+          for dir in "${cfg.dataDir}/plugins"/*; do
+            [ -d "$dir" ] || continue
+            name=$(basename "$dir")
+
+            if [ ! -f "$dir/.nix-managed" ]; then
+              continue
+            fi
+
+            keep=false
+            for wanted in "''${desired[@]}"; do
+              if [ "$name" = "$wanted" ]; then
+                keep=true
+                break
+              fi
+            done
+
+            if [ "$keep" = false ]; then
+              rm -rf "$dir"
+            fi
+          done
+        '';
       };
       services.jellyfin = {
         description = "Jellyfin Media Server";
