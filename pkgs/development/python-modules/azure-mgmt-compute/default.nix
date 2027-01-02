@@ -10,13 +10,13 @@
 
 buildPythonPackage rec {
   pname = "azure-mgmt-compute";
-  version = "39.0.0";
+  version = "39.1.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "azure_mgmt_compute";
     inherit version;
-    hash = "sha256-AYfdAor8urh9Q1SYzRafnlT7tXwIeFvNWQCKmgEoYfo=";
+    hash = "sha256-O2ocmu0T7bruGlT5CbIrx3aHUZTKDQlrq0aNdKJ83Ic=";
   };
 
   build-system = [ setuptools ];
