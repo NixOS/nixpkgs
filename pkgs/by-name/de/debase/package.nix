@@ -60,6 +60,8 @@ stdenv.mkDerivation rec {
         "x86_64"
       else if stdenv.hostPlatform.isAarch64 then
         "arm64"
+      else if stdenv.hostPlatform.isRiscV64 then
+        "riscv64"
       else
         throw "unsupported system: ${stdenv.system}"
     }"
@@ -78,6 +80,7 @@ stdenv.mkDerivation rec {
       # Only these systems are supported by Makefile
       "x86_64-linux"
       "aarch64-linux"
+      "riscv64-linux"
       "aarch64-darwin"
     ];
   };
