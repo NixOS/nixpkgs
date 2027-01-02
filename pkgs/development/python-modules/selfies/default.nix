@@ -28,6 +28,21 @@ buildPythonPackage (finalAttrs: {
     rdkit
   ];
 
+  postPatch =
+    # Use dataset names as test IDs, as glob order differs between platforms
+    ''
+      substituteInPlace tests/test_on_datasets.py \
+        --replace-fail \
+          '@pytest.mark.parametrize("test_path", datasets)' \
+          '@pytest.mark.parametrize("test_path", datasets, ids=lambda path: path.stem)'
+    '';
+
+  disabledTestPaths = [
+    # AssertionError with RDKit 2026.09's new ring finder:
+    # https://github.com/the-matter-lab/selfies/pull/139
+    "tests/test_on_datasets.py::test_roundtrip_translation[hiv]"
+  ];
+
   pythonImportsCheck = [ "selfies" ];
 
   meta = {
