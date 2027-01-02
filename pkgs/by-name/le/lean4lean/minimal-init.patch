@@ -1,0 +1,11 @@
+diff --git a/lakefile.toml b/lakefile.toml
+index 8491b3d..14b4ae7 100644
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -26,5 +26,6 @@ name = "Lean4Lean.Experimental"
+ globs = ["Lean4Lean.Experimental.+"]
+ 
+ [[lean_exe]]
++moreLinkArgs = ["-linitialize_minimal"]
+ name = "lean4lean"
+ root = "Main"
