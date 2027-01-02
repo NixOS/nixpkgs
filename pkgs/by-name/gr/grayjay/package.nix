@@ -48,20 +48,20 @@
   unzip,
 }:
 let
-  version = "21";
-  justcefVersion = "22";
+  version = "29";
+  justcefVersion = "25";
   src = fetchFromGitLab {
     domain = "gitlab.futo.org";
     owner = "videostreaming";
     repo = "Grayjay.Desktop";
     tag = version;
-    hash = "sha256-R1OzQdoA2w9sl/PDXeahy8HsuzO60fIU4Pq3pqIGmXU=";
+    hash = "sha256-Lr/GF2rwUXsltRRMibiJpbNb8jwJCmFnZ2TMDQT5fl0=";
     fetchSubmodules = true;
     fetchLFS = true;
   };
   justcefNative = fetchurl {
     url = "https://static.grayjay.app/justcef/${justcefVersion}/JustCefNative-linux-x64.zip";
-    hash = "sha256-Ehv4JoF/KOn5TM9p8ZrWdre+wblDIoEp0/PXFl56q5s=";
+    hash = "sha256-6TH5qd5t8o0Vyh+FFvicyfPu4svsw1TzElKKSjDMUks=";
   };
   getLibrary =
     pkg: libnm:
