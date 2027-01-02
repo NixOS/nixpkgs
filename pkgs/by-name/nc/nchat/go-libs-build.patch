@@ -1,8 +1,8 @@
 diff --git c/CMakeLists.txt i/CMakeLists.txt
-index a7bb124..c64a319 100644
+index a66c5b65..ba58e32c 100644
 --- c/CMakeLists.txt
 +++ i/CMakeLists.txt
-@@ -281,10 +281,6 @@ message(STATUS "Combined Go library: ${HAS_COMBINED_GOLIB}")
+@@ -299,10 +299,6 @@ message(STATUS "Combined Go library: ${HAS_COMBINED_GOLIB}")
  
  # Check Golang version for whatsmeow minimum requirement
  set(GO_VERSION_MIN 1.23)
@@ -14,19 +14,19 @@ index a7bb124..c64a319 100644
  # Check Little/Big Endian for tdlib requirement
  test_big_endian(IS_BIG_ENDIAN)
 diff --git c/lib/tgchat/ext/td/CMakeLists.txt i/lib/tgchat/ext/td/CMakeLists.txt
-index e54124c..28ff754 100644
+index 1356f6ee..bf196933 100644
 --- c/lib/tgchat/ext/td/CMakeLists.txt
 +++ i/lib/tgchat/ext/td/CMakeLists.txt
-@@ -140,7 +140,6 @@ if (CLANG OR GCC)
+@@ -143,7 +143,6 @@ endif()
+ set(TD_GIT_COMMIT_HASH "" CACHE STRING "If set and not empty, override Git commit hash with the provided string.")
+ if (NOT TD_GIT_COMMIT_HASH)
+   include(GetGitRevisionDescription)
+-  get_git_head_revision(TD_GIT_REFSPEC TD_GIT_COMMIT_HASH)
  endif()
- 
- include(GetGitRevisionDescription)
--get_git_head_revision(TD_GIT_REFSPEC TD_GIT_COMMIT_HASH)
  message(STATUS "Git state: ${TD_GIT_COMMIT_HASH}")
  
- configure_file("${CMAKE_CURRENT_SOURCE_DIR}/td/telegram/GitCommitHash.cpp.in" "${CMAKE_CURRENT_BINARY_DIR}/td/telegram/GitCommitHash.cpp" @ONLY)
 diff --git c/lib/wmchat/CMakeLists.txt i/lib/wmchat/CMakeLists.txt
-index e6e43d6..090a9f5 100644
+index e6e43d65..090a9f58 100644
 --- c/lib/wmchat/CMakeLists.txt
 +++ i/lib/wmchat/CMakeLists.txt
 @@ -20,15 +20,8 @@ install(TARGETS wmchat DESTINATION ${CMAKE_INSTALL_LIBDIR})

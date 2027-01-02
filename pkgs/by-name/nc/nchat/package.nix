@@ -18,13 +18,13 @@
 }:
 
 let
-  version = "5.20.39";
+  version = "5.21.36";
 
   src = fetchFromGitHub {
     owner = "d99kris";
     repo = "nchat";
     tag = "v${version}";
-    hash = "sha256-WLNvqmH5VpZJYnMtUPOUdPUGcXnHT6UtBQdnntZIe8I=";
+    hash = "sha256-qIqoiIz2DV9hPAKb6PW7P5vlO1yUwU5Y4iClhU6gMvA=";
   };
 
   libcgowm = buildGoModule {
@@ -32,7 +32,7 @@ let
     inherit version src;
 
     sourceRoot = "${src.name}/lib/wmchat/go";
-    vendorHash = "sha256-g5rmgic3QwPBUcg9T9TzGMwilDn5cPms6jAej8y+V3s=";
+    vendorHash = "sha256-QpSunh0PxLXTg+6TXIV7t2kzff895v99WUtnZqMMCDA=";
 
     buildPhase = ''
       runHook preBuild
