@@ -105,7 +105,11 @@ in
             f"curl --fail --connect-timeout 2 http://{ip}/ > /dev/null",
             f"curl --fail --connect-timeout 2 http://[{ip6}]/ > /dev/null",
         )
-
+    with subtest("Container hostname mappings"):
+        machine.succeed(
+            f"grep -Fx '{ip} webserver.containers' /etc/hosts",
+            f"grep -Fx '{ip6} webserver.containers' /etc/hosts",
+        )
     # Destroying a declarative container should fail.
     machine.fail("nixos-container destroy webserver")
   '';
