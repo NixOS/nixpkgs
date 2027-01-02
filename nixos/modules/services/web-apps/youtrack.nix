@@ -173,6 +173,34 @@ in
             Group = "youtrack";
             Restart = "on-failure";
             ExecStart = "${package}/bin/youtrack run";
+            PrivateDevices = true;
+            RestrictAddressFamilies = [
+              "AF_INET"
+              "AF_INET6"
+              "AF_UNIX"
+            ];
+            ProtectProc = "noaccess";
+            ProtectSystem = "strict";
+            ProtectHome = true;
+            NoNewPrivileges = true;
+            MemoryDenyWriteExecute = false; # jvm
+            PrivateBPF = true;
+            ProtectHostname = true;
+            ProtectClock = true;
+            ProtectKernelTunables = true;
+            ProtectKernelModules = true;
+            ProtectKernelLogs = true;
+            ProtectControlGroups = true;
+            RestrictNamespaces = true;
+            LockPersonality = true;
+            RestrictRealtime = true;
+            RestrictSUIDSGID = true;
+            PrivateMounts = true;
+            RemoveIPC = true;
+            SystemCallFilter = [ "@system-service" ];
+            SystemCallArchitectures = "native";
+            UMask = "0077";
+            CapabilityBoundingSet = [ "" ];
           }
           (lib.mkIf (cfg.statePath == "/var/lib/youtrack") {
             StateDirectory = "youtrack";
