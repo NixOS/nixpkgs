@@ -89,6 +89,7 @@
 
   bzip2,
   callPackage,
+  testers,
 }@inputs:
 
 let
@@ -289,7 +290,7 @@ let
 
 in
 
-effectiveStdenv.mkDerivation {
+effectiveStdenv.mkDerivation (finalAttrs: {
   pname = "opencv";
   inherit version src;
 
@@ -333,7 +334,7 @@ effectiveStdenv.mkDerivation {
     installExtraFile ade
     + optionalString enableIpp (installExtraFiles ippicv)
     + (optionalString buildContrib ''
-      cmakeFlagsArray+=("-DOPENCV_EXTRA_MODULES_PATH=$NIX_BUILD_TOP/${src.name}/opencv_contrib")
+      cmakeFlags+=("-DOPENCV_EXTRA_MODULES_PATH=$NIX_BUILD_TOP/${src.name}/opencv_contrib")
 
       ${installExtraFiles vgg}
       ${installExtraFiles boostdesc}
@@ -469,6 +470,8 @@ effectiveStdenv.mkDerivation {
   ++ optionals enableCuda [
     cudaPackages.cuda_nvcc
   ];
+
+  strictDeps = true;
 
   env = {
     # Configure can't find the library without this.
@@ -628,6 +631,8 @@ effectiveStdenv.mkDerivation {
     "cv2.sfm"
   ];
 
+  __structuredAttrs = true;
+
   passthru = {
     cudaSupport = enableCuda;
 
@@ -643,6 +648,12 @@ effectiveStdenv.mkDerivation {
           testDataSrc
           ;
         inherit opencv4;
+      };
+      pkg-config = testers.hasPkgConfigModules {
+        package = finalAttrs.finalPackage;
+      };
+      cmake-config = testers.hasCmakeConfigModules {
+        package = finalAttrs.finalPackage;
       };
     }
     // optionalAttrs (!effectiveStdenv.hostPlatform.isDarwin) {
@@ -662,5 +673,7 @@ effectiveStdenv.mkDerivation {
     license = if enableUnfree then lib.licenses.unfree else lib.licenses.bsd3;
     maintainers = with lib.maintainers; [ basvandijk ];
     platforms = lib.platforms.unix;
+    pkgConfigModules = [ "opencv4" ];
+    cmakeConfigModules = [ "OpenCV" ];
   };
-}
+})
