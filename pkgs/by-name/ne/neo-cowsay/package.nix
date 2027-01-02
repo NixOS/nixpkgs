@@ -6,17 +6,17 @@
 
 buildGoModule (finalAttrs: {
   pname = "neo-cowsay";
-  version = "2.0.4";
+  version = "2.1.1";
 
   src = fetchFromGitHub {
     owner = "Code-Hex";
     repo = "Neo-cowsay";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-DmIjqBTIzwkQ8aJ6xCgIwjDtczlTH5AKbPKFUGx3qQ8=";
+    hash = "sha256-YUNQwmesplyWSIJmu/wDSke68Uqhqxm1mrMPpU0or1g=";
   };
 
   __structuredAttrs = true;
-  vendorHash = "sha256-gBURmodXkod4fukw6LWEY+MBxPcf4vn/f6K78UR77n0=";
+  vendorHash = "sha256-wQQUNwSdagvu0y9WuU2rXSCJATEhYNN5tGNbo6TRoHo=";
 
   modRoot = "./cmd";
 
