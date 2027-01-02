@@ -7,10 +7,10 @@
 }:
 let
   pname = "redact";
-  version = "0.21.28";
+  version = "0.21.37";
   src = fetchurl {
     url = "https://update-desktop.redact.dev/build/Redact-${version}.AppImage";
-    hash = "sha256-YubwGhmRLuZ74pTIZvvHybq79puK2J9xSJ4IxD3hLpw=";
+    hash = "sha256-f8ZPOyycE+iuE8CNYv716+1vYPx2fOfTPuHzcZGw/Zw=";
   };
   appimageContents = appimageTools.extract { inherit pname src version; };
 in
