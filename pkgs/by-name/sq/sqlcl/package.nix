@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "sqlcl";
-  version = "26.2.1.222.1617";
+  version = "26.3.2.330.1443";
 
   src = fetchurl {
     url = "https://download.oracle.com/otn_software/java/sqldeveloper/sqlcl-${finalAttrs.version}.zip";
-    hash = "sha256-/4EJVJk5J4NrMEnrfGQE09py61ObKj9yVQT3KXNnL6M=";
+    hash = "sha256-O4CKGS6GsbugfJ2AxzeMVVxhUPcs/mWn7DQDqHPlv2k=";
   };
 
   nativeBuildInputs = [
