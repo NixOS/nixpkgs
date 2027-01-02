@@ -9,13 +9,13 @@
 
 buildDotnetModule (finalAttrs: {
   pname = "fsautocomplete";
-  version = "0.88.2";
+  version = "0.88.3";
 
   src = fetchFromGitHub {
     owner = "ionide";
     repo = "FsAutoComplete";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2c1TtZaM4aXzn7U/vJrTm1Weyxf+QIOWA+BhEmiXmsc=";
+    hash = "sha256-HqbkDSQ3OXgWG/1/WJesqzIizKxA02oEF9CpeQxJjMM=";
   };
 
   nugetDeps = ./deps.json;
