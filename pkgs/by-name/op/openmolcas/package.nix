@@ -18,6 +18,7 @@
   boost188,
   libwignernj,
   autoPatchelfHook,
+  bashNonInteractive,
   enableQcmaquis ? true,
   # Note that the CASPT2 module is broken with MPI
   # See https://gitlab.com/Molcas/OpenMolcas/-/issues/169
@@ -92,7 +93,15 @@ stdenv.mkDerivation (finalAttrs: {
 
     substituteInPlace cmake/custom/nevpt2.cmake \
       --subst-var-by "nevpt2_src_url" "file://${nevpt2Src}"
+
+    # FindGSL of QCMaquis only looks for gsl-config in PATH
+    substituteInPlace cmake/custom/qcmaquis.cmake --replace-fail \
+      "-DCMAKE_SKIP_BUILD_RPATH=ON" \
+      "-DCMAKE_SKIP_BUILD_RPATH=ON -DGSL_CONFIG_EXECUTABLE=${lib.getDev gsl}/bin/gsl-config"
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 
   nativeBuildInputs = [
     perl
@@ -101,9 +110,14 @@ stdenv.mkDerivation (finalAttrs: {
     texliveMinimal
     makeWrapper
     autoPatchelfHook
+    python # Configures and installs pymolcas
+  ]
+  ++ lib.optionals enableMpi [
+    mpi # mpicc and mpifort for FindMPI
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of the version script
     hdf5-cpp
     python
     armadillo
