@@ -13,13 +13,13 @@
   menhirSdk,
 }:
 
-buildDunePackage rec {
+buildDunePackage (finalAttrs: {
   pname = "merlin";
   version = "3.8.0";
 
   src = fetchurl {
-    url = "https://github.com/ocaml/merlin/releases/download/v${version}/merlin-${version}.tbz";
-    sha256 = "sha256-wmBGNwXL3BduF4o1sUXtAOUHJ4xmMvsWAxl/QdNj/28=";
+    url = "https://github.com/ocaml/merlin/releases/download/v${finalAttrs.version}/merlin-${finalAttrs.version}.tbz";
+    hash = "sha256-wmBGNwXL3BduF4o1sUXtAOUHJ4xmMvsWAxl/QdNj/28=";
   };
 
   minimalOCamlVersion = "4.02.3";
@@ -37,8 +37,6 @@ buildDunePackage rec {
     })
   ];
 
-  strictDeps = true;
-
   buildInputs = [
     dot-merlin-reader
     yojson
@@ -54,4 +52,4 @@ buildDunePackage rec {
     license = lib.licenses.mit;
     maintainers = [ lib.maintainers.vbgl ];
   };
-}
+})

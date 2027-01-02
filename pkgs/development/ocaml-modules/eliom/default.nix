@@ -47,8 +47,6 @@ buildDunePackage (finalAttrs: {
     ppx_deriving
   ];
 
-  strictDeps = true;
-
   setupHook = [ ./setup-hook.sh ];
 
   meta = {

@@ -15,8 +15,6 @@ ocamlPackages.buildDunePackage (finalAttrs: {
     hash = "sha256-n5FK6ZBItrYFYAIY5hAPT0aV7CqfBZb06YluhbrFF0E=";
   };
 
-  strictDeps = true;
-
   nativeBuildInputs = with ocamlPackages; [ menhir ];
   buildInputs = with ocamlPackages; [ re ];
 

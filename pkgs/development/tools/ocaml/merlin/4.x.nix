@@ -72,8 +72,6 @@ buildDunePackage {
       })
     ];
 
-  strictDeps = true;
-
   nativeBuildInputs = [
     menhir
     jq

@@ -113,8 +113,6 @@ stdenv.mkDerivation (finalAttrs: {
               inherit (finalAttrs) version src;
               sourceRoot = "${finalAttrs.src.name}/example";
 
-              __structuredAttrs = true;
-
               nativeBuildInputs = [ finalAttrs.finalPackage ];
 
               buildInputs = [ fmt ];

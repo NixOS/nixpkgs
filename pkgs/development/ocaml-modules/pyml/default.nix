@@ -32,9 +32,6 @@ buildDunePackage (finalAttrs: {
     python3.pkgs.ipython
   ];
 
-  strictDeps = true;
-  __structuredAttrs = true;
-
   doCheck = true;
 
   meta = {
