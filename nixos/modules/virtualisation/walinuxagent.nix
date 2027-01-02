@@ -7,7 +7,7 @@
 
 with lib;
 let
-  cfg = config.services.waagent;
+  cfg = config.services.walinuxagent;
 
   # Format for waagent.conf
   settingsFormat = {
@@ -129,7 +129,7 @@ let
           description = ''
             The file system type for the resource disk.
             If the string is `X`, then `mkfs.X` should be present in the environment.
-            You can add additional filesystem packages using `services.waagent.extraPackages`.
+            You can add additional filesystem packages using `services.walinuxagent.extraPackages`.
 
             This configuration has no effect if resource disk is managed by cloud-init.
           '';
@@ -239,10 +239,21 @@ let
   };
 in
 {
-  options.services.waagent = {
+  # Rename each option separately, so that nested `mkForce`, `mkIf` etc. in
+  # definitions of the old options keep working.
+  imports =
+    map (name: mkRenamedOptionModule [ "services" "waagent" name ] [ "services" "walinuxagent" name ])
+      [
+        "enable"
+        "extraPackages"
+        "package"
+        "settings"
+      ];
+
+  options.services.walinuxagent = {
     enable = lib.mkEnableOption "Windows Azure Linux Agent";
 
-    package = lib.mkPackageOption pkgs "waagent" { };
+    package = lib.mkPackageOption pkgs "walinuxagent" { };
 
     extraPackages = lib.mkOption {
       default = [ ];
@@ -266,18 +277,18 @@ in
     assertions = [
       {
         assertion = (cfg.settings.HttpProxy.Host != null) -> (cfg.settings.HttpProxy.Port != null);
-        message = "Option services.waagent.settings.HttpProxy.Port must be set if services.waagent.settings.HttpProxy.Host is set.";
+        message = "Option services.walinuxagent.settings.HttpProxy.Port must be set if services.walinuxagent.settings.HttpProxy.Host is set.";
       }
     ];
 
     boot.initrd.kernelModules = [ "ata_piix" ];
     networking.firewall.allowedUDPPorts = [ 68 ];
 
-    services.udev.packages = with pkgs; [ waagent ];
+    services.udev.packages = with pkgs; [ walinuxagent ];
 
     boot.initrd.services.udev = with pkgs; {
       # Provide waagent-shipped udev rules in initrd too.
-      packages = [ waagent ];
+      packages = [ walinuxagent ];
       # udev rules shell out to chmod, cut and readlink, which are all
       # provided by pkgs.coreutils, which is in services.udev.path, but not
       # boot.initrd.services.udev.binPackages.

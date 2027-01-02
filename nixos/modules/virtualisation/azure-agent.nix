@@ -4,7 +4,7 @@ with lib;
 warn
   ''
     `virtualisation.azure.agent` provided by `azure-agent.nix` module has been replaced
-    by `services.waagent` options, and will be removed in a future release.
+    by `services.walinuxagent` options, and will be removed in a future release.
   ''
   {
 
@@ -18,7 +18,7 @@ warn
         ]
         [
           "services"
-          "waagent"
+          "walinuxagent"
           "enable"
         ]
       )
@@ -31,7 +31,7 @@ warn
         ]
         [
           "services"
-          "waagent"
+          "walinuxagent"
           "settings"
           "Logs"
           "Verbose"
@@ -46,7 +46,7 @@ warn
         ]
         [
           "services"
-          "waagent"
+          "walinuxagent"
           "settings"
           "ResourceDisk"
           "Format"

@@ -14,7 +14,7 @@ let
 
 in
 python.pkgs.buildPythonApplication (finalAttrs: {
-  pname = "waagent";
+  pname = "walinuxagent";
   version = "2.16.0.2";
   pyproject = true;
 
@@ -78,7 +78,7 @@ python.pkgs.buildPythonApplication (finalAttrs: {
   dontWrapPythonPrograms = false;
 
   passthru.tests = {
-    inherit (nixosTests) waagent;
+    inherit (nixosTests) walinuxagent;
   };
 
   meta = {
