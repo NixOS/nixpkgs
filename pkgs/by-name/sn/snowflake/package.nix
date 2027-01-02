@@ -6,7 +6,7 @@
 
 buildGoModule (finalAttrs: {
   pname = "snowflake";
-  version = "2.15.4";
+  version = "2.15.5";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
     owner = "anti-censorship/pluggable-transports";
     repo = "snowflake";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-5Q3zqNCpjaT4m+WKDhvNnhkEQEHHDsveA+RuIh6tvrI=";
+    hash = "sha256-zcP6tb5SOHOAwj2dtllCLp6RcvnGhsksgarbe77H6J8=";
   };
 
-  vendorHash = "sha256-vjkXoYV1MsdggTySNy7qHIu467sZmFH9aA48fBCqg60=";
+  vendorHash = "sha256-IViHPbzRoJzyO/bzMZgdRLu909yIeDcA+s4vZnHLStE=";
 
   meta = {
     description = "System to defeat internet censorship";
