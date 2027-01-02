@@ -1,0 +1,26 @@
+Guard the generated `lib1305-fulltest` entrypoint with `if __name__ == '__main__':`.
+
+In Python 3.14 on Linux, `multiprocessing` defaults to the `forkserver` start
+method instead of `fork`. Without this guard, worker processes spawned by
+`multiprocessing.Pool` re-import `lib1305-fulltest` and re-enter `doit(todo)`,
+failing with a bootstrapping `RuntimeError`.
+
+diff --git a/scripts-build/fulltest-convert b/scripts-build/fulltest-convert
+--- a/scripts-build/fulltest-convert
++++ b/scripts-build/fulltest-convert
+@@ -31,10 +31,11 @@ print(']')
+ print('todo = [task+(offset,) for task in todo for offset in range(1 if task[0] in ("encode","decode","sort") else 2)]')
+ print('todo = [(False,)+task for task in todo]+[(True,)+task for task in todo if task[-1] == 0]')
+ print('')
+-print('if not doit(todo):')
+-print("  print('some tests failed')")
+-print('  sys.exit(111)')
+-print("print('full tests succeeded')")
++print("if __name__ == '__main__':")
++print('  if not doit(todo):')
++print("    print('some tests failed')")
++print('    sys.exit(111)')
++print("  print('full tests succeeded')")
+ 
+ sys.stdout.flush()
+ os.fchmod(sys.stdout.fileno(),0o755)

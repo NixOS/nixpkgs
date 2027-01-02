@@ -1,0 +1,41 @@
+Skip valgrind tests in generated `lib1305-fulltest` when configured with `--no-valgrind`.
+
+Upstream `scripts-build/fulltest-convert` unconditionally appends valgrind
+dataflow tasks even when `./configure --no-valgrind` was used (e.g. on Darwin,
+where valgrind is unavailable).
+
+diff --git a/configure b/configure
+--- a/configure
++++ b/configure
+@@ -1094,7 +1094,7 @@ for arch in sorted(os.listdir('compilers')):
+       commands += ['package/bin/%s' % base]
+ 
+ M = f'package/bin/{projectnamespace}-fulltest: scripts/fulltest-convert scripts/fulltest-top usedimplementations\n'
+-M += f'\tscripts/fulltest-convert {projectnamespace} < usedimplementations > package/bin/{projectnamespace}-fulltest\n'
++M += f'\tscripts/fulltest-convert {projectnamespace}{"" if valgrind else " --no-valgrind"} < usedimplementations > package/bin/{projectnamespace}-fulltest\n'
+ M += '\n'
+ makefile = M + makefile
+ commands += [f'package/bin/{projectnamespace}-fulltest']
+diff --git a/scripts-build/fulltest-convert b/scripts-build/fulltest-convert
+--- a/scripts-build/fulltest-convert
++++ b/scripts-build/fulltest-convert
+@@ -4,6 +4,7 @@ import os
+ import sys
+ 
+ projectlibrary = sys.argv[1]
++valgrind = '--no-valgrind' not in sys.argv[2:]
+ 
+ with open('scripts/fulltest-top') as f:
+   sys.stdout.write(f.read().replace('PROJECT',projectlibrary))
+@@ -29,7 +30,10 @@
+ print(']')
+ print('')
+ print('todo = [task+(offset,) for task in todo for offset in range(1 if task[0] in ("encode","decode","sort") else 2)]')
+-print('todo = [(False,)+task for task in todo]+[(True,)+task for task in todo if task[-1] == 0]')
++if valgrind:
++  print('todo = [(False,)+task for task in todo]+[(True,)+task for task in todo if task[-1] == 0]')
++else:
++  print('todo = [(False,)+task for task in todo]')
+ print('')
+ print("if __name__ == '__main__':")
+ print('  if not doit(todo):')
