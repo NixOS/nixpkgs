@@ -15,6 +15,7 @@ let
     ADMIN_USERNAME=${username}
     ADMIN_PASSWORD=${password}
   '';
+  adminPasswordFile = pkgs.writeText "admin-password" password;
   postgresPassword = "correcthorsebatterystaple";
   postgresPasswordFile = pkgs.writeText "pgpass" ''
     *:*:*:*:${postgresPassword}
@@ -100,6 +101,17 @@ in
           chmod 600 /run/miniflux/pgpass
         '';
       };
+
+    credentials =
+      { ... }:
+      {
+        security.apparmor.enable = true;
+        services.miniflux = {
+          enable = true;
+          config.ADMIN_USERNAME = username;
+          credentials.ADMIN_PASSWORD = adminPasswordFile;
+        };
+      };
   };
   testScript = ''
     def runTest(machine, port, user):
@@ -114,11 +126,13 @@ in
     default.start()
     withoutSudo.start()
     customized.start()
+    credentials.start()
     postgresTcp.start()
 
     runTest(default, ${toString defaultPort}, "${defaultUsername}:${defaultPassword}")
     runTest(withoutSudo, ${toString defaultPort}, "${defaultUsername}:${defaultPassword}")
     runTest(customized, ${toString port}, "${username}:${password}")
+    runTest(credentials, ${toString defaultPort}, "${username}:${password}")
 
     postgresTcp.wait_for_unit("postgresql.target")
     externalDb.start()
