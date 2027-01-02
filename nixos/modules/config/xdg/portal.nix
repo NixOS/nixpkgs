@@ -10,6 +10,7 @@ let
     mkEnableOption
     mkIf
     mkOption
+    mkPackageOption
     mkRenamedOptionModule
     mkRemovedOptionModule
     teams
@@ -41,6 +42,8 @@ in
       // {
         default = false;
       };
+
+    package = mkPackageOption pkgs "xdg-desktop-portal" { };
 
     extraPortals = mkOption {
       type = types.listOf types.package;
@@ -114,7 +117,7 @@ in
     let
       cfg = config.xdg.portal;
       packages = [
-        pkgs.xdg-desktop-portal
+        cfg.package
         pkgs.xdg-utils
       ]
       ++ cfg.extraPortals;

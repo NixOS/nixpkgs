@@ -30,7 +30,7 @@
           prev.targetPkgs or (
             pkgs:
             lib.optionals config.xdg.portal.enable (
-              [ pkgs.xdg-desktop-portal ] ++ config.xdg.portal.extraPortals
+              [ config.xdg.portal.package ] ++ config.xdg.portal.extraPortals
             )
           );
       })
