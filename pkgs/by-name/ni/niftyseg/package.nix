@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitHub,
+  bashNonInteractive,
   cmake,
   eigen,
   zlib,
@@ -18,8 +19,12 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-FDthq1ild9XOw3E3O7Lpfn6hBF1Frhv1NxfEA8500n8=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ cmake ];
   buildInputs = [
+    bashNonInteractive # Shebang of LoAd_brainonly.sh
     eigen
     zlib
   ];

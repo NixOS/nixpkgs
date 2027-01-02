@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   fetchpatch,
+  bashNonInteractive,
   cmake,
   libGL,
   libGLU,
@@ -42,12 +43,16 @@ stdenv.mkDerivation (finalAttrs: {
 
   env.NIX_CFLAGS_COMPILE = "-fpermissive";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     cmake
     qt6.wrapQtAppsHook
   ];
 
   buildInputs = [
+    bashNonInteractive # Shebang of wb_shortcuts
     libGL
     libGLU
   ]
