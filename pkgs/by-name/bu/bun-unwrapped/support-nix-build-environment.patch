@@ -1,0 +1,156 @@
+diff --git a/scripts/build/codegen.ts b/scripts/build/codegen.ts
+index c62da28..21a51e3 100644
+--- a/scripts/build/codegen.ts
++++ b/scripts/build/codegen.ts
+@@ -303,6 +303,12 @@ function emitPackageInstall(n: Graph, cfg: CodegenFields, pkgDir: string): strin
+   const stampName = pkgDir.replace(/[^A-Za-z0-9]+/g, "_");
+   const stamp = resolve(cfg.buildDir, "stamps", `install_${stampName}.stamp`);
+
++  // Nix already installed these packages offline; treat them as inputs.
++  if (rule === "bun_install") {
++    n.phony(stamp, [...inputs, ...depPackageJsons]);
++    return stamp;
++  }
++
+   n.build({
+     outputs: [stamp],
+     implicitOutputs: depPackageJsons,
+diff --git a/scripts/build/compile.ts b/scripts/build/compile.ts
+--- a/scripts/build/compile.ts
++++ b/scripts/build/compile.ts
+@@ -218,5 +218,5 @@
+   const linkCommand = cfg.windows
+     ? `${cxx} /nologo -fuse-ld=lld ${q(`/clang:-B${dirname(cfg.ld)}`)} @$out.rsp $lazy /Fe$out /link $ldflags`
+-    : `${cxx} @$out.rsp $lazy $ldflags -o $out${machoPostlinkCommand(cfg)}`;
++    : `${cxx} @$out.rsp $lazy $ldflags -o $out`;
+   n.rule("link", {
+     command: linkCommand,
+@@ -228,5 +228,6 @@
+     const trimmableLinkCommand = `${cfg.jsRuntime} ${q(trimScript(cfg, "link.ts"))} $out.trim-work ${q(removableFeaturesJson(cfg))} ${q(builtinUsesJson(cfg))} ${q(`--demangler=${cfg.cxxfilt}`)} -- ${linkCommand}`;
+     n.rule("link_trimmable", {
+-      command: trimmableLinkCommand,
++      // Only the Bun link declares the postlink tool as an input, not WebKit helper programs.
++      command: trimmableLinkCommand + machoPostlinkCommand(cfg),
+       description: "link $out (trimmable)",
+       responseFile: true,
+diff --git a/scripts/build/config.ts b/scripts/build/config.ts
+index 5afad82..1c7c8dc 100644
+--- a/scripts/build/config.ts
++++ b/scripts/build/config.ts
+@@ -661,6 +661,8 @@ export function detectHost(): Host {
+  * so it must be requested explicitly via --abi=android.
+  */
+ export function detectLinuxAbi(): Abi {
++  const nixAbi = process.env.BUN_NIX_BUILD_ABI;
++  if (nixAbi === "musl" || nixAbi === "gnu") return nixAbi;
+   return existsSync("/etc/alpine-release") ? "musl" : "gnu";
+ }
+
+@@ -1347,7 +1349,7 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
+       sysroot = detectLinuxMuslSysroot(arch);
+       if (sysroot !== undefined || isCross) {
+         crossTarget = `${llvmArch}-alpine-linux-musl`;
+-        if (sysroot === undefined) {
++        if (sysroot === undefined && process.env.BUN_NIX_CROSS !== "1") {
+           const p = locations.muslSysroot[arch];
+           throw new BuildError(`--os=linux --arch=${arch} --abi=musl requires a musl sysroot when cross-compiling`, {
+             hint: `Set LINUX_MUSL_SYSROOT or provision ${p} (see the muslSysroot tool of scripts/build/ci-images/spec.ts).`,
+@@ -1363,7 +1365,7 @@ export function resolveConfig(partial: PartialConfig, toolchain: Toolchain): Con
+           : detectLinuxGlibcSysroot(arch);
+       if (sysroot !== undefined || isCross) {
+         crossTarget = `${llvmArch}-linux-gnu`;
+-        if (sysroot === undefined) {
++        if (sysroot === undefined && process.env.BUN_NIX_CROSS !== "1") {
+           const p = locations.glibcSysroot[arch];
+           throw new BuildError(`--os=linux --arch=${arch} --abi=gnu cross-compile requires a glibc sysroot`, {
+             hint: `Set LINUX_GLIBC_SYSROOT or provision ${p} (see the glibcSysroot tool of scripts/build/ci-images/spec.ts).`,
+@@ -1879,7 +1881,8 @@ export function bunExeName(cfg: Config): string {
+  * those only where this holds. Lives here (not flags.ts) because `trimmable` is resolved from it.
+  */
+ export function linksWithLld(c: Pick<Config, "darwin" | "crossTarget">): boolean {
+-  return !c.darwin || c.crossTarget !== undefined;
++  // Nix uses LLD for native Darwin links too.
++  return true;
+ }
+
+ /**
+diff --git a/scripts/build/flags.ts b/scripts/build/flags.ts
+index e189669..0a2b0f8 100644
+--- a/scripts/build/flags.ts
++++ b/scripts/build/flags.ts
+@@ -255,7 +255,7 @@ export const globalFlags: Flag[] = [
+     // plain `c.darwin` once someone confirms on a Mac that Apple's ld
+     // discards it.
+     flag: "-faddrsig",
+-    when: c => c.darwin && c.crossTarget !== undefined,
++    when: c => c.darwin,
+     desc: "macOS cross: address-significance table for the linker's safe ICF",
+   },
+
+@@ -1221,9 +1221,9 @@ export const linkerFlags: Flag[] = [
+
+   // ─── macOS ───
+   {
+-    flag: ["-Wl,-no_compact_unwind", `-Wl,-stack_size,${DARWIN_STACK_SIZE}`, "-fno-keep-static-consts"],
++    flag: ["-fuse-ld=lld", "-fno-keep-static-consts"],
+     when: c => c.darwin,
+-    desc: "18MB stack, skip compact unwind",
++    desc: "Use LLD to preserve JavaScriptCore's IPInt handler layout under ThinLTO",
+   },
+   {
+     // Force the linker to reserve + emit LC_CODE_SIGNATURE on arm64 cross
+@@ -1268,14 +1268,6 @@ export const linkerFlags: Flag[] = [
+     when: c => c.darwin && linksWithLld(c),
+     desc: "macOS cross-link: fold identical address-insignificant functions (release)",
+   },
+-  {
+-    // -ld_new selects Apple's new linker — only meaningful (and only
+-    // understood) when Apple's ld driver does the link. ld64.lld (the
+-    // cross-link path) parses it as `-l d_new` and fails.
+-    flag: "-Wl,-ld_new",
+-    when: c => c.darwin && c.crossTarget === undefined,
+-    desc: "Use new Apple linker (native darwin links only)",
+-  },
+   {
+     // Cross-link from a non-darwin host: same pattern as Android/FreeBSD —
+     // target triple + explicit linker. -isysroot is added by the deployment-
+diff --git a/scripts/build/rust/units.ts b/scripts/build/rust/units.ts
+index fa7f870..3801528 100644
+--- a/scripts/build/rust/units.ts
++++ b/scripts/build/rust/units.ts
+@@ -616,6 +616,8 @@ function buildScriptRunManifest(ctx: ManifestContext, unit: RustUnit): BuildScri
+   const env: Record<string, string> = {
+     ...ctx.baseEnv,
+     ...packageEnv(unit.pkg, ctx.cargo),
++    CC: isHost ? ctx.cfg.hostCc : ctx.cfg.cc,
++    CXX: isHost ? ctx.cfg.hostCxx : ctx.cfg.cxx,
+     OUT_DIR: unit.scriptOutDir!,
+     TARGET: info.triple,
+     HOST: plan.rustc.host,
+diff --git a/scripts/build/shims.ts b/scripts/build/shims.ts
+--- a/scripts/build/shims.ts
++++ b/scripts/build/shims.ts
+@@ -42,5 +42,5 @@
+  */
+ export function needsMachoPostlink(cfg: Config): boolean {
+-  return cfg.darwin && cfg.crossTarget !== undefined;
++  return cfg.darwin;
+ }
+
+diff --git a/scripts/build/tools.ts b/scripts/build/tools.ts
+index 2383ea9..ef0f86c 100644
+--- a/scripts/build/tools.ts
++++ b/scripts/build/tools.ts
+@@ -589,9 +589,9 @@ export function resolveLlvmToolchain(
+   // host, cc/cxx are clang-cl (which defaults to a *-windows-msvc triple,
+   // emits COFF, and can't drive an ELF link) — host tools must stay on plain
+   // clang/clang++.
+-  let hostCc: string | undefined;
+-  let hostCxx: string | undefined;
+-  if (msvcTarget && os !== "windows") {
++  let hostCc = process.env.CC_FOR_BUILD || undefined;
++  let hostCxx = process.env.CXX_FOR_BUILD || undefined;
++  if (hostCc === undefined && hostCxx === undefined && msvcTarget && os !== "windows") {
+     hostCc = findLlvmTool("clang", paths, os, { checkVersion: false, required: true })?.path;
+     hostCxx = findLlvmTool("clang++", paths, os, { checkVersion: false, required: true })?.path;
+   }
