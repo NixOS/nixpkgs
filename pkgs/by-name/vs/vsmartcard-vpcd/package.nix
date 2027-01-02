@@ -12,6 +12,17 @@
   help2man,
 }:
 
+let
+  pythonEnv = python3.withPackages (
+    pp: with pp; [
+      pyscard
+      pycrypto
+      pbkdf2
+      pillow
+      gnureadline
+    ]
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vsmartcard-vpcd";
   version = "0.10";
@@ -25,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/virtualsmartcard";
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     autoreconfHook
     libtool
@@ -36,18 +50,14 @@ stdenv.mkDerivation (finalAttrs: {
   buildInputs = [
     pcsclite
     qrencode
-    (python3.withPackages (
-      pp: with pp; [
-        pyscard
-        pycrypto
-        pbkdf2
-        pillow
-        gnureadline
-      ]
-    ))
+    pythonEnv
   ];
 
-  configureFlags = lib.optional stdenv.hostPlatform.isDarwin "--enable-infoplist";
+  configureFlags = [
+    # Interpreter of vicc
+    "PYTHON=${pythonEnv}/bin/python"
+  ]
+  ++ lib.optional stdenv.hostPlatform.isDarwin "--enable-infoplist";
 
   postFixup = ''
     wrapPythonPrograms
