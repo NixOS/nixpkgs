@@ -984,7 +984,7 @@ rec {
             "sha256"
           else
             "sha1";
-        hashAlgo_ = if hash != null then "" else hashAlgo;
+        hashAlgo_ = if hash != null then null else hashAlgo;
         hash_ =
           if hash != null then
             hash
