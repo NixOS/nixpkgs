@@ -26,16 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
   src = fetchgit {
     url = "https://git.launchpad.net/ubuntu/+source/dpkg";
     tag = "applied/${finalAttrs.version}";
-    leaveDotGit = true;
     # Fix filename conflict on case-insensitive filesystems
-    postFetch = ''
+    postCheckout = ''
       pushd $out
       git checkout HEAD -- scripts/t/Dpkg_BuildTree.t
       mv scripts/t/Dpkg_BuildTree.t scripts/t/Dpkg_BuildTreeC.t
-      substituteInPlace scripts/Makefile.am --replace-fail t/Dpkg_BuildTree.t t/Dpkg_BuildTreeC.t
-      substituteInPlace scripts/Makefile.in --replace-fail t/Dpkg_BuildTree.t t/Dpkg_BuildTreeC.t
+      sed -i 's|t/Dpkg_BuildTree\.t|t/Dpkg_BuildTreeC\.t|g' -- scripts/Makefile.am scripts/Makefile.in
       git checkout HEAD -- scripts/t/dpkg_buildtree.t
-      rm -rf .git
       popd
     '';
     hash = "sha256-8Joo/pcizlbtuuiUL8ev6/00ru+lh8/hzEPsO7fm2R0=";
