@@ -39,7 +39,7 @@ buildPythonPackage {
     description = "System for controlling process state under UNIX";
     homepage = "https://supervisord.org/";
     changelog = "https://github.com/Supervisor/supervisor/blob/${version}/CHANGES.rst";
-    license = lib.licenses.free; # http://www.repoze.org/LICENSE.txt
+    license = lib.licenses.free; # https://github.com/Supervisor/supervisor/blob/main/LICENSES.txt
     maintainers = with lib.maintainers; [ zimbatm ];
   };
 }
