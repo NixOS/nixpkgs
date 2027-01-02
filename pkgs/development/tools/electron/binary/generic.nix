@@ -201,6 +201,9 @@ let
     buildCommand = ''
       mkdir -p $out/Applications
       unzip $src
+      # electron-builder keeps the licenses here too, and only copies the app
+      mv LICENSE Electron.app/Contents/Resources/LICENSE.electron.txt
+      mv LICENSES.chromium.html Electron.app/Contents/Resources
       mv Electron.app $out/Applications
       mkdir -p $out/bin
       makeWrapper $out/Applications/Electron.app/Contents/MacOS/Electron $out/bin/electron
