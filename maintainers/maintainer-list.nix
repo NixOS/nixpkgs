@@ -17060,6 +17060,12 @@
     githubId = 77865363;
     name = "Leonid Belyaev";
   };
+  leonklingele = {
+    email = "git@leonklingele.de";
+    github = "leonklingele";
+    githubId = 5585491;
+    name = "Leon Klingele";
+  };
   leonm1 = {
     github = "leonm1";
     githubId = 32306579;

@@ -31,6 +31,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ];
 
   postPatch = ''
+    # https://github.com/trek10inc/awsume/pull/311
+    substituteInPlace awsume/__data__.py --replace-fail "version = '4.5.6'" "version = '${finalAttrs.version}'"
     patchShebangs shell_scripts
     substituteInPlace shell_scripts/{awsume,awsume.fish} --replace-fail "awsumepy" "$out/bin/awsumepy"
     substituteInPlace awsume/configure/autocomplete.py --replace-fail "awsume-autocomplete" "$out/bin/awsume-autocomplete"
