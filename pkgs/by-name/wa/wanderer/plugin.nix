@@ -15,7 +15,7 @@ buildGoModule {
   vendorHash =
     {
       hammerhead = "sha256-1UwPWrwj45ssG6mty5oUy3GSZE28YiSFeMaCQvLCDmY=";
-      komoot = "sha256-CzjlunRIbGdnHLdD4+Ht0dQedFI2NIi62w4fztI80EI=";
+      komoot = "sha256-0cn+cPQWqL6HDUY9UsNrpsSO4+ZxY1yVcXx+cesbWBw=";
       strava = "sha256-CzjlunRIbGdnHLdD4+Ht0dQedFI2NIi62w4fztI80EI=";
     }
     .${id};

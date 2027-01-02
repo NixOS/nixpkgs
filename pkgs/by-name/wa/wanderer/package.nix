@@ -9,18 +9,18 @@
 
 buildGoModule (finalAttrs: {
   pname = "wanderer";
-  version = "0.21.2";
+  version = "0.22.0";
 
   src = fetchFromGitHub {
     owner = "open-wanderer";
     repo = "wanderer";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-7B0dSbErdkxPiG+k9CKXiEA+ZYKXEvOwsRvk5jkE1kc=";
+    hash = "sha256-52BQe6piyHJeiKaWEArtKDf0+0oHKHxpyqkahng+ZLo=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/db";
 
-  vendorHash = "sha256-x7NdRBCpDQQ2vvi7sdFevmwi1BxphoqfNK5r6AZExLM=";
+  vendorHash = "sha256-Ktd4tMrl2WtMtiNnxuKw2PxC0XV8Nsqligz+LIPXbG0=";
 
   # pocketbase < 0.40 overflows the stack with Go 1.27's json/v2
   # https://github.com/pocketbase/pocketbase/issues/7811
