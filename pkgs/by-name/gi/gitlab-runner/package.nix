@@ -12,16 +12,16 @@
 
 buildGoModule (finalAttrs: {
   pname = "gitlab-runner";
-  version = "19.6.2";
+  version = "19.7.0";
 
   src = fetchFromGitLab {
     owner = "gitlab-org";
     repo = "gitlab-runner";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-LocwIb9BBiSIxFDFfKaw81ckrJGD3pdUUgr2s4+TThQ=";
+    hash = "sha256-baMRlCOEwD1kBC+5pjLD7KECHkiHk0fygX3NsNr5NIw=";
   };
 
-  vendorHash = "sha256-tUs0vvUX39pA/meBuhI9GGN000OX6nG0kohh7jtNoTk=";
+  vendorHash = "sha256-1hECmw0ffvtNU2lW8Al1dWlNzbjotbeDmJBoYas8/M8=";
 
   # For patchShebangs
   buildInputs = [ bash ];
