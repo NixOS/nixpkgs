@@ -14,14 +14,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   pname = "bendsql";
-  version = "0.34.2";
+  version = "0.35.0";
 
   src = fetchCrate {
     inherit (finalAttrs) pname version;
-    hash = "sha256-TSHUts54DfgWMTHuCUzjRdDVx6QXpOm+5Lhli6rlnqQ=";
+    hash = "sha256-75HMJUTlhPsrEsnm5Fr2dVaL3jbFcXn4q5OUdMz2zs4=";
   };
 
-  cargoHash = "sha256-ST2ybXxXMd5MRFaITEoFRw0/yx+dOkff6vVm3mW87A4=";
+  cargoHash = "sha256-Yb+6oFqzScUzpyXeVkLnxMBaokwV1ecCUQQo1HZ8kLI=";
 
   nativeBuildInputs = [ pkg-config ];
 
