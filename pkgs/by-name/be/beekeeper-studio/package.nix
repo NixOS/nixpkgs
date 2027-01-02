@@ -7,8 +7,6 @@
   autoPatchelfHook,
   makeWrapper,
   runtimeShell,
-  glibc,
-  gcc,
   glib,
   gtk3,
   pango,
@@ -16,8 +14,6 @@
   dbus,
   at-spi2-atk,
   cups,
-  libdrm,
-  gdk-pixbuf,
   musl,
   nss,
   nspr,
@@ -36,6 +32,7 @@
   systemdLibs,
   libGL,
   krb5,
+  e2fsprogs,
   unixodbc,
 }:
 
@@ -44,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
   strictDeps = true;
 
   pname = "beekeeper-studio";
-  version = "6.3.5";
+  version = "6.3.7";
 
   src =
     let
@@ -58,9 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
     fetchurl {
       url = "https://github.com/beekeeper-studio/beekeeper-studio/releases/download/v${finalAttrs.version}/${asset}";
       hash = selectSystem {
-        x86_64-linux = "sha256-CpNklsnv5XrKI2DNsvYgprvfp91OcprhJTWe1Um4uJc=";
-        aarch64-linux = "sha256-GRqOwRxIjXA/rM6HVq12E10HX7dByRMIYnggyg4FQbs=";
-        aarch64-darwin = "sha256-lixTKoe9nBYPZSllDc/0zs5UrL3sRgq7aKns+OxGUbE=";
+        x86_64-linux = "sha256-3siUUGAGmCsey47I6+JJ2HYBI+tcmveJsMFL1wlWGj8=";
+        aarch64-linux = "sha256-EJ1SZ/qQFGkQhEMhwK+4yVxAixepXFBhbfZXZY2BdJA=";
+        aarch64-darwin = "sha256-M73JpgF6Z+GPvacoqBRcrDZ2qiQ+AT0sEDGYLtysmHg=";
       };
     };
 
@@ -82,9 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
     libxrandr
     libxcb
     libxkbcommon
-    glibc
-    gcc
-    libGL
+    systemdLibs
     glib
     gtk3
     pango
@@ -92,20 +87,18 @@ stdenv.mkDerivation (finalAttrs: {
     dbus
     at-spi2-atk
     cups
-    libdrm
-    gdk-pixbuf
     musl
     nss
     nspr
     alsa-lib
     expat
     libgbm
-    vulkan-loader
     krb5
+    e2fsprogs
     unixodbc
   ];
 
-  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux (lib.getLib systemdLibs);
+  runtimeDependencies = lib.optional stdenv.hostPlatform.isLinux (lib.getLib libGL);
 
   installPhase = ''
     runHook preInstall
@@ -116,16 +109,20 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '"/opt/Beekeeper Studio/beekeeper-studio"' "beekeeper-studio"
     mkdir -p $out/opt $out/bin
     cp -r opt/"Beekeeper Studio" $out/opt/beekeeper-studio
+
+    # The bundled Vulkan loader cannot find drivers on NixOS.
+    ln -sf -t $out/opt/beekeeper-studio ${lib.getLib vulkan-loader}/lib/libvulkan.so.1
+
     makeWrapper $out/opt/beekeeper-studio/beekeeper-studio-bin $out/bin/beekeeper-studio \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     mkdir -p "$out/Applications" "$out/bin"
-    cp -R . "$out/Applications/Beekeeper Studio.app"
+    cp -R . "$out/Applications/${finalAttrs.meta.mainDarwinApp}"
     # Create a launcher script to run from the command line
     cat > "$out/bin/beekeeper-studio" << EOF
     #!${runtimeShell}
-    open -na "$out/Applications/Beekeeper Studio.app" --args "\$@"
+    open -na "$out/Applications/${finalAttrs.meta.mainDarwinApp}" --args "\$@"
     EOF
     chmod +x "$out/bin/beekeeper-studio"
   ''
@@ -136,13 +133,9 @@ stdenv.mkDerivation (finalAttrs: {
   dontFixup = stdenv.hostPlatform.isDarwin;
 
   preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
-    patchelf --add-needed libGL.so.1 \
-      --add-needed libEGL.so.1 \
-      --add-rpath ${
-        lib.makeLibraryPath [
-          libGL
-        ]
-      } $out/opt/beekeeper-studio/beekeeper-studio-bin
+    # Link the libraries that the Kerberos addon loads with dlopen.
+    patchelf --add-needed libgssapi_krb5.so.2 --add-needed libcom_err.so.2 \
+      $out/opt/beekeeper-studio/resources/app.asar.unpacked/node_modules/kerberos/build/Release/kerberos.node
   '';
 
   passthru.updateScript = ./update.sh;
@@ -154,6 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
     license = lib.licenses.gpl3Plus;
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     mainProgram = "beekeeper-studio";
+    mainDarwinApp = "Beekeeper Studio.app";
     maintainers = with lib.maintainers; [
       milogert
       alexnortung
