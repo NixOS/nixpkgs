@@ -69,6 +69,14 @@ buildGoModule (finalAttrs: {
     done
   '';
 
+  postFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    appDir="$out/Applications/Supersonic.app/Contents"
+    substituteInPlace "$appDir/Info.plist" \
+      --replace-fail '</dict>' '  <key>NSLocalNetworkUsageDescription</key>
+      <string>Supersonic can access music servers on your local network.</string>
+    </dict>'
+  '';
+
   desktopItems = [
     (makeDesktopItem {
       name = finalAttrs.meta.mainProgram;
