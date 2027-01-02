@@ -7,13 +7,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "aztfexport";
-  version = "0.21.0";
+  version = "0.21.1";
 
   src = fetchFromGitHub {
     owner = "Azure";
     repo = "aztfexport";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-2MK+2EFUXYdU2wfCJ4t3qP6G44vqQCL6HmxlD1sFShQ=";
+    hash = "sha256-QD0DI876yzAt/1uVbKw1EWR4ERAonTCYbvtK54IEkO8=";
   };
 
   vendorHash = "sha256-cbhAtX3CNJSRJTqwyI0lgRqrPuBvlqVnuLAcA73ZfXE=";
