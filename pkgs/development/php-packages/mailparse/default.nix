@@ -7,8 +7,8 @@
 buildPecl {
   pname = "mailparse";
 
-  version = "3.2.2";
-  hash = "sha256-PXIZQj5y4BvFJbKzMHck6/WCCrpkKhIsvUh29QwdsHM=";
+  version = "3.2.3";
+  hash = "sha256-q9QmTOpxxsPPMX8wQVdg52SFQtRACHUoEFxTxBwJZ5s=";
 
   internalDeps = [ php.extensions.mbstring ];
   postConfigure = ''
