@@ -25509,6 +25509,13 @@
     github = "recutita";
     githubId = 137286929;
   };
+  redearth = {
+    email = "redearth@50335033.xyz";
+    github = "redelfive0";
+    githubId = 268142594;
+    name = "Red Earth";
+    keys = [ { fingerprint = "40CD 564E 0DE0 4DD7 A3AC 50B2 706C FB96 FD4D B26A"; } ];
+  };
   redfish64 = {
     email = "engler@gmail.com";
     github = "redfish64";
