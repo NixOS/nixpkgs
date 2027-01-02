@@ -31,8 +31,8 @@ in
       description = "Binary to execute.";
       default =
         if (!cfg.headless) then "${cfg.package}/bin/weechat" else "${cfg.package}/bin/weechat-headless";
-      defaultText = lib.literalExpression ''"''${cfg.package}/bin/weechat"'';
-      example = lib.literalExpression ''"''${cfg.package}/bin/weechat-headless"'';
+      defaultText = lib.literalExpression ''if (!config.services.weechat.headless) then "''${config.services.weechat.package}/bin/weechat" else "''${config.services.weechat.package}/bin/weechat-headless"'';
+      example = lib.literalExpression ''"''${config.services.weechat.package}/bin/weechat-headless"'';
     };
 
     headless = lib.mkOption {

@@ -74,7 +74,7 @@ in
                 "postgresql:///bookorbit?host=/run/postgresql&user=bookorbit"
               else
                 "";
-            defaultText = lib.literalExpression "if cfg.createDatabaseLocally then \"postgresql:///bookorbit?host=/run/postgresql&user=bookorbit\" else \"\"";
+            defaultText = lib.literalExpression "if config.services.bookorbit.createDatabaseLocally then \"postgresql:///bookorbit?host=/run/postgresql&user=bookorbit\" else \"\"";
             description = "The URL of the postgresql database.";
           };
         };

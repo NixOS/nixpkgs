@@ -109,7 +109,7 @@ in
       description = "Kafka log4j property configuration file path";
       type = lib.types.path;
       default = pkgs.writeText "log4j.properties" cfg.log4jProperties;
-      defaultText = ''pkgs.writeText "log4j.properties" cfg.log4jProperties'';
+      defaultText = lib.literalExpression ''pkgs.writeText "log4j.properties" config.services.apache-kafka.log4jProperties'';
     };
 
     formatLogDirs = lib.mkOption {

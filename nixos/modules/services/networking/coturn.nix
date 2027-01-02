@@ -76,7 +76,7 @@ in
       alt-listening-port = lib.mkOption {
         type = lib.types.port;
         default = cfg.listening-port + 1;
-        defaultText = lib.literalExpression "listening-port + 1";
+        defaultText = lib.literalExpression "config.services.coturn.listening-port + 1";
         description = ''
           Alternative listening port for UDP and TCP listeners;
           default (or zero) value means "listening port plus one".
@@ -91,7 +91,7 @@ in
       alt-tls-listening-port = lib.mkOption {
         type = lib.types.port;
         default = cfg.tls-listening-port + 1;
-        defaultText = lib.literalExpression "tls-listening-port + 1";
+        defaultText = lib.literalExpression "config.services.coturn.tls-listening-port + 1";
         description = ''
           Alternative listening port for TLS and DTLS protocols.
         '';

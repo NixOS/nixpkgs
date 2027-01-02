@@ -65,7 +65,7 @@ in
                       description = "path to the plugin binary";
                       type = types.str;
                       default = "${cfg.package.plugins."reaction-plugin-${name}"}/bin/reaction-plugin-${name}";
-                      defaultText = lib.literalExpression ''''${cfg.package.plugins."reaction-plugin-${name}"}/bin/reaction-plugin-${name}'';
+                      defaultText = lib.literalExpression ''''${config.services.reaction.package.plugins."reaction-plugin-${name}"}/bin/reaction-plugin-${name}'';
                     };
                     check_root = mkOption {
                       description = "Whether reaction must check that the executable is owned by root";

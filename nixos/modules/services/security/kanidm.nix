@@ -502,7 +502,7 @@ in
         '';
         type = types.bool;
         default = hasPrefix "https://localhost:" cfg.provision.instanceUrl;
-        defaultText = ''hasPrefix "https://localhost:" cfg.provision.instanceUrl'';
+        defaultText = ''hasPrefix "https://localhost:" config.services.kanidm.provision.instanceUrl'';
       };
 
       adminPasswordFile = mkOption {

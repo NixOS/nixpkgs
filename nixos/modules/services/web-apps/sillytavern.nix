@@ -37,7 +37,7 @@ in
       configFile = lib.mkOption {
         type = lib.types.path;
         default = "${cfg.package}/lib/node_modules/sillytavern/config.yaml";
-        defaultText = lib.literalExpression "\${cfg.package}/lib/node_modules/sillytavern/config.yaml";
+        defaultText = lib.literalExpression "\${config.services.sillytavern.package}/lib/node_modules/sillytavern/config.yaml";
         description = ''
           Path to the SillyTavern configuration file.
         '';

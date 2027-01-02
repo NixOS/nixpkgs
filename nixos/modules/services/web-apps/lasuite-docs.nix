@@ -258,14 +258,14 @@ in
             COLLABORATION_BACKEND_BASE_URL = mkOption {
               type = types.str;
               default = "https://${cfg.domain}";
-              defaultText = lib.literalExpression "https://\${cfg.domain}";
+              defaultText = lib.literalExpression "https://\${config.services.lasuite-docs.domain}";
               description = "URL to the backend server base";
             };
 
             COLLABORATION_SERVER_ORIGIN = mkOption {
               type = types.str;
               default = "https://${cfg.domain}";
-              defaultText = lib.literalExpression "https://\${cfg.domain}";
+              defaultText = lib.literalExpression "https://\${config.services.lasuite-docs.domain}";
               description = "Origins allowed to connect to the collaboration server";
             };
 
@@ -317,14 +317,14 @@ in
             COLLABORATION_BACKEND_BASE_URL = mkOption {
               type = types.str;
               default = "https://${cfg.domain}";
-              defaultText = lib.literalExpression "https://\${cfg.domain}";
+              defaultText = lib.literalExpression "https://\${config.services.lasuite-docs.domain}";
               description = "URL to the backend server base";
             };
 
             COLLABORATION_SERVER_ORIGIN = mkOption {
               type = types.str;
               default = "https://${cfg.domain}";
-              defaultText = lib.literalExpression "https://\${cfg.domain}";
+              defaultText = lib.literalExpression "https://\${config.services.lasuite-docs.domain}";
               description = "Origins allowed to connect to the collaboration server";
             };
           };
@@ -418,8 +418,7 @@ in
             type = types.str;
             default = if cfg.enableNginx then "localhost,127.0.0.1,${cfg.domain}" else "";
             defaultText = lib.literalExpression ''
-              if cfg.enableNginx then "localhost,127.0.0.1,''${cfg.domain}" else ""
-            '';
+              if config.services.lasuite-docs.enableNginx then "localhost,127.0.0.1,''${config.services.lasuite-docs.domain}" else ""'';
             description = "Comma-separated list of hosts that are able to connect to the server";
           };
 
@@ -472,7 +471,7 @@ in
 
           YHUB_API_BASE_URL = mkOption {
             default = "http://localhost:${toString cfg.yhub.settings.PORT}";
-            defaultText = lib.literalExpression "http://localhost:\${cfg.yhub.settings.PORT}";
+            defaultText = lib.literalExpression "http://localhost:\${config.services.lasuite-docs.yhub.settings.PORT}";
             type = types.str;
             description = "Internal base URL for the Y collaboration server.";
           };

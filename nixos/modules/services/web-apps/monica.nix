@@ -80,7 +80,7 @@ in
         Command example: <code>php artisan monica:update-url https://old.example.com https://new.example.com</code>
       '';
       default = "http${lib.optionalString tlsEnabled "s"}://${cfg.hostname}";
-      defaultText = ''http''${lib.optionalString tlsEnabled "s"}://''${cfg.hostname}'';
+      defaultText = ''http''${lib.optionalString tlsEnabled "s"}://''${config.services.monica.hostname}'';
       example = "https://example.com";
       type = types.str;
     };

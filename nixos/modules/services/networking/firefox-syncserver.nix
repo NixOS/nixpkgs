@@ -274,7 +274,7 @@ in
           type = lib.types.str;
           default = "${if cfg.singleNode.enableTLS then "https" else "http"}://${cfg.singleNode.hostname}";
           defaultText = lib.literalExpression ''
-            ''${if cfg.singleNode.enableTLS then "https" else "http"}://''${config.${opt.singleNode.hostname}}
+            ''${if config.services.firefox-syncserver.singleNode.enableTLS then "https" else "http"}://''${config.${opt.singleNode.hostname}}
           '';
           description = ''
             URL of the host. If you are not using the automatic webserver proxy setup you will have

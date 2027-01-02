@@ -129,7 +129,7 @@ in
         default =
           if cfg.storageBackend == "file" || cfg.storageBackend == "raft" then "/var/lib/vault" else null;
         defaultText = lib.literalExpression ''
-          if config.${opt.storageBackend} == "file" || cfg.storageBackend == "raft"
+          if config.${opt.storageBackend} == "file" || config.${opt.storageBackend} == "raft"
           then "/var/lib/vault"
           else null
         '';

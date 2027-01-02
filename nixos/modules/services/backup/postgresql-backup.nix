@@ -94,7 +94,7 @@ in
 
       backupAll = lib.mkOption {
         default = cfg.databases == [ ];
-        defaultText = lib.literalExpression "services.postgresqlBackup.databases == []";
+        defaultText = lib.literalExpression "config.services.postgresqlBackup.databases == []";
         type = lib.types.bool;
         description = ''
           Backup all databases using pg_dumpall.

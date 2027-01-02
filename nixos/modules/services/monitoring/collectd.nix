@@ -51,11 +51,11 @@ in
       default = minimalPackage;
       defaultText = lib.literalExpression ''
         if config.services.collectd.buildMinimalPackage then
-          cfg.package.override {
-            enabledPlugins = [ "syslog" ] ++ builtins.attrNames cfg.plugins;
+          config.services.collectd.package.override {
+            enabledPlugins = [ "syslog" ] ++ builtins.attrNames config.services.collectd.plugins;
           }
         else
-          cfg.package
+          config.services.collectd.package
       '';
       description = "The final package being used after applying plugins and minimalPackage.";
     };

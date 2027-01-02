@@ -4,7 +4,7 @@
     name = lib.mkOption {
       type = lib.types.str;
       default = lib.getName config.package + "-with-config";
-      defaultText = lib.literalExpression "\"\${getName package}-with-config\"";
+      defaultText = lib.literalExpression "\"\${lib.getName package}-with-config\"";
       description = ''
         Name to use for the wrapped treefmt package.
       '';

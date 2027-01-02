@@ -86,9 +86,7 @@ in
             "manual"
           ]);
         default = if (cfg.settings.proxy != null) then "manual" else null;
-        defaultText = literalExpression ''
-          if (cfg.settings.proxy != null) then "manual" else null
-        '';
+        defaultText = literalExpression ''if (config.services.aesmd.settings.proxy != null) then "manual" else null'';
         example = "default";
         description = ''
           Type of proxy to use. The `default` uses the system's default proxy.
