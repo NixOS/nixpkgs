@@ -27,14 +27,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "bumps";
-  version = "1.0.5";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "bumps";
     repo = "bumps";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-s+SZRH53R5itCUww+lCxk7iEm4tgZcGkvIDyI12fKcY=";
+    hash = "sha256-AsQss+hPbAuF8KyMMSuGf9xHAZbTcefLKSIgm41S4lA=";
   };
 
   postPatch = ''
