@@ -11,7 +11,7 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "gitlab-duo";
-  version = "10.9.0";
+  version = "10.11.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -21,7 +21,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "editor-extensions";
     repo = "gitlab-lsp";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-fWqB8TfW+jbSRrkH4VqQv2eG0i7wMCHXdYCYRqixtbA=";
+    hash = "sha256-5qYFr1HAJU1elD2h3pJoSyS4gb+BKKH4ML71Liy9z8o=";
   };
 
   # Upstream migrated from npm to bun (bun.lock) in v8.90.0. Vendor the fully
@@ -69,7 +69,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # Required: keeping store paths out of the FOD output keeps the hash stable.
     dontFixup = true;
 
-    outputHash = "sha256-qWEKRLUlhXeZjA6AoEIyBL3bV42lNtiv+FE5Iykqb1Y=";
+    outputHash = "sha256-j9xBSV6H9Q/uUPPRi2Nbm54AORvkrO3lOAGGrQgwA54=";
     outputHashAlgo = "sha256";
     outputHashMode = "recursive";
   };
