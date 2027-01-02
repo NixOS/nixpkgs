@@ -322,7 +322,7 @@ let
       ];
 
       # Set flags for sqlite dbstat
-      CGO_CFLAGS = "-DSQLITE_ENABLE_DBSTAT_VTAB=1 -DSQLITE_USE_ALLOCA=1";
+      env.CGO_CFLAGS = "-DSQLITE_ENABLE_DBSTAT_VTAB=1 -DSQLITE_USE_ALLOCA=1";
 
       # Copy manifests and static charts pre build so they get embedded during build
       preBuild = ''
