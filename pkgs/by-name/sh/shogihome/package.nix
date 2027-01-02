@@ -16,6 +16,7 @@
   _experimental-update-script-combinators,
   writeShellApplication,
   curl,
+  gnugrep,
   common-updater-scripts,
   jq,
 }:
@@ -23,23 +24,24 @@
 let
   # electron-builder downloads this icon toolset (JavaScript and WebAssembly) to convert
   # the app icon for macOS
+  iconsToolsetVersion = "1.2.3";
   iconsToolset = fetchzip {
-    url = "https://github.com/electron-userland/electron-builder-binaries/releases/download/icons@1.2.3/icons-bundle.tar.gz";
+    url = "https://github.com/electron-userland/electron-builder-binaries/releases/download/icons@${iconsToolsetVersion}/icons-bundle.tar.gz";
     hash = "sha256-onqiTAO2NU+obW43RdqUOyR45PqqRFelOborKng0TCs=";
   };
 in
 buildNpmPackage (finalAttrs: {
   pname = "shogihome";
-  version = "1.30.0";
+  version = "1.31.0";
 
   src = fetchFromGitHub {
     owner = "sunfish-shogi";
     repo = "shogihome";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-h9cXoSuzVgWEY8asbWuzs5TNSE+ApzPtgVgp0EKS9SQ=";
+    hash = "sha256-uQ5eqnYndnIWZ1bqFOdgY4IQSzSbwZhYAwnt23uapGs=";
   };
 
-  npmDepsHash = "sha256-uH+eXMbEcdpmzqHW6Vix5SfxAEdLRcDEzakmhsYsgio=";
+  npmDepsHash = "sha256-HGHfn98PS3Wf5ItKFmDQB7UPee1AeKyQcb0o74fHQvc=";
 
   postPatch = ''
     substituteInPlace package.json \
@@ -52,8 +54,12 @@ buildNpmPackage (finalAttrs: {
   ''
   # Workaround for https://github.com/electron/electron/issues/31121
   + lib.optionalString stdenv.hostPlatform.isLinux ''
-    substituteInPlace src/background/proc/env.ts \
+    substituteInPlace src/background/proc/{env,path}.ts \
       --replace-fail 'process.resourcesPath' "'$out/share/lib/shogihome/resources'"
+
+    # electron-builder renames this file, but the app runs with the Electron from nixpkgs
+    substituteInPlace src/background/proc/path.ts \
+      --replace-fail 'LICENSE.electron.txt' 'LICENSE'
   '';
 
   env = {
@@ -115,7 +121,7 @@ buildNpmPackage (finalAttrs: {
     makeWrapper '${lib.getExe electron}' "$out/bin/shogihome" \
       --add-flags "$out/share/lib/shogihome/resources/app.asar" \
       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-      --add-flags ${lib.escapeShellArgs commandLineArgs} \
+      --add-flags ${lib.escapeShellArg commandLineArgs} \
       --inherit-argv0
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
@@ -144,12 +150,15 @@ buildNpmPackage (finalAttrs: {
   ];
 
   passthru = {
+    inherit iconsToolset iconsToolsetVersion;
+
     updateScript = _experimental-update-script-combinators.sequence [
       (lib.getExe (writeShellApplication {
         name = "${finalAttrs.pname}-version-updater";
 
         runtimeInputs = [
           curl
+          gnugrep
           jq
           common-updater-scripts
         ];
@@ -159,6 +168,11 @@ buildNpmPackage (finalAttrs: {
         text = ''
           version="$(curl -s 'https://sunfish-shogi.github.io/shogihome/release.json' | jq -r '.latest.version')"
           update-source-version '${finalAttrs.pname}' "$version"
+
+          # Keep iconsToolset at the version that electron-builder expects
+          builder="$(curl -sf "https://raw.githubusercontent.com/sunfish-shogi/shogihome/v$version/package-lock.json" | jq -er '.packages."node_modules/electron-builder".version')"
+          icons="$(curl -sf "https://raw.githubusercontent.com/electron-userland/electron-builder/electron-builder@$builder/packages/app-builder-lib/src/toolsets/icons.ts" | grep -oP 'icons@\K[0-9.]+')"
+          update-source-version '${finalAttrs.pname}' "$icons" --source-key=iconsToolset --version-key=iconsToolsetVersion
         '';
       }))
       # Update src.hash and npmDepsHash
