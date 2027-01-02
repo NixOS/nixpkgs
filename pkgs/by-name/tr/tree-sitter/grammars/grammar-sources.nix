@@ -2612,10 +2612,10 @@
   };
 
   rescript = {
-    version = "6.0.0-unstable-2026-11-04";
+    version = "6.0.0-unstable-2026-12-24";
     url = "github:rescript-lang/tree-sitter-rescript";
-    rev = "cc6a15ee6297d493089134cb661a54fc7a13e376";
-    hash = "sha256-4ncL7Wogzd542A0o6ll67R334pCn1rhAjM7fjKR9BGc=";
+    rev = "d23cd687d509a5f8adeda8207bae71f704da7c5b";
+    hash = "sha256-H2umyM4dyJDRnOiCoilEr6PSjPus43eYbPDtdDEv3dM=";
     meta = {
       license = lib.licenses.mit;
       maintainers = with lib.maintainers; [
