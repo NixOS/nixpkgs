@@ -7,7 +7,6 @@
   fetchPnpmDeps,
   gtk3,
   lib,
-  libpulseaudio,
   librsvg,
   libx11,
   libxcursor,
@@ -170,9 +169,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
       # The opener plugin uses xdg-open to launch the browser for OAuth.
       --prefix PATH : "${lib.makeBinPath [ xdg-utils ]}"
-
-      # CEF dlopens PulseAudio.
-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libpulseaudio ]}"
     )
   '';
 
