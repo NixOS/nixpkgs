@@ -8,12 +8,12 @@
 
 stdenv.mkDerivation rec {
   pname = "opengrok";
-  version = "1.14.21";
+  version = "1.15.1";
 
   # binary distribution
   src = fetchurl {
     url = "https://github.com/oracle/opengrok/releases/download/${version}/${pname}-${version}.tar.gz";
-    hash = "sha256-TVvCbt+iCjtlhi/vVvgm/kuQr78kM8qCWPk5DJPChGE=";
+    hash = "sha256-xJDKY8hxSYf/e2Jj84RZf6OJ/7NLSQkKJCvFR37J5LU=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
