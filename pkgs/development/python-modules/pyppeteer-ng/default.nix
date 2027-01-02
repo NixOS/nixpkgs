@@ -115,7 +115,6 @@ buildPythonPackage rec {
 
   pythonImportsCheck = [ "pyppeteer" ];
 
-  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Headless chrome/chromium automation library (unofficial port of puppeteer)";

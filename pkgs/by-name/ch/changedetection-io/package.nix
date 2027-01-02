@@ -146,7 +146,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   # The daylight saving tests set TZ, which needs a timezone database.
   preCheck = ''
-    export TZDIR=${python3Packages.tzdata}/${python3Packages.python.sitePackages}/tzdata/zoneinfo
+    export TZDIR=${tzdata}/share/zoneinfo
   '';
 
   # The autouse live_server fixture binds a socket for every test.
