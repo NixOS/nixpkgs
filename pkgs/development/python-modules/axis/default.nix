@@ -16,7 +16,7 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "axis";
-  version = "75";
+  version = "76";
   pyproject = true;
 
   disabled = pythonOlder "3.14";
@@ -25,14 +25,14 @@ buildPythonPackage (finalAttrs: {
     owner = "Kane610";
     repo = "axis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-VQ1voiVwRGOvCN8gpMRfOxTgD0DTww6ir9tqUFfoxjo=";
+    hash = "sha256-LZe6qQm4nDwzXNi5u0EFAMcZ/iTerRBBOrS6XykzoWg=";
   };
 
-  postPatch = ''
-    substituteInPlace pyproject.toml \
-      --replace-fail "setuptools==84.2.1" "setuptools" \
-      --replace-fail "wheel==0.48.0" "wheel"
-  '';
+  pythonRelaxBuildSystem = [ "setuptools" ];
+
+  pythonRemoveBuildSystem = [ "wheel" ];
+
+  pythonRelaxDeps = [ "packaging" ];
 
   build-system = [ setuptools ];
 
