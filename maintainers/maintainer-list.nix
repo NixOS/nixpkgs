@@ -562,6 +562,11 @@
     githubId = 202316;
     name = "Ashik Salahudeen";
   };
+  abanksss = {
+    name = "abanksss";
+    github = "abanksss";
+    githubId = 25509383;
+  };
   abathur = {
     email = "travis.a.everett+nixpkgs@gmail.com";
     github = "abathur";
