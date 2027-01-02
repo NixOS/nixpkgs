@@ -69,7 +69,7 @@ lib.extendMkDerivation {
       checkPhase = ''
         runHook preCheck
 
-        NO_INTERACTON=yes make test TESTS="--show-diff"
+        NO_INTERACTION=yes make test TESTS="--show-diff"
 
         runHook postCheck
       '';
