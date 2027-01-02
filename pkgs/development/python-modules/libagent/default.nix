@@ -7,7 +7,6 @@
   setuptools,
   cryptography,
   docutils,
-  ecdsa,
   gnupg,
   pinentry-curses,
   semver,
@@ -26,14 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "libagent";
-  version = "0.16.1";
+  version = "0.16.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "romanz";
     repo = "trezor-agent";
     tag = "libagent/${finalAttrs.version}";
-    hash = "sha256-JFHBE2o5VSJaz5yeCiXmBchm4/1gA+dZ/PRt3+WENdA=";
+    hash = "sha256-zGh1/m0p9gl9aSW1KYBfq8wWQ+yNLJkSnGbC6Hwxdhs=";
   };
 
   # hardcode the path to gpgconf and pinentry in the libagent library
@@ -55,7 +54,6 @@ buildPythonPackage (finalAttrs: {
     configargparse
     python-daemon
     pymsgbox
-    ecdsa
     docutils
     mnemonic
     semver
