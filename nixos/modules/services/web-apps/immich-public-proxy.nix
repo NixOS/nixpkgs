@@ -104,6 +104,10 @@ in
         RestartSec = 3;
 
         # Hardening
+        BindReadOnlyPaths = [
+          builtins.storeDir
+          "/etc"
+        ];
         CapabilityBoundingSet = "";
         NoNewPrivileges = true;
         PrivateUsers = true;
@@ -125,6 +129,8 @@ in
         RestrictNamespaces = true;
         RestrictRealtime = true;
         RestrictSUIDSGID = true;
+        RootDirectory = "%t/%N";
+        RuntimeDirectory = "%N";
       };
     };
 
