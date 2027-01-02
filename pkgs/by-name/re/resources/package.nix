@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchFromGitLab,
+  fetchpatch,
   appstream-glib,
   autoAddDriverRunpath,
   cargo,
@@ -75,8 +76,12 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   patches = [
-    # https://gitlab.gnome.org/GNOME/Incubator/resources/-/merge_requests/719
-    ./fix-cgroup-detection.patch
+    # Fix cgroup detection
+    # FIXME: remove in next release
+    (fetchpatch {
+      url = "https://gitlab.gnome.org/GNOME/Incubator/resources/-/commit/cd78ad44490dc5241135ebdd3625fcee8281930b.patch";
+      hash = "sha256-pTAjCHE4f0Res4ozDCBuq9sISmQFjk3WgILxhubfnGE=";
+    })
   ];
 
   meta = {
