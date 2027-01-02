@@ -1,5 +1,4 @@
 {
-  stdenv,
   lib,
   fetchFromGitHub,
   meson,
@@ -67,7 +66,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
   ]);
 
   meta = {
-    broken = stdenv.hostPlatform.isDarwin;
     description = "Pandora Internet Radio player for GNOME";
     mainProgram = "pithos";
     homepage = "https://pithos.github.io/";
