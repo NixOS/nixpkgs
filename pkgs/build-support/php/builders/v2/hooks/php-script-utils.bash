@@ -20,8 +20,7 @@ setComposerEnvVariables() {
 }
 
 checkComposerValidate() {
-  command="composer validate --strict --no-ansi --no-interaction --no-check-all --no-check-lock"
-  if ! $command; then
+  if ! composer validate --strict --no-ansi --no-interaction --no-check-all --no-check-lock; then
     echo
     echo -e "\e[31mERROR: composer files validation failed\e[0m"
     echo
@@ -45,8 +44,7 @@ checkComposerValidate() {
     fi
   fi
 
-  command="composer validate --strict --no-ansi --no-interaction --no-check-all --check-lock"
-  if ! $command; then
+  if ! composer validate --strict --no-ansi --no-interaction --no-check-all --check-lock; then
     echo
     echo -e "\e[31mERROR: composer files validation failed\e[0m"
     echo
@@ -56,7 +54,7 @@ checkComposerValidate() {
     echo -e '\e[31mThis often indicates an issue with the upstream project, which can typically be resolved by reporting the issue to the relevant project maintainers.\e[0m'
     echo
     echo -e '\e[31mTo address the issue efficiently, follow one of these steps:\e[0m'
-    echo -e '\e[31m  1. File an issue in the project'\''s issue tracker with detailed information '\('run '\''composer update --lock --no-install'\'' to fix the issue'\)', and apply any available remote patches as a temporary solution with '\('with fetchpatch'\)'.\e[0m'
+    echo -e '\e[31m  1. File an issue in the project'\''s issue tracker with detailed information '\('run '\''composer update --lock --no-install'\'' to fix the issue'\)', and apply any available remote patches as a temporary solution '\('with fetchpatch'\)'.\e[0m'
     echo -e '\e[31m  2. If an immediate fix is needed or if reporting upstream isn'\''t suitable, develop a temporary local patch.\e[0m'
     echo
 

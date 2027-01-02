@@ -3,7 +3,6 @@
 declare -g out
 declare -g pname
 declare -g composerVendor
-declare -g -i composerStrictValidation="${composerStrictValidation:-0}"
 
 declare -g composerNoDev
 declare -g composerNoPlugins
@@ -44,8 +43,6 @@ composerInstallConfigureHook() {
   if [[ -f "composer.lock" ]]; then
     chmod +w composer.lock
   fi
-
-  chmod +w composer.json
 
   echo "Finished phase: composerInstallConfigureHook"
 }

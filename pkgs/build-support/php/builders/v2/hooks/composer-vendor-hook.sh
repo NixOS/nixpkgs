@@ -39,7 +39,6 @@ composerVendorConfigureHook() {
       --no-install \
       --no-interaction \
       --no-progress \
-      --optimize-autoloader \
       "${composerFlags[@]}" \
       update
 
