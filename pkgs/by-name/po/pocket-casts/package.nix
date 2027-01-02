@@ -12,16 +12,16 @@ let
 in
 buildNpmPackage rec {
   pname = "pocket-casts";
-  version = "0.14.0";
+  version = "0.15.0";
 
   src = fetchFromGitHub {
     owner = "felicianotech";
     repo = "pocket-casts-desktop-app";
     rev = "v${version}";
-    hash = "sha256-UjSwIRN8dM/KYAm0jBXnDCX6Qb4I+vbPA5AA8JO3ODo=";
+    hash = "sha256-y3cPpJoJh2KkJK3AHz5Lv8vkOgYZhmizUc9gwtdZEgA=";
   };
 
-  npmDepsHash = "sha256-uEKU/7BXl54XxLheCewFsSWsatd7bJriD+1+4EKQAlc=";
+  npmDepsHash = "sha256-CNfBTJcROQ3k5QD7631Ox95VdBKNhKj1HApSoQtSMKM=";
 
   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
 
