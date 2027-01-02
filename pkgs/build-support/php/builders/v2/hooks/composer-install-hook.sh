@@ -75,7 +75,8 @@ composerInstallBuildHook() {
     fi
   done
 
-  # Run this only if composer.lock is available.
+  # Run install when composer.lock is available; otherwise dump the autoloader
+  # since composerVendorBuildHook installs with --no-autoloader.
   # e.g., php-codesniffer doesn't need a composer.lock file.
   if [[ -f "composer.lock" ]]; then
     echo -e "\e[32mEnsuring Composer dependencies are locked to 'composer.lock'...\e[0m"
@@ -85,6 +86,13 @@ composerInstallBuildHook() {
       --no-progress \
       "${composerFlags[@]}" \
       install
+  else
+    echo -e "\e[32mNo 'composer.lock' found, dumping Composer autoloader...\e[0m"
+    COMPOSER_DISABLE_NETWORK=1 composer \
+      --no-cache \
+      --no-interaction \
+      "${composerFlags[@]}" \
+      dump-autoload
   fi
 
   echo "Finished phase: composerInstallBuildHook"
