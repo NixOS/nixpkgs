@@ -9,13 +9,13 @@
 
 buildPecl (finalAttrs: {
   pname = "pdlib";
-  version = "1.1.0";
+  version = "1.3.1";
 
   src = fetchFromGitHub {
     owner = "goodspb";
     repo = "pdlib";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-AKZ3F2XzEQCeZkacSXBinxeGQrHBmqjP7mDGQ3RBAiE=";
+    hash = "sha256-E+HIBHomZzIdrm52Qh30pxKws5jLLIFaFRl8oXI/bNw=";
   };
 
   nativeBuildInputs = [ pkg-config ];
