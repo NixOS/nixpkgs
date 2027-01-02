@@ -345,6 +345,7 @@ in
         lib.types.enum [
           "fstab"
           "gpt-auto"
+          "tmpfs"
         ]
       );
       default = "fstab";
@@ -363,6 +364,10 @@ in
         {option}`fileSystems.<name>.fsType`, therefore the filesystem
         names of all partitions mounted through "gpt-auto" must be
         manually appended to `supportedFilesystems`.
+
+        When set to "tmpfs", systemd mounts a fresh {manpage}`tmpfs(5)`
+        as the root file system. The default size is 50% of maximum memory,
+        which can be changed by `rootflags=size=` from `boot.kernelParams`.
 
         If root shall be omitted, set this option to `null`.
       '';
