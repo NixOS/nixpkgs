@@ -1,0 +1,23 @@
+Use the standard realloc when <stdlib.h> is available. The legacy wrapper
+takes a char *, which Clang rejects when glob passes a char **.
+
+--- glob/glob.c
++++ glob/glob.c
+@@ -182,7 +182,7 @@
+ # define mempcpy(Dest, Src, Len) __mempcpy (Dest, Src, Len)
+ #endif
+ 
+-#if !defined __GNU_LIBRARY__ && !defined __DJGPP__
++#if !defined STDC_HEADERS && !defined __GNU_LIBRARY__ && !defined __DJGPP__
+ # ifdef	__GNUC__
+ __inline
+ # endif
+@@ -205,7 +205,7 @@
+ }
+ # define	realloc	my_realloc
+ # endif /* __SASC */
+-#endif /* __GNU_LIBRARY__ || __DJGPP__ */
++#endif /* !STDC_HEADERS && !__GNU_LIBRARY__ && !__DJGPP__ */
+ 
+ 
+ #   include <alloca.h>
