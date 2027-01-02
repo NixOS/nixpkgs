@@ -60,6 +60,9 @@ stdenv.mkDerivation rec {
     adwaita-icon-theme
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     meson
     ninja
