@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "valetudo-map-parser";
-  version = "0.3.7";
+  version = "0.3.10";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "sca075";
     repo = "Python-package-valetudo-map-parser";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Y7d2wHdvysoVzGjdnF05dlhU936qC33XVSbQBJdWcRI=";
+    hash = "sha256-ubyXEDV0eRP1wnwwMCtJ+9VNnyIuVRoAB8IbEjDTTpQ=";
   };
 
   build-system = [ poetry-core ];
