@@ -39,6 +39,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   cargoBuildFlags = [ "-p ripasso-cursive" ];
 
+  # libgit2-sys 0.17.0+1.8.1 requires libgit2 1.8.x, older than pkgs.libgit2 (1.9),
+  # so override cargoSetupHook's LIBGIT2_NO_VENDOR=1 and use the vendored copy.
+  preBuild = ''
+    export LIBGIT2_NO_VENDOR=0
+  '';
+
   nativeBuildInputs = [
     gpgme
     installShellFiles
