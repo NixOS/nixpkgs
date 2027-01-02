@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "rtb-data";
-  version = "2.0.0";
+  version = "2.0.1";
   pyproject = true;
 
   src = fetchPypi {
     pname = "rtb_data";
     inherit (finalAttrs) version;
-    hash = "sha256-RNdaiszJjnAxIe1Hi13zYE9G0JyinipwQy0pO6zSd2w=";
+    hash = "sha256-DoVyWOoMaAeA80d3hL/qGi/Pmhpoz1vz29//S6uTkv0=";
   };
 
   build-system = [ hatchling ];
