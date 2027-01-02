@@ -27314,6 +27314,13 @@
     githubId = 254296947;
     name = "screwy";
   };
+  ScribblerCoder = {
+    email = "silvercryptor@proton.me";
+    github = "ScribblerCoder";
+    githubId = 35840617;
+    name = "ScribblerCoder";
+    keys = [ { fingerprint = "A929 517E 7B84 BFBF 2F64  02A1 95CF A798 5E1D 4DD3"; } ];
+  };
   Scriptkiddi = {
     email = "nixos@scriptkiddi.de";
     matrix = "@fritz.otlinghaus:helsinki-systems.de";
