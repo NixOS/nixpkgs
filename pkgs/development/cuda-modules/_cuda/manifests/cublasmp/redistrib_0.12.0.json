@@ -1,0 +1,41 @@
+{
+    "release_date": "2026-12-02",
+    "release_label": "0.12.0",
+    "release_product": "cublasmp",
+    "libcublasmp": {
+        "name": "NVIDIA cuBLASMP library",
+        "version": "0.12.0.5952",
+        "linux-x86_64": {
+            "cuda12": {
+                "relative_path": "libcublasmp/linux-x86_64/libcublasmp-linux-x86_64-0.12.0.5952_cuda12-archive.tar.xz",
+                "sha256": "f2aa2875a795c50c9c742b086ee0c8ec3db42edfd9959398c0d3980a294d62b8",
+                "md5": "c4901cf3db1e34e04132691259a6151d",
+                "size": "19408260"
+            },
+            "cuda13": {
+                "relative_path": "libcublasmp/linux-x86_64/libcublasmp-linux-x86_64-0.12.0.5952_cuda13-archive.tar.xz",
+                "sha256": "6b856d6a648d5aeddda91ac27b652134b2564e7a8ebeaa3664b4106eb71eccdf",
+                "md5": "4bbdaab7bb1f400c6e51b603b68410b4",
+                "size": "12601000"
+            }
+        },
+        "cuda_variant": [
+            "12",
+            "13"
+        ],
+        "linux-sbsa": {
+            "cuda12": {
+                "relative_path": "libcublasmp/linux-sbsa/libcublasmp-linux-sbsa-0.12.0.5952_cuda12-archive.tar.xz",
+                "sha256": "7a7760a3343a6bfb12ae8ef3ff3bd0bdc977e258fbfae8c005bb23dfdfd74790",
+                "md5": "ef5c768cf0fde561936425862d2e8863",
+                "size": "19314308"
+            },
+            "cuda13": {
+                "relative_path": "libcublasmp/linux-sbsa/libcublasmp-linux-sbsa-0.12.0.5952_cuda13-archive.tar.xz",
+                "sha256": "7a15e1cc8594418de1c4091d1635b34f5bd2c928774f8fdbc522e8b6e05fad2f",
+                "md5": "4091b734d2fd84d073049aef58d91446",
+                "size": "12463972"
+            }
+        }
+    }
+}

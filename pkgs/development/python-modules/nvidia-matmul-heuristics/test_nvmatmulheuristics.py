@@ -1,24 +1,30 @@
 import math
+from importlib.metadata import version
 
 import pytest
 
 import nvMatmulHeuristics as mmh
 
+LEGACY = version("nvidia-matmul-heuristics").startswith("0.1.")
+
 
 def make_interface(gpu):
-    # The configuration cutlass.operators uses (cutlass/operators/heuristics/nvmatmul/_provider.py).
-    return mmh.NvMatmulHeuristicsInterfaceEx(
+    options = dict(
         backend=mmh.NvMatmulHeuristicsTarget["CUTLASS3"],
         flags=mmh.NvMatmulHeuristicsFlags.PERF_MODEL_BASED_AUTO_TUNING,
         gpu=mmh.NvMatmulHeuristicsNvidiaGpu[gpu],
         load_discovery_implicitly=True,
     )
+    if LEGACY:
+        return mmh.NvMatmulHeuristicsInterfaceEx(**options)
+    return mmh.NvMatmulHeuristicsInterface(precision="HSS", **options)
 
 
 def problem(interface, m, n, k):
-    return interface.makeNvMatmulHeuristicsProblem(
-        m, n, k, mmh.NvMatmulHeuristicsMatmulLayout["NN_ROW_MAJOR"]
-    )
+    layout = mmh.NvMatmulHeuristicsMatmulLayout["NN_ROW_MAJOR"]
+    if LEGACY:
+        return interface.makeNvMatmulHeuristicsProblem(m, n, k, layout)
+    return interface.makeNvMatmulHeuristicsProblem((m, n, k), layout)
 
 
 @pytest.mark.parametrize("gpu", ["H100_SXM", "B200"])

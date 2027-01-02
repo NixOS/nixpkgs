@@ -18,6 +18,7 @@ buildRedist (
   finalAttrs:
   let
     majorVersion = lib.versions.major finalAttrs.version;
+    release = _cuda.lib.majorMinorPatch finalAttrs.version;
 
     tensorrtAtLeast = lib.versionAtLeast finalAttrs.version;
     tensorrtOlder = lib.versionOlder finalAttrs.version;
@@ -190,6 +191,7 @@ buildRedist (
     '';
 
     # NOTE: Like cuDNN, NVIDIA offers forward compatibility within a major releases of CUDA.
+    # https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.5.1.html
     # TensorRT 11.4.1 supports Jetson Orin and Thor with JetPack 7.2.2 or newer, using the Linux SBSA CUDA 13.4 build.
     # https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.4.1.html
     # NOTE: The support matrix lists only CUDA 13.2 Update 1 for the linux-sbsa and JetPack release of 10.16.1, which
@@ -225,10 +227,10 @@ buildRedist (
         assertion = tensorrtAtLeast105 -> allCCNewerThan75;
       }
       {
-        message = "TensorRT ${finalAttrs.version} does not support Jetson devices (found ${cudaCapabilitiesJSON})";
+        message = "TensorRT ${finalAttrs.version} does not support Jetson with CUDA ${cudaMajorMinorVersion} (found ${cudaCapabilitiesJSON})";
         assertion =
-          tensorrtAtLeast "11.2.1" && _cuda.lib.majorMinorPatch finalAttrs.version != "11.4.1"
-          -> !hasJetsonCudaCapability;
+          hasJetsonCudaCapability && tensorrtAtLeast "11.2.1"
+          -> release == "11.4.1" || (release == "11.5.1" && cudaAtLeast "13.5");
       }
     ];
 

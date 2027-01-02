@@ -1,0 +1,88 @@
+From ac91f60ba2997f044afd79c6a92be95b7ca93934 Mon Sep 17 00:00:00 2001
+From: Connor Baker <ConnorBaker01@gmail.com>
+Date: Mon, 28 Dec 2026 06:23:39 -0800
+Subject: [PATCH] Skip layer norm and vector add benchmarks that exceed GPU
+ memory
+
+Assisted-by: Freehand (OpenAI gpt-6.3-astra)
+Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
+---
+ test/bench_layer_norm.py |  3 ++-
+ test/bench_vec_add.py    |  3 ++-
+ test/util.py             | 14 +++++++++++++-
+ 3 files changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/test/bench_layer_norm.py b/test/bench_layer_norm.py
+index 6c9e94a..e63a44d 100644
+--- a/test/bench_layer_norm.py
++++ b/test/bench_layer_norm.py
+@@ -10,7 +10,7 @@ import pytest
+
+ from kernels.layer_norm import layer_norm_bwd_dwdb, layer_norm_fwd, layer_norm_bwd_dx_partial_dwdb
+ from conftest import dtype_id, shape_id
+-from util import estimate_bench_iter
++from util import estimate_bench_iter, require_benchmark_memory
+
+
+ @pytest.mark.benchmark(group='layer_norm')
+@@ -29,6 +29,7 @@ from util import estimate_bench_iter
+ ])
+ @pytest.mark.parametrize("mode", ["forward", "backward"])
+ def bench_layer_norm(shape, dtype, mode, backend, benchmark):
++    require_benchmark_memory(shape, dtype, live_tensors=7 if mode == "backward" else 6)
+     weight = torch.randn(shape[-1], dtype=dtype, device='cuda:0', requires_grad=True)
+     bias = torch.randn(shape[-1], dtype=dtype, device='cuda:0', requires_grad=True)
+     x = -2.3 + 0.5 * torch.randn(shape, dtype=dtype, device='cuda:0')
+diff --git a/test/bench_vec_add.py b/test/bench_vec_add.py
+index 35c24ad..3ea7025 100644
+--- a/test/bench_vec_add.py
++++ b/test/bench_vec_add.py
+@@ -6,7 +6,7 @@ from conftest import dtype_id, shape_size_id
+ import torch
+ import pytest
+
+-from util import estimate_bench_iter
++from util import estimate_bench_iter, require_benchmark_memory
+ from kernels.vec_add import vec_add
+
+
+@@ -39,6 +39,7 @@ def dtype(request):
+ @pytest.mark.parametrize("use_gather", [False, True], ids=["load", "gather"])
+ @pytest.mark.benchmark(group='vec_add')
+ def bench_vec_add(shape, dtype, use_gather, backend, benchmark):
++    require_benchmark_memory(shape, dtype, live_tensors=4)
+     if len(shape) == 1:
+         n = shape[0]
+         a = torch.randn((n,), dtype=dtype, device="cuda:0")
+diff --git a/test/util.py b/test/util.py
+index 575d751..fbcea80 100644
+--- a/test/util.py
++++ b/test/util.py
+@@ -15,7 +15,7 @@ import pytest
+ import torch
+ import numpy as np
+ from typing import Union, Optional
+-from math import ceil
++from math import ceil, prod
+ import struct
+ from torch.testing import make_tensor
+ import cuda.tile as ct
+@@ -209,6 +209,18 @@ def benchmark_eager_runner(f, args, kwargs):
+     return runner
+
+
++def require_benchmark_memory(shape, dtype, *, live_tensors):
++    # assert_close also needs space for error tensors and boolean masks.
++    numel = prod(shape)
++    required = numel * ((live_tensors + 3) * dtype.itemsize + 4)
++    # Leave room for the CUDA context and allocator overhead.
++    required += required // 8
++    capacity = torch.cuda.get_device_properties(0).total_memory
++    if capacity < required:
++        pytest.skip(f"Benchmark needs about {required / 2**30:.1f} GiB of GPU memory, "
++                    f"device 0 has {capacity / 2**30:.1f} GiB")
++
++
+ def estimate_bench_iter(f, tuple_of_args, cudagraph=False):
+     warmup_iter_guess = 5
+     min_round_time_ms = 100

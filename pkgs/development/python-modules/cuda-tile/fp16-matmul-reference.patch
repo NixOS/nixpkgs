@@ -1,0 +1,47 @@
+From 7ed6df72ef7ac54c3923da8c9d91840437088825 Mon Sep 17 00:00:00 2001
+From: Connor Baker <ConnorBaker01@gmail.com>
+Date: Mon, 28 Dec 2026 08:24:26 -0800
+Subject: [PATCH] Use FP32 reductions when validating FP16 matmul benchmarks
+
+Signed-off-by: Connor Baker <ConnorBaker01@gmail.com>
+Assisted-by: Freehand (OpenAI gpt-6.3-astra)
+---
+ test/bench_matmul.py | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/test/bench_matmul.py b/test/bench_matmul.py
+index 1460b10..29dc7f2 100644
+--- a/test/bench_matmul.py
++++ b/test/bench_matmul.py
+@@ -10,4 +10,5 @@ from util import (
+     estimate_bench_iter, require_hopper_or_newer, torch_use_tf32_matmul, require_blackwell_or_newer)
+
++from contextlib import contextmanager, nullcontext
+ from itertools import product
+ from functools import cache
+@@ -25,4 +26,16 @@ from cuda.tile._bytecode.version import BytecodeVersion
+
+
++@contextmanager
++def _fp32_reduction():
++    matmul = torch.backends.cuda.matmul
++    reduced = matmul.allow_fp16_reduced_precision_reduction
++    split_k = matmul.allow_fp16_reduced_precision_reduction_split_k
++    try:
++        matmul.allow_fp16_reduced_precision_reduction = (False, split_k)
++        yield
++    finally:
++        matmul.allow_fp16_reduced_precision_reduction = (reduced, split_k)
++
++
+ def _run_matmul_benchmark(shape, dtype, backend, benchmark,
+                           extra_args=(), atol=1e-3, rtol=1e-3):
+@@ -34,5 +47,7 @@ def _run_matmul_benchmark(shape, dtype, backend, benchmark,
+     args = (A, B, C) + extra_args
+
+-    with torch_use_tf32_matmul():
++    # Match cuTile's FP32 accumulation during validation only, not during timing.
++    reduction = _fp32_reduction() if dtype == torch.float16 else nullcontext()
++    with torch_use_tf32_matmul(), reduction:
+         backend(*args)
+         torch.testing.assert_close(C, A @ B, atol=atol, rtol=rtol)

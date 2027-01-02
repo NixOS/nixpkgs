@@ -20,8 +20,9 @@ in
 buildPythonPackage {
   # Make sure to add the cudaNamePrefix tag since we're not using cudaPackages.buildRedist but this is a
   # redistributable.
-  pname = "${cudaPackages.cudaNamePrefix}-${pname}";
-
+  name = "${cudaPackages.cudaNamePrefix}-${pname}-${version}";
+  pname =
+    if cudaPackages.cudaAtLeast "13.5" then pname else "${cudaPackages.cudaNamePrefix}-${pname}";
   inherit version;
 
   # cudaPackages.tensorrt.src contains wheels for python 3.14 from TensorRT 11.1.

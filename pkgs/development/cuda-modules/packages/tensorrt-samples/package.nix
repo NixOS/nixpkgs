@@ -147,6 +147,10 @@ backendStdenv.mkDerivation (finalAttrs: {
         tag = "v11.5";
         hash = "sha256-VqdX3Ibn4AMhxDJzkkeJUolYYKU+47dDfUVnD3SUckI=";
       };
+      "11.5.1" = {
+        tag = "v11.5";
+        hash = "sha256-VqdX3Ibn4AMhxDJzkkeJUolYYKU+47dDfUVnD3SUckI=";
+      };
     }
   );
 

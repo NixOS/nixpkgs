@@ -1,0 +1,57 @@
+{
+    "release_date": "2026-12-01",
+    "release_label": "6.1.0",
+    "release_product": "nvcomp",
+    "nvcomp": {
+        "name": "NVIDIA nvCOMP library",
+        "version": "6.1.0.15",
+        "linux-x86_64": {
+            "cuda12": {
+                "relative_path": "nvcomp/linux-x86_64/nvcomp-linux-x86_64-6.1.0.15_cuda12-archive.tar.xz",
+                "sha256": "bef703f5754162eee72e69ca88eecd75b5484688b75f9dc4f1120d8f785778ce",
+                "md5": "3d9c647e149c3bdf4e372afaf3fab8a4",
+                "size": "75770656"
+            },
+            "cuda13": {
+                "relative_path": "nvcomp/linux-x86_64/nvcomp-linux-x86_64-6.1.0.15_cuda13-archive.tar.xz",
+                "sha256": "6ae05e27ccab303fdb29009605a6ddf5abfc64be7fd95ae43c5e615bf69d3376",
+                "md5": "3e0075f2ac0102eaee948ebac2f0bbba",
+                "size": "62121692"
+            }
+        },
+        "cuda_variant": [
+            "12",
+            "13"
+        ],
+        "linux-sbsa": {
+            "cuda12": {
+                "relative_path": "nvcomp/linux-sbsa/nvcomp-linux-sbsa-6.1.0.15_cuda12-archive.tar.xz",
+                "sha256": "04bfc64c6a3b6d4175d4b12f9465a4bf86e3ed0566e4f7b40c8a523de5c7e606",
+                "md5": "80c60f5397101612941b96b79d1cc0de",
+                "size": "77633324"
+            },
+            "cuda13": {
+                "relative_path": "nvcomp/linux-sbsa/nvcomp-linux-sbsa-6.1.0.15_cuda13-archive.tar.xz",
+                "sha256": "ffb28bb76a1524f86de44bb2ed16b45841677d925326cd9199e3a017dacdd324",
+                "md5": "6a03083c47d27b3d61e4f4b8650e33d1",
+                "size": "69548448"
+            }
+        },
+        "license": "nvCOMP library",
+        "license_path": "nvcomp/LICENSE.txt",
+        "windows-x86_64": {
+            "cuda12": {
+                "relative_path": "nvcomp/windows-x86_64/nvcomp-windows-x86_64-6.1.0.15_cuda12-archive.zip",
+                "sha256": "db894c6ee249737dc739ebfa72defbc1a3dbf12b61cc21d4894f1680fc460893",
+                "md5": "dbd293e7229c04881bf0fcafac2f3ca0",
+                "size": "91959102"
+            },
+            "cuda13": {
+                "relative_path": "nvcomp/windows-x86_64/nvcomp-windows-x86_64-6.1.0.15_cuda13-archive.zip",
+                "sha256": "09861697d90ced9b09b313a34499b78c7fff7a01d0d82d2924538fcc91cff3a7",
+                "md5": "08479f0d59c06d849f33ba1d7f714d34",
+                "size": "62595209"
+            }
+        }
+    }
+}

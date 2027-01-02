@@ -2,6 +2,7 @@
   backendStdenv,
   buildRedist,
   cudaAtLeast,
+  cudaMajorMinorPatchVersion,
   cudaMajorVersion,
   lib,
   libcublas,
@@ -12,6 +13,12 @@ buildRedist (
   let
     inherit (backendStdenv) cudaCapabilities;
     cublasmpAtLeast = lib.versionAtLeast finalAttrs.version;
+    incompatibleCuda =
+      cudaMajorVersion == "13"
+      && (
+        lib.versionOlder cudaMajorMinorPatchVersion "13.0.2" || lib.versionOlder libcublas.version "13.1"
+      );
+    incompatibleNccl = lib.versionOlder nccl.version "2.29.2" || lib.versions.major nccl.version != "2";
   in
   {
     redistName = "cublasmp";
@@ -53,17 +60,6 @@ buildRedist (
         }
       ];
 
-    # NOTE: The requirement was raised to NCCL 2.29.2 when cuBLASMp 0.8.0 replaced NVSHMEM with NCCL symmetric memory:
-    # https://web.archive.org/web/20260215220513/https://docs.nvidia.com/cuda/cublasmp/getting_started/index.html
-    brokenAssertions = [
-      {
-        message =
-          "cuBLASMp releases since 0.8.0 (found ${finalAttrs.version})"
-          + " require NCCL 2.29.2 or newer (found ${nccl.version})";
-        assertion = cublasmpAtLeast "0.8" -> lib.versionAtLeast nccl.version "2.29.2";
-      }
-    ];
-
     meta = {
       description = "High-performance, multi-process, GPU-accelerated library for distributed basic dense linear algebra";
       longDescription = ''
@@ -75,6 +71,25 @@ buildRedist (
       homepage = "https://docs.nvidia.com/cuda/cublasmp";
       changelog = "https://docs.nvidia.com/cuda/cublasmp/release_notes";
       license = lib.licenses.nvidiaMath_sdk_sla;
+
+      # NOTE: The requirement was raised to NCCL 2.29.2 when cuBLASMp 0.8.0 replaced NVSHMEM with NCCL symmetric memory:
+      # https://web.archive.org/web/20260215220513/https://docs.nvidia.com/cuda/cublasmp/getting_started/index.html
+      problems =
+        lib.optionalAttrs (cublasmpAtLeast "0.12" && incompatibleCuda) {
+          incompatible-cuda = {
+            kind = "broken";
+            message = ''
+              cuBLASMp ${finalAttrs.version} for CUDA 13 requires CUDA 13.0 Update 2 or newer with cuBLAS 13.1 or newer.
+              Found CUDA ${cudaMajorMinorPatchVersion} with cuBLAS ${libcublas.version}.
+            '';
+          };
+        }
+        // lib.optionalAttrs (cublasmpAtLeast "0.8" && incompatibleNccl) {
+          incompatible-nccl = {
+            kind = "broken";
+            message = "cuBLASMp ${finalAttrs.version} requires NCCL >= 2.29.2 with libnccl.so.2 (found ${nccl.version}).";
+          };
+        };
     };
   }
 )

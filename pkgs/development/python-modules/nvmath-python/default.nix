@@ -8,7 +8,6 @@
   cudaPackages,
   cython,
   setuptools,
-  tomli,
 
   # dependencies
   cuda-bindings,
@@ -21,29 +20,28 @@
 
 buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
   pname = "nvmath-python";
-  version = "1.0.0";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "nvmath-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RpgEX6IFBw35TED3mb8ibLc0o15ciMNwX+LuIrlClqg=";
+    hash = "sha256-hCbOJNAabQJoaqKryvqjXLFLUgAT2We3fdZ5dC4mYak=";
   };
 
   postPatch = ''
-    # FIX:
-    # > ERROR Unmet dependencies (checked against /nix/store/XXX-python3-3.14.6/bin/python3.14):
-    # >       cuda-toolkit[cudart,nvcc]<14,>=13.1
-    # >             wanted: <14,>=13.1
-    # >              found: not installed
-    sed -i '/cuda-toolkit/d' pyproject.toml
+    substituteInPlace pyproject.toml \
+      --replace-fail '"cuda-toolkit[cudart,nvcc] >=13.1,<14",' ""
+  '';
+
+  preConfigure = ''
+    export BUILD_NPROC="$NIX_BUILD_CORES"
   '';
 
   build-system = [
     cython
     setuptools
-    tomli
   ];
 
   dependencies = [
@@ -68,6 +66,7 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
   meta = {
     description = "NVIDIA Math Libraries for the Python Ecosystem";
     homepage = "https://pypi.org/project/nvmath-python";
+    changelog = "https://docs.nvidia.com/cuda/nvmath-python/${finalAttrs.version}/release-notes.html";
     license = with lib.licenses; [ asl20 ];
     maintainers = with lib.maintainers; [ eljamm ];
     teams = with lib.teams; [

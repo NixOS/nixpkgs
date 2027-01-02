@@ -16,10 +16,25 @@
   rapids-cmake,
   unstableGitUpdater,
 }:
+let
+  source =
+    if cudaMajorMinorVersion == "13.5" then
+      {
+        version = "0-unstable-2026-09-17";
+        rev = "8ed532dc0ba3ba664d1d41027269908ddcde04c8";
+        hash = "sha256-gzy73Ai9uWXVpCuR46hsYVty6JFD0lM+z1b4i3a2HNU=";
+      }
+    else
+      {
+        version = "0-unstable-2026-07-02";
+        rev = "0883368d39296f3bef3a058033141bcc642c5c54";
+        hash = "sha256-fK7jpF4V5djX/drGabq8YePVm0AevM8W0jvPFtXXKZQ=";
+      };
+in
 backendStdenv.mkDerivation (finalAttrs: {
   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
   pname = "cuco";
-  version = "0-unstable-2026-07-02"; # no tags :(
+  inherit (source) version;
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -27,8 +42,7 @@ backendStdenv.mkDerivation (finalAttrs: {
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "cuCollections";
-    rev = "0883368d39296f3bef3a058033141bcc642c5c54";
-    hash = "sha256-fK7jpF4V5djX/drGabq8YePVm0AevM8W0jvPFtXXKZQ=";
+    inherit (source) rev hash;
   };
 
   nativeBuildInputs = [

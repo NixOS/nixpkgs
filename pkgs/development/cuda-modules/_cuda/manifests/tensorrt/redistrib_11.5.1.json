@@ -1,0 +1,21 @@
+{
+    "release_date": "2026-12-22",
+    "release_label": "11.5.1",
+    "release_product": "tensorrt",
+    "tensorrt": {
+        "name": "NVIDIA TensorRT",
+        "license": "TensorRT",
+        "version": "11.5.1.12",
+        "cuda_variant": [
+            "13"
+        ],
+        "linux-sbsa": {
+            "cuda13": {
+                "md5": "62ffd5b8fafacb1b4c3ab1dbc4bcd9c1",
+                "relative_path": "tensorrt/11.5.1/tars/TensorRT-Enterprise-11.5.1.12-Linux-aarch64-cuda-13.5-Release-external.tar.zst",
+                "sha256": "43d761c41d504f53c4b6d4138034cc4af78bc8cde402d95010fd56b0885aa305",
+                "size": "2562502390"
+            }
+        }
+    }
+}

@@ -34,13 +34,13 @@ backendStdenv.mkDerivation (finalAttrs: {
   name = "${cudaNamePrefix}-${finalAttrs.pname}-${finalAttrs.version}";
   pname = "nccl-rdma-sharp-plugins";
   # The last tag (v2.1.0) dates back to 2020; releases are only cut through HPC-X / DOCA-OFED.
-  version = "2.7-unstable-2026-08-11";
+  version = "2.7-unstable-2026-10-29";
 
   src = fetchFromGitHub {
     owner = "Mellanox";
     repo = "nccl-rdma-sharp-plugins";
-    rev = "7daa9c64a2c496804c1d7a9284ca55b699716036";
-    hash = "sha256-rgcf/cUyYzuCLC/zJchvl4wP2N2yQxjMZbL/L4+86Dk=";
+    rev = "fe091ab661fc05c529a16070a673b0987a19daca";
+    hash = "sha256-+17EAZ0k3Hsq/dVBq7goyBBM4qAI0u4j3A7pMeaa5PU=";
   };
 
   nativeBuildInputs = [

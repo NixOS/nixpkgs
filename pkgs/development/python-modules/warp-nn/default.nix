@@ -11,6 +11,7 @@
   warp-lang,
 
   # tests
+  gitMinimal,
   hypothesis,
   pytestCheckHook,
   torch,
@@ -19,14 +20,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "warp-nn";
-  version = "0.4.1";
+  version = "0.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "warp-nn";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-6wFjPbIQKVupoZu5udMNelUnmQ2VeYykeDiWjoZTBjM=";
+    hash = "sha256-3cKLPZx+liVzUMvDIC17rcA7PmW7YOPGbqEfEuHzx1Y=";
   };
 
   build-system = [
@@ -40,11 +41,18 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "warp_nn" ];
 
   nativeCheckInputs = [
+    gitMinimal
     hypothesis
     pytestCheckHook
     torch
     writableTmpDirAsHomeHook
   ];
+
+  preCheck = ''
+    git init -q
+    git add warp_nn
+    git -c user.name=tests -c user.email=tests@example.invalid commit -qm baseline
+  '';
 
   disabledTests = [
     # AssertionError: Arrays are not equal
@@ -56,9 +64,6 @@ buildPythonPackage (finalAttrs: {
 
     # AssertionError: Not equal to tolerance rtol=0.005, atol=1e-06
     "test_extreme_values[cpu-float16-none]"
-
-    # Requires a git repository
-    "test_main_baseline_twice"
   ];
 
   disabledTestPaths = lib.optionals stdenv.hostPlatform.isAarch64 [

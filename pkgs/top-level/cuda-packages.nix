@@ -30,7 +30,7 @@ let
   #   - linux-aarch64 (pre-Thor Jetson) is historically least supported; we use the latest release available.
   #   - TensorRT 11.x has no linux-sbsa build for CUDA 12. Jetson devices use TensorRT 10.x with CUDA 12 and CUDA 13.0
   #     and 13.1, 11.1.0 with CUDA 13.3, and the JetPack 7.2.2+ release 11.4.1 with CUDA 13.2 Update 2
-  #     and CUDA 13.4 Update 1 or later.
+  #     and CUDA 13.4 Update 1 or later, except CUDA 13.5 (JetPack 7.3, TensorRT 11.5.1).
   # - cublas: a package set selects a standalone release only when it is a newer patch release of the cuBLAS shipped
   #   with its CUDA release (same major and minor version); evaluation fails otherwise, so drop or update the pin when
   #   updating CUDA. libcublas uses it on every platform with a build: standalone releases have no linux-aarch64
@@ -42,10 +42,10 @@ let
   # - cublasdx (MathDx): 25.06.1 is the last release for CUDA 12, and 26.x requires CUDA 13.
   # - cudnn:
   #   - NVIDIA dropped linux-aarch64 (pre-Thor Jetson) support for CUDA 12 after 9.20.0, so we keep 9.20.0 for Jetson with
-  #     CUDA 12, and use the latest release everywhere else.
+  #     CUDA 12.
   #   - Jetson Orin is supported with CUDA 13 only from CUDA 13.2, when it moved to linux-sbsa.
-  # - cusolvermp: cuTensorNet 26.11 checks for cuSOLVERMp >= 0.9.1 and < 0.10.0 at runtime. Both versions use
-  #   libcusolverMp.so.0, so use 0.9.1 throughout each package set.
+  # - cusolvermp: cuTensorNet 26.11 checks for cuSOLVERMp >= 0.9.1 and < 0.10.0 at runtime.
+  #   cuTensorNet 26.12 checks for cuSOLVERMp >= 0.10.0 and < 0.11.0 at runtime.
   # - cusparselt:
   #   - 0.7.0 requires CUDA 12.8 or newer, so we keep 0.6.3 for CUDA 12.6.
   #   - 0.8.x supports CUDA 12.9 and newer, so we keep 0.7.1 for CUDA 12.8.
@@ -224,21 +224,21 @@ let
 
   cudaPackages_13_5 = mkCudaPackages {
     cublasdx = "26.10.0";
-    cublasmp = "0.11.0";
+    cublasmp = "0.12.0";
     cuda = "13.5.1";
-    cudnn = "9.28.1";
+    cudnn = "9.29.0";
     cudss = "1.0.0";
-    cuquantum = "26.11.0";
-    cusolvermp = "0.9.1";
+    cuquantum = "26.12.0";
+    cusolvermp = "0.10.0";
     cusparselt = "0.10.0";
-    cutensor = "2.8.1";
+    cutensor = "2.9.0";
     nppplus = "0.10.0";
-    nvcomp = "6.0.0";
-    nvidia-driver = "620.70.06";
+    nvcomp = "6.1.0";
+    nvidia-driver = "620.70.10";
     nvjpeg2000 = "0.12.0";
     nvpl = "26.10";
     nvtiff = "0.9.0";
-    tensorrt = if hasJetsonCudaCapability then "11.4.1" else "11.5.0";
+    tensorrt = if hasJetsonCudaCapability then "11.5.1" else "11.5.0";
   };
 in
 {

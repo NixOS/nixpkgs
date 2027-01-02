@@ -1,0 +1,43 @@
+{
+    "release_date": "2026-12-14",
+    "release_label": "26.12.0",
+    "release_product": "cuquantum",
+    "cuquantum": {
+        "name": "NVIDIA cuQuantum",
+        "license": "cuQuantum",
+        "license_path": "cuquantum/LICENSE.txt",
+        "version": "26.12.0.14",
+        "linux-x86_64": {
+            "cuda12": {
+                "relative_path": "cuquantum/linux-x86_64/cuquantum-linux-x86_64-26.12.0.14_cuda12-archive.tar.xz",
+                "sha256": "27ff8f13433744a28ce277fc3488a3f97dfec0687d9bdfdaa5500edf7818ab2f",
+                "md5": "4da2952f89dc536ebe707416957712fa",
+                "size": "359248684"
+            },
+            "cuda13": {
+                "relative_path": "cuquantum/linux-x86_64/cuquantum-linux-x86_64-26.12.0.14_cuda13-archive.tar.xz",
+                "sha256": "8965877ee60d5338a14fd4182605887375a02b95be4e08fcbc99b24af852ad27",
+                "md5": "2dc9f9b7070d563ffc39ae1dbfcdf4fe",
+                "size": "353429104"
+            }
+        },
+        "cuda_variant": [
+            "12",
+            "13"
+        ],
+        "linux-sbsa": {
+            "cuda12": {
+                "relative_path": "cuquantum/linux-sbsa/cuquantum-linux-sbsa-26.12.0.14_cuda12-archive.tar.xz",
+                "sha256": "edbf2d4362e2317c12bd94e224fca22b9622bb6d517261c16ac5f9e5667631fa",
+                "md5": "ff5487deb546310e66d1517a87a0d51c",
+                "size": "358029572"
+            },
+            "cuda13": {
+                "relative_path": "cuquantum/linux-sbsa/cuquantum-linux-sbsa-26.12.0.14_cuda13-archive.tar.xz",
+                "sha256": "6e889a3994722243f7c13b09d8b27ef53075fe93bd8ecb18231e8a94ae4a9c4b",
+                "md5": "68fb07fddfcc790bcb4c448df6858dad",
+                "size": "352092440"
+            }
+        }
+    }
+}
