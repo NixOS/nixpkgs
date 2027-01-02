@@ -301,6 +301,13 @@ let
     ''}
   '';
 
+  grubExtraEntries = lib.optionalString (config.isoImage.grubExtraEntries != "") ''
+    EOF
+    cat ${pkgs.writeText "grub-extra-entries.cfg" config.isoImage.grubExtraEntries} \
+      >> $out/EFI/BOOT/grub.cfg
+    cat <<EOF >> $out/EFI/BOOT/grub.cfg
+  '';
+
   # The EFI boot image.
   # Notes about grub:
   #  * Yes, the grubMenuCfg has to be repeated in all submenus. Otherwise you
@@ -434,7 +441,7 @@ let
           ) optionsSubMenus}
         }
 
-        ${lib.optionalString config.boot.loader.grub.memtest86.enable ''
+        ${grubExtraEntries}${lib.optionalString config.boot.loader.grub.memtest86.enable ''
           menuentry 'Memtest86+' --class debug {
             linux (\$root)/boot/memtest.bin ${toString config.boot.loader.grub.memtest86.params}
           }
@@ -694,6 +701,21 @@ in
       type = lib.types.str;
       description = ''
         The syslinux theme used for BIOS boot.
+      '';
+    };
+
+    isoImage.grubExtraEntries = lib.mkOption {
+      default = "";
+      type = lib.types.lines;
+      example = ''
+        menuentry 'iPXE' {
+          chainloader ($root)/ipxe.efi
+        }
+      '';
+      description = ''
+        Additional GRUB menu entries for EFI boot, placed before the
+        Memtest86+. Files they reference can be added with
+        {option}`isoImage.contents`.
       '';
     };
 
