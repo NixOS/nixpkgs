@@ -31,7 +31,11 @@ buildNpmPackage (finalAttrs: {
   # Match upstream's Docker image and its supported Node.js versions.
   nodejs = nodejs_24;
 
-  npmDepsHash = "sha256-r/EvaYf5mWMTJ5/MEBX2FmaNlt2pYLHyXPO1df0P2YE=";
+  # npm requests registry metadata for some locked packages because of conflicting overrides
+  # (https://github.com/npm/cli/issues/9996). Version 2 also caches that metadata.
+  # Remove once a release includes https://github.com/Ride-The-Lightning/RTL/pull/1891.
+  npmDepsFetcherVersion = 2;
+  npmDepsHash = "sha256-rcjF/Ch99YVR+sKGeqx/QCCV+uqgKKORxzAWkdqjB6Y=";
   # Some dependencies require Angular 21, while upstream still uses Angular 20.
   npmFlags = [ "--legacy-peer-deps" ];
   npmBuildScript = "buildfrontend";
@@ -50,6 +54,13 @@ buildNpmPackage (finalAttrs: {
     substituteInPlace server/utils/config.ts \
       --replace-fail "join(dirname(fileURLToPath(import.meta.url)), '..', '..')" \
         "config.rtlConfFilePath"
+
+    # These tests expect the backup files to be written within 1 s or 100 ms. Slow or busy
+    # builders need longer, e.g. aarch64-linux: https://hydra.nixos.org/build/352530216
+    # Remove once a release includes https://github.com/Ride-The-Lightning/RTL/pull/1892.
+    substituteInPlace test/backend/lnd-getinfo-backup.test.mjs \
+      --replace-fail "setTimeout(resolve, 1000)" "setTimeout(resolve, 10000)" \
+      --replace-fail "setTimeout(resolve, 100))" "setTimeout(resolve, 10000))"
   '';
 
   preBuild = ''
