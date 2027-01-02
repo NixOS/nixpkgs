@@ -337,7 +337,10 @@ $conf .= "
     # Setup the graphics stack for bios and efi systems
     if [ \"\${grub_platform}\" = \"efi\" ]; then
       insmod efi_gop
-      insmod efi_uga
+      # UGA only exists on x86.
+      if [ \"\${grub_cpu}\" = \"i386\" -o \"\${grub_cpu}\" = \"x86_64\" ]; then
+        insmod efi_uga
+      fi
     else
       insmod vbe
     fi
