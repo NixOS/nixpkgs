@@ -69,8 +69,12 @@ buildEnv (finalAttrs: {
       if test.passthru or { } ? "override" then test.passthru.override finalAttrs.finalPackage else test
     ) postgresql.tests;
 
-    withJIT = recurse (_: installedExtensions ++ [ postgresql.jit ]);
-    withoutJIT = recurse (_: lib.remove postgresql.jit installedExtensions);
+    withJIT = if postgresql ? jit then recurse (_: installedExtensions ++ [ postgresql.jit ]) else null;
+    withoutJIT =
+      if postgresql ? jit then
+        recurse (_: lib.remove postgresql.jit installedExtensions)
+      else
+        finalAttrs.finalPackage;
 
     withPackages = f': recurse (ps: installedExtensions ++ f' ps);
   };
@@ -79,7 +83,9 @@ buildEnv (finalAttrs: {
     inherit (postgresql.meta) platforms homepage;
     maintainers = postgresql.meta.nonTeamMaintainers;
     description = "${postgresql.meta.description} (with the following extensions: ${
-      lib.join ", " (map (p: if p == postgresql.jit then "JIT" else p.meta.name) installedExtensions)
+      lib.join ", " (
+        map (p: if postgresql ? jit && p == postgresql.jit then "JIT" else p.meta.name) installedExtensions
+      )
     })";
     license = lib.licenses.AND (
       lib.unique (
