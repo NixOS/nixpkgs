@@ -12,12 +12,12 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pyformlang";
-  version = "1.0.11";
+  version = "1.0.14";
   pyproject = true;
 
   src = fetchPypi {
     inherit (finalAttrs) pname version;
-    hash = "sha256-4pLsi5z6ZMJrWS+vm3z8csT0sOsNUz8EWkYGHnXFzpk=";
+    hash = "sha256-KXHVOQop85IiKT5NmBKJZqT7xDsr7MNz204RFMdhD3w=";
   };
 
   build-system = [
