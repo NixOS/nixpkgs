@@ -659,6 +659,36 @@ let
     }
   );
 
+  usersAreCreatedOnBoot =
+    config.systemd.sysusers.enable
+    || (config.services.userborn.enable && !config.services.userborn.static);
+
+  # Used by nixos-enter before the first boot, when no users exist yet.
+  temporaryUsers =
+    let
+      # chown ignores this ID, so no files end up with a wrong owner.
+      unknownId = 4294967295;
+      idOrUnknown = id: toString (if id != null then id else unknownId);
+      users = lib.filter (u: u.enable && (u.uid != null || u.isNormalUser)) (lib.attrValues cfg.users);
+      groups = lib.filter (g: g.gid != null) (lib.attrValues cfg.groups);
+      passwdEntry =
+        u:
+        lib.concatStringsSep ":" [
+          u.name
+          "x"
+          (idOrUnknown u.uid)
+          (idOrUnknown (cfg.groups.${u.group}.gid or null))
+          u.description
+          u.home
+          (utils.toShellPath u.shell)
+        ];
+      groupEntry = g: "${g.name}:x:${toString g.gid}:${lib.concatStringsSep "," g.members}";
+    in
+    pkgs.linkFarm "temporary-users" {
+      passwd = pkgs.writeText "passwd" (lib.concatLines (map passwdEntry users));
+      group = pkgs.writeText "group" (lib.concatLines (map groupEntry groups));
+    };
+
   systemShells =
     let
       shells = mapAttrsToList (_: u: u.shell) cfg.users;
@@ -901,6 +931,10 @@ in
           }
         else
           ""; # keep around for backwards compatibility
+
+      system.systemBuilderCommands = mkIf usersAreCreatedOnBoot ''
+        ln -s ${temporaryUsers} $out/temporary-users
+      '';
 
       systemd.services.linger-users = lib.mkIf cfg.manageLingering {
         wantedBy = [ "multi-user.target" ];

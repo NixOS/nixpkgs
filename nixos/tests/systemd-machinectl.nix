@@ -242,9 +242,6 @@ in
     # Install container
     machine.succeed("nixos-install --root ${containerRoot} --system ${containerSystem} --no-channel-copy --no-root-passwd");
 
-    # Allow systemd-nspawn to apply user namespace on immutable files
-    machine.succeed("chattr -i ${containerRoot}/var/empty");
-
     # Test machinectl start
     machine.succeed("machinectl start ${containerName}");
     machine.wait_until_succeeds("systemctl -M ${containerName} is-active default.target");

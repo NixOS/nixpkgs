@@ -332,7 +332,10 @@ fi
 # Ask the user to set a root password, but only if the passwd command
 # exists (i.e. when mutable user accounts are enabled).
 if [[ -z $noRootPasswd ]] && [ -t 0 ]; then
-    if nixos-enter --root "$mountPoint" -c 'test -e /nix/var/nix/profiles/system/sw/bin/passwd'; then
+    if nixos-enter --root "$mountPoint" -c 'test -L /etc/shadow'; then
+        # passwd replaces the symlink instead of writing to its target.
+        echo "not setting a root password because /etc/shadow is a symlink, set it in your NixOS configuration instead"
+    elif nixos-enter --root "$mountPoint" -c 'test -e /nix/var/nix/profiles/system/sw/bin/passwd'; then
         set +e
         nixos-enter --root "$mountPoint" -c 'echo "setting root password..." && /nix/var/nix/profiles/system/sw/bin/passwd'
         exit_code=$?

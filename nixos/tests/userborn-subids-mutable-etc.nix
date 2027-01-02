@@ -16,6 +16,7 @@
         passwordFilesLocation = "/var/lib/nixos";
       };
 
+      users.mutableUsers = false;
       users.users.alice.isNormalUser = true;
 
       specialisation.with-bob.configuration = {

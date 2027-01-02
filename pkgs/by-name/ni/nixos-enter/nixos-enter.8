@@ -22,6 +22,13 @@
 This command runs a command in a NixOS chroot environment, that is, in a filesystem hierarchy previously prepared using
 .Xr nixos-install 8 .
 .
+.Pp
+Some systems only create their users on boot. Before the first boot of such a system,
+.Nm
+provides temporary users and groups, so that you can set passwords with
+.Xr passwd 1 .
+Only the passwords are kept. Adding users or groups fails, and changing the owner of a file to a normal user without a static UID has no effect.
+.
 .
 .
 .Sh OPTIONS

@@ -52,9 +52,13 @@ stdenv.mkDerivation (finalAttrs: {
     # FIXME: this really needs to be fixed on the module end
     ./dont-allow-manual-luks.patch
 
-    # Don't create users - they're already created by the installer
+    # Don't create users, NixOS creates them from the configuration
     # FIXME: upstream this?
     ./dont-create-users.patch
+
+    # NixOS might only create the users on the first boot, nixos-enter
+    # provides temporary ones until then
+    ./set-passwords-with-nixos-enter.patch
   ];
 
   nativeBuildInputs = [
