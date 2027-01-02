@@ -8,13 +8,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "sarasa-gothic";
-  version = "1.0.44";
+  version = "1.0.45";
 
   src = fetchurl {
     # Use the 'ttc' files here for a smaller closure size.
     # (Using 'ttf' files gives a closure size about 15x larger, as of November 2021.)
     url = "https://github.com/be5invis/Sarasa-Gothic/releases/download/v${finalAttrs.version}/Sarasa-TTC-${finalAttrs.version}.zip";
-    hash = "sha256-DL1APtPzHtWIoL8fe559CDB7J4YVwzWPJ7cj4BNaGIc=";
+    hash = "sha256-CTM6fsRFlxo2lVtzDUVW29qWsimS9SUuTVLbgRO3FfQ=";
   };
 
   sourceRoot = ".";
