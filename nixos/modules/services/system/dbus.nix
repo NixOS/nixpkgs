@@ -24,14 +24,22 @@ let
     pathsToLink = dbusPathsToLink;
   };
 
+  serviceDir = if cfg.includeSystemPath then config.system.path else registeredPackages;
+
   # Only read system.path, so that files from packages that are both
   # installed and registered are read once.
   configDir = pkgs.makeDBusConf.override {
     inherit (cfg) apparmor;
     dbus = cfg.dbusPackage;
     suidHelper = "${config.security.wrapperDir}/dbus-daemon-launch-helper";
-    serviceDirectories = [ config.system.path ];
+    serviceDirectories = [ serviceDir ];
   };
+
+  # Session services still come from system.path via XDG_DATA_DIRS.
+  userRestartTriggers = [
+    configDir
+  ]
+  ++ lib.optional (!cfg.includeSystemPath) config.system.path;
 
   inherit (lib)
     mkOption
@@ -115,6 +123,21 @@ in
         '';
       };
 
+      includeSystemPath = mkOption {
+        type = types.bool;
+        # Long term this should default to false, see
+        # https://github.com/NixOS/nixpkgs/issues/592854.
+        default = true;
+        description = ''
+          Whether dbus reads policies and system services from `system.path`
+          in addition to {option}`services.dbus.packages`, for backwards
+          compatibility. Services should be registered explicitly in
+          {option}`services.dbus.packages` instead. Disabling this prevents
+          packages in `system.path` from registering system dbus policies or
+          activatable root services implicitly.
+        '';
+      };
+
       apparmor = mkOption {
         type = types.enum [
           "enabled"
@@ -173,8 +196,7 @@ in
       system.checks = lib.mkIf cfg.enableConfigCheck [
         (pkgs.runCommand "check-dbus-config"
           {
-            inherit configDir;
-            systemPath = config.system.path;
+            inherit configDir serviceDir;
             nativeBuildInputs = [ pkgs.libxml2.bin ];
           }
           ''
@@ -187,9 +209,9 @@ in
               done
             }
 
-            check_path "$systemPath/etc/dbus-1/system.d"
-            check_path "$systemPath/share/dbus-1/system.d"
-            check_path "$systemPath/share/dbus-1/session.d"
+            check_path "$serviceDir/etc/dbus-1/system.d"
+            check_path "$serviceDir/share/dbus-1/system.d"
+            check_path "$serviceDir/share/dbus-1/session.d"
             check_path "$configDir"
 
             touch "$out"
@@ -260,9 +282,7 @@ in
         ];
         # Don't restart dbus-daemon. Bad things tend to happen if we do.
         reloadIfChanged = true;
-        restartTriggers = [
-          configDir
-        ];
+        restartTriggers = userRestartTriggers;
       };
 
     })
@@ -311,9 +331,7 @@ in
         ];
         # Don't restart dbus. Bad things tend to happen if we do.
         reloadIfChanged = true;
-        restartTriggers = [
-          configDir
-        ];
+        restartTriggers = userRestartTriggers;
       };
     })
 

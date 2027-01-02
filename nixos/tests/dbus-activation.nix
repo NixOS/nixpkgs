@@ -37,8 +37,10 @@ let
       EOF
     '';
 
-  mkNode = implementation: {
-    services.dbus.implementation = implementation;
+  mkNode = implementation: includeSystemPath: {
+    services.dbus = {
+      inherit implementation includeSystemPath;
+    };
 
     users.users.alice = {
       isNormalUser = true;
@@ -59,8 +61,9 @@ in
   meta.maintainers = with lib.maintainers; [ rvdp ];
 
   nodes = {
-    dbus = mkNode "dbus";
-    broker = mkNode "broker";
+    dbus = mkNode "dbus" true;
+    broker = mkNode "broker" true;
+    brokerNoSystemPath = mkNode "broker" false;
   };
 
   testScript = ''
@@ -86,26 +89,33 @@ in
         )
         return f'"org.nixos.Test{name}"' in names
 
-    def check(machine, spec, name):
+    def check(machine, spec, name, system=True):
+        buses = ["system", "session"] if system else ["session"]
         with subtest(f"{machine.name}: services of the {spec} package"):
             machine.succeed(
                 f"/run/booted-system/specialisation/{spec}/bin/switch-to-configuration test"
             )
-            for bus in ["system", "session"]:
+            if not system:
+                assert not activatable(machine, "system", name), f"{name} activatable on system bus"
+            for bus in buses:
                 assert activatable(machine, bus, name), f"{name} not activatable on {bus} bus"
                 ping(machine, bus, name)
             machine.succeed("/run/booted-system/bin/switch-to-configuration test")
-            for bus in ["system", "session"]:
+            for bus in buses:
                 assert not activatable(machine, bus, name), (
                     f"{name} still activatable on {bus} bus after removal"
                 )
 
     start_all()
-    for machine in [dbus, broker]:
+    for machine, include_system_path in [
+        (dbus, True),
+        (broker, True),
+        (brokerNoSystemPath, False),
+    ]:
         machine.wait_for_unit("user@1000.service")
         # Otherwise the switch starts it with the new config.
         machine.succeed("systemctl --user -M alice@ start dbus.socket dbus.service")
-        check(machine, "installed", "Installed")
+        check(machine, "installed", "Installed", system=include_system_path)
         check(machine, "registered", "Registered")
   '';
 }

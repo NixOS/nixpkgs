@@ -3,7 +3,8 @@
   evalSystem,
 }:
 let
-  config =
+  evalConfig =
+    extra:
     (evalSystem (
       { lib, pkgs, ... }:
       let
@@ -23,6 +24,8 @@ let
         registered = mkServices "Registered";
       in
       {
+        imports = [ extra ];
+
         boot.loader.grub.enable = false;
         fileSystems."/" = {
           device = "nodev";
@@ -44,12 +47,17 @@ let
         ];
       }
     )).config;
+
+  config = evalConfig { };
+  noSystemPath = evalConfig { services.dbus.includeSystemPath = false; };
 in
 runCommand "dbus-config-test"
   {
     etc = config.environment.etc."dbus-1".source;
     systemPath = config.system.path;
     userProfile = config.environment.etc."profiles/per-user/alice".source;
+    noSystemPathEtc = noSystemPath.environment.etc."dbus-1".source;
+    noSystemPathSystemPath = noSystemPath.system.path;
   }
   ''
     fail() {
@@ -101,6 +109,11 @@ runCommand "dbus-config-test"
     done
     if [[ ! -e $userProfile/share/dbus-1/services/org.nixos.test.User.service ]]; then
       fail "session service missing from the per-user profile"
+    fi
+
+    # With includeSystemPath = false, dbus config does not read system.path.
+    if grep --quiet "$noSystemPathSystemPath" $noSystemPathEtc/system.conf $noSystemPathEtc/session.conf; then
+      fail "dbus config references system.path with includeSystemPath = false"
     fi
 
     touch $out
