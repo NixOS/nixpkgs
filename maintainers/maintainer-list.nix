@@ -5467,6 +5467,12 @@
     githubId = 399718;
     name = "Chris Martin";
   };
+  chrisfair = {
+    email = "christopherpatrickfair@gmail.com";
+    github = "chrisfair";
+    githubId = 4054917;
+    name = "Christopher Patrick Fair";
+  };
   chrisheib = {
     github = "chrisheib";
     githubId = 6112968;
