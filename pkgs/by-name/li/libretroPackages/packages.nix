@@ -301,6 +301,8 @@ lib.makeScope newScope (self: {
 
   x1 = self.callPackage ./cores/x1.nix { };
 
+  x16emu = self.callPackage ./cores/x16emu.nix { };
+
   yabause = self.callPackage ./cores/yabause.nix { };
 
   ymir = self.callPackage ./cores/ymir.nix { };
