@@ -28,11 +28,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postInstall = ''
     installManPage httm.1
 
-    installShellCompletion --cmd httm \
-      --zsh scripts/httm-key-bindings.zsh
-
-    for script in scripts/*.bash; do
-      install -Dm755 "$script" "$out/bin/$(basename "$script" .bash)"
+    for script in bowie equine nicotine ounce; do
+      install -Dm755 "scripts/$script.bash" "$out/bin/$script"
     done
 
     install -Dm644 README.md $out/share/doc/README.md
@@ -45,5 +42,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     license = lib.licenses.mpl20;
     maintainers = with lib.maintainers; [ wyndon ];
     mainProgram = "httm";
+    priority = 4; # higher priority than nicotine-plus package
   };
 })
