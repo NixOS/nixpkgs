@@ -38,6 +38,7 @@
   libmng,
   libopenmpt,
   libopus,
+  libpng,
   libpulseaudio,
   librsvg,
   libssh,
@@ -96,13 +97,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "viber";
-  version = "27.3.0.2";
+  version = "29.7.0.15";
 
   src = fetchurl {
     # Taking Internet Archive snapshot of a specific version to avoid breakage
     # on new versions
-    url = "https://web.archive.org/web/20260518041738/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
-    hash = "sha256-lhU03Ay5IABux66BCLDhugmkdu7x4TtLNwp5zVLdIPM=";
+    url = "https://web.archive.org/web/20261230164107/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
+    hash = "sha256-dAJMfxvsum8Ng4ZB65QomzzcToQLTLWDpvTsXpWCW8s=";
   };
 
   nativeBuildInputs = [
@@ -147,6 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
     libmng
     libopenmpt
     libopus
+    libpng
     libpulseaudio
     librsvg
     libssh
