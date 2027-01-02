@@ -3,6 +3,7 @@
   fetchFromGitHub,
   lib,
   check-jsonschema,
+  coreutils,
   python3,
 }:
 mkTmuxPlugin {
@@ -15,8 +16,10 @@ mkTmuxPlugin {
   ];
 
   postPatch = ''
-    substituteInPlace plugin.sh.tmux --replace-fail \
-      python3 "${lib.getExe (python3.withPackages (ps: with ps; [ pyyaml ]))}"
+    substituteInPlace plugin.sh.tmux \
+      --replace-fail 'realpath ' '${lib.getExe' coreutils "realpath"} ' \
+      --replace-fail 'readlink ' '${lib.getExe' coreutils "readlink"} ' \
+      --replace-fail python3 "${lib.getExe (python3.withPackages (ps: with ps; [ pyyaml ]))}"
   '';
 
   preInstall = ''
