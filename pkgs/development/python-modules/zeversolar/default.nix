@@ -11,14 +11,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "zeversolar";
-  version = "0.5.0";
+  version = "0.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "kvanzuijlen";
     repo = "zeversolar";
     tag = finalAttrs.version;
-    hash = "sha256-O3TlFrPyjmly7oZMhIlXtSxTt5dj26/k4ld7pqON6tE=";
+    hash = "sha256-6bJ/CeL922QPZihKFtmYYN3Bq4L2w7BG2BOjFxQcE4A=";
   };
 
   build-system = [ poetry-core ];
