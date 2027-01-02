@@ -1691,6 +1691,7 @@ in
   rtorrent = runTest ./rtorrent.nix;
   rundeck = runTest ./rundeck.nix;
   rush = runTest ./rush.nix;
+  rustdesk = runTest ./rustdesk.nix;
   rustfs = runTest ./rustfs.nix;
   rustical = runTest ./web-apps/rustical.nix;
   rustls-libssl = runTest ./rustls-libssl.nix;
