@@ -74,15 +74,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   pname = "sonora";
-  version = "0.55.2";
+  version = "1.0.0";
   src = fetchFromGitHub {
     owner = "sonorahq";
     repo = "sonora";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Vq/ucKQ811aIyoa8uhPp8RaTVUhaP6OxsO09jtiX1Sw=";
+    hash = "sha256-gesJb5IK5xPmuklVBapMae1YHgBGdqIYzeCR04HXBhA=";
   };
 
-  cargoHash = "sha256-sDetFowzT3McNvz7dbumm2PSeDdMOwawZ7rMSPgDsDY=";
+  cargoHash = "sha256-+DHCCJKOZH2svP/uhZt3OkxalxGdP9EYh6+GL4qkquU=";
 
   env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
     SONORA_SOLOIST_LAUNCHER = soloistLauncher;
@@ -139,13 +139,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   # Required on darwin because we don't have access to the proprietary Metal shader compiler.
   buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [ "runtime-shaders" ];
-
-  postPatch =
-    # gpui_platform_apple's build script looks for gpui at ../gpui, but the vendored directory has the version in its name.
-    lib.optionalString stdenv.hostPlatform.isDarwin ''
-      substituteInPlace $cargoDepsCopy/*/gpui_platform_apple-*/build.rs \
-        --replace-fail '"../gpui"' 'concat!("../gpui-", env!("CARGO_PKG_VERSION"))'
-    '';
 
   postInstall =
     let
