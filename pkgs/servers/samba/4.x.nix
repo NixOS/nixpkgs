@@ -204,13 +204,25 @@ stdenv.mkDerivation (finalAttrs: {
 
     patchShebangs ./buildtools/bin
   ''
-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin (
     # The discard_const macro casts through uintptr_t, which newer clang
     # rejects as non-constant in static initializers. Use a direct cast.
-    substituteInPlace lib/replace/replace.h --replace-fail \
-      '#define discard_const(ptr) ((void *)((uintptr_t)(ptr)))' \
-      '#define discard_const(ptr) ((void *)(ptr))'
-  ''
+    ''
+      substituteInPlace lib/replace/replace.h \
+        --replace-fail \
+          '#define discard_const(ptr) ((void *)((uintptr_t)(ptr)))' \
+          '#define discard_const(ptr) ((void *)(ptr))'
+    ''
+    +
+      # Newer stricter clang versions (issue appeared between version 21.1.8 to
+      # 23.1.7) treat this as error
+      ''
+        substituteInPlace source3/lib/sysquotas_4B.c \
+          --replace-fail \
+            'ret = quotactl(path, cmd, id, qblk);' \
+            'ret = quotactl(path, cmd, id, (caddr_t)qblk);'
+      ''
+  )
   + lib.optionalString isCross ''
     substituteInPlace wscript source3/wscript nsswitch/wscript_build lib/replace/wscript source4/ntvfs/sysdep/wscript_configure --replace-fail 'sys.platform' '"${stdenv.hostPlatform.parsed.kernel.name}"'
   '';
