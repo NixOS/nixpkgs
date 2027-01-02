@@ -83,7 +83,7 @@ let
         ++ (overrides.cmakeFlags or [ ]);
 
         preConfigure = ''
-          patchShebangs scripts
+          patchShebangs scripts macx/scripts/osxdist.py
         '';
 
         passthru.tests.connectivity = nixosTests.mumble;
