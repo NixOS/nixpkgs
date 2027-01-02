@@ -12,13 +12,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "go-mockery";
-  version = "3.9.2";
+  version = "3.10.0";
 
   src = fetchFromGitHub {
     owner = "vektra";
     repo = "mockery";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-8DZFCcu19KQRUTeq2RWafZjj6ObJd56lmajl+o6jpEo=";
+    hash = "sha256-IiE4lCakUjuMqKD7z6gRjRpXChE4yz8/9f3PycxbjHA=";
   };
 
   proxyVendor = true;
