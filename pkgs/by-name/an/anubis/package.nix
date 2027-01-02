@@ -19,13 +19,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "anubis";
-  version = "1.29.0";
+  version = "1.29.1";
 
   src = fetchFromGitHub {
     owner = "TecharoHQ";
     repo = "anubis";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-3a9KoaYOHsZvj+j5AsHt81g+3oz2UabJnyCzHWdHgNc=";
+    hash = "sha256-p1uomnRhND/cqUyeZHrEz/SMgkMbIoxTnT+HwfhaHbA=";
   };
 
   vendorHash = "sha256-6zQRU3/xIRVzMGBeisQ035NzVPWQBFK+jW09t6KOfTY=";
@@ -33,7 +33,7 @@ buildGo127Module (finalAttrs: {
   npmDeps = fetchNpmDeps {
     name = "anubis-npm-deps";
     inherit (finalAttrs) src;
-    hash = "sha256-N0R2wLcAiWKDiShS6yeRG2F/TrgPROnq4CxarwqFDWM=";
+    hash = "sha256-bfPWVA0+I7eV3V+elG7YatyRyMZTonS+MMVlAjyaI4M=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
