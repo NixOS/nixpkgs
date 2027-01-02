@@ -10,7 +10,7 @@
   glib,
   gettext,
   makeWrapper,
-  gnutls,
+  openssl,
   libproxy,
   gnome,
   gsettings-desktop-schemas,
@@ -37,12 +37,6 @@ stdenv.mkDerivation (finalAttrs: {
     })
 
     ./installed-tests-path.patch
-
-    # pkcs11 tests provide a relative path that gnutls of course isn't able to
-    # load, resulting in test failures
-    # https://gitlab.gnome.org/GNOME/glib-networking/-/blob/2.78.1/tls/tests/certificate.c#L926
-    # https://gitlab.gnome.org/GNOME/glib-networking/-/blob/2.78.1/tls/tests/connection.c#L3380
-    ./disable-pkcs11-tests.patch
   ];
 
   strictDeps = true;
@@ -58,17 +52,19 @@ stdenv.mkDerivation (finalAttrs: {
 
   buildInputs = [
     glib
-    gnutls
+    openssl
     libproxy
     gsettings-desktop-schemas
     bash # installed-tests shebangs
   ];
 
-  doCheck = false; # tests need to access the certificates (among other things)
+  doCheck = true;
 
   mesonFlags = [
     "-Dinstalled_tests=true"
     "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+    "-Dgnutls=disabled"
+    "-Dopenssl=enabled"
   ];
 
   postFixup = ''
