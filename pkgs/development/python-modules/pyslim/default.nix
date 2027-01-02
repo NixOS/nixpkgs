@@ -10,12 +10,12 @@
 
 buildPythonPackage rec {
   pname = "pyslim";
-  version = "1.1.1";
+  version = "1.2.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit pname version;
-    hash = "sha256-XPwEQnzdPflPsUm6UR5nTCISxYH28x6UIhcfqYupo5k=";
+    hash = "sha256-biH3tx+VcEBVyhbQ+bhYXno3cuKwANSO1IlKb0ZIiSY=";
   };
 
   nativeBuildInputs = [ setuptools-scm ];
