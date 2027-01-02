@@ -11,13 +11,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "guile-fibers";
-  version = "1.4.3";
+  version = "2.0.2";
 
   src = fetchFromCodeberg {
     owner = "guile";
     repo = "fibers";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-RiZYHnlvUd1/LAJ7YpOdoMFGpwtGsnp+aDQjxoBPCuA=";
+    hash = "sha256-+1xU6PummTMLNI6LglrThT3sQegJeZ/3pQRSAwj/5nU=";
   };
 
   strictDeps = true;
