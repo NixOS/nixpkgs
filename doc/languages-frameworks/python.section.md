@@ -298,6 +298,7 @@ following are specific to `buildPythonPackage`:
   })
   ```
   :::
+* `dontCheckPythonMetadata`: Set to `true` to disable the metadata check entirely.  This should be a last resort: prefer setting `pythonMetadataCheckName`, correcting packaging metadata, or patching the source metadata.
 
 ##### Writing override-compatible packages {#buildpythonpackage-fixed-point-arguments}
 
