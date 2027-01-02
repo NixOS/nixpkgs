@@ -13,14 +13,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "servestatic";
-  version = "4.3.4";
+  version = "4.5.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "Archmonger";
     repo = "ServeStatic";
     tag = "${finalAttrs.version}";
-    hash = "sha256-zm6wR+LZkmdooB9lXY8EVAhatd2eRMmBtHpV6Z7+Ey0=";
+    hash = "sha256-iXz9T+h/0XtUJ713lgAJsR+r3BT4Kkms1218uf8YCDg=";
   };
 
   build-system = [ hatchling ];
