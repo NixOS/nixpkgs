@@ -272,7 +272,7 @@ in
                 '';
                 proxyPass = "http://unix:${unixPath}";
               };
-              "/auth" = {
+              "~ ^/auth/?$" = {
                 # same reasoning as "/"; this subrequest also reaches Django
                 recommendedProxySettings = true;
                 extraConfig = ''
@@ -290,6 +290,7 @@ in
 
                   # Caching settings
                   expires 30d;
+                  add_header_inherit merge;
                   add_header Pragma public;
                   add_header Cache-Control "public";
                 '';
@@ -298,6 +299,7 @@ in
                 alias = "${cfg.settings.INVENTREE_MEDIA_ROOT}/";
                 extraConfig = ''
                   auth_request /auth;
+                  add_header_inherit merge;
                   add_header Content-disposition "attachment";
                 '';
               };
