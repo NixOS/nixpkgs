@@ -79,3 +79,10 @@ nix-shell -p 'julia.withPackages ["Plots"]' --run julia
   your precompiled files if they were compiled on a different machine.
   A good option to provide wide compatibility is to set this to `"generic"`, although this may reduce performance.
   You can also set a semicolon-separated list of multiple different targets. See the Julia documentation for details.
+
+* `pythonSupport`: Whether to wrap Julia with a Nixpkgs Python interpreter (`PYTHON`, `PYTHONHOME` and `PYTHONPATH`), so that packages that bridge to Python (`PyCall`, `PythonCall`, `CondaPkg`, etc.) find it at runtime.
+
+  Setting this to `false` drops Python from the environment's runtime closure, which can save a lot of space (especially on Darwin) when none of your packages need Python.
+  Packages that call into Python will fail at runtime if you disable it.
+
+  Default: `true`
