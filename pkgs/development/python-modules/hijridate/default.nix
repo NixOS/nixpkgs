@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "hijridate";
-  version = "2.6.0";
+  version = "2.7.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "dralshehri";
     repo = "hijridate";
     tag = "v${version}";
-    hash = "sha256-xnFF81l1ZqtH91NzYvjzXpXpN/zeHdARJYx6L5VNBSo=";
+    hash = "sha256-EFNpRJWp+SM2XIztqg7c5Azq40hPLP1t7UwMbwizAjU=";
   };
 
   build-system = [
