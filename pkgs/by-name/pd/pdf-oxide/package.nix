@@ -26,6 +26,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     "--package=pdf_oxide_mcp"
   ];
 
+  cargoTestFlags = finalAttrs.cargoBuildFlags;
+
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
 
