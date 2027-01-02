@@ -158,6 +158,8 @@ cargoSetupBuildJobs() {
 
 postUnpackHooks+=(cargoSetupBuildJobs)
 
+export NIX_RUSTFLAGS+=" @nixRustflags@"
+
 if [[ -z "${dontCargoUseSystemLibs-}" ]]; then
   preConfigureHooks+=(cargoUseSystemLibs)
 fi
