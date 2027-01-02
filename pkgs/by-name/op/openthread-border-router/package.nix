@@ -19,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "openthread-border-router";
-  version = "2026.11.0";
+  version = "2027.01.0";
 
   src = fetchFromGitHub {
     owner = "openthread";
     repo = "ot-br-posix";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Bjzfi2w3atDCWMJwZ71nDx2SCDrkNZsujOmtsLMjaEA=";
+    hash = "sha256-W7k5/+P8mNG1H2521AeqViDrGH0BtRSUueRN1sBqR5Y=";
     fetchSubmodules = true;
   };
 
