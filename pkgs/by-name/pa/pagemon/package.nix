@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "pagemon";
-  version = "0.02.06";
+  version = "0.02.07";
 
   src = fetchFromGitHub {
     owner = "ColinIanKing";
     repo = "pagemon";
     tag = "V${finalAttrs.version}";
-    hash = "sha256-nlgrPGctgP6F90LTkVXVZ1MVbkr8yDF/AI+yrvnU5Hs=";
+    hash = "sha256-95csVAIPrSOxLHa1kNh6sUB5XoqALwOn5mELSHAms9w=";
   };
 
   buildInputs = [ ncurses ];
