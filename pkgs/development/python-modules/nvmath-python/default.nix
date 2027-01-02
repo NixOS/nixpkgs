@@ -8,7 +8,6 @@
   cudaPackages,
   cython,
   setuptools,
-  tomli,
 
   # dependencies
   cuda-bindings,
@@ -21,14 +20,14 @@
 
 buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs: {
   pname = "nvmath-python";
-  version = "1.0.0";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "nvmath-python";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-RpgEX6IFBw35TED3mb8ibLc0o15ciMNwX+LuIrlClqg=";
+    hash = "sha256-hCbOJNAabQJoaqKryvqjXLFLUgAT2We3fdZ5dC4mYak=";
   };
 
   postPatch = ''
@@ -43,7 +42,6 @@ buildPythonPackage.override { stdenv = cudaPackages.backendStdenv; } (finalAttrs
   build-system = [
     cython
     setuptools
-    tomli
   ];
 
   dependencies = [
