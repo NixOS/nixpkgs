@@ -18,12 +18,12 @@
 
 callPackage ../nginx/generic.nix args rec {
   pname = "openresty";
-  version = "1.31.9.1";
+  version = "1.31.11.1";
   nginxVersion = lib.concatStringsSep "." (lib.init (lib.splitString "." version));
 
   src = fetchurl {
     url = "https://openresty.org/download/openresty-${version}.tar.gz";
-    hash = "sha256-cdSZNb3Bhtr8H0sKi6RNuhv0q8jKUtRiHyA57I/cyV8=";
+    hash = "sha256-NAnV3/XO1V9euM8UtfcUeVgjoCmTId22FhcUxRfQiVI=";
   };
 
   # generic.nix applies fixPatch on top of every patch defined there.
