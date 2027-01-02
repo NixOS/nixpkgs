@@ -25,14 +25,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "perplexityai";
-  version = "0.51.1";
+  version = "0.52.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "perplexityai";
     repo = "perplexity-py";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-YXHgBrE0q3korYTq/VSc/j0SFAHsXA3PgxCmEj9RBQo=";
+    hash = "sha256-8vDToeCjVOubREdmK5BuSH4OPEkcCdevA5SAzk3T0gw=";
   };
 
   # The license classifier conflicts with the SPDX license expression

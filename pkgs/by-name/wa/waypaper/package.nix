@@ -10,15 +10,22 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "waypaper";
-  version = "2.8";
+  version = "2.9";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "anufrievroman";
     repo = "waypaper";
-    rev = "17f60be4c6abc5ab9c5d4837d930015661ccdd3d";
-    hash = "sha256-HkWsffcK/FjXeyzp948xhvMbrdrBcGwkuTI9O16OWbo=";
+    tag = finalAttrs.version;
+    hash = "sha256-WrtbA1V+JBimr+VR0rOf/FFT6tzUXCvV8Ut8O1M2ElQ=";
   };
+
+  postPatch = ''
+    substituteInPlace waypaper/app.py waypaper/__main__.py \
+      --replace-fail 'sys.executable, "-m", "waypaper.waypaperd"' "\"$out/bin/waypaperd\""
+    substituteInPlace waypaper/waypaperd.py \
+      --replace-fail 'sys.executable, "-m", "waypaper"' "\"$out/bin/waypaper\""
+  '';
 
   nativeBuildInputs = [
     gobject-introspection
@@ -64,6 +71,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
     maintainers = with lib.maintainers; [
       prince213
       totalchaos
+      AshamedConsequence
     ];
     platforms = lib.platforms.linux;
   };
