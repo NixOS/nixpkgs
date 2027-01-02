@@ -48,7 +48,7 @@ let
     else
       let
         pieces = strings.splitString ":" addr;
-        piecesNoEmpty = lists.remove "" pieces;
+        piecesNoEmpty = builtins.filter (x: x != "") pieces;
         piecesNoEmptyLen = length piecesNoEmpty;
         zeros = genList (_: "0") (ipv6Pieces - piecesNoEmptyLen);
         hasPrefix = strings.hasPrefix "::" addr;
