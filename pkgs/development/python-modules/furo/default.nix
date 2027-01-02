@@ -75,6 +75,9 @@ let
       cp -rv scripts styles $out/
       popd
     '';
+
+    strictDeps = true;
+    __structuredAttrs = true;
   };
 
   web = if useWebNative then web-native else web-bin;
