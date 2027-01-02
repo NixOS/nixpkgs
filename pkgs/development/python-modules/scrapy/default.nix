@@ -1,13 +1,18 @@
 {
   lib,
   stdenv,
+  aiodns,
+  aioftp,
+  aiohttp,
   botocore,
+  brotli,
   buildPythonPackage,
   cryptography,
   cssselect,
   defusedxml,
   fetchFromGitHub,
-  glibcLocales,
+  formerly,
+  frostwork,
   hatchling,
   httpx,
   installShellFiles,
@@ -18,11 +23,13 @@
   packaging,
   parsel,
   pexpect,
+  platformdirs,
   protego,
   pydispatcher,
   pyftpdlib,
   pyopenssl,
   pytest-asyncio,
+  pytest-rerunfailures,
   pytest-twisted,
   pytest-xdist,
   pytestCheckHook,
@@ -41,14 +48,14 @@
 
 buildPythonPackage rec {
   pname = "scrapy";
-  version = "2.17.0";
+  version = "2.20.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "scrapy";
     repo = "scrapy";
     tag = version;
-    hash = "sha256-4FAZJZc8qsMn93XPNYnnbqecA29DWwh5VNNlCsnib7A=";
+    hash = "sha256-gN1EDNELo0SBpySR/ODqUaR2NNA241+YwCIFfGUqucU=";
   };
 
   pythonRelaxDeps = [
@@ -65,14 +72,21 @@ buildPythonPackage rec {
   ];
 
   dependencies = [
+    aiodns
+    aioftp
+    aiohttp
+    brotli
     cryptography
     cssselect
     defusedxml
+    formerly
+    frostwork
     itemadapter
     itemloaders
     lxml
     packaging
     parsel
+    platformdirs
     protego
     pydispatcher
     pyopenssl
@@ -86,11 +100,11 @@ buildPythonPackage rec {
 
   nativeCheckInputs = [
     botocore
-    glibcLocales
     httpx
     jmespath
     pexpect
     pytest-asyncio
+    pytest-rerunfailures
     pytest-twisted
     pytest-xdist
     pyftpdlib
@@ -172,8 +186,9 @@ buildPythonPackage rec {
   postInstall = ''
     installManPage extras/scrapy.1
     installShellCompletion --cmd scrapy \
-      --zsh extras/scrapy_zsh_completion \
-      --bash extras/scrapy_bash_completion
+      --zsh <("$out/bin/scrapy" complete zsh) \
+      --fish <("$out/bin/scrapy" complete fish) \
+      --bash <("$out/bin/scrapy" complete bash)
   '';
 
   pythonImportsCheck = [ "scrapy" ];

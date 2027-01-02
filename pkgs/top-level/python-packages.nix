@@ -6670,6 +6670,8 @@ self: super: with self; {
 
   formencode = callPackage ../development/python-modules/formencode { };
 
+  formerly = callPackage ../development/python-modules/formerly { };
+
   formulae = callPackage ../development/python-modules/formulae { };
 
   formulaic = callPackage ../development/python-modules/formulaic { };
@@ -6743,6 +6745,8 @@ self: super: with self; {
   fronius-modbus = callPackage ../development/python-modules/fronius-modbus { };
 
   fronius-solarapi = callPackage ../development/python-modules/fronius-solarapi { };
+
+  frostwork = callPackage ../development/python-modules/frostwork { };
 
   frozendict = callPackage ../development/python-modules/frozendict { };
 
