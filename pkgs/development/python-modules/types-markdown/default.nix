@@ -7,13 +7,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "types-markdown";
-  version = "3.11.4.20261217";
+  version = "3.11.5.20261229";
   pyproject = true;
 
   src = fetchPypi {
     pname = "types_markdown";
     inherit (finalAttrs) version;
-    hash = "sha256-lJwN0zk/ZFMUp1ryq30Glha3fYun2yVA8GYYXwKSDAY=";
+    hash = "sha256-WuCi9QdDUhgBHP9h1soYFF7NY1vuiJDu9sLB7VLb38k=";
   };
 
   build-system = [ setuptools ];
