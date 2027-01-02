@@ -4909,12 +4909,8 @@ with pkgs;
   # bsd-like license
   db = db5;
   db4 = db48;
-  db48 = callPackage ../development/libraries/db/db-4.8.nix { };
   db5 = db53;
-  db53 = callPackage ../development/libraries/db/db-5.3.nix { };
   db6 = db60;
-  db60 = callPackage ../development/libraries/db/db-6.0.nix { };
-  db62 = callPackage ../development/libraries/db/db-6.2.nix { };
 
   # Multi-arch "drivers" which we want to build for i686.
   driversi686Linux = recurseIntoAttrs {
