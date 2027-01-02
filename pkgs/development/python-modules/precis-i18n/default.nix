@@ -7,14 +7,14 @@
 
 buildPythonPackage rec {
   pname = "precis-i18n";
-  version = "1.1.2";
+  version = "1.1.3";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "byllyfish";
     repo = "precis_i18n";
     tag = "v${version}";
-    hash = "sha256-ZMj9KqiPVrpmq4/FweLMDxWQVQEtykimNhMTS9Mh5QY=";
+    hash = "sha256-kuziwlQ9pUSh7pPTR1z48FBUXHfc4e0QajXGHliAR6U=";
   };
 
   build-system = [ setuptools ];
