@@ -127,9 +127,26 @@ let
       zlib
     ];
 
-    cmakeFlags = old.cmakeFlags ++ [
-      "-DOTIO_FIND_MINIZIP_NG=1"
-    ];
+    cmakeFlags =
+      old.cmakeFlags
+      ++ [
+        "-DOTIO_FIND_MINIZIP_NG=1"
+      ]
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+        # OTIO builds for both arm64 and x86_64 by default, but its dependencies
+        # only provide the host architecture, so linking the other one fails.
+        (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
+        (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" stdenv.hostPlatform.darwinMinVersion)
+      ];
+
+    ${if stdenv.hostPlatform.isDarwin then "postPatch" else null} = (old.postPatch or "") + ''
+      # @loader_path makes Blender look for OTIO libraries next to its executable.
+      # Use the absolute store paths provided by the CMake setup hook instead.
+      for subdir in opentime opentimelineio; do
+        substituteInPlace "src/$subdir/CMakeLists.txt" \
+          --replace-fail 'INSTALL_NAME_DIR "@loader_path"' ""
+      done
+    '';
   });
 in
 
