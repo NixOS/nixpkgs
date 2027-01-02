@@ -10,13 +10,13 @@ let
     { modRoot, vendorHash }:
     buildGoModule rec {
       pname = "bird-lg-${modRoot}";
-      version = "1.4.8";
+      version = "1.5.0";
 
       src = fetchFromGitHub {
         owner = "xddxdd";
         repo = "bird-lg-go";
         rev = "v${version}";
-        hash = "sha256-6nQmle8s5lG67DwnWri1cDZM99vKWHSMgBtOqC0b45U=";
+        hash = "sha256-wQiPdS1yPLfulyRIYS9mgOvnmwKSUc1tRjR40iXuxpk=";
       };
 
       doDist = false;
