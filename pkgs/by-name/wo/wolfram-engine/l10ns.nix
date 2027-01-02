@@ -11,6 +11,13 @@ let
       # N.B. Versions in this list should be ordered from newest to oldest.
       [
         {
+          version = "15.0.0";
+          lang = "en";
+          language = "English";
+          sha256 = "5352d1e544db742a9ae493770e5b87e08abb605f8a7d96d9c77e585551c032ee";
+          installer = "WolframEngine_15_LIN.sh";
+        }
+        {
           version = "14.1.0";
           lang = "en";
           language = "English";
