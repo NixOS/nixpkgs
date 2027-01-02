@@ -14,21 +14,20 @@
   pytest-asyncio,
   python-dotenv,
   websockets,
-  httpx,
-  sniffio,
+  punkreq,
   nix-update-script,
 }:
 
 buildPythonPackage rec {
   pname = "granian";
-  version = "2.8.8";
+  version = "3.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "emmett-framework";
     repo = "granian";
     tag = "v${version}";
-    hash = "sha256-dIm8b5LMIb5H2mTzSV/xa497R78GaHrLn9NhgBLwAps=";
+    hash = "sha256-6DtudLB2Dldqnx6MB+4JVAOi5hvJrjVqwsXUhV0qdcQ=";
   };
 
   # Granian forces a custom allocator for all the things it runs,
@@ -42,7 +41,7 @@ buildPythonPackage rec {
   cargoDeps = rustPlatform.fetchCargoVendor {
     pname = "granian";
     inherit version src;
-    hash = "sha256-Ykymd9cGOZ5P/5exdIiOehXLP3jB/BEFu21uZ17sqAA=";
+    hash = "sha256-75wbsxw3W6OBAUaIrEv6MzrohTxsSZWo2gTqFw+dBZk=";
   };
 
   nativeBuildInputs = with rustPlatform; [
@@ -60,6 +59,8 @@ buildPythonPackage rec {
     reload = [ watchfiles ];
     # rloop = [ rloop ]; # not packaged
     uvloop = [ uvloop ];
+    # winloop = [ winloop ]; # not packaged
+    # zuvloop = [ zuvloop ]; # not packaged
   };
 
   nativeCheckInputs = [
@@ -67,8 +68,7 @@ buildPythonPackage rec {
     pytestCheckHook
     pytest-asyncio
     websockets
-    httpx
-    sniffio
+    punkreq
   ];
 
   preCheck = ''
@@ -127,7 +127,13 @@ buildPythonPackage rec {
     };
   };
 
-  pythonImportsCheck = [ "granian" ];
+  pythonImportsCheck = [
+    "granian"
+    "granian.asgi"
+    "granian.http"
+    "granian.rsgi"
+    "granian.wsgi"
+  ];
 
   passthru.updateScript = nix-update-script { };
 

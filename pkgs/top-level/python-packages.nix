@@ -8087,6 +8087,8 @@ self: super: with self; {
 
   httptools = callPackage ../development/python-modules/httptools { };
 
+  httpunk = callPackage ../development/python-modules/httpunk { };
+
   httpx = callPackage ../development/python-modules/httpx { };
 
   httpx-aiohttp = callPackage ../development/python-modules/httpx-aiohttp { };
@@ -14735,6 +14737,8 @@ self: super: with self; {
   pulumi-random = callPackage pkgs.pulumiPackages.pulumi-random.sdks.python.override { };
 
   pulumiverse-talos = callPackage pkgs.pulumiPackages.pulumiverse-talos.sdks.python.override { };
+
+  punkreq = callPackage ../development/python-modules/punkreq { };
 
   puppetparser = callPackage ../development/python-modules/puppetparser { };
 
