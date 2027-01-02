@@ -84,6 +84,7 @@ The following are all valid examples:
 - Multiple licenses covering the same part of a package, where users can select which to use: `with lib.licenses; OR [ mit asl20 ]`.
 - Multiple licenses covering a package, where users are bound by the obligations of all: `with lib.licenses; AND [ bsd3 cc0 ]`.
   - This applies when the package directly incorporates code under another license.
+  - This applies when the package has multiple output components under different licenses, such as a separate library and CLI tool.
 
 These compound licenses may also be combined within each other: `with lib.licenses; AND [ (OR [ mit asl20 ]) gpl3Plus ]`.
 See [Multiple Licenses](#sec-meta-license-multiple) for the full set of license operators.
