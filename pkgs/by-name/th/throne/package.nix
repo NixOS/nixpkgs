@@ -19,13 +19,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "throne";
-  version = "1.4.7";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "throneproj";
     repo = "Throne";
     tag = finalAttrs.version;
-    hash = "sha256-1a/CtwUQacpw2hBVDUfOjriyBY5pucBjHog6QlGGeJQ=";
+    hash = "sha256-OOejAbQC/1FjXvEQAj/vrxl8K8zj8KeMJ7P2jNUz790=";
   };
 
   # This is updated to the latest revision every time the update script is run
@@ -33,8 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
     name = "throne-${finalAttrs.version}-srslist";
     owner = "throneproj";
     repo = "routeprofiles";
-    rev = "e741f5b3de438793ce379ab813c7a211f84fb34b";
-    hash = "sha256-CEdEWXmw92A9c2yln0wcAPE8ggCiZFHlDIXJBYSM9Mg=";
+    rev = "4e27a6f09de375fd8fdec59889265a9c79c310f8";
+    hash = "sha256-rjVZwTsWVntIuaiUZofN0VFn1sLVPnIqNjTVELeRLGQ=";
   };
 
   # NKR_ELEVATION_HINT contains spaces
@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
     # the main package has no tests, checkPhase would only rebuild all deps without -trimpath
     doCheck = false;
 
-    vendorHash = "sha256-RJ1rw9uXifLjDDnmenEtuSUluPr6ywOWQBXHG/BU43s=";
+    vendorHash = "sha256-cdV6QgncalBxWQxRry3FJ1/0x1eznM1HHJSr56Qpfdo=";
 
     nativeBuildInputs = [
       protobuf
@@ -138,12 +138,12 @@ stdenv.mkDerivation (finalAttrs: {
       fi
     '';
 
-    # ldflags and tags are taken from script/build_go.sh
+    # ldflags and tags are taken from script/go_core.sh and script/build_go.sh
     ldflags = [
       "-w"
       "-s"
       "-X"
-      "internal/godebug.defaultGODEBUG=multipathtcp=0"
+      "runtime.godebugDefault=multipathtcp=0,tlsdemote256ecc=0,x509sslcertoverrideplatform=0"
       "-checklinkname=0"
     ];
 
@@ -156,6 +156,9 @@ stdenv.mkDerivation (finalAttrs: {
       "with_tailscale"
       "with_openvpn"
       "with_openconnect"
+      "with_ikev2"
+      "with_sstp"
+      "with_netbird"
       "badlinkname"
       "tfogo_checklinkname0"
       "with_naive_outbound"
