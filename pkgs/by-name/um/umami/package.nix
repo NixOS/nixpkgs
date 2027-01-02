@@ -2,7 +2,6 @@
   lib,
   stdenvNoCC,
   fetchFromGitHub,
-  fetchpatch2,
   fetchurl,
   inter,
   makeWrapper,
@@ -89,7 +88,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "umami";
-  version = "3.5.1";
+  version = "3.6.0";
 
   nativeBuildInputs = [
     makeWrapper
@@ -103,7 +102,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     owner = "umami-software";
     repo = "umami";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ww9tlNgIc0GbKJk4NpEEFtc+30S31Bn71bJTuCLn4WA=";
+    hash = "sha256-DNuTWd2UFRybd6X3Yl/EVBiGeTATnCkg9kh0KTMecxU=";
   };
 
   postPatch = ''
@@ -118,10 +117,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     # Biome executable needs to be patched to run, but we don't need to format code anyway, so just skip it.
     # Also, increase test timeout as some tests may take longer on resource-constrained machines.
     substituteInPlace ./package.json \
-      --replace-fail ' && biome format --write src/tracker/index.d.ts src/tracker/errors.d.ts src/tracker/error-utils.d.ts"' '"' \
+      --replace-fail ' && biome check --write src/tracker/index.d.ts src/tracker/errors.d.ts src/tracker/error-utils.d.ts"' '"' \
       --replace-fail '"vitest run"' '"vitest run --test-timeout=10000"'
     substituteInPlace ./scripts/generate-api-client.ts \
       --replace-fail 'await format(written);' ""
+
+    # https://github.com/umami-software/umami/issues/5069
+    substituteInPlace ./package.json \
+      --replace-fail '"version": "3.5.1"' '"version": "3.6.0"'
+    substituteInPlace ./packages/api-client/src/generated/operations.ts \
+      --replace-fail "export const API_VERSION = '3.5.1';" "export const API_VERSION = '3.6.0';"
   '';
 
   pnpmDeps = fetchPnpmDeps {
@@ -132,7 +137,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-CwptjG5RCrqhy1dk2GUHKhBQAHW36hh93QA8ltvj2BI=";
+    hash = "sha256-67CAryQyZkGTXjfi1PvzTLdOiUoEPUBCeDwMwqisMGk=";
   };
 
   env.NODE_ENV = "production";
