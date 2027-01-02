@@ -8,6 +8,7 @@
   ninja,
   pkg-config,
   perl,
+  python3,
   bash,
   xdg-utils,
   zip,
@@ -202,6 +203,8 @@ stdenv.mkDerivation (finalAttrs: {
     pkg-config
     perl
     makeWrapper
+    # used to build AppStream info
+    (python3.pythonOnBuildForHost.withPackages (ps: [ ps.markdown ]))
   ];
 
   checkPluginsValid =
