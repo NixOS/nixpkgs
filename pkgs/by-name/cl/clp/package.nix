@@ -9,13 +9,13 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  version = "1.17.11";
+  version = "1.17.12";
   pname = "clp";
   src = fetchFromGitHub {
     owner = "coin-or";
     repo = "Clp";
     rev = "releases/${finalAttrs.version}";
-    hash = "sha256-Gt42F6xc1XgcB6VvtaSAam8/QLJjPRHNKkx3sBFwcFg=";
+    hash = "sha256-81klcMCTM4CV4ck1jAsBW/n7Z7CPhcr/Ge8jAwjKPSM=";
   };
 
   nativeBuildInputs = [ pkg-config ];
