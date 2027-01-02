@@ -10,14 +10,14 @@
 
 buildPythonPackage rec {
   pname = "django-js-asset";
-  version = "4.2";
+  version = "6.0a2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "feincms";
     repo = "django-js-asset";
     tag = version;
-    hash = "sha256-DGaVoscW76sLqP7E1goKgzphIk1tyqeW3B5ZCoCyGtM=";
+    hash = "sha256-qaE+ijL053AOS84YFWhohoIEa2muMdWPoNhBHEiUIZ8=";
   };
 
   build-system = [ hatchling ];
