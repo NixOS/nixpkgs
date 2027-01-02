@@ -54,6 +54,9 @@ buildPythonPackage rec {
     pygments
   ];
 
+  # html5lib is marked insecure
+  doCheck = false;
+
   checkPhase = ''
     runHook preCheck
     python -m django test tests
