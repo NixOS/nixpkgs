@@ -119,10 +119,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   cmakeFlags = [
     (lib.cmakeFeature "AU4_BUILD_MODE" "release")
+    # Do not generate or send an analytics UUID.
+    (lib.cmakeBool "AU_BUILD_USAGEINFO_MODULE" false)
     (lib.cmakeFeature "EXTDEPS_OVERRIDE_ALL" "SYSTEM")
     (lib.cmakeBool "MUSE_COMPILE_USE_CCACHE" false)
     (lib.cmakeBool "MUSE_ENABLE_UNIT_TESTS" finalAttrs.finalPackage.doCheck)
     (lib.cmakeBool "MUSE_MODULE_DIAGNOSTICS_CRASHPAD_CLIENT" false)
+    # Updates are handled by Nix, not the in-app updater.
+    (lib.cmakeBool "MUSE_MODULE_UPDATE" false)
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
