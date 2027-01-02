@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   autoreconfHook,
+  bashNonInteractive,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -17,7 +18,11 @@ stdenv.mkDerivation (finalAttrs: {
   };
 
   configureFlags = [ "--libdir=$(out)/lib" ];
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [ autoreconfHook ];
+  # Shebang of tnat64
+  buildInputs = [ bashNonInteractive ];
 
   meta = {
     description = "IPv4 to IPv6 interceptor";
