@@ -6,6 +6,7 @@
   scdoc,
   installShellFiles,
   nix-update-script,
+  nixosTests,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -38,7 +39,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     installManPage man/*
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    tests = { inherit (nixosTests) greetd-no-shadow greetd-tuigreet; };
+    updateScript = nix-update-script { };
+  };
 
   meta = {
     description = "Minimal and flexible login manager daemon";

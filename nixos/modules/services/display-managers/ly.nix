@@ -60,6 +60,10 @@ let
 
   cfgFile = iniFmt.generate "config.ini" { globalSection = finalConfig; };
 
+  setShowStatus =
+    mode:
+    ''-${config.systemd.package}/bin/busctl call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager SetShowStatus s "${mode}"'';
+
 in
 {
   options = {
@@ -226,11 +230,22 @@ in
         ];
 
         serviceConfig = {
+          # Graphical sessions can crash if they start before the GPU driver has
+          # replaced simpledrm. With automatic login, this delay makes that less
+          # likely.
           Type = "idle";
           StandardInput = "tty";
           TTYPath = "/dev/tty${toString finalConfig.x_vt}";
           TTYReset = "yes";
           TTYVHangup = "yes";
+        }
+        // optionalAttrs (!finalConfig ? auto_login_user) {
+          # Hide systemd's status messages while ly runs. `Type=idle` would also
+          # keep them off the screen, but it delays the start by up to 5 seconds.
+          Type = "simple";
+          ExecStartPre = [ (setShowStatus "no") ];
+          # Restores the configured mode
+          ExecStopPost = [ (setShowStatus "") ];
         };
       };
     };

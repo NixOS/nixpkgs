@@ -19,6 +19,10 @@ let
         "args"
       ]
     ) rules;
+
+  setShowStatus =
+    mode:
+    ''-${config.systemd.package}/bin/busctl call org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager SetShowStatus s "${mode}"'';
 in
 {
   imports = [
@@ -145,7 +149,13 @@ in
         ];
       };
       serviceConfig = {
-        Type = "idle";
+        # Hide systemd's status messages while lemurs runs. `Type=idle` would also
+        # keep them off the screen, but it delays the start by up to 5 seconds.
+        Type = "simple";
+        ExecStartPre = [ (setShowStatus "no") ];
+        # Restores the configured mode
+        ExecStopPost = [ (setShowStatus "") ];
+
         # Defaults from lemurs upstream configuration
         StandardInput = "tty";
         TTYPath = "/dev/tty1";
