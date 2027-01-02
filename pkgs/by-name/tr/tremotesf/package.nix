@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "tremotesf";
-  version = "2.11.0";
+  version = "2.11.1";
 
   src = fetchFromGitHub {
     owner = "equeim";
     repo = "tremotesf2";
     tag = finalAttrs.version;
-    hash = "sha256-X/QgDG7SjIHXYXwCFJGIp/kts1UnD7G/2kW2YbTN5BQ=";
+    hash = "sha256-aa1gsRhnGyqUkuL9NVhRrxonBbP6BEwBonpOTvpkdrg=";
     # We need this for src/libtremotesf
     fetchSubmodules = true;
   };
