@@ -6300,6 +6300,11 @@
     github = "crop2000";
     githubId = 176233921;
   };
+  crosslyethan = {
+    github = "crosslyethan";
+    githubId = 374034277;
+    name = "Crossly";
+  };
   crschnick = {
     email = "crschnick@xpipe.io";
     name = "Christopher Schnick";
