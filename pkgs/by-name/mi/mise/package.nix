@@ -27,16 +27,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mise";
-  version = "2026.12.14";
+  version = "2027.1.1";
 
   src = fetchFromGitHub {
     owner = "jdx";
     repo = "mise";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-zBmhRDnpW9X7lkArPlDBb3zQTD6j+UNNiajjQoatVpU=";
+    hash = "sha256-75xkzS2k98tyicmEAb7FNFpVrRZP06kZHKJRg+Tio4A=";
   };
 
-  cargoHash = "sha256-cDW2pkkfT/jGCIxgpEv+yxN3Jw5uNi+rZuAkxKRW1Ts=";
+  cargoHash = "sha256-GBelmeQ0XhTxzeuZhzukFpWi/OgwoWQkVlZvUzN+65Q=";
 
   # https://github.com/jdx/mise/issues/16409
   buildNoDefaultFeatures = stdenv.hostPlatform.isDarwin;
