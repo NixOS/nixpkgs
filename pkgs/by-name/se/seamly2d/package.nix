@@ -2,55 +2,39 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  libsForQt5,
+  qt6Packages,
   addDriverRunpath,
   poppler-utils,
-  libgbm,
   xvfb-run,
   fontconfig,
-  freetype,
-  libxrender,
-  libxi,
-  libxcb,
-  python3,
-  git,
+  xercesc,
 }:
-let
-  qtPython = python3.withPackages (pkgs: with pkgs; [ pyqt5 ]);
-in
 stdenv.mkDerivation (finalAttrs: {
   pname = "seamly2d";
-  version = "2025.8.4.217";
+  version = "2026.12.28.131";
 
   src = fetchFromGitHub {
     owner = "FashionFreedom";
     repo = "Seamly2D";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PaGYpGZJGXPXJdfkS0siXGKxhSSdGCzDxAYdGv/lPvA=";
+    hash = "sha256-cpnFzNr1idbuzEc/WqYjMqsqt5EaCE5pIgDqbDnRxAk=";
   };
 
   buildInputs = [
-    libsForQt5.qtmultimedia
-    git
-    qtPython
-    libsForQt5.qtbase
+    qt6Packages.qtmultimedia
+    qt6Packages.qtbase
     poppler-utils
-    libsForQt5.qtxmlpatterns
-    libsForQt5.qtsvg
-    libgbm
-    freetype
-    libxi
-    libxrender
-    libxcb
+    qt6Packages.qtsvg
+    xercesc
   ];
 
   nativeBuildInputs = [
     addDriverRunpath
     xvfb-run
     fontconfig
-    libsForQt5.wrapQtAppsHook
-    libsForQt5.qmake
-    libsForQt5.qttools
+    qt6Packages.wrapQtAppsHook
+    qt6Packages.qmake
+    qt6Packages.qttools
   ];
 
   postPatch = ''
@@ -67,6 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     "-r"
     "CONFIG+=noDebugSymbols"
     "CONFIG+=no_ccache"
+    "QT_TOOL.lrelease.binary=${lib.getExe' qt6Packages.qttools "lrelease"}"
   ];
 
   installFlags = [ "INSTALL_ROOT=$(out)" ];
