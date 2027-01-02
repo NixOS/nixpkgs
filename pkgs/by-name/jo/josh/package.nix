@@ -39,6 +39,8 @@ rustPlatform.buildRustPackage {
     aws-lc
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   nativeCheckInputs = [
     cacert
     git
