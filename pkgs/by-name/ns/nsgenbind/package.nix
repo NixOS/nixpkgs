@@ -9,11 +9,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nsgenbind";
-  version = "0.9";
+  version = "0.10";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/nsgenbind-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-Iyzg9my8LD7tYoiuJt4sVnu/u8Adiw9vxsHBZJ1LOF0=";
+    hash = "sha256-uXQlGq+KbopGdjCErM/sCaby2nA70ylvZuMSAZND2dw=";
   };
 
   nativeBuildInputs = [
