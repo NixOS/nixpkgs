@@ -17,14 +17,14 @@
 
 buildPythonPackage rec {
   pname = "msmart-ng";
-  version = "2026.11.0";
+  version = "2026.11.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mill1000";
     repo = "midea-msmart";
     tag = version;
-    hash = "sha256-aeY+jUnFikJkDttlVUaHCaNSSD7WqQgO//42sO12OdU=";
+    hash = "sha256-uw6PZszZSm6kK5MuT/lkJmXsqOLfZVG7zUIAI9bdnok=";
   };
 
   build-system = [
