@@ -6,11 +6,11 @@
 }:
 appimageTools.wrapType2 (finalAttrs: {
   pname = "starc";
-  version = "0.8.4";
+  version = "0.8.5";
 
   src = fetchurl {
     url = "https://github.com/story-apps/starc/releases/download/v${finalAttrs.version}/starc-setup.AppImage";
-    hash = "sha256-rR9RczU+HvwD7wld19/O0KR1XaWpEyNZQBwsz42f1sk=";
+    hash = "sha256-y8SgHav3Vwzc74/9XzlZIGxIOGJM1sI7MwfHQKJWcqQ=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
