@@ -559,6 +559,10 @@ in
         kind = "removal";
         handler = "warn";
       }
+      {
+        kind = "removalTreewide";
+        handler = "warn";
+      }
       (lib.mkIf (lib.elem "maintainerless" config.showDerivationWarnings) {
         kind = "maintainerless";
         handler = "warn";

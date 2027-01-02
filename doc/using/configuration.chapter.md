@@ -214,6 +214,7 @@ Not all kinds can be manually specified in `meta.problems`, and some kinds can e
 Currently, the following problem kinds are known (with more reserved to be added in the future):
 
 - "removal": The package is planned to be removed some time in the future. Unique.
+- "removalTreewide": The package is planned to be removed some time in the future as part of a large-scale migration, and its dependents need to be migrated away or removed. Unique.
 - "deprecated": The package relies on software which has reached its end of life.
 - "maintainerless": Automatically generated for packages with `meta.maintainers == []`. Unique, not manually specifiable.
 - "broken": Automatically generated for packages with `meta.broken = true`.
