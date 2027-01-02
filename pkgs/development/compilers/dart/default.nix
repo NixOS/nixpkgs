@@ -11,7 +11,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dart";
-  version = "3.14.3";
+  version = "3.14.4";
 
   src =
     let
@@ -25,10 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
         aarch64-darwin = "macos-arm64";
       };
       hash = selectSystem {
-        x86_64-linux = "sha256-ZI696WKqszQJnctfm7vOfFjnuJo0OuiygpDJcjv6vgI=";
-        aarch64-linux = "sha256-1GF5dmj1RF0o7zHy1QCthRSY3e91oYDLPeyl56Lfbpo=";
-        riscv64-linux = "sha256-SdIdJYeQj69MD8waL3eaYlmQfA/S9GuRTZOFcDiU43Q=";
-        aarch64-darwin = "sha256-iC2yfl92qy96QN7jaIRUO9alomv4XTVTh/8lq3TueEQ=";
+        x86_64-linux = "sha256-GC9nSbHoxePde+++1THg75m2P2iAtMq6mfZxm1A9UHA=";
+        aarch64-linux = "sha256-vky3z9zWkC5HDOlkreF0GUpvW73/bqtPw/4WM0MIjkA=";
+        riscv64-linux = "sha256-NAOU3lqTraLYTwbh4tb1+etD4Po6YOKVgSS+dSgfgjE=";
+        aarch64-darwin = "sha256-j5CtpK3SD9itzMxWVbafgDRCnegk9WYQ2dwSk/8yL1E=";
       };
     in
     fetchurl {
