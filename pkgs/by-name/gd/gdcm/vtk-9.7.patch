@@ -1,0 +1,32 @@
+Drop dead UseMagnitude branch removed in VTK 9.7
+
+vtkScalarsToColors::UseMagnitude was deprecated in VTK 9.5 (always 0) and
+removed in VTK 9.7. The branch only contained assert(0).
+Same approach as MacPorts 5157eccf66f6.
+
+--- a/Utilities/VTK/vtkLookupTable16.cxx
++++ b/Utilities/VTK/vtkLookupTable16.cxx
+@@ -381,23 +381,6 @@
+                                              int inputIncrement,
+                                              int outputFormat)
+ {
+-  if (this->UseMagnitude && inputIncrement > 1)
+-    {
+-assert(0);
+-//    switch (inputDataType)
+-//      {
+-//      vtkTemplateMacro(
+-//        vtkLookupTableMapMag(this,static_cast<VTK_TT*>(input),(unsigned short*)output,
+-//                             numberOfValues,inputIncrement,outputFormat);
+-//        return
+-//        );
+-//      case VTK_BIT:
+-//        vtkErrorMacro("Cannot comput magnitude of bit array.");
+-//        break;
+-//      default:
+-//        vtkErrorMacro(<< "MapImageThroughTable: Unknown input ScalarType");
+-//      }
+-    }
+ 
+   switch (inputDataType)
+     {

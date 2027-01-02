@@ -3322,6 +3322,12 @@ let
       env = (attrs.env or { }) // {
         VTK_DIR = "${lib.getDev pkgs.vtk}";
       };
+      # configure derives the library path from VTK_DIR, but the libraries
+      # live in a separate output from the headers.
+      postInstall = (attrs.postInstall or "") + ''
+        substituteInPlace "$out/library/rvtk/vtk.conf" \
+          --replace-fail "${lib.getDev pkgs.vtk}/lib" "${lib.getLib pkgs.vtk}/lib"
+      '';
     });
 
     s2 = old.s2.overrideAttrs (attrs: {

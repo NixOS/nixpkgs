@@ -1,0 +1,450 @@
+Fix VTK applications and tests with VTK >= 9.6
+
+VTK 9.6 stopped including <iostream> and exporting an unqualified 'cout'
+from vtkIOStream.h. Include <iostream> and use std::cout, following
+Debian's fix-ftbfs-with-vtk-9.6-and-gcc-15.patch (bug 1140923), extended
+to the tests.
+
+vtkViewport::AddActor2D was removed in VTK 9.7; use AddViewProp.
+
+diff -ruN a/Utilities/VTK/Applications/gdcm2pnm.cxx b/Utilities/VTK/Applications/gdcm2pnm.cxx
+--- a/Utilities/VTK/Applications/gdcm2pnm.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Applications/gdcm2pnm.cxx	2026-12-30 10:20:10.280712454 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ #include "vtkRenderWindow.h"
+ #include "vtkRenderer.h"
+diff -ruN a/Utilities/VTK/Applications/gdcm2vtk.cxx b/Utilities/VTK/Applications/gdcm2vtk.cxx
+--- a/Utilities/VTK/Applications/gdcm2vtk.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Applications/gdcm2vtk.cxx	2026-12-30 10:20:10.308710858 +0800
+@@ -14,6 +14,7 @@
+ /*
+  * TODO: This app should be a suclass of gdcmimg application to avoid code duplication
+  */
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ #include "vtkGDCMImageWriter.h"
+ 
+diff -ruN a/Utilities/VTK/Applications/gdcmviewer.cxx b/Utilities/VTK/Applications/gdcmviewer.cxx
+--- a/Utilities/VTK/Applications/gdcmviewer.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Applications/gdcmviewer.cxx	2026-12-30 10:20:10.764684867 +0800
+@@ -16,6 +16,7 @@
+  *       should I do it here, or a specified 4Dviewer application that will reexecute the reader (TIME*
+  *       stuff in vtk)
+  */
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ 
+ #include "vtkVersion.h"
+@@ -275,7 +276,7 @@
+       vtkBalloonWidget *balloonWidget = reinterpret_cast<vtkBalloonWidget*>(caller);
+       if ( balloonWidget->GetCurrentProp() != NULL )
+         {
+-        cout << "Prop selected\n";
++        std::cout << "Prop selected\n";
+         }
+     }
+ };
+@@ -343,10 +344,10 @@
+     return;
+     }
+ 
+-  //reader->Print( cout );
++  //reader->Print( std::cout );
+   if( verbose )
+-    reader->GetOutput()->Print( cout );
+-  //reader->GetOutput(1)->Print( cout );
++    reader->GetOutput()->Print( std::cout );
++  //reader->GetOutput(1)->Print( std::cout );
+   vtkFloatingPointType range[2];
+   reader->GetOutput()->GetScalarRange(range);
+ #if (VTK_MAJOR_VERSION >= 5) || ( VTK_MAJOR_VERSION == 4 && VTK_MINOR_VERSION > 5 )
+@@ -598,7 +599,7 @@
+ 
+     vtkActor2D * rectActor = vtkActor2D::New();
+     rectActor->SetMapper( rectMapper );
+-    viewer->GetRenderer()->AddActor2D( rectActor );
++    viewer->GetRenderer()->AddViewProp( rectActor );
+     rectActor->Delete();
+     rectMapper->Delete();
+     }
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageActor.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageActor.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageActor.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageActor.cxx	2026-12-30 10:20:10.356708122 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ 
+ #include "vtkPNGWriter.h"
+@@ -32,7 +33,7 @@
+   reader->SetFileName( filename );
+   reader->Update();
+ 
+-  //reader->GetOutput()->Print( cout );
++  //reader->GetOutput()->Print( std::cout );
+ 
+   vtkImageActor *ia = vtkImageActor::New();
+   ia->SetInput( reader->GetOutput() );
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader.cxx	2026-12-30 10:20:10.376706982 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ #include "vtkMedicalImageProperties.h"
+ 
+@@ -57,8 +58,8 @@
+ 
+   if( verbose )
+     {
+-    reader->GetOutput()->Print( cout );
+-    reader->GetMedicalImageProperties()->Print( cout );
++    reader->GetOutput()->Print( std::cout );
++    reader->GetMedicalImageProperties()->Print( std::cout );
+     }
+ 
+   if( verbose && false )
+@@ -83,7 +84,7 @@
+     writer->SetFileName( pngfile.c_str() );
+     //writer->Write();
+     writer->Delete();
+-    cout << "Wrote PNG output into:" << pngfile << std::endl;
++    std::cout << "Wrote PNG output into:" << pngfile << std::endl;
+     }
+ 
+   reader->Delete();
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader1.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader1.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader1.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader1.cxx	2026-12-30 10:20:10.404705386 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ #include "vtkGDCMImageWriter.h"
+ #include "vtkStringArray.h"
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_1.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_1.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_1.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_1.cxx	2026-12-30 10:20:10.428704018 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader2.h"
+ #include "vtkMedicalImageProperties.h"
+ 
+@@ -56,8 +57,8 @@
+ 
+   if( verbose )
+     {
+-    reader->GetOutput()->Print( cout );
+-    reader->GetMedicalImageProperties()->Print( cout );
++    reader->GetOutput()->Print( std::cout );
++    reader->GetMedicalImageProperties()->Print( std::cout );
+     }
+ 
+   if( verbose && false )
+@@ -78,7 +79,7 @@
+     writer->SetFileName( pngfile.c_str() );
+     //writer->Write();
+     writer->Delete();
+-    cout << "Wrote PNG output into:" << pngfile << std::endl;
++    std::cout << "Wrote PNG output into:" << pngfile << std::endl;
+     }
+ 
+   reader->Delete();
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_2.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_2.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_2.cxx	2026-12-30 10:20:10.452702650 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader2.h"
+ #include "vtkMedicalImageProperties.h"
+ 
+@@ -75,8 +76,8 @@
+ 
+   if( verbose )
+     {
+-    reader->GetOutput()->Print( cout );
+-    reader->GetMedicalImageProperties()->Print( cout );
++    reader->GetOutput()->Print( std::cout );
++    reader->GetMedicalImageProperties()->Print( std::cout );
+     }
+ 
+   if( 0 )
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_3.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_3.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_3.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader2_3.cxx	2026-12-30 10:20:10.480701054 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader2.h"
+ #include "vtkGDCMImageWriter.h"
+ #include "vtkStringArray.h"
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader3.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader3.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader3.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader3.cxx	2026-12-30 10:20:10.496700142 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ #include "vtkImageData.h"
+ #include "vtkStringArray.h"
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader4.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader4.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader4.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReader4.cxx	2026-12-30 10:20:10.520698774 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ #include "vtkGDCMImageWriter.h"
+ #include "vtkMedicalImageProperties.h"
+@@ -99,8 +100,8 @@
+ 
+   if( verbose )
+     {
+-    reader->GetOutput()->Print( cout );
+-    reader->GetMedicalImageProperties()->Print( cout );
++    reader->GetOutput()->Print( std::cout );
++    reader->GetMedicalImageProperties()->Print( std::cout );
+     }
+ 
+   // Create directory first:
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReaderIsLossy.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReaderIsLossy.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReaderIsLossy.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageReaderIsLossy.cxx	2026-12-30 10:20:10.552696951 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ 
+ #include "vtkImageData.h"
+@@ -39,8 +40,8 @@
+     reader->Update();
+     if( verbose )
+       {
+-      reader->GetOutput()->Print( cout );
+-      reader->GetMedicalImageProperties()->Print( cout );
++      reader->GetOutput()->Print( std::cout );
++      reader->GetMedicalImageProperties()->Print( std::cout );
+       }
+     int reflossy = gdcm::Testing::GetLossyFlagFromFile( filename );
+     if( reader->GetLossyFlag() != reflossy )
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageViewer.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageViewer.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageViewer.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageViewer.cxx	2026-12-30 10:20:10.576695582 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ 
+ #include "vtkPNGWriter.h"
+@@ -33,7 +34,7 @@
+   reader->SetFileName( filename );
+   reader->Update();
+ 
+-  reader->GetOutput()->Print( cout );
++  reader->GetOutput()->Print( std::cout );
+ 
+ 
+   vtkImageColorViewer *viewer = vtkImageColorViewer::New();
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter1.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter1.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter1.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter1.cxx	2026-12-30 10:20:10.604693987 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ #include "vtkGDCMImageWriter.h"
+ 
+@@ -43,8 +44,8 @@
+     reader->Update();
+     if( verbose )
+       {
+-      reader->GetOutput()->Print( cout );
+-      reader->GetMedicalImageProperties()->Print( cout );
++      reader->GetOutput()->Print( std::cout );
++      reader->GetMedicalImageProperties()->Print( std::cout );
+       }
+ 
+     // Create directory first:
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMImageWriter2.cxx	2026-12-30 10:20:10.612693531 +0800
+@@ -47,8 +47,8 @@
+     reader->Update();
+     if( verbose )
+       {
+-      reader->GetOutput()->Print( cout );
+-      reader->GetMedicalImageProperties()->Print( cout );
++      reader->GetOutput()->Print( std::cout );
++      reader->GetMedicalImageProperties()->Print( std::cout );
+       }
+ 
+     // Create directory first:
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMMetaImageWriter.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMMetaImageWriter.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMMetaImageWriter.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMMetaImageWriter.cxx	2026-12-30 10:20:10.644691707 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ #include "vtkGDCMTesting.h"
+ #include "vtkMedicalImageProperties.h"
+@@ -71,8 +72,8 @@
+ 
+   if( verbose )
+     {
+-    reader->GetOutput()->Print( cout );
+-    reader->GetMedicalImageProperties()->Print( cout );
++    reader->GetOutput()->Print( std::cout );
++    reader->GetMedicalImageProperties()->Print( std::cout );
+     }
+ 
+ //  if( verbose )
+@@ -97,7 +98,7 @@
+     writer->Write();
+     writer->Delete();
+     if( verbose )
+-      cout << "Wrote MHD output into: " << mhdfile << std::endl;
++      std::cout << "Wrote MHD output into: " << mhdfile << std::endl;
+     char digestmhd[33] = {};
+     char digestraw[33] = {};
+     bool bmhd = gdcm::Testing::ComputeFileMD5( mhdfile.c_str() , digestmhd );
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMMetaImageWriter2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMMetaImageWriter2.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMMetaImageWriter2.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMMetaImageWriter2.cxx	2026-12-30 10:20:10.668690339 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader2.h"
+ #include "vtkGDCMTesting.h"
+ #include "vtkMedicalImageProperties.h"
+@@ -71,8 +72,8 @@
+ 
+   if( verbose )
+     {
+-    reader->GetOutput()->Print( cout );
+-    reader->GetMedicalImageProperties()->Print( cout );
++    reader->GetOutput()->Print( std::cout );
++    reader->GetMedicalImageProperties()->Print( std::cout );
+     }
+ 
+ //  if( verbose )
+@@ -97,7 +98,7 @@
+     writer->Write();
+     writer->Delete();
+     if( verbose )
+-      cout << "Wrote MHD output into: " << mhdfile << std::endl;
++      std::cout << "Wrote MHD output into: " << mhdfile << std::endl;
+     char digestmhd[33] = {};
+     char digestraw[33] = {};
+     bool bmhd = gdcm::Testing::ComputeFileMD5( mhdfile.c_str() , digestmhd );
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMPolyDataReader.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMPolyDataReader.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMPolyDataReader.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMPolyDataReader.cxx	2026-12-30 10:20:10.700688515 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMPolyDataReader.h"
+ #include "vtkMedicalImageProperties.h"
+ 
+@@ -45,8 +46,8 @@
+ 
+   if( verbose )
+     {
+-    reader->GetOutput()->Print( cout );
+-    reader->GetMedicalImageProperties()->Print( cout );
++    reader->GetOutput()->Print( std::cout );
++    reader->GetMedicalImageProperties()->Print( std::cout );
+     }
+ 
+   //std::cout << reader->GetNumberOfOutputPorts() << std::endl;
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader.cxx	2026-12-30 10:20:10.720687375 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMThreadedImageReader.h"
+ #include "vtkGDCMImageReader.h"
+ #include "vtkCommand.h"
+@@ -196,8 +197,8 @@
+   reader->Update();
+   obs->Delete();
+ 
+-  //reader->GetOutput()->Print( cout );
+-  //reader->GetOutput(1)->Print( cout );
++  //reader->GetOutput()->Print( std::cout );
++  //reader->GetOutput(1)->Print( std::cout );
+ 
+   if( reader->GetNumberOfOverlays() )
+     {
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkGDCMThreadedImageReader2.cxx	2026-12-30 10:20:10.740686235 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMThreadedImageReader2.h"
+ #include "vtkGDCMImageReader.h"
+ #include "vtkCommand.h"
+@@ -186,8 +187,8 @@
+   reader->Update();
+   obs->Delete();
+ 
+-  //reader->GetOutput()->Print( cout );
+-  //reader->GetOutput(1)->Print( cout );
++  //reader->GetOutput()->Print( std::cout );
++  //reader->GetOutput(1)->Print( std::cout );
+ 
+   if( reader->GetNumberOfOverlays() )
+     {
+diff -ruN a/Utilities/VTK/Testing/Cxx/TestvtkImageChangeInformation.cxx b/Utilities/VTK/Testing/Cxx/TestvtkImageChangeInformation.cxx
+--- a/Utilities/VTK/Testing/Cxx/TestvtkImageChangeInformation.cxx	2026-12-30 10:20:10.252714050 +0800
++++ b/Utilities/VTK/Testing/Cxx/TestvtkImageChangeInformation.cxx	2026-12-30 10:20:10.764684867 +0800
+@@ -11,6 +11,7 @@
+      PURPOSE.  See the above copyright notice for more information.
+ 
+ =========================================================================*/
++#include <iostream>
+ #include "vtkGDCMImageReader.h"
+ 
+ #include "vtkDirectory.h"

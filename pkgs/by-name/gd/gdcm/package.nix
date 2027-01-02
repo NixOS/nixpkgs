@@ -30,8 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-cRMou+b+kA++ZFEKK1aX6ihfs9HH6iHU0NPbaDzrZoo=";
   };
 
+  patches = [
+    # vtkScalarsToColors::UseMagnitude was removed in VTK 9.7
+    ./vtk-9.7.patch
+    # <iostream>/std::cout for VTK >= 9.6 and AddActor2D -> AddViewProp for VTK 9.7
+    ./vtk-iostream-viewprop.patch
+  ]
   # Only the Python wrapping uses these files; keeping the patch conditional avoids rebuilding C++ gdcm
-  patches = lib.optionals enablePython [
+  ++ lib.optionals enablePython [
     # Fix Python bindings with SWIG >= 4.5, which dropped the Python 2 compat macros
     # https://github.com/malaterre/GDCM/pull/232
     (fetchpatch2 {

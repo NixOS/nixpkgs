@@ -44,6 +44,12 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  postPatch = ''
+    # VTK >= 9.6 no longer exposes an unqualified 'cout' via vtkIOStream.h
+    substituteInPlace src/CSPropDiscMaterial.cpp \
+      --replace-fail $'\tcout << __func__' $'\tstd::cout << __func__'
+  '';
+
   buildInputs = [
     cgal
     boost

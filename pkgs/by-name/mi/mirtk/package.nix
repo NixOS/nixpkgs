@@ -55,6 +55,9 @@ stdenv.mkDerivation {
 
     substituteInPlace {ThirdParty/LBFGS,Packages/Deformable,Packages/Mapping,Packages/Scripting,Packages/Viewer}/CMakeLists.txt \
       --replace-fail "cmake_minimum_required(VERSION 2.8.12 FATAL_ERROR)" "cmake_minimum_required(VERSION 3.10)"
+
+    # VTK >= 9.6 no longer exposes unqualified 'cout'/'cerr' via vtkIOStream.h
+    find Packages/Viewer -name '*.cc' -exec sed -i -E 's/(^|[^:[:alnum:]_])(cerr|cout)\b/\1std::\2/g' {} +
   '';
 
   postInstall = ''

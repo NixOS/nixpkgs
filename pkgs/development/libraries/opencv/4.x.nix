@@ -313,6 +313,9 @@ effectiveStdenv.mkDerivation {
   ]
   ++ optionals enableCuda [
     ./cuda_opt_flow.patch
+  ]
+  ++ optionals (enableVtk && buildContrib) [
+    ./viz-vtk-9.6.patch
   ];
 
   postPatch =

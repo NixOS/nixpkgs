@@ -33,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
       url = "https://github.com/thliebig/QCSXCAD/commit/64a4bdc13511690499756e6602076c1e70cf4ee7.patch";
       hash = "sha256-rzVj9YdAJVxhTatTO5MxZJInb1RB0qqmPFAkI2nxpQ0=";
     })
+    # Qualify std::cout/cerr/endl for VTK >= 9.6
+    ./vtk-9.7.patch
   ];
 
   outputs = [
