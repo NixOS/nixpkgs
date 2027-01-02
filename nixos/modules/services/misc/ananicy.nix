@@ -145,7 +145,7 @@ in
         apply_cgroup = mkOD true;
         # https://gitlab.com/ananicy-cpp/ananicy-cpp/-/blob/master/src/config.cpp#L12
         loglevel = mkOD "warn"; # default is info but its spammy
-        cgroup_realtime_workaround = mkOD true;
+        cgroup_realtime_workaround = mkOD false;
         log_applied_rule = mkOD false;
       };
 
