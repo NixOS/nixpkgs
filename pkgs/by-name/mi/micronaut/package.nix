@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchzip,
+  bashNonInteractive,
   jdk25,
   makeWrapper,
   installShellFiles,
@@ -16,10 +17,16 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Dkaevauxol3Xi6gPXQrGzzD5I8N5wJwhlxeMPGpr7TQ=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     installShellFiles
   ];
+
+  # Shebang of mn
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall

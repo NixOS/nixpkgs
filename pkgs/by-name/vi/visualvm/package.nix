@@ -5,6 +5,7 @@
   makeWrapper,
   makeDesktopItem,
   copyDesktopItems,
+  bashNonInteractive,
   jdk,
 }:
 
@@ -30,10 +31,16 @@ stdenv.mkDerivation (finalAttrs: {
     })
   ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     makeWrapper
     copyDesktopItems
   ];
+
+  # Shebangs of bin/visualvm and platform/lib/nbexec
+  buildInputs = [ bashNonInteractive ];
 
   installPhase = ''
     runHook preInstall
