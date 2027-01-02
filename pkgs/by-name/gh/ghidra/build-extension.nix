@@ -23,6 +23,15 @@ let
       platforms = oldMeta.platforms or ghidra.meta.platforms;
     };
 
+  # Ghidra looks up native bins in os/<platform_name>.
+  # This reproduces the mapping so extensions can reuse it.
+  # See Ghidra/Framework/Generic/src/main/java/ghidra/framework/Platform.java
+  ghidraPlatforms = {
+    x86_64-linux = "linux_x86_64";
+    aarch64-linux = "linux_arm_64";
+    aarch64-darwin = "mac_arm_64";
+  };
+
   buildGhidraExtension = lib.extendMkDerivation {
     constructDrv = stdenv.mkDerivation;
     extendDrvArgs =
@@ -111,5 +120,5 @@ let
   };
 in
 {
-  inherit buildGhidraExtension buildGhidraScripts;
+  inherit buildGhidraExtension buildGhidraScripts ghidraPlatforms;
 }

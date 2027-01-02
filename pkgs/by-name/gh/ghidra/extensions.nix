@@ -3,12 +3,14 @@
   newScope,
   callPackage,
   ghidra,
+  kuna,
 }:
 
 lib.makeScope newScope (self: {
   inherit (callPackage ./build-extension.nix { inherit ghidra; })
     buildGhidraExtension
     buildGhidraScripts
+    ghidraPlatforms
     ;
 
   findcrypt = self.callPackage ./extensions/findcrypt { };
@@ -28,6 +30,8 @@ lib.makeScope newScope (self: {
   gnudisassembler = self.callPackage ./extensions/gnudisassembler { inherit ghidra; };
 
   kaiju = self.callPackage ./extensions/kaiju { };
+
+  kuna = self.callPackage ./extensions/kuna { inherit kuna; };
 
   lightkeeper = self.callPackage ./extensions/lightkeeper { };
 
