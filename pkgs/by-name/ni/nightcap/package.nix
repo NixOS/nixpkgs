@@ -34,7 +34,7 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "nightcap";
-  version = "0.7.0";
+  version = "0.7.4";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "CoderDayton";
     repo = "nightcap";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5i3evzYayCLXQB9NbIsAGOx6G0hXSh1iqKjYtHUg99A=";
+    hash = "sha256-GNvV4voIvoYq9vEDXoo9DVn4M2jwbbvK3Ch/nIRzKm8=";
     fetchSubmodules = true;
   };
 
