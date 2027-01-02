@@ -19,16 +19,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "gitoxide";
-  version = "0.62.0";
+  version = "0.63.0";
 
   src = fetchFromGitHub {
     owner = "GitoxideLabs";
     repo = "gitoxide";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5r3hDf/MEN3DCmIRpudi7N6SluJ7CRZhuT9luqeMnQI=";
+    hash = "sha256-B7mt4got6xa34BbtBSZFZU3RxKBChT71ThsynsUdyko=";
   };
 
-  cargoHash = "sha256-RGpIsz7/1/VQ6Octf09pvEmryVRu8VMDsKAcaNiWebI=";
+  cargoHash = "sha256-mQRztWBci2aI74pnAQF7hD+xb5WmdEndKx47jRnPFcc=";
 
   nativeBuildInputs = [
     cmake
