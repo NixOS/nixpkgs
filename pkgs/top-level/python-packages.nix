@@ -4091,6 +4091,8 @@ self: super: with self; {
 
   cyscale = callPackage ../development/python-modules/cyscale { };
 
+  cyseq = callPackage ../development/python-modules/cyseq { };
+
   cysignals = callPackage ../development/python-modules/cysignals { };
 
   cython = callPackage ../development/python-modules/cython { };
@@ -6582,6 +6584,8 @@ self: super: with self; {
   flit-scm = callPackage ../development/python-modules/flit-scm { };
 
   floret = callPackage ../development/python-modules/floret { };
+
+  flot = callPackage ../development/python-modules/flot { };
 
   flow-it-api = callPackage ../development/python-modules/flow-it-api { };
 
@@ -10143,6 +10147,8 @@ self: super: with self; {
   liccheck = callPackage ../development/python-modules/liccheck { };
 
   license-expression = callPackage ../development/python-modules/license-expression { };
+
+  licensedcode-index = callPackage ../development/python-modules/licensedcode-index { };
 
   licomp = callPackage ../development/python-modules/licomp { };
 
