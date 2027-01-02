@@ -129,13 +129,13 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "cmus";
-  version = "2.12.0";
+  version = "2.13.1";
 
   src = fetchFromGitHub {
     owner = "cmus";
     repo = "cmus";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-8hgibGtkiwzenMI9YImIApRmw2EzTwE6RhglALpUkp4=";
+    hash = "sha256-40ycqmRumaS6c8L2aQnJcuewgL8zXAcyaJVprf5qDJs=";
   };
 
   nativeBuildInputs = [ pkg-config ];
