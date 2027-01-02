@@ -18,7 +18,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "swift-system";
-  version = "1.9.0";
+  version = "1.9.1";
 
   outputs = [
     "out"
@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "apple";
     repo = "swift-system";
     tag = finalAttrs.version;
-    hash = "sha256-ms3jDtQ0fYT1LQ/1KIx78wmn/FsnW7QviVlfltzlzj0=";
+    hash = "sha256-c0AHCN7Nj9C/j8ZBEMk4PMedBTkcqaZj1KZv6uRBAKQ=";
   };
 
   patches = [ ./patches/0001-gnu-install-dirs.patch ];
