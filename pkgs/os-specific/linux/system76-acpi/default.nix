@@ -3,7 +3,12 @@
   stdenv,
   fetchFromGitHub,
   kernel,
+  kernelModuleMakeFlags,
 }:
+
+let
+  KERNEL_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}";
+in
 stdenv.mkDerivation (finalAttrs: {
   name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
   pname = "system76-acpi-module";
@@ -22,22 +27,29 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
-  buildFlags = [
-    "KERNEL_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-  ];
-
-  installPhase = ''
-    runHook preInstall
-
-    install -D system76_acpi.ko $out/lib/modules/${kernel.modDirVersion}/misc/system76_acpi.ko
-    mkdir -p $out/lib/udev/hwdb.d
-    mv lib/udev/hwdb.d/* $out/lib/udev/hwdb.d
-
-    runHook postInstall
+  preBuild = ''
+    substituteInPlace Makefile --replace-fail "KERNEL_DIR =" "KERNEL_DIR ?="
   '';
 
-  # GCC 14 makes this an error by default, remove when fixed upstream
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+  makeFlags = kernelModuleMakeFlags ++ [
+    "KERNEL_DIR=${KERNEL_DIR}/build"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+    "INSTALL_MOD_DIR=misc"
+    "KCFLAGS=-Wno-error=incompatible-pointer-types" # GCC 14 makes this an error by default, remove when fixed upstream
+  ];
+
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KERNEL_DIR}/build"
+    "M=$(PWD)"
+  ];
+
+  postInstall = ''
+    mkdir -p $out/lib/udev/hwdb.d
+    mv lib/udev/hwdb.d/* $out/lib/udev/hwdb.d
+  '';
 
   meta = {
     maintainers = with lib.maintainers; [ ahoneybun ];
