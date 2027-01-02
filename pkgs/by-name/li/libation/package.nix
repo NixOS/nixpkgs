@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildDotnetModule,
   fetchFromGitHub,
   dotnetCorePackages,
@@ -18,6 +17,9 @@
 buildDotnetModule (finalAttrs: {
   pname = "libation";
   version = "14.3.7";
+
+  __structuredAttrs = true;
+  strictDeps = true;
 
   src = fetchFromGitHub {
     owner = "LibationOrg";
