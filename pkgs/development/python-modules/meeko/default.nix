@@ -19,14 +19,14 @@
 
 buildPythonPackage rec {
   pname = "meeko";
-  version = "0.8.0";
+  version = "0.9.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "forlilab";
     repo = "Meeko";
     tag = "v${version}";
-    hash = "sha256-gtYh61HLyaUdjaJPZ1GSA0uN6QoHOYa92m+NQKSF4ds=";
+    hash = "sha256-Rl+AFqYUAXiCNIX8kgKhIBaNmrBT5jptaaqWORAJZB8=";
   };
 
   build-system = [
