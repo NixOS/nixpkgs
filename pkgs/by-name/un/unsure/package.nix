@@ -2,6 +2,7 @@
   buildDartApplication,
   fetchFromGitHub,
   lib,
+  dartUpdateScript,
   nix-update-script,
 }:
 
@@ -26,7 +27,11 @@ buildDartApplication (finalAttrs: {
       lib.maintainers.rksm
     ];
   };
-  passthru.updateScript = nix-update-script { };
+  passthru.updateScript = dartUpdateScript {
+    updater = nix-update-script {
+      extraArgs = [ "--version=branch" ];
+    };
+  };
   pname = "unsure";
   pubspecLock = lib.importJSON ./pubspec.lock.json;
   src = fetchFromGitHub {

@@ -3,9 +3,10 @@
   buildDartApplication,
   fetchFromGitHub,
   versionCheckHook,
-  callPackage,
   yq-go,
   testers,
+  dartUpdateScript,
+  nix-update-script,
 }:
 # Note: Removed jaspr_cli from arguments because we use finalAttrs.finalPackage for tests
 buildDartApplication (finalAttrs: {
@@ -22,6 +23,13 @@ buildDartApplication (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/packages/jaspr_cli";
 
+  # Remove the resolution: workspace section.
+  # Workspace dependencies break the Nix build which expects
+  # all dependencies to be resolved via the lockfile.
+  postPatch = ''
+    yq -i 'del(.resolution)' pubspec.yaml
+  '';
+
   dartEntryPoints = {
     "bin/jaspr" = "bin/jaspr.dart";
   };
@@ -36,15 +44,15 @@ buildDartApplication (finalAttrs: {
 
   doInstallCheck = true;
 
-  # Remove the resolution: workspace section.
-  # Workspace dependencies break the Nix build which expects
-  # all dependencies to be resolved via the lockfile.
-  preBuild = ''
-    yq -i 'del(.resolution)' pubspec.yaml
-  '';
-
   passthru = {
-    updateScript = lib.getExe (callPackage ./update.nix { });
+    updateScript = dartUpdateScript {
+      updater = nix-update-script {
+        extraArgs = [
+          "--version-regex"
+          ''${finalAttrs.pname}-v([0-9.]+(:?\+[0-9]+)?)''
+        ];
+      };
+    };
 
     tests = {
       # Basic execution test
