@@ -93,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
     autoPatchelfHook
   ];
 
+  internalDeps = [ php.extensions.session ];
+
   sourceRoot = ".";
 
   dontUnpack = true;
