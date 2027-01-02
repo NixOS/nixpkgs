@@ -17,13 +17,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "egl-wayland2";
-  version = "1.0.2";
+  version = "1.0.3";
 
   src = fetchFromGitHub {
     owner = "NVIDIA";
     repo = "egl-wayland2";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-oL5qXRmPqOASfEQN7eEltDj4+R2JxczDrKWWkY29amQ=";
+    hash = "sha256-L/QsY6BUF1rNczclCjd4J2JNsNti+7aEpvkrnaIHTbM=";
   };
 
   depsBuildBuild = [
