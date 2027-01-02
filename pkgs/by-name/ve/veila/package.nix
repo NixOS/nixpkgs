@@ -12,17 +12,17 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "veila";
-  version = "0.4.4";
+  version = "0.6.0";
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "naurissteins";
     repo = "Veila";
     tag = finalAttrs.version;
-    hash = "sha256-IhFuC+TAYO+OfKhzyZVQTucrMm+uzf5ZSCBWKnPRUXo=";
+    hash = "sha256-4DOxOEv8jS2VSjD7/FAzV9cutJDQxyAId2eEhTJJwIs=";
   };
 
-  cargoHash = "sha256-Nfyi4cglWpyIxD1YtaaXbYdXGA8JvTczunNFolLJnOU=";
+  cargoHash = "sha256-l5lD5GLBMhptuV+sxC+KlnhTvVDWaVQC/MWB4M8mb2A=";
 
   nativeBuildInputs = [
     makeWrapper
@@ -47,13 +47,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
     wrapProgram "$out/bin/veila" \
       --set VEILA_ASSET_DIR "$out/share/veila"
-
-    wrapProgram "$out/bin/veila-curtain" \
-      --set VEILA_ASSET_DIR "$out/share/veila"
-
-    wrapProgram "$out/bin/veilad" \
-      --set VEILA_ASSET_DIR "$out/share/veila" \
-      --set VEILA_CURTAIN_BIN "$out/bin/veila-curtain"
   '';
 
   passthru.updateScript = nix-update-script { };
