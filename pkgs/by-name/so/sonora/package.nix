@@ -74,15 +74,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __darwinAllowLocalNetworking = true;
 
   pname = "sonora";
-  version = "0.55.0";
+  version = "0.55.2";
   src = fetchFromGitHub {
     owner = "sonorahq";
     repo = "sonora";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-L1UvO9KG1MIkznoli/XjqzmhGR1q7jWBUgT809snOHA=";
+    hash = "sha256-Vq/ucKQ811aIyoa8uhPp8RaTVUhaP6OxsO09jtiX1Sw=";
   };
 
-  cargoHash = "sha256-42CTkYVuYaNbOxbJxpizVdXv5rkDwPgi3z3SEay3glI=";
+  cargoHash = "sha256-sDetFowzT3McNvz7dbumm2PSeDdMOwawZ7rMSPgDsDY=";
 
   env = lib.optionalAttrs stdenv.hostPlatform.isLinux {
     SONORA_SOLOIST_LAUNCHER = soloistLauncher;

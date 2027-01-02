@@ -4,6 +4,8 @@
   fetchFromGitHub,
   fetchpatch2,
   karton-core,
+  packaging,
+  setuptools,
   unittestCheckHook,
   yara-python,
 }:
@@ -11,7 +13,7 @@
 buildPythonPackage (finalAttrs: {
   pname = "karton-yaramatcher";
   version = "1.3.0";
-  format = "setuptools";
+  pyproject = true;
 
   src = fetchFromGitHub {
     owner = "CERT-Polska";
@@ -32,8 +34,11 @@ buildPythonPackage (finalAttrs: {
 
   pythonRelaxDeps = [ "karton-core" ];
 
-  propagatedBuildInputs = [
+  build-system = [ setuptools ];
+
+  dependencies = [
     karton-core
+    packaging
     yara-python
   ];
 

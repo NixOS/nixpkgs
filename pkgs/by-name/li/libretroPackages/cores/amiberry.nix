@@ -8,13 +8,13 @@
 }:
 mkLibretroCore (finalAttrs: {
   core = "amiberry";
-  version = "8.6.1";
+  version = "8.6.2";
 
   src = fetchFromGitHub {
     owner = "BlitterStudio";
     repo = "amiberry";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-SMfCwyssdRbuVqsm+nrNMup9YgJ+fmCKLAUxhwF+tzA=";
+    hash = "sha256-tLFxyFcbFya1/aHd/KkL9Rf5g2seZ1TlZ6YKm7Fo/cE=";
     fetchSubmodules = true;
   };
 

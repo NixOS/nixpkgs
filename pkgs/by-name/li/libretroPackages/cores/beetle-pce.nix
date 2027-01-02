@@ -5,13 +5,13 @@
 }:
 mkLibretroCore {
   core = "mednafen-pce";
-  version = "0-unstable-2026-11-22";
+  version = "0-unstable-2026-12-27";
 
   src = fetchFromGitHub {
     owner = "libretro";
     repo = "beetle-pce-libretro";
-    rev = "974fe085a9842be2069afc95beaf469a90e9ae44";
-    hash = "sha256-rlfs4xbIAnq0aXLaBAE4x1M2OUVv19Y4jF4JZOjvqv4=";
+    rev = "9d29fc8ba166da895ea883bf70eba8cfc9b759d1";
+    hash = "sha256-llDwFGOSAZ1AmZF/r6RMZuwaTLhf7aeamQNpNUXApkM=";
   };
 
   # Use the deployment target of nixpkgs

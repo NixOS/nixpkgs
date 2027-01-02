@@ -33,7 +33,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "omp";
-  version = "19.8.16";
+  version = "19.9.2";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -42,12 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "can1357";
     repo = "oh-my-pi";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sQJl8IEZ7Bs/rUotMwd0juk+rBV9uFafU0F7BxH84Rg=";
+    hash = "sha256-BRBVxNTbClks+Zh5Thhxm+RanTPb3lwHPrQ5pNojdzw=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
     inherit (finalAttrs) src;
-    hash = "sha256-UsPFmdH7fcV8ic+jDt1r2Om6QUDq3skHAHCMQh7oEes=";
+    hash = "sha256-iHKfEVuqh2+KHv+fux26nRdVG8SzCC54jRWAczqPkcY=";
 
     # Older Cargo cannot read Tern's workspace manifest during vendoring.
     # not conditional on rust version because affects hash

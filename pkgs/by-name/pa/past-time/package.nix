@@ -6,14 +6,14 @@
 
 python3.pkgs.buildPythonApplication (finalAttrs: {
   pname = "past-time";
-  version = "0.4.0";
+  version = "0.5.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "fabaff";
     repo = "past-time";
     tag = finalAttrs.version;
-    hash = "sha256-1t43GAcA3Dd5F2xO0JMmq8f5cbmmcO2I7TIGaVa1ebw=";
+    hash = "sha256-35hWP+y4+qQet5zls5tTKkXOn09jSwTP2yBTnR5/fyA=";
   };
 
   build-system = with python3.pkgs; [ poetry-core ];

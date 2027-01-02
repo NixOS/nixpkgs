@@ -9,7 +9,9 @@
 let
   pythonPackages = python3Packages.overrideScope (
     final: prev: {
-      # Necessary until fastmcp works with mcp 2.x
+      # Upstream requires MCP 1.x.
+      fastmcp = final.fastmcp_3;
+      fastmcp-slim = final.fastmcp-slim_3;
       mcp = final.mcp_1;
     }
   );

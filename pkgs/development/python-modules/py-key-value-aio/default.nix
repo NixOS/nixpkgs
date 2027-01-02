@@ -54,19 +54,21 @@
   dirty-equals,
   inline-snapshot,
   pytest-asyncio,
+  pytest-dotenv,
+  pytest-timeout,
   pytestCheckHook,
 }:
 
 buildPythonPackage (finalAttrs: {
   pname = "py-key-value-aio";
-  version = "0.4.5";
+  version = "0.4.6";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "strawgate";
     repo = "py-key-value";
     tag = finalAttrs.version;
-    hash = "sha256-N+bqgKkSVGEKW/BEWgcFiHEuFjGbgIn/j33Vd0YoJ7s=";
+    hash = "sha256-R++5cuFjr5HYZhzzYwE4PZNI2ZUmzZ8JHzSfJNqLQk4=";
   };
 
   # Tests fail when using pytest-xdist ('Worker crashes')
@@ -154,9 +156,12 @@ buildPythonPackage (finalAttrs: {
   pythonImportsCheck = [ "key_value.aio" ];
 
   nativeCheckInputs = [
+    cryptography
     dirty-equals
     inline-snapshot
     pytest-asyncio
+    pytest-dotenv
+    pytest-timeout
     pytestCheckHook
   ]
   ++ finalAttrs.passthru.optional-dependencies.filetree

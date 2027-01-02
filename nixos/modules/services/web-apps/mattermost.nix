@@ -726,8 +726,9 @@ in
         "d ${cfg.configDir} 0750 ${cfg.user} ${cfg.group} - -"
         "d ${mutableDataDir} 0750 ${cfg.user} ${cfg.group} - -"
 
+        # Empty tempDir only at boot, since a running Mattermost may be using it.
+        "R!- ${tempDir} - - - - -"
         # Make sure tempDir exists and is not a symlink.
-        "R- ${tempDir} - - - - -"
         "d= ${tempDir} 0750 ${cfg.user} ${cfg.group} - -"
 
         # Ensure that pluginUnpackDir is a directory.

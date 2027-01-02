@@ -4,29 +4,29 @@
   aioresponses,
   buildPythonPackage,
   deprecated,
-  fetchFromGitHub,
   expects,
+  fetchFromGitHub,
+  hatchling,
   pytest-asyncio,
   pytest-cov-stub,
   pytest-mock,
   pytestCheckHook,
-  setuptools,
   yarl,
 }:
 
 buildPythonPackage rec {
   pname = "aiosyncthing";
-  version = "0.7.1";
+  version = "0.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zhulik";
     repo = "aiosyncthing";
     tag = "v${version}";
-    hash = "sha256-0jx61zs6yQqAIwSOO1zCUOkoZES+K/POtIGoWzr29bI=";
+    hash = "sha256-K8a8d6Pz3GJlnv5T1hRoctQcPDMaD1ogRKN8o9OwZFQ=";
   };
 
-  build-system = [ setuptools ];
+  build-system = [ hatchling ];
 
   dependencies = [
     aiohttp

@@ -20,7 +20,10 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-7fNKXEYBkyO42pDH71onqwAp6HvfuVrZlIHwjnJ0uPs=";
   };
 
-  pythonRelaxDeps = [ "beautifulsoup4" ];
+  pythonRelaxDeps = [
+    "beautifulsoup4"
+    "python-dateutil"
+  ];
 
   build-system = [ setuptools ];
 

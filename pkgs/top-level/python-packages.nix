@@ -6150,11 +6150,17 @@ self: super: with self; {
 
   fastmcp-slim = callPackage ../development/python-modules/fastmcp-slim { };
 
-  fastmcp-slim_4 = callPackage ../development/python-modules/fastmcp-slim_4 { };
+  fastmcp-slim_3 = callPackage ../development/python-modules/fastmcp-slim/3.nix {
+    mcp = mcp_1;
+  };
+
+  fastmcp-slim_4 = callPackage ../development/python-modules/fastmcp-slim { };
 
   fastmcp-tasks = callPackage ../development/python-modules/fastmcp-tasks { };
 
-  fastmcp_4 = callPackage ../development/python-modules/fastmcp_4 { };
+  fastmcp_3 = callPackage ../development/python-modules/fastmcp/3.nix { };
+
+  fastmcp_4 = callPackage ../development/python-modules/fastmcp { };
 
   fastmri = callPackage ../development/python-modules/fastmri { };
 
@@ -13811,6 +13817,101 @@ self: super: with self; {
 
   pentapy = callPackage ../development/python-modules/pentapy { };
 
+  inherit (callPackage ../development/python-modules/pentest-toolkit { })
+    pentest-toolkit-aclaudit
+    pentest-toolkit-adcsaudit
+    pentest-toolkit-adidnsaudit
+    pentest-toolkit-adposture
+    pentest-toolkit-apiauthz
+    pentest-toolkit-assetdiscovery
+    pentest-toolkit-backupexposure
+    pentest-toolkit-bleaudit
+    pentest-toolkit-cameraaudit
+    pentest-toolkit-cleartextaudit
+    pentest-toolkit-cleartextsniff
+    pentest-toolkit-clientprobeaudit
+    pentest-toolkit-cloudbuckethunt
+    pentest-toolkit-codeleakhunt
+    pentest-toolkit-coercionsurface
+    pentest-toolkit-configaudit
+    pentest-toolkit-contenthunter
+    pentest-toolkit-dbexposure
+    pentest-toolkit-dcvulncheck
+    pentest-toolkit-defaultlogin
+    pentest-toolkit-delegationaudit
+    pentest-toolkit-devopsexposure
+    pentest-toolkit-dhcpaudit
+    pentest-toolkit-dnsaudit
+    pentest-toolkit-enterprisewifiaudit
+    pentest-toolkit-exchangeaudit
+    pentest-toolkit-findingscorrelate
+    pentest-toolkit-ftpaudit
+    pentest-toolkit-gpphunter
+    pentest-toolkit-guestnetaudit
+    pentest-toolkit-hostconfigaudit
+    pentest-toolkit-hostsweep
+    pentest-toolkit-hybrididentityaudit
+    pentest-toolkit-icsaudit
+    pentest-toolkit-infraaudit
+    pentest-toolkit-ipmiaudit
+    pentest-toolkit-ipv6audit
+    pentest-toolkit-kerberosaudit
+    pentest-toolkit-l2audit
+    pentest-toolkit-lapsaudit
+    pentest-toolkit-ldapaudit
+    pentest-toolkit-legacywindows
+    pentest-toolkit-linuxaudit
+    pentest-toolkit-maqcheck
+    pentest-toolkit-middlewareexposure
+    pentest-toolkit-nacaudit
+    pentest-toolkit-nameresaudit
+    pentest-toolkit-nfsaudit
+    pentest-toolkit-ntpaudit
+    pentest-toolkit-panelhunter
+    pentest-toolkit-pentestrunner
+    pentest-toolkit-portprobe
+    pentest-toolkit-pre2kaudit
+    pentest-toolkit-printeraudit
+    pentest-toolkit-rdpaudit
+    pentest-toolkit-relaysurface
+    pentest-toolkit-remoteaccessaudit
+    pentest-toolkit-rogueapdetect
+    pentest-toolkit-rpcmap
+    pentest-toolkit-sccmaudit
+    pentest-toolkit-segmentcheck
+    pentest-toolkit-sharesecrets
+    pentest-toolkit-smbaudit
+    pentest-toolkit-smbvulncheck
+    pentest-toolkit-smtpaudit
+    pentest-toolkit-snmpaudit
+    pentest-toolkit-sshaudit
+    pentest-toolkit-storageaudit
+    pentest-toolkit-subdomainhunt
+    pentest-toolkit-takeovercheck
+    pentest-toolkit-tlsaudit
+    pentest-toolkit-trustaudit
+    pentest-toolkit-urlharvest
+    pentest-toolkit-userenum
+    pentest-toolkit-versionhunter
+    pentest-toolkit-virtaudit
+    pentest-toolkit-voipaudit
+    pentest-toolkit-webinventory
+    pentest-toolkit-webposture
+    pentest-toolkit-wifiattackdetect
+    pentest-toolkit-wifibaseline
+    pentest-toolkit-wificrypto
+    pentest-toolkit-wifimap
+    pentest-toolkit-wifipolicy
+    pentest-toolkit-wifisurvey
+    pentest-toolkit-wifitimeline
+    pentest-toolkit-winrmaudit
+    pentest-toolkit-wlanprofileaudit
+    pentest-toolkit-wpadcheck
+    pentest-toolkit-wpsaudit
+    pentest-toolkit-wsusaudit
+    pentest-toolkit-zerologoncheck
+    ;
+
   pep440 = callPackage ../development/python-modules/pep440 { };
 
   pep8 = callPackage ../development/python-modules/pep8 { };
@@ -15679,8 +15780,6 @@ self: super: with self; {
   pyintesishome = callPackage ../development/python-modules/pyintesishome { };
 
   pyipma = callPackage ../development/python-modules/pyipma { };
-
-  pyipp = callPackage ../development/python-modules/pyipp { };
 
   pyipv8 = callPackage ../development/python-modules/pyipv8 { };
 

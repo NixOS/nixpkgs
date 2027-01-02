@@ -38,10 +38,25 @@ buildPythonPackage (finalAttrs: {
     hash = "sha256-VTyBBU3yCW08VxJbKASo0vwTudj/g81FwiOVqplaqqw=";
   };
 
+  # Plum 2.11 removed this private resolver:
+  # https://github.com/beartype/plum/pull/303
+  postPatch = ''
+    substituteInPlace fastai/data/core.py \
+      --replace-fail \
+        'show_batch._resolve_method_with_cache((x_typ, y_typ, samples_typ))[0]' \
+        'show_batch.invoke(x_typ, y_typ, samples_typ)'
+  '';
+
   build-system = [
     setuptools
   ];
 
+  pythonRelaxDeps = [
+    # The upper bound was added for a compiled-wheel regression fixed in 2.10.1:
+    # https://github.com/fastai/fastai/pull/4166
+    # https://github.com/beartype/plum/pull/319
+    "plum-dispatch"
+  ];
   dependencies = [
     cloudpickle
     fastcore

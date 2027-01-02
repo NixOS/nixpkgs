@@ -8097,6 +8097,12 @@
     github = "dsluijk";
     githubId = 8537327;
   };
+  dstark = {
+    name = "J. David Stark";
+    email = "david@jdavidstark.com";
+    github = "dstark";
+    githubId = 205528;
+  };
   dstathis = {
     email = "dylan.stephano-shachter@canonical.com";
     github = "dstathis";
@@ -19063,6 +19069,12 @@
     github = "mattpolzin";
     githubId = 2075353;
     name = "Matt Polzin";
+  };
+  mattrobenolt = {
+    email = "m@robenolt.com";
+    github = "mattrobenolt";
+    githubId = 375744;
+    name = "Matt Robenolt";
   };
   MattSturgeon = {
     email = "matt@sturgeon.me.uk";

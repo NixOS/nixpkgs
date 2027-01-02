@@ -45,6 +45,15 @@ in
     $phpWithImagick/bin/php -r 'exit(extension_loaded("imagick") ? 0 : 1);' && ok || nok
   '';
 
+  # Regression test for https://github.com/NixOS/nixpkgs/pull/610186:
+  # PECL extensions used to lose their `internalDeps` and `peclDeps`, so
+  # `withExtensions` didn't load the extensions they depend on.
+  withExtensions-loads-extension-dependencies = runTest "php-test-withExtensions-loads-extension-dependencies" ''
+    phpWithRedis="${php.withExtensions ({ all, ... }: [ all.redis ])}"
+    checking "that redis extension is present when enabled without its session dependency"
+    $phpWithRedis/bin/php -r 'exit(extension_loaded("redis") ? 0 : 1);' && ok || nok
+  '';
+
   overrideAttrs-preserves-enabled-extensions =
     let
       customPhp = (php.withExtensions ({ all, ... }: [ all.imagick ])).overrideAttrs (attrs: {

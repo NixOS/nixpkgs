@@ -13,15 +13,20 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
   src = fetchFromGitHub {
     owner = "blacklanternsecurity";
     repo = "offensive-azure";
-    rev = "v${finalAttrs.version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-5JHix+/uGGhXM89VLimI81g4evci5ZUtNV1c1xopjuI=";
   };
 
-  nativeBuildInputs = with python3.pkgs; [
-    poetry-core
+  pythonRelaxDeps = [
+    "python-whois"
+    "pycryptodome"
   ];
 
-  propagatedBuildInputs = with python3.pkgs; [
+  pythonRemoveDeps = [ "uuid" ];
+
+  build-system = with python3.pkgs; [ poetry-core ];
+
+  dependencies = with python3.pkgs; [
     certifi
     charset-normalizer
     colorama
@@ -30,23 +35,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     pycryptodome
     python-whois
     requests
-    requests
   ];
 
-  nativeCheckInputs = with python3.pkgs; [
-    pytestCheckHook
-  ];
+  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
 
-  postPatch = ''
-    # Use default Python module
-    substituteInPlace pyproject.toml \
-      --replace 'uuid = "^1.30"' "" \
-      --replace 'python-whois = "^0.7.3"' 'python-whois = "*"'
-  '';
-
-  pythonImportsCheck = [
-    "offensive_azure"
-  ];
+  pythonImportsCheck = [ "offensive_azure" ];
 
   meta = {
     description = "Collection of offensive tools targeting Microsoft Azure";

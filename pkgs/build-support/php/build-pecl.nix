@@ -75,6 +75,8 @@ lib.extendMkDerivation {
       '';
 
       passthru = passthru // {
+        inherit internalDeps peclDeps;
+
         # These flags were introduced for `nix-update` so that it can update
         # PHP extensions correctly.
         # See the corresponding PR: https://github.com/Mic92/nix-update/pull/123
