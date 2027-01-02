@@ -6,13 +6,13 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "remarkable-mouse";
-  version = "7.2.0";
+  version = "7.5.0";
 
   src = fetchFromGitHub {
     owner = "Evidlo";
     repo = "remarkable_mouse";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-/p+Vg5SzyIH2m0OWthKQ3xgV1KJlAlr1M0bdIi8O2Po=";
+    hash = "sha256-c03NaYaDsn/IK3nf8o1q/fOvxE3+6yv7vihZrmxqSCs=";
   };
 
   pyproject = true;
