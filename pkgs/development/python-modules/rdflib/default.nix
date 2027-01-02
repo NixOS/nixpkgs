@@ -54,8 +54,7 @@ buildPythonPackage rec {
     pytestCheckHook
     setuptools
   ]
-  ++ optional-dependencies.networkx
-  ++ optional-dependencies.html;
+  ++ optional-dependencies.networkx;
 
   disabledTestPaths = [
     # requires network access
