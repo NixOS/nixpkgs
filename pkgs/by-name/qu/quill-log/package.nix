@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "quill-log";
-  version = "14.1.0";
+  version = "15.0.0";
 
   src = fetchFromGitHub {
     owner = "odygrd";
     repo = "quill";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-pCnaCzNggjIpm/UIBZ5X/p7HB59yaujaKwUPaBakWGA=";
+    hash = "sha256-KL9W/nO9wL8OQZKszcrhRIWGZtvtzT2RZoPLJpBw1Mo=";
   };
 
   nativeBuildInputs = [ cmake ];
