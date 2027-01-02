@@ -76,6 +76,16 @@ stdenv.mkDerivation (finalAttrs: {
       "SONAME="
       "LIBEXT_SHARED=.dylib"
     ]
+    ++ lib.optionals mpiSupport [
+      "CC=${stdenv.cc.targetPrefix}mpicc"
+      "FC=${stdenv.cc.targetPrefix}mpif90"
+      "FL=${stdenv.cc.targetPrefix}mpif90"
+    ]
+    ++ lib.optionals (!mpiSupport) [
+      "CC=${stdenv.cc.targetPrefix}cc"
+      "FC=${stdenv.cc.targetPrefix}gfortran"
+      "FL=${stdenv.cc.targetPrefix}gfortran"
+    ]
     ++ [
       "ISCOTCH=-I${lib.getDev scotch'}/include"
       "LMETIS=${LMETIS}"
