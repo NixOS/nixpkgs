@@ -19,7 +19,8 @@ pythonMetadataCheckPhase() {
   # `python -P` avoids picking up egg-info dirs in $PWD
   local metadataVersion
   metadataVersion="$(PYTHONPATH="$pythonMetadataCheckOutput/@pythonSitePackages@:$PYTHONPATH" \
-    @pythonInterpreter@ -P @retrieveMetadata@ "$derivationPname")"
+    @pythonInterpreter@ -P @retrieveMetadata@ \
+    "$derivationPname" "$pythonMetadataCheckOutput/@pythonSitePackages@")"
 
   @pythonWithPackaging@ @compareMetadata@ "$derivationPname" "$derivationVersion" "$metadataVersion"
 }
