@@ -9,18 +9,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "riffdiff";
-  version = "3.7.0";
+  version = "3.7.1";
 
   src = fetchFromGitHub {
     owner = "walles";
     repo = "riff";
     tag = finalAttrs.version;
-    hash = "sha256-HODY43et4YYcxp2E7G414auTWh1PSWeAuKRXtltVkU4=";
+    hash = "sha256-gSPyxkAGEXFNz9upaF+e+NYPvkO7mcsBxQv2ULBTki4=";
   };
 
-  patches = [ ./0001-Fix-test_testdata_examples-for-Rust-1.100.patch ];
-
-  cargoHash = "sha256-YhXlMDR8AdLXBKOuC5rF8l0ltrizyeZrN49AaoQwIEc=";
+  cargoHash = "sha256-aVsrqHD0dXT3VH3GlQYJYk1I47FWmQK4xWK+9PmUg2A=";
 
   passthru = {
     tests.version = testers.testVersion { package = riffdiff; };
