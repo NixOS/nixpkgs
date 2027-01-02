@@ -7,18 +7,18 @@
 
 rustPlatform.buildRustPackage {
   pname = "uefisettings";
-  version = "0.1.6-unstable-2026-11-05";
+  version = "0.1.6-unstable-2026-11-11";
 
   src = fetchFromGitHub {
     owner = "linuxboot";
     repo = "uefisettings";
-    rev = "51b4472c8b6d0bcbaafe248a6fb267bd4d01ff07";
-    hash = "sha256-LOx5KJIoP8NHVPq5B9QgiaiJUXjpcCkoSgcmBbgWvRE=";
+    rev = "2c8449282bc07207b507a07b946e9746243fa103";
+    hash = "sha256-NPcA6xWUuPocr8JHoCsOgUKmBzA04uBCDSYtgFATQEw=";
   };
 
   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=main" ]; };
 
-  cargoHash = "sha256-BBZWF069TH06J9c6imYlNEeef2hGlv0qAdIKojAdYCs=";
+  cargoHash = "sha256-K9jaUZTbnj3PAqI77Xkk1mmodTFWCw4eZ/MoDAFPlF0=";
 
   checkFlags = [
     # Expects filesystem access to /proc and rootfs
@@ -27,6 +27,10 @@ rustPlatform.buildRustPackage {
     # Expects FHS
     "--skip=ilorest::blobstore::Transport"
     "--skip=ilorest::chif::IloRestChif"
+    # Asserts an older Rust stdlib error string for integer overflow
+    "--skip=hii::firmware_memory::tests::read_runtime_map_fails_on_a_bad_map"
+    # Creates a non-UTF-8 filename, failing with EILSEQ on utf8only filesystems (e.g. ZFS)
+    "--skip=hii::efivarfs::tests::efivar_names_list_a_name_with_a_surrogate"
   ];
 
   meta = {
