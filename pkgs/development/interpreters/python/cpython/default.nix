@@ -367,7 +367,8 @@ stdenv.mkDerivation (finalAttrs: {
   inherit nativeBuildInputs;
   buildInputs =
     lib.optionals (!stdenv.hostPlatform.isWindows) [
-      bashNonInteractive # only required for patchShebangs
+      # Only patchShebangs needs Bash. Avoid propagating its headers in pkgsStatic.
+      (if stdenv.hostPlatform.isStatic then lib.getBin bashNonInteractive else bashNonInteractive)
     ]
     ++ buildInputs;
 
@@ -703,7 +704,7 @@ stdenv.mkDerivation (finalAttrs: {
     + optionalString stripTkinter ''
       rm -R $out/lib/python*/tkinter
     ''
-    + optionalString stripTests ''
+    + optionalString (stripTests && !static) ''
       # Strip tests
       rm -R $out/lib/python*/test $out/lib/python*/**/test{,s}
     ''
