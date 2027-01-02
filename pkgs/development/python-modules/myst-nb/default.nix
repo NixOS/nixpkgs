@@ -47,6 +47,7 @@ buildPythonPackage rec {
     "myst_nb"
     "myst_nb.sphinx_ext"
   ];
+  pythonRelaxBuildSystem = [ "flit-core" ];
 
   meta = {
     description = "Jupyter Notebook Sphinx reader built on top of the MyST markdown parser";
