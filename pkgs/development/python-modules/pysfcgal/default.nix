@@ -14,14 +14,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "pysfcgal";
-  version = "2.3.0";
+  version = "2.3.1";
   pyproject = true;
 
   src = fetchFromGitLab {
     owner = "sfcgal";
     repo = "pysfcgal";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-43+AFnXL5fTmLJBlkJrBC87xY5WRYwwwNJgRGfQqB3Y=";
+    hash = "sha256-xop+4D6bz1jXrCYiVHJckWlnsMMRHElAAZFI1a4927Y=";
   };
 
   patches = [
@@ -44,6 +44,12 @@ buildPythonPackage (finalAttrs: {
     (fetchpatch {
       url = "https://gitlab.com/sfcgal/pysfcgal/-/commit/faae666b60e1cb03f3533d89d9c30cc8cf92b14a.patch";
       hash = "sha256-tPxVRXAouUbgwLTfZlBp0IaLdJDbzHb+Bu5bS4sJz7I=";
+    })
+    # Fix skillion roof and straight skeleton extrusion tests for SFCGAL 2.3.1
+    # https://gitlab.com/sfcgal/pysfcgal/-/merge_requests/269
+    (fetchpatch {
+      url = "https://gitlab.com/sfcgal/pysfcgal/-/commit/070a6f0ecb06b33af46da1668de1ffc62aabbe05.patch";
+      hash = "sha256-rqhL7XqeIYYDmOqq2AyvBeQqjyq6PgDpLVBjd9qxbdI=";
     })
   ];
 
