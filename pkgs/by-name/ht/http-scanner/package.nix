@@ -1,6 +1,5 @@
 {
   lib,
-  stdenv,
   buildGoModule,
   fetchFromGitHub,
 }:
@@ -24,6 +23,8 @@ buildGoModule (finalAttrs: {
     "-X=github.com/aymaneallaoui/kafka-http-scanner/pkg/utils.Version=${finalAttrs.version}"
   ];
 
+  __darwinAllowLocalNetworking = true;
+
   meta = {
     description = "HTTP security vulnerability scanner that detects a wide range of web application vulnerabilities";
     homepage = "https://github.com/aymaneallaoui/kafka-http-scanner";
@@ -31,6 +32,5 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.mit;
     maintainers = with lib.maintainers; [ fab ];
     mainProgram = "http-scanner";
-    broken = stdenv.hostPlatform.isDarwin;
   };
 })
