@@ -54,6 +54,12 @@ stdenv.mkDerivation (finalAttrs: {
   # clang rejects old-style function definitions in C23
   env.NIX_CFLAGS_COMPILE = "-std=gnu17";
 
+  # The defaults are $out/conf/uucp, which can't be written to, and /usr/lib/uucp.
+  configureFlags = [
+    "--with-newconfigdir=/etc/uucp"
+    "--with-oldconfigdir=/etc/uucp"
+  ];
+
   makeFlags = [ "AR:=$(AR)" ];
 
   passthru.tests.version = testers.testVersion {
