@@ -34,7 +34,7 @@ in
       mode = "0600";
     };
 
-    environment.systemPackages = with pkgs; [ targetcli-fb ];
+    environment.systemPackages = with pkgs; [ targetcli ];
 
     boot.kernelModules = [
       "configfs"
