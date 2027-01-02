@@ -37,13 +37,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "miracle-wm";
-  version = "0.12.0";
+  version = "0.13.1";
 
   src = fetchFromGitHub {
     owner = "miracle-wm-org";
     repo = "miracle-wm";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-e6JP1LeROwFi5h0gJaDQ7b5baC+CJ9bmZ81pND7+WB8=";
+    hash = "sha256-0LkI6FJOA9D8wApLP09bO2HVxHbaX1HDGvTBvvH1H7U=";
   };
 
   postPatch = ''
