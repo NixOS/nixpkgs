@@ -6,26 +6,24 @@
 }:
 buildGo127Module (finalAttrs: {
   pname = "supervisord";
-  version = "0.7.6";
+  version = "0.7.7";
 
   src = fetchFromGitHub {
     owner = "ochinchina";
     repo = "supervisord";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-l0cbkrX5Mj92IZCEeirySrvyUOvRWNJaC4W0EYBqWP0=";
+    hash = "sha256-edB/1/wWfWbDDqdhHItlzyetMTnVx9RXTVOhCXQqQ/M=";
   };
 
   __structuredAttrs = true;
 
   proxyVendor = true;
-  vendorHash = "sha256-r1almxcbVR8J49+wtgiT/DE5HUkwUl3PFusAMnjsG3c=";
+  vendorHash = "sha256-zZVl2vsXpjcrxkio09FEa9JjHxP4Qrc3EUmTFdH+2K0=";
 
   preBuild = "go mod tidy";
   subPackages = [ "." ];
 
-  # Currently broken due to version mismatch
-  # <https://github.com/ochinchina/supervisord/issues/447>
-  doInstallCheck = false;
+  doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
   versionCheckProgramArg = "version";
 
