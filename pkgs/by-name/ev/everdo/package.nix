@@ -5,10 +5,10 @@
 }:
 appimageTools.wrapType2 (finalAttrs: {
   pname = "everdo";
-  version = "1.11.9";
+  version = "1.11.15";
   src = fetchurl {
     url = "https://downloads.everdo.net/electron/Everdo-${finalAttrs.version}.AppImage";
-    hash = "sha256-67b0gSoVcCIfkFRUL3afgB6eYj5YEuvDTtQgTIwV9S0=";
+    hash = "sha256-ZrIKvUBocpomB3HQOOQcEoIdT7GydxuX0D1rNQ1o0ps=";
   };
 
   extraInstallCommands = ''
