@@ -11,6 +11,7 @@
   ngspice,
   qucsator-rf,
   qt6Packages,
+  wrapGAppsHook3,
   kernels ? [
     ngspice
     qucsator-rf
@@ -51,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
     flex
     bison
     qt6Packages.wrapQtAppsHook
+    wrapGAppsHook3 # required for FileChooser
     cmake
   ];
   buildInputs =
