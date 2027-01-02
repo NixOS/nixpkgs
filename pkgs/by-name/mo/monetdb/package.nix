@@ -13,11 +13,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "monetdb";
-  version = "11.55.9";
+  version = "11.55.11";
 
   src = fetchurl {
     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${finalAttrs.version}.tar.bz2";
-    hash = "sha256-lfWu7p88twrEYsp8XudOfAGjWn3eacFQH13bgLnYpGg=";
+    hash = "sha256-3npsuQEPuikpEFkrc+QNsHSNWBSMuVShEiimoaQWiH4=";
   };
 
   nativeBuildInputs = [
