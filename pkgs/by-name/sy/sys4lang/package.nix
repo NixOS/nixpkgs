@@ -8,7 +8,7 @@
 
 ocamlPackages.buildDunePackage (finalAttrs: {
   pname = "sys4lang";
-  version = "0.10.0";
+  version = "0.11.0";
 
   __structuredAttrs = true;
 
@@ -18,7 +18,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
     owner = "kichikuou";
     repo = "sys4lang";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-I/O1yTzmsUMVpQlzJ05OLDvADp8T01tovDQ3F5z27F8=";
+    hash = "sha256-SoTBIm8zCJ04SFQVOs1zgQ96swuIG7VNciINo+dtAPk=";
   };
 
   nativeBuildInputs = [ ocamlPackages.menhir ];
