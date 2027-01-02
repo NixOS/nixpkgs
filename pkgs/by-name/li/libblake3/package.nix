@@ -10,7 +10,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libblake3";
-  version = "1.8.8";
+  version = "1.8.9";
 
   outputs = [
     "out"
@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "BLAKE3-team";
     repo = "BLAKE3";
     tag = finalAttrs.version;
-    hash = "sha256-l8pLuZVy9U9NyiwCpC9W9XS052eHwiHAcozuPjxNKHE=";
+    hash = "sha256-cDeCznJ7dc78hDvkZat2Fl0Z4WS6SVI4Y4vue/qQ1gI=";
   };
 
   sourceRoot = finalAttrs.src.name + "/c";
