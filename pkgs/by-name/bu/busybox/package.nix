@@ -213,11 +213,17 @@ stdenv'.mkDerivation (finalAttrs: {
   postInstall = ''
     sed -e '
     1 a busybox() { '$out'/bin/busybox "$@"; }\
-    logger() { '$out'/bin/logger "$@"; }\
+    logger() { busybox logger "$@"; }\
     ' ${debianDispatcherScript} > ${outDispatchPath}
     sed -i 's|/sbin/resolvconf|"$(busybox which resolvconf)"|g' ${outDispatchPath}
     chmod 555 ${outDispatchPath}
     HOST_PATH=$out/bin patchShebangs --host ${outDispatchPath}
+    ${lib.optionalString (!enableAppletSymlinks) ''
+      sed -i "1s|^#!/bin/sh\$|#!$out/bin/busybox sh|" ${outDispatchPath}
+      test "$(head -n1 ${outDispatchPath})" = "#!$out/bin/busybox sh"
+      test "$(ls $out/bin)" = "busybox"
+    ''}
+    grep -q '^logger() { busybox logger ' ${outDispatchPath}
   '';
 
   strictDeps = true;
@@ -233,8 +239,6 @@ stdenv'.mkDerivation (finalAttrs: {
 
   doCheck = false; # Takes a while, requires extra dependencies
   passthru = {
-    shellPath = "/bin/ash";
-
     tests.withCheck = finalAttrs.finalPackage.overrideAttrs (_: {
       doCheck = true;
 
@@ -295,6 +299,9 @@ stdenv'.mkDerivation (finalAttrs: {
         popd
       '';
     });
+  }
+  // lib.optionalAttrs enableAppletSymlinks {
+    shellPath = "/bin/ash";
   };
 
   __structuredAttrs = true;
