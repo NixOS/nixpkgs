@@ -53,6 +53,7 @@ let
         if cfg.transcoding.threadCount != null then toString cfg.transcoding.threadCount else "-1"
       }</EncodingThreadCount>
       <EnableThrottling>${boolToString cfg.transcoding.throttleTranscoding}</EnableThrottling>
+      <EnableSegmentDeletion>${boolToString cfg.transcoding.deleteSegments}</EnableSegmentDeletion>
       <EnableTonemapping>${boolToString cfg.transcoding.enableToneMapping}</EnableTonemapping>
       <EnableSubtitleExtraction>${boolToString cfg.transcoding.enableSubtitleExtraction}</EnableSubtitleExtraction>
       <H264Crf>${toString cfg.transcoding.h264Crf}</H264Crf>
