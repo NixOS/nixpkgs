@@ -25,6 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-Cp7SGbufNv6qAk3ocEluj3WOlGwTh7q1evgWfaTwNtE=";
   };
 
+  patches = [
+    ./discover-tap-from-desktop.patch
+  ];
+
   strictDeps = true;
 
   nativeBuildInputs = [
