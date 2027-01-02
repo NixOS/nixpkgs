@@ -1,8 +1,9 @@
 {
   lib,
-  pkgsStatic,
   fetchFromGitHub,
   python3Packages,
+  runCommand,
+  pkgsStatic,
 }:
 python3Packages.buildPythonPackage (finalAttrs: {
   pname = "scuba";
@@ -37,6 +38,28 @@ python3Packages.buildPythonPackage (finalAttrs: {
     substituteInPlace setup.py \
       --replace-fail "check_call([\"make\"])" "pass"
   '';
+
+  passthru.bundled =
+    let
+      # This must be built statically because scuba will execute unknown docker environments
+      # This cannot be on the Hydra eval path.
+      scubainit = pkgsStatic.rustPlatform.buildRustPackage {
+        pname = "scubainit";
+        inherit (finalAttrs) src version;
+
+        sourceRoot = "${finalAttrs.src.name}/scubainit";
+
+        cargoHash = "sha256-YUYo2B5hzzmDeNiWUC+198Qbz+JPgUJfpAqyPWAXTRA=";
+      };
+
+      sitePath = python3Packages.python.sitePackages;
+    in
+    runCommand "scuba-bundle" { inherit (finalAttrs) meta; } ''
+      cp --reflink=auto -r -- "${finalAttrs.finalPackage}" "$out"
+      chmod -R u+w -- "$out"
+
+      cp --reflink=auto -- "${scubainit}/bin/scubainit" "$out/${sitePath}/scuba/scubainit"
+    '';
 
   meta = {
     description = "Simple Container-Utilizing Build Apparatus";
