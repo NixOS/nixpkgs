@@ -51,14 +51,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "msticpy";
-  version = "3.0.2";
+  version = "3.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "microsoft";
     repo = "msticpy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-gOhpmZGVEnuosU4MQw/GX0x2YvRcHToJW98B3vSNbPY=";
+    hash = "sha256-8oBOEQ8j4dL0Eqn7FgeqiRZUJwFsfEmbonrGXkm+IwQ=";
   };
 
   build-system = [ setuptools ];
