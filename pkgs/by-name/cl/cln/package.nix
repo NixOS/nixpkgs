@@ -7,11 +7,11 @@
 
 gccStdenv.mkDerivation rec {
   pname = "cln";
-  version = "1.3.7";
+  version = "1.3.8";
 
   src = fetchurl {
     url = "${meta.homepage}cln-${version}.tar.bz2";
-    sha256 = "sha256-fH7YR0lYM35N9btX6lF2rQNlAEy7mLYhdlvEYGoQ2Gs=";
+    sha256 = "sha256-tXq/AZPmN7ZRvCNyowT9EkFOu2NXr95sPEs4gS6I4I8=";
   };
 
   buildInputs = [ gmp ];
