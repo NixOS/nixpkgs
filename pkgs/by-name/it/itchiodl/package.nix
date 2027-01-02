@@ -23,9 +23,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   propagatedBuildInputs = with python3Packages; [
     beautifulsoup4
-    clint
     requests
   ];
+
+  pythonRemoveDeps = [ "clint" ]; # unused upstream
 
   meta = {
     homepage = "https://github.com/Emersont1/itchio";
