@@ -945,6 +945,7 @@ in
   isolate = runTest ./isolate.nix;
   isso = runTest ./isso.nix;
   jackett = runTest ./jackett.nix;
+  jay = runTest ./jay.nix;
   jellyfin = runTest ./jellyfin.nix;
   jellystat = runTest ./jellystat.nix;
   jenkins = runTest ./jenkins.nix;
