@@ -6,13 +6,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "clipp";
-  version = "1.2.3";
+  version = "1.4.0";
 
   src = fetchFromGitHub {
     owner = "muellan";
     repo = "clipp";
     rev = "v${finalAttrs.version}";
-    sha256 = "0rq80ba2krwzvcg4r2g1al88453c7lz6ziri2s1ygv8inp9r775s";
+    sha256 = "sha256-ol7T04NTZMM41E0zn1PZiZjJ9IlmtjnZiNuJ+HFgxvk=";
   };
 
   installPhase = ''
