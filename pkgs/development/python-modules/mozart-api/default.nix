@@ -18,13 +18,13 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "mozart-api";
-  version = "6.2.0.44.2";
+  version = "6.5.0.26.0";
   pyproject = true;
 
   src = fetchPypi {
     pname = "mozart_api";
     inherit (finalAttrs) version;
-    hash = "sha256-UZE80lrcmsqNoh0Cj59Neq/W6SJVUVqySRbPp+aQI3Q=";
+    hash = "sha256-QpE6EJQzGXyHABGfItLQ2hBJ/YsSPJPa44Dd98o+L9E=";
   };
 
   build-system = [ poetry-core ];
