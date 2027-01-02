@@ -1,7 +1,12 @@
 {
-  "tag": "2026-12-13",
-  "hash": "sha256-2tpyqTwKv1HHP90LDJc+Bhpvmtp4kxsGpCRkBWVDeIo=",
+  "tag": "2026-12-21",
+  "hash": "sha256-sWP4zHqd3fY50SF5GO0Qb1Uwp98n34hmFQXfDjvEBRk=",
   "plugins": {
+    "critiquebrainz": {
+      "name": "CritiqueBrainz",
+      "version": "0.1.0",
+      "description": "Reads community reviews from CritiqueBrainz for albums and artists, with a direct link to write your own."
+    },
     "deezer": {
       "name": "Deezer playlists",
       "version": "0.1.0",
@@ -27,9 +32,14 @@
       "version": "0.1.0",
       "description": "Moves finished downloads out of the Library folder into a folder of your own, named the way you name your music."
     },
+    "picard": {
+      "name": "MusicBrainz Picard",
+      "version": "0.1.0",
+      "description": "Sends albums and tracks straight to a running MusicBrainz Picard instance for manual tagging, or opens them on MusicBrainz with Picard's tagger button enabled."
+    },
     "road-trip": {
       "name": "Road Trip",
-      "version": "0.2.1",
+      "version": "0.2.3",
       "description": "Turns Google Maps directions into a playlist as long as the drive, with songs named after the towns you pass and artists from those towns, in the order you reach them."
     },
     "setlists": {
