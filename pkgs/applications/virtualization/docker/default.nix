@@ -62,6 +62,7 @@ let
       libseccomp,
       knownVulnerabilities ? [ ],
       versionCheckHook,
+      buildPackages,
     }:
     let
       docker-meta = {
@@ -324,6 +325,9 @@ let
         buildPhase = ''
           runHook preBuild
 
+          # stop sleeping and littering stdout for no reason
+          export DISABLE_WARN_OUTSIDE_CONTAINER=1
+
           export GOCACHE="$TMPDIR/go-cache"
 
           # Mimic AUTO_GOPATH
@@ -336,6 +340,9 @@ let
           make dynbinary
         ''
         + lib.optionalString withManPages ''
+          # unset GOOS and GOARCH to run on build host
+          substituteInPlace ./scripts/docs/generate-man.sh --replace-fail "go run" \
+            "CC="${lib.getExe buildPackages.stdenv.cc}" LD="${lib.getExe' buildPackages.stdenv.cc "ld"}" GOOS= GOARCH= go run"
           make manpages
         ''
         + ''
