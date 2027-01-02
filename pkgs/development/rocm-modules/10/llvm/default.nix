@@ -15,7 +15,11 @@
   glibc,
   libffi,
   libxml2,
+  spirv-headers,
+  spirv-tools,
+  cmake,
   removeReferencesTo,
+  callPackage,
   # Build compilers and stdenv suitable for profiling
   # leaving compressed line tables (-g1 -gz) unstripped
   # TODO: Should also apply to downstream packages which use rocmClangStdenv?
@@ -162,6 +166,7 @@ let
         rocm-toolchain
         rocmClangStdenv
         openmp
+        spirv-llvm-translator
         ;
     };
   sysrootCompiler =
@@ -228,7 +233,7 @@ let
         echo 'export CXX=clang++' >> $out/nix-support/setup-hook
       '';
   tablegenUsage = x: !(lib.strings.hasInfix "llvm-tblgen" x);
-  llvmTargetsFlag = "-DLLVM_TARGETS_TO_BUILD=AMDGPU;${
+  llvmTargetsFlag = "-DLLVM_TARGETS_TO_BUILD=AMDGPU;SPIRV;${
     {
       "x86_64" = "X86";
       "aarch64" = "AArch64";
@@ -318,6 +323,13 @@ overrideLlvmPackagesRocm (s: {
     postFixup = ''
       ${old.postFixup or ""}
       find $lib -type f -exec remove-references-to -t ${refsToRemove} {} +
+    '';
+    # nixpkgs llvm moves llvm-config into $dev, confusing python3Packages.lit that expects
+    # it and other tools in $out found via LLVM_TOOLS_BINARY_DIR
+    postInstall = ''
+      ${old.postInstall or ""}
+      cp -p $dev/bin/llvm-config $out/bin/
+      remove-references-to -t "$dev" $out/bin/llvm-config
     '';
     meta = old.meta // llvmMeta;
   });
@@ -426,6 +438,8 @@ overrideLlvmPackagesRocm (s: {
         compiler-rt.out
         openmp.out
         openmp.dev
+        # amd-llvm-spirv: spawned by amdgcn-link for --offload-arch=amdgcnspirv
+        spirv-llvm-translator
       ]
       ++ lib.optionals withLibcxx [
         libcxx
@@ -493,4 +507,10 @@ overrideLlvmPackagesRocm (s: {
   # AMD has a separate MLIR impl which we package under rocmPackages.rocmlir
   # It would be an error to rely on the original mlir package from this scope
   mlir = null;
+  spirv-llvm-translator = callPackage ./spirv-llvm-translator.nix {
+    stdenv = stdenvToBuildRocmLlvm;
+    llvm = s.final.llvm;
+    spirv-llvm-translator = s.final.spirv-llvm-translator;
+    inherit version rocmLlvmVersion;
+  };
 })

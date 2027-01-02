@@ -33,7 +33,7 @@ let
 in
 makeImpureTest {
   name = "hiprtc-type-traits";
-  testedPackage = "rocmPackages.clr";
+  testedPackage = "rocmPackages_10.clr";
 
   sandboxPaths = [
     "/sys"
