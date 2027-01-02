@@ -25,6 +25,7 @@
   unzip,
   ncurses,
   curl,
+  runCommand,
 }:
 
 let
@@ -62,7 +63,7 @@ let
   ];
 in
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "julia";
 
   inherit version patches;
@@ -142,7 +143,12 @@ stdenv.mkDerivation rec {
     "OPENBLAS_DYNAMIC_ARCH=1"
   ]
   ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-    "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
+    (
+      if stdenv.hostPlatform.isDarwin then
+        "JULIA_CPU_TARGET=generic;apple-m1,clone_all"
+      else
+        "JULIA_CPU_TARGET=generic;cortex-a57;thunderx2t99;carmel,clone_all;apple-m1,base(3);neoverse-512tvb,base(3)"
+    )
   ];
 
   postInstall = ''
@@ -163,30 +169,58 @@ stdenv.mkDerivation rec {
     codesign -s - --force --entitlements ./contrib/mac/app/Entitlements.plist $out/bin/julia
   '';
 
-  # tests are flaky for aarch64-linux on hydra
-  # some tests not working on aarch64-darwin for unrelated reasons
-  doInstallCheck =
-    stdenv.hostPlatform.isLinux
-    && (lib.versionAtLeast version "1.10" || !stdenv.hostPlatform.isAarch64);
+  doInstallCheck = true;
 
   preInstallCheck = ''
-    export JULIA_TEST_USE_MULTIPLE_WORKERS="true"
-    # Some tests require read/write access to $HOME.
-    # And $HOME cannot be equal to $TMPDIR as it causes test failures
     export HOME=$(mktemp -d)
   '';
 
   installCheckPhase = ''
     runHook preInstallCheck
-    # Command lifted from `test/Makefile`.
-    $out/bin/julia \
-      --check-bounds=yes \
-      --startup-file=no \
-      --depwarn=error \
-      $out/share/julia/test/runtests.jl \
-      --skip internet_required ${toString skip_tests}
+    $out/bin/julia --startup-file=no -e '
+      using Test, LinearAlgebra, Dates, SHA
+      @test 1 + 1 == 2
+      @test det([1.0 2.0; 3.0 4.0]) ≈ -2.0
+      @test Dates.year(Date(2026, 1, 1)) == 2026
+      @test length(sha256("julia")) == 32
+    '
     runHook postInstallCheck
   '';
+
+  passthru.tests = {
+    testsuite =
+      runCommand "julia-${version}-testsuite"
+        {
+          nativeBuildInputs = [ finalAttrs.finalPackage ];
+          # Tests are flaky on aarch64-darwin for unrelated reasons
+          meta.platforms = lib.platforms.linux;
+        }
+        ''
+          export JULIA_TEST_USE_MULTIPLE_WORKERS="true"
+          if [ -n "''${NIX_BUILD_CORES:-}" ] && [ "$NIX_BUILD_CORES" -gt 0 ]; then
+            export JULIA_CPU_THREADS="$NIX_BUILD_CORES"
+          fi
+          export JULIA_TEST_MAXRSS_MB=2048
+          # Some tests require read/write access to $HOME.
+          # And $HOME cannot be equal to $TMPDIR as it causes test failures
+          export HOME=$(mktemp -d)
+          # Some tests (e.g. relocatedepot.jl) and runtests.jl (results_*.json) write
+          # into @__DIR__, while Compiler tests look up ../Compiler relative to it.
+          testroot=$(mktemp -d)
+          ln -s ${finalAttrs.finalPackage}/share/julia/* "$testroot/"
+          rm "$testroot/test"
+          cp -r ${finalAttrs.finalPackage}/share/julia/test "$testroot/test"
+          chmod -R u+w "$testroot/test"
+          # Command lifted from `test/Makefile`.
+          julia \
+            --check-bounds=yes \
+            --startup-file=no \
+            --depwarn=error \
+            "$testroot/test/runtests.jl" \
+            --skip internet_required ${toString skip_tests}
+          touch $out
+        '';
+  };
 
   dontStrip = true;
 
@@ -218,4 +252,4 @@ stdenv.mkDerivation rec {
     ];
   }
   // extraMeta;
-}
+})
