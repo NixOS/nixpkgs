@@ -9852,6 +9852,10 @@ self: super: with self; {
 
   libasyncns = callPackage ../development/python-modules/libasyncns { inherit (pkgs) libasyncns; };
 
+  libwiipy = callPackage ../development/python-modules/libwiipy { };
+
+  libtwlpy = callPackage ../development/python-modules/libtwlpy { };
+
   libcap_ng = callPackage (
     {
       python,
