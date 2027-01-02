@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "analog";
-  version = "6.0.18";
+  version = "6.0.20";
 
   src = fetchFromGitHub {
     owner = "c-amie";
     repo = "analog-ce";
     tag = finalAttrs.version;
-    hash = "sha256-NCturEibnpl6+paUZezksHzP33WtAzfIolvBLeEHXjY=";
+    hash = "sha256-U9gvnra9B8VP5ckbr72uunpM3vJ9g3F8gAHp/4RUlBI=";
   };
 
   buildInputs = [
