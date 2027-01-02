@@ -764,16 +764,13 @@ rec {
     :::
   */
   normalizePath =
-    let
-      startsWithSlash = hasSuffix "/";
-    in
     s:
     if isPath s then
       throw ''
         lib.strings.normalizePath: The argument (${toString s}) is a path value, but only strings are supported.
             Path values are always normalised in Nix, so there's no need to call this function on them.''
     else
-      foldl' (x: y: if y == "/" && startsWithSlash x then x else x + y) "" (stringToCharacters s);
+      addContextFrom s (concatStringsSep "/" (filter isString (split "/+" s)));
 
   /**
     Depending on the boolean `cond`, return either the given string
@@ -1218,7 +1215,7 @@ rec {
       toEscape = removeAttrs asciiTable unreserved;
     in
     replaceStrings (attrNames toEscape) (
-      mapAttrsToList (_: c: "%${fixedWidthString 2 "0" (toHexString c)}") toEscape
+      map (c: "%${fixedWidthString 2 "0" (toHexString c)}") (attrValues toEscape)
     );
 
   /**
@@ -1697,7 +1694,7 @@ rec {
           ) true) separators
         );
 
-        first = if length parts > 0 then toLower (head parts) else "";
+        first = if parts != [ ] then toLower (head parts) else "";
         rest = if length parts > 1 then map toSentenceCase (tail parts) else [ ];
       in
       concatStrings ([ first ] ++ rest);
