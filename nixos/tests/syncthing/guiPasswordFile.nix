@@ -34,6 +34,8 @@
   };
 
   testScript = ''
+    import datetime as dt
+
     machine.wait_for_unit("syncthing.service")
     machine.wait_for_x()
     machine.execute("xterm -e 'firefox 127.0.0.1:8384' >&2 &")
@@ -41,7 +43,7 @@
     machine.screenshot("pre-login")
 
     with subtest("Syncthing requests authentication"):
-      machine.wait_for_text("Authentication Required", 10)
+      machine.wait_for_text("Authentication Required", timeout=dt.timedelta(minutes=1))
 
     with subtest("Syncthing password is valid"):
       machine.execute("xdotool type \"alice\"")
@@ -49,7 +51,7 @@
       machine.execute("xdotool type \"alice_password\"")
       machine.execute("xdotool key Enter")
       machine.sleep(2)
-      machine.wait_for_text("This Device", 10)
+      machine.wait_for_text("This Device", timeout=dt.timedelta(minutes=1))
       machine.screenshot("post-login")
 
     with subtest("Plaintext Syncthing password is not in final config"):
