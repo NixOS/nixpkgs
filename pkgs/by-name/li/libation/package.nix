@@ -15,18 +15,18 @@
   nix-update-script,
 }:
 
-buildDotnetModule rec {
+buildDotnetModule (finalAttrs: {
   pname = "libation";
   version = "14.3.7";
 
   src = fetchFromGitHub {
     owner = "LibationOrg";
     repo = "Libation";
-    tag = "v${version}";
+    tag = "v${finalAttrs.version}";
     hash = "sha256-lO7TkX9c2Qj7f324PmZ70VI/dcKeuznMUJldEsGbj3I=";
   };
 
-  sourceRoot = "${src.name}/Source";
+  sourceRoot = "${finalAttrs.src.name}/Source";
 
   dotnet-sdk = dotnetCorePackages.sdk_10_0_1xx;
 
@@ -79,7 +79,7 @@ buildDotnetModule rec {
   passthru.updateScript = nix-update-script { };
 
   meta = {
-    changelog = "https://github.com/LibationOrg/Libation/releases/tag/v${version}";
+    changelog = "https://github.com/LibationOrg/Libation/releases/tag/v${finalAttrs.version}";
     description = "Audible audiobook manager";
     homepage = "https://github.com/LibationOrg/Libation";
     license = lib.licenses.gpl3Plus;
@@ -90,4 +90,4 @@ buildDotnetModule rec {
       theCapypara
     ];
   };
-}
+})
