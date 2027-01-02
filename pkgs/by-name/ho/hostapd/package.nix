@@ -12,11 +12,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "hostapd";
-  version = "2.12";
+  version = "2.12.2";
 
   src = fetchurl {
     url = "https://w1.fi/releases/hostapd-${finalAttrs.version}.tar.gz";
-    sha256 = "sha256-9DUCVhwoukerd+GOGpc9BzYcaMyLFBeOYZvVeWtw6r0=";
+    sha256 = "sha256-9SiGRzKNdhxhiSmls/ASq1NLuq/1l5dfT1MzISbjH0Q=";
   };
 
   nativeBuildInputs = [ pkg-config ];
