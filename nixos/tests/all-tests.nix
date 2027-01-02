@@ -1498,10 +1498,6 @@ in
     inherit runTest;
     php = pkgs.php;
   };
-  php82 = import ./php/default.nix {
-    inherit runTest;
-    php = pkgs.php82;
-  };
   php83 = import ./php/default.nix {
     inherit runTest;
     php = pkgs.php83;
