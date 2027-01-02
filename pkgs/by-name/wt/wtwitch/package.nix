@@ -24,13 +24,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "wtwitch";
-  version = "2.6.3";
+  version = "2.7.0";
 
   src = fetchFromCodeberg {
     owner = "krathalan";
     repo = "wtwitch";
     tag = finalAttrs.version;
-    hash = "sha256-2YLBuxGwGkav3zB2qMqM6yRXf7ZLqgULoJV4s5p+hSw=";
+    hash = "sha256-O7cUcB5DJMZh6T2vw8VgUWLsDcXMbgHTPyfxJ5nkA4o=";
   };
 
   # hardcode SCRIPT_NAME because #150841
