@@ -365,6 +365,8 @@ in
   bitbox-bridge = runTest ./bitbox-bridge.nix;
   bitcoind = runTest ./bitcoind.nix;
   bittorrent = runTest ./bittorrent.nix;
+  bitwarden-directory-connector = runTest ./bitwarden-directory-connector.nix;
+  bitwarden-directory-connector-cli = runTest ./bitwarden-directory-connector-cli.nix;
   blockbook-frontend = runTest ./blockbook-frontend.nix;
   blocky = runTest ./blocky.nix;
   bluesky-pds = runTest ./bluesky-pds.nix;
