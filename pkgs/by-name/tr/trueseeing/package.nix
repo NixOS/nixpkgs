@@ -20,6 +20,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
     flit-core
   ];
 
+  pythonRelaxBuildSystem = [ "flit-core" ];
+
   pythonRelaxDeps = true;
 
   dependencies = with python3.pkgs; [
