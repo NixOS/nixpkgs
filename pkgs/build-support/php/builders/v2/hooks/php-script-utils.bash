@@ -4,7 +4,7 @@ declare -g version
 declare -g -i composerStrictValidation="${composerStrictValidation:-0}"
 
 setComposerRootVersion() {
-  if [[ -n $version ]]; then
+  if [[ -n "${version-}" ]]; then
     echo -e "\e[32mSetting COMPOSER_ROOT_VERSION to $version\e[0m"
     export COMPOSER_ROOT_VERSION="$version"
   fi

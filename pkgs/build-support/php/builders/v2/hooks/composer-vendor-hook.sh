@@ -25,13 +25,11 @@ composerVendorConfigureHook() {
 
   setComposerRootVersion
 
-  if [[ -f "composer.lock" ]]; then
+  if [[ -e "${composerLock-}" ]]; then
+    echo -e "\e[32mUsing provided 'composer.lock' from: ${composerLock}\e[0m"
+    install -Dm644 "${composerLock}" ./composer.lock
+  elif [[ -f "composer.lock" ]]; then
     echo -e "\e[32mFound 'composer.lock' in source root.\e[0m"
-  fi
-
-  if [[ -e "$composerLock" ]]; then
-    echo -e "\e[32mUsing provided 'composer.lock' from: $composerLock\e[0m"
-    install -Dm644 "$composerLock" ./composer.lock
   fi
 
   if [[ ! -f "composer.lock" ]]; then

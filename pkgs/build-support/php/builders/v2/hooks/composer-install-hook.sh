@@ -30,7 +30,7 @@ composerInstallConfigureHook() {
 
   setComposerRootVersion
 
-  if [[ ! -e "${composerVendor}" ]]; then
+  if [[ ! -e "${composerVendor-}" ]]; then
     echo -e "\e[31mERROR: The 'composerVendor' attribute is missing or invalid.\e[0m" >&2
     exit 1
   fi
