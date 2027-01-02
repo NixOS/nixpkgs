@@ -7,13 +7,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "eventstat";
-  version = "0.06.00";
+  version = "0.06.01";
 
   src = fetchFromGitHub {
     owner = "ColinIanKing";
     repo = "eventstat";
     rev = "V${finalAttrs.version}";
-    hash = "sha256-lCtXILpZn1/laRnsfE5DlQQQKKvfHxOJu87SkpWKeTE=";
+    hash = "sha256-BiXWn6C8nrZr5fxZJSjt2GUoPZ7mVg2GGXz+6SJ1hm8=";
   };
 
   buildInputs = [ ncurses ];
