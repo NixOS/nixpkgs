@@ -9,14 +9,14 @@
 
 buildPythonPackage rec {
   pname = "hiyapyco";
-  version = "0.7.0";
+  version = "0.7.1";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "zerwes";
     repo = "hiyapyco";
     tag = "release-${version}";
-    hash = "sha256-uF5DblAg4q8L1tZKopcjJ14NIQVQF5flNHdZ/jnw71M=";
+    hash = "sha256-BVG16r9q6/EELCXMZ669RQ7mcaKznxvm4GZToIIkQ44=";
   };
 
   nativeBuildInputs = [ setuptools ];
