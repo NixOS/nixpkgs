@@ -36,8 +36,24 @@
   yyjson,
   versionCheckHook,
   nix-update-script,
+  # Additional Python packages to make available to Siril's runtime virtual
+  # environment. Override with e.g.
+  # `siril.override { extraPythonPackages = ps: [ ps.onnxruntime ps.torch ]; }`.
+  extraPythonPackages ? (_: [ ]),
 }:
 
+let
+  python = python3.withPackages (
+    ps:
+    (with ps; [
+      numpy
+      packaging
+      pyqt6
+      requests
+    ])
+    ++ extraPythonPackages ps
+  );
+in
 stdenv.mkDerivation (finalAttrs: {
   pname = "siril";
   version = "1.4.6";
@@ -48,6 +64,16 @@ stdenv.mkDerivation (finalAttrs: {
     tag = finalAttrs.version;
     hash = "sha256-LzApdTZTCGdsrWyiev9P1mR3fWN5D0jLI0jOeIX/fp4=";
   };
+
+  patches = [
+    # Refresh the bundled scripts path stored in the config file, as it
+    # contains an absolute store path that changes on every update.
+    ./refresh-bundled-scripts-path.patch
+    # Create the Python venv with --system-site-packages so it can reuse the
+    # interpreter's own numpy and other prebuilt binary modules, and rebuild
+    # it when the selected interpreter (or its store path) changes.
+    ./use-system-site-packages.patch
+  ];
 
   nativeBuildInputs = [
     meson
@@ -86,13 +112,13 @@ stdenv.mkDerivation (finalAttrs: {
     yyjson
   ];
 
-  propagatedBuildInputs = [ python3 ];
+  propagatedBuildInputs = [ python ];
 
   # Necessary because project uses default build dir for flatpaks/snaps
   mesonBuildDir = "nixbld";
 
   preFixup = ''
-    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ python3 ]})
+    gappsWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ python ]})
   '';
 
   nativeInstallCheckInputs = [
