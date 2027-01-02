@@ -457,6 +457,16 @@ class BaseMachine(ABC):
         """Shutdown the machine gracefully, waiting for it to exit."""
         ...
 
+    @abstractmethod
+    def release(self) -> None:
+        """Stop the machine immediately, at the end of the test."""
+        ...
+
+    @abstractmethod
+    def ssh_backdoor_command(self) -> str:
+        """Return the command that opens an SSH session to the machine."""
+        ...
+
     @staticmethod
     def _systemctl_command(q: str, user: str | None = None) -> str:
         r"""Build a `systemctl` command, or a `systemctl --user` one for `user`.
@@ -1740,7 +1750,101 @@ class QemuMachine(BaseMachine):
         self.efi_vars.write(add)
 
 
-class NspawnMachine(BaseMachine):
+class SharedKernelMachine(BaseMachine):
+    """
+    A machine that runs on the kernel of the driver.
+    """
+
+    def wait_for_x(self, timeout: Duration = dt.timedelta(minutes=15)) -> None:
+        """
+        Wait until it is possible to connect to the X server.
+        """
+        _warn_if_numeric_duration(timeout, "wait_for_x")
+
+        def check_x(_last_try: bool) -> bool:
+            status, _ = self.execute("xwininfo -root >/dev/null")
+            return status == 0
+
+        with self.nested("waiting for the X11 server"):
+            retry(check_x, as_timedelta(timeout))
+
+    @staticmethod
+    def _xdotool_command(key: str) -> str:
+        """Build the xdotool command that presses a QEMU-style key.
+
+        Literal characters get typed to avoid key syntax, e.g. "+" as a chord
+        separator:
+
+        >>> print(SharedKernelMachine._xdotool_command("a"))
+        xdotool type --clearmodifiers --delay 0 -- a
+        >>> print(SharedKernelMachine._xdotool_command("+"))
+        xdotool type --clearmodifiers --delay 0 -- +
+
+        Everything else is a key chord:
+
+        >>> print(SharedKernelMachine._xdotool_command("ctrl-alt-ret"))
+        xdotool key --clearmodifiers ctrl+alt+Return
+        >>> print(SharedKernelMachine._xdotool_command("\\n"))
+        xdotool key --clearmodifiers Return
+        """
+        if len(key) == 1 and key.isprintable():
+            return make_command(
+                ["xdotool", "type", "--clearmodifiers", "--delay", 0, "--", key]
+            )
+        return make_command(
+            ["xdotool", "key", "--clearmodifiers", xdotool_key_sequence(key)]
+        )
+
+    def send_key(
+        self,
+        key: str,
+        delay: Duration | None = dt.timedelta(milliseconds=10),
+        log: bool | None = True,
+    ) -> None:
+        _warn_if_numeric_duration(delay, "send_key")
+        context = self.nested(f"sending key {repr(key)}") if log else nullcontext()
+        with context:
+            self.succeed(self._xdotool_command(key))
+            if delay is not None:
+                time.sleep(as_seconds(delay))
+
+    @contextmanager
+    def _managed_screenshot(self) -> Generator[Path]:
+        # xwd writes inside the machine and xwdtopnm reads on the host, so
+        # the intermediate files must live in their shared directory.
+        with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
+            shared_path = Path(shared_td)
+            xwd_path = shared_path / "screen.xwd"
+            ppm_path = shared_path / "screen.ppm"
+            machine_xwd_path = Path("/tmp/shared") / shared_path.name / xwd_path.name
+
+            self.succeed(
+                make_command(
+                    [
+                        "xwd",
+                        "-root",
+                        "-silent",
+                        "-out",
+                        machine_xwd_path,
+                    ]
+                )
+            )
+            with ppm_path.open("wb") as ppm:
+                ret = subprocess.run(["xwdtopnm", xwd_path], stdout=ppm)
+            if ret.returncode != 0:
+                raise MachineError(
+                    f"{self.name}: Cannot convert screenshot (xwdtopnm returned code {ret.returncode})"
+                )
+            yield ppm_path
+
+    def requires_sync(self) -> bool:
+        # The machine uses the page cache of the host, thus the host sees its
+        # writes without a sync. sync() is not namespaced: it waits for the
+        # writeback of all disks of the host.
+        return False
+
+
+class NspawnMachine(SharedKernelMachine):
     """
     A handle to a systemd-nspawn container machine with this name, that also
     knows how to manage the machine lifecycle with the help of a start script / command.
@@ -1809,88 +1913,6 @@ class NspawnMachine(BaseMachine):
 
         self.machine_sock_path = self.tmp_dir / f"{self.name}-nspawn.sock"
 
-    def wait_for_x(self, timeout: Duration = dt.timedelta(minutes=15)) -> None:
-        """
-        Wait until it is possible to connect to the X server.
-        """
-        _warn_if_numeric_duration(timeout, "wait_for_x")
-
-        def check_x(_last_try: bool) -> bool:
-            status, _ = self.execute("xwininfo -root >/dev/null")
-            return status == 0
-
-        with self.nested("waiting for the X11 server"):
-            retry(check_x, as_timedelta(timeout))
-
-    @staticmethod
-    def _xdotool_command(key: str) -> str:
-        """Build the xdotool command that presses a QEMU-style key.
-
-        Literal characters get typed to avoid key syntax, e.g. "+" as a chord
-        separator:
-
-        >>> print(NspawnMachine._xdotool_command("a"))
-        xdotool type --clearmodifiers --delay 0 -- a
-        >>> print(NspawnMachine._xdotool_command("+"))
-        xdotool type --clearmodifiers --delay 0 -- +
-
-        Everything else is a key chord:
-
-        >>> print(NspawnMachine._xdotool_command("ctrl-alt-ret"))
-        xdotool key --clearmodifiers ctrl+alt+Return
-        >>> print(NspawnMachine._xdotool_command("\\n"))
-        xdotool key --clearmodifiers Return
-        """
-        if len(key) == 1 and key.isprintable():
-            return make_command(
-                ["xdotool", "type", "--clearmodifiers", "--delay", 0, "--", key]
-            )
-        return make_command(
-            ["xdotool", "key", "--clearmodifiers", xdotool_key_sequence(key)]
-        )
-
-    def send_key(
-        self,
-        key: str,
-        delay: Duration | None = dt.timedelta(milliseconds=10),
-        log: bool | None = True,
-    ) -> None:
-        _warn_if_numeric_duration(delay, "send_key")
-        context = self.nested(f"sending key {repr(key)}") if log else nullcontext()
-        with context:
-            self.succeed(self._xdotool_command(key))
-            if delay is not None:
-                time.sleep(as_seconds(delay))
-
-    @contextmanager
-    def _managed_screenshot(self) -> Generator[Path]:
-        # xwd writes inside the container and xwdtopnm reads on the host, so
-        # the intermediate files must live in their shared directory.
-        with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
-            shared_path = Path(shared_td)
-            xwd_path = shared_path / "screen.xwd"
-            ppm_path = shared_path / "screen.ppm"
-            machine_xwd_path = Path("/tmp/shared") / shared_path.name / xwd_path.name
-
-            self.succeed(
-                make_command(
-                    [
-                        "xwd",
-                        "-root",
-                        "-silent",
-                        "-out",
-                        machine_xwd_path,
-                    ]
-                )
-            )
-            with ppm_path.open("wb") as ppm:
-                ret = subprocess.run(["xwdtopnm", xwd_path], stdout=ppm)
-            if ret.returncode != 0:
-                raise MachineError(
-                    f"{self.name}: Cannot convert screenshot (xwdtopnm returned code {ret.returncode})"
-                )
-            yield ppm_path
-
     def ssh_backdoor_command(self) -> str:
         # documented in systemd-ssh-generator(8) and https://systemd.io/CONTAINER_INTERFACE/
         socket_path = f"/run/systemd/nspawn/{self.name}/unix-export/ssh"
@@ -1923,12 +1945,6 @@ class NspawnMachine(BaseMachine):
 
     def is_up(self) -> bool:
         return self.process is not None
-
-    def requires_sync(self) -> bool:
-        # The container uses the page cache of the host, thus the host sees its
-        # writes without a sync. sync() is not namespaced: it waits for the
-        # writeback of all disks of the host.
-        return False
 
     @staticmethod
     def _parse_sd_notify(data: bytes) -> tuple[bool, int | None]:
@@ -2217,8 +2233,109 @@ class NspawnMachine(BaseMachine):
             self._reset_notify_state()
 
 
+class BootedMachine(SharedKernelMachine):
+    """
+    A handle to the system that runs the driver: the driver and the system
+    share one kernel, and the init of the system is PID 1.
+    """
+
+    def __init__(
+        self,
+        out_dir: Path,
+        name: str,
+        start_script: Path,
+        tmp_dir: Path,
+        logger: AbstractLogger,
+        callbacks: list[Callable] | None = None,
+    ):
+        super().__init__(
+            out_dir=out_dir,
+            name=name,
+            tmp_dir=tmp_dir,
+            logger=logger,
+            callbacks=callbacks,
+            keep_machine_state=False,
+        )
+        self.system = start_script.parent
+        self.booted = False
+
+    @cached_property
+    def get_systemd_process(self) -> int:
+        """Block until systemd accepts commands, and return its PID."""
+        start_time = time.monotonic()
+        while not Path("/run/systemd/private").exists():
+            if time.monotonic() - start_time > 300:
+                raise MachineError(f"{self.name}: systemd did not start")
+            time.sleep(0.1)
+        return 1
+
+    def start(self) -> None:
+        if self.booted:
+            return
+        _ = self.get_systemd_process
+        booted = Path("/run/booted-system").resolve()
+        if booted != self.system.resolve():
+            raise MachineError(
+                f"{self.name}: the driver does not run in the system of this machine "
+                f"(booted: {booted}, expected: {self.system}). "
+                "Build the test derivation, which runs the driver in the VM."
+            )
+        # Wait for `basic.target`; QEMU only starts after it too.
+        cp = subprocess.run(
+            [str(self.system / "sw/bin/systemctl"), "start", "basic.target"],
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+        if cp.returncode != 0:
+            self.log(f"basic.target did not start: {cp.stderr.strip()}")
+        shared = Path("/tmp/shared")
+        if not shared.exists():
+            shared.symlink_to(self.shared_dir)
+        self.booted = True
+        self.log("systemd is up")
+
+    def is_up(self) -> bool:
+        return self.booted
+
+    def _execute(
+        self,
+        command: str,
+        check_return: bool = True,
+        check_output: bool = True,
+        timeout: dt.timedelta | None = dt.timedelta(minutes=15),
+    ) -> tuple[int, str]:
+        self.start()
+        command = (
+            "set -eo pipefail; "
+            "export USER=root HOME=/root DISPLAY=:0.0; "
+            f"source /etc/profile; set -u; {command}"
+        )
+        cp = subprocess.run(
+            ["/bin/sh", "-c", command],
+            env={},
+            timeout=timeout.total_seconds() if timeout is not None else None,
+            stdout=subprocess.PIPE,
+            text=True,
+        )
+        return (cp.returncode, cp.stdout)
+
+    def ssh_backdoor_command(self) -> str:
+        raise MachineError(f"{self.name}: a booted machine has no SSH backdoor")
+
+    def release(self) -> None:
+        pass
+
+    def shutdown(self) -> None:
+        # Shutting down the system also stops the driver.
+        self.log("a booted machine cannot shut down")
+
+    def wait_for_shutdown(self, timeout: dt.timedelta | None = None) -> None:
+        self.log("a booted machine cannot shut down")
+
+
 class MachineDeprecationWrapper:
-    def __init__(self, msg: str, machine: QemuMachine | NspawnMachine):
+    def __init__(self, msg: str, machine: BaseMachine):
         self.msg = msg
         self.machine = machine
 

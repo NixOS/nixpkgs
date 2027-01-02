@@ -25,6 +25,7 @@ from test_driver.errors import MachineError, RequestedAssertionFailed
 from test_driver.logger import AbstractLogger
 from test_driver.machine import (
     BaseMachine,
+    BootedMachine,
     MachineDeprecationWrapper,
     NspawnMachine,
     QemuMachine,
@@ -44,6 +45,8 @@ class NodeConfiguration(BaseModel):
 class DriverConfiguration(BaseModel):
     vms: dict[str, NodeConfiguration]
     containers: dict[str, NodeConfiguration]
+    # the system running rewindvm (at most one)
+    rewind: dict[str, NodeConfiguration] = {}
     vlans: list[int]
     global_timeout: dt.timedelta
     enable_ssh_backdoor: bool
@@ -170,6 +173,7 @@ class Driver:
     vlans: list[VLan] = []
     machines_qemu: list[QemuMachine] = []
     machines_nspawn: list[NspawnMachine] = []
+    machines_rewind: list[BootedMachine] = []
     polling_conditions: list[PollingCondition]
     race_timer: threading.Timer
     keep_machine_state: bool
@@ -233,6 +237,18 @@ class Driver:
                 ),
             )
             for name, vm_config in self.config.vms.items()
+        ]
+
+        self.machines_rewind = [
+            BootedMachine(
+                name=name,
+                start_script=rewind_config.start_script,
+                tmp_dir=tmp_dir,
+                logger=self.logger,
+                callbacks=[self.check_polling_conditions],
+                out_dir=self.out_dir,
+            )
+            for name, rewind_config in self.config.rewind.items()
         ]
 
         if self.config.containers and in_nix_sandbox():
@@ -303,8 +319,12 @@ class Driver:
             )  # set up /etc/machine-id
 
     @property
-    def machines(self) -> list[QemuMachine | NspawnMachine]:
-        machines = self.machines_qemu + self.machines_nspawn
+    def machines(self) -> list[BaseMachine]:
+        machines: list[BaseMachine] = [
+            *self.machines_qemu,
+            *self.machines_nspawn,
+            *self.machines_rewind,
+        ]
         # Sort the machines by name for consistency with `nodesAndContainers` in <nixos/lib/testing/network.nix>.
         machines.sort(key=lambda machine: machine.name)
         return machines
@@ -352,6 +372,7 @@ class Driver:
             machines=self.machines,
             machines_qemu=self.machines_qemu,
             machines_nspawn=self.machines_nspawn,
+            machines_rewind=self.machines_rewind,
             vlans=self.vlans,
             driver=self,
             log=self.logger,
@@ -367,13 +388,14 @@ class Driver:
             BaseMachine=BaseMachine,  # for typing
             QemuMachine=QemuMachine,  # for typing
             NspawnMachine=NspawnMachine,  # for typing
+            BootedMachine=BootedMachine,  # for typing
             t=AssertionTester(),
             debug=self.debug,
             dump_machine_ssh=self.dump_machine_ssh,
         )
-        machine_symbols: dict[
-            str, QemuMachine | NspawnMachine | MachineDeprecationWrapper
-        ] = {pythonize_name(m.name): m for m in self.machines}
+        machine_symbols: dict[str, BaseMachine | MachineDeprecationWrapper] = {
+            pythonize_name(m.name): m for m in self.machines
+        }
         # If there's exactly one machine, make it available under the name
         # "machine", even if it's not called that.
         if len(self.machines) == 1 and "machine" not in machine_symbols:
@@ -480,8 +502,14 @@ class Driver:
                 except Exception as e:
                     errors.append((machine.name, e))
 
+            # set up the network before containers connect to it
+            for machine in self.machines_rewind:
+                start_machine(machine)
+
             threads = []
             for machine in self.machines:
+                if machine in self.machines_rewind:
+                    continue
                 # Create a thread for each machine's start method
                 t = threading.Thread(
                     target=start_machine,

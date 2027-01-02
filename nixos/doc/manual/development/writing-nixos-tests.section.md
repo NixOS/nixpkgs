@@ -196,6 +196,41 @@ Use the Nix option
 and/or the module [`programs.nix-required-mounts`](#opt-programs.nix-required-mounts.enable) on the host
 to add additional paths to the sandbox.
 
+#### Running tests in Rewind VM {#ssec-nixos-test-rewind}
+
+A machine in [`rewindvms`](#test-opt-rewindvms) runs in [Rewind VM](https://github.com/fzakaria/rewindvm), a deterministic VM.
+The VM boots the system of the machine, and the test script runs as root in that system.
+Each run of the test on the same [`rewind.vm`](#test-opt-rewind.vm) gives the same result, so a test that fails because of a race fails each time.
+Use a different seed or `rewind.vm.schedule` to try a different run.
+
+```nix
+{
+  rewindvms.machine = {
+    services.openssh.enable = true;
+  };
+}
+```
+
+To run the test, build its attribute `<vendor>.<seed>`, where `<vendor>` is the CPU vendor of the builder, `amd` or `intel`, and `<seed>` is a number from 0 to 16:
+
+```ShellSession
+$ nix-build -A nixosTests.nixos-test-driver.rewind.amd.0
+```
+
+The VM runs one system, so `rewindvms` can have just one machine, and the test has no `nodes`.
+The [`containers`](#test-opt-containers) of the test run in the VM.
+The machine runs Rewind VM's kernel, which does not support `boot.kernelPackages` or `boot.kernelModules`.
+The VM has one vCPU, and a thread gives it up only when the thread makes a system call that Rewind VM sees. Programs that spin while they await other threads hang the test.
+The VM has no network device: each interface of the machine is a veth, connected to the bridge of its VLAN, where the containers connect too. The machine and the containers reach each other at their addresses, as nodes do.
+
+Run results differ by CPU vendor, so the vendor is part of the test derivation. To set the vendor and seed in the test, use [`rewind.vm.cpuVendor`](#test-opt-rewind.vm.cpuVendor) and `rewind.vm.seed`.
+Rewind VM tests need system features `kvm` and `rewind-<vendor>`, where `<vendor>` is the CPU vendor.
+On a NixOS builder, add the feature for its CPU, for example with `nix.settings.extra-system-features = [ "rewind-intel" ];`.
+The builder does not need Rewind VM installed or running: the test derivation brings its own Rewind VM, which uses `/dev/kvm` in the build sandbox.
+
+With [`rewind.vm.clock`](#test-opt-rewind.vm.clock) set to `"branches"`, Rewind VM reads the performance counters of the builder in `/sys`. The builder's [`sandbox-paths`](https://nix.dev/manual/nix/stable/command-ref/conf-file#conf-sandbox-paths) then need `/sys/bus/event_source` and the `/sys/devices/<pmu>` directories it links to. On NixOS, the `programs.rewind.enable` option of [Rewind VM's own NixOS module](https://github.com/fzakaria/rewindvm/blob/main/nix/module.nix) adds these.
+An AMD Zen builder also needs a workaround that makes its branch counter exact, and `/run/rewind` in `sandbox-paths`. The `programs.rewind.amdBranchCounterWorkaround` option of that module sets up both. See [Rewind VM's documentation of the clocks](https://rewindvm.dev/counter-time.html).
+
 #### Configuring QEMU virtual machines {#ssec-nixos-test-qemu-vms}
 
 Some options are specific to QEMU virtual machines:

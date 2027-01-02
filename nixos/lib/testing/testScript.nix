@@ -48,7 +48,7 @@ in
     testScriptString = config.testScript {
       nodes = lib.mapAttrs (
         k: v:
-        if v.virtualisation.useNixStoreImage then
+        if v.virtualisation.useNixStoreImage or false then
           # prevent infinite recursion when testScript would
           # reference v's toplevel
           config.withoutTestScriptReferences.nodesCompat.${k}

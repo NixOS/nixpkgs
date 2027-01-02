@@ -28,6 +28,7 @@ let
     ./network.nix
     ./nodes.nix
     ./pkgs.nix
+    ./rewind.nix
     ./run.nix
     ./testScript.nix
   ];

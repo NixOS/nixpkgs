@@ -56,6 +56,9 @@ in
               );
             };
           };
+          rewind = nodeConfigurationAttrs { } // {
+            default = { };
+          };
           vlans = lib.mkOption {
             internal = true;
             type = types.listOf types.ints.unsigned;
