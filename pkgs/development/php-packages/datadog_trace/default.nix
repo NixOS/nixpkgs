@@ -18,14 +18,14 @@
 
 buildPecl (finalAttrs: {
   pname = "ddtrace";
-  version = "2.1.2";
+  version = "2.1.3";
 
   src = fetchFromGitHub {
     owner = "DataDog";
     repo = "dd-trace-php";
     tag = finalAttrs.version;
     fetchSubmodules = true;
-    hash = "sha256-x/9lAXefiCTNZNDpWv5EZekguU3Ee7YACZ6LaGcRYXc=";
+    hash = "sha256-+I5lDhVhbsPVungZbqtXE34AvfC1c/OnX1uIwOGlgWs=";
   };
 
   cargoDeps = rustPlatform.fetchCargoVendor {
