@@ -1,0 +1,13 @@
+{
+  "version": "7.49.0",
+  "architectures": {
+    "x86_64": {
+      "url": "https://app.linux-packages.notion.com/flathub/7.49.0/notion-desktop-7.49.0-linux-x86_64-20f1aa554f5a.tar.gz",
+      "sha256": "20f1aa554f5a67e43af5be0f3557babfa8f6828447d408875ff78e34d231bb90"
+    },
+    "aarch64": {
+      "url": "https://app.linux-packages.notion.com/flathub/7.49.0/notion-desktop-7.49.0-linux-aarch64-9a776f184a30.tar.gz",
+      "sha256": "9a776f184a306141d60a447905d0678e314411fc1d4b7dd6b3ad792a9f353b98"
+    }
+  }
+}
