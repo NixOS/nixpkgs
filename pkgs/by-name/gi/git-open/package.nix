@@ -1,6 +1,7 @@
 {
   lib,
   stdenv,
+  bashNonInteractive,
   xdg-utils,
   gnugrep,
   fetchFromGitHub,
@@ -20,11 +21,17 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-bZOknoRMkPqm1pFFFbvrHrSi90ANLEE5fLcABYHov6Q=";
   };
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [
     installShellFiles
     makeWrapper
     pandoc
   ];
+
+  # Shebang of git-open
+  buildInputs = [ bashNonInteractive ];
 
   buildPhase = ''
     # marked-man is broken and severly outdated.

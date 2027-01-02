@@ -3,6 +3,7 @@
   stdenvNoCC,
   fetchurl,
   nixosTests,
+  bashNonInteractive,
 }:
 
 stdenvNoCC.mkDerivation rec {
@@ -13,6 +14,13 @@ stdenvNoCC.mkDerivation rec {
     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
     hash = "sha256-F4kGH3k8loPOD1DOCKR9M0TIwQWRuFZEleUzWfRKWPA=";
   };
+
+  strictDeps = true;
+  __structuredAttrs = true;
+
+  buildInputs = [
+    bashNonInteractive # Shebangs of the extension and maintenance scripts
+  ];
 
   patches = [
     # NixOS runs the update script on every start as we might need to run some migrations.
