@@ -60,6 +60,11 @@ buildPythonPackage (finalAttrs: {
     homepage = "https://github.com/mozilla/bleach";
     downloadPage = "https://github.com/mozilla/bleach/releases";
     changelog = "https://github.com/mozilla/bleach/blob/${finalAttrs.src.tag}/CHANGES";
+    # "There will be no future releases including for Python support or security fixes."
+    knownVulnerabilities = [
+      "CVE-2026-145193"
+      "CVE-2026-145194"
+    ];
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ prikhi ];
   };
