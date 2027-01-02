@@ -12,14 +12,14 @@
 
 buildPythonPackage rec {
   pname = "python-utils";
-  version = "4.2.0";
+  version = "5.0.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "WoLpH";
     repo = "python-utils";
     tag = "v${version}";
-    hash = "sha256-09srwxTzDJ12MB8qCyt9SXa9zB+nWRx+x9wWjEUIngE=";
+    hash = "sha256-fSbeFaCSQwAQaQbW0/LciqDxG23ZzyHqpOR4lxt2gWA=";
   };
 
   build-system = [ uv-build ];
