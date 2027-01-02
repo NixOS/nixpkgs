@@ -5,13 +5,13 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "ssm-session-manager-plugin";
-  version = "1.2.792.0";
+  version = "1.2.936.0";
 
   src = fetchFromGitHub {
     owner = "aws";
     repo = "session-manager-plugin";
     rev = finalAttrs.version;
-    hash = "sha256-bLoHxUKSH0AcqR1ow7X9XgUjoVLd7ccxqTsNoD9RjDE=";
+    hash = "sha256-BABDc4L8mB4SavFEoygEQ5VWb+q8JV9SBlY15HK/9dk=";
   };
 
   patches = [
@@ -42,7 +42,7 @@ buildGoModule (finalAttrs: {
   '';
 
   proxyVendor = true;
-  vendorHash = "sha256-pQAet0dYsLeXwpbCHSbqiIWXQ0mM2X/cKHqkx0BuwLY=";
+  vendorHash = "sha256-/y+hAl+UFJf2I92G4Ot6czfgr8ZCd7YyxelhUL2BrI4=";
 
   subPackages = [ "src/sessionmanagerplugin-main" ];
 
