@@ -12,13 +12,13 @@
 
 stdenv.mkDerivation {
   pname = "vgmplay-libvgm";
-  version = "0.52.0-unstable-2026-10-07";
+  version = "0.52.1-unstable-2026-12-21";
 
   src = fetchFromGitHub {
     owner = "ValleyBell";
     repo = "vgmplay-libvgm";
-    rev = "cad006c8606165e13411713c06b6846a00f6c4de";
-    hash = "sha256-lKKjNSfQjs+UOLzAn2BioXaa4vjkJWCH8w+CEO1sdhU=";
+    rev = "1ccafdfb9cc41735ef65dab764bf6451a8e07c4f";
+    hash = "sha256-e2gCF4XZaL6Ge8hxoctttwt05zYv7eS4R/amH4/IGLk=";
   };
 
   # We don't want text files in bindir
