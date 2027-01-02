@@ -3,20 +3,18 @@
   buildGo127Module,
   buildNpmPackage,
   fetchFromGitHub,
-  pkg-config,
-  sqlite,
   nix-update-script,
   nixosTests,
 }:
 
 let
-  version = "2.8.0";
+  version = "2.9.2";
 
   src = fetchFromGitHub {
     owner = "maximhq";
     repo = "bifrost";
     tag = "transports/v${version}";
-    hash = "sha256-Gse5xgnkLjdq6Vsrl3bkEOmRDS3ud9JpqVRnkk+NDDU=";
+    hash = "sha256-Z9rw68VcCFmqmyG9ibBB/KMTEaTtu0vIMSiVnbKhhUI=";
   };
 
   ui = buildNpmPackage {
@@ -24,7 +22,7 @@ let
     inherit version src;
     sourceRoot = "${src.name}/ui";
 
-    npmDepsHash = "sha256-JtaSXBfz7toZ8gF9Jjq5iveV/b5obQNhA9VvjyvDky0=";
+    npmDepsHash = "sha256-dchF87p7YyNYNWuqb1E/fyVdjQy3q8Glj60UctcXKY4=";
 
     # The default `build` script also copies its output into the Go tree, which
     # lies outside this source root; `build-enterprise` only runs the build.
@@ -46,41 +44,12 @@ buildGo127Module (finalAttrs: {
 
   modRoot = "transports";
   subPackages = [ "bifrost-http" ];
-  vendorHash = "sha256-g5gaow/qIONa9/KL9g2kWB1D0jso/hlF5uC2/YEkNAw=";
+  vendorHash = "sha256-zBXEX5Eo8LdmHGG9oyMvmCjcfh2/JpSuydsSSavZe0I=";
 
   doCheck = false;
 
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ sqlite ];
-
-  env.CGO_ENABLED = "1";
-
-  # The `transports` module references sibling modules via `replace` directives
-  # that point at relative paths inside the workspace. Re-declare them here so
-  # buildGoModule resolves them from the unpacked source tree.
-  postPatch = ''
-    cat >> transports/go.mod <<'EOF'
-
-    replace github.com/maximhq/bifrost/core => ../core
-    replace github.com/maximhq/bifrost/framework => ../framework
-    replace github.com/maximhq/bifrost/plugins/compat => ../plugins/compat
-    replace github.com/maximhq/bifrost/plugins/governance => ../plugins/governance
-    replace github.com/maximhq/bifrost/plugins/logging => ../plugins/logging
-    replace github.com/maximhq/bifrost/plugins/maxim => ../plugins/maxim
-    replace github.com/maximhq/bifrost/plugins/mocker => ../plugins/mocker
-    replace github.com/maximhq/bifrost/plugins/modelcatalogresolver => ../plugins/modelcatalogresolver
-    replace github.com/maximhq/bifrost/plugins/otel => ../plugins/otel
-    replace github.com/maximhq/bifrost/plugins/prompts => ../plugins/prompts
-    replace github.com/maximhq/bifrost/plugins/routing => ../plugins/routing
-    replace github.com/maximhq/bifrost/plugins/semanticcache => ../plugins/semanticcache
-    replace github.com/maximhq/bifrost/plugins/telemetry => ../plugins/telemetry
-    EOF
-  '';
-
-  # `goModules` inherits `postPatch` on its own, but also `preBuild`, which the
-  # module fetcher has no use for: it would pull the whole UI into the fetcher
-  # and rebuild it on every UI change.
   overrideModAttrs = _: _: {
+    # Keep UI out of module fetch dependencies
     preBuild = "";
   };
 
@@ -94,13 +63,62 @@ buildGo127Module (finalAttrs: {
   ldflags = [
     "-s"
     "-w"
-    "-X main.Version=${version}"
+    "-X main.Version=v${version}"
   ];
 
   passthru = {
     inherit ui;
+
+    # Go requires plugins to be built against identical host dependencies,
+    # so they are built inside the host module using host's vendored modules.
+    buildPlugin =
+      {
+        pname,
+        version,
+        src,
+        meta ? { },
+      }:
+      finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
+        pname = "bifrost-plugin-${pname}";
+        inherit version;
+        __intentionallyOverridingVersion = true;
+
+        inherit (finalAttrs.finalPackage) goModules;
+
+        postPatch = ''
+          cp -R --no-preserve=all ${src} transports/nix-plugin
+          rm -f transports/nix-plugin/go.{mod,sum}
+        '';
+
+        preBuild = "";
+
+        buildPhase = ''
+          runHook preBuild
+          go build -p "$NIX_BUILD_CORES" -buildmode=plugin -o ${pname}.so ./nix-plugin
+          runHook postBuild
+        '';
+
+        installPhase = ''
+          runHook preInstall
+          install -Dm444 ${pname}.so "$out/lib/bifrost/${pname}.so"
+          runHook postInstall
+        '';
+
+        passthru = { };
+
+        meta = {
+          inherit (previousAttrs.meta) platforms;
+        }
+        // meta;
+      });
+
     tests = { inherit (nixosTests) bifrost; };
-    updateScript = nix-update-script { };
+    updateScript = nix-update-script {
+      extraArgs = [
+        "--subpackage"
+        "ui"
+      ];
+    };
   };
 
   meta = {
@@ -114,7 +132,10 @@ buildGo127Module (finalAttrs: {
     homepage = "https://github.com/maximhq/bifrost";
     changelog = "https://github.com/maximhq/bifrost/releases/tag/transports/v${version}";
     license = lib.licenses.asl20;
-    maintainers = with lib.maintainers; [ ManUtopiK ];
+    maintainers = with lib.maintainers; [
+      ManUtopiK
+      Shrub24
+    ];
     mainProgram = "bifrost-http";
     platforms = lib.platforms.linux;
   };

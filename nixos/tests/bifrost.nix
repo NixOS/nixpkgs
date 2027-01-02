@@ -8,6 +8,12 @@ let
     echo '{}' > $out/datasheet
     echo '{}' > $out/model-parameters
   '';
+
+  helloWorld = pkgs.bifrost.buildPlugin {
+    pname = "hello-world";
+    inherit (pkgs.bifrost) version;
+    src = "${pkgs.bifrost.src}/examples/plugins/hello-world";
+  };
 in
 {
   name = "bifrost";
@@ -20,6 +26,13 @@ in
         pricing_url = "http://127.0.0.1:${toString pricingPort}/datasheet";
         model_parameters_url = "http://127.0.0.1:${toString pricingPort}/model-parameters";
       };
+      settings.plugins = [
+        {
+          enabled = true;
+          name = "hello-world";
+          path = "${helloWorld}/lib/bifrost/hello-world.so";
+        }
+      ];
     };
 
     systemd.services.bifrost-pricing = {
@@ -40,6 +53,9 @@ in
 
     with subtest("serves the OpenAI-compatible API"):
         machine.succeed("curl -sSf http://127.0.0.1:8080/v1/models")
+
+    with subtest("runs the hooks of a plugin from buildPlugin"):
+        machine.succeed("curl -sSf -D - -o /dev/null http://127.0.0.1:8080/v1/models | grep -i '^x-hello-world-plugin: transport-post-hook-value'")
 
     with subtest("stays up past the pricing sync"):
         machine.sleep(duration=timedelta(seconds=15))
