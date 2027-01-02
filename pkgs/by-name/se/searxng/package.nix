@@ -12,14 +12,14 @@ let
 in
 python.pkgs.buildPythonPackage (finalAttrs: {
   pname = "searxng";
-  version = "0-unstable-2026-12-12";
+  version = "0-unstable-2027-01-02";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "searxng";
     repo = "searxng";
-    rev = "24d2ed53d4df3d2693700beae5c2db3a610e67e3";
-    hash = "sha256-UUCYq7VbEhBKBByWzTl1n3OXbsS208/0ciJ2taPylYM=";
+    rev = "010a6fd67591e78e3f5fa5c31dc0f55d44e81982";
+    hash = "sha256-FkRid/P2KeOhcvh2YnUe6l7pt8D4eVZA2kN2j9Gib7g=";
   };
 
   postPatch = ''
@@ -33,6 +33,7 @@ python.pkgs.buildPythonPackage (finalAttrs: {
       -e 's/msgspec==.*/msgspec/' \
       -e 's/pygments==.*/pygments/' \
       -e 's/python-dateutil==.*/python-dateutil/' \
+      -e 's/pyyaml==.*/pyyaml/' \
       -e 's/typer==.*/typer/'
 
     substituteInPlace requirements.txt \
