@@ -113,6 +113,46 @@ let
         ];
       };
     };
+
+    credName = {
+      set = {
+        example = [
+          {
+            irrelevant = "not interesting";
+          }
+          {
+            ignored = "ignored attr";
+            relevant = {
+              secret = {
+                _secret = secretA;
+                credential = "credNameA";
+              };
+              secretA = {
+                _secret = secretA;
+                credential = "credNameB";
+              };
+            };
+          }
+        ];
+      };
+      opts = {
+        loadCredential = true;
+      };
+      expect = {
+        example = [
+          {
+            irrelevant = "not interesting";
+          }
+          {
+            ignored = "ignored attr";
+            relevant = {
+              secret = "AAAAA";
+              secretA = "AAAAA";
+            };
+          }
+        ];
+      };
+    };
   };
 in
 {
@@ -149,6 +189,19 @@ in
   testScript = ''
     import json
     machine.start()
+
+    # These tests just look at the generated service unit files, so run them
+    # first, before boot finishes.
+    with subtest("loadCredentials-LoadCredential"):
+        credential = machine.succeed("grep LoadCredential /etc/systemd/system/genJqTest-loadCredentials.service")
+        if not credential.startswith("LoadCredential=1__nix_store_"):
+            raise Exception(f"Unexpected generated credential name:\ngot={credential}")
+    with subtest("credName-LoadCredential"):
+        credential = machine.succeed("grep LoadCredential /etc/systemd/system/genJqTest-credName.service")
+        if not credential.startswith("LoadCredential=credNameA:/nix/store/"):
+            raise Exception(f"Unexpected configured credential name A:\ngot={credential}")
+        if "LoadCredential=credNameB:/nix/store/" not in credential:
+            raise Exception(f"Unexpected configured credential name B:\ngot={credential}")
   ''
   + lib.concatStringsSep "\n" (
     lib.mapAttrsToList (
