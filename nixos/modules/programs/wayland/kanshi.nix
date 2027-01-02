@@ -1,21 +1,34 @@
 {
   config,
-  pkgs,
   lib,
+  pkgs,
+  utils,
   ...
 }:
-
 let
   cfg = config.services.kanshi;
 in
 {
   options.services.kanshi = {
-    enable = lib.mkEnableOption "kanshi, a Wayland daemon that automatically configures outputs";
+    enable = lib.mkEnableOption ''
+      Enable kanshi, a Wayland daemon that automatically configures outputs.
+    '';
+
     package = lib.mkPackageOption pkgs "kanshi" { };
+
+    config = lib.mkOption {
+      type = lib.types.nullOr lib.types.path;
+      description = ''
+        Specify a config file to use.
+      '';
+      default = null;
+      example = "/etc/kanshi/config";
+    };
+
     systemd.target = lib.mkOption {
       type = lib.types.str;
       description = ''
-        The systemd target that will automatically start the Kanshi service.
+        The systemd target that will automatically start the kanshi service.
       '';
       default = "graphical-session.target";
     };
@@ -35,7 +48,9 @@ in
 
       serviceConfig = {
         Type = "simple";
-        ExecStart = "${lib.getExe cfg.package}";
+        ExecStart =
+          "${lib.getExe cfg.package}"
+          + lib.optionalString (cfg.config != null) " --config=${utils.escapeSystemdExecArg cfg.config}";
         Restart = "always";
       };
 
