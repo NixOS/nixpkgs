@@ -1124,6 +1124,8 @@ in
                         ];
                       }
                     );
+
+                  interfaces = cfg.interfaces ++ map (mv: builtins.head (lib.splitString ":" mv)) cfg.macvlans;
                 in
                 recursiveUpdate unit {
                   preStart = preStartScript containerConfig;
@@ -1143,11 +1145,11 @@ in
                   wants = [
                     "network.target"
                   ]
-                  ++ (map (i: "sys-subsystem-net-devices-${utils.escapeSystemdPath i}.device") cfg.interfaces);
+                  ++ (map (i: "sys-subsystem-net-devices-${utils.escapeSystemdPath i}.device") interfaces);
                   after = [
                     "network.target"
                   ]
-                  ++ (map (i: "sys-subsystem-net-devices-${utils.escapeSystemdPath i}.device") cfg.interfaces);
+                  ++ (map (i: "sys-subsystem-net-devices-${utils.escapeSystemdPath i}.device") interfaces);
                   restartTriggers = [
                     containerConfig.path
                     config.environment.etc."${configurationDirectoryName}/${name}.conf".source
