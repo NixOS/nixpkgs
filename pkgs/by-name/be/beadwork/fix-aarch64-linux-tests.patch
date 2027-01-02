@@ -1,0 +1,21 @@
+From d018fa5b5d1a8220aa02224080174aa127214cf4 Mon Sep 17 00:00:00 2001
+From: poz <poz@poz.pet>
+Date: Tue, 15 Dec 2026 23:09:29 +0100
+Subject: [PATCH] add aarch64-linux asset to tests
+
+---
+ cmd/bw/upgrade_test.go | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/cmd/bw/upgrade_test.go b/cmd/bw/upgrade_test.go
+index 2e08f0c1..9cc29202 100644
+--- a/cmd/bw/upgrade_test.go
++++ b/cmd/bw/upgrade_test.go
+@@ -60,6 +60,7 @@ func TestFindAsset(t *testing.T) {
+ 		TagName: "v1.0.0",
+ 		Assets: []ghAsset{
+ 			{Name: "beadwork_1.0.0_linux_amd64.tar.gz", URL: "https://example.com/linux_amd64.tar.gz"},
++			{Name: "beadwork_1.0.0_linux_arm64.tar.gz", URL: "https://example.com/linux_arm64.tar.gz"},
+ 			{Name: "beadwork_1.0.0_darwin_arm64.tar.gz", URL: "https://example.com/darwin_arm64.tar.gz"},
+ 			{Name: "beadwork_1.0.0_windows_amd64.zip", URL: "https://example.com/windows_amd64.zip"},
+ 		},
