@@ -4943,6 +4943,12 @@
     githubId = 5555066;
     name = "Andrew Cann";
   };
+  caoculus = {
+    name = "Jonathan Cao";
+    email = "caojiasen@gmail.com";
+    github = "caoculus";
+    githubId = 46770720;
+  };
   cap = {
     name = "cap";
     email = "nixos_xasenw9@digitalpostkasten.de";

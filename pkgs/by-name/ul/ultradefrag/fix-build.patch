@@ -1,0 +1,165 @@
+diff --git a/console/defrag.c b/console/defrag.c
+index 963613b..7cbee6b 100644
+--- a/console/defrag.c
++++ b/console/defrag.c
+@@ -30,6 +30,7 @@
+ #ifdef LINUX
+ #include <fcntl.h>
+ #include <errno.h>
++#include <unistd.h>
+ #endif
+ #include "extrawin.h"
+ 
+@@ -730,7 +731,7 @@ static int process_volumes(void)
+ #if STSC
+             f = open(path->path,O_RDONLY);
+ #else
+-            f = open64(path->path,O_RDONLY);
++            f = open(path->path,O_RDONLY);
+ #endif
+             if (f > 0) {
+                 n = read(f,buf,512);
+diff --git a/dll/udefrag/udefrag-internals.h b/dll/udefrag/udefrag-internals.h
+index dd4161b..1629d6b 100644
+--- a/dll/udefrag/udefrag-internals.h
++++ b/dll/udefrag/udefrag-internals.h
+@@ -235,6 +235,10 @@ typedef struct _udefrag_job_parameters {
+     progress_feedback_callback feedback;        /* option feedback to user */
+ } udefrag_job_parameters;
+ 
++#ifdef LINUXMODE
++void deliver_progress_info(udefrag_job_parameters *jp,int completion_status);
++#endif
++
+ int  get_options(udefrag_job_parameters *jp);
+ void release_options(udefrag_job_parameters *jp);
+ int save_fragmentation_reports(udefrag_job_parameters *jp);
+diff --git a/include/linux.h b/include/linux.h
+index 1648ce3..6a4430e 100644
+--- a/include/linux.h
++++ b/include/linux.h
+@@ -258,11 +258,15 @@ DWORD WINAPI GetEnvironmentVariableW(const utf_t*, utf_t*, DWORD);
+ BOOLEAN WINAPI SetEnvironmentVariableA(const char*, const char*);
+ BOOLEAN WINAPI SetEnvironmentVariableW(const utf_t*, const utf_t*);
+ DWORD WINAPI GetLastError(void);
++DWORD WINAPI FormatMessage(DWORD, LPCVOID, DWORD, DWORD, LPSTR, DWORD, va_list*);
++DWORD WINAPI FormatMessageA(DWORD, LPCVOID, DWORD, DWORD, LPSTR, DWORD, va_list*);
+ VOID WINAPI RtlZeroMemory(VOID*, SIZE_T); /* not WINAPI according to msdn */
++LPVOID LocalFree(LPVOID);
+ BOOLEAN WINAPI SetConsoleCursorPosition(HANDLE, COORD);
+ BOOLEAN WINAPI SetConsoleTextAttribute(HANDLE, WORD);
+ BOOLEAN WINAPI GetConsoleScreenBufferInfo(HANDLE, CONSOLE_SCREEN_BUFFER_INFO*);
+ BOOLEAN WINAPI SetConsoleWindowInfo(HANDLE, BOOLEAN, const SMALL_RECT*);
++BOOLEAN WINAPI SetConsoleCtrlHandler(PHANDLER_ROUTINE, BOOLEAN);
+ DWORD MAKELANGID(DWORD, DWORD);
+ /*
+  *             Extended C library for processing utf16le strings
+@@ -285,8 +289,10 @@ const char *printableutf16(const utf16_t*);
+ utf_t utflower(utf_t);
+ char *_strupr(char*);
+ char *_strlwr(char*);
++utf_t *_wcsupr(utf_t*);
+ 
+ int _vsnprintf(char*, size_t sz, const char*, va_list);
++int _snprintf(char*, int, const char*, ...);
+ int _snwprintf(utf_t*, size_t, const utf_t*, ...);
+ #if WNSC | STSC | SPGC
+ int safe_fprintf(struct _iobuf*, const char*, ...);
+@@ -296,6 +302,12 @@ int safe_fprintf(struct _IO_FILE*, const char*, ...);
+ void safe_dump(struct _IO_FILE*, const char*, const char*, int);
+ #endif
+ const char *calledfrom(void*);
++void WgxDbgPrintLastError(const char*, ...);
++void display_error(char*);
++int ntfs_mounted_device(const char*);
++int _getch(void);
++int winx_bytes_to_hr(ULONGLONG, int, char*, int);
++void winx_unload_library(void);
+ 
+ /*
+  *		Miscellaneous
+@@ -308,6 +320,7 @@ const char *calledfrom(void*);
+ void stop_there(int, const char*, int);
+ #define get_out(n) stop_there(n,__FILE__,__LINE__)
+ void initwincalls(void);
++void endwincalls(void);
+ 
+ /*
+  *           Memory allocation through libntfs-3g
+diff --git a/wincalls/curses.c b/wincalls/curses.c
+index 8b15d4f..3345f8d 100644
+--- a/wincalls/curses.c
++++ b/wincalls/curses.c
+@@ -36,6 +36,7 @@
+ 
+ #define trace stdtrace /* symbol conflict with curses */
+ #include <curses.h>
++#include <term.h>
+ #undef trace
+ 
+ #ifndef UNTHREADED
+diff --git a/wincalls/ntfs-3g.c b/wincalls/ntfs-3g.c
+index c2031a3..b73e35b 100644
+--- a/wincalls/ntfs-3g.c
++++ b/wincalls/ntfs-3g.c
+@@ -35,6 +35,7 @@
+ #include <string.h>
+ #include <stdlib.h>
+ #include <stdarg.h>
++#include <time.h>
+ #include <sys/stat.h>
+ #include <errno.h>
+ 
+diff --git a/wincalls/wincalls.c b/wincalls/wincalls.c
+index f92bbfb..3c602b4 100644
+--- a/wincalls/wincalls.c
++++ b/wincalls/wincalls.c
+@@ -39,6 +39,7 @@
+ #include <getopt.h>
+ //#include <malloc.h>
+ #include <time.h>
++#include <unistd.h>
+ #include <sys/time.h>
+ #include <signal.h>
+ #include <errno.h>
+@@ -50,6 +51,11 @@
+ #include "ntfs-3g.h"
+ #include "extrawin.h"
+ 
++#ifdef CURSES
++int curs_set(int);
++int endwin(void);
++#endif
++
+ #if STSC
+ #undef USETIMEOFDAY
+ #else
+@@ -1197,7 +1203,11 @@ fprintf(stderr,"** Heap was not allocated\n");
+ NTSTATUS NTAPI NtAllocateVirtualMemory(HANDLE a, PVOID *b, SIZE_T c, SIZE_T *d, SIZE_T e, SIZE_T f)
+ RUNDEF(NtAllocateVirtualMemory)
+ 
+-UNDEF(LocalFree)
++LPVOID LocalFree(LPVOID p)
++{
++	free(p);
++	return (NULL);
++}
+ 
+ NTSTATUS NTAPI NtFreeVirtualMemory(HANDLE a, PVOID *b, SIZE_T *c, SIZE_T d)
+ RUNDEF(NtFreeVirtualMemory)
+@@ -2136,7 +2146,14 @@ RUNDEF(SetConsoleWindowInfo)
+ UNDEF(udefrag_fbsize)
+ UNDEF(udefrag_toupper)
+ 
+-UNDEF(_wcsupr)
++utf_t *_wcsupr(utf_t *s)
++{
++	utf_t *p;
++
++	for (p = s; p && *p; p++)
++		*p = winx_toupper(*p);
++	return (s);
++}
+ 
+ utf16_t * WINAPI GetCommandLineW(void)
+    {
