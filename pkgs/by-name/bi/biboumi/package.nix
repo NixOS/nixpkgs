@@ -26,13 +26,13 @@ assert lib.assertMsg (
 
 stdenv.mkDerivation {
   pname = "biboumi";
-  version = "9.0-unstable-2025-10-27";
+  version = "9.0-unstable-2026-10-17";
 
   src = fetchFromCodeberg {
     owner = "poezio";
     repo = "biboumi";
-    rev = "61242c35bc825d58c9db4301b5696bc17428bf98";
-    hash = "sha256-BZTqu2Qvfqag9pwymlGrItLbOXQf3VMKQS2+3pxlJbE=";
+    rev = "4fbd270f0b2e704edd2f04099bcd6155a0474960";
+    hash = "sha256-2LmzyIDcjF68V4XE6xNM23zeijGC/hkZnvwnAX0GxDg=";
   };
 
   nativeBuildInputs = [
