@@ -190,8 +190,7 @@ in
   glls = addPkgConfig;
   glut =
     old:
-    (brokenOnDarwin old)
-    // lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) (
+    lib.optionalAttrs (!stdenv.hostPlatform.isDarwin) (
       addToCscOptions [
         "-I${(lib.getDev pkgs.libglut)}/include"
         "-I${(lib.getDev pkgs.libGL)}/include"
@@ -429,11 +428,10 @@ in
   lazy-ffi = old: (addToBuildInputs pkgs.libffi old);
   opengl =
     old:
-    (brokenOnDarwin old)
-    // (addToBuildInputsWithPkgConfig (lib.optionals (!stdenv.hostPlatform.isDarwin) [
+    addToBuildInputsWithPkgConfig (lib.optionals (!stdenv.hostPlatform.isDarwin) [
       pkgs.libGL
       pkgs.libGLU
-    ]) old);
+    ]) old;
   posix-shm = old: {
     postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
       substituteInPlace build.scm \
@@ -539,6 +537,4 @@ in
   posix-mq = brokenOnDarwin;
   # Undefined symbols for architecture arm64: "_pthread_setschedprio"
   pthreads = brokenOnDarwin;
-  # error: use of undeclared identifier 'B4000000'
-  stty = brokenOnDarwin;
 }
