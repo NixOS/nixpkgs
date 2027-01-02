@@ -1,0 +1,13 @@
+diff --git i/transport/dongle.c w/transport/dongle.c
+index 156dec2..93682d7 100644
+--- i/transport/dongle.c
++++ w/transport/dongle.c
+@@ -2284,7 +2284,7 @@ static struct usb_driver xone_dongle_driver = {
+ 	.resume = xone_dongle_resume,
+ 	.reset_resume = xone_dongle_reset_resume,
+ 
+-#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 8, 0)
++#if LINUX_VERSION_CODE < KERNEL_VERSION(6, 6, 0)
+ 	.drvwrap.driver.shutdown = xone_dongle_shutdown,
+ #elif LINUX_VERSION_CODE < KERNEL_VERSION(6, 11, 0)
+ 	.driver.shutdown = xone_dongle_shutdown,
