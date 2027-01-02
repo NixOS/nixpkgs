@@ -13,6 +13,7 @@ let
 
   srcIcon = geogebra.srcIcon;
   desktopItem = geogebra.desktopItem;
+  mimePackage = geogebra.mimePackage;
 
   meta = {
     description = "Dynamic mathematics software with graphics, algebra and spreadsheets";
@@ -69,6 +70,9 @@ let
 
       install -Dm644 "${srcIcon}" \
         "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
+
+      install -Dm644 "${mimePackage}" \
+        "$out/share/mime/packages/geogebra.xml"
     '';
   };
 
