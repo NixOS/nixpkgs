@@ -8,12 +8,12 @@
   ocamlbuild,
 }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml-react";
   version = "1.2.2";
 
   src = fetchurl {
-    url = "https://erratique.ch/software/react/releases/react-${version}.tbz";
+    url = "https://erratique.ch/software/react/releases/react-${finalAttrs.version}.tbz";
     hash = "sha256-xK3TFdbx8VPRFe58qN1gwSZf9NQIwmYSX8tRJP0ij5k=";
   };
 
@@ -28,6 +28,8 @@ stdenv.mkDerivation rec {
 
   inherit (topkg) buildPhase installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://erratique.ch/software/react";
     description = "Applicative events and signals for OCaml";
@@ -37,4 +39,4 @@ stdenv.mkDerivation rec {
       gal_bolle
     ];
   };
-}
+})

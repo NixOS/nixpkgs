@@ -39,6 +39,8 @@ stdenv.mkDerivation {
 
   inherit (topkg) buildPhase installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "OpenType font decoder for OCaml";
     longDescription = ''

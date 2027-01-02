@@ -33,6 +33,8 @@ stdenv.mkDerivation {
     mv $out/lib/ocaml/${ocaml.version}/site-lib/cmdliner/{opam,cmdliner.opam}
   '';
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "https://erratique.ch/software/cmdliner";
     description = "OCaml module for the declarative definition of command line interfaces";

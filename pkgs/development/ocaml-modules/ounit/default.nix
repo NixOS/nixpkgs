@@ -22,4 +22,5 @@ stdenv.mkDerivation {
 
   installTargets = "install-ounit version='${ounit2.version}'";
 
+  __structuredAttrs = true;
 }

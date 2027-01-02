@@ -20,8 +20,8 @@ stdenv.mkDerivation {
 
   postPatch = lib.optionalString (lib.versionAtLeast ocaml.version "4.03") ''
     substituteInPlace extract_consts.ml \
-      --replace String.lowercase String.lowercase_ascii \
-      --replace String.capitalize String.capitalize_ascii
+      --replace-fail String.lowercase String.lowercase_ascii \
+      --replace-fail String.capitalize String.capitalize_ascii
   '';
 
   nativeBuildInputs = [
@@ -36,6 +36,8 @@ stdenv.mkDerivation {
     "OCAML_STDLIB_DIR=$(out)/lib/ocaml/${lib.getVersion ocaml}/site-lib/"
     "OCAML_HAVE_OCAMLOPT=yes"
   ];
+
+  __structuredAttrs = true;
 
   meta = {
     description = "Fontconfig bindings for OCaml";

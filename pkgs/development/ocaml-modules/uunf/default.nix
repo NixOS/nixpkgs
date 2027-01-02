@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
   inherit version pname;
 
   src = fetchurl {
-    url = "${webpage}/releases/${pname}-${version}.tbz";
+    url = "${webpage}/releases/uunf-${finalAttrs.version}.tbz";
     inherit hash;
   };
 
@@ -56,6 +56,8 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   inherit (topkg) installPhase;
+
+  __structuredAttrs = true;
 
   meta = {
     description = "OCaml module for normalizing Unicode text";

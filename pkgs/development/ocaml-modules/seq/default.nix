@@ -25,4 +25,6 @@ stdenv.mkDerivation {
     cp META $out/lib/ocaml/${ocaml.version}/site-lib/seq
   '';
 
+  strictDeps = true;
+  __structuredAttrs = true;
 }

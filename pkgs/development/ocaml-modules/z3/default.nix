@@ -38,6 +38,7 @@ stdenv.mkDerivation {
   ];
 
   strictDeps = true;
+  __structuredAttrs = true;
 
   meta = z3.meta // {
     description = "Z3 Theorem Prover (OCaml API)";

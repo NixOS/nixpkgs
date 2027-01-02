@@ -46,4 +46,7 @@ stdenv.mkDerivation {
     done
     runHook postInstall
   '';
+
+  strictDeps = true;
+  __structuredAttrs = true;
 }

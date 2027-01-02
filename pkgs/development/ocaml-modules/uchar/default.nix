@@ -30,6 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = "${opaline}/bin/opaline -libdir $OCAMLFIND_DESTDIR";
   configurePlatforms = [ ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Compatibility library for OCaml’s Uchar module";
     inherit (ocaml.meta) platforms license;

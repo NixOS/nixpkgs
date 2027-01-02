@@ -37,6 +37,8 @@ stdenv.mkDerivation {
 
   propagatedBuildInputs = [ xmlm ];
 
+  __structuredAttrs = true;
+
   meta = {
     description = "OCaml module to decode the data of the Unicode character database from its XML representation";
     homepage = webpage;

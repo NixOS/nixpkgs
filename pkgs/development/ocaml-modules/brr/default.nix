@@ -17,17 +17,25 @@ stdenv.mkDerivation (finalAttrs: {
     url = "https://erratique.ch/software/brr/releases/brr-${finalAttrs.version}.tbz";
     hash = "sha256-hch4Qy3nUjA78U5tPs85zJNKId02SgspFhYXIdKMIOA=";
   };
-  buildInputs = [
+  nativeBuildInputs = [
     ocaml
     findlib
     ocamlbuild
+    js_of_ocaml-compiler
+  ];
+  buildInputs = [
     topkg
   ];
   propagatedBuildInputs = [
     js_of_ocaml-compiler
     js_of_ocaml-toplevel
   ];
+
+  strictDeps = true;
+
   inherit (topkg) buildPhase installPhase;
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://erratique.ch/software/brr";

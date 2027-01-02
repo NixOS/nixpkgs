@@ -46,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   inherit (topkg) buildPhase installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Basic OS interaction for OCaml";
     homepage = "https://erratique.ch/software/bos";

@@ -35,17 +35,21 @@ stdenv.mkDerivation {
   nativeBuildInputs = [
     autoreconfHook
     makeWrapper
+    findlib
+    ocaml
     pkg-config
   ];
 
   buildInputs = [
-    ocaml
-    findlib
     augeas
     libxml2
   ];
 
+  strictDeps = true;
+
   createFindlibDestdir = true;
+
+  __structuredAttrs = true;
 
   meta = {
     homepage = "https://people.redhat.com/~rjones/augeas/";

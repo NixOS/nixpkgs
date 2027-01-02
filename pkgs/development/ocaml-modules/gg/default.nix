@@ -10,16 +10,13 @@
 
 let
   homepage = "https://erratique.ch/software/gg";
-  version = "1.0.0";
 in
-
-stdenv.mkDerivation {
-
+stdenv.mkDerivation (finalAttrs: {
   pname = "ocaml${ocaml.version}-gg";
-  inherit version;
+  version = "1.0.0";
 
   src = fetchurl {
-    url = "${homepage}/releases/gg-${version}.tbz";
+    url = "${homepage}/releases/gg-${finalAttrs.version}.tbz";
     hash = "sha256-kQ1nhBnTrYxeGMvaX/tZmnvmVfozO7PNt5qdMJG860g=";
   };
 
@@ -35,6 +32,8 @@ stdenv.mkDerivation {
 
   inherit (topkg) buildPhase installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "Basic types for computer graphics in OCaml";
     longDescription = ''
@@ -47,6 +46,5 @@ stdenv.mkDerivation {
     inherit (ocaml.meta) platforms;
     license = lib.licenses.bsd3;
     maintainers = [ lib.maintainers.jirkamarsik ];
-    broken = !(lib.versionAtLeast ocaml.version "4.08");
   };
-}
+})

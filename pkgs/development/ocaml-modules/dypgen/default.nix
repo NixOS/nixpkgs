@@ -54,6 +54,8 @@ stdenv.mkDerivation {
     "DYPGENLIBDIR=$(out)/lib/ocaml/${ocaml.version}/site-lib"
   ];
 
+  __structuredAttrs = true;
+
   meta = {
     homepage = "http://dypgen.free.fr";
     description = "Dypgen GLR self extensible parser generator";

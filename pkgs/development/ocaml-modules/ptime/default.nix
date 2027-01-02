@@ -32,6 +32,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   inherit (topkg) buildPhase installPhase;
 
+  __structuredAttrs = true;
+
   meta = {
     description = "POSIX time for OCaml";
     homepage = "https://erratique.ch/software/ptime";
