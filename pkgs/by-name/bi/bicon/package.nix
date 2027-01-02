@@ -25,10 +25,13 @@ stdenv.mkDerivation (finalAttrs: {
     fribidi
     kbd
     xkbutils
-    perl
   ];
+  strictDeps = true;
+  __structuredAttrs = true;
   nativeBuildInputs = [
     autoreconfHook
+    kbd # psfaddtable
+    perl # bicon-bdf2psf.pl
     pkg-config
   ];
 

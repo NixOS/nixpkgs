@@ -3,6 +3,7 @@
   stdenv,
   fetchFromGitHub,
   makeWrapper,
+  bashNonInteractive,
   perl,
   wdiff,
 }:
@@ -18,8 +19,16 @@ stdenv.mkDerivation (finalAttrs: {
     sha256 = "sha256-/xhORi/ZHC4B2z6UYPOvDzfgov1DcozRjX0K1WYrqXM=";
   };
 
-  buildInputs = [ perl ];
-  nativeBuildInputs = [ makeWrapper ];
+  strictDeps = true;
+  __structuredAttrs = true;
+  buildInputs = [
+    bashNonInteractive # Shebangs of java-dump.sh and rfcdiff-1.41-CUSTOM.sh
+    perl
+  ];
+  nativeBuildInputs = [
+    makeWrapper
+    perl # Runs Makefile.pl
+  ];
 
   dontBuild = true;
 

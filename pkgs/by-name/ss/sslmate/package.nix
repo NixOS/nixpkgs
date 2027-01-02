@@ -2,6 +2,7 @@
   lib,
   stdenv,
   fetchurl,
+  bashNonInteractive,
   perlPackages,
   makeWrapper,
   openssl,
@@ -18,8 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
 
   makeFlags = [ "PREFIX=$(out)" ];
 
+  strictDeps = true;
+  __structuredAttrs = true;
+
   nativeBuildInputs = [ makeWrapper ];
-  buildInputs = [ perlPackages.perl ];
+  buildInputs = [
+    bashNonInteractive # Shebang of approval/http/documentroot
+    perlPackages.perl
+  ];
 
   postInstall = ''
     wrapProgram $out/bin/sslmate --prefix PERL5LIB : \
