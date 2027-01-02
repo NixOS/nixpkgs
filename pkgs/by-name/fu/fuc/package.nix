@@ -8,7 +8,7 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "fuc";
-  version = "3.2.1";
+  version = "3.3.0";
 
   __structuredAttrs = true;
 
@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "SUPERCILEX";
     repo = "fuc";
     tag = finalAttrs.version;
-    hash = "sha256-jn553QosWi7avgSjT72lL8auVVd/n4+5MDCJAquflgs=";
+    hash = "sha256-5s43QAPMHcfSobwI15M8hks8/8rcvlvBl4JnULd9GaU=";
   };
 
-  cargoHash = "sha256-kxaB3R9V8JG2EdLfGFrP12wt9TZco7QfpfNbLQZDq30=";
+  cargoHash = "sha256-sbD6jtos1H9TFJkn+kC67ylDil96pULQpYXMEfSdbe4=";
 
   env.RUSTC_BOOTSTRAP = 1;
 
