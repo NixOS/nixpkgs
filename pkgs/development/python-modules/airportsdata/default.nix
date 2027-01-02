@@ -8,14 +8,14 @@
 
 buildPythonPackage rec {
   pname = "airportsdata";
-  version = "20260803";
+  version = "20261207";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "mborsetti";
     repo = "airportsdata";
     tag = "v${version}";
-    hash = "sha256-5DoVSRfv6/vVhvSRPB95I2wEzUYBlhn9QXlN0EpHxE0=";
+    hash = "sha256-nrVsNJl+JDj92uFVeaj8r140FY/xmKaM284bz7aino0=";
   };
 
   build-system = [ setuptools ];
