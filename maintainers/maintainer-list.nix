@@ -26480,6 +26480,12 @@
     githubId = 1387224;
     name = "Richard Szibele";
   };
+  rtacconi = {
+    email = "rtacconi@gmail.com";
+    github = "rtacconi";
+    githubId = 82217;
+    name = "Riccardo Tacconi";
+  };
   rtburns-jpl = {
     email = "rtburns@jpl.nasa.gov";
     github = "rtburns-jpl";
