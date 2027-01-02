@@ -3,18 +3,19 @@
   python3Packages,
   fetchFromGitHub,
   versionCheckHook,
+  writableTmpDirAsHomeHook,
 }:
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "mnamer";
-  version = "2.7.2";
+  version = "2.8.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "jkwill87";
     repo = "mnamer";
     tag = finalAttrs.version;
-    hash = "sha256-GH5HTN8JjvYDKuiqSNsv6Nbmj1ERNyQN+qPDKcpY0fI=";
+    hash = "sha256-gzpKcI+aUMYKaOXML0rCiAh8J1qlOrUmh04Csvj2Mt0=";
   };
 
   build-system = with python3Packages; [
@@ -31,18 +32,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
     teletype
   ];
 
-  pythonRelaxDeps = true;
-
   nativeCheckInputs = [
     python3Packages.pytestCheckHook
+    python3Packages.pytest-mock
     versionCheckHook
+    writableTmpDirAsHomeHook
   ];
 
-  # disable test that fail (networking, etc)
+  # disable network dependent tests
   disabledTests = [
     "network"
-    "e2e"
-    "test_utils.py"
   ];
 
   meta = {
