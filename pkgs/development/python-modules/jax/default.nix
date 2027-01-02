@@ -17,7 +17,6 @@
   ml-dtypes,
   numpy,
   opt-einsum,
-  scipy,
 
   # optional-dependencies
   jax-cuda12-plugin,
@@ -31,6 +30,7 @@
   matplotlib,
   pytestCheckHook,
   pytest-xdist,
+  scipy,
 
   # passthru
   callPackage,
@@ -44,7 +44,7 @@ let
 in
 buildPythonPackage (finalAttrs: {
   pname = "jax";
-  version = "0.12.0.1";
+  version = "0.12.2";
   pyproject = true;
 
   src = fetchFromGitHub {
@@ -52,7 +52,7 @@ buildPythonPackage (finalAttrs: {
     repo = "jax";
     # google/jax contains tags for jax and jaxlib. Only use jax tags!
     tag = "jax-v${finalAttrs.version}";
-    hash = "sha256-um7ZO79sZCVFW0Ci4igjabBXildH698V1mCKpIBUVe8=";
+    hash = "sha256-jucE64HlzSloCgvs5hJi+9a80NFsqTezq9CJ44v8Afs=";
   };
 
   build-system = [ setuptools ];
@@ -66,7 +66,6 @@ buildPythonPackage (finalAttrs: {
     ml-dtypes
     numpy
     opt-einsum
-    scipy
   ]
   ++ lib.optionals cudaSupport finalAttrs.passthru.optional-dependencies.cuda;
 
@@ -98,6 +97,7 @@ buildPythonPackage (finalAttrs: {
     matplotlib
     pytestCheckHook
     pytest-xdist
+    scipy
   ];
 
   pytestFlags = [
