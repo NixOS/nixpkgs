@@ -17,7 +17,10 @@
   # can affect the runtime include and lib directories Cling expects, and since
   # Cling builds against a fork of Clang we use Clang as the compiler too for
   # consistency.
-  clangStdenv,
+  # NOTE: LLVM 22 changed how C2y extension warnings are handled which triggers
+  # errors, thus we pin our LLVM toolchain to version 21
+  # https://releases.llvm.org/22.1.0/tools/clang/docs/ReleaseNotes.html#c2y-feature-support
+  llvmPackages_21,
 
   # For runtime C++ standard library
   gcc-unwrapped,
@@ -27,11 +30,11 @@
 
   # Build with libc++ (LLVM) rather than stdlibc++ (GCC).
   # This is experimental and not all features work.
-  useLLVMLibcxx ? clangStdenv.hostPlatform.isDarwin,
+  useLLVMLibcxx ? llvmPackages_21.stdenv.hostPlatform.isDarwin,
 }:
 
 let
-  stdenv = clangStdenv;
+  stdenv = llvmPackages_21.stdenv;
 
   version = "1.3";
 
