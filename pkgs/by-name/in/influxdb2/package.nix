@@ -13,4 +13,7 @@ buildEnv {
     influxdb2-server
     influxdb2-cli
   ];
+  meta.problems.removal = {
+    message = "`influxdb2` combined package has been deprecated. Users should switch to seperated `influxdb2-server` and `influxdb2-cli` packages";
+  };
 }
