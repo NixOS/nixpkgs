@@ -159,12 +159,6 @@ in
       (import ./generic.nix {
         version = "1.13.4";
         hash = "sha256-VbtEQsiHo+mfKHtTxGf91eeON2NE6iqEhldC0Ton1xw=";
-        patches = [
-          # Upstream only sets CMAKE_BUILD_RPATH on Darwin (JuliaLang/julia#63103).
-          # On Linux in the Nix sandbox, intermediate build tools like llvm-min-tblgen
-          # need build_shlibdir in RPATH to find bundled libz/libzstd during LLVM compilation.
-          ./patches/1.13/0001-llvm-zlib-rpath.patch
-        ];
       })
       (
         if stdenv.cc.isGNU then
