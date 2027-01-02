@@ -193,7 +193,10 @@ in
       type = lib.types.str;
       default = "1h";
       description = ''
-        Cleanup interval.
+        Cleanup interval measured in time while the system is awake.
+        The timer uses `OnUnitActiveSec`, which resets on reboot and pauses
+        while suspended.
+        Cleanup additionally takes place 10 minutes after a reboot.
 
         The format is described in
         {manpage}`systemd.time(7)`.
