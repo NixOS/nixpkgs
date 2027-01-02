@@ -7,13 +7,13 @@
 
 buildGo127Module (finalAttrs: {
   pname = "ghostunnel";
-  version = "1.11.5";
+  version = "1.12.1";
 
   src = fetchFromGitHub {
     owner = "ghostunnel";
     repo = "ghostunnel";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-nGnFuTZDCMAx4x0QPptYhv/UTO+opw97HIvaxqgQHPA=";
+    hash = "sha256-b37CIa3ZmddNeDvFMaYYHqWKdM14+d22wckZdMIxTn4=";
   };
 
   vendorHash = null;
