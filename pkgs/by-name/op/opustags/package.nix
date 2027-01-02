@@ -14,13 +14,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "opustags";
-  version = "1.10.1";
+  version = "1.10.2";
 
   src = fetchFromGitHub {
     owner = "fmang";
     repo = "opustags";
     rev = finalAttrs.version;
-    sha256 = "sha256-0lo+4VMYXGwXUuRxU1xZRxzlUQ4o4n/CDHXDM27FK44=";
+    sha256 = "sha256-v3ayDwR+IHqWoWzu3UiRvvXlT3OlZ174WkY3KdfXD/o=";
   };
 
   nativeBuildInputs = [
