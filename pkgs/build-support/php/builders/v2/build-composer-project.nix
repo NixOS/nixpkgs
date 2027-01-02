@@ -20,6 +20,7 @@ let
       buildInputs ? [ ],
       nativeBuildInputs ? [ ],
       strictDeps ? true,
+      __structuredAttrs ? true,
       patches ? [ ],
       doCheck ? true,
       doInstallCheck ? true,
@@ -33,6 +34,7 @@ let
       inherit
         patches
         strictDeps
+        __structuredAttrs
         doCheck
         doInstallCheck
         dontCheckForBrokenSymlinks
