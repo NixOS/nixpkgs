@@ -167,7 +167,7 @@ in
         );
 
     services.accounts-daemon.enable = lib.mkDefault true;
-    hardware.i2c.enable = lib.mkDefault true;
+    hardware.i2c.displays.enable = lib.mkDefault true;
     hardware.graphics.enable = lib.mkDefault true;
   };
 
