@@ -1,0 +1,9 @@
+{
+  "name": "com.misterdownloadmanager.host",
+  "description": "Mister Download Manager",
+  "path": "@out@/bin/misterdownloadmanager-nmhost",
+  "type": "stdio",
+  "allowed_extensions": [
+    "integration@misterdownloadmanager.com"
+  ]
+}

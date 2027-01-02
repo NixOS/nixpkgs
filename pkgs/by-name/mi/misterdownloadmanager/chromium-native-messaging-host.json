@@ -1,0 +1,11 @@
+{
+  "name": "com.misterdownloadmanager.host",
+  "description": "Mister Download Manager",
+  "path": "@out@/bin/misterdownloadmanager-nmhost",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://oogbclbbninliongijffeeggalppliok/",
+    "chrome-extension://ejoleppdfgjdndddcjoehopknmlglojp/",
+    "chrome-extension://hboeebimpjfagammfmiepdadlgmoddag/"
+  ]
+}

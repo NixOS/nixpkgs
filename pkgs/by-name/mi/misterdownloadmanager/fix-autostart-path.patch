@@ -1,0 +1,131 @@
+--- a/crates/app/src/unix.rs
++++ b/crates/app/src/unix.rs
+@@ -237,7 +237,40 @@
+ pub fn program() -> Option<PathBuf> {
+     std::env::var_os("APPIMAGE")
+         .map(PathBuf::from)
+-        .or_else(|| std::env::current_exe().ok().map(present))
++        .or_else(|| std::env::current_exe().ok().map(present).map(nix_wrapper))
++}
++
++/// For a Nix `wrapProgram` target (`.<name>-wrapped`), resolve back to its sibling wrapper
++/// (`<name>`) so immediate restarts inherit the wrapped environment.
++fn nix_wrapper(exe: PathBuf) -> PathBuf {
++    let store = option_env!("NIX_STORE").unwrap_or("/nix/store");
++    if exe.starts_with(store)
++        && let Some(name) = exe
++            .file_name()
++            .and_then(|n| n.to_str())
++            .and_then(|n| n.strip_prefix('.'))
++            .and_then(|n| n.strip_suffix("-wrapped"))
++    {
++        let wrapper = exe.with_file_name(name);
++        if wrapper.is_file() {
++            return wrapper;
++        }
++    }
++    exe
++}
++
++/// The program to persist in an XDG autostart entry: for a Nix store binary, always use
++/// its bare executable name (`misterdownloadmanager`) rather than an immutable store path
++/// that becomes outdated on upgrades or breaks after garbage collection.
++fn startup_program() -> Option<PathBuf> {
++    let exe = program()?;
++    let store = option_env!("NIX_STORE").unwrap_or("/nix/store");
++    if exe.starts_with(store)
++        && let Some(name) = exe.file_name().and_then(|n| n.to_str())
++    {
++        return Some(PathBuf::from(name));
++    }
++    Some(exe)
+ }
+ 
+ /// A running program's path as it is on disk now: Linux says `<path> (deleted)` once an upgrade
+@@ -636,7 +669,7 @@
+ /// ran, an AppImage moved) or another copy of MDM's isn't this one starting: Options says off,
+ /// and ticking it writes the entry for this program.
+ pub fn run_at_startup() -> bool {
+-    let (Some(file), Some(exe)) = (startup_file(), program()) else {
++    let (Some(file), Some(exe)) = (startup_file(), startup_program()) else {
+         return false;
+     };
+     let Ok(text) = std::fs::read_to_string(&file) else {
+@@ -683,6 +716,23 @@
+     if program.ends_with(DELETED) {
+         return StartupState::Stale;
+     }
++    let store = option_env!("NIX_STORE").unwrap_or("/nix/store");
++    if !macos
++        && !exe.is_absolute()
++        && Path::new(&program).starts_with(store)
++        && let Some(target_name) = exe.file_name().and_then(|n| n.to_str())
++        && Path::new(&program)
++            .file_name()
++            .and_then(|n| n.to_str())
++            .is_some_and(|n| {
++                n == target_name
++                    || n.strip_prefix('.')
++                        .and_then(|s| s.strip_suffix("-wrapped"))
++                        == Some(target_name)
++            })
++    {
++        return StartupState::Stale;
++    }
+     let Some(found) = resolve(&program) else {
+         return StartupState::Stale;
+     };
+@@ -765,17 +815,26 @@
+              </dict>\n</plist>\n"
+         )
+     } else {
+-        // Desktop Entry quoting: the path in double quotes, with \ " ` $ escaped.
+-        let quoted: String = exe
+-            .chars()
+-            .flat_map(|c| match c {
+-                '\\' | '"' | '`' | '$' => vec!['\\', c],
+-                c => vec![c],
+-            })
+-            .collect();
++        // Leave bare command names unquoted; quote paths per Desktop Entry spec.
++        let exec = if !exe.contains('/')
++            && !exe
++                .chars()
++                .any(|c| c.is_whitespace() || matches!(c, '\\' | '"' | '`' | '$'))
++        {
++            exe
++        } else {
++            let quoted: String = exe
++                .chars()
++                .flat_map(|c| match c {
++                    '\\' | '"' | '`' | '$' => vec!['\\', c],
++                    c => vec![c],
++                })
++                .collect();
++            format!("\"{quoted}\"")
++        };
+         format!(
+             "[Desktop Entry]\nType=Application\nName=Mister Download Manager\n\
+-             Exec=\"{quoted}\" {arg}\nIcon=misterdownloadmanager\nTerminal=false\n\
++             Exec={exec} {arg}\nIcon=misterdownloadmanager\nTerminal=false\n\
+              X-GNOME-Autostart-enabled=true\n"
+         )
+     }
+@@ -811,7 +870,7 @@
+ }
+ 
+ pub fn set_run_at_startup(on: bool) {
+-    let (Some(file), Some(exe)) = (startup_file(), program()) else {
++    let (Some(file), Some(exe)) = (startup_file(), startup_program()) else {
+         return;
+     };
+     write_startup_entry(&file, &exe, on);
+@@ -835,7 +894,7 @@
+ /// upgrade replaced it while it ran, an AppImage moved since. One turned off in the desktop's
+ /// startup settings stays off, and another copy's that is still there stays that copy's.
+ pub fn update_run_at_startup() {
+-    let (Some(file), Some(exe)) = (startup_file(), program()) else {
++    let (Some(file), Some(exe)) = (startup_file(), startup_program()) else {
+         return;
+     };
+     let Ok(text) = std::fs::read_to_string(&file) else {

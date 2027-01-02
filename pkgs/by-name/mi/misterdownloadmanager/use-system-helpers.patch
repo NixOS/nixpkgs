@@ -1,0 +1,199 @@
+--- a/crates/tools/src/lib.rs
++++ b/crates/tools/src/lib.rs
+@@ -135,9 +135,26 @@
+     FROZEN.store(true, std::sync::atomic::Ordering::SeqCst);
+ }
+ 
++/// Whether MDM is running from a Nix store path, where helpers are provided by Nix
++/// and MDM must not download or auto-update its own copies.
++pub(crate) fn in_nix_store() -> bool {
++    #[cfg(target_os = "linux")]
++    {
++        static IN: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++        *IN.get_or_init(|| {
++            let store = option_env!("NIX_STORE").unwrap_or("/nix/store");
++            std::env::current_exe().is_ok_and(|p| p.starts_with(store))
++        })
++    }
++    #[cfg(not(target_os = "linux"))]
++    {
++        false
++    }
++}
++
+ /// Whether [`freeze_helpers`] was called.
+ pub fn helpers_frozen() -> bool {
+-    FROZEN.load(std::sync::atomic::Ordering::SeqCst)
++    FROZEN.load(std::sync::atomic::Ordering::SeqCst) || in_nix_store()
+ }
+ 
+ impl Error {
+@@ -227,6 +244,9 @@
+ /// maintainer's Windows 7 builds, which MDM's signed list names: `win7`); None where there is
+ /// none (the system's yt-dlp, or one chosen in Helpers, works there).
+ pub fn ytdlp_asset() -> Option<&'static str> {
++    if in_nix_store() {
++        return None;
++    }
+     ytdlp_asset_for(OS, std::env::consts::ARCH)
+ }
+ 
+@@ -449,6 +469,9 @@
+ }
+ 
+ fn own_ytdlp(dir: &Path) -> Option<Installed> {
++    if in_nix_store() {
++        return None;
++    }
+     let text = std::fs::read(dir.join("yt-dlp").join("current.json")).ok()?;
+     let i: Installed = serde_json::from_slice(&text).ok()?;
+     // macOS: the one-file build earlier versions installed can't run from a downloaded app
+--- a/crates/tools/src/ffmpeg.rs
++++ b/crates/tools/src/ffmpeg.rs
+@@ -82,7 +82,7 @@
+ /// ffmpeg comes with its runtime. Where it doesn't, the person's own (chosen in Helpers) or the
+ /// system's is used.
+ pub fn available() -> bool {
+-    build().is_some() && !in_flatpak()
++    build().is_some() && !in_flatpak() && !crate::in_nix_store()
+ }
+ 
+ /// Whether MDM runs in a Flatpak (its `/.flatpak-info`). Looked at once per run: [`available`] is
+@@ -420,6 +420,9 @@
+ 
+ /// MDM's own install in `dir`.
+ fn own(dir: &Path) -> Option<Installed> {
++    if crate::in_nix_store() {
++        return None;
++    }
+     std::fs::read(dir.join("ffmpeg").join("current.json"))
+         .ok()
+         .and_then(|text| serde_json::from_slice::<Installed>(&text).ok())
+@@ -450,6 +453,9 @@
+     progress: Option<&crate::update::Progress>,
+     floor: Option<&str>,
+ ) -> Result<Got, Error> {
++    if crate::helpers_frozen() {
++        return Err(Error::Frozen);
++    }
+     // No copy of MDM's own yet: the one that came with MDM, when it brings one (#2350), without
+     // a download. The automatic check replaces it when the signed list names a newer one.
+     if own(dir).is_none()
+--- a/crates/tools/src/gallery.rs
++++ b/crates/tools/src/gallery.rs
+@@ -45,6 +45,9 @@
+ 
+ /// gallery-dl's program for this system and processor in its releases: see [`asset_for`].
+ pub fn asset() -> Option<&'static str> {
++    if crate::in_nix_store() {
++        return None;
++    }
+     asset_for(crate::OS, std::env::consts::ARCH)
+ }
+ 
+@@ -150,6 +153,9 @@
+ }
+ 
+ fn own(dir: &Path) -> Option<Installed> {
++    if crate::in_nix_store() {
++        return None;
++    }
+     let text = std::fs::read(dir.join("gallery-dl").join("current.json")).ok()?;
+     let i: Installed = serde_json::from_slice(&text).ok()?;
+     i.exe.is_file().then_some(i)
+--- a/crates/tools/src/node.rs
++++ b/crates/tools/src/node.rs
+@@ -84,7 +84,7 @@
+ 
+ /// Whether MDM downloads a Node.js of its own on this system ([`build`]).
+ pub fn available() -> bool {
+-    build().is_some()
++    build().is_some() && !crate::in_nix_store()
+ }
+ 
+ /// [`build`] for a system and a processor, as Rust names them (`std::env::consts`).
+@@ -183,6 +183,9 @@
+ 
+ /// MDM's own Node.js in the tools folder `dir` (`dir/node/current.json`), if any and still there.
+ pub fn installed(dir: &Path) -> Option<Installed> {
++    if crate::in_nix_store() {
++        return None;
++    }
+     crate::autoupdate::current_in(&dir.join("node")).filter(|i| i.exe.starts_with(dir.join("node")))
+ }
+ 
+@@ -233,6 +236,9 @@
+     source: &Source<'_>,
+ ) -> Result<crate::autoupdate::Got, Error> {
+     use crate::autoupdate::{Got, kept, settle};
++    if crate::helpers_frozen() {
++        return Err(Error::Frozen);
++    }
+     let build = build().ok_or_else(|| Error::Missing("Node.js build for this system".into()))?;
+     let root = dir.join("node");
+     let _installing = crate::autoupdate::installing(&root, "node")?;
+--- a/crates/tools/src/deno.rs
++++ b/crates/tools/src/deno.rs
+@@ -10,6 +10,9 @@
+ 
+ /// MDM's own Deno in the tools folder `dir` (`dir/deno/current.json`), if any and still there.
+ pub fn installed(dir: &Path) -> Option<Installed> {
++    if crate::in_nix_store() {
++        return None;
++    }
+     crate::autoupdate::current_in(&dir.join("deno")).filter(|i| i.exe.starts_with(dir.join("deno")))
+ }
+ 
+--- a/crates/tools/src/jsruntime.rs
++++ b/crates/tools/src/jsruntime.rs
+@@ -353,6 +353,9 @@
+ /// installed; either only in a version yt-dlp can use ([`old_enough`]). In Windows 7's build, the
+ /// QuickJS that came with its yt-dlp ([`crate::win7::quickjs`]).
+ pub fn own(dir: &Path) -> Option<Runtime> {
++    if crate::in_nix_store() {
++        return None;
++    }
+     if crate::update::WINDOWS_7 {
+         return own_quickjs(dir);
+     }
+--- a/crates/tools/src/autoupdate.rs
++++ b/crates/tools/src/autoupdate.rs
+@@ -164,7 +164,7 @@
+ /// MDM's own copy of `tool` in the tools folder `dir`, when it is the one used (not overridden by
+ /// a program the person chose).
+ pub fn own(dir: &Path, tool: Tool) -> Option<Installed> {
+-    if tool.chosen(dir).is_some() {
++    if crate::in_nix_store() || tool.chosen(dir).is_some() {
+         return None;
+     }
+     current_in(&tool.root(dir))
+@@ -449,6 +449,9 @@
+ 
+ /// [`apply_staged`], the older folders removed as `tidy` says.
+ fn switch_staged(root: &Path, tidy: Tidy) -> Option<Installed> {
++    if crate::helpers_frozen() {
++        return None;
++    }
+     let staged = staged_in(root)?;
+     let tool = root.file_name()?.to_string_lossy().into_owned();
+     let _installing = installing(root, &tool).ok()?;
+@@ -897,6 +900,9 @@
+     now: i64,
+     install: Install,
+ ) -> Result<Installed, Error> {
++    if crate::helpers_frozen() {
++        return Err(Error::Frozen);
++    }
+     if let Some(mine) = tool.chosen(dir) {
+         return Ok(mine);
+     }
+@@ -943,6 +949,9 @@
+ /// The automatic checks due at `now`, one tool after the other, and the versions waiting for runs
+ /// that ended elsewhere. Nothing is said: each is logged.
+ pub async fn run_due(dir: &Path, net: &mdm_engine::Options, now: i64) -> Vec<(Tool, Checked)> {
++    if crate::helpers_frozen() {
++        return Vec::new();
++    }
+     apply_all_staged(dir);
+     // A Deno of MDM's own left by a run that used it as its Node.js came (#1570).
+     crate::jsruntime::retire_deno(dir);
