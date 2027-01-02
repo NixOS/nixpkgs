@@ -7,7 +7,10 @@
   nix-update-script,
 }:
 
-stdenv.mkDerivation rec {
+let
+  KDIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
+in
+stdenv.mkDerivation (finalAttrs: {
   pname = "qc71_laptop";
   version = "0-unstable-2025-01-07";
 
@@ -18,18 +21,28 @@ stdenv.mkDerivation rec {
     hash = "sha256-sRvxcdocYKnwMH/qYkKj66uClI1bSmMSxXHrHsc7uco=";
   };
 
+  # https://github.com/pobrn/qc71_laptop/pull/27
+  postPatch = lib.optionalString (kernel.kernelOlder "6.2") ''
+    substituteInPlace battery.c \
+      --replace-fail 'KERNEL_VERSION(6, 2, 0)' 'KERNEL_VERSION(6, 1, 191)'
+  '';
+
   nativeBuildInputs = kernel.moduleBuildDependencies;
 
   makeFlags = kernelModuleMakeFlags ++ [
-    "VERSION=${version}"
-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+    "VERSION=${finalAttrs.version}"
+    "KDIR=${KDIR}"
+    "INSTALL_MOD_PATH=${placeholder "out"}"
+    "INSTALL_MOD_DIR=extra"
   ];
 
-  installPhase = ''
-    runHook preInstall
-    install -D qc71_laptop.ko -t $out/lib/modules/${kernel.modDirVersion}/extra
-    runHook postInstall
-  '';
+  installTargets = [ "modules_install" ];
+
+  installFlags = [
+    "-C"
+    "${KDIR}"
+    "M=$(PWD)"
+  ];
 
   passthru.updateScript = nix-update-script {
     extraArgs = [ "--version=branch" ];
@@ -45,4 +58,4 @@ stdenv.mkDerivation rec {
     ];
     platforms = [ "x86_64-linux" ];
   };
-}
+})
