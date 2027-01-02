@@ -183,7 +183,9 @@ Defaults to `true`.
 
 ### `allowGoReference` {#var-go-allowGoReference}
 
-Whether the build result should be allowed to contain references to the Go tool chain. This might be needed for programs that are coupled with the compiler, but shouldn't be set without a good reason.
+Whether the build result should be allowed to contain references to the Go toolchain.
+This might be needed for programs that are coupled with the compiler, or which rely on the deprecated `runtime.GOROOT()`.
+Because this requires users to download the entire toolchain to use the package, it should be avoided when reasonable.
 
 Defaults to `false`
 
