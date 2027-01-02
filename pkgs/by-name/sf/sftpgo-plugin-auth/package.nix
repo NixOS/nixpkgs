@@ -17,14 +17,24 @@ buildGoModule (finalAttrs: {
 
   vendorHash = "sha256-HctQYOgP9h71f9Dcz8nXr+D5Idx9UjeSs3LEBw5zEnA=";
 
-  env.CGO_ENABLED = "0";
+  ldflags = [ "-s" ];
 
-  ldflags = [
-    "-s"
-    "-X github.com/sftpgo/sftpgo-plugin-auth/cmd.commitHash=${finalAttrs.src.rev}"
-  ];
-
-  subPackages = [ "." ];
+  checkFlags =
+    let
+      # Requires a running glauth server
+      skippedTests = [
+        "TestAuthFromCache"
+        "TestConnectFailover"
+        "TestLDAPAuthenticator"
+        "TestLDAPMonitor"
+        "TestLDAPS"
+        "TestMultiAuthenticators"
+        "TestMultiAuthenticatorsCache"
+        "TestPreserveUserChanges"
+        "TestStartTLS"
+      ];
+    in
+    [ "-skip=^${lib.join "$|^" skippedTests}$" ];
 
   passthru.updateScript = nix-update-script { };
 
@@ -35,6 +45,5 @@ buildGoModule (finalAttrs: {
     license = lib.licenses.agpl3Only;
     maintainers = with lib.maintainers; [ connor-grady ];
     mainProgram = "sftpgo-plugin-auth";
-    platforms = lib.platforms.unix;
   };
 })
