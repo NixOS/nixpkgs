@@ -17,7 +17,7 @@
 }:
 buildGoModule (finalAttrs: {
   pname = "ivpn-service";
-  version = "3.16.1";
+  version = "3.17.1";
 
   buildInputs = [
     wirelesstools
@@ -29,14 +29,14 @@ buildGoModule (finalAttrs: {
     owner = "ivpn";
     repo = "desktop-app";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-sbi4B9gNzgipsqgTxbPrZRNjB5ulwp0gmCwjYyyYj6o=";
+    hash = "sha256-XwSwh2sKs23PKP4FNkakS4DU5Ik3gp2rBXGgHJhqaRo=";
   };
 
   __structuredAttrs = true;
 
   modRoot = "daemon";
   subPackages = [ "." ];
-  vendorHash = "sha256-tygPc2hyKfiA3mTOlQMi97Zd/Ka1AtYbZqYOTmHZISA=";
+  vendorHash = "sha256-gzv5ZE/GCUK4cCV2r33pN4PTnAeu1secU4vbadI9oiY=";
 
   proxyVendor = true; # .c file
 
@@ -87,6 +87,17 @@ buildGoModule (finalAttrs: {
   postInstall = ''
     mv $out/bin/{daemon,ivpn-service}
     install -Dm755 kem-helper $out/bin/kem-helper
+  '';
+
+  doInstallCheck = true;
+  installCheckPhase = ''
+    runHook preInstallCheck
+
+    for alg in ML-KEM-1024 Classic-McEliece-348864; do
+      bash References/common/kem-helper/test/test.sh "$alg" $out/bin/kem-helper
+    done
+
+    runHook postInstallCheck
   '';
 
   postFixup = ''
