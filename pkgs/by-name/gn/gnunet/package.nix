@@ -20,7 +20,6 @@
   jansson,
   libextractor,
   libgcrypt,
-  libgnurl,
   libidn,
   libmicrohttpd,
   libogg,
@@ -65,7 +64,6 @@ stdenv.mkDerivation (finalAttrs: {
     jansson
     libextractor
     libgcrypt
-    libgnurl
     libidn
     libmicrohttpd
     libogg

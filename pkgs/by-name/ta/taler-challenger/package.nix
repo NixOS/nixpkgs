@@ -9,7 +9,6 @@
   curl,
   gnunet,
   jansson,
-  libgnurl,
   libmicrohttpd,
   libsodium,
   libtool,
@@ -57,7 +56,6 @@ stdenv.mkDerivation (finalAttrs: {
     gnunet
     jansson
     libgcrypt
-    libgnurl
     libmicrohttpd
     libpq
     libsodium
