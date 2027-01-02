@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
     description = "High-performance astrometry library for C/C++";
     homepage = "https://smithsonian.github.io/SuperNOVAS/";
     license = lib.licenses.unlicense;
-    maintainers = with lib.maintainers; [ kiranshila ];
+    maintainers = with lib.maintainers; [ activexray ];
     platforms = lib.platforms.all;
   };
 })

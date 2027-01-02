@@ -1,0 +1,17 @@
+Subject: Fix counting_iterator equality with libc++
+
+libc++ compares iterator ranges with operator==, which counting_iterator
+does not define. Add it, and make both comparisons const.
+---
+--- a/src/tools/msmetadata/msmetadata_cmpt.cc
++++ b/src/tools/msmetadata/msmetadata_cmpt.cc
+@@ -81,7 +81,8 @@
+ namespace casac {
+
+ template<class T> struct counting_iterator : public std::iterator<std::input_iterator_tag, T> {
+-    bool operator!=(const counting_iterator &other) { return val != other.val; }
++    bool operator==(const counting_iterator &other) const { return val == other.val; }
++    bool operator!=(const counting_iterator &other) const { return val != other.val; }
+     T operator*( ) { return val; }
+     void operator++( ) { ++val; }
+     counting_iterator( T v ) : val(v) { }

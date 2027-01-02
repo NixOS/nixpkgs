@@ -1,0 +1,28 @@
+Subject: Fix ComposedFunctor result_type with libc++ in C++20
+
+std::mem_fn no longer provides result_type in C++20 with libc++.
+Derive it with std::invoke_result_t instead.
+---
+--- a/stdcasa/UtilJ.h
++++ b/stdcasa/UtilJ.h
+@@ -26,6 +26,7 @@
+ #include <functional>
+ #include <iterator>
+ #include <map>
++#include <type_traits>
+ #include <set>
+ #include <vector>
+ 
+@@ -584,10 +585,10 @@
+ public:
+ 
+     typedef typename G::argument_type argument_type;
+-    typedef typename F::result_type result_type;
++    typedef std::invoke_result_t<F &, std::invoke_result_t<G &, argument_type>> result_type;
+     ComposedFunctor (F f, G g) : f_p (f), g_p (g) {}
+ 
+-    typename F::result_type operator() (typename G::argument_type x) { return f_p ( g_p (x)); }
++    result_type operator() (argument_type x) { return f_p ( g_p (x)); }
+ 
+ private:
+ 
