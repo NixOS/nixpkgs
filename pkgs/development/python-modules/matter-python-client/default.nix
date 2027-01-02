@@ -19,14 +19,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "matter-python-client";
-  version = "1.6.1";
+  version = "1.6.2";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "matter-js";
     repo = "matterjs-server";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-PUXWxsPzHoJryixXTUIHvKLjqZGc4lvRGyZl8c/TT5I=";
+    hash = "sha256-dghqiF6BiQvSphfTg2vU4MXzVJqcIzHlbZ7pg6H3MRY=";
   };
 
   sourceRoot = "${finalAttrs.src.name}/python_client";
