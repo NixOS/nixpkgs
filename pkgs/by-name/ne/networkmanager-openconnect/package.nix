@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
     (replaceVars ./fix-paths.patch {
       inherit kmod openconnect;
     })
+    ./private-connections.patch
   ];
 
   buildInputs = [
