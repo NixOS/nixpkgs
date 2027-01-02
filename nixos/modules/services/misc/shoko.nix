@@ -30,6 +30,16 @@ in
       enable = mkEnableOption "Shoko";
 
       package = mkPackageOption pkgs "shoko" { };
+      user = mkOption {
+        type = types.str;
+        default = "shoko";
+        description = "User account under which Shoko runs.";
+      };
+      group = mkOption {
+        type = types.str;
+        default = "shoko";
+        description = "Group under which Shoko runs.";
+      };
       webui = mkPackageOption pkgs "shoko-webui" { nullable = true; };
       plugins = mkOption {
         type = types.listOf types.package;
@@ -80,13 +90,25 @@ in
       serviceConfig = {
         Type = "simple";
 
-        DynamicUser = true;
+        User = cfg.user;
+        Group = cfg.group;
         StateDirectory = "shoko";
         StateDirectoryMode = 750;
 
         ExecStart = getExe cfg.package;
         Restart = "on-failure";
       };
+    };
+
+    users.users = mkIf (cfg.user == "shoko") {
+      shoko = {
+        inherit (cfg) group;
+        isSystemUser = true;
+      };
+    };
+
+    users.groups = mkIf (cfg.group == "shoko") {
+      shoko = { };
     };
   };
 
