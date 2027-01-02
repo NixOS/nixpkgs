@@ -42,14 +42,14 @@ let
   };
 
   pname = "zotero";
-  version = "11.0.0";
+  version = "11.0.1";
 
   src = fetchFromGitHub {
     owner = "zotero";
     repo = "zotero";
     tag = version;
     fetchSubmodules = true;
-    hash = "sha256-3ymKPeW+X8qRPk+o5Kv6f9zj1e1A9JYxR3f+W2BHz9Y=";
+    hash = "sha256-OMW8UyMlAR67ZPNZQqi/A69pMgzsKqvYnTNCGJKBOfo=";
   };
 
   pdf-js = buildNpmPackage {
