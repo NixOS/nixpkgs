@@ -45,6 +45,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
         --zsh     <(COMPLETE=zsh  ${tack}) \
         --fish    <(COMPLETE=fish ${tack}) \
         --nushell <(COMPLETE=nu   ${tack})
+
+      # TODO: remove once tack uses caress >= 0.3.1
+      substituteInPlace $out/share/nushell/vendor/autoload/tack.nu \
+      --replace-fail '{|spans|' '{|place| let spans = $place.command;'
     ''
   );
 
