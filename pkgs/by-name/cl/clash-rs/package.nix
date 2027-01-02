@@ -16,13 +16,13 @@
 }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "clash-rs";
-  version = "0.12.0";
+  version = "0.12.1";
 
   src = fetchFromGitHub {
-    owner = "Watfaq-legacy";
+    owner = "oxi-proxy";
     repo = "clash-rs";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-FH0Y8KzAEYX4pJs19ycxGfMS6pY/Ln0NbsxAvBxBCz0=";
+    hash = "sha256-fZnsH7WAVtO55xtYQmaGC7w55rfgGaoaVc2nipemIKg=";
   };
 
   patches = [
@@ -30,13 +30,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
     ./skip-npm-ci.patch
   ];
 
-  cargoHash = "sha256-RNtseWMb9AXLiV2eoGjjrA2swV+QDm617+Ynxplcu7k=";
+  cargoHash = "sha256-ywiibcRXvVWoStmIcEOpkSe+eaPTCFt73xdIYIKK7Tc=";
 
   npmDeps = fetchNpmDeps {
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
     inherit (finalAttrs) src;
     sourceRoot = "${finalAttrs.src.name}/clash-dashboard";
-    hash = "sha256-qqPp+AA+UTXczM42q3yxUkYb96H9cfCaBVGMI+Zn2vU=";
+    hash = "sha256-gkCL0CaNdY0rVcukDREVoGY2djUi2kLQ9s8kvm9E1Fs=";
   };
 
   npmRoot = "clash-dashboard";
@@ -88,7 +88,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   meta = {
     description = "Custom protocol, rule based network proxy software";
-    homepage = "https://github.com/Watfaq-legacy/clash-rs";
+    homepage = "https://docs.oxi-proxy.dev/clash/";
     mainProgram = "clash";
     license = lib.licenses.asl20;
     maintainers = with lib.maintainers; [ aaronjheng ];
