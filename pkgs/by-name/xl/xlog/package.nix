@@ -3,17 +3,17 @@
   stdenv,
   fetchurl,
   glib,
-  gtk2,
+  gtk3,
   pkg-config,
   hamlib,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "xlog";
-  version = "2.0.25";
+  version = "3.0.3";
 
   src = fetchurl {
     url = "mirror://savannah/xlog/xlog-${finalAttrs.version}.tar.gz";
-    hash = "sha256-NYC3LgoLXnJQURcZTc2xHOzOleotrWtOETMBgadf2qU=";
+    hash = "sha256-WmGXSLgLAyBzz7gigDzTLSFN7D58NHh4q/qJOWtCOWE=";
   };
 
   # glib-2.62 deprecations
@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs: {
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     glib
-    gtk2
+    gtk3
     hamlib
   ];
 
