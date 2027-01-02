@@ -8,11 +8,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "libnsbmp";
-  version = "0.1.7";
+  version = "0.1.8";
 
   src = fetchurl {
     url = "https://download.netsurf-browser.org/libs/releases/libnsbmp-${finalAttrs.version}-src.tar.gz";
-    hash = "sha256-VAenaCoSK6qqWhW1BSkOLTffVME8Xt70sJ0SyGLYIpM=";
+    hash = "sha256-nwJMjOiDlY0cfGuxdimNUQcyW71q5MJ1Tuh+jQYZuQU=";
   };
 
   nativeBuildInputs = [ pkg-config ];
